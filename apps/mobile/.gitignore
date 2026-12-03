@@ -1,0 +1,18 @@
+# Entrées propres à l'app Expo. Le .gitignore de la racine couvre déjà
+# node_modules, .expo, dist, web-build, *.tsbuildinfo, .env*, *.jks, *.p8, *.p12 et *.mobileprovision.
+
+# Généré par « expo start » (routes typées).
+expo-env.d.ts
+
+# Dossiers natifs générés par « expo prebuild » : on ne les versionne pas.
+/android
+/ios
+.kotlin/
+
+# Fichiers temporaires de Metro et des outils natifs.
+.metro-health-check*
+*.orig.*
+
+# Clés et certificats.
+*.key
+*.pem

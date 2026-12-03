@@ -1,0 +1,11 @@
+{
+  // Deux bases, dans cet ordre : la dernière l'emporte.
+  // 1. Celle du monorepo : règles strictes communes et imports en « .ts », utilisés par les paquets.
+  // 2. Celle d'Expo : remplace module, résolution (bundler, comme Metro), lib et JSX.
+  "extends": ["../../tsconfig.base.json", "expo/tsconfig.base"],
+  "compilerOptions": {
+    "strict": true
+  },
+  // .expo/types et expo-env.d.ts sont générés par « expo start » (routes typées).
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
