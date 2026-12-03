@@ -1,0 +1,36 @@
+# Dépendances et caches
+node_modules/
+.cache/
+
+# Bases générées : reconstruites par l'import, jamais versionnées.
+*.sqlite
+*.sqlite-*
+*.db
+
+# Textes aux droits non clarifiés : jamais dans le dépôt.
+content/private/
+
+# Builds et outils
+dist/
+build/
+.expo/
+web-build/
+coverage/
+*.tsbuildinfo
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision

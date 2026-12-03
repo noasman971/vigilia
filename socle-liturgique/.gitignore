@@ -1,0 +1,3 @@
+node_modules/
+# Contient des traductions dont les droits ne sont pas clarifiés : jamais dans le dépôt.
+donnees/prive.sqlite*
