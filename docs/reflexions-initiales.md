@@ -2,6 +2,11 @@
 
 État au 1er décembre 2026. Ce document n'est pas un avis juridique.
 
+> Document d'origine, écrit avant le monorepo. Il était dans `socle-liturgique/REFLEXIONS.md`.
+> Ses chemins (`donnees/`, `src/`) sont ceux du prototype. Emplacements actuels : voir
+> [architecture.md](architecture.md) et [modele-de-donnees.md](modele-de-donnees.md).
+> Le reste du texte est gardé tel quel.
+
 Niveaux de certitude : **[vérifié]** lu ou mesuré pendant ce travail, **[mémoire]** non revérifié en ligne, **[déduit]** raisonnement à confirmer.
 
 ## 1. Le projet
@@ -143,7 +148,7 @@ Gallica a refusé l'accès automatique : à consulter à la main.
 
 ## 7. Ce qui est construit
 
-Voir le [README](README.md) pour l'usage.
+Voir le [README](../README.md) pour l'usage.
 
 - `donnees/public.sqlite` : 36 982 textes latins, 280 jours de fêtes fixes de 1960. Éditions latines à contrôler avant publication.
 - `donnees/prive.sqlite` : la même chose plus 19 891 textes français. **Ne pas diffuser.**

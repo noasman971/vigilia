@@ -1,0 +1,177 @@
+# Licences des composants tiers
+
+Le code de Vigilia est sous licence MPL-2.0 (fichier `LICENSE`). Ce fichier liste ce qui vient
+d'ailleurs, avec sa licence.
+
+État au 3 décembre 2026, après `npm install` à la racine (lockfile `package-lock.json`).
+Les versions et les licences des dépendances sont lues dans `node_modules/<paquet>/package.json`.
+
+## Divinum Officium
+
+- Dépôt : https://github.com/DivinumOfficium/divinum-officium
+- Commit épinglé : `12159e7156102b5c1aad29c612beab281ea96ec5`, dans
+  `packages/content-builder/divinum-officium.json`.
+- Licence du dépôt : MIT, « Copyright (c) 2026 Divinum Officium » (fichier `LICENSE` au commit épinglé).
+
+Ce que Vigilia en reprend :
+
+| Élément | Où | Statut |
+|---|---|---|
+| Algorithme des conditions de rubriques, porté de `SetupString.pl` (Perl) | `packages/liturgy-engine/src/conditions.ts` | Code sous MIT. L'avis est rappelé en tête du fichier. |
+| Textes latins | `content/build/public.sqlite`, générée, jamais versionnée | `licence_ouverte`. Doute à trancher : voir `content/sources/do-latin.json`. |
+| Calendrier des fêtes fixes (`web/www/Tabulae/Kalendaria`) | Table `calendrier` des deux bases | Comme les textes latins. |
+| Textes français | `content/private/prive.sqlite` seulement, jamais diffusée ni versionnée | `a_clarifier` : voir `content/sources/do-francais.json`. |
+
+Point à trancher avant toute publication du latin : `web/www/horas/Help/credits.html` dit que le
+latin vient d'une numérisation du Bréviaire de 1888, annoncée pour un usage personnel, éducatif et
+non commercial. Le statut `licence_ouverte` reste à confirmer.
+
+Texte complet de la licence :
+
+```
+MIT License
+
+Copyright (c) 2026 Divinum Officium
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Images de l'app mobile
+
+| Fichier | Origine | Licence |
+|---|---|---|
+| `apps/mobile/assets/images/icon.png` | Modèle Expo `expo-template-default` 58.0.37 | MIT, 650 Industries, Inc. (aka Expo) |
+| `apps/mobile/assets/images/android-icon-foreground.png` | Idem | Idem |
+| `apps/mobile/assets/images/splash-icon.png` | Idem | Idem |
+
+- Les trois images sont déclarées dans `content/sources/actifs.json`, avec leur SHA-256.
+  `npm run verifier-droits` le compare au fichier à chaque exécution, en local et en CI.
+- L'avis MIT complet, l'origine et les empreintes sont dans `apps/mobile/ASSETS.md`.
+- Elles montrent le logo d'Expo, une marque que la licence ne couvre pas. Elles sont provisoires et
+  seront remplacées avant toute publication.
+
+## Dépendances npm directes
+
+Les paquets internes `@vigilia/*` sont sous MPL-2.0. Ils ne sont pas répétés ci-dessous.
+
+### Racine (`vigilia`) : outils de développement
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@eslint/js` | `^9.39.5` | 9.39.5 | MIT |
+| `@types/node` | `^22.20.7` | 22.20.7 | MIT |
+| `eslint` | `^9.39.5` | 9.39.5 | MIT |
+| `prettier` | `3.10.2` | 3.10.2 | MIT |
+| `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
+| `typescript-eslint` | `^8.74.0` | 8.74.0 | MIT |
+| `vitest` | `^5.1.2` | 5.1.2 | MIT |
+| `zod` | `^4.6.7` | 4.6.7 | MIT |
+
+### `@vigilia/content-schema`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `zod` | `^4.6.7` | 4.6.7 | MIT |
+
+### `@vigilia/content-builder`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-schema` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `zod` | `^4.6.7` | 4.6.7 | MIT |
+
+### `@vigilia/mobile` : dépendances, embarquées dans l'app
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `expo` | `~58.1.1` | 58.1.1 | MIT |
+| `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
+| `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
+| `expo-linking` | `~58.0.17` | 58.0.17 | MIT |
+| `expo-router` | `~58.0.34` | 58.0.34 | MIT |
+| `expo-splash-screen` | `~58.0.15` | 58.0.15 | MIT |
+| `expo-status-bar` | `~58.0.5` | 58.0.5 | MIT |
+| `expo-system-ui` | `~58.0.7` | 58.0.7 | MIT |
+| `react` | `19.3.0` | 19.3.0 | MIT |
+| `react-dom` | `19.3.0` | 19.3.0 | MIT |
+| `react-native` | `0.88.1` | 0.88.1 | MIT |
+| `react-native-gesture-handler` | `~3.3.0` | 3.3.0 | MIT |
+| `react-native-reanimated` | `4.7.1` | 4.7.1 | MIT |
+| `react-native-safe-area-context` | `~5.11.1` | 5.11.1 | MIT |
+| `react-native-screens` | `~4.30.1` | 4.30.1 | MIT |
+| `react-native-worklets` | `0.13.0` | 0.13.0 | MIT |
+
+### `@vigilia/mobile` : outils de développement
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@types/react` | `~19.3.0` | 19.3.3 | MIT |
+| `eslint` | `^9.39.5` | 9.39.5 | MIT |
+| `eslint-config-expo` | `~58.0.4` | 58.0.4 | MIT |
+| `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
+
+### Sans dépendance
+
+`@vigilia/liturgy-engine`, `@vigilia/content-reader`, `@vigilia/liturgy-cli` et `@vigilia/website`
+n'ont aucune dépendance npm.
+
+## Dépendances indirectes : contrôle des licences
+
+Contrôle fait sur le champ `license` des 866 paquets du lockfile, binaires de toutes les plateformes
+compris.
+
+| Licence | Paquets |
+|---|---|
+| MIT | 773 |
+| ISC | 34 |
+| Apache-2.0 | 20 |
+| MPL-2.0 | 12 |
+| BSD-2-Clause | 8 |
+| BlueOak-1.0.0 | 5 |
+| BSD-3-Clause | 5 |
+| (MIT OR CC0-1.0) | 2 |
+| Unlicense | 2 |
+| 0BSD | 1 |
+| CC-BY-4.0 | 1 |
+| Python-2.0 | 1 |
+| (MIT OR Apache-2.0) | 1 |
+| (BSD-3-Clause OR GPL-2.0) | 1 |
+
+Points signalés :
+
+- **Aucune licence AGPL, LGPL ou inconnue.** Tous les paquets déclarent une licence.
+- **GPL, en option seulement** : `node-forge` 1.4.4 est sous « BSD-3-Clause OR GPL-2.0 ». Il vient
+  de `@expo/cli`, un outil de développement qui n'est pas embarqué dans l'app. Vigilia l'utilise
+  sous BSD-3-Clause.
+- `lightningcss` (MPL-2.0) : outil de construction, via `vite` et `@expo/metro-config`.
+- `caniuse-lite` (CC-BY-4.0) : données de compatibilité des navigateurs, utilisées à la construction.
+- `argparse` (Python-2.0) : via `js-yaml`, outil de développement.
+
+Ce contrôle lit les licences déclarées, pas les fichiers `LICENSE` eux-mêmes. Il est automatisé :
+`npm run verifier-droits` refuse une licence absente, illisible, ou GPL, AGPL ou LGPL sans autre option.
+
+## Limites de ce relevé
+
+- Seules les dépendances **directes** sont listées une à une, avec la licence déclarée sur npm.
+- Les avis de licence (MIT et autres) des paquets embarqués dans l'app (`react`, `react-native`,
+  `expo-*`…) ne sont pas encore reproduits. La MIT l'exige dans toute copie : à faire avant toute
+  distribution (phase 12), par exemple dans un écran « Licences ».
+- Le code natif fourni par `react-native` et les modules Expo n'est pas couvert par le relevé npm.
+  **Supposé** sous la même licence que leur paquet, **non vérifié**.
