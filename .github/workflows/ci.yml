@@ -1,0 +1,151 @@
+# Intégration continue de Vigilia.
+#
+# - « qualite » : types, lint, format, tests, droits (licences des dépendances comprises) et alertes
+#   de sécurité. Sans base de contenu ni Divinum Officium, comme « npm test » en local.
+# - « contenu » : récupère les dossiers publics de Divinum Officium au commit épinglé, construit la
+#   base publique et la teste. Ni le français de Divinum Officium ni la base privée (« --prive ») ne
+#   passent par ici : leurs droits ne sont pas clarifiés.
+#
+# Les actions sont épinglées par empreinte de commit : une étiquette comme « v7 » peut être déplacée.
+# Pour les mettre à jour : gh api repos/<action>/git/ref/tags/<étiquette>, puis la version en commentaire.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Lecture seule : la CI ne pousse rien et ne publie rien.
+permissions:
+  contents: read
+
+# Un nouveau push sur une PR annule l'exécution précédente, devenue obsolète.
+# Sur main, chaque commit garde son exécution jusqu'au bout.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  qualite:
+    name: Qualité
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installe Node.js (version de .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installe les dépendances
+        run: npm ci
+
+      # Garde-fou : .gitignore exclut les bases, mais un « git add -f » passerait.
+      # Motifs alignés sur DATABASE_FILE_PATTERN (packages/content-builder/src/rights-verification.ts).
+      - name: Vérifie qu'aucune base SQLite n'est versionnée
+        run: |
+          bases=$(git ls-files -- '*.sqlite' '*.sqlite3' '*.sqlite-*' '*.sqlite3-*' '*.db' '*.db3' '*.db-*' '*.db3-*' '*.s3db' '*.sl3')
+          if [ -n "$bases" ]; then
+            echo "::error::Base SQLite versionnée, à retirer du dépôt : $bases"
+            exit 1
+          fi
+
+      - name: Vérifie les types
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Vérifie le format
+        run: npm run format:check
+
+      - name: Tests
+        run: npm test
+
+      # Fiches, médias, bases, et licences des dépendances lues dans package-lock.json.
+      - name: Vérifie les droits et les licences
+        run: npm run verifier-droits
+
+      # Dépendances embarquées ou exécutées (« --omit=dev ») : échec à partir d'une alerte « high ».
+      - name: Vérifie les alertes de sécurité des dépendances
+        run: npm audit --omit=dev --audit-level=high
+
+  contenu:
+    name: Contenu
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installe Node.js (version de .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installe les dépendances
+        run: npm ci
+
+      # La clé du cache dépend de ce fichier, qui épingle le commit de Divinum Officium.
+      # Sans lui, hashFiles() rendrait une chaîne vide et le cache ne suivrait plus le commit.
+      - name: Vérifie le fichier qui épingle Divinum Officium
+        run: |
+          fichier=packages/content-builder/divinum-officium.json
+          if [ ! -f "$fichier" ]; then
+            echo "::error::$fichier introuvable : la clé du cache de Divinum Officium en dépend. Mets à jour ci.yml."
+            exit 1
+          fi
+
+      # « public » dans la clé : ce cache ne contient que les dossiers publics, jamais le français.
+      - name: Restaure la copie de Divinum Officium
+        id: cache-divinum-officium
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/divinum-officium
+          key: divinum-officium-public-${{ runner.os }}-${{ hashFiles('packages/content-builder/divinum-officium.json') }}
+
+      # Jamais « -- --prive » ici : le français n'est pas récupéré.
+      - name: Récupère Divinum Officium au commit épinglé (dossiers publics)
+        run: npm run contenu:sources
+
+      - name: Vérifie que le français de Divinum Officium n'a pas été récupéré
+        run: |
+          for dossier in web/www/missa/Francais web/www/horas/Francais; do
+            if [ -e ".cache/divinum-officium/$dossier" ]; then
+              echo "::error::.cache/divinum-officium/$dossier ne doit pas être récupéré en CI."
+              exit 1
+            fi
+          done
+
+      # Sauvegardée dès maintenant : un échec plus loin ne doit pas forcer un nouveau téléchargement.
+      - name: Met en cache la copie de Divinum Officium
+        if: steps.cache-divinum-officium.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/divinum-officium
+          key: ${{ steps.cache-divinum-officium.outputs.cache-primary-key }}
+
+      # Jamais « --prive » ici.
+      - name: Construit la base publique
+        run: npm run contenu:construire
+
+      - name: Vérifie qu'aucune base privée n'a été produite
+        run: |
+          if [ -e content/private/prive.sqlite ]; then
+            echo "::error::content/private/prive.sqlite ne doit jamais être construite en CI."
+            exit 1
+          fi
+
+      - name: Tests du contenu
+        run: npm run test:contenu
+
+      - name: Vérifie les droits
+        run: npm run verifier-droits
