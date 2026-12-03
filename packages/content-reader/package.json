@@ -1,0 +1,14 @@
+{
+  "name": "@vigilia/content-reader",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lecture de la base de contenu derrière une interface (Node ou Expo).",
+  "license": "MPL-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "do-francais",
+  "nom": "Divinum Officium, textes français (origines mêlées)",
+  "auteurs": [
+    "Abbaye Sainte-Madeleine du Barroux (propres)",
+    "Sancta Missa (ordinaire de la messe)",
+    "Introibo.fr (textes de la messe, hymnes)",
+    "Chanoine Crampon, texte modifié (Nouveau Testament)",
+    "Fillion (Ancien Testament, psautier)",
+    "Labergerie, Bréviaire romain latin-français, 1956 (reste de l'office)"
+  ],
+  "edition": "Dépôt DivinumOfficium/divinum-officium, commit 12159e7156102b5c1aad29c612beab281ea96ec5 (épinglé dans packages/content-builder/divinum-officium.json) : dossiers web/www/missa/Francais et web/www/horas/Francais.",
+  "lien": "https://github.com/DivinumOfficium/divinum-officium",
+  "licence": "MIT pour le dépôt, mais les crédits attribuent les textes à des ayants droit distincts",
+  "statut": "a_clarifier",
+  "preuve": "web/www/horas/Help/credits.html, au commit épinglé : les traductions du propre sont « l’œuvre et la propriété de l’Abbaye Ste. Madeleine du Barroux ». Les autres sources sont citées sans attribution texte par texte.",
+  "note": "Jamais dans la base publique ni dans le dépôt : seule la base privée content/private/prive.sqlite, ignorée par Git, la contient, pour le travail local. Récupéré seulement par « npm run contenu:sources -- --prive », jamais en CI. Voir docs/reflexions-initiales.md, section 6, et la section 5 de la spécification."
+}

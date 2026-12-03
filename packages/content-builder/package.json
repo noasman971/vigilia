@@ -1,0 +1,24 @@
+{
+  "name": "@vigilia/content-builder",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Construction de la base de contenu et contrôle des droits (Node).",
+  "license": "MPL-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
+    "test:contenu": "vitest run --dir test-contenu --execArgv=--disable-warning=ExperimentalWarning",
+    "sources": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/fetch-divinum-officium.ts",
+    "construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/import.ts",
+    "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verifier-droits.ts"
+  },
+  "dependencies": {
+    "@vigilia/content-schema": "0.0.0",
+    "@vigilia/liturgy-engine": "0.0.0",
+    "zod": "^4.6.7"
+  }
+}
