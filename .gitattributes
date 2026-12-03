@@ -5,3 +5,17 @@
 *.ttf binary
 *.otf binary
 *.sqlite binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.m4a binary
+*.pdf binary
+*.db binary
+
+# Fichier généré par npm : replié dans les diffs de GitHub.
+package-lock.json linguist-generated=true

@@ -1,0 +1,32 @@
+{
+  // Base commune des paquets TypeScript : chaque workspace l'étend avec « extends ».
+  // L'app Expo l'étend aussi, puis « expo/tsconfig.base » qui remplace module, résolution et lib.
+  "compilerOptions": {
+    "target": "ES2023",
+    // Pas de DOM ni de types Node par défaut : le moteur doit rester pur.
+    // Un paquet qui tourne dans Node ajoute « "types": ["node"] ».
+    "lib": ["ES2023"],
+    "types": [],
+
+    // Résolution identique à celle de Node : extension obligatoire sur les imports relatifs,
+    // champ « exports » respecté. Metro et Vitest acceptent aussi ces imports.
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+
+    // Imports en « .ts », exécutés tels quels par « node --experimental-strip-types ».
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    // Node retire les types sans les analyser : un type importé sans « import type »
+    // casse à l'exécution, et enum ou namespace ne sont pas pris en charge.
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}
