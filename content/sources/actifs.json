@@ -1,0 +1,28 @@
+{
+  "actifs": [
+    {
+      "chemin": "apps/mobile/assets/images/android-icon-foreground.png",
+      "origine": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
+      "licence": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "statut": "licence_ouverte",
+      "preuve": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
+      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391"
+    },
+    {
+      "chemin": "apps/mobile/assets/images/icon.png",
+      "origine": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
+      "licence": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "statut": "licence_ouverte",
+      "preuve": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
+      "sha256": "7a667804bb80a6a424a5daf18a2599c4f32237cf06fe78fc0de45dbb09e0eccf"
+    },
+    {
+      "chemin": "apps/mobile/assets/images/splash-icon.png",
+      "origine": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
+      "licence": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "statut": "licence_ouverte",
+      "preuve": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
+      "sha256": "27b060a757a29038c9618586baa0ba3894dbe60d084c6059df497ff429c2d92f"
+    }
+  ]
+}

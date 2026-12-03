@@ -1,0 +1,14 @@
+{
+  "repositoryUrl": "https://github.com/DivinumOfficium/divinum-officium.git",
+  "commit": "12159e7156102b5c1aad29c612beab281ea96ec5",
+  "publicSparseCheckoutPaths": [
+    "/web/www/missa/Latin/",
+    "/web/www/horas/Latin/",
+    "/web/www/horas/Help/",
+    "/web/www/Tabulae/",
+    "/web/cgi-bin/DivinumOfficium/",
+    "/LICENSE",
+    "/README.md"
+  ],
+  "privateSparseCheckoutPaths": ["/web/www/missa/Francais/", "/web/www/horas/Francais/"]
+}

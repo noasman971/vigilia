@@ -188,22 +188,29 @@ main, pour quelqu'un qui ne connaît pas le latin ou qui voit mal.
 
 ## 2. Point de départ existant
 
-Un dossier `socle-liturgique/` existe déjà. Demande-moi son chemin si tu ne le trouves pas, puis lis
-son `README.md` et `REFLEXIONS.md` avant de coder.
+Le prototype `socle-liturgique/` a été repris dans le monorepo pendant la phase 0. Son `README.md`
+est intégré à `docs/` ; son `REFLEXIONS.md` est devenu `docs/reflexions-initiales.md`. Lis-le avant
+de coder. Le code repris garde ses noms français jusqu'au renommage de la phase 1.
 
-| Élément | État |
-|---|---|
-| `src/conditions.ts` | Conditions de rubriques portées depuis Divinum Officium (MIT), logique à trois valeurs : vrai, faux, dépend du jour |
-| `src/textes.ts` | Lecture des fichiers, héritages, renvois `@Fichier:Section:substitutions` |
-| `src/import.ts` | Import vers SQLite, modes public et privé |
-| `src/sources.ts` | Sources et statuts de droits |
-| `donnees/public.sqlite` | 36 982 textes latins, 280 jours de fêtes fixes de 1960 |
-| `donnees/prive.sqlite` | Le même plus 19 891 textes français aux droits mêlés : **jamais diffusé ni committé** |
-| Tests | 6 sur 6 réussis |
+| Élément | Emplacement actuel | État |
+|---|---|---|
+| Conditions de rubriques | `packages/liturgy-engine/src/conditions.ts` | Portées depuis Divinum Officium (MIT), logique à trois valeurs : vrai, faux, dépend du jour |
+| Lecture des fichiers | `packages/content-builder/src/textes.ts` | Héritages, renvois `@Fichier:Section:substitutions` |
+| Import vers SQLite | `packages/content-builder/src/import.ts` | Modes public et privé |
+| Statuts de droits | `packages/content-schema/src/rights-status.ts` | Liste blanche : `libre`, `licence_ouverte` |
+| Fiches de sources | `content/sources/*.json` | `do-latin.json`, `do-francais.json`, `actifs.json` (images) |
+| Divinum Officium épinglé | `packages/content-builder/divinum-officium.json` | Copie dans `.cache/divinum-officium`, ignorée par Git |
+| Base publique | `content/build/public.sqlite`, ignorée par Git | 36 982 textes latins, 280 jours de fêtes fixes de 1960 |
+| Base privée | `content/private/prive.sqlite`, ignorée par Git | Le même plus 19 891 textes français aux droits mêlés : **jamais diffusée ni committée** |
+| Tests du socle | `packages/liturgy-engine/test/`, `packages/content-builder/test-contenu/` | Repris en Vitest, tous réussis |
+
+Scripts npm, à la racine : `npm run contenu:sources` (copie de Divinum Officium),
+`npm run contenu:construire` (base publique ; `-- --prive` pour la base privée),
+`npm run test:contenu` et `npm run verifier-droits`. Détails dans `docs/architecture.md`.
 
 Fidélité mesurée face au moteur Perl de Divinum Officium, sur les propres et les communs, aux
 espaces près : **31 366 sections identiques sur 31 374 comparables**. Les 8 écarts : 6 dans des
-propres locaux, 2 de mise en forme.
+propres locaux, 2 de mise en forme. Détails dans `docs/fidelite.md`.
 
 **Ce que cela ne prouve pas :**
 - la fidélité au livre imprimé de 1962 ;

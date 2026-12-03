@@ -1,0 +1,19 @@
+# Réglages communs des éditeurs. Prettier lit aussi ce fichier.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Deux espaces en fin de ligne forcent un retour à la ligne en Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+# Windows PowerShell 5.1 lit un script sans BOM comme de l'ANSI : les accents seraient abîmés.
+[*.ps1]
+charset = utf-8-bom
+end_of_line = crlf

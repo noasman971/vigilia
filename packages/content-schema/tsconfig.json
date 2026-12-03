@@ -1,0 +1,5 @@
+{
+  // Pas de types Node : ce paquet sert aussi à l'app et au site.
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "test"]
+}

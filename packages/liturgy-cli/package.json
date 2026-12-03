@@ -1,0 +1,19 @@
+{
+  "name": "@vigilia/liturgy-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ligne de commande pour tester le moteur liturgique sans interface.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "bin": {
+    "liturgy-cli": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --dir test",
+    "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli.ts"
+  }
+}

@@ -1,0 +1,16 @@
+# Fichiers .md rédigés à la main : Prettier ne les reformate pas.
+**/*.md
+
+# Copies, bases et sorties générées.
+.cache
+content/build
+content/private
+node_modules
+package-lock.json
+apps/mobile/.expo
+
+# Fichiers générés par Expo (« expo start », « expo prebuild ») : ignorés par apps/mobile/.gitignore,
+# que Prettier ne lit pas (il ne lit que le .gitignore de la racine).
+apps/mobile/expo-env.d.ts
+apps/mobile/android
+apps/mobile/ios

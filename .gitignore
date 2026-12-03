@@ -3,20 +3,38 @@ node_modules/
 .cache/
 
 # Bases générées : reconstruites par l'import, jamais versionnées.
+# Motifs alignés sur verifier-droits (DATABASE_FILE_PATTERN) et sur le garde-fou de la CI.
 *.sqlite
+*.sqlite3
 *.sqlite-*
+*.sqlite3-*
 *.db
+*.db3
+*.db-*
+*.db3-*
+*.s3db
+*.sl3
 
 # Textes aux droits non clarifiés : jamais dans le dépôt.
 content/private/
 
-# Builds et outils
+# Base publique produite par « npm run contenu:construire ».
+content/build/
+
+# Builds et outils. Pas de « build/ » générique : il masquerait un dossier source du même nom,
+# que verifier-droits ne verrait pas non plus.
 dist/
-build/
+/apps/*/build/
+/packages/*/build/
 .expo/
 web-build/
 coverage/
 *.tsbuildinfo
+.eslintcache
+
+# Journaux
+npm-debug.log*
+*.log
 
 # Système et éditeurs
 .DS_Store
@@ -25,7 +43,7 @@ desktop.ini
 .vscode/
 .idea/
 
-# Secrets
+# Secrets : variables, clés, certificats, identifiants d'EAS, jetons npm.
 .env
 .env.*
 !.env.example
@@ -33,4 +51,9 @@ desktop.ini
 *.jks
 *.p8
 *.p12
+*.key
+*.pem
 *.mobileprovision
+credentials.json
+credentials/
+.npmrc
