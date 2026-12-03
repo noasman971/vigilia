@@ -72,15 +72,14 @@ déclarées, npm en installe d'autres versions, dont un second React : `npx expo
 
 - `npm run typecheck` et `npm run lint`, app comprise : code 0.
 - `npx expo export --platform android` réussit (bundle Hermes, dans un dossier temporaire).
-- `npx expo-doctor` : 20 contrôles sur 20 réussis (relevé par la relecture, pas relancé ensuite).
+- `npx expo-doctor` : 20 contrôles sur 20 réussis.
+- `npx expo install --check` : dépendances à jour.
 - `npx expo config --type public` : SDK 58.0.0, plateformes iOS et Android, `allowBackup` à `false`,
   quatre permissions bloquées.
+- Ouverture réelle sur Android (AVD Pixel_9, Android 16) dans Expo Go 58.0.6, thèmes clair et sombre,
+  sans erreur JavaScript (3 décembre 2026).
 
 ## À vérifier
 
-- Ouverture réelle sur Android dans Expo Go, thèmes clair et sombre. L'AVD Pixel_9 (Android 16) démarre,
-  mais Expo Go n'y est pas installé : son installation est un téléchargement, à faire avec l'accord du
-  propriétaire.
 - Résolution par Metro des imports `.ts` et du champ `exports` des paquets `@vigilia/*` (supposée, pas
   testée : l'app n'importe encore aucun paquet).
-- `npx expo install --check`.

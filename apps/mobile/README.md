@@ -33,10 +33,15 @@ L'app vide n'utilise que des modules inclus dans **Expo Go**. Pour l'ouvrir :
 Plus tard, l'app utilisera des modules natifs absents d'Expo Go (SQLite chiffré, MMKV…). Il faudra alors un
 **build de développement** (`expo-dev-client`, construit par EAS Build ou `npx expo run:android`).
 
-État au 3 décembre 2026 : l'AVD `Pixel_9` (Android 16) démarre, mais Expo Go n'y est pas installé.
-L'installer est un téléchargement (Play Store, ou `npm run android`, qui propose de le télécharger) :
-il se fait avec l'accord du propriétaire. **L'ouverture de l'app n'est donc pas encore vérifiée**, ni en
-thème clair ni en thème sombre. Noter ici la version d'Expo Go utilisée une fois le test fait.
+**Vérifié le 3 décembre 2026** sur l'AVD `Pixel_9` (Android 16), avec Expo Go **58.0.6** :
+- `npm run android -w @vigilia/mobile` construit le bundle (1 282 modules) et ouvre l'écran d'accueil ;
+- thème clair, puis thème sombre (`adb shell cmd uimode night yes`) : le texte et le fond suivent le système,
+  sans rechargement ;
+- aucune erreur JavaScript dans Metro ni dans `logcat`.
+
+Expo Go a été installé depuis sa publication officielle
+(`github.com/expo/expo-go-releases`, `Expo-Go-58.0.6.apk`, 224 216 011 octets). Son SHA-256 est égal à celui
+publié par GitHub (`d15a4e02…0fb8`), et l'APK est signé par Expo (« Exponent JS »).
 
 ## Configuration (`app.json`)
 

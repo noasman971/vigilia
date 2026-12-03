@@ -7,7 +7,7 @@ du contenu par le propriétaire. Rien n'est publié ni soumis sans son accord ex
 
 | Étape | Outil | État |
 |---|---|---|
-| App vide, phase 0 | Expo Go (SDK 58) : `npm run android -w @vigilia/mobile` | **À vérifier** : pas encore ouverte. L'AVD `Pixel_9` démarre, mais Expo Go n'y est pas installé (téléchargement à faire avec l'accord du propriétaire). Bundle Android produit par `npx expo export --platform android` |
+| App vide, phase 0 | Expo Go (SDK 58) : `npm run android -w @vigilia/mobile` | **Vérifié** : ouverte dans Expo Go 58.0.6 sur l'AVD `Pixel_9` (Android 16), thèmes clair et sombre. Bundle Android produit par `npx expo export --platform android` |
 | Build de développement | `expo-dev-client`, par EAS Build ou `npx expo run:android` | À venir, dès qu'un module natif absent d'Expo Go arrive |
 | Android local | Gradle, avec `JAVA_HOME` sur un JDK 17 ou plus | Sur la machine actuelle, `java` du PATH est une 1.8 : `JAVA_HOME` doit pointer vers un JDK récent |
 | iOS | EAS Build, dans le cloud (pas de Mac) | Demande un compte Apple Developer. **iOS n'est pas testé** |

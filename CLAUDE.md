@@ -11,14 +11,12 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 **Phase en cours : 0 (fondations)**, branche `feature/phase-0-fondations`. Ne pas commencer la phase 1
 sans la validation du propriétaire.
 
-Reste à vérifier pour clore la phase 0 :
-
-- le premier passage de la CI sur GitHub : la branche est poussée et une PR vers `main` est ouverte ;
-- l'ouverture de l'app dans Expo Go sur Android, thèmes clair et sombre : l'AVD `Pixel_9` démarre, mais
-  Expo Go n'y est pas installé (téléchargement à faire avec l'accord du propriétaire).
+Tout est vérifié ; la phase 0 attend la relecture et le merge de la PR `noasman971/vigilia#1` par le
+propriétaire. CI verte sur GitHub au premier passage (jobs « Qualité » et « Contenu », 3 décembre 2026).
 
 Vérifié en local : toutes les commandes de la phase, `expo export --platform android`,
-`expo install --check` et `expo-doctor` (20/20). `npm audit --omit=dev` signale 3 alertes modérées
+`expo install --check`, `expo-doctor` (20/20), et l'ouverture de l'app dans Expo Go 58.0.6 sur l'AVD
+`Pixel_9`, thèmes clair et sombre. `npm audit --omit=dev` signale 3 alertes modérées
 (`minimatch` via `@expo/fingerprint`, dans `expo`) : sous le seuil `high` de la CI, correctif
 seulement par un retour à Expo 52.
 
@@ -126,6 +124,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Java** : `java` sur le PATH est une 1.8. Un JDK 21 est installé (Temurin dans
   `C:\Program Files\Eclipse Adoptium\`, et le `jbr` d'Android Studio). Gradle lit `JAVA_HOME` : il doit
   désigner un JDK 17 ou plus.
+- **Disque C: presque plein** (0,9 Go libres le 3 décembre 2026, 5,6 Go après le déplacement de l'AVD).
+  L'émulateur refuse alors de démarrer (« not enough disk space »). L'AVD `Pixel_9` est donc sur D:
+  (`D:\Android\avd\Pixel_9.avd`, désigné par `path=` dans `%USERPROFILE%\.android\avd\Pixel_9.ini`).
+  L'APK d'Expo Go 58.0.6 est gardé dans `D:\Android\telechargements\expo-go-58.0.6\`. Préférer D: pour
+  tout gros fichier.
 - **OneDrive** : le dépôt est dans OneDrive ; `node_modules` et `.cache` y sont synchronisés. Verrous
   de fichiers (EPERM) possibles. Le déplacer hors de OneDrive (par exemple `C:\dev\vigilia`) est conseillé.
 - **npm et `--`** : `npm run contenu:construire -- --prive`. Sans `--`, npm prend `--prive` pour lui.

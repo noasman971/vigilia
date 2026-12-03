@@ -20,8 +20,8 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 - La base latine se construit : 36 982 textes, 280 jours de fêtes fixes de 1960.
 - Le moteur du calendrier n'existe pas encore (phase 2).
 - L'app n'affiche qu'un écran « Application en construction ».
-- Reste à vérifier pour clore la phase : la CI sur GitHub (rien n'est encore poussé) et l'ouverture de
-  l'app sur Android (Expo Go à installer dans l'émulateur).
+- L'app s'ouvre sur Android dans Expo Go, en thème clair et en thème sombre (vérifié sur émulateur).
+- La CI passe sur GitHub. La phase attend sa validation.
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
 
