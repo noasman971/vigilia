@@ -1,10 +1,15 @@
 # Intégration continue de Vigilia.
 #
-# - « qualite » : types, lint, format, tests, droits (licences des dépendances comprises) et alertes
-#   de sécurité. Sans base de contenu ni Divinum Officium, comme « npm test » en local.
-# - « contenu » : récupère les dossiers publics de Divinum Officium au commit épinglé, construit la
-#   base publique et la teste. Ni le français de Divinum Officium ni la base privée (« --prive ») ne
-#   passent par ici : leurs droits ne sont pas clarifiés.
+# - « quality » (affiché « Qualité ») : types, lint, format, tests, droits (licences des dépendances
+#   comprises) et alertes de sécurité. Sans base de contenu ni Divinum Officium, comme « npm test ».
+# - « content » (affiché « Contenu ») : récupère les dossiers publics de Divinum Officium au commit
+#   épinglé, construit la base publique, la teste, puis compare ses textes au moteur Perl de Divinum
+#   Officium. Ni le français de Divinum Officium ni la base privée (« --prive ») ne passent par ici :
+#   leurs droits ne sont pas clarifiés.
+#
+# Les noms affichés (« Qualité », « Contenu ») sont ceux à rendre obligatoires sur main quand la
+# protection de branche sera disponible (indisponible pour ce dépôt privé avec l'offre gratuite).
+# Ne pas les changer sans mettre à jour cette protection, si elle existe.
 #
 # Les actions sont épinglées par empreinte de commit : une étiquette comme « v7 » peut être déplacée.
 # Pour les mettre à jour : gh api repos/<action>/git/ref/tags/<étiquette>, puis la version en commentaire.
@@ -26,7 +31,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  qualite:
+  quality:
     name: Qualité
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -49,9 +54,9 @@ jobs:
       # Motifs alignés sur DATABASE_FILE_PATTERN (packages/content-builder/src/rights-verification.ts).
       - name: Vérifie qu'aucune base SQLite n'est versionnée
         run: |
-          bases=$(git ls-files -- '*.sqlite' '*.sqlite3' '*.sqlite-*' '*.sqlite3-*' '*.db' '*.db3' '*.db-*' '*.db3-*' '*.s3db' '*.sl3')
-          if [ -n "$bases" ]; then
-            echo "::error::Base SQLite versionnée, à retirer du dépôt : $bases"
+          databases=$(git ls-files -- '*.sqlite' '*.sqlite3' '*.sqlite-*' '*.sqlite3-*' '*.db' '*.db3' '*.db-*' '*.db3-*' '*.s3db' '*.sl3')
+          if [ -n "$databases" ]; then
+            echo "::error::Base SQLite versionnée, à retirer du dépôt : $databases"
             exit 1
           fi
 
@@ -75,7 +80,7 @@ jobs:
       - name: Vérifie les alertes de sécurité des dépendances
         run: npm audit --omit=dev --audit-level=high
 
-  contenu:
+  content:
     name: Contenu
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -98,9 +103,9 @@ jobs:
       # Sans lui, hashFiles() rendrait une chaîne vide et le cache ne suivrait plus le commit.
       - name: Vérifie le fichier qui épingle Divinum Officium
         run: |
-          fichier=packages/content-builder/divinum-officium.json
-          if [ ! -f "$fichier" ]; then
-            echo "::error::$fichier introuvable : la clé du cache de Divinum Officium en dépend. Mets à jour ci.yml."
+          file=packages/content-builder/divinum-officium.json
+          if [ ! -f "$file" ]; then
+            echo "::error::$file introuvable : la clé du cache de Divinum Officium en dépend. Mets à jour ci.yml."
             exit 1
           fi
 
@@ -118,9 +123,9 @@ jobs:
 
       - name: Vérifie que le français de Divinum Officium n'a pas été récupéré
         run: |
-          for dossier in web/www/missa/Francais web/www/horas/Francais; do
-            if [ -e ".cache/divinum-officium/$dossier" ]; then
-              echo "::error::.cache/divinum-officium/$dossier ne doit pas être récupéré en CI."
+          for folder in web/www/missa/Francais web/www/horas/Francais; do
+            if [ -e ".cache/divinum-officium/$folder" ]; then
+              echo "::error::.cache/divinum-officium/$folder ne doit pas être récupéré en CI."
               exit 1
             fi
           done
@@ -149,3 +154,15 @@ jobs:
 
       - name: Vérifie les droits
         run: npm run verifier-droits
+
+      # Fidélité au moteur Perl de Divinum Officium (ADR 0007, section 6.8) : code 1 s'il reste un écart
+      # non classé ou un classement périmé (tools/reference/classifications.json), ou si un nombre ou
+      # la liste des textes marqués « ⟦manquant » non comparés diffère de
+      # tools/reference/expected-counts.json ; code 2 si la comparaison est impossible
+      # (dont une sortie de Perl vide ou des avertissements de Perl). Perl vient de l'image
+      # ubuntu-latest. Environ 15 s en local.
+      # « --check » n'écrit que summary.json, sans texte ; aucun rapport n'est publié.
+      - name: Compare les textes au moteur Perl de Divinum Officium
+        run: |
+          perl -e 'print "Perl $^V\n"'
+          npm run contenu:comparer -- --check
