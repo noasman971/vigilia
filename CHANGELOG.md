@@ -7,6 +7,124 @@ validée.
 
 ## [Non publié]
 
+Phase 1 : contenu latin et droits. Décisions : ADR 0005 et 0006 acceptées, ADR 0007.
+
+### Ajouté
+
+- Schéma SQLite de la base de contenu, **version 1** (`@vigilia/content-schema`) : tables `metadata`,
+  `sources`, `texts`, `calendar_entries`, vue `text_provenance`, `PRAGMA user_version = 1`. Clé stable
+  `(domain, file, section, variant_condition, language)`, colonnes de relecture par texte (vides),
+  empreinte du contenu (`sha256:…`), commits de Vigilia et de Divinum Officium dans `metadata`.
+- Fiches de sources : champs `digitalFile` (fichier numérique) et `repositoryRightsStatus` (dépôt public,
+  facultatif) ; `assets` réservé au manifeste.
+- `npm run contenu` (et `-- --prive`) : reconstruction en une commande, copie comprise. Rapport de
+  construction à côté de la base (`public-report.json`, `prive-report.json`).
+- Tri du contenu par règles nommées dans `divinum-officium.json` (`exclusions`) : ordinaire de 1970 et
+  variante de 1967, ordinaires d'autres rites, 60 fêtes `Sancti/MM-JJn` de la version « 1960 - 2020
+  USA », sections `Comment`, trois sections en anglais. Chaque élément doit écarter au moins une ligne.
+- Contrôle de langue (64 mots repères anglais, 56 français) dans la construction et dans
+  `verifier-droits`, pour les textes et les titres du calendrier, avec un fichier d'exceptions
+  (`language-check-exceptions.json` : `exceptions` vide, `calendarTitles` avec `05-26` position 1, gardé
+  sans correction). Une exception qui ne vise rien est un problème.
+- Extensions de médias déclarées : `.abc`, `.mscx`, `.mscz`, `.sib`, `.mus`, `.eps`, `.ps`, `.ai`
+  (`DECLARED_MEDIA_EXTENSIONS`), dont des formats texte que le contrôle de l'octet nul ne voyait pas.
+- `verifier-droits` contrôle aussi la base publique : schéma, empreinte, fiches recopiées, exclusions,
+  objets de `sqlite_master` (table, index, vue ou déclencheur en plus, en moins ou différent) et
+  `metadata` (noms exacts ; `schema_version`, `database_kind`, `languages`, `text_count`,
+  `divinum_officium_commit` cohérents avec la base) ; aucune page libre (`freelist_count`), aucun octet
+  après la dernière page.
+- Champs de `divinum-officium.json` : `corpora`, `calendarSourceId`, `includedFolders`, `exclusions` ;
+  `ensureDivinumOfficiumCache` complète une copie à qui manque un dossier public.
+- `tools/reference` (`@vigilia/reference-comparison`), nouveau workspace `tools/*` :
+  - `npm run contenu:comparer` : chaque section face au moteur Perl de Divinum Officium (« Rubrics 1960
+    - 1960 »), par périmètre (ordinaire de la messe, prières communes de l'office, psautier, martyrologe,
+    propres et communs, appendice) ; écarts classés dans `classifications.json` ; `-- --check` pour la CI ;
+  « … is missing! » (`reported-missing-by-reference`) séparé des renvois « @ » non résolus ;
+  - nombres attendus versionnés, `tools/reference/expected-counts.json` : `-- --check` échoue si un
+    nombre change, `-- --update-expected-counts` le réécrit ; sous-compte « identiques sous
+    condition », nombre de textes de Vigilia par statut (`vigiliaTextCounts` : un texte retiré d'une
+    clé que Divinum Officium ne rend pas échoue aussi), et liste des textes non comparés avec la marque
+    ⟦manquant (texte → statut : un échange entre deux textes échoue aussi) ; code 2 si la sortie de Perl est vide, incomplète, ou si un
+    diagnostic de Perl ne vaut pas 0 ;
+  - `npm run contenu:non-regression` : deux bases comparées texte par texte, schéma 0 ou 1.
+- CI : étape `npm run contenu:comparer -- --check` à la fin du job « Contenu ».
+- Dossiers publics : `web/cgi-bin/horas/` et `web/cgi-bin/missa/` (code Perl, MIT).
+- ADR 0007 : schéma définitif, renommage, tri, outil de comparaison.
+
+### Modifié
+
+- Code et données en anglais (ADR 0007, section 1). Restent en français : scripts npm imposés,
+  `--prive`, valeurs de statut, marque `⟦manquant …⟧`, messages.
+  - `liturgy-engine` : `vero` → `evaluateCondition`, `traiterLignes` → `processConditionalLines`, etc. ;
+  - `content-builder` : `textes.ts` → `divinum-officium-corpus.ts`, `import.ts` →
+    `build-content-database.ts` et `content-database-builder.ts`, `verifier-droits.ts` →
+    `verify-rights.ts`, `test-contenu/` → `test-content/` ;
+  - fiches et manifeste : `nom` → `name`, `statut` → `rightsStatus`, etc. ; `actifs.json` →
+    `assets.json` ; `do-francais.json` → `do-french.json` ;
+  - `content-reader` : interface au schéma version 1 (`readMetadata`, `readTextProvenance`).
+- Base publique : **36 661** textes latins au lieu de 36 982 ; les 321 en moins s'expliquent exactement
+  par les exclusions. 200 textes dépendant du jour au lieu de 205 (304 après les renvois gardés, plus
+  bas). Calendrier inchangé (336 lignes, 280 valeurs de `month_day`, dont `01-00`, fête sans date fixe,
+  désormais documentée). Base privée : 19 730 textes français au lieu de 19 891.
+- Section `texte` (fichier sans en-tête) renommée `__preamble`, nom de Divinum Officium (211 sections).
+- Les `id` de `texts` suivent un tri des chemins avec « / », le même sous Windows et Linux.
+- Substitutions des renvois (`@Fichier:Section:s/…/…/`) : sémantique de Perl (saut de ligne final,
+  `$` et `^`, `\w` Unicode, `\l`, `\U`, `\E`). 7 écarts avec Divinum Officium corrigés, 66 textes latins
+  changés (11 dans leur contenu, 55 par des espaces de fin de ligne).
+- **Renvois gardés** (relecture du 4 décembre) : un texte garde son renvoi non développé
+  (`@Fichier:Section[:substitutions]`) et devient dépendant du jour si sa section a des lignes
+  conditionnelles, si la cible a plusieurs variantes, une variante conditionnelle ou des lignes
+  conditionnelles, ou si le commun pascal de l'office change la cible. Avant, la première variante était
+  prise, le commun pascal ignoré, et les renvois développés avant les conditions. 169 textes latins
+  changés, 284 dépendant du jour au lieu de 200.
+- **Seconde relecture des renvois gardés** (4 décembre) :
+  - une cible hors des dossiers lus (`SanctiM/`), fixe et d'une seule ligne, est développée comme en
+    phase 0 : `horas/Sancti/01-06 [Ant Matutinum]` retrouve l'antienne que Divinum Officium rend en
+    1960. Les 12 renvois de plusieurs lignes (`Tempora/Nat07` à `Nat12 [Responsory2]`) restent gardés ;
+  - un renvoi d'une section `Commemoratio…` vers `Octava` ou `Commemoratio`, que `getrefs` résout à
+    l'affichage, est gardé sans la marque `⟦manquant` : 8 textes de `Tempora/Bavaria/Passaviensis` ;
+  - les renvois écrits après une condition (`(feria 2) @:Feria2 Ant 2`) restent non ancrés, comme chez
+    Divinum Officium, et `test:contenu` contrôle leurs cibles ;
+  - face à la base d'avant : 9 textes latins changés, aucun français. Au total, face à la base d'avant
+    les renvois gardés : 176. 292 dépendant du jour ; 11 textes latins avec la marque `⟦manquant` au
+    lieu de 19 ; empreinte `sha256:597321c5…`.
+- **Relecture des corrections** (4 décembre) : dans une section `Commemoratio…` de l'office, un renvoi
+  vers un objet `…Oratio…` (ni « commemoratio » ni « octava ») d'un fichier existant est gardé sans
+  marque, car `getrefs` y écrit à l'affichage antienne, verset, `$Oremus` et oraison
+  (`orationes.pl`, l. 1026-1135) ; la construction n'en gardait que l'oraison. 12 textes latins changés
+  (`Tempora/Epi1-0`, `Pasc3-0`, `Quad5-5Feria`…), 8 français ; 304 dépendant du jour ; empreinte
+  `sha256:1f7470f6…`. Face à la base d'avant les renvois gardés : 188 textes latins changés.
+- **Seconde relecture des corrections** (4 décembre), sans texte changé (empreintes inchangées) : une
+  cible hors de la base faite d'une ligne vide pour Perl (« _ » seul) reste gardée, car elle arrêterait
+  un bloc « versus » ou « omittitur » (`BLANK_LINE_PATTERN`, exporté par `@vigilia/liturgy-engine`) ;
+  un renvoi relatif `@:Oratio` ou `@:Octava` d'une section `Commemoratio…` est traité comme
+  `@Fichier:…`, car `setupstring` l'ancre avant `getrefs`.
+- Git introuvable dans le PATH : le message dit d'installer Git, et non plus de supprimer la copie de
+  Divinum Officium.
+- Fonctions découpées sous 40 lignes (`buildContentDatabase`, `compareContentDatabases`,
+  `processConditionalLines`, `translatePerlPattern`, `renderFidelityMarkdown`, `compare`…), sans
+  changement de sortie ; `describeError` et `describeRepositoryPath` partagés ; limites nommées dans
+  `tools/reference`.
+- `do-latin.json` : note mise à jour (ADR 0006 acceptée, option A), champ `digitalFile`.
+- CI : identifiants de job `quality` et `content` ; noms affichés inchangés.
+- Spécification, section 10 : renvoie à `docs/reflexions-initiales.md` et aux paquets.
+- Spécification, section 2 (hors du périmètre prévu par l'ADR 0007, écart déclaré dans sa section
+  « Application ») : colonne « Emplacement actuel » renommée « Emplacement en fin de phase 0 », et
+  renvoi à l'ADR 0007, section 1.2, pour les nouveaux noms.
+- Documentation : `docs/` (modèle de données, architecture, sources et droits, fidélité, calendrier),
+  README, `CLAUDE.md`, `THIRD_PARTY_LICENSES.md` (règle de `getrefs`, `orationes.pl`).
+
+### Supprimé
+
+- Schéma de la phase 0 (tables `textes`, `calendrier`, noms français) : une base de la phase 0 est
+  refusée par `verifier-droits` et doit être reconstruite.
+- Champs français des fiches et du manifeste (`nom`, `auteurs`, `lien`, `statut`, `preuve`,
+  `relecture`, `actifs`, `chemin`, `origine`…).
+- Scripts npm internes `sources` et `construire` de `@vigilia/content-builder` (remplacés par
+  `contenu:sources` et `contenu:construire`).
+
+## [phase-0] — 2026-12-03
+
 Phase 0 : fondations.
 
 ### Ajouté

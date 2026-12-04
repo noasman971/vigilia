@@ -192,7 +192,10 @@ Le prototype `socle-liturgique/` a été repris dans le monorepo pendant la phas
 est intégré à `docs/` ; son `REFLEXIONS.md` est devenu `docs/reflexions-initiales.md`. Lis-le avant
 de coder. Le code repris garde ses noms français jusqu'au renommage de la phase 1.
 
-| Élément | Emplacement actuel | État |
+Le tableau décrit l'état en fin de phase 0. La phase 1 a renommé ces fichiers en anglais : la
+correspondance est dans `docs/decisions/0007-schema-definitif-du-contenu.md`, section 1.2.
+
+| Élément | Emplacement en fin de phase 0 | État |
 |---|---|---|
 | Conditions de rubriques | `packages/liturgy-engine/src/conditions.ts` | Portées depuis Divinum Officium (MIT), logique à trois valeurs : vrai, faux, dépend du jour |
 | Lecture des fichiers | `packages/content-builder/src/textes.ts` | Héritages, renvois `@Fichier:Section:substitutions` |
@@ -451,7 +454,7 @@ clés. Tu peux préparer des brouillons et des checklists.
 
 ## 10. Pour commencer
 
-1. Lis entièrement ce document, puis `REFLEXIONS.md` et le code de `socle-liturgique/`.
+1. Lis entièrement ce document, puis `docs/reflexions-initiales.md` et le code des paquets décrits en section 2.
 2. Pose-moi les questions qui bloqueraient vraiment les phases 0 à 2 (pas plus de 5), avec ta
    recommandation pour chacune. Pense au missel et au bréviaire de référence, et aux relecteurs.
 3. Vérifie mon environnement (Node, Git, Perl, outils Android) et dis-moi ce qui manque, avec les

@@ -1,40 +1,66 @@
 # @vigilia/content-builder
 
 Construit la base de contenu à partir de Divinum Officium et contrôle les droits. Node seulement.
+Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-definitif-du-contenu.md`.
 
 ## Commandes (à la racine du dépôt)
 
 | Commande | Effet |
 |---|---|
-| `npm run contenu:sources` | Récupère les dossiers publics de Divinum Officium dans `.cache/divinum-officium`, au commit épinglé. Ne fait rien si la copie est déjà prête. |
+| `npm run contenu` | Reconstruction en une commande : récupère la copie si besoin, puis construit `content/build/public.sqlite` et affiche le rapport. |
+| `npm run contenu -- --prive` | Le même avec le français, pour `content/private/prive.sqlite`. Jamais en CI. |
+| `npm run contenu:sources` | Récupère les dossiers publics de Divinum Officium dans `.cache/divinum-officium`, au commit épinglé. Complète une copie à qui manque un dossier, sans rien supprimer. Ne fait rien si la copie est prête. |
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
-| `npm run contenu:construire` | Produit `content/build/public.sqlite` : publiable. |
-| `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` : avec le français aux droits non clarifiés. Exige `contenu:sources -- --prive`. **Jamais diffusée ni versionnée.** |
-| `npm run test:contenu` | Teste la base publique. Échoue si elle n'est pas construite. |
-| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique et les licences des dépendances. |
+| `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
+| `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
+| `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
+| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue) et les licences des dépendances. |
+| `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |
+| `npm run contenu:comparer` | Compare les textes latins de la base au moteur Perl de Divinum Officium. Outil dans `tools/reference`. |
 | `npm test` | Tests unitaires : sans base ni réseau. |
+
+Codes de sortie : 0 succès ; 1 échec, message en français. `verifier-droits`,
+`contenu:non-regression` et `contenu:comparer` rendent 2 si le contrôle est impossible.
 
 `.cache/`, `content/build/` et `content/private/` sont ignorés par Git.
 
-## Divinum Officium épinglé : `divinum-officium.json`
+## Configuration : `divinum-officium.json`
+
+Validée par zod (`divinumOfficiumConfigSchema`). Un champ inconnu ou un doublon arrête tout.
 
 - `repositoryUrl` : dépôt cloné.
 - `commit` : commit épinglé. Pour le changer : modifier ce champ, supprimer `.cache/divinum-officium`,
-  relancer `npm run contenu:sources`, puis reconstruire et comparer les chiffres.
-- `publicSparseCheckoutPaths` : motifs sparse-checkout « no-cone » toujours récupérés. Ce sont les
-  dossiers latins de la messe et de l'office, `horas/Help` (crédits), `Tabulae`, le moteur Perl
-  (`cgi-bin/DivinumOfficium`), `LICENSE` et `README.md`.
-- `privateSparseCheckoutPaths` : le français de la messe et de l'office, récupéré seulement avec
-  `-- --prive`.
+  relancer `npm run contenu`, puis comparer les chiffres.
+- `publicSparseCheckoutPaths` : motifs sparse-checkout « no-cone » toujours récupérés (dossiers latins,
+  `horas/Help`, `Tabulae`, moteur Perl, `LICENSE`, `README.md`, et le code Perl MIT de
+  `web/cgi-bin/horas/` et `web/cgi-bin/missa/`, lu par `tools/reference`).
+- `privateSparseCheckoutPaths` : le français, récupéré seulement avec `-- --prive`.
+- `corpora` : corpus lus, dans l'ordre. `languageFolder` (dossier de Divinum Officium), `language`
+  (code écrit dans la base), `sourceId` (fiche de `content/sources/`). Deux corpus peuvent avoir la
+  même langue ; une fiche ne sert qu'à un corpus. `includedPaths`, facultatif, limite un corpus à
+  certains fichiers.
+- `calendarSourceId` : fiche du calendrier. Elle doit être retenue par la construction.
+- `includedFolders` : dossiers lus dans `missa` et `horas`.
+- `exclusions` : tri du contenu, chaque règle avec sa raison.
+  - `files` : fichiers entiers (`missa/Ordo/OrdoN`) ;
+  - `sectionNames` : sections exclues partout, par leur nom exact (`Comment`) ;
+  - `sections` : une section d'un fichier, toutes variantes comprises.
+
+Les exclusions valent pour toutes les bases et tous les corpus. Priorité du compte : `file`, puis
+`sectionName`, puis `section`. **Chaque élément doit retirer au moins une ligne**, sinon la
+construction échoue (« Exclusion sans effet : … »). Une exclusion retire une ligne, pas un contenu :
+un fichier exclu reste lisible par les renvois `@`.
 
 Téléchargement, dans un dossier absent : `git init`, `git sparse-checkout set --no-cone <dossiers>`,
-`git fetch --depth=1 --filter=blob:none origin <commit>`, puis `git checkout --detach <commit>`.
-Seuls les arbres du commit épinglé et les fichiers des dossiers retenus sont téléchargés : ni
-l'historique, ni les autres langues. Avec `-- --prive` sur une copie publique prête, le script lance
-`git sparse-checkout add` pour le français. Chaque échec de Git est expliqué en français.
+`git fetch --depth=1 --filter=blob:none origin <commit>`, puis `git checkout --detach <commit>`. Ni
+l'historique, ni les autres langues. Copie au bon commit mais incomplète (dossier public ajouté à la
+configuration, ou français pour `--prive`) : `git sparse-checkout add`. Le script s'arrête et dit quoi
+faire, sans rien supprimer, si la copie est à un autre commit ou si `git status` y voit un changement.
 
-Le script s'arrête et dit quoi faire, sans rien supprimer, si la copie est à un autre commit, s'il y
-manque un dossier public, ou si `git status` y voit un fichier modifié, supprimé ou ajouté.
+Git introuvable dans le PATH (état `gitNotFound` de `describeCacheProblem`) : le message dit d'installer
+Git (2.44 ou plus) ou de l'ajouter au PATH, et de **ne pas** supprimer `.cache/divinum-officium`, qui
+n'est pas en cause. Le téléchargement donne le même conseil. Seul un dépôt vraiment illisible
+(`notARepository`) fait conseiller la suppression.
 
 **Piège : téléchargements implicites.** La copie garde GitHub comme « promisor remote ». Une commande
 Git qui lit un fichier absent de la copie (`git ls-files --eol`, `git show`, `git log -p`…) le
@@ -43,49 +69,101 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
 
 ## Construction
 
-`src/import.ts` vient de `socle-liturgique/src/import.ts`, et `src/textes.ts` de
-`socle-liturgique/src/textes.ts`. Leur comportement est inchangé. Seuls les imports, les chemins
-et la lecture des sources ont changé.
+- `src/divinum-officium-corpus.ts` lit les fichiers (héritages, renvois, substitutions, conditions de
+  1960). Sa logique est celle du prototype, sauf :
+  - les substitutions des renvois (3 décembre 2026). Elles suivent la sémantique de Perl
+    (`get_loadtime_inclusion`, `do_inclusion_substitutions`) : saut de ligne final gardé, `$` et `^` de
+    Perl, `\w` Unicode, `\l` et `\U` dans le remplacement, ligne suivante collée si une substitution ôte
+    le saut de ligne. Un motif non pris en charge est refusé et noté au rapport ;
+  - les renvois gardés (4 décembre 2026, plus bas) : `keepRawSection`, `keepRawInclusion`,
+    `isDayDependentInclusion`, `isChangedByPaschalCommon`, `expandOutsideTarget`,
+    `isResolvedByGetrefs`, `isOratioBuiltByGetrefs`. 188 textes latins changés face à la base d'avant
+    les renvois gardés (`0820722c…`).
 
-- Les sources viennent des fiches `content/sources/*.json`, validées par `@vigilia/content-schema`.
-  Une fiche invalide arrête la construction.
-- Base publique : seules les sources au statut `libre` ou `licence_ouverte` y entrent.
-- La construction refuse une copie absente, à un autre commit, modifiée, ou sans les dossiers
-  nécessaires (le français pour `--prive`).
-- Limite : la langue d'un texte vient de son dossier (`Latin` donne `la`). Les dossiers latins
-  contiennent aussi de l'anglais et l'ordinaire de 1970 : voir `docs/modele-de-donnees.md`.
+  Écarts trouvés par `tools/reference` : `docs/fidelite.md`.
+- `src/content-database-builder.ts` écrit la base au schéma version 1 de `@vigilia/content-schema` :
+  sources, textes, calendrier, puis métadonnées (commits, langues, nombre de textes, empreinte du
+  contenu). Une seule transaction ; en cas d'erreur, la base est supprimée.
+- Les sources viennent des fiches `content/sources/*.json`. Une fiche invalide arrête la construction.
+  Base publique : seules les fiches `libre` ou `licence_ouverte` y entrent.
+- Contrôle de langue (`src/language-check.ts`) : chaque texte `la` est comparé à 64 mots repères
+  anglais et 56 français. Les textes déclenchés figurent au rapport ; la construction n'exclut rien
+  d'elle-même. C'est `verifier-droits` qui échoue.
+- Rapport : `public-report.json` ou `prive-report.json`, à côté de la base. Chiffres par corpus,
+  exclusions par règle et par élément, renvois introuvables, textes déclenchés.
 
-Chiffres au commit `12159e71` : 36 982 textes latins (dont 205 dépendant du jour), 19 891 textes
-français dans la base privée, 280 jours au calendrier, 0 substitution refusée.
+Chiffres au commit `12159e71` (vérifiés le 4 décembre 2026) :
 
-## Contrôle des droits : `src/verifier-droits.ts`
+| Base | Textes | Exclus |
+|---|---|---|
+| Publique, `la` | 36 661, dont 304 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
+| Privée, `fr` | 19 730, dont 53 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
+| Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
+
+0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
+`calendarTitles`), 0 substitution refusée. Empreinte du contenu de la base publique :
+`sha256:1f7470f6…`.
+
+Un texte dépendant du jour garde ses renvois non développés (`@Fichier:Section[:substitutions]`) quand
+la cible dépend elle-même du jour : variantes, lignes conditionnelles, commun pascal. Un renvoi écrit
+après une condition (`(feria 2) @:Feria2 Ant 2`) reste tel quel, comme chez Divinum Officium. Deux
+exceptions : une cible hors des dossiers lus (`SanctiM/`) est développée si elle tient en une ligne
+fixe et non vide (« _ » seul compte comme vide) ; dans une section `Commemoratio…` de l'office, un
+renvoi que `getrefs` traite à l'affichage, écrit avec ou sans son fichier (`@:X` vise le fichier de
+la section), est gardé sans marque : vers `Octava` ou `Commemoratio` (résolu par `getrefs`), ou vers un objet
+`…Oratio…` d'un fichier existant (`getrefs` y écrit antienne, verset, `$Oremus` et oraison). Détail :
+`docs/modele-de-donnees.md`.
+
+## Contrôle des droits : `src/verify-rights.ts`
 
 Échoue (code 1, problèmes listés en français) si :
 
 - une fiche de `content/sources/*.json` est invalide, incomplète, ou si son `id` diffère du nom du fichier ;
-- `content/sources/actifs.json` manque, est invalide, ou déclare un fichier absent ;
+- `content/sources/assets.json` manque, est invalide, ou déclare un fichier absent ;
 - un actif déclaré a un statut non publiable, ou son SHA-256 ne correspond plus au fichier ;
 - un fichier suivi ou ajoutable par Git (`git ls-files --cached --others --exclude-standard`) :
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base : par son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et leurs fichiers
     annexes) ou par son en-tête (`SQLite format 3`) ;
   - se trouve sous `content/` sans être une fiche `content/sources/*.json` ou un `README.md` ;
-  - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema` : polices, images, audio,
-    vidéo, partitions, documents) ou un fichier binaire (octet nul dans les 8 000 premiers octets),
-    absent de `actifs.json` ;
-- `content/build/public.sqlite` existe et contient un texte d'une source non publiable (selon sa
-  fiche ou selon la base), sans fiche, ou dans une autre langue que le latin ;
+  - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema`) ou un fichier binaire
+    (octet nul dans les 8 000 premiers octets), absent de `assets.json` ;
+- `content/build/public.sqlite` existe et :
+  - n'est pas au schéma version 1 ;
+  - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
+    ceux d'une base vide créée par `CONTENT_DATABASE_SCHEMA_SQL` ;
+  - garde des pages libres (`PRAGMA freelist_count`) ou des octets après sa dernière page (taille du
+    fichier différente de `page_count` × `page_size`) ;
+  - a une `metadata` incomplète, avec un nom inconnu, ou fausse (`schema_version`, `database_kind` =
+    `public`, `languages`, `text_count`, `divinum_officium_commit`) ;
+  - contient un texte d'une source non publiable (selon sa fiche ou selon la base), sans fiche, ou dans
+    une autre langue que le latin ;
+  - garde une fiche différente de celle du dépôt, ou une empreinte du contenu qui ne correspond plus ;
+  - contient une ligne visée par une règle d'exclusion ;
+  - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
+    exceptions de `language-check-exceptions.json` (`exceptions` pour les textes, `calendarTitles` pour
+    les titres ; une exception qui ne vise rien est aussi un problème) ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).
 
 Code 2 : le contrôle n'a pas pu se faire (Git absent, dossier hors d'un dépôt).
 
+## Non-régression et fidélité : `tools/reference`
+
+Les scripts `contenu:non-regression` et `contenu:comparer` sont dans `tools/reference`
+(`@vigilia/reference-comparison`, voir son README). Ce paquet en fournit les briques :
+`compareContentDatabases` (`src/content-database-comparison.ts`) compare deux bases (schéma 0 de la
+phase 0, ou schéma 1) par la clé `(domain, file, section, variantCondition, language)`. Un texte de la
+référence absent du candidat doit être expliqué par une règle d'exclusion ; sinon il est `missing`. Les
+textes communs doivent être identiques octet pour octet.
+
 ## API
 
-`src/index.ts` expose les briques des scripts : `verifyRights`, `readTextSourceFiles`,
-`loadTextSources`, `ensureDivinumOfficiumCache`, `inspectDivinumOfficiumCache`, `selectSparseCheckoutPaths`,
-`resolveContentPaths`, `checkDependencyLicenses`, `isAcceptedLicenseExpression`, `Corpus` et `analyser`
-(lecture des fichiers de Divinum Officium).
+`src/index.ts` expose les briques des scripts, pour les outils de comparaison (`tools/reference`) :
+`buildContentDatabase`, `buildRepositoryContent`, `DivinumOfficiumCorpus`, `matchExclusionRule`,
+`listExclusionElements`, `checkTextLanguage`, `computeContentFingerprint`, `compareContentDatabases`,
+`readComparableDatabase`, `readDivinumOfficiumConfig`, `ensureDivinumOfficiumCache`, `verifyRights`,
+`resolveContentPaths`, `checkDependencyLicenses`, et leurs types.
 
 ```ts
 import { verifyRights } from '@vigilia/content-builder';
@@ -95,8 +173,13 @@ const { problems } = verifyRights('/chemin/du/depot');
 
 ## Tests
 
-- `test/` (`npm test`) : contrôles de droits, licences des dépendances et copie de Divinum Officium,
-  sur des dépôts Git jetables créés dans le dossier temporaire du système. Le téléchargement y est
-  testé depuis un dépôt local (`file://`), sans réseau : copie publique, ajout du français, copie
-  modifiée. Le téléchargement réel depuis GitHub n'est testé que par le job « Contenu » de la CI.
-- `test-contenu/` (`npm run test:contenu`) : base publique construite.
+- `test/` (`npm test`) : schéma SQLite en mémoire, lecture des fichiers, exclusions, contrôle de
+  langue, empreinte, construction sur une mini-copie, comparaison, contrôles de droits, licences des
+  dépendances et copie de Divinum Officium. Dépôts jetables dans le dossier temporaire du système ;
+  téléchargement testé depuis un dépôt local (`file://`), sans réseau. Le téléchargement réel depuis
+  GitHub n'est testé que par le job « Contenu » de la CI.
+- `test-content/` (`npm run test:contenu`, 12 tests) : base publique construite (chiffres,
+  métadonnées, empreinte, aucune ligne exclue, aucun texte déclenché, renvois gardés et leurs cibles,
+  renvois hors de la base ôtés en 1960, messe du 7 octobre).
+
+Nombres au 4 décembre 2026 : 177 tests dans `test/` (`npm run test -w @vigilia/content-builder`).

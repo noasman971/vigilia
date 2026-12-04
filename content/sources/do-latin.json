@@ -1,11 +1,12 @@
 {
   "id": "do-latin",
-  "nom": "Divinum Officium, textes latins",
-  "auteurs": ["Équipe du projet Divinum Officium (saisie et adaptation des textes)"],
+  "name": "Divinum Officium, textes latins",
+  "authors": ["Équipe du projet Divinum Officium (saisie et adaptation des textes)"],
   "edition": "Dépôt DivinumOfficium/divinum-officium, commit 12159e7156102b5c1aad29c612beab281ea96ec5 (épinglé dans packages/content-builder/divinum-officium.json) : dossiers web/www/missa/Latin, web/www/horas/Latin et web/www/Tabulae/Kalendaria.",
-  "lien": "https://github.com/DivinumOfficium/divinum-officium",
-  "licence": "MIT, Copyright (c) 2026 Divinum Officium",
-  "statut": "licence_ouverte",
-  "preuve": "Fichier LICENSE à la racine du dépôt, au commit épinglé : licence MIT, « Copyright (c) 2026 Divinum Officium ».",
-  "note": "Statut provisoire, repris du prototype socle-liturgique : en attente de la décision du propriétaire (docs/decisions/0006-divinum-officium-reference-latine.md, options A et B). Rien ne se publie tant que le doute demeure. Éditions latines à contrôler avant publication : la fidélité au livre imprimé de 1962 n'est pas prouvée. Selon web/www/horas/Help/credits.html, le latin vient d'abord d'une numérisation du Bréviaire romain de Ratisbonne (1888) par l'University of St Michael's College de Toronto, annoncée pour un usage personnel, éducatif et non commercial, puis a été adapté sur des bréviaires de 1943 à 1962 ; la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval. Les conditions de ces numérisations restent à clarifier. Contenu à trier (vérifié le 3 décembre 2026 dans la base publique) : la langue est donnée par le dossier, pas par le texte. Les dossiers Latin contiennent donc aussi de l'anglais (42 sections Comment ; des leçons comme horas/Sancti/04-23, Lectio94), l'ordinaire de la messe de 1970 (missa/Ordo/OrdoN) et une variante postérieure à 1962 (missa/Ordo/Ordo67), hors des livres de 1962 et non analysés pour les droits. Exclusion prévue en phase 1, après accord du propriétaire."
+  "url": "https://github.com/DivinumOfficium/divinum-officium",
+  "license": "MIT, Copyright (c) 2026 Divinum Officium",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Fichier LICENSE à la racine du dépôt, au commit épinglé : licence MIT, « Copyright (c) 2026 Divinum Officium ».",
+  "digitalFile": "Fichiers texte du dépôt Divinum Officium. Selon web/www/horas/Help/credits.html, le latin vient d'abord d'une numérisation du Bréviaire romain de Ratisbonne (1888) par l'University of St Michael's College de Toronto, annoncée pour un usage personnel, éducatif et non commercial, puis a été adapté sur des bréviaires de 1943 à 1962 ; la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval. Conditions de ces numérisations à clarifier avant toute publication (ADR 0006, option A).",
+  "note": "Statut provisoire, valable pendant le développement, dépôt privé : ADR 0006 acceptée le 3 décembre 2026, option A. Clarification à demander aux mainteneurs de Divinum Officium avant toute publication (courrier du propriétaire). Éditions latines à contrôler avant publication : la fidélité au livre imprimé de 1962 n'est pas prouvée. Tri du contenu appliqué selon l'ADR 0006, option A (détail : ADR 0007, section 4) : la langue vient du dossier, pas du texte ; les règles d'exclusion de packages/content-builder/divinum-officium.json écartent les sections Comment, l'ordinaire de la messe de 1970 (missa/Ordo/OrdoN), sa variante de 1967 (missa/Ordo/Ordo67), les ordinaires d'autres rites, les fêtes de la version « Rubrics 1960 - 2020 USA » (fichiers Sancti/MM-JJn) et trois sections en anglais ; verifier-droits contrôle la langue des textes restants."
 }

@@ -2,45 +2,66 @@ import * as z from 'zod';
 import { RIGHTS_STATUSES } from './rights-status.ts';
 
 /** Identifiant d'une source : minuscules, chiffres et tirets, comme le nom de sa fiche. */
-const SOURCE_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const SOURCE_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * Identifiants interdits aux fiches : `assets` est le manifeste des actifs
+ * (content/sources/assets.json), rangé dans le même dossier.
+ */
+export const RESERVED_SOURCE_IDS: readonly string[] = ['assets'];
 
 const nonEmptyText = () => z.string().trim().min(1);
 
-/** Relecture humaine notée dans une fiche : qui, et quand (AAAA-MM-JJ). */
+/**
+ * Relecture humaine de la **fiche** (analyse des droits) : qui l'a validée, et quand (AAAA-MM-JJ).
+ * Ce n'est pas la relecture des textes, notée texte par texte dans la base.
+ */
 export const sourceReviewSchema = z.strictObject({
-  relecteur: nonEmptyText(),
-  date: z.iso.date(),
+  reviewer: nonEmptyText(),
+  reviewedOn: z.iso.date(),
 });
 
 /**
  * Fiche de droits d'une source de textes (content/sources/<id>.json).
  *
- * Tous les champs sont obligatoires et non vides, sauf `relecture`.
- * Un champ inconnu est refusé, pour attraper les fautes de frappe.
+ * Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus` et `review`.
+ * Un champ inconnu est refusé, pour attraper les fautes de frappe (et les anciens noms français).
  */
 export const textSourceSchema = z.strictObject({
   /** Identifiant stable, égal au nom du fichier sans « .json ». */
-  id: z.string().regex(SOURCE_ID_PATTERN, {
-    error: 'identifiant attendu en minuscules, chiffres et tirets (ex. do-latin)',
-  }),
+  id: z
+    .string()
+    .regex(SOURCE_ID_PATTERN, {
+      error: 'identifiant attendu en minuscules, chiffres et tirets (ex. do-latin)',
+    })
+    .refine((id) => !RESERVED_SOURCE_IDS.includes(id), {
+      error: `identifiant réservé (${RESERVED_SOURCE_IDS.join(', ')}) : il désigne le manifeste des actifs`,
+    }),
   /** Nom lisible de la source. */
-  nom: nonEmptyText(),
+  name: nonEmptyText(),
   /** Auteurs, traducteurs ou projet responsables du texte. */
-  auteurs: z.array(nonEmptyText()).min(1),
+  authors: z.array(nonEmptyText()).min(1),
   /** Édition ou version précise utilisée (date, commit, volume…). */
   edition: nonEmptyText(),
   /** Lien vers la source utilisée. */
-  lien: z.url({ protocol: /^https?$/ }),
+  url: z.url({ protocol: /^https?$/ }),
   /** Licence ou situation juridique, en clair. */
-  licence: nonEmptyText(),
-  /** Statut de droits : seul un statut publiable entre dans la base publique. */
-  statut: z.enum(RIGHTS_STATUSES),
+  license: nonEmptyText(),
+  /** Statut de droits pour l'application : seul un statut publiable entre dans la base publique. */
+  rightsStatus: z.enum(RIGHTS_STATUSES),
+  /**
+   * Statut de droits pour le dépôt public, noté à part (spécification, section 5).
+   * Absent : rien de cette source ne peut être versionné. Contrôlé à partir de la phase 7.
+   */
+  repositoryRightsStatus: z.enum(RIGHTS_STATUSES).optional(),
   /** Où et comment le statut a été établi : fichier de licence, crédits, date de décès… */
-  preuve: nonEmptyText(),
+  proof: nonEmptyText(),
+  /** Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve. */
+  digitalFile: nonEmptyText(),
   /** Remarques utiles : réserves, contrôles restants. */
   note: nonEmptyText(),
-  /** Relecture humaine de la source, si elle a eu lieu. */
-  relecture: sourceReviewSchema.optional(),
+  /** Relecture humaine de la fiche, si elle a eu lieu. */
+  review: sourceReviewSchema.optional(),
 });
 
 /** Fiche de droits d'une source, après validation. */

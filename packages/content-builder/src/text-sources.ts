@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ASSET_MANIFEST_FILE_NAME, validateTextSource, type TextSource } from '@vigilia/content-schema';
+import { describeError } from './errors.ts';
 
 /** Préfixe des messages : les fiches vivent toujours dans content/sources. */
 const SOURCES_LABEL = 'content/sources';
@@ -19,7 +20,7 @@ function readOneSourceFile(directory: string, fileName: string): { source?: Text
     parsed = JSON.parse(readFileSync(join(directory, fileName), 'utf8'));
   } catch (error) {
     return {
-      problems: [`${label} : JSON illisible (${error instanceof Error ? error.message : String(error)}).`],
+      problems: [`${label} : JSON illisible (${describeError(error)}).`],
     };
   }
   const result = validateTextSource(parsed);

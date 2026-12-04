@@ -8,23 +8,45 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase en cours : 0 (fondations)**, branche `feature/phase-0-fondations`. Ne pas commencer la phase 1
-sans la validation du propriétaire.
+**Phase en cours : 1 (contenu latin et droits)**, branche `feature/phase-1-contenu-latin`. Phase 0
+terminée : PR `noasman971/vigilia#1` mergée, tag `phase-0`.
 
-Tout est vérifié ; la phase 0 attend la relecture et le merge de la PR `noasman971/vigilia#1` par le
-propriétaire. CI verte sur GitHub au premier passage (jobs « Qualité » et « Contenu », 3 décembre 2026).
-
-Vérifié en local : toutes les commandes de la phase, `expo export --platform android`,
-`expo install --check`, `expo-doctor` (20/20), et l'ouverture de l'app dans Expo Go 58.0.6 sur l'AVD
-`Pixel_9`, thèmes clair et sombre. `npm audit --omit=dev` signale 3 alertes modérées
-(`minimatch` via `@expo/fingerprint`, dans `expo`) : sous le seuil `high` de la CI, correctif
-seulement par un retour à Expo 52.
+État de la phase 1 (4 décembre 2026) : code, données et documentation faits et committés sur la
+branche (7 commits par domaine ; seul l'état final est vérifié).
+Les 17 remarques de la première relecture, les 23 de la seconde, puis les 6 de la relecture de leurs
+corrections et les 7 de la seconde relecture des corrections, sont traitées (corrigées, ou notées
+ci-dessous). Changements de contenu : **renvois gardés** dans les textes dépendant du jour, puis
+cibles hors de la base développées si elles tiennent
+en une ligne fixe non vide, et renvois résolus par `getrefs` gardés sans marque (`Octava` de Passau, et
+`…:Oratio` des sections `[Commemoratio…]`) (304 dépendant du jour au lieu de 200, 11 textes latins
+avec `⟦manquant`, empreinte `sha256:1f7470f6…`, 188 textes changés ; `docs/fidelite.md`, ADR 0007
+« Application »). `contenu:comparer -- --check` contrôle aussi des nombres attendus (dont les textes
+de Vigilia par statut) et la liste des textes marqués non comparés
+(`tools/reference/expected-counts.json`) ; `verifier-droits`, les objets,
+les métadonnées, les pages libres et la taille du fichier de la base.
+Vérifié en local le 4 décembre : `typecheck`, `lint`, `format:check`, `test` (260 tests),
+`contenu:construire` avec et sans `--prive`, `test:contenu` (12 tests), `verifier-droits`,
+`contenu:comparer -- --check` (code 0), `contenu:non-regression` (code 1 attendu, 249 `changed` ;
+base privée 269).
+Reste : PR, **première exécution de la CI de la phase 1** (étape Perl sur `ubuntu-latest`,
+nombres de `expected-counts.json` sous Linux, `npm ci`), merge, tag `phase-1`. Si `main` porte le tag
+`phase-1`, la phase 1 est terminée : passer à la phase 2 sur une nouvelle branche.
 
 ## Façon de travailler
 
+- **Délégation du 3 décembre 2026.** Le propriétaire a délégué les décisions techniques et le merge :
+  « fais tout attend pas ma relecteure et auto merge les pr ». Donc :
+  - décision technique : choisir l'option recommandée, l'écrire (ADR ou doc) avec ses raisons, avancer ;
+  - PR : on la merge soi-même quand la CI est **verte** (`gh pr checks`), jamais rouge ni en attente ;
+    on tague chaque phase après son merge (`phase-1`, `phase-2`…), et on n'attend pas de relecture ;
+  - **restent à demander au propriétaire** : tout téléchargement de contenu (textes, audio, images,
+    partitions, données), toute question de rubriques, toute question de droits, et ce que liste la
+    section 9 de la spécification (association, banque, comptes, conditions, courriers, relecteurs,
+    mots de passe et clés).
 - Phase par phase (spec, section 7). À la fin : `typecheck`, `lint`, `format:check`, `test`,
-  `verifier-droits` passent ; résumé (ce qui marche, test manuel, ce qui reste) ; **arrêt et attente**.
-- Décision importante non tranchée : **2 options avec une recommandation**, puis demander.
+  `verifier-droits` passent (et, si le contenu change : `contenu`, `test:contenu`, `contenu:comparer`,
+  `contenu:non-regression`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
+- Question réservée au propriétaire : **2 options avec une recommandation**, puis demander.
 - Vérifier versions et API réelles (`npm view`, `node_modules`, `--help`, `npx expo install`,
   `npx expo-doctor`). Ne pas deviner.
 - Distinguer **vérifié**, **supposé**, **pas testé**.
@@ -34,7 +56,8 @@ seulement par un retour à Expo 52.
 
 - **Textes** : n'inventer, ne compléter, ne corriger, ne « moderniser » aucun texte liturgique ou
   biblique. Un texte absent s'affiche absent. Traduction proposée : depuis le latin, marquée `brouillon`,
-  publiée seulement après relecture humaine notée (relecteur, date).
+  publiée seulement après relecture humaine notée (relecteur, date). On choisit seulement ce qui entre
+  dans la base (règles d'exclusion), jamais ce qu'un texte dit.
 - **Rubriques** : ne jamais trancher seul. Citer la règle (*Rubricæ generales* 1960 ou fichier de
   Divinum Officium) et demander.
 - **Droits** : liste blanche `libre`, `licence_ouverte`. Rien sans fiche dans `content/sources/`.
@@ -45,23 +68,25 @@ seulement par un retour à Expo 52.
 - **Jamais versionnés** : bases SQLite, `content/private/`, `content/build/`, `.cache/`, le français de
   Divinum Officium, secrets et clés.
 - **Ce que fait le propriétaire** : association, banque, HelloAsso, rescrit, comptes de stores, conditions,
-  courriers aux ayants droit, relecteurs, mots de passe et clés, publication, merge des PR.
+  courriers aux ayants droit, relecteurs, mots de passe et clés, publication.
 
 ## Architecture
 
-Monorepo npm workspaces (`packages/*`, `apps/*`). Détails : `docs/architecture.md`.
+Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/architecture.md`.
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`vero`, `traiterLignes`) |
-| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL | Fait |
-| `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, droits (Node) | Fait |
-| `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface seule |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) |
+| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1 | Fait |
+| `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
+| `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface au schéma 1, sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Fait |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
 Chaque paquet exporte `./src/index.ts`, sans compilation. Dépendances internes en version `"0.0.0"`.
+Schéma et chiffres de la base : `docs/modele-de-donnees.md` ; décision : ADR 0007.
 
 ## Commandes (racine)
 
@@ -69,48 +94,62 @@ Chaque paquet exporte `./src/index.ts`, sans compilation. Dépendances internes 
 npm install                              # une fois ; recrée les liens node_modules/@vigilia/*
 npm run typecheck | lint | format | format:check | test
 npm run verifier-droits                  # code 1 : problème ; code 2 : contrôle impossible
+npm run contenu                          # copie si besoin, puis content/build/public.sqlite et son rapport
+npm run contenu -- --prive               # le même avec le français : content/private/prive.sqlite
 npm run contenu:sources                  # .cache/divinum-officium au commit épinglé, sans le français (réseau)
 npm run contenu:sources -- --prive       # ajoute le français, pour la base privée (réseau)
-npm run contenu:construire               # content/build/public.sqlite
+npm run contenu:construire               # content/build/public.sqlite ; ne télécharge jamais
 npm run contenu:construire -- --prive    # content/private/prive.sqlite (le « -- » est nécessaire)
 npm run test:contenu                     # exige la base publique
+npm run contenu:comparer                 # base publique face au moteur Perl de DO (tools/reference) ; -- --check en CI
+npm run contenu:comparer -- --update-expected-counts   # réécrit tools/reference/expected-counts.json ; relire le diff
+npm run contenu:non-regression           # deux bases texte par texte (--reference, --candidate, --output)
 npm run android -w @vigilia/mobile       # Expo Go ; poser $env:EXPO_NO_TELEMETRY = "1" avant
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 ```
 
 Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paquet>`.
-`npm test` n'exige jamais la base ni le réseau.
+`npm test` n'exige jamais la base, le réseau ni Perl.
 
 ## Emplacement des données
 
 | Quoi | Où | Git |
 |---|---|---|
-| Commit épinglé de Divinum Officium | `packages/content-builder/divinum-officium.json` | suivi |
+| Commit épinglé, corpus, dossiers lus, règles de tri | `packages/content-builder/divinum-officium.json` | suivi |
+| Exceptions au contrôle de langue | `packages/content-builder/language-check-exceptions.json` | suivi |
+| Classement des écarts avec DO | `tools/reference/classifications.json` | suivi |
+| Nombres attendus de la comparaison (sans texte) | `tools/reference/expected-counts.json` | suivi |
 | Copie de Divinum Officium | `.cache/divinum-officium` (ne pas la modifier à la main) | ignoré |
-| Fiches de sources, manifeste des actifs | `content/sources/*.json` | suivi |
-| Base publique | `content/build/public.sqlite` | ignoré |
-| Base privée (français) | `content/private/prive.sqlite` | ignoré, jamais diffusé |
+| Fiches de sources, manifeste des actifs | `content/sources/*.json` (`do-latin`, `do-french`, `assets.json`) | suivi |
+| Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
+| Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
+| Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
+| Rapports de comparaison | `.cache/reference/fidelity/`, `.cache/reference/non-regression/` | ignoré |
 | Schéma SQL | `packages/content-schema/src/database-schema.ts` | suivi |
 
 ## Conventions
 
 - **Git** : jamais sur `main` ; branches `feature/`, `fix/`, `content/`, `docs/`, `refactor/`, `test/`,
-  `chore/` ; Conventional Commits avec le pourquoi ; PR claire, CI verte, **ne jamais merger soi-même** ;
-  un tag par phase validée ; `CHANGELOG.md` à jour. Dépôt privé jusqu'à validation des droits.
-- **Langue** : code et identifiants en anglais ; commentaires et `.md` en français, phrases courtes.
-  Le code repris du prototype (`conditions.ts`, `textes.ts`, `import.ts`) garde ses noms français
-  jusqu'à la phase 1.
+  `chore/` ; Conventional Commits avec le pourquoi ; PR claire ; merge par soi-même seulement avec la
+  CI verte (délégation ci-dessus) ; un tag par phase ; `CHANGELOG.md` à jour. Pas de hook pre-commit :
+  la CI est le garde-fou (décidé le 3 décembre 2026). Dépôt privé jusqu'à validation des droits.
+- **Langue** : code, identifiants, champs JSON, tables et colonnes en anglais ; commentaires et `.md` en
+  français, phrases courtes. Restent en français : scripts npm imposés (`verifier-droits`,
+  `contenu:…`, `test:contenu`), option `--prive`, valeurs de statut (`libre`, `licence_ouverte`,
+  `a_clarifier`, `autorisation_requise`), marque `⟦manquant …⟧`, `prive.sqlite`, messages affichés.
 - **Nommage** : verbe + complément (`computeEasterDate`), booléens en question (`isPaschaltide`), types
   métier précis (`LiturgicalDay`). Termes latins gardés quand ils sont précis.
 - **TypeScript** : `strict`, pas de `any`, imports relatifs en `.ts`, `import type`, ni `enum` ni
   `namespace` ni propriétés de paramètre. TSDoc sur le public. Pas de `Date` avec heure dans le moteur.
-- **Tests** : Vitest. `test/` sans base ; `packages/content-builder/test-contenu/` avec la base.
+- **Tests** : Vitest. `test/` sans base ; `packages/content-builder/test-content/` avec la base.
 - **Format** : Prettier, sauf les `.md` (écrits à la main). Lancer `npm run format` après avoir écrit
   un `package.json`.
-- **Lint** : config racine pour `packages/*` ; `apps/mobile` a la sienne et son script `lint`.
+- **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.
 - **Médias** : toute image, police, audio, vidéo, partition, document ou fichier binaire entre dans
-  `content/sources/actifs.json`, avec un statut publiable et son SHA-256. Sous `content/`, seules les
-  fiches `content/sources/*.json` sont admises.
+  `content/sources/assets.json`, avec un statut publiable et son SHA-256. Sous `content/`, seules les
+  fiches `content/sources/*.json` (et les `README.md`) sont admises.
+- **Schéma** : une base de contenu n'est jamais migrée, elle est reconstruite. Changer le schéma : ADR,
+  `CONTENT_DATABASE_SCHEMA_VERSION` + 1, lecteurs, `docs/modele-de-donnees.md`, tests, dans la même PR.
 
 ## Pièges rencontrés
 
@@ -121,6 +160,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   par `MSYS_NO_PATHCONV=1`. Les scripts npm ne sont pas touchés (ils appellent Git depuis Node).
 - **Antislashs** : certains outils réduisent `\\` en `\` dans les commandes. Écrire les fichiers qui en
   contiennent avec l'outil d'écriture de fichiers, pas avec un heredoc.
+- **`\uXXXX` dans un fichier écrit par l'outil d'écriture** : il devient le caractère lui-même. Écrire
+  `String.fromCharCode(0x…)`.
 - **Java** : `java` sur le PATH est une 1.8. Un JDK 21 est installé (Temurin dans
   `C:\Program Files\Eclipse Adoptium\`, et le `jbr` d'Android Studio). Gradle lit `JAVA_HOME` : il doit
   désigner un JDK 17 ou plus.
@@ -150,33 +191,116 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   npm installe un second React. Après tout ajout : `npx expo install <paquet>`, puis `npx expo-doctor`.
 - **Sauvegarde Android** : Expo met `allowBackup` à `true` par défaut ; `app.json` le met à `false`
   (données sensibles). `VIBRATE` est bloquée : à rétablir en phase 6 pour le chapelet.
+- **Perl** : celui de Git pour Windows (5.38, `<Git>\usr\bin\perl.exe`) est dans le PATH de Git Bash,
+  pas dans celui de PowerShell ; `tools/reference` le trouve par `git --exec-path`. Sa sortie fait
+  environ 14 Mo : la lire en flux (`spawn`), jamais par `execFileSync` (tampon de 1 Mio).
+- **Perl et JavaScript dans les substitutions de DO** : un texte inclus finit par un saut de ligne ;
+  `$` sans `/m` vaut aussi avant lui ; `\w` de JavaScript est ASCII. `divinum-officium-corpus.ts` traduit
+  les motifs (`translatePerlPattern`). Un motif non pris en charge est refusé et noté au rapport.
+- **`setupstring` supprime `__preamble`** (psaumes, ordinaire) : le rappeler avec `'resolve@' => 0`.
+  Divinum Officium affiche d'ailleurs ces fichiers par `do_read`, pas par `setupstring`.
+- **Non-régression par défaut** : la référence est la base de la phase 0. Depuis la correction des
+  substitutions et les renvois gardés, `npm run contenu:non-regression` rend 1 avec 249 `changed`
+  (66 + 188, 5 textes touchés deux fois ; base privée : 269, dont 20 français) : attendu. Avant un
+  changement de contenu, copier la base courante et la passer en `--reference`.
+- **`expected-counts.json`** : un changement de contenu voulu fait échouer `contenu:comparer -- --check`
+  (code 1) si un nombre de la comparaison bouge, ou si un texte marqué non comparé entre, sort ou change
+  de statut. Relancer `-- --update-expected-counts` (base publique seulement), relire le diff, le
+  justifier dans le commit. La liste est un objet (clé → statut), pas un tableau : Prettier remet un
+  tableau court sur une ligne, et `format:check` échouerait après la mise à jour.
+- **Rapports dans `.cache/reference/`** : ils contiennent des textes. Pour un essai, écrire ailleurs
+  (`--output`) plutôt que d'écraser la dernière mesure.
+- **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,
+  vérifié le 3 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier
+  `gh pr checks` avant tout merge.
+- **`python3` dans Git Bash** ne rend pas la main (alias du Microsoft Store, **supposé**) : écrire les
+  scripts jetables en Node.
 - **Restaurer un fichier par Git** (`git restore`, `git checkout -- …`) : demander d'abord au propriétaire,
   surtout pour `PROMPT_CLAUDE_CODE.md`, son document.
+- **`String.prototype.replace` dans un script jetable** : `$&`, `` $` `` et `$'` du texte de
+  remplacement sont interprétés (un fichier a été abîmé ainsi). Écrire `s.replace(a, () => b)`.
+- **Renvois gardés** : dans un texte `is_day_dependent = 1`, une ligne `@Fichier:Section[:subs]` est un
+  renvoi à résoudre le jour connu (`docs/modele-de-donnees.md`). Ne jamais appliquer
+  `processConditionalLines` à un `__preamble`. DO résout les renvois imbriqués avec le nom du fichier
+  **le plus externe** (`$fname` de `setupstring`) : c'est lui qui décide du commun pascal (test
+  `/C[123]/` : `C10` à `C12Q` comptent aussi).
+- **Renvoi après une condition** (`(feria 2) @:Feria2 Ant 2`) : DO ne l'ancre pas (`SetupString.pl`,
+  l. 353-358) et le résout dans le fichier de la ligne. Ne pas l'ancrer à la construction.
+- **Développer un renvoi dans une section à conditions** change la portée des conditions (« sed » n'ôte
+  que la ligne qui précède). Seule une cible fixe d'une ligne **non vide** peut l'être
+  (`expandOutsideTarget`) : une ligne vide ou « _ » seul (`BLANK_LINE_PATTERN`) arrête un bloc
+  « versus » ou « omittitur », le renvoi non.
+- **Renvoi relatif dans une section `[Commemoratio…]`** : `setupstring_parse_file` ancre `@:X` au
+  fichier lu (`SetupString.pl`, l. 352-357) avant `getrefs`. Pour les règles de `getrefs`, `@:X` et
+  `@Fichier:X` sont le même renvoi (`isReadByGetrefs`).
+- **Statut `unresolved-by-reference`** : donné « quel que soit notre côté ». Il a caché 7 marques
+  `⟦manquant` de Passau (la 8e était `absent-from-reference`) et 12 commémoraisons dont la base ne
+  gardait que l'oraison (`@Fichier:Oratio`, que `getrefs` complète d'une antienne et d'un verset). Les
+  deux règles de `getrefs` les ont corrigées. La liste des marques non comparées (`summary.json`,
+  `expected-counts.json`) rend maintenant visible le premier genre de cas, pas le second (texte sans
+  marque) : relire le code de DO pour tout renvoi que `setupstring` laisse en « @ ». Le côté Vigilia
+  de ces clés n'est vu que par `vigiliaTextCounts` de `expected-counts.json` (un texte retiré y fait
+  échouer `--check`).
 
-## Dette connue (phase 1)
+## Dette connue
 
-- Champs de données créés en phase 0 en français : fiches (`nom`, `auteurs`, `edition`, `lien`, `statut`,
-  `preuve`, `relecture`, `relecteur`), manifeste (`actifs.json`, `actifs`, `chemin`, `origine`, `licence`,
-  `statut`, `sha256`), et les aides ajoutées à `import.ts` (`lireOuArreter`, `sansFiche`, `retenues`,
-  `arreter`). À renommer en anglais avec le schéma définitif, ou à justifier par une ADR validée.
-- Tri du contenu « latin » : anglais (`Comment`, quelques leçons) et ordinaire de 1970 (`Ordo/OrdoN`,
-  `Ordo/Ordo67`) dans la base publique. Voir l'ADR 0006.
-- Brouillons de comparaison du prototype dans `.cache/brouillons/` (non versionnés) : point de départ
-  de `tools/reference/`. Voir `docs/fidelite.md`.
+- Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés
+  (`horas/Sancti/Bavaria/06-05` `[Officium]` et `[Rank]`, `horas/Sancti/Brasilia/07-09-ReginaPacis`
+  `[Rank]`) : une section propre sous condition masque la section héritée, il manque la variante de
+  repli. Le même défaut touche **26 clés** : 24 de `horas/Commune/Votiva/V4` (« nisi tempore paschali »,
+  parent `Tempora/Pasc2-3`), `Sancti/Bavaria/06-05 [Officium]`, `Sancti/aliquibus locis/10-11 [Lectio8]`
+  (« feria 1 »). Liste dans `docs/fidelite.md`. Statuts : 24 comparées sans jour et comptées
+  identiques (dans les 36 197 et les 25 « identiques sous condition »), 1 dépendant du jour
+  (`V4 [Versum Tertia]`), 1 classée (`Bavaria/06-05 [Officium]`). Seuls les écarts `different` se
+  classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
+  des lignes à la base).
+- Renvois gardés (190 textes, 311 lignes) : à résoudre par le moteur de la phase 2 (variante,
+  conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition). 12 visent
+  `SanctiM/01-07`, hors des dossiers lus (`Tempora/Nat07` à `Nat12 [Responsory2]`) : `(sed rubrica
+  1960)` les ôte toujours en 1960 (testé). 22 se résolvent à l'affichage, selon l'heure (`getrefs`,
+  phase 2 ou 5) : 10 vers `Octava` (Passau) et 12 `@Fichier:…Oratio…` des sections `[Commemoratio…]`
+  (antienne « Ant $ind », verset « Versum $ind », `$Oremus`, oraison ; `orationes.pl`, l. 1026-1135).
+  Le repli messe ↔ office (26 textes que DO dit « is missing! ») n'est pas comparé.
+- Base privée, non traité : `horas/Sancti/01-06 [Ant Matutinum]` (fr) garde
+  `⟦manquant SanctiM/01-06:AntMatutinumM⟧` (pas de `Francais/SanctiM/01-06`). Phase 7.
+- Calendrier, phase 2 : la ligne `01-00` (`Sancti/01-00`, « Sanctissimi Nominis Iesu »,
+  `Kalendaria/1939.txt` l. 3) n'est pas une date, mais la convention de DO pour une fête sans date
+  fixe. La placer comme DO : pour 1960, `Tabulae/Transfer/a.txt` à `g.txt` mettent `Tempora/Nat2-0` (dont
+  `Sancti/01-00` hérite) au 2, 3, 4 ou 5 janvier selon la lettre dominicale (lu, non exécuté ;
+  `docs/calendrier.md`). Le jour retenu reste une question au propriétaire.
+- `contenu:comparer` : les messages de Perl sur la sortie d'erreur autres que les diagnostics ne font
+  pas échouer ; avec `--check`, `report.md` et `differences.json` restent ceux de la mesure précédente.
+- 366 textes identiques à DO aux espaces près, pas à l'octet : lignes vides que `$InclusionRegex` de DO
+  avale avant un renvoi. Documenté, non reproduit.
+- Calendrier : `rank` brut, dont ` Mart"` (`11-11`) ; titre `05-26` position 1 en anglais, gardé par une
+  exception (`calendarTitles`). Phase 2.
+- Lignes conditionnelles des psaumes et de l'ordinaire : comment DO les affiche (`do_read`) reste à
+  établir. Phase 2. D'ici là, jamais `processConditionalLines` sur un `__preamble`.
+- Base privée : la règle `sections` de `horas/Sancti/04-23 [Lectio94]` retire aussi la leçon française
+  (perte écrite dans l'ADR 0007, section 4.3). Champ `language` par règle : phase 7.
+- Schéma version 1 sans tables de transfert ni `Tabulae/Tempora` : version 2 en phase 2.
+- Fichiers techniques gardés dans la base (`Psalterium/tts`, `Revtrans`, `Common/Translate`,
+  `Psalterium/Comment`) : usage à voir en phases 3 et 5.
+- Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.
+- Pas testé : `npm ci` après les changements de la phase 1, téléchargement réel depuis GitHub, CI de la
+  phase 1.
 
-## Décisions ouvertes (à soumettre au propriétaire)
+## Décisions ouvertes (au propriétaire)
 
-- `PROMPT_CLAUDE_CODE.md`, section 2 : réécrite pendant la phase 0 sans validation, et la section 10
-  renvoie encore à `socle-liturgique/`. (A) le propriétaire la restaure (`git restore PROMPT_CLAUDE_CODE.md`) ;
-  (B) il valide la réécriture et la ligne « Lis entièrement ce document… » de la section 10 est mise à jour.
-- ESLint 9 (recommandé) ou 10 : `docs/decisions/0005-monorepo-npm-workspaces.md`.
-- Droits des numérisations du latin, et tri du contenu (anglais, ordinaire de 1970) :
-  `docs/decisions/0006-divinum-officium-reference-latine.md` (**proposée**).
-- Pas de version web de l'app (appliqué) ; outil de test de l'app (phase 3) : `docs/decisions/0001-expo-typescript.md`.
-- Français de Divinum Officium hors de la CI : appliqué (dossiers privés récupérés par `-- --prive`), à valider.
-- Node de la CI : `.nvmrc` fixé à 22.14.0 (appliqué) ; une matrice 22.x reste possible. Vérifications
-  obligatoires sur `main`.
-- Hook pre-commit qui lance `verifier-droits` (`simple-git-hooks` ou `husky`) : proposé, non installé.
+- Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
+  avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
+- Rubriques relevées par la comparaison, non tranchées : « non rubrica 1960 » (notre moteur : dépend du
+  jour ; DO : toujours faux ; 10 clés) ; sens de la condition « (196) » sans sujet
+  (`horas/Sancti/Brasilia/07-09-ReginaPacis`).
+- Rubriques relevées par la seconde relecture, non tranchées : les commémoraisons de
+  `Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29` à `Nat31`) s'appliquent-elles en 1960 ? À quel jour
+  placer « 01-00 » (Sanctissimi Nominis Iesu) en 1960 (`docs/calendrier.md`) ?
+- Questions de la spec : missel et bréviaire de référence, relecteurs, propres diocésains (les propres
+  locaux de DO sont gardés en attendant), nom définitif.
 - Dépôt dans OneDrive : le déplacer, par exemple dans `C:\dev\vigilia` (bases et `.cache` y sont
   synchronisés dans le cloud).
-- Questions de la spec : missel et bréviaire de référence, relecteurs, propres diocésains, nom définitif.
+- Protection de `main` : demande GitHub Pro ou un dépôt public (compte du propriétaire).
+
+Décisions techniques à prendre dans leur phase (déléguées) : outil de test de l'app (phase 3, ADR 0001),
+matrice Node 22.x en CI (optionnelle ; `.nvmrc` fixe 22.14.0), forme des variantes de repli (les 3 écarts
+non corrigés de `docs/fidelite.md` et les 26 clés masquées).

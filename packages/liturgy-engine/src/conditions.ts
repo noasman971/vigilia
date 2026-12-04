@@ -1,21 +1,23 @@
 // Conditions des fichiers Divinum Officium, d'après SetupString.pl (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 // Logique à trois valeurs : `null` = dépend du jour, à décider dans l'app.
+// Les noms suivent ceux de SetupString.pl (entre parenthèses quand ils diffèrent).
 
 /** Résultat d'une condition : vrai, faux, ou `null` si la réponse dépend du jour. */
-export type Verite = boolean | null;
+export type ConditionTruth = boolean | null;
 
 /** Version des rubriques par défaut, au format de Divinum Officium : celles de 1960. */
-export const VERSION = 'Rubrics 1960 - 1960';
+export const DEFAULT_RUBRICS_VERSION = 'Rubrics 1960 - 1960';
 
 /**
  * Ce que le jour sait des sujets d'une condition. Un sujet absent donne une valeur inconnue.
- * `version` : version des rubriques (`VERSION` par défaut).
- * `sujets` : valeurs des sujets du jour, par exemple `{ tempore: 'Paschæ' }`.
+ * `rubricsVersion` : version des rubriques (`DEFAULT_RUBRICS_VERSION` par défaut).
+ * `subjects` : valeurs des sujets du jour, par exemple `{ tempore: 'Paschæ' }`.
  */
-export type Contexte = { version?: string; sujets?: Record<string, string> };
+export type ConditionContext = { rubricsVersion?: string; subjects?: Record<string, string> };
 
-const SUJETS = new Set([
+/** Sujets connus d'une condition (Perl `%subjects`). */
+const CONDITION_SUBJECTS = new Set([
   'rubricis',
   'rubrica',
   'tempore',
@@ -33,167 +35,235 @@ const SUJETS = new Set([
   'tonus',
   'toni',
 ]);
-const STATIQUES = new Set(['rubricis', 'rubrica', 'communi']);
 
-const PREDICATS: Record<string, (s: string) => boolean> = {
-  tridentina: (s) => /Trident/.test(s),
-  monastica: (s) => /Monastic/.test(s),
-  innovata: (s) => /2020 USA|NewCal/i.test(s),
-  innovatis: (s) => /2020 USA|NewCal/i.test(s),
-  paschali: (s) => /Paschæ|Ascensionis|Octava Pentecostes/i.test(s),
-  'post septuagesimam': (s) => /Septua|Quadra|Passio/i.test(s),
-  prima: (s) => s === '1',
-  secunda: (s) => s === '2',
-  tertia: (s) => s === '3',
-  longior: (s) => s === '1',
-  brevior: (s) => s === '2',
-  'summorum pontificum': (s) => /194[2-9]|195[45]|196/.test(s),
-  feriali: (s) => /feria|vigilia/i.test(s),
-  'in solemnitatibus': (s) => /solemnis|resurrectionis/i.test(s),
-  'in hieme': (s) => /hieme|Adventus|Nativitatis|Epiphani|gesimæ|Passionis/i.test(s),
-  'in æstate': (s) => !/hieme|Adventus|Nativitatis|Epiphani|gesimæ|Passionis/i.test(s),
+/** Sujets dont la valeur est la version des rubriques, connue sans le jour. */
+const RUBRICS_VERSION_SUBJECTS = new Set(['rubricis', 'rubrica', 'communi']);
+
+/** Prédicats nommés (Perl `%predicates`). */
+const NAMED_PREDICATES: Record<string, (value: string) => boolean> = {
+  tridentina: (value) => /Trident/.test(value),
+  monastica: (value) => /Monastic/.test(value),
+  innovata: (value) => /2020 USA|NewCal/i.test(value),
+  innovatis: (value) => /2020 USA|NewCal/i.test(value),
+  paschali: (value) => /Paschæ|Ascensionis|Octava Pentecostes/i.test(value),
+  'post septuagesimam': (value) => /Septua|Quadra|Passio/i.test(value),
+  prima: (value) => value === '1',
+  secunda: (value) => value === '2',
+  tertia: (value) => value === '3',
+  longior: (value) => value === '1',
+  brevior: (value) => value === '2',
+  'summorum pontificum': (value) => /194[2-9]|195[45]|196/.test(value),
+  feriali: (value) => /feria|vigilia/i.test(value),
+  'in solemnitatibus': (value) => /solemnis|resurrectionis/i.test(value),
+  'in hieme': (value) => /hieme|Adventus|Nativitatis|Epiphani|gesimæ|Passionis/i.test(value),
+  'in æstate': (value) => !/hieme|Adventus|Nativitatis|Epiphani|gesimæ|Passionis/i.test(value),
 };
 
-function terme(t: string, ctx: Contexte): Verite {
+function evaluateConditionTerm(term: string, context: ConditionContext): ConditionTruth {
   // « split » rend toujours au moins un élément : la valeur par défaut ne sert qu'au typage.
-  const [premier = '', ...reste] = t.trim().split(/\s+/);
-  let sujet = premier;
-  let predicat = reste.join(' ');
-  if (!predicat) {
-    predicat = sujet;
-    sujet = '';
+  const [firstWord = '', ...otherWords] = term.trim().split(/\s+/);
+  let subject = firstWord;
+  let predicate = otherWords.join(' ');
+  if (!predicate) {
+    predicate = subject;
+    subject = '';
   }
-  if (sujet && !SUJETS.has(sujet.toLowerCase())) {
-    predicat = `${sujet} ${predicat}`;
-    sujet = '';
+  if (subject && !CONDITION_SUBJECTS.has(subject.toLowerCase())) {
+    predicate = `${subject} ${predicate}`;
+    subject = '';
   }
-  sujet = (sujet || 'tempore').toLowerCase();
-  const valeur = STATIQUES.has(sujet) ? (ctx.version ?? VERSION) : ctx.sujets?.[sujet];
-  if (valeur === undefined) return null;
-  const f = PREDICATS[predicat.toLowerCase()];
-  return f ? f(valeur) : new RegExp(predicat, 'iu').test(valeur);
+  subject = (subject || 'tempore').toLowerCase();
+  const value = RUBRICS_VERSION_SUBJECTS.has(subject)
+    ? (context.rubricsVersion ?? DEFAULT_RUBRICS_VERSION)
+    : context.subjects?.[subject];
+  if (value === undefined) return null;
+  const namedPredicate = NAMED_PREDICATES[predicate.toLowerCase()];
+  return namedPredicate ? namedPredicate(value) : new RegExp(predicate, 'iu').test(value);
 }
 
 /**
- * Évalue une condition de Divinum Officium, par exemple « rubrica 196 aut tempore paschali ».
+ * Évalue une condition de Divinum Officium, par exemple « rubrica 196 aut tempore paschali »
+ * (Perl `vero`).
  * @param condition Texte de la condition, sans parenthèses.
- * @param ctx Version des rubriques et sujets connus du jour.
- * @returns `true` ou `false`, ou `null` si la réponse dépend d'un sujet du jour absent de `ctx`.
+ * @param context Version des rubriques et sujets connus du jour.
+ * @returns `true` ou `false`, ou `null` si la réponse dépend d'un sujet du jour absent de `context`.
  */
-export function vero(condition: string, ctx: Contexte = {}): Verite {
-  const c = condition.trim();
-  if (!c) return true;
-  let total: Verite = false;
-  for (const branche of c.split(/\baut\b/)) {
-    let nie = false;
-    let v: Verite = true;
-    for (const m of branche.split(/\b(et|nisi)\b/)) {
-      if (m === 'nisi') {
-        nie = true;
+export function evaluateCondition(condition: string, context: ConditionContext = {}): ConditionTruth {
+  const trimmedCondition = condition.trim();
+  if (!trimmedCondition) return true;
+  let result: ConditionTruth = false;
+  for (const alternative of trimmedCondition.split(/\baut\b/)) {
+    let isNegated = false;
+    let alternativeTruth: ConditionTruth = true;
+    for (const part of alternative.split(/\b(et|nisi)\b/)) {
+      if (part === 'nisi') {
+        isNegated = true;
         continue;
       }
-      if (m === 'et' || !m.trim()) continue;
-      const x = terme(m, ctx);
-      if (x === null) {
-        v = null;
+      if (part === 'et' || !part.trim()) continue;
+      const termTruth = evaluateConditionTerm(part, context);
+      if (termTruth === null) {
+        alternativeTruth = null;
         continue;
       }
-      if (x === nie) {
-        v = false;
+      if (termTruth === isNegated) {
+        alternativeTruth = false;
         break;
       }
     }
-    if (v === true) return true;
-    if (v === null) total = null;
+    if (alternativeTruth === true) return true;
+    if (alternativeTruth === null) result = null;
   }
-  return total;
+  return result;
 }
 
-const POIDS: Record<string, number> = { sed: 1, vero: 1, atque: 2, attamen: 3, si: 0, deinde: 1 };
-const ARRIERE = new Set(['sed', 'vero', 'atque', 'attamen']);
-const PORTEE = String.raw`(?:\bloco\s+(?:hu[ij]us\s+versus|horum\s+versuum)\b)?\s*(?:\b(?:(?:dicitur|dicuntur)(?:\s+semper)?|(?:h[io]c\s+versus\s+)?omittitur|(?:(?:hæc|haec|hi)\s+versus\s+)?omittuntur)\b)?`;
-/** Motif d'une condition entre parenthèses, avec son mot de liaison et sa portée. */
-export const COND = String.raw`\(\s*((?:sed|vero|atque|attamen|si|deinde)\b)*(.*?)(${PORTEE})?\s*\)`;
-const LIGNE_COND = new RegExp(`^\\s*${COND}\\s*(.*)$`, 'i');
-const VIDE = /^\s*_?\s*$/;
-const NULLE = 0,
-  LIGNE = 1,
-  BLOC = 2,
-  NID = 3;
+/** Force des mots de liaison (Perl `%stopword_weights`). */
+const STOPWORD_WEIGHTS: Record<string, number> = {
+  sed: 1,
+  vero: 1,
+  atque: 2,
+  attamen: 3,
+  si: 0,
+  deinde: 1,
+};
+/** Mots de liaison qui portent en arrière (Perl `%backscoped_stopwords`). */
+const BACKSCOPED_STOPWORDS = new Set(['sed', 'vero', 'atque', 'attamen']);
+/** Portée d'une condition (Perl `$scope_regex`). */
+const SCOPE_PATTERN = String.raw`(?:\bloco\s+(?:hu[ij]us\s+versus|horum\s+versuum)\b)?\s*(?:\b(?:(?:dicitur|dicuntur)(?:\s+semper)?|(?:h[io]c\s+versus\s+)?omittitur|(?:(?:hæc|haec|hi)\s+versus\s+)?omittuntur)\b)?`;
+/** Motif d'une condition entre parenthèses, avec son mot de liaison et sa portée (Perl `$conditional_regex`). */
+export const CONDITIONAL_PATTERN = String.raw`\(\s*((?:sed|vero|atque|attamen|si|deinde)\b)*(.*?)(${SCOPE_PATTERN})?\s*\)`;
+const CONDITIONAL_LINE_PATTERN = new RegExp(`^\\s*${CONDITIONAL_PATTERN}\\s*(.*)$`, 'i');
+/**
+ * Ligne vide pour les conditions (Perl `$blankline_regex`) : rien, des espaces, ou « _ » seul. Elle
+ * ferme un bloc : la portée « versus » ou « omittitur » d'une condition s'y arrête.
+ */
+export const BLANK_LINE_PATTERN = /^\s*_?\s*$/;
+const SCOPE_NULL = 0,
+  SCOPE_LINE = 1,
+  SCOPE_CHUNK = 2,
+  SCOPE_NEST = 3;
+const COND_NOT_YET_AFFIRMATIVE = 0,
+  COND_AFFIRMATIVE = 1,
+  COND_DUMMY_FRAME = 2;
+
+/** Cadre d'une condition : état (affirmatif ou non, cadre factice) et portée vers l'avant. */
+type ConditionalFrame = [
+  typeof COND_NOT_YET_AFFIRMATIVE | typeof COND_AFFIRMATIVE | typeof COND_DUMMY_FRAME,
+  number,
+];
 
 /**
- * Applique les conditions « (sed rubrica …) » à une suite de lignes, comme SetupString.pl.
- * @param lignes Lignes brutes d'une section.
- * @param ctx Version des rubriques et sujets connus du jour.
- * @returns Les lignes retenues, et `dynamique: true` si une condition dépend du jour.
+ * Portées d'une condition, d'après ses mots (Perl : `$backscope`, `$forwardscope`).
+ * @param stopword Mot d'appui (« sed », « vero »…), en minuscules.
+ * @param scope Mots de portée (« omittitur », « dicuntur »…), vide s'il n'y en a pas.
  */
-export function traiterLignes(
-  lignes: string[],
-  ctx: Contexte = {},
-): { lignes: string[]; dynamique: boolean } {
-  type Cadre = [0 | 1 | 2, number]; // 0 non satisfait, 1 satisfait, 2 factice
-  const sortie: string[] = [];
-  let pile: Cadre[] = [[1, NID]];
-  const bornes: number[] = [-1];
-  let dynamique = false;
-  for (let ligne of lignes) {
-    const m = LIGNE_COND.exec(ligne);
-    if (m) {
-      const mot = (m[1] ?? '').toLowerCase(),
-        portee = m[3] ?? '';
-      const force = POIDS[mot] ?? 0;
-      const r = vero(m[2] ?? '', ctx);
-      if (r === null) dynamique = true;
-      const resultat = r === true;
-      const arriere = /versuum|omittuntur/i.test(portee)
-        ? NID
-        : /versus|omittitur/i.test(portee)
-          ? BLOC
-          : !/semper/i.test(portee) && ARRIERE.has(mot)
-            ? LIGNE
-            : NULLE;
-      let avant = /omittitur|omittuntur/i.test(portee)
-        ? NULLE
-        : /dicuntur/i.test(portee)
-          ? arriere === BLOC
-            ? BLOC
-            : NID
-          : arriere === BLOC || arriere === NID
-            ? BLOC
-            : LIGNE;
-      let ok = resultat;
-      ligne = m[4] ?? '';
-      const dern = bornes.length - 1;
-      if (pile[pile.length - 1]![0] === 1 || force >= dern) {
-        if (force >= dern) pile = [];
-        else if (force >= dern - (pile.length - 1)) pile.length = Math.max(0, dern - force);
-        if (resultat) {
-          const mur = dern >= force ? bornes[force]! : -1;
-          if (arriere === LIGNE) {
-            if (sortie.length - 1 > mur) sortie.pop();
-          } else if (arriere === BLOC) {
-            while (sortie.length - 1 > mur && !VIDE.test(sortie[sortie.length - 1]!)) sortie.pop();
-            while (sortie.length - 1 > mur && VIDE.test(sortie[sortie.length - 1]!)) sortie.pop();
-          } else if (arriere === NID) sortie.length = Math.min(sortie.length, mur + 1);
-        }
-        if (avant === NULLE) {
-          avant = NID;
-          ok = true;
-        }
-        if (ok) for (let i = 0; i <= force; i++) bornes[i] = sortie.length - 1;
-        while (force < bornes.length - 1 - (pile.length - 1) - 1) pile.push([2, avant]);
-        pile.push([ok ? 1 : 0, avant]);
-      }
-      if (!ligne) continue;
-    }
-    ligne = ligne.replace(/^~/, '');
-    if (pile[pile.length - 1]![0] === 1) sortie.push(ligne);
-    while (pile[pile.length - 1]![1] === LIGNE || (pile[pile.length - 1]![1] === BLOC && VIDE.test(ligne))) {
-      do {
-        pile.pop();
-      } while (pile.length && pile[pile.length - 1]![0] === 2);
-      if (!pile.length) pile.push([1, NID]);
-    }
+function readConditionalScopes(
+  stopword: string,
+  scope: string,
+): { backwardScope: number; forwardScope: number } {
+  const backwardScope = /versuum|omittuntur/i.test(scope)
+    ? SCOPE_NEST
+    : /versus|omittitur/i.test(scope)
+      ? SCOPE_CHUNK
+      : !/semper/i.test(scope) && BACKSCOPED_STOPWORDS.has(stopword)
+        ? SCOPE_LINE
+        : SCOPE_NULL;
+  const forwardScope = /omittitur|omittuntur/i.test(scope)
+    ? SCOPE_NULL
+    : /dicuntur/i.test(scope)
+      ? backwardScope === SCOPE_CHUNK
+        ? SCOPE_CHUNK
+        : SCOPE_NEST
+      : backwardScope === SCOPE_CHUNK || backwardScope === SCOPE_NEST
+        ? SCOPE_CHUNK
+        : SCOPE_LINE;
+  return { backwardScope, forwardScope };
+}
+
+/** Retire de `output` ce que vise une condition vraie, vers l'arrière, sans passer `fence`. */
+function removeBackwardScope(output: string[], backwardScope: number, fence: number): void {
+  if (backwardScope === SCOPE_LINE) {
+    if (output.length - 1 > fence) output.pop();
+  } else if (backwardScope === SCOPE_CHUNK) {
+    while (output.length - 1 > fence && !BLANK_LINE_PATTERN.test(output[output.length - 1]!)) output.pop();
+    while (output.length - 1 > fence && BLANK_LINE_PATTERN.test(output[output.length - 1]!)) output.pop();
+  } else if (backwardScope === SCOPE_NEST) output.length = Math.min(output.length, fence + 1);
+}
+
+/** Ferme les cadres dont la portée s'arrête à cette ligne (ligne, ou bloc fini par une ligne vide). */
+function closeExpiredFrames(frames: ConditionalFrame[], line: string): void {
+  while (
+    frames[frames.length - 1]![1] === SCOPE_LINE ||
+    (frames[frames.length - 1]![1] === SCOPE_CHUNK && BLANK_LINE_PATTERN.test(line))
+  ) {
+    do {
+      frames.pop();
+    } while (frames.length && frames[frames.length - 1]![0] === COND_DUMMY_FRAME);
+    if (!frames.length) frames.push([COND_AFFIRMATIVE, SCOPE_NEST]);
   }
-  return { lignes: sortie, dynamique };
+}
+
+/** État du traitement des lignes : lignes retenues, cadres ouverts, bornes par force de mot. */
+type ConditionalState = { output: string[]; frames: ConditionalFrame[]; fences: number[] };
+
+/**
+ * Applique une ligne de condition au traitement (Perl : corps de `if ($line =~ /$conditional_regex/)`).
+ * @param truth Valeur de la condition pour le jour.
+ */
+function applyCondition(
+  state: ConditionalState,
+  stopword: string,
+  scope: string,
+  truth: ConditionTruth,
+): void {
+  const { output, fences } = state;
+  const strength = STOPWORD_WEIGHTS[stopword] ?? 0;
+  const isTrue = truth === true;
+  const scopes = readConditionalScopes(stopword, scope);
+  let { forwardScope } = scopes;
+  let isAffirmative = isTrue;
+  const lastFence = fences.length - 1;
+  if (state.frames[state.frames.length - 1]![0] !== COND_AFFIRMATIVE && strength < lastFence) return;
+  if (strength >= lastFence) state.frames = [];
+  else if (strength >= lastFence - (state.frames.length - 1))
+    state.frames.length = Math.max(0, lastFence - strength);
+  if (isTrue)
+    removeBackwardScope(output, scopes.backwardScope, lastFence >= strength ? fences[strength]! : -1);
+  if (forwardScope === SCOPE_NULL) {
+    forwardScope = SCOPE_NEST;
+    isAffirmative = true;
+  }
+  if (isAffirmative) for (let i = 0; i <= strength; i++) fences[i] = output.length - 1;
+  while (strength < fences.length - 1 - (state.frames.length - 1) - 1)
+    state.frames.push([COND_DUMMY_FRAME, forwardScope]);
+  state.frames.push([isAffirmative ? COND_AFFIRMATIVE : COND_NOT_YET_AFFIRMATIVE, forwardScope]);
+}
+
+/**
+ * Applique les conditions « (sed rubrica …) » à une suite de lignes, comme SetupString.pl
+ * (Perl `process_conditional_lines`).
+ * @param lines Lignes brutes d'une section.
+ * @param context Version des rubriques et sujets connus du jour.
+ * @returns Les lignes retenues, et `isDayDependent: true` si une condition dépend du jour.
+ */
+export function processConditionalLines(
+  lines: string[],
+  context: ConditionContext = {},
+): { lines: string[]; isDayDependent: boolean } {
+  const state: ConditionalState = { output: [], frames: [[COND_AFFIRMATIVE, SCOPE_NEST]], fences: [-1] };
+  let isDayDependent = false;
+  for (let line of lines) {
+    const match = CONDITIONAL_LINE_PATTERN.exec(line);
+    if (match) {
+      const truth = evaluateCondition(match[2] ?? '', context);
+      if (truth === null) isDayDependent = true;
+      applyCondition(state, (match[1] ?? '').toLowerCase(), match[3] ?? '', truth);
+      line = match[4] ?? '';
+      if (!line) continue;
+    }
+    line = line.replace(/^~/, '');
+    if (state.frames[state.frames.length - 1]![0] === COND_AFFIRMATIVE) state.output.push(line);
+    closeExpiredFrames(state.frames, line);
+  }
+  return { lines: state.output, isDayDependent };
 }

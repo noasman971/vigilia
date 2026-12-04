@@ -10,5 +10,8 @@
   },
   "scripts": {
     "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@vigilia/content-schema": "0.0.0"
   }
 }

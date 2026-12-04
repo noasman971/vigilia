@@ -9,6 +9,9 @@
  * - public : latin, tables, crédits, moteur Perl, licence. Récupéré par défaut, et en CI ;
  * - privé : le français, aux droits non clarifiés. Récupéré seulement sur demande (« --prive »).
  *
+ * Le même fichier divinum-officium.json décrit aussi la construction : corpus lus, dossiers,
+ * fiche du calendrier et règles de tri du contenu (ADR 0007, section 4).
+ *
  * Piège : la copie garde Divinum Officium comme « promisor remote ». Une commande Git qui lit un
  * fichier absent de la copie le télécharge sans prévenir. Les lectures de ce module passent donc
  * GIT_NO_LAZY_FETCH=1 (Git 2.44 ou plus) ; à la main : « git --no-lazy-fetch … ».
@@ -16,7 +19,12 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { validateWithSchema } from '@vigilia/content-schema';
+import {
+  SOURCE_ID_PATTERN,
+  TEXT_DOMAINS,
+  isRepositoryRelativePath,
+  validateWithSchema,
+} from '@vigilia/content-schema';
 import * as z from 'zod';
 
 const GIT_COMMIT_PATTERN = /^[0-9a-f]{40}$/;
@@ -30,8 +38,80 @@ const sparsePathsSchema = z.array(
   }),
 );
 
-/** Contenu de divinum-officium.json. */
-export const divinumOfficiumConfigSchema = z.strictObject({
+const nonEmptyText = () => z.string().trim().min(1);
+
+/** Domaine en tête d'un chemin de contenu : « missa/ » ou « horas/ ». */
+const CONTENT_PATH_DOMAIN_PATTERN = new RegExp(`^(?:${TEXT_DOMAINS.join('|')})/`);
+
+/**
+ * Dit si un chemin désigne un fichier de Divinum Officium au format « domaine/chemin » :
+ * « missa/Ordo/OrdoN », « horas/Sancti/04-23 ». Avec « / », sans « .txt », sensible à la casse.
+ * @param path Chemin à contrôler.
+ */
+export function isContentPath(path: string): boolean {
+  return (
+    CONTENT_PATH_DOMAIN_PATTERN.test(path) &&
+    isRepositoryRelativePath(path) &&
+    path.split('/').length >= 2 &&
+    !/\.txt$/i.test(path)
+  );
+}
+
+const contentPathSchema = z.string().refine(isContentPath, {
+  error: 'chemin attendu sous la forme « missa/Dossier/Fichier » ou « horas/… », avec « / », sans « .txt »',
+});
+
+/** Nom de section : au moins un caractère, sans « trim » (une section s'appelle « [ ] »). */
+const sectionNameSchema = z.string().min(1);
+
+const corpusSchema = z.strictObject({
+  /** Dossier de langue de Divinum Officium (« Latin », « Francais »). */
+  languageFolder: z.string().regex(/^[A-Za-z-]+$/, {
+    error: 'nom de dossier attendu en lettres et tirets (ex. Latin)',
+  }),
+  /** Code de langue écrit dans la base (« la », « fr »). */
+  language: z.string().regex(/^[a-z]{2,3}$/, { error: 'code de langue attendu (ex. la, fr)' }),
+  /** Fiche de la source (content/sources/<id>.json). */
+  sourceId: z.string().regex(SOURCE_ID_PATTERN, {
+    error: 'identifiant de fiche attendu en minuscules, chiffres et tirets (ex. do-latin)',
+  }),
+  /** Facultatif : seuls ces fichiers, ou ceux placés dessous, sont lus. */
+  includedPaths: z.array(contentPathSchema).min(1).optional(),
+});
+
+const folderListSchema = z
+  .array(z.string().regex(/^[^/\\]+$/, { error: 'nom de dossier attendu, sans « / »' }))
+  .min(1);
+
+const exclusionsSchema = z.strictObject({
+  /** Fichiers entiers exclus. */
+  files: z.array(z.strictObject({ reason: nonEmptyText(), paths: z.array(contentPathSchema).min(1) })),
+  /** Sections exclues dans tous les fichiers, par leur nom exact. */
+  sectionNames: z.array(z.strictObject({ reason: nonEmptyText(), names: z.array(sectionNameSchema).min(1) })),
+  /** Sections exclues d'un fichier, toutes variantes comprises. */
+  sections: z.array(
+    z.strictObject({ reason: nonEmptyText(), path: contentPathSchema, section: sectionNameSchema }),
+  ),
+});
+
+type DuplicateCheck = {
+  values: string[];
+  describe: (value: string) => string;
+  path: (index: number) => (string | number)[];
+};
+
+function addDuplicateIssues(check: DuplicateCheck, context: z.core.$RefinementCtx): void {
+  const seen = new Set<string>();
+  check.values.forEach((value, index) => {
+    if (seen.has(value)) {
+      context.addIssue({ code: 'custom', path: check.path(index), message: check.describe(value) });
+    }
+    seen.add(value);
+  });
+}
+
+/** Champs de divinum-officium.json, avant le contrôle des doublons. */
+const divinumOfficiumConfigFieldsSchema = z.strictObject({
   /** Dépôt à cloner. */
   repositoryUrl: z.url(),
   /** Empreinte complète du commit épinglé. */
@@ -42,18 +122,126 @@ export const divinumOfficiumConfigSchema = z.strictObject({
   publicSparseCheckoutPaths: sparsePathsSchema.min(1),
   /** Dossiers aux droits non clarifiés, récupérés seulement pour la base privée. */
   privateSparseCheckoutPaths: sparsePathsSchema,
+  /** Corpus lus par la construction, dans cet ordre : dossier de langue, langue, fiche. */
+  corpora: z.array(corpusSchema).min(1),
+  /** Fiche du calendrier (Tabulae/Kalendaria) : elle doit être retenue par la construction. */
+  calendarSourceId: z.string().regex(SOURCE_ID_PATTERN, {
+    error: 'identifiant de fiche attendu en minuscules, chiffres et tirets (ex. do-latin)',
+  }),
+  /** Dossiers lus dans chaque domaine, dans cet ordre. */
+  includedFolders: z.strictObject({ missa: folderListSchema, horas: folderListSchema }),
+  /** Règles de tri du contenu (ADR 0007, section 4). */
+  exclusions: exclusionsSchema,
 });
 
-/** Configuration de la copie de Divinum Officium. */
+/** Champs de divinum-officium.json. */
+type DivinumOfficiumConfigFields = z.infer<typeof divinumOfficiumConfigFieldsSchema>;
+
+/** Doublons dans les corpus : fiche utilisée deux fois, chemin cité deux fois. */
+function addCorpusDuplicateIssues(config: DivinumOfficiumConfigFields, context: z.core.$RefinementCtx): void {
+  addDuplicateIssues(
+    {
+      values: config.corpora.map((corpus) => corpus.sourceId),
+      describe: (sourceId) => `fiche utilisée par deux corpus : ${sourceId}`,
+      path: (index) => ['corpora', index, 'sourceId'],
+    },
+    context,
+  );
+  config.corpora.forEach((corpus, corpusIndex) =>
+    addDuplicateIssues(
+      {
+        values: corpus.includedPaths ?? [],
+        describe: (path) => `chemin cité deux fois : ${path}`,
+        path: (index) => ['corpora', corpusIndex, 'includedPaths', index],
+      },
+      context,
+    ),
+  );
+}
+
+/** Doublons dans les règles de tri : fichier ou nom de section exclus deux fois. */
+function addExclusionDuplicateIssues(
+  config: DivinumOfficiumConfigFields,
+  context: z.core.$RefinementCtx,
+): void {
+  const filePaths = config.exclusions.files.flatMap((group, groupIndex) =>
+    group.paths.map((path, index) => ({
+      path,
+      location: ['exclusions', 'files', groupIndex, 'paths', index],
+    })),
+  );
+  addDuplicateIssues(
+    {
+      values: filePaths.map((entry) => entry.path),
+      describe: (path) => `fichier exclu deux fois : ${path}`,
+      path: (index) => filePaths[index]!.location,
+    },
+    context,
+  );
+  const names = config.exclusions.sectionNames.flatMap((group, groupIndex) =>
+    group.names.map((name, index) => ({
+      name,
+      location: ['exclusions', 'sectionNames', groupIndex, 'names', index],
+    })),
+  );
+  addDuplicateIssues(
+    {
+      values: names.map((entry) => entry.name),
+      describe: (name) => `nom de section exclu deux fois : « ${name} »`,
+      path: (index) => names[index]!.location,
+    },
+    context,
+  );
+}
+
+/** Doublons dans les règles « sections » : la même section exclue deux fois. */
+function addSectionDuplicateIssues(
+  config: DivinumOfficiumConfigFields,
+  context: z.core.$RefinementCtx,
+): void {
+  addDuplicateIssues(
+    {
+      values: config.exclusions.sections.map((entry) => JSON.stringify([entry.path, entry.section])),
+      describe: (value) => {
+        const [path, section] = JSON.parse(value) as [string, string];
+        return `section exclue deux fois : ${path} [${section}]`;
+      },
+      path: (index) => ['exclusions', 'sections', index],
+    },
+    context,
+  );
+}
+
+/** Contenu de divinum-officium.json. */
+export const divinumOfficiumConfigSchema = divinumOfficiumConfigFieldsSchema.superRefine(
+  (config, context) => {
+    addCorpusDuplicateIssues(config, context);
+    addExclusionDuplicateIssues(config, context);
+    addSectionDuplicateIssues(config, context);
+  },
+);
+
+/** Configuration de la copie de Divinum Officium et de la construction. */
 export type DivinumOfficiumConfig = z.infer<typeof divinumOfficiumConfigSchema>;
+
+/** Un corpus : un dossier de langue de Divinum Officium, lu pour une fiche. */
+export type DivinumOfficiumCorpusConfig = DivinumOfficiumConfig['corpora'][number];
+
+/** Règles de tri du contenu, telles que divinum-officium.json les donne. */
+export type ContentExclusions = DivinumOfficiumConfig['exclusions'];
 
 /** Usage de la copie : base publique (latin seul), ou base privée (avec le français). */
 export type DivinumOfficiumScope = 'public' | 'private';
 
-/** État de la copie locale, par rapport à la configuration. */
+/**
+ * État de la copie locale, par rapport à la configuration. `gitNotFound` : la commande « git »
+ * n'a pas pu être lancée ; la copie n'est pas en cause. `notARepository` : Git a été lancé, mais
+ * le dossier n'est pas un dépôt lisible.
+ */
 export type DivinumOfficiumCacheState =
   | { kind: 'absent' }
   | { kind: 'ready' }
+  | { kind: 'gitNotFound' }
   | { kind: 'notARepository' }
   | { kind: 'wrongCommit'; checkedOutCommit: string }
   | { kind: 'modified'; changes: string[] }
@@ -103,44 +291,53 @@ export function selectSparseCheckoutPaths(
     : [...config.publicSparseCheckoutPaths];
 }
 
+/** Remède quand la commande « git » ne se lance pas : ni suppression, ni téléchargement. */
+const GIT_NOT_FOUND_REMEDY =
+  'Installe Git (2.44 ou plus) ou ajoute-le au PATH, puis relance la même commande.';
+
+/**
+ * Dit si une erreur de lancement vient d'un programme introuvable (« spawn git ENOENT ») : Git
+ * absent du PATH. Le dossier de travail existe toujours ici (vérifié avant chaque lecture).
+ * @param error Erreur levée par `execFileSync`.
+ */
+function isCommandNotFound(error: unknown): boolean {
+  return error instanceof Error && 'code' in error && error.code === 'ENOENT';
+}
+
+/** Résultat d'une lecture Git : la sortie, ou la cause de l'échec. */
+type GitReading = { output: string } | { failure: 'gitNotFound' | 'notARepository' };
+
 /** Lecture sans effet de bord : ni téléchargement implicite, ni écriture de l'index. */
-function readGitOutput(args: string[], workingDirectory: string): string {
-  return execFileSync('git', args, {
-    cwd: workingDirectory,
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0' },
-  });
+function readGitOutput(args: string[], workingDirectory: string): GitReading {
+  try {
+    const output = execFileSync('git', args, {
+      cwd: workingDirectory,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0' },
+    });
+    return { output };
+  } catch (error) {
+    return { failure: isCommandNotFound(error) ? 'gitNotFound' : 'notARepository' };
+  }
 }
 
 /**
  * Lance une étape Git qui peut télécharger, en montrant sa progression.
- * @throws Error en français : étape, commande, remède.
+ * @throws Error en français : étape, commande, remède (celui de Git absent si « git » ne se lance pas).
  */
 function runGitStep(step: string, args: string[], remedy: string): void {
   try {
     execFileSync('git', args, { stdio: ['ignore', 'inherit', 'inherit'] });
-  } catch {
-    throw new Error(`Échec de l'étape « ${step} » : git ${args.join(' ')}\n${remedy}`);
+  } catch (error) {
+    const cause = isCommandNotFound(error) ? `Git introuvable. ${GIT_NOT_FOUND_REMEDY}` : remedy;
+    throw new Error(`Échec de l'étape « ${step} » : git ${args.join(' ')}\n${cause}`);
   }
 }
 
-function readCheckedOutCommit(cacheDirectory: string): string | null {
-  try {
-    return readGitOutput(['rev-parse', 'HEAD'], cacheDirectory).trim();
-  } catch {
-    return null;
-  }
-}
-
-/** Fichiers modifiés, supprimés ou ajoutés dans la copie, au format de « git status --porcelain ». */
-function readWorkingTreeChanges(cacheDirectory: string): string[] | null {
-  try {
-    const output = readGitOutput(['status', '--porcelain', '--untracked-files=all'], cacheDirectory);
-    return output.split('\n').filter((line) => line.trim() !== '');
-  } catch {
-    return null;
-  }
+/** Fichiers modifiés, supprimés ou ajoutés, au format de « git status --porcelain ». */
+function parseWorkingTreeChanges(statusOutput: string): string[] {
+  return statusOutput.split('\n').filter((line) => line.trim() !== '');
 }
 
 /** « /web/www/Tabulae/ » devient « web/www/Tabulae ». */
@@ -162,12 +359,14 @@ export function inspectDivinumOfficiumCache(
   if (!existsSync(cacheDirectory)) return { kind: 'absent' };
   // Sans « .git » ici, Git remonterait jusqu'au dépôt Vigilia et lirait son commit à lui.
   if (!existsSync(join(cacheDirectory, '.git'))) return { kind: 'notARepository' };
-  const checkedOutCommit = readCheckedOutCommit(cacheDirectory);
-  if (checkedOutCommit === null) return { kind: 'notARepository' };
+  const head = readGitOutput(['rev-parse', 'HEAD'], cacheDirectory);
+  if ('failure' in head) return { kind: head.failure };
+  const checkedOutCommit = head.output.trim();
   if (checkedOutCommit !== config.commit) return { kind: 'wrongCommit', checkedOutCommit };
   // Un fichier modifié à la main entrerait dans la base sans que le commit épinglé le dise.
-  const changes = readWorkingTreeChanges(cacheDirectory);
-  if (changes === null) return { kind: 'notARepository' };
+  const status = readGitOutput(['status', '--porcelain', '--untracked-files=all'], cacheDirectory);
+  if ('failure' in status) return { kind: status.failure };
+  const changes = parseWorkingTreeChanges(status.output);
   if (changes.length > 0) return { kind: 'modified', changes };
   const missingPaths = selectSparseCheckoutPaths(config, scope)
     .map(toWorkingTreePath)
@@ -180,8 +379,27 @@ function isOnlyPrivatePathsMissing(missingPaths: string[], config: DivinumOffici
   return missingPaths.every((path) => privatePaths.includes(path));
 }
 
+/** Motifs sparse-checkout des dossiers absents de la copie. */
+function selectMissingSparsePaths(
+  config: DivinumOfficiumConfig,
+  scope: DivinumOfficiumScope,
+  missingPaths: string[],
+): string[] {
+  return selectSparseCheckoutPaths(config, scope).filter((pattern) =>
+    missingPaths.includes(toWorkingTreePath(pattern)),
+  );
+}
+
+/** Commande qui récupère la copie pour un usage donné. */
+function describeFetchCommand(scope: DivinumOfficiumScope): string {
+  return scope === 'private' ? '« npm run contenu:sources -- --prive »' : '« npm run contenu:sources »';
+}
+
 /**
  * Explique en français pourquoi la copie n'est pas utilisable, et quoi faire.
+ * @param state État de la copie (`inspectDivinumOfficiumCache`).
+ * @param config divinum-officium.json validé : commit épinglé.
+ * @param cacheDirectory Dossier de la copie, cité dans le message.
  * @param scope Usage voulu : il change le remède si seul le français manque.
  * @returns `null` si la copie est prête.
  */
@@ -199,6 +417,8 @@ export function describeCacheProblem(
       return scope === 'private'
         ? `Copie de Divinum Officium absente (${cacheDirectory}). Lance « npm run contenu:sources -- --prive ».`
         : `Copie de Divinum Officium absente (${cacheDirectory}). Lance « npm run contenu:sources ».`;
+    case 'gitNotFound':
+      return `Git introuvable : impossible de lire ${cacheDirectory}. ${GIT_NOT_FOUND_REMEDY} Ne supprime pas ce dossier : il n'est pas en cause.`;
     case 'notARepository':
       return `${cacheDirectory} existe mais n'est pas un dépôt Git lisible. ${remedy}`;
     case 'wrongCommit':
@@ -215,7 +435,7 @@ export function describeCacheProblem(
       if (scope === 'private' && isOnlyPrivatePathsMissing(state.missingPaths, config)) {
         return `${cacheDirectory} n'a pas le français (${state.missingPaths.join(', ')}). Lance « npm run contenu:sources -- --prive ».`;
       }
-      return `${cacheDirectory} est au bon commit, mais il manque : ${state.missingPaths.join(', ')}. ${remedy}`;
+      return `${cacheDirectory} est au bon commit, mais il manque : ${state.missingPaths.join(', ')}. Lance ${describeFetchCommand(scope)} : il complète la copie sans rien supprimer.`;
   }
 }
 
@@ -251,9 +471,9 @@ function fetchDivinumOfficium(
   runGitStep('extraction des fichiers', [...inCache, 'checkout', '--detach', config.commit], remedy);
 }
 
-/** Ajoute des dossiers à une copie prête : Git télécharge leurs fichiers à l'extraction. */
-function addSparsePaths(cacheDirectory: string, sparsePaths: string[]): void {
-  const remedy = `Vérifie le réseau, puis supprime ${cacheDirectory} et relance « npm run contenu:sources -- --prive ».`;
+/** Ajoute des dossiers à une copie au bon commit : Git télécharge leurs fichiers à l'extraction. */
+function addSparsePaths(cacheDirectory: string, sparsePaths: string[], scope: DivinumOfficiumScope): void {
+  const remedy = `Vérifie le réseau, puis relance ${describeFetchCommand(scope)}. Si l'échec persiste, supprime ${cacheDirectory} et relance la même commande.`;
   runGitStep('ajout des dossiers', ['-C', cacheDirectory, 'sparse-checkout', 'add', ...sparsePaths], remedy);
 }
 
@@ -269,8 +489,9 @@ function throwIfStillUnusable(
 
 /**
  * Garantit une copie de Divinum Officium au commit épinglé.
- * Ne fait rien si elle est déjà prête. Télécharge si le dossier est absent, ou, pour la base
- * privée, si seul le français manque. Ne supprime jamais rien.
+ * Ne fait rien si elle est déjà prête. Télécharge si le dossier est absent. Complète par
+ * « git sparse-checkout add » une copie au bon commit, non modifiée, à qui manquent des dossiers
+ * (publics, ou le français pour la base privée). Ne supprime jamais rien.
  * @param config Configuration lue dans divinum-officium.json.
  * @param cacheDirectory Dossier de la copie (.cache/divinum-officium).
  * @param options Usage (`public` par défaut) et annonce du téléchargement.
@@ -292,13 +513,10 @@ export function ensureDivinumOfficiumCache(
     throwIfStillUnusable(config, cacheDirectory, scope);
     return 'cloned';
   }
-  if (
-    state.kind === 'incomplete' &&
-    scope === 'private' &&
-    isOnlyPrivatePathsMissing(state.missingPaths, config)
-  ) {
-    announceDownload(config.privateSparseCheckoutPaths);
-    addSparsePaths(cacheDirectory, config.privateSparseCheckoutPaths);
+  if (state.kind === 'incomplete') {
+    const missingSparsePaths = selectMissingSparsePaths(config, scope, state.missingPaths);
+    announceDownload(missingSparsePaths);
+    addSparsePaths(cacheDirectory, missingSparsePaths, scope);
     throwIfStillUnusable(config, cacheDirectory, scope);
     return 'completed';
   }

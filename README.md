@@ -15,21 +15,25 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 0 : fondations.** Monorepo, CI, licence, documentation, reprise du prototype de base de textes.
+**Phase 1 : contenu latin et droits** (en cours). Phase 0, fondations : terminée (tag `phase-0`).
 
-- La base latine se construit : 36 982 textes, 280 jours de fêtes fixes de 1960.
+- La base latine se reconstruit en une commande (`npm run contenu`) : 36 661 textes, 336 fêtes fixes
+  de 1960 (279 jours, plus une fête sans date fixe). Schéma définitif (version 1), chaque texte avec sa
+  source.
+- Le contenu qui n'est pas du latin de 1962 (notes en anglais, ordinaire de la messe de 1970, autres
+  rites) est écarté par des règles nommées, et un contrôle de langue le surveille.
+- Fidélité à Divinum Officium mesurée en une commande : 36 197 sections identiques sur 36 200
+  comparables, 3 écarts classés (mesure du 4 décembre 2026). Les 305 sections qui dépendent du jour ne
+  sont pas encore comparées. Voir [docs/fidelite.md](docs/fidelite.md).
 - Le moteur du calendrier n'existe pas encore (phase 2).
-- L'app n'affiche qu'un écran « Application en construction ».
-- L'app s'ouvre sur Android dans Expo Go, en thème clair et en thème sombre (vérifié sur émulateur).
-- La CI passe sur GitHub. La phase attend sa validation.
+- L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
 
 ## Avertissement sur les droits des textes
 
 Le latin vient de [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT).
-L'origine de certaines numérisations reste à clarifier avant publication. La base « latine » contient
-aussi quelques textes à trier (notes en anglais, ordinaire de la messe de 1970).
+L'origine de certaines numérisations reste à clarifier avant publication : le dépôt reste privé d'ici là.
 Les traductions françaises de ce dépôt ont des ayants droit distincts : elles ne sont **ni publiées ni
 versionnées ici**. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md).
 
@@ -48,8 +52,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 
 ```powershell
 npm install
-npm run contenu:sources        # copie de Divinum Officium, sans le français (réseau, une fois)
-npm run contenu:construire     # base publique : content/build/public.sqlite
+npm run contenu                # copie de Divinum Officium sans le français (réseau, une fois), puis content/build/public.sqlite
 ```
 
 ## Commandes
@@ -59,10 +62,15 @@ npm run contenu:construire     # base publique : content/build/public.sqlite
 | `npm run typecheck` | Types |
 | `npm run lint` | ESLint, aucun avertissement toléré |
 | `npm run format:check` | Format (Prettier) ; `npm run format` corrige |
-| `npm test` | Tests unitaires, sans base ni réseau |
-| `npm run verifier-droits` | Contrôle des droits des textes, images et bases |
+| `npm test` | Tests unitaires, sans base, réseau ni Perl |
+| `npm run contenu` | Reconstruit la base publique (`contenu:sources` puis `contenu:construire`) |
+| `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
+| `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
+| `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go |
+
+Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 
 ## Structure
 
@@ -70,12 +78,13 @@ npm run contenu:construire     # base publique : content/build/public.sqlite
 |---|---|
 | `packages/liturgy-engine` | Moteur liturgique, TypeScript pur |
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
-| `packages/content-builder` | Construction de la base et contrôle des droits |
-| `packages/content-reader` | Lecture de la base (squelette) |
+| `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
+| `packages/content-reader` | Lecture de la base (interface seule) |
 | `packages/liturgy-cli` | Ligne de commande de test (squelette) |
+| `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |
-| `content/sources` | Fiches de droits des sources |
+| `content/sources` | Fiches de droits des sources, manifeste des actifs (`assets.json`) |
 | `docs` | Documentation : commencer par [architecture.md](docs/architecture.md) et [contribuer.md](docs/contribuer.md) |
 
 ## Licence

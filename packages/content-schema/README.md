@@ -17,52 +17,68 @@ ajouté plus tard reste dehors tant qu'on ne l'ajoute pas à cette liste.
 
 ## Fiche de source : `content/sources/<id>.json`
 
-Tous les champs sont obligatoires et non vides, sauf `relecture`. Un champ inconnu est refusé.
+Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus` et `review`. Un champ
+inconnu est refusé (les anciens noms français aussi). Schéma : ADR 0007, section 3.
 
 | Champ | Contenu |
 |---|---|
-| `id` | Identifiant, égal au nom du fichier (minuscules, chiffres, tirets) |
-| `nom` | Nom lisible |
-| `auteurs` | Liste des auteurs, traducteurs ou projets |
+| `id` | Identifiant, égal au nom du fichier (minuscules, chiffres, tirets). `assets` est réservé |
+| `name` | Nom lisible |
+| `authors` | Liste des auteurs, traducteurs ou projets |
 | `edition` | Édition ou version précise (date, commit, volume) |
-| `lien` | Lien http ou https vers la source |
-| `licence` | Licence ou situation juridique |
-| `statut` | Un des statuts ci-dessus |
-| `preuve` | Où le statut a été établi |
+| `url` | Lien http ou https vers la source |
+| `license` | Licence ou situation juridique |
+| `rightsStatus` | Statut pour l'application : la base publique n'admet que `libre` et `licence_ouverte` |
+| `repositoryRightsStatus` | Facultatif : statut pour le dépôt public. Absent : rien de cette source n'est versionné. Pas encore contrôlé (phase 7) |
+| `proof` | Où le statut a été établi |
+| `digitalFile` | Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve |
 | `note` | Réserves, contrôles restants |
-| `relecture` | Facultatif : `{ "relecteur": "…", "date": "AAAA-MM-JJ" }` |
+| `review` | Facultatif : relecture de la **fiche**, `{ "reviewer": "…", "reviewedOn": "AAAA-MM-JJ" }`. Ce n'est pas la relecture des textes |
 
-## Manifeste des actifs : `content/sources/actifs.json`
+## Manifeste des actifs : `content/sources/assets.json`
 
-`{ "actifs": [{ "chemin", "origine", "licence", "statut", "preuve", "sha256" }] }`.
+`{ "assets": [{ "path", "origin", "license", "rightsStatus", "proof", "sha256" }] }`.
 
 | Champ | Contenu |
 |---|---|
-| `chemin` | Depuis la racine du dépôt, avec « / » |
-| `origine` | Auteur, outil, modèle, lien |
-| `licence` | Licence du fichier lui-même |
-| `statut` | Un des statuts ci-dessus ; `verifier-droits` exige un statut publiable |
-| `preuve` | Où la licence est écrite |
+| `path` | Depuis la racine du dépôt, avec « / » |
+| `origin` | Auteur, outil, modèle, lien |
+| `license` | Licence du fichier lui-même |
+| `rightsStatus` | Un des statuts ci-dessus ; `verifier-droits` exige un statut publiable |
+| `proof` | Où la licence est écrite |
 | `sha256` | Empreinte du fichier, 64 caractères hexadécimaux en minuscules ; `verifier-droits` la compare |
 
 Chaque média versionné (polices, images, audio, vidéo, partitions, documents : voir
-`DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois.
+`DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois
+(« path déclaré deux fois » sinon).
 
-## Schéma SQLite
+## Schéma SQLite, version 1
 
-`CONTENT_DATABASE_SCHEMA_SQL` crée les tables `sources`, `textes` et `calendrier`. Il est repris
-tel quel du socle ; le schéma définitif arrive en phase 1. `PUBLIC_DATABASE_LANGUAGES` vaut
-`['la']` : la base publique est latine jusqu'à la phase 7.
+`CONTENT_DATABASE_SCHEMA_SQL` crée, pour la base publique comme pour la base privée :
+
+| Objet | Contenu |
+|---|---|
+| `metadata` | `name`, `value` : les 9 noms de `CONTENT_METADATA_NAMES` (version, sorte de base, date, commits, langues, nombre de textes, empreinte du contenu) |
+| `sources` | Copie des fiches retenues : `authors` en tableau JSON, `digital_file`, `reviewer` et `reviewed_on` depuis `review` |
+| `texts` | `domain`, `file`, `section`, `variant_condition`, `language`, `position`, `is_day_dependent`, `content`, `source_id`, `reviewer`, `reviewed_on`. Clé unique : `(domain, file, section, variant_condition, language)` |
+| `calendar_entries` | Fêtes fixes de 1960 : `month_day`, `position`, `file`, `title`, `rank`, `source_id` |
+| `text_provenance` | Vue : chaque texte avec sa source, et les deux relectures (texte, fiche) séparées |
+
+`PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (1). Les contraintes `CHECK` reprennent
+`RIGHTS_STATUSES` et `TEXT_DOMAINS`. Une section sans en-tête s'appelle `__preamble`
+(`PREAMBLE_SECTION_NAME`). Un renvoi introuvable laisse la marque « ⟦manquant Fichier:Section⟧ »
+(`MISSING_REFERENCE_MARKER_PREFIX`). `PUBLIC_DATABASE_LANGUAGES` vaut `['la']` : la base publique est
+latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 
 ## API
 
 | Export | Rôle |
 |---|---|
 | `RIGHTS_STATUSES`, `PUBLISHABLE_RIGHTS_STATUSES`, `isPublishableRightsStatus` | Statuts et liste blanche |
-| `textSourceSchema`, `sourceReviewSchema`, `TextSource` | Fiche de source (zod) |
-| `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME` | Manifeste des actifs |
+| `textSourceSchema`, `sourceReviewSchema`, `SOURCE_ID_PATTERN`, `RESERVED_SOURCE_IDS`, `TextSource` | Fiche de source (zod) |
+| `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME`, `isRepositoryRelativePath` | Manifeste des actifs |
 | `validateTextSource`, `validateAssetManifest`, `validateWithSchema` | Validation, problèmes en français (« champ : message ») |
-| `CONTENT_DATABASE_SCHEMA_SQL`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
+| `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
 
 ## Exemple
 
@@ -70,7 +86,7 @@ tel quel du socle ; le schéma définitif arrive en phase 1. `PUBLIC_DATABASE_LA
 import { validateTextSource } from '@vigilia/content-schema';
 
 const result = validateTextSource(JSON.parse(texteDeLaFiche));
-if (!result.success) console.error(result.problems.join('\n')); // ex. « preuve : Entrée invalide… »
+if (!result.success) console.error(result.problems.join('\n')); // ex. « proof : … »
 ```
 
 ## Commandes

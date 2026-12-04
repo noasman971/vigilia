@@ -1,8 +1,10 @@
 # 0006. Divinum Officium comme référence latine
 
 - Date : 2026-12-03
-- Statut : **proposée**. En attente du propriétaire : doute de droits (options A et B, plus bas) et
-  tri du contenu (anglais, ordinaire de 1970).
+- Statut : **acceptée** le 3 décembre 2026, par délégation du propriétaire. Doute de droits : option A.
+  Tri du contenu : option A, appliqué en phase 1 ([ADR 0007](0007-schema-definitif-du-contenu.md),
+  section 4). Reste au propriétaire : le courrier aux mainteneurs de Divinum Officium, avant toute
+  publication.
 
 ## Contexte
 
@@ -18,7 +20,7 @@
 | (B) Saisie depuis un missel et un bréviaire imprimés (OCR) | Fidélité au livre choisi | Travail énorme, relecture ligne à ligne |
 | (C) Autres sites | — | Droits non clarifiés |
 
-## Choix proposé
+## Choix
 
 **(A)**, avec une copie reproductible :
 
@@ -34,8 +36,9 @@
 ## Raisons
 
 - Seule source libre et presque complète trouvée pour 1962.
-- Le moteur Perl sert d'oracle : 31 366 sections identiques sur 31 374 comparables (voir
-  [fidelite.md](../fidelite.md)).
+- Le moteur Perl sert d'oracle. Mesure de la phase 1 (4 décembre 2026), tous périmètres : 36 197
+  sections identiques sur 36 200 comparables, 3 écarts classés (voir [fidelite.md](../fidelite.md)).
+  Le 3 décembre, avant les renvois gardés : 36 274 sur 36 277.
 - Le commit épinglé rend chaque construction reproductible et comparable.
 
 ## Conséquences
@@ -44,30 +47,32 @@
   contrôlé face à un missel et un bréviaire de 1962 désignés par le propriétaire.
 - Changer de commit : modifier le fichier, supprimer `.cache/divinum-officium`, relancer
   `contenu:sources`, reconstruire et comparer les chiffres.
-- L'outil de comparaison (`tools/reference/`, phase 1) aura peut-être besoin de `web/cgi-bin/horas/` et
-  `web/cgi-bin/missa/`, absents de la copie partielle. Les brouillons du prototype n'utilisaient que
-  `web/cgi-bin/DivinumOfficium/` (voir [fidelite.md](../fidelite.md)).
+- L'outil de comparaison (`tools/reference/`) appelle `web/cgi-bin/DivinumOfficium/`. Les dossiers
+  `web/cgi-bin/horas/` et `web/cgi-bin/missa/` (code MIT) ont été ajoutés aux dossiers publics en
+  phase 1, pour lire comment Divinum Officium affiche les psaumes et l'ordinaire de la messe.
 - La copie garde GitHub comme source de secours de Git (« promisor remote ») : une commande Git qui lit
   un fichier absent le télécharge sans prévenir. Toujours `git --no-lazy-fetch` dans ce dossier.
 
-## Doute de droits, à trancher par le propriétaire
+## Doute de droits (tranché le 3 décembre 2026 : option A)
 
 Selon `web/www/horas/Help/credits.html` au commit épinglé, le latin vient d'abord d'une numérisation du
 Bréviaire de Ratisbonne (1888) annoncée pour un usage « personal, educational and fair non-commercial »,
 et la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval.
 
-- **(A, recommandée)** garder `licence_ouverte` pendant le développement (dépôt privé), et clarifier avant
+- **(A, retenue)** garder `licence_ouverte` pendant le développement (dépôt privé), et clarifier avant
   toute publication : demander aux mainteneurs de Divinum Officium l'état des droits de ces numérisations.
   Noter alors dans `do-latin.json` qui a décidé, et quand.
 - (B) passer `do-latin` en `a_clarifier` dès maintenant : la base publique serait vide et la phase 2
   bloquée.
 
-Tant que ce point n'est pas tranché, **rien n'est publié** et le dépôt reste privé.
+Appliqué : la note de `content/sources/do-latin.json` cite cette décision, et son champ `digitalFile`
+décrit les numérisations. Le courrier aux mainteneurs est fait par le propriétaire. Tant que la réponse
+n'est pas notée, **rien n'est publié** et le dépôt reste privé.
 
-## Contenu à trier, à trancher par le propriétaire
+## Contenu à trier (tranché le 3 décembre 2026 : option A)
 
-Vérifié le 3 décembre 2026 dans `content/build/public.sqlite` : l'import donne la langue d'après le
-dossier (`Latin` devient `la`), pas d'après le texte. La base « latine » contient donc aussi :
+Vérifié le 3 décembre 2026 dans la base de la phase 0 : l'import donnait la langue d'après le dossier
+(`Latin` devient `la`), pas d'après le texte. La base « latine » contenait donc aussi :
 
 - 42 sections `Comment` : des notes en anglais de Divinum Officium ;
 - des leçons en anglais, par exemple `horas/Sancti/04-23`, section `Lectio94` (« The martyr George… ») ;
@@ -75,16 +80,33 @@ dossier (`Latin` devient `la`), pas d'après le texte. La base « latine » cont
   hors des livres de 1962, dont les droits ne sont analysés nulle part ;
 - `missa/Ordo/Ordo67` : une autre variante de l'ordinaire, postérieure à 1962.
 
-Correction proposée pour la phase 1 :
+Options :
 
-- **(A, recommandée)** une liste d'exclusions par chemin dans `divinum-officium.json` (au moins
+- **(A, retenue)** une liste d'exclusions par chemin dans `divinum-officium.json` (au moins
   `missa/Ordo/OrdoN` et `missa/Ordo/Ordo67`), les sections `Comment` exclues de la base publique, et un
   contrôle de contenu dans `verifier-droits` (mots anglais ou français fréquents) en plus de la colonne
-  `langue`. Le chiffre de 36 982 textes baissera : le nouveau chiffre sera validé par le propriétaire.
+  de langue. Le nouveau nombre de textes est accepté s'il s'explique exactement par les exclusions.
 - (B) garder ces textes, mais étiquetés à part (`en`, ou une source distincte) et hors de la base publique.
 
-## Français et CI : appliqué, à valider
+Appliqué en phase 1 (détail : [ADR 0007](0007-schema-definitif-du-contenu.md), section 4) :
+
+- exclusions par fichier : `OrdoN` et `Ordo67`, mais aussi les ordinaires d'autres rites (`OrdoA`,
+  `OrdoM`, `OrdoOP`, `OrdoS`) et 60 fichiers `Sancti/MM-JJn` de la version « Rubrics 1960 - 2020 USA » :
+  au-delà du minimum, pour la même raison, choix documenté ;
+- sections `Comment` exclues, et trois sections en anglais (`horas/Sancti/04-23 [Lectio94]`, sa copie
+  bavaroise, la section `[ ]` de `Matutinum Special`) ;
+- contrôle de langue dans la construction et dans `verifier-droits` : 0 texte déclenché.
+
+**Nouveau nombre** : 36 661 textes latins dans la base publique, au lieu de 36 982. Les 321 textes en
+moins s'expliquent exactement : 277 par fichier (6 `Ordo*`, 271 `n`), 41 `Comment`, 3 sections. Chaque
+élément de règle écarte au moins une ligne, sinon la construction échoue. Vérifié par
+`npm run contenu:non-regression` face à la base de la phase 0 : 0 texte manquant, ajouté ou changé
+(avant la correction des substitutions, voir [fidelite.md](../fidelite.md)). Les textes dépendant du
+jour passent de 205 à 200 ; le calendrier ne change pas. Ensuite, les renvois gardés les portent à 284,
+puis à 292, puis à 304 (ADR 0007, « Application »).
+
+## Français et CI (appliqué, accepté)
 
 Le français n'est plus récupéré par défaut. La CI ne lance que `npm run contenu:sources` (dossiers
 publics), vérifie que les dossiers `Francais` sont absents, et sa clé de cache porte le préfixe
-`divinum-officium-public-`. Aucun cache n'existait encore : la CI n'a jamais tourné.
+`divinum-officium-public-`. Vérifié sur GitHub : la CI de la phase 0 a passé ainsi.

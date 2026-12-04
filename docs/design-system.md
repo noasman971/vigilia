@@ -17,7 +17,7 @@ et des maquettes HTML par le propriétaire. Ce document fixe les principes qu'il
 |---|---|
 | Tokens | Centralisés : couleurs, espacements par pas de 4 px, rayons, typographie, durées. Aucune valeur en dur dans un composant |
 | Thèmes | Clair, sombre, et sombre « église » (faible luminosité, peu de lumière bleue) |
-| Polices | Embarquées, licence vérifiée et déclarée dans `content/sources/actifs.json` : Cormorant (titres), EB Garamond (textes) |
+| Polices | Embarquées, licence vérifiée et déclarée dans `content/sources/assets.json` : Cormorant (titres), EB Garamond (textes) |
 | Caractères | Accents latins, ligatures æ et œ, signes ℣ ℟ ✠ testés |
 | Rubriques | En rouge **et** distinguées autrement que par la couleur |
 | Couleur liturgique | Accent discret, couleur du jour |

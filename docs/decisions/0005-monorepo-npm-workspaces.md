@@ -1,7 +1,8 @@
 # 0005. Monorepo npm workspaces et outillage
 
 - Date : 2026-12-03
-- Statut : acceptée, sauf le point ESLint (proposé)
+- Statut : **acceptée**, point ESLint compris (ESLint 9, option A), le 3 décembre 2026. Décisions
+  techniques déléguées par le propriétaire.
 
 ## Contexte
 
@@ -20,7 +21,9 @@
 
 ## Choix
 
-**(A)** : `"workspaces": ["packages/*", "apps/*"]`. Les paquets exportent `./src/index.ts` sans compilation.
+**(A)** : `"workspaces": ["packages/*", "apps/*", "tools/*"]`. Les paquets exportent `./src/index.ts`
+sans compilation. `tools/*` est ajouté en phase 1, pour l'outil de comparaison `tools/reference`
+([ADR 0007](0007-schema-definitif-du-contenu.md), section 6).
 
 ### TypeScript (`tsconfig.base.json`)
 
@@ -42,9 +45,9 @@
 
 | Outil | Version | Raison |
 |---|---|---|
-| Node | `>=22.13` (`.nvmrc` : 22) | `node:sqlite` et retrait des types ; testé avec 22.14.0 |
+| Node | `>=22.13` (`.nvmrc` : 22.14.0) | `node:sqlite` et retrait des types ; testé avec 22.14.0 |
 | TypeScript | ~6.0.3 | Voir [0001](0001-expo-typescript.md) |
-| ESLint, `@eslint/js` | ^9.39.5 | Voir « Point ouvert » |
+| ESLint, `@eslint/js` | ^9.39.5 | Voir « ESLint 9 ou 10 » |
 | typescript-eslint | ^8.74.0 | Dernière ; accepte ESLint 9 et 10, TypeScript jusqu'à 6.0.x |
 | Prettier | 3.10.2, version exacte | Même un patch peut changer le formatage |
 | Vitest | ^5.1.2 | Demande Node ^22.12 et vite (8.4.1 installé par npm) ; charge `node:sqlite` sans réglage |
@@ -53,7 +56,7 @@
 
 ### Lint et format
 
-- ESLint en configuration « flat » à la racine, pour `packages/*`. `apps/mobile` a sa propre
+- ESLint en configuration « flat » à la racine, pour `packages/*` et `tools/*`. `apps/mobile` a sa propre
   configuration (`eslint-config-expo`) et son script `lint`, et la racine l'exclut : ESLint 9 n'utilise
   qu'une configuration par exécution.
 - Les paquets n'ont pas de script `lint` : la racine les analyse en une passe.
@@ -64,17 +67,18 @@
 `actions/checkout@v7`, `actions/setup-node@v7`, `actions/cache/restore@v6` et `actions/cache/save@v6`,
 épinglées par version majeure (dernières versions vérifiées le 3 décembre 2026).
 
-## Point ouvert : ESLint 9 ou 10
+## ESLint 9 ou 10 (tranché le 3 décembre 2026)
 
 npm marque ESLint 9.39.5 « no longer supported ». ESLint 10 existe (10.16.0), mais Expo SDK 58 ne
 l'accepte pas : `expo lint` exige `eslint ^9.0.0`, et les dépendances d'`eslint-config-expo` 58.0.4 aussi
 (`eslint-plugin-react` 7.37.5, `eslint-plugin-import` 2.32.0).
 
-- **(A, recommandée, appliquée)** rester sur ESLint 9 et passer à 10 quand Expo l'acceptera.
+- **(A, retenue)** rester sur ESLint 9 et passer à 10 quand Expo l'acceptera.
   ESLint ne sert qu'au développement.
 - (B) ESLint 10 à la racine et ESLint 9 dans `apps/mobile` : deux versions majeures, risque de conflit.
 
-**À valider par le propriétaire.**
+Décision : **(A)**, le 3 décembre 2026, par délégation du propriétaire. À revoir à chaque nouveau SDK
+d'Expo.
 
 ## Conséquences
 
@@ -84,4 +88,5 @@ l'accepte pas : `expo lint` exige `eslint ^9.0.0`, et les dépendances d'`eslint
 - Prettier formate les `package.json` comme npm : lancer `npm run format` après en avoir écrit un.
 - **À vérifier** : configuration automatique de Metro en monorepo (Expo SDK 52 et plus) dans une vraie
   exécution de l'app.
-- Option à décider : une matrice CI Node 22.14.0 et 22.x, car la CI prend la dernière 22.
+- Option à décider : une matrice CI qui ajoute la dernière 22.x à 22.14.0. Aujourd'hui, la CI lit
+  `.nvmrc` (`node-version-file`) et ne teste que 22.14.0.

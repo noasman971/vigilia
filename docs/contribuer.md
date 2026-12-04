@@ -13,7 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 | Node.js | Oui | 22.13 ou plus (`.nvmrc` : 22.14.0, version de la CI et de la machine de développement) |
 | npm | Oui | Livré avec Node (testé : 10.9.2) |
 | Git | Oui | Testé : 2.45 |
-| Perl | Oui | Celui de Git pour Windows (`<Git>\usr\bin\perl.exe`), pour la comparaison avec Divinum Officium |
+| Perl | Oui | Celui de Git pour Windows (`<Git>\usr\bin\perl.exe`, testé : 5.38.2), pour `npm run contenu:comparer`. `tools/reference` le trouve seul, même hors du PATH de PowerShell |
 | GitHub CLI (`gh`) | Non | Pour les pull requests |
 | JDK 17 ou plus dans `JAVA_HOME` | Non | Pour un build natif Android |
 | Android Studio avec un AVD, ou un téléphone autorisé | Oui | Pour ouvrir l'app (critère de fin de la phase 0) |
@@ -25,11 +25,11 @@ Détails du script : `scripts/README.md`.
 
 ```powershell
 npm install                     # une fois, à la racine : tous les workspaces
-npm run contenu:sources         # copie de Divinum Officium dans .cache/, sans le français (réseau, une fois)
-npm run contenu:construire      # content/build/public.sqlite
+npm run contenu                 # copie de Divinum Officium (réseau, une fois), puis content/build/public.sqlite
 ```
 
-`npm ci` sert en CI ou pour repartir du lockfile exact.
+`npm run contenu` enchaîne `contenu:sources` et `contenu:construire`. `npm ci` sert en CI ou pour
+repartir du lockfile exact.
 
 ## Commandes
 
@@ -38,19 +38,28 @@ npm run contenu:construire      # content/build/public.sqlite
 | `npm run typecheck` | Types de tous les workspaces | non | non |
 | `npm run lint` | ESLint, zéro avertissement | non | non |
 | `npm run format` / `npm run format:check` | Prettier : écrire / vérifier | non | non |
-| `npm test` | Tests unitaires (Vitest) | non | non |
-| `npm run verifier-droits` | Contrôle des droits | non | facultative |
+| `npm test` | Tests unitaires (Vitest), sans Perl | non | non |
+| `npm run verifier-droits` | Contrôle des droits (base publique comprise si elle existe) | non | facultative |
+| `npm run contenu` | Reconstruction en une commande : copie si besoin, puis base publique et rapport | oui, la première fois | la produit |
+| `npm run contenu -- --prive` | Le même avec le français : base privée, **jamais diffusée** | oui, la première fois | la produit |
 | `npm run contenu:sources` | Copie de Divinum Officium au commit épinglé, dossiers publics | oui, la première fois | non |
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
-| `npm run contenu:construire` | Base publique | non | la produit |
-| `npm run contenu:construire -- --prive` | Base privée, avec le français : **jamais diffusée** | non | la produit |
+| `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
+| `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
 | `npm run test:contenu` | Tests de la base publique | non | **oui** |
+| `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
+| `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android (Expo Go) | oui (local) | non |
 
 Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w @vigilia/<paquet>`,
-`npx eslint packages/<paquet>`.
+`npx eslint packages/<paquet>`. `tools/reference` s'appelle `@vigilia/reference-comparison`.
 
-**Fin de phase** : `typecheck`, `lint`, `format:check`, `test` et `verifier-droits` passent.
+Les options d'un script passent après `--` : `npm run contenu:construire -- --prive`. Sans `--`, npm
+les prend pour lui.
+
+**Fin de phase** : `typecheck`, `lint`, `format:check`, `test` et `verifier-droits` passent. Pour une
+phase qui touche au contenu, aussi `npm run contenu`, `test:contenu`, `contenu:comparer` et
+`contenu:non-regression` (référence : la base d'avant le changement).
 
 ## Git
 
@@ -61,7 +70,10 @@ Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w
 - Avant chaque commit : format, lint, types et tests concernés passent.
 - **Jamais committé** : secrets, bases SQLite, `content/private/`, `.cache/`, textes ou médias aux droits
   non clarifiés, gros fichiers générés. Un fichier retiré reste dans l'historique : vérifier **avant**.
-- Pull request : quoi, pourquoi, comment tester, captures. CI verte. Le propriétaire merge.
+- Pull request : quoi, pourquoi, comment tester, captures. Merge seulement quand la CI est verte. Le
+  propriétaire merge, ou Claude Code, à qui il a délégué le merge le 3 décembre 2026 (voir `CLAUDE.md`).
+  GitHub n'impose pas les vérifications (pas de protection de branche sur ce dépôt privé) : regarder
+  `gh pr checks` avant de merger.
 - Un tag par phase validée, et `CHANGELOG.md` à jour.
 - Le dépôt reste **privé** jusqu'à la validation des droits du contenu.
 
@@ -70,7 +82,10 @@ Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w
 - TypeScript `strict`, pas de `any`. Types forts plutôt que `string` partout.
 - **Identifiants en anglais**, verbe + complément pour les fonctions (`computeEasterDate`), booléens en
   question (`isPaschaltide`). Termes latins gardés quand ils sont précis (`Introitus`).
-- Le code repris du prototype garde ses noms français jusqu'au renommage de la phase 1.
+- Restent en français : les scripts npm imposés par la spécification (`verifier-droits`, `contenu:…`,
+  `test:contenu`), l'option `--prive`, les valeurs de statut de droits (`libre`, `licence_ouverte`…),
+  la marque `⟦manquant …⟧` des textes, et les messages affichés. Tout le reste est en anglais depuis la
+  phase 1 (ADR 0007).
 - **Commentaires et `.md` en français**, phrases courtes. TSDoc sur tout ce qui est public. Commenter le
   pourquoi. Chaque règle du calendrier cite sa source.
 - Imports relatifs avec l'extension `.ts` ; `import type` pour les types ; ni `enum`, ni `namespace`,
@@ -108,6 +123,10 @@ biblique. Un texte absent s'affiche comme absent (latin seul).
 1. Noter : domaine (messe ou office), fichier, section, langue, et la référence imprimée qui contredit le texte.
 2. Ouvrir une issue. Ne pas corriger le texte dans la base : elle est reconstruite depuis la source.
 3. L'écart est classé dans [fidelite.md](fidelite.md) : bug chez nous, bug chez la source, choix documenté.
+   Un écart avec le moteur de Divinum Officium se classe dans `tools/reference/classifications.json`.
+   Si une correction change un nombre de la comparaison, `-- --check` échoue : relancer
+   `npm run contenu:comparer -- --update-expected-counts`, relire le diff de
+   `tools/reference/expected-counts.json` et dire pourquoi dans le commit.
 
 ### Proposer une nouvelle source
 
@@ -126,9 +145,10 @@ biblique. Un texte absent s'affiche comme absent (latin seul).
   formules d'introduction, puis faire relire.
 - Même règle pour l'examen de conscience et tout contenu doctrinal.
 
-**Aujourd'hui** : la relecture se note au niveau de la source (champ `relecture` de la fiche). La relecture
-texte par texte et l'outil local de relecture (latin, français, source, accepter ou corriger) arrivent en
-phases 1 et 7. Les relecteurs sont choisis par le propriétaire.
+**Aujourd'hui** : la relecture de l'analyse des droits se note dans la fiche (champ `review`). La base a
+déjà ses colonnes de relecture **par texte** (`texts.reviewer`, `texts.reviewed_on`), vides en phase 1.
+Le fichier des relectures et l'outil local de relecture (latin, français, source, accepter ou corriger)
+arrivent en phase 7. Les relecteurs sont choisis par le propriétaire.
 
 ## Pièges connus
 

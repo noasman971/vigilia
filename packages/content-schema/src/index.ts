@@ -5,7 +5,12 @@
 export { PUBLISHABLE_RIGHTS_STATUSES, RIGHTS_STATUSES, isPublishableRightsStatus } from './rights-status.ts';
 export type { PublishableRightsStatus, RightsStatus } from './rights-status.ts';
 
-export { sourceReviewSchema, textSourceSchema } from './text-source.ts';
+export {
+  RESERVED_SOURCE_IDS,
+  SOURCE_ID_PATTERN,
+  sourceReviewSchema,
+  textSourceSchema,
+} from './text-source.ts';
 export type { SourceReview, TextSource } from './text-source.ts';
 
 export {
@@ -17,7 +22,17 @@ export {
 } from './asset-manifest.ts';
 export type { AssetManifest, DeclaredAsset } from './asset-manifest.ts';
 
-export { CONTENT_DATABASE_SCHEMA_SQL, PUBLIC_DATABASE_LANGUAGES } from './database-schema.ts';
+export {
+  CONTENT_DATABASE_KINDS,
+  CONTENT_DATABASE_SCHEMA_SQL,
+  CONTENT_DATABASE_SCHEMA_VERSION,
+  CONTENT_METADATA_NAMES,
+  MISSING_REFERENCE_MARKER_PREFIX,
+  PREAMBLE_SECTION_NAME,
+  PUBLIC_DATABASE_LANGUAGES,
+  TEXT_DOMAINS,
+} from './database-schema.ts';
+export type { ContentDatabaseKind, ContentMetadataName, TextDomain } from './database-schema.ts';
 
 export { validateAssetManifest, validateTextSource, validateWithSchema } from './validation.ts';
 export type { ValidationResult } from './validation.ts';

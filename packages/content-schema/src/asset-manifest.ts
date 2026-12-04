@@ -2,7 +2,7 @@ import * as z from 'zod';
 import { RIGHTS_STATUSES } from './rights-status.ts';
 
 /** Nom du manifeste des actifs, rangé avec les fiches dans content/sources/. */
-export const ASSET_MANIFEST_FILE_NAME = 'actifs.json';
+export const ASSET_MANIFEST_FILE_NAME = 'assets.json';
 
 /**
  * Extensions des médias qui doivent être déclarés dans le manifeste avant d'être versionnés.
@@ -62,10 +62,18 @@ export const DECLARED_MEDIA_EXTENSIONS = [
   '.musicxml',
   '.mxl',
   '.mei',
-  // Documents.
+  '.abc',
+  '.mscx',
+  '.mscz',
+  '.sib',
+  '.mus',
+  // Documents et graphismes vectoriels (PostScript, Illustrator).
   '.pdf',
   '.djvu',
   '.epub',
+  '.eps',
+  '.ps',
+  '.ai',
 ] as const;
 
 /** Empreinte SHA-256 en hexadécimal minuscule. */
@@ -86,39 +94,39 @@ export function isRepositoryRelativePath(path: string): boolean {
 /** Un actif versionné : image, police, audio, partition ou document. */
 export const declaredAssetSchema = z.strictObject({
   /** Chemin depuis la racine du dépôt, avec « / » (ex. apps/mobile/assets/icon.png). */
-  chemin: z.string().refine(isRepositoryRelativePath, {
+  path: z.string().refine(isRepositoryRelativePath, {
     error: 'chemin attendu depuis la racine du dépôt, avec « / » (ex. apps/mobile/assets/icon.png)',
   }),
   /** D'où vient le fichier : auteur, outil, modèle, lien. */
-  origine: nonEmptyText(),
+  origin: nonEmptyText(),
   /** Licence du fichier lui-même. */
-  licence: nonEmptyText(),
+  license: nonEmptyText(),
   /** Statut de droits du fichier : verifier-droits exige un statut publiable. */
-  statut: z.enum(RIGHTS_STATUSES),
+  rightsStatus: z.enum(RIGHTS_STATUSES),
   /** Où la licence est écrite : fichier, page, courrier. */
-  preuve: nonEmptyText(),
+  proof: nonEmptyText(),
   /** Empreinte SHA-256 du fichier : verifier-droits la compare au fichier versionné. */
   sha256: z.string().regex(SHA256_PATTERN, {
     error: 'empreinte SHA-256 attendue : 64 caractères hexadécimaux en minuscules',
   }),
 });
 
-/** Manifeste des actifs (content/sources/actifs.json). Un chemin n'y figure qu'une fois. */
+/** Manifeste des actifs (content/sources/assets.json). Un chemin n'y figure qu'une fois. */
 export const assetManifestSchema = z
   .strictObject({
-    actifs: z.array(declaredAssetSchema),
+    assets: z.array(declaredAssetSchema),
   })
   .superRefine((manifest, context) => {
     const seenPaths = new Set<string>();
-    manifest.actifs.forEach((asset, index) => {
-      if (seenPaths.has(asset.chemin)) {
+    manifest.assets.forEach((asset, index) => {
+      if (seenPaths.has(asset.path)) {
         context.addIssue({
           code: 'custom',
-          path: ['actifs', index, 'chemin'],
-          message: `chemin déclaré deux fois : ${asset.chemin}`,
+          path: ['assets', index, 'path'],
+          message: `path déclaré deux fois : ${asset.path}`,
         });
       }
-      seenPaths.add(asset.chemin);
+      seenPaths.add(asset.path);
     });
   });
 
