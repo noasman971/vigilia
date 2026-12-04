@@ -11,10 +11,11 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
-    "test:contenu": "vitest run --dir test-contenu --execArgv=--disable-warning=ExperimentalWarning",
-    "sources": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/fetch-divinum-officium.ts",
-    "construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/import.ts",
-    "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verifier-droits.ts"
+    "test:contenu": "vitest run --dir test-content --execArgv=--disable-warning=ExperimentalWarning",
+    "contenu": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/rebuild-content.ts",
+    "contenu:sources": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/fetch-divinum-officium.ts",
+    "contenu:construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/build-content-database.ts",
+    "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },
   "dependencies": {
     "@vigilia/content-schema": "0.0.0",

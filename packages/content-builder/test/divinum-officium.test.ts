@@ -4,13 +4,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { validateWithSchema } from '@vigilia/content-schema';
 import {
   describeCacheProblem,
+  divinumOfficiumConfigSchema,
   ensureDivinumOfficiumCache,
   inspectDivinumOfficiumCache,
+  isContentPath,
+  readDivinumOfficiumConfig,
   selectSparseCheckoutPaths,
   type DivinumOfficiumConfig,
 } from '../src/divinum-officium.ts';
+import { DIVINUM_OFFICIUM_CONFIG_PATH } from '../src/paths.ts';
+import { createTestConfig } from './content-fixtures.ts';
 import {
   createTemporaryRepository,
   removeTemporaryRepository,
@@ -33,12 +39,12 @@ function commitAll(message: string): string {
 }
 
 function configFor(commit: string, publicSparseCheckoutPaths = PUBLIC_PATHS): DivinumOfficiumConfig {
-  return {
+  return createTestConfig({
     repositoryUrl: pathToFileURL(sourceRoot).href,
     commit,
     publicSparseCheckoutPaths,
     privateSparseCheckoutPaths: PRIVATE_PATHS,
-  };
+  });
 }
 
 function createTemporaryDirectory(): string {
@@ -113,6 +119,63 @@ describe('ensureDivinumOfficiumCache', () => {
     expect(() => ensureDivinumOfficiumCache(configFor(firstCommit), directory)).toThrow(
       /n'est pas un dépôt Git/,
     );
+  });
+
+  test('« .git » présent mais illisible : dépôt illisible, suppression conseillée', () => {
+    const directory = createTemporaryDirectory();
+    writeRepositoryFile(directory, '.git', 'gitdir: dossier-inexistant\n');
+    const config = configFor(firstCommit);
+
+    const state = inspectDivinumOfficiumCache(config, directory);
+
+    expect(state).toEqual({ kind: 'notARepository' });
+    expect(describeCacheProblem(state, config, directory)).toBe(
+      `${directory} existe mais n'est pas un dépôt Git lisible. Supprime ce dossier, puis relance « npm run contenu:sources ».`,
+    );
+  });
+
+  describe('Git absent du PATH', () => {
+    /** Lance `action` avec un PATH réduit à un dossier vide : « git » ne se lance pas (ENOENT). */
+    function runWithoutGit<T>(action: () => T): T {
+      vi.stubEnv('PATH', createTemporaryDirectory());
+      try {
+        return action();
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    }
+
+    test('copie prête : Git introuvable, sans conseil de supprimer la copie', () => {
+      runGit(sourceRoot, ['checkout', '--quiet', '--detach', firstCommit]);
+      const config = configFor(firstCommit);
+
+      const state = runWithoutGit(() => inspectDivinumOfficiumCache(config, sourceRoot));
+      const message = describeCacheProblem(state, config, sourceRoot);
+
+      expect(state).toEqual({ kind: 'gitNotFound' });
+      expect(message).toBe(
+        `Git introuvable : impossible de lire ${sourceRoot}. Installe Git (2.44 ou plus) ou ajoute-le au PATH, puis relance la même commande. Ne supprime pas ce dossier : il n'est pas en cause.`,
+      );
+      expect(() => runWithoutGit(() => ensureDivinumOfficiumCache(config, sourceRoot))).toThrow(
+        /^Git introuvable : /,
+      );
+      expect(inspectDivinumOfficiumCache(config, sourceRoot)).toEqual({ kind: 'ready' });
+    });
+
+    test('copie absente : l’étape Git échoue avec le remède « Git introuvable », sans parler du réseau', () => {
+      const cacheDirectory = createCacheDirectoryPath();
+      let failure = '';
+
+      try {
+        runWithoutGit(() => ensureDivinumOfficiumCache(configFor(firstCommit), cacheDirectory));
+      } catch (error) {
+        failure = error instanceof Error ? error.message : String(error);
+      }
+
+      expect(failure).toMatch(/^Échec de l'étape « création du dépôt » : git /);
+      expect(failure).toMatch(/\nGit introuvable\. Installe Git \(2\.44 ou plus\) ou ajoute-le au PATH/);
+      expect(failure).not.toMatch(/réseau|[Ss]upprime/);
+    });
   });
 
   test('bon commit, mais un dossier attendu manque', () => {
@@ -194,6 +257,137 @@ describe('ensureDivinumOfficiumCache', () => {
     expect(describeCacheProblem(state, config, cacheDirectory, 'private')).toBe(
       `${cacheDirectory} n'a pas le français (web/www/missa/Francais). Lance « npm run contenu:sources -- --prive ».`,
     );
-    expect(describeCacheProblem(state, config, cacheDirectory, 'public')).toMatch(/il manque/);
+    expect(describeCacheProblem(state, config, cacheDirectory, 'public')).toMatch(
+      /il manque : web\/www\/missa\/Francais\. Lance « npm run contenu:sources » : il complète la copie/,
+    );
+  });
+});
+
+describe('copie publique incomplète', () => {
+  test('un dossier public ajouté à la configuration : la copie est complétée sans rien supprimer', () => {
+    writeRepositoryFile(sourceRoot, 'web/www/horas/Latin/Sancti/10-07.txt', '[Lectio1]\nLectio\n');
+    const thirdCommit = commitAll('troisième');
+    const cacheDirectory = createCacheDirectoryPath();
+    ensureDivinumOfficiumCache(configFor(thirdCommit), cacheDirectory);
+    const config = configFor(thirdCommit, [...PUBLIC_PATHS, '/web/www/horas/Latin/']);
+    const announceDownload = vi.fn();
+
+    expect(ensureDivinumOfficiumCache(config, cacheDirectory, { announceDownload })).toBe('completed');
+
+    expect(announceDownload).toHaveBeenCalledWith(['/web/www/horas/Latin/']);
+    expect(existsSync(join(cacheDirectory, 'web/www/horas/Latin/Sancti/10-07.txt'))).toBe(true);
+    expect(existsSync(join(cacheDirectory, 'web/www/missa/Latin/Sancti/10-07.txt'))).toBe(true);
+    expect(existsSync(join(cacheDirectory, 'web/www/missa/Francais'))).toBe(false);
+    expect(inspectDivinumOfficiumCache(config, cacheDirectory)).toEqual({ kind: 'ready' });
+  });
+});
+
+describe('divinumOfficiumConfigSchema', () => {
+  function validate(overrides: Partial<DivinumOfficiumConfig>): string[] {
+    const result = validateWithSchema(divinumOfficiumConfigSchema, createTestConfig(overrides));
+    return result.success ? [] : result.problems;
+  }
+
+  test('le fichier du dépôt est valide : deux corpus, calendrier latin, règles de tri', () => {
+    const config = readDivinumOfficiumConfig(DIVINUM_OFFICIUM_CONFIG_PATH);
+
+    expect(config.corpora.map((corpus) => [corpus.languageFolder, corpus.language, corpus.sourceId])).toEqual(
+      [
+        ['Latin', 'la', 'do-latin'],
+        ['Francais', 'fr', 'do-french'],
+      ],
+    );
+    expect(config.calendarSourceId).toBe('do-latin');
+    expect(config.exclusions.sectionNames.flatMap((group) => group.names)).toEqual(['Comment']);
+    expect(config.exclusions.files.flatMap((group) => group.paths)).toContain('missa/Ordo/OrdoN');
+  });
+
+  test('configuration de test valide', () => {
+    expect(validate({})).toEqual([]);
+  });
+
+  test('isContentPath : domaine connu, « / », sans « .txt »', () => {
+    expect(isContentPath('missa/Ordo/OrdoN')).toBe(true);
+    expect(isContentPath('horas/Sancti/04-23')).toBe(true);
+    expect(isContentPath('missa/Ordo/OrdoN.txt')).toBe(false);
+    expect(isContentPath(String.raw`missa\Ordo\OrdoN`)).toBe(false);
+    expect(isContentPath('Ordo/OrdoN')).toBe(false);
+    expect(isContentPath('missa')).toBe(false);
+  });
+
+  test('chemins refusés : « .txt », antislash, domaine inconnu', () => {
+    const problems = validate({
+      exclusions: {
+        files: [{ reason: 'Test.', paths: ['missa/Ordo/OrdoN.txt', String.raw`missa\Ordo\Ordo67`] }],
+        sectionNames: [],
+        sections: [{ reason: 'Test.', path: 'officium/Sancti/04-23', section: 'Lectio94' }],
+      },
+    });
+
+    expect(problems).toHaveLength(3);
+    expect(problems[0]).toMatch(/^exclusions\.files\.0\.paths\.0 : chemin attendu/);
+    expect(problems[1]).toMatch(/^exclusions\.files\.0\.paths\.1 : chemin attendu/);
+    expect(problems[2]).toMatch(/^exclusions\.sections\.0\.path : chemin attendu/);
+  });
+
+  test('doublons refusés : fichier, nom de section, section', () => {
+    const problems = validate({
+      exclusions: {
+        files: [
+          { reason: 'Premier groupe.', paths: ['missa/Ordo/OrdoN'] },
+          { reason: 'Second groupe.', paths: ['missa/Ordo/OrdoN'] },
+        ],
+        sectionNames: [{ reason: 'Test.', names: ['Comment', 'Comment'] }],
+        sections: [
+          { reason: 'Test.', path: 'horas/Sancti/04-23', section: 'Lectio94' },
+          { reason: 'Autre raison.', path: 'horas/Sancti/04-23', section: 'Lectio94' },
+        ],
+      },
+    });
+
+    expect(problems).toEqual([
+      expect.stringMatching(
+        /^exclusions\.files\.1\.paths\.0 : fichier exclu deux fois : missa\/Ordo\/OrdoN$/,
+      ),
+      expect.stringMatching(
+        /^exclusions\.sectionNames\.0\.names\.1 : nom de section exclu deux fois : « Comment »$/,
+      ),
+      expect.stringMatching(
+        /^exclusions\.sections\.1 : section exclue deux fois : horas\/Sancti\/04-23 \[Lectio94\]$/,
+      ),
+    ]);
+  });
+
+  test('deux corpus de même langue admis ; une fiche pour deux corpus refusée', () => {
+    expect(
+      validate({
+        corpora: [
+          { languageFolder: 'Latin', language: 'la', sourceId: 'do-latin' },
+          { languageFolder: 'Latin-Bea', language: 'la', sourceId: 'autre-latin' },
+        ],
+      }),
+    ).toEqual([]);
+    expect(
+      validate({
+        corpora: [
+          { languageFolder: 'Latin', language: 'la', sourceId: 'do-latin' },
+          { languageFolder: 'Latin-Bea', language: 'la', sourceId: 'do-latin' },
+        ],
+      }),
+    ).toEqual([expect.stringMatching(/^corpora\.1\.sourceId : fiche utilisée par deux corpus : do-latin$/)]);
+  });
+
+  test('raison vide et champ inconnu refusés', () => {
+    const problems = validate({
+      exclusions: {
+        files: [{ reason: '  ', paths: ['missa/Ordo/OrdoN'] }],
+        sectionNames: [],
+        sections: [],
+      },
+      ...({ extra: true } as Partial<DivinumOfficiumConfig>),
+    });
+
+    expect(problems).toHaveLength(2);
+    expect(problems.some((problem) => problem.startsWith('exclusions.files.0.reason : '))).toBe(true);
   });
 });

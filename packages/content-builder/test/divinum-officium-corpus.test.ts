@@ -1,0 +1,647 @@
+// Lecture des fichiers de Divinum Officium sur une mini-arborescence jetable, sans réseau.
+// Les textes sont des phrases factices.
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { PREAMBLE_SECTION_NAME } from '@vigilia/content-schema';
+import { processConditionalLines } from '@vigilia/liturgy-engine';
+import { DivinumOfficiumCorpus, parseSections } from '../src/divinum-officium-corpus.ts';
+import { removeTemporaryRepository, writeRepositoryFile } from './git-repository.ts';
+
+let webRoot = '';
+let corpus: DivinumOfficiumCorpus;
+
+function writeLatinFile(domain: string, file: string, lines: string[]): void {
+  writeRepositoryFile(webRoot, `${domain}/Latin/${file}.txt`, `${lines.join('\n')}\n`);
+}
+
+function resolveText(domain: string, file: string, sectionName: string): string {
+  const section = corpus.listSections(domain, file).find((candidate) => candidate.name === sectionName);
+  if (!section) throw new Error(`Section absente : ${sectionName}`);
+  return corpus.resolveSection(domain, file, section).text;
+}
+
+beforeEach(() => {
+  webRoot = mkdtempSync(join(tmpdir(), 'vigilia-corpus-'));
+  writeLatinFile('missa', 'Commune/C1', [
+    '[Oratio]',
+    'Oratio communis exempli.',
+    '',
+    '[Lectio]',
+    'Linea prima.',
+    'Linea secunda.',
+    'Linea tertia.',
+  ]);
+  writeLatinFile('missa', 'Sancti/10-07', [
+    '[Officium]',
+    'Festum exempli',
+    '',
+    '[Rank]',
+    'Titulus;;Duplex;;5',
+    '',
+    '[Introitus]',
+    'Verba introitus.',
+    '',
+    '[Oratio]',
+    '@Commune/C1',
+    '',
+    '[Secreta]',
+    '@Commune/C1:Oratio:s/communis/propria/',
+    '',
+    '[Lectio]',
+    '@Commune/C1::2',
+    '',
+    '[Postcommunio]',
+    '@Commune/C9:Oratio',
+    '',
+    '[Graduale] (tempore paschali)',
+    'Versus paschalis.',
+    '',
+    '[Tractus] (rubrica 1570)',
+    'Versus antiquus.',
+  ]);
+  writeLatinFile('missa', 'Sancti/10-08', ['@Sancti/10-07', '', '[Introitus]', 'Verba propria.']);
+  corpus = new DivinumOfficiumCorpus(webRoot, 'Latin');
+});
+
+afterEach(() => removeTemporaryRepository(webRoot));
+
+describe('parseSections', () => {
+  test('fichier sans en-tête : seul le préambule, nommé __preamble', () => {
+    const sections = parseSections('\uFEFFVersus primus.\nVersus secundus.\n\n');
+    expect(sections).toEqual([
+      {
+        name: PREAMBLE_SECTION_NAME,
+        variantCondition: '',
+        lines: ['Versus primus.', 'Versus secundus.'],
+        isDayDependent: false,
+      },
+    ]);
+  });
+
+  test('variante gardée si sa condition dépend du jour, section écartée si fausse pour 1960', () => {
+    const names = parseSections(
+      '[Oratio]\nA\n[Oratio] (tempore paschali)\nB\n[Tractus] (rubrica 1570)\nC\n',
+    ).map((section) => [section.name, section.variantCondition]);
+    expect(names).toEqual([
+      [PREAMBLE_SECTION_NAME, ''],
+      ['Oratio', ''],
+      ['Oratio', 'tempore paschali'],
+    ]);
+  });
+
+  test('une section vraie pour 1960 remplace la précédente', () => {
+    const sections = parseSections('[Oratio]\nA\n[Oratio] (rubrica 196)\nB\n');
+    expect(sections.filter((section) => section.name === 'Oratio').map((section) => section.lines)).toEqual([
+      ['B'],
+    ]);
+  });
+});
+
+describe('DivinumOfficiumCorpus', () => {
+  test('fichier sans en-tête : aucune section listée, le préambule reste lisible', () => {
+    writeLatinFile('horas', 'Psalterium/Psalmi/Psalm1', ['Versus primus.', 'Versus secundus.']);
+    expect(corpus.listSections('horas', 'Psalterium/Psalmi/Psalm1')).toEqual([]);
+    const preamble = corpus
+      .readFile('horas', 'Psalterium/Psalmi/Psalm1')
+      ?.find((section) => section.name === PREAMBLE_SECTION_NAME);
+    expect(preamble?.lines).toEqual(['Versus primus.', 'Versus secundus.']);
+  });
+
+  test('le titre de [Officium] remplace le premier champ de [Rank]', () => {
+    expect(resolveText('missa', 'Sancti/10-07', 'Rank')).toBe('Festum exempli;;Duplex;;5');
+  });
+
+  test('renvoi @Fichier : même section dans le fichier visé', () => {
+    expect(resolveText('missa', 'Sancti/10-07', 'Oratio')).toBe('Oratio communis exempli.');
+  });
+
+  test('renvoi avec substitution s/…/…/', () => {
+    expect(resolveText('missa', 'Sancti/10-07', 'Secreta')).toBe('Oratio propria exempli.');
+  });
+
+  test('renvoi avec sélection de lignes', () => {
+    expect(resolveText('missa', 'Sancti/10-07', 'Lectio')).toBe('Linea secunda.');
+  });
+
+  test('renvoi introuvable : marque « ⟦manquant », noté dans missingReferences', () => {
+    expect(resolveText('missa', 'Sancti/10-07', 'Postcommunio')).toBe('⟦manquant Commune/C9:Oratio⟧');
+    expect([...corpus.missingReferences]).toEqual(['missa/Sancti/10-07 [Postcommunio] -> Commune/C9:Oratio']);
+  });
+
+  test('variante qui dépend du jour gardée, section fausse pour 1960 écartée', () => {
+    const sections = corpus.listSections('missa', 'Sancti/10-07');
+    const gradual = sections.find((section) => section.name === 'Graduale');
+    expect(gradual?.variantCondition).toBe('tempore paschali');
+    expect(sections.some((section) => section.name === 'Tractus')).toBe(false);
+  });
+
+  test('héritage @Parent : sections du parent, sauf celles du fichier', () => {
+    const names = corpus.listSections('missa', 'Sancti/10-08').map((section) => section.name);
+    expect(names).toEqual([
+      'Introitus',
+      'Officium',
+      'Rank',
+      'Oratio',
+      'Secreta',
+      'Lectio',
+      'Postcommunio',
+      'Graduale',
+    ]);
+    expect(resolveText('missa', 'Sancti/10-08', 'Introitus')).toBe('Verba propria.');
+    expect(resolveText('missa', 'Sancti/10-08', 'Oratio')).toBe('Oratio communis exempli.');
+  });
+
+  test('un renvoi vers une variante dépendant du jour est gardé, ancré, et rend le texte dépendant du jour', () => {
+    writeLatinFile('missa', 'Sancti/10-09', ['[Graduale]', '@Sancti/10-07', 'Linea addita.']);
+    const section = corpus.listSections('missa', 'Sancti/10-09')[0]!;
+    expect(corpus.resolveSection('missa', 'Sancti/10-09', section)).toEqual({
+      text: '@Sancti/10-07:Graduale\nLinea addita.',
+      isDayDependent: true,
+    });
+  });
+
+  test('un renvoi vers une section à plusieurs variantes est gardé : la première ne suffit pas', () => {
+    writeLatinFile('missa', 'Commune/C5', [
+      '[Offertorium]',
+      'Offertorium commune, allelúja.',
+      '',
+      '[Offertorium] (tempore post Septuagesimam)',
+      'Offertorium commune.',
+    ]);
+    writeLatinFile('missa', 'Sancti/10-12', ['[Offertorium]', '@Commune/C5::s/commune/proprium/']);
+    const section = corpus.listSections('missa', 'Sancti/10-12')[0]!;
+    expect(corpus.resolveSection('missa', 'Sancti/10-12', section)).toEqual({
+      text: '@Commune/C5:Offertorium::s/commune/proprium/',
+      isDayDependent: true,
+    });
+  });
+
+  test('une section à lignes conditionnelles garde ses renvois, ancrés, sans les développer', () => {
+    // Comme horas/Commune/C10 [Versum 1] : Divinum Officium tranche les conditions avant les renvois.
+    writeLatinFile('horas', 'Commune/C6', ['[Versum 2]', 'V. Versus primus.', 'R. Responsum primum.']);
+    writeLatinFile('horas', 'Commune/C10', [
+      '[Versum 1]',
+      '@Commune/C6:Versum 2',
+      '(sed commune C6)',
+      '@:Versum 2',
+      '',
+      '[Versum 2]',
+      'V. Versus alter.',
+      'R. Responsum alterum.',
+      '',
+      '[Versum 3]',
+      '@Commune/C9',
+      '(sed commune C6)',
+      'V. Versus tertius.',
+    ]);
+    const sections = corpus.listSections('horas', 'Commune/C10');
+    const resolve = (name: string) =>
+      corpus.resolveSection(
+        'horas',
+        'Commune/C10',
+        sections.find((section) => section.name === name)!,
+      );
+    expect(resolve('Versum 1')).toEqual({
+      text: '@Commune/C6:Versum 2\n(sed commune C6)\n@Commune/C10:Versum 2',
+      isDayDependent: true,
+    });
+    expect(resolve('Versum 3').text).toBe(
+      '⟦manquant Commune/C9:Versum 3⟧\n(sed commune C6)\nV. Versus tertius.',
+    );
+    expect([...corpus.missingReferences]).toEqual(['horas/Commune/C10 [Versum 3] -> Commune/C9:Versum 3']);
+  });
+
+  test('un renvoi vers une section à lignes conditionnelles est gardé', () => {
+    writeLatinFile('horas', 'Commune/C7', [
+      '[Capitulum]',
+      'Capitulum.',
+      '(sed tempore paschali)',
+      'Capitulum paschale.',
+    ]);
+    writeLatinFile('horas', 'Sancti/10-13', ['[Capitulum]', '@Commune/C7']);
+    const section = corpus.listSections('horas', 'Sancti/10-13')[0]!;
+    expect(corpus.resolveSection('horas', 'Sancti/10-13', section)).toEqual({
+      text: '@Commune/C7:Capitulum',
+      isDayDependent: true,
+    });
+  });
+
+  test('une substitution qui ôte le saut de ligne final colle la ligne suivante, comme Perl', () => {
+    writeLatinFile('missa', 'Sancti/10-10', [
+      '[Lectio]',
+      '@Commune/C1:Lectio:s/\\nLinea tertia.*/ /s',
+      'Linea addita.',
+      '',
+      '[Oratio]',
+      '@Commune/C1:Lectio:1-2 s/\\n$//',
+      '@Commune/C1:Oratio',
+    ]);
+    expect(resolveText('missa', 'Sancti/10-10', 'Lectio')).toBe('Linea prima.\nLinea secunda. Linea addita.');
+    expect(resolveText('missa', 'Sancti/10-10', 'Oratio')).toBe(
+      'Linea prima.\nLinea secunda.Oratio communis exempli.',
+    );
+  });
+
+  test('les espaces de fin de ligne d’un texte inclus restent, sauf en fin de texte', () => {
+    writeLatinFile('missa', 'Commune/C2', ['[Oratio]', 'Oratio cum spatio.  ']);
+    writeLatinFile('missa', 'Sancti/10-11', ['[Oratio]', '@Commune/C2', 'Linea addita.', '@Commune/C2']);
+    expect(resolveText('missa', 'Sancti/10-11', 'Oratio')).toBe(
+      'Oratio cum spatio.  \nLinea addita.\nOratio cum spatio.',
+    );
+  });
+});
+
+describe('section gardée brute : renvoi vers un fichier hors de la base (storedFiles)', () => {
+  beforeEach(() => {
+    // Comme horas/Sancti/01-06 [Ant Matutinum] : SanctiM/ n'est pas dans les dossiers lus.
+    writeLatinFile('horas', 'SanctiM/01-06', [
+      '[AntMatutinumM]',
+      'Antiphona prima propria.',
+      'Antiphona secunda propria.',
+      '',
+      '[Responsory2]',
+      'R. Responsorium alterum.',
+      '* Pars altera.',
+      '@Commune/C99:Oratio',
+      '',
+      '[Responsory3]',
+      'R. Responsorium tertium.',
+      '(sed feria 7)',
+      'R. Responsorium sabbati.',
+      '',
+      '[Separator]',
+      '_',
+      '',
+      '[Vacua]',
+    ]);
+    writeLatinFile('horas', 'Sancti/01-06', [
+      '[Ant Matutinum]',
+      'Antiphona communis.',
+      '@SanctiM/01-06:AntMatutinumM:2',
+      '(sed die Epiphaniæ dicitur)',
+      'Antiphona festi.',
+      '',
+      '[Ant Laudes]',
+      'Antiphona prima.',
+      '@SanctiM/01-06:Separator',
+      'Antiphona secunda.',
+      '(sed feria 2 hic versus omittitur)',
+      'Antiphona tertia.',
+      '',
+      '[Ant Vesperas]',
+      'Antiphona prima.',
+      '@SanctiM/01-06:Vacua',
+      'Antiphona secunda.',
+      '(sed feria 2 hic versus omittitur)',
+      'Antiphona tertia.',
+      '',
+      '[Responsory2]',
+      '@SanctiM/01-06:Responsory2',
+      '(sed feria 7)',
+      '@SanctiM/01-06:Responsory3:1',
+      '(sed rubrica 1960)',
+      '@Sancti/01-06:Ant Matutinum',
+    ]);
+    corpus = new DivinumOfficiumCorpus(webRoot, 'Latin', new Set(['horas/Sancti/01-06']));
+  });
+
+  const resolveNamed = (sectionName: string) =>
+    corpus.resolveSection(
+      'horas',
+      'Sancti/01-06',
+      corpus.listSections('horas', 'Sancti/01-06').find((section) => section.name === sectionName)!,
+    );
+
+  test('cible hors de la base, une ligne fixe : développée, comme en phase 0', () => {
+    expect(resolveNamed('Ant Matutinum')).toEqual({
+      text: 'Antiphona communis.\nAntiphona secunda propria.\n(sed die Epiphaniæ dicitur)\nAntiphona festi.',
+      isDayDependent: true,
+    });
+  });
+
+  test('cible hors de la base à plusieurs lignes ou dépendant du jour : renvoi gardé, essai sans trace', () => {
+    expect(resolveNamed('Responsory2')).toEqual({
+      text: [
+        '@SanctiM/01-06:Responsory2',
+        '(sed feria 7)',
+        '@SanctiM/01-06:Responsory3:1',
+        '(sed rubrica 1960)',
+        '@Sancti/01-06:Ant Matutinum',
+      ].join('\n'),
+      isDayDependent: true,
+    });
+    // L'essai de développement de [Responsory2] a lu un renvoi introuvable : rien n'en reste.
+    expect([...corpus.missingReferences]).toEqual([]);
+  });
+
+  test('cible hors de la base, une ligne vide pour Perl (« _ » ou rien) : renvoi gardé, portée inchangée', () => {
+    for (const [sectionName, target] of [
+      ['Ant Laudes', 'Separator'],
+      ['Ant Vesperas', 'Vacua'],
+    ] as const) {
+      const lines = [
+        'Antiphona prima.',
+        `@SanctiM/01-06:${target}`,
+        'Antiphona secunda.',
+        '(sed feria 2 hic versus omittitur)',
+        'Antiphona tertia.',
+      ];
+      expect(resolveNamed(sectionName)).toEqual({ text: lines.join('\n'), isDayDependent: true });
+      // Comme Perl (setupstring, feria 2) : le bloc ôté remonte au-delà du renvoi, qui n'est pas vide.
+      // Développé en « _ », il aurait arrêté le bloc et laissé « Antiphona prima. ».
+      expect(processConditionalLines(lines, { subjects: { feria: '2' } }).lines).toEqual([
+        'Antiphona tertia.',
+      ]);
+    }
+  });
+
+  test('cible dans la base : renvoi gardé, ancré', () => {
+    corpus = new DivinumOfficiumCorpus(
+      webRoot,
+      'Latin',
+      new Set(['horas/Sancti/01-06', 'horas/SanctiM/01-06']),
+    );
+    expect(resolveNamed('Ant Matutinum').text).toBe(
+      'Antiphona communis.\n@SanctiM/01-06:AntMatutinumM:2\n(sed die Epiphaniæ dicitur)\nAntiphona festi.',
+    );
+  });
+});
+
+describe('renvoi vers « Octava » résolu à l’affichage par getrefs (sections [Commemoratio…])', () => {
+  beforeEach(() => {
+    writeLatinFile('horas', 'Sancti/12-26', [
+      '[Octava 1]',
+      'Commemoratio octavæ ad primas vesperas.',
+      '',
+      '[Octava 3]',
+      'Commemoratio octavæ ad secundas vesperas.',
+    ]);
+    writeLatinFile('horas', 'Sancti/12-27', ['[Oratio]', 'Oratio exempli.']);
+    // Comme horas/Tempora/Bavaria/Passaviensis/Nat29.
+    writeLatinFile('horas', 'Tempora/Nat29', [
+      '[Commemoratio 2]',
+      '@Sancti/12-26:Octava',
+      '',
+      '[Commemoratio 3]',
+      '@Sancti/12-26:Octava',
+      '(sed feria 7)',
+      'Commemoratio sabbati.',
+      '',
+      '[Commemoratio]',
+      '@Sancti/12-27:Octava',
+      '',
+      '[Oratio]',
+      '@Sancti/12-26:Octava',
+      '',
+      '[Commemoratio 4]',
+      '@:Octava',
+      '',
+      '[Octava 2]',
+      'Commemoratio octavæ propria.',
+    ]);
+    // Avant toute lecture : le corpus garde en cache l'absence d'un fichier.
+    writeLatinFile('missa', 'Tempora/Nat29', ['[Commemoratio 2]', '@Sancti/12-26:Octava']);
+  });
+
+  const resolveNamed = (domain: string, sectionName: string) =>
+    corpus.resolveSection(
+      domain,
+      'Tempora/Nat29',
+      corpus.listSections(domain, 'Tempora/Nat29').find((section) => section.name === sectionName)!,
+    );
+
+  test('section [Commemoratio…], fichier visé avec [Octava 1] et [Octava 3] : renvoi gardé, sans marque', () => {
+    expect(resolveNamed('horas', 'Commemoratio 2')).toEqual({
+      text: '@Sancti/12-26:Octava',
+      isDayDependent: true,
+    });
+    expect(resolveNamed('horas', 'Commemoratio 3')).toEqual({
+      text: '@Sancti/12-26:Octava\n(sed feria 7)\nCommemoratio sabbati.',
+      isDayDependent: true,
+    });
+    expect([...corpus.missingReferences]).toEqual([]);
+  });
+
+  test('renvoi relatif « @:Octava » : gardé, ancré au fichier de la section, sans marque', () => {
+    // setupstring_parse_file l'ancre en « @Tempora/Nat29:Octava » avant que getrefs le lise.
+    expect(resolveNamed('horas', 'Commemoratio 4')).toEqual({
+      text: '@Tempora/Nat29:Octava',
+      isDayDependent: true,
+    });
+    expect([...corpus.missingReferences]).toEqual([]);
+  });
+
+  test('hors de ce cas, marque « ⟦manquant » : autre section, fichier sans « Octava N », messe', () => {
+    expect(resolveNamed('horas', 'Oratio').text).toBe('⟦manquant Sancti/12-26:Octava⟧');
+    expect(resolveNamed('horas', 'Commemoratio').text).toBe('⟦manquant Sancti/12-27:Octava⟧');
+    expect(resolveNamed('missa', 'Commemoratio 2').text).toBe('⟦manquant Sancti/12-26:Octava⟧');
+    expect([...corpus.missingReferences]).toEqual([
+      'horas/Tempora/Nat29 [Oratio] -> Sancti/12-26:Octava',
+      'horas/Tempora/Nat29 [Commemoratio] -> Sancti/12-27:Octava',
+      'missa/Tempora/Nat29 [Commemoratio 2] -> Sancti/12-26:Octava',
+    ]);
+  });
+});
+
+describe('renvoi « …:Oratio » d’une section [Commemoratio…] construit à l’affichage par getrefs', () => {
+  beforeEach(() => {
+    writeLatinFile('horas', 'Tempora/Epi1-0a', ['[Oratio]', 'Oratio exempli.', '$Per Dominum']);
+    // Comme horas/Tempora/Epi1-0 [Commemoratio] et horas/Sancti/09-11bmv [Commemoratio 2].
+    writeLatinFile('horas', 'Tempora/Epi1-0', [
+      '[Commemoratio]',
+      '!Commemoratio exempli',
+      '@Tempora/Epi1-0a:Oratio:s/exempli/alia/',
+      '',
+      '[Commemoratio 2]',
+      '@Tempora/Epi1-0a:Oratio proper',
+      '(sed feria 7)',
+      'Commemoratio sabbati.',
+      '',
+      '[Commemoratio 3]',
+      '@Tempora/Epi9-9:Oratio',
+      '',
+      '[Commemoratio 4]',
+      '@Tempora/Epi1-0a:Commemoratio',
+      '',
+      '[Commemoratio 5]',
+      '!Commemoratio relativa',
+      '@:Oratio',
+      '',
+      '[Oratio]',
+      '@Tempora/Epi1-0a:Oratio:s/exempli/alia/',
+    ]);
+    // Avant toute lecture : le corpus garde en cache l'absence d'un fichier.
+    writeLatinFile('missa', 'Tempora/Epi1-0', ['[Commemoratio]', '@Tempora/Epi1-0a:Oratio']);
+  });
+
+  const resolveNamed = (domain: string, sectionName: string) =>
+    corpus.resolveSection(
+      domain,
+      'Tempora/Epi1-0',
+      corpus.listSections(domain, 'Tempora/Epi1-0').find((section) => section.name === sectionName)!,
+    );
+
+  test('office, section [Commemoratio…] : renvoi gardé tel quel, sans marque, texte dépendant du jour', () => {
+    expect(resolveNamed('horas', 'Commemoratio')).toEqual({
+      text: '!Commemoratio exempli\n@Tempora/Epi1-0a:Oratio:s/exempli/alia/',
+      isDayDependent: true,
+    });
+    // « Oratio proper » : getrefs ne cherche pas cette section ; le fichier visé suffit.
+    expect(resolveNamed('horas', 'Commemoratio 2')).toEqual({
+      text: '@Tempora/Epi1-0a:Oratio proper\n(sed feria 7)\nCommemoratio sabbati.',
+      isDayDependent: true,
+    });
+    expect([...corpus.missingReferences]).toEqual([]);
+  });
+
+  test('renvoi relatif « @:Oratio » : gardé, ancré au fichier de la section, comme « @Fichier:Oratio »', () => {
+    // setupstring_parse_file l'ancre en « @Tempora/Epi1-0:Oratio » avant que getrefs le lise.
+    expect(resolveNamed('horas', 'Commemoratio 5')).toEqual({
+      text: '!Commemoratio relativa\n@Tempora/Epi1-0:Oratio',
+      isDayDependent: true,
+    });
+    expect([...corpus.missingReferences]).toEqual([]);
+  });
+
+  test('hors de ce cas : fichier visé absent, objet « Commemoratio », autre section, messe', () => {
+    expect(resolveNamed('horas', 'Commemoratio 3').text).toBe('⟦manquant Tempora/Epi9-9:Oratio⟧');
+    expect(resolveNamed('horas', 'Commemoratio 4').text).toBe('⟦manquant Tempora/Epi1-0a:Commemoratio⟧');
+    expect(resolveNamed('horas', 'Oratio')).toEqual({
+      text: 'Oratio alia.\n$Per Dominum',
+      isDayDependent: false,
+    });
+    expect(resolveNamed('missa', 'Commemoratio')).toEqual({
+      text: 'Oratio exempli.\n$Per Dominum',
+      isDayDependent: false,
+    });
+  });
+});
+
+describe('commun pascal (C1, C2, C3 → C1p, C2p, C3p dans l’office)', () => {
+  beforeEach(() => {
+    writeLatinFile('horas', 'Commune/C3', [
+      '[Ant 2]',
+      'Antiphona communis.',
+      '',
+      '[Ant 3]',
+      'Antiphona tertia.',
+    ]);
+    // Comme les vrais fichiers pascals : héritage du commun (« @Commune/C3 »), puis sections propres.
+    writeLatinFile('horas', 'Commune/C3p', ['@Commune/C3', '', '[Ant 2]', 'Antiphona paschalis, allelúja.']);
+  });
+
+  const resolveFirst = (domain: string, file: string) =>
+    corpus.resolveSection(domain, file, corpus.listSections(domain, file)[0]!);
+
+  test('office : texte pascal différent, renvoi gardé et dépendant du jour', () => {
+    writeLatinFile('horas', 'Sancti/06-09', ['[Ant 2]', '@Commune/C3']);
+    expect(resolveFirst('horas', 'Sancti/06-09')).toEqual({
+      text: '@Commune/C3:Ant 2',
+      isDayDependent: true,
+    });
+  });
+
+  test('office : même texte dans le fichier pascal, renvoi développé', () => {
+    writeLatinFile('horas', 'Sancti/06-10', ['[Ant 3]', '@Commune/C3']);
+    expect(resolveFirst('horas', 'Sancti/06-10')).toEqual({
+      text: 'Antiphona tertia.',
+      isDayDependent: false,
+    });
+  });
+
+  test('office : section absente du fichier pascal, renvoi gardé (Divinum Officium la dirait manquante)', () => {
+    writeLatinFile('horas', 'Commune/C2', ['[Invit]', 'Invitatorium commune.']);
+    writeLatinFile('horas', 'Sancti/08-03', ['[Invit]', '@Commune/C2']);
+    expect(resolveFirst('horas', 'Sancti/08-03')).toEqual({
+      text: '@Commune/C2:Invit',
+      isDayDependent: true,
+    });
+  });
+
+  test('pas de commun pascal : messe, fichier qui contient « C3 », oraison', () => {
+    writeLatinFile('missa', 'Sancti/06-09', ['[Ant 2]', '@Commune/C3']);
+    writeLatinFile('horas', 'Commune/C3a', ['[Ant 2]', '@Commune/C3']);
+    writeLatinFile('horas', 'Commune/C3', [
+      '[Oratio]',
+      'Oratio communis.',
+      '',
+      '[Ant 2]',
+      'Antiphona communis.',
+    ]);
+    writeLatinFile('horas', 'Commune/C3p', [
+      '[Oratio]',
+      'Oratio paschalis.',
+      '',
+      '[Ant 2]',
+      'Antiphona paschalis.',
+    ]);
+    writeLatinFile('horas', 'Sancti/06-11', ['[Oratio]', '@Commune/C3']);
+    expect(resolveFirst('missa', 'Sancti/06-09').text).toBe('Antiphona communis.');
+    expect(resolveFirst('horas', 'Commune/C3a').text).toBe('Antiphona communis.');
+    expect(resolveFirst('horas', 'Sancti/06-11')).toEqual({
+      text: 'Oratio communis.',
+      isDayDependent: false,
+    });
+  });
+});
+
+describe('applySubstitutions, à la façon de Perl', () => {
+  const substitute = (text: string, substitutions: string) => corpus.applySubstitutions(text, substitutions);
+
+  test('« $ » sans /m vaut aussi avant le saut de ligne final', () => {
+    expect(substitute('alpha\nbeta\n', 's/$/!/')).toBe('alpha\nbeta!\n');
+    expect(substitute('alpha\nbeta\n', 's/$/!/g')).toBe('alpha\nbeta!\n!');
+    expect(substitute('alpha, beta\n', 's/\\, be.*a\\s$//')).toBe('alpha');
+  });
+
+  test('« $ » et « ^ » avec /m : pas de ligne de plus après le saut de ligne final pour « ^ »', () => {
+    expect(substitute('alpha\nbeta\n', 's/$/_/gm')).toBe('alpha_\nbeta_\n_');
+    expect(substitute('alpha\nbeta\n', 's/^/> /gm')).toBe('> alpha\n> beta\n');
+  });
+
+  test('« . » avec /s emporte le saut de ligne final', () => {
+    expect(substitute('alpha\nbeta\n', 's/\\nbeta.*//s')).toBe('alpha');
+  });
+
+  test('« \\w » couvre les lettres accentuées', () => {
+    expect(substitute('ánima, cetera\n', 's/\\w+\\, //')).toBe('cetera\n');
+    expect(substitute('ánima cetera\n', 's/[\\w]+ //')).toBe('cetera\n');
+  });
+
+  test('ponctuation échappée, accolade littérale, propriété Unicode', () => {
+    expect(substitute('alpha, beta\n', 's/\\,/;/')).toBe('alpha; beta\n');
+    expect(substitute('alpha {x}\n', 's/{x}/y/')).toBe('alpha y\n');
+    expect(substitute('alpha\n', 's/\\p{L}{2}/AL/')).toBe('ALpha\n');
+    expect(substitute('alpha\n', 's/\\pL/A/')).toBe('Alpha\n');
+  });
+
+  test('remplacement : groupes, « $& », « \\n », casse (\\l, \\u, \\L, \\U, \\E), « \\$ »', () => {
+    expect(substitute('Unum X Duo\n', 's/ X (.)/, \\l$1/')).toBe('Unum, duo\n');
+    expect(substitute('unum duo\n', 's/(\\w+) (\\w+)/\\u$2 \\1/')).toBe('Duo unum\n');
+    expect(substitute('alpha beta\n', 's/beta/[$&]/')).toBe('alpha [beta]\n');
+    expect(substitute('alpha BETA\n', 's/(BETA)/\\L$1\\E!/')).toBe('alpha beta!\n');
+    expect(substitute('alpha beta\n', 's/(beta)/\\U$1/')).toBe('alpha BETA\n');
+    expect(substitute('alpha beta\n', 's/ beta/\\n\\$Beta/')).toBe('alpha\n$Beta\n');
+  });
+
+  test('sélection de lignes : « 2-3 », « !2 », champs vides de fin ôtés comme split de Perl', () => {
+    expect(substitute('a\nb\nc\nd\n', '2-3')).toBe('b\nc\n');
+    expect(substitute('a\nb\nc\nd\n', '!2')).toBe('a\nc\nd\n');
+    expect(substitute('a\nb\n\n\n', '!1')).toBe('b\n');
+  });
+
+  test('motif ou remplacement non pris en charge : texte inchangé, noté dans rejectedSubstitutions', () => {
+    expect(substitute('alpha beta\n', 's/a\\bb//')).toBe('alpha beta\n');
+    expect(substitute('alpha beta\n', 's/beta/$nomen/')).toBe('alpha beta\n');
+    expect(substitute('alpha beta\n', 's/beta$nomen//')).toBe('alpha beta\n');
+    expect(substitute('alpha beta\n', 's/(?i)beta//')).toBe('alpha beta\n');
+    expect([...corpus.rejectedSubstitutions]).toEqual([
+      's/a\\bb//',
+      's/beta/$nomen/',
+      's/beta$nomen//',
+      's/(?i)beta//',
+    ]);
+  });
+});

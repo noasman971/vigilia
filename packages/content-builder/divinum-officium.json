@@ -8,7 +8,126 @@
     "/web/www/Tabulae/",
     "/web/cgi-bin/DivinumOfficium/",
     "/LICENSE",
-    "/README.md"
+    "/README.md",
+    "/web/cgi-bin/horas/",
+    "/web/cgi-bin/missa/"
   ],
-  "privateSparseCheckoutPaths": ["/web/www/missa/Francais/", "/web/www/horas/Francais/"]
+  "privateSparseCheckoutPaths": ["/web/www/missa/Francais/", "/web/www/horas/Francais/"],
+  "corpora": [
+    {
+      "languageFolder": "Latin",
+      "language": "la",
+      "sourceId": "do-latin"
+    },
+    {
+      "languageFolder": "Francais",
+      "language": "fr",
+      "sourceId": "do-french"
+    }
+  ],
+  "calendarSourceId": "do-latin",
+  "includedFolders": {
+    "missa": ["Commune", "Sancti", "Tempora", "Ordo"],
+    "horas": ["Commune", "Sancti", "Tempora", "Psalterium", "Martyrologium", "Appendix"]
+  },
+  "exclusions": {
+    "files": [
+      {
+        "reason": "Ordinaire de la messe de 1970 (OrdoN) et variante de 1967 (Ordo67) : hors des livres de 1962, droits non analysés. ADR 0006, option A.",
+        "paths": ["missa/Ordo/OrdoN", "missa/Ordo/Ordo67"]
+      },
+      {
+        "reason": "Ordinaires d'autres rites (ambrosien, mozarabe, dominicain, de Sarum, d'après Tabulae/data.txt) : hors du rite romain de 1962, comme les dossiers d'autres rites que l'import ne lit pas (SanctiM, SanctiOP, SanctiCist…). Rubriques en anglais dans OrdoA et OrdoOP.",
+        "paths": ["missa/Ordo/OrdoA", "missa/Ordo/OrdoM", "missa/Ordo/OrdoOP", "missa/Ordo/OrdoS"]
+      },
+      {
+        "reason": "Fêtes de la version « Rubrics 1960 - 2020 USA » de Divinum Officium (suffixe n, Kalendaria/NC.txt) : hors des livres de 1962, droits des textes postérieurs non analysés, titres souvent en anglais. Aucun calendrier de 1960 ne s'en sert (recherche au commit épinglé).",
+        "paths": [
+          "missa/Sancti/01-03n",
+          "missa/Sancti/01-06n",
+          "missa/Sancti/03-23n",
+          "missa/Sancti/04-28n",
+          "missa/Sancti/05-13n",
+          "missa/Sancti/05-16n",
+          "missa/Sancti/05-18n",
+          "missa/Sancti/05-21n",
+          "missa/Sancti/05-22n",
+          "missa/Sancti/06-03n",
+          "missa/Sancti/06-22n",
+          "missa/Sancti/06-30n",
+          "missa/Sancti/07-06n",
+          "missa/Sancti/07-09n",
+          "missa/Sancti/07-24n",
+          "missa/Sancti/08-02n",
+          "missa/Sancti/08-07n",
+          "missa/Sancti/08-09n",
+          "missa/Sancti/08-13n",
+          "missa/Sancti/08-14n",
+          "missa/Sancti/09-09n",
+          "missa/Sancti/09-20n",
+          "missa/Sancti/09-23n",
+          "missa/Sancti/09-26n",
+          "missa/Sancti/10-19n",
+          "missa/Sancti/10-25n",
+          "missa/Sancti/11-03n",
+          "missa/Sancti/11-24n",
+          "missa/Sancti/12-09n",
+          "missa/Sancti/12-12n",
+          "horas/Sancti/01-06n",
+          "horas/Sancti/03-23n",
+          "horas/Sancti/04-28n",
+          "horas/Sancti/05-13n",
+          "horas/Sancti/05-16n",
+          "horas/Sancti/05-18n",
+          "horas/Sancti/05-21n",
+          "horas/Sancti/05-22n",
+          "horas/Sancti/06-03n",
+          "horas/Sancti/06-22n",
+          "horas/Sancti/06-30n",
+          "horas/Sancti/07-06n",
+          "horas/Sancti/07-09n",
+          "horas/Sancti/07-24n",
+          "horas/Sancti/07-26n",
+          "horas/Sancti/08-02n",
+          "horas/Sancti/08-07n",
+          "horas/Sancti/08-09n",
+          "horas/Sancti/08-13n",
+          "horas/Sancti/09-09n",
+          "horas/Sancti/09-20n",
+          "horas/Sancti/09-23n",
+          "horas/Sancti/09-26n",
+          "horas/Sancti/10-19n",
+          "horas/Sancti/10-25n",
+          "horas/Sancti/11-03n",
+          "horas/Sancti/11-13n",
+          "horas/Sancti/11-24n",
+          "horas/Sancti/12-09n",
+          "horas/Sancti/12-12n"
+        ]
+      }
+    ],
+    "sectionNames": [
+      {
+        "reason": "Notes de travail de Divinum Officium, en anglais ou en latin : pas un texte liturgique. ADR 0006, option A.",
+        "names": ["Comment"]
+      }
+    ],
+    "sections": [
+      {
+        "reason": "Leçon en anglais dans le dossier Latin (« The martyr George… »).",
+        "path": "horas/Sancti/04-23",
+        "section": "Lectio94"
+      },
+      {
+        "reason": "La même leçon en anglais, héritée de Sancti/04-23 (@Sancti/04-23).",
+        "path": "horas/Sancti/Bavaria/Monacensis/04-23",
+        "section": "Lectio94"
+      },
+      {
+        "reason": "Section [ ] : note de travail en anglais (« Invit monastic same as Trid… »).",
+        "path": "horas/Psalterium/Special/Matutinum Special",
+        "section": " "
+      }
+    ]
+  }
 }

@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Racine du dépôt, déduite de l'emplacement de ce fichier (packages/content-builder/src). */
@@ -9,13 +9,28 @@ export const DIVINUM_OFFICIUM_CONFIG_PATH = fileURLToPath(
   new URL('../divinum-officium.json', import.meta.url),
 );
 
-/** Dossiers que Git ne doit jamais suivre, relatifs à la racine, au format de Git. */
+/** Base privée et son rapport : jamais suivis par Git. Relatif à la racine, au format de Git. */
 export const PRIVATE_CONTENT_DIRECTORY = 'content/private/';
+
+/** Base publique et son rapport : jamais suivis par Git. Relatif à la racine, au format de Git. */
 export const BUILD_CONTENT_DIRECTORY = 'content/build/';
+
+/** Copie de Divinum Officium et mesures : jamais suivies par Git. Relatif à la racine, au format de Git. */
 export const CACHE_DIRECTORY = '.cache/';
+
+/**
+ * Chemin relatif à la racine du dépôt, avec « / », pour les messages et les rapports.
+ * @param path Chemin absolu.
+ * @param repositoryRoot Racine du dépôt ; ce dépôt par défaut.
+ * @returns Le chemin relatif, avec « / » même sous Windows.
+ */
+export function describeRepositoryPath(path: string, repositoryRoot: string = REPOSITORY_ROOT): string {
+  return relative(repositoryRoot, path).replace(/\\/g, '/');
+}
 
 /** Chemins du contenu pour un dépôt donné. */
 export type ContentPaths = {
+  /** Racine du dépôt. */
   repositoryRoot: string;
   /** Fiches de sources et manifeste des actifs, versionnés. */
   sourcesDirectory: string;
@@ -27,6 +42,10 @@ export type ContentPaths = {
   divinumOfficiumCache: string;
   /** Lockfile npm : licences des dépendances. */
   npmLockfile: string;
+  /** Commit épinglé de Divinum Officium, corpus, dossiers et règles de tri. */
+  divinumOfficiumConfig: string;
+  /** Exceptions au contrôle de langue, avec leur raison. */
+  languageCheckExceptions: string;
 };
 
 /**
@@ -41,6 +60,13 @@ export function resolveContentPaths(repositoryRoot: string): ContentPaths {
     privateDatabase: join(repositoryRoot, 'content', 'private', 'prive.sqlite'),
     divinumOfficiumCache: join(repositoryRoot, '.cache', 'divinum-officium'),
     npmLockfile: join(repositoryRoot, 'package-lock.json'),
+    divinumOfficiumConfig: join(repositoryRoot, 'packages', 'content-builder', 'divinum-officium.json'),
+    languageCheckExceptions: join(
+      repositoryRoot,
+      'packages',
+      'content-builder',
+      'language-check-exceptions.json',
+    ),
   };
 }
 

@@ -1,0 +1,308 @@
+// Tests de la base publique construite (npm run test:contenu), au schéma version 1 (ADR 0007).
+// Ils exigent content/build/public.sqlite : sans elle, ce fichier échoue avec un message qui dit
+// comment la construire.
+import { existsSync } from 'node:fs';
+import { DatabaseSync, type SQLOutputValue } from 'node:sqlite';
+import { afterAll, describe, expect, test } from 'vitest';
+import {
+  CONTENT_DATABASE_SCHEMA_VERSION,
+  CONTENT_METADATA_NAMES,
+  PUBLISHABLE_RIGHTS_STATUSES,
+  type TextDomain,
+} from '@vigilia/content-schema';
+import { processConditionalLines } from '@vigilia/liturgy-engine';
+import { matchExclusionRule } from '../src/content-exclusions.ts';
+import { computeContentFingerprint } from '../src/content-fingerprint.ts';
+import { readDivinumOfficiumConfig } from '../src/divinum-officium.ts';
+import { checkTextLanguage } from '../src/language-check.ts';
+import {
+  describeCalendarEntryKey,
+  describeTextKey,
+  readLanguageCheckExceptions,
+} from '../src/language-check-exceptions.ts';
+import { DEFAULT_CONTENT_PATHS } from '../src/paths.ts';
+
+/**
+ * Chiffres de la construction au commit épinglé de Divinum Officium, après le tri de l'ADR 0007.
+ * Phase 0 : 36 982 textes latins, dont 205 dépendant du jour. La comparaison de non-régression
+ * (npm run contenu:non-regression) explique chaque texte retiré par une règle d'exclusion.
+ * 304 dépendant du jour : 200 avant les renvois gardés, puis 84 textes dont le renvoi vise une section
+ * à variantes (35) ou que le commun pascal change (49) (ADR 0007, section 2.5), puis 20 textes dont le
+ * renvoi est résolu à l'affichage (getrefs) : 8 de Tempora/Bavaria/Passaviensis vers « Octava », et 12
+ * sections [Commemoratio…] dont le renvoi « …:Oratio » donne antienne, verset et oraison.
+ */
+const EXPECTED_LATIN_TEXT_COUNT = 36_661;
+const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 304;
+/**
+ * Renvois gardés vers un fichier hors de la base : SanctiM/, dans Tempora/Nat07 à Nat12 [Responsory2].
+ * Leur cible fait plusieurs lignes : la développer changerait la portée des conditions. En 1960,
+ * « (sed rubrica 1960) » les ôte toujours (test « ôtés en 1960 »).
+ */
+const EXPECTED_KEPT_INCLUSIONS_OUTSIDE_DATABASE = 12;
+/**
+ * Renvois gardés que Divinum Officium résout à l'affichage (getrefs) : 10 vers « Octava » (Passaviensis),
+ * 12 vers un objet « …Oratio » (Tempora/Epi1-0, Pasc3-0, Quad5-5Feria… ; Sancti/11-03sec).
+ */
+const EXPECTED_DISPLAY_RESOLVED_INCLUSIONS = 22;
+const EXPECTED_CALENDAR_DAY_COUNT = 280;
+const EXPECTED_CALENDAR_ENTRY_COUNT = 336;
+
+const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
+if (!existsSync(PUBLIC_DATABASE_PATH)) {
+  throw new Error(
+    `Base publique absente : ${PUBLIC_DATABASE_PATH}.\n` +
+      'Lance « npm run contenu:sources » puis « npm run contenu:construire » à la racine du dépôt.',
+  );
+}
+
+const database = new DatabaseSync(PUBLIC_DATABASE_PATH, { readOnly: true });
+afterAll(() => database.close());
+
+const config = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig);
+
+function readRow(sql: string, ...parameters: string[]): Record<string, SQLOutputValue> | undefined {
+  return database.prepare(sql).get(...parameters);
+}
+
+function countRows(sql: string, ...parameters: string[]): number {
+  return Number(readRow(sql, ...parameters)?.n);
+}
+
+function readLatinText(domain: string, file: string, section: string): string {
+  const row = readRow(
+    "SELECT content FROM texts WHERE domain=? AND file=? AND section=? AND language='la'",
+    domain,
+    file,
+    section,
+  );
+  return String(row?.content);
+}
+
+function readMetadata(): Map<string, string> {
+  const rows = database.prepare('SELECT name, value FROM metadata').all();
+  return new Map(rows.map((row) => [String(row.name), String(row.value)]));
+}
+
+type StoredTextKey = {
+  domain: TextDomain;
+  file: string;
+  section: string;
+  variantCondition: string;
+  language: string;
+};
+
+function readTexts(): (StoredTextKey & { content: string; isDayDependent: boolean })[] {
+  return database
+    .prepare(
+      'SELECT domain, file, section, variant_condition, language, is_day_dependent, content FROM texts',
+    )
+    .all()
+    .map((row) => ({
+      domain: String(row.domain) as TextDomain,
+      file: String(row.file),
+      section: String(row.section),
+      variantCondition: String(row.variant_condition),
+      language: String(row.language),
+      isDayDependent: Number(row.is_day_dependent) === 1,
+      content: String(row.content),
+    }));
+}
+
+type StoredText = ReturnType<typeof readTexts>[number];
+
+/**
+ * Renvoi gardé (ADR 0007, section 2.5) : « @Fichier:Section[:substitutions] », ou le même après une
+ * condition (« (feria 2) @:Feria2 Ant 2 »). Groupes : fichier, section.
+ */
+const KEPT_INCLUSION_PATTERN = /^(?:\([^)]*\)\s*)?@([^\n:]*)(?::([^\n:]*))?/;
+
+/** Valeurs du sujet « feria » de Divinum Officium (SetupString.pl : `$dayofweek + 1`). */
+const WEEKDAY_VALUES = ['1', '2', '3', '4', '5', '6', '7'];
+
+/** Indices de l'heure que getrefs essaie (orationes.pl, l. 997-1002). */
+const GETREFS_HOUR_INDICES = [1, 2, 3];
+
+/** Renvoi gardé, sa cible résolue : fichier et section du texte quand le renvoi les omet. */
+type KeptInclusion = { text: StoredText; line: string; file: string; section: string };
+
+/**
+ * Lit un renvoi gardé. Un « @:Section » vise le fichier de la ligne, comme Divinum Officium après les
+ * conditions (`get_loadtime_inclusion`) ; un « @Fichier » vise la section de la ligne.
+ */
+function parseKeptInclusion(text: StoredText, line: string): KeptInclusion | null {
+  const match = KEPT_INCLUSION_PATTERN.exec(line);
+  if (!match) return null;
+  return { text, line, file: match[1]?.trim() || text.file, section: match[2]?.trim() || text.section };
+}
+
+function listKeptInclusions(): KeptInclusion[] {
+  return readTexts().flatMap((text) =>
+    text.content.split('\n').flatMap((line) => parseKeptInclusion(text, line) ?? []),
+  );
+}
+
+const OTHER_DOMAIN = { missa: 'horas', horas: 'missa' } as const;
+
+/** Une ligne de `texts` a-t-elle ce fichier (et cette section), dans ce domaine ou dans l'autre ? */
+function isStored(domain: TextDomain, file: string, section?: string): boolean {
+  const sql = `SELECT count(*) n FROM texts WHERE domain=? AND file=?${section === undefined ? '' : ' AND section=?'}`;
+  const parameters = section === undefined ? [file] : [file, section];
+  return [domain, OTHER_DOMAIN[domain]].some((candidate) => countRows(sql, candidate, ...parameters) > 0);
+}
+
+/**
+ * Renvoi que getrefs résout à l'affichage, ligne qui commence par « @ » dans une section
+ * [Commemoratio…] de l'office (orationes.pl), écrit avec ou sans son fichier (setupstring_parse_file
+ * ancre « @:X » au fichier lu avant getrefs ; `file` est alors celui du texte) : vers « Commemoratio »
+ * ou « Octava », absente, le fichier ayant « nom 1 » à « nom 3 » (l. 997-1002) ; ou vers un objet qui
+ * contient « oratio », sans « commemoratio » ni « octava », fichier dans la base (l. 1026-1135 :
+ * antienne, verset, oraison). Un renvoi écrit après une condition n'est pas compté ici : aucun dans
+ * une section [Commemoratio…] au commit épinglé.
+ */
+function isResolvedByGetrefs({ text, line, file, section }: KeptInclusion): boolean {
+  if (text.domain !== 'horas' || !text.section.startsWith('Commemoratio') || !line.startsWith('@')) {
+    return false;
+  }
+  if (/^(?:commemoratio|octava)$/i.test(section)) {
+    if (isStored('horas', file, section)) return false;
+    return GETREFS_HOUR_INDICES.some((index) => isStored('horas', file, `${section} ${index}`));
+  }
+  return /oratio/i.test(section) && !/commemoratio|octava/i.test(section) && isStored('horas', file);
+}
+
+function describeInclusion({ text, line }: KeptInclusion): string {
+  return `${describeTextKey(text)} : ${line}`;
+}
+
+describe('base publique', () => {
+  test('schéma version 1 et métadonnées complètes', () => {
+    expect(Number(readRow('PRAGMA user_version')?.user_version)).toBe(CONTENT_DATABASE_SCHEMA_VERSION);
+    const metadata = readMetadata();
+    expect([...metadata.keys()].sort()).toEqual([...CONTENT_METADATA_NAMES].sort());
+    expect(metadata.get('schema_version')).toBe(String(CONTENT_DATABASE_SCHEMA_VERSION));
+    expect(metadata.get('database_kind')).toBe('public');
+    expect(metadata.get('divinum_officium_repository')).toBe(config.repositoryUrl);
+    expect(metadata.get('divinum_officium_commit')).toBe(config.commit);
+    expect(metadata.get('languages')).toBe('["la"]');
+    expect(metadata.get('text_count')).toBe(String(EXPECTED_LATIN_TEXT_COUNT));
+  });
+
+  test('empreinte recalculée égale à l’empreinte enregistrée', () => {
+    expect(computeContentFingerprint(database)).toBe(readMetadata().get('content_fingerprint'));
+  });
+
+  test('aucun texte aux droits non clarifiés, aucun texte hors du latin', () => {
+    const placeholders = PUBLISHABLE_RIGHTS_STATUSES.map(() => '?').join(',');
+    const sql = `SELECT count(*) n FROM texts t JOIN sources s ON s.id=t.source_id
+      WHERE s.rights_status NOT IN (${placeholders})`;
+    expect(countRows(sql, ...PUBLISHABLE_RIGHTS_STATUSES)).toBe(0);
+    expect(countRows("SELECT count(*) n FROM texts WHERE language<>'la'")).toBe(0);
+  });
+
+  test('chiffres attendus : textes latins, textes dépendant du jour, calendrier', () => {
+    expect(countRows("SELECT count(*) n FROM texts WHERE language='la'")).toBe(EXPECTED_LATIN_TEXT_COUNT);
+    expect(countRows("SELECT count(*) n FROM texts WHERE language='la' AND is_day_dependent=1")).toBe(
+      EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT,
+    );
+    expect(countRows('SELECT count(DISTINCT month_day) n FROM calendar_entries')).toBe(
+      EXPECTED_CALENDAR_DAY_COUNT,
+    );
+    expect(countRows('SELECT count(*) n FROM calendar_entries')).toBe(EXPECTED_CALENDAR_ENTRY_COUNT);
+  });
+
+  test('aucune ligne visée par une règle d’exclusion de divinum-officium.json', () => {
+    const excluded = readTexts().filter((text) => matchExclusionRule(config.exclusions, text) !== null);
+    expect(excluded.map(describeTextKey)).toEqual([]);
+  });
+
+  test('contrôle de langue : aucun texte signalé hors des exceptions', () => {
+    const { exceptions, problems } = readLanguageCheckExceptions(
+      DEFAULT_CONTENT_PATHS.languageCheckExceptions,
+      'language-check-exceptions.json',
+    );
+    expect(problems).toEqual([]);
+    const allowed = new Set(exceptions.map(describeTextKey));
+    const flagged = readTexts()
+      .filter((text) => checkTextLanguage(text.content).suspectedLanguage !== null)
+      .map(describeTextKey)
+      .filter((key) => !allowed.has(key));
+    expect(flagged).toEqual([]);
+  });
+
+  test('contrôle de langue des titres du calendrier : seuls les titres notés dans calendarTitles', () => {
+    const { calendarTitleExceptions } = readLanguageCheckExceptions(
+      DEFAULT_CONTENT_PATHS.languageCheckExceptions,
+      'language-check-exceptions.json',
+    );
+    const flagged = database
+      .prepare('SELECT month_day, position, file, title FROM calendar_entries')
+      .all()
+      .filter((row) => checkTextLanguage(String(row.title)).suspectedLanguage !== null)
+      .map((row) =>
+        describeCalendarEntryKey({
+          monthDay: String(row.month_day),
+          position: Number(row.position),
+          file: String(row.file),
+        }),
+      );
+    expect(flagged.sort()).toEqual(calendarTitleExceptions.map(describeCalendarEntryKey).sort());
+  });
+
+  test('renvois gardés : dans les textes dépendant du jour, cible dans la base sauf deux cas comptés', () => {
+    const inclusions = listKeptInclusions();
+    expect(inclusions.filter((inclusion) => !inclusion.text.isDayDependent).map(describeInclusion)).toEqual(
+      [],
+    );
+    const displayResolved = inclusions.filter(isResolvedByGetrefs);
+    const unresolved = inclusions.filter(({ text, file, section }) => !isStored(text.domain, file, section));
+    const outside = unresolved.filter(({ text, file }) => !isStored(text.domain, file));
+    // Fichier dans la base, section absente, et pas un cas de getrefs : renvoi cassé.
+    const broken = unresolved.filter(
+      (inclusion) => !displayResolved.includes(inclusion) && !outside.includes(inclusion),
+    );
+    expect(broken.map(describeInclusion)).toEqual([]);
+    expect(displayResolved).toHaveLength(EXPECTED_DISPLAY_RESOLVED_INCLUSIONS);
+    expect(outside.filter(({ file }) => !file.startsWith('SanctiM/')).map(describeInclusion)).toEqual([]);
+    expect(outside).toHaveLength(EXPECTED_KEPT_INCLUSIONS_OUTSIDE_DATABASE);
+  });
+
+  test('renvois gardés hors de la base : ôtés en 1960 par les conditions, chaque jour de la semaine', () => {
+    const outsideTexts = new Set(
+      listKeptInclusions()
+        .filter(({ text, file }) => !isStored(text.domain, file))
+        .map(({ text }) => text),
+    );
+    const survivors = [...outsideTexts].flatMap((text) =>
+      WEEKDAY_VALUES.flatMap((feria) => {
+        const processed = processConditionalLines(text.content.split('\n'), { subjects: { feria } });
+        // Une condition qui ne dépend pas que du jour de la semaine : contrôle impossible, à regarder.
+        if (processed.isDayDependent) return [`${describeTextKey(text)} : condition autre que « feria »`];
+        return processed.lines.flatMap((line) => {
+          const inclusion = parseKeptInclusion(text, line);
+          return inclusion && !isStored(text.domain, inclusion.file)
+            ? [`feria ${feria}, ${describeInclusion(inclusion)}`]
+            : [];
+        });
+      }),
+    );
+    expect(survivors).toEqual([]);
+  });
+
+  test('calendrier 1960 : 7 octobre, Notre-Dame du Rosaire', () => {
+    const day = readRow("SELECT * FROM calendar_entries WHERE month_day='10-07' AND position=0");
+    expect(day?.file).toBe('Sancti/10-07');
+    expect(day?.title).toBe('Festum Beatae Mariae Virginis a Rosario');
+    expect(day?.source_id).toBe(config.calendarSourceId);
+  });
+
+  test('messe du 7 octobre : introït et évangile par renvoi', () => {
+    expect(readLatinText('missa', 'Sancti/10-07', 'Introitus')).toMatch(/Gaudeámus omnes in Dómino/);
+    expect(readLatinText('missa', 'Sancti/10-07', 'Evangelium')).not.toMatch(/@|⟦/);
+  });
+
+  test('fêtes du calendrier : pas de renvoi cassé', () => {
+    const sql = `SELECT count(*) n FROM texts t JOIN calendar_entries c ON c.file=t.file
+      WHERE t.content LIKE '%⟦manquant%'`;
+    expect(countRows(sql)).toBe(0);
+  });
+});
