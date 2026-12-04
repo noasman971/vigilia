@@ -1,5 +1,7 @@
-// Script « verifier-droits » : npm run verifier-droits (à la racine), en local et en CI.
+// Script « verifier-droits » (le nom npm est imposé par la spécification) :
+// npm run verifier-droits (à la racine), en local et en CI.
 // Échoue (code 1) au moindre problème de droits ; code 2 si le contrôle n'a pas pu se faire.
+import { describeError } from './errors.ts';
 import { REPOSITORY_ROOT } from './paths.ts';
 import { verifyRights, type RightsVerificationReport } from './rights-verification.ts';
 
@@ -7,7 +9,7 @@ function describeSummary(report: RightsVerificationReport): string {
   const publicDatabase =
     report.publicTextCount === null
       ? 'base publique non construite'
-      : `base publique : ${report.publicTextCount} textes contrôlés`;
+      : `base publique : ${report.publicTextCount} textes contrôlés, dont ${report.languageCheckedTextCount ?? 0} par le contrôle de langue, et ${report.languageCheckedTitleCount ?? 0} titres du calendrier`;
   const dependencies =
     report.dependencyCount === null
       ? 'pas de package-lock.json'
@@ -28,8 +30,6 @@ try {
     console.log(`verifier-droits : aucun problème. ${describeSummary(report)}`);
   }
 } catch (error) {
-  console.error(
-    `verifier-droits n'a pas pu finir : ${error instanceof Error ? error.message : String(error)}`,
-  );
+  console.error(`verifier-droits n'a pas pu finir : ${describeError(error)}`);
   process.exitCode = 2;
 }

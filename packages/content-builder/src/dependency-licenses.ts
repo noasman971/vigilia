@@ -7,6 +7,7 @@
  * Ce contrôle lit les licences déclarées, pas les fichiers LICENSE eux-mêmes.
  */
 import { existsSync, readFileSync } from 'node:fs';
+import { describeError } from './errors.ts';
 
 /** Identifiants SPDX refusés quand ils sont la seule option : GPL, AGPL, LGPL, toutes versions. */
 const COPYLEFT_LICENSE_PATTERN = /^(?:A|L)?GPL(?:$|[-+])/i;
@@ -127,7 +128,7 @@ export function checkDependencyLicenses(lockfilePath: string): DependencyLicense
   try {
     lockfile = JSON.parse(readFileSync(lockfilePath, 'utf8'));
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
+    const reason = describeError(error);
     return { problems: [`${LOCKFILE_LABEL} : JSON illisible (${reason}).`], checkedPackageCount: 0 };
   }
   const packages: unknown =
