@@ -6,7 +6,7 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
 
 - **Aucun texte, audio, image, police ou partition sans droits clairs.**
 - Chaque source a une fiche dans `content/sources/<id>.json` : auteurs, édition, lien, licence,
-  statut, preuve, note, relecture.
+  statut, preuve, fichier numérique, note, relecture (format plus bas).
 - **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` entrent dans la base publique.
   Tout autre statut, même ajouté plus tard, reste dehors.
 - Deux bases : publique (publiable) et privée (travail local, jamais diffusée ni versionnée).
@@ -22,22 +22,75 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
 | `a_clarifier` | non | Droits incertains |
 | `autorisation_requise` | non | Accord écrit nécessaire |
 
+Ces quatre valeurs restent en français : la spécification les impose.
+
+## Format des fiches
+
+Une fiche par source : `content/sources/<id>.json`, validée par zod (`textSourceSchema` de
+`@vigilia/content-schema`). Tous les champs sont obligatoires et non vides, sauf deux. Un champ inconnu
+est refusé, les anciens noms français (`nom`, `statut`…) aussi.
+
+| Champ | Contenu |
+|---|---|
+| `id` | Identifiant, égal au nom du fichier (minuscules, chiffres, tirets). `assets` est réservé au manifeste |
+| `name` | Nom lisible |
+| `authors` | Liste des auteurs, traducteurs ou projets |
+| `edition` | Édition ou version précise (date, commit, volume) |
+| `url` | Lien http ou https |
+| `license` | Licence ou situation juridique, en clair |
+| `rightsStatus` | Statut pour l'**application** : seuls `libre` et `licence_ouverte` entrent dans la base publique |
+| `repositoryRightsStatus` | Facultatif. Statut pour le **dépôt public**, noté à part. Absent : rien de cette source n'est versionné. Contrôlé à partir de la phase 7 (`content/original/`) |
+| `proof` | Où et comment le statut a été établi |
+| `digitalFile` | Le fichier numérique utilisé (numérisation, OCR, saisie) : qui l'a produit, à quelles conditions, où elles sont écrites |
+| `note` | Réserves, contrôles restants |
+| `review` | Facultatif. Relecture humaine de la **fiche** : `{ "reviewer": "…", "reviewedOn": "AAAA-MM-JJ" }`. Ce n'est pas la relecture des textes, notée texte par texte dans la base (phase 7) |
+
+`rightsStatus` tient compte de l'œuvre **et** du fichier numérique. La base recopie chaque fiche
+retenue dans sa table `sources` ; la vue `text_provenance` la joint à chaque texte
+([modele-de-donnees.md](modele-de-donnees.md)).
+
+Manifeste des actifs : `content/sources/assets.json`, `{ "assets": [...] }`, chaque actif avec `path`,
+`origin`, `license`, `rightsStatus`, `proof` et `sha256`. Un chemin n'y figure qu'une fois.
+
 ## Contrôle automatique : `npm run verifier-droits`
 
 Il échoue (code 1) si :
 
 - une fiche est invalide, incomplète, ou si son `id` diffère du nom du fichier ;
-- `content/sources/actifs.json` manque, est invalide, ou déclare un fichier absent ;
+- `content/sources/assets.json` manque, est invalide, ou déclare un fichier absent ;
 - un actif déclaré a un statut non publiable, ou son SHA-256 ne correspond plus au fichier ;
 - un fichier suivi ou ajoutable par Git :
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base SQLite, reconnue à son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et
     leurs fichiers annexes) ou à son en-tête (`SQLite format 3`), quelle que soit son extension ;
   - se trouve sous `content/` sans être une fiche `content/sources/*.json` (ou un `README.md`) ;
-  - est un média (police, image, audio, vidéo, partition, document : liste `DECLARED_MEDIA_EXTENSIONS`)
-    ou un fichier binaire (octet nul dans ses 8 000 premiers octets), sans déclaration dans `actifs.json` ;
-- la base publique contient un texte d'une source non publiable, sans fiche, ou dans une autre langue
-  que le latin (colonne `langue`) ;
+  - est un média (police, image, audio, vidéo, partition, document : liste `DECLARED_MEDIA_EXTENSIONS`,
+    qui compte aussi les formats texte `.abc`, `.mscx`, `.mus`, `.eps`, `.ps`, `.ai`, sans octet nul)
+    ou un fichier binaire (octet nul dans ses 8 000 premiers octets), sans déclaration dans `assets.json` ;
+- `content/build/public.sqlite` existe et :
+  - n'est pas au schéma version 1 (base d'une phase précédente : la reconstruire) ;
+  - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
+    ceux de `CONTENT_DATABASE_SCHEMA_SQL`, SQL comparé aux espaces près (« Reconstruis-la ») : par
+    exemple une table ajoutée pleine de français, une vue `text_provenance` remplacée. Au moindre écart,
+    les contrôles suivants de la base ne tournent pas ;
+  - garde des pages libres (`PRAGMA freelist_count` non nul), où des données supprimées peuvent rester,
+    ou des octets après sa dernière page (taille du fichier différente de `page_count` × `page_size`) :
+    par exemple une table de français supprimée sans `VACUUM`. « Reconstruis-la » ; les contrôles
+    suivants ne tournent pas. La construction finit par `VACUUM` : une base reconstruite n'a ni l'un ni
+    l'autre ;
+  - a dans `metadata` un nom absent ou inconnu (liste exacte : `CONTENT_METADATA_NAMES`), ou une valeur
+    fausse : `schema_version` différent de `user_version`, `database_kind` autre que `public`,
+    `languages` ou `text_count` différents de ce que contient `texts`, `divinum_officium_commit`
+    différent du commit de `divinum-officium.json` ;
+  - contient un texte d'une source non publiable, sans fiche, ou dans une autre langue que le latin
+    (colonne `language`) ;
+  - garde une fiche différente de celle du dépôt, ou une empreinte du contenu qui ne correspond plus
+    (l'empreinte couvre `sources`, `texts` et `calendar_entries`) ;
+  - contient une ligne visée par une règle d'exclusion de `divinum-officium.json` ;
+  - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue (plus bas),
+    sans exception notée ;
+  - `divinum-officium.json` ou `language-check-exceptions.json` est illisible, ou une exception ne
+    vise aucun texte ni aucun titre de la base ;
 - une dépendance npm de `package-lock.json` n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option.
 
@@ -46,9 +99,63 @@ Il tourne en local et dans les deux jobs de la CI.
 
 Ce qu'il **ne voit pas** :
 
+- dans `metadata`, les valeurs de `built_at`, `vigilia_commit` et `divinum_officium_repository` (le nom
+  est exigé, la valeur n'est pas contrôlée) ;
 - un texte liturgique copié dans un fichier texte ordinaire hors de `content/` (`docs/`, code) ;
-- un texte d'une autre langue étiqueté `la` dans la base publique : voir la fiche `do-latin` plus bas ;
+- des octets laissés dans l'espace inutilisé d'une page en service de la base (une base retouchée à la
+  main pourrait y cacher des données) ;
+- un texte non latin trop court pour déclencher le contrôle de langue (moins de 2 mots repères) ;
+- un média en texte d'un format absent de la liste (ex. MusicXML enregistré en `.xml`) : la liste ne
+  peut pas tout prévoir ;
 - les fichiers `LICENSE` des dépendances : il lit seulement la licence déclarée sur npm.
+
+## Contrôle de langue
+
+But : attraper un texte non latin étiqueté `la`. Ce n'est **pas** une preuve de latinité. Code :
+`packages/content-builder/src/language-check.ts` (`checkTextLanguage`). Règles : ADR 0007, section 4.4.
+
+1. Le texte est mis en minuscules, sans accents, puis coupé en mots.
+2. On compte les occurrences de mots repères : 64 anglais (`the`, `and`, `of`…, `saint`, `feast`) et
+   56 français (`le`, `les`, `pour`…, `seigneur`, `eglise`). Les mots qui sont aussi des formes latines
+   (`a`, `in`, `est`, `et`, `qui`, `de`, `he`, `une`…) sont écartés des listes.
+3. Une liste est déclenchée à partir de 10 repères, ou de 2 repères qui font au moins 10 % des mots.
+   Les deux listes : la plus forte (l'anglais à égalité).
+
+Mise en œuvre :
+
+- La construction contrôle chaque texte `la` inséré, et chaque titre du calendrier, et liste ceux qui
+  sont déclenchés dans son rapport. Elle n'exclut rien d'elle-même et réussit quand même.
+- `verifier-droits` refait le contrôle sur la base publique et échoue sur un texte ou un titre
+  déclenché.
+- Un texte déclenché se traite ainsi : non latin, on l'exclut dans `divinum-officium.json` (`sections`
+  ou `files`) ; latin, on l'ajoute à `language-check-exceptions.json` avec sa raison. **Jamais de
+  correction du texte.**
+- Un titre du calendrier déclenché se note dans `calendarTitles` de `language-check-exceptions.json`
+  (`monthDay`, `position`, `file`, `reason`), ou se soumet au propriétaire. Le schéma 1 n'a pas de règle
+  d'exclusion pour le calendrier. **Jamais de correction du titre.** Un seul, noté : `05-26` position 1
+  (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; son sort
+  se décide en phase 2.
+- Mesuré le 4 décembre 2026 : 36 661 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
+  contrôlés, 1 déclenché, 1 exception. Avant les
+  exclusions, sur la base de la phase 0, le même contrôle déclenchait 49 textes, tous en anglais.
+
+## Tri du contenu « latin »
+
+La langue d'un texte vient de son dossier (`Latin` → `la`), pas du texte. L'ADR 0006, option A
+(acceptée le 3 décembre 2026), a décidé un tri par règles nommées, dans
+`packages/content-builder/divinum-officium.json` (`exclusions`). Chaque règle porte sa raison, et chaque
+élément doit écarter au moins une ligne :
+
+- `missa/Ordo/OrdoN` (ordinaire de **1970**) et `missa/Ordo/Ordo67` (variante de 1967) : hors des
+  livres de 1962, droits non analysés ;
+- les ordinaires d'autres rites (`OrdoA`, `OrdoM`, `OrdoOP`, `OrdoS`) ;
+- 60 fichiers `Sancti/MM-JJn` de la version « Rubrics 1960 - 2020 USA » de Divinum Officium ;
+- les sections `Comment`, notes de travail en anglais ou en latin ;
+- trois sections en anglais : `horas/Sancti/04-23 [Lectio94]`, sa copie bavaroise, et la section `[ ]`
+  de `horas/Psalterium/Special/Matutinum Special`.
+
+Résultat : 321 textes de moins dans la base publique (36 982 → 36 661), chacun expliqué par une règle.
+Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## Fiches actuelles
 
@@ -56,14 +163,17 @@ Ce qu'il **ne voit pas** :
 
 | Champ | Valeur |
 |---|---|
-| Statut | **`licence_ouverte`, provisoire** : entre dans la base publique, en attente de la décision du propriétaire |
+| Statut | **`licence_ouverte`, provisoire** : valable pendant le développement, dépôt privé (ADR 0006, option A) |
 | Auteurs | Équipe du projet Divinum Officium (saisie et adaptation des textes) |
 | Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria` |
 | Lien | <https://github.com/DivinumOfficium/divinum-officium> |
 | Licence | MIT, Copyright (c) 2026 Divinum Officium |
 | Preuve | Fichier `LICENSE` à la racine du dépôt, au commit épinglé |
+| Fichier numérique | Fichiers texte du dépôt ; origine des numérisations ci-dessous, conditions à clarifier |
+| Relecture de la fiche | Aucune notée |
 
-**Doute à trancher par le propriétaire.** Selon `web/www/horas/Help/credits.html` (au commit épinglé) :
+**Doute sur les numérisations, à lever avant toute publication.** Selon
+`web/www/horas/Help/credits.html` (au commit épinglé) :
 
 - le latin vient d'abord d'une numérisation du Bréviaire romain de Ratisbonne (1888), faite par
   l'University of St Michael's College de Toronto ;
@@ -71,21 +181,15 @@ Ce qu'il **ne voit pas** :
 - le texte a ensuite été adapté sur des bréviaires de 1943 à 1962 ;
 - la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval.
 
-Le statut `licence_ouverte` reprend la décision du prototype. Les conditions de ces numérisations
-restent **à clarifier** avant toute publication. L'[ADR 0006](decisions/0006-divinum-officium-reference-latine.md)
-est donc seulement **proposée** : options A et B, à trancher par le propriétaire. Rien ne se publie avant.
+Décision du 3 décembre 2026 ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md), acceptée,
+option A) : `licence_ouverte` pendant le développement, dépôt privé. Avant toute publication, le
+propriétaire écrit aux mainteneurs de Divinum Officium pour clarifier l'état des droits de ces
+numérisations. Rien ne se publie avant, et le dépôt reste privé.
 
-**Contenu à trier.** La langue d'un texte vient de son dossier (`Latin`), pas du texte lui-même.
-Vérifié le 3 décembre 2026 dans la base publique, sous `do-latin` et `la` :
+**Contenu trié.** La base publique ne garde que ce qui passe les règles de tri (section « Tri du contenu
+« latin » » plus haut) et le contrôle de langue.
 
-- 42 sections `Comment`, notes en anglais de Divinum Officium ;
-- des leçons en anglais, par exemple `horas/Sancti/04-23`, section `Lectio94` ;
-- `missa/Ordo/OrdoN`, l'ordinaire de la messe de **1970**, et `missa/Ordo/Ordo67`, une variante
-  postérieure à 1962. Ils sont hors des livres de 1962, et leurs droits ne sont **analysés nulle part**.
-
-Exclusion proposée en phase 1, avec l'accord du propriétaire : voir l'ADR 0006, « Contenu à trier ».
-
-### `do-francais` : Divinum Officium, textes français
+### `do-french` : Divinum Officium, textes français
 
 | Champ | Valeur |
 |---|---|
@@ -94,14 +198,15 @@ Exclusion proposée en phase 1, avec l'accord du propriétaire : voir l'ADR 0006
 | Édition | Même commit : `web/www/missa/Francais`, `web/www/horas/Francais` |
 | Licence | MIT pour le dépôt, mais les crédits attribuent les textes à des ayants droit distincts |
 | Preuve | `credits.html` : les traductions du propre sont « l'œuvre et la propriété » de l'abbaye du Barroux. Les autres sources sont citées sans attribution texte par texte |
+| Fichier numérique | Fichiers texte du dépôt, dossiers `Francais` ; origine non indiquée texte par texte |
 
 Seule la base privée `content/private/prive.sqlite` contient ce français, pour le travail local.
 Il n'est récupéré que sur demande (`npm run contenu:sources -- --prive`), jamais en CI : il n'entre donc
-pas dans le cache de GitHub Actions.
+pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en phase 0.
 
-### `actifs.json` : images de l'app
+### `assets.json` : images de l'app
 
-Chaque actif déclare `chemin`, `origine`, `licence`, `statut`, `preuve` et `sha256`.
+Chaque actif déclare `path`, `origin`, `license`, `rightsStatus`, `proof` et `sha256`.
 
 | Fichier | Licence | Statut | Remarque |
 |---|---|---|---|
@@ -143,7 +248,10 @@ avant de passer une fiche en `libre`.
 
 1. Demander l'accord du propriétaire : source, taille, licence. Rien n'est téléchargé avant.
 2. Écrire `content/sources/<id>.json` avec tous les champs. Mettre `a_clarifier` tant que la preuve manque.
-3. Pour un média : l'ajouter à `content/sources/actifs.json`, avec son statut et son SHA-256
+   Pour des textes au format de Divinum Officium, déclarer le corpus dans `corpora` de
+   `packages/content-builder/divinum-officium.json` (`languageFolder`, `language`, `sourceId`, et
+   `includedPaths` si une autre source couvre déjà cette langue).
+3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
 4. Lancer `npm run verifier-droits`.
 5. Mettre à jour ce document et `THIRD_PARTY_LICENSES.md`.

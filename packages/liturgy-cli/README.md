@@ -2,7 +2,7 @@
 
 Teste le moteur liturgique sans interface : jour, messe, puis office.
 
-## État en phase 0
+## État en phase 1
 
 Squelette : la commande affiche son aide. Les commandes `day` et `mass` répondent qu'elles
 arrivent en phase 2 (code de sortie 1).
@@ -40,7 +40,7 @@ retirant les types. Sous Windows, npm lit cette ligne pour créer `liturgy-cli.c
 ```ts
 import { runCommandLine } from '@vigilia/liturgy-cli';
 
-runCommandLine(['mass', '2026-10-07']).exitCode; // 1 en phase 0
+runCommandLine(['mass', '2026-10-07']).exitCode; // 1 jusqu'à la phase 2
 ```
 
 ## Commandes de développement

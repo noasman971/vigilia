@@ -18,13 +18,18 @@ Ce que Vigilia en reprend :
 | Élément | Où | Statut |
 |---|---|---|
 | Algorithme des conditions de rubriques, porté de `SetupString.pl` (Perl) | `packages/liturgy-engine/src/conditions.ts` | Code sous MIT. L'avis est rappelé en tête du fichier. |
-| Textes latins | `content/build/public.sqlite`, générée, jamais versionnée | `licence_ouverte`. Doute à trancher : voir `content/sources/do-latin.json`. |
-| Calendrier des fêtes fixes (`web/www/Tabulae/Kalendaria`) | Table `calendrier` des deux bases | Comme les textes latins. |
-| Textes français | `content/private/prive.sqlite` seulement, jamais diffusée ni versionnée | `a_clarifier` : voir `content/sources/do-francais.json`. |
+| Lecture des fichiers et sémantique des renvois et substitutions, portées de `SetupString.pl` (`get_loadtime_inclusion`, `do_inclusion_substitutions`), et règles de `getrefs` (`web/cgi-bin/horas/specials/orationes.pl`, l. 966-974 : motif du renvoi ; l. 997-1002 : renvoi `Commemoratio` ou `Octava` résolu à l'affichage ; l. 994 et 1026-1135 : renvoi `…Oratio…` construit à l'affichage) | `packages/content-builder/src/divinum-officium-corpus.ts` (`isResolvedByGetrefs`, `isOratioBuiltByGetrefs`, extraits de `getrefs` cités en commentaire) | Code sous MIT. L'avis est rappelé en tête du fichier. |
+| Moteur Perl (`web/cgi-bin/DivinumOfficium/`), appelé sans être recopié | `tools/reference/perl/dump-sections.pl` (code de Vigilia, MPL-2.0) le charge depuis `.cache/divinum-officium` | Code sous MIT, lu dans la copie. L'avis est rappelé en tête du script. |
+| Scripts d'affichage (`web/cgi-bin/horas/`, `web/cgi-bin/missa/`), récupérés dans la copie | `.cache/divinum-officium` seulement, jamais versionnés | Code sous MIT. Lus pour savoir comment Divinum Officium affiche psaumes et ordinaire (`do_read`) et résout les renvois de commémoraison (`getrefs`, ligne précédente) ; jamais appelés ; seul l'extrait de `getrefs` est cité. `tools/reference/src/raw-preamble-check.ts` reproduit seulement la lecture d'un fichier par `do_read` (retrait de la marque d'ordre des octets, découpe des lignes). |
+| Textes latins | `content/build/public.sqlite`, générée, jamais versionnée | `licence_ouverte`, provisoire (ADR 0006, option A) : voir `content/sources/do-latin.json`. |
+| Calendrier des fêtes fixes (`web/www/Tabulae/Kalendaria`) | Table `calendar_entries` des deux bases | Comme les textes latins. |
+| Textes français | `content/private/prive.sqlite` seulement, jamais diffusée ni versionnée | `a_clarifier` : voir `content/sources/do-french.json`. |
 
-Point à trancher avant toute publication du latin : `web/www/horas/Help/credits.html` dit que le
+Point à lever avant toute publication du latin : `web/www/horas/Help/credits.html` dit que le
 latin vient d'une numérisation du Bréviaire de 1888, annoncée pour un usage personnel, éducatif et
-non commercial. Le statut `licence_ouverte` reste à confirmer.
+non commercial. Décision du 3 décembre 2026 (ADR 0006, option A) : `licence_ouverte` pendant le
+développement, dépôt privé ; le propriétaire demande l'état de ces droits aux mainteneurs de Divinum
+Officium avant toute publication.
 
 Texte complet de la licence :
 
@@ -60,7 +65,7 @@ SOFTWARE.
 | `apps/mobile/assets/images/android-icon-foreground.png` | Idem | Idem |
 | `apps/mobile/assets/images/splash-icon.png` | Idem | Idem |
 
-- Les trois images sont déclarées dans `content/sources/actifs.json`, avec leur SHA-256.
+- Les trois images sont déclarées dans `content/sources/assets.json`, avec leur SHA-256.
   `npm run verifier-droits` le compare au fichier à chaque exécution, en local et en CI.
 - L'avis MIT complet, l'origine et les empreintes sont dans `apps/mobile/ASSETS.md`.
 - Elles montrent le logo d'Expo, une marque que la licence ne couvre pas. Elles sont provisoires et
@@ -97,6 +102,23 @@ Les paquets internes `@vigilia/*` sont sous MPL-2.0. Ils ne sont pas répétés 
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `zod` | `^4.6.7` | 4.6.7 | MIT |
 
+### `@vigilia/content-reader`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-schema` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+
+### `@vigilia/reference-comparison` (`tools/reference`)
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-builder` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/content-schema` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `zod` | `^4.6.7` | 4.6.7 | MIT |
+
+Perl n'est pas une dépendance npm : `tools/reference` utilise le Perl de la machine (celui de Git pour
+Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœur seulement.
+
 ### `@vigilia/mobile` : dépendances, embarquées dans l'app
 
 | Paquet | Plage déclarée | Version installée | Licence |
@@ -129,8 +151,7 @@ Les paquets internes `@vigilia/*` sont sous MPL-2.0. Ils ne sont pas répétés 
 
 ### Sans dépendance
 
-`@vigilia/liturgy-engine`, `@vigilia/content-reader`, `@vigilia/liturgy-cli` et `@vigilia/website`
-n'ont aucune dépendance npm.
+`@vigilia/liturgy-engine`, `@vigilia/liturgy-cli` et `@vigilia/website` n'ont aucune dépendance npm.
 
 ## Dépendances indirectes : contrôle des licences
 

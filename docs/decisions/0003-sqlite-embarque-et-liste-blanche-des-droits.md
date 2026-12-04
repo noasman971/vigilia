@@ -47,6 +47,7 @@ Pour les droits :
   (vérifié : « no such module: fts5 »).
 - Les données de l'utilisateur vont dans une **seconde base**, jamais dans la base de contenu.
 - La base embarquée est remplacée à chaque version et vérifiée par empreinte (phase 3, à venir).
-- Chaque média versionné (image, police, audio, partition) doit être déclaré dans `content/sources/actifs.json`.
-- Le schéma actuel est celui du prototype ; le schéma définitif arrive en phase 1. Voir
-  [modele-de-donnees.md](../modele-de-donnees.md).
+- Chaque média versionné (image, police, audio, partition) doit être déclaré dans
+  `content/sources/assets.json` (`actifs.json` jusqu'à la phase 1).
+- Le schéma de la phase 0 était celui du prototype. Le schéma définitif (version 1) est en place depuis
+  la phase 1 : [ADR 0007](0007-schema-definitif-du-contenu.md), [modele-de-donnees.md](../modele-de-donnees.md).

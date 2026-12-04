@@ -1,7 +1,7 @@
 # Modèle de données
 
-État : phase 0. Le schéma est celui du prototype, repris tel quel. Le schéma définitif arrive en
-phase 1 (noms anglais, champs complets des fiches).
+État : phase 1. Schéma de la base de contenu, **version 1**, décidé par
+[l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2).
 
 Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
 `packages/content-schema/src/database-schema.ts`. Ce document le décrit ; en cas d'écart, le code fait foi.
@@ -10,130 +10,462 @@ Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
 
 | Base | Chemin | Commande | Contenu | Git |
 |---|---|---|---|---|
-| Publique | `content/build/public.sqlite` | `npm run contenu:construire` | Latin des sources publiables | Ignorée |
-| Privée | `content/private/prive.sqlite` | `npm run contenu:construire -- --prive` | Latin et français, toutes sources | Ignorée, **jamais diffusée** |
+| Publique | `content/build/public.sqlite` | `npm run contenu` (ou `contenu:construire`) | Latin des sources publiables | Ignorée |
+| Privée | `content/private/prive.sqlite` | `npm run contenu -- --prive` (ou `contenu:construire -- --prive`) | Latin et français, toutes sources | Ignorée, **jamais diffusée** |
 
-Les deux ont le même schéma. Elles sont reconstruites de zéro à chaque commande.
-Aucune base n'est versionnée : `.gitignore`, `verifier-droits` et la CI le contrôlent.
+- Même schéma pour les deux. Reconstruites de zéro à chaque commande.
+- Chaque construction écrit aussi un rapport à côté de la base : `public-report.json` ou
+  `prive-report.json` (chiffres par corpus, exclusions, renvois introuvables, contrôle de langue).
+- Aucune base n'est versionnée : `.gitignore`, `verifier-droits` et la CI le contrôlent.
 
-## Schéma SQL
+## Schéma SQL, version 1
 
 ```sql
-CREATE TABLE sources(id TEXT PRIMARY KEY, nom TEXT NOT NULL, statut TEXT NOT NULL, note TEXT NOT NULL);
-CREATE TABLE textes(id INTEGER PRIMARY KEY, domaine TEXT NOT NULL, fichier TEXT NOT NULL, section TEXT NOT NULL,
-  condition TEXT NOT NULL, ordre INTEGER NOT NULL, langue TEXT NOT NULL, dynamique INTEGER NOT NULL,
-  contenu TEXT NOT NULL, source_id TEXT NOT NULL REFERENCES sources(id));
-CREATE INDEX textes_cle ON textes(domaine, fichier, section, langue);
-CREATE TABLE calendrier(jour TEXT NOT NULL, ordre INTEGER NOT NULL, fichier TEXT NOT NULL,
-  titre TEXT NOT NULL, rang TEXT NOT NULL, PRIMARY KEY(jour, ordre));
+CREATE TABLE metadata (
+  name TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE sources (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL,
+  authors TEXT NOT NULL CHECK (json_valid(authors) AND json_type(authors) = 'array'),
+  edition TEXT NOT NULL,
+  url TEXT NOT NULL,
+  license TEXT NOT NULL,
+  rights_status TEXT NOT NULL
+    CHECK (rights_status IN ('libre', 'licence_ouverte', 'a_clarifier', 'autorisation_requise')),
+  proof TEXT NOT NULL,
+  digital_file TEXT NOT NULL,
+  note TEXT NOT NULL,
+  reviewer TEXT,
+  reviewed_on TEXT CHECK (reviewed_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  CHECK ((reviewer IS NULL) = (reviewed_on IS NULL))
+);
+
+CREATE TABLE texts (
+  id INTEGER PRIMARY KEY,
+  domain TEXT NOT NULL CHECK (domain IN ('missa', 'horas')),
+  file TEXT NOT NULL,
+  section TEXT NOT NULL,
+  variant_condition TEXT NOT NULL DEFAULT '',
+  language TEXT NOT NULL CHECK (language GLOB '[a-z][a-z]' OR language GLOB '[a-z][a-z][a-z]'),
+  position INTEGER NOT NULL CHECK (position >= 0),
+  is_day_dependent INTEGER NOT NULL CHECK (is_day_dependent IN (0, 1)),
+  content TEXT NOT NULL CHECK (trim(content) <> ''),
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  reviewer TEXT,
+  reviewed_on TEXT CHECK (reviewed_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  CHECK ((reviewer IS NULL) = (reviewed_on IS NULL)),
+  UNIQUE (domain, file, section, variant_condition, language)
+);
+CREATE INDEX texts_by_source ON texts(source_id, language);
+
+CREATE TABLE calendar_entries (
+  month_day TEXT NOT NULL CHECK (month_day GLOB '[0-1][0-9]-[0-3][0-9]'),
+  position INTEGER NOT NULL CHECK (position >= 0),
+  file TEXT NOT NULL,
+  title TEXT NOT NULL,
+  rank TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  PRIMARY KEY (month_day, position)
+);
+
+CREATE VIEW text_provenance AS
+SELECT t.id AS text_id, t.domain, t.file, t.section, t.variant_condition, t.language,
+       s.id AS source_id, s.name AS source_name, s.authors, s.edition, s.url, s.license,
+       s.rights_status, s.proof, s.digital_file,
+       t.reviewer AS text_reviewer, t.reviewed_on AS text_reviewed_on,
+       s.reviewer AS source_reviewer, s.reviewed_on AS source_reviewed_on
+FROM texts AS t JOIN sources AS s ON s.id = t.source_id;
+
+PRAGMA user_version = 1;
 ```
 
-L'import active `PRAGMA foreign_keys=ON`, écrit tout dans une transaction, puis lance `VACUUM`.
+Les listes des `CHECK` viennent du code : `RIGHTS_STATUSES` et `TEXT_DOMAINS`. `PRAGMA user_version`
+vaut `CONTENT_DATABASE_SCHEMA_VERSION`.
+
+Limite connue : `trim()` de SQLite n'ôte que les espaces. Un contenu fait seulement de sauts de ligne
+passerait le `CHECK`. La construction écarte déjà ces sections (`trim` de JavaScript).
+
+### `metadata`
+
+Une ligne par nom (`CONTENT_METADATA_NAMES`), valeurs en texte :
+
+| `name` | `value` |
+|---|---|
+| `schema_version` | `1`, égal à `PRAGMA user_version` |
+| `database_kind` | `public` ou `private` |
+| `built_at` | Date de construction, UTC, à la seconde (`2026-12-03T22:34:01Z`) |
+| `vigilia_commit` | `git rev-parse HEAD` du dépôt, suivi de `+modified` si un fichier suivi est modifié ; `unknown` si Git échoue |
+| `divinum_officium_repository` | `repositoryUrl` de `divinum-officium.json` |
+| `divinum_officium_commit` | `commit` de `divinum-officium.json` |
+| `languages` | Tableau JSON trié des langues de `texts` (`["la"]`) |
+| `text_count` | Nombre de lignes de `texts` |
+| `content_fingerprint` | Empreinte du contenu (plus bas) |
 
 ### `sources`
 
-Une ligne par fiche de `content/sources/` retenue pour cette base.
+Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche.
 
 | Colonne | Contenu |
 |---|---|
-| `id` | Identifiant de la fiche (ex. `do-latin`) |
-| `nom` | Nom lisible |
-| `statut` | Statut de droits. Base publique : `libre` ou `licence_ouverte` seulement |
-| `note` | Champ `note` de la fiche |
+| `id` | Identifiant de la fiche (`do-latin`) |
+| `name`, `edition`, `url`, `license`, `proof`, `note` | Champs de même nom de la fiche |
+| `authors` | Tableau JSON |
+| `rights_status` | Statut de droits. Base publique : `libre` ou `licence_ouverte` seulement |
+| `digital_file` | Champ `digitalFile` : le fichier numérique utilisé et ses conditions |
+| `reviewer`, `reviewed_on` | Relecture de la **fiche** (champ `review`), `NULL` sinon |
 
-Les autres champs des fiches (auteurs, édition, lien, licence, preuve, relecture) ne sont pas encore
-copiés dans la base. **À venir** en phase 1.
+### `texts`
 
-### `textes`
-
-Une ligne par section de fichier de Divinum Officium, après résolution.
+Une ligne par section de fichier de Divinum Officium, après résolution, et par langue.
 
 | Colonne | Contenu |
 |---|---|
-| `id` | Numéro de ligne (voir « Limites ») |
-| `domaine` | `missa` (messe) ou `horas` (office) |
-| `fichier` | Chemin relatif au dossier de la langue, sans `.txt` (ex. `Sancti/10-07`) |
-| `section` | Nom de la section (ex. `Introitus`) ; `texte` pour un fichier sans section (psaumes, martyrologe) |
-| `condition` | Condition de Divinum Officium qui choisit cette variante selon le jour ; vide si aucune |
-| `ordre` | Position de la section dans le fichier |
-| `langue` | `la` ou `fr`, d'après le **dossier** lu (`Latin`, `Francais`), pas d'après le texte (voir « Limites ») |
-| `dynamique` | `1` si le texte contient des conditions à évaluer selon le jour, sinon `0` |
-| `contenu` | Texte résolu : héritages et renvois remplacés, conditions de 1960 appliquées |
+| `id` | Numéro interne, valable pour **une** construction. Jamais stocké hors de la base |
+| `domain` | `missa` (messe) ou `horas` (office) |
+| `file` | Chemin relatif au dossier de langue, sans `.txt`, avec « / » (`Sancti/10-07`) |
+| `section` | Nom de section (`Introitus`) ; `__preamble` pour un fichier sans en-tête (psaumes, ordinaire de la messe) |
+| `variant_condition` | Condition de l'en-tête de section, gardée parce qu'elle dépend du jour ; `''` sinon |
+| `language` | Code de langue du **corpus** (`la`, `fr`), pas du texte (voir « Tri du contenu ») |
+| `position` | Rang de la section dans le fichier, compté avant le retrait des sections vides et des exclusions |
+| `is_day_dependent` | `1` si le contenu garde des conditions ou des renvois à résoudre selon le jour (voir « Variantes et textes dépendant du jour ») |
+| `content` | Texte résolu : héritages et renvois remplacés. Dans un texte dépendant du jour, lignes conditionnelles brutes et renvois gardés (`@Fichier:Section[:substitutions]`, ou tels quels après une condition) |
 | `source_id` | Fiche de la source (`sources.id`) |
+| `reviewer`, `reviewed_on` | Relecture humaine de **ce** texte. `NULL` partout en phase 1 (phase 7) |
 
-Dossiers lus :
+Dossiers lus (`includedFolders` de `packages/content-builder/divinum-officium.json`) :
 
 | Domaine | Dossiers |
 |---|---|
 | `missa` | `Commune`, `Sancti`, `Tempora`, `Ordo` |
 | `horas` | `Commune`, `Sancti`, `Tempora`, `Psalterium`, `Martyrologium`, `Appendix` |
 
-**Variantes** : plusieurs lignes peuvent partager `(domaine, fichier, section, langue)`. Elles diffèrent
-par `condition`. Dans la base publique : 34 clés ont plusieurs variantes, 106 lignes ont une condition
-(mesuré le 3 décembre 2026).
+**Clé stable** : `(domain, file, section, variant_condition, language)`, contrainte `UNIQUE`. Les
+données de l'utilisateur (notes, signets) s'y réfèrent, jamais à `id`. Deux corpus qui produiraient la
+même clé arrêtent la construction : aucune ligne n'est écartée en silence.
 
-**Renvoi introuvable** : le texte garde la marque `⟦manquant Fichier:Section⟧`, sans rien inventer.
-20 textes latins la contiennent ; aucun ne fait partie d'une fête du calendrier (test `test:contenu`).
+**Renvoi introuvable** : le texte garde la marque `⟦manquant Fichier:Section⟧`
+(`MISSING_REFERENCE_MARKER_PREFIX`), sans rien inventer. Aucun de ces textes ne fait partie d'une fête
+du calendrier (test `test:contenu`). Mesure du 4 décembre 2026 :
 
-### `calendrier`
+- 11 textes latins la contiennent : 9 que Divinum Officium dit aussi introuvables (« … is missing! »)
+  et `horas/Commune/C12`, `C12Q [Special Completorium]`, dépendant du jour. Liste : rapport de
+  construction et [fidelite.md](fidelite.md).
+- Historique : 20 en phase 0 ; 19 après les renvois gardés (`horas/Commune/C12N [Special Completorium]`
+  garde son renvoi, la marque reste dans la cible) ; 11 depuis la règle `Octava` de `getrefs` (plus
+  bas), qui rend leur renvoi à 8 textes de `Tempora/Bavaria/Passaviensis`.
+- Base privée : 28 textes français (29 avant la règle `…:Oratio` de `getrefs`, qui rend son renvoi à
+  `horas/Sancti/09-11bmv [Commemoratio 2]`). Un cas connu, non traité : `horas/Sancti/01-06 [Ant
+  Matutinum]` (pas de fichier `Francais/SanctiM/01-06` au commit épinglé).
 
-Les fêtes fixes du calendrier de 1960, jour par jour. Pas de temps liturgique, pas de transfert.
+**Repli entre domaines** : une cible absente du domaine du texte est cherchée dans l'autre (messe ↔
+office, `findInclusionTarget`). Divinum Officium ne le fait pas dans `setupstring` : il écrit
+« … is missing! ». 26 textes latins sont remplis ainsi (voir [fidelite.md](fidelite.md)).
+
+### `calendar_entries`
+
+Les fêtes fixes du calendrier de 1960, par clé `MM-JJ` de `Tabulae/Kalendaria`. Pas de temps
+liturgique, pas de transfert.
 
 | Colonne | Contenu |
 |---|---|
-| `jour` | Jour au format `MM-JJ` |
-| `ordre` | 0 pour la fête principale, puis les suivantes |
-| `fichier` | Propre à lire (ex. `Sancti/10-07`) |
-| `titre` | Titre latin (ex. `Festum Beatae Mariae Virginis a Rosario`) |
-| `rang` | Valeur brute de Divinum Officium (ex. `6`), pas encore traduite en classe de 1960 |
+| `month_day` | Jour au format `MM-JJ`, sauf `01-00` (plus bas) |
+| `position` | 0 pour la fête principale, puis les suivantes |
+| `file` | Propre à lire (`Sancti/10-07`) |
+| `title` | Titre, tel que dans la table |
+| `rank` | Valeur brute de Divinum Officium, pas la classe de 1960 |
+| `source_id` | Fiche du calendrier (`calendarSourceId`, `do-latin`) |
 
-Construction : `Tabulae/Kalendaria/1570.txt`, puis 1888, 1906, 1939, 1954, 1955 et 1960. Chaque
-fichier ne note que ses changements par rapport au précédent ; `XXXXX` retire une fête.
+Construction : `Tabulae/Kalendaria/1570.txt`, puis 1888, 1906, 1939, 1954, 1955 et 1960
+(`KALENDARIUM_EDITIONS`). Chaque fichier ne note que ses changements ; `XXXXX` retire une fête.
+
+Valeurs de `rank` : `1` à `6`, `1.5`, `''` (2 lignes) et ` Mart"` (1 ligne, `11-11` position 1 :
+`Kalendaria/1570.txt` met un `=` entre guillemets, que la lecture coupe). Défaut gardé tel quel.
+
+**`01-00` n'est pas une date.** Une ligne a `month_day = '01-00'`, position 0 : `Sancti/01-00`,
+« Sanctissimi Nominis Iesu », rank `5`. Elle vient de `Kalendaria/1939.txt`, ligne 3
+(`01-00=01-00=Sanctissimi Nominis Iesu=5=`), et 1954, 1955 et 1960 ne la retirent pas. C'est la
+convention de Divinum Officium pour une fête sans date fixe ; le `CHECK` de `month_day` l'admet. La
+valeur est gardée telle quelle : un lecteur qui demande un vrai jour (`listFixedCalendarEntries('01-02')`)
+ne la trouve pas. Placer cette fête est une question de rubriques, pour la phase 2 (`CLAUDE.md`,
+« Décisions ouvertes ») ; ce qu'en font les tables de Divinum Officium : [calendrier.md](calendrier.md).
+Les 280 valeurs distinctes de `month_day` sont donc 279 jours et `01-00`.
+
+Les titres passent par le contrôle de langue (rapport de construction et `verifier-droits`). Un seul est
+déclenché : `05-26` position 1 (`Sancti/05-26o`), en anglais dans `Tabulae/Kalendaria`. Il est gardé
+sans correction et noté, avec sa raison, dans `calendarTitles` de
+`packages/content-builder/language-check-exceptions.json`. Son sort se décide en phase 2.
+
+### `text_provenance`
+
+Vue qui donne, pour chaque texte, ce que la spécification exige : source, auteurs, édition, lien,
+licence, statut, preuve, fichier numérique, relecteur et date. La relecture du texte (`text_reviewer`)
+et celle de la fiche (`source_reviewer`) restent **séparées** : une fiche relue ne fait pas d'un texte
+un texte relu.
+
+## Construction
+
+`packages/content-builder/src/content-database-builder.ts`, fonction `buildContentDatabase` :
+
+1. Supprime la base cible, `PRAGMA foreign_keys = ON`, exécute le schéma.
+2. Écrit tout dans une transaction : sources, textes, calendrier, puis `metadata`, après l'empreinte.
+3. `COMMIT`, puis `VACUUM`. En cas d'erreur, la base à moitié écrite est supprimée.
+
+Ordre d'insertion, donc des `id` : corpus de `corpora`, domaines `missa` puis `horas`, dossiers de
+`includedFolders`, fichiers triés par chemin avec « / », sections dans l'ordre du fichier. Les `id`
+sont donc les mêmes sous Windows et sous Linux (**supposé** pour Linux : la CI construit la base, mais
+ne compare pas les `id`).
+
+## Empreinte du contenu
+
+- `sha256:` suivi de 64 caractères hexadécimaux (`computeContentFingerprint`).
+- Entrée : `sources`, `texts` (sans `id`) et `calendar_entries`, chacune triée par sa clé, une ligne JSON
+  par enregistrement. Détail : ADR 0007, section 2.3.
+- `metadata` n'y entre pas : deux constructions des mêmes entrées ont la même empreinte, quelle que
+  soit la date.
+- `verifier-droits` recalcule l'empreinte de la base publique et refuse un contenu modifié après coup.
+  L'empreinte ne couvre pas le reste de la base : il compare donc aussi les objets de `sqlite_master`
+  (tables, index, vues, déclencheurs, avec leur SQL) à ceux de `CONTENT_DATABASE_SCHEMA_SQL`, et
+  contrôle `metadata` : exactement les noms de `CONTENT_METADATA_NAMES`, `schema_version` égal à
+  `user_version`, `database_kind` = `public`, `languages` et `text_count` égaux à ceux de `texts`,
+  `divinum_officium_commit` égal au commit de `divinum-officium.json`. `built_at`, `vigilia_commit` et
+  `divinum_officium_repository` ne sont pas contrôlés. Détail : [sources-et-droits.md](sources-et-droits.md).
+- L'empreinte du **fichier**, pour l'app (phase 3), se calculera après coup. Elle n'est pas dans la base.
+
+## Variantes et textes dépendant du jour
+
+- **Variante** : même `(domain, file, section, language)`, `variant_condition` différente. `''` est la
+  variante sans condition.
+- **Dépendance au jour** : un texte dépend du jour si `is_day_dependent = 1`, **ou** si
+  `variant_condition <> ''`. Les deux se comptent à part.
+- `is_day_dependent = 1` quand la construction ne peut pas tout résoudre sans le jour. Elle garde alors
+  les lignes conditionnelles telles quelles, et chaque renvoi **non développé**. Un renvoi est gardé si :
+  1. sa section a ses propres lignes conditionnelles (toute la section est gardée brute) ;
+  2. la cible a plusieurs variantes, ou une variante conditionnelle ;
+  3. la cible a des lignes conditionnelles ;
+  4. dans l'office, le commun pascal change la cible (règle exacte à l'étape 3 plus bas), ou le
+     fichier pascal n'a pas la section.
+  Sinon le renvoi est développé, comme avant. Un renvoi gardé n'apparaît que dans un texte
+  `is_day_dependent = 1` (test `test:contenu`). Code : `resolveSection`, `keepRawSection`,
+  `keepRawInclusion` et `isDayDependentInclusion` dans
+  `packages/content-builder/src/divinum-officium-corpus.ts`.
+- **Deux formes de renvoi gardé** :
+  - une ligne qui commence par `@` est **ancrée** : `@Fichier:Section[:substitutions]`, fichier et
+    section toujours écrits, substitutions telles que dans le fichier ;
+  - un renvoi écrit après une condition, sur la même ligne (`(feria 2) @:Feria2 Ant 2`), est gardé
+    **tel quel**, non ancré : `@:Section` vise le fichier de la ligne, `@Fichier` sans section vise la
+    section de la ligne. Divinum Officium fait de même : `setupstring_parse_file` n'ancre que les
+    lignes qui commencent par « @ » (`SetupString.pl`, l. 353-358) ; après les conditions,
+    `get_loadtime_inclusion` résout `@:X` dans le fichier qu'il lit (l. 514-531). Ne pas les ancrer à
+    la construction : ce serait un écart avec Divinum Officium. 16 lignes : 12 dans
+    `horas/Psalterium/Special/Major Special [Feria Ant 2]` et `[Feria Ant 3]`, 4 dans
+    `horas/Commune/C12` et `C12Q [Special Completorium]`. Leurs cibles sont toutes dans la base.
+- **Cible hors de la base** (fichier absent des dossiers lus de tous les corpus de la langue, par exemple
+  `SanctiM/`), dans une section gardée brute : le renvoi est **développé**, comme en phase 0, si la cible
+  est fixe, tient en une seule ligne **non vide**, et que `processConditionalLines` la laisse telle
+  quelle (une ligne non vide en remplace une autre, le renvoi : la portée des conditions ne change pas,
+  « sed » n'ôte que la ligne qui précède). Sinon il reste gardé : développer plusieurs lignes, ou une
+  ligne vide pour Perl (rien, des espaces, ou « _ » seul : `$blankline_regex`, `BLANK_LINE_PATTERN`
+  de `@vigilia/liturgy-engine`), changerait ce que rend Divinum Officium ; une ligne vide arrête un bloc
+  « versus » ou « omittitur », pas le renvoi. Code : `expandOutsideTarget` et `isSingleFixedLine`.
+  Mesure du 4 décembre 2026 :
+  - `horas/Sancti/01-06 [Ant Matutinum]` : `@SanctiM/01-06:AntMatutinumM:2` (une ligne) est développé.
+    Le texte est celui d'avant les renvois gardés. Divinum Officium garde cette antienne en 1960 tous
+    les jours sauf l'Épiphanie (Perl lancé par la relecture, le 13 janvier). En français, le fichier
+    `Francais/SanctiM/01-06` n'existe pas : la marque reste, comme avant.
+  - 12 renvois restent gardés vers `SanctiM/01-07` (`Responsory2`, `Responsory3`), dans
+    `horas/Tempora/Nat07` à `Nat12 [Responsory2]`. En 1960, `(sed rubrica 1960)` les remplace
+    toujours par `@Sancti/01-06:Responsory2` : `test:contenu` le vérifie pour `feria` 1 à 7. Développés,
+    ils auraient rendu 28 lignes de répons au lieu des 4 que rend Divinum Officium (Perl, `Nat07`).
+- **Renvoi résolu à l'affichage** (`getrefs`) : dans l'office, `setupstring` ne développe pas les
+  renvois d'une section `[Commemoratio…]` (`SetupString.pl`, l. 815). `getrefs`
+  (`web/cgi-bin/horas/specials/orationes.pl`, l. 966-1135) les lit ensuite selon l'heure. Deux cas
+  repris, pour un renvoi d'une section de l'office dont le nom commence par « Commemoratio », écrit avec
+  ou sans son fichier : `setupstring_parse_file` ancre `@:X` en `@<fichier lu>:X` (`SetupString.pl`,
+  l. 352-357) avant que `getrefs` le lise, et Vigilia l'ancre de même au fichier de la section
+  (`isReadByGetrefs`). Au commit épinglé, aucun renvoi relatif de ce genre n'est retenu en 1960 (le
+  seul, `Sancti/12-26 [Commemoratio 3]`, est sous `(rubrica cisterciensis)`) :
+  1. **`Octava`** (l. 997-1002) : pour une section `Commemoratio` ou `Octava`, `getrefs` essaie ce
+     nom, puis « nom indice » (indice de l'heure), puis l'autre indice. Repris : renvoi vers une section
+     nommée exactement `Commemoratio` ou `Octava` (sans casse), absente du fichier visé, qui a
+     `nom 1`, `nom 2` ou `nom 3`. Code : `isResolvedByGetrefs`. 10 renvois, dans 8 textes de
+     `horas/Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29`, `Nat30`, `Nat31`, sections
+     `Commemoratio`, `Commemoratio 2`, `Commemoratio 3`), vers `Sancti/12-25:Octava` ou
+     `Sancti/12-26:Octava`. Que ces commémoraisons de Passau s'appliquent en 1960 : question de
+     rubriques, non tranchée (`CLAUDE.md`, « Décisions ouvertes ») ;
+  2. **`…:Oratio`** (l. 1026-1135) : pour un objet qui contient « oratio » (mais ni « commemoratio »
+     ni « octava », traités avant), `getrefs` écrit l'antienne `Ant $ind` et le verset `Versum $ind`
+     du fichier visé (à défaut, ceux de son commun `ex` ou `vide`, ou du psautier pour un fichier du
+     temps), puis `$Oremus` et l'oraison (aucune si l'objet contient `proper`) ; au temps pascal,
+     `C2p` ou `C3p` au lieu de `C2` ou `C3` (l. 994). Développé à la lettre, le renvoi ne donnerait
+     que l'oraison. Repris : fichier visé autre que `Feria` et présent dans l'office, objet fait de
+     lettres, chiffres et espaces (motif de `getrefs`). Code : `isOratioBuiltByGetrefs`. 12 renvois,
+     dans 12 textes latins (`Tempora/Epi1-0`, `Pasc3-0`, `Quad5-5Feria`… ; `Sancti/11-03sec`) ;
+     8 textes français.
+
+  Le renvoi est alors gardé tel quel, sans marque `⟦manquant`, comme dans la sortie de `setupstring`,
+  et le texte devient dépendant du jour. Les autres renvois de ces sections sont développés comme
+  ailleurs. Ce que `getrefs` en fait à l'affichage (séparateurs `_`, fichier `Feria`, octave déjà
+  commémorée, section visée présente) n'est pas repris : à comparer jour par jour en phase 2.
+- Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
+
+**Algorithme de la phase 2** (à porter de `SetupString.pl`, à confirmer par la comparaison jour par
+jour ; aucune décision de rubriques ici) :
+
+1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
+   language)`, garder celle de plus grande `position` dont la condition est vraie (`evaluateCondition`).
+   `''` l'est toujours. Aucune vraie : pas de section ce jour-là. Exception connue : 26 clés où une
+   section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
+   par une variante de repli.
+2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
+   les renvois. **Jamais sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
+   et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
+   `Psalm223` perd son titre et son premier verset). Leur traitement se décide en phase 2.
+3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
+   messe ↔ office, substitutions), puis appliquer à la cible les étapes 1 et 2. Après l'étape 2, il
+   peut rester un renvoi relatif venu d'une ligne `(condition) @:Section` : le résoudre dans le fichier
+   du texte, comme Divinum Officium. Les renvois gardés pour `getrefs` (section `Commemoratio…` vers
+   `Octava` ou `Commemoratio`, ou vers un objet `…Oratio…`) se résolvent à l'affichage, selon l'heure
+   (`orationes.pl`, l. 966-1135).
+   Dans l'office, en temps pascal (`$dayname[0]` contient « Pasc »), remplacer d'abord les noms de
+   commun dans le fichier visé, selon `get_loadtime_inclusion` (`SetupString.pl`, l. 521-527) :
+   - le remplacement est `s/(C[123][abcd]*)(?![p\d])/$1p/g` : `C1`, `C2`, `C3` et leurs formes à
+     suffixe (`C2a` → `C2ap`), sauf si suivis de « p » ou d'un chiffre ;
+   - pas pour les sections dont le nom contient `Hymnus`, `Oratio`, `Lectio`, `Secreta`, `Postcommunio`
+     ou `Versum` ;
+   - pas si le nom du fichier **appelant** le plus externe (`$callerfname`) contient `C1`, `C2` ou `C3`
+     (test `/C[123]/` : `C10` à `C12Q` compris, pas seulement les communs `C1` à `C3`).
+   Code de la construction : `isChangedByPaschalCommon`, même expression.
+
+Chiffres de la base publique (latin), mesurés le 4 décembre 2026 :
+
+| Mesure | Valeur |
+|---|---|
+| Lignes `is_day_dependent = 1` | 304 (200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`) |
+| dont avec au moins une ligne `@` gardée | 188 |
+| dont avec un renvoi gardé, toutes formes | 190 |
+| dont `__preamble` | 52 |
+| Lignes de renvoi gardé | 311 : 295 commencent par `@`, 16 suivent une condition |
+| dont vers un fichier hors de la base (`SanctiM/01-07`) | 12, dans 6 textes |
+| dont résolues à l'affichage (`getrefs`) | 22 : 10 `Octava`, dans 8 textes ; 12 `…:Oratio`, dans 12 textes |
+| Lignes avec `variant_condition <> ''` | 106 |
+| Les deux à la fois | 9 |
+| Lignes qui dépendent du jour, en tout | 401 |
+| Clés à plusieurs variantes | 34 |
+| Clés à une seule variante, conditionnelle | 57 |
+
+## Langues et traductions
+
+- **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joint le latin et la
+  traduction par `(domain, file, section, variant_condition)`.
+- **Une seule source par texte et par langue**. Deux corpus de même langue restent possibles, chacun
+  limité par `includedPaths`.
+- **Remplacer une traduction** : nouvelle fiche dans `content/sources/`, puis changer le `sourceId` d'un
+  corpus ou ajouter un corpus limité par `includedPaths`, et reconstruire. Le schéma ne change pas.
+- **Relecture** (phase 7) : un texte sans `reviewer` est un brouillon. La base publique n'admet que le
+  latin (`PUBLIC_DATABASE_LANGUAGES`) jusque-là.
+
+## Tri du contenu
+
+La langue d'un texte vient de son corpus (dossier `Latin` → `la`), pas du texte. Des règles d'exclusion,
+dans `divinum-officium.json`, écartent ce qui n'est pas du latin de 1962 (ADR 0006, option A ; détail :
+ADR 0007, section 4) :
+
+| Règle | Éléments | Lignes latines écartées |
+|---|---|---|
+| `files` : ordinaire de 1970 et variante de 1967 | `missa/Ordo/OrdoN`, `missa/Ordo/Ordo67` | 2 |
+| `files` : ordinaires d'autres rites | `missa/Ordo/OrdoA`, `OrdoM`, `OrdoOP`, `OrdoS` | 4 |
+| `files` : fêtes « Rubrics 1960 - 2020 USA » | 60 fichiers `Sancti/MM-JJn` (30 messe, 30 office) | 271 |
+| `sectionNames` | `Comment` | 41 |
+| `sections` | `horas/Sancti/04-23 [Lectio94]`, `horas/Sancti/Bavaria/Monacensis/04-23 [Lectio94]`, `horas/Psalterium/Special/Matutinum Special [ ]` | 3 |
+| **Total** | 70 éléments | **321** |
+
+- Les exclusions valent pour toutes les bases et tous les corpus.
+- Priorité du compte : `file`, puis `sectionName`, puis `section`. Une ligne est comptée une fois.
+- Chaque élément doit écarter au moins une ligne, sinon la construction échoue. Le nouveau nombre de
+  textes s'explique donc exactement.
+- Une exclusion retire une ligne, pas un contenu : un fichier exclu reste lisible par les renvois `@`.
+- Les règles `sections` ne distinguent pas la langue. `horas/Sancti/04-23 [Lectio94]` est en anglais
+  dans le dossier `Latin` ; la règle retire aussi, de la base privée, la vraie leçon **française** de
+  cette clé (« Le martyr Georges porte chez les Orientaux le titre… », présente dans
+  `prive-phase-0.sqlite`). Perte acceptée et écrite (ADR 0007, section 4.3) : la base privée ne sert
+  qu'au développement. Un champ `language` par règle se décidera en phase 7, avec les traductions.
+- **Contrôle de langue** : chaque texte `la` et chaque titre du calendrier sont comparés à des mots
+  repères anglais (64) et français (56). Le rapport liste les textes et titres déclenchés ;
+  `verifier-droits` échoue sur la base publique, sauf exception notée dans
+  `packages/content-builder/language-check-exceptions.json` (`exceptions` pour les textes : vide ;
+  `calendarTitles` pour les titres : `05-26` position 1). Une exception qui ne vise plus rien est aussi
+  un problème. Ce n'est pas une preuve de latinité. Détail : [sources-et-droits.md](sources-et-droits.md).
 
 ## Chiffres au commit épinglé `12159e71`
 
-| Base | Textes | Dépendant du jour | Renvois manquants | Substitutions refusées | Jours au calendrier |
-|---|---|---|---|---|---|
-| Publique (latin) | 36 982 | 205 | 21 | 0 | 280 (336 lignes) |
-| Privée, latin | 36 982 | 205 | 21 | 0 | 280 |
-| Privée, français | 19 891 | 42 | 28 | 0 | — |
+Mesurés le 4 décembre 2026 (rapports de construction et requêtes sur les bases) :
 
-Base publique par domaine : 28 540 textes de l'office, 8 442 de la messe.
+| Base | Textes | Dépendant du jour | Exclus | Renvois introuvables | Textes avec la marque | Substitutions refusées |
+|---|---|---|---|---|---|---|
+| Publique, latin | 36 661 | 304 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
+| Privée, latin | 36 661 | 304 | 321 | 11 | 11 | 0 |
+| Privée, français | 19 730 | 53 | 161 : 160 par fichier, 1 section | 27 | 28 | 0 |
+
+- « Renvois introuvables » : `missingReferenceCount` du rapport de construction (renvois distincts
+  notés) ; « textes avec la marque » : textes dont le contenu contient `⟦manquant`.
+- Empreinte du contenu de la base publique :
+  `sha256:1f7470f629c3f04b4d781abce40f2c9c25533036466576c0800d4062562e8a36`. Avant : `597321c5…`
+  (avant la règle `…:Oratio` de `getrefs`), `67dae89f…` (renvois gardés, avant les règles de
+  `getrefs` et le développement des cibles hors de la base), `0820722c…` (avant les renvois gardés).
+  Base privée : `sha256:5c9f18ed…`.
+- Base publique par domaine : 28 357 textes de l'office, 8 304 de la messe.
+- 211 sections `__preamble` (psaumes, cantiques, ordinaire de la messe).
+- Calendrier : 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`), identiques à la phase 0.
+- Contrôle de langue : 36 661 textes et 336 titres contrôlés ; 0 texte et 1 titre déclenchés, ce titre
+  étant noté dans les exceptions.
+- Phase 0 : 36 982 textes latins, 205 dépendant du jour. La différence de textes (321) et la baisse à
+  200 dépendant du jour (5) viennent exactement des exclusions : vérifié par
+  `npm run contenu:non-regression`. Puis les renvois gardés font passer 84 textes fixes à « dépendant
+  du jour » (284), puis la règle `Octava` de `getrefs` 8 autres (292), puis sa règle `…:Oratio` 12
+  autres (304). Voir [fidelite.md](fidelite.md).
 
 ## Recherche plein texte
 
 La base ne contient pas d'index FTS5 : `node:sqlite` de Node 22.14 n'a pas le module FTS5
-(vérifié : « no such module: fts5 », SQLite 3.47.2). L'app créera l'index au premier lancement
-(phase 3), sans accents.
+(« no such module: fts5 », SQLite 3.47.2). L'app construira l'index dans une base à elle (phase 3), à
+partir de `texts.id` et `texts.content`, et le reconstruira à chaque remplacement de la base.
 
 ## Fiches de sources et manifeste des actifs
 
-Fichiers JSON versionnés dans `content/sources/`, validés par zod (`@vigilia/content-schema`).
+Fichiers JSON versionnés dans `content/sources/`, validés par zod (`@vigilia/content-schema`). Un
+champ inconnu est refusé.
 
-- `<id>.json` : fiche d'une source de textes. Champs : `id`, `nom`, `auteurs`, `edition`, `lien`,
-  `licence`, `statut`, `preuve`, `note`, et `relecture` facultatif (`relecteur`, `date`).
-  Un champ inconnu est refusé. `id` égale le nom du fichier.
-- `actifs.json` : un objet `{ "actifs": [...] }`, chaque actif avec `chemin`, `origine`, `licence`, `preuve`.
+- `<id>.json` : fiche d'une source. Champs `id`, `name`, `authors`, `edition`, `url`, `license`,
+  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `repositoryRightsStatus` et `review`
+  (`reviewer`, `reviewedOn`). `id` égale le nom du fichier ; `assets` est réservé.
+- `assets.json` : `{ "assets": [...] }`, chaque actif avec `path`, `origin`, `license`, `rightsStatus`,
+  `proof`, `sha256`.
 
 Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 [sources-et-droits.md](sources-et-droits.md).
 
-## Limites connues
-
-- Les `id` de `textes` suivent l'ordre de lecture des dossiers. Ils pourraient différer entre Windows et
-  Linux ; les chiffres, eux, ne changent pas. **Supposé, non testé.** Ne pas s'en servir comme clé stable.
-- Le schéma garde des noms français. Le renommage est prévu en phase 1.
-- **`langue` vient du dossier, pas du texte.** Vérifié le 3 décembre 2026 dans la base publique :
-  des textes étiquetés `la` et `do-latin` ne sont pas du latin de 1962. Ce sont 42 sections `Comment`
-  (notes en anglais de Divinum Officium), des leçons en anglais (ex. `horas/Sancti/04-23`, `Lectio94`),
-  et l'ordinaire de la messe de 1970 (`missa/Ordo/OrdoN`) ainsi qu'une variante postérieure à 1962
-  (`missa/Ordo/Ordo67`), lus dans le dossier `Ordo`. `verifier-droits` ne contrôle que la colonne
-  `langue` et ne les voit donc pas. Correction proposée en phase 1, à valider par le propriétaire : voir
-  [l'ADR 0006](decisions/0006-divinum-officium-reference-latine.md), « Contenu à trier ».
-
 ## Migrations
 
-- **Base de contenu** : pas de migration. Elle est remplacée entière à chaque version de l'app,
-  vérifiée par empreinte (phase 3). **À venir.**
+- **Base de contenu** : jamais migrée sur place. Elle est reconstruite de zéro, puis remplacée entière
+  dans l'app (phase 3 : copie, contrôle de l'empreinte du fichier, échange atomique, retour arrière).
+  **À venir.**
+- Un lecteur lit d'abord `PRAGMA user_version`. Version inconnue : il s'arrête avec un message clair.
+  `verifier-droits` refuse déjà une base publique d'un autre schéma (« reconstruis-la »).
+- **Changer le schéma** : une ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, le SQL, les lecteurs, ce
+  document, les tests et la lecture de `compareContentDatabases`, dans la même PR. Puis reconstruire et
+  comparer à la base précédente (`npm run contenu:non-regression`).
+- `compareContentDatabases` lit encore le schéma 0 de la phase 0 (noms français), pour comparer.
 - **Données de l'utilisateur** : seconde base SQLite, jamais mêlée au contenu, avec migrations testées
-  depuis chaque version publiée. **À venir** (phase 3 et suivantes). Aucune n'existe aujourd'hui.
+  depuis chaque version publiée. **À venir** (phase 3 et suivantes). Une clé qui disparaît laissera
+  une annotation orpheline, montrée comme « texte introuvable ».
+
+## Limites de la version 1
+
+- Absents : tables de transfert (`Tabulae/Transfer`, `Stransfer`), `Tabulae/Tempora`,
+  `Tabulae/data.txt`. Une version 2 du schéma les ajoutera en phase 2, par une ADR.
+- Le psautier de Pie XII (phase 5) aurait la même clé que celui de la Vulgate : il faudra une dimension
+  de clé de plus.
+- Le dossier `Francais` contient aussi des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.

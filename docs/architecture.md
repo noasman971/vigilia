@@ -1,48 +1,55 @@
 # Architecture
 
-État : phase 0, en attente de validation (3 décembre 2026). Ce qui est prévu est marqué **À venir**.
+État : phase 1, « Contenu latin et droits » (3 décembre 2026). Ce qui est prévu est marqué **À venir**.
 
 ## Vue d'ensemble
 
-Vigilia est un monorepo **npm workspaces** : `packages/*` et `apps/*`.
+Vigilia est un monorepo **npm workspaces** : `packages/*`, `apps/*` et `tools/*`.
 Le moteur liturgique ne dépend ni d'Expo ni de React : il tourne dans Node, l'app et le site.
 
 ```
 vigilia/
 ├── package.json             scripts racine, outils communs (TypeScript, ESLint, Prettier, Vitest, zod)
 ├── tsconfig.base.json       options TypeScript communes, étendues par chaque workspace
-├── eslint.config.js         ESLint « flat » des paquets (apps/mobile a la sienne)
+├── eslint.config.js         ESLint « flat » des paquets et des outils (apps/mobile a la sienne)
 ├── packages/
 │   ├── liturgy-engine/      moteur : TypeScript pur, zéro I/O
-│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite (zod, sans I/O)
-│   ├── content-builder/     récupération de Divinum Officium, construction de la base, droits (Node)
-│   ├── content-reader/      lecture de la base derrière une interface (squelette)
+│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v1 (zod, sans I/O)
+│   ├── content-builder/     copie de Divinum Officium, construction des bases, tri, droits (Node)
+│   ├── content-reader/      lecture de la base derrière une interface (interface seule)
 │   └── liturgy-cli/         ligne de commande de test (squelette)
+├── tools/
+│   └── reference/           comparaison avec le moteur Perl de Divinum Officium, non-régression (Node, Perl)
 ├── apps/
 │   ├── mobile/              app Expo SDK 58, Expo Router (écran vide)
 │   └── website/             emplacement réservé du site Astro (phase 11)
 ├── content/
-│   ├── sources/             fiches de droits versionnées (*.json) et manifeste des actifs
-│   ├── build/               base publique générée : ignorée par Git
-│   └── private/             base privée générée : ignorée par Git
+│   ├── sources/             fiches de droits (*.json) et manifeste des actifs (assets.json), versionnés
+│   ├── build/               base publique et son rapport, générés : ignorés par Git
+│   └── private/             base privée et son rapport, générés : ignorés par Git
 ├── scripts/                 setup-windows.ps1 : vérification de l'environnement
 ├── .github/workflows/       CI : jobs « Qualité » et « Contenu »
 └── docs/
 ```
 
-`.cache/divinum-officium` contient la copie partielle de Divinum Officium. Il est ignoré par Git.
-Toute commande Git lancée à la main dans ce dossier prend `--no-lazy-fetch` : sinon, lire un fichier
-absent de la copie le télécharge depuis GitHub sans prévenir.
+`.cache/` est ignoré par Git. Il contient :
+
+- `.cache/divinum-officium` : la copie partielle de Divinum Officium. Toute commande Git lancée à la
+  main dans ce dossier prend `--no-lazy-fetch` : sinon, lire un fichier absent de la copie le
+  télécharge depuis GitHub sans prévenir.
+- `.cache/reference/` : les bases de la phase 0 (`public-phase-0.sqlite`, `prive-phase-0.sqlite`,
+  gardées pour comparer, à ne pas supprimer) et les rapports de `tools/reference`.
 
 ## Paquets
 
-| Paquet | Dossier | Tourne dans | Dépend de | État en phase 0 |
+| Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`vero`, `traiterLignes`) portées de Divinum Officium |
-| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL |
-| `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `sources`, `construire`, `verifier-droits`, `test:contenu` |
-| `@vigilia/content-reader` | `packages/content-reader` | Node et app | rien | Types et interface `ContentReader`, sans implémentation |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium |
+| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 1 |
+| `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases |
+| `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` (types) | Types et interface `ContentReader` au schéma version 1, sans implémentation |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | rien | Affiche l'aide ; `day` et `mass` répondent « phase 2 » |
+| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `zod` | Scripts `contenu:comparer` et `contenu:non-regression` |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
@@ -56,19 +63,43 @@ Chaque README de paquet détaille son API.
 
 | Étape | Commande ou code | Résultat | État |
 |---|---|---|---|
-| 1. Épingler la source | `packages/content-builder/divinum-officium.json` | Dépôt, commit `12159e71…`, dossiers à récupérer | Fait |
-| 2. Récupérer | `npm run contenu:sources` (`src/fetch-divinum-officium.ts`) | Copie superficielle, partielle et sparse dans `.cache/divinum-officium` : dossiers publics seulement ; `-- --prive` ajoute le français. Rien à faire si la copie est prête. Refus si elle est à un autre commit ou modifiée à la main | Fait |
+| 1. Épingler la source | `packages/content-builder/divinum-officium.json` | Dépôt, commit `12159e71…`, dossiers à récupérer, corpus, dossiers lus, règles de tri | Fait |
+| 2. Récupérer | `npm run contenu:sources` (`src/fetch-divinum-officium.ts`) | Copie superficielle, partielle et sparse dans `.cache/divinum-officium` : dossiers publics seulement ; `-- --prive` ajoute le français. Rien à faire si la copie est prête ; complétée par `git sparse-checkout add` s'il manque un dossier. Refus si elle est à un autre commit ou modifiée à la main | Fait |
 | 3. Lire les droits | `content/sources/*.json`, validées par `content-schema` | Une fiche invalide arrête tout | Fait |
-| 4. Filtrer | Liste blanche `libre`, `licence_ouverte` | Le français (`a_clarifier`) reste hors de la base publique | Fait |
-| 5. Lire et résoudre | `Corpus` (`src/textes.ts`) | Sections, héritages, renvois `@Fichier:Section:substitutions`. Conditions tranchées pour 1960 par `vero` et `traiterLignes` ; ce qui dépend du jour reste brut | Fait |
-| 6. Écrire | `npm run contenu:construire` (`src/import.ts`) | `content/build/public.sqlite` ; avec `-- --prive`, `content/private/prive.sqlite` | Fait |
-| 7. Contrôler | `npm run verifier-droits`, `npm run test:contenu` | Échec si un texte, un média, une base ou une licence de dépendance viole les règles. Limite : la langue d'un texte vient de son dossier (voir [modele-de-donnees.md](modele-de-donnees.md)) | Fait |
-| 8. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | **À venir** (phase 2) |
-| 9. Lire la base | `content-reader` : `node:sqlite` (CLI), `expo-sqlite` (app) | Textes et source de chaque texte | **À venir** (phases 2 et 3) |
-| 10. Afficher | `apps/mobile` | Texte, langue déclarée, source sous chaque texte | **À venir** (phases 3 et 4) |
+| 4. Filtrer les sources | Liste blanche `libre`, `licence_ouverte` | Le français (`a_clarifier`) reste hors de la base publique | Fait |
+| 5. Lire et résoudre | `DivinumOfficiumCorpus` (`src/divinum-officium-corpus.ts`) | Sections, héritages, renvois `@Fichier:Section:substitutions` selon la sémantique de Perl. Conditions tranchées pour 1960 par `evaluateCondition` et `processConditionalLines` ; ce qui dépend du jour reste brut | Fait |
+| 6. Trier | `src/content-exclusions.ts`, règles `exclusions` de `divinum-officium.json` | 321 lignes latines écartées, chacune par une règle nommée | Fait |
+| 7. Écrire | `buildContentDatabase` (`src/content-database-builder.ts`), lancé par `npm run contenu` ou `contenu:construire` | `content/build/public.sqlite` et `public-report.json` ; avec `-- --prive`, `content/private/prive.sqlite` | Fait |
+| 8. Contrôler | `npm run verifier-droits`, `npm run test:contenu` | Échec si un texte, un média, une base ou une licence de dépendance viole les règles ; schéma, empreinte, exclusions et contrôle de langue de la base publique | Fait |
+| 9. Comparer | `npm run contenu:comparer` (`tools/reference`) | Chaque section face au moteur Perl de Divinum Officium ; écarts classés (voir [fidelite.md](fidelite.md)) | Fait |
+| 10. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | **À venir** (phase 2) |
+| 11. Lire la base | `content-reader` : `node:sqlite` (CLI), `expo-sqlite` (app) | Textes et source de chaque texte | **À venir** (phases 2 et 3) |
+| 12. Afficher | `apps/mobile` | Texte, langue déclarée, source sous chaque texte | **À venir** (phases 3 et 4) |
 
-Les 205 textes latins qui dépendent du jour (`dynamique = 1`) gardent leurs conditions dans la base.
-Le moteur les évaluera au moment de l'affichage (phase 2).
+`npm run contenu` enchaîne les étapes 2 à 7 en un seul processus, avec les mêmes fonctions que
+`contenu:sources` et `contenu:construire`. Il ne lance pas `verifier-droits`.
+
+Les 304 textes latins dont le contenu dépend du jour (`is_day_dependent = 1`), et les 106 variantes
+sous condition, gardent leurs conditions dans la base, et leurs renvois non développés quand la cible
+dépend elle-même du jour, ou que Divinum Officium les résout à l'affichage (`getrefs`) : 190 textes.
+Le moteur les résoudra à l'affichage (phase 2).
+Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
+
+## Comparaison et non-régression (`tools/reference`)
+
+- `perl/dump-sections.pl` (code de Vigilia) charge `web/cgi-bin/DivinumOfficium/SetupString.pl` depuis
+  la copie et fait résoudre chaque fichier latin par `setupstring`, version « Rubrics 1960 - 1960 ».
+- `src/` lit cette sortie en flux, compare aux lignes `la` de la base, aux espaces près, par
+  périmètre, rapproche les écarts de `classifications.json`, et compare chaque nombre, et la liste
+  des textes non comparés avec la marque « ⟦manquant », à `expected-counts.json` (versionné, sans texte
+  liturgique).
+- `contenu:non-regression` compare deux bases texte par texte. La logique est dans `content-builder`
+  (`compareContentDatabases`), qui lit aussi le schéma 0 de la phase 0.
+- Rapports dans `.cache/reference/` : ils contiennent des textes, ils ne sont jamais versionnés.
+- Perl : celui du PATH, ou, sous Windows, celui de Git pour Windows (trouvé par `git --exec-path`).
+
+Détail : `tools/reference/README.md` et [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md),
+sections 6 et 7.
 
 ## TypeScript et exécution
 
@@ -84,29 +115,38 @@ Le moteur les évaluera au moment de l'affichage (phase 2).
 
 | Outil | Portée | Remarque |
 |---|---|---|
-| ESLint 9 (`eslint.config.js`) | Racine et `packages/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint` |
+| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint` |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
-| Vitest 5 | `test/` de chaque paquet | `npm test` n'exige ni base ni réseau |
-| Vitest 5 | `packages/content-builder/test-contenu/` | `npm run test:contenu` : exige la base publique |
+| Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
+| Vitest 5 | `packages/content-builder/test-content/` | `npm run test:contenu` : exige la base publique |
 
 ## Intégration continue
 
 `.github/workflows/ci.yml`, sur chaque pull request et chaque push sur `main` :
 
-- **Qualité** : `npm ci`, refus de toute base versionnée, typecheck, lint, format, tests, droits et
-  licences des dépendances (`verifier-droits`), alertes de sécurité (`npm audit --omit=dev --audit-level=high`).
-- **Contenu** : dossiers publics de Divinum Officium (mis en cache selon `divinum-officium.json`, clé
-  `divinum-officium-public-…`), refus du français, base publique, refus d'une base privée, `test:contenu`,
-  droits.
+- **Qualité** (`quality`) : `npm ci`, refus de toute base versionnée, typecheck, lint, format, tests,
+  droits et licences des dépendances (`verifier-droits`), alertes de sécurité
+  (`npm audit --omit=dev --audit-level=high`).
+- **Contenu** (`content`) : dossiers publics de Divinum Officium (mis en cache selon
+  `divinum-officium.json`, clé `divinum-officium-public-…`), refus du français, base publique, refus
+  d'une base privée, `test:contenu`, droits, puis `npm run contenu:comparer -- --check` (version de Perl
+  affichée d'abord) : écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`,
+  sortie de Perl complète.
 
 Les actions sont épinglées par empreinte de commit, la version en commentaire. Node vient de `.nvmrc`
 (22.14.0, comme en local).
 
-À vérifier : la CI n'a encore jamais tourné sur GitHub (branche non poussée).
+- Vérifié : la CI de la phase 0 a passé sur GitHub (3 décembre 2026).
+- **Pas testé** : la CI de la phase 1 (étape de comparaison, Perl de `ubuntu-latest`).
+- La clé du cache est l'empreinte de tout `divinum-officium.json` : changer une règle de tri relance un
+  téléchargement des dossiers publics. Sans danger, seulement plus lent.
+- Les vérifications ne sont **pas imposées** par GitHub : la protection de branche n'est pas disponible
+  pour ce dépôt privé avec l'offre gratuite (API GitHub, HTTP 403, vérifié le 3 décembre 2026). Une PR
+  ne se merge qu'après avoir vu la CI verte.
 
 ## À venir
 
-- `tools/reference/` : comparaison avec le moteur Perl de Divinum Officium (phase 1).
 - `content/original/` : textes de l'association, relus (phase 7).
-- Schéma définitif et noms anglais du code repris (phase 1).
+- Version 2 du schéma : tables de transfert et `Tabulae/Tempora` (phase 2).
+- Implémentations de `content-reader` (phases 2 et 3).
 - Site Astro dans `apps/website` (phase 11).
