@@ -1,0 +1,184 @@
+{
+  "scopes": {
+    "mass-ordinary": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 6,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 3,
+        "identical": 106,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 3,
+        "identical": 106,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
+    "office-ordinary": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 3,
+        "identical": 266,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 3,
+        "identical": 266,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
+    "psalter": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 2,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 2,
+        "day-dependent": 66,
+        "identical": 823,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 2,
+        "day-dependent": 87,
+        "identical": 823,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
+    "martyrology": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 2,
+        "identical": 3995,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 2,
+        "identical": 3995,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
+    "propers-and-commons": {
+      "statusCounts": {
+        "reported-missing-by-reference": 35,
+        "unresolved-by-reference": 44,
+        "excluded": 312,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 26,
+        "day-dependent": 220,
+        "identical": 30984,
+        "different": 3
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 35,
+        "unresolved-by-reference": 44,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 26,
+        "day-dependent": 246,
+        "identical": 30984,
+        "different": 3
+      },
+      "conditionalIdenticalCount": 25,
+      "uncomparedMissingMarkerTexts": {
+        "horas/Commune/C12 [Special Completorium]": "day-dependent",
+        "horas/Commune/C12Q [Special Completorium]": "day-dependent",
+        "horas/Commune/C2a-1 [Lectio in 3 loco]": "reported-missing-by-reference",
+        "horas/Commune/C6a-1 [Evangelium in 2 loco]": "reported-missing-by-reference",
+        "horas/Sancti/Bavaria/05-SPr [Rank]": "reported-missing-by-reference",
+        "horas/Sancti/Urbis/08-02o [Lectio4]": "reported-missing-by-reference",
+        "horas/Sancti/Urbis/08-02o [Lectio5]": "reported-missing-by-reference",
+        "horas/Sancti/Urbis/08-02o [Lectio6]": "reported-missing-by-reference",
+        "horas/Sancti/Urbis/11-13-NicolausI [Oratio 3]": "reported-missing-by-reference",
+        "horas/Sancti/Urbis/11-19o [Lectio4]": "reported-missing-by-reference",
+        "missa/Sancti/09-07pl [Lectio in 3 loco]": "reported-missing-by-reference"
+      }
+    },
+    "appendix": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 11,
+        "identical": 23,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 13,
+        "identical": 23,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
+    "other": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 0,
+        "identical": 0,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 0,
+        "identical": 0,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    }
+  }
+}
