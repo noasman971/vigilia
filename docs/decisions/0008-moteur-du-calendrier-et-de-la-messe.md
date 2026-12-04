@@ -1,0 +1,1616 @@
+# 0008. Moteur du calendrier et de la messe (rubriques de 1960)
+
+- Date : 2026-12-04 ; révisée le même jour après une relecture adverse (19 défauts vérifiés, tous
+  corrigés ; section 15), puis après les décisions du propriétaire (section « Décisions du
+  propriétaire »).
+- Statut : **acceptée (décisions techniques déléguées). Politique de rubriques décidée par le
+  propriétaire (A) ; chaque lecture des rubriques reste à valider par lui, point par point**.
+- Phase : 2, « Calendrier et messe » (spécification, sections 4 et 7).
+- Liens : spécification, section 4 (critères de réussite) ; ADR
+  [0003](0003-sqlite-embarque-et-liste-blanche-des-droits.md),
+  [0006](0006-divinum-officium-reference-latine.md), [0007](0007-schema-definitif-du-contenu.md) ;
+  [calendrier.md](../calendrier.md), [modele-de-donnees.md](../modele-de-donnees.md),
+  [fidelite.md](../fidelite.md), [architecture.md](../architecture.md) ; registre complet :
+  [decisions-rubriques.md](../decisions-rubriques.md) (créé au lot P00).
+
+Cette note est un contrat. Les lots de la section 13 l'appliquent l'un après l'autre, sans se
+concerter. En cas de doute, ce texte fait foi ; un écart se décide par une modification de cette note,
+pas en silence.
+
+Les questions de rubriques n'y sont **pas** tranchées par le moteur. Chacune est nommée, citée, et
+réglée selon la politique choisie par le propriétaire (section 7.2) :
+
+- lecture explicite du Code : la lecture écrite s'applique, à titre provisoire, jusqu'à sa validation
+  par le propriétaire ;
+- lecture non explicite : comportement de Divinum Officium, et question ouverte au propriétaire.
+
+Liste : [calendrier.md](../calendrier.md) ; détail : [decisions-rubriques.md](../decisions-rubriques.md).
+
+## Sigles
+
+| Sigle | Sens |
+|---|---|
+| DO | Divinum Officium, version « Rubrics 1960 - 1960 ». Copie `.cache/divinum-officium` au commit `12159e7156102b5c1aad29c612beab281ea96ec5` |
+| `hc` | `web/cgi-bin/horas/horascommon.pl` (`occurrence` l. 20, `concurrence` l. 919, `precedence` l. 1682, `climit1960` l. 1993, `rankname` l. 2039, `nooctnat` l. 2295, `papal_prayer` l. 2361) |
+| `pr` | `web/cgi-bin/missa/propers.pl` (`oratio` l. 161, `commemoratio` l. 461, `getitem` l. 857, `gloriflag` l. 922, `LectionesTemporum` l. 943, `Credo` l. 983, `prefatio` l. 1088, `communicantes` l. 1161, `hancigitur` l. 1186, `CheckUltimaEv` l. 1212, `itemissaest` l. 1244) |
+| `or` | `web/cgi-bin/horas/specials/orationes.pl` |
+| `SS` | `web/cgi-bin/DivinumOfficium/SetupString.pl` (`officestring` l. 860) |
+| `Date`, `Dir`, `Main` | `web/cgi-bin/DivinumOfficium/Date.pm` (`getweek` l. 22, `geteaster` l. 93, `monthday` l. 195, `get_sday` l. 254), `Directorium.pm`, `Main.pm` |
+| CR n. X | Code des rubriques de 1960, numérotation continue : 1-137 rubriques générales, 138-268 bréviaire, 269-530 missel. Numéros de la traduction anglaise de l'aide de DO (`web/www/horas/Help/Rubrics/`), déjà dans la copie. Paraphrasé en français, jamais recopié. Les numéros restent « à vérifier » jusqu'à ce que le propriétaire désigne l'édition latine (Q-E1). Le n. 109 manque dans cette traduction |
+| TAB, OCC, CONC | `Tables 1960.txt`, `Occurrence table 1960.jpg` (et `.gif`), `Concurrence table 1960.jpg` (même dossier) |
+| VAR, CAL, YP | `Variationes1960.html`, `1960calendarium.pdf`, `yearparts.pdf` (même dossier) |
+
+## Contexte
+
+- La phase 1 est finie (tags `phase-0` et `phase-1`). La base contient les textes latins, leurs
+  variantes et `calendar_entries` (336 lignes). Aucun calcul liturgique n'existe.
+- La spécification (section 4) fixe trois critères pour la phase 2 :
+  - aucun écart inexpliqué sur la fête, la classe et les commémoraisons, de 2020 à 2050 ;
+  - propres latins identiques, sauf écarts documentés ;
+  - moins de 50 ms par jour sur un téléphone de milieu de gamme (indicatif ; chiffres réels rapportés).
+- État du code :
+  - `liturgy-engine` n'a que les conditions (`evaluateCondition`, `processConditionalLines`) ;
+  - `liturgy-cli` n'a que l'aide (`commandNotAvailableYet`) ;
+  - `content-reader` n'est qu'une interface.
+- DO répartit ses règles entre des tables (`Tabulae/Kalendaria`, `Tempora`, `Transfer`) et du code
+  Perl (`hc`, `pr`). Les tables ne suffisent pas : une partie des cas est traitée par le code
+  (vigiles le dimanche, `hc` l. 373-375).
+- Trois conceptions ont été proposées puis jugées : « port fidèle de DO » (la mieux notée), « données et
+  vérification d'abord », « règles d'abord ». Cette note part de la première.
+  - Elle prend à la deuxième : oracle et comparateur avant le moteur, contrat de données synchrone,
+    schéma 2, classement exact des écarts, nombres attendus par clé.
+  - Elle prend à la troisième : tableau n. 91 comme étiquettes et invariant, test de l'OCC,
+    inversions latentes sur 1583-4099, réglage par entrée.
+  - Les erreurs de fait relevées par les juges ont été vérifiées et corrigées (section 15).
+
+## Décisions déjà tranchées (rappel)
+
+| Sujet | Décision |
+|---|---|
+| Base de contenu | Jamais migrée, reconstruite. Changer le schéma : ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, lecteurs, `docs/modele-de-donnees.md`, tests, dans la même PR (ADR 0007) |
+| Droits | Liste blanche `libre`, `licence_ouverte` (ADR 0003). `do-latin` en `licence_ouverte` pendant le développement, dépôt privé (ADR 0006, option A) |
+| Code de DO porté | Pratique de la phase 1 : avis MIT en tête du fichier, ligne dans `THIRD_PARTY_LICENSES.md` (`conditions.ts`, `divinum-officium-corpus.ts`) |
+| Moteur Perl de DO | Chargé depuis la copie, jamais recopié (`tools/reference/perl/dump-sections.pl`). Perl de Git pour Windows en local, `ubuntu-latest` en CI |
+| Catégories d'écart | `vigilia-bug`, `divinum-officium-bug`, `documented-choice`, `owner-decision` (`tools/reference/src/classifications.ts`) |
+| Délégation (3 décembre 2026) | Décisions techniques : option recommandée, écrite. Rubriques, droits, téléchargements : au propriétaire |
+
+## Décisions du propriétaire (4 décembre 2026)
+
+Réponses aux questions posées par la conception. Elles ont été transmises aux lots par la consigne de
+la phase ; le lot P00 les a reportées ici, dans [calendrier.md](../calendrier.md) et dans le registre.
+
+| Sujet | Décision | Conséquence dans cette note |
+|---|---|---|
+| Politique de rubriques | **A** : le Code des rubriques prime là où il est explicite, DO ailleurs | Entrée à lecture explicite (`readingIsExplicit`, `writtenRubricsOption` non nulle) : réglage courant = `writtenRubricsOption`, état « provisoire, à valider par le propriétaire ». Entrée non explicite : réglage `do`, question ouverte. Le propriétaire valide point par point, jamais en bloc. Chaque écart avec DO qui vient d'une décision lui est attribué, jamais caché (sections 7.2, 7.5, 8.7) |
+| Numéros du Code (Q-E1) | Ceux de la traduction anglaise de l'aide de DO, déjà dans la copie ; paraphrasés en français, sans recopie ; marqués « à vérifier » jusqu'à ce que le propriétaire désigne l'édition latine | Section « Sigles ». Le n. 109 manque dans cette traduction |
+| Jeûne et abstinence (Q-D1) | Discipline actuelle par défaut (Code de droit canonique de 1983, can. 1249-1253, et normes de la Conférence des évêques de France), nommée à l'écran ; discipline de 1962 en option | Hors de la phase 2 (section 1.2). Aucun texte de ces normes n'est dans le dépôt : rien n'est inventé ; le calcul attend une source, à demander au propriétaire ; rien n'est téléchargé |
+| R1 (droits) | `content/sources/do-latin.json` couvre aussi `web/www/Tabulae/Tempora/Generale.txt`, avec le même statut | Le lot P06 n'attend plus (section 4.4) ; `pendingR1` doit finir à 0 |
+| R2 (droits) | Port du code MIT de DO en TypeScript accepté, comme en phase 1 : avis MIT en tête de chaque fichier porté, ligne dans `THIRD_PARTY_LICENSES.md` | Les merges n'attendent pas (section 13) |
+| R3 (droits) | Le tableau d'occurrence de 1960 (OCC, 128 cases) se transcrit depuis les images de l'aide de DO (`web/www/horas/Help/Rubrics/Occurrence table 1960.jpg` et `.gif`), provenance notée, marqué « à vérifier » | Test de l'OCC au lot P10 (sections 4.6, 5.6) |
+
+Ce qui reste au propriétaire : section « Points laissés au propriétaire ».
+
+## Mesures préalables (vérifiées les 3 et 4 décembre 2026)
+
+Prototypes jetables hors du dépôt, en lecture seule sur la copie de DO (Git avec `--no-lazy-fetch`) et
+sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0.
+
+| Mesure | Résultat |
+|---|---|
+| Oracle des jours, 2020-2050, office et messe | 62 processus, 8 en parallèle : 317 s (somme 2 350 s). Sortie : 24 Mo pour les 31 années |
+| Une année (2026) | office 63,6 s ; messe 19,5 s |
+| Isolation des dates dans un processus | Remettre `main::` et vider `%setupstring_caches_by_version` donne le même résultat qu'un processus neuf (2026). Sans cela : 59 messes fausses (`$votive`) et 1 date d'office fausse |
+| Oracle des propres | 104 s, 86 Mo ; 0 écart avec l'oracle des jours |
+| Composition des propres depuis la base | Introitus, Offertorium, Prefatio, Communio : 11 592 identiques. Graduale : 10 976, plus 616 aux lignes vides près. Lectio : 103, plus 11 489. Evangelium : 261, plus 11 300 ; 31 non composés (Mandatum). Oraisons : 82, 27 et 27 écarts, 3 causes connues (section 6.4) |
+| Non composé par le prototype | `LectionesTemporum` (405), couronnement (31 × 3), Propagation (26 × 3), Mandatum (31) |
+| Commémoraisons dites à Laudes | 0 : 7 903 jours ; 1 : 3 286 ; 2 : 134 ; jamais 3. Messe 1 : 7 854, 3 335, 134 |
+| Laudes contre messe 1 (clé normalisée) | Identiques 11 272 jours sur 11 323. Les 51 autres : 26 Propagation, 23 Rogations, 1 nom (2043-11-01, `Epi4-0` contre `PentEpi4-0`), 2049-03-09 |
+| `@commemoentries` contre liste dite | Diffère 116 jours (Laudes) et 240 (messe) : ce n'est pas la clé à comparer |
+| Tables de transfert | 70 tables, dont 24 servent en 2020-2050. Un prototype de règles en reproduit 70 sur 70 avec la règle de DO pour les Missions (`Transfer/f.txt` l. 22 : seulement quand le 20 octobre est un dimanche) ; 10 sur 70 avec la règle écrite de l'avant-dernier dimanche d'octobre (CR n. 453), les 60 autres ne différant que par ce dimanche |
+| `Tabulae/Tempora/Generale.txt` | 25 lignes valables pour 1960 (filtre sans `\b`), plus la ligne morte `C05-18=Votive/Coronatio` |
+| Jours où DO prend une cible de `Generale.txt` | Gagnant : 425 jours à l'office, 425 à la messe 1. Cible citée dans un champ quelconque : 694 jours (office), 744 (messe 1) |
+| Rangs par domaine | 342 fichiers ont un `[Rank]` différent entre `horas` et `missa`. Un seul gagnant change : 2049-03-09 (`missa/Latin/Tempora/Quad1-2.txt` l. 4-5, `;;Feria major;;2.1`) |
+| Jours T28 × S28 (férie et commémoraison) | 568 : DO prend le temporal 432 fois, le sanctoral 136 fois, selon le fichier |
+| Couleurs de DO, 2020-2050 | Office (Laudes) : `black` 4 600, `blue` 766, `red` 1 664, `green` 1 983, `purple` 2 186, `deeppink` 62, `grey` 62. Messe 1 : `black` 4 657, `blue` 713, `red` 1 664, `green` 1 980, `purple` 2 185, `deeppink` 62, `grey` 62 |
+| Couleur de l'office contre celle de la messe chez DO | Chacune vient du titre du gagnant de son domaine (`Main` l. 26-58) ; la couleur du jour de DO (ordo) est celle de l'office (`horas/kalendar/ordo.pl` l. 22-31). Après la correspondance de la section 6.5, elles diffèrent 4 jours : 2049-03-09 (office violet, messe blanche) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche, coquille « Epiiphaniam » de `missa/Latin/Tempora/Epi4-1.txt` l. 2) |
+| Couleur par lecture littérale des rubriques | Couleur de l'office : diffère de DO 15 jours, lundi (`Pasc5-1r`, 8) et mardi (`Pasc5-2`, 7) des Rogations (DO : violet ; rubriques : blanc à l'office, violet à la messe) |
+| Messes de DO | Renvoi : `Ite` 11 251, alleluia 217, `Requiescant` 93, `Benedicamus` 31. Communicantes : `C-common1962` 10 724, `C-Nat1962` 310, `C-Pent1962` 279, `C-Pasc1962` 217, `C-Epi1962` 31, `C-Asc1962` 31. Hanc igitur propre : 465 |
+| En-têtes lus par le calendrier | 6 146 lignes, 284 223 caractères (`[Rank]`, `[Rule]`, `[Officium]`, `[Name]`, deux domaines) |
+| ESLint `max-lines-per-function` à 40 | `packages/*/src` et `tools/*/src` : 0 dépassement. Dossiers de test : 30 |
+
+## 1. Périmètre
+
+### 1.1 Dans la phase 2
+
+- Calendrier général de 1960 pour une date civile :
+  - temporal, semaine, sanctoral, transferts ;
+  - occurrence, préséance, classe ;
+  - commémoraisons dites à Laudes ;
+  - couleur ;
+  - explication de chaque étape.
+- Messe, pour chaque formulaire du jour (messes 1 à 3) :
+  - Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement ;
+  - commémoraisons ;
+  - composition des 10 sections propres en latin, avec les textes de la base : Introitus, Oratio,
+    Lectio, Graduale, Evangelium, Offertorium, Secreta, Prefatio, Communio, Postcommunio ;
+  - lectures des Quatre-Temps, Mandatum, textes « Full text » de la Semaine sainte (tels que la base les
+    donne).
+- Registre des décisions de rubriques, politiques, rapports d'impact.
+- Oracle Perl, comparateur 2020-2050, job de CI.
+- CLI `day` et `mass`.
+- Mesure de performance sous Node.
+
+### 1.2 Hors de la phase 2
+
+| Sujet | Où |
+|---|---|
+| Concurrence, Vêpres, autres heures, `Stransfer` (Écriture occurrente) | Phase 5 |
+| Affichage de l'ordinaire de la messe | Phases 3 et 4 |
+| Jeûne et abstinence | Phase 4. Discipline décidée (Q-D1) : l'actuelle par défaut, celle de 1962 en option. Le calcul attend une source des normes, à demander au propriétaire |
+| Propres locaux (diocèses, ordres), dont Passau | Propriétaire, puis phase à fixer |
+| Psautier de Pie XII | Phase 5 (Q-D3) |
+| Messe chantée (`$solemn`) | Hors phase : messe basse seulement |
+| Messes votives et messes des défunts au choix | Hors phase |
+| Français (base privée) | Phase 7 |
+| Mesure sur téléphone | Phase 3 |
+| Contrôle humain sur les livres imprimés | Quand le propriétaire les désigne |
+
+## 2. Cœur du moteur
+
+Options :
+
+- **A (recommandée, retenue)** : porter DO branche par branche, sur son échelle numérique (champ 3 de
+  `[Rank]`), par domaine. Le tableau n. 91 sert d'étiquette dans l'explication, de test d'invariant et
+  de liste des inversions latentes (`LATENT_INVERSIONS`).
+- **B** : coder n. 91 et l'OCC à partir d'attributs donnés à chaque célébration (numéro du tableau,
+  fête du Seigneur, mobile, « mémoire du temps »).
+- **C** : hybride, n. 91 pour l'ordre et DO pour le reste.
+
+Raisons :
+
+1. **Vérifié** : l'échelle de DO donne le même ordre que n. 91 et l'OCC pour toutes les paires
+   rencontrées à l'office en 2020-2050. Seules exceptions : 5 dimanches 5 janvier (Saint Nom) et 4
+   samedis 12 janvier. Ce sont deux décisions du registre.
+2. B exige des attributs absents des données. Les donner à la main à environ 400 célébrations, ce serait
+   créer des données liturgiques : la règle des textes l'interdit.
+3. Le critère « 0 écart inexpliqué » est atteint par construction avec A. B et C y vont par
+   approximations successives.
+4. L'explication garde la règle : chaque branche cite ses numéros du Code et ses lignes de DO.
+5. Un désaccord avec les rubriques écrites reste possible : c'est un point de décision du registre, pas
+   une réécriture. Sous la politique A, la lecture écrite s'applique là où elle est explicite ; l'option
+   `do` reste calculée et comparée (section 8.7).
+
+Coût accepté : on porte aussi les bizarreries de DO. Chacune est nommée (`isDoOnly` dans le catalogue
+des règles). Celles sans effet sont listées, pas reproduites (exemple : `11-02oct`).
+
+## 3. Architecture
+
+### 3.1 Principes
+
+- Le moteur est en TypeScript pur : ni I/O, ni types Node, ni `Date`.
+- Fonctions pures et déterministes : (date civile, données, réglages) → résultat.
+- Le moteur ne lit pas la base. Il reçoit un instantané `CalendarData` et un `TextLookup` synchrone
+  (section 4).
+- Une échelle de préséance par domaine : `horas` pour le jour, `missa` pour la messe (repli `horas`).
+- Chaque étape note une `ExplanationStep`. Le moteur ne fabrique aucune phrase.
+- Chaque question de rubriques passe par `applyDecision` (section 7).
+- Les textes ne sont jamais réécrits. Une section absente s'affiche absente (`⟦manquant …⟧`).
+
+### 3.2 Paquets et dépendances
+
+```
+@vigilia/content-schema     types du contrat (src/engine-data.ts), schéma SQL
+   ▲ import type                ▲
+@vigilia/liturgy-engine     @vigilia/content-reader   (SqlRows, readCalendarData, createTextLookup ; ./node)
+   ▲                            ▲
+   └──── @vigilia/liturgy-cli ──┘
+@vigilia/reference-comparison (tools/reference) → liturgy-engine, content-reader, content-schema
+@vigilia/content-builder → liturgy-engine (conditions, substitutions), content-schema   (existant)
+```
+
+- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur.
+- Le moteur importe `content-schema` par `import type` seulement : aucun code de `zod` n'y entre.
+- Nouvelles dépendances internes : moteur → `content-schema` ; CLI → moteur et lecteur ;
+  `tools/reference` → moteur et lecteur. Chaque ajout passe par `npm install` (lockfile), sinon
+  `npm ci` échoue en CI.
+
+### 3.3 Flux
+
+```
+date civile
+ → dates/        Pâques, semaine (getweek), clé du sanctoral (get_sday), lettre dominicale
+ → calendar/     transferts de l'année (T1-T17), temporal et substitutions, sanctoral, officestring
+ → precedence/   occurrence (branches c1-c5, b1-b2, samedi, Noël, Avent et Carême, gagnant),
+                 precedence (variantes, retraits), classe
+ → commemorations/ climit1960, liste de Laudes          color/
+ → LiturgicalDay
+ → mass/ planMass     formulaires, Gloria, Credo, préface, canon, renvoi, commémoraisons → MassPlan
+ → mass/ composeMass  variante, conditions, renvois gardés, substitutions, échappements → ComposedMass
+```
+
+### 3.4 Arborescence
+
+```
+packages/liturgy-engine/src/
+  index.ts                      API publique
+  conditions.ts                 existant (phase 1)
+  settings.ts                   EngineSettings, DEFAULT_ENGINE_SETTINGS
+  engine.ts                     createLiturgicalEngine : mémo par année
+  compute-day.ts                computeLiturgicalDay (orchestration)
+  dates/
+    civil-date.ts               CivilDate, jour de semaine, bissextile, lecture « AAAA-MM-JJ »
+    computus.ts                 Pâques, Avent, lettre dominicale (Date : geteaster, getadvent)
+    liturgical-week.ts          getweek (Date l. 22-78)
+    month-week.ts               monthday (Date l. 195-250)
+    sanctoral-day.ts            get_sday (Date l. 254-271)
+  data/
+    office-header.ts            [Rank], [Rule], [Officium], [Name] de CalendarData, après conditions
+    rank-line.ts                analyse de la ligne de [Rank]
+    rule-lines.ts               [Rule] : Festum Domini, Gloria, Credo, Prefatio=, no Ultima Evangelium…
+    domain-fallback.ts          repli missa → horas, communs
+  calendar/
+    transfer-rules.ts           T1-T17 (section 5.2)
+    temporal-substitutions.ts   CalendarData.temporalSubstitutions
+    special-files.ts            fichiers nommés par le code de DO (Nat2-0, 10-DUr, 12-24s, Epi1-0a…)
+    temporal.ts                 candidat temporal (hc l. 136-199)
+    sanctoral.ts                candidat sanctoral (hc l. 201-421)
+    office-string.ts            effets d'officestring (SS l. 860-917)
+  precedence/
+    occurrence-state.ts         état immuable de l'occurrence
+    occurrence.ts               orchestration de occurrence() (hc l. 20-917, partie Laudes et messe)
+    sanctoral-removal.ts        c1 à c5 (hc l. 364-387)
+    temporal-removal.ts         b1, b2 (hc l. 388-405)
+    saturday-of-our-lady.ts     hc l. 423-443 ; precedence l. 1722-1729
+    christmas-octave-sunday.ts  hc l. 457-463
+    advent-lent-lowering.ts     hc l. 464-468
+    winner.ts                   hc l. 476-514
+    temporal-commemoration.ts   hc l. 516-548
+    precedence.ts               precedence() (hc l. 1682-1989) : variantes, retraits
+    commemoration-limit.ts      climit1960 (hc l. 1993-2018)
+    liturgical-class.ts         rankname (hc l. 2039) et libellés de Psalterium/Comment
+    precedence-table.ts         tableau n. 91 (28 numéros) : étiquettes
+    latent-inversions.ts        LATENT_INVERSIONS (section 5.6)
+  commemorations/
+    commemoration.ts            types, identifiants normalisés (section 8.4)
+    laudes-commemorations.ts    liste dite à Laudes (or l. 591-601 pour la limite)
+    mass-commemorations.ts      ordre d'insertion, setcc (pr l. 379-431)
+    commemoration-order.ts      clés de setcc et de l'office
+  color/
+    liturgical-color.ts         plages du temps, commun → genre → couleur
+    color-exceptions.ts         table d'exceptions (28 lignes citées)
+  mass/
+    mass-formularies.ts         m1-m3, Quad6-4rm, commun Epi1-0a (hc l. 1757-1777)
+    mass-condition-context.ts   sujets des conditions à la messe
+    gloria.ts                   gloriflag (pr l. 922-940)
+    credo.ts                    Credo (pr l. 983-1021)
+    preface.ts                  prefatio (pr l. 1088-1135)
+    canon-inserts.ts            Communicantes (pr l. 1161), Hanc igitur (pr l. 1186)
+    dismissal.ts                itemissaest (pr l. 1244), dernier Évangile (CheckUltimaEv, pr l. 1212)
+    orations.ts                 oratio (pr l. 161) : papal, sub unica, couronnement, delconclusio
+    proper-items.ts             getitem (pr l. 857-903) seulement
+    ember-lessons.ts            LectionesTemporum (pr l. 943-975)
+    holy-week.ts                Mandatum, sections « Full text »
+    mass-plan.ts                planMass
+    compose-mass.ts             composeMass
+  text/
+    text-resolution.ts          variante, conditions, renvois gardés
+    kept-references.ts          @Fichier:Section[:subs], relatifs, imbriqués, de domaine
+    perl-substitution.ts        déplacé de content-builder (section 4.5)
+    escapes.ts                  « ~( » rendu « ( » après les conditions
+  explanation/
+    explanation-step.ts         ExplanationStep, recorder
+    rule-catalogue.ts           RULE_CATALOGUE
+  rubric-decisions/
+    decision-types.ts           types du registre
+    decision-register.ts        les entrées (section 7.6)
+    policies.ts                 divinum-officium, written-rubrics, current
+    apply-decision.ts           point de décision
+```
+
+Les tests du moteur ont leur propre aide de données en mémoire (`test/support/`). Le moteur ne dépend
+pas de `content-reader`, même en test.
+
+### 3.5 Types et API
+
+```ts
+/** Jour civil, sans heure ni fuseau. */
+export type CivilDate = { readonly year: number; readonly month: number; readonly day: number };
+/** 0 = dimanche, comme DO. */
+export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/** Fichier de DO sans « .txt », relatif au dossier de langue : « Sancti/10-07 ». */
+export type DoFileId = string;
+export type DomainId = TextDomain; // 'missa' | 'horas', de content-schema
+
+export type RubricPolicyId = 'divinum-officium' | 'written-rubrics' | 'current';
+export type EngineSettings = {
+  readonly policy: RubricPolicyId;
+  /** Option imposée par décision : `--rubric id=option` dans la CLI. */
+  readonly overrides: Readonly<Partial<Record<RubricDecisionId, string>>>;
+};
+export const DEFAULT_ENGINE_SETTINGS: EngineSettings; // { policy: 'current', overrides: {} }
+
+export function computeLiturgicalDay(date: CivilDate, data: CalendarData, settings: EngineSettings): LiturgicalDay;
+export function planMass(date: CivilDate, data: CalendarData, texts: TextLookup, settings: EngineSettings): MassPlan;
+export function composeMass(plan: MassPlan, massNumber: number, texts: TextLookup, settings: EngineSettings): ComposedMass;
+export function createLiturgicalEngine(input: {
+  readonly data: CalendarData;
+  readonly texts: TextLookup;
+  readonly settings?: EngineSettings;
+}): LiturgicalEngine; // computeDay, planMass, composeMass ; mémo par année, mêmes résultats
+```
+
+Contenu des résultats (noms définitifs fixés au lot qui les écrit) :
+
+- `LiturgicalDay` : date, jour de semaine, clé du temporal (`Pent19-3`), candidats temporal et
+  sanctoral, gagnant et son origine, classe (`classNumber`, `label` de DO), étiquette n. 91 (ou `null`),
+  commémoraisons de Laudes, transferts de l'année qui touchent ce jour, couleur, explication, politique
+  employée.
+- `MassPlan` : un formulaire par numéro de messe ; pour chacun, le gagnant selon les rangs `missa`, les
+  clés de la section 6.3, les commémoraisons, l'explication.
+- `ComposedMass` : sections dans l'ordre ; pour chacune, le texte de la base (jamais réécrit), sa source
+  (domaine, fichier, section, variante) et ses parties (oraison du jour, commémoraisons).
+- `ColorResult` : couleurs (`white`, `red`, `green`, `violet`, `rose`, `black`) de l'office (couleur du
+  jour) et de chaque messe, parties, règle appliquée (section 6.5).
+
+`createLiturgicalEngine` garde un mémo par année : Pâques, transferts, en-têtes déjà lus. Un test vérifie
+que les résultats sont égaux avec et sans mémo.
+
+### 3.6 Explication
+
+```ts
+export type ExplanationStep = {
+  readonly ruleId: RuleId; // « occurrence.c1-sanctoral-under-major-temporal »
+  readonly parameters: Readonly<Record<string, string | number | boolean>>;
+  readonly decision: AppliedDecision | null;
+};
+export type RubricCitation = {
+  readonly source: 'CR' | 'TAB' | 'VAR' | 'CAL' | 'OCC' | 'CONC' | 'YP';
+  readonly number: string; // « 91 », « 111b »
+};
+export type RuleCatalogueEntry = {
+  readonly summary: string; // modèle de phrase en français, avec {paramètres}
+  readonly citations: readonly RubricCitation[];
+  readonly doSource: readonly { readonly file: string; readonly lines: string }[];
+  readonly isDoOnly: boolean; // règle propre à DO, sans numéro du Code
+};
+export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
+```
+
+- Format de `RuleId` : `<domaine>.<règle>` en anglais, minuscules et tirets.
+- La CLI rend les phrases à partir du catalogue. L'app rendra les siennes en phase 3.
+- Tests : chaque `RuleId` émis existe dans le catalogue ; chaque règle non `isDoOnly` cite le Code.
+
+### 3.7 Règles de code
+
+- ESLint `max-lines-per-function` : 40 (lignes vides et commentaires exclus), sur
+  `packages/*/src/**` et `tools/*/src/**`. Pas sur les tests (30 dépassements aujourd'hui).
+- ESLint, moteur : `Date` interdit (`no-restricted-globals`, `no-restricted-syntax` sur `new Date`).
+- ESLint : `node:*` interdit dans le moteur, et dans `content-reader` hors de `src/node/`
+  (`no-restricted-imports`).
+- En tête de chaque fichier porté de DO : avis MIT, comme `conditions.ts`. Ligne correspondante dans
+  `THIRD_PARTY_LICENSES.md`.
+- TSDoc de chaque fonction de branche : fichier et lignes de DO, numéros du Code.
+- Le reste suit `CLAUDE.md` : `strict`, pas de `any`, `import type`, ni `enum` ni `namespace`.
+
+## 4. Données et schéma 2
+
+### 4.1 Ce que lit le moteur
+
+- Le calendrier lit environ 300 Ko d'en-têtes (mesure ci-dessus) et `calendar_entries`.
+- La messe lit quelques dizaines de textes par jour, dans 2,5 millions de caractères (domaine `missa`).
+
+### 4.2 Contrat entre le moteur et les données
+
+Options :
+
+- **A (recommandée, retenue)** : un instantané immuable `CalendarData`, construit une fois par une
+  fonction pure, et un `TextLookup` synchrone pour la composition.
+- **B** : tout asynchrone (`Promise`). Rejetée : chaque étape devient `async`, les tests s'alourdissent,
+  la pureté se perd.
+- **C** : un moteur qui rend des demandes de textes, en boucle. Rejetée : les renvois imbriqués
+  imposent plusieurs tours, pour aucun gain de test. Gardée comme repli si l'app ne peut pas lire en
+  synchrone.
+- **D** : tout précharger (2,5 M caractères). Rejetée pour le démarrage sur téléphone (**supposé**).
+  Gardée comme repli : un `TextLookup` en mémoire existe pour les tests.
+
+Raisons de A : un calcul de jour fait peu de lectures, connues d'avance. `node:sqlite` est synchrone
+(**vérifié**, phase 1). `expo-sqlite` aurait une API synchrone (`openDatabaseSync`, `getAllSync`) :
+**supposé**, à vérifier en phase 3 avec `npm view` et la documentation du SDK 58.
+
+Types, dans `packages/content-schema/src/engine-data.ts` (TypeScript pur). Noms choisis pour ne pas
+heurter les exports actuels de `content-schema` : `TextSource` y désigne déjà la fiche de source
+(`text-source.ts`, utilisée par `content-builder`), et `TextDomain` y est déjà exporté par
+`database-schema.ts` (`'missa' | 'horas'`) ; on le réutilise.
+
+```ts
+import type { TextDomain } from './database-schema.ts';
+
+export type FileId = string; // 'Sancti/10-07', 'Tempora/Pent19-3', 'Commune/C2a'
+
+export interface StoredVariant {
+  readonly variantCondition: string; // '' : section sans condition
+  readonly text: string;
+  readonly isDayDependent: boolean;
+}
+export interface FileHeaders {
+  readonly domain: TextDomain;
+  readonly file: FileId;
+  /** Sections de CALENDAR_SECTION_PATTERN, variantes dans l'ordre de la base. */
+  readonly sections: ReadonlyMap<string, readonly StoredVariant[]>;
+  /** Noms de toutes les sections du fichier (existence, commémoraisons incluses). */
+  readonly sectionNames: readonly string[];
+}
+/** Mêmes champs que le type actuel de content-reader. */
+export interface FixedCalendarEntry {
+  readonly monthDay: string; // clé « sday » 'MM-JJ', ou '01-00'
+  readonly position: number;
+  readonly file: FileId;
+  readonly title: string;
+  readonly rank: string; // brut : jamais la classe de 1960
+  readonly sourceId: string;
+}
+export interface CalendarData {
+  readonly schemaVersion: number; // PRAGMA user_version de la base lue
+  readonly contentFingerprint: string;
+  readonly fixedEntries: ReadonlyMap<string, readonly FixedCalendarEntry[]>;
+  readonly temporalSubstitutions: ReadonlyMap<FileId, FileId>; // vide en schéma 1
+  readonly headers: ReadonlyMap<string, FileHeaders>; // clé `${domain}:${file}`
+  /** Psalterium/Comment : [Festa] (libellés de classe), [Hebdomadae], [Menses]. */
+  readonly commentSections: ReadonlyMap<string, readonly StoredVariant[]>;
+}
+export const CALENDAR_SECTION_PATTERN = /^(Rank|Rule|Officium|Name|Commemoratio.*)$/;
+
+/** Lecture synchrone des textes pour la composition (à ne pas confondre avec la fiche `TextSource`). */
+export interface TextLookup {
+  /** Variantes d'une section, dans l'ordre de la base ; tableau vide si absente. */
+  findVariants(domain: TextDomain, file: FileId, section: string, language: string): readonly StoredVariant[];
+  /** Vrai si le fichier existe dans ce domaine (repli de la messe vers l'office). */
+  hasFile(domain: TextDomain, file: FileId): boolean;
+}
+```
+
+`FixedCalendarEntry` passe de `content-reader` à `content-schema` ; `content-reader` le réexporte. Un test
+avec base vérifie que l'instantané contient chaque fichier cité par les constantes du moteur.
+
+### 4.3 `@vigilia/content-reader`
+
+- Fonctions synchrones, sans Node :
+
+  ```ts
+  export interface SqlRows {
+    all(sql: string, ...params: readonly (string | number)[]): readonly Record<string, unknown>[];
+  }
+  export function readCalendarData(rows: SqlRows): CalendarData;
+  export function createTextLookup(rows: SqlRows): TextLookup;
+  export function createMemoryCalendarData(input: MemoryCalendarInput): CalendarData; // tests
+  export function createMemoryTextLookup(texts: readonly MemoryText[]): TextLookup; // tests
+  ```
+
+- Sous-chemin Node `@vigilia/content-reader/node` (`src/node/open-content-database.ts`) :
+  - ouverture en lecture seule ;
+  - contrôle de `PRAGMA user_version` ;
+  - adaptateur `SqlRows` sur `node:sqlite` ;
+  - erreurs `ContentDatabaseError` avec un code : `missing`, `wrong-schema-version`, `corrupt`.
+- Deux configurations TypeScript, lancées toutes deux par `typecheck` :
+  - `tsconfig.json` (sans types Node) : `src` sauf `src/node`, et `test` (tests sans base, données en
+    mémoire) ;
+  - `tsconfig.node.json` (types Node) : `src/node` et `test-content` (tests avec la base).
+- Même règle pour `liturgy-cli` : son `tsconfig.json` inclut `test-content` dès que ce dossier existe
+  (lot P09), comme `content-builder`. Vitest exécute le TypeScript sans le vérifier : un dossier hors
+  de `include` n'est jamais contrôlé.
+- L'interface asynchrone `ContentReader` reste, pour l'app.
+- Raison d'un seul paquet : une seule implémentation des requêtes, deux adaptateurs de quelques lignes
+  (`node:sqlite`, `expo-sqlite` en phase 3). L'app n'importe jamais `./node`.
+
+### 4.4 Schéma 2
+
+Besoin : les 25 remplacements de fichiers du temporal valables en 1960 (`Tabulae/Tempora/Generale.txt`).
+Sans eux, la Semaine sainte, les féries du temps pascal et trois dimanches après la Pentecôte prennent
+le mauvais fichier.
+
+Options :
+
+- **a (recommandée, retenue ; R1 accordée le 4 décembre 2026)** : une table dans la base.
+
+  ```sql
+  CREATE TABLE temporal_substitutions (
+    from_file TEXT PRIMARY KEY,           -- 'Tempora/Quad5-5'
+    to_file   TEXT NOT NULL,              -- 'Tempora/Quad5-5Feria'
+    source_id TEXT NOT NULL REFERENCES sources(id)
+  ) STRICT;
+  ```
+
+  25 lignes (filtre de version sans `\b`). La ligne `C05-18=Votive/Coronatio` (clé jamais lue,
+  fichier absent) est écartée et notée au rapport de construction. La construction vérifie que chaque
+  `to_file` existe.
+- **b (repli, écarté depuis la réponse à R1)** : constantes dans le code du moteur, avec l'avis MIT.
+- **c** : une table générique des lignes de `Tabulae` (transferts compris). Rejetée : les transferts
+  sont des règles (section 5.2) ; une table brute inviterait le moteur à la lire.
+
+Raisons de a :
+
+- provenance par `source_id` ;
+- droits contrôlés par `verifier-droits` ;
+- reconstruction automatique quand le commit épinglé change ;
+- précédent : `Kalendaria` est déjà sous `do-latin` ;
+- prévu par l'ADR 0007 (limites de la version 1).
+
+La table lit un fichier que la fiche `do-latin` ne citait pas : c'était la question de droits R1.
+Réponse du propriétaire (4 décembre 2026) : `content/sources/do-latin.json` couvre aussi
+`web/www/Tabulae/Tempora/Generale.txt`, avec le même statut. Le lot P06 étend le champ `edition` de la
+fiche à ce fichier, dans le même commit que la table. Il n'attend plus de réponse : il passe dès que
+P04 et P05 sont faits, avant les lots du moteur qui lisent les remplacements (P09 et suivants).
+
+Tant que la base lue est au schéma 1 (avant P06, ou une base plus ancienne), `readCalendarData` rend
+une table de remplacements vide, et le moteur prend le fichier de base (`Tempora/Quad6-0` au lieu de
+`Tempora/Quad6-0r`…). Mesure : le gagnant de DO est une cible de `Generale.txt` 425 jours (office) et
+425 (messe 1) ; une cible est citée dans un champ 694 jours (office) et 744 (messe 1). Ces jours-là,
+`winner` diffère, et avec lui commémoraisons, couleur, `mass.*` et `propers.*`. Or
+`liturgie:comparer -- --check` échoue sur tout écart non classé.
+
+Garde pour une base au schéma 1 (décision technique, prise quand R1 attendait ; gardée) : classement
+automatique et borné, dans le comparateur.
+
+- Il ne joue que si la base lue est au schéma 1 (pas de `temporal_substitutions`).
+- Il ne touche que les jours où un champ de DO cite une cible de `Generale.txt` (lignes 1960 lues
+  dans la copie par l'outil de l'oracle, jamais une liste écrite à la main).
+- Catégorie `vigilia-bug`, raison `r1-pending-temporal-substitutions`, avec la ligne de
+  `Generale.txt` en preuve. Le nombre de ces écarts est compté à part (`pendingR1`) dans les nombres
+  attendus.
+- Dès que la base lue est au schéma 2 (P06 fait), ce classement est refusé : `--check` échoue s'il en
+  reste un seul.
+- `pendingR1` vaut 0 dès P06, et à la fin de la phase (P17) : aucun `vigilia-bug` ouvert sur une clé
+  bloquante (section 8.8).
+
+Raisons : le masque est calculé, borné, compté, et disparaît par construction avec le schéma 2. Coût :
+sur ces jours, un autre écart reste caché tant que la base est au schéma 1. Dans l'ordre des lots, P06
+passe avant P09 : le masque ne devrait donc jamais servir. Il reste une garde, au cas où un lot du
+moteur passerait avant P06.
+
+Conséquences, toutes dans la PR du lot P06 :
+
+- `CONTENT_DATABASE_SCHEMA_VERSION = 2`, `CONTENT_DATABASE_SCHEMA_SQL` ;
+- `detectContentDatabaseSchema` et `readComparableDatabase` lisent les versions 0, 1 et 2 (la
+  non-régression compare aux bases des phases 0 et 1) ;
+- typage de `tools/reference/src/vigilia-database.ts` ;
+- `verifier-droits` : table connue dans `sqlite_master`, source publiable ;
+- `computeContentFingerprint` couvre la table ;
+- `readCalendarData` la lit ;
+- `docs/modele-de-donnees.md`, tests ;
+- non-régression : la référence est la base produite **après P04** (pas celle de la phase 1, qui
+  compterait les changements de P04). Avant P06, copier `content/build/public.sqlite` dans
+  `.cache/reference/public-p04.sqlite` (et `prive.sqlite` dans `prive-p04.sqlite`) et les passer en
+  `--reference`. Attendu : 0 `changed` sur les textes ; seule l'empreinte de la base change (la table
+  s'ajoute) ;
+- contrôle croisé : les 25 lignes de la table égalent les lignes 1960 que l'outil de l'oracle lit dans
+  la copie (section 8.2).
+
+Ce qui n'entre pas en base :
+
+- les tables `Transfer` : les transferts sont des règles ; les tables restent un oracle de
+  `tools/reference`, lues dans `.cache` ;
+- les couleurs, les attributs de préséance : règles et constantes du moteur, sous le registre ;
+- `Stransfer` : phase 5.
+
+`calendar_entries` ne change pas. Le moteur ne lit pas son `rank` brut (ce n'est pas la classe de 1960) :
+le rang vient du `[Rank]` du fichier, variante 1960.
+
+### 4.5 Corrections de contenu (base reconstruite)
+
+1. **Déplacement des substitutions Perl** (lot P03). `parseInclusion`, `substituteLikePerl`,
+   `translatePerlPattern`, `selectLines` et `INCLUSION_PATTERN` (`divinum-officium-corpus.ts`,
+   l. 576-930 environ) passent dans `liturgy-engine/src/text/perl-substitution.ts`. Le constructeur les
+   importe. Contrôle : `contenu:non-regression` donne 0 `changed` face à la base courante ; empreinte
+   `sha256:1f7470f6…` inchangée.
+2. **Renvois de domaine** (lot P04). `horas/Commune/C10b` et `C10n` `[Oratio]` valent `@Sancti/01-01`.
+   Pour la messe, DO résout ce renvoi dans `missa` (55 oraisons du prototype). Décision : le constructeur
+   **garde** un renvoi dont la cible existe dans les deux domaines avec un texte différent ; le moteur le
+   résout dans le domaine du lecteur.
+   - Le constructeur calcule la liste ; un test la fige à 2 textes.
+   - `is_day_dependent` prend le sens « dépend du contexte (jour ou domaine) » ; pas de nouvelle colonne.
+3. **Parenthèse échappée** (lot P04). DO écrit `~(` pour une parenthèse qui n'est pas une condition
+   (exemple : `missa/Latin/Tempora/Quad6-6.txt` l. 436, 450, 454). Dans un texte dépendant du jour, le
+   constructeur garde `~(` ; le moteur rend `(` après les conditions (`text/escapes.ts`).
+
+Effets attendus du lot P04 (à mesurer) :
+
+- environ 3 textes changés ;
+- 2 clés passent de `identical` à `day-dependent` dans `tools/reference/expected-counts.json` ;
+- avant le lot, copier la base courante dans `.cache/reference/public-phase-1.sqlite` et la passer en
+  `--reference` ;
+- mêmes contrôles pour la base privée (`-- --prive`).
+
+### 4.6 Droits
+
+Réponses du propriétaire du 4 décembre 2026 (section « Décisions du propriétaire ») :
+
+- R1. `Tabulae/Tempora/Generale.txt` en base : `content/sources/do-latin.json` couvre aussi ce fichier,
+  avec le même statut (`licence_ouverte` pendant le développement, ADR 0006). Le lot P06 étend le champ
+  `edition` de la fiche ; `verifier-droits` contrôle la table.
+- R2. Code de DO porté en TypeScript (beaucoup plus qu'en phase 1) : accepté, avec la pratique de la
+  phase 1. Avis MIT en tête de chaque fichier porté ; une ligne par fichier dans
+  `THIRD_PARTY_LICENSES.md`.
+- R3. Transcription de l'OCC (128 cases) en données de test : depuis les images de l'aide de DO
+  (`Occurrence table 1960.jpg` et `.gif`). Le fichier de test note cette provenance (chemin dans la
+  copie, commit de DO, date de la transcription) et porte la marque « à vérifier ». La provenance des
+  images elles-mêmes reste inconnue.
+
+Sans changement :
+
+- Tables `Transfer` et code Perl de DO : lus par l'oracle seulement, comme en phase 1 ; rien n'entre
+  dans la base ni dans Git.
+- Règles du Code : paraphrasées en français, avec leur numéro ; jamais recopiées. Numéros « à
+  vérifier » (section « Sigles »).
+- Rien n'est téléchargé : tout est déjà dans la copie partielle (`/web/www/Tabulae/`,
+  `/web/cgi-bin/…`, `/web/www/horas/Help/Rubrics/`, **vérifié**).
+
+## 5. Préséance et calendrier
+
+### 5.1 Dates
+
+- Ports de `Date` : `geteaster`, `getadvent`, `getweek`, `monthday`, `get_sday`, `leapyear`,
+  `day_of_week`. Lettre dominicale pour le choix des règles de transfert.
+- Clé `temporal` comparée : semaine et jour (`Pent19-3`). À la messe, les dimanches après l'Épiphanie
+  reportés s'appellent `PentEpiN-0`.
+- Année bissextile : la clé du sanctoral suit `get_sday` (24 février doublé ; S. Matthias le 25).
+- Domaine de dates accepté : 1583-4099 (calendrier grégorien). La comparaison ne couvre que 2020-2050.
+
+### 5.2 Transferts
+
+Option A de [calendrier.md](../calendrier.md) retenue : les transferts sont calculés par des règles
+citées ; les 70 tables de DO servent d'oracle (`tools/reference`). Contrôle : 70 tables reproduites sur
+70, sous la politique `divinum-officium` (les tables sont celles de DO ; une décision réglée autrement
+que `do` peut changer un transfert, T17 par exemple).
+
+| # | Cas | DO | Règle lue | Années 2020-2050 |
+|---|---|---|---|---|
+| T1 | Saint Nom : dimanche du 2 au 5 janvier, sinon le 2 | `Transfer/a`-`g` l. 2 | CR n. 17a | toutes |
+| T2 | Christ-Roi, dernier dimanche d'octobre | `a`-`g` (`10-DUr`) | CR n. 17d | toutes |
+| T3 | Dimanche dans l'octave de Noël ; rien si Noël est un dimanche | `a`, `c`-`g` (`Nat1-0`, `Nat1-0a`) | CR n. 69 | sauf lettre b |
+| T4 | Vigile de Noël un dimanche | `a` l. 34 (`12-24s`) | CR n. 30a | 2023, 2028, 2034, 2045 |
+| T5 | Vigile de IIe classe un dimanche : omise | `f` l. 11, `b` l. 27 ; et code (`hc` l. 373-375) | CR n. 33 | plusieurs |
+| T6 | S. Laurent un dimanche : vigile du 9 omise | `e` l. 21 (`08-09cc`) | CR n. 16, 33 | 2025, 2031, 2036, 2042 |
+| T7 | Fête du Seigneur de IIe classe un dimanche : la commémoraison de IIIe classe tombe | `a` l. 20, `e` l. 42 | CR n. 16a, 111b (lecture **supposée**) | 6 août : 2023, 2028, 2034, 2045 ; 9 novembre : 2025, 2031, 2036, 2042 |
+| T8 | 16 juillet un samedi : office de la Vierge (`07-16sab`) | `b` l. 19 | non trouvée | 2022, 2033, 2039, 2044, 2050 |
+| T9 | Défunts un dimanche : lundi 3 novembre | `e` l. 34, 38 | CR n. 16b, 91 (n° 8), 96b | 2025, 2031, 2036, 2042 |
+| T10 | Purification un dimanche de Septuagésime à Quinquagésime | `323` l. 10, `330` l. 5, `406` l. 5 | CR n. 16a | 2042, 2048 |
+| T11 | Annonciation empêchée | `322`-`331`, `401`, `408`, `415`, `422` | CR n. 96, 96a | 2024, 2027, 2029, 2032, 2035, 2040, 2043, 2046 |
+| T12 | S. Joseph empêché | `322`-`326`, `402`, `409`, `416`, `423` | CR n. 96-98 | 2023, 2028, 2034, 2035, 2045, 2046 |
+| T13 | S. Joseph artisan empêché (Ascension, Quasimodo, octave de Pâques) | `323` l. 34, `424` l. 6, `425` l. 4 | CR n. 96 | **2038 seulement** |
+| T14 | Nativité de S. Jean-Baptiste sous le Sacré-Cœur ou la Fête-Dieu : le 25, vigile omise | `417` l. 16-18, `425` l. 27-30 | CR n. 96, 97, 33 | 2022, 2033, 2038, 2044 |
+| T15 | Ss. Pierre et Paul sous le Sacré-Cœur : le 30, vigile omise | `422` l. 28-30 | CR n. 96, 97, 33 | aucune |
+| T16 | Précieux Sang sous le Sacré-Cœur : le 4 juillet | `424` l. 31 | CR n. 96 | aucune |
+| T17 | Dimanche des Missions : `Commune/Propaganda` à la place du sanctoral du 20, dit en mémoire (le dimanche gagne) | `f` l. 22 seulement | aucune | 2024, 2030, 2041, 2047 |
+
+Points fixés :
+
+- Un 1er mai un dimanche (2022, 2033, 2039, 2044, 2050) garde S. Joseph artisan, **sans transfert**.
+  Ces années, le 16 juillet est un samedi (T8).
+- `11-02oct` (`e.txt` l. 34) : effet nul, non reproduit, noté (`isDoOnly`).
+- Une valeur de transfert remplace les commémoraisons du jour d'arrivée
+  (`transferArrivalDayCommemorations`).
+- T17 est l'option `do` de `missionSundayCollect` (seulement quand le 20 octobre est un dimanche). Le
+  réglage courant de cette décision est `sub-unica` (lecture écrite, provisoire). Le lot P09 écrit dans
+  [calendrier.md](../calendrier.md) ce que devient le sanctoral du 20 octobre sous cette option, avant
+  de le coder ; si la règle écrite ne le dit pas, c'est une question nouvelle pour le registre.
+
+### 5.3 Temporal, substitutions, fichiers spéciaux
+
+- Temporal : `hc` l. 136-199, puis `temporalSubstitutions`.
+- Fichiers nommés par le code de DO (`Nat2-0`, `10-DUr`, `12-24s`, `Epi1-0a`, `Pent01-0a`, `10-DUP`,
+  `Commune/Propaganda`…) : constantes de `special-files.ts`, chacune avec sa ligne de DO. Un test avec
+  base vérifie qu'ils existent.
+- Effets d'`officestring` (SS l. 860-917) : féries de l'Avent à 4.9, suffixe « semaine mois » des
+  titres, versement des sections `093-x`. Ils valent aussi pour les commémoraisons.
+
+### 5.4 Branches de l'occurrence
+
+Jours de 2020-2050 où la branche joue (office, Laudes ; **vérifié**). Chaque branche est une fonction
+de moins de 40 lignes, avec son `RuleId`.
+
+| `RuleId` | DO | Effet | Jours | Règles |
+|---|---|---|---|---|
+| `occurrence.c1-sanctoral-under-major-temporal` | `hc` l. 365 | temporal ≥ 6, saint < 6 : saint ôté | 1 043 | CR n. 15, 23, 30, 95, 108, 111a |
+| `occurrence.c2-pre-1960-octaves` | l. 366-371 | règle d'avant 1960 | couverte par c1 | `isDoOnly` |
+| `occurrence.c3-vigil-on-sunday` | l. 373-375 | vigile un dimanche (sauf décembre) | 10 | CR n. 33 |
+| `occurrence.c4-octave-day-outside-christmas` | l. 376 | « infra octavam » hors Noël | 4 (`11-02oct`) | CR n. 64 |
+| `occurrence.c5-sanctoral-on-sunday` | l. 378-380 | dimanche : saint ôté selon les rangs | 1 376 | CR n. 15, 16, 33, 111b |
+| `occurrence.b1-temporal-under-major-feast` | l. 391-395 | saint ≥ 6 : temporal ôté (sauf 2.1, 3.9, 4.9, dimanche) | 320 | CR n. 26, 108, 111a |
+| `occurrence.b2-sunday-under-lords-feast` | l. 396-400 | dimanche ≤ 5 sous une fête du Seigneur ≥ 5 | 52 | CR n. 16a, 17, 112b ; TAB note 1 |
+| `occurrence.saturday-of-our-lady` | l. 423-443 | samedi, tout < 1.4 : `C10x`, rang 1.3 | 359 | CR n. 78 |
+| `occurrence.christmas-octave-sunday` | l. 457-463 | dimanche 29-31 décembre : saint remplacé par un fichier vide | 12 | CR n. 69, 108c, 111b, 112c |
+| `occurrence.advent-lent-lowering` | l. 464-468 | fête > 6 en Avent ou Carême → 6.01 | 31 (messe : 54) | CR n. 15 |
+| `occurrence.temporal-by-default` | l. 478-483 | pas de saint, saint ≤ 1.1, samedi | 5 216 | CR n. 78 ; VAR n. 4-5 |
+| `occurrence.saint-above-temporal` | l. 484-485 | saint > temporal | 5 487 | CR n. 91 |
+| `occurrence.sunday-yields-to-feast` | l. 486-493 | dimanche ≤ 5 ; saint ≥ 6, ou ≥ 5 fête du Seigneur | 0 | CR n. 16a, 17, 91 |
+| `occurrence.immaculate-on-advent-sunday` | l. 494-496 | Immaculée un dimanche de l'Avent | 4 | CR n. 15 |
+| `occurrence.temporal-on-tie` | sinon | égalité : temporal | 616 | CR n. 91 |
+| `occurrence.temporal-commemoration` | l. 516-548 | mémoire du temporal sous un saint | 499 | CR n. 26, 111, 112a |
+| `occurrence.laudes-only-heading` | l. 547-548 | « ad Laudes tantum » (Quatre-Temps de septembre) | 13 | phase 5 |
+| `commemorations.climit1960` | l. 1993-2018 | filtre des mémoires du sanctoral | 1 714 | CR n. 108b, 111a-b, 112d |
+| `precedence.tempora-none` | l. 1790-1793 | `12-24`, `12-24s` : aucune mémoire | 31 | CR n. 30a |
+| `precedence.no-sunday-commemoratio` | l. 1799-1802 | règle `No Sunday commemoratio` : aucune mémoire | 31 | CR n. 17b ; VAR n. 24 |
+| `precedence.lords-feast-pair` | l. 1808-1813 | fête du Seigneur contre fête du Seigneur | 0 | CR n. 112a |
+| `precedence.june-28-on-sunday` | l. 1815-1820 | mémoire de `06-28` un dimanche | 0 | CR n. 33 |
+| `precedence.mass-variants` | l. 1757-1760 | `m1`-`m3`, `Quad6-4rm1`-`2` | 31 × 4 | `isDoOnly` |
+| `precedence.epiphany-week-commune` | l. 1766-1777 | messe, féries qui suivent le Ier dimanche après l'Épiphanie, avant le 13 janvier (semaine `Epi1`, fichier `01-xx` avec xx < 13, pas un dimanche) : commun `Epi1-0a`. Avant ce dimanche, messe de l'Épiphanie | — | VAR n. 23 |
+
+Les lignes de `hc` de ce tableau viennent de la lecture du 4 décembre ; chaque lot les relit avant de
+porter.
+
+### 5.5 Rangs par domaine
+
+- Jour : rangs `horas`. Messe, option `do` de `massPrecedenceRanks` : rangs `missa`, repli `horas`.
+- Un seul gagnant change chez DO en 2020-2050 : 2049-03-09 (Ste Françoise Romaine gagne la messe, la
+  férie de Carême l'office).
+- Réglage courant de `massPrecedenceRanks` : `office-ranks` (lecture écrite, provisoire, à valider) :
+  la messe suit les rangs de l'office. Le 2049-03-09, la messe de Vigilia est donc celle de la férie ;
+  l'écart avec DO est attribué à la décision. Sous la politique `divinum-officium`, le moteur rend le
+  gagnant de DO.
+- Quand les deux gagnants diffèrent, `day` le dit (« la messe suit un autre formulaire »).
+
+### 5.6 Tableau n. 91 : étiquettes, invariant, inversions latentes
+
+- Chaque gagnant reçoit son numéro du tableau (1 à 28) dans l'explication. Ce numéro ne décide rien.
+- Test avec base : pour toutes les paires de célébrations qui peuvent se rencontrer (35 dates de Pâques
+  × année bissextile ou non : 70 combinaisons, recherchées sur 1583-4099), l'ordre de DO doit suivre
+  n. 91, sauf les inversions de `LATENT_INVERSIONS`. Une inversion nouvelle fait échouer.
+- Le test compare après le remplacement du dimanche dans l'octave de Noël, compte les samedis 12
+  janvier, et ne tolère pas les jours T28 × S28 en bloc (section 15).
+- Les 9 inversions connues :
+  - n° 1 à 5 : impossibles (dates disjointes), le test le prouve sur 1583-4099 ;
+  - n° 6 (Défunts contre dimanche) : réglée avant l'occurrence par le transfert T9 ;
+  - n° 7 : vigile de l'Ascension à la messe (`missa` `Pasc5-3`, rang 5) contre une fête de IIe classe
+    un 11 ou 31 mai ; 0 cas en 2020-2050 ; décision `ascensionVigilMassRank` (latente ; réglage
+    courant `feast`, lecture écrite, provisoire) ;
+  - n° 8 et 9 : sans effet sur le gagnant ; notées dans `docs/fidelite.md`.
+- Test de l'OCC (128 cases), au lot P10 : le tableau est transcrit depuis les images de l'aide de DO
+  (réponse R3, section 4.6), provenance notée, marqué « à vérifier ». Le test signale un désaccord sans
+  rien décider.
+
+### 5.7 Classe
+
+- `rankname` (`hc` l. 2039) avec les libellés de `Psalterium/Comment` `[Festa]` (variante 1960).
+- La classe se compare au libellé de DO tel quel.
+- Classe affichée de l'office du samedi : décision `saturdayOfficeClass` (affichage).
+
+### 5.8 Fête `01-00`
+
+Le moteur place le Saint Nom comme DO (T1) et ignore la ligne `01-00` de `calendar_entries` en 1960.
+Décision `holyNamePlacement`, liée à la question déjà ouverte sur `01-00` : la lecture écrite (CR n. 17a)
+donne la même issue que DO ; elle reste à valider par le propriétaire.
+
+## 6. Commémoraisons et messe
+
+Les sections 6.1 à 6.5 décrivent d'abord ce que fait DO : c'est l'option `do` de chaque décision, que
+le moteur reproduit sous la politique `divinum-officium`. Sous `current`, les décisions réglées sur
+leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle de l'autre option dans
+[calendrier.md](../calendrier.md) ou `docs/messe.md` avant de la coder.
+
+### 6.1 Laudes
+
+- `climit1960` (`hc` l. 1993-2018) filtre les mémoires du sanctoral.
+- Clés de l'office : 10000 − rang × 1000 + indice.
+- Limite (`or` l. 591-601) : si le gagnant est ≥ 5, ou une férie ≥ 4, seule la première clé reste.
+
+### 6.2 Messe
+
+- Ordre d'insertion : `commemoratio1`, `@commemoentries`, texte inclus du gagnant, Propagation, textes
+  inclus des offices commémorés (rang < 5).
+- Clés de `setcc` (`pr` l. 379-431) : dimanche 10, saint 30 + (8 − rang), octave 40, férie majeure 50,
+  vigile 60, simple 80, Propagation 99 ; `Comkey=` les remplace ; tri en chaînes.
+- Jour de IIe classe ou plus (ou férie ≥ 4) : la **première insérée** reste (`pr` l. 391-399), sauf du
+  25 au 31 décembre (`nooctnat`, `hc` l. 2295). Plafond : 3 (`pr` l. 400).
+- Oraison du couronnement : avant les commémoraisons, hors `setcc` (`pr` l. 249-255).
+
+### 6.3 Clés de la messe
+
+| Clé | DO | Valeurs |
+|---|---|---|
+| `gloria` | `gloriflag` (`pr` l. 922-940) | oui, non |
+| `credo` | `Credo` (`pr` l. 983-1021) | oui, non |
+| `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section |
+| `communicantes` | `communicantes` (`pr` l. 1161) | `C-common1962`, `C-Nat1962`… |
+| `hancIgitur` | `hancigitur` (`pr` l. 1186-1190) | propre ou commun |
+| `dismissal` | `itemissaest` (`pr` l. 1244) | `ite`, `ite-alleluia`, `requiescant`, `benedicamus` |
+| `lastGospel` | `CheckUltimaEv` (`pr` l. 1212) | `Initium` ; aucun si `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) |
+| `coronatio` | `check_coronatio` (`Dir` l. 295-299), `pr` l. 249-255 : chaque 18 mai, sans test du jour (décision `papalCoronationAnniversary`) | oui, non |
+| `color` | `liturgical_color` (`Main` l. 26-58) sur le titre du gagnant de la messe | couleur, après la correspondance de la section 6.5 |
+| `commemorations` | section 6.2 | liste d'identifiants (section 8.4) |
+
+### 6.4 Composition des propres
+
+- `getitem` (`pr` l. 857-903) seulement : `GradualeP`, `Tractus` quand la semaine contient `Quad`,
+  commun `ex` ou `vide`, repli du dimanche (`Epi1-0a`, `Pent01-0a`), `GradualeF`, alleluia.
+- `getproprium` (`pr` l. 571) et `getfromcommune` (l. 627) sont définis mais jamais appelés par la
+  messe (**vérifié**) : non portés.
+- Oraisons :
+  - `papal_prayer` (`hc` l. 2361) ; `replaceNdot` garde « N. » ;
+  - *sub unica*, `delconclusio` (`pr` l. 765) ;
+  - couronnement avant les commémoraisons ; Propagation.
+- Effets d'`officestring` (section 5.3), aussi pour les commémoraisons.
+- `LectionesTemporum` (`pr` l. 943-975), Mandatum, « Full text ».
+- Commun pascal (test `/C[123]/` sur le fichier le plus externe) : office seulement.
+- Résolution des textes :
+  - choix de la variante ([modele-de-donnees.md](../modele-de-donnees.md)) ;
+  - `processConditionalLines` avec le contexte complet du jour ; jamais sur un `__preamble` ;
+  - renvois gardés : `@Fichier:Section[:subs]`, nom du fichier le plus externe pour les renvois
+    imbriqués, renvoi après une condition non ancré, renvois de domaine (section 4.5) ;
+  - substitutions par `perl-substitution.ts` ;
+  - `~(` rendu `(` après les conditions ;
+  - jetons `$…` et `&…` gardés tels quels ; marque `⟦manquant …⟧` gardée.
+- Les 3 causes d'écart des oraisons du prototype sont traitées : renvois de domaine (P04), suffixe
+  d'`officestring` et versement `093-x` (P13).
+
+### 6.5 Couleur
+
+- Méthode : plages du temps, puis commun (`C1` à `C11`) → genre → couleur, puis une table de 28
+  exceptions, chacune citée (CR n. 117-132).
+- Correspondance avec DO (`documented-choice`) : `black` et `blue` → blanc, `grey` → noir, `deeppink` →
+  rose, `purple` → violet, `red` → rouge, `green` → vert.
+- `ColorResult` porte la couleur de l'office, celle de chaque messe, et leurs parties.
+- Ce que fait DO : une couleur par page, tirée du titre du gagnant de ce domaine (`Main` l. 26-58). Sa
+  couleur du jour (ordo) est celle du gagnant de l'office (`horas/kalendar/ordo.pl` l. 22-31).
+- Option `do` de `dayColorSource` : couleur du jour = couleur de l'office ; couleur de chaque messe
+  d'après son gagnant ; pas de parties. Option `do` de `roseVestments` : rose les 62 jours où DO met
+  `deeppink`.
+- Réglages courants (lectures écrites, provisoires, à valider) :
+  - `dayColorSource` = `office-and-mass` : office et messe selon les rubriques, avec leurs parties. La
+    clé `color` s'écarte de DO au moins les 15 jours des Rogations (office blanc, messe violette) ;
+  - `roseVestments` = `violet-or-rose` : « violet ou rose » les 62 jours. La forme de cette valeur
+    dans `ColorResult` est fixée au lot P14.
+- Les écarts avec DO qui viennent de ces deux réglages sont attribués à leur décision (section 7.5).
+- Clés comparées, toutes deux bloquantes : `color` (office, domaine `horas`) et `mass.<n>.color`
+  (domaine `missa`). Chaque écart est corrigé, classé, ou attribué à une décision.
+- Jours où l'office et la messe de DO ont deux couleurs (après correspondance) :
+  - 2049-03-09 : office violet (`Tempora/Quad1-2`), messe blanche (`Sancti/03-09`, rangs `missa`). Le
+    moteur rend ces deux couleurs sous la politique `divinum-officium`. Sous `current`,
+    `massPrecedenceRanks` vaut `office-ranks` : la messe est celle de la férie, violette ; l'écart est
+    attribué à cette décision ;
+  - 3 février 2020, 2025, 2031 : office vert ; messe blanche chez DO, par la coquille « Epiiphaniam »
+    du titre (`missa/Latin/Tempora/Epi4-1.txt` l. 2). Le moteur ne lit pas les titres : `mass.1.color`
+    y est vert, écart classé `divinum-officium-bug`.
+
+## 7. Registre des décisions de rubriques
+
+### 7.1 Forme
+
+```ts
+export type RubricDecisionKind =
+  | 'disagreement' // DO et une lecture des rubriques divergent : au moins 2 options, testées
+  | 'confirmation' // DO semble suivre la règle : le propriétaire confirme ; 1 option, testée
+  | 'display'      // choix d'affichage
+  | 'latent';      // désaccord possible, sans cas en 2020-2050
+
+/** Ensemble de jours de 2020-2050 (dates « AAAA-MM-JJ »). */
+export type DaySet =
+  | { readonly kind: 'dates'; readonly dates: readonly string[] } // liste complète
+  | { readonly kind: 'examples'; readonly dates: readonly string[] } // échantillon (appliesOn seulement)
+  | { readonly kind: 'measured'; readonly expectedCount: number | null }; // nombre noté par le comparateur
+
+export type RubricDecision = {
+  readonly id: string; // camelCase anglais
+  readonly kind: RubricDecisionKind;
+  readonly phase: 2 | 3 | 5 | 'out-of-phase' | 'local';
+  readonly group: 'calendar' | 'commemorations' | 'mass' | 'color' | 'text'
+    | 'office-phase-5' | 'display-phase-3' | 'out-of-phase' | 'local';
+  readonly question: string; // français
+  /** Toujours 'do'. Au moins 2 options pour 'disagreement' et 'latent' de la phase 2. Hors de la
+   *  phase 2, 'do' seul est admis jusqu'à la phase de l'entrée (lecture pas encore établie). */
+  readonly options: Readonly<Record<string, { readonly label: string; readonly rules: readonly RubricCitation[] }>>;
+  readonly doOption: 'do';
+  readonly readingOfRubrics: string; // lecture des règles écrites, paraphrasée
+  /** Vrai si la règle écrite tranche seule : ni autre lecture possible, ni « à relire ». */
+  readonly readingIsExplicit: boolean;
+  /** Lecture proposée, à valider. Non null si et seulement si readingIsExplicit. */
+  readonly writtenRubricsOption: string | null;
+  readonly doSource: readonly { readonly file: string; readonly lines: string }[];
+  /** Jours où la règle joue (informatif ; source des exemples et des tests). */
+  readonly appliesOn: DaySet;
+  /** Jours où les options divergent. null : une seule option (confirmation, affichage sans choix),
+   *  ou entrée hors de la phase 2 (pas de point de décision avant sa phase). */
+  readonly disagreesOn: Exclude<DaySet, { readonly kind: 'examples' }> | null;
+  readonly examples: readonly DecisionExample[];
+  readonly status:
+    /** Lecture non explicite : réglage `do`, question ouverte au propriétaire. */
+    | { readonly state: 'pending' }
+    /** Politique A : lecture explicite appliquée (option = writtenRubricsOption), à valider. */
+    | { readonly state: 'provisional'; readonly option: string }
+    /** Le propriétaire a répondu sur ce point. */
+    | { readonly state: 'decided'; readonly option: string; readonly decidedOn: string; readonly note: string };
+};
+```
+
+- Le registre est du code (`decision-register.ts`). Il transcrit `docs/decisions-rubriques.md`.
+- [decisions-rubriques.md](../decisions-rubriques.md) est le registre complet, versionné : pour chaque
+  entrée, question, sorte, phase, règles citées, comportement et lignes de DO, lecture des rubriques et
+  `readingIsExplicit`, options (identifiants et libellés), `writtenRubricsOption`, réglage courant,
+  état, `appliesOn`, `disagreesOn`, notes. Il est créé au lot P00 par transcription du registre préparé
+  à la conception (aucun texte liturgique), puis tenu à la main. Un test (dans `tools/reference`,
+  section 7.4) vérifie que lui et `decision-register.ts` disent la même chose.
+- États, depuis la décision du 4 décembre 2026 (politique A) :
+  - `provisional` : la lecture est explicite. Le réglage courant est `writtenRubricsOption` (qui peut
+    être `do`, quand le Code dit la même chose que DO). À valider par le propriétaire ;
+  - `pending` : la lecture admet une autre lecture, dit le Code muet, ou reste « à relire »
+    (`readingIsExplicit: false`, `writtenRubricsOption: null`). Le réglage courant est `do`. La question
+    va au propriétaire avec deux options et une recommandation ;
+  - `decided` : le propriétaire a validé ou choisi une option, pour cette entrée. Il valide point par
+    point, jamais en bloc : on ne passe jamais plusieurs entrées à `decided` sans une réponse pour
+    chacune.
+- Une question nouvelle, trouvée par un lot, devient une entrée : `provisional` avec sa lecture écrite
+  si elle est explicite, `pending` avec `do` sinon. Elle est signalée au propriétaire.
+- Les entrées hors de la phase 2 (`office-phase-5`, `display-phase-3`, `out-of-phase`, `local`) sont
+  écrites au registre sans point de décision. Elles en reçoivent un dans leur phase ; leur réglage n'a
+  pas d'effet avant (`sungMassCommemorations` : `privileged-only`, messe basse seulement en phase 2).
+
+### 7.2 Politiques
+
+- `divinum-officium` : `doOption` partout. Elle sert à mesurer la fidélité du port et à comparer.
+- `written-rubrics` : `writtenRubricsOption ?? doOption`, quel que soit l'état. Elle sert à comparer.
+- `current` (par défaut) : l'option de `status` quand l'état est `decided` ou `provisional`, sinon
+  `doOption`.
+- `overrides` (CLI `--rubric id=option`) passe avant la politique, pour essayer une option.
+
+Question générale, posée au propriétaire :
+
+- **A (recommandée)** : les rubriques écrites là où elles sont explicites, DO ailleurs ; chaque écart
+  classé et soumis.
+- **B** : DO partout ; les écarts sont listés. `current` resterait `divinum-officium`.
+
+Décision du propriétaire (4 décembre 2026) : **A**. Application :
+
+- les 28 entrées à lecture explicite sont `provisional`, réglées sur `writtenRubricsOption` : 17 sur
+  une option autre que `do`, 11 sur `do` (le Code y dit la même chose que DO) ;
+- les 26 autres sont `pending`, réglées sur `do` ;
+- aujourd'hui, `current` donne donc les mêmes options que `written-rubrics`. Elles se sépareront quand
+  le propriétaire refusera une lecture, ou choisira une option pour une entrée non explicite ;
+- chaque écart avec DO qui vient d'un de ces réglages est attribué à sa décision et compté
+  (`decisionDisagreements`, sections 7.5 et 8.7). Il n'est jamais caché, ni classé à la main.
+
+### 7.3 Point de décision
+
+```ts
+/** Calcule l'issue de chaque option (paresseux, local), retient celle des réglages,
+ *  et note dans l'étape si les options divergent ici. */
+export function applyDecision<T>(
+  id: RubricDecisionId,
+  outcomes: Readonly<Record<string, () => T>>,
+  context: EngineContext,
+  describe: (value: T) => string,
+): T;
+```
+
+- `AppliedDecision` : `decisionId`, option prise, issue décrite de chaque option, `optionsDisagree`.
+- `--explain` montre, pour chaque jour où une décision change l'issue : l'option prise, l'autre issue,
+  les règles, les lignes de DO.
+- Changer une décision ne réécrit pas le moteur : on change `status` dans le registre.
+
+### 7.4 Tests dans les deux sens
+
+1. **Sans base** (`packages/liturgy-engine/test/rubric-decisions/<id>.test.ts`) : données en mémoire,
+   en-têtes synthétiques, titres de remplissage (aucun texte liturgique inventé). L'option DO donne
+   l'issue de DO ; chaque autre option donne son issue.
+2. **Avec base** (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`) : pour chaque exemple,
+   la vraie date, une fois par option. L'issue DO est celle de l'oracle, notée en dur avec la date de
+   la mesure.
+3. **Méta-tests du registre**, dans le moteur (`packages/liturgy-engine/test/rubric-decisions/`, sans
+   I/O : le moteur et ses tests n'ont pas les types Node) :
+   - 54 `id`, uniques ; option `do` partout ; règle du nombre d'options (section 7.1) ;
+   - `writtenRubricsOption` est une option de l'entrée, ou `null` ; non null ⇔ `readingIsExplicit` ;
+   - état : une entrée non décidée est `provisional` si sa lecture est explicite (option =
+     `writtenRubricsOption`), `pending` sinon ; l'option d'un état `decided` est une option de l'entrée ;
+   - `disagreesOn` est `null` si et seulement si l'entrée est une confirmation, n'a qu'une option, ou
+     est hors de la phase 2 ;
+   - chaque `RuleId` qui consulte une décision renvoie à un `id` du registre.
+4. **Méta-tests qui lisent des fichiers**, dans `tools/reference/test/liturgy/decision-register-files.test.ts`
+   (types Node ; dépend du moteur depuis P07) :
+   - `docs/decisions-rubriques.md` liste chaque `id` avec son état, son réglage courant, ses
+     identifiants d'options, sa `writtenRubricsOption`, son `readingIsExplicit` et ses dates, comme
+     `decision-register.ts` ;
+   - chaque `disagreement` de la phase 2 a son fichier `packages/liturgy-engine/test/rubric-decisions/<id>.test.ts`
+     et au moins un exemple dans `packages/liturgy-cli/test-content/rubric-decisions.test.ts` ;
+   - chaque `confirmation` de la phase 2 a un test qui fige l'issue de DO.
+
+### 7.5 Lien avec le classement des écarts
+
+Depuis la politique A, `current` s'écarte de DO partout où une lecture écrite s'applique. Une
+comparaison sous `current` seule ne mesurerait plus le port de DO ces jours-là. La comparaison
+officielle fait donc deux passes (décision technique, prise au lot P00) :
+
+- **passe de fidélité**, politique `divinum-officium` : elle mesure le port. Attendu : 0 écart non
+  classé. Aucun écart n'y vient d'une décision ;
+- **passe des réglages**, politique `current` : c'est ce que l'app montrera. Un écart avec DO qui
+  n'existe pas dans la passe de fidélité vient des réglages : il doit être attribué à une décision,
+  sinon `--check` échoue.
+
+Attribution :
+
+- Un écart dû à une décision n'est pas classé à la main. La trace du jour porte `AppliedDecision`
+  (option prise, `optionsDisagree`). Le comparateur attribue l'écart à la décision dont l'option prise
+  n'est pas `do` et dont les options divergent ce jour-là. Si plusieurs décisions divergent le même
+  jour, l'écart leur est attribué ensemble ; `--decision id=option` permet de les séparer.
+- Catégorie : `owner-decision` tant que l'entrée est `provisional` (lecture à valider par le
+  propriétaire) ; `documented-choice` quand elle est `decided`.
+- Les écarts attribués sont comptés par décision (`decisionDisagreements`, section 8.7) et listés dans
+  le rapport. Ils ne sont jamais cachés.
+- `liturgy-classifications.json` ne garde que les écarts hors décision (passe de fidélité).
+- `--check` refuse : un écart de la passe des réglages sans décision ; un `owner-decision` sur une
+  décision déjà prise ; tout `decisionId` inconnu.
+- Quand le propriétaire répond sur une entrée : son `status` passe à `decided`, dans
+  `docs/decisions-rubriques.md` et dans `decision-register.ts` ; on relance
+  `liturgie:comparer -- --update-expected-counts` ; on relit le diff et on le justifie au commit.
+
+### 7.6 Liste
+
+54 entrées. Résumé : [calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
+complet (options, lectures, réglage courant, état, jours) :
+[decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
+
+État des lectures (4 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 17
+entrées ; égale à `do` pour 11 confirmations ; `null` pour 26 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 15, `null` pour 27.
+
+Réglages courants (politique A) : 28 entrées `provisional`, 26 `pending`, aucune `decided`. Les 17
+entrées réglées sur une autre option que `do` :
+
+| Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
+|---|---|---|
+| `massPrecedenceRanks` | `office-ranks` | 1 (2049-03-09) |
+| `saturdayJanuary12Office` | `saturday-office` | 4 |
+| `ascensionVigilMassRank` | `feast` | 0 (latente) |
+| `missionSundayCollect` | `sub-unica` | 31 |
+| `rogationsGreaterLitanies` | `privileged` | 8 |
+| `papalCoronationAnniversary` | `configured` | 34 pour les trois options ; `configured` sans réglage s'écarte de DO les 31 fois où DO dit l'oraison (chaque 18 mai) |
+| `commemorationOrder` | `precedence-table` | à mesurer |
+| `commemorationCountLowerClasses` | `two` | 0 attendu |
+| `massCommemorationLimitChoice` | `first-by-order` | à mesurer (environ 64) |
+| `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer |
+| `credoThirdClassMarianFeasts` | `no-credo` | à mesurer |
+| `adventPreface` | `trinity-or-common` | à mesurer (jours de l'Avent sans préface propre) |
+| `prefaceFromCommemoration` | `never` | à mesurer |
+| `roseVestments` | `violet-or-rose` | 62 |
+| `dayColorSource` | `office-and-mass` | à mesurer (au moins 15) |
+| `dedicationFeasts` | `all-dedications` | à mesurer (aucun effet vu sur le gagnant ni la couleur) |
+| `sungMassCommemorations` | `privileged-only` | sans effet en phase 2 (messe basse seulement) |
+
+| Groupe | Entrées |
+|---|---|
+| Calendrier (22) | `massPrecedenceRanks`, `holyNameSundayJanuary5Commemoration`, `saturdayJanuary12Office`, `saturdayOfOurLadyInChristmastide`, `christmasOctaveSundayCommemoration`, `transferArrivalDayCommemorations`, `annunciationAndJosephAfterEaster`, `holyNamePlacement`, `leapYearFeasts`, `twentyThreeSundaysAfterPentecost`, `septemberEmberDays`, `holyFamilyJanuary13Sunday`, `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `purificationOnPreLentSunday`, `vigilsOmitted`, `allSoulsOnSunday`, `immaculateOnAdventSunday`, `ascensionVigilMassRank`, `saturdayOfficeClass`, `seasonCommemoration` |
+| Commémoraisons (6) | `missionSundayCollect`, `rogationsGreaterLitanies`, `papalCoronationAnniversary`, `commemorationOrder`, `commemorationCountLowerClasses`, `massCommemorationLimitChoice` |
+| Messe (10) | `credoSecondClassFeasts`, `credoThirdClassMarianFeasts`, `adventPreface`, `dataPrefaces`, `prefaceFromCommemoration`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown` |
+| Couleur (4) | `roseVestments`, `dayColorSource`, `sacredHeartColor`, `dedicationFeasts` |
+| Textes (1) | `nonRubrica1960Condition` |
+| Phase 5 (7) | `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`, `lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`, `immaculateConceptionVespers` |
+| Affichage, phase 3 (1) | `laudesOnlyCommemorationsDisplay` |
+| Hors phase (1) | `sungMassCommemorations` |
+| Propres locaux (2) | `condition196WithoutSubject`, `passauCommemorations1960` |
+
+Trois désaccords n'ont pas d'autre option implémentable sans le propriétaire
+(`christmasOctaveSundayCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`). L'autre
+option implémente la lecture la plus mécanique ; elle est marquée « lecture à préciser ».
+
+## 8. Oracle et comparaison
+
+### 8.1 Scripts Perl (code de Vigilia, MPL-2.0)
+
+- `tools/reference/perl/liturgy-oracle.pl --domain horas|missa --from AAAA-MM-JJ --to AAAA-MM-JJ [--propers]`.
+  Réécriture propre des prototypes, sur le modèle de `dump-sections.pl` :
+  - en-tête MPL-2.0 et rappel de l'avis MIT ; DO chargé depuis la copie, jamais recopié ;
+  - BEGIN : `$FindBin::Bin`, `DIRECTORIUM_DATA_PATH` (`web/www/Tabulae`), `web/cgi-bin` dans `@INC` ;
+    sans CGI (absent du Perl de Git pour Windows) ;
+  - office et messe dans des processus séparés (collisions de noms) ; office à `$hora = 'Laudes'` ;
+    `$solemn = 0` ;
+  - par date : `main::` remis, `%setupstring_caches_by_version` vidé, `$votive` remis ;
+  - surcharges locales pour observer seulement : `resolve_refs` = identité, `setfont` → `<<…>>`,
+    lecture de la clé de préface ;
+  - sortie JSONL (`JSON::PP`, clés triées), une ligne par date, domaine et messe ; diagnostics
+    `diagnostic\tnom\tvaleur` sur la sortie d'erreur ; rien d'écrit sur le disque.
+- `tools/reference/perl/transfer-tables.pl` : rend les 70 tables de transfert filtrées pour 1960
+  (0,5 s).
+
+### 8.2 Exécution, cache, graine
+
+- `tools/reference/src/liturgy/run-oracle.ts` : un processus par (année, domaine), lu en flux par
+  `spawn` (jamais `execFileSync`), `--jobs` (défaut `os.availableParallelism()`).
+- Environnement : `PERL_HASH_SEED=0`, `PERL_PERTURB_KEYS=0`. Raison : DO parcourt des hachages avec
+  `each` (`transfered()`) ; l'ordre des clés doit être stable d'une exécution à l'autre sur une même
+  Perl. D'une plateforme à l'autre : section 8.9.
+- Sorties : `.cache/reference/liturgy/oracle/` seulement (elles contiennent des textes). Jamais
+  versionnées, jamais en artefact de CI. Un cache de CI est permis, comme pour la copie de DO.
+- Manifeste : commit de DO, empreintes des scripts Perl, version de Perl, plateforme, années, et
+  empreinte sha256 de chaque sortie (domaine, année). Clé de cache : la même chose, sans les
+  empreintes de sortie. Une année déjà produite avec le même manifeste n'est pas recalculée.
+- L'outil de l'oracle lit aussi les lignes 1960 de `Tabulae/Tempora/Generale.txt` dans la copie
+  (`temporal-substitutions-1960.json`, sous `.cache`) : elles bornent la garde « base au schéma 1 »
+  (`pendingR1`, section 4.4) et servent au contrôle croisé de la table de P06.
+
+### 8.3 Jour comparable et clés
+
+`ComparableDay` (Vigilia et DO dans la même forme, après normalisation) :
+
+| Clé | Domaine | Bloquante |
+|---|---|---|
+| `temporal` (semaine et jour) | horas, missa | oui |
+| `winner` | horas | oui |
+| `classNumber`, `classLabel` | horas | oui |
+| `laudesCommemorations` | horas | oui |
+| `color` (couleur de l'office, après correspondance) | horas | oui |
+| `mass.<n>.winner`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
+| `propers.<n>.<section>` (10 sections) | missa | oui |
+| `rank`, `title` | horas, missa | non (informatif) |
+
+Office et messe se comparent chacun à leur domaine de DO.
+
+### 8.4 Clé des commémoraisons
+
+Définition unique : la **liste ordonnée des commémoraisons effectivement dites, après la limite de
+1960**, chacune par un identifiant normalisé, pour deux contextes : Laudes, et chaque messe. Ni
+`@commemoentries` (état interne avant limite), ni `$dayname[2]` (une ligne d'affichage).
+
+| Cas | Brut de DO | Identifiant |
+|---|---|---|
+| Office commémoré | `getcommemoratio:Sancti/09-01.txt` | `Sancti/09-01` (`.txt` et dossier de langue ôtés) |
+| Variante de messe | `…m1`, `…rm1` | suffixe `m\d` ôté |
+| Dimanche repris | `Tempora/PentEpi4-0` | `Tempora/Epi4-0` |
+| Sept Douleurs | texte inclus de `Tempora/Quad5-5Feria` | `Tempora/Quad5-5Feria#Commemoratio` |
+| Octave de Noël (messe) | texte inclus de `Sancti/12-26`… | `Tempora/Nat26` à `Tempora/Nat28` |
+| Grandes litanies | texte inclus de `Sancti/04-25` | `litaniae-majores` |
+| Propagation | `Tempora/10-DUP` ou `Commune/Propaganda` | `pro-fidei-propagatione` |
+| Couronnement | hors `setcc` | hors liste : clé `coronatio` |
+| Vigile | `vigilia_commemoratio` | `<fichier>#Vigilia` (0 cas) |
+
+Côté DO : `tools/reference/src/liturgy/commemoration-key.ts`. Côté Vigilia : le moteur produit
+l'identifiant par construction ; un test vérifie la grammaire.
+
+Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à celle de la messe 1 sur
+11 272 jours. Un autre nombre signale un oracle cassé.
+
+### 8.5 Normalisation
+
+- Fichiers : `.txt` et préfixe de dossier de langue ôtés.
+- Classe : libellé de DO tel quel.
+- Couleur : correspondance de la section 6.5.
+- Textes : espaces de fin de ligne ôtés ; suites de lignes vides réduites ; saut de ligne final
+  unique ; jetons `$…` et `&…` gardés ; marques `<<…>>` gardées comme marques. Lignes vides avalées par
+  `$InclusionRegex` : statut « identique aux lignes vides près », compté à part.
+- Oraisons : séparateurs `_` et `$Oremus` normalisés.
+
+### 8.6 Propres
+
+- Unité : (date, numéro de messe, section), pour les 10 sections.
+- Texte comparé avant affichage. L'ordinaire se compare à part (phase 1).
+- Critère : 0 écart inexpliqué ; « aux lignes vides près » accepté et compté.
+
+### 8.7 Classement, nombres attendus, vérification
+
+- `tools/reference/liturgy-classifications.json` : objet `"<date>|<domaine>[:<messe>]|<clé>"` →
+  `{ category, decisionId?, reason, evidence, vigiliaValue, referenceValue }`. Un texte y est noté par
+  son sha256, jamais en clair. Un classement dont les valeurs ont changé est périmé : `--check` échoue.
+- `tools/reference/liturgy-expected-counts.json` (sans texte ; un objet, jamais un tableau, à cause de
+  Prettier) :
+  - `range` : 2020-01-01 à 2050-12-31 ;
+  - `policies` : `divinum-officium` pour la passe de fidélité, `current` pour la passe des réglages
+    (section 7.5) ;
+  - `comparedKeys` : les clés actives. Chaque lot active les siennes ; la CI marche dès le premier lot ;
+  - `keys` : par clé, pour la passe de fidélité, `identical`, `identicalModuloBlankLines`,
+    `different`, `classified` ;
+  - `oracleConsistency.laudesEqualsMass` : 11 272 ;
+  - `decisionDisagreements`, par décision dont `disagreesOn` n'est pas `null` :
+    - le nombre de jours où ses options divergent (`optionsDisagree`, calculé par `applyDecision`, quel
+      que soit le réglage). Si `disagreesOn` est une liste (`kind: 'dates'`), l'ensemble des jours doit
+      l'égaler exactement ; s'il est `measured`, le nombre est noté ici et contrôlé ;
+    - sous `current`, le nombre d'écarts avec DO (jour et clé) attribués à cette décision ; 0 si son
+      réglage est `do` ;
+    - une décision à `disagreesOn: null` ne doit jamais signaler `optionsDisagree` ; `appliesOn` n'est
+      jamais contrôlé ainsi (il est informatif) ;
+  - `pendingR1` : nombre d'écarts classés automatiquement quand la base lue est au schéma 1
+    (section 4.4) ; 0 exigé dès que la base est au schéma 2, donc dès P06 ;
+  - `oracleFingerprints` : empreinte sha256 de la sortie de l'oracle, par (domaine, année), et
+    plateforme de référence (section 8.9) ;
+  - `transferTables` : 70 sur 70.
+- `--check` (code 1) : un nombre a bougé, un classement est périmé, un écart de la passe de fidélité
+  n'est pas classé, un écart de la passe des réglages n'est attribué à aucune décision, une décision
+  est mal attribuée, un jour de `disagreesOn` manque ou est en trop, un classement
+  `r1-pending-temporal-substitutions` existe avec une base au schéma 2.
+- `--update-expected-counts` : réécrit le fichier ; relire le diff, le justifier au commit.
+- `--decision id=option` : passage avec cette option ; écrit
+  `.cache/reference/liturgy/impact/impact-<id>.json` (jours et clés touchés).
+- `--policy <politique>` : une seule passe sous cette politique, avec son rapport d'impact (sans
+  `--check`). Sert à essayer `written-rubrics` quand elle différera de `current`.
+
+### 8.8 Critère de fin de la phase
+
+- `liturgie:comparer -- --check` passe sur 2020-2050, toutes les clés bloquantes actives, pour les deux
+  passes (section 7.5).
+- Passe de fidélité (`divinum-officium`) : 0 écart non classé ; 0 `vigilia-bug` ouvert sur une clé
+  bloquante ; `pendingR1` à 0.
+- Passe des réglages (`current`) : chaque écart avec DO est attribué à une décision du registre, compté
+  et listé ; aucun n'est sans explication. C'est le sens du critère « aucun écart inexpliqué » de la
+  spécification sous la politique A.
+- Contrôles annexes : transferts 70 sur 70 ; substitutions égales aux lignes 1960 de `Generale.txt` ;
+  `calendar_entries` égal au calendrier fusionné de DO.
+
+### 8.9 CI
+
+Nouveau job « Liturgie » (`timeout-minutes: 60`), actions épinglées par SHA comme les autres :
+
+1. code, Node, `npm ci` ;
+2. copie de DO (même cache que le job « Contenu »), `contenu:sources` si besoin, `contenu:construire` ;
+3. `actions/cache/restore` de `.cache/reference/liturgy/oracle` ;
+4. `npm run liturgie:oracle -- --from 2020 --to 2050 --propers` (rien à faire si le cache est bon) ;
+5. `actions/cache/save` aussitôt (un échec de la comparaison ne perd pas l'oracle) ;
+6. `npm run liturgie:comparer -- --check` ;
+7. `npm run liturgie:mesurer` (rapport seulement ; jamais d'échec sur un temps).
+
+Cache manqué : 25 à 30 min sur un exécuteur à 2 cœurs (**supposé**).
+
+Sortie de l'oracle sous Windows et sous Linux. `liturgy-expected-counts.json` est un seul fichier,
+contrôlé en local et en CI : une sortie qui diffère ferait échouer l'un des deux. Causes possibles :
+ordre des clés de hachage (Perl compilé autrement : `PERL_HASH_SEED=0` ne fixe l'ordre que pour une
+même compilation), casse des noms de fichiers (Linux la respecte, Windows non), version de Perl.
+
+- `transfered()` (`Dir` l. 233-290) parcourt `%transfer` avec `each`. Ses quatre appels (`hc` l. 159,
+  169, 222, 228) n'en testent que la vérité ; les clés rendues (« MM-JJ ») sont toujours vraies.
+  L'ordre ne change donc l'issue que si la seconde boucle (`tempora:$version`, l. 283-287) rend une clé
+  et laisse son itérateur à mi-course (il n'est pas remis entre deux appels). Lecture du 4 décembre :
+  elle ne devrait jamais rendre, car `$transfer{$key}` y cherche un nom de fichier du temporal dans un
+  hachage hors de portée de la boucle précédente (commentaire « TODO » de DO, l. 274-282) ; **supposé**.
+  P01 le vérifie par un diagnostic (`diagnostic\ttransfered-tempora-return\t<n>`, attendu 0 sur
+  2020-2050).
+- Le manifeste de l'oracle note l'empreinte de chaque (domaine, année) et la plateforme.
+- Première exécution en CI (P02) : le job écrit ces empreintes dans son journal (sans texte).
+  - Égales à celles de Windows : elles entrent dans `oracleFingerprints` ; `--check` les contrôle sur
+    les deux plateformes.
+  - Différentes : la CI Linux devient la référence (c'est elle qui garde le merge). Le job écrit aussi
+    l'empreinte de chaque ligne (date, domaine, messe : sha256, sans texte) ;
+    `liturgie:oracle -- --compare-fingerprints <fichier>` liste en local les jours qui diffèrent.
+    Chaque jour est expliqué dans `docs/fidelite.md` et noté dans `platformDependentDays` des nombres
+    attendus. Sur l'autre plateforme, `--check` exclut ces jours seulement, avec un avertissement qui
+    nomme la plateforme, et échoue sur tout autre écart.
+
+Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
+`contenu:…` créée en phase 1.
+
+## 9. CLI
+
+```
+liturgy-cli day <AAAA-MM-JJ> [--explain] [--json] [--policy divinum-officium|written-rubrics|current]
+                [--rubric <id>=<option>]... [--db <chemin>]
+liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--json]
+                 [--policy …] [--rubric …]... [--db <chemin>]
+```
+
+- Base par défaut : `content/build/public.sqlite`.
+- Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 usage ; 3 base absente ou de version inconnue
+  (`databaseUnavailable`, nouveau). `commandNotAvailableYet` disparaît.
+- `--json` : `LiturgicalDay` ou `ComposedMass` sérialisés (dates en `AAAA-MM-JJ`).
+- `--structure` : sans les textes (en-tête et sources).
+- Textes : ceux de la base, jamais réécrits ; jetons `$…` montrés tels quels ; `⟦manquant …⟧` montré.
+- Hors 2020-2050 : ligne « Non comparé à Divinum Officium pour cette année ».
+- Un jour où les options d'une décision non décidée divergent : bloc « Décision à valider » (entrée
+  `provisional`) ou « Décision en attente » (entrée `pending`), avec l'option prise, l'autre issue, les
+  règles et les lignes de DO.
+- `runCommandLine` reste pure : l'ouverture de la base est injectée.
+
+## 10. Tests
+
+### 10.1 Sans base (`npm test` : ni base, ni réseau, ni Perl)
+
+- Dates : Pâques 2020-2050 en dur ; 1583-4099 contre un second algorithme ; Avent ; lettre
+  dominicale ; semaines sur les cas limites ; clé du sanctoral en année bissextile ; Quatre-Temps.
+- Transferts : une suite par règle T1-T17.
+- Branches : chaque fonction, de part et d'autre de chaque seuil (6, 5, 4.9, 3.9, 2.1, 1.4, 1.1).
+- `climit1960` : table de vérité complète.
+- Commémoraisons, Gloria, Credo, préface : tables de cas.
+- Textes : variantes, conditions, renvois gardés, repli de domaine, `~(`, `⟦manquant`, avec des textes
+  de remplissage.
+- Registre : tests dans les deux sens et méta-tests (section 7.4). Catalogue des règles.
+- Déterminisme : même entrée, même sortie ; égalité avec et sans mémo.
+- Fuseaux horaires : `packages/liturgy-cli/test/time-zones.test.ts` pose `process.env.TZ` à
+  `Pacific/Kiritimati`, `America/Los_Angeles`, `Europe/Paris`, autour des changements d'heure du
+  2026-03-29 et du 2026-10-25. Le résultat ne change pas. (Le moteur n'a pas les types Node : ce test vit
+  dans la CLI.)
+- Inversions latentes : les n° 1 à 5 impossibles sur 1583-4099 (calcul de dates seulement).
+- `tools/reference/test/` : normalisation, clé des commémoraisons, lecture des lignes de l'oracle (zod),
+  classement ; fixtures sans texte liturgique.
+
+### 10.2 Avec la base (`npm run test:contenu`)
+
+- La racine lance `test:contenu` de chaque paquet (`--workspaces --if-present`).
+- `content-reader/test-content` : ouverture, version, 336 entrées, en-têtes de tous les fichiers du
+  calendrier lus sans erreur.
+- `liturgy-cli/test-content` (le paquet qui dépend du moteur et du lecteur ; le moteur ne dépend pas du
+  lecteur, même en test) :
+  - fichiers nommés par le moteur présents dans l'instantané ;
+  - cas limites (10.3), sous la politique `divinum-officium` : valeurs attendues = sorties de DO,
+    notées en dur avec la date de la mesure ; pour les jours où un réglage courant s'en écarte, aussi
+    l'issue sous `current` ;
+  - exemples des décisions, une fois par option ;
+  - invariant n. 91 (section 5.6), sous la politique `divinum-officium` ; test de l'OCC (transcription
+    « à vérifier », section 5.6) ;
+  - renvois de domaine résolus dans le domaine du lecteur ;
+  - messe de chaque jour de 2026 composée sans exception.
+
+### 10.3 Cas limites (dates calculées, vérifiées par calcul civil)
+
+Les issues de DO citées ici se vérifient sous la politique `divinum-officium`. Quand une décision est
+nommée, le test vérifie aussi l'issue de son réglage courant.
+
+| Cas | Dates 2020-2050 | Ce qu'on vérifie |
+|---|---|---|
+| Pâques précoce | 2035-03-25, 2046-03-25 ; 2024-03-31 | Annonciation et S. Joseph transférés ; 28 dimanches après la Pentecôte |
+| Pâques tardive | 2038-04-25 | 23 dimanches après la Pentecôte ; litanies le mardi 27 avril ; T13 |
+| Année bissextile | 2024-02-24 à 2024-02-29 ; 2048 | clé du sanctoral ; S. Matthias le 25 |
+| Annonciation empêchée | 2024, 2027, 2029, 2032, 2035, 2040, 2043, 2046 | T11 |
+| S. Joseph empêché | 2023, 2028, 2034, 2045 (dimanche) ; 2035, 2046 (Semaine sainte) | T12 ; `annunciationAndJosephAfterEaster` |
+| 8 décembre un dimanche | 2024, 2030, 2041, 2047 | Immaculée avant le IIe dimanche de l'Avent |
+| 2 novembre un dimanche | 2025, 2031, 2036, 2042 | dimanche gardé ; Défunts le 3 (messes 1 à 3) ; `11-02oct` sans effet |
+| Dimanches après l'Épiphanie reportés | 2035, 2046 (28 dimanches) ; 2024, 2027, 2029, 2032, 2040, 2043 (27) | `Epi<n>` à l'office, `PentEpi<n>` à la messe ; 2043-11-01 |
+| Avent | 1er dimanche du 27 novembre (2022) au 3 décembre (2023) ; 24 décembre un dimanche : 2023, 2028, 2034, 2045 | `12-24s` (T4) ; féries du 17 au 23 à 4.9 |
+| Quatre-Temps de septembre | mercredis du 18 au 24 (2026-09-23) ; 13 jours sous S. Matthieu | semaine `093` |
+| Christ-Roi | 2026-10-25, 2027-10-31 | T2 |
+| Triduum | 2026-04-02 à 2026-04-04 | rang 7 ; « Full text » ; couleurs |
+| Saint Nom | dimanche 5 janvier : 2020, 2025, 2031, 2042, 2048 | T1 ; `holyNameSundayJanuary5Commemoration` |
+| 13 janvier un dimanche, samedi 12 | 2030, 2036, 2041, 2047 | Sainte Famille sans mémoire ; `saturdayJanuary12Office` |
+| Dimanche 29-31 décembre | 12 jours | `christmasOctaveSundayCommemoration` |
+| Missions | 31 dimanches ; 2026-10-18 (S. Luc) ; 2024-10-20 (`Commune/Propaganda` en mémoire, jamais gagnante) | `missionSundayCollect` : messe du dimanche, mémoire de la Propagation |
+| Rogations et S. Marc | 8 jours | `rogationsGreaterLitanies` |
+| 18 mai | chaque année ; Ascension le 18 mai : 2023, 2034, 2045 | `papalCoronationAnniversary` : DO ajoute l'oraison même ces jours-là ; lecture écrite (CR n. 449-450) : omise le 18, renvoyée au 19 ; tests dans les deux sens |
+| 1er mai un dimanche | 2022, 2033, 2039, 2044, 2050 | fête gardée, **pas de transfert** |
+| 16 juillet un samedi | 2022, 2033, 2039, 2044, 2050 | T8, `07-16sab` |
+| Nativité de S. Jean-Baptiste empêchée | 2022, 2033, 2038, 2044 | T14 |
+| 2 février un dimanche de Septuagésime | 2042, 2048 | T10 |
+| 6 août, 9 novembre un dimanche | 2023, 2028, 2034, 2045 ; 2025, 2031, 2036, 2042 | T7 ; b2 |
+| Toussaint un dimanche | 2026-11-01 | `firstClassFeastOnSundayPreface` |
+| Écart de données de DO | 2049-03-09 | `massPrecedenceRanks` ; sous `divinum-officium` : `color` violet, `mass.1.color` blanc ; sous `current` (`office-ranks`) : messe de la férie, `mass.1.color` violet |
+| Coquille de titre chez DO | 3 février 2020, 2025, 2031 | `mass.1.color` : vert chez Vigilia, blanc chez DO ; classé `divinum-officium-bug` |
+
+### 10.4 Comparaison (outil, hors `npm test`)
+
+`liturgie:comparer -- --check` sur 2020-2050 : critère de fin (section 8.8).
+
+## 11. Performance
+
+- Mesure : `npm run liturgie:mesurer` (`tools/reference/src/liturgy/measure-engine.ts`).
+  - base publique, adaptateur Node, 2020-2050 ;
+  - par jour : `computeDay`, `planMass`, `composeMass(1)` ; médiane, 95e centile, maximum ; froid
+    (ouverture, `readCalendarData`, premier jour) et chaud ;
+  - lectures de `TextLookup` par jour ; tas en fin de série ;
+  - horloge injectée (`measureDays(…, now)`) : la fonction se teste sans attendre.
+- Sortie : `.cache/reference/liturgy/performance.json` ; résumé dans `docs/calendrier.md` (machine,
+  version de Node, date).
+- Budget (décision technique) : 5 ms par jour au chaud sous Node ; 20 ms sous `node --jitless`. Ce
+  dernier approche un moteur sans compilation à la volée (**supposé** : rapport avec Hermes inconnu).
+- Rapport seulement : un temps ne fait jamais échouer la CI.
+- Téléphone : phase 3 (AVD `Pixel_9`, puis un vrai téléphone). Rien n'est affirmé avant.
+- Leviers si c'est lent : mémo par année ; index des en-têtes préchargé ; motifs compilés une fois ;
+  sections composées à la demande.
+
+## 12. Documentation
+
+| Document | Contenu | Lot |
+|---|---|---|
+| [calendrier.md](../calendrier.md) | une section par règle, avec ses références, **avant** le code ; résumé des décisions de rubriques ; performance | chaque lot du calendrier |
+| `docs/messe.md` (nouveau) | règles de la messe, avec références | P12, P13 |
+| [decisions-rubriques.md](../decisions-rubriques.md) (nouveau) | registre complet (section 7.1) : question, règles, DO, lecture, options, réglage courant, état, jours ; puis impact | P00 (création), P08, P15, et chaque réponse du propriétaire |
+| [fidelite.md](../fidelite.md) | comparaison liturgique : clés, nombres, écarts classés, inversions latentes | P02, P17 |
+| [modele-de-donnees.md](../modele-de-donnees.md) | schéma 2, sens élargi de `is_day_dependent` | P04, P06 |
+| [architecture.md](../architecture.md) | paquets, dépendances, contrat de données | P05, P17 |
+| `THIRD_PARTY_LICENSES.md` | fichiers portés de DO | chaque lot qui porte |
+| `CLAUDE.md`, `CHANGELOG.md` | état, commandes, pièges | P17 |
+
+## 13. Lots
+
+Le détail (fichiers, livrable, vérification) est dans le plan de la phase. Chaque lot finit par
+`typecheck`, `lint`, `format:check`, `test`, `verifier-droits` ; s'il touche la base, aussi
+`contenu:construire`, `test:contenu`, `contenu:comparer -- --check`, `contenu:non-regression` ; s'il
+touche le moteur ou le comparateur, aussi `liturgie:comparer -- --check`.
+
+| Lot | Contenu | Dépend de |
+|---|---|---|
+| P00 | Documents de conception commités : ADR, `calendrier.md`, `decisions-rubriques.md` (registre transcrit) ; décisions du propriétaire du 4 décembre 2026 reportées | — |
+| P01 | Oracle Perl, lanceur, cache, graine, empreintes (annexe), lignes 1960 de `Generale.txt` lues | P00 |
+| P02 | Comparateur à deux passes (section 7.5), classement (dont la garde « base au schéma 1 », `pendingR1`), nombres attendus, job « Liturgie » (section 8.9) | P01 |
+| P03 | Garde-fous ESLint ; substitutions Perl déplacées dans le moteur | P00 |
+| P04 | Corrections de contenu (renvois de domaine, `~(`) ; copie `public-p04.sqlite` à la fin | P03 |
+| P05 | Contrat `engine-data`, `content-reader` (`TextLookup`, deux tsconfig) | P03 |
+| P06 | Schéma 2 (`temporal_substitutions`), fiche `do-latin` étendue (R1 accordée) ; non-régression contre `public-p04.sqlite` | P04, P05 |
+| P07 | Dates ; clé `temporal` à 0 écart ; `tools/reference` dépend du moteur | P02, P03 |
+| P08 | Registre (transcrit de `decisions-rubriques.md`, états `provisional` et `pending`), politiques, explication, attribution dans le comparateur | P02, P03, P07 |
+| P09 | Transferts, temporal, sanctoral, officestring, fichiers spéciaux ; `liturgy-cli` prend `test-content` | P05, P06, P07, P08 |
+| P10 | Occurrence, préséance, classe, n. 91, inversions latentes, test de l'OCC (transcription « à vérifier ») | P09 |
+| P11 | Commémoraisons (Laudes, messe) | P10 |
+| P12 | Plan de la messe (clés, gagnant de la messe) | P11 |
+| P13 | Composition des propres ; point de décision `nonRubrica1960Condition` | P12, P04 |
+| P14 | Couleur : `color` (office) et `mass.<n>.color` | P12 |
+| P15 | Options qui manquent encore, rapports d'impact, dossier de validation pour le propriétaire (point par point) | P11 à P14 |
+| P16 | CLI | P13, P14, P08 |
+| P17 | Performance, CI, documentation, PR finale, tag `phase-2` | tous ; `pendingR1` = 0 |
+
+PR :
+
+- PR 1 : P00 à P06.
+- PR 2 : P07 à P12.
+- PR 3 : P13 à P17.
+- Merge seulement avec la CI verte (`gh pr checks`). PR 2 et PR 3 portent du code de DO : la réponse
+  R2 (4 décembre 2026) l'accepte avec la pratique de la phase 1 ; les merges n'attendent rien d'autre.
+
+## 14. Risques
+
+| Risque | Parade |
+|---|---|
+| Oracle lent en CI (cache manqué) | cache par manifeste ; `timeout-minutes: 60` ; sauvegarde du cache avant la comparaison |
+| Sortie de l'oracle différente sous Linux | procédure de la section 8.9 : empreintes par (domaine, année), `--compare-fingerprints`, jours expliqués et notés dans `platformDependentDays` ; la CI Linux fait foi |
+| Ordre des clés Perl | `PERL_HASH_SEED=0`, `PERL_PERTURB_KEYS=0` ; diagnostic `transfered-tempora-return` |
+| Port trop gros pour une fonction | `max-lines-per-function` à 40 ; une branche = une fonction |
+| Lignes de DO citées décalées | relire avant chaque port ; citer le nom de la fonction avec la ligne |
+| Base au schéma 1 lue par le comparateur (lot du moteur avant P06) | garde bornée et comptée (`pendingR1`, section 4.4) ; P06 passe avant P09 ; `pendingR1` = 0 exigé à la fin |
+| Lecture écrite appliquée puis refusée par le propriétaire | réglage par entrée : `status` change, le moteur n'est pas réécrit ; l'option `do` reste testée et comparée (passe de fidélité) |
+| Écart caché derrière une décision | deux passes (section 7.5) : le port se mesure sous `divinum-officium` ; sous `current`, un écart sans décision fait échouer |
+| Validations du propriétaire tardives | les réglages provisoires restent, marqués « à valider » partout (registre, CLI, rapports) ; aucune ne bloque le code |
+| Registre perdu avec le dossier de conception | transcrit dans `docs/decisions-rubriques.md` dès P00, avant tout autre lot |
+| Bizarrerie de DO portée par erreur comme règle | `isDoOnly` ; liste dans `docs/fidelite.md` |
+| Lecture synchrone impossible dans l'app | repli C ou D de la section 4.2 |
+
+## 15. Corrections apportées aux propositions
+
+Vérifiées le 4 décembre 2026, dans la copie de DO.
+
+| Erreur | Correction |
+|---|---|
+| `getproprium` et `getfromcommune` portés pour la messe | Définis (`pr` l. 571, 627), jamais appelés : `proper-items.ts` = `getitem` seulement |
+| « 1er mai un dimanche → T13 » | T13 ne joue qu'en 2038 ; un 1er mai un dimanche garde la fête, sans transfert |
+| 9 renvois de domaine à garder | 2 textes (`C10b`, `C10n` `[Oratio]`) ; « 55 » compte des oraisons |
+| Rose : violet supposé chez DO | DO met `deeppink` 62 jours : l'option `do` est rose |
+| `massPrecedenceRanks` : option `do` = rangs de l'office | Option `do` = rangs `missa` (Ste Françoise gagne la messe du 2049-03-09) ; `office-ranks` est la lecture écrite |
+| RM n. 453 douteux | Existe ; RM n. 444-446 cités aussi |
+| Ordre des commémoraisons : CR n. 109 | CR n. 113-114 (n. 109 manque dans la traduction) |
+| `dedicationFeasts` confirmation | Désaccord : DO ne marque pas `11-18r` en 1960 |
+| Sortie de l'oracle : 14 Mo par année | 24 Mo pour les 31 années |
+| `max-lines-per-function` sur tout le code | Sur `src` seulement (tests : 30 dépassements) |
+| Contrôle n. 91 « 0 inversion » | Il tolérait T28 × S28, oubliait les 4 samedis 12 janvier, comparait les dimanches de l'octave de Noël au saint d'avant le remplacement |
+| Dernier Évangile toujours l'Initium | Exceptions `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) |
+| n. 91 codé comme règle | Étiquettes et test d'invariant seulement |
+| Ordre des clés Perl ignoré | `PERL_HASH_SEED=0`, `PERL_PERTURB_KEYS=0` |
+| « non rubrica 1960 » : désaccord | Avec le contexte complet du jour, `evaluateCondition` rend faux, comme DO : confirmation, à proposer de clore |
+| Couronnement : chaque 18 mai, sans autre lecture | CR n. 449-450 : omise les jours des n° 1, 2, 3 et 8 du n. 91, renvoyée au jour libre suivant ; 18 mai à l'Ascension en 2023, 2034, 2045 ; trois options |
+| Lectures non explicites avec une `writtenRubricsOption` | Règle : non nulle seulement si `readingIsExplicit` ; 8 entrées passent à `null` (dont Saint Nom, fêtes du Seigneur, Rameaux, préface des samedis de Noël), 26 en tout ; méta-test |
+| Missions : « messe votive » de la Propagation | Messe du dimanche ; la Propagation en mémoire (`Commune/Propaganda`, jamais gagnante) |
+| Option `do` de la couleur : « la couleur de la messe » | DO : une couleur par domaine, tirée du titre du gagnant ; couleur du jour = office ; 2049-03-09 et 3 février (coquille) |
+| Samedi 12 janvier : « VAR n. 24 dit l'office de la Vierge » | VAR n. 24 et CR n. 213 placent le début de 1 Co ce samedi ; l'office de la Vierge (office ordinaire, CR n. 169) lit l'Écriture occurrente aux deux premières leçons (CR n. 221a) : lecture explicite, à valider |
+| Branche `epiphany-week-commune` sans portée | Féries après le Ier dimanche après l'Épiphanie, avant le 13 janvier (VAR n. 23 ; `hc` l. 1766-1777) |
+| « 10 sur 70 sans la règle de DO » | 10 sur 70 avec la règle écrite (CR n. 453) ; les 60 autres ne diffèrent que par le dimanche des Missions |
+| R1 en attente : « P06 seul attend » | Les jours à cible de `Generale.txt` (425) feraient échouer `--check` : classement automatique borné (section 4.4) |
+| Registre hors du dépôt jusqu'à P08 | `docs/decisions-rubriques.md` dès P00 ; empreintes des prototypes en annexe pour P01 |
+| `knownDays` mêlant règle et désaccord | `appliesOn` et `disagreesOn` séparés ; contrat de `decisionDisagreements` (section 8.7) |
+| Couleur comparée sans le gagnant de la messe | Clés `color` (office) et `mass.<n>.color` ; P14 dépend de P12 |
+| P08 modifiait des fichiers de P02 sans en dépendre | P08 dépend de P02, P03, P07 ; dépendances de `tools/reference` ajoutées en P07 (moteur) et P09 (lecteur) |
+| Non-régression de P06 contre la base de la phase 1 | Contre `public-p04.sqlite` (copie après P04) |
+| `TextSource`, `TextDomain` en double | `TextLookup` ; `TextDomain` importé de `database-schema.ts` |
+| Méta-tests de fichiers dans le moteur | Moteur : méta-tests purs ; lecture de fichiers dans `tools/reference` |
+| `nonRubrica1960Condition` sans lot | P13 |
+| Oracle Linux différent : pas de plan | Section 8.9 : diagnostic, empreintes, procédure de première CI, `platformDependentDays` |
+| `test-content` hors des tsconfig | `content-reader` : `tsconfig.node.json` ; `liturgy-cli` : `include` étendu en P09 |
+
+Corrections du lot P00 (relecture avant le commit, 4 décembre 2026) :
+
+| Erreur | Correction |
+|---|---|
+| Section 10.3 : années à 27 dimanches après la Pentecôte sans 2029 | 2029 ajoutée. Preuves : calcul civil (Pâques le 1er avril 2029, Ier dimanche de l'Avent le 2 décembre) ; semaines `PentEpi4` à `PentEpi6` dans la sortie de l'oracle de 2029, comme en 2024, 2027, 2032, 2040 et 2043 |
+| Comparaison sous `current` seule, alors que la politique A écarte `current` de DO | Deux passes : fidélité sous `divinum-officium`, réglages sous `current` (section 7.5) |
+| Réglage provisoire `do` partout, questions R1 à R3 ouvertes | Décisions du propriétaire du 4 décembre 2026 reportées (section « Décisions du propriétaire ») |
+
+## Conséquences
+
+- Le moteur reproduit DO par construction sous la politique `divinum-officium`. Par défaut (`current`),
+  il applique en plus les lectures écrites explicites, à titre provisoire ; chaque différence passe par
+  le registre, et chaque écart avec DO est attribué à sa décision.
+- La comparaison 2020-2050 tourne en CI dès P02, avec des clés activées lot par lot.
+- La base passe au schéma 2 (R1 accordée) ; la non-régression lit les versions 0, 1 et 2.
+- Trois textes environ changent en P04 ; `expected-counts.json` de la phase 1 change, justifié au commit.
+- `liturgy-cli` devient utilisable ; son code 1 change de sens (erreur du calcul).
+- La CI gagne un job d'environ 60 minutes au plus.
+- Le français reste hors de la phase (phase 7).
+
+## Vérifié, supposé, non testé
+
+- **Vérifié** : mesures du tableau du début ; lignes de DO citées dans les sections 5 et 6 (lecture du
+  4 décembre) ; existence de CR n. 113, 114, 453 dans la traduction ; absence de n. 109 ; appels de
+  `getproprium` et `getfromcommune` ; dates des cas limites (calcul civil) ; état d'ESLint ; empreintes
+  de l'annexe (sorties des prototypes de 2026) ; jours de `disagreesOn` listés (calcul civil, contrôlés
+  par l'oracle pour le rose et les Rameaux) ; CR n. 449-450, 501, 509-510 dans la traduction.
+  Relu au lot P00 : lignes des fonctions de DO de la section « Sigles » ; fichiers de l'aide cités
+  (dont les deux images de l'OCC) ; cohérence des 54 entrées entre cette note, `calendrier.md` et le
+  registre ; dates des cas limites de la section 10.3 (une correction, section 15).
+- **Supposé** :
+  - API synchrone d'`expo-sqlite` ;
+  - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
+  - rapport entre `node --jitless` et un téléphone ;
+  - lectures des rubriques marquées « supposée » (T7, T8) ;
+  - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
+  - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire ;
+  - second parcours de `%transfer` dans `transfered()` sans effet sur la sortie (section 8.9).
+- **Non testé** : oracle sous Linux ; port lui-même ; options autres que `do` (aucune n'est encore
+  codée ; les nombres « à mesurer » de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
+  la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050 ; performance
+  du moteur ; transcription de l'OCC.
+
+## Points laissés au propriétaire
+
+Réglé le 4 décembre 2026 (section « Décisions du propriétaire ») : politique générale (A), R1, R2, R3,
+discipline du jeûne et de l'abstinence (Q-D1), origine des numéros du Code en attendant l'édition latine.
+
+Reste :
+
+- **Valider, point par point, les 28 lectures écrites appliquées à titre provisoire** (état
+  `provisional` du registre). D'abord les 17 qui écartent Vigilia de DO (tableau de la section 7.6),
+  avec leurs rapports d'impact (lot P15) ; puis les 11 où le Code dit la même chose que DO. Pour
+  `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et
+  `may-18-with-impediments`.
+- **Répondre aux 26 questions ouvertes** (état `pending`, réglage `do`) : deux options et une
+  recommandation pour chacune dans le registre. En phase 2 : `holyNameSundayJanuary5Commemoration`,
+  `christmasOctaveSundayCommemoration`, `annunciationAndJosephAfterEaster`, `septemberEmberDays`,
+  `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
+  `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
+  `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
+  `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore).
+- Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
+  vérifier » jusque-là, et le n. 109 manque.
+- Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes
+  de la Conférence des évêques de France ; discipline de 1962 pour l'option). Rien n'est dans le dépôt,
+  rien n'est téléchargé sans accord. Phase 4.
+- Déjà ouvertes : condition « (196) » ; Passau ; livres imprimés de contrôle (missel et bréviaire de
+  1962) ; relecture humaine de la transcription de l'OCC (marquée « à vérifier »).
+
+## Annexe. Empreintes de contrôle (sorties des prototypes, 2026)
+
+Elles permettent à P01 de vérifier l'oracle réécrit sans les fichiers du dossier de conception (qui peut
+disparaître). Elles ne contiennent aucun texte.
+
+- Unités : un jour (`horas`, `missa` : messe 1, champ `laudes` ou `missa` du prototype) ; une messe
+  (`propers` : clé `date|missaNumber`).
+- Forme canonique d'un champ : une ligne `${date}|${messe}\t${JSON.stringify(valeur ?? null)}` par
+  unité ; lignes triées (ordre des chaînes JavaScript) ; jointes par « \n », plus un « \n » final ;
+  sha256 en hexadécimal, 16 premiers caractères.
+- Commémoraisons : liste des chaînes `source` de DO, dans l'ordre dit.
+- Sections des propres : texte brut avant affichage, comme le prototype `c1-oracle-propers.pl`.
+- P01 calcule les mêmes empreintes depuis sa sortie, après correspondance des noms de champs. Un écart
+  est un défaut de l'oracle réécrit, ou une différence de forme à expliquer avant de continuer.
+
+| Unité | Champ | Unités | Empreinte |
+|---|---|---|---|
+| `horas-2026` | `winner` | 365 | `09bc38e6b6f4c354` |
+| `horas-2026` | `rank` | 365 | `54802fa3ae456d2a` |
+| `horas-2026` | `class` | 365 | `10458665b7c4c197` |
+| `horas-2026` | `color` | 365 | `55c9f7fb83d72779` |
+| `horas-2026` | `commemorations` | 365 | `a449d822964931e2` |
+| `horas-2026` | `title` | 365 | `b5bedd4a9f9f323e` |
+| `horas-2026` | `week` | 365 | `18a8a1e0bc05e72f` |
+| `missa-2026` | `winner` | 365 | `4fb826a563918164` |
+| `missa-2026` | `rank` | 365 | `54cf55714e93ad2b` |
+| `missa-2026` | `class` | 365 | `10458665b7c4c197` |
+| `missa-2026` | `color` | 365 | `efae9eced5503944` |
+| `missa-2026` | `commemorations` | 365 | `993923ad264b51fe` |
+| `missa-2026` | `gloria` | 365 | `d54bc771a3e828a2` |
+| `missa-2026` | `credo` | 365 | `98fba7f94f7ac1eb` |
+| `missa-2026` | `prefatio` | 365 | `1d7a23dc3b8494d9` |
+| `missa-2026` | `title` | 365 | `c8f0afe6ea158e7c` |
+| `missa-2026` | `week` | 365 | `54cc776a6ab82fb8` |
+| `propers-2026` | `winner` | 374 | `fc2bcea7c8241be5` |
+| `propers-2026` | `gloria` | 374 | `be7376c6cfbd8eb9` |
+| `propers-2026` | `credo` | 374 | `2c6d0d8201fda8bf` |
+| `propers-2026` | `prefatioKey` | 374 | `026577a0dd77ae14` |
+| `propers-2026` | `communicantesKey` | 374 | `a9a93ef77d324ada` |
+| `propers-2026` | `sections.Communio` | 374 | `a5cc74994a970acf` |
+| `propers-2026` | `sections.Evangelium` | 374 | `70c5e0c8e8e279c4` |
+| `propers-2026` | `sections.Graduale` | 374 | `1c324051b8e8b42e` |
+| `propers-2026` | `sections.HancIgitur` | 374 | `9f188cdde535eb77` |
+| `propers-2026` | `sections.Introitus` | 374 | `cd4259b86a69c75c` |
+| `propers-2026` | `sections.IteMissa` | 374 | `6edb20c8b59e881b` |
+| `propers-2026` | `sections.Lectio` | 374 | `150f0390b8ddbea4` |
+| `propers-2026` | `sections.Offertorium` | 374 | `5cb9150ddf0d1052` |
+| `propers-2026` | `sections.Oratio` | 374 | `73e83817202ee563` |
+| `propers-2026` | `sections.Postcommunio` | 374 | `122981231c299e34` |
+| `propers-2026` | `sections.Prefatio` | 374 | `45774a2c426f210f` |
+| `propers-2026` | `sections.Secreta` | 374 | `60895e24937ab234` |
+| `propers-2026` | `sections.UltimaEvangelium` | 374 | `0556082c8df9c014` |
