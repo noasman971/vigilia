@@ -1,15 +1,21 @@
 import { describe, expect, test } from 'vitest';
-import { isPublishableRightsStatus, RIGHTS_STATUSES, validateTextSource } from '../src/index.ts';
+import {
+  isPublishableRightsStatus,
+  RESERVED_SOURCE_IDS,
+  RIGHTS_STATUSES,
+  validateTextSource,
+} from '../src/index.ts';
 
 const VALID_SOURCE = {
   id: 'exemple-latin',
-  nom: 'Exemple de source latine',
-  auteurs: ['Projet exemple'],
+  name: 'Exemple de source latine',
+  authors: ['Projet exemple'],
   edition: 'Version 1, 2026',
-  lien: 'https://example.org/source',
-  licence: 'MIT',
-  statut: 'licence_ouverte',
-  preuve: 'Fichier LICENSE de la version 1',
+  url: 'https://example.org/source',
+  license: 'MIT',
+  rightsStatus: 'licence_ouverte',
+  proof: 'Fichier LICENSE de la version 1',
+  digitalFile: 'Fichiers texte du dépôt exemple, saisis par le projet.',
   note: 'Source fictive pour les tests.',
 };
 
@@ -19,40 +25,65 @@ function problemsOf(value: unknown): string[] {
 }
 
 describe('validateTextSource', () => {
-  test('accepte une fiche complète, avec ou sans relecture', () => {
+  test('accepte une fiche complète, avec ou sans relecture de la fiche', () => {
     expect(validateTextSource(VALID_SOURCE).success).toBe(true);
-    const reviewed = { ...VALID_SOURCE, relecture: { relecteur: 'Relecteur A', date: '2026-12-01' } };
+    const reviewed = { ...VALID_SOURCE, review: { reviewer: 'Relecteur A', reviewedOn: '2026-12-01' } };
     expect(validateTextSource(reviewed).success).toBe(true);
   });
 
   test('refuse une fiche incomplète et nomme le champ manquant', () => {
     const withoutProof: Record<string, unknown> = { ...VALID_SOURCE };
-    delete withoutProof.preuve;
+    delete withoutProof.proof;
     const problems = problemsOf(withoutProof);
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toMatch(/^preuve : /);
+    expect(problems[0]).toMatch(/^proof : /);
+  });
+
+  test('fichier numérique obligatoire et non vide', () => {
+    const withoutDigitalFile: Record<string, unknown> = { ...VALID_SOURCE };
+    delete withoutDigitalFile.digitalFile;
+    expect(problemsOf(withoutDigitalFile)[0]).toMatch(/^digitalFile : /);
+    expect(problemsOf({ ...VALID_SOURCE, digitalFile: '  ' })[0]).toMatch(/^digitalFile : /);
   });
 
   test('refuse les champs vides, la liste d’auteurs vide et le lien invalide', () => {
-    const problems = problemsOf({ ...VALID_SOURCE, nom: '   ', auteurs: [], lien: 'ftp://example.org' });
-    expect(problems.map((problem) => problem.split(' : ')[0])).toEqual(['nom', 'auteurs', 'lien']);
+    const problems = problemsOf({ ...VALID_SOURCE, name: '   ', authors: [], url: 'ftp://example.org' });
+    expect(problems.map((problem) => problem.split(' : ')[0])).toEqual(['name', 'authors', 'url']);
   });
 
-  test('refuse un statut inconnu, un champ inconnu et une date de relecture invalide', () => {
-    const problems = problemsOf({
-      ...VALID_SOURCE,
-      statut: 'probablement_libre',
-      license: 'MIT',
-      relecture: { relecteur: 'Relecteur A', date: '01/12/2026' },
-    });
-    expect(problems).toHaveLength(3);
-    expect(problems.join('\n')).toMatch(/statut/);
-    expect(problems.join('\n')).toMatch(/license/);
-    expect(problems.join('\n')).toMatch(/relecture\.date/);
+  test('refuse les anciens noms français, comme des champs inconnus', () => {
+    const problems = problemsOf({ ...VALID_SOURCE, nom: 'Ancien nom', statut: 'licence_ouverte' });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/nom/);
+    expect(problems[0]).toMatch(/statut/);
+  });
+
+  test('refuse un statut inconnu et une relecture incomplète ou mal datée', () => {
+    expect(problemsOf({ ...VALID_SOURCE, rightsStatus: 'probablement_libre' })[0]).toMatch(
+      /^rightsStatus : /,
+    );
+    expect(problemsOf({ ...VALID_SOURCE, review: { reviewer: 'Relecteur A' } })[0]).toMatch(
+      /^review\.reviewedOn : /,
+    );
+    expect(
+      problemsOf({ ...VALID_SOURCE, review: { reviewer: 'Relecteur A', reviewedOn: '01/12/2026' } })[0],
+    ).toMatch(/^review\.reviewedOn : /);
+  });
+
+  test('statut du dépôt facultatif, mais contrôlé', () => {
+    expect(validateTextSource({ ...VALID_SOURCE, repositoryRightsStatus: 'a_clarifier' }).success).toBe(true);
+    expect(problemsOf({ ...VALID_SOURCE, repositoryRightsStatus: 'peut_etre' })[0]).toMatch(
+      /^repositoryRightsStatus : /,
+    );
   });
 
   test('refuse un identifiant qui ne suit pas le format des noms de fichiers', () => {
     expect(problemsOf({ ...VALID_SOURCE, id: 'Do Latin' })[0]).toMatch(/^id : identifiant attendu/);
+  });
+
+  test('refuse l’identifiant réservé au manifeste des actifs', () => {
+    expect(RESERVED_SOURCE_IDS).toEqual(['assets']);
+    expect(problemsOf({ ...VALID_SOURCE, id: 'assets' })[0]).toMatch(/^id : identifiant réservé/);
   });
 });
 

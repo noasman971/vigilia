@@ -34,7 +34,7 @@ export function validateTextSource(value: unknown): ValidationResult<TextSource>
 }
 
 /**
- * Valide le manifeste des actifs (content/sources/actifs.json).
+ * Valide le manifeste des actifs (content/sources/assets.json).
  * @param value JSON analysé du manifeste.
  */
 export function validateAssetManifest(value: unknown): ValidationResult<AssetManifest> {
