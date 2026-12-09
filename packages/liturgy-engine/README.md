@@ -22,8 +22,11 @@ Portés depuis `SetupString.pl` de
 
 Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
-Garde-fous ESLint (ADR 0008, section 3.7) : ni `Date` (`no-restricted-globals`, `new Date`) ni
-module de Node (`node:*` et noms nus) ; fonctions de 40 lignes au plus dans `src`.
+Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
+`typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
+de 40 lignes au plus. Dans tout le paquet : aucun module de Node (`node:*` et noms nus). Un `import()`
+dynamique échappe à ESLint, mais le typecheck le refuse (pas de types Node). Ces règles évitent une
+erreur ; elles n'arrêtent pas un contournement voulu.
 
 ## API
 

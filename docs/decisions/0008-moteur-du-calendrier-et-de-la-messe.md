@@ -385,13 +385,28 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
 - ESLint `max-lines-per-function` : 40 (lignes vides et commentaires exclus), sur
   `packages/*/src/**` et `tools/*/src/**`. Pas sur les tests (30 dépassements le 4 décembre 2026 ;
   29 après P03, qui a déplacé un bloc de tests).
-- ESLint, moteur : `Date` interdit (`no-restricted-globals`, `no-restricted-syntax` sur `new Date`).
+- ESLint, moteur : `Date` interdit comme valeur (`no-restricted-globals`), dans `new Date` et
+  `typeof Date` (`no-restricted-syntax`), par `globalThis.Date` (`no-restricted-properties`) et comme
+  type, avec `DateConstructor` (`@typescript-eslint/no-restricted-types`) : un `Date` reçu de
+  l'appelant dépend du fuseau. `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau, l'est aussi
+  (`no-restricted-properties`).
 - ESLint : `node:*` interdit dans le moteur, et dans `content-reader` hors de `src/node/`
   (`no-restricted-imports`). Les noms nus des modules de Node (`fs`, `path`…, liste
   `builtinModules`) le sont aussi. Le moteur s'entend de tout le paquet (code et tests) pour les
   modules de Node, de `src` seulement pour `Date` et la longueur des fonctions.
-- État : en place depuis le lot P03 (`eslint.config.js`) ; chaque règle essayée sur des fichiers
-  jetables (puis retirés) : elle se déclenche là où elle doit, et seulement là.
+- `no-restricted-imports` ne voit pas un `import()` dynamique. Le typecheck le refuse : ni le moteur
+  ni `content-reader` n'ont les types de Node (essai du 9 décembre 2026 : `import('node:fs')`,
+  `process`, `Buffer` refusés, TS2591 et TS2552).
+- État : en place depuis le lot P03 (`eslint.config.js`). La relecture de P03 a montré que `Date`
+  passait comme type et par `globalThis.Date` ; le typecheck ne le voyait pas (`lib` ES2023 déclare
+  `Date`). Règles complétées le 9 décembre 2026, puis essayées par `eslint --stdin` sur un fichier
+  jetable de 17 formes (valeur, `new Date`, `Date.now()`, paramètre, `Array<Date>`, `Date[]`,
+  `DateConstructor`, `typeof Date`, `typeof Date.now`, `globalThis.Date`, `globalThis.Date.now()`,
+  `globalThis['Date']`, `globalThis?.Date`, `(globalThis).Date`, `new globalThis.Date`,
+  déstructuration de `globalThis`, `Intl.DateTimeFormat`) : 17 refusées dans `src` du moteur ; aucune
+  refusée dans ses tests, dans `content-builder` ni dans `tools/reference` ; aucun faux positif sur
+  `CivilDate` ni sur une propriété nommée `Date`. Ces règles évitent une erreur ; elles n'arrêtent pas
+  un contournement voulu (`Reflect.get`, variable intermédiaire).
 - En tête de chaque fichier porté de DO : avis MIT, comme `conditions.ts`. Ligne correspondante dans
   `THIRD_PARTY_LICENSES.md`.
 - TSDoc de chaque fonction de branche : fichier et lignes de DO, numéros du Code.

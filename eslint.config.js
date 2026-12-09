@@ -13,6 +13,9 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+/** Message des règles qui refusent `Date` dans le moteur. */
+const NO_DATE_MESSAGE = 'Pas de Date dans le moteur : une date civile, sans heure (ADR 0008, 3.7).';
+
 /** Modules de Node, avec ou sans le préfixe « node: » (« fs », « node:fs », « fs/promises »…). */
 const NODE_MODULES_RESTRICTION = {
   paths: builtinModules
@@ -47,28 +50,37 @@ export default defineConfig(
     },
   },
   {
-    // Moteur : TypeScript pur, déterministe, sans heure (CivilDate à la place de Date).
+    // Moteur : TypeScript pur, déterministe, sans heure (CivilDate à la place de Date). `Date` est
+    // refusé comme valeur, comme type (un `Date` reçu de l'appelant dépend du fuseau), par
+    // `globalThis` et dans `typeof`. Ces règles évitent une erreur ; elles n'arrêtent pas un
+    // contournement voulu (`Reflect.get`, variable intermédiaire…).
     files: ['packages/liturgy-engine/src/**/*.ts'],
     rules: {
-      'no-restricted-globals': [
-        'error',
-        {
-          name: 'Date',
-          message: 'Pas de Date dans le moteur : une date civile, sans heure (ADR 0008, 3.7).',
-        },
-      ],
+      'no-restricted-globals': ['error', { name: 'Date', message: NO_DATE_MESSAGE }],
       'no-restricted-syntax': [
         'error',
+        { selector: "NewExpression[callee.name='Date']", message: NO_DATE_MESSAGE },
+        { selector: "TSTypeQuery Identifier[name='Date']", message: NO_DATE_MESSAGE },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'globalThis', property: 'Date', message: NO_DATE_MESSAGE },
         {
-          selector: "NewExpression[callee.name='Date']",
-          message: 'Pas de Date dans le moteur : une date civile, sans heure (ADR 0008, 3.7).',
+          object: 'Intl',
+          property: 'DateTimeFormat',
+          message: "Pas d'horloge ni de fuseau dans le moteur : Intl.DateTimeFormat les lit (ADR 0008, 3.7).",
         },
+      ],
+      '@typescript-eslint/no-restricted-types': [
+        'error',
+        { types: { Date: NO_DATE_MESSAGE, DateConstructor: NO_DATE_MESSAGE } },
       ],
     },
   },
   {
     // Ni le moteur (code et tests) ni le lecteur de contenu ne lisent un fichier : l'app les fait
     // tourner sans Node. Seul `content-reader/src/node/` ouvre la base dans Node.
+    // `no-restricted-imports` ne voit pas `import()` : le typecheck le refuse, faute de types Node.
     files: [
       'packages/liturgy-engine/src/**/*.ts',
       'packages/liturgy-engine/test/**/*.ts',
