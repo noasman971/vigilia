@@ -74,7 +74,9 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   - les substitutions des renvois (3 décembre 2026). Elles suivent la sémantique de Perl
     (`get_loadtime_inclusion`, `do_inclusion_substitutions`) : saut de ligne final gardé, `$` et `^` de
     Perl, `\w` Unicode, `\l` et `\U` dans le remplacement, ligne suivante collée si une substitution ôte
-    le saut de ligne. Un motif non pris en charge est refusé et noté au rapport ;
+    le saut de ligne. Un motif non pris en charge est refusé et noté au rapport. Leur code est dans le
+    moteur depuis la phase 2 (`@vigilia/liturgy-engine`, `src/text/perl-substitution.ts`, lot P03) :
+    `applySubstitutions` appelle `applyInclusionSubstitutions` ;
   - les renvois gardés (4 décembre 2026, plus bas) : `keepRawSection`, `keepRawInclusion`,
     `isDayDependentInclusion`, `isChangedByPaschalCommon`, `expandOutsideTarget`,
     `isResolvedByGetrefs`, `isOratioBuiltByGetrefs`. 188 textes latins changés face à la base d'avant

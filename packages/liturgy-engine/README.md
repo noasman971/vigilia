@@ -6,12 +6,23 @@ Moteur liturgique de Vigilia : calendrier de 1960, composition de la messe et de
 - Pas de types Node dans `tsconfig.json` : le compilateur refuse `process`, `fs` ou le DOM.
 - Une date liturgique sera un jour civil (année, mois, jour), sans heure ni fuseau.
 
-## État en phase 1
+## État
 
-Seules les **conditions de rubriques** sont là, portées depuis `SetupString.pl` de
-[Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT).
-Le code vient du prototype (`socle-liturgique/src/conditions.ts`). Ses noms sont passés en anglais
-en phase 1 (ADR 0007) ; sa logique est inchangée. Le calendrier et la messe arrivent en phase 2.
+Portés depuis `SetupString.pl` de
+[Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT) :
+
+- les **conditions de rubriques** (`src/conditions.ts`). Le code vient du prototype
+  (`socle-liturgique/src/conditions.ts`). Ses noms sont passés en anglais en phase 1 (ADR 0007) ; sa
+  logique est inchangée ;
+- la **lecture des renvois** « @Fichier:Section:substitutions » et leurs **substitutions** à la façon
+  de Perl (`src/text/perl-substitution.ts`). Déplacées de `content-builder` en phase 2 (lot P03,
+  ADR 0008, section 4.5), sans changement : le constructeur de la base s'en sert, le moteur s'en
+  servira pour les renvois gardés.
+
+Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
+
+Garde-fous ESLint (ADR 0008, section 3.7) : ni `Date` (`no-restricted-globals`, `new Date`) ni
+module de Node (`node:*` et noms nus) ; fonctions de 40 lignes au plus dans `src`.
 
 ## API
 
@@ -23,6 +34,11 @@ en phase 1 (ADR 0007) ; sa logique est inchangée. Le calendrier et la messe arr
 | `BLANK_LINE_PATTERN` | Ligne vide pour les conditions (Perl `$blankline_regex`) : rien, des espaces, ou « _ » seul. Elle ferme un bloc « versus » ou « omittitur ». Utilisé par le lecteur de fichiers (`isSingleFixedLine`). |
 | `DEFAULT_RUBRICS_VERSION` | Version des rubriques par défaut : « Rubrics 1960 - 1960 ». |
 | `ConditionTruth`, `ConditionContext` | Types : valeur à trois états ; contexte `{ rubricsVersion?, subjects? }` (sujets connus du jour). |
+| `parseInclusion(line)` | Lit un renvoi « @Fichier:Section:substitutions » (ligne qui commence par « @ »). Rend `{ file?, section?, substitutions? }` ou `null`. |
+| `INCLUSION_PATTERN` | Motif d'un renvoi (Perl `$InclusionRegex`), lu sur une ligne. |
+| `applyInclusionSubstitutions(text, substitutions)` | Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` : `s/motif/remplacement/drapeaux` à la façon de Perl, sélection de lignes (« 2 », « 2-4 », « !2 »). Rend `{ text, rejectedSubstitutions }` ; une expression refusée laisse le texte inchangé. |
+| `substituteLikePerl`, `translatePerlPattern`, `selectLines` | Pièces de la précédente : une substitution, la traduction d'un motif Perl (`$` de fin, `^` avec `/m`, `\w` Unicode ; `null` si non pris en charge), une sélection de lignes. |
+| `Inclusion`, `InclusionSubstitutionResult` | Types des deux fonctions ci-dessus. |
 
 ## Exemple
 
@@ -45,4 +61,5 @@ npm run test -w @vigilia/liturgy-engine
 
 ## Mentions
 
-Algorithme des conditions : Divinum Officium, licence MIT, Copyright (c) 2026 Divinum Officium.
+Algorithme des conditions, lecture des renvois et substitutions : Divinum Officium, licence MIT,
+Copyright (c) 2026 Divinum Officium.

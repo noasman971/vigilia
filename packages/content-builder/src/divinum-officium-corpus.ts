@@ -6,16 +6,22 @@
  *
  * Repris du prototype (socle-liturgique/src/textes.ts), renommé en phase 1. Les noms suivent ceux de
  * SetupString.pl quand il en a. Les substitutions des renvois suivent la sémantique de Perl depuis la
- * comparaison avec le moteur de Divinum Officium (tools/reference, docs/fidelite.md).
+ * comparaison avec le moteur de Divinum Officium (tools/reference, docs/fidelite.md). Leur code est
+ * dans le moteur depuis la phase 2 (`liturgy-engine/src/text/perl-substitution.ts`), qui s'en sert
+ * aussi pour les renvois gardés.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MISSING_REFERENCE_MARKER_PREFIX, PREAMBLE_SECTION_NAME } from '@vigilia/content-schema';
 import {
+  applyInclusionSubstitutions,
   BLANK_LINE_PATTERN,
   CONDITIONAL_PATTERN,
   evaluateCondition,
+  INCLUSION_PATTERN,
+  parseInclusion,
   processConditionalLines,
+  type Inclusion,
 } from '@vigilia/liturgy-engine';
 
 /**
@@ -36,9 +42,6 @@ export type ResolvedSection = {
   /** Vrai si le texte dépend du jour (conditions ou renvois gardés). */
   isDayDependent: boolean;
 };
-
-/** Un renvoi « @Fichier:Section:substitutions », champs absents si omis. */
-type Inclusion = { file?: string; section?: string; substitutions?: string };
 
 /** Cible trouvée d'un renvoi : son domaine, et ses variantes dans l'ordre du fichier. */
 type InclusionTarget = { targetDomain: string; variants: CorpusSection[] };
@@ -63,8 +66,6 @@ const SECTION_HEADER_PATTERN = new RegExp(
   String.raw`^\s*\[([\p{L}\p{N}_ #,:-]+)\](?:\s*${CONDITIONAL_PATTERN})?`,
   'iu',
 );
-/** Renvoi « @Fichier:Section:substitutions » (Perl `$InclusionRegex`). */
-const INCLUSION_PATTERN = /^\s*@([^\n:]+)?(?::([^\n:]+?))?[^\S\n\r]*(?::(.*))?$/;
 /** Profondeur maximale des renvois imbriqués. */
 const MAX_INCLUSION_DEPTH = 12;
 /** Début du nom des sections que `setupstring` ne résout pas dans l'office (SetupString.pl, l. 815). */
@@ -550,293 +551,19 @@ export class DivinumOfficiumCorpus {
   }
 
   /**
-   * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl) :
-   * « s/motif/remplacement/drapeaux » évalué à la façon de Perl, ou sélection de lignes (« 2 »,
-   * « 2-4 », « !2 »). Une expression non reconnue va dans `rejectedSubstitutions` et le texte reste
-   * inchangé.
+   * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl), par
+   * `applyInclusionSubstitutions` du moteur : « s/motif/remplacement/drapeaux » évalué à la façon de
+   * Perl, ou sélection de lignes (« 2 », « 2-4 », « !2 »). Une expression non reconnue va dans
+   * `rejectedSubstitutions` et le texte reste inchangé.
    * @param text Texte visé, terminé par un saut de ligne comme dans Perl : `$` et `.` en dépendent.
    * @param substitutions Partie « substitutions » du renvoi, vide s'il n'y en a pas.
    * @returns Le texte substitué. Il peut avoir perdu son saut de ligne final.
    */
   applySubstitutions(text: string, substitutions: string): string {
-    for (const group of substitutions.matchAll(SUBSTITUTION_PATTERN)) {
-      if (group[5]) {
-        text = selectLines(text, group[4] === '!', +group[5], group[6] === undefined ? undefined : +group[6]);
-        continue;
-      }
-      const substitutedText = substituteLikePerl(text, group[1]!, group[2]!, group[3]!);
-      if (substitutedText === null) this.rejectedSubstitutions.add(group[0]);
-      else text = substitutedText;
-    }
-    return text;
+    const result = applyInclusionSubstitutions(text, substitutions);
+    for (const substitution of result.rejectedSubstitutions) this.rejectedSubstitutions.add(substitution);
+    return result.text;
   }
-}
-
-/** Substitution « s/motif/remplacement/drapeaux » ou sélection de lignes (Perl `do_inclusion_substitutions`). */
-const SUBSTITUTION_PATTERN = /s\/([^/]*)\/([^/]*)\/([gism]*)|(!?)(\d+)(?:-(\d+))?/g;
-/**
- * `\w` de Perl sur du texte Unicode (`\p{Word}`) : lettres et autres alphabétiques, marques, chiffres
- * décimaux, ponctuation de liaison et contrôles de jonction. Le `\w` de JavaScript s'arrête à l'ASCII.
- */
-const PERL_WORD_CHARACTERS = String.raw`\p{Alphabetic}\p{M}\p{Nd}\p{Pc}\p{Join_Control}`;
-/** Caractères de syntaxe des expressions JavaScript : un échappement devant eux est gardé. */
-const REGEXP_SYNTAX_CHARACTERS = new Set([...'^$\\.*+?()[]{}|/']);
-/** Échappements gardés tels quels : classes et caractères de contrôle, communs à Perl et JavaScript. */
-const SHARED_ESCAPES = new Set([...'dDsSntrf']);
-/** Caractères de contrôle d'un remplacement Perl (chaîne entre guillemets). */
-const REPLACEMENT_ESCAPES: Record<string, string> = { n: '\n', t: '\t', r: '\r', f: '\f' };
-
-/**
- * Sélection de lignes de Perl : `split(/\n/)`, qui ôte les champs vides de fin, puis `splice`, puis
- * `join("\n") . "\n"`.
- * @param firstLine Numéro de la première ligne, à partir de 1.
- * @param lastLine Numéro de la dernière ligne ; une seule ligne si absent.
- */
-function selectLines(text: string, isExcluding: boolean, firstLine: number, lastLine?: number): string {
-  const lines = text.split('\n');
-  while (lines.length && lines.at(-1) === '') lines.pop();
-  const start = firstLine - 1;
-  const selectedLines = lines.splice(start, lastLine === undefined ? 1 : lastLine - start);
-  return `${(isExcluding ? lines : selectedLines).join('\n')}\n`;
-}
-
-/**
- * Évalue `s/motif/remplacement/drapeaux` comme Perl.
- * @returns Le texte substitué, ou `null` si le motif ou le remplacement n'est pas reconnu.
- */
-function substituteLikePerl(
-  text: string,
-  pattern: string,
-  replacement: string,
-  flags: string,
-): string | null {
-  const translatedPattern = translatePerlPattern(pattern, flags.includes('m'));
-  const replacementParts = parsePerlReplacement(replacement);
-  if (translatedPattern === null || replacementParts === null) return null;
-  let expression: RegExp;
-  try {
-    expression = new RegExp(translatedPattern, `${flags}u`);
-  } catch {
-    return null;
-  }
-  return text.replace(expression, (...replaceArguments: unknown[]) => {
-    // Arguments : correspondance, groupes, puis la position (un nombre).
-    const positionIndex = replaceArguments.findIndex((argument) => typeof argument === 'number');
-    return buildPerlReplacement(replacementParts, replaceArguments.slice(0, positionIndex));
-  });
-}
-
-/** État de la traduction d'un motif : caractères, position, classe ouverte, texte produit. */
-type PatternTranslation = {
-  characters: string[];
-  index: number;
-  isInClass: boolean;
-  isMultiline: boolean;
-  translated: string;
-};
-
-/**
- * Traduit un motif Perl en motif JavaScript (drapeau `u`). Ce qui diffère :
- * - `$` sans `/m` vaut aussi avant un saut de ligne final : `(?=\n?$)` ;
- * - `^` avec `/m` ne vaut pas après un saut de ligne final ;
- * - `\w` et `\W` couvrent l'Unicode ;
- * - un échappement devant une ponctuation donne la ponctuation (`\,` donne `,`) ;
- * - une accolade qui n'ouvre pas un quantificateur est littérale.
- * @returns Le motif traduit, ou `null` pour ce qui n'est pas pris en charge (interpolation de
- * variable, `\b`, `\A`, `\z`, classes POSIX…).
- */
-function translatePerlPattern(pattern: string, isMultiline: boolean): string | null {
-  const state: PatternTranslation = {
-    characters: [...pattern],
-    index: 0,
-    isInClass: false,
-    isMultiline,
-    translated: '',
-  };
-  for (; state.index < state.characters.length; state.index++) {
-    const character = state.characters[state.index]!;
-    const isTranslated =
-      character === '\\'
-        ? translateBackslash(state)
-        : state.isInClass
-          ? translateClassCharacter(state, character)
-          : translatePatternCharacter(state, character);
-    if (!isTranslated) return null;
-  }
-  return state.isInClass ? null : state.translated;
-}
-
-/** Traduit un échappement (« \w », « \, », « \p{L} »…). @returns `false` s'il n'est pas pris en charge. */
-function translateBackslash(state: PatternTranslation): boolean {
-  const nextCharacter = state.characters[state.index + 1] ?? '';
-  state.index++;
-  if (nextCharacter === 'p' || nextCharacter === 'P') return translateUnicodeProperty(state, nextCharacter);
-  const escape = translatePerlEscape(nextCharacter, state.isInClass);
-  if (escape === null) return false;
-  state.translated += escape;
-  return true;
-}
-
-/** Propriété Unicode : « \p{L} » ou « \pL ». `state.index` est sur le « p ». */
-function translateUnicodeProperty(state: PatternTranslation, letter: string): boolean {
-  const { characters, index } = state;
-  const propertyEnd = characters[index + 1] === '{' ? characters.indexOf('}', index) : index + 1;
-  const property = characters.slice(index + 1, propertyEnd + 1).join('');
-  if (propertyEnd < 0 || !/^(?:\{[\p{L}_=]+\}|\p{L})$/u.test(property)) return false;
-  state.translated += `\\${letter}${property.startsWith('{') ? property : `{${property}}`}`;
-  state.index = propertyEnd;
-  return true;
-}
-
-/** Caractère dans une classe « […] ». @returns `false` pour une classe POSIX. */
-function translateClassCharacter(state: PatternTranslation, character: string): boolean {
-  if (character === '[' && state.characters[state.index + 1] === ':') return false;
-  state.translated += character === '[' ? '\\[' : character;
-  if (character === ']') state.isInClass = false;
-  return true;
-}
-
-/** Ouvre une classe ; « ] » juste après « [ » ou « [^ » est littéral en Perl. */
-function openCharacterClass(state: PatternTranslation): void {
-  state.isInClass = true;
-  state.translated += '[';
-  if (state.characters[state.index + 1] === '^') {
-    state.translated += '^';
-    state.index++;
-  }
-  if (state.characters[state.index + 1] === ']') {
-    state.translated += '\\]';
-    state.index++;
-  }
-}
-
-/** Accolade : quantificateur « {n,m} » gardé, sinon accolade littérale. */
-function translateOpeningBrace(state: PatternTranslation): void {
-  const quantifier = /^\{\d+(?:,\d*)?\}/.exec(state.characters.slice(state.index).join(''))?.[0];
-  state.translated += quantifier ?? '\\{';
-  if (quantifier) state.index += quantifier.length - 1;
-}
-
-/** Caractère hors d'une classe. @returns `false` pour une variable interpolée ou un groupe inconnu. */
-function translatePatternCharacter(state: PatternTranslation, character: string): boolean {
-  const nextCharacter = state.characters[state.index + 1] ?? '';
-  switch (character) {
-    case '[':
-      openCharacterClass(state);
-      return true;
-    case ']':
-    case '}':
-      state.translated += `\\${character}`;
-      return true;
-    case '{':
-      translateOpeningBrace(state);
-      return true;
-    case '$':
-      // Ailleurs qu'en fin de motif ou de groupe, Perl lirait une variable.
-      if (nextCharacter !== '' && nextCharacter !== ')' && nextCharacter !== '|') return false;
-      state.translated += state.isMultiline ? '$' : String.raw`(?=\n?$)`;
-      return true;
-    case '^':
-      state.translated += state.isMultiline ? String.raw`(?:(?<![\s\S])|(?<=\n)(?=[\s\S]))` : '^';
-      return true;
-    case '@':
-      // « @nom » serait un tableau interpolé.
-      if (/^[A-Za-z_{:$]$/.test(nextCharacter)) return false;
-      state.translated += character;
-      return true;
-    case '(': {
-      const groupStart = state.characters.slice(state.index + 1, state.index + 4).join('');
-      if (groupStart.startsWith('?') && !/^\?(?::|=|!|<[=!]|<[A-Za-z])/.test(groupStart)) return false;
-      state.translated += character;
-      return true;
-    }
-    default:
-      state.translated += character;
-      return true;
-  }
-}
-
-/** Traduit l'échappement `\c` d'un motif Perl, ou renvoie `null` s'il n'est pas pris en charge. */
-function translatePerlEscape(character: string, isInClass: boolean): string | null {
-  if (character === 'w') return isInClass ? PERL_WORD_CHARACTERS : `[${PERL_WORD_CHARACTERS}]`;
-  if (character === 'W') return isInClass ? null : `[^${PERL_WORD_CHARACTERS}]`;
-  if (SHARED_ESCAPES.has(character)) return `\\${character}`;
-  // Référence arrière (\1 à \9), hors d'une classe où Perl lirait un caractère octal.
-  if (/^[1-9]$/.test(character)) return isInClass ? null : `\\${character}`;
-  if (!character || /^[A-Za-z0-9]$/.test(character)) return null;
-  const isSyntaxCharacter = REGEXP_SYNTAX_CHARACTERS.has(character) || (isInClass && character === '-');
-  return isSyntaxCharacter ? `\\${character}` : character;
-}
-
-/** Morceau d'un remplacement Perl : texte, groupe capturé (0 pour `$&`) ou changement de casse. */
-type ReplacementPart =
-  | { kind: 'text'; text: string }
-  | { kind: 'capture'; captureIndex: number }
-  | { kind: 'case'; operator: string };
-
-/**
- * Découpe un remplacement Perl, lu comme une chaîne entre guillemets : `$1`, `\1`, `$&`, `\n`, `\t`,
- * `\L`, `\U`, `\E`, `\l`, `\u`, ponctuation échappée.
- * @returns Les morceaux, ou `null` pour une variable interpolée ou un échappement inconnu.
- */
-function parsePerlReplacement(replacement: string): ReplacementPart[] | null {
-  const characters = [...replacement];
-  const parts: ReplacementPart[] = [];
-  for (let index = 0; index < characters.length; index++) {
-    const character = characters[index]!;
-    const nextCharacter = characters[index + 1] ?? '';
-    if (character === '\\') {
-      index++;
-      if (/^[1-9]$/.test(nextCharacter)) parts.push({ kind: 'capture', captureIndex: +nextCharacter });
-      else if (/^[LUElu]$/.test(nextCharacter)) parts.push({ kind: 'case', operator: nextCharacter });
-      else if (Object.hasOwn(REPLACEMENT_ESCAPES, nextCharacter))
-        parts.push({ kind: 'text', text: REPLACEMENT_ESCAPES[nextCharacter]! });
-      else if (!nextCharacter || /^[A-Za-z0-9]$/.test(nextCharacter)) return null;
-      else parts.push({ kind: 'text', text: nextCharacter });
-      continue;
-    }
-    if (character === '$') {
-      const captureNumber = /^(?:[1-9]\d*|&)/.exec(characters.slice(index + 1).join(''))?.[0];
-      if (!captureNumber) return null;
-      parts.push({ kind: 'capture', captureIndex: captureNumber === '&' ? 0 : +captureNumber });
-      index += captureNumber.length;
-      continue;
-    }
-    if (character === '@' && /^[A-Za-z_{:$]$/.test(nextCharacter)) return null;
-    parts.push({ kind: 'text', text: character });
-  }
-  return parts;
-}
-
-/**
- * Construit le remplacement : `\L` et `\U` jusqu'à `\E`, `\l` et `\u` sur le caractère suivant,
- * même s'il vient d'un groupe plus loin (Perl compile « \u$1x » en `ucfirst($1 . "x")`).
- * @param captures Correspondance entière, puis les groupes ; un groupe absent vaut « ».
- */
-function buildPerlReplacement(parts: ReplacementPart[], captures: unknown[]): string {
-  let caseMode = '',
-    nextCharacterCase = '',
-    replacement = '';
-  for (const part of parts) {
-    if (part.kind === 'case') {
-      if (part.operator === 'l' || part.operator === 'u') nextCharacterCase = part.operator;
-      else caseMode = part.operator === 'E' ? '' : part.operator;
-      continue;
-    }
-    const capture = part.kind === 'capture' ? captures[part.captureIndex] : part.text;
-    let value = typeof capture === 'string' ? capture : '';
-    if (caseMode === 'L') value = value.toLowerCase();
-    if (caseMode === 'U') value = value.toUpperCase();
-    if (nextCharacterCase && value) {
-      const [firstCharacter = '', ...otherCharacters] = value;
-      value =
-        (nextCharacterCase === 'u' ? firstCharacter.toUpperCase() : firstCharacter.toLowerCase()) +
-        otherCharacters.join('');
-      nextCharacterCase = '';
-    }
-    replacement += value;
-  }
-  return replacement;
 }
 
 /**
@@ -917,17 +644,6 @@ function isSingleFixedLine(resolved: ResolvedSection): boolean {
   if (BLANK_LINE_PATTERN.test(line)) return false;
   const processed = processConditionalLines([line]);
   return !processed.isDayDependent && processed.lines.length === 1 && processed.lines[0] === line;
-}
-
-/**
- * Lit un renvoi « @Fichier:Section:substitutions » (Perl `$InclusionRegex`).
- * @param line Ligne d'une section.
- * @returns Les champs du renvoi, ou `null` si la ligne n'en est pas un.
- */
-function parseInclusion(line: string): Inclusion | null {
-  const match = line.startsWith('@') ? INCLUSION_PATTERN.exec(line) : null;
-  if (!match) return null;
-  return { file: match[1], section: match[2], substitutions: match[3] };
 }
 
 /**

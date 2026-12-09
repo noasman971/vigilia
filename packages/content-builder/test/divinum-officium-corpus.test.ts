@@ -587,50 +587,10 @@ describe('commun pascal (C1, C2, C3 → C1p, C2p, C3p dans l’office)', () => {
   });
 });
 
-describe('applySubstitutions, à la façon de Perl', () => {
+// La sémantique de Perl des substitutions est testée dans le moteur
+// (packages/liturgy-engine/test/text/perl-substitution.test.ts). Ici : ce que le corpus en garde.
+describe('applySubstitutions : substitutions refusées notées par le corpus', () => {
   const substitute = (text: string, substitutions: string) => corpus.applySubstitutions(text, substitutions);
-
-  test('« $ » sans /m vaut aussi avant le saut de ligne final', () => {
-    expect(substitute('alpha\nbeta\n', 's/$/!/')).toBe('alpha\nbeta!\n');
-    expect(substitute('alpha\nbeta\n', 's/$/!/g')).toBe('alpha\nbeta!\n!');
-    expect(substitute('alpha, beta\n', 's/\\, be.*a\\s$//')).toBe('alpha');
-  });
-
-  test('« $ » et « ^ » avec /m : pas de ligne de plus après le saut de ligne final pour « ^ »', () => {
-    expect(substitute('alpha\nbeta\n', 's/$/_/gm')).toBe('alpha_\nbeta_\n_');
-    expect(substitute('alpha\nbeta\n', 's/^/> /gm')).toBe('> alpha\n> beta\n');
-  });
-
-  test('« . » avec /s emporte le saut de ligne final', () => {
-    expect(substitute('alpha\nbeta\n', 's/\\nbeta.*//s')).toBe('alpha');
-  });
-
-  test('« \\w » couvre les lettres accentuées', () => {
-    expect(substitute('ánima, cetera\n', 's/\\w+\\, //')).toBe('cetera\n');
-    expect(substitute('ánima cetera\n', 's/[\\w]+ //')).toBe('cetera\n');
-  });
-
-  test('ponctuation échappée, accolade littérale, propriété Unicode', () => {
-    expect(substitute('alpha, beta\n', 's/\\,/;/')).toBe('alpha; beta\n');
-    expect(substitute('alpha {x}\n', 's/{x}/y/')).toBe('alpha y\n');
-    expect(substitute('alpha\n', 's/\\p{L}{2}/AL/')).toBe('ALpha\n');
-    expect(substitute('alpha\n', 's/\\pL/A/')).toBe('Alpha\n');
-  });
-
-  test('remplacement : groupes, « $& », « \\n », casse (\\l, \\u, \\L, \\U, \\E), « \\$ »', () => {
-    expect(substitute('Unum X Duo\n', 's/ X (.)/, \\l$1/')).toBe('Unum, duo\n');
-    expect(substitute('unum duo\n', 's/(\\w+) (\\w+)/\\u$2 \\1/')).toBe('Duo unum\n');
-    expect(substitute('alpha beta\n', 's/beta/[$&]/')).toBe('alpha [beta]\n');
-    expect(substitute('alpha BETA\n', 's/(BETA)/\\L$1\\E!/')).toBe('alpha beta!\n');
-    expect(substitute('alpha beta\n', 's/(beta)/\\U$1/')).toBe('alpha BETA\n');
-    expect(substitute('alpha beta\n', 's/ beta/\\n\\$Beta/')).toBe('alpha\n$Beta\n');
-  });
-
-  test('sélection de lignes : « 2-3 », « !2 », champs vides de fin ôtés comme split de Perl', () => {
-    expect(substitute('a\nb\nc\nd\n', '2-3')).toBe('b\nc\n');
-    expect(substitute('a\nb\nc\nd\n', '!2')).toBe('a\nc\nd\n');
-    expect(substitute('a\nb\n\n\n', '!1')).toBe('b\n');
-  });
 
   test('motif ou remplacement non pris en charge : texte inchangé, noté dans rejectedSubstitutions', () => {
     expect(substitute('alpha beta\n', 's/a\\bb//')).toBe('alpha beta\n');

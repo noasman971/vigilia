@@ -44,7 +44,7 @@ vigilia/
 
 | Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` |
 | `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 1 |
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` (types) | Types et interface `ContentReader` au schéma version 1, sans implémentation |
@@ -67,7 +67,7 @@ Chaque README de paquet détaille son API.
 | 2. Récupérer | `npm run contenu:sources` (`src/fetch-divinum-officium.ts`) | Copie superficielle, partielle et sparse dans `.cache/divinum-officium` : dossiers publics seulement ; `-- --prive` ajoute le français. Rien à faire si la copie est prête ; complétée par `git sparse-checkout add` s'il manque un dossier. Refus si elle est à un autre commit ou modifiée à la main | Fait |
 | 3. Lire les droits | `content/sources/*.json`, validées par `content-schema` | Une fiche invalide arrête tout | Fait |
 | 4. Filtrer les sources | Liste blanche `libre`, `licence_ouverte` | Le français (`a_clarifier`) reste hors de la base publique | Fait |
-| 5. Lire et résoudre | `DivinumOfficiumCorpus` (`src/divinum-officium-corpus.ts`) | Sections, héritages, renvois `@Fichier:Section:substitutions` selon la sémantique de Perl. Conditions tranchées pour 1960 par `evaluateCondition` et `processConditionalLines` ; ce qui dépend du jour reste brut | Fait |
+| 5. Lire et résoudre | `DivinumOfficiumCorpus` (`src/divinum-officium-corpus.ts`) | Sections, héritages, renvois `@Fichier:Section:substitutions` selon la sémantique de Perl (substitutions : `applyInclusionSubstitutions` du moteur). Conditions tranchées pour 1960 par `evaluateCondition` et `processConditionalLines` ; ce qui dépend du jour reste brut | Fait |
 | 6. Trier | `src/content-exclusions.ts`, règles `exclusions` de `divinum-officium.json` | 321 lignes latines écartées, chacune par une règle nommée | Fait |
 | 7. Écrire | `buildContentDatabase` (`src/content-database-builder.ts`), lancé par `npm run contenu` ou `contenu:construire` | `content/build/public.sqlite` et `public-report.json` ; avec `-- --prive`, `content/private/prive.sqlite` | Fait |
 | 8. Contrôler | `npm run verifier-droits`, `npm run test:contenu` | Échec si un texte, un média, une base ou une licence de dépendance viole les règles ; schéma, empreinte, exclusions et contrôle de langue de la base publique | Fait |
