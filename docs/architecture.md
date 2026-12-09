@@ -38,7 +38,8 @@ vigilia/
   main dans ce dossier prend `--no-lazy-fetch` : sinon, lire un fichier absent de la copie le
   télécharge depuis GitHub sans prévenir.
 - `.cache/reference/` : les bases de la phase 0 (`public-phase-0.sqlite`, `prive-phase-0.sqlite`,
-  gardées pour comparer, à ne pas supprimer) et les rapports de `tools/reference`.
+  gardées pour comparer, à ne pas supprimer) et les rapports de `tools/reference` ; depuis la
+  phase 2, l'oracle du calendrier et de la messe dans `.cache/reference/liturgy/oracle/`.
 
 ## Paquets
 
@@ -49,7 +50,7 @@ vigilia/
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` (types) | Types et interface `ContentReader` au schéma version 1, sans implémentation |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | rien | Affiche l'aide ; `day` et `mass` répondent « phase 2 » |
-| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `zod` | Scripts `contenu:comparer` et `contenu:non-regression` |
+| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2 (lot P01), `liturgie:oracle` |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
@@ -97,9 +98,14 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
   (`compareContentDatabases`), qui lit aussi le schéma 0 de la phase 0.
 - Rapports dans `.cache/reference/` : ils contiennent des textes, ils ne sont jamais versionnés.
 - Perl : celui du PATH, ou, sous Windows, celui de Git pour Windows (trouvé par `git --exec-path`).
+- `liturgie:oracle` (phase 2) : `perl/liturgy-oracle.pl` fait calculer à Divinum Officium chaque jour
+  de l'office (Laudes) et chaque messe, avec les propres sur demande ; `perl/transfer-tables.pl` rend
+  ses tables de transfert de 1960. Un processus Perl par (année, sortie), lu en flux, graine des
+  hachages fixée, cache par manifeste, empreintes sans texte. Sorties dans
+  `.cache/reference/liturgy/oracle/`, jamais versionnées.
 
-Détail : `tools/reference/README.md` et [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md),
-sections 6 et 7.
+Détail : `tools/reference/README.md`, [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md),
+sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 8.
 
 ## TypeScript et exécution
 

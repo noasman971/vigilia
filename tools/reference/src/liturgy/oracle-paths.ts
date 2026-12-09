@@ -1,0 +1,49 @@
+/**
+ * Chemins de l'oracle du calendrier et de la messe (ADR 0008, sections 8.1 et 8.2).
+ *
+ * Les sorties contiennent des textes : elles restent sous `.cache/reference/liturgy/oracle/`, jamais
+ * versionnées, jamais en artefact de CI.
+ */
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { REFERENCE_CACHE_DIRECTORY } from '../paths.ts';
+import type { OracleOutputKind } from './oracle-line.ts';
+
+/** Script Perl qui interroge le moteur de Divinum Officium, jour par jour. */
+export const LITURGY_ORACLE_SCRIPT_PATH = fileURLToPath(
+  new URL('../../perl/liturgy-oracle.pl', import.meta.url),
+);
+
+/** Script Perl qui rend les tables de transfert de 1960. */
+export const TRANSFER_TABLES_SCRIPT_PATH = fileURLToPath(
+  new URL('../../perl/transfer-tables.pl', import.meta.url),
+);
+
+/** Code qui lit les lignes 1960 de `Tabulae/Tempora/Generale.txt` (son empreinte entre au manifeste). */
+export const TEMPORAL_SUBSTITUTIONS_CODE_PATH = fileURLToPath(
+  new URL('./temporal-substitutions-1960.ts', import.meta.url),
+);
+
+/** Dossier des sorties de l'oracle, ignoré par Git. */
+export const DEFAULT_ORACLE_OUTPUT_DIRECTORY = join(REFERENCE_CACHE_DIRECTORY, 'liturgy', 'oracle');
+
+/** Nom du manifeste, dans le dossier des sorties. */
+export const ORACLE_MANIFEST_FILE_NAME = 'oracle-manifest.json';
+
+/** Nom du fichier des empreintes par ligne, dans le dossier des sorties. */
+export const ORACLE_LINE_FINGERPRINTS_FILE_NAME = 'oracle-line-fingerprints.json';
+
+/** Nom des tables de transfert, dans le dossier des sorties. */
+export const TRANSFER_TABLES_FILE_NAME = 'transfer-tables.json';
+
+/** Nom des substitutions du temporal, dans le dossier des sorties. */
+export const TEMPORAL_SUBSTITUTIONS_FILE_NAME = 'temporal-substitutions-1960.json';
+
+/**
+ * Nom d'une sortie annuelle de l'oracle.
+ * @param kind Office, messe ou propres.
+ * @param year Année civile.
+ */
+export function describeOracleOutputFileName(kind: OracleOutputKind, year: number): string {
+  return `${kind}-${year}.jsonl`;
+}

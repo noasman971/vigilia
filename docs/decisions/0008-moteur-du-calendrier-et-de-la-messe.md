@@ -1129,6 +1129,20 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
 - L'outil de l'oracle lit aussi les lignes 1960 de `Tabulae/Tempora/Generale.txt` dans la copie
   (`temporal-substitutions-1960.json`, sous `.cache`) : elles bornent la garde « base au schéma 1 »
   (`pendingR1`, section 4.4) et servent au contrôle croisé de la table de P06.
+- **Fait au lot P01** (9 décembre 2026) : `liturgy-oracle.pl`, `transfer-tables.pl`,
+  `tools/reference/src/liturgy/` (lanceur, lignes validées par zod, manifeste, empreintes, lignes
+  1960 de `Generale.txt`), script `liturgie:oracle` ; détail dans `tools/reference/README.md`.
+  Mesuré (**vérifié**, Windows, Perl 5.38.2 de Git pour Windows, 12 processus) : 2020-2050 avec les
+  propres en 217 s sans cache (243 et 297 s sur une machine chargée) ; 11 323 jours, 11 592
+  messes, 162 288 sections ; jours 13,2 Mo,
+  propres 111,5 Mo (format différent des prototypes : à ne pas comparer aux 24 et 86 Mo du tableau
+  des mesures) ; diagnostics à 0 ; deux exécutions sans cache identiques à l'octet (sorties,
+  manifeste, empreintes), la troisième ne recalcule rien ; 70 tables de transfert (376 lignes) ; 25
+  remplacements du temporal ; empreintes de l'annexe : 35 sur 35. Précisions : champs nommés
+  `classLabel`, `preface`, `communicantes` (`class`, `prefatio`, `prefatioKey`, `communicantesKey`
+  des prototypes) ; une 14e section des propres, `Communicantes` ; la clé de cache compte aussi
+  `temporal-substitutions-1960.ts` ; empreintes par unité (date, sortie, messe) dans
+  `oracle-line-fingerprints.json`, 16 caractères du sha256.
 
 ### 8.3 Jour comparable et clés
 
@@ -1262,7 +1276,10 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
   elle ne devrait jamais rendre, car `$transfer{$key}` y cherche un nom de fichier du temporal dans un
   hachage hors de portée de la boucle précédente (commentaire « TODO » de DO, l. 274-282) ; **supposé**.
   P01 le vérifie par un diagnostic (`diagnostic\ttransfered-tempora-return\t<n>`, attendu 0 sur
-  2020-2050).
+  2020-2050). Mesuré au lot P01 : 0 sur 2020-2050, pour 41 565 appels (office et messe). Le
+  diagnostic compte les appels où le hachage `%transfer` du paquet n'est pas vide, seule condition
+  pour que la boucle rende : borne haute, exacte à 0 (**vérifié**). Ce hachage n'est jamais rempli :
+  dans `Dir`, seuls `my %transfer` (l. 256) et `my @transfer` (l. 164) portent ce nom.
 - Le manifeste de l'oracle note l'empreinte de chaque (domaine, année) et la plateforme.
 - Première exécution en CI (P02) : le job écrit ces empreintes dans son journal (sans texte).
   - Égales à celles de Windows : elles entrent dans `oracleFingerprints` ; `--check` les contrôle sur
@@ -1560,14 +1577,16 @@ l'aide de DO et dans le registre) :
   Relu à la seconde relecture (même jour) : texte de CR n. 98 ; jours empêchés de S. Joseph et de
   l'Annonciation en 2035 et 2046 (sortie des prototypes : 19 et 25 mars) ; CR n. 16, 17, 19, 69, 78, 91, 108, 111-113 et
   482-498, lus pour les recommandations du registre ; `Date` l. 195-250 et `SS` l. 885.
+  Au lot P01 (9 décembre 2026) : empreintes de l'annexe retrouvées par l'oracle réécrit (35 sur 35) ;
+  second parcours de `%transfer` dans `transfered()` jamais pris sur 2020-2050 (section 8.9) ;
+  sorties de l'oracle identiques d'une exécution à l'autre sous Windows.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
   - rapport entre `node --jitless` et un téléphone ;
   - lectures des rubriques marquées « supposée » (T7, T8) ;
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
-  - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire ;
-  - second parcours de `%transfer` dans `transfered()` sans effet sur la sortie (section 8.9).
+  - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même ; options autres que `do` (aucune n'est encore
   codée ; les nombres « à mesurer » de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
   la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050 ; performance
