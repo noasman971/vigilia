@@ -55,6 +55,25 @@ describe('applyInclusionSubstitutions, à la façon de Perl', () => {
     expect(substitute('a\nb\nc\nd\n', '!2')).toBe('a\nc\nd\n');
     expect(substitute('a\nb\n\n\n', '!1')).toBe('b\n');
   });
+
+  // Résultats relevés le 9 décembre 2026 avec do_inclusion_substitutions recopiée de SetupString.pl
+  // (l. 491-505) et le Perl de Git pour Windows.
+  test('sélection à longueur négative : splice de Perl laisse autant de lignes à la fin', () => {
+    const text = 'a\nb\nc\nd\ne\n';
+    expect(substitute(text, '3-1')).toBe('c\nd\n');
+    expect(substitute(text, '4-2')).toBe('d\n');
+    expect(substitute(text, '!4-2')).toBe('a\nb\nc\ne\n');
+    expect(substitute(text, '3-2')).toBe('\n');
+    expect(substitute(text, '9-1')).toBe('\n');
+  });
+
+  test('fin « 0 » : fausse pour Perl, une seule ligne ; « 00 » est vraie', () => {
+    const text = 'a\nb\nc\nd\ne\n';
+    expect(substitute(text, '2-0')).toBe('b\n');
+    expect(substitute(text, '1-0')).toBe('a\n');
+    expect(substitute(text, '!2-0')).toBe('a\nc\nd\ne\n');
+    expect(substitute(text, '2-00')).toBe('b\nc\nd\n');
+  });
 });
 
 describe('applyInclusionSubstitutions : expressions refusées', () => {
@@ -69,6 +88,20 @@ describe('applyInclusionSubstitutions : expressions refusées', () => {
     expect(applyInclusionSubstitutions('alpha beta\n', 's/(?i)beta//').rejectedSubstitutions).toEqual([
       's/(?i)beta//',
     ]);
+  });
+
+  test('sélection qui commence à la ligne 0 : refusée, texte inchangé', () => {
+    // Perl passerait dans la branche s/// sans motif et ôterait le premier nombre (« a1 » → « a »).
+    for (const selection of ['0', '!0', '0-2', '00', '00-1']) {
+      expect(applyInclusionSubstitutions('a1\nb\n', selection)).toEqual({
+        text: 'a1\nb\n',
+        rejectedSubstitutions: [selection],
+      });
+    }
+    expect(applyInclusionSubstitutions('a\nb\n', '0 2')).toEqual({
+      text: 'b\n',
+      rejectedSubstitutions: ['0'],
+    });
   });
 
   test('les autres expressions du renvoi s’appliquent dans l’ordre', () => {
@@ -130,6 +163,9 @@ describe('fonctions exportées pour le moteur', () => {
   test('selectLines et substituteLikePerl', () => {
     expect(selectLines('a\nb\nc\n', false, 2)).toBe('b\n');
     expect(selectLines('a\nb\nc\n', true, 1, 2)).toBe('c\n');
+    expect(selectLines('a\nb\nc\nd\ne\n', false, 4, 2)).toBe('d\n');
+    expect(() => selectLines('a\n', false, 0)).toThrow(RangeError);
+    expect(() => selectLines('a\n', false, 1.5)).toThrow(RangeError);
     expect(substituteLikePerl('alpha beta\n', 'beta', 'gamma', '')).toBe('alpha gamma\n');
     expect(substituteLikePerl('alpha beta\n', 'beta', '$nomen', '')).toBeNull();
   });

@@ -142,8 +142,11 @@ ordinaire de la messe 108 / 108, prières communes 266 / 266, appendice 23 / 23.
 ## Écarts et classement
 
 Dix écarts sur la base de la phase 0 et sur la nouvelle base avant correction. Sept venaient de notre
-lecture des substitutions de renvoi (`@Fichier:Section:s/…/…/`), qui ne suivait pas Perl. Ils sont
-corrigés dans `packages/content-builder/src/divinum-officium-corpus.ts`, avec des tests.
+lecture des substitutions de renvoi (`@Fichier:Section:s/…/…/`), qui ne suivait pas Perl. Ils ont été
+corrigés dans `packages/content-builder/src/divinum-officium-corpus.ts`, avec des tests. Depuis le lot
+P03 de la phase 2, ce code et ses tests de la sémantique de Perl sont dans le moteur :
+`packages/liturgy-engine/src/text/perl-substitution.ts` et
+`packages/liturgy-engine/test/text/perl-substitution.test.ts` (le constructeur les importe).
 
 | Clé | Cause | Classement | État |
 |---|---|---|---|
@@ -205,6 +208,34 @@ phase 2, l'app n'aurait aucun texte ces jours-là.
 - 55 changés seulement par des espaces de fin de ligne (53 du martyrologe, 2 du sanctoral) : Divinum
   Officium les garde dans un texte inclus ; l'ancien code les retirait.
 - Base privée : 19 730 textes français, 0 changé. 0 substitution refusée dans les deux bases.
+
+### Sélection de lignes (relecture du lot P03, 9 décembre 2026)
+
+Une sélection de lignes (`@Fichier:Section:2-4`) s'écartait de Perl (`do_inclusion_substitutions`,
+`SetupString.pl` l. 494-500) dans trois formes :
+
+| Forme | Perl | Ancien code | Maintenant |
+|---|---|---|---|
+| Longueur négative (« 4-2 », « 3-1 ») | `splice` laisse autant de lignes à la fin : « 4-2 » sur 5 lignes donne la 4e | rien | comme Perl |
+| Fin « 0 » (« 2-0 ») | « 0 » est faux : une seule ligne | rien | comme Perl |
+| Début « 0 » (« 0 », « !0 », « 0-2 ») | « 0 » est faux : branche `s///` sans motif, qui reprend le dernier motif réussi (celui qui lit les substitutions) et ôte le premier nombre du texte | la dernière ligne | refusé, noté dans `rejectedSubstitutions` |
+
+« 00 », vrai pour Perl, vise la dernière ligne (Perl meurt sur un texte vide) : refusé aussi. Un test
+par forme dans `perl-substitution.test.ts`.
+
+Vérifié le 9 décembre 2026 (scripts jetables, sous-routine de Perl recopiée, Perl de Git pour
+Windows) :
+
+- grille de 480 sélections (début 1 à 14 ; fin absente, « 0 », « 00 », 0 à 14 ; avec et sans « ! »)
+  sur 7 textes de 0 à 12 lignes : 3 360 cas, 0 écart avec Perl (l'ancien code : 143) ;
+- copie de Divinum Officium (commit `12159e71…`), `horas` et `missa`, toutes langues, renvois cherchés
+  partout sur la ligne : 7 732 fichiers, 7 944 renvois à substitutions, 4 020 sélections. Aucune des
+  trois formes : l'écart était latent ;
+- bases reconstruites : 0 `changed` (36 661 textes publics, 56 391 privés), empreintes inchangées,
+  0 substitution refusée.
+
+Vu en passant, non corrigé : `\p{l}` (propriété Unicode en minuscules) est accepté par Perl et refusé
+par JavaScript. Seul cas : `horas/Latin/TemporaOP/Pent01-2.txt`, hors des dossiers lus. Sans effet.
 
 ### Renvois gardés (relecture du 4 décembre)
 

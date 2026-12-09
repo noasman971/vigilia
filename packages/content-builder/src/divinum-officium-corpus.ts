@@ -553,8 +553,8 @@ export class DivinumOfficiumCorpus {
   /**
    * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl), par
    * `applyInclusionSubstitutions` du moteur : « s/motif/remplacement/drapeaux » évalué à la façon de
-   * Perl, ou sélection de lignes (« 2 », « 2-4 », « !2 »). Une expression non reconnue va dans
-   * `rejectedSubstitutions` et le texte reste inchangé.
+   * Perl, ou sélection de lignes (« 2 », « 2-4 », « !2 »). Une expression non reconnue, ou une
+   * sélection qui commence à la ligne 0, va dans `rejectedSubstitutions` et le texte reste inchangé.
    * @param text Texte visé, terminé par un saut de ligne comme dans Perl : `$` et `.` en dépendent.
    * @param substitutions Partie « substitutions » du renvoi, vide s'il n'y en a pas.
    * @returns Le texte substitué. Il peut avoir perdu son saut de ligne final.

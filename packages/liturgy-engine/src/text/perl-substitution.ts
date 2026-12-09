@@ -7,9 +7,11 @@
  *
  * Déplacé de content-builder (`divinum-officium-corpus.ts`) au lot P03 de la phase 2, sans changement
  * de comportement (ADR 0008, section 4.5) : le constructeur de la base et le moteur appliquent les
- * mêmes substitutions. Lignes de Divinum Officium relues le 9 décembre 2026 dans la copie (commit
- * `12159e71…`) : `$InclusionRegex`, SetupString.pl l. 305-312 ; `do_inclusion_substitutions`,
- * l. 491-505.
+ * mêmes substitutions. Puis, à la relecture de P03, sélection de lignes alignée sur Perl (longueur
+ * négative, fin « 0 ») et début « 0 » refusé : aucun effet sur la base, aucune de ces formes n'étant
+ * dans la copie de DO (`docs/fidelite.md`). Lignes de Divinum Officium relues le 9 décembre 2026 dans
+ * la copie (commit `12159e71…`) : `$InclusionRegex`, SetupString.pl l. 305-312 ;
+ * `do_inclusion_substitutions`, l. 491-505.
  */
 
 /** Un renvoi « @Fichier:Section:substitutions », champs absents si omis. */
@@ -46,8 +48,15 @@ export type InclusionSubstitutionResult = {
 /**
  * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl,
  * l. 491-505) : « s/motif/remplacement/drapeaux » évalué à la façon de Perl, ou sélection de lignes
- * (« 2 », « 2-4 », « !2 »), dans l'ordre. Une expression non reconnue laisse le texte inchangé et
- * figure dans `rejectedSubstitutions`.
+ * (« 2 », « 2-4 », « !2 », « 4-2 », « 2-0 » : voir `selectLines`), dans l'ordre. Une expression non
+ * reconnue laisse le texte inchangé et figure dans `rejectedSubstitutions`.
+ *
+ * Seul écart voulu avec Perl : une sélection qui commence à la ligne 0 (« 0 », « !0 », « 0-2 »,
+ * « 00 ») est refusée. Perl tient « 0 » pour faux (`if ($+{b})`) et passe dans la branche `s///`, sans
+ * motif : un motif vide reprend le dernier motif réussi, celui qui lit les substitutions, et ôte le
+ * premier nombre du texte (essai du 9 décembre 2026 : « a1 » devient « a »). « 00 » est vrai pour Perl :
+ * il vise la dernière ligne, et meurt sur un texte vide. Ni l'un ni l'autre n'est reproduit. Aucune
+ * de ces formes dans la copie de DO (commit `12159e71…`, `horas` et `missa`, toutes langues).
  * @param text Texte visé, terminé par un saut de ligne comme dans Perl : `$` et `.` en dépendent.
  * @param substitutions Partie « substitutions » du renvoi, vide s'il n'y en a pas.
  * @returns Le texte substitué et les expressions refusées.
@@ -58,11 +67,7 @@ export function applyInclusionSubstitutions(
 ): InclusionSubstitutionResult {
   const rejectedSubstitutions: string[] = [];
   for (const group of substitutions.matchAll(SUBSTITUTION_PATTERN)) {
-    if (group[5]) {
-      text = selectLines(text, group[4] === '!', +group[5], group[6] === undefined ? undefined : +group[6]);
-      continue;
-    }
-    const substitutedText = substituteLikePerl(text, group[1]!, group[2]!, group[3]!);
+    const substitutedText = applySubstitution(text, group);
     if (substitutedText === null) rejectedSubstitutions.push(group[0]);
     else text = substitutedText;
   }
@@ -70,12 +75,36 @@ export function applyInclusionSubstitutions(
 }
 
 /**
- * Sélection de lignes de Perl : `split(/\n/)`, qui ôte les champs vides de fin, puis `splice`, puis
- * `join("\n") . "\n"` (SetupString.pl, l. 495-500).
+ * Applique une expression lue par `SUBSTITUTION_PATTERN` : substitution, ou sélection de lignes.
+ * Une fin fausse pour Perl (« 0 », vide) vaut une fin absente (`$+{e} ? … : 1`).
+ * @returns Le texte substitué, ou `null` pour une expression refusée.
+ */
+function applySubstitution(text: string, group: RegExpMatchArray): string | null {
+  const [, pattern, replacement, flags, exclusionMark, firstLine, lastLine] = group;
+  if (firstLine === undefined) return substituteLikePerl(text, pattern!, replacement!, flags!);
+  if (+firstLine < 1) return null;
+  return selectLines(text, exclusionMark === '!', +firstLine, isPerlTrue(lastLine) ? +lastLine : undefined);
+}
+
+/** Vrai si Perl tient la chaîne pour vraie : définie, ni vide ni « 0 » (« 00 » est vrai). */
+function isPerlTrue(value: string | undefined): value is string {
+  return value !== undefined && value !== '' && value !== '0';
+}
+
+/**
+ * Sélection de lignes de Perl : `split(/\n/)`, qui ôte les champs vides de fin, puis
+ * `splice(@lignes, début, longueur)`, puis `join("\n") . "\n"` (SetupString.pl, l. 495-500). Comme
+ * Perl :
+ * - longueur `dernière - première + 1` ; une seule ligne si `lastLine` est absent ;
+ * - longueur négative (`lastLine` avant `firstLine - 1`, « 4-2 ») : `splice` prend les lignes depuis
+ *   le début sauf autant de lignes à la fin (« 4-2 » sur 5 lignes : la 4e ; « 3-1 » : la 3e et la 4e) ;
+ * - début au-delà de la dernière ligne : rien n'est pris.
+ * Vérifié contre la sous-routine de Perl recopiée (essais du 9 décembre 2026).
  * @param text Texte visé.
  * @param isExcluding Vrai pour « !n » : garder les autres lignes.
- * @param firstLine Numéro de la première ligne, à partir de 1.
- * @param lastLine Numéro de la dernière ligne ; une seule ligne si absent.
+ * @param firstLine Numéro de la première ligne, à partir de 1 (sinon `RangeError`).
+ * @param lastLine Numéro de la dernière ligne ; une seule ligne si absent. 0 est pris comme un nombre
+ * (« 00 » de Perl) : c'est `applyInclusionSubstitutions` qui rend absente une fin « 0 ».
  */
 export function selectLines(
   text: string,
@@ -83,11 +112,23 @@ export function selectLines(
   firstLine: number,
   lastLine?: number,
 ): string {
+  if (!Number.isInteger(firstLine) || firstLine < 1) {
+    throw new RangeError(`Sélection de lignes : première ligne ${firstLine}, numérotée à partir de 1.`);
+  }
   const lines = text.split('\n');
   while (lines.length && lines.at(-1) === '') lines.pop();
   const start = firstLine - 1;
-  const selectedLines = lines.splice(start, lastLine === undefined ? 1 : lastLine - start);
+  const length = lastLine === undefined ? 1 : lastLine - start;
+  const selectedLines = lines.splice(start, toPerlSpliceLength(lines.length, start, length));
   return `${(isExcluding ? lines : selectedLines).join('\n')}\n`;
+}
+
+/**
+ * Longueur effective de `splice` de Perl (`pp_splice`) : négative, elle laisse ce nombre d'éléments à
+ * la fin du tableau ; jamais moins de 0. `splice` de JavaScript, lui, la ramène à 0.
+ */
+function toPerlSpliceLength(itemCount: number, start: number, length: number): number {
+  return length < 0 ? Math.max(0, itemCount - start + length) : length;
 }
 
 /**

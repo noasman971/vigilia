@@ -17,7 +17,8 @@ Portés depuis `SetupString.pl` de
 - la **lecture des renvois** « @Fichier:Section:substitutions » et leurs **substitutions** à la façon
   de Perl (`src/text/perl-substitution.ts`). Déplacées de `content-builder` en phase 2 (lot P03,
   ADR 0008, section 4.5), sans changement : le constructeur de la base s'en sert, le moteur s'en
-  servira pour les renvois gardés.
+  servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
+  Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
 Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
@@ -36,8 +37,8 @@ module de Node (`node:*` et noms nus) ; fonctions de 40 lignes au plus dans `src
 | `ConditionTruth`, `ConditionContext` | Types : valeur à trois états ; contexte `{ rubricsVersion?, subjects? }` (sujets connus du jour). |
 | `parseInclusion(line)` | Lit un renvoi « @Fichier:Section:substitutions » (ligne qui commence par « @ »). Rend `{ file?, section?, substitutions? }` ou `null`. |
 | `INCLUSION_PATTERN` | Motif d'un renvoi (Perl `$InclusionRegex`), lu sur une ligne. |
-| `applyInclusionSubstitutions(text, substitutions)` | Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` : `s/motif/remplacement/drapeaux` à la façon de Perl, sélection de lignes (« 2 », « 2-4 », « !2 »). Rend `{ text, rejectedSubstitutions }` ; une expression refusée laisse le texte inchangé. |
-| `substituteLikePerl`, `translatePerlPattern`, `selectLines` | Pièces de la précédente : une substitution, la traduction d'un motif Perl (`$` de fin, `^` avec `/m`, `\w` Unicode ; `null` si non pris en charge), une sélection de lignes. |
+| `applyInclusionSubstitutions(text, substitutions)` | Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` : `s/motif/remplacement/drapeaux` à la façon de Perl, sélection de lignes (« 2 », « 2-4 », « !2 » ; « 4-2 » et « 2-0 » comme Perl). Rend `{ text, rejectedSubstitutions }` ; une expression refusée (motif non pris en charge, sélection qui commence à la ligne 0) laisse le texte inchangé. |
+| `substituteLikePerl`, `translatePerlPattern`, `selectLines` | Pièces de la précédente : une substitution, la traduction d'un motif Perl (`$` de fin, `^` avec `/m`, `\w` Unicode ; `null` si non pris en charge), une sélection de lignes (`splice` de Perl ; `RangeError` si la première ligne est avant 1). |
 | `Inclusion`, `InclusionSubstitutionResult` | Types des deux fonctions ci-dessus. |
 
 ## Exemple
