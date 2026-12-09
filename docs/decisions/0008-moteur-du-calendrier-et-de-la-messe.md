@@ -383,10 +383,15 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
 ### 3.7 Règles de code
 
 - ESLint `max-lines-per-function` : 40 (lignes vides et commentaires exclus), sur
-  `packages/*/src/**` et `tools/*/src/**`. Pas sur les tests (30 dépassements aujourd'hui).
+  `packages/*/src/**` et `tools/*/src/**`. Pas sur les tests (30 dépassements le 4 décembre 2026 ;
+  29 après P03, qui a déplacé un bloc de tests).
 - ESLint, moteur : `Date` interdit (`no-restricted-globals`, `no-restricted-syntax` sur `new Date`).
 - ESLint : `node:*` interdit dans le moteur, et dans `content-reader` hors de `src/node/`
-  (`no-restricted-imports`).
+  (`no-restricted-imports`). Les noms nus des modules de Node (`fs`, `path`…, liste
+  `builtinModules`) le sont aussi. Le moteur s'entend de tout le paquet (code et tests) pour les
+  modules de Node, de `src` seulement pour `Date` et la longueur des fonctions.
+- État : en place depuis le lot P03 (`eslint.config.js`) ; chaque règle essayée sur des fichiers
+  jetables (puis retirés) : elle se déclenche là où elle doit, et seulement là.
 - En tête de chaque fichier porté de DO : avis MIT, comme `conditions.ts`. Ligne correspondante dans
   `THIRD_PARTY_LICENSES.md`.
 - TSDoc de chaque fonction de branche : fichier et lignes de DO, numéros du Code.
@@ -605,6 +610,13 @@ le rang vient du `[Rank]` du fichier, variante 1960.
    l. 576-930 environ) passent dans `liturgy-engine/src/text/perl-substitution.ts`. Le constructeur les
    importe. Contrôle : `contenu:non-regression` donne 0 `changed` face à la base courante ; empreinte
    `sha256:1f7470f6…` inchangée.
+   - **Fait au lot P03** (9 décembre 2026). Le fichier exporte aussi `applyInclusionSubstitutions`
+     (`do_inclusion_substitutions`, SetupString.pl l. 491-505) : la boucle de `applySubstitutions` du
+     constructeur, rendue pure (texte et expressions refusées). Le constructeur l'appelle et note les
+     refus, comme avant. Code déplacé à l'octet près ; seuls changent les `export` et les TSDoc.
+   - Mesuré (**vérifié**) : base publique, 36 661 textes identiques, 0 `changed`, empreinte
+     `sha256:1f7470f6…` inchangée ; base privée, 56 391 identiques, 0 `changed` (empreinte
+     `sha256:5c9f18ed…` inchangée) ; `test:contenu` et `contenu:comparer -- --check` rendent 0.
 2. **Renvois de domaine** (lot P04). `horas/Commune/C10b` et `C10n` `[Oratio]` valent `@Sancti/01-01`.
    Pour la messe, DO résout ce renvoi dans `missa` (55 oraisons du prototype). Décision : le constructeur
    **garde** un renvoi dont la cible existe dans les deux domaines avec un texte différent ; le moteur le
