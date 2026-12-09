@@ -137,7 +137,9 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 (22.14.0, comme en local).
 
 - Vérifié : la CI de la phase 0 a passé sur GitHub (3 décembre 2026).
-- **Pas testé** : la CI de la phase 1 (étape de comparaison, Perl de `ubuntu-latest`).
+- **Rapporté, non revérifié** : la CI de la phase 1 (PR #2 : `npm ci`, étape de comparaison, Perl de
+  `ubuntu-latest`) a passé avant le merge du 4 décembre 2026, avec la même empreinte de base sous
+  Linux, d'après la session du merge. Pas revue depuis (relecture hors ligne) : `gh pr checks 2`.
 - La clé du cache est l'empreinte de tout `divinum-officium.json` : changer une règle de tri relance un
   téléchargement des dossiers publics. Sans danger, seulement plus lent.
 - Les vérifications ne sont **pas imposées** par GitHub : la protection de branche n'est pas disponible

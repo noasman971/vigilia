@@ -10,8 +10,9 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Phase en cours : 2 (moteur du calendrier et messe en ligne de commande)**, branche
 `feature/phase-2-calendrier-messe`. Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
-`noasman971/vigilia#2` mergée le 4 décembre 2026 (CI verte, même empreinte de base sous Linux :
-`sha256:1f7470f6…`), tag `phase-1`.
+`noasman971/vigilia#2` mergée le 4 décembre 2026, tag `phase-1`. CI verte et même empreinte de base
+sous Linux (`sha256:1f7470f6…`) : **rapporté** par la session du merge, non revérifié depuis (hors
+ligne) ; à confirmer par `gh pr checks 2`.
 
 État de la phase 2 :
 - Conception faite : ADR 0008 (`docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md`), registre
@@ -25,7 +26,9 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   discipline actuelle par défaut (source à fournir, rien inventé) ; R1 : `do-latin.json` couvre
   `Tabulae/Tempora/Generale.txt` ; R2 : code MIT de DO porté avec son avis, comme en phase 1 ; R3 :
   tableau d'occurrence transcrit depuis les images de l'aide de DO, « à vérifier ».
-- Reste : relecture de P00, lots P01 à P17, trois PR, tag `phase-2`.
+- Relecture adverse de P00 faite, défauts corrigés (9 décembre 2026 ; ADR 0008, section 15).
+- Reste : lots P01 à P17, trois PR, tag `phase-2`. Questions au propriétaire : section « Décisions
+  ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -262,7 +265,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `Kalendaria/1939.txt` l. 3) n'est pas une date, mais la convention de DO pour une fête sans date
   fixe. La placer comme DO : pour 1960, `Tabulae/Transfer/a.txt` à `g.txt` mettent `Tempora/Nat2-0` (dont
   `Sancti/01-00` hérite) au 2, 3, 4 ou 5 janvier selon la lettre dominicale (lu, non exécuté ;
-  `docs/calendrier.md`). Le jour retenu reste une question au propriétaire.
+  `docs/calendrier.md`). Le jour retenu : entrée `holyNamePlacement` du registre (lecture CR n. 17a,
+  même issue que DO ; provisoire, à valider par le propriétaire).
 - `contenu:comparer` : les messages de Perl sur la sortie d'erreur autres que les diagnostics ne font
   pas échouer ; avec `--check`, `report.md` et `differences.json` restent ceux de la mesure précédente.
 - 366 textes identiques à DO aux espaces près, pas à l'octet : lignes vides que `$InclusionRegex` de DO
@@ -277,19 +281,28 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Fichiers techniques gardés dans la base (`Psalterium/tts`, `Revtrans`, `Common/Translate`,
   `Psalterium/Comment`) : usage à voir en phases 3 et 5.
 - Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.
-- Pas testé : `npm ci` après les changements de la phase 1, téléchargement réel depuis GitHub, CI de la
-  phase 1.
+- CI de la phase 1 (PR #2 : `npm ci`, dossiers publics de DO, comparaison sous `ubuntu-latest`) :
+  verte d'après la session du merge, **non revérifié** depuis (hors ligne) ; `gh pr checks 2`.
+  Pas testé en local : `npm ci` après les changements de la phase 1, téléchargement réel depuis GitHub.
 
 ## Décisions ouvertes (au propriétaire)
 
+- Rubriques de la phase 2 : registre `docs/decisions-rubriques.md` (seul à faire foi) et ADR 0008,
+  « Points laissés au propriétaire ». Valider **point par point** les 28 lectures `provisional`
+  (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2) ;
+  répondre aux 26 questions `pending` (réglage `do` en attendant) ; Q-E1 : édition latine du Code
+  (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
+  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC.
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
-- Rubriques relevées par la comparaison, non tranchées : « non rubrica 1960 » (notre moteur : dépend du
-  jour ; DO : toujours faux ; 10 clés) ; sens de la condition « (196) » sans sujet
-  (`horas/Sancti/Brasilia/07-09-ReginaPacis`).
-- Rubriques relevées par la seconde relecture, non tranchées : les commémoraisons de
-  `Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29` à `Nat31`) s'appliquent-elles en 1960 ? À quel jour
-  placer « 01-00 » (Sanctissimi Nominis Iesu) en 1960 (`docs/calendrier.md`) ?
+- Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
+  jour, notre moteur rend faux, comme DO ; proposition de clore (`nonRubrica1960Condition`). Sens de la
+  condition « (196) » sans sujet (`horas/Sancti/Brasilia/07-09-ReginaPacis`) : non tranché
+  (`condition196WithoutSubject`).
+- Rubriques relevées par la seconde relecture de la phase 1 : les commémoraisons de
+  `Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29` à `Nat31`) s'appliquent-elles en 1960 ? Non tranché
+  (`passauCommemorations1960`). Jour de « 01-00 » (Sanctissimi Nominis Iesu) : `holyNamePlacement`
+  (lecture CR n. 17a, même issue que DO, à valider).
 - Questions de la spec : missel et bréviaire de référence, relecteurs, propres diocésains (les propres
   locaux de DO sont gardés en attendant), nom définitif.
 - Dépôt dans OneDrive : le déplacer, par exemple dans `C:\dev\vigilia` (bases et `.cache` y sont
