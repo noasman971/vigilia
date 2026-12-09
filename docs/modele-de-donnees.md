@@ -130,7 +130,7 @@ Une ligne par section de fichier de Divinum Officium, après résolution, et par
 | `variant_condition` | Condition de l'en-tête de section, gardée parce qu'elle dépend du jour ; `''` sinon |
 | `language` | Code de langue du **corpus** (`la`, `fr`), pas du texte (voir « Tri du contenu ») |
 | `position` | Rang de la section dans le fichier, compté avant le retrait des sections vides et des exclusions |
-| `is_day_dependent` | `1` si le contenu garde des conditions ou des renvois à résoudre selon le jour (voir « Variantes et textes dépendant du jour ») |
+| `is_day_dependent` | `1` si le contenu garde des conditions ou des renvois à résoudre selon le contexte : le jour, ou le domaine qui lit le texte (renvoi de domaine, depuis le lot P04 de la phase 2). Voir « Variantes et textes dépendant du jour » |
 | `content` | Texte résolu : héritages et renvois remplacés. Dans un texte dépendant du jour, lignes conditionnelles brutes et renvois gardés (`@Fichier:Section[:substitutions]`, ou tels quels après une condition) |
 | `source_id` | Fiche de la source (`sources.id`) |
 | `reviewer`, `reviewed_on` | Relecture humaine de **ce** texte. `NULL` partout en phase 1 (phase 7) |
@@ -246,11 +246,44 @@ ne compare pas les `id`).
   2. la cible a plusieurs variantes, ou une variante conditionnelle ;
   3. la cible a des lignes conditionnelles ;
   4. dans l'office, le commun pascal change la cible (règle exacte à l'étape 3 plus bas), ou le
-     fichier pascal n'a pas la section.
+     fichier pascal n'a pas la section ;
+  5. c'est un **renvoi de domaine** (plus bas) : la messe le résoudrait autrement que l'office.
   Sinon le renvoi est développé, comme avant. Un renvoi gardé n'apparaît que dans un texte
-  `is_day_dependent = 1` (test `test:contenu`). Code : `resolveSection`, `keepRawSection`,
-  `keepRawInclusion` et `isDayDependentInclusion` dans
-  `packages/content-builder/src/divinum-officium-corpus.ts`.
+  `is_day_dependent = 1` (test `test:contenu`). Le nom de la colonne est resté : « jour » s'entend
+  « contexte » (jour ou domaine), sans nouvelle colonne (ADR 0008, section 4.5). Code :
+  `resolveSection`, `keepRawSection`, `keepRawInclusion`, `isDayDependentInclusion` et
+  `isDomainDependentInclusion` dans `packages/content-builder/src/divinum-officium-corpus.ts`.
+- **Renvoi de domaine** (lot P04 de la phase 2, ADR 0008, section 4.5, point 2). La messe lit dans
+  `horas` tout fichier dont le nom correspond à `Comment.txt` ou `C\d`, ou qui manque dans `missa`
+  (`setupstring_layers`, `SetupString.pl` l. 570-573). Un renvoi écrit dans ce fichier est ensuite
+  résolu par `setupstring`, qui repart du dossier du lecteur (`get_loadtime_inclusion`, l. 514-540).
+  Exemple : `horas/Commune/C10b [Oratio]` vaut `@Sancti/01-01`. Pour la messe, Divinum Officium prend
+  l'oraison de `missa/Sancti/01-01` ; pour l'office, celle de `horas/Sancti/01-01`, qui diffère par
+  ses accents. Règle de la construction : un renvoi d'un texte de l'office que la messe lit est gardé
+  (ancré, `@Fichier:Section[:substitutions]`) si la messe lit le fichier visé dans un autre domaine
+  que l'office, et que sa cible y donne un autre texte (ou une cible dépendant du jour). Le moteur le
+  résout dans le domaine du lecteur. Liste au commit épinglé (`domainReferences` du rapport de
+  construction, au lieu où le renvoi est écrit ; test `test:contenu`, liste figée) : 18 renvois, dans
+  24 textes latins, aucun français :
+  - `Commune/C10b`, `C10n [Oratio]` (héritiers de `Commune/C10`) et `Sancti/07-16sab [Oratio]`
+    (« Sanctæ Mariæ Sabbato ») ;
+  - 13 sections de `Commune/C12`, `C12N`, `C12Q` (petit office de la Vierge : sections de l'office
+    seulement ; pour l'office, le moteur rend le même texte qu'avant) ;
+  - 7 textes de propres locaux (`Sancti/Bavaria/…`, `Sancti/Urbis/…`, `Sancti/aliquibus locis/08-22`),
+    dont 4 en-têtes (`[Rule]`, `[Name]`), et `Tempora/Quad5-5Feriarc [Oratio 2]` (fichier prévu pour
+    les tables de transfert selon son `[Comment]` ; aucune table de la copie ne le cite).
+  Deux autres textes de l'office que la messe lit gardaient déjà un tel renvoi pour `getrefs`
+  (`Tempora/Epi1-0g [Commemoratio]`, `Quad5-5Feriarc [Commemoratio 2]`).
+- **Ligne échappée « ~ »** (lot P04, ADR 0008, section 4.5, point 3). Divinum Officium écrit `~(` pour
+  une parenthèse qui n'est pas une condition, et `process_conditional_lines` ôte un « ~ » en tête de
+  ligne (`SetupString.pl` l. 464). Une section gardée brute garde ses « ~ » d'origine : le moteur les
+  ôte par `processConditionalLines`, comme Divinum Officium. Mais une section déjà traitée pour 1960,
+  qui devient dépendante du jour par un renvoi gardé, a perdu ses « ~ » : la passe du moteur lirait
+  ses parenthèses comme des conditions. La construction remet donc un « ~ » devant chaque ligne que
+  les conditions changeraient (`escapeFixedText` de `@vigilia/liturgy-engine`, fichier
+  `src/text/escapes.ts`), jamais dans un `__preamble`. Au commit épinglé : 3 lignes, toutes dans
+  `missa/Tempora/Quad6-6 [Prelude]` (`~(Tunc, detecto Calice, dicit:)~`,
+  `~(Deinde disjunctis manibus dicit:)`, `~(Extensis manibus prosequitur:)`) ; aucune en français.
 - **Deux formes de renvoi gardé** :
   - une ligne qui commence par `@` est **ancrée** : `@Fichier:Section[:substitutions]`, fichier et
     section toujours écrits, substitutions telles que dans le fichier ;
@@ -320,7 +353,8 @@ jour ; aucune décision de rubriques ici) :
    section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
    par une variante de repli.
 2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
-   les renvois. **Jamais sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
+   les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
+   sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
    et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
    `Psalm223` perd son titre et son premier verset). Leur traitement se décide en phase 2.
 3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
@@ -328,7 +362,9 @@ jour ; aucune décision de rubriques ici) :
    peut rester un renvoi relatif venu d'une ligne `(condition) @:Section` : le résoudre dans le fichier
    du texte, comme Divinum Officium. Les renvois gardés pour `getrefs` (section `Commemoratio…` vers
    `Octava` ou `Commemoratio`, ou vers un objet `…Oratio…`) se résolvent à l'affichage, selon l'heure
-   (`orationes.pl`, l. 966-1135).
+   (`orationes.pl`, l. 966-1135). Un renvoi de domaine se résout dans le domaine du lecteur : pour la
+   messe, chercher le fichier visé selon `setupstring_layers` (dossier `missa`, sauf `C\d`,
+   `Comment.txt` ou fichier absent).
    Dans l'office, en temps pascal (`$dayname[0]` contient « Pasc »), remplacer d'abord les noms de
    commun dans le fichier visé, selon `get_loadtime_inclusion` (`SetupString.pl`, l. 521-527) :
    - le remplacement est `s/(C[123][abcd]*)(?![p\d])/$1p/g` : `C1`, `C2`, `C3` et leurs formes à
@@ -339,20 +375,22 @@ jour ; aucune décision de rubriques ici) :
      (test `/C[123]/` : `C10` à `C12Q` compris, pas seulement les communs `C1` à `C3`).
    Code de la construction : `isChangedByPaschalCommon`, même expression.
 
-Chiffres de la base publique (latin), mesurés le 4 décembre 2026 :
+Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le lot P04) :
 
 | Mesure | Valeur |
 |---|---|
-| Lignes `is_day_dependent = 1` | 304 (200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`) |
-| dont avec au moins une ligne `@` gardée | 188 |
-| dont avec un renvoi gardé, toutes formes | 190 |
+| Lignes `is_day_dependent = 1` | 327 (200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`, 304 avant les renvois de domaine) |
+| dont avec au moins une ligne `@` gardée | 211 (188 avant les renvois de domaine) |
+| dont avec un renvoi gardé, toutes formes | 213 (190) |
 | dont `__preamble` | 52 |
-| Lignes de renvoi gardé | 311 : 295 commencent par `@`, 16 suivent une condition |
+| Lignes de renvoi gardé | 335 : 319 commencent par `@`, 16 suivent une condition (311 avant les renvois de domaine) |
+| dont renvois de domaine | 24 lignes, dans 24 textes (18 renvois distincts) |
 | dont vers un fichier hors de la base (`SanctiM/01-07`) | 12, dans 6 textes |
 | dont résolues à l'affichage (`getrefs`) | 22 : 10 `Octava`, dans 8 textes ; 12 `…:Oratio`, dans 12 textes |
+| Lignes échappées « ~ » | 3, dans `missa/Tempora/Quad6-6 [Prelude]` |
 | Lignes avec `variant_condition <> ''` | 106 |
 | Les deux à la fois | 9 |
-| Lignes qui dépendent du jour, en tout | 401 |
+| Lignes qui dépendent du jour, en tout | 424 (401 avant les renvois de domaine) |
 | Clés à plusieurs variantes | 34 |
 | Clés à une seule variante, conditionnelle | 57 |
 
@@ -401,21 +439,22 @@ ADR 0007, section 4) :
 
 ## Chiffres au commit épinglé `12159e71`
 
-Mesurés le 4 décembre 2026 (rapports de construction et requêtes sur les bases) :
+Mesurés le 10 décembre 2026, après le lot P04 (rapports de construction et requêtes sur les bases) :
 
 | Base | Textes | Dépendant du jour | Exclus | Renvois introuvables | Textes avec la marque | Substitutions refusées |
 |---|---|---|---|---|---|---|
-| Publique, latin | 36 661 | 304 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
-| Privée, latin | 36 661 | 304 | 321 | 11 | 11 | 0 |
+| Publique, latin | 36 661 | 327 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
+| Privée, latin | 36 661 | 327 | 321 | 11 | 11 | 0 |
 | Privée, français | 19 730 | 53 | 161 : 160 par fichier, 1 section | 27 | 28 | 0 |
 
 - « Renvois introuvables » : `missingReferenceCount` du rapport de construction (renvois distincts
   notés) ; « textes avec la marque » : textes dont le contenu contient `⟦manquant`.
 - Empreinte du contenu de la base publique :
-  `sha256:1f7470f629c3f04b4d781abce40f2c9c25533036466576c0800d4062562e8a36`. Avant : `597321c5…`
+  `sha256:042250aa15a565ddbc1cf4a1f1d4ae24d658c0764029af0f23e992c3ff33d45e`. Avant : `1f7470f6…`
+  (avant les renvois de domaine et les lignes échappées, lot P04), `597321c5…`
   (avant la règle `…:Oratio` de `getrefs`), `67dae89f…` (renvois gardés, avant les règles de
   `getrefs` et le développement des cibles hors de la base), `0820722c…` (avant les renvois gardés).
-  Base privée : `sha256:5c9f18ed…`.
+  Base privée : `sha256:4270f8a2…` (`5c9f18ed…` avant le lot P04).
 - Base publique par domaine : 28 357 textes de l'office, 8 304 de la messe.
 - 211 sections `__preamble` (psaumes, cantiques, ordinaire de la messe).
 - Calendrier : 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`), identiques à la phase 0.
@@ -425,7 +464,8 @@ Mesurés le 4 décembre 2026 (rapports de construction et requêtes sur les base
   200 dépendant du jour (5) viennent exactement des exclusions : vérifié par
   `npm run contenu:non-regression`. Puis les renvois gardés font passer 84 textes fixes à « dépendant
   du jour » (284), puis la règle `Octava` de `getrefs` 8 autres (292), puis sa règle `…:Oratio` 12
-  autres (304). Voir [fidelite.md](fidelite.md).
+  autres (304), puis les renvois de domaine 23 autres (327 ; un 24e texte l'était déjà). Voir
+  [fidelite.md](fidelite.md).
 
 ## Recherche plein texte
 

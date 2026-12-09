@@ -26,13 +26,15 @@ import { DEFAULT_CONTENT_PATHS } from '../src/paths.ts';
  * Chiffres de la construction au commit épinglé de Divinum Officium, après le tri de l'ADR 0007.
  * Phase 0 : 36 982 textes latins, dont 205 dépendant du jour. La comparaison de non-régression
  * (npm run contenu:non-regression) explique chaque texte retiré par une règle d'exclusion.
- * 304 dépendant du jour : 200 avant les renvois gardés, puis 84 textes dont le renvoi vise une section
+ * 327 dépendant du jour : 200 avant les renvois gardés, puis 84 textes dont le renvoi vise une section
  * à variantes (35) ou que le commun pascal change (49) (ADR 0007, section 2.5), puis 20 textes dont le
  * renvoi est résolu à l'affichage (getrefs) : 8 de Tempora/Bavaria/Passaviensis vers « Octava », et 12
- * sections [Commemoratio…] dont le renvoi « …:Oratio » donne antienne, verset et oraison.
+ * sections [Commemoratio…] dont le renvoi « …:Oratio » donne antienne, verset et oraison ; puis 23
+ * textes de l'office qui gardent un renvoi de domaine (ADR 0008, section 4.5 : 24 textes, dont
+ * C12N [Special Completorium], déjà dépendant du jour ; EXPECTED_DOMAIN_REFERENCE_TEXTS).
  */
 const EXPECTED_LATIN_TEXT_COUNT = 36_661;
-const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 304;
+const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 327;
 /**
  * Renvois gardés vers un fichier hors de la base : SanctiM/, dans Tempora/Nat07 à Nat12 [Responsory2].
  * Leur cible fait plusieurs lignes : la développer changerait la portée des conditions. En 1960,
@@ -44,6 +46,45 @@ const EXPECTED_KEPT_INCLUSIONS_OUTSIDE_DATABASE = 12;
  * 12 vers un objet « …Oratio » (Tempora/Epi1-0, Pasc3-0, Quad5-5Feria… ; Sancti/11-03sec).
  */
 const EXPECTED_DISPLAY_RESOLVED_INCLUSIONS = 22;
+/**
+ * Renvois de domaine (ADR 0008, section 4.5, point 2) : textes de l'office que la messe lit (communs,
+ * fichiers absents de la messe : SetupString.pl l. 570-573), dont un renvoi gardé vise un fichier que
+ * la messe lit dans son dossier, avec un autre texte qu'à l'office. Liste calculée par la
+ * construction (`isDomainDependentInclusion`), recalculée ici depuis la base. 24 textes gardent un
+ * renvoi pour son seul domaine (`domainReferences` du rapport) ; 2 gardaient déjà le leur pour getrefs
+ * (Tempora/Epi1-0g [Commemoratio], Quad5-5Feriarc [Commemoratio 2]), que la messe développe dans son
+ * dossier. Pour la messe du calendrier général : C10b, C10n et Sancti/07-16sab [Oratio]. C12, C12N,
+ * C12Q : sections de l'office seulement (petit office de la Vierge). Les autres : propres locaux, et
+ * Tempora/Quad5-5Feriarc (prévu pour les tables de transfert, cité par aucune au commit épinglé).
+ */
+const EXPECTED_DOMAIN_REFERENCE_TEXTS = [
+  'horas/Commune/C10b [Oratio]',
+  'horas/Commune/C10n [Oratio]',
+  'horas/Commune/C12 [Oratio Tertia]',
+  'horas/Commune/C12 [Special Tertia]',
+  'horas/Commune/C12N [Minor final]',
+  'horas/Commune/C12N [Oratio 1]',
+  'horas/Commune/C12N [Oratio 2]',
+  'horas/Commune/C12N [Oratio Tertia]',
+  'horas/Commune/C12N [Special Completorium]',
+  'horas/Commune/C12N [Special Nona]',
+  'horas/Commune/C12N [Special Prima]',
+  'horas/Commune/C12N [Special Sexta]',
+  'horas/Commune/C12N [Special Tertia]',
+  'horas/Commune/C12Q [Oratio Tertia]',
+  'horas/Commune/C12Q [Special Tertia]',
+  'horas/Sancti/07-16sab [Oratio]',
+  'horas/Sancti/Bavaria/Monacensis/09-02 [Rule]',
+  'horas/Sancti/Bavaria/Spirensis/08-02o [Name]',
+  'horas/Sancti/Bavaria/Spirensis/10-01 [Name]',
+  'horas/Sancti/Urbis/06-02-MarcellinusPetrus [Oratio]',
+  'horas/Sancti/Urbis/07-29cc [Oratio]',
+  'horas/Sancti/Urbis/08-06cc [Name]',
+  'horas/Sancti/aliquibus locis/08-22 [Oratio]',
+  'horas/Tempora/Epi1-0g [Commemoratio]',
+  'horas/Tempora/Quad5-5Feriarc [Commemoratio 2]',
+  'horas/Tempora/Quad5-5Feriarc [Oratio 2]',
+];
 const EXPECTED_CALENDAR_DAY_COUNT = 280;
 const EXPECTED_CALENDAR_ENTRY_COUNT = 336;
 
@@ -174,6 +215,38 @@ function describeInclusion({ text, line }: KeptInclusion): string {
   return `${describeTextKey(text)} : ${line}`;
 }
 
+/** Domaine où la messe lit un fichier (SetupString.pl l. 570-573), d'après les textes de la base. */
+function selectMassDomain(file: string): TextDomain {
+  return /C\d/.test(file) || !isStoredInDomain('missa', file) ? 'horas' : 'missa';
+}
+
+function isStoredInDomain(domain: TextDomain, file: string): boolean {
+  return countRows('SELECT count(*) n FROM texts WHERE domain=? AND file=?', domain, file) > 0;
+}
+
+/** Variantes latines d'une section, dans l'ordre de la base ; `null` si la section manque. */
+function readLatinVariants(domain: TextDomain, file: string, section: string): string | null {
+  const rows = database
+    .prepare(
+      `SELECT variant_condition, content FROM texts WHERE domain=? AND file=? AND section=? AND language='la'
+       ORDER BY position, variant_condition`,
+    )
+    .all(domain, file, section);
+  return rows.length ? JSON.stringify(rows.map((row) => [row.variant_condition, row.content])) : null;
+}
+
+/**
+ * Renvoi de domaine, lu dans la base : renvoi gardé d'un texte de l'office que la messe lit, vers un
+ * fichier que la messe lit dans son dossier, section présente dans les deux domaines avec un autre texte.
+ */
+function isDomainReference({ text, file, section }: KeptInclusion): boolean {
+  if (text.domain !== 'horas' || selectMassDomain(text.file) !== 'horas') return false;
+  if (selectMassDomain(file) !== 'missa') return false;
+  const office = readLatinVariants('horas', file, section);
+  const mass = readLatinVariants('missa', file, section);
+  return office !== null && mass !== null && office !== mass;
+}
+
 describe('base publique', () => {
   test('schéma version 1 et métadonnées complètes', () => {
     expect(Number(readRow('PRAGMA user_version')?.user_version)).toBe(CONTENT_DATABASE_SCHEMA_VERSION);
@@ -286,6 +359,39 @@ describe('base publique', () => {
       }),
     );
     expect(survivors).toEqual([]);
+  });
+
+  test('renvois de domaine : liste calculée, figée', () => {
+    const texts = listKeptInclusions()
+      .filter(isDomainReference)
+      .map(({ text }) => `${text.domain}/${text.file} [${text.section}]`);
+    expect([...new Set(texts)].sort()).toEqual([...EXPECTED_DOMAIN_REFERENCE_TEXTS].sort());
+  });
+
+  test('renvoi de domaine de C10b [Oratio] : oraison de la messe et de l’office, accents différents', () => {
+    expect(readLatinText('horas', 'Commune/C10b', 'Oratio')).toBe('@Sancti/01-01:Oratio');
+    expect(readLatinText('missa', 'Sancti/01-01', 'Oratio')).toMatch(/humáno generi præmia/);
+    expect(readLatinText('horas', 'Sancti/01-01', 'Oratio')).toMatch(/humáno géneri prǽmia/);
+  });
+
+  test('parenthèse échappée de Quad6-6 [Prelude] : les conditions du moteur la rendent telle que DO', () => {
+    const content = readLatinText('missa', 'Tempora/Quad6-6', 'Prelude');
+    const escaped = content.split('\n').filter((line) => line.startsWith('~('));
+    expect(escaped).toEqual([
+      '~(Tunc, detecto Calice, dicit:)~',
+      '~(Deinde disjunctis manibus dicit:)',
+      '~(Extensis manibus prosequitur:)',
+    ]);
+    // Section sans condition propre : la passe du moteur ne retire aucune ligne, quel que soit le jour.
+    const contexts: Record<string, string>[] = [
+      {},
+      { tempore: 'Passionis', feria: '7', die: 'Sabbato Sancto' },
+    ];
+    for (const subjects of contexts) {
+      const processed = processConditionalLines(content.split('\n'), { subjects });
+      expect(processed.isDayDependent).toBe(false);
+      expect(processed.lines).toEqual(content.split('\n').map((line) => line.replace(/^~/, '')));
+    }
   });
 
   test('calendrier 1960 : 7 octobre, Notre-Dame du Rosaire', () => {

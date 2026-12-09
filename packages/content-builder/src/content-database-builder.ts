@@ -102,6 +102,11 @@ export type CorpusBuildReport = {
   missingReferenceCount: number;
   missingReferenceExamples: string[];
   rejectedSubstitutions: string[];
+  /**
+   * Renvois de domaine gardés (« domaine/fichier [section] -> Fichier:Section ») : texte de l'office
+   * que la messe lit, cible différente pour la messe (ADR 0008, section 4.5, point 2).
+   */
+  domainReferences: string[];
   textsWithMissingReferenceMarker: number;
   excludedTextCounts: { file: number; sectionName: number; section: number };
 };
@@ -343,6 +348,7 @@ function createCorpusReport(corpusConfig: DivinumOfficiumCorpusConfig): CorpusBu
     missingReferenceCount: 0,
     missingReferenceExamples: [],
     rejectedSubstitutions: [],
+    domainReferences: [],
     textsWithMissingReferenceMarker: 0,
     excludedTextCounts: { file: 0, sectionName: 0, section: 0 },
   };
@@ -463,6 +469,7 @@ function insertCorpusTexts(
   report.missingReferenceCount = corpus.missingReferences.size;
   report.missingReferenceExamples = [...corpus.missingReferences].slice(0, MAX_MISSING_REFERENCE_EXAMPLES);
   report.rejectedSubstitutions = [...corpus.rejectedSubstitutions];
+  report.domainReferences = [...corpus.domainReferences];
   return report;
 }
 

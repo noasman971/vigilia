@@ -296,7 +296,7 @@ packages/liturgy-engine/src/
     text-resolution.ts          variante, conditions, renvois gardés
     kept-references.ts          @Fichier:Section[:subs], relatifs, imbriqués, de domaine
     perl-substitution.ts        déplacé de content-builder (section 4.5)
-    escapes.ts                  « ~( » rendu « ( » après les conditions
+    escapes.ts                  « ~ » remis par le constructeur (P04) ; ôté par les conditions
   explanation/
     explanation-step.ts         ExplanationStep, recorder
     rule-catalogue.ts           RULE_CATALOGUE
@@ -650,17 +650,44 @@ le rang vient du `[Rank]` du fichier, variante 1960.
    résout dans le domaine du lecteur.
    - Le constructeur calcule la liste ; un test la fige à 2 textes.
    - `is_day_dependent` prend le sens « dépend du contexte (jour ou domaine) » ; pas de nouvelle colonne.
+   - **Fait au lot P04** (10 décembre 2026). Règle appliquée telle quelle, sans liste de sections
+     écrite à la main (décision technique) : un renvoi d'un texte de l'office que la messe lit dans
+     `horas` (`C\d`, `Comment.txt` ou fichier absent de `missa` : `setupstring_layers`,
+     SetupString.pl l. 570-573) est gardé si la messe lit le fichier visé dans `missa` et que la
+     cible y donne un autre texte (ou une cible dépendant du jour) : `isDomainDependentInclusion`.
+     Liste au rapport de construction (`domainReferences`, 18 renvois au lieu où ils sont écrits).
+   - **Mesuré** (**vérifié**) : **24 textes**, pas 2. `C10b`, `C10n`, `Sancti/07-16sab [Oratio]`
+     (gagnant de la messe 5 jours de 2020 à 2050 : le prototype ne cherchait que dans
+     `horas/Commune`) ; 13 sections de `C12`, `C12N`, `C12Q` (petit office de la Vierge, sections
+     de l'office seulement : coût, elles ne sont plus comparées sans jour ; le moteur leur rend le même
+     texte pour l'office) ; 7 textes de propres locaux, dont 4 en-têtes (`[Rule]`, `[Name]`) ;
+     `Tempora/Quad5-5Feriarc [Oratio 2]`. Le test de `test:contenu` fige 26 textes : ces 24, et 2 qui
+     gardaient déjà leur renvoi pour `getrefs`. Aucun en français.
+   - Conséquence pour P09 : 4 en-têtes de propres locaux (hors du calendrier général) contiennent un
+     renvoi gardé ; le calendrier doit savoir les résoudre (domaine du lecteur).
 3. **Parenthèse échappée** (lot P04). DO écrit `~(` pour une parenthèse qui n'est pas une condition
    (exemple : `missa/Latin/Tempora/Quad6-6.txt` l. 436, 450, 454). Dans un texte dépendant du jour, le
    constructeur garde `~(` ; le moteur rend `(` après les conditions (`text/escapes.ts`).
+   - **Fait au lot P04** (10 décembre 2026), avec un écart de forme. Une section gardée brute garde
+     déjà ses « ~ » d'origine. Le défaut touche une section déjà traitée pour 1960 (« ~ » ôté) que
+     rend dépendante du jour un renvoi gardé : le constructeur y remet un « ~ » devant chaque ligne
+     que les conditions changeraient (`escapeFixedText`, `text/escapes.ts`), jamais dans un
+     `__preamble`. Le moteur n'a pas d'étape à lui : `processConditionalLines` ôte ce « ~ », une
+     seule fois, comme `process_conditional_lines` (SetupString.pl l. 464). Une étape de plus ôterait
+     le second « ~ » d'une ligne « ~~ ».
+   - **Mesuré** (**vérifié**) : 3 lignes, toutes dans `missa/Tempora/Quad6-6 [Prelude]` ; sans elles,
+     la passe du moteur ôtait 5 lignes sur 622 (les 3 parenthèses et 2 prières) ; avec, aucune.
 
-Effets attendus du lot P04 (à mesurer) :
+Effets du lot P04, mesurés le 10 décembre 2026 (attendu : environ 3 textes, 2 clés) :
 
-- environ 3 textes changés ;
-- 2 clés passent de `identical` à `day-dependent` dans `tools/reference/expected-counts.json` ;
-- avant le lot, copier la base courante dans `.cache/reference/public-phase-1.sqlite` et la passer en
-  `--reference` ;
-- mêmes contrôles pour la base privée (`-- --prive`).
+- 25 textes changés face à `public-phase-1.sqlite` : les 24 renvois de domaine (23 deviennent
+  dépendant du contexte ; `C12N [Special Completorium]` l'était déjà) et `Quad6-6 [Prelude]` ;
+  0 `missing`, 0 `added`, calendrier identique ;
+- 23 clés passent de `identical` à `day-dependent` dans `tools/reference/expected-counts.json`
+  (propres et communs : 30 984 → 30 961, 220 → 243 ; textes de Vigilia 246 → 269) ;
+- base privée face à `prive-phase-1.sqlite` : les mêmes 25 latins, 0 français ;
+- empreintes : publique `sha256:042250aa…`, privée `sha256:4270f8a2…` ; 327 textes latins dépendant
+  du jour (304 avant) ; copies `public-p04.sqlite` et `prive-p04.sqlite` faites (référence de P06).
 
 ### 4.6 Droits
 
@@ -1507,7 +1534,7 @@ Vérifiées le 4 décembre 2026, dans la copie de DO.
 |---|---|
 | `getproprium` et `getfromcommune` portés pour la messe | Définis (`pr` l. 571, 627), jamais appelés : `proper-items.ts` = `getitem` seulement |
 | « 1er mai un dimanche → T13 » | T13 ne joue qu'en 2038 ; un 1er mai un dimanche garde la fête, sans transfert |
-| 9 renvois de domaine à garder | 2 textes (`C10b`, `C10n` `[Oratio]`) ; « 55 » compte des oraisons |
+| 9 renvois de domaine à garder | 2 textes (`C10b`, `C10n` `[Oratio]`) ; « 55 » compte des oraisons. Corrigé au lot P04 : la règle, appliquée à tout texte de l'office que la messe lit, en garde 24 (section 4.5) |
 | Rose : violet supposé chez DO | DO met `deeppink` 62 jours : l'option `do` est rose |
 | `massPrecedenceRanks` : option `do` = rangs de l'office | Option `do` = rangs `missa` (Ste Françoise gagne la messe du 2049-03-09) ; `office-ranks` est la lecture écrite |
 | RM n. 453 douteux | Existe ; RM n. 444-446 cités aussi |
@@ -1578,7 +1605,8 @@ l'aide de DO et dans le registre) :
   le registre, et chaque écart avec DO est attribué à sa décision.
 - La comparaison 2020-2050 tourne en CI dès P02, avec des clés activées lot par lot.
 - La base passe au schéma 2 (R1 accordée) ; la non-régression lit les versions 0, 1 et 2.
-- Trois textes environ changent en P04 ; `expected-counts.json` de la phase 1 change, justifié au commit.
+- 25 textes changent en P04 (3 attendus) ; `expected-counts.json` de la phase 1 change (23 clés),
+  justifié au commit.
 - `liturgy-cli` devient utilisable ; son code 1 change de sens (erreur du calcul).
 - La CI gagne un job d'environ 60 minutes au plus.
 - Le français reste hors de la phase (phase 7).

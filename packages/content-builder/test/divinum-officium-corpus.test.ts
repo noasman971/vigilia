@@ -587,6 +587,169 @@ describe('commun pascal (C1, C2, C3 → C1p, C2p, C3p dans l’office)', () => {
   });
 });
 
+describe('renvoi de domaine : texte de l’office que la messe lit, cible différente pour la messe', () => {
+  beforeEach(() => {
+    // Comme Sancti/01-01 : même oraison dans les deux domaines, accents différents.
+    writeLatinFile('horas', 'Sancti/01-01', [
+      '[Oratio]',
+      'Oratio officii.',
+      '',
+      '[Secreta]',
+      'Secreta communis.',
+      '',
+      '[Ant 3]',
+      'Antiphona officii.',
+    ]);
+    writeLatinFile('missa', 'Sancti/01-01', [
+      '[Oratio]',
+      'Oratio missae.',
+      '',
+      '[Secreta]',
+      'Secreta communis.',
+    ]);
+  });
+
+  const resolveNamed = (domain: string, file: string, name: string) =>
+    corpus.resolveSection(
+      domain,
+      file,
+      corpus.listSections(domain, file).find((section) => section.name === name)!,
+    );
+
+  test('commun de l’office (comme C10b) : renvoi gardé, ancré, dépendant du contexte, noté', () => {
+    writeLatinFile('horas', 'Commune/C10b', ['[Oratio]', '@Sancti/01-01']);
+    expect(resolveNamed('horas', 'Commune/C10b', 'Oratio')).toEqual({
+      text: '@Sancti/01-01:Oratio',
+      isDayDependent: true,
+    });
+    expect([...corpus.domainReferences]).toEqual(['horas/Commune/C10b [Oratio] -> Sancti/01-01:Oratio']);
+  });
+
+  test('fichier de l’office absent de la messe (comme Sancti/07-16sab) : même règle', () => {
+    writeLatinFile('horas', 'Sancti/07-16sab', ['[Oratio]', '@Sancti/01-01']);
+    expect(resolveNamed('horas', 'Sancti/07-16sab', 'Oratio').text).toBe('@Sancti/01-01:Oratio');
+  });
+
+  test('même texte dans les deux domaines, ou section absente de la messe : renvoi développé', () => {
+    writeLatinFile('horas', 'Commune/C10c', [
+      '[Secreta]',
+      '@Sancti/01-01',
+      '',
+      '[Ant 1]',
+      '@Sancti/01-01:Ant 3',
+    ]);
+    expect(resolveNamed('horas', 'Commune/C10c', 'Secreta')).toEqual({
+      text: 'Secreta communis.',
+      isDayDependent: false,
+    });
+    expect(resolveNamed('horas', 'Commune/C10c', 'Ant 1').text).toBe('Antiphona officii.');
+    expect([...corpus.domainReferences]).toEqual([]);
+  });
+
+  test('texte de l’office que la messe ne lit pas, texte de la messe : chacun dans son domaine', () => {
+    // missa/Sancti/10-07 existe (fixture commune) : la messe ne lit pas horas/Sancti/10-07.
+    writeLatinFile('horas', 'Sancti/10-07', ['[Oratio]', '@Sancti/01-01']);
+    writeLatinFile('missa', 'Sancti/10-20', ['[Oratio]', '@Sancti/01-01']);
+    expect(resolveNamed('horas', 'Sancti/10-07', 'Oratio').text).toBe('Oratio officii.');
+    expect(resolveNamed('missa', 'Sancti/10-20', 'Oratio').text).toBe('Oratio missae.');
+    expect([...corpus.domainReferences]).toEqual([]);
+  });
+
+  test('renvoi imbriqué : gardé au niveau où la cible diffère, noté à cet endroit', () => {
+    writeLatinFile('horas', 'Commune/C10b', ['[Oratio]', '@Sancti/01-01']);
+    writeLatinFile('horas', 'Commune/C12', [
+      '[Minor final]',
+      '#Oratio',
+      '@Commune/C10b:Oratio',
+      '#Conclusio',
+    ]);
+    expect(resolveNamed('horas', 'Commune/C12', 'Minor final')).toEqual({
+      text: '#Oratio\n@Sancti/01-01:Oratio\n#Conclusio',
+      isDayDependent: true,
+    });
+    expect([...corpus.domainReferences]).toEqual(['horas/Commune/C10b [Oratio] -> Sancti/01-01:Oratio']);
+  });
+});
+
+describe('« ~ » gardé dans un texte devenu dépendant du jour par un renvoi gardé', () => {
+  beforeEach(() => {
+    // Comme missa/Tempora/Quad6-6 [Prelude] : lignes sans condition propre, puis un renvoi vers une
+    // section à lignes conditionnelles, gardé.
+    writeLatinFile('missa', 'Tempora/Quad6-6', [
+      '[Prelude]',
+      'v. Textus primus.',
+      '~(Textus secundus:)~',
+      'v. Textus tertius.',
+      '@:Benedictio',
+      '',
+      '[Benedictio]',
+      'Benedictio.',
+      '(sed tempore paschali)',
+      'Benedictio paschalis.',
+      '',
+      '[Postlude]',
+      '~(Textus quartus:)',
+      'v. Textus quintus.',
+    ]);
+  });
+
+  test('ligne échappée : la seconde passe des conditions (moteur) la rend telle que DO', () => {
+    const resolved = corpus.resolveSection(
+      'missa',
+      'Tempora/Quad6-6',
+      corpus.listSections('missa', 'Tempora/Quad6-6')[0]!,
+    );
+    expect(resolved).toEqual({
+      text: 'v. Textus primus.\n~(Textus secundus:)~\nv. Textus tertius.\n@Tempora/Quad6-6:Benedictio',
+      isDayDependent: true,
+    });
+    expect(processConditionalLines(resolved.text.split('\n'))).toEqual({
+      lines: [
+        'v. Textus primus.',
+        '(Textus secundus:)~',
+        'v. Textus tertius.',
+        '@Tempora/Quad6-6:Benedictio',
+      ],
+      isDayDependent: false,
+    });
+  });
+
+  test('texte fixe : « ~ » ôté comme par Divinum Officium, rien d’échappé', () => {
+    const postlude = corpus
+      .listSections('missa', 'Tempora/Quad6-6')
+      .find((section) => section.name === 'Postlude');
+    expect(corpus.resolveSection('missa', 'Tempora/Quad6-6', postlude!)).toEqual({
+      text: '(Textus quartus:)\nv. Textus quintus.',
+      isDayDependent: false,
+    });
+  });
+
+  test('section gardée brute : lignes brutes, « ~ » d’origine, sans second échappement', () => {
+    writeLatinFile('missa', 'Tempora/Quad6-5', [
+      '[Prelude]',
+      '~(Textus primus:)',
+      'v. Textus secundus.',
+      '(sed tempore paschali)',
+      'v. Textus paschalis.',
+    ]);
+    const section = corpus.listSections('missa', 'Tempora/Quad6-5')[0]!;
+    expect(corpus.resolveSection('missa', 'Tempora/Quad6-5', section).text).toBe(
+      '~(Textus primus:)\nv. Textus secundus.\n(sed tempore paschali)\nv. Textus paschalis.',
+    );
+  });
+
+  test('préambule : jamais échappé, le moteur ne lui applique pas les conditions', () => {
+    writeLatinFile('horas', 'Psalterium/Psalmi/Psalm900', ['~(Titulus:)', '@Tempora/Quad6-6:Benedictio']);
+    const preamble = corpus
+      .readFile('horas', 'Psalterium/Psalmi/Psalm900')!
+      .find((section) => section.name === PREAMBLE_SECTION_NAME)!;
+    expect(corpus.resolveSection('horas', 'Psalterium/Psalmi/Psalm900', preamble)).toEqual({
+      text: '(Titulus:)\n@Tempora/Quad6-6:Benedictio',
+      isDayDependent: true,
+    });
+  });
+});
+
 // La sémantique de Perl des substitutions est testée dans le moteur
 // (packages/liturgy-engine/test/text/perl-substitution.test.ts). Ici : ce que le corpus en garde.
 describe('applySubstitutions : substitutions refusées notées par le corpus', () => {

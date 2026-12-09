@@ -208,9 +208,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **`setupstring` supprime `__preamble`** (psaumes, ordinaire) : le rappeler avec `'resolve@' => 0`.
   Divinum Officium affiche d'ailleurs ces fichiers par `do_read`, pas par `setupstring`.
 - **Non-régression par défaut** : la référence est la base de la phase 0. Depuis la correction des
-  substitutions et les renvois gardés, `npm run contenu:non-regression` rend 1 avec 249 `changed`
-  (66 + 188, 5 textes touchés deux fois ; base privée : 269, dont 20 français) : attendu. Avant un
-  changement de contenu, copier la base courante et la passer en `--reference`.
+  substitutions, les renvois gardés et le lot P04, `npm run contenu:non-regression` rend 1 avec 271
+  `changed` (base privée : 291, dont 20 français) : attendu (`docs/fidelite.md`). Avant un changement
+  de contenu, copier la base courante et la passer en `--reference` (après P04 :
+  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`).
 - **`expected-counts.json`** : un changement de contenu voulu fait échouer `contenu:comparer -- --check`
   (code 1) si un nombre de la comparaison bouge, ou si un texte marqué non comparé entre, sort ou change
   de statut. Relancer `-- --update-expected-counts` (base publique seulement), relire le diff, le
@@ -262,8 +263,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   (`V4 [Versum Tertia]`), 1 classée (`Bavaria/06-05 [Officium]`). Seuls les écarts `different` se
   classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
   des lignes à la base).
-- Renvois gardés (190 textes, 311 lignes) : à résoudre par le moteur de la phase 2 (variante,
-  conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition). 12 visent
+- Renvois gardés (213 textes, 335 lignes) : à résoudre par le moteur de la phase 2 (variante,
+  conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition, renvoi de
+  domaine résolu dans le domaine du lecteur : 24 textes depuis P04, dont 4 en-têtes `[Rule]` ou
+  `[Name]` de propres locaux). Lignes « ~ » remises par la construction (P04) :
+  `processConditionalLines` les ôte, sans autre étape. 12 visent
   `SanctiM/01-07`, hors des dossiers lus (`Tempora/Nat07` à `Nat12 [Responsory2]`) : `(sed rubrica
   1960)` les ôte toujours en 1960 (testé). 22 se résolvent à l'affichage, selon l'heure (`getrefs`,
   phase 2 ou 5) : 10 vers `Octava` (Passau) et 12 `@Fichier:…Oratio…` des sections `[Commemoratio…]`

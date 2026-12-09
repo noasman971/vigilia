@@ -17,6 +17,7 @@ import {
   applyInclusionSubstitutions,
   BLANK_LINE_PATTERN,
   CONDITIONAL_PATTERN,
+  escapeFixedText,
   evaluateCondition,
   INCLUSION_PATTERN,
   parseInclusion,
@@ -39,7 +40,10 @@ export type CorpusSection = {
 /** Texte d'une section après résolution des renvois. */
 export type ResolvedSection = {
   text: string;
-  /** Vrai si le texte dépend du jour (conditions ou renvois gardés). */
+  /**
+   * Vrai si le texte dépend du contexte de lecture : du jour (conditions, renvois gardés) ou du
+   * domaine du lecteur (renvoi de domaine, `isDomainDependentInclusion`).
+   */
   isDayDependent: boolean;
 };
 
@@ -96,6 +100,11 @@ export class DivinumOfficiumCorpus {
   readonly missingReferences = new Set<string>();
   /** Substitutions que JavaScript ne sait pas appliquer : le texte reste inchangé. */
   readonly rejectedSubstitutions = new Set<string>();
+  /**
+   * Renvois gardés pour leur seul domaine (`isDomainDependentInclusion`) :
+   * « domaine/fichier [section] -> Fichier:Section », au lieu où le renvoi est écrit.
+   */
+  readonly domainReferences = new Set<string>();
   /** Dossier web/www de la copie de Divinum Officium. */
   readonly webRoot: string;
   /** Dossier de langue lu : « Latin », « Francais »… */
@@ -210,6 +219,10 @@ export class DivinumOfficiumCorpus {
    * Exceptions : un renvoi d'une section gardée brute vers un fichier hors de la base est développé
    * s'il tient en une ligne fixe et non vide (`expandOutsideTarget`) ; un renvoi que Divinum Officium résout à
    * l'affichage est gardé tel quel, sans marque (`isResolvedByGetrefs`, `isOratioBuiltByGetrefs`).
+   *
+   * Un renvoi de domaine est gardé aussi (`isDomainDependentInclusion`) : le texte dépend alors du
+   * domaine du lecteur. Au niveau 0, les lignes d'un texte dépendant du jour qui ne sont pas brutes
+   * sont échappées (`finishStoredText`).
    * @param domain Domaine du fichier, « missa » ou « horas ».
    * @param file Fichier de la section, sans extension.
    * @param section Section à résoudre (`listSections`).
@@ -244,7 +257,8 @@ export class DivinumOfficiumCorpus {
       isDayDependent ||= resolved.isDayDependent;
       text += resolved.text;
     }
-    return { text: depth ? text : text.replace(/\s+$/, ''), isDayDependent };
+    if (depth) return { text, isDayDependent };
+    return { text: finishStoredText(text, section.name, isDayDependent), isDayDependent };
   }
 
   /**
@@ -297,7 +311,7 @@ export class DivinumOfficiumCorpus {
    * (« sed » ôte la ligne qui précède). Une ligne vide, ou « _ », fermerait un bloc « versus » ou
    * « omittitur » (Perl `$blankline_regex`) ; plusieurs lignes, ou un texte qui dépend du jour,
    * changeraient aussi ce que rend Divinum Officium : le renvoi reste alors gardé (test:contenu vérifie
-   * que les conditions de 1960 l'ôtent toujours).
+   * que les conditions de 1960 l'ôtent toujours). Un renvoi de domaine reste gardé aussi.
    * @returns La ligne développée, saut de ligne compris, ou `null` pour garder le renvoi.
    */
   private expandOutsideTarget(
@@ -307,6 +321,10 @@ export class DivinumOfficiumCorpus {
   ): string | null {
     if (this.isStoredFile(found.targetDomain, targetFile)) return null;
     if (this.isDayDependentInclusion(found, targetFile, request)) return null;
+    if (this.isDomainDependentInclusion(found, targetFile, request)) {
+      this.noteDomainReference(request);
+      return null;
+    }
     const { inclusion, depth, root } = request;
     const expand = () =>
       this.expandInclusion(found.targetDomain, targetFile, found.variants[0]!, inclusion, depth, root);
@@ -324,8 +342,9 @@ export class DivinumOfficiumCorpus {
   }
 
   /**
-   * Résout un renvoi : texte visé, renvoi gardé s'il dépend du jour ou si `getrefs` le construit à
-   * l'affichage (`isOratioBuiltByGetrefs`), ou cible absente.
+   * Résout un renvoi : texte visé, renvoi gardé s'il dépend du jour, du domaine du lecteur
+   * (`isDomainDependentInclusion`) ou si `getrefs` le construit à l'affichage
+   * (`isOratioBuiltByGetrefs`), ou cible absente.
    */
   private resolveInclusion(request: InclusionRequest): ResolvedSection {
     const { domain, inclusion, depth, root } = request;
@@ -339,7 +358,67 @@ export class DivinumOfficiumCorpus {
     if (this.isDayDependentInclusion(found, targetFile, request)) {
       return keepInclusion(targetFile, targetSectionName, inclusion.substitutions);
     }
+    if (this.isDomainDependentInclusion(found, targetFile, request)) {
+      this.noteDomainReference(request);
+      return keepInclusion(targetFile, targetSectionName, inclusion.substitutions);
+    }
     return this.expandInclusion(found.targetDomain, targetFile, found.variants[0]!, inclusion, depth, root);
+  }
+
+  /**
+   * Renvoi de domaine (ADR 0008, section 4.5, point 2). La messe lit dans l'office les communs et les
+   * fichiers qu'elle n'a pas (`selectDomainForFile`, SetupString.pl l. 570-573). Elle résout pourtant
+   * chaque renvoi d'un tel texte depuis son propre dossier, par la même règle : `get_loadtime_inclusion`
+   * (l. 514-540) appelle `setupstring`, qui part de `$datafolder`. Ainsi `horas/Commune/C10b [Oratio]`
+   * (`@Sancti/01-01`) donne à la messe l'oraison de `missa/Sancti/01-01`, à l'office celle de
+   * `horas/Sancti/01-01`. Le renvoi est gardé quand les deux textes diffèrent : le moteur le résout
+   * dans le domaine du lecteur.
+   *
+   * Vrai si le texte stocké est un texte de l'office que la messe lit, si la cible que lirait la messe
+   * vient de l'autre domaine, et si son texte développé (ou sa nature : variantes, conditions) diffère
+   * de celui de l'office. La messe ne connaît pas le commun pascal : sa cible est développée comme
+   * pour un texte de la messe.
+   */
+  private isDomainDependentInclusion(
+    found: InclusionTarget,
+    targetFile: string,
+    request: InclusionRequest,
+  ): boolean {
+    const { root, inclusion, depth } = request;
+    if (root.domain !== 'horas' || this.selectDomainForFile('missa', root.file) !== 'horas') return false;
+    const massTarget = this.findInclusionTarget('missa', targetFile, found.variants[0]!.name);
+    if (!massTarget) return false;
+    const officeSource = this.selectDomainForFile(found.targetDomain, targetFile);
+    if (this.selectDomainForFile(massTarget.targetDomain, targetFile) === officeSource) return false;
+    const massRequest = { ...request, root: { domain: 'missa', file: root.file } };
+    if (this.isDayDependentInclusion(massTarget, targetFile, massRequest)) return true;
+    return this.withoutSideEffects(() => {
+      const office = this.expandInclusion(
+        found.targetDomain,
+        targetFile,
+        found.variants[0]!,
+        inclusion,
+        depth,
+        root,
+      );
+      const mass = this.expandInclusion(
+        massTarget.targetDomain,
+        targetFile,
+        massTarget.variants[0]!,
+        inclusion,
+        depth,
+        massRequest.root,
+      );
+      return office.text !== mass.text || office.isDayDependent !== mass.isDayDependent;
+    });
+  }
+
+  /** Note un renvoi de domaine dans `domainReferences`, au lieu où il est écrit. */
+  private noteDomainReference(request: InclusionRequest): void {
+    const { targetFile, targetSectionName } = describeInclusionTarget(request);
+    this.domainReferences.add(
+      `${request.domain}/${request.file} [${request.sectionName}] -> ${targetFile}:${targetSectionName}`,
+    );
   }
 
   /**
@@ -481,17 +560,20 @@ export class DivinumOfficiumCorpus {
     });
   }
 
-  /** Lance une résolution d'essai sans toucher à `missingReferences` ni à `rejectedSubstitutions`. */
+  /**
+   * Lance une résolution d'essai sans toucher à `missingReferences`, `rejectedSubstitutions` ni
+   * `domainReferences`.
+   */
   private withoutSideEffects<T>(step: () => T): T {
-    const missingReferences = [...this.missingReferences];
-    const rejectedSubstitutions = [...this.rejectedSubstitutions];
+    const notes = [this.missingReferences, this.rejectedSubstitutions, this.domainReferences];
+    const saved = notes.map((note) => [...note]);
     try {
       return step();
     } finally {
-      this.missingReferences.clear();
-      for (const reference of missingReferences) this.missingReferences.add(reference);
-      this.rejectedSubstitutions.clear();
-      for (const substitution of rejectedSubstitutions) this.rejectedSubstitutions.add(substitution);
+      notes.forEach((note, index) => {
+        note.clear();
+        for (const entry of saved[index]!) note.add(entry);
+      });
     }
   }
 
@@ -629,6 +711,21 @@ function keepInclusion(
   substitutions?: string,
 ): ResolvedSection {
   return { text: formatInclusion(targetFile, targetSectionName, substitutions), isDayDependent: true };
+}
+
+/**
+ * Texte écrit dans la base pour une section qui n'est pas gardée brute : espaces de fin ôtés. S'il
+ * dépend du contexte (renvoi gardé), ses lignes, déjà traitées pour 1960, sont échappées
+ * (`escapeFixedText` : « ~ » devant une ligne qui commence par une parenthèse ou par « ~ ») ; le moteur leur
+ * appliquera les conditions sans les changer (ADR 0008, section 4.5, point 3). Pas d'échappement
+ * pour un préambule : le moteur ne lui applique jamais les conditions.
+ * @param text Texte résolu, lignes déjà traitées et renvois gardés.
+ * @param sectionName Nom de la section.
+ * @param isDayDependent Le texte garde-t-il un renvoi ?
+ */
+function finishStoredText(text: string, sectionName: string, isDayDependent: boolean): string {
+  const trimmedText = text.replace(/\s+$/, '');
+  return isDayDependent && sectionName !== PREAMBLE_SECTION_NAME ? escapeFixedText(trimmedText) : trimmedText;
 }
 
 /**

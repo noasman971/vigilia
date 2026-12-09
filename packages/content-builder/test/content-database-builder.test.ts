@@ -112,6 +112,7 @@ describe('buildContentDatabase', () => {
         missingReferenceCount: 0,
         missingReferenceExamples: [],
         rejectedSubstitutions: [],
+        domainReferences: [],
         textsWithMissingReferenceMarker: 0,
         excludedTextCounts: { file: 1, sectionName: 1, section: 1 },
       },
