@@ -33,7 +33,10 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 28 entrées `provisional` (17 réglées sur une autre option que `do`, 11 sur `do`
-parce que le Code y dit la même chose que DO), 26 `pending`, aucune `decided`.
+parce que le Code y dit la même chose que DO), 26 `pending`, aucune `decided`. Parmi les 17, trois
+ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
+`commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
+`dedicationFeasts` n'a montré aucun effet à ce jour (à mesurer).
 
 Le propriétaire valide **point par point**, jamais en bloc : une entrée ne passe à `decided` que sur
 une réponse qui la nomme.
@@ -85,6 +88,11 @@ port) ; sinon une section, une clé ou une description.
 - `confirmation` : DO semble suivre la règle : le propriétaire confirme ; une option, testée.
 - `display` : choix d'affichage.
 - `latent` : désaccord possible, sans cas en 2020-2050.
+
+Nombre d'options (ADR 0008, section 7.1) : au moins deux pour `disagreement` et `latent` de la phase 2.
+Hors de la phase 2 (phases 3 et 5, hors phase, propres locaux), l'option `do` seule est admise jusqu'à
+la phase de l'entrée : la lecture n'y est pas encore établie. La sorte `disagreement` d'une telle entrée
+est alors provisoire : elle se confirme dans sa phase, quand DO et la lecture sont relevés.
 
 ### Champs de chaque entrée
 
@@ -209,7 +217,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Question : Saint Nom de Jésus un dimanche 5 janvier : faut-il la mémoire de S. Télesphore ?
 - Règles citées : CR n. 17 ; CR n. 111b ; CR n. 111c
 - Comportement de DO : Branche c5 : le saint est ôté un dimanche ; aucune mémoire.
-- Lignes de DO : `hc` l. 378-380
+- Lignes de DO : `hc` l. 379-381
 - Lecture des rubriques : Deux lectures. (1) La fête prend la place du dimanche « avec tous ses droits et privilèges » (n. 17) ; un dimanche de IIe classe n’admet que la mémoire d’une fête de IIe classe (n. 111b) : pas de S. Télesphore, comme DO. (2) Le jour reste une fête de IIe classe : une mémoire ordinaire est admise (n. 111c). Le texte n’exclut aucune des deux.
 - `readingIsExplicit` : `false`
 - Options :
@@ -327,10 +335,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Règles citées : CR n. 96a ; CR n. 97 ; CR n. 98
 - Comportement de DO : Annonciation le lundi 2 avril, S. Joseph le mardi 3.
 - Lignes de DO : `Transfer/325.txt` l. 7-9
-- Lecture des rubriques : Plusieurs fêtes transférées se placent dans l'ordre du tableau des préséances (n. 98) : à relire ; S. Joseph pourrait passer d'abord par sa date.
+- Lecture des rubriques : Deux règles en tension. (1) Quand l'Annonciation est transférée après Pâques, sa place propre est le lundi après le dimanche in Albis (n. 96a) ; S. Joseph va alors au jour libre suivant (n. 96), le mardi. DO suit cette lecture. (2) Des fêtes de Ire classe transférées à des jours successifs suivent l'ordre du tableau de n. 91 ; à fêtes égales, l'office empêché le premier passe avant (n. 98). Les deux fêtes sont au même rang de ce tableau (n° 11, fêtes de Ire classe de l'Église universelle) : S. Joseph, empêché le 19 mars, passerait d'abord. Le texte ne dit pas laquelle des deux règles l'emporte.
 - `readingIsExplicit` : `false`
 - Options :
   - `do` : Annonciation lundi, S. Joseph mardi
+    - Règles : CR n. 96a
   - `joseph-first` : S. Joseph lundi, Annonciation mardi
     - Règles : CR n. 98
 - `writtenRubricsOption` : `null`
@@ -340,7 +349,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
 - `disagreesOn` : `dates` (4)
   - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
-- Notes : Lecture des rubriques à établir : writtenRubricsOption null jusque-là.
+- Notes : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO) ou départage de n. 98 (office empêché le premier ; option joseph-first) ? readingIsExplicit et writtenRubricsOption seront revus selon sa réponse ; le réglage reste do d'ici là. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu.
 
 ### holyNamePlacement
 
@@ -392,7 +401,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Question : Année à 23 dimanches après la Pentecôte : le XXIIIe est-il omis, le XXIVe dit en dernier ?
 - Règles citées : CR n. 18
 - Comportement de DO : Le XXIIIe est omis ; le XXIVe est toujours le dernier.
-- Lignes de DO : `Date` l. 71-72
+- Lignes de DO : `Date` l. 69-71
 - Lecture des rubriques : Le XXIVe dimanche est toujours le dernier (n. 18).
 - `readingIsExplicit` : `true`
 - Options :
@@ -541,7 +550,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Vigile qui tombe un dimanche (hors Noël) : omise ?
 - Règles citées : CR n. 33
-- Comportement de DO : Branche c3 du code (les tables n'ont pas tous les cas).
+- Comportement de DO : Vigile omise. Les tables ôtent celles du 23 juin et du 14 août ; la branche c3 du code ôte celles du 28 juin et du 9 août (les tables n'ont pas tous les cas).
 - Lignes de DO : `hc` l. 373-375 ; `Transfer/f.txt` l. 11 ; `Transfer/b.txt` l. 27
 - Lecture des rubriques : Même règle (n. 33).
 - `readingIsExplicit` : `true`
@@ -550,8 +559,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (10)
-  - Note : Liste dans la sortie de l'oracle.
+- `appliesOn` : `dates` (19)
+  - Dates : 2020-06-28, 2020-08-09, 2022-08-14, 2024-06-23, 2026-06-28, 2026-08-09, 2030-06-23, 2033-08-14,
+    2037-06-28, 2037-08-09, 2039-08-14, 2041-06-23, 2043-06-28, 2043-08-09, 2044-08-14, 2047-06-23,
+    2048-06-28, 2048-08-09, 2050-08-14
+  - Note : 10 jours par la branche c3 (28 juin, 9 août), 9 par les tables (23 juin : `f.txt` l. 11 ; 14 août : `b.txt` l. 27). Corrigé le 9 décembre 2026 : le nombre 10 ne comptait que la branche c3.
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -838,23 +850,23 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Phase : `2`
 - Groupe : `mass`
 - Question : Credo aux fêtes de IIe classe du sanctoral ?
-- Règles citées : CR n. 475c ; CR n. 475e ; CR n. 476b
+- Règles citées : CR n. 475a ; CR n. 475c ; CR n. 475d ; CR n. 475e ; CR n. 476b
 - Comportement de DO : Credo à toute fête de IIe classe du sanctoral sans « CredoDA » ni « no Credo ».
 - Lignes de DO : `pr` l. 983-1021
-- Lecture des rubriques : Pas de Credo aux fêtes de IIe classe (n. 476b), sauf fêtes du Seigneur et de la Vierge (n. 475c), apôtres et évangélistes, Chaire de S. Pierre, S. Barnabé (n. 475e). Relu le 4 décembre 2026.
+- Lecture des rubriques : Pas de Credo aux fêtes de IIe classe (n. 476b), sauf fêtes du Seigneur et de la Vierge (n. 475c), apôtres et évangélistes, Chaire de S. Pierre, S. Barnabé (n. 475e). Le Credo reste dû le dimanche (n. 475a) et pendant les octaves de Noël, de Pâques et de la Pentecôte, même aux fêtes qui y tombent (n. 475d) : S. Étienne (26 décembre) et les Saints Innocents (28 décembre) le gardent. Relu le 4 décembre 2026 ; n. 475a et 475d ajoutés le 9 décembre 2026.
 - `readingIsExplicit` : `true`
 - Options :
   - `do` : Credo
-  - `listed-feasts-only` : Credo seulement aux fêtes listées
-    - Règles : CR n. 475c
+  - `listed-feasts-only` : Credo seulement aux fêtes listées, le dimanche et dans les octaves de Noël, de Pâques et de la Pentecôte
+    - Règles : CR n. 475a ; CR n. 475c ; CR n. 475d ; CR n. 475e ; CR n. 476b
 - `writtenRubricsOption` : `listed-feasts-only`
 - Réglage courant : `listed-feasts-only`
 - État : `provisional` (provisoire, à valider par le propriétaire)
 - `appliesOn` : `measured` (à mesurer)
   - Note : Mesuré par la comparaison ; exemple 2026-08-10.
 - `disagreesOn` : `measured` (à mesurer)
-  - Note : Fêtes de IIe classe du sanctoral hors n. 475c, 475e ; exemple 2026-08-10.
-- Notes : —
+  - Note : Fêtes de IIe classe du sanctoral hors n. 475c et 475e, et hors des octaves de n. 475d (ni le 26 ni le 28 décembre) ; exemple 2026-08-10.
+- Notes : Corrigé le 9 décembre 2026 (relecture de P00) : sans n. 475d, l'option écrite ôtait le Credo les 26 et 28 décembre, contre DO (Credo ces jours-là de 2020 à 2050, sortie des prototypes) et contre le Code. Test au lot P12 : Credo le 26 et le 28 décembre sous les deux options.
 
 ### credoThirdClassMarianFeasts
 
@@ -1245,7 +1257,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `appliesOn` : `measured` (à mesurer)
   - Note : À mesurer en phase 5.
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
 
 ### laurenceVigilSecondVespers
 
@@ -1253,7 +1265,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Phase : `5`
 - Groupe : `office-phase-5`
 - Question : Vigile de S. Laurent : ses IIes Vêpres sont-elles gardées (les autres vigiles les perdent) ?
-- Règles citées : CR, rubriques du bréviaire
+- Règles citées : —
 - Comportement de DO : Les vigiles perdent les IIes Vêpres, sauf S. Laurent (08-09) en 1960.
 - Lignes de DO : `hc` l. 328-330
 - Lecture des rubriques : À établir.
@@ -1265,7 +1277,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (à mesurer)
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Numéros du Code à relever en phase 5, dans les rubriques du bréviaire (CR n. 138-268, à vérifier) ; un numéro choisi sera une lecture, marquée « à relire ».
 
 ### lordsFeastReplacingSundayConcurrence
 
@@ -1285,7 +1297,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (à mesurer)
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Sorte `disagreement` provisoire (comportement de DO non étudié) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
 
 ### firstClassOctaveDaysConcurrence
 
@@ -1305,7 +1317,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (à mesurer)
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Sorte `disagreement` provisoire (comportement de DO non étudié) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
 
 ### allSoulsFirstVespers
 
@@ -1313,7 +1325,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Phase : `5`
 - Groupe : `office-phase-5`
 - Question : Défunts : l'office commence-t-il à Matines (sans Ires Vêpres) ?
-- Règles citées : CR, rubriques du bréviaire
+- Règles citées : —
 - Comportement de DO : En 1960, les Défunts commencent à Matines ; le code le marque d'un doute (« ??? »).
 - Lignes de DO : `hc` l. 307-311
 - Lecture des rubriques : À établir.
@@ -1325,7 +1337,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (à mesurer)
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Numéros du Code à relever en phase 5, dans les rubriques du bréviaire (CR n. 138-268, à vérifier) ; un numéro choisi sera une lecture, marquée « à relire ». Sorte `disagreement` provisoire (lecture à établir) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
 
 ### immaculateConceptionVespers
 
@@ -1346,7 +1358,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `appliesOn` : `examples` (1)
   - Dates : 2025-12-07
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
 
 ## Affichage (phase 3)
 

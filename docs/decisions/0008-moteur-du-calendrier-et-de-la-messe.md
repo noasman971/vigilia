@@ -2,7 +2,7 @@
 
 - Date : 2026-12-04 ; révisée le même jour après une relecture adverse (19 défauts vérifiés, tous
   corrigés ; section 15), puis après les décisions du propriétaire (section « Décisions du
-  propriétaire »).
+  propriétaire »). Corrigée le 2026-12-09 après la relecture adverse du lot P00 (section 15).
 - Statut : **acceptée (décisions techniques déléguées). Politique de rubriques décidée par le
   propriétaire (A) ; chaque lecture des rubriques reste à valider par lui, point par point**.
 - Phase : 2, « Calendrier et messe » (spécification, sections 4 et 7).
@@ -505,8 +505,11 @@ avec base vérifie que l'instantané contient chaque fichier cité par les const
 ### 4.4 Schéma 2
 
 Besoin : les 25 remplacements de fichiers du temporal valables en 1960 (`Tabulae/Tempora/Generale.txt`).
-Sans eux, la Semaine sainte, les féries du temps pascal et trois dimanches après la Pentecôte prennent
-le mauvais fichier.
+Sans eux, ces jours prennent le mauvais fichier (l. 54-102) : le vendredi de la semaine de la Passion
+(`Quad5-5`) ; quatre jours de la Semaine sainte (`Quad6-0`, `Quad6-4` à `Quad6-6`) ; un dimanche
+(`Pasc3-0`) et dix autres jours du temps pascal, dont le lundi des Rogations et la vigile de la
+Pentecôte ; trois dimanches et six féries après la Pentecôte (`Pent01-0`, `Pent02-0`, `Pent02-6`,
+`Pent03-0` à `Pent03-5`).
 
 Options :
 
@@ -714,7 +717,7 @@ de moins de 40 lignes, avec son `RuleId`.
 | `occurrence.c2-pre-1960-octaves` | l. 366-371 | règle d'avant 1960 | couverte par c1 | `isDoOnly` |
 | `occurrence.c3-vigil-on-sunday` | l. 373-375 | vigile un dimanche (sauf décembre) | 10 | CR n. 33 |
 | `occurrence.c4-octave-day-outside-christmas` | l. 376 | « infra octavam » hors Noël | 4 (`11-02oct`) | CR n. 64 |
-| `occurrence.c5-sanctoral-on-sunday` | l. 378-380 | dimanche : saint ôté selon les rangs | 1 376 | CR n. 15, 16, 33, 111b |
+| `occurrence.c5-sanctoral-on-sunday` | l. 379-381 | dimanche : saint ôté selon les rangs | 1 376 | CR n. 15, 16, 33, 111b |
 | `occurrence.b1-temporal-under-major-feast` | l. 391-395 | saint ≥ 6 : temporal ôté (sauf 2.1, 3.9, 4.9, dimanche) | 320 | CR n. 26, 108, 111a |
 | `occurrence.b2-sunday-under-lords-feast` | l. 396-400 | dimanche ≤ 5 sous une fête du Seigneur ≥ 5 | 52 | CR n. 16a, 17, 112b ; TAB note 1 |
 | `occurrence.saturday-of-our-lady` | l. 423-443 | samedi, tout < 1.4 : `C10x`, rang 1.3 | 359 | CR n. 78 |
@@ -1064,7 +1067,7 @@ entrées réglées sur une autre option que `do` :
 | `commemorationOrder` | `precedence-table` | à mesurer |
 | `commemorationCountLowerClasses` | `two` | 0 attendu |
 | `massCommemorationLimitChoice` | `first-by-order` | à mesurer (environ 64) |
-| `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer |
+| `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer (jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
 | `credoThirdClassMarianFeasts` | `no-credo` | à mesurer |
 | `adventPreface` | `trinity-or-common` | à mesurer (jours de l'Avent sans préface propre) |
 | `prefaceFromCommemoration` | `never` | à mesurer |
@@ -1338,7 +1341,8 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 
 | Cas | Dates 2020-2050 | Ce qu'on vérifie |
 |---|---|---|
-| Pâques précoce | 2035-03-25, 2046-03-25 ; 2024-03-31 | Annonciation et S. Joseph transférés ; 28 dimanches après la Pentecôte |
+| Pâques le 25 mars (la plus précoce de 2020-2050) | 2035-03-25, 2046-03-25 | Annonciation le lundi 2 avril, S. Joseph le mardi 3 (`325` l. 7, 9 ; T11, T12) ; 28 dimanches après la Pentecôte |
+| Pâques le 31 mars | 2024-03-31 | Annonciation (Lundi saint) transférée au lundi 8 avril (`331` l. 9) ; S. Joseph gardé le 19 mars (mardi de la Passion) ; 27 dimanches après la Pentecôte |
 | Pâques tardive | 2038-04-25 | 23 dimanches après la Pentecôte ; litanies le mardi 27 avril ; T13 |
 | Année bissextile | 2024-02-24 à 2024-02-29 ; 2048 | clé du sanctoral ; S. Matthias le 25 |
 | Annonciation empêchée | 2024, 2027, 2029, 2032, 2035, 2040, 2043, 2046 | T11 |
@@ -1353,6 +1357,7 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 | Saint Nom | dimanche 5 janvier : 2020, 2025, 2031, 2042, 2048 | T1 ; `holyNameSundayJanuary5Commemoration` |
 | 13 janvier un dimanche, samedi 12 | 2030, 2036, 2041, 2047 | Sainte Famille sans mémoire ; `saturdayJanuary12Office` |
 | Dimanche 29-31 décembre | 12 jours | `christmasOctaveSundayCommemoration` |
+| S. Étienne et Saints Innocents | 26 et 28 décembre, chaque année (sauf un dimanche : `Nat1-0` gagne) | Credo sous les deux options de `credoSecondClassFeasts` (CR n. 475d) |
 | Missions | 31 dimanches ; 2026-10-18 (S. Luc) ; 2024-10-20 (`Commune/Propaganda` en mémoire, jamais gagnante) | `missionSundayCollect` : messe du dimanche, mémoire de la Propagation |
 | Rogations et S. Marc | 8 jours | `rogationsGreaterLitanies` |
 | 18 mai | chaque année ; Ascension le 18 mai : 2023, 2034, 2045 | `papalCoronationAnniversary` : DO ajoute l'oraison même ces jours-là ; lecture écrite (CR n. 449-450) : omise le 18, renvoyée au 19 ; tests dans les deux sens |
@@ -1500,6 +1505,21 @@ Corrections du lot P00 (relecture avant le commit, 4 décembre 2026) :
 | Comparaison sous `current` seule, alors que la politique A écarte `current` de DO | Deux passes : fidélité sous `divinum-officium`, réglages sous `current` (section 7.5) |
 | Réglage provisoire `do` partout, questions R1 à R3 ouvertes | Décisions du propriétaire du 4 décembre 2026 reportées (section « Décisions du propriétaire ») |
 
+Corrections de la relecture adverse de P00 (9 décembre 2026, vérifiées dans la copie de DO et la
+sortie des prototypes) :
+
+| Erreur | Correction |
+|---|---|
+| `credoSecondClassFeasts` : lecture et option `listed-feasts-only` sans CR n. 475d ; le réglage courant ôtait le Credo les 26 et 28 décembre | n. 475a et 475d ajoutés (Credo le dimanche et dans les octaves de Noël, de Pâques et de la Pentecôte, même aux fêtes qui y tombent). DO dit le Credo ces jours-là chaque année de 2020 à 2050. Cas limite et test (section 10.3, lot P12) |
+| `vigilsOmitted` : 10 jours | 19 : 10 par la branche c3 (28 juin, 9 août), 9 par les tables (`f.txt` l. 11 : 23 juin ; `b.txt` l. 27 : 14 août). Le nombre 10 de la section 5.4 reste juste pour c3 |
+| Section 10.3 : 2024 avec 2035 et 2046 (« Annonciation et S. Joseph transférés ; 28 dimanches ») | En 2024 (Pâques le 31 mars), seule l'Annonciation est transférée (au 8 avril) et l'année a 27 dimanches après la Pentecôte : deux lignes |
+| Branche c5 en `hc` l. 378-380 ; XXIIIe dimanche en `Date` l. 71-72 | `hc` l. 379-381 (l. 378 ferme c3) ; `Date` l. 69-71 |
+| Section 4.4 : « la Semaine sainte, les féries du temps pascal et trois dimanches après la Pentecôte » | Liste des 25 remplacements par période (vendredi de la Passion, dimanche `Pasc3-0`, féries après la Pentecôte compris) |
+| `annunciationAndJosephAfterEaster` : CR n. 96a cité sans être rendu | Lecture complétée : n. 96a (place propre de l'Annonciation, comme DO) contre le départage de n. 98 ; question reformulée, réglage `do` inchangé |
+| « 17 entrées qui écartent Vigilia de DO » | 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2 |
+| Registre : `disagreement` à une seule option, contre la convention « au moins deux options » | Règle de la section 7.1 recopiée dans les conventions du registre ; sorte provisoire notée pour 5 entrées de phase 5 |
+| « CR, rubriques du bréviaire » cité comme un numéro | « — », numéros à relever en phase 5 (CR n. 138-268) |
+
 ## Conséquences
 
 - Le moteur reproduit DO par construction sous la politique `divinum-officium`. Par défaut (`current`),
@@ -1521,7 +1541,10 @@ Corrections du lot P00 (relecture avant le commit, 4 décembre 2026) :
   par l'oracle pour le rose et les Rameaux) ; CR n. 449-450, 501, 509-510 dans la traduction.
   Relu au lot P00 : lignes des fonctions de DO de la section « Sigles » ; fichiers de l'aide cités
   (dont les deux images de l'OCC) ; cohérence des 54 entrées entre cette note, `calendrier.md` et le
-  registre ; dates des cas limites de la section 10.3 (une correction, section 15).
+  registre ; dates des cas limites de la section 10.3 (une correction, section 15). Relu à la
+  relecture adverse de P00 (9 décembre 2026) : CR n. 475-476 et 96-98 dans la traduction ; Credo
+  des 26 et 28 décembre et vigiles omises un dimanche (19 jours) dans la sortie des prototypes ;
+  lignes de `hc` de la section 5.4 et de `Date` l. 60-72 ; lignes de `Generale.txt` valables en 1960.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -1543,17 +1566,21 @@ discipline du jeûne et de l'abstinence (Q-D1), origine des numéros du Code en 
 Reste :
 
 - **Valider, point par point, les 28 lectures écrites appliquées à titre provisoire** (état
-  `provisional` du registre). D'abord les 17 qui écartent Vigilia de DO (tableau de la section 7.6),
-  avec leurs rapports d'impact (lot P15) ; puis les 11 où le Code dit la même chose que DO. Pour
-  `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et
-  `may-18-with-impediments`.
+  `provisional` du registre). D'abord les 17 réglées sur une autre option que `do` (tableau de la
+  section 7.6), avec leurs rapports d'impact (lot P15) : trois d'entre elles
+  (`ascensionVigilMassRank`, `commemorationCountLowerClasses`, `sungMassCommemorations`) ne changent
+  aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a montré aucun effet à ce jour ; puis
+  les 11 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
+  aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
 - **Répondre aux 26 questions ouvertes** (état `pending`, réglage `do`) : deux options et une
   recommandation pour chacune dans le registre. En phase 2 : `holyNameSundayJanuary5Commemoration`,
   `christmasOctaveSundayCommemoration`, `annunciationAndJosephAfterEaster`, `septemberEmberDays`,
   `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
   `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
   `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
-  `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore).
+  `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore). Pour
+  `annunciationAndJosephAfterEaster`, le choix porte entre la place propre de l'Annonciation
+  (CR n. 96a, comme DO) et le départage de CR n. 98 (office empêché le premier : S. Joseph).
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes

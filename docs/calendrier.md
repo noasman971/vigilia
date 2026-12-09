@@ -142,8 +142,10 @@ Politique décidée par le propriétaire le 4 décembre 2026 : **A**. Le Code de
 est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts listés.) Donc :
 
 - **lecture explicite** (28 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
-  valider par le propriétaire**, point par point, jamais en bloc. Pour 17 entrées, cette lecture écarte
-  Vigilia de DO ; pour 11, elle dit la même chose que DO ;
+  valider par le propriétaire**, point par point, jamais en bloc. 17 entrées sont réglées sur une autre
+  option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
+  `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a
+  montré aucun effet à ce jour. Pour 11 entrées, la lecture écrite dit la même chose que DO ;
 - **lecture non explicite** (26 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**, avec deux options et une recommandation dans le registre.
 
@@ -162,22 +164,22 @@ ouverte » pour une lecture non explicite.
 | Id | Sorte | Question | Règle citée | Comportement de DO | Réglage courant |
 |---|---|---|---|---|---|
 | `massPrecedenceRanks` | D | Rangs de la messe ou de l'office pour le gagnant de la messe ? | CR n. 91 | Rangs `missa` : `missa/Latin/Tempora/Quad1-2.txt` l. 4-5 à 2.1 ; Ste Françoise gagne la messe du 2049-03-09 | `office-ranks`, à valider |
-| `holyNameSundayJanuary5Commemoration` | D | Saint Nom un dimanche 5 janvier : mémoire de S. Télesphore ? | CR n. 17, 111b, 111c | Aucune (`hc` l. 378-380) ; 5 jours | DO, question ouverte |
+| `holyNameSundayJanuary5Commemoration` | D | Saint Nom un dimanche 5 janvier : mémoire de S. Télesphore ? | CR n. 17, 111b, 111c | Aucune (`hc` l. 379-381) ; 5 jours | DO, question ouverte |
 | `saturdayJanuary12Office` | D | Samedi 12 janvier (13 un dimanche) : samedi de la Vierge ou férie ? | CR n. 78, 169, 213, 221a ; VAR n. 24 | Férie `Sancti/01-12` (`hc` l. 423-443) ; 4 jours | `saturday-office`, à valider |
 | `saturdayOfOurLadyInChristmastide` | C | Samedis du 2 au 11 janvier : office de la Vierge ? | CR n. 78 | `C10b` (`hc` l. 1722-1729) | DO (lecture écrite identique), à valider |
 | `christmasOctaveSundayCommemoration` | D | Dimanche du 29 au 31 décembre : une mémoire ? | CR n. 69, 108c, 111b, 112c | Aucune (`hc` l. 457-463 ; `missa/Latin/Tempora/Nat1-0.txt` l. 30, 59, 71) ; 12 jours | DO, question ouverte |
 | `transferArrivalDayCommemorations` | C | Jour d'arrivée d'un transfert : ses mémoires effacées ? | CR n. 108, 111a | Effacées (`hc` l. 201-421) ; 2035-04-02, 2046-04-02 | DO (lecture écrite identique), à valider |
-| `annunciationAndJosephAfterEaster` | D | Annonciation et S. Joseph reportés après Pâques : quel ordre ? | CR n. 96a, 97, 98 | Annonciation lundi, S. Joseph mardi (`Transfer/325.txt` l. 7-9) ; 2035, 2046 | DO, question ouverte |
+| `annunciationAndJosephAfterEaster` | D | Annonciation et S. Joseph reportés après Pâques : place propre de l'Annonciation (n. 96a) ou office empêché le premier (n. 98) ? | CR n. 96a, 97, 98 | Annonciation lundi, S. Joseph mardi (`Transfer/325.txt` l. 7-9) ; 2035, 2046 | DO, question ouverte |
 | `holyNamePlacement` | C | Saint Nom : dimanche du 2 au 5 janvier, sinon le 2 (ligne `01-00`) ? | CR n. 17a | `Transfer/a.txt`-`g.txt` l. 2 | DO (lecture écrite identique), à valider |
 | `leapYearFeasts` | C | Année bissextile : 24 février doublé, S. Matthias le 25 ? | CAL ; TAB | `get_sday` (`Date.pm` l. 254-271) | DO (lecture écrite identique), à valider |
-| `twentyThreeSundaysAfterPentecost` | C | 23 dimanches après la Pentecôte : XXIIIe omis ? | CR n. 18 | Omis (`Date.pm` l. 71-72) ; 2038 | DO (lecture écrite identique), à valider |
+| `twentyThreeSundaysAfterPentecost` | C | 23 dimanches après la Pentecôte : XXIIIe omis ? | CR n. 18 | Omis (`Date.pm` l. 69-71) ; 2038 | DO (lecture écrite identique), à valider |
 | `septemberEmberDays` | C | Quatre-Temps de septembre : mercredi du 18 au 24 ? | YP ; CR n. 19 | Semaine `093` (`Date.pm` l. 195-250) | DO, question ouverte |
 | `holyFamilyJanuary13Sunday` | C | 13 janvier un dimanche : Sainte Famille sans mémoire ? | CR n. 17b, 112a ; VAR n. 24 | Aucune mémoire (`hc` l. 1799-1802) ; 4 jours | DO (lecture écrite identique), à valider |
 | `lordsFeastsList` | D | Quelles fêtes sont « du Seigneur » ? | CR n. 16a, 17, 37c, 112a-b ; VAR n. 45a, 60 | Marque `Festum Domini` de `[Rule]`, par domaine | DO, question ouverte |
 | `lordsFeastOnSundayCommemoration` | C | 6 août, 9 novembre un dimanche : la mémoire de IIIe classe tombe ? | CR n. 16a, 111b | Oui (`Transfer/a.txt` l. 20, `e.txt` l. 42) | DO, question ouverte |
 | `carmelOnSaturday` | C | 16 juillet un samedi : office de la Vierge (`07-16sab`) ? Quelle messe ? | CR n. 78, 112d | `07-16sab` (`Transfer/b.txt` l. 19 ; `hc` l. 2003), messe par repli | DO, question ouverte |
 | `purificationOnPreLentSunday` | C | Purification un dimanche de Septuagésime à Quinquagésime : fête gardée ? | CR n. 16a | `02-02-quadp` (`Transfer/323.txt` l. 10) ; 2042, 2048 | DO (lecture écrite identique), à valider |
-| `vigilsOmitted` | C | Vigile un dimanche (hors Noël) : omise ? | CR n. 33 | Omise (`hc` l. 373-375) ; 10 jours | DO (lecture écrite identique), à valider |
+| `vigilsOmitted` | C | Vigile un dimanche (hors Noël) : omise ? | CR n. 33 | Omise (`hc` l. 373-375 ; `Transfer/f.txt` l. 11, `b.txt` l. 27) ; 19 jours | DO (lecture écrite identique), à valider |
 | `allSoulsOnSunday` | C | Défunts un dimanche : reportés au lundi 3 ? | CR n. 16b, 91, 96b | `11-03sec` (`Transfer/e.txt` l. 34, 38) ; 2025, 2031, 2036, 2042 | DO (lecture écrite identique), à valider |
 | `immaculateOnAdventSunday` | C | 8 décembre un dimanche : Immaculée avant le dimanche ? | CR n. 15 | Oui (`hc` l. 494-496) ; 2024, 2030, 2041, 2047 | DO (lecture écrite identique), à valider |
 | `ascensionVigilMassRank` | L | Messe : vigile de l'Ascension contre une fête de IIe classe ? | CR n. 91 | Égalité à 5 : la vigile (`missa` `Pasc5-3`) ; aucun cas en 2020-2050 | `feast`, à valider |
@@ -199,7 +201,7 @@ ouverte » pour une lecture non explicite.
 
 | Id | Sorte | Question | Règle citée | Comportement de DO | Réglage courant |
 |---|---|---|---|---|---|
-| `credoSecondClassFeasts` | D | Credo aux fêtes de IIe classe du sanctoral ? | CR n. 475c, 475e, 476b | Credo (`pr` l. 983-1021) | `listed-feasts-only`, à valider |
+| `credoSecondClassFeasts` | D | Credo aux fêtes de IIe classe du sanctoral ? | CR n. 475a, 475c-e, 476b | Credo (`pr` l. 983-1021) | `listed-feasts-only`, à valider |
 | `credoThirdClassMarianFeasts` | D | Credo le 11 février et le 12 septembre ? | CR n. 476d | Credo (règle `Credo`, commun C11) | `no-credo`, à valider |
 | `adventPreface` | D | Préface de l'Avent à toutes les messes de l'Avent ? | CR n. 482, 494b, 498 | Oui (`Ordo/Prefationes.txt` `[Adv]` : `(sed rubrica 196) @:Adv_`) | `trinity-or-common`, à valider |
 | `dataPrefaces` | D | Préfaces `Sacramento`, `Baptista`, `Dedicatio` des données ? | CR n. 484-499 | Gardées (`Prefatio=` de `[Rule]`) | DO, question ouverte |
@@ -226,10 +228,10 @@ ouverte » pour une lecture non explicite.
 |---|---|---|---|---|---|
 | `septemberEmberUnderMatthew` | D, phase 5 | Quatre-Temps sous S. Matthieu : Laudes seulement ? | CR n. 108d ; OCC (code 3) ; VAR n. 37 | « ad Laudes tantum » (`hc` l. 547-548) ; 13 jours | DO, question ouverte |
 | `sameClassConcurrence` | D, phase 5 | Concurrence de deux jours de même classe ? | CR n. 105 | Le jour qui précède (`hc` l. 1345-1346) | DO, question ouverte |
-| `laurenceVigilSecondVespers` | C, phase 5 | Vigile de S. Laurent : IIes Vêpres gardées ? | rubriques du bréviaire | Gardées (`hc` l. 328-330) | DO, question ouverte |
+| `laurenceVigilSecondVespers` | C, phase 5 | Vigile de S. Laurent : IIes Vêpres gardées ? | — (numéros du bréviaire à relever en phase 5) | Gardées (`hc` l. 328-330) | DO, question ouverte |
 | `lordsFeastReplacingSundayConcurrence` | D, phase 5 | Fête du Seigneur qui remplace un dimanche, en concurrence ? | CR n. 16a, 17, 37c ; TAB note 3 | Non étudié | DO, question ouverte |
 | `firstClassOctaveDaysConcurrence` | D, phase 5 | Jours des octaves de Ire classe en concurrence ? | CR n. 13, 76c, 77, 105 | Non étudié | DO, question ouverte |
-| `allSoulsFirstVespers` | D, phase 5 | Défunts : début à Matines ? | rubriques du bréviaire | Oui, avec un doute dans le code (`hc` l. 307-311) | DO, question ouverte |
+| `allSoulsFirstVespers` | D, phase 5 | Défunts : début à Matines ? | — (numéros du bréviaire à relever en phase 5) | Oui, avec un doute dans le code (`hc` l. 307-311) | DO, question ouverte |
 | `immaculateConceptionVespers` | D, phase 5 | Immaculée et IIe dimanche de l'Avent : Vêpres ? | CR n. 15, 104, 105, 112a | Branches propres (`hc` l. 495, 1213-1214, 1234-1235) ; ex. 2025-12-07 | DO, question ouverte |
 | `laudesOnlyCommemorationsDisplay` | A, phase 3 | Mémoire « ad Laudes tantum » à l'écran ? | — | En-tête de DO (`hc` l. 547-548) | DO, question ouverte |
 | `sungMassCommemorations` | D, hors phase | Messe chantée : quelles mémoires ? | CR n. 111a, 434 | Toutes ôtées (`pr` l. 257-258) | `privileged-only`, à valider (sans effet en phase 2 : messe basse seulement) |
