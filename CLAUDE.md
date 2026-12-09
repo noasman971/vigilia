@@ -44,6 +44,14 @@ ligne) ; à confirmer par `gh pr checks 2`.
 - Phase par phase (spec, section 7). À la fin : `typecheck`, `lint`, `format:check`, `test`,
   `verifier-droits` passent (et, si le contenu change : `contenu`, `test:contenu`, `contenu:comparer`,
   `contenu:non-regression`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
+- **Relecture allégée (9 décembre 2026, choix du propriétaire, pour aller plus vite).**
+  - Double relecture adverse (deux angles, deux tours au plus) seulement pour les lots du moteur
+    liturgique : phase 2, P07 à P14 ; phase 5, moteur des heures.
+  - Un seul tour ailleurs ; aucun pour un lot de documentation seule.
+  - Les lots indépendants passent en parallèle, chacun dans sa copie de la branche : `git worktree`
+    sur D:, par exemple `D:/vigilia-wt/oracle`. Dans la copie : `npm ci --offline` (30 s), et
+    `.cache/divinum-officium` relié à celui du dépôt par une jonction (`mklink /J`).
+  - Puis fusion (`--no-ff`) dans la branche de la PR, et revérification complète.
 - Question réservée au propriétaire : **2 options avec une recommandation**, puis demander.
 - Vérifier versions et API réelles (`npm view`, `node_modules`, `--help`, `npx expo install`,
   `npx expo-doctor`). Ne pas deviner.
