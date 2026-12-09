@@ -115,7 +115,7 @@ sections 6 et 7.
 
 | Outil | Portée | Remarque |
 |---|---|---|
-| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint` |
+| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` interdit dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
 | Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
 | Vitest 5 | `packages/content-builder/test-content/` | `npm run test:contenu` : exige la base publique |

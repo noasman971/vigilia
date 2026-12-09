@@ -4,9 +4,22 @@
 // L'app mobile a sa propre configuration (eslint-config-expo) et son propre script « lint » :
 // elle est donc ignorée ici. ESLint 9 n'utilise qu'un seul fichier de configuration par exécution,
 // celui trouvé en remontant depuis le dossier courant.
+//
+// Garde-fous de la phase 2 (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans le code
+// (pas dans les tests) ; ni `Date` ni module de Node dans le moteur ; pas de module de Node dans le
+// lecteur de contenu, sauf dans `src/node/`.
+import { builtinModules } from 'node:module';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+
+/** Modules de Node, avec ou sans le préfixe « node: » (« fs », « node:fs », « fs/promises »…). */
+const NODE_MODULES_RESTRICTION = {
+  paths: builtinModules
+    .filter((name) => !name.startsWith('_') && !name.startsWith('node:'))
+    .map((name) => ({ name, message: 'Module de Node interdit ici (ADR 0008, section 3.7).' })),
+  patterns: [{ group: ['node:*'], message: 'Module de Node interdit ici (ADR 0008, section 3.7).' }],
+};
 
 export default defineConfig(
   globalIgnores([
@@ -26,4 +39,44 @@ export default defineConfig(
   },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    // Une branche de rubrique = une fonction courte. Les tests n'y sont pas soumis.
+    files: ['packages/*/src/**/*.ts', 'tools/*/src/**/*.ts'],
+    rules: {
+      'max-lines-per-function': ['error', { max: 40, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    // Moteur : TypeScript pur, déterministe, sans heure (CivilDate à la place de Date).
+    files: ['packages/liturgy-engine/src/**/*.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'Date',
+          message: 'Pas de Date dans le moteur : une date civile, sans heure (ADR 0008, 3.7).',
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "NewExpression[callee.name='Date']",
+          message: 'Pas de Date dans le moteur : une date civile, sans heure (ADR 0008, 3.7).',
+        },
+      ],
+    },
+  },
+  {
+    // Ni le moteur (code et tests) ni le lecteur de contenu ne lisent un fichier : l'app les fait
+    // tourner sans Node. Seul `content-reader/src/node/` ouvre la base dans Node.
+    files: [
+      'packages/liturgy-engine/src/**/*.ts',
+      'packages/liturgy-engine/test/**/*.ts',
+      'packages/content-reader/src/**/*.ts',
+    ],
+    ignores: ['packages/content-reader/src/node/**'],
+    rules: {
+      'no-restricted-imports': ['error', NODE_MODULES_RESTRICTION],
+    },
+  },
 );
