@@ -628,10 +628,22 @@ le rang vient du `[Rank]` du fichier, variante 1960.
    - **Fait au lot P03** (9 décembre 2026). Le fichier exporte aussi `applyInclusionSubstitutions`
      (`do_inclusion_substitutions`, SetupString.pl l. 491-505) : la boucle de `applySubstitutions` du
      constructeur, rendue pure (texte et expressions refusées). Le constructeur l'appelle et note les
-     refus, comme avant. Code déplacé à l'octet près ; seuls changent les `export` et les TSDoc.
+     refus, comme avant. Code déplacé à l'octet près, sauf le formatage de Prettier (signature de
+     `selectLines`, sur six lignes une fois `export` ajouté) ; seuls changent les `export` et les
+     TSDoc.
    - Mesuré (**vérifié**) : base publique, 36 661 textes identiques, 0 `changed`, empreinte
      `sha256:1f7470f6…` inchangée ; base privée, 56 391 identiques, 0 `changed` (empreinte
      `sha256:5c9f18ed…` inchangée) ; `test:contenu` et `contenu:comparer -- --check` rendent 0.
+   - Relecture de P03 (9 décembre 2026). La sélection de lignes s'écartait de Perl dans trois formes
+     (longueur négative « 4-2 », fin « 0 », début « 0 »), toutes absentes de la copie de DO : écart
+     latent, antérieur au lot. Les deux premières suivent maintenant Perl ; un début « 0 » est refusé
+     (`rejectedSubstitutions`), car Perl l'envoie dans une branche `s///` accidentelle. Détail et
+     mesures : `docs/fidelite.md`, section « Sélection de lignes ». Mesuré (**vérifié**) : 0 `changed`
+     dans les deux bases, empreintes inchangées, `test:contenu` et `contenu:comparer -- --check` à 0.
+     Garde-fou `Date` complété (section 3.7). `CLAUDE.md` (architecture, piège « Perl et
+     JavaScript ») et `docs/fidelite.md` donnent le nouvel emplacement du code.
+   - Reste, avant la PR 1 : la section de la phase 2 de `CHANGELOG.md`, à écrire à la fusion des
+     pistes parallèles (un seul auteur, pas de conflit entre lots).
 2. **Renvois de domaine** (lot P04). `horas/Commune/C10b` et `C10n` `[Oratio]` valent `@Sancti/01-01`.
    Pour la messe, DO résout ce renvoi dans `missa` (55 oraisons du prototype). Décision : le constructeur
    **garde** un renvoi dont la cible existe dans les deux domaines avec un texte différent ; le moteur le

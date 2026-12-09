@@ -82,7 +82,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1 | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface au schéma 1, sans implémentation |
@@ -201,8 +201,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   pas dans celui de PowerShell ; `tools/reference` le trouve par `git --exec-path`. Sa sortie fait
   environ 14 Mo : la lire en flux (`spawn`), jamais par `execFileSync` (tampon de 1 Mio).
 - **Perl et JavaScript dans les substitutions de DO** : un texte inclus finit par un saut de ligne ;
-  `$` sans `/m` vaut aussi avant lui ; `\w` de JavaScript est ASCII. `divinum-officium-corpus.ts` traduit
-  les motifs (`translatePerlPattern`). Un motif non pris en charge est refusé et noté au rapport.
+  `$` sans `/m` vaut aussi avant lui ; `\w` de JavaScript est ASCII. Le moteur traduit les motifs
+  (`translatePerlPattern`, `liturgy-engine/src/text/perl-substitution.ts` depuis le lot P03 ; le
+  constructeur l'importe). Un motif non pris en charge est refusé et noté au rapport. Une sélection de
+  lignes suit `splice` de Perl (« 4-2 », fin « 0 ») ; un début « 0 » est refusé (`docs/fidelite.md`).
 - **`setupstring` supprime `__preamble`** (psaumes, ordinaire) : le rappeler avec `'resolve@' => 0`.
   Divinum Officium affiche d'ailleurs ces fichiers par `do_read`, pas par `setupstring`.
 - **Non-régression par défaut** : la référence est la base de la phase 0. Depuis la correction des
