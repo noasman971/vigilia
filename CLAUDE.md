@@ -8,29 +8,24 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase en cours : 1 (contenu latin et droits)**, branche `feature/phase-1-contenu-latin`. Phase 0
-terminée : PR `noasman971/vigilia#1` mergée, tag `phase-0`.
+**Phase en cours : 2 (moteur du calendrier et messe en ligne de commande)**, branche
+`feature/phase-2-calendrier-messe`. Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
+`noasman971/vigilia#2` mergée le 4 décembre 2026 (CI verte, même empreinte de base sous Linux :
+`sha256:1f7470f6…`), tag `phase-1`.
 
-État de la phase 1 (4 décembre 2026) : code, données et documentation faits et committés sur la
-branche (7 commits par domaine ; seul l'état final est vérifié).
-Les 17 remarques de la première relecture, les 23 de la seconde, puis les 6 de la relecture de leurs
-corrections et les 7 de la seconde relecture des corrections, sont traitées (corrigées, ou notées
-ci-dessous). Changements de contenu : **renvois gardés** dans les textes dépendant du jour, puis
-cibles hors de la base développées si elles tiennent
-en une ligne fixe non vide, et renvois résolus par `getrefs` gardés sans marque (`Octava` de Passau, et
-`…:Oratio` des sections `[Commemoratio…]`) (304 dépendant du jour au lieu de 200, 11 textes latins
-avec `⟦manquant`, empreinte `sha256:1f7470f6…`, 188 textes changés ; `docs/fidelite.md`, ADR 0007
-« Application »). `contenu:comparer -- --check` contrôle aussi des nombres attendus (dont les textes
-de Vigilia par statut) et la liste des textes marqués non comparés
-(`tools/reference/expected-counts.json`) ; `verifier-droits`, les objets,
-les métadonnées, les pages libres et la taille du fichier de la base.
-Vérifié en local le 4 décembre : `typecheck`, `lint`, `format:check`, `test` (260 tests),
-`contenu:construire` avec et sans `--prive`, `test:contenu` (12 tests), `verifier-droits`,
-`contenu:comparer -- --check` (code 0), `contenu:non-regression` (code 1 attendu, 249 `changed` ;
-base privée 269).
-Reste : PR, **première exécution de la CI de la phase 1** (étape Perl sur `ubuntu-latest`,
-nombres de `expected-counts.json` sous Linux, `npm ci`), merge, tag `phase-1`. Si `main` porte le tag
-`phase-1`, la phase 1 est terminée : passer à la phase 2 sur une nouvelle branche.
+État de la phase 2 :
+- Conception faite : ADR 0008 (`docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md`), registre
+  des 54 décisions de rubriques (`docs/decisions-rubriques.md`), `docs/calendrier.md`. Lot P00 committé.
+- Plan de travail en 18 lots (P00 à P17, trois PR) : `.cache/phase-2/design/plan.md` (hors Git ; copie
+  des notes de compréhension dans `.cache/phase-2/understand/`). Si ce dossier manque, l'ADR 0008 et le
+  registre suffisent à reprendre.
+- Réponses du propriétaire (4 décembre 2026) : politique de rubriques **A** (les *Rubricæ generales*
+  priment là où elles sont explicites, DO ailleurs ; chaque écart classé et soumis point par point) ;
+  numéros du Code pris dans la traduction de l'aide de DO, « à vérifier » ; jeûne et abstinence selon la
+  discipline actuelle par défaut (source à fournir, rien inventé) ; R1 : `do-latin.json` couvre
+  `Tabulae/Tempora/Generale.txt` ; R2 : code MIT de DO porté avec son avis, comme en phase 1 ; R3 :
+  tableau d'occurrence transcrit depuis les images de l'aide de DO, « à vérifier ».
+- Reste : relecture de P00, lots P01 à P17, trois PR, tag `phase-2`.
 
 ## Façon de travailler
 
