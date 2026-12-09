@@ -147,7 +147,10 @@ est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts lis
   `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a
   montré aucun effet à ce jour. Pour 11 entrées, la lecture écrite dit la même chose que DO ;
 - **lecture non explicite** (26 entrées) : le réglage courant est le comportement de DO. La question
-  reste **ouverte**, avec deux options et une recommandation dans le registre.
+  reste **ouverte**. Les 16 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
+  11 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
+  possibles, confirmer DO ou l'autre lecture. Les 10 hors de la phase 2 reçoivent options et
+  recommandation dans leur phase.
 
 Trois politiques existent : `current` (ces réglages, par défaut), `divinum-officium` (DO partout) et
 `written-rubrics` (la lecture écrite partout où il y en a une), les deux dernières pour comparer.
@@ -169,7 +172,7 @@ ouverte » pour une lecture non explicite.
 | `saturdayOfOurLadyInChristmastide` | C | Samedis du 2 au 11 janvier : office de la Vierge ? | CR n. 78 | `C10b` (`hc` l. 1722-1729) | DO (lecture écrite identique), à valider |
 | `christmasOctaveSundayCommemoration` | D | Dimanche du 29 au 31 décembre : une mémoire ? | CR n. 69, 108c, 111b, 112c | Aucune (`hc` l. 457-463 ; `missa/Latin/Tempora/Nat1-0.txt` l. 30, 59, 71) ; 12 jours | DO, question ouverte |
 | `transferArrivalDayCommemorations` | C | Jour d'arrivée d'un transfert : ses mémoires effacées ? | CR n. 108, 111a | Effacées (`hc` l. 201-421) ; 2035-04-02, 2046-04-02 | DO (lecture écrite identique), à valider |
-| `annunciationAndJosephAfterEaster` | D | Annonciation et S. Joseph reportés après Pâques : place propre de l'Annonciation (n. 96a) ou office empêché le premier (n. 98) ? | CR n. 96a, 97, 98 | Annonciation lundi, S. Joseph mardi (`Transfer/325.txt` l. 7-9) ; 2035, 2046 | DO, question ouverte |
+| `annunciationAndJosephAfterEaster` | D | Annonciation et S. Joseph reportés après Pâques : place propre de l'Annonciation (n. 96a), ou n. 98 (office empêché le premier) étendu à deux fêtes qui ne tombent pas à des jours successifs (19 et 25 mars) ? | CR n. 96a, 97, 98 | Annonciation lundi, S. Joseph mardi (`Transfer/325.txt` l. 7-9) ; 2035, 2046 | DO, question ouverte |
 | `holyNamePlacement` | C | Saint Nom : dimanche du 2 au 5 janvier, sinon le 2 (ligne `01-00`) ? | CR n. 17a | `Transfer/a.txt`-`g.txt` l. 2 | DO (lecture écrite identique), à valider |
 | `leapYearFeasts` | C | Année bissextile : 24 février doublé, S. Matthias le 25 ? | CAL ; TAB | `get_sday` (`Date.pm` l. 254-271) | DO (lecture écrite identique), à valider |
 | `twentyThreeSundaysAfterPentecost` | C | 23 dimanches après la Pentecôte : XXIIIe omis ? | CR n. 18 | Omis (`Date.pm` l. 69-71) ; 2038 | DO (lecture écrite identique), à valider |
@@ -243,17 +246,25 @@ Trois désaccords (`christmasOctaveSundayCommemoration`, `dataPrefaces`,
 la lecture la plus mécanique, marquée « lecture à préciser ».
 
 Lectures non explicites : le texte admet une autre lecture, se tait, ou reste à relire. Le réglage
-courant y est DO (`writtenRubricsOption` nulle) et la question va au propriétaire avec
-deux options et une recommandation. En phase 2 : `holyNameSundayJanuary5Commemoration`,
-`christmasOctaveSundayCommemoration`, `annunciationAndJosephAfterEaster`, `septemberEmberDays`,
-`lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
-`seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
-`saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
-`massNumbersShown`, `nonRubrica1960Condition`.
+courant y est DO (`writtenRubricsOption` nulle) et la question va au propriétaire avec une
+recommandation, écrite dans les notes de l'entrée du registre : deux options, ou, pour une
+confirmation ou un affichage à une seule option, les deux réponses possibles (confirmer DO, ou
+l'autre lecture). Une recommandation ne tranche rien. Les 16 de la phase 2 ont chacune la leur.
+En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommemoration`,
+`annunciationAndJosephAfterEaster`, `septemberEmberDays`, `lordsFeastsList`,
+`lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`, `seasonCommemoration`,
+`dataPrefaces`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
+`palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown`, `nonRubrica1960Condition`.
+Hors de la phase 2 (10 entrées : phases 3 et 5, propres locaux), options et recommandation viennent
+dans la phase de l'entrée.
 
 Les jours touchés sont de deux sortes : ceux où la règle joue (`appliesOn`) et ceux où les options
-divergent (`disagreesOn`, contrôlés par la comparaison). Les nombres de la colonne « Comportement de
-DO » sont ceux de `disagreesOn` quand la liste est exacte.
+divergent (`disagreesOn`, contrôlés par la comparaison). Un nombre de jours de la colonne
+« Comportement de DO » est celui de `disagreesOn` quand l'entrée en a une liste exacte. Sinon, c'est
+celui d'`appliesOn` : confirmation, affichage ou entrée hors de la phase 2, où `disagreesOn` est nul
+(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 359,
+`septemberEmberUnderMatthew` 13) ; désaccord encore « à mesurer » (`dayColorSource` 15). Une entrée à
+`disagreesOn` nul ne signale jamais de désaccord (ADR 0008, section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
 [decisions-rubriques.md](decisions-rubriques.md), créé au lot P00 ; le lot P08 le transcrit en code.

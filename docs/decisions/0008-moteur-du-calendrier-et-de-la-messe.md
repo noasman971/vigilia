@@ -936,7 +936,10 @@ export type RubricDecision = {
     être `do`, quand le Code dit la même chose que DO). À valider par le propriétaire ;
   - `pending` : la lecture admet une autre lecture, dit le Code muet, ou reste « à relire »
     (`readingIsExplicit: false`, `writtenRubricsOption: null`). Le réglage courant est `do`. La question
-    va au propriétaire avec deux options et une recommandation ;
+    va au propriétaire avec une recommandation, écrite dans les notes de l'entrée du registre : deux
+    options, ou, pour une confirmation ou un affichage à une seule option, les deux réponses possibles
+    (confirmer DO, ou l'autre lecture). Hors de la phase 2, options et recommandation viennent dans la
+    phase de l'entrée. Une recommandation ne change ni le réglage ni l'état ;
   - `decided` : le propriétaire a validé ou choisi une option, pour cette entrée. Il valide point par
     point, jamais en bloc : on ne passe jamais plusieurs entrées à `decided` sans une réponse pour
     chacune.
@@ -1515,10 +1518,19 @@ sortie des prototypes) :
 | Section 10.3 : 2024 avec 2035 et 2046 (« Annonciation et S. Joseph transférés ; 28 dimanches ») | En 2024 (Pâques le 31 mars), seule l'Annonciation est transférée (au 8 avril) et l'année a 27 dimanches après la Pentecôte : deux lignes |
 | Branche c5 en `hc` l. 378-380 ; XXIIIe dimanche en `Date` l. 71-72 | `hc` l. 379-381 (l. 378 ferme c3) ; `Date` l. 69-71 |
 | Section 4.4 : « la Semaine sainte, les féries du temps pascal et trois dimanches après la Pentecôte » | Liste des 25 remplacements par période (vendredi de la Passion, dimanche `Pasc3-0`, féries après la Pentecôte compris) |
-| `annunciationAndJosephAfterEaster` : CR n. 96a cité sans être rendu | Lecture complétée : n. 96a (place propre de l'Annonciation, comme DO) contre le départage de n. 98 ; question reformulée, réglage `do` inchangé |
+| `annunciationAndJosephAfterEaster` : CR n. 96a cité sans être rendu | Lecture complétée : n. 96a (place propre de l'Annonciation, comme DO), ou n. 98 (office empêché le premier) étendu à deux fêtes qui ne tombent pas à des jours successifs (formulation de la seconde relecture, ci-dessous) ; question reformulée, réglage `do` inchangé |
 | « 17 entrées qui écartent Vigilia de DO » | 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2 |
 | Registre : `disagreement` à une seule option, contre la convention « au moins deux options » | Règle de la section 7.1 recopiée dans les conventions du registre ; sorte provisoire notée pour 5 entrées de phase 5 |
 | « CR, rubriques du bréviaire » cité comme un numéro | « — », numéros à relever en phase 5 (CR n. 138-268) |
+
+Corrections de la seconde relecture adverse de P00 (9 décembre 2026, vérifiées dans la traduction de
+l'aide de DO et dans le registre) :
+
+| Erreur | Correction |
+|---|---|
+| `annunciationAndJosephAfterEaster` : CR n. 98 rendu comme s'il visait toute fête transférée à des jours successifs ; « le texte ne dit pas laquelle des deux règles l'emporte » | N. 98 vise plusieurs fêtes de Ire classe qui **tombent** à des jours successifs et doivent être transférées. Le 19 et le 25 mars ne se suivent pas : n. 98 ne s'appliquerait que par extension. Question : n. 96a (comme DO) ou n. 98 étendu. Réglage `do`, état `pending` et `readingIsExplicit` inchangés |
+| « Deux options et une recommandation » pour chacune des 26 questions ouvertes : 12 seulement avaient deux options, 4 une recommandation | Une recommandation dans les notes de chacune des 16 questions de la phase 2 (réglages et états inchangés) ; pour les 5 à une seule option, les deux réponses possibles. Hors de la phase 2 (10 entrées) : options et recommandation dans leur phase. Section 7.1, « Points laissés au propriétaire », `calendrier.md` et registre mis d'accord |
+| `calendrier.md` : nombres de la colonne « Comportement de DO » donnés pour ceux de `disagreesOn` | 4 nombres sont ceux d'`appliesOn` (`disagreesOn` nul : `holyFamilyJanuary13Sunday`, `vigilsOmitted`, `saturdayOfficeClass`, `septemberEmberUnderMatthew`), et 1 celui d'un désaccord « à mesurer » (`dayColorSource`) : phrase corrigée, entrées nommées |
 
 ## Conséquences
 
@@ -1545,6 +1557,9 @@ sortie des prototypes) :
   relecture adverse de P00 (9 décembre 2026) : CR n. 475-476 et 96-98 dans la traduction ; Credo
   des 26 et 28 décembre et vigiles omises un dimanche (19 jours) dans la sortie des prototypes ;
   lignes de `hc` de la section 5.4 et de `Date` l. 60-72 ; lignes de `Generale.txt` valables en 1960.
+  Relu à la seconde relecture (même jour) : texte de CR n. 98 ; jours empêchés de S. Joseph et de
+  l'Annonciation en 2035 et 2046 (sortie des prototypes : 19 et 25 mars) ; CR n. 16, 17, 19, 69, 78, 91, 108, 111-113 et
+  482-498, lus pour les recommandations du registre ; `Date` l. 195-250 et `SS` l. 885.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -1572,15 +1587,21 @@ Reste :
   aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a montré aucun effet à ce jour ; puis
   les 11 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
   aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 26 questions ouvertes** (état `pending`, réglage `do`) : deux options et une
-  recommandation pour chacune dans le registre. En phase 2 : `holyNameSundayJanuary5Commemoration`,
+- **Répondre aux 26 questions ouvertes** (état `pending`, réglage `do`). Les 16 de la phase 2 ont
+  chacune une recommandation dans les notes du registre : 11 ont deux options ; 5 n'en ont qu'une
+  (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
+  (confirmer DO, ou l'autre lecture). Les 10 hors de la phase 2 (phases 3 et 5, propres locaux)
+  recevront options et recommandation dans leur phase. En phase 2 : `holyNameSundayJanuary5Commemoration`,
   `christmasOctaveSundayCommemoration`, `annunciationAndJosephAfterEaster`, `septemberEmberDays`,
   `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
   `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
   `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
   `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore). Pour
   `annunciationAndJosephAfterEaster`, le choix porte entre la place propre de l'Annonciation
-  (CR n. 96a, comme DO) et le départage de CR n. 98 (office empêché le premier : S. Joseph).
+  (CR n. 96a, comme DO) et CR n. 98 étendu (office empêché le premier : S. Joseph). N. 98 vise
+  plusieurs fêtes de Ire classe qui tombent à des jours successifs et doivent être transférées ; le
+  19 et le 25 mars ne se suivent pas : il ne s'appliquerait ici que par extension. Recommandation :
+  `do` (n. 96a).
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes
