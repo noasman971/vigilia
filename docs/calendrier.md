@@ -1,6 +1,7 @@
 # Calendrier liturgique
 
-État : **conception faite, ADR 0008 ; rien n'est encore codé.** La conception du moteur (calendrier et
+État : **conception faite, ADR 0008 ; dates codées (lot P07, section « Règles écrites »), le reste à
+venir.** La conception du moteur (calendrier et
 messe) est dans [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md). La phase 1 a posé
 les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `texts`
 ([modele-de-donnees.md](modele-de-donnees.md)). Les remplacements de fichiers du temporal
@@ -9,8 +10,8 @@ les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `t
 
 Règle de travail : chaque règle est écrite ici **avec sa référence** avant d'être codée. Une question de
 rubriques n'est jamais tranchée seule : on cite la règle et on demande au propriétaire.
-Ce document ne contient encore **aucune règle détaillée** : chaque lot de la phase 2 écrit la sienne
-avant son code. Il liste ce qu'il faudra écrire, où le lire, et les décisions de rubriques, avec leur
+Chaque lot de la phase 2 écrit ses règles avant son code (section « Règles écrites » ; lot P07 : dates).
+Ce document liste aussi ce qu'il reste à écrire, où le lire, et les décisions de rubriques, avec leur
 réglage courant. Le détail de chaque décision est dans [decisions-rubriques.md](decisions-rubriques.md).
 
 ## Ce que le moteur calculera
@@ -119,6 +120,130 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 | 14 | Propres locaux (diocèses, ordres) | à relever | `Tabulae/*/<diocèse>` | à fixer |
 | 15 | Textes dépendant du jour (en latin : 304 par leur contenu, dont 190 avec des renvois gardés, 106 variantes sous condition, 401 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
 | 16 | Psautier : Vulgate par défaut, Pie XII en option (office) | à relever (Q-D3) | à identifier | 5 |
+
+## Règles écrites
+
+Chaque section : énoncé, références (numéros du Code « à vérifier », Q-E1), lignes de Divinum
+Officium relues dans la copie (commit `12159e71…`), cas limites, tests. Les fonctions portées de DO
+gardent l'avis MIT en tête de leur fichier (`THIRD_PARTY_LICENSES.md`).
+
+### Jour civil et domaine de dates (lot P07)
+
+- Une date est un jour civil grégorien `{ year, month, day }` (`CivilDate`), sans heure ni fuseau. Le
+  moteur n'emploie jamais `Date` (ESLint le refuse, ADR 0008, section 3.7).
+- Lecture : « AAAA-MM-JJ » seulement, quatre chiffres pour l'année, deux pour le mois et le jour.
+- Domaine accepté : 1583 à 4099 (ADR 0008, section 5.1). 1583 : première année grégorienne entière
+  (DO refuse une date avant le 15 octobre 1582, `hc` l. 1712-1716). Une date hors du domaine, ou qui
+  n'existe pas (31 avril, 29 février d'une année commune), est refusée (`RangeError`). La comparaison
+  avec DO ne couvre que 2020-2050.
+- Année bissextile : règle grégorienne (divisible par 4, sauf les siècles non divisibles par 400),
+  `leapyear` (`Date` l. 107-120).
+- Jour de la semaine : 0 = dimanche … 6 = samedi, comme `day_of_week` (`Date` l. 122-146). Jour de
+  l'année : `date_to_ydays` (`Date` l. 166-173).
+- Tests : chaque jour de 1583 à 4099 contre la congruence de Zeller ; dates invalides refusées.
+
+### Date de Pâques (règle 1, lot P07)
+
+- Énoncé : Pâques est le dimanche qui suit le 14e jour de la lune pascale, ce jour tombant le 21 mars
+  ou après ; s'il tombe un dimanche, Pâques est le dimanche suivant. Comput grégorien (nombre d'or,
+  épactes, lettre dominicale). Source lue : YP, « The Year and its Parts » d'un missel anglais (règle
+  de Pâques p. LX-LXI ; comput p. LIV-LIX), à vérifier sur le missel de référence. Aucun numéro du
+  Code n'est relevé pour le comput.
+- DO : `geteaster` (`Date` l. 90-105), formule tirée du module CPAN Date::Easter 1.22 (commentaire
+  l. 92). Portée telle quelle, divisions entières tronquées comme `int` de Perl.
+- Pâques tombe du 22 mars au 25 avril. De 2020 à 2050 : au plus tôt le 25 mars (2035, 2046), au plus
+  tard le 25 avril (2038) ; le 31 mars en 2024.
+- Tests : Pâques de 2020 à 2050 écrites en dur (et retrouvées dans l'oracle : jour `Pasc0-0`) ; chaque
+  année de 1583 à 4099 contre un second algorithme (algorithme « anonyme » grégorien, dit de Meeus,
+  Jones et Butcher), et entre le 22 mars et le 25 avril.
+
+### Lettre dominicale (lot P07)
+
+- Énoncé : lettre de A à G du premier dimanche de janvier (A si le 1er janvier est un dimanche, G si
+  c'est le 7). Année bissextile : deux lettres ; la seconde, qui recule d'un rang, vaut après la
+  Saint-Matthias et sert aux fêtes mobiles (YP, p. LIX-LXIII ; à vérifier).
+- DO : `load_transfers` (`Dir` l. 140-161). La lettre vient de Pâques : `(MMJJ − 319 + (avril ? 1 : 0))
+  mod 7`, rang dans `a`…`g`. C'est la seconde lettre. En année bissextile, les clés du sanctoral du
+  1er janvier au 23 février, et `02-29` (le 24 février réel), se lisent dans la table de la lettre
+  suivante, la première (`$letters[$letter - 6]`) ; à partir de la clé `02-24` (S. Matthias, le 25),
+  dans celle de la seconde. Ce choix des tables est porté au lot P09.
+- Le moteur rend les deux lettres (`beforeLeapDay`, `afterLeapDay`), égales en année commune, en
+  majuscules (les tables de DO s'appellent `a.txt` à `g.txt`). Elles servent au choix des règles de
+  transfert (lot P09).
+- Tests : chaque année de 1583 à 4099 contre le jour de la semaine du 1er janvier.
+
+### Temps et semaines (règles 2 et 3, lot P07)
+
+Nom de la semaine d'un jour, port de `getweek` (`Date` l. 18-78) pour le jour même. Le paramètre
+« lendemain » (`$tomorrow`, Vêpres et Complies) n'est pas porté : la concurrence est en phase 5.
+Avec `t` le jour de l'année :
+
+1. Avent : du Ier dimanche de l'Avent au 24 décembre, `Adv1` à `Adv4` (1 + semaines écoulées). Le Ier
+   dimanche est celui du 30 novembre ou le plus proche (CR n. 20) : `getadvent` (`Date` l. 80-88),
+   Noël moins son jour de la semaine (dimanche compté 7) moins 21, soit du 27 novembre au 3 décembre.
+   Du 25 au 31 décembre : `Nat25` à `Nat31`.
+2. Janvier, avant le premier dimanche qui suit le 6 janvier (`$ordtime` = 13 − jour de la semaine du
+   6) : `Nat01` à `Nat12`, sur deux chiffres.
+3. Puis, avant la Septuagésime (Pâques − 63) : `Epi<n>`, n = 1 + semaines écoulées depuis ce dimanche.
+4. `Quadp1` à `Quadp3` (Septuagésime, Sexagésime, Quinquagésime) ; `Quad1` à `Quad6` (Carême, Passion,
+   Semaine sainte).
+5. De Pâques à Pâques + 55 : `Pasc0` à `Pasc7` (`Pasc7` : semaine de la Pentecôte).
+6. Ensuite, n = semaines écoulées depuis la Pentecôte (le dimanche de la Trinité est `Pent01-0`) :
+   `Pent01` à `Pent22` tant que n < 23. Puis, à moins de deux semaines de l'Avent, `Pent24` ; sinon,
+   si n = 23, `Pent23` ; sinon les dimanches après l'Épiphanie reportés, `Epi<8 − w>` à l'office et
+   `PentEpi<8 − w>` à la messe (w = semaines qui restent avant l'Avent). CR n. 18 : les dimanches
+   après l'Épiphanie empêchés par la Septuagésime se disent après le XXIIIe après la Pentecôte ; le
+   XXIVe est toujours le dernier, ceux qui n'ont pas de place sont omis.
+
+Nombre de dimanches après la Pentecôte, 2020-2050 : 23 en 2038 (le XXIIIe est omis, `Pent24` suit
+`Pent22` : décision `twentyThreeSundaysAfterPentecost`, confirmation, lecture écrite identique, à
+valider) ; 27 en 2024, 2027, 2029, 2032, 2040, 2043 ; 28 en 2035 et 2046 ; 24 à 26 les autres années.
+
+Clé du temporal (clé `temporal` de la comparaison, ADR 0008, section 8.3) : le nom du jour
+(`$dayname[0]`) après `occurrence`, puis le jour de la semaine.
+
+- Nom du jour : le nom de `getweek`, sauf en janvier avant le 14 : un nom qui n'est pas `Epi…` devient
+  `Nat<jour>`, sans zéro (`hc` l. 906 ; DO reçoit la date sans zéros, `gettoday`, `hc` l. 1657-1665,
+  et l'oracle aussi). Exemple : le 2 janvier 2026, `Nat2`.
+- Clé : le nom seul s'il contient `Nat`, sinon `<nom>-<jour de la semaine>` (même forme que `$tday`,
+  `hc` l. 141 ; `describe_temporal_key` de l'oracle). Exemples : `Nat2`, `Pent17-3`, `Epi4-0` à
+  l'office et `PentEpi4-0` à la messe le 1er novembre 2043.
+- Le fichier du temporal (`Tempora/Nat02`, lot P09) garde le nom de `getweek` : le renommage ne
+  touche que le nom du jour. Dans `occurrence`, avant la l. 906, les tests sur `$dayname[0]` voient
+  aussi le nom de `getweek` (`Nat01` ne contient pas `Nat1`) : le lot P10 prend le bon des deux.
+
+Semaines des mois d'août à novembre, port de `monthday` (`Date` l. 192-250), pour le jour même, en
+1960 (`$modernstyle`, vrai pour une version « 196 », `SS` l. 885) :
+
+- rien avant le premier dimanche d'août, ni à partir du Ier dimanche de l'Avent ; sinon
+  `<mois><semaine>-<jour>`, par exemple `093-3` ;
+- le premier dimanche d'un mois est celui du 1er au 7 (CR n. 19 ; `Date` l. 210-211) ;
+- octobre : la IIIe semaine disparaît quand le premier dimanche tombe du 4 au 7 (`Date` l. 230-237) ;
+- novembre : semaines comptées depuis l'Avent ; la IIe disparaît toujours en 1960 (`Date` l. 239-244).
+
+`officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
+Septembris », sections de `Tempora/<mois><semaine>-<jour>`). Les Quatre-Temps de septembre en
+viennent : `Tempora/093-3`, `093-5`, `093-6`, mercredi, vendredi et samedi qui suivent le IIIe
+dimanche de septembre ; le mercredi tombe donc du 18 au 24 (YP, p. LV ; CR n. 19 ; décision
+`septemberEmberDays`, question ouverte, réglage `do`). Le paramètre « lendemain » n'est pas porté
+(phase 5).
+
+Tests : semaines des cas limites de l'ADR 0008, section 10.3 (Pâques au plus tôt et au plus tard,
+dimanches reportés, Avent du 27 novembre au 3 décembre, 2043-11-01) ; Ier dimanche de l'Avent de 1583
+à 4099 contre « le dimanche le plus proche du 30 novembre » ; nombre de dimanches après la Pentecôte
+de 2020 à 2050 ; mercredi des Quatre-Temps de septembre, de 1583 à 4099, du 18 au 24 ; règles
+d'octobre et de novembre. La clé `temporal` (office et messe) est comparée à DO sur 2020-2050.
+
+### Clé du sanctoral (règle 4, lot P07)
+
+- Énoncé : en année bissextile, février a 29 jours ; le jour ajouté se place au 24 février, et l'on
+  dit deux fois *sexto kalendas* ; S. Matthias se fête le 25 (CAL, février ; TAB ; à vérifier).
+- DO : `get_sday` (`Date` l. 252-271), clé `MM-JJ` du dossier `Sancti`. En année bissextile, le
+  24 février réel prend la clé `02-29` (le jour ajouté), et les 25 à 29 février prennent les clés
+  `02-24` à `02-28`. S. Matthias (`Sancti/02-24`) tombe ainsi le 25. Décision `leapYearFeasts`
+  (confirmation, lecture écrite identique, à valider ; point de décision au lot P09).
+- Tests : du 23 février au 1er mars 2024 et 2048 ; une année commune (clé = date) ; années
+  séculaires 1700, 1800, 1900 (communes) et 2000 (bissextile).
 
 ## Jeûne et abstinence
 
