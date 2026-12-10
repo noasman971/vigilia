@@ -48,9 +48,13 @@ function createInitialState(candidates: CalendarCandidates): OccurrenceState {
 }
 
 /**
- * Garde des retraits (l. 239) : ils ne sont examinés que si le sanctoral a un fichier latin, ou si
- * aucune ligne de transfert ne place un fichier du temporal ce jour-là. Sinon, le sanctoral est vide et
- * les commémoraisons restent.
+ * Garde des retraits (l. 239, `$sfile && checklatinfile(\$sfile) || $tempTransfer !~ /Tempora/`) : ils
+ * ne sont examinés que si le sanctoral a un fichier latin, ou si `$tempTransfer` ne nomme pas un fichier
+ * du temporal. `$tempTransfer` (l. 146-148) est la ligne de transfert indexée par le jour du temporal
+ * (`$tday`), à défaut son remplacement de `Generale.txt`. Aucune table de transfert du calendrier
+ * général n'a de clé du temporal (seules des tables locales, `Transfer/Augustanae`) : c'est donc le
+ * remplacement de 1960. Le fichier latin est celui d'avant l'octave ôtée en Carême (l. 251-266, dans le
+ * bloc). Sinon, le sanctoral est vide et les commémoraisons restent. Règles : celles des retraits.
  */
 function applyRemovals(
   state: OccurrenceState,
@@ -58,14 +62,19 @@ function applyRemovals(
   input: OccurrenceInput,
   readLordsFeast: ReturnType<typeof createLordsFeastReader>,
 ): OccurrenceState {
-  const isBlockEntered = candidates.sanctoral.office !== null || candidates.transfer.temporalFile === null;
+  const { sanctoral, temporal } = candidates;
+  const hasLatinSanctoral = sanctoral.office !== null || sanctoral.lentOctaveRemoved !== null;
+  const isBlockEntered = hasLatinSanctoral || temporal.substitution === null;
   if (!isBlockEntered) return { ...state, sanctoral: EMPTY_SIDE };
   const removal = removeSanctoral(state, input);
   if (removal.ruleId !== null) return removal.state;
   return removeTemporal(state, input, readLordsFeast);
 }
 
-/** Dimanche dans l'octave de Noël, sinon abaissement en Avent et en Carême (`elsif`, l. 457-468). */
+/**
+ * Dimanche dans l'octave de Noël, sinon abaissement en Avent et en Carême (`elsif`, l. 457-468) ; puis
+ * octave de l'Épiphanie (l. 470-473). Règles : CR n. 15, 69, 108c, 111b, 112c (à vérifier).
+ */
 function applyAdjustments(state: OccurrenceState, input: OccurrenceInput): OccurrenceState {
   const adjusted = isChristmasOctaveSundayBranch(state, input)
     ? replaceChristmasOctaveSanctoral(state, input)
@@ -74,7 +83,8 @@ function applyAdjustments(state: OccurrenceState, input: OccurrenceInput): Occur
 }
 
 /**
- * Occurrence d'un jour, dans un domaine (jour même : Laudes pour l'office, messe).
+ * Occurrence d'un jour, dans un domaine (jour même : Laudes pour l'office, messe). Règles de chaque
+ * étape : catalogue (`RULE_CATALOGUE`) ; tableau des préséances : CR n. 91 (à vérifier).
  * @param candidates Candidats du calendrier (`computeCalendarCandidates`).
  * @param input Contexte de l'occurrence (domaine des candidats).
  */

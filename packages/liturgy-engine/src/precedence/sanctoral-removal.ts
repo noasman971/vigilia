@@ -32,7 +32,10 @@ function isOutsideChristmasOctave(date: CivilDate): boolean {
   return date.month < 12 || date.day < 25;
 }
 
-/** Branche qui ôte le saint (l. 364-381), ou `null`. */
+/**
+ * Branche qui ôte le saint (l. 364-381), ou `null`. Règles (à vérifier) : c1, CR n. 15, 23, 30, 95, 108,
+ * 111a ; c3, CR n. 33 ; c4, CR n. 64 ; c5, CR n. 15, 16, 33, 111b.
+ */
 function findSanctoralRemoval(state: OccurrenceState, input: OccurrenceInput): SanctoralRemovalRule | null {
   const temporal = state.temporal.value;
   const sanctoral = state.sanctoral.value;
@@ -49,34 +52,50 @@ function findSanctoralRemoval(state: OccurrenceState, input: OccurrenceInput): S
   return null;
 }
 
-/** Issue d'un retrait : le saint est-il ôté, et la décision consultée. */
-type RemovalOutcome = { readonly isRemoved: boolean; readonly decision: AppliedDecision | null };
+/**
+ * Issue d'un retrait : règle notée, saint ôté ou non, décision consultée. Un saint gardé par une décision
+ * est noté sous une règle à part, dont la phrase le dit (le modèle de c5 dit « ôté »).
+ */
+type RemovalOutcome = {
+  readonly ruleId: SanctoralRemovalRule | 'occurrence.c5-holy-name-saint-kept';
+  readonly isRemoved: boolean;
+  readonly decision: AppliedDecision | null;
+};
 
 /**
- * Décisions des branches : `vigilsOmitted` pour c3 (confirmation) ; pour c5, le dimanche du Saint Nom
- * (`Tempora/Nat2-0`), `holyNameSundayJanuary5Commemoration` (option `commemorate` : le saint reste,
- * pour une mémoire au lot P11).
+ * c5 le dimanche du Saint Nom (`Tempora/Nat2-0`) : `holyNameSundayJanuary5Commemoration` (CR n. 17, 111b,
+ * 111c, à vérifier). Option `do` : le saint est ôté ; `commemorate` : il reste, pour une mémoire au lot P11.
+ */
+function decideHolyNameSunday(state: OccurrenceState, input: OccurrenceInput): RemovalOutcome {
+  const file = describeSide(state.sanctoral);
+  const describe = (isRemoved: boolean) => (isRemoved ? `${file} ôté` : `${file} gardé pour une mémoire`);
+  const outcomes = { do: () => true, commemorate: () => false };
+  const decided = decideWithTrace('holyNameSundayJanuary5Commemoration', outcomes, input.decisions, describe);
+  return {
+    ruleId: decided.value ? 'occurrence.c5-sanctoral-on-sunday' : 'occurrence.c5-holy-name-saint-kept',
+    isRemoved: decided.value,
+    decision: decided.decision,
+  };
+}
+
+/**
+ * Décisions des branches : `vigilsOmitted` pour c3 (confirmation ; CR n. 33, à vérifier) ; pour c5, le
+ * dimanche du Saint Nom (`decideHolyNameSunday`).
  */
 function decideRemoval(
   ruleId: SanctoralRemovalRule,
   state: OccurrenceState,
   input: OccurrenceInput,
 ): RemovalOutcome {
-  const file = describeSide(state.sanctoral);
   if (ruleId === 'occurrence.c3-vigil-on-sunday') {
     const describe = (value: string) => `${value} ôtée`;
-    return {
-      isRemoved: true,
-      decision: confirmWithTrace('vigilsOmitted', file, input.decisions, describe).decision,
-    };
+    const file = describeSide(state.sanctoral);
+    const confirmed = confirmWithTrace('vigilsOmitted', file, input.decisions, describe);
+    return { ruleId, isRemoved: true, decision: confirmed.decision };
   }
   const isHolyName = state.temporal.file === SPECIAL_FILES.holyName.file && state.sanctoral.rank !== null;
-  if (ruleId !== 'occurrence.c5-sanctoral-on-sunday' || !isHolyName)
-    return { isRemoved: true, decision: null };
-  const describe = (isRemoved: boolean) => (isRemoved ? `${file} ôté` : `${file} gardé pour une mémoire`);
-  const outcomes = { do: () => true, commemorate: () => false };
-  const decided = decideWithTrace('holyNameSundayJanuary5Commemoration', outcomes, input.decisions, describe);
-  return { isRemoved: decided.value, decision: decided.decision };
+  if (ruleId === 'occurrence.c5-sanctoral-on-sunday' && isHolyName) return decideHolyNameSunday(state, input);
+  return { ruleId, isRemoved: true, decision: null };
 }
 
 /** Résultat des retraits du sanctoral : nouvel état, et branche qui a joué (`null` : aucune). */
@@ -85,17 +104,17 @@ export type SanctoralRemoval = { readonly state: OccurrenceState; readonly ruleI
 /**
  * Retraits du sanctoral (l. 364-387). Le saint ôté laisse un sanctoral vide et aucune commémoraison.
  * Sans saint ni commémoraison, la branche de DO ne change rien : rien n'est noté, et les retraits du
- * temporal, qui exigent un saint de rang 5 ou plus, ne s'appliqueraient pas non plus.
+ * temporal, qui exigent un saint de rang 5 ou plus, ne s'appliqueraient pas non plus. Règles : celles
+ * de `findSanctoralRemoval`.
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  */
 export function removeSanctoral(state: OccurrenceState, input: OccurrenceInput): SanctoralRemoval {
-  const ruleId = findSanctoralRemoval(state, input);
+  const branch = findSanctoralRemoval(state, input);
   const isNoOp = state.sanctoral.file === null && state.commemorations.length === 0;
-  if (ruleId === null || isNoOp) return { state, ruleId: null };
-  const outcome = decideRemoval(ruleId, state, input);
-  const parameters = { file: describeSide(state.sanctoral), isRemoved: outcome.isRemoved };
-  recordStep(input.decisions.recorder, ruleId, parameters, outcome.decision);
-  if (!outcome.isRemoved) return { state, ruleId };
+  if (branch === null || isNoOp) return { state, ruleId: null };
+  const { ruleId, isRemoved, decision } = decideRemoval(branch, state, input);
+  recordStep(input.decisions.recorder, ruleId, { file: describeSide(state.sanctoral) }, decision);
+  if (!isRemoved) return { state, ruleId };
   return { state: { ...state, sanctoral: EMPTY_SIDE, commemorations: [] }, ruleId };
 }

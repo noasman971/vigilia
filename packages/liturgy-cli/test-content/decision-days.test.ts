@@ -4,7 +4,8 @@
 // expectedCount, sous la politique de fidélité seulement, car une option peut changer le gagnant). Ce
 // test garde la mention « vérifié » de l'ADR 0008 : la comparaison avec DO ne voit pas les
 // confirmations, dont les options ne divergent jamais. Il contrôle aussi que chaque modèle de phrase des
-// étapes notées reçoit ses paramètres. Exige content/build/public.sqlite (npm run test:contenu).
+// étapes notées reçoit ses paramètres, et qu'aucune étape ne contredit son modèle de phrase (côté dit ôté
+// ou gardé, seuil du samedi ; relecture de P10). Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -21,6 +22,7 @@ import {
   hasDecisionPoint,
   listAppliedDecisions,
   listRecordedSteps,
+  type DayInDomain,
   type EngineSettings,
   type ExplanationStep,
   type RubricDecisionId,
@@ -87,28 +89,66 @@ function listMissingParameters(step: ExplanationStep): string[] {
   return names.filter((name) => !Object.hasOwn(step.parameters, name));
 }
 
+/**
+ * Côté de l'occurrence que le modèle de phrase d'une règle dit ôté (`isRemoved`) ou gardé ; seuil du
+ * samedi. Même table que `liturgy-engine/test/support/liturgical-day.ts`.
+ */
+const REMOVAL_RULES: Readonly<Record<string, readonly ['temporal' | 'sanctoral', boolean]>> = {
+  'occurrence.c1-sanctoral-under-major-temporal': ['sanctoral', true],
+  'occurrence.c3-vigil-on-sunday': ['sanctoral', true],
+  'occurrence.c4-octave-day-outside-christmas': ['sanctoral', true],
+  'occurrence.c5-sanctoral-on-sunday': ['sanctoral', true],
+  'occurrence.c5-holy-name-saint-kept': ['sanctoral', false],
+  'occurrence.b1-temporal-under-major-feast': ['temporal', true],
+  'occurrence.b2-sunday-under-lords-feast': ['temporal', true],
+  'occurrence.b2-sunday-kept': ['temporal', false],
+};
+const SATURDAY_RULES: Readonly<Record<string, boolean>> = {
+  'occurrence.saturday-of-our-lady': true,
+  'occurrence.saturday-of-our-lady-january-12': false,
+};
+
+/** Étapes que l'état de l'occurrence contredit (sanctoral remplacé à Noël après les retraits : non jugé). */
+function listPhraseContradictions(day: DayInDomain, steps: readonly ExplanationStep[]): string[] {
+  const { state } = day.occurrence;
+  const isReplaced = steps.some((step) => step.ruleId === 'occurrence.christmas-octave-sunday');
+  return steps.flatMap(({ ruleId }) => {
+    const [side, isRemoved] = REMOVAL_RULES[ruleId] ?? [null, false];
+    const removalProblem =
+      side !== null && !(side === 'sanctoral' && isReplaced) && (state[side].file === null) !== isRemoved;
+    const isBelow = SATURDAY_RULES[ruleId];
+    const saturdayProblem = isBelow !== undefined && state.sanctoral.value < 1.4 !== isBelow;
+    return removalProblem || saturdayProblem ? [ruleId] : [];
+  });
+}
+
 /** Jours de consultation de chaque décision, et problèmes de paramètres, sur 2020-2050. */
 function measureConsultedDays(settings: EngineSettings) {
   const consulted = new Map<string, DomainDays>();
   const parameterProblems = new Set<string>();
+  const phraseProblems = new Set<string>();
   for (let year = 2020; year <= 2050; year += 1) {
     for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
       const date = convertDayOfYearToDate(year, dayOfYear);
       for (const domain of ['horas', 'missa'] as const) {
         const recorder = createExplanationRecorder();
-        computeDayInDomain(date, domain, data, { settings, recorder });
+        const day = computeDayInDomain(date, domain, data, { settings, recorder });
+        const steps = listRecordedSteps(recorder);
+        for (const ruleId of listPhraseContradictions(day, steps)) {
+          phraseProblems.add(`${formatCivilDate(date)} ${domain} ${ruleId}`);
+        }
         for (const decision of listAppliedDecisions(recorder)) {
           const days = consulted.get(decision.decisionId) ?? { horas: new Set(), missa: new Set() };
           days[domain].add(formatCivilDate(date));
           consulted.set(decision.decisionId, days);
         }
-        for (const step of listRecordedSteps(recorder)) {
+        for (const step of steps) {
           for (const name of listMissingParameters(step)) parameterProblems.add(`${step.ruleId} {${name}}`);
         }
       }
     }
   }
-  return { consulted, parameterProblems: [...parameterProblems] };
+  return { consulted, parameterProblems: [...parameterProblems], phraseProblems: [...phraseProblems] };
 }
 
 /** Vrai si la décision doit être consultée au moins une fois en 2020-2050. */
@@ -133,9 +173,9 @@ describe('jours de consultation des décisions du calendrier, 2020-2050', () => 
   });
 
   test.each(SETTINGS)(
-    '%s : égaux à appliesOn, aux deux domaines ; chaque phrase a ses paramètres',
+    '%s : égaux à appliesOn, aux deux domaines ; chaque phrase a ses paramètres et dit vrai',
     (name, settings) => {
-      const { consulted, parameterProblems } = measureConsultedDays(settings);
+      const { consulted, parameterProblems, phraseProblems } = measureConsultedDays(settings);
       expect([...consulted.keys()].sort()).toEqual(CALENDAR_DECISIONS.filter(isExpectedToBeConsulted).sort());
       for (const id of CALENDAR_DECISIONS) {
         for (const domain of ['horas', 'missa'] as const) {
@@ -148,6 +188,7 @@ describe('jours de consultation des décisions du calendrier, 2020-2050', () => 
         );
       }
       expect(parameterProblems).toEqual([]);
+      expect(phraseProblems).toEqual([]);
     },
     120_000,
   );

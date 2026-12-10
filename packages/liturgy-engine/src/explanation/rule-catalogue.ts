@@ -11,7 +11,10 @@
  * 478-483, 484-514). Le lot qui porte une branche (P10, P11) relit ses lignes, et précise le modèle de
  * phrase et ses paramètres (fait au lot P10 pour l'occurrence, la préséance et la classe, avec leurs
  * décisions ; nouvelles règles : samedi empêché, octave de l'Épiphanie, vigile de l'Avent et vigile de
- * l'Ascension à la messe, numéro du tableau n. 91, classe). `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
+ * l'Ascension à la messe, numéro du tableau n. 91, classe ; à sa relecture, trois issues de décision que
+ * le modèle de la branche contredisait : saint gardé le dimanche du Saint Nom, dimanche gardé quand la
+ * marque de fête du Seigneur vaut faux, office du samedi posé le 12 janvier).
+ * `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
  * règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
@@ -314,6 +317,15 @@ export const RULE_CATALOGUE = {
     isDoOnly: false,
     decisionIds: ['holyNameSundayJanuary5Commemoration'],
   },
+  'occurrence.c5-holy-name-saint-kept': {
+    summary:
+      'Dimanche du Saint Nom (Nat2-0) : le saint ({file}) n’est pas ôté, il reste pour une mémoire (décision).',
+    citations: cr('17', '111b', '111c'),
+    // Branche c5 de DO (l. 379-381), qui ôte le saint (option do) ; l'option commemorate le garde.
+    doSource: hc('l. 379-381'),
+    isDoOnly: false,
+    decisionIds: ['holyNameSundayJanuary5Commemoration'],
+  },
   'occurrence.b1-temporal-under-major-feast': {
     summary:
       'Saint de rang 6 ou plus, temporal de rang inférieur à 6 (sauf rangs 2.1, 3.9, 4.9 et dimanche) : le temporal est ôté.',
@@ -329,12 +341,31 @@ export const RULE_CATALOGUE = {
     isDoOnly: false,
     decisionIds: ['lordsFeastsList'],
   },
+  'occurrence.b2-sunday-kept': {
+    summary:
+      'Dimanche de rang 5 ou moins sous une fête de rang 5 ou plus ({sanctoral}) qui n’est pas fête du Seigneur dans la liste retenue : le dimanche ({file}) n’est pas ôté.',
+    citations: [...cr('16a', '17', '112b'), { source: 'TAB', place: 'note 1' }],
+    // Branche b2 de DO (l. 396-400), non prise : la marque lue vaut faux (décision lordsFeastsList).
+    doSource: hc('l. 396-400'),
+    isDoOnly: false,
+    decisionIds: ['lordsFeastsList'],
+  },
   'occurrence.saturday-of-our-lady': {
     summary: 'Samedi où tout est sous le rang 1.4 : office de la Vierge le samedi (C10x), rang 1.3.',
     citations: cr('78'),
     doSource: hc('l. 423-443'),
     isDoOnly: false,
-    decisionIds: ['saturdayJanuary12Office', 'saturdayOfOurLadyInChristmastide'],
+    decisionIds: ['saturdayOfOurLadyInChristmastide'],
+  },
+  'occurrence.saturday-of-our-lady-january-12': {
+    summary:
+      'Samedi 12 janvier : office de la Vierge le samedi ({file}), rang 1.3, bien que le sanctoral ({sanctoral}) soit de rang 1.4 ou plus (décision).',
+    citations: cr('78'),
+    // Branche de DO qui pose l'office (l. 423-443) ; DO ne la prend pas ce jour-là (option do :
+    // occurrence.saturday-of-our-lady-impeded).
+    doSource: hc('l. 423-443'),
+    isDoOnly: false,
+    decisionIds: ['saturdayJanuary12Office'],
   },
   'occurrence.saturday-of-our-lady-impeded': {
     summary: 'Samedi : le sanctoral ({file}), de rang 1.4 ou plus, empêche l’office de la Vierge.',
@@ -410,7 +441,7 @@ export const RULE_CATALOGUE = {
   'occurrence.advent-vigil-mass': {
     summary: 'Messe : vigile (rang « Vigilia ») en Avent, hors Quatre-Temps : la vigile gagne.',
     citations: [],
-    doSource: hc('l. 506-510'),
+    doSource: hc('l. 508-511'),
     isDoOnly: true,
     decisionIds: [],
   },

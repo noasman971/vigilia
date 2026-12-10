@@ -2,7 +2,9 @@
 // Pour chaque type d'année (date de Pâques × année bissextile ou non), office et messe, politique de
 // fidélité : le gagnant de DO a un numéro du tableau inférieur ou égal à celui du perdant (le
 // rattachement des candidats aux numéros est supposé, `precedence-table.ts`). Le perdant est pris après
-// le remplacement du dimanche dans l'octave de Noël. Un samedi où ni le temporal ni le sanctoral n'est
+// le remplacement du dimanche dans l'octave de Noël ; un perdant ôté par un retrait (c1 à c5, b1, b2) est
+// confronté tel qu'il était avant les retraits (candidat du calendrier) : sans cela, ces paires
+// échappaient au contrôle (relecture de P10). Un samedi où ni le temporal ni le sanctoral n'est
 // au-dessus du n° 27, le gagnant doit être l'office de la Vierge (n° 27) : la paire IVe × IVe n'est pas
 // tolérée en bloc. Chaque écart est attribué à une décision du registre ; un écart nouveau fait échouer.
 // Le test contrôle aussi que le numéro de classe est celui du libellé. Exige content/build/public.sqlite
@@ -20,12 +22,16 @@ import {
   convertDayOfYearToDate,
   countDaysInYear,
   createExplanationRecorder,
+  createOccurrenceSide,
   FIRST_SUPPORTED_YEAR,
   formatCivilDate,
   isLeapYear,
   LAST_SUPPORTED_YEAR,
+  listRecordedSteps,
   type CivilDate,
   type DayInDomain,
+  type ExplanationStep,
+  type OccurrenceSide,
   type PrecedenceSlot,
 } from '@vigilia/liturgy-engine';
 
@@ -73,22 +79,47 @@ type Violation = {
   readonly text: string;
 };
 
-/** Numéros du temporal et du sanctoral d'un jour calculé. */
-function describeSlots(day: DayInDomain, date: CivilDate) {
-  const { origin } = day.occurrence.winner;
+/** Retraits (c1 à c5, b1, b2) qui ôtent un candidat ; pas les règles d'un candidat gardé (`-kept`). */
+const REMOVAL_RULE_PATTERN = /^occurrence\.(?:c[1-5]|b[12])-(?!.*-kept$)/u;
+
+/** Un jour calculé et ses étapes. */
+type ComputedDay = { readonly day: DayInDomain; readonly steps: readonly ExplanationStep[] };
+
+/** Vrai si un retrait a joué ce jour-là. */
+function hasRemoval(computed: ComputedDay): boolean {
+  return computed.steps.some((step) => REMOVAL_RULE_PATTERN.test(step.ruleId));
+}
+
+/**
+ * Perdant confronté au gagnant : celui de l'occurrence (après le remplacement du dimanche dans l'octave
+ * de Noël) ; s'il a été ôté par un retrait, le candidat du calendrier d'avant les retraits.
+ */
+function readLoser(computed: ComputedDay): OccurrenceSide {
+  const { losing, winner } = computed.day.occurrence;
+  if (losing.file !== null || !hasRemoval(computed)) return losing;
+  const { candidates } = computed.day;
+  const candidate = winner.origin === 'temporal' ? candidates.sanctoral : candidates.temporal;
+  return createOccurrenceSide(candidate.file, candidate.office);
+}
+
+/** Numéros du gagnant et du perdant d'un jour calculé, et le perdant confronté. */
+function describeSlots(computed: ComputedDay, date: CivilDate) {
+  const { origin } = computed.day.occurrence.winner;
   const loserOrigin = origin === 'temporal' ? 'sanctoral' : 'temporal';
-  const loser = classifyOccurrenceSide(day.occurrence.losing, loserOrigin, date);
-  return { winner: day.precedenceSlot, loser };
+  const losing = readLoser(computed);
+  const loser = classifyOccurrenceSide(losing, loserOrigin, date);
+  return { winner: computed.day.precedenceSlot, loser, losing };
 }
 
 /** Écart à l'invariant, s'il y en a un. */
-function findViolation(day: DayInDomain, date: CivilDate): Violation | null {
-  const { winner, loser } = describeSlots(day, date);
+function findViolation(computed: ComputedDay, date: CivilDate): Violation | null {
+  const { day } = computed;
+  const { winner, loser, losing } = describeSlots(computed, date);
   const describe = (kind: string) => ({
     date: formatCivilDate(date),
     domain: day.domain,
     kind,
-    text: `${day.occurrence.winning.file} (${winner}) avant ${day.occurrence.losing.file} (${loser}), ${day.occurrence.winner.ruleId}`,
+    text: `${day.occurrence.winning.file} (${winner}) avant ${losing.file} (${loser}), ${day.occurrence.winner.ruleId}`,
   });
   if (orderOf(winner) > orderOf(loser)) return describe('order');
   if (computeDayOfWeek(date) === 6 && orderOf(winner) > 27 && orderOf(loser) > 27)
@@ -118,27 +149,28 @@ function measureYearTypes(years: readonly number[]) {
   const violations: Violation[] = [];
   const classMismatches: string[] = [];
   const pairsOfFerias: string[] = [];
+  let removedLosers = 0;
   for (const year of years) {
     for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
       const date = convertDayOfYearToDate(year, dayOfYear);
       for (const domain of ['horas', 'missa'] as const) {
         const settings = { policy: 'divinum-officium', overrides: {} } as const;
-        const day = computeDayInDomain(date, domain, data, {
-          settings,
-          recorder: createExplanationRecorder(),
-        });
-        const violation = findViolation(day, date);
+        const recorder = createExplanationRecorder();
+        const day = computeDayInDomain(date, domain, data, { settings, recorder });
+        const computed = { day, steps: listRecordedSteps(recorder) };
+        const slots = describeSlots(computed, date);
+        if (slots.losing !== day.occurrence.losing && slots.loser !== null) removedLosers += 1;
+        const violation = findViolation(computed, date);
         if (violation !== null) violations.push(violation);
         const { label, classNumber } = day.liturgicalClass;
         if (readLabelClass(label) !== classNumber) classMismatches.push(`${formatCivilDate(date)} ${label}`);
-        const slots = describeSlots(day, date);
         if (slots.winner === 28 && slots.loser === 28) {
           pairsOfFerias.push(`${day.occurrence.winner.origin} ${day.occurrence.state.sanctoral.file}`);
         }
       }
     }
   }
-  return { violations, classMismatches, pairsOfFerias };
+  return { violations, classMismatches, pairsOfFerias, removedLosers };
 }
 
 const YEAR_TYPES = listYearTypes();
@@ -148,6 +180,10 @@ describe('invariant du tableau n. 91 (rattachement supposé), années types de 1
   test('69 types d’année : Pâques le 24 avril n’arrive jamais une année bissextile', () => {
     expect(YEAR_TYPES.size).toBe(69);
     expect(YEAR_TYPES.has('4-24-bissextile')).toBe(false);
+  });
+
+  test('les perdants ôtés par un retrait sont confrontés, d’après leur candidat du calendrier', () => {
+    expect(measured.removedLosers).toBeGreaterThan(0);
   });
 
   test('chaque écart est attribué à une décision du registre', () => {

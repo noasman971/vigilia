@@ -36,7 +36,10 @@ const winnerOf = (origin: WinnerOrigin, ruleId: RuleId, decision: AppliedDecisio
   decision,
 });
 
-/** Dimanche (l. 486-498) : fête de Ire classe ou du Seigneur, Immaculée Conception, sinon le dimanche. */
+/**
+ * Dimanche (l. 486-498) : fête de Ire classe ou du Seigneur, Immaculée Conception, sinon le dimanche.
+ * Règles : CR n. 15, 16a, 17, 91 (à vérifier).
+ */
 function selectSundayWinner(
   state: OccurrenceState,
   input: OccurrenceInput,
@@ -60,6 +63,7 @@ function selectSundayWinner(
 /**
  * Messe : vigile de l'Ascension (`Pasc5-3`, rang 5 dans `missa`) à égalité avec une fête de IIe classe
  * (inversion latente n° 7, `ascensionVigilMassRank`). Option `do` : le temporal ; `feast` : la fête.
+ * Règles : CR n. 91 (à vérifier).
  */
 function selectAscensionVigilTie(state: OccurrenceState, input: OccurrenceInput): OccurrenceWinner | null {
   const { temporal, sanctoral } = state;
@@ -72,7 +76,10 @@ function selectAscensionVigilTie(state: OccurrenceState, input: OccurrenceInput)
   return winnerOf(decided.value, 'occurrence.ascension-vigil-mass-tie', decided.decision);
 }
 
-/** Messe : vigile de S. André ou de S. Thomas en Avent, hors Quatre-Temps (l. 506-510). */
+/**
+ * Messe : vigile de S. André ou de S. Thomas en Avent, hors Quatre-Temps (l. 508-511). Propre à DO :
+ * aucun numéro du Code.
+ */
 function isAdventVigilMass(state: OccurrenceState, input: OccurrenceInput): boolean {
   const title = readSideTitle(state.temporal);
   return (
@@ -84,7 +91,7 @@ function isAdventVigilMass(state: OccurrenceState, input: OccurrenceInput): bool
 }
 
 /**
- * Gagnant de l'occurrence (l. 476-514).
+ * Gagnant de l'occurrence (l. 476-514). Règles : CR n. 78, 91 ; VAR n. 4-5 (à vérifier).
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  * @param readLordsFeast Marque de fête du Seigneur (lue une fois par jour).

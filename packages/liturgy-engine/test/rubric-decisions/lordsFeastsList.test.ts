@@ -22,8 +22,10 @@ describe('lordsFeastsList', () => {
     expect(describeDayDecision(day, 'lordsFeastsList')).toEqual([
       { option: 'do', outcomes: OUTCOMES, optionsDisagree: true },
     ]);
-    const step = day.steps.find((item) => item.ruleId === 'occurrence.b2-sunday-under-lords-feast');
-    expect(step?.parameters).toMatchObject({ isRemoved: false });
+    // Le modèle de b2 dit « ôté » : le dimanche gardé est noté sous une règle à part.
+    const step = day.steps.find((item) => item.ruleId === 'occurrence.b2-sunday-kept');
+    expect(step?.parameters).toEqual({ file: 'Tempora/Pent06-0', sanctoral: 'Sancti/07-05' });
+    expect(day.steps.map((item) => item.ruleId)).not.toContain('occurrence.b2-sunday-under-lords-feast');
   });
 
   it('messe, option single-list : b2 ôte le dimanche, la fête gagne', () => {
@@ -31,6 +33,9 @@ describe('lordsFeastsList', () => {
     const day = computeTestDay('2026-07-05', INPUT, { domain: 'missa', overrides });
     expect(day.day.occurrence.state.temporal.file).toBeNull();
     expect(day.day.precedence.winnerFile).toBe('Sancti/07-05');
+    const step = day.steps.find((item) => item.ruleId === 'occurrence.b2-sunday-under-lords-feast');
+    expect(step?.decision?.option).toBe('single-list');
+    expect(day.steps.map((item) => item.ruleId)).not.toContain('occurrence.b2-sunday-kept');
   });
 
   it('office : marque de l’office, jamais consultée ; b2 ôte le dimanche', () => {

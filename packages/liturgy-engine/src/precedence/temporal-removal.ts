@@ -21,7 +21,10 @@ import {
 /** Rangs du temporal que b1 n'ôte pas : féries de l'Avent, du Carême, Quatre-Temps et 17-23 décembre. */
 const B1_KEPT_TEMPORAL_RANKS: ReadonlySet<number> = new Set([2.1, 3.9, 4.9]);
 
-/** b1 (l. 391-395) : saint de rang 6 ou plus, temporal de rang inférieur, sauf féries gardées et dimanche. */
+/**
+ * b1 (l. 391-395) : saint de rang 6 ou plus, temporal de rang inférieur, sauf féries gardées et dimanche.
+ * Règles : CR n. 26, 108, 111a (à vérifier).
+ */
 function isTemporalUnderMajorFeast(state: OccurrenceState): boolean {
   const temporal = state.temporal.value;
   return (
@@ -31,7 +34,10 @@ function isTemporalUnderMajorFeast(state: OccurrenceState): boolean {
   );
 }
 
-/** b2 (l. 396-400) : dimanche de rang 5 ou moins sous une fête du Seigneur de rang 5 ou plus. */
+/**
+ * b2 (l. 396-400) : dimanche de rang 5 ou moins sous une fête du Seigneur de rang 5 ou plus. Règles :
+ * CR n. 16a, 17, 112b ; TAB, note 1 (à vérifier).
+ */
 function decideSundayUnderLordsFeast(
   state: OccurrenceState,
   input: OccurrenceInput,
@@ -46,7 +52,7 @@ function decideSundayUnderLordsFeast(
 }
 
 /**
- * Retraits du temporal (l. 388-405).
+ * Retraits du temporal (l. 388-405). Règles : celles de b1 et de b2.
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  * @param readLordsFeast Marque de fête du Seigneur (lue une fois par jour).
@@ -70,13 +76,15 @@ export function removeTemporal(
   return { ...state, temporal: EMPTY_SIDE };
 }
 
-/** Marque consultée sans retrait (option qui dit « autre fête ») : l'étape le dit quand même. */
+/**
+ * Marque consultée sans retrait (option qui dit « autre fête ») : le dimanche est gardé, noté sous une
+ * règle à part (le modèle de b2 dit « ôté »). `lordsFeastsList` (CR n. 16a, 17, 112b, à vérifier).
+ */
 function recordConsultedMark(
   input: OccurrenceInput,
   decision: AppliedDecision | null,
   parameters: Readonly<Record<string, string>>,
 ): void {
   if (decision === null) return;
-  const kept = { ...parameters, isRemoved: false };
-  recordStep(input.decisions.recorder, 'occurrence.b2-sunday-under-lords-feast', kept, decision);
+  recordStep(input.decisions.recorder, 'occurrence.b2-sunday-kept', parameters, decision);
 }

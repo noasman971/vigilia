@@ -93,7 +93,7 @@ function readOtherBranch(
   return readFesta(data, input.rank === 4.9 ? 5 : input.rank, 'feria');
 }
 
-/** Libellé de DO pour le gagnant (`rankname`, rubriques de 1960). */
+/** Libellé de DO pour le gagnant (`rankname`, rubriques de 1960). Règles : CR n. 91 (à vérifier). */
 function computeRankname(input: RanknameInput, occurrence: OccurrenceInput): LiturgicalClass {
   const isFirstBranch =
     !/(?:Die|Feria|Sabbato|^In Octava)/i.test(input.title) &&
@@ -106,6 +106,7 @@ function computeRankname(input: RanknameInput, occurrence: OccurrenceInput): Lit
 /**
  * Classe du jour. Le titre est celui du [Rank] du gagnant lu par `setupstring` (sans `officestring`).
  * La classe de l'office du samedi posé par l'occurrence consulte `saturdayOfficeClass` (affichage).
+ * Règles : CR n. 91 (à vérifier).
  * @param precedence Préséance du jour.
  * @param input Contexte de l'occurrence.
  */

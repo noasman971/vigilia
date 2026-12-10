@@ -6,8 +6,15 @@
  * temporal contient `Nat1` et que le jour passe le 28, DO remplace le sanctoral par `Tempora/Nat<jour>`
  * sans « .txt » : `setupstring` ne trouve aucun fichier, le sanctoral est vide (aucune mémoire). Le
  * dimanche, la décision `christmasOctaveSundayCommemoration` est consultée ; son option `octave-day`
- * lit les en-têtes du jour dans l'octave (mémoire au lot P11). En semaine (dimanche dans l'octave placé
- * au 30 décembre par T3), la branche joue sans décision : la question du registre porte sur le dimanche.
+ * lit les en-têtes du jour dans l'octave (mémoire au lot P11). Règles : CR n. 69, 108c, 111b, 112c (à
+ * vérifier).
+ *
+ * En 1960, la branche ne joue que le dimanche : T3 ne place `Tempora/Nat1-0` qu'un dimanche. Les lignes
+ * de 1960 (`Transfer/a.txt`, `f.txt`, `g.txt` : 31, 29 et 30 décembre) tombent un dimanche ; celles de
+ * `b.txt` à `e.txt` (`12-30=Tempora/Nat1-0`) ne valent pas pour 1960 ; rien si Noël est un dimanche.
+ * Mesuré du 29 au 31 décembre de 1583 à 4099, office et messe, le 10 décembre 2026 : aucun cas en
+ * semaine. La voie de semaine suit DO (la l. 457 n'exige pas le dimanche) ; gardée par prudence, sans
+ * cas connu, elle ne consulte pas la décision.
  */
 import { readOfficeHeaders } from '../calendar/office-string.ts';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
@@ -21,7 +28,8 @@ import {
 } from './occurrence-state.ts';
 
 /**
- * Vrai si la branche s'applique (l. 457) : fichier du temporal avec `Nat1`, jour après le 28.
+ * Vrai si la branche s'applique (l. 457) : fichier du temporal avec `Nat1`, jour après le 28 (CR n. 69, à
+ * vérifier).
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  */
@@ -35,7 +43,8 @@ function readOctaveDay(input: OccurrenceInput, file: string): OccurrenceSide {
 }
 
 /**
- * Remplacement du sanctoral (l. 457-463). Les commémoraisons restent.
+ * Remplacement du sanctoral (l. 457-463). Les commémoraisons restent. Règles : CR n. 69, 108c, 111b, 112c
+ * (à vérifier).
  * @param state État de l'occurrence (branche vérifiée par `isChristmasOctaveSundayBranch`).
  * @param input Contexte de l'occurrence.
  */

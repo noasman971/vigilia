@@ -98,19 +98,85 @@ describe('gagnant', () => {
     expect(tie.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
   });
 
-  it('dimanche 5 : une fête de Ire classe (6) gagne ; une fête de IIe classe sans marque, non', () => {
+  it('dimanche 5 : une fête de Ire classe (6) gagne ; une fête de IIe classe (5) sans marque, non', () => {
     expect(computePair(SUNDAY, sunday(5), saint(6, 'Sancti/07-05')).day.occurrence.winner.ruleId).toBe(
       'occurrence.saint-above-temporal',
     );
+    const secondClassFeast = computePair(SUNDAY, sunday(5), saint(5, 'Sancti/07-05'));
+    expect(secondClassFeast.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
+    expect(winnerOf(secondClassFeast)).toBe('Tempora/Pent06-0');
     const firstClassSunday = computePair(SUNDAY, sunday(6.01), saint(6.01, 'Sancti/07-05'));
     expect(firstClassSunday.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
+  });
+
+  describe('messe : vigile en Avent (hc l. 508-511, propre à DO)', () => {
+    // 2027-11-29, lundi de la Ire semaine de l'Avent : vigile de S. André (titres de remplissage).
+    const vigil = { file: 'Sancti/11-29', rank: 'In Vigilia;;Vigilia;;1.5' };
+    const feria = { file: 'Tempora/Adv1-1', rank: 'Feria II Adventus;;Feria major;;2.1' };
+    const ember = { file: 'Tempora/Adv1-1', rank: 'Feria Quattuor Temporum Adventus;;Feria major;;2.1' };
+
+    it('à la messe, la vigile gagne ; à l’office, le temporal', () => {
+      const mass = computeTestDay(
+        '2027-11-29',
+        {
+          headers: [...officeHeaders(feria.file, feria.rank), ...officeHeaders(vigil.file, vigil.rank)],
+          fixedEntries: [{ monthDay: '11-29', file: vigil.file }],
+        },
+        { domain: 'missa' },
+      );
+      expect(mass.day.occurrence.winner.ruleId).toBe('occurrence.advent-vigil-mass');
+      expect(mass.day.precedence.winnerFile).toBe('Sancti/11-29');
+      const office = computePair('2027-11-29', feria, vigil);
+      expect(office.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
+      expect(office.day.precedence.winnerFile).toBe('Tempora/Adv1-1');
+    });
+
+    it('aux Quatre-Temps, le temporal gagne aussi à la messe', () => {
+      const day = computeTestDay(
+        '2027-11-29',
+        {
+          headers: [...officeHeaders(ember.file, ember.rank), ...officeHeaders(vigil.file, vigil.rank)],
+          fixedEntries: [{ monthDay: '11-29', file: vigil.file }],
+        },
+        { domain: 'missa' },
+      );
+      expect(day.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
+    });
+  });
+});
+
+describe('garde des retraits (hc l. 239)', () => {
+  // 2030-06-23, dimanche : la vigile du 24 juin est omise (T5, `X-X`, aucun fichier latin) ; le jour du
+  // temporal `Pent02-0` a un remplacement de 1960 (`Pent02-0r`).
+  const input = (substitutions: readonly (readonly [string, string])[]) => ({
+    headers: [
+      ...officeHeaders('Tempora/Pent02-0', 'Dominica II;;Semiduplex;;5'),
+      ...officeHeaders('Tempora/Pent02-0r', 'Dominica II;;Semiduplex;;5'),
+      ...officeHeaders('Sancti/06-23', 'In Vigilia;;Simplex;;1.5'),
+    ],
+    fixedEntries: [{ monthDay: '06-23', file: 'Sancti/06-23' }],
+    temporalSubstitutions: substitutions,
+  });
+
+  it('remplacement du temporal, sanctoral sans fichier latin : bloc non examiné, aucun retrait noté', () => {
+    const day = computeTestDay('2030-06-23', input([['Tempora/Pent02-0', 'Tempora/Pent02-0r']]));
+    expect(day.day.candidates.sanctoral.file).toBe('Sancti/X-X');
+    expect(listRuleIds(day)).not.toContain('occurrence.c5-sanctoral-on-sunday');
+    expect(day.day.occurrence.state.sanctoral.file).toBeNull();
+    expect(winnerOf(day)).toBe('Tempora/Pent02-0r');
+  });
+
+  it('sans remplacement : bloc examiné, c5 ôte le fichier X-X', () => {
+    const day = computeTestDay('2030-06-23', input([]));
+    expect(listRuleIds(day)).toContain('occurrence.c5-sanctoral-on-sunday');
+    expect(winnerOf(day)).toBe('Tempora/Pent02-0');
   });
 });
 
 describe('abaissements', () => {
   const advent = { file: 'Tempora/Adv1-2', rank: 'Feria III;;Feria major;;2.1' };
 
-  it('Avent : fête de 6.5 ramenée à 6.01 ; 6 gardé ; vigile de Noël exclue ; règle « Patronus » exclue', () => {
+  it('Avent : fête de 6.5 ramenée à 6.01 ; 6 gardé ; règle « Patronus » et vigile de Noël (12-24) exclues', () => {
     const lowered = computePair('2026-12-01', advent, saint(6.5, 'Sancti/12-01'));
     expect(lowered.day.occurrence.state.sanctoral.value).toBe(6.01);
     expect(lowered.day.precedence.rank).toBe(6.01);
@@ -119,6 +185,13 @@ describe('abaissements', () => {
     ).toBe(6);
     const patron = computePair('2026-12-01', advent, { ...saint(6.5, 'Sancti/12-01'), rule: 'Patronus' });
     expect(patron.day.occurrence.state.sanctoral.value).toBe(6.5);
+    // 2026-12-24, jeudi de la IVe semaine de l'Avent : la vigile de Noël (12-24) n'est pas abaissée.
+    const christmasEveFeria = { file: 'Tempora/Adv4-4', rank: 'Feria V;;Feria major;;2.1' };
+    const christmasEve = computePair('2026-12-24', christmasEveFeria, saint(6.5, 'Sancti/12-24'));
+    expect(christmasEve.day.occurrence.state.sanctoral.value).toBe(6.5);
+    expect(listRuleIds(christmasEve)).not.toContain('occurrence.advent-lent-lowering');
+    const otherDay = computePair('2026-12-24', christmasEveFeria, saint(6.5, 'Sancti/12-23'));
+    expect(otherDay.day.occurrence.state.sanctoral.value).toBe(6.01);
   });
 
   it('octave de l’Épiphanie : 5.6 ramené à 2.9 sous Epi1-0', () => {

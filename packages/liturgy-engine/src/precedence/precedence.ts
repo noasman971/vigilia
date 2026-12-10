@@ -68,7 +68,10 @@ function readWinnerRule(
   return readOfficeString(result.winning.file, input)?.rule ?? parseRuleLines(null);
 }
 
-/** Retrait de toutes les mémoires (l. 1788-1802), avec `holyFamilyJanuary13Sunday` (confirmation). */
+/**
+ * Retrait de toutes les mémoires (l. 1788-1802), avec `holyFamilyJanuary13Sunday` (confirmation).
+ * Règles : CR n. 17b, 30a ; VAR n. 24 (à vérifier).
+ */
 function findCommemorationRemoval(
   result: OccurrenceResult,
   rule: RuleLines,
@@ -91,7 +94,10 @@ function findCommemorationRemoval(
   return { ruleId: 'precedence.no-sunday-commemoratio', decision };
 }
 
-/** Office du samedi (commun `C10`) : rang et règle que pose `precedence` (l. 1861-1865). */
+/**
+ * Office du samedi (commun `C10`) : rang et règle que pose `precedence` (l. 1866-1870). Règles : CR n. 78
+ * (à vérifier).
+ */
 function applySaturdayCommune(
   rule: RuleLines,
   input: OccurrenceInput,
@@ -105,7 +111,8 @@ function applySaturdayCommune(
 }
 
 /**
- * Préséance d'un jour, dans un domaine, après l'occurrence.
+ * Préséance d'un jour, dans un domaine, après l'occurrence. Règles : celles des retraits de mémoires et
+ * de l'office du samedi.
  * @param result Occurrence.
  * @param input Contexte de l'occurrence.
  */

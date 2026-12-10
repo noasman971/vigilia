@@ -59,9 +59,13 @@ export const OCCURRENCE_CODES: readonly (readonly number[])[] = [
   [0, 0, 5, 0, 5, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0],
 ];
 
-/** Légende de l'image, en paraphrase française ; 0 : case vide de sens (pas d'occurrence prévue). */
+/**
+ * Légende de l'image (codes 1 à 9), en paraphrase française. Le code 0 n'est pas dans la légende : son
+ * sens (« pas d'occurrence prévue ») est **supposé**. Le test le rencontre pourtant (13 janvier un
+ * dimanche, 4 jours en 2020-2050).
+ */
 export const OCCURRENCE_LEGEND: Readonly<Record<number, string>> = {
-  0: 'pas d’occurrence prévue',
+  0: 'pas d’occurrence prévue (supposé : absent de la légende)',
   1: 'office de la ligne, rien de la colonne',
   2: 'office de la colonne, rien de la ligne',
   3: 'office de la ligne, mémoire de la colonne à Laudes et à Vêpres',

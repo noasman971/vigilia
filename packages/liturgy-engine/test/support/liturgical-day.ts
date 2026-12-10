@@ -42,7 +42,56 @@ export const CLASS_COMMENT: Readonly<Record<string, string>> = {
 };
 
 /**
- * Jour complet.
+ * Côté de l'occurrence que le modèle de phrase d'une règle dit ôté (`isRemoved`) ou gardé. Les règles de
+ * l'occurrence dont la phrase dit « est ôté » sont toutes ici (`rule-phrases.test.ts`). Même table dans
+ * `liturgy-cli/test-content/decision-days.test.ts`.
+ */
+export const OCCURRENCE_REMOVAL_RULES: Readonly<
+  Record<string, { readonly side: 'temporal' | 'sanctoral'; readonly isRemoved: boolean }>
+> = {
+  'occurrence.c1-sanctoral-under-major-temporal': { side: 'sanctoral', isRemoved: true },
+  'occurrence.c3-vigil-on-sunday': { side: 'sanctoral', isRemoved: true },
+  'occurrence.c4-octave-day-outside-christmas': { side: 'sanctoral', isRemoved: true },
+  'occurrence.c5-sanctoral-on-sunday': { side: 'sanctoral', isRemoved: true },
+  'occurrence.c5-holy-name-saint-kept': { side: 'sanctoral', isRemoved: false },
+  'occurrence.b1-temporal-under-major-feast': { side: 'temporal', isRemoved: true },
+  'occurrence.b2-sunday-under-lords-feast': { side: 'temporal', isRemoved: true },
+  'occurrence.b2-sunday-kept': { side: 'temporal', isRemoved: false },
+};
+
+/** Office du samedi : vrai si le modèle de phrase dit le sanctoral sous le rang 1.4. */
+const SATURDAY_RULES: Readonly<Record<string, boolean>> = {
+  'occurrence.saturday-of-our-lady': true,
+  'occurrence.saturday-of-our-lady-january-12': false,
+};
+
+/**
+ * Étapes que l'état de l'occurrence contredit (modèle de phrase faux pour ce jour). Le sanctoral remplacé
+ * par le dimanche dans l'octave de Noël, après les retraits, n'est pas jugé.
+ * @param day Jour calculé.
+ * @param steps Étapes notées.
+ */
+export function listPhraseContradictions(day: DayInDomain, steps: readonly ExplanationStep[]): string[] {
+  const { state } = day.occurrence;
+  const isReplaced = steps.some((step) => step.ruleId === 'occurrence.christmas-octave-sunday');
+  const problems: string[] = [];
+  for (const { ruleId } of steps) {
+    const removal = OCCURRENCE_REMOVAL_RULES[ruleId];
+    if (removal !== undefined && !(removal.side === 'sanctoral' && isReplaced)) {
+      const isEmpty = state[removal.side].file === null;
+      if (isEmpty !== removal.isRemoved)
+        problems.push(`${ruleId} : ${removal.side} ${state[removal.side].file}`);
+    }
+    const isBelow = SATURDAY_RULES[ruleId];
+    if (isBelow !== undefined && state.sanctoral.value < 1.4 !== isBelow) {
+      problems.push(`${ruleId} : sanctoral ${state.sanctoral.value}`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * Jour complet. Échoue si une étape notée contredit son modèle de phrase (`listPhraseContradictions`).
  * @param date Date « AAAA-MM-JJ ».
  * @param input Instantané de test (les sections de classe sont ajoutées).
  * @param settings Domaine (office par défaut), politique, options imposées.
@@ -56,11 +105,11 @@ export function computeTestDay(
   const data = createTestCalendarData({ ...input, comment: { ...CLASS_COMMENT, ...input.comment } });
   const domain: TextDomain = settings.domain ?? 'horas';
   const day = computeDayInDomain(parseCivilDate(date), domain, data, context);
-  return {
-    day,
-    decisions: listAppliedDecisions(context.recorder),
-    steps: listRecordedSteps(context.recorder),
-  };
+  const steps = listRecordedSteps(context.recorder);
+  const problems = listPhraseContradictions(day, steps);
+  if (problems.length > 0)
+    throw new Error(`Étapes contraires à leur phrase (${date}) : ${problems.join(' ; ')}`);
+  return { day, decisions: listAppliedDecisions(context.recorder), steps };
 }
 
 /**

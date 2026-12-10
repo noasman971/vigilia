@@ -31,6 +31,10 @@ describe('saturdayJanuary12Office', () => {
     expect(day.day.precedence.isSaturdayOffice).toBe(true);
     expect(day.day.liturgicalClass).toMatchObject({ label: 'IV. classis', branch: 'saturday-office' });
     expect(describeDayDecision(day, 'saturdayJanuary12Office')[0]?.option).toBe('saturday-office');
+    // Le modèle de occurrence.saturday-of-our-lady dit « tout est sous le rang 1.4 » : règle à part.
+    const step = day.steps.find((item) => item.ruleId === 'occurrence.saturday-of-our-lady-january-12');
+    expect(step?.parameters).toEqual({ file: 'Commune/C10b', sanctoral: 'Sancti/01-12' });
+    expect(day.steps.map((item) => item.ruleId)).not.toContain('occurrence.saturday-of-our-lady');
   });
 
   it('autre jour du 12 janvier (2026, un lundi) : non consultée', () => {

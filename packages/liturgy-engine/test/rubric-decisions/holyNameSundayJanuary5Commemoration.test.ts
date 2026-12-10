@@ -3,7 +3,12 @@
 // (`Sancti/01-05cc`, 1.1) ; option commemorate : il reste, pour une mémoire (lot P11). Le gagnant ne
 // change pas.
 import { describe, expect, it } from 'vitest';
-import { describeDayDecision, computeTestDay, officeHeaders } from '../support/liturgical-day.ts';
+import {
+  describeDayDecision,
+  computeTestDay,
+  listRuleIds,
+  officeHeaders,
+} from '../support/liturgical-day.ts';
 
 const INPUT = {
   headers: [
@@ -28,10 +33,11 @@ describe('holyNameSundayJanuary5Commemoration', () => {
       { option: 'do', outcomes: OUTCOMES, optionsDisagree: true },
     ]);
     const step = day.steps.find((item) => item.ruleId === 'occurrence.c5-sanctoral-on-sunday');
-    expect(step?.parameters).toEqual({ file: 'Sancti/01-05cc', isRemoved: true });
+    expect(step?.parameters).toEqual({ file: 'Sancti/01-05cc' });
+    expect(listRuleIds(day)).not.toContain('occurrence.c5-holy-name-saint-kept');
   });
 
-  it('option commemorate : le saint reste candidat, le gagnant ne change pas', () => {
+  it('option commemorate : le saint reste candidat, noté sous sa règle ; le gagnant ne change pas', () => {
     const overrides = { holyNameSundayJanuary5Commemoration: 'commemorate' } as const;
     for (const domain of ['horas', 'missa'] as const) {
       const day = computeTestDay('2020-01-05', INPUT, { domain, overrides });
@@ -42,6 +48,10 @@ describe('holyNameSundayJanuary5Commemoration', () => {
         (item) => item.decisionId === 'holyNameSundayJanuary5Commemoration',
       );
       expect(decision).toMatchObject({ option: 'commemorate', isOverride: true });
+      // Le modèle de c5 dit « ôté » : le saint gardé est noté sous une règle à part.
+      const kept = day.steps.find((item) => item.ruleId === 'occurrence.c5-holy-name-saint-kept');
+      expect(kept).toMatchObject({ parameters: { file: 'Sancti/01-05cc' }, decision });
+      expect(listRuleIds(day)).not.toContain('occurrence.c5-sanctoral-on-sunday');
     }
   });
 

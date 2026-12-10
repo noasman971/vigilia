@@ -4,9 +4,12 @@
 /**
  * Fête du Seigneur (lot P10 ; `docs/calendrier.md`, « Occurrence »). DO lit la marque `Festum Domini`
  * de [Rule] dans le domaine du calcul : l'office et la messe n'ont pas la même liste (registre,
- * `lordsFeastsList`). La décision n'est consultée que si la marque du domaine diffère de celle de
- * l'office (option `single-list`, liste de l'office, dédicaces 10-DU et 11-09 comprises) : à l'office,
- * jamais.
+ * `lordsFeastsList`). Les deux domaines la portent pour `Sancti/02-02`, `07-01`, `08-06`, `09-14`,
+ * `10-DU` et `11-09` ; l'office seul pour `Sancti/01-00`, `01-06`, `01-13`, `11-18`, les dédicaces
+ * locales et le temporal (`Epi1-0`, `Nat2-0`, `Nat2-0r`, `Pent02-5`) (copie relue le 10 décembre 2026).
+ * La décision n'est consultée que si la marque du domaine diffère de celle de l'office (option
+ * `single-list` : liste de l'office) : à l'office, jamais. Règles : CR n. 16a, 17, 112a, 112b (à
+ * vérifier).
  */
 import { createHeaderConditionContext } from '../data/office-header.ts';
 import { matchesRule } from '../data/rule-lines.ts';
@@ -29,7 +32,8 @@ function readOfficeMark(side: OccurrenceSide, input: OccurrenceInput): boolean {
 }
 
 /**
- * Vrai si le candidat est une fête du Seigneur (`Festum Domini`), dans le domaine du calcul.
+ * Vrai si le candidat est une fête du Seigneur (`Festum Domini`), dans le domaine du calcul. Décision
+ * `lordsFeastsList` (CR n. 16a, 17, 37c, 112a, 112b ; VAR n. 45a, 60 ; à vérifier).
  * @param side Candidat (le sanctoral pour l'occurrence).
  * @param input Contexte de l'occurrence.
  */

@@ -14,7 +14,8 @@ const LOWERED_FIRST_CLASS_RANK = 6.01;
 
 /**
  * Fête de rang supérieur à 6 en Avent ou de la Septuagésime à Pâques (semaine avec `Adv` ou `Quad`),
- * sauf la vigile de Noël et les fêtes de patron : nombre ramené à 6.01 (l. 464-468).
+ * sauf la vigile de Noël et les fêtes de patron : nombre ramené à 6.01 (l. 464-468). Règles : CR n. 15
+ * (à vérifier).
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  */
@@ -33,7 +34,7 @@ export function lowerAdventLentFeast(state: OccurrenceState, input: OccurrenceIn
 
 /**
  * Jour dans l'octave de l'Épiphanie (5.6) sous un temporal `Epi1-0` : nombre ramené à 2.9 (l. 470-473).
- * Sans effet en 1960 : les jours du 7 au 12 janvier valent 1.2 et 1.8.
+ * Sans effet en 1960 : les jours du 7 au 12 janvier valent 1.2 et 1.8. Propre à DO : aucun numéro du Code.
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  */
