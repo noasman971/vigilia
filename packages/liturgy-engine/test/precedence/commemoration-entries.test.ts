@@ -1,8 +1,9 @@
-// Liste des mémoires après l'occurrence et retraits de la préséance (lot P11 ; hc l. 516-548, 655-777,
+// Liste des mémoires après l'occurrence et retraits de la préséance (lot P11 ; hc l. 534-550, 670-778,
 // 1804-1820, 1993-2018) : paire « Festum Domini », 28 juin un dimanche, Épiphanie à Laudes (01-12t,
-// Epi1-0a), seuil du temporal sous un saint, climit1960. Aucun cas en 2020-2050 pour la plupart : ces
-// tests sans base les gardent (relecture de P11). Titres et sections de remplissage, aucun texte
-// liturgique.
+// Epi1-0a), seuil du temporal sous un saint et ses exceptions (rang 7, 1er janvier, Précieux Sang), règle
+// du temporal gagnant, climit1960 de la première mémoire du calendrier. Aucun cas en 2020-2050 pour la
+// plupart : ces tests sans base les gardent (relecture de P11, deux tours). Titres et sections de
+// remplissage, aucun texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { computeCalendarCandidates } from '../../src/calendar/calendar-candidates.ts';
 import { parseCivilDate } from '../../src/dates/civil-date.ts';
@@ -86,7 +87,7 @@ describe('retraits de la préséance (hc l. 1804-1820)', () => {
   });
 });
 
-describe('Épiphanie à Laudes (hc l. 534-537, 771-777)', () => {
+describe('Épiphanie à Laudes (hc l. 534-537, 772-778)', () => {
   const EPIPHANY = commemoratedHeaders('Sancti/01-06', 'Festum fictum;;Duplex I classis;;6.5');
 
   it('12 janvier, Sancti/01-12t gagnant : l’Épiphanie en tête, à l’office seulement', () => {
@@ -123,7 +124,7 @@ describe('Épiphanie à Laudes (hc l. 534-537, 771-777)', () => {
   });
 });
 
-describe('temporal sous un saint (hc l. 538-541)', () => {
+describe('temporal sous un saint (hc l. 537-540)', () => {
   function input(temporalRank: string) {
     return {
       headers: [
@@ -141,6 +142,96 @@ describe('temporal sous un saint (hc l. 538-541)', () => {
     const below = computeTestCommemorations('2026-07-07', input('Feria ficta;;Feria major;;2'));
     expect(below.day.precedence.temporalCommemoration).toBeNull();
     expect(below.day.precedence.commemorations).toEqual([]);
+  });
+
+  const FIRST_CLASS = 'Festum fictum;;Duplex I classis;;6;;vide C4';
+
+  /** Saint gagnant (date « AAAA-MM-JJ ») sur un temporal de rang 2.1 : gardé par b1, au seuil. */
+  function saintOverTemporal(date: string, files: { temporal: string; saint: string }, saintRank: string) {
+    const title = /Sanguinis/.test(saintRank) ? 'Cordis ficti' : 'Feria ficta';
+    return computeBoth(date, {
+      headers: [
+        ...commemoratedHeaders(files.temporal, `${title};;Feria major;;2.1`),
+        ...commemoratedHeaders(files.saint, saintRank),
+      ],
+      fixedEntries: entries(date.slice(5), files.saint),
+    });
+  }
+  const JULY = { temporal: 'Tempora/Pent06-2', saint: 'Sancti/07-07' };
+
+  it('saint de rang 7 : temporal jamais en tête ; rang 6 : en tête', () => {
+    for (const day of saintOverTemporal('2026-07-07', JULY, FIRST_CLASS)) {
+      expect(day.day.precedence.commemorations).toEqual(['Tempora/Pent06-2']);
+    }
+    const highest = 'Festum fictum;;Duplex I classis;;7;;vide C4';
+    for (const day of saintOverTemporal('2026-07-07', JULY, highest)) {
+      expect(day.day.precedence.temporalCommemoration).toBeNull();
+      expect(day.day.precedence.commemorations).toEqual([]);
+    }
+  });
+
+  it('1er janvier (Sancti/01-01 gagnant) : temporal jamais en tête', () => {
+    const january = { temporal: 'Tempora/Nat01', saint: 'Sancti/01-01' };
+    for (const day of saintOverTemporal('2026-01-01', january, FIRST_CLASS)) {
+      expect(day.day.precedence.winnerFile).toBe('Sancti/01-01');
+      expect(day.day.precedence.commemorations).toEqual([]);
+    }
+  });
+
+  it('Précieux Sang gagnant : temporal « Cordis » jamais en tête (issues DO 2950, 4586)', () => {
+    const blood = 'Pretiosissimi Sanguinis ficti;;Duplex I classis;;6;;vide C4';
+    for (const day of saintOverTemporal('2026-07-07', JULY, blood)) {
+      expect(day.day.precedence.commemorations).toEqual([]);
+    }
+  });
+});
+
+describe('temporal gagnant : règle et climit1960 (hc l. 684-688, 723-752)', () => {
+  function temporalInput(rule?: string) {
+    return {
+      headers: [
+        ...officeHeaders('Tempora/Pent06-2', 'Feria ficta;;Feria major;;4', rule),
+        ...commemoratedHeaders('Sancti/07-07', 'Festum fictum;;Duplex;;3;;vide C4'),
+      ],
+      fixedEntries: entries('07-07', 'Sancti/07-07'),
+    };
+  }
+
+  it('règle « No commemoratio » ou « omit … commemoratio » du temporal : saint ni en tête ni retenu', () => {
+    for (const day of computeBoth('2026-07-07', temporalInput())) {
+      expect(day.day.precedence.commemorations).toEqual(['Sancti/07-07']);
+      expect(day.day.precedence.retainedCommemoration).toBe('Sancti/07-07');
+    }
+    for (const rule of ['No commemoratio', 'omit ad Laudes commemoratio']) {
+      for (const day of computeBoth('2026-07-07', temporalInput(rule))) {
+        expect(day.day.precedence.commemorations, rule).toEqual([]);
+        expect(day.day.precedence.retainedCommemoration, rule).toBeNull();
+        expect(day.said, rule).toEqual([]);
+      }
+    }
+  });
+
+  it('saint de rang 1 omis : la première mémoire du calendrier gardée si climit1960 l’admet, sinon liste vide', () => {
+    const input = (memoryRank: string) => ({
+      headers: [
+        ...officeHeaders('Tempora/Pent06-2', 'Feria ficta;;Feria major;;3.9'),
+        ...commemoratedHeaders('Sancti/07-07', 'Commemoratio ficta;;Simplex;;1;;vide C2'),
+        ...commemoratedHeaders('Sancti/07-07a', memoryRank),
+      ],
+      fixedEntries: entries('07-07', 'Sancti/07-07', 'Sancti/07-07a'),
+    });
+    for (const day of computeBoth('2026-07-07', input('Festum fictum;;Duplex;;3;;vide C4'))) {
+      expect(day.day.precedence.commemorations).toEqual(['Sancti/07-07a']);
+      expect(day.day.precedence.retainedCommemoration).toBe('Sancti/07-07a');
+      expect(day.said).toEqual(['Sancti/07-07a']);
+    }
+    for (const day of computeBoth('2026-07-07', input('Commemoratio ficta;;Simplex;;1;;vide C2'))) {
+      expect(day.day.precedence.winnerFile).toBe('Tempora/Pent06-2');
+      expect(day.day.precedence.commemorations).toEqual([]);
+      expect(day.day.precedence.retainedCommemoration).toBeNull();
+      expect(day.said).toEqual([]);
+      expect(listRuleIds(day).filter((id) => id === 'commemorations.climit1960')).toHaveLength(2);
+    }
   });
 });
 

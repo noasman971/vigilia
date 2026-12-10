@@ -222,7 +222,7 @@ const COMMEMORATION_RULES = {
   'commemorations.epiphany-at-lauds': {
     summary: 'Laudes : mémoire de l’Épiphanie ({file}) en tête.',
     citations: [],
-    doSource: hc('l. 534-537, 771-777'),
+    doSource: hc('l. 534-537, 772-778'),
     isDoOnly: true,
     decisionIds: [],
   },
@@ -541,7 +541,7 @@ export const RULE_CATALOGUE = {
   'commemorations.climit1960': {
     summary: 'Mémoire de {file} omise sous le temporal (filtre de 1960).',
     citations: cr('108b', '111a', '111b', '112d'),
-    doSource: hc('l. 674-676, 1993-2018'),
+    doSource: hc('l. 670, 684-688, 723-752, 1993-2018'),
     isDoOnly: false,
     decisionIds: [],
   },

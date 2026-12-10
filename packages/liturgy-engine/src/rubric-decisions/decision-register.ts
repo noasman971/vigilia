@@ -1023,7 +1023,7 @@ export const RUBRIC_DECISIONS = [
     options: {
       do: { label: 'Clés de DO', rules: [] },
       'precedence-table': {
-        label: 'Mémoire du temps, puis ordre de n. 91',
+        label: 'Mémoire du temps, puis ordre de n. 91 ; à égalité, clés de DO du domaine',
         rules: [{ source: 'CR', number: '113' }],
       },
     },

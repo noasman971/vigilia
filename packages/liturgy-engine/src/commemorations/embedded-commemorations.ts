@@ -1,5 +1,5 @@
-// Mémoires incluses dans un office, d'après orationes.pl de Divinum Officium (`oratio`, l. 270-345 et
-// 523-577 ; `getrefs`, l. 954-1145) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
+// Mémoires incluses dans un office, d'après orationes.pl de Divinum Officium (`oratio`, l. 299-338 et
+// 535-576 ; `getrefs`, l. 954-1146) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
 // licence : THIRD_PARTY_LICENSES.md.
 /**
  * Sections `[Commemoratio…]` d'un office, à Laudes (lot P11 ; `docs/calendrier.md`, « Commémoraisons
@@ -7,13 +7,20 @@
  * des pièces et donne une clé à chacune. Le moteur ne lit que l'instantané du calendrier : un renvoi
  * `@Fichier:…Oratio…` devient le titre que DO lui donne (« !Commemoratio » et l'[Officium] du fichier,
  * si aucune ligne ne le précède), suivi de lignes neutres à la place de l'antienne, du verset et de
- * l'oraison. Un renvoi à une section `…Commemoratio…` en lit le texte, sans les replis de DO (`$ita`,
- * `$ita $ind`, l. 997-1002) ni son filtre des octaves déjà dites (`$octavam`, l. 1005-1020). Un renvoi
- * à toute autre section (`Octava`, `Nocturn 1 Versum`…) devient la ligne « <fichier> <élément> missing »,
- * que DO n'écrit que si la section manque (l. 1136-1139) : ses titres sont perdus. Seuls des offices
- * d'autres rubriques (tridentines, Divino Afflatu, cisterciennes) et les propres de Passau ont de tels
- * renvois (relevé de la relecture de P11) : sans effet mesuré en 1960 (comparaison à 0 écart). Les tests
- * de DO portent sur ces titres : **supposé** suffisant, mesuré sur 2020-2050 par la comparaison.
+ * l'oraison (l. 1026-1135).
+ *
+ * Renvoi à `Commemoratio…` ou à `Octava…` (l. 997-1024) : DO lit d'abord la section nommée du mot seul
+ * (`[Commemoratio]`, `[Octava]`), puis `<mot> <ind>`, puis l'autre indice, écrit sinon
+ * « <fichier> <élément> <ind> missing », et omet une octave ou une mémoire déjà dite (`$octavam`,
+ * l. 1005-1020). Le moteur lit la section que nomme le renvoi si ce nom contient « Commemoratio » (pour
+ * `@X:Commemoratio 2`, `[Commemoratio 2]`, quand DO lit d'abord `[Commemoratio]`), sans les autres
+ * lectures ni ce filtre ; sinon, `Octava` compris, il écrit « <fichier> <élément> missing ». Renvoi à
+ * toute autre section (`Nocturn 1 Versum`…) : DO en lit le texte et n'écrit cette ligne que si la
+ * section manque (l. 1136-1141) ; le moteur l'écrit toujours, et les titres de la section sont perdus.
+ * Seuls des offices d'autres rubriques (tridentines, Divino Afflatu, cisterciennes) et les propres de
+ * Passau ont de tels renvois (relevé de la relecture de P11) : sans effet mesuré en 1960 (comparaison à
+ * 0 écart). Les tests de DO portent sur ces titres : **supposé** suffisant, mesuré sur 2020-2050 par la
+ * comparaison.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { readHeaderSection } from '../data/office-header.ts';
@@ -35,7 +42,7 @@ const OCTAVE_OR_SUNDAY_PATTERN = /!.*?(O[ckt]t[aá]|Octava)|!.*?Dominic[aæ]|Dom
 /** Dimanche (`$sundaystring`, l. 255). */
 const SUNDAY_PATTERN = /Dominic[aæ]|Dominica/i;
 
-/** Un renvoi développé pour ses titres (l. 976-1141). */
+/** Un renvoi développé pour ses titres (l. 975-1142). */
 function expandReference(match: RegExpExecArray, input: OccurrenceInput): string {
   const [, before = '', rawFile = '', rawItem = '', , after = ''] = match;
   const item = rawItem.replace(/\s*$/, '');
@@ -81,7 +88,7 @@ export function splitCommemorationPieces(text: string): string[] {
 export type PieceContext = { readonly date: OccurrenceInput['date']; readonly file: FileId | null };
 
 /**
- * Vrai si DO écarte la pièce (l. 308-318, 544-559) : vide ; octave ou dimanche hors de l'octave de Noël
+ * Vrai si DO écarte la pièce (l. 308-319, 544-561) : vide ; octave ou dimanche hors de l'octave de Noël
  * (`nooctnat`) ; vigile incluse dans un saint, sauf les quatre vigiles de 1960.
  * @param piece Pièce.
  * @param context Jour et fichier qui contient la pièce.

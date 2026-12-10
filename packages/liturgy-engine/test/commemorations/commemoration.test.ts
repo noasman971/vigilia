@@ -51,6 +51,13 @@ describe('clés de DO', () => {
     expect(formatPerlNumber(7900.5)).toBe('7900.5');
   });
 
+  it('nombre inexact en JavaScript : arrondi à 15 chiffres, comme Perl', () => {
+    expect(String(0.1 + 0.2)).toBe('0.30000000000000004');
+    expect(formatPerlNumber(0.1 + 0.2)).toBe('0.3');
+    expect(String(1.005 * 1000)).toBe('1004.9999999999999');
+    expect(formatPerlNumber(1.005 * 1000)).toBe('1005');
+  });
+
   it('tri en chaînes, comme sort keys de Perl', () => {
     expect(['9901', '10002', '3000', '8500'].sort(comparePerlStrings)).toEqual([
       '10002',

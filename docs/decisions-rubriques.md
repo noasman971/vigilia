@@ -820,7 +820,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `readingIsExplicit` : `true`
 - Options :
   - `do` : Clés de DO
-  - `precedence-table` : Mémoire du temps, puis ordre de n. 91
+  - `precedence-table` : Mémoire du temps, puis ordre de n. 91 ; à égalité, clés de DO du domaine
     - Règles : CR n. 113
 - `writtenRubricsOption` : `precedence-table`
 - Réglage courant : `precedence-table`
@@ -829,7 +829,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
 - `disagreesOn` : `measured` (0)
   - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; l'ordre de DO et celui de n. 113 coïncident en 2020-2050.
-- Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction).
+- Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction). Égalité de n. 91 (relecture de P11, second tour) : sous precedence-table, deux mémoires de même numéro gardent l'ordre des clés de DO, qui diffère d'un domaine à l'autre ; avec le plafond two de commemorationCountLowerClasses, Laudes et la messe omettent alors des mémoires différentes. Mesuré sur 1900-2300 (politique current, Laudes et messe 1) : 6 jours, tous des 14 avril, vendredi de la Passion (1905, 1916, 2000, 2079, 2152, 2220), aucun en 2020-2050. Laudes gardent Sancti/04-14 et Sancti/04-14t (clés 7002, 8903), la messe Sancti/04-14 et les Sept Douleurs, Tempora/Quad5-5Feria#Commemoratio (clés 3600, 5002) ; sous la politique de fidélité, les trois sont dites aux deux. Question au propriétaire : (1) clés de DO de chaque domaine (réglage courant) ou (2) un même départage aux deux domaines (l'ordre de l'office, par exemple). Recommandation : (1) ; aucune règle citée ici ne règle l'égalité (à vérifier), et la politique A garde DO là où le Code n'est pas explicite. Réglage inchangé en attendant. Test avec base : commemoration-days.test.ts (14 avril 2079, deux politiques).
 
 ### commemorationCountLowerClasses
 
@@ -853,7 +853,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Jamais 3 observées en 2020-2050 (Laudes et messe 1).
 - `disagreesOn` : `measured` (0)
   - Note : Jamais 3 mémoires observées (Laudes, messe 1) : 0 attendu.
-- Notes : —
+- Notes : Hors de 2020-2050 (relecture de P11, second tour) : trois mémoires aux deux domaines les 14 avril, vendredi de la Passion (1905, 1916, 2000, 2079, 2152, 2220). Sous two, Laudes et la messe n'omettent pas la même : l'égalité de n. 91 est départagée par les clés de DO de chaque domaine (voir commemorationOrder, question au propriétaire). appliesOn et disagreesOn restent mesurés sur 2020-2050.
 
 ### massCommemorationLimitChoice
 

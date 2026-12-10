@@ -96,8 +96,11 @@ export function identifyVigil(file: FileId): string {
 }
 
 /**
- * Nombre écrit comme Perl le convertit en chaîne (`%.15g`) : 4.9 × 1000 donne « 4900 », pas
- * « 4900.000000000001 ».
+ * Nombre écrit comme Perl le convertit en chaîne (`%.15g`) : 0.1 + 0.2 donne « 0.3 », là où `String`
+ * donne « 0.30000000000000004 ». Les clés de l'office (10000 − 1000 × rang + indice) sont exactes en
+ * JavaScript pour tout rang de 0 à 8 au millième (balayage de la relecture de P11 ; seul rang au
+ * millième de la copie : 2.999, `horas/Latin/Sancti/12-15`) : la conversion n'y change rien
+ * aujourd'hui ; elle garde l'écriture de Perl si une clé inexacte apparaît.
  * @param value Nombre.
  */
 export function formatPerlNumber(value: number): string {

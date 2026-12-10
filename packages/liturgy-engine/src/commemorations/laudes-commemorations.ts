@@ -44,7 +44,11 @@ function insert(insertion: Insertion, commemoration: Commemoration): void {
   insertion.byKey.set(commemoration.key ?? '', commemoration);
 }
 
-/** Section `[Commemoratio 2]`, sinon `[Commemoratio]`, du fichier (l. 276-283, 523-531). */
+/**
+ * Section `[Commemoratio 2]`, sinon `[Commemoratio]`, du fichier : gagnant (l. 276-284), fichier de la
+ * liste (l. 513-521). La substitution de l'octave aux Vêpres (`$octvespera`, l. 286-297, 523-533)
+ * n'est pas portée (Laudes seulement).
+ */
 function readEmbeddedSection(file: FileId, day: CommemorationDay): string | null {
   const { data, domain, conditions } = day.input;
   for (const section of ['Commemoratio 2', 'Commemoratio']) {
@@ -54,7 +58,7 @@ function readEmbeddedSection(file: FileId, day: CommemorationDay): string | null
   return null;
 }
 
-/** Pièces incluses d'un fichier, gardées, avec leur clé (l. 300-336, 536-576). */
+/** Pièces incluses d'un fichier, gardées, avec leur clé (l. 299-338, 535-576). */
 function insertEmbedded(file: FileId, day: CommemorationDay, insertion: Insertion): void {
   const text = readEmbeddedSection(file, day);
   if (text === null || text === '') return;
@@ -68,7 +72,10 @@ function insertEmbedded(file: FileId, day: CommemorationDay, insertion: Insertio
   }
 }
 
-/** Mémoires incluses dans le gagnant, sauf Ire classe hors `Pasc0`, `Pasc7`, `Pent01` (l. 266-271). */
+/**
+ * Mémoires incluses dans le gagnant, sauf Ire classe hors `Pasc0`, `Pasc7`, `Pent01`, et `nocomm1960`
+ * du gagnant (l. 270-274).
+ */
 function insertWinnerEmbedded(day: CommemorationDay, insertion: Insertion): void {
   if (day.winnerFile === null) return;
   if (day.rank >= 6 && !/Pasc[07]|Pent01/.test(day.input.week)) return;
@@ -83,7 +90,11 @@ function computeOfficeKey(file: FileId, day: CommemorationDay, index: number): s
   return formatPerlNumber(10000 - (isSunday ? 7000 : (rank?.rank ?? 0) * 1000) + index);
 }
 
-/** Un fichier de la liste, ses mémoires incluses et sa vigile (l. 471-589). */
+/**
+ * Un fichier de la liste, ses mémoires incluses et sa vigile (l. 473-588). Mémoires incluses refusées
+ * sous la Ire classe hors `Pasc0` et `Pasc7`, sous « no commemoratio » du jour, sous `nocomm1960` du
+ * fichier (l. 509-511) ; vigile le jour de semaine seulement (l. 579-587).
+ */
 function insertCommemoratedOffice(file: FileId, day: CommemorationDay, insertion: Insertion): void {
   const isComposed = isOfficeCommemorationComposed(file, day);
   if (!isComposed && !isVigilCommemorationComposed(file, day)) return;

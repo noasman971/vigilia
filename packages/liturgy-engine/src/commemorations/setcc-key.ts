@@ -8,7 +8,7 @@
  * « 1 » pour une mémoire « occurrente » (codes 1, 11), « 0 » sinon, puis l'indice d'insertion.
  */
 
-/** Base de la clé (l. 401-420). */
+/** Base de la clé (l. 402-420). */
 function computeKeyBase(rankLine: string, code: number, isMissionSunday: boolean): number {
   if (/Dominica/i.test(rankLine) && code < 10) return 10;
   if (/;;Feria/i.test(rankLine) && /;;[23456]/.test(rankLine)) return 50;

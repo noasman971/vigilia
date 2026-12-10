@@ -1,5 +1,5 @@
-// Clés de setcc (missa/propers.pl, l. 401-420) : base tirée de la ligne de rang, chiffre d'occurrence,
-// indice d'insertion ; Comkey= de la règle.
+// Clés de setcc (missa/propers.pl, l. 402-428) : base tirée de la ligne de rang, chiffre d'occurrence
+// (codes 1 et 11 : jamais produits en 1960, gardés par ce test), indice d'insertion ; Comkey= de la règle.
 import { describe, expect, it } from 'vitest';
 import { computeSetccKey } from '../../src/commemorations/setcc-key.ts';
 
@@ -21,5 +21,11 @@ describe('computeSetccKey', () => {
   it('dimanche des Missions : 99 pour un texte inclus ; indice ; Comkey=', () => {
     expect(computeSetccKey('Festum fictum;;Duplex;;3', '', 10, 2, true)).toBe('9902');
     expect(computeSetccKey('Festum fictum;;Duplex;;3', 'Comkey=12;', 2, 1, false)).toBe('1201');
+  });
+
+  it('codes 1 et 11 (mémoire « occurrente ») : chiffre 1 (l. 422-427)', () => {
+    expect(computeSetccKey('Dominica fictiva;;Semiduplex;;5', '', 1, 0, false)).toBe('1010');
+    expect(computeSetccKey('Festum fictum;;Duplex;;3', '', 11, 2, false)).toBe('8012');
+    expect(computeSetccKey('Festum fictum;;Duplex;;3', '', 12, 2, false)).toBe('8002');
   });
 });

@@ -1,5 +1,5 @@
-// Mémoires que DO peut dire, d'après orationes.pl (`getcommemoratio`, l. 651-830 ; `vigilia_commemoratio`,
-// l. 833-889) et missa/propers.pl (`getcommemoratio`, l. 511-569) de Divinum Officium (licence MIT,
+// Mémoires que DO peut dire, d'après orationes.pl (`getcommemoratio`, l. 651-829 ; `vigilia_commemoratio`,
+// l. 833-889) et missa/propers.pl (`getcommemoratio`, l. 511-565) de Divinum Officium (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Une mémoire de la liste n'est dite que si DO en compose le texte (lot P11 ; `docs/calendrier.md`,
@@ -44,7 +44,7 @@ export function hasSectionName(input: OccurrenceInput, file: FileId, section: st
 
 /**
  * Vrai si l'office a la section : son fichier ou, pour une férie à semaine du mois, le fichier
- * `Tempora/<semaine>` qu'`officestring` verse par-dessus (toutes ses sections, `SS` l. 910-915).
+ * `Tempora/<semaine>` qu'`officestring` verse par-dessus (toutes ses sections, `SS` l. 911-915).
  * @param input Instantané et domaine du lecteur.
  * @param office En-têtes de l'office (`readOfficeString`).
  * @param file Fichier de l'office.
@@ -67,8 +67,8 @@ function readCommuneName(rank: RankLine | null): string | null {
 }
 
 /**
- * Fichier du commun lu par `getcommemoratio` de l'office (l. 696-703 ; second niveau, sans `Comex=`,
- * l. 706-711), ou `null`.
+ * Fichier du commun lu par `getcommemoratio` de l'office (l. 696-702 ; second niveau, sans `Comex=`,
+ * l. 705-711), ou `null`.
  */
 function findOfficeCommune(
   office: OfficeHeaders,
@@ -83,7 +83,7 @@ function findOfficeCommune(
   return /^C/.test(name) ? `Commune/${name}` : name;
 }
 
-/** Commun et commun de second niveau (l. 704-719), pour les sections cherchées. */
+/** Commun et commun de second niveau (l. 696-721), pour les sections cherchées. */
 function listOfficeCommunes(office: OfficeHeaders, day: CommemorationDay): FileId[] {
   const first = findOfficeCommune(office, day, true);
   if (first === null) return [];
@@ -92,12 +92,12 @@ function listOfficeCommunes(office: OfficeHeaders, day: CommemorationDay): FileI
   return second === null ? [first] : [first, second];
 }
 
-/** Oraison du dimanche d'une férie (« Oratio Dominica », l. 727-734) : fichier du dimanche. */
+/** Oraison du dimanche d'une férie (« Oratio Dominica », l. 730-737) : fichier du dimanche. */
 function findSundayFile(file: FileId): FileId {
   return file.replace(/-[0-9]/, '-0').replace(/Epi1-0/, 'Epi1-0a');
 }
 
-/** Vrai si une oraison est trouvée (l. 723-742) : propre, du dimanche, `Oratio 2`, commun, pape. */
+/** Vrai si une oraison est trouvée (l. 727-750) : propre, du dimanche, `Oratio 2`, commun, pape. */
 function hasOfficeOration(
   file: FileId,
   office: OfficeHeaders,
@@ -117,7 +117,10 @@ function hasOfficeOration(
   return /OPapa(e)?([CMD])=(.*?);/i.test(office.rule.text);
 }
 
-/** Vrai si une antienne est trouvée (l. 756-786). */
+/**
+ * Vrai si une antienne est trouvée (l. 763-796) : propre, dimanche après l'Épiphanie, commun, 21 et 23
+ * décembre.
+ */
 function hasOfficeAntiphon(
   file: FileId,
   office: OfficeHeaders,
@@ -131,13 +134,13 @@ function hasOfficeAntiphon(
   return /tempora/i.test(file) && month === 12 && (dayOfMonth === 21 || dayOfMonth === 23);
 }
 
-/** Vrai si la règle du jour refuse la mémoire (« no [mot] commemoratio », l. 661-667 et 518). */
+/** Vrai si la règle du jour refuse la mémoire (« no [mot] commemoratio », l. 661-666). */
 function isRefusedByDayRule(rule: RuleLines, file: FileId): boolean {
   const match = /no\s+(\w+)?\s*commemoratio/i.exec(rule.text);
   return match !== null && (match[1] === undefined || new RegExp(match[1], 'i').test(`${file}.txt`));
 }
 
-/** Férie non privilégiée, ou jour dans une octave sous un saint de IIe classe (l. 677-693). */
+/** Férie non privilégiée, ou jour dans une octave sous un saint de IIe classe (l. 678-694). */
 function isMinorOfficeRefused(rank: RankLine | null, day: CommemorationDay): boolean {
   const value = rank?.rank ?? 0;
   if (!(value < 2.1 && value !== 1.15)) return false;
@@ -163,7 +166,7 @@ export function isOfficeCommemorationComposed(file: FileId, day: CommemorationDa
   return hasOfficeOration(file, office, communes, day) && hasOfficeAntiphon(file, office, communes, day);
 }
 
-/** Commun lu par `getcommemoratio` de la messe (l. 522-529), ou `null`. */
+/** Commun lu par `getcommemoratio` de la messe (l. 523-528), ou `null`. */
 function findMassCommune(office: OfficeHeaders, day: CommemorationDay): FileId | null {
   let name = readCommuneName(office.rank);
   if (name === null) return null;
@@ -172,7 +175,7 @@ function findMassCommune(office: OfficeHeaders, day: CommemorationDay): FileId |
 }
 
 /**
- * `getcommemoratio` de la messe (oraison) : vrai si DO compose la mémoire.
+ * `getcommemoratio` de la messe (oraison, l. 519-559) : vrai si DO compose la mémoire.
  * @param file Fichier de la liste.
  * @param day Jour (domaine `missa`).
  */
@@ -194,7 +197,7 @@ export function isMassCommemorationComposed(file: FileId, day: CommemorationDay)
   return /OPapa(e)?([CMD])=(.*?);/i.test(office.rule.text);
 }
 
-/** Vigiles que les rubriques de 1960 commémorent encore (`vigilia_commemoratio`, l. 840-843). */
+/** Vigiles que les rubriques de 1960 commémorent encore (`vigilia_commemoratio`, l. 840-842). */
 const VIGIL_DATES_1960 = /^(08-14|06-23|06-28|08-09)$/;
 
 /**

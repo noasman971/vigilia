@@ -1,5 +1,5 @@
 // Liste des mémoires après l'occurrence, d'après horascommon.pl de Divinum Officium (`occurrence`,
-// l. 516-548 et 655-777 : `@commemoentries`, `$commemoratio`) (licence MIT, Copyright (c) 2026 Divinum
+// l. 534-550 et 670-778 : `@commemoentries`, `$commemoratio`) (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Mémoires du jour après l'occurrence (lot P11 ; `docs/calendrier.md`, « Commémoraisons (lot P11) ») :
@@ -24,17 +24,17 @@ export type CommemorationEntries = {
   readonly temporal: FileId | null;
 };
 
-/** Épiphanie commémorée à Laudes (`hc` l. 534-537 et 771-777). */
+/** Épiphanie commémorée à Laudes (`hc` l. 534-537 et 772-778). */
 const EPIPHANY_FILE = 'Sancti/01-06';
 
-/** Règle du temporal qui retient toute mémoire (l. 688-689, 732-734). */
+/** Règle du temporal qui retient toute mémoire (l. 686-687, 724-725). */
 function isCommemorationAllowedBy(temporal: OccurrenceSide): boolean {
   return (
     !matchesRule(temporal.rule, /omit.*? commemoratio/i) && !matchesRule(temporal.rule, /No commemoratio/i)
   );
 }
 
-/** Le temporal est-il commémoré sous le saint gagnant (l. 538-541) ? */
+/** Le temporal est-il commémoré sous le saint gagnant (l. 537-540) ? */
 function isTemporalCommemorated(saint: OccurrenceSide, temporal: OccurrenceSide): boolean {
   const threshold = saint.value >= 5 ? 2.1 : 1.5;
   return (
@@ -45,7 +45,10 @@ function isTemporalCommemorated(saint: OccurrenceSide, temporal: OccurrenceSide)
   );
 }
 
-/** Le saint gagne (l. 534-548) : Épiphanie à Laudes le 12 janvier, sinon le temporal en tête. */
+/**
+ * Le saint gagne (l. 534-550) : Épiphanie à Laudes le 12 janvier, sinon le temporal en tête, sinon la
+ * première mémoire du calendrier retenue.
+ */
 function listUnderSanctoralWinner(result: OccurrenceResult, input: OccurrenceInput): CommemorationEntries {
   const { sanctoral, temporal, commemorations } = result.state;
   const { recorder } = input.decisions;
@@ -61,8 +64,8 @@ function listUnderSanctoralWinner(result: OccurrenceResult, input: OccurrenceInp
 }
 
 /**
- * Le temporal gagne (l. 674-765) : `climit1960` du saint, sinon de la première mémoire du calendrier
- * (liste vidée si elle est omise).
+ * Le temporal gagne (l. 670-770) : `climit1960` du saint (l. 670, 684-695), sinon de la première
+ * mémoire du calendrier (l. 723-752 ; liste vidée si elle est omise).
  */
 function listUnderTemporalWinner(result: OccurrenceResult, input: OccurrenceInput): CommemorationEntries {
   const { sanctoral, temporal, commemorations } = result.state;
@@ -84,7 +87,7 @@ function listUnderTemporalWinner(result: OccurrenceResult, input: OccurrenceInpu
   return { entries: [], retained: null, temporal: null };
 }
 
-/** Dimanche dans l'octave de l'Épiphanie (`Epi1-0a`) : Épiphanie à Laudes (l. 771-777). */
+/** Dimanche dans l'octave de l'Épiphanie (`Epi1-0a`) : Épiphanie à Laudes (l. 772-778). */
 function addEpiphanyAtLauds(
   listed: CommemorationEntries,
   result: OccurrenceResult,

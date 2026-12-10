@@ -1,5 +1,6 @@
-// Pièces des sections [Commemoratio…] (orationes.pl, l. 300-336, 536-576) : coupe aux lignes « ! »,
-// pièces écartées (octave, dimanche, vigile), clés. Titres de remplissage, aucun texte liturgique.
+// Pièces des sections [Commemoratio…] (orationes.pl, l. 299-338, 535-576) : coupe aux lignes « ! »,
+// pièces écartées (octave, dimanche, vigile), clés ; renvois (oraison, « @Feria: », commun pascal). Titres
+// de remplissage, aucun texte liturgique.
 import { describe, expect, it } from 'vitest';
 import {
   computePieceKey,
@@ -10,7 +11,7 @@ import {
 import { createOccurrenceInput } from '../../src/precedence/occurrence-state.ts';
 import { computeCalendarCandidates } from '../../src/calendar/calendar-candidates.ts';
 import { parseCivilDate } from '../../src/dates/civil-date.ts';
-import { createDecisionContext, createTestCalendarData } from '../support/calendar-data.ts';
+import { createDecisionContext, createTestCalendarData, type TestHeader } from '../support/calendar-data.ts';
 
 const JULY = { year: 2026, month: 7, day: 7 };
 const DECEMBER = { year: 2026, month: 12, day: 29 };
@@ -53,5 +54,33 @@ describe('pièces incluses', () => {
     expect(expandCommemorationTitles('!Titulus proprius\n@Sancti/07-08:Oratio\n', input)).toMatch(
       /^!Titulus proprius\n\nAnt\./u,
     );
+  });
+});
+
+describe('renvois développés pour leurs titres (or l. 975-1142)', () => {
+  /** Contexte d'un jour, sur un instantané qui n'a que les sections données. */
+  function createInput(date: string, headers: readonly TestHeader[]) {
+    const data = createTestCalendarData({ headers });
+    const decisions = createDecisionContext();
+    const candidates = computeCalendarCandidates(parseCivilDate(date), 'horas', data, decisions);
+    return createOccurrenceInput(candidates, data, decisions);
+  }
+
+  it('renvoi « @Feria: » : antienne et verset neutres, sans ligne « missing » (l. 982-993)', () => {
+    const input = createInput('2026-07-07', []);
+    expect(expandCommemorationTitles('!Commemoratio Feriæ\n@Feria:Ant\n', input)).toBe(
+      '!Commemoratio Feriæ\n_\nAnt.\n_\nV.\n_\n\n',
+    );
+  });
+
+  it('temps pascal : un renvoi au commun C2 lit C2p (l. 994)', () => {
+    const headers: TestHeader[] = [
+      { domain: 'horas', file: 'Commune/C2', section: 'Officium', text: 'Communis ficti' },
+      { domain: 'horas', file: 'Commune/C2p', section: 'Officium', text: 'Communis ficti paschalis' },
+    ];
+    const title = (date: string) =>
+      expandCommemorationTitles('@Commune/C2:Oratio\n', createInput(date, headers)).split('\n')[0];
+    expect(title('2026-04-14')).toBe('!Commemoratio Communis ficti paschalis');
+    expect(title('2026-07-07')).toBe('!Commemoratio Communis ficti');
   });
 });

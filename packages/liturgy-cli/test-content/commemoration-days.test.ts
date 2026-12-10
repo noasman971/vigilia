@@ -2,7 +2,8 @@
 // 2020-2050, Laudes et messe 1 : égaux à appliesOn du registre (« dates » : mêmes jours, réunion des deux ;
 // « measured » : expectedCount, nombre de jours de la réunion, sous la politique de fidélité seulement).
 // Répartition des mémoires de Laudes (0, 1, 2) : celle de l'oracle (lot P11). Chaque modèle de phrase des
-// étapes notées reçoit ses paramètres. Grandes litanies d'un dimanche de IIe classe (relecture de P11).
+// étapes notées reçoit ses paramètres. Grandes litanies d'un dimanche de IIe classe (relecture de P11) ;
+// égalité de n. 91 le 14 avril 2079, Laudes et messe sous les deux politiques (second tour).
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -137,5 +138,28 @@ describe('grandes litanies un dimanche de IIe classe (rogationsGreaterLitanies, 
     const ids = ([, settings]: (typeof SETTINGS)[number]) =>
       computeCommemorationDay(date, 'missa', settings).said.map((item) => item.id);
     expect(SETTINGS.map(ids)).toEqual([['Sancti/04-25'], ['litaniae-majores']]);
+  });
+});
+
+describe('égalité de n. 91 départagée par les clés de chaque domaine (relecture de P11, second tour)', () => {
+  test('2079-04-14, vendredi de la Passion : trois mémoires sous do ; sous current, pas la même omise', () => {
+    const date = convertDayOfYearToDate(2079, 104);
+    expect(formatCivilDate(date)).toBe('2079-04-14');
+    const said = (domain: 'horas' | 'missa', policy: EngineSettings['policy']) =>
+      computeCommemorationDay(date, domain, { policy, overrides: {} }).said.map(
+        (item) => `${item.id} ${item.key}`,
+      );
+    expect(said('horas', 'divinum-officium')).toEqual([
+      'Sancti/04-14 7002',
+      'Sancti/04-14t 8903',
+      'Tempora/Quad5-5Feria#Commemoratio 9901',
+    ]);
+    expect(said('missa', 'divinum-officium')).toEqual([
+      'Sancti/04-14 3600',
+      'Tempora/Quad5-5Feria#Commemoratio 5002',
+      'Sancti/04-14t 8001',
+    ]);
+    expect(said('horas', 'current')).toEqual(['Sancti/04-14 7002', 'Sancti/04-14t 8903']);
+    expect(said('missa', 'current')).toEqual(['Sancti/04-14 3600', 'Tempora/Quad5-5Feria#Commemoratio 5002']);
   });
 });

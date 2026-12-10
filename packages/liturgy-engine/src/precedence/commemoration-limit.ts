@@ -41,8 +41,8 @@ export function computeCommemorationLimit(
   if (!/tempora|C10/i.test(winner ?? '')) return 1;
   const winnerLine = winner === null ? '' : readSetupRank(winner, input).line;
   const { rank } = readSetupRank(candidate, input);
-  // Sous un dimanche, hors Vêpres : 5 suffit (l. 2008) ; la branche de Laudes (l. 2009, gagnant sous 6)
-  // n'admet rien de plus.
+  // Sous un dimanche (l. 2009), hors Vêpres : 5 suffit (l. 2010) ; la branche de Laudes (l. 2011,
+  // gagnant sous 6) n'admet rien de plus.
   if (/Dominica/i.test(winnerLine)) return rank >= 5 ? 1 : 0;
   if (rank >= 6) return 1;
   return rank > 1 ? 2 : 0;

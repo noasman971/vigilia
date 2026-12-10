@@ -1,7 +1,8 @@
 // Mémoires de Laudes, branches sans cas en 2020-2050 ou que la comparaison ne voit pas seule (lot P11 ;
-// relecture) : clés triées en chaînes, clé d'un dimanche, vigile de 1960 (clé 8500 + indice), règle
-// « no Sancti commemoratio », jours de Ire classe, limite d'une férie de rang 4, férie mineure refusée.
-// Titres et sections de remplissage, aucun texte liturgique.
+// relecture) : clés triées en chaînes, clé d'un dimanche et du 5 janvier, clé reprise (%cc), vigile de
+// 1960 (clé 8500 + indice, commun C1v), règles « no Sancti commemoratio » et « no commemoratio »,
+// nocomm1960, [Commemoratio 2] avant [Commemoratio], jours de Ire classe, limite d'une férie de rang 4,
+// férie mineure refusée. Titres et sections de remplissage, aucun texte liturgique.
 import { describe, expect, it } from 'vitest';
 import type { TestHeader } from '../support/calendar-data.ts';
 import { commemoratedHeaders, computeTestCommemorations } from '../support/commemorations.ts';
@@ -9,6 +10,9 @@ import { listRuleIds, officeHeaders } from '../support/liturgical-day.ts';
 
 const FERIA = officeHeaders('Tempora/Pent06-2', 'Feria;;Feria;;1');
 const THIRD_CLASS = 'Festum fictum;;Duplex;;3;;vide C4';
+const SIMPLE = 'Commemoratio ficta;;Simplex;;1.1;;vide C2';
+const PIECE = '!Commemoratio S. Ficti\nAnt.\n_\nV.\n';
+const MISSA = { domain: 'missa' } as const;
 
 function entries(monthDay: string, ...files: string[]) {
   return files.map((file) => ({ monthDay, file }));
@@ -73,7 +77,7 @@ describe('règles du jour', () => {
     };
   }
 
-  it('« no Sancti commemoratio » refuse un fichier du sanctoral à Laudes (or l. 661-667), pas à la messe', () => {
+  it('« no Sancti commemoratio » refuse un fichier du sanctoral à Laudes (or l. 661-666), pas à la messe', () => {
     const input = ruleInput('no Sancti commemoratio');
     expect(computeTestCommemorations('2026-07-07', input).said).toEqual([]);
     expect(computeTestCommemorations('2026-07-07', input, { domain: 'missa' }).said).toEqual([
@@ -88,7 +92,7 @@ describe('règles du jour', () => {
   });
 });
 
-describe('jours de Ire classe (or l. 259-272)', () => {
+describe('jours de Ire classe (or l. 259, 270-274)', () => {
   it('gagnant de rang 7 : aucune mémoire', () => {
     const input = {
       headers: [
@@ -133,7 +137,7 @@ describe('limite de 1960 (or l. 591-601)', () => {
   });
 });
 
-describe('getcommemoratio (or l. 677-693 ; pr l. 519-521)', () => {
+describe('getcommemoratio (or l. 678-694 ; pr l. 521)', () => {
   it('férie de rang 2 commémorée : refusée à Laudes, dite à la messe', () => {
     const input = {
       headers: [
@@ -148,5 +152,124 @@ describe('getcommemoratio (or l. 677-693 ; pr l. 519-521)', () => {
     expect(computeTestCommemorations('2026-07-07', input, { domain: 'missa' }).said).toEqual([
       'Tempora/Pent06-2',
     ]);
+  });
+});
+
+describe('textes inclus (or l. 270-284, 509-521)', () => {
+  /** Saint de IIIe classe gagnant, avec un texte inclus à l'office et à la messe. */
+  function winnerInput(rule?: string) {
+    return {
+      headers: [
+        ...FERIA,
+        ...commemoratedHeaders('Sancti/07-07', THIRD_CLASS, rule),
+        section('horas', 'Sancti/07-07', 'Commemoratio', PIECE),
+        section('missa', 'Sancti/07-07', 'Commemoratio Oratio', '!Commemoratio S. Ficti\nOratio'),
+      ],
+      fixedEntries: entries('07-07', 'Sancti/07-07'),
+    };
+  }
+
+  it('nocomm1960 du gagnant : son texte inclus n’est dit ni à Laudes ni à la messe (pr l. 313)', () => {
+    const said = (rule: string | undefined, settings = {}) =>
+      computeTestCommemorations('2026-07-07', winnerInput(rule), settings).said;
+    expect(said(undefined)).toEqual(['Sancti/07-07#Commemoratio']);
+    expect(said('nocomm1960')).toEqual([]);
+    expect(said(undefined, MISSA)).toEqual(['Sancti/07-07#Commemoratio']);
+    expect(said('nocomm1960', MISSA)).toEqual([]);
+  });
+
+  it('nocomm1960 d’un fichier de la liste : le fichier est dit, pas son texte inclus', () => {
+    const input = (rule?: string) => ({
+      headers: [
+        ...FERIA,
+        ...commemoratedHeaders('Sancti/07-07', THIRD_CLASS),
+        ...commemoratedHeaders('Sancti/07-07a', SIMPLE, rule),
+        section('horas', 'Sancti/07-07a', 'Commemoratio', PIECE),
+      ],
+      fixedEntries: entries('07-07', 'Sancti/07-07', 'Sancti/07-07a'),
+    });
+    expect(computeTestCommemorations('2026-07-07', input()).said).toEqual([
+      'Sancti/07-07a',
+      'Sancti/07-07a#Commemoratio',
+    ]);
+    expect(computeTestCommemorations('2026-07-07', input('nocomm1960')).said).toEqual(['Sancti/07-07a']);
+  });
+
+  it('[Commemoratio 2] d’abord : une pièce, pas les deux de [Commemoratio]', () => {
+    const input = {
+      headers: [
+        ...FERIA,
+        ...commemoratedHeaders('Sancti/07-07', THIRD_CLASS),
+        section('horas', 'Sancti/07-07', 'Commemoratio 2', PIECE),
+        section('horas', 'Sancti/07-07', 'Commemoratio', `${PIECE}!Commemoratio S. Alterius\nAnt.\n`),
+      ],
+      fixedEntries: entries('07-07', 'Sancti/07-07'),
+    };
+    expect(computeTestCommemorations('2026-07-07', input).said).toEqual(['Sancti/07-07#Commemoratio']);
+  });
+
+  it('clé reprise : la dernière pièce remplace la précédente (%cc ; deux dimanches, clé 3000)', () => {
+    const sundays = '!Commemoratio Dominicæ primæ\nAnt.\n!Commemoratio Dominicæ secundæ\nAnt.\n';
+    const input = {
+      headers: [
+        ...officeHeaders('Tempora/Nat30', 'Feria;;Feria;;1'),
+        ...commemoratedHeaders('Sancti/12-30', THIRD_CLASS),
+        section('horas', 'Sancti/12-30', 'Commemoratio', sundays),
+      ],
+      fixedEntries: entries('12-30', 'Sancti/12-30'),
+    };
+    expect(computeTestCommemorations('2026-12-30', input).said).toEqual(['Sancti/12-30#Commemoratio']);
+  });
+});
+
+describe('clé du 5 janvier (or l. 486)', () => {
+  it('Sancti/01-05 commémoré compte 7000, comme un dimanche : avant une fête de IIIe classe', () => {
+    const input = {
+      headers: [
+        ...officeHeaders('Tempora/Nat05', 'Feria;;Feria;;1'),
+        ...commemoratedHeaders('Sancti/01-05a', THIRD_CLASS),
+        ...commemoratedHeaders('Sancti/01-05', SIMPLE),
+        ...commemoratedHeaders('Sancti/01-05b', THIRD_CLASS),
+      ],
+      fixedEntries: entries('01-05', 'Sancti/01-05a', 'Sancti/01-05', 'Sancti/01-05b'),
+    };
+    const day = computeTestCommemorations('2026-01-05', input);
+    expect(day.day.precedence.winnerFile).toBe('Sancti/01-05a');
+    expect(day.said).toEqual(['Sancti/01-05', 'Sancti/01-05b']);
+  });
+});
+
+describe('vigile sans office (or l. 478-481 ; vigilia_commemoratio, l. 858-865)', () => {
+  it('« no commemoratio » du jour : le fichier est refusé, sa vigile dite, son texte inclus refusé', () => {
+    const input = (rule?: string) => ({
+      headers: [
+        ...officeHeaders('Tempora/Pent11-5', 'Feria;;Feria;;1'),
+        ...commemoratedHeaders('Sancti/08-14', THIRD_CLASS, rule),
+        ...commemoratedHeaders('Sancti/08-14a', 'Vigilia ficta;;Simplex;;1.5'),
+        section('horas', 'Sancti/08-14a', 'Commemoratio', PIECE),
+      ],
+      fixedEntries: entries('08-14', 'Sancti/08-14', 'Sancti/08-14a'),
+    });
+    expect(computeTestCommemorations('2026-08-14', input()).said).toEqual([
+      'Sancti/08-14a',
+      'Sancti/08-14a#Commemoratio',
+    ]);
+    expect(computeTestCommemorations('2026-08-14', input('no commemoratio')).said).toEqual([
+      'Sancti/08-14a#Vigilia',
+    ]);
+  });
+
+  it('vigile sans oraison propre : celle du commun C1v (« vide C1v »)', () => {
+    const input = (commune: string) => ({
+      headers: [
+        ...officeHeaders('Tempora/Pent11-5', 'Feria;;Feria;;1'),
+        ...commemoratedHeaders('Sancti/08-14', THIRD_CLASS),
+        ...officeHeaders('Sancti/08-14a', `Vigilia ficta;;Simplex;;1.5;;vide ${commune}`),
+        section('horas', `Commune/${commune}`, 'Oratio', 'Oratio'),
+      ],
+      fixedEntries: entries('08-14', 'Sancti/08-14', 'Sancti/08-14a'),
+    });
+    expect(computeTestCommemorations('2026-08-14', input('C1v')).said).toEqual(['Sancti/08-14a#Vigilia']);
+    expect(computeTestCommemorations('2026-08-14', input('C1')).said).toEqual([]);
   });
 });
