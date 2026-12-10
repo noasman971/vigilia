@@ -226,27 +226,43 @@ jobs:
         run: npm run contenu:construire
 
       # Le manifeste de l'oracle (clé de cache : commit, motifs de la copie, scripts, Perl, plateforme)
-      # décide de ce qui est recalculé ; la clé d'Actions ne sert qu'à retrouver le dossier.
+      # décide de ce qui est recalculé. La clé d'Actions ne sert qu'à retrouver le dernier oracle sauvé
+      # pour ce système (préfixe) : elle ne dit pas s'il est à jour.
       - name: Restaure l'oracle
         id: cache-oracle
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/reference/liturgy/oracle
-          key: liturgy-oracle-${{ runner.os }}-${{ hashFiles('packages/content-builder/divinum-officium.json', 'tools/reference/perl/liturgy-oracle.pl', 'tools/reference/perl/transfer-tables.pl', 'tools/reference/src/liturgy/temporal-substitutions-1960.ts') }}
+          key: liturgy-oracle-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: |
+            liturgy-oracle-${{ runner.os }}-${{ runner.arch }}-
 
-      # Rien à recalculer si le cache est bon. Sans cache : 25 à 30 min sur 2 cœurs (supposé).
+      # Rien à recalculer si le manifeste restauré a la même clé de cache. Sans cache : 25 à 30 min sur
+      # 2 cœurs (supposé).
       - name: Calcule l'oracle 2020-2050 (office, messe, propres)
         run: |
           perl -e 'print "Perl $^V\n"'
           npm run liturgie:oracle -- --from 2020 --to 2050 --propers
 
-      # Sauvegardé aussitôt : un échec de la comparaison ne perd pas l'oracle.
+      # Clé de sauvegarde : empreinte du manifeste (clé de cache et empreinte de chaque sortie). Elle
+      # change à chaque recalcul, quelle qu'en soit la cause (scripts, copie, version de Perl), et
+      # seulement alors : sans recalcul, le manifeste est réécrit identique à l'octet.
+      - name: Calcule la clé de sauvegarde de l'oracle
+        id: oracle-key
+        env:
+          KEY_PREFIX: liturgy-oracle-${{ runner.os }}-${{ runner.arch }}
+        run: |
+          manifest=.cache/reference/liturgy/oracle/oracle-manifest.json
+          echo "key=${KEY_PREFIX}-$(sha256sum "$manifest" | cut -c1-64)" >> "$GITHUB_OUTPUT"
+
+      # Sauvegardé aussitôt (un échec de la comparaison ne perd pas l'oracle), sauf si l'oracle restauré
+      # est déjà celui-là. Un cache d'Actions ne se réécrit pas : chaque oracle a sa clé.
       - name: Met en cache l'oracle
-        if: steps.cache-oracle.outputs.cache-hit != 'true'
+        if: steps.oracle-key.outputs.key != steps.cache-oracle.outputs.cache-matched-key
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/reference/liturgy/oracle
-          key: ${{ steps.cache-oracle.outputs.cache-primary-key }}
+          key: ${{ steps.oracle-key.outputs.key }}
 
       # Deux passes (fidélité, réglages) sur les années de tools/reference/liturgy-expected-counts.json.
       # Code 1 : écart non classé ou sans décision, classement périmé, nombre ou empreinte de l'oracle
@@ -256,7 +272,15 @@ jobs:
         run: npm run liturgie:comparer -- --check
 
       # Procédure de l'ADR 0008, section 8.9 : empreintes de chaque unité (date, sortie, messe ; sha256,
-      # sans texte), à comparer en local par « liturgie:oracle -- --compare-fingerprints <fichier> ».
-      - name: Écrit les empreintes de chaque unité de l'oracle (échec seulement)
+      # sans texte), à comparer en local par « liturgie:oracle -- --compare-fingerprints <fichier> » ;
+      # nombres mesurés, au format de tools/reference/liturgy-expected-counts.json (sans texte), à
+      # recopier quand la référence est cette plateforme et que le poste ne peut pas les mesurer.
+      - name: Écrit les empreintes de chaque unité et les nombres mesurés (échec seulement)
         if: failure() && steps.compare-liturgy.outcome == 'failure'
-        run: cat .cache/reference/liturgy/oracle/oracle-line-fingerprints.json
+        run: |
+          cat .cache/reference/liturgy/oracle/oracle-line-fingerprints.json
+          measured=.cache/reference/liturgy/liturgy-expected-counts.measured.json
+          if [ -f "$measured" ]; then
+            echo "Nombres mesurés ($measured) :"
+            cat "$measured"
+          fi
