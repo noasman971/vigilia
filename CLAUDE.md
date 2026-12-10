@@ -53,14 +53,19 @@ ligne) ; à confirmer par `gh pr checks 2`.
   l'explication, 8 jours) ; trois `appliesOn` du registre comptés en jours. Second tour : trois
   modèles de phrase corrigés (vigile omise, T11, 24 décembre) ; jours de consultation gardés par
   `liturgy-cli/test-content/decision-days.test.ts` (égaux à `appliesOn`).
-- Lot P10 fait le 10 décembre 2026 sur `feature/phase-2-moteur` (non relu à ce jour : double
-  relecture à faire) : occurrence, préséance, classe (`src/precedence/`, `src/compute-day.ts`), tableau
-  n. 91 en étiquettes, inversions latentes, neuf points de décision et la branche c3. `horas.winner`,
-  `horas.classNumber`, `horas.classLabel` à 0 écart (11 323 jours) ; 4 écarts des réglages attribués
+- Lot P10 fait le 10 décembre 2026 sur `feature/phase-2-moteur` (commit `cf318de`) : occurrence,
+  préséance, classe (`src/precedence/`, `src/compute-day.ts`), tableau n. 91 en étiquettes, inversions
+  latentes, neuf points de décision et la branche c3. `horas.winner`, `horas.classNumber`,
+  `horas.classLabel` à 0 écart (11 323 jours) ; 4 écarts des réglages attribués
   (`saturdayJanuary12Office`). Tests avec base : invariant n. 91 (69 types d'année), tableau
-  d'occurrence transcrit (OCC, « à vérifier »).
-- Reste : merge de la PR 1 ; relecture de P10 ; P11 à P17, PR 2 et 3, tag `phase-2`. Questions au
-  propriétaire : section « Décisions ouvertes » plus bas.
+  d'occurrence transcrit (OCC, « à vérifier »). Relu (premier tour, deux angles) et corrigé le même
+  jour : garde des retraits (`hc` l. 239 : remplacement du temporal, pas la ligne de transfert du
+  jour) ; trois règles à part pour des issues de décision que le modèle de phrase contredisait ;
+  invariant n. 91 qui confronte aussi les perdants ôtés (7 862 paires) ; tests sans base ajoutés
+  (vigile de l'Avent à la messe, `computeLiturgicalDay`, `readCommuneReference`, garde, vigile de
+  Noël) ; numéros du Code dans la TSDoc des branches ; lignes de DO corrigées.
+- Reste : merge de la PR 1 ; second tour éventuel de la relecture de P10 ; P11 à P17, PR 2 et 3, tag
+  `phase-2`. Questions au propriétaire : section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -299,10 +304,15 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Invariant n. 91 et OCC** (`liturgy-cli/test-content/precedence-invariant.test.ts`,
   `occurrence-table.test.ts`) : un écart nouveau fait échouer ; chaque écart connu est attribué à une
   décision ou à une règle écrite. Le rattachement aux numéros du tableau est supposé
-  (`precedence-table.ts`) : le corriger peut déplacer des écarts, jamais les cacher.
+  (`precedence-table.ts`) : le corriger peut déplacer des écarts, jamais les cacher. Un perdant ôté
+  par un retrait (c1 à c5, b1, b2) est confronté d'après son candidat du calendrier (relecture de P10).
 - **Modèle de phrase d'une règle** (`rule-catalogue.ts`) : il vaut pour chaque étape notée avec cette
   règle. Une ligne de table dont le jour n'est pas celui que dit le modèle (vigile `X/X`, 24 décembre)
-  prend une règle à part (relecture de P09).
+  prend une règle à part (relecture de P09) ; de même une issue de décision que le modèle contredit
+  (saint ou dimanche gardé, office du samedi malgré le seuil ; relecture de P10). Contrôle :
+  `listPhraseContradictions` (`liturgy-engine/test/support/liturgical-day.ts`, chaque jour des tests
+  sans base) et `decision-days.test.ts` (avec base) ; une règle nouvelle qui dit « ôté » entre dans
+  leurs deux tables.
 - **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
   la fusion les complète. Fait le 10 décembre 2026 pour la piste « oracle ».
 - **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,
@@ -405,9 +415,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
-  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC (faite au
-  lot P10, test `occurrence-table-1960.ts` ; début de l'en-tête de la colonne 1 coupé dans les deux
-  images, à lire sur une autre source).
+  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC, à faire
+  (transcription faite au lot P10 par l'agent, sans case illisible ; données
+  `liturgy-cli/test-content/occurrence-table-1960.ts`, test `occurrence-table.test.ts` ; sens du code
+  0 supposé, absent de la légende ; début de l'en-tête de la colonne 1 coupé dans les deux images, à
+  lire sur une autre source).
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du

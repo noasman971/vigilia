@@ -581,40 +581,57 @@ de celle de l'office, la décision `lordsFeastsList` est notée (aucun jour en 2
 
 Ordre des étapes (T : nombre du temporal ; S : nombre du sanctoral) :
 
-1. Garde du bloc (l. 239) : les retraits ne sont examinés que si le sanctoral a un fichier latin, ou si
-   aucune ligne de transfert ne place un fichier du temporal ce jour-là. Sinon, le sanctoral est vide.
+1. Garde du bloc (l. 239) : les retraits ne sont examinés que si le sanctoral a un fichier latin (avant
+   l'octave ôtée en Carême), ou si `$tempTransfer` ne nomme pas un fichier du temporal. `$tempTransfer`
+   (l. 146-148) est la ligne de transfert indexée par le jour du temporal (`$tday`), à défaut son
+   remplacement de `Generale.txt` ; aucune table de transfert du calendrier général n'a de clé du
+   temporal (seules des tables locales, `Transfer/Augustanae`) : en 1960, c'est le remplacement.
+   Sinon, le sanctoral est vide et les commémoraisons restent. Exemple : les dimanches 23 juin où la
+   vigile omise (`X-X`, T5) rencontre `Pent02-0r` (2030, 2041, 2047) : rien n'est ôté ni noté
+   (corrigé à la relecture de P10 ; la garde lisait la ligne de transfert du jour civil).
 2. Retraits du sanctoral (l. 364-387 ; une seule branche chez DO, partagée par le moteur en quatre
    règles, notée dans la première vraie) : c1 (T ≥ 6, S < 6) ; c3 (vigile un dimanche, hors décembre ;
    confirmation `vigilsOmitted`) ; c4 (« infra octavam » hors du 25 au 31 décembre) ; c5 (dimanche :
    T ≥ 6 et S < 6, ou T ≥ 5 et S < 5 ; le dimanche du Saint Nom, décision
-   `holyNameSundayJanuary5Commemoration`). La branche c2 (octaves d'avant 1960) est morte en 1960 :
+   `holyNameSundayJanuary5Commemoration` : son option `commemorate` garde le saint, noté sous la règle
+   `occurrence.c5-holy-name-saint-kept`). La branche c2 (octaves d'avant 1960) est morte en 1960 :
    sa seule moitié possible est couverte par c1. Le saint ôté emporte ses commémoraisons. Sans saint ni
    commémoraison, rien n'est noté (la branche de DO ne change rien).
 3. Sinon, retraits du temporal (l. 388-405) : b1 (S ≥ 6, T < 6, T autre que 2.1, 3.9 et 4.9, titre sans
    « Dominica ») ; b2 (dimanche hors de `Nat1`, T ≤ 5, S ≥ 5, fête du Seigneur). Quand la marque est lue
-   et vaut faux, l'étape b2 est notée « temporal gardé ».
+   par la décision `lordsFeastsList` et vaut faux, le dimanche est gardé, noté sous la règle
+   `occurrence.b2-sunday-kept`.
 4. Office de la Vierge le samedi (l. 423-443) : samedi, T < 1.4 et S < 1.4 ; le temporal devient
    `Commune/C10x` (`C10a` en Avent, `C10b` en janvier et le 1er février, `C10c` après l'Épiphanie et en
    Carême, `C10Pasc` au temps pascal, sinon `C10`), rang « Sanctæ Mariæ Sabbato;;Simplex;;1.3 ». Un saint
-   de 1.4 ou plus l'empêche ; le 12 janvier, décision `saturdayJanuary12Office`. Du 2 au 11 janvier,
-   confirmation `saturdayOfOurLadyInChristmastide`.
+   de 1.4 ou plus l'empêche ; le 12 janvier, décision `saturdayJanuary12Office` (option `do` : règle
+   `occurrence.saturday-of-our-lady-impeded` ; option `saturday-office` : office posé, règle
+   `occurrence.saturday-of-our-lady-january-12`). Du 2 au 11 janvier, confirmation
+   `saturdayOfOurLadyInChristmastide`.
 5. Octave de Noël ou abaissement (`elsif`, l. 457-468) : temporal `Nat1…` après le 28 décembre, le
    sanctoral devient `Tempora/Nat<jour>`, que DO lit vide (décision
-   `christmasOctaveSundayCommemoration` ; en 2020-2050, la branche ne joue que le dimanche) ; sinon,
+   `christmasOctaveSundayCommemoration` ; en 1960, la branche ne joue que le dimanche : T3 ne place
+   `Nat1-0` qu'un dimanche, mesuré de 1583 à 4099) ; sinon,
    fête de plus de 6 en Avent ou de la Septuagésime à Pâques, hors `12-24` et règle `Patronus` : 6.01.
 6. Octave de l'Épiphanie (l. 470-473, propre à DO) : sous `Epi1-0`, un saint à 5.6 passe à 2.9.
 7. Gagnant (l. 476-514), premier cas vrai : temporal par défaut (S ≤ 1.1, ou office du samedi) ; saint
    si S > T (comparaison stricte) ; dimanche (titre « Dominica », hors `Nat1`) : la fête de Ire classe
    ou du Seigneur gagne, l'Immaculée gagne un dimanche de l'Avent (confirmation
    `immaculateOnAdventSunday`), sinon le temporal ; messe : une vigile de l'Avent hors Quatre-Temps
-   gagne (propre à DO) ; messe, `Pasc5-3` à 5 contre une fête à 5 : décision `ascensionVigilMassRank` ;
+   gagne (l. 508-511, propre à DO ; aucun jour en 2020-2050, test sans base) ; messe, `Pasc5-3` à 5 contre une fête à 5 : décision `ascensionVigilMassRank` ;
    sinon le temporal.
 
-Jours de 2020-2050 (office, politique de fidélité, **mesuré** par le moteur) : c1 622, c3 10, c5 821,
-b1 320, b2 52, samedi 359 (4 empêchés le 12 janvier), octave de Noël 12, abaissement 31, Immaculée 4,
-temporal par défaut 5 216, saint plus haut 5 487, temporal non dépassé 616. Les nombres de c1 et c5
-diffèrent de ceux de l'ADR 0008 (section 5.4, sonde du lot P00) : le moteur ne note un jour que dans la
-première sous-condition vraie, et jamais quand la branche ne change rien.
+Jours de 2020-2050 (office, politique de fidélité, **mesuré** par le moteur) : c1 622, c3 10, c4 0,
+c5 818, b1 320, b2 52, samedi 359 (4 empêchés le 12 janvier), octave de Noël 12, abaissement 31,
+Immaculée 4, temporal par défaut 5 216, saint plus haut 5 487, temporal non dépassé 616. Les nombres de
+c1, c4 et c5 diffèrent de ceux de l'ADR 0008 (section 5.4, sonde du lot P00) : le moteur ne note un
+jour que dans la première sous-condition vraie, et jamais quand la branche ne change rien ; c4 vaut 0
+car le moteur écrit `X-X` au 2 novembre au lieu de `11-02oct` (T9), et c5 ôte ce fichier (ces 4 jours
+comptent dans c5). c5 valait 821 avant la correction de la garde (relecture de P10).
+
+Modèle de phrase : une issue de décision que le modèle de la branche contredirait (saint ou dimanche
+gardé, office du samedi malgré le seuil) prend une règle à part. Les tests le contrôlent : chaque jour
+des tests sans base, et 2020-2050 sous trois réglages avec la base (`decision-days.test.ts`).
 
 ### Préséance (lot P10)
 
@@ -624,7 +641,7 @@ mémoires : `Tempora none` quand le sanctoral gagne (vigile de Noël, 31 jours) 
 commemoratio` un dimanche (31 jours ; le 13 janvier un dimanche, confirmation
 `holyFamilyJanuary13Sunday`, notée seulement s'il reste une mémoire à ôter). Office du samedi (commun
 `C10…`) : DO réécrit le rang (« Sanctæ Mariæ Sabbato;;Simplex;;1.3;;ex C10x ») et la règle (`ex C10x`,
-sans `Oratio Dominica`, l. 1861-1865) ; le samedi 16 juillet (`07-16sab`), aussi.
+sans `Oratio Dominica`, l. 1866-1870) ; le samedi 16 juillet (`07-16sab`), aussi.
 
 Restent au lot P11 : mémoire du temporal, `climit1960`, paires de fêtes du Seigneur, 28 juin un
 dimanche. Au lot P12 : messes multiples (`m1` à `m3`), commun `Epi1-0a` des féries après le Ier
@@ -656,8 +673,9 @@ Invariant (test avec base `precedence-invariant.test.ts`, office et messe, polit
 une année par type (date de Pâques × année bissextile ou non), le gagnant a un numéro inférieur ou égal
 à celui du perdant, et un samedi où rien n'est au-dessus du n° 27, le gagnant est l'office du samedi.
 Il y a **69 types**, pas 70 : Pâques le 24 avril n'arrive jamais une année bissextile de 1583 à 4099
-(comput du moteur). Le perdant est pris après le remplacement du dimanche dans l'octave de Noël. Écarts,
-tous attribués :
+(comput du moteur). Le perdant est pris après le remplacement du dimanche dans l'octave de Noël. Un
+perdant ôté par un retrait (c1 à c5, b1, b2) est confronté d'après son candidat du calendrier, d'avant
+les retraits (relecture de P10 : sans cela, ces paires échappaient au test). Écarts, tous attribués :
 
 - samedis 12 janvier (13 janvier un dimanche), office et messe : `saturdayJanuary12Office` ;
 - messe, `Tempora/Quad1-2` (2.1 sans variante de 1960) contre une fête de IIIe classe (2049-03-09 en
@@ -698,8 +716,9 @@ temporal la colonne (par les numéros du tableau n. 91, rattachement supposé ; 
 l'occurrence). 29 cases sur 128 sont rencontrées ; les codes 8 et 9 jamais. Le côté gagnant de DO suit
 la case, sauf trois exceptions écrites ailleurs, que l'image n'a pas (elle n'a pas les notes du
 tableau) : fête du Seigneur de IIe classe un dimanche de IIe classe (17 jours ; CR n. 16a, 17 ; branche
-b2) ; Immaculée un dimanche de l'Avent (4 jours ; CR n. 15) ; 13 janvier un dimanche, case 0 « pas
-d'occurrence prévue » (4 jours ; VAR n. 24). La vigile de Noël, vigile de Ire classe, n'a pas de ligne.
+b2) ; Immaculée un dimanche de l'Avent (4 jours ; CR n. 15) ; 13 janvier un dimanche, case 0 (4 jours ;
+VAR n. 24). La légende de l'image ne définit que les codes 1 à 9 : le sens du code 0 (« pas
+d'occurrence prévue ») est **supposé**, et ces 4 jours le contredisent. La vigile de Noël, vigile de Ire classe, n'a pas de ligne.
 Le test signale un désaccord nouveau sans rien décider.
 
 ## Jeûne et abstinence

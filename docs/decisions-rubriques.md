@@ -499,7 +499,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quelles fêtes sont des « fêtes du Seigneur » ?
 - Règles citées : CR n. 16a ; CR n. 17 ; CR n. 37c ; CR n. 112a ; CR n. 112b ; VAR n. 45a ; VAR n. 60
-- Comportement de DO : Marque « Festum Domini » dans [Rule], par domaine. Office : Sancti/01-00, 01-06, 01-13, 02-02, 07-01, 08-06, 09-14, 10-DU, 11-09, 11-18, dédicaces locales, Tempora/Epi1-0, Nat2-0, Nat2-0r, Pent02-5. La messe n'a pas 01-06, 01-13 ni le temporal. Ni Trinité, ni Fête-Dieu, ni Ascension.
+- Comportement de DO : Marque « Festum Domini » dans [Rule], par domaine. Office : Sancti/01-00, 01-06, 01-13, 02-02, 07-01, 08-06, 09-14, 10-DU, 11-09, 11-18, dédicaces locales, Tempora/Epi1-0, Nat2-0, Nat2-0r, Pent02-5. La messe n'a que Sancti/02-02, 07-01, 08-06, 09-14, 10-DU et 11-09 : ni 01-00, 01-06, 01-13, 11-18, ni les dédicaces locales, ni le temporal (copie relue à la relecture de P10, 10 décembre 2026). Ni Trinité, ni Fête-Dieu, ni Ascension.
 - Lignes de DO : `web/www/horas/Latin et web/www/missa/Latin`, [Rule], recherche de « Festum Domini »
 - Lecture des rubriques : Le Code ne donne pas de liste. Indices : n. 17 (fêtes placées le dimanche), VAR n. 45a (Purification), VAR n. 60 (Dédicace). La liste unique (celle de l’office) est une donnée de DO, pas une règle écrite.
 - `readingIsExplicit` : `false`

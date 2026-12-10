@@ -1143,11 +1143,27 @@ Description de DO, aucune rubrique tranchée.
 Lot P10 (10 décembre 2026) : branches portées dans `packages/liturgy-engine/src/precedence/` (une
 fonction par branche, moins de 40 lignes, `RuleId` du tableau), avec quatre règles de plus :
 `occurrence.saturday-of-our-lady-impeded` (samedi empêché, 4 jours), `occurrence.epiphany-octave-day-lowered`
-(`hc` l. 470-473, propre à DO), `occurrence.advent-vigil-mass` (`hc` l. 506-510, propre à DO) et
+(`hc` l. 470-473, propre à DO), `occurrence.advent-vigil-mass` (`hc` l. 508-511, propre à DO) et
 `occurrence.ascension-vigil-mass-tie` (décision `ascensionVigilMassRank`). Les nombres du moteur
-diffèrent de la colonne « Jours » pour c1 (622) et c5 (821) : DO n'a qu'une branche pour c1 à c5, que
-le moteur note dans la première sous-condition vraie, et jamais quand elle ne change rien (ni saint ni
-commémoraison). Les autres nombres sont ceux du tableau. `occurrence.temporal-commemoration`,
+diffèrent de la colonne « Jours » pour c1 (622), c4 (0) et c5 (818) : DO n'a qu'une branche pour c1 à
+c5, que le moteur note dans la première sous-condition vraie, et jamais quand elle ne change rien (ni
+saint ni commémoraison) ; c4 vaut 0 car le moteur écrit `X-X` au 2 novembre au lieu de `11-02oct`
+(T9, section 5.2), que c5 ôte (c5 compte donc ces 4 jours). Les autres nombres sont ceux du tableau.
+
+Relecture de P10 (10 décembre 2026) :
+
+- garde des retraits (`hc` l. 239) : `$tempTransfer` est la ligne de transfert indexée par le jour du
+  temporal, à défaut son remplacement de `Generale.txt` (l. 146-148) ; aucune table du calendrier
+  général n'a de clé du temporal. Le moteur lisait la ligne de transfert du jour civil : il notait c5
+  les dimanches 23 juin 2030, 2041 et 2047 (vigile omise `X-X` et `Pent02-0r`), où DO n'entre pas
+  dans le bloc. Gagnant inchangé ; c5 passe de 821 à 818 (messe : de 817 à 814) ;
+- trois règles à part, parce que le modèle de la branche contredisait l'issue d'une décision :
+  `occurrence.c5-holy-name-saint-kept` (`holyNameSundayJanuary5Commemoration`, option
+  `commemorate`), `occurrence.b2-sunday-kept` (`lordsFeastsList`, marque fausse),
+  `occurrence.saturday-of-our-lady-january-12` (`saturdayJanuary12Office`, option
+  `saturday-office`, 4 jours sous `current`). Les tests contrôlent qu'aucune étape ne contredit son
+  modèle (tests sans base, et 2020-2050 sous trois réglages avec la base) ;
+- numéros du Code (« à vérifier ») dans la TSDoc de chaque fonction de branche (section 3.7). `occurrence.temporal-commemoration`,
 `occurrence.laudes-only-heading` et `commemorations.climit1960` restent au lot P11 ;
 `precedence.lords-feast-pair` et `precedence.june-28-on-sunday` aussi ; `precedence.mass-variants`
 et `precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
@@ -1177,6 +1193,9 @@ identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --
   (`massPrecedenceRanks`, section 5.5) ; messe de la vigile de l'Ascension à égalité (n° 7, années types
   2067, 2079, 2140, 2152). Paires IVe × IVe : seulement les féries du 7 au 12 janvier, gagnantes. Le
   rattachement des candidats aux numéros est **supposé** (motifs sur les fichiers, titre, rang).
+  Depuis la relecture de P10, un perdant ôté par un retrait (c1 à c5, b1, b2) est confronté d'après
+  son candidat du calendrier, d'avant les retraits : sans cela, ces paires échappaient au test
+  (7 862 paires sur les années types, mesure de la relecture). Aucun écart de plus.
 - Le test compare après le remplacement du dimanche dans l'octave de Noël, compte les samedis 12
   janvier, et ne tolère pas les jours T28 × S28 en bloc (section 15).
 - Les 9 inversions connues :
@@ -1193,7 +1212,8 @@ identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --
   les deux images, signalé au propriétaire. Sur 2020-2050, à l'office, 29 cases rencontrées ; le côté
   gagnant de DO suit la case sauf trois exceptions que l'image n'a pas (fêtes du Seigneur de IIe classe
   un dimanche de IIe classe, 17 jours ; Immaculée un dimanche de l'Avent, 4 ; 13 janvier un dimanche,
-  case 0, 4).
+  case 0, 4). La légende de l'image ne définit que les codes 1 à 9 : le sens du code 0 (« pas
+  d'occurrence prévue ») est **supposé**.
 
 ### 5.7 Classe
 
@@ -2326,6 +2346,11 @@ l'aide de DO et dans le registre) :
   `appliesOn` (test avec base, trois réglages) ; invariant n. 91 sur les 69 types d'année ; OCC face
   aux gagnants de DO ; inversions latentes n° 1 à 5 impossibles de 1583 à 4099 (test sans base) ;
   vigile de l'Ascension un 11 ou un 31 mai : 109 années de 1583 à 4099, aucune en 2020-2050.
+  Relecture de P10 : garde de la l. 239 (`hc` l. 146-157 relues ; aucune clé du temporal dans les
+  tables de transfert du calendrier général) ; listes de la marque « Festum Domini » par domaine
+  (copie) ; branche du dimanche dans l'octave de Noël jamais en semaine du 29 au 31 décembre de 1583 à
+  4099 ; légende de l'OCC (codes 1 à 9) ; lignes `hc` 440, 508-511, 1866-1870 ; perdants ôtés face au
+  n. 91, sans écart.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2382,9 +2407,11 @@ Reste :
   de la Conférence des évêques de France ; discipline de 1962 pour l'option). Rien n'est dans le dépôt,
   rien n'est téléchargé sans accord. Phase 4.
 - Déjà ouvertes : condition « (196) » ; Passau ; livres imprimés de contrôle (missel et bréviaire de
-  1962) ; relecture humaine de la transcription de l'OCC (marquée « à vérifier » ; faite au lot P10,
-  sans case illisible ; le début de l'en-tête de la colonne 1 est coupé dans les deux images et reste à
-  lire sur une autre source).
+  1962) ; relecture humaine de la transcription de l'OCC, à faire (marquée « à vérifier »). La
+  transcription a été faite au lot P10 par l'agent, sans case illisible (données :
+  `liturgy-cli/test-content/occurrence-table-1960.ts` ; test : `occurrence-table.test.ts`) ; le sens
+  du code 0 est supposé (absent de la légende) ; le début de l'en-tête de la colonne 1 est coupé dans
+  les deux images et reste à lire sur une autre source.
 
 ## Annexe. Empreintes de contrôle (sorties des prototypes, 2026)
 

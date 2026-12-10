@@ -118,7 +118,15 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - `liturgy-cli` (`test:contenu`) : invariant n. 91 sur les 69 types d'année (Pâques le 24 avril
     n'arrive jamais une année bissextile de 1583 à 4099), écarts attribués aux décisions ; tableau
     d'occurrence de 1960 transcrit des images de l'aide de DO (réponse R3, « à vérifier ») et
-    confronté aux gagnants de DO ; jours de consultation des décisions des lots P09 et P10.
+    confronté aux gagnants de DO ; jours de consultation des décisions des lots P09 et P10 ;
+  - relecture : garde des retraits (`hc` l. 239) sur le remplacement du temporal, comme DO (les
+    dimanches 23 juin 2030, 2041 et 2047 ne notent plus de retrait c5 ; gagnants inchangés) ; trois
+    règles à part pour les issues de décision que le modèle de phrase de la branche contredisait
+    (saint gardé le dimanche du Saint Nom, dimanche gardé sans marque de fête du Seigneur, office du
+    samedi posé le 12 janvier), contrôlées par les tests ; l'invariant n. 91 confronte aussi les
+    perdants ôtés par un retrait (7 862 paires, aucun écart) ; tests sans base de la vigile de l'Avent
+    à la messe, de `computeLiturgicalDay` et de `readCommuneReference` ; sens du code 0 de l'OCC
+    marqué « supposé ».
 
 ### Modifié
 
