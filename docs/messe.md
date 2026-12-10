@@ -172,20 +172,43 @@ Evangelium »).
 
 DO (`check_coronatio`, `Dir` l. 295-299 ; `oratio`, `pr` l. 249-255) : oraison pour le pape chaque
 18 mai, sans regarder le jour (même à l'Ascension), nom « N. ». Point de décision
-`papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n. 91, 449, 450) :
+`papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n. 91, 363, 364, 449, 450) :
 
 - `may-18-with-impediments` : 18 mai, omise aux messes des défunts et les jours des n° 1, 2, 3 et 8 du
-  tableau n. 91, renvoyée au premier jour suivant non empêché (au plus 7 jours examinés) ;
+  tableau n. 91, renvoyée au premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 (lecture a,
+  ci-dessous ; au plus 7 jours examinés) ;
 - `configured` : date et nom lus dans les réglages (`papalCoronation`), même empêchement et renvoi ;
   omise sans réglage.
+
+Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
+l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
+ainsi empêché », « de la même manière » que la messe votive conventuelle (n. 364) ; n. 364 dit que
+l'oraison suit le renvoi de cette messe, et n. 363b renvoie la messe au premier jour suivant qui n'est
+pas de Ire classe. Deux lectures :
+
+- (a) premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 (n. 450 à la lettre) : **codée** ;
+- (b) premier jour suivant qui n'est pas de Ire classe (n. 363b) : non codée, recommandée au
+  propriétaire ; elle deviendra une option si elle est retenue.
+
+Elles diffèrent quand le Triduum, Pâques ou la Pentecôte empêchent l'anniversaire : lendemain sous (a),
+après le dimanche in Albis ou après la Trinité sous (b). Aucun jour de 2020-2050 ne les sépare sous les
+réglages par défaut (`configured` sans date ; le 18 mai à l'Ascension donne le 19 sous les deux). Avec
+une date réglée au 20 avril, Pâques le 20 avril 2025 les sépare : 21 avril, lundi de Pâques (n° 10),
+sous (a) ; 28 avril, après le dimanche in Albis (n° 6), sous (b) (**vérifié** sur la base publique).
+Empêchement perpétuel (n. 363a : nouvelle date fixe) : à la charge du réglage, qui donne la date.
+
+Le réglage refuse le 29 février : le Code ne dit pas où tombe l'anniversaire les années communes, et
+`configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, à poser au
+propriétaire si un tel réglage sert un jour (relecture de P12).
 
 Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 mai 2023, 2034, 2045
 (Ascension le 18) : 34 jours. Tests dans les deux sens, avec la base : 18 mai 2023 (DO : dite ;
 `may-18-with-impediments` : omise) et 19 mai 2023 (l'inverse).
 
 Correspondance des n° 1, 2, 3, 8 de n. 449 avec les étiquettes du tableau n. 91 du moteur
-(`precedenceSlot`) : **supposée**, numéros à vérifier. La fenêtre de 7 jours : la plus longue suite de
-jours empêchés connue est de 4 (Triduum et Pâques), **supposé**.
+(`precedenceSlot`) : **supposée**, numéros à vérifier ; chacun des 28 numéros est testé sans base
+(seuls 1, 2, 3 et 8 empêchent). La fenêtre de 7 jours (lecture a) : la plus longue suite de jours aux
+n° 1, 2, 3 ou 8 est de 4 (Jeudi saint à Pâques ; **vérifié** sur 2026 : n° 2, 2, 2, 1, puis 10).
 
 ## Mémoires
 
@@ -194,17 +217,22 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
 
 ## Mesures (2020-2050)
 
-`npm run liturgie:comparer -- --check` (10 décembre 2026) :
+`npm run liturgie:comparer -- --check` (10 décembre 2026 ; relecture de P12, 11 décembre 2026) :
 
 - Passe de fidélité (`divinum-officium`) : 0 écart sur toutes les clés comparées, dont `missa.winner`,
   `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
-  `lastGospel`, `coronatio`, `commemorations` (11 592 messes). **Vérifié.**
-- Passe des réglages (`current`) : 953 écarts, tous attribués à une décision du propriétaire :
-  préface 800, Credo 77, mémoires 35, couronnement 31, gagnant de la messe 5, gagnant de l'office 4,
-  Gloria 1.
-- Sommes du plan (prototypes) : même total (11 592), autre découpe. Les 62 messes « Full text » y
-  comptaient avec `ite` (11 251) et `C-common1962` (10 724, avec un groupe de 31 non identifié).
-  L'oracle fait foi : 0 écart. `H-Pent` 465 : égal.
+  `lastGospel`, `coronatio`, `commemorations` (11 592 messes). **Vérifié.** Depuis la relecture,
+  aussi le formulaire de chaque messe, que la composition (lot P13) lira : `massChoice` (nom de la
+  messe), `rankLine`, `rule` (conditions de la messe n jugées), `commune` ; 0 écart. **Vérifié.**
+- Passe des réglages (`current`) : 968 écarts, tous attribués à une décision du propriétaire :
+  préface 800, Credo 77, mémoires 35, couronnement 31, gagnant de la messe 5, rang, règle et commun
+  de la messe 5 chacun (mêmes jours que le gagnant), gagnant de l'office 4, Gloria 1. Avant les
+  quatre clés : 953.
+- Sommes du plan (prototypes) : même total (11 592), autre découpe. Les 62 messes « Full text »
+  (vendredi et samedi saints, sans renvoi ni Communicantes) y comptaient avec `ite` (11 251 = 11 189
+  + 62). `C-common1962` (10 724) y comptait aussi ces 62 messes et les 31 messes `winner:Communicantes`
+  (messe du soir du Jeudi saint, `Quad6-4rm2`, règle « Communicantes ») : 10 724 = 10 631 + 31 + 62
+  (**vérifié** sur l'oracle, relecture de P12). L'oracle fait foi : 0 écart. `H-Pent` 465 : égal.
 
 ## Vérifié, supposé, non testé
 
@@ -212,7 +240,18 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
   les deux sens sans base (`liturgy-engine/test/rubric-decisions/`), et avec la base pour le
   couronnement, le Credo des 26 et 28 décembre et du 10 août, le 9 mars 2049 et Noël
   (`liturgy-cli/test-content/mass-plan.test.ts`) ; jours de consultation égaux au registre.
+- **Vérifié** aussi (relecture de P12) : chaque branche portée sans cas en 2020-2050 a un cas sans
+  base (règle du commun pour le Gloria et le Credo, dimanche de l'Avent, octave « Simplex », octaves
+  de Pâques et de la Pentecôte et dimanche pour le Credo, garde de la préface d'une mémoire, préface
+  propre de la Trinité, section absente du Communicantes, ancre de « Benedicamus Domino », n° 8 du
+  couronnement ; 1er janvier, rang des fêtes mariales, commun « Credo ») ; mutations de la relecture
+  relancées : 62 sur 73 détectées par les tests sans base (41 avant). Des 11 autres, 8 changent une
+  clé ou une trace en 2020-2050 (vues par `liturgie:comparer` et `test:contenu`) ; 3 sont sans effet
+  avec les données de 1960 : office du samedi relu, borne du 6 janvier de la préface de Noël (non
+  atteinte), « =…; » de la préface d’une mémoire (le plan ne garde que le nom ; la composition, lot
+  P13, lira ce reste).
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
-  fenêtre du renvoi ; tous les numéros du Code (à vérifier, Q-E1).
+  jour du renvoi du couronnement (question ouverte, lecture a codée) ; tous les numéros du Code (à
+  vérifier, Q-E1).
 - **Non testé** : messe solennelle (`$solemn`), autres versions que 1960, messes votives, propres
   locaux, années hors de 2020-2050 avec la base (tests sans base seulement).

@@ -76,6 +76,24 @@ les **mémoires dites**, dans `src/commemorations/` et `src/precedence/temporal-
   Écrits pour Vigilia : identifiants, candidates (`commemoration-candidate.ts`), option écrite des
   grandes litanies (`greater-litanies.ts`).
 
+Portés depuis `missa/missa.pl` (`setmissanumber`, messes d'un jour), `missa/ordo.pl` (ordre des
+crochets, « Full text »), `missa/propers.pl` (`gloriflag`, `Credo`, `prefatio`, `communicantes`,
+`hancigitur`, `itemissaest`, `CheckUltimaEv`, `oratio` pour le couronnement), `Directorium.pm`
+(`check_coronatio`), `horascommon.pl` (`precedence` pour les formulaires `m<n>`, `extract_common`)
+et `SetupString.pl` (sujet `missa` des conditions) (lot P12, ADR 0008, sections 3.5 et 6.3 ; règles
+dans `docs/messe.md`) : le **plan de la messe**, dans `src/mass/`.
+
+- `planMass(date, data, settings)` : jour de la messe, messes du jour, et pour chacune son formulaire
+  (nom de la messe, rang, règle jugée pour la messe n, commun), Gloria, Credo, préface,
+  Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du couronnement, mémoires (lot P11),
+  explication. Sans textes : la composition est au lot P13.
+- Douze points de décision : `massPrecedenceRanks`, `massNumbersShown`, `credoSecondClassFeasts`,
+  `credoThirdClassMarianFeasts`, `prefaceFromCommemoration`, `dataPrefaces`, `adventPreface`,
+  `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
+  `pentecostVigilHancIgitur`, `palmSundayLastGospel`, `papalCoronationAnniversary`. Écrits pour
+  Vigilia : les options autres que `do` de ces points (fêtes listées du Credo, empêchement et renvoi
+  de l'oraison du couronnement, réglage `papalCoronation`).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -102,8 +120,8 @@ Code de Vigilia, rien de porté :
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
   Le lot P09 branche les douze premiers points de décision (calendrier, plus haut), le lot P10 neuf de
-  plus (occurrence, préséance, classe) ; commémoraisons, messe, textes et couleur arrivent dans les
-  lots suivants de la phase 2 (ADR 0008).
+  plus (occurrence, préséance, classe), le lot P11 cinq (commémoraisons), le lot P12 douze (messe) ;
+  textes et couleur arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
@@ -173,6 +191,12 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
 | `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
 | `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
+| `planMass(date, data, settings)`, `MassPlan`, `PlannedMass`, `MassExplanation` | Plan de la messe d'un jour (lot P12) : jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`), explication. Pour chaque messe : `choice`, `file`, `rankLine`, `rule`, `commune`, `communeRule`, `isRequiem`, `isFullText`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`, `commemorations`, explication. |
+| `listMassChoices(rule)`, `findMassFormularyFile(winner, massNumber, data)`, `readMassFormulary(day, massNumber, input)`, `isFullTextMass(formulary)`, `MassFormulary` | Messes d'un jour (« celebranda aut … », « multiple »), formulaire `<gagnant>m<n>`, en-têtes de la messe n, règle « Full text ». |
+| `createMassConditionContext(conditions, massNumber)`, `createMassInput(candidates, massNumber, data, decisions)` | Numéro de la messe comme sujet `missa` des conditions (« (si missa secunda) ») ; contexte de lecture de la messe n. |
+| `isGloriaSaid`, `isCredoSaid`, `selectPreface`, `selectCanonInserts`, `selectDismissal`, `selectLastGospel`, `selectCoronation` | Clés d'une messe depuis son formulaire, avec leurs points de décision. Types `CanonInserts`, `MassDismissal`, `LastGospel`, `MassCoronation`, `CoronationDay`. |
+| `PREFATIONES_FILE`, `hasPrefationesSection(data, section)`, `WINNER_COMMUNICANTES_KEY` | `Ordo/Prefationes` ; présence d'une section (sinon aucune clé, comme l'oracle) ; clé `winner:Communicantes` (Jeudi saint, messe du soir). |
+| `PapalCoronationSetting`, `ForcedWinner` | Réglage du couronnement (mois, jour, nom du pape ; 29 février refusé) ; gagnant imposé à l'occurrence (`office-ranks` de `massPrecedenceRanks`). |
 | `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple

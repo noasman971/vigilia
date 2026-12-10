@@ -78,13 +78,6 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `massCommemorationLimitChoice` seulement (point écrit au registre, soumis au propriétaire) ; tests
   sans base de branches sans cas en 2020-2050 (28 mutations détectées ; le second tour a trouvé 29
   autres branches sans garde) ; avis MIT de `commemoration.ts` ; lignes de DO et documents corrigés.
-- Lot P12 fait le 10 décembre 2026 sur `feature/phase-2-moteur` : plan de la messe (`src/mass/`,
-  `planMass` ; règles dans `docs/messe.md`) : jour de la messe, messes du jour (numéros calculés,
-  emprunt à l'oracle retiré), formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur,
-  renvoi, dernier Évangile, couronnement (réglage `papalCoronation`). Douze points de décision
-  branchés et testés dans les deux sens, nombres mesurés au registre. Clés de la messe à 0 écart
-  (11 592 messes) ; 953 écarts des réglages, tous attribués. Test avec base :
-  `liturgy-cli/test-content/mass-plan.test.ts`. Relecture (double, lot du moteur) : à faire.
   Second tour (même jour) : tests sans base de ces 29 branches et des 8 autres mutations survivantes
   de la relecture (grandes litanies déjà incluses, semaine du mois, codes 1 et 11 de `setcc`…) :
   98 mutations sur 98 détectées (la 99e ne s'applique pas ; ADR 0008, « Vérifié ») ; lignes de DO
@@ -93,7 +86,19 @@ ligne) ; à confirmer par `gh pr checks 2`.
   1900-2300, tous des 14 avril, aucun en 2020-2050 (registre, question au propriétaire, réglage
   gardé ; test avec base du 14 avril 2079) ; description de `getrefs` (`Octava`, `$ita`) et TSDoc de
   `formatPerlNumber` corrigées.
-- Reste : merge de la PR 1 ; P12 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+- Lot P12 fait le 10 décembre 2026 sur `feature/phase-2-moteur` : plan de la messe (`src/mass/`,
+  `planMass` ; règles dans `docs/messe.md`) : jour de la messe, messes du jour (numéros calculés,
+  emprunt à l'oracle retiré), formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur,
+  renvoi, dernier Évangile, couronnement (réglage `papalCoronation`). Douze points de décision
+  branchés et testés dans les deux sens, nombres mesurés au registre. Clés de la messe à 0 écart
+  (11 592 messes) ; 953 écarts des réglages, tous attribués. Test avec base :
+  `liturgy-cli/test-content/mass-plan.test.ts`. Relu (premier tour, deux angles) et corrigé le
+  11 décembre 2026 : jour du renvoi du couronnement écrit comme question ouverte (n. 450 à la lettre,
+  codé, ou n. 363b, recommandé ; registre) ; 29 février refusé par le réglage ; clés `massChoice`,
+  `rankLine`, `rule`, `commune` comparées (0 écart ; 968 écarts des réglages, tous attribués) ;
+  tests sans base des branches sans cas en 2020-2050 (mutations relancées) ; phrases du Gloria et du
+  Credo neutres ; délai de 30 s des tests Git de `content-builder`.
+- Reste : merge de la PR 1 ; P13 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
   « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
@@ -153,8 +158,8 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
-| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11) : le moteur ne dépend pas du lecteur, même en test |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`) |
+| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12) : le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune`) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
@@ -444,7 +449,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `massCommemorationLimitChoice` couvre aussi, depuis la relecture de P11, la limite d'une mémoire à
   la messe du 25 au 31 décembre, que DO n'applique pas ; `commemorationOrder` : égalité de n. 91,
   clés de DO de chaque domaine ou un même départage aux deux, recommandation : le premier, relecture
-  de P11, second tour) ;
+  de P11, second tour ; `papalCoronationAnniversary` : jour du renvoi de l'oraison empêchée, n. 450
+  à la lettre, codé, ou n. 363b, recommandé, relecture de P12) ;
   répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans

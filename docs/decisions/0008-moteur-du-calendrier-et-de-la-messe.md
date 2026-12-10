@@ -361,6 +361,14 @@ Contenu des résultats (noms définitifs fixés au lot qui les écrit) :
 `createLiturgicalEngine` garde un mémo par année : Pâques, transferts, en-têtes déjà lus. Un test vérifie
 que les résultats sont égaux avec et sans mémo.
 
+Précision du lot P12 (relecture, 11 décembre 2026) : la signature écrite est
+`planMass(date, data, settings)`, sans `texts`. Le plan ne lit que les en-têtes de `CalendarData`
+(`[Rank]`, `[Rule]`, sections présentes de `Ordo/Prefationes`) ; les textes vont à `composeMass`
+(lot P13). Gagnant de `MassPlan` : celui des rangs `missa` sous l'option `do` de
+`massPrecedenceRanks` ; sous `office-ranks`, le gagnant de l'office est imposé à l'occurrence de la
+messe (règle `occurrence.office-ranks-for-mass`, section 6.3). `EngineSettings` a aussi
+`papalCoronation` (mois, jour, nom du pape ; option `configured` de `papalCoronationAnniversary`).
+
 ### 3.6 Explication
 
 ```ts
@@ -1344,10 +1352,17 @@ ci-dessus, dans l'ordre de DO. Avec « Full text », Gloria et Credo restent cal
 rend) ; les autres clés sont nulles. Couronnement : point `papalCoronationAnniversary`, consulté
 seulement quand une option dit l'oraison (34 jours : chaque 18 mai, et le 19 mai 2023, 2034,
 2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour, nom du pape ; omise
-sans réglage). Douze points de décision branchés et testés dans les deux sens ; nombres mesurés au
+sans réglage ; 29 février refusé). Jour du renvoi d'un anniversaire empêché : lecture (a), n. 450 à
+la lettre (premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8), seule codée ; lecture (b),
+n. 363b auquel n. 450 renvoie (premier jour suivant qui n'est pas de Ire classe), recommandée et
+soumise au propriétaire (relecture de P12 ; registre, `papalCoronationAnniversary`). Elles
+diffèrent au Triduum, à Pâques et à la Pentecôte ; aucun cas en 2020-2050 sous les réglages par
+défaut. Douze points de décision branchés et testés dans les deux sens ; nombres mesurés au
 registre. Clés `missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
-`hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives : 0 écart dans la passe de fidélité
-(11 592 messes, **vérifié**) ; passe des réglages : 953 écarts, tous attribués. Le samedi de la
+`hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives, et depuis la relecture de P12 les
+quatre clés du formulaire (`massChoice`, `rankLine`, `rule`, `commune`, lues par la composition
+du lot P13) : 0 écart dans la passe de fidélité (11 592 messes, **vérifié**) ; passe des réglages :
+968 écarts (953 avant ces quatre clés), tous attribués. Le samedi de la
 Vierge, la section `[Rule]` lue par DO finit par un saut de ligne : « ex C10… » y fait une ligne à
 part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 
@@ -1774,7 +1789,7 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
 | `classNumber`, `classLabel` | horas | oui |
 | `laudesCommemorations` | horas | oui |
 | `color` (couleur de l'office, après correspondance) | horas | oui |
-| `mass.<n>.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
+| `mass.<n>.winner`, `massChoice`, `rankLine`, `rule`, `commune`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
 | `propers.<n>.<section>` (10 sections) | missa | oui |
 | `rank`, `title` | horas, missa | non (informatif) |
 
@@ -1784,7 +1799,8 @@ Précisions du lot P02 (10 décembre 2026) :
 
 - Unité : `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
   Famille de clés (`comparedKeys`, `keys`) : `horas.<clé>`, `missa.<clé>`, `missa.propers.<section>`.
-  33 familles : 8 de l'office, 15 de la messe, 10 sections.
+  33 familles : 8 de l'office, 15 de la messe, 10 sections. Depuis la relecture de P12 : 37, dont
+  19 de la messe (`massChoice`, `rankLine`, `rule`, `commune` : formulaire de chaque messe).
 - `isFullText` (messe) : champ de l'oracle depuis la relecture de P01 (62 messes « Full text ») ;
   ajouté aux clés bloquantes, comme les autres champs de l'Ordo.
 - Les 10 sections : `Introitus`, `Oratio`, `Lectio`, `Graduale`, `Evangelium`, `Offertorium`,
@@ -2545,7 +2561,12 @@ Reste :
   nom du pape à mettre dans les réglages (`papalCoronation` ; sans eux, l'oraison est omise) ;
   (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
   dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
-  `adventPreface`.
+  `adventPreface` ; (4) relecture de P12 : jour du renvoi de l'oraison du couronnement empêchée,
+  (a) n. 450 à la lettre (premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 ; seule codée) ou
+  (b) n. 363b, auquel n. 450 renvoie (premier jour suivant qui n'est pas de Ire classe).
+  Recommandation : (b), à relire sur l'édition latine (Q-E1). Exemple : anniversaire le 20 avril,
+  Pâques le 20 avril (2025) : (a) le 21 avril, lundi de Pâques (n° 10), (b) le 28 avril, lundi
+  après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur). Registre, notes de `papalCoronationAnniversary`.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes

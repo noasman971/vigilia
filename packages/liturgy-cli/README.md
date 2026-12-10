@@ -4,7 +4,7 @@ Teste le moteur liturgique sans interface : jour, messe, puis office.
 
 ## État
 
-Phase 2, après le lot P09 : la commande affiche son aide. Les commandes `day` et `mass` répondent
+Phase 2, après le lot P12 : la commande affiche son aide. Les commandes `day` et `mass` répondent
 qu'elles arrivent plus tard dans la phase 2 (code de sortie 1 ; lot P16).
 
 Le paquet porte aussi, depuis le lot P09, les tests du moteur qui ont besoin de la base
@@ -63,7 +63,18 @@ npm run test:contenu -w @vigilia/liturgy-cli
 ```
 
 `test` (`test/`) n'exige ni la base, ni le réseau, ni Perl. `test:contenu` (`test-content/`) exige la
-base publique `content/build/public.sqlite` (`npm run contenu:construire` à la racine) : fichiers nommés
-par le code de Divinum Officium présents dans la base, clé des en-têtes, quelques candidats du
-calendrier. `npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
+base publique `content/build/public.sqlite` (`npm run contenu:construire` à la racine) :
+
+- fichiers nommés par le code de Divinum Officium présents dans la base, clé des en-têtes
+  (`special-files.test.ts`, lot P09) ;
+- jours où le moteur consulte les points de décision du calendrier, de l'occurrence, de la préséance
+  et de la classe, égaux à `appliesOn` du registre, et paramètres de chaque modèle de phrase
+  (`decision-days.test.ts`, lots P09 et P10) ;
+- invariant du tableau des préséances n. 91 et tableau d'occurrence de l'OCC transcrit
+  (`precedence-invariant.test.ts`, `occurrence-table.test.ts`, lot P10) ;
+- jours des décisions des commémoraisons (`commemoration-days.test.ts`, lot P11) ;
+- plan de la messe : jours des points de décision de la messe, paramètres des phrases, exemples du
+  registre (couronnement, Credo, rangs de la messe le 9 mars 2049) (`mass-plan.test.ts`, lot P12).
+
+`npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
 `src`, `test` et `test-content`.

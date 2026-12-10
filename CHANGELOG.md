@@ -185,7 +185,8 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - `liturgie:comparer` : clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`,
     `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives, 0 écart dans la
     passe de fidélité (11 592 messes) ; numéros de messe calculés, emprunt à l'oracle retiré ;
-    passe des réglages : 953 écarts, tous attribués ;
+    passe des réglages : 953 écarts, tous attribués ; depuis la relecture, aussi le formulaire de
+    chaque messe (`massChoice`, `rankLine`, `rule`, `commune`), 0 écart, 968 écarts des réglages ;
   - `liturgy-cli` (`test:contenu`) : jours de consultation des douze décisions sur 2020-2050,
     couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049,
     trois messes de Noël.
@@ -216,6 +217,11 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Corrigé
 
+- Relecture du lot P12 : le jour du renvoi de l'oraison du couronnement empêchée est écrit comme
+  question ouverte au registre (n. 450 à la lettre, codé, ou n. 363b, recommandé) ; le réglage
+  `papalCoronation` refuse le 29 février ; phrases du Gloria et du Credo neutres (« dit », « omis »),
+  justes quand le chant est omis ; tests sans base des branches sans cas en 2020-2050 ; délai de 30 s
+  pour les tests Git de `content-builder` (dépassaient 5 s sous la charge).
 - Office de la Vierge le samedi : la section `[Rule]` lue par DO finit par un saut de ligne ;
   « ex C10… » y fait une ligne à part (`applySaturdayCommune`, lot P12 ; vu par la comparaison à
   l'oracle).
