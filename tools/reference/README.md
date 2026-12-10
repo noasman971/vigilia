@@ -351,6 +351,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    le comparateur les passe à `planMass`) jusqu'au lot P12. Avec ce côté, une famille de la messe
    hors de `FAMILIES_WITH_BORROWED_MASS_NUMBERS` (`vigilia-side.ts` ; lot P07 : `missa.temporal`
    seule ; le lot P11 peut y ajouter `missa.commemorations`) rend la comparaison impossible (code 2).
+   Depuis le lot P09, ce côté ouvre la base (`--base`, par `@vigilia/content-reader`), calcule les
+   candidats du calendrier de chaque jour et rend les traces des décisions consultées (passées à
+   `decision-disagreements.ts`) : à l'office par `computeDay`, à la messe avec la première messe.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux
@@ -406,7 +409,10 @@ Les jours de désaccord se mesurent sur la passe de fidélité, comme le registr
 réglages des autres décisions changent le chemin du calcul) ; des jours différents sous `current` sont
 un avertissement. Un nombre mesuré qui diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
 `docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`. `impact-report.ts` : unités où une variante change la valeur de `current`.
-`check-transfer-tables.ts` : lit les 70 tables ; la comparaison au moteur vient au lot P09.
+`check-transfer-tables.ts` : lit les 70 tables et les confronte aux tables que le moteur calcule
+par règles (lot P09, options `do` : `DIVINUM_OFFICIUM_TRANSFER_CHOICES`). Deux écarts de forme
+n'en sont pas : les clés `C…` (couronnement, lot P12) sont hors du contrôle, et `11-02oct` de DO
+vaut `X-X` du moteur (même effet). Un écart s'écrit « Pâques 04-05 : 06-30 DO=06-29, moteur=— ».
 
 ### Nombres attendus : `liturgy-expected-counts.json`
 
@@ -466,6 +472,11 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   recalculé sans cache en 207 s ; manifeste identique sauf l'empreinte de
   `temporal-substitutions-1960.ts`, sorties, empreintes par unité, remplacements et tables de
   transfert identiques à l'octet ; `--check` : code 0, mêmes nombres ; `test:oracle` : 8 tests.
+
+- Lot P09 : oracle repris du cache (95 sorties, 0,5 s) ; `transferTables` 70, 70, 70 ;
+  `decisionDisagreements` : `annunciationAndJosephAfterEaster` 4 jours, `missionSundayCollect` 31,
+  0 écart attribué ; `--check` : code 0, deux fois, 4,4 s pour la commande. Sous
+  `--decision annunciationAndJosephAfterEaster=joseph-first` et `--policy written-rubrics` : code 0.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

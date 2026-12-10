@@ -14,6 +14,11 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "vitest run --dir test",
+    "test:contenu": "vitest run --dir test-content --silent=false --execArgv=--disable-warning=ExperimentalWarning",
     "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli.ts"
+  },
+  "dependencies": {
+    "@vigilia/content-reader": "0.0.0",
+    "@vigilia/liturgy-engine": "0.0.0"
   }
 }

@@ -46,12 +46,12 @@ vigilia/
 
 | Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) ; (lot P07) dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`) ; (lot P08) registre des décisions de rubriques, politiques, point de décision `applyDecision` et explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`) |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) ; (lot P07) dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`) ; (lot P08) registre des décisions de rubriques, politiques, point de décision `applyDecision` et explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`) ; (lot P09) en-têtes des fichiers, transferts T1 à T17 par règles, candidats du temporal et du sanctoral d'un jour, douze points de décision branchés (`src/data/`, `src/calendar/`) |
 | `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 2 (table `temporal_substitutions`, lot P06) ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05 |
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases ; remplacements du temporal de 1960 (`Generale.txt`, lot P06) |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError`). Interface asynchrone `ContentReader` (app) encore sans implémentation |
-| `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | rien | Affiche l'aide ; `day` et `mass` répondent « phase 2 » |
-| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) |
+| `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | Affiche l'aide ; `day` et `mass` répondent « phase 2 ». Tests du moteur avec la base (`test:contenu`, lot P09), car le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
@@ -133,7 +133,9 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
   Vigilia (`src/liturgy/vigilia-side.ts`) est une interface ; il ne dépend pas encore du moteur et ne
   rend aucune clé (P07 l'y branche). Classement dans `liturgy-classifications.json`, nombres attendus
   dans `liturgy-expected-counts.json` (versionnés, sans texte). Il lit la base par `node:sqlite`
-  (version, table `temporal_substitutions`, commit, empreinte), pas encore par `content-reader`.
+  (version, table `temporal_substitutions`, commit, empreinte) ; depuis le lot P09, le côté du moteur
+  l'ouvre aussi par `content-reader` (`readCalendarData`), et le contrôle des tables de transfert
+  confronte les 70 tables de l'oracle aux règles du moteur.
   Depuis le lot P06, il contrôle aussi que la table égale les lignes 1960 de `Generale.txt` que lit
   l'oracle.
 - `test:oracle` : tests de l'oracle sur quelques dates, et des deux lectures de `Generale.txt` face à

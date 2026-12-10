@@ -113,3 +113,55 @@ export type {
 } from './explanation/explanation-step.ts';
 export { getRuleCatalogueEntry, isRuleId, RULE_CATALOGUE, RULE_IDS } from './explanation/rule-catalogue.ts';
 export type { RuleCatalogueEntry, RuleId } from './explanation/rule-catalogue.ts';
+// Calendrier (lot P09) : en-têtes, transferts, temporal, sanctoral, effets d'officestring.
+export {
+  createHeaderConditionContext,
+  findFileHeaders,
+  findHeaderReadingDomain,
+  makeCalendarHeadersKey,
+  readHeaderSection,
+  readRankLine,
+  selectVariant,
+} from './data/office-header.ts';
+export { appendToRankTitle, parseRankLine, readPerlNumber, replaceRankNumber } from './data/rank-line.ts';
+export type { RankLine } from './data/rank-line.ts';
+export { matchesRule, parseRuleLines } from './data/rule-lines.ts';
+export type { RuleLines } from './data/rule-lines.ts';
+export { findLatinFileDomain, isLatinFile, normalizeFileId } from './data/domain-fallback.ts';
+export { REMOVAL_TRANSFER_VALUES, SPECIAL_FILES } from './calendar/special-files.ts';
+export type { SpecialFile } from './calendar/special-files.ts';
+export {
+  computeTransferTable,
+  describeTransferYear,
+  describeTransferYearFromEaster,
+  DIVINUM_OFFICIUM_TRANSFER_CHOICES,
+} from './calendar/transfer-rules.ts';
+export type {
+  TransferChoices,
+  TransferConfirmationId,
+  TransferDecisionId,
+  TransferEntry,
+  TransferTable,
+  TransferYear,
+} from './calendar/transfer-rules.ts';
+export {
+  computeDayTransfer,
+  findTransferDestination,
+  isMissionSunday,
+  listTransferFiles,
+} from './calendar/day-transfers.ts';
+export type { DayTransfer, MissionSundayCollect, MissionSundayOutcome } from './calendar/day-transfers.ts';
+export { findTemporalSubstitution } from './calendar/temporal-substitutions.ts';
+export {
+  computeOfficeMonthWeek,
+  describeMonthWeekTitle,
+  readOfficeHeaders,
+  readOfficeString,
+} from './calendar/office-string.ts';
+export type { OfficeHeaders, OfficeStringInput } from './calendar/office-string.ts';
+export { computeTemporalCandidate } from './calendar/temporal.ts';
+export type { TemporalCandidate } from './calendar/temporal.ts';
+export { computeSanctoralCandidate } from './calendar/sanctoral.ts';
+export type { SanctoralCandidate } from './calendar/sanctoral.ts';
+export { computeCalendarCandidates } from './calendar/calendar-candidates.ts';
+export type { CalendarCandidates } from './calendar/calendar-candidates.ts';

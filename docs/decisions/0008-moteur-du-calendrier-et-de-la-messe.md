@@ -1042,13 +1042,22 @@ Points fixés :
 
 - Un 1er mai un dimanche (2022, 2033, 2039, 2044, 2050) garde S. Joseph artisan, **sans transfert**.
   Ces années, le 16 juillet est un samedi (T8).
-- `11-02oct` (`e.txt` l. 34) : effet nul, non reproduit, noté (`isDoOnly`).
+- `11-02oct` (`e.txt` l. 34) : effet nul, non reproduit, noté (`isDoOnly`). Le moteur écrit `X-X`
+  (même effet) ; le contrôle des tables tient l'équivalence (lot P09).
+- Clés `C…` des tables de Pâques (`327.txt` l. 27-28) : anniversaire du couronnement, lu par
+  `check_coronatio`, pas par `occurrence`. Hors du contrôle des tables ; lot P12.
 - Une valeur de transfert remplace les commémoraisons du jour d'arrivée
-  (`transferArrivalDayCommemorations`).
+  (`transferArrivalDayCommemorations`). Décision consultée quand le calendrier du jour n'est pas vide
+  et que la valeur est une fête (T11 à T16) : 9 jours en 2020-2050. Le registre comptait aussi
+  2035-04-02 et 2046-04-02 pour la seule Annonciation : corrigé au lot P09 (10 décembre 2026).
+- `annunciationAndJosephAfterEaster` n'est consultée que là où ses deux options diffèrent (4 jours).
 - T17 est l'option `do` de `missionSundayCollect` (seulement quand le 20 octobre est un dimanche). Le
-  réglage courant de cette décision est `sub-unica` (lecture écrite, provisoire). Le lot P09 écrit dans
-  [calendrier.md](../calendrier.md) ce que devient le sanctoral du 20 octobre sous cette option, avant
-  de le coder ; si la règle écrite ne le dit pas, c'est une question nouvelle pour le registre.
+  réglage courant de cette décision est `sub-unica` (lecture écrite, provisoire). Sous cette option
+  (écrit au lot P09, [calendrier.md](../calendrier.md), « Dimanche des Missions sous `sub-unica` ») :
+  pas de T17, le sanctoral du 20 reste S. Jean de Kenty (IIIe classe) ; le dimanche de IIe classe
+  l'emporte et n'admet que la mémoire d'une fête de IIe classe (CR n. 111b) : pas de mémoire. La
+  règle écrite ne se tait pas : pas d'entrée nouvelle. La décision est consultée chaque dimanche des
+  Missions (31 jours), car son option change aussi l'oraison de la Propagation (lot P11).
 
 ### 5.3 Temporal, substitutions, fichiers spéciaux
 
@@ -1063,6 +1072,13 @@ Points fixés :
   base vérifie qu'ils existent.
 - Effets d'`officestring` (SS l. 860-917) : féries de l'Avent à 4.9, suffixe « semaine mois » des
   titres, versement des sections `093-x`. Ils valent aussi pour les commémoraisons.
+- Lot P09 (10 décembre 2026) : en-têtes lus dans le domaine de `setupstring_layers` (`SS`
+  l. 551-576), renvois d'une ligne suivis depuis le domaine du lecteur ; temporal (`hc` l. 136-199) ;
+  sanctoral jusqu'à la lecture et aux octaves ôtées en Carême (`hc` l. 201-266), les retraits de
+  l'occurrence (l. 364-405) au lot P10. Bornes des temps (CR n. 71-77) écrites dans
+  [calendrier.md](../calendrier.md) avant le code. Contrôle informatif sur 2020-2050 (office et
+  messe) : ligne de rang du gagnant de l'oracle égale à celle du candidat du moteur, sauf les dix
+  samedis 16 juillet (T8), où l'oracle montre le rang de l'office du samedi (`hc` l. 1869, lot P10).
 
 ### 5.4 Branches de l'occurrence
 
@@ -2251,6 +2267,13 @@ l'aide de DO et dans le registre) :
   À la relecture de P06 (10 décembre 2026) : les trois lecteurs de la table de `Generale.txt` chez DO
   (section 4.4) ; les deux lectures de Vigilia rendent les valeurs de `get_from_directorium`, sur un
   fichier factice et sur la copie (`test-oracle/temporal-substitutions.test.ts`).
+  Au lot P09 (10 décembre 2026) : 70 tables de transfert sur 70 reproduites par règles ; jours de
+  consultation des douze décisions du lot sur 2020-2050, les mêmes à l'office et à la messe, égaux aux
+  dates du registre (`vigilsOmitted` : les 9 jours des tables sur 19, la branche c3 au lot P10 ; les
+  quatre `appliesOn` mesurés comptent des années, le moteur des jours) ; textes
+  de CR n. 24, 25, 71-77 et 111 dans la traduction ; `hc` l. 101-266, `SS` l. 334-347, 551-576,
+  845-849, 860-917, 961-982, `Dir` l. 233-290 ; fichiers spéciaux présents dans la base (test avec
+  base de `liturgy-cli`).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2259,8 +2282,10 @@ l'aide de DO et dans le registre) :
   - lectures des rubriques marquées « supposée » (T7, T8) ;
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
-- **Non testé** : oracle sous Linux ; port lui-même ; options autres que `do` (aucune n'est encore
-  codée ; les nombres « à mesurer » de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
+- **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
+  transferts, temporal et sanctoral au lot P09) ; options autres que `do` (au lot P09, seules
+  `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
+  de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
   la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050 ; performance
   du moteur ; transcription de l'OCC.
 

@@ -200,13 +200,33 @@ describe('jours de désaccord face au registre', () => {
   });
 });
 
+/** Points de décision écrits au lot P09 (calendrier : transferts, temporal, sanctoral). */
+const P09_DECISION_POINTS = [
+  'holyNamePlacement',
+  'leapYearFeasts',
+  'twentyThreeSundaysAfterPentecost',
+  'septemberEmberDays',
+  'annunciationAndJosephAfterEaster',
+  'transferArrivalDayCommemorations',
+  'lordsFeastOnSundayCommemoration',
+  'carmelOnSaturday',
+  'purificationOnPreLentSunday',
+  'allSoulsOnSunday',
+  'vigilsOmitted',
+  'missionSundayCollect',
+] as const;
+
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; au lot P08, aucun point de décision écrit : les 27 à disagreesOn non nul sont non mesurées', () => {
+  it('55 décisions ; au lot P09, douze points de décision écrits : 25 des 27 à disagreesOn non nul restent non mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(55);
-    expect([...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint)).toEqual([]);
+    const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
+    expect(written.map((item) => item.id).sort()).toEqual([...P09_DECISION_POINTS].sort());
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
-    expect(measurement.counts).toEqual({});
-    expect(measurement.unmeasured).toHaveLength(27);
+    expect(Object.keys(measurement.counts).sort()).toEqual([
+      'annunciationAndJosephAfterEaster',
+      'missionSundayCollect',
+    ]);
+    expect(measurement.unmeasured).toHaveLength(25);
   });
 
   it('--decision : refusé tant que le point de décision n’est pas écrit', () => {

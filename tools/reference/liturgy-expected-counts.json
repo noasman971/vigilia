@@ -31,7 +31,16 @@
   "oracleConsistency": {
     "laudesEqualsMass": 11273
   },
-  "decisionDisagreements": {},
+  "decisionDisagreements": {
+    "annunciationAndJosephAfterEaster": {
+      "optionsDisagreeDays": 4,
+      "attributedDifferences": 0
+    },
+    "missionSundayCollect": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 0
+    }
+  },
   "pendingR1": 0,
   "oracleFingerprints": {
     "platform": "win32-x64",
@@ -135,7 +144,7 @@
   "platformDependentDays": {},
   "transferTables": {
     "tables": 70,
-    "compared": 0,
-    "identical": 0
+    "compared": 70,
+    "identical": 70
   }
 }

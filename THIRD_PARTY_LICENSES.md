@@ -20,6 +20,7 @@ Ce que Vigilia en reprend :
 | Algorithme des conditions de rubriques, porté de `SetupString.pl` (Perl) | `packages/liturgy-engine/src/conditions.ts` | Code sous MIT. L'avis est rappelé en tête du fichier. |
 | Lecture d'un renvoi (`$InclusionRegex`, l. 305-312) et substitutions qu'il demande (`do_inclusion_substitutions`, l. 491-505), portées de `SetupString.pl` ; déplacées de `content-builder` dans le moteur en phase 2 (lot P03), sans changement | `packages/liturgy-engine/src/text/perl-substitution.ts` (`parseInclusion`, `INCLUSION_PATTERN`, `applyInclusionSubstitutions`, `selectLines`, `substituteLikePerl`, `translatePerlPattern`) | Code sous MIT. L'avis est rappelé en tête du fichier. |
 | Dates (lot P07), portées de `Date.pm` (`getweek` l. 18-78, `getadvent` l. 80-88, `leapyear` l. 107-120, `day_of_week` l. 122-146, `ydays_to_date` l. 148-165, `date_to_ydays` l. 166-173, `monthday` l. 192-250, `get_sday` l. 252-271), du nom du jour d'`occurrence` (`horascommon.pl`, l. 141 et 906) et de la lettre dominicale de `load_transfers` (`Directorium.pm`, l. 140-161). `geteaster` (l. 90-105) n'est **pas** porté : DO le dit tiré du module CPAN Date::Easter 1.22, dont la licence n'est pas vérifiée. Pâques est calculée par l'algorithme « anonyme » grégorien (1876), écrit pour Vigilia (`computeEasterDate`, MPL-2.0) ; `geteaster` ne sert que d'oracle, dans la copie | `packages/liturgy-engine/src/dates/` (`civil-date.ts`, `computus.ts`, `liturgical-week.ts`, `month-week.ts`, `sanctoral-day.ts`) | Code sous MIT pour les parties portées. L'avis est rappelé en tête de chaque fichier. |
+| Calendrier (lot P09), porté de `SetupString.pl` (`setupstring` : variante gardée l. 334-347, titre pris dans [Officium] l. 845-849 ; `setupstring_layers` l. 551-576 ; `officestring` l. 860-917 ; `checklatinfile` l. 961-982) et de `horascommon.pl` (`occurrence` : ligne de transfert l. 101-134, temporal l. 136-199, sanctoral l. 201-266 ; découpe de [Rank] l. 190 et 245). Les règles des transferts (`transfer-rules.ts`) sont écrites pour Vigilia (MPL-2.0) : elles reproduisent les tables `Tabulae/Transfer` sans les lire, et les tables ne servent que d'oracle | `packages/liturgy-engine/src/data/` (`office-header.ts`, `domain-fallback.ts`, `rank-line.ts`), `packages/liturgy-engine/src/calendar/` (`day-transfers.ts`, `office-string.ts`, `temporal.ts`, `sanctoral.ts`) | Code sous MIT pour les parties portées. L'avis est rappelé en tête de chaque fichier. |
 | Lecture des fichiers et sémantique des renvois, portées de `SetupString.pl` (`get_loadtime_inclusion` ; domaine lu par la messe, `setupstring_layers` l. 570-573, pour les renvois de domaine ; les substitutions par le moteur, ligne précédente), et règles de `getrefs` (`web/cgi-bin/horas/specials/orationes.pl`, l. 966-974 : motif du renvoi ; l. 997-1002 : renvoi `Commemoratio` ou `Octava` résolu à l'affichage ; l. 994 et 1026-1135 : renvoi `…Oratio…` construit à l'affichage) | `packages/content-builder/src/divinum-officium-corpus.ts` (`isResolvedByGetrefs`, `isOratioBuiltByGetrefs`, extraits de `getrefs` cités en commentaire) | Code sous MIT. L'avis est rappelé en tête du fichier. |
 | Moteur Perl (`web/cgi-bin/DivinumOfficium/`), appelé sans être recopié | `tools/reference/perl/dump-sections.pl` (code de Vigilia, MPL-2.0) le charge depuis `.cache/divinum-officium` | Code sous MIT, lu dans la copie. L'avis est rappelé en tête du script. |
 | Scripts d'affichage (`web/cgi-bin/horas/`, `web/cgi-bin/missa/`), récupérés dans la copie | `.cache/divinum-officium` seulement, jamais versionnés | Code sous MIT. Lus pour savoir comment Divinum Officium affiche psaumes et ordinaire (`do_read`) et résout les renvois de commémoraison (`getrefs`, ligne précédente) ; appelés seulement par l'oracle (ligne suivante) ; seul l'extrait de `getrefs` est cité. `tools/reference/src/raw-preamble-check.ts` reproduit seulement la lecture d'un fichier par `do_read` (retrait de la marque d'ordre des octets, découpe des lignes). |
@@ -127,6 +128,7 @@ Import de types seulement (`import type`, ADR 0008, section 3.7).
 | Paquet | Plage déclarée | Version installée | Licence |
 |---|---|---|---|
 | `@vigilia/content-builder` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/content-reader` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/content-schema` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `zod` | `^4.6.7` | 4.6.7 | MIT |
@@ -164,9 +166,16 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `eslint-config-expo` | `~58.0.4` | 58.0.4 | MIT |
 | `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
 
+### `@vigilia/liturgy-cli`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-reader` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+
 ### Sans dépendance
 
-`@vigilia/liturgy-cli` et `@vigilia/website` n'ont aucune dépendance npm.
+`@vigilia/website` n'a aucune dépendance npm.
 
 ## Dépendances indirectes : contrôle des licences
 

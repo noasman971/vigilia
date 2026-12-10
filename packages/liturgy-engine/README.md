@@ -30,6 +30,19 @@ sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Compli
 algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
 licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
 
+Portés depuis `SetupString.pl` et `horascommon.pl` (lot P09, ADR 0008, sections 5.2 et 5.3 ; règles
+dans `docs/calendrier.md`) : le **calendrier d'un jour avant l'occurrence**.
+
+- `src/data/` : en-têtes d'un fichier dans l'instantané `CalendarData` (variante gardée, titre pris
+  dans [Officium], ligne de [Rank], lignes de [Rule], renvois d'une ligne, domaine lu par la messe,
+  existence en latin).
+- `src/calendar/` : transferts de l'année calculés par règles (T1 à T17, `transfer-rules.ts`, code
+  de Vigilia : les 70 tables de DO ne servent que d'oracle) ; transferts d'un jour ; candidats du
+  temporal (remplacements de 1960, effets d'`officestring`) et du sanctoral ; fichiers nommés par
+  DO (`special-files.ts`). `computeCalendarCandidates` réunit tout et note chaque règle au carnet.
+- Douze points de décision y sont branchés (`calendar-decisions.ts`). L'occurrence, qui choisit le
+  gagnant, est au lot P10.
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -54,8 +67,8 @@ Code de Vigilia, rien de porté :
     (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4), et
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
-  Aucun point de décision n'est encore branché dans un calcul : le reste du calendrier et la messe
-  arrivent dans les lots suivants de la phase 2 (ADR 0008).
+  Le lot P09 branche les douze premiers points de décision (calendrier, plus haut) ; le reste du
+  calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
@@ -69,8 +82,9 @@ Données (lot P05, ADR 0008, section 4.2) : le moteur ne lit pas la base. Il rec
 réexporte par `export type { … } from` : rien de ce paquet, zod compris, n'entre dans le moteur.
 ESLint refuse une valeur importée, `import { type X }` et `export { type X } from`, qui gardent le
 module à l'exécution. `@vigilia/content-reader` fabrique ces objets ; le moteur ne dépend pas de lui,
-même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${domain}:${file}`) sera
-écrite par le moteur lui-même (lot P09), pas prise à `makeHeadersKey`.
+même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${domain}:${file}`) est
+écrite par le moteur lui-même (`makeCalendarHeadersKey`, lot P09), pas prise à `makeHeadersKey`. Un
+test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égales.
 
 ## API
 
@@ -114,6 +128,14 @@ même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${d
 | `applyDecision(id, outcomes, context, describe)` | Point de décision : une issue par option du registre (fonctions sans effet ; options vérifiées à la compilation, figé par des `@ts-expect-error` dans les tests, et à l'exécution), l'issue de l'option prise est rendue ; la trace `AppliedDecision` (option, `isDoOption`, `isOverride`, issues décrites, `optionsDisagree`), gelée, est notée au carnet. Erreur si les options ne sont pas celles du registre, ou si une issue note au carnet. |
 | `createExplanationRecorder()`, `recordStep(recorder, ruleId, parameters?, decision?)`, `listRecordedSteps(recorder)`, `listAppliedDecisions(recorder)`, `findLastAppliedDecision(recorder, id)` | Carnet d'un calcul, **opaque** : son contenu est dans une table interne du module. Un littéral n'est pas un carnet (refusé à la compilation : marque non exportée) ; une copie (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction les refuse à l'exécution (« Carnet inconnu »). Les listes se lisent par copie, étapes et traces sont gelées. `recordStep` note une étape (la règle doit déclarer la décision dans `decisionIds`, et la décision doit être la trace notée par `applyDecision` dans ce calcul) ; `listAppliedDecisions` rend les traces que lit la comparaison ; `findLastAppliedDecision` rend la dernière application d'une décision. Les fonctions qui notent une trace, comptent les entrées ou contrôlent une étape (`recordAppliedDecision`, `countRecordedEntries`, `describeStepDecisionProblem`) restent internes, et le champ `exports` du paquet n'expose pas leur fichier : une trace ne vient que d'`applyDecision`. |
 | `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf une exception listée par le test avec sa raison (`precedence.epiphany-week-commune` : VAR n. 23 seul). |
+| `makeCalendarHeadersKey`, `findFileHeaders`, `findHeaderReadingDomain`, `selectVariant`, `readHeaderSection`, `readRankLine`, `createHeaderConditionContext` | En-têtes d'un fichier (lot P09) : clé de `CalendarData.headers`, domaine lu (`setupstring_layers`), variante gardée, section un jour donné, ligne de [Rank] avec le titre de [Officium], contexte des conditions sans l'occurrence. |
+| `parseRankLine`, `appendToRankTitle`, `replaceRankNumber`, `readPerlNumber`, `RankLine` ; `parseRuleLines`, `matchesRule`, `RuleLines` | Ligne de [Rank] (`Titre;;Rang;;Nombre;;Commun`) ; lignes de [Rule]. |
+| `isLatinFile`, `findLatinFileDomain`, `normalizeFileId` | Existence en latin (`checklatinfile`) ; chemin sans « dossier/../ ». |
+| `computeTransferTable(year, choices)`, `describeTransferYear`, `describeTransferYearFromEaster`, `DIVINUM_OFFICIUM_TRANSFER_CHOICES`, `TransferTable`… | Transferts de l'année par règles (T1 à T17), au format des tables de DO. |
+| `computeDayTransfer(date, decisions)`, `findTransferDestination`, `listTransferFiles`, `isMissionSunday`, `DayTransfer` | Ligne de transfert d'un jour, décisions consultées, office transféré ailleurs. |
+| `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
+| `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
+| `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
 | `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple
@@ -137,7 +159,8 @@ npm run test -w @vigilia/liturgy-engine
 
 ## Mentions
 
-Algorithme des conditions, lecture des renvois et substitutions, dates : Divinum Officium, licence
+Algorithme des conditions, lecture des renvois et substitutions, dates, en-têtes et candidats du
+calendrier : Divinum Officium, licence
 MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
 (`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
 et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.

@@ -352,8 +352,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `dates` (2)
-  - Dates : 2035-04-02, 2046-04-02
+- `appliesOn` : `dates` (9)
+  - Dates : 2022-06-25, 2027-04-05, 2032-04-05, 2033-06-25, 2035-04-02, 2038-05-03, 2038-06-25, 2044-06-25,
+    2046-04-02
+  - Note : Jours où une fête transférée (T11 à T16) arrive sur un jour dont le calendrier n'est pas vide. Corrigé le 10 décembre 2026 (lot P09) : les dates 2035-04-02 et 2046-04-02 ne comptaient que l'Annonciation et S. Joseph ; l'oracle confirme les 9 jours (aucune commémoraison).
 - `disagreesOn` : `null`
 - Notes : —
 

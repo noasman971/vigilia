@@ -17,31 +17,20 @@ import { getRubricDecision, type RubricDecisionId } from './decision-register.ts
 
 /** Décisions de la phase 2 sans point de décision écrit, par groupe du registre. */
 export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
-  // Calendrier : lots P09 et P10.
+  // Calendrier : lot P10. Le lot P09 a écrit les points des transferts, du temporal et du sanctoral
+  // (dont vigilsOmitted pour les tables ; P10 le consulte aussi dans la branche c3).
   'massPrecedenceRanks',
   'holyNameSundayJanuary5Commemoration',
   'saturdayJanuary12Office',
   'saturdayOfOurLadyInChristmastide',
   'christmasOctaveSundayCommemoration',
-  'transferArrivalDayCommemorations',
-  'annunciationAndJosephAfterEaster',
-  'holyNamePlacement',
-  'leapYearFeasts',
-  'twentyThreeSundaysAfterPentecost',
-  'septemberEmberDays',
   'holyFamilyJanuary13Sunday',
   'lordsFeastsList',
-  'lordsFeastOnSundayCommemoration',
-  'carmelOnSaturday',
-  'purificationOnPreLentSunday',
-  'vigilsOmitted',
-  'allSoulsOnSunday',
   'immaculateOnAdventSunday',
   'ascensionVigilMassRank',
   'saturdayOfficeClass',
   'seasonCommemoration',
-  // Commémoraisons : lot P11 (P09 aussi pour les Missions, P12 pour le couronnement).
-  'missionSundayCollect',
+  // Commémoraisons : lot P11 (P12 pour le couronnement ; missionSundayCollect écrit au lot P09).
   'rogationsGreaterLitanies',
   'papalCoronationAnniversary',
   'commemorationOrder',

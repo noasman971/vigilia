@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P08). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P09). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -75,6 +75,25 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   divergent sur 889 jours de 2020-2050 ; `computeMonthWeek` rend les deux. Effet en phase 2 : le
   titre de l'office et celui de la messe (276 jours chacun), que le point de décision (phase 5)
   couvrira ensemble.
+- Transferts, temporal et sanctoral de 1960 (lot P09, `liturgy-engine/src/data/` et `src/calendar/`,
+  règles dans `docs/calendrier.md`, dont les bornes des temps, CR n. 71-77) :
+  - en-têtes d'un fichier : variante gardée, titre pris dans [Officium], [Rule] en lignes, domaine lu
+    par la messe (`setupstring_layers`), existence en latin (`checklatinfile`) ; portés de
+    `SetupString.pl` et de `horascommon.pl` (code MIT, avis en tête des fichiers) ;
+  - transferts T1 à T17 calculés par règles citées (code écrit pour Vigilia) : 70 tables de DO sur
+    70 (`transferTables` : 70, 70, 70), sous la politique `divinum-officium` ;
+  - candidats du temporal (`hc` l. 136-199, remplacements de 1960, effets d'`officestring`) et du
+    sanctoral (`hc` l. 201-266) d'un jour, chaque règle notée au carnet de l'explication ;
+  - douze points de décision branchés et testés dans les deux sens : `holyNamePlacement`,
+    `leapYearFeasts`, `twentyThreeSundaysAfterPentecost`, `septemberEmberDays`,
+    `annunciationAndJosephAfterEaster`, `transferArrivalDayCommemorations`,
+    `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `purificationOnPreLentSunday`,
+    `allSoulsOnSunday`, `vigilsOmitted` (part des tables), `missionSundayCollect` ;
+  - `liturgie:comparer` : le côté Vigilia ouvre la base (`--base`) et rend les traces de ces
+    décisions ; `decisionDisagreements` : `annunciationAndJosephAfterEaster` 4 jours,
+    `missionSundayCollect` 31 jours, aucun écart attribué (l'occurrence vient au lot P10) ;
+  - `liturgy-cli` : tests avec base (`test:contenu`) des fichiers nommés par DO et de quelques
+    candidats ; dépendances `@vigilia/liturgy-engine` et `@vigilia/content-reader`.
 
 ### Modifié
 
@@ -97,6 +116,9 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Corrigé
 
+- Registre : `transferArrivalDayCommemorations` s'applique à 9 jours de 2020-2050 (fête transférée,
+  T11 à T16, sur un jour dont le calendrier n'est pas vide) ; 2035-04-02 et 2046-04-02 n'y
+  comptaient que pour l'Annonciation. L'oracle confirme : aucune commémoraison ces jours-là.
 - Sélection de lignes d'un renvoi (« 4-2 », fin « 0 ») alignée sur `splice` de Perl ; un début « 0 »
   est refusé. Aucun effet sur la base.
 - Lecture de `Tabulae/Tempora/Generale.txt` par l'oracle : une ligne de version « 0 » est gardée,

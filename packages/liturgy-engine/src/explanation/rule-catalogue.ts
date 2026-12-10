@@ -40,6 +40,215 @@ export type RuleCatalogueEntry = {
 
 const cr = (...numbers: string[]): RubricCitation[] => numbers.map((number) => ({ source: 'CR', number }));
 const hc = (lines: string): DoSourceCitation[] => [{ file: 'hc', lines }];
+const transferTables = (files: string, lines: string): DoSourceCitation => ({
+  file: `Transfer/${files}`,
+  lines,
+});
+
+/**
+ * Transferts T1 à T17 (lot P09 ; ADR 0008, section 5.2 ; `docs/calendrier.md`, « Transferts T1 à
+ * T17 »). Paramètres : `key` (clé du sanctoral du jour d'arrivée), `value` (valeur de la table).
+ */
+const TRANSFER_RULES = {
+  'transfer.t1-holy-name': {
+    summary: 'Saint Nom de Jésus : dimanche du 2 au 5 janvier, sinon le 2 ({key}).',
+    citations: cr('17a'),
+    doSource: [transferTables('a.txt à g.txt', 'l. 2')],
+    isDoOnly: false,
+    decisionIds: ['holyNamePlacement'],
+  },
+  'transfer.t2-christ-the-king': {
+    summary: 'Christ-Roi : dernier dimanche d’octobre ({key}).',
+    citations: cr('17d'),
+    doSource: [transferTables('a.txt à g.txt', '10-DUr')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t3-christmas-octave-sunday': {
+    summary: 'Dimanche dans l’octave de Noël, du 26 au 31 décembre ({value}).',
+    citations: cr('69'),
+    doSource: [transferTables('a.txt, c.txt à g.txt', 'Nat1-0, Nat1-0a')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t4-christmas-eve-sunday': {
+    summary: 'Vigile de Noël un dimanche : office de la vigile (12-24s).',
+    citations: cr('30a'),
+    doSource: [transferTables('a.txt', 'l. 34')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t5-vigil-on-sunday': {
+    summary: 'Vigile un dimanche : omise ({key}).',
+    citations: cr('33'),
+    doSource: [transferTables('f.txt', 'l. 11'), transferTables('b.txt', 'l. 27')],
+    isDoOnly: false,
+    decisionIds: ['vigilsOmitted'],
+  },
+  'transfer.t6-lawrence-on-sunday': {
+    summary: 'S. Laurent un dimanche : la vigile du 9 août est omise (08-09cc).',
+    citations: cr('16', '33'),
+    doSource: [transferTables('e.txt', 'l. 21')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t7-lords-feast-on-sunday': {
+    summary: 'Fête du Seigneur de IIe classe un dimanche : sa commémoraison de IIIe classe tombe ({key}).',
+    citations: cr('16a', '111b'),
+    doSource: [transferTables('a.txt', 'l. 20'), transferTables('e.txt', 'l. 42')],
+    isDoOnly: false,
+    decisionIds: ['lordsFeastOnSundayCommemoration'],
+  },
+  'transfer.t8-carmel-on-saturday': {
+    summary: '16 juillet un samedi : office de la Vierge le samedi avec la mémoire du jour (07-16sab).',
+    citations: [],
+    doSource: [transferTables('b.txt', 'l. 19')],
+    isDoOnly: true,
+    decisionIds: ['carmelOnSaturday'],
+  },
+  'transfer.t9-all-souls-on-sunday': {
+    summary: 'Défunts un dimanche : le dimanche est gardé, les Défunts le lundi 3 novembre ({key}={value}).',
+    citations: cr('16b', '91', '96b'),
+    doSource: [transferTables('e.txt', 'l. 34, 38')],
+    isDoOnly: false,
+    decisionIds: ['allSoulsOnSunday'],
+  },
+  'transfer.t9-octave-day-placeholder': {
+    summary:
+      'DO place au 2 novembre le fichier 11-02oct, que l’occurrence ôte : le moteur ôte l’office du jour.',
+    citations: [],
+    doSource: [transferTables('e.txt', 'l. 34'), ...hc('l. 376')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'transfer.t10-purification-on-pre-lent-sunday': {
+    summary: 'Purification un dimanche de la Septuagésime à la Quinquagésime : fête gardée (02-02-quadp).',
+    citations: cr('16a'),
+    doSource: [transferTables('323.txt', 'l. 10')],
+    isDoOnly: false,
+    decisionIds: ['purificationOnPreLentSunday'],
+  },
+  'transfer.t11-annunciation-impeded': {
+    summary: 'Annonciation empêchée : transférée au {key} (après Pâques, lundi après le dimanche in Albis).',
+    citations: cr('96', '96a'),
+    doSource: [transferTables('322.txt à 331.txt, 401, 408, 415, 422', '03-25')],
+    isDoOnly: false,
+    decisionIds: ['annunciationAndJosephAfterEaster'],
+  },
+  'transfer.t12-joseph-impeded': {
+    summary: 'S. Joseph empêché : transféré au {key}.',
+    citations: cr('96', '97', '98'),
+    doSource: [transferTables('322.txt à 326.txt, 402, 409, 416, 423', '03-19')],
+    isDoOnly: false,
+    decisionIds: ['annunciationAndJosephAfterEaster'],
+  },
+  'transfer.t13-joseph-worker-impeded': {
+    summary: 'S. Joseph artisan empêché : transféré au {key} (05-01r).',
+    citations: cr('96'),
+    doSource: [transferTables('323.txt, 424.txt, 425.txt', '05-01r')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t14-john-baptist-impeded': {
+    summary: 'Nativité de S. Jean-Baptiste empêchée : transférée au {key}, vigile omise.',
+    citations: cr('33', '96', '97'),
+    doSource: [transferTables('417.txt, 425.txt', 'l. 16-18, 27-30')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t15-peter-paul-impeded': {
+    summary: 'Ss. Pierre et Paul empêchés : transférés au {key}, vigile omise.',
+    citations: cr('33', '96', '97'),
+    doSource: [transferTables('422.txt', 'l. 28-30')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t16-precious-blood-impeded': {
+    summary: 'Précieux Sang empêché : transféré au {key}.',
+    citations: cr('96'),
+    doSource: [transferTables('424.txt', 'l. 31')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'transfer.t17-mission-sunday': {
+    summary:
+      'Dimanche des Missions un 20 octobre : Commune/Propaganda à la place du sanctoral, dit en mémoire.',
+    citations: [],
+    doSource: [transferTables('f.txt', 'l. 22')],
+    isDoOnly: true,
+    decisionIds: ['missionSundayCollect'],
+  },
+  'transfer.arrival-day-commemorations': {
+    summary: 'Fête transférée : elle efface le calendrier du jour d’arrivée ({files}).',
+    citations: cr('108', '111a'),
+    doSource: hc('l. 222-225'),
+    isDoOnly: false,
+    decisionIds: ['transferArrivalDayCommemorations'],
+  },
+  'transfer.transferred-away': {
+    summary: 'Fête transférée ailleurs : {file} est dite le {destination}.',
+    citations: cr('95', '96'),
+    doSource: [...hc('l. 225-228'), { file: 'Dir', lines: 'l. 233-275' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
+/** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
+const CALENDAR_RULES = {
+  'calendar.leap-year-sanctoral-key': {
+    summary: 'Année bissextile : le 24 février est doublé, S. Matthias le 25 (clé {key}).',
+    citations: [
+      { source: 'CAL', place: 'février' },
+      { source: 'TAB', place: 'bissextile' },
+    ],
+    doSource: [{ file: 'Date', lines: 'l. 252-271' }],
+    isDoOnly: false,
+    decisionIds: ['leapYearFeasts'],
+  },
+  'temporal.twenty-three-sundays-after-pentecost': {
+    summary: 'Année à 23 dimanches après la Pentecôte : le XXIIIe est omis, le XXIVe est dit ({week}).',
+    citations: cr('18'),
+    doSource: [{ file: 'Date', lines: 'l. 69-71' }],
+    isDoOnly: false,
+    decisionIds: ['twentyThreeSundaysAfterPentecost'],
+  },
+  'temporal.substitution': {
+    summary: 'Fichier du temporal de 1960 : {from} est remplacé par {to}.',
+    citations: [],
+    doSource: [...hc('l. 146-156'), { file: 'Tabulae/Tempora/Generale.txt', lines: '' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'officestring.advent-feria': {
+    summary: 'Férie de l’Avent du 17 au 23 décembre : IIe classe (rang 4.9).',
+    citations: cr('24'),
+    doSource: [{ file: 'SS', lines: 'l. 877-879' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'officestring.month-week': {
+    summary: 'Férie ou dimanche d’août à novembre : semaine {monthWeek} du mois au titre, et ses sections.',
+    citations: cr('19'),
+    doSource: [{ file: 'SS', lines: 'l. 885-915' }],
+    isDoOnly: false,
+    decisionIds: ['septemberEmberDays'],
+  },
+  'sanctoral.leap-year-matthias-guard': {
+    summary: 'Année bissextile, 22 et 23 février : la vigile de S. Matthias n’est pas dite deux fois.',
+    citations: [],
+    doSource: hc('l. 231-235'),
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'sanctoral.lent-octave-removed': {
+    summary: 'Jour d’octave en Carême : il est ôté, la commémoraison suivante prend sa place ({file}).',
+    citations: [],
+    doSource: hc('l. 251-266'),
+    isDoOnly: true,
+    decisionIds: [],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Les règles, par `RuleId`. */
 export const RULE_CATALOGUE = {
@@ -212,6 +421,8 @@ export const RULE_CATALOGUE = {
     isDoOnly: false,
     decisionIds: [],
   },
+  ...TRANSFER_RULES,
+  ...CALENDAR_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */
