@@ -113,6 +113,11 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   (réponse du propriétaire à R1, 4 décembre 2026). Base publique au schéma 2 : empreinte
   `sha256:836bc43e…` ; textes et calendrier identiques à ceux du lot P04 (non-régression : 0
   `changed`).
+- Copie de Divinum Officium : `web/www/horas/horas.dialog`, `horas.setup`, `web/www/missa/missa.dialog`
+  et `missa.setup` ajoutés aux chemins publics (14,7 Ko, même dépôt, même commit, licence MIT du
+  dépôt ; fichiers de réglages lus par l'oracle, jamais par la base ; téléchargement accepté par le
+  propriétaire le 10 décembre 2026). Leur absence n'avait aucun effet :
+  oracle 2020-2050 recalculé avec les mêmes empreintes, base inchangée.
 
 ### Corrigé
 

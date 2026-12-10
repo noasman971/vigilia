@@ -10,7 +10,11 @@
     "/LICENSE",
     "/README.md",
     "/web/cgi-bin/horas/",
-    "/web/cgi-bin/missa/"
+    "/web/cgi-bin/missa/",
+    "/web/www/horas/horas.dialog",
+    "/web/www/horas/horas.setup",
+    "/web/www/missa/missa.dialog",
+    "/web/www/missa/missa.setup"
   ],
   "privateSparseCheckoutPaths": ["/web/www/missa/Francais/", "/web/www/horas/Francais/"],
   "corpora": [

@@ -259,8 +259,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   (`--output`) plutôt que d'écraser la dernière mesure.
 - **Oracle Perl de DO** (`liturgie:oracle`) : DO parcourt des hachages avec `each`. `run-oracle.ts`
   pose `PERL_HASH_SEED=0` et `PERL_PERTURB_KEYS=0` ; un script lancé à la main sans eux peut donner un
-  autre ordre. La copie partielle n'a ni `.dialog` ni `.setup` : `setupstring` rend alors une section
-  vide, sans avertissement (effet **supposé** nul, `tools/reference/README.md`). Les sorties
+  autre ordre. La copie partielle a `horas.dialog`, `horas.setup`, `missa.dialog` et `missa.setup`
+  depuis le 10 décembre 2026 (accord du propriétaire) ; leur absence n'avait aucun effet sur l'oracle
+  2020-2050 (**mesuré** : mêmes empreintes, `tools/reference/README.md`). Une copie plus ancienne :
+  `npm run contenu:sources` les ajoute. Les sorties
   contiennent des textes (propres) : jamais versionnées, jamais en artefact de CI.
 - **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
   Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,

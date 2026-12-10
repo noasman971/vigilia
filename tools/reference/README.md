@@ -229,22 +229,31 @@ Branches relevées sans effet sur les clés ni sur les 14 sections (relu dans le
 
 L'oracle tourne sur la copie de `npm run contenu:sources` : seulement les dossiers de
 `publicSparseCheckoutPaths` (`packages/content-builder/divinum-officium.json`), plus ceux de
-`privateSparseCheckoutPaths` (le français) après `-- --prive`. Les fichiers
-`web/www/horas/horas.dialog`, `horas.setup`, `web/www/missa/missa.dialog` et `missa.setup` n'y sont
-pas ; les `.ini` de `web/cgi-bin/horas/` et `web/cgi-bin/missa/` y sont. `setupstring` rend alors une
-section vide, sans avertissement. Effet (lu dans le code, **non mesuré**) : `getdialog('communes')`
-est vide, et `$dayname[1]` n'a pas le nom du commun quand le gagnant est « ex » ou « vide » un commun
-(`horascommon.pl`, l. 526-532 et 657-662). Sur le chemin de l'oracle (précédence, Laudes, messe),
-`$dayname[1]` n'est lu que par des recherches de mots : « duplex » (`horascommon.pl`, l. 1740-1742),
-« Vigilia » (l. 1836 ; `specials/orationes.pl`, l. 166), « Feria » de la limite de 1960
-(`propers.pl`, l. 397 ; `orationes.pl`, l. 597), « Doctor » (`SetupString.pl`, l. 242 : le
-sujet « die » des conditions vaut alors « doctorum », avant ses autres valeurs) et le sujet
-« officio » des conditions (l. 30). « die doctorum » et « officio » ne se trouvent, dans les fichiers
-romains lus, que hors des rubriques de 1960 (« officio feriali » : sections « rubrica tridentina » de
-`Psalterium/Special/Major Special.txt`). Le nom manquant ne change donc rien, sauf
-nom de commun contenant l'un de ces mots (**supposé** : aucun). Le vérifier demande les fichiers
-`.dialog` (téléchargement : à demander au propriétaire). Les motifs du sparse-checkout
-entrent dans la clé de cache : une copie avec plus ou moins de dossiers recalcule tout.
+`privateSparseCheckoutPaths` (le français) après `-- --prive`. Les `.ini` de `web/cgi-bin/horas/` et
+`web/cgi-bin/missa/` y sont. Depuis le 10 décembre 2026 (accord du propriétaire), les fichiers
+`web/www/horas/horas.dialog`, `horas.setup`, `web/www/missa/missa.dialog` et `missa.setup` y sont
+aussi (14,7 Ko en tout). Une copie plus ancienne ne les a pas : `npm run contenu:sources` les ajoute
+(réseau).
+
+Sans eux, `setupstring` rendait une section vide, sans avertissement : `getdialog('communes')` était
+vide, et `$dayname[1]` (copie de `$officename[1]`, l. 911) n'avait pas le nom du commun quand le
+gagnant est « ex » ou « vide » un commun (`horascommon.pl`, l. 526-532 et 657-662). Sur le chemin de
+l'oracle (précédence, Laudes, messe), `$dayname[1]` n'est lu que par des recherches de mots : « duplex » (`horascommon.pl`, l.
+1740-1742), « Vigilia » (l. 1836 ; `specials/orationes.pl`, l. 166), « Feria » de la limite de 1960
+(`propers.pl`, l. 397 ; `orationes.pl`, l. 597), « Doctor » (`SetupString.pl`, l. 242 : le sujet
+« die » des conditions vaut alors « doctorum », avant ses autres valeurs) et le sujet « officio » des
+conditions (l. 30). Deux noms de communs contiennent « Doctor » (`C4a`, « Commune Doctorum
+Pontificium », et `C5a`, « Commune Doctoris non Pontificis ») : l'hypothèse « aucun » de la version
+précédente de cette note était fausse. Mais « die doctorum » et « officio » ne se trouvent, dans les
+fichiers romains lus, que hors des rubriques de 1960 (« officio feriali » : sections « rubrica
+tridentina » de `Psalterium/Special/Major Special.txt`).
+
+Effet **mesuré** le 10 décembre 2026 : oracle 2020-2050 avec les propres recalculé avec les quatre
+fichiers ; les 95 sorties ont la même empreinte sha256 qu'avant, et les 34 696 empreintes d'unités
+(`oracle-line-fingerprints.json`) sont identiques. Seuls les motifs de la clé de cache changent.
+`liturgie:comparer -- --check` rend 0 ; la base publique garde la même empreinte (le constructeur ne
+lit pas ces fichiers). Les motifs du sparse-checkout entrent dans la clé de cache : une copie avec
+plus ou moins de dossiers recalcule tout.
 
 ### Sorties (jamais versionnées, jamais en artefact de CI)
 
