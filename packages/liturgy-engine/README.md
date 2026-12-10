@@ -22,11 +22,13 @@ Portés depuis `SetupString.pl` de
 
 Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; règles dans
 `docs/calendrier.md`, « Règles écrites ») : les **dates** (`src/dates/`). Jour civil et domaine
-1583-4099, Pâques (`geteaster`), Ier dimanche de l'Avent (`getadvent`), lettres dominicales (d'après
-`load_transfers`, `Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour
-d'`occurrence`, `horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960),
-clé du sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5.
-La clé `temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`).
+1583-4099, Ier dimanche de l'Avent (`getadvent`), lettres dominicales (d'après `load_transfers`,
+`Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour d'`occurrence`,
+`horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960), clé du
+sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5. La clé
+`temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`). Pâques n'est pas portée :
+algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
+licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
 
 Code de Vigilia, rien de porté :
 
@@ -76,14 +78,14 @@ même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${d
 | `parseCivilDate(text)`, `formatCivilDate(date)`, `createCivilDate(year, month, day)` | Lit « AAAA-MM-JJ » ; écrit une date ; crée une date contrôlée. `RangeError` si la forme est autre, si la date n'existe pas ou est hors de 1583-4099. |
 | `FIRST_SUPPORTED_YEAR`, `LAST_SUPPORTED_YEAR`, `isSupportedCivilDate`, `assertSupportedCivilDate`, `assertSupportedYear` | Domaine accepté (1583 à 4099) et contrôles. |
 | `isLeapYear`, `countDaysInMonth`, `countDaysInYear` | Année bissextile grégorienne (`leapyear`), longueurs. |
-| `computeDayOfWeek(date)`, `computeDayOfYear(date)`, `convertDayOfYearToDate(year, n)` | `day_of_week`, `date_to_ydays`, `ydays_to_date` (contrôlé). |
-| `computeEasterDate(year)` | Pâques (`geteaster`). |
+| `computeDayOfWeek(date)`, `computeDayOfYear(date)`, `convertDayOfYearToDate(year, n)` | `day_of_week`, `date_to_ydays`, `ydays_to_date`. Tous contrôlés : `RangeError` pour une date inexistante ou hors du domaine. |
+| `computeEasterDate(year)` | Pâques, algorithme « anonyme » grégorien (code de Vigilia ; mêmes dates que `geteaster` de DO). |
 | `computeFirstAdventSunday(year)` | Ier dimanche de l'Avent (`getadvent`), du 27 novembre au 3 décembre. |
 | `computeDominicalLetters(year)`, `DominicalLetter`, `DominicalLetters` | Lettres dominicales `{ beforeLeapDay, afterLeapDay }`, de « A » à « G », égales en année commune. |
 | `computeLiturgicalWeek(date, domain)`, `LiturgicalWeek` | Nom de la semaine (`getweek`) : `Adv1`, `Nat02`, `Epi3`, `Quadp2`, `Quad6`, `Pasc0`, `Pent19`, `Pent24` ; à la messe, `PentEpi4` pour un dimanche après l'Épiphanie reporté. |
 | `computeWeekNameAfterOccurrence(date, domain)` | Nom du jour après `occurrence` : `Nat<jour>` sans zéro en janvier avant le 14 (hors `Epi…`). |
 | `describeWeekDay(week, dayOfWeek)`, `computeTemporalKey(date, domain)` | Clé du temporal : `Pent17-3`, `Nat2`, `PentEpi4-0`. |
-| `computeMonthWeek(date)` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. |
+| `computeMonthWeek(date, reading)`, `MonthWeekReading` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. `reading` : option de la décision `monthWeeksOctoberNovember` (semaines omises en octobre et en novembre) : `do` ou `last-weeks-omitted` ; `do` jusqu'au point de décision (phase 5). |
 | `computeSanctoralKey(date)`, `LEAP_DAY_SANCTORAL_KEY` | Clé `MM-JJ` du sanctoral (`get_sday`) : en année bissextile, le 24 février est `02-29`, les 25 à 29 février sont `02-24` à `02-28`. |
 
 ## Exemple
@@ -108,4 +110,5 @@ npm run test -w @vigilia/liturgy-engine
 ## Mentions
 
 Algorithme des conditions, lecture des renvois et substitutions, dates : Divinum Officium, licence
-MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` est du code de Vigilia (MPL-2.0).
+MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
+(`computeEasterDate`) sont du code de Vigilia (MPL-2.0).

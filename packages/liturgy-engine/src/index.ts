@@ -40,6 +40,7 @@ export {
 } from './dates/liturgical-week.ts';
 export type { LiturgicalWeek } from './dates/liturgical-week.ts';
 export { computeMonthWeek } from './dates/month-week.ts';
+export type { MonthWeekReading } from './dates/month-week.ts';
 export { LEAP_DAY_SANCTORAL_KEY, computeSanctoralKey } from './dates/sanctoral-day.ts';
 export { escapeFixedLine, escapeFixedText, isAlteredByConditions, LINE_ESCAPE } from './text/escapes.ts';
 export {

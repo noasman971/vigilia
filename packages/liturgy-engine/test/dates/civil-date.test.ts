@@ -116,4 +116,13 @@ describe('jour de l’année (date_to_ydays, ydays_to_date)', () => {
     expect(() => convertDayOfYearToDate(2026, 0)).toThrow(RangeError);
     expect(convertDayOfYearToDate(2024, 366)).toEqual({ year: 2024, month: 12, day: 31 });
   });
+
+  test('date inexistante ou hors du domaine refusée', () => {
+    expect(() => computeDayOfYear({ year: 2026, month: 2, day: 29 })).toThrow(RangeError);
+    expect(() => computeDayOfYear({ year: 2026, month: 2, day: 30 })).toThrow(RangeError);
+    expect(() => computeDayOfYear({ year: 2026, month: 4, day: 31 })).toThrow(RangeError);
+    expect(() => computeDayOfYear({ year: 2026, month: 13, day: 1 })).toThrow(RangeError);
+    expect(() => computeDayOfYear({ year: 1500, month: 3, day: 1 })).toThrow(RangeError);
+    expect(computeDayOfYear({ year: 2024, month: 2, day: 29 })).toBe(60);
+  });
 });

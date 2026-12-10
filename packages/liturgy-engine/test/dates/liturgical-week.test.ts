@@ -81,7 +81,7 @@ describe('nom de getweek et nom du jour (hc l. 906)', () => {
     expect(computeLiturgicalWeek(parseCivilDate('2026-12-25'), 'horas')).toBe('Nat25');
   });
 
-  test('describeWeekDay : forme de $tday (hc l. 136)', () => {
+  test('describeWeekDay : forme de $tday (hc l. 141)', () => {
     expect(describeWeekDay('Nat02', 5)).toBe('Nat02');
     expect(describeWeekDay('Pent17', 3)).toBe('Pent17-3');
   });

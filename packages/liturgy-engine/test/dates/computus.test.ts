@@ -4,9 +4,11 @@ import {
   FIRST_SUPPORTED_YEAR,
   LAST_SUPPORTED_YEAR,
   computeDayOfWeek,
+  computeDayOfYear,
   computeDominicalLetters,
   computeEasterDate,
   computeFirstAdventSunday,
+  computeSanctoralKey,
   formatCivilDate,
   isLeapYear,
   type CivilDate,
@@ -14,7 +16,8 @@ import {
 
 /**
  * Pâques de 2020 à 2050, écrites en dur. Retrouvées dans l'oracle de DO (jour `Pasc0-0` de l'office,
- * sorties du 10 décembre 2026) : 31 sur 31.
+ * sorties du 10 décembre 2026) : 31 sur 31. De 1583 à 4099, l'égalité avec `geteaster` de DO a été
+ * vérifiée par un script jetable (`docs/fidelite.md`) : aucune formule de DO n'est gardée ici.
  */
 // prettier-ignore
 const EASTER_2020_2050 = [
@@ -25,23 +28,22 @@ const EASTER_2020_2050 = [
   '2048-04-05', '2049-04-18', '2050-04-10',
 ];
 
-/** Second algorithme : algorithme « anonyme » grégorien (Meeus, Jones, Butcher). */
-function computeAnonymousGregorianEaster(year: number): CivilDate {
+/**
+ * Second algorithme, indépendant du premier (algorithme « anonyme » du moteur) : formule de Gauss
+ * avec la correction de Lichtenberg (1997). Noms de la formule publiée.
+ */
+function computeGaussEaster(year: number): CivilDate {
+  const k = Math.floor(year / 100);
+  const m = 15 + Math.floor((3 * k + 3) / 4) - Math.floor((8 * k + 13) / 25);
+  const s = 2 - Math.floor((3 * k + 3) / 4);
   const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return { year, month, day };
+  const d = (19 * a + m) % 30;
+  const r = Math.floor((d + Math.floor(a / 11)) / 29);
+  const og = 21 + d - r;
+  const sz = 7 - ((year + Math.floor(year / 4) + s) % 7);
+  const oe = 7 - ((og - sz) % 7);
+  const os = og + oe;
+  return os > 31 ? { year, month: 4, day: os - 31 } : { year, month: 3, day: os };
 }
 
 function listSupportedYears(): number[] {
@@ -49,16 +51,16 @@ function listSupportedYears(): number[] {
   return Array.from({ length: count }, (_, index) => FIRST_SUPPORTED_YEAR + index);
 }
 
-describe('Pâques (geteaster, Date l. 90-105)', () => {
+describe('Pâques (algorithme « anonyme » ; DO : geteaster, Date l. 90-105, oracle seulement)', () => {
   test('2020 à 2050, en dur', () => {
     const computed = EASTER_2020_2050.map((_, index) => formatCivilDate(computeEasterDate(2020 + index)));
     expect(computed).toEqual(EASTER_2020_2050);
   });
 
-  test('1583 à 4099 : égale au second algorithme, un dimanche du 22 mars au 25 avril', () => {
+  test('1583 à 4099 : égale au second algorithme (Gauss), un dimanche du 22 mars au 25 avril', () => {
     for (const year of listSupportedYears()) {
       const easter = computeEasterDate(year);
-      expect(easter, String(year)).toEqual(computeAnonymousGregorianEaster(year));
+      expect(easter, String(year)).toEqual(computeGaussEaster(year));
       expect(computeDayOfWeek(easter), String(year)).toBe(0);
       const monthDay = easter.month * 100 + easter.day;
       expect(monthDay >= 322 && monthDay <= 425, String(year)).toBe(true);
@@ -112,5 +114,19 @@ describe('lettres dominicales (load_transfers, Dir l. 140-161)', () => {
         afterLeapDay: letters[afterIndex],
       });
     }
+  });
+
+  test('2024 : la seconde lettre vaut à partir de S. Matthias (dimanche 25 février, clé 02-24)', () => {
+    // Lettre d'une clé du sanctoral : rang du jour dans une année commune (A le 1er janvier).
+    const letterOfKey = (key: string) => {
+      const [month, day] = key.split('-').map(Number) as [number, number];
+      return 'ABCDEFG'[(computeDayOfYear({ year: 2023, month, day }) - 1) % 7];
+    };
+    const letters = computeDominicalLetters(2024);
+    expect(computeDayOfWeek({ year: 2024, month: 2, day: 18 })).toBe(0);
+    expect(letterOfKey(computeSanctoralKey({ year: 2024, month: 2, day: 18 }))).toBe(letters.beforeLeapDay);
+    expect(computeDayOfWeek({ year: 2024, month: 2, day: 25 })).toBe(0);
+    expect(computeSanctoralKey({ year: 2024, month: 2, day: 25 })).toBe('02-24');
+    expect(letterOfKey('02-24')).toBe(letters.afterLeapDay);
   });
 });

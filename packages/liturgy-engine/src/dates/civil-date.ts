@@ -127,13 +127,20 @@ export function formatCivilDate(date: CivilDate): string {
   return `${pad(date.year, 4)}-${pad(date.month, 2)}-${pad(date.day, 2)}`;
 }
 
+/** Jour de l'année d'une date déjà contrôlée (`date_to_ydays`, `Date` l. 166-173). */
+function countDayOfYear(date: CivilDate): number {
+  const daysBefore = DAYS_BEFORE_MONTH[date.month - 1] ?? 0;
+  return daysBefore + date.day + (date.month > 2 && isLeapYear(date.year) ? 1 : 0);
+}
+
 /**
  * Jour de l'année, de 1 à 366 (`date_to_ydays`, `Date` l. 166-173).
  * @param date Date acceptée.
+ * @throws RangeError si la date n'est pas acceptée.
  */
 export function computeDayOfYear(date: CivilDate): number {
-  const daysBefore = DAYS_BEFORE_MONTH[date.month - 1] ?? 0;
-  return daysBefore + date.day + (date.month > 2 && isLeapYear(date.year) ? 1 : 0);
+  assertSupportedCivilDate(date);
+  return countDayOfYear(date);
 }
 
 /**
@@ -170,6 +177,6 @@ export function computeDayOfWeek(date: CivilDate): DayOfWeek {
     Math.trunc(previous / 100) +
     Math.trunc(previous / 400) -
     1 +
-    computeDayOfYear(date);
+    countDayOfYear(date);
   return (days % 7) as DayOfWeek;
 }
