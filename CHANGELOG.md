@@ -61,7 +61,9 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   de l'oracle jusqu'au lot P12 (seules les familles admises se comparent à la messe).
 - Registre : entrée `monthWeeksOctoberNovember` (phase 5, question ouverte, réglage `do`) ; les
   semaines omises en octobre et en novembre selon DO et selon CR n. 19 et 225 lus à la lettre
-  divergent sur 889 jours de 2020-2050 ; `computeMonthWeek` rend les deux.
+  divergent sur 889 jours de 2020-2050 ; `computeMonthWeek` rend les deux. Effet en phase 2 : le
+  titre de l'office et celui de la messe (276 jours chacun), que le point de décision (phase 5)
+  couvrira ensemble.
 
 ### Modifié
 

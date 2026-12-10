@@ -105,7 +105,7 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 | # | Sujet | Référence (numéros à vérifier) | Divinum Officium | Phase |
 |---|---|---|---|---|
 | 1 | Date de Pâques | — (comput grégorien) | `Date.pm`, `geteaster` (oracle seulement : le moteur a son propre algorithme, lot P07) | 2 |
-| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : lot qui les calcule le premier, au plus tôt P10) |
+| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : lot P09, le premier qui teste un temps) |
 | 3 | Dimanches après l'Épiphanie et après la Pentecôte reportés | CR n. 18 | `getweek` (`PentEpi` à la messe) ; `Stransfer` pour l'Écriture (phase 5) | 2 |
 | 4 | Fêtes fixes du calendrier général | CAL ; VAR | `Kalendaria/1960.txt` et ses bases ; déjà dans `calendar_entries` (rang brut, pas la classe ; `01-00` placé par T1) ; clé du sanctoral `get_sday` | 2 |
 | 5 | Classes des jours et tableau des préséances | CR n. 91 ; TAB | `horascommon.pl`, `occurrence` (échelle numérique de `[Rank]`), `rankname` ; libellés de `Psalterium/Comment` | 2 |
@@ -184,10 +184,12 @@ gardent l'avis MIT en tête de leur fichier (`THIRD_PARTY_LICENSES.md`).
 
 Cette section donne les **noms de semaine de DO**, qui choisissent les fichiers du temporal. Ces noms
 ne sont pas les temps liturgiques. Les bornes des temps (CR n. 71-77, à vérifier) ne sont pas écrites
-ici : le lot qui les calcule le premier les écrira (au plus tôt P10 ; « Plan des règles à écrire »,
-règle 2). Deux exemples d'écart entre nom et temps : le mercredi des Cendres est dans `Quadp3`, alors
-que le Carême commence à ses Matines (n. 74) ; `Epi1` peut commencer le 7 janvier, alors que le temps
-de Noël dure jusqu'au 13 inclus (n. 72), et le temps « per annum » commence le 14 (n. 77).
+ici : le lot P09 les écrira, avant son code (« Plan des règles à écrire », règle 2). C'est le premier
+lot qui teste un temps : octaves ôtées en Carême (`hc` l. 253-254, sanctoral), féries de l'Avent
+après le 16 décembre (`SS` l. 877, `officestring`). Deux exemples d'écart entre nom et temps : le
+mercredi des Cendres est dans `Quadp3`, alors que le Carême commence à ses Matines (n. 74) ; `Epi1`
+peut commencer le 7 janvier, alors que le temps de Noël dure jusqu'au 13 inclus (n. 72), et le temps
+« per annum » commence le 14 (n. 77).
 
 Nom de la semaine d'un jour, port de `getweek` (`Date` l. 18-78) pour le jour même. Le paramètre
 « lendemain » (`$tomorrow`, Vêpres et Complies) n'est pas porté : la concurrence est en phase 5.
@@ -252,11 +254,17 @@ réglage `do`). Deux lectures, calculées toutes deux par `computeMonthWeek` :
   dimanche de l'Avent sont omises (n. 225, rubriques du bréviaire), donc les dernières.
 
 Les deux lectures diffèrent sur 889 jours de 2020-2050, chaque année (238 du mois liturgique
-d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches et des féries (clé
-`title`, informative) ; en phase 5 : les leçons de Matines. La messe n'est pas touchée
-(`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). Le propre du temps du bréviaire de
-référence peut porter une rubrique particulière : d'où la lecture non explicite, le réglage `do` et la
-question au propriétaire.
+d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches et des féries, à
+l'office **et à la messe** (clés `horas.title` et `missa.title`, informatives ; 276 jours chacune en
+2020-2050, ceux dont le titre porte la semaine). `officestring` ajoute en effet la semaine et le mois
+(« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
+commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
+leçons de Matines. Les textes de la messe ne sont pas
+touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). Le point de décision (phase 5)
+couvre les leçons et les deux titres : le titre de la messe suit la même option que celui de
+l'office, et un écart de la passe des réglages est attribué à la décision. D'ici là, les deux titres
+suivent l'option `do`. Le propre du temps du bréviaire de référence peut porter une rubrique
+particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
 
 `officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
 Septembris », sections de `Tempora/<mois><semaine>-<jour>`). Les Quatre-Temps de septembre en
@@ -400,7 +408,7 @@ ouverte » pour une lecture non explicite.
 | `firstClassOctaveDaysConcurrence` | D, phase 5 | Jours des octaves de Ire classe en concurrence ? | CR n. 13, 76c, 77, 105 | Non étudié | DO, question ouverte |
 | `allSoulsFirstVespers` | D, phase 5 | Défunts : début à Matines ? | — (numéros du bréviaire à relever en phase 5) | Oui, avec un doute dans le code (`hc` l. 307-311) | DO, question ouverte |
 | `immaculateConceptionVespers` | D, phase 5 | Immaculée et IIe dimanche de l'Avent : Vêpres ? | CR n. 15, 104, 105, 112a | Branches propres (`hc` l. 495, 1213-1214, 1234-1235) ; ex. 2025-12-07 | DO, question ouverte |
-| `monthWeeksOctoberNovember` | D, phase 5 | Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises ? | CR n. 19, 225 | Octobre sans IIIe semaine (premier dimanche du 4 au 7), novembre compté depuis l'Avent (`Date.pm` l. 230-244) ; 889 jours ; titre en phase 2 | DO, question ouverte |
+| `monthWeeksOctoberNovember` | D, phase 5 | Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises ? | CR n. 19, 225 | Octobre sans IIIe semaine (premier dimanche du 4 au 7), novembre compté depuis l'Avent (`Date.pm` l. 230-244) ; 889 jours ; en phase 2, titres de l'office et de la messe (276 jours chacun) | DO, question ouverte |
 | `laudesOnlyCommemorationsDisplay` | A, phase 3 | Mémoire « ad Laudes tantum » à l'écran ? | — | En-tête de DO (`hc` l. 547-548) | DO, question ouverte |
 | `sungMassCommemorations` | D, hors phase | Messe chantée : quelles mémoires ? | CR n. 111a, 434 | Toutes ôtées (`pr` l. 257-258) | `privileged-only`, à valider (sans effet en phase 2 : messe basse seulement) |
 | `condition196WithoutSubject` | D, propre local | Sens de « (196) » sans sujet ? | — | `horas/Sancti/Brasilia/07-09-ReginaPacis` | DO, question ouverte |
@@ -468,7 +476,8 @@ l'édition latine (ADR 0008, « Décisions du propriétaire »).
 Reste :
 
 - Valider, point par point, les 28 lectures écrites appliquées à titre provisoire ; répondre aux
-  26 questions ouvertes du registre (ADR 0008, « Points laissés au propriétaire »).
+  27 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
+  omises en octobre et en novembre ; ADR 0008, « Points laissés au propriétaire »).
 - Quelle édition latine des *Rubricæ generales* sert de référence (Q-E1) ? Les numéros restent « à
   vérifier » jusque-là.
 - Quelle source pour les normes du jeûne et de l'abstinence (discipline actuelle, et discipline de

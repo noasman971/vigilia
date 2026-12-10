@@ -967,7 +967,10 @@ Fait au lot P07 (10 décembre 2026), règles dans `docs/calendrier.md` (« Règl
   - Semaines omises en octobre et en novembre (`monthday`, `Date` l. 230-244) : question nouvelle,
     entrée `monthWeeksOctoberNovember` du registre (phase 5, `pending`, réglage `do`). DO s'écarte
     d'une lecture littérale des CR n. 19 et 225 sur 889 jours de 2020-2050. `computeMonthWeek` rend
-    les deux options ; le point de décision se branche en phase 5.
+    les deux options ; le point de décision se branche en phase 5. Il couvre les leçons de Matines et
+    les deux titres : `officestring` ajoute la semaine et le mois à la ligne de rang de l'office comme
+    de la messe (`SS` l. 909 ; gagnant lu dans `precedence`, `hc` l. 1763, commun aux deux domaines),
+    d'où 276 jours de titre changé dans chaque domaine en 2020-2050 (seconde relecture de P07).
   - `computeDayOfYear` refuse une date inexistante ou hors du domaine, comme les autres fonctions.
 
 ### 5.2 Transferts
@@ -1292,7 +1295,8 @@ Décision du propriétaire (4 décembre 2026) : **A**. Application :
 
 - les 28 entrées à lecture explicite sont `provisional`, réglées sur `writtenRubricsOption` : 17 sur
   une option autre que `do`, 11 sur `do` (le Code y dit la même chose que DO) ;
-- les 26 autres sont `pending`, réglées sur `do` ;
+- les 26 autres (27 depuis la correction de P07 : `monthWeeksOctoberNovember`) sont `pending`, réglées
+  sur `do` ;
 - aujourd'hui, `current` donne donc les mêmes options que `written-rubrics`. Elles se sépareront quand
   le propriétaire refusera une lecture, ou choisira une option pour une entrée non explicite ;
 - chaque écart avec DO qui vient d'un de ces réglages est attribué à sa décision et compté

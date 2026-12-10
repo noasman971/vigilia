@@ -584,6 +584,12 @@ registre).
   `monthWeeksOctoberNovember`, phase 5) s'en écarte sur 889 jours de 2020-2050 (test sans base). Un
   écart dû à cette option sera attribué à la décision quand son point sera branché (phase 5), jamais
   classé.
+- Seconde relecture de P07 (10 décembre 2026) : un script jetable a relu les titres de l'oracle qui
+  portent la semaine du mois. 2 412 lignes (1 206 de l'office, 1 206 de la messe, toutes à gagnant du
+  temporal ; dont 79 messes `PentEpi<n>` que le contrôle précédent ne lisait pas), 0 désaccord avec
+  l'option `do` de `computeMonthWeek`. L'option `last-weeks-omitted` changerait le titre de 276 jours
+  dans chaque domaine (les mêmes jours) : les clés informatives `horas.title` et `missa.title`
+  (**vérifié**). Le point de décision (phase 5) couvre donc les deux titres.
 
 ## Contrôles en place
 
