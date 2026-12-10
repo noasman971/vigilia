@@ -349,7 +349,8 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    lot P07, `liturgie:comparer` prend le côté du moteur (`engine-vigilia-side.ts`) : clé `temporal`
    calculée par `@vigilia/liturgy-engine`, numéros de messe repris de l'oracle (`borrowsMassNumbers` ;
    le comparateur les passe à `planMass`) jusqu'au lot P12. Avec ce côté, une famille de la messe
-   autre que `missa.temporal` rend la comparaison impossible (code 2).
+   hors de `FAMILIES_WITH_BORROWED_MASS_NUMBERS` (`vigilia-side.ts` ; lot P07 : `missa.temporal`
+   seule ; le lot P11 peut y ajouter `missa.commemorations`) rend la comparaison impossible (code 2).
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

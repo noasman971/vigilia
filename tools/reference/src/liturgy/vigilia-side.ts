@@ -76,11 +76,21 @@ export type VigiliaSide = {
   composeMass(date: string, massNumber: number, settings: VigiliaSettings): VigiliaProperTexts;
   /**
    * Vrai si `planMass` reprend les numéros de messe de l'oracle au lieu de les calculer (lot P07 : le
-   * nombre de messes dépend du gagnant, calculé au lot P12). Seule `missa.temporal` peut alors être
-   * active : une autre famille de la messe dépend de la messe elle-même.
+   * nombre de messes dépend du gagnant, calculé au lot P12). Seules les familles de
+   * `FAMILIES_WITH_BORROWED_MASS_NUMBERS` peuvent alors être actives à la messe.
    */
   borrowsMassNumbers?: boolean;
 };
+
+/**
+ * Familles de la messe admises quand le côté emprunte les numéros de messe de l'oracle (ADR 0008,
+ * section 8.3). Les autres dépendent de la messe elle-même (gagnant, nombre de messes : lot P12).
+ * Lot P07 : `missa.temporal`. Le lot P11 y ajoute `missa.commemorations` s'il active
+ * `mass.<n>.commemorations` avant le lot P12 ; le lot P12 retire l'emprunt, et cette liste avec lui.
+ */
+export const FAMILIES_WITH_BORROWED_MASS_NUMBERS: ReadonlySet<KeyFamily> = new Set<KeyFamily>([
+  'missa.temporal',
+]);
 
 /**
  * Adaptateur d'amorçage (lot P02) : le moteur ne calcule encore rien. Aucune clé, aucune messe, aucun
@@ -123,15 +133,19 @@ function readActiveValue(
 }
 
 /**
- * Refuse une famille de la messe autre que `missa.temporal` quand le côté emprunte les numéros de messe.
+ * Refuse une famille de la messe hors de `FAMILIES_WITH_BORROWED_MASS_NUMBERS` quand le côté emprunte
+ * les numéros de messe.
  * @throws Error si la comparaison n'a pas de sens.
  */
 function assertMassNumbersComparable(side: VigiliaSide, active: ReadonlySet<KeyFamily>): void {
   if (side.borrowsMassNumbers !== true) return;
-  const blocked = [...active].filter((family) => family.startsWith('missa.') && family !== 'missa.temporal');
+  const blocked = [...active].filter(
+    (family) => family.startsWith('missa.') && !FAMILIES_WITH_BORROWED_MASS_NUMBERS.has(family),
+  );
   if (blocked.length > 0) {
+    const admitted = [...FAMILIES_WITH_BORROWED_MASS_NUMBERS].join(', ');
     throw new Error(
-      `Côté Vigilia : numéros de messe empruntés à l'oracle, seule missa.temporal se compare (actives : ` +
+      `Côté Vigilia : numéros de messe empruntés à l'oracle, seules ${admitted} se comparent (actives : ` +
         `${blocked.join(', ')}). Le moteur calcule les messes au lot P12.`,
     );
   }
@@ -198,8 +212,8 @@ function collectPropers(
  * @param settings Réglages de la passe.
  * @param active Familles actives.
  * @param referenceMassNumbers Numéros des messes de l'oracle ce jour-là (pour un côté qui les emprunte).
- * @throws Error si une clé active n'est pas rendue, ou si une famille de la messe autre que
- * `missa.temporal` est active avec des numéros de messe empruntés.
+ * @throws Error si une clé active n'est pas rendue, ou si une famille de la messe hors de
+ * `FAMILIES_WITH_BORROWED_MASS_NUMBERS` est active avec des numéros de messe empruntés.
  */
 export function collectVigiliaValues(
   side: VigiliaSide,

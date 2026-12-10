@@ -3,7 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import type { KeyFamily } from '../../src/liturgy/comparable-day.ts';
 import { createEngineVigiliaSide } from '../../src/liturgy/engine-vigilia-side.ts';
-import { collectVigiliaValues, type VigiliaSettings } from '../../src/liturgy/vigilia-side.ts';
+import {
+  collectVigiliaValues,
+  FAMILIES_WITH_BORROWED_MASS_NUMBERS,
+  type VigiliaSettings,
+} from '../../src/liturgy/vigilia-side.ts';
 
 const DIVINUM_OFFICIUM: VigiliaSettings = { policy: 'divinum-officium', overrides: {} };
 const TEMPORAL: ReadonlySet<KeyFamily> = new Set(['horas.temporal', 'missa.temporal']);
@@ -35,12 +39,16 @@ describe('createEngineVigiliaSide', () => {
     expect(() => collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, TEMPORAL)).toThrow(/absents/);
   });
 
-  it('refuse une autre famille de la messe : le nombre de messes vient du lot P12', () => {
+  it('refuse une famille de la messe hors de la liste admise : le nombre de messes vient du lot P12', () => {
+    expect([...FAMILIES_WITH_BORROWED_MASS_NUMBERS]).toEqual(['missa.temporal']);
     const side = createEngineVigiliaSide();
     const active: ReadonlySet<KeyFamily> = new Set(['missa.temporal', 'missa.winner']);
     expect(() => collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, active, [1])).toThrow(
       /missa\.winner/,
     );
+    expect(() =>
+      collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['missa.commemorations']), [1]),
+    ).toThrow(/missa\.commemorations/);
     expect(() =>
       collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['horas.winner']), [1]),
     ).toThrow(/clé active non calculée/);

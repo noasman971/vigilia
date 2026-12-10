@@ -4,8 +4,9 @@
  *
  * Lot P07 : seule la clé `temporal` (office et messe) est calculée. Le nombre de messes d'un jour
  * dépend du gagnant (règle « multiple » ou « celebranda aut », lot P12) : d'ici là, ce côté reprend
- * les numéros de messe de l'oracle (`borrowsMassNumbers`), et seule `missa.temporal` peut être active
- * à la messe. Aucune décision n'est consultée par les dates.
+ * les numéros de messe de l'oracle (`borrowsMassNumbers`), et seules les familles de
+ * `FAMILIES_WITH_BORROWED_MASS_NUMBERS` (`vigilia-side.ts`) peuvent être actives à la messe. Aucune
+ * décision n'est consultée par les dates.
  */
 import { computeTemporalKey, parseCivilDate } from '@vigilia/liturgy-engine';
 import type { VigiliaSide } from './vigilia-side.ts';
