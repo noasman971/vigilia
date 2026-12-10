@@ -164,7 +164,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`saturdayOfOurLadyInChristmastide`](#saturdayofourladyinchristmastide) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`christmasOctaveSundayCommemoration`](#christmasoctavesundaycommemoration) | `disagreement` | `2` | `do` | `pending` | 12 |
 | [`transferArrivalDayCommemorations`](#transferarrivaldaycommemorations) | `confirmation` | `2` | `do` | `provisional` | — |
-| [`annunciationAndJosephAfterEaster`](#annunciationandjosephaftereaster) | `disagreement` | `2` | `do` | `pending` | 4 |
+| [`annunciationAndJosephAfterEaster`](#annunciationandjosephaftereaster) | `disagreement` | `2` | `do` | `pending` | 8 |
 | [`holyNamePlacement`](#holynameplacement) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`leapYearFeasts`](#leapyearfeasts) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`twentyThreeSundaysAfterPentecost`](#twentythreesundaysafterpentecost) | `confirmation` | `2` | `do` | `provisional` | — |
@@ -223,7 +223,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quand les rangs de la messe et de l'office diffèrent, lesquels décident du gagnant de la messe ?
 - Règles citées : CR n. 91
-- Comportement de DO : Rangs du domaine missa pour la messe (repli horas). missa/Latin/Tempora/Quad1-2.txt est à 2.1 (Feria major) sans variante 1960 : Ste Françoise Romaine (IIIe classe) gagne la messe, la férie de Carême gagne l'office.
+- Comportement de DO : Rangs du domaine missa pour la messe (repli horas). missa/Latin/Tempora/Quad1-2.txt est à 2.1 (Feria major) sans variante 1960 : Ste Françoise Romaine (IIIe classe) gagne la messe, la férie de Carême gagne l'office. Relevé à la relecture de P09 : missa/Tempora/Adv3-6 (samedi des Quatre-Temps de l'Avent, toujours du 17 au 23 décembre) reste à 2.1, car officestring ne relève pas son titre (SS l. 877-879) ; l'office est à 4.9 (IIe classe, CR n. 24). En 2020-2050, DO rend ces 31 jours le même gagnant, la même classe et les mêmes commémoraisons aux deux domaines (oracle) : aucun gagnant différent de plus. Le rang de la messe compte sous l'option do ; effet sur `disagreesOn` à revoir au lot P10, avec le point de décision.
 - Lignes de DO : `web/www/missa/Latin/Tempora/Quad1-2.txt` l. 4-5
 - Lecture des rubriques : Une férie de Carême (IIIe classe) passe avant une fête de IIIe classe (n. 91, n° 22 avant n° 24) : la messe suit l'office.
 - `readingIsExplicit` : `true`
@@ -378,10 +378,13 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `dates` (4)
-  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
-- `disagreesOn` : `dates` (4)
-  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
+- `appliesOn` : `dates` (8)
+  - Dates : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02,
+    2046-04-03
+- `disagreesOn` : `dates` (8)
+  - Dates : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02,
+    2046-04-03
+  - Note : Les 19 et 25 mars (jours empêchés), seul diffère le jour d'arrivée que le carnet note (transfer.transferred-away). Ajoutés le 10 décembre 2026 (relecture de P09).
 - Notes : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO), ou n. 98 étendu à deux fêtes qui ne tombent pas à des jours successifs (office empêché le premier ; option joseph-first) ? Recommandation : do. N. 96a vise ce cas à la lettre ; n. 98 ne s'y appliquerait que par extension ; DO suit n. 96a. Une recommandation ne tranche rien : readingIsExplicit, writtenRubricsOption, réglage et état ne changent que sur sa réponse. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu. Corrigé le même jour (seconde relecture) : n. 98 était rendu comme s'il visait toute fête transférée à des jours successifs ; il vise des fêtes qui tombent à des jours successifs.
 
 ### holyNamePlacement
@@ -421,8 +424,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (8)
-  - Note : 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048.
+- `appliesOn` : `measured` (48)
+  - Note : Du 24 au 29 février des années bissextiles, 6 jours par an : 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048. Corrigé le 10 décembre 2026 (relecture de P09) : 8 comptait des années.
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -442,8 +445,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (1)
-  - Note : 2038.
+- `appliesOn` : `measured` (7)
+  - Note : Semaine du XXIVe dimanche de 2038, du 21 au 27 novembre. Corrigé le 10 décembre 2026 (relecture de P09) : 1 comptait des années.
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -463,8 +466,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (31)
-  - Note : Chaque année ; exemple 2026-09-23.
+- `appliesOn` : `measured` (93)
+  - Note : Mercredi, vendredi et samedi des Quatre-Temps, chaque année ; exemple 2026-09-23. Corrigé le 10 décembre 2026 (relecture de P09) : 31 comptait des années.
 - `disagreesOn` : `null`
 - Notes : Réponses possibles : confirmer DO (option do : mercredi du 18 au 24 septembre) ; ou une autre date, si le missel de référence en donne une (aucune n'est relevée à ce jour). Recommandation : confirmer DO. YP donne la même date, et DO compte en 1960 le premier dimanche de septembre comme n. 19 (du 1er au 7 : `Date` l. 210-211, style moderne pour « 196 », `SS` l. 885). À revoir avec le missel de référence (question de la spécification).
 

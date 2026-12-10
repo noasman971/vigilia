@@ -188,9 +188,9 @@ const TRANSFER_RULES = {
   'transfer.transferred-away': {
     summary: 'Fête transférée ailleurs : {file} est dite le {destination}.',
     citations: cr('95', '96'),
-    doSource: [...hc('l. 225-228'), { file: 'Dir', lines: 'l. 233-275' }],
+    doSource: [...hc('l. 225-228'), { file: 'Dir', lines: 'l. 233-290' }],
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['annunciationAndJosephAfterEaster'],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 

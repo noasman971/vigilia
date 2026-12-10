@@ -72,8 +72,10 @@ function recordSanctoralSteps(recorder: ExplanationRecorder, sanctoral: Sanctora
     recordStep(recorder, 'transfer.arrival-day-commemorations', { files }, sanctoral.arrivalDecision);
   }
   const away = sanctoral.transferredAway;
-  if (away !== null)
-    recordStep(recorder, 'transfer.transferred-away', { file: away.file, destination: away.destination });
+  if (away !== null) {
+    const parameters = { file: away.file, destination: away.destination };
+    recordStep(recorder, 'transfer.transferred-away', parameters, away.decision);
+  }
   if (sanctoral.isLeapYearGuardApplied) recordStep(recorder, 'sanctoral.leap-year-matthias-guard', {});
   if (sanctoral.lentOctaveRemoved !== null) {
     recordStep(recorder, 'sanctoral.lent-octave-removed', { file: sanctoral.lentOctaveRemoved });

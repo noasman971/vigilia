@@ -17,7 +17,7 @@ import { computeSanctoralKey } from '../dates/sanctoral-day.ts';
 import { isLatinFile } from '../data/domain-fallback.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { confirmWithTrace } from './calendar-decisions.ts';
-import { findTransferDestination, type DayTransfer } from './day-transfers.ts';
+import { findDayTransferDestination, type DayTransfer, type TransferDestination } from './day-transfers.ts';
 import { REMOVAL_TRANSFER_VALUES } from './special-files.ts';
 import { readOfficeHeaders, type OfficeHeaders, type OfficeStringInput } from './office-string.ts';
 import type { TemporalCandidate } from './temporal.ts';
@@ -38,8 +38,11 @@ export type SanctoralCandidate = {
   readonly isFromTransfer: boolean;
   /** Trace de `transferArrivalDayCommemorations` si une fête transférée efface le calendrier du jour. */
   readonly arrivalDecision: AppliedDecision | null;
-  /** Fichier du calendrier transféré ailleurs (`$transfered`) et sa clé d'arrivée, ou `null`. */
-  readonly transferredAway: { readonly file: FileId; readonly destination: string } | null;
+  /**
+   * Fichier du calendrier transféré ailleurs (`$transfered`), sa clé d'arrivée et la trace
+   * d'`annunciationAndJosephAfterEaster` si elle l'a choisie ; ou `null`.
+   */
+  readonly transferredAway: ({ readonly file: FileId } & TransferDestination) | null;
   /** Vrai si la garde de S. Matthias (année bissextile, 22 et 23 février) a changé le fichier. */
   readonly isLeapYearGuardApplied: boolean;
   /** Fichier d'une octave ôtée en Carême (l. 251-266), ou `null`. */
@@ -103,9 +106,9 @@ function chooseSanctoral(
     return { ...none, ...chosen, isFromTransfer: true, arrivalDecision: arrival };
   }
   const [first = null, ...rest] = calendar;
-  const destination = first === null ? null : findTransferDestination(first, transfer.yearTable);
-  if (first !== null && destination !== null) {
-    return { ...none, file: null, commemorations: rest, transferredAway: { file: first, destination } };
+  const away = first === null ? null : findDayTransferDestination(first, transfer, input.decisions);
+  if (first !== null && away !== null) {
+    return { ...none, file: null, commemorations: rest, transferredAway: { file: first, ...away } };
   }
   return { ...none, file: first, commemorations: rest };
 }

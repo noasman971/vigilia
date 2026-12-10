@@ -6,6 +6,7 @@ import {
   computeTransferTable,
   describeTransferYear,
   DIVINUM_OFFICIUM_TRANSFER_CHOICES,
+  findDayTransferDestination,
   findTransferDestination,
   isMissionSunday,
   listAppliedDecisions,
@@ -27,7 +28,7 @@ describe('listTransferFiles (hc l. 106-115)', () => {
   });
 });
 
-describe('findTransferDestination (transfered, Dir l. 233-275)', () => {
+describe('findTransferDestination (transfered, Dir l. 233-290)', () => {
   it('fête transférée ailleurs : la clé d’arrivée', () => {
     expect(findTransferDestination('Sancti/03-25', tableOf(2035))).toBe('04-02');
     expect(findTransferDestination('Sancti/03-19', tableOf(2035))).toBe('04-03');
@@ -38,6 +39,30 @@ describe('findTransferDestination (transfered, Dir l. 233-275)', () => {
     expect(findTransferDestination('Sancti/08-06', tableOf(2023))).toBeNull();
     expect(findTransferDestination('Sancti/01-01', tableOf(2026))).toBeNull();
     expect(findTransferDestination('Tempora/Nat2-0', tableOf(2026))).toBeNull();
+  });
+});
+
+describe('findDayTransferDestination', () => {
+  it('2035 : les deux options donnent deux jours, la décision choisit et laisse sa trace', () => {
+    const context = createDecisionContext();
+    const transfer = computeDayTransfer(parseCivilDate('2035-03-19'), context);
+    const away = findDayTransferDestination('Sancti/03-19', transfer, context);
+    expect(away).toMatchObject({ destination: '04-03', decision: { option: 'do', optionsDisagree: true } });
+    const josephFirst = createDecisionContext('divinum-officium', {
+      annunciationAndJosephAfterEaster: 'joseph-first',
+    });
+    expect(findDayTransferDestination('Sancti/03-19', transfer, josephFirst)?.destination).toBe('04-02');
+  });
+
+  it('même jour sous les deux options, ou pas de transfert : aucune décision', () => {
+    const context = createDecisionContext();
+    const transfer = computeDayTransfer(parseCivilDate('2022-06-24'), context);
+    expect(findDayTransferDestination('Sancti/06-24', transfer, context)).toEqual({
+      destination: '06-25',
+      decision: null,
+    });
+    expect(findDayTransferDestination('Sancti/07-07', transfer, context)).toBeNull();
+    expect(listAppliedDecisions(context.recorder)).toEqual([]);
   });
 });
 

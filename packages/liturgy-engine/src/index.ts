@@ -146,11 +146,18 @@ export type {
 } from './calendar/transfer-rules.ts';
 export {
   computeDayTransfer,
+  findDayTransferDestination,
   findTransferDestination,
   isMissionSunday,
   listTransferFiles,
 } from './calendar/day-transfers.ts';
-export type { DayTransfer, MissionSundayCollect, MissionSundayOutcome } from './calendar/day-transfers.ts';
+export type {
+  DayTransfer,
+  DestinationTables,
+  MissionSundayCollect,
+  MissionSundayOutcome,
+  TransferDestination,
+} from './calendar/day-transfers.ts';
 export { findTemporalSubstitution } from './calendar/temporal-substitutions.ts';
 export {
   computeOfficeMonthWeek,

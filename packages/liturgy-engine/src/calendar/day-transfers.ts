@@ -51,12 +51,28 @@ export type DayTransfer = {
   readonly sanctoralFile: FileId | null;
   /** Commémoraisons nommées par la ligne (après « ~ »). */
   readonly commemorations: readonly FileId[];
-  /** Table de l'année, pour `findTransferDestination`. */
-  readonly yearTable: TransferTable;
+  /** Tables de l'année, pour `findDayTransferDestination`. */
+  readonly yearTables: DestinationTables;
   /** Dimanche des Missions : issue de `missionSundayCollect` ; sinon `null`. */
   readonly missionSunday: MissionSundayOutcome | null;
   /** Trace de `missionSundayCollect`, ou `null`. */
   readonly missionSundayDecision: AppliedDecision | null;
+};
+
+/**
+ * Tables de l'année sous chaque option d'`annunciationAndJosephAfterEaster`, la seule décision qui change
+ * une destination : la ligne T17 (option `do` de `missionSundayCollect`) a pour valeur
+ * `../Commune/Propaganda`, qu'aucun fichier du calendrier ni du temporal ne nomme (vérifié sur
+ * 2020-2050 à la relecture de P09).
+ */
+export type DestinationTables = { readonly do: TransferTable; readonly josephFirst: TransferTable };
+
+/** Jour où est dit un office transféré ailleurs, et la trace de la décision qui l'a choisi. */
+export type TransferDestination = {
+  /** Clé du sanctoral du jour d'arrivée. */
+  readonly destination: string;
+  /** Trace d'`annunciationAndJosephAfterEaster` si ses options donnent deux jours, sinon `null`. */
+  readonly decision: AppliedDecision | null;
 };
 
 /** Ligne et trace, après les décisions. */
@@ -187,21 +203,23 @@ export function computeDayTransfer(date: CivilDate, context: DecisionContext): D
     sanctoralKey: key,
     ...resolved,
     ...splitTransferFiles(resolved.entry),
-    yearTable: tables.do,
+    yearTables: { do: tables.do, josephFirst: tables.josephFirst },
     missionSunday: mission?.value ?? null,
     missionSundayDecision: mission?.decision ?? null,
   };
 }
 
 /**
- * Clé du jour où l'office de ce fichier est transféré, ou `null` (`transfered`, `Dir` l. 233-275, relu
- * le 10 décembre 2026). Les valeurs et le nom sont lus comme motifs, sans casse, comme en Perl ; ils
- * n'ont pas de caractère spécial autre que « . » (`../Commune/Propaganda`). Valeurs ignorées : vides,
- * du temporal (sauf `Epi1-0`), qui commencent par leur clé (fichier du jour même), finies par « v ».
- * La table de l'option `do` suffit : les options des deux décisions déplacent les mêmes fêtes
- * (`transfer-rules.ts`).
+ * Clé du jour où l'office de ce fichier est transféré dans une table, ou `null` (`transfered`, `Dir`
+ * l. 233-290, relu le 10 décembre 2026 ; portées : l. 239-272). Les valeurs et le nom sont lus comme
+ * motifs, sans casse, comme en Perl ; ils n'ont pas de caractère spécial autre que « . »
+ * (`../Commune/Propaganda`). Valeurs ignorées : vides, du temporal (sauf `Epi1-0`), qui commencent par
+ * leur clé (fichier du jour même), finies par « v ». Non portés : le parcours du temporal (l. 283-287),
+ * qui ne rend jamais rien (`%transfer` du paquet vide ; ADR 0008, section 8.9), et le repli `tbase`
+ * (l. 289), vide en 1960 (`Tabulae/data.txt` l. 8). Le jour, sous les réglages :
+ * `findDayTransferDestination`.
  * @param file Fichier (`Sancti/03-19`).
- * @param table Table de l'année.
+ * @param table Table de l'année, pour une option.
  */
 export function findTransferDestination(file: FileId, table: TransferTable): string | null {
   const name = file.replace(/Sancti(?:M|Cist|OP)?\//, '');
@@ -215,4 +233,36 @@ export function findTransferDestination(file: FileId, table: TransferTable): str
     if (isNamed || new RegExp(name, 'i').test(value)) return key;
   }
   return null;
+}
+
+function describeDestination(file: FileId) {
+  return (key: string | null) => (key === null ? `${file} : pas de transfert` : `${file} dit le ${key}`);
+}
+
+/**
+ * Jour où est dit l'office de ce fichier, transféré ailleurs, sous les réglages ; ou `null`. Les deux
+ * options d'`annunciationAndJosephAfterEaster` déplacent les mêmes fêtes, mais pas au même jour quand
+ * l'Annonciation et S. Joseph sont tous deux reportés après Pâques (2035, 2046 : S. Joseph le 3 ou le
+ * 2 avril). La décision est consultée là où les deux tables donnent deux jours : les 19 et 25 mars de
+ * ces années (`docs/calendrier.md`, « Transferts d'un jour »).
+ * @param file Fichier (`Sancti/03-19`).
+ * @param transfer Transferts du jour.
+ * @param context Réglages et carnet.
+ */
+export function findDayTransferDestination(
+  file: FileId,
+  transfer: Pick<DayTransfer, 'yearTables'>,
+  context: DecisionContext,
+): TransferDestination | null {
+  const doKey = findTransferDestination(file, transfer.yearTables.do);
+  const josephKey = findTransferDestination(file, transfer.yearTables.josephFirst);
+  if (doKey === josephKey) return doKey === null ? null : { destination: doKey, decision: null };
+  const outcomes = { do: () => doKey, 'joseph-first': () => josephKey };
+  const decided = decideWithTrace(
+    'annunciationAndJosephAfterEaster',
+    outcomes,
+    context,
+    describeDestination(file),
+  );
+  return decided.value === null ? null : { destination: decided.value, decision: decided.decision };
 }

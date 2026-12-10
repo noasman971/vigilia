@@ -14,7 +14,7 @@ import { computeLiturgicalWeek, describeWeekDay, type LiturgicalWeek } from '../
 import { isLatinFile } from '../data/domain-fallback.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { confirmWithTrace } from './calendar-decisions.ts';
-import { findTransferDestination, type DayTransfer } from './day-transfers.ts';
+import { findDayTransferDestination, type DayTransfer } from './day-transfers.ts';
 import { readOfficeString, type OfficeHeaders, type OfficeStringInput } from './office-string.ts';
 import { findTemporalSubstitution } from './temporal-substitutions.ts';
 
@@ -61,7 +61,7 @@ export function computeTemporalCandidate(transfer: DayTransfer, input: OfficeStr
   const dayFile = `Tempora/${describeWeekDay(week, computeDayOfWeek(date))}`;
   const substitution = findTemporalSubstitution(data, dayFile);
   let file: FileId | null = transfer.temporalFile ?? substitution ?? dayFile;
-  if (transfer.temporalFile === null && findTransferDestination(file, transfer.yearTable) !== null)
+  if (transfer.temporalFile === null && findDayTransferDestination(file, transfer, input.decisions) !== null)
     file = null;
   const isReadable = file !== null && (isLatinFile(data, domain, file) || /Epi0/i.test(week));
   return {
