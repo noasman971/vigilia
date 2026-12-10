@@ -399,7 +399,10 @@ function addFirstClassFeasts(builder: TableBuilder, choices: TransferChoices): v
 /**
  * Table des transferts d'une année, pour une option donnée des deux décisions qui la changent. Ordre des
  * règles : celles des tables de la lettre dominicale, puis celles des tables de Pâques (une clé écrite
- * deux fois garde la dernière, comme la fusion des deux fichiers par `load_transfers`).
+ * deux fois garderait la dernière, comme la fusion des deux fichiers par `load_transfers`). Aucune clé
+ * n'est écrite deux fois : 35 dates de Pâques, année commune et bissextile, sous les quatre jeux
+ * d'options (copie instrumentée, relecture de P09, 10 décembre 2026). Cette règle d'ordre n'est donc
+ * exercée par aucune table.
  * @param year Longueur de l'année et jour de Pâques (`describeTransferYear`).
  * @param choices Option de chacune des deux décisions.
  */

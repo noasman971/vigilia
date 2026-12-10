@@ -17,7 +17,14 @@ describe('holyNamePlacement', () => {
   });
 
   it('2023 : pas de dimanche du 2 au 5 janvier, le 2', () => {
-    expect(computeCalendarDay('2023-01-02', INPUT).candidates.temporal.file).toBe('Tempora/Nat2-0');
+    const day = computeCalendarDay('2023-01-02', INPUT);
+    expect(day.candidates.temporal).toMatchObject({ file: 'Tempora/Nat2-0', isTransferredIn: true });
+    expect(describeDecision(day, 'holyNamePlacement')).toEqual([
+      { option: 'do', outcomes: { do: '01-02=Tempora/Nat2-0' }, optionsDisagree: false },
+    ]);
+  });
+
+  it('2026 : le 2 janvier n’a pas de ligne (Saint Nom le 4), décision non consultée', () => {
     expect(describeDecision(computeCalendarDay('2026-01-02', INPUT), 'holyNamePlacement')).toEqual([]);
   });
 

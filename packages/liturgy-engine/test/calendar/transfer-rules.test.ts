@@ -248,11 +248,28 @@ describe('T17 dimanche des Missions un 20 octobre (propre à DO)', () => {
   });
 });
 
-describe('ordre des règles', () => {
-  it('une règle plus loin remplace une ligne de même clé', () => {
-    // Pâques le 23 mars : T6, T7, T9, T10, T11, T12, T13 la même année, sans collision de clé.
+/** Table de Pâques le 23 mars, année commune (`Transfer/323.txt` et la lettre dominicale `e`). */
+const EASTER_03_23_ENTRIES = [
+  '01-05=Tempora/Nat2-0 transfer.t1-holy-name',
+  '02-02=02-02-quadp transfer.t10-purification-on-pre-lent-sunday',
+  '03-31=03-25 transfer.t11-annunciation-impeded',
+  '04-01=03-19 transfer.t12-joseph-impeded',
+  '05-02=05-01r transfer.t13-joseph-worker-impeded',
+  '08-09=08-09cc transfer.t6-lawrence-on-sunday',
+  '10-26=10-DUr transfer.t2-christ-the-king',
+  '11-02=X-X transfer.t9-all-souls-on-sunday',
+  '11-03=11-03sec transfer.t9-all-souls-on-sunday',
+  '11-09=11-09 transfer.t7-lords-feast-on-sunday',
+  '12-28=Tempora/Nat1-0 transfer.t3-christmas-octave-sunday',
+];
+
+describe('table entière', () => {
+  it('Pâques le 23 mars, année commune : une ligne par règle qui joue, aucune perdue', () => {
+    // Aucune clé n'est écrite deux fois dans les 70 tables (copie instrumentée, relecture de P09) : la
+    // règle d'ordre de computeTransferTable (la dernière l'emporte) n'est pas exercée par les données.
     const table = tableOfEaster('03-23');
-    expect([...table.values()].map((entry) => entry.ruleId)).toContain('transfer.t13-joseph-worker-impeded');
-    expect(new Set([...table.keys()]).size).toBe(table.size);
+    expect([...table].map(([key, entry]) => `${key}=${entry.value} ${entry.ruleId}`).sort()).toEqual(
+      EASTER_03_23_ENTRIES,
+    );
   });
 });
