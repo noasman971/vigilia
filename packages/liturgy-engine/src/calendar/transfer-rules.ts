@@ -361,7 +361,8 @@ function isFreeDestination(context: FirstClassContext, day: number): boolean {
 /**
  * Une fête de Ire classe empêchée va au jour suivant qui n'est pas de Ire ni de IIe classe (CR n. 96) ;
  * l'Annonciation reportée après Pâques a pour place le lundi après le dimanche in Albis (n. 96a).
- * Sa vigile, s'il y en a une, est ôtée (n. 33).
+ * Sa vigile, s'il y en a une, est ôtée (n. 33) : ligne `X/X` de sa propre règle, dont le jour est
+ * celui de la vigile, pas celui où la fête arrive (relecture de P09).
  */
 function transferFirstClassFeast(context: FirstClassContext, feast: FirstClassFeast): void {
   const { builder } = context;
@@ -375,7 +376,8 @@ function transferFirstClassFeast(context: FirstClassContext, feast: FirstClassFe
   setEntry(builder, destination, { value: feast.value, ruleId: feast.ruleId, decisionId: feast.decisionId });
   if (feast.vigilDay !== null) {
     const vigil = dayOf(builder.year, feast.month, feast.vigilDay);
-    setEntry(builder, vigil, { value: 'X/X', ruleId: feast.ruleId, decisionId: null });
+    const ruleId = 'transfer.transferred-feast-vigil-omitted';
+    setEntry(builder, vigil, { value: 'X/X', ruleId, decisionId: null });
   }
 }
 

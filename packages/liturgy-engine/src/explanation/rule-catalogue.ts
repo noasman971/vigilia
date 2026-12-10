@@ -129,7 +129,9 @@ const TRANSFER_RULES = {
     decisionIds: ['purificationOnPreLentSunday'],
   },
   'transfer.t11-annunciation-impeded': {
-    summary: 'Annonciation empêchée : transférée au {key} (après Pâques, lundi après le dimanche in Albis).',
+    // Sans le jour de la semaine : le jour libre suivant avant Pâques (n. 96), le mardi sous l'option
+    // joseph-first (relecture de P09).
+    summary: 'Annonciation empêchée : transférée au {key}.',
     citations: cr('96', '96a'),
     doSource: [transferTables('322.txt à 331.txt, 401, 408, 415, 422', '03-25')],
     isDoOnly: false,
@@ -167,6 +169,19 @@ const TRANSFER_RULES = {
     summary: 'Précieux Sang empêché : transféré au {key}.',
     citations: cr('96'),
     doSource: [transferTables('424.txt', 'l. 31')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  // Ligne X/X de T14 et T15, au jour de la vigile (23 ou 28 juin) : règle à part, car {key} n'y est
+  // pas le jour d'arrivée de la fête (relecture de P09).
+  'transfer.transferred-feast-vigil-omitted': {
+    summary: 'Vigile omise ({key}) : la fête qu’elle précède est empêchée et transférée.',
+    citations: cr('33'),
+    doSource: [
+      transferTables('417.txt', 'l. 16'),
+      transferTables('425.txt', 'l. 27'),
+      transferTables('422.txt', 'l. 28'),
+    ],
     isDoOnly: false,
     decisionIds: [],
   },
@@ -221,10 +236,20 @@ const CALENDAR_RULES = {
     decisionIds: [],
   },
   'officestring.advent-feria': {
-    summary: 'Férie de l’Avent du 17 au 23 décembre : IIe classe (rang 4.9).',
-    citations: cr('24'),
+    summary: 'Férie de l’Avent du 17 au 23 décembre : IIe classe, rang 2.1 porté à 4.9.',
+    citations: cr('24a'),
     doSource: [{ file: 'SS', lines: 'l. 877-879' }],
     isDoOnly: false,
+    decisionIds: [],
+  },
+  // Même test de DO le 24 décembre en semaine (jour du mois > 16) ; n. 24a s'arrête au 23, le 24 est la
+  // vigile de Noël (relecture de P09). Règle propre à DO, sans numéro du Code.
+  'officestring.advent-feria-christmas-eve': {
+    summary:
+      'Férie de l’Avent le 24 décembre : rang 2.1 porté à 4.9, comme du 17 au 23 (règle de DO ; ce jour est la vigile de Noël).',
+    citations: [],
+    doSource: [{ file: 'SS', lines: 'l. 877-879' }],
+    isDoOnly: true,
     decisionIds: [],
   },
   'officestring.month-week': {

@@ -7,6 +7,7 @@ import type { CalendarData, TextDomain } from '@vigilia/content-schema';
 import type { CivilDate } from '../dates/civil-date.ts';
 import { createHeaderConditionContext } from '../data/office-header.ts';
 import { recordStep, type ExplanationRecorder } from '../explanation/explanation-step.ts';
+import type { RuleId } from '../explanation/rule-catalogue.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import { computeDayTransfer, type DayTransfer } from './day-transfers.ts';
 import type { OfficeStringInput } from './office-string.ts';
@@ -33,7 +34,21 @@ function recordTransferSteps(recorder: ExplanationRecorder, transfer: DayTransfe
   }
 }
 
-function recordTemporalSteps(recorder: ExplanationRecorder, temporal: TemporalCandidate): void {
+/**
+ * Règle d'une férie de l'Avent portée à 4.9 : du 17 au 23 décembre (CR n. 24a), ou le 24, où DO
+ * applique le même test (`SS` l. 877-879) alors que ce jour est la vigile de Noël.
+ */
+function adventFeriaRuleOf(date: CivilDate): RuleId {
+  return date.month === 12 && date.day === 24
+    ? 'officestring.advent-feria-christmas-eve'
+    : 'officestring.advent-feria';
+}
+
+function recordTemporalSteps(
+  recorder: ExplanationRecorder,
+  temporal: TemporalCandidate,
+  date: CivilDate,
+): void {
   if (temporal.weekDecision !== null) {
     recordStep(
       recorder,
@@ -47,7 +62,7 @@ function recordTemporalSteps(recorder: ExplanationRecorder, temporal: TemporalCa
   }
   const office = temporal.office;
   if (office?.isAdventFeriaRaised === true)
-    recordStep(recorder, 'officestring.advent-feria', { file: office.file });
+    recordStep(recorder, adventFeriaRuleOf(date), { file: office.file });
   if (office?.monthWeek != null) {
     recordStep(
       recorder,
@@ -107,7 +122,7 @@ export function computeCalendarCandidates(
   const temporal = computeTemporalCandidate(transfer, input);
   const sanctoral = computeSanctoralCandidate(transfer, temporal, input);
   recordTransferSteps(decisions.recorder, transfer);
-  recordTemporalSteps(decisions.recorder, temporal);
+  recordTemporalSteps(decisions.recorder, temporal, date);
   recordSanctoralSteps(decisions.recorder, sanctoral);
   return { date, domain, transfer, temporal, sanctoral };
 }

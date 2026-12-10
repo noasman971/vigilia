@@ -214,6 +214,21 @@ describe('T14 Nativité de S. Jean-Baptiste empêchée (CR n. 33, 96, 97)', () =
     expect(tableOf(2022).get('06-25')?.value).toBe('06-24');
     expect(tableOf(2022).get('06-23')).toMatchObject({ value: 'X/X', decisionId: null });
   });
+
+  it('la ligne X/X de la vigile a sa propre règle : son jour n’est pas celui où la fête arrive', () => {
+    expect(listRuleEntries('transfer.transferred-feast-vigil-omitted')).toEqual([
+      '2022-06-23=X/X',
+      '2033-06-23=X/X',
+      '2038-06-23=X/X',
+      '2044-06-23=X/X',
+    ]);
+    expect(listRuleEntries('transfer.t14-john-baptist-impeded')).toEqual([
+      '2022-06-25=06-24',
+      '2033-06-25=06-24',
+      '2038-06-25=06-24',
+      '2044-06-25=06-24',
+    ]);
+  });
 });
 
 describe('T15 Ss. Pierre et Paul sous le Sacré-Cœur (CR n. 33, 96, 97)', () => {
@@ -221,7 +236,12 @@ describe('T15 Ss. Pierre et Paul sous le Sacré-Cœur (CR n. 33, 96, 97)', () =>
     expect(listRuleEntries('transfer.t15-peter-paul-impeded')).toEqual([]);
     const table = tableOfEaster('04-22');
     expect(table.get('06-30')?.value).toBe('06-29');
-    expect(table.get('06-28')?.value).toBe('X/X');
+    expect(table.get('06-28')).toMatchObject({
+      value: 'X/X',
+      ruleId: 'transfer.transferred-feast-vigil-omitted',
+      decisionId: null,
+    });
+    expect(table.get('06-30')?.ruleId).toBe('transfer.t15-peter-paul-impeded');
   });
 });
 

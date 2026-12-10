@@ -6,7 +6,8 @@
  * 10 décembre 2026) y ajoute, pour le temporal :
  *
  * - les féries des IIIe et IVe semaines de l'Avent après le 16 décembre passent de 2.1 à 4.9 (l. 877-879 ;
- *   CR n. 24a : féries de IIe classe du 17 au 23 décembre) ;
+ *   CR n. 24a : féries de IIe classe du 17 au 23 décembre). Le test vaut aussi le 24 en semaine, vigile
+ *   de Noël (n. 30a) : l'explication le note par une règle propre à DO ;
  * - les jours `Pent…` et `Epi…` d'août à novembre (sauf `Pent01` à `Pent05`) : titre suivi de la
  *   semaine et du mois (« III. Septembris », l. 896-909), puis sections de `Tempora/<mois><semaine>-<jour>`
  *   versées par-dessus (l. 910-915) ; seuls `093-3`, `093-5`, `093-6` (Quatre-Temps de septembre) y
@@ -103,7 +104,7 @@ function usesMonthWeek(file: FileId): boolean {
   return /^Tempora[^/]*\/(?:Pent|Epi)/.test(file) && !/^Tempora[^/]*\/Pent0[1-5]/.test(file);
 }
 
-/** Férie de l'Avent après le 16 décembre : 2.1 devient 4.9 (`SS` l. 877-879). */
+/** Férie de l'Avent après le 16 décembre, 24 compris : 2.1 devient 4.9 (`SS` l. 877-879). */
 function raiseAdventFeria(headers: OfficeHeaders, date: CivilDate): OfficeHeaders {
   const { rank } = headers;
   if (rank === null || date.day <= 16 || !/Feria.*?(III|IV) Adv/i.test(rank.line)) return headers;
