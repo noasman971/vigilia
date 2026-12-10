@@ -25,12 +25,34 @@ describe('transferArrivalDayCommemorations', () => {
     expect(day.steps.map((step) => step.ruleId)).toContain('transfer.arrival-day-commemorations');
   });
 
+  // Un jour d'arrivée par règle (T11 à T16) ; T15 et T16 hors de 2020-2050 (Pâques le 22 et le
+  // 24 avril). Chacun a un saint au calendrier : la décision est consultée, le saint est effacé.
+  it.each([
+    ['T11', '2035-04-02', 'Sancti/03-25'],
+    ['T12', '2023-03-20', 'Sancti/03-19'],
+    ['T13', '2038-05-03', 'Sancti/05-01r'],
+    ['T14', '2022-06-25', 'Sancti/06-24'],
+    ['T15', '2057-06-30', 'Sancti/06-29'],
+    ['T16', '2011-07-04', 'Sancti/07-01'],
+  ])('%s : %s, la fête arrive (%s), le calendrier du jour est effacé', (_rule, date, feast) => {
+    const monthDay = date.slice(5);
+    const day = computeCalendarDay(date, { fixedEntries: [{ monthDay, file: `Sancti/${monthDay}` }] });
+    expect(day.candidates.sanctoral).toMatchObject({ file: feast, commemorations: [] });
+    expect(describeDecision(day, 'transferArrivalDayCommemorations')).toEqual([
+      { option: 'do', outcomes: { do: `effacées : Sancti/${monthDay}` }, optionsDisagree: false },
+    ]);
+  });
+
   it('jour d’arrivée sans calendrier, vigile ôtée (X/X) : décision non consultée', () => {
     expect(
       describeDecision(computeCalendarDay('2035-04-03', INPUT), 'transferArrivalDayCommemorations'),
     ).toEqual([]);
     expect(
       describeDecision(computeCalendarDay('2022-06-23', INPUT), 'transferArrivalDayCommemorations'),
+    ).toEqual([]);
+    const vigil = { fixedEntries: [{ monthDay: '06-28', file: 'Sancti/06-28' }] };
+    expect(
+      describeDecision(computeCalendarDay('2057-06-28', vigil), 'transferArrivalDayCommemorations'),
     ).toEqual([]);
   });
 

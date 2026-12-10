@@ -5,6 +5,7 @@ import {
   computeDayTransfer,
   computeSanctoralCandidate,
   computeTemporalCandidate,
+  computeTemporalKey,
   createHeaderConditionContext,
   parseCivilDate,
   type OfficeStringInput,
@@ -142,6 +143,50 @@ describe('computeSanctoralCandidate', () => {
     const july = { ...input, fixedEntries: [{ monthDay: '07-07', file: 'Sancti/03-04oct' }] };
     expect(sanctoralOf('2026-07-07', july)).toMatchObject({
       file: 'Sancti/03-04oct',
+      lentOctaveRemoved: null,
+    });
+  });
+});
+
+describe('octave ôtée en Carême : bornes (hc l. 251-266 ; CR n. 74)', () => {
+  /**
+   * Une octave au calendrier du jour, suivie d'un saint ; temporal du jour (nom contrôlé). Titre de
+   * remplissage : « infra octavam » ou « in octava », que le motif de DO (`/in.*octava/i`) prend tous deux.
+   */
+  function octaveDay(date: string, temporal: string, title = 'Die IV infra octavam'): TestCalendarInput {
+    expect(`Tempora/${computeTemporalKey(parseCivilDate(date), 'horas')}`).toBe(temporal);
+    const monthDay = date.slice(5);
+    return {
+      fixedEntries: [
+        { monthDay, file: 'Sancti/MM-JJoct' },
+        { monthDay, file: 'Sancti/MM-JJ' },
+      ],
+      headers: [
+        ...rankHeaders(temporal, 'Feria;;Feria major;;2.2'),
+        ...saint('Sancti/MM-JJoct', `${title};;Semiduplex;;2`),
+        ...saint('Sancti/MM-JJ'),
+      ],
+    };
+  }
+
+  it.each([
+    ['mercredi des Cendres', '2026-02-18', 'Tempora/Quadp3-3'],
+    ['samedi après les Cendres', '2026-02-21', 'Tempora/Quadp3-6'],
+    ['lundi de la Ire semaine', '2026-02-23', 'Tempora/Quad1-1'],
+    ['lundi saint', '2026-03-30', 'Tempora/Quad6-1', 'Dies II in Octava'],
+  ])('%s (%s, %s) : ôtée', (_name, date, temporal, title?: string) => {
+    expect(sanctoralOf(date, octaveDay(date, temporal, title))).toMatchObject({
+      file: 'Sancti/MM-JJ',
+      lentOctaveRemoved: 'Sancti/MM-JJoct',
+    });
+  });
+
+  it.each([
+    ['mardi de la Quinquagésime', '2026-02-17', 'Tempora/Quadp3-2'],
+    ['lundi de Pâques', '2026-04-06', 'Tempora/Pasc0-1'],
+  ])('%s (%s, %s) : gardée', (_name, date, temporal) => {
+    expect(sanctoralOf(date, octaveDay(date, temporal))).toMatchObject({
+      file: 'Sancti/MM-JJoct',
       lentOctaveRemoved: null,
     });
   });
