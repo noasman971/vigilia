@@ -1081,7 +1081,7 @@ Points fixés :
   titres, versement des sections `093-x`. Ils valent aussi pour les commémoraisons.
 - Lot P09 (10 décembre 2026) : en-têtes lus dans le domaine de `setupstring_layers` (`SS`
   l. 551-576), renvois d'une ligne suivis depuis le domaine du lecteur ; temporal (`hc` l. 136-199) ;
-  sanctoral jusqu'à la lecture et aux octaves ôtées en Carême (`hc` l. 201-266), les retraits de
+  sanctoral jusqu'à la lecture et aux octaves ôtées en Carême (`hc` l. 201-267), les retraits de
   l'occurrence (l. 364-405) au lot P10. Bornes des temps (CR n. 71-77) écrites dans
   [calendrier.md](../calendrier.md) avant le code. Contrôle informatif sur 2020-2050 (office et
   messe) : ligne de rang du gagnant de l'oracle égale à celle du candidat du moteur, sauf les dix
@@ -1163,10 +1163,32 @@ Relecture de P10 (10 décembre 2026) :
   `occurrence.saturday-of-our-lady-january-12` (`saturdayJanuary12Office`, option
   `saturday-office`, 4 jours sous `current`). Les tests contrôlent qu'aucune étape ne contredit son
   modèle (tests sans base, et 2020-2050 sous trois réglages avec la base) ;
-- numéros du Code (« à vérifier ») dans la TSDoc de chaque fonction de branche (section 3.7). `occurrence.temporal-commemoration`,
-`occurrence.laudes-only-heading` et `commemorations.climit1960` restent au lot P11 ;
-`precedence.lords-feast-pair` et `precedence.june-28-on-sunday` aussi ; `precedence.mass-variants`
-et `precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
+- numéros du Code (« à vérifier ») dans la TSDoc de chaque fonction de branche (section 3.7).
+
+Second tour de la relecture de P10 (10 décembre 2026) :
+
+- garde des retraits : la clause du fichier latin d'avant l'octave ôtée en Carême (`hc` l. 239 lit
+  `$sfile` avant le bloc des l. 253-267) n'avait aucun test, et aucun jour de 2020-2050 ne l'exerce.
+  Test sans base ajouté (jeudi saint fictif : octave latine ôtée, commémoraison suivante sans fichier
+  latin ; et le cas contraire) ; la mutation qui ôte la clause fait échouer ce test ;
+- `saturdayOfficeClass` est consultée chaque fois que la classe vient de la branche du commun C10 de
+  `rankname` (`hc` l. 2095-2096), donc aussi les samedis 16 juillet (`07-16sab`, T8), où DO donne
+  le même libellé par la même branche. `appliesOn` : 359 → 364 jours ;
+- TSDoc : numéros du Code des branches de `rankname` (`readRankBranch`, `readOtherBranch`,
+  `decideSaturdayOfficeClass`) ; test « Festum Domini » du gagnant à la l. 492 (non 488) ; lignes
+  de T3 pour 1960 (`c.txt` à `g.txt` et `a.txt`, du 26 au 31 décembre) ;
+- lignes du bloc du sanctoral (`hc` l. 201-292) et de la découpe de [Rank] relues dans la copie : les
+  citations du lot P09 (`sanctoral.ts`, catalogue des règles, `rank-line.ts`, tests, `calendrier.md`,
+  `THIRD_PARTY_LICENSES.md`) et celle de `occurrence.ts` étaient décalées d'une à trois lignes
+  (octaves ôtées en Carême : l. 253-267, non 251-266 ; S. Matthias : 233-237 ; lecture : 239-251 ;
+  découpe : 189 et 246) ; corrigées ;
+- tests de bornes ajoutés : 28 décembre un dimanche (branche de l'octave de Noël non jouée),
+  égalité à 4.9 et à 6 de la vigile de l'Ascension à la messe (décision non consultée).
+
+`occurrence.temporal-commemoration`, `occurrence.laudes-only-heading` et
+`commemorations.climit1960` restent au lot P11 ; `precedence.lords-feast-pair` et
+`precedence.june-28-on-sunday` aussi ; `precedence.mass-variants` et
+`precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
 identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --check`).
 
 ### 5.5 Rangs par domaine
@@ -1219,7 +1241,9 @@ identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --
 
 - `rankname` (`hc` l. 2039) avec les libellés de `Psalterium/Comment` `[Festa]` (variante 1960).
 - La classe se compare au libellé de DO tel quel.
-- Classe affichée de l'office du samedi : décision `saturdayOfficeClass` (affichage).
+- Classe affichée de l'office du samedi : décision `saturdayOfficeClass` (affichage), consultée dans
+  la branche du commun C10 de `rankname` (`hc` l. 2095-2096) : office posé par l'occurrence, et
+  `07-16sab` (T8) depuis le second tour de la relecture de P10 ; 364 jours en 2020-2050.
 - Fait au lot P10 : numéro de classe tiré de l'index du libellé dans `[Festa]`, égal à la classe du
   libellé chaque jour des années types (test avec base) ; libellé identique à l'oracle les 11 323 jours.
 
@@ -2351,6 +2375,12 @@ l'aide de DO et dans le registre) :
   (copie) ; branche du dimanche dans l'octave de Noël jamais en semaine du 29 au 31 décembre de 1583 à
   4099 ; légende de l'OCC (codes 1 à 9) ; lignes `hc` 440, 508-511, 1866-1870 ; perdants ôtés face au
   n. 91, sans écart.
+  Second tour de la relecture de P10 : `hc` l. 189, 201-292, 2095-2096 relues (citations du bloc du
+  sanctoral corrigées) ; la branche du commun C10 de `rankname` donne 364 jours en 2020-2050 (359
+  `Commune/C10x`, 5 `07-16sab`), aux deux domaines (script jetable, puis test avec base) ; lignes de
+  T3 pour 1960 lues dans `Transfer/a.txt` à `g.txt` ; test « Festum Domini » du gagnant à la l. 492 ;
+  mutations du moteur (clause de l'octave ôtée, ancienne portée de `saturdayOfficeClass`, 28 décembre,
+  bornes 4.9 et 6 de la vigile de l'Ascension) toutes détectées par les tests sans base.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;

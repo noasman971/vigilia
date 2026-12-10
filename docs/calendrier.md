@@ -347,7 +347,7 @@ Deux tests de DO sur un temps entrent au lot P09. Tous deux sont relus contre l'
   même classe (« II. classis ») et les mêmes commémoraisons aux deux domaines (oracle, 31 samedis) :
   seul le rang de la messe diffère. Il compte sous l'option `do` de `massPrecedenceRanks` (rangs de
   la messe), pas sous le réglage courant `office-ranks` (registre, « Comportement de DO »).
-- Octaves ôtées en Carême (`hc` l. 251-266) : le fichier du sanctoral dont le titre contient
+- Octaves ôtées en Carême (`hc` l. 253-267) : le fichier du sanctoral dont le titre contient
   « in … octava » est ôté quand le fichier du temporal est `Quad<n>` ou `Quadp3-3` à `Quadp3-6` (du
   mercredi des Cendres au samedi, puis le Carême et la Passion). C'est la borne de n. 74. Aucune
   octave du calendrier de 1960 ne tombe en Carême : aucun jour en 2020-2050 (règle
@@ -380,7 +380,7 @@ Un en-tête est une section du motif `CALENDAR_SECTION_PATTERN` (`[Rank]`, `[Rul
   non d'une lettre (l. 968). Renommages `Cist`, `M`, `OP` non portés (hors du rit romain).
 - `[Rank]` : première ligne non vide ; titre remplacé par `[Officium]` quand le fichier en a un (`SS`
   l. 845-849). Découpe en `Titre;;Rang ancien;;Nombre;;Commun` comme `split(";;", …)` de Perl : les
-  champs vides de la fin tombent (`hc` l. 190, 245). Seul le nombre se compare.
+  champs vides de la fin tombent (`hc` l. 189, 246). Seul le nombre se compare.
 - `[Rule]` : section entière après conditions, et ses lignes non vides (lots P10 à P12).
 - Chemin `Sancti/../Commune/Propaganda` : lu `Commune/Propaganda` (le système de fichiers résout
   « .. »).
@@ -545,23 +545,23 @@ Ces effets valent aussi pour les commémoraisons lues par `officestring` (lot P1
 
 ### Sanctoral (lot P09)
 
-Port d'`occurrence` (`hc` l. 201-266, relu le 10 décembre 2026), pour le jour même :
+Port d'`occurrence` (`hc` l. 201-267, relu le 10 décembre 2026), pour le jour même :
 
 - clé du sanctoral (`get_sday`, section « Clé du sanctoral ») ; entrées du calendrier de ce jour
-  (l. 204-217) : la première est l'office, les autres ses commémoraisons ;
-- ligne de transfert du sanctoral : elle remplace l'office et les commémoraisons (l. 222-225 ;
+  (l. 205-220) : la première est l'office, les autres ses commémoraisons ;
+- ligne de transfert du sanctoral : elle remplace l'office et les commémoraisons (l. 222-227 ;
   décision `transferArrivalDayCommemorations`, plus haut) ;
 - office transféré ailleurs : le jour n'a plus d'office du sanctoral, les autres entrées restent des
-  commémoraisons (l. 225-228) ;
-- garde de S. Matthias (l. 231-235) : les 22 et 23 février des années bissextiles, `02-23o` ôté,
+  commémoraisons (l. 228-231) ;
+- garde de S. Matthias (l. 233-237) : les 22 et 23 février des années bissextiles, `02-23o` ôté,
   `02-23` lu `02-23r`. Le calendrier de 1960 donne déjà `Sancti/02-23r` : aucun effet en 2020-2050
   (règle `sanctoral.leap-year-matthias-guard`, propre à DO) ;
-- lecture (l. 237-249) par `setupstring`, si le fichier existe en latin ;
-- octaves ôtées en Carême (l. 251-266 ; section « Temps liturgiques : bornes »).
+- lecture (l. 239-251) par `setupstring`, si le fichier existe en latin ;
+- octaves ôtées en Carême (l. 253-267 ; section « Temps liturgiques : bornes »).
 
-Non porté : transferts permanents ; renommage `11-02t` (l. 241, absent du calendrier de 1960) ; fête
-mobile du propre placée par le temporal (l. 268-292 : aucune cible de `Generale.txt` n'est du sanctoral
-en 1960) ; Vêpres et Complies (l. 294-361, phase 5). Les retraits de l'occurrence (l. 364-405) sont au
+Non porté : transferts permanents ; renommage `11-02t` (l. 242, absent du calendrier de 1960) ; fête
+mobile du propre placée par le temporal (l. 269-291 : aucune cible de `Generale.txt` n'est du sanctoral
+en 1960) ; Vêpres et Complies (l. 294-362, phase 5). Les retraits de l'occurrence (l. 364-405) sont au
 lot P10.
 
 Contrôle informatif (2020-2050, office et messe, 22 646 jours) : la ligne de rang du candidat qui
@@ -582,10 +582,11 @@ de celle de l'office, la décision `lordsFeastsList` est notée (aucun jour en 2
 Ordre des étapes (T : nombre du temporal ; S : nombre du sanctoral) :
 
 1. Garde du bloc (l. 239) : les retraits ne sont examinés que si le sanctoral a un fichier latin (avant
-   l'octave ôtée en Carême), ou si `$tempTransfer` ne nomme pas un fichier du temporal. `$tempTransfer`
-   (l. 146-148) est la ligne de transfert indexée par le jour du temporal (`$tday`), à défaut son
-   remplacement de `Generale.txt` ; aucune table de transfert du calendrier général n'a de clé du
-   temporal (seules des tables locales, `Transfer/Augustanae`) : en 1960, c'est le remplacement.
+   l'octave ôtée en Carême, l. 253-267, dans le bloc : aucun jour de 2020-2050, test sans base depuis
+   le second tour de la relecture de P10), ou si `$tempTransfer` ne nomme pas un fichier du temporal.
+   `$tempTransfer` (l. 146-148) est la ligne de transfert indexée par le jour du temporal (`$tday`), à
+   défaut son remplacement de `Generale.txt` ; aucune table de transfert du calendrier général n'a de
+   clé du temporal (seules des tables locales, `Transfer/Augustanae`) : en 1960, c'est le remplacement.
    Sinon, le sanctoral est vide et les commémoraisons restent. Exemple : les dimanches 23 juin où la
    vigile omise (`X-X`, T5) rencontre `Pent02-0r` (2030, 2041, 2047) : rien n'est ôté ni noté
    (corrigé à la relecture de P10 ; la garde lisait la ligne de transfert du jour civil).
@@ -652,11 +653,13 @@ dimanche après l'Épiphanie, point de décision de `massPrecedenceRanks`.
 Port de `rankname` (`hc` l. 2039-2142, branches de 1960) : libellés lus dans `Psalterium/Comment`
 (`[Festa]`, `[Dies Octavæ]`, `[classis]`, `[Vigilia]`). Branches : vigile de l'Épiphanie (« III. classis
 Vigilia II. classis ») ; vigile « In Vigilia » de rang 2.5 ou moins (IVe classe) ; office du samedi
-(commun C10, « IV. classis » ; affichage `saturdayOfficeClass`, consulté les 359 jours où l'occurrence
-pose `Commune/C10x`) ; jours dans l'octave de Pâques (« Dies Octavæ I. classis ») ; `Pasc6-6` et
-`Pasc5-3` ; féries du 17 au 24 décembre hors dimanche (IIe classe) ; sinon la partie entière du
-nombre (4.9 compte pour 5). Le numéro de classe (1 à 4, ou aucun pour « Feria ») vient de l'index de
-`[Festa]` ; le test avec base vérifie qu'il égale la classe du libellé.
+(commun C10, `hc` l. 2095-2096, « IV. classis » ; affichage `saturdayOfficeClass`, consulté chaque
+jour de cette branche : les 359 où l'occurrence pose `Commune/C10x` et les 5 samedis 16 juillet, où
+T8 place `07-16sab`, `ex C10` ; 364 jours en 2020-2050) ; jours dans l'octave de Pâques (« Dies
+Octavæ I. classis ») ; `Pasc6-6` et `Pasc5-3` ; féries du 17 au 24 décembre hors dimanche (IIe
+classe) ; sinon la partie entière du nombre (4.9 compte pour 5). Le numéro de classe (1 à 4, ou aucun
+pour « Feria ») vient de l'index de `[Festa]` ; le test avec base vérifie qu'il égale la classe du
+libellé.
 
 Mesure (2020-2050, office) : gagnant, numéro de classe et libellé identiques à l'oracle les 11 323
 jours (clés `horas.winner`, `horas.classNumber`, `horas.classLabel` de la comparaison). Messe (script
@@ -788,7 +791,7 @@ ouverte » pour une lecture non explicite.
 | `allSoulsOnSunday` | C | Défunts un dimanche : reportés au lundi 3 ? | CR n. 16b, 91, 96b | `11-03sec` (`Transfer/e.txt` l. 34, 38) ; 2025, 2031, 2036, 2042 | DO (lecture écrite identique), à valider |
 | `immaculateOnAdventSunday` | C | 8 décembre un dimanche : Immaculée avant le dimanche ? | CR n. 15 | Oui (`hc` l. 494-496) ; 2024, 2030, 2041, 2047 | DO (lecture écrite identique), à valider |
 | `ascensionVigilMassRank` | L | Messe : vigile de l'Ascension contre une fête de IIe classe ? | CR n. 91 | Égalité à 5 : la vigile (`missa` `Pasc5-3`) ; aucun cas en 2020-2050 | `feast`, à valider |
-| `saturdayOfficeClass` | A | Classe affichée de l'office du samedi ? | CR n. 91 (n° 27) | IVe classe (rang 1.3) ; 359 jours | DO, question ouverte |
+| `saturdayOfficeClass` | A | Classe affichée de l'office du samedi ? | CR n. 91 (n° 27) | IVe classe (rang 1.3 ; 1.4 pour `07-16sab`) ; 364 jours | DO, question ouverte |
 | `seasonCommemoration` | D | Quelles mémoires sont « du temps » ? | CR n. 81, 112c, 113 | Mémoire du temporal en tête (`hc` l. 516-548) ; notion non définie | DO, question ouverte |
 
 ### Commémoraisons (phase 2)
@@ -865,7 +868,7 @@ Les jours touchés sont de deux sortes : ceux où la règle joue (`appliesOn`) e
 divergent (`disagreesOn`, contrôlés par la comparaison). Un nombre de jours de la colonne
 « Comportement de DO » est celui de `disagreesOn` quand l'entrée en a une liste exacte. Sinon, c'est
 celui d'`appliesOn` : confirmation, affichage ou entrée hors de la phase 2, où `disagreesOn` est nul
-(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 359,
+(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364,
 `septemberEmberUnderMatthew` 13, `monthWeeksOctoberNovember` 889) ; désaccord encore « à mesurer »
 (`dayColorSource` 15). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
 section 8.7).

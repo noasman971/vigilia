@@ -63,9 +63,12 @@ ligne) ; à confirmer par `gh pr checks 2`.
   jour) ; trois règles à part pour des issues de décision que le modèle de phrase contredisait ;
   invariant n. 91 qui confronte aussi les perdants ôtés (7 862 paires) ; tests sans base ajoutés
   (vigile de l'Avent à la messe, `computeLiturgicalDay`, `readCommuneReference`, garde, vigile de
-  Noël) ; numéros du Code dans la TSDoc des branches ; lignes de DO corrigées.
-- Reste : merge de la PR 1 ; second tour éventuel de la relecture de P10 ; P11 à P17, PR 2 et 3, tag
-  `phase-2`. Questions au propriétaire : section « Décisions ouvertes » plus bas.
+  Noël) ; numéros du Code dans la TSDoc des branches ; lignes de DO corrigées. Second tour (même
+  jour) : `saturdayOfficeClass` consultée dans toute la branche du commun C10, donc aussi les samedis
+  16 juillet (`07-16sab`) : 364 jours ; test de la clause « octave ôtée en Carême » de la garde ;
+  lignes du bloc du sanctoral (`hc` l. 201-292) relues et corrigées.
+- Reste : merge de la PR 1 ; P11 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+  « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 

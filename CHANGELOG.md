@@ -83,7 +83,7 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - transferts T1 à T17 calculés par règles citées (code écrit pour Vigilia) : 70 tables de DO sur
     70 (`transferTables` : 70, 70, 70), sous la politique `divinum-officium` ;
   - candidats du temporal (`hc` l. 136-199, remplacements de 1960, effets d'`officestring`) et du
-    sanctoral (`hc` l. 201-266) d'un jour, chaque règle notée au carnet de l'explication ;
+    sanctoral (`hc` l. 201-267) d'un jour, chaque règle notée au carnet de l'explication ;
   - douze points de décision branchés et testés dans les deux sens : `holyNamePlacement`,
     `leapYearFeasts`, `twentyThreeSundaysAfterPentecost`, `septemberEmberDays`,
     `annunciationAndJosephAfterEaster`, `transferArrivalDayCommemorations`,
@@ -126,7 +126,13 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     samedi posé le 12 janvier), contrôlées par les tests ; l'invariant n. 91 confronte aussi les
     perdants ôtés par un retrait (7 862 paires, aucun écart) ; tests sans base de la vigile de l'Avent
     à la messe, de `computeLiturgicalDay` et de `readCommuneReference` ; sens du code 0 de l'OCC
-    marqué « supposé ».
+    marqué « supposé » ;
+  - second tour de la relecture : `saturdayOfficeClass` consultée dans toute la branche du commun C10
+    de `rankname`, donc aussi les samedis 16 juillet (`07-16sab`, T8) : 364 jours en 2020-2050 au lieu
+    de 359 ; tests sans base de la clause « octave ôtée en Carême » de la garde des retraits, du
+    28 décembre un dimanche et des égalités hors de la IIe classe de la vigile de l'Ascension ;
+    lignes de DO relues dans la copie (test « Festum Domini » du gagnant l. 492 ; bloc du sanctoral
+    l. 201-292 ; lignes de T3 de 1960) ; numéros du Code des branches de la classe.
 
 ### Modifié
 
