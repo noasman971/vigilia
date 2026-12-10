@@ -157,8 +157,10 @@ Codes de sortie (`src/liturgy/oracle-command.ts`) :
   Divinum Officium, ou aucune sortie commune.
 
 `npm run test:oracle` (racine ou paquet) lance les tests de `test-oracle/` : l'oracle sur quelques
-dates de 2020 (semaine sainte, 16 juillet), avec Perl et la copie de Divinum Officium, qu'ils exigent.
-`npm test` ne les lance pas.
+dates de 2020 (semaine sainte, 16 juillet), et les deux lectures de `Tabulae/Tempora/Generale.txt`
+(`temporal-substitutions.test.ts` : celle du constructeur, celle de l'oracle) face à
+`get_from_directorium('tempora', …)` de `Directorium.pm`, sur un fichier factice et sur la copie. Ils
+exigent Perl et la copie de Divinum Officium. `npm test` ne les lance pas.
 
 ### Fonctionnement
 
@@ -173,8 +175,9 @@ dates de 2020 (semaine sainte, 16 juillet), avec Perl et la copie de Divinum Off
 2. `perl/transfer-tables.pl` rend les 70 tables de transfert de 1960 (35 dates de Pâques, année
    bissextile ou non), lues par `load_transfers`. Les clés parasites `#` des en-têtes sont écartées.
 3. `src/liturgy/temporal-substitutions-1960.ts` lit les lignes 1960 de
-   `web/www/Tabulae/Tempora/Generale.txt` (filtre de `load_tempora`, sans `\b`). La ligne
-   `C05-18=Votive/Coronatio` (clé jamais lue) est écartée et notée.
+   `web/www/Tabulae/Tempora/Generale.txt` (filtre de `load_tempora`, sans `\b` ; une version fausse
+   pour Perl, « 0 » compris, garde la ligne). La ligne `C05-18=Votive/Coronatio` (clé jamais lue) est
+   écartée et notée.
 4. `src/liturgy/run-oracle.ts` lance un processus Perl par (année, sortie), au plus `--jobs` à la
    fois, avec `PERL_HASH_SEED=0` et `PERL_PERTURB_KEYS=0` (Divinum Officium parcourt des hachages
    avec `each`). La sortie est lue en flux ; chaque ligne est validée (`src/liturgy/oracle-line.ts`,
@@ -332,7 +335,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    (`check-temporal-substitutions.ts`, depuis le lot P06) : les lignes de la table égalent celles de
    `temporal-substitutions-1960.json`, fichier remplacé par fichier remplacé. Un écart fait échouer
    `--check` (code 1). Résultat dans `summary.json` (`temporalSubstitutions`) et `report.md`. Sans
-   la table (schéma 1), rien n'est contrôlé : la garde R1 joue.
+   la table (schéma 1), rien n'est contrôlé : la garde R1 joue. Les deux lectures suivent le même
+   algorithme, écrit deux fois : ce contrôle vérifie que la table égale la copie, pas que la lecture
+   est fidèle à Divinum Officium (`test:oracle` le teste).
 3. **Jour comparable** (`comparable-day.ts`, `normalize-liturgy.ts`, `commemoration-key.ts`) : les
    lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 33 familles de
    clés : `horas.<clé>` (8), `missa.<clé>` (15), `missa.propers.<section>` (10). Unité :
@@ -436,6 +441,10 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
 - Lot P06, base publique au schéma 2 (empreinte `836bc43e…`) : oracle repris du cache ; `--check` :
   code 0, mêmes nombres, `pendingR1` 0 ; remplacements du temporal : 25 en base, 25 lus par
   l'oracle, 25 identiques.
+- Relecture de P06 (version « 0 » gardée par la lecture de l'oracle) : clé de cache changée, oracle
+  recalculé sans cache en 207 s ; manifeste identique sauf l'empreinte de
+  `temporal-substitutions-1960.ts`, sorties, empreintes par unité, remplacements et tables de
+  transfert identiques à l'octet ; `--check` : code 0, mêmes nombres ; `test:oracle` : 8 tests.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

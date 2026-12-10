@@ -136,7 +136,8 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
   (version, table `temporal_substitutions`, commit, empreinte), pas encore par `content-reader`.
   Depuis le lot P06, il contrôle aussi que la table égale les lignes 1960 de `Generale.txt` que lit
   l'oracle.
-- `test:oracle` : tests de l'oracle sur quelques dates (Perl et copie exigés), hors de `npm test`.
+- `test:oracle` : tests de l'oracle sur quelques dates, et des deux lectures de `Generale.txt` face à
+  `load_tempora` de Divinum Officium (Perl et copie exigés), hors de `npm test`.
 
 Détail : `tools/reference/README.md`, [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md),
 sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 8.

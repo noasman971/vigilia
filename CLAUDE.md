@@ -31,11 +31,13 @@ ligne) ; à confirmer par `gh pr checks 2`.
   (comparaison liturgique, job CI « Liturgie ») ont été faits dans la piste parallèle « oracle »
   (`D:/vigilia-wt/oracle`, branche `feature/phase-2-piste-oracle`, gardées), fusionnée le 10 décembre
   2026 (merge `6fcc450`) et revérifiée : V-std, V-contenu, V-liturgie à 0.
-- Lot P06 fait le 10 décembre 2026, pas encore relu : schéma 2, table `temporal_substitutions`
-  (25 lignes de `Generale.txt`, égales à celles de l'oracle), fiche `do-latin` étendue (R1),
-  `pendingR1` à 0, textes inchangés (0 `changed` face à `public-p04.sqlite`).
-- Reste : relecture de P06, puis PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au
-  propriétaire : section « Décisions ouvertes » plus bas.
+- Lot P06 fait le 10 décembre 2026, relu et corrigé le même jour : schéma 2, table
+  `temporal_substitutions` (25 lignes de `Generale.txt`, égales à celles de l'oracle), fiche
+  `do-latin` étendue (R1), `pendingR1` à 0, textes inchangés (0 `changed` face à
+  `public-p04.sqlite`). Correction : la lecture de l'oracle garde une version « 0 » (oracle
+  recalculé, identique) ; `test:oracle` confronte les deux lectures à `load_tempora`.
+- Reste : PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+  « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -257,8 +259,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
 - **Deux lectures de `Generale.txt`** : `content-builder/src/temporal-substitutions.ts` écrit la table ;
   `tools/reference/src/liturgy/temporal-substitutions-1960.ts` sert l'oracle et entre dans sa clé de
-  cache (le modifier fait tout recalculer, environ 4 min). `liturgie:comparer` contrôle qu'elles
-  s'accordent (code 1 sinon).
+  cache (le modifier fait tout recalculer, environ 4 min). Même algorithme, écrit deux fois : elles ne
+  sont pas indépendantes. `liturgie:comparer` contrôle qu'elles s'accordent (code 1 sinon), pas
+  qu'elles sont fidèles à DO. Fidélité : `npm run test:oracle` (`test-oracle/temporal-substitutions.test.ts`
+  les confronte à `get_from_directorium` de DO). Changer l'une : changer l'autre, relancer ce test.
 - **`liturgy-expected-counts.json`** : objets, jamais de tableau (Prettier), comme `expected-counts.json`.
   Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
   les touche pas.

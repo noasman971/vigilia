@@ -222,8 +222,8 @@ est `from_file` lit `to_file` à sa place, à la messe comme à l'office (`horas
 Construction (`packages/content-builder/src/temporal-substitutions.ts`) :
 
 - marque d'ordre des octets ôtée, lignes coupées sur `\r?\n` (`do_read`) ;
-- une ligne est gardée si elle n'a pas de version, ou si sa version contient « 1960 » (motif sans
-  `\b` : « 1960 Newcal » compte) ;
+- une ligne est gardée si sa version est fausse pour Perl (`!$ver` : absente, vide ou « 0 »), ou si
+  elle contient « 1960 » (motif sans `\b` : « 1960 Newcal » compte) ;
 - une clé répétée garde sa dernière valeur ;
 - une clé ni `Tempora/…` ni `MM-JJ` n'est jamais lue par Divinum Officium. Elle est écartée et notée
   au rapport (`temporalSubstitutions.excluded`) : `C05-18=Votive/Coronatio`, ligne 1 ;
@@ -232,7 +232,9 @@ Construction (`packages/content-builder/src/temporal-substitutions.ts`) :
   cas n'existe au commit épinglé.
 
 25 lignes au commit épinglé, égales aux lignes 1960 que lit l'outil de l'oracle (contrôle croisé de
-`liturgie:comparer`).
+`liturgie:comparer`). Les deux lectures suivent le même algorithme, écrit deux fois : ce contrôle ne
+dit pas qu'elles sont fidèles à Divinum Officium. `npm run test:oracle` les confronte à
+`get_from_directorium` de Divinum Officium (`tools/reference/test-oracle/temporal-substitutions.test.ts`).
 
 ### `text_provenance`
 

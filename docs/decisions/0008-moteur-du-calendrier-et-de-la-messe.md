@@ -704,10 +704,10 @@ Conséquences, toutes dans la PR du lot P06 :
 - SQL retenu : la table ci-dessus, plus des contraintes. `from_file` et `to_file` sont `NOT NULL` et
   commencent par `Tempora/` (`GLOB 'Tempora/?*'`), et `to_file <> from_file`.
 - Lecture : `packages/content-builder/src/temporal-substitutions.ts`, seconde lecture de
-  `load_tempora` et de `do_read`, indépendante de celle de l'oracle. Celle de l'oracle
-  (`temporal-substitutions-1960.ts`) n'est pas touchée : elle entre dans la clé de cache de l'oracle.
-  Le code est porté sous MIT : l'avis est en tête du fichier, et une ligne est ajoutée à
-  `THIRD_PARTY_LICENSES.md`.
+  `load_tempora` et de `do_read`. C'est le même algorithme que celui de l'oracle
+  (`temporal-substitutions-1960.ts`), écrit une seconde fois : les deux lectures ne sont pas
+  indépendantes. Le code est porté sous MIT : l'avis est en tête du fichier, et une ligne est
+  ajoutée à `THIRD_PARTY_LICENSES.md`.
 - Règles de la construction :
   - une clé `Tempora/…` entre dans la table ;
   - une clé qui n'est ni `Tempora/…` ni `MM-JJ` n'est jamais lue par DO : elle est écartée et notée
@@ -724,7 +724,9 @@ Conséquences, toutes dans la PR du lot P06 :
   1, les lignes du candidat sont comptées sans être comparées.
 - `liturgie:comparer` fait le contrôle croisé (`check-temporal-substitutions.ts`). Un écart fait
   échouer `--check`. Le résultat est écrit dans `summary.json` (`temporalSubstitutions`) et dans
-  `report.md`.
+  `report.md`. Ce contrôle vérifie que la table égale la lecture de l'oracle sur la même copie
+  (écrite puis relue sans perte). Il ne vérifie pas que la lecture est fidèle à DO : une erreur
+  commune aux deux lectures lui échappe.
 
 Mesuré (**vérifié**, Windows, 10 décembre 2026) :
 
@@ -742,6 +744,38 @@ Mesuré (**vérifié**, Windows, 10 décembre 2026) :
   `liturgy-classifications.json`, et `liturgy-expected-counts.json` est inchangé.
 - `contenu:comparer -- --check` rend 0, avec `expected-counts.json` inchangé.
 - `verifier-droits` rend 0 et contrôle 25 remplacements.
+
+**Corrigé après la relecture adverse de P06** (10 décembre 2026) :
+
+- Lecture de l'oracle : une ligne de version « 0 » est gardée, comme par `load_tempora`
+  (`!$ver || $ver =~ /1960/`, `Directorium.pm` l. 118 : « 0 » est faux en Perl). L'oracle l'écartait,
+  le constructeur la gardait : une telle ligne dans un commit futur de DO aurait fait échouer le
+  contrôle croisé en mettant en cause la table. Aucune ligne de version « 0 » au commit épinglé :
+  défaut latent, sans effet sur les 25 lignes. Le fichier entre dans la clé de cache : l'oracle est
+  recalculé une fois (sorties identiques, mesure ci-dessous ; en CI, un recalcul au prochain passage
+  du job « Liturgie »).
+- Fidélité des deux lectures : `tools/reference/test-oracle/temporal-substitutions.test.ts`
+  (`npm run test:oracle`) charge `Directorium.pm` de la copie et demande chaque clé à
+  `get_from_directorium('tempora', …)`, avec `DIRECTORIUM_DATA_PATH`. Sur un fichier factice
+  (versions « 0 », vide, « 00 », « 0 » suivi d'une espace, clé répétée, ligne sans « = » d'une autre
+  version, ligne vide, marque d'ordre des octets, CRLF) puis sur `Generale.txt` de la copie (26 clés
+  gardées : les 25 et `C05-18`), les deux lectures rendent les valeurs de DO. Chaque clé est aussi
+  demandée avec « .txt » : DO ne rend rien (section 5.3, `resolveTempNat`).
+- Lecteurs de la table chez DO : trois, dans `web/cgi-bin/horas/` : `horascommon.pl` (l. 68 et
+  146-147), `kalendar/kal.pl` (l. 118) et `specmatins.pl` (l. 1720-1724). Le troisième manquait au
+  commentaire du constructeur et à la raison notée au rapport (`C05-18`).
+
+Mesuré après correction (**vérifié**, Windows, 10 décembre 2026) :
+
+- Oracle 2020-2050 avec les propres, recalculé sans cache : 95 sorties en 207 s, diagnostics à 0.
+  Le manifeste ne change que par l'empreinte de `temporal-substitutions-1960.ts` dans la clé de
+  cache ; les empreintes des 95 sorties, `oracle-line-fingerprints.json`,
+  `temporal-substitutions-1960.json` et `transfer-tables.json` sont identiques à l'octet.
+- `liturgie:comparer -- --check` rend 0 : 25 en base, 25 lus par l'oracle, 25 identiques ;
+  `pendingR1` 0 ; `liturgy-expected-counts.json` inchangé. `test:oracle` : 8 tests sur 8.
+- Bases : empreintes inchangées (`836bc43e…`, `1259399a…`) ; non-régression face aux bases d'avant
+  la correction et à `public-p04` : 0 `changed`. Seule la raison notée pour `C05-18` au rapport de
+  construction change (elle cite les trois lecteurs).
 
 Ce qui n'entre pas en base :
 
@@ -952,6 +986,11 @@ Points fixés :
 ### 5.3 Temporal, substitutions, fichiers spéciaux
 
 - Temporal : `hc` l. 136-199, puis `temporalSubstitutions`.
+- `resolveTempNat` (`web/cgi-bin/horas/specmatins.pl`, l. 1720-1724, leçons de Matines du 29 décembre
+  au 5 janvier) lit aussi la table de `Generale.txt`, mais avec une clé `Tempora/NatJJ.txt` (avec
+  « .txt »). Aucune clé du fichier ne finit par « .txt » (vérifié au commit épinglé, et par
+  `test-oracle/temporal-substitutions.test.ts`) : en pratique, DO n'y trouve jamais rien. Le lot qui
+  portera cette fonction n'y applique donc pas `temporalSubstitutions`.
 - Fichiers nommés par le code de DO (`Nat2-0`, `10-DUr`, `12-24s`, `Epi1-0a`, `Pent01-0a`, `10-DUP`,
   `Commune/Propaganda`…) : constantes de `special-files.ts`, chacune avec sa ligne de DO. Un test avec
   base vérifie qu'ils existent.
@@ -2037,6 +2076,9 @@ l'aide de DO et dans le registre) :
   À la relecture de P02 (10 décembre 2026) : séparateurs des oraisons dans l'oracle réel (section
   8.5) ; `prayer('Oremus')`, `$oremusflag`, `expand` ; vigile de la messe en 1960 (`pr` l. 266-279,
   section 8.4) ; manifeste de l'oracle identique à l'octet après une exécution sans recalcul.
+  À la relecture de P06 (10 décembre 2026) : les trois lecteurs de la table de `Generale.txt` chez DO
+  (section 4.4) ; les deux lectures de Vigilia rendent les valeurs de `get_from_directorium`, sur un
+  fichier factice et sur la copie (`test-oracle/temporal-substitutions.test.ts`).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;

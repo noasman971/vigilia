@@ -76,6 +76,12 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 
 - Sélection de lignes d'un renvoi (« 4-2 », fin « 0 ») alignée sur `splice` de Perl ; un début « 0 »
   est refusé. Aucun effet sur la base.
+- Lecture de `Tabulae/Tempora/Generale.txt` par l'oracle : une ligne de version « 0 » est gardée,
+  comme par `load_tempora` (« 0 » est faux en Perl). Aucune ligne de ce genre au commit épinglé :
+  oracle recalculé une fois, sorties identiques. `npm run test:oracle` confronte maintenant les deux
+  lectures de ce fichier (constructeur, oracle) à `get_from_directorium` de Divinum Officium : elles
+  suivent le même algorithme, écrit deux fois, et le contrôle croisé de `liturgie:comparer` ne dit pas
+  qu'elles sont fidèles.
 
 ## [phase-1] — 2026-12-04
 
