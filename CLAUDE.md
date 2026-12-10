@@ -83,9 +83,9 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | Paquet | Rôle | État |
 |---|---|---|
 | `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) |
-| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1 | Fait |
+| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1, contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
-| `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface au schéma 1, sans implémentation |
+| `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
 | `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Fait |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |

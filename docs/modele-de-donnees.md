@@ -439,6 +439,33 @@ Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le l
 | Clés à plusieurs variantes | 34 |
 | Clés à une seule variante, conditionnelle | 57 |
 
+## Lecture par le moteur
+
+Depuis le lot P05 de la phase 2 ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
+sections 4.2 et 4.3). Le moteur ne lit pas la base : `@vigilia/content-reader` lui donne deux objets,
+dont les types sont dans `packages/content-schema/src/engine-data.ts`.
+
+| Objet | Fonction | Ce qui est lu |
+|---|---|---|
+| `CalendarData`, instantané immuable lu une fois | `readCalendarData(rows)` | `PRAGMA user_version` ; `metadata.content_fingerprint` ; tout `calendar_entries`, groupé par `month_day`, par `position` ; `temporal_substitutions` si la table existe (schéma 2), sinon rien ; pour chaque fichier latin des deux domaines, les noms de ses sections (triés, sans doublon) et le texte des sections `Rank`, `Rule`, `Officium`, `Name`, `Commemoratio…` (`CALENDAR_SECTION_PATTERN`), variantes par `position` ; toutes les sections latines de `horas/Psalterium/Comment` |
+| `TextLookup`, lecture à la demande | `createTextLookup(rows)` | `findVariants(domaine, fichier, section, langue)` : variantes par `position`, tableau vide si absente ; `hasFile(domaine, fichier)` : au moins un texte **latin** du fichier dans ce domaine, comme `checklatinfile` de Divinum Officium. Chaque réponse est gardée en mémoire |
+
+- Latin seulement pour l'instantané et `hasFile` : le calendrier ne lit pas les traductions. La base
+  privée a 8 fichiers français sans latin ; ils n'existent pas pour `hasFile`.
+- Un texte n'est jamais réécrit : la variante est rendue telle que la base la garde, conditions et
+  renvois gardés compris (le moteur les résout).
+- Valeur d'un autre type que prévu, domaine inconnu, empreinte absente : `ContentDatabaseError` de
+  code `corrupt`. Dans Node, `openContentDatabase` (`@vigilia/content-reader/node`) ouvre en lecture
+  seule et refuse un fichier absent (`missing`), une autre version (`wrong-schema-version`) ou une
+  base sans `metadata`, `texts` ou `calendar_entries` (`corrupt`).
+- Mesures du 10 décembre 2026 (base publique, Windows, Node 22.14.0) : 3 215 fichiers (2 189 de
+  l'office, 1 026 de la messe), 36 612 noms de sections, 7 779 sections du motif (7 781 variantes,
+  380 530 caractères), 18 sections de `Psalterium/Comment`. `readCalendarData` : 80 à 95 ms au
+  premier appel, 60 à 80 ms ensuite. Le texte des sections du motif se lit par un parcours de toute
+  la table : la base n'a pas d'index sur `section`.
+- Les tests sans base utilisent `createMemoryCalendarData` et `createMemoryTextLookup` : mêmes règles,
+  textes donnés dans l'ordre de la base.
+
 ## Langues et traductions
 
 - **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joint le latin et la

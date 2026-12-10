@@ -407,6 +407,11 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
   refusée dans ses tests, dans `content-builder` ni dans `tools/reference` ; aucun faux positif sur
   `CivilDate` ni sur une propriété nommée `Date`. Ces règles évitent une erreur ; elles n'arrêtent pas
   un contournement voulu (`Reflect.get`, variable intermédiaire).
+- ESLint, moteur (code et tests) : `@vigilia/content-schema` par `import type` seulement
+  (`@typescript-eslint/no-restricted-imports`, `allowTypeImports`), et `import { type X }` refusé
+  (`@typescript-eslint/no-import-type-side-effects`) : il garderait l'import du module à l'exécution.
+  Ajouté au lot P05 ; essayé par `eslint --stdin` : valeur importée, `export … from` et
+  `import { type X }` refusés, `import type` accepté.
 - En tête de chaque fichier porté de DO : avis MIT, comme `conditions.ts`. Ligne correspondante dans
   `THIRD_PARTY_LICENSES.md`.
 - TSDoc de chaque fonction de branche : fichier et lignes de DO, numéros du Code.
@@ -492,6 +497,22 @@ export interface TextLookup {
 `FixedCalendarEntry` passe de `content-reader` à `content-schema` ; `content-reader` le réexporte. Un test
 avec base vérifie que l'instantané contient chaque fichier cité par les constantes du moteur.
 
+Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-data.ts` :
+
+- l'instantané est latin : `headers` a une entrée par fichier qui a au moins un texte latin dans le
+  domaine (3 215 dans la base publique), pas seulement les dossiers `Tempora`, `Sancti`, `Commune` ;
+  un fichier absent de `headers` n'existe pas en latin dans ce domaine ;
+- `sections` garde l'ordre de la base (sections et variantes, `position` croissante) ; `sectionNames`
+  est trié comme les chaînes de JavaScript, sans doublon. Raison : la requête par fichier
+  (`group_concat`) est cinq fois plus rapide que la requête par section, et l'ordre de `group_concat`
+  n'est pas garanti par SQLite. Ces noms servent à savoir si une section existe ;
+- `hasFile` ne regarde que le latin, comme `checklatinfile` (`SS` l. 961-982). La base privée a 8
+  fichiers français sans latin : ils n'« existent » pas pour le repli. Un fichier dont toutes les
+  sections ont été écartées par le tri n'existe pas non plus (effet sur le repli de la messe vers
+  l'office : à mesurer au lot P09) ;
+- `commentSections` contient toutes les sections latines de `horas/Psalterium/Comment` (18 dans la
+  base publique).
+
 ### 4.3 `@vigilia/content-reader`
 
 - Fonctions synchrones, sans Node :
@@ -521,6 +542,23 @@ avec base vérifie que l'instantané contient chaque fichier cité par les const
 - L'interface asynchrone `ContentReader` reste, pour l'app.
 - Raison d'un seul paquet : une seule implémentation des requêtes, deux adaptateurs de quelques lignes
   (`node:sqlite`, `expo-sqlite` en phase 3). L'app n'importe jamais `./node`.
+- **Fait au lot P05** (10 décembre 2026). Écarts et ajouts, décisions techniques :
+  - `openContentDatabase(path, { acceptedSchemaVersions })` : par défaut, la version courante
+    seulement ; l'option sert au comparateur, qui lit aussi d'anciennes bases. `corrupt` couvre aussi
+    une table du lecteur absente (`metadata`, `texts`, `calendar_entries`) ;
+  - `tsconfig.node.json` vérifie aussi `test/node/` : tests de l'adaptateur sur une petite base écrite
+    dans un dossier temporaire, lancés par `npm test` (ni base de contenu, ni réseau, ni Perl ;
+    `node:sqlite`, comme les tests de `content-builder`). `tsconfig.json` exclut `src/node` et
+    `test/node` ;
+  - une valeur d'un autre type que prévu (colonne, domaine inconnu) lève `corrupt` ;
+  - mesures (Windows, Node 22.14.0, base publique) : `readCalendarData` 80 à 95 ms au premier appel,
+    60 à 80 ms ensuite ; 3 215 fichiers, 7 779 sections du motif (7 781 variantes, 380 530
+    caractères), 36 612 noms de sections. La requête des sections du motif parcourt toute la table
+    (pas d'index sur `section`, environ 35 ms) : levier pour le lot P17 si le téléphone est lent ;
+  - « environ 6 146 lignes d'en-tête » (mesure du 4 décembre, requête non gardée) : la base de la
+    phase 1 et celle d'après P04 donnent 6 131 variantes de `[Rank]`, `[Rule]`, `[Officium]`, `[Name]`
+    pour `Tempora`, `Sancti`, `Commune` sans les propres locaux (282 565 caractères après P04), et
+    7 655 avec eux. Nombre figé dans `content-reader/test-content`.
 
 ### 4.4 Schéma 2
 

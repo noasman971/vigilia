@@ -11,5 +11,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "vitest run --dir test"
+  },
+  "dependencies": {
+    "@vigilia/content-schema": "0.0.0"
   }
 }

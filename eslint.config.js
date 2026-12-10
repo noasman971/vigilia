@@ -7,7 +7,8 @@
 //
 // Garde-fous de la phase 2 (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans le code
 // (pas dans les tests) ; ni `Date` ni module de Node dans le moteur ; pas de module de Node dans le
-// lecteur de contenu, sauf dans `src/node/`.
+// lecteur de contenu, sauf dans `src/node/` ; contrat de données lu par `import type` seulement dans
+// le moteur (lot P05).
 import { builtinModules } from 'node:module';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -89,6 +90,27 @@ export default defineConfig(
     ignores: ['packages/content-reader/src/node/**'],
     rules: {
       'no-restricted-imports': ['error', NODE_MODULES_RESTRICTION],
+    },
+  },
+  {
+    // Le moteur lit le contrat de données (`content-schema`, `engine-data.ts`) par `import type`
+    // seulement : aucun code de ce paquet, zod compris, n'entre dans le moteur (ADR 0008, 3.2).
+    // `import { type X }` chargerait quand même le module : `import type` est exigé.
+    files: ['packages/liturgy-engine/src/**/*.ts', 'packages/liturgy-engine/test/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@vigilia/content-schema',
+              allowTypeImports: true,
+              message: 'Le moteur importe content-schema par « import type » seulement (ADR 0008, 3.2).',
+            },
+          ],
+        },
+      ],
+      '@typescript-eslint/no-import-type-side-effects': 'error',
     },
   },
 );

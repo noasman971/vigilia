@@ -2,14 +2,17 @@
   "name": "@vigilia/content-reader",
   "version": "0.0.0",
   "private": true,
-  "description": "Lecture de la base de contenu derrière une interface (Node ou Expo).",
+  "description": "Lecture de la base de contenu : synchrone pour le moteur, adaptateur Node à part.",
   "license": "MPL-2.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./node": "./src/node/open-content-database.ts"
   },
   "scripts": {
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p . && tsc -p tsconfig.node.json",
+    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
+    "test:contenu": "vitest run --dir test-content --execArgv=--disable-warning=ExperimentalWarning"
   },
   "dependencies": {
     "@vigilia/content-schema": "0.0.0"

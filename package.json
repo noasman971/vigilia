@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces --if-present",
-    "test:contenu": "npm run test:contenu -w @vigilia/content-builder",
+    "test:contenu": "npm run test:contenu --workspaces --if-present",
     "verifier-droits": "npm run verifier-droits -w @vigilia/content-builder",
     "contenu": "npm run contenu -w @vigilia/content-builder --",
     "contenu:sources": "npm run contenu:sources -w @vigilia/content-builder --",

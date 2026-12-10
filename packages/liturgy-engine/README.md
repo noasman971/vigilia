@@ -36,6 +36,12 @@ de 40 lignes au plus. Dans tout le paquet : aucun module de Node (`node:*` et no
 dynamique échappe à ESLint, mais le typecheck le refuse (pas de types Node). Ces règles évitent une
 erreur ; elles n'arrêtent pas un contournement voulu.
 
+Données (lot P05, ADR 0008, section 4.2) : le moteur ne lit pas la base. Il recevra un instantané
+`CalendarData` et un `TextLookup` synchrone, dont les types sont dans `@vigilia/content-schema`
+(`src/engine-data.ts`), sa seule dépendance. Il les importe par `import type` seulement (ESLint le
+contrôle) : rien de ce paquet, zod compris, n'entre dans le moteur. `@vigilia/content-reader` les
+fabrique ; le moteur ne dépend pas de lui, même en test.
+
 ## API
 
 | Export | Rôle |

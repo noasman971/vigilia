@@ -1,6 +1,7 @@
 # Architecture
 
-État : phase 1, « Contenu latin et droits » (3 décembre 2026). Ce qui est prévu est marqué **À venir**.
+État : phase 1, « Contenu latin et droits » (3 décembre 2026), puis lots de la phase 2 (P03 à P05,
+10 décembre 2026). Ce qui est prévu est marqué **À venir**.
 
 ## Vue d'ensemble
 
@@ -14,9 +15,9 @@ vigilia/
 ├── eslint.config.js         ESLint « flat » des paquets et des outils (apps/mobile a la sienne)
 ├── packages/
 │   ├── liturgy-engine/      moteur : TypeScript pur, zéro I/O
-│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v1 (zod, sans I/O)
+│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v1, contrat du moteur (sans I/O)
 │   ├── content-builder/     copie de Divinum Officium, construction des bases, tri, droits (Node)
-│   ├── content-reader/      lecture de la base derrière une interface (interface seule)
+│   ├── content-reader/      lecture de la base : instantané du calendrier, textes (sans Node ; ./node à part)
 │   └── liturgy-cli/         ligne de commande de test (squelette)
 ├── tools/
 │   └── reference/           comparaison avec le moteur Perl de Divinum Officium, non-régression (Node, Perl)
@@ -44,10 +45,10 @@ vigilia/
 
 | Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) |
-| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 1 |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) |
+| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 1 ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05 |
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases |
-| `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` (types) | Types et interface `ContentReader` au schéma version 1, sans implémentation |
+| `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError`). Interface asynchrone `ContentReader` (app) encore sans implémentation |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | rien | Affiche l'aide ; `day` et `mass` répondent « phase 2 » |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `zod` | Scripts `contenu:comparer` et `contenu:non-regression` |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
@@ -58,6 +59,29 @@ dans `node_modules/@vigilia/`. Chaque paquet exporte `./src/index.ts` (champ `ex
 compilation, Node et Vitest lisent le TypeScript directement.
 
 Chaque README de paquet détaille son API.
+
+## Contrat entre le moteur et les données
+
+Décidé par [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 4.2 et 4.3 ;
+en place depuis le lot P05 de la phase 2.
+
+```
+@vigilia/content-schema     src/engine-data.ts : CalendarData, TextLookup, FixedCalendarEntry… (types)
+   ▲ import type                ▲
+@vigilia/liturgy-engine     @vigilia/content-reader   readCalendarData, createTextLookup (sans Node)
+                                                      ./node : openContentDatabase (node:sqlite)
+```
+
+- Le moteur ne lit pas la base : il reçoit un instantané immuable `CalendarData` (fêtes fixes, en-têtes
+  `[Rank]`, `[Rule]`, `[Officium]`, `[Name]` et commémoraisons de chaque fichier latin, libellés de
+  `Psalterium/Comment`, remplacements du temporal) et un `TextLookup` synchrone pour la composition.
+- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur. La CLI et `tools/reference` les
+  relient.
+- `content-reader` a deux configurations TypeScript : `tsconfig.json` sans types Node (`src` sauf
+  `src/node`, `test` sauf `test/node`) ; `tsconfig.node.json` avec (`src/node`, `test/node`,
+  `test-content`). `typecheck` lance les deux.
+- Les requêtes sont écrites une fois ; l'adaptateur `SqlRows` fait quelques lignes (`node:sqlite`
+  maintenant, `expo-sqlite` en phase 3, API synchrone **supposée**).
 
 ## Parcours d'un texte, de la source à l'écran
 
@@ -73,7 +97,7 @@ Chaque README de paquet détaille son API.
 | 8. Contrôler | `npm run verifier-droits`, `npm run test:contenu` | Échec si un texte, un média, une base ou une licence de dépendance viole les règles ; schéma, empreinte, exclusions et contrôle de langue de la base publique | Fait |
 | 9. Comparer | `npm run contenu:comparer` (`tools/reference`) | Chaque section face au moteur Perl de Divinum Officium ; écarts classés (voir [fidelite.md](fidelite.md)) | Fait |
 | 10. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | **À venir** (phase 2) |
-| 11. Lire la base | `content-reader` : `node:sqlite` (CLI), `expo-sqlite` (app) | Textes et source de chaque texte | **À venir** (phases 2 et 3) |
+| 11. Lire la base | `content-reader` : `node:sqlite` (CLI, `@vigilia/content-reader/node`), `expo-sqlite` (app) | Instantané du calendrier et textes de la composition, synchrones ; source de chaque texte | Node : fait (lot P05) ; app : **à venir** (phase 3) |
 | 12. Afficher | `apps/mobile` | Texte, langue déclarée, source sous chaque texte | **À venir** (phases 3 et 4) |
 
 `npm run contenu` enchaîne les étapes 2 à 7 en un seul processus, avec les mêmes fonctions que
@@ -115,10 +139,10 @@ sections 6 et 7.
 
 | Outil | Portée | Remarque |
 |---|---|---|
-| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` |
+| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` ; `@vigilia/content-schema` par `import type` seulement dans `liturgy-engine` (lot P05) |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
 | Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
-| Vitest 5 | `packages/content-builder/test-content/` | `npm run test:contenu` : exige la base publique |
+| Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique |
 
 ## Intégration continue
 
@@ -150,5 +174,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 
 - `content/original/` : textes de l'association, relus (phase 7).
 - Version 2 du schéma : tables de transfert et `Tabulae/Tempora` (phase 2).
-- Implémentations de `content-reader` (phases 2 et 3).
+- Implémentation Expo de `content-reader` et de son interface asynchrone (phase 3).
 - Site Astro dans `apps/website` (phase 11).

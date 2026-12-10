@@ -1,7 +1,8 @@
 # @vigilia/content-schema
 
 Ce que le contenu doit respecter : statuts de droits, fiches de sources, manifeste des actifs,
-schéma SQLite de la base. Aucune I/O : utilisable dans Node, l'app et le site.
+schéma SQLite de la base ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
+dans Node, l'app et le site.
 
 ## Statuts de droits
 
@@ -79,6 +80,24 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME`, `isRepositoryRelativePath` | Manifeste des actifs |
 | `validateTextSource`, `validateAssetManifest`, `validateWithSchema` | Validation, problèmes en français (« champ : message ») |
 | `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
+| `CalendarData`, `TextLookup`, `FileHeaders`, `StoredVariant`, `FixedCalendarEntry`, `FileId`, `CALENDAR_SECTION_PATTERN` | Contrat entre le moteur et les données (`src/engine-data.ts`, plus bas) |
+
+## Contrat du moteur : `src/engine-data.ts`
+
+Types seulement, plus une expression régulière (ADR 0008, section 4.2). Le moteur l'importe par
+`import type` : rien de ce paquet, zod compris, n'entre dans le moteur (ESLint le contrôle).
+`@vigilia/content-reader` fabrique ces objets depuis la base ou depuis la mémoire.
+
+| Type | Contenu |
+|---|---|
+| `CalendarData` | Instantané immuable : version du schéma, empreinte, fêtes fixes par `MM-JJ`, remplacements du temporal, en-têtes par `${domain}:${file}`, sections de `Psalterium/Comment` |
+| `FileHeaders` | Pour un fichier latin d'un domaine : sections de `CALENDAR_SECTION_PATTERN` avec leurs variantes, et noms de toutes ses sections |
+| `StoredVariant` | `variantCondition`, `text` (jamais réécrit), `isDayDependent` |
+| `FixedCalendarEntry` | Une ligne de `calendar_entries` (déplacé de `content-reader` au lot P05) |
+| `TextLookup` | `findVariants(domaine, fichier, section, langue)`, `hasFile(domaine, fichier)` (latin), synchrones |
+
+`CALENDAR_SECTION_PATTERN` : `Rank`, `Rule`, `Officium`, `Name` et toute section qui commence par
+`Commemoratio`.
 
 ## Exemple
 
