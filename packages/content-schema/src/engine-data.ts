@@ -33,8 +33,15 @@ export interface FileHeaders {
    */
   readonly sections: ReadonlyMap<string, readonly StoredVariant[]>;
   /**
-   * Noms de toutes les sections latines du fichier (existence, commémoraisons incluses), une fois
-   * chacun, triés comme les chaînes de JavaScript (`Array.prototype.sort`) : pas dans l'ordre du fichier.
+   * Noms de toutes les sections latines du fichier, commémoraisons incluses, une fois chacun, triés
+   * comme les chaînes de JavaScript (`Array.prototype.sort`) : pas dans l'ordre du fichier.
+   *
+   * Un nom présent veut dire qu'au moins une variante de la section est dans la base, pas que la
+   * section existe un jour donné. Pour Divinum Officium, une section dont toutes les variantes ont une
+   * condition n'existe que si l'une d'elles est vraie (SetupString.pl, l. 334-347) : 57 clés latines
+   * de la base publique sont dans ce cas (10 décembre 2026), dont 9 du motif. L'existence un jour
+   * donné se décide sur les variantes : `sections` pour les sections du motif, `TextLookup.findVariants`
+   * puis l'évaluation des conditions pour les autres.
    */
   readonly sectionNames: readonly string[];
 }
@@ -92,8 +99,17 @@ export interface TextLookup {
    */
   findVariants(domain: TextDomain, file: FileId, section: string, language: string): readonly StoredVariant[];
   /**
-   * Vrai si le fichier a au moins un texte latin dans ce domaine. Latin, comme `checklatinfile` de
-   * Divinum Officium (SetupString.pl, l. 961-982), qui sert au repli de la messe vers l'office.
+   * Vrai si le fichier a au moins un texte latin dans ce domaine : test élémentaire, latin, dans un
+   * seul domaine.
+   *
+   * Ce n'est pas `checklatinfile` de Divinum Officium (SetupString.pl, l. 961-982), que le moteur
+   * compose avec lui (lot P09). Dans l'office, `checklatinfile` vaut `hasFile('horas', f)`. Pour la
+   * messe, il vaut `hasFile('missa', f) || hasFile('horas', f)` (l. 974-975), et seulement
+   * `hasFile('horas', f)` si le nom contient « C1 » (l. 968 : communs `C1` à `C12…`) ; il renomme
+   * aussi les dossiers `Cist`, `M` et `OP` (l. 976-981, hors du rit romain). 594 fichiers `Sancti/`
+   * ou `Tempora/` ont du latin dans `horas` et aucun dans `missa` (base publique, 10 décembre 2026).
+   * Le repli de lecture d'un texte de la messe vers l'office n'est pas décidé par `checklatinfile`
+   * mais par `setupstring_layers` (l. 570-573), selon la langue demandée.
    */
   hasFile(domain: TextDomain, file: FileId): boolean;
 }

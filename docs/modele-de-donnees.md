@@ -448,10 +448,20 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
 | Objet | Fonction | Ce qui est lu |
 |---|---|---|
 | `CalendarData`, instantané immuable lu une fois | `readCalendarData(rows)` | `PRAGMA user_version` ; `metadata.content_fingerprint` ; tout `calendar_entries`, groupé par `month_day`, par `position` ; `temporal_substitutions` si la table existe (schéma 2), sinon rien ; pour chaque fichier latin des deux domaines, les noms de ses sections (triés, sans doublon) et le texte des sections `Rank`, `Rule`, `Officium`, `Name`, `Commemoratio…` (`CALENDAR_SECTION_PATTERN`), variantes par `position` ; toutes les sections latines de `horas/Psalterium/Comment` |
-| `TextLookup`, lecture à la demande | `createTextLookup(rows)` | `findVariants(domaine, fichier, section, langue)` : variantes par `position`, tableau vide si absente ; `hasFile(domaine, fichier)` : au moins un texte **latin** du fichier dans ce domaine, comme `checklatinfile` de Divinum Officium. Chaque réponse est gardée en mémoire |
+| `TextLookup`, lecture à la demande | `createTextLookup(rows)` | `findVariants(domaine, fichier, section, langue)` : variantes par `position`, tableau vide si absente ; `hasFile(domaine, fichier)` : au moins un texte **latin** du fichier dans ce seul domaine (ce n'est pas `checklatinfile` de Divinum Officium : voir plus bas). Chaque réponse est gardée en mémoire |
 
 - Latin seulement pour l'instantané et `hasFile` : le calendrier ne lit pas les traductions. La base
   privée a 8 fichiers français sans latin ; ils n'existent pas pour `hasFile`.
+- `sectionNames` : un nom présent veut dire qu'au moins une variante est dans la base, pas que la
+  section existe un jour donné. Les 57 « clés à une seule variante, conditionnelle » du tableau
+  ci-dessus n'existent, pour Divinum Officium, que si leur condition est vraie (SetupString.pl,
+  l. 334-347). L'existence un jour donné se décide sur les variantes.
+- `hasFile` est le test élémentaire, dans un seul domaine. `checklatinfile` de Divinum Officium
+  (SetupString.pl, l. 961-982), que le moteur composera (lot P09), vaut pour la messe
+  `hasFile('missa', f) || hasFile('horas', f)`, et seulement `hasFile('horas', f)` si le nom contient
+  « C1 » ; dans l'office, `hasFile('horas', f)`. 594 fichiers `Sancti/` ou `Tempora/` ont du latin dans
+  `horas` et aucun dans `missa`. Le repli de lecture de la messe vers l'office est décidé par
+  `setupstring_layers` (l. 570-573), selon la langue demandée, pas par `checklatinfile`.
 - Un texte n'est jamais réécrit : la variante est rendue telle que la base la garde, conditions et
   renvois gardés compris (le moteur les résout).
 - Valeur d'un autre type que prévu, domaine inconnu, empreinte absente : `ContentDatabaseError` de

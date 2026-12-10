@@ -91,7 +91,8 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
-Chaque paquet exporte `./src/index.ts`, sans compilation. Dépendances internes en version `"0.0.0"`.
+Chaque paquet exporte `./src/index.ts`, sans compilation (`content-reader` aussi `./node`, jamais
+importé par l'app). Dépendances internes en version `"0.0.0"`.
 Schéma et chiffres de la base : `docs/modele-de-donnees.md` ; décision : ADR 0007.
 
 ## Commandes (racine)

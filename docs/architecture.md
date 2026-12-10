@@ -56,7 +56,8 @@ vigilia/
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
 dans `node_modules/@vigilia/`. Chaque paquet exporte `./src/index.ts` (champ `exports`) : pas de
-compilation, Node et Vitest lisent le TypeScript directement.
+compilation, Node et Vitest lisent le TypeScript directement. `content-reader` exporte en plus
+`./node` (`src/node/open-content-database.ts`), que l'app n'importe jamais.
 
 Chaque README de paquet détaille son API.
 

@@ -93,10 +93,10 @@ dans le moteur. ESLint le contrôle dans le moteur (ADR 0008, section 3.7) : val
 | Type | Contenu |
 |---|---|
 | `CalendarData` | Instantané immuable : version du schéma, empreinte, fêtes fixes par `MM-JJ`, remplacements du temporal, en-têtes par `${domain}:${file}`, sections de `Psalterium/Comment` |
-| `FileHeaders` | Pour un fichier latin d'un domaine : sections de `CALENDAR_SECTION_PATTERN` avec leurs variantes, et noms de toutes ses sections |
+| `FileHeaders` | Pour un fichier latin d'un domaine : sections de `CALENDAR_SECTION_PATTERN` avec leurs variantes, et noms de toutes ses sections (au moins une variante dans la base ; l'existence un jour donné dépend des conditions) |
 | `StoredVariant` | `variantCondition`, `text` (jamais réécrit), `isDayDependent` |
 | `FixedCalendarEntry` | Une ligne de `calendar_entries` (déplacé de `content-reader` au lot P05) |
-| `TextLookup` | `findVariants(domaine, fichier, section, langue)`, `hasFile(domaine, fichier)` (latin), synchrones |
+| `TextLookup` | `findVariants(domaine, fichier, section, langue)`, `hasFile(domaine, fichier)` (latin, un seul domaine : pas `checklatinfile` de Divinum Officium, voir le TSDoc), synchrones |
 
 `CALENDAR_SECTION_PATTERN` : `Rank`, `Rule`, `Officium`, `Name` et toute section qui commence par
 `Commemoratio`.

@@ -22,7 +22,7 @@ réexporte. Le moteur ne dépend pas de ce paquet, ni ce paquet du moteur.
 |---|---|
 | `SqlRows` | `all(sql, ...params)` : toutes les lignes d'une requête. Seul point de contact avec SQLite |
 | `readCalendarData(rows)` | Instantané `CalendarData` : version, empreinte, fêtes fixes, remplacements du temporal (table du schéma 2 ; vide sans elle), en-têtes de chaque fichier latin des deux domaines, sections de `horas/Psalterium/Comment`. Latin seulement |
-| `createTextLookup(rows)` | `TextLookup` : `findVariants(domaine, fichier, section, langue)` (par `position`, tableau vide si absente) et `hasFile(domaine, fichier)` (fichier latin, comme `checklatinfile` de Divinum Officium). Réponses gardées en mémoire |
+| `createTextLookup(rows)` | `TextLookup` : `findVariants(domaine, fichier, section, langue)` (par `position`, tableau vide si absente) et `hasFile(domaine, fichier)` (au moins un texte latin du fichier dans ce seul domaine ; ce n'est pas `checklatinfile` de Divinum Officium, qui pour la messe regarde aussi `horas` : voir plus bas). Réponses gardées en mémoire |
 | `createMemoryCalendarData(input)`, `createMemoryTextLookup(texts)` | Les mêmes, depuis des textes en mémoire (tests sans base). `MemoryText` : `language` « la », `variantCondition` « », `isDayDependent` faux par défaut. Deux textes de même clé sont refusés |
 | `makeHeadersKey(domaine, fichier)` | Clé de `CalendarData.headers` : `${domain}:${file}` |
 | `CALENDAR_LANGUAGE`, `COMMENT_FILE`, `MEMORY_CONTENT_FINGERPRINT` | « la », « Psalterium/Comment », empreinte factice des données en mémoire |
@@ -32,7 +32,16 @@ Règles :
 
 - `sections` d'un fichier : seulement celles de `CALENDAR_SECTION_PATTERN` (`Rank`, `Rule`, `Officium`,
   `Name`, `Commemoratio…`), dans l'ordre de la base, variantes comprises ;
-- `sectionNames` : toutes les sections latines du fichier, triées, sans doublon (existence) ;
+- `sectionNames` : toutes les sections latines du fichier, triées, sans doublon. Un nom présent veut
+  dire qu'au moins une variante est dans la base, pas que la section existe un jour donné : une section
+  dont toutes les variantes ont une condition n'existe, pour Divinum Officium, que si l'une d'elles est
+  vraie (57 clés latines de la base publique). L'existence un jour donné se décide sur les variantes
+  (`sections`, ou `findVariants` puis les conditions) ;
+- `hasFile` est le test élémentaire. `checklatinfile` de Divinum Officium (SetupString.pl,
+  l. 961-982) vaut, pour la messe, `hasFile('missa', f) || hasFile('horas', f)`, et seulement
+  `hasFile('horas', f)` si le nom contient « C1 » ; dans l'office, `hasFile('horas', f)`. Le moteur le
+  compose (lot P09). Le repli de lecture de la messe vers l'office est décidé ailleurs
+  (`setupstring_layers`, l. 570-573), selon la langue ;
 - un texte n'est jamais réécrit ni complété : conditions et renvois gardés restent tels quels.
 
 ## Node : `@vigilia/content-reader/node`

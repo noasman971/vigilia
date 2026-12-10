@@ -115,7 +115,7 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 | Couleur de l'office contre celle de la messe chez DO | Chacune vient du titre du gagnant de son domaine (`Main` l. 26-58) ; la couleur du jour de DO (ordo) est celle de l'office (`horas/kalendar/ordo.pl` l. 22-31). Après la correspondance de la section 6.5, elles diffèrent 4 jours : 2049-03-09 (office violet, messe blanche) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche, coquille « Epiiphaniam » de `missa/Latin/Tempora/Epi4-1.txt` l. 2) |
 | Couleur par lecture littérale des rubriques | Couleur de l'office : diffère de DO 15 jours, lundi (`Pasc5-1r`, 8) et mardi (`Pasc5-2`, 7) des Rogations (DO : violet ; rubriques : blanc à l'office, violet à la messe) |
 | Messes de DO | Renvoi : `Ite` 11 251, alleluia 217, `Requiescant` 93, `Benedicamus` 31. Communicantes : `C-common1962` 10 724, `C-Nat1962` 310, `C-Pent1962` 279, `C-Pasc1962` 217, `C-Epi1962` 31, `C-Asc1962` 31. Hanc igitur propre : 465 |
-| En-têtes lus par le calendrier | 6 146 lignes, 284 223 caractères (`[Rank]`, `[Rule]`, `[Officium]`, `[Name]`, deux domaines) |
+| En-têtes lus par le calendrier | **Corrigé au lot P05** (section 4.3) : 6 131 variantes, 282 565 caractères (`[Rank]`, `[Rule]`, `[Officium]`, `[Name]` de `Tempora`, `Sancti`, `Commune` sans les propres locaux, deux domaines, base d'après P04). La mesure du 4 décembre, « 6 146 lignes, 284 223 caractères », ne se reproduit sur aucune base (phase 0 : 6 303 variantes, 289 657 caractères ; phase 1 : 6 131, 283 083) |
 | ESLint `max-lines-per-function` à 40 | `packages/*/src` et `tools/*/src` : 0 dépassement. Dossiers de test : 30 |
 
 ## 1. Périmètre
@@ -444,7 +444,10 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
 
 ### 4.1 Ce que lit le moteur
 
-- Le calendrier lit environ 300 Ko d'en-têtes (mesure ci-dessus) et `calendar_entries`.
+- Le calendrier lit les sections de `CALENDAR_SECTION_PATTERN` de chaque fichier latin (7 781
+  variantes, 380 530 caractères), 36 612 noms de sections et `calendar_entries` (mesures du lot P05,
+  section 4.3). Les en-têtes du seul calendrier général en font 282 565 caractères (mesure ci-dessus,
+  corrigée).
 - La messe lit quelques dizaines de textes par jour, dans 2,5 millions de caractères (domaine `missa`).
 
 ### 4.2 Contrat entre le moteur et les données
@@ -485,7 +488,7 @@ export interface FileHeaders {
   readonly file: FileId;
   /** Sections de CALENDAR_SECTION_PATTERN, variantes dans l'ordre de la base. */
   readonly sections: ReadonlyMap<string, readonly StoredVariant[]>;
-  /** Noms de toutes les sections du fichier (existence, commémoraisons incluses). */
+  /** Noms de toutes les sections latines du fichier : au moins une variante dans la base (voir plus bas). */
   readonly sectionNames: readonly string[];
 }
 /** Mêmes champs que le type actuel de content-reader. */
@@ -512,7 +515,7 @@ export const CALENDAR_SECTION_PATTERN = /^(Rank|Rule|Officium|Name|Commemoratio.
 export interface TextLookup {
   /** Variantes d'une section, dans l'ordre de la base ; tableau vide si absente. */
   findVariants(domain: TextDomain, file: FileId, section: string, language: string): readonly StoredVariant[];
-  /** Vrai si le fichier existe dans ce domaine (repli de la messe vers l'office). */
+  /** Vrai si le fichier a un texte latin dans ce domaine. Ce n'est pas checklatinfile (voir plus bas). */
   hasFile(domain: TextDomain, file: FileId): boolean;
 }
 ```
@@ -528,11 +531,30 @@ Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-dat
 - `sections` garde l'ordre de la base (sections et variantes, `position` croissante) ; `sectionNames`
   est trié comme les chaînes de JavaScript, sans doublon. Raison : la requête par fichier
   (`group_concat`) est cinq fois plus rapide que la requête par section, et l'ordre de `group_concat`
-  n'est pas garanti par SQLite. Ces noms servent à savoir si une section existe ;
-- `hasFile` ne regarde que le latin, comme `checklatinfile` (`SS` l. 961-982). La base privée a 8
-  fichiers français sans latin : ils n'« existent » pas pour le repli. Un fichier dont toutes les
-  sections ont été écartées par le tri n'existe pas non plus (effet sur le repli de la messe vers
-  l'office : à mesurer au lot P09) ;
+  n'est pas garanti par SQLite ;
+- un nom de `sectionNames` veut dire qu'au moins une variante de la section est dans la base, pas que
+  la section existe un jour donné. Pour DO, une section dont toutes les variantes ont une condition
+  n'existe que si l'une d'elles est vraie : `setupstring` ne garde que la variante vraie (`SS`
+  l. 334-347), puis le code teste `exists($w{…})` (par exemple `pr` l. 491, `hc` l. 631 et 804).
+  57 clés latines de la base publique n'ont que des variantes sous condition, dont 9 du motif (par
+  exemple `missa/Tempora/Pasc5-3 [Commemoratio Oratio]`, « non rubrica 1960 » ;
+  `horas/Sancti/12-14bmv [Lectio1]`, « feria 4 »). L'existence un jour donné se décide donc sur les
+  variantes : `sections` pour les sections du motif, `TextLookup.findVariants` puis l'évaluation des
+  conditions pour les autres ;
+- `hasFile` est le test élémentaire : un texte latin du fichier dans ce seul domaine. Latin seulement,
+  comme `checklatinfile` (`SS` l. 961-982) ; la base privée a 8 fichiers français sans latin, qui
+  n'« existent » pas. Mais `hasFile` n'est pas `checklatinfile`, que le moteur compose avec lui (lot
+  P09). Dans l'office, `checklatinfile` vaut `hasFile('horas', f)`. Pour la messe (`$datafolder` de la
+  messe ; `hc` l. 176, 239, 257, 273 servent aux deux domaines), il vaut
+  `hasFile('missa', f) || hasFile('horas', f)` (l. 974-975), et seulement `hasFile('horas', f)` si le
+  nom contient « C1 » (l. 968 : communs `C1` à `C12…`, absents de `missa` dans la base) ; il renomme
+  aussi les dossiers `Cist`, `M` et `OP` (l. 976-981, hors du rit romain). 594 fichiers `Sancti/` ou
+  `Tempora/` ont du latin dans `horas` et aucun dans `missa` (base publique ; par exemple
+  `Sancti/07-16sab`, `Sancti/10-DP`) : `hasFile('missa', f)` est faux, `checklatinfile` vrai. Le repli
+  de lecture d'un texte de la messe vers l'office n'est pas décidé par `checklatinfile` mais par
+  `setupstring_layers` (`SS` l. 570-573), selon la langue demandée. Un fichier dont toutes les
+  sections ont été écartées par le tri n'existe pas non plus (effet sur le repli : à mesurer au lot
+  P09) ;
 - `commentSections` contient toutes les sections latines de `horas/Psalterium/Comment` (18 dans la
   base publique).
 
