@@ -80,7 +80,18 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   - les renvois gardés (4 décembre 2026, plus bas) : `keepRawSection`, `keepRawInclusion`,
     `isDayDependentInclusion`, `isChangedByPaschalCommon`, `expandOutsideTarget`,
     `isResolvedByGetrefs`, `isOratioBuiltByGetrefs`. 188 textes latins changés face à la base d'avant
-    les renvois gardés (`0820722c…`).
+    les renvois gardés (`0820722c…`) ;
+  - les renvois de domaine (phase 2, lot P04, ADR 0008, section 4.5, point 2) :
+    `isDomainDependentInclusion`. Un renvoi d'un texte de l'office que la messe lit (commun `C\d`,
+    fichier absent de `missa`) est gardé quand la messe lit le fichier visé dans `missa` avec un autre
+    texte (ou un texte dépendant du jour) ; le moteur le résoudra dans le domaine du lecteur ;
+  - les héritages de domaine (relecture de P04) : `listSections` cherche chaque parent (« @Parent ») depuis
+    le domaine demandé, comme `setupstring($calledlang, …)` ; `findDomainDependentParent` garde une section
+    héritée que la messe hérite d'un autre texte, sous la forme « @Parent:Section ». Limites (sections
+    que seule la messe hérite, ou seul l'office) : `docs/modele-de-donnees.md` ;
+  - les lignes échappées (lot P04, point 3) : `finishStoredText` remet un « ~ » (`escapeFixedText` du
+    moteur, `src/text/escapes.ts`) devant chaque ligne qu'une passe des conditions changerait, dans un
+    texte déjà traité pour 1960 qu'un renvoi gardé rend dépendant du jour ; jamais dans un `__preamble`.
 
   Écarts trouvés par `tools/reference` : `docs/fidelite.md`.
 - `src/content-database-builder.ts` écrit la base au schéma version 1 de `@vigilia/content-schema` :
@@ -92,19 +103,23 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   anglais et 56 français. Les textes déclenchés figurent au rapport ; la construction n'exclut rien
   d'elle-même. C'est `verifier-droits` qui échoue.
 - Rapport : `public-report.json` ou `prive-report.json`, à côté de la base. Chiffres par corpus,
-  exclusions par règle et par élément, renvois introuvables, textes déclenchés.
+  exclusions par règle et par élément, renvois introuvables, renvois et héritages de domaine
+  (`domainReferences`, « domaine/fichier [section] -> Fichier:Section », au lieu où le renvoi est
+  écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
+  introuvables), textes déclenchés.
 
-Chiffres au commit `12159e71` (vérifiés le 4 décembre 2026) :
+Chiffres au commit `12159e71` (vérifiés le 10 décembre 2026, après la relecture du lot P04) :
 
 | Base | Textes | Exclus |
 |---|---|---|
-| Publique, `la` | 36 661, dont 304 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
-| Privée, `fr` | 19 730, dont 53 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
+| Publique, `la` | 36 661, dont 465 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
+| Privée, `fr` | 19 730, dont 55 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
 | Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
 
 0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
-`calendarTitles`), 0 substitution refusée. Empreinte du contenu de la base publique :
-`sha256:1f7470f6…`.
+`calendarTitles`), 0 substitution refusée. `domainReferences` : 158 en latin (18 renvois écrits,
+140 héritages, dont 2 dans un fichier exclu), 2 en français. Empreinte du contenu de la base publique :
+`sha256:07b7dc18…` (`042250aa…` avant la relecture de P04, `1f7470f6…` avant P04).
 
 Un texte dépendant du jour garde ses renvois non développés (`@Fichier:Section[:substitutions]`) quand
 la cible dépend elle-même du jour : variantes, lignes conditionnelles, commun pascal. Un renvoi écrit
@@ -113,8 +128,11 @@ exceptions : une cible hors des dossiers lus (`SanctiM/`) est développée si el
 fixe et non vide (« _ » seul compte comme vide) ; dans une section `Commemoratio…` de l'office, un
 renvoi que `getrefs` traite à l'affichage, écrit avec ou sans son fichier (`@:X` vise le fichier de
 la section), est gardé sans marque : vers `Octava` ou `Commemoratio` (résolu par `getrefs`), ou vers un objet
-`…Oratio…` d'un fichier existant (`getrefs` y écrit antienne, verset, `$Oremus` et oraison). Détail :
-`docs/modele-de-donnees.md`.
+`…Oratio…` d'un fichier existant (`getrefs` y écrit antienne, verset, `$Oremus` et oraison). Un renvoi
+de domaine est gardé aussi, et une section héritée que la messe hérite d'un autre texte devient
+« @Parent:Section » : le texte dépend alors du domaine du lecteur (`is_day_dependent = 1`, « dépend du
+contexte »). Dans un tel texte, les lignes déjà traitées qui commencent par une parenthèse ou par « ~ »
+sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `docs/modele-de-donnees.md`.
 
 ## Contrôle des droits : `src/verify-rights.ts`
 
@@ -180,8 +198,9 @@ const { problems } = verifyRights('/chemin/du/depot');
   dépendances et copie de Divinum Officium. Dépôts jetables dans le dossier temporaire du système ;
   téléchargement testé depuis un dépôt local (`file://`), sans réseau. Le téléchargement réel depuis
   GitHub n'est testé que par le job « Contenu » de la CI.
-- `test-content/` (`npm run test:contenu`, 12 tests) : base publique construite (chiffres,
+- `test-content/` (`npm run test:contenu`, 16 tests) : base publique construite (chiffres,
   métadonnées, empreinte, aucune ligne exclue, aucun texte déclenché, renvois gardés et leurs cibles,
-  renvois hors de la base ôtés en 1960, messe du 7 octobre).
+  renvois hors de la base ôtés en 1960, messe du 7 octobre, liste figée des renvois et héritages de
+  domaine, lignes échappées de `Quad6-6 [Prelude]`).
 
-Nombres au 4 décembre 2026 : 177 tests dans `test/` (`npm run test -w @vigilia/content-builder`).
+Nombres au 10 décembre 2026 : 187 tests dans `test/` (`npm run test -w @vigilia/content-builder`).

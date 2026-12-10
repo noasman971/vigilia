@@ -44,7 +44,7 @@ vigilia/
 
 | Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | rien | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) |
 | `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 1 |
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` (types) | Types et interface `ContentReader` au schéma version 1, sans implémentation |

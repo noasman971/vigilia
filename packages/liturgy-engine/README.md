@@ -20,6 +20,14 @@ Portés depuis `SetupString.pl` de
   servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
   Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
+Code de Vigilia, rien de porté :
+
+- l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
+  section 4.5, point 3). Le constructeur de la base l'applique aux lignes d'un texte devenu dépendant
+  du jour par un renvoi gardé ; le moteur n'a pas d'étape à lui : `processConditionalLines` ôte ce
+  « ~ », une seule fois, comme `process_conditional_lines` de Divinum Officium (SetupString.pl
+  l. 464).
+
 Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
@@ -43,6 +51,10 @@ erreur ; elles n'arrêtent pas un contournement voulu.
 | `applyInclusionSubstitutions(text, substitutions)` | Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` : `s/motif/remplacement/drapeaux` à la façon de Perl, sélection de lignes (« 2 », « 2-4 », « !2 » ; « 4-2 » et « 2-0 » comme Perl). Rend `{ text, rejectedSubstitutions }` ; une expression refusée (motif non pris en charge, sélection qui commence à la ligne 0) laisse le texte inchangé. |
 | `substituteLikePerl`, `translatePerlPattern`, `selectLines` | Pièces de la précédente : une substitution, la traduction d'un motif Perl (`$` de fin, `^` avec `/m`, `\w` Unicode ; `null` si non pris en charge), une sélection de lignes (`splice` de Perl ; `RangeError` si la première ligne est avant 1). |
 | `Inclusion`, `InclusionSubstitutionResult` | Types des deux fonctions ci-dessus. |
+| `escapeFixedText(text)` | Échappe chaque ligne d'un texte déjà traité (`escapeFixedLine`). Appelé par le constructeur de la base, jamais sur un `__preamble` ; `processConditionalLines` ôte ensuite le « ~ », une fois. |
+| `escapeFixedLine(line)` | « ~ » devant une ligne qui commence par une condition ou par « ~ », la ligne telle quelle sinon : `processConditionalLines([escapeFixedLine(line)], context).lines` vaut `[line]` pour tout contexte. |
+| `isAlteredByConditions(line)` | La ligne changerait-elle en passant par `processConditionalLines` ? Oui si elle commence par une condition (espaces compris) ou par « ~ ». |
+| `LINE_ESCAPE` | Marque d'échappement de Divinum Officium en tête de ligne : « ~ ». |
 
 ## Exemple
 
@@ -66,4 +78,4 @@ npm run test -w @vigilia/liturgy-engine
 ## Mentions
 
 Algorithme des conditions, lecture des renvois et substitutions : Divinum Officium, licence MIT,
-Copyright (c) 2026 Divinum Officium.
+Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` est du code de Vigilia (MPL-2.0).
