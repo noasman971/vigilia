@@ -44,7 +44,14 @@ ligne) ; à confirmer par `gh pr checks 2`.
   P08 (registre des décisions, politiques, `applyDecision`, explication) sur `feature/phase-2-moteur`.
   Piste fusionnée le même jour (merge `8d34493`) ; `monthWeeksOctoberNovember` (P07) transcrite
   dans `decision-register.ts` à la fusion (55 entrées).
-- Reste : merge de la PR 1 ; P09 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire :
+- Lot P09 fait le 10 décembre 2026 sur `feature/phase-2-moteur` (commit `def6d13`), relu (deux
+  angles) et corrigé le même jour : en-têtes (`src/data/`), transferts T1 à T17 par règles (70 tables
+  de DO sur 70), candidats du temporal et du sanctoral (`src/calendar/`), douze points de décision.
+  `liturgy-cli` porte les tests du moteur avec la base (`test-content/`) ; `liturgie:comparer` ouvre la
+  base (`--base`). Correction (`fabe1f1`, `9e3d82c`, puis la documentation) :
+  `annunciationAndJosephAfterEaster` consultée aussi les 19 et 25 mars (jour d'arrivée de
+  l'explication, 8 jours) ; trois `appliesOn` du registre comptés en jours.
+- Reste : merge de la PR 1 ; P10 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire :
   section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
@@ -100,12 +107,12 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
-| `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision`) |
+| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09) : le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
@@ -175,8 +182,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **TypeScript** : `strict`, pas de `any`, imports relatifs en `.ts`, `import type`, ni `enum` ni
   `namespace` ni propriétés de paramètre. TSDoc sur le public. Pas de `Date` avec heure dans le moteur.
 - **Tests** : Vitest. `test/` sans base (dont `content-reader/test/node`, petite base temporaire) ;
-  `test-content/` de chaque paquet avec la base (`content-builder`, `content-reader`), lancé par
-  `npm run test:contenu` à la racine.
+  `test-content/` de chaque paquet avec la base (`content-builder`, `content-reader`, `liturgy-cli`),
+  lancé par `npm run test:contenu` à la racine.
 - **Format** : Prettier, sauf les `.md` (écrits à la main). Lancer `npm run format` après avoir écrit
   un `package.json`.
 - **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.

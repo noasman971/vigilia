@@ -1050,7 +1050,11 @@ Points fixés :
   (`transferArrivalDayCommemorations`). Décision consultée quand le calendrier du jour n'est pas vide
   et que la valeur est une fête (T11 à T16) : 9 jours en 2020-2050. Le registre comptait aussi
   2035-04-02 et 2046-04-02 pour la seule Annonciation : corrigé au lot P09 (10 décembre 2026).
-- `annunciationAndJosephAfterEaster` n'est consultée que là où ses deux options diffèrent (4 jours).
+- `annunciationAndJosephAfterEaster` n'est consultée que là où ses deux options diffèrent : 8 jours,
+  les 2 et 3 avril (fête placée) et les 19 et 25 mars (jour d'arrivée noté par l'explication) de 2035 et
+  2046. Relecture de P09 : le lot ne la consultait que les 2 et 3 avril, et l'explication des 19 et
+  25 mars donnait le jour de l'option `do` sous toute option ; registre corrigé (`appliesOn`,
+  `disagreesOn`).
 - T17 est l'option `do` de `missionSundayCollect` (seulement quand le 20 octobre est un dimanche). Le
   réglage courant de cette décision est `sub-unica` (lecture écrite, provisoire). Sous cette option
   (écrit au lot P09, [calendrier.md](../calendrier.md), « Dimanche des Missions sous `sub-unica` ») :
@@ -2269,8 +2273,13 @@ l'aide de DO et dans le registre) :
   fichier factice et sur la copie (`test-oracle/temporal-substitutions.test.ts`).
   Au lot P09 (10 décembre 2026) : 70 tables de transfert sur 70 reproduites par règles ; jours de
   consultation des douze décisions du lot sur 2020-2050, les mêmes à l'office et à la messe, égaux aux
-  dates du registre (`vigilsOmitted` : les 9 jours des tables sur 19, la branche c3 au lot P10 ; les
-  quatre `appliesOn` mesurés comptent des années, le moteur des jours) ; textes
+  dates du registre (`vigilsOmitted` : les 9 jours des tables sur 19, la branche c3 au lot P10).
+  Relecture de P09 : trois `appliesOn` mesurés comptaient des années, corrigés en jours
+  (`leapYearFeasts` 48, `twentyThreeSundaysAfterPentecost` 7, `septemberEmberDays` 93) ;
+  `annunciationAndJosephAfterEaster` consultée 8 jours (19 et 25 mars ajoutés) ; aucune clé écrite
+  deux fois dans les 70 tables de transfert (copie instrumentée) ; samedi des Quatre-Temps de l'Avent
+  (`Adv3-6`) : DO laisse la messe à 2.1, avec le même gagnant, la même classe et les mêmes
+  commémoraisons aux deux domaines (oracle, 31 jours ; `docs/calendrier.md`) ; textes
   de CR n. 24, 25, 71-77 et 111 dans la traduction ; `hc` l. 101-266, `SS` l. 334-347, 551-576,
   845-849, 860-917, 961-982, `Dir` l. 233-290 ; fichiers spéciaux présents dans la base (test avec
   base de `liturgy-cli`).

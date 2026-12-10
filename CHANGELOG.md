@@ -90,7 +90,7 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `purificationOnPreLentSunday`,
     `allSoulsOnSunday`, `vigilsOmitted` (part des tables), `missionSundayCollect` ;
   - `liturgie:comparer` : le côté Vigilia ouvre la base (`--base`) et rend les traces de ces
-    décisions ; `decisionDisagreements` : `annunciationAndJosephAfterEaster` 4 jours,
+    décisions ; `decisionDisagreements` : `annunciationAndJosephAfterEaster` 8 jours,
     `missionSundayCollect` 31 jours, aucun écart attribué (l'occurrence vient au lot P10) ;
   - `liturgy-cli` : tests avec base (`test:contenu`) des fichiers nommés par DO et de quelques
     candidats ; dépendances `@vigilia/liturgy-engine` et `@vigilia/content-reader`.

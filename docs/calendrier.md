@@ -285,7 +285,7 @@ novembre sous les deux lectures (novembre à quatre et à trois dimanches : 2026
   24 février réel prend la clé `02-29` (le jour ajouté), et les 25 à 29 février prennent les clés
   `02-24` à `02-28`. S. Matthias (`Sancti/02-24`) tombe ainsi le 25. Décision `leapYearFeasts`
   (confirmation, lecture écrite identique, à valider). Point de décision au lot P09 : notée du 24 au
-  29 février des années bissextiles, quand la clé n'est pas la date (règle
+  29 février des années bissextiles, quand la clé n'est pas la date (48 jours en 2020-2050 ; règle
   `calendar.leap-year-sanctoral-key`).
 - Tests : du 23 février au 1er mars 2024 et 2048 ; une année commune (clé = date) ; années
   séculaires 1700, 1800, 1900 (communes) et 2000 (bissextile).
@@ -333,11 +333,18 @@ Deux tests de DO sur un temps entrent au lot P09. Tous deux sont relus contre l'
 
 - Féries de l'Avent du 17 au 23 décembre : IIe classe (CR n. 24a, à vérifier) ; celles d'avant le 17
   sont de IIIe classe (n. 25b). DO : `officestring` porte à 4.9 le rang 2.1 d'une férie dont le titre
-  contient « III Adv » ou « IV Adv », quand le jour du mois dépasse 16 (`SS` l. 877-879). Du 17 au
-  23 décembre, la semaine est toujours `Adv3` ou `Adv4` (Ier dimanche de l'Avent du 27 novembre au
-  3 décembre) : le test du titre égale l'énoncé. Le 24 décembre en semaine est aussi porté à 4.9 ; la
-  vigile de Noël, de Ire classe, l'emporte (lot P10). 135 jours en 2020-2050 (règle
-  `officestring.advent-feria`).
+  contient « III Adv » ou « IV Adv » après « Feria », quand le jour du mois dépasse 16 (`SS`
+  l. 877-879). Du 17 au 23 décembre, la semaine est toujours `Adv3` ou `Adv4` (Ier dimanche de
+  l'Avent du 27 novembre au 3 décembre). Le 24 décembre en semaine est aussi porté à 4.9 ; la vigile de
+  Noël, de Ire classe, l'emporte (lot P10). 135 jours en 2020-2050 (règle `officestring.advent-feria`).
+  Le test du titre n'égale pas l'énoncé en un point (relecture de P09) : à la messe, le samedi des
+  Quatre-Temps de l'Avent (`missa/Tempora/Adv3-6`, titre « Sabbato Quattuor Temporum in Adventu »,
+  rang 2.1), toujours du 17 au 23 décembre, n'a pas « III Adv » après « Feria » : DO le laisse à 2.1,
+  alors que n. 24a et 24b en font une férie de IIe classe. L'office (`horas/Tempora/Adv3-6`) est déjà
+  à 4.9. Le moteur reproduit DO (fidélité). En 2020-2050, DO rend ces jours-là le même gagnant, la
+  même classe (« II. classis ») et les mêmes commémoraisons aux deux domaines (oracle, 31 samedis) :
+  seul le rang de la messe diffère. Il compte sous l'option `do` de `massPrecedenceRanks` (rangs de
+  la messe), pas sous le réglage courant `office-ranks` (registre, « Comportement de DO »).
 - Octaves ôtées en Carême (`hc` l. 251-266) : le fichier du sanctoral dont le titre contient
   « in … octava » est ôté quand le fichier du temporal est `Quad<n>` ou `Quadp3-3` à `Quadp3-6` (du
   mercredi des Cendres au samedi, puis le Carême et la Passion). C'est la borne de n. 74. Aucune
@@ -441,12 +448,18 @@ La ligne du jour se lit comme `occurrence` lit `get_from_directorium('transfer',
 l. 101-134). Le jour, le moteur :
 
 - consulte la décision de la ligne (`applyDecision`). `annunciationAndJosephAfterEaster` n'est
-  consultée que là où ses deux options diffèrent : 4 jours (2035 et 2046, 2 et 3 avril) ;
+  consultée que là où ses deux options diffèrent : 8 jours (2035 et 2046). Les 2 et 3 avril, elles
+  placent des fêtes différentes. Les 19 et 25 mars, jours empêchés, la fête part sous les deux
+  options, mais pas au même jour : la décision choisit le jour d'arrivée que note l'explication
+  (`transfer.transferred-away`, `findDayTransferDestination` ; corrigé à la relecture de P09 : le
+  lot notait le jour de l'option `do` sous toute option) ;
   `missionSundayCollect`, chaque dimanche des Missions (18 au 24 octobre, 31 jours), car son option
   change aussi l'oraison de la Propagation (lot P11), pas seulement la table ;
 - répartit la valeur : un fichier `Tempora/…` va au temporal, les autres au sanctoral (`Sancti/` ajouté
   quand il manque, `hc` l. 106-115), « ~ » sépare l'office et ses commémoraisons ;
-- trouve aussi si le fichier du jour est transféré ailleurs (`transfered`, `Dir` l. 233-290).
+- trouve aussi si le fichier du jour est transféré ailleurs, et où, sous les réglages (`transfered`,
+  `Dir` l. 233-290 ; seule `annunciationAndJosephAfterEaster` change une destination : la ligne T17
+  ne nomme aucun fichier du calendrier ni du temporal, vérifié sur 2020-2050).
 
 Non porté (mort dans le calendrier général de 1960) : transferts permanents et propres diocésains
 (`$permTransfer`, `;;diocèse`), vigile transférée sans fichier (`v` final, l. 125-131).
