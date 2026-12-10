@@ -155,9 +155,22 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - relecture : la dispense du 25 au 31 décembre (`nooctnat`) n'est plus gardée que sous l'option
     `do` de `massCommemorationLimitChoice` (l'option écrite limite aussi l'octave, n. 111c ; point
     écrit au registre, sans effet en 2020-2050 ; règle à part `commemorations.christmas-octave-mass`
-    pour l'explication) ; tests sans base des branches sans cas en 2020-2050 (28 mutations du moteur
+    pour l'explication) ; tests sans base de branches sans cas en 2020-2050 (28 mutations du moteur
     détectées), dont les grandes litanies un dimanche de IIe classe ; avis MIT en tête de
-    `commemoration.ts` (`nooctnat`) ; lignes de DO citées corrigées.
+    `commemoration.ts` (`nooctnat`) ; lignes de DO citées corrigées en partie ;
+  - second tour de la relecture : tests sans base des 29 branches que rien ne gardait (textes inclus
+    du gagnant à la messe, règles « no commemoratio », « omit … commemoratio » et `nocomm1960`,
+    `[Commemoratio 2]`, clé du 5 janvier, clé reprise, vigile et commun C1v, antiennes des dimanches
+    après l'Épiphanie et des 21 et 23 décembre, `Comex=`, commun pascal, rang 1.15, jour dans une
+    octave, oraisons `Epi1-0a` et du pape, renvois « @Feria: » et pascals, exceptions du temporal sous
+    un saint, règle et `climit1960` sous le temporal) et des 8 autres mutations survivantes de la
+    relecture (grandes litanies déjà incluses, semaine du mois, codes 1 et 11 de `setcc`…) : 98
+    mutations sur 98 détectées ; lignes de DO revues une à une dans la copie et
+    corrigées (code, tests, catalogue, `docs/calendrier.md`, ADR 0008) ; égalité de n. 91 sous
+    `precedence-table` : clés de DO de chaque domaine, donc mémoires omises différentes à Laudes et à
+    la messe 6 jours sur 1900-2300 (14 avril, vendredi de la Passion ; aucun en 2020-2050), écrite au
+    registre et soumise au propriétaire, test avec base du 14 avril 2079 ; description de `getrefs`
+    (`Octava`, `$ita`) corrigée ; `formatPerlNumber` : TSDoc corrigée, vrai test.
 
 ### Modifié
 

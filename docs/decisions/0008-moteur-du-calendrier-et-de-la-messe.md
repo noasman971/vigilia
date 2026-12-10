@@ -266,7 +266,7 @@ packages/liturgy-engine/src/
     christmas-octave-sunday.ts  hc l. 457-463
     advent-lent-lowering.ts     hc l. 464-468
     winner.ts                   hc l. 476-514
-    temporal-commemoration.ts   hc l. 516-548
+    temporal-commemoration.ts   hc l. 534-550, 670-778
     precedence.ts               precedence() (hc l. 1682-1989) : variantes, retraits
     commemoration-limit.ts      climit1960 (hc l. 1993-2018)
     liturgical-class.ts         rankname (hc l. 2039) et libellés de Psalterium/Comment
@@ -1265,9 +1265,9 @@ leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle
 - Clés de l'office : 10000 − rang × 1000 + indice.
 - Limite (`or` l. 591-601) : si le gagnant est ≥ 5, ou une férie ≥ 4, seule la première clé reste.
 
-Précision du lot P11 (10 décembre 2026) : port de la fin d'`occurrence` (`hc` l. 516-548, 655-777 :
+Précision du lot P11 (10 décembre 2026) : port de la fin d'`occurrence` (`hc` l. 534-550, 670-778 :
 `@commemoentries`, `$commemoratio`), de `climit1960`, d'`oratio` et de `getcommemoratio` (`or`
-l. 248-626, 651-889 ; titres de `getrefs`, l. 954-1145) ; `computePrecedence` rend la liste finale
+l. 248-625, 651-889 ; titres de `getrefs`, l. 954-1146) ; `computePrecedence` rend la liste finale
 (`commemorations`, `retainedCommemoration`, `temporalCommemoration`), et `computeLaudesCommemorations`
 les mémoires dites. Détail, approximations (**supposé** : sections jugées sur `sectionNames`, renvois
 `@…:Oratio` réduits à leur titre) et mesures : [calendrier.md](../calendrier.md), « Commémoraisons (lot
@@ -1298,6 +1298,14 @@ l'excepte pas ; n. 109 absent de la traduction, à vérifier), point écrit au r
 propriétaire avec la décision ; aucun jour de 2020-2050 n'y a deux mémoires candidates. Clé
 `missa.commemorations` identique à l'oracle les 11 592 messes (**vérifié**), numéros de messe
 empruntés (section 8.3). Couronnement : lot P12.
+
+Second tour de la relecture de P11 : sous `precedence-table`, deux mémoires de même numéro de n. 91
+gardent l'ordre des clés de DO, et ces clés diffèrent entre Laudes et la messe. Avec le plafond `two`,
+les deux domaines omettent alors des mémoires différentes : 6 jours sur 1900-2300, tous des 14 avril,
+vendredi de la Passion (1905, 1916, 2000, 2079, 2152, 2220), aucun en 2020-2050 (**mesuré**, script
+jetable ; test avec base du 14 avril 2079). Laudes gardent `Sancti/04-14` et `Sancti/04-14t`, la messe
+`Sancti/04-14` et les Sept Douleurs (`Tempora/Quad5-5Feria#Commemoratio`). Réglage gardé ; question
+au propriétaire (« Points laissés au propriétaire » ; registre, notes de `commemorationOrder`).
 
 ### 6.3 Clés de la messe
 
@@ -1628,7 +1636,7 @@ entrées réglées sur une autre option que `do` :
 | `missionSundayCollect` | `sub-unica` | 31 |
 | `rogationsGreaterLitanies` | `privileged` | 8 |
 | `papalCoronationAnniversary` | `configured` | 34 pour les trois options ; `configured` sans réglage s'écarte de DO les 31 fois où DO dit l'oraison (chaque 18 mai) |
-| `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) |
+| `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) ; hors de 2020-2050, Laudes et messe départagées autrement 6 jours (14 avril, section 6.2) |
 | `commemorationCountLowerClasses` | `two` | 0 attendu |
 | `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés) |
 | `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer (jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
@@ -2410,8 +2418,9 @@ l'aide de DO et dans le registre) :
   T3 pour 1960 lues dans `Transfer/a.txt` à `g.txt` ; test « Festum Domini » du gagnant à la l. 492 ;
   mutations du moteur (clause de l'octave ôtée, ancienne portée de `saturdayOfficeClass`, 28 décembre,
   bornes 4.9 et 6 de la vigile de l'Ascension) toutes détectées par les tests sans base.
-  Au lot P11 (10 décembre 2026) : `hc` l. 516-548, 655-777, 1993-2018, `or` l. 248-626, 651-889,
-  954-1145, `pr` l. 249-344, 379-569 et `SS` l. 860-917 relus ; mémoires de Laudes et de chaque messe
+  Au lot P11 (10 décembre 2026) : `hc` l. 534-550, 670-778, 1993-2018, `or` l. 248-625, 651-889,
+  954-1146, `pr` l. 249-344, 379-565 et `SS` l. 860-917 relus (bornes corrigées au second tour de la
+  relecture) ; mémoires de Laudes et de chaque messe
   identiques à l'oracle sur 2020-2050 (11 323 jours, 11 592 messes) ; jours de consultation des cinq
   décisions du lot égaux à `appliesOn` (test avec base, Laudes et messe 1, deux réglages) ;
   répartition des mémoires de Laudes (7 903, 3 286, 134).
@@ -2421,9 +2430,22 @@ l'aide de DO et dans le registre) :
   Sancti commemoratio », Ire classe à Laudes, dispense de l'octave de Noël, grandes litanies un
   dimanche de IIe classe, champ `laudesCommemorations`) ; 28 mutations du moteur (les 23 de la
   relecture et 5 de la correction) toutes détectées par les tests sans base ; 2021-04-25, messe 1,
-  sous les deux réglages (test avec base) ; `or` l. 976-1145 et `pr` l. 293-333, 461-509 relus
-  (lignes citées corrigées) ; renvois des sections `[Commemoratio…]` de l'office qui ne visent pas
-  une oraison : seulement des offices d'autres rubriques et de Passau (relevé sur la copie).
+  sous les deux réglages (test avec base) ; `or` l. 975-1146 et `pr` l. 293-333, 461-509 relus
+  (lignes citées corrigées en partie : le second tour en a trouvé d'autres) ; renvois des sections
+  `[Commemoratio…]` de l'office qui ne visent pas une oraison : seulement des offices d'autres
+  rubriques et de Passau (relevé sur la copie).
+  Second tour de la relecture de P11 : lignes de DO citées par le lot revues une à une dans la copie
+  (`hc`, `or`, `pr`, `SS`) et corrigées dans le code, les tests, le catalogue des règles,
+  `docs/calendrier.md` et cet ADR ; tests sans base des 29 branches que la relecture a trouvées sans
+  garde (textes inclus du gagnant à la messe, règles du jour, clés du 5 janvier et reprise, vigile
+  et commun C1v, antiennes, communs, oraisons, renvois de `getrefs`, exceptions du temporal sous un
+  saint, temporal gagnant), des 8 autres mutations survivantes de la relecture (vues par la seule
+  comparaison, ou par rien : grandes litanies déjà incluses, codes 1 et 11 de `setcc`,
+  `formatPerlNumber`) et de `Comex=` sous la IIe classe ; mutations refaites avec le jeu de la
+  relecture (`r2/mutations-list.mjs` : les 28 de la correction et 71 nouvelles) sur une copie du
+  moteur : 98 détectées sur 98 appliquées (N68 sans objet : motif absent du code) ; égalité de n. 91
+  mesurée sur 1900-2300 (section 6.2 ; test avec base du 14 avril 2079) ; clés de l'office exactes
+  en JavaScript pour tout rang de 0 à 8 au millième (balayage, `formatPerlNumber`).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2436,7 +2458,8 @@ l'aide de DO et dans le registre) :
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
   transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
-  commémoraisons au lot P11, hors des jours de 2020-2050) ; options autres que `do` (au lot P09, seules
+  commémoraisons au lot P11, hors des jours de 2020-2050 et des branches gardées par les tests sans
+  base) ; options autres que `do` (au lot P09, seules
   `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
   de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
   la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050, sauf sur
@@ -2475,6 +2498,12 @@ Reste :
   plusieurs fêtes de Ire classe qui tombent à des jours successifs et doivent être transférées ; le
   19 et le 25 mars ne se suivent pas : il ne s'appliquerait ici que par extension. Recommandation :
   `do` (n. 96a).
+- Égalité de n. 91 sous `precedence-table` (`commemorationOrder`, second tour de la relecture de
+  P11 ; section 6.2) : (1) clés de DO de chaque domaine (réglage courant ; Laudes et messe peuvent
+  omettre des mémoires différentes, 6 jours sur 1900-2300, tous des 14 avril, aucun en 2020-2050) ou
+  (2) un même départage aux deux domaines (l'ordre de l'office, par exemple). Recommandation : (1) ;
+  aucune règle citée au registre ne règle l'égalité (à vérifier), et la politique A garde DO là où le
+  Code n'est pas explicite.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes

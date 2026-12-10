@@ -727,9 +727,9 @@ Le test signale un désaccord nouveau sans rien décider.
 
 ### Commémoraisons (lot P11)
 
-Port de la fin d'`occurrence` (`hc` l. 516-548, 655-777), de `climit1960` (l. 1993-2018), d'`oratio`
-et de `getcommemoratio` de l'office (`or` l. 248-626, 651-889 ; `getrefs`, l. 954-1145) et de la
-messe (`pr` l. 249-344, 379-569). Jour même : Laudes à l'office, chaque messe. Code :
+Port de la fin d'`occurrence` (`hc` l. 534-550, 670-778), de `climit1960` (l. 1993-2018), d'`oratio`
+et de `getcommemoratio` de l'office (`or` l. 248-625, 651-889 ; `getrefs`, l. 954-1146) et de la
+messe (`pr` l. 249-344, 379-565). Jour même : Laudes à l'office, chaque messe. Code :
 `packages/liturgy-engine/src/commemorations/`, `src/precedence/temporal-commemoration.ts`,
 `commemoration-limit.ts`. API : `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`,
 champ `laudesCommemorations`) et `computeMassCommemorations` (messe n).
@@ -738,14 +738,15 @@ Liste après l'occurrence (`@commemoentries`) :
 
 - le saint gagne : le temporal passe en tête s'il atteint 2.1 (saint de rang 5 ou plus) ou 1.5, sauf
   sous un saint de rang 7 ou plus, le 1er janvier, et un temporal « Cor… » sous le Précieux Sang
-  (l. 538-541) ; le 12 janvier
+  (l. 537-540) ; le 12 janvier
   (`01-12t`), l'Épiphanie à sa place, à l'office (l. 534-537) ;
-- le temporal gagne : le saint passe en tête si `climit1960` l'admet (l. 674-676) et si la règle du
+- le temporal gagne : le saint passe en tête si `climit1960` l'admet (l. 670, 684-695) et si la règle du
   temporal n'omet pas les mémoires ; sinon la première mémoire du calendrier, à la même condition
-  (l. 732-765) ; `Epi1-0a` gagnant à l'office : l'Épiphanie en tête (l. 771-777) ;
+  (l. 723-752 ; liste vidée si `climit1960` l'omet) ; `Epi1-0a` gagnant à l'office : l'Épiphanie en
+  tête (l. 772-778) ;
 - `$commemoratio` (mémoire retenue) : la première de la liste. Les retraits de la préséance s'y
   ajoutent : paire de fêtes du Seigneur (`Festum Domini` du gagnant et de la mémoire retenue) et 28
-  juin un dimanche (`hc` l. 1682-1870). Aucun cas en 2020-2050, comme `climit1960` (mesuré).
+  juin un dimanche (`hc` l. 1804-1820). Aucun cas en 2020-2050, comme `climit1960` (mesuré).
 
 Laudes (`or` l. 248-601) :
 
@@ -788,7 +789,7 @@ Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoratio
 | Id | Consultée | Option `do` | Autre option | Jours de désaccord |
 |---|---|---|---|---|
 | `seasonCommemoration` | deux candidates au moins : 203 jours (Laudes 198, messe 203) | temporal mis en tête | liste lue | 0 |
-| `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 (stable) | 0 |
+| `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 ; à égalité, clés de DO du domaine | 0 |
 | `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours (aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
 | `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
 | `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
@@ -798,6 +799,23 @@ mercredi des Cendres) et de la Passion, Quatre-Temps (titre lu après `officestr
 l'octave de Noël ; jamais un texte inclus (identifiant suffixé), ni les grandes litanies (n. 81). Le
 numéro de n. 91 d'une mémoire est celui de son fichier (rattachement supposé) ; un texte inclus est
 une simple mémoire.
+
+Égalité de n. 91 sous `precedence-table` (relecture de P11, second tour) : deux mémoires de même
+numéro (deux simples mémoires, par exemple) gardent l'ordre des clés de DO, et ces clés diffèrent d'un
+domaine à l'autre. Avec le plafond `two` de `commemorationCountLowerClasses`, Laudes et la messe
+peuvent alors omettre des mémoires différentes. **Mesuré** sur 1900-2300 (politique `current`,
+Laudes et messe 1) : 46 jours où, parmi les mémoires que DO dit aux deux domaines, `current` n'omet
+pas les mêmes à Laudes et à la messe. 40 sont des 25 avril un dimanche (S. Marc à Laudes, litanies
+seules à la messe : `rogationsGreaterLitanies`, voulu). Les 6 autres sont des 14 avril, vendredi de la
+Passion (1905, 1916, 2000, 2079, 2152, 2220 ; Pâques le 23 avril), aucun en 2020-2050.
+Ce jour-là, sous `Tempora/Quad5-5Feria` (IIIe classe), trois candidates : `Sancti/04-14` (S. Justin,
+`Duplex;;3`), `Sancti/04-14t` (`Simplex;;1.1`) et le texte inclus des Sept Douleurs
+(`Tempora/Quad5-5Feria#Commemoratio`), ces deux dernières simples mémoires de n. 91. Clés de Laudes :
+7002, 8903, 9901 ; de la messe : 3600, 5002, 8001 (les Sept Douleurs avant `04-14t`). Sous `current`,
+Laudes gardent `04-14` et `04-14t`, la messe `04-14` et les Sept Douleurs ; sous la politique de
+fidélité, les trois sont dites aux deux. Réglage gardé en attendant le propriétaire (registre, notes de
+`commemorationOrder` et de `commemorationCountLowerClasses`) ; test avec base pour le 14 avril 2079
+(`commemoration-days.test.ts`, deux politiques).
 
 Identifiants (ADR 0008, section 8.4) : le moteur les produit dans la grammaire de la comparaison
 (`COMMEMORATION_ID_PATTERN`, même source que le comparateur ; test dans `tools/reference`).
@@ -817,11 +835,15 @@ Approximations du moteur (**supposé**, mesuré sans écart sur 2020-2050) :
   condition) ; l'instantané n'a pas le texte des oraisons et antiennes ;
 - un renvoi `@Fichier:…Oratio…` d'une section `[Commemoratio…]` devient le titre que DO lui donne
   (« !Commemoratio » et l'`[Officium]` du fichier) et des lignes neutres : les tests de DO ne portent
-  que sur les titres ; un renvoi à une section `…Commemoratio…` en lit le texte, sans les replis de DO
-  (`$ita`, `$ita $ind`, `or` l. 997-1002) ni le filtre `$octavam` ; un renvoi à toute autre section
-  (`Octava`…) devient la ligne « <fichier> <élément> missing », ses titres perdus (DO ne l'écrit que si
-  la section manque, l. 1136-1139) : seuls des offices d'autres rubriques (tridentines, Divino
-  Afflatu, cisterciennes) et les propres de Passau en ont (relevé de la relecture de P11) ;
+  que sur les titres. Renvoi à `Commemoratio…` ou à `Octava…` : DO lit la section du mot seul (`$ita`,
+  `[Commemoratio]` ou `[Octava]`), puis `<mot> <ind>`, puis l'autre indice, écrit sinon « <fichier>
+  <élément> <ind> missing », et omet une octave ou une mémoire déjà dite (`$octavam`, `or` l. 997-1024) ;
+  le moteur lit la section que nomme le renvoi si ce nom contient « Commemoratio », sans ces replis ni
+  ce filtre, et écrit « <fichier> <élément> missing » pour `Octava…`. Renvoi à toute autre section : DO
+  en lit le texte et n'écrit cette ligne que si la section manque (l. 1136-1141) ; le moteur l'écrit
+  toujours, titres perdus. Seuls des offices d'autres rubriques (tridentines, Divino Afflatu,
+  cisterciennes) et les propres de Passau ont ces deux dernières sortes de renvois (relevé de la
+  relecture de P11) ;
 - `$solemn` (messe chantée, `pr` l. 258 ; décision `sungMassCommemorations`, hors de la phase) et les
   variantes d'autres versions ne sont pas portés ; retraits de la
   préséance jugés sur le gagnant de l'office, pas sur le formulaire `m<n>` ;

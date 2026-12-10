@@ -76,10 +76,18 @@ ligne) ; à confirmer par `gh pr checks 2`.
   base : `liturgy-cli/test-content/commemoration-days.test.ts`. Relu (premier tour, deux angles) et
   corrigé le même jour : dispense de l'octave de Noël (`nooctnat`) gardée sous l'option `do` de
   `massCommemorationLimitChoice` seulement (point écrit au registre, soumis au propriétaire) ; tests
-  sans base des branches sans cas en 2020-2050 (28 mutations détectées, ADR 0008, « Vérifié ») ;
-  avis MIT de `commemoration.ts` ; lignes de DO et documents corrigés.
-- Reste : second tour de la relecture de P11 ; merge de la PR 1 ; P12 à P17, PR 2 et 3, tag
-  `phase-2`. Questions au propriétaire : section « Décisions ouvertes » plus bas.
+  sans base de branches sans cas en 2020-2050 (28 mutations détectées ; le second tour a trouvé 29
+  autres branches sans garde) ; avis MIT de `commemoration.ts` ; lignes de DO et documents corrigés.
+  Second tour (même jour) : tests sans base de ces 29 branches et des 8 autres mutations survivantes
+  de la relecture (grandes litanies déjà incluses, semaine du mois, codes 1 et 11 de `setcc`…) :
+  98 mutations sur 98 détectées (la 99e ne s'applique pas ; ADR 0008, « Vérifié ») ; lignes de DO
+  revues une à une dans la copie et corrigées ; égalité de n. 91 sous `precedence-table` départagée
+  par les clés de chaque domaine : Laudes et messe omettent des mémoires différentes 6 jours sur
+  1900-2300, tous des 14 avril, aucun en 2020-2050 (registre, question au propriétaire, réglage
+  gardé ; test avec base du 14 avril 2079) ; description de `getrefs` (`Octava`, `$ita`) et TSDoc de
+  `formatPerlNumber` corrigées.
+- Reste : merge de la PR 1 ; P12 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+  « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -427,7 +435,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   « Points laissés au propriétaire ». Valider **point par point** les 28 lectures `provisional`
   (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2 ;
   `massCommemorationLimitChoice` couvre aussi, depuis la relecture de P11, la limite d'une mémoire à
-  la messe du 25 au 31 décembre, que DO n'applique pas) ;
+  la messe du 25 au 31 décembre, que DO n'applique pas ; `commemorationOrder` : égalité de n. 91,
+  clés de DO de chaque domaine ou un même départage aux deux, recommandation : le premier, relecture
+  de P11, second tour) ;
   répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
