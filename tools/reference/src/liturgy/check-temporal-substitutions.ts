@@ -2,8 +2,11 @@
  * Contrôle croisé des remplacements du temporal (ADR 0008, sections 4.4 et 8.8) : la table
  * `temporal_substitutions` de la base (schéma 2, écrite par content-builder) égale les lignes 1960 de
  * `Tabulae/Tempora/Generale.txt` que l'outil de l'oracle lit dans la copie
- * (`temporal-substitutions-1960.json`). Deux lectures indépendantes du même fichier : un écart signale
- * l'une ou l'autre, ou une base construite d'une autre copie.
+ * (`temporal-substitutions-1960.json`). Les deux lectures suivent le même algorithme, écrit deux fois :
+ * elles ne sont pas indépendantes. Ce contrôle vérifie que la table égale la copie (base construite de
+ * la même copie, table écrite puis relue sans perte), pas que la lecture est fidèle à `load_tempora`
+ * de Divinum Officium : une erreur commune aux deux lectures lui échappe. La fidélité est testée par
+ * `test-oracle/temporal-substitutions.test.ts` (`npm run test:oracle`, Perl de Divinum Officium).
  *
  * Sans la table (base au schéma 1), rien n'est contrôlé : la garde R1 joue à la place (`r1-pending.ts`).
  */

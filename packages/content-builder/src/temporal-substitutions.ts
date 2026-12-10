@@ -6,16 +6,23 @@
  * avis complet : THIRD_PARTY_LICENSES.md) :
  * - `do_read` (`FileIO.pm`, l. 17-30) : marque d'ordre des octets ôtée, lignes coupées sur `\r?\n` ;
  * - `load_tempora` (`Directorium.pm`, l. 99-126) : chaque ligne coupée sur `\s*;;\s*` en (ligne,
- *   versions) ; gardée sans versions (`!$ver`), ou si les versions contiennent « 1960 » (colonne
- *   `transfer` de `Tabulae/data.txt` pour « Rubrics 1960 - 1960 »), motif sans `\b` ; puis coupée au
- *   premier « = » en (clé, valeur) ; une clé répétée garde sa dernière valeur (hachage de Perl).
- *   « Rubrics 1960 - 1960 » n'a pas de version de base pour cette table (colonne `transferbase` vide) :
- *   `get_from_directorium` (l. 202-227) ne lit rien d'autre.
+ *   versions) ; gardée si ses versions sont fausses pour Perl (`!$ver` : absentes, vides ou « 0 »),
+ *   ou si elles contiennent « 1960 » (colonne `transfer` de `Tabulae/data.txt` pour « Rubrics 1960 -
+ *   1960 »), motif sans `\b` ; puis coupée au premier « = » en (clé, valeur) ; une clé répétée garde
+ *   sa dernière valeur (hachage de Perl). « Rubrics 1960 - 1960 » n'a pas de version de base pour
+ *   cette table (colonne `transferbase` vide) : `get_from_directorium` (l. 202-227) ne lit rien d'autre.
  *
- * Ce que Divinum Officium lit de cette table (`horascommon.pl`) : la clé du temporal du jour
- * (`Tempora/<semaine>-<jour>`, l. 141 et 146-147), dont la valeur remplace le fichier si elle contient
- * « Tempora » (l. 157), coupée sur « ~ » s'il y en a (l. 150-155) ; la clé `MM-JJ` d'un transfert
- * permanent (l. 68 ; aussi `kalendar/kal.pl`, l. 118). D'où les règles de la construction :
+ * Ce que Divinum Officium lit de cette table (`get_from_directorium('tempora', …)`, trois lecteurs,
+ * dans `web/cgi-bin/horas/`) :
+ * - `horascommon.pl`, l. 141 et 146-147 : la clé du temporal du jour (`Tempora/<semaine>-<jour>`),
+ *   dont la valeur remplace le fichier si elle contient « Tempora » (l. 157), coupée sur « ~ » s'il y
+ *   en a (l. 150-155) ;
+ * - `horascommon.pl`, l. 68, et `kalendar/kal.pl`, l. 118 : la clé `MM-JJ` d'un transfert permanent ;
+ * - `specmatins.pl`, l. 1720-1724 (`resolveTempNat`, leçons de Noël) : une clé `Tempora/NatJJ.txt`,
+ *   avec « .txt ». Aucune clé de `Generale.txt` ne finit par « .txt » (vérifié au commit épinglé) :
+ *   cette lecture n'y trouve jamais rien, et la table ne s'applique pas à ces leçons.
+ *
+ * D'où les règles de la construction :
  * - une clé `Tempora/…` entre dans la table ;
  * - une clé qui n'est ni `Tempora/…` ni `MM-JJ` n'est jamais lue (`C05-18=Votive/Coronatio`) : elle
  *   est écartée et notée au rapport ;
@@ -24,10 +31,14 @@
  *   cas, et aucun n'existe au commit épinglé (vérifié le 10 décembre 2026) : un nouveau commit qui en
  *   apporte un doit être examiné.
  *
- * Seconde lecture du même fichier, indépendante de celle de l'oracle
- * (`tools/reference/src/liturgy/temporal-substitutions-1960.ts`, gardée telle quelle : elle entre dans
- * la clé de cache de l'oracle). `liturgie:comparer` contrôle que les deux lectures s'accordent
- * (ADR 0008, section 8.8).
+ * Même algorithme que la lecture de l'oracle
+ * (`tools/reference/src/liturgy/temporal-substitutions-1960.ts`), écrit une seconde fois : les deux
+ * lectures ne sont pas indépendantes, une erreur commune échapperait au contrôle croisé de
+ * `liturgie:comparer` (ADR 0008, section 8.8). Celui-ci vérifie que la table égale la lecture de
+ * l'oracle sur la même copie, pas que la lecture est fidèle à Divinum Officium.
+ * La fidélité repose sur les tests de `selectTemporalSubstitutions`, sur la relecture des lignes de
+ * Divinum Officium citées ici, et sur `tools/reference/test-oracle/temporal-substitutions.test.ts`
+ * (`npm run test:oracle`), qui confronte les deux lectures à `get_from_directorium` lancé par Perl.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -69,7 +80,8 @@ export type TemporalSubstitutionsReport = {
 };
 
 const UNREAD_KEY_REASON =
-  'Clé ni « Tempora/… » ni « MM-JJ » : jamais lue par Divinum Officium (horascommon.pl, l. 68 et 146-147).';
+  'Clé ni « Tempora/… » ni « MM-JJ » : jamais lue par Divinum Officium ' +
+  '(horas/horascommon.pl, l. 68 et 146-147 ; horas/kalendar/kal.pl, l. 118 ; horas/specmatins.pl, l. 1723).';
 
 /** Vrai si `load_tempora` garde une ligne de ces versions (`!$ver || $ver =~ /1960/`). */
 function isKeptVersion(version: string | undefined): boolean {
