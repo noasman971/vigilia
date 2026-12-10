@@ -6,7 +6,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import type { TextSource } from '@vigilia/content-schema';
 import { verifyRights } from '../src/rights-verification.ts';
-import { createTestConfig, writeContentDatabase, type TestText } from './content-fixtures.ts';
+import {
+  createTestConfig,
+  writeContentDatabase,
+  type TestDatabaseContent,
+  type TestText,
+} from './content-fixtures.ts';
 import {
   createTemporaryRepository,
   removeTemporaryRepository,
@@ -293,11 +298,16 @@ describe('verifyRights sur content/build/public.sqlite', () => {
     writeJson('packages/content-builder/language-check-exceptions.json', { exceptions });
   }
 
-  function writePublicDatabase(sources: TextSource[], texts: TestText[]): DatabaseSync {
+  function writePublicDatabase(
+    sources: TextSource[],
+    texts: TestText[],
+    temporalSubstitutions: TestDatabaseContent['temporalSubstitutions'] = [],
+  ): DatabaseSync {
     writeRepositoryFile(repositoryRoot, 'content/build/.keep', '');
     return writeContentDatabase(join(repositoryRoot, 'content', 'build', 'public.sqlite'), {
       sources,
       texts,
+      temporalSubstitutions,
     });
   }
 
@@ -315,6 +325,42 @@ describe('verifyRights sur content/build/public.sqlite', () => {
     expect(report.problems).toEqual([]);
     expect(report.publicTextCount).toBe(1);
     expect(report.languageCheckedTextCount).toBe(1);
+    expect(report.temporalSubstitutionCount).toBe(0);
+  });
+
+  test('remplacements du temporal : comptés ; d’une source non publiable, problème', () => {
+    const privateSource: TextSource = { ...VALID_SOURCE, id: 'prive', rightsStatus: 'a_clarifier' };
+    writeJson('content/sources/prive.json', privateSource);
+    writePublicDatabase(
+      [VALID_SOURCE, privateSource],
+      [{ sourceId: 'exemple' }],
+      [
+        { fromFile: 'Tempora/Fict1-0', toFile: 'Tempora/Fict1-0r', sourceId: 'exemple' },
+        { fromFile: 'Tempora/Fict2-0', toFile: 'Tempora/Fict2-0r', sourceId: 'prive' },
+      ],
+    ).close();
+
+    const report = verifyRights(repositoryRoot);
+
+    expect(report.problems).toEqual([
+      `${PUBLIC_DATABASE} : 1 remplacement(s) du temporal de la source « prive », au statut « a_clarifier » : non publiable.`,
+      `${PUBLIC_DATABASE} : 1 remplacement(s) du temporal de la source « prive », statut enregistré dans la base : « a_clarifier ».`,
+      `${PUBLIC_DATABASE} : source « prive » au statut « a_clarifier ».`,
+    ]);
+    expect(report.temporalSubstitutionCount).toBe(2);
+  });
+
+  test('base au schéma 1 (sans temporal_substitutions) : à reconstruire', () => {
+    const database = writePublicDatabase([VALID_SOURCE], [{ sourceId: 'exemple' }]);
+    database.exec('DROP TABLE temporal_substitutions; PRAGMA user_version = 1;');
+    database.close();
+
+    const report = verifyRights(repositoryRoot);
+
+    expect(report.problems).toEqual([
+      `${PUBLIC_DATABASE} : schéma version 1, attendu 2 (base d'une phase précédente ?). ${REBUILD}`,
+    ]);
+    expect(report.temporalSubstitutionCount).toBeNull();
   });
 
   test('texte d’une source non publiable, et texte dans une autre langue que le latin', () => {
@@ -364,7 +410,7 @@ describe('verifyRights sur content/build/public.sqlite', () => {
     const report = verifyRights(repositoryRoot);
 
     expect(report.problems).toEqual([
-      `${PUBLIC_DATABASE} : schéma version 0, attendu 1 (base d'une phase précédente ?). ${REBUILD}`,
+      `${PUBLIC_DATABASE} : schéma version 0, attendu 2 (base d'une phase précédente ?). ${REBUILD}`,
     ]);
     expect(report.languageCheckedTextCount).toBeNull();
   });
@@ -397,7 +443,7 @@ describe('verifyRights sur content/build/public.sqlite', () => {
       );
 
       expect(problems).toEqual([
-        `${PUBLIC_DATABASE} : objet hors du schéma version 1 : table « notes ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : objet hors du schéma version 2 : table « notes ». ${REBUILD}`,
       ]);
     });
 
@@ -407,7 +453,7 @@ describe('verifyRights sur content/build/public.sqlite', () => {
       );
 
       expect(problems).toEqual([
-        `${PUBLIC_DATABASE} : objet différent du schéma version 1 : vue « text_provenance ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : objet différent du schéma version 2 : vue « text_provenance ». ${REBUILD}`,
       ]);
     });
 
@@ -418,8 +464,8 @@ describe('verifyRights sur content/build/public.sqlite', () => {
       );
 
       expect(problems).toEqual([
-        `${PUBLIC_DATABASE} : objet du schéma version 1 absent : index « texts_by_source ». ${REBUILD}`,
-        `${PUBLIC_DATABASE} : objet hors du schéma version 1 : déclencheur « texts_audit ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : objet du schéma version 2 absent : index « texts_by_source ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : objet hors du schéma version 2 : déclencheur « texts_audit ». ${REBUILD}`,
       ]);
     });
 
@@ -429,7 +475,7 @@ describe('verifyRights sur content/build/public.sqlite', () => {
       );
 
       expect(problems).toEqual([
-        `${PUBLIC_DATABASE} : objet différent du schéma version 1 : table « calendar_entries ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : objet différent du schéma version 2 : table « calendar_entries ». ${REBUILD}`,
       ]);
     });
 
@@ -439,11 +485,11 @@ describe('verifyRights sur content/build/public.sqlite', () => {
          UPDATE metadata SET value = '["fr","la"]' WHERE name = 'languages';
          UPDATE metadata SET value = '999' WHERE name = 'text_count';
          UPDATE metadata SET value = '${'b'.repeat(40)}' WHERE name = 'divinum_officium_commit';
-         UPDATE metadata SET value = '2' WHERE name = 'schema_version';`,
+         UPDATE metadata SET value = '3' WHERE name = 'schema_version';`,
       );
 
       expect(problems).toEqual([
-        `${PUBLIC_DATABASE} : metadata « schema_version » vaut « 2 », attendu « 1 ». ${REBUILD}`,
+        `${PUBLIC_DATABASE} : metadata « schema_version » vaut « 3 », attendu « 2 ». ${REBUILD}`,
         `${PUBLIC_DATABASE} : metadata « database_kind » vaut « private », attendu « public ». ${REBUILD}`,
         `${PUBLIC_DATABASE} : metadata « languages » vaut « ["fr","la"] », attendu « ["la"] ». ${REBUILD}`,
         `${PUBLIC_DATABASE} : metadata « text_count » vaut « 999 », attendu « 1 ». ${REBUILD}`,

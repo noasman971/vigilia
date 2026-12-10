@@ -128,14 +128,26 @@ export function writeFixtureOracle(directory: string, years: readonly FixtureYea
  * @param path Chemin de la base.
  * @param version 1 (sans `temporal_substitutions`) ou 2 (avec).
  * @param commit Commit noté dans `metadata`.
+ * @param substitutions Remplacements écrits au schéma 2 ; par défaut, celui de l'oracle factice.
  */
-export function writeFixtureDatabase(path: string, version: 1 | 2, commit = FIXTURE_COMMIT): void {
+export function writeFixtureDatabase(
+  path: string,
+  version: 1 | 2,
+  commit = FIXTURE_COMMIT,
+  substitutions: readonly { from: string; to: string }[] = [FIXTURE_SUBSTITUTION],
+): void {
   const database = new DatabaseSync(path);
   database.exec(`PRAGMA user_version = ${version}`);
   database.exec('CREATE TABLE metadata (name TEXT PRIMARY KEY, value TEXT NOT NULL)');
   database.prepare('INSERT INTO metadata (name, value) VALUES (?, ?)').run('divinum_officium_commit', commit);
-  if (version === 2)
-    database.exec('CREATE TABLE temporal_substitutions (line INTEGER, source TEXT, target TEXT)');
+  if (version === 2) {
+    database.exec(`CREATE TABLE temporal_substitutions (from_file TEXT PRIMARY KEY NOT NULL,
+      to_file TEXT NOT NULL, source_id TEXT NOT NULL) STRICT`);
+    const insert = database.prepare(
+      "INSERT INTO temporal_substitutions (from_file, to_file, source_id) VALUES (?, ?, 'do-latin')",
+    );
+    for (const substitution of substitutions) insert.run(substitution.from, substitution.to);
+  }
   database.close();
 }
 

@@ -245,6 +245,21 @@ describe('oracle et base contrôlés avant de comparer', () => {
     expect(() => run(setup, 'check')).toThrow(/construite depuis le commit b{40}/u);
   });
 
+  it('remplacements du temporal de la base différents de ceux de l’oracle : --check échoue', () => {
+    const setup = setUp();
+    run(setup, 'update-expected-counts');
+    writeFixtureDatabase(join(setup.paths.root, 'autre-table.sqlite'), 2, undefined, [
+      { from: 'Tempora/Fict1-0', to: 'Tempora/Fict1-0s' },
+    ]);
+    setup.paths.base = join(setup.paths.root, 'autre-table.sqlite');
+    const check = run(setup, 'check');
+    expect(check.verdict?.temporalSubstitutions).toMatchObject({ table: 1, oracle: 1, identical: 0 });
+    expect(check.verdict?.problems).toEqual([
+      'remplacement du temporal différent de Generale.txt (ADR 0008, section 8.8) : Tempora/Fict1-0, ' +
+        'base Tempora/Fict1-0=Tempora/Fict1-0s, oracle Tempora/Fict1-0=Tempora/Fict1-0r',
+    ]);
+  });
+
   it('refuse une clé active que le côté Vigilia ne calcule pas', () => {
     const setup = setUp({ comparedKeys: ['horas.winner'] });
     expect(() => run(setup, 'check')).toThrow(/clé active non calculée \(2030-01-01\|horas\|winner\)/u);

@@ -122,7 +122,7 @@ describe('readCalendarData sur une base', () => {
     expect([...data.fixedEntries.values()].flat()).toHaveLength(FIXTURE_CALENDAR.length);
   });
 
-  test('schéma sans table temporal_substitutions : carte vide', () => {
+  test('table temporal_substitutions vide : carte vide', () => {
     expect(data.temporalSubstitutions.size).toBe(0);
   });
 
@@ -172,16 +172,35 @@ describe('readCalendarData sur une base', () => {
     expect(() => readCalendarData(rows)).toThrow(/sans empreinte/);
   });
 
-  test('table temporal_substitutions présente : remplacements lus', () => {
+  test('table temporal_substitutions remplie : remplacements lus, triés par fichier remplacé', () => {
     const path = join(temporary.directory, 'substitutions.sqlite');
     writeFixtureDatabase(
       path,
-      `CREATE TABLE temporal_substitutions (from_file TEXT PRIMARY KEY, to_file TEXT NOT NULL,
-        source_id TEXT NOT NULL REFERENCES sources(id)) STRICT;
-       INSERT INTO temporal_substitutions VALUES ('Tempora/Quad5-5', 'Tempora/Quad5-5Feria', 'do-latin');`,
+      `INSERT INTO temporal_substitutions VALUES ('Tempora/Fict2-0', 'Tempora/Fict2-0r', 'do-latin');
+       INSERT INTO temporal_substitutions VALUES ('Tempora/Fict1-0', 'Tempora/Fict1-0r', 'do-latin');`,
     );
     const substitutions = readCalendarData(open(path).rows).temporalSubstitutions;
-    expect([...substitutions]).toEqual([['Tempora/Quad5-5', 'Tempora/Quad5-5Feria']]);
+    expect([...substitutions]).toEqual([
+      ['Tempora/Fict1-0', 'Tempora/Fict1-0r'],
+      ['Tempora/Fict2-0', 'Tempora/Fict2-0r'],
+    ]);
+  });
+
+  test('base au schéma 1, sans la table : admise si demandée, aucun remplacement', () => {
+    const path = join(temporary.directory, 'schema-1.sqlite');
+    writeFixtureDatabase(path, 'DROP TABLE temporal_substitutions; PRAGMA user_version = 1;');
+    expect(errorCodeOf(() => open(path))).toBe('wrong-schema-version');
+    const data = readCalendarData(open(path, [1, CONTENT_DATABASE_SCHEMA_VERSION]).rows);
+    expect(data.schemaVersion).toBe(1);
+    expect(data.temporalSubstitutions.size).toBe(0);
+  });
+
+  test('base au schéma 2 sans la table : « corrupt »', () => {
+    const path = join(temporary.directory, 'sans-remplacements.sqlite');
+    writeFixtureDatabase(path, 'DROP TABLE temporal_substitutions;');
+    const { rows } = open(path);
+    expect(errorCodeOf(() => readCalendarData(rows))).toBe('corrupt');
+    expect(() => readCalendarData(rows)).toThrow(/sans table temporal_substitutions/);
   });
 });
 

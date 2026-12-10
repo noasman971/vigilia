@@ -1,4 +1,4 @@
-// Lecture de la base à comparer : schéma 0 (phase 0) ou 1, en mémoire. Phrases factices.
+// Lecture de la base à comparer : schéma 0 (phase 0), 1 ou 2, en mémoire. Phrases factices.
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, test } from 'vitest';
 import { CONTENT_DATABASE_SCHEMA_SQL } from '@vigilia/content-schema';
@@ -19,9 +19,10 @@ function openMemoryDatabase(): DatabaseSync {
 }
 
 describe('readVigiliaDatabase', () => {
-  test('schéma 1 : textes et métadonnées (empreinte, commit)', () => {
+  test.each([1, 2])('schéma %i : textes et métadonnées (empreinte, commit)', (schemaVersion) => {
     const database = openMemoryDatabase();
     database.exec(CONTENT_DATABASE_SCHEMA_SQL);
+    if (schemaVersion === 1) database.exec('DROP TABLE temporal_substitutions; PRAGMA user_version = 1;');
     database.exec(`
       INSERT INTO metadata (name, value) VALUES ('content_fingerprint', 'sha256:${'a'.repeat(64)}');
       INSERT INTO metadata (name, value) VALUES ('divinum_officium_commit', '${'b'.repeat(40)}');
@@ -29,7 +30,7 @@ describe('readVigiliaDatabase', () => {
         source_id) VALUES ('horas', 'Psalterium/Psalmi/Psalm1', '__preamble', '', 'la', 0, 1, 'Versus exempli.', 'do-latin');
     `);
     const result = readVigiliaDatabase(database);
-    expect(result.schemaVersion).toBe(1);
+    expect(result.schemaVersion).toBe(schemaVersion);
     expect(result.contentFingerprint).toBe(`sha256:${'a'.repeat(64)}`);
     expect(result.divinumOfficiumCommit).toBe('b'.repeat(40));
     expect(result.texts).toMatchObject([

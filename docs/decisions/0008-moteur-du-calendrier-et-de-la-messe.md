@@ -699,6 +699,50 @@ Conséquences, toutes dans la PR du lot P06 :
 - contrôle croisé : les 25 lignes de la table égalent les lignes 1960 que l'outil de l'oracle lit dans
   la copie (section 8.2).
 
+**Fait au lot P06** (10 décembre 2026) :
+
+- SQL retenu : la table ci-dessus, plus des contraintes. `from_file` et `to_file` sont `NOT NULL` et
+  commencent par `Tempora/` (`GLOB 'Tempora/?*'`), et `to_file <> from_file`.
+- Lecture : `packages/content-builder/src/temporal-substitutions.ts`, seconde lecture de
+  `load_tempora` et de `do_read`, indépendante de celle de l'oracle. Celle de l'oracle
+  (`temporal-substitutions-1960.ts`) n'est pas touchée : elle entre dans la clé de cache de l'oracle.
+  Le code est porté sous MIT : l'avis est en tête du fichier, et une ligne est ajoutée à
+  `THIRD_PARTY_LICENSES.md`.
+- Règles de la construction :
+  - une clé `Tempora/…` entre dans la table ;
+  - une clé qui n'est ni `Tempora/…` ni `MM-JJ` n'est jamais lue par DO : elle est écartée et notée
+    au rapport (`temporalSubstitutions.excluded` : `C05-18`, ligne 1) ;
+  - la construction s'arrête sur une clé `MM-JJ`, une valeur à plusieurs fichiers (`~`), une valeur
+    hors du temporal, ou un `to_file` sans texte de la fiche dans l'un des deux domaines. Au commit
+    épinglé, aucun de ces cas n'existe.
+- `source_id` : la fiche du calendrier (`calendarSourceId`, `do-latin`). Le champ `edition` de la fiche
+  cite maintenant `web/www/Tabulae/Tempora/Generale.txt`.
+- `readCalendarData` exige la table dès le schéma 2 : sans elle, la base est `corrupt`, car une carte
+  vide ferait prendre le fichier de base sans bruit. Une base au schéma 1 rend une carte vide, si
+  l'appelant l'ouvre en admettant la version 1.
+- Non-régression : la table est comparée quand la référence l'a. Face à une référence au schéma 0 ou
+  1, les lignes du candidat sont comptées sans être comparées.
+- `liturgie:comparer` fait le contrôle croisé (`check-temporal-substitutions.ts`). Un écart fait
+  échouer `--check`. Le résultat est écrit dans `summary.json` (`temporalSubstitutions`) et dans
+  `report.md`.
+
+Mesuré (**vérifié**, Windows, 10 décembre 2026) :
+
+- `PRAGMA user_version` = 2 dans les deux bases, avec 25 lignes chacune.
+- Les 25 lignes égalent `temporal-substitutions-1960.json` de l'oracle : 25 en base, 25 lus, 25
+  identiques. Pour la base privée, une comparaison par un script jetable donne le même résultat.
+- Non-régression contre `public-p04.sqlite` : 36 661 textes identiques, 0 `missing`, 0 `added`,
+  0 `changed`, calendrier identique (336 lignes). La table est comptée (25), sans être comparée.
+- Non-régression contre `prive-p04.sqlite` : 56 391 textes identiques, 0 `changed`.
+- Seules l'empreinte et la fiche changent :
+  - base publique : `sha256:07b7dc18…` devient `sha256:836bc43e…` ;
+  - base privée : `sha256:de6664db…` devient `sha256:1259399a…` ;
+  - fiche : le champ `edition`, que la non-régression ne compare pas.
+- `liturgie:comparer -- --check` rend 0, avec `pendingR1` à 0. Il reste 0 classement R1 dans
+  `liturgy-classifications.json`, et `liturgy-expected-counts.json` est inchangé.
+- `contenu:comparer -- --check` rend 0, avec `expected-counts.json` inchangé.
+- `verifier-droits` rend 0 et contrôle 25 remplacements.
+
 Ce qui n'entre pas en base :
 
 - les tables `Transfer` : les transferts sont des règles ; les tables restent un oracle de

@@ -106,6 +106,9 @@ try {
     ...comparison.details.calendarDifferences.map(
       (difference) => `calendrier : ${difference.monthDay}, position ${difference.position}`,
     ),
+    ...comparison.details.temporalSubstitutionDifferences.map(
+      (difference) => `remplacement du temporal : ${difference.fromFile}`,
+    ),
   ];
   for (const line of unexplained.slice(0, MAX_LISTED_UNEXPLAINED)) console.log(`- ${line}`);
   if (unexplained.length > MAX_LISTED_UNEXPLAINED) {

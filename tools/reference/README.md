@@ -328,7 +328,11 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
 1. **Oracle contrôlé** (`oracle-outputs.ts`) : manifeste au commit épinglé ; pour chaque année, les
    sorties `horas`, `missa` et `propers` présentes, à l'empreinte notée, diagnostics à 0.
 2. **Base** (`r1-pending.ts`) : commit de `metadata` égal au commit épinglé ; version et présence de
-   `temporal_substitutions` lues directement (la garde R1 en dépend).
+   `temporal_substitutions` lues directement (la garde R1 en dépend). Contrôle croisé
+   (`check-temporal-substitutions.ts`, depuis le lot P06) : les lignes de la table égalent celles de
+   `temporal-substitutions-1960.json`, fichier remplacé par fichier remplacé. Un écart fait échouer
+   `--check` (code 1). Résultat dans `summary.json` (`temporalSubstitutions`) et `report.md`. Sans
+   la table (schéma 1), rien n'est contrôlé : la garde R1 joue.
 3. **Jour comparable** (`comparable-day.ts`, `normalize-liturgy.ts`, `commemoration-key.ts`) : les
    lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 33 familles de
    clés : `horas.<clé>` (8), `missa.<clé>` (15), `missa.propers.<section>` (10). Unité :
@@ -414,7 +418,7 @@ manifeste, si elle n'est pas la clé restaurée : chaque recalcul (scripts, copi
 une nouvelle clé. En cas d'échec de la comparaison, le journal montre les empreintes de chaque unité et
 les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas testée**.
 
-### Mesures (10 décembre 2026 ; Windows, base publique au schéma 1)
+### Mesures (10 décembre 2026 ; Windows, base publique au schéma 1, puis 2)
 
 - `--check` : code 0 avec `comparedKeys` vide ; 1,2 s de comparaison, 2,8 s pour la commande.
   11 323 jours, 11 592 messes, 162 288 sections des propres ; `laudesEqualsMass` 11 273 ;
@@ -429,6 +433,9 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   (empreinte `07b7dc18…`, au lieu de `1f7470f6…`) ; oracle recalculé sans cache en 225 s, 97
   fichiers identiques à l'octet à ceux de la piste ; `--check` : code 0, mêmes nombres (nombres
   mesurés égaux au fichier versionné).
+- Lot P06, base publique au schéma 2 (empreinte `836bc43e…`) : oracle repris du cache ; `--check` :
+  code 0, mêmes nombres, `pendingR1` 0 ; remplacements du temporal : 25 en base, 25 lus par
+  l'oracle, 25 identiques.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

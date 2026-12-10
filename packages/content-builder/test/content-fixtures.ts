@@ -1,4 +1,4 @@
-// Données de test : fiches, configuration, mini-copie de Divinum Officium et bases au schéma 1.
+// Données de test : fiches, configuration, mini-copie de Divinum Officium et bases au schéma courant.
 // Les textes sont des phrases factices : aucun texte liturgique n'est recopié ici.
 import { DatabaseSync } from 'node:sqlite';
 import {
@@ -66,6 +66,16 @@ export const NO_EXCLUSIONS: DivinumOfficiumConfig['exclusions'] = {
 };
 
 /**
+ * Lignes de test de `Tabulae/Tempora/Generale.txt` : une clé jamais lue valable pour 1960 (écartée),
+ * une ligne d'une autre version (ignorée). Aucun remplacement : les fichiers du temporal manquent.
+ */
+export const MINI_TEMPORAL_SUBSTITUTIONS = [
+  'C05-18=Votive/Exemplum;;1960 Newcal',
+  'Tempora/Adv1-0=Tempora/Adv1-0o;;1570',
+  '',
+].join('\r\n');
+
+/**
  * Écrit une mini-copie de Divinum Officium (web/www) dans un dossier.
  * missa/Sancti/10-07 : [Officium], [Rank], [Introitus], [Comment], [Oratio] par renvoi.
  */
@@ -106,6 +116,7 @@ export function writeMiniDivinumOfficium(cacheDirectory: string): void {
   write('Tabulae/Kalendaria/1954.txt', '');
   write('Tabulae/Kalendaria/1955.txt', '10-08=XXXXX\n');
   write('Tabulae/Kalendaria/1960.txt', '');
+  write('Tabulae/Tempora/Generale.txt', MINI_TEMPORAL_SUBSTITUTIONS);
 }
 
 /** Un texte à écrire dans une base de test. */
@@ -133,10 +144,11 @@ export type TestDatabaseContent = {
     rank: string;
     sourceId?: string;
   }[];
+  temporalSubstitutions?: { fromFile: string; toFile: string; sourceId?: string }[];
 };
 
 /**
- * Écrit une base publique au schéma 1, avec ses métadonnées complètes et la bonne empreinte.
+ * Écrit une base publique au schéma courant, avec ses métadonnées complètes et la bonne empreinte.
  * @returns La base ouverte, à fermer par l'appelant.
  */
 export function writeContentDatabase(path: string, content: TestDatabaseContent): DatabaseSync {
@@ -146,6 +158,12 @@ export function writeContentDatabase(path: string, content: TestDatabaseContent)
   insertTestSources(database, content.sources ?? [LATIN_SOURCE]);
   insertTestTexts(database, content.texts ?? []);
   insertTestCalendarEntries(database, content.calendarEntries ?? []);
+  const insertSubstitution = database.prepare(
+    'INSERT INTO temporal_substitutions (from_file, to_file, source_id) VALUES (?, ?, ?)',
+  );
+  for (const entry of content.temporalSubstitutions ?? []) {
+    insertSubstitution.run(entry.fromFile, entry.toFile, entry.sourceId ?? 'do-latin');
+  }
   writeTestMetadata(database);
   return database;
 }

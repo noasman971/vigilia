@@ -68,10 +68,10 @@ beforeEach(() => {
 
 afterEach(() => database.close());
 
-describe('schéma version 1', () => {
+describe('schéma version 2', () => {
   test('le SQL s’exécute et fixe user_version', () => {
-    expect(CONTENT_DATABASE_SCHEMA_VERSION).toBe(1);
-    expect(database.prepare('PRAGMA user_version').get()?.user_version).toBe(1);
+    expect(CONTENT_DATABASE_SCHEMA_VERSION).toBe(2);
+    expect(database.prepare('PRAGMA user_version').get()?.user_version).toBe(2);
     const names = database
       .prepare("SELECT name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name")
       .all()
@@ -80,6 +80,7 @@ describe('schéma version 1', () => {
       'calendar_entries',
       'metadata',
       'sources',
+      'temporal_substitutions',
       'text_provenance',
       'texts',
       'texts_by_source',
@@ -128,6 +129,20 @@ describe('schéma version 1', () => {
     insert.run('10-07');
     expect(() => insert.run('2026-10-07')).toThrow();
     expect(() => insert.run('13-40')).toThrow();
+  });
+
+  test('remplacement du temporal : accepté entre deux fichiers Tempora, refusé sinon', () => {
+    insertSource();
+    const insert = database.prepare(
+      'INSERT INTO temporal_substitutions (from_file, to_file, source_id) VALUES (?, ?, ?)',
+    );
+    insert.run('Tempora/Fict1-0', 'Tempora/Fict1-0r', 'do-latin');
+    expect(() => insert.run('Tempora/Fict1-0', 'Tempora/Fict1-0s', 'do-latin')).toThrow();
+    expect(() => insert.run('Sancti/10-07', 'Tempora/Fict1-0r', 'do-latin')).toThrow();
+    expect(() => insert.run('Tempora/Fict2-0', 'Sancti/10-07', 'do-latin')).toThrow();
+    expect(() => insert.run('Tempora/Fict2-0', 'Tempora/Fict2-0', 'do-latin')).toThrow();
+    expect(() => insert.run('Tempora/', 'Tempora/Fict2-0r', 'do-latin')).toThrow();
+    expect(() => insert.run('Tempora/Fict2-0', 'Tempora/Fict2-0r', 'inconnue')).toThrow();
   });
 
   test('la vue sépare la relecture du texte et celle de la fiche', () => {

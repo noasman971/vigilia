@@ -31,7 +31,10 @@ ligne) ; à confirmer par `gh pr checks 2`.
   (comparaison liturgique, job CI « Liturgie ») ont été faits dans la piste parallèle « oracle »
   (`D:/vigilia-wt/oracle`, branche `feature/phase-2-piste-oracle`, gardées), fusionnée le 10 décembre
   2026 (merge `6fcc450`) et revérifiée : V-std, V-contenu, V-liturgie à 0.
-- Reste : P06 (schéma 2), puis PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au
+- Lot P06 fait le 10 décembre 2026, pas encore relu : schéma 2, table `temporal_substitutions`
+  (25 lignes de `Generale.txt`, égales à celles de l'oracle), fiche `do-latin` étendue (R1),
+  `pendingR1` à 0, textes inchangés (0 `changed` face à `public-p04.sqlite`).
+- Reste : relecture de P06, puis PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au
   propriétaire : section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
@@ -88,7 +91,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | Paquet | Rôle | État |
 |---|---|---|
 | `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) |
-| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1, contrat du moteur (`engine-data.ts`, types) | Fait |
+| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
@@ -227,7 +230,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   substitutions, les renvois gardés et le lot P04 (relecture comprise), `npm run contenu:non-regression`
   rend 1 avec 409 `changed` (base privée : 431, dont 22 français) : attendu (`docs/fidelite.md`). Avant
   un changement de contenu, copier la base courante et la passer en `--reference` (après P04 :
-  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`, refaites après sa relecture).
+  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`, refaites après sa relecture). Une
+  référence au schéma 0 ou 1 ne compare pas `temporal_substitutions` (lignes du candidat seulement
+  comptées) : pour comparer la table, prendre une copie au schéma 2.
 - **Héritage lu depuis le domaine du lecteur** : DO lit le parent d'un préambule « @Parent » dans le
   dossier du lecteur (`setupstring($calledlang, …)`, SetupString.pl l. 796-802), comme un renvoi.
   Un fichier de l'office que la messe lit (`C\d`, fichier absent de `missa`) peut donc hériter d'un
@@ -250,6 +255,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
   Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,
   section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
+- **Deux lectures de `Generale.txt`** : `content-builder/src/temporal-substitutions.ts` écrit la table ;
+  `tools/reference/src/liturgy/temporal-substitutions-1960.ts` sert l'oracle et entre dans sa clé de
+  cache (le modifier fait tout recalculer, environ 4 min). `liturgie:comparer` contrôle qu'elles
+  s'accordent (code 1 sinon).
 - **`liturgy-expected-counts.json`** : objets, jamais de tableau (Prettier), comme `expected-counts.json`.
   Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
   les touche pas.
@@ -337,7 +346,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   établir. Phase 2. D'ici là, jamais `processConditionalLines` sur un `__preamble`.
 - Base privée : la règle `sections` de `horas/Sancti/04-23 [Lectio94]` retire aussi la leçon française
   (perte écrite dans l'ADR 0007, section 4.3). Champ `language` par règle : phase 7.
-- Schéma version 1 sans tables de transfert ni `Tabulae/Tempora` : version 2 en phase 2.
+- Schéma version 2 : de `Tabulae`, seuls `Kalendaria` et `Tempora/Generale.txt` (1960) entrent dans la
+  base ; les transferts sont des règles du moteur (ADR 0008, section 5.2). Une clé `MM-JJ` ou une
+  valeur « ~ » dans `Generale.txt` arrête la construction (aucune au commit épinglé).
 - Fichiers techniques gardés dans la base (`Psalterium/tts`, `Revtrans`, `Common/Translate`,
   `Psalterium/Comment`) : usage à voir en phases 3 et 5.
 - Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.

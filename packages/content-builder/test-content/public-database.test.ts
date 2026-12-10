@@ -1,4 +1,5 @@
-// Tests de la base publique construite (npm run test:contenu), au schéma version 1 (ADR 0007).
+// Tests de la base publique construite (npm run test:contenu), au schéma courant (ADR 0007 ; schéma 2 :
+// ADR 0008, section 4.4).
 // Ils exigent content/build/public.sqlite : sans elle, ce fichier échoue avec un message qui dit
 // comment la construire.
 import { existsSync } from 'node:fs';
@@ -42,6 +43,12 @@ const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 465;
  * « (sed rubrica 1960) » les ôte toujours (test « ôtés en 1960 »).
  */
 const EXPECTED_KEPT_INCLUSIONS_OUTSIDE_DATABASE = 12;
+/**
+ * Remplacements du temporal de 1960 : les 25 lignes de `Tabulae/Tempora/Generale.txt` valables pour
+ * 1960 dont la clé est un fichier du temporal (ADR 0008, section 4.4). La 26e, « C05-18 », n'est
+ * jamais lue par Divinum Officium : notée au rapport, hors de la table.
+ */
+const EXPECTED_TEMPORAL_SUBSTITUTION_COUNT = 25;
 /**
  * Renvois gardés que Divinum Officium résout à l'affichage (getrefs) : 10 vers « Octava » (Passaviensis),
  * 12 vers un objet « …Oratio » (Tempora/Epi1-0, Pasc3-0, Quad5-5Feria… ; Sancti/11-03sec).
@@ -388,7 +395,7 @@ function listExpectedInheritedTexts(): string[] {
 }
 
 describe('base publique', () => {
-  test('schéma version 1 et métadonnées complètes', () => {
+  test('schéma courant et métadonnées complètes', () => {
     expect(Number(readRow('PRAGMA user_version')?.user_version)).toBe(CONTENT_DATABASE_SCHEMA_VERSION);
     const metadata = readMetadata();
     expect([...metadata.keys()].sort()).toEqual([...CONTENT_METADATA_NAMES].sort());
@@ -421,6 +428,27 @@ describe('base publique', () => {
       EXPECTED_CALENDAR_DAY_COUNT,
     );
     expect(countRows('SELECT count(*) n FROM calendar_entries')).toBe(EXPECTED_CALENDAR_ENTRY_COUNT);
+  });
+
+  test('remplacements du temporal : 25, de la fiche du calendrier, fichiers lus présents dans les deux domaines', () => {
+    expect(countRows('SELECT count(*) n FROM temporal_substitutions')).toBe(
+      EXPECTED_TEMPORAL_SUBSTITUTION_COUNT,
+    );
+    expect(
+      countRows(
+        'SELECT count(*) n FROM temporal_substitutions WHERE source_id <> ?',
+        config.calendarSourceId,
+      ),
+    ).toBe(0);
+    const missingTargets = database
+      .prepare(
+        `SELECT t.to_file AS file, d.domain AS domain
+         FROM temporal_substitutions t CROSS JOIN (SELECT 'missa' AS domain UNION ALL SELECT 'horas') d
+         WHERE NOT EXISTS (SELECT 1 FROM texts x WHERE x.domain = d.domain AND x.file = t.to_file
+           AND x.language = 'la')`,
+      )
+      .all();
+    expect(missingTargets).toEqual([]);
   });
 
   test('aucune ligne visée par une règle d’exclusion de divinum-officium.json', () => {

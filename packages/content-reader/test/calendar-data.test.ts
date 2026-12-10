@@ -31,6 +31,8 @@ function errorOf(action: () => unknown): ContentDatabaseError | undefined {
 const FINGERPRINT = `sha256:${'b'.repeat(64)}`;
 const VERSION_ANSWER: SimulatedAnswer = ['user_version', [{ user_version: CONTENT_DATABASE_SCHEMA_VERSION }]];
 const FINGERPRINT_ANSWER: SimulatedAnswer = ['content_fingerprint', [{ value: FINGERPRINT }]];
+/** Table `temporal_substitutions` présente (schéma 2), sans ligne. */
+const SUBSTITUTIONS_TABLE_ANSWER: SimulatedAnswer = ['sqlite_master', [{ name: 'temporal_substitutions' }]];
 
 /** Requête des noms de sections (une ligne par fichier). */
 const SECTION_LISTS_FRAGMENT = 'group_concat';
@@ -43,6 +45,7 @@ describe('readCalendarData sur des lignes simulées', () => {
       simulateRows([
         VERSION_ANSWER,
         FINGERPRINT_ANSWER,
+        SUBSTITUTIONS_TABLE_ANSWER,
         [SECTION_LISTS_FRAGMENT, [{ domain: 'horas', file: 'Sancti/10-07', sections: 'Rank\nLectio4' }]],
       ]),
     );
@@ -64,6 +67,7 @@ describe('readCalendarData sur des lignes simulées', () => {
     const rows = simulateRows([
       VERSION_ANSWER,
       FINGERPRINT_ANSWER,
+      SUBSTITUTIONS_TABLE_ANSWER,
       [SECTION_LISTS_FRAGMENT, [{ domain: 'officium', file: 'Sancti/10-07', sections: 'Rank' }]],
     ]);
     const error = errorOf(() => readCalendarData(rows));
@@ -80,7 +84,45 @@ describe('readCalendarData sur des lignes simulées', () => {
       content: 'Festum exempli;;Duplex;;5',
       is_day_dependent: 0,
     };
-    const rows = simulateRows([VERSION_ANSWER, FINGERPRINT_ANSWER, [HEADER_TEXTS_FRAGMENT, [header]]]);
+    const rows = simulateRows([
+      VERSION_ANSWER,
+      FINGERPRINT_ANSWER,
+      SUBSTITUTIONS_TABLE_ANSWER,
+      [HEADER_TEXTS_FRAGMENT, [header]],
+    ]);
     expect(errorOf(() => readCalendarData(rows))?.code).toBe('corrupt');
+  });
+});
+
+describe('remplacements du temporal selon le schéma', () => {
+  const SUBSTITUTION_ROWS: SimulatedAnswer = [
+    'from_file',
+    [{ from_file: 'Tempora/Fict1-0', to_file: 'Tempora/Fict1-0r' }],
+  ];
+
+  test('schéma 2 avec la table : remplacements lus', () => {
+    const rows = simulateRows([
+      VERSION_ANSWER,
+      FINGERPRINT_ANSWER,
+      SUBSTITUTIONS_TABLE_ANSWER,
+      SUBSTITUTION_ROWS,
+    ]);
+    expect([...readCalendarData(rows).temporalSubstitutions]).toEqual([
+      ['Tempora/Fict1-0', 'Tempora/Fict1-0r'],
+    ]);
+  });
+
+  test('schéma 2 sans la table : « corrupt » (une carte vide passerait sans bruit)', () => {
+    const error = errorOf(() => readCalendarData(simulateRows([VERSION_ANSWER, FINGERPRINT_ANSWER])));
+    expect(CONTENT_DATABASE_SCHEMA_VERSION).toBe(2);
+    expect(error?.code).toBe('corrupt');
+    expect(error?.message).toBe('Base de contenu au schéma 2 sans table temporal_substitutions.');
+  });
+
+  test('schéma 1 sans la table : aucun remplacement', () => {
+    const rows = simulateRows([['user_version', [{ user_version: 1 }]], FINGERPRINT_ANSWER]);
+    const data = readCalendarData(rows);
+    expect(data.schemaVersion).toBe(1);
+    expect(data.temporalSubstitutions.size).toBe(0);
   });
 });

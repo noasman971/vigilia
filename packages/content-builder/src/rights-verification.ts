@@ -7,11 +7,12 @@
  * 3. Sous content/, seules les fiches content/sources/*.json (et les README.md) sont admises.
  * 4. Chaque média suivi ou ajoutable (extension connue, ou fichier binaire) est déclaré dans
  *    content/sources/assets.json, avec un statut publiable et la bonne empreinte SHA-256.
- * 5. Si content/build/public.sqlite existe : schéma version 1 ; objets de sqlite_master (tables,
- *    index, vues, déclencheurs) identiques à ceux d'une base vide créée par
+ * 5. Si content/build/public.sqlite existe : schéma courant (CONTENT_DATABASE_SCHEMA_VERSION) ; objets
+ *    de sqlite_master (tables, index, vues, déclencheurs) identiques à ceux d'une base vide créée par
  *    CONTENT_DATABASE_SCHEMA_SQL ; aucune page libre, aucun octet après la dernière page ; metadata
- *    complète et cohérente avec la base ; seulement des
- *    textes latins de sources publiables ; fiches identiques à celles du dépôt ; empreinte du
+ *    complète et cohérente avec la base ; seulement des textes latins de sources publiables ;
+ *    remplacements du temporal (`temporal_substitutions`) de sources publiables ; fiches identiques
+ *    à celles du dépôt ; empreinte du
  *    contenu intacte ; aucune ligne visée par une règle d'exclusion ; contrôle de langue sans texte
  *    ni titre du calendrier déclenché, sauf exception notée dans language-check-exceptions.json
  *    (ADR 0007, section 4.4).
@@ -109,6 +110,8 @@ export type RightsVerificationReport = {
   languageCheckedTextCount: number | null;
   /** Titres du calendrier passés au contrôle de langue, ou `null` sans base publique. */
   languageCheckedTitleCount: number | null;
+  /** Remplacements du temporal contrôlés, ou `null` sans base publique lisible. */
+  temporalSubstitutionCount: number | null;
   /** Nombre de paquets npm contrôlés, ou `null` sans package-lock.json. */
   dependencyCount: number | null;
 };
@@ -294,20 +297,33 @@ function readTextGroups(database: DatabaseSync): TextGroupRow[] {
   }));
 }
 
-function describeTextGroupProblems(group: TextGroupRow, sourcesById: Map<string, TextSource>): string[] {
+/**
+ * Lignes d'une source dans la base publique : fiche valide et publiable dans le dépôt, statut
+ * enregistré publiable dans la base.
+ * @param rows Lignes visées, pour le message (« 3 texte(s) de la source « do-latin » »).
+ */
+function describeSourceRightsProblems(
+  rows: string,
+  sourceId: string,
+  storedStatus: string | null,
+  sourcesById: Map<string, TextSource>,
+): string[] {
   const problems: string[] = [];
-  const texts = `${group.textCount} texte(s) de la source « ${group.sourceId} »`;
-  const sheet = sourcesById.get(group.sourceId);
-  if (!sheet) problems.push(`${PUBLIC_DATABASE_LABEL} : ${texts}, sans fiche valide dans content/sources.`);
+  const sheet = sourcesById.get(sourceId);
+  if (!sheet) problems.push(`${PUBLIC_DATABASE_LABEL} : ${rows}, sans fiche valide dans content/sources.`);
   else if (!isPublishableRightsStatus(sheet.rightsStatus)) {
-    problems.push(
-      `${PUBLIC_DATABASE_LABEL} : ${texts}, au statut « ${sheet.rightsStatus} » : non publiable.`,
-    );
+    problems.push(`${PUBLIC_DATABASE_LABEL} : ${rows}, au statut « ${sheet.rightsStatus} » : non publiable.`);
   }
-  if (group.storedStatus === null || !isPublishableRightsStatus(group.storedStatus)) {
-    const stored = group.storedStatus ?? 'absent';
-    problems.push(`${PUBLIC_DATABASE_LABEL} : ${texts}, statut enregistré dans la base : « ${stored} ».`);
+  if (storedStatus === null || !isPublishableRightsStatus(storedStatus)) {
+    const stored = storedStatus ?? 'absent';
+    problems.push(`${PUBLIC_DATABASE_LABEL} : ${rows}, statut enregistré dans la base : « ${stored} ».`);
   }
+  return problems;
+}
+
+function describeTextGroupProblems(group: TextGroupRow, sourcesById: Map<string, TextSource>): string[] {
+  const texts = `${group.textCount} texte(s) de la source « ${group.sourceId} »`;
+  const problems = describeSourceRightsProblems(texts, group.sourceId, group.storedStatus, sourcesById);
   const languages: readonly string[] = PUBLIC_DATABASE_LANGUAGES;
   if (!languages.includes(group.language)) {
     problems.push(
@@ -315,6 +331,30 @@ function describeTextGroupProblems(group: TextGroupRow, sourcesById: Map<string,
     );
   }
   return problems;
+}
+
+/**
+ * Remplacements du temporal (schéma 2, ADR 0008, section 4.4) : chacun d'une source publiable, comme
+ * les textes. La table existe : le contrôle des objets du schéma passe avant.
+ * @returns Les problèmes, et le nombre de remplacements contrôlés.
+ */
+function checkTemporalSubstitutionSources(
+  database: DatabaseSync,
+  sourcesById: Map<string, TextSource>,
+): { problems: string[]; count: number } {
+  const groups = database
+    .prepare(
+      `SELECT t.source_id AS sourceId, s.rights_status AS storedStatus, count(*) AS n
+       FROM temporal_substitutions t LEFT JOIN sources s ON s.id = t.source_id
+       GROUP BY t.source_id, s.rights_status`,
+    )
+    .all();
+  const problems = groups.flatMap((group) => {
+    const rows = `${Number(group.n)} remplacement(s) du temporal de la source « ${String(group.sourceId)} »`;
+    const storedStatus = typeof group.storedStatus === 'string' ? group.storedStatus : null;
+    return describeSourceRightsProblems(rows, String(group.sourceId), storedStatus, sourcesById);
+  });
+  return { problems, count: groups.reduce((total, group) => total + Number(group.n), 0) };
 }
 
 function checkStoredSourceStatuses(database: DatabaseSync): string[] {
@@ -668,9 +708,9 @@ function checkStorageLayout(database: DatabaseSync, databasePath: string): strin
 }
 
 /**
- * Schéma de la base : version 1 attendue (une base de la phase 0 doit être reconstruite), puis les
- * mêmes objets qu'une base vide au schéma 1, puis aucun octet hors du contenu logique. Au moindre
- * écart, les autres contrôles n'ont pas lieu.
+ * Schéma de la base : version courante attendue (une base d'une phase précédente doit être
+ * reconstruite), puis les mêmes objets qu'une base vide au schéma courant, puis aucun octet hors du
+ * contenu logique. Au moindre écart, les autres contrôles n'ont pas lieu.
  * @param database Base ouverte.
  * @param databasePath Chemin du fichier de la base.
  */
@@ -690,11 +730,18 @@ type PublicDatabaseCheck = {
   textCount: number;
   languageCheckedTextCount: number | null;
   languageCheckedTitleCount: number | null;
+  temporalSubstitutionCount: number | null;
 };
 
 /** Contrôle arrêté avant de lire les textes : les problèmes seulement, aucun chiffre. */
 function stopPublicDatabaseCheck(problems: string[]): PublicDatabaseCheck {
-  return { problems, textCount: 0, languageCheckedTextCount: null, languageCheckedTitleCount: null };
+  return {
+    problems,
+    textCount: 0,
+    languageCheckedTextCount: null,
+    languageCheckedTitleCount: null,
+    temporalSubstitutionCount: null,
+  };
 }
 
 /** Contrôles d'une base publique ouverte, au bon schéma et aux bons objets. */
@@ -707,10 +754,12 @@ function checkOpenPublicDatabase(
   const texts = readTexts(database);
   const languageCheck = checkTextLanguages(texts, rules.exceptions);
   const calendarTitles = readCalendarTitles(database);
+  const substitutions = checkTemporalSubstitutionSources(database, sourcesById);
   return {
     problems: [
       ...rules.problems,
       ...groups.flatMap((group) => describeTextGroupProblems(group, sourcesById)),
+      ...substitutions.problems,
       ...checkStoredSourceStatuses(database),
       ...checkStoredSourceSheets(database, sourcesById),
       ...checkMetadata(database, rules.divinumOfficiumCommit),
@@ -722,6 +771,7 @@ function checkOpenPublicDatabase(
     textCount: groups.reduce((total, group) => total + group.textCount, 0),
     languageCheckedTextCount: languageCheck.checkedTextCount,
     languageCheckedTitleCount: calendarTitles.length,
+    temporalSubstitutionCount: substitutions.count,
   };
 }
 
@@ -774,6 +824,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
     publicTextCount: publicDatabase?.textCount ?? null,
     languageCheckedTextCount: publicDatabase?.languageCheckedTextCount ?? null,
     languageCheckedTitleCount: publicDatabase?.languageCheckedTitleCount ?? null,
+    temporalSubstitutionCount: publicDatabase?.temporalSubstitutionCount ?? null,
     dependencyCount: dependencies.checkedPackageCount,
   };
 }

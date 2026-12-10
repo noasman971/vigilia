@@ -65,7 +65,8 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 | `calendar_entries` | Fêtes fixes de 1960 : `month_day`, `position`, `file`, `title`, `rank`, `source_id` |
 | `text_provenance` | Vue : chaque texte avec sa source, et les deux relectures (texte, fiche) séparées |
 
-`PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (1). Les contraintes `CHECK` reprennent
+`PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (2 : table `temporal_substitutions`
+depuis le lot P06 de la phase 2, ADR 0008, section 4.4). Les contraintes `CHECK` reprennent
 `RIGHTS_STATUSES` et `TEXT_DOMAINS`. Une section sans en-tête s'appelle `__preamble`
 (`PREAMBLE_SECTION_NAME`). Un renvoi introuvable laisse la marque « ⟦manquant Fichier:Section⟧ »
 (`MISSING_REFERENCE_MARKER_PREFIX`). `PUBLIC_DATABASE_LANGUAGES` vaut `['la']` : la base publique est

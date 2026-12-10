@@ -61,6 +61,13 @@ function countNotCompared(
   );
 }
 
+function describeTemporalSubstitutions(verdict: LiturgyVerdict | null): string {
+  const check = verdict?.temporalSubstitutions;
+  if (check === undefined) return 'non contrôlés (variante)';
+  if (check.table === null) return `table absente (schéma 1, garde R1), ${check.oracle} lus par l'oracle`;
+  return `${check.table} en base, ${check.oracle} lus par l'oracle, ${check.identical} identiques`;
+}
+
 /**
  * Résumé sans texte (`summary.json`).
  * @param context Contexte de l'exécution.
@@ -80,6 +87,7 @@ export function buildLiturgySummary(
     passes: comparison.passes.map(describePass),
     laudesEqualsMass: comparison.laudesEqualsMass,
     pendingR1: verdict?.pendingR1 ?? null,
+    temporalSubstitutions: verdict?.temporalSubstitutions ?? null,
     decisionDisagreements: verdict?.measured.decisionDisagreements ?? null,
     unattributedSettingsDifferences:
       verdict?.attributed.filter((item) => item.decisionIds.length === 0).length ?? null,
@@ -183,6 +191,7 @@ export function renderLiturgyMarkdown(
     `- Base : ${context.databaseLabel} (version ${context.database.userVersion}) ; côté Vigilia : ${context.vigiliaSide}.`,
     `- Jours ${comparison.range.days}, messes ${comparison.range.masses}, sections des propres ${comparison.range.properSections}.`,
     `- Laudes = messe 1 : ${comparison.laudesEqualsMass} jours ; pendingR1 : ${verdict?.pendingR1 ?? '—'}.`,
+    `- Remplacements du temporal : ${describeTemporalSubstitutions(verdict)}.`,
     '',
     ...renderCountsTable(comparison),
     '',

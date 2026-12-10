@@ -39,7 +39,8 @@ Validée par zod (`divinumOfficiumConfigSchema`). Un champ inconnu ou un doublon
   (code écrit dans la base), `sourceId` (fiche de `content/sources/`). Deux corpus peuvent avoir la
   même langue ; une fiche ne sert qu'à un corpus. `includedPaths`, facultatif, limite un corpus à
   certains fichiers.
-- `calendarSourceId` : fiche du calendrier. Elle doit être retenue par la construction.
+- `calendarSourceId` : fiche du calendrier et des remplacements du temporal (`Generale.txt`). Elle
+  doit être retenue par la construction.
 - `includedFolders` : dossiers lus dans `missa` et `horas`.
 - `exclusions` : tri du contenu, chaque règle avec sa raison.
   - `files` : fichiers entiers (`missa/Ordo/OrdoN`) ;
@@ -94,16 +95,24 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
     texte déjà traité pour 1960 qu'un renvoi gardé rend dépendant du jour ; jamais dans un `__preamble`.
 
   Écarts trouvés par `tools/reference` : `docs/fidelite.md`.
-- `src/content-database-builder.ts` écrit la base au schéma version 1 de `@vigilia/content-schema` :
-  sources, textes, calendrier, puis métadonnées (commits, langues, nombre de textes, empreinte du
-  contenu). Une seule transaction ; en cas d'erreur, la base est supprimée.
+- `src/content-database-builder.ts` écrit la base au schéma courant (version 2) de
+  `@vigilia/content-schema` : sources, textes, calendrier, remplacements du temporal, puis
+  métadonnées (commits, langues, nombre de textes, empreinte du contenu). Une seule transaction ; en
+  cas d'erreur, la base est supprimée.
+- `src/temporal-substitutions.ts` (lot P06 de la phase 2) lit `web/www/Tabulae/Tempora/Generale.txt`
+  comme `load_tempora` de Divinum Officium (code MIT porté, avis en tête du fichier) et écrit les 25
+  lignes de 1960 dans `temporal_substitutions`, sous la fiche du calendrier. Une clé jamais lue par
+  Divinum Officium (`C05-18`) est écartée et notée au rapport (`temporalSubstitutions`). La
+  construction s'arrête sur un cas que le schéma 2 ne porte pas (clé `MM-JJ`, « ~ », valeur hors du
+  temporal), ou sur un fichier lu sans texte latin dans l'un des deux domaines.
 - Les sources viennent des fiches `content/sources/*.json`. Une fiche invalide arrête la construction.
   Base publique : seules les fiches `libre` ou `licence_ouverte` y entrent.
 - Contrôle de langue (`src/language-check.ts`) : chaque texte `la` est comparé à 64 mots repères
   anglais et 56 français. Les textes déclenchés figurent au rapport ; la construction n'exclut rien
   d'elle-même. C'est `verifier-droits` qui échoue.
 - Rapport : `public-report.json` ou `prive-report.json`, à côté de la base. Chiffres par corpus,
-  exclusions par règle et par élément, renvois introuvables, renvois et héritages de domaine
+  exclusions par règle et par élément, remplacements du temporal (nombre et lignes écartées), renvois
+  introuvables, renvois et héritages de domaine
   (`domainReferences`, « domaine/fichier [section] -> Fichier:Section », au lieu où le renvoi est
   écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
   introuvables), textes déclenchés.
@@ -149,7 +158,7 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
   - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema`) ou un fichier binaire
     (octet nul dans les 8 000 premiers octets), absent de `assets.json` ;
 - `content/build/public.sqlite` existe et :
-  - n'est pas au schéma version 1 ;
+  - n'est pas au schéma courant (version 2) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
     ceux d'une base vide créée par `CONTENT_DATABASE_SCHEMA_SQL` ;
   - garde des pages libres (`PRAGMA freelist_count`) ou des octets après sa dernière page (taille du
@@ -157,7 +166,8 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
   - a une `metadata` incomplète, avec un nom inconnu, ou fausse (`schema_version`, `database_kind` =
     `public`, `languages`, `text_count`, `divinum_officium_commit`) ;
   - contient un texte d'une source non publiable (selon sa fiche ou selon la base), sans fiche, ou dans
-    une autre langue que le latin ;
+    une autre langue que le latin ; ou un remplacement du temporal d'une source non publiable ou sans
+    fiche ;
   - garde une fiche différente de celle du dépôt, ou une empreinte du contenu qui ne correspond plus ;
   - contient une ligne visée par une règle d'exclusion ;
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
@@ -173,16 +183,19 @@ Code 2 : le contrôle n'a pas pu se faire (Git absent, dossier hors d'un dépôt
 Les scripts `contenu:non-regression` et `contenu:comparer` sont dans `tools/reference`
 (`@vigilia/reference-comparison`, voir son README). Ce paquet en fournit les briques :
 `compareContentDatabases` (`src/content-database-comparison.ts`) compare deux bases (schéma 0 de la
-phase 0, ou schéma 1) par la clé `(domain, file, section, variantCondition, language)`. Un texte de la
-référence absent du candidat doit être expliqué par une règle d'exclusion ; sinon il est `missing`. Les
-textes communs doivent être identiques octet pour octet.
+phase 0, schéma 1 ou schéma 2) par la clé `(domain, file, section, variantCondition, language)`. Un
+texte de la référence absent du candidat doit être expliqué par une règle d'exclusion ; sinon il est
+`missing`. Les textes communs doivent être identiques octet pour octet. Les remplacements du temporal
+sont comparés quand la référence en a (schéma 2) ; face à une référence plus ancienne, ceux du
+candidat sont seulement comptés.
 
 ## API
 
 `src/index.ts` expose les briques des scripts, pour les outils de comparaison (`tools/reference`) :
 `buildContentDatabase`, `buildRepositoryContent`, `DivinumOfficiumCorpus`, `matchExclusionRule`,
 `listExclusionElements`, `checkTextLanguage`, `computeContentFingerprint`, `compareContentDatabases`,
-`readComparableDatabase`, `readDivinumOfficiumConfig`, `ensureDivinumOfficiumCache`, `verifyRights`,
+`readComparableDatabase`, `selectTemporalSubstitutions`, `readTemporalSubstitutions`,
+`insertTemporalSubstitutions`, `readDivinumOfficiumConfig`, `ensureDivinumOfficiumCache`, `verifyRights`,
 `resolveContentPaths`, `checkDependencyLicenses`, et leurs types.
 
 ```ts

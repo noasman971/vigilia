@@ -1,7 +1,9 @@
 # Modèle de données
 
-État : phase 1. Schéma de la base de contenu, **version 1**, décidé par
-[l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2).
+État : phase 2, lot P06. Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+[l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
+`temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
+section 4.4).
 
 Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
 `packages/content-schema/src/database-schema.ts`. Ce document le décrit ; en cas d'écart, le code fait foi.
@@ -18,7 +20,7 @@ Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
   `prive-report.json` (chiffres par corpus, exclusions, renvois introuvables, contrôle de langue).
 - Aucune base n'est versionnée : `.gitignore`, `verifier-droits` et la CI le contrôlent.
 
-## Schéma SQL, version 1
+## Schéma SQL, version 2
 
 ```sql
 CREATE TABLE metadata (
@@ -71,6 +73,12 @@ CREATE TABLE calendar_entries (
   PRIMARY KEY (month_day, position)
 );
 
+CREATE TABLE temporal_substitutions (
+  from_file TEXT PRIMARY KEY NOT NULL CHECK (from_file GLOB 'Tempora/?*'),
+  to_file TEXT NOT NULL CHECK (to_file GLOB 'Tempora/?*' AND to_file <> from_file),
+  source_id TEXT NOT NULL REFERENCES sources(id)
+) STRICT;
+
 CREATE VIEW text_provenance AS
 SELECT t.id AS text_id, t.domain, t.file, t.section, t.variant_condition, t.language,
        s.id AS source_id, s.name AS source_name, s.authors, s.edition, s.url, s.license,
@@ -79,7 +87,7 @@ SELECT t.id AS text_id, t.domain, t.file, t.section, t.variant_condition, t.lang
        s.reviewer AS source_reviewer, s.reviewed_on AS source_reviewed_on
 FROM texts AS t JOIN sources AS s ON s.id = t.source_id;
 
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 ```
 
 Les listes des `CHECK` viennent du code : `RIGHTS_STATUSES` et `TEXT_DOMAINS`. `PRAGMA user_version`
@@ -94,7 +102,7 @@ Une ligne par nom (`CONTENT_METADATA_NAMES`), valeurs en texte :
 
 | `name` | `value` |
 |---|---|
-| `schema_version` | `1`, égal à `PRAGMA user_version` |
+| `schema_version` | `2`, égal à `PRAGMA user_version` |
 | `database_kind` | `public` ou `private` |
 | `built_at` | Date de construction, UTC, à la seconde (`2026-12-03T22:34:01Z`) |
 | `vigilia_commit` | `git rev-parse HEAD` du dépôt, suivi de `+modified` si un fichier suivi est modifié ; `unknown` si Git échoue |
@@ -198,6 +206,34 @@ déclenché : `05-26` position 1 (`Sancti/05-26o`), en anglais dans `Tabulae/Kal
 sans correction et noté, avec sa raison, dans `calendarTitles` de
 `packages/content-builder/language-check-exceptions.json`. Son sort se décide en phase 2.
 
+### `temporal_substitutions`
+
+Depuis la version 2 (lot P06). Les remplacements de fichiers du temporal valables en 1960 :
+`Tabulae/Tempora/Generale.txt`, lignes gardées par `load_tempora` de Divinum Officium
+(`Directorium.pm`, l. 99-126) pour « Rubrics 1960 - 1960 ». Un jour dont le fichier du temporal
+est `from_file` lit `to_file` à sa place, à la messe comme à l'office (`horascommon.pl`, l. 141-157).
+
+| Colonne | Contenu |
+|---|---|
+| `from_file` | Fichier du temporal remplacé (`Tempora/Quad6-0`) |
+| `to_file` | Fichier lu à sa place (`Tempora/Quad6-0r`) |
+| `source_id` | Fiche du calendrier (`calendarSourceId`, `do-latin`) ; la fiche cite le fichier |
+
+Construction (`packages/content-builder/src/temporal-substitutions.ts`) :
+
+- marque d'ordre des octets ôtée, lignes coupées sur `\r?\n` (`do_read`) ;
+- une ligne est gardée si elle n'a pas de version, ou si sa version contient « 1960 » (motif sans
+  `\b` : « 1960 Newcal » compte) ;
+- une clé répétée garde sa dernière valeur ;
+- une clé ni `Tempora/…` ni `MM-JJ` n'est jamais lue par Divinum Officium. Elle est écartée et notée
+  au rapport (`temporalSubstitutions.excluded`) : `C05-18=Votive/Coronatio`, ligne 1 ;
+- la construction s'arrête sur une clé `MM-JJ`, une valeur à plusieurs fichiers (« ~ »), une valeur
+  hors du temporal, ou un `to_file` sans texte de la fiche dans l'un des deux domaines. Aucun de ces
+  cas n'existe au commit épinglé.
+
+25 lignes au commit épinglé, égales aux lignes 1960 que lit l'outil de l'oracle (contrôle croisé de
+`liturgie:comparer`).
+
 ### `text_provenance`
 
 Vue qui donne, pour chaque texte, ce que la spécification exige : source, auteurs, édition, lien,
@@ -210,7 +246,8 @@ un texte relu.
 `packages/content-builder/src/content-database-builder.ts`, fonction `buildContentDatabase` :
 
 1. Supprime la base cible, `PRAGMA foreign_keys = ON`, exécute le schéma.
-2. Écrit tout dans une transaction : sources, textes, calendrier, puis `metadata`, après l'empreinte.
+2. Écrit tout dans une transaction : sources, textes, calendrier, remplacements du temporal (après les
+   textes : chaque `to_file` doit en avoir), puis `metadata`, après l'empreinte.
 3. `COMMIT`, puis `VACUUM`. En cas d'erreur, la base à moitié écrite est supprimée.
 
 Ordre d'insertion, donc des `id` : corpus de `corpora`, domaines `missa` puis `horas`, dossiers de
@@ -221,8 +258,9 @@ ne compare pas les `id`).
 ## Empreinte du contenu
 
 - `sha256:` suivi de 64 caractères hexadécimaux (`computeContentFingerprint`).
-- Entrée : `sources`, `texts` (sans `id`) et `calendar_entries`, chacune triée par sa clé, une ligne JSON
-  par enregistrement. Détail : ADR 0007, section 2.3.
+- Entrée : `sources`, `texts` (sans `id`), `calendar_entries` et `temporal_substitutions` (depuis la
+  version 2, triée par `from_file`), chacune triée par sa clé, une ligne JSON par enregistrement.
+  Détail : ADR 0007, section 2.3. Une base au schéma 1 n'a pas d'empreinte dans ce format.
 - `metadata` n'y entre pas : deux constructions des mêmes entrées ont la même empreinte, quelle que
   soit la date.
 - `verifier-droits` recalcule l'empreinte de la base publique et refuse un contenu modifié après coup.
@@ -447,7 +485,7 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
 
 | Objet | Fonction | Ce qui est lu |
 |---|---|---|
-| `CalendarData`, instantané immuable lu une fois | `readCalendarData(rows)` | `PRAGMA user_version` ; `metadata.content_fingerprint` ; tout `calendar_entries`, groupé par `month_day`, par `position` ; `temporal_substitutions` si la table existe (schéma 2), sinon rien ; pour chaque fichier latin des deux domaines, les noms de ses sections (triés, sans doublon) et le texte des sections `Rank`, `Rule`, `Officium`, `Name`, `Commemoratio…` (`CALENDAR_SECTION_PATTERN`), variantes par `position` ; toutes les sections latines de `horas/Psalterium/Comment` |
+| `CalendarData`, instantané immuable lu une fois | `readCalendarData(rows)` | `PRAGMA user_version` ; `metadata.content_fingerprint` ; tout `calendar_entries`, groupé par `month_day`, par `position` ; `temporal_substitutions`, exigée dès le schéma 2 (sans elle : `corrupt`) ; une base au schéma 1, ouverte par un appelant qui l'admet, rend une carte vide ; pour chaque fichier latin des deux domaines, les noms de ses sections (triés, sans doublon) et le texte des sections `Rank`, `Rule`, `Officium`, `Name`, `Commemoratio…` (`CALENDAR_SECTION_PATTERN`), variantes par `position` ; toutes les sections latines de `horas/Psalterium/Comment` |
 | `TextLookup`, lecture à la demande | `createTextLookup(rows)` | `findVariants(domaine, fichier, section, langue)` : variantes par `position`, tableau vide si absente ; `hasFile(domaine, fichier)` : au moins un texte **latin** du fichier dans ce seul domaine (ce n'est pas `checklatinfile` de Divinum Officium : voir plus bas). Chaque réponse est gardée en mémoire |
 
 - Latin seulement pour l'instantané et `hasFile` : le calendrier ne lit pas les traductions. La base
@@ -533,13 +571,16 @@ sur les bases) :
 - « Renvois introuvables » : `missingReferenceCount` du rapport de construction (renvois distincts
   notés) ; « textes avec la marque » : textes dont le contenu contient `⟦manquant`.
 - Empreinte du contenu de la base publique :
-  `sha256:07b7dc1868ccb779d3bfe4c9c37e798b409eaf4eda4e726d6a4bd2d683453d05`. Avant : `042250aa…`
+  `sha256:836bc43e79e84cebd9982a962a6e99c55729845148fa63ad8db40dec35e6c9cb` (lot P06 : table
+  `temporal_substitutions` et champ `edition` de `do-latin`, textes inchangés). Avant :
+  `07b7dc18…` (après la relecture du lot P04), `042250aa…`
   (avant les héritages de domaine, relecture du lot P04), `1f7470f6…`
   (avant les renvois de domaine et les lignes échappées, lot P04), `597321c5…`
   (avant la règle `…:Oratio` de `getrefs`), `67dae89f…` (renvois gardés, avant les règles de
   `getrefs` et le développement des cibles hors de la base), `0820722c…` (avant les renvois gardés).
-  Base privée : `sha256:de6664db…` (`4270f8a2…` avant la relecture du lot P04, `5c9f18ed…` avant le
-  lot P04).
+  Base privée : `sha256:1259399a…` (`de6664db…` avant le lot P06, `4270f8a2…` avant la relecture
+  du lot P04, `5c9f18ed…` avant le lot P04).
+- Remplacements du temporal : 25 lignes dans chaque base ; 1 ligne écartée (`C05-18`).
 - Base publique par domaine : 28 357 textes de l'office, 8 304 de la messe.
 - 211 sections `__preamble` (psaumes, cantiques, ordinaire de la messe).
 - Calendrier : 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`), identiques à la phase 0.
@@ -583,15 +624,22 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 - **Changer le schéma** : une ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, le SQL, les lecteurs, ce
   document, les tests et la lecture de `compareContentDatabases`, dans la même PR. Puis reconstruire et
   comparer à la base précédente (`npm run contenu:non-regression`).
-- `compareContentDatabases` lit encore le schéma 0 de la phase 0 (noms français), pour comparer.
+- `compareContentDatabases` lit les schémas 0 (phase 0, noms français), 1 et 2. Il compare
+  `temporal_substitutions` quand la référence l'a ; face à une référence aux schémas 0 ou 1, les lignes
+  du candidat sont comptées sans être comparées.
 - **Données de l'utilisateur** : seconde base SQLite, jamais mêlée au contenu, avec migrations testées
   depuis chaque version publiée. **À venir** (phase 3 et suivantes). Une clé qui disparaît laissera
   une annotation orpheline, montrée comme « texte introuvable ».
 
-## Limites de la version 1
+## Limites de la version 2
 
-- Absents : tables de transfert (`Tabulae/Transfer`, `Stransfer`), `Tabulae/Tempora`,
-  `Tabulae/data.txt`. Une version 2 du schéma les ajoutera en phase 2, par une ADR.
+- Absents : tables de transfert (`Tabulae/Transfer`, `Stransfer`), les autres fichiers de
+  `Tabulae/Tempora` et `Tabulae/data.txt`. Les transferts sont des règles du moteur, comparées aux
+  tables de Divinum Officium par l'oracle (ADR 0008, section 5.2) ; seule `Generale.txt` entre dans
+  la base, pour 1960.
+- `temporal_substitutions` ne porte ni transfert permanent d'un jour (`MM-JJ`) ni valeur à
+  plusieurs fichiers (« ~ ») : la construction s'arrête si un nouveau commit de Divinum Officium en
+  apporte.
 - Le psautier de Pie XII (phase 5) aurait la même clé que celui de la Vulgate : il faudra une dimension
   de clé de plus.
 - Le dossier `Francais` contient aussi des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.

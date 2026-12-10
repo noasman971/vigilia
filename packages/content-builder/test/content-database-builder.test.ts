@@ -97,12 +97,27 @@ describe('buildContentDatabase', () => {
     expect(report).toMatchObject({
       databaseKind: 'public',
       databasePath: 'content/build/public.sqlite',
-      schemaVersion: 1,
+      schemaVersion: 2,
       divinumOfficiumCommit: 'a'.repeat(40),
       calendarEntryCount: 1,
       calendarDayCount: 1,
       languageCheck: { checkedTextCount: 8, flaggedTexts: [] },
     });
+    // Generale.txt de l'exemple : une ligne d'une autre version, une ligne jamais lue (C05-18).
+    expect(report.temporalSubstitutions).toEqual({
+      source: 'web/www/Tabulae/Tempora/Generale.txt',
+      version: 'Rubrics 1960 - 1960',
+      count: 0,
+      excluded: [
+        {
+          line: 1,
+          fromFile: 'C05-18',
+          toFile: 'Votive/Exemplum',
+          reason: expect.stringMatching(/jamais lue/u) as unknown as string,
+        },
+      ],
+    });
+    expect(readRows(options.databasePath, 'SELECT * FROM temporal_substitutions')).toEqual([]);
     expect(report.corpora).toEqual([
       {
         sourceId: 'do-latin',
@@ -126,7 +141,7 @@ describe('buildContentDatabase', () => {
     const metadata = readRows(options.databasePath, 'SELECT name, value FROM metadata ORDER BY rowid');
     expect(metadata.map((row) => row.name)).toEqual([...CONTENT_METADATA_NAMES]);
     expect(Object.fromEntries(metadata.map((row) => [row.name, row.value]))).toEqual({
-      schema_version: '1',
+      schema_version: '2',
       database_kind: 'public',
       built_at: '2026-12-03T21:47:00Z',
       vigilia_commit: `${'b'.repeat(40)}+modified`,
@@ -136,7 +151,7 @@ describe('buildContentDatabase', () => {
       text_count: '8',
       content_fingerprint: report.contentFingerprint,
     });
-    expect(readRows(options.databasePath, 'PRAGMA user_version')).toEqual([{ user_version: 1 }]);
+    expect(readRows(options.databasePath, 'PRAGMA user_version')).toEqual([{ user_version: 2 }]);
   });
 
   test('source non publiable : absente de la base publique, présente dans la privée', () => {

@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P05). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P06). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -44,6 +44,14 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   autre paquet que `content-schema`, et celui-ci par `import type` seulement ; modules de Node
   interdits aussi dans `content-reader/src` hors de `src/node`.
 - Rapport de construction : champ `domainReferences`.
+- Schéma de la base de contenu, **version 2** (lot P06, ADR 0008, section 4.4) : table
+  `temporal_substitutions`, avec les 25 remplacements du temporal de 1960 lus dans
+  `Tabulae/Tempora/Generale.txt` (lecture portée de `load_tempora`, code MIT, avis en tête de
+  `content-builder/src/temporal-substitutions.ts`). La ligne `C05-18`, jamais lue par Divinum
+  Officium, est écartée et notée au rapport (`temporalSubstitutions`). La table entre dans
+  l'empreinte, `verifier-droits` contrôle sa source, `readCalendarData` l'exige dès le schéma 2,
+  la non-régression la compare, et `liturgie:comparer` contrôle qu'elle égale les lignes lues par
+  l'oracle. La garde R1 ne joue plus (`pendingR1` 0).
 
 ### Modifié
 
@@ -59,6 +67,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - 163 textes changés face à la base de la phase 1 (base privée : 165) ; `expected-counts.json` mis
     à jour en conséquence.
 - `npm run test:contenu` lance les tests avec base de chaque paquet qui en a.
+- Fiche `do-latin` : le champ `edition` cite aussi `web/www/Tabulae/Tempora/Generale.txt`
+  (réponse du propriétaire à R1, 4 décembre 2026). Base publique au schéma 2 : empreinte
+  `sha256:836bc43e…` ; textes et calendrier identiques à ceux du lot P04 (non-régression : 0
+  `changed`).
 
 ### Corrigé
 

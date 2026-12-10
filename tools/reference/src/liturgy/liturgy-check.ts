@@ -1,9 +1,11 @@
 /**
  * Jugement d'une comparaison liturgique (ADR 0008, sections 7.5, 8.7 et 8.8) : classement des écarts
  * de la passe de fidélité (fichier, puis garde R1), attribution des écarts de la passe des réglages,
- * nombres mesurés au format de `liturgy-expected-counts.json`, et raisons d'échec de `--check`.
+ * nombres mesurés au format de `liturgy-expected-counts.json`, contrôle croisé des remplacements du
+ * temporal, et raisons d'échec de `--check`.
  */
 import { isInformativeFamily, type KeyFamily } from './comparable-day.ts';
+import type { TemporalSubstitutionsCheck } from './check-temporal-substitutions.ts';
 import type { TransferTablesCounts } from './check-transfer-tables.ts';
 import {
   attributeSettingsDifferences,
@@ -49,6 +51,8 @@ export type LiturgyCheckInput = {
   excludedDates: ReadonlySet<string>;
   divinumOfficiumCommit: string;
   transferTables: TransferTablesCounts;
+  /** Table de la base face aux lignes 1960 de `Generale.txt` lues par l'oracle (ADR 0008, section 8.8). */
+  temporalSubstitutions: TemporalSubstitutionsCheck;
 };
 
 /** Résultat du jugement. */
@@ -65,6 +69,7 @@ export type LiturgyVerdict = {
   countProblems: string[];
   /** Avertissements (jours ôtés hors de la plateforme de référence). */
   warnings: string[];
+  temporalSubstitutions: TemporalSubstitutionsCheck;
 };
 
 function findPass(comparison: LiturgyComparisonResult, role: PassResult['pass']['role']): PassResult {
@@ -214,6 +219,7 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
       .filter((item) => item.decisionIds.length === 0 && !isInformativeFamily(item.outcome.family))
       .map((item) => `écart des réglages sans décision (passe current) : ${item.outcome.unit}`),
     ...listR1GuardProblems(input.schemaState, measured.pendingR1),
+    ...input.temporalSubstitutions.problems,
     ...described.problems,
   ];
   return {
@@ -225,5 +231,6 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
     problems,
     countProblems: described.problems,
     warnings: [...described.warnings, ...describeSkippedClassifications(input, fidelity.skipped)],
+    temporalSubstitutions: input.temporalSubstitutions,
   };
 }

@@ -1,5 +1,6 @@
 /**
- * Construction d'une base de contenu au schéma version 1 (ADR 0007, sections 2 à 4).
+ * Construction d'une base de contenu au schéma courant (ADR 0007, sections 2 à 4 ; schéma 2 : ADR 0008,
+ * section 4.4).
  *
  * Logique seule, sans `process.exit` : les scripts « contenu », « contenu:construire » et les
  * tests l'appellent. Une erreur lève une `Error` en français ; la base à moitié écrite est alors
@@ -37,6 +38,7 @@ import {
   type SuspectedLanguage,
 } from './language-check.ts';
 import { DEFAULT_CONTENT_PATHS, describeRepositoryPath, type ContentPaths } from './paths.ts';
+import { insertTemporalSubstitutions, type TemporalSubstitutionsReport } from './temporal-substitutions.ts';
 import { loadTextSources } from './text-sources.ts';
 
 /** Éditions des Kalendaria lues, dans l'ordre : chacune ne note que ses changements. */
@@ -124,6 +126,8 @@ export type ContentBuildReport = {
   corpora: CorpusBuildReport[];
   calendarEntryCount: number;
   calendarDayCount: number;
+  /** Table `temporal_substitutions` : lignes écrites, lignes de 1960 écartées (jamais lues). */
+  temporalSubstitutions: TemporalSubstitutionsReport;
   /** Textes « la » seulement, et titres du calendrier. */
   languageCheck: {
     checkedTextCount: number;
@@ -586,6 +590,11 @@ function writeContent(
   insertSources(database, inputs.selectedSources);
   const texts = insertTexts(database, config, inputs);
   const calendar = insertCalendarEntries(database, inputs.webRoot, config.calendarSourceId);
+  const temporalSubstitutions = insertTemporalSubstitutions(
+    database,
+    inputs.webRoot,
+    config.calendarSourceId,
+  );
   const contentFingerprint = writeMetadata(database, options);
   return {
     databaseKind: options.scope,
@@ -596,6 +605,7 @@ function writeContent(
     corpora: texts.corpusReports,
     calendarEntryCount: calendar.entryCount,
     calendarDayCount: calendar.dayCount,
+    temporalSubstitutions,
     languageCheck: {
       checkedTextCount: texts.checkedTextCount,
       flaggedTexts: texts.flaggedTexts,
@@ -606,13 +616,14 @@ function writeContent(
 }
 
 /**
- * Construit une base de contenu au schéma version 1.
+ * Construit une base de contenu au schéma courant (`CONTENT_DATABASE_SCHEMA_VERSION`).
  *
  * Ordre d'insertion, donc des `id` : corpus dans l'ordre de `corpora`, domaines de `TEXT_DOMAINS`,
  * dossiers de `includedFolders`, fichiers triés avec « / », sections dans l'ordre de `listSections`.
  * @param options Configuration, copie de Divinum Officium, fiches, usage, base à écrire, date, commit.
  * @returns Le rapport de la construction (non écrit sur le disque).
- * @throws Error en français : fiche absente, calendrier non retenu, clé en double, exclusion sans effet…
+ * @throws Error en français : fiche absente, calendrier non retenu, clé en double, exclusion sans effet,
+ * remplacement du temporal non prévu ou sans fichier…
  */
 export function buildContentDatabase(options: ContentBuildOptions): ContentBuildReport {
   // Contrôle de la configuration avant de toucher à la base cible.

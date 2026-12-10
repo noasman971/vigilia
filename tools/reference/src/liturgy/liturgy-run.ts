@@ -7,6 +7,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatBuiltAt } from '@vigilia/content-builder';
 import { describeRepositoryPath } from '../paths.ts';
+import {
+  checkTemporalSubstitutions,
+  readDatabaseTemporalSubstitutions,
+} from './check-temporal-substitutions.ts';
 import { checkTransferTables, readOracleTransferTables } from './check-transfer-tables.ts';
 import type { LiturgyCommandOptions } from './liturgy-command.ts';
 import { judgeLiturgyComparison, type LiturgyVerdict } from './liturgy-check.ts';
@@ -192,6 +196,10 @@ function judge(
     excludedDates: new Set(prepared.excludedDates),
     divinumOfficiumCommit: environment.pinnedCommit,
     transferTables: checkTransferTables(readOracleTransferTables(options.oracle)),
+    temporalSubstitutions: checkTemporalSubstitutions(
+      readDatabaseTemporalSubstitutions(options.base),
+      readOracleTemporalSubstitutions(options.oracle),
+    ),
   });
 }
 

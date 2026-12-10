@@ -124,7 +124,10 @@ const divinumOfficiumConfigFieldsSchema = z.strictObject({
   privateSparseCheckoutPaths: sparsePathsSchema,
   /** Corpus lus par la construction, dans cet ordre : dossier de langue, langue, fiche. */
   corpora: z.array(corpusSchema).min(1),
-  /** Fiche du calendrier (Tabulae/Kalendaria) : elle doit être retenue par la construction. */
+  /**
+   * Fiche du calendrier (Tabulae/Kalendaria) et des remplacements du temporal
+   * (Tabulae/Tempora/Generale.txt, schéma 2) : elle doit être retenue par la construction.
+   */
   calendarSourceId: z.string().regex(SOURCE_ID_PATTERN, {
     error: 'identifiant de fiche attendu en minuscules, chiffres et tirets (ex. do-latin)',
   }),

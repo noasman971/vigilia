@@ -34,6 +34,8 @@ const EXPECTED_CALENDAR_DAY_COUNT = 280;
  * 4 décembre, par une requête qui n'a pas été gardée ; la base de la phase 1 donne déjà 6 131.
  */
 const EXPECTED_GENERAL_HEADER_VARIANT_COUNT = 6_131;
+/** Remplacements du temporal de 1960 (`Generale.txt`, ADR 0008, section 4.4) : 25 lignes, schéma 2. */
+const EXPECTED_TEMPORAL_SUBSTITUTION_COUNT = 25;
 
 const database = openContentDatabase(PUBLIC_DATABASE_PATH);
 afterAll(() => database.close());
@@ -118,11 +120,12 @@ describe('base publique', () => {
     expect(data.fixedEntries.get('01-00')?.[0]?.file).toBe('Sancti/01-00');
   });
 
-  test('remplacements du temporal : ceux de la table, ou aucun sans elle', () => {
-    const hasTable =
-      count("SELECT count(*) AS n FROM sqlite_master WHERE name = 'temporal_substitutions'") > 0;
-    const expected = hasTable ? rows.all('SELECT from_file, to_file FROM temporal_substitutions').length : 0;
-    expect(data.temporalSubstitutions.size).toBe(expected);
+  test('25 remplacements du temporal, ceux de la table', () => {
+    const stored = rows
+      .all('SELECT from_file, to_file FROM temporal_substitutions ORDER BY from_file')
+      .map((row) => [String(row.from_file), String(row.to_file)]);
+    expect(stored).toHaveLength(EXPECTED_TEMPORAL_SUBSTITUTION_COUNT);
+    expect([...data.temporalSubstitutions].sort()).toEqual(stored);
   });
 });
 

@@ -2,7 +2,8 @@
  * Instantané du calendrier (`CalendarData`, ADR 0008, section 4.2), lu en une fois dans la base.
  *
  * Ce qui entre : la version du schéma, l'empreinte du contenu, `calendar_entries`, les remplacements
- * du temporal (`temporal_substitutions`, schéma 2 ; carte vide sans la table), les noms des sections
+ * du temporal (`temporal_substitutions`, exigée dès le schéma 2 ; carte vide pour une base au
+ * schéma 1, que seul un appelant qui l'admet ouvre), les noms des sections
  * de chaque fichier latin des deux domaines, le texte des sections de `CALENDAR_SECTION_PATTERN`, et
  * toutes les sections de horas/Psalterium/Comment. Latin seulement : le calendrier ne lit pas les
  * traductions.
@@ -22,6 +23,9 @@ import { readFlagColumn, readIntegerColumn, readTextColumn, type SqlRow, type Sq
 
 /** Langue des textes que lit le calendrier. */
 export const CALENDAR_LANGUAGE = 'la';
+
+/** Premier schéma qui a la table `temporal_substitutions` (ADR 0008, section 4.4). */
+export const TEMPORAL_SUBSTITUTIONS_SCHEMA_VERSION = 2;
 
 /** Fichier des libellés (classes, semaines, mois), dans le domaine `horas`. */
 export const COMMENT_FILE: FileId = 'Psalterium/Comment';
@@ -192,8 +196,19 @@ function toFixedEntry(row: SqlRow): FixedCalendarEntry {
   };
 }
 
-function readTemporalSubstitutions(rows: SqlRows): (readonly [FileId, FileId])[] {
-  if (rows.all(SUBSTITUTIONS_TABLE_SQL).length === 0) return [];
+/**
+ * Remplacements du temporal. Sans la table : aucun au schéma 1 ; base abîmée dès le schéma 2, car une
+ * carte vide ferait prendre au moteur le fichier de base sans bruit (`Tempora/Quad6-0` au lieu de
+ * `Tempora/Quad6-0r`…).
+ */
+function readTemporalSubstitutions(rows: SqlRows, schemaVersion: number): (readonly [FileId, FileId])[] {
+  if (rows.all(SUBSTITUTIONS_TABLE_SQL).length === 0) {
+    if (schemaVersion < TEMPORAL_SUBSTITUTIONS_SCHEMA_VERSION) return [];
+    throw new ContentDatabaseError(
+      'corrupt',
+      `Base de contenu au schéma ${schemaVersion} sans table temporal_substitutions.`,
+    );
+  }
   return rows
     .all(SUBSTITUTIONS_SQL)
     .map((row) => [readTextColumn(row, 'from_file'), readTextColumn(row, 'to_file')]);
@@ -228,14 +243,16 @@ function toSectionVariant(row: SqlRow): SectionVariant {
  * Lit l'instantané du calendrier dans une base de contenu, en sept requêtes (huit avec la table
  * `temporal_substitutions`).
  * @param rows Accès synchrone à la base (adaptateur `node:sqlite` ou `expo-sqlite`).
- * @throws {ContentDatabaseError} `corrupt` si une valeur n'a pas le type attendu ou si l'empreinte manque.
+ * @throws {ContentDatabaseError} `corrupt` si une valeur n'a pas le type attendu, si l'empreinte
+ *   manque, ou si une base au schéma 2 ou plus n'a pas la table `temporal_substitutions`.
  */
 export function readCalendarData(rows: SqlRows): CalendarData {
+  const schemaVersion = readSchemaVersion(rows);
   return assembleCalendarData({
-    schemaVersion: readSchemaVersion(rows),
+    schemaVersion,
     contentFingerprint: readContentFingerprint(rows),
     fixedEntries: rows.all(FIXED_ENTRIES_SQL).map(toFixedEntry),
-    temporalSubstitutions: readTemporalSubstitutions(rows),
+    temporalSubstitutions: readTemporalSubstitutions(rows, schemaVersion),
     sectionLists: rows.all(SECTION_LISTS_SQL, CALENDAR_LANGUAGE).map(toSectionList),
     headerTexts: rows.all(HEADER_TEXTS_SQL, CALENDAR_LANGUAGE).map(toSectionVariant),
     commentTexts: rows.all(COMMENT_SQL, CALENDAR_LANGUAGE, COMMENT_FILE).map(toSectionVariant),
