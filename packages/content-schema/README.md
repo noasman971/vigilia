@@ -1,7 +1,8 @@
 # @vigilia/content-schema
 
 Ce que le contenu doit respecter : statuts de droits, fiches de sources, manifeste des actifs,
-schéma SQLite de la base. Aucune I/O : utilisable dans Node, l'app et le site.
+schéma SQLite de la base ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
+dans Node, l'app et le site.
 
 ## Statuts de droits
 
@@ -52,7 +53,7 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 `DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois
 (« path déclaré deux fois » sinon).
 
-## Schéma SQLite, version 1
+## Schéma SQLite, version 2
 
 `CONTENT_DATABASE_SCHEMA_SQL` crée, pour la base publique comme pour la base privée :
 
@@ -62,9 +63,11 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 | `sources` | Copie des fiches retenues : `authors` en tableau JSON, `digital_file`, `reviewer` et `reviewed_on` depuis `review` |
 | `texts` | `domain`, `file`, `section`, `variant_condition`, `language`, `position`, `is_day_dependent`, `content`, `source_id`, `reviewer`, `reviewed_on`. Clé unique : `(domain, file, section, variant_condition, language)` |
 | `calendar_entries` | Fêtes fixes de 1960 : `month_day`, `position`, `file`, `title`, `rank`, `source_id` |
+| `temporal_substitutions` | Remplacements du temporal de 1960 (`Tabulae/Tempora/Generale.txt`) : `from_file` (clé primaire), `to_file`, `source_id` ; `STRICT`, `CHECK` : les deux fichiers commencent par `Tempora/` et diffèrent (depuis la version 2 ; ADR 0008, section 4.4) |
 | `text_provenance` | Vue : chaque texte avec sa source, et les deux relectures (texte, fiche) séparées |
 
-`PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (1). Les contraintes `CHECK` reprennent
+`PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (2 : table `temporal_substitutions`
+depuis le lot P06 de la phase 2, ADR 0008, section 4.4). Les contraintes `CHECK` reprennent
 `RIGHTS_STATUSES` et `TEXT_DOMAINS`. Une section sans en-tête s'appelle `__preamble`
 (`PREAMBLE_SECTION_NAME`). Un renvoi introuvable laisse la marque « ⟦manquant Fichier:Section⟧ »
 (`MISSING_REFERENCE_MARKER_PREFIX`). `PUBLIC_DATABASE_LANGUAGES` vaut `['la']` : la base publique est
@@ -79,6 +82,26 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME`, `isRepositoryRelativePath` | Manifeste des actifs |
 | `validateTextSource`, `validateAssetManifest`, `validateWithSchema` | Validation, problèmes en français (« champ : message ») |
 | `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
+| `CalendarData`, `TextLookup`, `FileHeaders`, `StoredVariant`, `FixedCalendarEntry`, `FileId`, `CALENDAR_SECTION_PATTERN` | Contrat entre le moteur et les données (`src/engine-data.ts`, plus bas) |
+
+## Contrat du moteur : `src/engine-data.ts`
+
+Types seulement, plus une expression régulière (ADR 0008, section 4.2). Le moteur l'importe par
+`import type` (et réexporte par `export type { … } from`) : rien de ce paquet, zod compris, n'entre
+dans le moteur. ESLint le contrôle dans le moteur (ADR 0008, section 3.7) : valeur importée,
+`import { type X }`, `export { type X } from`, `export *`, `import()` refusés.
+`@vigilia/content-reader` fabrique ces objets depuis la base ou depuis la mémoire.
+
+| Type | Contenu |
+|---|---|
+| `CalendarData` | Instantané immuable : version du schéma, empreinte, fêtes fixes par `MM-JJ`, remplacements du temporal, en-têtes par `${domain}:${file}`, sections de `Psalterium/Comment` |
+| `FileHeaders` | Pour un fichier latin d'un domaine : sections de `CALENDAR_SECTION_PATTERN` avec leurs variantes, et noms de toutes ses sections (au moins une variante dans la base ; l'existence un jour donné dépend des conditions) |
+| `StoredVariant` | `variantCondition`, `text` (jamais réécrit), `isDayDependent` |
+| `FixedCalendarEntry` | Une ligne de `calendar_entries` (déplacé de `content-reader` au lot P05) |
+| `TextLookup` | `findVariants(domaine, fichier, section, langue)`, `hasFile(domaine, fichier)` (latin, un seul domaine : pas `checklatinfile` de Divinum Officium, voir le TSDoc), synchrones |
+
+`CALENDAR_SECTION_PATTERN` : `Rank`, `Rule`, `Officium`, `Name` et toute section qui commence par
+`Commemoratio`.
 
 ## Exemple
 

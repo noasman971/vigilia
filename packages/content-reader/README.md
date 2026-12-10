@@ -1,54 +1,99 @@
 # @vigilia/content-reader
 
-Lit la base de contenu derrière une interface unique, pour Node (CLI, site) et Expo (app).
-Le reste du code ne parle jamais SQL directement.
+Lit la base de contenu, pour Node (CLI, site, outils) et Expo (app). Le reste du code ne parle jamais
+SQL directement.
 
-## État en phase 1
+## État
 
-Interface seule : `src/index.ts` pose les types et l'interface `ContentReader`, sans implémentation.
-Les noms suivent le schéma version 1 de `@vigilia/content-schema` (ADR 0007) : `snake_case` de la base
-devient `camelCase`, `is_day_dependent` devient un booléen, `authors` et `languages` des tableaux.
-
-| Phase | Ce qui arrive |
+| Phase | Ce qui existe |
 |---|---|
-| 2 | Implémentation Node (`node:sqlite`), utilisée par `liturgy-cli mass` |
-| 3 | Implémentation Expo (`expo-sqlite`) : base préremplie en lecture seule, vérifiée par empreinte |
+| 1 | Types et interface asynchrone `ContentReader` (pour l'interface de l'app), sans implémentation |
+| 2 (lot P05) | Lecture **synchrone** pour le moteur : `readCalendarData`, `createTextLookup`, versions en mémoire ; adaptateur `node:sqlite` dans le sous-chemin `@vigilia/content-reader/node` |
+| 3 | Adaptateur `expo-sqlite` (base préremplie, lecture seule, empreinte contrôlée) ; implémentation de `ContentReader` |
 
-Une implémentation lit d'abord `PRAGMA user_version` : version inconnue, elle s'arrête avec un message
-clair, sans lire « au mieux ».
+Contrat : [ADR 0008](../../docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 4.2 et
+4.3. Les types du contrat (`CalendarData`, `TextLookup`, `FixedCalendarEntry`, `StoredVariant`,
+`FileHeaders`, `FileId`) sont dans `@vigilia/content-schema` (`src/engine-data.ts`) ; ce paquet les
+réexporte. Le moteur ne dépend pas de ce paquet, ni ce paquet du moteur.
 
-## API prévue
+## Lecture synchrone (moteur)
 
-| Membre | Rôle |
+| Export | Rôle |
 |---|---|
-| `readMetadata()` | Table `metadata` : version, sorte de base, commits, langues, nombre de textes, empreinte. |
-| `findTexts(key)` | Variantes d'un texte (domaine, fichier, section, langue), par `position` croissante. Tableau vide si absent : l'app affiche « absent », sans remplacer le texte. |
-| `readTextProvenance(key)` | Source, auteurs, édition, lien, licence, statut, preuve, fichier numérique, et les deux relectures (texte, fiche). `null` si absent. |
-| `listFixedCalendarEntries(monthDay)` | Fêtes fixes d'un jour (MM-JJ), la principale d'abord. `01-00` n'est pas une date : c'est la clé d'une fête sans date fixe (« Sanctissimi Nominis Iesu »), à placer en phase 2 (`docs/calendrier.md`). |
+| `SqlRows` | `all(sql, ...params)` : toutes les lignes d'une requête. Seul point de contact avec SQLite |
+| `readCalendarData(rows)` | Instantané `CalendarData` : version, empreinte, fêtes fixes, remplacements du temporal (table exigée dès le schéma 2, sinon `corrupt` ; vide pour une base au schéma 1 qu'un appelant admet), en-têtes de chaque fichier latin des deux domaines, sections de `horas/Psalterium/Comment`. Latin seulement |
+| `createTextLookup(rows)` | `TextLookup` : `findVariants(domaine, fichier, section, langue)` (par `position`, tableau vide si absente) et `hasFile(domaine, fichier)` (au moins un texte latin du fichier dans ce seul domaine ; ce n'est pas `checklatinfile` de Divinum Officium, qui pour la messe regarde aussi `horas` : voir plus bas). Réponses gardées en mémoire |
+| `createMemoryCalendarData(input)`, `createMemoryTextLookup(texts)` | Les mêmes, depuis des textes en mémoire (tests sans base). `MemoryText` : `language` « la », `variantCondition` « », `isDayDependent` faux par défaut. Deux textes de même clé sont refusés |
+| `makeHeadersKey(domaine, fichier)` | Clé de `CalendarData.headers` : `${domain}:${file}` |
+| `CALENDAR_LANGUAGE`, `COMMENT_FILE`, `MEMORY_CONTENT_FINGERPRINT` | « la », « Psalterium/Comment », empreinte factice des données en mémoire |
+| `ContentDatabaseError`, `CONTENT_DATABASE_ERROR_CODES` | Erreur avec un code : `missing`, `wrong-schema-version`, `corrupt`. Une valeur d'un autre type que prévu est `corrupt` |
 
-Types : `TextKey`, `TextVariantKey` (clé stable, avec `variantCondition` : celle que gardent les notes et
-signets, jamais `texts.id`), `StoredText` (avec `sourceId`, `reviewer`, `reviewedOn`),
-`FixedCalendarEntry`, `ContentDatabaseMetadata`, `TextProvenance`, `TextDomain`, `LanguageCode`.
-L'interface est asynchrone, car `expo-sqlite` l'est.
+Règles :
 
-## Exemple (dès la phase 2)
+- `sections` d'un fichier : seulement celles de `CALENDAR_SECTION_PATTERN` (`Rank`, `Rule`, `Officium`,
+  `Name`, `Commemoratio…`), dans l'ordre de la base, variantes comprises ;
+- `sectionNames` : toutes les sections latines du fichier, triées, sans doublon. Un nom présent veut
+  dire qu'au moins une variante est dans la base, pas que la section existe un jour donné : une section
+  dont toutes les variantes ont une condition n'existe, pour Divinum Officium, que si l'une d'elles est
+  vraie (57 clés latines de la base publique). L'existence un jour donné se décide sur les variantes
+  (`sections`, ou `findVariants` puis les conditions) ;
+- `hasFile` est le test élémentaire. `checklatinfile` de Divinum Officium (SetupString.pl,
+  l. 961-982) vaut, pour la messe, `hasFile('missa', f) || hasFile('horas', f)`, et seulement
+  `hasFile('horas', f)` si le nom contient « C1 » ; dans l'office, `hasFile('horas', f)`. Le moteur le
+  compose (lot P09). Le repli de lecture de la messe vers l'office est décidé ailleurs
+  (`setupstring_layers`, l. 570-573), selon la langue ;
+- un texte n'est jamais réécrit ni complété : conditions et renvois gardés restent tels quels.
+
+## Node : `@vigilia/content-reader/node`
+
+`openContentDatabase(path, { acceptedSchemaVersions })` ouvre la base en **lecture seule**, lit
+`PRAGMA user_version` et rend `{ rows, schemaVersion, close }`. Chaque requête n'est préparée qu'une
+fois. Erreurs : `missing` (fichier absent), `wrong-schema-version` (version hors de
+`acceptedSchemaVersions`, par défaut la version courante), `corrupt` (fichier illisible, ou table
+`metadata`, `texts` ou `calendar_entries` absente).
+
+L'app n'importe jamais ce sous-chemin. ESLint y refuse les modules de Node partout ailleurs dans `src`.
+
+## Exemple
 
 ```ts
-import type { ContentReader } from '@vigilia/content-reader';
+import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
+import { openContentDatabase } from '@vigilia/content-reader/node';
 
-async function readIntroit(reader: ContentReader): Promise<string | undefined> {
-  const [introit] = await reader.findTexts({
-    domain: 'missa',
-    file: 'Sancti/10-07',
-    section: 'Introitus',
-    language: 'la',
-  });
-  return introit?.content;
+const database = openContentDatabase('content/build/public.sqlite');
+try {
+  const calendar = readCalendarData(database.rows);
+  const texts = createTextLookup(database.rows);
+  const feasts = calendar.fixedEntries.get('10-07') ?? [];
+  const introit = texts.findVariants('missa', 'Sancti/10-07', 'Introitus', 'la');
+  console.log(feasts.length, introit.length);
+} finally {
+  database.close();
 }
 ```
+
+## Interface asynchrone (app)
+
+`ContentReader` : `readMetadata()`, `findTexts(key)` (variantes par `position`, tableau vide si
+absent : l'app affiche « absent », sans remplacer le texte), `readTextProvenance(key)`,
+`listFixedCalendarEntries(monthDay)`. Types : `TextKey`, `TextVariantKey` (clé stable, celle que
+gardent les notes et signets, jamais `texts.id`), `StoredText`, `ContentDatabaseMetadata`,
+`TextProvenance`, `LanguageCode`. Noms alignés sur le schéma de `@vigilia/content-schema` (ADR 0007) :
+`snake_case` devient `camelCase`, `is_day_dependent` un booléen, `authors` et `languages` des tableaux.
+`01-00` n'est pas une date : c'est la clé d'une fête sans date fixe (« Sanctissimi Nominis Iesu »).
+
+## Tests et configurations TypeScript
+
+| Dossier | Ce qu'il teste | tsconfig | Commande |
+|---|---|---|---|
+| `test/` | Données en mémoire, lecture des colonnes, base incohérente simulée (empreinte absente, domaine inconnu : `corrupt`). Sans Node | `tsconfig.json` | `npm test` |
+| `test/node/` | Adaptateur `node:sqlite`, instantané et textes sur une petite base écrite dans un dossier temporaire (textes de remplissage) | `tsconfig.node.json` | `npm test` |
+| `test-content/` | Base publique : 336 fêtes ; en-têtes de tous les fichiers comparés à des requêtes directes, fichier par fichier (sections et variantes dans leur ordre, condition, texte et drapeau ; noms triés, sans doublon) ; `findVariants` sur quatre fichiers, dont trois à variantes sous condition ; durée de `readCalendarData` (affichée grâce à `--silent=false`, jamais un échec) | `tsconfig.node.json` | `npm run test:contenu` |
 
 ## Commandes
 
 ```
-npm run typecheck -w @vigilia/content-reader
+npm run typecheck -w @vigilia/content-reader      # les deux tsconfig
+npm run test -w @vigilia/content-reader
+npm run test:contenu -w @vigilia/content-reader   # exige content/build/public.sqlite
 ```

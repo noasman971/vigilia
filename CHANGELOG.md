@@ -7,6 +7,84 @@ validée.
 
 ## [Non publié]
 
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P06). Décision : ADR 0008. Registre des
+décisions de rubriques : `docs/decisions-rubriques.md`.
+
+### Ajouté
+
+- ADR 0008 (moteur du calendrier et de la messe), `docs/calendrier.md`, registre des 54 décisions de
+  rubriques (`docs/decisions-rubriques.md`). Politique de rubriques A du propriétaire : le Code des
+  rubriques prime là où il est explicite (réglage provisoire, à valider point par point), Divinum
+  Officium ailleurs.
+- Oracle du calendrier et de la messe, `npm run liturgie:oracle` (`tools/reference`) :
+  - `perl/liturgy-oracle.pl` fait calculer au moteur Perl de Divinum Officium chaque jour de l'office
+    (Laudes) et chaque messe, avec les propres sur demande (`--propers`) ; `perl/transfer-tables.pl`
+    rend les 70 tables de transfert de 1960 ; les 25 remplacements du temporal de 1960 sont lus dans
+    `Tabulae/Tempora/Generale.txt` ;
+  - un processus Perl par (année, sortie), lu en flux, graine des hachages fixée ; cache par
+    manifeste (commit, motifs de la copie, scripts, Perl, plateforme) ; empreintes sans texte, par
+    sortie et par unité ; `--compare-fingerprints` ; diagnostics attendus à 0 ;
+  - `npm run test:oracle` : quelques dates de 2020, avec Perl et la copie (hors de `npm test`).
+- Comparaison liturgique, `npm run liturgie:comparer` : Vigilia face à l'oracle, jour par jour de 2020
+  à 2050, clé par clé, en deux passes (fidélité sous `divinum-officium`, réglages sous `current`) ;
+  classement exact (`tools/reference/liturgy-classifications.json`) ; nombres attendus et empreintes
+  de l'oracle (`tools/reference/liturgy-expected-counts.json`) ; garde « base au schéma 1 »
+  (`pendingR1`) ; contrôle de l'oracle (Laudes = messe 1 sur 11 273 jours) ; options `--check`,
+  `--update-expected-counts`, `--policy`, `--decision id=option`. Le côté Vigilia ne rend encore
+  aucune clé.
+- CI : job « Liturgie » (oracle 2020-2050 en cache d'Actions, jamais en artefact ; comparaison
+  `--check`). Première exécution pas encore faite.
+- Contrat entre le moteur et les données : types de `content-schema/src/engine-data.ts`
+  (`CalendarData`, `TextLookup`…) ; `content-reader` : `readCalendarData`, `createTextLookup`,
+  versions en mémoire, `ContentDatabaseError` ; adaptateur Node `@vigilia/content-reader/node`
+  (`openContentDatabase`, lecture seule, version contrôlée). Tests avec base du lecteur
+  (`test:contenu`).
+- Garde-fous ESLint : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` ; dans le
+  moteur, ni `Date` (valeur, type, `globalThis.Date`, `Intl.DateTimeFormat`), ni module de Node, ni
+  autre paquet que `content-schema`, et celui-ci par `import type` seulement ; modules de Node
+  interdits aussi dans `content-reader/src` hors de `src/node`.
+- Rapport de construction : champ `domainReferences`.
+- Schéma de la base de contenu, **version 2** (lot P06, ADR 0008, section 4.4) : table
+  `temporal_substitutions`, avec les 25 remplacements du temporal de 1960 lus dans
+  `Tabulae/Tempora/Generale.txt` (lecture portée de `load_tempora`, code MIT, avis en tête de
+  `content-builder/src/temporal-substitutions.ts`). La ligne `C05-18`, jamais lue par Divinum
+  Officium, est écartée et notée au rapport (`temporalSubstitutions`). La table entre dans
+  l'empreinte, `verifier-droits` contrôle sa source, `readCalendarData` l'exige dès le schéma 2,
+  la non-régression la compare, et `liturgie:comparer` contrôle qu'elle égale les lignes lues par
+  l'oracle. La garde R1 ne joue plus (`pendingR1` 0).
+
+### Modifié
+
+- Substitutions des renvois à la façon de Perl (`parseInclusion`, `substituteLikePerl`,
+  `translatePerlPattern`, `selectLines`…) déplacées de `content-builder` dans le moteur
+  (`liturgy-engine/src/text/perl-substitution.ts`), sans changement de la base.
+- Base de contenu (empreinte `sha256:07b7dc18…`, 465 textes latins dépendant du jour) :
+  - renvois de domaine gardés : un texte de l'office que la messe lit, dont la cible diffère pour la
+    messe, garde son renvoi (24 textes) ; une section héritée dont la messe hérite un autre texte est
+    gardée en « @Parent:Section » (138 sections) ; le moteur les résoudra dans le domaine du lecteur ;
+  - parenthèses échappées « ~( » gardées dans les textes dépendant du jour
+    (`missa/Tempora/Quad6-6 [Prelude]`) ;
+  - 163 textes changés face à la base de la phase 1 (base privée : 165) ; `expected-counts.json` mis
+    à jour en conséquence.
+- `npm run test:contenu` lance les tests avec base de chaque paquet qui en a.
+- Fiche `do-latin` : le champ `edition` cite aussi `web/www/Tabulae/Tempora/Generale.txt`
+  (réponse du propriétaire à R1, 4 décembre 2026). Base publique au schéma 2 : empreinte
+  `sha256:836bc43e…` ; textes et calendrier identiques à ceux du lot P04 (non-régression : 0
+  `changed`).
+
+### Corrigé
+
+- Sélection de lignes d'un renvoi (« 4-2 », fin « 0 ») alignée sur `splice` de Perl ; un début « 0 »
+  est refusé. Aucun effet sur la base.
+- Lecture de `Tabulae/Tempora/Generale.txt` par l'oracle : une ligne de version « 0 » est gardée,
+  comme par `load_tempora` (« 0 » est faux en Perl). Aucune ligne de ce genre au commit épinglé :
+  oracle recalculé une fois, sorties identiques. `npm run test:oracle` confronte maintenant les deux
+  lectures de ce fichier (constructeur, oracle) à `get_from_directorium` de Divinum Officium : elles
+  suivent le même algorithme, écrit deux fois, et le contrôle croisé de `liturgie:comparer` ne dit pas
+  qu'elles sont fidèles.
+
+## [phase-1] — 2026-12-04
+
 Phase 1 : contenu latin et droits. Décisions : ADR 0005 et 0006 acceptées, ADR 0007.
 
 ### Ajouté

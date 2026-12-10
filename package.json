@@ -17,13 +17,16 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces --if-present",
-    "test:contenu": "npm run test:contenu -w @vigilia/content-builder",
+    "test:contenu": "npm run test:contenu --workspaces --if-present",
     "verifier-droits": "npm run verifier-droits -w @vigilia/content-builder",
     "contenu": "npm run contenu -w @vigilia/content-builder --",
     "contenu:sources": "npm run contenu:sources -w @vigilia/content-builder --",
     "contenu:construire": "npm run contenu:construire -w @vigilia/content-builder --",
     "contenu:comparer": "npm run contenu:comparer -w @vigilia/reference-comparison --",
-    "contenu:non-regression": "npm run contenu:non-regression -w @vigilia/reference-comparison --"
+    "contenu:non-regression": "npm run contenu:non-regression -w @vigilia/reference-comparison --",
+    "liturgie:oracle": "npm run liturgie:oracle -w @vigilia/reference-comparison --",
+    "liturgie:comparer": "npm run liturgie:comparer -w @vigilia/reference-comparison --",
+    "test:oracle": "npm run test:oracle -w @vigilia/reference-comparison"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

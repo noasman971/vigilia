@@ -8,29 +8,36 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase en cours : 1 (contenu latin et droits)**, branche `feature/phase-1-contenu-latin`. Phase 0
-terminée : PR `noasman971/vigilia#1` mergée, tag `phase-0`.
+**Phase en cours : 2 (moteur du calendrier et messe en ligne de commande)**, branche
+`feature/phase-2-calendrier-messe`. Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
+`noasman971/vigilia#2` mergée le 4 décembre 2026, tag `phase-1`. CI verte et même empreinte de base
+sous Linux (`sha256:1f7470f6…`) : **rapporté** par la session du merge, non revérifié depuis (hors
+ligne) ; à confirmer par `gh pr checks 2`.
 
-État de la phase 1 (4 décembre 2026) : code, données et documentation faits et committés sur la
-branche (7 commits par domaine ; seul l'état final est vérifié).
-Les 17 remarques de la première relecture, les 23 de la seconde, puis les 6 de la relecture de leurs
-corrections et les 7 de la seconde relecture des corrections, sont traitées (corrigées, ou notées
-ci-dessous). Changements de contenu : **renvois gardés** dans les textes dépendant du jour, puis
-cibles hors de la base développées si elles tiennent
-en une ligne fixe non vide, et renvois résolus par `getrefs` gardés sans marque (`Octava` de Passau, et
-`…:Oratio` des sections `[Commemoratio…]`) (304 dépendant du jour au lieu de 200, 11 textes latins
-avec `⟦manquant`, empreinte `sha256:1f7470f6…`, 188 textes changés ; `docs/fidelite.md`, ADR 0007
-« Application »). `contenu:comparer -- --check` contrôle aussi des nombres attendus (dont les textes
-de Vigilia par statut) et la liste des textes marqués non comparés
-(`tools/reference/expected-counts.json`) ; `verifier-droits`, les objets,
-les métadonnées, les pages libres et la taille du fichier de la base.
-Vérifié en local le 4 décembre : `typecheck`, `lint`, `format:check`, `test` (260 tests),
-`contenu:construire` avec et sans `--prive`, `test:contenu` (12 tests), `verifier-droits`,
-`contenu:comparer -- --check` (code 0), `contenu:non-regression` (code 1 attendu, 249 `changed` ;
-base privée 269).
-Reste : PR, **première exécution de la CI de la phase 1** (étape Perl sur `ubuntu-latest`,
-nombres de `expected-counts.json` sous Linux, `npm ci`), merge, tag `phase-1`. Si `main` porte le tag
-`phase-1`, la phase 1 est terminée : passer à la phase 2 sur une nouvelle branche.
+État de la phase 2 :
+- Conception faite : ADR 0008 (`docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md`), registre
+  des 54 décisions de rubriques (`docs/decisions-rubriques.md`), `docs/calendrier.md`. Lot P00 committé.
+- Plan de travail en 18 lots (P00 à P17, trois PR) : `.cache/phase-2/design/plan.md` (hors Git ; copie
+  des notes de compréhension dans `.cache/phase-2/understand/`). Si ce dossier manque, l'ADR 0008 et le
+  registre suffisent à reprendre.
+- Réponses du propriétaire (4 décembre 2026) : politique de rubriques **A** (les *Rubricæ generales*
+  priment là où elles sont explicites, DO ailleurs ; chaque écart classé et soumis point par point) ;
+  numéros du Code pris dans la traduction de l'aide de DO, « à vérifier » ; jeûne et abstinence selon la
+  discipline actuelle par défaut (source à fournir, rien inventé) ; R1 : `do-latin.json` couvre
+  `Tabulae/Tempora/Generale.txt` ; R2 : code MIT de DO porté avec son avis, comme en phase 1 ; R3 :
+  tableau d'occurrence transcrit depuis les images de l'aide de DO, « à vérifier ».
+- Relecture adverse de P00 faite, défauts corrigés (9 décembre 2026 ; ADR 0008, section 15).
+- Lots P00 à P05 faits et relus (état de chacun : plan, et ADR 0008). P01 (oracle Perl) et P02
+  (comparaison liturgique, job CI « Liturgie ») ont été faits dans la piste parallèle « oracle »
+  (`D:/vigilia-wt/oracle`, branche `feature/phase-2-piste-oracle`, gardées), fusionnée le 10 décembre
+  2026 (merge `6fcc450`) et revérifiée : V-std, V-contenu, V-liturgie à 0.
+- Lot P06 fait le 10 décembre 2026, relu et corrigé le même jour : schéma 2, table
+  `temporal_substitutions` (25 lignes de `Generale.txt`, égales à celles de l'oracle), fiche
+  `do-latin` étendue (R1), `pendingR1` à 0, textes inchangés (0 `changed` face à
+  `public-p04.sqlite`). Correction : la lecture de l'oracle garde une version « 0 » (oracle
+  recalculé, identique) ; `test:oracle` confronte les deux lectures à `load_tempora`.
+- Reste : PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+  « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -45,7 +52,16 @@ nombres de `expected-counts.json` sous Linux, `npm ci`), merge, tag `phase-1`. S
     mots de passe et clés).
 - Phase par phase (spec, section 7). À la fin : `typecheck`, `lint`, `format:check`, `test`,
   `verifier-droits` passent (et, si le contenu change : `contenu`, `test:contenu`, `contenu:comparer`,
-  `contenu:non-regression`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
+  `contenu:non-regression` ; si le moteur ou le comparateur change : `liturgie:oracle`,
+  `liturgie:comparer -- --check`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
+- **Relecture allégée (9 décembre 2026, choix du propriétaire, pour aller plus vite).**
+  - Double relecture adverse (deux angles, deux tours au plus) seulement pour les lots du moteur
+    liturgique : phase 2, P07 à P14 ; phase 5, moteur des heures.
+  - Un seul tour ailleurs ; aucun pour un lot de documentation seule.
+  - Les lots indépendants passent en parallèle, chacun dans sa copie de la branche : `git worktree`
+    sur D:, par exemple `D:/vigilia-wt/oracle`. Dans la copie : `npm ci --offline` (30 s), et
+    `.cache/divinum-officium` relié à celui du dépôt par une jonction (`mklink /J`).
+  - Puis fusion (`--no-ff`) dans la branche de la PR, et revérification complète.
 - Question réservée au propriétaire : **2 options avec une recommandation**, puis demander.
 - Vérifier versions et API réelles (`npm view`, `node_modules`, `--help`, `npx expo install`,
   `npx expo-doctor`). Ne pas deviner.
@@ -76,16 +92,17 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) |
-| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1 | Fait |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) |
+| `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
-| `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface au schéma 1, sans implémentation |
+| `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Fait |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté Vigilia vide, aucune clé active jusqu'à P07) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
-Chaque paquet exporte `./src/index.ts`, sans compilation. Dépendances internes en version `"0.0.0"`.
+Chaque paquet exporte `./src/index.ts`, sans compilation (`content-reader` aussi `./node`, jamais
+importé par l'app). Dépendances internes en version `"0.0.0"`.
 Schéma et chiffres de la base : `docs/modele-de-donnees.md` ; décision : ADR 0007.
 
 ## Commandes (racine)
@@ -104,6 +121,10 @@ npm run test:contenu                     # exige la base publique
 npm run contenu:comparer                 # base publique face au moteur Perl de DO (tools/reference) ; -- --check en CI
 npm run contenu:comparer -- --update-expected-counts   # réécrit tools/reference/expected-counts.json ; relire le diff
 npm run contenu:non-regression           # deux bases texte par texte (--reference, --candidate, --output)
+npm run liturgie:oracle -- --from 2020 --to 2050 --propers   # oracle Perl de DO, jour par jour ; cache par manifeste (environ 4 min sans cache)
+npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes (fidélité, réglages) ; CI (job « Liturgie »)
+npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
+npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
 npm run android -w @vigilia/mobile       # Expo Go ; poser $env:EXPO_NO_TELEMETRY = "1" avant
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 ```
@@ -124,7 +145,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
 | Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
 | Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
+| Copies de référence de la phase 2 (plan, section 0.3) | `.cache/reference/public-phase-1.sqlite`, `public-p04.sqlite` (et `prive-…`) | ignoré |
 | Rapports de comparaison | `.cache/reference/fidelity/`, `.cache/reference/non-regression/` | ignoré |
+| Classement des écarts liturgiques, nombres attendus (sans texte) | `tools/reference/liturgy-classifications.json`, `liturgy-expected-counts.json` | suivi |
+| Oracle du calendrier et de la messe (avec textes, environ 125 Mo) | `.cache/reference/liturgy/oracle/` | ignoré, jamais en artefact de CI |
+| Rapports de la comparaison liturgique | `.cache/reference/liturgy/` (`summary.json`, `report.md`, `differences.json`) | ignoré |
 | Schéma SQL | `packages/content-schema/src/database-schema.ts` | suivi |
 
 ## Conventions
@@ -141,7 +166,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   métier précis (`LiturgicalDay`). Termes latins gardés quand ils sont précis.
 - **TypeScript** : `strict`, pas de `any`, imports relatifs en `.ts`, `import type`, ni `enum` ni
   `namespace` ni propriétés de paramètre. TSDoc sur le public. Pas de `Date` avec heure dans le moteur.
-- **Tests** : Vitest. `test/` sans base ; `packages/content-builder/test-content/` avec la base.
+- **Tests** : Vitest. `test/` sans base (dont `content-reader/test/node`, petite base temporaire) ;
+  `test-content/` de chaque paquet avec la base (`content-builder`, `content-reader`), lancé par
+  `npm run test:contenu` à la racine.
 - **Format** : Prettier, sauf les `.md` (écrits à la main). Lancer `npm run format` après avoir écrit
   un `package.json`.
 - **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.
@@ -195,21 +222,52 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   pas dans celui de PowerShell ; `tools/reference` le trouve par `git --exec-path`. Sa sortie fait
   environ 14 Mo : la lire en flux (`spawn`), jamais par `execFileSync` (tampon de 1 Mio).
 - **Perl et JavaScript dans les substitutions de DO** : un texte inclus finit par un saut de ligne ;
-  `$` sans `/m` vaut aussi avant lui ; `\w` de JavaScript est ASCII. `divinum-officium-corpus.ts` traduit
-  les motifs (`translatePerlPattern`). Un motif non pris en charge est refusé et noté au rapport.
+  `$` sans `/m` vaut aussi avant lui ; `\w` de JavaScript est ASCII. Le moteur traduit les motifs
+  (`translatePerlPattern`, `liturgy-engine/src/text/perl-substitution.ts` depuis le lot P03 ; le
+  constructeur l'importe). Un motif non pris en charge est refusé et noté au rapport. Une sélection de
+  lignes suit `splice` de Perl (« 4-2 », fin « 0 ») ; un début « 0 » est refusé (`docs/fidelite.md`).
 - **`setupstring` supprime `__preamble`** (psaumes, ordinaire) : le rappeler avec `'resolve@' => 0`.
   Divinum Officium affiche d'ailleurs ces fichiers par `do_read`, pas par `setupstring`.
 - **Non-régression par défaut** : la référence est la base de la phase 0. Depuis la correction des
-  substitutions et les renvois gardés, `npm run contenu:non-regression` rend 1 avec 249 `changed`
-  (66 + 188, 5 textes touchés deux fois ; base privée : 269, dont 20 français) : attendu. Avant un
-  changement de contenu, copier la base courante et la passer en `--reference`.
+  substitutions, les renvois gardés et le lot P04 (relecture comprise), `npm run contenu:non-regression`
+  rend 1 avec 409 `changed` (base privée : 431, dont 22 français) : attendu (`docs/fidelite.md`). Avant
+  un changement de contenu, copier la base courante et la passer en `--reference` (après P04 :
+  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`, refaites après sa relecture). Une
+  référence au schéma 0 ou 1 ne compare pas `temporal_substitutions` (lignes du candidat seulement
+  comptées) : pour comparer la table, prendre une copie au schéma 2.
+- **Héritage lu depuis le domaine du lecteur** : DO lit le parent d'un préambule « @Parent » dans le
+  dossier du lecteur (`setupstring($calledlang, …)`, SetupString.pl l. 796-802), comme un renvoi.
+  Un fichier de l'office que la messe lit (`C\d`, fichier absent de `missa`) peut donc hériter d'un
+  autre texte pour la messe. Comparer un fichier dans son seul domaine ne le voit pas.
 - **`expected-counts.json`** : un changement de contenu voulu fait échouer `contenu:comparer -- --check`
   (code 1) si un nombre de la comparaison bouge, ou si un texte marqué non comparé entre, sort ou change
   de statut. Relancer `-- --update-expected-counts` (base publique seulement), relire le diff, le
   justifier dans le commit. La liste est un objet (clé → statut), pas un tableau : Prettier remet un
   tableau court sur une ligne, et `format:check` échouerait après la mise à jour.
+- **Vitest lancé par un agent** (`std-env` voit `AI_AGENT`, `CLAUDECODE`…) : rapporteur « minimal »,
+  qui tait la console des tests réussis. Un test qui affiche une mesure demande `--silent=false`
+  (script `test:contenu` de `content-reader`). Dans un terminal ou en CI, rapporteur par défaut.
 - **Rapports dans `.cache/reference/`** : ils contiennent des textes. Pour un essai, écrire ailleurs
   (`--output`) plutôt que d'écraser la dernière mesure.
+- **Oracle Perl de DO** (`liturgie:oracle`) : DO parcourt des hachages avec `each`. `run-oracle.ts`
+  pose `PERL_HASH_SEED=0` et `PERL_PERTURB_KEYS=0` ; un script lancé à la main sans eux peut donner un
+  autre ordre. La copie partielle n'a ni `.dialog` ni `.setup` : `setupstring` rend alors une section
+  vide, sans avertissement (effet **supposé** nul, `tools/reference/README.md`). Les sorties
+  contiennent des textes (propres) : jamais versionnées, jamais en artefact de CI.
+- **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
+  Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,
+  section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
+- **Deux lectures de `Generale.txt`** : `content-builder/src/temporal-substitutions.ts` écrit la table ;
+  `tools/reference/src/liturgy/temporal-substitutions-1960.ts` sert l'oracle et entre dans sa clé de
+  cache (le modifier fait tout recalculer, environ 4 min). Même algorithme, écrit deux fois : elles ne
+  sont pas indépendantes. `liturgie:comparer` contrôle qu'elles s'accordent (code 1 sinon), pas
+  qu'elles sont fidèles à DO. Fidélité : `npm run test:oracle` (`test-oracle/temporal-substitutions.test.ts`
+  les confronte à `get_from_directorium` de DO). Changer l'une : changer l'autre, relancer ce test.
+- **`liturgy-expected-counts.json`** : objets, jamais de tableau (Prettier), comme `expected-counts.json`.
+  Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
+  les touche pas.
+- **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
+  la fusion les complète. Fait le 10 décembre 2026 pour la piste « oracle ».
 - **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,
   vérifié le 3 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier
   `gh pr checks` avant tout merge.
@@ -250,24 +308,38 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   repli. Le même défaut touche **26 clés** : 24 de `horas/Commune/Votiva/V4` (« nisi tempore paschali »,
   parent `Tempora/Pasc2-3`), `Sancti/Bavaria/06-05 [Officium]`, `Sancti/aliquibus locis/10-11 [Lectio8]`
   (« feria 1 »). Liste dans `docs/fidelite.md`. Statuts : 24 comparées sans jour et comptées
-  identiques (dans les 36 197 et les 25 « identiques sous condition »), 1 dépendant du jour
+  identiques (dans les 36 036 et les 25 « identiques sous condition »), 1 dépendant du jour
   (`V4 [Versum Tertia]`), 1 classée (`Bavaria/06-05 [Officium]`). Seuls les écarts `different` se
   classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
   des lignes à la base).
-- Renvois gardés (190 textes, 311 lignes) : à résoudre par le moteur de la phase 2 (variante,
-  conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition). 12 visent
+- Renvois gardés (351 textes, 473 lignes) : à résoudre par le moteur de la phase 2 (variante,
+  conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition, renvoi de
+  domaine résolu dans le domaine du lecteur : 24 textes depuis P04, dont 4 en-têtes `[Rule]` ou
+  `[Name]` de propres locaux ; héritage de domaine, « @Parent:Section » : 138 textes depuis la
+  relecture de P04, dont 109 en-têtes `[Rule]`, `[Name]`, `[Rank]`, `[Officium]` ; après
+  `[Officium]`, réappliquer le titre à `[Rank]`, SetupString.pl l. 845-848). Lignes « ~ » remises
+  par la construction (P04) :
+  `processConditionalLines` les ôte, sans autre étape. 12 visent
   `SanctiM/01-07`, hors des dossiers lus (`Tempora/Nat07` à `Nat12 [Responsory2]`) : `(sed rubrica
   1960)` les ôte toujours en 1960 (testé). 22 se résolvent à l'affichage, selon l'heure (`getrefs`,
   phase 2 ou 5) : 10 vers `Octava` (Passau) et 12 `@Fichier:…Oratio…` des sections `[Commemoratio…]`
   (antienne « Ant $ind », verset « Versum $ind », `$Oremus`, oraison ; `orationes.pl`, l. 1026-1135).
   Le repli messe ↔ office (26 textes que DO dit « is missing! ») n'est pas comparé.
+- Héritage de domaine, limites non corrigées (relecture de P04, `docs/modele-de-donnees.md`) : 373
+  sections de 61 fichiers que seule la messe hérite (`Introitus`, `Secreta`…) manquent à la base ;
+  1 217 que seul l'office hérite gardent le texte de l'office ; 5 `[Rank]` propres gardent le titre de
+  l'`[Officium]` de l'office (le moteur en corrige 4 ; `aliquibus locis/Quad4-5-SanguisDNJC` reste
+  faux pour la messe). Propres locaux, autres versions, office votif `Commune/Votiva/V4` et fichiers
+  que rien ne cite (`Tempora/XPRex`, `Quad5-5Feriarc`) : hors de la phase 2 (ADR 0008, section 1.2).
+  À reprendre avec les propres locaux (vue de la messe des fichiers de l'office).
 - Base privée, non traité : `horas/Sancti/01-06 [Ant Matutinum]` (fr) garde
   `⟦manquant SanctiM/01-06:AntMatutinumM⟧` (pas de `Francais/SanctiM/01-06`). Phase 7.
 - Calendrier, phase 2 : la ligne `01-00` (`Sancti/01-00`, « Sanctissimi Nominis Iesu »,
   `Kalendaria/1939.txt` l. 3) n'est pas une date, mais la convention de DO pour une fête sans date
   fixe. La placer comme DO : pour 1960, `Tabulae/Transfer/a.txt` à `g.txt` mettent `Tempora/Nat2-0` (dont
   `Sancti/01-00` hérite) au 2, 3, 4 ou 5 janvier selon la lettre dominicale (lu, non exécuté ;
-  `docs/calendrier.md`). Le jour retenu reste une question au propriétaire.
+  `docs/calendrier.md`). Le jour retenu : entrée `holyNamePlacement` du registre (lecture CR n. 17a,
+  même issue que DO ; provisoire, à valider par le propriétaire).
 - `contenu:comparer` : les messages de Perl sur la sortie d'erreur autres que les diagnostics ne font
   pas échouer ; avec `--check`, `report.md` et `differences.json` restent ceux de la mesure précédente.
 - 366 textes identiques à DO aux espaces près, pas à l'octet : lignes vides que `$InclusionRegex` de DO
@@ -278,23 +350,34 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   établir. Phase 2. D'ici là, jamais `processConditionalLines` sur un `__preamble`.
 - Base privée : la règle `sections` de `horas/Sancti/04-23 [Lectio94]` retire aussi la leçon française
   (perte écrite dans l'ADR 0007, section 4.3). Champ `language` par règle : phase 7.
-- Schéma version 1 sans tables de transfert ni `Tabulae/Tempora` : version 2 en phase 2.
+- Schéma version 2 : de `Tabulae`, seuls `Kalendaria` et `Tempora/Generale.txt` (1960) entrent dans la
+  base ; les transferts sont des règles du moteur (ADR 0008, section 5.2). Une clé `MM-JJ` ou une
+  valeur « ~ » dans `Generale.txt` arrête la construction (aucune au commit épinglé).
 - Fichiers techniques gardés dans la base (`Psalterium/tts`, `Revtrans`, `Common/Translate`,
   `Psalterium/Comment`) : usage à voir en phases 3 et 5.
 - Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : phase 7.
-- Pas testé : `npm ci` après les changements de la phase 1, téléchargement réel depuis GitHub, CI de la
-  phase 1.
+- CI de la phase 1 (PR #2 : `npm ci`, dossiers publics de DO, comparaison sous `ubuntu-latest`) :
+  verte d'après la session du merge, **non revérifié** depuis (hors ligne) ; `gh pr checks 2`.
+  Pas testé en local : `npm ci` après les changements de la phase 1, téléchargement réel depuis GitHub.
 
 ## Décisions ouvertes (au propriétaire)
 
+- Rubriques de la phase 2 : registre `docs/decisions-rubriques.md` (seul à faire foi) et ADR 0008,
+  « Points laissés au propriétaire ». Valider **point par point** les 28 lectures `provisional`
+  (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2) ;
+  répondre aux 26 questions `pending` (réglage `do` en attendant) ; Q-E1 : édition latine du Code
+  (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
+  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC.
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
-- Rubriques relevées par la comparaison, non tranchées : « non rubrica 1960 » (notre moteur : dépend du
-  jour ; DO : toujours faux ; 10 clés) ; sens de la condition « (196) » sans sujet
-  (`horas/Sancti/Brasilia/07-09-ReginaPacis`).
-- Rubriques relevées par la seconde relecture, non tranchées : les commémoraisons de
-  `Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29` à `Nat31`) s'appliquent-elles en 1960 ? À quel jour
-  placer « 01-00 » (Sanctissimi Nominis Iesu) en 1960 (`docs/calendrier.md`) ?
+- Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
+  jour, notre moteur rend faux, comme DO ; proposition de clore (`nonRubrica1960Condition`). Sens de la
+  condition « (196) » sans sujet (`horas/Sancti/Brasilia/07-09-ReginaPacis`) : non tranché
+  (`condition196WithoutSubject`).
+- Rubriques relevées par la seconde relecture de la phase 1 : les commémoraisons de
+  `Tempora/Bavaria/Passaviensis` (`Nat1-0`, `Nat29` à `Nat31`) s'appliquent-elles en 1960 ? Non tranché
+  (`passauCommemorations1960`). Jour de « 01-00 » (Sanctissimi Nominis Iesu) : `holyNamePlacement`
+  (lecture CR n. 17a, même issue que DO, à valider).
 - Questions de la spec : missel et bréviaire de référence, relecteurs, propres diocésains (les propres
   locaux de DO sont gardés en attendant), nom définitif.
 - Dépôt dans OneDrive : le déplacer, par exemple dans `C:\dev\vigilia` (bases et `.cache` y sont

@@ -1,5 +1,5 @@
 /**
- * Schéma SQLite de la base de contenu, version 1 (ADR 0007, section 2).
+ * Schéma SQLite de la base de contenu, version 2 (ADR 0007, section 2 ; ADR 0008, section 4.4).
  * Le même pour content/build/public.sqlite et content/private/prive.sqlite.
  *
  * - `metadata` : d'où vient la base (commits, date) et ce qu'elle contient (empreinte).
@@ -7,6 +7,8 @@
  * - `texts` : une section de Divinum Officium, dans une langue. Clé stable :
  *   (domain, file, section, variant_condition, language). `id` ne vaut que pour une construction.
  * - `calendar_entries` : fêtes fixes du calendrier de 1960, jour au format MM-JJ.
+ * - `temporal_substitutions` (version 2) : fichiers du temporal remplacés en 1960
+ *   (`Tabulae/Tempora/Generale.txt` de Divinum Officium), un par fichier remplacé.
  * - `text_provenance` : vue qui donne, pour chaque texte, ce que la spécification exige.
  *
  * Pas d'index FTS5 : Node 22 ne l'embarque pas ; l'app construit sa recherche dans sa propre base.
@@ -15,7 +17,7 @@
 import { RIGHTS_STATUSES } from './rights-status.ts';
 
 /** Version du schéma, écrite dans `PRAGMA user_version` et dans `metadata.schema_version`. */
-export const CONTENT_DATABASE_SCHEMA_VERSION = 1;
+export const CONTENT_DATABASE_SCHEMA_VERSION = 2;
 
 /** Domaines d'un texte : la messe, puis l'office. Cet ordre est aussi celui de la construction. */
 export const TEXT_DOMAINS = ['missa', 'horas'] as const;
@@ -69,7 +71,7 @@ function quoteSqlValues(values: readonly string[]): string {
 
 const ISO_DATE_GLOB = "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'";
 
-/** SQL qui crée une base vide au schéma version 1. */
+/** SQL qui crée une base vide au schéma courant (`CONTENT_DATABASE_SCHEMA_VERSION`). */
 export const CONTENT_DATABASE_SCHEMA_SQL = `
 CREATE TABLE metadata (
   name TEXT PRIMARY KEY NOT NULL,
@@ -120,6 +122,12 @@ CREATE TABLE calendar_entries (
   source_id TEXT NOT NULL REFERENCES sources(id),
   PRIMARY KEY (month_day, position)
 );
+
+CREATE TABLE temporal_substitutions (
+  from_file TEXT PRIMARY KEY NOT NULL CHECK (from_file GLOB 'Tempora/?*'),
+  to_file TEXT NOT NULL CHECK (to_file GLOB 'Tempora/?*' AND to_file <> from_file),
+  source_id TEXT NOT NULL REFERENCES sources(id)
+) STRICT;
 
 CREATE VIEW text_provenance AS
 SELECT t.id AS text_id, t.domain, t.file, t.section, t.variant_condition, t.language,

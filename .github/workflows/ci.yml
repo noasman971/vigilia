@@ -6,9 +6,13 @@
 #   épinglé, construit la base publique, la teste, puis compare ses textes au moteur Perl de Divinum
 #   Officium. Ni le français de Divinum Officium ni la base privée (« --prive ») ne passent par ici :
 #   leurs droits ne sont pas clarifiés.
+# - « liturgy » (affiché « Liturgie ») : calcule l'oracle du calendrier et de la messe (moteur Perl de
+#   Divinum Officium, 2020-2050, gardé en cache), puis compare Vigilia à lui jour par jour, clé par
+#   clé (ADR 0008, section 8.9).
 #
-# Les noms affichés (« Qualité », « Contenu ») sont ceux à rendre obligatoires sur main quand la
-# protection de branche sera disponible (indisponible pour ce dépôt privé avec l'offre gratuite).
+# Les noms affichés (« Qualité », « Contenu », « Liturgie ») sont ceux à rendre obligatoires sur main
+# quand la protection de branche sera disponible (indisponible pour ce dépôt privé avec l'offre
+# gratuite).
 # Ne pas les changer sans mettre à jour cette protection, si elle existe.
 #
 # Les actions sont épinglées par empreinte de commit : une étiquette comme « v7 » peut être déplacée.
@@ -166,3 +170,117 @@ jobs:
         run: |
           perl -e 'print "Perl $^V\n"'
           npm run contenu:comparer -- --check
+
+  # Comparaison liturgique jour par jour avec le moteur Perl de Divinum Officium (ADR 0008, section 8.9).
+  # L'oracle (sorties de Perl, avec des textes) reste dans le cache d'Actions : jamais en artefact.
+  # Le journal ne montre que des nombres, des unités et des empreintes.
+  liturgy:
+    name: Liturgie
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installe Node.js (version de .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installe les dépendances
+        run: npm ci
+
+      - name: Vérifie le fichier qui épingle Divinum Officium
+        run: |
+          file=packages/content-builder/divinum-officium.json
+          if [ ! -f "$file" ]; then
+            echo "::error::$file introuvable : les clés des caches de Divinum Officium et de l'oracle en dépendent. Mets à jour ci.yml."
+            exit 1
+          fi
+
+      # Même cache que le job « Contenu », qui le sauvegarde : ce job ne fait que le lire.
+      - name: Restaure la copie de Divinum Officium
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/divinum-officium
+          key: divinum-officium-public-${{ runner.os }}-${{ hashFiles('packages/content-builder/divinum-officium.json') }}
+
+      # Jamais « -- --prive » ici : le français n'est pas récupéré.
+      - name: Récupère Divinum Officium au commit épinglé (dossiers publics)
+        run: npm run contenu:sources
+
+      - name: Vérifie que le français de Divinum Officium n'a pas été récupéré
+        run: |
+          for folder in web/www/missa/Francais web/www/horas/Francais; do
+            if [ -e ".cache/divinum-officium/$folder" ]; then
+              echo "::error::.cache/divinum-officium/$folder ne doit pas être récupéré en CI."
+              exit 1
+            fi
+          done
+
+      # Jamais « --prive » ici. La garde « base au schéma 1 » (ADR 0008, section 4.4) lit cette base.
+      - name: Construit la base publique
+        run: npm run contenu:construire
+
+      # Le manifeste de l'oracle (clé de cache : commit, motifs de la copie, scripts, Perl, plateforme)
+      # décide de ce qui est recalculé. La clé d'Actions ne sert qu'à retrouver le dernier oracle sauvé
+      # pour ce système (préfixe) : elle ne dit pas s'il est à jour.
+      - name: Restaure l'oracle
+        id: cache-oracle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/reference/liturgy/oracle
+          key: liturgy-oracle-${{ runner.os }}-${{ runner.arch }}
+          restore-keys: |
+            liturgy-oracle-${{ runner.os }}-${{ runner.arch }}-
+
+      # Rien à recalculer si le manifeste restauré a la même clé de cache. Sans cache : 25 à 30 min sur
+      # 2 cœurs (supposé).
+      - name: Calcule l'oracle 2020-2050 (office, messe, propres)
+        run: |
+          perl -e 'print "Perl $^V\n"'
+          npm run liturgie:oracle -- --from 2020 --to 2050 --propers
+
+      # Clé de sauvegarde : empreinte du manifeste (clé de cache et empreinte de chaque sortie). Elle
+      # change à chaque recalcul, quelle qu'en soit la cause (scripts, copie, version de Perl), et
+      # seulement alors : sans recalcul, le manifeste est réécrit identique à l'octet.
+      - name: Calcule la clé de sauvegarde de l'oracle
+        id: oracle-key
+        env:
+          KEY_PREFIX: liturgy-oracle-${{ runner.os }}-${{ runner.arch }}
+        run: |
+          manifest=.cache/reference/liturgy/oracle/oracle-manifest.json
+          echo "key=${KEY_PREFIX}-$(sha256sum "$manifest" | cut -c1-64)" >> "$GITHUB_OUTPUT"
+
+      # Sauvegardé aussitôt (un échec de la comparaison ne perd pas l'oracle), sauf si l'oracle restauré
+      # est déjà celui-là. Un cache d'Actions ne se réécrit pas : chaque oracle a sa clé.
+      - name: Met en cache l'oracle
+        if: steps.oracle-key.outputs.key != steps.cache-oracle.outputs.cache-matched-key
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/reference/liturgy/oracle
+          key: ${{ steps.oracle-key.outputs.key }}
+
+      # Deux passes (fidélité, réglages) sur les années de tools/reference/liturgy-expected-counts.json.
+      # Code 1 : écart non classé ou sans décision, classement périmé, nombre ou empreinte de l'oracle
+      # différent ; code 2 : comparaison impossible. Le journal montre les empreintes de chaque sortie.
+      - name: Compare au moteur Perl de Divinum Officium, jour par jour
+        id: compare-liturgy
+        run: npm run liturgie:comparer -- --check
+
+      # Procédure de l'ADR 0008, section 8.9 : empreintes de chaque unité (date, sortie, messe ; sha256,
+      # sans texte), à comparer en local par « liturgie:oracle -- --compare-fingerprints <fichier> » ;
+      # nombres mesurés, au format de tools/reference/liturgy-expected-counts.json (sans texte), à
+      # recopier quand la référence est cette plateforme et que le poste ne peut pas les mesurer.
+      - name: Écrit les empreintes de chaque unité et les nombres mesurés (échec seulement)
+        if: failure() && steps.compare-liturgy.outcome == 'failure'
+        run: |
+          cat .cache/reference/liturgy/oracle/oracle-line-fingerprints.json
+          measured=.cache/reference/liturgy/liturgy-expected-counts.measured.json
+          if [ -f "$measured" ]; then
+            echo "Nombres mesurés ($measured) :"
+            cat "$measured"
+          fi

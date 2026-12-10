@@ -6,16 +6,23 @@
  *
  * Repris du prototype (socle-liturgique/src/textes.ts), renommé en phase 1. Les noms suivent ceux de
  * SetupString.pl quand il en a. Les substitutions des renvois suivent la sémantique de Perl depuis la
- * comparaison avec le moteur de Divinum Officium (tools/reference, docs/fidelite.md).
+ * comparaison avec le moteur de Divinum Officium (tools/reference, docs/fidelite.md). Leur code est
+ * dans le moteur depuis la phase 2 (`liturgy-engine/src/text/perl-substitution.ts`), qui s'en sert
+ * aussi pour les renvois gardés.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MISSING_REFERENCE_MARKER_PREFIX, PREAMBLE_SECTION_NAME } from '@vigilia/content-schema';
 import {
+  applyInclusionSubstitutions,
   BLANK_LINE_PATTERN,
   CONDITIONAL_PATTERN,
+  escapeFixedText,
   evaluateCondition,
+  INCLUSION_PATTERN,
+  parseInclusion,
   processConditionalLines,
+  type Inclusion,
 } from '@vigilia/liturgy-engine';
 
 /**
@@ -33,12 +40,12 @@ export type CorpusSection = {
 /** Texte d'une section après résolution des renvois. */
 export type ResolvedSection = {
   text: string;
-  /** Vrai si le texte dépend du jour (conditions ou renvois gardés). */
+  /**
+   * Vrai si le texte dépend du contexte de lecture : du jour (conditions, renvois gardés) ou du
+   * domaine du lecteur (renvoi de domaine, `isDomainDependentInclusion`).
+   */
   isDayDependent: boolean;
 };
-
-/** Un renvoi « @Fichier:Section:substitutions », champs absents si omis. */
-type Inclusion = { file?: string; section?: string; substitutions?: string };
 
 /** Cible trouvée d'un renvoi : son domaine, et ses variantes dans l'ordre du fichier. */
 type InclusionTarget = { targetDomain: string; variants: CorpusSection[] };
@@ -63,8 +70,6 @@ const SECTION_HEADER_PATTERN = new RegExp(
   String.raw`^\s*\[([\p{L}\p{N}_ #,:-]+)\](?:\s*${CONDITIONAL_PATTERN})?`,
   'iu',
 );
-/** Renvoi « @Fichier:Section:substitutions » (Perl `$InclusionRegex`). */
-const INCLUSION_PATTERN = /^\s*@([^\n:]+)?(?::([^\n:]+?))?[^\S\n\r]*(?::(.*))?$/;
 /** Profondeur maximale des renvois imbriqués. */
 const MAX_INCLUSION_DEPTH = 12;
 /** Début du nom des sections que `setupstring` ne résout pas dans l'office (SetupString.pl, l. 815). */
@@ -95,6 +100,11 @@ export class DivinumOfficiumCorpus {
   readonly missingReferences = new Set<string>();
   /** Substitutions que JavaScript ne sait pas appliquer : le texte reste inchangé. */
   readonly rejectedSubstitutions = new Set<string>();
+  /**
+   * Renvois gardés pour leur seul domaine (`isDomainDependentInclusion`) :
+   * « domaine/fichier [section] -> Fichier:Section », au lieu où le renvoi est écrit.
+   */
+  readonly domainReferences = new Set<string>();
   /** Dossier web/www de la copie de Divinum Officium. */
   readonly webRoot: string;
   /** Dossier de langue lu : « Latin », « Francais »… */
@@ -144,6 +154,11 @@ export class DivinumOfficiumCorpus {
   /**
    * Sections d'un fichier, avec celles héritées de ses parents (« @Parent » dans le préambule).
    * Le titre de [Officium] remplace le premier champ de [Rank].
+   *
+   * Chaque parent est cherché depuis le domaine demandé, comme le fait Divinum Officium : l'héritage
+   * appelle `setupstring($calledlang, …)` (SetupString.pl l. 796-802), qui part de `$datafolder`
+   * (`setupstring_layers`, l. 555). La messe lit donc dans `missa` le parent d'un fichier qu'elle
+   * emprunte à l'office, s'il y existe et n'est pas un commun (ADR 0008, section 4.5, point 2).
    * @param domain Domaine demandé, « missa » ou « horas ».
    * @param file Chemin sans extension.
    * @param visitedFiles Fichiers déjà parcourus, pour arrêter un héritage circulaire.
@@ -154,8 +169,7 @@ export class DivinumOfficiumCorpus {
     const ownSections = this.readFile(sourceDomain, file);
     if (!ownSections || visitedFiles.includes(`${sourceDomain}/${file}`)) return [];
     const sections = ownSections.filter((section) => section.name !== PREAMBLE_SECTION_NAME);
-    const preamble = ownSections.find((section) => section.name === PREAMBLE_SECTION_NAME);
-    this.addInheritedSections(sections, sourceDomain, preamble?.lines ?? [], [
+    this.addInheritedSections(sections, domain, listPreambleParents(ownSections), [
       ...visitedFiles,
       `${sourceDomain}/${file}`,
     ]);
@@ -165,19 +179,17 @@ export class DivinumOfficiumCorpus {
   /**
    * Ajoute à `sections` celles des parents cités par le préambule (« @Parent »), sauf les noms déjà
    * présents. Les renvois relatifs des sections héritées sont ancrés au parent.
+   * @param domain Domaine demandé : chaque parent y est cherché (`listSections`).
    */
   private addInheritedSections(
     sections: CorpusSection[],
-    sourceDomain: string,
-    preambleLines: readonly string[],
+    domain: string,
+    parents: readonly string[],
     visitedFiles: string[],
   ): void {
     const names = new Set(sections.map((section) => section.name));
-    for (const line of preambleLines) {
-      const match = INCLUSION_PATTERN.exec(line);
-      if (!match?.[1] || match[2]) continue;
-      const parent = match[1].trim();
-      const inheritedSections = this.listSections(sourceDomain, parent, visitedFiles).filter(
+    for (const parent of parents) {
+      const inheritedSections = this.listSections(domain, parent, visitedFiles).filter(
         (section) => !names.has(section.name),
       );
       for (const section of inheritedSections) {
@@ -209,6 +221,11 @@ export class DivinumOfficiumCorpus {
    * Exceptions : un renvoi d'une section gardée brute vers un fichier hors de la base est développé
    * s'il tient en une ligne fixe et non vide (`expandOutsideTarget`) ; un renvoi que Divinum Officium résout à
    * l'affichage est gardé tel quel, sans marque (`isResolvedByGetrefs`, `isOratioBuiltByGetrefs`).
+   *
+   * Un renvoi de domaine est gardé aussi (`isDomainDependentInclusion`) : le texte dépend alors du
+   * domaine du lecteur. Au niveau 0, les lignes d'un texte dépendant du jour qui ne sont pas brutes
+   * sont échappées (`finishStoredText`). Au niveau 0 encore, une section héritée que la messe hérite
+   * d'un autre texte devient le renvoi « @Parent:Section » (`findDomainDependentParent`).
    * @param domain Domaine du fichier, « missa » ou « horas ».
    * @param file Fichier de la section, sans extension.
    * @param section Section à résoudre (`listSections`).
@@ -223,6 +240,8 @@ export class DivinumOfficiumCorpus {
     depth = 0,
     root: ResolutionRoot = { domain, file },
   ): ResolvedSection {
+    const domainParent = depth ? null : this.findDomainDependentParent(domain, file, section);
+    if (domainParent) return this.keepInheritedSection(file, section.name, domainParent);
     if (section.isDayDependent) return this.keepRawSection(domain, file, section, depth, root);
     let isDayDependent = false;
     let text = '';
@@ -243,7 +262,8 @@ export class DivinumOfficiumCorpus {
       isDayDependent ||= resolved.isDayDependent;
       text += resolved.text;
     }
-    return { text: depth ? text : text.replace(/\s+$/, ''), isDayDependent };
+    if (depth) return { text, isDayDependent };
+    return { text: finishStoredText(text, section.name, isDayDependent), isDayDependent };
   }
 
   /**
@@ -296,7 +316,7 @@ export class DivinumOfficiumCorpus {
    * (« sed » ôte la ligne qui précède). Une ligne vide, ou « _ », fermerait un bloc « versus » ou
    * « omittitur » (Perl `$blankline_regex`) ; plusieurs lignes, ou un texte qui dépend du jour,
    * changeraient aussi ce que rend Divinum Officium : le renvoi reste alors gardé (test:contenu vérifie
-   * que les conditions de 1960 l'ôtent toujours).
+   * que les conditions de 1960 l'ôtent toujours). Un renvoi de domaine reste gardé aussi.
    * @returns La ligne développée, saut de ligne compris, ou `null` pour garder le renvoi.
    */
   private expandOutsideTarget(
@@ -306,6 +326,10 @@ export class DivinumOfficiumCorpus {
   ): string | null {
     if (this.isStoredFile(found.targetDomain, targetFile)) return null;
     if (this.isDayDependentInclusion(found, targetFile, request)) return null;
+    if (this.isDomainDependentInclusion(found, targetFile, request)) {
+      this.noteDomainReference(request);
+      return null;
+    }
     const { inclusion, depth, root } = request;
     const expand = () =>
       this.expandInclusion(found.targetDomain, targetFile, found.variants[0]!, inclusion, depth, root);
@@ -323,8 +347,9 @@ export class DivinumOfficiumCorpus {
   }
 
   /**
-   * Résout un renvoi : texte visé, renvoi gardé s'il dépend du jour ou si `getrefs` le construit à
-   * l'affichage (`isOratioBuiltByGetrefs`), ou cible absente.
+   * Résout un renvoi : texte visé, renvoi gardé s'il dépend du jour, du domaine du lecteur
+   * (`isDomainDependentInclusion`) ou si `getrefs` le construit à l'affichage
+   * (`isOratioBuiltByGetrefs`), ou cible absente.
    */
   private resolveInclusion(request: InclusionRequest): ResolvedSection {
     const { domain, inclusion, depth, root } = request;
@@ -338,7 +363,129 @@ export class DivinumOfficiumCorpus {
     if (this.isDayDependentInclusion(found, targetFile, request)) {
       return keepInclusion(targetFile, targetSectionName, inclusion.substitutions);
     }
+    if (this.isDomainDependentInclusion(found, targetFile, request)) {
+      this.noteDomainReference(request);
+      return keepInclusion(targetFile, targetSectionName, inclusion.substitutions);
+    }
     return this.expandInclusion(found.targetDomain, targetFile, found.variants[0]!, inclusion, depth, root);
+  }
+
+  /**
+   * Renvoi de domaine (ADR 0008, section 4.5, point 2). La messe lit dans l'office les communs et les
+   * fichiers qu'elle n'a pas (`selectDomainForFile`, SetupString.pl l. 570-573). Elle résout pourtant
+   * chaque renvoi d'un tel texte depuis son propre dossier, par la même règle : `get_loadtime_inclusion`
+   * (l. 514-540) appelle `setupstring`, qui part de `$datafolder`. Ainsi `horas/Commune/C10b [Oratio]`
+   * (`@Sancti/01-01`) donne à la messe l'oraison de `missa/Sancti/01-01`, à l'office celle de
+   * `horas/Sancti/01-01`. Le renvoi est gardé quand les deux textes diffèrent : le moteur le résout
+   * dans le domaine du lecteur.
+   *
+   * Vrai si le texte stocké est un texte de l'office que la messe lit, si la cible que lirait la messe
+   * vient de l'autre domaine, et si son texte développé (ou sa nature : variantes, conditions) diffère
+   * de celui de l'office. La messe ne connaît pas le commun pascal : sa cible est développée comme
+   * pour un texte de la messe.
+   */
+  private isDomainDependentInclusion(
+    found: InclusionTarget,
+    targetFile: string,
+    request: InclusionRequest,
+  ): boolean {
+    const { root, inclusion, depth } = request;
+    if (root.domain !== 'horas' || this.selectDomainForFile('missa', root.file) !== 'horas') return false;
+    const massTarget = this.findInclusionTarget('missa', targetFile, found.variants[0]!.name);
+    if (!massTarget) return false;
+    const officeSource = this.selectDomainForFile(found.targetDomain, targetFile);
+    if (this.selectDomainForFile(massTarget.targetDomain, targetFile) === officeSource) return false;
+    const massRequest = { ...request, root: { domain: 'missa', file: root.file } };
+    if (this.isDayDependentInclusion(massTarget, targetFile, massRequest)) return true;
+    return this.withoutSideEffects(() => {
+      const office = this.expandInclusion(
+        found.targetDomain,
+        targetFile,
+        found.variants[0]!,
+        inclusion,
+        depth,
+        root,
+      );
+      const mass = this.expandInclusion(
+        massTarget.targetDomain,
+        targetFile,
+        massTarget.variants[0]!,
+        inclusion,
+        depth,
+        massRequest.root,
+      );
+      return office.text !== mass.text || office.isDayDependent !== mass.isDayDependent;
+    });
+  }
+
+  /** Note un renvoi de domaine dans `domainReferences`, au lieu où il est écrit. */
+  private noteDomainReference(request: InclusionRequest): void {
+    const { targetFile, targetSectionName } = describeInclusionTarget(request);
+    this.domainReferences.add(
+      `${request.domain}/${request.file} [${request.sectionName}] -> ${targetFile}:${targetSectionName}`,
+    );
+  }
+
+  /**
+   * Héritage de domaine (ADR 0008, section 4.5, point 2) : la même règle que
+   * `isDomainDependentInclusion`, pour une section héritée par le préambule (« @Parent »). Divinum
+   * Officium lit le parent depuis le dossier du lecteur (`listSections`). Ainsi
+   * `horas/Sancti/Urbis/05-03` (« @Sancti/05-03 », absent de la messe) hérite pour l'office
+   * l'oraison de `horas/Sancti/05-03`, pour la messe celle de `missa/Sancti/05-03`. La section est
+   * alors gardée comme renvoi « @Parent:Section », que le moteur résout dans le domaine du lecteur :
+   * Divinum Officium donne le même texte à un renvoi et à un héritage (`get_loadtime_inclusion` lit
+   * le parent par le même `setupstring`, l. 531).
+   *
+   * Vrai pour une section héritée d'un fichier de l'office que la messe lit, venue du même parent pour
+   * les deux domaines, sans variante pour l'office, dont la messe hérite un autre texte. Limites,
+   * écrites dans docs/modele-de-donnees.md : section que seule la messe hérite (Introitus…), ou que
+   * seul l'office hérite ; parent différent ; variantes.
+   * @returns Le parent cité par le préambule, à garder en renvoi, ou `null`.
+   */
+  private findDomainDependentParent(domain: string, file: string, section: CorpusSection): string | null {
+    if (domain !== 'horas' || this.selectDomainForFile('missa', file) !== 'horas') return null;
+    const parent = this.findInheritanceParent('horas', file, section.name);
+    if (!parent || this.findInheritanceParent('missa', file, section.name) !== parent) return null;
+    const isNamed = (candidate: CorpusSection) => candidate.name === section.name;
+    const office = this.listSections('horas', file).filter(isNamed);
+    const mass = this.listSections('missa', file).filter(isNamed);
+    if (office.length !== 1 || office[0]!.variantCondition !== '') return null;
+    if (describeVariants(office) === describeVariants(mass)) return null;
+    return this.isSameInheritedText(file, office[0]!, mass) ? null : parent;
+  }
+
+  /**
+   * Parent du préambule qui donne une section au fichier, pour le domaine demandé : le premier qui l'a
+   * (`listPreambleParents`).
+   * @returns Le parent, ou `null` si la section est propre au fichier ou absente.
+   */
+  private findInheritanceParent(domain: string, file: string, sectionName: string): string | null {
+    const sourceDomain = this.selectDomainForFile(domain, file);
+    const ownSections = this.readFile(sourceDomain, file) ?? [];
+    if (ownSections.some((candidate) => candidate.name === sectionName)) return null;
+    const visitedFiles = [`${sourceDomain}/${file}`];
+    const hasSection = (parent: string) =>
+      this.listSections(domain, parent, visitedFiles).some((candidate) => candidate.name === sectionName);
+    return listPreambleParents(ownSections).find(hasSection) ?? null;
+  }
+
+  /**
+   * Les deux héritages donnent-ils le même texte fixe ? Comparés résolus (niveau 1 : ni échappement ni
+   * nouvel essai d'héritage), l'office depuis `horas`, la messe depuis `missa`, sans effet de bord.
+   */
+  private isSameInheritedText(file: string, office: CorpusSection, mass: readonly CorpusSection[]): boolean {
+    if (mass.length !== 1 || mass[0]!.variantCondition !== '') return false;
+    return this.withoutSideEffects(() => {
+      const officeText = this.resolveSection('horas', file, office, 1);
+      const massText = this.resolveSection('missa', file, mass[0]!, 1, { domain: 'missa', file });
+      return !officeText.isDayDependent && !massText.isDayDependent && officeText.text === massText.text;
+    });
+  }
+
+  /** Section héritée gardée comme renvoi de domaine « @Parent:Section », notée dans `domainReferences`. */
+  private keepInheritedSection(file: string, sectionName: string, parent: string): ResolvedSection {
+    this.domainReferences.add(`horas/${file} [${sectionName}] -> ${parent}:${sectionName}`);
+    return { text: formatInclusion(parent, sectionName).trimEnd(), isDayDependent: true };
   }
 
   /**
@@ -480,17 +627,20 @@ export class DivinumOfficiumCorpus {
     });
   }
 
-  /** Lance une résolution d'essai sans toucher à `missingReferences` ni à `rejectedSubstitutions`. */
+  /**
+   * Lance une résolution d'essai sans toucher à `missingReferences`, `rejectedSubstitutions` ni
+   * `domainReferences`.
+   */
   private withoutSideEffects<T>(step: () => T): T {
-    const missingReferences = [...this.missingReferences];
-    const rejectedSubstitutions = [...this.rejectedSubstitutions];
+    const notes = [this.missingReferences, this.rejectedSubstitutions, this.domainReferences];
+    const saved = notes.map((note) => [...note]);
     try {
       return step();
     } finally {
-      this.missingReferences.clear();
-      for (const reference of missingReferences) this.missingReferences.add(reference);
-      this.rejectedSubstitutions.clear();
-      for (const substitution of rejectedSubstitutions) this.rejectedSubstitutions.add(substitution);
+      notes.forEach((note, index) => {
+        note.clear();
+        for (const entry of saved[index]!) note.add(entry);
+      });
     }
   }
 
@@ -550,293 +700,45 @@ export class DivinumOfficiumCorpus {
   }
 
   /**
-   * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl) :
-   * « s/motif/remplacement/drapeaux » évalué à la façon de Perl, ou sélection de lignes (« 2 »,
-   * « 2-4 », « !2 »). Une expression non reconnue va dans `rejectedSubstitutions` et le texte reste
-   * inchangé.
+   * Applique les substitutions d'un renvoi, comme `do_inclusion_substitutions` (SetupString.pl), par
+   * `applyInclusionSubstitutions` du moteur : « s/motif/remplacement/drapeaux » évalué à la façon de
+   * Perl, ou sélection de lignes (« 2 », « 2-4 », « !2 »). Une expression non reconnue, ou une
+   * sélection qui commence à la ligne 0, va dans `rejectedSubstitutions` et le texte reste inchangé.
    * @param text Texte visé, terminé par un saut de ligne comme dans Perl : `$` et `.` en dépendent.
    * @param substitutions Partie « substitutions » du renvoi, vide s'il n'y en a pas.
    * @returns Le texte substitué. Il peut avoir perdu son saut de ligne final.
    */
   applySubstitutions(text: string, substitutions: string): string {
-    for (const group of substitutions.matchAll(SUBSTITUTION_PATTERN)) {
-      if (group[5]) {
-        text = selectLines(text, group[4] === '!', +group[5], group[6] === undefined ? undefined : +group[6]);
-        continue;
-      }
-      const substitutedText = substituteLikePerl(text, group[1]!, group[2]!, group[3]!);
-      if (substitutedText === null) this.rejectedSubstitutions.add(group[0]);
-      else text = substitutedText;
-    }
-    return text;
+    const result = applyInclusionSubstitutions(text, substitutions);
+    for (const substitution of result.rejectedSubstitutions) this.rejectedSubstitutions.add(substitution);
+    return result.text;
   }
-}
-
-/** Substitution « s/motif/remplacement/drapeaux » ou sélection de lignes (Perl `do_inclusion_substitutions`). */
-const SUBSTITUTION_PATTERN = /s\/([^/]*)\/([^/]*)\/([gism]*)|(!?)(\d+)(?:-(\d+))?/g;
-/**
- * `\w` de Perl sur du texte Unicode (`\p{Word}`) : lettres et autres alphabétiques, marques, chiffres
- * décimaux, ponctuation de liaison et contrôles de jonction. Le `\w` de JavaScript s'arrête à l'ASCII.
- */
-const PERL_WORD_CHARACTERS = String.raw`\p{Alphabetic}\p{M}\p{Nd}\p{Pc}\p{Join_Control}`;
-/** Caractères de syntaxe des expressions JavaScript : un échappement devant eux est gardé. */
-const REGEXP_SYNTAX_CHARACTERS = new Set([...'^$\\.*+?()[]{}|/']);
-/** Échappements gardés tels quels : classes et caractères de contrôle, communs à Perl et JavaScript. */
-const SHARED_ESCAPES = new Set([...'dDsSntrf']);
-/** Caractères de contrôle d'un remplacement Perl (chaîne entre guillemets). */
-const REPLACEMENT_ESCAPES: Record<string, string> = { n: '\n', t: '\t', r: '\r', f: '\f' };
-
-/**
- * Sélection de lignes de Perl : `split(/\n/)`, qui ôte les champs vides de fin, puis `splice`, puis
- * `join("\n") . "\n"`.
- * @param firstLine Numéro de la première ligne, à partir de 1.
- * @param lastLine Numéro de la dernière ligne ; une seule ligne si absent.
- */
-function selectLines(text: string, isExcluding: boolean, firstLine: number, lastLine?: number): string {
-  const lines = text.split('\n');
-  while (lines.length && lines.at(-1) === '') lines.pop();
-  const start = firstLine - 1;
-  const selectedLines = lines.splice(start, lastLine === undefined ? 1 : lastLine - start);
-  return `${(isExcluding ? lines : selectedLines).join('\n')}\n`;
 }
 
 /**
- * Évalue `s/motif/remplacement/drapeaux` comme Perl.
- * @returns Le texte substitué, ou `null` si le motif ou le remplacement n'est pas reconnu.
+ * Parents cités par le préambule d'un fichier (lignes « @Parent », sans section), dans l'ordre :
+ * le premier qui a une section la donne (SetupString.pl l. 796-802, `||=`).
+ * @param sections Sections lues par `readFile`, préambule compris.
  */
-function substituteLikePerl(
-  text: string,
-  pattern: string,
-  replacement: string,
-  flags: string,
-): string | null {
-  const translatedPattern = translatePerlPattern(pattern, flags.includes('m'));
-  const replacementParts = parsePerlReplacement(replacement);
-  if (translatedPattern === null || replacementParts === null) return null;
-  let expression: RegExp;
-  try {
-    expression = new RegExp(translatedPattern, `${flags}u`);
-  } catch {
-    return null;
+function listPreambleParents(sections: readonly CorpusSection[]): string[] {
+  const preamble = sections.find((section) => section.name === PREAMBLE_SECTION_NAME);
+  const parents: string[] = [];
+  for (const line of preamble?.lines ?? []) {
+    const match = INCLUSION_PATTERN.exec(line);
+    if (match?.[1] && !match[2]) parents.push(match[1].trim());
   }
-  return text.replace(expression, (...replaceArguments: unknown[]) => {
-    // Arguments : correspondance, groupes, puis la position (un nombre).
-    const positionIndex = replaceArguments.findIndex((argument) => typeof argument === 'number');
-    return buildPerlReplacement(replacementParts, replaceArguments.slice(0, positionIndex));
-  });
-}
-
-/** État de la traduction d'un motif : caractères, position, classe ouverte, texte produit. */
-type PatternTranslation = {
-  characters: string[];
-  index: number;
-  isInClass: boolean;
-  isMultiline: boolean;
-  translated: string;
-};
-
-/**
- * Traduit un motif Perl en motif JavaScript (drapeau `u`). Ce qui diffère :
- * - `$` sans `/m` vaut aussi avant un saut de ligne final : `(?=\n?$)` ;
- * - `^` avec `/m` ne vaut pas après un saut de ligne final ;
- * - `\w` et `\W` couvrent l'Unicode ;
- * - un échappement devant une ponctuation donne la ponctuation (`\,` donne `,`) ;
- * - une accolade qui n'ouvre pas un quantificateur est littérale.
- * @returns Le motif traduit, ou `null` pour ce qui n'est pas pris en charge (interpolation de
- * variable, `\b`, `\A`, `\z`, classes POSIX…).
- */
-function translatePerlPattern(pattern: string, isMultiline: boolean): string | null {
-  const state: PatternTranslation = {
-    characters: [...pattern],
-    index: 0,
-    isInClass: false,
-    isMultiline,
-    translated: '',
-  };
-  for (; state.index < state.characters.length; state.index++) {
-    const character = state.characters[state.index]!;
-    const isTranslated =
-      character === '\\'
-        ? translateBackslash(state)
-        : state.isInClass
-          ? translateClassCharacter(state, character)
-          : translatePatternCharacter(state, character);
-    if (!isTranslated) return null;
-  }
-  return state.isInClass ? null : state.translated;
-}
-
-/** Traduit un échappement (« \w », « \, », « \p{L} »…). @returns `false` s'il n'est pas pris en charge. */
-function translateBackslash(state: PatternTranslation): boolean {
-  const nextCharacter = state.characters[state.index + 1] ?? '';
-  state.index++;
-  if (nextCharacter === 'p' || nextCharacter === 'P') return translateUnicodeProperty(state, nextCharacter);
-  const escape = translatePerlEscape(nextCharacter, state.isInClass);
-  if (escape === null) return false;
-  state.translated += escape;
-  return true;
-}
-
-/** Propriété Unicode : « \p{L} » ou « \pL ». `state.index` est sur le « p ». */
-function translateUnicodeProperty(state: PatternTranslation, letter: string): boolean {
-  const { characters, index } = state;
-  const propertyEnd = characters[index + 1] === '{' ? characters.indexOf('}', index) : index + 1;
-  const property = characters.slice(index + 1, propertyEnd + 1).join('');
-  if (propertyEnd < 0 || !/^(?:\{[\p{L}_=]+\}|\p{L})$/u.test(property)) return false;
-  state.translated += `\\${letter}${property.startsWith('{') ? property : `{${property}}`}`;
-  state.index = propertyEnd;
-  return true;
-}
-
-/** Caractère dans une classe « […] ». @returns `false` pour une classe POSIX. */
-function translateClassCharacter(state: PatternTranslation, character: string): boolean {
-  if (character === '[' && state.characters[state.index + 1] === ':') return false;
-  state.translated += character === '[' ? '\\[' : character;
-  if (character === ']') state.isInClass = false;
-  return true;
-}
-
-/** Ouvre une classe ; « ] » juste après « [ » ou « [^ » est littéral en Perl. */
-function openCharacterClass(state: PatternTranslation): void {
-  state.isInClass = true;
-  state.translated += '[';
-  if (state.characters[state.index + 1] === '^') {
-    state.translated += '^';
-    state.index++;
-  }
-  if (state.characters[state.index + 1] === ']') {
-    state.translated += '\\]';
-    state.index++;
-  }
-}
-
-/** Accolade : quantificateur « {n,m} » gardé, sinon accolade littérale. */
-function translateOpeningBrace(state: PatternTranslation): void {
-  const quantifier = /^\{\d+(?:,\d*)?\}/.exec(state.characters.slice(state.index).join(''))?.[0];
-  state.translated += quantifier ?? '\\{';
-  if (quantifier) state.index += quantifier.length - 1;
-}
-
-/** Caractère hors d'une classe. @returns `false` pour une variable interpolée ou un groupe inconnu. */
-function translatePatternCharacter(state: PatternTranslation, character: string): boolean {
-  const nextCharacter = state.characters[state.index + 1] ?? '';
-  switch (character) {
-    case '[':
-      openCharacterClass(state);
-      return true;
-    case ']':
-    case '}':
-      state.translated += `\\${character}`;
-      return true;
-    case '{':
-      translateOpeningBrace(state);
-      return true;
-    case '$':
-      // Ailleurs qu'en fin de motif ou de groupe, Perl lirait une variable.
-      if (nextCharacter !== '' && nextCharacter !== ')' && nextCharacter !== '|') return false;
-      state.translated += state.isMultiline ? '$' : String.raw`(?=\n?$)`;
-      return true;
-    case '^':
-      state.translated += state.isMultiline ? String.raw`(?:(?<![\s\S])|(?<=\n)(?=[\s\S]))` : '^';
-      return true;
-    case '@':
-      // « @nom » serait un tableau interpolé.
-      if (/^[A-Za-z_{:$]$/.test(nextCharacter)) return false;
-      state.translated += character;
-      return true;
-    case '(': {
-      const groupStart = state.characters.slice(state.index + 1, state.index + 4).join('');
-      if (groupStart.startsWith('?') && !/^\?(?::|=|!|<[=!]|<[A-Za-z])/.test(groupStart)) return false;
-      state.translated += character;
-      return true;
-    }
-    default:
-      state.translated += character;
-      return true;
-  }
-}
-
-/** Traduit l'échappement `\c` d'un motif Perl, ou renvoie `null` s'il n'est pas pris en charge. */
-function translatePerlEscape(character: string, isInClass: boolean): string | null {
-  if (character === 'w') return isInClass ? PERL_WORD_CHARACTERS : `[${PERL_WORD_CHARACTERS}]`;
-  if (character === 'W') return isInClass ? null : `[^${PERL_WORD_CHARACTERS}]`;
-  if (SHARED_ESCAPES.has(character)) return `\\${character}`;
-  // Référence arrière (\1 à \9), hors d'une classe où Perl lirait un caractère octal.
-  if (/^[1-9]$/.test(character)) return isInClass ? null : `\\${character}`;
-  if (!character || /^[A-Za-z0-9]$/.test(character)) return null;
-  const isSyntaxCharacter = REGEXP_SYNTAX_CHARACTERS.has(character) || (isInClass && character === '-');
-  return isSyntaxCharacter ? `\\${character}` : character;
-}
-
-/** Morceau d'un remplacement Perl : texte, groupe capturé (0 pour `$&`) ou changement de casse. */
-type ReplacementPart =
-  | { kind: 'text'; text: string }
-  | { kind: 'capture'; captureIndex: number }
-  | { kind: 'case'; operator: string };
-
-/**
- * Découpe un remplacement Perl, lu comme une chaîne entre guillemets : `$1`, `\1`, `$&`, `\n`, `\t`,
- * `\L`, `\U`, `\E`, `\l`, `\u`, ponctuation échappée.
- * @returns Les morceaux, ou `null` pour une variable interpolée ou un échappement inconnu.
- */
-function parsePerlReplacement(replacement: string): ReplacementPart[] | null {
-  const characters = [...replacement];
-  const parts: ReplacementPart[] = [];
-  for (let index = 0; index < characters.length; index++) {
-    const character = characters[index]!;
-    const nextCharacter = characters[index + 1] ?? '';
-    if (character === '\\') {
-      index++;
-      if (/^[1-9]$/.test(nextCharacter)) parts.push({ kind: 'capture', captureIndex: +nextCharacter });
-      else if (/^[LUElu]$/.test(nextCharacter)) parts.push({ kind: 'case', operator: nextCharacter });
-      else if (Object.hasOwn(REPLACEMENT_ESCAPES, nextCharacter))
-        parts.push({ kind: 'text', text: REPLACEMENT_ESCAPES[nextCharacter]! });
-      else if (!nextCharacter || /^[A-Za-z0-9]$/.test(nextCharacter)) return null;
-      else parts.push({ kind: 'text', text: nextCharacter });
-      continue;
-    }
-    if (character === '$') {
-      const captureNumber = /^(?:[1-9]\d*|&)/.exec(characters.slice(index + 1).join(''))?.[0];
-      if (!captureNumber) return null;
-      parts.push({ kind: 'capture', captureIndex: captureNumber === '&' ? 0 : +captureNumber });
-      index += captureNumber.length;
-      continue;
-    }
-    if (character === '@' && /^[A-Za-z_{:$]$/.test(nextCharacter)) return null;
-    parts.push({ kind: 'text', text: character });
-  }
-  return parts;
+  return parents;
 }
 
 /**
- * Construit le remplacement : `\L` et `\U` jusqu'à `\E`, `\l` et `\u` sur le caractère suivant,
- * même s'il vient d'un groupe plus loin (Perl compile « \u$1x » en `ucfirst($1 . "x")`).
- * @param captures Correspondance entière, puis les groupes ; un groupe absent vaut « ».
+ * Variantes d'une section, lignes brutes (renvois ancrés). Deux descriptions égales : même texte
+ * source ; ses renvois suivent alors la règle de `isDomainDependentInclusion`.
+ * @param sections Variantes d'une même section, dans l'ordre de `listSections`.
  */
-function buildPerlReplacement(parts: ReplacementPart[], captures: unknown[]): string {
-  let caseMode = '',
-    nextCharacterCase = '',
-    replacement = '';
-  for (const part of parts) {
-    if (part.kind === 'case') {
-      if (part.operator === 'l' || part.operator === 'u') nextCharacterCase = part.operator;
-      else caseMode = part.operator === 'E' ? '' : part.operator;
-      continue;
-    }
-    const capture = part.kind === 'capture' ? captures[part.captureIndex] : part.text;
-    let value = typeof capture === 'string' ? capture : '';
-    if (caseMode === 'L') value = value.toLowerCase();
-    if (caseMode === 'U') value = value.toUpperCase();
-    if (nextCharacterCase && value) {
-      const [firstCharacter = '', ...otherCharacters] = value;
-      value =
-        (nextCharacterCase === 'u' ? firstCharacter.toUpperCase() : firstCharacter.toLowerCase()) +
-        otherCharacters.join('');
-      nextCharacterCase = '';
-    }
-    replacement += value;
-  }
-  return replacement;
+function describeVariants(sections: readonly CorpusSection[]): string {
+  return JSON.stringify(
+    sections.map(({ variantCondition, lines, isDayDependent }) => [variantCondition, lines, isDayDependent]),
+  );
 }
 
 /**
@@ -905,6 +807,21 @@ function keepInclusion(
 }
 
 /**
+ * Texte écrit dans la base pour une section qui n'est pas gardée brute : espaces de fin ôtés. S'il
+ * dépend du contexte (renvoi gardé), ses lignes, déjà traitées pour 1960, sont échappées
+ * (`escapeFixedText` : « ~ » devant une ligne qui commence par une parenthèse ou par « ~ ») ; le moteur leur
+ * appliquera les conditions sans les changer (ADR 0008, section 4.5, point 3). Pas d'échappement
+ * pour un préambule : le moteur ne lui applique jamais les conditions.
+ * @param text Texte résolu, lignes déjà traitées et renvois gardés.
+ * @param sectionName Nom de la section.
+ * @param isDayDependent Le texte garde-t-il un renvoi ?
+ */
+function finishStoredText(text: string, sectionName: string, isDayDependent: boolean): string {
+  const trimmedText = text.replace(/\s+$/, '');
+  return isDayDependent && sectionName !== PREAMBLE_SECTION_NAME ? escapeFixedText(trimmedText) : trimmedText;
+}
+
+/**
  * Le texte développé tient-il en une ligne fixe, finie par son saut de ligne, non vide pour les
  * conditions (`BLANK_LINE_PATTERN` : ni rien, ni des espaces, ni « _ » seul), que
  * `processConditionalLines` laisse telle quelle (ni condition ni « ~ » en tête) ? Le renvoi qu'elle
@@ -917,17 +834,6 @@ function isSingleFixedLine(resolved: ResolvedSection): boolean {
   if (BLANK_LINE_PATTERN.test(line)) return false;
   const processed = processConditionalLines([line]);
   return !processed.isDayDependent && processed.lines.length === 1 && processed.lines[0] === line;
-}
-
-/**
- * Lit un renvoi « @Fichier:Section:substitutions » (Perl `$InclusionRegex`).
- * @param line Ligne d'une section.
- * @returns Les champs du renvoi, ou `null` si la ligne n'en est pas un.
- */
-function parseInclusion(line: string): Inclusion | null {
-  const match = line.startsWith('@') ? INCLUSION_PATTERN.exec(line) : null;
-  if (!match) return null;
-  return { file: match[1], section: match[2], substitutions: match[3] };
 }
 
 /**

@@ -1,0 +1,9 @@
+{
+  // Fichiers qui dépendent de Node : l'adaptateur node:sqlite, ses tests sans base (test/node) et
+  // les tests avec la base (test-content).
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/node", "test/node", "test-content"]
+}

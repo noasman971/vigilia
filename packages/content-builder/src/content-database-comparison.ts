@@ -4,17 +4,16 @@
  * Les deux bases sont lues vers une forme commune, quel que soit leur schéma :
  * - schéma 0 (phase 0) : `textes`, `calendrier`, `sources` aux colonnes françaises ; la section
  *   `texte` devient `__preamble`, la source `do-francais` devient `do-french` ;
- * - schéma 1 : `texts`, `calendar_entries`, `sources`.
+ * - schéma 1 : `texts`, `calendar_entries`, `sources` ;
+ * - schéma 2 : les mêmes, plus `temporal_substitutions` (ADR 0008, section 4.4).
  *
  * Clé : (domain, file, section, variantCondition, language). Les `id` ne sont pas comparés.
  * Une clé de la référence absente du candidat doit s'expliquer par une règle d'exclusion.
+ * Les remplacements du temporal se comparent quand la référence les a ; une référence plus ancienne
+ * (schéma 0 ou 1) n'en a pas : ceux du candidat sont alors comptés, sans être comparés.
  */
 import type { DatabaseSync } from 'node:sqlite';
-import {
-  CONTENT_DATABASE_SCHEMA_VERSION,
-  PREAMBLE_SECTION_NAME,
-  type TextDomain,
-} from '@vigilia/content-schema';
+import { PREAMBLE_SECTION_NAME, type TextDomain } from '@vigilia/content-schema';
 import {
   matchExclusionRule,
   type ContentExclusions,
@@ -22,8 +21,8 @@ import {
   type ExclusionMatch,
 } from './content-exclusions.ts';
 
-/** Schéma d'une base : 0 (phase 0, noms français) ou 1. */
-export type ContentDatabaseSchema = 0 | 1;
+/** Schéma d'une base : 0 (phase 0, noms français), 1 ou 2. */
+export type ContentDatabaseSchema = 0 | 1 | 2;
 
 /** Un texte, sous la forme commune aux deux schémas. */
 export type ComparableText = {
@@ -49,6 +48,9 @@ export type ComparableCalendarEntry = {
   rank: string;
 };
 
+/** Un remplacement du temporal (schéma 2). */
+export type ComparableTemporalSubstitution = { fromFile: string; toFile: string; sourceId: string };
+
 /** Une fiche recopiée dans la base, colonnes communes aux deux schémas. */
 export type ComparableSource = { id: string; name: string; rightsStatus: string; note: string };
 
@@ -58,6 +60,8 @@ export type ComparableDatabase = {
   texts: ComparableText[];
   calendarEntries: ComparableCalendarEntry[];
   sources: ComparableSource[];
+  /** Remplacements du temporal, triés par fichier remplacé ; `null` avant le schéma 2. */
+  temporalSubstitutions: ComparableTemporalSubstitution[] | null;
 };
 
 /** Section d'un fichier sans en-tête, en phase 0. */
@@ -76,15 +80,17 @@ function hasTable(database: DatabaseSync, table: string): boolean {
 /**
  * Reconnaît le schéma d'une base par `PRAGMA user_version` et ses tables.
  * @param database Base ouverte en lecture.
- * @returns 0 (phase 0) ou 1.
- * @throws Error si la base n'a ni le schéma 0 ni le schéma 1.
+ * @returns 0 (phase 0), 1 ou 2.
+ * @throws Error si la base n'a aucun de ces schémas (une version future comprise).
  */
 export function detectContentDatabaseSchema(database: DatabaseSync): ContentDatabaseSchema {
   const version = Number(database.prepare('PRAGMA user_version').get()?.user_version);
-  if (version === CONTENT_DATABASE_SCHEMA_VERSION && hasTable(database, 'texts')) return 1;
+  if (version === 2 && hasTable(database, 'temporal_substitutions') && hasTable(database, 'texts')) return 2;
+  if (version === 1 && hasTable(database, 'texts')) return 1;
   if (version === 0 && hasTable(database, 'textes')) return 0;
   throw new Error(
-    `Schéma inconnu (user_version ${version}) : ni « textes » (phase 0) ni « texts » (version 1).`,
+    `Schéma inconnu (user_version ${version}) : ni « textes » (phase 0), ni « texts » (version 1), ` +
+      'ni « texts » et « temporal_substitutions » (version 2).',
   );
 }
 
@@ -136,10 +142,16 @@ function readSchema0(database: DatabaseSync): ComparableDatabase {
       rightsStatus: String(row.statut),
       note: String(row.note),
     }));
-  return { schemaVersion: 0, texts: readSchema0Texts(database), calendarEntries, sources };
+  return {
+    schemaVersion: 0,
+    texts: readSchema0Texts(database),
+    calendarEntries,
+    sources,
+    temporalSubstitutions: null,
+  };
 }
 
-function readSchema1Texts(database: DatabaseSync): ComparableText[] {
+function readTextsOfCurrentSchemas(database: DatabaseSync): ComparableText[] {
   return database
     .prepare(
       `SELECT domain, file, section, variant_condition, language, position, is_day_dependent, content, source_id
@@ -160,7 +172,19 @@ function readSchema1Texts(database: DatabaseSync): ComparableText[] {
     }));
 }
 
-function readSchema1(database: DatabaseSync): ComparableDatabase {
+function readTemporalSubstitutions(database: DatabaseSync): ComparableTemporalSubstitution[] {
+  return database
+    .prepare('SELECT from_file, to_file, source_id FROM temporal_substitutions ORDER BY from_file')
+    .all()
+    .map((row) => ({
+      fromFile: String(row.from_file),
+      toFile: String(row.to_file),
+      sourceId: String(row.source_id),
+    }));
+}
+
+/** Lit une base au schéma 1 ou 2 (mêmes tables, plus `temporal_substitutions` au schéma 2). */
+function readCurrentSchemas(database: DatabaseSync, schemaVersion: 1 | 2): ComparableDatabase {
   const calendarEntries = database
     .prepare(
       'SELECT month_day, position, file, title, rank FROM calendar_entries ORDER BY month_day, position',
@@ -182,15 +206,22 @@ function readSchema1(database: DatabaseSync): ComparableDatabase {
       rightsStatus: String(row.rights_status),
       note: String(row.note),
     }));
-  return { schemaVersion: 1, texts: readSchema1Texts(database), calendarEntries, sources };
+  return {
+    schemaVersion,
+    texts: readTextsOfCurrentSchemas(database),
+    calendarEntries,
+    sources,
+    temporalSubstitutions: schemaVersion === 2 ? readTemporalSubstitutions(database) : null,
+  };
 }
 
 /**
- * Lit une base de schéma 0 ou 1 sous la forme commune.
+ * Lit une base de schéma 0, 1 ou 2 sous la forme commune.
  * @param database Base ouverte en lecture.
  */
 export function readComparableDatabase(database: DatabaseSync): ComparableDatabase {
-  return detectContentDatabaseSchema(database) === 0 ? readSchema0(database) : readSchema1(database);
+  const schemaVersion = detectContentDatabaseSchema(database);
+  return schemaVersion === 0 ? readSchema0(database) : readCurrentSchemas(database, schemaVersion);
 }
 
 /** Clé stable d'un texte. */
@@ -244,6 +275,16 @@ export type ContentDatabaseComparison = {
       identicalEntryCount: number;
       differentEntryCount: number;
     };
+    /**
+     * Remplacements du temporal : nombres de chaque base (`null` avant le schéma 2). Comparés seulement
+     * si la référence les a ; sinon, `identicalCount` et `differentCount` valent 0.
+     */
+    temporalSubstitutions: {
+      referenceCount: number | null;
+      candidateCount: number | null;
+      identicalCount: number;
+      differentCount: number;
+    };
     /** Pour information : une fiche peut changer sans régression (la note de do-latin, par exemple). */
     sourceDifferenceCount: number;
   };
@@ -260,8 +301,16 @@ export type ContentDatabaseComparison = {
       candidate: ComparableCalendarEntry | null;
     }[];
     sourceDifferences: { id: string; field: string; reference: string | null; candidate: string | null }[];
+    temporalSubstitutionDifferences: {
+      fromFile: string;
+      reference: ComparableTemporalSubstitution | null;
+      candidate: ComparableTemporalSubstitution | null;
+    }[];
   };
-  /** Vrai seulement si `missing`, `added`, `changed` et `presentButExcluded` sont vides et le calendrier identique. */
+  /**
+   * Vrai seulement si `missing`, `added`, `changed` et `presentButExcluded` sont vides, le calendrier
+   * identique et les remplacements du temporal identiques (quand la référence en a).
+   */
   isSuccessful: boolean;
 };
 
@@ -298,6 +347,32 @@ function compareCalendars(
     });
   }
   return { identicalEntryCount, differences };
+}
+
+type TemporalSubstitutionDifference =
+  ContentDatabaseComparison['details']['temporalSubstitutionDifferences'][number];
+
+/**
+ * Compare les remplacements du temporal, par fichier remplacé. Une référence sans table (schéma 0 ou
+ * 1) ne compare rien ; un candidat sans table face à une référence qui en a les perd tous.
+ */
+function compareTemporalSubstitutions(
+  reference: ComparableTemporalSubstitution[] | null,
+  candidate: ComparableTemporalSubstitution[] | null,
+): { identicalCount: number; differences: TemporalSubstitutionDifference[] } {
+  if (reference === null) return { identicalCount: 0, differences: [] };
+  const candidateByFile = new Map((candidate ?? []).map((entry) => [entry.fromFile, entry]));
+  const fromFiles = [...new Set([...reference.map((entry) => entry.fromFile), ...candidateByFile.keys()])];
+  const referenceByFile = new Map(reference.map((entry) => [entry.fromFile, entry]));
+  const differences: TemporalSubstitutionDifference[] = [];
+  let identicalCount = 0;
+  for (const fromFile of fromFiles.sort()) {
+    const before = referenceByFile.get(fromFile) ?? null;
+    const after = candidateByFile.get(fromFile) ?? null;
+    if (JSON.stringify(before) === JSON.stringify(after)) identicalCount++;
+    else differences.push({ fromFile, reference: before, candidate: after });
+  }
+  return { identicalCount, differences };
 }
 
 function compareSources(
@@ -403,7 +478,7 @@ function summarizeComparison(
   candidate: ComparableDatabase,
   details: ComparisonDetails,
   texts: ReturnType<typeof compareTexts>,
-  identicalCalendarEntryCount: number,
+  identical: { calendarEntryCount: number; temporalSubstitutionCount: number },
 ): ComparisonSummary {
   return {
     referenceSchemaVersion: reference.schemaVersion,
@@ -423,11 +498,28 @@ function summarizeComparison(
     calendar: {
       referenceEntryCount: reference.calendarEntries.length,
       candidateEntryCount: candidate.calendarEntries.length,
-      identicalEntryCount: identicalCalendarEntryCount,
+      identicalEntryCount: identical.calendarEntryCount,
       differentEntryCount: details.calendarDifferences.length,
+    },
+    temporalSubstitutions: {
+      referenceCount: reference.temporalSubstitutions?.length ?? null,
+      candidateCount: candidate.temporalSubstitutions?.length ?? null,
+      identicalCount: identical.temporalSubstitutionCount,
+      differentCount: details.temporalSubstitutionDifferences.length,
     },
     sourceDifferenceCount: details.sourceDifferences.length,
   };
+}
+
+function isComparisonSuccessful(details: ComparisonDetails): boolean {
+  return (
+    details.missing.length === 0 &&
+    details.added.length === 0 &&
+    details.changed.length === 0 &&
+    details.presentButExcluded.length === 0 &&
+    details.calendarDifferences.length === 0 &&
+    details.temporalSubstitutionDifferences.length === 0
+  );
 }
 
 /**
@@ -450,20 +542,24 @@ export function compareContentDatabases(
     excluded: [],
     calendarDifferences: [],
     sourceDifferences: [],
+    temporalSubstitutionDifferences: [],
   };
   const texts = compareTexts(reference.texts, candidate.texts, exclusions, details);
   const calendar = compareCalendars(reference.calendarEntries, candidate.calendarEntries);
+  const substitutions = compareTemporalSubstitutions(
+    reference.temporalSubstitutions,
+    candidate.temporalSubstitutions,
+  );
   details.calendarDifferences = calendar.differences;
   details.sourceDifferences = compareSources(reference.sources, candidate.sources);
-  const isSuccessful =
-    details.missing.length === 0 &&
-    details.added.length === 0 &&
-    details.changed.length === 0 &&
-    details.presentButExcluded.length === 0 &&
-    details.calendarDifferences.length === 0;
+  details.temporalSubstitutionDifferences = substitutions.differences;
+  const identical = {
+    calendarEntryCount: calendar.identicalEntryCount,
+    temporalSubstitutionCount: substitutions.identicalCount,
+  };
   return {
-    summary: summarizeComparison(reference, candidate, details, texts, calendar.identicalEntryCount),
+    summary: summarizeComparison(reference, candidate, details, texts, identical),
     details,
-    isSuccessful,
+    isSuccessful: isComparisonSuccessful(details),
   };
 }

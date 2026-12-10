@@ -1,18 +1,22 @@
 /**
- * Lecture de la base à comparer : schéma 0 (phase 0) ou 1, reconnu par `PRAGMA user_version` et par
- * la présence de `textes` ou `texts` (`readComparableDatabase` de content-builder).
+ * Lecture de la base à comparer : schéma 0 (phase 0), 1 ou 2, reconnu par `PRAGMA user_version` et par
+ * ses tables (`readComparableDatabase` de content-builder).
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { readComparableDatabase, type ComparableText } from '@vigilia/content-builder';
+import {
+  readComparableDatabase,
+  type ComparableText,
+  type ContentDatabaseSchema,
+} from '@vigilia/content-builder';
 
 /** Ce que la comparaison sait de la base lue. */
 export type VigiliaDatabase = {
-  schemaVersion: 0 | 1;
-  /** Empreinte du contenu notée dans `metadata` (schéma 1), sinon `null`. */
+  schemaVersion: ContentDatabaseSchema;
+  /** Empreinte du contenu notée dans `metadata` (schémas 1 et 2), sinon `null`. */
   contentFingerprint: string | null;
-  /** Commit de Divinum Officium noté dans `metadata` (schéma 1), sinon `null`. */
+  /** Commit de Divinum Officium noté dans `metadata` (schémas 1 et 2), sinon `null`. */
   divinumOfficiumCommit: string | null;
   texts: ComparableText[];
 };
@@ -25,11 +29,11 @@ function readMetadataValue(database: DatabaseSync, name: string): string | null 
 /**
  * Lit une base ouverte.
  * @param database Base ouverte en lecture (fichier ou mémoire).
- * @throws Error en français si le schéma n'est ni 0 ni 1.
+ * @throws Error en français si le schéma n'est ni 0, ni 1, ni 2.
  */
 export function readVigiliaDatabase(database: DatabaseSync): VigiliaDatabase {
   const comparable = readComparableDatabase(database);
-  const hasMetadata = comparable.schemaVersion === 1;
+  const hasMetadata = comparable.schemaVersion !== 0;
   return {
     schemaVersion: comparable.schemaVersion,
     contentFingerprint: hasMetadata ? readMetadataValue(database, 'content_fingerprint') : null,

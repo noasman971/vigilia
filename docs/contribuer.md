@@ -13,7 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 | Node.js | Oui | 22.13 ou plus (`.nvmrc` : 22.14.0, version de la CI et de la machine de développement) |
 | npm | Oui | Livré avec Node (testé : 10.9.2) |
 | Git | Oui | Testé : 2.45 |
-| Perl | Oui | Celui de Git pour Windows (`<Git>\usr\bin\perl.exe`, testé : 5.38.2), pour `npm run contenu:comparer`. `tools/reference` le trouve seul, même hors du PATH de PowerShell |
+| Perl | Oui | Celui de Git pour Windows (`<Git>\usr\bin\perl.exe`, testé : 5.38.2), pour `npm run contenu:comparer`, `npm run liturgie:oracle` et `npm run test:oracle`. `tools/reference` le trouve seul, même hors du PATH de PowerShell |
 | GitHub CLI (`gh`) | Non | Pour les pull requests |
 | JDK 17 ou plus dans `JAVA_HOME` | Non | Pour un build natif Android |
 | Android Studio avec un AVD, ou un téléphone autorisé | Oui | Pour ouvrir l'app (critère de fin de la phase 0) |
@@ -49,6 +49,9 @@ repartir du lockfile exact.
 | `npm run test:contenu` | Tests de la base publique | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
+| `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers`, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
+| `npm run liturgie:comparer` | Compare Vigilia à l'oracle, jour par jour de 2020 à 2050, clé par clé, en deux passes (fidélité, réglages) ; rapports dans `.cache/reference/liturgy/` ; `-- --check` en CI (classements de `tools/reference/liturgy-classifications.json`, nombres et empreintes de `tools/reference/liturgy-expected-counts.json`) ; `-- --update-expected-counts`, `--policy`, `--decision id=option` ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | **oui** (et l'oracle) |
+| `npm run test:oracle` | Tests de l'oracle sur quelques dates, et des deux lectures de `Tabulae/Tempora/Generale.txt` face à `load_tempora` (Perl et copie de Divinum Officium exigés) | non | non |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android (Expo Go) | oui (local) | non |
 
 Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w @vigilia/<paquet>`,

@@ -9,7 +9,7 @@ function describeSummary(report: RightsVerificationReport): string {
   const publicDatabase =
     report.publicTextCount === null
       ? 'base publique non construite'
-      : `base publique : ${report.publicTextCount} textes contrôlés, dont ${report.languageCheckedTextCount ?? 0} par le contrôle de langue, et ${report.languageCheckedTitleCount ?? 0} titres du calendrier`;
+      : `base publique : ${report.publicTextCount} textes contrôlés, dont ${report.languageCheckedTextCount ?? 0} par le contrôle de langue, ${report.languageCheckedTitleCount ?? 0} titres du calendrier et ${report.temporalSubstitutionCount ?? 0} remplacements du temporal`;
   const dependencies =
     report.dependencyCount === null
       ? 'pas de package-lock.json'

@@ -1,8 +1,9 @@
 /**
  * Comparaison avec le moteur Perl de Divinum Officium, et non-régression (Node seulement).
  *
- * Les scripts sont dans package.json : « contenu:comparer » (src/compare-with-divinum-officium.ts) et
- * « contenu:non-regression » (src/check-non-regression.ts). Ce point d'entrée expose leurs briques.
+ * Les scripts sont dans package.json : « contenu:comparer » (src/compare-with-divinum-officium.ts),
+ * « contenu:non-regression » (src/check-non-regression.ts) et « liturgie:oracle »
+ * (src/run-liturgy-oracle.ts). Ce point d'entrée expose leurs briques.
  */
 export {
   CLASSIFIED_STATUSES,
@@ -115,3 +116,122 @@ export {
 export type { PerlDiagnostics, ReferenceSection } from './reference-dump.ts';
 export { computeFileSha256, readVigiliaDatabase, readVigiliaDatabaseFile } from './vigilia-database.ts';
 export type { VigiliaDatabase } from './vigilia-database.ts';
+export {
+  LINE_FINGERPRINTS_SCHEMA_VERSION,
+  buildLineFingerprints,
+  compareLineFingerprints,
+  computeFileSha256Label,
+  computeSha256Label,
+  computeUnitFingerprints,
+  lineFingerprintsFileSchema,
+  readLineFingerprints,
+  writeLineFingerprints,
+} from './liturgy/oracle-fingerprints.ts';
+export type {
+  FingerprintedOutput,
+  LineFingerprintsComparison,
+  LineFingerprintsFile,
+  OutputFingerprints,
+} from './liturgy/oracle-fingerprints.ts';
+export {
+  DEFAULT_ORACLE_YEARS,
+  ORACLE_EXIT_CODES,
+  ORACLE_USAGE,
+  chooseOracleExitCode,
+  judgeLineFingerprints,
+  listOracleYears,
+  readOracleCommandOptions,
+} from './liturgy/oracle-command.ts';
+export type { FingerprintsVerdict, OracleCommandOptions } from './liturgy/oracle-command.ts';
+export {
+  ORACLE_DISMISSALS,
+  ORACLE_LINE_SCHEMA_VERSION,
+  ORACLE_ORDO_BRANCHES,
+  ORACLE_OUTPUT_KINDS,
+  ORACLE_PROPER_SECTIONS,
+  TRANSFER_TABLES_SCHEMA_VERSION,
+  describeOracleUnit,
+  massDayLineSchema,
+  officeDayLineSchema,
+  parseOracleLine,
+  parseTransferTables,
+  properLineSchema,
+  transferTablesFileSchema,
+} from './liturgy/oracle-line.ts';
+export type {
+  MassDayLine,
+  OfficeDayLine,
+  OracleLine,
+  OracleOutputKind,
+  ProperLine,
+  TransferTablesFile,
+} from './liturgy/oracle-line.ts';
+export {
+  ORACLE_MANIFEST_OUTPUT_KINDS,
+  ORACLE_MANIFEST_SCHEMA_VERSION,
+  buildOracleManifest,
+  computeOracleCacheKey,
+  findReusableOutput,
+  isSameOracleCacheKey,
+  oracleManifestSchema,
+  readOracleManifest,
+  readSparseCheckoutPatterns,
+  writeOracleManifest,
+} from './liturgy/oracle-manifest.ts';
+export type {
+  OracleCacheKey,
+  OracleManifest,
+  OracleManifestOutput,
+  OracleManifestOutputKind,
+} from './liturgy/oracle-manifest.ts';
+export {
+  DEFAULT_ORACLE_OUTPUT_DIRECTORY,
+  LITURGY_ORACLE_SCRIPT_PATH,
+  ORACLE_LINE_FINGERPRINTS_FILE_NAME,
+  ORACLE_MANIFEST_FILE_NAME,
+  TEMPORAL_SUBSTITUTIONS_CODE_PATH,
+  TEMPORAL_SUBSTITUTIONS_FILE_NAME,
+  TRANSFER_TABLES_FILE_NAME,
+  TRANSFER_TABLES_SCRIPT_PATH,
+  describeOracleOutputFileName,
+} from './liturgy/oracle-paths.ts';
+export {
+  EXPECTED_TRANSFER_TABLE_COUNT,
+  TRANSFER_TABLES_ZERO_DIAGNOSTICS,
+  ZERO_DIAGNOSTICS,
+  buildOracleJobArguments,
+  buildPerlEnvironment,
+  createLineSplitter,
+  describeOracleJobFileName,
+  describeOraclePlatform,
+  listOracleJobs,
+  listOutputProblems,
+  parseOracleDiagnostics,
+  prepareOutputDirectory,
+  readPerlVersion,
+  runOracleJob,
+  runOracleJobs,
+  runPerlToFile,
+  selectManifestDiagnostics,
+  writeTemporalSubstitutions,
+} from './liturgy/run-oracle.ts';
+export type {
+  OracleDiagnostics,
+  OracleJob,
+  OracleJobOutcome,
+  OracleJobsResult,
+  OracleRunContext,
+  OracleScripts,
+  PerlFileRun,
+  PerlFileRunOptions,
+} from './liturgy/run-oracle.ts';
+export {
+  TEMPORAL_SUBSTITUTIONS_SOURCE_PATH,
+  TEMPORAL_SUBSTITUTIONS_VERSION,
+  readTemporalSubstitutions1960,
+  selectTemporalSubstitutions1960,
+} from './liturgy/temporal-substitutions-1960.ts';
+export type {
+  TemporalSubstitution,
+  TemporalSubstitutionsFile,
+} from './liturgy/temporal-substitutions-1960.ts';

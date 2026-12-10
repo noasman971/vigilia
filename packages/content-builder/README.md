@@ -39,7 +39,8 @@ Validée par zod (`divinumOfficiumConfigSchema`). Un champ inconnu ou un doublon
   (code écrit dans la base), `sourceId` (fiche de `content/sources/`). Deux corpus peuvent avoir la
   même langue ; une fiche ne sert qu'à un corpus. `includedPaths`, facultatif, limite un corpus à
   certains fichiers.
-- `calendarSourceId` : fiche du calendrier. Elle doit être retenue par la construction.
+- `calendarSourceId` : fiche du calendrier et des remplacements du temporal (`Generale.txt`). Elle
+  doit être retenue par la construction.
 - `includedFolders` : dossiers lus dans `missa` et `horas`.
 - `exclusions` : tri du contenu, chaque règle avec sa raison.
   - `files` : fichiers entiers (`missa/Ordo/OrdoN`) ;
@@ -74,35 +75,66 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   - les substitutions des renvois (3 décembre 2026). Elles suivent la sémantique de Perl
     (`get_loadtime_inclusion`, `do_inclusion_substitutions`) : saut de ligne final gardé, `$` et `^` de
     Perl, `\w` Unicode, `\l` et `\U` dans le remplacement, ligne suivante collée si une substitution ôte
-    le saut de ligne. Un motif non pris en charge est refusé et noté au rapport ;
+    le saut de ligne. Un motif non pris en charge est refusé et noté au rapport. Leur code est dans le
+    moteur depuis la phase 2 (`@vigilia/liturgy-engine`, `src/text/perl-substitution.ts`, lot P03) :
+    `applySubstitutions` appelle `applyInclusionSubstitutions` ;
   - les renvois gardés (4 décembre 2026, plus bas) : `keepRawSection`, `keepRawInclusion`,
     `isDayDependentInclusion`, `isChangedByPaschalCommon`, `expandOutsideTarget`,
     `isResolvedByGetrefs`, `isOratioBuiltByGetrefs`. 188 textes latins changés face à la base d'avant
-    les renvois gardés (`0820722c…`).
+    les renvois gardés (`0820722c…`) ;
+  - les renvois de domaine (phase 2, lot P04, ADR 0008, section 4.5, point 2) :
+    `isDomainDependentInclusion`. Un renvoi d'un texte de l'office que la messe lit (commun `C\d`,
+    fichier absent de `missa`) est gardé quand la messe lit le fichier visé dans `missa` avec un autre
+    texte (ou un texte dépendant du jour) ; le moteur le résoudra dans le domaine du lecteur ;
+  - les héritages de domaine (relecture de P04) : `listSections` cherche chaque parent (« @Parent ») depuis
+    le domaine demandé, comme `setupstring($calledlang, …)` ; `findDomainDependentParent` garde une section
+    héritée que la messe hérite d'un autre texte, sous la forme « @Parent:Section ». Limites (sections
+    que seule la messe hérite, ou seul l'office) : `docs/modele-de-donnees.md` ;
+  - les lignes échappées (lot P04, point 3) : `finishStoredText` remet un « ~ » (`escapeFixedText` du
+    moteur, `src/text/escapes.ts`) devant chaque ligne qu'une passe des conditions changerait, dans un
+    texte déjà traité pour 1960 qu'un renvoi gardé rend dépendant du jour ; jamais dans un `__preamble`.
 
   Écarts trouvés par `tools/reference` : `docs/fidelite.md`.
-- `src/content-database-builder.ts` écrit la base au schéma version 1 de `@vigilia/content-schema` :
-  sources, textes, calendrier, puis métadonnées (commits, langues, nombre de textes, empreinte du
-  contenu). Une seule transaction ; en cas d'erreur, la base est supprimée.
+- `src/content-database-builder.ts` écrit la base au schéma courant (version 2) de
+  `@vigilia/content-schema` : sources, textes, calendrier, remplacements du temporal, puis
+  métadonnées (commits, langues, nombre de textes, empreinte du contenu). Une seule transaction ; en
+  cas d'erreur, la base est supprimée.
+- `src/temporal-substitutions.ts` (lot P06 de la phase 2) lit `web/www/Tabulae/Tempora/Generale.txt`
+  comme `load_tempora` de Divinum Officium (code MIT porté, avis en tête du fichier) et écrit les 25
+  lignes de 1960 dans `temporal_substitutions`, sous la fiche du calendrier. Une clé jamais lue par
+  Divinum Officium (`C05-18`) est écartée et notée au rapport (`temporalSubstitutions`). La
+  construction s'arrête sur un cas que le schéma 2 ne porte pas (clé `MM-JJ`, « ~ », valeur hors du
+  temporal), ou sur un fichier lu sans texte latin dans l'un des deux domaines. Même algorithme que
+  la lecture de l'oracle (`tools/reference`), écrit deux fois ; leur fidélité à `load_tempora` est
+  testée par `npm run test:oracle` (Perl de Divinum Officium).
 - Les sources viennent des fiches `content/sources/*.json`. Une fiche invalide arrête la construction.
   Base publique : seules les fiches `libre` ou `licence_ouverte` y entrent.
 - Contrôle de langue (`src/language-check.ts`) : chaque texte `la` est comparé à 64 mots repères
   anglais et 56 français. Les textes déclenchés figurent au rapport ; la construction n'exclut rien
   d'elle-même. C'est `verifier-droits` qui échoue.
 - Rapport : `public-report.json` ou `prive-report.json`, à côté de la base. Chiffres par corpus,
-  exclusions par règle et par élément, renvois introuvables, textes déclenchés.
+  exclusions par règle et par élément, remplacements du temporal (nombre et lignes écartées), renvois
+  introuvables, renvois et héritages de domaine
+  (`domainReferences`, « domaine/fichier [section] -> Fichier:Section », au lieu où le renvoi est
+  écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
+  introuvables), textes déclenchés.
 
-Chiffres au commit `12159e71` (vérifiés le 4 décembre 2026) :
+Chiffres au commit `12159e71` de Divinum Officium (vérifiés le 10 décembre 2026, après le lot P06 ;
+textes et calendrier inchangés depuis la relecture du lot P04) :
 
 | Base | Textes | Exclus |
 |---|---|---|
-| Publique, `la` | 36 661, dont 304 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
-| Privée, `fr` | 19 730, dont 53 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
+| Publique, `la` | 36 661, dont 465 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
+| Privée, `fr` | 19 730, dont 55 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
 | Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
+| Remplacements du temporal | 25 lignes de `temporal_substitutions`, dans chaque base | 1 ligne écartée (`C05-18`, jamais lue par Divinum Officium) |
 
 0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
-`calendarTitles`), 0 substitution refusée. Empreinte du contenu de la base publique :
-`sha256:1f7470f6…`.
+`calendarTitles`), 0 substitution refusée. `domainReferences` : 158 en latin (18 renvois écrits,
+140 héritages, dont 2 dans un fichier exclu), 2 en français. Empreinte du contenu de la base publique :
+`sha256:836bc43e…` (`07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
+P04) ; base privée : `sha256:1259399a…` (`de6664db…` avant P06). Chiffres courants :
+`docs/modele-de-donnees.md`.
 
 Un texte dépendant du jour garde ses renvois non développés (`@Fichier:Section[:substitutions]`) quand
 la cible dépend elle-même du jour : variantes, lignes conditionnelles, commun pascal. Un renvoi écrit
@@ -111,8 +143,11 @@ exceptions : une cible hors des dossiers lus (`SanctiM/`) est développée si el
 fixe et non vide (« _ » seul compte comme vide) ; dans une section `Commemoratio…` de l'office, un
 renvoi que `getrefs` traite à l'affichage, écrit avec ou sans son fichier (`@:X` vise le fichier de
 la section), est gardé sans marque : vers `Octava` ou `Commemoratio` (résolu par `getrefs`), ou vers un objet
-`…Oratio…` d'un fichier existant (`getrefs` y écrit antienne, verset, `$Oremus` et oraison). Détail :
-`docs/modele-de-donnees.md`.
+`…Oratio…` d'un fichier existant (`getrefs` y écrit antienne, verset, `$Oremus` et oraison). Un renvoi
+de domaine est gardé aussi, et une section héritée que la messe hérite d'un autre texte devient
+« @Parent:Section » : le texte dépend alors du domaine du lecteur (`is_day_dependent = 1`, « dépend du
+contexte »). Dans un tel texte, les lignes déjà traitées qui commencent par une parenthèse ou par « ~ »
+sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `docs/modele-de-donnees.md`.
 
 ## Contrôle des droits : `src/verify-rights.ts`
 
@@ -129,7 +164,7 @@ la section), est gardé sans marque : vers `Octava` ou `Commemoratio` (résolu p
   - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema`) ou un fichier binaire
     (octet nul dans les 8 000 premiers octets), absent de `assets.json` ;
 - `content/build/public.sqlite` existe et :
-  - n'est pas au schéma version 1 ;
+  - n'est pas au schéma courant (version 2) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
     ceux d'une base vide créée par `CONTENT_DATABASE_SCHEMA_SQL` ;
   - garde des pages libres (`PRAGMA freelist_count`) ou des octets après sa dernière page (taille du
@@ -137,7 +172,8 @@ la section), est gardé sans marque : vers `Octava` ou `Commemoratio` (résolu p
   - a une `metadata` incomplète, avec un nom inconnu, ou fausse (`schema_version`, `database_kind` =
     `public`, `languages`, `text_count`, `divinum_officium_commit`) ;
   - contient un texte d'une source non publiable (selon sa fiche ou selon la base), sans fiche, ou dans
-    une autre langue que le latin ;
+    une autre langue que le latin ; ou un remplacement du temporal d'une source non publiable ou sans
+    fiche ;
   - garde une fiche différente de celle du dépôt, ou une empreinte du contenu qui ne correspond plus ;
   - contient une ligne visée par une règle d'exclusion ;
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
@@ -153,16 +189,19 @@ Code 2 : le contrôle n'a pas pu se faire (Git absent, dossier hors d'un dépôt
 Les scripts `contenu:non-regression` et `contenu:comparer` sont dans `tools/reference`
 (`@vigilia/reference-comparison`, voir son README). Ce paquet en fournit les briques :
 `compareContentDatabases` (`src/content-database-comparison.ts`) compare deux bases (schéma 0 de la
-phase 0, ou schéma 1) par la clé `(domain, file, section, variantCondition, language)`. Un texte de la
-référence absent du candidat doit être expliqué par une règle d'exclusion ; sinon il est `missing`. Les
-textes communs doivent être identiques octet pour octet.
+phase 0, schéma 1 ou schéma 2) par la clé `(domain, file, section, variantCondition, language)`. Un
+texte de la référence absent du candidat doit être expliqué par une règle d'exclusion ; sinon il est
+`missing`. Les textes communs doivent être identiques octet pour octet. Les remplacements du temporal
+sont comparés quand la référence en a (schéma 2) ; face à une référence plus ancienne, ceux du
+candidat sont seulement comptés.
 
 ## API
 
 `src/index.ts` expose les briques des scripts, pour les outils de comparaison (`tools/reference`) :
 `buildContentDatabase`, `buildRepositoryContent`, `DivinumOfficiumCorpus`, `matchExclusionRule`,
 `listExclusionElements`, `checkTextLanguage`, `computeContentFingerprint`, `compareContentDatabases`,
-`readComparableDatabase`, `readDivinumOfficiumConfig`, `ensureDivinumOfficiumCache`, `verifyRights`,
+`readComparableDatabase`, `selectTemporalSubstitutions`, `readTemporalSubstitutions`,
+`insertTemporalSubstitutions`, `readDivinumOfficiumConfig`, `ensureDivinumOfficiumCache`, `verifyRights`,
 `resolveContentPaths`, `checkDependencyLicenses`, et leurs types.
 
 ```ts
@@ -178,8 +217,9 @@ const { problems } = verifyRights('/chemin/du/depot');
   dépendances et copie de Divinum Officium. Dépôts jetables dans le dossier temporaire du système ;
   téléchargement testé depuis un dépôt local (`file://`), sans réseau. Le téléchargement réel depuis
   GitHub n'est testé que par le job « Contenu » de la CI.
-- `test-content/` (`npm run test:contenu`, 12 tests) : base publique construite (chiffres,
+- `test-content/` (`npm run test:contenu`, 16 tests) : base publique construite (chiffres,
   métadonnées, empreinte, aucune ligne exclue, aucun texte déclenché, renvois gardés et leurs cibles,
-  renvois hors de la base ôtés en 1960, messe du 7 octobre).
+  renvois hors de la base ôtés en 1960, messe du 7 octobre, liste figée des renvois et héritages de
+  domaine, lignes échappées de `Quad6-6 [Prelude]`).
 
-Nombres au 4 décembre 2026 : 177 tests dans `test/` (`npm run test -w @vigilia/content-builder`).
+Nombres au 10 décembre 2026 : 187 tests dans `test/` (`npm run test -w @vigilia/content-builder`).

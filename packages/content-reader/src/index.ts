@@ -1,19 +1,36 @@
 /**
- * Lecture de la base de contenu derrière une interface, pour Node (CLI, site) et Expo (app).
+ * Lecture de la base de contenu, pour Node (CLI, site) et Expo (app).
  *
- * Seule l'interface est posée, sans implémentation. Noms alignés sur le schéma version 1 de
- * @vigilia/content-schema (ADR 0007).
- * - Phase 2 : implémentation Node (`node:sqlite`), pour « liturgy-cli mass ».
- * - Phase 3 : implémentation Expo (`expo-sqlite`), base préremplie en lecture seule.
+ * Deux accès :
+ * - synchrone, pour le moteur (phase 2, ADR 0008, sections 4.2 et 4.3) : `readCalendarData` (instantané
+ *   du calendrier) et `createTextLookup` (textes de la composition), sur un `SqlRows` minimal ; en
+ *   mémoire pour les tests (`createMemoryCalendarData`, `createMemoryTextLookup`). Sans Node : l'adaptateur
+ *   `node:sqlite` est dans le sous-chemin `@vigilia/content-reader/node`, celui d'`expo-sqlite` viendra en
+ *   phase 3 ;
+ * - asynchrone, pour l'interface de l'app : l'interface `ContentReader`, encore sans implémentation.
  *
  * Correspondance colonne → propriété : `snake_case` → `camelCase` ; `is_day_dependent` 0/1 →
  * booléen ; `authors` et `languages` (JSON) → tableaux ; `schema_version` et `text_count` → nombres.
  * Une implémentation vérifie d'abord `PRAGMA user_version` : version inconnue, elle s'arrête avec un
  * message clair, sans lire « au mieux ».
  */
-import type { ContentDatabaseKind, RightsStatus, TextDomain } from '@vigilia/content-schema';
+import type {
+  ContentDatabaseKind,
+  FixedCalendarEntry,
+  RightsStatus,
+  TextDomain,
+} from '@vigilia/content-schema';
 
-export type { TextDomain };
+export type { FixedCalendarEntry, TextDomain };
+export type { CalendarData, FileHeaders, FileId, StoredVariant, TextLookup } from '@vigilia/content-schema';
+
+export { CALENDAR_LANGUAGE, COMMENT_FILE, makeHeadersKey, readCalendarData } from './calendar-data.ts';
+export { CONTENT_DATABASE_ERROR_CODES, ContentDatabaseError } from './errors.ts';
+export type { ContentDatabaseErrorCode } from './errors.ts';
+export { createMemoryCalendarData, createMemoryTextLookup, MEMORY_CONTENT_FINGERPRINT } from './memory.ts';
+export type { MemoryCalendarInput, MemoryText } from './memory.ts';
+export type { SqlParameter, SqlRow, SqlRows } from './sql-rows.ts';
+export { createTextLookup } from './text-lookup.ts';
 
 /** Code de langue d'un texte : « la », « fr »… */
 export type LanguageCode = string;
@@ -51,26 +68,6 @@ export type StoredText = TextVariantKey & {
   reviewer: string | null;
   /** Date de cette relecture (AAAA-MM-JJ), ou `null`. */
   reviewedOn: string | null;
-};
-
-/** Une fête fixe du calendrier de 1960. */
-export type FixedCalendarEntry = {
-  /**
-   * Jour au format MM-JJ (ex. « 10-07 »). Exception : « 01-00 » n'est pas une date. C'est la
-   * convention de Divinum Officium pour une fête sans date fixe (Tabulae/Kalendaria/1939.txt,
-   * ligne « 01-00=01-00=Sanctissimi Nominis Iesu=5= »). La valeur est gardée telle quelle. Le jour
-   * où placer cette fête est une question de rubriques, ouverte (phase 2).
-   */
-  monthDay: string;
-  /** Place dans la journée : 0 pour la fête principale. */
-  position: number;
-  /** Fichier du propre (ex. « Sancti/10-07 »). */
-  file: string;
-  title: string;
-  /** Valeur brute de la table des Kalendaria, pas la classe (celle-ci vient de la section [Rank]). */
-  rank: string;
-  /** Fiche de la source du calendrier. */
-  sourceId: string;
 };
 
 /** Table `metadata` : d'où vient la base et ce qu'elle contient. */
@@ -112,8 +109,9 @@ export type TextProvenance = TextVariantKey & {
 };
 
 /**
- * Accès en lecture seule à la base de contenu.
- * Asynchrone, car `expo-sqlite` l'est dans l'app.
+ * Accès en lecture seule à la base de contenu, pour l'interface de l'app.
+ * Asynchrone, car `expo-sqlite` l'est dans l'app. Le moteur, lui, lit par `readCalendarData` et
+ * `createTextLookup`, synchrones.
  */
 export interface ContentReader {
   /** Métadonnées de la base. */

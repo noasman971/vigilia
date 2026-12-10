@@ -7,7 +7,7 @@
  * - `report.md` : lecture humaine, avec un extrait autour de chaque écart.
  */
 import { MISSING_REFERENCE_MARKER_PREFIX, type TextDomain } from '@vigilia/content-schema';
-import type { ExclusionKind } from '@vigilia/content-builder';
+import type { ContentDatabaseSchema, ExclusionKind } from '@vigilia/content-builder';
 import {
   DIFFERENCE_CATEGORIES,
   type ClassificationOutcome,
@@ -46,7 +46,7 @@ export type FidelityRunContext = {
   divinumOfficium: { repositoryUrl: string; commit: string };
   database: {
     path: string;
-    schemaVersion: 0 | 1;
+    schemaVersion: ContentDatabaseSchema;
     contentFingerprint: string | null;
     fileSha256: string;
     divinumOfficiumCommit: string | null;

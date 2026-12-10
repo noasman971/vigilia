@@ -1,4 +1,4 @@
-// Comparaison de non-régression : bases en mémoire au schéma 0 (phase 0) et au schéma 1.
+// Comparaison de non-régression : bases en mémoire aux schémas 0 (phase 0), 1 et 2.
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, test } from 'vitest';
 import {
@@ -7,7 +7,13 @@ import {
   readComparableDatabase,
   type ComparableDatabase,
 } from '../src/content-database-comparison.ts';
-import { createTestConfig, LATIN_SOURCE, writeContentDatabase, type TestText } from './content-fixtures.ts';
+import {
+  createTestConfig,
+  LATIN_SOURCE,
+  writeContentDatabase,
+  type TestDatabaseContent,
+  type TestText,
+} from './content-fixtures.ts';
 
 const openDatabases: DatabaseSync[] = [];
 
@@ -42,17 +48,31 @@ function createSchema0Database(texts: Schema0Text[]): DatabaseSync {
   return database;
 }
 
-function createSchema1Database(texts: TestText[]): DatabaseSync {
+/** Base au schéma courant (2), avec ses remplacements du temporal. */
+function createSchema2Database(
+  texts: TestText[],
+  temporalSubstitutions: TestDatabaseContent['temporalSubstitutions'] = [],
+): DatabaseSync {
   const database = writeContentDatabase(':memory:', {
     sources: [LATIN_SOURCE],
     texts,
     calendarEntries: [
       { monthDay: '10-07', position: 0, file: 'Sancti/10-07', title: 'Festum exempli', rank: '5' },
     ],
+    temporalSubstitutions,
   });
   openDatabases.push(database);
   return database;
 }
+
+/** Base au schéma 1 : celle du schéma 2 sans `temporal_substitutions`. */
+function createSchema1Database(texts: TestText[]): DatabaseSync {
+  const database = createSchema2Database(texts);
+  database.exec('DROP TABLE temporal_substitutions; PRAGMA user_version = 1;');
+  return database;
+}
+
+const SUBSTITUTION = { fromFile: 'Tempora/Fict1-0', toFile: 'Tempora/Fict1-0r' };
 
 const REFERENCE_TEXTS: Schema0Text[] = [
   { fichier: 'Sancti/10-07', section: 'Introitus', contenu: 'Verba introitus exempli.' },
@@ -71,9 +91,13 @@ function compare(reference: ComparableDatabase, candidate: ComparableDatabase) {
 }
 
 describe('detectContentDatabaseSchema', () => {
-  test('schéma 0, schéma 1, schéma inconnu', () => {
+  test('schéma 0, schéma 1, schéma 2, schéma inconnu', () => {
     expect(detectContentDatabaseSchema(createSchema0Database([]))).toBe(0);
     expect(detectContentDatabaseSchema(createSchema1Database([]))).toBe(1);
+    expect(detectContentDatabaseSchema(createSchema2Database([]))).toBe(2);
+    const withoutTable = createSchema2Database([]);
+    withoutTable.exec('DROP TABLE temporal_substitutions');
+    expect(() => detectContentDatabaseSchema(withoutTable)).toThrow(/^Schéma inconnu \(user_version 2\)/);
     const unknown = new DatabaseSync(':memory:');
     openDatabases.push(unknown);
     unknown.exec('PRAGMA user_version = 7; CREATE TABLE autre (id INTEGER);');
@@ -97,14 +121,14 @@ describe('detectContentDatabaseSchema', () => {
 describe('compareContentDatabases', () => {
   test('textes retirés expliqués par une règle, préambule renommé : succès', () => {
     const reference = readComparableDatabase(createSchema0Database(REFERENCE_TEXTS));
-    const candidate = readComparableDatabase(createSchema1Database(CANDIDATE_TEXTS));
+    const candidate = readComparableDatabase(createSchema2Database(CANDIDATE_TEXTS, [SUBSTITUTION]));
 
     const { summary, details, isSuccessful } = compare(reference, candidate);
 
     expect(isSuccessful).toBe(true);
     expect(summary).toMatchObject({
       referenceSchemaVersion: 0,
-      candidateSchemaVersion: 1,
+      candidateSchemaVersion: 2,
       identicalTextCount: 2,
       renamedPreambleCount: 1,
       excludedTextCount: 2,
@@ -119,6 +143,13 @@ describe('compareContentDatabases', () => {
         candidateEntryCount: 1,
         identicalEntryCount: 1,
         differentEntryCount: 0,
+      },
+      // Référence sans table : les remplacements du candidat sont comptés, pas comparés.
+      temporalSubstitutions: {
+        referenceCount: null,
+        candidateCount: 1,
+        identicalCount: 0,
+        differentCount: 0,
       },
     });
     expect(summary.excludedTextCountsByElement).toEqual([
@@ -185,5 +216,54 @@ describe('compareContentDatabases', () => {
 
     expect(isSuccessful).toBe(false);
     expect(summary.calendar.differentEntryCount).toBe(1);
+  });
+
+  test('remplacements du temporal identiques (schéma 2 des deux côtés) : succès', () => {
+    const reference = readComparableDatabase(createSchema2Database(CANDIDATE_TEXTS, [SUBSTITUTION]));
+    const candidate = readComparableDatabase(createSchema2Database(CANDIDATE_TEXTS, [SUBSTITUTION]));
+
+    const { summary, isSuccessful } = compare(reference, candidate);
+
+    expect(isSuccessful).toBe(true);
+    expect(summary.temporalSubstitutions).toEqual({
+      referenceCount: 1,
+      candidateCount: 1,
+      identicalCount: 1,
+      differentCount: 0,
+    });
+  });
+
+  test('remplacement changé, ajouté, ou table perdue par le candidat : échec, chaque cas listé', () => {
+    const reference = readComparableDatabase(createSchema2Database(CANDIDATE_TEXTS, [SUBSTITUTION]));
+    const changed = readComparableDatabase(
+      createSchema2Database(CANDIDATE_TEXTS, [
+        { ...SUBSTITUTION, toFile: 'Tempora/Fict1-0s' },
+        { fromFile: 'Tempora/Fict2-0', toFile: 'Tempora/Fict2-0r' },
+      ]),
+    );
+
+    const { details, isSuccessful } = compare(reference, changed);
+
+    expect(isSuccessful).toBe(false);
+    expect(details.temporalSubstitutionDifferences).toEqual([
+      {
+        fromFile: 'Tempora/Fict1-0',
+        reference: { ...SUBSTITUTION, sourceId: 'do-latin' },
+        candidate: { fromFile: 'Tempora/Fict1-0', toFile: 'Tempora/Fict1-0s', sourceId: 'do-latin' },
+      },
+      {
+        fromFile: 'Tempora/Fict2-0',
+        reference: null,
+        candidate: { fromFile: 'Tempora/Fict2-0', toFile: 'Tempora/Fict2-0r', sourceId: 'do-latin' },
+      },
+    ]);
+    const lost = compare(reference, readComparableDatabase(createSchema1Database(CANDIDATE_TEXTS)));
+    expect(lost.isSuccessful).toBe(false);
+    expect(lost.summary.temporalSubstitutions).toEqual({
+      referenceCount: 1,
+      candidateCount: null,
+      identicalCount: 0,
+      differentCount: 1,
+    });
   });
 });

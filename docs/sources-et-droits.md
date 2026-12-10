@@ -68,7 +68,7 @@ Il échoue (code 1) si :
     qui compte aussi les formats texte `.abc`, `.mscx`, `.mus`, `.eps`, `.ps`, `.ai`, sans octet nul)
     ou un fichier binaire (octet nul dans ses 8 000 premiers octets), sans déclaration dans `assets.json` ;
 - `content/build/public.sqlite` existe et :
-  - n'est pas au schéma version 1 (base d'une phase précédente : la reconstruire) ;
+  - n'est pas au schéma courant, version 2 (base d'une phase précédente : la reconstruire) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
     ceux de `CONTENT_DATABASE_SCHEMA_SQL`, SQL comparé aux espaces près (« Reconstruis-la ») : par
     exemple une table ajoutée pleine de français, une vue `text_provenance` remplacée. Au moindre écart,
@@ -83,9 +83,10 @@ Il échoue (code 1) si :
     `languages` ou `text_count` différents de ce que contient `texts`, `divinum_officium_commit`
     différent du commit de `divinum-officium.json` ;
   - contient un texte d'une source non publiable, sans fiche, ou dans une autre langue que le latin
-    (colonne `language`) ;
+    (colonne `language`) ; ou un remplacement du temporal (`temporal_substitutions`, schéma 2) d'une
+    source non publiable ou sans fiche ;
   - garde une fiche différente de celle du dépôt, ou une empreinte du contenu qui ne correspond plus
-    (l'empreinte couvre `sources`, `texts` et `calendar_entries`) ;
+    (l'empreinte couvre `sources`, `texts`, `calendar_entries` et `temporal_substitutions`) ;
   - contient une ligne visée par une règle d'exclusion de `divinum-officium.json` ;
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue (plus bas),
     sans exception notée ;
@@ -131,7 +132,7 @@ Mise en œuvre :
   ou `files`) ; latin, on l'ajoute à `language-check-exceptions.json` avec sa raison. **Jamais de
   correction du texte.**
 - Un titre du calendrier déclenché se note dans `calendarTitles` de `language-check-exceptions.json`
-  (`monthDay`, `position`, `file`, `reason`), ou se soumet au propriétaire. Le schéma 1 n'a pas de règle
+  (`monthDay`, `position`, `file`, `reason`), ou se soumet au propriétaire. Le schéma n'a pas de règle
   d'exclusion pour le calendrier. **Jamais de correction du titre.** Un seul, noté : `05-26` position 1
   (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; son sort
   se décide en phase 2.
@@ -165,7 +166,7 @@ Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 |---|---|
 | Statut | **`licence_ouverte`, provisoire** : valable pendant le développement, dépôt privé (ADR 0006, option A) |
 | Auteurs | Équipe du projet Divinum Officium (saisie et adaptation des textes) |
-| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria` |
+| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
 | Lien | <https://github.com/DivinumOfficium/divinum-officium> |
 | Licence | MIT, Copyright (c) 2026 Divinum Officium |
 | Preuve | Fichier `LICENSE` à la racine du dépôt, au commit épinglé |

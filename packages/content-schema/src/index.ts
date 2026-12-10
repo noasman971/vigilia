@@ -1,6 +1,7 @@
 /**
- * Schéma du contenu de Vigilia : statuts de droits, fiches de sources, manifeste des actifs
- * et schéma SQLite de la base. Aucune I/O : utilisable dans Node, l'app et le site.
+ * Schéma du contenu de Vigilia : statuts de droits, fiches de sources, manifeste des actifs,
+ * schéma SQLite de la base, et contrat de données du moteur (`engine-data.ts`, types seulement).
+ * Aucune I/O : utilisable dans Node, l'app et le site.
  */
 export { PUBLISHABLE_RIGHTS_STATUSES, RIGHTS_STATUSES, isPublishableRightsStatus } from './rights-status.ts';
 export type { PublishableRightsStatus, RightsStatus } from './rights-status.ts';
@@ -33,6 +34,16 @@ export {
   TEXT_DOMAINS,
 } from './database-schema.ts';
 export type { ContentDatabaseKind, ContentMetadataName, TextDomain } from './database-schema.ts';
+
+export { CALENDAR_SECTION_PATTERN } from './engine-data.ts';
+export type {
+  CalendarData,
+  FileHeaders,
+  FileId,
+  FixedCalendarEntry,
+  StoredVariant,
+  TextLookup,
+} from './engine-data.ts';
 
 export { validateAssetManifest, validateTextSource, validateWithSchema } from './validation.ts';
 export type { ValidationResult } from './validation.ts';

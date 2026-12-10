@@ -43,8 +43,10 @@ export {
 } from './content-database-comparison.ts';
 export type {
   ComparableDatabase,
+  ComparableTemporalSubstitution,
   ComparableText,
   ContentDatabaseComparison,
+  ContentDatabaseSchema,
 } from './content-database-comparison.ts';
 export {
   describeCacheProblem,
@@ -93,5 +95,17 @@ export { checkDependencyLicenses, isAcceptedLicenseExpression } from './dependen
 export type { DependencyLicenseReport } from './dependency-licenses.ts';
 export { verifyRights } from './rights-verification.ts';
 export type { RightsVerificationReport } from './rights-verification.ts';
+export {
+  TEMPORAL_SUBSTITUTIONS_FILE,
+  TEMPORAL_SUBSTITUTIONS_VERSION,
+  insertTemporalSubstitutions,
+  readTemporalSubstitutions,
+  selectTemporalSubstitutions,
+} from './temporal-substitutions.ts';
+export type {
+  ExcludedTemporalSubstitution,
+  TemporalSubstitutionLine,
+  TemporalSubstitutionsReport,
+} from './temporal-substitutions.ts';
 export { loadTextSources, readTextSourceFiles } from './text-sources.ts';
 export type { TextSourceFilesReading } from './text-sources.ts';

@@ -1,0 +1,1461 @@
+# Registre des décisions de rubriques
+
+Registre complet des questions de rubriques du moteur (calendrier de 1960, messe, puis office).
+**Ce document fait foi.** Le code le transcrit
+(`packages/liturgy-engine/src/rubric-decisions/decision-register.ts`, lot P08), et un test vérifie
+que les deux disent la même chose. Contrat :
+[ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
+[calendrier.md](calendrier.md), section « Décisions de rubriques ».
+
+- 54 entrées, préparées à la conception de la phase 2 (2026-12-04), révisées le
+  même jour après une relecture adverse, versionnées au lot P00. Tenu à la main depuis.
+- Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
+- Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
+  recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
+  pas une citation de l'édition latine.
+- Le moteur ne tranche aucune question. Il applique le réglage courant de chaque entrée, et dit
+  dans son explication quand ce réglage change l'issue.
+
+## Politique (décision du propriétaire, 4 décembre 2026)
+
+Question posée : que fait le moteur quand DO et les rubriques écrites divergent ?
+
+- **A (retenue)** : les rubriques écrites (Code des rubriques) priment là où elles sont explicites, DO
+  ailleurs ; chaque écart est classé et soumis.
+- B (écartée) : DO partout ; les écarts sont listés.
+
+Application à chaque entrée :
+
+| Lecture | Réglage courant | État |
+|---|---|---|
+| Explicite (`readingIsExplicit` vrai, `writtenRubricsOption` non nulle) | `writtenRubricsOption` | `provisional` : provisoire, **à valider par le propriétaire** |
+| Non explicite (autre lecture possible, Code muet, ou « à relire ») | `do` | `pending` : **question ouverte**, posée avec une recommandation (voir « Questions ouvertes » ci-dessous) |
+| Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
+
+Aujourd'hui : 28 entrées `provisional` (17 réglées sur une autre option que `do`, 11 sur `do`
+parce que le Code y dit la même chose que DO), 26 `pending`, aucune `decided`. Parmi les 17, trois
+ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
+`commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
+`dedicationFeasts` n'a montré aucun effet à ce jour (à mesurer).
+
+Questions ouvertes (`pending`) : chacune des 16 de la phase 2 a une recommandation, écrite dans ses
+notes (« Recommandation : … »). 11 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
+et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
+`saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
+(confirmer DO, ou l'autre lecture). Les 10 entrées hors de la phase 2 (phases 3 et 5, propres
+locaux) reçoivent options et recommandation dans leur phase. Une recommandation ne tranche rien : le
+réglage reste `do` et l'état `pending` jusqu'à la réponse du propriétaire.
+
+Le propriétaire valide **point par point**, jamais en bloc : une entrée ne passe à `decided` que sur
+une réponse qui la nomme.
+
+Politiques du moteur :
+
+- `current` (par défaut) : le réglage courant de chaque entrée ;
+- `divinum-officium` : l'option `do` partout. Elle mesure la fidélité du port ;
+- `written-rubrics` : `writtenRubricsOption` partout où elle existe, `do` ailleurs.
+
+Chaque écart avec DO qui vient d'un réglage est attribué à sa décision par la comparaison, et compté
+(`decisionDisagreements`, ADR 0008, sections 7.5 et 8.7). Il n'est jamais caché.
+
+## Conventions
+
+### Sources des règles
+
+| Sigle | Source |
+|---|---|
+| CR | Code des rubriques de 1960, numérotation continue : 1-137 rubriques générales, 138-268 bréviaire, 269-530 missel. Numéros de la traduction anglaise de l'aide de DO (`web/www/horas/Help/Rubrics/`), **à vérifier** jusqu'à ce que le propriétaire désigne l'édition latine (Q-E1). Le n. 109 manque dans cette traduction |
+| TAB | `web/www/horas/Help/Rubrics/Tables 1960.txt` |
+| OCC | `web/www/horas/Help/Rubrics/Occurrence table 1960.jpg` (tableau d'occurrence ; « OCC n. 3 » désigne le code 3 d'une case) |
+| CONC | `web/www/horas/Help/Rubrics/Concurrence table 1960.jpg` |
+| VAR | `web/www/horas/Help/Rubrics/Variationes1960.html` |
+| CAL | `web/www/horas/Help/Rubrics/1960calendarium.pdf` |
+| YP | `web/www/horas/Help/Rubrics/yearparts.pdf` |
+
+« CR n. 91 » : numéro du Code. « TAB, note 3 », « CAL, janvier » : autre repère dans la source.
+
+### Fichiers de DO
+
+| Sigle | Fichier |
+|---|---|
+| `hc` | `web/cgi-bin/horas/horascommon.pl` |
+| `pr` | `web/cgi-bin/missa/propers.pl` |
+| `or` | `web/cgi-bin/horas/specials/orationes.pl` |
+| `SS` | `web/cgi-bin/DivinumOfficium/SetupString.pl` |
+| `Date` | `web/cgi-bin/DivinumOfficium/Date.pm` |
+| `Dir` | `web/cgi-bin/DivinumOfficium/Directorium.pm` |
+| `Main` | `web/cgi-bin/DivinumOfficium/Main.pm` |
+| `Transfer` | `web/www/Tabulae/Transfer/` |
+
+Après le fichier : « l. » et des numéros de ligne (lus le 4 décembre 2026, à relire avant chaque
+port) ; sinon une section, une clé ou une description.
+
+### Sortes
+
+- `disagreement` : DO et une lecture des rubriques divergent : au moins deux options, testées dans les deux sens.
+- `confirmation` : DO semble suivre la règle : le propriétaire confirme ; une option, testée.
+- `display` : choix d'affichage.
+- `latent` : désaccord possible, sans cas en 2020-2050.
+
+Nombre d'options (ADR 0008, section 7.1) : au moins deux pour `disagreement` et `latent` de la phase 2.
+Hors de la phase 2 (phases 3 et 5, hors phase, propres locaux), l'option `do` seule est admise jusqu'à
+la phase de l'entrée : la lecture n'y est pas encore établie. La sorte `disagreement` d'une telle entrée
+est alors provisoire : elle se confirme dans sa phase, quand DO et la lecture sont relevés.
+
+### Champs de chaque entrée
+
+Chaque entrée est une section `### <id>` avec la même liste de champs, dans le même ordre. Un test
+la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test.
+
+- Sorte, Phase, Groupe : classement de l'entrée. Une entrée hors de la phase 2 n'a pas de point de
+  décision avant sa phase : son réglage n'a pas encore d'effet.
+- Question, Règles citées, Comportement de DO, Lignes de DO, Lecture des rubriques.
+- `readingIsExplicit` : vrai si la règle écrite tranche seule, sans autre lecture possible ni « à
+  relire ».
+- Options : identifiant, libellé, règles. L'option `do` (comportement de DO) existe toujours.
+- `writtenRubricsOption` : lecture proposée des rubriques écrites. Non nulle si et seulement si
+  `readingIsExplicit` est vrai.
+- Réglage courant, État : voir « Politique ».
+- `appliesOn` : jours de 2020-2050 où la règle joue (informatif). `dates` : liste complète ;
+  `examples` : échantillon ; `measured` : nombre attendu, ou « à mesurer ».
+- `disagreesOn` : jours de 2020-2050 où les options divergent. `dates` : la comparaison doit trouver
+  exactement ces jours ; `measured` : elle note le nombre ; `null` : une seule option, ou entrée hors
+  de la phase 2.
+- Notes.
+
+### Modifier ce registre
+
+- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État » (`decided`, date,
+  note), la ligne de [calendrier.md](calendrier.md), l'entrée de `decision-register.ts`, puis relancer
+  la comparaison et justifier le diff des nombres attendus au commit.
+- Question nouvelle : ajouter une section avec tous les champs. Lecture explicite : `provisional`,
+  réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`, avec une recommandation dans ses
+  notes (dans sa phase pour une entrée hors de la phase 2). La signaler au propriétaire.
+- Ne jamais y recopier un texte liturgique ni un passage du Code.
+
+## Vue d'ensemble
+
+| Entrée | Sorte | Phase | Réglage courant | État | Jours où les options divergent |
+|---|---|---|---|---|---|
+| [`massPrecedenceRanks`](#massprecedenceranks) | `disagreement` | `2` | `office-ranks` | `provisional` | 1 |
+| [`holyNameSundayJanuary5Commemoration`](#holynamesundayjanuary5commemoration) | `disagreement` | `2` | `do` | `pending` | 5 |
+| [`saturdayJanuary12Office`](#saturdayjanuary12office) | `disagreement` | `2` | `saturday-office` | `provisional` | 4 |
+| [`saturdayOfOurLadyInChristmastide`](#saturdayofourladyinchristmastide) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`christmasOctaveSundayCommemoration`](#christmasoctavesundaycommemoration) | `disagreement` | `2` | `do` | `pending` | 12 |
+| [`transferArrivalDayCommemorations`](#transferarrivaldaycommemorations) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`annunciationAndJosephAfterEaster`](#annunciationandjosephaftereaster) | `disagreement` | `2` | `do` | `pending` | 4 |
+| [`holyNamePlacement`](#holynameplacement) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`leapYearFeasts`](#leapyearfeasts) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`twentyThreeSundaysAfterPentecost`](#twentythreesundaysafterpentecost) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`septemberEmberDays`](#septemberemberdays) | `confirmation` | `2` | `do` | `pending` | — |
+| [`holyFamilyJanuary13Sunday`](#holyfamilyjanuary13sunday) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`lordsFeastsList`](#lordsfeastslist) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`lordsFeastOnSundayCommemoration`](#lordsfeastonsundaycommemoration) | `confirmation` | `2` | `do` | `pending` | — |
+| [`carmelOnSaturday`](#carmelonsaturday) | `confirmation` | `2` | `do` | `pending` | — |
+| [`purificationOnPreLentSunday`](#purificationonprelentsunday) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`vigilsOmitted`](#vigilsomitted) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`allSoulsOnSunday`](#allsoulsonsunday) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`immaculateOnAdventSunday`](#immaculateonadventsunday) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`ascensionVigilMassRank`](#ascensionvigilmassrank) | `latent` | `2` | `feast` | `provisional` | 0 |
+| [`saturdayOfficeClass`](#saturdayofficeclass) | `display` | `2` | `do` | `pending` | — |
+| [`seasonCommemoration`](#seasoncommemoration) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`missionSundayCollect`](#missionsundaycollect) | `disagreement` | `2` | `sub-unica` | `provisional` | 31 |
+| [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | `disagreement` | `2` | `privileged` | `provisional` | 8 |
+| [`papalCoronationAnniversary`](#papalcoronationanniversary) | `disagreement` | `2` | `configured` | `provisional` | 34 |
+| [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | à mesurer |
+| [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | `disagreement` | `2` | `two` | `provisional` | 0 |
+| [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | à mesurer |
+| [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | à mesurer |
+| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | à mesurer |
+| [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | à mesurer |
+| [`dataPrefaces`](#dataprefaces) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`prefaceFromCommemoration`](#prefacefromcommemoration) | `disagreement` | `2` | `never` | `provisional` | à mesurer |
+| [`firstClassFeastOnSundayPreface`](#firstclassfeastonsundaypreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`saturdayOfOurLadyChristmastidePreface`](#saturdayofourladychristmastidepreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`palmSundayLastGospel`](#palmsundaylastgospel) | `disagreement` | `2` | `do` | `pending` | 31 |
+| [`pentecostVigilHancIgitur`](#pentecostvigilhancigitur) | `disagreement` | `2` | `do` | `pending` | 31 |
+| [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | à mesurer |
+| [`roseVestments`](#rosevestments) | `display` | `2` | `violet-or-rose` | `provisional` | 62 |
+| [`dayColorSource`](#daycolorsource) | `disagreement` | `2` | `office-and-mass` | `provisional` | à mesurer |
+| [`sacredHeartColor`](#sacredheartcolor) | `confirmation` | `2` | `do` | `provisional` | — |
+| [`dedicationFeasts`](#dedicationfeasts) | `disagreement` | `2` | `all-dedications` | `provisional` | à mesurer |
+| [`nonRubrica1960Condition`](#nonrubrica1960condition) | `confirmation` | `2` | `do` | `pending` | — |
+| [`septemberEmberUnderMatthew`](#septemberemberundermatthew) | `disagreement` | `5` | `do` | `pending` | — |
+| [`sameClassConcurrence`](#sameclassconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
+| [`laurenceVigilSecondVespers`](#laurencevigilsecondvespers) | `confirmation` | `5` | `do` | `pending` | — |
+| [`lordsFeastReplacingSundayConcurrence`](#lordsfeastreplacingsundayconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
+| [`firstClassOctaveDaysConcurrence`](#firstclassoctavedaysconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
+| [`allSoulsFirstVespers`](#allsoulsfirstvespers) | `disagreement` | `5` | `do` | `pending` | — |
+| [`immaculateConceptionVespers`](#immaculateconceptionvespers) | `disagreement` | `5` | `do` | `pending` | — |
+| [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | `display` | `3` | `do` | `pending` | — |
+| [`sungMassCommemorations`](#sungmasscommemorations) | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — |
+| [`condition196WithoutSubject`](#condition196withoutsubject) | `disagreement` | `local` | `do` | `pending` | — |
+| [`passauCommemorations1960`](#passaucommemorations1960) | `disagreement` | `local` | `do` | `pending` | — |
+
+## Calendrier (phase 2)
+
+### massPrecedenceRanks
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Quand les rangs de la messe et de l'office diffèrent, lesquels décident du gagnant de la messe ?
+- Règles citées : CR n. 91
+- Comportement de DO : Rangs du domaine missa pour la messe (repli horas). missa/Latin/Tempora/Quad1-2.txt est à 2.1 (Feria major) sans variante 1960 : Ste Françoise Romaine (IIIe classe) gagne la messe, la férie de Carême gagne l'office.
+- Lignes de DO : `web/www/missa/Latin/Tempora/Quad1-2.txt` l. 4-5
+- Lecture des rubriques : Une férie de Carême (IIIe classe) passe avant une fête de IIIe classe (n. 91, n° 22 avant n° 24) : la messe suit l'office.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Rangs missa pour la messe
+  - `office-ranks` : Rangs horas pour le jour et la messe
+    - Règles : CR n. 91
+- `writtenRubricsOption` : `office-ranks`
+- Réglage courant : `office-ranks`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (1)
+  - Dates : 2049-03-09
+- `disagreesOn` : `dates` (1)
+  - Dates : 2049-03-09
+- Notes : Seul gagnant différent entre domaines sur 342 fichiers aux rangs différents (vérifié).
+
+### holyNameSundayJanuary5Commemoration
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Saint Nom de Jésus un dimanche 5 janvier : faut-il la mémoire de S. Télesphore ?
+- Règles citées : CR n. 17 ; CR n. 111b ; CR n. 111c
+- Comportement de DO : Branche c5 : le saint est ôté un dimanche ; aucune mémoire.
+- Lignes de DO : `hc` l. 379-381
+- Lecture des rubriques : Deux lectures. (1) La fête prend la place du dimanche « avec tous ses droits et privilèges » (n. 17) ; un dimanche de IIe classe n’admet que la mémoire d’une fête de IIe classe (n. 111b) : pas de S. Télesphore, comme DO. (2) Le jour reste une fête de IIe classe : une mémoire ordinaire est admise (n. 111c). Le texte n’exclut aucune des deux.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Aucune mémoire
+  - `commemorate` : Mémoire de Sancti/01-05cc
+    - Règles : CR n. 111c
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `dates` (5)
+  - Dates : 2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05
+- `disagreesOn` : `dates` (5)
+  - Dates : 2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05
+- Notes : Question au propriétaire : do (aucune mémoire) ou commemorate (mémoire de Sancti/01-05cc). Recommandation : do, lecture (1), plus proche du texte de n. 17. Une des deux seules exceptions à l’accord entre l’échelle de DO et n. 91 (vérifié).
+
+### saturdayJanuary12Office
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Samedi 12 janvier quand le 13 est un dimanche : office de la Vierge le samedi, ou férie du 12 ?
+- Règles citées : CR n. 78 ; VAR n. 24 ; CR n. 169 ; CR n. 213 ; CR n. 221a
+- Comportement de DO : La férie Sancti/01-12 (rang 1.8) empêche le samedi de la Vierge (seuil 1.4).
+- Lignes de DO : `hc` l. 423-443 ; `web/www/Tabulae/Kalendaria`, 01-12
+- Lecture des rubriques : Le samedi de la Vierge se dit quand la férie est de IVe classe (n. 78) ; la férie du 12 janvier en est une.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Férie Sancti/01-12
+  - `saturday-office` : Office de la Vierge le samedi
+    - Règles : CR n. 78
+- `writtenRubricsOption` : `saturday-office`
+- Réglage courant : `saturday-office`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (4)
+  - Dates : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12
+- `disagreesOn` : `dates` (4)
+  - Dates : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12
+- Notes : VAR n. 24 et CR n. 213 : quand le Ier dimanche après l’Épiphanie tombe le 13 janvier, le début de la Ire épître aux Corinthiens (Écriture occurrente) se lit le samedi qui précède. L’office de la Vierge le samedi est un office ordinaire (CR n. 169) ; ses deux premières leçons sont de l’Écriture occurrente (CR n. 221a) : il lit donc ce début. Les trois règles s’accordent avec n. 78. Lecture proposée, à valider par le propriétaire comme toute writtenRubricsOption.
+
+### saturdayOfOurLadyInChristmastide
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Les samedis du 2 au 11 janvier, l'office de la Vierge (C10b) se dit-il ?
+- Règles citées : CR n. 78
+- Comportement de DO : Oui : C10b les samedis du 2 au 11 janvier.
+- Lignes de DO : `hc` l. 1722-1729
+- Lecture des rubriques : Féries de IVe classe : le samedi de la Vierge est permis (n. 78).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : C10b
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `examples` (2)
+  - Dates : 2026-01-03, 2026-01-10
+  - Note : Samedis du 2 au 11 janvier, chaque année ; dates en exemple.
+- `disagreesOn` : `null`
+- Notes : —
+
+### christmasOctaveSundayCommemoration
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Dimanche du 29 au 31 décembre : faut-il une mémoire (jour dans l'octave, saint du jour) ?
+- Règles citées : CR n. 69 ; CR n. 108c ; CR n. 111b ; CR n. 112c
+- Comportement de DO : Le saint est remplacé par un fichier vide (NatXX sans .txt) : aucune mémoire. Côté messe, Nat1-0 porte des sections [Commemoratio …] (nisi rubrica 1960).
+- Lignes de DO : `hc` l. 457-463 ; `web/www/missa/Latin/Tempora/Nat1-0.txt` l. 30, 59, 71
+- Lecture des rubriques : Lecture à préciser : mémoire du jour dans l'octave, sans le saint (n. 112c pourrait l'exclure comme « mémoire du temps »).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Aucune mémoire
+  - `octave-day` : Mémoire du jour dans l'octave (lecture à préciser)
+    - Règles : CR n. 108c
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `dates` (12)
+  - Dates : 2023-12-31, 2024-12-29, 2028-12-31, 2029-12-30, 2030-12-29, 2034-12-31, 2035-12-30, 2040-12-30,
+    2041-12-29, 2045-12-31, 2046-12-30, 2047-12-29
+- `disagreesOn` : `dates` (12)
+  - Dates : 2023-12-31, 2024-12-29, 2028-12-31, 2029-12-30, 2030-12-29, 2034-12-31, 2035-12-30, 2040-12-30,
+    2041-12-29, 2045-12-31, 2046-12-30, 2047-12-29
+- Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (aucune mémoire) ou octave-day (mémoire du jour dans l'octave). Recommandation : do. N. 112c pourrait exclure cette mémoire comme « mémoire du temps », et la lecture octave-day reste à préciser ; la politique A garde DO là où le Code n'est pas explicite.
+
+### transferArrivalDayCommemorations
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Le jour où arrive une fête transférée, ses commémoraisons propres sont-elles effacées ?
+- Règles citées : CR n. 108 ; CR n. 111a
+- Comportement de DO : La valeur du transfert remplace les commémoraisons du jour d'arrivée (S. François de Paule omis le 2 avril).
+- Lignes de DO : `hc` l. 201-421
+- Lecture des rubriques : Sous une fête de Ire classe, seules les mémoires privilégiées restent (n. 111a) : même issue.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Commémoraisons effacées
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (2)
+  - Dates : 2035-04-02, 2046-04-02
+- `disagreesOn` : `null`
+- Notes : —
+
+### annunciationAndJosephAfterEaster
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : S. Joseph et l'Annonciation tous deux reportés après Pâques : dans quel ordre ?
+- Règles citées : CR n. 96a ; CR n. 97 ; CR n. 98
+- Comportement de DO : Annonciation le lundi 2 avril, S. Joseph le mardi 3.
+- Lignes de DO : `Transfer/325.txt` l. 7-9
+- Lecture des rubriques : (1) Quand l'Annonciation est transférée après Pâques, sa place propre est le lundi après le dimanche in Albis (n. 96a) ; S. Joseph va alors au jour libre suivant (n. 96), le mardi. DO suit cette lecture. (2) Quand plusieurs fêtes de Ire classe qui tombent à des jours successifs doivent être transférées, elles suivent l'ordre du tableau de n. 91 ; à fêtes égales, l'office empêché le premier passe avant (n. 98). Ici, les deux fêtes tombent le 19 et le 25 mars : ces jours ne se suivent pas. N. 98 ne s'appliquerait donc que par extension. Étendu à ce cas, il ferait passer S. Joseph d'abord : les deux fêtes sont au même rang du tableau (n° 11, fêtes de Ire classe de l'Église universelle), et S. Joseph est empêché le premier (19 mars).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Annonciation lundi, S. Joseph mardi
+    - Règles : CR n. 96a
+  - `joseph-first` : S. Joseph lundi, Annonciation mardi
+    - Règles : CR n. 98
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `dates` (4)
+  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
+- `disagreesOn` : `dates` (4)
+  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
+- Notes : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO), ou n. 98 étendu à deux fêtes qui ne tombent pas à des jours successifs (office empêché le premier ; option joseph-first) ? Recommandation : do. N. 96a vise ce cas à la lettre ; n. 98 ne s'y appliquerait que par extension ; DO suit n. 96a. Une recommandation ne tranche rien : readingIsExplicit, writtenRubricsOption, réglage et état ne changent que sur sa réponse. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu. Corrigé le même jour (seconde relecture) : n. 98 était rendu comme s'il visait toute fête transférée à des jours successifs ; il vise des fêtes qui tombent à des jours successifs.
+
+### holyNamePlacement
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Le Saint Nom de Jésus se place-t-il au dimanche du 2 au 5 janvier, sinon au 2 janvier (ligne 01-00 du calendrier) ?
+- Règles citées : CR n. 17a ; CAL, janvier
+- Comportement de DO : Tempora/Nat2-0 placé au 2, 3, 4 ou 5 janvier selon la lettre dominicale ; la ligne 01-00 n'est pas lue en 1960.
+- Lignes de DO : `Transfer/a.txt à g.txt` l. 2
+- Lecture des rubriques : Même règle (n. 17a).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Dimanche du 2 au 5 janvier, sinon le 2
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : Chaque année.
+- `disagreesOn` : `null`
+- Notes : Répond à la question déjà ouverte sur 01-00 (docs/calendrier.md).
+
+### leapYearFeasts
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Année bissextile : le 24 février est-il doublé, S. Matthias le 25 ?
+- Règles citées : CAL, février ; TAB, bissextile
+- Comportement de DO : Clé du sanctoral par get_sday : 24 février doublé, S. Matthias le 25.
+- Lignes de DO : `Date` l. 254-271
+- Lecture des rubriques : Même règle (calendrier de 1960).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : S. Matthias le 25 février
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (8)
+  - Note : 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048.
+- `disagreesOn` : `null`
+- Notes : —
+
+### twentyThreeSundaysAfterPentecost
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Année à 23 dimanches après la Pentecôte : le XXIIIe est-il omis, le XXIVe dit en dernier ?
+- Règles citées : CR n. 18
+- Comportement de DO : Le XXIIIe est omis ; le XXIVe est toujours le dernier.
+- Lignes de DO : `Date` l. 69-71
+- Lecture des rubriques : Le XXIVe dimanche est toujours le dernier (n. 18).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : XXIIIe omis
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (1)
+  - Note : 2038.
+- `disagreesOn` : `null`
+- Notes : —
+
+### septemberEmberDays
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Quatre-Temps de septembre : semaine après le IIIe dimanche de septembre (mercredi du 18 au 24) ?
+- Règles citées : YP, p. LV ; CR n. 19
+- Comportement de DO : Semaine 093 de monthday.
+- Lignes de DO : `Date` l. 195-250
+- Lecture des rubriques : Même date (YP, missel anglais). À confirmer sur le missel de référence.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Semaine 093
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : Chaque année ; exemple 2026-09-23.
+- `disagreesOn` : `null`
+- Notes : Réponses possibles : confirmer DO (option do : mercredi du 18 au 24 septembre) ; ou une autre date, si le missel de référence en donne une (aucune n'est relevée à ce jour). Recommandation : confirmer DO. YP donne la même date, et DO compte en 1960 le premier dimanche de septembre comme n. 19 (du 1er au 7 : `Date` l. 210-211, style moderne pour « 196 », `SS` l. 885). À revoir avec le missel de référence (question de la spécification).
+
+### holyFamilyJanuary13Sunday
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : 13 janvier un dimanche : Sainte Famille sans mémoire du Baptême ni du dimanche ?
+- Règles citées : CR n. 17b ; CR n. 112a ; VAR n. 24
+- Comportement de DO : Règle « No Sunday commemoratio » : aucune mémoire.
+- Lignes de DO : `hc` l. 1799-1802
+- Lecture des rubriques : Même issue (VAR n. 24).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Sainte Famille sans mémoire
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (4)
+  - Dates : 2030-01-13, 2036-01-13, 2041-01-13, 2047-01-13
+- `disagreesOn` : `null`
+- Notes : Seule rencontre réelle de deux numéros égaux de n. 91 (Sainte Famille mobile, Baptême fixe).
+
+### lordsFeastsList
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Quelles fêtes sont des « fêtes du Seigneur » ?
+- Règles citées : CR n. 16a ; CR n. 17 ; CR n. 37c ; CR n. 112a ; CR n. 112b ; VAR n. 45a ; VAR n. 60
+- Comportement de DO : Marque « Festum Domini » dans [Rule], par domaine. Office : Sancti/01-00, 01-06, 01-13, 02-02, 07-01, 08-06, 09-14, 10-DU, 11-09, 11-18, dédicaces locales, Tempora/Epi1-0, Nat2-0, Nat2-0r, Pent02-5. La messe n'a pas 01-06, 01-13 ni le temporal. Ni Trinité, ni Fête-Dieu, ni Ascension.
+- Lignes de DO : `web/www/horas/Latin et web/www/missa/Latin`, [Rule], recherche de « Festum Domini »
+- Lecture des rubriques : Le Code ne donne pas de liste. Indices : n. 17 (fêtes placées le dimanche), VAR n. 45a (Purification), VAR n. 60 (Dédicace). La liste unique (celle de l’office) est une donnée de DO, pas une règle écrite.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Marques de DO par domaine
+  - `single-list` : Liste unique (celle de l'office), dédicaces comprises
+    - Règles : VAR n. 60
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (0)
+  - Note : Aucun effet mesuré sur le gagnant ; à remesurer par la comparaison.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Selon le point de décision (branche b2, exclusions de n. 112a-b) ; aucun gagnant changé (mesure de conception).
+- Notes : Question au propriétaire : do (marques de DO par domaine) ou single-list. Recommandation : do (le Code est muet ; aucun effet mesuré sur le gagnant). Lié à dedicationFeasts.
+
+### lordsFeastOnSundayCommemoration
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Fête du Seigneur de IIe classe un dimanche (6 août, 9 novembre) : la commémoraison de IIIe classe tombe-t-elle ?
+- Règles citées : CR n. 16a ; CR n. 111b
+- Comportement de DO : Oui : la table remet le fichier du jour sans sa commémoraison.
+- Lignes de DO : `Transfer/a.txt` l. 20 ; `Transfer/e.txt` l. 42
+- Lecture des rubriques : La fête prend les droits du dimanche (n. 16a) ; un dimanche n'admet pas cette mémoire (n. 111b). Lecture supposée.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Commémoraison ôtée
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `dates` (8)
+  - Dates : 2023-08-06, 2028-08-06, 2034-08-06, 2045-08-06, 2025-11-09, 2031-11-09, 2036-11-09, 2042-11-09
+- `disagreesOn` : `null`
+- Notes : Transfert T7. Réponses possibles : confirmer DO (option do : la mémoire de IIIe classe tombe) ; ou la garder, en traitant le jour comme une autre fête de IIe classe (n. 111c), comme la lecture (2) de holyNameSundayJanuary5Commemoration. Recommandation : confirmer DO. La fête prend la place du dimanche avec ses droits (n. 16a), et un dimanche de IIe classe n'admet que la mémoire d'une fête de IIe classe (n. 111b) ; même sens que la recommandation de holyNameSundayJanuary5Commemoration. La lecture reste « supposée » : aucun texte ne nomme ce cas.
+
+### carmelOnSaturday
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : 16 juillet un samedi : office de la Vierge le samedi avec l'oraison de la fête (07-16sab) ? Et quelle messe ?
+- Règles citées : CR n. 78 ; CR n. 112d
+- Comportement de DO : 07-16sab à l'office ; ce fichier n'existe que dans horas : la messe retombe sur le fichier de l'office (repli).
+- Lignes de DO : `Transfer/b.txt` l. 19 ; `hc` l. 2003
+- Lecture des rubriques : Règle non trouvée dans le Code (peut-être n. 91, n° 27). À confirmer.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : 07-16sab, messe par repli
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `dates` (5)
+  - Dates : 2022-07-16, 2033-07-16, 2039-07-16, 2044-07-16, 2050-07-16
+- `disagreesOn` : `null`
+- Notes : Transfert T8. Réponses possibles : confirmer DO (option do : 07-16sab, office de la Vierge le samedi avec l'oraison du 16 juillet, messe par repli) ; ou l'office de la Vierge le samedi sans l'oraison du 16 juillet, que n. 112d semble exclure (même Vierge implorée), avec la messe de la Vierge le samedi. Recommandation : confirmer DO jusqu'à la lecture du bréviaire et du missel de référence : aucune règle du Code n'est trouvée pour ce cas, et la politique A garde DO là où le Code n'est pas explicite. La messe par repli sera relue à la composition des propres (P13).
+
+### purificationOnPreLentSunday
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Purification un dimanche de Septuagésime à Quinquagésime : la fête est-elle gardée (variante 02-02-quadp) ?
+- Règles citées : CR n. 16a
+- Comportement de DO : Fichier 02-02-quadp le jour même.
+- Lignes de DO : `Transfer/323.txt` l. 10 ; `Transfer/330.txt` l. 5 ; `Transfer/406.txt` l. 5
+- Lecture des rubriques : Fête du Seigneur de IIe classe : elle remplace le dimanche de IIe classe (n. 16a).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Fête gardée (02-02-quadp)
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (2)
+  - Dates : 2042-02-02, 2048-02-02
+- `disagreesOn` : `null`
+- Notes : Transfert T10.
+
+### vigilsOmitted
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Vigile qui tombe un dimanche (hors Noël) : omise ?
+- Règles citées : CR n. 33
+- Comportement de DO : Vigile omise. Les tables ôtent celles du 23 juin et du 14 août ; la branche c3 du code ôte celles du 28 juin et du 9 août (les tables n'ont pas tous les cas).
+- Lignes de DO : `hc` l. 373-375 ; `Transfer/f.txt` l. 11 ; `Transfer/b.txt` l. 27
+- Lecture des rubriques : Même règle (n. 33).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Vigile omise
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (19)
+  - Dates : 2020-06-28, 2020-08-09, 2022-08-14, 2024-06-23, 2026-06-28, 2026-08-09, 2030-06-23, 2033-08-14,
+    2037-06-28, 2037-08-09, 2039-08-14, 2041-06-23, 2043-06-28, 2043-08-09, 2044-08-14, 2047-06-23,
+    2048-06-28, 2048-08-09, 2050-08-14
+  - Note : 10 jours par la branche c3 (28 juin, 9 août), 9 par les tables (23 juin : `f.txt` l. 11 ; 14 août : `b.txt` l. 27). Corrigé le 9 décembre 2026 : le nombre 10 ne comptait que la branche c3.
+- `disagreesOn` : `null`
+- Notes : —
+
+### allSoulsOnSunday
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Défunts un dimanche : le dimanche est-il gardé et les Défunts reportés au lundi 3 novembre (trois messes) ?
+- Règles citées : CR n. 16b ; CR n. 91 ; CR n. 96b
+- Comportement de DO : 11-03=11-03sec ; la ligne 11-02=11-02oct est sans effet.
+- Lignes de DO : `Transfer/e.txt` l. 34, 38
+- Lecture des rubriques : Même issue : le dimanche de IIe classe passe avant les Défunts (n. 16b), reportés au lundi (n. 96b).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Dimanche gardé, Défunts le 3
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (4)
+  - Dates : 2025-11-02, 2031-11-02, 2036-11-02, 2042-11-02
+- `disagreesOn` : `null`
+- Notes : Transfert T9 ; inversion latente n° 6 réglée par lui.
+
+### immaculateOnAdventSunday
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : 8 décembre un dimanche : l'Immaculée Conception l'emporte-t-elle sur le IIe dimanche de l'Avent ?
+- Règles citées : CR n. 15
+- Comportement de DO : Branche propre : sanctoral.
+- Lignes de DO : `hc` l. 494-496
+- Lecture des rubriques : Exception écrite au n. 15 (second alinéa).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Immaculée Conception
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (4)
+  - Dates : 2024-12-08, 2030-12-08, 2041-12-08, 2047-12-08
+- `disagreesOn` : `null`
+- Notes : La mémoire du dimanche et les Vêpres relèvent de immaculateConceptionVespers (phase 5).
+
+### ascensionVigilMassRank
+
+- Sorte : `latent`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Messe : la vigile de l'Ascension (rang 5 dans missa) contre une fête de IIe classe un 11 ou 31 mai, qui l'emporte ?
+- Règles citées : CR n. 91
+- Comportement de DO : Égalité de rang 5 : le temporal (la vigile) gagne.
+- Lignes de DO : `web/www/missa/Latin/Tempora/Pasc5-3.txt`, [Rank]
+- Lecture des rubriques : Une fête de IIe classe de l'Église universelle (n° 16) passe avant une vigile de IIe classe (n° 21).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Vigile (temporal à égalité)
+  - `feast` : Fête de IIe classe
+    - Règles : CR n. 91
+- `writtenRubricsOption` : `feast`
+- Réglage courant : `feast`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (0)
+  - Note : Aucun cas ; années à lister par le test des inversions latentes (1583-4099).
+- `disagreesOn` : `dates` (0)
+  - Dates : aucune
+  - Note : Latente : aucun jour en 2020-2050.
+- Notes : Inversion latente n° 7.
+
+### saturdayOfficeClass
+
+- Sorte : `display`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Quelle classe afficher pour l'office de la Vierge le samedi (n. 91, n° 27) ?
+- Règles citées : CR n. 91
+- Comportement de DO : Rang 1.3, libellé de IVe classe.
+- Lignes de DO : `hc` l. 423-443, 2039
+- Lecture des rubriques : Le Code ne la dit pas (n° 27 sous l'en-tête de la IIIe classe dans le tableau). Sans effet sur le nombre de mémoires (n. 111d).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : IVe classe (libellé de DO)
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (359)
+- `disagreesOn` : `null`
+- Notes : Affichage seulement. Réponses possibles : confirmer le libellé de DO (option do : IVe classe) ; ou afficher la IIIe classe, d'après la place du n° 27 sous l'en-tête de la IIIe classe du tableau de n. 91. Recommandation : confirmer DO jusqu'à la lecture du bréviaire de référence : aucun numéro du Code ne nomme la classe de cet office, seul l'affichage change, et la politique A garde DO là où le Code n'est pas explicite.
+
+### seasonCommemoration
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `calendar`
+- Question : Quelles mémoires sont « du temps » (à placer en tête, ou exclues par n. 112c) ?
+- Règles citées : CR n. 81 ; CR n. 112c ; CR n. 113
+- Comportement de DO : La mémoire du temporal vient en tête quand elle est retenue ; DO ne définit pas la notion.
+- Lignes de DO : `hc` l. 516-548
+- Lecture des rubriques : Le Code ne la définit pas. Lecture probable : dimanche, féries de l'Avent, du Carême et de la Passion, Quatre-Temps, jours dans l'octave de Noël (supposé). Les grandes litanies n'en sont pas (n. 81).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Comportement de DO
+  - `listed-season-days` : Liste lue ci-dessus, à valider
+    - Règles : CR n. 113
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : À mesurer par la comparaison (26 jours où @commemoentries a deux entrées dont une du temps).
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Environ 26 jours où @commemoentries a deux entrées dont une du temps.
+- Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. À revoir avec la mesure du lot P15 (environ 26 jours).
+
+## Commémoraisons (phase 2)
+
+### missionSundayCollect
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Dimanche des Missions (avant-dernier d'octobre) : comment dire l'oraison pour la Propagation de la foi ?
+- Règles citées : CR n. 111b ; CR n. 444 ; CR n. 445 ; CR n. 446 ; CR n. 453
+- Comportement de DO : Messe seulement. Mémoire de la Propagation (Tempora/10-DUP) les dimanches du 18 au 24 octobre, sans conclusion propre ; perdue le 18 quand S. Luc est inséré d’abord (limite de setcc). Quand le 20 octobre est un dimanche, Transfer/f.txt l. 22 met Commune/Propaganda à la place du sanctoral du 20 : messe du dimanche, mémoire de Commune/Propaganda (vérifié : 2024, 2030, 2041, 2047 ; jamais gagnant).
+- Lignes de DO : `pr` l. 324, 445-457 ; `Transfer/f.txt` l. 22
+- Lecture des rubriques : Oraison pour la Propagation de la foi jointe sous une seule conclusion à celle de la messe, chaque avant-dernier dimanche d’octobre (n. 453), comptée avec elle (n. 446) : une mémoire reste admise (n. 111b). L’exception des n° 1, 2, 3 et 8 de n. 91 ne joue jamais ce dimanche.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Comportement de DO
+  - `sub-unica` : Oraison jointe sub unica chaque dimanche des Missions
+    - Règles : CR n. 453
+- `writtenRubricsOption` : `sub-unica`
+- Réglage courant : `sub-unica`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (31)
+  - Dates : 2020-10-18, 2021-10-24, 2022-10-23, 2023-10-22, 2024-10-20, 2025-10-19, 2026-10-18, 2027-10-24,
+    2028-10-22, 2029-10-21, 2030-10-20, 2031-10-19, 2032-10-24, 2033-10-23, 2034-10-22, 2035-10-21,
+    2036-10-19, 2037-10-18, 2038-10-24, 2039-10-23, 2040-10-21, 2041-10-20, 2042-10-19, 2043-10-18,
+    2044-10-23, 2045-10-22, 2046-10-21, 2047-10-20, 2048-10-18, 2049-10-24, 2050-10-23
+- `disagreesOn` : `dates` (31)
+  - Dates : 2020-10-18, 2021-10-24, 2022-10-23, 2023-10-22, 2024-10-20, 2025-10-19, 2026-10-18, 2027-10-24,
+    2028-10-22, 2029-10-21, 2030-10-20, 2031-10-19, 2032-10-24, 2033-10-23, 2034-10-22, 2035-10-21,
+    2036-10-19, 2037-10-18, 2038-10-24, 2039-10-23, 2040-10-21, 2041-10-20, 2042-10-19, 2043-10-18,
+    2044-10-23, 2045-10-22, 2046-10-21, 2047-10-20, 2048-10-18, 2049-10-24, 2050-10-23
+  - Note : Chaque dimanche du 18 au 24 octobre (avant-dernier dimanche d’octobre).
+- Notes : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul).
+
+### rogationsGreaterLitanies
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Grandes litanies (25 avril) quand la messe de S. Marc n'est pas dite : faut-il la mémoire des Rogations ?
+- Règles citées : CR n. 80 ; CR n. 81 ; CR n. 108f ; CR n. 111a ; CR n. 111b
+- Comportement de DO : « Pro rogationibus » n'existe que dans le fichier de S. Marc : dit seulement quand Sancti/04-25 gagne la messe.
+- Lignes de DO : `web/www/missa/Latin/Sancti/04-25.txt` l. 28, 56, 68 ; `pr` l. 323
+- Lecture des rubriques : Mémoire privilégiée à la messe, même un dimanche ou quand S. Marc est empêché ; mardi de Pâques si les litanies sont transférées.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Seulement si S. Marc est dit
+  - `privileged` : Mémoire privilégiée chaque fois
+    - Règles : CR n. 108f
+- `writtenRubricsOption` : `privileged`
+- Réglage courant : `privileged`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : Chaque 25 avril (mardi de Pâques si Pâques ou le lundi de Pâques tombe le 25).
+- `disagreesOn` : `dates` (8)
+  - Dates : 2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25
+- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement).
+
+### papalCoronationAnniversary
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ?
+- Règles citées : CR n. 449 ; CR n. 450 ; CR n. 91
+- Comportement de DO : Chaque 18 mai, sans aucun test du jour ; « N. » gardé ; oraison sub unica avant les commémoraisons, hors setcc. Dite aussi les 18 mai qui sont l’Ascension (2023, 2034, 2045 ; vérifié par l’oracle).
+- Lignes de DO : `Dir` l. 295-299 ; `pr` l. 249-255
+- Lecture des rubriques : Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91) ; renvoyée alors au premier jour suivant non empêché (n. 450). En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai. Pas d’autre empêchement un 18 mai.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Chaque 18 mai, « N. », sans test du jour
+  - `may-18-with-impediments` : 18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au jour libre suivant
+    - Règles : CR n. 449 ; CR n. 450
+  - `configured` : Date et nom fournis par réglage, omise sans réglage ; empêchement et renvoi comme ci-dessus
+    - Règles : CR n. 449 ; CR n. 450
+- `writtenRubricsOption` : `configured`
+- Réglage courant : `configured`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `dates` (31)
+  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2024-05-18, 2025-05-18, 2026-05-18, 2027-05-18,
+    2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18, 2035-05-18,
+    2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18, 2042-05-18, 2043-05-18,
+    2044-05-18, 2045-05-18, 2046-05-18, 2047-05-18, 2048-05-18, 2049-05-18, 2050-05-18
+  - Note : Chaque 18 mai chez DO.
+- `disagreesOn` : `dates` (34)
+  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2023-05-19, 2024-05-18, 2025-05-18, 2026-05-18,
+    2027-05-18, 2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18,
+    2034-05-19, 2035-05-18, 2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18,
+    2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
+    2049-05-18, 2050-05-18
+  - Note : Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
+- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue).
+
+### commemorationOrder
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Dans quel ordre dire plusieurs commémoraisons ?
+- Règles citées : CR n. 113 ; CR n. 114
+- Comportement de DO : Messe : clés de setcc (dimanche 10, saint 30 + 8 − rang, octave 40, férie majeure 50, vigile 60, simple 80, Propagation 99 ; Comkey=), tri en chaînes. Laudes : 10000 − rang × 1000 + indice.
+- Lignes de DO : `pr` l. 379-431 ; `or` l. 591-601
+- Lecture des rubriques : Mémoire du temps d'abord, puis l'ordre du tableau des préséances ; l'excédent est omis (n. 113-114).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Clés de DO
+  - `precedence-table` : Mémoire du temps, puis ordre de n. 91
+    - Règles : CR n. 113
+- `writtenRubricsOption` : `precedence-table`
+- Réglage courant : `precedence-table`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Mesuré par la comparaison.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Mesuré par la comparaison.
+- Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction).
+
+### commemorationCountLowerClasses
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Jours de IIIe et IVe classe : combien de commémoraisons au plus, deux ou trois ?
+- Règles citées : CR n. 111d
+- Comportement de DO : Plafond de 3 à la messe ; pas de limite codée à l'office pour ces classes.
+- Lignes de DO : `pr` l. 400
+- Lecture des rubriques : Deux au plus (n. 111d).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Plafond 3
+  - `two` : Plafond 2
+    - Règles : CR n. 111d
+- `writtenRubricsOption` : `two`
+- Réglage courant : `two`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (0)
+  - Note : Jamais 3 observées en 2020-2050 (Laudes et messe 1).
+- `disagreesOn` : `measured` (0)
+  - Note : Jamais 3 mémoires observées (Laudes, messe 1) : 0 attendu.
+- Notes : —
+
+### massCommemorationLimitChoice
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder ?
+- Règles citées : CR n. 111b ; CR n. 111c ; CR n. 113
+- Comportement de DO : La première insérée reste (sauf du 25 au 31 décembre, nooctnat).
+- Lignes de DO : `pr` l. 391-399 ; `hc` l. 2295
+- Lecture des rubriques : La première selon l'ordre de n. 113 (comme l'office).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Première insérée
+  - `first-by-order` : Première selon n. 113
+    - Règles : CR n. 113
+- `writtenRubricsOption` : `first-by-order`
+- Réglage courant : `first-by-order`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Mesuré par la comparaison (environ 64 jours de IIe classe à deux candidats).
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Environ 64 jours de IIe classe à deux candidats.
+- Notes : —
+
+## Messe (phase 2)
+
+### credoSecondClassFeasts
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Credo aux fêtes de IIe classe du sanctoral ?
+- Règles citées : CR n. 475a ; CR n. 475c ; CR n. 475d ; CR n. 475e ; CR n. 476b
+- Comportement de DO : Credo à toute fête de IIe classe du sanctoral sans « CredoDA » ni « no Credo ».
+- Lignes de DO : `pr` l. 983-1021
+- Lecture des rubriques : Pas de Credo aux fêtes de IIe classe (n. 476b), sauf fêtes du Seigneur et de la Vierge (n. 475c), apôtres et évangélistes, Chaire de S. Pierre, S. Barnabé (n. 475e). Le Credo reste dû le dimanche (n. 475a) et pendant les octaves de Noël, de Pâques et de la Pentecôte, même aux fêtes qui y tombent (n. 475d) : S. Étienne (26 décembre) et les Saints Innocents (28 décembre) le gardent. Relu le 4 décembre 2026 ; n. 475a et 475d ajoutés le 9 décembre 2026.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Credo
+  - `listed-feasts-only` : Credo seulement aux fêtes listées, le dimanche et dans les octaves de Noël, de Pâques et de la Pentecôte
+    - Règles : CR n. 475a ; CR n. 475c ; CR n. 475d ; CR n. 475e ; CR n. 476b
+- `writtenRubricsOption` : `listed-feasts-only`
+- Réglage courant : `listed-feasts-only`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Mesuré par la comparaison ; exemple 2026-08-10.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Fêtes de IIe classe du sanctoral hors n. 475c et 475e, et hors des octaves de n. 475d (ni le 26 ni le 28 décembre) ; exemple 2026-08-10.
+- Notes : Corrigé le 9 décembre 2026 (relecture de P00) : sans n. 475d, l'option écrite ôtait le Credo les 26 et 28 décembre, contre DO (Credo ces jours-là de 2020 à 2050, sortie des prototypes) et contre le Code. Test au lot P12 : Credo le 26 et le 28 décembre sous les deux options.
+
+### credoThirdClassMarianFeasts
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Credo aux fêtes de la Vierge de IIIe classe (11 février, 12 septembre) ?
+- Règles citées : CR n. 476d
+- Comportement de DO : Credo, par la règle Credo et le commun C11.
+- Lignes de DO : `pr` l. 983-1021
+- Lecture des rubriques : Pas de Credo aux fêtes de IIIe classe (n. 476d).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Credo
+  - `no-credo` : Pas de Credo
+    - Règles : CR n. 476d
+- `writtenRubricsOption` : `no-credo`
+- Réglage courant : `no-credo`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Chaque 11 février et 12 septembre où la fête est dite.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : 11 février et 12 septembre quand la fête est dite.
+- Notes : —
+
+### adventPreface
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Préface « de Adventu » à toutes les messes de l'Avent ?
+- Règles citées : CR n. 482 ; CR n. 494b ; CR n. 498
+- Comportement de DO : [Adv] : commune, Trinité le dimanche, puis « (sed rubrica 196) @:Adv_ » : préface de l'Avent partout en 1960.
+- Lignes de DO : `web/www/missa/Latin/Ordo/Prefationes.txt` l. 1-10
+- Lecture des rubriques : Le missel de 1962 n'a pas de préface de l'Avent : Trinité le dimanche, commune en semaine.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Préface de l'Avent
+  - `trinity-or-common` : Trinité le dimanche, commune en semaine
+    - Règles : CR n. 494b
+- `writtenRubricsOption` : `trinity-or-common`
+- Réglage courant : `trinity-or-common`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Tous les jours de l'Avent sans préface propre.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Jours de l’Avent sans préface propre.
+- Notes : —
+
+### dataPrefaces
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Préfaces données par [Rule] (Sacramento, Baptista, Dedicatio) : à garder en 1960 ?
+- Règles citées : CR n. 484-499
+- Comportement de DO : Prefatio= de [Rule] : Fête-Dieu (Sacramento), 24 juin (Baptista), 9 et 18 novembre (Dedicatio).
+- Lignes de DO : `pr` l. 1088-1135
+- Lecture des rubriques : Lecture à préciser : ces préfaces ne figurent pas au missel universel de 1962 (supposé).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Préfaces des données
+  - `ignore-data-prefaces` : Prefatio= ignoré, ordre de DO sans lui (lecture à préciser)
+    - Règles : CR n. 484-499
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Fête-Dieu, 24 juin, 9 et 18 novembre.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Fête-Dieu, 24 juin, 9 et 18 novembre quand la fête est dite.
+- Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (préfaces des données) ou ignore-data-prefaces. Recommandation : do jusqu'à la lecture du missel de référence. Que ces préfaces manquent au missel universel de 1962 reste supposé, et la politique A garde DO là où le Code n'est pas explicite.
+
+### prefaceFromCommemoration
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Si le formulaire du jour n'a pas de préface propre, prend-on celle d'une commémoraison ?
+- Règles citées : CR n. 483
+- Comportement de DO : Oui : préface de la première commémoraison qui en a une.
+- Lignes de DO : `pr` l. 1094-1105
+- Lecture des rubriques : Aucune commémoraison n’apporte sa préface propre (n. 483). Relu le 4 décembre 2026.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Préface de la commémoraison
+  - `never` : Jamais
+    - Règles : CR n. 483
+- `writtenRubricsOption` : `never`
+- Réglage courant : `never`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Exemples : 16 juillet, 24 septembre en férie.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Exemples : 16 juillet, 24 septembre en férie.
+- Notes : —
+
+### firstClassFeastOnSundayPreface
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Fête de Ire classe sans préface propre un dimanche : préface de la Trinité ou commune ?
+- Règles citées : CR n. 482 ; CR n. 494b ; CR n. 498
+- Comportement de DO : Branche « dimanche » de prefatio : Trinité.
+- Lignes de DO : `pr` l. 1088-1135
+- Lecture des rubriques : Lecture à préciser : la préface du dimanche n'appartient qu'à la messe du dimanche.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Trinité
+  - `common` : Commune (lecture à préciser)
+    - Règles : CR n. 494b
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Exemple : 2026-11-01.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Exemple : 2026-11-01.
+- Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (Trinité) ou common (préface commune). Recommandation : do. N. 494b donne la préface de la Trinité comme préface du temps « aux dimanches » de IIe classe, sans dire si cela vaut pour le jour ou pour la seule messe du dimanche ; la lecture common reste à préciser, et la politique A garde DO là où le Code n'est pas explicite.
+
+### saturdayOfOurLadyChristmastidePreface
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Messe de la Vierge le samedi du 2 au 11 janvier : préface de la Vierge, ou de Noël du 2 au 5 janvier ?
+- Règles citées : CR n. 482 ; CR n. 484b ; CR n. 485b ; CR n. 495
+- Comportement de DO : Préface de la Vierge.
+- Lignes de DO : `pr` l. 1088-1135
+- Lecture des rubriques : Une messe à préface propre la garde (n. 482) ; la messe de la Vierge a la sienne (n. 495). Du 7 au 13 janvier, la préface de l’Épiphanie n’est que « du temps » (n. 485b) : elle ne prime pas sur une préface propre, comme DO. Du 2 au 5 janvier, n. 484b dit la préface de Noël « du temps » dans l’octave même aux messes à préface propre, « et du 2 au 5 janvier » : la portée de cette incise est ambiguë.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Vierge
+  - `christmas-january-2-5` : Noël du 2 au 5 janvier, Vierge ensuite (lecture large de n. 484b)
+    - Règles : CR n. 484b
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Samedis du 2 au 12 janvier où la messe de la Vierge est dite.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Samedis du 2 au 5 janvier où la messe de la Vierge est dite.
+- Notes : Corrigé le 4 décembre 2026 : l’ancienne option « Noël ou Épiphanie » lisait mal n. 485b pour le 7 au 12 janvier. Question au propriétaire : do (préface de la Vierge) ou christmas-january-2-5. Recommandation : do. N. 482 garde la préface propre d'une messe ; l'exception de n. 484b n'est sûre que dans l'octave, la portée de l'incise « du 2 au 5 janvier » restant ambiguë ; la politique A garde DO là où le Code n'est pas explicite.
+
+### palmSundayLastGospel
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Dimanche des Rameaux : dernier Évangile ?
+- Règles citées : CR n. 509 ; CR n. 510c
+- Comportement de DO : Pas de dernier Évangile (Quad6-0r : « no Ultima Evangelium »), procession supposée.
+- Lignes de DO : `pr` l. 1212-1213
+- Lecture des rubriques : Les deux cas sont écrits : messe après la bénédiction et la procession, pas de dernier Évangile (n. 510c, comme DO) ; messe sans procession, dernier Évangile propre (n. 509). Le moteur ne sait pas lequel : le choix du cas montré revient au propriétaire.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Aucun
+  - `proper-without-procession` : Dernier Évangile propre (messe sans procession)
+    - Règles : CR n. 509
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : Chaque dimanche des Rameaux.
+- `disagreesOn` : `dates` (31)
+  - Dates : 2020-04-05, 2021-03-28, 2022-04-10, 2023-04-02, 2024-03-24, 2025-04-13, 2026-03-29, 2027-03-21,
+    2028-04-09, 2029-03-25, 2030-04-14, 2031-04-06, 2032-03-21, 2033-04-10, 2034-04-02, 2035-03-18,
+    2036-04-06, 2037-03-29, 2038-04-18, 2039-04-03, 2040-03-25, 2041-04-14, 2042-03-30, 2043-03-22,
+    2044-04-10, 2045-04-02, 2046-03-18, 2047-04-07, 2048-03-29, 2049-04-11, 2050-04-03
+- Notes : Question au propriétaire : do (aucun, messe après la procession, n. 510c) ou proper-without-procession (n. 509). Recommandation : do, le cas de la messe principale. Corrigé le 4 décembre 2026 : l’option propre citait n. 510c au lieu de n. 509.
+
+### pentecostVigilHancIgitur
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Hanc igitur propre de la Pentecôte dès la vigile ?
+- Règles citées : CR n. 501
+- Comportement de DO : hancigitur ne joue que pour Pasc[07] : pas de Hanc igitur propre à la vigile. Le titre de [H-Pent] dit pourtant « à partir de la vigile ».
+- Lignes de DO : `pr` l. 1186-1190 ; `web/www/missa/Latin/Ordo/Prefationes.txt` l. 133-134
+- Lecture des rubriques : Le Code renvoie au propre de chaque messe pour les changements du Hanc igitur (n. 501) ; il ne dit pas la vigile. Le titre de la section de DO indique la vigile. Lecture à faire sur le missel de référence (question de la spécification).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Pas à la vigile
+  - `from-vigil` : Dès la vigile
+    - Règles : CR n. 501
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : Chaque vigile de la Pentecôte.
+- `disagreesOn` : `dates` (31)
+  - Dates : 2020-05-30, 2021-05-22, 2022-06-04, 2023-05-27, 2024-05-18, 2025-06-07, 2026-05-23, 2027-05-15,
+    2028-06-03, 2029-05-19, 2030-06-08, 2031-05-31, 2032-05-15, 2033-06-04, 2034-05-27, 2035-05-12,
+    2036-05-31, 2037-05-23, 2038-06-12, 2039-05-28, 2040-05-19, 2041-06-08, 2042-05-24, 2043-05-16,
+    2044-06-04, 2045-05-27, 2046-05-12, 2047-06-01, 2048-05-23, 2049-06-05, 2050-05-28
+- Notes : Question au propriétaire : do (pas à la vigile) ou from-vigil. Recommandation : do jusqu’à la lecture du missel de référence. Corrigé le 4 décembre 2026 : la règle citée était « VAR Hanc igitur », absente des Variationes ; n. 501 est la règle du Code.
+
+### massNumbersShown
+
+- Sorte : `display`
+- Phase : `2`
+- Groupe : `mass`
+- Question : Jours à plusieurs messes : laquelle montrer par défaut ?
+- Règles citées : —
+- Comportement de DO : Messe 1 par défaut ($missanumber) ; toutes calculées.
+- Lignes de DO : `hc` l. 1757-1760
+- Lecture des rubriques : Choix d'affichage.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Messe 1 montrée, toutes calculées
+  - `choose-per-day` : Choix par jour (Noël, Défunts, Jeudi saint, Quatre-Temps)
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Noël, 2 (ou 3) novembre, Jeudi saint, samedis des Quatre-Temps.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Noël, Défunts (2 ou 3 novembre), Jeudi saint, samedis des Quatre-Temps.
+- Notes : Question au propriétaire : do (messe 1 montrée, toutes calculées) ou choose-per-day. Recommandation : do pour la phase 2. Aucune règle ne désigne la messe à montrer, et toutes restent calculées ; le choix d'une autre messe par jour pourra se poser avec l'écran de l'app (phase 3).
+
+## Couleur (phase 2)
+
+### roseVestments
+
+- Sorte : `display`
+- Phase : `2`
+- Groupe : `color`
+- Question : Gaudete et Laetare : afficher rose, ou « violet ou rose » ?
+- Règles citées : CR n. 131
+- Comportement de DO : deeppink les dimanches III de l'Avent et IV de Carême ; un commentaire dit le rose facultatif.
+- Lignes de DO : `Main` l. 44-48
+- Lecture des rubriques : Le rose est permis (n. 131).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Rose
+  - `violet-or-rose` : « Violet ou rose »
+    - Règles : CR n. 131
+- `writtenRubricsOption` : `violet-or-rose`
+- Réglage courant : `violet-or-rose`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (62)
+- `disagreesOn` : `dates` (62)
+  - Dates : 2020-03-22, 2020-12-13, 2021-03-14, 2021-12-12, 2022-03-27, 2022-12-11, 2023-03-19, 2023-12-17,
+    2024-03-10, 2024-12-15, 2025-03-30, 2025-12-14, 2026-03-15, 2026-12-13, 2027-03-07, 2027-12-12,
+    2028-03-26, 2028-12-17, 2029-03-11, 2029-12-16, 2030-03-31, 2030-12-15, 2031-03-23, 2031-12-14,
+    2032-03-07, 2032-12-12, 2033-03-27, 2033-12-11, 2034-03-19, 2034-12-17, 2035-03-04, 2035-12-16,
+    2036-03-23, 2036-12-14, 2037-03-15, 2037-12-13, 2038-04-04, 2038-12-12, 2039-03-20, 2039-12-11,
+    2040-03-11, 2040-12-16, 2041-03-31, 2041-12-15, 2042-03-16, 2042-12-14, 2043-03-08, 2043-12-13,
+    2044-03-27, 2044-12-11, 2045-03-19, 2045-12-17, 2046-03-04, 2046-12-16, 2047-03-24, 2047-12-15,
+    2048-03-15, 2048-12-13, 2049-03-28, 2049-12-12, 2050-03-20, 2050-12-11
+  - Note : Gaudete et Laetare ; égal aux 62 jours deeppink de DO (vérifié).
+- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose.
+
+### dayColorSource
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `color`
+- Question : Couleur : une par domaine, tirée du titre du gagnant (DO), ou office et messe selon les rubriques, avec leurs parties ?
+- Règles citées : CR n. 88 ; CR n. 119b ; CR n. 122 ; CR n. 126 ; CR n. 130a ; CR n. 130c ; CR n. 132a
+- Comportement de DO : Une couleur par page, tirée du titre du gagnant de ce domaine (liturgical_color). La couleur du jour de DO (ordo) est celle du gagnant de l’office. Rogations : violet à l’office comme à la messe (lundi Pasc5-1r, mardi Pasc5-2). Après correspondance, office et messe de DO diffèrent 4 jours : 2049-03-09 (office violet, Tempora/Quad1-2 ; messe blanche, Sancti/03-09) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche par la coquille « Epiiphaniam » de missa/Latin/Tempora/Epi4-1.txt l. 2).
+- Lignes de DO : `Main` l. 26-58 ; `web/cgi-bin/horas/kalendar/ordo.pl` l. 22-31
+- Lecture des rubriques : Office blanc au temps pascal, messe des Rogations violette (n. 88, 130a) ; Rameaux, Triduum : couleurs par partie (n. 119b, 122, 126, 130c, 132a).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l’office (ordo de DO)
+  - `office-and-mass` : Office et messe selon les rubriques, avec les parties
+    - Règles : CR n. 130a
+- `writtenRubricsOption` : `office-and-mass`
+- Réglage courant : `office-and-mass`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (15)
+  - Note : Rogations : lundi 8, mardi 7 ; plus Rameaux et Triduum pour les parties.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Au moins les 15 jours des Rogations (clé color) ; parties des Rameaux et du Triduum.
+- Notes : Clés comparées : color (horas, couleur de l’office) et mass.\<n>.color (missa). Les 3 février 2020, 2025, 2031, mass.1.color se classe divinum-officium-bug (coquille du titre).
+
+### sacredHeartColor
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `color`
+- Question : Sacré-Cœur : blanc ?
+- Règles citées : CR n. 120a ; CR n. 124a
+- Comportement de DO : Blanc.
+- Lignes de DO : `Main` l. 26-58
+- Lecture des rubriques : Blanc (n. 120a), pas rouge (n. 124a ne vise pas cette fête).
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Blanc
+- `writtenRubricsOption` : `do`
+- Réglage courant : `do`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (31)
+- `disagreesOn` : `null`
+- Notes : —
+
+### dedicationFeasts
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `color`
+- Question : Les dédicaces (commun C8, 9 et 18 novembre) sont-elles des fêtes du Seigneur ?
+- Règles citées : VAR n. 60 ; CR n. 16a ; CR n. 112b ; CR n. 120a
+- Comportement de DO : 11-09 marquée Festum Domini ; 11-18r non marquée en 1960. Couleur blanche dans les deux cas.
+- Lignes de DO : `web/www/horas/Latin/Sancti/11-18r.txt`, [Rule]
+- Lecture des rubriques : VAR n. 60, en tête du commun de la Dédicace (C8) : la fête de la Dédicace est une fête du Seigneur. Le 9 et le 18 novembre prennent ce commun.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Marques de DO
+  - `all-dedications` : Toutes les dédicaces fêtes du Seigneur
+    - Règles : VAR n. 60
+- `writtenRubricsOption` : `all-dedications`
+- Réglage courant : `all-dedications`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (0)
+  - Note : Aucun effet mesuré sur le gagnant ni la couleur.
+- `disagreesOn` : `measured` (à mesurer)
+  - Note : Selon le point de décision ; aucun effet mesuré sur le gagnant ni la couleur.
+- Notes : Correction : désaccord, pas confirmation. Lié à lordsFeastsList.
+
+## Textes (phase 2)
+
+### nonRubrica1960Condition
+
+- Sorte : `confirmation`
+- Phase : `2`
+- Groupe : `text`
+- Question : Condition « non rubrica 1960 » : toujours fausse en 1960 ?
+- Règles citées : —
+- Comportement de DO : Toujours fausse en 1960.
+- Lignes de DO : `SS`, conditions (vero, sequitur)
+- Lecture des rubriques : Sens d'une condition de DO, pas une rubrique. Avec le contexte complet du jour, evaluateCondition rend faux, comme DO.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Fausse
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : 10 clés de textes.
+- `disagreesOn` : `null`
+- Notes : Question déjà ouverte (CLAUDE.md) ; proposer de la clore. Point de décision : lot P13 (conditions des textes). Réponses possibles : confirmer DO et clore (option do : condition toujours fausse en 1960) ; ou la garder ouverte, en lisant la condition selon le jour (ancienne lecture de notre moteur, sans le contexte complet du jour). Recommandation : confirmer DO et clore : avec le contexte complet du jour, notre moteur rend aussi faux.
+
+## Office (phase 5)
+
+### septemberEmberUnderMatthew
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Quatre-Temps de septembre sous S. Matthieu : mémoire à Laudes seulement, ou aussi aux Vêpres ?
+- Règles citées : CR n. 108d ; OCC n. 3 ; VAR n. 37
+- Comportement de DO : En-tête « ad Laudes tantum ».
+- Lignes de DO : `hc` l. 547-548
+- Lecture des rubriques : OCC code 3 : mémoire aux Laudes et aux Vêpres (à relire).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Laudes seulement
+  - `laudes-and-vespers` : Laudes et Vêpres
+    - Règles : OCC n. 3
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (13)
+  - Note : Sans effet sur la clé de Laudes de la phase 2.
+- `disagreesOn` : `null`
+- Notes : Lecture à établir en phase 5, avec la transcription de l’OCC (réponse R3 : depuis les images de l’aide de DO, marquée « à vérifier »). Recommandation : en phase 5, une fois la lecture établie (règle des entrées hors de la phase 2, conventions « Sortes »).
+
+### sameClassConcurrence
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Concurrence de deux jours de même classe : qui a les Vêpres ?
+- Règles citées : CR n. 105
+- Comportement de DO : En 1960, à égalité, le jour qui précède l'emporte.
+- Lignes de DO : `hc` l. 1345-1346
+- Lecture des rubriques : À relire (n. 105).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Jour qui précède
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : À mesurer en phase 5.
+- `disagreesOn` : `null`
+- Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### laurenceVigilSecondVespers
+
+- Sorte : `confirmation`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Vigile de S. Laurent : ses IIes Vêpres sont-elles gardées (les autres vigiles les perdent) ?
+- Règles citées : —
+- Comportement de DO : Les vigiles perdent les IIes Vêpres, sauf S. Laurent (08-09) en 1960.
+- Lignes de DO : `hc` l. 328-330
+- Lecture des rubriques : À établir.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Gardées
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+- `disagreesOn` : `null`
+- Notes : Numéros du Code à relever en phase 5, dans les rubriques du bréviaire (CR n. 138-268, à vérifier) ; un numéro choisi sera une lecture, marquée « à relire ».
+
+### lordsFeastReplacingSundayConcurrence
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Fête du Seigneur de IIe classe qui remplace un dimanche, en concurrence : traitée comme le dimanche ?
+- Règles citées : CR n. 16a ; CR n. 17 ; CR n. 37c ; TAB, note 3
+- Comportement de DO : Non étudié.
+- Lignes de DO : —
+- Lecture des rubriques : Comme le dimanche de IIe classe qu'elle remplace, sans mémoire du dimanche (supposé).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Comportement de DO (à relever)
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+- `disagreesOn` : `null`
+- Notes : Sorte `disagreement` provisoire (comportement de DO non étudié) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### firstClassOctaveDaysConcurrence
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Jours dans les octaves de Ire classe en concurrence (samedi in Albis, samedi de Pentecôte) ?
+- Règles citées : CR n. 13 ; CR n. 76c ; CR n. 77 ; CR n. 105
+- Comportement de DO : Non étudié.
+- Lignes de DO : —
+- Lecture des rubriques : Pas de ligne pour eux dans CONC ; rubriques propres du bréviaire non vues.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Comportement de DO (à relever)
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+- `disagreesOn` : `null`
+- Notes : Sorte `disagreement` provisoire (comportement de DO non étudié) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### allSoulsFirstVespers
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Défunts : l'office commence-t-il à Matines (sans Ires Vêpres) ?
+- Règles citées : —
+- Comportement de DO : En 1960, les Défunts commencent à Matines ; le code le marque d'un doute (« ??? »).
+- Lignes de DO : `hc` l. 307-311
+- Lecture des rubriques : À établir.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : À Matines
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+- `disagreesOn` : `null`
+- Notes : Numéros du Code à relever en phase 5, dans les rubriques du bréviaire (CR n. 138-268, à vérifier) ; un numéro choisi sera une lecture, marquée « à relire ». Sorte `disagreement` provisoire (lecture à établir) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### immaculateConceptionVespers
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Immaculée Conception et IIe dimanche de l'Avent : concurrence et mémoire aux Vêpres ?
+- Règles citées : CR n. 15 ; CR n. 104 ; CR n. 105 ; CR n. 112a
+- Comportement de DO : Branches de concurrence propres (« Rubr. 1960 n. 105 », « nn. 104, 112 a » dans le code).
+- Lignes de DO : `hc` l. 495, 1213-1214, 1234-1235
+- Lecture des rubriques : À relire avec n. 104-105.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Comportement de DO
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `examples` (1)
+  - Dates : 2025-12-07
+- `disagreesOn` : `null`
+- Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+## Affichage (phase 3)
+
+### laudesOnlyCommemorationsDisplay
+
+- Sorte : `display`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Comment montrer une mémoire « ad Laudes tantum » à l'écran ?
+- Règles citées : —
+- Comportement de DO : En-tête « Commemoratio ad Laudes tantum ».
+- Lignes de DO : `hc` l. 547-548
+- Lecture des rubriques : Choix d'affichage.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : En-tête de DO
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (13)
+- `disagreesOn` : `null`
+- Notes : —
+
+## Hors phase
+
+### sungMassCommemorations
+
+- Sorte : `disagreement`
+- Phase : `out-of-phase`
+- Groupe : `out-of-phase`
+- Question : Messe chantée : quelles commémoraisons ?
+- Règles citées : CR n. 111a ; CR n. 434
+- Comportement de DO : Avec $solemn en 1960, toute commémoraison est ôtée (sauf dimanche particulier).
+- Lignes de DO : `pr` l. 257-258
+- Lecture des rubriques : Seules les mémoires privilégiées restent.
+- `readingIsExplicit` : `true`
+- Options :
+  - `do` : Toutes ôtées
+  - `privileged-only` : Seulement les privilégiées
+    - Règles : CR n. 434
+- `writtenRubricsOption` : `privileged-only`
+- Réglage courant : `privileged-only`
+- État : `provisional` (provisoire, à valider par le propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Messe basse seulement en phase 2.
+- `disagreesOn` : `null`
+- Notes : —
+
+## Propres locaux
+
+### condition196WithoutSubject
+
+- Sorte : `disagreement`
+- Phase : `local`
+- Groupe : `local`
+- Question : Sens de la condition « (196) » sans sujet (horas/Sancti/Brasilia/07-09-ReginaPacis) ?
+- Règles citées : —
+- Comportement de DO : Évaluée par SetupString ; écart classé vigilia-bug sur [Rank] en phase 1.
+- Lignes de DO : `web/www/horas/Latin/Sancti/Brasilia/07-09-ReginaPacis.txt`, [Rank]
+- Lecture des rubriques : Sens d'une condition de DO, pas une rubrique.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Comme DO
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Propre local, hors calendrier général.
+- `disagreesOn` : `null`
+- Notes : Question déjà ouverte (CLAUDE.md).
+
+### passauCommemorations1960
+
+- Sorte : `disagreement`
+- Phase : `local`
+- Groupe : `local`
+- Question : Les commémoraisons de Tempora/Bavaria/Passaviensis (Nat1-0, Nat29 à Nat31) s'appliquent-elles en 1960 ?
+- Règles citées : —
+- Comportement de DO : Gardées.
+- Lignes de DO : `web/www/horas/Latin/Tempora/Bavaria/Passaviensis/Nat1-0.txt, Nat29.txt, Nat30.txt, Nat31.txt`, [Commemoratio…] ; `web/www/Tabulae/Tempora/Passaviensis.txt`, 6 lignes valables pour 1960
+- Lecture des rubriques : Propre local : au propriétaire.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Gardées
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (à mesurer)
+  - Note : Propre local, hors calendrier général.
+- `disagreesOn` : `null`
+- Notes : Question déjà ouverte (CLAUDE.md).

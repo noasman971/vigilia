@@ -44,6 +44,19 @@ describe('computeContentFingerprint', () => {
     );
   });
 
+  test('un remplacement du temporal change l’empreinte', () => {
+    const database = writeContentDatabase(':memory:', {
+      texts: TEXTS,
+      calendarEntries: CALENDAR,
+      temporalSubstitutions: [{ fromFile: 'Tempora/Fict1-0', toFile: 'Tempora/Fict1-0r' }],
+    });
+    openDatabases.push(database);
+    const withSubstitution = computeContentFingerprint(database);
+    expect(withSubstitution).not.toBe(computeContentFingerprint(openDatabase(TEXTS)));
+    database.prepare("UPDATE temporal_substitutions SET to_file = 'Tempora/Fict1-0s'").run();
+    expect(computeContentFingerprint(database)).not.toBe(withSubstitution);
+  });
+
   test('metadata n’entre pas dans l’empreinte', () => {
     const database = openDatabase(TEXTS);
     const before = computeContentFingerprint(database);

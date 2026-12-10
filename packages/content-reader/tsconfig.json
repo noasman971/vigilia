@@ -1,5 +1,7 @@
 {
-  // Pas de types Node : l'interface sert aussi à l'app.
+  // Pas de types Node : le lecteur sert aussi à l'app. Les fichiers qui dépendent de Node
+  // (src/node, test/node, test-content) sont vérifiés par tsconfig.node.json.
   "extends": "../../tsconfig.base.json",
-  "include": ["src"]
+  "include": ["src", "test"],
+  "exclude": ["src/node", "test/node"]
 }
