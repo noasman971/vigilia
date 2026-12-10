@@ -1,0 +1,125 @@
+// Contrôles de la comparaison qui lisent le registre des décisions (ADR 0008, sections 7.5 et 8.7).
+import { describe, expect, it } from 'vitest';
+import { RUBRIC_POLICY_IDS } from '@vigilia/liturgy-engine';
+import {
+  categorizeAttribution,
+  checkDisagreementDays,
+  listDecisionTraceProblems,
+  listDisagreeingDates,
+  measureDecisionDisagreements,
+} from '../../src/liturgy/decision-checks.ts';
+import {
+  ENGINE_DECISION_REGISTER,
+  describeDecisionOptionProblem,
+} from '../../src/liturgy/decision-register-view.ts';
+import { RUBRIC_POLICIES, type AppliedDecisionTrace } from '../../src/liturgy/vigilia-side.ts';
+import {
+  CERTA_DECISIO,
+  CONFIRMATIO,
+  EXPECTANS_DECISIO,
+  FICTA_DECISIO,
+  createFixtureDecisions,
+} from './decision-fixtures.ts';
+
+const FULL_RANGE = { first: '2020-01-01', last: '2050-12-31', excludedDates: new Set<string>() };
+
+function trace(decisionId: string, optionsDisagree = true): AppliedDecisionTrace {
+  return { decisionId, option: 'rubricae', optionsDisagree };
+}
+
+describe('catégorie d’un écart attribué', () => {
+  const view = createFixtureDecisions([FICTA_DECISIO, CERTA_DECISIO]);
+
+  it('owner-decision si une décision n’est pas prise, documented-choice si toutes le sont', () => {
+    expect(categorizeAttribution(view, [])).toBeNull();
+    expect(categorizeAttribution(view, ['fictaDecisio'])).toBe('owner-decision');
+    expect(categorizeAttribution(view, ['certaDecisio'])).toBe('documented-choice');
+    expect(categorizeAttribution(view, ['certaDecisio', 'fictaDecisio'])).toBe('owner-decision');
+  });
+});
+
+describe('mesure par décision', () => {
+  it('décisions à disagreesOn non nul et point écrit, 0 par défaut ; les autres non mesurées', () => {
+    const view = createFixtureDecisions([FICTA_DECISIO, CERTA_DECISIO, EXPECTANS_DECISIO, CONFIRMATIO]);
+    const traces = new Map([['2030-01-01', [trace('fictaDecisio'), trace('confirmatio', false)]]]);
+    expect(measureDecisionDisagreements(view, traces, [])).toEqual({
+      counts: {
+        certaDecisio: { optionsDisagreeDays: 0, attributedDifferences: 0 },
+        fictaDecisio: { optionsDisagreeDays: 1, attributedDifferences: 0 },
+      },
+      unmeasured: ['expectansDecisio'],
+    });
+  });
+
+  it('jours de désaccord par décision, triés, une fois par jour', () => {
+    const traces = new Map([
+      ['2030-01-02', [trace('fictaDecisio'), trace('fictaDecisio')]],
+      ['2030-01-01', [trace('fictaDecisio'), trace('certaDecisio', false)]],
+    ]);
+    expect(listDisagreeingDates(traces)).toEqual(new Map([['fictaDecisio', ['2030-01-01', '2030-01-02']]]));
+  });
+});
+
+describe('traces face au registre', () => {
+  it('un même problème dans les deux passes, le même jour : un jour ; option de fidélité autre que do', () => {
+    const view = createFixtureDecisions();
+    const pending = { decisionId: 'expectansDecisio', option: 'do', optionsDisagree: false };
+    const fidelity = new Map([
+      ['2030-01-02', [pending, trace('fictaDecisio')]],
+      ['2030-01-01', [pending]],
+    ]);
+    const settings = new Map([['2030-01-02', [pending, trace('fictaDecisio')]]]);
+    expect(listDecisionTraceProblems(view, { fidelity, settings })).toEqual([
+      'décision consultée sans point de décision écrit (DECISION_POINTS_PENDING, ou hors de la phase 2) : expectansDecisio (2 jour(s), premier 2030-01-01)',
+      'option rubricae prise par fictaDecisio (passe de fidélité, attendu do) (1 jour(s), premier 2030-01-02)',
+    ]);
+  });
+});
+
+describe('jours de désaccord face au registre', () => {
+  it('liste exacte : jours ôtés et hors de l’intervalle laissés de côté', () => {
+    const view = createFixtureDecisions([CERTA_DECISIO]);
+    const scope = { first: '2030-01-01', last: '2030-12-31', excludedDates: new Set(['2030-01-01']) };
+    expect(checkDisagreementDays(view, new Map(), scope)).toEqual({ problems: [], warnings: [] });
+    expect(checkDisagreementDays(view, new Map(), { ...scope, excludedDates: new Set() }).problems).toEqual([
+      'jour de disagreesOn où les options de certaDecisio ne divergent pas : 2030-01-01',
+    ]);
+  });
+
+  it('nombre mesuré : avertissement s’il diffère du registre, seulement sur 2020-2050 entier', () => {
+    const counted = { ...FICTA_DECISIO, disagreesOn: { kind: 'measured', expectedCount: 2 } as const };
+    const view = createFixtureDecisions([counted]);
+    const traces = new Map([['2030-01-01', [trace('fictaDecisio')]]]);
+    expect(checkDisagreementDays(view, traces, FULL_RANGE)).toEqual({
+      problems: [],
+      warnings: [
+        "fictaDecisio : 1 jour(s) de désaccord mesuré(s), 2 au registre (disagreesOn, measured) : relire l'entrée",
+      ],
+    });
+    const partial = { ...FULL_RANGE, first: '2030-01-01', last: '2030-12-31' };
+    expect(checkDisagreementDays(view, traces, partial).warnings).toEqual([]);
+  });
+});
+
+describe('registre du moteur vu par la comparaison', () => {
+  it('54 décisions ; au lot P08, aucun point de décision écrit : les 27 à disagreesOn non nul sont non mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(54);
+    expect([...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint)).toEqual([]);
+    const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
+    expect(measurement.counts).toEqual({});
+    expect(measurement.unmeasured).toHaveLength(27);
+  });
+
+  it('--decision : refusé tant que le point de décision n’est pas écrit', () => {
+    expect(
+      describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'massPrecedenceRanks', 'office-ranks'),
+    ).toBe(
+      "massPrecedenceRanks n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    );
+    expect(describeDecisionOptionProblem(createFixtureDecisions(), 'fictaDecisio', 'do')).toBeNull();
+  });
+
+  it('politiques de la comparaison : celles du moteur', () => {
+    expect([...RUBRIC_POLICIES].sort()).toEqual([...RUBRIC_POLICY_IDS].sort());
+  });
+});

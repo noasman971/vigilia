@@ -43,6 +43,14 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   moteur, ni `Date` (valeur, type, `globalThis.Date`, `Intl.DateTimeFormat`), ni module de Node, ni
   autre paquet que `content-schema`, et celui-ci par `import type` seulement ; modules de Node
   interdits aussi dans `content-reader/src` hors de `src/node`.
+- Registre des décisions de rubriques dans le moteur (lot P08, ADR 0008, sections 3.6 et 7) : les 54
+  entrées de `docs/decisions-rubriques.md`, transcrites et vérifiées champ par champ par un méta-test ;
+  politiques `current`, `divinum-officium`, `written-rubrics` et options imposées ; point de décision
+  `applyDecision` ; explication (`recordStep`, catalogue des règles de l'occurrence et de la
+  préséance). Aucun point de décision n'est encore branché : les 43 entrées de la phase 2 attendent
+  dans `DECISION_POINTS_PENDING`. La comparaison lit le registre : catégorie de l'écart attribué
+  (`owner-decision`, `documented-choice`), décisions non mesurées, jours de `disagreesOn`, décisions
+  inconnues ; `--decision` refuse une décision sans point de décision.
 - Rapport de construction : champ `domainReferences`.
 - Schéma de la base de contenu, **version 2** (lot P06, ADR 0008, section 4.4) : table
   `temporal_substitutions`, avec les 25 remplacements du temporal de 1960 lus dans

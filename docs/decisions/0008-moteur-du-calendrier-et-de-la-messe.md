@@ -383,6 +383,16 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
 - Format de `RuleId` : `<domaine>.<règle>` en anglais, minuscules et tirets.
 - La CLI rend les phrases à partir du catalogue. L'app rendra les siennes en phase 3.
 - Tests : chaque `RuleId` émis existe dans le catalogue ; chaque règle non `isDoOnly` cite le Code.
+- **Fait au lot P08** (10 décembre 2026), `packages/liturgy-engine/src/explanation/`. Précisions :
+  - `RubricCitation` : un numéro (`{ source, number }`, « CR n. 91 ») **ou** un autre repère
+    (`{ source, place }`, « TAB, note 1 », « CAL, janvier »), comme le registre les écrit ;
+  - `RuleCatalogueEntry.decisionIds` : décisions que la règle consulte. `recordStep` refuse une étape
+    qui porte une décision que sa règle ne déclare pas, ou qui n'a pas été appliquée dans ce calcul ;
+  - le carnet d'un calcul (`ExplanationRecorder`) garde les étapes et les décisions appliquées, dans
+    l'ordre ; ces dernières sont les traces que lit la comparaison (section 7.5) ;
+  - catalogue initial : les 23 branches de la section 5.4 (sans `occurrence.laudes-only-heading`, dont
+    les règles sont renvoyées à la phase 5), `decisionIds` vides ; lignes de `hc` lues le
+    4 décembre 2026, à relire par le lot qui porte la branche (P10, P11). Chaque lot ajoute ses règles.
 
 ### 3.7 Règles de code
 
@@ -1344,6 +1354,42 @@ Attribution :
 - Quand le propriétaire répond sur une entrée : son `status` passe à `decided`, dans
   `docs/decisions-rubriques.md` et dans `decision-register.ts` ; on relance
   `liturgie:comparer -- --update-expected-counts` ; on relit le diff et on le justifie au commit.
+- **Fait au lot P08** (10 décembre 2026) : registre, politiques, point de décision et contrôles de la
+  comparaison. Aucun point de décision n'est encore branché dans un calcul. Précisions et décisions
+  techniques :
+  - `decision-register.ts` transcrit les 54 entrées (identifiants et options typés :
+    `RubricDecisionId`, `RubricDecisionOptionId<Id>`). « Comportement de DO » et notes restent au
+    registre seul. `examples` est vide : les exemples arrivent avec les points de décision ;
+  - format de l'état `decided` au registre : « `decided` (AAAA-MM-JJ : note) » ;
+  - `DECISION_POINTS_PENDING` (`decision-points-pending.ts`) : les 43 entrées de la phase 2 au lot
+    P08. Chaque lot retire celles dont il écrit le point ; vide à la fin du lot P15 ;
+  - `applyDecision` (section 7.3) prend une issue par option **du registre**, vérifiée à la
+    compilation et à l'exécution ; chaque issue est appelée une fois, dans l'ordre du registre, et ne
+    doit rien noter au carnet (sinon l'explication garderait le chemin d'une option non prise).
+    `AppliedDecision` ajoute `isDoOption` et `isOverride`. Le contexte est
+    `DecisionContext { settings, recorder }`, en attendant le contexte du moteur ;
+  - `settings.ts` : `parseEngineSettings` contrôle des réglages reçus (politique, décision, option) ;
+  - comparaison (`tools/reference/src/liturgy/decision-checks.ts`, `decision-register-view.ts`) :
+    - catégorie `owner-decision` si une des décisions de l'écart n'est pas `decided`,
+      `documented-choice` si toutes le sont ;
+    - `decisionDisagreements` ne garde que les décisions à `disagreesOn` non nul dont le point est
+      écrit (0 si elles n'ont pas divergé). Les autres sont « non mesurées » : listées au rapport, pas
+      dans le fichier, sans échec. Au lot P08 : 27 non mesurées, `decisionDisagreements` vide ;
+    - `--check` échoue aussi sur une trace d'une décision inconnue, d'une option inconnue, d'une
+      décision sans point écrit (la retirer de `DECISION_POINTS_PENDING`), ou d'une option autre que
+      celle de la passe (`do` en fidélité, réglage courant sous `current`) ; sur une confirmation qui
+      diverge ; sur un jour de `disagreesOn` (`dates`) absent ou en trop, dans l'intervalle comparé
+      et hors des jours ôtés ; sur un `decisionId` inconnu ou un `owner-decision` sur une décision
+      prise dans `liturgy-classifications.json` ;
+    - `disagreesOn` mesuré : le nombre est contrôlé par `liturgy-expected-counts.json`. S'il diffère du
+      nombre écrit au registre (sur 2020-2050 entier), c'est un avertissement : l'entrée est à relire ;
+    - `--decision id=option` est refusé (code 2) pour une décision ou une option inconnue, et pour une
+      décision dont le point n'est pas écrit (l'option n'aurait aucun effet) ;
+  - méta-tests : dans le moteur, ceux de la section 7.4, point 3, et les nombres de la section 7.6 ;
+    dans `tools/reference/test/liturgy/decision-register-files.test.ts`, le registre et
+    `decision-register.ts` champ par champ (vue d'ensemble comprise), un `<id>.test.ts` pour chaque
+    point écrit de la phase 2 (désaccord ou confirmation), et, une fois la liste vide, un exemple de
+    chaque désaccord de la phase 2 dans les tests avec la base de la CLI.
 
 ### 7.6 Liste
 
@@ -1685,6 +1731,9 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
   aucune commémoraison `setcc` code 3 ni 13 en 2020-2050 (codes 2 : 3 483, 10 : 184) ; exécution
   suivante sans recalcul, manifeste identique ; `--check` rend 0 en 4,8 s, nombres mesurés identiques
   à l'octet au fichier versionné.
+- **Fait au lot P08** (10 décembre 2026) : le registre est branché (section 7.5, « Fait au lot P08 ») ;
+  `summary.json` ajoute `unmeasuredDecisions` et `attributedSettingsDifferences` (par catégorie),
+  `differences.json` la catégorie de chaque écart des réglages.
 
 ### 8.8 Critère de fin de la phase
 

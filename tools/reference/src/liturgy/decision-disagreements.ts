@@ -1,8 +1,8 @@
 /**
  * Écarts dus aux réglages, et jours où les options d'une décision divergent (ADR 0008, sections 7.5
- * et 8.7). Squelette du lot P02 : la forme et l'attribution simple sont là ; le registre des décisions
- * (états `provisional`, `pending`, `decided`, catégorie de l'écart, `disagreesOn`, décision inconnue)
- * est branché au lot P08.
+ * et 8.7). Attribution et comptage, sans le registre (lot P02). Ce qui lit le registre des décisions
+ * (états, catégorie de l'écart, décisions non mesurées, `disagreesOn`, décision inconnue) est dans
+ * `decision-checks.ts` (lot P08).
  *
  * Un écart de la passe des réglages (`current`) qui n'existe pas, avec la même valeur de Vigilia, dans
  * la passe de fidélité (`divinum-officium`) vient des réglages. Il est attribué aux décisions dont

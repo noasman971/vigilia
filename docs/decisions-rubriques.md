@@ -115,7 +115,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Options : identifiant, libellé, règles. L'option `do` (comportement de DO) existe toujours.
 - `writtenRubricsOption` : lecture proposée des rubriques écrites. Non nulle si et seulement si
   `readingIsExplicit` est vrai.
-- Réglage courant, État : voir « Politique ».
+- Réglage courant, État : voir « Politique ». État écrit `pending`, `provisional`, ou
+  `decided` (AAAA-MM-JJ : note), avec la date et la note de la réponse du propriétaire.
 - `appliesOn` : jours de 2020-2050 où la règle joue (informatif). `dates` : liste complète ;
   `examples` : échantillon ; `measured` : nombre attendu, ou « à mesurer ».
 - `disagreesOn` : jours de 2020-2050 où les options divergent. `dates` : la comparaison doit trouver
@@ -123,11 +124,27 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   de la phase 2.
 - Notes.
 
+### Renvois au code
+
+- `packages/liturgy-engine/src/rubric-decisions/decision-register.ts` : les entrées, transcrites
+  (tous les champs, sauf « Comportement de DO » et les notes). Réglage courant : `describeCurrentOption`
+  (`policies.ts`).
+- `packages/liturgy-engine/src/rubric-decisions/decision-points-pending.ts` : entrées de la phase 2
+  dont le point de décision (`applyDecision`) n'est pas encore écrit. Tant qu'une entrée y figure, son
+  réglage n'a pas d'effet et la comparaison la dit « non mesurée ».
+- Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
+  forme, nombres de la section « Politique ») et
+  `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
+  `decision-register.ts`, champ par champ, vue d'ensemble comprise).
+- Comparaison : `tools/reference/src/liturgy/decision-checks.ts` (attribution, catégorie,
+  `decisionDisagreements`, jours de `disagreesOn`).
+
 ### Modifier ce registre
 
-- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État » (`decided`, date,
-  note), la ligne de [calendrier.md](calendrier.md), l'entrée de `decision-register.ts`, puis relancer
-  la comparaison et justifier le diff des nombres attendus au commit.
+- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État », écrit
+  « `decided` (AAAA-MM-JJ : note) » ; puis la ligne de la vue d'ensemble, la ligne de
+  [calendrier.md](calendrier.md) et l'entrée de `decision-register.ts`. Relancer ensuite la comparaison
+  et justifier le diff des nombres attendus au commit.
 - Question nouvelle : ajouter une section avec tous les champs. Lecture explicite : `provisional`,
   réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`, avec une recommandation dans ses
   notes (dans sa phase pour une entrée hors de la phase 2). La signaler au propriétaire.

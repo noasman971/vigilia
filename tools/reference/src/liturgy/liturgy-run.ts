@@ -12,6 +12,11 @@ import {
   readDatabaseTemporalSubstitutions,
 } from './check-temporal-substitutions.ts';
 import { checkTransferTables, readOracleTransferTables } from './check-transfer-tables.ts';
+import {
+  ENGINE_DECISION_REGISTER,
+  describeDecisionOptionProblem,
+  type DecisionRegisterView,
+} from './decision-register-view.ts';
 import type { LiturgyCommandOptions } from './liturgy-command.ts';
 import { judgeLiturgyComparison, type LiturgyVerdict } from './liturgy-check.ts';
 import { readLiturgyClassifications } from './liturgy-classifications.ts';
@@ -45,7 +50,21 @@ export type LiturgyRunEnvironment = {
   classificationsPath: string;
   expectedCountsPath: string;
   side: VigiliaSide;
+  /** Registre des décisions ; par défaut, celui du moteur (les tests en passent un factice). */
+  decisions?: DecisionRegisterView;
 };
+
+function readDecisions(environment: LiturgyRunEnvironment): DecisionRegisterView {
+  return environment.decisions ?? ENGINE_DECISION_REGISTER;
+}
+
+/** `--decision id=option` : décision et option du registre, point de décision écrit ; sinon, code 2. */
+function checkDecisionOption(options: LiturgyCommandOptions, environment: LiturgyRunEnvironment): void {
+  if (options.mode !== 'decision') return;
+  const { decisionId, option } = options.decision!;
+  const problem = describeDecisionOptionProblem(readDecisions(environment), decisionId, option);
+  if (problem !== null) throw new Error(`--decision ${decisionId}=${option} : ${problem}.`);
+}
 
 /** Issue d'une exécution menée à son terme. */
 export type LiturgyRunOutcome = {
@@ -142,6 +161,7 @@ type PreparedRun = {
 };
 
 function prepareRun(options: LiturgyCommandOptions, environment: LiturgyRunEnvironment): PreparedRun {
+  checkDecisionOption(options, environment);
   const stored = readExpected(options, environment);
   const years = listYears(stored ?? createInitialExpectedCounts(environment.pinnedCommit, ''));
   const platform = readComparedOracleManifest(options.oracle, years, environment.pinnedCommit).cacheKey
@@ -200,6 +220,7 @@ function judge(
       readDatabaseTemporalSubstitutions(options.base),
       readOracleTemporalSubstitutions(options.oracle),
     ),
+    decisions: readDecisions(environment),
   });
 }
 

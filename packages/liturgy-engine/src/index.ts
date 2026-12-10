@@ -2,8 +2,9 @@
  * Moteur liturgique de Vigilia.
  *
  * Portés depuis Divinum Officium : les conditions de rubriques, et la lecture des renvois avec leurs
- * substitutions (phase 2, lot P03). Échappement « ~ » des lignes déjà traitées (lot P04). Le
- * calendrier de 1960 et la composition de la messe arrivent dans les lots suivants de la phase 2.
+ * substitutions (phase 2, lot P03). Échappement « ~ » des lignes déjà traitées (lot P04). Registre des
+ * décisions de rubriques, politiques, point de décision et explication (lot P08). Le calendrier de 1960
+ * et la composition de la messe arrivent dans les lots suivants de la phase 2.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -23,3 +24,60 @@ export {
   translatePerlPattern,
 } from './text/perl-substitution.ts';
 export type { Inclusion, InclusionSubstitutionResult } from './text/perl-substitution.ts';
+export {
+  DEFAULT_ENGINE_SETTINGS,
+  isRubricPolicyId,
+  listEngineSettingsProblems,
+  parseEngineSettings,
+  RUBRIC_POLICY_IDS,
+} from './settings.ts';
+export type { EngineSettings, EngineSettingsInput, RubricPolicyId } from './settings.ts';
+export {
+  findRubricDecision,
+  getRubricDecision,
+  isRubricDecisionId,
+  listRubricDecisionOptions,
+  RUBRIC_DECISION_IDS,
+  RUBRIC_DECISIONS,
+} from './rubric-decisions/decision-register.ts';
+export type {
+  RegisteredRubricDecision,
+  RubricDecisionId,
+  RubricDecisionOptionId,
+} from './rubric-decisions/decision-register.ts';
+export type {
+  AppliedDecision,
+  DaySet,
+  DecisionExample,
+  RubricDecision,
+  RubricDecisionGroup,
+  RubricDecisionKind,
+  RubricDecisionOption,
+  RubricDecisionPhase,
+  RubricDecisionStatus,
+} from './rubric-decisions/decision-types.ts';
+export { DECISION_POINTS_PENDING, hasDecisionPoint } from './rubric-decisions/decision-points-pending.ts';
+export {
+  describeCurrentOption,
+  selectDecisionOption,
+  selectPolicyOption,
+} from './rubric-decisions/policies.ts';
+export type { SelectedDecisionOption } from './rubric-decisions/policies.ts';
+export { applyDecision } from './rubric-decisions/apply-decision.ts';
+export type { DecisionContext, DecisionOutcomes } from './rubric-decisions/apply-decision.ts';
+export { formatDoSourceCitation, formatRubricCitation, RUBRIC_SOURCES } from './explanation/citations.ts';
+export type { DoSourceCitation, RubricCitation, RubricSource } from './explanation/citations.ts';
+export {
+  createExplanationRecorder,
+  describeStepDecisionProblem,
+  findLastAppliedDecision,
+  recordAppliedDecision,
+  recordStep,
+} from './explanation/explanation-step.ts';
+export type {
+  ExplanationParameters,
+  ExplanationRecorder,
+  ExplanationStep,
+} from './explanation/explanation-step.ts';
+export { getRuleCatalogueEntry, isRuleId, RULE_CATALOGUE, RULE_IDS } from './explanation/rule-catalogue.ts';
+export type { RuleCatalogueEntry, RuleId } from './explanation/rule-catalogue.ts';

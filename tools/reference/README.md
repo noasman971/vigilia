@@ -319,7 +319,7 @@ Compare, jour par jour, le calendrier et la messe de Vigilia à l'oracle, clé p
 | `npm run liturgie:comparer -- --check` | Le même ; code 1 au moindre problème (liste plus bas). Écrit aussi les empreintes de l'oracle. C'est l'étape de la CI (job « Liturgie »). |
 | `npm run liturgie:comparer -- --update-expected-counts` | Réécrit `liturgy-expected-counts.json` à partir de la mesure (base publique et oracle par défaut seulement). Relire le diff, le justifier au commit. Refusé hors de la plateforme de référence quand des jours dépendent de la plateforme (voir plus bas). |
 | `npm run liturgie:comparer -- --policy <politique>` | Passe sous `divinum-officium`, `written-rubrics` ou `current`, comparée à DO et à `current` : rapport d'impact `impact/impact-policy-<politique>.json`. Sans jugement. |
-| `npm run liturgie:comparer -- --decision <id>=<option>` | Passe sous `current` avec cette option imposée : rapport d'impact `impact/impact-<id>.json`. Sans jugement. |
+| `npm run liturgie:comparer -- --decision <id>=<option>` | Passe sous `current` avec cette option imposée : rapport d'impact `impact/impact-<id>.json`. Sans jugement. Refusé (code 2) pour une décision ou une option absente du registre, et pour une décision dont le point de décision n'est pas encore écrit. |
 | `--output <dossier>`, `--base <base>`, `--oracle <dossier>` | Autres chemins (par défaut `.cache/reference/liturgy`, `content/build/public.sqlite`, `.cache/reference/liturgy/oracle`). |
 
 Codes de sortie : 0 succès ; 1 (avec `--check`) problème ; 2 comparaison impossible (option, oracle
@@ -360,7 +360,10 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    attribution des écarts de la passe des réglages, nombres mesurés, raisons d'échec.
 
 `--check` échoue (code 1) sur : écart non classé de la passe de fidélité ; classement périmé ; écart
-de la passe des réglages absent de la passe de fidélité et attribué à aucune décision ; classement de
+de la passe des réglages absent de la passe de fidélité et attribué à aucune décision ; trace d'une
+décision ou d'une option inconnue, d'une décision sans point de décision écrit, ou d'une option autre
+que celle de la passe ; jour de `disagreesOn` absent ou en trop ; confirmation qui diverge ;
+`decisionId` inconnu ou `owner-decision` sur une décision prise dans les classements ; classement de
 la garde R1 avec une base qui a la table des remplacements ; nombre ou empreinte différent de
 `liturgy-expected-counts.json`. `rank` et `title` (informatifs) sont comptés, jamais « non classés ».
 
@@ -381,12 +384,17 @@ ligne de l'oracle de son unité (office, ou messe de ce numéro) cite la cible d
 ligne de `Generale.txt`. Compté dans `pendingR1`. La raison est refusée dans le fichier des
 classements. Avec la table, la garde ne joue plus.
 
-### Passe des réglages, décisions, impact (squelettes)
+### Passe des réglages, décisions, impact
 
 `decision-disagreements.ts` : un écart de la passe des réglages qui n'est pas, avec la même valeur de
 Vigilia, dans la passe de fidélité est attribué aux décisions du jour dont l'option n'est pas `do` et
-dont les options divergent (traces `AppliedDecision`). Le registre (états, `disagreesOn`) est branché
-au lot P08. `impact-report.ts` : unités où une variante change la valeur de `current`.
+dont les options divergent (traces `AppliedDecision`). `decision-checks.ts` (lot P08) lit le registre
+du moteur (`decision-register-view.ts`) : catégorie de l'écart (`owner-decision` tant qu'une de ses
+décisions n'est pas prise, `documented-choice` sinon), `decisionDisagreements` (décisions à
+`disagreesOn` non nul dont le point de décision est écrit), décisions « non mesurées » (point pas encore
+écrit, listées au rapport, sans échec), contrôle des jours de `disagreesOn`. Un nombre mesuré qui
+diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
+`docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`. `impact-report.ts` : unités où une variante change la valeur de `current`.
 `check-transfer-tables.ts` : lit les 70 tables ; la comparaison au moteur vient au lot P09.
 
 ### Nombres attendus : `liturgy-expected-counts.json`

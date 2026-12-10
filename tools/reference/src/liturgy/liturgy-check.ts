@@ -2,16 +2,23 @@
  * Jugement d'une comparaison liturgique (ADR 0008, sections 7.5, 8.7 et 8.8) : classement des écarts
  * de la passe de fidélité (fichier, puis garde R1), attribution des écarts de la passe des réglages,
  * nombres mesurés au format de `liturgy-expected-counts.json`, contrôle croisé des remplacements du
- * temporal, et raisons d'échec de `--check`.
+ * temporal, et raisons d'échec de `--check`. Les contrôles qui lisent le registre des décisions sont
+ * dans `decision-checks.ts` (lot P08).
  */
 import { isInformativeFamily, type KeyFamily } from './comparable-day.ts';
 import type { TemporalSubstitutionsCheck } from './check-temporal-substitutions.ts';
 import type { TransferTablesCounts } from './check-transfer-tables.ts';
 import {
-  attributeSettingsDifferences,
-  countDecisionDisagreements,
-  type AttributedDifference,
-} from './decision-disagreements.ts';
+  categorizeDifferences,
+  checkDisagreementDays,
+  listClassificationDecisionProblems,
+  listDecisionTraceProblems,
+  measureDecisionDisagreements,
+  type CategorizedDifference,
+  type DecisionMeasurement,
+} from './decision-checks.ts';
+import { attributeSettingsDifferences } from './decision-disagreements.ts';
+import type { DecisionRegisterView } from './decision-register-view.ts';
 import type { LiturgyComparisonResult, PassResult } from './liturgy-comparison.ts';
 import {
   applyLiturgyClassifications,
@@ -53,14 +60,18 @@ export type LiturgyCheckInput = {
   transferTables: TransferTablesCounts;
   /** Table de la base face aux lignes 1960 de `Generale.txt` lues par l'oracle (ADR 0008, section 8.8). */
   temporalSubstitutions: TemporalSubstitutionsCheck;
+  /** Registre des décisions (ADR 0008, section 7.5). */
+  decisions: DecisionRegisterView;
 };
 
 /** Résultat du jugement. */
 export type LiturgyVerdict = {
   fidelity: LiturgyClassificationOutcome;
   pendingR1: number;
-  /** Écarts de la passe des réglages absents de la passe de fidélité, avec leurs décisions. */
-  attributed: AttributedDifference[];
+  /** Écarts de la passe des réglages absents de la passe de fidélité, avec leurs décisions et leur catégorie. */
+  attributed: CategorizedDifference[];
+  /** Décisions à `disagreesOn` non nul dont le point de décision n'est pas écrit : non mesurées. */
+  unmeasuredDecisions: string[];
   measured: LiturgyExpectedCounts;
   mismatches: LiturgyExpectedCountMismatch[];
   /** Raisons d'échec de `--check`, une phrase chacune, sans texte liturgique (toutes). */
@@ -128,7 +139,7 @@ function measureCounts(
   input: LiturgyCheckInput,
   passes: { fidelity: PassResult; settings: PassResult },
   outcome: LiturgyClassificationOutcome,
-  attributed: readonly AttributedDifference[],
+  decisions: DecisionMeasurement,
 ): LiturgyExpectedCounts {
   const { comparison, expected } = input;
   const families = Object.keys(expected.comparedKeys) as KeyFamily[];
@@ -140,7 +151,7 @@ function measureCounts(
       families.map((family) => [family, measureFamilyCounts(passes.fidelity, outcome, family)]),
     ),
     oracleConsistency: { laudesEqualsMass: comparison.laudesEqualsMass },
-    decisionDisagreements: countDecisionDisagreements(passes.settings.tracesByDate, attributed),
+    decisionDisagreements: decisions.counts,
     pendingR1: outcome.differences.filter((item) => item.isAutomatic).length,
     oracleFingerprints: {
       platform: input.platform,
@@ -195,9 +206,53 @@ function listClassificationProblems(outcome: LiturgyClassificationOutcome): stri
   ];
 }
 
+/** Raisons d'échec et avertissements qui viennent des décisions (ADR 0008, sections 7.5 et 8.7). */
+function judgeDecisions(
+  input: LiturgyCheckInput,
+  passes: { fidelity: PassResult; settings: PassResult },
+  attributed: readonly CategorizedDifference[],
+): { problems: string[]; warnings: string[] } {
+  const days = checkDisagreementDays(input.decisions, passes.settings.tracesByDate, {
+    first: input.expected.range.first,
+    last: input.expected.range.last,
+    excludedDates: input.excludedDates,
+  });
+  const unattributed = attributed.filter(
+    (item) => item.decisionIds.length === 0 && !isInformativeFamily(item.outcome.family),
+  );
+  return {
+    problems: [
+      ...unattributed.map(
+        (item) => `écart des réglages sans décision (passe current) : ${item.outcome.unit}`,
+      ),
+      ...listDecisionTraceProblems(input.decisions, {
+        fidelity: passes.fidelity.tracesByDate,
+        settings: passes.settings.tracesByDate,
+      }),
+      ...days.problems,
+      ...listClassificationDecisionProblems(input.decisions, input.classifications),
+    ],
+    warnings: days.warnings,
+  };
+}
+
+/** Écarts propres à la passe des réglages, avec leurs décisions et leur catégorie. */
+function attributeSettingsPass(
+  input: LiturgyCheckInput,
+  passes: { fidelity: PassResult; settings: PassResult },
+): CategorizedDifference[] {
+  const { settings, fidelity } = passes;
+  const attributed = attributeSettingsDifferences(
+    settings.differences,
+    fidelity.differences,
+    settings.tracesByDate,
+  );
+  return categorizeDifferences(input.decisions, attributed);
+}
+
 /**
  * Juge une comparaison faite avec les deux passes (fidélité et réglages).
- * @param input Comparaison, classements, nombres attendus, état de la base, plateforme.
+ * @param input Comparaison, classements, nombres attendus, état de la base, plateforme, registre.
  */
 export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict {
   const passes = {
@@ -205,19 +260,15 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
     settings: findPass(input.comparison, 'settings'),
   };
   const fidelity = classifyFidelity(input, passes.fidelity);
-  const attributed = attributeSettingsDifferences(
-    passes.settings.differences,
-    passes.fidelity.differences,
-    passes.settings.tracesByDate,
-  );
-  const measured = measureCounts(input, passes, fidelity, attributed);
+  const attributed = attributeSettingsPass(input, passes);
+  const decisions = measureDecisionDisagreements(input.decisions, passes.settings.tracesByDate, attributed);
+  const measured = measureCounts(input, passes, fidelity, decisions);
   const mismatches = compareLiturgyExpectedCounts(input.expected, measured);
   const described = describeMismatches(input, mismatches);
+  const judged = judgeDecisions(input, passes, attributed);
   const problems = [
     ...listClassificationProblems(fidelity),
-    ...attributed
-      .filter((item) => item.decisionIds.length === 0 && !isInformativeFamily(item.outcome.family))
-      .map((item) => `écart des réglages sans décision (passe current) : ${item.outcome.unit}`),
+    ...judged.problems,
     ...listR1GuardProblems(input.schemaState, measured.pendingR1),
     ...input.temporalSubstitutions.problems,
     ...described.problems,
@@ -226,11 +277,16 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
     fidelity,
     pendingR1: measured.pendingR1,
     attributed,
+    unmeasuredDecisions: decisions.unmeasured,
     measured,
     mismatches,
     problems,
     countProblems: described.problems,
-    warnings: [...described.warnings, ...describeSkippedClassifications(input, fidelity.skipped)],
+    warnings: [
+      ...described.warnings,
+      ...judged.warnings,
+      ...describeSkippedClassifications(input, fidelity.skipped),
+    ],
     temporalSubstitutions: input.temporalSubstitutions,
   };
 }

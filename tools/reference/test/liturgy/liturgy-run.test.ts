@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import type { DecisionRegisterView } from '../../src/liturgy/decision-register-view.ts';
 import {
   LITURGY_EXIT_CODES,
   chooseLiturgyExitCode,
@@ -30,6 +31,7 @@ import {
   type FixtureYear,
 } from './liturgy-fixtures.ts';
 import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
+import { CERTA_DECISIO, CONFIRMATIO, createFixtureDecisions, FICTA_DECISIO } from './decision-fixtures.ts';
 
 afterEach(removeFixturePaths);
 
@@ -105,7 +107,7 @@ function createFakeSide(
   };
 }
 
-type Setup = { paths: FixturePaths; side: VigiliaSide };
+type Setup = { paths: FixturePaths; side: VigiliaSide; decisions: DecisionRegisterView };
 
 function setUp(options: { comparedKeys?: string[]; version?: 1 | 2; side?: VigiliaSide } = {}): Setup {
   const paths = createFixturePaths();
@@ -117,7 +119,7 @@ function setUp(options: { comparedKeys?: string[]; version?: 1 | 2; side?: Vigil
     (options.comparedKeys ?? []).map((key) => [key, 'active' as const]),
   );
   writeJson(paths.expectedCounts, expected);
-  return { paths, side: options.side ?? createBootstrapVigiliaSide() };
+  return { paths, side: options.side ?? createBootstrapVigiliaSide(), decisions: createFixtureDecisions() };
 }
 
 function run(
@@ -139,6 +141,7 @@ function run(
       classificationsPath: setup.paths.classifications,
       expectedCountsPath: setup.paths.expectedCounts,
       side: setup.side,
+      decisions: setup.decisions,
     },
   );
 }
@@ -361,6 +364,110 @@ describe('passe des réglages', () => {
     expect(check.verdict?.measured.decisionDisagreements).toEqual({
       fictaDecisio: { optionsDisagreeDays: 1, attributedDifferences: 1 },
     });
+  });
+});
+
+describe('registre des décisions (lot P08)', () => {
+  const CHANGED = { '2030-01-01': 'Sancti/01-09' };
+
+  function setUpWithTraces(
+    traces: Record<string, AppliedDecisionTrace[]>,
+    decisions = createFixtureDecisions(),
+  ) {
+    const side = createFakeSide(DO_WINNERS, { winners: CHANGED, traces });
+    const setup = setUp({ comparedKeys: ['horas.winner'], side });
+    setup.decisions = decisions;
+    return setup;
+  }
+
+  it('écart attribué à une décision provisoire : owner-decision ; décision sans point : non mesurée', () => {
+    const trace = { decisionId: 'fictaDecisio', option: 'rubricae', optionsDisagree: true };
+    const setup = setUpWithTraces({ '2030-01-01': [trace] });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.attributed.map((item) => item.category)).toEqual(['owner-decision']);
+    expect(check.verdict?.unmeasuredDecisions).toEqual(['expectansDecisio']);
+    expect(Object.keys(check.verdict?.measured.decisionDisagreements ?? {})).toEqual(['fictaDecisio']);
+    expect(readJson(join(setup.paths.output, 'summary.json'))).toMatchObject({
+      unmeasuredDecisions: ['expectansDecisio'],
+      attributedSettingsDifferences: { 'owner-decision': 1, 'documented-choice': 0 },
+    });
+    const differences = readJson(join(setup.paths.output, 'differences.json')) as {
+      settings: { category: string }[];
+    };
+    expect(differences.settings.map((item) => item.category)).toEqual(['owner-decision']);
+    const report = readFileSync(join(setup.paths.output, 'report.md'), 'utf8');
+    expect(report).toContain('(réglages, owner-decision : fictaDecisio)');
+    expect(report).toContain('Décisions non mesurées (point de décision pas encore écrit) : 1.');
+  });
+
+  it('décision prise : documented-choice ; jours de disagreesOn contrôlés dans l’intervalle comparé', () => {
+    const trace = { decisionId: 'certaDecisio', option: 'rubricae', optionsDisagree: true };
+    const decisions = createFixtureDecisions([CERTA_DECISIO, CONFIRMATIO]);
+    const check = updateThenCheck(setUpWithTraces({ '2030-01-01': [trace] }, decisions));
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.attributed.map((item) => item.category)).toEqual(['documented-choice']);
+    const moved = setUpWithTraces({ '2030-01-02': [trace] }, decisions);
+    expect(updateThenCheck(moved).verdict?.problems).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
+      'jour de disagreesOn où les options de certaDecisio ne divergent pas : 2030-01-01',
+      'jour où les options de certaDecisio divergent, absent de disagreesOn : 2030-01-02',
+    ]);
+  });
+
+  it('traces : décision inconnue, sans point de décision, option inattendue, confirmation divergente', () => {
+    const setup = setUpWithTraces({
+      '2030-01-01': [
+        { decisionId: 'ignotaDecisio', option: 'do', optionsDisagree: false },
+        { decisionId: 'expectansDecisio', option: 'do', optionsDisagree: true },
+        { decisionId: 'fictaDecisio', option: 'do', optionsDisagree: true },
+        { decisionId: 'confirmatio', option: 'do', optionsDisagree: true },
+      ],
+    });
+    expect(updateThenCheck(setup).verdict?.problems).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
+      'décision inconnue dans les traces (passe des réglages) : ignotaDecisio (1 jour(s), premier 2030-01-01)',
+      'décision consultée sans point de décision écrit (DECISION_POINTS_PENDING, ou hors de la phase 2) : expectansDecisio (1 jour(s), premier 2030-01-01)',
+      'option do prise par fictaDecisio (passe des réglages, attendu rubricae) (1 jour(s), premier 2030-01-01)',
+      'options de confirmatio divergentes alors que disagreesOn est null : 1 jour(s), premier 2030-01-01',
+    ]);
+  });
+
+  it('classements : decisionId inconnu, owner-decision sur une décision prise', () => {
+    const decisions = createFixtureDecisions([FICTA_DECISIO, CERTA_DECISIO]);
+    const setup = setUpWithTraces({}, decisions);
+    setup.side = createFakeSide({ ...DO_WINNERS, '2030-01-03': 'Sancti/01-04' });
+    const classification = {
+      category: 'owner-decision',
+      reason: 'raison factice',
+      evidence: ['Fichier factice, l. 1'],
+      vigiliaValue: 'Sancti/01-04',
+      referenceValue: 'Sancti/01-03',
+    };
+    writeJson(setup.paths.classifications, {
+      '2030-01-03|horas|winner': { ...classification, decisionId: 'certaDecisio' },
+      '2030-01-02|horas|winner': { ...classification, decisionId: 'ignotaDecisio' },
+    });
+    const problems = updateThenCheck(setup).verdict?.problems ?? [];
+    expect(problems).toContain(
+      'owner-decision sur une décision déjà prise : certaDecisio (2030-01-03|horas|winner)',
+    );
+    expect(problems).toContain(
+      'décision inconnue dans liturgy-classifications.json : ignotaDecisio (2030-01-02|horas|winner)',
+    );
+  });
+
+  it('--decision refuse une décision inconnue, une option inconnue, une décision sans point de décision', () => {
+    const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
+    const decide = (decisionId: string, option: string) => () =>
+      run(setup, 'decision', { decision: { decisionId, option } });
+    expect(decide('ignotaDecisio', 'do')).toThrow(/décision inconnue : « ignotaDecisio »/u);
+    expect(decide('fictaDecisio', 'alia')).toThrow(
+      /option inconnue pour fictaDecisio : « alia » \(options : do, rubricae\)/u,
+    );
+    expect(decide('expectansDecisio', 'rubricae')).toThrow(
+      /expectansDecisio n'a pas encore de point de décision/u,
+    );
   });
 });
 
