@@ -201,8 +201,8 @@ describe('jours de désaccord face au registre', () => {
 });
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('54 décisions ; au lot P08, aucun point de décision écrit : les 27 à disagreesOn non nul sont non mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(54);
+  it('55 décisions ; au lot P08, aucun point de décision écrit : les 27 à disagreesOn non nul sont non mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(55);
     expect([...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint)).toEqual([]);
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
     expect(measurement.counts).toEqual({});

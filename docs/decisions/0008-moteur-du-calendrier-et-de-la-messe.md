@@ -1387,7 +1387,8 @@ export function applyDecision<T>(
    la mesure.
 3. **Méta-tests du registre**, dans le moteur (`packages/liturgy-engine/test/rubric-decisions/`, sans
    I/O : le moteur et ses tests n'ont pas les types Node) :
-   - 54 `id`, uniques ; option `do` partout ; règle du nombre d'options (section 7.1) ;
+   - 55 `id` (54 au lot P00, `monthWeeksOctoberNovember` ajoutée au lot P07), uniques ; option
+     `do` partout ; règle du nombre d'options (section 7.1) ;
    - `writtenRubricsOption` est une option de l'entrée, ou `null` ; non null ⇔ `readingIsExplicit` ;
    - état : une entrée non décidée est `provisional` si sa lecture est explicite (option =
      `writtenRubricsOption`), `pending` sinon ; l'option d'un état `decided` est une option de l'entrée ;
@@ -1441,8 +1442,9 @@ Attribution :
 - **Fait au lot P08** (10 décembre 2026) : registre, politiques, point de décision et contrôles de la
   comparaison. Aucun point de décision n'est encore branché dans un calcul. Précisions et décisions
   techniques :
-  - `decision-register.ts` transcrit les 54 entrées (identifiants et options typés :
-    `RubricDecisionId`, `RubricDecisionOptionId<Id>`). « Comportement de DO » et notes restent au
+  - `decision-register.ts` transcrit les 54 entrées, 55 depuis la fusion avec le lot P07
+    (`monthWeeksOctoberNovember`) ; identifiants et options typés : `RubricDecisionId`,
+    `RubricDecisionOptionId<Id>`. « Comportement de DO » et notes restent au
     registre seul. `examples` est vide : les exemples arrivent avec les points de décision ;
   - format de l'état `decided` au registre : « `decided` (AAAA-MM-JJ : note) » ;
   - `DECISION_POINTS_PENDING` (`decision-points-pending.ts`) : les 43 entrées de la phase 2 au lot

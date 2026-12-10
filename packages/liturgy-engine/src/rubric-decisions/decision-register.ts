@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 54 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 55 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -1818,6 +1818,45 @@ export const RUBRIC_DECISIONS = [
     writtenRubricsOption: null,
     doSource: [{ file: 'hc', lines: 'l. 495, 1213-1214, 1234-1235' }],
     appliesOn: { kind: 'examples', dates: ['2025-12-07'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'monthWeeksOctoberNovember',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question:
+      "Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises quand le mois n'a pas place pour toutes ?",
+    rules: [
+      { source: 'CR', number: '19' },
+      { source: 'CR', number: '225' },
+    ],
+    options: {
+      do: {
+        label: "Semaines de DO (octobre sans IIIe semaine, novembre compté depuis l'Avent)",
+        rules: [],
+      },
+      'last-weeks-omitted': {
+        label: 'Semaines comptées depuis le premier dimanche, dernières omises',
+        rules: [
+          { source: 'CR', number: '19' },
+          { source: 'CR', number: '225' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Les semaines d'un mois se comptent depuis son premier dimanche, celui du 1er au 7 (n. 19) ; les leçons d'août à novembre qu'empêche le premier dimanche du mois suivant ou le Ier dimanche de l'Avent sont omises (n. 225) : ce sont les dernières semaines. À relire : le propre du temps du bréviaire peut porter une rubrique particulière pour octobre et novembre.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Date', lines: 'l. 230-244' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 889,
+      note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title, informatives ; 276 jours chacune, ceux dont le titre porte la semaine).",
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },
