@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P10). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P11). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -133,6 +133,25 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     28 décembre un dimanche et des égalités hors de la IIe classe de la vigile de l'Ascension ;
     lignes de DO relues dans la copie (test « Festum Domini » du gagnant l. 492 ; bloc du sanctoral
     l. 201-292 ; lignes de T3 de 1960) ; numéros du Code des branches de la classe.
+- Commémoraisons de Laudes et de la messe (lot P11, `liturgy-engine/src/commemorations/`,
+  `src/precedence/temporal-commemoration.ts`, `commemoration-limit.ts` ; règles dans
+  `docs/calendrier.md`, « Commémoraisons (lot P11) ») :
+  - liste des mémoires après l'occurrence (temporal sous un saint, `climit1960`, Épiphanie à Laudes,
+    paire de fêtes du Seigneur, 28 juin un dimanche) ; mémoires de Laudes (`oratio` et
+    `getcommemoratio` d'`orationes.pl`, clés, limite de 1960) et de la messe n (`setcc`, formulaire
+    `m<n>`, Propagation, grandes litanies) ; portées de DO (code MIT, avis en tête des fichiers) ;
+    `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`) et `computeMassCommemorations` ;
+    identifiants normalisés par construction (même grammaire que la comparaison, testée) ;
+  - cinq points de décision branchés et testés dans les deux sens : `seasonCommemoration`,
+    `commemorationOrder`, `massCommemorationLimitChoice`, `commemorationCountLowerClasses`,
+    `rogationsGreaterLitanies` ; mesures au registre (203, 203 et 69 jours consultés ; 0 jour de
+    désaccord pour les quatre premières, 8 pour les grandes litanies) ;
+  - `liturgie:comparer` : `horas.laudesCommemorations` (11 323 jours) et `missa.commemorations`
+    (11 592 messes, numéros de messe empruntés à l'oracle) actives, identiques à l'oracle ; passe des
+    réglages : 34 écarts à la messe, attribués à `missionSundayCollect` (26) et
+    `rogationsGreaterLitanies` (8) ;
+  - `liturgy-cli` (`test:contenu`) : jours de consultation des cinq décisions (Laudes et messe 1) et
+    répartition des mémoires de Laudes (7 903 jours sans, 3 286 à une, 134 à deux).
 
 ### Modifié
 

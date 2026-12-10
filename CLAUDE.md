@@ -67,7 +67,14 @@ ligne) ; à confirmer par `gh pr checks 2`.
   jour) : `saturdayOfficeClass` consultée dans toute la branche du commun C10, donc aussi les samedis
   16 juillet (`07-16sab`) : 364 jours ; test de la clause « octave ôtée en Carême » de la garde ;
   lignes du bloc du sanctoral (`hc` l. 201-292) relues et corrigées.
-- Reste : merge de la PR 1 ; P11 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+- Lot P11 fait le 10 décembre 2026 sur `feature/phase-2-moteur` : commémoraisons de Laudes et de la
+  messe (`src/commemorations/`, `src/precedence/temporal-commemoration.ts`, `commemoration-limit.ts`),
+  cinq points de décision (`seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`,
+  `commemorationCountLowerClasses`, `rogationsGreaterLitanies`). `horas.laudesCommemorations` et
+  `missa.commemorations` à 0 écart (11 323 jours, 11 592 messes ; numéros de messe empruntés) ; 34
+  écarts des réglages attribués (`missionSundayCollect` 26, `rogationsGreaterLitanies` 8). Test avec
+  base : `liturgy-cli/test-content/commemoration-days.test.ts`. Pas encore relu.
+- Reste : relecture de P11 ; merge de la PR 1 ; P12 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
   « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
@@ -123,12 +130,12 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
-| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10) : le moteur ne dépend pas du lecteur, même en test |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel`) |
+| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11) : le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations`) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 

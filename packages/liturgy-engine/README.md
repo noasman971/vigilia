@@ -62,6 +62,20 @@ jour**, dans `src/precedence/`.
 Écrits pour Vigilia (MPL-2.0) : le tableau des préséances n. 91 en étiquettes (`precedence-table.ts`,
 rattachement supposé) et les neuf inversions latentes (`latent-inversions.ts`).
 
+Portés depuis `horascommon.pl` (fin d'`occurrence`, `climit1960`), `orationes.pl` (`oratio`,
+`getcommemoratio`, titres de `getrefs`) et `missa/propers.pl` (`oratio`, `setcc`, `getcc`,
+`commemoratio`) (lot P11, ADR 0008, sections 6.1, 6.2 et 8.4 ; règles dans `docs/calendrier.md`) :
+les **mémoires dites**, dans `src/commemorations/` et `src/precedence/temporal-commemoration.ts`.
+
+- `computePrecedence` rend la liste des mémoires après l'occurrence et la mémoire retenue ;
+  `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`) et `computeMassCommemorations`
+  (messe n) rendent les mémoires dites, dans l'ordre, avec un identifiant normalisé
+  (`COMMEMORATION_ID_PATTERN`).
+- Cinq points de décision (`seasonCommemoration`, `commemorationOrder`,
+  `massCommemorationLimitChoice`, `commemorationCountLowerClasses`, `rogationsGreaterLitanies`).
+  Écrits pour Vigilia : identifiants, candidates (`commemoration-candidate.ts`), option écrite des
+  grandes litanies (`greater-litanies.ts`).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,

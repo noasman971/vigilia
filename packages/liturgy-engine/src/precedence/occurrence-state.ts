@@ -6,12 +6,15 @@
  * « Occurrence »). Chaque étape (retraits, samedi, Noël, abaissements, gagnant) prend un état et en rend
  * un autre, sans rien modifier.
  */
-import type { FileId } from '@vigilia/content-schema';
+import type { CalendarData, FileId } from '@vigilia/content-schema';
+import type { CalendarCandidates } from '../calendar/calendar-candidates.ts';
 import type { OfficeHeaders, OfficeStringInput } from '../calendar/office-string.ts';
-import type { DayOfWeek } from '../dates/civil-date.ts';
+import { computeDayOfWeek, type DayOfWeek } from '../dates/civil-date.ts';
 import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
+import { createHeaderConditionContext } from '../data/office-header.ts';
 import type { RankLine } from '../data/rank-line.ts';
 import { parseRuleLines, type RuleLines } from '../data/rule-lines.ts';
+import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 
 /** Un candidat de l'occurrence : temporal (`$tname`…) ou sanctoral (`$sname`…). */
 export type OccurrenceSide = {
@@ -42,6 +45,28 @@ export type OccurrenceInput = OfficeStringInput & {
   readonly week: LiturgicalWeek;
   readonly dayOfWeek: DayOfWeek;
 };
+
+/**
+ * Contexte de l'occurrence d'un jour, dans le domaine de ses candidats.
+ * @param candidates Candidats du calendrier (`computeCalendarCandidates`).
+ * @param data Instantané du calendrier.
+ * @param decisions Réglages et carnet.
+ */
+export function createOccurrenceInput(
+  candidates: CalendarCandidates,
+  data: CalendarData,
+  decisions: DecisionContext,
+): OccurrenceInput {
+  return {
+    data,
+    domain: candidates.domain,
+    date: candidates.date,
+    conditions: createHeaderConditionContext(candidates.date, candidates.domain),
+    decisions,
+    week: candidates.temporal.week,
+    dayOfWeek: computeDayOfWeek(candidates.date),
+  };
+}
 
 /** Candidat vide. */
 export const EMPTY_SIDE: OccurrenceSide = Object.freeze({

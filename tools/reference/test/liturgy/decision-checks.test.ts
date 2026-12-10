@@ -216,6 +216,15 @@ const P09_DECISION_POINTS = [
   'missionSundayCollect',
 ] as const;
 
+/** Points de décision écrits au lot P11 (commémoraisons). */
+const P11_DECISION_POINTS = [
+  'seasonCommemoration',
+  'rogationsGreaterLitanies',
+  'commemorationOrder',
+  'commemorationCountLowerClasses',
+  'massCommemorationLimitChoice',
+] as const;
+
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
 const P10_DECISION_POINTS = [
   'holyNameSundayJanuary5Commemoration',
@@ -230,23 +239,28 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 et P10, vingt et un points de décision écrits : 20 des 27 à disagreesOn non nul restent non mesurées', () => {
+  it('55 décisions ; aux lots P09 à P11, vingt-six points de décision écrits : 15 des 27 à disagreesOn non nul restent non mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(55);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
-      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS].sort(),
+      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
     expect(Object.keys(measurement.counts).sort()).toEqual([
       'annunciationAndJosephAfterEaster',
       'ascensionVigilMassRank',
       'christmasOctaveSundayCommemoration',
+      'commemorationCountLowerClasses',
+      'commemorationOrder',
       'holyNameSundayJanuary5Commemoration',
       'lordsFeastsList',
+      'massCommemorationLimitChoice',
       'missionSundayCollect',
+      'rogationsGreaterLitanies',
       'saturdayJanuary12Office',
+      'seasonCommemoration',
     ]);
-    expect(measurement.unmeasured).toHaveLength(20);
+    expect(measurement.unmeasured).toHaveLength(15);
   });
 
   it('--decision : refusé tant que le point de décision n’est pas écrit', () => {

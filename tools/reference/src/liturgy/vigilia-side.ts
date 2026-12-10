@@ -92,11 +92,13 @@ export type VigiliaSide = {
 /**
  * Familles de la messe admises quand le côté emprunte les numéros de messe de l'oracle (ADR 0008,
  * section 8.3). Les autres dépendent de la messe elle-même (gagnant, nombre de messes : lot P12).
- * Lot P07 : `missa.temporal`. Le lot P11 y ajoute `missa.commemorations` s'il active
- * `mass.<n>.commemorations` avant le lot P12 ; le lot P12 retire l'emprunt, et cette liste avec lui.
+ * Lot P07 : `missa.temporal`. Lot P11 : `missa.commemorations` (mémoires de la messe n, calculées
+ * avec le formulaire `…m<n>` du gagnant, comme DO ; vérifié sur les trois messes de Noël et des
+ * Défunts). Le lot P12 retire l'emprunt, et cette liste avec lui.
  */
 export const FAMILIES_WITH_BORROWED_MASS_NUMBERS: ReadonlySet<KeyFamily> = new Set<KeyFamily>([
   'missa.temporal',
+  'missa.commemorations',
 ]);
 
 /**

@@ -20,13 +20,9 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
   // Calendrier : lot P12 (rangs de la messe). Le lot P09 a écrit les points des transferts, du temporal
   // et du sanctoral ; le lot P10, ceux de l'occurrence, de la préséance et de la classe.
   'massPrecedenceRanks',
-  // Commémoraisons : lot P11 (P12 pour le couronnement ; missionSundayCollect écrit au lot P09).
-  'seasonCommemoration',
-  'rogationsGreaterLitanies',
+  // Commémoraisons : lot P12 pour le couronnement (le lot P11 a écrit les points des commémoraisons ;
+  // missionSundayCollect, au lot P09).
   'papalCoronationAnniversary',
-  'commemorationOrder',
-  'commemorationCountLowerClasses',
-  'massCommemorationLimitChoice',
   // Messe : lot P12.
   'credoSecondClassFeasts',
   'credoThirdClassMarianFeasts',

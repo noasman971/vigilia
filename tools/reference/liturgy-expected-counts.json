@@ -15,7 +15,9 @@
     "horas.winner": "active",
     "horas.classNumber": "active",
     "horas.classLabel": "active",
-    "missa.temporal": "active"
+    "horas.laudesCommemorations": "active",
+    "missa.temporal": "active",
+    "missa.commemorations": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -42,7 +44,19 @@
       "different": 0,
       "classified": 0
     },
+    "horas.laudesCommemorations": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
     "missa.temporal": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.commemorations": {
       "identical": 11592,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -65,6 +79,14 @@
       "optionsDisagreeDays": 12,
       "attributedDifferences": 0
     },
+    "commemorationCountLowerClasses": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "commemorationOrder": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
     "holyNameSundayJanuary5Commemoration": {
       "optionsDisagreeDays": 5,
       "attributedDifferences": 0
@@ -73,13 +95,25 @@
       "optionsDisagreeDays": 0,
       "attributedDifferences": 0
     },
+    "massCommemorationLimitChoice": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
-      "attributedDifferences": 0
+      "attributedDifferences": 26
+    },
+    "rogationsGreaterLitanies": {
+      "optionsDisagreeDays": 8,
+      "attributedDifferences": 8
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
       "attributedDifferences": 4
+    },
+    "seasonCommemoration": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
     }
   },
   "pendingR1": 0,

@@ -179,13 +179,13 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`immaculateOnAdventSunday`](#immaculateonadventsunday) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`ascensionVigilMassRank`](#ascensionvigilmassrank) | `latent` | `2` | `feast` | `provisional` | 0 |
 | [`saturdayOfficeClass`](#saturdayofficeclass) | `display` | `2` | `do` | `pending` | — |
-| [`seasonCommemoration`](#seasoncommemoration) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`seasonCommemoration`](#seasoncommemoration) | `disagreement` | `2` | `do` | `pending` | 0 |
 | [`missionSundayCollect`](#missionsundaycollect) | `disagreement` | `2` | `sub-unica` | `provisional` | 31 |
 | [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | `disagreement` | `2` | `privileged` | `provisional` | 8 |
 | [`papalCoronationAnniversary`](#papalcoronationanniversary) | `disagreement` | `2` | `configured` | `provisional` | 34 |
-| [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | à mesurer |
+| [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | 0 |
 | [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | `disagreement` | `2` | `two` | `provisional` | 0 |
-| [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | à mesurer |
+| [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | 0 |
 | [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | à mesurer |
 | [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | à mesurer |
 | [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | à mesurer |
@@ -709,10 +709,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : À mesurer par la comparaison (26 jours où @commemoentries a deux entrées dont une du temps).
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Environ 26 jours où @commemoentries a deux entrées dont une du temps.
+- `appliesOn` : `measured` (203)
+  - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; les deux listes désignent les mêmes mémoires en 2020-2050.
 - Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. À revoir avec la mesure du lot P15 (environ 26 jours).
 
 ## Commémoraisons (phase 2)
@@ -770,7 +770,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Chaque 25 avril (mardi de Pâques si Pâques ou le lundi de Pâques tombe le 25).
 - `disagreesOn` : `dates` (8)
   - Dates : 2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25
-- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement).
+- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement) Option `privileged` telle que codée au lot P11 : mémoire seule aux jours de IIe classe et plus (les 8 jours de désaccord sont tous de rang 5 à 7) ; aux jours de IIIe et IVe classe, en tête des autres mémoires (ordre supposé, CR n. 113, aucun cas en 2020-2050 : les 23 autres jours, S. Marc gagne et sa messe inclut la mémoire). À valider avec la décision.
 
 ### papalCoronationAnniversary
 
@@ -825,10 +825,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `precedence-table`
 - Réglage courant : `precedence-table`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison.
+- `appliesOn` : `measured` (203)
+  - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; l'ordre de DO et celui de n. 113 coïncident en 2020-2050.
 - Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction).
 
 ### commemorationCountLowerClasses
@@ -873,10 +873,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `first-by-order`
 - Réglage courant : `first-by-order`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison (environ 64 jours de IIe classe à deux candidats).
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Environ 64 jours de IIe classe à deux candidats.
+- `appliesOn` : `measured` (69)
+  - Note : Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus, hors octave de Noël, à deux candidates au moins.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (messe 1) ; la première insérée est aussi la première selon l'ordre.
 - Notes : —
 
 ## Messe (phase 2)

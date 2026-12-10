@@ -1185,10 +1185,9 @@ Second tour de la relecture de P10 (10 décembre 2026) :
 - tests de bornes ajoutés : 28 décembre un dimanche (branche de l'octave de Noël non jouée),
   égalité à 4.9 et à 6 de la vigile de l'Ascension à la messe (décision non consultée).
 
-`occurrence.temporal-commemoration`, `occurrence.laudes-only-heading` et
-`commemorations.climit1960` restent au lot P11 ; `precedence.lords-feast-pair` et
-`precedence.june-28-on-sunday` aussi ; `precedence.mass-variants` et
-`precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
+`occurrence.temporal-commemoration`, `commemorations.climit1960`, `precedence.lords-feast-pair` et
+`precedence.june-28-on-sunday` : faits au lot P11 (section 6.1) ; `occurrence.laudes-only-heading`
+en phase 5 ; `precedence.mass-variants` et `precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
 identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --check`).
 
 ### 5.5 Rangs par domaine
@@ -1266,6 +1265,15 @@ leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle
 - Clés de l'office : 10000 − rang × 1000 + indice.
 - Limite (`or` l. 591-601) : si le gagnant est ≥ 5, ou une férie ≥ 4, seule la première clé reste.
 
+Précision du lot P11 (10 décembre 2026) : port de la fin d'`occurrence` (`hc` l. 516-548, 655-777 :
+`@commemoentries`, `$commemoratio`), de `climit1960`, d'`oratio` et de `getcommemoratio` (`or`
+l. 248-626, 651-889 ; titres de `getrefs`, l. 954-1145) ; `computePrecedence` rend la liste finale
+(`commemorations`, `retainedCommemoration`, `temporalCommemoration`), et `computeLaudesCommemorations`
+les mémoires dites. Détail, approximations (**supposé** : sections jugées sur `sectionNames`, renvois
+`@…:Oratio` réduits à leur titre) et mesures : [calendrier.md](../calendrier.md), « Commémoraisons (lot
+P11) ». Clé `horas.laudesCommemorations` identique à l'oracle les 11 323 jours (**vérifié**,
+`liturgie:comparer -- --check` ; 7 903 jours sans mémoire, 3 286 à une, 134 à deux).
+
 ### 6.2 Messe
 
 - Ordre d'insertion : `commemoratio1`, `@commemoentries`, texte inclus du gagnant, Propagation, textes
@@ -1275,6 +1283,17 @@ leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle
 - Jour de IIe classe ou plus (ou férie ≥ 4) : la **première insérée** reste (`pr` l. 391-399), sauf du
   25 au 31 décembre (`nooctnat`, `hc` l. 2295). Plafond : 3 (`pr` l. 400).
 - Oraison du couronnement : avant les commémoraisons, hors `setcc` (`pr` l. 249-255).
+
+Précision du lot P11 (10 décembre 2026) : `computeMassCommemorations` (messe n, formulaire
+`<gagnant>m<n>` s'il existe, `hc` l. 1756-1760) suit l'ordre d'insertion ci-dessus sans
+`commemoratio1`, que DO ne pose qu'aux Vêpres hors de 1960 et aux offices votifs (`hc` l. 1795-1797,
+1896) ; Propagation seulement sous l'option `commemoration` de
+`missionSundayCollect` ; grandes litanies par `rogationsGreaterLitanies` (sous `privileged` :
+mémoire seule en IIe classe, sinon en tête, ordre **supposé**). Points de décision `seasonCommemoration`,
+`commemorationOrder` (deux candidates au moins), `massCommemorationLimitChoice`,
+`commemorationCountLowerClasses` : `src/commemorations/commemoration-order.ts`. Clé
+`missa.commemorations` identique à l'oracle les 11 592 messes (**vérifié**), numéros de messe
+empruntés (section 8.3). Couronnement : lot P12.
 
 ### 6.3 Clés de la messe
 
@@ -1605,9 +1624,9 @@ entrées réglées sur une autre option que `do` :
 | `missionSundayCollect` | `sub-unica` | 31 |
 | `rogationsGreaterLitanies` | `privileged` | 8 |
 | `papalCoronationAnniversary` | `configured` | 34 pour les trois options ; `configured` sans réglage s'écarte de DO les 31 fois où DO dit l'oraison (chaque 18 mai) |
-| `commemorationOrder` | `precedence-table` | à mesurer |
+| `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) |
 | `commemorationCountLowerClasses` | `two` | 0 attendu |
-| `massCommemorationLimitChoice` | `first-by-order` | à mesurer (environ 64) |
+| `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés) |
 | `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer (jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
 | `credoThirdClassMarianFeasts` | `no-credo` | à mesurer |
 | `adventPreface` | `trinity-or-common` | à mesurer (jours de l'Avent sans préface propre) |
@@ -1755,7 +1774,10 @@ rend la comparaison impossible (code 2). Au lot P07, la liste ne contient que `m
 lot P11 y ajoute `missa.commemorations` pour activer `mass.<n>.commemorations` avant le lot P12 : il
 vérifie alors que ses commémoraisons suivent le numéro de messe emprunté (jours à plusieurs messes :
 Noël, Défunts). S'il ne le peut pas, l'activation de `mass.<n>.commemorations` passe au lot P12. Le
-lot P12 retire l'emprunt, et la liste avec lui.
+lot P12 retire l'emprunt, et la liste avec lui. Fait au lot P11 : les mémoires de la messe n sont
+calculées avec le formulaire `m<n>` du gagnant, comme DO ; les 11 592 messes de 2020-2050 sont
+identiques à l'oracle, dont les trois messes de Noël (S. Anastasie à la deuxième) et des Défunts
+(**vérifié**) ; `missa.commemorations` est dans la liste.
 
 ### 8.4 Clé des commémoraisons
 
@@ -1777,7 +1799,10 @@ Définition unique : la **liste ordonnée des commémoraisons effectivement dite
 | Vigile transférée (messe) | `setcc` code 3, fichier `$transfervigil` (`pr` l. 275-279, `hc` l. 124-128), noté `vigilia:<fichier>` par l'oracle | `<fichier>#Vigilia` (0 cas) |
 
 Côté DO : `tools/reference/src/liturgy/commemoration-key.ts`. Côté Vigilia : le moteur produit
-l'identifiant par construction ; un test vérifie la grammaire.
+l'identifiant par construction ; un test vérifie la grammaire. Lot P11 :
+`packages/liturgy-engine/src/commemorations/commemoration.ts` (`COMMEMORATION_ID_PATTERN`, mêmes
+alias) ; `tools/reference/test/liturgy/commemoration-key.test.ts` vérifie que les deux grammaires et
+les identifiants nommés sont les mêmes, et que les deux côtés identifient pareil les cas du tableau.
 
 Règles générales du lot P02, tirées des origines réelles de 2020-2050 :
 
@@ -2381,6 +2406,11 @@ l'aide de DO et dans le registre) :
   T3 pour 1960 lues dans `Transfer/a.txt` à `g.txt` ; test « Festum Domini » du gagnant à la l. 492 ;
   mutations du moteur (clause de l'octave ôtée, ancienne portée de `saturdayOfficeClass`, 28 décembre,
   bornes 4.9 et 6 de la vigile de l'Ascension) toutes détectées par les tests sans base.
+  Au lot P11 (10 décembre 2026) : `hc` l. 516-548, 655-777, 1993-2018, `or` l. 248-626, 651-889,
+  954-1145, `pr` l. 249-344, 379-569 et `SS` l. 860-917 relus ; mémoires de Laudes et de chaque messe
+  identiques à l'oracle sur 2020-2050 (11 323 jours, 11 592 messes) ; jours de consultation des cinq
+  décisions du lot égaux à `appliesOn` (test avec base, Laudes et messe 1, deux réglages) ;
+  répartition des mémoires de Laudes (7 903, 3 286, 134).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2392,7 +2422,8 @@ l'aide de DO et dans le registre) :
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
-  transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10) ; options autres que `do` (au lot P09, seules
+  transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
+  commémoraisons au lot P11, hors des jours de 2020-2050) ; options autres que `do` (au lot P09, seules
   `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
   de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
   la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050, sauf sur

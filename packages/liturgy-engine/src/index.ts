@@ -186,7 +186,11 @@ export type { OccurrenceInput, OccurrenceSide, OccurrenceState } from './precede
 export type { OccurrenceWinner, WinnerOrigin } from './precedence/winner.ts';
 export { describeSaturdayCommune, SATURDAY_OFFICE_TITLE } from './precedence/saturday-of-our-lady.ts';
 export { computePrecedence, readCommuneReference } from './precedence/precedence.ts';
-export type { CommuneReference, PrecedenceResult } from './precedence/precedence.ts';
+export type {
+  CommemorationRemovalRule,
+  CommuneReference,
+  PrecedenceResult,
+} from './precedence/precedence.ts';
 export { computeLiturgicalClass } from './precedence/liturgical-class.ts';
 export type { ClassBranch, LiturgicalClass, LiturgicalClassNumber } from './precedence/liturgical-class.ts';
 export {
@@ -204,4 +208,20 @@ export type {
 export { LATENT_INVERSIONS } from './precedence/latent-inversions.ts';
 export type { LatentInversion, LatentInversionStatus } from './precedence/latent-inversions.ts';
 export { computeDayInDomain, computeLiturgicalDay } from './compute-day.ts';
+// Commémoraisons (lot P11).
+export {
+  COMMEMORATION_ID_PATTERN,
+  identifyCommemoratedOffice,
+  identifyEmbeddedCommemoration,
+  identifyVigil,
+  LITANIAE_MAJORES_ID,
+  PROPAGATION_ID,
+} from './commemorations/commemoration.ts';
+export type { Commemoration, CommemorationOrigin } from './commemorations/commemoration.ts';
+export { computeLaudesCommemorations } from './commemorations/laudes-commemorations.ts';
+export { computeMassCommemorations } from './commemorations/mass-commemorations.ts';
+export { findGreaterLitaniesDate } from './commemorations/greater-litanies.ts';
+export { computeCommemorationLimit } from './precedence/commemoration-limit.ts';
+export type { CommemorationLimit } from './precedence/commemoration-limit.ts';
+export { createOccurrenceInput } from './precedence/occurrence-state.ts';
 export type { DayInDomain, LiturgicalDay } from './compute-day.ts';

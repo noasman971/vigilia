@@ -644,9 +644,10 @@ commemoratio` un dimanche (31 jours ; le 13 janvier un dimanche, confirmation
 `C10…`) : DO réécrit le rang (« Sanctæ Mariæ Sabbato;;Simplex;;1.3;;ex C10x ») et la règle (`ex C10x`,
 sans `Oratio Dominica`, l. 1866-1870) ; le samedi 16 juillet (`07-16sab`), aussi.
 
-Restent au lot P11 : mémoire du temporal, `climit1960`, paires de fêtes du Seigneur, 28 juin un
-dimanche. Au lot P12 : messes multiples (`m1` à `m3`), commun `Epi1-0a` des féries après le Ier
-dimanche après l'Épiphanie, point de décision de `massPrecedenceRanks`.
+Faits au lot P11 (section « Commémoraisons (lot P11) ») : mémoire du temporal, `climit1960`, paires
+de fêtes du Seigneur, 28 juin un dimanche. Au lot P12 : messes multiples (`m1` à `m3`) du gagnant
+de la préséance, commun `Epi1-0a` des féries après le Ier dimanche après l'Épiphanie, point de
+décision de `massPrecedenceRanks`.
 
 ### Classe (lot P10)
 
@@ -723,6 +724,100 @@ b2) ; Immaculée un dimanche de l'Avent (4 jours ; CR n. 15) ; 13 janvier un dim
 VAR n. 24). La légende de l'image ne définit que les codes 1 à 9 : le sens du code 0 (« pas
 d'occurrence prévue ») est **supposé**, et ces 4 jours le contredisent. La vigile de Noël, vigile de Ire classe, n'a pas de ligne.
 Le test signale un désaccord nouveau sans rien décider.
+
+### Commémoraisons (lot P11)
+
+Port de la fin d'`occurrence` (`hc` l. 516-548, 655-777), de `climit1960` (l. 1993-2018), d'`oratio`
+et de `getcommemoratio` de l'office (`or` l. 248-626, 651-889 ; `getrefs`, l. 954-1145) et de la
+messe (`pr` l. 249-344, 379-569). Jour même : Laudes à l'office, chaque messe. Code :
+`packages/liturgy-engine/src/commemorations/`, `src/precedence/temporal-commemoration.ts`,
+`commemoration-limit.ts`. API : `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`,
+champ `laudesCommemorations`) et `computeMassCommemorations` (messe n).
+
+Liste après l'occurrence (`@commemoentries`) :
+
+- le saint gagne : le temporal passe en tête s'il atteint 2.1 (saint de rang 5 ou plus) ou 1.5, sauf
+  sous un saint de rang 7 ou plus, le 1er janvier, et un temporal « Cor… » sous le Précieux Sang
+  (l. 538-541) ; le 12 janvier
+  (`01-12t`), l'Épiphanie à sa place, à l'office (l. 534-537) ;
+- le temporal gagne : le saint passe en tête si `climit1960` l'admet (l. 674-676) et si la règle du
+  temporal n'omet pas les mémoires ; sinon la première mémoire du calendrier, à la même condition
+  (l. 732-765) ; `Epi1-0a` gagnant à l'office : l'Épiphanie en tête (l. 771-777) ;
+- `$commemoratio` (mémoire retenue) : la première de la liste. Les retraits de la préséance s'y
+  ajoutent : paire de fêtes du Seigneur (`Festum Domini` du gagnant et de la mémoire retenue) et 28
+  juin un dimanche (`hc` l. 1682-1870). Aucun cas en 2020-2050, comme `climit1960` (mesuré).
+
+Laudes (`or` l. 248-601) :
+
+- rien si la règle dit « omit … commemoratio », ou si le jour est de rang 7 ou plus ;
+- textes inclus du gagnant (`[Commemoratio 2]`, sinon `[Commemoratio]`), sauf Ire classe hors
+  `Pasc0`, `Pasc7`, `Pent01`, et `nocomm1960` ; coupés aux lignes « ! » ; pièce omise : vide, octave
+  ou dimanche hors de l'octave de Noël (`nooctnat`), vigile incluse dans un saint hors des quatre
+  vigiles de 1960 ; clé 3000 (dimanche), 7900 + indice (octave), 9900 + indice ;
+- chaque fichier de la liste, si `getcommemoratio` en compose le texte : oraison (propre, du
+  dimanche avec « Oratio Dominica », `Oratio 2`, du commun, du pape) et antienne trouvées ; férie de
+  rang inférieur à 2.1 refusée ; jour dans une octave refusé sous un saint de IIe classe ; clé
+  10000 − 1000 × rang + indice (7000 pour un dimanche ou le 5 janvier) ; puis ses textes inclus et
+  sa vigile (clé 8500 + indice) ;
+- tri des clés en chaînes (`sort keys` de Perl ; nombres écrits comme Perl, `%.15g`) ; limite de
+  1960 : gagnant de rang 5 ou plus, ou férie de rang 4 ou plus, la première clé seule.
+
+Messe (`pr` l. 249-344, 379-509) :
+
+- formulaire de la messe n : `<gagnant>m<n>` s'il existe dans `missa` (`hc` l. 1756-1760) ; sa règle
+  et son rang ; les numéros de messe viennent encore de l'oracle (lot P12) ;
+- code 2 : chaque fichier de la liste (rang du jour inférieur à 6, ou dimanche, ou rang 6, ou
+  temporal de rang 2 à 4), si son oraison est trouvée (propre, du commun, du dimanche, du pape) ;
+  férie de rang inférieur à 2 refusée ;
+- code 10 : texte inclus du gagnant (`[Commemoratio Oratio]`), sauf octave d'un jour de rang 5 ou
+  plus, dimanche, rang au-dessus de 6.9, `nocomm1960`, « no commemoratio » ; Propagation
+  (`Tempora/10-DUP`) le dimanche des Missions, option `commemoration` de `missionSundayCollect`
+  (sous `sub-unica`, elle n'est pas une mémoire) ; code 22 : texte inclus de la mémoire retenue,
+  sous la IIe classe ;
+- clés de `setcc` (dimanche 10, saint 30 + 8 − rang, octave 40, férie majeure 50, vigile 60, simple ou
+  texte inclus 80, 99 le dimanche des Missions ; `Comkey=`), puis « 1 » ou « 0 », puis l'indice ;
+  clés de 999 ou moins écartées (`getcc`) ; IIe classe ou plus hors de l'octave de Noël : la
+  première insérée ; plafond 3 ;
+- grandes litanies : décision `rogationsGreaterLitanies` le 25 avril (le mardi de Pâques si Pâques
+  tombe le 24 ou le 25 avril ; `findGreaterLitaniesDate`).
+
+Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoration-days.test.ts`) :
+
+| Id | Consultée | Option `do` | Autre option | Jours de désaccord |
+|---|---|---|---|---|
+| `seasonCommemoration` | deux candidates au moins : 203 jours (Laudes 198, messe 203) | temporal mis en tête | liste lue | 0 |
+| `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 (stable) | 0 |
+| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours | première insérée | première selon l'ordre | 0 |
+| `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
+| `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
+
+Liste lue de `seasonCommemoration` (supposée) : dimanches, féries de l'Avent, du Carême (dès le
+mercredi des Cendres) et de la Passion, Quatre-Temps (titre lu après `officestring`), jours dans
+l'octave de Noël ; jamais un texte inclus (identifiant suffixé), ni les grandes litanies (n. 81). Le
+numéro de n. 91 d'une mémoire est celui de son fichier (rattachement supposé) ; un texte inclus est
+une simple mémoire.
+
+Identifiants (ADR 0008, section 8.4) : le moteur les produit dans la grammaire de la comparaison
+(`COMMEMORATION_ID_PATTERN`, même source que le comparateur ; test dans `tools/reference`).
+
+Mesure (`liturgie:comparer -- --check`, 2020-2050) : `horas.laudesCommemorations` identique à
+l'oracle les 11 323 jours (7 903 sans mémoire, 3 286 à une, 134 à deux) ; `missa.commemorations`
+identique les 11 592 messes, dont les trois messes de Noël et des Défunts (numéros empruntés). Passe
+des réglages : 34 écarts à la messe, tous attribués : `missionSundayCollect` 26 (les 5 autres
+dimanches des Missions sont des 18 octobre, où S. Luc, inséré le premier, reste seul sous les deux
+options) et `rogationsGreaterLitanies` 8.
+
+Approximations du moteur (**supposé**, mesuré sans écart sur 2020-2050) :
+
+- présence d'une section jugée sur `sectionNames` (une section peut n'avoir que des variantes sous
+  condition) ; l'instantané n'a pas le texte des oraisons et antiennes ;
+- un renvoi `@Fichier:…Oratio…` d'une section `[Commemoratio…]` devient le titre que DO lui donne
+  (« !Commemoratio » et l'`[Officium]` du fichier) et des lignes neutres : les tests de DO ne portent
+  que sur les titres ; un renvoi à une autre section garde sa ligne (propres de Passau seulement) ;
+- `$solemn` (Vêpres) et les variantes d'autres versions ne sont pas portés ; retraits de la
+  préséance jugés sur le gagnant de l'office, pas sur le formulaire `m<n>` ;
+- la lecture des mémoires par `officestring` note aussi la confirmation `septemberEmberDays`
+  (Quatre-Temps de septembre commémorés), seulement des jours où le calendrier la note déjà (mesuré).
 
 ## Jeûne et abstinence
 

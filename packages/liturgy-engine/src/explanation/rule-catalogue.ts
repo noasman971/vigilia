@@ -215,6 +215,75 @@ const TRANSFER_RULES = {
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
+/**
+ * Commémoraisons de Laudes et de la messe (lot P11 ; `docs/calendrier.md`, « Commémoraisons (lot
+ * P11) »). Paramètres : `list` (identifiants dits, dans l'ordre), `season`, `mass`, `file`.
+ */
+const COMMEMORATION_RULES = {
+  'commemorations.epiphany-at-lauds': {
+    summary: 'Laudes : mémoire de l’Épiphanie ({file}) en tête.',
+    citations: [],
+    doSource: hc('l. 534-537, 771-777'),
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'commemorations.season': {
+    summary: 'Mémoires « du temps » : {season}.',
+    citations: cr('81', '112c', '113'),
+    doSource: hc('l. 516-548'),
+    isDoOnly: false,
+    decisionIds: ['seasonCommemoration'],
+  },
+  'commemorations.order': {
+    summary: 'Ordre des mémoires : {list}.',
+    citations: cr('113', '114'),
+    doSource: [
+      { file: 'or', lines: 'l. 483-501, 591-614' },
+      { file: 'pr', lines: 'l. 379-443' },
+    ],
+    isDoOnly: false,
+    decisionIds: ['commemorationOrder'],
+  },
+  'commemorations.second-class-limit': {
+    summary: 'Jour de IIe classe ou plus : une seule mémoire ({list}).',
+    citations: cr('111a', '111b', '111c'),
+    doSource: [
+      { file: 'or', lines: 'l. 591-601' },
+      { file: 'pr', lines: 'l. 391-399' },
+    ],
+    isDoOnly: false,
+    decisionIds: ['massCommemorationLimitChoice'],
+  },
+  'commemorations.lower-class-count': {
+    summary: 'Jour de IIIe ou IVe classe : mémoires gardées ({list}).',
+    citations: cr('111d', '114'),
+    doSource: [{ file: 'pr', lines: 'l. 400' }],
+    isDoOnly: false,
+    decisionIds: ['commemorationCountLowerClasses'],
+  },
+  'commemorations.greater-litanies': {
+    summary: 'Grandes litanies, à la messe : {list}.',
+    citations: cr('80', '81', '108f'),
+    doSource: [{ file: 'pr', lines: 'l. 309-322' }],
+    isDoOnly: false,
+    decisionIds: ['rogationsGreaterLitanies'],
+  },
+  'commemorations.lauds-list': {
+    summary: 'Mémoires de Laudes : {list}.',
+    citations: cr('108', '111', '113'),
+    doSource: [{ file: 'or', lines: 'l. 248-626' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'commemorations.mass-list': {
+    summary: 'Mémoires de la messe {mass} : {list}.',
+    citations: cr('108', '111', '113', '453'),
+    doSource: [{ file: 'pr', lines: 'l. 249-344, 379-509' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
 const CALENDAR_RULES = {
   'calendar.leap-year-sanctoral-key': {
     summary: 'Année bissextile : le 24 février est doublé, S. Matthias le 25 (clé {key}).',
@@ -453,19 +522,20 @@ export const RULE_CATALOGUE = {
     decisionIds: ['ascensionVigilMassRank'],
   },
   'occurrence.temporal-commemoration': {
-    summary: 'Mémoire du temporal sous un saint.',
+    summary: 'Mémoire du temporal ({file}) sous un saint.',
     citations: cr('26', '111', '112a'),
     doSource: hc('l. 516-548'),
     isDoOnly: false,
     decisionIds: [],
   },
   'commemorations.climit1960': {
-    summary: 'Filtre des mémoires du sanctoral (1960).',
+    summary: 'Mémoire de {file} omise sous le temporal (filtre de 1960).',
     citations: cr('108b', '111a', '111b', '112d'),
-    doSource: hc('l. 1993-2018'),
+    doSource: hc('l. 674-676, 1993-2018'),
     isDoOnly: false,
     decisionIds: [],
   },
+  ...COMMEMORATION_RULES,
   'precedence.tempora-none': {
     summary: 'Vigile de Noël (12-24, 12-24s) : aucune mémoire.',
     citations: cr('30a'),
