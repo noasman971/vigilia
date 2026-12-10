@@ -5,9 +5,10 @@
  * fabrique aucune phrase : la CLI (lot P16) et l'app (phase 3) les rendent.
  *
  * Contenu initial (lot P08) : les branches de l'occurrence et de la préséance de l'ADR 0008,
- * section 5.4, transcrites telles quelles. Leurs lignes de `hc` (`web/cgi-bin/horas/horascommon.pl`) ont
- * été lues le 4 décembre 2026 : le lot qui porte une branche (P10, P11) les relit dans la copie, et
- * précise le modèle de phrase et ses paramètres. `occurrence.laudes-only-heading` (même tableau) attend
+ * section 5.4. Leurs lignes de `hc` (`web/cgi-bin/horas/horascommon.pl`) ont été lues le 4 décembre
+ * 2026 ; trois phrases (b1, abaissement en Avent et Carême, temporal par défaut) ont été relues dans la
+ * copie le 10 décembre 2026 et suivent les conditions de DO (l. 392-394, 464, 478-483). Le lot qui porte
+ * une branche (P10, P11) relit ses lignes, et précise le modèle de phrase et ses paramètres. `occurrence.laudes-only-heading` (même tableau) attend
  * son lot : ses règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
@@ -23,7 +24,11 @@ import type { DoSourceCitation, RubricCitation } from './citations.ts';
 export type RuleCatalogueEntry = {
   /** Modèle de phrase en français, avec ses paramètres entre accolades (« {temporal} »). */
   readonly summary: string;
-  /** Règles écrites citées ; au moins une si la règle n'est pas propre à DO. */
+  /**
+   * Règles écrites citées. Une règle qui n'est pas propre à DO cite le Code (CR) ; seules les exceptions
+   * listées par `test/explanation/rule-catalogue.test.ts`, avec leur raison, citent une autre règle
+   * écrite seulement (VAR…). Un numéro du Code ne s'ajoute qu'après lecture soumise au propriétaire.
+   */
   readonly citations: readonly RubricCitation[];
   readonly doSource: readonly DoSourceCitation[];
   /** Vrai pour une règle propre à DO, sans numéro du Code. */
@@ -73,7 +78,8 @@ export const RULE_CATALOGUE = {
     decisionIds: [],
   },
   'occurrence.b1-temporal-under-major-feast': {
-    summary: 'Saint de rang 6 ou plus : le temporal est ôté (sauf rangs 2.1, 3.9, 4.9 et dimanche).',
+    summary:
+      'Saint de rang 6 ou plus, temporal de rang inférieur à 6 (sauf rangs 2.1, 3.9, 4.9 et dimanche) : le temporal est ôté.',
     citations: cr('26', '108', '111a'),
     doSource: hc('l. 391-395'),
     isDoOnly: false,
@@ -101,14 +107,16 @@ export const RULE_CATALOGUE = {
     decisionIds: [],
   },
   'occurrence.advent-lent-lowering': {
-    summary: 'Fête de rang supérieur à 6 en Avent ou en Carême : rang ramené à 6.01.',
+    summary:
+      'Saint de rang supérieur à 6 en Avent ou de la Septuagésime à Pâques (semaines Adv, Quadp, Quad), sauf la vigile de Noël (12-24) et les fêtes de patron (Patronus) : rang ramené à 6.01.',
     citations: cr('15'),
     doSource: hc('l. 464-468'),
     isDoOnly: false,
     decisionIds: [],
   },
   'occurrence.temporal-by-default': {
-    summary: 'Pas de saint, saint de rang 1.1 ou moins, ou samedi : le temporal gagne.',
+    summary:
+      'Pas de saint, saint de rang 1.1 ou moins, ou office de la Vierge le samedi déjà retenu au temporal : le temporal gagne.',
     citations: [...cr('78'), { source: 'VAR', number: '4-5' }],
     doSource: hc('l. 478-483'),
     isDoOnly: false,

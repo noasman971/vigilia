@@ -5,9 +5,11 @@ import {
   describeStepDecisionProblem,
   findLastAppliedDecision,
   recordStep,
+  type ExplanationRecorder,
 } from '../../src/explanation/explanation-step.ts';
 import type { RuleCatalogueEntry } from '../../src/explanation/rule-catalogue.ts';
-import { applyDecision } from '../../src/rubric-decisions/apply-decision.ts';
+import * as engine from '../../src/index.ts';
+import { applyDecision, type DecisionContext } from '../../src/rubric-decisions/apply-decision.ts';
 import type { AppliedDecision } from '../../src/rubric-decisions/decision-types.ts';
 
 const APPLIED: AppliedDecision = {
@@ -27,6 +29,17 @@ const ENTRY: RuleCatalogueEntry = {
   decisionIds: ['massPrecedenceRanks'],
 };
 
+function createContext(): DecisionContext {
+  return { settings: { policy: 'current', overrides: {} }, recorder: createExplanationRecorder() };
+}
+
+/** Carnet où `massPrecedenceRanks` a été appliquée une fois ; rend la trace notée. */
+function applyOnce(): { recorder: ExplanationRecorder; applied: AppliedDecision } {
+  const context = createContext();
+  applyDecision('massPrecedenceRanks', { do: () => 'a', 'office-ranks': () => 'b' }, context, String);
+  return { recorder: context.recorder, applied: context.recorder.decisions[0]! };
+}
+
 describe('carnet de l’explication', () => {
   it('note une étape sans décision, paramètres copiés', () => {
     const recorder = createExplanationRecorder();
@@ -45,23 +58,37 @@ describe('carnet de l’explication', () => {
   });
 
   it('une étape ne porte que les décisions que sa règle déclare', () => {
-    expect(describeStepDecisionProblem('regula.ficta', ENTRY, null)).toBeNull();
-    expect(describeStepDecisionProblem('regula.ficta', ENTRY, APPLIED)).toBeNull();
-    expect(describeStepDecisionProblem('regula.ficta', { ...ENTRY, decisionIds: [] }, APPLIED)).toBe(
+    const { recorder, applied } = applyOnce();
+    expect(describeStepDecisionProblem(recorder, 'regula.ficta', ENTRY, null)).toBeNull();
+    expect(
+      describeStepDecisionProblem(recorder, 'regula.ficta', { ...ENTRY, decisionIds: [] }, applied),
+    ).toBe(
       'La règle regula.ficta ne déclare pas la décision massPrecedenceRanks (decisionIds du catalogue).',
     );
-    const recorder = createExplanationRecorder();
-    expect(() => recordStep(recorder, 'occurrence.saint-above-temporal', {}, APPLIED)).toThrow(
+    expect(() => recordStep(recorder, 'occurrence.saint-above-temporal', {}, applied)).toThrow(
       /ne déclare pas la décision massPrecedenceRanks/u,
     );
     expect(recorder.steps).toEqual([]);
   });
 
+  it('une décision déclarée et appliquée dans ce calcul : étape valable', () => {
+    const { recorder, applied } = applyOnce();
+    expect(describeStepDecisionProblem(recorder, 'regula.ficta', ENTRY, applied)).toBeNull();
+  });
+
+  it('une décision déclarée mais pas appliquée dans ce calcul : refusée', () => {
+    const { recorder, applied } = applyOnce();
+    const expected = 'Décision massPrecedenceRanks non appliquée dans ce calcul (applyDecision).';
+    // Une trace d'un autre calcul, ou une copie de la trace notée : pas la trace de ce carnet.
+    expect(describeStepDecisionProblem(createExplanationRecorder(), 'regula.ficta', ENTRY, applied)).toBe(
+      expected,
+    );
+    expect(describeStepDecisionProblem(recorder, 'regula.ficta', ENTRY, { ...applied })).toBe(expected);
+    expect(describeStepDecisionProblem(recorder, 'regula.ficta', ENTRY, APPLIED)).toBe(expected);
+  });
+
   it('retrouve la dernière application d’une décision', () => {
-    const context = {
-      settings: { policy: 'current', overrides: {} } as const,
-      recorder: createExplanationRecorder(),
-    };
+    const context = createContext();
     expect(findLastAppliedDecision(context.recorder, 'massPrecedenceRanks')).toBeNull();
     applyDecision('massPrecedenceRanks', { do: () => 'a', 'office-ranks': () => 'b' }, context, String);
     applyDecision('massPrecedenceRanks', { do: () => 'c', 'office-ranks': () => 'c' }, context, String);
@@ -69,5 +96,18 @@ describe('carnet de l’explication', () => {
       context.recorder.decisions[1],
     );
     expect(findLastAppliedDecision(context.recorder, 'roseVestments')).toBeNull();
+  });
+
+  it('index public : aucune fonction qui note une trace sans applyDecision', () => {
+    expect(Object.keys(engine)).not.toContain('recordAppliedDecision');
+    expect(Object.keys(engine)).not.toContain('describeStepDecisionProblem');
+    expect(Object.keys(engine)).toEqual(expect.arrayContaining(['applyDecision', 'recordStep']));
+  });
+
+  it('listes du carnet en lecture seule pour l’appelant (contrôle à la compilation)', () => {
+    const recorder = createExplanationRecorder();
+    // @ts-expect-error -- liste en lecture seule : une trace ne vient que d'applyDecision.
+    expect(() => recorder.decisions.push(APPLIED)).not.toThrow();
+    expect(recorder.decisions).toEqual([APPLIED]);
   });
 });

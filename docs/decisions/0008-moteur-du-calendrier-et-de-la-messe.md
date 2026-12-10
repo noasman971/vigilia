@@ -393,6 +393,19 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
   - catalogue initial : les 23 branches de la section 5.4 (sans `occurrence.laudes-only-heading`, dont
     les règles sont renvoyées à la phase 5), `decisionIds` vides ; lignes de `hc` lues le
     4 décembre 2026, à relire par le lot qui porte la branche (P10, P11). Chaque lot ajoute ses règles.
+- **Corrigé après la relecture de P08** (10 décembre 2026) :
+  - « cite le Code » : le test exige une citation `CR` de chaque règle non `isDoOnly`, et aucune d'une
+    règle `isDoOnly`, sauf les exceptions qu'il liste avec leur raison (elles citent une autre règle
+    écrite). Seule exception : `precedence.epiphany-week-commune`, qui ne cite que VAR n. 23 (tableau
+    de la section 5.4). Un numéro du Code ne s'y ajoute qu'après une lecture soumise au propriétaire ;
+  - le contrôle d'une étape (`describeStepDecisionProblem`) vérifie aussi que la décision est la trace
+    même notée dans ce carnet (pas une copie, pas celle d'un autre calcul) ; testé sans base avec une
+    entrée factice, puisqu'aucune règle ne déclare encore de décision ;
+  - `recordAppliedDecision` et `describeStepDecisionProblem` ne sont plus dans l'index public, et les
+    listes du carnet sont en lecture seule pour l'appelant : une trace ne vient que d'`applyDecision`.
+    Garde-fou à la compilation, pas contre un contournement voulu (conversion de type) ;
+  - trois modèles de phrase (b1, `advent-lent-lowering`, `temporal-by-default`) suivent les
+    conditions de `hc`, comme la colonne « Effet » de la section 5.4.
 
 ### 3.7 Règles de code
 
@@ -1019,12 +1032,12 @@ de moins de 40 lignes, avec son `RuleId`.
 | `occurrence.c3-vigil-on-sunday` | l. 373-375 | vigile un dimanche (sauf décembre) | 10 | CR n. 33 |
 | `occurrence.c4-octave-day-outside-christmas` | l. 376 | « infra octavam » hors Noël | 4 (`11-02oct`) | CR n. 64 |
 | `occurrence.c5-sanctoral-on-sunday` | l. 379-381 | dimanche : saint ôté selon les rangs | 1 376 | CR n. 15, 16, 33, 111b |
-| `occurrence.b1-temporal-under-major-feast` | l. 391-395 | saint ≥ 6 : temporal ôté (sauf 2.1, 3.9, 4.9, dimanche) | 320 | CR n. 26, 108, 111a |
+| `occurrence.b1-temporal-under-major-feast` | l. 391-395 | saint ≥ 6, temporal < 6 : temporal ôté (sauf 2.1, 3.9, 4.9, dimanche) | 320 | CR n. 26, 108, 111a |
 | `occurrence.b2-sunday-under-lords-feast` | l. 396-400 | dimanche ≤ 5 sous une fête du Seigneur ≥ 5 | 52 | CR n. 16a, 17, 112b ; TAB note 1 |
 | `occurrence.saturday-of-our-lady` | l. 423-443 | samedi, tout < 1.4 : `C10x`, rang 1.3 | 359 | CR n. 78 |
 | `occurrence.christmas-octave-sunday` | l. 457-463 | dimanche 29-31 décembre : saint remplacé par un fichier vide | 12 | CR n. 69, 108c, 111b, 112c |
-| `occurrence.advent-lent-lowering` | l. 464-468 | fête > 6 en Avent ou Carême → 6.01 | 31 (messe : 54) | CR n. 15 |
-| `occurrence.temporal-by-default` | l. 478-483 | pas de saint, saint ≤ 1.1, samedi | 5 216 | CR n. 78 ; VAR n. 4-5 |
+| `occurrence.advent-lent-lowering` | l. 464-468 | saint > 6, semaine `Adv`, `Quadp` ou `Quad` (Avent, Septuagésime à Pâques), sauf `12-24` et règle `Patronus` → 6.01 | 31 (messe : 54) | CR n. 15 |
+| `occurrence.temporal-by-default` | l. 478-483 | pas de saint, saint ≤ 1.1, ou temporal déjà « Sanctæ Mariæ Sabbato » (office de la Vierge le samedi) | 5 216 | CR n. 78 ; VAR n. 4-5 |
 | `occurrence.saint-above-temporal` | l. 484-485 | saint > temporal | 5 487 | CR n. 91 |
 | `occurrence.sunday-yields-to-feast` | l. 486-493 | dimanche ≤ 5 ; saint ≥ 6, ou ≥ 5 fête du Seigneur | 0 | CR n. 16a, 17, 91 |
 | `occurrence.immaculate-on-advent-sunday` | l. 494-496 | Immaculée un dimanche de l'Avent | 4 | CR n. 15 |
@@ -1040,7 +1053,9 @@ de moins de 40 lignes, avec son `RuleId`.
 | `precedence.epiphany-week-commune` | l. 1766-1777 | messe, féries qui suivent le Ier dimanche après l'Épiphanie, avant le 13 janvier (semaine `Epi1`, fichier `01-xx` avec xx < 13, pas un dimanche) : commun `Epi1-0a`. Avant ce dimanche, messe de l'Épiphanie | — | VAR n. 23 |
 
 Les lignes de `hc` de ce tableau viennent de la lecture du 4 décembre ; chaque lot les relit avant de
-porter.
+porter. La colonne « Effet » de trois lignes (b1, `advent-lent-lowering`, `temporal-by-default`) a été
+relue dans la copie le 10 décembre 2026 (relecture de P08 : `hc` l. 392-394, 464, 478-483 ; `Date`
+l. 54-56 pour `Quadp`) : description de DO, aucune rubrique tranchée.
 
 ### 5.5 Rangs par domaine
 
@@ -1364,7 +1379,8 @@ Attribution :
   - `DECISION_POINTS_PENDING` (`decision-points-pending.ts`) : les 43 entrées de la phase 2 au lot
     P08. Chaque lot retire celles dont il écrit le point ; vide à la fin du lot P15 ;
   - `applyDecision` (section 7.3) prend une issue par option **du registre**, vérifiée à la
-    compilation et à l'exécution ; chaque issue est appelée une fois, dans l'ordre du registre, et ne
+    compilation (figé par deux `@ts-expect-error` des tests : option manquante, option inconnue ;
+    relecture de P08) et à l'exécution ; chaque issue est appelée une fois, dans l'ordre du registre, et ne
     doit rien noter au carnet (sinon l'explication garderait le chemin d'une option non prise).
     `AppliedDecision` ajoute `isDoOption` et `isOverride`. Le contexte est
     `DecisionContext { settings, recorder }`, en attendant le contexte du moteur ;

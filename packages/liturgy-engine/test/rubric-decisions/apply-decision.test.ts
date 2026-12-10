@@ -96,7 +96,27 @@ describe('applyDecision', () => {
     expect(calls).toEqual(['do', 'may-18-with-impediments', 'configured']);
   });
 
-  it('options qui ne sont pas celles du registre : erreur', () => {
+  it('options qui ne sont pas celles du registre : refusées à la compilation', () => {
+    // Le typecheck du dépôt couvre ces tests : si `DecisionOutcomes` était assoupli, la directive
+    // deviendrait inutile et `npm run typecheck` échouerait (TS2578).
+    const context = createContext();
+    const missing = () =>
+      // @ts-expect-error -- option « office-ranks » manquante.
+      applyDecision('massPrecedenceRanks', { do: () => 'Textus primus' }, context, describeValue);
+    const unknown = () =>
+      applyDecision(
+        'massPrecedenceRanks',
+        // @ts-expect-error -- option « inventa » inconnue du registre.
+        { do: () => 'Textus primus', 'office-ranks': () => 'Textus secundus', inventa: () => 'x' },
+        context,
+        describeValue,
+      );
+    expect(missing).toThrow(/options do reçues, do, office-ranks attendues/u);
+    expect(unknown).toThrow(/options do, inventa, office-ranks reçues, do, office-ranks attendues/u);
+    expect(context.recorder.decisions).toEqual([]);
+  });
+
+  it('options qui ne sont pas celles du registre : erreur à l’exécution', () => {
     const outcomes = { do: () => 'Textus primus' } as unknown as Parameters<
       typeof applyDecision<'massPrecedenceRanks', string>
     >[1];

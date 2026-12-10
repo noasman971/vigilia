@@ -5,7 +5,10 @@
  *
  * Le carnet (`ExplanationRecorder`) est local à un calcul : une mutation locale, un résultat
  * déterministe. Il garde aussi chaque décision appliquée (`applyDecision`), dans l'ordre : ce sont les
- * traces que la comparaison lit pour attribuer un écart avec DO à sa décision (section 7.5).
+ * traces que la comparaison lit pour attribuer un écart avec DO à sa décision (section 7.5). Ses listes
+ * sont en lecture seule pour l'appelant, et la fonction qui note une trace n'est pas dans l'index : une
+ * trace vient d'un point de décision. Ces garde-fous évitent une erreur ; ils n'arrêtent pas un
+ * contournement voulu (conversion de type).
  */
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { getRuleCatalogueEntry, type RuleCatalogueEntry, type RuleId } from './rule-catalogue.ts';
@@ -20,11 +23,17 @@ export type ExplanationStep = {
   readonly decision: AppliedDecision | null;
 };
 
-/** Carnet d'un calcul : étapes et décisions appliquées, dans l'ordre. */
+/**
+ * Carnet d'un calcul : étapes et décisions appliquées, dans l'ordre. Listes en lecture seule pour
+ * l'appelant : seuls `recordStep` et `applyDecision` y écrivent.
+ */
 export type ExplanationRecorder = {
-  readonly steps: ExplanationStep[];
-  readonly decisions: AppliedDecision[];
+  readonly steps: readonly ExplanationStep[];
+  readonly decisions: readonly AppliedDecision[];
 };
+
+/** Le même carnet, vu par les deux fonctions qui y écrivent. */
+type WritableRecorder = { readonly steps: ExplanationStep[]; readonly decisions: AppliedDecision[] };
 
 /** Carnet vide, pour un calcul. */
 export function createExplanationRecorder(): ExplanationRecorder {
@@ -32,12 +41,13 @@ export function createExplanationRecorder(): ExplanationRecorder {
 }
 
 /**
- * Note une décision appliquée (appelé par `applyDecision`).
+ * Note une décision appliquée. Interne au moteur : seul `applyDecision` l'appelle, et l'index public ne
+ * l'exporte pas (une trace doit venir d'un point de décision).
  * @param recorder Carnet du calcul.
  * @param decision Décision appliquée.
  */
 export function recordAppliedDecision(recorder: ExplanationRecorder, decision: AppliedDecision): void {
-  recorder.decisions.push(decision);
+  (recorder as WritableRecorder).decisions.push(decision);
 }
 
 /**
@@ -54,19 +64,26 @@ export function findLastAppliedDecision(
 
 /**
  * Problème d'une étape qui porte une décision : la règle doit la déclarer dans le catalogue
- * (`decisionIds`). Rend `null` si l'étape est valable.
+ * (`decisionIds`), et la décision doit avoir été appliquée dans ce calcul (la trace même que
+ * `applyDecision` a notée au carnet, pas une copie). Rend `null` si l'étape est valable. Interne au
+ * moteur (`recordStep`), absent de l'index public ; sans effet, testée avec une entrée factice.
+ * @param recorder Carnet du calcul.
  * @param ruleId Règle de l'étape.
  * @param entry Entrée du catalogue de cette règle.
  * @param decision Décision portée, ou `null`.
  */
 export function describeStepDecisionProblem(
+  recorder: ExplanationRecorder,
   ruleId: string,
   entry: RuleCatalogueEntry,
   decision: AppliedDecision | null,
 ): string | null {
   if (decision === null) return null;
-  if (entry.decisionIds.some((id) => id === decision.decisionId)) return null;
-  return `La règle ${ruleId} ne déclare pas la décision ${decision.decisionId} (decisionIds du catalogue).`;
+  if (!entry.decisionIds.some((id) => id === decision.decisionId)) {
+    return `La règle ${ruleId} ne déclare pas la décision ${decision.decisionId} (decisionIds du catalogue).`;
+  }
+  if (recorder.decisions.includes(decision)) return null;
+  return `Décision ${decision.decisionId} non appliquée dans ce calcul (applyDecision).`;
 }
 
 /**
@@ -83,12 +100,9 @@ export function recordStep(
   parameters: ExplanationParameters = {},
   decision: AppliedDecision | null = null,
 ): ExplanationStep {
-  const problem = describeStepDecisionProblem(ruleId, getRuleCatalogueEntry(ruleId), decision);
+  const problem = describeStepDecisionProblem(recorder, ruleId, getRuleCatalogueEntry(ruleId), decision);
   if (problem !== null) throw new Error(problem);
-  if (decision !== null && !recorder.decisions.includes(decision)) {
-    throw new Error(`Décision ${decision.decisionId} non appliquée dans ce calcul (applyDecision).`);
-  }
   const step: ExplanationStep = { ruleId, parameters: { ...parameters }, decision };
-  recorder.steps.push(step);
+  (recorder as WritableRecorder).steps.push(step);
   return step;
 }
