@@ -84,6 +84,10 @@ function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<M
   return {
     temporal,
     winner: mass.file,
+    massChoice: mass.choice,
+    rankLine: mass.rankLine?.line ?? null,
+    rule: mass.rule.lines,
+    commune: mass.commune,
     gloria: mass.gloria,
     credo: mass.credo,
     isFullText: mass.isFullText,

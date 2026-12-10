@@ -18,6 +18,10 @@
     "horas.laudesCommemorations": "active",
     "missa.temporal": "active",
     "missa.winner": "active",
+    "missa.massChoice": "active",
+    "missa.rankLine": "active",
+    "missa.rule": "active",
+    "missa.commune": "active",
     "missa.gloria": "active",
     "missa.credo": "active",
     "missa.isFullText": "active",
@@ -67,6 +71,30 @@
       "classified": 0
     },
     "missa.winner": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.massChoice": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.rankLine": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.rule": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.commune": {
       "identical": 11592,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -195,7 +223,7 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 3
+      "attributedDifferences": 6
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
@@ -223,7 +251,7 @@
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
-      "attributedDifferences": 12
+      "attributedDifferences": 24
     },
     "saturdayOfOurLadyChristmastidePreface": {
       "optionsDisagreeDays": 18,

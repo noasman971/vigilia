@@ -137,6 +137,55 @@ describe('createEngineVigiliaSide', () => {
     ]);
   });
 
+  it('rend le formulaire de chaque messe : nom, rang, règle, commun (relecture de P12)', () => {
+    const entry = { monthDay: '07-07', position: 0, file: 'Sancti/07-07', title: 'Titulus', rank: '3' };
+    const rank = 'Titulus;;Duplex;;3;;ex C4';
+    const data = createMemoryCalendarData({
+      fixedEntries: [{ ...entry, sourceId: 'test' }],
+      texts: [
+        ...(['horas', 'missa'] as const).flatMap((domain) => [
+          { domain, file: 'Tempora/Pent06-2', section: 'Rank', text: 'Feria;;Feria;;1' },
+          { domain, file: 'Sancti/07-07', section: 'Rank', text: rank },
+          { domain, file: 'Commune/C4', section: 'Rank', text: 'Commune;;Duplex;;3' },
+        ]),
+        {
+          domain: 'missa',
+          file: 'Sancti/07-07',
+          section: 'Rule',
+          text: [
+            'celebranda aut forma longior aut forma brevior',
+            '(si missa brevior) LectioL1',
+            'LectioL5',
+          ].join(String.fromCharCode(10)),
+          isDayDependent: true,
+        },
+      ],
+    });
+    const active: ReadonlySet<KeyFamily> = new Set([
+      'missa.massChoice',
+      'missa.rankLine',
+      'missa.rule',
+      'missa.commune',
+    ]);
+    const values = collectVigiliaValues(
+      createEngineVigiliaSide(data),
+      '2026-07-07',
+      DIVINUM_OFFICIUM,
+      active,
+    );
+    const choice = 'celebranda aut forma longior aut forma brevior';
+    expect(describeValues(values)).toEqual({
+      '2026-07-07|missa:1|massChoice': 'forma longior',
+      '2026-07-07|missa:1|rankLine': rank,
+      '2026-07-07|missa:1|rule': [choice, 'LectioL5'],
+      '2026-07-07|missa:1|commune': 'Commune/C4',
+      '2026-07-07|missa:2|massChoice': 'forma brevior',
+      '2026-07-07|missa:2|rankLine': rank,
+      '2026-07-07|missa:2|rule': [choice, 'LectioL1', 'LectioL5'],
+      '2026-07-07|missa:2|commune': 'Commune/C4',
+    });
+  });
+
   it('trace les décisions du calendrier, office et messe, sous les réglages de la passe', () => {
     const side = createEngineVigiliaSide(EMPTY_DATA);
     // 2026-10-18 : dimanche des Missions (missionSundayCollect), office puis messe.

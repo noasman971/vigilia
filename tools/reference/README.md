@@ -348,8 +348,10 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    algorithme, écrit deux fois : ce contrôle vérifie que la table égale la copie, pas que la lecture
    est fidèle à Divinum Officium (`test:oracle` le teste).
 3. **Jour comparable** (`comparable-day.ts`, `normalize-liturgy.ts`, `commemoration-key.ts`) : les
-   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 33 familles de
-   clés : `horas.<clé>` (8), `missa.<clé>` (15), `missa.propers.<section>` (10). Unité :
+   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 37 familles de
+   clés : `horas.<clé>` (8), `missa.<clé>` (19), `missa.propers.<section>` (10). Les quatre clés du
+   formulaire de la messe (`massChoice`, `rankLine`, `rule`, `commune` ; commun sans « .txt ») sont
+   venues à la relecture de P12. Unité :
    `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
 4. **Côté Vigilia** (`vigilia-side.ts`) : une interface (`computeDay`, `planMass`, `composeMass`,
    avec les réglages : politique et options imposées). Au lot P02, l'adaptateur d'amorçage ne rend
@@ -369,7 +371,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    (`computeLaudesCommemorations`, `computeMassCommemorations`). Depuis le lot P12, la messe passe
    par `planMass` : gagnant de chaque messe (`winner`, formulaire `…m<n>` compris), `gloria`,
    `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`,
-   `coronatio` et `commemorations`. Les décisions du jour (occurrence, `massPrecedenceRanks`,
+   `coronatio` et `commemorations` ; depuis sa relecture, le formulaire de chaque messe :
+   `massChoice` (nom de la messe), `rankLine`, `rule` (lignes jugées pour la messe n), `commune`,
+   que la composition (lot P13) lira. Les décisions du jour (occurrence, `massPrecedenceRanks`,
    `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
