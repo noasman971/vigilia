@@ -166,6 +166,43 @@ describe('garde des retraits (hc l. 239)', () => {
     expect(winnerOf(day)).toBe('Tempora/Pent02-0r');
   });
 
+  // 2026-04-02, jeudi saint : `Quad6-4` a un remplacement de 1960 (`Quad6-4r`, 7). Jour d'octave fictif
+  // (« in … octava ») ôté en Carême (l. 253-267), puis une commémoraison sans fichier latin, puis une
+  // autre avec. La garde lit le fichier d'avant l'octave ôtée (l. 239, `checklatinfile(\$sfile)` avant
+  // le bloc) : aucun jour de 2020-2050 n'a ce cas (relecture de P10, second tour).
+  const lent = (files: readonly string[]) => ({
+    headers: [
+      ...officeHeaders('Tempora/Quad6-4', 'Feria V;;Feria privilegiata;;7'),
+      ...officeHeaders('Tempora/Quad6-4r', 'Feria V;;Feria privilegiata;;7'),
+      ...officeHeaders('Sancti/04-02oct', 'Dies II in Octava;;Semiduplex;;2'),
+      ...officeHeaders('Sancti/04-02', 'Titulus;;Simplex;;1.1'),
+    ],
+    fixedEntries: files.map((file) => ({ monthDay: '04-02', file })),
+    temporalSubstitutions: [['Tempora/Quad6-4', 'Tempora/Quad6-4r']] as const,
+  });
+
+  it('Carême : octave latine ôtée, la suivante sans fichier latin : bloc examiné, c1 ôte tout', () => {
+    const day = computeTestDay('2026-04-02', lent(['Sancti/04-02oct', 'Sancti/04-02x', 'Sancti/04-02']));
+    expect(day.day.candidates.sanctoral).toMatchObject({
+      file: 'Sancti/04-02x',
+      office: null,
+      lentOctaveRemoved: 'Sancti/04-02oct',
+      commemorations: ['Sancti/04-02'],
+    });
+    expect(listRuleIds(day)).toContain('occurrence.c1-sanctoral-under-major-temporal');
+    expect(day.day.occurrence.state.commemorations).toEqual([]);
+    expect(winnerOf(day)).toBe('Tempora/Quad6-4r');
+  });
+
+  it('Carême, sans octave ôtée : le premier fichier sans latin ferme le bloc, la commémoraison reste', () => {
+    const day = computeTestDay('2026-04-02', lent(['Sancti/04-02x', 'Sancti/04-02']));
+    expect(day.day.candidates.sanctoral.lentOctaveRemoved).toBeNull();
+    expect(listRuleIds(day)).not.toContain('occurrence.c1-sanctoral-under-major-temporal');
+    expect(day.day.occurrence.state.sanctoral.file).toBeNull();
+    expect(day.day.occurrence.state.commemorations).toEqual(['Sancti/04-02']);
+    expect(winnerOf(day)).toBe('Tempora/Quad6-4r');
+  });
+
   it('sans remplacement : bloc examiné, c5 ôte le fichier X-X', () => {
     const day = computeTestDay('2030-06-23', input([]));
     expect(listRuleIds(day)).toContain('occurrence.c5-sanctoral-on-sunday');

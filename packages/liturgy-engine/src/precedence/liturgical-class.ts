@@ -62,7 +62,12 @@ type RanknameInput = {
   readonly isSaturdayCommune: boolean;
 };
 
-/** Première branche (l. 2051-2072) : titre sans Die, Feria, Sabbato ni « In Octava » en tête. */
+/**
+ * Première branche (l. 2051-2073) : titre sans Die, Feria, Sabbato ni « In Octava » en tête ; classe
+ * selon le nombre du rang. Règles : CR n. 8, 10-12, 29-32, 36 (classes des jours, des dimanches, des
+ * vigiles et des fêtes ; à vérifier). Libellés de la vigile de l'Épiphanie et d'une vigile de rang 2.5
+ * au plus : propres à DO, aucun numéro du Code.
+ */
 function readRankBranch(data: CalendarData, input: RanknameInput): LiturgicalClass {
   const index = /Pasc5-3/.test(input.winner) ? 5 : input.rank;
   if (/Vigilia Epi/i.test(input.title)) {
@@ -73,7 +78,11 @@ function readRankBranch(data: CalendarData, input: RanknameInput): LiturgicalCla
   return readFesta(data, index, 'rank');
 }
 
-/** Autres branches (l. 2096-2137). */
+/**
+ * Autres branches (l. 2095-2139) : office de la Vierge le samedi (commun C10), jours dans les octaves de
+ * Pâques et de la Pentecôte, vigiles de la Pentecôte et de l'Ascension, féries du 17 au 24 décembre,
+ * autres féries selon le nombre. Règles : CR n. 22-26, 30b, 31a, 66, 78 ; n. 91, n° 27 (à vérifier).
+ */
 function readOtherBranch(
   data: CalendarData,
   input: RanknameInput,
@@ -105,8 +114,8 @@ function computeRankname(input: RanknameInput, occurrence: OccurrenceInput): Lit
 
 /**
  * Classe du jour. Le titre est celui du [Rank] du gagnant lu par `setupstring` (sans `officestring`).
- * La classe de l'office du samedi posé par l'occurrence consulte `saturdayOfficeClass` (affichage).
- * Règles : CR n. 91 (à vérifier).
+ * La branche de l'office de la Vierge le samedi (commun C10) consulte `saturdayOfficeClass`
+ * (affichage). Règles : CR n. 91 (à vérifier).
  * @param precedence Préséance du jour.
  * @param input Contexte de l'occurrence.
  */
@@ -126,19 +135,23 @@ export function computeLiturgicalClass(
     },
     input,
   );
-  const decision = decideSaturdayOfficeClass(precedence, rankname, input);
+  const decision = decideSaturdayOfficeClass(rankname, input);
   const parameters = { label: rankname.label, branch: rankname.branch };
   recordStep(input.decisions.recorder, 'class.label', parameters, decision);
   return rankname;
 }
 
-/** `saturdayOfficeClass` (affichage, une option) : le libellé de DO pour l'office du samedi. */
+/**
+ * `saturdayOfficeClass` (affichage, une option) : le libellé de DO pour l'office de la Vierge le samedi.
+ * Consultée chaque fois que la classe vient de la branche du commun C10 (`hc` l. 2095-2096) : office
+ * posé par l'occurrence (`Commune/C10x`), et `Sancti/07-16sab` (T8, `ex C10`). Règles : CR n. 91,
+ * n° 27 (à vérifier).
+ */
 function decideSaturdayOfficeClass(
-  precedence: PrecedenceResult,
   rankname: LiturgicalClass,
   input: OccurrenceInput,
 ): AppliedDecision | null {
-  if (!precedence.isSaturdayOffice) return null;
+  if (rankname.branch !== 'saturday-office') return null;
   const describe = (label: string) => label;
   return confirmWithTrace('saturdayOfficeClass', rankname.label, input.decisions, describe).decision;
 }

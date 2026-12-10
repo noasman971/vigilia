@@ -1,5 +1,5 @@
 // Fête du Seigneur, d'après horascommon.pl de Divinum Officium (`$saint{Rule} =~ /Festum Domini/i`,
-// l. 400 et 488) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+// l. 400 et 492) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
 // THIRD_PARTY_LICENSES.md.
 /**
  * Fête du Seigneur (lot P10 ; `docs/calendrier.md`, « Occurrence »). DO lit la marque `Festum Domini`
@@ -49,7 +49,7 @@ export function decideLordsFeast(side: OccurrenceSide, input: OccurrenceInput): 
 
 /**
  * Lecture paresseuse de la marque, une fois par jour : la branche b2 et le gagnant la testent tous
- * deux (`hc` l. 400 et 488), sur le même sanctoral.
+ * deux (`hc` l. 400 et 492), sur le même sanctoral.
  * @param input Contexte de l'occurrence.
  */
 export function createLordsFeastReader(input: OccurrenceInput): (side: OccurrenceSide) => LordsFeastMark {

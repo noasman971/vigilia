@@ -9,12 +9,14 @@
  * lit les en-têtes du jour dans l'octave (mémoire au lot P11). Règles : CR n. 69, 108c, 111b, 112c (à
  * vérifier).
  *
- * En 1960, la branche ne joue que le dimanche : T3 ne place `Tempora/Nat1-0` qu'un dimanche. Les lignes
- * de 1960 (`Transfer/a.txt`, `f.txt`, `g.txt` : 31, 29 et 30 décembre) tombent un dimanche ; celles de
- * `b.txt` à `e.txt` (`12-30=Tempora/Nat1-0`) ne valent pas pour 1960 ; rien si Noël est un dimanche.
- * Mesuré du 29 au 31 décembre de 1583 à 4099, office et messe, le 10 décembre 2026 : aucun cas en
- * semaine. La voie de semaine suit DO (la l. 457 n'exige pas le dimanche) ; gardée par prudence, sans
- * cas connu, elle ne consulte pas la décision.
+ * En 1960, la branche ne joue que le dimanche : T3 ne place `Tempora/Nat1-0` (`Nat1-0a` le 29) qu'un
+ * dimanche du 26 au 31 décembre. Lignes de 1960 : `Transfer/c.txt`, `d.txt`,
+ * `e.txt`, `f.txt`, `g.txt` et `a.txt` (26, 27, 28, 29, 30 et 31 décembre) ; les lignes
+ * `12-30=Tempora/Nat1-0` de `b.txt` à `e.txt` ne valent pas pour 1960 ; `b.txt` (Noël un dimanche)
+ * n'en a aucune pour 1960. La branche exige un jour après le 28 : elle ne joue donc que les dimanches
+ * 29, 30 et 31 décembre. Mesuré du 29 au 31 décembre de 1583 à 4099, office et messe, le 10 décembre
+ * 2026 : aucun cas en semaine. La voie de semaine suit DO (la l. 457 n'exige pas le dimanche) ; gardée
+ * par prudence, sans cas connu, elle ne consulte pas la décision.
  */
 import { readOfficeHeaders } from '../calendar/office-string.ts';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';

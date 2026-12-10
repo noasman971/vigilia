@@ -208,7 +208,7 @@ const TRANSFER_RULES = {
   'transfer.transferred-away': {
     summary: 'Fête transférée ailleurs : {file} est dite le {destination}.',
     citations: cr('95', '96'),
-    doSource: [...hc('l. 225-228'), { file: 'Dir', lines: 'l. 233-290' }],
+    doSource: [...hc('l. 228-231'), { file: 'Dir', lines: 'l. 233-290' }],
     isDoOnly: false,
     decisionIds: ['annunciationAndJosephAfterEaster'],
   },
@@ -267,14 +267,14 @@ const CALENDAR_RULES = {
   'sanctoral.leap-year-matthias-guard': {
     summary: 'Année bissextile, 22 et 23 février : la vigile de S. Matthias n’est pas dite deux fois.',
     citations: [],
-    doSource: hc('l. 231-235'),
+    doSource: hc('l. 233-237'),
     isDoOnly: true,
     decisionIds: [],
   },
   'sanctoral.lent-octave-removed': {
     summary: 'Jour d’octave en Carême : il est ôté, la commémoraison suivante prend sa place ({file}).',
     citations: [],
-    doSource: hc('l. 251-266'),
+    doSource: hc('l. 253-267'),
     isDoOnly: true,
     decisionIds: [],
   },

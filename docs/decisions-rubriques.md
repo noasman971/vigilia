@@ -677,8 +677,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quelle classe afficher pour l'office de la Vierge le samedi (n. 91, n° 27) ?
 - Règles citées : CR n. 91
-- Comportement de DO : Rang 1.3, libellé de IVe classe.
-- Lignes de DO : `hc` l. 423-443, 2039
+- Comportement de DO : Rang 1.3 (1.4 pour `07-16sab`), libellé de IVe classe : branche du commun C10 de `rankname`.
+- Lignes de DO : `hc` l. 423-443, 2039, 2095-2096
 - Lecture des rubriques : Le Code ne la dit pas (n° 27 sous l'en-tête de la IIIe classe dans le tableau). Sans effet sur le nombre de mémoires (n. 111d).
 - `readingIsExplicit` : `false`
 - Options :
@@ -686,9 +686,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (359)
+- `appliesOn` : `measured` (364)
+  - Note : 359 offices posés par l'occurrence (Commune/C10x) et les 5 samedis 16 juillet (Sancti/07-16sab, T8, ex C10), 2020-2050, politique de fidélité. Les 16 juillet ajoutés le 10 décembre 2026 (relecture de P10, second tour) : même branche de rankname (hc l. 2095-2096), même libellé.
 - `disagreesOn` : `null`
-- Notes : Affichage seulement. Réponses possibles : confirmer le libellé de DO (option do : IVe classe) ; ou afficher la IIIe classe, d'après la place du n° 27 sous l'en-tête de la IIIe classe du tableau de n. 91. Recommandation : confirmer DO jusqu'à la lecture du bréviaire de référence : aucun numéro du Code ne nomme la classe de cet office, seul l'affichage change, et la politique A garde DO là où le Code n'est pas explicite.
+- Notes : Affichage seulement. La question couvre aussi le 16 juillet un samedi : T8 y place l'office de la Vierge le samedi (`07-16sab`, `ex C10`, avec l'oraison de la fête), et DO lui donne le même libellé, par la même branche de `rankname` ; le moteur lui donne le même numéro du tableau (n° 27). Que cet office soit dit ce jour-là relève de `carmelOnSaturday` ; sa classe, d'ici. Réponses possibles : confirmer le libellé de DO (option do : IVe classe) ; ou afficher la IIIe classe, d'après la place du n° 27 sous l'en-tête de la IIIe classe du tableau de n. 91. Recommandation : confirmer DO jusqu'à la lecture du bréviaire de référence : aucun numéro du Code ne nomme la classe de cet office, seul l'affichage change, et la politique A garde DO là où le Code n'est pas explicite.
 
 ### seasonCommemoration
 

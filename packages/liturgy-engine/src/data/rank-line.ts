@@ -5,7 +5,7 @@
  * Analyse de la ligne de [Rank] (ADR 0008, section 5.3 ; `docs/calendrier.md`, « En-têtes »). Forme de
  * DO : `Titre;;Rang ancien;;Nombre;;Commun`. Seul le nombre (troisième champ) se compare ; le rang
  * ancien sert à des tests (« Vigilia », « Feria ») ; le commun est lu plus tard (`extract_common`,
- * `hc` l. 1589-1630). Lignes relues le 10 décembre 2026 (`hc` l. 190, 245, 1589).
+ * `hc` l. 1589-1630). Lignes relues le 10 décembre 2026 (`hc` l. 189, 246, 1589).
  */
 
 /** Ligne de [Rank] analysée. */

@@ -30,6 +30,23 @@ describe('ascensionVigilMassRank', () => {
     expect(day.day.precedence.winnerFile).toBe('Sancti/05-13');
   });
 
+  it.each([4.9, 6])('messe, égalité à %s (hors de la IIe classe) : temporal, non consultée', (rank) => {
+    const day = computeTestDay(
+      '2026-05-13',
+      {
+        headers: [
+          ...officeHeaders('Tempora/Pasc5-3', `In Vigilia Ascensionis;;Feria;;${rank}`),
+          ...officeHeaders('Sancti/05-13', `Festum fictum;;Duplex;;${rank}`),
+        ],
+        fixedEntries: INPUT.fixedEntries,
+      },
+      { domain: 'missa' },
+    );
+    expect(day.day.precedence.winnerFile).toBe('Tempora/Pasc5-3');
+    expect(day.day.occurrence.winner.ruleId).toBe('occurrence.temporal-not-outranked');
+    expect(day.decisions).toEqual([]);
+  });
+
   it('office : la fête gagne par le nombre, non consultée', () => {
     const day = computeTestDay('2026-05-13', INPUT);
     expect(day.day.precedence.winnerFile).toBe('Sancti/05-13');

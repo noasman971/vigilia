@@ -53,7 +53,7 @@ function createInitialState(candidates: CalendarCandidates): OccurrenceState {
  * du temporal. `$tempTransfer` (l. 146-148) est la ligne de transfert indexée par le jour du temporal
  * (`$tday`), à défaut son remplacement de `Generale.txt`. Aucune table de transfert du calendrier
  * général n'a de clé du temporal (seules des tables locales, `Transfer/Augustanae`) : c'est donc le
- * remplacement de 1960. Le fichier latin est celui d'avant l'octave ôtée en Carême (l. 251-266, dans le
+ * remplacement de 1960. Le fichier latin est celui d'avant l'octave ôtée en Carême (l. 253-267, dans le
  * bloc). Sinon, le sanctoral est vide et les commémoraisons restent. Règles : celles des retraits.
  */
 function applyRemovals(

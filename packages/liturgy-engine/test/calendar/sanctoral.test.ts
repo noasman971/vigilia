@@ -1,4 +1,4 @@
-// Candidat du sanctoral (lot P09 ; hc l. 201-266) : calendrier du jour, ligne de transfert, office
+// Candidat du sanctoral (lot P09 ; hc l. 201-267) : calendrier du jour, ligne de transfert, office
 // transféré ailleurs, garde de S. Matthias, lecture, octave ôtée en Carême.
 import { describe, expect, it } from 'vitest';
 import {
@@ -70,7 +70,7 @@ describe('computeSanctoralCandidate', () => {
     expect(vigil).toMatchObject({ file: 'Sancti/X/X', arrivalDecision: null, office: null });
   });
 
-  it('fête du calendrier transférée ailleurs : pas d’office ici, les commémoraisons restent (hc l. 225-228)', () => {
+  it('fête du calendrier transférée ailleurs : pas d’office ici, les commémoraisons restent (hc l. 228-231)', () => {
     const sanctoral = sanctoralOf('2035-03-25', {
       fixedEntries: [
         { monthDay: '03-25', file: 'Sancti/03-25' },
@@ -148,7 +148,7 @@ describe('computeSanctoralCandidate', () => {
   });
 });
 
-describe('octave ôtée en Carême : bornes (hc l. 251-266 ; CR n. 74)', () => {
+describe('octave ôtée en Carême : bornes (hc l. 253-267 ; CR n. 74)', () => {
   /**
    * Une octave au calendrier du jour, suivie d'un saint ; temporal du jour (nom contrôlé). Titre de
    * remplissage : « infra octavam » ou « in octava », que le motif de DO (`/in.*octava/i`) prend tous deux.

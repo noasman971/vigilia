@@ -34,7 +34,7 @@ export function describeSaturdayCommune(week: LiturgicalWeek, date: CivilDate): 
   return /Pasc/i.test(week) ? 'C10Pasc' : 'C10';
 }
 
-/** Samedi où le temporal est sous le seuil. */
+/** Samedi où le temporal est sous le seuil (l. 424-425 ; CR n. 78, à vérifier). */
 function isSaturdayCandidate(state: OccurrenceState, input: OccurrenceInput): boolean {
   return input.dayOfWeek === 6 && state.temporal.value < SATURDAY_THRESHOLD;
 }

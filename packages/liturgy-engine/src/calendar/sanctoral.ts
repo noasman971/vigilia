@@ -1,14 +1,14 @@
-// Candidat du sanctoral, d'après horascommon.pl de Divinum Officium (`occurrence`, l. 201-266) (licence
+// Candidat du sanctoral, d'après horascommon.pl de Divinum Officium (`occurrence`, l. 201-267) (licence
 // MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Candidat du sanctoral d'un jour (ADR 0008, section 5.3 ; `docs/calendrier.md`, « Sanctoral »). Lignes
- * relues le 10 décembre 2026 : entrées du calendrier (l. 204-217), ligne de transfert (l. 222-225),
- * office transféré ailleurs (l. 225-228), garde de S. Matthias en année bissextile (l. 231-235),
- * lecture (l. 237-249), octaves ôtées en Carême (l. 251-266).
+ * relues le 10 décembre 2026 : entrées du calendrier (l. 205-220), ligne de transfert (l. 222-227),
+ * office transféré ailleurs (l. 228-231), garde de S. Matthias en année bissextile (l. 233-237),
+ * lecture (l. 239-251), octaves ôtées en Carême (l. 253-267).
  *
  * Non porté : transferts permanents (`$permTransfer`) ; fête mobile du propre placée par le temporal
- * (l. 268-292 : aucune cible de `Generale.txt` n'est du sanctoral en 1960) ; Vêpres et Complies
- * (l. 294-361, phase 5 : `$svesp = 2` pour Laudes et la messe). Les retraits de l'occurrence (l. 364-405)
+ * (l. 269-291 : aucune cible de `Generale.txt` n'est du sanctoral en 1960) ; Vêpres et Complies
+ * (l. 294-362, phase 5 : `$svesp = 2` pour Laudes et la messe). Les retraits de l'occurrence (l. 364-405)
  * sont au lot P10.
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
@@ -45,7 +45,7 @@ export type SanctoralCandidate = {
   readonly transferredAway: ({ readonly file: FileId } & TransferDestination) | null;
   /** Vrai si la garde de S. Matthias (année bissextile, 22 et 23 février) a changé le fichier. */
   readonly isLeapYearGuardApplied: boolean;
-  /** Fichier d'une octave ôtée en Carême (l. 251-266), ou `null`. */
+  /** Fichier d'une octave ôtée en Carême (l. 253-267), ou `null`. */
   readonly lentOctaveRemoved: FileId | null;
   /** En-têtes (`setupstring`) ; `null` si aucun fichier latin n'est retenu (`$srank` vide). */
   readonly office: OfficeHeaders | null;
@@ -84,7 +84,7 @@ type SanctoralChoice = Pick<
 >;
 
 /**
- * Ligne de transfert ou calendrier (l. 219-229). Une fête transférée qui arrive efface le calendrier
+ * Ligne de transfert ou calendrier (l. 220-231). Une fête transférée qui arrive efface le calendrier
  * du jour : `transferArrivalDayCommemorations` (CR n. 108, 111a).
  */
 function chooseSanctoral(
@@ -113,7 +113,7 @@ function chooseSanctoral(
   return { ...none, file: first, commemorations: rest };
 }
 
-/** Garde de S. Matthias (l. 231-235) : les 22 et 23 février bissextiles, `02-23o` ôté, `02-23` → `02-23r`. */
+/** Garde de S. Matthias (l. 233-237) : les 22 et 23 février bissextiles, `02-23o` ôté, `02-23` → `02-23r`. */
 function applyLeapYearGuard(choice: SanctoralChoice, date: CivilDate) {
   if (date.month !== 2 || (date.day !== 22 && date.day !== 23) || !isLeapYear(date.year)) {
     return { file: choice.file, commemorations: choice.commemorations, isApplied: false };
@@ -125,13 +125,13 @@ function applyLeapYearGuard(choice: SanctoralChoice, date: CivilDate) {
   return { file: guarded, commemorations, isApplied };
 }
 
-/** Lecture (l. 237-249) : le fichier s'il existe en latin. */
+/** Lecture (l. 239-251) : le fichier s'il existe en latin. */
 function readSaint(file: FileId | null, input: OfficeStringInput): OfficeHeaders | null {
   if (file === null || !isLatinFile(input.data, input.domain, file)) return null;
   return readOfficeHeaders(input.data, input.domain, file, input.conditions);
 }
 
-/** Octaves ôtées en Carême (l. 251-266) : titre « in … octava » et temporal de Carême (n. 74). */
+/** Octaves ôtées en Carême (l. 253-267) : titre « in … octava » et temporal de Carême (n. 74). */
 function removeLentOctave(
   read: {
     readonly file: FileId | null;
