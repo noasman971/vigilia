@@ -567,6 +567,14 @@ registre).
   dépendant de la plateforme : aucun noté. S'il en vient, chacun est expliqué ici.
 - Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
   `07b7dc18…`) : oracle recalculé, identique à l'octet ; `--check` à 0, mêmes nombres (**vérifié**).
+- Lot P07 (10 décembre 2026) : clé `temporal` active, office et messe (`horas.temporal`,
+  `missa.temporal`). Passe de fidélité et passe des réglages : 11 323 jours et 11 592 messes
+  identiques, 0 écart, dont les dimanches après l'Épiphanie reportés (`PentEpi<n>` à la messe) et les
+  noms de janvier (`Nat2`) ; `--check` à 0 (**vérifié**). Les numéros de messe sont ceux de l'oracle
+  (ADR 0008, section 8.3, précision du lot P07) : le nombre de messes n'est pas encore comparé.
+  Contrôle à part, par un script jetable : la semaine du mois (`computeMonthWeek`) égale au suffixe
+  de la ligne de rang de DO (« III. Septembris ») sur 2 333 lignes de l'oracle (office et messe, août
+  à novembre, gagnant du temporal) ; les 31 Pâques égales au jour `Pasc0-0` de l'oracle (**vérifié**).
 
 ## Contrôles en place
 

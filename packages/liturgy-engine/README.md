@@ -4,7 +4,7 @@ Moteur liturgique de Vigilia : calendrier de 1960, composition de la messe et de
 
 - TypeScript pur, **zéro I/O**, sans Expo ni React : il tourne dans Node, l'app et le site.
 - Pas de types Node dans `tsconfig.json` : le compilateur refuse `process`, `fs` ou le DOM.
-- Une date liturgique sera un jour civil (année, mois, jour), sans heure ni fuseau.
+- Une date liturgique est un jour civil (année, mois, jour), sans heure ni fuseau (`CivilDate`).
 
 ## État
 
@@ -20,6 +20,14 @@ Portés depuis `SetupString.pl` de
   servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
   Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
+Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; règles dans
+`docs/calendrier.md`, « Règles écrites ») : les **dates** (`src/dates/`). Jour civil et domaine
+1583-4099, Pâques (`geteaster`), Ier dimanche de l'Avent (`getadvent`), lettres dominicales (d'après
+`load_transfers`, `Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour
+d'`occurrence`, `horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960),
+clé du sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5.
+La clé `temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -28,7 +36,7 @@ Code de Vigilia, rien de porté :
   « ~ », une seule fois, comme `process_conditional_lines` de Divinum Officium (SetupString.pl
   l. 464).
 
-Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
+Le reste du calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
@@ -64,6 +72,19 @@ même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${d
 | `escapeFixedLine(line)` | « ~ » devant une ligne qui commence par une condition ou par « ~ », la ligne telle quelle sinon : `processConditionalLines([escapeFixedLine(line)], context).lines` vaut `[line]` pour tout contexte. |
 | `isAlteredByConditions(line)` | La ligne changerait-elle en passant par `processConditionalLines` ? Oui si elle commence par une condition (espaces compris) ou par « ~ ». |
 | `LINE_ESCAPE` | Marque d'échappement de Divinum Officium en tête de ligne : « ~ ». |
+| `CivilDate`, `DayOfWeek` | Types : jour civil `{ year, month, day }` ; jour de la semaine, 0 = dimanche … 6 = samedi. |
+| `parseCivilDate(text)`, `formatCivilDate(date)`, `createCivilDate(year, month, day)` | Lit « AAAA-MM-JJ » ; écrit une date ; crée une date contrôlée. `RangeError` si la forme est autre, si la date n'existe pas ou est hors de 1583-4099. |
+| `FIRST_SUPPORTED_YEAR`, `LAST_SUPPORTED_YEAR`, `isSupportedCivilDate`, `assertSupportedCivilDate`, `assertSupportedYear` | Domaine accepté (1583 à 4099) et contrôles. |
+| `isLeapYear`, `countDaysInMonth`, `countDaysInYear` | Année bissextile grégorienne (`leapyear`), longueurs. |
+| `computeDayOfWeek(date)`, `computeDayOfYear(date)`, `convertDayOfYearToDate(year, n)` | `day_of_week`, `date_to_ydays`, `ydays_to_date` (contrôlé). |
+| `computeEasterDate(year)` | Pâques (`geteaster`). |
+| `computeFirstAdventSunday(year)` | Ier dimanche de l'Avent (`getadvent`), du 27 novembre au 3 décembre. |
+| `computeDominicalLetters(year)`, `DominicalLetter`, `DominicalLetters` | Lettres dominicales `{ beforeLeapDay, afterLeapDay }`, de « A » à « G », égales en année commune. |
+| `computeLiturgicalWeek(date, domain)`, `LiturgicalWeek` | Nom de la semaine (`getweek`) : `Adv1`, `Nat02`, `Epi3`, `Quadp2`, `Quad6`, `Pasc0`, `Pent19`, `Pent24` ; à la messe, `PentEpi4` pour un dimanche après l'Épiphanie reporté. |
+| `computeWeekNameAfterOccurrence(date, domain)` | Nom du jour après `occurrence` : `Nat<jour>` sans zéro en janvier avant le 14 (hors `Epi…`). |
+| `describeWeekDay(week, dayOfWeek)`, `computeTemporalKey(date, domain)` | Clé du temporal : `Pent17-3`, `Nat2`, `PentEpi4-0`. |
+| `computeMonthWeek(date)` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. |
+| `computeSanctoralKey(date)`, `LEAP_DAY_SANCTORAL_KEY` | Clé `MM-JJ` du sanctoral (`get_sday`) : en année bissextile, le 24 février est `02-29`, les 25 à 29 février sont `02-24` à `02-28`. |
 
 ## Exemple
 
@@ -86,5 +107,5 @@ npm run test -w @vigilia/liturgy-engine
 
 ## Mentions
 
-Algorithme des conditions, lecture des renvois et substitutions : Divinum Officium, licence MIT,
-Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` est du code de Vigilia (MPL-2.0).
+Algorithme des conditions, lecture des renvois et substitutions, dates : Divinum Officium, licence
+MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` est du code de Vigilia (MPL-2.0).

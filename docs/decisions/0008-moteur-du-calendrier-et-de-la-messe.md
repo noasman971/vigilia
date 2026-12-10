@@ -944,6 +944,20 @@ Sans changement :
 - Année bissextile : la clé du sanctoral suit `get_sday` (24 février doublé ; S. Matthias le 25).
 - Domaine de dates accepté : 1583-4099 (calendrier grégorien). La comparaison ne couvre que 2020-2050.
 
+Fait au lot P07 (10 décembre 2026), règles dans `docs/calendrier.md` (« Règles écrites ») :
+
+- `dates/` : `civil-date.ts` (`CivilDate`, `parseCivilDate`, `computeDayOfWeek`…), `computus.ts`
+  (`computeEasterDate`, `computeFirstAdventSunday`, `computeDominicalLetters`), `liturgical-week.ts`
+  (`computeLiturgicalWeek`, `computeTemporalKey`), `month-week.ts` (`computeMonthWeek`),
+  `sanctoral-day.ts` (`computeSanctoralKey`). Le paramètre « lendemain » de `getweek` et `monthday`
+  n'est pas porté (concurrence, phase 5).
+- Clé `temporal` : nom du jour après `occurrence` (`hc` l. 906 : en janvier avant le 14, `Nat<jour>`
+  sans zéro), puis jour de la semaine, sauf pour un nom en `Nat` (forme de `$tday`, `hc` l. 141). Le
+  fichier du temporal garde le nom de `getweek` (`Tempora/Nat02`).
+- Lettres dominicales : deux en année bissextile (`beforeLeapDay`, `afterLeapDay`), en majuscules ; DO
+  ne garde que la seconde et lit janvier et février dans la table suivante (`Dir` l. 140-161).
+- Clé `temporal` comparée (office et messe) : 0 écart sur 11 323 jours et 11 592 messes.
+
 ### 5.2 Transferts
 
 Option A de [calendrier.md](../calendrier.md) retenue : les transferts sont calculés par des règles
@@ -1506,6 +1520,12 @@ Précisions du lot P02 (10 décembre 2026) :
   (`notCompared` de `summary.json`), jamais en écart. Une famille active que le côté Vigilia ne
   rend pas : comparaison impossible (code 2).
 - `rank` et `title` : comptés, jamais « non classés » ni « sans décision ».
+
+Précision du lot P07 (10 décembre 2026) : le nombre de messes d'un jour dépend du gagnant (règle
+« multiple » ou « celebranda aut », `setmissanumber`), calculé au lot P12. D'ici là, le côté du moteur
+(`tools/reference/src/liturgy/engine-vigilia-side.ts`) reprend les numéros de messe de l'oracle
+(`borrowsMassNumbers`) : le comparateur les passe à `planMass`. Avec ce côté, toute famille de la messe
+autre que `missa.temporal` rend la comparaison impossible (code 2). Le lot P12 retire l'emprunt.
 
 ### 8.4 Clé des commémoraisons
 

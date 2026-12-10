@@ -10,8 +10,24 @@
     "fidelity": "divinum-officium",
     "settings": "current"
   },
-  "comparedKeys": {},
-  "keys": {},
+  "comparedKeys": {
+    "horas.temporal": "active",
+    "missa.temporal": "active"
+  },
+  "keys": {
+    "horas.temporal": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.temporal": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    }
+  },
   "oracleConsistency": {
     "laudesEqualsMass": 11273
   },

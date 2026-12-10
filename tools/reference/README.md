@@ -345,7 +345,11 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
 4. **Côté Vigilia** (`vigilia-side.ts`) : une interface (`computeDay`, `planMass`, `composeMass`,
    avec les réglages : politique et options imposées). Au lot P02, l'adaptateur d'amorçage ne rend
    rien ; les lots du moteur le remplissent. Seules les familles de `comparedKeys` sont demandées ;
-   les autres sont « non comparées » (`notCompared` de `summary.json`), jamais en écart.
+   les autres sont « non comparées » (`notCompared` de `summary.json`), jamais en écart. Depuis le
+   lot P07, `liturgie:comparer` prend le côté du moteur (`engine-vigilia-side.ts`) : clé `temporal`
+   calculée par `@vigilia/liturgy-engine`, numéros de messe repris de l'oracle (`borrowsMassNumbers` ;
+   le comparateur les passe à `planMass`) jusqu'au lot P12. Avec ce côté, une famille de la messe
+   autre que `missa.temporal` rend la comparaison impossible (code 2).
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux
@@ -431,6 +435,8 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
 - Laudes = messe 1 : 11 273 jours. Les 50 autres : 26 Propagation et 23 grandes litanies (messe
   seulement), 2049-03-09 (gagnants différents). L'ADR notait 11 272 : mesure des prototypes, sans la
   règle `PentEpi` → `Epi` (2043-11-01).
+- Lot P07 : `horas.temporal` et `missa.temporal` actives ; 11 323 et 11 592 identiques, 0 écart dans
+  les deux passes ; `--check` : code 0, 1,4 s de comparaison.
 - Garde R1 : une cible de `Generale.txt` est citée par la ligne de 430 jours (office) et 430 (messe 1),
   dont 425 comme gagnant.
 - `laudesEqualsMass` changé à la main dans le fichier : code 1 ; rétabli : code 0.

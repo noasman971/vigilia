@@ -63,10 +63,23 @@ export type VigiliaSide = {
   description: string;
   /** Office d'une date (`computeDay`). */
   computeDay(date: string, settings: VigiliaSettings): VigiliaOffice;
-  /** Messes d'une date (`planMass`), sans les textes. */
-  planMass(date: string, settings: VigiliaSettings): readonly VigiliaMass[];
+  /**
+   * Messes d'une date (`planMass`), sans les textes. `referenceMassNumbers` : numéros des messes de
+   * l'oracle ce jour-là, passés par le comparateur ; seul un côté qui les emprunte les lit.
+   */
+  planMass(
+    date: string,
+    settings: VigiliaSettings,
+    referenceMassNumbers?: readonly number[],
+  ): readonly VigiliaMass[];
   /** Textes des propres d'une messe (`composeMass`). */
   composeMass(date: string, massNumber: number, settings: VigiliaSettings): VigiliaProperTexts;
+  /**
+   * Vrai si `planMass` reprend les numéros de messe de l'oracle au lieu de les calculer (lot P07 : le
+   * nombre de messes dépend du gagnant, calculé au lot P12). Seule `missa.temporal` peut alors être
+   * active : une autre famille de la messe dépend de la messe elle-même.
+   */
+  borrowsMassNumbers?: boolean;
 };
 
 /**
@@ -107,6 +120,21 @@ function readActiveValue(
     );
   }
   return value;
+}
+
+/**
+ * Refuse une famille de la messe autre que `missa.temporal` quand le côté emprunte les numéros de messe.
+ * @throws Error si la comparaison n'a pas de sens.
+ */
+function assertMassNumbersComparable(side: VigiliaSide, active: ReadonlySet<KeyFamily>): void {
+  if (side.borrowsMassNumbers !== true) return;
+  const blocked = [...active].filter((family) => family.startsWith('missa.') && family !== 'missa.temporal');
+  if (blocked.length > 0) {
+    throw new Error(
+      `Côté Vigilia : numéros de messe empruntés à l'oracle, seule missa.temporal se compare (actives : ` +
+        `${blocked.join(', ')}). Le moteur calcule les messes au lot P12.`,
+    );
+  }
 }
 
 function hasActiveFamily(active: ReadonlySet<KeyFamily>, prefix: string, isText: boolean): boolean {
@@ -169,20 +197,24 @@ function collectPropers(
  * @param date Date « AAAA-MM-JJ ».
  * @param settings Réglages de la passe.
  * @param active Familles actives.
- * @throws Error si une clé active n'est pas rendue.
+ * @param referenceMassNumbers Numéros des messes de l'oracle ce jour-là (pour un côté qui les emprunte).
+ * @throws Error si une clé active n'est pas rendue, ou si une famille de la messe autre que
+ * `missa.temporal` est active avec des numéros de messe empruntés.
  */
 export function collectVigiliaValues(
   side: VigiliaSide,
   date: string,
   settings: VigiliaSettings,
   active: ReadonlySet<KeyFamily>,
+  referenceMassNumbers: readonly number[] = [],
 ): VigiliaDayValues {
   const result: VigiliaDayValues = { values: new Map(), appliedDecisions: [] };
   if (active.size === 0) return result;
   if (hasActiveFamily(active, 'horas.', false)) collectOffice(side, date, settings, active, result);
   const needsPropers = hasActiveFamily(active, 'missa.', true);
   if (!hasActiveFamily(active, 'missa.', false) && !needsPropers) return result;
-  for (const mass of side.planMass(date, settings)) {
+  assertMassNumbersComparable(side, active);
+  for (const mass of side.planMass(date, settings, referenceMassNumbers)) {
     result.appliedDecisions.push(...mass.appliedDecisions);
     collectMassKeys(mass, date, active, result.values);
     if (needsPropers) collectPropers(side, date, mass.massNumber, settings, active, result.values);
