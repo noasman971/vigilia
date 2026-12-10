@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P11). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P12). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -171,6 +171,24 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     la messe 6 jours sur 1900-2300 (14 avril, vendredi de la Passion ; aucun en 2020-2050), écrite au
     registre et soumise au propriétaire, test avec base du 14 avril 2079 ; description de `getrefs`
     (`Octava`, `$ita`) corrigée ; `formatPerlNumber` : TSDoc corrigée, vrai test.
+- Plan de la messe (lot P12, `liturgy-engine/src/mass/`, `planMass` ; règles dans `docs/messe.md`) :
+  - jour de la messe (rangs de la messe, ou de l'office sous `office-ranks` : gagnant imposé à
+    l'occurrence) ; messes du jour (`setmissanumber`), formulaire `…m<n>`, commun `Epi1-0a`,
+    conditions de la messe n ; Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier
+    Évangile, oraison du couronnement ; portés de DO (code MIT, avis en tête des fichiers) ;
+  - douze points de décision branchés et testés dans les deux sens : `massPrecedenceRanks`,
+    `papalCoronationAnniversary`, `credoSecondClassFeasts`, `credoThirdClassMarianFeasts`,
+    `adventPreface`, `dataPrefaces`, `prefaceFromCommemoration`, `firstClassFeastOnSundayPreface`,
+    `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
+    `massNumbersShown` ; nombres mesurés au registre (jours consultés et de désaccord) ;
+  - réglage `papalCoronation` (mois, jour, nom du pape) pour l'option `configured` du couronnement ;
+  - `liturgie:comparer` : clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`,
+    `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives, 0 écart dans la
+    passe de fidélité (11 592 messes) ; numéros de messe calculés, emprunt à l'oracle retiré ;
+    passe des réglages : 953 écarts, tous attribués ;
+  - `liturgy-cli` (`test:contenu`) : jours de consultation des douze décisions sur 2020-2050,
+    couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049,
+    trois messes de Noël.
 
 ### Modifié
 
@@ -198,6 +216,9 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Corrigé
 
+- Office de la Vierge le samedi : la section `[Rule]` lue par DO finit par un saut de ligne ;
+  « ex C10… » y fait une ligne à part (`applySaturdayCommune`, lot P12 ; vu par la comparaison à
+  l'oracle).
 - Registre : `transferArrivalDayCommemorations` s'applique à 9 jours de 2020-2050 (fête transférée,
   T11 à T16, sur un jour dont le calendrier n'est pas vide) ; 2035-04-02 et 2046-04-02 n'y
   comptaient que pour l'Annonciation. L'oracle confirme : aucune commémoraison ces jours-là.

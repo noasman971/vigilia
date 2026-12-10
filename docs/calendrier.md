@@ -116,7 +116,7 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 | 9 | Vigiles et octaves retenues en 1960 | CR n. 28-33, 64-70 | `Kalendaria`, `Tempora` ; `horascommon.pl` l. 364-385 (vigile le dimanche) | 2 |
 | 10 | Quatre-Temps | CR n. 19 ; YP | `Date.pm`, `monthday` (semaine `093`) ; `LectionesTemporum` (messe) | 2 |
 | 11 | Couleur liturgique | CR n. 117-132 | `Main.pm`, `liturgical_color` (heuristique du titre) | 2 |
-| 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles dans `docs/messe.md`) |
+| 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles écrites dans [messe.md](messe.md), lot P12 ; oraisons et textes : lot P13) |
 | 13 | Jeûne et abstinence | aucune règle dans le Code des rubriques (recherche dans la traduction) ; discipline actuelle par défaut, celle de 1962 en option (décision du propriétaire, Q-D1) ; **source des normes à fournir** (plus bas) | — (DO ne calcule rien) | 4 |
 | 14 | Propres locaux (diocèses, ordres) | à relever | `Tabulae/*/<diocèse>` | à fixer |
 | 15 | Textes dépendant du jour (en latin : 304 par leur contenu, dont 190 avec des renvois gardés, 106 variantes sous condition, 401 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
@@ -447,7 +447,7 @@ Points de contrôle :
     `X-X`, même effet (règle `transfer.t9-octave-day-placeholder`, propre à DO) ;
   - clés `C…` (`C03-20`, `C04-05=Votive/Coronatio`, `327.txt` l. 27-28) : anniversaire du couronnement
     du pape, lu par `check_coronatio`, pas par `occurrence` ; hors du contrôle, lot P12
-    (`papalCoronationAnniversary`).
+    (`papalCoronationAnniversary` ; fait : [messe.md](messe.md), « Couronnement »).
 - Un 1er mai un dimanche (2022, 2033, 2039, 2044, 2050) garde S. Joseph artisan, sans transfert.
 - Tests : une suite par règle, années 2020-2050 et cas des tables de Pâques sans année dans cette
   période (T15 : Pâques le 22 avril ; T16 : Pâques le 24 avril).
@@ -569,14 +569,14 @@ gagne chez l'oracle est la même que celle du moteur 21 825 fois. Les 10 différ
 16 juillet (T8, 2022, 2033, 2039, 2044, 2050, à l'office et à la messe) : l'oracle montre le rang de
 l'office du samedi (`Simplex;;1.3`, `hc` l. 1869), que pose la préséance (lot P10, fait). 811 jours ont
 un gagnant qui n'est ni le temporal ni le sanctoral : office du samedi (lot P10, fait), messes
-multiples (lot P12).
+multiples (lot P12, fait : [messe.md](messe.md)).
 
 ### Occurrence (lot P10)
 
 Port d'`occurrence` (`hc` l. 239, 364-514, relu le 10 décembre 2026), pour le jour même, à Laudes,
 dans le domaine du calcul (`src/precedence/`). Le moteur lit les rangs du domaine : rangs `horas` pour
 le jour, rangs `missa` pour la messe (option `do` de `massPrecedenceRanks`, dont le point de décision
-est au lot P12). La marque `Festum Domini` est lue dans le même domaine ; à la messe, si elle diffère
+est au lot P12 : fait, [messe.md](messe.md), « Jour de la messe »). La marque `Festum Domini` est lue dans le même domaine ; à la messe, si elle diffère
 de celle de l'office, la décision `lordsFeastsList` est notée (aucun jour en 2020-2050).
 
 Ordre des étapes (T : nombre du temporal ; S : nombre du sanctoral) :
@@ -647,7 +647,7 @@ sans `Oratio Dominica`, l. 1866-1870) ; le samedi 16 juillet (`07-16sab`), aussi
 Faits au lot P11 (section « Commémoraisons (lot P11) ») : mémoire du temporal, `climit1960`, paires
 de fêtes du Seigneur, 28 juin un dimanche. Au lot P12 : messes multiples (`m1` à `m3`) du gagnant
 de la préséance, commun `Epi1-0a` des féries après le Ier dimanche après l'Épiphanie, point de
-décision de `massPrecedenceRanks`.
+décision de `massPrecedenceRanks` (faits : [messe.md](messe.md)).
 
 ### Classe (lot P10)
 
@@ -665,7 +665,8 @@ libellé.
 Mesure (2020-2050, office) : gagnant, numéro de classe et libellé identiques à l'oracle les 11 323
 jours (clés `horas.winner`, `horas.classNumber`, `horas.classLabel` de la comparaison). Messe (script
 du lot, hors comparaison jusqu'au lot P12) : gagnant (aux suffixes de messe `m1` à `m3` près), nombre
-et libellé identiques les 11 323 jours (premières messes).
+et libellé identiques les 11 323 jours (premières messes). Depuis le lot P12, `missa.winner` est
+comparé : identique les 11 592 messes (**vérifié**).
 
 ### Tableau des préséances (n. 91) et inversions latentes (lot P10)
 
@@ -766,7 +767,7 @@ Laudes (`or` l. 248-601) :
 Messe (`pr` l. 249-344, 379-509) :
 
 - formulaire de la messe n : `<gagnant>m<n>` s'il existe dans `missa` (`hc` l. 1756-1760) ; sa règle
-  et son rang ; les numéros de messe viennent encore de l'oracle (lot P12) ;
+  et son rang ; les numéros de messe venaient de l'oracle jusqu'au lot P12, qui les calcule ;
 - code 2 : chaque fichier de la liste (rang du jour inférieur à 6, ou dimanche, ou rang 6, ou
   temporal de rang 2 à 4), si son oraison est trouvée (propre, du commun, du dimanche, du pape) ;
   férie de rang inférieur à 2 refusée ;

@@ -33,6 +33,8 @@ Liste : [calendrier.md](../calendrier.md) ; détail : [decisions-rubriques.md](.
 | DO | Divinum Officium, version « Rubrics 1960 - 1960 ». Copie `.cache/divinum-officium` au commit `12159e7156102b5c1aad29c612beab281ea96ec5` |
 | `hc` | `web/cgi-bin/horas/horascommon.pl` (`occurrence` l. 20, `concurrence` l. 919, `precedence` l. 1682, `climit1960` l. 1993, `rankname` l. 2039, `nooctnat` l. 2295, `papal_prayer` l. 2361) |
 | `pr` | `web/cgi-bin/missa/propers.pl` (`oratio` l. 161, `commemoratio` l. 461, `getitem` l. 857, `gloriflag` l. 922, `LectionesTemporum` l. 943, `Credo` l. 983, `prefatio` l. 1088, `communicantes` l. 1161, `hancigitur` l. 1186, `CheckUltimaEv` l. 1212, `itemissaest` l. 1244) |
+| `Mi` | `web/cgi-bin/missa/missa.pl` (`$missanumber` l. 98-99, `setmissanumber` l. 474-499) |
+| `ordo` | `web/cgi-bin/missa/ordo.pl` (ordre de l'Ordo et règle « Full text », l. 16-69) |
 | `or` | `web/cgi-bin/horas/specials/orationes.pl` |
 | `SS` | `web/cgi-bin/DivinumOfficium/SetupString.pl` (`officestring` l. 860) |
 | `Date`, `Dir`, `Main` | `web/cgi-bin/DivinumOfficium/Date.pm` (`getweek` l. 22, `geteaster` l. 93, `monthday` l. 195, `get_sday` l. 254), `Directorium.pm`, `Main.pm` |
@@ -1045,7 +1047,8 @@ Points fixés :
 - `11-02oct` (`e.txt` l. 34) : effet nul, non reproduit, noté (`isDoOnly`). Le moteur écrit `X-X`
   (même effet) ; le contrôle des tables tient l'équivalence (lot P09).
 - Clés `C…` des tables de Pâques (`327.txt` l. 27-28) : anniversaire du couronnement, lu par
-  `check_coronatio`, pas par `occurrence`. Hors du contrôle des tables ; lot P12.
+  `check_coronatio`, pas par `occurrence`. Hors du contrôle des tables ; lot P12 (fait :
+  `src/mass/coronation.ts`, [messe.md](../messe.md), « Couronnement »).
 - La ligne `X/X` d'une vigile omise parce que sa fête est transférée (T14, T15 ; n. 33) a sa propre
   règle, `transfer.transferred-feast-vigil-omitted` : son jour est celui de la vigile, pas celui où
   la fête arrive (relecture de P09).
@@ -1187,7 +1190,8 @@ Second tour de la relecture de P10 (10 décembre 2026) :
 
 `occurrence.temporal-commemoration`, `commemorations.climit1960`, `precedence.lords-feast-pair` et
 `precedence.june-28-on-sunday` : faits au lot P11 (section 6.1) ; `occurrence.laudes-only-heading`
-en phase 5 ; `precedence.mass-variants` et `precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
+en phase 5 ; `precedence.mass-variants` et `precedence.epiphany-week-commune` au lot P12 (faits :
+`src/mass/mass-formularies.ts`). Gagnant, numéro et libellé de la classe de l'office
 identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --check`).
 
 ### 5.5 Rangs par domaine
@@ -1297,7 +1301,7 @@ la dispense du 25 au 31 décembre (`nooctnat`) n'est gardée que sous l'option `
 l'excepte pas ; n. 109 absent de la traduction, à vérifier), point écrit au registre et soumis au
 propriétaire avec la décision ; aucun jour de 2020-2050 n'y a deux mémoires candidates. Clé
 `missa.commemorations` identique à l'oracle les 11 592 messes (**vérifié**), numéros de messe
-empruntés (section 8.3). Couronnement : lot P12.
+empruntés (section 8.3). Couronnement : lot P12 (fait ; section 6.3).
 
 Second tour de la relecture de P11 : sous `precedence-table`, deux mémoires de même numéro de n. 91
 gardent l'ordre des clés de DO, et ces clés diffèrent entre Laudes et la messe. Avec le plafond `two`,
@@ -1329,6 +1333,23 @@ appelle chaque fonction « & » une fois, dans l'ordre du texte (collecte et com
 Communicantes, Hanc igitur, renvoi). Un second appel de `prefatio` change le texte : la première
 ajoute « Prefatio=… » à `$rule` (l. 1101), la seconde ne lit plus les commémoraisons (l. 1094).
 Branches relevées sans effet sur ces clés : `tools/reference/README.md`, « La messe suit l'Ordo ».
+
+Précision du lot P12 (10 décembre 2026) : `planMass` (`src/mass/`, règles dans
+[messe.md](../messe.md)) calcule le jour de la messe (point `massPrecedenceRanks`, consulté
+seulement quand les gagnants de l'office et de la messe diffèrent d'origine : 1 jour en
+2020-2050, le 9 mars 2049 ; sous `office-ranks`, gagnant de l'office imposé à l'occurrence de la
+messe, `computeOccurrence(…, forcedWinner)`, règle `occurrence.office-ranks-for-mass`), les messes
+du jour (`setmissanumber`, `massNumbersShown`), puis pour chaque messe son formulaire et les clés
+ci-dessus, dans l'ordre de DO. Avec « Full text », Gloria et Credo restent calculés (l'oracle les
+rend) ; les autres clés sont nulles. Couronnement : point `papalCoronationAnniversary`, consulté
+seulement quand une option dit l'oraison (34 jours : chaque 18 mai, et le 19 mai 2023, 2034,
+2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour, nom du pape ; omise
+sans réglage). Douze points de décision branchés et testés dans les deux sens ; nombres mesurés au
+registre. Clés `missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
+`hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives : 0 écart dans la passe de fidélité
+(11 592 messes, **vérifié**) ; passe des réglages : 953 écarts, tous attribués. Le samedi de la
+Vierge, la section `[Rule]` lue par DO finit par un saut de ligne : « ex C10… » y fait une ligne à
+part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 
 ### 6.4 Composition des propres
 
@@ -1639,10 +1660,10 @@ entrées réglées sur une autre option que `do` :
 | `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) ; hors de 2020-2050, Laudes et messe départagées autrement 6 jours (14 avril, section 6.2) |
 | `commemorationCountLowerClasses` | `two` | 0 attendu |
 | `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés) |
-| `credoSecondClassFeasts` | `listed-feasts-only` | à mesurer (jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
-| `credoThirdClassMarianFeasts` | `no-credo` | à mesurer |
-| `adventPreface` | `trinity-or-common` | à mesurer (jours de l'Avent sans préface propre) |
-| `prefaceFromCommemoration` | `never` | à mesurer |
+| `credoSecondClassFeasts` | `listed-feasts-only` | 27 (S. Laurent ; mesuré au lot P12, 772 jours consultés ; jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
+| `credoThirdClassMarianFeasts` | `no-credo` | 50 (mesuré au lot P12) |
+| `adventPreface` | `trinity-or-common` | 708 (jours de l'Avent sans préface propre ; mesuré au lot P12) |
+| `prefaceFromCommemoration` | `never` | 56 (mesuré au lot P12, 65 jours consultés) |
 | `roseVestments` | `violet-or-rose` | 62 |
 | `dayColorSource` | `office-and-mass` | à mesurer (au moins 15) |
 | `dedicationFeasts` | `all-dedications` | à mesurer (aucun effet vu sur le gagnant ni la couleur) |
@@ -1789,7 +1810,10 @@ Noël, Défunts). S'il ne le peut pas, l'activation de `mass.<n>.commemorations`
 lot P12 retire l'emprunt, et la liste avec lui. Fait au lot P11 : les mémoires de la messe n sont
 calculées avec le formulaire `m<n>` du gagnant, comme DO ; les 11 592 messes de 2020-2050 sont
 identiques à l'oracle, dont les trois messes de Noël (S. Anastasie à la deuxième) et des Défunts
-(**vérifié**) ; `missa.commemorations` est dans la liste.
+(**vérifié**) ; `missa.commemorations` est dans la liste. Fait au lot P12 : `planMass` calcule les
+numéros de messe ; `borrowsMassNumbers`, `FAMILIES_WITH_BORROWED_MASS_NUMBERS` et le passage des
+numéros de l'oracle sont retirés. Les 11 592 messes de 2020-2050 ont les numéros de l'oracle
+(**vérifié** : aucune messe d'un seul côté).
 
 ### 8.4 Clé des commémoraisons
 
@@ -2446,6 +2470,12 @@ l'aide de DO et dans le registre) :
   moteur : 98 détectées sur 98 appliquées (N68 sans objet : motif absent du code) ; égalité de n. 91
   mesurée sur 1900-2300 (section 6.2 ; test avec base du 14 avril 2079) ; clés de l'office exactes
   en JavaScript pour tout rang de 0 à 8 au millième (balayage, `formatPerlNumber`).
+  Lot P12 : clés de la messe identiques à l'oracle sur 2020-2050 (section 6.3) ; douze points de
+  décision testés dans les deux sens sans base ; avec la base, jours de consultation égaux au
+  registre sous `divinum-officium` (et listes de dates sous les deux politiques), couronnement des
+  18 et 19 mai 2023, Credo des 26 et 28 décembre sous les deux options de
+  `credoSecondClassFeasts`, 9 mars 2049 (`liturgy-cli/test-content/mass-plan.test.ts`) ; relevé des
+  fêtes de IIe classe consultées pour le Credo (seule S. Laurent change de réponse).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2455,6 +2485,10 @@ l'aide de DO et dans le registre) :
   - rattachement des candidats aux numéros du tableau n. 91, et aux lignes et colonnes de l'OCC (lot
     P10) ;
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
+  - lot P12 : identification mécanique des fêtes listées par n. 475c et 475e (marque
+    `Festum Domini`, commun C11 ou titre, apôtres et évangélistes par le titre) ; correspondance des
+    n° 1, 2, 3 et 8 de n. 449 avec les étiquettes du tableau n. 91 ; renvoi du couronnement examiné
+    sur 7 jours ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
   transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
@@ -2462,7 +2496,8 @@ l'aide de DO et dans le registre) :
   base) ; options autres que `do` (au lot P09, seules
   `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
   de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
-  la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050, sauf sur
+  la Propagation et du couronnement depuis la base (textes : lot P13) ; messe solennelle (`$solemn`,
+  `docs/messe.md`) ; inversions latentes hors 2020-2050, sauf sur
   les 69 années types du lot P10 ; performance du moteur ; transcription de l'OCC (relecture humaine
   demandée).
 
@@ -2504,6 +2539,13 @@ Reste :
   (2) un même départage aux deux domaines (l'ordre de l'office, par exemple). Recommandation : (1) ;
   aucune règle citée au registre ne règle l'égalité (à vérifier), et la politique A garde DO là où le
   Code n'est pas explicite.
+- Lot P12 (10 décembre 2026), en plus des entrées déjà listées : (1) l'identification mécanique des
+  fêtes listées du Credo (`credoSecondClassFeasts`, notes du registre ; seule S. Laurent change
+  de réponse en 2020-2050) ; (2) pour `papalCoronationAnniversary` sous `configured`, la date et le
+  nom du pape à mettre dans les réglages (`papalCoronation` ; sans eux, l'oraison est omise) ;
+  (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
+  dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
+  `adventPreface`.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes
