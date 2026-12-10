@@ -664,7 +664,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Réglage courant : `feast`
 - État : `provisional` (provisoire, à valider par le propriétaire)
 - `appliesOn` : `measured` (0)
-  - Note : Aucun cas ; années à lister par le test des inversions latentes (1583-4099).
+  - Note : Aucun cas en 2020-2050. De 1583 à 4099 : 109 années (Pâques le 3 avril, vigile le 11 mai : 81 ; le 23 avril, vigile le 31 mai : 28), dont 2067, 2078, 2079, 2089 (test des inversions latentes, lot P10).
 - `disagreesOn` : `dates` (0)
   - Dates : aucune
   - Note : Latente : aucun jour en 2020-2050.

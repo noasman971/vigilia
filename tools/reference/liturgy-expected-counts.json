@@ -12,10 +12,31 @@
   },
   "comparedKeys": {
     "horas.temporal": "active",
+    "horas.winner": "active",
+    "horas.classNumber": "active",
+    "horas.classLabel": "active",
     "missa.temporal": "active"
   },
   "keys": {
     "horas.temporal": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.winner": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.classNumber": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.classLabel": {
       "identical": 11323,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -36,9 +57,29 @@
       "optionsDisagreeDays": 8,
       "attributedDifferences": 0
     },
+    "ascensionVigilMassRank": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "christmasOctaveSundayCommemoration": {
+      "optionsDisagreeDays": 12,
+      "attributedDifferences": 0
+    },
+    "holyNameSundayJanuary5Commemoration": {
+      "optionsDisagreeDays": 5,
+      "attributedDifferences": 0
+    },
+    "lordsFeastsList": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
       "attributedDifferences": 0
+    },
+    "saturdayJanuary12Office": {
+      "optionsDisagreeDays": 4,
+      "attributedDifferences": 4
     }
   },
   "pendingR1": 0,

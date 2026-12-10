@@ -590,6 +590,31 @@ registre).
   l'option `do` de `computeMonthWeek`. L'option `last-weeks-omitted` changerait le titre de 276 jours
   dans chaque domaine (les mêmes jours) : les clés informatives `horas.title` et `missa.title`
   (**vérifié**). Le point de décision (phase 5) couvre donc les deux titres.
+- Lot P10 (10 décembre 2026) : clés `horas.winner`, `horas.classNumber`, `horas.classLabel` actives.
+  Passe de fidélité : 11 323 jours identiques pour chacune, 0 écart ; passe des réglages : 4 écarts,
+  les samedis 12 janvier 2030, 2036, 2041 et 2047, attribués à `saturdayJanuary12Office` (réglage
+  `saturday-office`) ; `--check` à 0 (**vérifié**). Jours de désaccord des options mesurés :
+  `holyNameSundayJanuary5Commemoration` 5, `saturdayJanuary12Office` 4,
+  `christmasOctaveSundayCommemoration` 12, `lordsFeastsList` 0, `ascensionVigilMassRank` 0 ; les
+  confirmations ne divergent jamais. À la messe, hors comparaison jusqu'au lot P12, un script jetable a
+  comparé le gagnant, le nombre et le libellé de la classe de la première messe : 11 323 jours
+  identiques (aux suffixes `m1` à `m3` près, **vérifié**).
+
+### Inversions latentes sans effet (lot P10)
+
+Deux inversions de l'ordre des nombres de DO, à la messe, ne changent aucun gagnant (ADR 0008,
+section 5.6 ; `LATENT_INVERSIONS`, n° 8 et 9) :
+
+- n° 8 : le samedi des Quatre-Temps de l'Avent (`missa/Latin/Tempora/Adv3-6`) vaut 2.1 à la messe, au
+  lieu de 4.9 (n° 18 du tableau n. 91, sous le n° 24 des fêtes de IIIe classe). Sa seule rencontre
+  possible avec une fête est le 21 décembre (S. Thomas), qui gagne de toute façon ;
+- n° 9 : des fêtes de IIIe classe de février à avril valent 2.1 à la messe, au lieu de 3. Elles cèdent
+  au Carême et battent la IVe classe, comme à 3 ; l'égalité possible avec les féries de l'Avent (2.1)
+  ne se rencontre jamais.
+
+Elles ne sont ni classées ni corrigées : aucune clé ne diffère. Le test d'invariant
+(`packages/liturgy-cli/test-content/precedence-invariant.test.ts`) échouerait si l'une changeait un
+gagnant.
 
 ## Contrôles en place
 
@@ -601,6 +626,7 @@ registre).
 | `npm run test:oracle` | `tools/reference/test-oracle/`, en local (Perl et copie exigés) | 8 tests. L'oracle sur quelques dates de 2020 ; les deux lectures de `Tabulae/Tempora/Generale.txt` (constructeur, oracle) égales à `get_from_directorium` de Divinum Officium, sur un fichier factice et sur la copie (depuis la relecture du lot P06 : le contrôle croisé de `liturgie:comparer` ne vérifie que leur accord) |
 | `npm run test:contenu` | `packages/content-builder/test-content/` | 17 tests. 25 remplacements du temporal, de `do-latin`, chaque fichier lu présent dans les deux domaines ; 36 661 textes latins, 465 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |
 | `npm run test:contenu` | `packages/content-reader/test-content/` | 16 tests. Lecture de la base par le moteur (lot P05 de la phase 2) : 25 remplacements du temporal, ceux de la table (lot P06) ; instantané du calendrier égal, fichier par fichier, à des requêtes directes (sections du motif et variantes dans leur ordre, condition, texte, drapeau ; noms de sections triés, sans doublon) ; 336 fêtes fixes ; 6 131 variantes d'en-tête du calendrier général ; `findVariants` égal à la base sur quatre fichiers ; durée de `readCalendarData` affichée |
+| `npm run test:contenu` | `packages/liturgy-cli/test-content/` | Jours où le moteur consulte chaque point de décision du calendrier (lots P09 et P10), égaux à `appliesOn` ; invariant du tableau n. 91 sur 69 types d'année, écarts attribués aux décisions ; tableau d'occurrence de 1960 (transcription à vérifier) face aux gagnants de DO ; fichiers spéciaux |
 | `npm run verifier-droits` | `packages/content-builder/src/verify-rights.ts` | Droits, pas fidélité |
 
 Les brouillons du prototype (`.cache/brouillons/dump.pl`, `cmp.py`), non versionnés, ont servi de

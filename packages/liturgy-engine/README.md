@@ -42,7 +42,25 @@ le **calendrier d'un jour avant l'occurrence**.
   temporal (remplacements de 1960, effets d'`officestring`) et du sanctoral ; fichiers nommés par
   DO (`special-files.ts`). `computeCalendarCandidates` réunit tout et note chaque règle au carnet.
 - Douze points de décision y sont branchés (`calendar-decisions.ts`). L'occurrence, qui choisit le
-  gagnant, est au lot P10.
+  gagnant, est au lot P10 (ci-dessous).
+
+Portés depuis `horascommon.pl` (`occurrence`, `precedence`, `extract_common`, `rankname`) (lot P10,
+ADR 0008, sections 5.4 à 5.7 ; règles dans `docs/calendrier.md`) : le **gagnant et la classe d'un
+jour**, dans `src/precedence/`.
+
+- Occurrence : retraits du sanctoral (c1, c3, c4, c5) et du temporal (b1, b2), office de la Vierge le
+  samedi, dimanche dans l'octave de Noël, abaissements, gagnant ; une fonction par branche, avec sa
+  règle au catalogue. Préséance : gagnant lu, règle du jour, commun, retraits de toutes les mémoires,
+  rang de l'office du samedi. Classe : libellé de `Psalterium/Comment` et numéro (1 à 4).
+- `src/compute-day.ts` : `computeDayInDomain` (un domaine, `horas` ou `missa`) et
+  `computeLiturgicalDay` (le jour, à l'office, avec l'explication).
+- Neuf points de décision de plus (`holyNameSundayJanuary5Commemoration`, `saturdayJanuary12Office`,
+  `saturdayOfOurLadyInChristmastide`, `christmasOctaveSundayCommemoration`,
+  `holyFamilyJanuary13Sunday`, `lordsFeastsList`, `immaculateOnAdventSunday`,
+  `ascensionVigilMassRank`, `saturdayOfficeClass`), et la branche c3 de `vigilsOmitted`.
+
+Écrits pour Vigilia (MPL-2.0) : le tableau des préséances n. 91 en étiquettes (`precedence-table.ts`,
+rattachement supposé) et les neuf inversions latentes (`latent-inversions.ts`).
 
 Code de Vigilia, rien de porté :
 
@@ -69,8 +87,9 @@ Code de Vigilia, rien de porté :
     du calendrier au lot P09), et
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
-  Le lot P09 branche les douze premiers points de décision (calendrier, plus haut) ; le reste du
-  calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
+  Le lot P09 branche les douze premiers points de décision (calendrier, plus haut), le lot P10 neuf de
+  plus (occurrence, préséance, classe) ; commémoraisons, messe, textes et couleur arrivent dans les
+  lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions

@@ -9,7 +9,9 @@
  * 2026 ; quatre phrases (b1, abaissement en Avent et Carême, temporal par défaut, temporal non dépassé)
  * ont été relues dans la copie le 10 décembre 2026 et suivent les conditions de DO (l. 392-394, 464,
  * 478-483, 484-514). Le lot qui porte une branche (P10, P11) relit ses lignes, et précise le modèle de
- * phrase et ses paramètres. `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
+ * phrase et ses paramètres (fait au lot P10 pour l'occurrence, la préséance et la classe, avec leurs
+ * décisions ; nouvelles règles : samedi empêché, octave de l'Épiphanie, vigile de l'Avent et vigile de
+ * l'Ascension à la messe, numéro du tableau n. 91, classe). `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
  * règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
@@ -296,7 +298,7 @@ export const RULE_CATALOGUE = {
     citations: cr('33'),
     doSource: hc('l. 373-375'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['vigilsOmitted'],
   },
   'occurrence.c4-octave-day-outside-christmas': {
     summary: 'Jour « infra octavam » hors de l’octave de Noël : il est ôté.',
@@ -310,7 +312,7 @@ export const RULE_CATALOGUE = {
     citations: cr('15', '16', '33', '111b'),
     doSource: hc('l. 379-381'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['holyNameSundayJanuary5Commemoration'],
   },
   'occurrence.b1-temporal-under-major-feast': {
     summary:
@@ -325,21 +327,29 @@ export const RULE_CATALOGUE = {
     citations: [...cr('16a', '17', '112b'), { source: 'TAB', place: 'note 1' }],
     doSource: hc('l. 396-400'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['lordsFeastsList'],
   },
   'occurrence.saturday-of-our-lady': {
     summary: 'Samedi où tout est sous le rang 1.4 : office de la Vierge le samedi (C10x), rang 1.3.',
     citations: cr('78'),
     doSource: hc('l. 423-443'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['saturdayJanuary12Office', 'saturdayOfOurLadyInChristmastide'],
+  },
+  'occurrence.saturday-of-our-lady-impeded': {
+    summary: 'Samedi : le sanctoral ({file}), de rang 1.4 ou plus, empêche l’office de la Vierge.',
+    citations: cr('78'),
+    doSource: hc('l. 423-428'),
+    isDoOnly: false,
+    decisionIds: ['saturdayJanuary12Office'],
   },
   'occurrence.christmas-octave-sunday': {
-    summary: 'Dimanche du 29 au 31 décembre : le saint est remplacé par un fichier vide.',
+    summary:
+      'Temporal Nat1 (dimanche dans l’octave de Noël) après le 28 décembre : le sanctoral devient {file}, que DO lit vide.',
     citations: cr('69', '108c', '111b', '112c'),
     doSource: hc('l. 457-463'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['christmasOctaveSundayCommemoration'],
   },
   'occurrence.advent-lent-lowering': {
     summary:
@@ -347,6 +357,14 @@ export const RULE_CATALOGUE = {
     citations: cr('15'),
     doSource: hc('l. 464-468'),
     isDoOnly: false,
+    decisionIds: [],
+  },
+  'occurrence.epiphany-octave-day-lowered': {
+    summary:
+      'Jour dans l’octave de l’Épiphanie (5.6) sous le temporal Epi1-0 : nombre ramené à 2.9 ({file}).',
+    citations: [],
+    doSource: hc('l. 470-473'),
+    isDoOnly: true,
     decisionIds: [],
   },
   'occurrence.temporal-by-default': {
@@ -370,14 +388,14 @@ export const RULE_CATALOGUE = {
     citations: cr('16a', '17', '91'),
     doSource: hc('l. 486-493'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['lordsFeastsList'],
   },
   'occurrence.immaculate-on-advent-sunday': {
     summary: 'Immaculée Conception un dimanche de l’Avent : la fête gagne.',
     citations: cr('15'),
     doSource: hc('l. 494-496'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['immaculateOnAdventSunday'],
   },
   'occurrence.temporal-not-outranked': {
     summary:
@@ -388,6 +406,20 @@ export const RULE_CATALOGUE = {
     doSource: hc('l. 497-498, 512-514'),
     isDoOnly: false,
     decisionIds: [],
+  },
+  'occurrence.advent-vigil-mass': {
+    summary: 'Messe : vigile (rang « Vigilia ») en Avent, hors Quatre-Temps : la vigile gagne.',
+    citations: [],
+    doSource: hc('l. 506-510'),
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'occurrence.ascension-vigil-mass-tie': {
+    summary: 'Messe : vigile de l’Ascension (rang 5) à égalité avec une fête de IIe classe ({sanctoral}).',
+    citations: cr('91'),
+    doSource: hc('l. 484, 512-514'),
+    isDoOnly: false,
+    decisionIds: ['ascensionVigilMassRank'],
   },
   'occurrence.temporal-commemoration': {
     summary: 'Mémoire du temporal sous un saint.',
@@ -415,7 +447,7 @@ export const RULE_CATALOGUE = {
     citations: [...cr('17b'), { source: 'VAR', number: '24' }],
     doSource: hc('l. 1799-1802'),
     isDoOnly: false,
-    decisionIds: [],
+    decisionIds: ['holyFamilyJanuary13Sunday'],
   },
   'precedence.lords-feast-pair': {
     summary: 'Fête du Seigneur contre fête du Seigneur.',
@@ -430,6 +462,21 @@ export const RULE_CATALOGUE = {
     doSource: hc('l. 1815-1820'),
     isDoOnly: false,
     decisionIds: [],
+  },
+  'precedence.table-number': {
+    summary:
+      'Tableau des préséances (n. 91) : n° {number}, {label} (rattachement supposé, étiquette seulement).',
+    citations: cr('91'),
+    doSource: hc('l. 476-514'),
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'class.label': {
+    summary: 'Classe du jour : {label}.',
+    citations: cr('91'),
+    doSource: hc('l. 2039-2142'),
+    isDoOnly: false,
+    decisionIds: ['saturdayOfficeClass'],
   },
   'precedence.mass-variants': {
     summary: 'Plusieurs messes : m1 à m3, Quad6-4rm1 et Quad6-4rm2.',

@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P09). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P10). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -100,6 +100,25 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     au 06-23 » ; le modèle de T11 ne nomme que le jour d'arrivée ; la férie de l'Avent du 24 décembre
     a une règle propre à DO (`officestring.advent-feria-christmas-eve`), celle du 17 au 23 cite
     CR n. 24a.
+- Occurrence, préséance et classe de 1960 (lot P10, `liturgy-engine/src/precedence/`,
+  `src/compute-day.ts` ; règles dans `docs/calendrier.md`) :
+  - occurrence (`hc` l. 239, 364-514 : retraits c1, c3, c4, c5, b1, b2, office de la Vierge le
+    samedi, dimanche dans l'octave de Noël, abaissements, gagnant), préséance (`hc` l. 1589-1633,
+    1682-1870, jour même) et classe (`rankname`, `hc` l. 2039-2142) ; portées de `horascommon.pl`
+    (code MIT, avis en tête des fichiers) ; `computeDayInDomain` et `computeLiturgicalDay` ;
+  - tableau des préséances n. 91 en étiquettes (rattachement supposé) et neuf inversions latentes,
+    écrits pour Vigilia ;
+  - neuf points de décision branchés et testés dans les deux sens :
+    `holyNameSundayJanuary5Commemoration`, `saturdayJanuary12Office`,
+    `saturdayOfOurLadyInChristmastide`, `christmasOctaveSundayCommemoration`,
+    `holyFamilyJanuary13Sunday`, `lordsFeastsList`, `immaculateOnAdventSunday`,
+    `ascensionVigilMassRank`, `saturdayOfficeClass` ; branche c3 de `vigilsOmitted` ;
+  - `liturgie:comparer` : `horas.winner`, `horas.classNumber` et `horas.classLabel` actives, 11 323
+    jours identiques chacune ; passe des réglages : 4 écarts attribués à `saturdayJanuary12Office` ;
+  - `liturgy-cli` (`test:contenu`) : invariant n. 91 sur les 69 types d'année (Pâques le 24 avril
+    n'arrive jamais une année bissextile de 1583 à 4099), écarts attribués aux décisions ; tableau
+    d'occurrence de 1960 transcrit des images de l'aide de DO (réponse R3, « à vérifier ») et
+    confronté aux gagnants de DO ; jours de consultation des décisions des lots P09 et P10.
 
 ### Modifié
 

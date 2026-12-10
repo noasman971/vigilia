@@ -1,6 +1,7 @@
 // Côté Vigilia branché sur le moteur : clé temporal (lot P07), candidats du calendrier et traces de leurs
-// décisions (lot P09), numéros de messe empruntés à l'oracle, refus des familles de la messe qui
-// dépendent de la messe elle-même. Instantané en mémoire : ni base, ni texte liturgique.
+// décisions (lot P09), gagnant et classe de l'office (lot P10), numéros de messe empruntés à l'oracle,
+// refus des familles de la messe qui dépendent de la messe elle-même. Instantané en mémoire : ni base,
+// ni texte liturgique (titres et libellés de remplissage).
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData } from '@vigilia/content-reader';
 import type { KeyFamily } from '../../src/liturgy/comparable-day.ts';
@@ -27,6 +28,45 @@ describe('createEngineVigiliaSide', () => {
     expect(Object.fromEntries([...values].map(([unit, { value }]) => [unit, value]))).toEqual({
       '2043-11-01|horas|temporal': 'Epi4-0',
       '2043-11-01|missa:1|temporal': 'PentEpi4-0',
+    });
+  });
+
+  it('calcule le gagnant et la classe de l’office (lot P10)', () => {
+    const festa = ['Feria', 'IV. classis', 'III. classis', 'III. classis', 'III. classis', 'II. classis'];
+    const data = createMemoryCalendarData({
+      fixedEntries: [
+        {
+          monthDay: '07-07',
+          position: 0,
+          file: 'Sancti/07-07',
+          title: 'Titulus',
+          rank: '3',
+          sourceId: 'test',
+        },
+      ],
+      texts: [
+        { domain: 'horas', file: 'Tempora/Pent06-2', section: 'Rank', text: 'Feria;;Feria;;1' },
+        { domain: 'horas', file: 'Sancti/07-07', section: 'Rank', text: 'Titulus;;Duplex;;3;;vide C4' },
+        {
+          domain: 'horas',
+          file: 'Psalterium/Comment',
+          section: 'Festa',
+          text: festa.join(String.fromCharCode(10)),
+        },
+      ],
+    });
+    const active: ReadonlySet<KeyFamily> = new Set(['horas.winner', 'horas.classNumber', 'horas.classLabel']);
+    const values = collectVigiliaValues(
+      createEngineVigiliaSide(data),
+      '2026-07-07',
+      DIVINUM_OFFICIUM,
+      active,
+      [1],
+    );
+    expect(Object.fromEntries([...values.values].map(([unit, { value }]) => [unit, value]))).toEqual({
+      '2026-07-07|horas|winner': 'Sancti/07-07',
+      '2026-07-07|horas|classNumber': 3,
+      '2026-07-07|horas|classLabel': 'III. classis',
     });
   });
 
@@ -80,7 +120,13 @@ describe('createEngineVigiliaSide', () => {
       collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['missa.commemorations']), [1]),
     ).toThrow(/missa\.commemorations/);
     expect(() =>
-      collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['horas.winner']), [1]),
+      collectVigiliaValues(
+        side,
+        '2026-01-02',
+        DIVINUM_OFFICIUM,
+        new Set(['horas.laudesCommemorations']),
+        [1],
+      ),
     ).toThrow(/clé active non calculée/);
   });
 

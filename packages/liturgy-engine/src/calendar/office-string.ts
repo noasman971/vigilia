@@ -112,7 +112,13 @@ function raiseAdventFeria(headers: OfficeHeaders, date: CivilDate): OfficeHeader
   return raised === rank ? headers : { ...headers, rank: raised, isAdventFeriaRaised: true };
 }
 
-function readCommentLine(data: CalendarData, section: string, index: number): string {
+/**
+ * Ligne d'une section de `Psalterium/Comment` (variante des rubriques de 1960), ou chaîne vide.
+ * @param data Instantané (sections de `Psalterium/Comment`).
+ * @param section Section (`Hebdomadae`, `Festa`, `classis`…).
+ * @param index Numéro de la ligne, à partir de 0.
+ */
+export function readCommentLine(data: CalendarData, section: string, index: number): string {
   const variant = selectVariant(data.commentSections.get(section) ?? [], {});
   return variant?.text.split('\n')[index] ?? '';
 }

@@ -53,8 +53,14 @@ ligne) ; à confirmer par `gh pr checks 2`.
   l'explication, 8 jours) ; trois `appliesOn` du registre comptés en jours. Second tour : trois
   modèles de phrase corrigés (vigile omise, T11, 24 décembre) ; jours de consultation gardés par
   `liturgy-cli/test-content/decision-days.test.ts` (égaux à `appliesOn`).
-- Reste : merge de la PR 1 ; P10 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire :
-  section « Décisions ouvertes » plus bas.
+- Lot P10 fait le 10 décembre 2026 sur `feature/phase-2-moteur` (non relu à ce jour : double
+  relecture à faire) : occurrence, préséance, classe (`src/precedence/`, `src/compute-day.ts`), tableau
+  n. 91 en étiquettes, inversions latentes, neuf points de décision et la branche c3. `horas.winner`,
+  `horas.classNumber`, `horas.classLabel` à 0 écart (11 323 jours) ; 4 écarts des réglages attribués
+  (`saturdayJanuary12Office`). Tests avec base : invariant n. 91 (69 types d'année), tableau
+  d'occurrence transcrit (OCC, « à vérifier »).
+- Reste : merge de la PR 1 ; relecture de P10 ; P11 à P17, PR 2 et 3, tag `phase-2`. Questions au
+  propriétaire : section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -109,12 +115,12 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
-| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09) : le moteur ne dépend pas du lecteur, même en test |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur) |
+| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | Aide seulement ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10) : le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel`) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
@@ -286,10 +292,14 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
   les touche pas.
 - **Jours de consultation des décisions** (`liturgy-cli/test-content/decision-days.test.ts`, avec
-  base) : ceux de `computeCalendarCandidates` sur 2020-2050 doivent égaler `appliesOn`. Un lot qui y
-  branche une décision ou des jours de plus met à jour `CALENDAR_CANDIDATE_DECISIONS` et
-  `CONSULTED_BY_LATER_LOTS` (P10 : branche c3 de `vigilsOmitted`). La comparaison avec DO ne voit pas
-  les confirmations (options jamais divergentes) : ce test seul garde leurs jours.
+  base) : ceux de `computeDayInDomain` sur 2020-2050 doivent égaler `appliesOn` (« measured » : sous
+  la politique de fidélité seulement, une option pouvant changer le gagnant ; « examples » : inclus).
+  Un lot qui y branche une décision met à jour `CALENDAR_DECISIONS`. La comparaison avec DO ne voit
+  pas les confirmations (options jamais divergentes) : ce test seul garde leurs jours.
+- **Invariant n. 91 et OCC** (`liturgy-cli/test-content/precedence-invariant.test.ts`,
+  `occurrence-table.test.ts`) : un écart nouveau fait échouer ; chaque écart connu est attribué à une
+  décision ou à une règle écrite. Le rattachement aux numéros du tableau est supposé
+  (`precedence-table.ts`) : le corriger peut déplacer des écarts, jamais les cacher.
 - **Modèle de phrase d'une règle** (`rule-catalogue.ts`) : il vaut pour chaque étape notée avec cette
   règle. Une ligne de table dont le jour n'est pas celui que dit le modèle (vigile `X/X`, 24 décembre)
   prend une règle à part (relecture de P09).
@@ -395,7 +405,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
-  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC.
+  le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC (faite au
+  lot P10, test `occurrence-table-1960.ts` ; début de l'en-tête de la colonne 1 coupé dans les deux
+  images, à lire sur une autre source).
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du

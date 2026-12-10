@@ -363,6 +363,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    Depuis le lot P09, ce côté ouvre la base (`--base`, par `@vigilia/content-reader`), calcule les
    candidats du calendrier de chaque jour et rend les traces des décisions consultées (passées à
    `decision-disagreements.ts`) : à l'office par `computeDay`, à la messe avec la première messe.
+   Depuis le lot P10, ce côté calcule le jour complet (`computeDayInDomain` : occurrence, préséance,
+   classe) et rend les clés `winner`, `classNumber` et `classLabel` de l'office ; à la messe, seules
+   les traces des décisions de l'occurrence servent (gagnant de la messe au lot P12).
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux
@@ -491,6 +494,12 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   `missionSundayCollect` 31, 0 écart attribué ; `liturgy-expected-counts.json` mis à jour ;
   `--check` : code 0. Second tour (règles de l'explication seulement, aucune issue changée) :
   `--check` : code 0, mêmes nombres.
+- Lot P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` actives : 11 323 identiques
+  chacune, 0 écart dans la passe de fidélité ; passe des réglages : 4 écarts attribués à
+  `saturdayJanuary12Office` (samedis 12 janvier 2030, 2036, 2041, 2047) ; `decisionDisagreements` :
+  `holyNameSundayJanuary5Commemoration` 5, `saturdayJanuary12Office` 4 (4 attribués),
+  `christmasOctaveSundayCommemoration` 12, `lordsFeastsList` 0, `ascensionVigilMassRank` 0,
+  `annunciationAndJosephAfterEaster` 8, `missionSundayCollect` 31 ; `--check` : code 0.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

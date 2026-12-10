@@ -4,8 +4,9 @@
  * Portés depuis Divinum Officium : les conditions de rubriques, la lecture des renvois avec leurs
  * substitutions (phase 2, lot P03) et les dates (lot P07, `Date.pm` ; Pâques est écrite pour Vigilia).
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
- * point de décision et explication (lot P08). Le reste du calendrier de 1960 et la composition de la
- * messe arrivent dans les lots suivants de la phase 2.
+ * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
+ * classe (lot P10). Commémoraisons, messe, textes et couleur arrivent dans les lots suivants de la
+ * phase 2.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -172,3 +173,35 @@ export { computeSanctoralCandidate } from './calendar/sanctoral.ts';
 export type { SanctoralCandidate } from './calendar/sanctoral.ts';
 export { computeCalendarCandidates } from './calendar/calendar-candidates.ts';
 export type { CalendarCandidates } from './calendar/calendar-candidates.ts';
+// Occurrence, préséance et classe (lot P10).
+export { computeOccurrence } from './precedence/occurrence.ts';
+export type { OccurrenceResult } from './precedence/occurrence.ts';
+export {
+  createOccurrenceSide,
+  EMPTY_SIDE,
+  readSideLine,
+  readSideTitle,
+} from './precedence/occurrence-state.ts';
+export type { OccurrenceInput, OccurrenceSide, OccurrenceState } from './precedence/occurrence-state.ts';
+export type { OccurrenceWinner, WinnerOrigin } from './precedence/winner.ts';
+export { describeSaturdayCommune, SATURDAY_OFFICE_TITLE } from './precedence/saturday-of-our-lady.ts';
+export { computePrecedence, readCommuneReference } from './precedence/precedence.ts';
+export type { CommuneReference, PrecedenceResult } from './precedence/precedence.ts';
+export { computeLiturgicalClass } from './precedence/liturgical-class.ts';
+export type { ClassBranch, LiturgicalClass, LiturgicalClassNumber } from './precedence/liturgical-class.ts';
+export {
+  classifyOccurrenceSide,
+  classifySanctoralPrecedence,
+  classifyTemporalPrecedence,
+  getPrecedenceTableEntry,
+  PRECEDENCE_TABLE,
+} from './precedence/precedence-table.ts';
+export type {
+  PrecedenceSlot,
+  PrecedenceTableEntry,
+  SanctoralPrecedenceInput,
+} from './precedence/precedence-table.ts';
+export { LATENT_INVERSIONS } from './precedence/latent-inversions.ts';
+export type { LatentInversion, LatentInversionStatus } from './precedence/latent-inversions.ts';
+export { computeDayInDomain, computeLiturgicalDay } from './compute-day.ts';
+export type { DayInDomain, LiturgicalDay } from './compute-day.ts';

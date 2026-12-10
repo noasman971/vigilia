@@ -567,8 +567,140 @@ lot P10.
 Contrôle informatif (2020-2050, office et messe, 22 646 jours) : la ligne de rang du candidat qui
 gagne chez l'oracle est la même que celle du moteur 21 825 fois. Les 10 différences sont les samedis
 16 juillet (T8, 2022, 2033, 2039, 2044, 2050, à l'office et à la messe) : l'oracle montre le rang de
-l'office du samedi (`Simplex;;1.3`, `hc` l. 1869), que pose l'occurrence (lot P10). 811 jours ont un
-gagnant qui n'est ni le temporal ni le sanctoral (office du samedi, messes multiples) : lot P10.
+l'office du samedi (`Simplex;;1.3`, `hc` l. 1869), que pose la préséance (lot P10, fait). 811 jours ont
+un gagnant qui n'est ni le temporal ni le sanctoral : office du samedi (lot P10, fait), messes
+multiples (lot P12).
+
+### Occurrence (lot P10)
+
+Port d'`occurrence` (`hc` l. 239, 364-514, relu le 10 décembre 2026), pour le jour même, à Laudes,
+dans le domaine du calcul (`src/precedence/`). Le moteur lit les rangs du domaine : rangs `horas` pour
+le jour, rangs `missa` pour la messe (option `do` de `massPrecedenceRanks`, dont le point de décision
+est au lot P12). La marque `Festum Domini` est lue dans le même domaine ; à la messe, si elle diffère
+de celle de l'office, la décision `lordsFeastsList` est notée (aucun jour en 2020-2050).
+
+Ordre des étapes (T : nombre du temporal ; S : nombre du sanctoral) :
+
+1. Garde du bloc (l. 239) : les retraits ne sont examinés que si le sanctoral a un fichier latin, ou si
+   aucune ligne de transfert ne place un fichier du temporal ce jour-là. Sinon, le sanctoral est vide.
+2. Retraits du sanctoral (l. 364-387 ; une seule branche chez DO, partagée par le moteur en quatre
+   règles, notée dans la première vraie) : c1 (T ≥ 6, S < 6) ; c3 (vigile un dimanche, hors décembre ;
+   confirmation `vigilsOmitted`) ; c4 (« infra octavam » hors du 25 au 31 décembre) ; c5 (dimanche :
+   T ≥ 6 et S < 6, ou T ≥ 5 et S < 5 ; le dimanche du Saint Nom, décision
+   `holyNameSundayJanuary5Commemoration`). La branche c2 (octaves d'avant 1960) est morte en 1960 :
+   sa seule moitié possible est couverte par c1. Le saint ôté emporte ses commémoraisons. Sans saint ni
+   commémoraison, rien n'est noté (la branche de DO ne change rien).
+3. Sinon, retraits du temporal (l. 388-405) : b1 (S ≥ 6, T < 6, T autre que 2.1, 3.9 et 4.9, titre sans
+   « Dominica ») ; b2 (dimanche hors de `Nat1`, T ≤ 5, S ≥ 5, fête du Seigneur). Quand la marque est lue
+   et vaut faux, l'étape b2 est notée « temporal gardé ».
+4. Office de la Vierge le samedi (l. 423-443) : samedi, T < 1.4 et S < 1.4 ; le temporal devient
+   `Commune/C10x` (`C10a` en Avent, `C10b` en janvier et le 1er février, `C10c` après l'Épiphanie et en
+   Carême, `C10Pasc` au temps pascal, sinon `C10`), rang « Sanctæ Mariæ Sabbato;;Simplex;;1.3 ». Un saint
+   de 1.4 ou plus l'empêche ; le 12 janvier, décision `saturdayJanuary12Office`. Du 2 au 11 janvier,
+   confirmation `saturdayOfOurLadyInChristmastide`.
+5. Octave de Noël ou abaissement (`elsif`, l. 457-468) : temporal `Nat1…` après le 28 décembre, le
+   sanctoral devient `Tempora/Nat<jour>`, que DO lit vide (décision
+   `christmasOctaveSundayCommemoration` ; en 2020-2050, la branche ne joue que le dimanche) ; sinon,
+   fête de plus de 6 en Avent ou de la Septuagésime à Pâques, hors `12-24` et règle `Patronus` : 6.01.
+6. Octave de l'Épiphanie (l. 470-473, propre à DO) : sous `Epi1-0`, un saint à 5.6 passe à 2.9.
+7. Gagnant (l. 476-514), premier cas vrai : temporal par défaut (S ≤ 1.1, ou office du samedi) ; saint
+   si S > T (comparaison stricte) ; dimanche (titre « Dominica », hors `Nat1`) : la fête de Ire classe
+   ou du Seigneur gagne, l'Immaculée gagne un dimanche de l'Avent (confirmation
+   `immaculateOnAdventSunday`), sinon le temporal ; messe : une vigile de l'Avent hors Quatre-Temps
+   gagne (propre à DO) ; messe, `Pasc5-3` à 5 contre une fête à 5 : décision `ascensionVigilMassRank` ;
+   sinon le temporal.
+
+Jours de 2020-2050 (office, politique de fidélité, **mesuré** par le moteur) : c1 622, c3 10, c5 821,
+b1 320, b2 52, samedi 359 (4 empêchés le 12 janvier), octave de Noël 12, abaissement 31, Immaculée 4,
+temporal par défaut 5 216, saint plus haut 5 487, temporal non dépassé 616. Les nombres de c1 et c5
+diffèrent de ceux de l'ADR 0008 (section 5.4, sonde du lot P00) : le moteur ne note un jour que dans la
+première sous-condition vraie, et jamais quand la branche ne change rien.
+
+### Préséance (lot P10)
+
+Port de `precedence` (`hc` l. 1682-1870, jour même) et d'`extract_common` (l. 1589-1633) : fichier
+gagnant, nombre, ligne de rang, règle du jour, commun (`ex` ou `vide`), et deux retraits de toutes les
+mémoires : `Tempora none` quand le sanctoral gagne (vigile de Noël, 31 jours) ; `No Sunday
+commemoratio` un dimanche (31 jours ; le 13 janvier un dimanche, confirmation
+`holyFamilyJanuary13Sunday`, notée seulement s'il reste une mémoire à ôter). Office du samedi (commun
+`C10…`) : DO réécrit le rang (« Sanctæ Mariæ Sabbato;;Simplex;;1.3;;ex C10x ») et la règle (`ex C10x`,
+sans `Oratio Dominica`, l. 1861-1865) ; le samedi 16 juillet (`07-16sab`), aussi.
+
+Restent au lot P11 : mémoire du temporal, `climit1960`, paires de fêtes du Seigneur, 28 juin un
+dimanche. Au lot P12 : messes multiples (`m1` à `m3`), commun `Epi1-0a` des féries après le Ier
+dimanche après l'Épiphanie, point de décision de `massPrecedenceRanks`.
+
+### Classe (lot P10)
+
+Port de `rankname` (`hc` l. 2039-2142, branches de 1960) : libellés lus dans `Psalterium/Comment`
+(`[Festa]`, `[Dies Octavæ]`, `[classis]`, `[Vigilia]`). Branches : vigile de l'Épiphanie (« III. classis
+Vigilia II. classis ») ; vigile « In Vigilia » de rang 2.5 ou moins (IVe classe) ; office du samedi
+(commun C10, « IV. classis » ; affichage `saturdayOfficeClass`, consulté les 359 jours où l'occurrence
+pose `Commune/C10x`) ; jours dans l'octave de Pâques (« Dies Octavæ I. classis ») ; `Pasc6-6` et
+`Pasc5-3` ; féries du 17 au 24 décembre hors dimanche (IIe classe) ; sinon la partie entière du
+nombre (4.9 compte pour 5). Le numéro de classe (1 à 4, ou aucun pour « Feria ») vient de l'index de
+`[Festa]` ; le test avec base vérifie qu'il égale la classe du libellé.
+
+Mesure (2020-2050, office) : gagnant, numéro de classe et libellé identiques à l'oracle les 11 323
+jours (clés `horas.winner`, `horas.classNumber`, `horas.classLabel` de la comparaison). Messe (script
+du lot, hors comparaison jusqu'au lot P12) : gagnant (aux suffixes de messe `m1` à `m3` près), nombre
+et libellé identiques les 11 323 jours (premières messes).
+
+### Tableau des préséances (n. 91) et inversions latentes (lot P10)
+
+Les 28 numéros du tableau n. 91 sont des étiquettes (`PRECEDENCE_TABLE`, paraphrase française) : le
+numéro du gagnant entre dans l'explication (règle `precedence.table-number`), il ne décide rien. Le
+rattachement d'un candidat à un numéro (motifs sur les fichiers, titre, rang) est **supposé**.
+
+Invariant (test avec base `precedence-invariant.test.ts`, office et messe, politique de fidélité) : sur
+une année par type (date de Pâques × année bissextile ou non), le gagnant a un numéro inférieur ou égal
+à celui du perdant, et un samedi où rien n'est au-dessus du n° 27, le gagnant est l'office du samedi.
+Il y a **69 types**, pas 70 : Pâques le 24 avril n'arrive jamais une année bissextile de 1583 à 4099
+(comput du moteur). Le perdant est pris après le remplacement du dimanche dans l'octave de Noël. Écarts,
+tous attribués :
+
+- samedis 12 janvier (13 janvier un dimanche), office et messe : `saturdayJanuary12Office` ;
+- messe, `Tempora/Quad1-2` (2.1 sans variante de 1960) contre une fête de IIIe classe (2049-03-09 en
+  2020-2050) : `massPrecedenceRanks` ;
+- messe, vigile de l'Ascension à égalité avec le 11 ou le 31 mai (2067, 2079, 2140, 2152 parmi les années
+  types) : `ascensionVigilMassRank`.
+
+Les paires IVe × IVe (n° 28 contre n° 28) ne sont pas tolérées en bloc : ce sont toutes des féries du 7
+au 12 janvier du sanctoral, gagnantes (136 jours en 2020-2050).
+
+Les 9 inversions latentes (`LATENT_INVERSIONS` ; ordre des nombres de DO contraire au tableau, sans
+effet en 2020-2050) :
+
+| N° | Domaine | Cas | Sort |
+|---|---|---|---|
+| 1 | les deux | fêtes de IIIe classe à 4 au-dessus des féries du Carême (3.9) | jamais rencontrées (test sans base, 1583-4099) |
+| 2 | les deux | 18 mars (2.1) à égalité avec les féries de l'Avent | jamais rencontrées |
+| 3 | les deux | vigiles de IIe classe au-dessus des Quatre-Temps | jamais rencontrées |
+| 4 | les deux | Sacré-Cœur (6) sous l'Immaculée et l'Assomption | jamais rencontrées |
+| 5 | les deux | vigile de la Pentecôte sous les jours d'octave | jamais rencontrées |
+| 6 | les deux | Défunts au-dessus d'un dimanche de IIe classe | réglée avant l'occurrence (T9) |
+| 7 | messe | vigile de l'Ascension à égalité avec une fête de IIe classe | décision `ascensionVigilMassRank` : 109 années de 1583 à 4099, aucune en 2020-2050, première 2067 |
+| 8 | messe | samedi des Quatre-Temps de l'Avent à 2.1 | sans effet (`fidelite.md`) |
+| 9 | messe | fêtes de IIIe classe de février à avril à 2.1 | sans effet (`fidelite.md`) |
+
+### Tableau d'occurrence (OCC, lot P10)
+
+Le tableau d'occurrence de 1960 (8 lignes × 16 colonnes, 128 cases) est transcrit depuis les images de
+l'aide de DO, lues dans la copie (`web/www/horas/Help/Rubrics/Occurrence table 1960.jpg` et `.gif`,
+commit `12159e7`), le 10 décembre 2026 (réponse R3). Transcription **à vérifier** (relecture humaine) ;
+provenance et empreintes dans `packages/liturgy-cli/test-content/occurrence-table-1960.ts`. Aucune case
+illisible ; le début de l'en-tête de la colonne 1 est coupé dans les deux images (« …and day within 2nd
+class octave »), et les en-têtes des colonnes 2 à 16 commencent par un guillemet de répétition dont le
+sens n'est pas établi.
+
+Test avec base (`occurrence-table.test.ts`, 2020-2050, office) : le sanctoral donne la ligne, le
+temporal la colonne (par les numéros du tableau n. 91, rattachement supposé ; candidats avant
+l'occurrence). 29 cases sur 128 sont rencontrées ; les codes 8 et 9 jamais. Le côté gagnant de DO suit
+la case, sauf trois exceptions écrites ailleurs, que l'image n'a pas (elle n'a pas les notes du
+tableau) : fête du Seigneur de IIe classe un dimanche de IIe classe (17 jours ; CR n. 16a, 17 ; branche
+b2) ; Immaculée un dimanche de l'Avent (4 jours ; CR n. 15) ; 13 janvier un dimanche, case 0 « pas
+d'occurrence prévue » (4 jours ; VAR n. 24). La vigile de Noël, vigile de Ire classe, n'a pas de ligne.
+Le test signale un désaccord nouveau sans rien décider.
 
 ## Jeûne et abstinence
 
@@ -759,6 +891,8 @@ Reste :
   omises en octobre et en novembre ; ADR 0008, « Points laissés au propriétaire »).
 - Quelle édition latine des *Rubricæ generales* sert de référence (Q-E1) ? Les numéros restent « à
   vérifier » jusque-là.
+- Relire la transcription du tableau d'occurrence (OCC, lot P10 ; « à vérifier ») ; lire le début coupé
+  de l'en-tête de sa colonne 1 sur une autre source.
 - Quelle source pour les normes du jeûne et de l'abstinence (discipline actuelle, et discipline de
   1962) ?
 - Quels missel et bréviaire de 1962 pour le contrôle humain ?

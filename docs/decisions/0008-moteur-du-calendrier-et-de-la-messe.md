@@ -1140,6 +1140,19 @@ réunissent les deux « sinon » qui donnent le temporal (sonde de `hc` du lot P
 
 Description de DO, aucune rubrique tranchée.
 
+Lot P10 (10 décembre 2026) : branches portées dans `packages/liturgy-engine/src/precedence/` (une
+fonction par branche, moins de 40 lignes, `RuleId` du tableau), avec quatre règles de plus :
+`occurrence.saturday-of-our-lady-impeded` (samedi empêché, 4 jours), `occurrence.epiphany-octave-day-lowered`
+(`hc` l. 470-473, propre à DO), `occurrence.advent-vigil-mass` (`hc` l. 506-510, propre à DO) et
+`occurrence.ascension-vigil-mass-tie` (décision `ascensionVigilMassRank`). Les nombres du moteur
+diffèrent de la colonne « Jours » pour c1 (622) et c5 (821) : DO n'a qu'une branche pour c1 à c5, que
+le moteur note dans la première sous-condition vraie, et jamais quand elle ne change rien (ni saint ni
+commémoraison). Les autres nombres sont ceux du tableau. `occurrence.temporal-commemoration`,
+`occurrence.laudes-only-heading` et `commemorations.climit1960` restent au lot P11 ;
+`precedence.lords-feast-pair` et `precedence.june-28-on-sunday` aussi ; `precedence.mass-variants`
+et `precedence.epiphany-week-commune` au lot P12. Gagnant, numéro et libellé de la classe de l'office
+identiques à l'oracle les 11 323 jours (**vérifié**, `liturgie:comparer -- --check`).
+
 ### 5.5 Rangs par domaine
 
 - Jour : rangs `horas`. Messe, option `do` de `massPrecedenceRanks` : rangs `missa`, repli `horas`.
@@ -1157,6 +1170,13 @@ Description de DO, aucune rubrique tranchée.
 - Test avec base : pour toutes les paires de célébrations qui peuvent se rencontrer (35 dates de Pâques
   × année bissextile ou non : 70 combinaisons, recherchées sur 1583-4099), l'ordre de DO doit suivre
   n. 91, sauf les inversions de `LATENT_INVERSIONS`. Une inversion nouvelle fait échouer.
+  Fait au lot P10 (`packages/liturgy-cli/test-content/precedence-invariant.test.ts`, office et
+  messe) : **69 combinaisons**, car Pâques le 24 avril n'arrive jamais une année bissextile de 1583 à
+  4099 (comput du moteur, **vérifié**). Écarts, tous attribués : samedis 12 janvier
+  (`saturdayJanuary12Office`) ; messe de `Quad1-2` contre une fête de IIIe classe
+  (`massPrecedenceRanks`, section 5.5) ; messe de la vigile de l'Ascension à égalité (n° 7, années types
+  2067, 2079, 2140, 2152). Paires IVe × IVe : seulement les féries du 7 au 12 janvier, gagnantes. Le
+  rattachement des candidats aux numéros est **supposé** (motifs sur les fichiers, titre, rang).
 - Le test compare après le remplacement du dimanche dans l'octave de Noël, compte les samedis 12
   janvier, et ne tolère pas les jours T28 × S28 en bloc (section 15).
 - Les 9 inversions connues :
@@ -1168,13 +1188,20 @@ Description de DO, aucune rubrique tranchée.
   - n° 8 et 9 : sans effet sur le gagnant ; notées dans `docs/fidelite.md`.
 - Test de l'OCC (128 cases), au lot P10 : le tableau est transcrit depuis les images de l'aide de DO
   (réponse R3, section 4.6), provenance notée, marqué « à vérifier ». Le test signale un désaccord sans
-  rien décider.
+  rien décider. Fait au lot P10 (`packages/liturgy-cli/test-content/occurrence-table-1960.ts` et
+  `occurrence-table.test.ts`) : aucune case illisible ; début de l'en-tête de la colonne 1 coupé dans
+  les deux images, signalé au propriétaire. Sur 2020-2050, à l'office, 29 cases rencontrées ; le côté
+  gagnant de DO suit la case sauf trois exceptions que l'image n'a pas (fêtes du Seigneur de IIe classe
+  un dimanche de IIe classe, 17 jours ; Immaculée un dimanche de l'Avent, 4 ; 13 janvier un dimanche,
+  case 0, 4).
 
 ### 5.7 Classe
 
 - `rankname` (`hc` l. 2039) avec les libellés de `Psalterium/Comment` `[Festa]` (variante 1960).
 - La classe se compare au libellé de DO tel quel.
 - Classe affichée de l'office du samedi : décision `saturdayOfficeClass` (affichage).
+- Fait au lot P10 : numéro de classe tiré de l'index du libellé dans `[Festa]`, égal à la classe du
+  libellé chaque jour des années types (test avec base) ; libellé identique à l'oracle les 11 323 jours.
 
 ### 5.8 Fête `01-00`
 
@@ -2293,20 +2320,29 @@ l'aide de DO et dans le registre) :
   l'octave ôtée, `carmelOnSaturday`, dimanche des Missions) toutes détectées par les tests ; trois
   modèles de l'explication corrigés (vigile omise d'une fête transférée, règle à part ; T11 sans
   « lundi après le dimanche in Albis » ; férie de l'Avent du 24 décembre, règle propre à DO).
+  Au lot P10 (10 décembre 2026) : `hc` l. 239, 364-514, 1589-1633, 1682-1870 et 2039-2142 relus ;
+  gagnant, numéro et libellé de la classe de l'office identiques à l'oracle sur 2020-2050, à la messe
+  aussi (script jetable) ; jours de consultation des neuf décisions du lot et de la branche c3 égaux à
+  `appliesOn` (test avec base, trois réglages) ; invariant n. 91 sur les 69 types d'année ; OCC face
+  aux gagnants de DO ; inversions latentes n° 1 à 5 impossibles de 1583 à 4099 (test sans base) ;
+  vigile de l'Ascension un 11 ou un 31 mai : 109 années de 1583 à 4099, aucune en 2020-2050.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
   - sortie `cache-matched-key` de `actions/cache/restore` (cache de l'oracle, section 8.9) ;
   - rapport entre `node --jitless` et un téléphone ;
   - lectures des rubriques marquées « supposée » (T7, T8) ;
+  - rattachement des candidats aux numéros du tableau n. 91, et aux lignes et colonnes de l'OCC (lot
+    P10) ;
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
-  transferts, temporal et sanctoral au lot P09) ; options autres que `do` (au lot P09, seules
+  transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10) ; options autres que `do` (au lot P09, seules
   `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
   de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
-  la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050 ; performance
-  du moteur ; transcription de l'OCC.
+  la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050, sauf sur
+  les 69 années types du lot P10 ; performance du moteur ; transcription de l'OCC (relecture humaine
+  demandée).
 
 ## Points laissés au propriétaire
 
@@ -2346,7 +2382,9 @@ Reste :
   de la Conférence des évêques de France ; discipline de 1962 pour l'option). Rien n'est dans le dépôt,
   rien n'est téléchargé sans accord. Phase 4.
 - Déjà ouvertes : condition « (196) » ; Passau ; livres imprimés de contrôle (missel et bréviaire de
-  1962) ; relecture humaine de la transcription de l'OCC (marquée « à vérifier »).
+  1962) ; relecture humaine de la transcription de l'OCC (marquée « à vérifier » ; faite au lot P10,
+  sans case illisible ; le début de l'en-tête de la colonne 1 est coupé dans les deux images et reste à
+  lire sur une autre source).
 
 ## Annexe. Empreintes de contrôle (sorties des prototypes, 2026)
 
