@@ -31,10 +31,11 @@ import { DEFAULT_CONTENT_PATHS } from '../src/paths.ts';
  * renvoi est résolu à l'affichage (getrefs) : 8 de Tempora/Bavaria/Passaviensis vers « Octava », et 12
  * sections [Commemoratio…] dont le renvoi « …:Oratio » donne antienne, verset et oraison ; puis 23
  * textes de l'office qui gardent un renvoi de domaine (ADR 0008, section 4.5 : 24 textes, dont
- * C12N [Special Completorium], déjà dépendant du jour ; EXPECTED_DOMAIN_REFERENCE_TEXTS).
+ * C12N [Special Completorium], déjà dépendant du jour ; EXPECTED_DOMAIN_REFERENCE_TEXTS) ; puis 138
+ * sections héritées que la messe hérite d'un autre texte (EXPECTED_INHERITED_DOMAIN_REFERENCES).
  */
 const EXPECTED_LATIN_TEXT_COUNT = 36_661;
-const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 327;
+const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 465;
 /**
  * Renvois gardés vers un fichier hors de la base : SanctiM/, dans Tempora/Nat07 à Nat12 [Responsory2].
  * Leur cible fait plusieurs lignes : la développer changerait la portée des conditions. En 1960,
@@ -53,8 +54,10 @@ const EXPECTED_DISPLAY_RESOLVED_INCLUSIONS = 22;
  * construction (`isDomainDependentInclusion`), recalculée ici depuis la base. 24 textes gardent un
  * renvoi pour son seul domaine (`domainReferences` du rapport) ; 2 gardaient déjà le leur pour getrefs
  * (Tempora/Epi1-0g [Commemoratio], Quad5-5Feriarc [Commemoratio 2]), que la messe développe dans son
- * dossier. Pour la messe du calendrier général : C10b, C10n et Sancti/07-16sab [Oratio]. C12, C12N,
- * C12Q : sections de l'office seulement (petit office de la Vierge). Les autres : propres locaux, et
+ * dossier. Pour la messe du calendrier général : C10b et Sancti/07-16sab [Oratio]. C10n ne sert
+ * qu'aux rites cistercien et monastique (SanctiCist/02-02, SanctiM/02-02, dossiers que l'import ne
+ * lit pas ; horascommon.pl l. 1724-1729 ne choisit jamais « C10n »). C12, C12N, C12Q : sections de
+ * l'office seulement (petit office de la Vierge). Les autres : propres locaux, et
  * Tempora/Quad5-5Feriarc (prévu pour les tables de transfert, cité par aucune au commit épinglé).
  */
 const EXPECTED_DOMAIN_REFERENCE_TEXTS = [
@@ -85,6 +88,106 @@ const EXPECTED_DOMAIN_REFERENCE_TEXTS = [
   'horas/Tempora/Quad5-5Feriarc [Commemoratio 2]',
   'horas/Tempora/Quad5-5Feriarc [Oratio 2]',
 ];
+/**
+ * Héritages de domaine (ADR 0008, section 4.5, point 2) : section héritée par le préambule
+ * (« @Parent ») d'un fichier de l'office que la messe lit, que la messe hérite d'un autre texte, car
+ * elle lit le parent dans son dossier (SetupString.pl l. 796-802, puis l. 555 et 570-573). La base
+ * garde le renvoi « @Parent:Section » (`findDomainDependentParent`). Par fichier de horas : 138
+ * sections dans 89 fichiers (29 [Oratio], 64 [Rule], 25 [Name], 13 [Rank], 7 [Officium]). Propres
+ * locaux, et fichiers d'autres versions (1570, DA, M1963, C1951…) : aucun n'est cité pour 1960 par
+ * Kalendaria ni par les tables générales de Transfer. Sancti/07-26n (2 de plus) est exclu par une règle.
+ */
+const EXPECTED_INHERITED_DOMAIN_REFERENCES: Record<string, string[]> = {
+  'Commune/Votiva/V4': ['Oratio'],
+  'Sancti/10-31v': ['Oratio', 'Rule'],
+  'Sancti/10-DP': ['Oratio', 'Rank', 'Rule'],
+  'Sancti/12-09-da': ['Rank', 'Rule'],
+  'Sancti/Bavaria/03-27': ['Oratio', 'Rank', 'Rule'],
+  'Sancti/Bavaria/04-27': ['Name'],
+  'Sancti/Bavaria/06-05': ['Oratio'],
+  'Sancti/Bavaria/11-05oct': ['Rule'],
+  'Sancti/Bavaria/Monacensis/02-06o': ['Rule'],
+  'Sancti/Bavaria/Monacensis/02-08': ['Oratio', 'Rank', 'Rule'],
+  'Sancti/Bavaria/Monacensis/02-09': ['Name', 'Oratio', 'Rank', 'Rule'],
+  'Sancti/Bavaria/Monacensis/04-24': ['Rule'],
+  'Sancti/Bavaria/Monacensis/07-08': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Monacensis/09-02': ['Oratio'],
+  'Sancti/Bavaria/Monacensis/09-18': ['Rule'],
+  'Sancti/Bavaria/Monacensis/11-20': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Monacensis/12-08': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/01-07': ['Rule'],
+  'Sancti/Bavaria/Passaviensis/05-05': ['Name', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/08-03': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/11-04oct': ['Rule'],
+  'Sancti/Bavaria/Passaviensis/11-13': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/11-17': ['Name', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/11-26': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Passaviensis/12-26': ['Rule'],
+  'Sancti/Bavaria/Ratisbonensis/01-17': ['Rule'],
+  'Sancti/Bavaria/Ratisbonensis/10-09t': ['Rule'],
+  'Sancti/Bavaria/Ratisbonensis/11-15': ['Oratio'],
+  'Sancti/Bavaria/Ratisbonensis/11-17': ['Name', 'Rule'],
+  'Sancti/Bavaria/Spirensis/07-20o': ['Officium'],
+  'Sancti/Bavaria/Spirensis/07-21': ['Rule'],
+  'Sancti/Bavaria/Spirensis/08-15': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Spirensis/08-15t': ['Oratio', 'Rule'],
+  'Sancti/Bavaria/Spirensis/10-01': ['Rule'],
+  'Sancti/Bavaria/Spirensis/11-19': ['Oratio', 'Rule'],
+  'Sancti/Neerlandia/Ultrajectum/11-25': ['Oratio'],
+  'Sancti/Quad5-6-Septem': ['Oratio', 'Rank', 'Rule'],
+  'Sancti/Urbis/01-05cc': ['Name'],
+  'Sancti/Urbis/01-11cc': ['Name'],
+  'Sancti/Urbis/01-16': ['Name', 'Rule'],
+  'Sancti/Urbis/01-22': ['Rule'],
+  'Sancti/Urbis/01-30': ['Rule'],
+  'Sancti/Urbis/03-04cc': ['Name'],
+  'Sancti/Urbis/04-17': ['Name'],
+  'Sancti/Urbis/04-22': ['Officium', 'Rule'],
+  'Sancti/Urbis/04-26': ['Rule'],
+  'Sancti/Urbis/04-30': ['Oratio'],
+  'Sancti/Urbis/05-03': ['Oratio', 'Rank', 'Rule'],
+  'Sancti/Urbis/05-25o': ['Name'],
+  'Sancti/Urbis/05-27o': ['Name'],
+  'Sancti/Urbis/05-29': ['Oratio', 'Rule'],
+  'Sancti/Urbis/05-30': ['Name'],
+  'Sancti/Urbis/06-20': ['Name'],
+  'Sancti/Urbis/06-28t': ['Name', 'Rule'],
+  'Sancti/Urbis/06-29': ['Rule'],
+  'Sancti/Urbis/06-30octt': ['Officium'],
+  'Sancti/Urbis/07-01oct': ['Rule'],
+  'Sancti/Urbis/07-03': ['Name', 'Rule'],
+  'Sancti/Urbis/07-03oct': ['Rule'],
+  'Sancti/Urbis/07-04oct': ['Rule'],
+  'Sancti/Urbis/07-05oct': ['Rule'],
+  'Sancti/Urbis/07-11': ['Name'],
+  'Sancti/Urbis/07-13': ['Name', 'Rule'],
+  'Sancti/Urbis/07-28': ['Rule'],
+  'Sancti/Urbis/08-02o': ['Name'],
+  'Sancti/Urbis/08-06': ['Oratio', 'Rule'],
+  'Sancti/Urbis/08-13octT': ['Oratio'],
+  'Sancti/Urbis/08-26': ['Name'],
+  'Sancti/Urbis/09-01': ['Name', 'Rank', 'Rule'],
+  'Sancti/Urbis/09-23': ['Name', 'Rule'],
+  'Sancti/Urbis/10-14': ['Rule'],
+  'Sancti/Urbis/11-09': ['Rule'],
+  'Sancti/Urbis/11-12': ['Name', 'Officium', 'Rule'],
+  'Sancti/Urbis/12-09bmv': ['Rank'],
+  'Sancti/Urbis/12-10o': ['Name'],
+  'Sancti/Urbis/12-11': ['Rule'],
+  'Sancti/Urbis/12-16': ['Name', 'Rule'],
+  'Sancti/aliquibus locis/10-11': ['Oratio'],
+  'Sancti/aliquibus locis/10-24': ['Rule'],
+  'Sancti/aliquibus locis/Quad4-5-SanguisDNJC': ['Oratio', 'Rule'],
+  'Tempora/Bavaria/Passaviensis/Nat1-0': ['Rule'],
+  'Tempora/Bavaria/Passaviensis/Nat29': ['Officium', 'Rank', 'Rule'],
+  'Tempora/Bavaria/Passaviensis/Nat30': ['Officium', 'Rank', 'Rule'],
+  'Tempora/Bavaria/Passaviensis/Nat31': ['Officium', 'Rank', 'Rule'],
+  'Tempora/Epi1-0g': ['Rule'],
+  'Tempora/Nat2-0r': ['Oratio'],
+  'Tempora/Pent04-4o': ['Rule'],
+  'Tempora/Quad2-0t': ['Rule'],
+  'Tempora/XPRex': ['Oratio', 'Rank', 'Rule'],
+};
 const EXPECTED_CALENDAR_DAY_COUNT = 280;
 const EXPECTED_CALENDAR_ENTRY_COUNT = 336;
 
@@ -235,16 +338,53 @@ function readLatinVariants(domain: TextDomain, file: string, section: string): s
   return rows.length ? JSON.stringify(rows.map((row) => [row.variant_condition, row.content])) : null;
 }
 
+/** Longueur maximale d'une chaîne de renvois de domaine lue par `isDomainReference`. */
+const MAX_DOMAIN_CHAIN = 4;
+
 /**
  * Renvoi de domaine, lu dans la base : renvoi gardé d'un texte de l'office que la messe lit, vers un
  * fichier que la messe lit dans son dossier, section présente dans les deux domaines avec un autre texte.
+ * Vers un fichier que la messe lit aussi dans l'office (chaîne d'héritage : Sancti/Urbis/06-28t hérite de
+ * Sancti/Urbis/07-03, qui hérite de Sancti/07-03) : la section visée est elle-même un renvoi de domaine.
  */
-function isDomainReference({ text, file, section }: KeptInclusion): boolean {
+function isDomainReference({ text, file, section }: KeptInclusion, depth = 0): boolean {
   if (text.domain !== 'horas' || selectMassDomain(text.file) !== 'horas') return false;
-  if (selectMassDomain(file) !== 'missa') return false;
+  if (selectMassDomain(file) === 'horas') {
+    return depth < MAX_DOMAIN_CHAIN && isStoredDomainReference(file, section, depth);
+  }
   const office = readLatinVariants('horas', file, section);
   const mass = readLatinVariants('missa', file, section);
   return office !== null && mass !== null && office !== mass;
+}
+
+/** La section de l'office est-elle un seul renvoi de domaine (« @Fichier:Section », rien d'autre) ? */
+function isStoredDomainReference(file: string, section: string, depth: number): boolean {
+  const rows = database
+    .prepare(
+      `SELECT variant_condition, is_day_dependent, content FROM texts
+       WHERE domain='horas' AND file=? AND section=? AND language='la'`,
+    )
+    .all(file, section);
+  const [row] = rows;
+  if (rows.length !== 1 || !row || String(row.content).includes('\n')) return false;
+  const text: StoredText = {
+    domain: 'horas',
+    file,
+    section,
+    variantCondition: String(row.variant_condition),
+    language: 'la',
+    isDayDependent: Number(row.is_day_dependent) === 1,
+    content: String(row.content),
+  };
+  const inclusion = parseKeptInclusion(text, text.content);
+  return inclusion !== null && isDomainReference(inclusion, depth + 1);
+}
+
+/** Textes attendus des héritages de domaine, « horas/fichier [section] ». */
+function listExpectedInheritedTexts(): string[] {
+  return Object.entries(EXPECTED_INHERITED_DOMAIN_REFERENCES).flatMap(([file, sections]) =>
+    sections.map((section) => `horas/${file} [${section}]`),
+  );
 }
 
 describe('base publique', () => {
@@ -361,11 +501,31 @@ describe('base publique', () => {
     expect(survivors).toEqual([]);
   });
 
-  test('renvois de domaine : liste calculée, figée', () => {
+  test('renvois de domaine : liste calculée, figée (renvois écrits et héritages)', () => {
     const texts = listKeptInclusions()
-      .filter(isDomainReference)
+      .filter((inclusion) => isDomainReference(inclusion))
       .map(({ text }) => `${text.domain}/${text.file} [${text.section}]`);
-    expect([...new Set(texts)].sort()).toEqual([...EXPECTED_DOMAIN_REFERENCE_TEXTS].sort());
+    expect([...new Set(texts)].sort()).toEqual(
+      [...EXPECTED_DOMAIN_REFERENCE_TEXTS, ...listExpectedInheritedTexts()].sort(),
+    );
+  });
+
+  test('héritages de domaine : texte « @Parent:Section » seul, autre texte pour la messe', () => {
+    const malformed = Object.entries(EXPECTED_INHERITED_DOMAIN_REFERENCES).flatMap(([file, sections]) =>
+      sections.filter((section) => !/^@[^\n:]+:([^\n:]+)$/.test(readLatinText('horas', file, section))),
+    );
+    expect(malformed).toEqual([]);
+    expect(listExpectedInheritedTexts()).toHaveLength(138);
+    // Comme C10b : même oraison, accents différents (« cœlis » pour la messe, « cælis » pour l'office).
+    expect(readLatinText('horas', 'Sancti/Bavaria/Monacensis/09-02', 'Oratio')).toBe('@Sancti/09-02:Oratio');
+    expect(readLatinText('missa', 'Sancti/09-02', 'Oratio')).toMatch(/gloriósum in cœlis\./);
+    expect(readLatinText('horas', 'Sancti/09-02', 'Oratio')).toMatch(/gloriósum in cælis\./);
+    expect(readLatinText('horas', 'Sancti/Urbis/05-03', 'Oratio')).toBe('@Sancti/05-03:Oratio');
+    expect(readLatinText('missa', 'Sancti/05-03', 'Oratio')).toMatch(/Inventióne passiónis/);
+    expect(readLatinText('horas', 'Sancti/05-03', 'Oratio')).toMatch(/Inventióne, passiónis/);
+    // Chaîne : parent emprunté à l'office, lui-même gardé.
+    expect(readLatinText('horas', 'Sancti/Urbis/06-28t', 'Rule')).toBe('@Sancti/Urbis/07-03:Rule');
+    expect(readLatinText('horas', 'Sancti/Urbis/07-03', 'Rule')).toBe('@Sancti/07-03:Rule');
   });
 
   test('renvoi de domaine de C10b [Oratio] : oraison de la messe et de l’office, accents différents', () => {

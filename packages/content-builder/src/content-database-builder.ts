@@ -104,7 +104,9 @@ export type CorpusBuildReport = {
   rejectedSubstitutions: string[];
   /**
    * Renvois de domaine gardés (« domaine/fichier [section] -> Fichier:Section ») : texte de l'office
-   * que la messe lit, cible différente pour la messe (ADR 0008, section 4.5, point 2).
+   * que la messe lit, cible différente pour la messe (ADR 0008, section 4.5, point 2). Aussi les
+   * sections héritées gardées en « @Parent:Section » (héritage de domaine). Notés sur toutes les
+   * sections résolues, textes exclus compris, comme les renvois introuvables.
    */
   domainReferences: string[];
   textsWithMissingReferenceMarker: number;

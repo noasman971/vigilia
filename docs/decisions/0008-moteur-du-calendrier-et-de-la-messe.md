@@ -648,7 +648,8 @@ le rang vient du `[Rank]` du fichier, variante 1960.
    Pour la messe, DO résout ce renvoi dans `missa` (55 oraisons du prototype). Décision : le constructeur
    **garde** un renvoi dont la cible existe dans les deux domaines avec un texte différent ; le moteur le
    résout dans le domaine du lecteur.
-   - Le constructeur calcule la liste ; un test la fige à 2 textes.
+   - Le constructeur calcule la liste ; un test de `test:contenu` la fige. Prévu : 2 textes ; mesuré :
+     26 textes à renvoi écrit, puis 138 sections héritées à la relecture (plus bas).
    - `is_day_dependent` prend le sens « dépend du contexte (jour ou domaine) » ; pas de nouvelle colonne.
    - **Fait au lot P04** (10 décembre 2026). Règle appliquée telle quelle, sans liste de sections
      écrite à la main (décision technique) : un renvoi d'un texte de l'office que la messe lit dans
@@ -664,10 +665,47 @@ le rang vient du `[Rank]` du fichier, variante 1960.
      `Tempora/Quad5-5Feriarc [Oratio 2]`. Le test de `test:contenu` fige 26 textes : ces 24, et 2 qui
      gardaient déjà leur renvoi pour `getrefs`. Aucun en français.
    - Conséquence pour P09 : 4 en-têtes de propres locaux (hors du calendrier général) contiennent un
-     renvoi gardé ; le calendrier doit savoir les résoudre (domaine du lecteur).
+     renvoi gardé ; le calendrier doit savoir les résoudre (domaine du lecteur). Complété par la
+     relecture (point suivant) : bien plus d'en-têtes sont concernés.
+   - **Relecture de P04** (10 décembre 2026) : **héritage de domaine**, défaut majeur, corrigé. La règle
+     ne visait que les renvois écrits. Or un fichier de l'office que la messe lit hérite aussi des
+     sections par son préambule (« @Parent ») : DO lit ce parent depuis le dossier du lecteur
+     (`setupstring($calledlang, …)`, SetupString.pl l. 796-802 ; `$datafolder`, l. 555). Exemple :
+     `horas/Sancti/Urbis/05-03` (« @Sancti/05-03 », absent de `missa`) hérite pour la messe l'oraison
+     de `missa/Sancti/05-03`. Le constructeur lisait toujours le parent dans `horas`. Correction
+     (décision technique) : `listSections` cherche le parent depuis le domaine demandé ; une section
+     héritée par un fichier de l'office que la messe lit, venue du même parent dans les deux domaines,
+     sans variante pour l'office, dont la messe hérite un autre texte, devient le renvoi
+     « @Parent:Section » (`findDomainDependentParent`), `is_day_dependent = 1`. Forme fidèle : DO donne
+     le même texte à un renvoi et à un héritage (`get_loadtime_inclusion` lit le parent par le même
+     `setupstring`, l. 531). Notée dans `domainReferences` comme un renvoi écrit.
+   - **Mesuré** (**vérifié**) : **138 sections** de 89 fichiers (64 `[Rule]`, 29 `[Oratio]`,
+     25 `[Name]`, 13 `[Rank]`, 7 `[Officium]`) ; liste figée dans `test:contenu`
+     (`EXPECTED_INHERITED_DOMAIN_REFERENCES`). Contrôle avec Perl : les 133 clés relevées par la
+     relecture y sont, et les 5 autres diffèrent aussi chez DO entre messe et office. Aucune ne sert au
+     calendrier général de 1960 : propres locaux (`Urbis`, `Bavaria`, `Neerlandia`, `aliquibus
+     locis`), fichiers d'autres versions (`Sancti/10-DP`, `Quad5-6-Septem`, `12-09-da`, `10-31v`,
+     `Tempora/Epi1-0g`…), un fichier que rien ne cite dans la copie (`Tempora/XPRex`) et l'office
+     votif `Commune/Votiva/V4 [Oratio]` (choisi par l'utilisateur, horascommon.pl l. 1879-1903). En
+     français : 2 sections
+     (`Tempora/Quad2-0t [Officium]`, `[Oratio]`, fichier de 1570).
+   - **Limites** (**vérifié**, écrites dans `docs/modele-de-donnees.md` et dans la dette de
+     `CLAUDE.md`) : 373 sections de 61 fichiers que seule la messe hérite (`Introitus`, `Secreta`…) ne
+     sont pas en base, la base n'ayant de ces fichiers que la vue de l'office ; 1 217 sections que seul
+     l'office hérite gardent le texte de l'office, que la messe n'a pas ; 5 `[Rank]` propres prennent
+     leur titre d'un `[Officium]` hérité qui diffère selon le domaine. Au commit épinglé : aucun parent
+     différent selon le domaine, aucune variante. Les fichiers touchés sont des mêmes genres (plus
+     `Tempora/Quad5-5Feriarc`, que rien ne cite non plus) : hors du calendrier général de 1960 et de
+     la phase 2 (section 1.2).
+   - Conséquence pour P09 et P13 : le moteur résout « @Parent:Section » dans le domaine du lecteur,
+     aussi dans les en-têtes (`[Rule]`, `[Name]`, `[Rank]`, `[Officium]`) ; après la résolution de
+     `[Officium]`, il réapplique le titre au premier champ de `[Rank]`, comme DO (« Safeguard [Rank] »,
+     SetupString.pl l. 845-848). Cela corrige 4 des 5 `[Rank]` ci-dessus ; pas
+     `aliquibus locis/Quad4-5-SanguisDNJC`, dont la messe n'a pas d'`[Officium]`.
 3. **Parenthèse échappée** (lot P04). DO écrit `~(` pour une parenthèse qui n'est pas une condition
    (exemple : `missa/Latin/Tempora/Quad6-6.txt` l. 436, 450, 454). Dans un texte dépendant du jour, le
-   constructeur garde `~(` ; le moteur rend `(` après les conditions (`text/escapes.ts`).
+   constructeur garde `~(` ; la passe des conditions du moteur (`processConditionalLines`) ôte le
+   « ~ » et rend `(`. `text/escapes.ts` sert au constructeur (point suivant).
    - **Fait au lot P04** (10 décembre 2026), avec un écart de forme. Une section gardée brute garde
      déjà ses « ~ » d'origine. Le défaut touche une section déjà traitée pour 1960 (« ~ » ôté) que
      rend dépendante du jour un renvoi gardé : le constructeur y remet un « ~ » devant chaque ligne
@@ -687,7 +725,19 @@ Effets du lot P04, mesurés le 10 décembre 2026 (attendu : environ 3 textes, 2 
   (propres et communs : 30 984 → 30 961, 220 → 243 ; textes de Vigilia 246 → 269) ;
 - base privée face à `prive-phase-1.sqlite` : les mêmes 25 latins, 0 français ;
 - empreintes : publique `sha256:042250aa…`, privée `sha256:4270f8a2…` ; 327 textes latins dépendant
-  du jour (304 avant) ; copies `public-p04.sqlite` et `prive-p04.sqlite` faites (référence de P06).
+  du jour (304 avant).
+
+Après la relecture de P04 (héritage de domaine, mesuré le 10 décembre 2026, **vérifié**) :
+
+- 138 textes changés face à la base d'avant la relecture (copie, empreinte `042250aa…`), tous de fixes
+  à dépendant du contexte ; 0 `missing`, 0 `added`, calendrier identique. Base privée : 140 (138
+  latins, 2 français) ;
+- face à `public-phase-1.sqlite` : 163 textes (25 + 138) ; base privée : 165 (163 latins, 2 français) ;
+- 138 clés de plus passent de `identical` à `day-dependent` dans `expected-counts.json` (propres et
+  communs : 30 961 → 30 823, 243 → 381 ; textes de Vigilia 269 → 407) ; aucun autre nombre ne change ;
+- empreintes : publique `sha256:07b7dc18…`, privée `sha256:de6664db…` ; 465 textes latins dépendant du
+  jour, 55 français (53 avant) ; copies `public-p04.sqlite` et `prive-p04.sqlite` refaites après la
+  relecture (référence de P06).
 
 ### 4.6 Droits
 
@@ -1534,7 +1584,7 @@ Vérifiées le 4 décembre 2026, dans la copie de DO.
 |---|---|
 | `getproprium` et `getfromcommune` portés pour la messe | Définis (`pr` l. 571, 627), jamais appelés : `proper-items.ts` = `getitem` seulement |
 | « 1er mai un dimanche → T13 » | T13 ne joue qu'en 2038 ; un 1er mai un dimanche garde la fête, sans transfert |
-| 9 renvois de domaine à garder | 2 textes (`C10b`, `C10n` `[Oratio]`) ; « 55 » compte des oraisons. Corrigé au lot P04 : la règle, appliquée à tout texte de l'office que la messe lit, en garde 24 (section 4.5) |
+| 9 renvois de domaine à garder | 2 textes (`C10b`, `C10n` `[Oratio]`) ; « 55 » compte des oraisons. Corrigé au lot P04 : la règle, appliquée à tout texte de l'office que la messe lit, en garde 24 ; à la relecture, 138 sections héritées s'y ajoutent (section 4.5) |
 | Rose : violet supposé chez DO | DO met `deeppink` 62 jours : l'option `do` est rose |
 | `massPrecedenceRanks` : option `do` = rangs de l'office | Option `do` = rangs `missa` (Ste Françoise gagne la messe du 2049-03-09) ; `office-ranks` est la lecture écrite |
 | RM n. 453 douteux | Existe ; RM n. 444-446 cités aussi |
@@ -1605,8 +1655,8 @@ l'aide de DO et dans le registre) :
   le registre, et chaque écart avec DO est attribué à sa décision.
 - La comparaison 2020-2050 tourne en CI dès P02, avec des clés activées lot par lot.
 - La base passe au schéma 2 (R1 accordée) ; la non-régression lit les versions 0, 1 et 2.
-- 25 textes changent en P04 (3 attendus) ; `expected-counts.json` de la phase 1 change (23 clés),
-  justifié au commit.
+- 25 textes changent en P04 (3 attendus), puis 138 à sa relecture (héritage de domaine) ;
+  `expected-counts.json` de la phase 1 change (23 clés, puis 138), justifié aux commits.
 - `liturgy-cli` devient utilisable ; son code 1 change de sens (erreur du calcul).
 - La CI gagne un job d'environ 60 minutes au plus.
 - Le français reste hors de la phase (phase 7).

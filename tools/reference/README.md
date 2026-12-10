@@ -24,15 +24,17 @@ sortie de Perl sans section ; diagnostic de Perl absent ou différent de sa vale
 **Référence de la non-régression.** Par défaut, c'est la base de la phase 0. Depuis les corrections de
 la phase 1, la commande sans option rend 1. Mesure du 4 décembre 2026 : 249 textes `changed` (66 de la
 correction des substitutions, 188 des renvois gardés et des relectures, 5 textes touchés deux fois),
-0 `missing`, 0 `added` (détail dans `docs/fidelite.md`). C'est attendu. Pour vérifier un
+0 `missing`, 0 `added`. Mesure du 10 décembre 2026, après le lot P04 de la phase 2 et sa relecture :
+409 `changed` (249, puis 25 et 138, 3 textes touchés deux fois), 0 `missing`, 0 `added` (détail dans
+`docs/fidelite.md`). C'est attendu. Pour vérifier un
 changement, copier la base **avant** lui (par exemple dans `.cache/reference/`), puis passer
 `--reference <copie>`. Ne jamais supprimer `public-phase-0.sqlite` ni `prive-phase-0.sqlite`.
 
-Mesure du 4 décembre 2026 (base publique, empreinte `1f7470f6…`, commit `12159e71` de Divinum
-Officium) : 36 197 identiques sur 36 200 comparables, dont 25 sous condition ; 3 écarts classés
-`vigilia-bug` ; 305 dépendant du jour ; 11 textes non comparés avec la marque « ⟦manquant » ; de
-10,5 à 13,7 s selon la mesure, dont 9,5 à 12,5 s pour Perl. Ces nombres, et la liste des 11 textes,
-sont ceux de `expected-counts.json`. Détail : `docs/fidelite.md`.
+Mesure du 10 décembre 2026 (base publique, empreinte `07b7dc18…`, commit `12159e71` de Divinum
+Officium) : 36 036 identiques sur 36 039 comparables, dont 25 sous condition ; 3 écarts classés
+`vigilia-bug` ; 466 dépendant du jour ; 11 textes non comparés avec la marque « ⟦manquant » ; 25,4 s,
+dont 23,7 s pour Perl (10,5 à 13,7 s le 4 décembre ; dossier dans OneDrive). Ces nombres, et la
+liste des 11 textes, sont ceux de `expected-counts.json`. Détail : `docs/fidelite.md`.
 
 Exemples :
 

@@ -36,25 +36,25 @@ rend aucune section, si le nombre de sections annoncé n'est pas celui lu, ou si
 (avertissements, U+001F déjà présent, erreur du moteur) manque ou ne vaut pas 0. Un changement voulu se
 note par `npm run contenu:comparer -- --update-expected-counts`, puis la relecture du diff.
 
-## Mesure du 10 décembre 2026 (lot P04)
+## Mesure du 10 décembre 2026 (lot P04, après sa relecture)
 
 - Commit de Divinum Officium `12159e7156102b5c1aad29c612beab281ea96ec5`, version « Rubrics 1960 -
   1960 ».
-- Commit de Vigilia : `8fbcaf6bdde0ea00be23f77c2229f7328d181989+modified` (valeur `vigilia_commit` de
-  la base) : la branche `feature/phase-2-calendrier-messe`, plus les changements du lot P04, pas
-  encore committés au moment de la mesure.
+- Commit de Vigilia : `8c10aee146cbc82dc9e6f1140ed0d83a0846bf50+modified` (valeur `vigilia_commit` de
+  la base) : la branche `feature/phase-2-calendrier-messe`, plus les corrections de la relecture du
+  lot P04, pas encore committées au moment de la mesure.
 - Base `content/build/public.sqlite`, schéma 1, empreinte du contenu
-  `sha256:042250aa15a565ddbc1cf4a1f1d4ae24d658c0764029af0f23e992c3ff33d45e` (après les renvois gardés,
-  les deux règles de `getrefs`, le développement des cibles hors de la base, puis les renvois de
-  domaine et les parenthèses échappées, plus bas). Cette empreinte ne dépend pas du commit : une autre
-  construction des mêmes entrées la redonne.
-- Perl 5.38.2 de Git pour Windows. Durée : 23,2 s, dont 21,6 s pour Perl (13,7 et 12,5 s le
+  `sha256:07b7dc1868ccb779d3bfe4c9c37e798b409eaf4eda4e726d6a4bd2d683453d05` (après les renvois gardés,
+  les deux règles de `getrefs`, le développement des cibles hors de la base, les renvois de domaine
+  et les parenthèses échappées, puis les héritages de domaine, plus bas). Cette empreinte ne
+  dépend pas du commit : une autre construction des mêmes entrées la redonne.
+- Perl 5.38.2 de Git pour Windows. Durée : 25,4 s, dont 23,7 s pour Perl (13,7 et 12,5 s le
   4 décembre ; dossier dans OneDrive, durée non significative). 3 282 fichiers, 36 904 sections,
   216 préambules. Diagnostics de Perl : 0 avertissement, 0 texte qui contenait déjà U+001F,
   erreur du moteur vide.
 - Tous les nombres, et la liste des textes marqués, sont ceux de `tools/reference/expected-counts.json` :
   `--check` rend 0. Textes de Vigilia par statut (`vigiliaTextCounts`) : 36 661 au total, dont 35 dans
-  les clés `reported-missing-by-reference` et 44 dans les clés `unresolved-by-reference` ; 377 dans les
+  les clés `reported-missing-by-reference` et 44 dans les clés `unresolved-by-reference` ; 515 dans les
   clés dépendant du jour (une clé peut avoir plusieurs variantes).
 
 | Périmètre | Identiques / comparables | dont sous condition | Différents | Dépendant du jour | Introuvables pour DO | Renvois non résolus par DO | Exclus | Absents de DO |
@@ -63,9 +63,9 @@ note par `npm run contenu:comparer -- --update-expected-counts`, puis la relectu
 | Prières communes de l'office (`Psalterium/Common`) | 266 / 266 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | Psautier (reste de `Psalterium`) | 823 / 823 | 0 | 0 | 66 | 0 | 0 | 2 | 2 |
 | Martyrologe | 3 995 / 3 995 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
-| Propres et communs | 30 961 / 30 964 | 25 | 3 | 243 | 35 | 44 | 312 | 26 |
+| Propres et communs | 30 823 / 30 826 | 25 | 3 | 381 | 35 | 44 | 312 | 26 |
 | Appendice | 23 / 23 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
-| **Total** | **36 174 / 36 177** | 25 | **3** | 328 | 35 | 44 | 320 | 28 |
+| **Total** | **36 036 / 36 039** | 25 | **3** | 466 | 35 | 44 | 320 | 28 |
 
 - Absents de Vigilia : 0.
 - 25 identiques sous condition, tous des propres et communs : 23 clés de `horas/Commune/Votiva/V4`
@@ -79,7 +79,7 @@ note par `npm run contenu:comparer -- --update-expected-counts`, puis la relectu
   `horas/Sancti/Urbis/08-02o [Lectio4]`, `[Lectio5]`, `[Lectio6]`,
   `horas/Sancti/Urbis/11-13-NicolausI [Oratio 3]`, `horas/Sancti/Urbis/11-19o [Lectio4]`) et 2
   `day-dependent` (`horas/Commune/C12`, `C12Q [Special Completorium]`).
-- Identiques à l'octet : 35 808. Les 366 autres identiques (363 du martyrologe, 2 communs, 1 de
+- Identiques à l'octet : 35 670. Les 366 autres identiques (363 du martyrologe, 2 communs, 1 de
   l'appendice) ne diffèrent **que par des lignes vides**, toujours plus nombreuses chez nous (vérifié
   ligne à ligne sur la sortie de Perl). Cause : l'expression `$InclusionRegex` de `SetupString.pl`
   (ligne 305) commence par `^\s*\@` avec `/m`. `\s*` prend aussi la ligne vide qui précède un renvoi.
@@ -113,6 +113,10 @@ note par `npm run contenu:comparer -- --update-expected-counts`, puis la relectu
 
 Mesures précédentes :
 
+- Avant les héritages de domaine (lot P04, 10 décembre, empreinte `sha256:042250aa…`) : 36 174 / 36 177
+  identiques (propres et communs : 30 961 / 30 964), 328 clés et 377 textes dépendant du jour
+  (propres et communs : 243 et 269), 35 808 identiques à l'octet. 138 clés des propres et communs
+  sont passées d'« identiques » à « dépendant du jour » : voir « Héritages de domaine » plus bas.
 - Avant les renvois de domaine et les parenthèses échappées (4 décembre, empreinte `sha256:1f7470f6…`) :
   36 197 / 36 200 identiques (propres et communs : 30 984 / 30 987), 305 clés et 354 textes dépendant
   du jour (propres et communs : 220 et 246), 35 831 identiques à l'octet. 23 clés des propres et
@@ -194,7 +198,7 @@ phase 2, l'app n'aurait aucun texte ces jours-là.
 - Statuts de ces 26 clés (vérifié le 4 décembre 2026 sur `differences.json` et la base) :
   - 24 sont `identical` : 23 de `V4` et `aliquibus locis/10-11 [Lectio8]`. Divinum Officium, appelé
     sans jour, a rendu la section propre, car « nisi tempore paschali » et « feria 1 » y sont vraies.
-    Elles comptent dans les 36 174 identiques, et dans les 25 « identiques sous condition ». La
+    Elles comptent dans les 36 036 identiques, et dans les 25 « identiques sous condition ». La
     comparaison sans jour ne voit pas le défaut : en temps pascal, la base n'a pas de texte là où
     Divinum Officium en rend un ;
   - 1 est `day-dependent` : `V4 [Versum Tertia]`, la seule avec `is_day_dependent = 1` ;
@@ -287,6 +291,35 @@ prototype ne cherchait que dans les sections de messe de `horas/Commune`. La rè
 texte de l'office que la messe lit, en trouve 24 ; `Sancti/07-16sab [Oratio]` sert à la messe du
 calendrier général (55 oraisons différentes dans la mesure de compréhension de la phase 2 : gagnant
 `Commune/C10b` 50 jours, `Sancti/07-16sab` 5).
+
+### Héritages de domaine (relecture du lot P04, 10 décembre 2026)
+
+La relecture a trouvé le même défaut dans les **héritages** : un fichier de l'office que la messe lit
+hérite des sections par son préambule (« @Parent »), et Divinum Officium lit ce parent depuis le
+dossier du lecteur (`setupstring($calledlang, …)`, `SetupString.pl` l. 796-802). La construction le
+lisait toujours dans `horas`. Exemples, vérifiés avec Perl : `horas/Sancti/Urbis/05-03 [Oratio]`
+(« Inventióne passiónis » pour l'office, « Inventióne, passiónis » pour la messe) ;
+`Sancti/Bavaria/Monacensis/09-02 [Oratio]` (« cœlis » et « cælis »). Correction : la section est
+stockée comme la seule ligne `@Parent:Section`, dépendant du contexte ; règle et limites :
+[modele-de-donnees.md](modele-de-donnees.md).
+
+`npm run contenu:non-regression -- --reference <copie de la base d'avant> --candidate content/build/public.sqlite` :
+code 1, **138 `changed`**, 0 `missing`, 0 `added`, calendrier identique. Tous passent de fixes à
+dépendant du contexte : 64 `[Rule]`, 29 `[Oratio]`, 25 `[Name]`, 13 `[Rank]`, 7 `[Officium]`, dans
+89 fichiers. Base privée : 140 (138 latins, 2 français : `horas/Tempora/Quad2-0t [Officium]`,
+`[Oratio]`). Face à `public-phase-1.sqlite` : 163 (25 + 138) ; base privée : 165.
+
+Contrôle avec Perl (`dump-sections.pl` lancé pour `missa` et pour `horas` sur les fichiers concernés) :
+les 133 clés relevées par la relecture sont dans les 138, et les 5 autres diffèrent aussi entre messe
+et office chez Divinum Officium. Aucune ne sert au calendrier général de 1960 (propres locaux,
+fichiers d'autres versions, `Tempora/XPRex` que rien ne cite, office votif `Commune/Votiva/V4`).
+
+`contenu:comparer` : ces 138 clés passent d'`identical` à `day-dependent` (propres et communs :
+30 961 → 30 823 identiques, 243 → 381 dépendant du jour ; textes de Vigilia : 269 → 407).
+`expected-counts.json` mis à jour par `--update-expected-counts` ; aucun autre nombre ne change ; les
+3 écarts classés sont les mêmes. Comme pour les renvois de domaine, la comparaison sans jour, qui
+appelle Divinum Officium pour l'office, ne pouvait pas voir le défaut : elle compare chaque fichier
+dans son domaine.
 
 ### Renvois gardés (relecture du 4 décembre)
 
@@ -451,7 +484,9 @@ Completorium]` de `Commune/C12`, `C12A`, `C12N`, `C12Q`, et `Martyrologium/02-24
 0 `added`. C'est attendu. Après le lot P04 (10 décembre 2026, empreinte `042250aa…`) : **271
 `changed`** = 249 + 25, moins 3 textes touchés deux fois (`Quad6-6 [Prelude]`, `C12N [Special
 Completorium]`, `Urbis/07-29cc [Oratio]`), 0 `missing`, 0 `added`, calendrier identique ; base
-privée : 291 (271 latins, 20 français). Pour vérifier
+privée : 291 (271 latins, 20 français). Après la relecture de P04 (empreinte `07b7dc18…`) : **409
+`changed`** = 271 + 138, 0 `missing`, 0 `added`, 36 252 identiques, calendrier identique ; base privée :
+431 (409 latins, 22 français). Pour vérifier
 un prochain changement, prendre pour référence une copie de la base courante, faite avant lui
 (`-- --reference <copie>`).
 
@@ -472,7 +507,7 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 ## Ce que cela ne prouve pas
 
 - La fidélité au **livre imprimé** de 1962 : missel et bréviaire de référence encore à désigner.
-- Les 328 clés dépendant du jour, les 35 introuvables et les 44 renvois non résolus : non comparés.
+- Les 466 clés dépendant du jour, les 35 introuvables et les 44 renvois non résolus : non comparés.
 - Le repli entre domaines (messe ↔ office) de nos renvois : Divinum Officium ne le fait pas au même
   endroit (35 « is missing! » ci-dessus).
 - Le **commun pascal** : la comparaison appelle Divinum Officium sans jour, donc hors du temps pascal.
@@ -487,8 +522,12 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 - Les renvois gardés vers un fichier hors de la base (12, `SanctiM/01-07`) et ceux que `getrefs`
   résout à l'affichage (22 : 10 `Octava` de Passau, 12 `…:Oratio`) : non comparés, comme tout texte
   dépendant du jour.
-- Les 24 textes à renvoi de domaine (23 clés `identical` devenues `day-dependent` au lot P04) : non
-  comparés, comme tout texte dépendant du jour ; ce que la messe en lit se voit jour par jour.
+- Les 24 textes à renvoi de domaine (23 clés `identical` devenues `day-dependent` au lot P04) et les
+  138 sections à héritage de domaine (relecture de P04) : non comparés, comme tout texte dépendant du
+  jour ; ce que la messe en lit se voit jour par jour.
+- Les limites de l'héritage de domaine ([modele-de-donnees.md](modele-de-donnees.md)) : 373 sections
+  que seule la messe hérite, absentes de la base ; 1 217 que seul l'office hérite ; 5 titres de
+  `[Rank]`. La comparaison, faite dans le domaine de chaque fichier, ne les voit pas.
 - Les 320 clés exclues par le tri : non comparées. La comparaison ne dit pas si le tri est juste.
 - Que la section choisie un jour donné est la bonne : la comparaison est faite fichier par fichier,
   sans date.
@@ -503,7 +542,7 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 |---|---|---|
 | `npm run contenu:comparer -- --check` | `tools/reference`, CI (job « Contenu ») | Aucun écart non classé, aucun classement périmé, chaque nombre et la liste des textes marqués non comparés égaux à `expected-counts.json` (code 1) ; sortie de Perl complète et diagnostics à 0 (code 2). Vérifié en local ; **pas encore exécuté en CI** (Perl de `ubuntu-latest` supposé présent, nombres supposés les mêmes sous Linux) |
 | `npm run contenu:non-regression` | `tools/reference`, en local | Deux bases comparées texte par texte ; tout texte retiré expliqué par une règle |
-| `npm run test:contenu` | `packages/content-builder/test-content/` | 15 tests. 36 661 textes latins, 327 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine ; parenthèses échappées de `Quad6-6 [Prelude]` |
+| `npm run test:contenu` | `packages/content-builder/test-content/` | 16 tests. 36 661 textes latins, 465 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |
 | `npm run verifier-droits` | `packages/content-builder/src/verify-rights.ts` | Droits, pas fidélité |
 
 Les brouillons du prototype (`.cache/brouillons/dump.pl`, `cmp.py`), non versionnés, ont servi de

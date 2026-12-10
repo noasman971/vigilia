@@ -154,6 +154,11 @@ export class DivinumOfficiumCorpus {
   /**
    * Sections d'un fichier, avec celles héritées de ses parents (« @Parent » dans le préambule).
    * Le titre de [Officium] remplace le premier champ de [Rank].
+   *
+   * Chaque parent est cherché depuis le domaine demandé, comme le fait Divinum Officium : l'héritage
+   * appelle `setupstring($calledlang, …)` (SetupString.pl l. 796-802), qui part de `$datafolder`
+   * (`setupstring_layers`, l. 555). La messe lit donc dans `missa` le parent d'un fichier qu'elle
+   * emprunte à l'office, s'il y existe et n'est pas un commun (ADR 0008, section 4.5, point 2).
    * @param domain Domaine demandé, « missa » ou « horas ».
    * @param file Chemin sans extension.
    * @param visitedFiles Fichiers déjà parcourus, pour arrêter un héritage circulaire.
@@ -164,8 +169,7 @@ export class DivinumOfficiumCorpus {
     const ownSections = this.readFile(sourceDomain, file);
     if (!ownSections || visitedFiles.includes(`${sourceDomain}/${file}`)) return [];
     const sections = ownSections.filter((section) => section.name !== PREAMBLE_SECTION_NAME);
-    const preamble = ownSections.find((section) => section.name === PREAMBLE_SECTION_NAME);
-    this.addInheritedSections(sections, sourceDomain, preamble?.lines ?? [], [
+    this.addInheritedSections(sections, domain, listPreambleParents(ownSections), [
       ...visitedFiles,
       `${sourceDomain}/${file}`,
     ]);
@@ -175,19 +179,17 @@ export class DivinumOfficiumCorpus {
   /**
    * Ajoute à `sections` celles des parents cités par le préambule (« @Parent »), sauf les noms déjà
    * présents. Les renvois relatifs des sections héritées sont ancrés au parent.
+   * @param domain Domaine demandé : chaque parent y est cherché (`listSections`).
    */
   private addInheritedSections(
     sections: CorpusSection[],
-    sourceDomain: string,
-    preambleLines: readonly string[],
+    domain: string,
+    parents: readonly string[],
     visitedFiles: string[],
   ): void {
     const names = new Set(sections.map((section) => section.name));
-    for (const line of preambleLines) {
-      const match = INCLUSION_PATTERN.exec(line);
-      if (!match?.[1] || match[2]) continue;
-      const parent = match[1].trim();
-      const inheritedSections = this.listSections(sourceDomain, parent, visitedFiles).filter(
+    for (const parent of parents) {
+      const inheritedSections = this.listSections(domain, parent, visitedFiles).filter(
         (section) => !names.has(section.name),
       );
       for (const section of inheritedSections) {
@@ -222,7 +224,8 @@ export class DivinumOfficiumCorpus {
    *
    * Un renvoi de domaine est gardé aussi (`isDomainDependentInclusion`) : le texte dépend alors du
    * domaine du lecteur. Au niveau 0, les lignes d'un texte dépendant du jour qui ne sont pas brutes
-   * sont échappées (`finishStoredText`).
+   * sont échappées (`finishStoredText`). Au niveau 0 encore, une section héritée que la messe hérite
+   * d'un autre texte devient le renvoi « @Parent:Section » (`findDomainDependentParent`).
    * @param domain Domaine du fichier, « missa » ou « horas ».
    * @param file Fichier de la section, sans extension.
    * @param section Section à résoudre (`listSections`).
@@ -237,6 +240,8 @@ export class DivinumOfficiumCorpus {
     depth = 0,
     root: ResolutionRoot = { domain, file },
   ): ResolvedSection {
+    const domainParent = depth ? null : this.findDomainDependentParent(domain, file, section);
+    if (domainParent) return this.keepInheritedSection(file, section.name, domainParent);
     if (section.isDayDependent) return this.keepRawSection(domain, file, section, depth, root);
     let isDayDependent = false;
     let text = '';
@@ -419,6 +424,68 @@ export class DivinumOfficiumCorpus {
     this.domainReferences.add(
       `${request.domain}/${request.file} [${request.sectionName}] -> ${targetFile}:${targetSectionName}`,
     );
+  }
+
+  /**
+   * Héritage de domaine (ADR 0008, section 4.5, point 2) : la même règle que
+   * `isDomainDependentInclusion`, pour une section héritée par le préambule (« @Parent »). Divinum
+   * Officium lit le parent depuis le dossier du lecteur (`listSections`). Ainsi
+   * `horas/Sancti/Urbis/05-03` (« @Sancti/05-03 », absent de la messe) hérite pour l'office
+   * l'oraison de `horas/Sancti/05-03`, pour la messe celle de `missa/Sancti/05-03`. La section est
+   * alors gardée comme renvoi « @Parent:Section », que le moteur résout dans le domaine du lecteur :
+   * Divinum Officium donne le même texte à un renvoi et à un héritage (`get_loadtime_inclusion` lit
+   * le parent par le même `setupstring`, l. 531).
+   *
+   * Vrai pour une section héritée d'un fichier de l'office que la messe lit, venue du même parent pour
+   * les deux domaines, sans variante pour l'office, dont la messe hérite un autre texte. Limites,
+   * écrites dans docs/modele-de-donnees.md : section que seule la messe hérite (Introitus…), ou que
+   * seul l'office hérite ; parent différent ; variantes.
+   * @returns Le parent cité par le préambule, à garder en renvoi, ou `null`.
+   */
+  private findDomainDependentParent(domain: string, file: string, section: CorpusSection): string | null {
+    if (domain !== 'horas' || this.selectDomainForFile('missa', file) !== 'horas') return null;
+    const parent = this.findInheritanceParent('horas', file, section.name);
+    if (!parent || this.findInheritanceParent('missa', file, section.name) !== parent) return null;
+    const isNamed = (candidate: CorpusSection) => candidate.name === section.name;
+    const office = this.listSections('horas', file).filter(isNamed);
+    const mass = this.listSections('missa', file).filter(isNamed);
+    if (office.length !== 1 || office[0]!.variantCondition !== '') return null;
+    if (describeVariants(office) === describeVariants(mass)) return null;
+    return this.isSameInheritedText(file, office[0]!, mass) ? null : parent;
+  }
+
+  /**
+   * Parent du préambule qui donne une section au fichier, pour le domaine demandé : le premier qui l'a
+   * (`listPreambleParents`).
+   * @returns Le parent, ou `null` si la section est propre au fichier ou absente.
+   */
+  private findInheritanceParent(domain: string, file: string, sectionName: string): string | null {
+    const sourceDomain = this.selectDomainForFile(domain, file);
+    const ownSections = this.readFile(sourceDomain, file) ?? [];
+    if (ownSections.some((candidate) => candidate.name === sectionName)) return null;
+    const visitedFiles = [`${sourceDomain}/${file}`];
+    const hasSection = (parent: string) =>
+      this.listSections(domain, parent, visitedFiles).some((candidate) => candidate.name === sectionName);
+    return listPreambleParents(ownSections).find(hasSection) ?? null;
+  }
+
+  /**
+   * Les deux héritages donnent-ils le même texte fixe ? Comparés résolus (niveau 1 : ni échappement ni
+   * nouvel essai d'héritage), l'office depuis `horas`, la messe depuis `missa`, sans effet de bord.
+   */
+  private isSameInheritedText(file: string, office: CorpusSection, mass: readonly CorpusSection[]): boolean {
+    if (mass.length !== 1 || mass[0]!.variantCondition !== '') return false;
+    return this.withoutSideEffects(() => {
+      const officeText = this.resolveSection('horas', file, office, 1);
+      const massText = this.resolveSection('missa', file, mass[0]!, 1, { domain: 'missa', file });
+      return !officeText.isDayDependent && !massText.isDayDependent && officeText.text === massText.text;
+    });
+  }
+
+  /** Section héritée gardée comme renvoi de domaine « @Parent:Section », notée dans `domainReferences`. */
+  private keepInheritedSection(file: string, sectionName: string, parent: string): ResolvedSection {
+    this.domainReferences.add(`horas/${file} [${sectionName}] -> ${parent}:${sectionName}`);
+    return { text: formatInclusion(parent, sectionName).trimEnd(), isDayDependent: true };
   }
 
   /**
@@ -646,6 +713,32 @@ export class DivinumOfficiumCorpus {
     for (const substitution of result.rejectedSubstitutions) this.rejectedSubstitutions.add(substitution);
     return result.text;
   }
+}
+
+/**
+ * Parents cités par le préambule d'un fichier (lignes « @Parent », sans section), dans l'ordre :
+ * le premier qui a une section la donne (SetupString.pl l. 796-802, `||=`).
+ * @param sections Sections lues par `readFile`, préambule compris.
+ */
+function listPreambleParents(sections: readonly CorpusSection[]): string[] {
+  const preamble = sections.find((section) => section.name === PREAMBLE_SECTION_NAME);
+  const parents: string[] = [];
+  for (const line of preamble?.lines ?? []) {
+    const match = INCLUSION_PATTERN.exec(line);
+    if (match?.[1] && !match[2]) parents.push(match[1].trim());
+  }
+  return parents;
+}
+
+/**
+ * Variantes d'une section, lignes brutes (renvois ancrés). Deux descriptions égales : même texte
+ * source ; ses renvois suivent alors la règle de `isDomainDependentInclusion`.
+ * @param sections Variantes d'une même section, dans l'ordre de `listSections`.
+ */
+function describeVariants(sections: readonly CorpusSection[]): string {
+  return JSON.stringify(
+    sections.map(({ variantCondition, lines, isDayDependent }) => [variantCondition, lines, isDayDependent]),
+  );
 }
 
 /**

@@ -103,8 +103,8 @@
         "excluded": 312,
         "missing-from-vigilia": 0,
         "absent-from-reference": 26,
-        "day-dependent": 243,
-        "identical": 30961,
+        "day-dependent": 381,
+        "identical": 30823,
         "different": 3
       },
       "vigiliaTextCounts": {
@@ -113,8 +113,8 @@
         "excluded": 0,
         "missing-from-vigilia": 0,
         "absent-from-reference": 26,
-        "day-dependent": 269,
-        "identical": 30961,
+        "day-dependent": 407,
+        "identical": 30823,
         "different": 3
       },
       "conditionalIdenticalCount": 25,

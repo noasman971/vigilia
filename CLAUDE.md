@@ -82,7 +82,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 1 | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base derrière une interface | Interface au schéma 1, sans implémentation |
@@ -208,10 +208,14 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **`setupstring` supprime `__preamble`** (psaumes, ordinaire) : le rappeler avec `'resolve@' => 0`.
   Divinum Officium affiche d'ailleurs ces fichiers par `do_read`, pas par `setupstring`.
 - **Non-régression par défaut** : la référence est la base de la phase 0. Depuis la correction des
-  substitutions, les renvois gardés et le lot P04, `npm run contenu:non-regression` rend 1 avec 271
-  `changed` (base privée : 291, dont 20 français) : attendu (`docs/fidelite.md`). Avant un changement
-  de contenu, copier la base courante et la passer en `--reference` (après P04 :
-  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`).
+  substitutions, les renvois gardés et le lot P04 (relecture comprise), `npm run contenu:non-regression`
+  rend 1 avec 409 `changed` (base privée : 431, dont 22 français) : attendu (`docs/fidelite.md`). Avant
+  un changement de contenu, copier la base courante et la passer en `--reference` (après P04 :
+  `.cache/reference/public-p04.sqlite` et `prive-p04.sqlite`, refaites après sa relecture).
+- **Héritage lu depuis le domaine du lecteur** : DO lit le parent d'un préambule « @Parent » dans le
+  dossier du lecteur (`setupstring($calledlang, …)`, SetupString.pl l. 796-802), comme un renvoi.
+  Un fichier de l'office que la messe lit (`C\d`, fichier absent de `missa`) peut donc hériter d'un
+  autre texte pour la messe. Comparer un fichier dans son seul domaine ne le voit pas.
 - **`expected-counts.json`** : un changement de contenu voulu fait échouer `contenu:comparer -- --check`
   (code 1) si un nombre de la comparaison bouge, ou si un texte marqué non comparé entre, sort ou change
   de statut. Relancer `-- --update-expected-counts` (base publique seulement), relire le diff, le
@@ -259,20 +263,30 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   repli. Le même défaut touche **26 clés** : 24 de `horas/Commune/Votiva/V4` (« nisi tempore paschali »,
   parent `Tempora/Pasc2-3`), `Sancti/Bavaria/06-05 [Officium]`, `Sancti/aliquibus locis/10-11 [Lectio8]`
   (« feria 1 »). Liste dans `docs/fidelite.md`. Statuts : 24 comparées sans jour et comptées
-  identiques (dans les 36 197 et les 25 « identiques sous condition »), 1 dépendant du jour
+  identiques (dans les 36 036 et les 25 « identiques sous condition »), 1 dépendant du jour
   (`V4 [Versum Tertia]`), 1 classée (`Bavaria/06-05 [Officium]`). Seuls les écarts `different` se
   classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
   des lignes à la base).
-- Renvois gardés (213 textes, 335 lignes) : à résoudre par le moteur de la phase 2 (variante,
+- Renvois gardés (351 textes, 473 lignes) : à résoudre par le moteur de la phase 2 (variante,
   conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition, renvoi de
   domaine résolu dans le domaine du lecteur : 24 textes depuis P04, dont 4 en-têtes `[Rule]` ou
-  `[Name]` de propres locaux). Lignes « ~ » remises par la construction (P04) :
+  `[Name]` de propres locaux ; héritage de domaine, « @Parent:Section » : 138 textes depuis la
+  relecture de P04, dont 109 en-têtes `[Rule]`, `[Name]`, `[Rank]`, `[Officium]` ; après
+  `[Officium]`, réappliquer le titre à `[Rank]`, SetupString.pl l. 845-848). Lignes « ~ » remises
+  par la construction (P04) :
   `processConditionalLines` les ôte, sans autre étape. 12 visent
   `SanctiM/01-07`, hors des dossiers lus (`Tempora/Nat07` à `Nat12 [Responsory2]`) : `(sed rubrica
   1960)` les ôte toujours en 1960 (testé). 22 se résolvent à l'affichage, selon l'heure (`getrefs`,
   phase 2 ou 5) : 10 vers `Octava` (Passau) et 12 `@Fichier:…Oratio…` des sections `[Commemoratio…]`
   (antienne « Ant $ind », verset « Versum $ind », `$Oremus`, oraison ; `orationes.pl`, l. 1026-1135).
   Le repli messe ↔ office (26 textes que DO dit « is missing! ») n'est pas comparé.
+- Héritage de domaine, limites non corrigées (relecture de P04, `docs/modele-de-donnees.md`) : 373
+  sections de 61 fichiers que seule la messe hérite (`Introitus`, `Secreta`…) manquent à la base ;
+  1 217 que seul l'office hérite gardent le texte de l'office ; 5 `[Rank]` propres gardent le titre de
+  l'`[Officium]` de l'office (le moteur en corrige 4 ; `aliquibus locis/Quad4-5-SanguisDNJC` reste
+  faux pour la messe). Propres locaux, autres versions, office votif `Commune/Votiva/V4` et fichiers
+  que rien ne cite (`Tempora/XPRex`, `Quad5-5Feriarc`) : hors de la phase 2 (ADR 0008, section 1.2).
+  À reprendre avec les propres locaux (vue de la messe des fichiers de l'office).
 - Base privée, non traité : `horas/Sancti/01-06 [Ant Matutinum]` (fr) garde
   `⟦manquant SanctiM/01-06:AntMatutinumM⟧` (pas de `Francais/SanctiM/01-06`). Phase 7.
 - Calendrier, phase 2 : la ligne `01-00` (`Sancti/01-00`, « Sanctissimi Nominis Iesu »,
