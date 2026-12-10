@@ -771,13 +771,15 @@ Messe (`pr` l. 249-344, 379-509) :
   férie de rang inférieur à 2 refusée ;
 - code 10 : texte inclus du gagnant (`[Commemoratio Oratio]`), sauf octave d'un jour de rang 5 ou
   plus, dimanche, rang au-dessus de 6.9, `nocomm1960`, « no commemoratio » ; Propagation
-  (`Tempora/10-DUP`) le dimanche des Missions, option `commemoration` de `missionSundayCollect`
-  (sous `sub-unica`, elle n'est pas une mémoire) ; code 22 : texte inclus de la mémoire retenue,
+  (`Tempora/10-DUP`) le dimanche des Missions, option `do` de `missionSundayCollect` (issue
+  `collect: 'commemoration'`) ; sous `sub-unica`, elle n'est pas une mémoire ; code 22 : texte inclus de la mémoire retenue,
   sous la IIe classe ;
 - clés de `setcc` (dimanche 10, saint 30 + 8 − rang, octave 40, férie majeure 50, vigile 60, simple ou
   texte inclus 80, 99 le dimanche des Missions ; `Comkey=`), puis « 1 » ou « 0 », puis l'indice ;
-  clés de 999 ou moins écartées (`getcc`) ; IIe classe ou plus hors de l'octave de Noël : la
-  première insérée ; plafond 3 ;
+  clés de 999 ou moins écartées (`getcc`) ; IIe classe ou plus : la première insérée, sauf du 25 au
+  31 décembre (`nooctnat`, `hc` l. 2295-2297 : aucune limite) ; plafond 3. Sous l'option écrite
+  `first-by-order` de `massCommemorationLimitChoice` : la première selon l'ordre, octave de Noël
+  comprise (n. 111c ne l'excepte pas ; relecture de P11) ;
 - grandes litanies : décision `rogationsGreaterLitanies` le 25 avril (le mardi de Pâques si Pâques
   tombe le 24 ou le 25 avril ; `findGreaterLitaniesDate`).
 
@@ -787,7 +789,7 @@ Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoratio
 |---|---|---|---|---|
 | `seasonCommemoration` | deux candidates au moins : 203 jours (Laudes 198, messe 203) | temporal mis en tête | liste lue | 0 |
 | `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 (stable) | 0 |
-| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours | première insérée | première selon l'ordre | 0 |
+| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours (aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
 | `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
 | `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
 
@@ -805,7 +807,9 @@ l'oracle les 11 323 jours (7 903 sans mémoire, 3 286 à une, 134 à deux) ; `mi
 identique les 11 592 messes, dont les trois messes de Noël et des Défunts (numéros empruntés). Passe
 des réglages : 34 écarts à la messe, tous attribués : `missionSundayCollect` 26 (les 5 autres
 dimanches des Missions sont des 18 octobre, où S. Luc, inséré le premier, reste seul sous les deux
-options) et `rogationsGreaterLitanies` 8.
+options) et `rogationsGreaterLitanies` 8. Branches sans cas en 2020-2050 (paire « Festum Domini »,
+28 juin un dimanche, Épiphanie à Laudes, `climit1960`, vigile à Laudes, code 22, plafond 3, dispense
+de l'octave de Noël) : gardées par des tests sans base (relecture de P11).
 
 Approximations du moteur (**supposé**, mesuré sans écart sur 2020-2050) :
 
@@ -813,8 +817,13 @@ Approximations du moteur (**supposé**, mesuré sans écart sur 2020-2050) :
   condition) ; l'instantané n'a pas le texte des oraisons et antiennes ;
 - un renvoi `@Fichier:…Oratio…` d'une section `[Commemoratio…]` devient le titre que DO lui donne
   (« !Commemoratio » et l'`[Officium]` du fichier) et des lignes neutres : les tests de DO ne portent
-  que sur les titres ; un renvoi à une autre section garde sa ligne (propres de Passau seulement) ;
-- `$solemn` (Vêpres) et les variantes d'autres versions ne sont pas portés ; retraits de la
+  que sur les titres ; un renvoi à une section `…Commemoratio…` en lit le texte, sans les replis de DO
+  (`$ita`, `$ita $ind`, `or` l. 997-1002) ni le filtre `$octavam` ; un renvoi à toute autre section
+  (`Octava`…) devient la ligne « <fichier> <élément> missing », ses titres perdus (DO ne l'écrit que si
+  la section manque, l. 1136-1139) : seuls des offices d'autres rubriques (tridentines, Divino
+  Afflatu, cisterciennes) et les propres de Passau en ont (relevé de la relecture de P11) ;
+- `$solemn` (messe chantée, `pr` l. 258 ; décision `sungMassCommemorations`, hors de la phase) et les
+  variantes d'autres versions ne sont pas portés ; retraits de la
   préséance jugés sur le gagnant de l'office, pas sur le formulaire `m<n>` ;
 - la lecture des mémoires par `officestring` note aussi la confirmation `septemberEmberDays`
   (Quatre-Temps de septembre commémorés), seulement des jours où le calendrier la note déjà (mesuré).
@@ -898,7 +907,7 @@ ouverte » pour une lecture non explicite.
 | `papalCoronationAnniversary` | D | Oraison du couronnement : chaque 18 mai avec « N. », ou selon n. 449-450 (empêchement, renvoi) ? | CR n. 91, 449, 450 | Chaque 18 mai, même à l'Ascension (2023, 2034, 2045) (`Directorium.pm` l. 295-299 ; `pr` l. 249-255) ; 34 jours de désaccord | `configured`, à valider |
 | `commemorationOrder` | D | Ordre de plusieurs mémoires ? | CR n. 113-114 | Clés de `setcc` (`pr` l. 379-431) et de l'office (`or` l. 591-601) | `precedence-table`, à valider |
 | `commemorationCountLowerClasses` | D | IIIe et IVe classe : deux ou trois mémoires au plus ? | CR n. 111d | Plafond 3 (`pr` l. 400) ; jamais 3 observées | `two`, à valider |
-| `massCommemorationLimitChoice` | D | IIe classe à la messe : quelle mémoire garder ? | CR n. 111b-c, 113 | La première insérée (`pr` l. 391-399), sauf du 25 au 31 décembre | `first-by-order`, à valider |
+| `massCommemorationLimitChoice` | D | IIe classe à la messe : quelle mémoire garder, et la limite vaut-elle du 25 au 31 décembre ? | CR n. 111b-c, 113 | La première insérée (`pr` l. 391-399) ; aucune limite du 25 au 31 décembre (`nooctnat`) | `first-by-order` (octave comprise), à valider |
 
 ### Messe (phase 2)
 

@@ -151,7 +151,13 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
     réglages : 34 écarts à la messe, attribués à `missionSundayCollect` (26) et
     `rogationsGreaterLitanies` (8) ;
   - `liturgy-cli` (`test:contenu`) : jours de consultation des cinq décisions (Laudes et messe 1) et
-    répartition des mémoires de Laudes (7 903 jours sans, 3 286 à une, 134 à deux).
+    répartition des mémoires de Laudes (7 903 jours sans, 3 286 à une, 134 à deux) ;
+  - relecture : la dispense du 25 au 31 décembre (`nooctnat`) n'est plus gardée que sous l'option
+    `do` de `massCommemorationLimitChoice` (l'option écrite limite aussi l'octave, n. 111c ; point
+    écrit au registre, sans effet en 2020-2050 ; règle à part `commemorations.christmas-octave-mass`
+    pour l'explication) ; tests sans base des branches sans cas en 2020-2050 (28 mutations du moteur
+    détectées), dont les grandes litanies un dimanche de IIe classe ; avis MIT en tête de
+    `commemoration.ts` (`nooctnat`) ; lignes de DO citées corrigées.
 
 ### Modifié
 

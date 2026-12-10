@@ -1287,11 +1287,15 @@ P11) ». Clé `horas.laudesCommemorations` identique à l'oracle les 11 323 jour
 Précision du lot P11 (10 décembre 2026) : `computeMassCommemorations` (messe n, formulaire
 `<gagnant>m<n>` s'il existe, `hc` l. 1756-1760) suit l'ordre d'insertion ci-dessus sans
 `commemoratio1`, que DO ne pose qu'aux Vêpres hors de 1960 et aux offices votifs (`hc` l. 1795-1797,
-1896) ; Propagation seulement sous l'option `commemoration` de
-`missionSundayCollect` ; grandes litanies par `rogationsGreaterLitanies` (sous `privileged` :
+1896) ; Propagation seulement sous l'option `do` de `missionSundayCollect` (issue
+`collect: 'commemoration'`) ; grandes litanies par `rogationsGreaterLitanies` (sous `privileged` :
 mémoire seule en IIe classe, sinon en tête, ordre **supposé**). Points de décision `seasonCommemoration`,
 `commemorationOrder` (deux candidates au moins), `massCommemorationLimitChoice`,
-`commemorationCountLowerClasses` : `src/commemorations/commemoration-order.ts`. Clé
+`commemorationCountLowerClasses` : `src/commemorations/commemoration-order.ts`. Relecture de P11 :
+la dispense du 25 au 31 décembre (`nooctnat`) n'est gardée que sous l'option `do` de
+`massCommemorationLimitChoice` ; l'option écrite `first-by-order` limite aussi l'octave (n. 111c ne
+l'excepte pas ; n. 109 absent de la traduction, à vérifier), point écrit au registre et soumis au
+propriétaire avec la décision ; aucun jour de 2020-2050 n'y a deux mémoires candidates. Clé
 `missa.commemorations` identique à l'oracle les 11 592 messes (**vérifié**), numéros de messe
 empruntés (section 8.3). Couronnement : lot P12.
 
@@ -2411,6 +2415,15 @@ l'aide de DO et dans le registre) :
   identiques à l'oracle sur 2020-2050 (11 323 jours, 11 592 messes) ; jours de consultation des cinq
   décisions du lot égaux à `appliesOn` (test avec base, Laudes et messe 1, deux réglages) ;
   répartition des mémoires de Laudes (7 903, 3 286, 134).
+  Relecture de P11 : branches sans cas en 2020-2050 gardées par des tests sans base (paire « Festum
+  Domini », 28 juin un dimanche, Épiphanie à Laudes, seuils de `climit1960` dont le 16 juillet sous
+  C10, vigile à Laudes, clés triées en chaînes, code 22, plafond 3, clé de 999 ou moins, règle « no
+  Sancti commemoratio », Ire classe à Laudes, dispense de l'octave de Noël, grandes litanies un
+  dimanche de IIe classe, champ `laudesCommemorations`) ; 28 mutations du moteur (les 23 de la
+  relecture et 5 de la correction) toutes détectées par les tests sans base ; 2021-04-25, messe 1,
+  sous les deux réglages (test avec base) ; `or` l. 976-1145 et `pr` l. 293-333, 461-509 relus
+  (lignes citées corrigées) ; renvois des sections `[Commemoratio…]` de l'office qui ne visent pas
+  une oraison : seulement des offices d'autres rubriques et de Passau (relevé sur la copie).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;

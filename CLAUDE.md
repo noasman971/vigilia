@@ -73,9 +73,13 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `commemorationCountLowerClasses`, `rogationsGreaterLitanies`). `horas.laudesCommemorations` et
   `missa.commemorations` à 0 écart (11 323 jours, 11 592 messes ; numéros de messe empruntés) ; 34
   écarts des réglages attribués (`missionSundayCollect` 26, `rogationsGreaterLitanies` 8). Test avec
-  base : `liturgy-cli/test-content/commemoration-days.test.ts`. Pas encore relu.
-- Reste : relecture de P11 ; merge de la PR 1 ; P12 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
-  « Décisions ouvertes » plus bas.
+  base : `liturgy-cli/test-content/commemoration-days.test.ts`. Relu (premier tour, deux angles) et
+  corrigé le même jour : dispense de l'octave de Noël (`nooctnat`) gardée sous l'option `do` de
+  `massCommemorationLimitChoice` seulement (point écrit au registre, soumis au propriétaire) ; tests
+  sans base des branches sans cas en 2020-2050 (28 mutations détectées, ADR 0008, « Vérifié ») ;
+  avis MIT de `commemoration.ts` ; lignes de DO et documents corrigés.
+- Reste : second tour de la relecture de P11 ; merge de la PR 1 ; P12 à P17, PR 2 et 3, tag
+  `phase-2`. Questions au propriétaire : section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -421,7 +425,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 
 - Rubriques de la phase 2 : registre `docs/decisions-rubriques.md` (seul à faire foi) et ADR 0008,
   « Points laissés au propriétaire ». Valider **point par point** les 28 lectures `provisional`
-  (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2) ;
+  (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2 ;
+  `massCommemorationLimitChoice` couvre aussi, depuis la relecture de P11, la limite d'une mémoire à
+  la messe du 25 au 31 décembre, que DO n'applique pas) ;
   répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
