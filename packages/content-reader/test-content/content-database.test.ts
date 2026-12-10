@@ -11,6 +11,8 @@ import {
   makeHeadersKey,
   readCalendarData,
   type SqlRow,
+  type StoredVariant,
+  type TextDomain,
 } from '../src/index.ts';
 import { openContentDatabase } from '../src/node/open-content-database.ts';
 
@@ -45,8 +47,56 @@ function count(sql: string, ...params: string[]): number {
   return Number(rows.all(sql, ...params)[0]?.n);
 }
 
-function describeRow(row: SqlRow): string {
-  return `${String(row.domain)}:${String(row.file)} [${String(row.section)}] (${String(row.variant_condition)})`;
+/** Une variante comparée en entier : condition, texte, dépend du jour. */
+type VariantFields = readonly [string, string, boolean];
+
+function variantFieldsOfRow(row: SqlRow): VariantFields {
+  return [String(row.variant_condition), String(row.content), row.is_day_dependent === 1];
+}
+
+function variantFields(variant: StoredVariant): VariantFields {
+  return [variant.variantCondition, variant.text, variant.isDayDependent];
+}
+
+/** Sections d'un fichier dans l'ordre : des tableaux, car `toEqual` ignore l'ordre des clés d'une Map. */
+type SectionList = (readonly [string, readonly VariantFields[]])[];
+
+/**
+ * Compare deux cartes fichier → valeur, l'ordre des fichiers mis à part (il n'est pas contractuel).
+ * Un écart montre le premier fichier en détail, puis la liste des fichiers : un diff complet
+ * dépasserait le mégaoctet.
+ */
+function expectSameByFile<T>(read: ReadonlyMap<string, T>, expected: ReadonlyMap<string, T>): void {
+  expect([...read.keys()].sort()).toEqual([...expected.keys()].sort());
+  const different = [...expected.keys()].filter(
+    (key) => JSON.stringify(read.get(key)) !== JSON.stringify(expected.get(key)),
+  );
+  const [first] = different;
+  if (first !== undefined) expect(read.get(first), first).toEqual(expected.get(first));
+  expect(different).toEqual([]);
+}
+
+/**
+ * Sections du motif de chaque fichier, lues par une requête directe `ORDER BY position` : sections
+ * dans l'ordre de leur première variante, variantes dans l'ordre de la base.
+ */
+function readExpectedSections(): Map<string, SectionList> {
+  const byFile = new Map<string, Map<string, VariantFields[]>>();
+  const all = rows.all(
+    `SELECT domain, file, section, variant_condition, content, is_day_dependent FROM texts
+     WHERE language = ? ORDER BY domain, file, position`,
+    CALENDAR_LANGUAGE,
+  );
+  for (const row of all) {
+    if (!CALENDAR_SECTION_PATTERN.test(String(row.section))) continue;
+    const key = `${String(row.domain)}:${String(row.file)}`;
+    const sections = byFile.get(key) ?? new Map<string, VariantFields[]>();
+    byFile.set(key, sections);
+    const variants = sections.get(String(row.section)) ?? [];
+    sections.set(String(row.section), variants);
+    variants.push(variantFieldsOfRow(row));
+  }
+  return new Map([...byFile].map(([key, sections]) => [key, [...sections]]));
 }
 
 describe('base publique', () => {
@@ -86,34 +136,32 @@ describe('en-têtes de tous les fichiers', () => {
     for (const headers of data.headers.values()) expect(headers.sectionNames.length).toBeGreaterThan(0);
   });
 
-  test('chaque section du motif, chaque variante, égale à la base (ordre compris)', () => {
-    const expected = rows
-      .all(
-        'SELECT domain, file, section, variant_condition, content FROM texts WHERE language = ? ORDER BY position',
-        'la',
-      )
-      .filter((row) => CALENDAR_SECTION_PATTERN.test(String(row.section)));
-    let read = 0;
-    for (const row of expected) {
-      const variants = data.headers
-        .get(`${String(row.domain)}:${String(row.file)}`)
-        ?.sections.get(String(row.section));
-      const variant = variants?.find((item) => item.variantCondition === row.variant_condition);
-      expect(variant?.text, describeRow(row)).toBe(row.content);
+  test('sections du motif : sections et variantes dans l’ordre de la base, champs compris', () => {
+    const read = new Map<string, SectionList>();
+    for (const [key, headers] of data.headers) {
+      if (headers.sections.size === 0) continue;
+      read.set(
+        key,
+        [...headers.sections].map(([section, variants]) => [section, variants.map(variantFields)] as const),
+      );
     }
-    for (const headers of data.headers.values())
-      for (const variants of headers.sections.values()) read += variants.length;
-    expect(read).toBe(expected.length);
+    expectSameByFile(read, readExpectedSections());
   });
 
-  test('noms de sections : toutes les sections latines de chaque fichier', () => {
-    const sections = count(
-      'SELECT count(*) AS n FROM (SELECT DISTINCT domain, file, section FROM texts WHERE language = ?)',
-      'la',
+  test('noms de sections : toutes les sections latines de chaque fichier, triées, sans doublon', () => {
+    const byFile = new Map<string, string[]>();
+    const all = rows.all(
+      'SELECT DISTINCT domain, file, section FROM texts WHERE language = ?',
+      CALENDAR_LANGUAGE,
     );
-    let read = 0;
-    for (const headers of data.headers.values()) read += new Set(headers.sectionNames).size;
-    expect(read).toBe(sections);
+    for (const row of all) {
+      const key = `${String(row.domain)}:${String(row.file)}`;
+      byFile.set(key, [...(byFile.get(key) ?? []), String(row.section)]);
+    }
+    // Même tri que le contrat : `Array.prototype.sort`, sans comparateur.
+    for (const names of byFile.values()) names.sort();
+    const read = new Map([...data.headers].map(([key, headers]) => [key, headers.sectionNames]));
+    expectSameByFile(read, byFile);
   });
 
   test('calendrier général : 6 131 variantes d’en-tête (Tempora, Sancti, Commune, sans propres locaux)', () => {
@@ -146,7 +194,9 @@ describe('en-têtes de tous les fichiers', () => {
     expect([...data.commentSections.values()].flat()).toHaveLength(commentSections);
   });
 
-  test('durée de lecture de l’instantané, notée (jamais un échec)', () => {
+  // Affichée grâce à `--silent=false` (script `test:contenu`) : sans lui, le rapporteur « minimal »,
+  // choisi par Vitest quand un agent lance les tests, tait la console des tests réussis.
+  test('durée de lecture de l’instantané, affichée (jamais un échec)', () => {
     console.info(`readCalendarData : ${readMilliseconds.toFixed(0)} ms, ${data.headers.size} fichiers.`);
     expect(readMilliseconds).toBeGreaterThan(0);
   });
@@ -161,19 +211,52 @@ describe('lecture des textes', () => {
     expect(texts.hasFile('missa', 'Sancti/13-45')).toBe(false);
   });
 
-  test('variantes égales à la base pour les propres d’une fête', () => {
-    const sections = rows.all(
-      "SELECT DISTINCT section FROM texts WHERE domain = 'missa' AND file = 'Sancti/10-07' AND language = 'la'",
-    );
-    expect(sections.length).toBeGreaterThan(5);
-    for (const { section } of sections) {
-      const expected = rows.all(
-        `SELECT content FROM texts WHERE domain = 'missa' AND file = 'Sancti/10-07' AND section = ? AND language = 'la'
-         ORDER BY position`,
-        String(section),
+  /**
+   * Une fête de la messe, et trois fichiers où des variantes ont une condition ou dépendent du jour
+   * (V4 : 27 variantes sous condition, 3 textes dépendant du jour ; Pasc5-3 : 5 sous condition ;
+   * Psalmi major : 18 sous condition, 9 dépendant du jour, jusqu'à 7 variantes par section).
+   */
+  const LOOKUP_FILES: readonly (readonly [TextDomain, string])[] = [
+    ['missa', 'Sancti/10-07'],
+    ['horas', 'Commune/Votiva/V4'],
+    ['missa', 'Tempora/Pasc5-3'],
+    ['horas', 'Psalterium/Psalmi/Psalmi major'],
+  ];
+
+  test.each(LOOKUP_FILES)(
+    'variantes de %s %s égales à la base (condition, texte, drapeau, ordre)',
+    (domain, file) => {
+      const sections = rows.all(
+        'SELECT DISTINCT section FROM texts WHERE domain = ? AND file = ? AND language = ?',
+        domain,
+        file,
+        CALENDAR_LANGUAGE,
       );
-      const variants = texts.findVariants('missa', 'Sancti/10-07', String(section), 'la');
-      expect(variants.map((variant) => variant.text)).toEqual(expected.map((row) => row.content));
-    }
+      expect(sections.length).toBeGreaterThan(5);
+      for (const { section } of sections) {
+        const expected = rows.all(
+          `SELECT variant_condition, content, is_day_dependent FROM texts
+         WHERE domain = ? AND file = ? AND section = ? AND language = ? ORDER BY position`,
+          domain,
+          file,
+          String(section),
+          CALENDAR_LANGUAGE,
+        );
+        const variants = texts.findVariants(domain, file, String(section), CALENDAR_LANGUAGE);
+        expect(variants.map(variantFields), String(section)).toEqual(expected.map(variantFieldsOfRow));
+      }
+    },
+  );
+
+  test('les fichiers essayés ont des variantes sous condition, dépendant du jour, plusieurs par section', () => {
+    const sections = LOOKUP_FILES.flatMap(([domain, file]) =>
+      rows
+        .all('SELECT DISTINCT section FROM texts WHERE domain = ? AND file = ?', domain, file)
+        .map(({ section }) => texts.findVariants(domain, file, String(section), CALENDAR_LANGUAGE)),
+    );
+    const variants = sections.flat();
+    expect(variants.some((variant) => variant.variantCondition !== '')).toBe(true);
+    expect(variants.some((variant) => variant.isDayDependent)).toBe(true);
+    expect(sections.some((section) => section.length > 2)).toBe(true);
   });
 });

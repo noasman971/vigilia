@@ -12,7 +12,7 @@
   "scripts": {
     "typecheck": "tsc -p . && tsc -p tsconfig.node.json",
     "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
-    "test:contenu": "vitest run --dir test-content --execArgv=--disable-warning=ExperimentalWarning"
+    "test:contenu": "vitest run --dir test-content --silent=false --execArgv=--disable-warning=ExperimentalWarning"
   },
   "dependencies": {
     "@vigilia/content-schema": "0.0.0"

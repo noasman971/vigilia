@@ -74,7 +74,7 @@ describe('openContentDatabase', () => {
     const path = join(temporary.directory, 'version-99.sqlite');
     writeFixtureDatabase(path, 'PRAGMA user_version = 99;');
     expect(errorCodeOf(() => open(path))).toBe('wrong-schema-version');
-    expect(() => open(path)).toThrow(/schéma 99, attendu : 1/);
+    expect(() => open(path)).toThrow(`schéma 99, attendu : ${CONTENT_DATABASE_SCHEMA_VERSION}`);
     expect(open(path, [CONTENT_DATABASE_SCHEMA_VERSION, 99]).schemaVersion).toBe(99);
   });
 
@@ -162,6 +162,14 @@ describe('readCalendarData sur une base', () => {
     expect(
       createMemoryCalendarData({ texts, fixedEntries, contentFingerprint: FIXTURE_FINGERPRINT }),
     ).toEqual(data);
+  });
+
+  test('empreinte absente : « corrupt »', () => {
+    const path = join(temporary.directory, 'sans-empreinte.sqlite');
+    writeFixtureDatabase(path, "DELETE FROM metadata WHERE name = 'content_fingerprint';");
+    const { rows } = open(path);
+    expect(errorCodeOf(() => readCalendarData(rows))).toBe('corrupt');
+    expect(() => readCalendarData(rows)).toThrow(/sans empreinte/);
   });
 
   test('table temporal_substitutions présente : remplacements lus', () => {

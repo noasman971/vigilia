@@ -148,7 +148,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   métier précis (`LiturgicalDay`). Termes latins gardés quand ils sont précis.
 - **TypeScript** : `strict`, pas de `any`, imports relatifs en `.ts`, `import type`, ni `enum` ni
   `namespace` ni propriétés de paramètre. TSDoc sur le public. Pas de `Date` avec heure dans le moteur.
-- **Tests** : Vitest. `test/` sans base ; `packages/content-builder/test-content/` avec la base.
+- **Tests** : Vitest. `test/` sans base (dont `content-reader/test/node`, petite base temporaire) ;
+  `test-content/` de chaque paquet avec la base (`content-builder`, `content-reader`), lancé par
+  `npm run test:contenu` à la racine.
 - **Format** : Prettier, sauf les `.md` (écrits à la main). Lancer `npm run format` après avoir écrit
   un `package.json`.
 - **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.
@@ -222,6 +224,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   de statut. Relancer `-- --update-expected-counts` (base publique seulement), relire le diff, le
   justifier dans le commit. La liste est un objet (clé → statut), pas un tableau : Prettier remet un
   tableau court sur une ligne, et `format:check` échouerait après la mise à jour.
+- **Vitest lancé par un agent** (`std-env` voit `AI_AGENT`, `CLAUDECODE`…) : rapporteur « minimal »,
+  qui tait la console des tests réussis. Un test qui affiche une mesure demande `--silent=false`
+  (script `test:contenu` de `content-reader`). Dans un terminal ou en CI, rapporteur par défaut.
 - **Rapports dans `.cache/reference/`** : ils contiennent des textes. Pour un essai, écrire ailleurs
   (`--output`) plutôt que d'écraser la dernière mesure.
 - **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,

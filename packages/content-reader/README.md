@@ -86,9 +86,9 @@ gardent les notes et signets, jamais `texts.id`), `StoredText`, `ContentDatabase
 
 | Dossier | Ce qu'il teste | tsconfig | Commande |
 |---|---|---|---|
-| `test/` | Données en mémoire, lecture des colonnes. Sans Node | `tsconfig.json` | `npm test` |
+| `test/` | Données en mémoire, lecture des colonnes, base incohérente simulée (empreinte absente, domaine inconnu : `corrupt`). Sans Node | `tsconfig.json` | `npm test` |
 | `test/node/` | Adaptateur `node:sqlite`, instantané et textes sur une petite base écrite dans un dossier temporaire (textes de remplissage) | `tsconfig.node.json` | `npm test` |
-| `test-content/` | Base publique : 336 fêtes, en-têtes de tous les fichiers comparés à des requêtes directes, durée de `readCalendarData` (affichée, jamais un échec) | `tsconfig.node.json` | `npm run test:contenu` |
+| `test-content/` | Base publique : 336 fêtes ; en-têtes de tous les fichiers comparés à des requêtes directes, fichier par fichier (sections et variantes dans leur ordre, condition, texte et drapeau ; noms triés, sans doublon) ; `findVariants` sur quatre fichiers, dont trois à variantes sous condition ; durée de `readCalendarData` (affichée grâce à `--silent=false`, jamais un échec) | `tsconfig.node.json` | `npm run test:contenu` |
 
 ## Commandes
 

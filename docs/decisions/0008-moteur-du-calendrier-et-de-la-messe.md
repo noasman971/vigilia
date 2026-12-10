@@ -602,8 +602,15 @@ Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-dat
     (pas d'index sur `section`, environ 35 ms) : levier pour le lot P17 si le téléphone est lent ;
   - « environ 6 146 lignes d'en-tête » (mesure du 4 décembre, requête non gardée) : la base de la
     phase 1 et celle d'après P04 donnent 6 131 variantes de `[Rank]`, `[Rule]`, `[Officium]`, `[Name]`
-    pour `Tempora`, `Sancti`, `Commune` sans les propres locaux (282 565 caractères après P04), et
-    7 655 avec eux. Nombre figé dans `content-reader/test-content`.
+    pour `Tempora`, `Sancti`, `Commune` sans les propres locaux (283 083 caractères dans la base de la
+    phase 1, 282 565 après P04), et 7 655 avec eux ; la base de la phase 0, 6 303 variantes et 289 657
+    caractères. Aucune ne redonne 6 146. Nombre figé dans `content-reader/test-content` ; la ligne du
+    tableau « Mesures préalables » renvoie ici ;
+  - corrigé après la relecture de P05 (10 décembre 2026) : les tests avec base comparent sections,
+    variantes (condition, texte, drapeau) et noms dans leur ordre, fichier par fichier ; ceux sans base
+    couvrent l'empreinte absente et le domaine inconnu (`corrupt`). `test:contenu` passe
+    `--silent=false` : quand un agent lance Vitest, son rapporteur « minimal » tait la console des
+    tests réussis, donc la durée de `readCalendarData`.
 
 ### 4.4 Schéma 2
 
@@ -1522,8 +1529,10 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
 ### 10.2 Avec la base (`npm run test:contenu`)
 
 - La racine lance `test:contenu` de chaque paquet (`--workspaces --if-present`).
-- `content-reader/test-content` : ouverture, version, 336 entrées, en-têtes de tous les fichiers du
-  calendrier lus sans erreur.
+- `content-reader/test-content` : ouverture, version, 336 entrées ; en-têtes de tous les fichiers
+  comparés, fichier par fichier, à des requêtes directes (sections et variantes dans leur ordre,
+  condition, texte, drapeau ; noms triés, sans doublon) ; `findVariants` sur quatre fichiers ; durée de
+  `readCalendarData` affichée (`--silent=false`).
 - `liturgy-cli/test-content` (le paquet qui dépend du moteur et du lecteur ; le moteur ne dépend pas du
   lecteur, même en test) :
   - fichiers nommés par le moteur présents dans l'instantané ;
