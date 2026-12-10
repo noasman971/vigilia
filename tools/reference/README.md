@@ -133,8 +133,8 @@ vérifier au premier passage de la CI.
 ## Oracle du calendrier et de la messe (`liturgie:oracle`)
 
 Ce que Divinum Officium calcule pour chaque jour, version « Rubrics 1960 - 1960 », au commit épinglé.
-C'est la référence du moteur de la phase 2 (la comparaison vient au lot P02). Décision : ADR 0008,
-sections 8.1, 8.2 et 8.9.
+C'est la référence du moteur de la phase 2 (comparaison : section « Comparaison liturgique » plus
+bas). Décision : ADR 0008, sections 8.1, 8.2 et 8.9.
 
 ### Options
 
@@ -425,6 +425,10 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
 - Garde R1 : une cible de `Generale.txt` est citée par la ligne de 430 jours (office) et 430 (messe 1),
   dont 425 comme gagnant.
 - `laudesEqualsMass` changé à la main dans le fichier : code 1 ; rétabli : code 0.
+- Après la fusion des pistes (10 décembre 2026), dans le dépôt principal : base publique du lot P04
+  (empreinte `07b7dc18…`, au lieu de `1f7470f6…`) ; oracle recalculé sans cache en 225 s, 97
+  fichiers identiques à l'octet à ceux de la piste ; `--check` : code 0, mêmes nombres (nombres
+  mesurés égaux au fichier versionné).
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

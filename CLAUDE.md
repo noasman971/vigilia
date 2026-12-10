@@ -27,8 +27,12 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `Tabulae/Tempora/Generale.txt` ; R2 : code MIT de DO porté avec son avis, comme en phase 1 ; R3 :
   tableau d'occurrence transcrit depuis les images de l'aide de DO, « à vérifier ».
 - Relecture adverse de P00 faite, défauts corrigés (9 décembre 2026 ; ADR 0008, section 15).
-- Reste : lots P01 à P17, trois PR, tag `phase-2`. Questions au propriétaire : section « Décisions
-  ouvertes » plus bas.
+- Lots P00 à P05 faits et relus (état de chacun : plan, et ADR 0008). P01 (oracle Perl) et P02
+  (comparaison liturgique, job CI « Liturgie ») ont été faits dans la piste parallèle « oracle »
+  (`D:/vigilia-wt/oracle`, branche `feature/phase-2-piste-oracle`, gardées), fusionnée le 10 décembre
+  2026 (merge `6fcc450`) et revérifiée : V-std, V-contenu, V-liturgie à 0.
+- Reste : P06 (schéma 2), puis PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au
+  propriétaire : section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -43,7 +47,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
     mots de passe et clés).
 - Phase par phase (spec, section 7). À la fin : `typecheck`, `lint`, `format:check`, `test`,
   `verifier-droits` passent (et, si le contenu change : `contenu`, `test:contenu`, `contenu:comparer`,
-  `contenu:non-regression`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
+  `contenu:non-regression` ; si le moteur ou le comparateur change : `liturgie:oracle`,
+  `liturgie:comparer -- --check`) ; résumé (ce qui marche, test manuel, ce qui reste) ; PR, CI verte, merge, tag.
 - **Relecture allégée (9 décembre 2026, choix du propriétaire, pour aller plus vite).**
   - Double relecture adverse (deux angles, deux tours au plus) seulement pour les lots du moteur
     liturgique : phase 2, P07 à P14 ; phase 5, moteur des heures.
@@ -87,7 +92,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Fait |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté Vigilia vide, aucune clé active jusqu'à P07) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
@@ -111,6 +116,10 @@ npm run test:contenu                     # exige la base publique
 npm run contenu:comparer                 # base publique face au moteur Perl de DO (tools/reference) ; -- --check en CI
 npm run contenu:comparer -- --update-expected-counts   # réécrit tools/reference/expected-counts.json ; relire le diff
 npm run contenu:non-regression           # deux bases texte par texte (--reference, --candidate, --output)
+npm run liturgie:oracle -- --from 2020 --to 2050 --propers   # oracle Perl de DO, jour par jour ; cache par manifeste (environ 4 min sans cache)
+npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes (fidélité, réglages) ; CI (job « Liturgie »)
+npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
+npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
 npm run android -w @vigilia/mobile       # Expo Go ; poser $env:EXPO_NO_TELEMETRY = "1" avant
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 ```
@@ -131,7 +140,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
 | Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
 | Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
+| Copies de référence de la phase 2 (plan, section 0.3) | `.cache/reference/public-phase-1.sqlite`, `public-p04.sqlite` (et `prive-…`) | ignoré |
 | Rapports de comparaison | `.cache/reference/fidelity/`, `.cache/reference/non-regression/` | ignoré |
+| Classement des écarts liturgiques, nombres attendus (sans texte) | `tools/reference/liturgy-classifications.json`, `liturgy-expected-counts.json` | suivi |
+| Oracle du calendrier et de la messe (avec textes, environ 125 Mo) | `.cache/reference/liturgy/oracle/` | ignoré, jamais en artefact de CI |
+| Rapports de la comparaison liturgique | `.cache/reference/liturgy/` (`summary.json`, `report.md`, `differences.json`) | ignoré |
 | Schéma SQL | `packages/content-schema/src/database-schema.ts` | suivi |
 
 ## Conventions
@@ -229,6 +242,19 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   (script `test:contenu` de `content-reader`). Dans un terminal ou en CI, rapporteur par défaut.
 - **Rapports dans `.cache/reference/`** : ils contiennent des textes. Pour un essai, écrire ailleurs
   (`--output`) plutôt que d'écraser la dernière mesure.
+- **Oracle Perl de DO** (`liturgie:oracle`) : DO parcourt des hachages avec `each`. `run-oracle.ts`
+  pose `PERL_HASH_SEED=0` et `PERL_PERTURB_KEYS=0` ; un script lancé à la main sans eux peut donner un
+  autre ordre. La copie partielle n'a ni `.dialog` ni `.setup` : `setupstring` rend alors une section
+  vide, sans avertissement (effet **supposé** nul, `tools/reference/README.md`). Les sorties
+  contiennent des textes (propres) : jamais versionnées, jamais en artefact de CI.
+- **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
+  Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,
+  section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
+- **`liturgy-expected-counts.json`** : objets, jamais de tableau (Prettier), comme `expected-counts.json`.
+  Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
+  les touche pas.
+- **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
+  la fusion les complète. Fait le 10 décembre 2026 pour la piste « oracle ».
 - **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,
   vérifié le 3 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier
   `gh pr checks` avant tout merge.

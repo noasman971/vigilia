@@ -559,6 +559,8 @@ registre).
 - Garde « base au schéma 1 » (`pendingR1`) : 0. Elle ne servira qu'à un lot du moteur passé avant P06.
 - Plateformes : nombres et empreintes mesurés sous Windows ; sous Linux (CI), **pas testé**. Jours
   dépendant de la plateforme : aucun noté. S'il en vient, chacun est expliqué ici.
+- Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
+  `07b7dc18…`) : oracle recalculé, identique à l'octet ; `--check` à 0, mêmes nombres (**vérifié**).
 
 ## Contrôles en place
 

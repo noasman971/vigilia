@@ -734,7 +734,8 @@ le rang vient du `[Rank]` du fichier, variante 1960.
      Garde-fou `Date` complété (section 3.7). `CLAUDE.md` (architecture, piège « Perl et
      JavaScript ») et `docs/fidelite.md` donnent le nouvel emplacement du code.
    - Reste, avant la PR 1 : la section de la phase 2 de `CHANGELOG.md`, à écrire à la fusion des
-     pistes parallèles (un seul auteur, pas de conflit entre lots).
+     pistes parallèles (un seul auteur, pas de conflit entre lots). Écrite à la fusion (10 décembre
+     2026), pour P00 à P05 ; P06 l'y complète.
 2. **Renvois de domaine** (lot P04). `horas/Commune/C10b` et `C10n` `[Oratio]` valent `@Sancti/01-01`.
    Pour la messe, DO résout ce renvoi dans `missa` (55 oraisons du prototype). Décision : le constructeur
    **garde** un renvoi dont la cible existe dans les deux domaines avec un texte différent ; le moteur le
@@ -1385,7 +1386,8 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   `prefatio`. Empreintes de l'annexe : 19 inchangées, 16 nouvelles, expliquées dans l'annexe.
   `CLAUDE.md` n'est pas touché dans cette piste (il est partagé avec la piste « moteur ») : les
   commandes `liturgie:oracle` et `test:oracle`, le dossier `.cache/reference/liturgy/oracle/` et les
-  pièges de l'oracle y entrent après la fusion des pistes (P17 au plus tard).
+  pièges de l'oracle y entrent après la fusion des pistes (P17 au plus tard). Fait à la fusion
+  (10 décembre 2026, section 8.9, « Fusion des pistes »).
 
 ### 8.3 Jour comparable et clés
 
@@ -1582,6 +1584,7 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
   main : code 1, puis 0 une fois rétabli.
   `CLAUDE.md` n'est pas touché dans cette piste : `liturgie:comparer`, `liturgy-classifications.json`,
   `liturgy-expected-counts.json` et `.cache/reference/liturgy/` y entrent avec ce que note le lot P01.
+  Fait à la fusion (section 8.9, « Fusion des pistes »).
 - **Corrigé après la relecture adverse de P02** (10 décembre 2026) :
   - oraisons : « v. Orémus. » de DO ramené au jeton `$Oremus`, des deux côtés, strict et aux lignes
     vides près ; plus aucune ligne `_` ni `$Oremus` ôtée (section 8.5) ;
@@ -1678,6 +1681,22 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
   Windows le 10 décembre 2026) : rien n'est sauvé. **Supposé** (non vérifiable hors ligne) : la sortie
   `cache-matched-key` de `actions/cache/restore` v6.1.0 ; si elle manquait, la sauvegarde serait
   tentée à chaque fois, et refusée par un simple avertissement, la clé existant déjà.
+- Fusion des pistes (10 décembre 2026). La piste « oracle » (P01, P02 et leurs corrections) est
+  fusionnée par `git merge --no-ff` dans `feature/phase-2-calendrier-messe`, qui porte P03 à P05.
+  Aucun conflit textuel. Contrôles d'intégration (**vérifié**) :
+  - le garde-fou `max-lines-per-function` de P03 s'applique au code de `tools/reference/src/liturgy`
+    (règle lue par `--print-config`) : 0 dépassement ;
+  - le comparateur n'importe aucune des fonctions déplacées par P03. Il lit la base directement par
+    `node:sqlite` (version, table `temporal_substitutions`, commit, empreinte), avec les mêmes noms de
+    table et de métadonnées que `readCalendarData` de P05. Passer par `openContentDatabase` reste
+    possible (P06 ou P07), sans urgence ;
+  - le lockfile n'a pas changé : `npm install --offline` puis `npm ci --offline` passent ;
+  - CI : le job « Liturgie » construit la base de P04 ; le job « Contenu » lance `test:contenu` de
+    tous les paquets (P05). Rien à changer dans `ci.yml`.
+
+  Mesuré dans le dépôt principal (Windows, 12 processus) : oracle sans cache en 225 s, 97 fichiers
+  identiques à l'octet à ceux de la piste (manifeste compris), puis 0,4 s avec le cache ; `--check`
+  à 0 sur la base de P04 (`07b7dc18…`), nombres mesurés égaux au fichier versionné ; `test:oracle` à 0.
 
 Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
 `contenu:…` créée en phase 1.

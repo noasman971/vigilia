@@ -69,6 +69,7 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
+| `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go |
 
