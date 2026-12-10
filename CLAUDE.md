@@ -16,7 +16,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
 
 État de la phase 2 :
 - Conception faite : ADR 0008 (`docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md`), registre
-  des 54 décisions de rubriques (`docs/decisions-rubriques.md`), `docs/calendrier.md`. Lot P00 committé.
+  des décisions de rubriques (`docs/decisions-rubriques.md` : 54 entrées au lot P00, 55 depuis la
+  correction de P07), `docs/calendrier.md`. Lot P00 committé.
 - Plan de travail en 18 lots (P00 à P17, trois PR) : `.cache/phase-2/design/plan.md` (hors Git ; copie
   des notes de compréhension dans `.cache/phase-2/understand/`). Si ce dossier manque, l'ADR 0008 et le
   registre suffisent à reprendre.
@@ -365,7 +366,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Rubriques de la phase 2 : registre `docs/decisions-rubriques.md` (seul à faire foi) et ADR 0008,
   « Points laissés au propriétaire ». Valider **point par point** les 28 lectures `provisional`
   (d'abord les 17 réglées sur une autre option que `do`, dont 3 sans effet en 2020-2050 en phase 2) ;
-  répondre aux 26 questions `pending` (réglage `do` en attendant) ; Q-E1 : édition latine du Code
+  répondre aux 27 questions `pending` (réglage `do` en attendant ; la 27e, `monthWeeksOctoberNovember`,
+  semaines omises en octobre et en novembre, vient de la relecture de P07) ; Q-E1 : édition latine du Code
   (numéros « à vérifier », n. 109 absent) ; source des normes du jeûne et de l'abstinence (rien dans
   le dépôt, rien à télécharger sans lui) ; relecture humaine de la transcription de l'OCC.
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium

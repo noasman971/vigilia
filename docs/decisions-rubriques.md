@@ -7,8 +7,9 @@ que les deux disent la même chose. Contrat :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
 [calendrier.md](calendrier.md), section « Décisions de rubriques ».
 
-- 54 entrées, préparées à la conception de la phase 2 (2026-12-04), révisées le
-  même jour après une relecture adverse, versionnées au lot P00. Tenu à la main depuis.
+- 55 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
+  une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
+  (`monthWeeksOctoberNovember`, 2026-12-10). Tenu à la main depuis.
 - Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
 - Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
   recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
@@ -33,7 +34,7 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 28 entrées `provisional` (17 réglées sur une autre option que `do`, 11 sur `do`
-parce que le Code y dit la même chose que DO), 26 `pending`, aucune `decided`. Parmi les 17, trois
+parce que le Code y dit la même chose que DO), 27 `pending`, aucune `decided`. Parmi les 17, trois
 ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
 `commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
 `dedicationFeasts` n'a montré aucun effet à ce jour (à mesurer).
@@ -42,9 +43,10 @@ Questions ouvertes (`pending`) : chacune des 16 de la phase 2 a une recommandati
 notes (« Recommandation : … »). 11 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
 et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
 `saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
-(confirmer DO, ou l'autre lecture). Les 10 entrées hors de la phase 2 (phases 3 et 5, propres
-locaux) reçoivent options et recommandation dans leur phase. Une recommandation ne tranche rien : le
-réglage reste `do` et l'état `pending` jusqu'à la réponse du propriétaire.
+(confirmer DO, ou l'autre lecture). Les 11 entrées hors de la phase 2 (phases 3 et 5, propres
+locaux) reçoivent options et recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5,
+ajoutée au lot P07) a déjà les siennes. Une recommandation ne tranche rien : le réglage reste `do`
+et l'état `pending` jusqu'à la réponse du propriétaire.
 
 Le propriétaire valide **point par point**, jamais en bloc : une entrée ne passe à `decided` que sur
 une réponse qui la nomme.
@@ -187,6 +189,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`firstClassOctaveDaysConcurrence`](#firstclassoctavedaysconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
 | [`allSoulsFirstVespers`](#allsoulsfirstvespers) | `disagreement` | `5` | `do` | `pending` | — |
 | [`immaculateConceptionVespers`](#immaculateconceptionvespers) | `disagreement` | `5` | `do` | `pending` | — |
+| [`monthWeeksOctoberNovember`](#monthweeksoctobernovember) | `disagreement` | `5` | `do` | `pending` | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | `display` | `3` | `do` | `pending` | — |
 | [`sungMassCommemorations`](#sungmasscommemorations) | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | `disagreement` | `local` | `do` | `pending` | — |
@@ -1368,6 +1371,29 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Dates : 2025-12-07
 - `disagreesOn` : `null`
 - Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### monthWeeksOctoberNovember
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises quand le mois n'a pas place pour toutes ?
+- Règles citées : CR n. 19 ; CR n. 225
+- Comportement de DO : En 1960, octobre perd sa IIIe semaine quand son premier dimanche tombe du 4 au 7. Novembre se compte à rebours depuis l'Avent : il perd sa IIe semaine, et aussi sa Ire quand il n'a que trois dimanches avant l'Avent (le premier dimanche de novembre 2022 est celui de la IIIe semaine).
+- Lignes de DO : `Date` l. 230-244
+- Lecture des rubriques : Les semaines d'un mois se comptent depuis son premier dimanche, celui du 1er au 7 (n. 19) ; les leçons d'août à novembre qu'empêche le premier dimanche du mois suivant ou le Ier dimanche de l'Avent sont omises (n. 225) : ce sont les dernières semaines. À relire : le propre du temps du bréviaire peut porter une rubrique particulière pour octobre et novembre.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Semaines de DO (octobre sans IIIe semaine, novembre compté depuis l'Avent)
+  - `last-weeks-omitted` : Semaines comptées depuis le premier dimanche, dernières omises
+    - Règles : CR n. 19 ; CR n. 225
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (889)
+  - Note : Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre (clé title, informative).
+- `disagreesOn` : `null`
+- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026). Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`) ; le point de décision se branche en phase 5 (leçons de Matines) ; d'ici là, le titre suit l'option `do`. La messe n'est pas touchée (`missa/Latin/Tempora` n'a que les Quatre-Temps de septembre). Novembre n'a que trois dimanches avant l'Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Question au propriétaire : do (semaines de DO) ou last-weeks-omitted (n. 19 et 225 à la lettre). Recommandation : do, jusqu'à la lecture du propre du temps du bréviaire de référence. Les commentaires de DO (`Date` l. 230-241) décrivent un schéma propre aux rubriques de 1960, qui viendrait de rubriques particulières du bréviaire (supposé, non vérifié). Si ce propre n'en porte aucune : last-weeks-omitted.
 
 ## Affichage (phase 3)
 

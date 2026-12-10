@@ -575,6 +575,15 @@ registre).
   Contrôle à part, par un script jetable : la semaine du mois (`computeMonthWeek`) égale au suffixe
   de la ligne de rang de DO (« III. Septembris ») sur 2 333 lignes de l'oracle (office et messe, août
   à novembre, gagnant du temporal) ; les 31 Pâques égales au jour `Pasc0-0` de l'oracle (**vérifié**).
+- Correction de P07 (10 décembre 2026) : Pâques n'est plus un port de `geteaster` (module CPAN de
+  licence non vérifiée) mais l'algorithme « anonyme » grégorien. Un script jetable a appelé
+  `geteaster` dans la copie (Perl de Git, `DivinumOfficium::Date`) pour chaque année de 1583 à 4099 :
+  2 517 années, 0 différence avec `computeEasterDate` (**vérifié**). La clé `temporal` est restée à
+  0 écart (`liturgie:comparer -- --check`, **vérifié**). Semaines d'octobre et de novembre : l'option
+  `do` de `computeMonthWeek` est celle comparée plus haut ; l'autre (`last-weeks-omitted`, décision
+  `monthWeeksOctoberNovember`, phase 5) s'en écarte sur 889 jours de 2020-2050 (test sans base). Un
+  écart dû à cette option sera attribué à la décision quand son point sera branché (phase 5), jamais
+  classé.
 
 ## Contrôles en place
 
