@@ -131,7 +131,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   (`policies.ts`).
 - `packages/liturgy-engine/src/rubric-decisions/decision-points-pending.ts` : entrées de la phase 2
   dont le point de décision (`applyDecision`) n'est pas encore écrit. Tant qu'une entrée y figure, son
-  réglage n'a pas d'effet et la comparaison la dit « non mesurée ».
+  réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la comparaison la dit « non mesurée »
+  (27 des 43 au lot P08 ; les 16 autres, confirmations et entrées à une option, n'apparaissent pas au
+  rapport).
 - Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et

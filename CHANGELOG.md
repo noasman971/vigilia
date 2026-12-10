@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P06). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P06, P08). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté

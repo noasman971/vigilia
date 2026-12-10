@@ -1389,8 +1389,10 @@ Attribution :
     - catégorie `owner-decision` si une des décisions de l'écart n'est pas `decided`,
       `documented-choice` si toutes le sont ;
     - `decisionDisagreements` ne garde que les décisions à `disagreesOn` non nul dont le point est
-      écrit (0 si elles n'ont pas divergé). Les autres sont « non mesurées » : listées au rapport, pas
-      dans le fichier, sans échec. Au lot P08 : 27 non mesurées, `decisionDisagreements` vide ;
+      écrit (0 si elles n'ont pas divergé). Les autres à `disagreesOn` non nul sont « non mesurées » :
+      listées au rapport, pas dans le fichier, sans échec. Les confirmations et les entrées à une
+      option (`disagreesOn` nul) n'y figurent pas. Au lot P08 : 27 non mesurées sur les 43 entrées de
+      `DECISION_POINTS_PENDING`, `decisionDisagreements` vide ;
     - `--check` échoue aussi sur une trace d'une décision inconnue, d'une option inconnue, d'une
       décision sans point écrit (la retirer de `DECISION_POINTS_PENDING`), ou d'une option autre que
       celle de la passe (`do` en fidélité, réglage courant sous `current`) ; sur une confirmation qui

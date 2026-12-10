@@ -3,9 +3,11 @@
  * phase 2, lot P08, étape 4). Chaque lot retire les siennes quand il écrit leur point
  * (`applyDecision`) ; la liste doit être vide à la fin du lot P15.
  *
- * Tant qu'une décision y figure, la comparaison la note « non mesurée », sans échec ; si le moteur la
- * consulte quand même, la comparaison échoue (il faut la retirer d'ici). Une fois retirée, ses jours
- * de désaccord sont contrôlés (`disagreesOn`), et le méta-test de fichiers exige son test sans base
+ * Tant qu'une décision y figure, son réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la
+ * comparaison la note « non mesurée », sans échec (les confirmations et les entrées à une option,
+ * `disagreesOn` nul, n'apparaissent pas au rapport). Si le moteur la consulte quand même, la
+ * comparaison échoue (il faut la retirer d'ici). Une fois retirée, ses jours de désaccord sont
+ * contrôlés (`disagreesOn`), et le méta-test de fichiers exige son test sans base
  * (`packages/liturgy-engine/test/rubric-decisions/<id>.test.ts`).
  *
  * Les entrées hors de la phase 2 (phases 3 et 5, hors phase, propres locaux) n'y sont pas : elles n'ont

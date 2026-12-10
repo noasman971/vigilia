@@ -4,8 +4,9 @@
  * depuis le registre du moteur (`ENGINE_DECISION_REGISTER`) ; les tests en passent une factice.
  *
  * Un point de décision est « écrit » quand la décision est de la phase 2 et n'est plus dans
- * `DECISION_POINTS_PENDING` (lot P08, étape 4). Avant, la décision est « non mesurée » : elle n'entre
- * pas dans `decisionDisagreements`, et une trace d'elle est une erreur (retirer l'entrée de la liste).
+ * `DECISION_POINTS_PENDING` (lot P08, étape 4). Avant, elle n'entre pas dans `decisionDisagreements`
+ * (« non mesurée » si son `disagreesOn` n'est pas nul), et une trace d'elle est une erreur (retirer
+ * l'entrée de la liste).
  */
 import {
   RUBRIC_DECISIONS,
