@@ -3,7 +3,7 @@
 // THIRD_PARTY_LICENSES.md.
 /**
  * Nom de la semaine liturgique d'un jour, et clé du temporal (ADR 0008, sections 5.1 et 8.3 ;
- * `docs/calendrier.md`, « Temps et semaines »). Lignes relues le 10 décembre 2026 dans la copie
+ * `docs/calendrier.md`, « Semaines : noms de DO »). Lignes relues le 10 décembre 2026 dans la copie
  * (commit `12159e71…`). Seul le jour même est porté : le paramètre « lendemain » de `getweek`
  * (`$tomorrow`, Vêpres et Complies) relève de la concurrence, en phase 5.
  */
