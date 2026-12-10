@@ -7,9 +7,11 @@
  *   est écrit ; les autres sont « non mesurées », sans échec ;
  * - traces : décision ou option inconnue, décision sans point de décision écrit, option autre que celle
  *   de la politique de la passe (`do` pour la fidélité, réglage courant pour `current`) ;
- * - jours de désaccord : liste exacte pour `dates` (dans l'intervalle comparé, hors des jours ôtés),
- *   jamais de désaccord pour `null`. Pour `measured`, le nombre est contrôlé par les nombres attendus ;
- *   un écart avec le nombre écrit au registre n'est qu'un avertissement (le registre est à relire) ;
+ * - jours de désaccord, sur la passe de fidélité (le registre a été mesuré sur le comportement de DO) :
+ *   liste exacte pour `dates` (dans l'intervalle comparé, hors des jours ôtés), jamais de désaccord
+ *   pour `null` (dans aucune passe). Pour `measured`, le nombre est contrôlé par les nombres attendus ;
+ *   un écart avec le nombre écrit au registre n'est qu'un avertissement (le registre est à relire). Des
+ *   jours différents sous `current` (chemin changé par d'autres réglages) : avertissement ;
  * - `liturgy-classifications.json` : `decisionId` inconnu, `owner-decision` sur une décision prise.
  */
 import {
@@ -77,8 +79,9 @@ export function categorizeDifferences(
  * Nombres de `decisionDisagreements` : une entrée par décision à `disagreesOn` non nul dont le point de
  * décision est écrit (0 si elle n'a pas divergé) ; les autres sont rendues non mesurées.
  * @param view Registre.
- * @param tracesByDate Traces de la passe des réglages.
- * @param attributed Écarts attribués.
+ * @param tracesByDate Traces de la passe de fidélité : jours de désaccord comptés sur le chemin de DO,
+ *   comme le registre (`checkDisagreementDays`).
+ * @param attributed Écarts attribués (passe des réglages).
  */
 export function measureDecisionDisagreements(
   view: DecisionRegisterView,
@@ -179,44 +182,105 @@ function isRegisterRange(scope: DecisionDayScope): boolean {
   );
 }
 
-/** Problèmes et avertissements des jours de désaccord d'une décision dont le point est écrit. */
-function checkDecisionDays(
-  decision: DecisionView,
-  measured: readonly string[],
-  scope: DecisionDayScope,
-): { problems: string[]; warnings: string[] } {
-  const days = decision.disagreesOn;
-  const kept = measured.filter((date) => !scope.excludedDates.has(date));
-  if (days === null) {
-    const problem = `options de ${decision.id} divergentes alors que disagreesOn est null : ${kept.length} jour(s), premier ${kept[0]}`;
-    return { problems: kept.length === 0 ? [] : [problem], warnings: [] };
-  }
-  if (days.kind === 'dates') {
-    const inScope = (date: string) =>
-      date >= scope.first && date <= scope.last && !scope.excludedDates.has(date);
-    return { problems: compareDayLists(decision.id, days.dates.filter(inScope), kept), warnings: [] };
-  }
-  const isComparable = days.expectedCount !== null && isRegisterRange(scope);
-  if (!isComparable || days.expectedCount === kept.length) return { problems: [], warnings: [] };
-  const warning = `${decision.id} : ${kept.length} jour(s) de désaccord mesuré(s), ${days.expectedCount} au registre (disagreesOn, measured) : relire l'entrée`;
-  return { problems: [], warnings: [warning] };
+/** Jours de désaccord d'une décision dans chaque passe (dates triées). */
+type DecisionDaysByPass = { fidelity: readonly string[]; settings: readonly string[] };
+
+function describeDayCount(dates: readonly string[]): string {
+  return dates.length === 0 ? 'aucun' : `${dates.length} jour(s), premier ${dates[0]}`;
+}
+
+/** Problème d'une décision à `disagreesOn: null` : « jamais de divergence » vaut pour les deux passes. */
+function describeNullDisagreement(id: string, byPass: DecisionDaysByPass, scope: DecisionDayScope): string[] {
+  const days = [...new Set([...byPass.fidelity, ...byPass.settings])]
+    .filter((date) => !scope.excludedDates.has(date))
+    .sort();
+  if (days.length === 0) return [];
+  return [`options de ${id} divergentes alors que disagreesOn est null : ${describeDayCount(days)}`];
 }
 
 /**
- * Jours de désaccord de chaque décision dont le point est écrit, face à `disagreesOn`.
+ * Avertissement si les jours de désaccord diffèrent d'une passe à l'autre. Le registre est mesuré sur
+ * le chemin de DO (passe de fidélité) ; sous `current`, les réglages d'autres décisions peuvent changer
+ * le chemin du calcul, donc les jours où celle-ci est consultée ou diverge.
+ */
+function describePassDayDifference(
+  id: string,
+  byPass: DecisionDaysByPass,
+  scope: DecisionDayScope,
+): string[] {
+  const isKept = (date: string) => !scope.excludedDates.has(date);
+  const fidelity = new Set(byPass.fidelity.filter(isKept));
+  const settings = new Set(byPass.settings.filter(isKept));
+  const settingsOnly = [...settings].filter((date) => !fidelity.has(date)).sort();
+  const fidelityOnly = [...fidelity].filter((date) => !settings.has(date)).sort();
+  if (settingsOnly.length === 0 && fidelityOnly.length === 0) return [];
+  return [
+    `${id} : jours de désaccord différents sous current (d'autres réglages changent le chemin) : ` +
+      `current seulement ${describeDayCount(settingsOnly)} ; divinum-officium seulement ${describeDayCount(fidelityOnly)}`,
+  ];
+}
+
+/** Avertissement si le nombre mesuré (passe de fidélité, 2020-2050 entier) diffère du registre. */
+function describeMeasuredCountDifference(
+  decision: DecisionView,
+  expectedCount: number | null,
+  measured: readonly string[],
+  scope: DecisionDayScope,
+): string[] {
+  if (expectedCount === null || !isRegisterRange(scope) || expectedCount === measured.length) return [];
+  return [
+    `${decision.id} : ${measured.length} jour(s) de désaccord mesuré(s), ${expectedCount} au registre (disagreesOn, measured) : relire l'entrée`,
+  ];
+}
+
+/**
+ * Problèmes et avertissements des jours de désaccord d'une décision dont le point est écrit. Le contrôle
+ * se fait sur la passe de fidélité, comme le registre a été mesuré ; la passe des réglages n'ajoute que
+ * des avertissements (sauf pour `disagreesOn: null`, jamais de divergence dans aucune passe).
+ */
+function checkDecisionDays(
+  decision: DecisionView,
+  byPass: DecisionDaysByPass,
+  scope: DecisionDayScope,
+): { problems: string[]; warnings: string[] } {
+  const days = decision.disagreesOn;
+  if (days === null) return { problems: describeNullDisagreement(decision.id, byPass, scope), warnings: [] };
+  const kept = byPass.fidelity.filter((date) => !scope.excludedDates.has(date));
+  const passWarnings = describePassDayDifference(decision.id, byPass, scope);
+  if (days.kind === 'dates') {
+    const inScope = (date: string) =>
+      date >= scope.first && date <= scope.last && !scope.excludedDates.has(date);
+    return {
+      problems: compareDayLists(decision.id, days.dates.filter(inScope), kept),
+      warnings: passWarnings,
+    };
+  }
+  const countWarnings = describeMeasuredCountDifference(decision, days.expectedCount, kept, scope);
+  return { problems: [], warnings: [...countWarnings, ...passWarnings] };
+}
+
+/**
+ * Jours de désaccord de chaque décision dont le point est écrit, face à `disagreesOn`. Contrôlés sur la
+ * passe de fidélité : `disagreesOn` a été établi sur le comportement de DO, et sous `current` les
+ * réglages des autres décisions peuvent changer le chemin du calcul. Un écart entre les deux passes est
+ * un avertissement.
  * @param view Registre.
- * @param tracesByDate Traces de la passe des réglages (`optionsDisagree` ne dépend pas du réglage).
+ * @param passes Traces de la passe de fidélité et de la passe des réglages.
  * @param scope Intervalle comparé et jours ôtés.
  */
 export function checkDisagreementDays(
   view: DecisionRegisterView,
-  tracesByDate: TracesByDate,
+  passes: { fidelity: TracesByDate; settings: TracesByDate },
   scope: DecisionDayScope,
 ): { problems: string[]; warnings: string[] } {
-  const measured = listDisagreeingDates(tracesByDate);
+  const fidelity = listDisagreeingDates(passes.fidelity);
+  const settings = listDisagreeingDates(passes.settings);
   const checks = sortById(view)
     .filter((decision) => decision.hasDecisionPoint)
-    .map((decision) => checkDecisionDays(decision, measured.get(decision.id) ?? [], scope));
+    .map((decision) => {
+      const byPass = { fidelity: fidelity.get(decision.id) ?? [], settings: settings.get(decision.id) ?? [] };
+      return checkDecisionDays(decision, byPass, scope);
+    });
   return {
     problems: checks.flatMap((check) => check.problems),
     warnings: checks.flatMap((check) => check.warnings),

@@ -391,9 +391,11 @@ Vigilia, dans la passe de fidélité est attribué aux décisions du jour dont l
 dont les options divergent (traces `AppliedDecision`). `decision-checks.ts` (lot P08) lit le registre
 du moteur (`decision-register-view.ts`) : catégorie de l'écart (`owner-decision` tant qu'une de ses
 décisions n'est pas prise, `documented-choice` sinon), `decisionDisagreements` (décisions à
-`disagreesOn` non nul dont le point de décision est écrit), décisions « non mesurées » (point pas encore
-écrit, listées au rapport, sans échec), contrôle des jours de `disagreesOn`. Un nombre mesuré qui
-diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
+`disagreesOn` non nul dont le point de décision est écrit), décisions « non mesurées » (`disagreesOn`
+non nul, point pas encore écrit, listées au rapport, sans échec), contrôle des jours de `disagreesOn`.
+Les jours de désaccord se mesurent sur la passe de fidélité, comme le registre (sous `current`, les
+réglages des autres décisions changent le chemin du calcul) ; des jours différents sous `current` sont
+un avertissement. Un nombre mesuré qui diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
 `docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`. `impact-report.ts` : unités où une variante change la valeur de `current`.
 `check-transfer-tables.ts` : lit les 70 tables ; la comparaison au moteur vient au lot P09.
 

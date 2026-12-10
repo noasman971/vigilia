@@ -81,19 +81,34 @@ const DO_WINNERS: Record<string, string> = {
   '2030-01-03': 'Sancti/01-03',
 };
 
-/** Côté Vigilia factice : gagnants par date, autres gagnants sous `current`, traces sous `current`. */
+/**
+ * Côté Vigilia factice : gagnants par date, autres gagnants sous `current`, traces sous `current`.
+ * `fidelityTraces` : traces sous `divinum-officium` (le moteur réel y note aussi ses décisions, option
+ * `do`) ; c'est sur elles que se contrôlent les jours de désaccord.
+ */
 function createFakeSide(
   winners: Record<string, string>,
-  current: { winners?: Record<string, string>; traces?: Record<string, AppliedDecisionTrace[]> } = {},
+  current: {
+    winners?: Record<string, string>;
+    traces?: Record<string, AppliedDecisionTrace[]>;
+    fidelityTraces?: Record<string, AppliedDecisionTrace[]>;
+  } = {},
 ): VigiliaSide {
   // Une option imposée (--decision) ramène ce côté factice aux gagnants de base.
-  const isCurrent = (settings: VigiliaSettings) =>
-    settings.policy === 'current' && Object.keys(settings.overrides).length === 0;
+  const hasPolicyOnly = (settings: VigiliaSettings, policy: RubricPolicyId) =>
+    settings.policy === policy && Object.keys(settings.overrides).length === 0;
+  const isCurrent = (settings: VigiliaSettings) => hasPolicyOnly(settings, 'current');
+  const listTraces = (date: string, settings: VigiliaSettings) =>
+    (isCurrent(settings)
+      ? current.traces?.[date]
+      : hasPolicyOnly(settings, 'divinum-officium')
+        ? current.fidelityTraces?.[date]
+        : undefined) ?? [];
   return {
     description: 'factice',
     computeDay: (date, settings) => ({
       keys: { winner: (isCurrent(settings) ? current.winners?.[date] : undefined) ?? winners[date] ?? null },
-      appliedDecisions: isCurrent(settings) ? (current.traces?.[date] ?? []) : [],
+      appliedDecisions: listTraces(date, settings),
     }),
     planMass: (date) =>
       (date === '2030-01-03' ? [1, 2] : [1]).map((massNumber) => ({
@@ -358,7 +373,12 @@ describe('passe des réglages', () => {
       'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
     ]);
     const trace = { decisionId: 'fictaDecisio', option: 'rubricae', optionsDisagree: true };
-    setup.side = createFakeSide(DO_WINNERS, { ...changed, traces: { '2030-01-01': [trace] } });
+    const fidelityTraces = { '2030-01-01': [{ ...trace, option: 'do' }] };
+    setup.side = createFakeSide(DO_WINNERS, {
+      ...changed,
+      traces: { '2030-01-01': [trace] },
+      fidelityTraces,
+    });
     const check = updateThenCheck(setup);
     expect(check.verdict?.problems).toEqual([]);
     expect(check.verdict?.measured.decisionDisagreements).toEqual({
@@ -367,14 +387,25 @@ describe('passe des réglages', () => {
   });
 });
 
+/** Traces de la passe de fidélité : les mêmes décisions, option `do`. */
+function withDoOption(
+  traces: Record<string, AppliedDecisionTrace[]>,
+): Record<string, AppliedDecisionTrace[]> {
+  return Object.fromEntries(
+    Object.entries(traces).map(([date, list]) => [date, list.map((trace) => ({ ...trace, option: 'do' }))]),
+  );
+}
+
 describe('registre des décisions (lot P08)', () => {
   const CHANGED = { '2030-01-01': 'Sancti/01-09' };
 
+  /** Les mêmes traces dans les deux passes, avec l'option `do` dans la passe de fidélité (moteur réel). */
   function setUpWithTraces(
     traces: Record<string, AppliedDecisionTrace[]>,
     decisions = createFixtureDecisions(),
+    fidelityTraces = withDoOption(traces),
   ) {
-    const side = createFakeSide(DO_WINNERS, { winners: CHANGED, traces });
+    const side = createFakeSide(DO_WINNERS, { winners: CHANGED, traces, fidelityTraces });
     const setup = setUp({ comparedKeys: ['horas.winner'], side });
     setup.decisions = decisions;
     return setup;
@@ -415,15 +446,35 @@ describe('registre des décisions (lot P08)', () => {
     ]);
   });
 
-  it('traces : décision inconnue, sans point de décision, option inattendue, confirmation divergente', () => {
-    const setup = setUpWithTraces({
-      '2030-01-01': [
-        { decisionId: 'ignotaDecisio', option: 'do', optionsDisagree: false },
-        { decisionId: 'expectansDecisio', option: 'do', optionsDisagree: true },
-        { decisionId: 'fictaDecisio', option: 'do', optionsDisagree: true },
-        { decisionId: 'confirmatio', option: 'do', optionsDisagree: true },
-      ],
+  it('jours de désaccord contrôlés sur la passe de fidélité ; un jour propre à current : avertissement', () => {
+    const trace = { decisionId: 'certaDecisio', option: 'rubricae', optionsDisagree: true };
+    const decisions = createFixtureDecisions([CERTA_DECISIO, CONFIRMATIO]);
+    const settingsTraces = { '2030-01-01': [trace], '2030-01-03': [trace] };
+    const fidelityTraces = withDoOption({ '2030-01-01': [trace] });
+    const check = updateThenCheck(setUpWithTraces(settingsTraces, decisions, fidelityTraces));
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.warnings).toContain(
+      "certaDecisio : jours de désaccord différents sous current (d'autres réglages changent le chemin) : current seulement 1 jour(s), premier 2030-01-03 ; divinum-officium seulement aucun",
+    );
+    expect(check.verdict?.measured.decisionDisagreements).toEqual({
+      certaDecisio: { optionsDisagreeDays: 1, attributedDifferences: 1 },
     });
+  });
+
+  it('traces : décision inconnue, sans point de décision, option inattendue, confirmation divergente', () => {
+    // Traces sous current seulement : une confirmation ne diverge dans aucune passe.
+    const setup = setUpWithTraces(
+      {
+        '2030-01-01': [
+          { decisionId: 'ignotaDecisio', option: 'do', optionsDisagree: false },
+          { decisionId: 'expectansDecisio', option: 'do', optionsDisagree: true },
+          { decisionId: 'fictaDecisio', option: 'do', optionsDisagree: true },
+          { decisionId: 'confirmatio', option: 'do', optionsDisagree: true },
+        ],
+      },
+      undefined,
+      {},
+    );
     expect(updateThenCheck(setup).verdict?.problems).toEqual([
       'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
       'décision inconnue dans les traces (passe des réglages) : ignotaDecisio (1 jour(s), premier 2030-01-01)',

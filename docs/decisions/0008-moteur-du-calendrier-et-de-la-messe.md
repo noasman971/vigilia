@@ -1399,6 +1399,13 @@ Attribution :
       prise dans `liturgy-classifications.json` ;
     - `disagreesOn` mesuré : le nombre est contrôlé par `liturgy-expected-counts.json`. S'il diffère du
       nombre écrit au registre (sur 2020-2050 entier), c'est un avertissement : l'entrée est à relire ;
+    - jours de désaccord (contrôle de `disagreesOn`, `optionsDisagreeDays` de
+      `decisionDisagreements`) : mesurés sur la **passe de fidélité** (corrigé après la relecture de
+      P08). Le registre les a établis sur le comportement de DO ; sous `current`, les réglages des
+      autres décisions peuvent changer le chemin du calcul, donc les jours où une décision est
+      consultée ou diverge (`optionsDisagree` ne dépend pas de son propre réglage, mais du chemin).
+      Des jours différents sous `current` : avertissement. Une décision à `disagreesOn: null` ne doit
+      diverger dans aucune passe (échec). Les écarts attribués restent ceux de la passe des réglages ;
     - `--decision id=option` est refusé (code 2) pour une décision ou une option inconnue, et pour une
       décision dont le point n'est pas écrit (l'option n'aurait aucun effet) ;
   - méta-tests : dans le moteur, ceux de la section 7.4, point 3, et les nombres de la section 7.6 ;
@@ -1675,12 +1682,13 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
     `different`, `classified` ;
   - `oracleConsistency.laudesEqualsMass` : 11 273 (section 8.4) ;
   - `decisionDisagreements`, par décision dont `disagreesOn` n'est pas `null` :
-    - le nombre de jours où ses options divergent (`optionsDisagree`, calculé par `applyDecision`, quel
-      que soit le réglage). Si `disagreesOn` est une liste (`kind: 'dates'`), l'ensemble des jours doit
+    - le nombre de jours où ses options divergent (`optionsDisagree`, calculé par `applyDecision`),
+      mesuré sur la passe de fidélité : le chemin du calcul dépend des réglages des autres décisions
+      (section 7.5, lot P08). Si `disagreesOn` est une liste (`kind: 'dates'`), l'ensemble des jours doit
       l'égaler exactement ; s'il est `measured`, le nombre est noté ici et contrôlé ;
     - sous `current`, le nombre d'écarts avec DO (jour et clé) attribués à cette décision ; 0 si son
       réglage est `do` ;
-    - une décision à `disagreesOn: null` ne doit jamais signaler `optionsDisagree` ; `appliesOn` n'est
+    - une décision à `disagreesOn: null` ne doit jamais signaler `optionsDisagree` (dans aucune passe) ; `appliesOn` n'est
       jamais contrôlé ainsi (il est informatif) ;
   - `pendingR1` : nombre d'écarts classés automatiquement quand la base lue est au schéma 1
     (section 4.4) ; 0 exigé dès que la base est au schéma 2, donc dès P06 ;

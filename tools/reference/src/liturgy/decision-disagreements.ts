@@ -17,7 +17,7 @@ export const DIVINUM_OFFICIUM_OPTION = 'do';
 
 /** Nombres d'une décision, au format de `decisionDisagreements`. */
 export type DecisionDisagreementCounts = {
-  /** Jours où ses options divergent (`optionsDisagree`), quel que soit le réglage. */
+  /** Jours où ses options divergent (`optionsDisagree`), sur la passe de fidélité (chemin de DO). */
   optionsDisagreeDays: number;
   /** Écarts avec Divinum Officium (unités) attribués à elle sous `current`. */
   attributedDifferences: number;
@@ -61,9 +61,10 @@ export function attributeSettingsDifferences(
 }
 
 /**
- * Nombres par décision : jours où ses options divergent (toutes les traces de la passe des réglages)
- * et écarts attribués. Vide tant que le moteur ne consulte aucune décision.
- * @param tracesByDate Traces de la passe des réglages, par date.
+ * Nombres par décision : jours où ses options divergent (toutes les traces de la passe donnée ; la
+ * comparaison donne celle de fidélité) et écarts attribués. Vide tant que le moteur ne consulte aucune
+ * décision.
+ * @param tracesByDate Traces d'une passe, par date (passe de fidélité dans la comparaison).
  * @param attributed Écarts attribués.
  */
 export function countDecisionDisagreements(

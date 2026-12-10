@@ -212,7 +212,8 @@ function judgeDecisions(
   passes: { fidelity: PassResult; settings: PassResult },
   attributed: readonly CategorizedDifference[],
 ): { problems: string[]; warnings: string[] } {
-  const days = checkDisagreementDays(input.decisions, passes.settings.tracesByDate, {
+  const traces = { fidelity: passes.fidelity.tracesByDate, settings: passes.settings.tracesByDate };
+  const days = checkDisagreementDays(input.decisions, traces, {
     first: input.expected.range.first,
     last: input.expected.range.last,
     excludedDates: input.excludedDates,
@@ -225,10 +226,7 @@ function judgeDecisions(
       ...unattributed.map(
         (item) => `écart des réglages sans décision (passe current) : ${item.outcome.unit}`,
       ),
-      ...listDecisionTraceProblems(input.decisions, {
-        fidelity: passes.fidelity.tracesByDate,
-        settings: passes.settings.tracesByDate,
-      }),
+      ...listDecisionTraceProblems(input.decisions, traces),
       ...days.problems,
       ...listClassificationDecisionProblems(input.decisions, input.classifications),
     ],
@@ -261,7 +259,8 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
   };
   const fidelity = classifyFidelity(input, passes.fidelity);
   const attributed = attributeSettingsPass(input, passes);
-  const decisions = measureDecisionDisagreements(input.decisions, passes.settings.tracesByDate, attributed);
+  // Jours de désaccord comptés sur la passe de fidélité, comme le registre (checkDisagreementDays).
+  const decisions = measureDecisionDisagreements(input.decisions, passes.fidelity.tracesByDate, attributed);
   const measured = measureCounts(input, passes, fidelity, decisions);
   const mismatches = compareLiturgyExpectedCounts(input.expected, measured);
   const described = describeMismatches(input, mismatches);

@@ -77,11 +77,14 @@ describe('traces face au registre', () => {
 });
 
 describe('jours de désaccord face au registre', () => {
+  const none = new Map<string, AppliedDecisionTrace[]>();
+  const both = (traces: Map<string, AppliedDecisionTrace[]>) => ({ fidelity: traces, settings: traces });
+
   it('liste exacte : jours ôtés et hors de l’intervalle laissés de côté', () => {
     const view = createFixtureDecisions([CERTA_DECISIO]);
     const scope = { first: '2030-01-01', last: '2030-12-31', excludedDates: new Set(['2030-01-01']) };
-    expect(checkDisagreementDays(view, new Map(), scope)).toEqual({ problems: [], warnings: [] });
-    expect(checkDisagreementDays(view, new Map(), { ...scope, excludedDates: new Set() }).problems).toEqual([
+    expect(checkDisagreementDays(view, both(none), scope)).toEqual({ problems: [], warnings: [] });
+    expect(checkDisagreementDays(view, both(none), { ...scope, excludedDates: new Set() }).problems).toEqual([
       'jour de disagreesOn où les options de certaDecisio ne divergent pas : 2030-01-01',
     ]);
   });
@@ -90,14 +93,46 @@ describe('jours de désaccord face au registre', () => {
     const counted = { ...FICTA_DECISIO, disagreesOn: { kind: 'measured', expectedCount: 2 } as const };
     const view = createFixtureDecisions([counted]);
     const traces = new Map([['2030-01-01', [trace('fictaDecisio')]]]);
-    expect(checkDisagreementDays(view, traces, FULL_RANGE)).toEqual({
+    expect(checkDisagreementDays(view, both(traces), FULL_RANGE)).toEqual({
       problems: [],
       warnings: [
         "fictaDecisio : 1 jour(s) de désaccord mesuré(s), 2 au registre (disagreesOn, measured) : relire l'entrée",
       ],
     });
     const partial = { ...FULL_RANGE, first: '2030-01-01', last: '2030-12-31' };
-    expect(checkDisagreementDays(view, traces, partial).warnings).toEqual([]);
+    expect(checkDisagreementDays(view, both(traces), partial).warnings).toEqual([]);
+  });
+
+  it('contrôle sur la passe de fidélité ; jours propres à une passe : avertissement', () => {
+    const view = createFixtureDecisions([CERTA_DECISIO]);
+    const scope = { first: '2030-01-01', last: '2030-12-31', excludedDates: new Set<string>() };
+    const fidelity = new Map([['2030-01-01', [trace('certaDecisio')]]]);
+    const settings = new Map([['2030-01-05', [trace('certaDecisio')]]]);
+    expect(checkDisagreementDays(view, { fidelity, settings }, scope)).toEqual({
+      problems: [],
+      warnings: [
+        "certaDecisio : jours de désaccord différents sous current (d'autres réglages changent le chemin) : current seulement 1 jour(s), premier 2030-01-05 ; divinum-officium seulement 1 jour(s), premier 2030-01-01",
+      ],
+    });
+    expect(checkDisagreementDays(view, { fidelity: settings, settings: fidelity }, scope).problems).toEqual([
+      'jour de disagreesOn où les options de certaDecisio ne divergent pas : 2030-01-01',
+      'jour où les options de certaDecisio divergent, absent de disagreesOn : 2030-01-05',
+    ]);
+  });
+
+  it('disagreesOn null : une divergence dans l’une ou l’autre passe est un problème', () => {
+    const view = createFixtureDecisions([CONFIRMATIO]);
+    const traces = new Map([['2030-01-02', [trace('confirmatio')]]]);
+    const expected = [
+      'options de confirmatio divergentes alors que disagreesOn est null : 1 jour(s), premier 2030-01-02',
+    ];
+    expect(checkDisagreementDays(view, { fidelity: none, settings: traces }, FULL_RANGE).problems).toEqual(
+      expected,
+    );
+    expect(checkDisagreementDays(view, { fidelity: traces, settings: none }, FULL_RANGE).problems).toEqual(
+      expected,
+    );
+    expect(checkDisagreementDays(view, both(traces), FULL_RANGE).problems).toEqual(expected);
   });
 });
 
