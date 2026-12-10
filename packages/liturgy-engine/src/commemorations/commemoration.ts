@@ -1,3 +1,7 @@
+// Jours de l'octave de Noël (`nooctnat`, horascommon.pl l. 2293-2297), conversion et tri des clés à la
+// façon de Perl (`getcc`, missa/propers.pl l. 435-443 ; `oratio`, orationes.pl l. 598, 607), d'après
+// Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+// THIRD_PARTY_LICENSES.md. Les identifiants sont écrits pour Vigilia.
 /**
  * Commémoraisons dites (lot P11 ; ADR 0008, sections 6.2 et 8.4 ; `docs/calendrier.md`,
  * « Commémoraisons (lot P11) ») : identifiants normalisés, construits comme ceux que la comparaison
@@ -111,8 +115,9 @@ export function comparePerlStrings(left: string, right: string): number {
 }
 
 /**
- * Vrai du 1er janvier au 24 décembre (`nooctnat`, `hc` l. 2295-2297) : la limite de 1960 et l'omission
- * des octaves et des dimanches inclus jouent alors ; pas dans l'octave de Noël.
+ * Vrai du 1er janvier au 24 décembre (`nooctnat`, `hc` l. 2295-2297) : l'omission des octaves et des
+ * dimanches inclus joue alors, et, chez DO, la limite de 1960 à la messe (option `do` de
+ * `massCommemorationLimitChoice`) ; pas dans l'octave de Noël.
  * @param date Jour.
  */
 export function isOutsideChristmasOctave(date: { readonly month: number; readonly day: number }): boolean {

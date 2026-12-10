@@ -4,8 +4,8 @@
 /**
  * Ordre et nombre des mémoires dites (lot P11 ; `docs/calendrier.md`, « Commémoraisons (lot P11) ») :
  * DO trie ses clés en chaînes et garde, aux jours de IIe classe ou plus, une seule mémoire (la première
- * par clé à Laudes, la première insérée à la messe) ; à la messe, trois au plus. Points de décision :
- * `seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`,
+ * par clé à Laudes, la première insérée à la messe, sauf du 25 au 31 décembre) ; à la messe, trois au
+ * plus. Points de décision : `seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`,
  * `commemorationCountLowerClasses` (CR n. 111, 113, 114 ; à vérifier). L'issue de chaque option est
  * calculée sans rien noter ; l'étape est notée ensuite.
  */
@@ -30,8 +30,13 @@ export type CommemorationCandidate = {
 /** Ce qui règle la sélection d'un jour. */
 export type CommemorationSelection = {
   readonly domain: TextDomain;
-  /** Limite de 1960 à une mémoire : IIe classe ou plus (à la messe, hors de l'octave de Noël). */
+  /** Limite de 1960 à une mémoire : IIe classe ou plus. */
   readonly isLimitedToOne: boolean;
+  /**
+   * Vrai du 25 au 31 décembre. Lu à la messe seulement : DO n'y applique pas la limite (`nooctnat`,
+   * option `do` de `massCommemorationLimitChoice`) ; l'office l'applique.
+   */
+  readonly isInChristmasOctave: boolean;
   /** Jour de IIIe ou IVe classe (ni IIe classe ni plus, ni férie de rang 4). */
   readonly isLowerClass: boolean;
   readonly decisions: DecisionContext;
@@ -102,7 +107,12 @@ function decideOrder(
   return decided.value;
 }
 
-/** Limite de 1960 à une mémoire (`or` l. 597-601 ; `pr` l. 391-399). CR n. 111b, 111c (à vérifier). */
+/**
+ * Limite de 1960 à une mémoire (`or` l. 591-601 ; `pr` l. 391-399). À la messe, option `do` de
+ * `massCommemorationLimitChoice` : la première insérée, et aucune limite du 25 au 31 décembre (`nooctnat`,
+ * `hc` l. 2295-2297 ; plafond 3, `pr` l. 400) ; option `first-by-order` : la première selon l'ordre,
+ * octave comprise. CR n. 111b, 111c, 113 (à vérifier).
+ */
 function keepOnlyOne(
   insertion: readonly CommemorationCandidate[],
   ordered: readonly CommemorationCandidate[],
@@ -113,19 +123,17 @@ function keepOnlyOne(
     recordStep(recorder, 'commemorations.second-class-limit', { list: describeList(ordered.slice(0, 1)) });
     return ordered.slice(0, 1);
   }
-  const outcomes = { do: () => insertion.slice(0, 1), 'first-by-order': () => ordered.slice(0, 1) };
+  const doKept = insertion.slice(0, selection.isInChristmasOctave ? MASS_CAP : 1);
+  const outcomes = { do: () => doKept, 'first-by-order': () => ordered.slice(0, 1) };
   const decided = decideWithTrace(
     'massCommemorationLimitChoice',
     outcomes,
     selection.decisions,
     describeList,
   );
-  recordStep(
-    recorder,
-    'commemorations.second-class-limit',
-    { list: describeList(decided.value) },
-    decided.decision,
-  );
+  const ruleId =
+    decided.value.length > 1 ? 'commemorations.christmas-octave-mass' : 'commemorations.second-class-limit';
+  recordStep(recorder, ruleId, { list: describeList(decided.value) }, decided.decision);
   return decided.value;
 }
 

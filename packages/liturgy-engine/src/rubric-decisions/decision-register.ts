@@ -1083,28 +1083,36 @@ export const RUBRIC_DECISIONS = [
     kind: 'disagreement',
     phase: 2,
     group: 'commemorations',
-    question: 'Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder ?',
+    question:
+      'Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder, et la limite vaut-elle aussi du 25 au 31 décembre ?',
     rules: [
       { source: 'CR', number: '111b' },
       { source: 'CR', number: '111c' },
       { source: 'CR', number: '113' },
     ],
     options: {
-      do: { label: 'Première insérée', rules: [] },
-      'first-by-order': { label: 'Première selon n. 113', rules: [{ source: 'CR', number: '113' }] },
+      do: { label: 'Première insérée ; pas de limite du 25 au 31 décembre', rules: [] },
+      'first-by-order': {
+        label: 'Première selon n. 113, octave de Noël comprise',
+        rules: [
+          { source: 'CR', number: '111c' },
+          { source: 'CR', number: '113' },
+        ],
+      },
     },
     doOption: 'do',
-    readingOfRubrics: "La première selon l'ordre de n. 113 (comme l'office).",
+    readingOfRubrics:
+      "La première selon l'ordre de n. 113 (comme l'office), du 25 au 31 décembre aussi : n. 111c n'excepte pas l'octave de Noël (n. 109 absent de la traduction, à vérifier).",
     readingIsExplicit: true,
     writtenRubricsOption: 'first-by-order',
     doSource: [
       { file: 'pr', lines: 'l. 391-399' },
-      { file: 'hc', lines: 'l. 2295' },
+      { file: 'hc', lines: 'l. 2295-2297' },
     ],
     appliesOn: {
       kind: 'measured',
       expectedCount: 69,
-      note: 'Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus, hors octave de Noël, à deux candidates au moins.',
+      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
     },
     disagreesOn: {
       kind: 'measured',

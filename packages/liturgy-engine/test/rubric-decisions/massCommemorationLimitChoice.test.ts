@@ -2,10 +2,11 @@
 // 113) : jour de IIe classe à la messe, deux mémoires candidates, une seule admise. Option do : la
 // première insérée (`setcc`) ; option first-by-order : la première selon l'ordre (clés de DO ici). Aucun
 // désaccord en 2020-2050 (mesuré) : saints fictifs (instantané de test), une mémoire simple insérée avant
-// un saint de rang 3 (clé 80 contre 35).
+// un saint de rang 3 (clé 80 contre 35). Du 25 au 31 décembre, l'option do ne limite pas (nooctnat, pr
+// l. 395-399) ; first-by-order limite aussi (n. 111c ne fait pas d'exception ; relecture de P11).
 import { describe, expect, it } from 'vitest';
 import { commemoratedHeaders, computeTestCommemorations } from '../support/commemorations.ts';
-import { describeDayDecision, officeHeaders } from '../support/liturgical-day.ts';
+import { describeDayDecision, listRuleIds, officeHeaders } from '../support/liturgical-day.ts';
 
 const INPUT = {
   headers: [
@@ -41,7 +42,7 @@ describe('massCommemorationLimitChoice', () => {
     expect(describeDayDecision(day, 'massCommemorationLimitChoice')).toEqual([]);
   });
 
-  it('octave de Noël (nooctnat) : pas de limite, non consultée', () => {
+  it('29 décembre, IIe classe, deux candidates : option do sans limite (nooctnat) ; first-by-order : une', () => {
     const input = {
       headers: [
         ...officeHeaders('Tempora/Nat29', 'Die quinta infra octavam;;Semiduplex;;5'),
@@ -54,8 +55,19 @@ describe('massCommemorationLimitChoice', () => {
         file,
       })),
     };
-    const day = computeTestCommemorations('2026-12-29', input, { domain: 'missa' });
-    expect(describeDayDecision(day, 'massCommemorationLimitChoice')).toEqual([]);
-    expect(day.said.length).toBeGreaterThan(1);
+    const fidelity = computeTestCommemorations('2026-12-29', input, { domain: 'missa' });
+    expect(fidelity.day.precedence.winnerFile).toBe('Sancti/12-29');
+    expect(fidelity.said).toEqual(['Sancti/12-29b', 'Sancti/12-29a']);
+    expect(describeDayDecision(fidelity, 'massCommemorationLimitChoice')).toEqual([
+      {
+        option: 'do',
+        outcomes: { do: 'Sancti/12-29a, Sancti/12-29b', 'first-by-order': 'Sancti/12-29b' },
+        optionsDisagree: true,
+      },
+    ]);
+    expect(listRuleIds(fidelity)).toContain('commemorations.christmas-octave-mass');
+    const current = computeTestCommemorations('2026-12-29', input, { domain: 'missa', policy: 'current' });
+    expect(current.said).toEqual(['Sancti/12-29b']);
+    expect(listRuleIds(current)).toContain('commemorations.second-class-limit');
   });
 });

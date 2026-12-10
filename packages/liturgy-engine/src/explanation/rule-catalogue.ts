@@ -214,7 +214,6 @@ const TRANSFER_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
-/** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
 /**
  * Commémoraisons de Laudes et de la messe (lot P11 ; `docs/calendrier.md`, « Commémoraisons (lot
  * P11) »). Paramètres : `list` (identifiants dits, dans l'ordre), `season`, `mass`, `file`.
@@ -254,6 +253,13 @@ const COMMEMORATION_RULES = {
     isDoOnly: false,
     decisionIds: ['massCommemorationLimitChoice'],
   },
+  'commemorations.christmas-octave-mass': {
+    summary: 'Du 25 au 31 décembre, à la messe : DO ne limite pas les mémoires à une ({list}).',
+    citations: [],
+    doSource: [{ file: 'pr', lines: 'l. 391-400' }, ...hc('l. 2295-2297')],
+    isDoOnly: true,
+    decisionIds: ['massCommemorationLimitChoice'],
+  },
   'commemorations.lower-class-count': {
     summary: 'Jour de IIIe ou IVe classe : mémoires gardées ({list}).',
     citations: cr('111d', '114'),
@@ -264,7 +270,10 @@ const COMMEMORATION_RULES = {
   'commemorations.greater-litanies': {
     summary: 'Grandes litanies, à la messe : {list}.',
     citations: cr('80', '81', '108f'),
-    doSource: [{ file: 'pr', lines: 'l. 309-322' }],
+    doSource: [
+      { file: 'pr', lines: 'l. 323' },
+      { file: 'web/www/missa/Latin/Sancti/04-25.txt', lines: 'l. 28, 56, 68' },
+    ],
     isDoOnly: false,
     decisionIds: ['rogationsGreaterLitanies'],
   },
@@ -284,6 +293,7 @@ const COMMEMORATION_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
+/** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
 const CALENDAR_RULES = {
   'calendar.leap-year-sanctoral-key': {
     summary: 'Année bissextile : le 24 février est doublé, S. Matthias le 25 (clé {key}).',

@@ -2,7 +2,8 @@
 // 2020-2050, Laudes et messe 1 : égaux à appliesOn du registre (« dates » : mêmes jours, réunion des deux ;
 // « measured » : expectedCount, nombre de jours de la réunion, sous la politique de fidélité seulement).
 // Répartition des mémoires de Laudes (0, 1, 2) : celle de l'oracle (lot P11). Chaque modèle de phrase des
-// étapes notées reçoit ses paramètres. Exige content/build/public.sqlite (npm run test:contenu).
+// étapes notées reçoit ses paramètres. Grandes litanies d'un dimanche de IIe classe (relecture de P11).
+// Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -127,4 +128,14 @@ describe('jours de consultation des décisions des commémoraisons, 2020-2050 (L
     },
     120_000,
   );
+});
+
+describe('grandes litanies un dimanche de IIe classe (rogationsGreaterLitanies, option privileged)', () => {
+  test('2021-04-25, messe 1 : S. Marc commémoré sous do ; litanies seules sous current', () => {
+    const date = convertDayOfYearToDate(2021, 115);
+    expect(formatCivilDate(date)).toBe('2021-04-25');
+    const ids = ([, settings]: (typeof SETTINGS)[number]) =>
+      computeCommemorationDay(date, 'missa', settings).said.map((item) => item.id);
+    expect(SETTINGS.map(ids)).toEqual([['Sancti/04-25'], ['litaniae-majores']]);
+  });
 });

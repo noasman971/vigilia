@@ -19,6 +19,7 @@ import {
   identifyCommemoratedOffice,
   identifyEmbeddedCommemoration,
   identifyVigil,
+  isOutsideChristmasOctave,
   type Commemoration,
 } from './commemoration.ts';
 import { createCommemorationCandidate } from './commemoration-candidate.ts';
@@ -150,6 +151,7 @@ export function computeLaudesCommemorations(
   const selection = {
     domain: 'horas' as const,
     isLimitedToOne: isLimited,
+    isInChristmasOctave: !isOutsideChristmasOctave(laudes.input.date),
     isLowerClass: !isLimited,
     decisions,
   };

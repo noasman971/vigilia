@@ -7,9 +7,13 @@
  * des pièces et donne une clé à chacune. Le moteur ne lit que l'instantané du calendrier : un renvoi
  * `@Fichier:…Oratio…` devient le titre que DO lui donne (« !Commemoratio » et l'[Officium] du fichier,
  * si aucune ligne ne le précède), suivi de lignes neutres à la place de l'antienne, du verset et de
- * l'oraison ; un renvoi à une autre section garde sa ligne (seuls des propres de Passau en ont, hors du
- * calendrier général). Les tests de DO portent sur ces titres : **supposé** suffisant, mesuré sur
- * 2020-2050 par la comparaison.
+ * l'oraison. Un renvoi à une section `…Commemoratio…` en lit le texte, sans les replis de DO (`$ita`,
+ * `$ita $ind`, l. 997-1002) ni son filtre des octaves déjà dites (`$octavam`, l. 1005-1020). Un renvoi
+ * à toute autre section (`Octava`, `Nocturn 1 Versum`…) devient la ligne « <fichier> <élément> missing »,
+ * que DO n'écrit que si la section manque (l. 1136-1139) : ses titres sont perdus. Seuls des offices
+ * d'autres rubriques (tridentines, Divino Afflatu, cisterciennes) et les propres de Passau ont de tels
+ * renvois (relevé de la relecture de P11) : sans effet mesuré en 1960 (comparaison à 0 écart). Les tests
+ * de DO portent sur ces titres : **supposé** suffisant, mesuré sur 2020-2050 par la comparaison.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { readHeaderSection } from '../data/office-header.ts';

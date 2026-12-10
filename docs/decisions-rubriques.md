@@ -713,7 +713,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
 - `disagreesOn` : `measured` (0)
   - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; les deux listes désignent les mêmes mémoires en 2020-2050.
-- Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. À revoir avec la mesure du lot P15 (environ 26 jours).
+- Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. Mesure du lot P11 (2020-2050) : 203 jours consultés, 0 de désaccord (voir appliesOn et disagreesOn) ; l'estimation du lot P00 (environ 26 jours) est remplacée.
 
 ## Commémoraisons (phase 2)
 
@@ -770,7 +770,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Chaque 25 avril (mardi de Pâques si Pâques ou le lundi de Pâques tombe le 25).
 - `disagreesOn` : `dates` (8)
   - Dates : 2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25
-- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement) Option `privileged` telle que codée au lot P11 : mémoire seule aux jours de IIe classe et plus (les 8 jours de désaccord sont tous de rang 5 à 7) ; aux jours de IIIe et IVe classe, en tête des autres mémoires (ordre supposé, CR n. 113, aucun cas en 2020-2050 : les 23 autres jours, S. Marc gagne et sa messe inclut la mémoire). À valider avec la décision.
+- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement). Option `privileged` telle que codée au lot P11 : mémoire seule aux jours de IIe classe et plus (les 8 jours de désaccord sont tous de rang 5 à 7) ; aux jours de IIIe et IVe classe, en tête des autres mémoires (ordre supposé, CR n. 113, aucun cas en 2020-2050 : les 23 autres jours, S. Marc gagne et sa messe inclut la mémoire). À valider avec la décision.
 
 ### papalCoronationAnniversary
 
@@ -860,24 +860,24 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Sorte : `disagreement`
 - Phase : `2`
 - Groupe : `commemorations`
-- Question : Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder ?
+- Question : Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder, et la limite vaut-elle aussi du 25 au 31 décembre ?
 - Règles citées : CR n. 111b ; CR n. 111c ; CR n. 113
-- Comportement de DO : La première insérée reste (sauf du 25 au 31 décembre, nooctnat).
-- Lignes de DO : `pr` l. 391-399 ; `hc` l. 2295
-- Lecture des rubriques : La première selon l'ordre de n. 113 (comme l'office).
+- Comportement de DO : La première insérée reste ; du 25 au 31 décembre, aucune limite (nooctnat), trois mémoires au plus (pr l. 400).
+- Lignes de DO : `pr` l. 391-399 ; `hc` l. 2295-2297
+- Lecture des rubriques : La première selon l'ordre de n. 113 (comme l'office), du 25 au 31 décembre aussi : n. 111c n'excepte pas l'octave de Noël (n. 109 absent de la traduction, à vérifier).
 - `readingIsExplicit` : `true`
 - Options :
-  - `do` : Première insérée
-  - `first-by-order` : Première selon n. 113
-    - Règles : CR n. 113
+  - `do` : Première insérée ; pas de limite du 25 au 31 décembre
+  - `first-by-order` : Première selon n. 113, octave de Noël comprise
+    - Règles : CR n. 111c ; CR n. 113
 - `writtenRubricsOption` : `first-by-order`
 - Réglage courant : `first-by-order`
 - État : `provisional` (provisoire, à valider par le propriétaire)
 - `appliesOn` : `measured` (69)
-  - Note : Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus, hors octave de Noël, à deux candidates au moins.
+  - Note : Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.
 - `disagreesOn` : `measured` (0)
   - Note : Mesuré au lot P11 : 0 jour (messe 1) ; la première insérée est aussi la première selon l'ordre.
-- Notes : —
+- Notes : Relecture de P11 (10 décembre 2026) : la dispense de l'octave de Noël (nooctnat) était codée sous les deux options sans être écrite ; elle n'est plus gardée que sous do. L'office ne l'a pas chez DO (or l. 591-601). Sans effet en 2020-2050 (aucun jour de l'octave n'a deux mémoires candidates à la messe ; 2020-2200 sous current, mesure de la relecture). À valider avec la décision.
 
 ## Messe (phase 2)
 

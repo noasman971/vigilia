@@ -35,7 +35,7 @@ import { computeSetccKey } from './setcc-key.ts';
 /** Jour de la messe : celui de `oratio`, et les mémoires insérées jusqu'ici. */
 type MassDay = CommemorationDay & { readonly isMissionSunday: boolean; readonly inserted: Commemoration[] };
 
-/** Gagnant de la messe n : `…m<n>` s'il existe dans `missa` (l. 1756-1760). */
+/** Gagnant de la messe n : `…m<n>` s'il existe dans `missa` (`hc` l. 1756-1760). */
 function findMassWinner(winner: FileId | null, massNumber: number, data: CalendarData): FileId | null {
   if (winner === null) return null;
   const variant = `${winner}m${massNumber}`;
@@ -67,7 +67,7 @@ function describeMassDay(
   };
 }
 
-/** Code 2 : un fichier de la liste (l. 309-322). */
+/** Code 2 : un fichier de la liste (l. 293-309). */
 function insertCommemoratedOffice(file: FileId, day: MassDay): void {
   const headers = readOfficeHeaders(day.input.data, day.input.domain, file, day.input.conditions);
   const line = headers?.rank?.line ?? '';
@@ -78,7 +78,7 @@ function insertCommemoratedOffice(file: FileId, day: MassDay): void {
   day.inserted.push({ id: identifyCommemoratedOffice(file), file, origin: 'commemorated-office', key });
 }
 
-/** Mémoire incluse `[Commemoratio Oratio]` refusée par `commemoratio` (l. 495-506). */
+/** Mémoire incluse `[Commemoratio Oratio]` refusée par `commemoratio` (l. 492-502). */
 function isEmbeddedTextRefused(item: FileId, text: string, day: MassDay): boolean {
   if (/!.*?(Octav|Dominica)/i.test(text) && !/Octav.*?Nativ/i.test(text)) return true;
   const isVigil = /!.*?Vigil/i.test(text);
@@ -103,7 +103,7 @@ function insertEmbedded(item: FileId, code: number, id: string, day: MassDay): v
   day.inserted.push({ id, file: item, origin: 'embedded', key });
 }
 
-/** Codes 10 et 22 (l. 324-341), après les fichiers de la liste. */
+/** Codes 10 et 22 (l. 311-333), après les fichiers de la liste. */
 function insertWinnerEmbedded(
   day: MassDay,
   precedence: DayInDomain['precedence'],
@@ -158,8 +158,13 @@ export function computeMassCommemorations(
   const candidates = listMassCandidates(day, mass);
   const winnerValue = mass.winnerRank?.rank ?? 0;
   const isSecondClass = winnerValue >= 5 || (mass.isFeriaDayName && winnerValue >= 4);
-  const isLimitedToOne = isSecondClass && isOutsideChristmasOctave(mass.input.date);
-  const selection = { domain: 'missa' as const, isLimitedToOne, isLowerClass: !isSecondClass, decisions };
+  const selection = {
+    domain: 'missa' as const,
+    isLimitedToOne: isSecondClass,
+    isInChristmasOctave: !isOutsideChristmasOctave(mass.input.date),
+    isLowerClass: !isSecondClass,
+    decisions,
+  };
   const said = decideGreaterLitanies(selectCommemorations(candidates, selection), isSecondClass, mass.input);
   const list = said.map((item) => item.id).join(', ');
   if (said.length > 0) recordStep(decisions.recorder, 'commemorations.mass-list', { mass: massNumber, list });
