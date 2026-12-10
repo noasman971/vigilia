@@ -1,0 +1,185 @@
+// Jour comparable, clés d'unité, comparaison clé par clé et propres (ADR 0008, sections 8.3 et 8.6).
+import { describe, expect, it } from 'vitest';
+import {
+  KEY_FAMILIES,
+  describeUnitKey,
+  isInformativeFamily,
+  isTextFamily,
+  readUnitKey,
+  toComparableMass,
+  toComparableOffice,
+  toComparableProperTexts,
+  type ComparableDay,
+  type KeyFamily,
+} from '../../src/liturgy/comparable-day.ts';
+import { collectReferenceValues, compareSideValues } from '../../src/liturgy/compare-days.ts';
+import { compareProperTexts } from '../../src/liturgy/compare-propers.ts';
+import type { SideValues } from '../../src/liturgy/vigilia-side.ts';
+import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
+
+describe('clés d’unité', () => {
+  it('écrit et relit l’office, une messe et une section des propres', () => {
+    const office = describeUnitKey({ date: '2030-05-01', domain: 'horas', massNumber: null }, 'horas.winner');
+    const mass = describeUnitKey({ date: '2030-05-01', domain: 'missa', massNumber: 2 }, 'missa.gloria');
+    const proper = describeUnitKey(
+      { date: '2030-05-01', domain: 'missa', massNumber: 1 },
+      'missa.propers.Introitus',
+    );
+    expect([office, mass, proper]).toEqual([
+      '2030-05-01|horas|winner',
+      '2030-05-01|missa:2|gloria',
+      '2030-05-01|missa:1|propers.Introitus',
+    ]);
+    expect(readUnitKey(proper)).toEqual({ date: '2030-05-01', family: 'missa.propers.Introitus' });
+  });
+
+  it('refuse une unité mal formée ou une clé inconnue', () => {
+    for (const unit of [
+      '2030-05-01|horas|gloria',
+      '2030-05-01|missa|winner',
+      '2030-05-01|missa:0|winner',
+      'x',
+    ]) {
+      expect(readUnitKey(unit)).toBeNull();
+    }
+  });
+
+  it('compte 33 familles : 8 de l’office, 15 de la messe, 10 sections des propres', () => {
+    expect(KEY_FAMILIES).toHaveLength(33);
+    expect(KEY_FAMILIES.filter(isTextFamily)).toHaveLength(10);
+    expect(KEY_FAMILIES.filter(isInformativeFamily)).toEqual([
+      'horas.rank',
+      'horas.title',
+      'missa.rank',
+      'missa.title',
+    ]);
+  });
+});
+
+describe('toComparable…', () => {
+  it('normalise l’office : gagnant, classe, couleur, commémoraisons', () => {
+    const office = toComparableOffice(
+      createOfficeLine('2030-05-01', {
+        winner: 'Latin/Sancti/99-01.txt',
+        color: 'black',
+        commemorations: [{ key: '1', source: 'getcommemoratio:Tempora/PentEpi4-0.txt' }],
+      }),
+    );
+    expect(office).toMatchObject({
+      winner: 'Sancti/99-01',
+      classNumber: 2,
+      classLabel: 'II. classis',
+      color: 'white',
+      laudesCommemorations: ['Tempora/Epi4-0'],
+    });
+  });
+
+  it('normalise la messe ; le gagnant garde son suffixe de formulaire', () => {
+    const mass = toComparableMass(
+      createMassLine('2030-05-01', { winner: 'Sancti/99-01m1.txt', color: 'purple' }),
+    );
+    expect(mass).toMatchObject({
+      winner: 'Sancti/99-01m1',
+      color: 'violet',
+      commemorations: ['Sancti/99-01t'],
+    });
+  });
+
+  it('garde les 10 sections comparées, null compris, et ignore les autres', () => {
+    const texts = toComparableProperTexts([
+      createProperLine('2030-05-01', { text: 'Textus.  \n\n\n' }),
+      createProperLine('2030-05-01', { section: 'Communio', text: null }),
+      createProperLine('2030-05-01', { section: 'Communicantes', text: 'Alter.' }),
+    ]);
+    expect(texts).toEqual({ Introitus: 'Textus.\n', Communio: null });
+  });
+});
+
+// Les lignes factices de P01 ont la couleur « white », que Divinum Officium n'écrit jamais : on la remplace.
+function createDay(): ComparableDay {
+  return {
+    date: '2030-05-01',
+    office: toComparableOffice(createOfficeLine('2030-05-01', { color: 'red' })),
+    masses: new Map([[1, toComparableMass(createMassLine('2030-05-01', { color: 'red' }))]]),
+    propers: new Map([[1, toComparableProperTexts([createProperLine('2030-05-01')])]]),
+  };
+}
+
+function toSideValues(entries: Array<[string, KeyFamily, string | null]>): SideValues {
+  return new Map(entries.map(([unit, family, value]) => [unit, { family, value }]));
+}
+
+describe('collectReferenceValues', () => {
+  it('ne prend que les familles actives ; une section absente vaut null', () => {
+    const values = collectReferenceValues(
+      createDay(),
+      new Set<KeyFamily>(['horas.winner', 'missa.propers.Introitus', 'missa.propers.Lectio']),
+    );
+    expect([...values.keys()]).toEqual([
+      '2030-05-01|horas|winner',
+      '2030-05-01|missa:1|propers.Introitus',
+      '2030-05-01|missa:1|propers.Lectio',
+    ]);
+    expect(values.get('2030-05-01|missa:1|propers.Lectio')?.value).toBeNull();
+  });
+
+  it('rend une table vide sans clé active', () => {
+    expect(collectReferenceValues(createDay(), new Set()).size).toBe(0);
+  });
+});
+
+describe('compareSideValues', () => {
+  it('identique, différent, et valeur d’un seul côté', () => {
+    const reference = toSideValues([
+      ['d|horas|winner', 'horas.winner', 'Sancti/99-01'],
+      ['d|horas|title', 'horas.title', 'Titulus'],
+    ]);
+    const vigilia = toSideValues([
+      ['d|horas|winner', 'horas.winner', 'Sancti/99-01'],
+      ['d|horas|title', 'horas.title', 'Alius'],
+      ['d|missa:2|winner', 'missa.winner', 'Sancti/99-02'],
+    ]);
+    const statuses = compareSideValues(reference, vigilia).map((outcome) => [outcome.unit, outcome.status]);
+    expect(statuses).toEqual([
+      ['d|horas|title', 'different'],
+      ['d|horas|winner', 'identical'],
+      ['d|missa:2|winner', 'different'],
+    ]);
+  });
+
+  it('compare les listes élément par élément', () => {
+    const reference: SideValues = new Map([
+      ['u', { family: 'horas.laudesCommemorations', value: ['A/1', 'B/2'] }],
+    ]);
+    const same: SideValues = new Map([
+      ['u', { family: 'horas.laudesCommemorations', value: ['A/1', 'B/2'] }],
+    ]);
+    const order: SideValues = new Map([
+      ['u', { family: 'horas.laudesCommemorations', value: ['B/2', 'A/1'] }],
+    ]);
+    expect(compareSideValues(reference, same)[0]?.status).toBe('identical');
+    expect(compareSideValues(reference, order)[0]?.status).toBe('different');
+  });
+});
+
+describe('compareProperTexts', () => {
+  it('égalité stricte, puis aux lignes vides près', () => {
+    expect(compareProperTexts('Introitus', 'Textus.\n', 'Textus.\n')).toBe('identical');
+    expect(compareProperTexts('Introitus', 'Textus.\n\nAlter.\n', 'Textus.\nAlter.\n')).toBe(
+      'identicalModuloBlankLines',
+    );
+    expect(compareProperTexts('Introitus', 'Textus.\n', 'Alter.\n')).toBe('different');
+  });
+
+  it('null des deux côtés est identique ; d’un seul côté, différent', () => {
+    expect(compareProperTexts('Communio', null, null)).toBe('identical');
+    expect(compareProperTexts('Communio', 'Textus.\n', null)).toBe('different');
+  });
+
+  it('oraison : « _ » et « $Oremus » ne comptent pas', () => {
+    expect(compareProperTexts('Oratio', '$Oremus\nTextus.\n_\n', 'Textus.\n')).toBe(
+      'identicalModuloBlankLines',
+    );
+    expect(compareProperTexts('Introitus', '$Oremus\nTextus.\n', 'Textus.\n')).toBe('different');
+  });
+});

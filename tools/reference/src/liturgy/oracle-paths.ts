@@ -1,5 +1,6 @@
 /**
- * Chemins de l'oracle du calendrier et de la messe (ADR 0008, sections 8.1 et 8.2).
+ * Chemins de l'oracle du calendrier et de la messe, et de la comparaison liturgique (ADR 0008,
+ * sections 8.1, 8.2 et 8.7).
  *
  * Les sorties contiennent des textes : elles restent sous `.cache/reference/liturgy/oracle/`, jamais
  * versionnées, jamais en artefact de CI.
@@ -47,3 +48,19 @@ export const TEMPORAL_SUBSTITUTIONS_FILE_NAME = 'temporal-substitutions-1960.jso
 export function describeOracleOutputFileName(kind: OracleOutputKind, year: number): string {
   return `${kind}-${year}.jsonl`;
 }
+
+/** Classement des écarts de la comparaison liturgique, versionné (ADR 0008, section 8.7). */
+export const LITURGY_CLASSIFICATIONS_PATH = fileURLToPath(
+  new URL('../../liturgy-classifications.json', import.meta.url),
+);
+
+/** Nombres attendus de la comparaison liturgique, versionnés, sans texte (ADR 0008, section 8.7). */
+export const LITURGY_EXPECTED_COUNTS_PATH = fileURLToPath(
+  new URL('../../liturgy-expected-counts.json', import.meta.url),
+);
+
+/** Rapports de la comparaison liturgique (ils contiennent des textes : jamais versionnés). */
+export const DEFAULT_LITURGY_REPORT_DIRECTORY = join(REFERENCE_CACHE_DIRECTORY, 'liturgy');
+
+/** Sous-dossier des rapports d'impact (`--decision`, `--policy`). */
+export const LITURGY_IMPACT_DIRECTORY_NAME = 'impact';

@@ -104,11 +104,11 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 | Composition des propres depuis la base | Introitus, Offertorium, Prefatio, Communio : 11 592 identiques. Graduale : 10 976, plus 616 aux lignes vides près. Lectio : 103, plus 11 489. Evangelium : 261, plus 11 300 ; 31 non composés (Mandatum). Oraisons : 82, 27 et 27 écarts, 3 causes connues (section 6.4) |
 | Non composé par le prototype | `LectionesTemporum` (405), couronnement (31 × 3), Propagation (26 × 3), Mandatum (31) |
 | Commémoraisons dites à Laudes | 0 : 7 903 jours ; 1 : 3 286 ; 2 : 134 ; jamais 3. Messe 1 : 7 854, 3 335, 134 |
-| Laudes contre messe 1 (clé normalisée) | Identiques 11 272 jours sur 11 323. Les 51 autres : 26 Propagation, 23 Rogations, 1 nom (2043-11-01, `Epi4-0` contre `PentEpi4-0`), 2049-03-09 |
+| Laudes contre messe 1 (clé normalisée) | Identiques 11 272 jours sur 11 323. Les 51 autres : 26 Propagation, 23 Rogations, 1 nom (2043-11-01, `Epi4-0` contre `PentEpi4-0`), 2049-03-09. Mesure des prototypes, sans la règle `PentEpi` → `Epi` de la section 8.4 ; avec elle (lot P02) : 11 273 |
 | `@commemoentries` contre liste dite | Diffère 116 jours (Laudes) et 240 (messe) : ce n'est pas la clé à comparer |
 | Tables de transfert | 70 tables, dont 24 servent en 2020-2050. Un prototype de règles en reproduit 70 sur 70 avec la règle de DO pour les Missions (`Transfer/f.txt` l. 22 : seulement quand le 20 octobre est un dimanche) ; 10 sur 70 avec la règle écrite de l'avant-dernier dimanche d'octobre (CR n. 453), les 60 autres ne différant que par ce dimanche |
 | `Tabulae/Tempora/Generale.txt` | 25 lignes valables pour 1960 (filtre sans `\b`), plus la ligne morte `C05-18=Votive/Coronatio` |
-| Jours où DO prend une cible de `Generale.txt` | Gagnant : 425 jours à l'office, 425 à la messe 1. Cible citée dans un champ quelconque : 694 jours (office), 744 (messe 1) |
+| Jours où DO prend une cible de `Generale.txt` | Gagnant : 425 jours à l'office, 425 à la messe 1. Cible citée dans un champ quelconque : 694 jours (office), 744 (messe 1), au format des prototypes ; 430 et 430 dans les lignes de l'oracle du lot P01 (mesure du lot P02) |
 | Rangs par domaine | 342 fichiers ont un `[Rank]` différent entre `horas` et `missa`. Un seul gagnant change : 2049-03-09 (`missa/Latin/Tempora/Quad1-2.txt` l. 4-5, `;;Feria major;;2.1`) |
 | Jours T28 × S28 (férie et commémoraison) | 568 : DO prend le temporal 432 fois, le sanctoral 136 fois, selon le fichier |
 | Couleurs de DO, 2020-2050 | Office (Laudes) : `black` 4 600, `blue` 766, `red` 1 664, `green` 1 983, `purple` 2 186, `deeppink` 62, `grey` 62. Messe 1 : `black` 4 657, `blue` 713, `red` 1 664, `green` 1 980, `purple` 2 185, `deeppink` 62, `grey` 62 |
@@ -547,8 +547,9 @@ P04 et P05 sont faits, avant les lots du moteur qui lisent les remplacements (P0
 Tant que la base lue est au schéma 1 (avant P06, ou une base plus ancienne), `readCalendarData` rend
 une table de remplacements vide, et le moteur prend le fichier de base (`Tempora/Quad6-0` au lieu de
 `Tempora/Quad6-0r`…). Mesure : le gagnant de DO est une cible de `Generale.txt` 425 jours (office) et
-425 (messe 1) ; une cible est citée dans un champ 694 jours (office) et 744 (messe 1). Ces jours-là,
-`winner` diffère, et avec lui commémoraisons, couleur, `mass.*` et `propers.*`. Or
+425 (messe 1) ; une cible est citée dans un champ 694 jours (office) et 744 (messe 1) au format des
+prototypes, 430 et 430 dans les lignes de l'oracle du lot P01 (les 5 de plus : commémoraisons).
+Ces jours-là, `winner` diffère, et avec lui commémoraisons, couleur, `mass.*` et `propers.*`. Or
 `liturgie:comparer -- --check` échoue sur tout écart non classé.
 
 Garde pour une base au schéma 1 (décision technique, prise quand R1 attendait ; gardée) : classement
@@ -1191,11 +1192,29 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
 | `classNumber`, `classLabel` | horas | oui |
 | `laudesCommemorations` | horas | oui |
 | `color` (couleur de l'office, après correspondance) | horas | oui |
-| `mass.<n>.winner`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
+| `mass.<n>.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
 | `propers.<n>.<section>` (10 sections) | missa | oui |
 | `rank`, `title` | horas, missa | non (informatif) |
 
 Office et messe se comparent chacun à leur domaine de DO.
+
+Précisions du lot P02 (10 décembre 2026) :
+
+- Unité : `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
+  Famille de clés (`comparedKeys`, `keys`) : `horas.<clé>`, `missa.<clé>`, `missa.propers.<section>`.
+  33 familles : 8 de l'office, 15 de la messe, 10 sections.
+- `isFullText` (messe) : champ de l'oracle depuis la relecture de P01 (62 messes « Full text ») ;
+  ajouté aux clés bloquantes, comme les autres champs de l'Ordo.
+- Les 10 sections : `Introitus`, `Oratio`, `Lectio`, `Graduale`, `Evangelium`, `Offertorium`,
+  `Secreta`, `Prefatio`, `Communio`, `Postcommunio`. Les 4 autres sections de l'oracle
+  (`Communicantes`, `HancIgitur`, `IteMissa`, `UltimaEvangelium`) se comparent par leurs clés
+  (`communicantes`, `hancIgitur`, `dismissal`, `lastGospel`), pas par leur texte.
+- `classNumber` : 1 à 4, lu à la fin du libellé (« II. classis ») ; `null` sans classe. Le gagnant de
+  la messe garde son suffixe de formulaire (`Sancti/12-25m2`) ; une commémoraison le perd (8.4).
+- Une famille absente de `comparedKeys` n'est ni calculée ni comparée : elle est « non comparée »
+  (`notCompared` de `summary.json`), jamais en écart. Une famille active que le côté Vigilia ne
+  rend pas : comparaison impossible (code 2).
+- `rank` et `title` : comptés, jamais « non classés » ni « sans décision ».
 
 ### 8.4 Clé des commémoraisons
 
@@ -1218,8 +1237,25 @@ Définition unique : la **liste ordonnée des commémoraisons effectivement dite
 Côté DO : `tools/reference/src/liturgy/commemoration-key.ts`. Côté Vigilia : le moteur produit
 l'identifiant par construction ; un test vérifie la grammaire.
 
+Règles générales du lot P02, tirées des origines réelles de 2020-2050 :
+
+- texte inclus d'un autre fichier, hors des alias du tableau : `<fichier>#Commemoratio`, suffixe
+  `m\d` ôté. Deux cas en 2020-2050 : les Sept Douleurs (`embedded:(winner)` à l'office, qui vaut le
+  gagnant du jour ; 29 jours) et S. Anastasie à la deuxième messe de Noël (texte inclus de
+  `Sancti/12-25m2`, identifiant `Sancti/12-25#Commemoratio` ; 31 messes) ;
+- `Sancti/12-28r` est aussi un alias de `Tempora/Nat28` ;
+- la règle `PentEpi` → `Epi` vaut pour tout dimanche repris (`Tempora/PentEpi<n>-<j>`) ;
+- une origine inconnue (`?`, `embedded:?`, `null`, préfixe inconnu) arrête la comparaison : c'est
+  un oracle à corriger, pas un écart ;
+- grammaire : `litaniae-majores`, `pro-fidei-propagatione`, ou `<Dossier>/<fichier>` suivi ou non de
+  `#Commemoratio` ou `#Vigilia`.
+
 Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à celle de la messe 1 sur
-11 272 jours. Un autre nombre signale un oracle cassé.
+11 273 jours. Un autre nombre signale un oracle cassé. Mesuré au lot P02 (**vérifié**) : les 50 autres
+jours sont 26 Propagation et 23 grandes litanies (commémorées à la messe seulement), et 2049-03-09
+(gagnants différents, section 6.5). Le nombre de 11 272 de la section 8.1 venait des prototypes, sans
+la règle `PentEpi` → `Epi` : le 2043-11-01, Laudes commémorent `Tempora/Epi4-0` et la messe
+`Tempora/PentEpi4-0`, identiques après normalisation.
 
 ### 8.5 Normalisation
 
@@ -1229,7 +1265,13 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
 - Textes : espaces de fin de ligne ôtés ; suites de lignes vides réduites ; saut de ligne final
   unique ; jetons `$…` et `&…` gardés ; marques `<<…>>` gardées comme marques. Lignes vides avalées par
   `$InclusionRegex` : statut « identique aux lignes vides près », compté à part.
-- Oraisons : séparateurs `_` et `$Oremus` normalisés.
+- Oraisons : séparateurs `_` et `$Oremus` normalisés. Forme retenue au lot P02 : dans les trois
+  oraisons (`Oratio`, `Secreta`, `Postcommunio`), les lignes `_` et `$Oremus` ne comptent pas dans
+  la comparaison « aux lignes vides près » ; la comparaison stricte les garde. La forme affichée
+  (« Orémus. ») relève du lot P13.
+- Textes, détail : fins de ligne `\r\n` ramenées à `\n`, lignes vides de tête ôtées. Une section
+  `null` (non affichée par l'Ordo) reste `null`. Dans un classement ou un rapport sans texte, un texte
+  est noté par `sha256:<hex>` du texte normalisé.
 
 ### 8.6 Propres
 
@@ -1254,7 +1296,7 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
   - `comparedKeys` : les clés actives. Chaque lot active les siennes ; la CI marche dès le premier lot ;
   - `keys` : par clé, pour la passe de fidélité, `identical`, `identicalModuloBlankLines`,
     `different`, `classified` ;
-  - `oracleConsistency.laudesEqualsMass` : 11 272 ;
+  - `oracleConsistency.laudesEqualsMass` : 11 273 (section 8.4) ;
   - `decisionDisagreements`, par décision dont `disagreesOn` n'est pas `null` :
     - le nombre de jours où ses options divergent (`optionsDisagree`, calculé par `applyDecision`, quel
       que soit le réglage). Si `disagreesOn` est une liste (`kind: 'dates'`), l'ensemble des jours doit
@@ -1277,6 +1319,34 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
   `.cache/reference/liturgy/impact/impact-<id>.json` (jours et clés touchés).
 - `--policy <politique>` : une seule passe sous cette politique, avec son rapport d'impact (sans
   `--check`). Sert à essayer `written-rubrics` quand elle différera de `current`.
+- **Fait au lot P02** (10 décembre 2026) : `tools/reference/src/liturgy/` (jour comparable,
+  normalisation, clés des commémoraisons, côté Vigilia et adaptateur d'amorçage, comparaison,
+  classements, garde R1, nombres attendus, squelettes `decision-disagreements.ts`, `impact-report.ts`,
+  `check-transfer-tables.ts`), point d'entrée `src/compare-liturgy.ts`, script `liturgie:comparer`,
+  `liturgy-classifications.json` (`{}`), `liturgy-expected-counts.json`, job « Liturgie ». Précisions :
+  - `range` compte aussi `days`, `masses`, `properSections` ; `comparedKeys` : famille → `active` ;
+    `keys` : par famille active ; `oracleFingerprints` : `platform`, `divinumOfficiumCommit`,
+    `outputs` (sortie → sha256 de ses lignes hors de `platformDependentDays`, sur toute plateforme ;
+    sans tel jour, celle du fichier) ; `platformDependentDays` : date → explication ;
+    `transferTables` : `tables`, `compared`, `identical` (70, 0, 0 jusqu'au lot P09) ;
+  - mesuré, mais gardé tel quel par `--update-expected-counts` : `comparedKeys` et
+    `platformDependentDays` ; la mise à jour est refusée hors de la plateforme de référence quand des
+    jours y sont notés ;
+  - `liturgy-classifications.json` ne classe que des écarts de la passe de fidélité. La raison
+    `r1-pending-temporal-substitutions` y est refusée : seule la garde la donne ;
+  - hors de la plateforme de référence, avec des jours ôtés, un nombre qui dépend des jours devient un
+    avertissement ; empreintes, classements et tables restent contrôlés ;
+  - le côté Vigilia est une interface (`computeDay`, `planMass`, `composeMass`, avec les réglages) ;
+    les traces `AppliedDecision` attribuent les écarts de la passe des réglages (branché en P08) ;
+  - avant de comparer : manifeste au commit épinglé, chaque sortie des années demandées présente, à
+    son empreinte, diagnostics à 0 ; base construite au commit épinglé. Sinon, code 2.
+
+  Mesuré (**vérifié**, Windows, base publique au schéma 1) : `--check` rend 0 avec `comparedKeys`
+  vide, en 1,2 s de comparaison (2,8 s pour la commande) ; 11 323 jours, 11 592 messes, 162 288
+  sections ; `laudesEqualsMass` 11 273 ; `pendingR1` 0 ; 70 tables. `laudesEqualsMass` changé à la
+  main : code 1, puis 0 une fois rétabli.
+  `CLAUDE.md` n'est pas touché dans cette piste : `liturgie:comparer`, `liturgy-classifications.json`,
+  `liturgy-expected-counts.json` et `.cache/reference/liturgy/` y entrent avec ce que note le lot P01.
 
 ### 8.8 Critère de fin de la phase
 

@@ -410,11 +410,36 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 - Le **français** : non comparé, et hors de la base publique.
 - Le calendrier et la messe d'un jour donné : phase 2.
 
+## Comparaison liturgique (calendrier et messe, phase 2)
+
+Outil : `npm run liturgie:comparer` (`tools/reference`, section « Comparaison liturgique » de son
+README ; ADR 0008, sections 8.3 à 8.9). Il compare, jour par jour de 2020 à 2050, ce que calcule le
+moteur de Vigilia à ce que calcule Divinum Officium (oracle de `liturgie:oracle`), clé par clé : office
+(gagnant, classe, commémoraisons de Laudes, couleur, temporal), chaque messe (gagnant, Gloria, Credo,
+préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement, « Full text »,
+commémoraisons, couleur) et 10 sections des propres. Deux passes : **fidélité** (politique
+`divinum-officium` : chaque écart est classé dans `tools/reference/liturgy-classifications.json`) et
+**réglages** (politique `current` : chaque écart propre à cette passe est attribué à une décision du
+registre).
+
+État au lot P02 (10 décembre 2026) :
+
+- Aucune clé comparée : le moteur ne calcule encore rien (`comparedKeys` vide). Chaque lot du moteur
+  active les siennes dans `tools/reference/liturgy-expected-counts.json`.
+- Contrôle de l'oracle lui-même, actif : commémoraisons de Laudes égales à celles de la messe 1 sur
+  11 273 jours sur 11 323 (**vérifié**). Les 50 autres : 26 Propagation et 23 grandes litanies,
+  commémorées à la messe seulement ; 2049-03-09, où la messe de DO est celle de Ste Françoise
+  Romaine et l'office celui de la férie (`massPrecedenceRanks`, registre des décisions).
+- Garde « base au schéma 1 » (`pendingR1`) : 0. Elle ne servira qu'à un lot du moteur passé avant P06.
+- Plateformes : nombres et empreintes mesurés sous Windows ; sous Linux (CI), **pas testé**. Jours
+  dépendant de la plateforme : aucun noté. S'il en vient, chacun est expliqué ici.
+
 ## Contrôles en place
 
 | Contrôle | Où | Ce qu'il vérifie |
 |---|---|---|
 | `npm run contenu:comparer -- --check` | `tools/reference`, CI (job « Contenu ») | Aucun écart non classé, aucun classement périmé, chaque nombre et la liste des textes marqués non comparés égaux à `expected-counts.json` (code 1) ; sortie de Perl complète et diagnostics à 0 (code 2). Vérifié en local ; **pas encore exécuté en CI** (Perl de `ubuntu-latest` supposé présent, nombres supposés les mêmes sous Linux) |
+| `npm run liturgie:comparer -- --check` | `tools/reference`, CI (job « Liturgie ») | Oracle complet, du commit épinglé, sans diagnostic ; aucun écart non classé ni sans décision ; nombres et empreintes de l'oracle égaux à `liturgy-expected-counts.json` (code 1). Vérifié en local ; **pas encore exécuté en CI** |
 | `npm run contenu:non-regression` | `tools/reference`, en local | Deux bases comparées texte par texte ; tout texte retiré expliqué par une règle |
 | `npm run test:contenu` | `packages/content-builder/test-content/` | 12 tests. 36 661 textes latins, 304 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier |
 | `npm run verifier-droits` | `packages/content-builder/src/verify-rights.ts` | Droits, pas fidélité |
@@ -424,7 +449,8 @@ point de départ. L'outil les remplace.
 
 ## À venir
 
-- Phase 2 : calendrier et messe comparés jour par jour de **2020 à 2050** (voir [calendrier.md](calendrier.md)).
+- Phase 2 : calendrier et messe comparés jour par jour de **2020 à 2050** (voir [calendrier.md](calendrier.md)) :
+  l'outil est en place (section « Comparaison liturgique »), les clés s'activent avec le moteur.
 - Phase 2 : appliquer les renvois gardés (variante, conditions, commun pascal, repli entre domaines,
   renvois relatifs après une condition, `getrefs` selon l'heure) et comparer le résultat à Divinum
   Officium avec un jour donné.

@@ -1,0 +1,404 @@
+// Comparaison liturgique de bout en bout sur un oracle factice (une année de trois jours) : modes,
+// nombres attendus, classements, garde R1, passe des réglages, impact, jours dépendant de la plateforme.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  LITURGY_EXIT_CODES,
+  chooseLiturgyExitCode,
+  type LiturgyCommandMode,
+} from '../../src/liturgy/liturgy-command.ts';
+import type { LiturgyExpectedCounts } from '../../src/liturgy/liturgy-expected-counts.ts';
+import { runLiturgyCommand } from '../../src/liturgy/liturgy-run.ts';
+import {
+  createBootstrapVigiliaSide,
+  type AppliedDecisionTrace,
+  type RubricPolicyId,
+  type VigiliaSettings,
+  type VigiliaSide,
+} from '../../src/liturgy/vigilia-side.ts';
+import {
+  FIXTURE_PLATFORM,
+  createFixtureExpectedCounts,
+  createFixturePaths,
+  removeFixturePaths,
+  readJson,
+  writeFixtureDatabase,
+  writeFixtureOracle,
+  writeJson,
+  type FixturePaths,
+  type FixtureYear,
+} from './liturgy-fixtures.ts';
+import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
+
+afterEach(removeFixturePaths);
+
+/** Trois jours : le 2 cite la cible d'un remplacement ; le 3 a deux messes et des commémoraisons qui diffèrent. */
+function createFixtureYear(): FixtureYear {
+  const office = (date: string, winner: string, sources: string[]) =>
+    createOfficeLine(date, {
+      winner,
+      color: 'black',
+      commemorations: sources.map((source) => ({ key: '1', source })),
+    });
+  const mass = (date: string, winner: string, massNumber: number, sources: string[]) =>
+    createMassLine(date, {
+      winner,
+      color: 'black',
+      massNumber,
+      commemorations: sources.map((source) => ({ key: '1', source, code: 2 })),
+    });
+  return {
+    year: 2030,
+    office: [
+      office('2030-01-01', 'Sancti/01-01.txt', []),
+      office('2030-01-02', 'Tempora/Fict1-0r.txt', ['getcommemoratio:Sancti/01-02.txt']),
+      office('2030-01-03', 'Sancti/01-03.txt', []),
+    ],
+    masses: [
+      mass('2030-01-01', 'Sancti/01-01.txt', 1, []),
+      mass('2030-01-02', 'Tempora/Fict1-0r.txt', 1, ['Sancti/01-02.txt']),
+      mass('2030-01-03', 'Sancti/01-03.txt', 1, ['embedded:Sancti/04-25.txt']),
+      mass('2030-01-03', 'Sancti/01-03.txt', 2, []),
+    ],
+    propers: [
+      createProperLine('2030-01-01', {
+        winner: 'Sancti/01-01.txt',
+        section: 'Oratio',
+        text: '$Oremus\nTextus.\n_',
+      }),
+      createProperLine('2030-01-01', { winner: 'Sancti/01-01.txt', section: 'Communicantes', text: null }),
+    ],
+  };
+}
+
+const DO_WINNERS: Record<string, string> = {
+  '2030-01-01': 'Sancti/01-01',
+  '2030-01-02': 'Tempora/Fict1-0r',
+  '2030-01-03': 'Sancti/01-03',
+};
+
+/** Côté Vigilia factice : gagnants par date, autres gagnants sous `current`, traces sous `current`. */
+function createFakeSide(
+  winners: Record<string, string>,
+  current: { winners?: Record<string, string>; traces?: Record<string, AppliedDecisionTrace[]> } = {},
+): VigiliaSide {
+  // Une option imposée (--decision) ramène ce côté factice aux gagnants de base.
+  const isCurrent = (settings: VigiliaSettings) =>
+    settings.policy === 'current' && Object.keys(settings.overrides).length === 0;
+  return {
+    description: 'factice',
+    computeDay: (date, settings) => ({
+      keys: { winner: (isCurrent(settings) ? current.winners?.[date] : undefined) ?? winners[date] ?? null },
+      appliedDecisions: isCurrent(settings) ? (current.traces?.[date] ?? []) : [],
+    }),
+    planMass: (date) =>
+      (date === '2030-01-03' ? [1, 2] : [1]).map((massNumber) => ({
+        massNumber,
+        keys: {},
+        appliedDecisions: [],
+      })),
+    composeMass: (date, massNumber) => ({
+      Oratio: date === '2030-01-01' && massNumber === 1 ? 'Textus.' : null,
+    }),
+  };
+}
+
+type Setup = { paths: FixturePaths; side: VigiliaSide };
+
+function setUp(options: { comparedKeys?: string[]; version?: 1 | 2; side?: VigiliaSide } = {}): Setup {
+  const paths = createFixturePaths();
+  writeFixtureOracle(paths.oracle, [createFixtureYear()]);
+  writeFixtureDatabase(paths.base, options.version ?? 2);
+  writeJson(paths.classifications, {});
+  const expected = createFixtureExpectedCounts(2030);
+  expected.comparedKeys = Object.fromEntries(
+    (options.comparedKeys ?? []).map((key) => [key, 'active' as const]),
+  );
+  writeJson(paths.expectedCounts, expected);
+  return { paths, side: options.side ?? createBootstrapVigiliaSide() };
+}
+
+function run(
+  setup: Setup,
+  mode: LiturgyCommandMode,
+  extra: Partial<{ policy: RubricPolicyId; decision: { decisionId: string; option: string } }> = {},
+) {
+  return runLiturgyCommand(
+    {
+      mode,
+      base: setup.paths.base,
+      oracle: setup.paths.oracle,
+      output: setup.paths.output,
+      policy: extra.policy ?? null,
+      decision: extra.decision ?? null,
+    },
+    {
+      pinnedCommit: 'a'.repeat(40),
+      classificationsPath: setup.paths.classifications,
+      expectedCountsPath: setup.paths.expectedCounts,
+      side: setup.side,
+    },
+  );
+}
+
+/** Met les nombres attendus à jour, puis rend le résultat de `--check`. */
+function updateThenCheck(setup: Setup) {
+  run(setup, 'update-expected-counts');
+  return run(setup, 'check');
+}
+
+describe('sans clé active (livrable du lot P02)', () => {
+  it('compte les jours, les messes, les sections, Laudes = messe 1, et passe --check après la mise à jour', () => {
+    const setup = setUp();
+    const update = run(setup, 'update-expected-counts');
+    expect(update.hasWrittenExpectedCounts).toBe(true);
+    const written = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    expect(written.range).toMatchObject({ days: 3, masses: 4, properSections: 2 });
+    expect(written.oracleConsistency.laudesEqualsMass).toBe(2);
+    expect(written.oracleFingerprints.platform).toBe(FIXTURE_PLATFORM);
+    expect(Object.keys(written.oracleFingerprints.outputs)).toEqual([
+      'horas-2030.jsonl',
+      'missa-2030.jsonl',
+      'propers-2030.jsonl',
+    ]);
+    const check = run(setup, 'check');
+    expect(check.verdict?.problems).toEqual([]);
+    expect(chooseLiturgyExitCode('check', check.verdict?.problems.length ?? 0)).toBe(
+      LITURGY_EXIT_CODES.success,
+    );
+    expect(
+      ['summary.json', 'differences.json', 'report.md'].every((name) =>
+        existsSync(join(setup.paths.output, name)),
+      ),
+    ).toBe(true);
+    const report = readFileSync(join(setup.paths.output, 'report.md'), 'utf8');
+    expect(report).toContain('Aucun écart.');
+    expect(report).toContain('- Aucune.');
+    expect(readJson(join(setup.paths.output, 'summary.json'))).toMatchObject({
+      mode: 'check',
+      laudesEqualsMass: 2,
+      notCompared: { 'horas.winner': 3, 'missa.winner': 4 },
+    });
+  });
+
+  it('écrit un texte des propres en écart par son empreinte dans le rapport', () => {
+    const side = createFakeSide(DO_WINNERS);
+    side.composeMass = (date, massNumber) => ({
+      Oratio: date === '2030-01-01' && massNumber === 1 ? 'Alter.' : null,
+    });
+    const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.problems).toEqual([
+      'écart non classé (passe de fidélité) : 2030-01-01|missa:1|propers.Oratio',
+    ]);
+    const report = readFileSync(join(setup.paths.output, 'report.md'), 'utf8');
+    expect(report).toMatch(
+      /`2030-01-01\|missa:1\|propers\.Oratio` \(fidélité, unclassified\) : DO sha256:[0-9a-f]{64}/u,
+    );
+    expect(readFileSync(join(setup.paths.output, 'summary.json'), 'utf8')).not.toContain('Alter.');
+  });
+
+  it('un nombre attendu modifié à la main fait échouer --check (code 1)', () => {
+    const setup = setUp();
+    run(setup, 'update-expected-counts');
+    const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    expected.oracleConsistency.laudesEqualsMass = 3;
+    writeJson(setup.paths.expectedCounts, expected);
+    const check = run(setup, 'check');
+    expect(check.verdict?.problems[0]).toBe(
+      'nombre attendu différent : oracleConsistency.laudesEqualsMass : attendu 3, mesuré 2',
+    );
+    expect(chooseLiturgyExitCode('check', check.verdict?.problems.length ?? 0)).toBe(
+      LITURGY_EXIT_CODES.checkFailed,
+    );
+    expect(chooseLiturgyExitCode('report', check.verdict?.problems.length ?? 0)).toBe(
+      LITURGY_EXIT_CODES.success,
+    );
+  });
+
+  it('n’appelle pas le côté Vigilia', () => {
+    const side = createBootstrapVigiliaSide();
+    side.computeDay = () => {
+      throw new Error('appel inattendu');
+    };
+    expect(updateThenCheck(setUp({ side })).verdict?.problems).toEqual([]);
+  });
+});
+
+describe('oracle et base contrôlés avant de comparer', () => {
+  it('refuse une sortie modifiée depuis le manifeste', () => {
+    const setup = setUp();
+    writeFileSync(join(setup.paths.oracle, 'horas-2030.jsonl'), '');
+    expect(() => run(setup, 'check')).toThrow(/fichier modifié depuis le manifeste/u);
+  });
+
+  it('refuse une base construite depuis un autre commit', () => {
+    const setup = setUp();
+    writeFixtureDatabase(join(setup.paths.root, 'other.sqlite'), 2, 'b'.repeat(40));
+    setup.paths.base = join(setup.paths.root, 'other.sqlite');
+    expect(() => run(setup, 'check')).toThrow(/construite depuis le commit b{40}/u);
+  });
+
+  it('refuse une clé active que le côté Vigilia ne calcule pas', () => {
+    const setup = setUp({ comparedKeys: ['horas.winner'] });
+    expect(() => run(setup, 'check')).toThrow(/clé active non calculée \(2030-01-01\|horas\|winner\)/u);
+  });
+});
+
+describe('passe de fidélité', () => {
+  it('un écart non classé fait échouer ; classé, il passe ; périmé, il échoue', () => {
+    const setup = setUp({
+      comparedKeys: ['horas.winner'],
+      side: createFakeSide({ ...DO_WINNERS, '2030-01-03': 'Sancti/01-04' }),
+    });
+    expect(updateThenCheck(setup).verdict?.problems).toEqual([
+      'écart non classé (passe de fidélité) : 2030-01-03|horas|winner',
+    ]);
+    const classification = {
+      category: 'vigilia-bug',
+      reason: 'raison factice',
+      evidence: ['Fichier factice, l. 1'],
+      vigiliaValue: 'Sancti/01-04',
+      referenceValue: 'Sancti/01-03',
+    };
+    writeJson(setup.paths.classifications, { '2030-01-03|horas|winner': classification });
+    expect(updateThenCheck(setup).verdict?.problems).toEqual([]);
+    writeJson(setup.paths.classifications, {
+      '2030-01-03|horas|winner': { ...classification, vigiliaValue: 'Sancti/01-05' },
+    });
+    expect(updateThenCheck(setup).verdict?.problems).toContain(
+      'classement périmé (values-changed) : 2030-01-03|horas|winner',
+    );
+  });
+
+  it('compte les textes identiques aux lignes vides près', () => {
+    const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side: createFakeSide(DO_WINNERS) });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.measured.keys['missa.propers.Oratio']).toEqual({
+      identical: 3,
+      identicalModuloBlankLines: 1,
+      different: 0,
+      classified: 0,
+    });
+  });
+});
+
+describe('garde R1', () => {
+  const side = () =>
+    createFakeSide({ ...DO_WINNERS, '2030-01-02': 'Tempora/Fict1-0', '2030-01-03': 'Sancti/01-04' });
+
+  it('base au schéma 1 : classe seulement l’écart dont la ligne cite une cible', () => {
+    const setup = setUp({ comparedKeys: ['horas.winner'], version: 1, side: side() });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.pendingR1).toBe(1);
+    expect(check.verdict?.problems).toEqual([
+      'écart non classé (passe de fidélité) : 2030-01-03|horas|winner',
+    ]);
+    const automatic = check.verdict?.fidelity.differences.find((item) => item.isAutomatic);
+    expect(automatic?.outcome.unit).toBe('2030-01-02|horas|winner');
+    expect(automatic?.classification?.evidence).toEqual([
+      'web/www/Tabulae/Tempora/Generale.txt l. 7 : Tempora/Fict1-0=Tempora/Fict1-0r',
+    ]);
+  });
+
+  it('base au schéma 2 : la garde ne joue plus, l’écart n’est pas classé', () => {
+    const setup = setUp({ comparedKeys: ['horas.winner'], version: 2, side: side() });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.pendingR1).toBe(0);
+    expect(check.verdict?.problems).toContain(
+      'écart non classé (passe de fidélité) : 2030-01-02|horas|winner',
+    );
+  });
+
+  it('pendingR1 non nul attendu avec une base au schéma 2 : --check échoue', () => {
+    const setup = setUp({
+      comparedKeys: ['horas.winner'],
+      version: 1,
+      side: createFakeSide({ ...DO_WINNERS, '2030-01-02': 'X/Y' }),
+    });
+    run(setup, 'update-expected-counts');
+    writeFixtureDatabase(join(setup.paths.root, 'two.sqlite'), 2);
+    setup.paths.base = join(setup.paths.root, 'two.sqlite');
+    expect(run(setup, 'check').verdict?.problems).toContain(
+      'nombre attendu différent : pendingR1 : attendu 1, mesuré 0',
+    );
+  });
+});
+
+describe('passe des réglages', () => {
+  it('un écart propre à current sans décision échoue ; avec une décision, il est attribué et compté', () => {
+    const changed = { winners: { '2030-01-01': 'Sancti/01-09' } };
+    const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS, changed) });
+    expect(updateThenCheck(setup).verdict?.problems).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
+    ]);
+    const trace = { decisionId: 'fictaDecisio', option: 'rubricae', optionsDisagree: true };
+    setup.side = createFakeSide(DO_WINNERS, { ...changed, traces: { '2030-01-01': [trace] } });
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.measured.decisionDisagreements).toEqual({
+      fictaDecisio: { optionsDisagreeDays: 1, attributedDifferences: 1 },
+    });
+  });
+});
+
+describe('variantes', () => {
+  it('--decision écrit un rapport d’impact face à current, sans jugement', () => {
+    const setup = setUp({
+      comparedKeys: ['horas.winner'],
+      side: createFakeSide(DO_WINNERS, { winners: { '2030-01-01': 'Sancti/01-09' } }),
+    });
+    const outcome = run(setup, 'decision', { decision: { decisionId: 'fictaDecisio', option: 'do' } });
+    expect(outcome.verdict).toBeNull();
+    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio.json'));
+    expect(readJson(outcome.impactPath!)).toMatchObject({
+      dayCount: 1,
+      unitCountsByFamily: { 'horas.winner': 1 },
+    });
+  });
+
+  it('--policy écrit impact-policy-<politique>.json', () => {
+    const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
+    const outcome = run(setup, 'policy', { policy: 'written-rubrics' });
+    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-policy-written-rubrics.json'));
+    expect(readJson(outcome.impactPath!)).toMatchObject({ dayCount: 0, units: [] });
+  });
+});
+
+describe('jours dépendant de la plateforme', () => {
+  function setUpOtherPlatform(): Setup {
+    const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
+    run(setup, 'update-expected-counts');
+    const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    expected.platformDependentDays = { '2030-01-03': 'explication factice' };
+    writeJson(setup.paths.expectedCounts, expected);
+    run(setup, 'update-expected-counts');
+    return setup;
+  }
+
+  it('sur la référence, le jour est comparé ; son empreinte est ôtée', () => {
+    const setup = setUpOtherPlatform();
+    const check = run(setup, 'check');
+    expect(check.context.excludedDates).toEqual([]);
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.comparison.range.days).toBe(3);
+  });
+
+  it('ailleurs, le jour est ôté avec un avertissement ; les empreintes restent contrôlées', () => {
+    const setup = setUpOtherPlatform();
+    const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    writeJson(setup.paths.expectedCounts, {
+      ...expected,
+      oracleFingerprints: { ...expected.oracleFingerprints, platform: 'other-x64' },
+    });
+    const check = run(setup, 'check');
+    expect(check.context.excludedDates).toEqual(['2030-01-03']);
+    expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.warnings[0]).toMatch(
+      /jours dépendant de la plateforme ôtés sous test-x64 \(référence other-x64\)/u,
+    );
+    expect(() => run(setup, 'update-expected-counts')).toThrow(/plateforme de référence \(other-x64\)/u);
+  });
+});
