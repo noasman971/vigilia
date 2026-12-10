@@ -3,17 +3,21 @@
  * - `summary.json` : chiffres, clés et raisons d'échec, sans texte liturgique ;
  * - `differences.json` : chaque écart, avec les valeurs ; un texte des propres y figure normalisé et
  *   par son empreinte ;
- * - `report.md` : le même, à lire (extraits des textes autour du premier caractère différent).
+ * - `report.md` : le même, à lire (extraits des textes autour du premier caractère différent) ;
+ * - `liturgy-expected-counts.measured.json` : avec un jugement, les nombres mesurés, au format du
+ *   fichier versionné, sans texte (ôté après une variante, qui n'en mesure pas).
  *
  * La console n'affiche que des chiffres et des unités.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KEY_FAMILIES, isTextFamily, type ComparableValue, type KeyFamily } from './comparable-day.ts';
 import type { UnitOutcome } from './compare-days.ts';
 import type { LiturgyComparisonResult, PassResult } from './liturgy-comparison.ts';
 import type { LiturgyVerdict } from './liturgy-check.ts';
 import { recordComparableValue } from './liturgy-classifications.ts';
+import { writeLiturgyExpectedCounts } from './liturgy-expected-counts.ts';
+import { MEASURED_LITURGY_COUNTS_FILE_NAME } from './oracle-paths.ts';
 import { locateFirstDifference } from '../normalization.ts';
 import type { DatabaseSchemaState } from './r1-pending.ts';
 
@@ -221,7 +225,8 @@ function renderProblemLines(verdict: LiturgyVerdict | null): string[] {
 }
 
 /**
- * Écrit les trois rapports.
+ * Écrit les trois rapports et, avec un jugement, les nombres mesurés
+ * (`liturgy-expected-counts.measured.json`, sans texte).
  * @param directory Dossier des rapports (créé au besoin).
  * @param context Contexte de l'exécution.
  * @param comparison Résultat de la comparaison.
@@ -239,4 +244,7 @@ export function writeLiturgyReports(
   write('summary.json', buildLiturgySummary(context, comparison, verdict));
   write('differences.json', buildLiturgyDifferences(comparison, verdict));
   writeFileSync(join(directory, 'report.md'), renderLiturgyMarkdown(context, comparison, verdict));
+  const measuredPath = join(directory, MEASURED_LITURGY_COUNTS_FILE_NAME);
+  if (verdict !== null) writeLiturgyExpectedCounts(measuredPath, verdict.measured);
+  else rmSync(measuredPath, { force: true });
 }

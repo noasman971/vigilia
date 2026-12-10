@@ -21,7 +21,7 @@ import {
   type OfficeKey,
   type ProperSection,
 } from './comparable-day.ts';
-import { normalizeLiturgyText } from './normalize-liturgy.ts';
+import { normalizeProperText } from './normalize-liturgy.ts';
 
 /** Politiques de rubriques (ADR 0008, section 7.2). */
 export const RUBRIC_POLICIES = ['divinum-officium', 'written-rubrics', 'current'] as const;
@@ -158,7 +158,7 @@ function collectPropers(
     if (!active.has(family)) continue;
     const unit = describeUnitKey({ date, domain: 'missa', massNumber }, family);
     const text = readActiveValue(texts, section, unit);
-    values.set(unit, { family, value: typeof text === 'string' ? normalizeLiturgyText(text) : null });
+    values.set(unit, { family, value: typeof text === 'string' ? normalizeProperText(section, text) : null });
   }
 }
 

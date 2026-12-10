@@ -96,6 +96,18 @@ describe('applyLiturgyClassifications', () => {
       never,
     );
     expect(result.stale).toEqual([{ unit: WINNER_DIFFERENCE.unit, reason: 'no-longer-different' }]);
+    expect(result.skipped).toEqual([]);
+  });
+
+  it('un classement d’un jour ôté de la comparaison est laissé de côté, pas périmé', () => {
+    const other = '2030-05-02|missa:1|winner';
+    const classifications = {
+      [WINNER_DIFFERENCE.unit]: createClassification(),
+      [other]: createClassification(),
+    };
+    const result = applyLiturgyClassifications([], classifications, never, new Set(['2030-05-01']));
+    expect(result.skipped).toEqual([WINNER_DIFFERENCE.unit]);
+    expect(result.stale).toEqual([{ unit: other, reason: 'no-longer-different' }]);
   });
 
   it('le classement automatique ne joue que sans classement écrit', () => {

@@ -1,10 +1,12 @@
-// Normalisation de la comparaison liturgique (ADR 0008, section 8.5). Textes de remplissage seulement.
+// Normalisation de la comparaison liturgique (ADR 0008, section 8.5). Textes de remplissage ; seules les
+// lignes de structure viennent de l'oracle (« v. Orémus. » : section [Oremus] de Ordo/Prayers.txt).
 import { describe, expect, it } from 'vitest';
 import {
   computeTextFingerprint,
   mapDivinumOfficiumColor,
   normalizeFileName,
   normalizeLiturgyText,
+  normalizeProperText,
   readClassNumber,
   removeBlankLines,
 } from '../../src/liturgy/normalize-liturgy.ts';
@@ -65,14 +67,37 @@ describe('normalizeLiturgyText', () => {
   });
 });
 
-describe('removeBlankLines', () => {
-  it('retire les lignes vides', () => {
-    expect(removeBlankLines('Textus.\n\nAlter.\n', false)).toBe('Textus.\nAlter.\n');
+// Formes de l'oracle réel (propers-2020.jsonl), textes remplacés par du remplissage : oraison avec une
+// commémoraison (2020-01-11, messe 1) et leçon des Quatre-Temps (2020-03-07, messe 1).
+const DO_ORATION_WITH_COMMEMORATION =
+  'v. Orémus.\n\n\nTextus primus.\n$Qui tecum\n\n\n_\nv. Orémus.\n\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum\n';
+const DO_EMBER_LESSON =
+  'Textus.\n$Per Dominum\n\n\n_\n!!Oratio\n$Oremus\nV. Versus.\nR. Responsum.\n\nAlter.\n';
+
+describe('normalizeProperText', () => {
+  it('ramène « v. Orémus. » au jeton $Oremus dans une oraison, et normalise comme normalizeLiturgyText', () => {
+    expect(normalizeProperText('Oratio', DO_ORATION_WITH_COMMEMORATION)).toBe(
+      '$Oremus\n\nTextus primus.\n$Qui tecum\n\n_\n$Oremus\n\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum\n',
+    );
+    expect(normalizeProperText('Postcommunio', 'v. Orémus.\nTextus.')).toBe('$Oremus\nTextus.\n');
   });
 
-  it('retire aussi « _ » et « $Oremus » d’une oraison seulement', () => {
-    expect(removeBlankLines('$Oremus\nTextus.\n_\nAlter.\n', true)).toBe('Textus.\nAlter.\n');
-    expect(removeBlankLines('$Oremus\nTextus.\n_\n', false)).toBe('$Oremus\nTextus.\n_\n');
+  it('garde le jeton venu des données, « _ », et « V. Orémus. » (autre affichage)', () => {
+    expect(normalizeProperText('Oratio', DO_EMBER_LESSON)).toBe(normalizeLiturgyText(DO_EMBER_LESSON));
+    expect(normalizeProperText('Postcommunio', 'V. Orémus.\nTextus.\n')).toBe('V. Orémus.\nTextus.\n');
+  });
+
+  it('ne touche pas une section qui n’est pas une oraison, ni une ligne qui contient plus', () => {
+    expect(normalizeProperText('Introitus', 'v. Orémus.\nTextus.\n')).toBe('v. Orémus.\nTextus.\n');
+    expect(normalizeProperText('Oratio', 'v. Orémus. Textus.\n')).toBe('v. Orémus. Textus.\n');
+  });
+});
+
+describe('removeBlankLines', () => {
+  it('retire les lignes vides, et elles seules', () => {
+    expect(removeBlankLines('Textus.\n\nAlter.\n')).toBe('Textus.\nAlter.\n');
+    expect(removeBlankLines('$Oremus\n\nTextus.\n_\n\nAlter.\n')).toBe('$Oremus\nTextus.\n_\nAlter.\n');
+    expect(removeBlankLines('\n')).toBe('');
   });
 });
 

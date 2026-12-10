@@ -6,7 +6,9 @@
  * décision (`decisionId`, facultative), raison courte en français, preuves (fichier et lignes de DO,
  * numéro du Code), et les deux valeurs exactes de l'écart. Un texte y est noté par son empreinte
  * (`sha256:<hex>` du texte normalisé), jamais en clair. Un classement dont l'unité n'est plus en écart,
- * ou dont une valeur a changé, est **périmé** : `--check` échoue.
+ * ou dont une valeur a changé, est **périmé** : `--check` échoue. Exception : un jour ôté de la
+ * comparaison (dépendant de la plateforme, hors de la plateforme de référence) ; son classement est
+ * laissé de côté, avec un avertissement, et contrôlé sur la plateforme de référence.
  *
  * Le fichier ne garde que les écarts de la passe de fidélité (`divinum-officium`). Un écart dû à un
  * réglage n'y entre pas : il est attribué à sa décision (passe des réglages). La raison
@@ -120,6 +122,11 @@ export type StaleLiturgyClassification = { unit: string; reason: 'no-longer-diff
 export type LiturgyClassificationOutcome = {
   differences: ClassifiedOutcome[];
   stale: StaleLiturgyClassification[];
+  /**
+   * Unités classées dont le jour est ôté de la comparaison (jour dépendant de la plateforme, hors de la
+   * plateforme de référence) : ni périmées ni contrôlées ici, signalées en avertissement.
+   */
+  skipped: string[];
 };
 
 function haveSameValues(classification: LiturgyClassification, outcome: UnitOutcome): boolean {
@@ -144,28 +151,42 @@ function classifyOutcome(
   return { outcome, category: 'unclassified', classification: null, isAutomatic: false };
 }
 
+/** Classements périmés, hors des jours ôtés ; et ceux des jours ôtés, laissés de côté. */
+function checkRecordedClassifications(
+  differences: readonly UnitOutcome[],
+  classifications: LiturgyClassifications,
+  excludedDates: ReadonlySet<string>,
+): Pick<LiturgyClassificationOutcome, 'stale' | 'skipped'> {
+  const byUnit = new Map(differences.map((outcome) => [outcome.unit, outcome]));
+  const stale: StaleLiturgyClassification[] = [];
+  const skipped: string[] = [];
+  for (const [unit, classification] of Object.entries(classifications)) {
+    const outcome = byUnit.get(unit);
+    if (excludedDates.has(readUnitKey(unit)?.date ?? '')) skipped.push(unit);
+    else if (outcome === undefined) stale.push({ unit, reason: 'no-longer-different' });
+    else if (!haveSameValues(classification, outcome)) stale.push({ unit, reason: 'values-changed' });
+  }
+  return { stale, skipped };
+}
+
 /**
  * Rapproche les écarts de la passe de fidélité de leurs classements.
  * @param differences Unités en écart (`different`).
  * @param classifications Classements du fichier.
  * @param classifyAutomatically Classement automatique (garde R1) d'un écart sans classement écrit.
+ * @param excludedDates Jours ôtés de la comparaison (hors de la plateforme de référence) : leurs
+ *   classements ne sont pas jugés périmés (ADR 0008, section 8.9).
  */
 export function applyLiturgyClassifications(
   differences: readonly UnitOutcome[],
   classifications: LiturgyClassifications,
   classifyAutomatically: (outcome: UnitOutcome) => AutomaticClassification | null,
+  excludedDates: ReadonlySet<string> = new Set(),
 ): LiturgyClassificationOutcome {
-  const byUnit = new Map(differences.map((outcome) => [outcome.unit, outcome]));
-  const stale: StaleLiturgyClassification[] = [];
-  for (const [unit, classification] of Object.entries(classifications)) {
-    const outcome = byUnit.get(unit);
-    if (outcome === undefined) stale.push({ unit, reason: 'no-longer-different' });
-    else if (!haveSameValues(classification, outcome)) stale.push({ unit, reason: 'values-changed' });
-  }
   return {
     differences: differences.map((outcome) =>
       classifyOutcome(outcome, classifications[outcome.unit], classifyAutomatically),
     ),
-    stale,
+    ...checkRecordedClassifications(differences, classifications, excludedDates),
   };
 }

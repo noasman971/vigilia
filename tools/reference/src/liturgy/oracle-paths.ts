@@ -64,3 +64,11 @@ export const DEFAULT_LITURGY_REPORT_DIRECTORY = join(REFERENCE_CACHE_DIRECTORY, 
 
 /** Sous-dossier des rapports d'impact (`--decision`, `--policy`). */
 export const LITURGY_IMPACT_DIRECTORY_NAME = 'impact';
+
+/**
+ * Nombres mesurés, au format de `liturgy-expected-counts.json` (sans texte), écrits dans le dossier
+ * des rapports à chaque jugement. La CI les montre dans son journal quand la comparaison échoue :
+ * c'est ainsi qu'on met à jour les nombres quand la référence est une autre plateforme que celle du
+ * poste (ADR 0008, section 8.9).
+ */
+export const MEASURED_LITURGY_COUNTS_FILE_NAME = 'liturgy-expected-counts.measured.json';

@@ -14,7 +14,7 @@ import { identifyMassCommemoration, identifyOfficeCommemoration } from './commem
 import {
   mapDivinumOfficiumColor,
   normalizeFileName,
-  normalizeLiturgyText,
+  normalizeProperText,
   readClassNumber,
 } from './normalize-liturgy.ts';
 import type { MassDayLine, OfficeDayLine, ORACLE_PROPER_SECTIONS, ProperLine } from './oracle-line.ts';
@@ -196,7 +196,7 @@ export function toComparableMass(line: MassDayLine): ComparableMass {
     dismissal: line.dismissal,
     lastGospel: line.lastGospel,
     coronatio: line.coronatio,
-    commemorations: line.commemorations.map((item) => identifyMassCommemoration(item.source, line.winner)),
+    commemorations: line.commemorations.map((item) => identifyMassCommemoration(item.source)),
     color: mapDivinumOfficiumColor(line.color),
     rank: line.rank,
     title: line.title,
@@ -204,14 +204,16 @@ export function toComparableMass(line: MassDayLine): ComparableMass {
 }
 
 /**
- * Textes comparables des propres d'une messe : sections comparées seulement, textes normalisés.
+ * Textes comparables des propres d'une messe : sections comparées seulement, textes dans la forme
+ * comparée (`normalizeProperText`, la même que pour le côté Vigilia).
  * @param lines Lignes `propers-<année>.jsonl` d'une messe.
  */
 export function toComparableProperTexts(lines: readonly ProperLine[]): ComparableProperTexts {
   const texts: Partial<Record<ProperSection, string | null>> = {};
   for (const line of lines) {
     const section = PROPER_SECTIONS.find((candidate) => candidate === line.section);
-    if (section !== undefined) texts[section] = line.text === null ? null : normalizeLiturgyText(line.text);
+    if (section !== undefined)
+      texts[section] = line.text === null ? null : normalizeProperText(section, line.text);
   }
   return texts;
 }

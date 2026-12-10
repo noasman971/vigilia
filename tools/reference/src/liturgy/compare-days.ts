@@ -14,7 +14,6 @@ import {
   type ComparableDay,
   type ComparableValue,
   type KeyFamily,
-  type ProperSection,
 } from './comparable-day.ts';
 import { compareProperTexts, type UnitStatus } from './compare-propers.ts';
 import type { SideValues } from './vigilia-side.ts';
@@ -85,9 +84,7 @@ export function areComparableValuesEqual(left: ComparableValue, right: Comparabl
 }
 
 function compareUnit(family: KeyFamily, reference: ComparableValue, vigilia: ComparableValue): UnitStatus {
-  if (isTextFamily(family)) {
-    return compareProperTexts(family.slice('missa.propers.'.length) as ProperSection, reference, vigilia);
-  }
+  if (isTextFamily(family)) return compareProperTexts(reference, vigilia);
   return areComparableValuesEqual(reference, vigilia) ? 'identical' : 'different';
 }
 

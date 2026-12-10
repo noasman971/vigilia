@@ -10,8 +10,9 @@
 // npm run liturgie:comparer -- --decision <id>=<option>  → rapport d'impact face à current
 //
 // Rapports dans --output (par défaut .cache/reference/liturgy, ignoré par Git) : summary.json,
-// differences.json, report.md, impact/. La console n'affiche que des chiffres, des unités et des
-// empreintes. Codes de sortie (src/liturgy/liturgy-command.ts) : 0 succès ; 1 (avec --check) problème ;
+// differences.json, report.md, impact/, et liturgy-expected-counts.measured.json (nombres mesurés, sans
+// texte ; la CI le montre si la comparaison échoue). La console n'affiche que des chiffres, des unités
+// et des empreintes. Codes de sortie (src/liturgy/liturgy-command.ts) : 0 succès ; 1 (avec --check) problème ;
 // 2 comparaison impossible (option, oracle, base, fichier versionné absent ou invalide).
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
 import { formatCount } from './fidelity-report.ts';
@@ -22,7 +23,11 @@ import {
   type LiturgyCommandOptions,
 } from './liturgy/liturgy-command.ts';
 import { runLiturgyCommand, type LiturgyRunOutcome } from './liturgy/liturgy-run.ts';
-import { LITURGY_CLASSIFICATIONS_PATH, LITURGY_EXPECTED_COUNTS_PATH } from './liturgy/oracle-paths.ts';
+import {
+  LITURGY_CLASSIFICATIONS_PATH,
+  LITURGY_EXPECTED_COUNTS_PATH,
+  MEASURED_LITURGY_COUNTS_FILE_NAME,
+} from './liturgy/oracle-paths.ts';
 import { createBootstrapVigiliaSide } from './liturgy/vigilia-side.ts';
 import { describeRepositoryPath } from './paths.ts';
 
@@ -89,8 +94,9 @@ function printOutputs(outcome: LiturgyRunOutcome, options: LiturgyCommandOptions
     );
   }
   if (outcome.context.impactFile !== null) console.log(`Rapport d'impact : ${outcome.context.impactFile}.`);
+  const measured = outcome.verdict === null ? '' : `, ${MEASURED_LITURGY_COUNTS_FILE_NAME}`;
   console.log(
-    `Rapports dans ${describeRepositoryPath(options.output)} : summary.json, differences.json, report.md.`,
+    `Rapports dans ${describeRepositoryPath(options.output)} : summary.json, differences.json, report.md${measured}.`,
   );
 }
 

@@ -41,11 +41,12 @@ export type LiturgyCheckInput = {
   /** Plateforme de l'oracle lu (`win32-x64`, `linux-x64`…). */
   platform: string;
   /**
-   * Vrai si des jours dépendant de la plateforme sont ôtés de la comparaison (plateforme autre que la
-   * référence) : les nombres mesurés ne peuvent plus égaler ceux de la référence ; leurs écarts
-   * deviennent des avertissements. Empreintes, classements et tables restent contrôlés.
+   * Jours dépendant de la plateforme ôtés de la comparaison (plateforme autre que la référence ; vide
+   * sur la référence). Les nombres qui dépendent des jours ne peuvent plus égaler ceux de la
+   * référence, et les classements de ces jours ne peuvent plus être confrontés à un écart : les uns et
+   * les autres deviennent des avertissements. Empreintes, tables et autres classements restent contrôlés.
    */
-  isExcludingDates: boolean;
+  excludedDates: ReadonlySet<string>;
   divinumOfficiumCommit: string;
   transferTables: TransferTablesCounts;
 };
@@ -82,7 +83,18 @@ function classifyFidelity(input: LiturgyCheckInput, fidelity: PassResult): Litur
       if (cited.length === 0) return null;
       return { category: 'vigilia-bug', reason: R1_PENDING_REASON, evidence: cited.map(describeR1Evidence) };
     },
+    input.excludedDates,
   );
+}
+
+/** Avertissement : classements des jours ôtés, non contrôlés sur cette plateforme. */
+function describeSkippedClassifications(input: LiturgyCheckInput, skipped: readonly string[]): string[] {
+  if (skipped.length === 0) return [];
+  return [
+    `${skipped.length} classement(s) non contrôlé(s) : jours dépendant de la plateforme ôtés sous ${input.platform} ` +
+      `(référence ${input.expected.oracleFingerprints.platform}) ; contrôlés sur la référence.`,
+    ...skipped.map((unit) => `classement non contrôlé : ${unit}`),
+  ];
 }
 
 function measureFamilyCounts(
@@ -143,7 +155,7 @@ function describeMismatches(
   input: LiturgyCheckInput,
   mismatches: readonly LiturgyExpectedCountMismatch[],
 ): { problems: string[]; warnings: string[] } {
-  const isWarning = (name: string) => input.isExcludingDates && !DATE_INDEPENDENT_LEAVES.test(name);
+  const isWarning = (name: string) => input.excludedDates.size > 0 && !DATE_INDEPENDENT_LEAVES.test(name);
   const describe = (mismatch: LiturgyExpectedCountMismatch) =>
     `nombre attendu différent : ${describeLiturgyExpectedCountMismatch(mismatch)}`;
   const failing = mismatches.filter((mismatch) => !isWarning(mismatch.name));
@@ -212,6 +224,6 @@ export function judgeLiturgyComparison(input: LiturgyCheckInput): LiturgyVerdict
     mismatches,
     problems,
     countProblems: described.problems,
-    warnings: described.warnings,
+    warnings: [...described.warnings, ...describeSkippedClassifications(input, fidelity.skipped)],
   };
 }

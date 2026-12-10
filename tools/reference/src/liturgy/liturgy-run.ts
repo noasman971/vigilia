@@ -26,7 +26,7 @@ import { writeLiturgyReports, type LiturgyRunContext } from './liturgy-report.ts
 import { buildImpactReport, writeImpactReport, type ImpactVariant } from './impact-report.ts';
 import { DEFAULT_ORACLE_YEARS } from './oracle-command.ts';
 import { readComparedOracleManifest } from './oracle-outputs.ts';
-import { LITURGY_IMPACT_DIRECTORY_NAME } from './oracle-paths.ts';
+import { LITURGY_IMPACT_DIRECTORY_NAME, MEASURED_LITURGY_COUNTS_FILE_NAME } from './oracle-paths.ts';
 import {
   isR1GuardActive,
   readDatabaseSchemaStateFile,
@@ -148,7 +148,9 @@ function prepareRun(options: LiturgyCommandOptions, environment: LiturgyRunEnvir
   if (options.mode === 'update-expected-counts' && excludedDates.length > 0) {
     throw new Error(
       `--update-expected-counts sous ${platform} avec des jours dépendant de la plateforme : ` +
-        `mets à jour sous la plateforme de référence (${expected.oracleFingerprints.platform}).`,
+        `mets à jour sous la plateforme de référence (${expected.oracleFingerprints.platform}). ` +
+        `En CI, recopie le fichier ${MEASURED_LITURGY_COUNTS_FILE_NAME} écrit dans le journal du job ` +
+        '« Liturgie » (ADR 0008, section 8.9).',
     );
   }
   return {
@@ -187,7 +189,7 @@ function judge(
     expected: prepared.expected,
     schemaState: prepared.database,
     platform: prepared.platform,
-    isExcludingDates: prepared.excludedDates.length > 0,
+    excludedDates: new Set(prepared.excludedDates),
     divinumOfficiumCommit: environment.pinnedCommit,
     transferTables: checkTransferTables(readOracleTransferTables(options.oracle)),
   });

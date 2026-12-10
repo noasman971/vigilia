@@ -14,6 +14,7 @@ import {
 } from '../../src/liturgy/comparable-day.ts';
 import { collectReferenceValues, compareSideValues } from '../../src/liturgy/compare-days.ts';
 import { compareProperTexts } from '../../src/liturgy/compare-propers.ts';
+import { normalizeProperText } from '../../src/liturgy/normalize-liturgy.ts';
 import type { SideValues } from '../../src/liturgy/vigilia-side.ts';
 import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
 
@@ -90,8 +91,16 @@ describe('toComparable…', () => {
       createProperLine('2030-05-01', { text: 'Textus.  \n\n\n' }),
       createProperLine('2030-05-01', { section: 'Communio', text: null }),
       createProperLine('2030-05-01', { section: 'Communicantes', text: 'Alter.' }),
+      createProperLine('2030-05-01', {
+        section: 'Oratio',
+        text: 'v. Orémus.\n\n\nTextus.\n$Qui tecum\n\n\n',
+      }),
     ]);
-    expect(texts).toEqual({ Introitus: 'Textus.\n', Communio: null });
+    expect(texts).toEqual({
+      Introitus: 'Textus.\n',
+      Communio: null,
+      Oratio: '$Oremus\n\nTextus.\n$Qui tecum\n',
+    });
   });
 });
 
@@ -164,22 +173,49 @@ describe('compareSideValues', () => {
 
 describe('compareProperTexts', () => {
   it('égalité stricte, puis aux lignes vides près', () => {
-    expect(compareProperTexts('Introitus', 'Textus.\n', 'Textus.\n')).toBe('identical');
-    expect(compareProperTexts('Introitus', 'Textus.\n\nAlter.\n', 'Textus.\nAlter.\n')).toBe(
-      'identicalModuloBlankLines',
-    );
-    expect(compareProperTexts('Introitus', 'Textus.\n', 'Alter.\n')).toBe('different');
+    expect(compareProperTexts('Textus.\n', 'Textus.\n')).toBe('identical');
+    expect(compareProperTexts('Textus.\n\nAlter.\n', 'Textus.\nAlter.\n')).toBe('identicalModuloBlankLines');
+    expect(compareProperTexts('Textus.\n', 'Alter.\n')).toBe('different');
   });
 
   it('null des deux côtés est identique ; d’un seul côté, différent', () => {
-    expect(compareProperTexts('Communio', null, null)).toBe('identical');
-    expect(compareProperTexts('Communio', 'Textus.\n', null)).toBe('different');
+    expect(compareProperTexts(null, null)).toBe('identical');
+    expect(compareProperTexts('Textus.\n', null)).toBe('different');
   });
+});
 
-  it('oraison : « _ » et « $Oremus » ne comptent pas', () => {
-    expect(compareProperTexts('Oratio', '$Oremus\nTextus.\n_\n', 'Textus.\n')).toBe(
+// Oraisons dans la forme de l'oracle réel (propers-2020.jsonl, textes remplacés par du remplissage),
+// face au jeton que garde le moteur ; les deux côtés passent par normalizeProperText.
+describe('oraisons : « v. Orémus. » de Divinum Officium face au jeton $Oremus', () => {
+  const compareOration = (reference: string, vigilia: string) =>
+    compareProperTexts(normalizeProperText('Oratio', reference), normalizeProperText('Oratio', vigilia));
+  const doWithCommemoration =
+    'v. Orémus.\n\n\nTextus primus.\n$Qui tecum\n\n\n_\nv. Orémus.\n\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum\n';
+
+  it('séparateur et invitation de DO égaux au jeton, dans les deux sens', () => {
+    const vigilia =
+      '$Oremus\n\nTextus primus.\n$Qui tecum\n\n_\n$Oremus\n\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum';
+    expect(compareOration(doWithCommemoration, vigilia)).toBe('identical');
+    expect(compareOration(vigilia, doWithCommemoration)).toBe('identical');
+    expect(compareOration(doWithCommemoration, vigilia.replaceAll('\n\n', '\n'))).toBe(
       'identicalModuloBlankLines',
     );
-    expect(compareProperTexts('Introitus', '$Oremus\nTextus.\n', 'Textus.\n')).toBe('different');
+  });
+
+  it('une invitation ou un « _ » d’un seul côté reste un écart', () => {
+    const withoutSecondOremus =
+      '$Oremus\nTextus primus.\n$Qui tecum\n_\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum\n';
+    const withoutSeparator =
+      '$Oremus\nTextus primus.\n$Qui tecum\n$Oremus\n!Commemoratio Ficta\nv. Textus secundus.\n$Per Dominum\n';
+    expect(compareOration(doWithCommemoration, withoutSecondOremus)).toBe('different');
+    expect(compareOration(doWithCommemoration, withoutSeparator)).toBe('different');
+  });
+
+  it('leçon des Quatre-Temps : un $Oremus des données omis par Vigilia reste un écart', () => {
+    const doEmberLesson = '_\n!!Oratio\n$Oremus\nV. Versus.\nR. Responsum.\n\nTextus.\n$Per Dominum\n';
+    expect(
+      compareOration(doEmberLesson, '_\n!!Oratio\nV. Versus.\nR. Responsum.\nTextus.\n$Per Dominum\n'),
+    ).toBe('different');
+    expect(compareOration(doEmberLesson, doEmberLesson.replace('$Oremus', 'v. Orémus.'))).toBe('identical');
   });
 });

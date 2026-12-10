@@ -4,8 +4,13 @@
  * La clé comparée est la liste ordonnée des commémoraisons effectivement dites, après la limite de
  * 1960, à Laudes et à chaque messe. L'oracle donne, pour chacune, son origine brute : fichier lu par
  * `getcommemoratio` (`getcommemoratio:Sancti/09-01.txt` à l'office, `Sancti/09-01.txt` à la messe),
- * texte inclus dans un office (`embedded:…`), vigile (`vigilia…`). Ce module en fait un identifiant
- * normalisé ; le moteur produira les mêmes par construction (grammaire : `COMMEMORATION_ID_PATTERN`).
+ * texte inclus dans un office (`embedded:…`), vigile (`vigilia:<fichier>`). Ce module en fait un
+ * identifiant normalisé ; le moteur produira les mêmes par construction (grammaire :
+ * `COMMEMORATION_ID_PATTERN`).
+ *
+ * Vigile à la messe : `setcc` code 3 ne vient, en 1960, que d'une vigile transférée (`$transfervigil`,
+ * `missa/propers.pl` l. 275-279), dont l'oracle note le fichier. L'oraison de vigile du gagnant n'est
+ * pas une commémoraison : DO l'ajoute au texte de l'oraison, sans `setcc` (l. 266-271).
  */
 import { normalizeFileName } from './normalize-liturgy.ts';
 
@@ -21,7 +26,10 @@ export const PROPAGATION_ID = 'pro-fidei-propagatione';
  */
 export const EMBEDDED_SUFFIX = '#Commemoratio';
 
-/** Suffixe d'une vigile commémorée (`vigilia_commemoratio`, setcc code 3 ; aucun cas en 2020-2050). */
+/**
+ * Suffixe d'une vigile commémorée : office, `vigilia_commemoratio` ; messe, `setcc` code 3 (vigile
+ * transférée). Aucun cas en 2020-2050.
+ */
 export const VIGIL_SUFFIX = '#Vigilia';
 
 /**
@@ -72,6 +80,9 @@ function identifyEmbedded(raw: string): string {
 /** Préfixes des origines de l'office (`perl/liturgy-oracle.pl`, `watch_office_commemorations`). */
 const OFFICE_SOURCE_PATTERN = /^(getcommemoratio|vigilia|embedded):(.+)$/u;
 
+/** Vigile transférée à la messe (`describe_setcc_source`) : `vigilia:<fichier>`, jamais `?`. */
+const MASS_VIGIL_SOURCE_PATTERN = /^vigilia:([^?]+)$/u;
+
 /**
  * Identifiant d'une commémoraison dite à Laudes.
  * @param source Origine notée par l'oracle (`getcommemoratio:…`, `vigilia:…`, `embedded:…`).
@@ -90,15 +101,15 @@ export function identifyOfficeCommemoration(source: string, winner: string): str
 
 /**
  * Identifiant d'une commémoraison dite à une messe.
- * @param source Origine notée par l'oracle : fichier, `embedded:…`, `vigilia`.
- * @param winner Gagnant de la messe (pour une vigile).
- * @throws Error pour une origine absente ou inconnue.
+ * @param source Origine notée par l'oracle : fichier, `embedded:…`, `vigilia:<fichier>`.
+ * @throws Error pour une origine absente ou inconnue, dont une vigile sans fichier.
  */
-export function identifyMassCommemoration(source: string | null, winner: string): string {
-  if (source === null || source === '?' || source === 'embedded:?') {
+export function identifyMassCommemoration(source: string | null): string {
+  if (source === null || source.includes('?') || source === 'vigilia') {
     throw new Error(`Origine de commémoraison inconnue à la messe : « ${source ?? 'null'} ».`);
   }
-  if (source === 'vigilia') return `${normalizeCommemoratedFile(winner)}${VIGIL_SUFFIX}`;
+  const vigil = MASS_VIGIL_SOURCE_PATTERN.exec(source);
+  if (vigil !== null) return `${normalizeCommemoratedFile(vigil[1]!)}${VIGIL_SUFFIX}`;
   if (source.startsWith('embedded:')) return identifyEmbedded(source.slice('embedded:'.length));
   return identifyFile(source);
 }

@@ -246,7 +246,7 @@ entrent dans la clé de cache : une copie avec plus ou moins de dossiers recalcu
 | Fichier | Contenu |
 |---|---|
 | `horas-<année>.jsonl` | Office, une ligne par date : `winner`, `rank`, `rankLine`, `classLabel`, `title`, `color`, `commune`, `communeType`, `week`, `temporal`, `dayOfWeek`, `rule`, `commemorations` (clé de `%cc` et origine, dans l'ordre dit), `error`. |
-| `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria`, `credo`, `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine et le code de `setcc`. |
+| `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria`, `credo`, `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine (fichier lu par `getcommemoratio`, `embedded:<fichier>`, `vigilia:<fichier>` pour une vigile transférée) et le code de `setcc`. |
 | `propers-<année>.jsonl` | Avec `--propers` : une ligne par date, messe et section (14 sections, de l'introït au dernier Évangile, dont le Communicantes) ; texte d'avant l'affichage (`null` si l'Ordo ne l'affiche pas) et sa source : branche de `getitem` ou de `oratio`, fichier, section ; `key` (préface, Communicantes, Hanc igitur) ; `ordoBranch` quand une branche de l'Ordo tient lieu de la fonction. |
 | `transfer-tables.json` | Les 70 tables de transfert. |
 | `temporal-substitutions-1960.json` | Les 25 remplacements de fichiers du temporal, et la ligne écartée. |
@@ -312,7 +312,7 @@ Compare, jour par jour, le calendrier et la messe de Vigilia à l'oracle, clé p
 |---|---|
 | `npm run liturgie:comparer` | Les deux passes, rapports complets ; code 0 sauf comparaison impossible. |
 | `npm run liturgie:comparer -- --check` | Le même ; code 1 au moindre problème (liste plus bas). Écrit aussi les empreintes de l'oracle. C'est l'étape de la CI (job « Liturgie »). |
-| `npm run liturgie:comparer -- --update-expected-counts` | Réécrit `liturgy-expected-counts.json` à partir de la mesure (base publique et oracle par défaut seulement). Relire le diff, le justifier au commit. |
+| `npm run liturgie:comparer -- --update-expected-counts` | Réécrit `liturgy-expected-counts.json` à partir de la mesure (base publique et oracle par défaut seulement). Relire le diff, le justifier au commit. Refusé hors de la plateforme de référence quand des jours dépendent de la plateforme (voir plus bas). |
 | `npm run liturgie:comparer -- --policy <politique>` | Passe sous `divinum-officium`, `written-rubrics` ou `current`, comparée à DO et à `current` : rapport d'impact `impact/impact-policy-<politique>.json`. Sans jugement. |
 | `npm run liturgie:comparer -- --decision <id>=<option>` | Passe sous `current` avec cette option imposée : rapport d'impact `impact/impact-<id>.json`. Sans jugement. |
 | `--output <dossier>`, `--base <base>`, `--oracle <dossier>` | Autres chemins (par défaut `.cache/reference/liturgy`, `content/build/public.sqlite`, `.cache/reference/liturgy/oracle`). |
@@ -336,8 +336,13 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    rien ; les lots du moteur le remplissent. Seules les familles de `comparedKeys` sont demandées ;
    les autres sont « non comparées » (`notCompared` de `summary.json`), jamais en écart.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
-   (textes des propres seulement ; dans les oraisons, `_` et `$Oremus` ne comptent pas non plus),
-   `different`. Une valeur d'un seul côté est un écart ; `null` des deux côtés est identique.
+   (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
+   d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux
+   textes passent par `normalizeProperText` (ADR 0008, section 8.5) : dans les trois oraisons, la
+   ligne « v. Orémus. », que Divinum Officium ajoute déjà développée (en tête, et après « _ » avant
+   la première commémoraison), devient le jeton `$Oremus`, que garde le moteur. Les `$Oremus` de la
+   sortie de DO sont du texte des données (leçons des Quatre-Temps) : gardés. Aucune ligne n'est
+   ôtée : un `$Oremus` ou un « _ » d'un seul côté reste un écart.
 6. **Deux passes** (`liturgy-comparison.ts`) : fidélité (`divinum-officium`) et réglages (`current`).
    Une année de l'oracle est lue à la fois.
 7. **Jugement** (`liturgy-check.ts`) : classement des écarts de la passe de fidélité, garde R1,
@@ -353,8 +358,8 @@ la garde R1 avec une base qui a la table des remplacements ; nombre ou empreinte
 Objet, de l'unité vers `{ category, decisionId?, reason, evidence, vigiliaValue, referenceValue }`.
 Catégories de `classifications.ts`. Un texte des propres y est noté par `sha256:<hex>` du texte
 normalisé, jamais en clair. Un classement dont l'unité n'est plus en écart, ou dont une valeur a changé,
-est périmé. Seuls les écarts de la passe de fidélité s'y classent ; un écart dû à un réglage est
-attribué à sa décision. Vide au lot P02.
+est périmé (sauf sur un jour ôté hors de la plateforme de référence, plus bas). Seuls les écarts de la
+passe de fidélité s'y classent ; un écart dû à un réglage est attribué à sa décision. Vide au lot P02.
 
 ### Garde « base au schéma 1 » (R1)
 
@@ -385,13 +390,27 @@ explication), `transferTables`. `--update-expected-counts` garde `comparedKeys` 
 
 Empreinte d'une sortie : sha256 de ses lignes hors des jours de `platformDependentDays` (sans tel jour,
 celle du fichier). Sur une plateforme autre que la référence, ces jours sont ôtés de la comparaison ;
-un nombre qui dépend des jours devient alors un avertissement. Procédure : ADR 0008, section 8.9.
+un nombre qui dépend des jours devient alors un avertissement, et un classement d'un de ces jours
+aussi (laissé de côté, pas « périmé » ; contrôlé sur la référence). Empreintes, tables de transfert et
+classements des autres jours restent contrôlés. `--update-expected-counts` y est refusé : quand la
+référence est la CI Linux, on recopie les nombres mesurés que le job écrit dans son journal en cas
+d'échec (`liturgy-expected-counts.measured.json`). Procédure : ADR 0008, section 8.9.
 
 ### Sorties (jamais versionnées)
 
 `.cache/reference/liturgy/` : `summary.json` (chiffres, sans texte), `differences.json` et
-`report.md` (écarts ; les textes des propres y figurent), `impact/`. La console n'affiche que des
-chiffres, des unités et des empreintes.
+`report.md` (écarts ; les textes des propres y figurent), `impact/`, et
+`liturgy-expected-counts.measured.json` (nombres mesurés au format du fichier versionné, sans texte ;
+écrit à chaque jugement, ôté après une variante). La console n'affiche que des chiffres, des unités et
+des empreintes.
+
+### CI (job « Liturgie »)
+
+Le cache d'Actions de l'oracle est restauré par préfixe (`liturgy-oracle-<os>-<arch>-`) : le
+manifeste décide de ce qui est recalculé. L'oracle est sauvé aussitôt sous l'empreinte de son
+manifeste, si elle n'est pas la clé restaurée : chaque recalcul (scripts, copie, version de Perl) donne
+une nouvelle clé. En cas d'échec de la comparaison, le journal montre les empreintes de chaque unité et
+les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas testée**.
 
 ### Mesures (10 décembre 2026 ; Windows, base publique au schéma 1)
 

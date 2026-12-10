@@ -86,7 +86,10 @@ export const massDayLineSchema = z.strictObject({
   massNumber: massNumberSchema,
   massCount: massNumberSchema,
   massChoice: z.string().nullable(),
-  /** Commémoraisons dites : clé de `%cc`, origine (fichier, `embedded:…`, `vigilia`), code de `setcc`. */
+  /**
+   * Commémoraisons dites : clé de `%cc`, origine (fichier, `embedded:…`, `vigilia:<fichier>`), code
+   * de `setcc`.
+   */
   commemorations: z.array(
     z.strictObject({ key: z.string(), source: z.string().nullable(), code: z.number().int().nullable() }),
   ),

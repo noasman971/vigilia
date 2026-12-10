@@ -256,9 +256,14 @@ sub watch_office_commemorations {
 }
 
 # Source d'une commémoraison insérée par setcc (missa/propers.pl, l. 379-431), d'après son code.
+# Code 3 : vigile transférée, fichier $transfervigil (propers.pl l. 275-279 ; horascommon.pl l. 124-128).
+# En 1960, la vigile du gagnant entre dans le texte de l'oraison, sans setcc (propers.pl l. 266-271).
+# Code 13 (« commemorated », propers.pl l. 481-484) n'est appelé que hors de 1960 (l. 331) : inconnu.
 sub describe_setcc_source {
   my ($code) = @_;
-  return 'vigilia' if ($code % 10) == 3;
+  my $vigil = $main::transfervigil;
+  return 'vigilia:' . (defined $vigil && $vigil ne '' ? $vigil : '?') if $code == 3;
+  return '?' if $code == 13;
   return 'embedded:' . (defined $main::ite ? $main::ite : '?') if $code >= 10;
   return defined $LAST_COMMEMORATED_FILE ? $LAST_COMMEMORATED_FILE : '?';
 }

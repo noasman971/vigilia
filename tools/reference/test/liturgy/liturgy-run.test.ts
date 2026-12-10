@@ -62,10 +62,11 @@ function createFixtureYear(): FixtureYear {
       mass('2030-01-03', 'Sancti/01-03.txt', 2, []),
     ],
     propers: [
+      // Forme de l'oracle réel (invitation développée, lignes vides), texte de remplissage.
       createProperLine('2030-01-01', {
         winner: 'Sancti/01-01.txt',
         section: 'Oratio',
-        text: '$Oremus\nTextus.\n_',
+        text: 'v. Orémus.\n\n\nTextus.\n$Qui tecum\n\n\n',
       }),
       createProperLine('2030-01-01', { winner: 'Sancti/01-01.txt', section: 'Communicantes', text: null }),
     ],
@@ -99,7 +100,7 @@ function createFakeSide(
         appliedDecisions: [],
       })),
     composeMass: (date, massNumber) => ({
-      Oratio: date === '2030-01-01' && massNumber === 1 ? 'Textus.' : null,
+      Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null,
     }),
   };
 }
@@ -172,6 +173,10 @@ describe('sans clé active (livrable du lot P02)', () => {
         existsSync(join(setup.paths.output, name)),
       ),
     ).toBe(true);
+    // Nombres mesurés au format du fichier versionné : ceux que la CI montre (ADR 0008, section 8.9).
+    expect(readFileSync(join(setup.paths.output, 'liturgy-expected-counts.measured.json'), 'utf8')).toBe(
+      readFileSync(setup.paths.expectedCounts, 'utf8'),
+    );
     const report = readFileSync(join(setup.paths.output, 'report.md'), 'utf8');
     expect(report).toContain('Aucun écart.');
     expect(report).toContain('- Aucune.');
@@ -272,7 +277,7 @@ describe('passe de fidélité', () => {
     );
   });
 
-  it('compte les textes identiques aux lignes vides près', () => {
+  it('compte les textes identiques aux lignes vides près (« v. Orémus. » de DO face au jeton)', () => {
     const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side: createFakeSide(DO_WINNERS) });
     const check = updateThenCheck(setup);
     expect(check.verdict?.problems).toEqual([]);
@@ -350,8 +355,11 @@ describe('variantes', () => {
       comparedKeys: ['horas.winner'],
       side: createFakeSide(DO_WINNERS, { winners: { '2030-01-01': 'Sancti/01-09' } }),
     });
+    run(setup, 'report');
+    expect(existsSync(join(setup.paths.output, 'liturgy-expected-counts.measured.json'))).toBe(true);
     const outcome = run(setup, 'decision', { decision: { decisionId: 'fictaDecisio', option: 'do' } });
     expect(outcome.verdict).toBeNull();
+    expect(existsSync(join(setup.paths.output, 'liturgy-expected-counts.measured.json'))).toBe(false);
     expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio.json'));
     expect(readJson(outcome.impactPath!)).toMatchObject({
       dayCount: 1,
@@ -368,8 +376,22 @@ describe('variantes', () => {
 });
 
 describe('jours dépendant de la plateforme', () => {
-  function setUpOtherPlatform(): Setup {
-    const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
+  /** Le 2030-01-03 dépend de la plateforme ; Vigilia y diffère de DO (gagnant), écart classé. */
+  const EXCLUDED_UNIT = '2030-01-03|horas|winner';
+  const EXCLUDED_CLASSIFICATION = {
+    category: 'vigilia-bug',
+    reason: 'raison factice',
+    evidence: ['Fichier factice, l. 1'],
+    vigiliaValue: 'Sancti/01-04',
+    referenceValue: 'Sancti/01-03',
+  };
+
+  function setUpPlatformDependentDay(): Setup {
+    const setup = setUp({
+      comparedKeys: ['horas.winner'],
+      side: createFakeSide({ ...DO_WINNERS, '2030-01-03': 'Sancti/01-04' }),
+    });
+    writeJson(setup.paths.classifications, { [EXCLUDED_UNIT]: EXCLUDED_CLASSIFICATION });
     run(setup, 'update-expected-counts');
     const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
     expected.platformDependentDays = { '2030-01-03': 'explication factice' };
@@ -378,27 +400,72 @@ describe('jours dépendant de la plateforme', () => {
     return setup;
   }
 
-  it('sur la référence, le jour est comparé ; son empreinte est ôtée', () => {
-    const setup = setUpOtherPlatform();
+  /** Nombres attendus vus d'une autre plateforme : la référence devient « other-x64 ». */
+  function moveReference(setup: Setup, change: (expected: LiturgyExpectedCounts) => void = () => {}): void {
+    const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    expected.oracleFingerprints.platform = 'other-x64';
+    change(expected);
+    writeJson(setup.paths.expectedCounts, expected);
+  }
+
+  it('sur la référence, le jour est comparé, son classement contrôlé ; son empreinte est ôtée', () => {
+    const setup = setUpPlatformDependentDay();
     const check = run(setup, 'check');
     expect(check.context.excludedDates).toEqual([]);
     expect(check.verdict?.problems).toEqual([]);
+    expect(check.verdict?.warnings).toEqual([]);
     expect(check.comparison.range.days).toBe(3);
+    setup.side = createFakeSide(DO_WINNERS);
+    expect(run(setup, 'check').verdict?.problems).toContain(
+      `classement périmé (no-longer-different) : ${EXCLUDED_UNIT}`,
+    );
   });
 
-  it('ailleurs, le jour est ôté avec un avertissement ; les empreintes restent contrôlées', () => {
-    const setup = setUpOtherPlatform();
-    const expected = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
-    writeJson(setup.paths.expectedCounts, {
-      ...expected,
-      oracleFingerprints: { ...expected.oracleFingerprints, platform: 'other-x64' },
-    });
+  it('ailleurs, le jour est ôté ; nombres et classement du jour passent en avertissements', () => {
+    const setup = setUpPlatformDependentDay();
+    moveReference(setup);
     const check = run(setup, 'check');
     expect(check.context.excludedDates).toEqual(['2030-01-03']);
     expect(check.verdict?.problems).toEqual([]);
     expect(check.verdict?.warnings[0]).toMatch(
       /jours dépendant de la plateforme ôtés sous test-x64 \(référence other-x64\)/u,
     );
+    expect(check.verdict?.warnings).toContain(`classement non contrôlé : ${EXCLUDED_UNIT}`);
+    expect(check.verdict?.fidelity.stale).toEqual([]);
     expect(() => run(setup, 'update-expected-counts')).toThrow(/plateforme de référence \(other-x64\)/u);
+  });
+
+  it('ailleurs, une empreinte de l’oracle qui diffère reste un problème', () => {
+    const setup = setUpPlatformDependentDay();
+    moveReference(setup, (expected) => {
+      expected.oracleFingerprints.outputs['horas-2030.jsonl'] = `sha256:${'0'.repeat(64)}`;
+    });
+    const problems = run(setup, 'check').verdict?.problems ?? [];
+    expect(problems[0]).toMatch(
+      /^nombre attendu différent : oracleFingerprints\.outputs\.horas-2030\.jsonl : /u,
+    );
+    expect(problems[1]).toMatch(/mesurées sous test-x64, référence other-x64 : suivre la procédure/u);
+  });
+
+  it('ailleurs, un nombre de tables de transfert qui diffère reste un problème', () => {
+    const setup = setUpPlatformDependentDay();
+    moveReference(setup, (expected) => {
+      expected.transferTables.tables = 70;
+    });
+    expect(run(setup, 'check').verdict?.problems[0]).toBe(
+      'nombre attendu différent : transferTables.tables : attendu 70, mesuré 0',
+    );
+  });
+
+  it('ailleurs, un classement d’un autre jour reste contrôlé', () => {
+    const setup = setUpPlatformDependentDay();
+    moveReference(setup);
+    writeJson(setup.paths.classifications, {
+      [EXCLUDED_UNIT]: EXCLUDED_CLASSIFICATION,
+      '2030-01-02|horas|winner': { ...EXCLUDED_CLASSIFICATION, vigiliaValue: 'X/Y', referenceValue: 'X/Z' },
+    });
+    expect(run(setup, 'check').verdict?.problems).toEqual([
+      'classement périmé (no-longer-different) : 2030-01-02|horas|winner',
+    ]);
   });
 });

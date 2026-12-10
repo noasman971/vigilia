@@ -1,10 +1,11 @@
 /**
- * Normalisation des valeurs de Divinum Officium avant la comparaison liturgique (ADR 0008,
- * section 8.5). Le côté Vigilia produit directement ces formes ; seules les valeurs de l'oracle
- * passent par ici.
+ * Normalisation des valeurs avant la comparaison liturgique (ADR 0008, section 8.5). Les noms, classes
+ * et couleurs de Divinum Officium passent par ici ; le côté Vigilia les produit directement dans cette
+ * forme. Les textes des propres passent par `normalizeProperText`, des deux côtés.
  *
- * Rien n'est réécrit dans un texte : les espaces de fin de ligne et les suites de lignes vides sont
- * seules touchées ; jetons `$…` et `&…`, marques `<<…>>` et `⟦manquant …⟧` restent tels quels.
+ * Dans un texte, seuls changent les espaces de fin de ligne, les suites de lignes vides et, dans les
+ * oraisons, la forme développée de `$Oremus` (ramenée au jeton) ; jetons `$…` et `&…`, marques `<<…>>`
+ * et `⟦manquant …⟧` restent tels quels. Aucune ligne n'est ôtée, sauf des lignes vides.
  */
 import { createHash } from 'node:crypto';
 
@@ -39,8 +40,25 @@ const LANGUAGE_FOLDER_PATTERN = /^Latin\//u;
 /** Sections des propres qui portent des oraisons (avec leurs commémoraisons). */
 export const ORATION_SECTIONS = ['Oratio', 'Secreta', 'Postcommunio'] as const;
 
-/** Lignes séparatrices d'une oraison : `_` seul (avant une commémoraison) et le jeton `$Oremus`. */
-const ORATION_SEPARATOR_LINES: ReadonlySet<string> = new Set(['_', '$Oremus']);
+/** Jeton de l'invitation « Orémus » (`Ordo/Prayers.txt`, section `[Oremus]`). */
+export const OREMUS_TOKEN = '$Oremus';
+
+/**
+ * Forme développée de `$Oremus` en latin : `prayer('Oremus')` (`LanguageTextTools.pm` l. 152) rend la
+ * section `[Oremus]` de `missa/Latin/Ordo/Prayers.txt` (l. 199-200). `oratio` de `missa/propers.pl`
+ * la met en tête de l'oraison et de la postcommunion (l. 242), et avant la première commémoraison,
+ * après « _ » (`$oremusflag`, l. 263). À l'affichage, le jeton se développe de la même façon
+ * (`expand`, `horas/webdia.pl` l. 1094-1135).
+ */
+export const EXPANDED_OREMUS_LINE = 'v. Orémus.';
+
+/**
+ * Vrai pour une section d'oraison (Oratio, Secreta, Postcommunio).
+ * @param section Nom de la section des propres.
+ */
+export function isOrationSection(section: string): boolean {
+  return (ORATION_SECTIONS as readonly string[]).includes(section);
+}
 
 /**
  * Nom de fichier normalisé : « .txt » et dossier de langue ôtés, « Dossier/../ » résolu
@@ -95,16 +113,31 @@ export function normalizeLiturgyText(text: string): string {
 }
 
 /**
- * Forme « aux lignes vides près » d'un texte déjà normalisé : sans aucune ligne vide (Divinum
- * Officium avale des lignes vides autour d'un renvoi, `$InclusionRegex`). Pour une oraison, les
- * lignes séparatrices `_` et `$Oremus` sont ôtées aussi (section 8.5).
- * @param normalizedText Texte rendu par `normalizeLiturgyText`.
- * @param isOration Vrai pour Oratio, Secreta et Postcommunio.
+ * Texte d'une section des propres dans la forme comparée, pour les deux côtés : `normalizeLiturgyText`,
+ * puis, dans une oraison, chaque ligne `v. Orémus.` ramenée au jeton `$Oremus`. Divinum Officium
+ * développe l'invitation qu'il ajoute lui-même et garde le jeton venu des données (leçons des
+ * Quatre-Temps, `LectionesTemporum`) ; le moteur garde les jetons (ADR 0008, section 6.4). Aucune
+ * ligne n'est ôtée : un `$Oremus` présent d'un seul côté reste un écart. « _ » et « V. Orémus. » (texte
+ * des données, autre affichage) restent tels quels.
+ * @param section Nom de la section des propres.
+ * @param text Texte d'avant l'affichage.
  */
-export function removeBlankLines(normalizedText: string, isOration: boolean): string {
-  const lines = normalizedText
+export function normalizeProperText(section: string, text: string): string {
+  const normalized = normalizeLiturgyText(text);
+  if (!isOrationSection(section)) return normalized;
+  return normalized
     .split('\n')
-    .filter((line) => line !== '' && !(isOration && ORATION_SEPARATOR_LINES.has(line.trim())));
+    .map((line) => (line === EXPANDED_OREMUS_LINE ? OREMUS_TOKEN : line))
+    .join('\n');
+}
+
+/**
+ * Forme « aux lignes vides près » d'un texte déjà normalisé : sans aucune ligne vide (Divinum
+ * Officium avale des lignes vides autour d'un renvoi, `$InclusionRegex`). Aucune autre ligne n'est ôtée.
+ * @param normalizedText Texte rendu par `normalizeProperText` (ou `normalizeLiturgyText`).
+ */
+export function removeBlankLines(normalizedText: string): string {
+  const lines = normalizedText.split('\n').filter((line) => line !== '');
   return lines.length === 0 ? '' : `${lines.join('\n')}\n`;
 }
 

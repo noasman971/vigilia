@@ -42,43 +42,43 @@ describe('identifyOfficeCommemoration', () => {
 
 describe('identifyMassCommemoration', () => {
   it('variante de messe : suffixe « m1 » ôté, « r » gardé', () => {
-    expect(identifyMassCommemoration('Sancti/12-25m2.txt', 'X/Y')).toBe('Sancti/12-25');
-    expect(identifyMassCommemoration('Sancti/05-01rm1.txt', 'X/Y')).toBe('Sancti/05-01r');
+    expect(identifyMassCommemoration('Sancti/12-25m2.txt')).toBe('Sancti/12-25');
+    expect(identifyMassCommemoration('Sancti/05-01rm1.txt')).toBe('Sancti/05-01r');
   });
 
   it('dimanche repris : PentEpi devient Epi (même identifiant qu’à l’office)', () => {
-    expect(identifyMassCommemoration('Tempora/PentEpi4-0.txt', 'Sancti/11-01.txt')).toBe('Tempora/Epi4-0');
+    expect(identifyMassCommemoration('Tempora/PentEpi4-0.txt')).toBe('Tempora/Epi4-0');
   });
 
   it('octave de Noël : texte inclus de Sancti/12-26 à 12-28 vers Tempora/Nat26 à Nat28', () => {
-    expect(identifyMassCommemoration('embedded:Sancti/12-26.txt', 'X/Y')).toBe('Tempora/Nat26');
-    expect(identifyMassCommemoration('embedded:Sancti/12-27.txt', 'X/Y')).toBe('Tempora/Nat27');
-    expect(identifyMassCommemoration('embedded:Sancti/12-28r.txt', 'X/Y')).toBe('Tempora/Nat28');
+    expect(identifyMassCommemoration('embedded:Sancti/12-26.txt')).toBe('Tempora/Nat26');
+    expect(identifyMassCommemoration('embedded:Sancti/12-27.txt')).toBe('Tempora/Nat27');
+    expect(identifyMassCommemoration('embedded:Sancti/12-28r.txt')).toBe('Tempora/Nat28');
   });
 
   it('texte inclus hors des alias : « #Commemoratio », suffixe de formulaire ôté (Noël, messe 2)', () => {
-    expect(identifyMassCommemoration('embedded:Sancti/12-25m2.txt', 'Sancti/12-25m2.txt')).toBe(
-      'Sancti/12-25#Commemoratio',
-    );
-    expect(identifyMassCommemoration('embedded:Tempora/Quad5-5Feria.txt', 'X/Y')).toBe(
+    expect(identifyMassCommemoration('embedded:Sancti/12-25m2.txt')).toBe('Sancti/12-25#Commemoratio');
+    expect(identifyMassCommemoration('embedded:Tempora/Quad5-5Feria.txt')).toBe(
       'Tempora/Quad5-5Feria#Commemoratio',
     );
   });
 
   it('grandes litanies et Propagation', () => {
-    expect(identifyMassCommemoration('embedded:Sancti/04-25.txt', 'X/Y')).toBe('litaniae-majores');
-    expect(identifyMassCommemoration('embedded:Tempora/10-DUP.txt', 'X/Y')).toBe('pro-fidei-propagatione');
-    expect(identifyMassCommemoration('Commune/Propaganda.txt', 'X/Y')).toBe('pro-fidei-propagatione');
+    expect(identifyMassCommemoration('embedded:Sancti/04-25.txt')).toBe('litaniae-majores');
+    expect(identifyMassCommemoration('embedded:Tempora/10-DUP.txt')).toBe('pro-fidei-propagatione');
+    expect(identifyMassCommemoration('Commune/Propaganda.txt')).toBe('pro-fidei-propagatione');
   });
 
-  it('vigile : le gagnant suivi de « #Vigilia »', () => {
-    expect(identifyMassCommemoration('vigilia', 'Sancti/08-14m1.txt')).toBe('Sancti/08-14#Vigilia');
+  it('vigile transférée : le fichier noté par l’oracle ($transfervigil), suivi de « #Vigilia »', () => {
+    expect(identifyMassCommemoration('vigilia:Sancti/08-14.txt')).toBe('Sancti/08-14#Vigilia');
   });
 
-  it('refuse une origine nulle ou inconnue', () => {
-    expect(() => identifyMassCommemoration(null, 'X/Y')).toThrow(/inconnue/u);
-    expect(() => identifyMassCommemoration('?', 'X/Y')).toThrow(/inconnue/u);
-    expect(() => identifyMassCommemoration('embedded:?', 'X/Y')).toThrow(/inconnue/u);
+  it('refuse une origine nulle ou inconnue, dont une vigile sans fichier', () => {
+    expect(() => identifyMassCommemoration(null)).toThrow(/inconnue/u);
+    expect(() => identifyMassCommemoration('?')).toThrow(/inconnue/u);
+    expect(() => identifyMassCommemoration('embedded:?')).toThrow(/inconnue/u);
+    expect(() => identifyMassCommemoration('vigilia')).toThrow(/inconnue/u);
+    expect(() => identifyMassCommemoration('vigilia:?')).toThrow(/inconnue/u);
   });
 });
 
