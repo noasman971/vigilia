@@ -117,7 +117,7 @@ export function isCredoSaid(formulary: MassFormulary): boolean {
   recordStep(
     formulary.input.decisions.recorder,
     'mass.credo',
-    { mass: formulary.massNumber, said },
+    { mass: formulary.massNumber, outcome: said ? 'dit' : 'omis' },
     decision,
   );
   return said;

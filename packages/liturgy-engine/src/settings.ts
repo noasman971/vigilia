@@ -10,7 +10,9 @@
  *   comparer.
  *
  * Réglage du couronnement (lot P12) : date et nom du pape régnant, lus par l'option `configured` de
- * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison.
+ * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison. Le
+ * 29 février est refusé (relecture de P12) : le Code ne dit pas où tombe l'anniversaire les années
+ * communes ; question de rubriques non tranchée (`docs/messe.md`, « Couronnement »).
  */
 import { countDaysInMonth } from './dates/civil-date.ts';
 import {
@@ -71,12 +73,16 @@ function describeOverrideProblem(id: string, option: string): string | null {
   return `option inconnue pour ${id} : « ${option} » (options : ${options.join(', ')})`;
 }
 
-/** Problème du réglage du couronnement, ou `null` (mois, jour d'une année bissextile, nom non vide). */
+/**
+ * Problème du réglage du couronnement, ou `null` : mois, jour d'une année commune (le 29 février est
+ * refusé : son anniversaire les années communes n'est pas réglé), nom non vide.
+ */
 function describeCoronationProblem(setting: EngineSettingsInput['papalCoronation']): string | null {
   if (setting === undefined) return null;
   const { month, day, popeName } = setting;
+  if (month === 2 && day === 29) return 'couronnement : 29 février refusé (années communes non réglées)';
   const isMonth = Number.isInteger(month) && month >= 1 && month <= 12;
-  const isDay = isMonth && Number.isInteger(day) && day >= 1 && day <= countDaysInMonth(2000, month);
+  const isDay = isMonth && Number.isInteger(day) && day >= 1 && day <= countDaysInMonth(2001, month);
   if (!isDay) return `couronnement : jour invalide (${month}-${day})`;
   return typeof popeName === 'string' && popeName.trim() !== '' ? null : 'couronnement : nom du pape vide';
 }

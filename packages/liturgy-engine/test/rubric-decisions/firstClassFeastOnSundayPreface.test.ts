@@ -60,4 +60,21 @@ describe('firstClassFeastOnSundayPreface', () => {
     expect(readFirstMass(planned).preface).toBe('Apostolis');
     expect(describeMassDecision(planned, 'firstClassFeastOnSundayPreface')).toEqual([]);
   });
+
+  it('fête à préface propre de la Trinité un dimanche : la Trinité est la sienne, non consultée', () => {
+    const own = {
+      headers: [
+        ...officeHeaders('Tempora/Pent23-0', 'Dominica XXIII;;Semiduplex Dominica minor;;5', 'Gloria\nCredo'),
+        ...officeHeaders(
+          'Sancti/11-01',
+          'Festum fictum;;Duplex I classis;;6.4',
+          'Gloria\nCredo\nPrefatio=Trinitate',
+        ),
+      ],
+      fixedEntries: [{ monthDay: '11-01', file: 'Sancti/11-01' }],
+    };
+    const planned = planTestMass('2026-11-01', own);
+    expect(readFirstMass(planned).preface).toBe('Trinitate');
+    expect(describeMassDecision(planned, 'firstClassFeastOnSundayPreface')).toEqual([]);
+  });
 });

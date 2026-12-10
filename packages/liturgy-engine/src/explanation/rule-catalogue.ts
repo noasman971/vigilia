@@ -381,14 +381,14 @@ const MASS_RULES = {
     decisionIds: [],
   },
   'mass.gloria': {
-    summary: 'Messe {mass} : Gloria dit ({said}).',
+    summary: 'Messe {mass} : Gloria {outcome}.',
     citations: cr('431', '432'),
     doSource: [pr('l. 922-940')],
     isDoOnly: false,
     decisionIds: [],
   },
   'mass.credo': {
-    summary: 'Messe {mass} : Credo dit ({said}).',
+    summary: 'Messe {mass} : Credo {outcome}.',
     citations: cr('475', '476'),
     doSource: [pr('l. 983-1021')],
     isDoOnly: false,
@@ -437,7 +437,7 @@ const MASS_RULES = {
   },
   'mass.coronation': {
     summary: 'Messe {mass} : oraison du couronnement {coronation}.',
-    citations: cr('91', '449', '450'),
+    citations: cr('91', '363', '364', '449', '450'),
     doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255')],
     isDoOnly: false,
     decisionIds: ['papalCoronationAnniversary'],

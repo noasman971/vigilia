@@ -42,4 +42,18 @@ describe('prefaceFromCommemoration', () => {
     expect(readFirstMass(planned).preface).toBe('Cord');
     expect(describeMassDecision(planned, 'prefaceFromCommemoration')).toEqual([]);
   });
+
+  it('préface dans la règle du commun (l. 1092) : la mémoire n’est pas lue, non consultée', () => {
+    const input = {
+      ...INPUT,
+      headers: [
+        ...officeHeaders('Tempora/Pent06-4', 'Feria;;Feria;;1;;ex C5'),
+        ...officeHeaders('Commune/C5', 'Commune fictum;;Duplex;;3', 'Prefatio=Apostolis'),
+        ...INPUT.headers.filter((header) => header.file !== 'Tempora/Pent06-4'),
+      ],
+    };
+    const planned = planTestMass('2020-07-16', input);
+    expect(readFirstMass(planned).preface).toBe('Apostolis');
+    expect(describeMassDecision(planned, 'prefaceFromCommemoration')).toEqual([]);
+  });
 });

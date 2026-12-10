@@ -34,4 +34,19 @@ describe('credoThirdClassMarianFeasts', () => {
     const planned = planTestMass('2026-02-12', feast('02-12'));
     expect(describeMassDecision(planned, 'credoThirdClassMarianFeasts')).toEqual([]);
   });
+
+  it('11 février de Ire classe (rang 6) : non consultée (relecture de P12)', () => {
+    const input = {
+      headers: [
+        ...officeHeaders(
+          'Sancti/02-11',
+          'Festum B. Mariæ Virginis fictum;;Duplex I classis;;6;;ex C11',
+          'Gloria\nCredo',
+        ),
+      ],
+      fixedEntries: [{ monthDay: '02-11', file: 'Sancti/02-11' }],
+    };
+    const planned = planTestMass('2026-02-11', input);
+    expect(describeMassDecision(planned, 'credoThirdClassMarianFeasts')).toEqual([]);
+  });
 });

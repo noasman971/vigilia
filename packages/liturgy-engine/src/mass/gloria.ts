@@ -34,6 +34,7 @@ function isGloriaOmitted(formulary: MassFormulary): boolean {
  */
 export function isGloriaSaid(formulary: MassFormulary): boolean {
   const said = !isGloriaOmitted(formulary);
-  recordStep(formulary.input.decisions.recorder, 'mass.gloria', { mass: formulary.massNumber, said });
+  const outcome = said ? 'dit' : 'omis';
+  recordStep(formulary.input.decisions.recorder, 'mass.gloria', { mass: formulary.massNumber, outcome });
   return said;
 }

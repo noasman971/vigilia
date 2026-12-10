@@ -72,6 +72,23 @@ describe('credoSecondClassFeasts', () => {
     ]);
   });
 
+  it.each([
+    ['dimanche (n. 475a)', '2026-08-09', feast('08-09', 'S. Martyris ficti')],
+    ['octave de Pâques (semaine Pasc0, n. 475d)', '2026-04-08', feast('04-08', 'S. Martyris ficti')],
+    ['octave de la Pentecôte (semaine Pasc7, n. 475d)', '2026-05-28', feast('05-28', 'S. Martyris ficti')],
+    [
+      '1er janvier, dernier jour de l’octave de Noël (n. 475d)',
+      '2027-01-01',
+      feast('01-01', 'S. Martyris ficti'),
+    ],
+  ])('fête non listée, %s : Credo gardé (relecture de P12)', (_, date, input) => {
+    const planned = planTestMass(date, input, { policy: 'current' });
+    expect(readFirstMass(planned).credo).toBe(true);
+    expect(describeMassDecision(planned, 'credoSecondClassFeasts')).toEqual([
+      { option: 'listed-feasts-only', outcomes: AGREE, optionsDisagree: false },
+    ]);
+  });
+
   it('fête de IIIe classe, ou vigile : non consultée', () => {
     const third = {
       headers: [...officeHeaders('Sancti/08-10', 'S. Martyris ficti;;Duplex;;3', 'Gloria\nCredo')],

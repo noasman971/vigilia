@@ -898,16 +898,19 @@ export const RUBRIC_DECISIONS = [
     phase: 2,
     group: 'commemorations',
     question:
-      'Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ?',
+      'Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ? Et le jour du renvoi : premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (n. 450 à la lettre), ou premier jour suivant qui n’est pas de Ire classe (n. 363b, auquel n. 450 renvoie) ?',
     rules: [
       { source: 'CR', number: '449' },
       { source: 'CR', number: '450' },
       { source: 'CR', number: '91' },
+      { source: 'CR', number: '363' },
+      { source: 'CR', number: '364' },
     ],
     options: {
       do: { label: 'Chaque 18 mai, « N. », sans test du jour', rules: [] },
       'may-18-with-impediments': {
-        label: '18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au jour libre suivant',
+        label:
+          '18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (lecture a)',
         rules: [
           { source: 'CR', number: '449' },
           { source: 'CR', number: '450' },
@@ -923,7 +926,7 @@ export const RUBRIC_DECISIONS = [
     },
     doOption: 'do',
     readingOfRubrics:
-      'Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91) ; renvoyée alors au premier jour suivant non empêché (n. 450). En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai. Pas d’autre empêchement un 18 mai.',
+      'Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91 ; n. 449 renvoie à n. 363) ; renvoyée alors (n. 450). Jour du renvoi, deux lectures : (a) le premier jour suivant qui n’est pas « ainsi empêché » (n. 450 à la lettre : ni n° 1, 2, 3 ou 8) ; (b) le premier jour suivant qui n’est pas de Ire classe, comme la messe votive conventuelle (n. 450 : « de la même manière » ; n. 364 : l’oraison suit le renvoi de cette messe ; n. 363b). Elles diffèrent quand le Triduum, Pâques ou la Pentecôte empêchent l’anniversaire : lendemain (a), ou jour qui suit le dimanche in Albis ou la Trinité (b). Empêchement perpétuel (n. 363a) : nouvelle date fixe, que donne le réglage. En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai sous les deux lectures. Pas d’autre empêchement un 18 mai.',
     readingIsExplicit: true,
     writtenRubricsOption: 'configured',
     doSource: [

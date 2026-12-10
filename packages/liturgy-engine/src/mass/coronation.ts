@@ -5,11 +5,21 @@
  * Oraison pour l'anniversaire du couronnement du pape (lot P12 ; `docs/messe.md`, « Couronnement ») :
  * point de décision `papalCoronationAnniversary`. Option `do` : chaque 18 mai, sans regarder le jour.
  * Options écrites (n. 449-450) : à toutes les messes sauf celles des défunts ; omise un jour des n° 1, 2,
- * 3 ou 8 du tableau n. 91 ; renvoyée au premier jour suivant non empêché. `may-18-with-impediments` garde
- * le 18 mai de DO et « N. » ; `configured` lit date et nom dans les réglages, et omet l'oraison sans
- * eux. La décision n'est consultée que si une option dit l'oraison ce jour-là ; le renvoi remonte au
- * plus 7 jours (une suite de jours empêchés plus longue n'existe pas : Triduum et Pâques en font 4).
- * Règles : CR n. 91, 449, 450 (à vérifier).
+ * 3 ou 8 du tableau n. 91 ; renvoyée au premier jour suivant qui n'est pas « ainsi empêché » (n. 450 lu à
+ * la lettre : ni n° 1, 2, 3 ou 8). `may-18-with-impediments` garde le 18 mai de DO et « N. » ;
+ * `configured` lit date et nom dans les réglages, et omet l'oraison sans eux. La décision n'est
+ * consultée que si une option dit l'oraison ce jour-là.
+ *
+ * Jour du renvoi : question ouverte (relecture de P12 ; registre, notes de l'entrée). N. 450 renvoie
+ * aussi « de la même manière » que la messe votive conventuelle (n. 364), que n. 363b renvoie au premier
+ * jour suivant qui n'est pas de Ire classe. Les deux lectures diffèrent quand le Triduum, Pâques ou la
+ * Pentecôte empêchent l'anniversaire : lendemain (lecture à la lettre) ou jour qui suit le dimanche in
+ * Albis ou la Trinité (n. 363b). Seule la lecture à la lettre est codée ; aucun jour de 2020-2050 ne
+ * les sépare sous les réglages par défaut. Sous elle, le renvoi remonte au plus 7 jours (la plus longue
+ * suite de jours aux n° 1, 2, 3 ou 8 : Triduum et Pâques, 4 jours) ; n. 363b demanderait plus (du Jeudi
+ * saint au dimanche in Albis : 11 jours de Ire classe). N. 363a (empêchement perpétuel, nouvelle date
+ * fixe) : à la charge du réglage, qui donne la date.
+ * Règles : CR n. 91, 363, 364, 449, 450 (à vérifier).
  */
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import {
@@ -45,7 +55,7 @@ const DO_ANNIVERSARY: MonthDay = { month: 5, day: 18 };
 /** Numéros du tableau n. 91 qui empêchent l'oraison (n. 449). */
 const IMPEDING_SLOTS: ReadonlySet<PrecedenceSlot> = new Set<PrecedenceSlot>([1, 2, 3, 8]);
 
-/** Jours examinés avant le jour (renvoi de n. 450). */
+/** Jours examinés avant le jour (renvoi de n. 450, lu à la lettre). */
 const TRANSFER_WINDOW = 7;
 
 /** Jour `count` jours avant `date`, ou `null` avant le domaine du moteur. */

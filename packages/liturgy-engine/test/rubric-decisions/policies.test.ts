@@ -142,9 +142,9 @@ describe('réglages du moteur', () => {
   });
 
   it('couronnement (lot P12) : date contrôlée, nom sans espaces de bord, réglage figé', () => {
-    const papalCoronation = { month: 2, day: 29, popeName: ' Pius ' };
+    const papalCoronation = { month: 2, day: 28, popeName: ' Pius ' };
     const settings = parseEngineSettings({ policy: 'current', papalCoronation });
-    expect(settings.papalCoronation).toEqual({ month: 2, day: 29, popeName: 'Pius' });
+    expect(settings.papalCoronation).toEqual({ month: 2, day: 28, popeName: 'Pius' });
     expect(Object.isFrozen(settings.papalCoronation)).toBe(true);
     expect(parseEngineSettings({}).papalCoronation).toBeUndefined();
     expect(
@@ -158,6 +158,15 @@ describe('réglages du moteur', () => {
     expect(listEngineSettingsProblems({ papalCoronation: { month: 4, day: 30, popeName: '  ' } })).toEqual([
       'couronnement : nom du pape vide',
     ]);
+  });
+
+  it('couronnement : 29 février refusé (relecture de P12 ; anniversaire des années communes non réglé)', () => {
+    expect(listEngineSettingsProblems({ papalCoronation: { month: 2, day: 29, popeName: 'Pius' } })).toEqual([
+      'couronnement : 29 février refusé (années communes non réglées)',
+    ]);
+    expect(() => parseEngineSettings({ papalCoronation: { month: 2, day: 29, popeName: 'Pius' } })).toThrow(
+      /29 février refusé/u,
+    );
   });
 
   it('chaque décision du registre a une option sous chaque politique', () => {

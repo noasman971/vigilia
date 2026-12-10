@@ -777,15 +777,15 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Sorte : `disagreement`
 - Phase : `2`
 - Groupe : `commemorations`
-- Question : Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ?
-- Règles citées : CR n. 449 ; CR n. 450 ; CR n. 91
+- Question : Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ? Et le jour du renvoi : premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (n. 450 à la lettre), ou premier jour suivant qui n’est pas de Ire classe (n. 363b, auquel n. 450 renvoie) ?
+- Règles citées : CR n. 449 ; CR n. 450 ; CR n. 91 ; CR n. 363 ; CR n. 364
 - Comportement de DO : Chaque 18 mai, sans aucun test du jour ; « N. » gardé ; oraison sub unica avant les commémoraisons, hors setcc. Dite aussi les 18 mai qui sont l’Ascension (2023, 2034, 2045 ; vérifié par l’oracle).
 - Lignes de DO : `Dir` l. 295-299 ; `pr` l. 249-255
-- Lecture des rubriques : Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91) ; renvoyée alors au premier jour suivant non empêché (n. 450). En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai. Pas d’autre empêchement un 18 mai.
+- Lecture des rubriques : Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91 ; n. 449 renvoie à n. 363) ; renvoyée alors (n. 450). Jour du renvoi, deux lectures : (a) le premier jour suivant qui n’est pas « ainsi empêché » (n. 450 à la lettre : ni n° 1, 2, 3 ou 8) ; (b) le premier jour suivant qui n’est pas de Ire classe, comme la messe votive conventuelle (n. 450 : « de la même manière » ; n. 364 : l’oraison suit le renvoi de cette messe ; n. 363b). Elles diffèrent quand le Triduum, Pâques ou la Pentecôte empêchent l’anniversaire : lendemain (a), ou jour qui suit le dimanche in Albis ou la Trinité (b). Empêchement perpétuel (n. 363a) : nouvelle date fixe, que donne le réglage. En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai sous les deux lectures. Pas d’autre empêchement un 18 mai.
 - `readingIsExplicit` : `true`
 - Options :
   - `do` : Chaque 18 mai, « N. », sans test du jour
-  - `may-18-with-impediments` : 18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au jour libre suivant
+  - `may-18-with-impediments` : 18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (lecture a)
     - Règles : CR n. 449 ; CR n. 450
   - `configured` : Date et nom fournis par réglage, omise sans réglage ; empêchement et renvoi comme ci-dessus
     - Règles : CR n. 449 ; CR n. 450
@@ -806,7 +806,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
     2049-05-18, 2050-05-18
   - Note : Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
-- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue).
+- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Question au propriétaire (relecture de P12, 11 décembre 2026) : jour du renvoi, lecture (a) ou (b) (voir la lecture des rubriques) ? Recommandation : (b). N. 449 renvoie à n. 363 pour l’empêchement, n. 450 au renvoi de la messe conventuelle (n. 364), et n. 364 lie le renvoi de l’oraison à celui de cette messe ; n. 363b est la seule règle du Code qui nomme le jour d’un renvoi accidentel. « Ainsi empêché » (n. 450) se lirait alors comme un raccourci. À relire sur l’édition latine (Q-E1). Le réglage provisoire (configured) suit la lecture (a), codée au lot P12 ; la lecture (b) n’est pas codée : elle deviendra une option si elle est retenue (fenêtre du renvoi à allonger : du Jeudi saint au dimanche in Albis, 11 jours de Ire classe). readingIsExplicit reste vrai pour la question posée face à DO (date et nom du pape régnant, empêchement, existence du renvoi : explicites) ; seul le jour du renvoi ne l’est pas, et il est posé ici. Aucun jour de 2020-2050 ne sépare (a) et (b) sous les réglages par défaut : configured n’a pas de date, et le 18 mai à l’Ascension donne le 19 mai sous les deux. Exemples (mesurés par la relecture de P12) : avec une date réglée au 20 avril, Pâques le 20 avril (2025, 2087, 2098) renvoie l’oraison au lundi de Pâques sous (a), après le dimanche in Albis sous (b) ; sous may-18-with-impediments, la Pentecôte un 18 mai (36 fois de 1583 à 2600, aucune en 2020-2050) la renvoie au lundi de Pentecôte sous (a), après la Trinité sous (b).
 
 ### commemorationOrder
 
