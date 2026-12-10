@@ -15,17 +15,23 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 1 : contenu latin et droits** (en cours). Phase 0, fondations : terminée (tag `phase-0`).
+**Phase 2 : moteur du calendrier et messe en ligne de commande** (en cours). Phase 0, fondations, et
+phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
 
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 661 textes, 336 fêtes fixes
-  de 1960 (279 jours, plus une fête sans date fixe). Schéma définitif (version 1), chaque texte avec sa
-  source.
+  de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
+  Schéma version 2 (ADR 0008), chaque texte avec sa source.
 - Le contenu qui n'est pas du latin de 1962 (notes en anglais, ordinaire de la messe de 1970, autres
   rites) est écarté par des règles nommées, et un contrôle de langue le surveille.
-- Fidélité à Divinum Officium mesurée en une commande : 36 197 sections identiques sur 36 200
-  comparables, 3 écarts classés (mesure du 4 décembre 2026). Les 305 sections qui dépendent du jour ne
-  sont pas encore comparées. Voir [docs/fidelite.md](docs/fidelite.md).
-- Le moteur du calendrier n'existe pas encore (phase 2).
+- Fidélité à Divinum Officium mesurée en une commande : 36 036 sections identiques sur 36 039
+  comparables, 3 écarts classés. Les 466 sections qui dépendent du jour ne sont pas encore comparées.
+  Voir [docs/fidelite.md](docs/fidelite.md).
+- Oracle du calendrier et de la messe (`npm run liturgie:oracle`) : le moteur Perl de Divinum Officium,
+  jour par jour, de 2020 à 2050 (11 323 jours, 11 592 messes), et l'outil qui y comparera Vigilia
+  (`npm run liturgie:comparer`).
+- Le moteur du calendrier lui-même n'est pas encore écrit (suite de la phase 2) ; sa conception est dans
+  l'ADR 0008, et les questions de rubriques qu'il pose dans
+  [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
