@@ -104,7 +104,9 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   lignes de 1960 dans `temporal_substitutions`, sous la fiche du calendrier. Une clé jamais lue par
   Divinum Officium (`C05-18`) est écartée et notée au rapport (`temporalSubstitutions`). La
   construction s'arrête sur un cas que le schéma 2 ne porte pas (clé `MM-JJ`, « ~ », valeur hors du
-  temporal), ou sur un fichier lu sans texte latin dans l'un des deux domaines.
+  temporal), ou sur un fichier lu sans texte latin dans l'un des deux domaines. Même algorithme que
+  la lecture de l'oracle (`tools/reference`), écrit deux fois ; leur fidélité à `load_tempora` est
+  testée par `npm run test:oracle` (Perl de Divinum Officium).
 - Les sources viennent des fiches `content/sources/*.json`. Une fiche invalide arrête la construction.
   Base publique : seules les fiches `libre` ou `licence_ouverte` y entrent.
 - Contrôle de langue (`src/language-check.ts`) : chaque texte `la` est comparé à 64 mots repères
@@ -117,18 +119,22 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
   introuvables), textes déclenchés.
 
-Chiffres au commit `12159e71` (vérifiés le 10 décembre 2026, après la relecture du lot P04) :
+Chiffres au commit `12159e71` de Divinum Officium (vérifiés le 10 décembre 2026, après le lot P06 ;
+textes et calendrier inchangés depuis la relecture du lot P04) :
 
 | Base | Textes | Exclus |
 |---|---|---|
 | Publique, `la` | 36 661, dont 465 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
 | Privée, `fr` | 19 730, dont 55 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
 | Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
+| Remplacements du temporal | 25 lignes de `temporal_substitutions`, dans chaque base | 1 ligne écartée (`C05-18`, jamais lue par Divinum Officium) |
 
 0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
 `calendarTitles`), 0 substitution refusée. `domainReferences` : 158 en latin (18 renvois écrits,
 140 héritages, dont 2 dans un fichier exclu), 2 en français. Empreinte du contenu de la base publique :
-`sha256:07b7dc18…` (`042250aa…` avant la relecture de P04, `1f7470f6…` avant P04).
+`sha256:836bc43e…` (`07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
+P04) ; base privée : `sha256:1259399a…` (`de6664db…` avant P06). Chiffres courants :
+`docs/modele-de-donnees.md`.
 
 Un texte dépendant du jour garde ses renvois non développés (`@Fichier:Section[:substitutions]`) quand
 la cible dépend elle-même du jour : variantes, lignes conditionnelles, commun pascal. Un renvoi écrit

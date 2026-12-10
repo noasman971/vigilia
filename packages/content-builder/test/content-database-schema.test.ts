@@ -1,4 +1,4 @@
-// Schéma SQLite version 1 : contraintes, clé étrangère, vue de provenance. Base en mémoire.
+// Schéma SQLite (version 2) : contraintes, clé étrangère, vue de provenance. Base en mémoire.
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import {

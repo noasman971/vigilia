@@ -3,7 +3,7 @@
  *
  * - `exceptions` : un texte latin déclenché à tort entre ici, avec sa raison. Un texte non latin,
  *   lui, s'exclut dans divinum-officium.json.
- * - `calendarTitles` : un titre du calendrier déclenché, gardé tel quel avec sa raison. Le schéma 1
+ * - `calendarTitles` : un titre du calendrier déclenché, gardé tel quel avec sa raison. Le schéma
  *   n'a pas de règle d'exclusion pour le calendrier ; le sort du titre se décide dans sa phase.
  *
  * Jamais de correction du texte ni du titre.

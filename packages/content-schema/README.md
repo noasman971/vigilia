@@ -53,7 +53,7 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 `DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois
 (« path déclaré deux fois » sinon).
 
-## Schéma SQLite, version 1
+## Schéma SQLite, version 2
 
 `CONTENT_DATABASE_SCHEMA_SQL` crée, pour la base publique comme pour la base privée :
 
@@ -63,6 +63,7 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 | `sources` | Copie des fiches retenues : `authors` en tableau JSON, `digital_file`, `reviewer` et `reviewed_on` depuis `review` |
 | `texts` | `domain`, `file`, `section`, `variant_condition`, `language`, `position`, `is_day_dependent`, `content`, `source_id`, `reviewer`, `reviewed_on`. Clé unique : `(domain, file, section, variant_condition, language)` |
 | `calendar_entries` | Fêtes fixes de 1960 : `month_day`, `position`, `file`, `title`, `rank`, `source_id` |
+| `temporal_substitutions` | Remplacements du temporal de 1960 (`Tabulae/Tempora/Generale.txt`) : `from_file` (clé primaire), `to_file`, `source_id` ; `STRICT`, `CHECK` : les deux fichiers commencent par `Tempora/` et diffèrent (depuis la version 2 ; ADR 0008, section 4.4) |
 | `text_provenance` | Vue : chaque texte avec sa source, et les deux relectures (texte, fiche) séparées |
 
 `PRAGMA user_version` vaut `CONTENT_DATABASE_SCHEMA_VERSION` (2 : table `temporal_substitutions`
