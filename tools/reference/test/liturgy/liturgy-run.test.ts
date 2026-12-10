@@ -31,7 +31,14 @@ import {
   type FixtureYear,
 } from './liturgy-fixtures.ts';
 import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
-import { CERTA_DECISIO, CONFIRMATIO, createFixtureDecisions, FICTA_DECISIO } from './decision-fixtures.ts';
+import {
+  CERTA_DECISIO,
+  CONFIRMATIO,
+  createFixtureDecisions,
+  createTrace,
+  FICTA_DECISIO,
+  TRES_DECISIO,
+} from './decision-fixtures.ts';
 
 afterEach(removeFixturePaths);
 
@@ -372,7 +379,7 @@ describe('passe des réglages', () => {
     expect(updateThenCheck(setup).verdict?.problems).toEqual([
       'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
     ]);
-    const trace = { decisionId: 'fictaDecisio', option: 'rubricae', optionsDisagree: true };
+    const trace = createTrace('fictaDecisio');
     const fidelityTraces = { '2030-01-01': [{ ...trace, option: 'do' }] };
     setup.side = createFakeSide(DO_WINNERS, {
       ...changed,
@@ -412,7 +419,7 @@ describe('registre des décisions (lot P08)', () => {
   }
 
   it('écart attribué à une décision provisoire : owner-decision ; décision sans point : non mesurée', () => {
-    const trace = { decisionId: 'fictaDecisio', option: 'rubricae', optionsDisagree: true };
+    const trace = createTrace('fictaDecisio');
     const setup = setUpWithTraces({ '2030-01-01': [trace] });
     const check = updateThenCheck(setup);
     expect(check.verdict?.problems).toEqual([]);
@@ -433,7 +440,7 @@ describe('registre des décisions (lot P08)', () => {
   });
 
   it('décision prise : documented-choice ; jours de disagreesOn contrôlés dans l’intervalle comparé', () => {
-    const trace = { decisionId: 'certaDecisio', option: 'rubricae', optionsDisagree: true };
+    const trace = createTrace('certaDecisio');
     const decisions = createFixtureDecisions([CERTA_DECISIO, CONFIRMATIO]);
     const check = updateThenCheck(setUpWithTraces({ '2030-01-01': [trace] }, decisions));
     expect(check.verdict?.problems).toEqual([]);
@@ -447,7 +454,7 @@ describe('registre des décisions (lot P08)', () => {
   });
 
   it('jours de désaccord contrôlés sur la passe de fidélité ; un jour propre à current : avertissement', () => {
-    const trace = { decisionId: 'certaDecisio', option: 'rubricae', optionsDisagree: true };
+    const trace = createTrace('certaDecisio');
     const decisions = createFixtureDecisions([CERTA_DECISIO, CONFIRMATIO]);
     const settingsTraces = { '2030-01-01': [trace], '2030-01-03': [trace] };
     const fidelityTraces = withDoOption({ '2030-01-01': [trace] });
@@ -461,15 +468,34 @@ describe('registre des décisions (lot P08)', () => {
     });
   });
 
+  it('décision à trois options : l’option prise rend l’issue de do, l’écart reste sans décision', () => {
+    const outcomes = { do: 'nulla', alia: 'Oratio', configurata: 'nulla' };
+    const trace = { decisionId: 'tresDecisio', option: 'configurata', outcomes, optionsDisagree: true };
+    const decisions = createFixtureDecisions([TRES_DECISIO]);
+    const check = updateThenCheck(setUpWithTraces({ '2030-01-01': [trace] }, decisions));
+    expect(check.verdict?.problems).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-01|horas|winner',
+    ]);
+    expect(check.verdict?.measured.decisionDisagreements).toEqual({
+      tresDecisio: { optionsDisagreeDays: 1, attributedDifferences: 0 },
+    });
+  });
+
   it('traces : décision inconnue, sans point de décision, option inattendue, confirmation divergente', () => {
     // Traces sous current seulement : une confirmation ne diverge dans aucune passe.
     const setup = setUpWithTraces(
       {
         '2030-01-01': [
-          { decisionId: 'ignotaDecisio', option: 'do', optionsDisagree: false },
-          { decisionId: 'expectansDecisio', option: 'do', optionsDisagree: true },
-          { decisionId: 'fictaDecisio', option: 'do', optionsDisagree: true },
-          { decisionId: 'confirmatio', option: 'do', optionsDisagree: true },
+          createTrace('ignotaDecisio', 'do', false),
+          createTrace('expectansDecisio', 'do'),
+          createTrace('fictaDecisio', 'do'),
+          // Confirmation : une seule issue, mais optionsDisagree vrai (trace incohérente).
+          {
+            decisionId: 'confirmatio',
+            option: 'do',
+            outcomes: { do: 'Textus primus' },
+            optionsDisagree: true,
+          },
         ],
       },
       undefined,
@@ -480,6 +506,7 @@ describe('registre des décisions (lot P08)', () => {
       'décision inconnue dans les traces (passe des réglages) : ignotaDecisio (1 jour(s), premier 2030-01-01)',
       'décision consultée sans point de décision écrit (DECISION_POINTS_PENDING, ou hors de la phase 2) : expectansDecisio (1 jour(s), premier 2030-01-01)',
       'option do prise par fictaDecisio (passe des réglages, attendu rubricae) (1 jour(s), premier 2030-01-01)',
+      'optionsDisagree ne suit pas les issues de la trace (passe des réglages) : confirmatio (1 jour(s), premier 2030-01-01)',
       'options de confirmatio divergentes alors que disagreesOn est null : 1 jour(s), premier 2030-01-01',
     ]);
   });

@@ -361,8 +361,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
 
 `--check` échoue (code 1) sur : écart non classé de la passe de fidélité ; classement périmé ; écart
 de la passe des réglages absent de la passe de fidélité et attribué à aucune décision ; trace d'une
-décision ou d'une option inconnue, d'une décision sans point de décision écrit, ou d'une option autre
-que celle de la passe ; jour de `disagreesOn` absent ou en trop ; confirmation qui diverge ;
+décision ou d'une option inconnue, dont les issues ne sont pas une par option du registre ou dont
+`optionsDisagree` ne suit pas les issues, d'une décision sans point de décision écrit, ou d'une
+option autre que celle de la passe ; jour de `disagreesOn` absent ou en trop ; confirmation qui diverge ;
 `decisionId` inconnu ou `owner-decision` sur une décision prise dans les classements ; classement de
 la garde R1 avec une base qui a la table des remplacements ; nombre ou empreinte différent de
 `liturgy-expected-counts.json`. `rank` et `title` (informatifs) sont comptés, jamais « non classés ».
@@ -387,8 +388,11 @@ classements. Avec la table, la garde ne joue plus.
 ### Passe des réglages, décisions, impact
 
 `decision-disagreements.ts` : un écart de la passe des réglages qui n'est pas, avec la même valeur de
-Vigilia, dans la passe de fidélité est attribué aux décisions du jour dont l'option n'est pas `do` et
-dont les options divergent (traces `AppliedDecision`). `decision-checks.ts` (lot P08) lit le registre
+Vigilia, dans la passe de fidélité est attribué aux décisions du jour dont l'issue de l'option prise
+diffère de celle de `do` (traces `AppliedDecision` du moteur, passées telles quelles : option prise,
+issue décrite de chaque option, `optionsDisagree`). Ce critère vaut aussi pour une décision à trois
+options (`papalCoronationAnniversary`), où une option non prise peut diverger alors que l'option prise
+rend l'issue de `do`. `decision-checks.ts` (lot P08) lit le registre
 du moteur (`decision-register-view.ts`) : catégorie de l'écart (`owner-decision` tant qu'une de ses
 décisions n'est pas prise, `documented-choice` sinon), `decisionDisagreements` (décisions à
 `disagreesOn` non nul dont le point de décision est écrit), décisions « non mesurées » (`disagreesOn`

@@ -1388,9 +1388,16 @@ officielle fait donc deux passes (décision technique, prise au lot P00) :
 Attribution :
 
 - Un écart dû à une décision n'est pas classé à la main. La trace du jour porte `AppliedDecision`
-  (option prise, `optionsDisagree`). Le comparateur attribue l'écart à la décision dont l'option prise
-  n'est pas `do` et dont les options divergent ce jour-là. Si plusieurs décisions divergent le même
-  jour, l'écart leur est attribué ensemble ; `--decision id=option` permet de les séparer.
+  (option prise, issue décrite de chaque option, `optionsDisagree`). Le comparateur attribue l'écart à
+  la décision dont l'issue de l'option prise diffère, ce jour-là, de celle de `do`. Si plusieurs
+  décisions sont dans ce cas le même jour, l'écart leur est attribué ensemble ; `--decision
+  id=option` permet de les séparer. `optionsDisagree` ne sert qu'à compter les jours de désaccord
+  (`disagreesOn`, `optionsDisagreeDays`). Corrigé après la seconde relecture de P08 : la règle
+  écrite d'abord (« option prise autre que `do`, options divergentes ») ne revient à celle-ci que pour
+  une décision à deux options. `papalCoronationAnniversary` en a trois : les 19 mai de
+  `disagreesOn`, `may-18-with-impediments` diverge, mais le réglage courant `configured` rend
+  l'issue de `do` ; un écart propre à la passe des réglages ces jours-là lui aurait été attribué à
+  tort, et caché en `owner-decision`.
 - Catégorie : `owner-decision` tant que l'entrée est `provisional` (lecture à valider par le
   propriétaire) ; `documented-choice` quand elle est `decided`.
 - Les écarts attribués sont comptés par décision (`decisionDisagreements`, section 8.7) et listés dans
@@ -1425,9 +1432,10 @@ Attribution :
       listées au rapport, pas dans le fichier, sans échec. Les confirmations et les entrées à une
       option (`disagreesOn` nul) n'y figurent pas. Au lot P08 : 27 non mesurées sur les 43 entrées de
       `DECISION_POINTS_PENDING`, `decisionDisagreements` vide ;
-    - `--check` échoue aussi sur une trace d'une décision inconnue, d'une option inconnue, d'une
-      décision sans point écrit (la retirer de `DECISION_POINTS_PENDING`), ou d'une option autre que
-      celle de la passe (`do` en fidélité, réglage courant sous `current`) ; sur une confirmation qui
+    - `--check` échoue aussi sur une trace d'une décision inconnue, d'une option inconnue, dont les
+      issues ne sont pas une par option du registre ou dont `optionsDisagree` ne suit pas les issues
+      (seconde relecture de P08), d'une décision sans point écrit (la retirer de
+      `DECISION_POINTS_PENDING`), ou d'une option autre que celle de la passe (`do` en fidélité, réglage courant sous `current`) ; sur une confirmation qui
       diverge ; sur un jour de `disagreesOn` (`dates`) absent ou en trop, dans l'intervalle comparé
       et hors des jours ôtés ; sur un `decisionId` inconnu ou un `owner-decision` sur une décision
       prise dans `liturgy-classifications.json` ;

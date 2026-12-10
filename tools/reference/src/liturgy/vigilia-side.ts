@@ -36,10 +36,17 @@ export type VigiliaSettings = {
 };
 
 /**
- * Trace d'un point de décision (`AppliedDecision`, ADR 0008, section 7.3) : option prise, et si les
- * options divergent ce jour-là. Sert à attribuer un écart de la passe des réglages (branché en P08).
+ * Trace d'un point de décision (`AppliedDecision` du moteur, ADR 0008, section 7.3, qui s'y passe
+ * telle quelle) : option prise, issue décrite de chaque option, et si les options divergent ce jour-là.
+ * Un écart de la passe des réglages est attribué à la décision quand l'issue de l'option prise diffère
+ * de celle de `do` (`decision-disagreements.ts`) ; `optionsDisagree` compte les jours de désaccord.
  */
-export type AppliedDecisionTrace = { decisionId: string; option: string; optionsDisagree: boolean };
+export type AppliedDecisionTrace = {
+  readonly decisionId: string;
+  readonly option: string;
+  readonly outcomes: Readonly<Record<string, string>>;
+  readonly optionsDisagree: boolean;
+};
 
 /** Office d'une date selon Vigilia : clés calculées, et décisions consultées. */
 export type VigiliaOffice = {

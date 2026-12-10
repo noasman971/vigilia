@@ -5,8 +5,9 @@
  *   (`provisional`), `documented-choice` quand toutes le sont (`decided`) ;
  * - `decisionDisagreements` : seulement les décisions à `disagreesOn` non nul dont le point de décision
  *   est écrit ; les autres sont « non mesurées », sans échec ;
- * - traces : décision ou option inconnue, décision sans point de décision écrit, option autre que celle
- *   de la politique de la passe (`do` pour la fidélité, réglage courant pour `current`) ;
+ * - traces : décision ou option inconnue, issues qui ne sont pas une par option du registre ou
+ *   `optionsDisagree` qui ne les suit pas, décision sans point de décision écrit, option autre que
+ *   celle de la politique de la passe (`do` pour la fidélité, réglage courant pour `current`) ;
  * - jours de désaccord, sur la passe de fidélité (le registre a été mesuré sur le comportement de DO) :
  *   liste exacte pour `dates` (dans l'intervalle comparé, hors des jours ôtés), jamais de désaccord
  *   pour `null` (dans aucune passe). Pour `measured`, le nombre est contrôlé par les nombres attendus ;
@@ -116,6 +117,25 @@ export function listDisagreeingDates(tracesByDate: TracesByDate): Map<string, st
   return days;
 }
 
+/**
+ * Problème des issues d'une trace : une issue par option du registre (l'attribution compare l'issue
+ * prise à celle de `do`), et `optionsDisagree` vrai si et seulement si deux issues diffèrent.
+ */
+function describeTraceOutcomeProblem(
+  decision: DecisionView,
+  trace: AppliedDecisionTrace,
+  pass: string,
+): string | null {
+  const received = Object.keys(trace.outcomes).sort().join(', ') || 'aucune';
+  const expected = [...decision.options].sort().join(', ');
+  if (received !== expected) {
+    return `issues de la trace (${pass}) : ${trace.decisionId} donne ${received}, attendu ${expected}`;
+  }
+  const outcomesDisagree = new Set(Object.values(trace.outcomes)).size > 1;
+  if (outcomesDisagree === trace.optionsDisagree) return null;
+  return `optionsDisagree ne suit pas les issues de la trace (${pass}) : ${trace.decisionId}`;
+}
+
 function describeTraceProblem(
   view: DecisionRegisterView,
   role: 'fidelity' | 'settings',
@@ -127,6 +147,8 @@ function describeTraceProblem(
   if (!decision.options.includes(trace.option)) {
     return `option inconnue dans les traces (${pass}) : ${trace.decisionId}=${trace.option}`;
   }
+  const outcomeProblem = describeTraceOutcomeProblem(decision, trace, pass);
+  if (outcomeProblem !== null) return outcomeProblem;
   if (!decision.hasDecisionPoint) {
     return `décision consultée sans point de décision écrit (DECISION_POINTS_PENDING, ou hors de la phase 2) : ${trace.decisionId}`;
   }
