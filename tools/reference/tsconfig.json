@@ -1,8 +1,9 @@
 {
   // Outil Node : lance Perl, lit des bases SQLite, écrit des rapports dans .cache/reference.
+  // test-oracle : tests avec Perl et la copie de Divinum Officium (npm run test:oracle).
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "test-oracle"]
 }

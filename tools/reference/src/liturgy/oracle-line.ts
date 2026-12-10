@@ -1,5 +1,5 @@
 /**
- * Lignes de sortie de l'oracle Perl (`perl/liturgy-oracle.pl`), au schéma 1 (ADR 0008, section 8.1).
+ * Lignes de sortie de l'oracle Perl (`perl/liturgy-oracle.pl`), au schéma 2 (ADR 0008, section 8.1).
  *
  * Trois sorties par année, une ligne JSON par unité :
  * - `horas-<année>.jsonl` : l'office (Laudes), une ligne par date ;
@@ -12,8 +12,14 @@
 import { validateWithSchema } from '@vigilia/content-schema';
 import * as z from 'zod';
 
-/** Version du format des lignes, champ `schema` de chaque ligne. */
-export const ORACLE_LINE_SCHEMA_VERSION = 1;
+/**
+ * Version du format des lignes, champ `schema` de chaque ligne. Schéma 2 : `isFullText` de la messe,
+ * `source.ordoBranch` des propres, clé `winner:Communicantes`.
+ */
+export const ORACLE_LINE_SCHEMA_VERSION = 2;
+
+/** Version du format de `transfer-tables.json` (`perl/transfer-tables.pl`). */
+export const TRANSFER_TABLES_SCHEMA_VERSION = 1;
 
 /** Sorties de l'oracle, par année. */
 export const ORACLE_OUTPUT_KINDS = ['horas', 'missa', 'propers'] as const;
@@ -84,9 +90,20 @@ export const massDayLineSchema = z.strictObject({
   commemorations: z.array(
     z.strictObject({ key: z.string(), source: z.string().nullable(), code: z.number().int().nullable() }),
   ),
+  /** Crochets `!*&GloriaM` et `!*&Credo` de l'Ordo, évalués par `specials`. */
   gloria: z.boolean(),
   credo: z.boolean(),
-  /** Sections de `Ordo/Prefationes.txt` lues : préface, Communicantes, Hanc igitur (`null` : commun). */
+  /**
+   * Règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée
+   * (vendredi et samedi saints). Aucune fonction `&` n'est alors appelée : commémoraisons vides ;
+   * préface, Communicantes, Hanc igitur, renvoi et dernier Évangile à `null`.
+   */
+  isFullText: z.boolean(),
+  /**
+   * Sections de `Ordo/Prefationes.txt` lues : préface, Communicantes, Hanc igitur (`null` : aucune).
+   * `winner:Communicantes` (Communicantes et Hanc igitur) : la règle du gagnant contient
+   * « Communicantes », l'Ordo prend sa section `[Communicantes]` (`pr` l. 43-48).
+   */
   preface: z.string().nullable(),
   communicantes: z.string().nullable(),
   hancIgitur: z.string().nullable(),
@@ -95,6 +112,20 @@ export const massDayLineSchema = z.strictObject({
   lastGospel: z.literal('Initium').nullable(),
   coronatio: z.boolean(),
 });
+
+/**
+ * Branche de l'Ordo qui tient lieu de l'appel de la fonction d'une section des propres :
+ * - `winner-communicantes` : section `[Communicantes]` du gagnant (`pr` l. 43-48) ;
+ * - `inside-winner-communicantes` : Hanc igitur, compris dans cette section (texte `null`) ;
+ * - `skipped-by-check-ultima-ev` : dernier Évangile ôté par `CheckUltimaEv` (texte `null`) ;
+ * - `full-text` : règle « Full text », seule `[Prelude]` est affichée (texte `null`).
+ */
+export const ORACLE_ORDO_BRANCHES = [
+  'winner-communicantes',
+  'inside-winner-communicantes',
+  'skipped-by-check-ultima-ev',
+  'full-text',
+] as const;
 
 /** Appel de `getitem` : branche suivie, fichier et section lus. */
 const itemSourceSchema = z.strictObject({
@@ -122,14 +153,20 @@ export const properLineSchema = z.strictObject({
   massNumber: massNumberSchema,
   section: z.enum(ORACLE_PROPER_SECTIONS),
   winner: z.string(),
-  /** Texte d'avant l'affichage (`resolve_refs` = identité, `setfont` → `<<…>>`). */
+  /**
+   * Texte d'avant l'affichage (`resolve_refs` = identité, `setfont` → `<<…>>`) ; `null` quand l'Ordo
+   * n'affiche pas la section (`source.ordoBranch`).
+   */
   text: z.string().nullable(),
   source: z.strictObject({
+    /** Fonction de `missa/propers.pl` de la section (appelée seulement sans `ordoBranch`). */
     function: z.string(),
     items: z.array(itemSourceSchema),
     oratio: oratioSourceSchema.optional(),
     commemorations: z.array(setccTraceSchema).optional(),
+    /** Préface, Communicantes, Hanc igitur : section de `Ordo/Prefationes.txt`, ou `winner:Communicantes`. */
     key: z.string().nullable().optional(),
+    ordoBranch: z.enum(ORACLE_ORDO_BRANCHES).optional(),
   }),
   error: z.string().nullable(),
 });
@@ -194,7 +231,7 @@ const transferTableSchema = z.strictObject({
 
 /** Sortie de `perl/transfer-tables.pl` : `transfer-tables.json`. */
 export const transferTablesFileSchema = z.strictObject({
-  schema: z.literal(ORACLE_LINE_SCHEMA_VERSION),
+  schema: z.literal(TRANSFER_TABLES_SCHEMA_VERSION),
   version: z.string(),
   type: z.literal('Transfer'),
   tables: z.array(transferTableSchema),

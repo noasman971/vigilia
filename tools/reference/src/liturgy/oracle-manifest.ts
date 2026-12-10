@@ -1,10 +1,11 @@
 /**
  * Manifeste de l'oracle : `.cache/reference/liturgy/oracle/oracle-manifest.json` (ADR 0008, section 8.2).
  *
- * Il note ce qui détermine les sorties (clé de cache : commit de Divinum Officium, empreintes des
- * scripts, version de Perl, plateforme) et, pour chaque sortie, son empreinte sha256, son nombre
- * d'unités et ses diagnostics. Une sortie déjà produite avec la même clé, et dont le fichier a toujours
- * la même empreinte, n'est pas recalculée. Le manifeste ne contient aucun texte.
+ * Il note ce qui détermine les sorties (clé de cache : commit de Divinum Officium, motifs du
+ * sparse-checkout de la copie, empreintes des scripts, version de Perl, plateforme) et, pour chaque
+ * sortie, son empreinte sha256, son nombre d'unités et ses diagnostics. Une sortie déjà produite avec
+ * la même clé, et dont le fichier a toujours la même empreinte, n'est pas recalculée. Le manifeste ne
+ * contient aucun texte.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,8 +15,11 @@ import { describeRepositoryPath } from '../paths.ts';
 import { computeFileSha256Label } from './oracle-fingerprints.ts';
 import { ORACLE_OUTPUT_KINDS } from './oracle-line.ts';
 
-/** Version du format du manifeste. */
-export const ORACLE_MANIFEST_SCHEMA_VERSION = 1;
+/**
+ * Version du format du manifeste. Un manifeste d'une autre version est ignoré (tout est recalculé).
+ * Version 2 : motifs du sparse-checkout dans la clé de cache.
+ */
+export const ORACLE_MANIFEST_SCHEMA_VERSION = 2;
 
 /** Sorties notées au manifeste : les trois sorties annuelles et les deux tables. */
 export const ORACLE_MANIFEST_OUTPUT_KINDS = [
@@ -32,6 +36,11 @@ const sha256Schema = z.string().regex(/^sha256:[0-9a-f]{64}$/);
 /** Ce qui détermine les sorties : la clé de cache. */
 const cacheKeySchema = z.strictObject({
   divinumOfficiumCommit: z.string().regex(/^[0-9a-f]{40}$/),
+  /**
+   * Motifs de `.git/info/sparse-checkout` de la copie, dans l'ordre (`null` : fichier absent). Ils
+   * disent quels fichiers de Divinum Officium la copie contient, donc ce que Perl peut lire.
+   */
+  sparseCheckoutPatterns: z.array(z.string()).nullable(),
   /** Chemin du script depuis la racine du dépôt → empreinte. */
   scripts: z.record(z.string(), sha256Schema),
   perlVersion: z.string().min(1),
@@ -68,11 +77,28 @@ export type OracleManifestOutput = z.infer<typeof outputSchema>;
 export type OracleManifest = z.infer<typeof oracleManifestSchema>;
 
 /**
+ * Motifs du sparse-checkout d'une copie Git, dans l'ordre du fichier (il compte : un motif « ! » exclut
+ * ce qu'un motif précédent a inclus), sans lignes vides ni commentaires.
+ * @param copyDirectory Racine de la copie.
+ * @returns Les motifs, ou `null` si `.git/info/sparse-checkout` n'existe pas.
+ */
+export function readSparseCheckoutPatterns(copyDirectory: string): string[] | null {
+  const path = join(copyDirectory, '.git', 'info', 'sparse-checkout');
+  if (!existsSync(path)) return null;
+  return readFileSync(path, 'utf8')
+    .split(/\r?\n/u)
+    .map((line) => line.trim())
+    .filter((line) => line !== '' && !line.startsWith('#'));
+}
+
+/**
  * Clé de cache d'une exécution.
- * @param input Commit de la copie, version de Perl, plateforme, scripts (chemin affiché → chemin lu).
+ * @param input Commit et motifs du sparse-checkout de la copie, version de Perl, plateforme, scripts
+ *   (chemin affiché → chemin lu).
  */
 export function computeOracleCacheKey(input: {
   divinumOfficiumCommit: string;
+  sparseCheckoutPatterns: string[] | null;
   perlVersion: string;
   platform: string;
   scripts: Record<string, string>;
@@ -84,6 +110,7 @@ export function computeOracleCacheKey(input: {
   );
   return {
     divinumOfficiumCommit: input.divinumOfficiumCommit,
+    sparseCheckoutPatterns: input.sparseCheckoutPatterns,
     scripts,
     perlVersion: input.perlVersion,
     platform: input.platform,
@@ -103,7 +130,7 @@ export function isSameOracleCacheKey(left: OracleCacheKey, right: OracleCacheKey
  * Lit le manifeste d'un dossier de sorties.
  * @param outputDirectory Dossier des sorties.
  * @param fileName Nom du manifeste.
- * @returns Le manifeste, ou `null` s'il n'existe pas.
+ * @returns Le manifeste, ou `null` s'il n'existe pas ou s'il est d'une autre version du format.
  * @throws Error en français s'il est illisible ou invalide.
  */
 export function readOracleManifest(outputDirectory: string, fileName: string): OracleManifest | null {
@@ -116,6 +143,7 @@ export function readOracleManifest(outputDirectory: string, fileName: string): O
   } catch {
     throw new Error(`${label} : JSON illisible. Supprime-le : les sorties seront recalculées.`);
   }
+  if (isOtherManifestVersion(value)) return null;
   const result = validateWithSchema(oracleManifestSchema, value);
   if (!result.success) {
     throw new Error(
@@ -123,6 +151,12 @@ export function readOracleManifest(outputDirectory: string, fileName: string): O
     );
   }
   return result.data;
+}
+
+/** Manifeste d'une autre version du format (champ `schema` numérique différent). */
+function isOtherManifestVersion(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null || !('schema' in value)) return false;
+  return typeof value.schema === 'number' && value.schema !== ORACLE_MANIFEST_SCHEMA_VERSION;
 }
 
 /**

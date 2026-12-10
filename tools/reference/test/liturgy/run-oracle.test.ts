@@ -1,11 +1,21 @@
-// Lanceur de l'oracle sans Perl : calculs, arguments, diagnostics, découpe des lignes, cache.
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Lanceur de l'oracle sans Perl : calculs, arguments, diagnostics, découpe des lignes, cache, et
+// runPerlToFile avec Node dans le rôle de Perl (process.execPath -e …).
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { computeSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
 import { buildOracleManifest, type OracleCacheKey } from '../../src/liturgy/oracle-manifest.ts';
 import {
+  TRANSFER_TABLES_ZERO_DIAGNOSTICS,
   ZERO_DIAGNOSTICS,
   buildOracleJobArguments,
   buildPerlEnvironment,
@@ -16,6 +26,7 @@ import {
   parseOracleDiagnostics,
   prepareOutputDirectory,
   runOracleJobs,
+  runPerlToFile,
   selectManifestDiagnostics,
   writeTemporalSubstitutions,
   type OracleRunContext,
@@ -118,17 +129,26 @@ describe('diagnostics', () => {
     ]);
   });
 
-  test('tables de transfert : 70 attendues, sans avertissement', () => {
+  test('tables de transfert : 70 attendues, sans avertissement ni ligne inattendue', () => {
+    expect(TRANSFER_TABLES_ZERO_DIAGNOSTICS).toEqual(['unexpected-stderr-lines', 'warning-count']);
     const output = {
       kind: 'transfer-tables' as const,
       year: null,
       sha256: `sha256:${'0'.repeat(64)}`,
       unitCount: 70,
-      diagnostics: { 'warning-count': 0 },
+      diagnostics: { 'unexpected-stderr-lines': 0, 'warning-count': 0 },
     };
     expect(listOutputProblems('transfer-tables.json', output)).toEqual([]);
     expect(listOutputProblems('transfer-tables.json', { ...output, unitCount: 69 })).toEqual([
       'transfer-tables.json : 69 tables, 70 attendues.',
+    ]);
+    const noisy = { ...output, diagnostics: { 'unexpected-stderr-lines': 2, 'warning-count': 0 } };
+    expect(listOutputProblems('transfer-tables.json', noisy)).toEqual([
+      'transfer-tables.json : unexpected-stderr-lines = 2 (0 attendu).',
+    ]);
+    const silent = { ...output, diagnostics: { 'warning-count': 0 } };
+    expect(listOutputProblems('transfer-tables.json', silent)).toEqual([
+      'transfer-tables.json : unexpected-stderr-lines = absent (0 attendu).',
     ]);
   });
 });
@@ -156,12 +176,16 @@ describe('cache et sorties sans Perl', () => {
 
   const cacheKey: OracleCacheKey = {
     divinumOfficiumCommit: 'c'.repeat(40),
+    sparseCheckoutPatterns: null,
     scripts: {},
     perlVersion: 'v5.38.2',
     platform: 'win32-x64',
   };
 
-  function createContext(previousManifest: OracleRunContext['previousManifest']): OracleRunContext {
+  function createContext(
+    previousManifest: OracleRunContext['previousManifest'],
+    isForced = false,
+  ): OracleRunContext {
     return {
       perlExecutable: join(directory, 'perl-absent'),
       scripts: SCRIPTS,
@@ -169,6 +193,7 @@ describe('cache et sorties sans Perl', () => {
       outputDirectory: directory,
       cacheKey,
       previousManifest,
+      isForced,
       log: () => undefined,
     };
   }
@@ -223,9 +248,95 @@ describe('cache et sorties sans Perl', () => {
     expect(writeTemporalSubstitutions(createContext(manifest)).isReused).toBe(true);
   });
 
+  test('--force : la sortie notée au manifeste est recalculée (ici, Perl absent : échec)', async () => {
+    writeFileSync(join(directory, 'horas-2026.jsonl'), '{}\n');
+    const output = {
+      kind: 'horas' as const,
+      year: 2026,
+      sha256: computeSha256Label('{}\n'),
+      unitCount: 1,
+      diagnostics: {},
+    };
+    const manifest = buildOracleManifest(cacheKey, null, new Map([['horas-2026.jsonl', output]]));
+    const result = await runOracleJobs([{ kind: 'horas', year: 2026 }], 1, createContext(manifest, true));
+    expect(result.outcomes).toEqual([]);
+    expect(result.failures.map((failure) => failure.fileName)).toEqual(['horas-2026.jsonl']);
+    expect(readFileSync(join(directory, 'horas-2026.jsonl'), 'utf8')).toBe('{}\n');
+    expect(existsSync(join(directory, 'horas-2026.jsonl.partial'))).toBe(false);
+  });
+
+  test('--force : substitutions du temporal réécrites malgré le manifeste', () => {
+    const source = join(directory, 'web', 'www', 'Tabulae', 'Tempora');
+    mkdirSync(source, { recursive: true });
+    writeFileSync(join(source, 'Generale.txt'), 'Tempora/Fict1-0=Tempora/Fict1-0r;;1960\n');
+    const written = writeTemporalSubstitutions(createContext(null));
+    const manifest = buildOracleManifest(cacheKey, null, new Map([[written.fileName, written.output]]));
+    expect(writeTemporalSubstitutions(createContext(manifest, true)).isReused).toBe(false);
+  });
+
   test('fichiers « .partial » d’une exécution interrompue ôtés', () => {
     writeFileSync(join(directory, 'horas-2026.jsonl.partial'), 'x');
     prepareOutputDirectory(directory, ['horas-2026.jsonl']);
     expect(() => readFileSync(join(directory, 'horas-2026.jsonl.partial'))).toThrow();
+  });
+});
+
+describe('runPerlToFile (Node dans le rôle de Perl)', () => {
+  let directory = '';
+  beforeEach(() => {
+    directory = mkdtempSync(join(tmpdir(), 'vigilia-perl-run-'));
+  });
+  afterEach(() => rmSync(directory, { recursive: true, force: true }));
+
+  /** Lance un script Node comme s'il était Perl ; lignes refusées quand elles contiennent « refus ». */
+  function runScript(script: string, perlExecutable = process.execPath) {
+    const seen: string[] = [];
+    const run = runPerlToFile({
+      perlExecutable,
+      args: ['-e', script],
+      cwd: directory,
+      env: process.env,
+      path: join(directory, 'sortie.jsonl'),
+      onLine: (line) => {
+        if (line.includes('refus')) throw new Error('Ligne refusée.');
+        seen.push(line);
+      },
+    });
+    return { run, seen };
+  }
+
+  test('code 0 : fichier renommé, plus de « .partial », empreinte et lignes comptées', async () => {
+    const { run, seen } = runScript(
+      'process.stdout.write(\'{"a":1}\\n{"b":2}\\n\'); console.error(\'diagnostic\\tunits\\t2\')',
+    );
+    const result = await run;
+    expect(result.exitCode).toBe(0);
+    expect(result.lineCount).toBe(2);
+    expect(seen).toEqual(['{"a":1}', '{"b":2}']);
+    expect(result.stderr).toMatch(/^diagnostic\tunits\t2/u);
+    const content = readFileSync(join(directory, 'sortie.jsonl'), 'utf8');
+    expect(result.sha256).toBe(computeSha256Label(content));
+    expect(readdirSync(directory)).toEqual(['sortie.jsonl']);
+  });
+
+  test('code non nul : rendu sans exception, aucun fichier gardé', async () => {
+    const result = await runScript("process.stdout.write('{}\\n'); process.exitCode = 3").run;
+    expect(result.exitCode).toBe(3);
+    expect(readdirSync(directory)).toEqual([]);
+  });
+
+  test('ligne refusée : le processus est arrêté, l’erreur remonte, aucun fichier gardé', async () => {
+    const script =
+      "process.stdout.write('{}\\nrefus\\n'); setInterval(() => process.stdout.write('{}\\n'), 20)";
+    const startedAt = Date.now();
+    await expect(runScript(script).run).rejects.toThrow(/Ligne refusée/u);
+    expect(Date.now() - startedAt).toBeLessThan(10_000);
+    expect(readdirSync(directory)).toEqual([]);
+  });
+
+  test('Perl impossible à lancer : erreur, et le « .partial » déjà créé est ôté', async () => {
+    const absent = join(directory, 'absent', 'perl.exe');
+    await expect(runScript('', absent).run).rejects.toThrow(/Impossible de lancer Perl/u);
+    expect(readdirSync(directory)).toEqual([]);
   });
 });

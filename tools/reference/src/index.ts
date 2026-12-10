@@ -134,10 +134,22 @@ export type {
   OutputFingerprints,
 } from './liturgy/oracle-fingerprints.ts';
 export {
+  DEFAULT_ORACLE_YEARS,
+  ORACLE_EXIT_CODES,
+  ORACLE_USAGE,
+  chooseOracleExitCode,
+  judgeLineFingerprints,
+  listOracleYears,
+  readOracleCommandOptions,
+} from './liturgy/oracle-command.ts';
+export type { FingerprintsVerdict, OracleCommandOptions } from './liturgy/oracle-command.ts';
+export {
   ORACLE_DISMISSALS,
   ORACLE_LINE_SCHEMA_VERSION,
+  ORACLE_ORDO_BRANCHES,
   ORACLE_OUTPUT_KINDS,
   ORACLE_PROPER_SECTIONS,
+  TRANSFER_TABLES_SCHEMA_VERSION,
   describeOracleUnit,
   massDayLineSchema,
   officeDayLineSchema,
@@ -163,6 +175,7 @@ export {
   isSameOracleCacheKey,
   oracleManifestSchema,
   readOracleManifest,
+  readSparseCheckoutPatterns,
   writeOracleManifest,
 } from './liturgy/oracle-manifest.ts';
 export type {
@@ -184,6 +197,7 @@ export {
 } from './liturgy/oracle-paths.ts';
 export {
   EXPECTED_TRANSFER_TABLE_COUNT,
+  TRANSFER_TABLES_ZERO_DIAGNOSTICS,
   ZERO_DIAGNOSTICS,
   buildOracleJobArguments,
   buildPerlEnvironment,

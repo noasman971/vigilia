@@ -7,8 +7,9 @@
 // horas-<année>.jsonl, missa-<année>.jsonl, propers-<année>.jsonl, transfer-tables.json,
 // temporal-substitutions-1960.json, oracle-manifest.json, oracle-line-fingerprints.json.
 //
-// Codes de sortie : 0 tout va bien ; 1 diagnostic non nul ou empreintes qui diffèrent ;
-// 2 exécution impossible (copie, Perl, option, sortie invalide).
+// Codes de sortie (src/liturgy/oracle-command.ts) : 0 tout va bien ; 1 diagnostic non nul, empreintes
+// qui diffèrent ou sortie d'un seul côté de la comparaison ; 2 exécution impossible (copie, Perl,
+// option, sortie invalide, empreintes de deux commits ou sans sortie commune).
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { existsSync, statSync } from 'node:fs';
@@ -20,8 +21,15 @@ import {
   readDivinumOfficiumConfig,
 } from '@vigilia/content-builder';
 import {
+  ORACLE_EXIT_CODES,
+  chooseOracleExitCode,
+  judgeLineFingerprints,
+  listOracleYears,
+  readOracleCommandOptions,
+  type OracleCommandOptions,
+} from './liturgy/oracle-command.ts';
+import {
   buildLineFingerprints,
-  compareLineFingerprints,
   readLineFingerprints,
   writeLineFingerprints,
   type FingerprintedOutput,
@@ -32,6 +40,7 @@ import {
   buildOracleManifest,
   computeOracleCacheKey,
   readOracleManifest,
+  readSparseCheckoutPatterns,
   writeOracleManifest,
   type OracleManifest,
 } from './liturgy/oracle-manifest.ts';
@@ -55,90 +64,24 @@ import {
   type OracleJobOutcome,
   type OracleRunContext,
 } from './liturgy/run-oracle.ts';
-import { describeRepositoryPath, resolveRepositoryPath } from './paths.ts';
+import { describeRepositoryPath } from './paths.ts';
 import { locatePerl, PERL_NOT_FOUND_MESSAGE } from './perl-runtime.ts';
 
-const USAGE =
-  'Usage : npm run liturgie:oracle [-- --from <année> --to <année> --propers --jobs <n> --output <dossier> ' +
-  '--force --compare-fingerprints <fichier>]';
+type Options = OracleCommandOptions;
 
-const EXIT_PROBLEM = 1;
-const EXIT_IMPOSSIBLE = 2;
-
-/** Années par défaut : celles de la comparaison (ADR 0008, section 8.8). */
-const DEFAULT_FIRST_YEAR = 2020;
-const DEFAULT_LAST_YEAR = 2050;
-
-/** Années acceptées : calendrier grégorien, comme `transfer-tables.pl`. */
-const MIN_YEAR = 1583;
-const MAX_YEAR = 9999;
-
-type Options = {
-  firstYear: number;
-  lastYear: number;
-  includePropers: boolean;
-  jobs: number;
-  output: string;
-  isForced: boolean;
-  compareFingerprintsPath: string | null;
-  isRunRequested: boolean;
-};
-
-const VALUE_OPTIONS = ['--from', '--to', '--jobs', '--output', '--compare-fingerprints'] as const;
-type ValueOption = (typeof VALUE_OPTIONS)[number];
-
-function isValueOption(name: string | undefined): name is ValueOption {
-  return VALUE_OPTIONS.some((option) => option === name);
-}
-
-function readInteger(name: string, value: string, min: number, max: number): number {
-  const number = /^\d+$/u.test(value) ? Number(value) : Number.NaN;
-  if (!Number.isInteger(number) || number < min || number > max) {
-    throw new Error(`${name} : entier de ${min} à ${max} attendu, reçu « ${value} ».\n${USAGE}`);
+/**
+ * Manifeste précédent. Avec `--force`, un manifeste illisible ou invalide est ignoré (signalé) au lieu
+ * d'arrêter l'exécution ; un manifeste valide est lu, pour garder les sorties hors de la plage demandée.
+ * @param options Options de la ligne de commande.
+ */
+function readPreviousManifest(options: Options): OracleManifest | null {
+  try {
+    return readOracleManifest(options.output, ORACLE_MANIFEST_FILE_NAME);
+  } catch (error) {
+    if (!options.isForced) throw error;
+    console.log(`Manifeste précédent ignoré (--force) : ${describeError(error)}`);
+    return null;
   }
-  return number;
-}
-
-function applyValueOption(options: Options, name: ValueOption, value: string): void {
-  if (name === '--from') options.firstYear = readInteger(name, value, MIN_YEAR, MAX_YEAR);
-  else if (name === '--to') options.lastYear = readInteger(name, value, MIN_YEAR, MAX_YEAR);
-  else if (name === '--jobs') options.jobs = readInteger(name, value, 1, 256);
-  else if (name === '--output') options.output = resolveRepositoryPath(value);
-  else options.compareFingerprintsPath = resolveRepositoryPath(value);
-}
-
-function readOptions(args: string[]): Options {
-  const options: Options = {
-    firstYear: DEFAULT_FIRST_YEAR,
-    lastYear: DEFAULT_LAST_YEAR,
-    includePropers: false,
-    jobs: availableParallelism(),
-    output: DEFAULT_ORACLE_OUTPUT_DIRECTORY,
-    isForced: false,
-    compareFingerprintsPath: null,
-    isRunRequested: false,
-  };
-  let hasRunOption = false;
-  for (let index = 0; index < args.length; index++) {
-    const name = args[index];
-    if (name === '--propers' || name === '--force') {
-      if (name === '--propers') options.includePropers = true;
-      else options.isForced = true;
-      hasRunOption = true;
-      continue;
-    }
-    const value = args[index + 1];
-    if (!isValueOption(name) || value === undefined) {
-      throw new Error(`Argument inconnu ou sans valeur : ${args.slice(index).join(' ')}\n${USAGE}`);
-    }
-    applyValueOption(options, name, value);
-    hasRunOption ||= name !== '--compare-fingerprints' && name !== '--output';
-    index++;
-  }
-  if (options.firstYear > options.lastYear) throw new Error(`--from après --to.\n${USAGE}`);
-  // Seul, --compare-fingerprints compare les empreintes déjà écrites, sans relancer l'oracle.
-  options.isRunRequested = hasRunOption || options.compareFingerprintsPath === null;
-  return options;
 }
 
 /**
@@ -160,6 +103,7 @@ function prepareRunContext(options: Options): OracleRunContext {
   const scripts = { liturgyOracle: LITURGY_ORACLE_SCRIPT_PATH, transferTables: TRANSFER_TABLES_SCRIPT_PATH };
   const cacheKey = computeOracleCacheKey({
     divinumOfficiumCommit: config.commit,
+    sparseCheckoutPatterns: readSparseCheckoutPatterns(cacheDirectory),
     perlVersion: readPerlVersion(perl.executable),
     platform: describeOraclePlatform(),
     scripts: Object.fromEntries(
@@ -169,25 +113,16 @@ function prepareRunContext(options: Options): OracleRunContext {
       ]),
     ),
   });
-  const previousManifest = options.isForced
-    ? null
-    : readOracleManifest(options.output, ORACLE_MANIFEST_FILE_NAME);
   return {
     perlExecutable: perl.executable,
     scripts,
     cacheDirectory,
     outputDirectory: options.output,
     cacheKey,
-    previousManifest,
+    previousManifest: readPreviousManifest(options),
+    isForced: options.isForced,
     log: (message) => console.log(message),
   };
-}
-
-function listYears(options: Options): number[] {
-  return Array.from(
-    { length: options.lastYear - options.firstYear + 1 },
-    (_, index) => options.firstYear + index,
-  );
 }
 
 function isAnnualKind(kind: string): kind is OracleOutputKind {
@@ -238,7 +173,7 @@ function printRunSummary(outcomes: readonly OracleJobOutcome[], options: Options
   const computed = outcomes.filter((outcome) => !outcome.isReused).length;
   const sizes = measureOutputSizes(outcomes, options.output);
   console.log(
-    `Oracle ${options.firstYear}-${options.lastYear}${options.includePropers ? ' avec les propres' : ''} : ` +
+    `Oracle ${options.firstYear}-${options.lastYear}${options.shouldIncludePropers ? ' avec les propres' : ''} : ` +
       `${computed} sortie(s) calculée(s), ${outcomes.length - computed} reprise(s) du cache, ` +
       `${(durationMs / 1000).toFixed(1)} s (${options.jobs} processus).`,
   );
@@ -261,7 +196,7 @@ function printRunSummary(outcomes: readonly OracleJobOutcome[], options: Options
 async function runOracle(options: Options): Promise<number> {
   const startedAt = Date.now();
   const context = prepareRunContext(options);
-  const jobs = listOracleJobs(listYears(options), options.includePropers);
+  const jobs = listOracleJobs(listOracleYears(options), options.shouldIncludePropers);
   prepareOutputDirectory(options.output, jobs.map(describeOracleJobFileName));
   const result = await runOracleJobs(jobs, options.jobs, context);
   result.outcomes.push(writeTemporalSubstitutions(context));
@@ -282,10 +217,11 @@ async function runOracle(options: Options): Promise<number> {
 
 /**
  * Compare les empreintes par unité de ce dossier à celles d'un autre fichier, et liste les jours qui
- * diffèrent.
+ * diffèrent et les sorties d'un seul côté.
  * @param options Options de la ligne de commande.
- * @returns Le nombre de jours qui diffèrent.
- * @throws Error si un des deux fichiers manque.
+ * @param referencePath Fichier d'empreintes de référence.
+ * @returns Le nombre de problèmes (jours qui diffèrent, sorties d'un seul côté).
+ * @throws Error si un des deux fichiers manque, si les commits diffèrent ou si rien n'est comparé.
  */
 function compareFingerprints(options: Options, referencePath: string): number {
   const localPath = join(options.output, ORACLE_LINE_FINGERPRINTS_FILE_NAME);
@@ -296,33 +232,33 @@ function compareFingerprints(options: Options, referencePath: string): number {
       `${describeRepositoryPath(localPath)} absent : lance d'abord « npm run liturgie:oracle ».`,
     );
   if (reference === null) throw new Error(`${describeRepositoryPath(referencePath)} absent.`);
-  const comparison = compareLineFingerprints(reference, local);
-  console.log(
-    `Empreintes : ${reference.platform} (${describeRepositoryPath(referencePath)}) face à ${local.platform} ; ` +
-      `${comparison.comparedOutputs.length} sortie(s) comparée(s), ${comparison.differingDays.length} jour(s) différent(s).`,
-  );
-  for (const name of comparison.onlyInReference) console.log(`  seulement dans la référence : ${name}`);
-  for (const name of comparison.onlyInCandidate) console.log(`  seulement ici : ${name}`);
-  for (const day of comparison.differingDays) console.log(`  ${day.date} : ${day.units.join(', ')}`);
-  return comparison.differingDays.length;
+  const verdict = judgeLineFingerprints(reference, local, {
+    reference: describeRepositoryPath(referencePath),
+    candidate: describeRepositoryPath(localPath),
+  });
+  for (const line of verdict.lines) console.log(line);
+  return verdict.problemCount;
 }
 
 let options: Options;
 try {
-  options = readOptions(process.argv.slice(2));
+  options = readOracleCommandOptions(process.argv.slice(2), {
+    jobs: availableParallelism(),
+    output: DEFAULT_ORACLE_OUTPUT_DIRECTORY,
+  });
 } catch (error) {
   console.error(describeError(error));
-  process.exit(EXIT_IMPOSSIBLE);
+  process.exit(ORACLE_EXIT_CODES.impossible);
 }
 
 try {
   const problemCount = options.isRunRequested ? await runOracle(options) : 0;
-  const differingDayCount =
+  const comparisonProblemCount =
     options.compareFingerprintsPath === null
       ? 0
       : compareFingerprints(options, options.compareFingerprintsPath);
-  process.exitCode = problemCount > 0 || differingDayCount > 0 ? EXIT_PROBLEM : 0;
+  process.exitCode = chooseOracleExitCode(problemCount + comparisonProblemCount);
 } catch (error) {
   console.error(`Oracle impossible : ${describeError(error)}`);
-  process.exitCode = EXIT_IMPOSSIBLE;
+  process.exitCode = ORACLE_EXIT_CODES.impossible;
 }

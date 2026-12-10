@@ -4,7 +4,7 @@ import type { MassDayLine, OfficeDayLine, ProperLine } from '../../src/liturgy/o
 /** Champs communs, inventés. */
 function createDayFields(date: string) {
   return {
-    schema: 1 as const,
+    schema: 2 as const,
     date,
     winner: 'Sancti/99-01.txt',
     rank: '5',
@@ -44,6 +44,7 @@ export function createMassLine(date: string, overrides: Partial<MassDayLine> = {
     commemorations: [{ key: '1001', source: 'Sancti/99-01t.txt', code: 2 }],
     gloria: true,
     credo: false,
+    isFullText: false,
     preface: 'Communis',
     communicantes: 'C-common1962',
     hancIgitur: null,
@@ -57,7 +58,7 @@ export function createMassLine(date: string, overrides: Partial<MassDayLine> = {
 /** Une ligne des propres, factice (texte de remplissage). */
 export function createProperLine(date: string, overrides: Partial<ProperLine> = {}): ProperLine {
   return {
-    schema: 1,
+    schema: 2,
     date,
     domain: 'missa',
     massNumber: 1,

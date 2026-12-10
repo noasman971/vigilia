@@ -4,9 +4,17 @@
 # Ce script est le code de Vigilia, sous licence MPL-2.0 (fichier LICENSE à la racine du dépôt).
 # Il charge et appelle le code de Divinum Officium (web/cgi-bin/DivinumOfficium/, web/cgi-bin/horas/,
 # web/cgi-bin/missa/), sous licence MIT, Copyright (c) 2026 Divinum Officium. Ce code est lu dans la
-# copie .cache/divinum-officium, au commit épinglé ; il n'est pas recopié ici, sauf la liste des fichiers
-# que officium.pl et missa.pl chargent. Avis complet de la licence MIT : THIRD_PARTY_LICENSES.md.
-# Conception : docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md, sections 8.1 et 8.2.
+# copie .cache/divinum-officium, au commit épinglé ; il n'est pas recopié ici. Le script reproduit en
+# revanche, sous cette licence MIT, la logique de quelques passages, pour observer ou pour suivre l'Ordo :
+#   - la liste des fichiers que chargent officium.pl (l. 75-87) et missa.pl (l. 72-78) ;
+#   - le choix des messes du jour de setmissanumber (missa.pl, l. 477-486) ;
+#   - les tests de getitem (propers.pl, l. 857-879), de oratio (l. 175-211) et le versement de
+#     officestring (SetupString.pl, l. 860-917), pour nommer la source d'une section ;
+#   - l'ordre et les sauts de l'Ordo : ordo (ordo.pl, l. 16-39 : $solemn du triduum, « Full text »),
+#     specials (propers.pl, l. 43-48 : règle « Communicantes » ; l. 64-83 : blocs « !*& ») ;
+#   - les quatre renvois de itemissaest (propers.pl, l. 1257-1260).
+# Avis complet de la licence MIT : THIRD_PARTY_LICENSES.md.
+# Conception : docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md, sections 8.1, 8.2 et 8.6.
 #
 # Usage, avec pour dossier courant la racine de la copie de Divinum Officium :
 #   perl liturgy-oracle.pl --domain horas --from 2026-01-01 --to 2026-12-31
@@ -15,17 +23,21 @@
 #
 # Réglages : « Rubrics 1960 - 1960 », latin, langue de repli « English », diocèse « Generale », messe lue
 # ($solemn = 0). Office : Laudes seulement ($hora = 'Laudes'). Messe : chaque messe du jour (règle
-# « multiple N » ou « celebranda aut … », comme setmissanumber de missa.pl, l. 474-500).
+# « multiple N » ou « celebranda aut … », comme setmissanumber).
 #
 # Pour chaque date et chaque messe, l'état de Divinum Officium est remis comme dans un processus neuf :
 # image des variables de main:: restaurée (dont $votive), cache de setupstring vidé. Sans cela, des
 # messes deviennent des messes des défunts ($votive n'est jamais remis, horascommon.pl l. 1988).
+# Messe : les fonctions sont appelées une fois chacune, dans l'ordre de l'Ordo (ordo.pl, l. 16-69) :
+# d'abord les crochets « !*& » de Ordo/Ordo.txt (GloriaM, Credo, CheckUltimaEv), évalués par specials,
+# puis les fonctions « & » (collect, prefatio, communicantes, hancigitur, itemissaest…). Ce que l'Ordo
+# n'appelle pas n'est pas appelé (règle « Communicantes », dernier Évangile ôté, « Full text »).
 # Les fonctions de Divinum Officium ne sont enveloppées que pour observer (d'où vient une commémoraison,
-# quelle section de Ordo/Prefationes.txt est lue) ; elles rendent le même résultat. Seule exception, en
-# mode --propers : resolve_refs rend son texte tel quel et setfont rend « <<texte>> », pour donner le
-# texte d'avant l'affichage.
+# quelle section de Ordo/Prefationes.txt est lue : marque ajoutée à la lecture, ôtée du texte rendu) ;
+# elles rendent le même résultat. Seule exception, en mode --propers : resolve_refs rend son texte tel
+# quel et setfont rend « <<texte>> », pour donner le texte d'avant l'affichage.
 #
-# Sortie standard (UTF-8, JSON::PP, clés triées), une ligne par unité, champ « schema » = 1 :
+# Sortie standard (UTF-8, JSON::PP, clés triées), une ligne par unité, champ « schema » = 2 :
 #   - office : une ligne par date ;
 #   - messe : une ligne par date et par messe ;
 #   - messe avec --propers : une ligne par date, messe et section.
@@ -97,7 +109,13 @@ binmode STDOUT, ':raw:encoding(UTF-8)';
 
 my $DOMAIN = $OPTIONS{domain};
 my $IS_PROPERS_MODE = $OPTIONS{propers};
-my $SCHEMA_VERSION = 1;
+my $SCHEMA_VERSION = 2;
+
+# Valeur des clés « communicantes » et « hancIgitur » quand l'Ordo prend la section [Communicantes] du
+# gagnant (propers.pl, l. 43-48).
+my $WINNER_COMMUNICANTES_KEY = 'winner:Communicantes';
+# Profondeur des appels de setupstring pendant call_prefationes_function (voir mark_prefationes_sections).
+my $PREFATIONES_SETUPSTRING_DEPTH = 0;
 my %COUNTS = map { $_ => 0 } qw(units error-units unknown-commemoration-sources unknown-preface-keys
   unknown-communicantes-keys unknown-dismissals transfered-calls transfered-tempora-return);
 
@@ -444,7 +462,7 @@ sub print_office_day {
 
 # --- Messe ---
 
-# Messes du jour : même test que setmissanumber de missa.pl (l. 474-500), sur la messe 1.
+# Messes du jour : même test que setmissanumber de missa.pl (l. 477-486), sur la messe 1.
 sub read_mass_choices {
   my $rule = defined $main::winner{Rule} ? $main::winner{Rule} : '';
   return () unless $rule =~ /(multiple|celebranda aut\s+)(.*)/;
@@ -455,27 +473,72 @@ sub read_mass_choices {
   return @names;
 }
 
-# Section de Ordo/Prefationes.txt lue par une fonction de Divinum Officium : setupstring est remplacé,
-# le temps de l'appel, pour que chaque section de ce fichier rende une marque « @@KEY:<nom>@@ ».
-sub read_prefationes_key {
-  my ($call) = @_;
+# Passe de specials (propers.pl, l. 21-113) sur Ordo/Ordo.txt : les crochets « !*& » sont évalués avant
+# toute fonction « & », avec $solemn = 1 du mercredi au samedi saints (ordo.pl, l. 18-19 et 32). Plus
+# deux branches de l'Ordo, lues sur $rule à ce moment-là : la règle « Communicantes » (propers.pl,
+# l. 43-48) et « Full text » (ordo.pl, l. 35-39 : seule la section [Prelude] du gagnant est affichée).
+sub read_ordo_hooks {
+  local $main::solemn = ((defined $main::winner ? $main::winner : '') =~ /Quad6-[456]/i) ? 1 : $main::solemn;
+  my $rule = defined $main::rule ? $main::rule : '';
+  return {
+    gloria => to_boolean(!main::gloriflag()),                  # « !*&GloriaM », Ordo.txt l. 87
+    credo => to_boolean(!main::Credo()),                       # « !*&Credo », l. 140
+    isUltimaEvOmitted => (main::CheckUltimaEv() ? 1 : 0),      # « !*&CheckUltimaEv », l. 385-390
+    isWinnerCommunicantes => ($rule =~ /Communicantes/ ? 1 : 0),
+    isFullText => ($rule =~ /Full text/i ? 1 : 0),
+  };
+}
+
+# Appelle une fonction de propers.pl qui lit Ordo/Prefationes.txt (prefatio, communicantes, hancigitur)
+# une seule fois, comme l'Ordo, et rend (clé, texte). Le temps de l'appel, setupstring préfixe chaque
+# section de ce fichier d'une marque « @@KEY:<nom>@@ », ôtée ensuite du texte rendu. Un second appel
+# fausserait le texte : prefatio ajoute « Prefatio=… » à $rule (propers.pl, l. 1101), et ne lit plus
+# alors les commémoraisons (l. 1094).
+sub call_prefationes_function {
+  my ($function) = @_;
   my $original = \&main::setupstring;
   my $text;
   {
+    no strict 'refs';
     no warnings 'redefine';
-    local *main::setupstring = sub {
-      my (undef, $file) = @_;
-      my $sections = $original->(@_);
-      return $sections unless defined $file && $file eq 'Ordo/Prefationes.txt' && ref $sections eq 'HASH';
-      return {map { $_ => "\@\@KEY:$_\@\@" } keys %$sections};
-    };
-    $text = $call->();
+    local *main::setupstring = sub { return mark_prefationes_sections($original, @_) };
+    $text = &{"main::$function"}('Latin');
   }
-  return (defined $text && $text =~ /\@\@KEY:([^@]*)\@\@/) ? $1 : undef;
+  return take_prefationes_key($function, $text);
 }
 
-# Commémoraisons dites à la messe : oratio('Latin', 'Oratio') de propers.pl, clés de %cc au-delà de 999,
-# dans l'ordre de getcc (tri en chaînes).
+# setupstring, avec la marque « @@KEY:<nom>@@ » en tête de chaque section de Ordo/Prefationes.txt. Le
+# hachage du cache de setupstring n'est pas touché : la marque est mise dans une copie. Seul l'appel le
+# plus externe est marqué : setupstring résout les renvois du fichier (« [Adv] » renvoie à « @:Adv_ »)
+# en s'appelant lui-même (get_loadtime_inclusion), et une marque dans le texte inclus, qui commence par
+# « @ », y serait lue comme un nouveau renvoi.
+sub mark_prefationes_sections {
+  my ($original, @arguments) = @_;
+  $PREFATIONES_SETUPSTRING_DEPTH++;
+  my $sections = eval { $original->(@arguments) };
+  my $failure = $@;
+  $PREFATIONES_SETUPSTRING_DEPTH--;
+  die $failure if $failure;
+  my $file = $arguments[1];
+  return $sections if $PREFATIONES_SETUPSTRING_DEPTH > 0;
+  return $sections unless defined $file && $file eq 'Ordo/Prefationes.txt' && ref $sections eq 'HASH';
+  return {map { $_ => (defined $sections->{$_} ? "\@\@KEY:$_\@\@$sections->{$_}" : undef) } keys %$sections};
+}
+
+# Sépare la clé (marque « @@KEY:<nom>@@ ») du texte rendu. Un reste de marque (« KEY: » suivi de « @@ »
+# sur la même ligne) arrête l'oracle : le texte serait faux.
+sub take_prefationes_key {
+  my ($function, $text) = @_;
+  return (undef, $text) unless defined $text;
+  my @keys = $text =~ /\@\@KEY:([^@]*)\@\@/g;
+  die "liturgy-oracle.pl : $function a lu plusieurs sections de Ordo/Prefationes.txt.\n" if @keys > 1;
+  $text =~ s/\@\@KEY:[^@]*\@\@//g;
+  die "liturgy-oracle.pl : marque restée dans le texte de $function.\n" if $text =~ /KEY:[^\n]*\@\@/;
+  return ($keys[0], $text);
+}
+
+# Commémoraisons dites à la messe : oratio('Latin', 'Oratio') de propers.pl (« &collect »), clés de %cc
+# au-delà de 999, dans l'ordre de getcc (tri en chaînes).
 sub read_mass_commemorations {
   %MASS_CC_SOURCES = ();
   undef $LAST_COMMEMORATED_FILE;
@@ -492,9 +555,26 @@ sub read_mass_commemorations {
   return \@commemorations;
 }
 
+# Communicantes et Hanc igitur. Si la règle du gagnant contient « Communicantes », specials met sa
+# section [Communicantes] à la place de « &communicantes » et saute jusqu'à la ligne « !!! » :
+# « &hancigitur » n'est pas appelé (propers.pl, l. 43-48 ; Ordo.txt, l. 221-235). Cette section porte
+# alors aussi le Hanc igitur propre (Jeudi saint, messe in Cena Domini). Les deux clés la désignent.
+sub read_canon_keys {
+  my ($hooks) = @_;
+  if ($hooks->{isWinnerCommunicantes}) {
+    my $key = defined $main::winner{Communicantes} ? $WINNER_COMMUNICANTES_KEY : undef;
+    $COUNTS{'unknown-communicantes-keys'}++ unless defined $key;
+    return ($key, $key);
+  }
+  my ($communicantes) = call_prefationes_function('communicantes');
+  $COUNTS{'unknown-communicantes-keys'}++ unless defined $communicantes;
+  my ($hanc_igitur) = call_prefationes_function('hancigitur');
+  return ($communicantes, $hanc_igitur);
+}
+
 # Renvoi : itemissaest (propers.pl, l. 1244-1261) rend deux lignes de la prière « IteMissa ».
-sub read_dismissal {
-  my $said = main::itemissaest('Latin');
+sub classify_dismissal {
+  my ($said) = @_;
   my @lines = map { defined $_ ? $_ : '' } (split /\n/, main::prayer('IteMissa', 'Latin'))[0 .. 7];
   my %kinds = (
     "$lines[0]\n$lines[1]" => 'ite',
@@ -502,28 +582,30 @@ sub read_dismissal {
     "$lines[4]\n$lines[5]" => 'benedicamus',
     "$lines[6]\n$lines[7]" => 'requiescant',
   );
-  my $kind = $kinds{$said};
+  my $kind = defined $said ? $kinds{$said} : undef;
   $COUNTS{'unknown-dismissals'}++ unless defined $kind;
   return $kind;
 }
 
-# Clés de la messe (ADR 0008, section 6.3), dans l'ordre du prototype : Gloria, Credo, préface,
-# commémoraisons, puis Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement.
+# Clés de la messe (ADR 0008, section 6.3), dans l'ordre de l'Ordo : crochets de specials (Gloria, Credo,
+# dernier Évangile), puis fonctions « & » (commémoraisons de la collecte, préface, Communicantes, Hanc
+# igitur, renvoi). Le couronnement ne dépend que de la date. Avec « Full text », specials a évalué les
+# crochets, mais ordo n'affiche que [Prelude] (ordo.pl, l. 35-39) : aucune fonction « & » n'est appelée.
 sub read_mass_keys {
-  my %keys;
   @main::s = ();
-  $keys{gloria} = to_boolean(!main::gloriflag());
-  $keys{credo} = to_boolean(!main::Credo());
-  $keys{preface} = read_prefationes_key(sub { main::prefatio('Latin') });
-  $COUNTS{'unknown-preface-keys'}++ unless defined $keys{preface};
+  my $hooks = read_ordo_hooks();
+  my %keys = (gloria => $hooks->{gloria}, credo => $hooks->{credo}, isFullText => to_boolean($hooks->{isFullText}),
+    coronatio => to_boolean(main::check_coronatio($main::day, $main::month)));
+  if ($hooks->{isFullText}) {
+    return (%keys, commemorations => [], map { $_ => undef } qw(preface communicantes hancIgitur dismissal lastGospel));
+  }
+  # En 1960, Ultimaev rend toujours l'Initium (propers.pl, l. 1296-1311) ; CheckUltimaEv saute le bloc.
+  $keys{lastGospel} = $hooks->{isUltimaEvOmitted} ? undef : 'Initium';
   $keys{commemorations} = read_mass_commemorations();
-  $keys{communicantes} = read_prefationes_key(sub { main::communicantes('Latin') });
-  $COUNTS{'unknown-communicantes-keys'}++ unless defined $keys{communicantes};
-  $keys{hancIgitur} = read_prefationes_key(sub { main::hancigitur('Latin') });
-  $keys{dismissal} = read_dismissal();
-  # En 1960, Ultimaev rend toujours l'Initium (propers.pl, l. 1296-1306) ; CheckUltimaEv l'ôte.
-  $keys{lastGospel} = main::CheckUltimaEv() ? undef : 'Initium';
-  $keys{coronatio} = to_boolean(main::check_coronatio($main::day, $main::month));
+  ($keys{preface}) = call_prefationes_function('prefatio');
+  $COUNTS{'unknown-preface-keys'}++ unless defined $keys{preface};
+  @keys{qw(communicantes hancIgitur)} = read_canon_keys($hooks);
+  $keys{dismissal} = classify_dismissal(main::itemissaest('Latin'));
   return %keys;
 }
 
@@ -608,7 +690,10 @@ sub describe_oratio_source {
   return {branch => $branch, file => $file, section => $section};
 }
 
-# Une section des propres : sa fonction de Divinum Officium, appelée comme à l'affichage.
+# Fonctions de propers.pl qui lisent Ordo/Prefationes.txt : leur clé est lue au même appel.
+my %PREFATIONES_FUNCTIONS = map { $_ => 1 } qw(prefatio communicantes hancigitur);
+
+# Une section des propres : sa fonction de Divinum Officium, appelée une fois, comme à l'affichage.
 sub read_proper_section {
   my ($step) = @_;
   my ($section, $function, $label) = @$step;
@@ -620,10 +705,55 @@ sub read_proper_section {
     $main::label = $label;
     $source{oratio} = describe_oratio_source($label);
   }
-  no strict 'refs';
-  my $text = &{"main::$function"}('Latin');
+  my $text;
+  if ($PREFATIONES_FUNCTIONS{$function}) {
+    ($source{key}, $text) = call_prefationes_function($function);
+  } else {
+    no strict 'refs';
+    $text = &{"main::$function"}('Latin');
+  }
   $source{items} = [@GETITEM_TRACES];
   $source{commemorations} = [@SETCC_TRACES] if defined $label;
+  count_proper_unknowns($section, $text, \%source);
+  return ($text, \%source);
+}
+
+# Diagnostics du mode --propers, comme ceux des clés de la messe : préface ou Communicantes sans section
+# de Ordo/Prefationes.txt, renvoi inconnu, commémoraison gardée (setcc) sans source connue. Ces dernières
+# sont comptées par appel de setcc, dans chacune des trois oraisons.
+sub count_proper_unknowns {
+  my ($section, $text, $source) = @_;
+  $COUNTS{'unknown-preface-keys'}++ if $section eq 'Prefatio' && !defined $source->{key};
+  $COUNTS{'unknown-communicantes-keys'}++ if $section eq 'Communicantes' && !defined $source->{key};
+  classify_dismissal($text) if $section eq 'IteMissa';
+  for my $trace (@{$source->{commemorations} || []}) {
+    $COUNTS{'unknown-commemoration-sources'}++ if $trace->{isKept} && $trace->{source} =~ /\?/;
+  }
+}
+
+# Branche de l'Ordo qui tient lieu de l'appel de la fonction d'une section (undef : elle est appelée).
+sub find_ordo_branch {
+  my ($section, $hooks) = @_;
+  return 'full-text' if $hooks->{isFullText};
+  return 'winner-communicantes' if $section eq 'Communicantes' && $hooks->{isWinnerCommunicantes};
+  return 'inside-winner-communicantes' if $section eq 'HancIgitur' && $hooks->{isWinnerCommunicantes};
+  return 'skipped-by-check-ultima-ev' if $section eq 'UltimaEvangelium' && $hooks->{isUltimaEvOmitted};
+  return undef;
+}
+
+# Section que l'Ordo n'obtient pas par sa fonction (aucune fonction appelée) :
+#   - winner-communicantes : section [Communicantes] du gagnant, telle que specials la lit, avant ses
+#     retouches d'affichage (« N. », parenthèses) ; elle contient le Hanc igitur ;
+#   - inside-winner-communicantes (Hanc igitur), skipped-by-check-ultima-ev, full-text : texte null.
+# Préface, Communicantes, Hanc igitur : clé « winner:Communicantes » dans les deux premiers cas, null sinon.
+sub read_ordo_branch_section {
+  my ($step, $branch) = @_;
+  my (undef, $function) = @$step;
+  my %source = (function => $function, items => [], ordoBranch => $branch);
+  my $is_winner_communicantes = $branch =~ /winner-communicantes\z/ && defined $main::winner{Communicantes};
+  $source{key} = $is_winner_communicantes ? $WINNER_COMMUNICANTES_KEY : undef if $PREFATIONES_FUNCTIONS{$function};
+  $COUNTS{'unknown-communicantes-keys'}++ if $branch eq 'winner-communicantes' && !$is_winner_communicantes;
+  my $text = $branch eq 'winner-communicantes' ? $main::winner{Communicantes} : undef;
   return ($text, \%source);
 }
 
@@ -646,23 +776,17 @@ my @PROPER_STEPS = (
   ['UltimaEvangelium', 'Ultimaev'],
 );
 
-# Clé de Prefationes.txt lue juste avant le texte de la préface et du Communicantes.
-my %PREFATIONES_KEY_FUNCTIONS = (Prefatio => 'prefatio', Communicantes => 'communicantes');
-
+# Propres d'une messe : crochets de specials d'abord (read_ordo_hooks), puis chaque section dans l'ordre
+# de l'Ordo, par sa fonction ou par la branche de l'Ordo qui en tient lieu.
 sub print_mass_propers {
   my ($iso, $mass) = @_;
   my $winner = $main::winner;
   @main::s = ();
-  main::gloriflag();
-  main::Credo();
+  my $hooks = read_ordo_hooks();
   for my $step (@PROPER_STEPS) {
-    my $section = $step->[0];
-    my $key_function = $PREFATIONES_KEY_FUNCTIONS{$section};
-    no strict 'refs';
-    my $key = defined $key_function ? read_prefationes_key(sub { &{"main::$key_function"}('Latin') }) : undef;
-    my ($text, $source) = read_proper_section($step);
-    $source->{key} = $key if defined $key_function;
-    print_unit({date => $iso, domain => 'missa', massNumber => $mass->{massNumber}, section => $section,
+    my $branch = find_ordo_branch($step->[0], $hooks);
+    my ($text, $source) = defined $branch ? read_ordo_branch_section($step, $branch) : read_proper_section($step);
+    print_unit({date => $iso, domain => 'missa', massNumber => $mass->{massNumber}, section => $step->[0],
       winner => $winner, text => remove_carriage_returns($text), source => $source, error => read_engine_error()});
   }
 }

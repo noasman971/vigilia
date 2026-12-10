@@ -1,6 +1,11 @@
-// Format des lignes de l'oracle (schéma 1), avec des lignes factices : ni Perl ni texte liturgique.
+// Format des lignes de l'oracle (schéma 2), avec des lignes factices : ni Perl ni texte liturgique.
 import { describe, expect, test } from 'vitest';
-import { describeOracleUnit, parseOracleLine, parseTransferTables } from '../../src/liturgy/oracle-line.ts';
+import {
+  TRANSFER_TABLES_SCHEMA_VERSION,
+  describeOracleUnit,
+  parseOracleLine,
+  parseTransferTables,
+} from '../../src/liturgy/oracle-line.ts';
 import { createMassLine, createOfficeLine, createProperLine, toCanonicalJson } from './oracle-fixtures.ts';
 
 describe('parseOracleLine', () => {
@@ -32,8 +37,72 @@ describe('parseOracleLine', () => {
     const missing: Record<string, unknown> = { ...createOfficeLine('2026-01-01') };
     delete missing.winner;
     expect(() => parseOracleLine(JSON.stringify(missing), 'horas')).toThrow(/winner/u);
-    const other = { ...createOfficeLine('2026-01-01'), schema: 2 };
+    const other = { ...createOfficeLine('2026-01-01'), schema: 1 };
     expect(() => parseOracleLine(JSON.stringify(other), 'horas')).toThrow(/schema/u);
+  });
+
+  test('message d’erreur sans le texte de la ligne ni ses valeurs', () => {
+    const secret = 'Textus secretus';
+    const lines = [
+      { ...createProperLine('2026-01-01', { text: secret }), unexpected: secret },
+      { ...createProperLine('2026-01-01', { text: secret }), section: secret },
+      { ...createProperLine('2026-01-01', { text: secret }), schema: secret },
+      { ...createProperLine('2026-01-01'), text: [secret] },
+    ];
+    for (const line of lines) {
+      let message = '';
+      try {
+        parseOracleLine(JSON.stringify(line), 'propers');
+      } catch (error) {
+        message = String(error);
+      }
+      expect(message).toMatch(/invalide/u);
+      expect(message).not.toContain(secret);
+    }
+  });
+
+  test('messe en « Full text » : clés de l’Ordo nulles, commémoraisons vides', () => {
+    const mass = createMassLine('2026-04-03', {
+      isFullText: true,
+      commemorations: [],
+      preface: null,
+      communicantes: null,
+      hancIgitur: null,
+      dismissal: null,
+      lastGospel: null,
+    });
+    expect(parseOracleLine(toCanonicalJson(mass), 'missa')).toEqual(mass);
+    const missing: Record<string, unknown> = { ...createMassLine('2026-04-03') };
+    delete missing.isFullText;
+    expect(() => parseOracleLine(JSON.stringify(missing), 'missa')).toThrow(/isFullText/u);
+  });
+
+  test('branches de l’Ordo : connues acceptées, clé « winner:Communicantes », inconnue refusée', () => {
+    const communicantes = createProperLine('2026-04-02', {
+      section: 'Communicantes',
+      text: 'Textus proprius.',
+      source: {
+        function: 'communicantes',
+        items: [],
+        key: 'winner:Communicantes',
+        ordoBranch: 'winner-communicantes',
+      },
+    });
+    expect(parseOracleLine(toCanonicalJson(communicantes), 'propers')).toEqual(communicantes);
+    for (const ordoBranch of [
+      'inside-winner-communicantes',
+      'skipped-by-check-ultima-ev',
+      'full-text',
+    ] as const) {
+      const line = createProperLine('2026-04-03', {
+        text: null,
+        source: { function: 'x', items: [], ordoBranch },
+      });
+      expect(parseOracleLine(toCanonicalJson(line), 'propers')).toEqual(line);
+    }
+    const unknown = createProperLine('2026-04-03', { source: { function: 'x', items: [] } });
+    const line = { ...unknown, source: { ...unknown.source, ordoBranch: 'specials' } };
+    expect(() => parseOracleLine(JSON.stringify(line), 'propers')).toThrow(/ordoBranch/u);
   });
 
   test('une ligne de la messe lue comme une ligne de l’office : refusée', () => {
@@ -68,7 +137,7 @@ describe('describeOracleUnit', () => {
 
 describe('parseTransferTables', () => {
   const tables = {
-    schema: 1,
+    schema: TRANSFER_TABLES_SCHEMA_VERSION,
     version: 'Rubrics 1960 - 1960',
     type: 'Transfer',
     tables: [{ easter: '03-22', isLeapYear: false, sampleYear: 1598, entries: { '99-01': '99-02' } }],

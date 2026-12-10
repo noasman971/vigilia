@@ -3,9 +3,10 @@
  * `spawn` (jamais `execFileSync` : la sortie des propres fait environ 3,5 Mo par an), au plus `jobs` à
  * la fois, avec `PERL_HASH_SEED=0` et `PERL_PERTURB_KEYS=0`.
  *
- * Chaque sortie est écrite dans un fichier `.partial`, renommé quand Perl a fini sans erreur. Chaque
- * ligne est validée (`oracle-line.ts`) à mesure qu'elle arrive. Une sortie notée au manifeste avec la
- * même clé de cache n'est pas recalculée (`oracle-manifest.ts`).
+ * Chaque sortie est écrite dans un fichier `.partial`, renommé quand Perl a fini sans erreur, ôté
+ * sinon (Perl introuvable compris). Chaque ligne est validée (`oracle-line.ts`) à mesure qu'elle
+ * arrive. Une sortie notée au manifeste avec la même clé de cache n'est pas recalculée
+ * (`oracle-manifest.ts`), sauf avec `--force`.
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -48,10 +49,10 @@ export const EXPECTED_TRANSFER_TABLE_COUNT = 70;
  * Calculs d'une exécution : les tables de transfert, puis, pour chaque année, les propres (le plus
  * long), l'office et la messe.
  * @param years Années civiles, dans l'ordre voulu.
- * @param includePropers Calculer aussi les propres.
+ * @param shouldIncludePropers Calculer aussi les propres.
  */
-export function listOracleJobs(years: readonly number[], includePropers: boolean): OracleJob[] {
-  const kinds: OracleOutputKind[] = includePropers ? ['propers', 'horas', 'missa'] : ['horas', 'missa'];
+export function listOracleJobs(years: readonly number[], shouldIncludePropers: boolean): OracleJob[] {
+  const kinds: OracleOutputKind[] = shouldIncludePropers ? ['propers', 'horas', 'missa'] : ['horas', 'missa'];
   return [
     { kind: 'transfer-tables', year: null },
     ...years.flatMap((year) => kinds.map((kind): OracleJob => ({ kind, year }))),
@@ -139,6 +140,20 @@ export function selectManifestDiagnostics(diagnostics: OracleDiagnostics): Recor
   return Object.fromEntries(entries.sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)));
 }
 
+/** Diagnostics qui doivent valoir 0 pour les tables de transfert. */
+export const TRANSFER_TABLES_ZERO_DIAGNOSTICS = ['unexpected-stderr-lines', 'warning-count'] as const;
+
+/** Diagnostics attendus à 0 et absents ou non nuls, une phrase chacun. */
+function listNonZeroDiagnostics(
+  fileName: string,
+  diagnostics: Record<string, number>,
+  names: readonly string[],
+): string[] {
+  return names
+    .filter((name) => diagnostics[name] !== 0)
+    .map((name) => `${fileName} : ${name} = ${diagnostics[name] ?? 'absent'} (0 attendu).`);
+}
+
 /**
  * Problèmes d'une sortie : diagnostic non nul, nombre d'unités qui ne correspond pas.
  * @param fileName Nom de la sortie.
@@ -153,14 +168,10 @@ export function listOutputProblems(fileName: string, output: OracleManifestOutpu
       ...(output.unitCount === EXPECTED_TRANSFER_TABLE_COUNT
         ? []
         : [`${fileName} : ${output.unitCount} tables, ${EXPECTED_TRANSFER_TABLE_COUNT} attendues.`]),
-      ...(diagnostics['warning-count'] === 0
-        ? []
-        : [`${fileName} : warning-count = ${diagnostics['warning-count']}.`]),
+      ...listNonZeroDiagnostics(fileName, diagnostics, TRANSFER_TABLES_ZERO_DIAGNOSTICS),
     ];
   }
-  const problems = ZERO_DIAGNOSTICS.filter((name) => diagnostics[name] !== 0).map(
-    (name) => `${fileName} : ${name} = ${diagnostics[name] ?? 'absent'} (0 attendu).`,
-  );
+  const problems = listNonZeroDiagnostics(fileName, diagnostics, ZERO_DIAGNOSTICS);
   if (diagnostics.units !== output.unitCount) {
     problems.push(
       `${fileName} : ${diagnostics.units ?? 'absent'} unités annoncées, ${output.unitCount} lignes.`,
@@ -220,11 +231,12 @@ export function createLineSplitter(onLine: (line: string) => void): {
 }
 
 /**
- * Envoie la sortie standard d'un processus dans un fichier, en respectant la pression du disque.
+ * Envoie la sortie standard d'un processus dans un fichier, en respectant la pression du disque. Une
+ * erreur d'écriture arrête le processus.
  * @param child Processus lancé.
  * @param path Fichier écrit.
  * @param onChunk Appelée pour chaque morceau, avant l'écriture.
- * @returns Une promesse tenue quand le fichier est fermé.
+ * @returns Une promesse tenue quand le fichier est fermé (descripteur rendu).
  */
 function pipeStdoutToFile(
   child: ChildProcess,
@@ -243,8 +255,11 @@ function pipeStdoutToFile(
   });
   return new Promise((resolvePromise, rejectPromise) => {
     stdout.on('end', () => file.end());
-    file.on('finish', () => resolvePromise());
-    file.on('error', rejectPromise);
+    file.on('close', () => resolvePromise());
+    file.on('error', (error) => {
+      child.kill();
+      rejectPromise(error);
+    });
   });
 }
 
@@ -294,31 +309,39 @@ function createStdoutConsumer(
  * Lance un script Perl et écrit sa sortie standard dans un fichier, lue en flux.
  * @param options Perl, arguments, dossier, environnement, fichier, traitement des lignes.
  * @returns Code de sortie, sortie d'erreur, empreinte et nombre de lignes, durée. Le fichier n'est
- *   renommé que si Perl rend 0 et que chaque ligne a été acceptée.
- * @throws Error si Perl ne peut pas être lancé, ou si `onLine` refuse une ligne.
+ *   renommé que si Perl rend 0 et que chaque ligne a été acceptée ; le fichier `.partial` est ôté
+ *   dans tous les autres cas, exception comprise.
+ * @throws Error si Perl ne peut pas être lancé, si l'écriture échoue, ou si `onLine` refuse une ligne
+ *   (Perl est alors arrêté).
  */
 export async function runPerlToFile(options: PerlFileRunOptions): Promise<PerlFileRun> {
   const startedAt = Date.now();
   const partialPath = `${options.path}.partial`;
-  const child = spawn(options.perlExecutable, options.args, {
-    cwd: options.cwd,
-    env: options.env,
-    stdio: ['ignore', 'pipe', 'pipe'],
-    windowsHide: true,
-  });
-  const stderrChunks: Buffer[] = [];
-  child.stderr?.on('data', (chunk: Buffer) => stderrChunks.push(chunk));
-  const consumer = createStdoutConsumer(options.onLine, () => child.kill());
-  const [exitCode] = await Promise.all([
-    waitForExit(child, options.perlExecutable),
-    pipeStdoutToFile(child, partialPath, consumer.consume),
-  ]);
-  const { sha256, lineCount, error } = consumer.finish();
-  if (error !== null || exitCode !== 0) rmSync(partialPath, { force: true });
-  if (error !== null) throw error;
-  if (exitCode === 0) renameSync(partialPath, options.path);
-  const stderr = Buffer.concat(stderrChunks).toString('utf8');
-  return { exitCode, stderr, sha256, lineCount, durationMs: Date.now() - startedAt };
+  try {
+    const child = spawn(options.perlExecutable, options.args, {
+      cwd: options.cwd,
+      env: options.env,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
+    const stderrChunks: Buffer[] = [];
+    child.stderr?.on('data', (chunk: Buffer) => stderrChunks.push(chunk));
+    const consumer = createStdoutConsumer(options.onLine, () => child.kill());
+    // allSettled : attendre aussi la fermeture du fichier quand Perl n'a pas pu être lancé.
+    const [exit, file] = await Promise.allSettled([
+      waitForExit(child, options.perlExecutable),
+      pipeStdoutToFile(child, partialPath, consumer.consume),
+    ]);
+    if (exit.status === 'rejected') throw exit.reason;
+    if (file.status === 'rejected') throw file.reason;
+    const { sha256, lineCount, error } = consumer.finish();
+    if (error !== null) throw error;
+    if (exit.value === 0) renameSync(partialPath, options.path);
+    const stderr = Buffer.concat(stderrChunks).toString('utf8');
+    return { exitCode: exit.value, stderr, sha256, lineCount, durationMs: Date.now() - startedAt };
+  } finally {
+    rmSync(partialPath, { force: true });
+  }
 }
 
 /**
@@ -354,8 +377,13 @@ export type OracleRunContext = {
   cacheDirectory: string;
   outputDirectory: string;
   cacheKey: OracleCacheKey;
-  /** Manifeste précédent (`null` : absent, ou ignoré par `--force`). */
+  /**
+   * Manifeste précédent (`null` : absent). Lu même avec `--force` : les sorties hors de la plage
+   * demandée y restent.
+   */
   previousManifest: OracleManifest | null;
+  /** `--force` : les sorties demandées sont recalculées, même si le manifeste les donne. */
+  isForced: boolean;
   log: (message: string) => void;
 };
 
@@ -396,20 +424,22 @@ function createLineHandler(job: OracleJob): { onLine: (line: string) => void; fi
   };
 }
 
+/** Sortie reprise du manifeste précédent : jamais avec `--force`. */
+function findOutputToReuse(context: OracleRunContext, fileName: string): OracleManifestOutput | null {
+  if (context.isForced) return null;
+  return findReusableOutput(context.previousManifest, context.cacheKey, context.outputDirectory, fileName);
+}
+
 /**
- * Exécute un calcul, ou reprend sa sortie si le manifeste précédent la donne pour la même clé.
+ * Exécute un calcul, ou reprend sa sortie si le manifeste précédent la donne pour la même clé (sauf
+ * avec `--force`).
  * @param job Calcul.
  * @param context Contexte de l'exécution.
  * @throws Error si Perl échoue ou rend une ligne invalide.
  */
 export async function runOracleJob(job: OracleJob, context: OracleRunContext): Promise<OracleJobOutcome> {
   const fileName = describeOracleJobFileName(job);
-  const reused = findReusableOutput(
-    context.previousManifest,
-    context.cacheKey,
-    context.outputDirectory,
-    fileName,
-  );
+  const reused = findOutputToReuse(context, fileName);
   if (reused !== null) return { fileName, output: reused, isReused: true, durationMs: 0 };
   const handler = createLineHandler(job);
   const run = await runPerlToFile({
@@ -442,12 +472,7 @@ export async function runOracleJob(job: OracleJob, context: OracleRunContext): P
  */
 export function writeTemporalSubstitutions(context: OracleRunContext): OracleJobOutcome {
   const fileName = TEMPORAL_SUBSTITUTIONS_FILE_NAME;
-  const reused = findReusableOutput(
-    context.previousManifest,
-    context.cacheKey,
-    context.outputDirectory,
-    fileName,
-  );
+  const reused = findOutputToReuse(context, fileName);
   if (reused !== null) return { fileName, output: reused, isReused: true, durationMs: 0 };
   const file = readTemporalSubstitutions1960(context.cacheDirectory, context.cacheKey.divinumOfficiumCommit);
   const content = `${JSON.stringify(file, null, 2)}\n`;
