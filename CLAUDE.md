@@ -37,8 +37,15 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `do-latin` étendue (R1), `pendingR1` à 0, textes inchangés (0 `changed` face à
   `public-p04.sqlite`). Correction : la lecture de l'oracle garde une version « 0 » (oracle
   recalculé, identique) ; `test:oracle` confronte les deux lectures à `load_tempora`.
-- Reste : PR 1 ; P07 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
-  « Décisions ouvertes » plus bas.
+- PR 1 (P00 à P06) : `noasman971/vigilia#3`, ouverte le 10 décembre 2026. La PR 2 (P07 à P12) se
+  prépare sur `feature/phase-2-moteur`, partie de la tête de la PR 1 (`173308d`).
+- Lots P07 et P08 faits le 10 décembre 2026, en parallèle, et relus deux fois chacun. P07 (dates)
+  dans la piste « dates » (`D:/vigilia-wt/dates`, branche `feature/phase-2-piste-dates`, gardées),
+  P08 (registre des décisions, politiques, `applyDecision`, explication) sur `feature/phase-2-moteur`.
+  Piste fusionnée le même jour (merge `8d34493`) ; `monthWeeksOctoberNovember` (P07) transcrite
+  dans `decision-register.ts` à la fusion (55 entrées).
+- Reste : merge de la PR 1 ; P09 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire :
+  section « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
 
@@ -93,12 +100,12 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` | Aide seulement |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12) |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle jusqu'à P12 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision`) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 

@@ -1,10 +1,11 @@
 /**
  * Moteur liturgique de Vigilia.
  *
- * Portés depuis Divinum Officium : les conditions de rubriques, et la lecture des renvois avec leurs
- * substitutions (phase 2, lot P03). Échappement « ~ » des lignes déjà traitées (lot P04). Registre des
- * décisions de rubriques, politiques, point de décision et explication (lot P08). Le calendrier de 1960
- * et la composition de la messe arrivent dans les lots suivants de la phase 2.
+ * Portés depuis Divinum Officium : les conditions de rubriques, la lecture des renvois avec leurs
+ * substitutions (phase 2, lot P03) et les dates (lot P07, `Date.pm` ; Pâques est écrite pour Vigilia).
+ * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
+ * point de décision et explication (lot P08). Le reste du calendrier de 1960 et la composition de la
+ * messe arrivent dans les lots suivants de la phase 2.
  */
 export {
   BLANK_LINE_PATTERN,
