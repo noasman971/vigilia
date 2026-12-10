@@ -50,7 +50,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   préséance). Aucun point de décision n'est encore branché : les 43 entrées de la phase 2 attendent
   dans `DECISION_POINTS_PENDING`. La comparaison lit le registre : catégorie de l'écart attribué
   (`owner-decision`, `documented-choice`), décisions non mesurées, jours de `disagreesOn`, décisions
-  inconnues ; `--decision` refuse une décision sans point de décision.
+  inconnues ; `--decision` refuse une décision sans point de décision. Carnet de l'explication opaque
+  (`listRecordedSteps`, `listAppliedDecisions`) : une trace de décision ne vient que
+  d'`applyDecision`. Un écart de la passe des réglages est attribué à une décision quand l'issue de
+  l'option prise diffère de celle de `do` (juste aussi pour une décision à trois options).
 - Rapport de construction : champ `domainReferences`.
 - Schéma de la base de contenu, **version 2** (lot P06, ADR 0008, section 4.4) : table
   `temporal_substitutions`, avec les 25 remplacements du temporal de 1960 lus dans
