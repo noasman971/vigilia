@@ -51,6 +51,15 @@ describe('selectTemporalSubstitutions', () => {
     });
   });
 
+  test('version « 00 » : vraie pour Perl, sans « 1960 » : ligne écartée ; « ;; » seul : gardée', () => {
+    const text = ['Tempora/Fict1-0=Tempora/Fict1-0r;;00', 'Tempora/Fict2-0=Tempora/Fict2-0r;;', ''].join(
+      '\n',
+    );
+    expect(selectTemporalSubstitutions(text).substitutions).toEqual([
+      { line: 2, fromFile: 'Tempora/Fict2-0', toFile: 'Tempora/Fict2-0r' },
+    ]);
+  });
+
   test('ligne d’une autre version sans « = » : ignorée, comme dans load_tempora', () => {
     expect(selectTemporalSubstitutions('Tempora/Fict1-0;;1570\n')).toEqual({
       substitutions: [],

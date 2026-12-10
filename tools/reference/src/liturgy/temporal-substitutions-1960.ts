@@ -7,8 +7,9 @@
  * - lecture de `do_read` (`FileIO.pm`, l. 17-30) : marque d'ordre des octets ôtée, lignes coupées
  *   sur `\r?\n` ;
  * - chaque ligne coupée sur `\s*;;\s*` en (ligne, version) ;
- * - ligne gardée si elle n'a pas de version, ou si la version contient « 1960 » (colonne `transfer`
- *   de `Tabulae/data.txt` pour « Rubrics 1960 - 1960 ») : une recherche de motif, sans `\b` ;
+ * - ligne gardée si sa version est fausse pour Perl (`!$ver` : absente, vide ou « 0 »), ou si elle
+ *   contient « 1960 » (colonne `transfer` de `Tabulae/data.txt` pour « Rubrics 1960 - 1960 ») : une
+ *   recherche de motif, sans `\b` ;
  * - ligne gardée coupée au premier « = » en (fichier remplacé, fichier lu) ; une clé répétée garde sa
  *   dernière valeur, comme un hachage de Perl.
  *
@@ -18,6 +19,10 @@
  * Sortie : `.cache/reference/liturgy/oracle/temporal-substitutions-1960.json` (sans texte liturgique :
  * des noms de fichiers). Elle borne la garde « base au schéma 1 » (P02) et sert au contrôle croisé de
  * la table de P06.
+ *
+ * `content-builder/src/temporal-substitutions.ts` écrit la table avec le même algorithme, écrit une
+ * seconde fois : les deux lectures ne sont pas indépendantes. Leur fidélité à `load_tempora` est
+ * testée par `test-oracle/temporal-substitutions.test.ts` (Perl de Divinum Officium).
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +33,11 @@ export const TEMPORAL_SUBSTITUTIONS_SOURCE_PATH = 'web/www/Tabulae/Tempora/Gener
 /** Version de Divinum Officium lue, et motif de sa colonne `transfer` (`Tabulae/data.txt`). */
 export const TEMPORAL_SUBSTITUTIONS_VERSION = 'Rubrics 1960 - 1960';
 const TRANSFER_VERSION_PATTERN = /1960/u;
+
+/** Vrai si `load_tempora` garde une ligne de cette version (`!$ver || $ver =~ /1960/`). */
+function isKeptVersion(version: string | undefined): boolean {
+  return version === undefined || version === '' || version === '0' || TRANSFER_VERSION_PATTERN.test(version);
+}
 
 /** Marque d'ordre des octets, ôtée par do_read. */
 const BYTE_ORDER_MARK = String.fromCharCode(0xfeff);
@@ -64,8 +74,7 @@ export function selectTemporalSubstitutions1960(text: string): {
   const lines = (text.startsWith(BYTE_ORDER_MARK) ? text.slice(1) : text).split(/\r?\n/u);
   lines.forEach((rawLine, index) => {
     const [line = '', version] = rawLine.split(/\s*;;\s*/u);
-    if (line === '' || (version !== undefined && version !== '' && !TRANSFER_VERSION_PATTERN.test(version)))
-      return;
+    if (line === '' || !isKeptVersion(version)) return;
     const separator = line.indexOf('=');
     if (separator < 0)
       throw new Error(`${TEMPORAL_SUBSTITUTIONS_SOURCE_PATH}, ligne ${index + 1} : « = » attendu.`);

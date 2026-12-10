@@ -34,6 +34,20 @@ describe('selectTemporalSubstitutions1960', () => {
     ]);
   });
 
+  test('version fausse pour Perl (« 0 », vide) : ligne gardée, comme par « !$ver » ; « 00 » ne l’est pas', () => {
+    const text = [
+      'Tempora/Fict1-0=Tempora/Fict1-0r;;0',
+      'Tempora/Fict2-0=Tempora/Fict2-0r ;; 0',
+      'Tempora/Fict3-0=Tempora/Fict3-0r;;',
+      'Tempora/Fict4-0=Tempora/Fict4-0r;;00',
+    ].join('\n');
+    expect(selectTemporalSubstitutions1960(text).substitutions).toEqual([
+      { line: 1, from: 'Tempora/Fict1-0', to: 'Tempora/Fict1-0r' },
+      { line: 2, from: 'Tempora/Fict2-0', to: 'Tempora/Fict2-0r' },
+      { line: 3, from: 'Tempora/Fict3-0', to: 'Tempora/Fict3-0r' },
+    ]);
+  });
+
   test('clé hors du temporal écartée et notée, marque d’ordre des octets ôtée', () => {
     expect(selectTemporalSubstitutions1960(SAMPLE).excluded).toEqual([
       { line: 1, from: 'C99-01', to: 'Votive/Fictum' },
