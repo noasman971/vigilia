@@ -812,14 +812,22 @@ leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle
 |---|---|---|
 | `gloria` | `gloriflag` (`pr` l. 922-940) | oui, non |
 | `credo` | `Credo` (`pr` l. 983-1021) | oui, non |
-| `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section |
-| `communicantes` | `communicantes` (`pr` l. 1161) | `C-common1962`, `C-Nat1962`… |
-| `hancIgitur` | `hancigitur` (`pr` l. 1186-1190) | propre ou commun |
-| `dismissal` | `itemissaest` (`pr` l. 1244) | `ite`, `ite-alleluia`, `requiescant`, `benedicamus` |
-| `lastGospel` | `CheckUltimaEv` (`pr` l. 1212) | `Initium` ; aucun si `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) |
+| `isFullText` | règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée | oui (vendredi et samedi saints), non |
+| `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section ; aucune avec « Full text » |
+| `communicantes` | `communicantes` (`pr` l. 1161) ; si la règle du gagnant contient « Communicantes », `specials` (`pr` l. 43-48) prend la section `[Communicantes]` du gagnant | `C-common1962`, `C-Nat1962`…, `winner:Communicantes` (Jeudi saint, messe 2) |
+| `hancIgitur` | `hancigitur` (`pr` l. 1186-1190), jamais appelé dans le cas `winner:Communicantes` (la section du gagnant va jusqu'à la consécration) | `H-Pent` (octaves de Pâques et de la Pentecôte, `Pasc0` et `Pasc7`), aucun, `winner:Communicantes` |
+| `dismissal` | `itemissaest` (`pr` l. 1244) | `ite`, `ite-alleluia`, `requiescant`, `benedicamus` ; aucun avec « Full text » |
+| `lastGospel` | `CheckUltimaEv` (`pr` l. 1212), crochet évalué par `specials` | `Initium` ; aucun si `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) ou « Full text » |
 | `coronatio` | `check_coronatio` (`Dir` l. 295-299), `pr` l. 249-255 : chaque 18 mai, sans test du jour (décision `papalCoronationAnniversary`) | oui, non |
 | `color` | `liturgical_color` (`Main` l. 26-58) sur le titre du gagnant de la messe | couleur, après la correspondance de la section 6.5 |
-| `commemorations` | section 6.2 | liste d'identifiants (section 8.4) |
+| `commemorations` | section 6.2 | liste d'identifiants (section 8.4) ; vide avec « Full text » |
+
+Ordre de DO (`ordo.pl` l. 16-69) : `specials` évalue d'abord les crochets « !*& » de `Ordo/Ordo.txt`
+(`gloria`, `credo`, `lastGospel`), avec `$solemn = 1` du mercredi au samedi saints ; puis l'affichage
+appelle chaque fonction « & » une fois, dans l'ordre du texte (collecte et commémoraisons, préface,
+Communicantes, Hanc igitur, renvoi). Un second appel de `prefatio` change le texte : la première
+ajoute « Prefatio=… » à `$rule` (l. 1101), la seconde ne lit plus les commémoraisons (l. 1094).
+Branches relevées sans effet sur ces clés : `tools/reference/README.md`, « La messe suit l'Ordo ».
 
 ### 6.4 Composition des propres
 
@@ -1108,7 +1116,11 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
     `$solemn = 0` ;
   - par date : `main::` remis, `%setupstring_caches_by_version` vidé, `$votive` remis ;
   - surcharges locales pour observer seulement : `resolve_refs` = identité, `setfont` → `<<…>>`,
-    lecture de la clé de préface ;
+    lecture de la clé de préface (marque mise en tête des sections de `Ordo/Prefationes.txt` le
+    temps de l'appel, ôtée du texte rendu) ;
+  - messe : chaque fonction appelée une fois, dans l'ordre de l'Ordo (section 6.3) ; les branches de
+    l'Ordo qui remplacent un appel (règle « Communicantes », `pr` l. 43-48 ; `CheckUltimaEv` ;
+    « Full text », `ordo.pl` l. 35-39) sont suivies, pas contournées ;
   - sortie JSONL (`JSON::PP`, clés triées), une ligne par date, domaine et messe ; diagnostics
     `diagnostic\tnom\tvaleur` sur la sortie d'erreur ; rien d'écrit sur le disque.
 - `tools/reference/perl/transfer-tables.pl` : rend les 70 tables de transfert filtrées pour 1960
@@ -1123,9 +1135,10 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   Perl. D'une plateforme à l'autre : section 8.9.
 - Sorties : `.cache/reference/liturgy/oracle/` seulement (elles contiennent des textes). Jamais
   versionnées, jamais en artefact de CI. Un cache de CI est permis, comme pour la copie de DO.
-- Manifeste : commit de DO, empreintes des scripts Perl, version de Perl, plateforme, années, et
-  empreinte sha256 de chaque sortie (domaine, année). Clé de cache : la même chose, sans les
-  empreintes de sortie. Une année déjà produite avec le même manifeste n'est pas recalculée.
+- Manifeste : commit de DO, motifs du sparse-checkout de la copie, empreintes des scripts Perl,
+  version de Perl, plateforme, années, et empreinte sha256 de chaque sortie (domaine, année). Clé de
+  cache : la même chose, sans les empreintes de sortie. Une année déjà produite avec le même manifeste
+  n'est pas recalculée. `--force` recalcule les années demandées et garde les autres au manifeste.
 - L'outil de l'oracle lit aussi les lignes 1960 de `Tabulae/Tempora/Generale.txt` dans la copie
   (`temporal-substitutions-1960.json`, sous `.cache`) : elles bornent la garde « base au schéma 1 »
   (`pendingR1`, section 4.4) et servent au contrôle croisé de la table de P06.
@@ -1143,6 +1156,29 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   des prototypes) ; une 14e section des propres, `Communicantes` ; la clé de cache compte aussi
   `temporal-substitutions-1960.ts` ; empreintes par unité (date, sortie, messe) dans
   `oracle-line-fingerprints.json`, 16 caractères du sha256.
+- **Corrigé après la relecture adverse de P01** (10 décembre 2026) :
+  - la messe suit l'Ordo (section 6.3) : `prefatio` n'est plus appelée deux fois en mode
+    `--propers` (la seconde ne lisait plus les commémoraisons : 22 préfaces du Mont-Carmel fausses) ;
+    règle « Communicantes » (31 messes du Jeudi saint), `CheckUltimaEv` (93 messes sans dernier
+    Évangile) et « Full text » (62 messes, champ `isFullText`) suivis ; champ `ordoBranch` des
+    propres ; format des lignes 2 ;
+  - diagnostics « unknown- » comptés aussi en mode `--propers` ; tables de transfert contrôlées
+    (`unexpected-stderr-lines`, `warning-count`) ;
+  - `--compare-fingerprints` : refuse deux commits de DO différents ou une comparaison vide (code 2),
+    signale les sorties d'un seul côté (code 1) ;
+  - clé de cache : motifs du sparse-checkout de la copie ; manifeste au format 2 ; `--force` garde
+    le manifeste des autres années ; fichier `.partial` ôté quand Perl ne se lance pas ;
+  - tests : `runPerlToFile`, options, codes de sortie ; `npm run test:oracle` (Perl et copie exigés).
+
+  Mesuré après correction (**vérifié**, mêmes conditions) : 255 et 254 s sans cache ; mêmes nombres
+  d'unités ; jours 13,4 Mo, propres 110,2 Mo ; diagnostics à 0 ; deux exécutions sans cache
+  identiques à l'octet, la troisième ne recalcule rien. Face à la sortie d'avant la correction, seules
+  changent les unités dites plus haut (comparaison unité par unité, aucun texte de l'office ni
+  commémoraison de la messe touché) ; les 11 530 préfaces non nulles sont celles d'un seul appel de
+  `prefatio`. Empreintes de l'annexe : 19 inchangées, 16 nouvelles, expliquées dans l'annexe.
+  `CLAUDE.md` n'est pas touché dans cette piste (il est partagé avec la piste « moteur ») : les
+  commandes `liturgie:oracle` et `test:oracle`, le dossier `.cache/reference/liturgy/oracle/` et les
+  pièges de l'oracle y entrent après la fusion des pistes (P17 au plus tard).
 
 ### 8.3 Jour comparable et clés
 
@@ -1200,6 +1236,10 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
 - Unité : (date, numéro de messe, section), pour les 10 sections.
 - Texte comparé avant affichage. L'ordinaire se compare à part (phase 1).
 - Critère : 0 écart inexpliqué ; « aux lignes vides près » accepté et compté.
+- Section que l'Ordo n'affiche pas : texte `null` dans l'oracle, et `source.ordoBranch` dit pourquoi
+  (`full-text`, `skipped-by-check-ultima-ev`, `inside-winner-communicantes`) ; `winner-communicantes` :
+  le texte est la section `[Communicantes]` du gagnant (section 6.3). Le moteur doit rendre la même
+  absence : une section absente de part et d'autre est identique, présente d'un seul côté est un écart.
 
 ### 8.7 Classement, nombres attendus, vérification
 
@@ -1681,3 +1721,40 @@ disparaître). Elles ne contiennent aucun texte.
 | `propers-2026` | `sections.Prefatio` | 374 | `45774a2c426f210f` |
 | `propers-2026` | `sections.Secreta` | 374 | `60895e24937ab234` |
 | `propers-2026` | `sections.UltimaEvangelium` | 374 | `0556082c8df9c014` |
+
+### Après la correction de P01 (10 décembre 2026)
+
+Le tableau ci-dessus reste celui des prototypes : l'oracle du lot P01, avant sa correction, le
+retrouvait 35 fois sur 35. Les prototypes appelaient `prefatio` deux fois et ignoraient les branches
+de l'Ordo (section 6.3). L'oracle corrigé suit l'Ordo : 19 empreintes sont inchangées (tout l'office,
+et pour la messe `winner`, `rank`, `class`, `color`, `commemorations`, `gloria`, `credo`, `title`,
+`week`, plus `winner`, `gloria` et `credo` des propres). Les 16 autres changent, et seulement sur ces
+unités de 2026 (vérifié unité par unité, ancienne sortie face à la nouvelle) :
+
+- 29 mars (Rameaux) et 25 décembre, messe 3 : `CheckUltimaEv` vrai, dernier Évangile `null` ;
+- 2 avril, messe 2 (Jeudi saint) : règle « Communicantes », `communicantes` vaut
+  `winner:Communicantes`, `HancIgitur` `null`, dernier Évangile `null` ;
+- 3 et 4 avril (vendredi et samedi saints) : « Full text », préface et les 14 sections `null` ;
+- 16 juillet (Notre-Dame du Mont-Carmel) : texte de la préface lu en un seul appel.
+
+Même forme canonique et même correspondance des noms de champs que plus haut. Ces valeurs sont
+celles à retrouver désormais.
+
+| Unité | Champ | Unités | Avant (prototypes) | Après la correction |
+|---|---|---|---|---|
+| `missa-2026` | `prefatio` | 365 | `1d7a23dc3b8494d9` | `996ecd485e7dba5f` |
+| `propers-2026` | `prefatioKey` | 374 | `026577a0dd77ae14` | `0e28d0b067ade124` |
+| `propers-2026` | `communicantesKey` | 374 | `a9a93ef77d324ada` | `c7d22833558951ed` |
+| `propers-2026` | `sections.Communio` | 374 | `a5cc74994a970acf` | `569885c0b989ac5c` |
+| `propers-2026` | `sections.Evangelium` | 374 | `70c5e0c8e8e279c4` | `48b51ffde24e4e46` |
+| `propers-2026` | `sections.Graduale` | 374 | `1c324051b8e8b42e` | `49c8e34a6341be38` |
+| `propers-2026` | `sections.HancIgitur` | 374 | `9f188cdde535eb77` | `f418f9dafdf5c9fd` |
+| `propers-2026` | `sections.Introitus` | 374 | `cd4259b86a69c75c` | `a110d46d41fa1664` |
+| `propers-2026` | `sections.IteMissa` | 374 | `6edb20c8b59e881b` | `b5047927d88e83d7` |
+| `propers-2026` | `sections.Lectio` | 374 | `150f0390b8ddbea4` | `aeb8a4bd3c73717e` |
+| `propers-2026` | `sections.Offertorium` | 374 | `5cb9150ddf0d1052` | `aec9ba1e93ca0043` |
+| `propers-2026` | `sections.Oratio` | 374 | `73e83817202ee563` | `246268b43dec20e2` |
+| `propers-2026` | `sections.Postcommunio` | 374 | `122981231c299e34` | `2b7ffcf42c131c67` |
+| `propers-2026` | `sections.Prefatio` | 374 | `45774a2c426f210f` | `55aae6e36c0f9342` |
+| `propers-2026` | `sections.Secreta` | 374 | `60895e24937ab234` | `5faa76afeeea7b80` |
+| `propers-2026` | `sections.UltimaEvangelium` | 374 | `0556082c8df9c014` | `de4e912fd44531fd` |
