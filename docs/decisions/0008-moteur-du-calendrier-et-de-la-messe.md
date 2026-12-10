@@ -104,11 +104,11 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 | Composition des propres depuis la base | Introitus, Offertorium, Prefatio, Communio : 11 592 identiques. Graduale : 10 976, plus 616 aux lignes vides près. Lectio : 103, plus 11 489. Evangelium : 261, plus 11 300 ; 31 non composés (Mandatum). Oraisons : 82, 27 et 27 écarts, 3 causes connues (section 6.4) |
 | Non composé par le prototype | `LectionesTemporum` (405), couronnement (31 × 3), Propagation (26 × 3), Mandatum (31) |
 | Commémoraisons dites à Laudes | 0 : 7 903 jours ; 1 : 3 286 ; 2 : 134 ; jamais 3. Messe 1 : 7 854, 3 335, 134 |
-| Laudes contre messe 1 (clé normalisée) | Identiques 11 272 jours sur 11 323. Les 51 autres : 26 Propagation, 23 Rogations, 1 nom (2043-11-01, `Epi4-0` contre `PentEpi4-0`), 2049-03-09 |
+| Laudes contre messe 1 (clé normalisée) | Identiques 11 272 jours sur 11 323. Les 51 autres : 26 Propagation, 23 grandes litanies (25 avril, texte inclus de `Sancti/04-25`), 1 nom (2043-11-01, `Epi4-0` contre `PentEpi4-0`), 2049-03-09. Mesure des prototypes, sans la règle `PentEpi` → `Epi` de la section 8.4 ; avec elle (lot P02) : 11 273 |
 | `@commemoentries` contre liste dite | Diffère 116 jours (Laudes) et 240 (messe) : ce n'est pas la clé à comparer |
 | Tables de transfert | 70 tables, dont 24 servent en 2020-2050. Un prototype de règles en reproduit 70 sur 70 avec la règle de DO pour les Missions (`Transfer/f.txt` l. 22 : seulement quand le 20 octobre est un dimanche) ; 10 sur 70 avec la règle écrite de l'avant-dernier dimanche d'octobre (CR n. 453), les 60 autres ne différant que par ce dimanche |
 | `Tabulae/Tempora/Generale.txt` | 25 lignes valables pour 1960 (filtre sans `\b`), plus la ligne morte `C05-18=Votive/Coronatio` |
-| Jours où DO prend une cible de `Generale.txt` | Gagnant : 425 jours à l'office, 425 à la messe 1. Cible citée dans un champ quelconque : 694 jours (office), 744 (messe 1) |
+| Jours où DO prend une cible de `Generale.txt` | Gagnant : 425 jours à l'office, 425 à la messe 1. Cible citée dans un champ quelconque : 694 jours (office), 744 (messe 1), au format des prototypes ; 430 et 430 dans les lignes de l'oracle du lot P01 (mesure du lot P02) |
 | Rangs par domaine | 342 fichiers ont un `[Rank]` différent entre `horas` et `missa`. Un seul gagnant change : 2049-03-09 (`missa/Latin/Tempora/Quad1-2.txt` l. 4-5, `;;Feria major;;2.1`) |
 | Jours T28 × S28 (férie et commémoraison) | 568 : DO prend le temporal 432 fois, le sanctoral 136 fois, selon le fichier |
 | Couleurs de DO, 2020-2050 | Office (Laudes) : `black` 4 600, `blue` 766, `red` 1 664, `green` 1 983, `purple` 2 186, `deeppink` 62, `grey` 62. Messe 1 : `black` 4 657, `blue` 713, `red` 1 664, `green` 1 980, `purple` 2 185, `deeppink` 62, `grey` 62 |
@@ -657,8 +657,9 @@ P04 et P05 sont faits, avant les lots du moteur qui lisent les remplacements (P0
 Tant que la base lue est au schéma 1 (avant P06, ou une base plus ancienne), `readCalendarData` rend
 une table de remplacements vide, et le moteur prend le fichier de base (`Tempora/Quad6-0` au lieu de
 `Tempora/Quad6-0r`…). Mesure : le gagnant de DO est une cible de `Generale.txt` 425 jours (office) et
-425 (messe 1) ; une cible est citée dans un champ 694 jours (office) et 744 (messe 1). Ces jours-là,
-`winner` diffère, et avec lui commémoraisons, couleur, `mass.*` et `propers.*`. Or
+425 (messe 1) ; une cible est citée dans un champ 694 jours (office) et 744 (messe 1) au format des
+prototypes, 430 et 430 dans les lignes de l'oracle du lot P01 (les 5 de plus : commémoraisons).
+Ces jours-là, `winner` diffère, et avec lui commémoraisons, couleur, `mass.*` et `propers.*`. Or
 `liturgie:comparer -- --check` échoue sur tout écart non classé.
 
 Garde pour une base au schéma 1 (décision technique, prise quand R1 attendait ; gardée) : classement
@@ -1018,14 +1019,22 @@ leur lecture écrite s'en écartent (liste en 7.6) ; chaque lot écrit la règle
 |---|---|---|
 | `gloria` | `gloriflag` (`pr` l. 922-940) | oui, non |
 | `credo` | `Credo` (`pr` l. 983-1021) | oui, non |
-| `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section |
-| `communicantes` | `communicantes` (`pr` l. 1161) | `C-common1962`, `C-Nat1962`… |
-| `hancIgitur` | `hancigitur` (`pr` l. 1186-1190) | propre ou commun |
-| `dismissal` | `itemissaest` (`pr` l. 1244) | `ite`, `ite-alleluia`, `requiescant`, `benedicamus` |
-| `lastGospel` | `CheckUltimaEv` (`pr` l. 1212) | `Initium` ; aucun si `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) |
+| `isFullText` | règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée | oui (vendredi et samedi saints), non |
+| `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section ; aucune avec « Full text » |
+| `communicantes` | `communicantes` (`pr` l. 1161) ; si la règle du gagnant contient « Communicantes », `specials` (`pr` l. 43-48) prend la section `[Communicantes]` du gagnant | `C-common1962`, `C-Nat1962`…, `winner:Communicantes` (Jeudi saint, messe 2) |
+| `hancIgitur` | `hancigitur` (`pr` l. 1186-1190), jamais appelé dans le cas `winner:Communicantes` (la section du gagnant va jusqu'à la consécration) | `H-Pent` (octaves de Pâques et de la Pentecôte, `Pasc0` et `Pasc7`), aucun, `winner:Communicantes` |
+| `dismissal` | `itemissaest` (`pr` l. 1244) | `ite`, `ite-alleluia`, `requiescant`, `benedicamus` ; aucun avec « Full text » |
+| `lastGospel` | `CheckUltimaEv` (`pr` l. 1212), crochet évalué par `specials` | `Initium` ; aucun si `no Ultima Evangelium` (Noël 3e messe, `Quad6-0r`, `Quad6-4rm2`) ou « Full text » |
 | `coronatio` | `check_coronatio` (`Dir` l. 295-299), `pr` l. 249-255 : chaque 18 mai, sans test du jour (décision `papalCoronationAnniversary`) | oui, non |
 | `color` | `liturgical_color` (`Main` l. 26-58) sur le titre du gagnant de la messe | couleur, après la correspondance de la section 6.5 |
-| `commemorations` | section 6.2 | liste d'identifiants (section 8.4) |
+| `commemorations` | section 6.2 | liste d'identifiants (section 8.4) ; vide avec « Full text » |
+
+Ordre de DO (`ordo.pl` l. 16-69) : `specials` évalue d'abord les crochets « !*& » de `Ordo/Ordo.txt`
+(`gloria`, `credo`, `lastGospel`), avec `$solemn = 1` du mercredi au samedi saints ; puis l'affichage
+appelle chaque fonction « & » une fois, dans l'ordre du texte (collecte et commémoraisons, préface,
+Communicantes, Hanc igitur, renvoi). Un second appel de `prefatio` change le texte : la première
+ajoute « Prefatio=… » à `$rule` (l. 1101), la seconde ne lit plus les commémoraisons (l. 1094).
+Branches relevées sans effet sur ces clés : `tools/reference/README.md`, « La messe suit l'Ordo ».
 
 ### 6.4 Composition des propres
 
@@ -1314,7 +1323,11 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
     `$solemn = 0` ;
   - par date : `main::` remis, `%setupstring_caches_by_version` vidé, `$votive` remis ;
   - surcharges locales pour observer seulement : `resolve_refs` = identité, `setfont` → `<<…>>`,
-    lecture de la clé de préface ;
+    lecture de la clé de préface (marque mise en tête des sections de `Ordo/Prefationes.txt` le
+    temps de l'appel, ôtée du texte rendu) ;
+  - messe : chaque fonction appelée une fois, dans l'ordre de l'Ordo (section 6.3) ; les branches de
+    l'Ordo qui remplacent un appel (règle « Communicantes », `pr` l. 43-48 ; `CheckUltimaEv` ;
+    « Full text », `ordo.pl` l. 35-39) sont suivies, pas contournées ;
   - sortie JSONL (`JSON::PP`, clés triées), une ligne par date, domaine et messe ; diagnostics
     `diagnostic\tnom\tvaleur` sur la sortie d'erreur ; rien d'écrit sur le disque.
 - `tools/reference/perl/transfer-tables.pl` : rend les 70 tables de transfert filtrées pour 1960
@@ -1329,12 +1342,50 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   Perl. D'une plateforme à l'autre : section 8.9.
 - Sorties : `.cache/reference/liturgy/oracle/` seulement (elles contiennent des textes). Jamais
   versionnées, jamais en artefact de CI. Un cache de CI est permis, comme pour la copie de DO.
-- Manifeste : commit de DO, empreintes des scripts Perl, version de Perl, plateforme, années, et
-  empreinte sha256 de chaque sortie (domaine, année). Clé de cache : la même chose, sans les
-  empreintes de sortie. Une année déjà produite avec le même manifeste n'est pas recalculée.
+- Manifeste : commit de DO, motifs du sparse-checkout de la copie, empreintes des scripts Perl,
+  version de Perl, plateforme, années, et empreinte sha256 de chaque sortie (domaine, année). Clé de
+  cache : la même chose, sans les empreintes de sortie. Une année déjà produite avec le même manifeste
+  n'est pas recalculée. `--force` recalcule les années demandées et garde les autres au manifeste.
 - L'outil de l'oracle lit aussi les lignes 1960 de `Tabulae/Tempora/Generale.txt` dans la copie
   (`temporal-substitutions-1960.json`, sous `.cache`) : elles bornent la garde « base au schéma 1 »
   (`pendingR1`, section 4.4) et servent au contrôle croisé de la table de P06.
+- **Fait au lot P01** (9 décembre 2026) : `liturgy-oracle.pl`, `transfer-tables.pl`,
+  `tools/reference/src/liturgy/` (lanceur, lignes validées par zod, manifeste, empreintes, lignes
+  1960 de `Generale.txt`), script `liturgie:oracle` ; détail dans `tools/reference/README.md`.
+  Mesuré (**vérifié**, Windows, Perl 5.38.2 de Git pour Windows, 12 processus) : 2020-2050 avec les
+  propres en 217 s sans cache (243 et 297 s sur une machine chargée) ; 11 323 jours, 11 592
+  messes, 162 288 sections ; jours 13,2 Mo,
+  propres 111,5 Mo (format différent des prototypes : à ne pas comparer aux 24 et 86 Mo du tableau
+  des mesures) ; diagnostics à 0 ; deux exécutions sans cache identiques à l'octet (sorties,
+  manifeste, empreintes), la troisième ne recalcule rien ; 70 tables de transfert (376 lignes) ; 25
+  remplacements du temporal ; empreintes de l'annexe : 35 sur 35. Précisions : champs nommés
+  `classLabel`, `preface`, `communicantes` (`class`, `prefatio`, `prefatioKey`, `communicantesKey`
+  des prototypes) ; une 14e section des propres, `Communicantes` ; la clé de cache compte aussi
+  `temporal-substitutions-1960.ts` ; empreintes par unité (date, sortie, messe) dans
+  `oracle-line-fingerprints.json`, 16 caractères du sha256.
+- **Corrigé après la relecture adverse de P01** (10 décembre 2026) :
+  - la messe suit l'Ordo (section 6.3) : `prefatio` n'est plus appelée deux fois en mode
+    `--propers` (la seconde ne lisait plus les commémoraisons : 22 préfaces du Mont-Carmel fausses) ;
+    règle « Communicantes » (31 messes du Jeudi saint), `CheckUltimaEv` (93 messes sans dernier
+    Évangile) et « Full text » (62 messes, champ `isFullText`) suivis ; champ `ordoBranch` des
+    propres ; format des lignes 2 ;
+  - diagnostics « unknown- » comptés aussi en mode `--propers` ; tables de transfert contrôlées
+    (`unexpected-stderr-lines`, `warning-count`) ;
+  - `--compare-fingerprints` : refuse deux commits de DO différents ou une comparaison vide (code 2),
+    signale les sorties d'un seul côté (code 1) ;
+  - clé de cache : motifs du sparse-checkout de la copie ; manifeste au format 2 ; `--force` garde
+    le manifeste des autres années ; fichier `.partial` ôté quand Perl ne se lance pas ;
+  - tests : `runPerlToFile`, options, codes de sortie ; `npm run test:oracle` (Perl et copie exigés).
+
+  Mesuré après correction (**vérifié**, mêmes conditions) : 255 et 254 s sans cache ; mêmes nombres
+  d'unités ; jours 13,4 Mo, propres 110,2 Mo ; diagnostics à 0 ; deux exécutions sans cache
+  identiques à l'octet, la troisième ne recalcule rien. Face à la sortie d'avant la correction, seules
+  changent les unités dites plus haut (comparaison unité par unité, aucun texte de l'office ni
+  commémoraison de la messe touché) ; les 11 530 préfaces non nulles sont celles d'un seul appel de
+  `prefatio`. Empreintes de l'annexe : 19 inchangées, 16 nouvelles, expliquées dans l'annexe.
+  `CLAUDE.md` n'est pas touché dans cette piste (il est partagé avec la piste « moteur ») : les
+  commandes `liturgie:oracle` et `test:oracle`, le dossier `.cache/reference/liturgy/oracle/` et les
+  pièges de l'oracle y entrent après la fusion des pistes (P17 au plus tard).
 
 ### 8.3 Jour comparable et clés
 
@@ -1347,11 +1398,29 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
 | `classNumber`, `classLabel` | horas | oui |
 | `laudesCommemorations` | horas | oui |
 | `color` (couleur de l'office, après correspondance) | horas | oui |
-| `mass.<n>.winner`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
+| `mass.<n>.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
 | `propers.<n>.<section>` (10 sections) | missa | oui |
 | `rank`, `title` | horas, missa | non (informatif) |
 
 Office et messe se comparent chacun à leur domaine de DO.
+
+Précisions du lot P02 (10 décembre 2026) :
+
+- Unité : `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
+  Famille de clés (`comparedKeys`, `keys`) : `horas.<clé>`, `missa.<clé>`, `missa.propers.<section>`.
+  33 familles : 8 de l'office, 15 de la messe, 10 sections.
+- `isFullText` (messe) : champ de l'oracle depuis la relecture de P01 (62 messes « Full text ») ;
+  ajouté aux clés bloquantes, comme les autres champs de l'Ordo.
+- Les 10 sections : `Introitus`, `Oratio`, `Lectio`, `Graduale`, `Evangelium`, `Offertorium`,
+  `Secreta`, `Prefatio`, `Communio`, `Postcommunio`. Les 4 autres sections de l'oracle
+  (`Communicantes`, `HancIgitur`, `IteMissa`, `UltimaEvangelium`) se comparent par leurs clés
+  (`communicantes`, `hancIgitur`, `dismissal`, `lastGospel`), pas par leur texte.
+- `classNumber` : 1 à 4, lu à la fin du libellé (« II. classis ») ; `null` sans classe. Le gagnant de
+  la messe garde son suffixe de formulaire (`Sancti/12-25m2`) ; une commémoraison le perd (8.4).
+- Une famille absente de `comparedKeys` n'est ni calculée ni comparée : elle est « non comparée »
+  (`notCompared` de `summary.json`), jamais en écart. Une famille active que le côté Vigilia ne
+  rend pas : comparaison impossible (code 2).
+- `rank` et `title` : comptés, jamais « non classés » ni « sans décision ».
 
 ### 8.4 Clé des commémoraisons
 
@@ -1369,13 +1438,38 @@ Définition unique : la **liste ordonnée des commémoraisons effectivement dite
 | Grandes litanies | texte inclus de `Sancti/04-25` | `litaniae-majores` |
 | Propagation | `Tempora/10-DUP` ou `Commune/Propaganda` | `pro-fidei-propagatione` |
 | Couronnement | hors `setcc` | hors liste : clé `coronatio` |
-| Vigile | `vigilia_commemoratio` | `<fichier>#Vigilia` (0 cas) |
+| Vigile (office) | `vigilia_commemoratio`, fichier lu | `<fichier>#Vigilia` (0 cas) |
+| Vigile transférée (messe) | `setcc` code 3, fichier `$transfervigil` (`pr` l. 275-279, `hc` l. 124-128), noté `vigilia:<fichier>` par l'oracle | `<fichier>#Vigilia` (0 cas) |
 
 Côté DO : `tools/reference/src/liturgy/commemoration-key.ts`. Côté Vigilia : le moteur produit
 l'identifiant par construction ; un test vérifie la grammaire.
 
+Règles générales du lot P02, tirées des origines réelles de 2020-2050 :
+
+- texte inclus d'un autre fichier, hors des alias du tableau : `<fichier>#Commemoratio`, suffixe
+  `m\d` ôté. Deux cas en 2020-2050 : les Sept Douleurs (`embedded:(winner)` à l'office, qui vaut le
+  gagnant du jour ; 29 jours) et S. Anastasie à la deuxième messe de Noël (texte inclus de
+  `Sancti/12-25m2`, identifiant `Sancti/12-25#Commemoratio` ; 31 messes) ;
+- `Sancti/12-28r` est aussi un alias de `Tempora/Nat28` ;
+- la règle `PentEpi` → `Epi` vaut pour tout dimanche repris (`Tempora/PentEpi<n>-<j>`) ;
+- une origine inconnue (`?`, `embedded:?`, `vigilia` sans fichier, `null`, préfixe inconnu) arrête la
+  comparaison : c'est un oracle à corriger, pas un écart. L'oracle compte d'ailleurs toute origine qui
+  contient `?` dans `unknown-commemoration-sources` (diagnostic attendu à 0) ;
+- vigile à la messe (corrigé après la relecture de P02) : en 1960, l'oraison de vigile du gagnant
+  (section `[<Oraison> Vigilia]` et règle « Vigilia ») n'entre pas dans `commemorations` ; DO l'ajoute
+  au texte de l'oraison, sans `setcc` (`pr` l. 266-271). Aucune telle section dans `missa/Latin`
+  (**vérifié**). `setcc` code 3 ne vient que d'une vigile transférée, autre fichier que le gagnant ;
+  code 13 (`commemorated`) n'est appelé que hors de 1960 (`pr` l. 331) et l'oracle le dit inconnu ;
+- grammaire : `litaniae-majores`, `pro-fidei-propagatione`, ou `<Dossier>/<fichier>` suivi ou non de
+  `#Commemoratio` ou `#Vigilia`.
+
 Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à celle de la messe 1 sur
-11 272 jours. Un autre nombre signale un oracle cassé.
+11 273 jours. Un autre nombre signale un oracle cassé. Mesuré au lot P02 (**vérifié**) : les 50 autres
+jours sont 26 Propagation et 23 grandes litanies (25 avril, commémorées à la messe seulement), et
+2049-03-09 (gagnants différents, section 6.5). Le nombre de 11 272 (tableau des « Mesures
+préalables » ; cette section et la section 8.7 avant le lot P02) venait des prototypes, sans la règle
+`PentEpi` → `Epi` : le 2043-11-01, Laudes commémorent `Tempora/Epi4-0` et la messe
+`Tempora/PentEpi4-0`, identiques après normalisation.
 
 ### 8.5 Normalisation
 
@@ -1385,13 +1479,39 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
 - Textes : espaces de fin de ligne ôtés ; suites de lignes vides réduites ; saut de ligne final
   unique ; jetons `$…` et `&…` gardés ; marques `<<…>>` gardées comme marques. Lignes vides avalées par
   `$InclusionRegex` : statut « identique aux lignes vides près », compté à part.
-- Oraisons : séparateurs `_` et `$Oremus` normalisés.
+- Oraisons : séparateurs `_` et `$Oremus` normalisés. Forme retenue (lot P02, corrigée après sa
+  relecture le 10 décembre 2026, d'après l'oracle réel) :
+  - DO ajoute lui-même l'invitation, déjà développée : `prayer('Oremus')` rend « v. Orémus. »
+    (`Ordo/Prayers.txt` l. 199-200), en tête de l'oraison et de la postcommunion (`pr` l. 242), et
+    avant la première commémoraison, après « _ » (`$oremusflag`, `pr` l. 263). Les lignes `$Oremus`
+    de sa sortie sont du texte des données, gardé tel quel (`resolve_refs` neutralisé) : leçons des
+    Quatre-Temps et `LectionesTemporum`. Dans les oraisons de 2020-2050 : « v. Orémus. » 31 190
+    lignes, « _ » 13 747, `$Oremus` 861 (jamais après « _ »), « V. Orémus. » 29 (texte de
+    `Tempora/Quad1-4`, l. 60) ;
+  - dans les trois oraisons (`Oratio`, `Secreta`, `Postcommunio`), une ligne « v. Orémus. » est
+    ramenée au jeton `$Oremus`, des deux côtés, dans la comparaison stricte comme aux lignes vides
+    près (`normalizeProperText`). Les deux formes s'affichent pareil (`expand`, `horas/webdia.pl`
+    l. 1094-1135, appelle `prayer`) ;
+  - aucune ligne n'est ôtée : un `$Oremus` ou un « _ » présent d'un seul côté reste un écart (un
+    `$Oremus` des Quatre-Temps omis par le moteur se voit). « _ » n'est pas normalisé : le moteur doit
+    le rendre comme DO. « V. Orémus. » n'est pas touché (autre affichage, texte des données :
+    `Tempora/Quad1-4`, `[Super populum]`, l. 60 ; **vérifié**) ;
+  - la forme affichée (« Orémus. ») relève du lot P13.
+  La première forme du lot (lignes `_` et `$Oremus` ôtées aux lignes vides près) visait un jeton que
+  DO n'émet pas comme séparateur, et cachait un `$Oremus` omis : remplacée.
+- Textes, détail : fins de ligne `\r\n` ramenées à `\n`, lignes vides de tête ôtées. Une section
+  `null` (non affichée par l'Ordo) reste `null`. Dans un classement ou un rapport sans texte, un texte
+  est noté par `sha256:<hex>` du texte normalisé.
 
 ### 8.6 Propres
 
 - Unité : (date, numéro de messe, section), pour les 10 sections.
 - Texte comparé avant affichage. L'ordinaire se compare à part (phase 1).
 - Critère : 0 écart inexpliqué ; « aux lignes vides près » accepté et compté.
+- Section que l'Ordo n'affiche pas : texte `null` dans l'oracle, et `source.ordoBranch` dit pourquoi
+  (`full-text`, `skipped-by-check-ultima-ev`, `inside-winner-communicantes`) ; `winner-communicantes` :
+  le texte est la section `[Communicantes]` du gagnant (section 6.3). Le moteur doit rendre la même
+  absence : une section absente de part et d'autre est identique, présente d'un seul côté est un écart.
 
 ### 8.7 Classement, nombres attendus, vérification
 
@@ -1406,7 +1526,7 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
   - `comparedKeys` : les clés actives. Chaque lot active les siennes ; la CI marche dès le premier lot ;
   - `keys` : par clé, pour la passe de fidélité, `identical`, `identicalModuloBlankLines`,
     `different`, `classified` ;
-  - `oracleConsistency.laudesEqualsMass` : 11 272 ;
+  - `oracleConsistency.laudesEqualsMass` : 11 273 (section 8.4) ;
   - `decisionDisagreements`, par décision dont `disagreesOn` n'est pas `null` :
     - le nombre de jours où ses options divergent (`optionsDisagree`, calculé par `applyDecision`, quel
       que soit le réglage). Si `disagreesOn` est une liste (`kind: 'dates'`), l'ensemble des jours doit
@@ -1429,6 +1549,56 @@ Contrôle de l'oracle lui-même (`oracleConsistency`) : clé de Laudes égale à
   `.cache/reference/liturgy/impact/impact-<id>.json` (jours et clés touchés).
 - `--policy <politique>` : une seule passe sous cette politique, avec son rapport d'impact (sans
   `--check`). Sert à essayer `written-rubrics` quand elle différera de `current`.
+- **Fait au lot P02** (10 décembre 2026) : `tools/reference/src/liturgy/` (jour comparable,
+  normalisation, clés des commémoraisons, côté Vigilia et adaptateur d'amorçage, comparaison,
+  classements, garde R1, nombres attendus, squelettes `decision-disagreements.ts`, `impact-report.ts`,
+  `check-transfer-tables.ts`), point d'entrée `src/compare-liturgy.ts`, script `liturgie:comparer`,
+  `liturgy-classifications.json` (`{}`), `liturgy-expected-counts.json`, job « Liturgie ». Précisions :
+  - `range` compte aussi `days`, `masses`, `properSections` ; `comparedKeys` : famille → `active` ;
+    `keys` : par famille active ; `oracleFingerprints` : `platform`, `divinumOfficiumCommit`,
+    `outputs` (sortie → sha256 de ses lignes hors de `platformDependentDays`, sur toute plateforme ;
+    sans tel jour, celle du fichier) ; `platformDependentDays` : date → explication ;
+    `transferTables` : `tables`, `compared`, `identical` (70, 0, 0 jusqu'au lot P09) ;
+  - déclarés à la main, repris tels quels par `--update-expected-counts` (jamais mesurés) :
+    `comparedKeys` et `platformDependentDays` ; la mise à jour est refusée hors de la plateforme de
+    référence quand des jours y sont notés (section 8.9 : mise à jour depuis la CI) ;
+  - `liturgy-classifications.json` ne classe que des écarts de la passe de fidélité. La raison
+    `r1-pending-temporal-substitutions` y est refusée : seule la garde la donne ;
+  - hors de la plateforme de référence, avec des jours ôtés : un nombre qui dépend des jours devient un
+    avertissement ; un classement d'un jour ôté aussi (il n'a plus d'écart en face : il n'est pas
+    « périmé », il est contrôlé sur la référence ; corrigé après la relecture de P02). Empreintes,
+    tables et classements des autres jours restent contrôlés ;
+  - chaque jugement écrit aussi les nombres mesurés, au format du fichier et sans texte, dans
+    `.cache/reference/liturgy/liturgy-expected-counts.measured.json` (ajouté après la relecture de
+    P02, pour la section 8.9) ;
+  - le côté Vigilia est une interface (`computeDay`, `planMass`, `composeMass`, avec les réglages) ;
+    les traces `AppliedDecision` attribuent les écarts de la passe des réglages (branché en P08) ;
+  - avant de comparer : manifeste au commit épinglé, chaque sortie des années demandées présente, à
+    son empreinte, diagnostics à 0 ; base construite au commit épinglé. Sinon, code 2.
+
+  Mesuré (**vérifié**, Windows, base publique au schéma 1) : `--check` rend 0 avec `comparedKeys`
+  vide, en 1,2 s de comparaison (2,8 s pour la commande) ; 11 323 jours, 11 592 messes, 162 288
+  sections ; `laudesEqualsMass` 11 273 ; `pendingR1` 0 ; 70 tables. `laudesEqualsMass` changé à la
+  main : code 1, puis 0 une fois rétabli.
+  `CLAUDE.md` n'est pas touché dans cette piste : `liturgie:comparer`, `liturgy-classifications.json`,
+  `liturgy-expected-counts.json` et `.cache/reference/liturgy/` y entrent avec ce que note le lot P01.
+- **Corrigé après la relecture adverse de P02** (10 décembre 2026) :
+  - oraisons : « v. Orémus. » de DO ramené au jeton `$Oremus`, des deux côtés, strict et aux lignes
+    vides près ; plus aucune ligne `_` ni `$Oremus` ôtée (section 8.5) ;
+  - classements d'un jour ôté hors de la plateforme de référence : avertissements, plus « périmés » ;
+    nombres mesurés écrits à chaque jugement (`liturgy-expected-counts.measured.json`) ;
+  - vigile à la messe : l'oracle note `vigilia:<fichier>` (`$transfervigil`) pour `setcc` code 3, et
+    `?` pour le code 13 ; `vigilia` seul est refusé (section 8.4) ;
+  - tests : empreinte de l'oracle, tables de transfert et classement d'un autre jour restent des
+    problèmes hors de la plateforme de référence ; formes réelles de l'oracle pour les oraisons ;
+  - CI : clé du cache de l'oracle (section 8.9) ; nombres mesurés au journal en cas d'échec ;
+  - renvois et mots de cette note (« 23 grandes litanies », « déclarés à la main »).
+
+  Mesuré après correction (**vérifié**, Windows) : oracle recalculé (script changé) en 237 s, sorties
+  identiques à l'octet à celles d'avant (seule l'empreinte du script change dans le manifeste) ;
+  aucune commémoraison `setcc` code 3 ni 13 en 2020-2050 (codes 2 : 3 483, 10 : 184) ; exécution
+  suivante sans recalcul, manifeste identique ; `--check` rend 0 en 4,8 s, nombres mesurés identiques
+  à l'octet au fichier versionné.
 
 ### 8.8 Critère de fin de la phase
 
@@ -1448,9 +1618,10 @@ Nouveau job « Liturgie » (`timeout-minutes: 60`), actions épinglées par SHA 
 
 1. code, Node, `npm ci` ;
 2. copie de DO (même cache que le job « Contenu »), `contenu:sources` si besoin, `contenu:construire` ;
-3. `actions/cache/restore` de `.cache/reference/liturgy/oracle` ;
+3. `actions/cache/restore` de `.cache/reference/liturgy/oracle` (dernier oracle du système) ;
 4. `npm run liturgie:oracle -- --from 2020 --to 2050 --propers` (rien à faire si le cache est bon) ;
-5. `actions/cache/save` aussitôt (un échec de la comparaison ne perd pas l'oracle) ;
+5. `actions/cache/save` aussitôt (un échec de la comparaison ne perd pas l'oracle), sous l'empreinte
+   du manifeste, s'il a changé ;
 6. `npm run liturgie:comparer -- --check` ;
 7. `npm run liturgie:mesurer` (rapport seulement ; jamais d'échec sur un temps).
 
@@ -1468,7 +1639,10 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
   elle ne devrait jamais rendre, car `$transfer{$key}` y cherche un nom de fichier du temporal dans un
   hachage hors de portée de la boucle précédente (commentaire « TODO » de DO, l. 274-282) ; **supposé**.
   P01 le vérifie par un diagnostic (`diagnostic\ttransfered-tempora-return\t<n>`, attendu 0 sur
-  2020-2050).
+  2020-2050). Mesuré au lot P01 : 0 sur 2020-2050, pour 41 565 appels (office et messe). Le
+  diagnostic compte les appels où le hachage `%transfer` du paquet n'est pas vide, seule condition
+  pour que la boucle rende : borne haute, exacte à 0 (**vérifié**). Ce hachage n'est jamais rempli :
+  dans `Dir`, seuls `my %transfer` (l. 256) et `my @transfer` (l. 164) portent ce nom.
 - Le manifeste de l'oracle note l'empreinte de chaque (domaine, année) et la plateforme.
 - Première exécution en CI (P02) : le job écrit ces empreintes dans son journal (sans texte).
   - Égales à celles de Windows : elles entrent dans `oracleFingerprints` ; `--check` les contrôle sur
@@ -1478,7 +1652,32 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
     `liturgie:oracle -- --compare-fingerprints <fichier>` liste en local les jours qui diffèrent.
     Chaque jour est expliqué dans `docs/fidelite.md` et noté dans `platformDependentDays` des nombres
     attendus. Sur l'autre plateforme, `--check` exclut ces jours seulement, avec un avertissement qui
-    nomme la plateforme, et échoue sur tout autre écart.
+    nomme la plateforme, et échoue sur tout autre écart. Les classements de ces jours y sont laissés
+    de côté, avec un avertissement (section 8.7).
+  - Mettre à jour les nombres quand la référence est Linux (ajouté après la relecture de P02) : sous
+    Windows, `--update-expected-counts` est refusé, et un nombre qui dépend des jours n'y est qu'un
+    avertissement. Un lot qui change les nombres (clés activées, écarts classés) pousse donc sa
+    branche ; `--check` échoue en CI sur ces nombres ; le job écrit alors dans son journal
+    `liturgy-expected-counts.measured.json` (nombres mesurés sous Linux, sans texte) ; on le recopie
+    dans `tools/reference/liturgy-expected-counts.json`, on relit le diff (seuls les nombres attendus
+    doivent changer ; `comparedKeys` et `platformDependentDays` sont ceux du fichier), on le justifie
+    au commit. Le fichier mesuré sous Windows ne convient pas : il compte sans les jours ôtés.
+- Lot P02 : job écrit (`.github/workflows/ci.yml`). Il ne sauve pas la copie de DO (le job « Contenu »
+  le fait) ; il sauve l'oracle aussitôt calculé ; il écrit les empreintes de chaque sortie avec
+  `--check`, et, seulement si la comparaison échoue, celles de chaque unité
+  (`oracle-line-fingerprints.json`, 1,6 Mo) et les nombres mesurés. `liturgie:mesurer` viendra avec
+  son lot. Première exécution : **pas testée** (rien n'est poussé depuis cette piste) ; la plateforme
+  de référence notée est `win32-x64`.
+- Cache de l'oracle (corrigé après la relecture de P02) : la clé d'Actions ne suivait ni la version
+  de Perl ni l'architecture, que compte la clé du manifeste ; après un changement de Perl, la
+  restauration trouvait la clé exacte, tout était recalculé, et la sauvegarde sautée, à chaque
+  exécution. Désormais, l'étape 3 restaure le dernier oracle du système (préfixe
+  `liturgy-oracle-<os>-<arch>-`), le manifeste décide de ce qui est recalculé, et l'étape 5 sauve sous
+  `liturgy-oracle-<os>-<arch>-<sha256 du manifeste>` quand cette clé n'est pas celle restaurée
+  (`cache-matched-key`). Sans recalcul, le manifeste est réécrit identique à l'octet (**vérifié** sous
+  Windows le 10 décembre 2026) : rien n'est sauvé. **Supposé** (non vérifiable hors ligne) : la sortie
+  `cache-matched-key` de `actions/cache/restore` v6.1.0 ; si elle manquait, la sauvegarde serait
+  tentée à chaque fois, et refusée par un simple avertissement, la clé existant déjà.
 
 Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
 `contenu:…` créée en phase 1.
@@ -1769,14 +1968,20 @@ l'aide de DO et dans le registre) :
   Relu à la seconde relecture (même jour) : texte de CR n. 98 ; jours empêchés de S. Joseph et de
   l'Annonciation en 2035 et 2046 (sortie des prototypes : 19 et 25 mars) ; CR n. 16, 17, 19, 69, 78, 91, 108, 111-113 et
   482-498, lus pour les recommandations du registre ; `Date` l. 195-250 et `SS` l. 885.
+  Au lot P01 (9 décembre 2026) : empreintes de l'annexe retrouvées par l'oracle réécrit (35 sur 35) ;
+  second parcours de `%transfer` dans `transfered()` jamais pris sur 2020-2050 (section 8.9) ;
+  sorties de l'oracle identiques d'une exécution à l'autre sous Windows.
+  À la relecture de P02 (10 décembre 2026) : séparateurs des oraisons dans l'oracle réel (section
+  8.5) ; `prayer('Oremus')`, `$oremusflag`, `expand` ; vigile de la messe en 1960 (`pr` l. 266-279,
+  section 8.4) ; manifeste de l'oracle identique à l'octet après une exécution sans recalcul.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
+  - sortie `cache-matched-key` de `actions/cache/restore` (cache de l'oracle, section 8.9) ;
   - rapport entre `node --jitless` et un téléphone ;
   - lectures des rubriques marquées « supposée » (T7, T8) ;
   - numéros du Code (« à vérifier »), jusqu'au choix de l'édition latine ;
-  - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire ;
-  - second parcours de `%transfer` dans `transfered()` sans effet sur la sortie (section 8.9).
+  - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même ; options autres que `do` (aucune n'est encore
   codée ; les nombres « à mesurer » de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
   la Propagation et du couronnement depuis la base ; inversions latentes hors 2020-2050 ; performance
@@ -1871,3 +2076,40 @@ disparaître). Elles ne contiennent aucun texte.
 | `propers-2026` | `sections.Prefatio` | 374 | `45774a2c426f210f` |
 | `propers-2026` | `sections.Secreta` | 374 | `60895e24937ab234` |
 | `propers-2026` | `sections.UltimaEvangelium` | 374 | `0556082c8df9c014` |
+
+### Après la correction de P01 (10 décembre 2026)
+
+Le tableau ci-dessus reste celui des prototypes : l'oracle du lot P01, avant sa correction, le
+retrouvait 35 fois sur 35. Les prototypes appelaient `prefatio` deux fois et ignoraient les branches
+de l'Ordo (section 6.3). L'oracle corrigé suit l'Ordo : 19 empreintes sont inchangées (tout l'office,
+et pour la messe `winner`, `rank`, `class`, `color`, `commemorations`, `gloria`, `credo`, `title`,
+`week`, plus `winner`, `gloria` et `credo` des propres). Les 16 autres changent, et seulement sur ces
+unités de 2026 (vérifié unité par unité, ancienne sortie face à la nouvelle) :
+
+- 29 mars (Rameaux) et 25 décembre, messe 3 : `CheckUltimaEv` vrai, dernier Évangile `null` ;
+- 2 avril, messe 2 (Jeudi saint) : règle « Communicantes », `communicantes` vaut
+  `winner:Communicantes`, `HancIgitur` `null`, dernier Évangile `null` ;
+- 3 et 4 avril (vendredi et samedi saints) : « Full text », préface et les 14 sections `null` ;
+- 16 juillet (Notre-Dame du Mont-Carmel) : texte de la préface lu en un seul appel.
+
+Même forme canonique et même correspondance des noms de champs que plus haut. Ces valeurs sont
+celles à retrouver désormais.
+
+| Unité | Champ | Unités | Avant (prototypes) | Après la correction |
+|---|---|---|---|---|
+| `missa-2026` | `prefatio` | 365 | `1d7a23dc3b8494d9` | `996ecd485e7dba5f` |
+| `propers-2026` | `prefatioKey` | 374 | `026577a0dd77ae14` | `0e28d0b067ade124` |
+| `propers-2026` | `communicantesKey` | 374 | `a9a93ef77d324ada` | `c7d22833558951ed` |
+| `propers-2026` | `sections.Communio` | 374 | `a5cc74994a970acf` | `569885c0b989ac5c` |
+| `propers-2026` | `sections.Evangelium` | 374 | `70c5e0c8e8e279c4` | `48b51ffde24e4e46` |
+| `propers-2026` | `sections.Graduale` | 374 | `1c324051b8e8b42e` | `49c8e34a6341be38` |
+| `propers-2026` | `sections.HancIgitur` | 374 | `9f188cdde535eb77` | `f418f9dafdf5c9fd` |
+| `propers-2026` | `sections.Introitus` | 374 | `cd4259b86a69c75c` | `a110d46d41fa1664` |
+| `propers-2026` | `sections.IteMissa` | 374 | `6edb20c8b59e881b` | `b5047927d88e83d7` |
+| `propers-2026` | `sections.Lectio` | 374 | `150f0390b8ddbea4` | `aeb8a4bd3c73717e` |
+| `propers-2026` | `sections.Offertorium` | 374 | `5cb9150ddf0d1052` | `aec9ba1e93ca0043` |
+| `propers-2026` | `sections.Oratio` | 374 | `73e83817202ee563` | `246268b43dec20e2` |
+| `propers-2026` | `sections.Postcommunio` | 374 | `122981231c299e34` | `2b7ffcf42c131c67` |
+| `propers-2026` | `sections.Prefatio` | 374 | `45774a2c426f210f` | `55aae6e36c0f9342` |
+| `propers-2026` | `sections.Secreta` | 374 | `60895e24937ab234` | `5faa76afeeea7b80` |
+| `propers-2026` | `sections.UltimaEvangelium` | 374 | `0556082c8df9c014` | `de4e912fd44531fd` |
