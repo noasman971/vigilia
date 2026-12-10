@@ -4,7 +4,7 @@ Moteur liturgique de Vigilia : calendrier de 1960, composition de la messe et de
 
 - TypeScript pur, **zéro I/O**, sans Expo ni React : il tourne dans Node, l'app et le site.
 - Pas de types Node dans `tsconfig.json` : le compilateur refuse `process`, `fs` ou le DOM.
-- Une date liturgique sera un jour civil (année, mois, jour), sans heure ni fuseau.
+- Une date liturgique est un jour civil (année, mois, jour), sans heure ni fuseau (`CivilDate`).
 
 ## État
 
@@ -20,6 +20,16 @@ Portés depuis `SetupString.pl` de
   servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
   Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
+Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; règles dans
+`docs/calendrier.md`, « Règles écrites ») : les **dates** (`src/dates/`). Jour civil et domaine
+1583-4099, Ier dimanche de l'Avent (`getadvent`), lettres dominicales (d'après `load_transfers`,
+`Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour d'`occurrence`,
+`horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960), clé du
+sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5. La clé
+`temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`). Pâques n'est pas portée :
+algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
+licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -30,7 +40,7 @@ Code de Vigilia, rien de porté :
 
 - le **registre des décisions de rubriques**, les **politiques**, le **point de décision** et
   l'**explication** (lot P08, ADR 0008, sections 3.5, 3.6 et 7) :
-  - `src/rubric-decisions/decision-register.ts` transcrit les 54 entrées de
+  - `src/rubric-decisions/decision-register.ts` transcrit les 55 entrées de
     `docs/decisions-rubriques.md`, qui seul fait foi ; un méta-test de `tools/reference` vérifie que
     les deux disent la même chose, champ par champ ;
   - `src/settings.ts` : politiques `current` (par défaut), `divinum-officium`, `written-rubrics`, et
@@ -44,8 +54,8 @@ Code de Vigilia, rien de porté :
     (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4), et
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
-  Aucun point de décision n'est encore branché dans un calcul : le calendrier et la messe arrivent dans
-  les lots suivants de la phase 2 (ADR 0008).
+  Aucun point de décision n'est encore branché dans un calcul : le reste du calendrier et la messe
+  arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
@@ -81,7 +91,20 @@ même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${d
 | `escapeFixedLine(line)` | « ~ » devant une ligne qui commence par une condition ou par « ~ », la ligne telle quelle sinon : `processConditionalLines([escapeFixedLine(line)], context).lines` vaut `[line]` pour tout contexte. |
 | `isAlteredByConditions(line)` | La ligne changerait-elle en passant par `processConditionalLines` ? Oui si elle commence par une condition (espaces compris) ou par « ~ ». |
 | `LINE_ESCAPE` | Marque d'échappement de Divinum Officium en tête de ligne : « ~ ». |
-| `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (54 entrées, ordre du registre) ; identifiants. |
+| `CivilDate`, `DayOfWeek` | Types : jour civil `{ year, month, day }` ; jour de la semaine, 0 = dimanche … 6 = samedi. |
+| `parseCivilDate(text)`, `formatCivilDate(date)`, `createCivilDate(year, month, day)` | Lit « AAAA-MM-JJ » ; écrit une date ; crée une date contrôlée. `RangeError` si la forme est autre, si la date n'existe pas ou est hors de 1583-4099. |
+| `FIRST_SUPPORTED_YEAR`, `LAST_SUPPORTED_YEAR`, `isSupportedCivilDate`, `assertSupportedCivilDate`, `assertSupportedYear` | Domaine accepté (1583 à 4099) et contrôles. |
+| `isLeapYear`, `countDaysInMonth`, `countDaysInYear` | Année bissextile grégorienne (`leapyear`), longueurs. |
+| `computeDayOfWeek(date)`, `computeDayOfYear(date)`, `convertDayOfYearToDate(year, n)` | `day_of_week`, `date_to_ydays`, `ydays_to_date`. Tous contrôlés : `RangeError` pour une date inexistante ou hors du domaine. |
+| `computeEasterDate(year)` | Pâques, algorithme « anonyme » grégorien (code de Vigilia ; mêmes dates que `geteaster` de DO). |
+| `computeFirstAdventSunday(year)` | Ier dimanche de l'Avent (`getadvent`), du 27 novembre au 3 décembre. |
+| `computeDominicalLetters(year)`, `DominicalLetter`, `DominicalLetters` | Lettres dominicales `{ beforeLeapDay, afterLeapDay }`, de « A » à « G », égales en année commune. |
+| `computeLiturgicalWeek(date, domain)`, `LiturgicalWeek` | Nom de la semaine (`getweek`) : `Adv1`, `Nat02`, `Epi3`, `Quadp2`, `Quad6`, `Pasc0`, `Pent19`, `Pent24` ; à la messe, `PentEpi4` pour un dimanche après l'Épiphanie reporté. |
+| `computeWeekNameAfterOccurrence(date, domain)` | Nom du jour après `occurrence` : `Nat<jour>` sans zéro en janvier avant le 14 (hors `Epi…`). |
+| `describeWeekDay(week, dayOfWeek)`, `computeTemporalKey(date, domain)` | Clé du temporal : `Pent17-3`, `Nat2`, `PentEpi4-0`. |
+| `computeMonthWeek(date, reading)`, `MonthWeekReading` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. `reading` : option de la décision `monthWeeksOctoberNovember` (semaines omises en octobre et en novembre) : `do` ou `last-weeks-omitted` ; `do` jusqu'au point de décision (phase 5). |
+| `computeSanctoralKey(date)`, `LEAP_DAY_SANCTORAL_KEY` | Clé `MM-JJ` du sanctoral (`get_sday`) : en année bissextile, le 24 février est `02-29`, les 25 à 29 février sont `02-24` à `02-28`. |
+| `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (55 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
 | `DECISION_POINTS_PENDING`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; vrai si le point est écrit (phase 2, hors de la liste). |
@@ -114,7 +137,7 @@ npm run test -w @vigilia/liturgy-engine
 
 ## Mentions
 
-Algorithme des conditions, lecture des renvois et substitutions : Divinum Officium, licence MIT,
-Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts`, `src/settings.ts`, `src/rubric-decisions/` et
-`src/explanation/` sont du code de Vigilia (MPL-2.0) : ils citent les lignes de Divinum Officium, sans
-en porter le code.
+Algorithme des conditions, lecture des renvois et substitutions, dates : Divinum Officium, licence
+MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
+(`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
+et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.

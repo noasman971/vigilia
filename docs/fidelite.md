@@ -567,6 +567,29 @@ registre).
   dépendant de la plateforme : aucun noté. S'il en vient, chacun est expliqué ici.
 - Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
   `07b7dc18…`) : oracle recalculé, identique à l'octet ; `--check` à 0, mêmes nombres (**vérifié**).
+- Lot P07 (10 décembre 2026) : clé `temporal` active, office et messe (`horas.temporal`,
+  `missa.temporal`). Passe de fidélité et passe des réglages : 11 323 jours et 11 592 messes
+  identiques, 0 écart, dont les dimanches après l'Épiphanie reportés (`PentEpi<n>` à la messe) et les
+  noms de janvier (`Nat2`) ; `--check` à 0 (**vérifié**). Les numéros de messe sont ceux de l'oracle
+  (ADR 0008, section 8.3, précision du lot P07) : le nombre de messes n'est pas encore comparé.
+  Contrôle à part, par un script jetable : la semaine du mois (`computeMonthWeek`) égale au suffixe
+  de la ligne de rang de DO (« III. Septembris ») sur 2 333 lignes de l'oracle (office et messe, août
+  à novembre, gagnant du temporal) ; les 31 Pâques égales au jour `Pasc0-0` de l'oracle (**vérifié**).
+- Correction de P07 (10 décembre 2026) : Pâques n'est plus un port de `geteaster` (module CPAN de
+  licence non vérifiée) mais l'algorithme « anonyme » grégorien. Un script jetable a appelé
+  `geteaster` dans la copie (Perl de Git, `DivinumOfficium::Date`) pour chaque année de 1583 à 4099 :
+  2 517 années, 0 différence avec `computeEasterDate` (**vérifié**). La clé `temporal` est restée à
+  0 écart (`liturgie:comparer -- --check`, **vérifié**). Semaines d'octobre et de novembre : l'option
+  `do` de `computeMonthWeek` est celle comparée plus haut ; l'autre (`last-weeks-omitted`, décision
+  `monthWeeksOctoberNovember`, phase 5) s'en écarte sur 889 jours de 2020-2050 (test sans base). Un
+  écart dû à cette option sera attribué à la décision quand son point sera branché (phase 5), jamais
+  classé.
+- Seconde relecture de P07 (10 décembre 2026) : un script jetable a relu les titres de l'oracle qui
+  portent la semaine du mois. 2 412 lignes (1 206 de l'office, 1 206 de la messe, toutes à gagnant du
+  temporal ; dont 79 messes `PentEpi<n>` que le contrôle précédent ne lisait pas), 0 désaccord avec
+  l'option `do` de `computeMonthWeek`. L'option `last-weeks-omitted` changerait le titre de 276 jours
+  dans chaque domaine (les mêmes jours) : les clés informatives `horas.title` et `missa.title`
+  (**vérifié**). Le point de décision (phase 5) couvre donc les deux titres.
 
 ## Contrôles en place
 

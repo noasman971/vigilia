@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P06, P08). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P08). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -43,7 +43,7 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   moteur, ni `Date` (valeur, type, `globalThis.Date`, `Intl.DateTimeFormat`), ni module de Node, ni
   autre paquet que `content-schema`, et celui-ci par `import type` seulement ; modules de Node
   interdits aussi dans `content-reader/src` hors de `src/node`.
-- Registre des décisions de rubriques dans le moteur (lot P08, ADR 0008, sections 3.6 et 7) : les 54
+- Registre des décisions de rubriques dans le moteur (lot P08, ADR 0008, sections 3.6 et 7) : les 55
   entrées de `docs/decisions-rubriques.md`, transcrites et vérifiées champ par champ par un méta-test ;
   politiques `current`, `divinum-officium`, `written-rubrics` et options imposées ; point de décision
   `applyDecision` ; explication (`recordStep`, catalogue des règles de l'occurrence et de la
@@ -63,6 +63,18 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   l'empreinte, `verifier-droits` contrôle sa source, `readCalendarData` l'exige dès le schéma 2,
   la non-régression la compare, et `liturgie:comparer` contrôle qu'elle égale les lignes lues par
   l'oracle. La garde R1 ne joue plus (`pendingR1` 0).
+- Dates du moteur (lot P07, `liturgy-engine/src/dates/`, règles dans `docs/calendrier.md`) : jour
+  civil sans heure, domaine 1583-4099 ; Pâques (algorithme « anonyme » grégorien, écrit pour Vigilia :
+  `geteaster` de DO, tiré d'un module CPAN de licence non vérifiée, ne sert que d'oracle) ; Ier
+  dimanche de l'Avent, lettres dominicales, semaines (`getweek`, `monthday`), clés du temporal et du
+  sanctoral, portés de `Date.pm` (code MIT). Clé `temporal` comparée à DO (office et messe) : 0 écart
+  sur 2020-2050. `tools/reference` dépend du moteur ; son côté Vigilia reprend les numéros de messe
+  de l'oracle jusqu'au lot P12 (seules les familles admises se comparent à la messe).
+- Registre : entrée `monthWeeksOctoberNovember` (phase 5, question ouverte, réglage `do`) ; les
+  semaines omises en octobre et en novembre selon DO et selon CR n. 19 et 225 lus à la lettre
+  divergent sur 889 jours de 2020-2050 ; `computeMonthWeek` rend les deux. Effet en phase 2 : le
+  titre de l'office et celui de la messe (276 jours chacun), que le point de décision (phase 5)
+  couvrira ensemble.
 
 ### Modifié
 

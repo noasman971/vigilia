@@ -975,12 +975,41 @@ Sans changement :
 
 ### 5.1 Dates
 
-- Ports de `Date` : `geteaster`, `getadvent`, `getweek`, `monthday`, `get_sday`, `leapyear`,
-  `day_of_week`. Lettre dominicale pour le choix des règles de transfert.
+- Ports de `Date` : `geteaster` (oracle seulement depuis la correction de P07, plus bas), `getadvent`,
+  `getweek`, `monthday`, `get_sday`, `leapyear`, `day_of_week`. Lettre dominicale pour le choix des
+  règles de transfert.
 - Clé `temporal` comparée : semaine et jour (`Pent19-3`). À la messe, les dimanches après l'Épiphanie
   reportés s'appellent `PentEpiN-0`.
 - Année bissextile : la clé du sanctoral suit `get_sday` (24 février doublé ; S. Matthias le 25).
 - Domaine de dates accepté : 1583-4099 (calendrier grégorien). La comparaison ne couvre que 2020-2050.
+
+Fait au lot P07 (10 décembre 2026), règles dans `docs/calendrier.md` (« Règles écrites ») :
+
+- `dates/` : `civil-date.ts` (`CivilDate`, `parseCivilDate`, `computeDayOfWeek`…), `computus.ts`
+  (`computeEasterDate`, `computeFirstAdventSunday`, `computeDominicalLetters`), `liturgical-week.ts`
+  (`computeLiturgicalWeek`, `computeTemporalKey`), `month-week.ts` (`computeMonthWeek`),
+  `sanctoral-day.ts` (`computeSanctoralKey`). Le paramètre « lendemain » de `getweek` et `monthday`
+  n'est pas porté (concurrence, phase 5).
+- Clé `temporal` : nom du jour après `occurrence` (`hc` l. 906 : en janvier avant le 14, `Nat<jour>`
+  sans zéro), puis jour de la semaine, sauf pour un nom en `Nat` (forme de `$tday`, `hc` l. 141). Le
+  fichier du temporal garde le nom de `getweek` (`Tempora/Nat02`).
+- Lettres dominicales : deux en année bissextile (`beforeLeapDay`, `afterLeapDay`), en majuscules ; DO
+  ne garde que la seconde, et lit du 1er janvier au 24 février réel (clés jusqu'à `02-23`, et
+  `02-29`) dans la table de la lettre suivante (`Dir` l. 61-67 et 140-161).
+- Clé `temporal` comparée (office et messe) : 0 écart sur 11 323 jours et 11 592 messes.
+- Corrections de la relecture adverse de P07 (10 décembre 2026) :
+  - Pâques : `geteaster` n'est plus porté. DO le dit tiré du module CPAN Date::Easter 1.22, de licence
+    non vérifiée ; R2 ne couvre que le code de DO. Le moteur calcule Pâques par l'algorithme
+    « anonyme » grégorien (1876), écrit pour Vigilia ; `geteaster` reste l'oracle (mêmes dates de 1583
+    à 4099, vérifié). Décision technique, sans question de droits au propriétaire.
+  - Semaines omises en octobre et en novembre (`monthday`, `Date` l. 230-244) : question nouvelle,
+    entrée `monthWeeksOctoberNovember` du registre (phase 5, `pending`, réglage `do`). DO s'écarte
+    d'une lecture littérale des CR n. 19 et 225 sur 889 jours de 2020-2050. `computeMonthWeek` rend
+    les deux options ; le point de décision se branche en phase 5. Il couvre les leçons de Matines et
+    les deux titres : `officestring` ajoute la semaine et le mois à la ligne de rang de l'office comme
+    de la messe (`SS` l. 909 ; gagnant lu dans `precedence`, `hc` l. 1763, commun aux deux domaines),
+    d'où 276 jours de titre changé dans chaque domaine en 2020-2050 (seconde relecture de P07).
+  - `computeDayOfYear` refuse une date inexistante ou hors du domaine, comme les autres fonctions.
 
 ### 5.2 Transferts
 
@@ -1322,7 +1351,8 @@ Décision du propriétaire (4 décembre 2026) : **A**. Application :
 
 - les 28 entrées à lecture explicite sont `provisional`, réglées sur `writtenRubricsOption` : 17 sur
   une option autre que `do`, 11 sur `do` (le Code y dit la même chose que DO) ;
-- les 26 autres sont `pending`, réglées sur `do` ;
+- les 26 autres (27 depuis la correction de P07 : `monthWeeksOctoberNovember`) sont `pending`, réglées
+  sur `do` ;
 - aujourd'hui, `current` donne donc les mêmes options que `written-rubrics`. Elles se sépareront quand
   le propriétaire refusera une lecture, ou choisira une option pour une entrée non explicite ;
 - chaque écart avec DO qui vient d'un de ces réglages est attribué à sa décision et compté
@@ -1458,15 +1488,17 @@ Attribution :
 
 ### 7.6 Liste
 
-54 entrées. Résumé : [calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
+55 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07). Résumé :
+[calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
 complet (options, lectures, réglage courant, état, jours) :
 [decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
 
 État des lectures (4 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 17
-entrées ; égale à `do` pour 11 confirmations ; `null` pour 26 (lecture non explicite, ou entrée hors de
-la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 15, `null` pour 27.
+entrées ; égale à `do` pour 11 confirmations ; `null` pour 27 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 15, `null` pour 28. (Au lot
+P00 : 26 et 27 ; `monthWeeksOctoberNovember`, lot P07, en ajoute une à chacun.)
 
-Réglages courants (politique A) : 28 entrées `provisional`, 26 `pending`, aucune `decided`. Les 17
+Réglages courants (politique A) : 28 entrées `provisional`, 27 `pending`, aucune `decided`. Les 17
 entrées réglées sur une autre option que `do` :
 
 | Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
@@ -1496,7 +1528,7 @@ entrées réglées sur une autre option que `do` :
 | Messe (10) | `credoSecondClassFeasts`, `credoThirdClassMarianFeasts`, `adventPreface`, `dataPrefaces`, `prefaceFromCommemoration`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown` |
 | Couleur (4) | `roseVestments`, `dayColorSource`, `sacredHeartColor`, `dedicationFeasts` |
 | Textes (1) | `nonRubrica1960Condition` |
-| Phase 5 (7) | `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`, `lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`, `immaculateConceptionVespers` |
+| Phase 5 (8) | `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`, `lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`, `immaculateConceptionVespers`, `monthWeeksOctoberNovember` |
 | Affichage, phase 3 (1) | `laudesOnlyCommemorationsDisplay` |
 | Hors phase (1) | `sungMassCommemorations` |
 | Propres locaux (2) | `condition196WithoutSubject`, `passauCommemorations1960` |
@@ -1617,6 +1649,17 @@ Précisions du lot P02 (10 décembre 2026) :
   (`notCompared` de `summary.json`), jamais en écart. Une famille active que le côté Vigilia ne
   rend pas : comparaison impossible (code 2).
 - `rank` et `title` : comptés, jamais « non classés » ni « sans décision ».
+
+Précision du lot P07 (10 décembre 2026) : le nombre de messes d'un jour dépend du gagnant (règle
+« multiple » ou « celebranda aut », `setmissanumber`), calculé au lot P12. D'ici là, le côté du moteur
+(`tools/reference/src/liturgy/engine-vigilia-side.ts`) reprend les numéros de messe de l'oracle
+(`borrowsMassNumbers`) : le comparateur les passe à `planMass`. Avec ce côté, une famille de la messe
+hors de la liste `FAMILIES_WITH_BORROWED_MASS_NUMBERS` (`tools/reference/src/liturgy/vigilia-side.ts`)
+rend la comparaison impossible (code 2). Au lot P07, la liste ne contient que `missa.temporal`. Le
+lot P11 y ajoute `missa.commemorations` pour activer `mass.<n>.commemorations` avant le lot P12 : il
+vérifie alors que ses commémoraisons suivent le numéro de messe emprunté (jours à plusieurs messes :
+Noël, Défunts). S'il ne le peut pas, l'activation de `mass.<n>.commemorations` passe au lot P12. Le
+lot P12 retire l'emprunt, et la liste avec lui.
 
 ### 8.4 Clé des commémoraisons
 
@@ -2221,11 +2264,14 @@ Reste :
   aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a montré aucun effet à ce jour ; puis
   les 11 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
   aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 26 questions ouvertes** (état `pending`, réglage `do`). Les 16 de la phase 2 ont
+- **Répondre aux 27 questions ouvertes** (état `pending`, réglage `do`). Les 16 de la phase 2 ont
   chacune une recommandation dans les notes du registre : 11 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
-  (confirmer DO, ou l'autre lecture). Les 10 hors de la phase 2 (phases 3 et 5, propres locaux)
-  recevront options et recommandation dans leur phase. En phase 2 : `holyNameSundayJanuary5Commemoration`,
+  (confirmer DO, ou l'autre lecture). Les 11 hors de la phase 2 (phases 3 et 5, propres locaux)
+  recevront options et recommandation dans leur phase, sauf `monthWeeksOctoberNovember` (lot P07),
+  qui les a déjà : semaines omises en octobre et en novembre, `do` (DO) ou `last-weeks-omitted`
+  (CR n. 19 et 225 à la lettre) ; recommandation `do` jusqu'à la lecture du propre du temps du
+  bréviaire de référence. En phase 2 : `holyNameSundayJanuary5Commemoration`,
   `christmasOctaveSundayCommemoration`, `annunciationAndJosephAfterEaster`, `septemberEmberDays`,
   `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
   `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
