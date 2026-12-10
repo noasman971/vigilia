@@ -336,7 +336,9 @@ Deux tests de DO sur un temps entrent au lot P09. Tous deux sont relus contre l'
   contient « III Adv » ou « IV Adv » après « Feria », quand le jour du mois dépasse 16 (`SS`
   l. 877-879). Du 17 au 23 décembre, la semaine est toujours `Adv3` ou `Adv4` (Ier dimanche de
   l'Avent du 27 novembre au 3 décembre). Le 24 décembre en semaine est aussi porté à 4.9 ; la vigile de
-  Noël, de Ire classe, l'emporte (lot P10). 135 jours en 2020-2050 (règle `officestring.advent-feria`).
+  Noël, de Ire classe, l'emporte (lot P10). 135 jours en 2020-2050 : 113 du 17 au 23 (règle
+  `officestring.advent-feria`, CR n. 24a) et 22 le 24 (règle `officestring.advent-feria-christmas-eve`,
+  propre à DO : n. 24a s'arrête au 23 ; relecture de P09, l'explication de ces 22 jours citait n. 24).
   Le test du titre n'égale pas l'énoncé en un point (relecture de P09) : à la messe, le samedi des
   Quatre-Temps de l'Avent (`missa/Tempora/Adv3-6`, titre « Sabbato Quattuor Temporum in Adventu »,
   rang 2.1), toujours du 17 au 23 décembre, n'a pas « III Adv » après « Feria » : DO le laisse à 2.1,
@@ -427,7 +429,15 @@ Règles communes de T11 à T16 :
 - L'Annonciation reportée après Pâques a sa place propre : le lundi après le dimanche in Albis
   (n. 96a). Quand S. Joseph l'est aussi (2035, 2046), l'option `do` met l'Annonciation le lundi et
   S. Joseph le mardi ; l'option `joseph-first` (n. 98 étendu), l'inverse.
-- La vigile d'une fête transférée est omise (n. 33) : `X/X` au 23 juin (T14), au 28 juin (T15).
+- La vigile d'une fête transférée est omise (n. 33, à vérifier : une vigile de IIe ou IIIe classe
+  tombe quand sa fête est transférée) : `X/X` au 23 juin (T14), au 28 juin (T15). La ligne `X/X` a
+  sa propre règle, `transfer.transferred-feast-vigil-omitted`, car son jour est celui de la vigile :
+  sous la règle de la fête, l'explication disait la fête « transférée au 06-23 » (relecture de P09).
+  Pas de décision : la règle écrite est explicite et DO la suit.
+- Explication : le modèle de T11 ne nomme que le jour d'arrivée. Il n'y ajoute pas « lundi après le
+  dimanche in Albis » : avant Pâques, la fête va au jour libre suivant (un lundi de Carême quand le
+  25 mars est un dimanche, par exemple 2057) ; sous `joseph-first`, elle va au mardi (relecture de
+  P09).
 
 Points de contrôle :
 
@@ -441,6 +451,13 @@ Points de contrôle :
 - Un 1er mai un dimanche (2022, 2033, 2039, 2044, 2050) garde S. Joseph artisan, sans transfert.
 - Tests : une suite par règle, années 2020-2050 et cas des tables de Pâques sans année dans cette
   période (T15 : Pâques le 22 avril ; T16 : Pâques le 24 avril).
+- Jours de consultation des décisions du calendrier : un test avec base
+  (`packages/liturgy-cli/test-content/decision-days.test.ts`) les compte sur 2020-2050, office et
+  messe, sous `divinum-officium`, `current` et `current` avec `joseph-first`, et les confronte à
+  `appliesOn` du registre (mêmes jours, ou `expectedCount`). La comparaison avec DO ne les voit pas
+  pour une confirmation, dont les options ne divergent jamais (relecture de P09). Exception écrite :
+  les vigiles du 28 juin et du 9 août de `vigilsOmitted`, ôtées par la branche c3 (lot P10). Le même
+  test vérifie que chaque étape notée fournit les paramètres de son modèle de phrase.
 
 ### Transferts d'un jour (lot P09)
 

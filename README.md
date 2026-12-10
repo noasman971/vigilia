@@ -88,8 +88,8 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/liturgy-engine` | Moteur liturgique, TypeScript pur |
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
-| `packages/content-reader` | Lecture de la base (interface seule) |
-| `packages/liturgy-cli` | Ligne de commande de test (squelette) |
+| `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
+| `packages/liturgy-cli` | Ligne de commande de test (aide seulement) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |

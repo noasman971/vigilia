@@ -1046,6 +1046,9 @@ Points fixés :
   (même effet) ; le contrôle des tables tient l'équivalence (lot P09).
 - Clés `C…` des tables de Pâques (`327.txt` l. 27-28) : anniversaire du couronnement, lu par
   `check_coronatio`, pas par `occurrence`. Hors du contrôle des tables ; lot P12.
+- La ligne `X/X` d'une vigile omise parce que sa fête est transférée (T14, T15 ; n. 33) a sa propre
+  règle, `transfer.transferred-feast-vigil-omitted` : son jour est celui de la vigile, pas celui où
+  la fête arrive (relecture de P09).
 - Une valeur de transfert remplace les commémoraisons du jour d'arrivée
   (`transferArrivalDayCommemorations`). Décision consultée quand le calendrier du jour n'est pas vide
   et que la valeur est une fête (T11 à T16) : 9 jours en 2020-2050. Le registre comptait aussi
@@ -2283,6 +2286,13 @@ l'aide de DO et dans le registre) :
   de CR n. 24, 25, 71-77 et 111 dans la traduction ; `hc` l. 101-266, `SS` l. 334-347, 551-576,
   845-849, 860-917, 961-982, `Dir` l. 233-290 ; fichiers spéciaux présents dans la base (test avec
   base de `liturgy-cli`).
+  Second tour de la relecture de P09 : jours de consultation des douze décisions gardés par un test
+  avec base (`liturgy-cli/test-content/decision-days.test.ts` : 2020-2050, office et messe, trois
+  réglages, égaux à `appliesOn`), qui vérifie aussi les paramètres des modèles de phrase ; mutations
+  du moteur (jours d'arrivée de T12 à T16, vendredi et samedi des Quatre-Temps, bornes du Carême de
+  l'octave ôtée, `carmelOnSaturday`, dimanche des Missions) toutes détectées par les tests ; trois
+  modèles de l'explication corrigés (vigile omise d'une fête transférée, règle à part ; T11 sans
+  « lundi après le dimanche in Albis » ; férie de l'Avent du 24 décembre, règle propre à DO).
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;

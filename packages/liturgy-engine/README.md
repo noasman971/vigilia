@@ -30,8 +30,9 @@ sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Compli
 algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
 licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
 
-Portés depuis `SetupString.pl` et `horascommon.pl` (lot P09, ADR 0008, sections 5.2 et 5.3 ; règles
-dans `docs/calendrier.md`) : le **calendrier d'un jour avant l'occurrence**.
+Portés depuis `SetupString.pl`, `horascommon.pl` et `Directorium.pm` (`transfered`, l. 233-290 :
+office transféré ailleurs) (lot P09, ADR 0008, sections 5.2 et 5.3 ; règles dans `docs/calendrier.md`) :
+le **calendrier d'un jour avant l'occurrence**.
 
 - `src/data/` : en-têtes d'un fichier dans l'instantané `CalendarData` (variante gardée, titre pris
   dans [Officium], ligne de [Rank], lignes de [Rule], renvois d'une ligne, domaine lu par la messe,
@@ -64,7 +65,8 @@ Code de Vigilia, rien de porté :
     de décision n'est pas encore écrit : toutes au lot P08 ; chaque lot retire les siennes, la liste
     est vide à la fin du lot P15 ;
   - `src/explanation/` : étapes de l'explication (`recordStep`), catalogue des règles
-    (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4), et
+    (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4 ; règles
+    du calendrier au lot P09), et
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
   Le lot P09 branche les douze premiers points de décision (calendrier, plus haut) ; le reste du
@@ -127,12 +129,14 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `selectPolicyOption(decision, policy)`, `selectDecisionOption(id, settings)`, `describeCurrentOption(decision)` | Option d'une entrée sous une politique ; option prise avec des réglages (option imposée d'abord) ; réglage courant. |
 | `applyDecision(id, outcomes, context, describe)` | Point de décision : une issue par option du registre (fonctions sans effet ; options vérifiées à la compilation, figé par des `@ts-expect-error` dans les tests, et à l'exécution), l'issue de l'option prise est rendue ; la trace `AppliedDecision` (option, `isDoOption`, `isOverride`, issues décrites, `optionsDisagree`), gelée, est notée au carnet. Erreur si les options ne sont pas celles du registre, ou si une issue note au carnet. |
 | `createExplanationRecorder()`, `recordStep(recorder, ruleId, parameters?, decision?)`, `listRecordedSteps(recorder)`, `listAppliedDecisions(recorder)`, `findLastAppliedDecision(recorder, id)` | Carnet d'un calcul, **opaque** : son contenu est dans une table interne du module. Un littéral n'est pas un carnet (refusé à la compilation : marque non exportée) ; une copie (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction les refuse à l'exécution (« Carnet inconnu »). Les listes se lisent par copie, étapes et traces sont gelées. `recordStep` note une étape (la règle doit déclarer la décision dans `decisionIds`, et la décision doit être la trace notée par `applyDecision` dans ce calcul) ; `listAppliedDecisions` rend les traces que lit la comparaison ; `findLastAppliedDecision` rend la dernière application d'une décision. Les fonctions qui notent une trace, comptent les entrées ou contrôlent une étape (`recordAppliedDecision`, `countRecordedEntries`, `describeStepDecisionProblem`) restent internes, et le champ `exports` du paquet n'expose pas leur fichier : une trace ne vient que d'`applyDecision`. |
-| `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf une exception listée par le test avec sa raison (`precedence.epiphany-week-commune` : VAR n. 23 seul). |
+| `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf les exceptions listées par le test avec leur raison (`precedence.epiphany-week-commune` : VAR n. 23 seul ; `calendar.leap-year-sanctoral-key` : CAL et TAB seuls). Les paramètres d'un modèle (« {key} ») sont ceux de l'étape notée ; un test avec base de `liturgy-cli` vérifie, sur 2020-2050, que chaque étape les fournit. |
 | `makeCalendarHeadersKey`, `findFileHeaders`, `findHeaderReadingDomain`, `selectVariant`, `readHeaderSection`, `readRankLine`, `createHeaderConditionContext` | En-têtes d'un fichier (lot P09) : clé de `CalendarData.headers`, domaine lu (`setupstring_layers`), variante gardée, section un jour donné, ligne de [Rank] avec le titre de [Officium], contexte des conditions sans l'occurrence. |
 | `parseRankLine`, `appendToRankTitle`, `replaceRankNumber`, `readPerlNumber`, `RankLine` ; `parseRuleLines`, `matchesRule`, `RuleLines` | Ligne de [Rank] (`Titre;;Rang;;Nombre;;Commun`) ; lignes de [Rule]. |
 | `isLatinFile`, `findLatinFileDomain`, `normalizeFileId` | Existence en latin (`checklatinfile`) ; chemin sans « dossier/../ ». |
 | `computeTransferTable(year, choices)`, `describeTransferYear`, `describeTransferYearFromEaster`, `DIVINUM_OFFICIUM_TRANSFER_CHOICES`, `TransferTable`… | Transferts de l'année par règles (T1 à T17), au format des tables de DO. |
-| `computeDayTransfer(date, decisions)`, `findTransferDestination`, `listTransferFiles`, `isMissionSunday`, `DayTransfer` | Ligne de transfert d'un jour, décisions consultées, office transféré ailleurs. |
+| `computeDayTransfer(date, context)`, `listTransferFiles`, `isMissionSunday`, `DayTransfer`, `MissionSundayOutcome`, `MissionSundayCollect` | Ligne de transfert d'un jour, après les décisions qui la changent ou la confirment (`context` : réglages et carnet) ; fichiers d'une valeur de table ; dimanche des Missions. |
+| `findDayTransferDestination(file, transfer, context)`, `TransferDestination`, `DestinationTables` | Office transféré ailleurs, sous les réglages : jour d'arrivée et trace d'`annunciationAndJosephAfterEaster` quand ses deux options donnent deux jours (en 2020-2050 : 19 et 25 mars de 2035 et 2046) ; tables de l'année sous chaque option de cette décision. C'est le chemin du moteur (temporal et sanctoral). |
+| `findTransferDestination(file, table)` | La même recherche dans une seule table (`transfered`, `Directorium.pm` l. 233-290), sans décision. |
 | `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
 | `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
 | `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
@@ -160,7 +164,7 @@ npm run test -w @vigilia/liturgy-engine
 ## Mentions
 
 Algorithme des conditions, lecture des renvois et substitutions, dates, en-têtes et candidats du
-calendrier : Divinum Officium, licence
-MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
+calendrier (`SetupString.pl`, `Date.pm`, `horascommon.pl`, `Directorium.pm`) : Divinum Officium,
+licence MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
 (`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
 et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.

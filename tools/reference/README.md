@@ -486,6 +486,11 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   `decisionDisagreements` : `annunciationAndJosephAfterEaster` 4 jours, `missionSundayCollect` 31,
   0 écart attribué ; `--check` : code 0, deux fois, 4,4 s pour la commande. Sous
   `--decision annunciationAndJosephAfterEaster=joseph-first` et `--policy written-rubrics` : code 0.
+- Relecture de P09 : `annunciationAndJosephAfterEaster` consultée aussi les 19 et 25 mars de 2035 et
+  2046 (jour d'arrivée noté par l'explication) : `decisionDisagreements` 8 jours (4 au lot),
+  `missionSundayCollect` 31, 0 écart attribué ; `liturgy-expected-counts.json` mis à jour ;
+  `--check` : code 0. Second tour (règles de l'explication seulement, aucune issue changée) :
+  `--check` : code 0, mêmes nombres.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 

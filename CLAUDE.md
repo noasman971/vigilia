@@ -50,7 +50,9 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `liturgy-cli` porte les tests du moteur avec la base (`test-content/`) ; `liturgie:comparer` ouvre la
   base (`--base`). Correction (`fabe1f1`, `9e3d82c`, puis la documentation) :
   `annunciationAndJosephAfterEaster` consultée aussi les 19 et 25 mars (jour d'arrivée de
-  l'explication, 8 jours) ; trois `appliesOn` du registre comptés en jours.
+  l'explication, 8 jours) ; trois `appliesOn` du registre comptés en jours. Second tour : trois
+  modèles de phrase corrigés (vigile omise, T11, 24 décembre) ; jours de consultation gardés par
+  `liturgy-cli/test-content/decision-days.test.ts` (égaux à `appliesOn`).
 - Reste : merge de la PR 1 ; P10 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire :
   section « Décisions ouvertes » plus bas.
 
@@ -283,6 +285,14 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **`liturgy-expected-counts.json`** : objets, jamais de tableau (Prettier), comme `expected-counts.json`.
   Chaque lot du moteur active ses clés à la main dans `comparedKeys` ; `--update-expected-counts` ne
   les touche pas.
+- **Jours de consultation des décisions** (`liturgy-cli/test-content/decision-days.test.ts`, avec
+  base) : ceux de `computeCalendarCandidates` sur 2020-2050 doivent égaler `appliesOn`. Un lot qui y
+  branche une décision ou des jours de plus met à jour `CALENDAR_CANDIDATE_DECISIONS` et
+  `CONSULTED_BY_LATER_LOTS` (P10 : branche c3 de `vigilsOmitted`). La comparaison avec DO ne voit pas
+  les confirmations (options jamais divergentes) : ce test seul garde leurs jours.
+- **Modèle de phrase d'une règle** (`rule-catalogue.ts`) : il vaut pour chaque étape notée avec cette
+  règle. Une ligne de table dont le jour n'est pas celui que dit le modèle (vigile `X/X`, 24 décembre)
+  prend une règle à part (relecture de P09).
 - **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
   la fusion les complète. Fait le 10 décembre 2026 pour la piste « oracle ».
 - **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,

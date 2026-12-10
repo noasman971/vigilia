@@ -15,10 +15,10 @@ vigilia/
 ├── eslint.config.js         ESLint « flat » des paquets et des outils (apps/mobile a la sienne)
 ├── packages/
 │   ├── liturgy-engine/      moteur : TypeScript pur, zéro I/O
-│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v1, contrat du moteur (sans I/O)
+│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v2, contrat du moteur (sans I/O)
 │   ├── content-builder/     copie de Divinum Officium, construction des bases, tri, droits (Node)
 │   ├── content-reader/      lecture de la base : instantané du calendrier, textes (sans Node ; ./node à part)
-│   └── liturgy-cli/         ligne de commande de test (squelette)
+│   └── liturgy-cli/         ligne de commande de test (aide seulement) ; tests du moteur avec la base
 ├── tools/
 │   └── reference/           comparaison avec le moteur Perl de Divinum Officium, non-régression (Node, Perl)
 ├── apps/
@@ -161,7 +161,7 @@ sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-me
 | ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` ; dans `liturgy-engine` (code et tests), `@vigilia/content-schema` par `import type` et `export type { … } from` seulement, aucun autre paquet `@vigilia/*` (ni `content-reader`, ni `content-builder`), aucun `import()` (lot P05) |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
 | Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
-| Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique |
+| Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/`, `packages/liturgy-cli/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique. `liturgy-cli` porte les tests du moteur avec la base (lot P09) : le moteur ne dépend pas du lecteur, même en test |
 
 ## Intégration continue
 

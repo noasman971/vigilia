@@ -92,8 +92,14 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - `liturgie:comparer` : le côté Vigilia ouvre la base (`--base`) et rend les traces de ces
     décisions ; `decisionDisagreements` : `annunciationAndJosephAfterEaster` 8 jours,
     `missionSundayCollect` 31 jours, aucun écart attribué (l'occurrence vient au lot P10) ;
-  - `liturgy-cli` : tests avec base (`test:contenu`) des fichiers nommés par DO et de quelques
-    candidats ; dépendances `@vigilia/liturgy-engine` et `@vigilia/content-reader`.
+  - `liturgy-cli` : tests avec base (`test:contenu`) des fichiers nommés par DO, de quelques
+    candidats et des jours de consultation des douze décisions sur 2020-2050 (égaux à `appliesOn`,
+    sous trois réglages) ; dépendances `@vigilia/liturgy-engine` et `@vigilia/content-reader`.
+  - explication (relecture de P09) : la vigile omise d'une fête transférée (23 et 28 juin) a sa
+    propre règle (`transfer.transferred-feast-vigil-omitted`), la phrase ne la dit plus « transférée
+    au 06-23 » ; le modèle de T11 ne nomme que le jour d'arrivée ; la férie de l'Avent du 24 décembre
+    a une règle propre à DO (`officestring.advent-feria-christmas-eve`), celle du 17 au 23 cite
+    CR n. 24a.
 
 ### Modifié
 
