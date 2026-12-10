@@ -4,8 +4,11 @@ import {
   createExplanationRecorder,
   describeStepDecisionProblem,
   findLastAppliedDecision,
+  listAppliedDecisions,
+  listRecordedSteps,
   recordStep,
   type ExplanationRecorder,
+  type ExplanationStep,
 } from '../../src/explanation/explanation-step.ts';
 import type { RuleCatalogueEntry } from '../../src/explanation/rule-catalogue.ts';
 import * as engine from '../../src/index.ts';
@@ -37,7 +40,7 @@ function createContext(): DecisionContext {
 function applyOnce(): { recorder: ExplanationRecorder; applied: AppliedDecision } {
   const context = createContext();
   applyDecision('massPrecedenceRanks', { do: () => 'a', 'office-ranks': () => 'b' }, context, String);
-  return { recorder: context.recorder, applied: context.recorder.decisions[0]! };
+  return { recorder: context.recorder, applied: listAppliedDecisions(context.recorder)[0]! };
 }
 
 describe('carnet de l’explication', () => {
@@ -46,15 +49,16 @@ describe('carnet de l’explication', () => {
     const parameters = { temporal: 'Tempora/Fict1-0', rank: 6 };
     const step = recordStep(recorder, 'occurrence.saint-above-temporal', parameters);
     parameters.rank = 1;
-    expect(recorder.steps).toEqual([
+    expect(listRecordedSteps(recorder)).toEqual([
       {
         ruleId: 'occurrence.saint-above-temporal',
         parameters: { temporal: 'Tempora/Fict1-0', rank: 6 },
         decision: null,
       },
     ]);
-    expect(step).toBe(recorder.steps[0]);
-    expect(recordStep(recorder, 'occurrence.temporal-on-tie').parameters).toEqual({});
+    expect(step).toBe(listRecordedSteps(recorder)[0]);
+    expect(Object.isFrozen(step) && Object.isFrozen(step.parameters)).toBe(true);
+    expect(recordStep(recorder, 'occurrence.temporal-not-outranked').parameters).toEqual({});
   });
 
   it('une étape ne porte que les décisions que sa règle déclare', () => {
@@ -68,7 +72,7 @@ describe('carnet de l’explication', () => {
     expect(() => recordStep(recorder, 'occurrence.saint-above-temporal', {}, applied)).toThrow(
       /ne déclare pas la décision massPrecedenceRanks/u,
     );
-    expect(recorder.steps).toEqual([]);
+    expect(listRecordedSteps(recorder)).toEqual([]);
   });
 
   it('une décision déclarée et appliquée dans ce calcul : étape valable', () => {
@@ -93,7 +97,7 @@ describe('carnet de l’explication', () => {
     applyDecision('massPrecedenceRanks', { do: () => 'a', 'office-ranks': () => 'b' }, context, String);
     applyDecision('massPrecedenceRanks', { do: () => 'c', 'office-ranks': () => 'c' }, context, String);
     expect(findLastAppliedDecision(context.recorder, 'massPrecedenceRanks')).toBe(
-      context.recorder.decisions[1],
+      listAppliedDecisions(context.recorder)[1],
     );
     expect(findLastAppliedDecision(context.recorder, 'roseVestments')).toBeNull();
   });
@@ -101,13 +105,53 @@ describe('carnet de l’explication', () => {
   it('index public : aucune fonction qui note une trace sans applyDecision', () => {
     expect(Object.keys(engine)).not.toContain('recordAppliedDecision');
     expect(Object.keys(engine)).not.toContain('describeStepDecisionProblem');
-    expect(Object.keys(engine)).toEqual(expect.arrayContaining(['applyDecision', 'recordStep']));
+    expect(Object.keys(engine)).not.toContain('countRecordedEntries');
+    expect(Object.keys(engine)).toEqual(
+      expect.arrayContaining(['applyDecision', 'recordStep', 'listAppliedDecisions', 'listRecordedSteps']),
+    );
+  });
+});
+
+describe('carnet opaque : une trace ne vient que d’applyDecision', () => {
+  it('un littéral n’est pas un carnet (contrôle à la compilation)', () => {
+    // Le typecheck du dépôt couvre ce test : si la marque du carnet disparaissait, la directive
+    // deviendrait inutile et `npm run typecheck` échouerait (TS2578).
+    // @ts-expect-error -- pas de marque : un objet écrit à la main n'est pas un carnet.
+    const literal: ExplanationRecorder = { steps: [], decisions: [APPLIED] };
+    expect(() => findLastAppliedDecision(literal, 'massPrecedenceRanks')).toThrow(/Carnet inconnu/u);
   });
 
-  it('listes du carnet en lecture seule pour l’appelant (contrôle à la compilation)', () => {
-    const recorder = createExplanationRecorder();
-    // @ts-expect-error -- liste en lecture seule : une trace ne vient que d'applyDecision.
-    expect(() => recorder.decisions.push(APPLIED)).not.toThrow();
-    expect(recorder.decisions).toEqual([APPLIED]);
+  it('copie par décomposition ou objet converti : refusés à l’exécution par chaque fonction', () => {
+    const { recorder, applied } = applyOnce();
+    const copy: ExplanationRecorder = { ...recorder };
+    const converted = { decisions: [APPLIED] } as unknown as ExplanationRecorder;
+    for (const forged of [copy, converted]) {
+      expect(() => findLastAppliedDecision(forged, 'massPrecedenceRanks')).toThrow(/Carnet inconnu/u);
+      expect(() => listAppliedDecisions(forged)).toThrow(/Carnet inconnu/u);
+      expect(() => listRecordedSteps(forged)).toThrow(/Carnet inconnu/u);
+      expect(() => recordStep(forged, 'occurrence.saint-above-temporal')).toThrow(/Carnet inconnu/u);
+      const context = { settings: createContext().settings, recorder: forged };
+      expect(() =>
+        applyDecision('massPrecedenceRanks', { do: () => 'a', 'office-ranks': () => 'b' }, context, String),
+      ).toThrow(/Carnet inconnu/u);
+    }
+    expect(listAppliedDecisions(recorder)).toEqual([applied]);
+  });
+
+  it('listes rendues en copie, traces gelées : l’appelant ne change pas le carnet', () => {
+    const { recorder, applied } = applyOnce();
+    const decisions = listAppliedDecisions(recorder) as AppliedDecision[];
+    decisions.push(APPLIED);
+    expect(listAppliedDecisions(recorder)).toEqual([applied]);
+    const step = recordStep(recorder, 'occurrence.saint-above-temporal');
+    (listRecordedSteps(recorder) as ExplanationStep[]).push({
+      ...step,
+      ruleId: 'occurrence.c3-vigil-on-sunday',
+    });
+    expect(listRecordedSteps(recorder)).toEqual([step]);
+    expect(Object.isFrozen(applied)).toBe(true);
+    expect(() => {
+      (applied as { optionsDisagree: boolean }).optionsDisagree = false;
+    }).toThrow(TypeError);
   });
 });

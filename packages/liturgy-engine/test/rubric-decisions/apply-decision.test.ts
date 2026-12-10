@@ -1,7 +1,11 @@
 // Point de décision (ADR 0008, section 7.3) : issue de chaque option, option des réglages, trace.
 // Valeurs de remplissage (« Textus primus »…), aucun texte liturgique.
 import { describe, expect, it } from 'vitest';
-import { createExplanationRecorder } from '../../src/explanation/explanation-step.ts';
+import {
+  createExplanationRecorder,
+  listAppliedDecisions,
+  listRecordedSteps,
+} from '../../src/explanation/explanation-step.ts';
 import { applyDecision, type DecisionContext } from '../../src/rubric-decisions/apply-decision.ts';
 import type { EngineSettings } from '../../src/settings.ts';
 
@@ -21,7 +25,7 @@ describe('applyDecision', () => {
       describeValue,
     );
     expect(value).toBe('Textus secundus');
-    expect(context.recorder.decisions).toEqual([
+    expect(listAppliedDecisions(context.recorder)).toEqual([
       {
         decisionId: 'massPrecedenceRanks',
         option: 'office-ranks',
@@ -31,7 +35,10 @@ describe('applyDecision', () => {
         optionsDisagree: true,
       },
     ]);
-    expect(context.recorder.steps).toEqual([]);
+    expect(listRecordedSteps(context.recorder)).toEqual([]);
+    const [applied] = listAppliedDecisions(context.recorder);
+    expect(Object.isFrozen(applied)).toBe(true);
+    expect(Object.isFrozen(applied?.outcomes)).toBe(true);
   });
 
   it('divinum-officium : option do', () => {
@@ -43,7 +50,7 @@ describe('applyDecision', () => {
       describeValue,
     );
     expect(value).toBe('Textus primus');
-    expect(context.recorder.decisions[0]).toMatchObject({
+    expect(listAppliedDecisions(context.recorder)[0]).toMatchObject({
       option: 'do',
       isDoOption: true,
       optionsDisagree: true,
@@ -53,7 +60,7 @@ describe('applyDecision', () => {
   it('issues décrites égales : les options ne divergent pas', () => {
     const context = createContext();
     applyDecision('massPrecedenceRanks', { do: () => 1, 'office-ranks': () => 1 }, context, String);
-    expect(context.recorder.decisions[0]?.optionsDisagree).toBe(false);
+    expect(listAppliedDecisions(context.recorder)[0]?.optionsDisagree).toBe(false);
   });
 
   it('option imposée : elle passe avant la politique', () => {
@@ -65,7 +72,7 @@ describe('applyDecision', () => {
       describeValue,
     );
     expect(value).toBe('Textus primus');
-    expect(context.recorder.decisions[0]).toMatchObject({ option: 'do', isOverride: true });
+    expect(listAppliedDecisions(context.recorder)[0]).toMatchObject({ option: 'do', isOverride: true });
   });
 
   it('entrée pending sous current : do ; confirmation à une option : jamais de divergence', () => {
@@ -78,7 +85,10 @@ describe('applyDecision', () => {
     );
     expect(pending).toBe('nulla');
     applyDecision('holyNamePlacement', { do: () => '01-02' }, context, describeValue);
-    expect(context.recorder.decisions.map((decision) => decision.optionsDisagree)).toEqual([true, false]);
+    expect(listAppliedDecisions(context.recorder).map((decision) => decision.optionsDisagree)).toEqual([
+      true,
+      false,
+    ]);
   });
 
   it('chaque issue est calculée une fois, dans l’ordre du registre', () => {
@@ -113,7 +123,7 @@ describe('applyDecision', () => {
       );
     expect(missing).toThrow(/options do reçues, do, office-ranks attendues/u);
     expect(unknown).toThrow(/options do, inventa, office-ranks reçues, do, office-ranks attendues/u);
-    expect(context.recorder.decisions).toEqual([]);
+    expect(listAppliedDecisions(context.recorder)).toEqual([]);
   });
 
   it('options qui ne sont pas celles du registre : erreur à l’exécution', () => {

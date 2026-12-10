@@ -110,7 +110,8 @@ export type RubricDecision = {
 /**
  * Trace d'un point de décision (ADR 0008, section 7.3) : option prise, issue décrite de chaque option,
  * et si les options divergent ici. La comparaison s'en sert pour attribuer un écart avec DO à sa
- * décision (section 7.5) ; l'explication, pour montrer l'autre issue.
+ * décision quand l'issue de l'option prise diffère de celle de `do` (section 7.5) ; l'explication,
+ * pour montrer l'autre issue. `applyDecision` la gèle.
  */
 export type AppliedDecision = {
   readonly decisionId: string;

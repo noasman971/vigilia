@@ -6,10 +6,11 @@
  *
  * Contenu initial (lot P08) : les branches de l'occurrence et de la préséance de l'ADR 0008,
  * section 5.4. Leurs lignes de `hc` (`web/cgi-bin/horas/horascommon.pl`) ont été lues le 4 décembre
- * 2026 ; trois phrases (b1, abaissement en Avent et Carême, temporal par défaut) ont été relues dans la
- * copie le 10 décembre 2026 et suivent les conditions de DO (l. 392-394, 464, 478-483). Le lot qui porte
- * une branche (P10, P11) relit ses lignes, et précise le modèle de phrase et ses paramètres. `occurrence.laudes-only-heading` (même tableau) attend
- * son lot : ses règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
+ * 2026 ; quatre phrases (b1, abaissement en Avent et Carême, temporal par défaut, temporal non dépassé)
+ * ont été relues dans la copie le 10 décembre 2026 et suivent les conditions de DO (l. 392-394, 464,
+ * 478-483, 484-514). Le lot qui porte une branche (P10, P11) relit ses lignes, et précise le modèle de
+ * phrase et ses paramètres. `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
+ * règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
  *
@@ -144,10 +145,13 @@ export const RULE_CATALOGUE = {
     isDoOnly: false,
     decisionIds: [],
   },
-  'occurrence.temporal-on-tie': {
-    summary: 'Rangs égaux : le temporal gagne.',
+  'occurrence.temporal-not-outranked': {
+    summary:
+      'Saint de rang inférieur ou égal à celui du temporal, hors des cas précédents : le temporal gagne.',
     citations: cr('91'),
-    doSource: hc('l. 476-514, dernier cas'),
+    // Les deux « sinon » qui donnent le temporal : dimanche (l. 497-498), dernier cas (l. 512-514).
+    // La comparaison de la l. 484 est stricte : rang égal ou inférieur (seconde relecture de P08).
+    doSource: hc('l. 497-498, 512-514'),
     isDoOnly: false,
     decisionIds: [],
   },

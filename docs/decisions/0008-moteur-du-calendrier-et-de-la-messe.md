@@ -401,11 +401,26 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
   - le contrôle d'une étape (`describeStepDecisionProblem`) vérifie aussi que la décision est la trace
     même notée dans ce carnet (pas une copie, pas celle d'un autre calcul) ; testé sans base avec une
     entrée factice, puisqu'aucune règle ne déclare encore de décision ;
-  - `recordAppliedDecision` et `describeStepDecisionProblem` ne sont plus dans l'index public, et les
-    listes du carnet sont en lecture seule pour l'appelant : une trace ne vient que d'`applyDecision`.
-    Garde-fou à la compilation, pas contre un contournement voulu (conversion de type) ;
+  - `recordAppliedDecision` et `describeStepDecisionProblem` ne sont plus dans l'index public ;
   - trois modèles de phrase (b1, `advent-lent-lowering`, `temporal-by-default`) suivent les
     conditions de `hc`, comme la colonne « Effet » de la section 5.4.
+- **Corrigé après la seconde relecture de P08** (10 décembre 2026) :
+  - la première correction disait qu'une trace ne venait que d'`applyDecision`, sauf conversion de
+    type. C'était faux : `ExplanationRecorder` était un type structurel, et un carnet écrit à la main
+    (littéral, ou tableau gardé par l'appelant puis passé à un vrai `applyDecision`) portait une
+    trace fabriquée sans aucune conversion. Le carnet est maintenant **opaque** : son contenu est dans
+    une table interne du module (`WeakMap`), le type n'a qu'une marque (`unique symbol` non
+    exporté). Un littéral est refusé à la compilation (figé par un `@ts-expect-error`) ; une copie
+    (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction du carnet les
+    refuse à l'exécution. Les listes se lisent par `listRecordedSteps` et `listAppliedDecisions`,
+    en copie ; étapes et traces sont gelées (`Object.freeze`). `recordAppliedDecision` et
+    `countRecordedEntries` restent internes, et le champ `exports` du paquet n'expose que l'index
+    (import profond refusé par TypeScript et par Node, `ERR_PACKAGE_PATH_NOT_EXPORTED`, vérifié).
+    Reste possible : un fichier qui importe `explanation-step.ts` par un chemin relatif, hors du
+    paquet ; c'est un contournement voulu ;
+  - `occurrence.temporal-on-tie` devient `occurrence.temporal-not-outranked` (aucun lot ne
+    l'émettait encore) : la phrase disait « rangs égaux », alors que la comparaison de `hc` l. 484
+    est stricte (section 5.4).
 
 ### 3.7 Règles de code
 
@@ -1041,7 +1056,7 @@ de moins de 40 lignes, avec son `RuleId`.
 | `occurrence.saint-above-temporal` | l. 484-485 | saint > temporal | 5 487 | CR n. 91 |
 | `occurrence.sunday-yields-to-feast` | l. 486-493 | dimanche ≤ 5 ; saint ≥ 6, ou ≥ 5 fête du Seigneur | 0 | CR n. 16a, 17, 91 |
 | `occurrence.immaculate-on-advent-sunday` | l. 494-496 | Immaculée un dimanche de l'Avent | 4 | CR n. 15 |
-| `occurrence.temporal-on-tie` | sinon | égalité : temporal | 616 | CR n. 91 |
+| `occurrence.temporal-not-outranked` | l. 497-498, 512-514 (les deux « sinon ») | saint ≤ temporal, hors des cas précédents : temporal | 616 | CR n. 91 |
 | `occurrence.temporal-commemoration` | l. 516-548 | mémoire du temporal sous un saint | 499 | CR n. 26, 111, 112a |
 | `occurrence.laudes-only-heading` | l. 547-548 | « ad Laudes tantum » (Quatre-Temps de septembre) | 13 | phase 5 |
 | `commemorations.climit1960` | l. 1993-2018 | filtre des mémoires du sanctoral | 1 714 | CR n. 108b, 111a-b, 112d |
@@ -1056,6 +1071,22 @@ Les lignes de `hc` de ce tableau viennent de la lecture du 4 décembre ; chaque 
 porter. La colonne « Effet » de trois lignes (b1, `advent-lent-lowering`, `temporal-by-default`) a été
 relue dans la copie le 10 décembre 2026 (relecture de P08 : `hc` l. 392-394, 464, 478-483 ; `Date`
 l. 54-56 pour `Quadp`) : description de DO, aucune rubrique tranchée.
+
+`occurrence.temporal-not-outranked` (anciennement `temporal-on-tie`, renommée à la seconde relecture de
+P08, avant qu'un lot ne l'émette) : la comparaison de la l. 484 est stricte (`$srank[2] > $trank[2]`).
+Le temporal gagne donc aussi quand le saint a un rang inférieur, pas seulement à égalité. Les 616 jours
+réunissent les deux « sinon » qui donnent le temporal (sonde de `hc` du lot P00,
+`S/understand/scripts/t4/patch-horascommon.mjs`, sortie relue le 10 décembre 2026, **vérifié**) :
+
+- l. 497-498 (temporal dont le titre a « Dominica », `$dayname[0]` hors de `Nat1`, l. 486 ; en 1960,
+  saint qui n'est ni de Ire classe, ni fête du Seigneur de rang 5 ou plus, ni l'Immaculée) : 83 jours,
+  tous à égalité. 69 dimanches de rang 5 contre une fête de rang 5 ; 14 dimanches dans l'octave de
+  Noël (`Nat1-0`, 5.4) contre S. Étienne, S. Jean ou les Saints Innocents (5.4) ;
+- l. 512-514 (dernier cas) : 533 jours. 529 jours de semaine où le saint a un rang inférieur ; 4
+  égalités un dimanche dont le titre n'a pas « Dominica » (Sainte Famille contre le Baptême, 5 contre
+  5, les 13 janvier 2030, 2036, 2041 et 2047).
+
+Description de DO, aucune rubrique tranchée.
 
 ### 5.5 Rangs par domaine
 
@@ -1311,6 +1342,7 @@ export function applyDecision<T>(
 ```
 
 - `AppliedDecision` : `decisionId`, option prise, issue décrite de chaque option, `optionsDisagree`.
+  Gelée par `applyDecision` (seconde relecture de P08).
 - `--explain` montre, pour chaque jour où une décision change l'issue : l'option prise, l'autre issue,
   les règles, les lignes de DO.
 - Changer une décision ne réécrit pas le moteur : on change `status` dans le registre.

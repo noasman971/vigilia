@@ -9,7 +9,11 @@
  * sinon l'explication contiendrait le chemin d'une option non prise. `applyDecision` le vérifie.
  */
 import type { EngineSettings } from '../settings.ts';
-import { recordAppliedDecision, type ExplanationRecorder } from '../explanation/explanation-step.ts';
+import {
+  countRecordedEntries,
+  recordAppliedDecision,
+  type ExplanationRecorder,
+} from '../explanation/explanation-step.ts';
 import {
   getRubricDecision,
   listRubricDecisionOptions,
@@ -48,9 +52,9 @@ function evaluateOutcomes<T>(
 ): Map<string, T> {
   const values = new Map<string, T>();
   for (const option of listRubricDecisionOptions(decision)) {
-    const before = recorder.steps.length + recorder.decisions.length;
+    const before = countRecordedEntries(recorder);
     values.set(option, outcomes[option]!());
-    if (recorder.steps.length + recorder.decisions.length !== before) {
+    if (countRecordedEntries(recorder) !== before) {
       throw new Error(
         `Point de décision ${decision.id} : l'issue de « ${option} » a noté quelque chose au carnet.`,
       );
@@ -81,14 +85,15 @@ export function applyDecision<Id extends RubricDecisionId, T>(
   const selected = selectDecisionOption(id, context.settings);
   const values = evaluateOutcomes(decision, options, context.recorder);
   const described = Object.fromEntries([...values].map(([option, value]) => [option, describe(value)]));
-  const applied: AppliedDecision = {
+  // Trace gelée : celui qui la lit (explication, comparaison) ne peut pas la changer.
+  const applied: AppliedDecision = Object.freeze({
     decisionId: id,
     option: selected.option,
     isDoOption: selected.option === decision.doOption,
     isOverride: selected.isOverride,
-    outcomes: described,
+    outcomes: Object.freeze(described),
     optionsDisagree: new Set(Object.values(described)).size > 1,
-  };
+  });
   recordAppliedDecision(context.recorder, applied);
   return values.get(selected.option)!;
 }

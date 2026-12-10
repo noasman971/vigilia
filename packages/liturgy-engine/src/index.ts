@@ -67,11 +67,13 @@ export { applyDecision } from './rubric-decisions/apply-decision.ts';
 export type { DecisionContext, DecisionOutcomes } from './rubric-decisions/apply-decision.ts';
 export { formatDoSourceCitation, formatRubricCitation, RUBRIC_SOURCES } from './explanation/citations.ts';
 export type { DoSourceCitation, RubricCitation, RubricSource } from './explanation/citations.ts';
-// `recordAppliedDecision` et `describeStepDecisionProblem` restent internes : une trace de décision
-// ne vient que d'`applyDecision`.
+// Carnet opaque. `recordAppliedDecision`, `describeStepDecisionProblem` et `countRecordedEntries`
+// restent internes : une trace de décision ne vient que d'`applyDecision`.
 export {
   createExplanationRecorder,
   findLastAppliedDecision,
+  listAppliedDecisions,
+  listRecordedSteps,
   recordStep,
 } from './explanation/explanation-step.ts';
 export type {
