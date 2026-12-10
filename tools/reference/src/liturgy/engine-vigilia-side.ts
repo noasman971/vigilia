@@ -7,25 +7,27 @@
  * réglages de la passe : leurs décisions passent dans les traces (jours de désaccord, attribution).
  * Lot P10 : occurrence, préséance et classe de l'office (clés `winner`, `classNumber`, `classLabel`) ;
  * l'occurrence de la messe est calculée aussi (rangs de `missa`), pour ses traces. Lot P11 : mémoires
- * de Laudes (clé `laudesCommemorations`) et de chaque messe (clé `commemorations`). Le nombre de
- * messes d'un jour dépend du gagnant (lot P12) : d'ici là, ce côté reprend les numéros de messe de
- * l'oracle (`borrowsMassNumbers`), et seules les familles de `FAMILIES_WITH_BORROWED_MASS_NUMBERS`
- * (`vigilia-side.ts`) peuvent être actives à la messe.
+ * de Laudes (clé `laudesCommemorations`) et de chaque messe (clé `commemorations`). Lot P12 : plan de
+ * la messe (`planMass`) ; le moteur calcule lui-même les messes du jour et leurs clés (formulaire,
+ * Gloria, Credo, préface, canon, renvoi, dernier Évangile, couronnement, mémoires). Les traces du jour
+ * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe.
  */
 import type { CalendarData, TextDomain } from '@vigilia/content-schema';
 import {
   computeDayInDomain,
   computeLaudesCommemorations,
-  computeMassCommemorations,
   computeTemporalKey,
   createExplanationRecorder,
   listAppliedDecisions,
   parseCivilDate,
   parseEngineSettings,
+  planMass,
+  type AppliedDecision,
   type ExplanationRecorder,
+  type PlannedMass,
 } from '@vigilia/liturgy-engine';
-import type { ComparableValue, OfficeKey } from './comparable-day.ts';
-import type { AppliedDecisionTrace, VigiliaSettings, VigiliaSide } from './vigilia-side.ts';
+import type { ComparableValue, MassKey, OfficeKey } from './comparable-day.ts';
+import type { AppliedDecisionTrace, VigiliaMass, VigiliaSettings, VigiliaSide } from './vigilia-side.ts';
 
 type EngineDay = ReturnType<typeof computeDayInDomain>;
 type DecisionContext = Parameters<typeof computeDayInDomain>[3];
@@ -35,7 +37,11 @@ type TracedDay = { readonly day: EngineDay; readonly context: DecisionContext };
 
 /** Décisions consultées, dans la forme du comparateur. */
 function listTraces(recorder: ExplanationRecorder): AppliedDecisionTrace[] {
-  return listAppliedDecisions(recorder).map((decision) => ({
+  return toTraces(listAppliedDecisions(recorder));
+}
+
+function toTraces(decisions: readonly AppliedDecision[]): AppliedDecisionTrace[] {
+  return decisions.map((decision) => ({
     decisionId: decision.decisionId,
     option: decision.option,
     outcomes: decision.outcomes,
@@ -73,53 +79,53 @@ function describeOfficeKeys(
   };
 }
 
-/**
- * Mémoires d'une messe, avec leurs décisions. Chaque messe a son carnet : ses traces vont à elle
- * (l'occurrence, commune aux messes, va à la première).
- */
-function computeMassKeys(
-  mass: TracedDay,
-  massNumber: number,
-  data: CalendarData,
-): { commemorations: string[]; traces: AppliedDecisionTrace[] } {
-  const context = { settings: mass.context.settings, recorder: createExplanationRecorder() };
-  const said = computeMassCommemorations(mass.day, massNumber, data, context);
-  return { commemorations: said.map((item) => item.id), traces: listTraces(context.recorder) };
+/** Clés d'une messe du plan (lots P07, P11, P12). */
+function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
+  return {
+    temporal,
+    winner: mass.file,
+    gloria: mass.gloria,
+    credo: mass.credo,
+    isFullText: mass.isFullText,
+    preface: mass.preface,
+    communicantes: mass.communicantes,
+    hancIgitur: mass.hancIgitur,
+    dismissal: mass.dismissal,
+    lastGospel: mass.lastGospel,
+    coronatio: mass.coronation !== null,
+    commemorations: mass.commemorations.map((item) => item.id),
+  };
+}
+
+/** Messes du plan du moteur. Chaque messe a ses traces ; celles du jour vont à la première. */
+function planEngineMasses(data: CalendarData, date: string, settings: VigiliaSettings): VigiliaMass[] {
+  const plan = planMass(parseCivilDate(date), data, parseEngineSettings(settings));
+  const dayTraces = toTraces(plan.explanation.decisions);
+  return plan.masses.map((mass, index) => {
+    const own = toTraces(mass.explanation.decisions);
+    return {
+      massNumber: mass.massNumber,
+      keys: describeMassKeys(plan.temporalKey, mass),
+      appliedDecisions: index === 0 ? [...dayTraces, ...own] : own,
+    };
+  });
 }
 
 /**
- * Côté Vigilia du moteur : clés `temporal`, `winner`, `classNumber`, `classLabel` de l'office ;
- * occurrence de l'office et de la messe (traces des décisions) ; numéros de messe empruntés à l'oracle.
+ * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes) et plan de
+ * chaque messe (`planMass`), avec les traces des décisions.
  * @param data Instantané du calendrier (base de contenu au schéma 2).
- * @throws Error (à l'appel de `planMass`) si les numéros de messe de l'oracle ne sont pas passés.
  */
 export function createEngineVigiliaSide(data: CalendarData): VigiliaSide {
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; numéros de messe de l'oracle)",
-    borrowsMassNumbers: true,
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);
       return { keys, appliedDecisions: listTraces(office.context.recorder) };
     },
-    planMass: (date, settings, referenceMassNumbers) => {
-      if (referenceMassNumbers === undefined || referenceMassNumbers.length === 0) {
-        throw new Error(`Côté Vigilia : numéros de messe de l'oracle absents le ${date}.`);
-      }
-      const temporal = computeTemporalKey(parseCivilDate(date), 'missa');
-      const mass = computeTracedDay(data, date, 'missa', settings);
-      // L'occurrence ne dépend pas du numéro de la messe : ses traces vont à la première.
-      const traces = listTraces(mass.context.recorder);
-      return referenceMassNumbers.map((massNumber, index) => {
-        const { commemorations, traces: own } = computeMassKeys(mass, massNumber, data);
-        return {
-          massNumber,
-          keys: { temporal, commemorations },
-          appliedDecisions: index === 0 ? [...traces, ...own] : own,
-        };
-      });
-    },
+    planMass: (date, settings) => planEngineMasses(data, date, settings),
     composeMass: () => ({}),
   };
 }

@@ -356,19 +356,21 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    rien ; les lots du moteur le remplissent. Seules les familles de `comparedKeys` sont demandées ;
    les autres sont « non comparées » (`notCompared` de `summary.json`), jamais en écart. Depuis le
    lot P07, `liturgie:comparer` prend le côté du moteur (`engine-vigilia-side.ts`) : clé `temporal`
-   calculée par `@vigilia/liturgy-engine`, numéros de messe repris de l'oracle (`borrowsMassNumbers` ;
-   le comparateur les passe à `planMass`) jusqu'au lot P12. Avec ce côté, une famille de la messe
-   hors de `FAMILIES_WITH_BORROWED_MASS_NUMBERS` (`vigilia-side.ts` ; lot P07 : `missa.temporal`
-   seule ; le lot P11 y a ajouté `missa.commemorations`) rend la comparaison impossible (code 2).
+   calculée par `@vigilia/liturgy-engine`. Du lot P07 au lot P11, les numéros de messe venaient de
+   l'oracle (`borrowsMassNumbers`) ; depuis le lot P12, `planMass` les calcule (règles « multiple »
+   et « celebranda aut ») et l'emprunt est retiré, avec la liste des familles qui l'admettaient.
    Depuis le lot P09, ce côté ouvre la base (`--base`, par `@vigilia/content-reader`), calcule les
    candidats du calendrier de chaque jour et rend les traces des décisions consultées (passées à
    `decision-disagreements.ts`) : à l'office par `computeDay`, à la messe avec la première messe.
    Depuis le lot P10, ce côté calcule le jour complet (`computeDayInDomain` : occurrence, préséance,
    classe) et rend les clés `winner`, `classNumber` et `classLabel` de l'office ; à la messe, seules
-   les traces des décisions de l'occurrence servent (gagnant de la messe au lot P12). Depuis le lot
-   P11, il rend aussi `laudesCommemorations` (office) et `commemorations` de chaque messe, numéro
-   emprunté (`computeLaudesCommemorations`, `computeMassCommemorations`) ; les décisions d'une messe
-   vont à cette messe, celles de l'occurrence à la première.
+   les traces des décisions de l'occurrence servent. Depuis le lot P11, il rend aussi
+   `laudesCommemorations` (office) et `commemorations` de chaque messe
+   (`computeLaudesCommemorations`, `computeMassCommemorations`). Depuis le lot P12, la messe passe
+   par `planMass` : gagnant de chaque messe (`winner`, formulaire `…m<n>` compris), `gloria`,
+   `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`,
+   `coronatio` et `commemorations`. Les décisions du jour (occurrence, `massPrecedenceRanks`,
+   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

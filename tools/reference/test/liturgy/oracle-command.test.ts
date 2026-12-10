@@ -136,7 +136,9 @@ describe('judgeLineFingerprints', () => {
   });
 });
 
-describe('commande npm run liturgie:oracle, codes de sortie (sans Perl)', () => {
+// Chaque test lance Node jusqu'à quatre fois (environ 0,7 s chacun, plus sous la charge de la suite
+// entière) : 5 s ne suffisaient plus quand les autres tests du paquet tournaient en parallèle (lot P12).
+describe('commande npm run liturgie:oracle, codes de sortie (sans Perl)', { timeout: 30_000 }, () => {
   const COMMAND = fileURLToPath(new URL('../../src/run-liturgy-oracle.ts', import.meta.url));
   let directory = '';
   beforeEach(() => {

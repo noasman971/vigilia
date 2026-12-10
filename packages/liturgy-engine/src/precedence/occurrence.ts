@@ -5,8 +5,8 @@
  * Occurrence d'un jour, dans un domaine (lot P10 ; ADR 0008, sections 3.4 et 5.4 ; `docs/calendrier.md`,
  * « Occurrence »). Part des candidats du calendrier (lot P09) ; ordre de DO : retraits du sanctoral, sinon
  * du temporal ; office de la Vierge le samedi ; dimanche dans l'octave de Noël ou abaissement en Avent et
- * en Carême ; jour dans l'octave de l'Épiphanie ; gagnant. Chaque domaine garde ses rangs (décision
- * `massPrecedenceRanks`, lot P12).
+ * en Carême ; jour dans l'octave de l'Épiphanie ; gagnant. Chaque domaine garde ses rangs ; la messe peut
+ * recevoir le côté gagnant de l'office (décision `massPrecedenceRanks`, lot P12 : `forcedWinner`).
  */
 import type { CalendarCandidates } from '../calendar/calendar-candidates.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
@@ -24,7 +24,8 @@ import {
 import { applySaturdayOfOurLady } from './saturday-of-our-lady.ts';
 import { removeSanctoral } from './sanctoral-removal.ts';
 import { removeTemporal } from './temporal-removal.ts';
-import { selectOccurrenceWinner, type OccurrenceWinner } from './winner.ts';
+import { selectOccurrenceWinner, type OccurrenceWinner, type WinnerOrigin } from './winner.ts';
+import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 
 /** Résultat de l'occurrence. */
 export type OccurrenceResult = {
@@ -36,6 +37,12 @@ export type OccurrenceResult = {
   /** Candidat perdant, ou vide. */
   readonly losing: OccurrenceSide;
 };
+
+/**
+ * Côté gagnant imposé à la messe : celui de l'office, rangs de l'office (option `office-ranks` de
+ * `massPrecedenceRanks`), avec la trace de la décision (`null` dans un calcul sans carnet).
+ */
+export type ForcedWinner = { readonly origin: WinnerOrigin; readonly decision: AppliedDecision | null };
 
 /** État de départ : candidats du calendrier (`$tname`, `$sname`, `@commemoentries`). */
 function createInitialState(candidates: CalendarCandidates): OccurrenceState {
@@ -87,12 +94,25 @@ function applyAdjustments(state: OccurrenceState, input: OccurrenceInput): Occur
  * étape : catalogue (`RULE_CATALOGUE`) ; tableau des préséances : CR n. 91 (à vérifier).
  * @param candidates Candidats du calendrier (`computeCalendarCandidates`).
  * @param input Contexte de l'occurrence (domaine des candidats).
+ * @param forcedWinner Côté gagnant imposé (messe, `massPrecedenceRanks`), ou `null`.
  */
-export function computeOccurrence(candidates: CalendarCandidates, input: OccurrenceInput): OccurrenceResult {
+export function computeOccurrence(
+  candidates: CalendarCandidates,
+  input: OccurrenceInput,
+  forcedWinner: ForcedWinner | null = null,
+): OccurrenceResult {
   const readLordsFeast = createLordsFeastReader(input);
   const removed = applyRemovals(createInitialState(candidates), candidates, input, readLordsFeast);
   const state = applyAdjustments(applySaturdayOfOurLady(removed, input), input);
-  const winner = selectOccurrenceWinner(state, input, readLordsFeast);
+  const natural = selectOccurrenceWinner(state, input, readLordsFeast);
+  const winner: OccurrenceWinner =
+    forcedWinner === null || forcedWinner.origin === natural.origin
+      ? natural
+      : {
+          origin: forcedWinner.origin,
+          ruleId: 'occurrence.office-ranks-for-mass',
+          decision: forcedWinner.decision,
+        };
   const parameters = { temporal: describeSide(state.temporal), sanctoral: describeSide(state.sanctoral) };
   recordStep(input.decisions.recorder, winner.ruleId, parameters, winner.decision);
   const isTemporal = winner.origin === 'temporal';

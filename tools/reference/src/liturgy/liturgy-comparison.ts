@@ -157,7 +157,7 @@ function compareDate(state: ComparisonState, date: string, office: OfficeDayLine
   const { input, result } = state;
   const reference = collectReferenceValues(day, input.activeFamilies);
   const sides = input.passes.map((pass) =>
-    collectVigiliaValues(input.side, date, pass.settings, input.activeFamilies, [...day.masses.keys()]),
+    collectVigiliaValues(input.side, date, pass.settings, input.activeFamilies),
   );
   input.passes.forEach((pass, index) => {
     const outcomes = compareSideValues(reference, sides[index]!.values);

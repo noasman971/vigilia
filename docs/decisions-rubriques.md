@@ -186,16 +186,16 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | 0 |
 | [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | `disagreement` | `2` | `two` | `provisional` | 0 |
 | [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | 0 |
-| [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | à mesurer |
-| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | à mesurer |
-| [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | à mesurer |
-| [`dataPrefaces`](#dataprefaces) | `disagreement` | `2` | `do` | `pending` | à mesurer |
-| [`prefaceFromCommemoration`](#prefacefromcommemoration) | `disagreement` | `2` | `never` | `provisional` | à mesurer |
-| [`firstClassFeastOnSundayPreface`](#firstclassfeastonsundaypreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
-| [`saturdayOfOurLadyChristmastidePreface`](#saturdayofourladychristmastidepreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | 27 |
+| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | 50 |
+| [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | 708 |
+| [`dataPrefaces`](#dataprefaces) | `disagreement` | `2` | `do` | `pending` | 120 |
+| [`prefaceFromCommemoration`](#prefacefromcommemoration) | `disagreement` | `2` | `never` | `provisional` | 56 |
+| [`firstClassFeastOnSundayPreface`](#firstclassfeastonsundaypreface) | `disagreement` | `2` | `do` | `pending` | 9 |
+| [`saturdayOfOurLadyChristmastidePreface`](#saturdayofourladychristmastidepreface) | `disagreement` | `2` | `do` | `pending` | 18 |
 | [`palmSundayLastGospel`](#palmsundaylastgospel) | `disagreement` | `2` | `do` | `pending` | 31 |
 | [`pentecostVigilHancIgitur`](#pentecostvigilhancigitur) | `disagreement` | `2` | `do` | `pending` | 31 |
-| [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | à mesurer |
+| [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | 207 |
 | [`roseVestments`](#rosevestments) | `display` | `2` | `violet-or-rose` | `provisional` | 62 |
 | [`dayColorSource`](#daycolorsource) | `disagreement` | `2` | `office-and-mass` | `provisional` | à mesurer |
 | [`sacredHeartColor`](#sacredheartcolor) | `confirmation` | `2` | `do` | `provisional` | — |
@@ -792,12 +792,13 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `configured`
 - Réglage courant : `configured`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `dates` (31)
-  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2024-05-18, 2025-05-18, 2026-05-18, 2027-05-18,
-    2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18, 2035-05-18,
-    2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18, 2042-05-18, 2043-05-18,
-    2044-05-18, 2045-05-18, 2046-05-18, 2047-05-18, 2048-05-18, 2049-05-18, 2050-05-18
-  - Note : Chaque 18 mai chez DO.
+- `appliesOn` : `dates` (34)
+  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2023-05-19, 2024-05-18, 2025-05-18, 2026-05-18,
+    2027-05-18, 2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18,
+    2034-05-19, 2035-05-18, 2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18,
+    2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
+    2049-05-18, 2050-05-18
+  - Note : Consultée quand une option dit l’oraison : chaque 18 mai (DO), et le 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
 - `disagreesOn` : `dates` (34)
   - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2023-05-19, 2024-05-18, 2025-05-18, 2026-05-18,
     2027-05-18, 2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18,
@@ -899,10 +900,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `listed-feasts-only`
 - Réglage courant : `listed-feasts-only`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison ; exemple 2026-08-10.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Fêtes de IIe classe du sanctoral hors n. 475c et 475e, et hors des octaves de n. 475d (ni le 26 ni le 28 décembre) ; exemple 2026-08-10.
+- `appliesOn` : `measured` (772)
+  - Note : Fêtes de IIe classe du sanctoral, hors vigiles, à chaque messe où elles sont dites ; exemple 2026-08-10.
+- `disagreesOn` : `measured` (27)
+  - Note : S. Laurent (10 août) en semaine, seule fête de IIe classe hors de n. 475c et 475e où DO dit le Credo en 2020-2050 (S. Anne et S. Joachim : pas de Credo chez DO) ; exemple 2026-08-10.
 - Notes : Corrigé le 9 décembre 2026 (relecture de P00) : sans n. 475d, l'option écrite ôtait le Credo les 26 et 28 décembre, contre DO (Credo ces jours-là de 2020 à 2050, sortie des prototypes) et contre le Code. Test au lot P12 : Credo le 26 et le 28 décembre sous les deux options.
 
 ### credoThirdClassMarianFeasts
@@ -923,9 +924,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `no-credo`
 - Réglage courant : `no-credo`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (50)
   - Note : Chaque 11 février et 12 septembre où la fête est dite.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (50)
   - Note : 11 février et 12 septembre quand la fête est dite.
 - Notes : —
 
@@ -947,9 +948,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `trinity-or-common`
 - Réglage courant : `trinity-or-common`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (708)
   - Note : Tous les jours de l'Avent sans préface propre.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (708)
   - Note : Jours de l’Avent sans préface propre.
 - Notes : —
 
@@ -971,9 +972,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (120)
   - Note : Fête-Dieu, 24 juin, 9 et 18 novembre.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (120)
   - Note : Fête-Dieu, 24 juin, 9 et 18 novembre quand la fête est dite.
 - Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (préfaces des données) ou ignore-data-prefaces. Recommandation : do jusqu'à la lecture du missel de référence. Que ces préfaces manquent au missel universel de 1962 reste supposé, et la politique A garde DO là où le Code n'est pas explicite.
 
@@ -995,9 +996,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `never`
 - Réglage courant : `never`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Exemples : 16 juillet, 24 septembre en férie.
-- `disagreesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (65)
+  - Note : Jours où une mémoire a une préface propre et la messe aucune : 16 juillet, 24 septembre en férie… ; aussi la Toussaint et S. Michel un dimanche (mémoire du dimanche, Prefatio=Trinitate), où les options s’accordent.
+- `disagreesOn` : `measured` (56)
   - Note : Exemples : 16 juillet, 24 septembre en férie.
 - Notes : —
 
@@ -1019,10 +1020,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Exemple : 2026-11-01.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Exemple : 2026-11-01.
+- `appliesOn` : `measured` (9)
+  - Note : Toussaint (5 jours) et S. Michel (4) un dimanche ; exemple 2026-11-01. Sous current, aussi la vigile de Noël un dimanche (4 jours : la préface de l’Avent ôtée, la branche du dimanche est atteinte).
+- `disagreesOn` : `measured` (9)
+  - Note : Mêmes jours ; exemple 2026-11-01.
 - Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (Trinité) ou common (préface commune). Recommandation : do. N. 494b donne la préface de la Trinité comme préface du temps « aux dimanches » de IIe classe, sans dire si cela vaut pour le jour ou pour la seule messe du dimanche ; la lecture common reste à préciser, et la politique A garde DO là où le Code n'est pas explicite.
 
 ### saturdayOfOurLadyChristmastidePreface
@@ -1043,9 +1044,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Samedis du 2 au 12 janvier où la messe de la Vierge est dite.
-- `disagreesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (41)
+  - Note : Samedis du 2 au 12 janvier où la messe de la Vierge est dite (45 sous current).
+- `disagreesOn` : `measured` (18)
   - Note : Samedis du 2 au 5 janvier où la messe de la Vierge est dite.
 - Notes : Corrigé le 4 décembre 2026 : l’ancienne option « Noël ou Épiphanie » lisait mal n. 485b pour le 7 au 12 janvier. Question au propriétaire : do (préface de la Vierge) ou christmas-january-2-5. Recommandation : do. N. 482 garde la préface propre d'une messe ; l'exception de n. 484b n'est sûre que dans l'octave, la portée de l'incise « du 2 au 5 janvier » restant ambiguë ; la politique A garde DO là où le Code n'est pas explicite.
 
@@ -1120,9 +1121,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (207)
   - Note : Noël, 2 (ou 3) novembre, Jeudi saint, samedis des Quatre-Temps.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (207)
   - Note : Noël, Défunts (2 ou 3 novembre), Jeudi saint, samedis des Quatre-Temps.
 - Notes : Question au propriétaire : do (messe 1 montrée, toutes calculées) ou choose-per-day. Recommandation : do pour la phase 2. Aucune règle ne désigne la messe à montrer, et toutes restent calculées ; le choix d'une autre messe par jour pourra se poser avec l'écran de l'app (phase 3).
 

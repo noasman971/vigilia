@@ -7,17 +7,19 @@
  * gagnant (code 10), Propagation de la foi le dimanche des Missions (code 10, option `do` de
  * `missionSundayCollect`), mémoire incluse de la mémoire retenue sous la IIe classe (code 22) ; clés de
  * `setcc`, ordre, limite de 1960 et plafond ; grandes litanies (`rogationsGreaterLitanies`). Le gagnant
- * de la messe n prend le suffixe `m<n>` si ce fichier existe (`hc` l. 1756-1760). Règles : CR n. 80, 81,
- * 106-114, 453 (à vérifier).
+ * de la messe n prend le suffixe `m<n>` si ce fichier existe (`hc` l. 1756-1760) ; ses en-têtes se lisent
+ * avec le numéro de la messe dans les conditions (lot P12, `mass/mass-condition-context.ts`). Règles :
+ * CR n. 80, 81, 106-114, 453 (à vérifier).
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
 import { isMissionSunday } from '../calendar/day-transfers.ts';
 import { readOfficeHeaders, readOfficeString } from '../calendar/office-string.ts';
 import type { DayInDomain } from '../compute-day.ts';
-import { findFileHeaders, readHeaderSection } from '../data/office-header.ts';
+import { readHeaderSection } from '../data/office-header.ts';
 import { matchesRule } from '../data/rule-lines.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
-import { createOccurrenceInput } from '../precedence/occurrence-state.ts';
+import { createMassInput } from '../mass/mass-condition-context.ts';
+import { findMassFormularyFile } from '../mass/mass-formularies.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import {
   identifyCommemoratedOffice,
@@ -35,13 +37,6 @@ import { computeSetccKey } from './setcc-key.ts';
 /** Jour de la messe : celui de `oratio`, et les mémoires insérées jusqu'ici. */
 type MassDay = CommemorationDay & { readonly isMissionSunday: boolean; readonly inserted: Commemoration[] };
 
-/** Gagnant de la messe n : `…m<n>` s'il existe dans `missa` (`hc` l. 1756-1760). */
-function findMassWinner(winner: FileId | null, massNumber: number, data: CalendarData): FileId | null {
-  if (winner === null) return null;
-  const variant = `${winner}m${massNumber}`;
-  return findFileHeaders(data, 'missa', variant) === undefined ? winner : variant;
-}
-
 /** Jour de la messe n, après la préséance (règle et rang du formulaire de la messe). */
 function describeMassDay(
   day: DayInDomain,
@@ -49,9 +44,9 @@ function describeMassDay(
   data: CalendarData,
   decisions: DecisionContext,
 ): MassDay {
-  const input = createOccurrenceInput(day.candidates, data, decisions);
+  const input = createMassInput(day.candidates, massNumber, data, decisions);
   const { precedence, occurrence } = day;
-  const winnerFile = findMassWinner(precedence.winnerFile, massNumber, data);
+  const winnerFile = findMassFormularyFile(precedence.winnerFile, massNumber, data);
   const variant =
     winnerFile === precedence.winnerFile || winnerFile === null ? null : readOfficeString(winnerFile, input);
   const winning = occurrence.winning.rank;

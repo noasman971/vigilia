@@ -1,0 +1,218 @@
+# Messe
+
+État : **plan de la messe codé (lot P12, 10 décembre 2026)** : jour de la messe, messes du jour,
+formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du
+couronnement, mémoires (lot P11). Sans les textes (composition des propres : lot P13) ni la couleur
+(lot P14). Conception : [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
+3.5, 6.2 et 6.3. Calendrier, occurrence et mémoires : [calendrier.md](calendrier.md).
+
+Règle de travail : chaque règle cite sa référence. Une question de rubriques n'est jamais tranchée
+seule : elle devient une entrée du [registre](decisions-rubriques.md), réglée selon la politique A
+(lecture écrite explicite : `provisional`, réglage sur l'option écrite ; sinon : `do`, `pending`).
+
+Sigles : ceux de l'ADR 0008 (section « Sigles »). `pr` : `missa/propers.pl` ; `Mi` : `missa/missa.pl` ;
+`ordo` : `missa/ordo.pl` ; `hc` : `horas/horascommon.pl` ; `Dir` : `Directorium.pm`. Numéros du Code
+(CR n. X) : traduction de l'aide de DO, **à vérifier** (Q-E1).
+
+## API
+
+`planMass(date, data, settings)` (`packages/liturgy-engine/src/mass/mass-plan.ts`) rend un `MassPlan` :
+jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`) et
+explication du jour. Chaque `PlannedMass` a son explication (étapes et décisions) : formulaire,
+`gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
+`commemorations`. Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
+(`src/explanation/rule-catalogue.ts`).
+
+## Jour de la messe
+
+- DO calcule l'occurrence de la messe avec les rangs des fichiers `missa` (`precedence`, `hc`
+  l. 1682-1870). Ils diffèrent parfois de ceux de l'office.
+- Point de décision `massPrecedenceRanks` (CR n. 91) : `do`, rangs de la messe ; `office-ranks`
+  (réglage courant), gagnant de l'office imposé à la messe (règle `occurrence.office-ranks-for-mass`).
+- Consulté seulement quand les deux domaines ont des gagnants d'origine différente : **1 jour** en
+  2020-2050, le 9 mars 2049 (office : `Tempora/Quad1-2`, 3.9 ; messe : `Sancti/03-09`, 3, contre
+  `Quad1-2` à 2.1 dans `missa`). **Vérifié** (mesure et comparaison).
+
+## Plusieurs messes
+
+- Nombre de messes (`setmissanumber`, `Mi` l. 474-499) : lu sur la règle de la messe 1. « multiple3 »
+  donne 1, 2, 3 ; « celebranda aut A aut B » donne A, B. Sinon une messe. Propre aux données de DO.
+- Formulaire de la messe n : `<gagnant>m<n>` s'il existe dans `missa` (`hc` l. 1757-1760), sinon le
+  gagnant (`Quad6-4rm` et ses messes au Jeudi saint, `12-25m1` à `m3` à Noël, `11-02m1` à `m3`).
+- Conditions : DO relance `precedence` par messe avec `$missanumber` = n ; le sujet `missa` des
+  conditions (« missa prima », « secunda », « tertia », « longior », « brevior ») vaut n (`SetupString.pl`
+  l. 17-37). Aucun `[Rank]` ni aucune ligne de `[Rule]` lue par l'occurrence n'en dépend (relevé dans
+  la copie) : l'occurrence est calculée une fois, puis chaque formulaire est relu avec son numéro.
+- Messe montrée : point de décision `massNumbersShown` (display) : `do`, messe 1 (toutes calculées) ;
+  `choose-per-day`, aucune imposée (`shownMassNumber` nul). Consulté les jours à deux messes ou plus.
+- 2020-2050 : 11 323 jours, 11 592 messes ; 11 116 jours à une messe, 145 à deux, 62 à trois
+  (**vérifié**, mesure ; nombre égal à l'oracle).
+
+## Formulaire
+
+- Rang et règle de la messe 1 : ceux de la préséance (office de la Vierge le samedi compris, `hc`
+  l. 1866-1870). Autre messe : `officestring` du formulaire, conditions de la messe n.
+- Commun (`$commune`, `extract_common`, `hc` l. 1596-1610) : celui du gagnant ; en temps pascal, un
+  commun `C<n>` prend `p` si `Commune/C<n>p` existe. Aux féries après le Ier dimanche après
+  l'Épiphanie, avant le 13 janvier : `Tempora/Epi1-0a` (`hc` l. 1766-1777 ; VAR n. 23). La messe lit
+  les communs `C<chiffre>` dans l'office (couche de domaine, ADR 0008, section 4.2).
+- Messe des défunts : rang dont la ligne contient « Defunctorum ».
+- Règle « Full text » (vendredi et samedi saints, 62 messes) : l'Ordo ne montre que `[Prelude]`
+  (`ordo` l. 35-39). Aucune clé de l'Ordo : ni préface, ni Communicantes, ni renvoi, ni dernier
+  Évangile, ni mémoire. Gloria et Credo restent calculés (comme l'oracle).
+
+## Gloria
+
+Port de `gloriflag` (`pr` l. 922-940). CR n. 431, 432. Premier cas vrai :
+
+1. « no Gloria » dans la règle de la messe, ou dans celle du commun sans « Gloria » dans la règle :
+   omis.
+2. « Gloria » dans la règle (casse comprise) ou dans celle du commun : dit.
+3. Messe des défunts : omis. Sanctoral : dit.
+4. Avent, Carême (semaines `Adv`, `Quad`) : omis. Temps pascal : dit.
+5. Sinon : dit le dimanche seulement.
+
+Aucune décision. 2020-2050, sous `divinum-officium` : 7 836 messes avec, 3 756 sans.
+
+## Credo
+
+Port de `Credo` (`pr` l. 983-1021), option `do` : dit le dimanche, aux fêtes du sanctoral de rang 5 ou
+plus hors vigiles, et dans les octaves ; « no Credo » (règle, ou commun sans « Credo » dans la règle)
+l'ôte, « Credo » le donne ; « CredoDA » l'ôte. Les branches des mémoires (l. 990-1008) exigent une
+autre version : mortes en 1960. CR n. 475, 476.
+
+Deux points de décision :
+
+- `credoSecondClassFeasts` (réglage `listed-feasts-only`, provisoire) : aux fêtes de IIe classe du
+  sanctoral, Credo seulement aux fêtes listées (n. 475c, 475e), le dimanche (n. 475a) et dans les
+  octaves de Noël, de Pâques et de la Pentecôte (n. 475d : le 26 et le 28 décembre le gardent ;
+  testé avec la base). Identification des fêtes listées, **supposée** (lecture mécanique) : marque
+  `Festum Domini` de la messe ou de l'office du même fichier (`Sancti/01-13` ne l'a qu'à l'office),
+  Vierge (commun `C11`, ou titre « Maria… Virg… »), apôtre ou évangéliste (titre), Chaire de S. Pierre
+  (22 février), S. Barnabé (11 juin). Consulté 772 jours ; désaccord 27 : seule S. Laurent
+  (10 août en semaine) sort de la liste avec le Credo de DO (S. Anne et S. Joachim : pas de Credo chez
+  DO). **Vérifié** sur la base (relevé de chaque fête de IIe classe consultée).
+- `credoThirdClassMarianFeasts` (réglage `no-credo`, provisoire ; CR n. 476d) : 11 février et
+  12 septembre, fêtes de IIIe classe de la Vierge, où DO dit le Credo (règle `Credo`, commun `C11`) ;
+  50 jours.
+
+2020-2050, sous `divinum-officium` : 3 394 messes avec, 8 198 sans.
+
+## Préface
+
+Port de `prefatio` (`pr` l. 1088-1135), avec `Ordo/Prefationes.txt`. La clé est le nom de la section
+(`Adv` en 1960 renvoie à `Adv_` : la clé reste `Adv`, comme l'oracle). Premier cas vrai :
+
+1. Préface d'une mémoire (l. 1092-1105) : si ni la règle ni le commun n'en donnent, la première
+   mémoire du jour dont la `[Rule]` a `Prefatio=X` ajoute sa ligne à la règle.
+2. `Prefatio1960=` de la règle, puis `Prefatio=` de la règle, puis du commun.
+3. Avent (semaines `Adv1` à `Adv4`).
+4. Temps (l. 1111-1118) : Noël (25 au 31 décembre, 1er janvier), Épiphanie (6 au 13 janvier), Carême,
+   Passion, Pâques (jusqu'au mercredi de `Pasc5`), Ascension, Pentecôte.
+5. Fin (l. 1119-1123) : Vierge (titre du rang), apôtres (commun `C2b`, `C3b`, `C4b` ; le test `C1$`
+   sur un nom en « .txt » est mort), défunts, dimanche (Trinité), commune.
+
+Cinq points de décision, consultés dans cet ordre, chacun avec les issues des précédents (CR n. 482-498) :
+
+| Décision | Réglage | Consultée quand | Jours (2020-2050) |
+|---|---|---|---|
+| `prefaceFromCommemoration` | `never`, provisoire (n. 483) | une mémoire donne sa préface (cas 1) | 65 ; désaccord 56 |
+| `dataPrefaces` | `do`, question ouverte | préface propre `Sacramento`, `Baptista` ou `Dedicatio` | 120 |
+| `adventPreface` | `trinity-or-common`, provisoire (n. 482, 494b, 498) | cas 3 atteint | 708 |
+| `firstClassFeastOnSundayPreface` | `do`, question ouverte | fête de Ire classe du sanctoral un dimanche, sans préface propre, qui reçoit la Trinité (branche du dimanche ou mémoire du dimanche) | 9 |
+| `saturdayOfOurLadyChristmastidePreface` | `do`, question ouverte | messe de la Vierge le samedi, 2 au 12 janvier | 41 ; désaccord 18 (2 au 5) |
+
+- Sous `current`, `firstClassFeastOnSundayPreface` est consultée 4 jours de plus : la vigile de Noël
+  un dimanche (2023, 2028, 2034, 2045). L'option `trinity-or-common` d'`adventPreface` ôte la préface
+  de l'Avent, et la branche du dimanche est atteinte. Avertissement de `liturgie:comparer`, attendu.
+- Option `christmas-january-2-5` : préface de Noël avant la préface propre de la Vierge, du 2 au
+  5 janvier (n. 484b, lecture large).
+- Toussaint et S. Michel un dimanche : la mémoire du dimanche apporte `Prefatio=Trinitate` ; sous
+  l'option `common` de `firstClassFeastOnSundayPreface`, cette ligne est ôtée aussi.
+- Une section absente de `Ordo/Prefationes` donne une préface nulle (DO rend un texte vide).
+
+## Canon
+
+Port de `communicantes` (`pr` l. 1161-1184), `hancigitur` (l. 1186-1192) et `specials` (l. 43-48).
+CR n. 501.
+
+- Communicantes : Noël (25 décembre au 1er janvier), Épiphanie (6 janvier), octave de Pâques,
+  Ascension (jeudi de `Pasc5`), Pentecôte (octave, et samedi de `Pasc6`), sinon commun ; suffixe
+  `1962`. Les octaves de l'Épiphanie et de l'Ascension, ôtées en
+  1960, ne comptent pas.
+- Hanc igitur : `H-Pent` dans les octaves de Pâques et de la Pentecôte (`Pasc0`, `Pasc7`), sinon
+  aucun.
+- Règle « Communicantes » (Jeudi saint, messe du soir) : DO met la section `[Communicantes]` du
+  formulaire à la place des deux ; clé `winner:Communicantes`.
+- Point de décision `pentecostVigilHancIgitur` (`do`, question ouverte) : Hanc igitur de la Pentecôte
+  dès la vigile ? DO : non (l. 1177, 1186-1190). 31 jours.
+
+2020-2050, sous `divinum-officium` : Communicantes `C-common1962` 10 631, `C-Nat1962` 310,
+`C-Pent1962` 279, `C-Pasc1962` 217, `C-Epi1962` 31, `C-Asc1962` 31, `winner:Communicantes` 31,
+aucun 62 (« Full text ») ; Hanc igitur `H-Pent` 465, `winner:Communicantes` 31, aucun 11 096.
+
+## Renvoi et dernier Évangile
+
+Renvoi (`itemissaest`, `pr` l. 1244-1261 ; CR n. 507) : « Ite, missa est, alleluia » dans l'octave
+de Pâques (`Pasc0`) ; « Requiescant in pace » aux messes des défunts ; « Benedicamus Domino » si la
+règle le dit (ligne seule) ; sinon « Ite, missa est ». Les branches de `$solemn` (Fête-Dieu suivie de
+la procession, messe solennelle) sont hors de la phase 2 : messe basse.
+
+Dernier Évangile (`CheckUltimaEv`, l. 1212-1215 ; `Ultimaev`, l. 1275-1311 ; CR n. 509, 510) :
+l'Initium de S. Jean, sauf « no Ultima Evangelium » (troisième messe de Noël, `Quad6-0r`,
+`Quad6-4rm2`). Point de décision `palmSundayLastGospel` (`do`, question ouverte) : DO n'en donne
+aucun aux Rameaux (messe après la procession, n. 510c) ; option `proper-without-procession` :
+dernier Évangile propre (n. 509). 31 jours.
+
+2020-2050, sous `divinum-officium` : `ite` 11 189, `ite-alleluia` 217, `requiescant` 93,
+`benedicamus` 31, aucun 62 ; Initium 11 437, aucun 155 (62 « Full text », 93 « no Ultima
+Evangelium »).
+
+## Couronnement
+
+DO (`check_coronatio`, `Dir` l. 295-299 ; `oratio`, `pr` l. 249-255) : oraison pour le pape chaque
+18 mai, sans regarder le jour (même à l'Ascension), nom « N. ». Point de décision
+`papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n. 91, 449, 450) :
+
+- `may-18-with-impediments` : 18 mai, omise aux messes des défunts et les jours des n° 1, 2, 3 et 8 du
+  tableau n. 91, renvoyée au premier jour suivant non empêché (au plus 7 jours examinés) ;
+- `configured` : date et nom lus dans les réglages (`papalCoronation`), même empêchement et renvoi ;
+  omise sans réglage.
+
+Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 mai 2023, 2034, 2045
+(Ascension le 18) : 34 jours. Tests dans les deux sens, avec la base : 18 mai 2023 (DO : dite ;
+`may-18-with-impediments` : omise) et 19 mai 2023 (l'inverse).
+
+Correspondance des n° 1, 2, 3, 8 de n. 449 avec les étiquettes du tableau n. 91 du moteur
+(`precedenceSlot`) : **supposée**, numéros à vérifier. La fenêtre de 7 jours : la plus longue suite de
+jours empêchés connue est de 4 (Triduum et Pâques), **supposé**.
+
+## Mémoires
+
+Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémoraisons (lot P11) » ; ADR
+0008, section 6.2). Le plan de la messe les calcule avec le formulaire de la messe n.
+
+## Mesures (2020-2050)
+
+`npm run liturgie:comparer -- --check` (10 décembre 2026) :
+
+- Passe de fidélité (`divinum-officium`) : 0 écart sur toutes les clés comparées, dont `missa.winner`,
+  `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
+  `lastGospel`, `coronatio`, `commemorations` (11 592 messes). **Vérifié.**
+- Passe des réglages (`current`) : 953 écarts, tous attribués à une décision du propriétaire :
+  préface 800, Credo 77, mémoires 35, couronnement 31, gagnant de la messe 5, gagnant de l'office 4,
+  Gloria 1.
+- Sommes du plan (prototypes) : même total (11 592), autre découpe. Les 62 messes « Full text » y
+  comptaient avec `ite` (11 251) et `C-common1962` (10 724, avec un groupe de 31 non identifié).
+  L'oracle fait foi : 0 écart. `H-Pent` 465 : égal.
+
+## Vérifié, supposé, non testé
+
+- **Vérifié** : fidélité à l'oracle sur 2020-2050 (ci-dessus) ; chaque point de décision testé dans
+  les deux sens sans base (`liturgy-engine/test/rubric-decisions/`), et avec la base pour le
+  couronnement, le Credo des 26 et 28 décembre et du 10 août, le 9 mars 2049 et Noël
+  (`liturgy-cli/test-content/mass-plan.test.ts`) ; jours de consultation égaux au registre.
+- **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
+  fenêtre du renvoi ; tous les numéros du Code (à vérifier, Q-E1).
+- **Non testé** : messe solennelle (`$solemn`), autres versions que 1960, messes votives, propres
+  locaux, années hors de 2020-2050 avec la base (tests sans base seulement).

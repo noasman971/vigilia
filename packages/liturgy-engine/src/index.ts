@@ -5,8 +5,8 @@
  * substitutions (phase 2, lot P03) et les dates (lot P07, `Date.pm` ; Pâques est écrite pour Vigilia).
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
- * classe (lot P10). Commémoraisons, messe, textes et couleur arrivent dans les lots suivants de la
- * phase 2.
+ * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Textes et couleur arrivent
+ * dans les lots suivants de la phase 2.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -225,3 +225,25 @@ export { computeCommemorationLimit } from './precedence/commemoration-limit.ts';
 export type { CommemorationLimit } from './precedence/commemoration-limit.ts';
 export { createOccurrenceInput } from './precedence/occurrence-state.ts';
 export type { DayInDomain, LiturgicalDay } from './compute-day.ts';
+// Plan de la messe (lot P12).
+export { planMass } from './mass/mass-plan.ts';
+export type { MassExplanation, MassPlan, PlannedMass } from './mass/mass-plan.ts';
+export {
+  findMassFormularyFile,
+  isFullTextMass,
+  listMassChoices,
+  readMassFormulary,
+} from './mass/mass-formularies.ts';
+export type { MassFormulary } from './mass/mass-formularies.ts';
+export { createMassConditionContext, createMassInput } from './mass/mass-condition-context.ts';
+export { hasPrefationesSection, PREFATIONES_FILE, selectPreface } from './mass/preface.ts';
+export { selectCanonInserts, WINNER_COMMUNICANTES_KEY } from './mass/canon-inserts.ts';
+export type { CanonInserts } from './mass/canon-inserts.ts';
+export { selectDismissal, selectLastGospel } from './mass/dismissal.ts';
+export type { LastGospel, MassDismissal } from './mass/dismissal.ts';
+export { isGloriaSaid } from './mass/gloria.ts';
+export { isCredoSaid } from './mass/credo.ts';
+export { selectCoronation } from './mass/coronation.ts';
+export type { CoronationDay, MassCoronation } from './mass/coronation.ts';
+export type { ForcedWinner } from './precedence/occurrence.ts';
+export type { PapalCoronationSetting } from './settings.ts';

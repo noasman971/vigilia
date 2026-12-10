@@ -8,7 +8,11 @@
  * - `divinum-officium` : l'option `do` partout ; elle mesure la fidélité du port ;
  * - `written-rubrics` : `writtenRubricsOption` partout où elle existe, `do` ailleurs ; elle sert à
  *   comparer.
+ *
+ * Réglage du couronnement (lot P12) : date et nom du pape régnant, lus par l'option `configured` de
+ * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison.
  */
+import { countDaysInMonth } from './dates/civil-date.ts';
 import {
   findRubricDecision,
   listRubricDecisionOptions,
@@ -21,11 +25,20 @@ export const RUBRIC_POLICY_IDS = ['divinum-officium', 'written-rubrics', 'curren
 /** Politique de rubriques. */
 export type RubricPolicyId = (typeof RUBRIC_POLICY_IDS)[number];
 
+/** Anniversaire du couronnement du pape régnant : jour (mois, jour) et nom (« N. » des textes). */
+export type PapalCoronationSetting = {
+  readonly month: number;
+  readonly day: number;
+  readonly popeName: string;
+};
+
 /** Réglages d'un calcul. */
 export type EngineSettings = {
   readonly policy: RubricPolicyId;
   /** Option imposée par décision ; elle passe avant la politique. */
   readonly overrides: Readonly<Partial<Record<RubricDecisionId, string>>>;
+  /** Couronnement du pape régnant (option `configured` de `papalCoronationAnniversary`), s'il est donné. */
+  readonly papalCoronation?: PapalCoronationSetting;
 };
 
 /** Réglages par défaut : politique `current`, aucune option imposée. */
@@ -38,6 +51,7 @@ export const DEFAULT_ENGINE_SETTINGS: EngineSettings = Object.freeze({
 export type EngineSettingsInput = {
   readonly policy?: string;
   readonly overrides?: Readonly<Record<string, string>>;
+  readonly papalCoronation?: { readonly month: number; readonly day: number; readonly popeName: string };
 };
 
 /**
@@ -57,6 +71,16 @@ function describeOverrideProblem(id: string, option: string): string | null {
   return `option inconnue pour ${id} : « ${option} » (options : ${options.join(', ')})`;
 }
 
+/** Problème du réglage du couronnement, ou `null` (mois, jour d'une année bissextile, nom non vide). */
+function describeCoronationProblem(setting: EngineSettingsInput['papalCoronation']): string | null {
+  if (setting === undefined) return null;
+  const { month, day, popeName } = setting;
+  const isMonth = Number.isInteger(month) && month >= 1 && month <= 12;
+  const isDay = isMonth && Number.isInteger(day) && day >= 1 && day <= countDaysInMonth(2000, month);
+  if (!isDay) return `couronnement : jour invalide (${month}-${day})`;
+  return typeof popeName === 'string' && popeName.trim() !== '' ? null : 'couronnement : nom du pape vide';
+}
+
 /**
  * Problèmes de réglages reçus : politique inconnue, décision inconnue, option inconnue.
  * @param input Réglages reçus.
@@ -71,6 +95,8 @@ export function listEngineSettingsProblems(input: EngineSettingsInput): string[]
     const problem = describeOverrideProblem(id, option);
     if (problem !== null) problems.push(problem);
   }
+  const coronation = describeCoronationProblem(input.papalCoronation);
+  if (coronation !== null) problems.push(coronation);
   return problems;
 }
 
@@ -82,8 +108,14 @@ export function listEngineSettingsProblems(input: EngineSettingsInput): string[]
 export function parseEngineSettings(input: EngineSettingsInput): EngineSettings {
   const problems = listEngineSettingsProblems(input);
   if (problems.length > 0) throw new Error(`Réglages du moteur invalides :\n- ${problems.join('\n- ')}`);
+  const coronation = input.papalCoronation;
+  const papalCoronation =
+    coronation === undefined
+      ? {}
+      : { papalCoronation: Object.freeze({ ...coronation, popeName: coronation.popeName.trim() }) };
   return Object.freeze({
     policy: (input.policy ?? DEFAULT_ENGINE_SETTINGS.policy) as RubricPolicyId,
     overrides: Object.freeze({ ...input.overrides }) as EngineSettings['overrides'],
+    ...papalCoronation,
   });
 }

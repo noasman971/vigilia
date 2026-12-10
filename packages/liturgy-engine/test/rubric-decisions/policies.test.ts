@@ -141,6 +141,25 @@ describe('réglages du moteur', () => {
     expect(selectDecisionOption('roseVestments', settings).option).toBe('do');
   });
 
+  it('couronnement (lot P12) : date contrôlée, nom sans espaces de bord, réglage figé', () => {
+    const papalCoronation = { month: 2, day: 29, popeName: ' Pius ' };
+    const settings = parseEngineSettings({ policy: 'current', papalCoronation });
+    expect(settings.papalCoronation).toEqual({ month: 2, day: 29, popeName: 'Pius' });
+    expect(Object.isFrozen(settings.papalCoronation)).toBe(true);
+    expect(parseEngineSettings({}).papalCoronation).toBeUndefined();
+    expect(
+      listEngineSettingsProblems({
+        papalCoronation: { month: 13, day: 1, popeName: 'Pius' },
+      }),
+    ).toEqual(['couronnement : jour invalide (13-1)']);
+    expect(listEngineSettingsProblems({ papalCoronation: { month: 4, day: 31, popeName: 'Pius' } })).toEqual([
+      'couronnement : jour invalide (4-31)',
+    ]);
+    expect(listEngineSettingsProblems({ papalCoronation: { month: 4, day: 30, popeName: '  ' } })).toEqual([
+      'couronnement : nom du pape vide',
+    ]);
+  });
+
   it('chaque décision du registre a une option sous chaque politique', () => {
     for (const id of RUBRIC_DECISION_IDS) {
       for (const policy of ['divinum-officium', 'written-rubrics', 'current'] as const) {

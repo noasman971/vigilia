@@ -225,6 +225,22 @@ const P11_DECISION_POINTS = [
   'massCommemorationLimitChoice',
 ] as const;
 
+/** Points de décision écrits au lot P12 (rangs de la messe, couronnement, plan de la messe). */
+const P12_DECISION_POINTS = [
+  'massPrecedenceRanks',
+  'papalCoronationAnniversary',
+  'credoSecondClassFeasts',
+  'credoThirdClassMarianFeasts',
+  'adventPreface',
+  'dataPrefaces',
+  'prefaceFromCommemoration',
+  'firstClassFeastOnSundayPreface',
+  'saturdayOfOurLadyChristmastidePreface',
+  'palmSundayLastGospel',
+  'pentecostVigilHancIgitur',
+  'massNumbersShown',
+] as const;
+
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
 const P10_DECISION_POINTS = [
   'holyNameSundayJanuary5Commemoration',
@@ -239,35 +255,36 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 à P11, vingt-six points de décision écrits : 15 des 27 à disagreesOn non nul restent non mesurées', () => {
+  it('55 décisions ; aux lots P09 à P12, trente-huit points de décision écrits : 3 des 39 à disagreesOn non nul restent non mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(55);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
-      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS].sort(),
+      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS, ...P12_DECISION_POINTS].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
-    expect(Object.keys(measurement.counts).sort()).toEqual([
-      'annunciationAndJosephAfterEaster',
-      'ascensionVigilMassRank',
-      'christmasOctaveSundayCommemoration',
-      'commemorationCountLowerClasses',
-      'commemorationOrder',
-      'holyNameSundayJanuary5Commemoration',
-      'lordsFeastsList',
-      'massCommemorationLimitChoice',
-      'missionSundayCollect',
-      'rogationsGreaterLitanies',
-      'saturdayJanuary12Office',
-      'seasonCommemoration',
-    ]);
-    expect(measurement.unmeasured).toHaveLength(15);
+    expect(Object.keys(measurement.counts).sort()).toEqual(
+      [
+        'annunciationAndJosephAfterEaster',
+        'ascensionVigilMassRank',
+        'christmasOctaveSundayCommemoration',
+        'commemorationCountLowerClasses',
+        'commemorationOrder',
+        'holyNameSundayJanuary5Commemoration',
+        'lordsFeastsList',
+        'massCommemorationLimitChoice',
+        'missionSundayCollect',
+        'rogationsGreaterLitanies',
+        'saturdayJanuary12Office',
+        'seasonCommemoration',
+        ...P12_DECISION_POINTS,
+      ].sort(),
+    );
+    expect(measurement.unmeasured).toHaveLength(3);
   });
 
   it('--decision : refusé tant que le point de décision n’est pas écrit', () => {
-    expect(
-      describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'massPrecedenceRanks', 'office-ranks'),
-    ).toBe(
-      "massPrecedenceRanks n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose')).toBe(
+      "roseVestments n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
     );
     expect(describeDecisionOptionProblem(createFixtureDecisions(), 'fictaDecisio', 'do')).toBeNull();
   });

@@ -17,23 +17,8 @@ import { getRubricDecision, type RubricDecisionId } from './decision-register.ts
 
 /** Décisions de la phase 2 sans point de décision écrit, par groupe du registre. */
 export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
-  // Calendrier : lot P12 (rangs de la messe). Le lot P09 a écrit les points des transferts, du temporal
-  // et du sanctoral ; le lot P10, ceux de l'occurrence, de la préséance et de la classe.
-  'massPrecedenceRanks',
-  // Commémoraisons : lot P12 pour le couronnement (le lot P11 a écrit les points des commémoraisons ;
-  // missionSundayCollect, au lot P09).
-  'papalCoronationAnniversary',
-  // Messe : lot P12.
-  'credoSecondClassFeasts',
-  'credoThirdClassMarianFeasts',
-  'adventPreface',
-  'dataPrefaces',
-  'prefaceFromCommemoration',
-  'firstClassFeastOnSundayPreface',
-  'saturdayOfOurLadyChristmastidePreface',
-  'palmSundayLastGospel',
-  'pentecostVigilHancIgitur',
-  'massNumbersShown',
+  // Calendrier, commémoraisons, messe : tous écrits (lots P09 à P12 ; massPrecedenceRanks,
+  // papalCoronationAnniversary et les dix décisions de la messe au lot P12).
   // Couleur : lot P14.
   'roseVestments',
   'dayColorSource',

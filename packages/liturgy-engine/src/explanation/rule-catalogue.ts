@@ -16,7 +16,7 @@
  * marque de fête du Seigneur vaut faux, office du samedi posé le 12 janvier).
  * `occurrence.laudes-only-heading` (même tableau) attend son lot : ses
  * règles sont renvoyées à la phase 5 (`septemberEmberUnderMatthew`). Chaque lot ajoute
- * ses règles (transferts T1-T17 au lot P09, messe au lot P12…), écrites d'abord dans
+ * ses règles (transferts T1-T17 au lot P09, messe au lot P12, `MASS_RULES`…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
  *
  * `decisionIds` : décisions du registre que la règle consulte par `applyDecision`. Une étape ne porte
@@ -359,6 +359,91 @@ const CALENDAR_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
+/**
+ * Plan de la messe (lot P12 ; `docs/messe.md`). Paramètre `mass` : numéro de la messe. Sigles `pr`,
+ * `Mi` (`missa/missa.pl`), `ordo` (`missa/ordo.pl`), `Dir` : ADR 0008, section « Sigles ».
+ */
+const pr = (lines: string): DoSourceCitation => ({ file: 'pr', lines });
+
+const MASS_RULES = {
+  'mass.choices': {
+    summary: 'Jour à {count} messes ; messe montrée : {shown}.',
+    citations: [],
+    doSource: [{ file: 'Mi', lines: 'l. 474-499' }, ...hc('l. 1757-1760')],
+    isDoOnly: true,
+    decisionIds: ['massNumbersShown'],
+  },
+  'mass.full-text': {
+    summary: 'Messe {mass} : règle « Full text », formulaire {file} donné en entier.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 35-39' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.gloria': {
+    summary: 'Messe {mass} : Gloria dit ({said}).',
+    citations: cr('431', '432'),
+    doSource: [pr('l. 922-940')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.credo': {
+    summary: 'Messe {mass} : Credo dit ({said}).',
+    citations: cr('475', '476'),
+    doSource: [pr('l. 983-1021')],
+    isDoOnly: false,
+    decisionIds: ['credoSecondClassFeasts', 'credoThirdClassMarianFeasts'],
+  },
+  'mass.preface': {
+    summary: 'Messe {mass} : préface {name}.',
+    citations: cr('482', '483', '484', '485', '494', '495', '498'),
+    doSource: [pr('l. 1088-1135')],
+    isDoOnly: false,
+    decisionIds: [
+      'prefaceFromCommemoration',
+      'dataPrefaces',
+      'adventPreface',
+      'firstClassFeastOnSundayPreface',
+      'saturdayOfOurLadyChristmastidePreface',
+    ],
+  },
+  'mass.communicantes': {
+    summary: 'Messe {mass} : Communicantes {key}.',
+    citations: cr('501'),
+    doSource: [pr('l. 43-48, 1161-1184')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.hanc-igitur': {
+    summary: 'Messe {mass} : Hanc igitur {key}.',
+    citations: cr('501'),
+    doSource: [pr('l. 1186-1192')],
+    isDoOnly: false,
+    decisionIds: ['pentecostVigilHancIgitur'],
+  },
+  'mass.dismissal': {
+    summary: 'Messe {mass} : renvoi {dismissal}.',
+    citations: cr('507'),
+    doSource: [pr('l. 1244-1261')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.last-gospel': {
+    summary: 'Messe {mass} : dernier Évangile {gospel}.',
+    citations: cr('509', '510'),
+    doSource: [pr('l. 1212-1215, 1275-1311')],
+    isDoOnly: false,
+    decisionIds: ['palmSundayLastGospel'],
+  },
+  'mass.coronation': {
+    summary: 'Messe {mass} : oraison du couronnement {coronation}.',
+    citations: cr('91', '449', '450'),
+    doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255')],
+    isDoOnly: false,
+    decisionIds: ['papalCoronationAnniversary'],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
 /** Les règles, par `RuleId`. */
 export const RULE_CATALOGUE = {
   'occurrence.c1-sanctoral-under-major-temporal': {
@@ -531,6 +616,14 @@ export const RULE_CATALOGUE = {
     isDoOnly: false,
     decisionIds: ['ascensionVigilMassRank'],
   },
+  'occurrence.office-ranks-for-mass': {
+    summary:
+      'Messe : le côté gagnant de l’office, selon ses rangs, l’emporte aussi (temporal {temporal}, sanctoral {sanctoral}).',
+    citations: cr('91'),
+    doSource: hc('l. 476-514'),
+    isDoOnly: false,
+    decisionIds: ['massPrecedenceRanks'],
+  },
   'occurrence.temporal-commemoration': {
     summary: 'Mémoire du temporal ({file}) sous un saint.',
     citations: cr('26', '111', '112a'),
@@ -590,7 +683,7 @@ export const RULE_CATALOGUE = {
     decisionIds: ['saturdayOfficeClass'],
   },
   'precedence.mass-variants': {
-    summary: 'Plusieurs messes : m1 à m3, Quad6-4rm1 et Quad6-4rm2.',
+    summary: 'Messe {mass} : formulaire {file} (suffixe m1 à m3).',
     citations: [],
     doSource: hc('l. 1757-1760'),
     isDoOnly: true,
@@ -606,6 +699,7 @@ export const RULE_CATALOGUE = {
   },
   ...TRANSFER_RULES,
   ...CALENDAR_RULES,
+  ...MASS_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

@@ -1,8 +1,8 @@
 /**
  * Jour liturgique (lot P10 ; ADR 0008, sections 3.4 et 3.5) : candidats du calendrier (lot P09),
  * occurrence, préséance, classe, numéro du tableau n. 91, mémoires de Laudes (lot P11), explication.
- * Messes (lot P12), couleur (lot P14) : lots suivants. Mémoires d'une messe : `computeMassCommemorations`
- * (lot P11).
+ * Couleur (lot P14) : lot suivant. Mémoires d'une messe : `computeMassCommemorations` (lot P11) ; plan
+ * de la messe : `planMass` (lot P12, `mass/mass-plan.ts`).
  */
 import type { CalendarData, TextDomain } from '@vigilia/content-schema';
 import { computeCalendarCandidates, type CalendarCandidates } from './calendar/calendar-candidates.ts';
@@ -18,7 +18,7 @@ import {
   type ExplanationStep,
 } from './explanation/explanation-step.ts';
 import { computeLiturgicalClass, type LiturgicalClass } from './precedence/liturgical-class.ts';
-import { computeOccurrence, type OccurrenceResult } from './precedence/occurrence.ts';
+import { computeOccurrence, type ForcedWinner, type OccurrenceResult } from './precedence/occurrence.ts';
 import { createOccurrenceInput } from './precedence/occurrence-state.ts';
 import { computePrecedence, type PrecedenceResult } from './precedence/precedence.ts';
 import {
@@ -49,6 +49,7 @@ export type DayInDomain = {
  * @param domain `horas` (office, Laudes) ou `missa` (messe 1).
  * @param data Instantané du calendrier.
  * @param decisions Réglages et carnet.
+ * @param forcedWinner Messe : côté gagnant de l'office (`massPrecedenceRanks`, `planMass`), ou `null`.
  * @throws RangeError si la date n'est pas acceptée.
  */
 export function computeDayInDomain(
@@ -56,10 +57,11 @@ export function computeDayInDomain(
   domain: TextDomain,
   data: CalendarData,
   decisions: DecisionContext,
+  forcedWinner: ForcedWinner | null = null,
 ): DayInDomain {
   const candidates = computeCalendarCandidates(date, domain, data, decisions);
   const input = createOccurrenceInput(candidates, data, decisions);
-  const occurrence = computeOccurrence(candidates, input);
+  const occurrence = computeOccurrence(candidates, input, forcedWinner);
   const precedence = computePrecedence(occurrence, input);
   const liturgicalClass = computeLiturgicalClass(precedence, input);
   const precedenceSlot = classifyOccurrenceSide(occurrence.winning, occurrence.winner.origin, date);

@@ -163,7 +163,9 @@ function applySaturdayCommune(
   input: OccurrenceInput,
 ): { rankLine: RankLine; rule: RuleLines } {
   const commune = describeSaturdayCommune(input.week, input.date);
-  const text = `${rule.text}ex ${commune}`.replace(/Oratio Dominica/gi, '');
+  // La section lue par DO finit par un saut de ligne : « ex C10… » fait une ligne à part (oracle, lot P12).
+  const separator = rule.text === '' || rule.text.endsWith('\n') ? '' : '\n';
+  const text = `${rule.text}${separator}ex ${commune}`.replace(/Oratio Dominica/gi, '');
   return {
     rankLine: parseRankLine(`${SATURDAY_OFFICE_TITLE};;Simplex;;1.3;;ex ${commune}`),
     rule: parseRuleLines(text),
