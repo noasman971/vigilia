@@ -85,7 +85,9 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 ## Contrat du moteur : `src/engine-data.ts`
 
 Types seulement, plus une expression régulière (ADR 0008, section 4.2). Le moteur l'importe par
-`import type` : rien de ce paquet, zod compris, n'entre dans le moteur (ESLint le contrôle).
+`import type` (et réexporte par `export type { … } from`) : rien de ce paquet, zod compris, n'entre
+dans le moteur. ESLint le contrôle dans le moteur (ADR 0008, section 3.7) : valeur importée,
+`import { type X }`, `export { type X } from`, `export *`, `import()` refusés.
 `@vigilia/content-reader` fabrique ces objets depuis la base ou depuis la mémoire.
 
 | Type | Contenu |

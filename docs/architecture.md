@@ -75,8 +75,8 @@ en place depuis le lot P05 de la phase 2.
 - Le moteur ne lit pas la base : il reçoit un instantané immuable `CalendarData` (fêtes fixes, en-têtes
   `[Rank]`, `[Rule]`, `[Officium]`, `[Name]` et commémoraisons de chaque fichier latin, libellés de
   `Psalterium/Comment`, remplacements du temporal) et un `TextLookup` synchrone pour la composition.
-- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur. La CLI et `tools/reference` les
-  relient.
+- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur, même en test (ESLint le contrôle dans
+  le moteur). La CLI et `tools/reference` les relient.
 - `content-reader` a deux configurations TypeScript : `tsconfig.json` sans types Node (`src` sauf
   `src/node`, `test` sauf `test/node`) ; `tsconfig.node.json` avec (`src/node`, `test/node`,
   `test-content`). `typecheck` lance les deux.
@@ -139,7 +139,7 @@ sections 6 et 7.
 
 | Outil | Portée | Remarque |
 |---|---|---|
-| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` ; `@vigilia/content-schema` par `import type` seulement dans `liturgy-engine` (lot P05) |
+| ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` ; dans `liturgy-engine` (code et tests), `@vigilia/content-schema` par `import type` et `export type { … } from` seulement, aucun autre paquet `@vigilia/*` (ni `content-reader`, ni `content-builder`), aucun `import()` (lot P05) |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
 | Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
 | Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique |

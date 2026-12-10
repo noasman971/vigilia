@@ -208,8 +208,10 @@ des règles). Celles sans effet sont listées, pas reproduites (exemple : `11-02
 @vigilia/content-builder → liturgy-engine (conditions, substitutions), content-schema   (existant)
 ```
 
-- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur.
-- Le moteur importe `content-schema` par `import type` seulement : aucun code de `zod` n'y entre.
+- Ni le moteur ne dépend du lecteur, ni le lecteur du moteur. Dans le moteur, code et tests, ESLint
+  refuse tout paquet `@vigilia/*` autre que `content-schema` (section 3.7).
+- Le moteur importe `content-schema` par `import type` seulement, et le réexporte par
+  `export type { … } from` : aucun code de `zod` n'y entre.
 - Nouvelles dépendances internes : moteur → `content-schema` ; CLI → moteur et lecteur ;
   `tools/reference` → moteur et lecteur. Chaque ajout passe par `npm install` (lockfile), sinon
   `npm ci` échoue en CI.
@@ -308,7 +310,9 @@ packages/liturgy-engine/src/
 ```
 
 Les tests du moteur ont leur propre aide de données en mémoire (`test/support/`). Le moteur ne dépend
-pas de `content-reader`, même en test.
+pas de `content-reader`, même en test (ESLint le contrôle, section 3.7). Il écrit donc lui-même la clé
+de `CalendarData.headers` (`${domain}:${file}`, TSDoc d'`engine-data.ts`) : une fonction de `src` (lot
+P09), que `test/support/` importe ; `makeHeadersKey` de `content-reader` lui est interdit.
 
 ### 3.5 Types et API
 
@@ -394,9 +398,11 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
   (`no-restricted-imports`). Les noms nus des modules de Node (`fs`, `path`…, liste
   `builtinModules`) le sont aussi. Le moteur s'entend de tout le paquet (code et tests) pour les
   modules de Node, de `src` seulement pour `Date` et la longueur des fonctions.
-- `no-restricted-imports` ne voit pas un `import()` dynamique. Le typecheck le refuse : ni le moteur
-  ni `content-reader` n'ont les types de Node (essai du 9 décembre 2026 : `import('node:fs')`,
-  `process`, `Buffer` refusés, TS2591 et TS2552).
+- `no-restricted-imports` ne voit pas un `import()` dynamique. Le typecheck refuse celui d'un module
+  de Node : ni le moteur ni `content-reader` n'ont les types de Node (essai du 9 décembre 2026 :
+  `import('node:fs')`, `process`, `Buffer` refusés, TS2591 et TS2552). Il ne refuse pas celui d'un
+  paquet de Vigilia (relecture de P05) : dans le moteur, ESLint refuse donc tout `import()` depuis le
+  10 décembre 2026 (point suivant).
 - État : en place depuis le lot P03 (`eslint.config.js`). La relecture de P03 a montré que `Date`
   passait comme type et par `globalThis.Date` ; le typecheck ne le voyait pas (`lib` ES2023 déclare
   `Date`). Règles complétées le 9 décembre 2026, puis essayées par `eslint --stdin` sur un fichier
@@ -408,10 +414,27 @@ export const RULE_CATALOGUE: Readonly<Record<RuleId, RuleCatalogueEntry>>;
   `CivilDate` ni sur une propriété nommée `Date`. Ces règles évitent une erreur ; elles n'arrêtent pas
   un contournement voulu (`Reflect.get`, variable intermédiaire).
 - ESLint, moteur (code et tests) : `@vigilia/content-schema` par `import type` seulement
-  (`@typescript-eslint/no-restricted-imports`, `allowTypeImports`), et `import { type X }` refusé
-  (`@typescript-eslint/no-import-type-side-effects`) : il garderait l'import du module à l'exécution.
-  Ajouté au lot P05 ; essayé par `eslint --stdin` : valeur importée, `export … from` et
-  `import { type X }` refusés, `import type` accepté.
+  (`@typescript-eslint/no-restricted-imports`, `allowTypeImports`). `import { type X }` est refusé
+  (`@typescript-eslint/no-import-type-side-effects`), et `export { type X } from` aussi
+  (`no-restricted-syntax`, `ExportNamedDeclaration` de genre valeur) : l'un et l'autre gardent le
+  module à l'exécution (`import {} from`, `export {} from`). Réexporter un type : `export type { X }
+  from`. Aucun autre paquet `@vigilia/*`, même par `import type` (motif `@vigilia/*` sauf
+  `content-schema`) : ni `content-reader`, ni `content-builder`. Aucun `import()` : ni dynamique
+  (`ImportExpression`), ni dans un type (`TSImportType`). Les sélecteurs sont dans le même tableau
+  `no-restricted-syntax` que ceux de `Date` pour `src` (en configuration plate, un second bloc
+  remplacerait ce réglage au lieu de s'y ajouter), dans un bloc à part pour `test`.
+- État : ajouté au lot P05. La relecture de P05 a montré que `export { type X } from`, un import de
+  `content-reader` et `import('@vigilia/content-schema')` passaient (le typecheck non plus ne les
+  refuse pas). Complété le 10 décembre 2026, puis essayé par l'API d'ESLint (`lintText`) sur 25
+  formes, dans `src` et dans `test` du moteur : 18 refusées (`export { type X } from`, à un ou deux
+  noms ; `export { valeur } from` ; `export * from` ; `export * as` ; valeur importée ;
+  `import { type X }` ; `import '…'` ; `import()` de `content-schema` et de `node:fs` ;
+  `import('…').X` et `typeof import('…')` ; valeur et `import type` de `content-reader` ;
+  `content-reader/node` ; `content-builder` ; `liturgy-cli` ; `node:fs`), 7 acceptées (`import type`
+  à un ou deux noms, `export type { … } from`, `export type * from`, réexports relatifs, valeur et
+  type, fonction de clé écrite dans le moteur). Rien de changé ailleurs : les mêmes formes restent
+  admises dans `content-reader`, `content-builder` et `tools/reference`. `Date` reste refusé dans
+  `src` seulement. Un contournement voulu reste possible ; ces règles évitent une erreur.
 - En tête de chaque fichier porté de DO : avis MIT, comme `conditions.ts`. Ligne correspondante dans
   `THIRD_PARTY_LICENSES.md`.
 - TSDoc de chaque fonction de branche : fichier et lignes de DO, numéros du Code.

@@ -32,15 +32,18 @@ Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 000
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
-de 40 lignes au plus. Dans tout le paquet : aucun module de Node (`node:*` et noms nus). Un `import()`
-dynamique échappe à ESLint, mais le typecheck le refuse (pas de types Node). Ces règles évitent une
-erreur ; elles n'arrêtent pas un contournement voulu.
+de 40 lignes au plus. Dans tout le paquet (code et tests) : aucun module de Node (`node:*` et noms
+nus), aucun `import()` (dynamique ou dans un type), aucun paquet `@vigilia/*` sauf `content-schema`
+(ci-dessous). Ces règles évitent une erreur ; elles n'arrêtent pas un contournement voulu.
 
 Données (lot P05, ADR 0008, section 4.2) : le moteur ne lit pas la base. Il recevra un instantané
 `CalendarData` et un `TextLookup` synchrone, dont les types sont dans `@vigilia/content-schema`
-(`src/engine-data.ts`), sa seule dépendance. Il les importe par `import type` seulement (ESLint le
-contrôle) : rien de ce paquet, zod compris, n'entre dans le moteur. `@vigilia/content-reader` les
-fabrique ; le moteur ne dépend pas de lui, même en test.
+(`src/engine-data.ts`), sa seule dépendance. Il les importe par `import type` seulement, et les
+réexporte par `export type { … } from` : rien de ce paquet, zod compris, n'entre dans le moteur.
+ESLint refuse une valeur importée, `import { type X }` et `export { type X } from`, qui gardent le
+module à l'exécution. `@vigilia/content-reader` fabrique ces objets ; le moteur ne dépend pas de lui,
+même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${domain}:${file}`) sera
+écrite par le moteur lui-même (lot P09), pas prise à `makeHeadersKey`.
 
 ## API
 
