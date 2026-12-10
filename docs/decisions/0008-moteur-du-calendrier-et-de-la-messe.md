@@ -1400,6 +1400,11 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
     Chaque jour est expliqué dans `docs/fidelite.md` et noté dans `platformDependentDays` des nombres
     attendus. Sur l'autre plateforme, `--check` exclut ces jours seulement, avec un avertissement qui
     nomme la plateforme, et échoue sur tout autre écart.
+- Lot P02 : job écrit (`.github/workflows/ci.yml`). Il ne sauve pas la copie de DO (le job « Contenu »
+  le fait) ; il sauve l'oracle aussitôt calculé ; il écrit les empreintes de chaque sortie avec
+  `--check`, et celles de chaque unité (`oracle-line-fingerprints.json`, 1,6 Mo) seulement si la
+  comparaison échoue. `liturgie:mesurer` viendra avec son lot. Première exécution : **pas testée**
+  (rien n'est poussé depuis cette piste) ; la plateforme de référence notée est `win32-x64`.
 
 Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
 `contenu:…` créée en phase 1.
