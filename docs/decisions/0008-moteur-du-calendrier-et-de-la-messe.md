@@ -1940,6 +1940,18 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
   Mesuré dans le dépôt principal (Windows, 12 processus) : oracle sans cache en 225 s, 97 fichiers
   identiques à l'octet à ceux de la piste (manifeste compris), puis 0,4 s avec le cache ; `--check`
   à 0 sur la base de P04 (`07b7dc18…`), nombres mesurés égaux au fichier versionné ; `test:oracle` à 0.
+- Fusion des pistes « dates » et « registre » (10 décembre 2026). La piste « dates » (P07 et ses deux
+  corrections) est fusionnée par `git merge --no-ff` dans `feature/phase-2-moteur`, qui porte P08
+  (merge `8d34493`). Conflits de documentation seulement (`CHANGELOG.md`, `docs/architecture.md`,
+  README du moteur), résolus en gardant les deux côtés. Contrôles d'intégration (**vérifié**) :
+  - registre : `monthWeeksOctoberNovember`, ajoutée au registre par P07, manquait à
+    `decision-register.ts` ; le méta-test de fichiers échouait (3 tests). Entrée transcrite, comptes
+    des méta-tests passés à 55 entrées (commit `e4cb07d`) ;
+  - index du moteur : exports des dates et du registre dans des blocs distincts, sans doublon ;
+  - comparateur : le côté du moteur de P07 ne consulte aucune décision (traces vides) et compile avec
+    la trace de P08 (`outcomes`) ; deux passes à 0 écart, 27 décisions non mesurées ;
+  - `tools/reference/package.json` et le lockfile portaient le même ajout des deux côtés :
+    `npm install --offline` ne change rien, `npm ci --offline` passe. Rien à changer dans `ci.yml`.
 
 Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
 `contenu:…` créée en phase 1.
