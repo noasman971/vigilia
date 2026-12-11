@@ -1,6 +1,8 @@
 // Préface (lot P12) : chaîne de `prefatio` de DO (missa/propers.pl, l. 1088-1135), sous la politique de
 // fidélité. Les cinq points de décision de la préface ont leurs tests dans `test/rubric-decisions/`.
+// Relecture de P12, second tour : phrase de l'explication quand la section manque à Ordo/Prefationes.
 import { describe, expect, it } from 'vitest';
+import { getRuleCatalogueEntry } from '../../src/explanation/rule-catalogue.ts';
 import { officeHeaders } from '../support/liturgical-day.ts';
 import { planTestMass, readFirstMass } from '../support/mass-plan.ts';
 
@@ -77,5 +79,15 @@ describe('chaîne de la préface', () => {
     const mass = readFirstMass(planTestMass('2026-07-07', input));
     expect(mass.commune).toBe('Commune/C5');
     expect(mass.preface).toBe('Sanctis');
+  });
+
+  it('section absente de Ordo/Prefationes : clé nulle, phrase « aucune »', () => {
+    const planned = planTestMass('2026-07-07', sanctoral('07-07', FEAST, 'Prefatio=Inexistens'));
+    expect(readFirstMass(planned).preface).toBeNull();
+    const step = planned.steps.find((candidate) => candidate.ruleId === 'mass.preface');
+    const phrase = getRuleCatalogueEntry('mass.preface').summary.replace(/\{(\w+)\}/gu, (_, name: string) =>
+      String(step?.parameters[name]),
+    );
+    expect(phrase).toBe('Messe 1 : préface aucune (Inexistens absente).');
   });
 });

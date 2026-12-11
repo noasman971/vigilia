@@ -9,8 +9,10 @@
  * - `written-rubrics` : `writtenRubricsOption` partout où elle existe, `do` ailleurs ; elle sert à
  *   comparer.
  *
- * Réglage du couronnement (lot P12) : date et nom du pape régnant, lus par l'option `configured` de
- * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison. Le
+ * Réglage du couronnement (lot P12) : date et nom du pape régnant. La date est lue par l'option
+ * `configured` de `papalCoronationAnniversary` (CR n. 449, à vérifier) ; sans réglage, cette option omet
+ * l'oraison. Le nom sert sous chaque option, comme le réglage « Pope » de DO (relecture de P12, second
+ * tour) ; sans réglage, « N. ». Sa forme (accusatif de l'oraison, ablatif du canon) : lot P13. Le
  * 29 février est refusé (relecture de P12) : le Code ne dit pas où tombe l'anniversaire les années
  * communes ; question de rubriques non tranchée (`docs/messe.md`, « Couronnement »).
  */
@@ -39,7 +41,7 @@ export type EngineSettings = {
   readonly policy: RubricPolicyId;
   /** Option imposée par décision ; elle passe avant la politique. */
   readonly overrides: Readonly<Partial<Record<RubricDecisionId, string>>>;
-  /** Couronnement du pape régnant (option `configured` de `papalCoronationAnniversary`), s'il est donné. */
+  /** Couronnement du pape régnant (date : option `configured` ; nom : chaque option), s'il est donné. */
   readonly papalCoronation?: PapalCoronationSetting;
 };
 

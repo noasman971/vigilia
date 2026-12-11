@@ -438,7 +438,7 @@ const MASS_RULES = {
   'mass.coronation': {
     summary: 'Messe {mass} : oraison du couronnement {coronation}.',
     citations: cr('91', '363', '364', '449', '450'),
-    doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255')],
+    doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255, 814-831')],
     isDoOnly: false,
     decisionIds: ['papalCoronationAnniversary'],
   },

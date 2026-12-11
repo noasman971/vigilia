@@ -30,6 +30,28 @@ describe('prefaceFromCommemoration', () => {
     expect(readFirstMass(planTestMass('2020-07-16', INPUT, { policy: 'current' })).preface).toBe('Communis');
   });
 
+  it('préface de la mémoire absente de Ordo/Prefationes : clé nulle, trace « aucune »', () => {
+    const input = {
+      ...INPUT,
+      headers: [
+        ...INPUT.headers.filter((header) => header.file !== 'Sancti/07-16'),
+        ...officeHeaders(
+          'Sancti/07-16',
+          'Festum B. Mariæ Virginis fictum;;Simplex;;1.1;;vide C11',
+          'Gloria\nPrefatio=Inexistens=Commemoratione;',
+        ),
+      ],
+    };
+    const planned = planTestMass('2020-07-16', input);
+    expect(readFirstMass(planned).preface).toBeNull();
+    const outcomes = { do: 'aucune (Inexistens absente)', never: 'Communis' };
+    expect(describeMassDecision(planned, 'prefaceFromCommemoration')).toEqual([
+      { option: 'do', outcomes, optionsDisagree: true },
+    ]);
+    const step = planned.steps.find((candidate) => candidate.ruleId === 'mass.preface');
+    expect(step?.parameters).toEqual({ mass: 1, name: 'aucune (Inexistens absente)' });
+  });
+
   it('préface propre de la messe du jour : la mémoire n’est pas lue, non consultée', () => {
     const input = {
       ...INPUT,

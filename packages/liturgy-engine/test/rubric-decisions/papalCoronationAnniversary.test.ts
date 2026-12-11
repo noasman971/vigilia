@@ -1,9 +1,10 @@
 // Point de décision papalCoronationAnniversary (lecture provisoire `configured` ; CR n. 91, 449, 450) :
-// oraison du couronnement. Option do : chaque 18 mai, « N. », sans test du jour. Options écrites : à
-// toutes les messes sauf celles des défunts, omise un jour des n° 1, 2, 3 ou 8 du tableau n. 91, renvoyée
-// au premier jour suivant non empêché ; `may-18-with-impediments` garde le 18 mai et « N. »,
-// `configured` lit date et nom dans les réglages (omise sans eux). Consultée seulement si une option dit
-// l'oraison. En 2020-2050 : chaque 18 mai, et le 19 mai 2023, 2034, 2045 (Ascension le 18 ; mesuré).
+// oraison du couronnement. Option do : chaque 18 mai, sans test du jour. Options écrites : à toutes les
+// messes sauf celles des défunts, omise un jour des n° 1, 2, 3 ou 8 du tableau n. 91, renvoyée au premier
+// jour suivant non empêché ; `may-18-with-impediments` garde le 18 mai, `configured` lit la date dans les
+// réglages (omise sans eux). Nom du pape : celui du réglage sous chaque option (DO : réglage « Pope »),
+// « N. » sans lui (relecture de P12, second tour). Consultée seulement si une option dit l'oraison. En
+// 2020-2050 : chaque 18 mai, et le 19 mai 2023, 2034, 2045 (Ascension le 18 ; mesuré).
 import { describe, expect, it } from 'vitest';
 import { officeHeaders } from '../support/liturgical-day.ts';
 import { describeMassDecision, planTestMass, readFirstMass } from '../support/mass-plan.ts';
@@ -64,6 +65,26 @@ describe('papalCoronationAnniversary', () => {
         optionsDisagree: true,
       },
     ]);
+  });
+
+  it('nom du réglage sous chaque option, quelle que soit sa date (DO : réglage « Pope »)', () => {
+    const papalCoronation = { month: 3, day: 12, popeName: 'Pius' };
+    const input = {
+      headers: [...officeHeaders('Sancti/05-18', 'Festum fictum;;Duplex;;3')],
+      fixedEntries: INPUT.fixedEntries,
+    };
+    const planned = planTestMass('2026-05-18', input, { papalCoronation });
+    expect(readFirstMass(planned).coronation).toEqual({ popeName: 'Pius' });
+    expect(describeMassDecision(planned, 'papalCoronationAnniversary')).toEqual([
+      {
+        option: 'do',
+        outcomes: { do: 'dite (Pius)', 'may-18-with-impediments': 'dite (Pius)', configured: 'omise' },
+        optionsDisagree: true,
+      },
+    ]);
+    const overrides = { papalCoronationAnniversary: 'may-18-with-impediments' };
+    const may18 = planTestMass('2026-05-18', input, { overrides, papalCoronation });
+    expect(readFirstMass(may18).coronation).toEqual({ popeName: 'Pius' });
   });
 
   it('configured : date et nom du réglage ; messe des défunts exclue', () => {

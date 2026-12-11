@@ -177,6 +177,14 @@ function isPrefaceDecisionConsulted(
   return isFirstClassSundayFeast(formulary) && ownProper === null && reached.name === 'Trinitate';
 }
 
+/**
+ * Préface telle que l'explication la nomme : la section retenue, ou « aucune » si elle manque à
+ * `Ordo/Prefationes` (la clé vaut alors `null` ; relecture de P12, second tour).
+ */
+function describePreface(formulary: MassFormulary, name: string): string {
+  return hasPrefationesSection(formulary.input.data, name) ? name : `aucune (${name} absente)`;
+}
+
 /** Applique une décision de la préface : choix retenu et trace. */
 function decidePrefaceChoice(
   [id, other, flag]: PrefaceDecision,
@@ -192,7 +200,9 @@ function decidePrefaceChoice(
   });
   const outcomes = { do: () => evaluate(!otherValue), [other]: () => evaluate(otherValue) };
   const typed = outcomes as unknown as DecisionOutcomes<typeof id, ReturnType<typeof evaluate>>;
-  const decided = decideWithTrace(id, typed, formulary.input.decisions, (outcome) => outcome.name);
+  const decided = decideWithTrace(id, typed, formulary.input.decisions, (outcome) =>
+    describePreface(formulary, outcome.name),
+  );
   return { choices: { ...choices, [flag]: decided.value.value }, decision: decided.decision };
 }
 
@@ -210,10 +220,11 @@ export function selectPreface(formulary: MassFormulary): string | null {
     const decided = decidePrefaceChoice(entry, formulary, choices, added);
     choices = decided.choices;
     isDecided = true;
-    const name = selectPrefaceName(formulary, choices, added).name;
+    const name = describePreface(formulary, selectPrefaceName(formulary, choices, added).name);
     recordStep(recorder, 'mass.preface', { mass: formulary.massNumber, name }, decided.decision);
   }
   const { name } = selectPrefaceName(formulary, choices, added);
-  if (!isDecided) recordStep(recorder, 'mass.preface', { mass: formulary.massNumber, name });
+  const shown = describePreface(formulary, name);
+  if (!isDecided) recordStep(recorder, 'mass.preface', { mass: formulary.massNumber, name: shown });
   return hasPrefationesSection(formulary.input.data, name) ? name : null;
 }
