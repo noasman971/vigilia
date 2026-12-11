@@ -34,12 +34,16 @@ const database = openContentDatabase(PUBLIC_DATABASE_PATH);
 afterAll(() => database.close());
 const data = readCalendarData(database.rows);
 
-/** Décisions de la couleur (lot P14). */
+/** Décisions de la couleur (lot P14 ; quatre de plus à sa relecture). */
 const COLOR_DECISIONS: readonly RubricDecisionId[] = [
   'roseVestments',
   'dayColorSource',
+  'triduumOfficeColor',
+  'easterVigilMassColor',
+  'pentecostVigilOfficeColor',
   'sacredHeartColor',
   'dedicationFeasts',
+  'trinityAndCorpusChristiColor',
 ];
 
 const SETTINGS: readonly (readonly [string, EngineSettings])[] = [

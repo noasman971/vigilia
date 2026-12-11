@@ -42,10 +42,14 @@ describe('plages du temps (gagnant du temporal)', () => {
     ['Tempora/Adv1-0', '2026-11-29', 'violet', 'color.advent'],
     ['Tempora/Nat1-0', '2026-12-27', 'white', 'color.christmas-season'],
     ['Tempora/Nat02', '2027-01-02', 'white', 'color.christmas-season'],
+    ['Tempora/Nat2-0', '2026-01-04', 'white', 'color.christmas-season'],
     ['Tempora/Epi1-0', '2027-01-10', 'white', 'color.christmas-season'],
     ['Tempora/Epi1-5', '2027-01-13', 'white', 'color.christmas-season'],
     ['Tempora/Epi2-1', '2027-01-18', 'green', 'color.time-after-epiphany'],
     ['Tempora/Epi4-1', '2020-02-03', 'green', 'color.time-after-epiphany'],
+    ['Tempora/Epi4-0', '2024-11-03', 'green', 'color.time-after-pentecost'],
+    ['Tempora/Epi6-5', '2038-02-19', 'green', 'color.time-after-epiphany'],
+    ['Tempora/Epi3-2', '2035-10-30', 'green', 'color.time-after-pentecost'],
     ['Tempora/PentEpi4-0', '2043-11-01', 'green', 'color.time-after-pentecost'],
     ['Tempora/Quadp1-0', '2026-02-01', 'violet', 'color.septuagesima-and-lent'],
     ['Tempora/Quad1-2', '2049-03-09', 'violet', 'color.septuagesima-and-lent'],
@@ -56,9 +60,7 @@ describe('plages du temps (gagnant du temporal)', () => {
     ['Tempora/Pasc5-4', '2026-05-14', 'white', 'color.paschaltide'],
     ['Tempora/Pasc7-0', '2026-05-24', 'red', 'color.pentecost'],
     ['Tempora/Pasc7-6', '2026-05-30', 'red', 'color.pentecost'],
-    ['Tempora/Pent01-0r', '2026-05-31', 'white', 'color.lords-feast'],
     ['Tempora/Pent01-1', '2026-06-01', 'green', 'color.time-after-pentecost'],
-    ['Tempora/Pent01-4', '2026-06-04', 'white', 'color.lords-feast'],
     ['Tempora/Pent16-3', '2026-09-23', 'green', 'color.time-after-pentecost'],
   ])('%s, %s : %s (%s)', (file, date, color, ruleId) => {
     expect(colorOf(subject(file, date))).toEqual({ color, ruleId });
@@ -93,8 +95,8 @@ describe('plages du temps (gagnant du temporal)', () => {
 
 describe('sanctoral : exceptions, commun, temps de Noël', () => {
   it.each([
-    ['Sancti/12-25m2', null, '2026-12-25', 'white', 'color.lords-feast'],
-    ['Sancti/01-13', 'Sancti/01-06', '2026-01-13', 'white', 'color.lords-feast'],
+    ['Sancti/08-06', null, '2026-08-06', 'white', 'color.lords-feast'],
+    ['Sancti/10-DUr', null, '2026-10-25', 'white', 'color.lords-feast'],
     ['Sancti/09-14', 'Sancti/05-03', '2026-09-14', 'red', 'color.passion-feast'],
     ['Sancti/10-02', 'C4', '2026-10-02', 'white', 'color.angels'],
     ['Sancti/11-01', 'C3', '2026-11-01', 'white', 'color.all-saints'],
@@ -112,6 +114,10 @@ describe('sanctoral : exceptions, commun, temps de Noël', () => {
     ['Commune/C10b', null, '2026-01-03', 'white', 'color.blessed-virgin'],
     ['Sancti/01-01', 'Sancti/12-25', '2026-01-01', 'white', 'color.christmas-season'],
     ['Sancti/01-08', 'Sancti/01-06', '2026-01-08', 'white', 'color.christmas-season'],
+    ['Sancti/12-25m2', null, '2026-12-25', 'white', 'color.christmas-season'],
+    ['Sancti/01-06', null, '2026-01-06', 'white', 'color.christmas-season'],
+    ['Sancti/01-13', 'Sancti/01-06', '2026-01-13', 'white', 'color.christmas-season'],
+    ['Sancti/01-00', null, '2026-01-04', 'white', 'color.christmas-season'],
   ])('%s (commun %s), %s : %s (%s)', (file, commune, date, color, ruleId) => {
     expect(colorOf(subject(file, date, { commune }))).toEqual({ color, ruleId });
   });
@@ -138,8 +144,12 @@ describe('sanctoral : exceptions, commun, temps de Noël', () => {
     expect(readCommuneGenre(null)).toBeNull();
   });
 
-  it('table des exceptions : 25 fichiers, chacun avec une règle du catalogue qui cite le Code', () => {
-    expect(Object.keys(COLOR_EXCEPTIONS)).toHaveLength(25);
+  it('table des exceptions : 21 fichiers, chacun avec une règle du catalogue qui cite le Code', () => {
+    expect(Object.keys(COLOR_EXCEPTIONS)).toHaveLength(21);
+    // Fêtes du temps de Noël : temps de Noël (n. 119a), sans liste des fêtes du Seigneur.
+    for (const file of ['Sancti/12-25', 'Sancti/01-00', 'Sancti/01-06', 'Sancti/01-13']) {
+      expect(Object.hasOwn(COLOR_EXCEPTIONS, file), file).toBe(false);
+    }
     for (const [file, exception] of Object.entries(COLOR_EXCEPTIONS)) {
       expect(file).toMatch(/^Sancti\/\d\d-[\dA-Z]{2}[a-z]*$/u);
       expect(getRuleCatalogueEntry(exception.ruleId).isDoOnly, file).toBe(false);

@@ -241,12 +241,16 @@ const P12_DECISION_POINTS = [
   'massNumbersShown',
 ] as const;
 
-/** Points de décision écrits au lot P14 (couleur). */
+/** Points de décision écrits au lot P14 (couleur ; quatre de plus à sa relecture). */
 const P14_DECISION_POINTS = [
   'roseVestments',
   'dayColorSource',
+  'triduumOfficeColor',
+  'easterVigilMassColor',
+  'pentecostVigilOfficeColor',
   'sacredHeartColor',
   'dedicationFeasts',
+  'trinityAndCorpusChristiColor',
 ] as const;
 
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
@@ -263,8 +267,8 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 à P12 et P14, quarante-deux points de décision écrits : les 39 à disagreesOn non nul sont mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(55);
+  it('60 décisions ; aux lots P09 à P12 et P14, quarante-six points de décision écrits : les 43 à disagreesOn non nul sont mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(60);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
       [
@@ -293,7 +297,11 @@ describe('registre du moteur vu par la comparaison', () => {
         ...P12_DECISION_POINTS,
         'roseVestments',
         'dayColorSource',
+        'triduumOfficeColor',
+        'easterVigilMassColor',
+        'pentecostVigilOfficeColor',
         'dedicationFeasts',
+        'trinityAndCorpusChristiColor',
       ].sort(),
     );
     expect(measurement.unmeasured).toEqual([]);

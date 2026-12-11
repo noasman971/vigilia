@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 55 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 60 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -1610,7 +1610,6 @@ export const RUBRIC_DECISIONS = [
       { source: 'CR', number: '88' },
       { source: 'CR', number: '119b' },
       { source: 'CR', number: '122' },
-      { source: 'CR', number: '123' },
       { source: 'CR', number: '126' },
       { source: 'CR', number: '128b' },
       { source: 'CR', number: '130a' },
@@ -1628,7 +1627,6 @@ export const RUBRIC_DECISIONS = [
         rules: [
           { source: 'CR', number: '119b' },
           { source: 'CR', number: '122' },
-          { source: 'CR', number: '123' },
           { source: 'CR', number: '126' },
           { source: 'CR', number: '128b' },
           { source: 'CR', number: '130a' },
@@ -1639,7 +1637,7 @@ export const RUBRIC_DECISIONS = [
     },
     doOption: 'do',
     readingOfRubrics:
-      'Lecture littérale, office (Laudes) et messe chacun : office des Rogations blanc, leur messe violette (n. 88, 119b, 130a) ; office des Jeudi et Vendredi saints violet (n. 128b) ; office de la vigile de la Pentecôte blanc avant la messe, rouge depuis (n. 119b, 123) ; Rameaux, Vendredi saint, vigile pascale : couleurs par partie (n. 119b, 122, 126, 128b, 130c, 132a).',
+      'Lecture littérale, office (Laudes) et messe chacun : office des Rogations blanc, leur messe violette (n. 88, 119b, 130a) ; Rameaux, Vendredi saint, vigile pascale : couleurs par partie (n. 119b, 122, 126, 128b, 130c, 132a).',
     readingIsExplicit: true,
     writtenRubricsOption: 'office-and-mass',
     doSource: [
@@ -1648,16 +1646,124 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 170,
-      note: 'Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7), du Jeudi saint, du Vendredi saint et de la vigile de la Pentecôte ; messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré au lot P14).',
+      expectedCount: 108,
+      note: 'Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7) ; parties de la messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré à la relecture de P14).',
     },
     disagreesOn: {
       kind: 'measured',
-      expectedCount: 170,
-      note: 'Les jours consultés. Clé color : office 108 jours (Rogations 15 ; Jeudi saint, Vendredi saint, vigile de la Pentecôte : 31 chacun), messe 31 (Samedi saint) ; parties seules : Rameaux, Vendredi saint (mesuré au lot P14).',
+      expectedCount: 108,
+      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours ; les autres jours, les parties seules (non comparées : DO n’en a pas).',
     },
     examples: [],
     status: { state: 'provisional', option: 'office-and-mass' },
+  },
+  {
+    id: 'triduumOfficeColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question: 'Office des Jeudi et Vendredi saints : blanc et noir, couleurs du titre (DO), ou violet ?',
+    rules: [
+      { source: 'CR', number: '122' },
+      { source: 'CR', number: '128b' },
+      { source: 'CR', number: '132a' },
+    ],
+    options: {
+      do: { label: 'Couleur du titre : blanc le Jeudi saint, noir le Vendredi saint', rules: [] },
+      violet: { label: 'Violet', rules: [{ source: 'CR', number: '128b' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Violet de la Septuagésime à la vigile pascale (n. 128b), sauf les parties nommées : messes du Jeudi saint (n. 122), action liturgique du Vendredi saint jusqu’à la communion exclue (n. 132a). L’office n’en est pas : violet.',
+    readingIsExplicit: true,
+    writtenRubricsOption: 'violet',
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Office du Jeudi saint et du Vendredi saint (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Chaque jour consulté (clé color de l’office).',
+    },
+    examples: [],
+    status: { state: 'provisional', option: 'violet' },
+  },
+  {
+    id: 'easterVigilMassColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question: 'Messe de la vigile pascale : quelle couleur principale, violet (DO) ou blanc ?',
+    rules: [
+      { source: 'CR', number: '119b' },
+      { source: 'CR', number: '122' },
+      { source: 'CR', number: '128b' },
+    ],
+    options: {
+      do: { label: 'Violet, couleur du titre', rules: [] },
+      'paschal-white': { label: 'Blanc, couleur de la messe', rules: [{ source: 'CR', number: '119b' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Le Code donne une couleur par partie : violet aux rites d’avant la messe (n. 128b), blanc à l’Exsultet et aux promesses du baptême (n. 122), blanc depuis la messe (n. 119b). Il ne donne pas de couleur unique à l’ensemble : la couleur principale est une lecture. Les parties relèvent de dayColorSource.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Messe du Samedi saint (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté (clé mass.1.color).',
+    },
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'pentecostVigilOfficeColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question:
+      'Office de la vigile de la Pentecôte : rouge, couleur du titre (DO), ou blanc avant la messe et rouge depuis ?',
+    rules: [
+      { source: 'CR', number: '119b' },
+      { source: 'CR', number: '123' },
+    ],
+    options: {
+      do: { label: 'Rouge, couleur du titre', rules: [] },
+      'white-until-mass': {
+        label: 'Blanc avant la messe, rouge depuis ; office du jour (Laudes) blanc',
+        rules: [
+          { source: 'CR', number: '119b' },
+          { source: 'CR', number: '123' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Le blanc du temps pascal va jusqu’à la messe de la vigile de la Pentecôte exclue (n. 119b) ; le rouge commence à cette messe (n. 123). Les heures dites avant la messe, dont Laudes, sont blanches ; les suivantes, rouges.',
+    readingIsExplicit: true,
+    writtenRubricsOption: 'white-until-mass',
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Office de la vigile de la Pentecôte (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté (clé color de l’office).',
+    },
+    examples: [],
+    status: { state: 'provisional', option: 'white-until-mass' },
   },
   {
     id: 'sacredHeartColor',
@@ -1719,6 +1825,36 @@ export const RUBRIC_DECISIONS = [
     },
     examples: [],
     status: { state: 'provisional', option: 'all-dedications' },
+  },
+  {
+    id: 'trinityAndCorpusChristiColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question: 'Sainte Trinité et Fête-Dieu : leur blanc vient-il de n. 120a (fêtes du Seigneur) ?',
+    rules: [{ source: 'CR', number: '120a' }],
+    options: {
+      do: { label: 'Marques de DO (aucune) : couleur du titre', rules: [] },
+      'lords-feast': { label: 'Fêtes du Seigneur', rules: [{ source: 'CR', number: '120a' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Blanc aux fêtes du Seigneur, sauf celles de la Passion (n. 120a). Le Code ne donne pas la liste de ces fêtes (lordsFeastsList). Aucune autre règle du Code ne donne la couleur de ces deux jours. Blanc sous les deux options.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Tempora/Pent01-0r et Pent01-4 gagnants, office ou messe (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Chaque jour consulté : blanc sous les deux options, seule la règle citée change.',
+    },
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'nonRubrica1960Condition',
@@ -1989,6 +2125,39 @@ export const RUBRIC_DECISIONS = [
     disagreesOn: null,
     examples: [],
     status: { state: 'provisional', option: 'privileged-only' },
+  },
+  {
+    id: 'litaniesProcession',
+    kind: 'disagreement',
+    phase: 'out-of-phase',
+    group: 'out-of-phase',
+    question:
+      'Litanies majeures et mineures : montrer la procession et la messe des Rogations qui la suit, violettes, quand une autre messe est celle du jour ?',
+    rules: [
+      { source: 'CR', number: '81' },
+      { source: 'CR', number: '82' },
+      { source: 'CR', number: '86' },
+      { source: 'CR', number: '88' },
+      { source: 'CR', number: '89' },
+      { source: 'CR', number: '130a' },
+    ],
+    options: {
+      do: { label: 'Messes du jour seulement, sans procession', rules: [] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'La procession et la messe des litanies sont violettes (n. 130a). La procession se tient selon les lieux, au jugement de l’Ordinaire (n. 82, 89) ; la messe des Rogations se dit après elle (n. 86, 89). Rien des litanies à l’office (n. 81, 88). Lecture à établir quand processions et messes de plus seront modélisées.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: null,
+      note: '25 avril (mardi de Pâques si les litanies sont transférées, n. 80) ; lundi, mardi et mercredi des Rogations.',
+    },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'condition196WithoutSubject',

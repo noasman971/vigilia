@@ -31,16 +31,15 @@ const violet = (ruleId: TableColorRuleId): TableColor => ({ color: 'violet', rul
 /**
  * Fêtes du calendrier de 1960 sans commun, ou dont le commun donnerait une autre couleur ou une autre
  * règle (relevé du 11 décembre 2026 : toutes les entrées de `calendar_entries` et leur `[Rank]`, office
- * et messe). Clé : fichier sans suffixe de messe (`m1` à `m3`).
+ * et messe). Clé : fichier sans suffixe de messe (`m1` à `m3`). Les fêtes du temps de Noël (`12-25`,
+ * `01-06`, `01-13` ; le Saint Nom est `Tempora/Nat2-0` en 1960) n'y sont pas : le temps de Noël
+ * (n. 119a) leur donne le blanc, sans supposer de liste des fêtes du Seigneur (relecture de P14).
  */
 export const COLOR_EXCEPTIONS: Readonly<Record<string, TableColor>> = {
-  // Fêtes du Seigneur (n. 120a).
-  'Sancti/01-00': white('color.lords-feast'),
-  'Sancti/01-06': white('color.lords-feast'),
-  'Sancti/01-13': white('color.lords-feast'),
+  // Fêtes du Seigneur (n. 120a), marquées « Festum Domini » par DO à l'office et à la messe
+  // (`10-DUr` hérite de `10-DU`) : fêtes du Seigneur sous les deux options de lordsFeastsList.
   'Sancti/08-06': white('color.lords-feast'),
   'Sancti/10-DUr': white('color.lords-feast'),
-  'Sancti/12-25': white('color.lords-feast'),
   // Mystères et instruments de la Passion (n. 124a).
   'Sancti/07-01': red('color.passion-feast'),
   'Sancti/09-14': red('color.passion-feast'),

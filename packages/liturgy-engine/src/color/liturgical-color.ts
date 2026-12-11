@@ -1,21 +1,23 @@
 /**
  * Couleur liturgique de l'office et de chaque messe (lot P14 ; ADR 0008, sections 3.5 et 6.5 ;
  * `docs/calendrier.md`, « Couleur liturgique ») : plages du temps, puis table des exceptions du
- * sanctoral, puis commun → genre → couleur (CR n. 117-132, à vérifier), et quatre points de décision
- * (`roseVestments`, `dayColorSource`, `sacredHeartColor`, `dedicationFeasts`).
+ * sanctoral, puis commun → genre → couleur (CR n. 117-132, à vérifier), et huit points de décision
+ * (`roseVestments`, `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`,
+ * `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor`).
  *
  * Écrite d'après le Code. Divinum Officium tire sa couleur du titre du gagnant (`Main` l. 26-58) ;
- * aucune de ses lignes n'est portée. L'option `do` de `dayColorSource` rend sa couleur, sans parties,
- * les jours où elle s'écarte de la lecture littérale (règle propre à DO).
+ * aucune de ses lignes n'est portée. L'option `do` de ces décisions rend sa couleur, sans parties,
+ * les jours où elle s'écarte de la lecture du Code (règle propre à DO).
  */
 import type { FileId } from '@vigilia/content-schema';
-import { confirmWithTrace, decideWithTrace } from '../calendar/calendar-decisions.ts';
+import { confirmWithTrace, decideWithTrace, type DecidedValue } from '../calendar/calendar-decisions.ts';
 import type { DayInDomain } from '../compute-day.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
 import { matchesRule, type RuleLines } from '../data/rule-lines.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { RuleId } from '../explanation/rule-catalogue.ts';
-import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
+import type { DecisionContext, DecisionOutcomes } from '../rubric-decisions/apply-decision.ts';
+import type { RubricDecisionId } from '../rubric-decisions/decision-register.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { COLOR_EXCEPTIONS, readCommuneGenre } from './color-exceptions.ts';
 
@@ -75,13 +77,22 @@ export type ColorSubject = {
   readonly monthWeek: string | null;
 };
 
-/** Choix avant les décisions : couleur fixe, ou point de décision à consulter. */
+/**
+ * Choix avant les décisions : couleur fixe, ou point de décision à consulter. `day-source` :
+ * `dayColorSource` (office des Rogations ; parties des Rameaux et du Vendredi saint) ;
+ * `triduum-office` : `triduumOfficeColor` ; `easter-vigil-mass` : `easterVigilMassColor` (couleur
+ * principale) et `dayColorSource` (parties).
+ */
 type ColorChoice =
   | { readonly kind: 'fixed'; readonly assignment: ColorAssignment }
   | { readonly kind: 'rose-sunday' }
   | { readonly kind: 'sacred-heart' }
   | { readonly kind: 'dedication' }
-  | { readonly kind: 'day-source'; readonly titleColor: LiturgicalColor; readonly rubrics: ColorAssignment };
+  | { readonly kind: 'trinity-or-corpus-christi' }
+  | { readonly kind: 'day-source'; readonly titleColor: LiturgicalColor; readonly rubrics: ColorAssignment }
+  | { readonly kind: 'triduum-office'; readonly titleColor: LiturgicalColor }
+  | { readonly kind: 'pentecost-vigil-office' }
+  | { readonly kind: 'easter-vigil-mass' };
 
 const assign = (
   color: LiturgicalColor,
@@ -106,6 +117,7 @@ const daySource = (titleColor: LiturgicalColor, rubrics: ColorAssignment): Color
 const ROSE_SUNDAY: ColorChoice = { kind: 'rose-sunday' };
 const LENT = fixed('violet', 'color.septuagesima-and-lent');
 const LENT_OFFICE = assign('violet', 'color.septuagesima-and-lent');
+const triduumOffice = (titleColor: LiturgicalColor): ColorChoice => ({ kind: 'triduum-office', titleColor });
 
 /** Jour du temporal lu dans le nom du fichier (`Tempora/Quad6-4rm1` : `Quad`, 6, 4). */
 type TemporalDay = { readonly season: string; readonly week: number; readonly day: number | null };
@@ -128,13 +140,25 @@ function isChristmasSeason(date: CivilDate): boolean {
   return (date.month === 12 && date.day >= 25) || (date.month === 1 && date.day <= 13);
 }
 
-/** Vigile pascale sous `office-and-mass` (n. 119b, 122, 128b). */
-const EASTER_VIGIL = assign('white', 'color.easter-vigil', [
+/**
+ * Semaines après l'Épiphanie (`Tempora/Epi…`) : temps de Noël jusqu'au 13 janvier (n. 119a), puis
+ * vert jusqu'à la Septuagésime (n. 127a). En octobre et en novembre, l'office reprend ces semaines
+ * (dimanches et féries reportés ; la messe lit `PentEpi…`) : temps après la Pentecôte (n. 127b).
+ */
+function selectEpiphanyWeekColor(date: CivilDate): ColorChoice {
+  if (isChristmasSeason(date)) return fixed('white', 'color.christmas-season');
+  return date.month <= 2
+    ? fixed('green', 'color.time-after-epiphany')
+    : fixed('green', 'color.time-after-pentecost');
+}
+
+/** Parties de la vigile pascale sous `office-and-mass` de `dayColorSource` (n. 119b, 122, 128b). */
+const EASTER_VIGIL_PARTS: readonly ColorPart[] = [
   part('rites-before-mass', 'violet', 'color.septuagesima-and-lent'),
   part('exsultet', 'white', 'color.easter-vigil'),
   part('baptismal-promises', 'white', 'color.easter-vigil'),
   part('mass', 'white', 'color.paschaltide'),
-]);
+];
 
 /** Semaine sainte, par jour : office (`false`) ou messe (`true`). */
 const HOLY_WEEK: Readonly<Record<number, (isMass: boolean) => ColorChoice>> = {
@@ -148,7 +172,7 @@ const HOLY_WEEK: Readonly<Record<number, (isMass: boolean) => ColorChoice>> = {
           ]),
         )
       : LENT,
-  4: (isMass) => (isMass ? fixed('white', 'color.holy-thursday') : daySource('white', LENT_OFFICE)),
+  4: (isMass) => (isMass ? fixed('white', 'color.holy-thursday') : triduumOffice('white')),
   5: (isMass) =>
     isMass
       ? daySource(
@@ -158,8 +182,8 @@ const HOLY_WEEK: Readonly<Record<number, (isMass: boolean) => ColorChoice>> = {
             part('communion', 'violet', 'color.good-friday'),
           ]),
         )
-      : daySource('black', LENT_OFFICE),
-  6: (isMass) => (isMass ? daySource('violet', EASTER_VIGIL) : LENT),
+      : triduumOffice('black'),
+  6: (isMass) => (isMass ? { kind: 'easter-vigil-mass' } : LENT),
 };
 
 function selectLentColor(day: TemporalDay, subject: ColorSubject): ColorChoice {
@@ -168,7 +192,7 @@ function selectLentColor(day: TemporalDay, subject: ColorSubject): ColorChoice {
   return holyWeekDay === undefined ? LENT : holyWeekDay(subject.massNumber !== null);
 }
 
-/** Vigile de la Pentecôte sous `office-and-mass`, à l'office (n. 119b, 123). */
+/** Vigile de la Pentecôte, à l'office, sous `white-until-mass` de `pentecostVigilOfficeColor` (n. 119b, 123). */
 const PENTECOST_VIGIL_OFFICE = assign('white', 'color.pentecost-vigil-office', [
   part('hours-before-mass', 'white', 'color.paschaltide'),
   part('hours-from-mass', 'red', 'color.pentecost'),
@@ -181,13 +205,12 @@ function selectPaschaltideColor(day: TemporalDay, subject: ColorSubject): ColorC
       ? fixed('violet', 'color.rogation-mass')
       : daySource('violet', assign('white', 'color.paschaltide'));
   }
-  if (isDay(day, 6, 6))
-    return isMass ? fixed('red', 'color.pentecost') : daySource('red', PENTECOST_VIGIL_OFFICE);
+  if (isDay(day, 6, 6)) return isMass ? fixed('red', 'color.pentecost') : { kind: 'pentecost-vigil-office' };
   return day.week === 7 ? fixed('red', 'color.pentecost') : fixed('white', 'color.paschaltide');
 }
 
 function selectTimeAfterPentecostColor(day: TemporalDay, subject: ColorSubject): ColorChoice {
-  if (isDay(day, 1, 0) || isDay(day, 1, 4)) return fixed('white', 'color.lords-feast');
+  if (isDay(day, 1, 0) || isDay(day, 1, 4)) return { kind: 'trinity-or-corpus-christi' };
   if (isDay(day, 2, 5)) return { kind: 'sacred-heart' };
   const isEmberDay = subject.monthWeek !== null && SEPTEMBER_EMBER_DAY_PATTERN.test(subject.monthWeek);
   return isEmberDay
@@ -199,10 +222,7 @@ function selectTimeAfterPentecostColor(day: TemporalDay, subject: ColorSubject):
 const SEASON_RULES: Readonly<Record<string, (day: TemporalDay, subject: ColorSubject) => ColorChoice>> = {
   Adv: (day) => (isDay(day, 3, 0) ? ROSE_SUNDAY : fixed('violet', 'color.advent')),
   Nat: () => fixed('white', 'color.christmas-season'),
-  Epi: (_, subject) =>
-    isChristmasSeason(subject.date)
-      ? fixed('white', 'color.christmas-season')
-      : fixed('green', 'color.time-after-epiphany'),
+  Epi: (_, subject) => selectEpiphanyWeekColor(subject.date),
   PentEpi: () => fixed('green', 'color.time-after-pentecost'),
   Quadp: () => LENT,
   Quad: selectLentColor,
@@ -259,9 +279,13 @@ export function describeColorAssignment(assignment: ColorAssignment): string {
     permittedColor === null
       ? COLOR_LABELS[color]
       : `${COLOR_LABELS[color]} ou ${COLOR_LABELS[permittedColor]}`;
-  if (parts.length === 0) return base;
-  const described = parts.map((item) => `${PART_LABELS[item.part]} : ${COLOR_LABELS[item.color]}`);
-  return `${base} (${described.join(' ; ')})`;
+  return parts.length === 0 ? base : `${base} (${describeColorParts(parts)})`;
+}
+
+/** Parties en français (« rites avant la messe : violet ; Exsultet : blanc »), ou « sans parties ». */
+function describeColorParts(parts: readonly ColorPart[]): string {
+  if (parts.length === 0) return 'sans parties';
+  return parts.map((item) => `${PART_LABELS[item.part]} : ${COLOR_LABELS[item.color]}`).join(' ; ');
 }
 
 /**
@@ -274,8 +298,22 @@ export function formatVestmentColor(assignment: ColorAssignment | null): string 
   return permittedColor === null ? color : `${color}-or-${permittedColor}`;
 }
 
-/** Couleur décidée, et trace de la décision consultée. */
+/** Couleur décidée, et trace de la décision que porte l'étape. */
 type ResolvedColor = { readonly assignment: ColorAssignment; readonly decision: AppliedDecision | null };
+
+const toResolvedColor = (decided: DecidedValue<ColorAssignment>): ResolvedColor => ({
+  assignment: decided.value,
+  decision: decided.decision,
+});
+
+/** Point de décision dont chaque issue est une couleur (décrite par `describeColorAssignment`). */
+function decideColor<Id extends RubricDecisionId>(
+  id: Id,
+  outcomes: DecisionOutcomes<Id, ColorAssignment>,
+  context: DecisionContext,
+): ResolvedColor {
+  return toResolvedColor(decideWithTrace(id, outcomes, context, describeColorAssignment));
+}
 
 function decideRoseVestments(context: DecisionContext): ResolvedColor {
   const outcomes = {
@@ -285,26 +323,36 @@ function decideRoseVestments(context: DecisionContext): ResolvedColor {
       permittedColor: 'rose',
     }),
   };
-  const decided = decideWithTrace('roseVestments', outcomes, context, describeColorAssignment);
-  return { assignment: decided.value, decision: decided.decision };
+  return decideColor('roseVestments', outcomes, context);
 }
 
 function confirmSacredHeart(context: DecisionContext): ResolvedColor {
   const white = assign('white', 'color.lords-feast');
-  const decided = confirmWithTrace('sacredHeartColor', white, context, describeColorAssignment);
-  return { assignment: decided.value, decision: decided.decision };
+  return toResolvedColor(confirmWithTrace('sacredHeartColor', white, context, describeColorAssignment));
 }
 
 const LORDS_FEAST_PATTERN = /Festum Domini/iu;
+const describeFeastClass = (isLordsFeast: boolean) => (isLordsFeast ? 'fête du Seigneur' : 'autre fête');
+
+/** Blanc : fête du Seigneur (n. 120a), sinon couleur du titre de DO (règle propre à DO). */
+function toLordsFeastColor(decided: DecidedValue<boolean>): ResolvedColor {
+  const ruleId = decided.value ? 'color.lords-feast' : 'color.divinum-officium-title';
+  return { assignment: assign('white', ruleId), decision: decided.decision };
+}
 
 /** Dédicace : fête du Seigneur (n. 120a), ou, non marquée sous `do`, couleur du titre de DO. */
 function decideDedication(rule: RuleLines, context: DecisionContext): ResolvedColor {
   const isMarked = matchesRule(rule, LORDS_FEAST_PATTERN);
   const outcomes = { do: () => isMarked, 'all-dedications': () => true };
-  const describe = (isLordsFeast: boolean) => (isLordsFeast ? 'fête du Seigneur' : 'autre fête');
-  const decided = decideWithTrace('dedicationFeasts', outcomes, context, describe);
-  const ruleId = decided.value ? 'color.lords-feast' : 'color.divinum-officium-title';
-  return { assignment: assign('white', ruleId), decision: decided.decision };
+  return toLordsFeastColor(decideWithTrace('dedicationFeasts', outcomes, context, describeFeastClass));
+}
+
+/** Trinité, Fête-Dieu : marque de DO (aucune au calendrier de 1960), ou fête du Seigneur (n. 120a). */
+function decideTrinityOrCorpusChristi(rule: RuleLines, context: DecisionContext): ResolvedColor {
+  const isMarked = matchesRule(rule, LORDS_FEAST_PATTERN);
+  const outcomes = { do: () => isMarked, 'lords-feast': () => true };
+  const decided = decideWithTrace('trinityAndCorpusChristiColor', outcomes, context, describeFeastClass);
+  return toLordsFeastColor(decided);
 }
 
 function decideDayColorSource(
@@ -315,8 +363,42 @@ function decideDayColorSource(
     do: () => assign(choice.titleColor, 'color.divinum-officium-title'),
     'office-and-mass': () => choice.rubrics,
   };
-  const decided = decideWithTrace('dayColorSource', outcomes, context, describeColorAssignment);
-  return { assignment: decided.value, decision: decided.decision };
+  return decideColor('dayColorSource', outcomes, context);
+}
+
+/** Office des Jeudi et Vendredi saints : couleur du titre de DO, ou violet (n. 128b). */
+function decideTriduumOffice(titleColor: LiturgicalColor, context: DecisionContext): ResolvedColor {
+  const outcomes = {
+    do: () => assign(titleColor, 'color.divinum-officium-title'),
+    violet: () => LENT_OFFICE,
+  };
+  return decideColor('triduumOfficeColor', outcomes, context);
+}
+
+/** Office de la vigile de la Pentecôte : rouge (DO), ou blanc avant la messe, rouge depuis. */
+function decidePentecostVigilOffice(context: DecisionContext): ResolvedColor {
+  const outcomes = {
+    do: () => assign('red', 'color.divinum-officium-title'),
+    'white-until-mass': () => PENTECOST_VIGIL_OFFICE,
+  };
+  return decideColor('pentecostVigilOfficeColor', outcomes, context);
+}
+
+/**
+ * Messe de la vigile pascale : couleur principale (`easterVigilMassColor`, portée par l'étape) et
+ * parties (`dayColorSource`, au carnet seulement).
+ */
+function decideEasterVigilMass(context: DecisionContext): ResolvedColor {
+  const mainOutcomes = {
+    do: (): LiturgicalColor => 'violet',
+    'paschal-white': (): LiturgicalColor => 'white',
+  };
+  const describeMain = (color: LiturgicalColor) => COLOR_LABELS[color];
+  const main = decideWithTrace('easterVigilMassColor', mainOutcomes, context, describeMain);
+  const partOutcomes = { do: (): readonly ColorPart[] => [], 'office-and-mass': () => EASTER_VIGIL_PARTS };
+  const parts = decideWithTrace('dayColorSource', partOutcomes, context, describeColorParts);
+  const ruleId = main.value === 'white' ? 'color.easter-vigil' : 'color.divinum-officium-title';
+  return { assignment: assign(main.value, ruleId, parts.value), decision: main.decision };
 }
 
 function resolveChoice(choice: ColorChoice, subject: ColorSubject, context: DecisionContext): ResolvedColor {
@@ -329,8 +411,16 @@ function resolveChoice(choice: ColorChoice, subject: ColorSubject, context: Deci
       return confirmSacredHeart(context);
     case 'dedication':
       return decideDedication(subject.rule, context);
+    case 'trinity-or-corpus-christi':
+      return decideTrinityOrCorpusChristi(subject.rule, context);
     case 'day-source':
       return decideDayColorSource(choice, context);
+    case 'triduum-office':
+      return decideTriduumOffice(choice.titleColor, context);
+    case 'pentecost-vigil-office':
+      return decidePentecostVigilOffice(context);
+    case 'easter-vigil-mass':
+      return decideEasterVigilMass(context);
   }
 }
 

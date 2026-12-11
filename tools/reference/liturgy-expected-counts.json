@@ -188,11 +188,15 @@
       "attributedDifferences": 0
     },
     "dayColorSource": {
-      "optionsDisagreeDays": 170,
-      "attributedDifferences": 140
+      "optionsDisagreeDays": 108,
+      "attributedDifferences": 46
     },
     "dedicationFeasts": {
       "optionsDisagreeDays": 27,
+      "attributedDifferences": 0
+    },
+    "easterVigilMassColor": {
+      "optionsDisagreeDays": 31,
       "attributedDifferences": 0
     },
     "firstClassFeastOnSundayPreface": {
@@ -235,6 +239,10 @@
       "optionsDisagreeDays": 31,
       "attributedDifferences": 0
     },
+    "pentecostVigilOfficeColor": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 32
+    },
     "prefaceFromCommemoration": {
       "optionsDisagreeDays": 56,
       "attributedDifferences": 64
@@ -257,6 +265,14 @@
     },
     "seasonCommemoration": {
       "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "triduumOfficeColor": {
+      "optionsDisagreeDays": 62,
+      "attributedDifferences": 62
+    },
+    "trinityAndCorpusChristiColor": {
+      "optionsDisagreeDays": 62,
       "attributedDifferences": 0
     }
   },

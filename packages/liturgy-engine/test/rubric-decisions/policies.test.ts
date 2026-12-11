@@ -38,6 +38,8 @@ const CURRENT_OPTIONS_OTHER_THAN_DO = {
   prefaceFromCommemoration: 'never',
   roseVestments: 'violet-or-rose',
   dayColorSource: 'office-and-mass',
+  triduumOfficeColor: 'violet',
+  pentecostVigilOfficeColor: 'white-until-mass',
   dedicationFeasts: 'all-dedications',
   sungMassCommemorations: 'privileged-only',
 };
@@ -69,7 +71,7 @@ describe('politiques', () => {
     }
   });
 
-  it('réglages courants autres que do : les 17 de l’ADR 0008, section 7.6', () => {
+  it('réglages courants autres que do : les 19 de l’ADR 0008, section 7.6', () => {
     const current = Object.fromEntries(
       DECISIONS.map((decision) => [decision.id, describeCurrentOption(decision)]).filter(
         ([, option]) => option !== 'do',

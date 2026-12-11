@@ -475,14 +475,14 @@ const COLOR_RULES = {
   'color.easter-vigil': colorRule(
     'vigile pascale : messe, Exsultet et promesses du baptême en blanc, rites d’avant la messe en violet',
     ['119b', '122', '128b'],
-    ['dayColorSource'],
+    ['easterVigilMassColor'],
   ),
   'color.holy-thursday': colorRule('messes du Jeudi saint', ['122']),
   'color.pentecost': colorRule('de la messe de la vigile de la Pentecôte à None du samedi suivant', ['123']),
   'color.pentecost-vigil-office': colorRule(
     'vigile de la Pentecôte : blanc avant la messe, rouge depuis la messe',
     ['119b', '123'],
-    ['dayColorSource'],
+    ['pentecostVigilOfficeColor'],
   ),
   'color.palm-sunday': colorRule(
     'Rameaux : bénédiction et procession en rouge, messe en violet',
@@ -501,12 +501,16 @@ const COLOR_RULES = {
   'color.septuagesima-and-lent': colorRule(
     'de la Septuagésime à la vigile pascale',
     ['128b'],
-    ['dayColorSource'],
+    ['triduumOfficeColor'],
   ),
   'color.september-ember-days': colorRule('Quatre-Temps de septembre', ['128c']),
   'color.vigil': colorRule('vigile de IIe ou IIIe classe hors du temps pascal', ['128d']),
   'color.rose-sundays': colorRule('dimanche Gaudete ou Lætare', ['131'], ['roseVestments']),
-  'color.lords-feast': colorRule('fête du Seigneur', ['120a'], ['sacredHeartColor', 'dedicationFeasts']),
+  'color.lords-feast': colorRule(
+    'fête du Seigneur',
+    ['120a'],
+    ['sacredHeartColor', 'dedicationFeasts', 'trinityAndCorpusChristiColor'],
+  ),
   'color.blessed-virgin': colorRule('fête de la Vierge Marie', ['120b']),
   'color.angels': colorRule('fête des anges', ['120c']),
   'color.all-saints': colorRule('Toussaint', ['120d']),
@@ -520,11 +524,18 @@ const COLOR_RULES = {
   'color.martyrs': colorRule('martyr', ['124e']),
   'color.dead': colorRule('défunts', ['132b']),
   'color.divinum-officium-title': {
-    summary: 'Couleur de {target} : {color}, tirée du titre du gagnant comme DO (une couleur, sans parties).',
+    summary: 'Couleur de {target} : {color} ; couleur principale tirée du titre du gagnant, comme DO.',
     citations: [],
     doSource: [...MAIN_COLOR, { file: 'web/cgi-bin/horas/kalendar/ordo.pl', lines: 'l. 22-31' }],
     isDoOnly: true,
-    decisionIds: ['dayColorSource', 'dedicationFeasts'],
+    decisionIds: [
+      'dayColorSource',
+      'triduumOfficeColor',
+      'easterVigilMassColor',
+      'pentecostVigilOfficeColor',
+      'dedicationFeasts',
+      'trinityAndCorpusChristiColor',
+    ],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
