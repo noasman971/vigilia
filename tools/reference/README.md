@@ -467,10 +467,13 @@ réglages des autres décisions changent le chemin du calcul) ; des jours diffé
 un avertissement. Un nombre mesuré qui diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
 `docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`.
 Ce méta-test exige aussi, depuis le lot P15 : le fichier des exemples avec la base
-(`packages/liturgy-cli/test-content/rubric-decisions.test.ts`), un exemple de chaque désaccord de la
-phase 2, chaque option nommée dans le test sans base de son entrée, `decisionDisagreements` égal aux
-entrées à point écrit et à `disagreesOn` non nul (aucune « non mesurée »), chaque nombre du registre
-égal au sien, et une section par entrée dans `docs/validation-des-rubriques.md`.
+(`packages/liturgy-cli/test-content/rubric-decisions.test.ts`), un exemple de chaque entrée de la
+phase 2 à deux options ou plus, chaque option exercée par le test sans base de son entrée (imposée,
+trace attendue, ou prise par sa politique ; son seul nom ne suffit pas depuis la relecture du lot),
+`decisionDisagreements` égal aux entrées à point écrit et à `disagreesOn` non nul (aucune « non
+mesurée »), chaque nombre du registre égal au sien, et une section par entrée dans
+`docs/validation-des-rubriques.md`, qui reprend les champs et les notes du registre, avec une vue
+d'ensemble aux jours du registre et aux écarts attribués de la comparaison.
 `impact-report.ts` : unités où une variante change la valeur de `current`, et jours touchés
 (schéma 2 depuis le lot P15 : `dates`, fichier nommé avec l'option).
 `check-transfer-tables.ts` : lit les 70 tables et les confronte aux tables que le moteur calcule

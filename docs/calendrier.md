@@ -1094,9 +1094,11 @@ est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts lis
 
 - **lecture explicite** (29 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
   valider par le propriétaire**, point par point, jamais en bloc. 19 entrées sont réglées sur une autre
-  option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
-  `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne
-  change que la règle citée (blanc sous les deux options ; lot P14). Pour 10 entrées, la lecture écrite
+  option que `do` ; cinq d'entre elles ne changent aucun jour de 2020-2050 (impact mesuré au lot
+  P15) : `ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée),
+  `sungMassCommemorations` (hors phase), `commemorationOrder` et `massCommemorationLimitChoice`
+  (options aux mêmes issues) ; `dedicationFeasts` ne change que la règle citée (blanc sous les deux
+  options ; lot P14). Pour 10 entrées, la lecture écrite
   dit la même chose que DO ;
 - **lecture non explicite** (33 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**. Les 21 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :

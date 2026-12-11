@@ -41,9 +41,11 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 29 entrées `provisional` (19 réglées sur une autre option que `do`, 10 sur `do`
-parce que le Code y dit la même chose que DO), 33 `pending`, aucune `decided`. Parmi les 19, trois
-ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
-`commemorationCountLowerClasses` (0 jour, mesuré) et `sungMassCommemorations` (messe basse seulement) ;
+parce que le Code y dit la même chose que DO), 33 `pending`, aucune `decided`. Parmi les 19, cinq
+ne changent aucun jour de 2020-2050 (impact mesuré au lot P15 ; « trois » avant sa relecture) :
+`ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée, 0 jour),
+`sungMassCommemorations` (hors phase : messe basse seulement), `commemorationOrder` et
+`massCommemorationLimitChoice` (consultées, options aux mêmes issues : 0 jour de divergence) ;
 `dedicationFeasts` ne change que la règle citée, pas la couleur (27 jours, mesuré au lot P14).
 
 Questions ouvertes (`pending`) : chacune des 21 de la phase 2 a une recommandation, écrite dans ses
@@ -177,11 +179,20 @@ hors Git : `.cache/reference/liturgy/impact/impact-<id>-<option>.json`. Détail,
 
 Politique `written-rubrics` : 0 jour changé face à `current` (elles se confondent tant
 qu’aucune entrée n’est décidée : les lectures écrites sont déjà les réglages courants, `do` ailleurs).
-11 des 35 options ne changent aucun jour de 2020-2050 : entrées latentes, options aux mêmes issues, ou
-changement que la comparaison ne voit pas (règle citée, parties de la couleur, messe montrée d’abord ;
-remarque de chaque entrée au dossier). L’impact isole une option ; les écarts attribués, comptés par
-jour, en diffèrent (aucun pour une entrée réglée sur `do` ; `decisionDisagreements` de
-`tools/reference/liturgy-expected-counts.json`, repris au dossier).
+11 des 35 options ne changent aucun jour de 2020-2050 : quatre ne sont jamais en cause
+(`ascensionVigilMassRank`, `coronationOnMissionSunday`, latentes ; `commemorationCountLowerClasses`,
+`lordsFeastsList`, jamais consultées), trois ont des options aux mêmes issues les jours consultés
+(`seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`), quatre changent
+ce que la comparaison ne voit pas (règle citée : `sacredHeartColor`, `dedicationFeasts`,
+`trinityAndCorpusChristiColor` ; messe montrée d’abord : `massNumbersShown`) ; remarque de chaque
+entrée au dossier. Les parties de la couleur échappent aussi à la comparaison : `dayColorSource`
+(`do`) change 15 jours vus et 93 où seules les parties changent. L’impact isole une option ; les
+écarts attribués, comptés par jour, en diffèrent (aucun pour une entrée réglée sur `do` ;
+`decisionDisagreements` de `tools/reference/liturgy-expected-counts.json`, repris au dossier) :
+quatre paires d’entrées partagent des écarts le même jour (`adventPreface` et `roseVestments`,
+`papalCoronationAnniversary` et `pentecostVigilOfficeColor`, `dayColorSource` et
+`triduumOfficeColor`, `prefaceFromCommemoration` et `rogationsGreaterLitanies` ; vérifié sur
+`differences.json`, relecture de P15).
 
 | Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
 |---|---|---|---|---|---|
