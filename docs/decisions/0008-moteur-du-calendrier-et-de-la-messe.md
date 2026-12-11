@@ -367,7 +367,8 @@ Précision du lot P12 (relecture, 11 décembre 2026) : la signature écrite est
 (lot P13). Gagnant de `MassPlan` : celui des rangs `missa` sous l'option `do` de
 `massPrecedenceRanks` ; sous `office-ranks`, le gagnant de l'office est imposé à l'occurrence de la
 messe (règle `occurrence.office-ranks-for-mass`, section 6.3). `EngineSettings` a aussi
-`papalCoronation` (mois, jour, nom du pape ; option `configured` de `papalCoronationAnniversary`).
+`papalCoronation` (mois, jour ; option `configured` de `papalCoronationAnniversary`), et depuis le
+lot P13 `popeName` et `bishopName` (deux formes chacun, section 6.4).
 
 ### 3.6 Explication
 
@@ -1351,21 +1352,23 @@ du jour (`setmissanumber`, `massNumbersShown`), puis pour chaque messe son formu
 ci-dessus, dans l'ordre de DO. Avec « Full text », Gloria et Credo restent calculés (l'oracle les
 rend) ; les autres clés sont nulles. Couronnement : point `papalCoronationAnniversary`, consulté
 seulement quand une option dit l'oraison (34 jours : chaque 18 mai, et le 19 mai 2023, 2034,
-2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour, nom du pape ; omise
-sans réglage ; 29 février refusé). Nom du pape (second tour de la relecture de P12) : DO le lit dans
+2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour ; omise sans réglage ;
+29 février refusé). Nom du pape (second tour de la relecture de P12) : DO le lit dans
 son réglage « Pope » (`missa.setup` l. 2, défaut « Leone,Leo » ; `Mi` l. 102-111) et le décline
 (`replaceNpb`, `pr` l. 814-831 : « Leonem » dans l'oraison, « Leone » au canon) ; l'oracle tourne
-sans ce réglage et rend « N. ». Le plan prend le nom de `papalCoronation` sous chaque option, « N. »
+sans ce réglage et rend « N. ». Le plan prend le nom du réglage `popeName` sous chaque option, « N. »
 sans lui (le défaut « Leone » n'est pas repris ; écart noté dans [messe.md](../messe.md)) ; forme du
-nom : lot P13 (section 6.4). Jour du renvoi d'un anniversaire empêché : lecture (a), n. 450 à
-la lettre (premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8), seule codée ; lecture (b),
+nom : deux formes saisies, aucune déclinaison (lot P13, section 6.4). Jour du renvoi d'un
+anniversaire empêché : lecture (a), n. 450 à la lettre (premier jour suivant qui n'est pas aux
+n° 1, 2, 3 ou 8), seule codée ; lecture (b),
 n. 363b auquel n. 450 renvoie (premier jour suivant qui n'est pas de Ire classe), recommandée et
 soumise au propriétaire (relecture de P12 ; registre, `papalCoronationAnniversary`). Elles
 diffèrent dès qu'un jour qui suit l'empêchement est de Ire classe sans être aux n° 1, 2, 3 ou 8
 (Triduum et Pâques, Pentecôte, Christ-Roi un 31 octobre, Sacré-Cœur la veille d'une fête de Ire
 classe…) ; aucun cas en 2020-2050 sous les réglages par défaut. Sous (b), le renvoi peut aller
 jusqu'à 13 jours (mesuré sur 1583-4099 : Jeudi saint 22 mars 2035, renvoi au 4 avril). Douze
-points de décision branchés et testés dans les deux sens ; nombres mesurés au registre. Clés `missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
+points de décision branchés et testés dans les deux sens ; nombres mesurés au registre. Clés
+`missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
 `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives, et depuis la relecture de P12 les
 quatre clés du formulaire (`massChoice`, `rankLine`, `rule`, `commune`, lues par la composition
 du lot P13) : 0 écart dans la passe de fidélité (11 592 messes, **vérifié**) ; passe des réglages :
@@ -1385,8 +1388,8 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
   - couronnement avant les commémoraisons ; Propagation ;
   - nom du pape (oraison du couronnement, accusatif ; canon, ablatif, « N.p » de `Ordo/Ordo.txt`
     l. 216) et de l'évêque (« N.b ») : DO lit ses réglages « Pope » et « Bishop » (`missa.setup`) et
-    les décline par `replaceNpb` (`pr` l. 49-50, 814-831) ; à régler au lot P13 (forme donnée par le
-    réglage ou déclinaison ; nom de l'évêque) ; l'oracle rend « N. » (réglages absents).
+    les décline par `replaceNpb` (`pr` l. 49-50, 814-831) ; réglé au lot P13 : formes données par les
+    réglages `popeName` et `bishopName`, sans déclinaison ; l'oracle rend « N. » (réglages absents).
 - Effets d'`officestring` (section 5.3), aussi pour les commémoraisons.
 - `LectionesTemporum` (`pr` l. 943-975), Mandatum, « Full text ».
 - Commun pascal (test `/C[123]/` sur le fichier le plus externe) : office seulement.
@@ -1643,9 +1646,9 @@ export function applyDecision<T>(
    la mesure.
 3. **Méta-tests du registre**, dans le moteur (`packages/liturgy-engine/test/rubric-decisions/`, sans
    I/O : le moteur et ses tests n'ont pas les types Node) :
-   - 57 `id` (54 au lot P00, `monthWeeksOctoberNovember` ajoutée au lot P07,
-     `coronationOnMissionSunday` et `secretPostcommunionCommemorations` à la relecture de P13), uniques ; option
-     `do` partout ; règle du nombre d'options (section 7.1) ;
+   - 62 `id` (54 au lot P00, `monthWeeksOctoberNovember` ajoutée au lot P07,
+     `coronationOnMissionSunday` et `secretPostcommunionCommemorations` à la relecture de P13, cinq
+     de la couleur à la relecture de P14), uniques ; option `do` partout ; règle du nombre d'options (section 7.1) ;
    - `writtenRubricsOption` est une option de l'entrée, ou `null` ; non null ⇔ `readingIsExplicit` ;
    - état : une entrée non décidée est `provisional` si sa lecture est explicite (option =
      `writtenRubricsOption`), `pending` sinon ; l'option d'un état `decided` est une option de l'entrée ;
@@ -1705,7 +1708,9 @@ Attribution :
     registre seul. `examples` est vide : les exemples arrivent avec les points de décision ;
   - format de l'état `decided` au registre : « `decided` (AAAA-MM-JJ : note) » ;
   - `DECISION_POINTS_PENDING` (`decision-points-pending.ts`) : les 43 entrées de la phase 2 au lot
-    P08. Chaque lot retire celles dont il écrit le point ; vide à la fin du lot P15 ;
+    P08. Chaque lot retire celles dont il écrit le point ; vide à la fin du lot P15 ; vide en fait
+    depuis la fusion des pistes P13 et P14 (11 décembre 2026). Le méta-test des exemples avec la base
+    (un par désaccord de la phase 2, fichier du lot P15) est sauté tant que ce fichier manque ;
   - `applyDecision` (section 7.3) prend une issue par option **du registre**, vérifiée à la
     compilation (figé par deux `@ts-expect-error` des tests : option manquante, option inconnue ;
     relecture de P08) et à l'exécution ; chaque issue est appelée une fois, dans l'ordre du registre, et ne
@@ -2645,8 +2650,8 @@ Reste :
   section 7.6), avec leurs rapports d'impact (lot P15) : trois d'entre elles
   (`ascensionVigilMassRank`, `commemorationCountLowerClasses`, `sungMassCommemorations`) ne changent
   aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne change que la règle citée, pas la
-  couleur (27 jours, mesuré au lot P14) ; puis les 10 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
-  aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
+  couleur (27 jours, mesuré au lot P14) ; puis les 10 où le Code dit la même chose que DO. Pour
+  `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
 - **Répondre aux 33 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
   chacune une recommandation dans les notes du registre : 16 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
@@ -2690,7 +2695,8 @@ Reste :
   (b) 3 novembre ; Sacré-Cœur le 23 juin 2028 et le 28 juin 2030) ; sous (b), jusqu'à 13 jours de
   renvoi. Recommandation : (b), à relire sur l'édition latine (Q-E1). Exemple : anniversaire le
   20 avril, Pâques le 20 avril (2025) : (a) le 21 avril, lundi de Pâques (n° 10), (b) le 28 avril, lundi
-  après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur). Registre, notes de `papalCoronationAnniversary`.
+  après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur).
+  Registre, notes de `papalCoronationAnniversary`.
 - Lot P13 (relecture, 11 décembre 2026) : (1) forme de l'option `sub-unica` de
   `missionSundayCollect` (notes du registre) : Propagation jointe juste après l'oraison du jour, sans
   « _ » ni `$Oremus`, titre gardé, sa conclusion concluant les deux (forme codée, chemin *sub unica* de
@@ -2707,7 +2713,8 @@ Reste :
   `secretPostcommunionCommemorations` (second tour ; 4 jours en 2020-2050 : 20 mai 2020, 17 mai 2023,
   2034, 2045, où DO ne dit aucune mémoire à la secrète ni à la postcommunion ; hors de la fenêtre,
   10 mai 1961, 1972, 2051, 2056, où une autre mémoire prend la place), `do` (DO refait la liste
-  pour chaque oraison, une autre mémoire peut prendre la place) ou `same-as-collect` (n. 480 et 505 : mêmes mémoires, texte absent marqué absent) ;
+  pour chaque oraison, une autre mémoire peut prendre la place) ou `same-as-collect` (n. 480 et 505 :
+  mêmes mémoires, texte absent marqué absent) ;
   recommandation : `same-as-collect`.
 - Lot P14 (11 décembre 2026) et sa relecture : chaque lecture de la couleur a son entrée au
   registre, à valider une à une. (1) `triduumOfficeColor` : office des Jeudi et Vendredi saints

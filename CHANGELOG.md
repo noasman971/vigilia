@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P12). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P14). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -190,6 +190,27 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - `liturgy-cli` (`test:contenu`) : jours de consultation des douze décisions sur 2020-2050,
     couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049,
     trois messes de Noël.
+- Composition des propres de la messe (lot P13, `composeMass(plan, massNumber, data, texts, settings)` ;
+  règles dans `docs/messe.md`, « Composition des propres ») : dix sections (introït, collecte,
+  épître, graduel, évangile, offertoire, secrète, préface, communion, postcommunion), textes de la
+  base assemblés comme DO ; lecture des textes du jour (`liturgy-engine/src/text/` : variantes,
+  conditions, renvois gardés résolus pour la messe) ; point de décision `nonRubrica1960Condition` ;
+  clés `missa.propers.*` comparées : 0 écart dans la passe de fidélité (273 sections identiques aux
+  lignes vides près). Relecture : points de décision `secretPostcommunionCommemorations` et
+  `coronationOnMissionSunday` ; réglages `popeName` et `bishopName` (deux formes chacun,
+  accusatif et ablatif, aucune déclinaison) ; décisions de la composition lues par la comparaison
+  (`VigiliaComposedMass`) ; test avec base `liturgy-cli/test-content/compose-mass.test.ts`.
+- Couleur liturgique de l'office et de chaque messe, avec ses parties (lot P14, CR n. 117-132,
+  `liturgy-engine/src/color/`, `LiturgicalDay.color`, `PlannedMass.color` ; règles dans
+  `docs/calendrier.md`) ; points de décision `roseVestments`, `dayColorSource`, `sacredHeartColor`,
+  `dedicationFeasts`, puis, à la relecture, `triduumOfficeColor`, `pentecostVigilOfficeColor`,
+  `easterVigilMassColor`, `trinityAndCorpusChristiColor` (entrée `litaniesProcession`, hors
+  phase) ; comparaison des couleurs avec Divinum Officium : `horas.color` 0 écart, `missa.color`
+  3 écarts classés `divinum-officium-bug` (coquille « Epiiphaniam » d'`Epi4-1`) ; test avec base
+  `liturgy-cli/test-content/color-days.test.ts`.
+- Registre des décisions de rubriques : 62 entrées (deux de la relecture de P13, cinq de la couleur
+  à la relecture de P14) ; tous les points de décision de la phase 2 sont écrits
+  (`DECISION_POINTS_PENDING` vide depuis la fusion des pistes P13 et P14).
 
 ### Modifié
 
@@ -214,6 +235,11 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   dépôt ; fichiers de réglages lus par l'oracle, jamais par la base ; téléchargement accepté par le
   propriétaire le 10 décembre 2026). Leur absence n'avait aucun effet :
   oracle 2020-2050 recalculé avec les mêmes empreintes, base inchangée.
+- Réglage `papalCoronation` : il ne garde que le jour (mois, jour) ; le nom du pape se donne dans
+  `popeName` (lot P13, relecture), et sert sous chaque option du couronnement.
+- Pistes P13 et P14 réunies (11 décembre 2026) : 33 clés comparées ; nombres attendus de six
+  décisions recalculés (chaque écart compte une fois par clé active ; aucun jour de désaccord ne
+  change). Le méta-test des exemples avec la base (lot P15) est sauté tant que leur fichier manque.
 
 ### Corrigé
 
@@ -229,6 +255,19 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   (b) corrigés (13 jours, mesurés). Explication de la préface : « aucune » quand la section manque à
   `Ordo/Prefationes`. Journaux de mesure des lots P11 et P12 ajoutés à `docs/fidelite.md` et au README
   de `tools/reference`.
+- Lot P13 : la mémoire de `Commune/Propaganda` le 20 octobre un dimanche (lot P11) prenait le texte de
+  `Tempora/10-DUP` (chemin `Sancti/../Commune/Propaganda` normalisé). Relecture : nom du pape sous
+  deux formes, sans déclinaison (accusatif de l'oraison, ablatif du canon) ; la condition « non
+  rubrica 1960 » de la vigile de l'Ascension passe par le point de décision ; branche morte de la
+  Propagation ôtée. Second tour : la secrète et la postcommunion disent les mémoires de DO, liste
+  refaite pour chaque oraison ; un couronnement un dimanche des Missions ne joint plus trois oraisons
+  sous une seule conclusion (contraire à n. 445).
+- Relecture du lot P14 : couleur de l'office des semaines `Epi…` reprises en octobre et en novembre
+  (n. 127b) ; lectures de la couleur séparées en entrées du registre, validables une à une ; messe
+  de la vigile pascale violette par défaut (question ouverte) ; fêtes de Noël blanches par le temps de
+  Noël, sans liste des fêtes du Seigneur. Second tour : le Sacré-Cœur passe par une décision
+  (`sacredHeartColor`, question ouverte) ; question de `dayColorSource` limitée à son champ ;
+  parties décrites comme des ensembles de rites.
 - Office de la Vierge le samedi : la section `[Rule]` lue par DO finit par un saut de ligne ;
   « ex C10… » y fait une ligne à part (`applySaturdayCommune`, lot P12 ; vu par la comparaison à
   l'oracle).
