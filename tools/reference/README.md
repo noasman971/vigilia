@@ -370,7 +370,10 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    par `planMass` : gagnant de chaque messe (`winner`, formulaire `…m<n>` compris), `gloria`,
    `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`,
    `coronatio` et `commemorations`. Les décisions du jour (occurrence, `massPrecedenceRanks`,
-   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe.
+   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Depuis le lot P13, les
+   propres de chaque messe passent par `composeMass`, sur les textes de la base comparée
+   (`createTextLookup`) ; le plan du jour est gardé pour composer ses messes ; une messe « Full text »
+   rend `null` pour chaque section, comme l'oracle.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

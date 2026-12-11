@@ -105,6 +105,12 @@ Code de Vigilia, rien de porté :
   plus (occurrence, préséance, classe) ; commémoraisons, messe, textes et couleur arrivent dans les
   lots suivants de la phase 2 (ADR 0008).
 
+Composition des propres (lot P13, ADR 0008, section 6.4 ; règles dans `docs/messe.md`,
+« Composition des propres ») : `src/text/` lit un texte de la base comme `setupstring` le rend un jour
+donné (variante, conditions avec le contexte complet du jour, renvois gardés) ; `src/mass/` compose
+les dix sections d'une messe du plan (`composeMass`), avec leurs sources. Port de `missa/propers.pl`
+(licence MIT, avis en tête de chaque fichier).
+
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
 de 40 lignes au plus. Dans tout le paquet (code et tests) : aucun module de Node (`node:*` et noms
@@ -173,6 +179,8 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
 | `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
 | `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
+| `composeMass(plan, massNumber, data, texts, settings)`, `ComposedMass`, `ComposedSection`, `PROPER_SECTIONS` | Propres d'une messe du plan : dix sections dans l'ordre de l'Ordo, texte et sources de chacune, explication (lot P13). |
+| `readSection`, `openOfficeFile`, `readOfficeSection`, `findTextReadingDomain`, `createTextConditionContext`, `evaluateTextCondition`, `expandKeptReferences` | Lecture d'un texte un jour donné : domaine de `setupstring_layers`, variante, conditions, renvois gardés (lot P13). |
 | `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple
@@ -197,7 +205,8 @@ npm run test -w @vigilia/liturgy-engine
 ## Mentions
 
 Algorithme des conditions, lecture des renvois et substitutions, dates, en-têtes et candidats du
-calendrier (`SetupString.pl`, `Date.pm`, `horascommon.pl`, `Directorium.pm`) : Divinum Officium,
+calendrier, plan et propres de la messe (`SetupString.pl`, `Date.pm`, `horascommon.pl`,
+`Directorium.pm`, `missa/propers.pl`) : Divinum Officium,
 licence MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
 (`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
 et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.

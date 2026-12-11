@@ -789,9 +789,9 @@ Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoratio
 
 | Id | Consultée | Option `do` | Autre option | Jours de désaccord |
 |---|---|---|---|---|
-| `seasonCommemoration` | deux candidates au moins : 203 jours (Laudes 198, messe 203) | temporal mis en tête | liste lue | 0 |
+| `seasonCommemoration` | deux candidates au moins : 207 jours (Laudes 198, messe 207 ; 203 avant la correction du lot P13, `Commune/Propaganda`) | temporal mis en tête | liste lue | 0 |
 | `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 ; à égalité, clés de DO du domaine | 0 |
-| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours (aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
+| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 73 jours (69 avant le lot P13 ; aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
 | `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
 | `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
 

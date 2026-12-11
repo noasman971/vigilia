@@ -1375,6 +1375,25 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 - Les 3 causes d'écart des oraisons du prototype sont traitées : renvois de domaine (P04), suffixe
   d'`officestring` et versement `093-x` (P13).
 
+Précision du lot P13 (11 décembre 2026) : `composeMass` (`src/mass/compose-mass.ts`, règles dans
+[messe.md](../messe.md), « Composition des propres ») :
+
+- signature `composeMass(plan, massNumber, data, texts, settings)` : `data` s'ajoute à celle de la
+  section 3.5, car les mémoires relisent leurs en-têtes par `officestring` ; `ComposedMass` donne, par
+  section, le texte et ses sources (domaine, fichier, section, condition), et une explication propre
+  (carnet neuf : `nonRubrica1960Condition`, `septemberEmberDays`) ;
+- forme du texte : celle de `setupstring` (section suivie d'une ligne vide, **supposée** : la base ne
+  garde pas la fin de fichier) ; jetons gardés (`$Oremus`…) ; « (texte) » rendu `<<texte>>`, comme le
+  `setfont` de l'oracle ; `Flectamus` et `Dominus vobiscum` lus dans `Ordo/Prayers` ;
+- `getitem` ne lit pas le commun pascal ; `setupstring_layers` : un nom « C<n> » se lit dans `horas` ;
+- option `sub-unica` de `missionSundayCollect` : Propagation jointe à l'oraison du jour sous une
+  conclusion (chemin *sub unica* de DO d'avant 1960 ; forme à valider par le propriétaire) ;
+- `$solemn` n'est pas lu (l'oracle le remet à 0 hors des crochets de l'Ordo) ;
+- correction du lot P11 : `Sancti/../Commune/Propaganda` (code 2) admise, chemin normalisé (jours
+  consultés : `seasonCommemoration` et `commemorationOrder` 207, `massCommemorationLimitChoice` 73) ;
+- mesure : 0 écart de fidélité sur les dix sections, 273 sections identiques aux lignes vides près
+  (dernière section d'un fichier).
+
 ### 6.5 Couleur
 
 - Méthode : plages du temps, puis commun (`C1` à `C11`) → genre → couleur, puis une table de 28
@@ -1659,7 +1678,7 @@ entrées réglées sur une autre option que `do` :
 | `papalCoronationAnniversary` | `configured` | 34 pour les trois options ; `configured` sans réglage s'écarte de DO les 31 fois où DO dit l'oraison (chaque 18 mai) |
 | `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) ; hors de 2020-2050, Laudes et messe départagées autrement 6 jours (14 avril, section 6.2) |
 | `commemorationCountLowerClasses` | `two` | 0 attendu |
-| `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés) |
+| `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés, 73 depuis le lot P13) |
 | `credoSecondClassFeasts` | `listed-feasts-only` | 27 (S. Laurent ; mesuré au lot P12, 772 jours consultés ; jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
 | `credoThirdClassMarianFeasts` | `no-credo` | 50 (mesuré au lot P12) |
 | `adventPreface` | `trinity-or-common` | 708 (jours de l'Avent sans préface propre ; mesuré au lot P12) |
