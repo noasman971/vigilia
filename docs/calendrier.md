@@ -1,16 +1,18 @@
 # Calendrier liturgique
 
-État : **conception faite, ADR 0008 ; rien n'est encore codé.** La conception du moteur (calendrier et
-messe) est dans [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md). La phase 1 a posé
-les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `texts`
+État : **conception faite, ADR 0008 ; dates codées (lot P07), transferts, temporal et sanctoral codés
+(lot P09), section « Règles écrites » ; l'occurrence et le reste à venir.** La conception du moteur
+(calendrier et messe) est dans [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md).
+La phase 1 a posé les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `texts`
 ([modele-de-donnees.md](modele-de-donnees.md)). Les remplacements de fichiers du temporal
 (`Tabulae/Tempora/Generale.txt`) entrent au schéma 2 : le propriétaire l'a accepté le 4 décembre 2026
 (question R1 ; ADR 0008, section 4.4). Les tables de transfert restent hors de la base (oracle de test).
 
 Règle de travail : chaque règle est écrite ici **avec sa référence** avant d'être codée. Une question de
 rubriques n'est jamais tranchée seule : on cite la règle et on demande au propriétaire.
-Ce document ne contient encore **aucune règle détaillée** : chaque lot de la phase 2 écrit la sienne
-avant son code. Il liste ce qu'il faudra écrire, où le lire, et les décisions de rubriques, avec leur
+Chaque lot de la phase 2 écrit ses règles avant son code (section « Règles écrites » ; lot P07 : dates ;
+lot P09 : temps, en-têtes, transferts, temporal, sanctoral).
+Ce document liste aussi ce qu'il reste à écrire, où le lire, et les décisions de rubriques, avec leur
 réglage courant. Le détail de chaque décision est dans [decisions-rubriques.md](decisions-rubriques.md).
 
 ## Ce que le moteur calculera
@@ -103,22 +105,751 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 
 | # | Sujet | Référence (numéros à vérifier) | Divinum Officium | Phase |
 |---|---|---|---|---|
-| 1 | Date de Pâques | — (comput grégorien) | `Date.pm`, `geteaster` | 2 |
-| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 |
+| 1 | Date de Pâques | — (comput grégorien) | `Date.pm`, `geteaster` (oracle seulement : le moteur a son propre algorithme, lot P07) | 2 |
+| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : écrites au lot P09, « Temps liturgiques : bornes ») |
 | 3 | Dimanches après l'Épiphanie et après la Pentecôte reportés | CR n. 18 | `getweek` (`PentEpi` à la messe) ; `Stransfer` pour l'Écriture (phase 5) | 2 |
 | 4 | Fêtes fixes du calendrier général | CAL ; VAR | `Kalendaria/1960.txt` et ses bases ; déjà dans `calendar_entries` (rang brut, pas la classe ; `01-00` placé par T1) ; clé du sanctoral `get_sday` | 2 |
 | 5 | Classes des jours et tableau des préséances | CR n. 91 ; TAB | `horascommon.pl`, `occurrence` (échelle numérique de `[Rank]`), `rankname` ; libellés de `Psalterium/Comment` | 2 |
 | 6 | Occurrence et commémoraisons | CR n. 15-17, 23, 26, 30, 33, 78, 95, 108-114 ; OCC | `horascommon.pl` : `occurrence` l. 364-548, `precedence` l. 1682-1989, `climit1960` ; `orationes.pl` l. 591-601 ; `propers.pl` `setcc` l. 379-431 | 2 |
 | 7 | Concurrence (vêpres), pour l'office | CR n. 104-105 ; CONC | `horascommon.pl`, `concurrence` (l. 919) | 5 |
-| 8 | Transferts | CR n. 16-17, 69, 95-98 | `Transfer/` (oracle) ; règles T1-T17 de l'ADR 0008, section 5.2 | 2 |
+| 8 | Transferts | CR n. 16-17, 69, 95-98 | `Transfer/` (oracle) ; règles T1-T17 de l'ADR 0008, section 5.2 | 2 (écrits et codés au lot P09, « Transferts T1 à T17 ») |
 | 9 | Vigiles et octaves retenues en 1960 | CR n. 28-33, 64-70 | `Kalendaria`, `Tempora` ; `horascommon.pl` l. 364-385 (vigile le dimanche) | 2 |
 | 10 | Quatre-Temps | CR n. 19 ; YP | `Date.pm`, `monthday` (semaine `093`) ; `LectionesTemporum` (messe) | 2 |
 | 11 | Couleur liturgique | CR n. 117-132 | `Main.pm`, `liturgical_color` (heuristique du titre) | 2 |
-| 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles dans `docs/messe.md`) |
+| 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles écrites dans [messe.md](messe.md), lot P12 ; oraisons et textes : lot P13) |
 | 13 | Jeûne et abstinence | aucune règle dans le Code des rubriques (recherche dans la traduction) ; discipline actuelle par défaut, celle de 1962 en option (décision du propriétaire, Q-D1) ; **source des normes à fournir** (plus bas) | — (DO ne calcule rien) | 4 |
 | 14 | Propres locaux (diocèses, ordres) | à relever | `Tabulae/*/<diocèse>` | à fixer |
 | 15 | Textes dépendant du jour (en latin : 304 par leur contenu, dont 190 avec des renvois gardés, 106 variantes sous condition, 401 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
 | 16 | Psautier : Vulgate par défaut, Pie XII en option (office) | à relever (Q-D3) | à identifier | 5 |
+
+## Règles écrites
+
+Chaque section : énoncé, références (numéros du Code « à vérifier », Q-E1), lignes de Divinum
+Officium relues dans la copie (commit `12159e71…`), cas limites, tests. Les fonctions portées de DO
+gardent l'avis MIT en tête de leur fichier (`THIRD_PARTY_LICENSES.md`).
+
+### Jour civil et domaine de dates (lot P07)
+
+- Une date est un jour civil grégorien `{ year, month, day }` (`CivilDate`), sans heure ni fuseau. Le
+  moteur n'emploie jamais `Date` (ESLint le refuse, ADR 0008, section 3.7).
+- Lecture : « AAAA-MM-JJ » seulement, quatre chiffres pour l'année, deux pour le mois et le jour.
+- Domaine accepté : 1583 à 4099 (ADR 0008, section 5.1). 1583 : première année grégorienne entière
+  (DO refuse une date avant le 15 octobre 1582, `hc` l. 1712-1716). Une date hors du domaine, ou qui
+  n'existe pas (31 avril, 29 février d'une année commune), est refusée (`RangeError`). La comparaison
+  avec DO ne couvre que 2020-2050.
+- Année bissextile : règle grégorienne (divisible par 4, sauf les siècles non divisibles par 400),
+  `leapyear` (`Date` l. 107-120).
+- Jour de la semaine : 0 = dimanche … 6 = samedi, comme `day_of_week` (`Date` l. 122-146). Jour de
+  l'année : `date_to_ydays` (`Date` l. 166-173).
+- Tests : chaque jour de 1583 à 4099 contre la congruence de Zeller ; dates invalides refusées.
+
+### Date de Pâques (règle 1, lot P07)
+
+- Énoncé : Pâques est le dimanche qui suit le 14e jour de la lune pascale, ce jour tombant le 21 mars
+  ou après ; s'il tombe un dimanche, Pâques est le dimanche suivant. Comput grégorien (nombre d'or,
+  épactes, lettre dominicale). Source lue : YP, « The Year and its Parts » d'un missel anglais (règle
+  de Pâques p. LX-LXI ; comput p. LIV-LIX), à vérifier sur le missel de référence. Aucun numéro du
+  Code n'est relevé pour le comput.
+- Moteur : algorithme « anonyme » grégorien (publié en 1876 dans *Nature*, repris par Butcher, Jones
+  et Meeus), écrit pour Vigilia (`computeEasterDate`).
+- DO : `geteaster` (`Date` l. 90-105), formule que DO dit tirée du module CPAN Date::Easter 1.22
+  (commentaire l. 92). La licence de ce module n'est pas vérifiée : sa formule n'est pas portée, et
+  `geteaster` ne sert que d'oracle. Les deux donnent les mêmes dates de 1583 à 4099 (vérifié le
+  10 décembre 2026 par un script jetable qui appelle `geteaster` dans la copie ; `docs/fidelite.md`).
+- Pâques tombe du 22 mars au 25 avril. De 2020 à 2050 : au plus tôt le 25 mars (2035, 2046), au plus
+  tard le 25 avril (2038) ; le 31 mars en 2024.
+- Tests : Pâques de 2020 à 2050 écrites en dur (et retrouvées dans l'oracle : jour `Pasc0-0`) ; chaque
+  année de 1583 à 4099 contre un second algorithme (formule de Gauss avec la correction de
+  Lichtenberg), et entre le 22 mars et le 25 avril.
+
+### Lettre dominicale (lot P07)
+
+- Énoncé : lettre de A à G du premier dimanche de janvier (A si le 1er janvier est un dimanche, G si
+  c'est le 7). Année bissextile : deux lettres ; la première vaut du 1er janvier au 24 février (le
+  jour ajouté) ; la seconde, qui recule d'un rang, vaut à partir de la Saint-Matthias (25 février) et
+  sert aux fêtes mobiles (YP, p. LIX-LXIII ; à vérifier).
+- DO : `load_transfers` (`Dir` l. 140-161). La lettre vient de Pâques : `(MMJJ − 319 + (avril ? 1 : 0))
+  mod 7`, rang dans `a`…`g`. C'est la seconde lettre. En année bissextile, les clés du sanctoral du
+  1er janvier au 23 février, et `02-29` (le 24 février réel), se lisent dans la table de la lettre
+  suivante, la première (`$letters[$letter - 6]`, filtre de `load_transfer_file`, `Dir` l. 61-67) ;
+  à partir de la clé `02-24` (S. Matthias, le 25), dans celle de la seconde. Le lot P09 calcule les
+  transferts par règles, depuis les dates : ce choix devient implicite, et le contrôle des tables le
+  reproduit pour comparer.
+- Le moteur rend les deux lettres (`beforeLeapDay`, `afterLeapDay`), égales en année commune, en
+  majuscules (les tables de DO s'appellent `a.txt` à `g.txt`). Les règles de transfert (lot P09)
+  n'en ont pas besoin : elles calculent le jour de la semaine depuis Pâques.
+- Tests : chaque année de 1583 à 4099 contre le jour de la semaine du 1er janvier ; en 2024, le
+  dimanche 18 février porte la première lettre (G), le dimanche 25 février (S. Matthias) la seconde
+  (F).
+
+### Semaines : noms de DO (règle 3 et partie de la règle 2, lot P07)
+
+Cette section donne les **noms de semaine de DO**, qui choisissent les fichiers du temporal. Ces noms
+ne sont pas les temps liturgiques. Les bornes des temps (CR n. 71-77, à vérifier) et les écarts entre
+noms et temps sont écrits au lot P09 (section « Temps liturgiques : bornes »).
+
+Nom de la semaine d'un jour, port de `getweek` (`Date` l. 18-78) pour le jour même. Le paramètre
+« lendemain » (`$tomorrow`, Vêpres et Complies) n'est pas porté : la concurrence est en phase 5.
+Avec `t` le jour de l'année :
+
+1. Avent : du Ier dimanche de l'Avent au 24 décembre, `Adv1` à `Adv4` (1 + semaines écoulées). Le Ier
+   dimanche est celui du 30 novembre ou le plus proche (CR n. 20) : `getadvent` (`Date` l. 80-88),
+   Noël moins son jour de la semaine (dimanche compté 7) moins 21, soit du 27 novembre au 3 décembre.
+   Du 25 au 31 décembre : `Nat25` à `Nat31`.
+2. Janvier, avant le premier dimanche qui suit le 6 janvier (`$ordtime` = 13 − jour de la semaine du
+   6) : `Nat01` à `Nat12`, sur deux chiffres.
+3. Puis, avant la Septuagésime (Pâques − 63) : `Epi<n>`, n = 1 + semaines écoulées depuis ce dimanche.
+4. `Quadp1` à `Quadp3` : semaines qui commencent aux dimanches de la Septuagésime, de la Sexagésime et
+   de la Quinquagésime (`Quadp3` va jusqu'au samedi, mercredi des Cendres compris) ; `Quad1` à `Quad6` :
+   semaines qui commencent au Ier dimanche de Carême, … , aux Rameaux.
+5. De Pâques à Pâques + 55 : `Pasc0` à `Pasc7` (`Pasc7` : semaine de la Pentecôte).
+6. Ensuite, n = semaines écoulées depuis la Pentecôte (le dimanche de la Trinité est `Pent01-0`) :
+   `Pent01` à `Pent22` tant que n < 23. Puis, à moins de deux semaines de l'Avent, `Pent24` ; sinon,
+   si n = 23, `Pent23` ; sinon les dimanches après l'Épiphanie reportés, `Epi<8 − w>` à l'office et
+   `PentEpi<8 − w>` à la messe (w = semaines qui restent avant l'Avent). CR n. 18 : les dimanches
+   après l'Épiphanie empêchés par la Septuagésime se disent après le XXIIIe après la Pentecôte ; le
+   XXIVe est toujours le dernier, ceux qui n'ont pas de place sont omis.
+
+Nombre de dimanches après la Pentecôte, 2020-2050 : 23 en 2038 (le XXIIIe est omis, `Pent24` suit
+`Pent22` : décision `twentyThreeSundaysAfterPentecost`, confirmation, lecture écrite identique, à
+valider) ; 27 en 2024, 2027, 2029, 2032, 2040, 2043 ; 28 en 2035 et 2046 ; 24 à 26 les autres années.
+
+Clé du temporal (clé `temporal` de la comparaison, ADR 0008, section 8.3) : le nom du jour
+(`$dayname[0]`) après `occurrence`, puis le jour de la semaine.
+
+- Nom du jour : le nom de `getweek`, sauf en janvier avant le 14 : un nom qui n'est pas `Epi…` devient
+  `Nat<jour>`, sans zéro (`hc` l. 906 ; DO reçoit la date sans zéros, `gettoday`, `hc` l. 1657-1665,
+  et l'oracle aussi). Exemple : le 2 janvier 2026, `Nat2`.
+- Clé : le nom seul s'il contient `Nat`, sinon `<nom>-<jour de la semaine>` (même forme que `$tday`,
+  `hc` l. 141 ; `describe_temporal_key` de l'oracle). Exemples : `Nat2`, `Pent17-3`, `Epi4-0` à
+  l'office et `PentEpi4-0` à la messe le 1er novembre 2043.
+- Le fichier du temporal (`Tempora/Nat02`, lot P09) garde le nom de `getweek` : le renommage ne
+  touche que le nom du jour. Dans `occurrence`, avant la l. 906, les tests sur `$dayname[0]` voient
+  aussi le nom de `getweek` (`Nat01` ne contient pas `Nat1`) : le lot P10 prend le bon des deux.
+
+Semaines des mois d'août à novembre, port de `monthday` (`Date` l. 192-250), pour le jour même, en
+1960 (`$modernstyle`, vrai pour une version « 196 », `SS` l. 885) :
+
+- rien avant le premier dimanche d'août, ni à partir du Ier dimanche de l'Avent ; sinon
+  `<mois><semaine>-<jour>`, par exemple `093-3` ;
+- le premier dimanche d'un mois est celui du 1er au 7 (CR n. 19, à vérifier : c'est ainsi qu'on
+  compte, d'août à novembre, les semaines de l'Écriture occurrente ; `Date` l. 210-211) ;
+- août et septembre : semaines comptées depuis ce premier dimanche ; une Ve semaine n'existe que si
+  le mois a cinq dimanches.
+
+Semaines omises en octobre et en novembre : **question ouverte** (décision
+`monthWeeksOctoberNovember`, [registre](decisions-rubriques.md#monthweeksoctobernovember), phase 5,
+réglage `do`). Deux lectures, calculées toutes deux par `computeMonthWeek` :
+
+- `do`, comme DO en 1960 : octobre perd sa IIIe semaine quand son premier dimanche tombe du 4 au 7
+  (`Date` l. 230-237 : le IIIe dimanche d'octobre s'intitule alors « IV. Octobris ») ; novembre se
+  compte à rebours depuis l'Avent (`Date` l. 239-244) : il perd sa IIe semaine quand il a quatre
+  dimanches avant l'Avent, et ses Ire et IIe quand il n'en a que trois (2021, 2022, 2027, 2032, 2033,
+  2038, 2039, 2044, 2049, 2050 : le premier dimanche de novembre 2022 s'intitule « III. Novembris ») ;
+- `last-weeks-omitted`, CR n. 19 et 225 lus à la lettre (à vérifier) : les semaines se comptent depuis
+  le premier dimanche du mois ; celles qu'empêche le premier dimanche du mois suivant ou le Ier
+  dimanche de l'Avent sont omises (n. 225, rubriques du bréviaire), donc les dernières.
+
+Les deux lectures diffèrent sur 889 jours de 2020-2050, chaque année (238 du mois liturgique
+d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches et des féries, à
+l'office **et à la messe** (clés `horas.title` et `missa.title`, informatives ; 276 jours chacune en
+2020-2050, ceux dont le titre porte la semaine). `officestring` ajoute en effet la semaine et le mois
+(« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
+commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
+leçons de Matines. Les textes de la messe ne sont pas
+touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). Le point de décision (phase 5)
+couvre les leçons et les deux titres : le titre de la messe suit la même option que celui de
+l'office, et un écart de la passe des réglages est attribué à la décision. D'ici là, les deux titres
+suivent l'option `do`. Le propre du temps du bréviaire de référence peut porter une rubrique
+particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
+
+`officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
+Septembris », sections de `Tempora/<mois><semaine>-<jour>`). Les Quatre-Temps de septembre en
+viennent : `Tempora/093-3`, `093-5`, `093-6`, mercredi, vendredi et samedi qui suivent le IIIe
+dimanche de septembre ; le mercredi tombe donc du 18 au 24 (YP, p. LV ; CR n. 19 ; décision
+`septemberEmberDays`, question ouverte, réglage `do`). Le paramètre « lendemain » n'est pas porté
+(phase 5).
+
+Tests : semaines des cas limites de l'ADR 0008, section 10.3 (Pâques au plus tôt et au plus tard,
+dimanches reportés, Avent du 27 novembre au 3 décembre, 2043-11-01) ; Ier dimanche de l'Avent de 1583
+à 4099 contre « le dimanche le plus proche du 30 novembre » ; nombre de dimanches après la Pentecôte
+de 2020 à 2050 ; mercredi des Quatre-Temps de septembre, de 1583 à 4099, du 18 au 24 ; octobre et
+novembre sous les deux lectures (novembre à quatre et à trois dimanches : 2026, 2022), et les
+889 jours où elles divergent. La clé `temporal` (office et messe) est comparée à DO sur 2020-2050.
+
+### Clé du sanctoral (règle 4, lot P07)
+
+- Énoncé : en année bissextile, février a 29 jours ; le jour ajouté se place au 24 février, et l'on
+  dit deux fois *sexto kalendas* ; S. Matthias se fête le 25 (CAL, février ; TAB ; à vérifier).
+- DO : `get_sday` (`Date` l. 252-271), clé `MM-JJ` du dossier `Sancti`. En année bissextile, le
+  24 février réel prend la clé `02-29` (le jour ajouté), et les 25 à 29 février prennent les clés
+  `02-24` à `02-28`. S. Matthias (`Sancti/02-24`) tombe ainsi le 25. Décision `leapYearFeasts`
+  (confirmation, lecture écrite identique, à valider). Point de décision au lot P09 : notée du 24 au
+  29 février des années bissextiles, quand la clé n'est pas la date (48 jours en 2020-2050 ; règle
+  `calendar.leap-year-sanctoral-key`).
+- Tests : du 23 février au 1er mars 2024 et 2048 ; une année commune (clé = date) ; années
+  séculaires 1700, 1800, 1900 (communes) et 2000 (bissextile).
+
+### Temps liturgiques : bornes (règle 2, lot P09)
+
+Énoncé (CR n. 71-77, à vérifier) :
+
+- Avent : des Ires Vêpres du Ier dimanche de l'Avent à None de la vigile de Noël (n. 71).
+- Temps de Noël : des Ires Vêpres de Noël au 13 janvier inclus (n. 72). Il contient le temps de Noël
+  proprement dit, jusqu'à None du 5 janvier (n. 72a), et le temps de l'Épiphanie, des Ires Vêpres de
+  l'Épiphanie au 13 janvier (n. 72b).
+- Septuagésime : des Ires Vêpres du dimanche de la Septuagésime aux Complies du mardi de la
+  Quinquagésime (n. 73).
+- Carême : des Matines du mercredi des Cendres à la messe de la vigile pascale, exclue (n. 74). Il
+  contient le Carême proprement dit, jusqu'à None du samedi avant le Ier dimanche de la Passion
+  (n. 74a), et le temps de la Passion (n. 74b). Semaine sainte : des Rameaux au Samedi saint (n. 75).
+- Temps pascal : du début de la messe de la vigile pascale à None du samedi dans l'octave de la
+  Pentecôte (n. 76). Il contient le temps de Pâques, jusqu'à None de la vigile de l'Ascension
+  (n. 76a), le temps de l'Ascension, des Ires Vêpres de l'Ascension à None de la vigile de la Pentecôte
+  (n. 76b), et l'octave de la Pentecôte, de la messe de la vigile au samedi suivant (n. 76c).
+- Temps « per annum » : du 14 janvier à None du samedi avant la Septuagésime, puis des Ires Vêpres de
+  la Trinité à None du samedi avant le Ier dimanche de l'Avent (n. 77).
+
+En phase 2, le jour est celui de Laudes et de la messe : une borne placée aux Vêpres ou à None ne
+change que la phase 5. Le moteur ne calcule pas encore le temps comme une valeur. Les lots qui en ont
+besoin s'y référeront : sujet « tempore » des conditions, mémoire du temps (P11), préfaces (P12),
+couleur (P14).
+
+Écarts entre les noms de semaine de DO (`getweek`, section « Semaines : noms de DO ») et les temps,
+avec un exemple :
+
+- Mercredi des Cendres : `Quadp3-3`, alors que le Carême commence à ses Matines (n. 74), et que la
+  Septuagésime finit le mardi (n. 73).
+- `Epi1` peut commencer le 7 janvier (2024), alors que le temps de Noël dure jusqu'au 13 (n. 72) et
+  que le temps « per annum » commence le 14 (n. 77).
+- `Nat01` à `Nat12` ne marquent pas la borne du 5 et du 6 janvier (n. 72a-b).
+- `Pasc5` contient la vigile de l'Ascension (mercredi) et l'Ascension (jeudi) : la borne entre le
+  temps de Pâques et celui de l'Ascension est au milieu de la semaine (n. 76a-b).
+- `Pasc7` est la semaine de la Pentecôte. La vigile de la Pentecôte (`Pasc6-6`) est déjà dans
+  l'octave pour la messe (n. 76c).
+- Avent : `Adv1` à `Adv4` vont jusqu'au 24 décembre. Au jour civil, c'est la borne de n. 71.
+
+Deux tests de DO sur un temps entrent au lot P09. Tous deux sont relus contre l'énoncé :
+
+- Féries de l'Avent du 17 au 23 décembre : IIe classe (CR n. 24a, à vérifier) ; celles d'avant le 17
+  sont de IIIe classe (n. 25b). DO : `officestring` porte à 4.9 le rang 2.1 d'une férie dont le titre
+  contient « III Adv » ou « IV Adv » après « Feria », quand le jour du mois dépasse 16 (`SS`
+  l. 877-879). Du 17 au 23 décembre, la semaine est toujours `Adv3` ou `Adv4` (Ier dimanche de
+  l'Avent du 27 novembre au 3 décembre). Le 24 décembre en semaine est aussi porté à 4.9 ; la vigile de
+  Noël, de Ire classe, l'emporte (lot P10). 135 jours en 2020-2050 : 113 du 17 au 23 (règle
+  `officestring.advent-feria`, CR n. 24a) et 22 le 24 (règle `officestring.advent-feria-christmas-eve`,
+  propre à DO : n. 24a s'arrête au 23 ; relecture de P09, l'explication de ces 22 jours citait n. 24).
+  Le test du titre n'égale pas l'énoncé en un point (relecture de P09) : à la messe, le samedi des
+  Quatre-Temps de l'Avent (`missa/Tempora/Adv3-6`, titre « Sabbato Quattuor Temporum in Adventu »,
+  rang 2.1), toujours du 17 au 23 décembre, n'a pas « III Adv » après « Feria » : DO le laisse à 2.1,
+  alors que n. 24a et 24b en font une férie de IIe classe. L'office (`horas/Tempora/Adv3-6`) est déjà
+  à 4.9. Le moteur reproduit DO (fidélité). En 2020-2050, DO rend ces jours-là le même gagnant, la
+  même classe (« II. classis ») et les mêmes commémoraisons aux deux domaines (oracle, 31 samedis) :
+  seul le rang de la messe diffère. Il compte sous l'option `do` de `massPrecedenceRanks` (rangs de
+  la messe), pas sous le réglage courant `office-ranks` (registre, « Comportement de DO »).
+- Octaves ôtées en Carême (`hc` l. 253-267) : le fichier du sanctoral dont le titre contient
+  « in … octava » est ôté quand le fichier du temporal est `Quad<n>` ou `Quadp3-3` à `Quadp3-6` (du
+  mercredi des Cendres au samedi, puis le Carême et la Passion). C'est la borne de n. 74. Aucune
+  octave du calendrier de 1960 ne tombe en Carême : aucun jour en 2020-2050 (règle
+  `sanctoral.lent-octave-removed`, propre à DO, gardée pour la fidélité).
+
+### En-têtes : `[Rank]`, `[Rule]`, domaine lu (lot P09)
+
+Un en-tête est une section du motif `CALENDAR_SECTION_PATTERN` (`[Rank]`, `[Rule]`, `[Officium]`,
+`[Name]`…), dans l'instantané `CalendarData` (ADR 0008, section 4.2). Lignes relues le 10 décembre 2026
+(commit `12159e71…`).
+
+- Variante gardée : la dernière, dans l'ordre de la base, dont la condition est vraie (`SS`
+  l. 334-347). Une section existe un jour donné si une de ses variantes est vraie ce jour-là, jamais
+  d'après `sectionNames` seul (57 clés n'ont que des variantes sous condition).
+- Conditions : sujets connus sans l'occurrence (`createHeaderConditionContext`) : `feria`, `ad`
+  (`Laudes` à l'office, `missam` à la messe), `missa` (1), `mense`, `anno`, version 1960. Les sujets
+  `tempore`, `die`, `officio`, `commune`, `votiva`, `dioecesis` restent inconnus (faux) : dans le
+  calendrier général, seules quatre sections [Rule] en dépendent (office `Sancti/01-11`,
+  `Commune/C12`, `C12N` ; messe `Sancti/07-04oct`) ; aucun [Rank] ni [Officium]. Les lots P10 à P13
+  complètent le contexte.
+- Texte dépendant du jour : conditions de ligne appliquées (`processConditionalLines`).
+- Renvoi d'une ligne `@Fichier:Section` : suivi (profondeur 4 au plus). La base publique en a 113
+  dans ces sections, tous dossiers compris (par exemple `Sancti/10-DP` vers `Sancti/10-07:Rank`).
+- Domaine lu (`setupstring_layers`, `SS` l. 551-576) : la messe lit dans l'office un commun
+  `C<chiffre>`, `Psalterium/Comment`, et tout fichier absent de `missa`. Chaque lecture, renvoi
+  compris, repart du domaine du lecteur (`$datafolder`) : un renvoi d'un fichier lu dans `horas` est
+  lu dans `missa` s'il y existe.
+- Existence en latin (`checklatinfile`, `SS` l. 961-982) : office, le fichier est dans `horas` ;
+  messe, dans `missa`, sinon dans `horas`, et dans `horas` seul si le nom contient « C1 » suivi ou
+  non d'une lettre (l. 968). Renommages `Cist`, `M`, `OP` non portés (hors du rit romain).
+- `[Rank]` : première ligne non vide ; titre remplacé par `[Officium]` quand le fichier en a un (`SS`
+  l. 845-849). Découpe en `Titre;;Rang ancien;;Nombre;;Commun` comme `split(";;", …)` de Perl : les
+  champs vides de la fin tombent (`hc` l. 189, 246). Seul le nombre se compare.
+- `[Rule]` : section entière après conditions, et ses lignes non vides (lots P10 à P12).
+- Chemin `Sancti/../Commune/Propaganda` : lu `Commune/Propaganda` (le système de fichiers résout
+  « .. »).
+
+### Transferts T1 à T17 (règle 8, lot P09)
+
+Option A (ADR 0008, section 5.2) : la table de l'année est calculée par des règles
+(`transfer-rules.ts`, code écrit pour Vigilia). Les 70 tables de DO (`Tabulae/Transfer`) ne sont pas
+lues ; elles servent d'oracle. Une table ne dépend que de la date de Pâques et de la longueur de
+l'année : Pâques est un dimanche, donc le jour de la semaine de chaque date s'en déduit. Le choix des
+tables de DO par lettre dominicale (section « Lettre dominicale ») devient implicite ; le contrôle
+des tables (`check-transfer-tables.ts`) le reproduit pour comparer.
+
+Forme d'une ligne : clé du sanctoral du jour d'arrivée (`get_sday`) → valeur au format de DO (`03-25`,
+`Tempora/Nat2-0`, `X-X`…), règle, décision consultée. Années de 2020 à 2050 (calculées par le moteur,
+égales aux tables de l'oracle) :
+
+| # | Règle | Référence (à vérifier) | Valeur, table de DO | Années 2020-2050 | Décision |
+|---|---|---|---|---|---|
+| T1 | Saint Nom : dimanche du 2 au 5 janvier, sinon le 2 | CR n. 17a | `Tempora/Nat2-0`, `a.txt`-`g.txt` l. 2 | toutes | `holyNamePlacement` |
+| T2 | Christ-Roi : dernier dimanche d'octobre | CR n. 17d | `10-DUr`, `a.txt`-`g.txt` | toutes | — |
+| T3 | Dimanche du 26 au 31 décembre ; `Nat1-0a` le 29 ; rien si Noël est un dimanche | CR n. 69 | `Tempora/Nat1-0`, `Nat1-0a`, `a.txt`, `c.txt`-`g.txt` | toutes sauf 2022, 2033, 2039, 2044, 2050 | — |
+| T4 | Vigile de Noël un dimanche | CR n. 30a | `12-24s`, `a.txt` l. 34 | 2023, 2028, 2034, 2045 | — |
+| T5 | Vigile de IIe classe un dimanche (23 juin, 14 août) : omise | CR n. 33 | `X-X`, `f.txt` l. 11, `b.txt` l. 27 | 23 juin : 2024, 2030, 2041, 2047 ; 14 août : 2022, 2033, 2039, 2044, 2050 | `vigilsOmitted` |
+| T6 | S. Laurent un dimanche : vigile du 9 omise | CR n. 16, 33 | `08-09cc`, `e.txt` l. 21 | 2025, 2031, 2036, 2042 | — |
+| T7 | Fête du Seigneur de IIe classe un dimanche (6 août, 9 novembre) : la commémoraison de IIIe classe tombe | CR n. 16a, 111b (supposée) | `08-06`, `11-09`, `a.txt` l. 20, `e.txt` l. 42 | 6 août : 2023, 2028, 2034, 2045 ; 9 novembre : 2025, 2031, 2036, 2042 | `lordsFeastOnSundayCommemoration` |
+| T8 | 16 juillet un samedi : office de la Vierge le samedi (`07-16sab`) | non trouvée (propre à DO) | `07-16sab`, `b.txt` l. 19 | 2022, 2033, 2039, 2044, 2050 | `carmelOnSaturday` |
+| T9 | Défunts un dimanche : lundi 3 novembre ; le 2, office du sanctoral ôté | CR n. 16b, 91, 96b | `11-03sec` ; DO met `11-02oct` au 2 (`e.txt` l. 34, 38), le moteur `X-X` | 2025, 2031, 2036, 2042 | `allSoulsOnSunday` |
+| T10 | Purification un dimanche de la Septuagésime à la Quinquagésime | CR n. 16a | `02-02-quadp`, `323.txt` l. 10, `330.txt` l. 5, `406.txt` l. 5 | 2042, 2048 | `purificationOnPreLentSunday` |
+| T11 | Annonciation empêchée | CR n. 96, 96a | `03-25`, tables de Pâques | 2024, 2027, 2029, 2032, 2035, 2040, 2043, 2046 | `annunciationAndJosephAfterEaster` (2035, 2046) |
+| T12 | S. Joseph empêché | CR n. 96, 97, 98 | `03-19`, tables de Pâques | 2023, 2028, 2034, 2035, 2045, 2046 | `annunciationAndJosephAfterEaster` (2035, 2046) |
+| T13 | S. Joseph artisan empêché | CR n. 96 | `05-01r`, `323.txt` l. 34, `424.txt` l. 6, `425.txt` l. 4 | 2038 | — |
+| T14 | Nativité de S. Jean-Baptiste empêchée : le 25, vigile omise | CR n. 33, 96, 97 | `06-24` et `X/X` au 23, `417.txt` l. 16-18, `425.txt` l. 27-30 | 2022, 2033, 2038, 2044 | — |
+| T15 | Ss. Pierre et Paul empêchés : le 30, vigile omise | CR n. 33, 96, 97 | `06-29`, `422.txt` l. 28-30 | aucune | — |
+| T16 | Précieux Sang empêché : le 4 juillet | CR n. 96 | `07-01`, `424.txt` l. 31 | aucune | — |
+| T17 | 20 octobre un dimanche : `Commune/Propaganda` à la place du sanctoral | aucune (propre à DO) | `../Commune/Propaganda`, `f.txt` l. 22 | 2024, 2030, 2041, 2047 | `missionSundayCollect` |
+
+Règles communes de T11 à T16 :
+
+- Une fête de Ire classe empêchée va au premier jour suivant qui n'est ni de Ire ni de IIe classe
+  (CR n. 96). Jours du temporal qui l'empêchent : Cendres, dimanches de Carême et de la Passion,
+  Semaine sainte et octave de Pâques, Ascension, vigile et octave de la Pentecôte, Trinité, Fête-Dieu,
+  Sacré-Cœur (CR n. 91, 95-96). Un dimanche de IIe classe n'empêche pas une fête de Ire classe (n. 91).
+  Fêtes de IIe classe qui ferment un jour d'arrivée : S. Marc (25 avril), Ss. Philippe et Jacques
+  (11 mai), Visitation (2 juillet). Liste bornée aux fenêtres d'arrivée des 35 dates de Pâques.
+- L'Annonciation reportée après Pâques a sa place propre : le lundi après le dimanche in Albis
+  (n. 96a). Quand S. Joseph l'est aussi (2035, 2046), l'option `do` met l'Annonciation le lundi et
+  S. Joseph le mardi ; l'option `joseph-first` (n. 98 étendu), l'inverse.
+- La vigile d'une fête transférée est omise (n. 33, à vérifier : une vigile de IIe ou IIIe classe
+  tombe quand sa fête est transférée) : `X/X` au 23 juin (T14), au 28 juin (T15). La ligne `X/X` a
+  sa propre règle, `transfer.transferred-feast-vigil-omitted`, car son jour est celui de la vigile :
+  sous la règle de la fête, l'explication disait la fête « transférée au 06-23 » (relecture de P09).
+  Pas de décision : la règle écrite est explicite et DO la suit.
+- Explication : le modèle de T11 ne nomme que le jour d'arrivée. Il n'y ajoute pas « lundi après le
+  dimanche in Albis » : avant Pâques, la fête va au jour libre suivant (un lundi de Carême quand le
+  25 mars est un dimanche, par exemple 2057) ; sous `joseph-first`, elle va au mardi (relecture de
+  P09).
+
+Points de contrôle :
+
+- Contrôle des tables : 70 sur 70, sous la politique `divinum-officium` (options `do` des deux
+  décisions qui changent la table). Deux écarts de forme, écrits dans `check-transfer-tables.ts` :
+  - `11-02oct` (`e.txt` l. 34) : fichier de DO que l'occurrence ôte (`hc` l. 376) ; le moteur écrit
+    `X-X`, même effet (règle `transfer.t9-octave-day-placeholder`, propre à DO) ;
+  - clés `C…` (`C03-20`, `C04-05=Votive/Coronatio`, `327.txt` l. 27-28) : anniversaire du couronnement
+    du pape, lu par `check_coronatio`, pas par `occurrence` ; hors du contrôle, lot P12
+    (`papalCoronationAnniversary` ; fait : [messe.md](messe.md), « Couronnement »).
+- Un 1er mai un dimanche (2022, 2033, 2039, 2044, 2050) garde S. Joseph artisan, sans transfert.
+- Tests : une suite par règle, années 2020-2050 et cas des tables de Pâques sans année dans cette
+  période (T15 : Pâques le 22 avril ; T16 : Pâques le 24 avril).
+- Jours de consultation des décisions du calendrier : un test avec base
+  (`packages/liturgy-cli/test-content/decision-days.test.ts`) les compte sur 2020-2050, office et
+  messe, sous `divinum-officium`, `current` et `current` avec `joseph-first`, et les confronte à
+  `appliesOn` du registre (mêmes jours, ou `expectedCount`). La comparaison avec DO ne les voit pas
+  pour une confirmation, dont les options ne divergent jamais (relecture de P09). Exception écrite :
+  les vigiles du 28 juin et du 9 août de `vigilsOmitted`, ôtées par la branche c3 (lot P10). Le même
+  test vérifie que chaque étape notée fournit les paramètres de son modèle de phrase.
+
+### Transferts d'un jour (lot P09)
+
+La ligne du jour se lit comme `occurrence` lit `get_from_directorium('transfer', …)` (`hc`
+l. 101-134). Le jour, le moteur :
+
+- consulte la décision de la ligne (`applyDecision`). `annunciationAndJosephAfterEaster` n'est
+  consultée que là où ses deux options diffèrent : 8 jours (2035 et 2046). Les 2 et 3 avril, elles
+  placent des fêtes différentes. Les 19 et 25 mars, jours empêchés, la fête part sous les deux
+  options, mais pas au même jour : la décision choisit le jour d'arrivée que note l'explication
+  (`transfer.transferred-away`, `findDayTransferDestination` ; corrigé à la relecture de P09 : le
+  lot notait le jour de l'option `do` sous toute option) ;
+  `missionSundayCollect`, chaque dimanche des Missions (18 au 24 octobre, 31 jours), car son option
+  change aussi l'oraison de la Propagation (lot P11), pas seulement la table ;
+- répartit la valeur : un fichier `Tempora/…` va au temporal, les autres au sanctoral (`Sancti/` ajouté
+  quand il manque, `hc` l. 106-115), « ~ » sépare l'office et ses commémoraisons ;
+- trouve aussi si le fichier du jour est transféré ailleurs, et où, sous les réglages (`transfered`,
+  `Dir` l. 233-290 ; seule `annunciationAndJosephAfterEaster` change une destination : la ligne T17
+  ne nomme aucun fichier du calendrier ni du temporal, vérifié sur 2020-2050).
+
+Non porté (mort dans le calendrier général de 1960) : transferts permanents et propres diocésains
+(`$permTransfer`, `;;diocèse`), vigile transférée sans fichier (`v` final, l. 125-131).
+
+Jour d'arrivée d'une fête transférée (T11 à T16) : la ligne remplace les commémoraisons du jour (`hc`
+l. 222-225). Décision `transferArrivalDayCommemorations`, consultée quand le calendrier du jour n'est
+pas vide et que la valeur est une fête (pas `X-X` ni `X/X`) : 9 jours en 2020-2050 (2022-06-25,
+2027-04-05, 2032-04-05, 2033-06-25, 2035-04-02, 2038-05-03, 2038-06-25, 2044-06-25, 2046-04-02).
+Corrigé au lot P09 dans le registre : les dates 2035-04-02 et 2046-04-02 n'y comptaient que pour
+l'Annonciation et S. Joseph. L'oracle confirme : aucune commémoraison ces 9 jours.
+
+### Dimanche des Missions sous `sub-unica` (T17, lot P09)
+
+Le réglage courant de `missionSundayCollect` est `sub-unica` (lecture écrite, provisoire, à valider).
+Sous cette option, il n'y a pas de T17 : le sanctoral du 20 octobre reste `Sancti/10-20` (S. Jean de
+Kenty, IIIe classe, `Duplex;;3`), à l'office et à la messe. L'oraison de la Propagation est jointe à
+celle de la messe sous une seule conclusion (n. 453, lot P11).
+
+Ce que devient S. Jean de Kenty ces années-là (2024, 2030, 2041, 2047) : le dimanche de IIe classe
+l'emporte (lot P10). Un dimanche de IIe classe n'admet qu'une commémoraison, celle d'une fête de
+IIe classe (CR n. 111b, à vérifier) : pas de mémoire de S. Jean de Kenty. La règle écrite ne se tait
+pas : pas de nouvelle entrée du registre. DO fait de même pour toute fête de IIIe classe un dimanche
+(oracle : 2025-10-19, S. Pierre d'Alcantara, ni à l'office ni à la messe). L'office est donc le même
+sous les deux options (aucune mémoire) ; la messe diffère par l'oraison de la Propagation (mémoire de
+`Commune/Propaganda` sous `do`, oraison jointe sous `sub-unica`).
+
+### Temporal (lot P09)
+
+Port d'`occurrence` (`hc` l. 136-199, relu le 10 décembre 2026), pour le jour même :
+
+- fichier du jour : `Tempora/<semaine>-<jour>`, ou `Tempora/<semaine>` si la semaine est `Nat…`
+  (`hc` l. 141 ; `Tempora/Nat02`) ;
+- remplacement de 1960 (`Tabulae/Tempora/Generale.txt`, table `temporal_substitutions` du schéma 2) :
+  pris seulement vers un fichier du temporal (`hc` l. 146-157) ; 775 jours en 2020-2050 (règle
+  `temporal.substitution`, propre à DO) ;
+- un fichier du temporal transféré ici (T1, T3) remplace celui du jour (l. 162-166) ;
+- un fichier transféré ailleurs laisse le jour sans temporal (l. 167-172) ;
+- le fichier est lu s'il existe en latin, ou si la semaine est `Epi0` (l. 174) ; `officestring` en
+  donne les en-têtes (l. 182).
+
+Le jour où l'année n'a que 23 dimanches après la Pentecôte (2038), la semaine `Pent24` suit `Pent22` :
+la décision `twentyThreeSundaysAfterPentecost` est notée chaque jour de cette semaine (7 jours, du
+21 au 27 novembre 2038).
+
+Non porté : le paramètre « lendemain » (Vêpres, phase 5), `$initia` (Matines, phase 5), les transferts
+permanents (propres locaux).
+
+### `officestring` (lot P09)
+
+`officestring` (`SS` l. 860-917, relu le 10 décembre 2026) lit le fichier par `setupstring`, puis,
+pour le temporal :
+
+- féries de l'Avent après le 16 décembre : rang 2.1 porté à 4.9 (l. 877-879 ; section « Temps
+  liturgiques : bornes ») ;
+- jours `Pent…` et `Epi…` d'août à novembre (sauf `Pent01` à `Pent05`) : titre suivi de la semaine et
+  du mois (« III. Septembris », l. 896-909), puis en-têtes de `Tempora/<mois><semaine>-<jour>` versés
+  par-dessus (l. 910-915) ; 3654 jours en 2020-2050 (règle `officestring.month-week`).
+
+La semaine du mois vient de `computeMonthWeek(date, 'do')`, en un seul endroit
+(`computeOfficeMonthWeek`), partagé avec la messe (lot P13) : le point de décision de
+`monthWeeksOctoberNovember` (phase 5) couvrira les deux titres. Seuls `093-3`, `093-5` et `093-6`
+(Quatre-Temps de septembre) ont des en-têtes : la décision `septemberEmberDays` est notée ces jours-là
+(93 jours en 2020-2050).
+
+Ces effets valent aussi pour les commémoraisons lues par `officestring` (lot P11).
+
+### Sanctoral (lot P09)
+
+Port d'`occurrence` (`hc` l. 201-267, relu le 10 décembre 2026), pour le jour même :
+
+- clé du sanctoral (`get_sday`, section « Clé du sanctoral ») ; entrées du calendrier de ce jour
+  (l. 205-220) : la première est l'office, les autres ses commémoraisons ;
+- ligne de transfert du sanctoral : elle remplace l'office et les commémoraisons (l. 222-227 ;
+  décision `transferArrivalDayCommemorations`, plus haut) ;
+- office transféré ailleurs : le jour n'a plus d'office du sanctoral, les autres entrées restent des
+  commémoraisons (l. 228-231) ;
+- garde de S. Matthias (l. 233-237) : les 22 et 23 février des années bissextiles, `02-23o` ôté,
+  `02-23` lu `02-23r`. Le calendrier de 1960 donne déjà `Sancti/02-23r` : aucun effet en 2020-2050
+  (règle `sanctoral.leap-year-matthias-guard`, propre à DO) ;
+- lecture (l. 239-251) par `setupstring`, si le fichier existe en latin ;
+- octaves ôtées en Carême (l. 253-267 ; section « Temps liturgiques : bornes »).
+
+Non porté : transferts permanents ; renommage `11-02t` (l. 242, absent du calendrier de 1960) ; fête
+mobile du propre placée par le temporal (l. 269-291 : aucune cible de `Generale.txt` n'est du sanctoral
+en 1960) ; Vêpres et Complies (l. 294-362, phase 5). Les retraits de l'occurrence (l. 364-405) sont au
+lot P10.
+
+Contrôle informatif (2020-2050, office et messe, 22 646 jours) : la ligne de rang du candidat qui
+gagne chez l'oracle est la même que celle du moteur 21 825 fois. Les 10 différences sont les samedis
+16 juillet (T8, 2022, 2033, 2039, 2044, 2050, à l'office et à la messe) : l'oracle montre le rang de
+l'office du samedi (`Simplex;;1.3`, `hc` l. 1869), que pose la préséance (lot P10, fait). 811 jours ont
+un gagnant qui n'est ni le temporal ni le sanctoral : office du samedi (lot P10, fait), messes
+multiples (lot P12, fait : [messe.md](messe.md)).
+
+### Occurrence (lot P10)
+
+Port d'`occurrence` (`hc` l. 239, 364-514, relu le 10 décembre 2026), pour le jour même, à Laudes,
+dans le domaine du calcul (`src/precedence/`). Le moteur lit les rangs du domaine : rangs `horas` pour
+le jour, rangs `missa` pour la messe (option `do` de `massPrecedenceRanks`, dont le point de décision
+est au lot P12 : fait, [messe.md](messe.md), « Jour de la messe »). La marque `Festum Domini` est lue dans le même domaine ; à la messe, si elle diffère
+de celle de l'office, la décision `lordsFeastsList` est notée (aucun jour en 2020-2050).
+
+Ordre des étapes (T : nombre du temporal ; S : nombre du sanctoral) :
+
+1. Garde du bloc (l. 239) : les retraits ne sont examinés que si le sanctoral a un fichier latin (avant
+   l'octave ôtée en Carême, l. 253-267, dans le bloc : aucun jour de 2020-2050, test sans base depuis
+   le second tour de la relecture de P10), ou si `$tempTransfer` ne nomme pas un fichier du temporal.
+   `$tempTransfer` (l. 146-148) est la ligne de transfert indexée par le jour du temporal (`$tday`), à
+   défaut son remplacement de `Generale.txt` ; aucune table de transfert du calendrier général n'a de
+   clé du temporal (seules des tables locales, `Transfer/Augustanae`) : en 1960, c'est le remplacement.
+   Sinon, le sanctoral est vide et les commémoraisons restent. Exemple : les dimanches 23 juin où la
+   vigile omise (`X-X`, T5) rencontre `Pent02-0r` (2030, 2041, 2047) : rien n'est ôté ni noté
+   (corrigé à la relecture de P10 ; la garde lisait la ligne de transfert du jour civil).
+2. Retraits du sanctoral (l. 364-387 ; une seule branche chez DO, partagée par le moteur en quatre
+   règles, notée dans la première vraie) : c1 (T ≥ 6, S < 6) ; c3 (vigile un dimanche, hors décembre ;
+   confirmation `vigilsOmitted`) ; c4 (« infra octavam » hors du 25 au 31 décembre) ; c5 (dimanche :
+   T ≥ 6 et S < 6, ou T ≥ 5 et S < 5 ; le dimanche du Saint Nom, décision
+   `holyNameSundayJanuary5Commemoration` : son option `commemorate` garde le saint, noté sous la règle
+   `occurrence.c5-holy-name-saint-kept`). La branche c2 (octaves d'avant 1960) est morte en 1960 :
+   sa seule moitié possible est couverte par c1. Le saint ôté emporte ses commémoraisons. Sans saint ni
+   commémoraison, rien n'est noté (la branche de DO ne change rien).
+3. Sinon, retraits du temporal (l. 388-405) : b1 (S ≥ 6, T < 6, T autre que 2.1, 3.9 et 4.9, titre sans
+   « Dominica ») ; b2 (dimanche hors de `Nat1`, T ≤ 5, S ≥ 5, fête du Seigneur). Quand la marque est lue
+   par la décision `lordsFeastsList` et vaut faux, le dimanche est gardé, noté sous la règle
+   `occurrence.b2-sunday-kept`.
+4. Office de la Vierge le samedi (l. 423-443) : samedi, T < 1.4 et S < 1.4 ; le temporal devient
+   `Commune/C10x` (`C10a` en Avent, `C10b` en janvier et le 1er février, `C10c` après l'Épiphanie et en
+   Carême, `C10Pasc` au temps pascal, sinon `C10`), rang « Sanctæ Mariæ Sabbato;;Simplex;;1.3 ». Un saint
+   de 1.4 ou plus l'empêche ; le 12 janvier, décision `saturdayJanuary12Office` (option `do` : règle
+   `occurrence.saturday-of-our-lady-impeded` ; option `saturday-office` : office posé, règle
+   `occurrence.saturday-of-our-lady-january-12`). Du 2 au 11 janvier, confirmation
+   `saturdayOfOurLadyInChristmastide`.
+5. Octave de Noël ou abaissement (`elsif`, l. 457-468) : temporal `Nat1…` après le 28 décembre, le
+   sanctoral devient `Tempora/Nat<jour>`, que DO lit vide (décision
+   `christmasOctaveSundayCommemoration` ; en 1960, la branche ne joue que le dimanche : T3 ne place
+   `Nat1-0` qu'un dimanche, mesuré de 1583 à 4099) ; sinon,
+   fête de plus de 6 en Avent ou de la Septuagésime à Pâques, hors `12-24` et règle `Patronus` : 6.01.
+6. Octave de l'Épiphanie (l. 470-473, propre à DO) : sous `Epi1-0`, un saint à 5.6 passe à 2.9.
+7. Gagnant (l. 476-514), premier cas vrai : temporal par défaut (S ≤ 1.1, ou office du samedi) ; saint
+   si S > T (comparaison stricte) ; dimanche (titre « Dominica », hors `Nat1`) : la fête de Ire classe
+   ou du Seigneur gagne, l'Immaculée gagne un dimanche de l'Avent (confirmation
+   `immaculateOnAdventSunday`), sinon le temporal ; messe : une vigile de l'Avent hors Quatre-Temps
+   gagne (l. 508-511, propre à DO ; aucun jour en 2020-2050, test sans base) ; messe, `Pasc5-3` à 5 contre une fête à 5 : décision `ascensionVigilMassRank` ;
+   sinon le temporal.
+
+Jours de 2020-2050 (office, politique de fidélité, **mesuré** par le moteur) : c1 622, c3 10, c4 0,
+c5 818, b1 320, b2 52, samedi 359 (4 empêchés le 12 janvier), octave de Noël 12, abaissement 31,
+Immaculée 4, temporal par défaut 5 216, saint plus haut 5 487, temporal non dépassé 616. Les nombres de
+c1, c4 et c5 diffèrent de ceux de l'ADR 0008 (section 5.4, sonde du lot P00) : le moteur ne note un
+jour que dans la première sous-condition vraie, et jamais quand la branche ne change rien ; c4 vaut 0
+car le moteur écrit `X-X` au 2 novembre au lieu de `11-02oct` (T9), et c5 ôte ce fichier (ces 4 jours
+comptent dans c5). c5 valait 821 avant la correction de la garde (relecture de P10).
+
+Modèle de phrase : une issue de décision que le modèle de la branche contredirait (saint ou dimanche
+gardé, office du samedi malgré le seuil) prend une règle à part. Les tests le contrôlent : chaque jour
+des tests sans base, et 2020-2050 sous trois réglages avec la base (`decision-days.test.ts`).
+
+### Préséance (lot P10)
+
+Port de `precedence` (`hc` l. 1682-1870, jour même) et d'`extract_common` (l. 1589-1633) : fichier
+gagnant, nombre, ligne de rang, règle du jour, commun (`ex` ou `vide`), et deux retraits de toutes les
+mémoires : `Tempora none` quand le sanctoral gagne (vigile de Noël, 31 jours) ; `No Sunday
+commemoratio` un dimanche (31 jours ; le 13 janvier un dimanche, confirmation
+`holyFamilyJanuary13Sunday`, notée seulement s'il reste une mémoire à ôter). Office du samedi (commun
+`C10…`) : DO réécrit le rang (« Sanctæ Mariæ Sabbato;;Simplex;;1.3;;ex C10x ») et la règle (`ex C10x`,
+sans `Oratio Dominica`, l. 1866-1870) ; le samedi 16 juillet (`07-16sab`), aussi.
+
+Faits au lot P11 (section « Commémoraisons (lot P11) ») : mémoire du temporal, `climit1960`, paires
+de fêtes du Seigneur, 28 juin un dimanche. Au lot P12 : messes multiples (`m1` à `m3`) du gagnant
+de la préséance, commun `Epi1-0a` des féries après le Ier dimanche après l'Épiphanie, point de
+décision de `massPrecedenceRanks` (faits : [messe.md](messe.md)).
+
+### Classe (lot P10)
+
+Port de `rankname` (`hc` l. 2039-2142, branches de 1960) : libellés lus dans `Psalterium/Comment`
+(`[Festa]`, `[Dies Octavæ]`, `[classis]`, `[Vigilia]`). Branches : vigile de l'Épiphanie (« III. classis
+Vigilia II. classis ») ; vigile « In Vigilia » de rang 2.5 ou moins (IVe classe) ; office du samedi
+(commun C10, `hc` l. 2095-2096, « IV. classis » ; affichage `saturdayOfficeClass`, consulté chaque
+jour de cette branche : les 359 où l'occurrence pose `Commune/C10x` et les 5 samedis 16 juillet, où
+T8 place `07-16sab`, `ex C10` ; 364 jours en 2020-2050) ; jours dans l'octave de Pâques (« Dies
+Octavæ I. classis ») ; `Pasc6-6` et `Pasc5-3` ; féries du 17 au 24 décembre hors dimanche (IIe
+classe) ; sinon la partie entière du nombre (4.9 compte pour 5). Le numéro de classe (1 à 4, ou aucun
+pour « Feria ») vient de l'index de `[Festa]` ; le test avec base vérifie qu'il égale la classe du
+libellé.
+
+Mesure (2020-2050, office) : gagnant, numéro de classe et libellé identiques à l'oracle les 11 323
+jours (clés `horas.winner`, `horas.classNumber`, `horas.classLabel` de la comparaison). Messe (script
+du lot, hors comparaison jusqu'au lot P12) : gagnant (aux suffixes de messe `m1` à `m3` près), nombre
+et libellé identiques les 11 323 jours (premières messes). Depuis le lot P12, `missa.winner` est
+comparé : identique les 11 592 messes (**vérifié**).
+
+### Tableau des préséances (n. 91) et inversions latentes (lot P10)
+
+Les 28 numéros du tableau n. 91 sont des étiquettes (`PRECEDENCE_TABLE`, paraphrase française) : le
+numéro du gagnant entre dans l'explication (règle `precedence.table-number`), il ne décide rien. Le
+rattachement d'un candidat à un numéro (motifs sur les fichiers, titre, rang) est **supposé**.
+
+Invariant (test avec base `precedence-invariant.test.ts`, office et messe, politique de fidélité) : sur
+une année par type (date de Pâques × année bissextile ou non), le gagnant a un numéro inférieur ou égal
+à celui du perdant, et un samedi où rien n'est au-dessus du n° 27, le gagnant est l'office du samedi.
+Il y a **69 types**, pas 70 : Pâques le 24 avril n'arrive jamais une année bissextile de 1583 à 4099
+(comput du moteur). Le perdant est pris après le remplacement du dimanche dans l'octave de Noël. Un
+perdant ôté par un retrait (c1 à c5, b1, b2) est confronté d'après son candidat du calendrier, d'avant
+les retraits (relecture de P10 : sans cela, ces paires échappaient au test). Écarts, tous attribués :
+
+- samedis 12 janvier (13 janvier un dimanche), office et messe : `saturdayJanuary12Office` ;
+- messe, `Tempora/Quad1-2` (2.1 sans variante de 1960) contre une fête de IIIe classe (2049-03-09 en
+  2020-2050) : `massPrecedenceRanks` ;
+- messe, vigile de l'Ascension à égalité avec le 11 ou le 31 mai (2067, 2079, 2140, 2152 parmi les années
+  types) : `ascensionVigilMassRank`.
+
+Les paires IVe × IVe (n° 28 contre n° 28) ne sont pas tolérées en bloc : ce sont toutes des féries du 7
+au 12 janvier du sanctoral, gagnantes (136 jours en 2020-2050).
+
+Les 9 inversions latentes (`LATENT_INVERSIONS` ; ordre des nombres de DO contraire au tableau, sans
+effet en 2020-2050) :
+
+| N° | Domaine | Cas | Sort |
+|---|---|---|---|
+| 1 | les deux | fêtes de IIIe classe à 4 au-dessus des féries du Carême (3.9) | jamais rencontrées (test sans base, 1583-4099) |
+| 2 | les deux | 18 mars (2.1) à égalité avec les féries de l'Avent | jamais rencontrées |
+| 3 | les deux | vigiles de IIe classe au-dessus des Quatre-Temps | jamais rencontrées |
+| 4 | les deux | Sacré-Cœur (6) sous l'Immaculée et l'Assomption | jamais rencontrées |
+| 5 | les deux | vigile de la Pentecôte sous les jours d'octave | jamais rencontrées |
+| 6 | les deux | Défunts au-dessus d'un dimanche de IIe classe | réglée avant l'occurrence (T9) |
+| 7 | messe | vigile de l'Ascension à égalité avec une fête de IIe classe | décision `ascensionVigilMassRank` : 109 années de 1583 à 4099, aucune en 2020-2050, première 2067 |
+| 8 | messe | samedi des Quatre-Temps de l'Avent à 2.1 | sans effet (`fidelite.md`) |
+| 9 | messe | fêtes de IIIe classe de février à avril à 2.1 | sans effet (`fidelite.md`) |
+
+### Tableau d'occurrence (OCC, lot P10)
+
+Le tableau d'occurrence de 1960 (8 lignes × 16 colonnes, 128 cases) est transcrit depuis les images de
+l'aide de DO, lues dans la copie (`web/www/horas/Help/Rubrics/Occurrence table 1960.jpg` et `.gif`,
+commit `12159e7`), le 10 décembre 2026 (réponse R3). Transcription **à vérifier** (relecture humaine) ;
+provenance et empreintes dans `packages/liturgy-cli/test-content/occurrence-table-1960.ts`. Aucune case
+illisible ; le début de l'en-tête de la colonne 1 est coupé dans les deux images (« …and day within 2nd
+class octave »), et les en-têtes des colonnes 2 à 16 commencent par un guillemet de répétition dont le
+sens n'est pas établi.
+
+Test avec base (`occurrence-table.test.ts`, 2020-2050, office) : le sanctoral donne la ligne, le
+temporal la colonne (par les numéros du tableau n. 91, rattachement supposé ; candidats avant
+l'occurrence). 29 cases sur 128 sont rencontrées ; les codes 8 et 9 jamais. Le côté gagnant de DO suit
+la case, sauf trois exceptions écrites ailleurs, que l'image n'a pas (elle n'a pas les notes du
+tableau) : fête du Seigneur de IIe classe un dimanche de IIe classe (17 jours ; CR n. 16a, 17 ; branche
+b2) ; Immaculée un dimanche de l'Avent (4 jours ; CR n. 15) ; 13 janvier un dimanche, case 0 (4 jours ;
+VAR n. 24). La légende de l'image ne définit que les codes 1 à 9 : le sens du code 0 (« pas
+d'occurrence prévue ») est **supposé**, et ces 4 jours le contredisent. La vigile de Noël, vigile de Ire classe, n'a pas de ligne.
+Le test signale un désaccord nouveau sans rien décider.
+
+### Commémoraisons (lot P11)
+
+Port de la fin d'`occurrence` (`hc` l. 534-550, 670-778), de `climit1960` (l. 1993-2018), d'`oratio`
+et de `getcommemoratio` de l'office (`or` l. 248-625, 651-889 ; `getrefs`, l. 954-1146) et de la
+messe (`pr` l. 249-344, 379-565). Jour même : Laudes à l'office, chaque messe. Code :
+`packages/liturgy-engine/src/commemorations/`, `src/precedence/temporal-commemoration.ts`,
+`commemoration-limit.ts`. API : `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`,
+champ `laudesCommemorations`) et `computeMassCommemorations` (messe n).
+
+Liste après l'occurrence (`@commemoentries`) :
+
+- le saint gagne : le temporal passe en tête s'il atteint 2.1 (saint de rang 5 ou plus) ou 1.5, sauf
+  sous un saint de rang 7 ou plus, le 1er janvier, et un temporal « Cor… » sous le Précieux Sang
+  (l. 537-540) ; le 12 janvier
+  (`01-12t`), l'Épiphanie à sa place, à l'office (l. 534-537) ;
+- le temporal gagne : le saint passe en tête si `climit1960` l'admet (l. 670, 684-695) et si la règle du
+  temporal n'omet pas les mémoires ; sinon la première mémoire du calendrier, à la même condition
+  (l. 723-752 ; liste vidée si `climit1960` l'omet) ; `Epi1-0a` gagnant à l'office : l'Épiphanie en
+  tête (l. 772-778) ;
+- `$commemoratio` (mémoire retenue) : la première de la liste. Les retraits de la préséance s'y
+  ajoutent : paire de fêtes du Seigneur (`Festum Domini` du gagnant et de la mémoire retenue) et 28
+  juin un dimanche (`hc` l. 1804-1820). Aucun cas en 2020-2050, comme `climit1960` (mesuré).
+
+Laudes (`or` l. 248-601) :
+
+- rien si la règle dit « omit … commemoratio », ou si le jour est de rang 7 ou plus ;
+- textes inclus du gagnant (`[Commemoratio 2]`, sinon `[Commemoratio]`), sauf Ire classe hors
+  `Pasc0`, `Pasc7`, `Pent01`, et `nocomm1960` ; coupés aux lignes « ! » ; pièce omise : vide, octave
+  ou dimanche hors de l'octave de Noël (`nooctnat`), vigile incluse dans un saint hors des quatre
+  vigiles de 1960 ; clé 3000 (dimanche), 7900 + indice (octave), 9900 + indice ;
+- chaque fichier de la liste, si `getcommemoratio` en compose le texte : oraison (propre, du
+  dimanche avec « Oratio Dominica », `Oratio 2`, du commun, du pape) et antienne trouvées ; férie de
+  rang inférieur à 2.1 refusée ; jour dans une octave refusé sous un saint de IIe classe ; clé
+  10000 − 1000 × rang + indice (7000 pour un dimanche ou le 5 janvier) ; puis ses textes inclus et
+  sa vigile (clé 8500 + indice) ;
+- tri des clés en chaînes (`sort keys` de Perl ; nombres écrits comme Perl, `%.15g`) ; limite de
+  1960 : gagnant de rang 5 ou plus, ou férie de rang 4 ou plus, la première clé seule.
+
+Messe (`pr` l. 249-344, 379-509) :
+
+- formulaire de la messe n : `<gagnant>m<n>` s'il existe dans `missa` (`hc` l. 1756-1760) ; sa règle
+  et son rang ; les numéros de messe venaient de l'oracle jusqu'au lot P12, qui les calcule ;
+- code 2 : chaque fichier de la liste (rang du jour inférieur à 6, ou dimanche, ou rang 6, ou
+  temporal de rang 2 à 4), si son oraison est trouvée (propre, du commun, du dimanche, du pape) ;
+  férie de rang inférieur à 2 refusée ;
+- code 10 : texte inclus du gagnant (`[Commemoratio Oratio]`), sauf octave d'un jour de rang 5 ou
+  plus, dimanche, rang au-dessus de 6.9, `nocomm1960`, « no commemoratio » ; Propagation
+  (`Tempora/10-DUP`) le dimanche des Missions, option `do` de `missionSundayCollect` (issue
+  `collect: 'commemoration'`) ; sous `sub-unica`, elle n'est pas une mémoire ; code 22 : texte inclus de la mémoire retenue,
+  sous la IIe classe ;
+- clés de `setcc` (dimanche 10, saint 30 + 8 − rang, octave 40, férie majeure 50, vigile 60, simple ou
+  texte inclus 80, 99 le dimanche des Missions ; `Comkey=`), puis « 1 » ou « 0 », puis l'indice ;
+  clés de 999 ou moins écartées (`getcc`) ; IIe classe ou plus : la première insérée, sauf du 25 au
+  31 décembre (`nooctnat`, `hc` l. 2295-2297 : aucune limite) ; plafond 3. Sous l'option écrite
+  `first-by-order` de `massCommemorationLimitChoice` : la première selon l'ordre, octave de Noël
+  comprise (n. 111c ne l'excepte pas ; relecture de P11) ;
+- grandes litanies : décision `rogationsGreaterLitanies` le 25 avril (le mardi de Pâques si Pâques
+  tombe le 24 ou le 25 avril ; `findGreaterLitaniesDate`).
+
+Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoration-days.test.ts`) :
+
+| Id | Consultée | Option `do` | Autre option | Jours de désaccord |
+|---|---|---|---|---|
+| `seasonCommemoration` | deux candidates au moins : 203 jours (Laudes 198, messe 203) | temporal mis en tête | liste lue | 0 |
+| `commemorationOrder` | les mêmes jours | clés de DO | mémoire du temps, puis n. 91 ; à égalité, clés de DO du domaine | 0 |
+| `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 69 jours (aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
+| `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
+| `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
+
+Liste lue de `seasonCommemoration` (supposée) : dimanches, féries de l'Avent, du Carême (dès le
+mercredi des Cendres) et de la Passion, Quatre-Temps (titre lu après `officestring`), jours dans
+l'octave de Noël ; jamais un texte inclus (identifiant suffixé), ni les grandes litanies (n. 81). Le
+numéro de n. 91 d'une mémoire est celui de son fichier (rattachement supposé) ; un texte inclus est
+une simple mémoire.
+
+Égalité de n. 91 sous `precedence-table` (relecture de P11, second tour) : deux mémoires de même
+numéro (deux simples mémoires, par exemple) gardent l'ordre des clés de DO, et ces clés diffèrent d'un
+domaine à l'autre. Avec le plafond `two` de `commemorationCountLowerClasses`, Laudes et la messe
+peuvent alors omettre des mémoires différentes. **Mesuré** sur 1900-2300 (politique `current`,
+Laudes et messe 1) : 46 jours où, parmi les mémoires que DO dit aux deux domaines, `current` n'omet
+pas les mêmes à Laudes et à la messe. 40 sont des 25 avril un dimanche (S. Marc à Laudes, litanies
+seules à la messe : `rogationsGreaterLitanies`, voulu). Les 6 autres sont des 14 avril, vendredi de la
+Passion (1905, 1916, 2000, 2079, 2152, 2220 ; Pâques le 23 avril), aucun en 2020-2050.
+Ce jour-là, sous `Tempora/Quad5-5Feria` (IIIe classe), trois candidates : `Sancti/04-14` (S. Justin,
+`Duplex;;3`), `Sancti/04-14t` (`Simplex;;1.1`) et le texte inclus des Sept Douleurs
+(`Tempora/Quad5-5Feria#Commemoratio`), ces deux dernières simples mémoires de n. 91. Clés de Laudes :
+7002, 8903, 9901 ; de la messe : 3600, 5002, 8001 (les Sept Douleurs avant `04-14t`). Sous `current`,
+Laudes gardent `04-14` et `04-14t`, la messe `04-14` et les Sept Douleurs ; sous la politique de
+fidélité, les trois sont dites aux deux. Réglage gardé en attendant le propriétaire (registre, notes de
+`commemorationOrder` et de `commemorationCountLowerClasses`) ; test avec base pour le 14 avril 2079
+(`commemoration-days.test.ts`, deux politiques).
+
+Identifiants (ADR 0008, section 8.4) : le moteur les produit dans la grammaire de la comparaison
+(`COMMEMORATION_ID_PATTERN`, même source que le comparateur ; test dans `tools/reference`).
+
+Mesure (`liturgie:comparer -- --check`, 2020-2050) : `horas.laudesCommemorations` identique à
+l'oracle les 11 323 jours (7 903 sans mémoire, 3 286 à une, 134 à deux) ; `missa.commemorations`
+identique les 11 592 messes, dont les trois messes de Noël et des Défunts (numéros empruntés). Passe
+des réglages : 34 écarts à la messe, tous attribués : `missionSundayCollect` 26 (les 5 autres
+dimanches des Missions sont des 18 octobre, où S. Luc, inséré le premier, reste seul sous les deux
+options) et `rogationsGreaterLitanies` 8. Branches sans cas en 2020-2050 (paire « Festum Domini »,
+28 juin un dimanche, Épiphanie à Laudes, `climit1960`, vigile à Laudes, code 22, plafond 3, dispense
+de l'octave de Noël) : gardées par des tests sans base (relecture de P11).
+
+Approximations du moteur (**supposé**, mesuré sans écart sur 2020-2050) :
+
+- présence d'une section jugée sur `sectionNames` (une section peut n'avoir que des variantes sous
+  condition) ; l'instantané n'a pas le texte des oraisons et antiennes ;
+- un renvoi `@Fichier:…Oratio…` d'une section `[Commemoratio…]` devient le titre que DO lui donne
+  (« !Commemoratio » et l'`[Officium]` du fichier) et des lignes neutres : les tests de DO ne portent
+  que sur les titres. Renvoi à `Commemoratio…` ou à `Octava…` : DO lit la section du mot seul (`$ita`,
+  `[Commemoratio]` ou `[Octava]`), puis `<mot> <ind>`, puis l'autre indice, écrit sinon « <fichier>
+  <élément> <ind> missing », et omet une octave ou une mémoire déjà dite (`$octavam`, `or` l. 997-1024) ;
+  le moteur lit la section que nomme le renvoi si ce nom contient « Commemoratio », sans ces replis ni
+  ce filtre, et écrit « <fichier> <élément> missing » pour `Octava…`. Renvoi à toute autre section : DO
+  en lit le texte et n'écrit cette ligne que si la section manque (l. 1136-1141) ; le moteur l'écrit
+  toujours, titres perdus. Seuls des offices d'autres rubriques (tridentines, Divino Afflatu,
+  cisterciennes) et les propres de Passau ont ces deux dernières sortes de renvois (relevé de la
+  relecture de P11) ;
+- `$solemn` (messe chantée, `pr` l. 258 ; décision `sungMassCommemorations`, hors de la phase) et les
+  variantes d'autres versions ne sont pas portés ; retraits de la
+  préséance jugés sur le gagnant de l'office, pas sur le formulaire `m<n>` ;
+- la lecture des mémoires par `officestring` note aussi la confirmation `septemberEmberDays`
+  (Quatre-Temps de septembre commémorés), seulement des jours où le calendrier la note déjà (mesuré).
 
 ## Jeûne et abstinence
 
@@ -146,11 +877,12 @@ est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts lis
   option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
   `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a
   montré aucun effet à ce jour. Pour 11 entrées, la lecture écrite dit la même chose que DO ;
-- **lecture non explicite** (26 entrées) : le réglage courant est le comportement de DO. La question
+- **lecture non explicite** (27 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**. Les 16 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
   11 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
-  possibles, confirmer DO ou l'autre lecture. Les 10 hors de la phase 2 reçoivent options et
-  recommandation dans leur phase.
+  possibles, confirmer DO ou l'autre lecture. Les 11 hors de la phase 2 reçoivent options et
+  recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5, ajoutée au lot P07) a déjà
+  les siennes.
 
 Trois politiques existent : `current` (ces réglages, par défaut), `divinum-officium` (DO partout) et
 `written-rubrics` (la lecture écrite partout où il y en a une), les deux dernières pour comparer.
@@ -171,7 +903,7 @@ ouverte » pour une lecture non explicite.
 | `saturdayJanuary12Office` | D | Samedi 12 janvier (13 un dimanche) : samedi de la Vierge ou férie ? | CR n. 78, 169, 213, 221a ; VAR n. 24 | Férie `Sancti/01-12` (`hc` l. 423-443) ; 4 jours | `saturday-office`, à valider |
 | `saturdayOfOurLadyInChristmastide` | C | Samedis du 2 au 11 janvier : office de la Vierge ? | CR n. 78 | `C10b` (`hc` l. 1722-1729) | DO (lecture écrite identique), à valider |
 | `christmasOctaveSundayCommemoration` | D | Dimanche du 29 au 31 décembre : une mémoire ? | CR n. 69, 108c, 111b, 112c | Aucune (`hc` l. 457-463 ; `missa/Latin/Tempora/Nat1-0.txt` l. 30, 59, 71) ; 12 jours | DO, question ouverte |
-| `transferArrivalDayCommemorations` | C | Jour d'arrivée d'un transfert : ses mémoires effacées ? | CR n. 108, 111a | Effacées (`hc` l. 201-421) ; 2035-04-02, 2046-04-02 | DO (lecture écrite identique), à valider |
+| `transferArrivalDayCommemorations` | C | Jour d'arrivée d'un transfert : ses mémoires effacées ? | CR n. 108, 111a | Effacées (`hc` l. 222-225) ; 9 jours (T11 à T16 sur un jour à calendrier non vide ; corrigé au lot P09) | DO (lecture écrite identique), à valider |
 | `annunciationAndJosephAfterEaster` | D | Annonciation et S. Joseph reportés après Pâques : place propre de l'Annonciation (n. 96a), ou n. 98 (office empêché le premier) étendu à deux fêtes qui ne tombent pas à des jours successifs (19 et 25 mars) ? | CR n. 96a, 97, 98 | Annonciation lundi, S. Joseph mardi (`Transfer/325.txt` l. 7-9) ; 2035, 2046 | DO, question ouverte |
 | `holyNamePlacement` | C | Saint Nom : dimanche du 2 au 5 janvier, sinon le 2 (ligne `01-00`) ? | CR n. 17a | `Transfer/a.txt`-`g.txt` l. 2 | DO (lecture écrite identique), à valider |
 | `leapYearFeasts` | C | Année bissextile : 24 février doublé, S. Matthias le 25 ? | CAL ; TAB | `get_sday` (`Date.pm` l. 254-271) | DO (lecture écrite identique), à valider |
@@ -186,7 +918,7 @@ ouverte » pour une lecture non explicite.
 | `allSoulsOnSunday` | C | Défunts un dimanche : reportés au lundi 3 ? | CR n. 16b, 91, 96b | `11-03sec` (`Transfer/e.txt` l. 34, 38) ; 2025, 2031, 2036, 2042 | DO (lecture écrite identique), à valider |
 | `immaculateOnAdventSunday` | C | 8 décembre un dimanche : Immaculée avant le dimanche ? | CR n. 15 | Oui (`hc` l. 494-496) ; 2024, 2030, 2041, 2047 | DO (lecture écrite identique), à valider |
 | `ascensionVigilMassRank` | L | Messe : vigile de l'Ascension contre une fête de IIe classe ? | CR n. 91 | Égalité à 5 : la vigile (`missa` `Pasc5-3`) ; aucun cas en 2020-2050 | `feast`, à valider |
-| `saturdayOfficeClass` | A | Classe affichée de l'office du samedi ? | CR n. 91 (n° 27) | IVe classe (rang 1.3) ; 359 jours | DO, question ouverte |
+| `saturdayOfficeClass` | A | Classe affichée de l'office du samedi ? | CR n. 91 (n° 27) | IVe classe (rang 1.3 ; 1.4 pour `07-16sab`) ; 364 jours | DO, question ouverte |
 | `seasonCommemoration` | D | Quelles mémoires sont « du temps » ? | CR n. 81, 112c, 113 | Mémoire du temporal en tête (`hc` l. 516-548) ; notion non définie | DO, question ouverte |
 
 ### Commémoraisons (phase 2)
@@ -195,10 +927,10 @@ ouverte » pour une lecture non explicite.
 |---|---|---|---|---|---|
 | `missionSundayCollect` | D | Dimanche des Missions : comment dire l'oraison de la Propagation ? | CR n. 111b, 444-446, 453 | Messe du dimanche. Mémoire `10-DUP` les dimanches du 18 au 24 octobre, perdue le 18 (S. Luc) ; si le 20 est un dimanche, mémoire de `Commune/Propaganda`, jamais gagnante (`pr` l. 324, 445-457 ; `Transfer/f.txt` l. 22) ; 31 jours | `sub-unica`, à valider |
 | `rogationsGreaterLitanies` | D | Grandes litanies quand S. Marc n'est pas dit : mémoire ? | CR n. 80, 81, 108f, 111a-b | Seulement si `Sancti/04-25` gagne (`missa/Latin/Sancti/04-25.txt` l. 28, 56, 68) ; 8 jours | `privileged`, à valider |
-| `papalCoronationAnniversary` | D | Oraison du couronnement : chaque 18 mai avec « N. », ou selon n. 449-450 (empêchement, renvoi) ? | CR n. 91, 449, 450 | Chaque 18 mai, même à l'Ascension (2023, 2034, 2045) (`Directorium.pm` l. 295-299 ; `pr` l. 249-255) ; 34 jours de désaccord | `configured`, à valider |
+| `papalCoronationAnniversary` | D | Oraison du couronnement : chaque 18 mai, ou selon n. 449-450 (anniversaire du pape régnant, empêchement, renvoi) ? | CR n. 91, 363, 364, 449, 450 | Chaque 18 mai, même à l'Ascension (2023, 2034, 2045) (`Directorium.pm` l. 295-299 ; `pr` l. 249-255) ; nom du réglage « Pope » de DO, « Leonem » par défaut (`pr` l. 814-831 ; l'oracle, sans ce réglage, rend « N. ») ; 34 jours de désaccord | `configured`, à valider |
 | `commemorationOrder` | D | Ordre de plusieurs mémoires ? | CR n. 113-114 | Clés de `setcc` (`pr` l. 379-431) et de l'office (`or` l. 591-601) | `precedence-table`, à valider |
 | `commemorationCountLowerClasses` | D | IIIe et IVe classe : deux ou trois mémoires au plus ? | CR n. 111d | Plafond 3 (`pr` l. 400) ; jamais 3 observées | `two`, à valider |
-| `massCommemorationLimitChoice` | D | IIe classe à la messe : quelle mémoire garder ? | CR n. 111b-c, 113 | La première insérée (`pr` l. 391-399), sauf du 25 au 31 décembre | `first-by-order`, à valider |
+| `massCommemorationLimitChoice` | D | IIe classe à la messe : quelle mémoire garder, et la limite vaut-elle du 25 au 31 décembre ? | CR n. 111b-c, 113 | La première insérée (`pr` l. 391-399) ; aucune limite du 25 au 31 décembre (`nooctnat`) | `first-by-order` (octave comprise), à valider |
 
 ### Messe (phase 2)
 
@@ -236,6 +968,7 @@ ouverte » pour une lecture non explicite.
 | `firstClassOctaveDaysConcurrence` | D, phase 5 | Jours des octaves de Ire classe en concurrence ? | CR n. 13, 76c, 77, 105 | Non étudié | DO, question ouverte |
 | `allSoulsFirstVespers` | D, phase 5 | Défunts : début à Matines ? | — (numéros du bréviaire à relever en phase 5) | Oui, avec un doute dans le code (`hc` l. 307-311) | DO, question ouverte |
 | `immaculateConceptionVespers` | D, phase 5 | Immaculée et IIe dimanche de l'Avent : Vêpres ? | CR n. 15, 104, 105, 112a | Branches propres (`hc` l. 495, 1213-1214, 1234-1235) ; ex. 2025-12-07 | DO, question ouverte |
+| `monthWeeksOctoberNovember` | D, phase 5 | Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises ? | CR n. 19, 225 | Octobre sans IIIe semaine (premier dimanche du 4 au 7), novembre compté depuis l'Avent (`Date.pm` l. 230-244) ; 889 jours ; en phase 2, titres de l'office et de la messe (276 jours chacun) | DO, question ouverte |
 | `laudesOnlyCommemorationsDisplay` | A, phase 3 | Mémoire « ad Laudes tantum » à l'écran ? | — | En-tête de DO (`hc` l. 547-548) | DO, question ouverte |
 | `sungMassCommemorations` | D, hors phase | Messe chantée : quelles mémoires ? | CR n. 111a, 434 | Toutes ôtées (`pr` l. 257-258) | `privileged-only`, à valider (sans effet en phase 2 : messe basse seulement) |
 | `condition196WithoutSubject` | D, propre local | Sens de « (196) » sans sujet ? | — | `horas/Sancti/Brasilia/07-09-ReginaPacis` | DO, question ouverte |
@@ -255,16 +988,17 @@ En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommem
 `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`, `seasonCommemoration`,
 `dataPrefaces`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
 `palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown`, `nonRubrica1960Condition`.
-Hors de la phase 2 (10 entrées : phases 3 et 5, propres locaux), options et recommandation viennent
-dans la phase de l'entrée.
+Hors de la phase 2 (11 entrées : phases 3 et 5, propres locaux), options et recommandation viennent
+dans la phase de l'entrée ; `monthWeeksOctoberNovember` (lot P07) a déjà les siennes.
 
 Les jours touchés sont de deux sortes : ceux où la règle joue (`appliesOn`) et ceux où les options
 divergent (`disagreesOn`, contrôlés par la comparaison). Un nombre de jours de la colonne
 « Comportement de DO » est celui de `disagreesOn` quand l'entrée en a une liste exacte. Sinon, c'est
 celui d'`appliesOn` : confirmation, affichage ou entrée hors de la phase 2, où `disagreesOn` est nul
-(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 359,
-`septemberEmberUnderMatthew` 13) ; désaccord encore « à mesurer » (`dayColorSource` 15). Une entrée à
-`disagreesOn` nul ne signale jamais de désaccord (ADR 0008, section 8.7).
+(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364,
+`septemberEmberUnderMatthew` 13, `monthWeeksOctoberNovember` 889) ; désaccord encore « à mesurer »
+(`dayColorSource` 15). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
+section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
 [decisions-rubriques.md](decisions-rubriques.md), créé au lot P00 ; le lot P08 le transcrit en code.
@@ -302,9 +1036,12 @@ l'édition latine (ADR 0008, « Décisions du propriétaire »).
 Reste :
 
 - Valider, point par point, les 28 lectures écrites appliquées à titre provisoire ; répondre aux
-  26 questions ouvertes du registre (ADR 0008, « Points laissés au propriétaire »).
+  27 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
+  omises en octobre et en novembre ; ADR 0008, « Points laissés au propriétaire »).
 - Quelle édition latine des *Rubricæ generales* sert de référence (Q-E1) ? Les numéros restent « à
   vérifier » jusque-là.
+- Relire la transcription du tableau d'occurrence (OCC, lot P10 ; « à vérifier ») ; lire le début coupé
+  de l'en-tête de sa colonne 1 sur une autre source.
 - Quelle source pour les normes du jeûne et de l'abstinence (discipline actuelle, et discipline de
   1962) ?
 - Quels missel et bréviaire de 1962 pour le contrôle humain ?

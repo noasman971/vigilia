@@ -1,13 +1,16 @@
 /**
  * Écarts dus aux réglages, et jours où les options d'une décision divergent (ADR 0008, sections 7.5
- * et 8.7). Squelette du lot P02 : la forme et l'attribution simple sont là ; le registre des décisions
- * (états `provisional`, `pending`, `decided`, catégorie de l'écart, `disagreesOn`, décision inconnue)
- * est branché au lot P08.
+ * et 8.7). Attribution et comptage, sans le registre (lot P02). Ce qui lit le registre des décisions
+ * (états, catégorie de l'écart, décisions non mesurées, `disagreesOn`, décision inconnue) est dans
+ * `decision-checks.ts` (lot P08).
  *
  * Un écart de la passe des réglages (`current`) qui n'existe pas, avec la même valeur de Vigilia, dans
  * la passe de fidélité (`divinum-officium`) vient des réglages. Il est attribué aux décisions dont
- * l'option prise n'est pas `do` et dont les options divergent ce jour-là (traces `AppliedDecision`).
- * Sans décision : écart inexpliqué, `--check` échoue. Rien n'est caché ni classé à la main.
+ * l'issue de l'option prise diffère, ce jour-là, de celle de `do` (traces `AppliedDecision`). Ce
+ * critère, et non « option autre que `do` et options divergentes », vaut aussi pour une décision à
+ * plus de deux options : une troisième option peut diverger alors que l'option prise rend l'issue de
+ * `do` (seconde relecture de P08). Sans décision : écart inexpliqué, `--check` échoue. Rien n'est
+ * caché ni classé à la main.
  */
 import { areComparableValuesEqual, type UnitOutcome } from './compare-days.ts';
 import type { AppliedDecisionTrace } from './vigilia-side.ts';
@@ -17,7 +20,7 @@ export const DIVINUM_OFFICIUM_OPTION = 'do';
 
 /** Nombres d'une décision, au format de `decisionDisagreements`. */
 export type DecisionDisagreementCounts = {
-  /** Jours où ses options divergent (`optionsDisagree`), quel que soit le réglage. */
+  /** Jours où ses options divergent (`optionsDisagree`), sur la passe de fidélité (chemin de DO). */
   optionsDisagreeDays: number;
   /** Écarts avec Divinum Officium (unités) attribués à elle sous `current`. */
   attributedDifferences: number;
@@ -27,13 +30,23 @@ export type DecisionDisagreementCounts = {
 export type AttributedDifference = { outcome: UnitOutcome; decisionIds: string[] };
 
 /**
- * Décisions qui expliquent un écart dû aux réglages, d'après les traces du jour.
+ * Vrai si l'issue de l'option prise diffère de celle de `do`. Une trace sans l'une des deux issues
+ * n'explique rien (elle est refusée par `--check`, `decision-checks.ts`).
+ * @param trace Trace d'un point de décision.
+ */
+export function isTakenOutcomeDifferentFromDo(trace: AppliedDecisionTrace): boolean {
+  const taken = trace.outcomes[trace.option];
+  const reference = trace.outcomes[DIVINUM_OFFICIUM_OPTION];
+  return taken !== undefined && reference !== undefined && taken !== reference;
+}
+
+/**
+ * Décisions qui expliquent un écart dû aux réglages, d'après les traces du jour : celles dont l'issue
+ * de l'option prise diffère de celle de `do`.
  * @param traces Décisions consultées ce jour-là, sous `current`.
  */
 export function listAttributableDecisions(traces: readonly AppliedDecisionTrace[]): string[] {
-  const ids = traces
-    .filter((trace) => trace.optionsDisagree && trace.option !== DIVINUM_OFFICIUM_OPTION)
-    .map((trace) => trace.decisionId);
+  const ids = traces.filter(isTakenOutcomeDifferentFromDo).map((trace) => trace.decisionId);
   return [...new Set(ids)].sort();
 }
 
@@ -61,9 +74,10 @@ export function attributeSettingsDifferences(
 }
 
 /**
- * Nombres par décision : jours où ses options divergent (toutes les traces de la passe des réglages)
- * et écarts attribués. Vide tant que le moteur ne consulte aucune décision.
- * @param tracesByDate Traces de la passe des réglages, par date.
+ * Nombres par décision : jours où ses options divergent (toutes les traces de la passe donnée ; la
+ * comparaison donne celle de fidélité) et écarts attribués. Vide tant que le moteur ne consulte aucune
+ * décision.
+ * @param tracesByDate Traces d'une passe, par date (passe de fidélité dans la comparaison).
  * @param attributed Écarts attribués.
  */
 export function countDecisionDisagreements(

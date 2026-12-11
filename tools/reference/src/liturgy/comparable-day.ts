@@ -34,10 +34,19 @@ export const OFFICE_KEYS = [
   'title',
 ] as const;
 
-/** Clés de chaque messe (ADR 0008, sections 6.3 et 8.3). `rank` et `title` sont informatives. */
+/**
+ * Clés de chaque messe (ADR 0008, sections 6.3 et 8.3). `rank` et `title` sont informatives. Formulaire
+ * de la messe : `massChoice` (nom de la messe dans « celebranda aut … »), `rankLine`, `rule` (lignes
+ * de la règle, conditions de la messe n jugées), `commune` (relecture de P12 : la composition du lot
+ * P13 les lit, aucun autre contrôle ne les gardait).
+ */
 export const MASS_KEYS = [
   'temporal',
   'winner',
+  'massChoice',
+  'rankLine',
+  'rule',
+  'commune',
   'gloria',
   'credo',
   'isFullText',
@@ -187,6 +196,10 @@ export function toComparableMass(line: MassDayLine): ComparableMass {
   return {
     temporal: line.temporal,
     winner: normalizeFileName(line.winner),
+    massChoice: line.massChoice,
+    rankLine: line.rankLine,
+    rule: line.rule,
+    commune: line.commune === null ? null : normalizeFileName(line.commune),
     gloria: line.gloria,
     credo: line.credo,
     isFullText: line.isFullText,

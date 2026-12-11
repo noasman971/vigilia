@@ -1,11 +1,13 @@
 // Côté Vigilia : adaptateur d'amorçage, appels limités aux familles actives, traces des décisions,
 // attribution des écarts des réglages et rapport d'impact (squelettes du lot P02).
 import { describe, expect, it } from 'vitest';
+import { applyDecision, createExplanationRecorder, listAppliedDecisions } from '@vigilia/liturgy-engine';
 import type { KeyFamily } from '../../src/liturgy/comparable-day.ts';
 import type { UnitOutcome } from '../../src/liturgy/compare-days.ts';
 import {
   attributeSettingsDifferences,
   countDecisionDisagreements,
+  isTakenOutcomeDifferentFromDo,
   listAttributableDecisions,
 } from '../../src/liturgy/decision-disagreements.ts';
 import {
@@ -17,10 +19,12 @@ import { computeTextFingerprint } from '../../src/liturgy/normalize-liturgy.ts';
 import {
   collectVigiliaValues,
   createBootstrapVigiliaSide,
+  type AppliedDecisionTrace,
   type SideValues,
   type VigiliaSettings,
   type VigiliaSide,
 } from '../../src/liturgy/vigilia-side.ts';
+import { createTrace } from './decision-fixtures.ts';
 
 const CURRENT: VigiliaSettings = { policy: 'current', overrides: {} };
 
@@ -32,7 +36,7 @@ function createCountingSide(): { side: VigiliaSide; calls: string[] } {
       calls.push('computeDay');
       return {
         keys: { winner: 'Sancti/99-01' },
-        appliedDecisions: [{ decisionId: 'ficta', option: 'do', optionsDisagree: true }],
+        appliedDecisions: [createTrace('ficta', 'do')],
       };
     },
     planMass: () => {
@@ -87,21 +91,56 @@ function createOutcome(unit: string, vigiliaValue: string): UnitOutcome {
 }
 
 describe('attribution aux décisions', () => {
-  it('ne retient que les décisions dont l’option n’est pas « do » et qui divergent ce jour-là', () => {
+  it('ne retient que les décisions dont l’issue prise diffère de celle de « do » ce jour-là', () => {
     expect(
       listAttributableDecisions([
-        { decisionId: 'b', option: 'rubricae', optionsDisagree: true },
-        { decisionId: 'a', option: 'rubricae', optionsDisagree: true },
-        { decisionId: 'c', option: 'do', optionsDisagree: true },
-        { decisionId: 'd', option: 'rubricae', optionsDisagree: false },
+        createTrace('b'),
+        createTrace('a'),
+        createTrace('a'),
+        createTrace('c', 'do'),
+        createTrace('d', 'rubricae', false),
       ]),
     ).toEqual(['a', 'b']);
   });
 
+  it('décision à trois options : une troisième option qui diverge n’attribue pas l’écart', () => {
+    // Comme papalCoronationAnniversary un 19 mai de disagreesOn : l'option prise rend l'issue de do.
+    const outcomes = { do: 'nulla', alia: 'Oratio', configurata: 'nulla' };
+    const sameAsDo: AppliedDecisionTrace = {
+      decisionId: 'tres',
+      option: 'configurata',
+      outcomes,
+      optionsDisagree: true,
+    };
+    const otherThanDo: AppliedDecisionTrace = { ...sameAsDo, option: 'alia' };
+    expect(isTakenOutcomeDifferentFromDo(sameAsDo)).toBe(false);
+    expect(isTakenOutcomeDifferentFromDo(otherThanDo)).toBe(true);
+    expect(listAttributableDecisions([sameAsDo])).toEqual([]);
+    expect(listAttributableDecisions([otherThanDo])).toEqual(['tres']);
+    const outcome = createOutcome('2030-05-19|horas|winner', 'X/1');
+    const attributed = attributeSettingsDifferences([outcome], [], new Map([['2030-05-19', [sameAsDo]]]));
+    expect(attributed).toEqual([{ outcome, decisionIds: [] }]);
+  });
+
+  it('la trace du moteur (AppliedDecision) se passe telle quelle à la comparaison', () => {
+    const recorder = createExplanationRecorder();
+    const settings = { policy: 'current', overrides: {} } as const;
+    const outcomes = { do: () => 'Textus primus', 'office-ranks': () => 'Textus secundus' };
+    applyDecision('massPrecedenceRanks', outcomes, { settings, recorder }, String);
+    const traces: readonly AppliedDecisionTrace[] = listAppliedDecisions(recorder);
+    expect(listAttributableDecisions(traces)).toEqual(['massPrecedenceRanks']);
+  });
+
+  it('trace sans l’issue de l’option prise ou de « do » : n’explique rien', () => {
+    const partial = { ...createTrace('a'), outcomes: { rubricae: 'Textus secundus' } };
+    expect(isTakenOutcomeDifferentFromDo(partial)).toBe(false);
+    expect(isTakenOutcomeDifferentFromDo({ ...createTrace('a'), outcomes: { do: 'Textus primus' } })).toBe(
+      false,
+    );
+  });
+
   it('écarte un écart déjà dans la passe de fidélité avec la même valeur', () => {
-    const traces = new Map([
-      ['2030-01-02', [{ decisionId: 'a', option: 'rubricae', optionsDisagree: true }]],
-    ]);
+    const traces = new Map([['2030-01-02', [createTrace('a')]]]);
     const attributed = attributeSettingsDifferences(
       [createOutcome('2030-01-01|horas|winner', 'X/1'), createOutcome('2030-01-02|horas|winner', 'X/2')],
       [createOutcome('2030-01-01|horas|winner', 'X/1')],

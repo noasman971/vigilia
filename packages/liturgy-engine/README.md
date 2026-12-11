@@ -4,7 +4,7 @@ Moteur liturgique de Vigilia : calendrier de 1960, composition de la messe et de
 
 - TypeScript pur, **zéro I/O**, sans Expo ni React : il tourne dans Node, l'app et le site.
 - Pas de types Node dans `tsconfig.json` : le compilateur refuse `process`, `fs` ou le DOM.
-- Une date liturgique sera un jour civil (année, mois, jour), sans heure ni fuseau.
+- Une date liturgique est un jour civil (année, mois, jour), sans heure ni fuseau (`CivilDate`).
 
 ## État
 
@@ -20,6 +20,80 @@ Portés depuis `SetupString.pl` de
   servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
   Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
+Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; règles dans
+`docs/calendrier.md`, « Règles écrites ») : les **dates** (`src/dates/`). Jour civil et domaine
+1583-4099, Ier dimanche de l'Avent (`getadvent`), lettres dominicales (d'après `load_transfers`,
+`Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour d'`occurrence`,
+`horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960), clé du
+sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5. La clé
+`temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`). Pâques n'est pas portée :
+algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
+licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
+
+Portés depuis `SetupString.pl`, `horascommon.pl` et `Directorium.pm` (`transfered`, l. 233-290 :
+office transféré ailleurs) (lot P09, ADR 0008, sections 5.2 et 5.3 ; règles dans `docs/calendrier.md`) :
+le **calendrier d'un jour avant l'occurrence**.
+
+- `src/data/` : en-têtes d'un fichier dans l'instantané `CalendarData` (variante gardée, titre pris
+  dans [Officium], ligne de [Rank], lignes de [Rule], renvois d'une ligne, domaine lu par la messe,
+  existence en latin).
+- `src/calendar/` : transferts de l'année calculés par règles (T1 à T17, `transfer-rules.ts`, code
+  de Vigilia : les 70 tables de DO ne servent que d'oracle) ; transferts d'un jour ; candidats du
+  temporal (remplacements de 1960, effets d'`officestring`) et du sanctoral ; fichiers nommés par
+  DO (`special-files.ts`). `computeCalendarCandidates` réunit tout et note chaque règle au carnet.
+- Douze points de décision y sont branchés (`calendar-decisions.ts`). L'occurrence, qui choisit le
+  gagnant, est au lot P10 (ci-dessous).
+
+Portés depuis `horascommon.pl` (`occurrence`, `precedence`, `extract_common`, `rankname`) (lot P10,
+ADR 0008, sections 5.4 à 5.7 ; règles dans `docs/calendrier.md`) : le **gagnant et la classe d'un
+jour**, dans `src/precedence/`.
+
+- Occurrence : retraits du sanctoral (c1, c3, c4, c5) et du temporal (b1, b2), office de la Vierge le
+  samedi, dimanche dans l'octave de Noël, abaissements, gagnant ; une fonction par branche, avec sa
+  règle au catalogue. Préséance : gagnant lu, règle du jour, commun, retraits de toutes les mémoires,
+  rang de l'office du samedi. Classe : libellé de `Psalterium/Comment` et numéro (1 à 4).
+- `src/compute-day.ts` : `computeDayInDomain` (un domaine, `horas` ou `missa`) et
+  `computeLiturgicalDay` (le jour, à l'office, avec l'explication).
+- Neuf points de décision de plus (`holyNameSundayJanuary5Commemoration`, `saturdayJanuary12Office`,
+  `saturdayOfOurLadyInChristmastide`, `christmasOctaveSundayCommemoration`,
+  `holyFamilyJanuary13Sunday`, `lordsFeastsList`, `immaculateOnAdventSunday`,
+  `ascensionVigilMassRank`, `saturdayOfficeClass`), et la branche c3 de `vigilsOmitted`.
+
+Écrits pour Vigilia (MPL-2.0) : le tableau des préséances n. 91 en étiquettes (`precedence-table.ts`,
+rattachement supposé) et les neuf inversions latentes (`latent-inversions.ts`).
+
+Portés depuis `horascommon.pl` (fin d'`occurrence`, `climit1960`), `orationes.pl` (`oratio`,
+`getcommemoratio`, titres de `getrefs`) et `missa/propers.pl` (`oratio`, `setcc`, `getcc`,
+`commemoratio`) (lot P11, ADR 0008, sections 6.1, 6.2 et 8.4 ; règles dans `docs/calendrier.md`) :
+les **mémoires dites**, dans `src/commemorations/` et `src/precedence/temporal-commemoration.ts`.
+
+- `computePrecedence` rend la liste des mémoires après l'occurrence et la mémoire retenue ;
+  `computeLaudesCommemorations` (aussi dans `computeLiturgicalDay`) et `computeMassCommemorations`
+  (messe n) rendent les mémoires dites, dans l'ordre, avec un identifiant normalisé
+  (`COMMEMORATION_ID_PATTERN`).
+- Cinq points de décision (`seasonCommemoration`, `commemorationOrder`,
+  `massCommemorationLimitChoice`, `commemorationCountLowerClasses`, `rogationsGreaterLitanies`).
+  Écrits pour Vigilia : identifiants, candidates (`commemoration-candidate.ts`), option écrite des
+  grandes litanies (`greater-litanies.ts`).
+
+Portés depuis `missa/missa.pl` (`setmissanumber`, messes d'un jour), `missa/ordo.pl` (ordre des
+crochets, « Full text »), `missa/propers.pl` (`gloriflag`, `Credo`, `prefatio`, `communicantes`,
+`hancigitur`, `itemissaest`, `CheckUltimaEv`, `oratio` pour le couronnement), `Directorium.pm`
+(`check_coronatio`), `horascommon.pl` (`precedence` pour les formulaires `m<n>`, `extract_common`)
+et `SetupString.pl` (sujet `missa` des conditions) (lot P12, ADR 0008, sections 3.5 et 6.3 ; règles
+dans `docs/messe.md`) : le **plan de la messe**, dans `src/mass/`.
+
+- `planMass(date, data, settings)` : jour de la messe, messes du jour, et pour chacune son formulaire
+  (nom de la messe, rang, règle jugée pour la messe n, commun), Gloria, Credo, préface,
+  Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du couronnement, mémoires (lot P11),
+  explication. Sans textes : la composition est au lot P13.
+- Douze points de décision : `massPrecedenceRanks`, `massNumbersShown`, `credoSecondClassFeasts`,
+  `credoThirdClassMarianFeasts`, `prefaceFromCommemoration`, `dataPrefaces`, `adventPreface`,
+  `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
+  `pentecostVigilHancIgitur`, `palmSundayLastGospel`, `papalCoronationAnniversary`. Écrits pour
+  Vigilia : les options autres que `do` de ces points (fêtes listées du Credo, empêchement et renvoi
+  de l'oraison du couronnement, réglage `papalCoronation`).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -28,7 +102,26 @@ Code de Vigilia, rien de porté :
   « ~ », une seule fois, comme `process_conditional_lines` de Divinum Officium (SetupString.pl
   l. 464).
 
-Le calendrier et la messe arrivent dans les lots suivants de la phase 2 (ADR 0008).
+- le **registre des décisions de rubriques**, les **politiques**, le **point de décision** et
+  l'**explication** (lot P08, ADR 0008, sections 3.5, 3.6 et 7) :
+  - `src/rubric-decisions/decision-register.ts` transcrit les 55 entrées de
+    `docs/decisions-rubriques.md`, qui seul fait foi ; un méta-test de `tools/reference` vérifie que
+    les deux disent la même chose, champ par champ ;
+  - `src/settings.ts` : politiques `current` (par défaut), `divinum-officium`, `written-rubrics`, et
+    options imposées par décision ;
+  - `applyDecision` (`src/rubric-decisions/apply-decision.ts`) calcule l'issue de chaque option, garde
+    celle des réglages et note dans le carnet si les options divergent ce jour-là ;
+  - `src/rubric-decisions/decision-points-pending.ts` liste les décisions de la phase 2 dont le point
+    de décision n'est pas encore écrit : toutes au lot P08 ; chaque lot retire les siennes, la liste
+    est vide à la fin du lot P15 ;
+  - `src/explanation/` : étapes de l'explication (`recordStep`), catalogue des règles
+    (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4 ; règles
+    du calendrier au lot P09), et
+    citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
+
+  Le lot P09 branche les douze premiers points de décision (calendrier, plus haut), le lot P10 neuf de
+  plus (occurrence, préséance, classe), le lot P11 cinq (commémoraisons), le lot P12 douze (messe) ;
+  textes et couleur arrivent dans les lots suivants de la phase 2 (ADR 0008).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
@@ -42,8 +135,9 @@ Données (lot P05, ADR 0008, section 4.2) : le moteur ne lit pas la base. Il rec
 réexporte par `export type { … } from` : rien de ce paquet, zod compris, n'entre dans le moteur.
 ESLint refuse une valeur importée, `import { type X }` et `export { type X } from`, qui gardent le
 module à l'exécution. `@vigilia/content-reader` fabrique ces objets ; le moteur ne dépend pas de lui,
-même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${domain}:${file}`) sera
-écrite par le moteur lui-même (lot P09), pas prise à `makeHeadersKey`.
+même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${domain}:${file}`) est
+écrite par le moteur lui-même (`makeCalendarHeadersKey`, lot P09), pas prise à `makeHeadersKey`. Un
+test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égales.
 
 ## API
 
@@ -64,6 +158,46 @@ même en test (ESLint le refuse aussi) : la clé de `CalendarData.headers` (`${d
 | `escapeFixedLine(line)` | « ~ » devant une ligne qui commence par une condition ou par « ~ », la ligne telle quelle sinon : `processConditionalLines([escapeFixedLine(line)], context).lines` vaut `[line]` pour tout contexte. |
 | `isAlteredByConditions(line)` | La ligne changerait-elle en passant par `processConditionalLines` ? Oui si elle commence par une condition (espaces compris) ou par « ~ ». |
 | `LINE_ESCAPE` | Marque d'échappement de Divinum Officium en tête de ligne : « ~ ». |
+| `CivilDate`, `DayOfWeek` | Types : jour civil `{ year, month, day }` ; jour de la semaine, 0 = dimanche … 6 = samedi. |
+| `parseCivilDate(text)`, `formatCivilDate(date)`, `createCivilDate(year, month, day)` | Lit « AAAA-MM-JJ » ; écrit une date ; crée une date contrôlée. `RangeError` si la forme est autre, si la date n'existe pas ou est hors de 1583-4099. |
+| `FIRST_SUPPORTED_YEAR`, `LAST_SUPPORTED_YEAR`, `isSupportedCivilDate`, `assertSupportedCivilDate`, `assertSupportedYear` | Domaine accepté (1583 à 4099) et contrôles. |
+| `isLeapYear`, `countDaysInMonth`, `countDaysInYear` | Année bissextile grégorienne (`leapyear`), longueurs. |
+| `computeDayOfWeek(date)`, `computeDayOfYear(date)`, `convertDayOfYearToDate(year, n)` | `day_of_week`, `date_to_ydays`, `ydays_to_date`. Tous contrôlés : `RangeError` pour une date inexistante ou hors du domaine. |
+| `computeEasterDate(year)` | Pâques, algorithme « anonyme » grégorien (code de Vigilia ; mêmes dates que `geteaster` de DO). |
+| `computeFirstAdventSunday(year)` | Ier dimanche de l'Avent (`getadvent`), du 27 novembre au 3 décembre. |
+| `computeDominicalLetters(year)`, `DominicalLetter`, `DominicalLetters` | Lettres dominicales `{ beforeLeapDay, afterLeapDay }`, de « A » à « G », égales en année commune. |
+| `computeLiturgicalWeek(date, domain)`, `LiturgicalWeek` | Nom de la semaine (`getweek`) : `Adv1`, `Nat02`, `Epi3`, `Quadp2`, `Quad6`, `Pasc0`, `Pent19`, `Pent24` ; à la messe, `PentEpi4` pour un dimanche après l'Épiphanie reporté. |
+| `computeWeekNameAfterOccurrence(date, domain)` | Nom du jour après `occurrence` : `Nat<jour>` sans zéro en janvier avant le 14 (hors `Epi…`). |
+| `describeWeekDay(week, dayOfWeek)`, `computeTemporalKey(date, domain)` | Clé du temporal : `Pent17-3`, `Nat2`, `PentEpi4-0`. |
+| `computeMonthWeek(date, reading)`, `MonthWeekReading` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. `reading` : option de la décision `monthWeeksOctoberNovember` (semaines omises en octobre et en novembre) : `do` ou `last-weeks-omitted` ; `do` jusqu'au point de décision (phase 5). |
+| `computeSanctoralKey(date)`, `LEAP_DAY_SANCTORAL_KEY` | Clé `MM-JJ` du sanctoral (`get_sday`) : en année bissextile, le 24 février est `02-29`, les 25 à 29 février sont `02-24` à `02-28`. |
+| `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (55 entrées, ordre du registre) ; identifiants. |
+| `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
+| `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
+| `DECISION_POINTS_PENDING`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; vrai si le point est écrit (phase 2, hors de la liste). |
+| `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }` ; réglages par défaut (`current`, aucune option imposée). |
+| `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |
+| `selectPolicyOption(decision, policy)`, `selectDecisionOption(id, settings)`, `describeCurrentOption(decision)` | Option d'une entrée sous une politique ; option prise avec des réglages (option imposée d'abord) ; réglage courant. |
+| `applyDecision(id, outcomes, context, describe)` | Point de décision : une issue par option du registre (fonctions sans effet ; options vérifiées à la compilation, figé par des `@ts-expect-error` dans les tests, et à l'exécution), l'issue de l'option prise est rendue ; la trace `AppliedDecision` (option, `isDoOption`, `isOverride`, issues décrites, `optionsDisagree`), gelée, est notée au carnet. Erreur si les options ne sont pas celles du registre, ou si une issue note au carnet. |
+| `createExplanationRecorder()`, `recordStep(recorder, ruleId, parameters?, decision?)`, `listRecordedSteps(recorder)`, `listAppliedDecisions(recorder)`, `findLastAppliedDecision(recorder, id)` | Carnet d'un calcul, **opaque** : son contenu est dans une table interne du module. Un littéral n'est pas un carnet (refusé à la compilation : marque non exportée) ; une copie (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction les refuse à l'exécution (« Carnet inconnu »). Les listes se lisent par copie, étapes et traces sont gelées. `recordStep` note une étape (la règle doit déclarer la décision dans `decisionIds`, et la décision doit être la trace notée par `applyDecision` dans ce calcul) ; `listAppliedDecisions` rend les traces que lit la comparaison ; `findLastAppliedDecision` rend la dernière application d'une décision. Les fonctions qui notent une trace, comptent les entrées ou contrôlent une étape (`recordAppliedDecision`, `countRecordedEntries`, `describeStepDecisionProblem`) restent internes, et le champ `exports` du paquet n'expose pas leur fichier : une trace ne vient que d'`applyDecision`. |
+| `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf les exceptions listées par le test avec leur raison (`precedence.epiphany-week-commune` : VAR n. 23 seul ; `calendar.leap-year-sanctoral-key` : CAL et TAB seuls). Les paramètres d'un modèle (« {key} ») sont ceux de l'étape notée ; un test avec base de `liturgy-cli` vérifie, sur 2020-2050, que chaque étape les fournit. |
+| `makeCalendarHeadersKey`, `findFileHeaders`, `findHeaderReadingDomain`, `selectVariant`, `readHeaderSection`, `readRankLine`, `createHeaderConditionContext` | En-têtes d'un fichier (lot P09) : clé de `CalendarData.headers`, domaine lu (`setupstring_layers`), variante gardée, section un jour donné, ligne de [Rank] avec le titre de [Officium], contexte des conditions sans l'occurrence. |
+| `parseRankLine`, `appendToRankTitle`, `replaceRankNumber`, `readPerlNumber`, `RankLine` ; `parseRuleLines`, `matchesRule`, `RuleLines` | Ligne de [Rank] (`Titre;;Rang;;Nombre;;Commun`) ; lignes de [Rule]. |
+| `isLatinFile`, `findLatinFileDomain`, `normalizeFileId` | Existence en latin (`checklatinfile`) ; chemin sans « dossier/../ ». |
+| `computeTransferTable(year, choices)`, `describeTransferYear`, `describeTransferYearFromEaster`, `DIVINUM_OFFICIUM_TRANSFER_CHOICES`, `TransferTable`… | Transferts de l'année par règles (T1 à T17), au format des tables de DO. |
+| `computeDayTransfer(date, context)`, `listTransferFiles`, `isMissionSunday`, `DayTransfer`, `MissionSundayOutcome`, `MissionSundayCollect` | Ligne de transfert d'un jour, après les décisions qui la changent ou la confirment (`context` : réglages et carnet) ; fichiers d'une valeur de table ; dimanche des Missions. |
+| `findDayTransferDestination(file, transfer, context)`, `TransferDestination`, `DestinationTables` | Office transféré ailleurs, sous les réglages : jour d'arrivée et trace d'`annunciationAndJosephAfterEaster` quand ses deux options donnent deux jours (en 2020-2050 : 19 et 25 mars de 2035 et 2046) ; tables de l'année sous chaque option de cette décision. C'est le chemin du moteur (temporal et sanctoral). |
+| `findTransferDestination(file, table)` | La même recherche dans une seule table (`transfered`, `Directorium.pm` l. 233-290), sans décision. |
+| `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
+| `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
+| `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
+| `planMass(date, data, settings)`, `MassPlan`, `PlannedMass`, `MassExplanation` | Plan de la messe d'un jour (lot P12) : jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`), explication. Pour chaque messe : `choice`, `file`, `rankLine`, `rule`, `commune`, `communeRule`, `isRequiem`, `isFullText`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`, `commemorations`, explication. |
+| `listMassChoices(rule)`, `findMassFormularyFile(winner, massNumber, data)`, `readMassFormulary(day, massNumber, input)`, `isFullTextMass(formulary)`, `MassFormulary` | Messes d'un jour (« celebranda aut … », « multiple »), formulaire `<gagnant>m<n>`, en-têtes de la messe n, règle « Full text ». |
+| `createMassConditionContext(conditions, massNumber)`, `createMassInput(candidates, massNumber, data, decisions)` | Numéro de la messe comme sujet `missa` des conditions (« (si missa secunda) ») ; contexte de lecture de la messe n. |
+| `isGloriaSaid`, `isCredoSaid`, `selectPreface`, `selectCanonInserts`, `selectDismissal`, `selectLastGospel`, `selectCoronation` | Clés d'une messe depuis son formulaire, avec leurs points de décision. Types `CanonInserts`, `MassDismissal`, `LastGospel`, `MassCoronation`, `CoronationDay`. |
+| `PREFATIONES_FILE`, `hasPrefationesSection(data, section)`, `WINNER_COMMUNICANTES_KEY` | `Ordo/Prefationes` ; présence d'une section (sinon aucune clé, comme l'oracle) ; clé `winner:Communicantes` (Jeudi saint, messe du soir). |
+| `PapalCoronationSetting`, `ForcedWinner` | Réglage du couronnement (mois, jour, nom du pape ; 29 février refusé ; le nom sert sous chaque option, « N. » sans réglage) ; gagnant imposé à l'occurrence (`office-ranks` de `massPrecedenceRanks`). |
+| `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple
 
@@ -86,5 +220,8 @@ npm run test -w @vigilia/liturgy-engine
 
 ## Mentions
 
-Algorithme des conditions, lecture des renvois et substitutions : Divinum Officium, licence MIT,
-Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` est du code de Vigilia (MPL-2.0).
+Algorithme des conditions, lecture des renvois et substitutions, dates, en-têtes et candidats du
+calendrier (`SetupString.pl`, `Date.pm`, `horascommon.pl`, `Directorium.pm`) : Divinum Officium,
+licence MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
+(`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
+et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.

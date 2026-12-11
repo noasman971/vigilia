@@ -7,8 +7,9 @@ que les deux disent la même chose. Contrat :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
 [calendrier.md](calendrier.md), section « Décisions de rubriques ».
 
-- 54 entrées, préparées à la conception de la phase 2 (2026-12-04), révisées le
-  même jour après une relecture adverse, versionnées au lot P00. Tenu à la main depuis.
+- 55 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
+  une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
+  (`monthWeeksOctoberNovember`, 2026-12-10). Tenu à la main depuis.
 - Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
 - Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
   recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
@@ -33,7 +34,7 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 28 entrées `provisional` (17 réglées sur une autre option que `do`, 11 sur `do`
-parce que le Code y dit la même chose que DO), 26 `pending`, aucune `decided`. Parmi les 17, trois
+parce que le Code y dit la même chose que DO), 27 `pending`, aucune `decided`. Parmi les 17, trois
 ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
 `commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
 `dedicationFeasts` n'a montré aucun effet à ce jour (à mesurer).
@@ -42,9 +43,10 @@ Questions ouvertes (`pending`) : chacune des 16 de la phase 2 a une recommandati
 notes (« Recommandation : … »). 11 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
 et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
 `saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
-(confirmer DO, ou l'autre lecture). Les 10 entrées hors de la phase 2 (phases 3 et 5, propres
-locaux) reçoivent options et recommandation dans leur phase. Une recommandation ne tranche rien : le
-réglage reste `do` et l'état `pending` jusqu'à la réponse du propriétaire.
+(confirmer DO, ou l'autre lecture). Les 11 entrées hors de la phase 2 (phases 3 et 5, propres
+locaux) reçoivent options et recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5,
+ajoutée au lot P07) a déjà les siennes. Une recommandation ne tranche rien : le réglage reste `do`
+et l'état `pending` jusqu'à la réponse du propriétaire.
 
 Le propriétaire valide **point par point**, jamais en bloc : une entrée ne passe à `decided` que sur
 une réponse qui la nomme.
@@ -115,7 +117,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Options : identifiant, libellé, règles. L'option `do` (comportement de DO) existe toujours.
 - `writtenRubricsOption` : lecture proposée des rubriques écrites. Non nulle si et seulement si
   `readingIsExplicit` est vrai.
-- Réglage courant, État : voir « Politique ».
+- Réglage courant, État : voir « Politique ». État écrit `pending`, `provisional`, ou
+  `decided` (AAAA-MM-JJ : note), avec la date et la note de la réponse du propriétaire.
 - `appliesOn` : jours de 2020-2050 où la règle joue (informatif). `dates` : liste complète ;
   `examples` : échantillon ; `measured` : nombre attendu, ou « à mesurer ».
 - `disagreesOn` : jours de 2020-2050 où les options divergent. `dates` : la comparaison doit trouver
@@ -123,11 +126,29 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   de la phase 2.
 - Notes.
 
+### Renvois au code
+
+- `packages/liturgy-engine/src/rubric-decisions/decision-register.ts` : les entrées, transcrites
+  (tous les champs, sauf « Comportement de DO » et les notes). Réglage courant : `describeCurrentOption`
+  (`policies.ts`).
+- `packages/liturgy-engine/src/rubric-decisions/decision-points-pending.ts` : entrées de la phase 2
+  dont le point de décision (`applyDecision`) n'est pas encore écrit. Tant qu'une entrée y figure, son
+  réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la comparaison la dit « non mesurée »
+  (27 des 43 au lot P08 ; les 16 autres, confirmations et entrées à une option, n'apparaissent pas au
+  rapport).
+- Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
+  forme, nombres de la section « Politique ») et
+  `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
+  `decision-register.ts`, champ par champ, vue d'ensemble comprise).
+- Comparaison : `tools/reference/src/liturgy/decision-checks.ts` (attribution, catégorie,
+  `decisionDisagreements`, jours de `disagreesOn`).
+
 ### Modifier ce registre
 
-- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État » (`decided`, date,
-  note), la ligne de [calendrier.md](calendrier.md), l'entrée de `decision-register.ts`, puis relancer
-  la comparaison et justifier le diff des nombres attendus au commit.
+- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État », écrit
+  « `decided` (AAAA-MM-JJ : note) » ; puis la ligne de la vue d'ensemble, la ligne de
+  [calendrier.md](calendrier.md) et l'entrée de `decision-register.ts`. Relancer ensuite la comparaison
+  et justifier le diff des nombres attendus au commit.
 - Question nouvelle : ajouter une section avec tous les champs. Lecture explicite : `provisional`,
   réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`, avec une recommandation dans ses
   notes (dans sa phase pour une entrée hors de la phase 2). La signaler au propriétaire.
@@ -143,7 +164,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`saturdayOfOurLadyInChristmastide`](#saturdayofourladyinchristmastide) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`christmasOctaveSundayCommemoration`](#christmasoctavesundaycommemoration) | `disagreement` | `2` | `do` | `pending` | 12 |
 | [`transferArrivalDayCommemorations`](#transferarrivaldaycommemorations) | `confirmation` | `2` | `do` | `provisional` | — |
-| [`annunciationAndJosephAfterEaster`](#annunciationandjosephaftereaster) | `disagreement` | `2` | `do` | `pending` | 4 |
+| [`annunciationAndJosephAfterEaster`](#annunciationandjosephaftereaster) | `disagreement` | `2` | `do` | `pending` | 8 |
 | [`holyNamePlacement`](#holynameplacement) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`leapYearFeasts`](#leapyearfeasts) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`twentyThreeSundaysAfterPentecost`](#twentythreesundaysafterpentecost) | `confirmation` | `2` | `do` | `provisional` | — |
@@ -158,23 +179,23 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`immaculateOnAdventSunday`](#immaculateonadventsunday) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`ascensionVigilMassRank`](#ascensionvigilmassrank) | `latent` | `2` | `feast` | `provisional` | 0 |
 | [`saturdayOfficeClass`](#saturdayofficeclass) | `display` | `2` | `do` | `pending` | — |
-| [`seasonCommemoration`](#seasoncommemoration) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`seasonCommemoration`](#seasoncommemoration) | `disagreement` | `2` | `do` | `pending` | 0 |
 | [`missionSundayCollect`](#missionsundaycollect) | `disagreement` | `2` | `sub-unica` | `provisional` | 31 |
 | [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | `disagreement` | `2` | `privileged` | `provisional` | 8 |
 | [`papalCoronationAnniversary`](#papalcoronationanniversary) | `disagreement` | `2` | `configured` | `provisional` | 34 |
-| [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | à mesurer |
+| [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | 0 |
 | [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | `disagreement` | `2` | `two` | `provisional` | 0 |
-| [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | à mesurer |
-| [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | à mesurer |
-| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | à mesurer |
-| [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | à mesurer |
-| [`dataPrefaces`](#dataprefaces) | `disagreement` | `2` | `do` | `pending` | à mesurer |
-| [`prefaceFromCommemoration`](#prefacefromcommemoration) | `disagreement` | `2` | `never` | `provisional` | à mesurer |
-| [`firstClassFeastOnSundayPreface`](#firstclassfeastonsundaypreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
-| [`saturdayOfOurLadyChristmastidePreface`](#saturdayofourladychristmastidepreface) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | 0 |
+| [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | 27 |
+| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | 50 |
+| [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | 708 |
+| [`dataPrefaces`](#dataprefaces) | `disagreement` | `2` | `do` | `pending` | 120 |
+| [`prefaceFromCommemoration`](#prefacefromcommemoration) | `disagreement` | `2` | `never` | `provisional` | 56 |
+| [`firstClassFeastOnSundayPreface`](#firstclassfeastonsundaypreface) | `disagreement` | `2` | `do` | `pending` | 9 |
+| [`saturdayOfOurLadyChristmastidePreface`](#saturdayofourladychristmastidepreface) | `disagreement` | `2` | `do` | `pending` | 18 |
 | [`palmSundayLastGospel`](#palmsundaylastgospel) | `disagreement` | `2` | `do` | `pending` | 31 |
 | [`pentecostVigilHancIgitur`](#pentecostvigilhancigitur) | `disagreement` | `2` | `do` | `pending` | 31 |
-| [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | à mesurer |
+| [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | 207 |
 | [`roseVestments`](#rosevestments) | `display` | `2` | `violet-or-rose` | `provisional` | 62 |
 | [`dayColorSource`](#daycolorsource) | `disagreement` | `2` | `office-and-mass` | `provisional` | à mesurer |
 | [`sacredHeartColor`](#sacredheartcolor) | `confirmation` | `2` | `do` | `provisional` | — |
@@ -187,6 +208,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`firstClassOctaveDaysConcurrence`](#firstclassoctavedaysconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
 | [`allSoulsFirstVespers`](#allsoulsfirstvespers) | `disagreement` | `5` | `do` | `pending` | — |
 | [`immaculateConceptionVespers`](#immaculateconceptionvespers) | `disagreement` | `5` | `do` | `pending` | — |
+| [`monthWeeksOctoberNovember`](#monthweeksoctobernovember) | `disagreement` | `5` | `do` | `pending` | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | `display` | `3` | `do` | `pending` | — |
 | [`sungMassCommemorations`](#sungmasscommemorations) | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | `disagreement` | `local` | `do` | `pending` | — |
@@ -201,7 +223,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quand les rangs de la messe et de l'office diffèrent, lesquels décident du gagnant de la messe ?
 - Règles citées : CR n. 91
-- Comportement de DO : Rangs du domaine missa pour la messe (repli horas). missa/Latin/Tempora/Quad1-2.txt est à 2.1 (Feria major) sans variante 1960 : Ste Françoise Romaine (IIIe classe) gagne la messe, la férie de Carême gagne l'office.
+- Comportement de DO : Rangs du domaine missa pour la messe (repli horas). missa/Latin/Tempora/Quad1-2.txt est à 2.1 (Feria major) sans variante 1960 : Ste Françoise Romaine (IIIe classe) gagne la messe, la férie de Carême gagne l'office. Relevé à la relecture de P09 : missa/Tempora/Adv3-6 (samedi des Quatre-Temps de l'Avent, toujours du 17 au 23 décembre) reste à 2.1, car officestring ne relève pas son titre (SS l. 877-879) ; l'office est à 4.9 (IIe classe, CR n. 24). En 2020-2050, DO rend ces 31 jours le même gagnant, la même classe et les mêmes commémoraisons aux deux domaines (oracle) : aucun gagnant différent de plus. Le rang de la messe compte sous l'option do ; effet sur `disagreesOn` à revoir au lot P10, avec le point de décision.
 - Lignes de DO : `web/www/missa/Latin/Tempora/Quad1-2.txt` l. 4-5
 - Lecture des rubriques : Une férie de Carême (IIIe classe) passe avant une fête de IIIe classe (n. 91, n° 22 avant n° 24) : la messe suit l'office.
 - `readingIsExplicit` : `true`
@@ -330,8 +352,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `dates` (2)
-  - Dates : 2035-04-02, 2046-04-02
+- `appliesOn` : `dates` (9)
+  - Dates : 2022-06-25, 2027-04-05, 2032-04-05, 2033-06-25, 2035-04-02, 2038-05-03, 2038-06-25, 2044-06-25,
+    2046-04-02
+  - Note : Jours où une fête transférée (T11 à T16) arrive sur un jour dont le calendrier n'est pas vide. Corrigé le 10 décembre 2026 (lot P09) : les dates 2035-04-02 et 2046-04-02 ne comptaient que l'Annonciation et S. Joseph ; l'oracle confirme les 9 jours (aucune commémoraison).
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -354,10 +378,13 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `dates` (4)
-  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
-- `disagreesOn` : `dates` (4)
-  - Dates : 2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03
+- `appliesOn` : `dates` (8)
+  - Dates : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02,
+    2046-04-03
+- `disagreesOn` : `dates` (8)
+  - Dates : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02,
+    2046-04-03
+  - Note : Les 19 et 25 mars (jours empêchés), seul diffère le jour d'arrivée que le carnet note (transfer.transferred-away). Ajoutés le 10 décembre 2026 (relecture de P09).
 - Notes : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO), ou n. 98 étendu à deux fêtes qui ne tombent pas à des jours successifs (office empêché le premier ; option joseph-first) ? Recommandation : do. N. 96a vise ce cas à la lettre ; n. 98 ne s'y appliquerait que par extension ; DO suit n. 96a. Une recommandation ne tranche rien : readingIsExplicit, writtenRubricsOption, réglage et état ne changent que sur sa réponse. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu. Corrigé le même jour (seconde relecture) : n. 98 était rendu comme s'il visait toute fête transférée à des jours successifs ; il vise des fêtes qui tombent à des jours successifs.
 
 ### holyNamePlacement
@@ -397,8 +424,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (8)
-  - Note : 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048.
+- `appliesOn` : `measured` (48)
+  - Note : Du 24 au 29 février des années bissextiles, 6 jours par an : 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048. Corrigé le 10 décembre 2026 (relecture de P09) : 8 comptait des années.
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -418,8 +445,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `do`
 - Réglage courant : `do`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (1)
-  - Note : 2038.
+- `appliesOn` : `measured` (7)
+  - Note : Semaine du XXIVe dimanche de 2038, du 21 au 27 novembre. Corrigé le 10 décembre 2026 (relecture de P09) : 1 comptait des années.
 - `disagreesOn` : `null`
 - Notes : —
 
@@ -439,8 +466,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (31)
-  - Note : Chaque année ; exemple 2026-09-23.
+- `appliesOn` : `measured` (93)
+  - Note : Mercredi, vendredi et samedi des Quatre-Temps, chaque année ; exemple 2026-09-23. Corrigé le 10 décembre 2026 (relecture de P09) : 31 comptait des années.
 - `disagreesOn` : `null`
 - Notes : Réponses possibles : confirmer DO (option do : mercredi du 18 au 24 septembre) ; ou une autre date, si le missel de référence en donne une (aucune n'est relevée à ce jour). Recommandation : confirmer DO. YP donne la même date, et DO compte en 1960 le premier dimanche de septembre comme n. 19 (du 1er au 7 : `Date` l. 210-211, style moderne pour « 196 », `SS` l. 885). À revoir avec le missel de référence (question de la spécification).
 
@@ -472,7 +499,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quelles fêtes sont des « fêtes du Seigneur » ?
 - Règles citées : CR n. 16a ; CR n. 17 ; CR n. 37c ; CR n. 112a ; CR n. 112b ; VAR n. 45a ; VAR n. 60
-- Comportement de DO : Marque « Festum Domini » dans [Rule], par domaine. Office : Sancti/01-00, 01-06, 01-13, 02-02, 07-01, 08-06, 09-14, 10-DU, 11-09, 11-18, dédicaces locales, Tempora/Epi1-0, Nat2-0, Nat2-0r, Pent02-5. La messe n'a pas 01-06, 01-13 ni le temporal. Ni Trinité, ni Fête-Dieu, ni Ascension.
+- Comportement de DO : Marque « Festum Domini » dans [Rule], par domaine. Office : Sancti/01-00, 01-06, 01-13, 02-02, 07-01, 08-06, 09-14, 10-DU, 11-09, 11-18, dédicaces locales, Tempora/Epi1-0, Nat2-0, Nat2-0r, Pent02-5. La messe n'a que Sancti/02-02, 07-01, 08-06, 09-14, 10-DU et 11-09 : ni 01-00, 01-06, 01-13, 11-18, ni les dédicaces locales, ni le temporal (copie relue à la relecture de P10, 10 décembre 2026). Ni Trinité, ni Fête-Dieu, ni Ascension.
 - Lignes de DO : `web/www/horas/Latin et web/www/missa/Latin`, [Rule], recherche de « Festum Domini »
 - Lecture des rubriques : Le Code ne donne pas de liste. Indices : n. 17 (fêtes placées le dimanche), VAR n. 45a (Purification), VAR n. 60 (Dédicace). La liste unique (celle de l’office) est une donnée de DO, pas une règle écrite.
 - `readingIsExplicit` : `false`
@@ -637,7 +664,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Réglage courant : `feast`
 - État : `provisional` (provisoire, à valider par le propriétaire)
 - `appliesOn` : `measured` (0)
-  - Note : Aucun cas ; années à lister par le test des inversions latentes (1583-4099).
+  - Note : Aucun cas en 2020-2050. De 1583 à 4099 : 109 années (Pâques le 3 avril, vigile le 11 mai : 81 ; le 23 avril, vigile le 31 mai : 28), dont 2067, 2078, 2079, 2089 (test des inversions latentes, lot P10).
 - `disagreesOn` : `dates` (0)
   - Dates : aucune
   - Note : Latente : aucun jour en 2020-2050.
@@ -650,8 +677,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Groupe : `calendar`
 - Question : Quelle classe afficher pour l'office de la Vierge le samedi (n. 91, n° 27) ?
 - Règles citées : CR n. 91
-- Comportement de DO : Rang 1.3, libellé de IVe classe.
-- Lignes de DO : `hc` l. 423-443, 2039
+- Comportement de DO : Rang 1.3 (1.4 pour `07-16sab`), libellé de IVe classe : branche du commun C10 de `rankname`.
+- Lignes de DO : `hc` l. 423-443, 2039, 2095-2096
 - Lecture des rubriques : Le Code ne la dit pas (n° 27 sous l'en-tête de la IIIe classe dans le tableau). Sans effet sur le nombre de mémoires (n. 111d).
 - `readingIsExplicit` : `false`
 - Options :
@@ -659,9 +686,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (359)
+- `appliesOn` : `measured` (364)
+  - Note : 359 offices posés par l'occurrence (Commune/C10x) et les 5 samedis 16 juillet (Sancti/07-16sab, T8, ex C10), 2020-2050, politique de fidélité. Les 16 juillet ajoutés le 10 décembre 2026 (relecture de P10, second tour) : même branche de rankname (hc l. 2095-2096), même libellé.
 - `disagreesOn` : `null`
-- Notes : Affichage seulement. Réponses possibles : confirmer le libellé de DO (option do : IVe classe) ; ou afficher la IIIe classe, d'après la place du n° 27 sous l'en-tête de la IIIe classe du tableau de n. 91. Recommandation : confirmer DO jusqu'à la lecture du bréviaire de référence : aucun numéro du Code ne nomme la classe de cet office, seul l'affichage change, et la politique A garde DO là où le Code n'est pas explicite.
+- Notes : Affichage seulement. La question couvre aussi le 16 juillet un samedi : T8 y place l'office de la Vierge le samedi (`07-16sab`, `ex C10`, avec l'oraison de la fête), et DO lui donne le même libellé, par la même branche de `rankname` ; le moteur lui donne le même numéro du tableau (n° 27). Que cet office soit dit ce jour-là relève de `carmelOnSaturday` ; sa classe, d'ici. Réponses possibles : confirmer le libellé de DO (option do : IVe classe) ; ou afficher la IIIe classe, d'après la place du n° 27 sous l'en-tête de la IIIe classe du tableau de n. 91. Recommandation : confirmer DO jusqu'à la lecture du bréviaire de référence : aucun numéro du Code ne nomme la classe de cet office, seul l'affichage change, et la politique A garde DO là où le Code n'est pas explicite.
 
 ### seasonCommemoration
 
@@ -681,11 +709,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : À mesurer par la comparaison (26 jours où @commemoentries a deux entrées dont une du temps).
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Environ 26 jours où @commemoentries a deux entrées dont une du temps.
-- Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. À revoir avec la mesure du lot P15 (environ 26 jours).
+- `appliesOn` : `measured` (203)
+  - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; les deux listes désignent les mêmes mémoires en 2020-2050.
+- Notes : Lié à commemorationOrder et christmasOctaveSundayCommemoration. Question au propriétaire : do (comportement de DO) ou listed-season-days (liste lue, supposée). Recommandation : do. Le Code ne définit pas la mémoire « du temps », la liste lue reste supposée, et la politique A garde DO là où le Code n'est pas explicite. Mesure du lot P11 (2020-2050) : 203 jours consultés, 0 de désaccord (voir appliesOn et disagreesOn) ; l'estimation du lot P00 (environ 26 jours) est remplacée.
 
 ## Commémoraisons (phase 2)
 
@@ -742,34 +770,35 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Chaque 25 avril (mardi de Pâques si Pâques ou le lundi de Pâques tombe le 25).
 - `disagreesOn` : `dates` (8)
   - Dates : 2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25
-- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement).
+- Notes : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement). Option `privileged` telle que codée au lot P11 : mémoire seule aux jours de IIe classe et plus (les 8 jours de désaccord sont tous de rang 5 à 7) ; aux jours de IIIe et IVe classe, en tête des autres mémoires (ordre supposé, CR n. 113, aucun cas en 2020-2050 : les 23 autres jours, S. Marc gagne et sa messe inclut la mémoire). À valider avec la décision.
 
 ### papalCoronationAnniversary
 
 - Sorte : `disagreement`
 - Phase : `2`
 - Groupe : `commemorations`
-- Question : Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai avec « N. », sans regarder le jour (DO), ou selon n. 449-450 (date et nom du pape régnant ; empêchement et renvoi) ?
-- Règles citées : CR n. 449 ; CR n. 450 ; CR n. 91
-- Comportement de DO : Chaque 18 mai, sans aucun test du jour ; « N. » gardé ; oraison sub unica avant les commémoraisons, hors setcc. Dite aussi les 18 mai qui sont l’Ascension (2023, 2034, 2045 ; vérifié par l’oracle).
-- Lignes de DO : `Dir` l. 295-299 ; `pr` l. 249-255
-- Lecture des rubriques : Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91) ; renvoyée alors au premier jour suivant non empêché (n. 450). En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai. Pas d’autre empêchement un 18 mai.
+- Question : Oraison pour l’anniversaire du couronnement du pape : chaque 18 mai, sans regarder le jour (DO), ou selon n. 449-450 (date de l’anniversaire du pape régnant ; empêchement et renvoi) ? Et le jour du renvoi : premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (n. 450 à la lettre), ou premier jour suivant qui n’est pas de Ire classe (n. 363b, auquel n. 450 renvoie) ?
+- Règles citées : CR n. 449 ; CR n. 450 ; CR n. 91 ; CR n. 363 ; CR n. 364
+- Comportement de DO : Chaque 18 mai (date écrite dans check_coronatio), sans aucun test du jour ; oraison sub unica avant les commémoraisons, hors setcc. Dite aussi les 18 mai qui sont l’Ascension (2023, 2034, 2045 ; vérifié par l’oracle). Nom du pape : réglage « Pope » de DO ($pope ; missa.setup l. 2, défaut « Leone,Leo », chargé par missa.pl l. 102-111), décliné par replaceNpb (pr l. 814-831) : « Leonem » dans l’oraison, « Leone » au canon (pr l. 49) ; « N. » seulement si le réglage est vide. L’oracle tourne sans ce réglage ($pope vide) : il rend « N. », qui n’est donc pas le rendu par défaut de DO (relecture de P12, second tour).
+- Lignes de DO : `Dir` l. 295-299 ; `pr` l. 249-255, 814-831 ; `Mi` l. 102-111
+- Lecture des rubriques : Le jour du couronnement du pape régnant et son anniversaire (date et nom variables), à toutes les messes sauf celles des défunts, sub unica (n. 449). Omise si le jour est un des n° 1, 2, 3 ou 8 du tableau (n. 91 ; n. 449 renvoie à n. 363) ; renvoyée alors (n. 450). Jour du renvoi, deux lectures : (a) le premier jour suivant qui n’est pas « ainsi empêché » (n. 450 à la lettre : ni n° 1, 2, 3 ou 8) ; (b) le premier jour suivant qui n’est pas de Ire classe, comme la messe votive conventuelle (n. 450 : « de la même manière » ; n. 364 : l’oraison suit le renvoi de cette messe ; n. 363b). Elles diffèrent dès qu’un jour qui suit l’empêchement est de Ire classe sans être aux n° 1, 2, 3 ou 8 : l’oraison va à ce jour sous (a), au premier jour suivant hors de la Ire classe sous (b) (Triduum et Pâques : lundi de Pâques ou lundi après le dimanche in Albis ; Pentecôte : lundi de Pentecôte ou lundi après la Trinité ; Christ-Roi un 31 octobre : 1er ou 3 novembre). Empêchement perpétuel (n. 363a) : nouvelle date fixe, que donne le réglage. En 2020-2050, le 18 mai tombe 3 fois à l’Ascension (n° 3) : 2023, 2034, 2045 ; renvoi au 19 mai sous les deux lectures. Pas d’autre empêchement un 18 mai.
 - `readingIsExplicit` : `true`
 - Options :
-  - `do` : Chaque 18 mai, « N. », sans test du jour
-  - `may-18-with-impediments` : 18 mai (date de DO), « N. » ; empêchement des n° 1, 2, 3, 8 et renvoi au jour libre suivant
+  - `do` : Chaque 18 mai, sans test du jour ; nom du réglage, « N. » sans lui
+  - `may-18-with-impediments` : 18 mai (date de DO) ; empêchement des n° 1, 2, 3, 8 et renvoi au premier jour suivant qui n’est pas aux n° 1, 2, 3 ou 8 (lecture a) ; nom du réglage, « N. » sans lui
     - Règles : CR n. 449 ; CR n. 450
   - `configured` : Date et nom fournis par réglage, omise sans réglage ; empêchement et renvoi comme ci-dessus
     - Règles : CR n. 449 ; CR n. 450
 - `writtenRubricsOption` : `configured`
 - Réglage courant : `configured`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `dates` (31)
-  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2024-05-18, 2025-05-18, 2026-05-18, 2027-05-18,
-    2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18, 2035-05-18,
-    2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18, 2042-05-18, 2043-05-18,
-    2044-05-18, 2045-05-18, 2046-05-18, 2047-05-18, 2048-05-18, 2049-05-18, 2050-05-18
-  - Note : Chaque 18 mai chez DO.
+- `appliesOn` : `dates` (34)
+  - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2023-05-19, 2024-05-18, 2025-05-18, 2026-05-18,
+    2027-05-18, 2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18,
+    2034-05-19, 2035-05-18, 2036-05-18, 2037-05-18, 2038-05-18, 2039-05-18, 2040-05-18, 2041-05-18,
+    2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
+    2049-05-18, 2050-05-18
+  - Note : Consultée quand une option dit l’oraison : chaque 18 mai (DO), et le 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
 - `disagreesOn` : `dates` (34)
   - Dates : 2020-05-18, 2021-05-18, 2022-05-18, 2023-05-18, 2023-05-19, 2024-05-18, 2025-05-18, 2026-05-18,
     2027-05-18, 2028-05-18, 2029-05-18, 2030-05-18, 2031-05-18, 2032-05-18, 2033-05-18, 2034-05-18,
@@ -777,7 +806,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
     2049-05-18, 2050-05-18
   - Note : Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
-- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue).
+- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Question au propriétaire (relecture de P12, 11 décembre 2026) : jour du renvoi, lecture (a) ou (b) (voir la lecture des rubriques) ? Recommandation : (b). N. 449 renvoie à n. 363 pour l’empêchement, n. 450 au renvoi de la messe conventuelle (n. 364), et n. 364 lie le renvoi de l’oraison à celui de cette messe ; n. 363b est la seule règle du Code qui nomme le jour d’un renvoi accidentel. « Ainsi empêché » (n. 450) se lirait alors comme un raccourci. À relire sur l’édition latine (Q-E1). Le réglage provisoire (configured) suit la lecture (a), codée au lot P12 ; la lecture (b) n’est pas codée : elle deviendra une option si elle est retenue. Sous (b), le renvoi peut aller jusqu’à 13 jours après l’anniversaire empêché, mesuré sur tout le domaine du moteur (1583-4099, politiques current et divinum-officium ; second tour de la relecture de P12) : Jeudi saint 22 mars 2035 ou 2046 (Pâques le 25 mars), renvoi au 4 avril, l’Annonciation et S. Joseph étant renvoyées aux lundi et mardi après le dimanche in Albis (n° 11) ; plus longue suite de jours de Ire classe : 17 (du dimanche des Rameaux au mardi après le dimanche in Albis, par exemple en 1595). La lecture (b) se coderait par une recherche vers l’avant sans fenêtre fixe, ou avec une fenêtre d’au moins 13 jours. readingIsExplicit reste vrai pour la question posée face à DO (date et nom du pape régnant, empêchement, existence du renvoi : explicites) ; seul le jour du renvoi ne l’est pas, et il est posé ici. Aucun jour de 2020-2050 ne sépare (a) et (b) sous les réglages par défaut : configured n’a pas de date, et le 18 mai à l’Ascension donne le 19 mai sous les deux. Exemples (mesurés par la relecture de P12) : avec une date réglée au 20 avril, Pâques le 20 avril (2025, 2087, 2098) renvoie l’oraison au lundi de Pâques sous (a), après le dimanche in Albis sous (b) ; sous may-18-with-impediments, la Pentecôte un 18 mai (36 fois de 1583 à 2600, aucune en 2020-2050) la renvoie au lundi de Pentecôte sous (a), après la Trinité sous (b). Autres jours qui les séparent, avec une date réglée, en 2020-2050 (mesurés sur la base publique, second tour de la relecture de P12) : Christ-Roi le 31 octobre 2021, 2027 et 2032 : (a) 1er novembre (Toussaint, n° 11), (b) 3 novembre (Défunts le 2, n° 8) ; Sacré-Cœur le 23 juin 2028 : (a) 24 juin (S. Jean-Baptiste, n° 11), (b) 25 juin ; Sacré-Cœur le 28 juin 2030 : (a) 29 juin (S. Pierre et S. Paul, n° 11), (b) 30 juin. Nom du pape (second tour de la relecture de P12) : sous chaque option, celui du réglage papalCoronation, comme le réglage « Pope » de DO (quelle que soit la date réglée) ; « N. » sans réglage, comme l’oracle. Le défaut « Leone » de DO n’est pas repris : le nom du pape régnant est un réglage, pas une donnée du moteur. Écart au rendu par défaut de DO noté (docs/messe.md) ; la clé comparée (coronatio) ne porte que « dite » ou « omise ». Forme du nom (accusatif de l’oraison, ablatif du canon) : lot P13.
 
 ### commemorationOrder
 
@@ -792,16 +821,16 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `readingIsExplicit` : `true`
 - Options :
   - `do` : Clés de DO
-  - `precedence-table` : Mémoire du temps, puis ordre de n. 91
+  - `precedence-table` : Mémoire du temps, puis ordre de n. 91 ; à égalité, clés de DO du domaine
     - Règles : CR n. 113
 - `writtenRubricsOption` : `precedence-table`
 - Réglage courant : `precedence-table`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison.
-- Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction).
+- `appliesOn` : `measured` (203)
+  - Note : Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (Laudes et messe 1) ; l'ordre de DO et celui de n. 113 coïncident en 2020-2050.
+- Notes : Correction : la règle est n. 113-114, pas n. 109 (absent de la traduction). Égalité de n. 91 (relecture de P11, second tour) : sous precedence-table, deux mémoires de même numéro gardent l'ordre des clés de DO, qui diffère d'un domaine à l'autre ; avec le plafond two de commemorationCountLowerClasses, Laudes et la messe omettent alors des mémoires différentes. Mesuré sur 1900-2300 (politique current, Laudes et messe 1) : 6 jours, tous des 14 avril, vendredi de la Passion (1905, 1916, 2000, 2079, 2152, 2220), aucun en 2020-2050. Laudes gardent Sancti/04-14 et Sancti/04-14t (clés 7002, 8903), la messe Sancti/04-14 et les Sept Douleurs, Tempora/Quad5-5Feria#Commemoratio (clés 3600, 5002) ; sous la politique de fidélité, les trois sont dites aux deux. Question au propriétaire : (1) clés de DO de chaque domaine (réglage courant) ou (2) un même départage aux deux domaines (l'ordre de l'office, par exemple). Recommandation : (1) ; aucune règle citée ici ne règle l'égalité (à vérifier), et la politique A garde DO là où le Code n'est pas explicite. Réglage inchangé en attendant. Test avec base : commemoration-days.test.ts (14 avril 2079, deux politiques).
 
 ### commemorationCountLowerClasses
 
@@ -825,31 +854,31 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Jamais 3 observées en 2020-2050 (Laudes et messe 1).
 - `disagreesOn` : `measured` (0)
   - Note : Jamais 3 mémoires observées (Laudes, messe 1) : 0 attendu.
-- Notes : —
+- Notes : Hors de 2020-2050 (relecture de P11, second tour) : trois mémoires aux deux domaines les 14 avril, vendredi de la Passion (1905, 1916, 2000, 2079, 2152, 2220). Sous two, Laudes et la messe n'omettent pas la même : l'égalité de n. 91 est départagée par les clés de DO de chaque domaine (voir commemorationOrder, question au propriétaire). appliesOn et disagreesOn restent mesurés sur 2020-2050.
 
 ### massCommemorationLimitChoice
 
 - Sorte : `disagreement`
 - Phase : `2`
 - Groupe : `commemorations`
-- Question : Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder ?
+- Question : Jour de IIe classe à la messe, une seule mémoire admise : laquelle garder, et la limite vaut-elle aussi du 25 au 31 décembre ?
 - Règles citées : CR n. 111b ; CR n. 111c ; CR n. 113
-- Comportement de DO : La première insérée reste (sauf du 25 au 31 décembre, nooctnat).
-- Lignes de DO : `pr` l. 391-399 ; `hc` l. 2295
-- Lecture des rubriques : La première selon l'ordre de n. 113 (comme l'office).
+- Comportement de DO : La première insérée reste ; du 25 au 31 décembre, aucune limite (nooctnat), trois mémoires au plus (pr l. 400).
+- Lignes de DO : `pr` l. 391-399 ; `hc` l. 2295-2297
+- Lecture des rubriques : La première selon l'ordre de n. 113 (comme l'office), du 25 au 31 décembre aussi : n. 111c n'excepte pas l'octave de Noël (n. 109 absent de la traduction, à vérifier).
 - `readingIsExplicit` : `true`
 - Options :
-  - `do` : Première insérée
-  - `first-by-order` : Première selon n. 113
-    - Règles : CR n. 113
+  - `do` : Première insérée ; pas de limite du 25 au 31 décembre
+  - `first-by-order` : Première selon n. 113, octave de Noël comprise
+    - Règles : CR n. 111c ; CR n. 113
 - `writtenRubricsOption` : `first-by-order`
 - Réglage courant : `first-by-order`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison (environ 64 jours de IIe classe à deux candidats).
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Environ 64 jours de IIe classe à deux candidats.
-- Notes : —
+- `appliesOn` : `measured` (69)
+  - Note : Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P11 : 0 jour (messe 1) ; la première insérée est aussi la première selon l'ordre.
+- Notes : Relecture de P11 (10 décembre 2026) : la dispense de l'octave de Noël (nooctnat) était codée sous les deux options sans être écrite ; elle n'est plus gardée que sous do. L'office ne l'a pas chez DO (or l. 591-601). Sans effet en 2020-2050 (aucun jour de l'octave n'a deux mémoires candidates à la messe ; 2020-2200 sous current, mesure de la relecture). À valider avec la décision.
 
 ## Messe (phase 2)
 
@@ -871,10 +900,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `listed-feasts-only`
 - Réglage courant : `listed-feasts-only`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Mesuré par la comparaison ; exemple 2026-08-10.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Fêtes de IIe classe du sanctoral hors n. 475c et 475e, et hors des octaves de n. 475d (ni le 26 ni le 28 décembre) ; exemple 2026-08-10.
+- `appliesOn` : `measured` (772)
+  - Note : Fêtes de IIe classe du sanctoral, hors vigiles, à chaque messe où elles sont dites ; exemple 2026-08-10.
+- `disagreesOn` : `measured` (27)
+  - Note : S. Laurent (10 août) en semaine, seule fête de IIe classe hors de n. 475c et 475e où DO dit le Credo en 2020-2050 (S. Anne et S. Joachim : pas de Credo chez DO) ; exemple 2026-08-10.
 - Notes : Corrigé le 9 décembre 2026 (relecture de P00) : sans n. 475d, l'option écrite ôtait le Credo les 26 et 28 décembre, contre DO (Credo ces jours-là de 2020 à 2050, sortie des prototypes) et contre le Code. Test au lot P12 : Credo le 26 et le 28 décembre sous les deux options.
 
 ### credoThirdClassMarianFeasts
@@ -895,9 +924,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `no-credo`
 - Réglage courant : `no-credo`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (50)
   - Note : Chaque 11 février et 12 septembre où la fête est dite.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (50)
   - Note : 11 février et 12 septembre quand la fête est dite.
 - Notes : —
 
@@ -919,9 +948,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `trinity-or-common`
 - Réglage courant : `trinity-or-common`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (708)
   - Note : Tous les jours de l'Avent sans préface propre.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (708)
   - Note : Jours de l’Avent sans préface propre.
 - Notes : —
 
@@ -943,9 +972,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (120)
   - Note : Fête-Dieu, 24 juin, 9 et 18 novembre.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (120)
   - Note : Fête-Dieu, 24 juin, 9 et 18 novembre quand la fête est dite.
 - Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (préfaces des données) ou ignore-data-prefaces. Recommandation : do jusqu'à la lecture du missel de référence. Que ces préfaces manquent au missel universel de 1962 reste supposé, et la politique A garde DO là où le Code n'est pas explicite.
 
@@ -967,9 +996,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `never`
 - Réglage courant : `never`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Exemples : 16 juillet, 24 septembre en férie.
-- `disagreesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (65)
+  - Note : Jours où une mémoire a une préface propre et la messe aucune : 16 juillet, 24 septembre en férie… ; aussi la Toussaint et S. Michel un dimanche (mémoire du dimanche, Prefatio=Trinitate), où les options s’accordent.
+- `disagreesOn` : `measured` (56)
   - Note : Exemples : 16 juillet, 24 septembre en férie.
 - Notes : —
 
@@ -991,10 +1020,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Exemple : 2026-11-01.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Exemple : 2026-11-01.
+- `appliesOn` : `measured` (9)
+  - Note : Toussaint (5 jours) et S. Michel (4) un dimanche ; exemple 2026-11-01. Sous current, aussi la vigile de Noël un dimanche (4 jours : la préface de l’Avent ôtée, la branche du dimanche est atteinte).
+- `disagreesOn` : `measured` (9)
+  - Note : Mêmes jours ; exemple 2026-11-01.
 - Notes : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (Trinité) ou common (préface commune). Recommandation : do. N. 494b donne la préface de la Trinité comme préface du temps « aux dimanches » de IIe classe, sans dire si cela vaut pour le jour ou pour la seule messe du dimanche ; la lecture common reste à préciser, et la politique A garde DO là où le Code n'est pas explicite.
 
 ### saturdayOfOurLadyChristmastidePreface
@@ -1015,9 +1044,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : Samedis du 2 au 12 janvier où la messe de la Vierge est dite.
-- `disagreesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (41)
+  - Note : Samedis du 2 au 12 janvier où la messe de la Vierge est dite (45 sous current).
+- `disagreesOn` : `measured` (18)
   - Note : Samedis du 2 au 5 janvier où la messe de la Vierge est dite.
 - Notes : Corrigé le 4 décembre 2026 : l’ancienne option « Noël ou Épiphanie » lisait mal n. 485b pour le 7 au 12 janvier. Question au propriétaire : do (préface de la Vierge) ou christmas-january-2-5. Recommandation : do. N. 482 garde la préface propre d'une messe ; l'exception de n. 484b n'est sûre que dans l'octave, la portée de l'incise « du 2 au 5 janvier » restant ambiguë ; la politique A garde DO là où le Code n'est pas explicite.
 
@@ -1092,9 +1121,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
+- `appliesOn` : `measured` (207)
   - Note : Noël, 2 (ou 3) novembre, Jeudi saint, samedis des Quatre-Temps.
-- `disagreesOn` : `measured` (à mesurer)
+- `disagreesOn` : `measured` (207)
   - Note : Noël, Défunts (2 ou 3 novembre), Jeudi saint, samedis des Quatre-Temps.
 - Notes : Question au propriétaire : do (messe 1 montrée, toutes calculées) ou choose-per-day. Recommandation : do pour la phase 2. Aucune règle ne désigne la messe à montrer, et toutes restent calculées ; le choix d'une autre messe par jour pourra se poser avec l'écran de l'app (phase 3).
 
@@ -1368,6 +1397,29 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Dates : 2025-12-07
 - `disagreesOn` : `null`
 - Notes : Sorte `disagreement` provisoire (lecture à relire) : en phase 5, elle devient un désaccord à deux options ou une confirmation. Une seule option est admise d'ici là (conventions, « Sortes »).
+
+### monthWeeksOctoberNovember
+
+- Sorte : `disagreement`
+- Phase : `5`
+- Groupe : `office-phase-5`
+- Question : Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises quand le mois n'a pas place pour toutes ?
+- Règles citées : CR n. 19 ; CR n. 225
+- Comportement de DO : En 1960, octobre perd sa IIIe semaine quand son premier dimanche tombe du 4 au 7. Novembre se compte à rebours depuis l'Avent : il perd sa IIe semaine, et aussi sa Ire quand il n'a que trois dimanches avant l'Avent (le premier dimanche de novembre 2022 est celui de la IIIe semaine).
+- Lignes de DO : `Date` l. 230-244
+- Lecture des rubriques : Les semaines d'un mois se comptent depuis son premier dimanche, celui du 1er au 7 (n. 19) ; les leçons d'août à novembre qu'empêche le premier dimanche du mois suivant ou le Ier dimanche de l'Avent sont omises (n. 225) : ce sont les dernières semaines. À relire : le propre du temps du bréviaire peut porter une rubrique particulière pour octobre et novembre.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Semaines de DO (octobre sans IIIe semaine, novembre compté depuis l'Avent)
+  - `last-weeks-omitted` : Semaines comptées depuis le premier dimanche, dernières omises
+    - Règles : CR n. 19 ; CR n. 225
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (889)
+  - Note : Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title, informatives ; 276 jours chacune, ceux dont le titre porte la semaine).
+- `disagreesOn` : `null`
+- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026). Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision se branche en phase 5 ; il couvre les leçons de Matines et les deux titres. `officestring` ajoute en effet la semaine et le mois (« IV. Octobris ») à la ligne de rang dans l'office comme à la messe (`SS` l. 909) : le gagnant est lu par `officestring` dans `precedence` (`hc` l. 1763), que la messe appelle aussi (`web/cgi-bin/missa/missa.pl` l. 150). Le titre de la messe doit donc suivre la même option que celui de l'office, et l'écart de la passe des réglages être attribué à cette décision. D'ici là, les deux titres suivent l'option `do`. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5` et `093-6`). Novembre n'a que trois dimanches avant l'Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Question au propriétaire : do (semaines de DO) ou last-weeks-omitted (n. 19 et 225 à la lettre). Recommandation : do, jusqu'à la lecture du propre du temps du bréviaire de référence. Les commentaires de DO (`Date` l. 230-241) décrivent un schéma propre aux rubriques de 1960, qui viendrait de rubriques particulières du bréviaire (supposé, non vérifié). Si ce propre n'en porte aucune : last-weeks-omitted.
 
 ## Affichage (phase 3)
 

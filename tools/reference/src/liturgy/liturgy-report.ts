@@ -68,6 +68,13 @@ function describeTemporalSubstitutions(verdict: LiturgyVerdict | null): string {
   return `${check.table} en base, ${check.oracle} lus par l'oracle, ${check.identical} identiques`;
 }
 
+/** Écarts attribués de la passe des réglages, par catégorie (`owner-decision`, `documented-choice`). */
+function countByCategory(verdict: LiturgyVerdict): Record<string, number> {
+  const counts: Record<string, number> = { 'owner-decision': 0, 'documented-choice': 0 };
+  for (const item of verdict.attributed) if (item.category !== null) counts[item.category]! += 1;
+  return counts;
+}
+
 /**
  * Résumé sans texte (`summary.json`).
  * @param context Contexte de l'exécution.
@@ -89,6 +96,8 @@ export function buildLiturgySummary(
     pendingR1: verdict?.pendingR1 ?? null,
     temporalSubstitutions: verdict?.temporalSubstitutions ?? null,
     decisionDisagreements: verdict?.measured.decisionDisagreements ?? null,
+    unmeasuredDecisions: verdict?.unmeasuredDecisions ?? null,
+    attributedSettingsDifferences: verdict === null ? null : countByCategory(verdict),
     unattributedSettingsDifferences:
       verdict?.attributed.filter((item) => item.decisionIds.length === 0).length ?? null,
     mismatches: verdict?.mismatches ?? [],
@@ -128,6 +137,7 @@ export function buildLiturgyDifferences(comparison: LiturgyComparisonResult, ver
       verdict?.attributed.map((item) => ({
         ...describeOutcome(item.outcome),
         decisionIds: item.decisionIds,
+        category: item.category,
       })) ?? null,
     passes: comparison.passes.map((pass) => ({
       role: pass.pass.role,
@@ -192,6 +202,7 @@ export function renderLiturgyMarkdown(
     `- Jours ${comparison.range.days}, messes ${comparison.range.masses}, sections des propres ${comparison.range.properSections}.`,
     `- Laudes = messe 1 : ${comparison.laudesEqualsMass} jours ; pendingR1 : ${verdict?.pendingR1 ?? '—'}.`,
     `- Remplacements du temporal : ${describeTemporalSubstitutions(verdict)}.`,
+    `- Décisions non mesurées (point de décision pas encore écrit) : ${describeUnmeasured(verdict)}.`,
     '',
     ...renderCountsTable(comparison),
     '',
@@ -220,11 +231,21 @@ function renderDifferenceLines(
           ...verdict.fidelity.differences.flatMap((item) =>
             renderOutcomeLine(item.outcome, `fidélité, ${item.category}`),
           ),
-          ...verdict.attributed.flatMap((item) =>
-            renderOutcomeLine(item.outcome, `réglages, ${item.decisionIds.join(', ') || 'sans décision'}`),
-          ),
+          ...verdict.attributed.flatMap((item) => renderOutcomeLine(item.outcome, describeAttribution(item))),
         ];
   return lines.length === 0 ? ['Aucun écart.'] : lines;
+}
+
+function describeUnmeasured(verdict: LiturgyVerdict | null): string {
+  if (verdict === null) return 'sans objet (variante)';
+  return verdict.unmeasuredDecisions.length === 0 ? 'aucune' : String(verdict.unmeasuredDecisions.length);
+}
+
+/** Étiquette d'un écart de la passe des réglages : catégorie et décisions, ou « sans décision ». */
+function describeAttribution(item: LiturgyVerdict['attributed'][number]): string {
+  return item.category === null
+    ? 'réglages, sans décision'
+    : `réglages, ${item.category} : ${item.decisionIds.join(', ')}`;
 }
 
 function renderProblemLines(verdict: LiturgyVerdict | null): string[] {

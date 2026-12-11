@@ -1,9 +1,12 @@
 /**
  * Moteur liturgique de Vigilia.
  *
- * Portés depuis Divinum Officium : les conditions de rubriques, et la lecture des renvois avec leurs
- * substitutions (phase 2, lot P03). Échappement « ~ » des lignes déjà traitées (lot P04). Le
- * calendrier de 1960 et la composition de la messe arrivent dans les lots suivants de la phase 2.
+ * Portés depuis Divinum Officium : les conditions de rubriques, la lecture des renvois avec leurs
+ * substitutions (phase 2, lot P03) et les dates (lot P07, `Date.pm` ; Pâques est écrite pour Vigilia).
+ * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
+ * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
+ * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Textes et couleur arrivent
+ * dans les lots suivants de la phase 2.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -13,6 +16,35 @@ export {
   processConditionalLines,
 } from './conditions.ts';
 export type { ConditionContext, ConditionTruth } from './conditions.ts';
+export {
+  FIRST_SUPPORTED_YEAR,
+  LAST_SUPPORTED_YEAR,
+  assertSupportedCivilDate,
+  assertSupportedYear,
+  computeDayOfWeek,
+  computeDayOfYear,
+  convertDayOfYearToDate,
+  countDaysInMonth,
+  countDaysInYear,
+  createCivilDate,
+  formatCivilDate,
+  isLeapYear,
+  isSupportedCivilDate,
+  parseCivilDate,
+} from './dates/civil-date.ts';
+export type { CivilDate, DayOfWeek } from './dates/civil-date.ts';
+export { computeDominicalLetters, computeEasterDate, computeFirstAdventSunday } from './dates/computus.ts';
+export type { DominicalLetter, DominicalLetters } from './dates/computus.ts';
+export {
+  computeLiturgicalWeek,
+  computeTemporalKey,
+  computeWeekNameAfterOccurrence,
+  describeWeekDay,
+} from './dates/liturgical-week.ts';
+export type { LiturgicalWeek } from './dates/liturgical-week.ts';
+export { computeMonthWeek } from './dates/month-week.ts';
+export type { MonthWeekReading } from './dates/month-week.ts';
+export { LEAP_DAY_SANCTORAL_KEY, computeSanctoralKey } from './dates/sanctoral-day.ts';
 export { escapeFixedLine, escapeFixedText, isAlteredByConditions, LINE_ESCAPE } from './text/escapes.ts';
 export {
   applyInclusionSubstitutions,
@@ -23,3 +55,195 @@ export {
   translatePerlPattern,
 } from './text/perl-substitution.ts';
 export type { Inclusion, InclusionSubstitutionResult } from './text/perl-substitution.ts';
+export {
+  DEFAULT_ENGINE_SETTINGS,
+  isRubricPolicyId,
+  listEngineSettingsProblems,
+  parseEngineSettings,
+  RUBRIC_POLICY_IDS,
+} from './settings.ts';
+export type { EngineSettings, EngineSettingsInput, RubricPolicyId } from './settings.ts';
+export {
+  findRubricDecision,
+  getRubricDecision,
+  isRubricDecisionId,
+  listRubricDecisionOptions,
+  RUBRIC_DECISION_IDS,
+  RUBRIC_DECISIONS,
+} from './rubric-decisions/decision-register.ts';
+export type {
+  RegisteredRubricDecision,
+  RubricDecisionId,
+  RubricDecisionOptionId,
+} from './rubric-decisions/decision-register.ts';
+export type {
+  AppliedDecision,
+  DaySet,
+  DecisionExample,
+  RubricDecision,
+  RubricDecisionGroup,
+  RubricDecisionKind,
+  RubricDecisionOption,
+  RubricDecisionPhase,
+  RubricDecisionStatus,
+} from './rubric-decisions/decision-types.ts';
+export { DECISION_POINTS_PENDING, hasDecisionPoint } from './rubric-decisions/decision-points-pending.ts';
+export {
+  describeCurrentOption,
+  selectDecisionOption,
+  selectPolicyOption,
+} from './rubric-decisions/policies.ts';
+export type { SelectedDecisionOption } from './rubric-decisions/policies.ts';
+export { applyDecision } from './rubric-decisions/apply-decision.ts';
+export type { DecisionContext, DecisionOutcomes } from './rubric-decisions/apply-decision.ts';
+export { formatDoSourceCitation, formatRubricCitation, RUBRIC_SOURCES } from './explanation/citations.ts';
+export type { DoSourceCitation, RubricCitation, RubricSource } from './explanation/citations.ts';
+// Carnet opaque. `recordAppliedDecision`, `describeStepDecisionProblem` et `countRecordedEntries`
+// restent internes : une trace de décision ne vient que d'`applyDecision`.
+export {
+  createExplanationRecorder,
+  findLastAppliedDecision,
+  listAppliedDecisions,
+  listRecordedSteps,
+  recordStep,
+} from './explanation/explanation-step.ts';
+export type {
+  ExplanationParameters,
+  ExplanationRecorder,
+  ExplanationStep,
+} from './explanation/explanation-step.ts';
+export { getRuleCatalogueEntry, isRuleId, RULE_CATALOGUE, RULE_IDS } from './explanation/rule-catalogue.ts';
+export type { RuleCatalogueEntry, RuleId } from './explanation/rule-catalogue.ts';
+// Calendrier (lot P09) : en-têtes, transferts, temporal, sanctoral, effets d'officestring.
+export {
+  createHeaderConditionContext,
+  findFileHeaders,
+  findHeaderReadingDomain,
+  makeCalendarHeadersKey,
+  readHeaderSection,
+  readRankLine,
+  selectVariant,
+} from './data/office-header.ts';
+export { appendToRankTitle, parseRankLine, readPerlNumber, replaceRankNumber } from './data/rank-line.ts';
+export type { RankLine } from './data/rank-line.ts';
+export { matchesRule, parseRuleLines } from './data/rule-lines.ts';
+export type { RuleLines } from './data/rule-lines.ts';
+export { findLatinFileDomain, isLatinFile, normalizeFileId } from './data/domain-fallback.ts';
+export { REMOVAL_TRANSFER_VALUES, SPECIAL_FILES } from './calendar/special-files.ts';
+export type { SpecialFile } from './calendar/special-files.ts';
+export {
+  computeTransferTable,
+  describeTransferYear,
+  describeTransferYearFromEaster,
+  DIVINUM_OFFICIUM_TRANSFER_CHOICES,
+} from './calendar/transfer-rules.ts';
+export type {
+  TransferChoices,
+  TransferConfirmationId,
+  TransferDecisionId,
+  TransferEntry,
+  TransferTable,
+  TransferYear,
+} from './calendar/transfer-rules.ts';
+export {
+  computeDayTransfer,
+  findDayTransferDestination,
+  findTransferDestination,
+  isMissionSunday,
+  listTransferFiles,
+} from './calendar/day-transfers.ts';
+export type {
+  DayTransfer,
+  DestinationTables,
+  MissionSundayCollect,
+  MissionSundayOutcome,
+  TransferDestination,
+} from './calendar/day-transfers.ts';
+export { findTemporalSubstitution } from './calendar/temporal-substitutions.ts';
+export {
+  computeOfficeMonthWeek,
+  describeMonthWeekTitle,
+  readOfficeHeaders,
+  readOfficeString,
+} from './calendar/office-string.ts';
+export type { OfficeHeaders, OfficeStringInput } from './calendar/office-string.ts';
+export { computeTemporalCandidate } from './calendar/temporal.ts';
+export type { TemporalCandidate } from './calendar/temporal.ts';
+export { computeSanctoralCandidate } from './calendar/sanctoral.ts';
+export type { SanctoralCandidate } from './calendar/sanctoral.ts';
+export { computeCalendarCandidates } from './calendar/calendar-candidates.ts';
+export type { CalendarCandidates } from './calendar/calendar-candidates.ts';
+// Occurrence, préséance et classe (lot P10).
+export { computeOccurrence } from './precedence/occurrence.ts';
+export type { OccurrenceResult } from './precedence/occurrence.ts';
+export {
+  createOccurrenceSide,
+  EMPTY_SIDE,
+  readSideLine,
+  readSideTitle,
+} from './precedence/occurrence-state.ts';
+export type { OccurrenceInput, OccurrenceSide, OccurrenceState } from './precedence/occurrence-state.ts';
+export type { OccurrenceWinner, WinnerOrigin } from './precedence/winner.ts';
+export { describeSaturdayCommune, SATURDAY_OFFICE_TITLE } from './precedence/saturday-of-our-lady.ts';
+export { computePrecedence, readCommuneReference } from './precedence/precedence.ts';
+export type {
+  CommemorationRemovalRule,
+  CommuneReference,
+  PrecedenceResult,
+} from './precedence/precedence.ts';
+export { computeLiturgicalClass } from './precedence/liturgical-class.ts';
+export type { ClassBranch, LiturgicalClass, LiturgicalClassNumber } from './precedence/liturgical-class.ts';
+export {
+  classifyOccurrenceSide,
+  classifySanctoralPrecedence,
+  classifyTemporalPrecedence,
+  getPrecedenceTableEntry,
+  PRECEDENCE_TABLE,
+} from './precedence/precedence-table.ts';
+export type {
+  PrecedenceSlot,
+  PrecedenceTableEntry,
+  SanctoralPrecedenceInput,
+} from './precedence/precedence-table.ts';
+export { LATENT_INVERSIONS } from './precedence/latent-inversions.ts';
+export type { LatentInversion, LatentInversionStatus } from './precedence/latent-inversions.ts';
+export { computeDayInDomain, computeLiturgicalDay } from './compute-day.ts';
+// Commémoraisons (lot P11).
+export {
+  COMMEMORATION_ID_PATTERN,
+  identifyCommemoratedOffice,
+  identifyEmbeddedCommemoration,
+  identifyVigil,
+  LITANIAE_MAJORES_ID,
+  PROPAGATION_ID,
+} from './commemorations/commemoration.ts';
+export type { Commemoration, CommemorationOrigin } from './commemorations/commemoration.ts';
+export { computeLaudesCommemorations } from './commemorations/laudes-commemorations.ts';
+export { computeMassCommemorations } from './commemorations/mass-commemorations.ts';
+export { findGreaterLitaniesDate } from './commemorations/greater-litanies.ts';
+export { computeCommemorationLimit } from './precedence/commemoration-limit.ts';
+export type { CommemorationLimit } from './precedence/commemoration-limit.ts';
+export { createOccurrenceInput } from './precedence/occurrence-state.ts';
+export type { DayInDomain, LiturgicalDay } from './compute-day.ts';
+// Plan de la messe (lot P12).
+export { planMass } from './mass/mass-plan.ts';
+export type { MassExplanation, MassPlan, PlannedMass } from './mass/mass-plan.ts';
+export {
+  findMassFormularyFile,
+  isFullTextMass,
+  listMassChoices,
+  readMassFormulary,
+} from './mass/mass-formularies.ts';
+export type { MassFormulary } from './mass/mass-formularies.ts';
+export { createMassConditionContext, createMassInput } from './mass/mass-condition-context.ts';
+export { hasPrefationesSection, PREFATIONES_FILE, selectPreface } from './mass/preface.ts';
+export { selectCanonInserts, WINNER_COMMUNICANTES_KEY } from './mass/canon-inserts.ts';
+export type { CanonInserts } from './mass/canon-inserts.ts';
+export { selectDismissal, selectLastGospel } from './mass/dismissal.ts';
+export type { LastGospel, MassDismissal } from './mass/dismissal.ts';
+export { isGloriaSaid } from './mass/gloria.ts';
+export { isCredoSaid } from './mass/credo.ts';
+export { selectCoronation } from './mass/coronation.ts';
+export type { CoronationDay, MassCoronation } from './mass/coronation.ts';
+export type { ForcedWinner } from './precedence/occurrence.ts';
+export type { PapalCoronationSetting } from './settings.ts';

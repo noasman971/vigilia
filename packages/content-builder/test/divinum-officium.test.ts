@@ -24,6 +24,12 @@ import {
   writeRepositoryFile,
 } from './git-repository.ts';
 
+// Chaque test lance Git plusieurs fois (dépôt jetable, clone partiel). Sous la charge de la suite
+// complète, sur un poste lent (antivirus : `git --version` environ 280 ms), un test a dépassé les 5 s
+// par défaut (relecture de P12, 11 décembre 2026) ; lancé seul, il passe. Délai porté à 30 s pour
+// tout le fichier, comme pour `tools/reference/test/liturgy/oracle-command.test.ts`.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+
 const PUBLIC_PATHS = ['/web/www/missa/Latin/', '/web/www/Tabulae/', '/LICENSE'];
 const PRIVATE_PATHS = ['/web/www/missa/Francais/'];
 

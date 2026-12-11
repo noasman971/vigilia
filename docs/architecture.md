@@ -15,10 +15,10 @@ vigilia/
 ├── eslint.config.js         ESLint « flat » des paquets et des outils (apps/mobile a la sienne)
 ├── packages/
 │   ├── liturgy-engine/      moteur : TypeScript pur, zéro I/O
-│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v1, contrat du moteur (sans I/O)
+│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v2, contrat du moteur (sans I/O)
 │   ├── content-builder/     copie de Divinum Officium, construction des bases, tri, droits (Node)
 │   ├── content-reader/      lecture de la base : instantané du calendrier, textes (sans Node ; ./node à part)
-│   └── liturgy-cli/         ligne de commande de test (squelette)
+│   └── liturgy-cli/         ligne de commande de test (aide seulement) ; tests du moteur avec la base
 ├── tools/
 │   └── reference/           comparaison avec le moteur Perl de Divinum Officium, non-régression (Node, Perl)
 ├── apps/
@@ -46,12 +46,12 @@ vigilia/
 
 | Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
 |---|---|---|---|---|
-| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) |
+| `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) ; (lot P07) dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`) ; (lot P08) registre des décisions de rubriques, politiques, point de décision `applyDecision` et explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`) ; (lot P09) en-têtes des fichiers, transferts T1 à T17 par règles, candidats du temporal et du sanctoral d'un jour, douze points de décision branchés (`src/data/`, `src/calendar/`) ; (lot P10) occurrence, préséance, classe, tableau n. 91 en étiquettes, inversions latentes, neuf points de décision de plus (`src/precedence/`, `src/compute-day.ts`) ; (lot P11) commémoraisons de Laudes et de la messe, cinq points de décision de plus (`src/commemorations/`) ; (lot P12) plan de la messe `planMass` : jour de la messe, messes du jour, formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement, douze points de décision de plus (`src/mass/`, règles dans `docs/messe.md`) |
 | `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 2 (table `temporal_substitutions`, lot P06) ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05 |
 | `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases ; remplacements du temporal de 1960 (`Generale.txt`, lot P06) |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError`). Interface asynchrone `ContentReader` (app) encore sans implémentation |
-| `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | rien | Affiche l'aide ; `day` et `mass` répondent « phase 2 » |
-| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-schema`, `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) |
+| `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | Affiche l'aide ; `day` et `mass` répondent « phase 2 ». Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12), car le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
@@ -133,7 +133,9 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
   Vigilia (`src/liturgy/vigilia-side.ts`) est une interface ; il ne dépend pas encore du moteur et ne
   rend aucune clé (P07 l'y branche). Classement dans `liturgy-classifications.json`, nombres attendus
   dans `liturgy-expected-counts.json` (versionnés, sans texte). Il lit la base par `node:sqlite`
-  (version, table `temporal_substitutions`, commit, empreinte), pas encore par `content-reader`.
+  (version, table `temporal_substitutions`, commit, empreinte) ; depuis le lot P09, le côté du moteur
+  l'ouvre aussi par `content-reader` (`readCalendarData`), et le contrôle des tables de transfert
+  confronte les 70 tables de l'oracle aux règles du moteur.
   Depuis le lot P06, il contrôle aussi que la table égale les lignes 1960 de `Generale.txt` que lit
   l'oracle.
 - `test:oracle` : tests de l'oracle sur quelques dates, et des deux lectures de `Generale.txt` face à
@@ -159,7 +161,7 @@ sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-me
 | ESLint 9 (`eslint.config.js`) | Racine, `packages/*`, `tools/*` | `apps/mobile` est exclu : elle a sa config (`eslint-config-expo`) et son script `lint`. Garde-fous (ADR 0008, section 3.7) : fonctions de 40 lignes au plus dans `packages/*/src` et `tools/*/src` (lignes vides et commentaires exclus ; pas dans les tests) ; `Date` (valeur, type, `typeof`, `globalThis.Date`) et `Intl.DateTimeFormat` interdits dans `liturgy-engine/src` ; modules de Node (`node:*` et noms nus) interdits dans `liturgy-engine` et dans `content-reader/src` hors de `src/node/` ; dans `liturgy-engine` (code et tests), `@vigilia/content-schema` par `import type` et `export type { … } from` seulement, aucun autre paquet `@vigilia/*` (ni `content-reader`, ni `content-builder`), aucun `import()` (lot P05) |
 | Prettier 3.10.2 | Tout sauf `*.md`, `.cache`, bases, `package-lock.json` | Les `.md` sont rédigés à la main |
 | Vitest 5 | `test/` de chaque paquet et de `tools/reference` | `npm test` n'exige ni base, ni réseau, ni Perl |
-| Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique |
+| Vitest 5 | `packages/content-builder/test-content/`, `packages/content-reader/test-content/`, `packages/liturgy-cli/test-content/` | `npm run test:contenu` (chaque paquet qui a ce script) : exige la base publique. `liturgy-cli` porte les tests du moteur avec la base (lot P09) : le moteur ne dépend pas du lecteur, même en test |
 
 ## Intégration continue
 

@@ -1,10 +1,21 @@
-// Identifiants des commémoraisons côté Divinum Officium : cas du tableau de l'ADR 0008, section 8.4.
+// Identifiants des commémoraisons côté Divinum Officium : cas du tableau de l'ADR 0008, section 8.4. Le
+// moteur produit les siens dans la même grammaire, par construction (lot P11).
 import { describe, expect, it } from 'vitest';
+import {
+  COMMEMORATION_ID_PATTERN as ENGINE_COMMEMORATION_ID_PATTERN,
+  identifyCommemoratedOffice,
+  identifyEmbeddedCommemoration,
+  identifyVigil,
+  LITANIAE_MAJORES_ID as ENGINE_LITANIAE_MAJORES_ID,
+  PROPAGATION_ID as ENGINE_PROPAGATION_ID,
+} from '@vigilia/liturgy-engine';
 import {
   COMMEMORATION_ID_PATTERN,
   identifyMassCommemoration,
   identifyOfficeCommemoration,
+  LITANIAE_MAJORES_ID,
   normalizeCommemoratedFile,
+  PROPAGATION_ID,
 } from '../../src/liturgy/commemoration-key.ts';
 
 describe('identifyOfficeCommemoration', () => {
@@ -96,6 +107,29 @@ describe('grammaire des identifiants', () => {
     for (const id of ['Sancti/09-01.txt#x', 'sancti/09-01', 'Sancti/09 01', 'Sancti/', '09-01']) {
       expect(id).not.toMatch(COMMEMORATION_ID_PATTERN);
     }
+  });
+
+  it('moteur : même grammaire, mêmes identifiants nommés, mêmes identifiants que l’oracle', () => {
+    expect(ENGINE_COMMEMORATION_ID_PATTERN.source).toBe(COMMEMORATION_ID_PATTERN.source);
+    expect([ENGINE_LITANIAE_MAJORES_ID, ENGINE_PROPAGATION_ID]).toEqual([
+      LITANIAE_MAJORES_ID,
+      PROPAGATION_ID,
+    ]);
+    expect(identifyCommemoratedOffice('Tempora/PentEpi4-0')).toBe(
+      identifyMassCommemoration('Tempora/PentEpi4-0.txt'),
+    );
+    expect(identifyCommemoratedOffice('Commune/Propaganda')).toBe(
+      identifyMassCommemoration('Commune/Propaganda.txt'),
+    );
+    expect(identifyEmbeddedCommemoration('Sancti/12-25m2')).toBe(
+      identifyMassCommemoration('embedded:Sancti/12-25m2.txt'),
+    );
+    expect(identifyEmbeddedCommemoration('Sancti/04-25')).toBe(
+      identifyMassCommemoration('embedded:Sancti/04-25.txt'),
+    );
+    expect(identifyVigil('Sancti/08-14')).toBe(
+      identifyOfficeCommemoration('vigilia:Sancti/08-14.txt', 'Sancti/08-15.txt'),
+    );
   });
 
   it('normalizeCommemoratedFile ne touche pas un dimanche après l’Épiphanie ordinaire', () => {

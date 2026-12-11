@@ -19,7 +19,9 @@
   },
   "dependencies": {
     "@vigilia/content-builder": "0.0.0",
+    "@vigilia/content-reader": "0.0.0",
     "@vigilia/content-schema": "0.0.0",
+    "@vigilia/liturgy-engine": "0.0.0",
     "zod": "^4.6.7"
   }
 }

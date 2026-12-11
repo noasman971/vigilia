@@ -15,7 +15,10 @@
 // et des empreintes. Codes de sortie (src/liturgy/liturgy-command.ts) : 0 succès ; 1 (avec --check) problème ;
 // 2 comparaison impossible (option, oracle, base, fichier versionné absent ou invalide).
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
+import { readCalendarData } from '@vigilia/content-reader';
+import { openContentDatabase } from '@vigilia/content-reader/node';
 import { formatCount } from './fidelity-report.ts';
+import { createEngineVigiliaSide } from './liturgy/engine-vigilia-side.ts';
 import {
   LITURGY_EXIT_CODES,
   chooseLiturgyExitCode,
@@ -28,7 +31,6 @@ import {
   LITURGY_EXPECTED_COUNTS_PATH,
   MEASURED_LITURGY_COUNTS_FILE_NAME,
 } from './liturgy/oracle-paths.ts';
-import { createBootstrapVigiliaSide } from './liturgy/vigilia-side.ts';
 import { describeRepositoryPath } from './paths.ts';
 
 function printPasses(outcome: LiturgyRunOutcome): void {
@@ -108,13 +110,17 @@ try {
   process.exit(LITURGY_EXIT_CODES.impossible);
 }
 
+// Le moteur lit le calendrier de la base comparée (--base), au schéma courant : une base à reconstruire
+// rend la comparaison impossible (code 2).
+let database: ReturnType<typeof openContentDatabase> | null = null;
 try {
   const config = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig);
+  database = openContentDatabase(options.base);
   const outcome = runLiturgyCommand(options, {
     pinnedCommit: config.commit,
     classificationsPath: LITURGY_CLASSIFICATIONS_PATH,
     expectedCountsPath: LITURGY_EXPECTED_COUNTS_PATH,
-    side: createBootstrapVigiliaSide(),
+    side: createEngineVigiliaSide(readCalendarData(database.rows)),
   });
   printPasses(outcome);
   if (options.mode === 'check' || options.mode === 'update-expected-counts') printFingerprints(outcome);
@@ -124,4 +130,6 @@ try {
 } catch (error) {
   console.error(describeError(error));
   process.exitCode = LITURGY_EXIT_CODES.impossible;
+} finally {
+  database?.close();
 }

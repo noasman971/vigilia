@@ -27,11 +27,15 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
   comparables, 3 écarts classés. Les 466 sections qui dépendent du jour ne sont pas encore comparées.
   Voir [docs/fidelite.md](docs/fidelite.md).
 - Oracle du calendrier et de la messe (`npm run liturgie:oracle`) : le moteur Perl de Divinum Officium,
-  jour par jour, de 2020 à 2050 (11 323 jours, 11 592 messes), et l'outil qui y comparera Vigilia
+  jour par jour, de 2020 à 2050 (11 323 jours, 11 592 messes), et l'outil qui y compare Vigilia
   (`npm run liturgie:comparer`).
-- Le moteur du calendrier lui-même n'est pas encore écrit (suite de la phase 2) ; sa conception est dans
-  l'ADR 0008, et les questions de rubriques qu'il pose dans
-  [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
+- Moteur du calendrier et plan de la messe (`@vigilia/liturgy-engine`) : dates, transferts, temporal
+  et sanctoral, occurrence et préséance, classe, commémoraisons de Laudes et de la messe, Gloria,
+  Credo, préface, canon, renvoi. Face à Divinum Officium sur 2020-2050 : 0 écart sur les clés
+  comparées ; les écarts des réglages viennent tous d'une décision du registre. Conception : ADR 0008 ;
+  questions de rubriques, toutes encore à valider : [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
+- Reste de la phase 2 : composition des propres, couleur, commandes `day` et `mass` en ligne de
+  commande.
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
@@ -88,8 +92,8 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/liturgy-engine` | Moteur liturgique, TypeScript pur |
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
-| `packages/content-reader` | Lecture de la base (interface seule) |
-| `packages/liturgy-cli` | Ligne de commande de test (squelette) |
+| `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
+| `packages/liturgy-cli` | Ligne de commande de test (aide seulement) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |

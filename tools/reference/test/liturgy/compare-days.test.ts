@@ -45,8 +45,8 @@ describe('clés d’unité', () => {
     }
   });
 
-  it('compte 33 familles : 8 de l’office, 15 de la messe, 10 sections des propres', () => {
-    expect(KEY_FAMILIES).toHaveLength(33);
+  it('compte 37 familles : 8 de l’office, 19 de la messe, 10 sections des propres', () => {
+    expect(KEY_FAMILIES).toHaveLength(37);
     expect(KEY_FAMILIES.filter(isTextFamily)).toHaveLength(10);
     expect(KEY_FAMILIES.filter(isInformativeFamily)).toEqual([
       'horas.rank',
@@ -84,6 +84,21 @@ describe('toComparable…', () => {
       color: 'violet',
       commemorations: ['Sancti/99-01t'],
     });
+  });
+
+  it('formulaire de la messe (relecture de P12) : nom de la messe, rang, règle, commun sans « .txt »', () => {
+    const mass = toComparableMass(
+      createMassLine('2030-05-01', { massChoice: 'forma brevior', color: 'red' }),
+    );
+    expect(mass).toMatchObject({
+      massChoice: 'forma brevior',
+      rankLine: 'Titulus fictus;;Duplex;;5;;ex C99',
+      rule: ['ex C99;', '9 lectiones'],
+      commune: 'Commune/C99',
+    });
+    expect(
+      toComparableMass(createMassLine('2030-05-01', { commune: null, color: 'red' })).commune,
+    ).toBeNull();
   });
 
   it('garde les 10 sections comparées, null compris, et ignore les autres', () => {

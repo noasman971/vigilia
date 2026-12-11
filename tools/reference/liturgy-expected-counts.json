@@ -10,12 +10,258 @@
     "fidelity": "divinum-officium",
     "settings": "current"
   },
-  "comparedKeys": {},
-  "keys": {},
+  "comparedKeys": {
+    "horas.temporal": "active",
+    "horas.winner": "active",
+    "horas.classNumber": "active",
+    "horas.classLabel": "active",
+    "horas.laudesCommemorations": "active",
+    "missa.temporal": "active",
+    "missa.winner": "active",
+    "missa.massChoice": "active",
+    "missa.rankLine": "active",
+    "missa.rule": "active",
+    "missa.commune": "active",
+    "missa.gloria": "active",
+    "missa.credo": "active",
+    "missa.isFullText": "active",
+    "missa.preface": "active",
+    "missa.communicantes": "active",
+    "missa.hancIgitur": "active",
+    "missa.dismissal": "active",
+    "missa.lastGospel": "active",
+    "missa.coronatio": "active",
+    "missa.commemorations": "active"
+  },
+  "keys": {
+    "horas.temporal": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.winner": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.classNumber": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.classLabel": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.laudesCommemorations": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.temporal": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.winner": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.massChoice": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.rankLine": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.rule": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.commune": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.gloria": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.credo": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.isFullText": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.preface": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.communicantes": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.hancIgitur": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.dismissal": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.lastGospel": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.coronatio": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.commemorations": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    }
+  },
   "oracleConsistency": {
     "laudesEqualsMass": 11273
   },
-  "decisionDisagreements": {},
+  "decisionDisagreements": {
+    "adventPreface": {
+      "optionsDisagreeDays": 708,
+      "attributedDifferences": 735
+    },
+    "annunciationAndJosephAfterEaster": {
+      "optionsDisagreeDays": 8,
+      "attributedDifferences": 0
+    },
+    "ascensionVigilMassRank": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "christmasOctaveSundayCommemoration": {
+      "optionsDisagreeDays": 12,
+      "attributedDifferences": 0
+    },
+    "commemorationCountLowerClasses": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "commemorationOrder": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "credoSecondClassFeasts": {
+      "optionsDisagreeDays": 27,
+      "attributedDifferences": 27
+    },
+    "credoThirdClassMarianFeasts": {
+      "optionsDisagreeDays": 50,
+      "attributedDifferences": 50
+    },
+    "dataPrefaces": {
+      "optionsDisagreeDays": 120,
+      "attributedDifferences": 0
+    },
+    "firstClassFeastOnSundayPreface": {
+      "optionsDisagreeDays": 9,
+      "attributedDifferences": 0
+    },
+    "holyNameSundayJanuary5Commemoration": {
+      "optionsDisagreeDays": 5,
+      "attributedDifferences": 0
+    },
+    "lordsFeastsList": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "massCommemorationLimitChoice": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "massNumbersShown": {
+      "optionsDisagreeDays": 207,
+      "attributedDifferences": 0
+    },
+    "massPrecedenceRanks": {
+      "optionsDisagreeDays": 1,
+      "attributedDifferences": 6
+    },
+    "missionSundayCollect": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 26
+    },
+    "palmSundayLastGospel": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 0
+    },
+    "papalCoronationAnniversary": {
+      "optionsDisagreeDays": 34,
+      "attributedDifferences": 31
+    },
+    "pentecostVigilHancIgitur": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 0
+    },
+    "prefaceFromCommemoration": {
+      "optionsDisagreeDays": 56,
+      "attributedDifferences": 64
+    },
+    "rogationsGreaterLitanies": {
+      "optionsDisagreeDays": 8,
+      "attributedDifferences": 11
+    },
+    "saturdayJanuary12Office": {
+      "optionsDisagreeDays": 4,
+      "attributedDifferences": 24
+    },
+    "saturdayOfOurLadyChristmastidePreface": {
+      "optionsDisagreeDays": 18,
+      "attributedDifferences": 0
+    },
+    "seasonCommemoration": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    }
+  },
   "pendingR1": 0,
   "oracleFingerprints": {
     "platform": "win32-x64",
@@ -119,7 +365,7 @@
   "platformDependentDays": {},
   "transferTables": {
     "tables": 70,
-    "compared": 0,
-    "identical": 0
+    "compared": 70,
+    "identical": 70
   }
 }
