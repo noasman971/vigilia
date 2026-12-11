@@ -59,14 +59,19 @@ Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour c
 
 Blocs des décisions : une décision du registre que le jour consulte, dont les options divergent ce
 jour-là, et qui n'est pas `decided`, donne un bloc après l'en-tête (avec ou sans `--explain`) :
-« Décision à valider » (`provisional`) ou « Décision en attente » (`pending`). Le bloc dit la question,
-l'option prise (par la politique ou par `--rubric`) et son issue, l'issue de chaque autre option, les
-règles citées, les lignes de DO et l'entrée du registre. Le registre est lu tel qu'il est : aucun
-nombre n'y est figé. Une sortie qui cite le Code finit par la note : numéros de la traduction anglaise
-de l'aide de DO, « à vérifier ».
+« Décision à valider » (`provisional`) ou « Décision en attente » (`pending`). Le titre d'un bloc
+« Décision à valider » dit le réglage courant du registre (« lecture des rubriques écrites : option X,
+réglage courant provisoire »), pas l'option de ce calcul : sous une autre politique ou avec `--rubric`,
+l'option prise est autre. Le bloc dit ensuite la question, l'option prise (par la politique ou par
+`--rubric`) et son issue, l'issue de chaque autre option, les règles citées, les lignes de DO et l'entrée
+du registre. Le registre est lu tel qu'il est : aucun nombre n'y est figé. Une sortie qui cite le Code
+finit par la note : numéros de la traduction anglaise de l'aide de DO, « à vérifier ». C'est toujours
+le cas de `day`, dont la ligne du tableau des préséances cite CR n. 91 ; pour `mass`, dès qu'un bloc ou
+l'explication cite le Code.
 
-Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 erreur d'usage (option, date, décision, numéro de
-messe) ; 3 base absente, illisible ou d'une autre version de schéma (`ContentDatabaseError`).
+Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 erreur d'usage (option, valeur absente ou vide,
+date, décision, numéro de messe) ; 3 base absente, illisible ou d'une autre version de schéma
+(`ContentDatabaseError`).
 
 ## Lancer
 
@@ -142,10 +147,17 @@ npm run test:contenu -w @vigilia/liturgy-cli
   les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
 - jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
   `color.*` (`color-days.test.ts`, lot P14) ;
-- cas limites de l'ADR 0008, section 10.3 : sous `divinum-officium`, valeurs de DO notées en dur
-  (oracle du 10 décembre 2026, commit de DO `12159e7`, relevé le 11 décembre 2026) ; sous `current`,
-  l'issue du réglage courant quand elle s'en écarte ; décisions nommées consultées ; couronnement dans
-  les deux sens ; dimanches après la Pentecôte (`edge-cases.test.ts`, lot P16) ;
+- cas limites de l'ADR 0008, section 10.3 : chaque date du tableau, et chaque jour des lignes
+  « chaque année » ou comptées (301 jours, et les trois 3 février de la coquille de DO) ; sous
+  `divinum-officium`, valeurs de DO notées en dur (oracle du 10 décembre 2026, commit de DO `12159e7`,
+  relevé le 11 décembre 2026), écrites sous la forme de la clé de la comparaison (`comparable-day.ts` :
+  fichiers normalisés, couleurs ramenées aux couleurs liturgiques, mémoires sous leur identifiant de
+  `commemoration-key.ts`), pas telles que DO les écrit ; forme de la Propagation de la foi (`prop:`), qui
+  n'est pas une clé de l'oracle ; sous `current`, l'issue du réglage courant quand elle s'en écarte,
+  attribuée à une décision consultée ce jour-là ; décisions nommées consultées ; rangs du Triduum (7) et
+  des féries du 17 au 23 décembre (4.9, relèvement) ; semaine `093` des mercredis des Quatre-Temps ;
+  `11-02oct` sans effet ; couronnement dans les deux sens ; dimanches après la Pentecôte des neuf années
+  de l'ADR (`edge-cases.test.ts`, lot P16, complété à sa relecture) ;
 - ligne de commande : chaque jour de 2026, `day --explain` et `mass --explain --structure` sans
   paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier
   (`command-line.test.ts`, lot P16).

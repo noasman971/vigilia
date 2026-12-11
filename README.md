@@ -86,6 +86,8 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
 | `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
+| `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |
+| `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : clés de l'Ordo, propres et leurs sources (base exigée) |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go |
 
 Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
