@@ -1381,25 +1381,38 @@ Précision du lot P13 (11 décembre 2026) : `composeMass` (`src/mass/compose-mas
 - signature `composeMass(plan, massNumber, data, texts, settings)` : `data` s'ajoute à celle de la
   section 3.5, car les mémoires relisent leurs en-têtes par `officestring` ; `ComposedMass` donne, par
   section, le texte et ses sources (domaine, fichier, section, condition), et une explication propre
-  (carnet neuf : `nonRubrica1960Condition`, `septemberEmberDays`) ;
+  (carnet neuf : `nonRubrica1960Condition`, `septemberEmberDays`, `secretPostcommunionCommemorations`) ;
 - forme du texte : celle de `setupstring` (section suivie d'une ligne vide, **supposée** : la base ne
   garde pas la fin de fichier) ; jetons gardés (`$Oremus`…) ; « (texte) » rendu `<<texte>>`, comme le
   `setfont` de l'oracle ; `Flectamus` et `Dominus vobiscum` lus dans `Ordo/Prayers` ;
 - `getitem` ne lit pas le commun pascal ; `setupstring_layers` : un nom « C<n> » se lit dans `horas` ;
 - option `sub-unica` de `missionSundayCollect` : Propagation jointe à l'oraison du jour sous une
-  conclusion (chemin *sub unica* de DO d'avant 1960) ; forme, et couronnement réglé le même dimanche :
-  deux questions ouvertes, écrites dans les notes de l'entrée au registre (relecture de P13 ; « Points
-  laissés au propriétaire ») ;
+  conclusion (chemin *sub unica* de DO d'avant 1960) ; sa forme : question ouverte, écrite dans les
+  notes de l'entrée au registre (relecture de P13 ; « Points laissés au propriétaire ») ;
+- couronnement dit un dimanche des Missions sous `sub-unica` (second tour de la relecture) : point de
+  décision `coronationOnMissionSunday` (latent), consulté au plan avant les mémoires. Le plan donne la
+  forme retenue (`PlannedMass.propagation` : `commemoration`, `sub-unica`, `omitted`, ou `null` un
+  autre jour) ; la composition la lit, sans décider de nouveau ;
+- mémoires de la secrète et de la postcommunion (second tour) : la composition refait la liste de chaque
+  oraison comme DO (`getcommemoratio($commemo, $type)`, `setcc` si le texte existe, limite comptée
+  pour chaque oraison), avec les réglages du plan dans un carnet à part. Si elle diffère de celle de la
+  collecte, point de décision `secretPostcommunionCommemorations` (désaccord : 4 jours en 2020-2050),
+  tracé au carnet de la composition (`src/mass/oration-commemorations.ts`), que la comparaison lit
+  aussi. Sous `same-as-collect`, un texte absent est marqué `⟦manquant …⟧` ;
 - `$solemn` n'est pas lu (l'oracle le remet à 0 hors des crochets de l'Ordo) ;
 - correction du lot P11 : `Sancti/../Commune/Propaganda` (code 2) admise, chemin normalisé (jours
   consultés : `seasonCommemoration` et `commemorationOrder` 207, `massCommemorationLimitChoice` 73) ;
-- nom du pape (décision technique, relecture de P13) : le réglage `papalCoronation` le donne sous deux
-  formes, `popeName.accusative` (« N.p » de l'oraison du couronnement) et `popeName.ablative` (« N.p »
-  du canon, composé en phase 3), mises telles quelles. Le moteur ne décline aucun nom : DO tire
-  l'accusatif de l'ablatif par la dernière lettre (`replaceNpb`, `pr` l. 814-834), ce qui produit un
-  latin faux pour un nom composé (« Ioanne Paulo » donne « Ioanne Paulum ») ; un texte décliné par le
-  moteur serait un texte inventé. Sans réglage, « N. », comme l'oracle. À signaler au propriétaire, qui
-  saisira les deux formes ;
+- noms du pape et de l'évêque (décision technique, relecture de P13 ; réglages à part depuis le second
+  tour) : `popeName` et `bishopName` (`EngineSettings`), chacun sous deux formes (`accusative`,
+  `ablative`), sans date, car le canon les nomme à chaque messe (« N.p » et « N.b » d'`Ordo/Ordo.txt`
+  l. 216, composé en phase 3 ; réglages « Pope » et « Bishop » de `missa.dialog`). `papalCoronation`
+  ne garde que le jour ; la forme du premier tour (nom dans `papalCoronation`) est refusée. « N.p » de
+  l'oraison du couronnement : accusatif du pape ; « N.p » et « N.b » du canon : ablatifs ; l'accusatif
+  de l'évêque servira à l'oraison pour l'évêque (n. 449), que DO ne compose pas. Formes mises telles
+  quelles : le moteur ne décline aucun nom. DO tire l'accusatif de l'ablatif par la dernière lettre
+  (`replaceNpb`, `pr` l. 814-834), ce qui produit un latin faux pour un nom composé (« Ioanne Paulo »
+  donne « Ioanne Paulum ») ; un texte décliné par le moteur serait un texte inventé. Sans réglage,
+  « N. », comme l'oracle. À signaler au propriétaire, qui saisira les deux formes de chaque nom ;
 - `nonRubrica1960Condition` (relecture de P13) : la liste des mémoires de la messe (lot P11) lit
   `[Commemoratio Oratio]` du gagnant avec le temps (`tempore`) et par le point de décision : la
   condition est tracée au plan de chaque vigile de l'Ascension (31 jours en 2020-2050, mesuré) ; la
@@ -1529,7 +1542,8 @@ Décision du propriétaire (4 décembre 2026) : **A**. Application :
 
 - les 28 entrées à lecture explicite sont `provisional`, réglées sur `writtenRubricsOption` : 17 sur
   une option autre que `do`, 11 sur `do` (le Code y dit la même chose que DO) ;
-- les 26 autres (27 depuis la correction de P07 : `monthWeeksOctoberNovember`) sont `pending`, réglées
+- les 26 autres (27 depuis la correction de P07 : `monthWeeksOctoberNovember` ; 29 depuis la relecture
+  de P13 : `coronationOnMissionSunday`, `secretPostcommunionCommemorations`) sont `pending`, réglées
   sur `do` ;
 - aujourd'hui, `current` donne donc les mêmes options que `written-rubrics`. Elles se sépareront quand
   le propriétaire refusera une lecture, ou choisira une option pour une entrée non explicite ;
@@ -1565,7 +1579,8 @@ export function applyDecision<T>(
    la mesure.
 3. **Méta-tests du registre**, dans le moteur (`packages/liturgy-engine/test/rubric-decisions/`, sans
    I/O : le moteur et ses tests n'ont pas les types Node) :
-   - 55 `id` (54 au lot P00, `monthWeeksOctoberNovember` ajoutée au lot P07), uniques ; option
+   - 57 `id` (54 au lot P00, `monthWeeksOctoberNovember` ajoutée au lot P07,
+     `coronationOnMissionSunday` et `secretPostcommunionCommemorations` à la relecture de P13), uniques ; option
      `do` partout ; règle du nombre d'options (section 7.1) ;
    - `writtenRubricsOption` est une option de l'entrée, ou `null` ; non null ⇔ `readingIsExplicit` ;
    - état : une entrée non décidée est `provisional` si sa lecture est explicite (option =
@@ -1668,17 +1683,20 @@ Attribution :
 
 ### 7.6 Liste
 
-55 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07). Résumé :
+57 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07 ; `coronationOnMissionSunday`,
+latente, et `secretPostcommunionCommemorations`, désaccord, à la relecture de P13). Résumé :
 [calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
 complet (options, lectures, réglage courant, état, jours) :
 [decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
 
 État des lectures (4 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 17
-entrées ; égale à `do` pour 11 confirmations ; `null` pour 27 (lecture non explicite, ou entrée hors de
-la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 15, `null` pour 28. (Au lot
-P00 : 26 et 27 ; `monthWeeksOctoberNovember`, lot P07, en ajoute une à chacun.)
+entrées ; égale à `do` pour 11 confirmations ; `null` pour 29 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 14 entrées, mesurée pour 15, `null` pour 28. (Au lot
+P00 : 26 et 27 ; `monthWeeksOctoberNovember`, lot P07, en ajoute une à chacun ; les deux entrées de la
+relecture de P13 portent `null` à 29 et la liste exacte à 14 : vide pour `coronationOnMissionSunday`,
+quatre jours pour `secretPostcommunionCommemorations`.)
 
-Réglages courants (politique A) : 28 entrées `provisional`, 27 `pending`, aucune `decided`. Les 17
+Réglages courants (politique A) : 28 entrées `provisional`, 29 `pending`, aucune `decided`. Les 17
 entrées réglées sur une autre option que `do` :
 
 | Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
@@ -1704,7 +1722,7 @@ entrées réglées sur une autre option que `do` :
 | Groupe | Entrées |
 |---|---|
 | Calendrier (22) | `massPrecedenceRanks`, `holyNameSundayJanuary5Commemoration`, `saturdayJanuary12Office`, `saturdayOfOurLadyInChristmastide`, `christmasOctaveSundayCommemoration`, `transferArrivalDayCommemorations`, `annunciationAndJosephAfterEaster`, `holyNamePlacement`, `leapYearFeasts`, `twentyThreeSundaysAfterPentecost`, `septemberEmberDays`, `holyFamilyJanuary13Sunday`, `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `purificationOnPreLentSunday`, `vigilsOmitted`, `allSoulsOnSunday`, `immaculateOnAdventSunday`, `ascensionVigilMassRank`, `saturdayOfficeClass`, `seasonCommemoration` |
-| Commémoraisons (6) | `missionSundayCollect`, `rogationsGreaterLitanies`, `papalCoronationAnniversary`, `commemorationOrder`, `commemorationCountLowerClasses`, `massCommemorationLimitChoice` |
+| Commémoraisons (8) | `missionSundayCollect`, `rogationsGreaterLitanies`, `papalCoronationAnniversary`, `coronationOnMissionSunday`, `commemorationOrder`, `commemorationCountLowerClasses`, `massCommemorationLimitChoice`, `secretPostcommunionCommemorations` |
 | Messe (10) | `credoSecondClassFeasts`, `credoThirdClassMarianFeasts`, `adventPreface`, `dataPrefaces`, `prefaceFromCommemoration`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown` |
 | Couleur (4) | `roseVestments`, `dayColorSource`, `sacredHeartColor`, `dedicationFeasts` |
 | Textes (1) | `nonRubrica1960Condition` |
@@ -2547,8 +2565,8 @@ Reste :
   aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a montré aucun effet à ce jour ; puis
   les 11 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
   aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 27 questions ouvertes** (état `pending`, réglage `do`). Les 16 de la phase 2 ont
-  chacune une recommandation dans les notes du registre : 11 ont deux options ; 5 n'en ont qu'une
+- **Répondre aux 29 questions ouvertes** (état `pending`, réglage `do`). Les 18 de la phase 2 ont
+  chacune une recommandation dans les notes du registre : 13 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
   (confirmer DO, ou l'autre lecture). Les 11 hors de la phase 2 (phases 3 et 5, propres locaux)
   recevront options et recommandation dans leur phase, sauf `monthWeeksOctoberNovember` (lot P07),
@@ -2559,7 +2577,9 @@ Reste :
   `lordsFeastsList`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`,
   `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
   `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
-  `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore). Pour
+  `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore),
+  `coronationOnMissionSunday` (latente) et `secretPostcommunionCommemorations` (relecture de P13,
+  second tour ; voir le point du lot P13 ci-dessous). Pour
   `annunciationAndJosephAfterEaster`, le choix porte entre la place propre de l'Annonciation
   (CR n. 96a, comme DO) et CR n. 98 étendu (office empêché le premier : S. Joseph). N. 98 vise
   plusieurs fêtes de Ire classe qui tombent à des jours successifs et doivent être transférées ; le
@@ -2573,22 +2593,30 @@ Reste :
   Code n'est pas explicite.
 - Lot P12 (10 décembre 2026), en plus des entrées déjà listées : (1) l'identification mécanique des
   fêtes listées du Credo (`credoSecondClassFeasts`, notes du registre ; seule S. Laurent change
-  de réponse en 2020-2050) ; (2) pour `papalCoronationAnniversary` sous `configured`, la date et le
-  nom du pape à mettre dans les réglages (`papalCoronation` ; sans eux, l'oraison est omise) ;
+  de réponse en 2020-2050) ; (2) pour `papalCoronationAnniversary` sous `configured`, la date à mettre dans les réglages
+  (`papalCoronation` ; sans elle, l'oraison est omise) et le nom du pape (réglage `popeName`, à part
+  depuis le second tour de la relecture de P13 ; sans lui, « N. ») ;
   (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
   dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
   `adventPreface`.
-- Lot P13 (relecture, 11 décembre 2026), notes de `missionSundayCollect` au registre : (1) forme
-  de l'option `sub-unica` : Propagation jointe juste après l'oraison du jour, sans « _ » ni
-  `$Oremus`, titre gardé, sa conclusion concluant les deux (forme codée, chemin *sub unica* de DO
-  d'avant 1960), ou forme que DO donne à l'autre oraison *sub unica*, celle du pape (« _ » et un titre
+- Lot P13 (relecture, 11 décembre 2026) : (1) forme de l'option `sub-unica` de
+  `missionSundayCollect` (notes du registre) : Propagation jointe juste après l'oraison du jour, sans
+  « _ » ni `$Oremus`, titre gardé, sa conclusion concluant les deux (forme codée, chemin *sub unica* de
+  DO d'avant 1960), ou forme que DO donne à l'autre oraison *sub unica*, celle du pape (« _ » et un titre
   avant elle) ; recommandation : la forme codée. (2) Couronnement réglé un dimanche des Missions sous
-  `sub-unica` (latent : aucun cas sans date réglée) : n. 445 n'admet qu'une oraison jointe et omet les
-  autres, selon l'ordre de n. 444 (le c) cite 449 avant 453, sans dire si cet ordre compte) ; le moteur
-  joint aujourd'hui les deux (contraire à n. 445, figé par un test en attendant). Options : oraison du
-  pape jointe et Propagation omise (n. 445 ; DO joint aussi celle du pape), ou oraison du pape jointe et
-  Propagation dite en mémoire (comme sous l'option `do`) ; recommandation : la première. (3) Nom du
-  pape : saisir les deux formes (accusatif, ablatif) dans le réglage `papalCoronation`.
+  `sub-unica` : entrée `coronationOnMissionSunday` du registre (second tour ; latente, réglée sur
+  `do`, la forme de DO : oraison du pape jointe, Propagation dite en mémoire). L'autre option,
+  `coronation-only`, omet la Propagation (n. 445 et ordre de n. 444c, le c) citant 449 avant 453 sans
+  dire si cet ordre compte) ; recommandation : `coronation-only`. Avant le second tour, le moteur
+  joignait les trois oraisons sous une seule conclusion (contraire à n. 445, ni DO ni une lecture).
+  (3) Noms : saisir le nom du pape (réglage `popeName`) et celui de l'évêque (réglage `bishopName`),
+  chacun sous deux formes (accusatif, ablatif), sans date (section 6.4). (4) Secrète et postcommunion
+  quand une mémoire de la collecte n'a pas de texte pour elles : entrée
+  `secretPostcommunionCommemorations` (second tour ; 4 jours en 2020-2050 : 20 mai 2020, 17 mai 2023,
+  2034, 2045, où DO ne dit aucune mémoire à la secrète ni à la postcommunion ; hors de la fenêtre,
+  10 mai 1961, 1972, 2051, 2056, où une autre mémoire prend la place), `do` (DO refait la liste pour chaque oraison, une autre mémoire peut prendre la
+  place) ou `same-as-collect` (n. 480 et 505 : mêmes mémoires, texte absent marqué absent) ;
+  recommandation : `same-as-collect`.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes

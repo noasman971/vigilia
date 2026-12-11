@@ -41,7 +41,7 @@ explication du jour. Chaque `PlannedMass` a son explication (étapes et décisio
   gagnant (`Quad6-4rm` et ses messes au Jeudi saint, `12-25m1` à `m3` à Noël, `11-02m1` à `m3`).
 - Conditions : DO relance `precedence` par messe avec `$missanumber` = n ; le sujet `missa` des
   conditions (« missa prima », « secunda », « tertia », « longior », « brevior ») vaut n (`SetupString.pl`
-  l. 17-37). Aucun `[Rank]` ni aucune ligne de `[Rule]` lue par l'occurrence n'en dépend (relevé dans
+  l. 18-39). Aucun `[Rank]` ni aucune ligne de `[Rule]` lue par l'occurrence n'en dépend (relevé dans
   la copie) : l'occurrence est calculée une fois, puis chaque formulaire est relu avec son numéro.
 - Messe montrée : point de décision `massNumbersShown` (display) : `do`, messe 1 (toutes calculées) ;
   `choose-per-day`, aucune imposée (`shownMassNumber` nul). Consulté les jours à deux messes ou plus.
@@ -176,8 +176,9 @@ DO (`check_coronatio`, `Dir` l. 295-299 ; `oratio`, `pr` l. 249-255) : oraison p
 
 - `may-18-with-impediments` : 18 mai, omise aux messes des défunts et les jours des n° 1, 2, 3 et 8 du
   tableau n. 91, renvoyée au premier jour suivant non empêché (au plus 7 jours examinés) ;
-- `configured` : date et nom lus dans les réglages (`papalCoronation`), même empêchement et renvoi ;
-  omise sans réglage.
+- `configured` : jour lu dans le réglage `papalCoronation` (mois, jour), même empêchement et renvoi ;
+  omise sans réglage. Le nom vient du réglage à part `popeName` (« N. » sans lui ; ci-dessous, « Noms
+  du pape et de l'évêque »).
 
 Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 mai 2023, 2034, 2045
 (Ascension le 18) : 34 jours. Tests dans les deux sens, avec la base : 18 mai 2023 (DO : dite ;
@@ -186,6 +187,29 @@ Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 ma
 Correspondance des n° 1, 2, 3, 8 de n. 449 avec les étiquettes du tableau n. 91 du moteur
 (`precedenceSlot`) : **supposée**, numéros à vérifier. La fenêtre de 7 jours : la plus longue suite de
 jours empêchés connue est de 4 (Triduum et Pâques), **supposé**.
+
+Couronnement dit un dimanche des Missions sous l'option `sub-unica` de `missionSundayCollect` :
+point de décision `coronationOnMissionSunday` (« Composition des propres », règle 7).
+
+## Noms du pape et de l'évêque
+
+Décision technique (relecture de P13 ; réglages à part depuis le second tour). Deux réglages du moteur,
+sans date, car le canon nomme le pape et l'évêque à chaque messe (« N.p » et « N.b » d'`Ordo/Ordo.txt`
+l. 216 et de `Quad6-6r`, composés en phase 3 ; réglages « Pope » et « Bishop » de `missa.dialog`) :
+
+- `popeName` : nom du pape régnant. Accusatif pour « N.p » de l'oraison du couronnement
+  (`Commune/Coronatio` : « Leonem »), ablatif pour « N.p » du canon (« Leone ») ;
+- `bishopName` : nom de l'évêque du lieu. Ablatif pour « N.b » du canon ; l'accusatif servira à
+  l'oraison pour l'évêque (CR n. 449), que DO ne compose pas.
+
+Chacun se donne sous les deux formes des textes (`LatinNameForms` : `accusative`, `ablative`), saisies
+telles quelles. Le moteur ne décline aucun nom. DO garde l'ablatif seul et en tire l'accusatif par la
+dernière lettre (`replaceNpb`, `pr` l. 814-834) : « Leone » donne « Leonem », mais « Ioanne Paulo »
+donne « Ioanne Paulum », un latin faux. Un nom décliné par le moteur serait un texte inventé ; deux
+formes saisies n'en produisent aucun. Les formes sont contrôlées (non vides, d'une ligne) ; une chaîne
+seule est refusée, comme la forme du premier tour (nom dans `papalCoronation`, qui ne garde que le
+jour). Sans réglage : « N. », comme l'oracle (DO, sur son site, rend le nom de `missa.setup`). À
+signaler au propriétaire, qui saisira les deux formes de chaque nom.
 
 ## Mémoires
 
@@ -232,9 +256,25 @@ Règles, dans l'ordre où elles s'appliquent :
    *sub unica* (règle du formulaire ou de la mémoire retenue, dimanche des Missions) : conclusion de
    l'oraison du jour ôtée. Invitation `$Oremus` (sauf la secrète), `Flectamus` aux Quatre-Temps.
    Oraison du couronnement : conclusions ôtées, `$Papa`, `Commune/Coronatio`, « N.p » remplacé par
-   l'accusatif du nom du pape donné par le réglage (`papalCoronation.popeName.accusative`), tel quel,
-   ou par « N. » sans réglage (ci-dessous, « Nom du pape »).
-6. **Mémoires** : la liste du plan (lot P11), dans son ordre. Office commémoré : forme de
+   l'accusatif du nom du pape donné par le réglage (`popeName.accusative`), tel quel, ou par « N. »
+   sans réglage (ci-dessus, « Noms du pape et de l'évêque »).
+6. **Mémoires** : à la collecte, la liste du plan (lot P11), dans son ordre. À la secrète et à la
+   postcommunion, la liste refaite pour chaque oraison, comme DO (`getcommemoratio($commemo, $type)`,
+   `setcc` seulement si le texte existe, limite de 1960 comptée pour chaque oraison ;
+   `src/mass/oration-commemorations.ts`, relecture de P13, second tour) : elle se calcule avec les
+   réglages du plan, dans un carnet à part (ses décisions sont celles de la collecte). Si elle diffère
+   de celle de la collecte, point de décision `secretPostcommunionCommemorations` (désaccord, `pending`,
+   réglé sur `do` ; CR n. 480 et 505 : autant de secrètes et de postcommunions que de collectes, dans
+   le même ordre), tracé au carnet de la composition (étape `commemorations.mass-oration-list`) :
+   `do` garde la liste de l'oraison ; `same-as-collect` reprend celle de la collecte, et une mémoire
+   sans texte pour l'oraison est marquée `⟦manquant fichier:section⟧` (la marque tient lieu de la
+   mémoire, conclusion comprise). Jours (vigile de l'Ascension, **mesuré**) : le 20 mai 2020 et les 17 mai 2023, 2034,
+   2045, S. Bernardin ou S. Pascal Baylon à la collecte, aucune mémoire à la secrète ni à la
+   postcommunion (DO cherche leur secrète dans `Commune/C5p`, absent) ; hors de 2020-2050, le 10 mai
+   1961, 1972, 2051, 2056, S. Antonin à la collecte, Ss. Gordien et Épimaque à la secrète et à la
+   postcommunion (`Commune/C4p`, absent). Avant le second tour, la liste de la collecte servait aux
+   trois oraisons et une mémoire sans texte était passée sans le dire : même texte que DO en
+   2020-2050, pas le 10 mai de ces quatre années. Office commémoré : forme de
    `getcommemoratio` (« !Commemoratio <titre> », « v. »), avec son commun ; texte inclus
    (`[Commemoratio <type>]`) : refus de 1960 de `commemoratio` (octave, dimanche, vigiles), « N. » en
    `<<N.>>`. Chaque mémoire passe par `delconclusio` : « _ » et `$Oremus` avant la première (sauf la
@@ -249,12 +289,17 @@ Règles, dans l'ordre où elles s'appliquent :
    question 1 : forme codée, ou celle que DO donne à l'oraison du pape ; recommandation : la forme
    codée). Sous cette option, la Propagation n'est pas une mémoire de la liste, même un 20 octobre : la
    table des transferts de l'option n'a pas la ligne T17 (`Commune/Propaganda`), qui n'existe que sous
-   `do` (lot P11 corrigé au lot P13). Couronnement réglé le même dimanche (question 2 des mêmes notes ;
-   CR n. 445, 449, 453 ; latent, aucun cas sans date réglée) : les deux options s'appliquent telles
-   quelles, l'oraison du jour, la Propagation (sa conclusion ôtée) puis l'oraison du pape, trois
-   oraisons sous la seule conclusion de celle-ci. N. 445 n'en admet qu'une jointe : comportement
-   **contraire au Code**, gardé et figé par un test (`orations.test.ts`) jusqu'à la réponse du
-   propriétaire (recommandation : oraison du pape jointe, Propagation omise).
+   `do` (lot P11 corrigé au lot P13). Oraison du couronnement dite le même dimanche (latent : seul un
+   jour réglé du 18 au 24 octobre le donne) : deux oraisons seraient jointes *sub unica* (n. 449 et
+   453), et n. 445 n'en admet qu'une. Point de décision `coronationOnMissionSunday` (relecture de P13,
+   second tour ; `pending`, réglé sur `do` ; `src/mass/mission-sunday-coronation.ts`), consulté au
+   plan avant les mémoires : `do`, forme de DO, oraison du pape jointe et Propagation dite en mémoire
+   (elle entre dans la liste du plan) ; `coronation-only`, Propagation omise (n. 445 et ordre de
+   n. 444c ; recommandation). Le plan donne la forme retenue (`PlannedMass.propagation` :
+   `commemoration`, `sub-unica`, `omitted`, ou `null` un autre jour) ; la composition la lit. La
+   ligne T17 n'est pas reprise sous `do` : la table des transferts reste celle de `sub-unica`. Avant
+   le second tour, la composition joignait les trois oraisons sous la seule conclusion de celle du
+   pape (contraire à n. 445, ni DO ni une lecture).
 8. **Préface** : section `<préface du plan>` de `Ordo/Prefationes` ; « \*…\* » remplacé par le texte de
    `Prefatio=X=texte;` (règle, ou ligne ajoutée par une mémoire), sinon les « \* » ôtés ; rubriques
    simples ôtées (`norubr`).
@@ -262,23 +307,15 @@ Règles, dans l'ordre où elles s'appliquent :
    `$Deo gratias`, `$Gloria tibi`, `$Laus tibi`, `$Papa`, `&Gloria`, `<<…>>`, « _ », « ! », « !! ».
    `Flectamus` et `Dominus vobiscum` sont lus dans `Ordo/Prayers` (comme DO).
 
-Nom du pape (décision technique, relecture de P13). Le réglage `papalCoronation` donne le nom sous les
-deux formes des textes, saisies telles quelles : `popeName.accusative` (« N.p » de l'oraison du
-couronnement : « Leonem ») et `popeName.ablative` (« N.p » du canon, `Ordo/Ordo.txt` l. 216 et
-`Quad6-6r`, composé en phase 3 : « Leone »). Le moteur ne décline aucun nom. DO garde l'ablatif seul
-et en tire l'accusatif par la dernière lettre (`replaceNpb`, `pr` l. 814-834) : « Leone » donne
-« Leonem », mais « Ioanne Paulo » donne « Ioanne Paulum », un latin faux. Un nom décliné par le moteur
-serait un texte inventé ; deux formes saisies n'en produisent aucun. Les deux formes sont contrôlées
-(non vides, d'une ligne) ; l'ancienne forme (une chaîne) est refusée. Sans réglage : « N. », comme
-l'oracle. À signaler au propriétaire, qui saisira les deux formes.
-
 Point de décision `nonRubrica1960Condition` (confirmation, `pending`) : une variante sous « non
 rubrica 1960 » passe par lui (règle `texts.non-rubrica-1960`). Avec le contexte complet du jour, la
 condition est fausse, comme chez DO. Les 10 clés sont dans `missa Tempora/Pasc5-3` et `Pasc5-3t`
 (vigile de l'Ascension). La liste des mémoires de la messe (lot P11) lit `[Commemoratio Oratio]` du
 gagnant avec le temps (`tempore`) et par ce point (relecture de P13) : la condition est tracée au
 plan de chaque vigile de l'Ascension, 31 jours en 2020-2050 (**mesuré**, `compose-mass.test.ts`) ;
-la composition ne lit aucune des 10 clés. Le test avec la base lit les 10 clés le 13 mai 2026 :
+la composition ne lit aucune des 10 clés. Les listes de la secrète et de la postcommunion (règle 6)
+relisent `[Commemoratio Secreta]` et `[Commemoratio Postcommunio]` du gagnant dans leur carnet à
+part : la condition y est fausse aussi, et sa trace n'est pas reprise au carnet de la composition. Le test avec la base lit les 10 clés le 13 mai 2026 :
 toutes fausses, chacune tracée.
 
 Correction du lot P11 faite au lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), la mémoire
@@ -296,6 +333,13 @@ Composition des propres (11 décembre 2026, `liturgie:comparer -- --check`) : pa
 18 mai 2039 et 2050). Passe des réglages : 1 986 écarts, tous attribués à une décision du
 propriétaire (propres : préface 800, collecte et postcommunion 75 chacune, secrète 53, autres sections
 5 chacune). **Vérifié.**
+
+Second tour de la relecture de P13 (11 décembre 2026, `liturgie:comparer -- --check`) : mêmes nombres
+dans les deux passes ; `decisionDisagreements` : `secretPostcommunionCommemorations` 4 jours, 0 écart
+attribué (réglée sur `do`) ; `coronationOnMissionSunday` 0. Option `same-as-collect` imposée
+(`--decision`) : 8 unités changent (secrète et postcommunion des 4 jours). Hors de 2020-2050, oracle de
+DO de la relecture (1960-1985, 2051-2075, passe de fidélité) : 0 écart sur les dix sections (8 avant le
+second tour : secrète et postcommunion des 10 mai 1961, 1972, 2051, 2056). **Vérifié.**
 
 `npm run liturgie:comparer -- --check` (10 décembre 2026) :
 
@@ -320,9 +364,18 @@ propriétaire (propres : préface 800, collecte et postcommunion 75 chacune, sec
   (`liturgy-cli/test-content/compose-mass.test.ts`) ; règles 1 à 9 testées sans base
   (`liturgy-engine/test/mass/`, `test/text/` ; sujets `tempore` et `die` : chaque branche de
   `get_tempus_id` et de `get_dayname_for_condition`, hors Vêpres et Complies, relecture de P13).
+- **Vérifié (relecture de P13, second tour)** : listes de la secrète et de la postcommunion refaites
+  comme DO : les quatre 10 mai de DO hors de 2020-2050 (1961, 1972, 2051, 2056) composés comme l'oracle
+  de la relecture (`compose-mass.test.ts`, avec la base ; comparaison de l'oracle 1960-1985 et
+  2051-2075 : 0 écart sur les dix sections) ; `secretPostcommunionCommemorations` consultée les 4
+  jours de son `disagreesOn` en 2020-2050, sous les trois politiques, et `coronationOnMissionSunday`
+  jamais ; chacune testée sans base dans les deux sens. La comparaison lit aussi les décisions de la
+  composition (`VigiliaComposedMass`, `tools/reference`).
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
   fenêtre du renvoi ; tous les numéros du Code (à vérifier, Q-E1) ; ligne vide après chaque section
-  (règle 3 de la composition) ; forme de l'option `sub-unica` (règle 7, question ouverte au registre).
+  (règle 3 de la composition) ; forme de l'option `sub-unica` (règle 7, question ouverte au registre) ;
+  présence d'une oraison jugée sur les noms de sections (`sectionNames`) pour les listes de la secrète
+  et de la postcommunion, comme pour la collecte (lot P11).
 - **Non testé** : messe solennelle (`$solemn`), autres versions que 1960, messes votives, propres
   locaux, années hors de 2020-2050 avec la base (tests sans base seulement) ; oraison pour plusieurs
   papes (`Oratio91`, absente de `Commune/C4b`).

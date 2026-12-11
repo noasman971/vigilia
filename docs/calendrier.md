@@ -768,14 +768,21 @@ Messe (`pr` l. 249-344, 379-509) :
 
 - formulaire de la messe n : `<gagnant>m<n>` s'il existe dans `missa` (`hc` l. 1756-1760) ; sa règle
   et son rang ; les numéros de messe venaient de l'oracle jusqu'au lot P12, qui les calcule ;
+- la liste vaut pour la collecte ; DO la refait pour la secrète et la postcommunion (même calcul, avec
+  la section de cette oraison) : voir [messe.md](messe.md), « Composition des propres », règle 6
+  (`secretPostcommunionCommemorations`, relecture de P13, second tour) ;
 - code 2 : chaque fichier de la liste (rang du jour inférieur à 6, ou dimanche, ou rang 6, ou
   temporal de rang 2 à 4), si son oraison est trouvée (propre, du commun, du dimanche, du pape) ;
   férie de rang inférieur à 2 refusée ;
 - code 10 : texte inclus du gagnant (`[Commemoratio Oratio]`), sauf octave d'un jour de rang 5 ou
-  plus, dimanche, rang au-dessus de 6.9, `nocomm1960`, « no commemoratio » ; Propagation
-  (`Tempora/10-DUP`) le dimanche des Missions, option `do` de `missionSundayCollect` (issue
-  `collect: 'commemoration'`) ; sous `sub-unica`, elle n'est pas une mémoire ; code 22 : texte inclus de la mémoire retenue,
-  sous la IIe classe ;
+  plus, dimanche, rang au-dessus de 6.9, `nocomm1960`, « no commemoratio ». La section se lit avec le
+  temps (`tempore`) en plus du contexte des en-têtes, comme `setupstring` ; une variante sous « non
+  rubrica 1960 » (`Tempora/Pasc5-3`, `Pasc5-3t` : vigile de l'Ascension) passe par le point de
+  décision `nonRubrica1960Condition` (relecture de P13). Propagation (`Tempora/10-DUP`) le dimanche
+  des Missions, option `do` de `missionSundayCollect` (issue `collect: 'commemoration'`) ; sous
+  `sub-unica`, elle n'est pas une mémoire, sauf si l'oraison du couronnement est dite ce jour-là et
+  que `coronationOnMissionSunday` garde la forme de DO (option `do` ; relecture de P13, second
+  tour). Code 22 : texte inclus de la mémoire retenue, sous la IIe classe ;
 - clés de `setcc` (dimanche 10, saint 30 + 8 − rang, octave 40, férie majeure 50, vigile 60, simple ou
   texte inclus 80, 99 le dimanche des Missions ; `Comkey=`), puis « 1 » ou « 0 », puis l'indice ;
   clés de 999 ou moins écartées (`getcc`) ; IIe classe ou plus : la première insérée, sauf du 25 au
@@ -785,7 +792,8 @@ Messe (`pr` l. 249-344, 379-509) :
 - grandes litanies : décision `rogationsGreaterLitanies` le 25 avril (le mardi de Pâques si Pâques
   tombe le 24 ou le 25 avril ; `findGreaterLitaniesDate`).
 
-Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoration-days.test.ts`) :
+Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoration-days.test.ts`, et
+`compose-mass.test.ts` de `liturgy-cli` pour les trois dernières lignes) :
 
 | Id | Consultée | Option `do` | Autre option | Jours de désaccord |
 |---|---|---|---|---|
@@ -794,6 +802,9 @@ Points de décision (2020-2050, Laudes et messe 1 ; test avec base `commemoratio
 | `massCommemorationLimitChoice` | messe, IIe classe, deux candidates : 73 jours (69 avant le lot P13 ; aucun du 25 au 31 décembre) | première insérée ; aucune limite du 25 au 31 décembre | première selon l'ordre, octave comprise | 0 |
 | `commemorationCountLowerClasses` | IIIe et IVe classe, plus de deux : 0 jour | Laudes toutes, messe trois | deux selon l'ordre | 0 |
 | `rogationsGreaterLitanies` | messe, jour des litanies : 31 jours | mémoire si la messe l'inclut | mémoire privilégiée, seule en IIe classe, sinon en tête (ordre **supposé**) | 8 |
+| `nonRubrica1960Condition` | messe, vigile de l'Ascension (`[Commemoratio Oratio]` du gagnant) : 31 jours | condition fausse | aucune (confirmation) | 0 |
+| `secretPostcommunionCommemorations` | secrète ou postcommunion dont la liste diffère de celle de la collecte : 4 jours (vigile de l'Ascension, 20 mai 2020, 17 mai 2023, 2034, 2045 ; hors de la fenêtre, 10 mai 1961, 1972, 2051, 2056) | liste refaite pour l'oraison | liste de la collecte, texte absent marqué absent | 4 |
+| `coronationOnMissionSunday` | oraison du couronnement dite un dimanche des Missions sous `sub-unica` : 0 jour (latente, jour réglé seulement) | Propagation dite en mémoire | Propagation omise | 0 |
 
 Liste lue de `seasonCommemoration` (supposée) : dimanches, féries de l'Avent, du Carême (dès le
 mercredi des Cendres) et de la Passion, Quatre-Temps (titre lu après `officestring`), jours dans
@@ -877,9 +888,9 @@ est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts lis
   option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
   `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` n'a
   montré aucun effet à ce jour. Pour 11 entrées, la lecture écrite dit la même chose que DO ;
-- **lecture non explicite** (27 entrées) : le réglage courant est le comportement de DO. La question
-  reste **ouverte**. Les 16 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
-  11 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
+- **lecture non explicite** (29 entrées) : le réglage courant est le comportement de DO. La question
+  reste **ouverte**. Les 18 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
+  13 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
   possibles, confirmer DO ou l'autre lecture. Les 11 hors de la phase 2 reçoivent options et
   recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5, ajoutée au lot P07) a déjà
   les siennes.
@@ -928,9 +939,11 @@ ouverte » pour une lecture non explicite.
 | `missionSundayCollect` | D | Dimanche des Missions : comment dire l'oraison de la Propagation ? | CR n. 111b, 444-446, 453 | Messe du dimanche. Mémoire `10-DUP` les dimanches du 18 au 24 octobre, perdue le 18 (S. Luc) ; si le 20 est un dimanche, mémoire de `Commune/Propaganda`, jamais gagnante (`pr` l. 324, 445-457 ; `Transfer/f.txt` l. 22) ; 31 jours | `sub-unica`, à valider |
 | `rogationsGreaterLitanies` | D | Grandes litanies quand S. Marc n'est pas dit : mémoire ? | CR n. 80, 81, 108f, 111a-b | Seulement si `Sancti/04-25` gagne (`missa/Latin/Sancti/04-25.txt` l. 28, 56, 68) ; 8 jours | `privileged`, à valider |
 | `papalCoronationAnniversary` | D | Oraison du couronnement : chaque 18 mai avec « N. », ou selon n. 449-450 (empêchement, renvoi) ? | CR n. 91, 449, 450 | Chaque 18 mai, même à l'Ascension (2023, 2034, 2045) (`Directorium.pm` l. 295-299 ; `pr` l. 249-255) ; 34 jours de désaccord | `configured`, à valider |
+| `coronationOnMissionSunday` | L | Couronnement un dimanche des Missions sous `sub-unica` : quelle oraison joindre, que devient l'autre ? | CR n. 444, 445, 449, 453 | Oraison du pape jointe, Propagation en mémoire (`pr` l. 236-255, 311-324) ; aucun cas en 2020-2050 | DO, question ouverte |
 | `commemorationOrder` | D | Ordre de plusieurs mémoires ? | CR n. 113-114 | Clés de `setcc` (`pr` l. 379-431) et de l'office (`or` l. 591-601) | `precedence-table`, à valider |
 | `commemorationCountLowerClasses` | D | IIIe et IVe classe : deux ou trois mémoires au plus ? | CR n. 111d | Plafond 3 (`pr` l. 400) ; jamais 3 observées | `two`, à valider |
 | `massCommemorationLimitChoice` | D | IIe classe à la messe : quelle mémoire garder, et la limite vaut-elle du 25 au 31 décembre ? | CR n. 111b-c, 113 | La première insérée (`pr` l. 391-399) ; aucune limite du 25 au 31 décembre (`nooctnat`) | `first-by-order` (octave comprise), à valider |
+| `secretPostcommunionCommemorations` | D | Secrète et postcommunion : une autre mémoire quand celle de la collecte n'a pas de texte, ou les mêmes ? | CR n. 480, 505 | Liste refaite pour chaque oraison (`pr` l. 286-344, 379-410, 511-565) : aucune mémoire à la secrète ni à la postcommunion le 20 mai 2020 et les 17 mai 2023, 2034, 2045 (commun C5p absent) ; une autre mémoire le 10 mai 1961, 1972, 2051, 2056 | DO, question ouverte |
 
 ### Messe (phase 2)
 
@@ -982,12 +995,13 @@ Lectures non explicites : le texte admet une autre lecture, se tait, ou reste à
 courant y est DO (`writtenRubricsOption` nulle) et la question va au propriétaire avec une
 recommandation, écrite dans les notes de l'entrée du registre : deux options, ou, pour une
 confirmation ou un affichage à une seule option, les deux réponses possibles (confirmer DO, ou
-l'autre lecture). Une recommandation ne tranche rien. Les 16 de la phase 2 ont chacune la leur.
+l'autre lecture). Une recommandation ne tranche rien. Les 18 de la phase 2 ont chacune la leur.
 En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommemoration`,
 `annunciationAndJosephAfterEaster`, `septemberEmberDays`, `lordsFeastsList`,
 `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`, `seasonCommemoration`,
 `dataPrefaces`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
-`palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown`, `nonRubrica1960Condition`.
+`palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown`, `nonRubrica1960Condition`,
+`coronationOnMissionSunday`, `secretPostcommunionCommemorations`.
 Hors de la phase 2 (11 entrées : phases 3 et 5, propres locaux), options et recommandation viennent
 dans la phase de l'entrée ; `monthWeeksOctoberNovember` (lot P07) a déjà les siennes.
 
@@ -1036,8 +1050,10 @@ l'édition latine (ADR 0008, « Décisions du propriétaire »).
 Reste :
 
 - Valider, point par point, les 28 lectures écrites appliquées à titre provisoire ; répondre aux
-  27 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
-  omises en octobre et en novembre ; ADR 0008, « Points laissés au propriétaire »).
+  29 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
+  omises en octobre et en novembre ; `coronationOnMissionSunday`, latente, et
+  `secretPostcommunionCommemorations`, ajoutées à la relecture de P13 ; ADR 0008, « Points laissés au
+  propriétaire »).
 - Quelle édition latine des *Rubricæ generales* sert de référence (Q-E1) ? Les numéros restent « à
   vérifier » jusque-là.
 - Relire la transcription du tableau d'occurrence (OCC, lot P10 ; « à vérifier ») ; lire le début coupé
