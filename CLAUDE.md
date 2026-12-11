@@ -141,7 +141,11 @@ ligne) ; à confirmer par `gh pr checks 2`.
   entrées (29 `provisional`, dont 19 sur une autre option que `do` ; 33 `pending` ; 0 `decided`) ;
   `DECISION_POINTS_PENDING` vide ; 33 clés comparées. V-std, V-contenu (non-régression face à
   `public-p04` et `prive-p04` : 0 `changed`), V-liturgie à 0 : passe de fidélité, 3 écarts (classés) ;
-  passe des réglages, 2 237 écarts, dont 2 234 hors fidélité, tous attribués.
+  passe des réglages, 2 237 écarts, dont 2 234 hors fidélité, tous attribués. Relecture de la fusion
+  (11 décembre 2026), corrigée (documentation seule) : README racine (état), README des paquets et de
+  `tools/reference` (nom du pape par `popeName`, journaux de mesure de P13, P14 et de la fusion),
+  `docs/fidelite.md`, `docs/architecture.md`, registre (`roseVestments` 186, `pentecostVigilOfficeColor`
+  35), CI sous Linux de la PR 2 notée comme rapportée, deux pièges de P13.
 - Reste : P15 à P17, PR 3, tag `phase-2`. Questions au propriétaire : section « Décisions
   ouvertes » plus bas.
 
@@ -367,8 +371,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   rend « N. ». Le site de DO, avec `missa.setup` (`$pope='Leone,Leo'`), rend « Leonem » le 18 mai. Le
   « N. » de l'oracle n'est donc pas le rendu par défaut de DO (`tools/reference/README.md`).
 - **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
-  Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,
-  section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
+  Sous Linux (CI) : job « Liturgie » vert à la PR 2 (`noasman971/vigilia#4`), mêmes nombres que
+  sous Windows, `platformDependentDays` vide : **rapporté** par la session du merge, non revérifié
+  (hors ligne ; à confirmer par `gh pr checks 4`). Si une sortie diffère un jour : procédure de
+  l'ADR 0008, section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
 - **Deux lectures de `Generale.txt`** : `content-builder/src/temporal-substitutions.ts` écrit la table ;
   `tools/reference/src/liturgy/temporal-substitutions-1960.ts` sert l'oracle et entre dans sa clé de
   cache (le modifier fait tout recalculer, environ 4 min). Même algorithme, écrit deux fois : elles ne
@@ -455,6 +461,12 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   P13 et P14, avant le lot P15. Le méta-test qui exige
   `liturgy-cli/test-content/rubric-decisions.test.ts` (`decision-register-files.test.ts`) est sauté
   (`it.skipIf`, compté « skipped ») tant que le fichier manque ; le lot P15 retire la condition.
+- **Délai d'un test avec base** : le défaut de Vitest est de 5 s. Un test de `test:contenu` qui
+  parcourt 2020-2050 ou compose une année entière donne un délai explicite (`compose-mass.test.ts` :
+  `300_000` pour les messes de 2026 ; 120 à 180 s pour les jours de consultation des décisions).
+- **Durée affichée d'une comparaison** : fausse si le poste se met en veille pendant le calcul (une
+  mesure du lot P14 a affiché 13 h, pour 15 s d'ordinaire ; cause **supposée**). Relancer avant de
+  noter une durée.
 
 ## Dette connue
 

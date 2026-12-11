@@ -241,11 +241,12 @@ du nom :
 - canon (« N.p » et « N.b » de `Ordo/Ordo.txt`, l. 216 ; `propers.pl`, l. 49-50) : hors des sorties de
   l'oracle (ordinaire).
 
-Le « N. » de l'oracle n'est donc pas le rendu par défaut de DO. Aucune clé comparée n'en dépend
-aujourd'hui (`coronatio` ne dit que « dite » ou « omise ») ; la comparaison des propres (lot P13) lira
-« N. » dans `[Oratio]` du 18 mai. Le moteur rend « N. » sans le réglage `papalCoronation`, comme
-l'oracle : la passe de fidélité, sans réglage, compare donc le même rendu (`docs/messe.md`,
-« Couronnement »). `$solemn` ne vient pas de `missa.setup` mais de l'URL
+Le « N. » de l'oracle n'est donc pas le rendu par défaut de DO. Depuis le lot P13, des clés comparées
+en dépendent : la comparaison des propres lit « N. » dans `[Oratio]`, `[Secreta]` et `[Postcommunio]`
+du 18 mai (oraison du couronnement de `Commune/Coronatio`, jointe à chacune). Le moteur rend « N. »
+sans le réglage `popeName`, comme l'oracle (`papalCoronation` ne donne que le jour) : la passe de
+fidélité, sans réglage, compare donc le même rendu (`docs/messe.md`, « Couronnement » et « Noms du
+pape et de l'évêque »). `$solemn` ne vient pas de `missa.setup` mais de l'URL
 (`missa.pl` l. 137) : 0 sans elle, comme dans l'oracle.
 
 ### Copie partielle de Divinum Officium
@@ -334,7 +335,8 @@ Une section que l'Ordo n'appelle pas (« Full text ») n'est pas comptée. Table
   `communicantesKey` → `communicantes` ; gagnant des propres sans `.txt`.
 - Tables de transfert : 70, 376 lignes. Remplacements du temporal : 25.
 
-Sous Linux, que les sorties soient les mêmes est **supposé** : le premier passage de la CI le dira
+Sous Linux : mêmes sorties, d'après le job « Liturgie » de la PR 2 (`noasman971/vigilia#4`), vert
+avec `platformDependentDays` vide (« Mesures », plus bas) ; **rapporté**, non revérifié ici
 (ADR 0008, section 8.9 ; `--compare-fingerprints`).
 
 ## Comparaison liturgique (`liturgie:comparer`)
@@ -499,7 +501,8 @@ Le cache d'Actions de l'oracle est restauré par préfixe (`liturgy-oracle-<os>-
 manifeste décide de ce qui est recalculé. L'oracle est sauvé aussitôt sous l'empreinte de son
 manifeste, si elle n'est pas la clé restaurée : chaque recalcul (scripts, copie, version de Perl) donne
 une nouvelle clé. En cas d'échec de la comparaison, le journal montre les empreintes de chaque unité et
-les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas testée**.
+les nombres mesurés (ADR 0008, section 8.9). Passé à la PR 2 (`noasman971/vigilia#4`) : **rapporté**
+par la session du merge, non revérifié ici (« Mesures », plus bas).
 
 ### Mesures (10 décembre 2026 ; Windows, base publique au schéma 1, puis 2)
 
@@ -556,8 +559,54 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   `current`, premier le 24 décembre 2023) ; `--check` : code 0. Second tour de la relecture
   (11 décembre 2026) : oracle repris du cache, `--check` : code 0, mêmes nombres, 11,1 s de
   comparaison.
+- Lot P13 (11 décembre 2026, piste « propres », partie de `f51a869`, avant la relecture de P12) :
+  les dix sections des propres actives (`missa.propers.Introitus` à `Postcommunio`), 27 clés en
+  tout. Passe de fidélité : 0 écart (11 592 messes) ; 273 sections identiques aux lignes vides
+  près (`Lectio` 103, `Evangelium` 168, `Postcommunio` 2 : dernière section d'un fichier de DO,
+  sans ligne vide finale ; `docs/messe.md`, « Composition des propres », règle 3). Passe des
+  réglages : 1 986 écarts, tous attribués : 953 du plan de la messe et 1 033 des propres
+  (`Prefatio` 800, `Oratio` et `Postcommunio` 75 chacune, `Secreta` 53, les six autres sections 5
+  chacune). `--check` : code 0, 26,4 s. Relecture (deux tours) : `nonRubrica1960Condition`
+  consultée 31 jours ; `decisionDisagreements` : `secretPostcommunionCommemorations` 4 jours et 0
+  écart attribué, `coronationOnMissionSunday` 0 ; sous
+  `--decision secretPostcommunionCommemorations=same-as-collect`, 8 unités changent ; oracle de la
+  relecture hors de la fenêtre (1960-1985 et 2051-2075, passe de fidélité) : 0 écart sur les dix
+  sections (8 avant le second tour) ; mêmes nombres, `--check` : code 0.
+- Lot P14 (11 décembre 2026, piste « couleur », partie de `f51a869` comme P13) : `horas.color` et
+  `missa.color` actives (valeur comparée `violet-or-rose` quand le rose est permis). Passe de
+  fidélité : `horas.color` 11 323 identiques ; `missa.color` 11 589 identiques et 3 écarts classés
+  `divinum-officium-bug` (`missa:1|color` des 3 février 2020, 2025 et 2031 : coquille
+  « Epiiphaniam » du titre, `missa/Latin/Tempora/Epi4-1.txt` l. 2 ; `liturgical_color` de DO,
+  `Main.pm` l. 26-58, ne trouve alors aucune règle et rend blanc ; le moteur rend vert, n. 127a).
+  Passe des réglages : `horas.color` 170, `missa.color` 97 au lot, 66 après sa relecture, tous
+  attribués (1 186 écarts hors fidélité, piste seule). `decisionDisagreements` après les deux tours
+  (jours, écarts attribués) : `dayColorSource` 108 et 46, `triduumOfficeColor` 62 et 62,
+  `pentecostVigilOfficeColor` 31 et 32, `easterVigilMassColor` 31 et 0,
+  `trinityAndCorpusChristiColor` 62 et 0, `roseVestments` 62 et 155, `dedicationFeasts` 27 et 0,
+  `sacredHeartColor` 31 et 0. `--check` : code 0, 15 s environ (la première mesure a duré 13 h : le
+  poste s'était mis en veille, **supposé**).
+- Fusion des pistes P13 et P14 (11 décembre 2026, `feature/phase-2-messe`, base publique
+  `836bc43e…`) : 33 clés comparées ; oracle repris du cache (95 sorties). Passe de fidélité : les 3
+  écarts `missa.color` classés, 0 non classé. Passe des réglages : 2 237 écarts, dont 2 234 hors
+  fidélité, tous attribués (`owner-decision` 2 234, non attribués 0) : préface et `Prefatio` 800
+  chacune, `horas.color` 170, Credo 77, `Oratio` et `Postcommunio` 75 chacune, `missa.color` 66,
+  `Secreta` 53, mémoires 35, couronnement 31, gagnant, rang, règle et commun de la messe et six
+  sections des propres 5 chacun, gagnant de l'office 4, Gloria 1. Six nombres de
+  `decisionDisagreements` recalculés (`8e772dd`) : un écart compte une fois par clé active, pour
+  chaque décision dont les options divergent ce jour-là ; aucun jour de désaccord ne change.
+  `adventPreface` 1 532 (735 préface, 735 `Prefatio`, 31 `horas.color` et 31 `missa.color` des
+  dimanches Gaudete), `roseVestments` 186 (124 de la couleur, 31 préface, 31 `Prefatio`),
+  `massPrecedenceRanks` 16 (16 clés le 2049-03-09), `saturdayJanuary12Office` 64 (16 clés sur 4
+  jours), `papalCoronationAnniversary` 125 (31 jours de `coronatio`, `Oratio`, `Secreta`,
+  `Postcommunio`, et `horas.color` du 18 mai 2024), `pentecostVigilOfficeColor` 35 (31 `horas.color`,
+  et `coronatio`, `Oratio`, `Secreta`, `Postcommunio` du 18 mai 2024). `--check` : code 0, 25,6 s ;
+  avertissement attendu sur `firstClassFeastOnSundayPreface`.
 
-Sous Linux : **pas testé** (premier passage du job « Liturgie »).
+Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
+nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),
+`platformDependentDays` vide, donc mêmes empreintes (`--check` les contrôle). **Rapporté** par la
+session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 et
+P14 n'ont pas encore passé la CI.
 
 ## Licences
 

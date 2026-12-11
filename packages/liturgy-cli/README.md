@@ -4,8 +4,8 @@ Teste le moteur liturgique sans interface : jour, messe, puis office.
 
 ## État
 
-Phase 2, après le lot P12 : la commande affiche son aide. Les commandes `day` et `mass` répondent
-qu'elles arrivent plus tard dans la phase 2 (code de sortie 1 ; lot P16).
+Phase 2, après les lots P13 et P14 : la commande affiche son aide. Les commandes `day` et `mass`
+répondent qu'elles arrivent plus tard dans la phase 2 (code de sortie 1 ; lot P16).
 
 Le paquet porte aussi, depuis le lot P09, les tests du moteur qui ont besoin de la base
 (`test-content/`). Le moteur (`@vigilia/liturgy-engine`) ne dépend pas du lecteur de la base, même en
@@ -74,7 +74,12 @@ base publique `content/build/public.sqlite` (`npm run contenu:construire` à la 
   (`precedence-invariant.test.ts`, `occurrence-table.test.ts`, lot P10) ;
 - jours des décisions des commémoraisons (`commemoration-days.test.ts`, lot P11) ;
 - plan de la messe : jours des points de décision de la messe, paramètres des phrases, exemples du
-  registre (couronnement, Credo, rangs de la messe le 9 mars 2049) (`mass-plan.test.ts`, lot P12).
+  registre (couronnement, Credo, rangs de la messe le 9 mars 2049) (`mass-plan.test.ts`, lot P12) ;
+- propres composés : chaque messe de 2026 sous les deux politiques, sans exception ni marque
+  « manquant » ; jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations` ;
+  les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
+- jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
+  `color.*` (`color-days.test.ts`, lot P14).
 
 `npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
 `src`, `test` et `test-content`.

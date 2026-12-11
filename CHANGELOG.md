@@ -199,7 +199,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   lignes vides près). Relecture : points de décision `secretPostcommunionCommemorations` et
   `coronationOnMissionSunday` ; réglages `popeName` et `bishopName` (deux formes chacun,
   accusatif et ablatif, aucune déclinaison) ; décisions de la composition lues par la comparaison
-  (`VigiliaComposedMass`) ; test avec base `liturgy-cli/test-content/compose-mass.test.ts`.
+  (`VigiliaComposedMass`) ; test avec base `liturgy-cli/test-content/compose-mass.test.ts` ; tests
+  sans base des sujets `tempore` et `die` des conditions des textes, une ligne par branche de
+  `get_tempus_id` et de `get_dayname_for_condition`, hors Vêpres et Complies
+  (`liturgy-engine/test/text/text-conditions.test.ts`).
 - Couleur liturgique de l'office et de chaque messe, avec ses parties (lot P14, CR n. 117-132,
   `liturgy-engine/src/color/`, `LiturgicalDay.color`, `PlannedMass.color` ; règles dans
   `docs/calendrier.md`) ; points de décision `roseVestments`, `dayColorSource`, `sacredHeartColor`,
@@ -240,6 +243,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 - Pistes P13 et P14 réunies (11 décembre 2026) : 33 clés comparées ; nombres attendus de six
   décisions recalculés (chaque écart compte une fois par clé active ; aucun jour de désaccord ne
   change). Le méta-test des exemples avec la base (lot P15) est sauté tant que leur fichier manque.
+  Relecture de la fusion : documentation mise à l'état réuni (README racine, des paquets et de
+  `tools/reference`, journaux de mesure de `docs/fidelite.md`, `docs/architecture.md`, nombres
+  attribués de `roseVestments` et `pentecostVigilOfficeColor` au registre, CI sous Linux de la PR 2
+  notée comme rapportée).
 
 ### Corrigé
 

@@ -564,8 +564,12 @@ registre).
 - Relecture de P06 (10 décembre 2026) : la lecture de `Generale.txt` par l'oracle garde une ligne
   de version « 0 », comme `load_tempora` (aucune au commit épinglé). Oracle recalculé, identique à
   l'octet ; `--check` à 0, mêmes nombres ; `test:oracle` à 0 (**vérifié**).
-- Plateformes : nombres et empreintes mesurés sous Windows ; sous Linux (CI), **pas testé**. Jours
-  dépendant de la plateforme : aucun noté. S'il en vient, chacun est expliqué ici.
+- Plateformes : nombres et empreintes mesurés sous Windows. Sous Linux (CI, job « Liturgie ») : vert
+  à la PR 2 (`noasman971/vigilia#4`, état du lot P12), mêmes nombres (0 écart de fidélité, 968 écarts
+  des réglages, tous attribués), donc mêmes empreintes (`--check` les contrôle) ; **rapporté** par la
+  session du merge, non revérifié ici (hors ligne ; `gh pr checks 4`). Lots P13 et P14 : pas encore
+  passés en CI. Jours dépendant de la plateforme : aucun noté (`platformDependentDays` vide). S'il en
+  vient, chacun est expliqué ici.
 - Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
   `07b7dc18…`) : oracle recalculé, identique à l'octet ; `--check` à 0, mêmes nombres (**vérifié**).
 - Lot P07 (10 décembre 2026) : clé `temporal` active, office et messe (`horas.temporal`,
@@ -634,6 +638,41 @@ registre).
   qui tourne sans le réglage « Pope » de DO : `tools/reference/README.md`, « Réglages de DO absents de
   l'oracle ») ; phrase de la préface juste quand la section manque ; mêmes nombres, `--check` à 0
   (**vérifié**).
+- Lot P13 (11 décembre 2026, piste « propres », partie de `f51a869`, avant la relecture de P12) :
+  composition des propres (`composeMass`). Clés des dix sections actives (`missa.propers.Introitus`,
+  `Oratio`, `Lectio`, `Graduale`, `Evangelium`, `Offertorium`, `Secreta`, `Prefatio`, `Communio`,
+  `Postcommunio`). Passe de fidélité : 0 écart (11 592 messes) ; sept sections identiques partout ;
+  273 sections identiques aux lignes vides près (`Lectio` 103, `Evangelium` 168, `Postcommunio` 2) :
+  la dernière section d'un fichier de DO n'a pas de ligne vide finale, et la base ne garde pas cette
+  fin (`docs/messe.md`, « Composition des propres », règle 3). Passe des réglages : 1 986 écarts, tous
+  attribués (dont, pour les propres, `Prefatio` 800, `Oratio` et `Postcommunio` 75 chacune, `Secreta`
+  53, les six autres sections 5 chacune) ; `--check` à 0 (**vérifié**). Relecture (deux tours, même
+  jour) : `nonRubrica1960Condition` consultée 31 jours (chaque vigile de l'Ascension) ;
+  `secretPostcommunionCommemorations` 4 jours de désaccord, 0 écart attribué (réglée sur `do`) ;
+  `coronationOnMissionSunday` 0 ; oracle de la relecture hors de la fenêtre (1960-1985 et 2051-2075,
+  passe de fidélité) : 0 écart sur les dix sections, 8 avant le second tour ; mêmes nombres dans la
+  fenêtre, `--check` à 0 (**vérifié**).
+- Lot P14 (11 décembre 2026, piste « couleur », partie de `f51a869`) : couleur de l'office et de
+  chaque messe. Clés `horas.color` et `missa.color` actives (valeur comparée `violet-or-rose` quand
+  le rose est permis). Passe de fidélité : `horas.color` 11 323 jours identiques ; `missa.color`
+  11 589 messes identiques et 3 écarts classés `divinum-officium-bug` dans
+  `tools/reference/liturgy-classifications.json` : messe 1 des 3 février 2020, 2025 et 2031. Le titre
+  de `missa/Latin/Tempora/Epi4-1.txt` (l. 2) porte la coquille « Epiiphaniam » ; `liturgical_color`
+  de DO (`Main.pm` l. 26-58) ne trouve alors aucune règle et rend blanc ; le moteur rend vert (férie
+  après l'Épiphanie, n. 127a). L'office du même jour, bien écrit, est vert chez les deux. Passe des
+  réglages : `horas.color` 170, `missa.color` 97 au lot, puis 66 après sa relecture (messe du Samedi
+  saint violette sous `easterVigilMassColor` à `do`), tous attribués ; `--check` à 0 (**vérifié**).
+  Nombres par décision : `docs/calendrier.md`, « Couleur liturgique » ; registre.
+- Fusion des pistes P13 et P14 (11 décembre 2026, `feature/phase-2-messe`) : 33 clés comparées, sur
+  la base publique `836bc43e…` et l'oracle repris du cache. Passe de fidélité : 3 écarts (`missa.color`
+  du 3 février, classés), 0 non classé. Passe des réglages : 2 237 écarts, dont 2 234 hors fidélité,
+  tous attribués à une décision (0 non attribué). Six nombres de `decisionDisagreements` recalculés
+  (commit `8e772dd`), sans écart nouveau ni jour de désaccord changé : chaque écart compte une fois par
+  clé active, et pour chaque décision dont les options divergent ce jour-là ; un même jour compte
+  donc pour les clés des deux pistes. `adventPreface` 1 470 → 1 532, `roseVestments` 155 → 186,
+  `massPrecedenceRanks` 12 → 16, `saturdayJanuary12Office` 52 → 64, `papalCoronationAnniversary`
+  124 → 125, `pentecostVigilOfficeColor` 32 → 35 (détail : README de `tools/reference`, « Mesures »).
+  `--check` à 0 (**vérifié**).
 
 ### Inversions latentes sans effet (lot P10)
 
@@ -655,13 +694,13 @@ gagnant.
 
 | Contrôle | Où | Ce qu'il vérifie |
 |---|---|---|
-| `npm run contenu:comparer -- --check` | `tools/reference`, CI (job « Contenu ») | Aucun écart non classé, aucun classement périmé, chaque nombre et la liste des textes marqués non comparés égaux à `expected-counts.json` (code 1) ; sortie de Perl complète et diagnostics à 0 (code 2). Vérifié en local ; **pas encore exécuté en CI** (Perl de `ubuntu-latest` supposé présent, nombres supposés les mêmes sous Linux) |
-| `npm run liturgie:comparer -- --check` | `tools/reference`, CI (job « Liturgie ») | Oracle complet, du commit épinglé, sans diagnostic ; aucun écart non classé ni sans décision ; table `temporal_substitutions` égale aux lignes 1960 de `Generale.txt` lues par l'oracle (depuis le lot P06) ; nombres et empreintes de l'oracle égaux à `liturgy-expected-counts.json` (code 1). Vérifié en local ; **pas encore exécuté en CI** |
+| `npm run contenu:comparer -- --check` | `tools/reference`, CI (job « Contenu ») | Aucun écart non classé, aucun classement périmé, chaque nombre et la liste des textes marqués non comparés égaux à `expected-counts.json` (code 1) ; sortie de Perl complète et diagnostics à 0 (code 2). Vérifié en local ; en CI : vert à la PR de la phase 1 (`noasman971/vigilia#2`, même empreinte de base sous Linux) et à la PR 2 (`noasman971/vigilia#4`), **rapporté** par les sessions des merges, non revérifié ici (hors ligne) |
+| `npm run liturgie:comparer -- --check` | `tools/reference`, CI (job « Liturgie ») | Oracle complet, du commit épinglé, sans diagnostic ; aucun écart non classé ni sans décision ; table `temporal_substitutions` égale aux lignes 1960 de `Generale.txt` lues par l'oracle (depuis le lot P06) ; nombres et empreintes de l'oracle égaux à `liturgy-expected-counts.json` (code 1). Vérifié en local ; en CI : vert à la PR 2 (`noasman971/vigilia#4`), mêmes nombres que sous Windows, **rapporté** par la session du merge, non revérifié ici (hors ligne) |
 | `npm run contenu:non-regression` | `tools/reference`, en local | Deux bases comparées texte par texte ; tout texte retiré expliqué par une règle |
 | `npm run test:oracle` | `tools/reference/test-oracle/`, en local (Perl et copie exigés) | 8 tests. L'oracle sur quelques dates de 2020 ; les deux lectures de `Tabulae/Tempora/Generale.txt` (constructeur, oracle) égales à `get_from_directorium` de Divinum Officium, sur un fichier factice et sur la copie (depuis la relecture du lot P06 : le contrôle croisé de `liturgie:comparer` ne vérifie que leur accord) |
 | `npm run test:contenu` | `packages/content-builder/test-content/` | 17 tests. 25 remplacements du temporal, de `do-latin`, chaque fichier lu présent dans les deux domaines ; 36 661 textes latins, 465 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |
 | `npm run test:contenu` | `packages/content-reader/test-content/` | 16 tests. Lecture de la base par le moteur (lot P05 de la phase 2) : 25 remplacements du temporal, ceux de la table (lot P06) ; instantané du calendrier égal, fichier par fichier, à des requêtes directes (sections du motif et variantes dans leur ordre, condition, texte, drapeau ; noms de sections triés, sans doublon) ; 336 fêtes fixes ; 6 131 variantes d'en-tête du calendrier général ; `findVariants` égal à la base sur quatre fichiers ; durée de `readCalendarData` affichée |
-| `npm run test:contenu` | `packages/liturgy-cli/test-content/` | Jours où le moteur consulte chaque point de décision du calendrier (lots P09 et P10), des commémoraisons (lot P11 ; répartition des mémoires de Laudes égale à l'oracle ; égalité de n. 91 du 14 avril 2079) et du plan de la messe (lot P12), égaux à `appliesOn` ; exemples du plan de la messe (couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049, messes de Noël) ; invariant du tableau n. 91 sur 69 types d'année, écarts attribués aux décisions ; tableau d'occurrence de 1960 (transcription à vérifier) face aux gagnants de DO ; fichiers spéciaux |
+| `npm run test:contenu` | `packages/liturgy-cli/test-content/` | Jours où le moteur consulte chaque point de décision du calendrier (lots P09 et P10), des commémoraisons (lot P11 ; répartition des mémoires de Laudes égale à l'oracle ; égalité de n. 91 du 14 avril 2079), du plan de la messe (lot P12) et de la couleur (lot P14, `color-days.test.ts`), égaux à `appliesOn` ; exemples du plan de la messe (couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049, messes de Noël) ; composition des propres (lot P13, `compose-mass.test.ts`) : chaque messe de 2026 composée sous les deux politiques, sans exception ni marque « manquant », jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations`, les quatre 10 mai de DO hors de 2020-2050 ; invariant du tableau n. 91 sur 69 types d'année, écarts attribués aux décisions ; tableau d'occurrence de 1960 (transcription à vérifier) face aux gagnants de DO ; fichiers spéciaux |
 | `npm run verifier-droits` | `packages/content-builder/src/verify-rights.ts` | Droits, pas fidélité |
 
 Les brouillons du prototype (`.cache/brouillons/dump.pl`, `cmp.py`), non versionnés, ont servi de
@@ -670,8 +709,9 @@ point de départ. L'outil les remplace.
 ## À venir
 
 - Phase 2 : calendrier et messe comparés jour par jour de **2020 à 2050** (voir [calendrier.md](calendrier.md)) :
-  l'outil est en place (section « Comparaison liturgique »), les clés s'activent avec le moteur.
-- Phase 2 : appliquer les renvois gardés (variante, conditions, commun pascal, repli entre domaines,
-  renvois de domaine, lignes échappées « ~ », renvois relatifs après une condition, `getrefs` selon
-  l'heure) et comparer le résultat à Divinum Officium avec un jour donné.
+  33 clés actives depuis la fusion des lots P13 et P14 (section « Comparaison liturgique ») ; les
+  rapports d'impact de chaque option viennent au lot P15.
+- Renvois gardés (variante, conditions, commun pascal, repli entre domaines, renvois de domaine,
+  lignes échappées « ~ », renvois relatifs après une condition) : appliqués pour la messe et comparés
+  avec un jour donné (lot P13, propres) ; pour l'office, avec `getrefs` selon l'heure : phase 5.
 - Contrôle humain d'un échantillon face à un missel et un bréviaire de 1962 désignés par le propriétaire.

@@ -1220,7 +1220,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2044-03-27, 2044-12-11, 2045-03-19, 2045-12-17, 2046-03-04, 2046-12-16, 2047-03-24, 2047-12-15,
     2048-03-15, 2048-12-13, 2049-03-28, 2049-12-12, 2050-03-20, 2050-12-11
   - Note : Gaudete et Laetare ; égal aux 62 jours deeppink de DO (vérifié).
-- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 155 écarts attribués : 124 de la couleur (office et messe) et 31 préfaces de l’Avent des dimanches Gaudete (adventPreface), l’attribution se faisant par jour.
+- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 186 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 155 au lot P14, piste seule) : 124 de la couleur (office et messe), 31 préfaces de l’Avent des dimanches Gaudete (clé preface du plan, adventPreface) et 31 sections Prefatio des propres (lot P13), l’attribution se faisant par jour et par clé comparée.
 
 ### dayColorSource
 
@@ -1316,7 +1316,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   - Note : Office de la vigile de la Pentecôte (mesuré à la relecture de P14).
 - `disagreesOn` : `measured` (31)
   - Note : Chaque jour consulté (clé color de l’office).
-- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 32 écarts attribués : 31 de la couleur et 1 du couronnement (18 mai 2024 ; attribution par jour).
+- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 35 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 32 au lot P14, piste seule) : 31 de la couleur et 4 du couronnement du 18 mai 2024 (coronatio, Oratio, Secreta, Postcommunio ; attribution par jour et par clé comparée).
 
 ### sacredHeartColor
 

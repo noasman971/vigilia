@@ -16,8 +16,8 @@ Portés depuis `SetupString.pl` de
   logique est inchangée ;
 - la **lecture des renvois** « @Fichier:Section:substitutions » et leurs **substitutions** à la façon
   de Perl (`src/text/perl-substitution.ts`). Déplacées de `content-builder` en phase 2 (lot P03,
-  ADR 0008, section 4.5), sans changement : le constructeur de la base s'en sert, le moteur s'en
-  servira pour les renvois gardés. À la relecture de P03, la sélection de lignes a été alignée sur
+  ADR 0008, section 4.5), sans changement : le constructeur de la base s'en sert, et le moteur pour
+  les renvois gardés depuis le lot P13 (`src/text/kept-references.ts`). À la relecture de P03, la sélection de lignes a été alignée sur
   Perl (longueur négative, fin « 0 ») et un début « 0 » est refusé (`docs/fidelite.md`).
 
 Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; règles dans
@@ -124,16 +124,18 @@ Code de Vigilia, rien de porté :
   - `applyDecision` (`src/rubric-decisions/apply-decision.ts`) calcule l'issue de chaque option, garde
     celle des réglages et note dans le carnet si les options divergent ce jour-là ;
   - `src/rubric-decisions/decision-points-pending.ts` liste les décisions de la phase 2 dont le point
-    de décision n'est pas encore écrit : toutes au lot P08 ; chaque lot retire les siennes, la liste
-    est vide à la fin du lot P15 ;
+    de décision n'est pas encore écrit : toutes au lot P08 ; chaque lot a retiré les siennes, la liste
+    est vide depuis la fusion des pistes P13 et P14 ;
   - `src/explanation/` : étapes de l'explication (`recordStep`), catalogue des règles
     (`RULE_CATALOGUE`, branches de l'occurrence et de la préséance de l'ADR 0008, section 5.4 ; règles
     du calendrier au lot P09), et
     citations (« CR n. 91 », « `hc` l. 365 »). Le moteur ne fabrique aucune phrase.
 
   Le lot P09 branche les douze premiers points de décision (calendrier, plus haut), le lot P10 neuf de
-  plus (occurrence, préséance, classe), le lot P11 cinq (commémoraisons), le lot P12 douze (messe) ;
-  textes et couleur arrivent dans les lots suivants de la phase 2 (ADR 0008).
+  plus (occurrence, préséance, classe), le lot P11 cinq (commémoraisons), le lot P12 douze (messe),
+  le lot P13 trois (textes et composition : `nonRubrica1960Condition`, puis, à sa relecture,
+  `secretPostcommunionCommemorations` et `coronationOnMissionSunday`), le lot P14 huit (couleur) :
+  49 points écrits, tous ceux de la phase 2 (ADR 0008).
 
 Composition des propres (lot P13, ADR 0008, section 6.4 ; règles dans `docs/messe.md`,
 « Composition des propres ») : `src/text/` lit un texte de la base comme `setupstring` le rend un jour
@@ -194,7 +196,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
 | `DECISION_POINTS_PENDING`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; vrai si le point est écrit (phase 2, hors de la liste). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
-| `LatinNameForms`, `PopeNameForms`, `PapalCoronationSetting` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées ; jour du couronnement (`docs/messe.md`, « Noms du pape et de l'évêque »). |
+| `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |
 | `selectPolicyOption(decision, policy)`, `selectDecisionOption(id, settings)`, `describeCurrentOption(decision)` | Option d'une entrée sous une politique ; option prise avec des réglages (option imposée d'abord) ; réglage courant. |
 | `applyDecision(id, outcomes, context, describe)` | Point de décision : une issue par option du registre (fonctions sans effet ; options vérifiées à la compilation, figé par des `@ts-expect-error` dans les tests, et à l'exécution), l'issue de l'option prise est rendue ; la trace `AppliedDecision` (option, `isDoOption`, `isOverride`, issues décrites, `optionsDisagree`), gelée, est notée au carnet. Erreur si les options ne sont pas celles du registre, ou si une issue note au carnet. |

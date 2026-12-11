@@ -1051,6 +1051,11 @@ Mesure (`liturgie:comparer -- --check`, 2020-2050 ; lot P14, 11 décembre 2026) 
   Attribution par jour (`decisionDisagreements`) : `dayColorSource` 46 (les 31 Vendredis saints aussi,
   consultée par la messe du jour), `triduumOfficeColor` 62, `pentecostVigilOfficeColor` 32 (le
   couronnement du 18 mai 2024 aussi), `easterVigilMassColor` 0, `trinityAndCorpusChristiColor` 0.
+  Depuis la fusion des pistes P13 et P14 (11 décembre 2026), un écart compte pour chaque clé
+  comparée : `pentecostVigilOfficeColor` 35 (le couronnement du 18 mai 2024 se voit dans
+  `coronatio`, `Oratio`, `Secreta` et `Postcommunio`), `roseVestments` 186 (124 de la couleur ; la
+  préface du plan et la section `Prefatio` des propres des dimanches Gaudete, 31 chacune) ; registre
+  et `docs/fidelite.md`.
 - jours de consultation des huit décisions, office et messe, égaux au registre sous
   `divinum-officium` (`liturgy-cli/test-content/color-days.test.ts`) : `roseVestments` 62,
   `dayColorSource` 108, `triduumOfficeColor` 62, `easterVigilMassColor` 31,

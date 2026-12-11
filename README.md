@@ -29,13 +29,16 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
 - Oracle du calendrier et de la messe (`npm run liturgie:oracle`) : le moteur Perl de Divinum Officium,
   jour par jour, de 2020 à 2050 (11 323 jours, 11 592 messes), et l'outil qui y compare Vigilia
   (`npm run liturgie:comparer`).
-- Moteur du calendrier et plan de la messe (`@vigilia/liturgy-engine`) : dates, transferts, temporal
+- Moteur du calendrier et de la messe (`@vigilia/liturgy-engine`) : dates, transferts, temporal
   et sanctoral, occurrence et préséance, classe, commémoraisons de Laudes et de la messe, Gloria,
-  Credo, préface, canon, renvoi. Face à Divinum Officium sur 2020-2050 : 0 écart sur les clés
-  comparées ; les écarts des réglages viennent tous d'une décision du registre. Conception : ADR 0008 ;
-  questions de rubriques, toutes encore à valider : [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
-- Reste de la phase 2 : composition des propres, couleur, commandes `day` et `mass` en ligne de
-  commande.
+  Credo, préface, canon, renvoi ; composition des propres (dix sections, lot P13) ; couleur de
+  l'office et de chaque messe (lot P14). Face à Divinum Officium sur 2020-2050 : 0 écart non classé
+  sur les 33 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
+  titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
+  registre. Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
+  [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
+- Reste de la phase 2 : commandes `day` et `mass` en ligne de commande (lot P16), options des
+  rubriques écrites et dossier de validation (lot P15), mesure de performance (lot P17).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.

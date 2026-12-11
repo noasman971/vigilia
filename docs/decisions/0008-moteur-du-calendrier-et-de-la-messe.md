@@ -2233,6 +2233,11 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
     la trace de P08 (`outcomes`) ; deux passes à 0 écart, 27 décisions non mesurées ;
   - `tools/reference/package.json` et le lockfile portaient le même ajout des deux côtés :
     `npm install --offline` ne change rien, `npm ci --offline` passe. Rien à changer dans `ci.yml`.
+- Job « Liturgie » sous Linux : vert à la PR 2 (`noasman971/vigilia#4`, merge `b34194d`, 11 décembre
+  2026), mêmes nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous
+  attribués), `platformDependentDays` vide, donc mêmes empreintes de l'oracle. **Rapporté** par la
+  session du merge, non revérifié depuis (hors ligne ; à confirmer par `gh pr checks 4`). Aucun jour
+  dépendant de la plateforme : la procédure ci-dessus n'a pas servi.
 
 Scripts npm : `liturgie:oracle`, `liturgie:comparer`, `liturgie:mesurer`. Noms français, comme la famille
 `contenu:…` créée en phase 1.
@@ -2626,7 +2631,8 @@ l'aide de DO et dans le registre) :
     exceptions) hors des gagnants de 2020-2050 ; lecture littérale de n. 119b, 122, 123, 128b pour
     l'office des Jeudi et Vendredi saints et de la vigile de la Pentecôte, et pour les parties ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
-- **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
+- **Non testé** : oracle sous Linux (job « Liturgie » vert à la PR 2, rapporté, non revérifié :
+  section 8.9) ; port lui-même, hors des parties testées (dates au lot P07 ;
   transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
   commémoraisons au lot P11, hors des jours de 2020-2050 et des branches gardées par les tests sans
   base) ; options autres que `do` (au lot P09, seules
