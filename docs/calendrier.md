@@ -1,12 +1,16 @@
 # Calendrier liturgique
 
-État : **conception faite, ADR 0008 ; dates codées (lot P07), transferts, temporal et sanctoral codés
-(lot P09), section « Règles écrites » ; l'occurrence et le reste à venir.** La conception du moteur
+État : **conception faite, ADR 0008 ; codés, section « Règles écrites » : dates (lot P07),
+transferts, temporal et sanctoral (lot P09), occurrence, préséance et classe (lot P10),
+commémoraisons (lot P11), couleur (lot P14). À venir : concurrence et reste du calendrier pour
+l'office (phase 5), jeûne et abstinence (phase 4, source à fournir), propres locaux (phase à
+fixer).** Règles de la messe : [messe.md](messe.md) (lots P12 et P13). La conception du moteur
 (calendrier et messe) est dans [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md).
 La phase 1 a posé les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `texts`
 ([modele-de-donnees.md](modele-de-donnees.md)). Les remplacements de fichiers du temporal
 (`Tabulae/Tempora/Generale.txt`) entrent au schéma 2 : le propriétaire l'a accepté le 4 décembre 2026
-(question R1 ; ADR 0008, section 4.4). Les tables de transfert restent hors de la base (oracle de test).
+(question R1 ; ADR 0008, section 4.4 ; fait au lot P06). Les tables de transfert restent hors de la
+base : les transferts sont des règles du moteur (lot P09), confrontées aux 70 tables de l'oracle.
 
 Règle de travail : chaque règle est écrite ici **avec sa référence** avant d'être codée. Une question de
 rubriques n'est jamais tranchée seule : on cite la règle et on demande au propriétaire.
@@ -1043,9 +1047,11 @@ Mesure (`liturgie:comparer -- --check`, 2020-2050 ; lot P14, 11 décembre 2026) 
   `mass.<n>.color` identique pour 11 589 messes sur 11 592. Les 3 autres sont classées
   `divinum-officium-bug` : 3 février 2020, 2025, 2031 (coquille « Epiiphaniam »,
   `missa/Latin/Tempora/Epi4-1.txt` l. 2 ; DO rend blanc, le moteur vert, n. 127a) ;
-- passe des réglages (`current`) : `horas.color` 170 écarts, `mass.<n>.color` 66 (dont les 3
-  précédents), tous attribués. Office : `dayColorSource` 15 (Rogations), `triduumOfficeColor` 62
-  (Jeudi et Vendredi saints), `pentecostVigilOfficeColor` 31, `roseVestments` 62. Messe :
+- passe des réglages (`current`) : `horas.color` 170 écarts, tous attribués ; `mass.<n>.color` 66,
+  dont 63 attribués et les 3 écarts de fidélité du 3 février (classés `divinum-officium-bug`, sans
+  décision ; relecture de la fusion des pistes P13 et P14). Office : `dayColorSource` 15
+  (Rogations), `triduumOfficeColor` 62 (Jeudi et Vendredi saints), `pentecostVigilOfficeColor` 31,
+  `roseVestments` 62. Messe :
   `roseVestments` 62, `massPrecedenceRanks` 1 (2049-03-09, messe de la férie, violette). La messe du
   Samedi saint reste violette (`easterVigilMassColor` à `do`) ; 97 écarts avant la relecture de P14.
   Attribution par jour (`decisionDisagreements`) : `dayColorSource` 46 (les 31 Vendredis saints aussi,

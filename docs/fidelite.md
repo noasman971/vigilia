@@ -660,8 +660,11 @@ registre).
   de `missa/Latin/Tempora/Epi4-1.txt` (l. 2) porte la coquille « Epiiphaniam » ; `liturgical_color`
   de DO (`Main.pm` l. 26-58) ne trouve alors aucune règle et rend blanc ; le moteur rend vert (férie
   après l'Épiphanie, n. 127a). L'office du même jour, bien écrit, est vert chez les deux. Passe des
-  réglages : `horas.color` 170, `missa.color` 97 au lot, puis 66 après sa relecture (messe du Samedi
-  saint violette sous `easterVigilMassColor` à `do`), tous attribués ; `--check` à 0 (**vérifié**).
+  réglages : `horas.color` 170, tous attribués ; `missa.color` 97 au lot, puis 66 après sa relecture
+  (messe du Samedi saint violette sous `easterVigilMassColor` à `do`), dont 63 attribués
+  (`roseVestments` 62, `massPrecedenceRanks` 1) et les 3 écarts de fidélité du 3 février (classés
+  `divinum-officium-bug`, sans décision) ; `--check` à 0 (**vérifié** ; décompte par décision revu à
+  la relecture de la fusion, `differences.json`).
   Nombres par décision : `docs/calendrier.md`, « Couleur liturgique » ; registre.
 - Fusion des pistes P13 et P14 (11 décembre 2026, `feature/phase-2-messe`) : 33 clés comparées, sur
   la base publique `836bc43e…` et l'oracle repris du cache. Passe de fidélité : 3 écarts (`missa.color`

@@ -1,7 +1,7 @@
 # Architecture
 
-État : phase 1, « Contenu latin et droits » (3 décembre 2026), puis lots de la phase 2 (P03 à P05,
-10 décembre 2026). Ce qui est prévu est marqué **À venir**.
+État : phase 1, « Contenu latin et droits » (3 décembre 2026), puis lots de la phase 2 (P03 à P14,
+10 et 11 décembre 2026 ; P15 à P17 à venir). Ce qui est prévu est marqué **À venir**.
 
 ## Vue d'ensemble
 
@@ -29,7 +29,7 @@ vigilia/
 │   ├── build/               base publique et son rapport, générés : ignorés par Git
 │   └── private/             base privée et son rapport, générés : ignorés par Git
 ├── scripts/                 setup-windows.ps1 : vérification de l'environnement
-├── .github/workflows/       CI : jobs « Qualité » et « Contenu »
+├── .github/workflows/       CI : jobs « Qualité », « Contenu » et « Liturgie »
 └── docs/
 ```
 
@@ -44,7 +44,7 @@ vigilia/
 
 ## Paquets
 
-| Paquet | Dossier | Tourne dans | Dépend de | État en phase 1 |
+| Paquet | Dossier | Tourne dans | Dépend de | État |
 |---|---|---|---|---|
 | `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) ; (lot P07) dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`) ; (lot P08) registre des décisions de rubriques, politiques, point de décision `applyDecision` et explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`) ; (lot P09) en-têtes des fichiers, transferts T1 à T17 par règles, candidats du temporal et du sanctoral d'un jour, douze points de décision branchés (`src/data/`, `src/calendar/`) ; (lot P10) occurrence, préséance, classe, tableau n. 91 en étiquettes, inversions latentes, neuf points de décision de plus (`src/precedence/`, `src/compute-day.ts`) ; (lot P11) commémoraisons de Laudes et de la messe, cinq points de décision de plus (`src/commemorations/`) ; (lot P12) plan de la messe `planMass` : jour de la messe, messes du jour, formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement, douze points de décision de plus (`src/mass/`, règles dans `docs/messe.md`) ; (lot P13) composition des propres `composeMass` : lecture des textes du jour (variantes, conditions, renvois gardés, `src/text/`), dix sections de la messe, oraisons et mémoires, Quatre-Temps, Mandatum (`src/mass/`) ; (lot P14) couleur de l'office et de chaque messe, avec ses parties, huit points de décision de plus (`src/color/`, règles dans `docs/calendrier.md`) |
 | `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` | Statuts, fiches, manifeste des actifs, schéma SQL version 2 (table `temporal_substitutions`, lot P06) ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05 |
@@ -98,7 +98,7 @@ en place depuis le lot P05 de la phase 2.
 | 7. Écrire | `buildContentDatabase` (`src/content-database-builder.ts`), lancé par `npm run contenu` ou `contenu:construire` | `content/build/public.sqlite` et `public-report.json` ; avec `-- --prive`, `content/private/prive.sqlite` | Fait |
 | 8. Contrôler | `npm run verifier-droits`, `npm run test:contenu` | Échec si un texte, un média, une base ou une licence de dépendance viole les règles ; schéma, empreinte, exclusions et contrôle de langue de la base publique | Fait |
 | 9. Comparer | `npm run contenu:comparer` (`tools/reference`) | Chaque section face au moteur Perl de Divinum Officium ; écarts classés (voir [fidelite.md](fidelite.md)) | Fait |
-| 10. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | **À venir** (phase 2) |
+| 10. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | Moteur : fait (lots P07 à P14 : dates, calendrier, préséance, commémoraisons, plan et propres de la messe, couleur) ; CLI (`liturgy-cli day`, `mass`) : **à venir** (lot P16) ; office : phase 5 |
 | 11. Lire la base | `content-reader` : `node:sqlite` (CLI, `@vigilia/content-reader/node`), `expo-sqlite` (app) | Instantané du calendrier et textes de la composition, synchrones ; source de chaque texte | Node : fait (lot P05) ; app : **à venir** (phase 3) |
 | 12. Afficher | `apps/mobile` | Texte, langue déclarée, source sous chaque texte | **À venir** (phases 3 et 4) |
 
@@ -108,7 +108,9 @@ en place depuis le lot P05 de la phase 2.
 Les 304 textes latins dont le contenu dépend du jour (`is_day_dependent = 1`), et les 106 variantes
 sous condition, gardent leurs conditions dans la base, et leurs renvois non développés quand la cible
 dépend elle-même du jour, ou que Divinum Officium les résout à l'affichage (`getrefs`) : 190 textes.
-Le moteur les résoudra à l'affichage (phase 2).
+Le moteur les résout, le jour connu, pour la messe depuis le lot P13 (`liturgy-engine/src/text/` :
+variante, conditions, renvois gardés, `officestring` ; [messe.md](messe.md), « Composition des
+propres ») ; pour l'office, en phase 5.
 Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## Comparaison et non-régression (`tools/reference`)
@@ -130,8 +132,11 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
   `.cache/reference/liturgy/oracle/`, jamais versionnées.
 - `liturgie:comparer` (phase 2, lot P02) : Vigilia face à l'oracle, jour par jour de 2020 à 2050, clé
   par clé, en deux passes (fidélité sous `divinum-officium`, réglages sous `current`). Le côté
-  Vigilia (`src/liturgy/vigilia-side.ts`) est une interface ; il ne dépend pas encore du moteur et ne
-  rend aucune clé (P07 l'y branche). Classement dans `liturgy-classifications.json`, nombres attendus
+  Vigilia (`src/liturgy/vigilia-side.ts`) est une interface : le comparateur ne dépend pas du moteur.
+  Le côté du moteur (`src/liturgy/engine-vigilia-side.ts`) la remplit depuis le lot P07 : clé
+  `temporal` (P07), candidats du calendrier (P09), gagnant et classe de l'office (P10), mémoires
+  (P11), plan de la messe (P12), propres (P13), couleur (P14) ; 33 clés comparées depuis la fusion
+  des pistes P13 et P14. Classement dans `liturgy-classifications.json`, nombres attendus
   dans `liturgy-expected-counts.json` (versionnés, sans texte). Il lit la base par `node:sqlite`
   (version, table `temporal_substitutions`, commit, empreinte) ; depuis le lot P09, le côté du moteur
   l'ouvre aussi par `content-reader` (`readCalendarData`), et le contrôle des tables de transfert
@@ -175,6 +180,13 @@ sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-me
   d'une base privée, `test:contenu`, droits, puis `npm run contenu:comparer -- --check` (version de Perl
   affichée d'abord) : écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`,
   sortie de Perl complète.
+- **Liturgie** (`liturgy`, depuis la phase 2 ; ADR 0008, section 8.9) : copie de Divinum Officium
+  restaurée du cache du job « Contenu » (lecture seule), refus du français, base publique, oracle
+  2020-2050 (`npm run liturgie:oracle -- --from 2020 --to 2050 --propers`), restauré puis sauvé dans
+  le cache d'Actions sous l'empreinte de son manifeste (le manifeste décide de ce qui est recalculé ;
+  jamais en artefact : il contient des textes), puis `npm run liturgie:comparer -- --check` (deux
+  passes, nombres et empreintes de `tools/reference/liturgy-expected-counts.json`). En cas d'échec de
+  la comparaison : empreintes de chaque unité et nombres mesurés au journal, sans texte.
 
 Les actions sont épinglées par empreinte de commit, la version en commentaire. Node vient de `.nvmrc`
 (22.14.0, comme en local).
@@ -183,6 +195,11 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - **Rapporté, non revérifié** : la CI de la phase 1 (PR #2 : `npm ci`, étape de comparaison, Perl de
   `ubuntu-latest`) a passé avant le merge du 4 décembre 2026, avec la même empreinte de base sous
   Linux, d'après la session du merge. Pas revue depuis (relecture hors ligne) : `gh pr checks 2`.
+- **Rapporté, non revérifié** : la CI de la PR 2 de la phase 2 (`noasman971/vigilia#4`, lots P07 à
+  P12), job « Liturgie » compris, a passé avant le merge du 11 décembre 2026 : mêmes nombres que sous
+  Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués), `platformDependentDays`
+  vide, d'après la session du merge (`gh pr checks 4` ; `tools/reference/README.md`, « Mesures »).
+  Les lots P13 et P14 n'ont pas encore passé la CI.
 - La clé du cache est l'empreinte de tout `divinum-officium.json` : changer une règle de tri relance un
   téléchargement des dossiers publics. Sans danger, seulement plus lent.
 - Les vérifications ne sont **pas imposées** par GitHub : la protection de branche n'est pas disponible
@@ -192,6 +209,8 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 ## À venir
 
 - `content/original/` : textes de l'association, relus (phase 7).
-- Version 2 du schéma : tables de transfert et `Tabulae/Tempora` (phase 2).
+- CLI `liturgy-cli day` et `mass` (lot P16), performance et documentation finale de la phase 2 (lot
+  P17). La version 2 du schéma est faite (lot P06 : table `temporal_substitutions`) ; les transferts
+  sont des règles du moteur (lot P09), pas une table.
 - Implémentation Expo de `content-reader` et de son interface asynchrone (phase 3).
 - Site Astro dans `apps/website` (phase 11).

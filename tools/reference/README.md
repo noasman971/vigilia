@@ -127,8 +127,10 @@ seulement `vigiliaTextCounts`, qui fait donc échouer `--check`. Une sortie de P
 partielle, un dossier oublié ou un nouveau renvoi introuvable ne passent donc plus en silence. Si le
 changement est voulu : `npm run contenu:comparer -- --update-expected-counts` (base publique
 seulement), puis relire le diff et dire pourquoi dans le commit. Les nombres sont mesurés sous Windows
-(Perl 5.38 de Git pour Windows) ; qu'ils soient les mêmes sous `ubuntu-latest` est **supposé**, à
-vérifier au premier passage de la CI.
+(Perl 5.38 de Git pour Windows). Sous `ubuntu-latest` (CI, job « Contenu ») : mêmes nombres, vert à
+la PR de la phase 1 (`noasman971/vigilia#2`, même empreinte de base sous Linux) et à la PR 2
+(`noasman971/vigilia#4`) ; **rapporté** par les sessions des merges, non revérifié ici (hors ligne ;
+`gh pr checks 2` et `gh pr checks 4`).
 
 ## Oracle du calendrier et de la messe (`liturgie:oracle`)
 
@@ -578,8 +580,10 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   `divinum-officium-bug` (`missa:1|color` des 3 février 2020, 2025 et 2031 : coquille
   « Epiiphaniam » du titre, `missa/Latin/Tempora/Epi4-1.txt` l. 2 ; `liturgical_color` de DO,
   `Main.pm` l. 26-58, ne trouve alors aucune règle et rend blanc ; le moteur rend vert, n. 127a).
-  Passe des réglages : `horas.color` 170, `missa.color` 97 au lot, 66 après sa relecture, tous
-  attribués (1 186 écarts hors fidélité, piste seule). `decisionDisagreements` après les deux tours
+  Passe des réglages : `horas.color` 170, tous attribués ; `missa.color` 97 au lot, 66 après sa
+  relecture, dont 63 attribués (`roseVestments` 62, `massPrecedenceRanks` 1) et les 3 écarts de
+  fidélité du 3 février (classés `divinum-officium-bug`) ; 1 186 écarts hors fidélité, piste seule,
+  tous attribués (953 du plan, 170 et 63 de la couleur). `decisionDisagreements` après les deux tours
   (jours, écarts attribués) : `dayColorSource` 108 et 46, `triduumOfficeColor` 62 et 62,
   `pentecostVigilOfficeColor` 31 et 32, `easterVigilMassColor` 31 et 0,
   `trinityAndCorpusChristiColor` 62 et 0, `roseVestments` 62 et 155, `dedicationFeasts` 27 et 0,

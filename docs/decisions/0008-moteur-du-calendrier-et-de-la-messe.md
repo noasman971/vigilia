@@ -2608,12 +2608,14 @@ l'aide de DO et dans le registre) :
   `credoSecondClassFeasts`, 9 mars 2049 (`liturgy-cli/test-content/mass-plan.test.ts`) ; relevé des
   fêtes de IIe classe consultées pour le Credo (seule S. Laurent change de réponse).
   Lot P14 : clés `color` et `mass.<n>.color` identiques à l'oracle sur 2020-2050, sauf les 3
-  messes du 3 février classées `divinum-officium-bug` (section 6.5) ; sous `current`, chaque écart
-  de couleur attribué ; quatre points de décision testés dans les deux sens sans base ; avec la base,
-  jours de consultation égaux au registre (`liturgy-cli/test-content/color-days.test.ts`) ; lignes
-  `Main.pm` l. 26-58 relues. Relecture de P14 : huit points de décision, testés de même ; règles
-  citées relevées par office et par messe sur 2020-2050 sous les deux politiques, avant et après (seules
-  les règles voulues changent) ; titres de DO des sept commémoraisons à commun de martyrs lus.
+  messes du 3 février classées `divinum-officium-bug` (section 6.5) ; sous `current`, chaque autre
+  écart de couleur attribué (après sa relecture : office 170, messe 63 ; les 3 du 3 février y
+  restent classés, sans décision) ; quatre points de décision testés dans les deux sens sans
+  base ; avec la base, jours de consultation égaux au registre
+  (`liturgy-cli/test-content/color-days.test.ts`) ; lignes `Main.pm` l. 26-58 relues. Relecture de
+  P14 : huit points de décision, testés de même ; règles citées relevées par office et par messe
+  sur 2020-2050 sous les deux politiques, avant et après (seules les règles voulues changent) ;
+  titres de DO des sept commémoraisons à commun de martyrs lus.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
