@@ -9,7 +9,7 @@ sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROM
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Phase en cours : 2 (moteur du calendrier et messe en ligne de commande)**, branche
-`feature/phase-2-calendrier-messe`. Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
+`feature/phase-2-moteur` (PR 2, lots P07 à P12). Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
 `noasman971/vigilia#2` mergée le 4 décembre 2026, tag `phase-1`. CI verte et même empreinte de base
 sous Linux (`sha256:1f7470f6…`) : **rapporté** par la session du merge, non revérifié depuis (hors
 ligne) ; à confirmer par `gh pr checks 2`.
@@ -37,8 +37,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
   `do-latin` étendue (R1), `pendingR1` à 0, textes inchangés (0 `changed` face à
   `public-p04.sqlite`). Correction : la lecture de l'oracle garde une version « 0 » (oracle
   recalculé, identique) ; `test:oracle` confronte les deux lectures à `load_tempora`.
-- PR 1 (P00 à P06) : `noasman971/vigilia#3`, ouverte le 10 décembre 2026. La PR 2 (P07 à P12) se
-  prépare sur `feature/phase-2-moteur`, partie de la tête de la PR 1 (`173308d`).
+- PR 1 (P00 à P06) : `noasman971/vigilia#3`, mergée le 10 décembre 2026 (merge `02d49df`). La PR 2
+  (P07 à P12) est sur `feature/phase-2-moteur`, partie de la tête de la PR 1 (`173308d`).
 - Lots P07 et P08 faits le 10 décembre 2026, en parallèle, et relus deux fois chacun. P07 (dates)
   dans la piste « dates » (`D:/vigilia-wt/dates`, branche `feature/phase-2-piste-dates`, gardées),
   P08 (registre des décisions, politiques, `applyDecision`, explication) sur `feature/phase-2-moteur`.
@@ -103,7 +103,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
   lectures (a) et (b) du renvoi diffèrent (toute fête de Ire classe hors des n° 1, 2, 3, 8 après
   l'empêchement) et fenêtre de (b) (13 jours, mesurée sur 1583-4099) ; phrase de la préface absente ;
   journaux de mesure de P11 et P12 (`docs/fidelite.md`, README de `tools/reference`).
-- Reste : merge de la PR 1 ; P13 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
+- Reste : merge de la PR 2 ; P13 à P17 (P13 et P14 en pistes parallèles, `D:/vigilia-wt/propres` et
+  `D:/vigilia-wt/couleur`), PR 3, tag `phase-2`. Questions au propriétaire : section
   « Décisions ouvertes » plus bas.
 
 ## Façon de travailler
