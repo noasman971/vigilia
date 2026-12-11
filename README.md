@@ -37,8 +37,10 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
   titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
   registre. Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
   [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
-- Reste de la phase 2 : commandes `day` et `mass` en ligne de commande (lot P16), options des
-  rubriques écrites et dossier de validation (lot P15), mesure de performance (lot P17).
+- Ligne de commande (`@vigilia/liturgy-cli`, lot P16) : `day <AAAA-MM-JJ> [--explain]` et
+  `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte.
+- Reste de la phase 2 : options des rubriques écrites et dossier de validation (lot P15), mesure de
+  performance (lot P17).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
@@ -96,7 +98,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
-| `packages/liturgy-cli` | Ligne de commande de test (aide seulement) ; tests du moteur avec la base |
+| `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |

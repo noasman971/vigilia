@@ -35,7 +35,8 @@ Contraintes :
 - Une date liturgique est un **jour civil** (année, mois, jour), sans heure ni fuseau.
 - Fonctions pures et déterministes.
 - Le moteur garde une **explication** : pourquoi telle fête l'emporte.
-- `liturgy-cli day <date> --explain` et `liturgy-cli mass <date>` serviront à le tester.
+- `liturgy-cli day <date> --explain` et `liturgy-cli mass <date>` le testent (lot P16 ;
+  `packages/liturgy-cli/README.md`).
 
 ## Sources à citer
 

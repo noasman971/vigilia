@@ -1,11 +1,12 @@
 # @vigilia/liturgy-cli
 
-Teste le moteur liturgique sans interface : jour, messe, puis office.
+Teste le moteur liturgique sans interface : jour et messe (phase 2), puis office (phase 5).
 
 ## État
 
-Phase 2, après les lots P13 et P14 : la commande affiche son aide. Les commandes `day` et `mass`
-répondent qu'elles arrivent plus tard dans la phase 2 (code de sortie 1 ; lot P16).
+Phase 2, lot P16 : les commandes `day` et `mass` calculent le jour et la messe sur la base de contenu
+(syntaxe de l'ADR 0008, section 9). Elles montrent les décisions de rubriques encore ouvertes que le
+jour consulte (blocs « Décision à valider » et « Décision en attente »).
 
 Le paquet porte aussi, depuis le lot P09, les tests du moteur qui ont besoin de la base
 (`test-content/`). Le moteur (`@vigilia/liturgy-engine`) ne dépend pas du lecteur de la base, même en
@@ -16,25 +17,68 @@ test : ces tests vivent donc ici, où les deux se rencontrent (ADR 0008, section
 | Paquet | Pourquoi |
 |---|---|
 | `@vigilia/liturgy-engine` | Le moteur que la ligne de commande fait tourner. |
-| `@vigilia/content-reader` | Lecture de la base (`readCalendarData` ; `openContentDatabase` par `./node`), pour les tests avec base et, plus tard, pour les commandes. |
+| `@vigilia/content-reader` | Lecture de la base : `readCalendarData`, `createTextLookup` ; `openContentDatabase` par `./node` (dans `open-engine.ts` seulement). |
 
-## Commandes prévues
+## Commandes
 
-| Commande | Phase | Rôle |
-|---|---|---|
-| `liturgy-cli day 2026-10-07 [--explain]` | 2 | Temps, fête, classe, couleur, commémoraisons ; `--explain` dit pourquoi une fête l'emporte |
-| `liturgy-cli mass 2026-10-07` | 2 | Propre complet de la messe du jour, en latin |
-| `liturgy-cli help` | 0 | Aide |
+```
+liturgy-cli day <AAAA-MM-JJ> [--explain] [--json] [--policy divinum-officium|written-rubrics|current]
+                [--rubric <id>=<option>]... [--db <chemin>]
+liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--json]
+                 [--policy …] [--rubric …]... [--db <chemin>]
+liturgy-cli help | --help | -h
+```
 
-Codes de sortie : 0 succès, 1 commande pas encore disponible, 2 erreur d'usage.
+| Commande | Rôle |
+|---|---|
+| `day` | Temporal, office du jour (gagnant et titre), classe, numéro du tableau n. 91 (étiquette, rattachement supposé), couleur de l'office, mémoires de Laudes |
+| `mass` | Messes du jour, et pour chacune : formulaire, couleur, Gloria, Credo, préface, Communicantes, Hanc igitur, mémoires, couronnement, Propagation de la foi, renvoi, dernier Évangile ; puis les dix sections des propres, avec leurs sources |
+
+La commande vient d'abord ; les options suivent, avant ou après la date.
+
+- `--explain` : étapes du calcul, une phrase chacune, avec les règles citées (*Rubricæ generales* ou
+  « règle propre à Divinum Officium ») et les lignes de DO ; la décision de l'étape, son option et son
+  état. Pour `mass` : jour de la messe, chaque messe, et ses propres.
+- `--json` : `LiturgicalDay` pour `day` ; `{ plan, composed }` pour `mass` (`MassPlan`, puis une
+  `ComposedMass` par messe composée). Dates en `AAAA-MM-JJ` ; les tables (`Map`) en objets.
+- `--policy` : politique de rubriques ; `current` par défaut (réglage courant de chaque décision du
+  registre).
+- `--rubric <id>=<option>` : impose une option d'une décision (répétable). Décision ou option
+  inconnue : code 2.
+- `--db <chemin>` : base de contenu. Par défaut, `content/build/public.sqlite` du dépôt, quel que soit
+  le dossier courant. Un chemin relatif se lit depuis le dossier de l'appelant (`INIT_CWD` que pose
+  npm, sinon le dossier courant).
+- `--mass-number <n>` : la messe n seule. Sans elle, la messe que montre le plan ; toutes les messes si
+  le plan les laisse « au choix ». Une messe que le jour n'a pas : code 2.
+- `--structure` : en-tête et sources, sans les textes (et, avec `--json`, sections sans `text`).
+
+Les textes sont affichés tels que la composition les rend : jetons `$…` et `&…`, marques
+`⟦manquant …⟧`, lignes vides comprises. Rien n'est réécrit.
+
+Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »
+
+Blocs des décisions : une décision du registre que le jour consulte, dont les options divergent ce
+jour-là, et qui n'est pas `decided`, donne un bloc après l'en-tête (avec ou sans `--explain`) :
+« Décision à valider » (`provisional`) ou « Décision en attente » (`pending`). Le bloc dit la question,
+l'option prise (par la politique ou par `--rubric`) et son issue, l'issue de chaque autre option, les
+règles citées, les lignes de DO et l'entrée du registre. Le registre est lu tel qu'il est : aucun
+nombre n'y est figé. Une sortie qui cite le Code finit par la note : numéros de la traduction anglaise
+de l'aide de DO, « à vérifier ».
+
+Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 erreur d'usage (option, date, décision, numéro de
+messe) ; 3 base absente, illisible ou d'une autre version de schéma (`ContentDatabaseError`).
 
 ## Lancer
 
 ```
-npm start -w @vigilia/liturgy-cli -- --help
-npm start -w @vigilia/liturgy-cli -- day 2026-10-07
+npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain
+npm start -w @vigilia/liturgy-cli -- mass 2026-10-07
+npm start -w @vigilia/liturgy-cli -- mass 2023-05-18 --rubric papalCoronationAnniversary=may-18-with-impediments
 npx liturgy-cli --help
 ```
+
+La base publique doit exister (`npm run contenu:construire` à la racine). `npm run --silent start …`
+ôte l'en-tête de npm (utile avec `--json`).
 
 `npx liturgy-cli` marche après `npm install`, qui crée le lien vers `src/cli.ts`. Ce fichier commence
 par `#!/usr/bin/env -S node --experimental-strip-types …` : Node 22.14 exécute le TypeScript en
@@ -44,14 +88,22 @@ retirant les types. Sous Windows, npm lit cette ligne pour créer `liturgy-cli.c
 
 | Export | Rôle |
 |---|---|
-| `runCommandLine(args)` | Interprète les arguments, sans rien écrire. Rend `{ exitCode, stdout, stderr }`. |
+| `runCommandLine(args, environment)` | Interprète les arguments, sans rien écrire. Rend `{ exitCode, stdout, stderr }`. Pure : la base est ouverte par `environment.openEngineData(chemin ou null)`, puis fermée. |
+| `parseCommandLine(args)` | Lecture des arguments seule : commande, ou problèmes d'usage. |
 | `renderHelp()` | Texte de l'aide. |
-| `CLI_NAME`, `EXIT_CODES` | Nom de la commande, codes de sortie. |
+| `CLI_NAME`, `EXIT_CODES`, `CommandUsageError` | Nom de la commande, codes de sortie, erreur d'usage levée après l'ouverture (messe absente). |
+| `collectOpenDecisions`, `renderStepPhrase` | Décisions ouvertes d'une liste de décisions appliquées ; phrase d'une étape de l'explication. |
+| `COMPARED_YEARS`, `NOT_COMPARED_LINE` | Années comparées à DO (2020-2050), ligne des autres années. |
+
+L'hôte Node (`src/open-engine.ts` : `openEngineData`, `createNodeEnvironment`, `DEFAULT_DATABASE_PATH`)
+n'est pas exporté par `index.ts` : seul `cli.ts` l'importe (`node:sqlite`).
 
 ```ts
 import { runCommandLine } from '@vigilia/liturgy-cli';
 
-runCommandLine(['mass', '2026-10-07']).exitCode; // 1 jusqu'à la phase 2
+const result = runCommandLine(['day', '2026-10-07'], {
+  openEngineData: () => ({ data, texts, close: () => {} }),
+});
 ```
 
 ## Commandes de développement
@@ -62,8 +114,18 @@ npm run test -w @vigilia/liturgy-cli
 npm run test:contenu -w @vigilia/liturgy-cli
 ```
 
-`test` (`test/`) n'exige ni la base, ni le réseau, ni Perl. `test:contenu` (`test-content/`) exige la
-base publique `content/build/public.sqlite` (`npm run contenu:construire` à la racine) :
+`test` (`test/`) n'exige ni la base, ni le réseau, ni Perl :
+
+- ligne de commande sur un contenu en mémoire (`createMemoryCalendarData`, `createMemoryTextLookup` ;
+  fichiers fictifs, textes de remplissage) : aide, codes 0 à 3, blocs des décisions, ligne des années
+  non comparées, JSON, `cli.ts` lancé par Node (`command-line.test.ts`, `parse-arguments.test.ts`,
+  lot P16) ;
+- fuseaux horaires : `process.env.TZ` à `Pacific/Kiritimati`, `America/Los_Angeles`, `Europe/Paris`,
+  autour du 29 mars et du 25 octobre 2026 ; sorties égales à celles sous UTC (`time-zones.test.ts`,
+  ADR 0008, section 10.1).
+
+`test:contenu` (`test-content/`) exige la base publique `content/build/public.sqlite`
+(`npm run contenu:construire` à la racine) :
 
 - fichiers nommés par le code de Divinum Officium présents dans la base, clé des en-têtes
   (`special-files.test.ts`, lot P09) ;
@@ -79,7 +141,23 @@ base publique `content/build/public.sqlite` (`npm run contenu:construire` à la 
   « manquant » ; jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations` ;
   les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
 - jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
-  `color.*` (`color-days.test.ts`, lot P14).
+  `color.*` (`color-days.test.ts`, lot P14) ;
+- cas limites de l'ADR 0008, section 10.3 : sous `divinum-officium`, valeurs de DO notées en dur
+  (oracle du 10 décembre 2026, commit de DO `12159e7`, relevé le 11 décembre 2026) ; sous `current`,
+  l'issue du réglage courant quand elle s'en écarte ; décisions nommées consultées ; couronnement dans
+  les deux sens ; dimanches après la Pentecôte (`edge-cases.test.ts`, lot P16) ;
+- ligne de commande : chaque jour de 2026, `day --explain` et `mass --explain --structure` sans
+  paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier
+  (`command-line.test.ts`, lot P16).
 
 `npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
 `src`, `test` et `test-content`.
+
+## Limites (lot P16)
+
+- Pas d'option pour les noms du pape et de l'évêque (`popeName`, `bishopName`) ni pour le jour du
+  couronnement (`papalCoronation`) : ni le plan ni l'ADR ne les demandent. Sans eux, l'oraison du
+  couronnement dit « N. ». Les réglages existent dans le moteur (`EngineSettings`).
+- `createLiturgicalEngine` (ADR 0008, section 3.5) n'est pas écrit : la ligne de commande appelle
+  `computeLiturgicalDay`, `planMass` et `composeMass`.
+- Les titres viennent de `[Rank]` (ou `[Officium]`) du fichier gagnant, en latin, sans traduction.
