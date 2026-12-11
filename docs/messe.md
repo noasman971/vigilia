@@ -101,7 +101,9 @@ Deux points de décision :
 ## Préface
 
 Port de `prefatio` (`pr` l. 1088-1135), avec `Ordo/Prefationes.txt`. La clé est le nom de la section
-(`Adv` en 1960 renvoie à `Adv_` : la clé reste `Adv`, comme l'oracle). Premier cas vrai :
+(`Adv` en 1960 renvoie à `Adv_` : la clé reste `Adv`, comme l'oracle). Section absente de
+`Ordo/Prefationes` : clé `null` (DO rend un texte vide ; l'oracle, aucune clé), et l'explication dit
+« aucune (X absente) », jamais le nom seul (second tour de la relecture de P12). Premier cas vrai :
 
 1. Préface d'une mémoire (l. 1092-1105) : si ni la règle ni le commun n'en donnent, la première
    mémoire du jour dont la `[Rule]` a `Prefatio=X` ajoute sa ligne à la règle.
@@ -171,14 +173,32 @@ Evangelium »).
 ## Couronnement
 
 DO (`check_coronatio`, `Dir` l. 295-299 ; `oratio`, `pr` l. 249-255) : oraison pour le pape chaque
-18 mai, sans regarder le jour (même à l'Ascension), nom « N. ». Point de décision
-`papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n. 91, 363, 364, 449, 450) :
+18 mai (date écrite dans `check_coronatio`), sans regarder le jour (même à l'Ascension). Point de
+décision `papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n. 91, 363, 364, 449,
+450) :
 
 - `may-18-with-impediments` : 18 mai, omise aux messes des défunts et les jours des n° 1, 2, 3 et 8 du
   tableau n. 91, renvoyée au premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 (lecture a,
   ci-dessous ; au plus 7 jours examinés) ;
-- `configured` : date et nom lus dans les réglages (`papalCoronation`), même empêchement et renvoi ;
-  omise sans réglage.
+- `configured` : date lue dans les réglages (`papalCoronation`), même empêchement et renvoi ; omise
+  sans réglage.
+
+Nom du pape (relecture de P12, second tour). DO le lit dans son réglage « Pope » (`$pope` ;
+`web/www/missa/missa.setup` l. 2, défaut « Leone,Leo » ; `missa.dialog` l. 2 ; chargé par `missa.pl`
+l. 102-111, `loadsetup` puis `set_runtime_options`). `replaceNpb` (`pr` l. 814-831) le décline : le
+réglage donne l'ablatif (« Leone »), d'où « Leonem » dans l'oraison (`pr` l. 253, accusatif) et
+« Leone » au canon (« una cum fámulo tuo Papa nostro N.p », `Ordo/Ordo.txt` l. 216 ; `pr` l. 49).
+« N. » seulement si le réglage est vide. L'oracle (`liturgie:oracle`) tourne sans ce réglage : il rend
+« N. » (`tools/reference/README.md`, « Réglages de DO absents de l'oracle »). Vigilia prend le nom du
+réglage `papalCoronation` sous chaque option, comme le réglage « Pope » de DO (quelle que soit la date
+réglée) ; sans réglage, `null` (« N. »), comme l'oracle. Le défaut « Leone » de DO n'est pas repris :
+le nom du pape régnant est un réglage, pas une donnée du moteur (décision technique). Écart au rendu
+par défaut du site de DO, noté ici ; la clé comparée `coronatio` ne porte que « dite » ou « omise ».
+Reste au lot P13 (composition) : la forme du nom. Un seul `popeName` ne sert pas l'accusatif de
+l'oraison et l'ablatif du canon ; DO déduit l'un de l'autre par la dernière lettre (`[eo]$`), ce qui
+échoue sur un nom composé. Proposition : deux formes données par le réglage, sans déclinaison par le
+moteur (aucun texte latin produit) ; le Te igitur de la Vigile pascale (`Quad6-6r`, « Full text »)
+porte aussi « N.p » (voie de DO à relire, **non vérifié**).
 
 Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
 l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
@@ -190,12 +210,26 @@ pas de Ire classe. Deux lectures :
 - (b) premier jour suivant qui n'est pas de Ire classe (n. 363b) : non codée, recommandée au
   propriétaire ; elle deviendra une option si elle est retenue.
 
-Elles diffèrent quand le Triduum, Pâques ou la Pentecôte empêchent l'anniversaire : lendemain sous (a),
-après le dimanche in Albis ou après la Trinité sous (b). Aucun jour de 2020-2050 ne les sépare sous les
-réglages par défaut (`configured` sans date ; le 18 mai à l'Ascension donne le 19 sous les deux). Avec
-une date réglée au 20 avril, Pâques le 20 avril 2025 les sépare : 21 avril, lundi de Pâques (n° 10),
-sous (a) ; 28 avril, après le dimanche in Albis (n° 6), sous (b) (**vérifié** sur la base publique).
-Empêchement perpétuel (n. 363a : nouvelle date fixe) : à la charge du réglage, qui donne la date.
+Elles diffèrent dès qu'un jour qui suit l'empêchement est de Ire classe sans être aux n° 1, 2, 3 ou 8 :
+l'oraison va à ce jour sous (a), au premier jour suivant hors de la Ire classe sous (b). Aucun jour de
+2020-2050 ne les sépare sous les réglages par défaut (`configured` sans date ; le 18 mai à l'Ascension
+donne le 19 sous les deux). Avec une date réglée, en 2020-2050 (**vérifié** sur la base publique,
+numéros n. 91 du moteur) :
+
+- 20 avril, Pâques le 20 avril 2025 : (a) 21 avril, lundi de Pâques (n° 10) ; (b) 28 avril, après le
+  dimanche in Albis (n° 6) ;
+- 31 octobre, Christ-Roi (n° 3) en 2021, 2027 et 2032 : (a) 1er novembre, Toussaint (n° 11) ; (b)
+  3 novembre, après les Défunts (n° 8) ;
+- 23 juin 2028 et 28 juin 2030, Sacré-Cœur (n° 3) : (a) 24 juin (S. Jean-Baptiste) et 29 juin
+  (S. Pierre et S. Paul), n° 11 ; (b) 25 et 30 juin.
+
+Fenêtre de (b) : le renvoi peut aller jusqu'à 13 jours (**mesuré** sur tout le domaine du moteur,
+1583-4099, sous `current` et `divinum-officium`). Jeudi saint 22 mars 2035 ou 2046 (Pâques le 25) :
+4 avril, l'Annonciation et S. Joseph étant renvoyées aux lundi et mardi après le dimanche in Albis
+(n° 11). Plus longue suite de jours de Ire classe : 17 (du dimanche des Rameaux au mardi après le
+dimanche in Albis, par exemple en 1595). Si (b) est retenue : recherche vers l'avant sans fenêtre fixe,
+ou fenêtre d'au moins 13 jours. Empêchement perpétuel (n. 363a : nouvelle date fixe) : à la charge du
+réglage, qui donne la date.
 
 Le réglage refuse le 29 février : le Code ne dit pas où tombe l'anniversaire les années communes, et
 `configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, à poser au
@@ -250,6 +284,10 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
   avec les données de 1960 : office du samedi relu, borne du 6 janvier de la préface de Noël (non
   atteinte), « =…; » de la préface d’une mémoire (le plan ne garde que le nom ; la composition, lot
   P13, lira ce reste).
+- **Vérifié** aussi (second tour de la relecture de P12) : nom du pape du réglage sous chaque option
+  du couronnement, « N. » sans lui ; phrase de la préface quand sa section manque (« aucune ») ; tests
+  sans base, qui échouent sur le code d'avant. Jours qui séparent les lectures (a) et (b) du renvoi
+  (ci-dessus) et fenêtre de (b) : mesurés sur la base publique.
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
   jour du renvoi du couronnement (question ouverte, lecture a codée) ; tous les numéros du Code (à
   vérifier, Q-E1).

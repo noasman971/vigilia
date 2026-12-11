@@ -222,6 +222,13 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   `papalCoronation` refuse le 29 février ; phrases du Gloria et du Credo neutres (« dit », « omis »),
   justes quand le chant est omis ; tests sans base des branches sans cas en 2020-2050 ; délai de 30 s
   pour les tests Git de `content-builder` (dépassaient 5 s sous la charge).
+- Relecture du lot P12, second tour : le registre décrivait faux le nom du pape chez DO (« N. ») ; DO
+  le lit dans son réglage « Pope » (défaut « Leone », d'où « Leonem ») et l'oracle, qui tourne sans ce
+  réglage, rend « N. ». Le plan de la messe prend le nom du réglage `papalCoronation` sous chaque
+  option (« N. » sans lui). Jours où les deux lectures du renvoi diffèrent et fenêtre de la lecture
+  (b) corrigés (13 jours, mesurés). Explication de la préface : « aucune » quand la section manque à
+  `Ordo/Prefationes`. Journaux de mesure des lots P11 et P12 ajoutés à `docs/fidelite.md` et au README
+  de `tools/reference`.
 - Office de la Vierge le samedi : la section `[Rule]` lue par DO finit par un saut de ligne ;
   « ex C10… » y fait une ligne à part (`applySaturdayCommune`, lot P12 ; vu par la comparaison à
   l'oracle).

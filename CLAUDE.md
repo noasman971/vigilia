@@ -97,7 +97,12 @@ ligne) ; à confirmer par `gh pr checks 2`.
   codé, ou n. 363b, recommandé ; registre) ; 29 février refusé par le réglage ; clés `massChoice`,
   `rankLine`, `rule`, `commune` comparées (0 écart ; 968 écarts des réglages, tous attribués) ;
   tests sans base des branches sans cas en 2020-2050 (mutations relancées) ; phrases du Gloria et du
-  Credo neutres ; délai de 30 s des tests Git de `content-builder`.
+  Credo neutres ; délai de 30 s des tests Git de `content-builder`. Second tour corrigé le même jour :
+  nom du pape de DO décrit juste (réglage « Pope », défaut « Leone » ; l'oracle, sans réglage, rend
+  « N. ») ; nom du réglage `papalCoronation` sous chaque option, « N. » sans lui ; jours où les
+  lectures (a) et (b) du renvoi diffèrent (toute fête de Ire classe hors des n° 1, 2, 3, 8 après
+  l'empêchement) et fenêtre de (b) (13 jours, mesurée sur 1583-4099) ; phrase de la préface absente ;
+  journaux de mesure de P11 et P12 (`docs/fidelite.md`, README de `tools/reference`).
 - Reste : merge de la PR 1 ; P13 à P17, PR 2 et 3, tag `phase-2`. Questions au propriétaire : section
   « Décisions ouvertes » plus bas.
 
@@ -318,6 +323,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   2020-2050 (**mesuré** : mêmes empreintes, `tools/reference/README.md`). Une copie plus ancienne :
   `npm run contenu:sources` les ajoute. Les sorties
   contiennent des textes (propres) : jamais versionnées, jamais en artefact de CI.
+- **Réglages de l'utilisateur absents de l'oracle** : l'oracle n'appelle ni `loadsetup` ni
+  `set_runtime_options` (`missa.pl` l. 102-111) ; `$pope` et `$bishop` restent vides, et `replaceNpb`
+  rend « N. ». Le site de DO, avec `missa.setup` (`$pope='Leone,Leo'`), rend « Leonem » le 18 mai. Le
+  « N. » de l'oracle n'est donc pas le rendu par défaut de DO (`tools/reference/README.md`).
 - **Plateforme de référence de l'oracle** : `win32-x64` (empreintes de `liturgy-expected-counts.json`).
   Sous Linux (CI) : **pas testé**. Au premier passage du job « Liturgie » : procédure de l'ADR 0008,
   section 8.9 (`--compare-fingerprints`, `platformDependentDays`).
@@ -477,4 +486,5 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 
 Décisions techniques à prendre dans leur phase (déléguées) : outil de test de l'app (phase 3, ADR 0001),
 matrice Node 22.x en CI (optionnelle ; `.nvmrc` fixe 22.14.0), forme des variantes de repli (les 3 écarts
-non corrigés de `docs/fidelite.md` et les 26 clés masquées).
+non corrigés de `docs/fidelite.md` et les 26 clés masquées), forme du nom du pape et de l'évêque
+(oraison du couronnement à l'accusatif, canon à l'ablatif ; lot P13, `docs/messe.md`, « Couronnement »).

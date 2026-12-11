@@ -196,7 +196,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `createMassConditionContext(conditions, massNumber)`, `createMassInput(candidates, massNumber, data, decisions)` | Numéro de la messe comme sujet `missa` des conditions (« (si missa secunda) ») ; contexte de lecture de la messe n. |
 | `isGloriaSaid`, `isCredoSaid`, `selectPreface`, `selectCanonInserts`, `selectDismissal`, `selectLastGospel`, `selectCoronation` | Clés d'une messe depuis son formulaire, avec leurs points de décision. Types `CanonInserts`, `MassDismissal`, `LastGospel`, `MassCoronation`, `CoronationDay`. |
 | `PREFATIONES_FILE`, `hasPrefationesSection(data, section)`, `WINNER_COMMUNICANTES_KEY` | `Ordo/Prefationes` ; présence d'une section (sinon aucune clé, comme l'oracle) ; clé `winner:Communicantes` (Jeudi saint, messe du soir). |
-| `PapalCoronationSetting`, `ForcedWinner` | Réglage du couronnement (mois, jour, nom du pape ; 29 février refusé) ; gagnant imposé à l'occurrence (`office-ranks` de `massPrecedenceRanks`). |
+| `PapalCoronationSetting`, `ForcedWinner` | Réglage du couronnement (mois, jour, nom du pape ; 29 février refusé ; le nom sert sous chaque option, « N. » sans réglage) ; gagnant imposé à l'occurrence (`office-ranks` de `massPrecedenceRanks`). |
 | `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple

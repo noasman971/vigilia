@@ -1352,13 +1352,20 @@ ci-dessus, dans l'ordre de DO. Avec « Full text », Gloria et Credo restent cal
 rend) ; les autres clés sont nulles. Couronnement : point `papalCoronationAnniversary`, consulté
 seulement quand une option dit l'oraison (34 jours : chaque 18 mai, et le 19 mai 2023, 2034,
 2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour, nom du pape ; omise
-sans réglage ; 29 février refusé). Jour du renvoi d'un anniversaire empêché : lecture (a), n. 450 à
+sans réglage ; 29 février refusé). Nom du pape (second tour de la relecture de P12) : DO le lit dans
+son réglage « Pope » (`missa.setup` l. 2, défaut « Leone,Leo » ; `Mi` l. 102-111) et le décline
+(`replaceNpb`, `pr` l. 814-831 : « Leonem » dans l'oraison, « Leone » au canon) ; l'oracle tourne
+sans ce réglage et rend « N. ». Le plan prend le nom de `papalCoronation` sous chaque option, « N. »
+sans lui (le défaut « Leone » n'est pas repris ; écart noté dans [messe.md](../messe.md)) ; forme du
+nom : lot P13 (section 6.4). Jour du renvoi d'un anniversaire empêché : lecture (a), n. 450 à
 la lettre (premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8), seule codée ; lecture (b),
 n. 363b auquel n. 450 renvoie (premier jour suivant qui n'est pas de Ire classe), recommandée et
 soumise au propriétaire (relecture de P12 ; registre, `papalCoronationAnniversary`). Elles
-diffèrent au Triduum, à Pâques et à la Pentecôte ; aucun cas en 2020-2050 sous les réglages par
-défaut. Douze points de décision branchés et testés dans les deux sens ; nombres mesurés au
-registre. Clés `missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
+diffèrent dès qu'un jour qui suit l'empêchement est de Ire classe sans être aux n° 1, 2, 3 ou 8
+(Triduum et Pâques, Pentecôte, Christ-Roi un 31 octobre, Sacré-Cœur la veille d'une fête de Ire
+classe…) ; aucun cas en 2020-2050 sous les réglages par défaut. Sous (b), le renvoi peut aller
+jusqu'à 13 jours (mesuré sur 1583-4099 : Jeudi saint 22 mars 2035, renvoi au 4 avril). Douze
+points de décision branchés et testés dans les deux sens ; nombres mesurés au registre. Clés `missa.winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`,
 `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` actives, et depuis la relecture de P12 les
 quatre clés du formulaire (`massChoice`, `rankLine`, `rule`, `commune`, lues par la composition
 du lot P13) : 0 écart dans la passe de fidélité (11 592 messes, **vérifié**) ; passe des réglages :
@@ -1375,7 +1382,11 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 - Oraisons :
   - `papal_prayer` (`hc` l. 2361) ; `replaceNdot` garde « N. » ;
   - *sub unica*, `delconclusio` (`pr` l. 765) ;
-  - couronnement avant les commémoraisons ; Propagation.
+  - couronnement avant les commémoraisons ; Propagation ;
+  - nom du pape (oraison du couronnement, accusatif ; canon, ablatif, « N.p » de `Ordo/Ordo.txt`
+    l. 216) et de l'évêque (« N.b ») : DO lit ses réglages « Pope » et « Bishop » (`missa.setup`) et
+    les décline par `replaceNpb` (`pr` l. 49-50, 814-831) ; à régler au lot P13 (forme donnée par le
+    réglage ou déclinaison ; nom de l'évêque) ; l'oracle rend « N. » (réglages absents).
 - Effets d'`officestring` (section 5.3), aussi pour les commémoraisons.
 - `LectionesTemporum` (`pr` l. 943-975), Mandatum, « Full text ».
 - Commun pascal (test `/C[123]/` sur le fichier le plus externe) : office seulement.
@@ -2558,14 +2569,18 @@ Reste :
 - Lot P12 (10 décembre 2026), en plus des entrées déjà listées : (1) l'identification mécanique des
   fêtes listées du Credo (`credoSecondClassFeasts`, notes du registre ; seule S. Laurent change
   de réponse en 2020-2050) ; (2) pour `papalCoronationAnniversary` sous `configured`, la date et le
-  nom du pape à mettre dans les réglages (`papalCoronation` ; sans eux, l'oraison est omise) ;
+  nom du pape à mettre dans les réglages (`papalCoronation` ; sans eux, l'oraison est omise ; le nom
+  sert sous chaque option, « N. » sans lui, là où DO rend par défaut « Leonem ») ;
   (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
   dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
   `adventPreface` ; (4) relecture de P12 : jour du renvoi de l'oraison du couronnement empêchée,
   (a) n. 450 à la lettre (premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 ; seule codée) ou
   (b) n. 363b, auquel n. 450 renvoie (premier jour suivant qui n'est pas de Ire classe).
-  Recommandation : (b), à relire sur l'édition latine (Q-E1). Exemple : anniversaire le 20 avril,
-  Pâques le 20 avril (2025) : (a) le 21 avril, lundi de Pâques (n° 10), (b) le 28 avril, lundi
+  Elles diffèrent dès qu'un jour qui suit l'empêchement est de Ire classe sans être aux n° 1, 2, 3
+  ou 8 (second tour de la relecture : Christ-Roi le 31 octobre 2021, 2027, 2032, (a) 1er novembre,
+  (b) 3 novembre ; Sacré-Cœur le 23 juin 2028 et le 28 juin 2030) ; sous (b), jusqu'à 13 jours de
+  renvoi. Recommandation : (b), à relire sur l'édition latine (Q-E1). Exemple : anniversaire le
+  20 avril, Pâques le 20 avril (2025) : (a) le 21 avril, lundi de Pâques (n° 10), (b) le 28 avril, lundi
   après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur). Registre, notes de `papalCoronationAnniversary`.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.

@@ -225,6 +225,29 @@ Branches relevées sans effet sur les clés ni sur les 14 sections (relu dans le
   text ») : deux fonctions qui ne changent aucune variable ;
 - `$absolutio` (`Ultimaev`, l. 1285) : jamais posé par Divinum Officium.
 
+### Réglages de DO absents de l'oracle
+
+`missa.pl` charge les réglages de l'utilisateur (l. 102-111 : `loadsetup`, puis
+`set_runtime_options('general')` et `set_runtime_options('parameters')`). Sans réglage dans l'URL ni
+cookie, ce sont ceux de `web/www/missa/missa.setup`. L'oracle n'appelle ni `loadsetup` ni
+`set_runtime_options` : il pose lui-même les réglages `general` (version, langues, diocèse, messe
+votive : `set_global_options`, `liturgy-oracle.pl` l. 149-157), et laisse vides `$pope` et `$bishop`
+(relecture de P12, second tour). `replaceNpb` (`propers.pl`, l. 814-831) rend alors « N. » à la place
+du nom :
+
+- oraison du couronnement, le 18 mai (`propers.pl`, l. 253) : l'oracle rend « fámulum tuum N. » ; le
+  site de DO, avec le défaut de `missa.setup` (`$pope='Leone,Leo'`, l. 2), rend « fámulum tuum
+  Leonem » ;
+- canon (« N.p » et « N.b » de `Ordo/Ordo.txt`, l. 216 ; `propers.pl`, l. 49-50) : hors des sorties de
+  l'oracle (ordinaire).
+
+Le « N. » de l'oracle n'est donc pas le rendu par défaut de DO. Aucune clé comparée n'en dépend
+aujourd'hui (`coronatio` ne dit que « dite » ou « omise ») ; la comparaison des propres (lot P13) lira
+« N. » dans `[Oratio]` du 18 mai. Le moteur rend « N. » sans le réglage `papalCoronation`, comme
+l'oracle : la passe de fidélité, sans réglage, compare donc le même rendu (`docs/messe.md`,
+« Couronnement »). `$solemn` ne vient pas de `missa.setup` mais de l'URL
+(`missa.pl` l. 137) : 0 sans elle, comme dans l'oracle.
+
 ### Copie partielle de Divinum Officium
 
 L'oracle tourne sur la copie de `npm run contenu:sources` : seulement les dossiers de
@@ -509,6 +532,21 @@ les nombres mesurés (ADR 0008, section 8.9). Première exécution : **pas test�
   `holyNameSundayJanuary5Commemoration` 5, `saturdayJanuary12Office` 4 (4 attribués),
   `christmasOctaveSundayCommemoration` 12, `lordsFeastsList` 0, `ascensionVigilMassRank` 0,
   `annunciationAndJosephAfterEaster` 8, `missionSundayCollect` 31 ; `--check` : code 0.
+- Lot P11 : `horas.laudesCommemorations` et `missa.commemorations` actives (numéros de messe de
+  l'oracle) : 11 323 jours et 11 592 messes identiques, 0 écart dans la passe de fidélité ; Laudes
+  7 903 / 3 286 / 134 jours (aucune, une, deux mémoires) ; passe des réglages : 38 écarts attribués,
+  dont 34 à la messe (`missionSundayCollect` 26, `rogationsGreaterLitanies` 8) ; `decisionDisagreements` :
+  `missionSundayCollect` 31, `rogationsGreaterLitanies` 8, les quatre autres décisions du lot 0 ;
+  `--check` : code 0. Relecture (deux tours) : mêmes nombres, code 0.
+- Lot P12 : numéros de messe calculés, emprunt retiré ; `missa.winner`, `gloria`, `credo`,
+  `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`
+  actives, puis à la relecture `massChoice`, `rankLine`, `rule`, `commune` : 11 592 messes
+  identiques pour chacune, 0 écart dans la passe de fidélité ; passe des réglages : 953 écarts, puis
+  968, tous attribués ; `decisionDisagreements` des décisions de la messe : `docs/fidelite.md`,
+  « Lot P12 » ; avertissement attendu sur `firstClassFeastOnSundayPreface` (4 jours de plus sous
+  `current`, premier le 24 décembre 2023) ; `--check` : code 0. Second tour de la relecture
+  (11 décembre 2026) : oracle repris du cache, `--check` : code 0, mêmes nombres, 11,1 s de
+  comparaison.
 
 Sous Linux : **pas testé** (premier passage du job « Liturgie »).
 
