@@ -396,8 +396,14 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`,
    `coronatio` et `commemorations` ; depuis sa relecture, le formulaire de chaque messe :
    `massChoice` (nom de la messe), `rankLine`, `rule` (lignes jugées pour la messe n), `commune`,
-   que la composition (lot P13) lira. Les décisions du jour (occurrence, `massPrecedenceRanks`,
-   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe.
+   que la composition (lot P13) lit. Les décisions du jour (occurrence, `massPrecedenceRanks`,
+   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Depuis le lot
+   P13, les propres de chaque messe passent par `composeMass`, sur les textes de la base comparée
+   (`createTextLookup`) ; le plan du jour est gardé pour composer ses messes ; une messe « Full text »
+   rend `null` pour chaque section, comme l'oracle. Depuis le second tour de la relecture de P13,
+   `composeMass` rend aussi les traces des décisions de la composition (`VigiliaComposedMass` :
+   `secretPostcommunionCommemorations`, et les confirmations relues par la composition), jointes à
+   celles de la messe : sans elles, une option de cette décision donnerait des écarts inexpliqués.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

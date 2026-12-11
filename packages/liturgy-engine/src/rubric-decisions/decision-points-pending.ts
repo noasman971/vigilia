@@ -24,8 +24,6 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
   'dayColorSource',
   'sacredHeartColor',
   'dedicationFeasts',
-  // Textes : lot P13.
-  'nonRubrica1960Condition',
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);

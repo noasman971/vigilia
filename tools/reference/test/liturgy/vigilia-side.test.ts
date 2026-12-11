@@ -45,7 +45,10 @@ function createCountingSide(): { side: VigiliaSide; calls: string[] } {
     },
     composeMass: () => {
       calls.push('composeMass');
-      return { Introitus: 'Textus.  \n\n', Lectio: null };
+      return {
+        texts: { Introitus: 'Textus.  \n\n', Lectio: null },
+        appliedDecisions: [createTrace('composita')],
+      };
     },
   };
   return { side, calls };
@@ -74,6 +77,8 @@ describe('collectVigiliaValues', () => {
       new Set<KeyFamily>(['missa.propers.Introitus', 'missa.propers.Lectio']),
     );
     expect(calls).toEqual(['planMass', 'composeMass']);
+    // Décisions de la composition (relecture de P13, second tour) : jointes à celles du plan.
+    expect(propers.appliedDecisions.map((trace) => trace.decisionId)).toEqual(['composita']);
     expect(propers.values.get('2030-01-01|missa:1|propers.Introitus')?.value).toBe('Textus.\n');
     expect(propers.values.get('2030-01-01|missa:1|propers.Lectio')?.value).toBeNull();
   });

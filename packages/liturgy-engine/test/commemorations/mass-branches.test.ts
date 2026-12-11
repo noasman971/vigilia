@@ -5,11 +5,16 @@
 // laudes-branches.test.ts) ou gardé (octave de Noël, quatre vigiles de 1960) ; règles « no commemoratio »
 // et « omit … commemoratio » ; temporal de rang 2 à 4 admis sous la Ire classe ; férie de rang 1.5
 // refusée ; limite d'une férie de rang 4 ; grandes litanies déjà incluses. Titres et sections de
-// remplissage, aucun texte liturgique.
+// remplissage, aucun texte liturgique. Ligne T17 du 20 octobre un dimanche (`Sancti/../Commune/Propaganda`,
+// code 2) admise sous l'option do, avant le texte inclus de `Tempora/10-DUP` (correction de P11 au lot P13).
 import { describe, expect, it } from 'vitest';
+import { computeMassCommemorations } from '../../src/commemorations/mass-commemorations.ts';
+import { computeDayInDomain } from '../../src/compute-day.ts';
+import { parseCivilDate } from '../../src/dates/civil-date.ts';
+import { createDecisionContext, createTestCalendarData } from '../support/calendar-data.ts';
 import type { TestCalendarInput, TestHeader } from '../support/calendar-data.ts';
 import { commemoratedHeaders, computeTestCommemorations } from '../support/commemorations.ts';
-import { describeDayDecision, officeHeaders } from '../support/liturgical-day.ts';
+import { CLASS_COMMENT, describeDayDecision, officeHeaders } from '../support/liturgical-day.ts';
 
 const FERIA = officeHeaders('Tempora/Pent06-2', 'Feria;;Feria;;1');
 const THIRD_CLASS = 'Festum fictum;;Duplex;;3;;vide C4';
@@ -62,6 +67,30 @@ describe('insertion (pr l. 293-333)', () => {
     expect(fidelity.said).toEqual(['pro-fidei-propagatione']);
     const current = computeTestCommemorations('2025-10-19', input, { ...MISSA, policy: 'current' });
     expect(current.said).toEqual([]);
+  });
+
+  it('20 octobre un dimanche, option do : Sancti/../Commune/Propaganda (T17, code 2) admise ; rien sous sub-unica', () => {
+    const headers: TestHeader[] = [
+      ...officeHeaders('Tempora/Pent22-0', 'Dominica XXII;;Semiduplex;;5'),
+      { domain: 'missa', file: 'Commune/Propaganda', section: 'Rank', text: 'Pro Fide ficta;;Duplex;;5' },
+      { domain: 'missa', file: 'Commune/Propaganda', section: 'Oratio', text: 'Oratio' },
+      embedded('Tempora/10-DUP'),
+    ];
+    const data = createTestCalendarData({ headers, comment: CLASS_COMMENT });
+    const compute = (policy: 'divinum-officium' | 'current') => {
+      const context = createDecisionContext(policy);
+      const day = computeDayInDomain(parseCivilDate('2024-10-20'), 'missa', data, context);
+      const said = computeMassCommemorations(day, 1, data, context);
+      return {
+        list: day.precedence.commemorations,
+        said: said.map(({ id, file, origin }) => [id, file, origin]),
+      };
+    };
+    expect(compute('divinum-officium')).toEqual({
+      list: ['Sancti/../Commune/Propaganda'],
+      said: [['pro-fidei-propagatione', 'Sancti/../Commune/Propaganda', 'commemorated-office']],
+    });
+    expect(compute('current')).toEqual({ list: [], said: [] });
   });
 });
 

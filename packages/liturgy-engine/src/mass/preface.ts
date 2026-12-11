@@ -56,9 +56,11 @@ export function hasPrefationesSection(data: CalendarData, section: string): bool
 
 /**
  * Préface d'une mémoire (l. 1092-1105) : si ni la règle ni le commun n'en donnent, la première mémoire
- * du jour dont la [Rule] (`setupstring`) a `Prefatio=X` ; ligne ajoutée à la règle, ou `null`.
+ * du jour dont la [Rule] (`setupstring`) a `Prefatio=X` ; ligne ajoutée à la règle, ou `null`. Lue aussi
+ * par la composition (texte `*…*` de `Prefatio=X=texte;`, lot P13).
+ * @param formulary Formulaire de la messe.
  */
-function findCommemorationPreface(formulary: MassFormulary): string | null {
+export function findCommemorationPreface(formulary: MassFormulary): string | null {
   const { rule, communeRule, input } = formulary;
   if (/Prefatio=/i.test(rule.text) || /Prefatio/i.test(communeRule.text)) return null;
   for (const file of formulary.commemorations) {

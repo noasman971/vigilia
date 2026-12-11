@@ -291,6 +291,13 @@ const COMMEMORATION_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'commemorations.mass-oration-list': {
+    summary: 'Messe {mass}, {oration} : mémoires {list}.',
+    citations: cr('480', '505'),
+    doSource: [{ file: 'pr', lines: 'l. 286-344, 379-410, 511-565' }],
+    isDoOnly: false,
+    decisionIds: ['secretPostcommunionCommemorations'],
+  },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
@@ -441,6 +448,24 @@ const MASS_RULES = {
     doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255, 814-831')],
     isDoOnly: false,
     decisionIds: ['papalCoronationAnniversary'],
+  },
+  'mass.coronation-mission-sunday': {
+    summary: 'Messe {mass} : oraison du couronnement un dimanche des Missions, {propagation}.',
+    citations: cr('444', '445', '449', '453'),
+    doSource: [pr('l. 236-255, 311-324')],
+    isDoOnly: false,
+    decisionIds: ['coronationOnMissionSunday'],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
+/** Lecture des textes (lot P13 ; `docs/messe.md`, « Composition des propres »). */
+const TEXT_RULES = {
+  'texts.non-rubrica-1960': {
+    summary: 'Variante « {condition} » : condition {truth} sous les rubriques de 1960.',
+    citations: [],
+    doSource: [{ file: 'SS', lines: 'l. 255-303' }],
+    isDoOnly: true,
+    decisionIds: ['nonRubrica1960Condition'],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
@@ -700,6 +725,7 @@ export const RULE_CATALOGUE = {
   ...TRANSFER_RULES,
   ...CALENDAR_RULES,
   ...MASS_RULES,
+  ...TEXT_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

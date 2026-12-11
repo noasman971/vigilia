@@ -14,6 +14,7 @@
  * `<fichier>#Vigilia`.
  */
 import type { FileId } from '@vigilia/content-schema';
+import { normalizeFileId } from '../data/domain-fallback.ts';
 
 /** Grandes litanies (texte inclus de `Sancti/04-25` à la messe ; CR n. 80-81). */
 export const LITANIAE_MAJORES_ID = 'litaniae-majores';
@@ -70,11 +71,12 @@ export function normalizeCommemoratedFile(file: FileId): string {
 }
 
 /**
- * Identifiant d'un fichier commémoré.
+ * Identifiant d'un fichier commémoré (sans « dossier/../ » : `Sancti/../Commune/Propaganda` est la
+ * Propagation de la foi).
  * @param file Fichier de la liste.
  */
 export function identifyCommemoratedOffice(file: FileId): string {
-  const normalized = normalizeCommemoratedFile(file);
+  const normalized = normalizeCommemoratedFile(normalizeFileId(file));
   return FILE_ALIASES[normalized] ?? normalized;
 }
 

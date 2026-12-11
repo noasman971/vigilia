@@ -14,7 +14,7 @@
 import type { CalendarData, FileId } from '@vigilia/content-schema';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import type { Commemoration } from '../commemorations/commemoration.ts';
-import { computeMassCommemorations } from '../commemorations/mass-commemorations.ts';
+import { computeMassCommemorations, type PropagationForm } from '../commemorations/mass-commemorations.ts';
 import { computeDayInDomain, type DayInDomain } from '../compute-day.ts';
 import { computeDayOfWeek, formatCivilDate, type CivilDate, type DayOfWeek } from '../dates/civil-date.ts';
 import { computeTemporalKey } from '../dates/liturgical-week.ts';
@@ -38,6 +38,7 @@ import { isCredoSaid } from './credo.ts';
 import { selectDismissal, selectLastGospel, type LastGospel, type MassDismissal } from './dismissal.ts';
 import { isGloriaSaid } from './gloria.ts';
 import { createMassInput } from './mass-condition-context.ts';
+import { decidePropagationForm } from './mission-sunday-coronation.ts';
 import {
   isFullTextMass,
   listMassChoices,
@@ -74,6 +75,12 @@ export type PlannedMass = {
   readonly dismissal: MassDismissal | null;
   readonly lastGospel: LastGospel | null;
   readonly coronation: MassCoronation | null;
+  /**
+   * Oraison de la Propagation de la foi un dimanche des Missions : forme retenue (`missionSundayCollect`,
+   * puis `coronationOnMissionSunday` si l'oraison du couronnement est dite), ou `null` un autre jour.
+   */
+  readonly propagation: PropagationForm | null;
+  /** Mémoires de la collecte (lot P11) ; la secrète et la postcommunion se composent à part (P13). */
   readonly commemorations: readonly Commemoration[];
   readonly explanation: MassExplanation;
 };
@@ -155,18 +162,25 @@ const FULL_TEXT_KEYS = {
   hancIgitur: null,
   dismissal: null,
   lastGospel: null,
+  propagation: null,
   commemorations: [],
 } as const;
 
-/** Clés de l'Ordo après le Credo (`read_mass_keys` de l'oracle : mémoires, préface, canon, renvoi). */
-function planOrdoKeys(day: DayInDomain, formulary: MassFormulary) {
+/**
+ * Clés de l'Ordo après le Credo (`read_mass_keys` de l'oracle : mémoires, préface, canon, renvoi). La
+ * forme de la Propagation se décide avant les mémoires, avec l'oraison du couronnement.
+ */
+function planOrdoKeys(day: DayInDomain, formulary: MassFormulary, coronation: MassCoronation | null) {
   const lastGospel = selectLastGospel(formulary);
-  const { input } = formulary;
-  const commemorations = computeMassCommemorations(day, formulary.massNumber, input.data, input.decisions);
+  const { input, massNumber } = formulary;
+  const propagation = decidePropagationForm(day, formulary, coronation);
+  const options = { propagation };
+  const commemorations = computeMassCommemorations(day, massNumber, input.data, input.decisions, options);
   const preface = selectPreface(formulary);
   const { communicantes, hancIgitur } = selectCanonInserts(formulary);
   return {
     lastGospel,
+    propagation,
     commemorations,
     preface,
     communicantes,
@@ -192,7 +206,7 @@ function planOneMass(
       file: formulary.file ?? '',
     });
   }
-  const keys = isFullText ? FULL_TEXT_KEYS : planOrdoKeys(day, formulary);
+  const keys = isFullText ? FULL_TEXT_KEYS : planOrdoKeys(day, formulary, coronation);
   const { massNumber, file, rankLine, rule, commune, communeRule, isRequiem } = formulary;
   const explanation = describeExplanation(formulary.input.decisions.recorder);
   const base = { massNumber, choice, file, rankLine, rule, commune, communeRule, isRequiem };

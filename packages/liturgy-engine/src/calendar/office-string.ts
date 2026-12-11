@@ -99,8 +99,12 @@ export function readOfficeHeaders(
   };
 }
 
-/** Fichiers à semaine du mois (`SS` l. 872-873) : `Pent…` et `Epi…` du temporal, sauf `Pent01` à `Pent05`. */
-function usesMonthWeek(file: FileId): boolean {
+/**
+ * Fichiers à semaine du mois (`SS` l. 872-873) : `Pent…` et `Epi…` du temporal, sauf `Pent01` à `Pent05`.
+ * Partagé avec la lecture des textes (lot P13).
+ * @param file Fichier, normalisé.
+ */
+export function usesMonthWeek(file: FileId): boolean {
   return /^Tempora[^/]*\/(?:Pent|Epi)/.test(file) && !/^Tempora[^/]*\/Pent0[1-5]/.test(file);
 }
 

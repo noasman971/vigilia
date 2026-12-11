@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 55 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 57 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -727,8 +727,8 @@ export const RUBRIC_DECISIONS = [
     doSource: [{ file: 'hc', lines: 'l. 516-548' }],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1018,6 +1018,44 @@ export const RUBRIC_DECISIONS = [
     status: { state: 'provisional', option: 'configured' },
   },
   {
+    id: 'coronationOnMissionSunday',
+    kind: 'latent',
+    phase: 2,
+    group: 'commemorations',
+    question:
+      "Anniversaire du couronnement un dimanche des Missions, sous l'option sub-unica de missionSundayCollect : deux oraisons à joindre sub unica (n. 449 et 453). Laquelle garder, et que devient l'autre ?",
+    rules: [
+      { source: 'CR', number: '444' },
+      { source: 'CR', number: '445' },
+      { source: 'CR', number: '449' },
+      { source: 'CR', number: '453' },
+    ],
+    options: {
+      do: { label: 'Oraison du pape jointe, Propagation dite en mémoire (forme de DO)', rules: [] },
+      'coronation-only': {
+        label: 'Oraison du pape jointe, Propagation omise',
+        rules: [
+          { source: 'CR', number: '444' },
+          { source: 'CR', number: '445' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Une seule oraison jointe sous la conclusion de celle de la messe (n. 445) ; s'il y en a plusieurs, une seule est gardée selon l'ordre de n. 444, les autres omises. Le c) de n. 444 cite n. 449 avant n. 453, sans dire si cet ordre départage (à vérifier).",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'pr', lines: 'l. 236-255, 311-324' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 0,
+      note: "Consultée seulement si l'oraison du couronnement est dite un dimanche des Missions sous sub-unica : un jour réglé du 18 au 24 octobre (option configured). Aucun cas en 2020-2050 : le 18 mai de DO n'est jamais un dimanche des Missions, et l'option configured omet l'oraison sans réglage.",
+    },
+    disagreesOn: { kind: 'dates', dates: [], note: 'Latente : aucun jour en 2020-2050.' },
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
     id: 'commemorationOrder',
     kind: 'disagreement',
     phase: 2,
@@ -1045,8 +1083,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1118,8 +1156,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 69,
-      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
+      expectedCount: 73,
+      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins ; 73 depuis le lot P13 (20 octobre un dimanche, Commune/Propaganda admise). Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
     },
     disagreesOn: {
       kind: 'measured',
@@ -1128,6 +1166,50 @@ export const RUBRIC_DECISIONS = [
     },
     examples: [],
     status: { state: 'provisional', option: 'first-by-order' },
+  },
+  {
+    id: 'secretPostcommunionCommemorations',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'commemorations',
+    question:
+      "Secrète et postcommunion : quand une mémoire de la collecte n'a pas de texte pour cette oraison, faut-il dire une autre mémoire à sa place (DO), ou les mêmes mémoires qu'à la collecte ?",
+    rules: [
+      { source: 'CR', number: '480' },
+      { source: 'CR', number: '505' },
+    ],
+    options: {
+      do: {
+        label:
+          'Liste refaite pour chaque oraison : mémoire sans texte passée, une autre peut prendre sa place',
+        rules: [],
+      },
+      'same-as-collect': {
+        label: "Mêmes mémoires qu'à la collecte, texte absent marqué absent",
+        rules: [
+          { source: 'CR', number: '480' },
+          { source: 'CR', number: '505' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Autant de secrètes et de postcommunions que de collectes, dans le même ordre (n. 480, 505). Le Code ne prévoit pas une mémoire sans secrète ni postcommunion : le cas vient d'un texte que DO ne trouve pas (commun pascal Commune/C4p ou C5p, absent).",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'pr', lines: 'l. 286-344, 379-410, 511-565' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 4,
+      note: "Consultée quand la liste de la secrète ou de la postcommunion diffère de celle de la collecte (relecture de P13, second tour) : 4 jours en 2020-2050, messe 1, sous les trois politiques (mesuré, test avec base), ceux de disagreesOn. Hors de cette fenêtre, en plus : le 10 mai 1961, 1972, 2051 et 2056 (Pâques le 2 avril, vigile de l'Ascension), où une autre mémoire prend la place.",
+    },
+    disagreesOn: {
+      kind: 'dates',
+      dates: ['2020-05-20', '2023-05-17', '2034-05-17', '2045-05-17'],
+      note: "Mesuré (relecture de P13, second tour) : vigile de l'Ascension un 20 mai (S. Bernardin, Sancti/05-20) ou un 17 mai (S. Pascal Baylon, Sancti/05-17), communs C5 sans secrète ni postcommunion propres. DO ne dit aucune mémoire à la secrète ni à la postcommunion ; same-as-collect dit celle de la collecte, texte marqué absent.",
+    },
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'credoSecondClassFeasts',
@@ -1729,7 +1811,11 @@ export const RUBRIC_DECISIONS = [
     readingIsExplicit: false,
     writtenRubricsOption: null,
     doSource: [{ file: 'SS', lines: 'conditions (vero, sequitur)' }],
-    appliesOn: { kind: 'measured', expectedCount: null, note: '10 clés de textes.' },
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: "10 clés de textes (missa Tempora/Pasc5-3 et Pasc5-3t). Mesuré (relecture de P13) : 31 jours en 2020-2050, chaque vigile de l'Ascension : la liste des mémoires de la messe lit [Commemoratio Oratio] du gagnant (Tempora/Pasc5-3) et trace la décision au plan de la messe. La composition ne lit aucune des 10 clés (0 jour).",
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },

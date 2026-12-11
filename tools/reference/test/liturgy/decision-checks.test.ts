@@ -241,6 +241,16 @@ const P12_DECISION_POINTS = [
   'massNumbersShown',
 ] as const;
 
+/**
+ * Points de décision écrits au lot P13 : conditions des textes (confirmation, `disagreesOn` nul) ; à la
+ * relecture, second tour, deux latents (`disagreesOn` vide en 2020-2050).
+ */
+const P13_DECISION_POINTS = [
+  'nonRubrica1960Condition',
+  'coronationOnMissionSunday',
+  'secretPostcommunionCommemorations',
+] as const;
+
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
 const P10_DECISION_POINTS = [
   'holyNameSundayJanuary5Commemoration',
@@ -255,11 +265,17 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 à P12, trente-huit points de décision écrits : 3 des 39 à disagreesOn non nul restent non mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(55);
+  it('57 décisions ; aux lots P09 à P13, quarante et un points de décision écrits : 3 des 41 à disagreesOn non nul restent non mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(57);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
-      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS, ...P12_DECISION_POINTS].sort(),
+      [
+        ...P09_DECISION_POINTS,
+        ...P10_DECISION_POINTS,
+        ...P11_DECISION_POINTS,
+        ...P12_DECISION_POINTS,
+        ...P13_DECISION_POINTS,
+      ].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
     expect(Object.keys(measurement.counts).sort()).toEqual(
@@ -269,6 +285,7 @@ describe('registre du moteur vu par la comparaison', () => {
         'christmasOctaveSundayCommemoration',
         'commemorationCountLowerClasses',
         'commemorationOrder',
+        'coronationOnMissionSunday',
         'holyNameSundayJanuary5Commemoration',
         'lordsFeastsList',
         'massCommemorationLimitChoice',
@@ -276,6 +293,7 @@ describe('registre du moteur vu par la comparaison', () => {
         'rogationsGreaterLitanies',
         'saturdayJanuary12Office',
         'seasonCommemoration',
+        'secretPostcommunionCommemorations',
         ...P12_DECISION_POINTS,
       ].sort(),
     );

@@ -246,4 +246,24 @@ export { isCredoSaid } from './mass/credo.ts';
 export { selectCoronation } from './mass/coronation.ts';
 export type { CoronationDay, MassCoronation } from './mass/coronation.ts';
 export type { ForcedWinner } from './precedence/occurrence.ts';
-export type { PapalCoronationSetting } from './settings.ts';
+export type { LatinNameForms, PapalCoronationSetting, PopeNameForms } from './settings.ts';
+// Composition des propres (lot P13).
+export { composeMass, PROPER_SECTIONS } from './mass/compose-mass.ts';
+export type { ComposedMass, ComposedSection, ProperSection } from './mass/compose-mass.ts';
+export {
+  findTextReadingDomain,
+  openOfficeFile,
+  readOfficeSection,
+  readSection,
+} from './text/text-resolution.ts';
+export type { OfficeFile, TextReader, TextSource } from './text/text-resolution.ts';
+export {
+  computeDayNameForCondition,
+  computeTempusId,
+  createTextConditionContext,
+  evaluateTextCondition,
+  selectTextVariant,
+} from './text/text-conditions.ts';
+export type { TextDay } from './text/text-conditions.ts';
+export { describeMissingTarget, expandKeptReferences } from './text/kept-references.ts';
+export type { ReferenceReader, ReferenceTarget } from './text/kept-references.ts';
