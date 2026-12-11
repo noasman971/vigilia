@@ -115,7 +115,7 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 | Jours T28 × S28 (férie et commémoraison) | 568 : DO prend le temporal 432 fois, le sanctoral 136 fois, selon le fichier |
 | Couleurs de DO, 2020-2050 | Office (Laudes) : `black` 4 600, `blue` 766, `red` 1 664, `green` 1 983, `purple` 2 186, `deeppink` 62, `grey` 62. Messe 1 : `black` 4 657, `blue` 713, `red` 1 664, `green` 1 980, `purple` 2 185, `deeppink` 62, `grey` 62 |
 | Couleur de l'office contre celle de la messe chez DO | Chacune vient du titre du gagnant de son domaine (`Main` l. 26-58) ; la couleur du jour de DO (ordo) est celle de l'office (`horas/kalendar/ordo.pl` l. 22-31). Après la correspondance de la section 6.5, elles diffèrent 4 jours : 2049-03-09 (office violet, messe blanche) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche, coquille « Epiiphaniam » de `missa/Latin/Tempora/Epi4-1.txt` l. 2) |
-| Couleur par lecture littérale des rubriques | Couleur de l'office : diffère de DO 15 jours, lundi (`Pasc5-1r`, 8) et mardi (`Pasc5-2`, 7) des Rogations (DO : violet ; rubriques : blanc à l'office, violet à la messe) |
+| Couleur par lecture littérale des rubriques | Couleur de l'office : diffère de DO 15 jours, lundi (`Pasc5-1r`, 8) et mardi (`Pasc5-2`, 7) des Rogations (DO : violet ; rubriques : blanc à l'office, violet à la messe). **Corrigé au lot P14 et à sa relecture** (section 6.5 ; politique `written-rubrics`, 2020-2050) : 108 offices, Rogations 15 (`dayColorSource`), Jeudi et Vendredi saints 62 (`triduumOfficeColor` : violet), vigile de la Pentecôte 31 (`pentecostVigilOfficeColor` : blanc avant la messe) ; 170 avec les dimanches *Gaudete* et *Lætare* (62, `roseVestments` : violet, rose permis). La mesure du 4 décembre ne lisait que les Rogations |
 | Messes de DO | Renvoi : `Ite` 11 251, alleluia 217, `Requiescant` 93, `Benedicamus` 31. Communicantes : `C-common1962` 10 724, `C-Nat1962` 310, `C-Pent1962` 279, `C-Pasc1962` 217, `C-Epi1962` 31, `C-Asc1962` 31. Hanc igitur propre : 465 |
 | En-têtes lus par le calendrier | **Corrigé au lot P05** (section 4.3) : 6 131 variantes, 282 565 caractères (`[Rank]`, `[Rule]`, `[Officium]`, `[Name]` de `Tempora`, `Sancti`, `Commune` sans les propres locaux, deux domaines, base d'après P04). La mesure du 4 décembre, « 6 146 lignes, 284 223 caractères », ne se reproduit sur aucune base (phase 0 : 6 303 variantes, 289 657 caractères ; phase 1 : 6 131, 283 083) |
 | ESLint `max-lines-per-function` à 40 | `packages/*/src` et `tools/*/src` : 0 dépassement. Dossiers de test : 30 |
@@ -1395,10 +1395,16 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
   comparées (DO n'en a pas). Office : `LiturgicalDay.color` ; messe : `PlannedMass.color`.
 - Ce que fait DO : une couleur par page, tirée du titre du gagnant de ce domaine (`Main` l. 26-58). Sa
   couleur du jour (ordo) est celle du gagnant de l'office (`horas/kalendar/ordo.pl` l. 22-31).
-- Option `do` de `dayColorSource` : couleur du jour = couleur de l'office ; couleur de chaque messe
-  d'après son gagnant ; pas de parties. Le point de décision n'est consulté que là où ses options
-  diffèrent (108 jours, office ou messe) ; ailleurs, la règle écrite et DO s'accordent (mesuré).
-  Option `do` de `roseVestments` : rose les 62 jours où DO met `deeppink`.
+- Option `do` partout (politique `divinum-officium`) : une couleur par domaine, celle que DO tire du
+  titre du gagnant, sans parties ; la couleur du jour de DO est celle de l'office. Elle passe par
+  l'option `do` de quatre entrées : `dayColorSource` (office des Rogations, parties des messes des
+  Rameaux, du Vendredi saint et de la vigile pascale), `triduumOfficeColor`,
+  `pentecostVigilOfficeColor` et `easterVigilMassColor`. `dayColorSource` à `do`, seule, ne la
+  donne pas : l'office des Jeudi et Vendredi saints et celui de la vigile de la Pentecôte (blanc, avec
+  deux parties, sous `white-until-mass`) suivent leur entrée (seconde relecture de P14). Chaque point
+  de décision n'est consulté que là où ses options diffèrent (`dayColorSource` : 108 jours, office ou
+  messe) ; ailleurs, la règle écrite et DO s'accordent (mesuré). Option `do` de `roseVestments` : rose
+  les 62 jours où DO met `deeppink`.
 - Huit points de décision (relecture de P14 : trois lectures que le lot avait mises dans
   `dayColorSource` ont leur entrée, et la Trinité et la Fête-Dieu la leur) :
   - `dayColorSource` = `office-and-mass` (provisoire) : office des Rogations blanc (15 jours,
@@ -1412,9 +1418,13 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
     couleur unique ;
   - `roseVestments` = `violet-or-rose` (provisoire) : « violet ou rose » les 62 jours, à l'office et
     à la messe (`color` violet, `permittedColor` rose) ;
-  - `sacredHeartColor` (confirmation, blanc), `dedicationFeasts` (blanc sous les deux options) et
-    `trinityAndCorpusChristiColor` (question ouverte, blanc sous les deux options) : seule la règle
-    citée change, jamais la couleur.
+  - `dedicationFeasts`, `trinityAndCorpusChristiColor` et `sacredHeartColor` (les deux dernières :
+    questions ouvertes) : blanc sous les deux options ; seule la règle citée change, jamais la
+    couleur. Leur option `do` suit la marque « Festum Domini » de la `[Rule]` du domaine : n. 120a
+    si la fête est marquée, sinon la règle propre à DO. `sacredHeartColor`, confirmation au lot P14,
+    est un désaccord depuis la seconde relecture : DO ne marque que l'office du Sacré-Cœur, et sa
+    messe citait n. 120a sans décision. N. 120a n'est cité sans décision que pour les fêtes marquées
+    dans les deux domaines (`08-06`, `10-DUr`, table des exceptions).
 - Les écarts avec DO qui viennent de ces réglages sont attribués à leur décision (section 7.5) :
   tous l'ont été (`docs/calendrier.md`, mesure de la couleur).
 - Clés comparées, toutes deux bloquantes : `color` (office, domaine `horas`) et `mass.<n>.color`
@@ -1521,10 +1531,11 @@ Décision du propriétaire (4 décembre 2026) : **A**. Application :
 
 - les 28 entrées à lecture explicite sont `provisional`, réglées sur `writtenRubricsOption` : 17 sur
   une option autre que `do`, 11 sur `do` (le Code y dit la même chose que DO) ; 30 et 19 depuis la
-  relecture de P14 (`triduumOfficeColor`, `pentecostVigilOfficeColor`) ;
+  relecture de P14 (`triduumOfficeColor`, `pentecostVigilOfficeColor`) ; 29 et 19 depuis sa seconde
+  relecture (`sacredHeartColor` n'est plus explicite : 10 sur `do`) ;
 - les 26 autres (27 depuis la correction de P07 : `monthWeeksOctoberNovember` ; 30 depuis la
-  relecture de P14 : `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession`)
-  sont `pending`, réglées sur `do` ;
+  relecture de P14 : `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession` ;
+  31 depuis sa seconde relecture : `sacredHeartColor`) sont `pending`, réglées sur `do` ;
 - aujourd'hui, `current` donne donc les mêmes options que `written-rubrics`. Elles se sépareront quand
   le propriétaire refusera une lecture, ou choisira une option pour une entrée non explicite ;
 - chaque écart avec DO qui vient d'un de ces réglages est attribué à sa décision et compté
@@ -1669,13 +1680,14 @@ complet (options, lectures, réglage courant, état, jours) :
 [decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
 
 État des lectures (11 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 19
-entrées ; égale à `do` pour 11 confirmations ; `null` pour 30 (lecture non explicite, ou entrée hors de
-la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 19, `null` pour 29. (Au lot
+entrées ; égale à `do` pour 10 confirmations ; `null` pour 31 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 12 entrées, mesurée pour 20, `null` pour 28. (Au lot
 P00 : 17, 11 et 26 ; `disagreesOn` 12, 15 et 27. `monthWeeksOctoberNovember`, lot P07, ajoute un
 `null` à chacun ; la relecture de P14 ajoute deux lectures autres que `do`, trois `null`, quatre
-mesures et un `disagreesOn` nul.)
+mesures et un `disagreesOn` nul ; sa seconde relecture fait de `sacredHeartColor`, confirmation à
+`do`, un désaccord à `null`, mesuré.)
 
-Réglages courants (politique A) : 30 entrées `provisional`, 30 `pending`, aucune `decided`. Les 19
+Réglages courants (politique A) : 29 entrées `provisional`, 31 `pending`, aucune `decided`. Les 19
 entrées réglées sur une autre option que `do` :
 
 | Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
@@ -2550,15 +2562,15 @@ discipline du jeûne et de l'abstinence (Q-D1), origine des numéros du Code en 
 
 Reste :
 
-- **Valider, point par point, les 30 lectures écrites appliquées à titre provisoire** (état
+- **Valider, point par point, les 29 lectures écrites appliquées à titre provisoire** (état
   `provisional` du registre). D'abord les 19 réglées sur une autre option que `do` (tableau de la
   section 7.6), avec leurs rapports d'impact (lot P15) : trois d'entre elles
   (`ascensionVigilMassRank`, `commemorationCountLowerClasses`, `sungMassCommemorations`) ne changent
   aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne change que la règle citée, pas la
-  couleur (27 jours, mesuré au lot P14) ; puis les 11 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
+  couleur (27 jours, mesuré au lot P14) ; puis les 10 où le Code dit la même chose que DO. Pour `papalCoronationAnniversary`, le choix porte
   aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 30 questions ouvertes** (état `pending`, réglage `do`). Les 18 de la phase 2 ont
-  chacune une recommandation dans les notes du registre : 13 ont deux options ; 5 n'en ont qu'une
+- **Répondre aux 31 questions ouvertes** (état `pending`, réglage `do`). Les 19 de la phase 2 ont
+  chacune une recommandation dans les notes du registre : 14 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
   (confirmer DO, ou l'autre lecture). Les 12 hors de la phase 2 (phases 3 et 5, hors phase, propres
   locaux) recevront options et recommandation dans leur phase, sauf `monthWeeksOctoberNovember` (lot P07),
@@ -2570,7 +2582,7 @@ Reste :
   `seasonCommemoration`, `dataPrefaces`, `firstClassFeastOnSundayPreface`,
   `saturdayOfOurLadyChristmastidePreface`, `palmSundayLastGospel`, `pentecostVigilHancIgitur`,
   `massNumbersShown`, `nonRubrica1960Condition` (proposition de clore), `easterVigilMassColor`,
-  `trinityAndCorpusChristiColor` (relecture de P14). Pour
+  `trinityAndCorpusChristiColor` (relecture de P14), `sacredHeartColor` (seconde relecture). Pour
   `annunciationAndJosephAfterEaster`, le choix porte entre la place propre de l'Annonciation
   (CR n. 96a, comme DO) et CR n. 98 étendu (office empêché le premier : S. Joseph). N. 98 vise
   plusieurs fêtes de Ire classe qui tombent à des jours successifs et doivent être transférées ; le
@@ -2598,7 +2610,12 @@ Reste :
   `litaniesProcession` (hors phase) : procession et messe des Rogations, violettes (n. 130a), quand
   une autre messe est celle du jour ; non modélisées ; (5) `trinityAndCorpusChristiColor` : blanc de
   la Sainte Trinité et de la Fête-Dieu tiré de n. 120a (fêtes du Seigneur) ou de la règle propre à DO ;
-  question ouverte, liée à `lordsFeastsList`, recommandation `lords-feast` (Trinité « à vérifier »).
+  question ouverte, liée à `lordsFeastsList`, recommandation `lords-feast` (Trinité « à vérifier ») ;
+  (6) `sacredHeartColor` (seconde relecture) : la même question pour la messe du Sacré-Cœur, que DO
+  ne marque pas (l'office l'est) ; question ouverte, recommandation `lords-feast`. Les recommandations
+  de (5) et (6) s'opposent à celle de `lordsFeastsList` (`do`) : suivies ensemble, elles font de
+  ces fêtes des fêtes du Seigneur pour la couleur seulement, sans effet sur un gagnant ni sur une
+  couleur (notes de `lordsFeastsList` au registre).
   Sans entrée : sept commémoraisons de rang 1.1, jamais gagnantes, à commun de martyrs (`01-18r`,
   `02-15`, `05-03r`, `07-20o`, `09-01cc`, `10-21cc`, `11-04cc`). Le moteur suit le commun, rouge
   (n. 124e, explicite). Le titre de DO donnerait blanc à la messe pour les sept, et à l'office pour

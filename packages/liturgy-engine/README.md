@@ -83,7 +83,8 @@ du Code (CR n. 117-132) : plages du temps, 21 exceptions du sanctoral (`color-ex
 Pentecôte). `computeLiturgicalDay` rend `color` (office) ; `planMass`, `color` de chaque messe.
 Huit points de décision (`roseVestments`, `dayColorSource`, `triduumOfficeColor`,
 `easterVigilMassColor`, `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`,
-`trinityAndCorpusChristiColor` ; quatre de plus à la relecture du lot). `liturgical_color` de DO (`Main.pm` l. 26-58, heuristique du titre) n'est pas
+`trinityAndCorpusChristiColor` ; quatre de plus à la relecture du lot ; `sacredHeartColor`, confirmation,
+devient un désaccord à sa seconde relecture). `liturgical_color` de DO (`Main.pm` l. 26-58, heuristique du titre) n'est pas
 porté : l'option `do` rend sa couleur là où elle diffère de la règle écrite (cas écrits dans le
 code, contrôlés par la comparaison).
 

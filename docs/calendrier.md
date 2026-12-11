@@ -907,7 +907,7 @@ Méthode, pour l'office (gagnant de Laudes) et pour chaque messe (son formulaire
    | `Pasc6-6` (vigile de la Pentecôte) | messe rouge ; office (`pentecostVigilOfficeColor`) | n. 123 ; n. 119b |
    | `Pasc7…` | rouge | n. 123 |
    | `Pent01-0` (Trinité), `Pent01-4` (Fête-Dieu) | blanc (décision `trinityAndCorpusChristiColor`) | n. 120a, ou règle propre à DO |
-   | `Pent02-5` (Sacré-Cœur) | blanc (confirmation `sacredHeartColor`) | n. 120a |
+   | `Pent02-5` (Sacré-Cœur) | blanc (décision `sacredHeartColor`) | n. 120a, ou règle propre à DO (messe) |
    | `Pent…`, semaine du mois `093-3`, `093-5`, `093-6` | violet | n. 128c |
    | autres `Pent…` | vert | n. 127b |
 
@@ -979,12 +979,16 @@ Points de décision (registre, `docs/decisions-rubriques.md`) :
   | Rogations, lundi et mardi, office | violet | blanc (n. 119b ; n. 88 : rien des litanies à l'office) |
   | Rameaux, messe | violet | violet ; parties : bénédiction et procession rouge (n. 126), messe violet (n. 128b) |
   | Vendredi saint, action liturgique | noir | noir ; parties : action noir (n. 132a), communion violet (n. 130c) |
-  | Samedi saint, messe (vigile pascale) | sans parties | parties : rites avant la messe violet (n. 128b), Exsultet blanc, promesses du baptême blanc (n. 122), messe blanc (n. 119b) |
+  | Samedi saint, messe (vigile pascale) | sans parties | parties : rites avant la messe hors Exsultet et promesses violet, avant comme après l'Exsultet (n. 128b), Exsultet blanc, promesses du baptême blanc (n. 122), messe blanc (n. 119b) |
 
   L'office du jour est celui de Laudes (ADR 0008, section 1.1). Messes des Rogations (violet, n. 130a),
   messes du Jeudi saint (blanc, n. 122) et office du Samedi saint (violet, n. 128b) : même couleur sous
   les deux options, sans parties, décision non consultée. Champ réduit à la relecture de P14 : trois
-  lectures que le lot y avait ajoutées ont leur entrée (ci-dessous).
+  lectures que le lot y avait ajoutées ont leur entrée (ci-dessous). Une partie est un ensemble de
+  rites, pas une plage : à la vigile pascale, les rites violets se font avant l'Exsultet (bénédiction
+  du feu) et après (leçons, litanies, bénédiction des fonts). `dayColorSource` à `do`, seule, ne rend pas la
+  couleur de DO partout : il faut aussi `do` à `triduumOfficeColor`, `pentecostVigilOfficeColor`
+  et `easterVigilMassColor` (politique `divinum-officium`).
 - `triduumOfficeColor` (office des Jeudi et Vendredi saints) : `do` blanc et noir, couleurs du titre ;
   `violet` (n. 128b : seules les messes du Jeudi saint et l'action liturgique du Vendredi saint sont
   exceptées), réglage courant, à valider.
@@ -997,7 +1001,11 @@ Points de décision (registre, `docs/decisions-rubriques.md`) :
   messe rouge (n. 123). Réglage courant, à valider.
 - `litaniesProcession` (hors phase) : procession et messe des Rogations, violettes (n. 130a), quand
   une autre messe est celle du jour (25 avril, Rogations) : non modélisées, question au propriétaire.
-- `sacredHeartColor` (confirmation, `Pent02-5` gagnant) : blanc (n. 120a).
+- `sacredHeartColor` (`Pent02-5` gagnant, office et messe) : `do` suit la marque « Festum Domini »
+  de la `[Rule]` du domaine, que seul l'office porte : fête du Seigneur (n. 120a) à l'office, couleur
+  du titre de DO à la messe ; `lords-feast` en fait une fête du Seigneur aux deux. Blanc dans les deux
+  cas ; seule la règle citée change, à la messe. Question ouverte, liée à `lordsFeastsList`
+  (confirmation au lot P14 ; seconde relecture : la messe citait n. 120a sans décision).
 - `dedicationFeasts` (commun `C8`) : `do` suit la marque « Festum Domini » de la `[Rule]` du gagnant
   (`11-09` marquée, `11-18r` non) ; `all-dedications` fait de toute dédicace une fête du Seigneur
   (VAR n. 60). Blanc dans les deux cas : fête du Seigneur (n. 120a), ou, pour une dédicace non marquée
@@ -1007,11 +1015,16 @@ Points de décision (registre, `docs/decisions-rubriques.md`) :
   `lords-feast` en fait des fêtes du Seigneur (n. 120a). Blanc dans les deux cas ; seule la règle
   citée change. Question ouverte, liée à `lordsFeastsList` (relecture de P14 : la couleur citait
   n. 120a sans décision, comme pour `12-25`, `01-06`, `01-13` et `01-00`, retirées de la table).
+- N. 120a n'est cité sans décision que pour les fêtes que DO marque « Festum Domini » à l'office et à
+  la messe (`08-06`, `10-DUr`, table des exceptions). La recommandation de
+  `trinityAndCorpusChristiColor` et de `sacredHeartColor` (`lords-feast`) s'oppose à celle de
+  `lordsFeastsList` (`do`) : suivies ensemble, elles font de ces fêtes des fêtes du Seigneur pour la
+  couleur seulement, sans effet sur un gagnant ni sur une couleur (notes de `lordsFeastsList`).
 
 Résultat (`ColorAssignment`) : couleur, couleur permise à sa place (rose, ou `null`), règle, parties
 (chacune avec sa couleur et sa règle). `LiturgicalDay.color` (office) et `PlannedMass.color` (chaque
-messe) ; `collectDayColors` les réunit (`ColorResult`). Sous l'option `do` de `dayColorSource`, la
-couleur du jour de DO est celle de l'office. Une étape d'explication par office et par messe
+messe) ; `collectDayColors` les réunit (`ColorResult`). La couleur du jour de DO est celle de
+l'office. Une étape d'explication par office et par messe
 (règles `color.*`), qui porte la décision consultée.
 
 Mesure (`liturgie:comparer -- --check`, 2020-2050 ; lot P14, 11 décembre 2026) :
@@ -1030,8 +1043,9 @@ Mesure (`liturgie:comparer -- --check`, 2020-2050 ; lot P14, 11 décembre 2026) 
 - jours de consultation des huit décisions, office et messe, égaux au registre sous
   `divinum-officium` (`liturgy-cli/test-content/color-days.test.ts`) : `roseVestments` 62,
   `dayColorSource` 108, `triduumOfficeColor` 62, `easterVigilMassColor` 31,
-  `pentecostVigilOfficeColor` 31, `sacredHeartColor` 31, `dedicationFeasts` 58 (27 de désaccord :
-  11-18r), `trinityAndCorpusChristiColor` 62 (relecture de P14, 11 décembre 2026).
+  `pentecostVigilOfficeColor` 31, `sacredHeartColor` 31 (31 de désaccord, à la messe ; seconde
+  relecture), `dedicationFeasts` 58 (27 de désaccord : 11-18r), `trinityAndCorpusChristiColor` 62
+  (relecture de P14, 11 décembre 2026).
 
 ## Jeûne et abstinence
 
@@ -1054,14 +1068,14 @@ réglable sans réécrire le moteur, et testée dans les deux sens.
 Politique décidée par le propriétaire le 4 décembre 2026 : **A**. Le Code des rubriques prime là où il
 est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts listés.) Donc :
 
-- **lecture explicite** (30 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
+- **lecture explicite** (29 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
   valider par le propriétaire**, point par point, jamais en bloc. 19 entrées sont réglées sur une autre
   option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
   `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne
-  change que la règle citée (blanc sous les deux options ; lot P14). Pour 11 entrées, la lecture écrite dit la même chose que DO ;
-- **lecture non explicite** (30 entrées) : le réglage courant est le comportement de DO. La question
-  reste **ouverte**. Les 18 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
-  13 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
+  change que la règle citée (blanc sous les deux options ; lot P14). Pour 10 entrées, la lecture écrite dit la même chose que DO ;
+- **lecture non explicite** (31 entrées) : le réglage courant est le comportement de DO. La question
+  reste **ouverte**. Les 19 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
+  14 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
   possibles, confirmer DO ou l'autre lecture. Les 12 hors de la phase 2 reçoivent options et
   recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5, ajoutée au lot P07) a déjà
   les siennes.
@@ -1134,11 +1148,11 @@ ouverte » pour une lecture non explicite.
 | Id | Sorte | Question | Règle citée | Comportement de DO | Réglage courant |
 |---|---|---|---|---|---|
 | `roseVestments` | A | *Gaudete*, *Lætare* : rose, ou « violet ou rose » ? | CR n. 131 | Rose (`deeppink`, `Main.pm` l. 44-48) ; 62 jours | `violet-or-rose`, à valider |
-| `dayColorSource` | D | Une couleur par domaine (DO), ou office et messe selon les rubriques, avec leurs parties ? | CR n. 88, 119b, 122, 126, 128b, 130a, 130c, 132a | Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l'office (`Main.pm` l. 26-58 ; `horas/kalendar/ordo.pl` l. 22-31) ; Rogations violet à l'office ; options divergentes 108 jours (mesuré à la relecture de P14) | `office-and-mass`, à valider |
+| `dayColorSource` | D | Office des Rogations, parties des messes des Rameaux, du Vendredi saint et de la vigile pascale : couleur du titre (DO), ou selon les rubriques ? | CR n. 88, 119b, 122, 126, 128b, 130a, 130c, 132a | Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l'office (`Main.pm` l. 26-58 ; `horas/kalendar/ordo.pl` l. 22-31) ; Rogations violet à l'office ; options divergentes 108 jours (mesuré à la relecture de P14) | `office-and-mass`, à valider |
 | `triduumOfficeColor` | D | Office des Jeudi et Vendredi saints : couleurs du titre, ou violet ? | CR n. 122, 128b, 132a | Blanc (« Cena »), noir (« Parasceve ») ; 62 jours | `violet`, à valider |
 | `easterVigilMassColor` | D | Messe de la vigile pascale : violet ou blanc ? | CR n. 119b, 122, 128b | Violet (titre) ; 31 jours | DO, question ouverte |
 | `pentecostVigilOfficeColor` | D | Office de la vigile de la Pentecôte : rouge, ou blanc avant la messe ? | CR n. 119b, 123 | Rouge (titre) ; 31 jours | `white-until-mass`, à valider |
-| `sacredHeartColor` | C | Sacré-Cœur : blanc ? | CR n. 120a, 124a | Blanc | DO (lecture écrite identique), à valider |
+| `sacredHeartColor` | D | Sacré-Cœur : blanc par n. 120a à la messe aussi ? | CR n. 120a, 124a | Blanc ; marque `Festum Domini` à l'office seul ; 31 jours, blanc sous les deux options | DO, question ouverte |
 | `dedicationFeasts` | D | Dédicaces : fêtes du Seigneur ? | VAR n. 60 ; CR n. 16a, 112b, 120a | `11-09` marquée, `11-18r` non ; 27 jours (`11-18r` gagnant), blanc sous les deux options | `all-dedications`, à valider |
 | `trinityAndCorpusChristiColor` | D | Trinité et Fête-Dieu : blanc par n. 120a ? | CR n. 120a | Blanc par défaut, sans marque `Festum Domini` ; 62 jours, blanc sous les deux options | DO, question ouverte |
 | `nonRubrica1960Condition` | C | « non rubrica 1960 » : toujours faux ? | — (sens d'une condition) | Toujours faux ; notre moteur aussi avec le contexte du jour | DO, question ouverte (proposer de clore) |
@@ -1169,13 +1183,14 @@ Lectures non explicites : le texte admet une autre lecture, se tait, ou reste à
 courant y est DO (`writtenRubricsOption` nulle) et la question va au propriétaire avec une
 recommandation, écrite dans les notes de l'entrée du registre : deux options, ou, pour une
 confirmation ou un affichage à une seule option, les deux réponses possibles (confirmer DO, ou
-l'autre lecture). Une recommandation ne tranche rien. Les 18 de la phase 2 ont chacune la leur.
+l'autre lecture). Une recommandation ne tranche rien. Les 19 de la phase 2 ont chacune la leur.
 En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommemoration`,
 `annunciationAndJosephAfterEaster`, `septemberEmberDays`, `lordsFeastsList`,
 `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`, `saturdayOfficeClass`, `seasonCommemoration`,
 `dataPrefaces`, `firstClassFeastOnSundayPreface`, `saturdayOfOurLadyChristmastidePreface`,
 `palmSundayLastGospel`, `pentecostVigilHancIgitur`, `massNumbersShown`, `nonRubrica1960Condition`,
-`easterVigilMassColor`, `trinityAndCorpusChristiColor` (relecture de P14).
+`easterVigilMassColor`, `trinityAndCorpusChristiColor` (relecture de P14), `sacredHeartColor` (seconde
+relecture).
 Hors de la phase 2 (12 entrées : phases 3 et 5, hors phase, propres locaux), options et
 recommandation viennent dans la phase de l'entrée ; `monthWeeksOctoberNovember` (lot P07) a déjà
 les siennes ; `litaniesProcession` (hors phase) les recevra quand processions et messes de plus seront
@@ -1188,7 +1203,8 @@ celui d'`appliesOn` : confirmation, affichage ou entrée hors de la phase 2, où
 (`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364,
 `septemberEmberUnderMatthew` 13, `monthWeeksOctoberNovember` 889) ; désaccord mesuré sans liste
 de dates (`dayColorSource` 108 ; `triduumOfficeColor` 62, `easterVigilMassColor` 31,
-`pentecostVigilOfficeColor` 31, `trinityAndCorpusChristiColor` 62 ; lot P14 et sa relecture). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
+`pentecostVigilOfficeColor` 31, `trinityAndCorpusChristiColor` 62, `sacredHeartColor` 31 ; lot P14 et sa
+relecture). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
 section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
@@ -1226,11 +1242,12 @@ l'édition latine (ADR 0008, « Décisions du propriétaire »).
 
 Reste :
 
-- Valider, point par point, les 30 lectures écrites appliquées à titre provisoire ; répondre aux
-  30 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
+- Valider, point par point, les 29 lectures écrites appliquées à titre provisoire ; répondre aux
+  31 questions ouvertes du registre (dont `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
   omises en octobre et en novembre ; trois de la couleur, ajoutées à la relecture de P14 :
-  `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession` ; ADR 0008, « Points
-  laissés au propriétaire »). Deux lectures écrites aussi : `triduumOfficeColor`, `pentecostVigilOfficeColor`.
+  `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession` ; une à sa seconde
+  relecture : `sacredHeartColor` ; ADR 0008, « Points laissés au propriétaire »). Deux lectures
+  écrites aussi : `triduumOfficeColor`, `pentecostVigilOfficeColor`.
 - Quelle édition latine des *Rubricæ generales* sert de référence (Q-E1) ? Les numéros restent « à
   vérifier » jusque-là.
 - Relire la transcription du tableau d'occurrence (OCC, lot P10 ; « à vérifier ») ; lire le début coupé
