@@ -1086,6 +1086,8 @@ pour chacune des deux disciplines. Aucune règle n'est écrite ici avant.
 Chaque désaccord entre Divinum Officium et une lecture des rubriques est une entrée du registre
 (ADR 0008, section 7 ; détail dans [decisions-rubriques.md](decisions-rubriques.md)). Chaque entrée est
 réglable sans réécrire le moteur, et testée dans les deux sens.
+Dossier de validation pour le propriétaire (lot P15), une section par entrée, avec les jours
+touchés par chaque option : [validation-des-rubriques.md](validation-des-rubriques.md).
 
 Politique décidée par le propriétaire le 4 décembre 2026 : **A**. Le Code des rubriques prime là où il
 est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts listés.) Donc :

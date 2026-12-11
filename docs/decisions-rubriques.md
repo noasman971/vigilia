@@ -5,7 +5,9 @@ Registre complet des questions de rubriques du moteur (calendrier de 1960, messe
 (`packages/liturgy-engine/src/rubric-decisions/decision-register.ts`, lot P08), et un test vérifie
 que les deux disent la même chose. Contrat :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
-[calendrier.md](calendrier.md), section « Décisions de rubriques ».
+[calendrier.md](calendrier.md), section « Décisions de rubriques ». Dossier de validation pour le
+propriétaire, point par point, avec les jours touchés par chaque option (lot P15) :
+[validation-des-rubriques.md](validation-des-rubriques.md). Il recopie ce registre, qui fait foi.
 
 - 62 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
   une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
@@ -41,7 +43,7 @@ Application à chaque entrée :
 Aujourd'hui : 29 entrées `provisional` (19 réglées sur une autre option que `do`, 10 sur `do`
 parce que le Code y dit la même chose que DO), 33 `pending`, aucune `decided`. Parmi les 19, trois
 ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
-`commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
+`commemorationCountLowerClasses` (0 jour, mesuré) et `sungMassCommemorations` (messe basse seulement) ;
 `dedicationFeasts` ne change que la règle citée, pas la couleur (27 jours, mesuré au lot P14).
 
 Questions ouvertes (`pending`) : chacune des 21 de la phase 2 a une recommandation, écrite dans ses
@@ -144,7 +146,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
-  `decision-register.ts`, champ par champ, vue d'ensemble comprise).
+  `decision-register.ts`, champ par champ, vue d'ensemble comprise ; depuis le lot P15 : un exemple
+  avec la base de chaque désaccord de la phase 2, chaque nombre de jours égal à la comparaison, une
+  section par entrée dans le dossier de validation).
+- Exemples sur de vraies dates, une fois par option, valeur de `do` lue dans l'oracle :
+  `packages/liturgy-cli/test-content/rubric-decisions.test.ts` (lot P15).
 - Comparaison : `tools/reference/src/liturgy/decision-checks.ts` (attribution, catégorie,
   `decisionDisagreements`, jours de `disagreesOn`).
 
@@ -158,6 +164,62 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`, avec une recommandation dans ses
   notes (dans sa phase pour une entrée hors de la phase 2). La signaler au propriétaire.
 - Ne jamais y recopier un texte liturgique ni un passage du Code.
+
+## Impact mesuré de chaque option (lot P15)
+
+Mesuré le 11 décembre 2026 sur 2020-2050 (base publique `836bc43e…`, oracle repris du cache), par
+`npm run liturgie:comparer -- --decision <id>=<option>` : réglages courants, cette option imposée,
+face au réglage courant. Une ligne par option autre que le réglage courant, pour chaque entrée à
+point de décision et à deux options ou plus (34 entrées, 35 options). « Unités » : jour × lieu ×
+clé comparée (une messe compte une fois par messe du jour) ; « Clés » : unités par clé. Rapports,
+hors Git : `.cache/reference/liturgy/impact/impact-<id>-<option>.json`. Détail, entrée par entrée :
+[validation-des-rubriques.md](validation-des-rubriques.md).
+
+Politique `written-rubrics` : 0 jour changé face à `current` (elles se confondent tant
+qu’aucune entrée n’est décidée : les lectures écrites sont déjà les réglages courants, `do` ailleurs).
+11 des 35 options ne changent aucun jour de 2020-2050 : entrées latentes, options aux mêmes issues, ou
+changement que la comparaison ne voit pas (règle citée, parties de la couleur, messe montrée d’abord ;
+remarque de chaque entrée au dossier). L’impact isole une option ; les écarts attribués, comptés par
+jour, en diffèrent (aucun pour une entrée réglée sur `do` ; `decisionDisagreements` de
+`tools/reference/liturgy-expected-counts.json`, repris au dossier).
+
+| Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
+|---|---|---|---|---|---|
+| `massPrecedenceRanks` | `office-ranks` | `do` | 1 | 16 | `missa.color` 1, `missa.commemorations` 1, `missa.commune` 1, `missa.gloria` 1, `missa.propers.Communio` 1, `missa.propers.Evangelium` 1, `missa.propers.Graduale` 1, `missa.propers.Introitus` 1, `missa.propers.Lectio` 1, `missa.propers.Offertorium` 1, `missa.propers.Oratio` 1, `missa.propers.Postcommunio` 1, `missa.propers.Secreta` 1, `missa.rankLine` 1, `missa.rule` 1, `missa.winner` 1 |
+| `holyNameSundayJanuary5Commemoration` | `do` | `commemorate` | 5 | 25 | `horas.laudesCommemorations` 5, `missa.commemorations` 5, `missa.propers.Oratio` 5, `missa.propers.Postcommunio` 5, `missa.propers.Secreta` 5 |
+| `saturdayJanuary12Office` | `saturday-office` | `do` | 4 | 64 | `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.winner` 4 |
+| `christmasOctaveSundayCommemoration` | `do` | `octave-day` | 12 | 60 | `horas.laudesCommemorations` 12, `missa.commemorations` 12, `missa.propers.Oratio` 12, `missa.propers.Postcommunio` 12, `missa.propers.Secreta` 12 |
+| `annunciationAndJosephAfterEaster` | `do` | `joseph-first` | 4 | 64 | `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.winner` 4 |
+| `lordsFeastsList` | `do` | `single-list` | 0 | 0 | — |
+| `ascensionVigilMassRank` | `feast` | `do` | 0 | 0 | — |
+| `seasonCommemoration` | `do` | `listed-season-days` | 0 | 0 | — |
+| `missionSundayCollect` | `sub-unica` | `do` | 31 | 97 | `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.commemorations` 26, `missa.propers.Secreta` 9 |
+| `rogationsGreaterLitanies` | `privileged` | `do` | 8 | 32 | `missa.commemorations` 8, `missa.propers.Oratio` 8, `missa.propers.Postcommunio` 8, `missa.propers.Secreta` 8 |
+| `papalCoronationAnniversary` | `configured` | `do` | 31 | 124 | `missa.coronatio` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
+| `papalCoronationAnniversary` | `configured` | `may-18-with-impediments` | 31 | 124 | `missa.coronatio` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
+| `coronationOnMissionSunday` | `do` | `coronation-only` | 0 | 0 | — |
+| `commemorationOrder` | `precedence-table` | `do` | 0 | 0 | — |
+| `commemorationCountLowerClasses` | `two` | `do` | 0 | 0 | — |
+| `massCommemorationLimitChoice` | `first-by-order` | `do` | 0 | 0 | — |
+| `secretPostcommunionCommemorations` | `do` | `same-as-collect` | 4 | 8 | `missa.propers.Postcommunio` 4, `missa.propers.Secreta` 4 |
+| `credoSecondClassFeasts` | `listed-feasts-only` | `do` | 27 | 27 | `missa.credo` 27 |
+| `credoThirdClassMarianFeasts` | `no-credo` | `do` | 50 | 50 | `missa.credo` 50 |
+| `adventPreface` | `trinity-or-common` | `do` | 708 | 1470 | `missa.preface` 735, `missa.propers.Prefatio` 735 |
+| `dataPrefaces` | `do` | `ignore-data-prefaces` | 120 | 240 | `missa.preface` 120, `missa.propers.Prefatio` 120 |
+| `prefaceFromCommemoration` | `never` | `do` | 56 | 122 | `missa.preface` 61, `missa.propers.Prefatio` 61 |
+| `firstClassFeastOnSundayPreface` | `do` | `common` | 13 | 26 | `missa.preface` 13, `missa.propers.Prefatio` 13 |
+| `saturdayOfOurLadyChristmastidePreface` | `do` | `christmas-january-2-5` | 18 | 36 | `missa.preface` 18, `missa.propers.Prefatio` 18 |
+| `palmSundayLastGospel` | `do` | `proper-without-procession` | 31 | 31 | `missa.lastGospel` 31 |
+| `pentecostVigilHancIgitur` | `do` | `from-vigil` | 31 | 31 | `missa.hancIgitur` 31 |
+| `massNumbersShown` | `do` | `choose-per-day` | 0 | 0 | — |
+| `roseVestments` | `violet-or-rose` | `do` | 62 | 124 | `horas.color` 62, `missa.color` 62 |
+| `dayColorSource` | `office-and-mass` | `do` | 15 | 15 | `horas.color` 15 |
+| `triduumOfficeColor` | `violet` | `do` | 62 | 62 | `horas.color` 62 |
+| `easterVigilMassColor` | `do` | `paschal-white` | 31 | 31 | `missa.color` 31 |
+| `pentecostVigilOfficeColor` | `white-until-mass` | `do` | 31 | 31 | `horas.color` 31 |
+| `sacredHeartColor` | `do` | `lords-feast` | 0 | 0 | — |
+| `dedicationFeasts` | `all-dedications` | `do` | 0 | 0 | — |
+| `trinityAndCorpusChristiColor` | `do` | `lords-feast` | 0 | 0 | — |
 
 ## Vue d'ensemble
 
@@ -175,7 +237,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`twentyThreeSundaysAfterPentecost`](#twentythreesundaysafterpentecost) | `confirmation` | `2` | `do` | `provisional` | — |
 | [`septemberEmberDays`](#septemberemberdays) | `confirmation` | `2` | `do` | `pending` | — |
 | [`holyFamilyJanuary13Sunday`](#holyfamilyjanuary13sunday) | `confirmation` | `2` | `do` | `provisional` | — |
-| [`lordsFeastsList`](#lordsfeastslist) | `disagreement` | `2` | `do` | `pending` | à mesurer |
+| [`lordsFeastsList`](#lordsfeastslist) | `disagreement` | `2` | `do` | `pending` | 0 |
 | [`lordsFeastOnSundayCommemoration`](#lordsfeastonsundaycommemoration) | `confirmation` | `2` | `do` | `pending` | — |
 | [`carmelOnSaturday`](#carmelonsaturday) | `confirmation` | `2` | `do` | `pending` | — |
 | [`purificationOnPreLentSunday`](#purificationonprelentsunday) | `confirmation` | `2` | `do` | `provisional` | — |
@@ -523,9 +585,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (0)
-  - Note : Aucun effet mesuré sur le gagnant ; à remesurer par la comparaison.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Selon le point de décision (branche b2, exclusions de n. 112a-b) ; aucun gagnant changé (mesure de conception).
+  - Note : Mesuré au lot P15 : jamais consultée en 2020-2050, ni de 1583 à 4099 (politique de fidélité, office et messe) ; aucun effet sur le gagnant.
+- `disagreesOn` : `measured` (0)
+  - Note : Mesuré au lot P15 : 0 jour en 2020-2050 (comparaison) ; jamais consultée (branche b2, exclusions de n. 112a-b) de 1583 à 4099.
 - Notes : Question au propriétaire : do (marques de DO par domaine) ou single-list. Recommandation : do (le Code est muet ; aucun effet mesuré sur le gagnant). Lié à trois entrées de la couleur, dont l'option do suit aussi la marque de DO par domaine : dedicationFeasts (dédicaces), trinityAndCorpusChristiColor (Trinité et Fête-Dieu, relecture de P14) et sacredHeartColor (Sacré-Cœur, marqué à l'office seul ; seconde relecture de P14). Leurs réponses peuvent différer de celle-ci : la couleur ne change pas (blanc sous toutes les options), seule la règle citée change. Recommandations opposées (seconde relecture de P14) : celle-ci, do, laisse la Trinité, la Fête-Dieu et la messe du Sacré-Cœur hors des fêtes du Seigneur ; celles de trinityAndCorpusChristiColor et de sacredHeartColor, lords-feast, les y mettent pour la couleur. Si les trois sont suivies, ces fêtes sont fêtes du Seigneur pour la couleur (n. 120a), non pour la préséance : sans effet sur un gagnant (la couleur se calcule après la préséance, qui garde les marques de DO) ni sur une couleur (blanc sous toutes les options), mais l'explication les nommerait fêtes du Seigneur à l'étape de la couleur seulement. Pour accorder les deux, répondre do à trinityAndCorpusChristiColor et à sacredHeartColor, ou bien donner une liste écrite, que ni do ni single-list ne donnent (la liste de l'office n'a ni la Trinité ni la Fête-Dieu ; single-list ferait du Sacré-Cœur une fête du Seigneur à la messe aussi).
 
 ### lordsFeastOnSundayCommemoration

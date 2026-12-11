@@ -1,7 +1,8 @@
 /**
  * Décisions de la phase 2 dont le point de décision n'est pas encore écrit dans le moteur (plan de la
  * phase 2, lot P08, étape 4). Chaque lot retire les siennes quand il écrit leur point
- * (`applyDecision`) ; la liste doit être vide à la fin du lot P15.
+ * (`applyDecision`) ; la liste doit être vide à la fin du lot P15 (vide depuis la fusion des pistes
+ * P13 et P14 ; le méta-test de fichiers l'exige depuis le lot P15).
  *
  * Tant qu'une décision y figure, son réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la
  * comparaison la note « non mesurée », sans échec (les confirmations et les entrées à une option,

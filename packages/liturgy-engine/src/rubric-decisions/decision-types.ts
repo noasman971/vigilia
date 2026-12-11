@@ -47,7 +47,8 @@ export type DaySet =
 /**
  * Exemple d'une décision, pour les tests avec la base (ADR 0008, section 7.4) : une vraie date, la clé
  * comparée, l'issue décrite de chaque option ; l'issue de l'option `do` est celle de l'oracle, mesurée
- * à la date notée. Les exemples arrivent avec les points de décision (lots P09 à P15).
+ * à la date notée. Non rempli : les exemples sont écrits dans les tests avec la base
+ * (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`, lot P15), une fois par option.
  */
 export type DecisionExample = {
   readonly date: string;

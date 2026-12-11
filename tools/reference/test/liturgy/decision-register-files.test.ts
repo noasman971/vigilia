@@ -1,7 +1,10 @@
 // Méta-tests du registre des décisions qui lisent des fichiers (ADR 0008, section 7.4, point 4) :
 // docs/decisions-rubriques.md, qui fait foi, et decision-register.ts, qui le transcrit, disent la même
-// chose ; chaque point de décision écrit a son test sans base ; une fois tous les points écrits (fin du
-// lot P15), chaque désaccord a son exemple dans les tests avec la base de la CLI.
+// chose ; chaque point de décision écrit a son test sans base, qui nomme chacune de ses options (deux
+// sens ; la seule, `do`, pour une confirmation) ; tous les points sont écrits (lot P15) et chaque
+// désaccord a son exemple dans les tests avec la base de la CLI ; `decisionDisagreements` de
+// liturgy-expected-counts.json compte chaque décision à jours de désaccord, au nombre du registre ; le
+// dossier de validation (docs/validation-des-rubriques.md) a une section par entrée.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +26,8 @@ import {
   type MarkdownDaySet,
   type MarkdownDecision,
 } from '../../src/liturgy/decision-register-markdown.ts';
+import { readLiturgyExpectedCounts } from '../../src/liturgy/liturgy-expected-counts.ts';
+import { LITURGY_EXPECTED_COUNTS_PATH } from '../../src/liturgy/oracle-paths.ts';
 
 const MARKDOWN = readDecisionRegisterMarkdown(join(REPOSITORY_ROOT, 'docs', 'decisions-rubriques.md'));
 const DECISIONS: readonly RubricDecision[] = RUBRIC_DECISIONS;
@@ -34,6 +39,21 @@ const CLI_EXAMPLES = join(
   'test-content',
   'rubric-decisions.test.ts',
 );
+const VALIDATION_FILE = join(REPOSITORY_ROOT, 'docs', 'validation-des-rubriques.md');
+
+/** Options qu'un test nomme : « 'option' », « "option" » ou « option: » (clé d'un objet). */
+function listUnnamedOptions(decision: RubricDecision, text: string): string[] {
+  return Object.keys(decision.options).filter(
+    (option) => ![`'${option}'`, `"${option}"`, `${option}:`].some((form) => text.includes(form)),
+  );
+}
+
+/** Nombre de jours de désaccord écrit au registre ; `null` : « à mesurer ». */
+function readRegisterDisagreeingDays(decision: RubricDecision): number | null {
+  const set = decision.disagreesOn;
+  if (set === null) return null;
+  return set.kind === 'measured' ? set.expectedCount : set.dates.length;
+}
 
 /** Jours du moteur, sous la forme lue dans le registre. */
 function describeDaySet(set: DaySet): MarkdownDaySet {
@@ -131,19 +151,57 @@ describe('tests des points de décision', () => {
     expect(missing).toEqual([]);
   });
 
-  // La liste des points en attente est vide depuis la fusion des pistes P13 et P14 (11 décembre 2026),
-  // avant le lot P15 qui écrit le fichier d'exemples. Ce contrôle est sauté (et compté comme tel) tant
-  // que le fichier manque ; le lot P15 retire cette condition, pour qu'un fichier absent fasse échouer.
-  it.skipIf(!existsSync(CLI_EXAMPLES))(
-    'une fois tous les points écrits, chaque désaccord de la phase 2 a un exemple avec la base (CLI)',
-    () => {
-      if (DECISION_POINTS_PENDING.length > 0) return;
-      expect(existsSync(CLI_EXAMPLES)).toBe(true);
-      const examples = readFileSync(CLI_EXAMPLES, 'utf8');
-      const missing = DECISIONS.filter((decision) => decision.phase === 2 && decision.kind === 'disagreement')
-        .map((decision) => decision.id)
-        .filter((id) => !examples.includes(`'${id}'`));
-      expect(missing).toEqual([]);
-    },
-  );
+  it('chaque test sans base nomme chaque option de son point (deux sens ; do pour une confirmation)', () => {
+    const unnamed = DECISIONS.filter((decision) => hasDecisionPoint(decision.id as RubricDecisionId)).flatMap(
+      (decision) => {
+        const text = readFileSync(join(ENGINE_TESTS, `${decision.id}.test.ts`), 'utf8');
+        return listUnnamedOptions(decision, text).map((option) => `${decision.id} : ${option}`);
+      },
+    );
+    expect(unnamed).toEqual([]);
+  });
+
+  // Lot P15 : tous les points de la phase 2 sont écrits (liste vide depuis la fusion des pistes P13 et
+  // P14) ; le fichier d'exemples avec la base doit exister, un fichier absent fait échouer.
+  it('tous les points écrits ; chaque désaccord de la phase 2 a un exemple avec la base (CLI)', () => {
+    expect(DECISION_POINTS_PENDING).toEqual([]);
+    expect(existsSync(CLI_EXAMPLES)).toBe(true);
+    const examples = readFileSync(CLI_EXAMPLES, 'utf8');
+    const missing = DECISIONS.filter((decision) => decision.phase === 2 && decision.kind === 'disagreement')
+      .map((decision) => decision.id)
+      .filter((id) => !examples.includes(`'${id}'`));
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('jours de désaccord mesurés (liturgy-expected-counts.json)', () => {
+  const measured = readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).decisionDisagreements;
+
+  it('decisionDisagreements compte chaque décision à point écrit et à jours de désaccord, et elles seules', () => {
+    const expected = DECISIONS.filter(
+      (decision) => hasDecisionPoint(decision.id as RubricDecisionId) && decision.disagreesOn !== null,
+    ).map((decision) => decision.id);
+    expect(Object.keys(measured).sort()).toEqual([...expected].sort());
+  });
+
+  it('aucune décision « à mesurer » ; chaque nombre du registre égale celui de la comparaison', () => {
+    const differences = Object.entries(measured)
+      .map(([id, counts]) => {
+        const written = readRegisterDisagreeingDays(DECISIONS.find((decision) => decision.id === id)!);
+        return { id, written, measured: counts.optionsDisagreeDays };
+      })
+      .filter((item) => item.written !== item.measured);
+    expect(differences).toEqual([]);
+  });
+});
+
+describe('dossier de validation (docs/validation-des-rubriques.md)', () => {
+  it('une section « ### `<id>` » par entrée du registre, une seule fois', () => {
+    const headings = readFileSync(VALIDATION_FILE, 'utf8')
+      .replace(/\r\n/gu, '\n')
+      .split('\n')
+      .map((line) => /^### `([^`]+)`/u.exec(line)?.[1])
+      .filter((id): id is string => id !== undefined);
+    expect([...headings].sort()).toEqual(DECISIONS.map((decision) => decision.id).sort());
+  });
 });

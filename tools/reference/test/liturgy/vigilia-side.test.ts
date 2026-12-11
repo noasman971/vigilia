@@ -179,7 +179,15 @@ describe('rapport d’impact', () => {
       },
     ]);
     const report = buildImpactReport({ kind: 'decision', decisionId: 'a', option: 'do' }, entries);
-    expect(report).toMatchObject({ dayCount: 1, unitCountsByFamily: { 'missa.propers.Introitus': 1 } });
-    expect(describeImpactFileName(report.variant)).toBe('impact-a.json');
+    expect(report).toMatchObject({
+      schema: 2,
+      dayCount: 1,
+      dates: ['2030-01-01'],
+      unitCountsByFamily: { 'missa.propers.Introitus': 1 },
+    });
+    expect(describeImpactFileName(report.variant)).toBe('impact-a-do.json');
+    expect(describeImpactFileName({ kind: 'policy', policy: 'written-rubrics' })).toBe(
+      'impact-policy-written-rubrics.json',
+    );
   });
 });
