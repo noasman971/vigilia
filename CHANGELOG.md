@@ -246,7 +246,11 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   Relecture de la fusion : documentation mise à l'état réuni (README racine, des paquets et de
   `tools/reference`, journaux de mesure de `docs/fidelite.md`, `docs/architecture.md`, nombres
   attribués de `roseVestments` et `pentecostVigilOfficeColor` au registre, CI sous Linux de la PR 2
-  notée comme rapportée).
+  notée comme rapportée). Second tour : « N. » de l'oraison du couronnement comparé dans les propres
+  depuis P13 (`docs/messe.md`, registre) ; `missa.color` : 63 écarts attribués sur 66, les 3 du
+  3 février restant classés ; mesures réunies de `docs/messe.md` ; état de `docs/architecture.md`
+  (étape 10, renvois gardés, côté du moteur, job « Liturgie ») et de `docs/calendrier.md` ; CI du
+  job « Contenu » sous Linux notée comme rapportée dans le README de `tools/reference`.
 
 ### Corrigé
 

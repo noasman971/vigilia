@@ -145,7 +145,11 @@ ligne) ; à confirmer par `gh pr checks 2`.
   (11 décembre 2026), corrigée (documentation seule) : README racine (état), README des paquets et de
   `tools/reference` (nom du pape par `popeName`, journaux de mesure de P13, P14 et de la fusion),
   `docs/fidelite.md`, `docs/architecture.md`, registre (`roseVestments` 186, `pentecostVigilOfficeColor`
-  35), CI sous Linux de la PR 2 notée comme rapportée, deux pièges de P13.
+  35), CI sous Linux de la PR 2 notée comme rapportée, deux pièges de P13. Second tour (même jour,
+  documentation et un commentaire) : « N. » du couronnement comparé dans `Oratio`, `Secreta`,
+  `Postcommunio` depuis P13 (`docs/messe.md`, registre) ; `missa.color` 66 écarts des réglages, dont
+  63 attribués et 3 classés (3 février) ; mesures réunies de `docs/messe.md` ; états de
+  `docs/architecture.md` (job « Liturgie ») et de `docs/calendrier.md`.
 - Reste : P15 à P17, PR 3, tag `phase-2`. Questions au propriétaire : section « Décisions
   ouvertes » plus bas.
 
