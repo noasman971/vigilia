@@ -2,8 +2,8 @@
 
 État : **plan de la messe codé (lot P12, 10 décembre 2026)** : jour de la messe, messes du jour,
 formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du
-couronnement, mémoires (lot P11). Sans les textes (composition des propres : lot P13) ni la couleur
-(lot P14). Conception : [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
+couronnement, mémoires (lot P11), couleur (lot P14). Sans les textes (composition des propres :
+lot P13). Conception : [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
 3.5, 6.2 et 6.3. Calendrier, occurrence et mémoires : [calendrier.md](calendrier.md).
 
 Règle de travail : chaque règle cite sa référence. Une question de rubriques n'est jamais tranchée
@@ -20,7 +20,8 @@ Sigles : ceux de l'ADR 0008 (section « Sigles »). `pr` : `missa/propers.pl` ; 
 jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`) et
 explication du jour. Chaque `PlannedMass` a son explication (étapes et décisions) : formulaire,
 `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
-`commemorations`. Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
+`commemorations`, `color` (règles : [calendrier.md](calendrier.md), « Couleur liturgique »).
+Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
 (`src/explanation/rule-catalogue.ts`).
 
 ## Jour de la messe
