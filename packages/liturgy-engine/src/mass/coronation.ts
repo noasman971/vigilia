@@ -17,7 +17,7 @@
  * L'oracle tourne sans ce réglage : il rend « N. ». Ici, le nom vient du réglage à part `popeName`, sous
  * chaque option, comme le réglage « Pope » de DO ; il est donné sous ses deux formes (`PopeNameForms`),
  * et le moteur ne décline rien. Sans lui, `null` (« N. ») : le défaut « Leone » de DO n'est pas repris
- * (écart noté, `docs/messe.md`, « Noms du pape et de l'évêque »).
+ * (écart noté, `docs/messe.md`, « Couronnement » ; formes : « Noms du pape et de l'évêque »).
  *
  * Jour du renvoi : question ouverte (relecture de P12 ; registre, notes de l'entrée). N. 450 renvoie
  * aussi « de la même manière » que la messe votive conventuelle (n. 364), que n. 363b renvoie au premier

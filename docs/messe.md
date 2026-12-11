@@ -197,7 +197,11 @@ ce réglage : il rend « N. » (`tools/reference/README.md`, « Réglages de DO 
 Vigilia prend le nom du réglage `popeName` sous chaque option, comme le réglage « Pope » de DO (quelle
 que soit la date) ; sans réglage, `null` (« N. »), comme l'oracle. Le défaut de DO n'est pas repris :
 le nom du pape régnant est un réglage, pas une donnée du moteur (décision technique). Écart au rendu
-par défaut du site de DO, noté ici ; la clé comparée `coronatio` ne porte que « dite » ou « omise ».
+par défaut du site de DO, noté ici. La clé comparée `coronatio` ne porte que « dite » ou « omise ».
+Depuis le lot P13, les clés des propres `Oratio`, `Secreta` et `Postcommunio` comparent aussi le
+« N. » de l'oraison jointe. Le moteur le rend sans `popeName`, comme l'oracle : la passe de fidélité
+ne voit donc pas cet écart (**vérifié** : « N. » dans les trois sections de l'oracle chaque 18 mai
+de 2020-2050, 31 fois chacune, et 0 écart de fidélité ; `tools/reference/README.md`, « Réglages de DO absents de l'oracle »).
 Forme du nom : deux formes saisies, aucune déclinaison (ci-dessous, « Noms du pape et de l'évêque ») ;
 le Te igitur de la Vigile pascale (`Quad6-6r`, « Full text ») porte aussi « N.p » (voie de DO à relire,
 **non vérifié**).
@@ -384,13 +388,14 @@ le texte, non. Elle est maintenant admise et gardée, comme chez DO. Jours consu
 
 ## Mesures (2020-2050)
 
-Composition des propres (11 décembre 2026, `liturgie:comparer -- --check`) : passe de fidélité, 0
-écart sur les dix sections (11 592 messes) ; `Introitus`, `Oratio`, `Graduale`, `Offertorium`,
-`Secreta`, `Prefatio`, `Communio` identiques partout ; `Lectio` 103, `Evangelium` 168,
-`Postcommunio` 2 identiques aux lignes vides près (règle 3 ; `Postcommunio` : `Commune/Coronatio` le
-18 mai 2039 et 2050). Passe des réglages : 1 986 écarts, tous attribués à une décision du
-propriétaire (propres : préface 800, collecte et postcommunion 75 chacune, secrète 53, autres sections
-5 chacune). **Vérifié.**
+Composition des propres (11 décembre 2026, piste « propres » du lot P13, partie de `f51a869`, avant
+la relecture de P12 ; `liturgie:comparer -- --check`) : passe de fidélité, 0 écart sur les dix
+sections (11 592 messes) ; `Introitus`, `Oratio`, `Graduale`, `Offertorium`, `Secreta`, `Prefatio`,
+`Communio` identiques partout ; `Lectio` 103, `Evangelium` 168, `Postcommunio` 2 identiques aux
+lignes vides près (règle 3 ; `Postcommunio` : `Commune/Coronatio` le 18 mai 2039 et 2050). Passe des
+réglages : 1 986 écarts (piste seule : 953 du plan de la messe d'avant les quatre clés de la relecture
+de P12, et 1 033 des propres), tous attribués à une décision du propriétaire (propres : préface 800,
+collecte et postcommunion 75 chacune, secrète 53, autres sections 5 chacune). **Vérifié.**
 
 Second tour de la relecture de P13 (11 décembre 2026, `liturgie:comparer -- --check`) : mêmes nombres
 dans les deux passes ; `decisionDisagreements` : `secretPostcommunionCommemorations` 4 jours, 0 écart
@@ -399,12 +404,20 @@ attribué (réglée sur `do`) ; `coronationOnMissionSunday` 0. Option `same-as-c
 DO de la relecture (1960-1985, 2051-2075, passe de fidélité) : 0 écart sur les dix sections (8 avant le
 second tour : secrète et postcommunion des 10 mai 1961, 1972, 2051, 2056). **Vérifié.**
 
+Après la fusion des pistes P13 et P14 (11 décembre 2026, `feature/phase-2-messe`,
+`liturgie:comparer -- --check`, code 0) : clés des propres, mêmes nombres dans les deux passes. Passe
+des réglages : plan de la messe 968 écarts (gagnant de l'office compris ; ci-dessous) et propres
+1 033, soit 2 001, tous attribués ; avec la couleur (`horas.color` 170, `missa.color` 66, dont les 3
+écarts de fidélité du 3 février, classés), 2 237 en tout, dont 2 234 hors fidélité, tous attribués
+(`docs/fidelite.md`, « Comparaison liturgique », entrée de la fusion). Passe de fidélité : 0 écart
+sur les clés de la messe hors de la couleur. **Vérifié** (relecture de la fusion).
+
 `npm run liturgie:comparer -- --check` (10 décembre 2026 ; relecture de P12, 11 décembre 2026) :
 
 - Passe de fidélité (`divinum-officium`) : 0 écart sur toutes les clés comparées, dont `missa.winner`,
   `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
   `lastGospel`, `coronatio`, `commemorations` (11 592 messes). **Vérifié.** Depuis la relecture,
-  aussi le formulaire de chaque messe, que la composition (lot P13) lira : `massChoice` (nom de la
+  aussi le formulaire de chaque messe, que la composition (lot P13) lit : `massChoice` (nom de la
   messe), `rankLine`, `rule` (conditions de la messe n jugées), `commune` ; 0 écart. **Vérifié.**
 - Passe des réglages (`current`) : 968 écarts, tous attribués à une décision du propriétaire :
   préface 800, Credo 77, mémoires 35, couronnement 31, gagnant de la messe 5, rang, règle et commun
@@ -431,7 +444,8 @@ second tour : secrète et postcommunion des 10 mai 1961, 1972, 2051, 2056). **V�
   clé ou une trace en 2020-2050 (vues par `liturgie:comparer` et `test:contenu`) ; 3 sont sans effet
   avec les données de 1960 : office du samedi relu, borne du 6 janvier de la préface de Noël (non
   atteinte), « =…; » de la préface d’une mémoire (le plan ne garde que le nom ; la composition, lot
-  P13, lira ce reste).
+  P13, lit ce reste depuis la fusion des pistes P13 et P14 : effet de cette mutation sur les propres
+  non mesuré, la mesure étant d'avant la composition).
 - **Vérifié** aussi (second tour de la relecture de P12) : nom du pape du réglage sous chaque option
   du couronnement, « N. » sans lui ; phrase de la préface quand sa section manque (« aucune ») ; tests
   sans base, qui échouent sur le code d'avant. Jours qui séparent les lectures (a) et (b) du renvoi
