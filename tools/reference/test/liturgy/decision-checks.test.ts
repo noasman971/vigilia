@@ -267,7 +267,7 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('60 décisions ; aux lots P09 à P12 et P14, quarante-six points de décision écrits : les 43 à disagreesOn non nul sont mesurées', () => {
+  it('60 décisions ; aux lots P09 à P12 et P14, quarante-six points de décision écrits : les 44 à disagreesOn non nul sont mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(60);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
@@ -300,6 +300,7 @@ describe('registre du moteur vu par la comparaison', () => {
         'triduumOfficeColor',
         'easterVigilMassColor',
         'pentecostVigilOfficeColor',
+        'sacredHeartColor',
         'dedicationFeasts',
         'trinityAndCorpusChristiColor',
       ].sort(),

@@ -4,13 +4,15 @@
  * sanctoral, puis commun → genre → couleur (CR n. 117-132, à vérifier), et huit points de décision
  * (`roseVestments`, `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`,
  * `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor`).
+ * N. 120a (fêtes du Seigneur) n'est cité sans décision que pour les fêtes que DO marque « Festum
+ * Domini » à l'office et à la messe ; ailleurs, l'option `do` suit la marque de la [Rule] du domaine.
  *
  * Écrite d'après le Code. Divinum Officium tire sa couleur du titre du gagnant (`Main` l. 26-58) ;
  * aucune de ses lignes n'est portée. L'option `do` de ces décisions rend sa couleur, sans parties,
  * les jours où elle s'écarte de la lecture du Code (règle propre à DO).
  */
 import type { FileId } from '@vigilia/content-schema';
-import { confirmWithTrace, decideWithTrace, type DecidedValue } from '../calendar/calendar-decisions.ts';
+import { decideWithTrace, type DecidedValue } from '../calendar/calendar-decisions.ts';
 import type { DayInDomain } from '../compute-day.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
 import { matchesRule, type RuleLines } from '../data/rule-lines.ts';
@@ -30,7 +32,11 @@ export type LiturgicalColor = (typeof LITURGICAL_COLORS)[number];
 /** Règle de la couleur (catalogue, `color.*`). */
 export type ColorRuleId = Extract<RuleId, `color.${string}`>;
 
-/** Parties qui ont leur couleur (option `office-and-mass` de `dayColorSource`). */
+/**
+ * Parties qui ont leur couleur : option `office-and-mass` de `dayColorSource` (messes des Rameaux, du
+ * Vendredi saint et de la vigile pascale) et option `white-until-mass` de `pentecostVigilOfficeColor`
+ * (office de la vigile de la Pentecôte : `hours-before-mass`, `hours-from-mass`).
+ */
 export const COLOR_PARTS = [
   'blessing-and-procession',
   'mass',
@@ -59,7 +65,12 @@ export type ColorAssignment = {
   /** Couleur permise à sa place (rose, `roseVestments` : `violet-or-rose`), ou `null`. */
   readonly permittedColor: LiturgicalColor | null;
   readonly ruleId: ColorRuleId;
-  /** Parties, dans l'ordre de la célébration ; vide si une seule couleur. */
+  /**
+   * Parties ; vide si une seule couleur. Chaque partie est un ensemble de rites, pas une plage : les
+   * parties sont rangées selon leur premier rite, et une partie peut reprendre après une autre. À la
+   * vigile pascale, `rites-before-mass` réunit tous les rites d'avant la messe hors l'Exsultet et les
+   * promesses du baptême, avant comme après l'Exsultet (leçons, litanies, bénédiction des fonts ; n. 128b).
+   */
   readonly parts: readonly ColorPart[];
 };
 
@@ -77,18 +88,20 @@ export type ColorSubject = {
   readonly monthWeek: string | null;
 };
 
+/** Décisions dont l'option `do` suit la marque « Festum Domini » de la [Rule] du domaine. */
+type LordsFeastMarkDecisionId = 'trinityAndCorpusChristiColor' | 'sacredHeartColor';
+
 /**
  * Choix avant les décisions : couleur fixe, ou point de décision à consulter. `day-source` :
  * `dayColorSource` (office des Rogations ; parties des Rameaux et du Vendredi saint) ;
  * `triduum-office` : `triduumOfficeColor` ; `easter-vigil-mass` : `easterVigilMassColor` (couleur
- * principale) et `dayColorSource` (parties).
+ * principale) et `dayColorSource` (parties) ; `lords-feast-mark` : Trinité, Fête-Dieu, Sacré-Cœur.
  */
 type ColorChoice =
   | { readonly kind: 'fixed'; readonly assignment: ColorAssignment }
   | { readonly kind: 'rose-sunday' }
-  | { readonly kind: 'sacred-heart' }
   | { readonly kind: 'dedication' }
-  | { readonly kind: 'trinity-or-corpus-christi' }
+  | { readonly kind: 'lords-feast-mark'; readonly decisionId: LordsFeastMarkDecisionId }
   | { readonly kind: 'day-source'; readonly titleColor: LiturgicalColor; readonly rubrics: ColorAssignment }
   | { readonly kind: 'triduum-office'; readonly titleColor: LiturgicalColor }
   | { readonly kind: 'pentecost-vigil-office' }
@@ -152,7 +165,10 @@ function selectEpiphanyWeekColor(date: CivilDate): ColorChoice {
     : fixed('green', 'color.time-after-pentecost');
 }
 
-/** Parties de la vigile pascale sous `office-and-mass` de `dayColorSource` (n. 119b, 122, 128b). */
+/**
+ * Parties de la vigile pascale sous `office-and-mass` de `dayColorSource` (n. 119b, 122, 128b). Les
+ * rites violets (`rites-before-mass`) se font avant et après l'Exsultet : voir `ColorAssignment.parts`.
+ */
 const EASTER_VIGIL_PARTS: readonly ColorPart[] = [
   part('rites-before-mass', 'violet', 'color.septuagesima-and-lent'),
   part('exsultet', 'white', 'color.easter-vigil'),
@@ -210,8 +226,10 @@ function selectPaschaltideColor(day: TemporalDay, subject: ColorSubject): ColorC
 }
 
 function selectTimeAfterPentecostColor(day: TemporalDay, subject: ColorSubject): ColorChoice {
-  if (isDay(day, 1, 0) || isDay(day, 1, 4)) return { kind: 'trinity-or-corpus-christi' };
-  if (isDay(day, 2, 5)) return { kind: 'sacred-heart' };
+  if (isDay(day, 1, 0) || isDay(day, 1, 4)) {
+    return { kind: 'lords-feast-mark', decisionId: 'trinityAndCorpusChristiColor' };
+  }
+  if (isDay(day, 2, 5)) return { kind: 'lords-feast-mark', decisionId: 'sacredHeartColor' };
   const isEmberDay = subject.monthWeek !== null && SEPTEMBER_EMBER_DAY_PATTERN.test(subject.monthWeek);
   return isEmberDay
     ? fixed('violet', 'color.september-ember-days')
@@ -261,7 +279,7 @@ const PART_LABELS: Readonly<Record<ColorPartId, string>> = {
   mass: 'messe',
   'liturgical-action': 'action liturgique',
   communion: 'communion',
-  'rites-before-mass': 'rites avant la messe',
+  'rites-before-mass': 'rites avant la messe, hors Exsultet et promesses',
   exsultet: 'Exsultet',
   'baptismal-promises': 'promesses du baptême',
   'hours-before-mass': 'heures avant la messe',
@@ -282,7 +300,7 @@ export function describeColorAssignment(assignment: ColorAssignment): string {
   return parts.length === 0 ? base : `${base} (${describeColorParts(parts)})`;
 }
 
-/** Parties en français (« rites avant la messe : violet ; Exsultet : blanc »), ou « sans parties ». */
+/** Parties en français (« bénédiction et procession des rameaux : rouge ; messe : violet »), ou « sans parties ». */
 function describeColorParts(parts: readonly ColorPart[]): string {
   if (parts.length === 0) return 'sans parties';
   return parts.map((item) => `${PART_LABELS[item.part]} : ${COLOR_LABELS[item.color]}`).join(' ; ');
@@ -326,11 +344,6 @@ function decideRoseVestments(context: DecisionContext): ResolvedColor {
   return decideColor('roseVestments', outcomes, context);
 }
 
-function confirmSacredHeart(context: DecisionContext): ResolvedColor {
-  const white = assign('white', 'color.lords-feast');
-  return toResolvedColor(confirmWithTrace('sacredHeartColor', white, context, describeColorAssignment));
-}
-
 const LORDS_FEAST_PATTERN = /Festum Domini/iu;
 const describeFeastClass = (isLordsFeast: boolean) => (isLordsFeast ? 'fête du Seigneur' : 'autre fête');
 
@@ -347,12 +360,19 @@ function decideDedication(rule: RuleLines, context: DecisionContext): ResolvedCo
   return toLordsFeastColor(decideWithTrace('dedicationFeasts', outcomes, context, describeFeastClass));
 }
 
-/** Trinité, Fête-Dieu : marque de DO (aucune au calendrier de 1960), ou fête du Seigneur (n. 120a). */
-function decideTrinityOrCorpusChristi(rule: RuleLines, context: DecisionContext): ResolvedColor {
+/**
+ * Trinité, Fête-Dieu (`trinityAndCorpusChristiColor`), Sacré-Cœur (`sacredHeartColor`) : marque
+ * « Festum Domini » de la [Rule] du domaine (`do` ; aucune pour les deux premières, l'office seul pour
+ * le Sacré-Cœur), ou fête du Seigneur (n. 120a, `lords-feast`).
+ */
+function decideLordsFeastMark(
+  id: LordsFeastMarkDecisionId,
+  rule: RuleLines,
+  context: DecisionContext,
+): ResolvedColor {
   const isMarked = matchesRule(rule, LORDS_FEAST_PATTERN);
   const outcomes = { do: () => isMarked, 'lords-feast': () => true };
-  const decided = decideWithTrace('trinityAndCorpusChristiColor', outcomes, context, describeFeastClass);
-  return toLordsFeastColor(decided);
+  return toLordsFeastColor(decideWithTrace(id, outcomes, context, describeFeastClass));
 }
 
 function decideDayColorSource(
@@ -407,12 +427,10 @@ function resolveChoice(choice: ColorChoice, subject: ColorSubject, context: Deci
       return { assignment: choice.assignment, decision: null };
     case 'rose-sunday':
       return decideRoseVestments(context);
-    case 'sacred-heart':
-      return confirmSacredHeart(context);
     case 'dedication':
       return decideDedication(subject.rule, context);
-    case 'trinity-or-corpus-christi':
-      return decideTrinityOrCorpusChristi(subject.rule, context);
+    case 'lords-feast-mark':
+      return decideLordsFeastMark(choice.decisionId, subject.rule, context);
     case 'day-source':
       return decideDayColorSource(choice, context);
     case 'triduum-office':
@@ -492,8 +510,8 @@ export function computeMassColor(
 export type MassColor = { readonly massNumber: number; readonly color: ColorAssignment | null };
 
 /**
- * Couleurs d'un jour (ADR 0008, section 3.5) : l'office et chaque messe, avec leurs parties. Sous
- * l'option `do` de `dayColorSource`, la couleur du jour de DO (ordo) est celle de l'office.
+ * Couleurs d'un jour (ADR 0008, section 3.5) : l'office et chaque messe, avec leurs parties. La couleur
+ * du jour de DO (ordo) est celle de l'office.
  */
 export type ColorResult = { readonly office: ColorAssignment | null; readonly masses: readonly MassColor[] };
 

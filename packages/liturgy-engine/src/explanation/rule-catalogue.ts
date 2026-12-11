@@ -473,7 +473,7 @@ const COLOR_RULES = {
     ['dayColorSource'],
   ),
   'color.easter-vigil': colorRule(
-    'vigile pascale : messe, Exsultet et promesses du baptême en blanc, rites d’avant la messe en violet',
+    'vigile pascale : messe, Exsultet et promesses du baptême en blanc, autres rites en violet',
     ['119b', '122', '128b'],
     ['easterVigilMassColor'],
   ),
@@ -533,6 +533,7 @@ const COLOR_RULES = {
       'triduumOfficeColor',
       'easterVigilMassColor',
       'pentecostVigilOfficeColor',
+      'sacredHeartColor',
       'dedicationFeasts',
       'trinityAndCorpusChristiColor',
     ],

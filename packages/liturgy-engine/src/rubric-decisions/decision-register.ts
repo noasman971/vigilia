@@ -1605,7 +1605,7 @@ export const RUBRIC_DECISIONS = [
     phase: 2,
     group: 'color',
     question:
-      'Couleur : une par domaine, tirée du titre du gagnant (DO), ou office et messe selon les rubriques, avec leurs parties ?',
+      'Office des Rogations, et parties des messes des Rameaux, du Vendredi saint et de la vigile pascale : couleur du titre (DO), ou selon les rubriques ?',
     rules: [
       { source: 'CR', number: '88' },
       { source: 'CR', number: '119b' },
@@ -1619,11 +1619,12 @@ export const RUBRIC_DECISIONS = [
     options: {
       do: {
         label:
-          'Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l’office (ordo de DO)',
+          'Couleur du titre, sans parties : office des Rogations violet ; Rameaux, Vendredi saint et vigile pascale d’une seule couleur',
         rules: [],
       },
       'office-and-mass': {
-        label: 'Office et messe selon les rubriques, avec les parties',
+        label:
+          'Selon les rubriques : office des Rogations blanc ; parties des messes des Rameaux, du Vendredi saint et de la vigile pascale',
         rules: [
           { source: 'CR', number: '119b' },
           { source: 'CR', number: '122' },
@@ -1767,26 +1768,47 @@ export const RUBRIC_DECISIONS = [
   },
   {
     id: 'sacredHeartColor',
-    kind: 'confirmation',
+    kind: 'disagreement',
     phase: 2,
     group: 'color',
-    question: 'Sacré-Cœur : blanc ?',
+    question:
+      'Sacré-Cœur : son blanc vient-il de n. 120a (fêtes du Seigneur) à la messe comme à l’office, ou de la marque de DO, que seul l’office porte ?',
     rules: [
       { source: 'CR', number: '120a' },
       { source: 'CR', number: '124a' },
     ],
     options: {
-      do: { label: 'Blanc', rules: [] },
+      do: {
+        label: 'Marques de DO par domaine : fête du Seigneur à l’office, couleur du titre à la messe',
+        rules: [],
+      },
+      'lords-feast': {
+        label: 'Fête du Seigneur à l’office et à la messe',
+        rules: [{ source: 'CR', number: '120a' }],
+      },
     },
     doOption: 'do',
-    readingOfRubrics: 'Blanc (n. 120a), pas rouge (n. 124a ne vise pas cette fête).',
-    readingIsExplicit: true,
-    writtenRubricsOption: 'do',
-    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
-    appliesOn: { kind: 'measured', expectedCount: 31 },
-    disagreesOn: null,
+    readingOfRubrics:
+      'Blanc aux fêtes du Seigneur, sauf celles de la Passion (n. 120a) ; pas rouge (n. 124a ne vise pas cette fête). Le Code ne donne pas la liste des fêtes du Seigneur (lordsFeastsList) : y ranger le Sacré-Cœur est une lecture. Blanc sous les deux options.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'Main', lines: 'l. 26-58' },
+      { file: 'web/www/horas/Latin/Tempora/Pent02-5.txt', lines: '[Rule]' },
+      { file: 'web/www/missa/Latin/Tempora/Pent02-5.txt', lines: '[Rule]' },
+    ],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Tempora/Pent02-5 gagnant, office et messe (mesuré au lot P14 ; les options ne divergent qu’à la messe).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté, à la messe : blanc sous les deux options, seule la règle citée change (mesuré à la seconde relecture de P14).',
+    },
     examples: [],
-    status: { state: 'provisional', option: 'do' },
+    status: { state: 'pending' },
   },
   {
     id: 'dedicationFeasts',

@@ -158,22 +158,22 @@ describe('registre : lectures et états (politique A)', () => {
 });
 
 describe('registre : comptes attendus (ADR 0008, section 7.6 ; changent sur réponse du propriétaire ou question nouvelle)', () => {
-  it('writtenRubricsOption : autre que do 19, do 11, nulle 30', () => {
+  it('writtenRubricsOption : autre que do 19, do 10, nulle 31', () => {
     expect(count((d) => d.writtenRubricsOption !== null && d.writtenRubricsOption !== 'do')).toBe(19);
-    expect(count((d) => d.writtenRubricsOption === 'do')).toBe(11);
-    expect(count((d) => d.writtenRubricsOption === null)).toBe(30);
+    expect(count((d) => d.writtenRubricsOption === 'do')).toBe(10);
+    expect(count((d) => d.writtenRubricsOption === null)).toBe(31);
   });
 
-  it('états : provisional 30, pending 30, decided 0', () => {
-    expect(count((d) => d.status.state === 'provisional')).toBe(30);
-    expect(count((d) => d.status.state === 'pending')).toBe(30);
+  it('états : provisional 29, pending 31, decided 0', () => {
+    expect(count((d) => d.status.state === 'provisional')).toBe(29);
+    expect(count((d) => d.status.state === 'pending')).toBe(31);
     expect(count((d) => d.status.state === 'decided')).toBe(0);
   });
 
-  it('disagreesOn : dates 12, mesuré 19, nul 29', () => {
+  it('disagreesOn : dates 12, mesuré 20, nul 28', () => {
     expect(count((d) => d.disagreesOn?.kind === 'dates')).toBe(12);
-    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(19);
-    expect(count((d) => d.disagreesOn === null)).toBe(29);
+    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(20);
+    expect(count((d) => d.disagreesOn === null)).toBe(28);
   });
 
   it('phases : 47 entrées de la phase 2, 8 de la phase 5, 1 de la phase 3, 2 hors phase, 2 locales', () => {

@@ -88,7 +88,7 @@ describe('dayColorSource : parties de la messe', () => {
     expect(describeColorDecision(current, 'dayColorSource').mass[0]?.outcomes).toEqual({
       do: 'sans parties',
       'office-and-mass':
-        'rites avant la messe : violet ; Exsultet : blanc ; promesses du baptême : blanc ; messe : blanc',
+        'rites avant la messe, hors Exsultet et promesses : violet ; Exsultet : blanc ; promesses du baptême : blanc ; messe : blanc',
     });
   });
 });
