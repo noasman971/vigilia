@@ -67,13 +67,15 @@ describe('papalCoronationAnniversary', () => {
   });
 
   it('configured : date et nom du réglage ; messe des défunts exclue', () => {
-    const papalCoronation = { month: 3, day: 12, popeName: '  Leo  ' };
+    const papalCoronation = { month: 3, day: 12, popeName: { accusative: '  Leonem  ', ablative: 'Leone' } };
     const planned = planTestMass('2026-03-12', {}, { policy: 'current', papalCoronation });
-    expect(readFirstMass(planned).coronation).toEqual({ popeName: 'Leo' });
+    expect(readFirstMass(planned).coronation).toEqual({
+      popeName: { accusative: 'Leonem', ablative: 'Leone' },
+    });
     expect(describeMassDecision(planned, 'papalCoronationAnniversary')).toEqual([
       {
         option: 'configured',
-        outcomes: { do: 'omise', 'may-18-with-impediments': 'omise', configured: 'dite (Leo)' },
+        outcomes: { do: 'omise', 'may-18-with-impediments': 'omise', configured: 'dite (Leonem)' },
         optionsDisagree: true,
       },
     ]);

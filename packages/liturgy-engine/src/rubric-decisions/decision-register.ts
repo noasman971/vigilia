@@ -1727,8 +1727,8 @@ export const RUBRIC_DECISIONS = [
     doSource: [{ file: 'SS', lines: 'conditions (vero, sequitur)' }],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 0,
-      note: '10 clés de textes. Aucun jour en 2020-2050 (lot P13, mesuré) : la composition ne lit pas ces variantes.',
+      expectedCount: 31,
+      note: "10 clés de textes (missa Tempora/Pasc5-3 et Pasc5-3t). Mesuré (relecture de P13) : 31 jours en 2020-2050, chaque vigile de l'Ascension : la liste des mémoires de la messe lit [Commemoratio Oratio] du gagnant (Tempora/Pasc5-3) et trace la décision au plan de la messe. La composition ne lit aucune des 10 clés (0 jour).",
     },
     disagreesOn: null,
     examples: [],

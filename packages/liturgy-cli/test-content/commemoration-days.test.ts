@@ -39,13 +39,17 @@ const database = openContentDatabase(PUBLIC_DATABASE_PATH);
 afterAll(() => database.close());
 const data = readCalendarData(database.rows);
 
-/** Décisions que consultent les mémoires de Laudes et de la messe (lot P11). */
+/**
+ * Décisions que consultent les mémoires de Laudes et de la messe (lot P11) ; `nonRubrica1960Condition` :
+ * texte inclus du gagnant lu à la vigile de l'Ascension (relecture de P13).
+ */
 const COMMEMORATION_DECISIONS: readonly RubricDecisionId[] = [
   'seasonCommemoration',
   'commemorationOrder',
   'commemorationCountLowerClasses',
   'massCommemorationLimitChoice',
   'rogationsGreaterLitanies',
+  'nonRubrica1960Condition',
 ];
 
 const SETTINGS: readonly (readonly [string, EngineSettings])[] = [

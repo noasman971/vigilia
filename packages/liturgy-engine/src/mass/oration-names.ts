@@ -9,8 +9,8 @@
  *   a), à défaut par le [Name] du formulaire, puis de la mémoire retenue ; sans nom, « N. » reste ;
  * - `papal_prayer` : oraison du commun des souverains pontifes (`Commune/C4b`, lu dans l'office), nom
  *   de la règle `OPapa<C|M|D>=Nom;` ; hors des martyrs, le passage entre parenthèses est ôté ;
- * - `replaceNpb` : « N.p » de l'oraison du couronnement remplacé par le nom du pape des réglages, ou
- *   par « N. ».
+ * - `replaceNpb` : « N.p » de l'oraison du couronnement remplacé par l'accusatif du nom du pape donné
+ *   par le réglage (mis tel quel, jamais décliné ; relecture de P13), ou par « N. ».
  */
 import { readSection } from '../text/text-resolution.ts';
 import type { MassTexts } from './mass-texts.ts';
@@ -77,14 +77,13 @@ export function composePapalPrayer(texts: MassTexts, papal: PapalRule, type: str
 }
 
 /**
- * `replaceNpb(…, 'p', 'um')` : « N.p » remplacé par le nom latin du pape, premier des noms séparés
- * par des virgules (forme que DO attend : « Leone », « Francisco »), mis à l'accusatif comme DO
- * (« -e » final en « -em », « -o » final en « -um »), ou par « N. » sans nom.
+ * `replaceNpb(…, 'p', 'um')` : « N.p » remplacé par l'accusatif du nom du pape, tel que le réglage le
+ * donne (« Leonem », « Ioannem Paulum »), ou par « N. » sans réglage. DO déduit l'accusatif de l'ablatif
+ * par la dernière lettre (« -e » en « -em », « -o » en « -um ») ; le moteur ne décline rien (décision
+ * technique, relecture de P13 : la règle de DO échoue sur un nom composé).
  * @param text Oraison du couronnement.
- * @param popeName Nom des réglages, ou `null`.
+ * @param accusative Accusatif du réglage, ou `null`.
  */
-export function replacePopeName(text: string, popeName: string | null): string {
-  const latin = (popeName ?? '').split(',')[0] ?? '';
-  const name = latin === '' ? 'N.' : latin.replace(/[eo]$/u, /e$/u.test(latin) ? 'em' : 'um');
-  return text.replace(/N\.p/gu, () => name);
+export function replacePopeName(text: string, accusative: string | null): string {
+  return text.replace(/N\.p/gu, () => accusative ?? 'N.');
 }

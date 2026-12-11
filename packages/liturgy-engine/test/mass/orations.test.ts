@@ -154,14 +154,32 @@ describe('composeOration : conclusion unique, Missions, couronnement', () => {
     expect(composeOration(texts, 'Oratio')).toBe('$Oremus\n\n\nOratio ficta.\n\n\n');
   });
 
-  it('couronnement : conclusions ôtées, « $Papa », oraison du commun, nom du pape', () => {
+  it('couronnement : conclusions ôtées, « $Papa », oraison du commun, accusatif du réglage tel quel', () => {
     const coronatio = missaSections('Commune/Coronatio', { Oratio: 'Oratio pro N.p ficta.\n$Per Dominum' });
-    const texts = buildTexts([...DAY_ORATIONS, ...coronatio], { coronation: { popeName: 'Leone,Leo' } });
+    const popeName = { accusative: 'Leonem', ablative: 'Leone' };
+    const texts = buildTexts([...DAY_ORATIONS, ...coronatio], { coronation: { popeName } });
     expect(composeOration(texts, 'Oratio')).toBe(
       '$Oremus\n\n\nOratio ficta.\n\n\n_\n$Papa\nOratio pro Leonem ficta.\n$Per Dominum\n\n',
     );
-    expect(replacePopeName('N.p', 'Francisco')).toBe('Franciscum');
+    // Nom composé : mis tel quel (la règle de DO, « Ioanne Paulo » vers « Ioanne Paulum », n'est pas reprise).
+    expect(replacePopeName('pro N.p ficta', 'Ioannem Paulum')).toBe('pro Ioannem Paulum ficta');
+    expect(replacePopeName('N.p', 'Leo')).toBe('Leo');
     expect(replacePopeName('N.p', null)).toBe('N.');
+  });
+
+  // Question ouverte (registre, notes de missionSundayCollect et de papalCoronationAnniversary ; CR n. 445,
+  // 449, 453) : couronnement réglé un dimanche des Missions sous `sub-unica`. Comportement retenu en
+  // attendant la réponse du propriétaire, figé ici : les deux options appliquées telles quelles, trois
+  // oraisons sous la seule conclusion de l'oraison du pape (contraire à n. 445, qui n'en admet qu'une).
+  it('couronnement un dimanche des Missions, `sub-unica` : Propagation jointe, puis oraison du pape (question ouverte)', () => {
+    const coronatio = missaSections('Commune/Coronatio', { Oratio: 'Oratio pro N.p ficta.\n$Per Dominum' });
+    const texts = buildTexts([...DAY_ORATIONS, ...propagation, ...coronatio], {
+      missionSundayCollect: 'sub-unica',
+      coronation: { popeName: null },
+    });
+    expect(composeOration(texts, 'Oratio')).toBe(
+      '$Oremus\n\n\nOratio ficta.\n\n\n!Pro propagatione ficta\nOratio propagationis.\n\n_\n$Papa\nOratio pro N. ficta.\n$Per Dominum\n\n',
+    );
   });
 });
 

@@ -19,6 +19,8 @@ describe('identifiants', () => {
     expect(identifyCommemoratedOffice('Sancti/12-25m2')).toBe('Sancti/12-25');
     expect(identifyCommemoratedOffice('Tempora/PentEpi4-0')).toBe('Tempora/Epi4-0');
     expect(identifyCommemoratedOffice('Commune/Propaganda')).toBe(PROPAGATION_ID);
+    // Ligne T17 (20 octobre un dimanche) : chemin « Sancti/../ » normalisé (correction de P11 au lot P13).
+    expect(identifyCommemoratedOffice('Sancti/../Commune/Propaganda')).toBe(PROPAGATION_ID);
   });
 
   it('texte inclus : alias de l’octave de Noël, des litanies, de la Propagation ; sinon #Commemoratio', () => {

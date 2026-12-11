@@ -746,7 +746,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2036-10-19, 2037-10-18, 2038-10-24, 2039-10-23, 2040-10-21, 2041-10-20, 2042-10-19, 2043-10-18,
     2044-10-23, 2045-10-22, 2046-10-21, 2047-10-20, 2048-10-18, 2049-10-24, 2050-10-23
   - Note : Chaque dimanche du 18 au 24 octobre (avant-dernier dimanche d’octobre).
-- Notes : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul).
+- Notes : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul). Deux questions ouvertes sur l'option sub-unica (relecture de P13, 11 décembre 2026 ; ADR 0008, « Points laissés au propriétaire » ; docs/messe.md, règle 7). (1) Forme : la composition joint l'oraison de la Propagation (Tempora/10-DUP, [Commemoratio <type>]) juste après l'oraison du jour, sans « _ » ni $Oremus, titre « !Pro fidei propagatione » gardé ; la conclusion de la Propagation conclut les deux (chemin sub unica de DO d'avant 1960, `pr` l. 218-238, 263-264 et 765-791). Les n. 444 à 446 disent « sous une seule conclusion » sans décrire la forme. Réponses possibles : (a) garder la forme codée ; (b) prendre la forme que DO donne à l'autre oraison sub unica de 1960, celle du pape (n. 449 ; `pr` l. 249-255 : « _ » et un titre avant l'oraison jointe) ; le texte des oraisons ne change pas. Recommandation : (a), forme de DO pour cette oraison même. (2) Couronnement réglé (papalCoronationAnniversary, option configured) un dimanche des Missions : deux oraisons à joindre sub unica (n. 449 et 453). N. 445 n'en admet qu'une, gardée selon l'ordre de n. 444, les autres omises ; le c) de n. 444 cite 449 avant 453, sans dire si cet ordre départage. Latente : aucun cas sans date réglée (le 18 mai de DO n'est jamais un dimanche des Missions). Comportement retenu en attendant, figé par un test (orations.test.ts) : les deux options appliquées telles quelles, soit l'oraison du jour, la Propagation, puis l'oraison du pape sous la seule conclusion de celle-ci (contraire à n. 445). Réponses possibles : (a) oraison du pape jointe, Propagation omise (n. 445 et ordre de n. 444c ; DO joint aussi l'oraison du pape, et jamais la Propagation en 1960) ; (b) oraison du pape jointe, Propagation dite en mémoire, comme sous l'option do (`pr` l. 311-324). Recommandation : (a).
 
 ### rogationsGreaterLitanies
 
@@ -806,7 +806,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
     2049-05-18, 2050-05-18
   - Note : Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
-- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue).
+- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Relecture de P13 (11 décembre 2026) : sous configured, le réglage papalCoronation donne le nom du pape sous deux formes (accusatif pour l'oraison du couronnement, ablatif pour le canon), mises telles quelles ; le moteur ne décline aucun nom (décision technique, ADR 0008, section 6.4 ; docs/messe.md, « Couronnement »). Le propriétaire saisira les deux formes avec la date. Couronnement réglé un dimanche des Missions sous l'option sub-unica de missionSundayCollect : question ouverte écrite dans les notes de cette entrée (question 2 ; CR n. 445, 449, 453).
 
 ### commemorationOrder
 
@@ -1246,8 +1246,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (0)
-  - Note : 10 clés de textes. Aucun jour en 2020-2050 (lot P13, mesuré) : la composition ne lit pas ces variantes.
+- `appliesOn` : `measured` (31)
+  - Note : 10 clés de textes (missa Tempora/Pasc5-3 et Pasc5-3t). Mesuré (relecture de P13) : 31 jours en 2020-2050, chaque vigile de l'Ascension : la liste des mémoires de la messe lit [Commemoratio Oratio] du gagnant (Tempora/Pasc5-3) et trace la décision au plan de la messe. La composition ne lit aucune des 10 clés (0 jour).
 - `disagreesOn` : `null`
 - Notes : Question déjà ouverte (CLAUDE.md) ; proposer de la clore. Point de décision : lot P13 (conditions des textes). Réponses possibles : confirmer DO et clore (option do : condition toujours fausse en 1960) ; ou la garder ouverte, en lisant la condition selon le jour (ancienne lecture de notre moteur, sans le contexte complet du jour). Recommandation : confirmer DO et clore : avec le contexte complet du jour, notre moteur rend aussi faux.
 

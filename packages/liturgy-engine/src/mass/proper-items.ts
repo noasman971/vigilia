@@ -27,8 +27,7 @@ import { PREFATIONES_FILE } from './preface.ts';
  * Ligne vide qui suit une section dans son fichier : `setupstring` la garde (forme de DO). La base ne
  * la garde pas : **supposé** présente (toute section suivie d'une autre ; la dernière d'un fichier n'en a
  * pas toujours).
- * @param text Section terminée par « 
- ».
+ * @param text Section terminée par « \n ».
  */
 export function appendSectionBlankLine(text: string): string {
   return `${text}\n`;

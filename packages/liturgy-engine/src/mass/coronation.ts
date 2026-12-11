@@ -22,10 +22,11 @@ import {
 } from '../dates/civil-date.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { PrecedenceSlot } from '../precedence/precedence-table.ts';
+import type { PopeNameForms } from '../settings.ts';
 import type { MassFormulary } from './mass-formularies.ts';
 
-/** Oraison du couronnement dite à une messe : nom du pape, ou `null` (« N. » gardé). */
-export type MassCoronation = { readonly popeName: string | null };
+/** Oraison du couronnement dite à une messe : nom du pape (deux formes, réglage), ou `null` (« N. » gardé). */
+export type MassCoronation = { readonly popeName: PopeNameForms | null };
 
 /** Jour de l'année (mois, jour). */
 type MonthDay = { readonly month: number; readonly day: number };
@@ -90,7 +91,7 @@ function isAnniversaryObserved(anniversary: MonthDay, day: CoronationDay): boole
 function computeCoronationOptions(
   formulary: MassFormulary,
   day: CoronationDay,
-  configured: (MonthDay & { readonly popeName: string }) | undefined,
+  configured: (MonthDay & { readonly popeName: PopeNameForms }) | undefined,
 ): { do: MassCoronation | null; may18: MassCoronation | null; configured: MassCoronation | null } {
   const isAllowed = !formulary.isRequiem;
   const isConfiguredSaid = configured !== undefined && isAllowed && isAnniversaryObserved(configured, day);
@@ -102,7 +103,7 @@ function computeCoronationOptions(
 }
 
 const describe = (coronation: MassCoronation | null) =>
-  coronation === null ? 'omise' : `dite (${coronation.popeName ?? 'N.'})`;
+  coronation === null ? 'omise' : `dite (${coronation.popeName?.accusative ?? 'N.'})`;
 
 /**
  * Oraison du couronnement à cette messe, ou `null`.

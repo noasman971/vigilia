@@ -25,14 +25,15 @@ function selectOn(date: string, impeded: readonly string[], settings: EngineSett
   return { coronation, decisions: listAppliedDecisions(context.recorder) };
 }
 
-const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30, popeName: 'Pius' } };
+const PIUS = { accusative: 'Pium', ablative: 'Pio' };
+const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30, popeName: PIUS } };
 
 describe('selectCoronation', () => {
   it('renvoi à travers le changement d’année (30 et 31 décembre empêchés)', () => {
     const impeded = ['2026-12-30', '2026-12-31'];
     expect(selectOn('2026-12-30', impeded, CONFIGURED).coronation).toBeNull();
     expect(selectOn('2026-12-31', impeded, CONFIGURED).decisions).toEqual([]);
-    expect(selectOn('2027-01-01', impeded, CONFIGURED).coronation).toEqual({ popeName: 'Pius' });
+    expect(selectOn('2027-01-01', impeded, CONFIGURED).coronation).toEqual({ popeName: PIUS });
     expect(selectOn('2027-01-02', impeded, CONFIGURED).coronation).toBeNull();
   });
 

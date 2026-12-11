@@ -8,10 +8,13 @@
  * `missionSundayCollect`), mémoire incluse de la mémoire retenue sous la IIe classe (code 22) ; clés de
  * `setcc`, ordre, limite de 1960 et plafond ; grandes litanies (`rogationsGreaterLitanies`). Le gagnant
  * de la messe n prend le suffixe `m<n>` si ce fichier existe (`hc` l. 1756-1760) ; ses en-têtes se lisent
- * avec le numéro de la messe dans les conditions (lot P12, `mass/mass-condition-context.ts`). Règles :
- * CR n. 80, 81, 106-114, 453 (à vérifier).
+ * avec le numéro de la messe dans les conditions (lot P12, `mass/mass-condition-context.ts`). Un texte
+ * inclus `[Commemoratio Oratio]` se lit avec le temps (`tempore`) en plus, comme `setupstring` ; une
+ * variante sous « non rubrica 1960 » (`Tempora/Pasc5-3`, `Pasc5-3t` : vigile de l'Ascension) passe par
+ * le point de décision `nonRubrica1960Condition` (lot P13, relecture). Règles : CR n. 80, 81, 106-114,
+ * 453 (à vérifier).
  */
-import type { CalendarData, FileId } from '@vigilia/content-schema';
+import type { CalendarData, FileId, StoredVariant } from '@vigilia/content-schema';
 import { isMissionSunday } from '../calendar/day-transfers.ts';
 import { readOfficeHeaders, readOfficeString } from '../calendar/office-string.ts';
 import type { DayInDomain } from '../compute-day.ts';
@@ -21,6 +24,7 @@ import { recordStep } from '../explanation/explanation-step.ts';
 import { createMassInput } from '../mass/mass-condition-context.ts';
 import { findMassFormularyFile } from '../mass/mass-formularies.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
+import { computeTempusId, selectTextVariant } from '../text/text-conditions.ts';
 import {
   identifyCommemoratedOffice,
   identifyEmbeddedCommemoration,
@@ -63,13 +67,12 @@ function describeMassDay(
 }
 
 /**
- * Code 2 : un fichier de la liste (l. 293-309). Sous l'option `sub-unica` de `missionSundayCollect`,
- * la Propagation de la foi (`Commune/Propaganda`, un 20 octobre dimanche) n'est pas une mémoire à part :
- * la composition la joint à l'oraison du jour (lot P13), comme `Tempora/10-DUP`.
+ * Code 2 : un fichier de la liste (l. 293-309). `Sancti/../Commune/Propaganda` (ligne T17, un 20 octobre
+ * dimanche) n'est dans la liste que sous l'option `do` de `missionSundayCollect` : la table de l'option
+ * `sub-unica` n'a pas cette ligne (`transfer-rules.ts`, `addMissionSunday`).
  */
-function insertCommemoratedOffice(file: FileId, day: MassDay, collect: string | null): void {
+function insertCommemoratedOffice(file: FileId, day: MassDay): void {
   const id = identifyCommemoratedOffice(file);
-  if (id === PROPAGATION_ID && day.isMissionSunday && collect === 'sub-unica') return;
   const headers = readOfficeHeaders(day.input.data, day.input.domain, file, day.input.conditions);
   const line = headers?.rank?.line ?? '';
   const isAdmitted =
@@ -87,11 +90,31 @@ function isEmbeddedTextRefused(item: FileId, text: string, day: MassDay): boolea
   return isVigil && /Sancti/i.test(item) && !/(08-14|06-23|06-28|08-09)/.test(item);
 }
 
-/** `commemoratio` (l. 461-509) : mémoire incluse dans un office, codes 10 et 22. */
-function insertEmbedded(item: FileId, code: number, id: string, day: MassDay): void {
-  const { data, domain, conditions } = day.input;
-  const text =
-    readHeaderSection(data, { domain, file: item, section: 'Commemoratio Oratio' }, conditions) ?? '';
+/**
+ * `[Commemoratio Oratio]` d'un fichier pour la messe (`%w` de DO, lu par `setupstring` avec tous les
+ * sujets) : contexte des en-têtes et temps (`get_tempus_id`) ; variante choisie par `selectTextVariant`
+ * (« non rubrica 1960 » : point de décision `nonRubrica1960Condition`, tracé au carnet de la messe).
+ * Chaîne vide si la section n'existe pas ce jour-là.
+ */
+function readEmbeddedCollect(day: MassDay, file: FileId): string {
+  const { data, domain, conditions, decisions, week, date, dayOfWeek } = day.input;
+  const tempore = computeTempusId(week, date, dayOfWeek);
+  const context = { ...conditions, subjects: { ...conditions.subjects, tempore } };
+  const select = (variants: readonly StoredVariant[]) => selectTextVariant(variants, context, decisions);
+  return readHeaderSection(data, { domain, file, section: 'Commemoratio Oratio' }, context, select) ?? '';
+}
+
+/**
+ * `commemoratio` (l. 461-509) : mémoire incluse dans un office, codes 10 et 22.
+ * @param text Texte inclus, s'il est déjà lu (gagnant) ; sinon lu ici.
+ */
+function insertEmbedded(
+  item: FileId,
+  code: number,
+  id: string,
+  day: MassDay,
+  text = readEmbeddedCollect(day, item),
+): void {
   if (text === '' || isEmbeddedTextRefused(item, text, day)) return;
   const headers = readOfficeString(item, day.input);
   const key = computeSetccKey(
@@ -110,20 +133,13 @@ function insertWinnerEmbedded(
   precedence: DayInDomain['precedence'],
   collect: string | null,
 ): void {
-  const winnerText =
-    day.winnerFile === null
-      ? ''
-      : (readHeaderSection(
-          day.input.data,
-          { domain: 'missa', file: day.winnerFile, section: 'Commemoratio Oratio' },
-          day.input.conditions,
-        ) ?? '');
+  const winnerText = day.winnerFile === null ? '' : readEmbeddedCollect(day, day.winnerFile);
   const isOctaveText = /Octav/i.test(winnerText) && !/Octav.*?Nativ/i.test(winnerText);
   if (matchesRule(day.rule, /nocomm1960/i) || (isOctaveText && day.rank >= 5 && !day.isMissionSunday)) return;
   if (day.rank > 6.9 || (/Dominica/i.test(day.winnerRank?.line ?? '') && !day.isMissionSunday)) return;
   if (matchesRule(day.rule, /no commemoratio/i)) return;
   if (day.winnerFile !== null)
-    insertEmbedded(day.winnerFile, 10, identifyEmbeddedCommemoration(day.winnerFile), day);
+    insertEmbedded(day.winnerFile, 10, identifyEmbeddedCommemoration(day.winnerFile), day, winnerText);
   if (day.isMissionSunday && collect === 'commemoration')
     insertEmbedded('Tempora/10-DUP', 10, PROPAGATION_ID, day);
   const retained = precedence.retainedCommemoration;
@@ -134,7 +150,7 @@ function insertWinnerEmbedded(
 /** Candidates de la messe, dans l'ordre d'insertion ; clés au-dessus de 999 (`getcc`). */
 function listMassCandidates(day: DayInDomain, mass: MassDay): CommemorationCandidate[] {
   const collect = day.candidates.transfer.missionSunday?.collect ?? null;
-  for (const file of day.precedence.commemorations) insertCommemoratedOffice(file, mass, collect);
+  for (const file of day.precedence.commemorations) insertCommemoratedOffice(file, mass);
   insertWinnerEmbedded(mass, day.precedence, collect);
   const temporal = day.precedence.temporalCommemoration;
   return mass.inserted

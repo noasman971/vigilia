@@ -210,7 +210,7 @@ function appendCoronation(texts: MassTexts, text: string, type: OrationType): st
   const prayer = readSection(texts.reader, 'Commune/Coronatio', type);
   const filled = replacePopeName(
     prayer === null ? '' : appendSectionBlankLine(prayer),
-    texts.coronation.popeName,
+    texts.coronation.popeName?.accusative ?? null,
   );
   return `${text.replace(/\$(Per|Qui) .*\n/gu, '')}_\n$Papa\n${filled}`;
 }

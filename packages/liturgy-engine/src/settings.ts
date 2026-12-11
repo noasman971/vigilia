@@ -10,7 +10,9 @@
  *   comparer.
  *
  * Réglage du couronnement (lot P12) : date et nom du pape régnant, lus par l'option `configured` de
- * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison.
+ * `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option omet l'oraison. Le nom se
+ * donne sous les deux formes que demandent les textes (`PopeNameForms`), mises telles quelles : le moteur
+ * ne décline aucun nom (relecture de P13 ; `docs/messe.md`, « Couronnement »).
  */
 import { countDaysInMonth } from './dates/civil-date.ts';
 import {
@@ -25,11 +27,24 @@ export const RUBRIC_POLICY_IDS = ['divinum-officium', 'written-rubrics', 'curren
 /** Politique de rubriques. */
 export type RubricPolicyId = (typeof RUBRIC_POLICY_IDS)[number];
 
-/** Anniversaire du couronnement du pape régnant : jour (mois, jour) et nom (« N. » des textes). */
+/**
+ * Nom latin du pape régnant, sous les deux formes que demandent les textes, saisies telles quelles (décision
+ * technique, relecture de P13) : le moteur ne décline rien, aucun texte latin n'est produit. DO garde
+ * l'ablatif seul (« Leone ») et en tire l'accusatif par la dernière lettre (`replaceNpb`, `pr`
+ * l. 814-834), ce qui échoue sur un nom composé (« Ioanne Paulo » donne « Ioanne Paulum »).
+ */
+export type PopeNameForms = {
+  /** Accusatif, pour « N.p » de l'oraison du couronnement (`Commune/Coronatio`) : « Leonem ». */
+  readonly accusative: string;
+  /** Ablatif, pour « N.p » du canon (`Ordo/Ordo.txt` l. 216, `Quad6-6r` ; composé en phase 3) : « Leone ». */
+  readonly ablative: string;
+};
+
+/** Anniversaire du couronnement du pape régnant : jour (mois, jour) et nom (« N.p » des textes). */
 export type PapalCoronationSetting = {
   readonly month: number;
   readonly day: number;
-  readonly popeName: string;
+  readonly popeName: PopeNameForms;
 };
 
 /** Réglages d'un calcul. */
@@ -51,7 +66,11 @@ export const DEFAULT_ENGINE_SETTINGS: EngineSettings = Object.freeze({
 export type EngineSettingsInput = {
   readonly policy?: string;
   readonly overrides?: Readonly<Record<string, string>>;
-  readonly papalCoronation?: { readonly month: number; readonly day: number; readonly popeName: string };
+  readonly papalCoronation?: {
+    readonly month: number;
+    readonly day: number;
+    readonly popeName: { readonly accusative: string; readonly ablative: string };
+  };
 };
 
 /**
@@ -71,14 +90,27 @@ function describeOverrideProblem(id: string, option: string): string | null {
   return `option inconnue pour ${id} : « ${option} » (options : ${options.join(', ')})`;
 }
 
-/** Problème du réglage du couronnement, ou `null` (mois, jour d'une année bissextile, nom non vide). */
+/** Problème des formes du nom du pape, ou `null` : accusatif et ablatif, non vides, d'une seule ligne. */
+function describePopeNameProblem(forms: unknown): string | null {
+  if (typeof forms !== 'object' || forms === null) {
+    return 'couronnement : nom du pape attendu sous deux formes (accusative, ablative)';
+  }
+  for (const form of ['accusative', 'ablative'] as const) {
+    const value: unknown = (forms as Readonly<Record<string, unknown>>)[form];
+    if (typeof value !== 'string' || value.trim() === '') return `couronnement : nom du pape vide (${form})`;
+    if (/[\r\n]/u.test(value)) return `couronnement : nom du pape sur plusieurs lignes (${form})`;
+  }
+  return null;
+}
+
+/** Problème du réglage du couronnement, ou `null` (mois, jour d'une année bissextile, nom). */
 function describeCoronationProblem(setting: EngineSettingsInput['papalCoronation']): string | null {
   if (setting === undefined) return null;
   const { month, day, popeName } = setting;
   const isMonth = Number.isInteger(month) && month >= 1 && month <= 12;
   const isDay = isMonth && Number.isInteger(day) && day >= 1 && day <= countDaysInMonth(2000, month);
   if (!isDay) return `couronnement : jour invalide (${month}-${day})`;
-  return typeof popeName === 'string' && popeName.trim() !== '' ? null : 'couronnement : nom du pape vide';
+  return describePopeNameProblem(popeName);
 }
 
 /**
@@ -109,10 +141,12 @@ export function parseEngineSettings(input: EngineSettingsInput): EngineSettings 
   const problems = listEngineSettingsProblems(input);
   if (problems.length > 0) throw new Error(`Réglages du moteur invalides :\n- ${problems.join('\n- ')}`);
   const coronation = input.papalCoronation;
+  const popeName = (forms: PopeNameForms): PopeNameForms =>
+    Object.freeze({ accusative: forms.accusative.trim(), ablative: forms.ablative.trim() });
   const papalCoronation =
     coronation === undefined
       ? {}
-      : { papalCoronation: Object.freeze({ ...coronation, popeName: coronation.popeName.trim() }) };
+      : { papalCoronation: Object.freeze({ ...coronation, popeName: popeName(coronation.popeName) }) };
   return Object.freeze({
     policy: (input.policy ?? DEFAULT_ENGINE_SETTINGS.policy) as RubricPolicyId,
     overrides: Object.freeze({ ...input.overrides }) as EngineSettings['overrides'],
