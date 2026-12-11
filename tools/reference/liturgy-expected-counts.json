@@ -251,7 +251,7 @@
   "decisionDisagreements": {
     "adventPreface": {
       "optionsDisagreeDays": 708,
-      "attributedDifferences": 1470
+      "attributedDifferences": 1532
     },
     "annunciationAndJosephAfterEaster": {
       "optionsDisagreeDays": 8,
@@ -323,7 +323,7 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 12
+      "attributedDifferences": 16
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
@@ -335,7 +335,7 @@
     },
     "papalCoronationAnniversary": {
       "optionsDisagreeDays": 34,
-      "attributedDifferences": 124
+      "attributedDifferences": 125
     },
     "pentecostVigilHancIgitur": {
       "optionsDisagreeDays": 31,
@@ -343,7 +343,7 @@
     },
     "pentecostVigilOfficeColor": {
       "optionsDisagreeDays": 31,
-      "attributedDifferences": 32
+      "attributedDifferences": 35
     },
     "prefaceFromCommemoration": {
       "optionsDisagreeDays": 56,
@@ -355,7 +355,7 @@
     },
     "roseVestments": {
       "optionsDisagreeDays": 62,
-      "attributedDifferences": 155
+      "attributedDifferences": 186
     },
     "sacredHeartColor": {
       "optionsDisagreeDays": 31,
@@ -363,7 +363,7 @@
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
-      "attributedDifferences": 52
+      "attributedDifferences": 64
     },
     "saturdayOfOurLadyChristmastidePreface": {
       "optionsDisagreeDays": 18,
