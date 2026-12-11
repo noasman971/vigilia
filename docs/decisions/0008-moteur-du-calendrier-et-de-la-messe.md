@@ -1387,10 +1387,23 @@ Précision du lot P13 (11 décembre 2026) : `composeMass` (`src/mass/compose-mas
   `setfont` de l'oracle ; `Flectamus` et `Dominus vobiscum` lus dans `Ordo/Prayers` ;
 - `getitem` ne lit pas le commun pascal ; `setupstring_layers` : un nom « C<n> » se lit dans `horas` ;
 - option `sub-unica` de `missionSundayCollect` : Propagation jointe à l'oraison du jour sous une
-  conclusion (chemin *sub unica* de DO d'avant 1960 ; forme à valider par le propriétaire) ;
+  conclusion (chemin *sub unica* de DO d'avant 1960) ; forme, et couronnement réglé le même dimanche :
+  deux questions ouvertes, écrites dans les notes de l'entrée au registre (relecture de P13 ; « Points
+  laissés au propriétaire ») ;
 - `$solemn` n'est pas lu (l'oracle le remet à 0 hors des crochets de l'Ordo) ;
 - correction du lot P11 : `Sancti/../Commune/Propaganda` (code 2) admise, chemin normalisé (jours
   consultés : `seasonCommemoration` et `commemorationOrder` 207, `massCommemorationLimitChoice` 73) ;
+- nom du pape (décision technique, relecture de P13) : le réglage `papalCoronation` le donne sous deux
+  formes, `popeName.accusative` (« N.p » de l'oraison du couronnement) et `popeName.ablative` (« N.p »
+  du canon, composé en phase 3), mises telles quelles. Le moteur ne décline aucun nom : DO tire
+  l'accusatif de l'ablatif par la dernière lettre (`replaceNpb`, `pr` l. 814-834), ce qui produit un
+  latin faux pour un nom composé (« Ioanne Paulo » donne « Ioanne Paulum ») ; un texte décliné par le
+  moteur serait un texte inventé. Sans réglage, « N. », comme l'oracle. À signaler au propriétaire, qui
+  saisira les deux formes ;
+- `nonRubrica1960Condition` (relecture de P13) : la liste des mémoires de la messe (lot P11) lit
+  `[Commemoratio Oratio]` du gagnant avec le temps (`tempore`) et par le point de décision : la
+  condition est tracée au plan de chaque vigile de l'Ascension (31 jours en 2020-2050, mesuré) ; la
+  composition ne lit aucune des 10 clés ;
 - mesure : 0 écart de fidélité sur les dix sections, 273 sections identiques aux lignes vides près
   (dernière section d'un fichier).
 
@@ -2565,6 +2578,17 @@ Reste :
   (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
   dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
   `adventPreface`.
+- Lot P13 (relecture, 11 décembre 2026), notes de `missionSundayCollect` au registre : (1) forme
+  de l'option `sub-unica` : Propagation jointe juste après l'oraison du jour, sans « _ » ni
+  `$Oremus`, titre gardé, sa conclusion concluant les deux (forme codée, chemin *sub unica* de DO
+  d'avant 1960), ou forme que DO donne à l'autre oraison *sub unica*, celle du pape (« _ » et un titre
+  avant elle) ; recommandation : la forme codée. (2) Couronnement réglé un dimanche des Missions sous
+  `sub-unica` (latent : aucun cas sans date réglée) : n. 445 n'admet qu'une oraison jointe et omet les
+  autres, selon l'ordre de n. 444 (le c) cite 449 avant 453, sans dire si cet ordre compte) ; le moteur
+  joint aujourd'hui les deux (contraire à n. 445, figé par un test en attendant). Options : oraison du
+  pape jointe et Propagation omise (n. 445 ; DO joint aussi celle du pape), ou oraison du pape jointe et
+  Propagation dite en mémoire (comme sous l'option `do`) ; recommandation : la première. (3) Nom du
+  pape : saisir les deux formes (accusatif, ablatif) dans le réglage `papalCoronation`.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes

@@ -428,13 +428,21 @@ ne compare pas les `id`).
   commémorée, section visée présente) n'est pas repris : à comparer jour par jour en phase 2.
 - Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
 
-**Algorithme de la phase 2** (à porter de `SetupString.pl`, à confirmer par la comparaison jour par
-jour ; aucune décision de rubriques ici) :
+**Algorithme de la phase 2** (porté de `SetupString.pl` pour la messe au lot P13 : `src/text/`,
+`text-resolution.ts`, `kept-references.ts`, `text-conditions.ts` ; règles dans
+[messe.md](messe.md), « Composition des propres ». Confirmé par la comparaison jour par jour : 0 écart
+de fidélité sur les dix sections des propres, 11 592 messes de 2020-2050, 273 sections identiques aux
+lignes vides près. L'office (heures) le reprendra en phase 5 ; aucune décision de rubriques ici, hors
+du point `nonRubrica1960Condition`) :
 
 1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
-   language)`, garder celle de plus grande `position` dont la condition est vraie (`evaluateCondition`).
-   `''` l'est toujours. Aucune vraie : pas de section ce jour-là. Exception connue : 26 clés où une
-   section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
+   language)`, garder celle de plus grande `position` dont la condition est vraie. `''` l'est
+   toujours. Aucune vraie : pas de section ce jour-là. À la messe (lot P13), la condition se juge avec
+   le contexte complet du jour (`createTextConditionContext` : `tempore` porté de `get_tempus_id`,
+   `die` de `get_dayname_for_condition`, `missa`, `feria`, `officio`, `commune`…), par
+   `evaluateTextCondition` : une condition inconnue n'est pas vraie, et « non rubrica 1960 » passe par
+   le point de décision `nonRubrica1960Condition` (fausse, comme DO). Exception connue : 26 clés où
+   une section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
    par une variante de repli.
 2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
    les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
@@ -449,6 +457,8 @@ jour ; aucune décision de rubriques ici) :
    (`orationes.pl`, l. 966-1135). Un renvoi de domaine se résout dans le domaine du lecteur : pour la
    messe, chercher le fichier visé selon `setupstring_layers` (dossier `missa`, sauf `C\d`,
    `Comment.txt` ou fichier absent).
+   À la messe (lot P13), le domaine de lecture suit `setupstring_layers` à chaque renvoi, depuis le
+   domaine du lecteur (`findTextReadingDomain`), et le commun pascal ne s'applique pas (`!$missa`).
    Dans l'office, en temps pascal (`$dayname[0]` contient « Pasc »), remplacer d'abord les noms de
    commun dans le fichier visé, selon `get_loadtime_inclusion` (`SetupString.pl`, l. 521-527) :
    - le remplacement est `s/(C[123][abcd]*)(?![p\d])/$1p/g` : `C1`, `C2`, `C3` et leurs formes à
