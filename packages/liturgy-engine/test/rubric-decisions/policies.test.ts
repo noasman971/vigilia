@@ -165,7 +165,9 @@ describe('réglages du moteur', () => {
     expect(listEngineSettingsProblems({ papalCoronation: { month: 2, day: 29 } })).toEqual([
       'couronnement : 29 février refusé (années communes non réglées)',
     ]);
-    expect(() => parseEngineSettings({ papalCoronation: { month: 2, day: 29 } })).toThrow(/29 février refusé/u);
+    expect(() => parseEngineSettings({ papalCoronation: { month: 2, day: 29 } })).toThrow(
+      /29 février refusé/u,
+    );
   });
 
   it('noms du pape et de l’évêque (relecture de P13, second tour) : deux formes, sans espaces de bord, figés, sans date', () => {
