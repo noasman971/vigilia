@@ -9,13 +9,18 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import type { OfficeStringInput } from '../calendar/office-string.ts';
-import type { Commemoration } from '../commemorations/commemoration.ts';
+import type { MassOration } from '../commemorations/commemoration-sources.ts';
+import type { PropagationForm } from '../commemorations/mass-commemorations.ts';
 import type { DayOfWeek } from '../dates/civil-date.ts';
 import { readSection, type OfficeFile, type TextReader } from '../text/text-resolution.ts';
 import type { MassCoronation } from './coronation.ts';
+import type { OrationCommemorations } from './oration-commemorations.ts';
 
-/** Issue de `missionSundayCollect` un dimanche des Missions, ou `null` un autre jour. */
-export type MissionSundayCollectOutcome = 'commemoration' | 'sub-unica' | null;
+/**
+ * Forme de la Propagation de la foi retenue par le plan un dimanche des Missions (`PlannedMass.propagation` :
+ * `missionSundayCollect`, puis `coronationOnMissionSunday`), ou `null` un autre jour.
+ */
+export type MissionSundayCollectOutcome = PropagationForm | null;
 
 /** Ce que lit la composition d'une messe. */
 export type MassTexts = {
@@ -40,8 +45,11 @@ export type MassTexts = {
   /** Règle (`$rule`) et règle du commun (`$communerule`). */
   readonly rule: string;
   readonly communeRule: string;
-  /** Mémoires de la messe (lot P11), dans l'ordre où elles sont dites. */
-  readonly commemorations: readonly Commemoration[];
+  /**
+   * Mémoires de chaque oraison : la collecte dit la liste du plan (lot P11) ; la secrète et la
+   * postcommunion, la leur (`secretPostcommunionCommemorations`, relecture de P13).
+   */
+  readonly commemorations: Readonly<Record<MassOration, OrationCommemorations>>;
   readonly coronation: MassCoronation | null;
   readonly missionSundayCollect: MissionSundayCollectOutcome;
 };

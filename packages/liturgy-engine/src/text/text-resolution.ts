@@ -3,7 +3,7 @@
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Résolution d'un texte de la base (lot P13 ; ADR 0008, section 6.4 ; `docs/modele-de-donnees.md`,
- * « Algorithme de la phase 2 » ; `docs/messe.md`, « Résolution des textes ») :
+ * « Algorithme de la phase 2 » ; `docs/messe.md`, « Composition des propres », règle 1) :
  *
  * 1. domaine de lecture : `setupstring_layers` (la messe lit dans l'office un nom `Comment$` ou
  *    `C<chiffre>`, ou un fichier absent de `missa`) ;

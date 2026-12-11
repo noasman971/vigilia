@@ -64,6 +64,16 @@ export type VigiliaMass = {
 /** Textes des propres d'une messe, avant affichage (`null` : section que l'Ordo n'affiche pas). */
 export type VigiliaProperTexts = Partial<Record<ProperSection, string | null>>;
 
+/**
+ * Propres d'une messe selon Vigilia : textes, et décisions consultées par la composition seule (celles
+ * du plan sont dans `VigiliaMass`). Depuis la relecture de P13, second tour : la composition décide les
+ * mémoires de la secrète et de la postcommunion (`secretPostcommunionCommemorations`).
+ */
+export type VigiliaComposedMass = {
+  texts: VigiliaProperTexts;
+  appliedDecisions: readonly AppliedDecisionTrace[];
+};
+
 /** Ce que le comparateur demande au moteur. */
 export type VigiliaSide = {
   /** Nom affiché dans les rapports. */
@@ -72,8 +82,8 @@ export type VigiliaSide = {
   computeDay(date: string, settings: VigiliaSettings): VigiliaOffice;
   /** Messes d'une date (`planMass`), sans les textes : le moteur en calcule le nombre (lot P12). */
   planMass(date: string, settings: VigiliaSettings): readonly VigiliaMass[];
-  /** Textes des propres d'une messe (`composeMass`). */
-  composeMass(date: string, massNumber: number, settings: VigiliaSettings): VigiliaProperTexts;
+  /** Propres d'une messe (`composeMass`) : textes et décisions de la composition. */
+  composeMass(date: string, massNumber: number, settings: VigiliaSettings): VigiliaComposedMass;
 };
 
 /**
@@ -85,7 +95,7 @@ export function createBootstrapVigiliaSide(): VigiliaSide {
     description: 'amorçage (aucune clé calculée, lot P02)',
     computeDay: () => ({ keys: {}, appliedDecisions: [] }),
     planMass: () => [],
-    composeMass: () => ({}),
+    composeMass: () => ({ texts: {}, appliedDecisions: [] }),
   };
 }
 
@@ -157,15 +167,19 @@ function collectPropers(
   massNumber: number,
   settings: VigiliaSettings,
   active: ReadonlySet<KeyFamily>,
-  values: SideValues,
+  result: VigiliaDayValues,
 ): void {
-  const texts = side.composeMass(date, massNumber, settings);
+  const { texts, appliedDecisions } = side.composeMass(date, massNumber, settings);
+  result.appliedDecisions.push(...appliedDecisions);
   for (const section of PROPER_SECTIONS) {
     const family: KeyFamily = `missa.propers.${section}`;
     if (!active.has(family)) continue;
     const unit = describeUnitKey({ date, domain: 'missa', massNumber }, family);
     const text = readActiveValue(texts, section, unit);
-    values.set(unit, { family, value: typeof text === 'string' ? normalizeProperText(section, text) : null });
+    result.values.set(unit, {
+      family,
+      value: typeof text === 'string' ? normalizeProperText(section, text) : null,
+    });
   }
 }
 
@@ -192,7 +206,7 @@ export function collectVigiliaValues(
   for (const mass of side.planMass(date, settings)) {
     result.appliedDecisions.push(...mass.appliedDecisions);
     collectMassKeys(mass, date, active, result.values);
-    if (needsPropers) collectPropers(side, date, mass.massNumber, settings, active, result.values);
+    if (needsPropers) collectPropers(side, date, mass.massNumber, settings, active, result);
   }
   return result;
 }

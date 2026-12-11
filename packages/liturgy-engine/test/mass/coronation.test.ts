@@ -26,7 +26,7 @@ function selectOn(date: string, impeded: readonly string[], settings: EngineSett
 }
 
 const PIUS = { accusative: 'Pium', ablative: 'Pio' };
-const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30, popeName: PIUS } };
+const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30 }, popeName: PIUS };
 
 describe('selectCoronation', () => {
   it('renvoi à travers le changement d’année (30 et 31 décembre empêchés)', () => {
@@ -45,6 +45,12 @@ describe('selectCoronation', () => {
     expect(selectOn('2026-05-25', shorter, { policy: 'current', overrides }).coronation).toEqual({
       popeName: null,
     });
+  });
+
+  it('jour réglé sans nom du pape : oraison dite avec « N. » ; nom sans jour : rien (relecture de P13)', () => {
+    const settings = { policy: 'current', papalCoronation: { month: 12, day: 30 } };
+    expect(selectOn('2026-12-30', [], settings).coronation).toEqual({ popeName: null });
+    expect(selectOn('2026-12-30', [], { policy: 'current', popeName: PIUS }).coronation).toBeNull();
   });
 
   it('début du domaine (1583) : les jours d’avant 1583 ne sont pas lus', () => {

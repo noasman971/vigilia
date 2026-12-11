@@ -1,6 +1,6 @@
 // Leçons des Quatre-Temps, d'après missa/propers.pl de Divinum Officium (`LectionesTemporum`,
-// l. 943-975 ; `translate_label` l. 145-155 ; `DominusVobiscum` l. 1229-1235 ; `Flectamus`
-// l. 1222-1227) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+// l. 943-975 ; `translate_label` l. 145-154 ; `DominusVobiscum` l. 1229-1235 ; `Flectamus`
+// l. 1222-1225) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
 // THIRD_PARTY_LICENSES.md.
 /**
  * Leçons des Quatre-Temps (lot P13 ; `docs/messe.md`, « Composition des propres ») : la règle du

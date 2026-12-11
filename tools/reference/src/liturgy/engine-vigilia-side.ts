@@ -33,6 +33,7 @@ import {
 import { PROPER_SECTIONS, type ComparableValue, type MassKey, type OfficeKey } from './comparable-day.ts';
 import type {
   AppliedDecisionTrace,
+  VigiliaComposedMass,
   VigiliaMass,
   VigiliaProperTexts,
   VigiliaSettings,
@@ -132,12 +133,15 @@ function describeEngineMasses(plan: MassPlan): VigiliaMass[] {
   });
 }
 
-/** Propres d'une messe du plan : chaque section, `null` pour toutes si la messe est « Full text ». */
+/**
+ * Propres d'une messe du plan : chaque section, `null` pour toutes si la messe est « Full text » ; traces
+ * des décisions de la composition (mémoires de la secrète et de la postcommunion).
+ */
 function composeEngineMass(
   plan: MassPlan,
   massNumber: number,
   input: { data: CalendarData; texts: TextLookup; settings: VigiliaSettings },
-): VigiliaProperTexts {
+): VigiliaComposedMass {
   const composed = composeMass(
     plan,
     massNumber,
@@ -148,7 +152,7 @@ function composeEngineMass(
   const result: VigiliaProperTexts = {};
   for (const section of PROPER_SECTIONS) result[section] = null;
   for (const section of composed.sections) result[section.section] = section.text;
-  return result;
+  return { texts: result, appliedDecisions: toTraces(composed.explanation.decisions) };
 }
 
 /**

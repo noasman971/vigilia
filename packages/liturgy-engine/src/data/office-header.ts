@@ -25,7 +25,7 @@ const KEPT_REFERENCE_LINE = /^@([^:\s]+):([^:\s]+)$/;
 
 /**
  * Contexte des conditions des en-têtes, pour un jour et un domaine : sujets connus sans l'occurrence
- * (`SS` l. 17-37, `%subjects`). Office : Laudes (`ad Laudes`, comme l'oracle) ; messe : `ad missam`,
+ * (`SS` l. 18-39, `%subjects`). Office : Laudes (`ad Laudes`, comme l'oracle) ; messe : `ad missam`,
  * messe 1 (le numéro de la messe vient du lot P12). Inconnus ici, donc faux dans une condition :
  * `tempore` (temps, `get_tempus_id`), `die` (nom du jour), `officio`, `commune`, `votiva`,
  * `dioecesis`. Dans le calendrier général, seules quatre [Rule] en dépendent, aucun [Rank] ni

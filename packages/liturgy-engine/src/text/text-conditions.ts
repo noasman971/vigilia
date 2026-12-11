@@ -1,9 +1,9 @@
-// Sujets des conditions d'un texte, d'après SetupString.pl de Divinum Officium (`%subjects` l. 17-37,
-// `get_tempus_id` l. 164-213, `get_dayname_for_condition` l. 216-247) (licence MIT, Copyright (c) 2026
+// Sujets des conditions d'un texte, d'après SetupString.pl de Divinum Officium (`%subjects` l. 18-39,
+// `get_tempus_id` l. 165-217, `get_dayname_for_condition` l. 220-252) (licence MIT, Copyright (c) 2026
 // Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Contexte complet des conditions d'un texte de la messe (lot P13 ; ADR 0008, section 6.4 ;
- * `docs/messe.md`, « Résolution des textes ») : les en-têtes se lisent sans `tempore` ni `die`
+ * `docs/messe.md`, « Composition des propres », règle 1) : les en-têtes se lisent sans `tempore` ni `die`
  * (`createHeaderConditionContext`) ; un texte se lit avec tous les sujets du jour. Messe seulement :
  * `$hora` n'est ni Vêpres ni Complies, `ad` vaut `missam`, `votiva` et `dioecesis` sont vides
  * (calendrier général, aucune messe votive).
@@ -84,7 +84,7 @@ function describePentecostTempus(week: string, date: CivilDate, dayOfWeek: DayOf
 }
 
 /**
- * Valeur du sujet `tempore` (`get_tempus_id`, `SS` l. 164-213), pour la messe. Le test d'octobre et
+ * Valeur du sujet `tempore` (`get_tempus_id`, `SS` l. 165-217), pour la messe. Le test d'octobre et
  * de novembre lit la semaine du mois du jour (`$monthday`, posé par `officestring`).
  * @param week Semaine (`$dayname[0]`).
  * @param date Jour.
@@ -100,7 +100,7 @@ export function computeTempusId(week: string, date: CivilDate, dayOfWeek: DayOfW
   );
 }
 
-/** Noms fixes du sujet `die` (`get_dayname_for_condition`, l. 220-237), sans Vêpres ni Complies. */
+/** Noms fixes du sujet `die` (`get_dayname_for_condition`, l. 225-241), sans Vêpres ni Complies. */
 function describeFixedDayName(day: TextDay): string | null {
   const { month, day: dayOfMonth } = day.date;
   const winner = day.winnerFile ?? '';
@@ -123,7 +123,7 @@ function describeFixedDayName(day: TextDay): string | null {
 }
 
 /**
- * Valeur du sujet `die` (`get_dayname_for_condition`, `SS` l. 216-247), pour la messe. `$dayname[2]`
+ * Valeur du sujet `die` (`get_dayname_for_condition`, `SS` l. 220-252), pour la messe. `$dayname[2]`
  * (texte de la mémoire) n'est pas lu : vide.
  * @param day Jour du texte.
  */
@@ -141,7 +141,7 @@ export function computeDayNameForCondition(day: TextDay): string {
 }
 
 /**
- * Contexte complet des conditions d'un texte de la messe (`%subjects`, `SS` l. 17-37).
+ * Contexte complet des conditions d'un texte de la messe (`%subjects`, `SS` l. 18-39).
  * @param day Jour du texte.
  */
 export function createTextConditionContext(day: TextDay): ConditionContext {

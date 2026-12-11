@@ -2,7 +2,8 @@
 // `commemoratio` l. 461-509 ; `getcommemoratio` l. 511-565 ; `delconclusio` l. 765-791) (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
- * Collecte, secrète et postcommunion (lot P13 ; ADR 0008, section 6.4 ; `docs/messe.md`, « Oraisons ») :
+ * Collecte, secrète et postcommunion (lot P13 ; ADR 0008, section 6.4 ; `docs/messe.md`, « Composition
+ * des propres », règles 5 à 7) :
  *
  * 1. oraison du jour (`oratio`, l. 172-216) : `<type>W` en semaine s'il existe, sinon `<type>` du
  *    formulaire (du dimanche si la règle dit `Oratio Dominica` et que le formulaire n'en a pas), puis
@@ -14,14 +15,17 @@
  *    pascal) ; Propagation de la foi jointe sous l'option `sub-unica` de `missionSundayCollect` ;
  *    oraison du couronnement (conclusions ôtées, `$Papa`, `Commune/Coronatio`) ;
  * 4. sauf règle `omit … commemoratio` : oraison de la vigile (règle `Vigilia`), leçons des Quatre-Temps
- *    (collecte), puis chaque mémoire du plan (lot P11), passée par `delconclusio` : « _ » et `$Oremus`
- *    avant la première (sauf à la secrète), conclusions ôtées, la dernière remise à la fin ; au plus
- *    deux oraisons au jour de IIe classe et plus, trois sinon (compte de DO).
+ *    (collecte), puis chaque mémoire de cette oraison (collecte : liste du plan, lot P11 ; secrète et
+ *    postcommunion : leur liste, `mass/oration-commemorations.ts`), passée par `delconclusio` : « _ » et
+ *    `$Oremus` avant la première (sauf à la secrète), conclusions ôtées, la dernière remise à la fin ; au
+ *    plus deux oraisons au jour de IIe classe et plus, trois sinon (compte de DO). Une mémoire sans texte
+ *    est passée, ou marquée `⟦manquant …⟧` sous l'option `same-as-collect`.
  *
  * `$solemn` (`omit` du Triduum) n'est pas lu : l'oracle le remet à 0 hors des crochets de l'Ordo.
  */
 import { readOfficeString } from '../calendar/office-string.ts';
 import type { Commemoration } from '../commemorations/commemoration.ts';
+import type { MassOration } from '../commemorations/commemoration-sources.ts';
 import { describeMissingTarget } from '../text/kept-references.ts';
 import {
   hasOfficeSection,
@@ -42,7 +46,7 @@ import {
 import { appendSectionBlankLine } from './proper-items.ts';
 
 /** Oraison de la messe. */
-export type OrationType = 'Oratio' | 'Secreta' | 'Postcommunio';
+export type OrationType = MassOration;
 
 /** État de `delconclusio` : compte des oraisons, invitation à placer, dernière conclusion. */
 type ConclusionState = { count: number; oremusFlag: string; addConclusio: string };
@@ -188,6 +192,15 @@ function splitLikePerl(text: string): string[] {
   return lines;
 }
 
+/**
+ * Marque d'une mémoire sans texte pour cette oraison (option `same-as-collect` de
+ * `secretPostcommunionCommemorations`) : section de l'office commémoré, ou texte inclus.
+ */
+function describeMissingCommemoration(item: Commemoration, type: OrationType): string {
+  const section = item.origin === 'commemorated-office' ? type : `Commemoratio ${type}`;
+  return `${describeMissingTarget({ file: item.file, section })}\n`;
+}
+
 /** `delconclusio` (l. 765-791) : compte, invitation, conclusions ôtées et la dernière gardée. */
 function removeConclusion(texts: MassTexts, state: ConclusionState, text: string): string {
   state.count += 1;
@@ -215,7 +228,10 @@ function appendCoronation(texts: MassTexts, text: string, type: OrationType): st
   return `${text.replace(/\$(Per|Qui) .*\n/gu, '')}_\n$Papa\n${filled}`;
 }
 
-/** Propagation de la foi jointe à l'oraison du jour (option `sub-unica` de `missionSundayCollect`). */
+/**
+ * Propagation de la foi jointe à l'oraison du jour : forme `sub-unica` retenue par le plan (option de
+ * `missionSundayCollect`, sans oraison du couronnement ce jour-là).
+ */
 function joinPropagation(texts: MassTexts, type: OrationType): string {
   if (texts.missionSundayCollect !== 'sub-unica') return '';
   const text = composeEmbedded(texts, 'Tempora/10-DUP', type);
@@ -250,8 +266,10 @@ export function composeOration(texts: MassTexts, type: OrationType): string {
   const state: ConclusionState = { count: 1, oremusFlag, addConclusio: '' };
   text += composeVigil(texts, office, type, state);
   if (type === 'Oratio') text += composeEmberLessons(texts);
-  for (const item of texts.commemorations) {
-    const commemoration = composeCommemorationText(texts, item, type);
+  const { items, isMissingShown } = texts.commemorations[type];
+  for (const item of items) {
+    let commemoration = composeCommemorationText(texts, item, type);
+    if (commemoration === '' && isMissingShown) commemoration = describeMissingCommemoration(item, type);
     if (commemoration !== '') text += removeConclusion(texts, state, commemoration);
   }
   return text + state.addConclusio;

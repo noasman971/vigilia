@@ -2,8 +2,9 @@
 // oraison du couronnement. Option do : chaque 18 mai, « N. », sans test du jour. Options écrites : à
 // toutes les messes sauf celles des défunts, omise un jour des n° 1, 2, 3 ou 8 du tableau n. 91, renvoyée
 // au premier jour suivant non empêché ; `may-18-with-impediments` garde le 18 mai et « N. »,
-// `configured` lit date et nom dans les réglages (omise sans eux). Consultée seulement si une option dit
-// l'oraison. En 2020-2050 : chaque 18 mai, et le 19 mai 2023, 2034, 2045 (Ascension le 18 ; mesuré).
+// `configured` lit le jour dans le réglage papalCoronation (omise sans lui), le nom dans popeName (« N. »
+// sans lui). Consultée seulement si une option dit l'oraison. En 2020-2050 : chaque 18 mai, et le 19 mai
+// 2023, 2034, 2045 (Ascension le 18 ; mesuré).
 import { describe, expect, it } from 'vitest';
 import { officeHeaders } from '../support/liturgical-day.ts';
 import { describeMassDecision, planTestMass, readFirstMass } from '../support/mass-plan.ts';
@@ -66,9 +67,10 @@ describe('papalCoronationAnniversary', () => {
     ]);
   });
 
-  it('configured : date et nom du réglage ; messe des défunts exclue', () => {
-    const papalCoronation = { month: 3, day: 12, popeName: { accusative: '  Leonem  ', ablative: 'Leone' } };
-    const planned = planTestMass('2026-03-12', {}, { policy: 'current', papalCoronation });
+  it('configured : jour du réglage papalCoronation, nom du réglage popeName ; messe des défunts exclue', () => {
+    const papalCoronation = { month: 3, day: 12 };
+    const popeName = { accusative: '  Leonem  ', ablative: 'Leone' };
+    const planned = planTestMass('2026-03-12', {}, { policy: 'current', papalCoronation, popeName });
     expect(readFirstMass(planned).coronation).toEqual({
       popeName: { accusative: 'Leonem', ablative: 'Leone' },
     });
@@ -83,7 +85,7 @@ describe('papalCoronationAnniversary', () => {
       headers: [...officeHeaders('Sancti/03-12', 'Missa Defunctorum ficta;;Duplex;;3')],
       fixedEntries: [{ monthDay: '03-12', file: 'Sancti/03-12' }],
     };
-    const withRequiem = planTestMass('2026-03-12', requiem, { policy: 'current', papalCoronation });
+    const withRequiem = planTestMass('2026-03-12', requiem, { policy: 'current', papalCoronation, popeName });
     expect(readFirstMass(withRequiem).coronation).toBeNull();
     expect(describeMassDecision(withRequiem, 'papalCoronationAnniversary')).toEqual([]);
   });

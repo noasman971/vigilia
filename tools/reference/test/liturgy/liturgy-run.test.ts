@@ -124,7 +124,8 @@ function createFakeSide(
         appliedDecisions: [],
       })),
     composeMass: (date, massNumber) => ({
-      Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null,
+      texts: { Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null },
+      appliedDecisions: [],
     }),
   };
 }
@@ -215,7 +216,8 @@ describe('sans clé active (livrable du lot P02)', () => {
   it('écrit un texte des propres en écart par son empreinte dans le rapport', () => {
     const side = createFakeSide(DO_WINNERS);
     side.composeMass = (date, massNumber) => ({
-      Oratio: date === '2030-01-01' && massNumber === 1 ? 'Alter.' : null,
+      texts: { Oratio: date === '2030-01-01' && massNumber === 1 ? 'Alter.' : null },
+      appliedDecisions: [],
     });
     const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side });
     const check = updateThenCheck(setup);

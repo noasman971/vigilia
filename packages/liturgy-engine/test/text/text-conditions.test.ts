@@ -1,5 +1,5 @@
 // Sujets `tempore` et `die` des conditions d'un texte de la messe (lot P13, relecture) : une ligne par
-// branche de `get_tempus_id` (`SS` l. 165-213) et de `get_dayname_for_condition` (`SS` l. 216-247), hors
+// branche de `get_tempus_id` (`SS` l. 165-217) et de `get_dayname_for_condition` (`SS` l. 220-252), hors
 // Vêpres et Complies. Valeurs attendues lues dans le code de DO, pas dans le port. `week` est
 // `$dayname[0]` (nom de `getweek`, sans jour : « Pasc6 ») ; les motifs de DO à jour (« Pasc6-5 »,
 // « Epi1-3 ») sont testés tels quels. Fichiers et titres de remplissage.

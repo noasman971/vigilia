@@ -231,6 +231,10 @@
       "optionsDisagreeDays": 0,
       "attributedDifferences": 0
     },
+    "coronationOnMissionSunday": {
+      "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
     "credoSecondClassFeasts": {
       "optionsDisagreeDays": 27,
       "attributedDifferences": 27
@@ -301,6 +305,10 @@
     },
     "seasonCommemoration": {
       "optionsDisagreeDays": 0,
+      "attributedDifferences": 0
+    },
+    "secretPostcommunionCommemorations": {
+      "optionsDisagreeDays": 4,
       "attributedDifferences": 0
     }
   },

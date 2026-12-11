@@ -141,37 +141,50 @@ describe('réglages du moteur', () => {
     expect(selectDecisionOption('roseVestments', settings).option).toBe('do');
   });
 
-  it('couronnement (lot P12) : date contrôlée, nom sous deux formes sans espaces de bord, réglage figé', () => {
-    const PIUS = { accusative: 'Pium', ablative: 'Pio' };
-    const papalCoronation = { month: 2, day: 29, popeName: { accusative: ' Pium ', ablative: 'Pio ' } };
-    const settings = parseEngineSettings({ policy: 'current', papalCoronation });
-    expect(settings.papalCoronation).toEqual({ month: 2, day: 29, popeName: PIUS });
+  it('couronnement (lot P12) : jour contrôlé, réglage figé, sans nom (relecture de P13, second tour)', () => {
+    const settings = parseEngineSettings({ policy: 'current', papalCoronation: { month: 2, day: 29 } });
+    expect(settings.papalCoronation).toEqual({ month: 2, day: 29 });
     expect(Object.isFrozen(settings.papalCoronation)).toBe(true);
-    expect(Object.isFrozen(settings.papalCoronation?.popeName)).toBe(true);
     expect(parseEngineSettings({}).papalCoronation).toBeUndefined();
-    expect(
-      listEngineSettingsProblems({
-        papalCoronation: { month: 13, day: 1, popeName: PIUS },
-      }),
-    ).toEqual(['couronnement : jour invalide (13-1)']);
-    expect(listEngineSettingsProblems({ papalCoronation: { month: 4, day: 31, popeName: PIUS } })).toEqual([
+    expect(listEngineSettingsProblems({ papalCoronation: { month: 13, day: 1 } })).toEqual([
+      'couronnement : jour invalide (13-1)',
+    ]);
+    expect(listEngineSettingsProblems({ papalCoronation: { month: 4, day: 31 } })).toEqual([
       'couronnement : jour invalide (4-31)',
     ]);
-    const problems = (popeName: unknown) =>
+    // Forme du premier tour (nom dans le réglage du couronnement) : refusée, le nom se donne à part.
+    const withName = { month: 4, day: 30, popeName: { accusative: 'Pium', ablative: 'Pio' } };
+    expect(listEngineSettingsProblems({ papalCoronation: withName })).toEqual([
+      'couronnement : le nom du pape se donne à part (réglage popeName)',
+    ]);
+  });
+
+  it('noms du pape et de l’évêque (relecture de P13, second tour) : deux formes, sans espaces de bord, figés, sans date', () => {
+    const PIUS = { accusative: 'Pium', ablative: 'Pio' };
+    const PETRUS = { accusative: 'Petrum', ablative: 'Petro' };
+    const settings = parseEngineSettings({
+      popeName: { accusative: ' Pium ', ablative: 'Pio ' },
+      bishopName: { accusative: 'Petrum', ablative: ' Petro' },
+    });
+    expect(settings.popeName).toEqual(PIUS);
+    expect(settings.bishopName).toEqual(PETRUS);
+    expect(settings.papalCoronation).toBeUndefined();
+    expect(Object.isFrozen(settings.popeName) && Object.isFrozen(settings.bishopName)).toBe(true);
+    expect(parseEngineSettings({}).popeName).toBeUndefined();
+    expect(parseEngineSettings({}).bishopName).toBeUndefined();
+    const problems = (popeName: unknown, bishopName: unknown = PETRUS) =>
       listEngineSettingsProblems({
-        papalCoronation: { month: 4, day: 30, popeName: popeName as typeof PIUS },
+        popeName: popeName as typeof PIUS,
+        bishopName: bishopName as typeof PIUS,
       });
-    expect(problems({ accusative: 'Pium', ablative: '  ' })).toEqual([
-      'couronnement : nom du pape vide (ablative)',
-    ]);
-    expect(problems({ ablative: 'Pio' })).toEqual(['couronnement : nom du pape vide (accusative)']);
+    expect(problems({ accusative: 'Pium', ablative: '  ' })).toEqual(['nom du pape vide (ablative)']);
+    expect(problems({ ablative: 'Pio' })).toEqual(['nom du pape vide (accusative)']);
     expect(problems({ accusative: 'Pium\nPio', ablative: 'Pio' })).toEqual([
-      'couronnement : nom du pape sur plusieurs lignes (accusative)',
+      'nom du pape sur plusieurs lignes (accusative)',
     ]);
-    // Ancienne forme (une chaîne, déclinée comme DO) : refusée.
-    expect(problems('Pius')).toEqual([
-      'couronnement : nom du pape attendu sous deux formes (accusative, ablative)',
-    ]);
+    // Une chaîne (déclinée comme DO) : refusée.
+    expect(problems('Pius')).toEqual(['nom du pape attendu sous deux formes (accusative, ablative)']);
+    expect(problems(PIUS, { accusative: 'Petrum' })).toEqual(["nom de l'évêque vide (ablative)"]);
   });
 
   it('chaque décision du registre a une option sous chaque politique', () => {

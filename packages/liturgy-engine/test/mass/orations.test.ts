@@ -39,8 +39,19 @@ const office = (file: string, id = file): Commemoration => ({
   key: '3300',
 });
 
+/** Mêmes mémoires aux trois oraisons, sans marque des textes absents (listes égales à la collecte). */
+function sameForAll(items: readonly Commemoration[]): MassTexts['commemorations'] {
+  const list = { items, isMissingShown: false };
+  return { Oratio: list, Secreta: list, Postcommunio: list };
+}
+
+/** Réglages du contexte : `commemorations` donne la même liste aux trois oraisons. */
+type TextsOverrides = Partial<Omit<MassTexts, 'commemorations'>> & {
+  readonly commemorations?: readonly Commemoration[];
+};
+
 /** Contexte de composition : 7 juillet 2026, mardi, semaine `Pent05`, rang 3 par défaut. */
-function buildTexts(headers: readonly TestHeader[], overrides: Partial<MassTexts> = {}): MassTexts {
+function buildTexts(headers: readonly TestHeader[], overrides: TextsOverrides = {}): MassTexts {
   const all = [...PRAYERS, ...headers];
   const data = createTestCalendarData({ headers: all });
   const date = parseCivilDate('2026-07-07');
@@ -68,10 +79,10 @@ function buildTexts(headers: readonly TestHeader[], overrides: Partial<MassTexts
     dayRank: 3,
     rule: '',
     communeRule: '',
-    commemorations: [],
     coronation: null,
     missionSundayCollect: null,
     ...overrides,
+    commemorations: sameForAll(overrides.commemorations ?? []),
   };
 }
 
@@ -167,18 +178,37 @@ describe('composeOration : conclusion unique, Missions, couronnement', () => {
     expect(replacePopeName('N.p', null)).toBe('N.');
   });
 
-  // Question ouverte (registre, notes de missionSundayCollect et de papalCoronationAnniversary ; CR n. 445,
-  // 449, 453) : couronnement réglé un dimanche des Missions sous `sub-unica`. Comportement retenu en
-  // attendant la réponse du propriétaire, figé ici : les deux options appliquées telles quelles, trois
-  // oraisons sous la seule conclusion de l'oraison du pape (contraire à n. 445, qui n'en admet qu'une).
-  it('couronnement un dimanche des Missions, `sub-unica` : Propagation jointe, puis oraison du pape (question ouverte)', () => {
-    const coronatio = missaSections('Commune/Coronatio', { Oratio: 'Oratio pro N.p ficta.\n$Per Dominum' });
+  // Couronnement dit un dimanche des Missions sous `sub-unica` (relecture de P13, second tour) : le plan
+  // décide la forme de la Propagation (`coronationOnMissionSunday`) ; la composition ne joint jamais
+  // trois oraisons sous une conclusion. Une seule oraison jointe : celle du pape.
+  const coronatio = missaSections('Commune/Coronatio', { Oratio: 'Oratio pro N.p ficta.\n$Per Dominum' });
+  const propagationItem: Commemoration = {
+    id: 'pro-fidei-propagatione',
+    file: 'Tempora/10-DUP',
+    origin: 'embedded',
+    key: '9900',
+  };
+
+  it('couronnement un dimanche des Missions, option do : oraison du pape jointe, Propagation en mémoire', () => {
     const texts = buildTexts([...DAY_ORATIONS, ...propagation, ...coronatio], {
-      missionSundayCollect: 'sub-unica',
+      missionSundayCollect: 'commemoration',
       coronation: { popeName: null },
+      commemorations: [propagationItem],
+      dayRank: 5,
     });
     expect(composeOration(texts, 'Oratio')).toBe(
-      '$Oremus\n\n\nOratio ficta.\n\n\n!Pro propagatione ficta\nOratio propagationis.\n\n_\n$Papa\nOratio pro N. ficta.\n$Per Dominum\n\n',
+      '$Oremus\n\n\nOratio ficta.\n\n\n_\n$Papa\nOratio pro N. ficta.\n$Per Dominum\n\n_\n$Oremus\n\n!Pro propagatione ficta\nOratio propagationis.\n$Per Dominum\n',
+    );
+  });
+
+  it('couronnement un dimanche des Missions, option coronation-only : oraison du pape jointe, Propagation omise', () => {
+    const texts = buildTexts([...DAY_ORATIONS, ...propagation, ...coronatio], {
+      missionSundayCollect: 'omitted',
+      coronation: { popeName: null },
+      dayRank: 5,
+    });
+    expect(composeOration(texts, 'Oratio')).toBe(
+      '$Oremus\n\n\nOratio ficta.\n\n\n_\n$Papa\nOratio pro N. ficta.\n$Per Dominum\n\n',
     );
   });
 });

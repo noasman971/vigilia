@@ -7,9 +7,11 @@ que les deux disent la même chose. Contrat :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
 [calendrier.md](calendrier.md), section « Décisions de rubriques ».
 
-- 55 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
+- 57 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
   une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
-  (`monthWeeksOctoberNovember`, 2026-12-10). Tenu à la main depuis.
+  (`monthWeeksOctoberNovember`, 2026-12-10) ; deux ajoutées à la relecture de P13
+  (`coronationOnMissionSunday`, `secretPostcommunionCommemorations`, 2026-12-11). Tenu à la main
+  depuis.
 - Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
 - Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
   recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
@@ -34,13 +36,13 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 28 entrées `provisional` (17 réglées sur une autre option que `do`, 11 sur `do`
-parce que le Code y dit la même chose que DO), 27 `pending`, aucune `decided`. Parmi les 17, trois
+parce que le Code y dit la même chose que DO), 29 `pending`, aucune `decided`. Parmi les 17, trois
 ne changent aucun jour de 2020-2050 en phase 2 : `ascensionVigilMassRank` (latente),
 `commemorationCountLowerClasses` (0 attendu) et `sungMassCommemorations` (messe basse seulement) ;
 `dedicationFeasts` n'a montré aucun effet à ce jour (à mesurer).
 
-Questions ouvertes (`pending`) : chacune des 16 de la phase 2 a une recommandation, écrite dans ses
-notes (« Recommandation : … »). 11 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
+Questions ouvertes (`pending`) : chacune des 18 de la phase 2 a une recommandation, écrite dans ses
+notes (« Recommandation : … »). 13 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
 et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
 `saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
 (confirmer DO, ou l'autre lecture). Les 11 entrées hors de la phase 2 (phases 3 et 5, propres
@@ -183,9 +185,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`missionSundayCollect`](#missionsundaycollect) | `disagreement` | `2` | `sub-unica` | `provisional` | 31 |
 | [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | `disagreement` | `2` | `privileged` | `provisional` | 8 |
 | [`papalCoronationAnniversary`](#papalcoronationanniversary) | `disagreement` | `2` | `configured` | `provisional` | 34 |
+| [`coronationOnMissionSunday`](#coronationonmissionsunday) | `latent` | `2` | `do` | `pending` | 0 |
 | [`commemorationOrder`](#commemorationorder) | `disagreement` | `2` | `precedence-table` | `provisional` | 0 |
 | [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | `disagreement` | `2` | `two` | `provisional` | 0 |
 | [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | `disagreement` | `2` | `first-by-order` | `provisional` | 0 |
+| [`secretPostcommunionCommemorations`](#secretpostcommunioncommemorations) | `disagreement` | `2` | `do` | `pending` | 4 |
 | [`credoSecondClassFeasts`](#credosecondclassfeasts) | `disagreement` | `2` | `listed-feasts-only` | `provisional` | 27 |
 | [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | `disagreement` | `2` | `no-credo` | `provisional` | 50 |
 | [`adventPreface`](#adventpreface) | `disagreement` | `2` | `trinity-or-common` | `provisional` | 708 |
@@ -746,7 +750,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2036-10-19, 2037-10-18, 2038-10-24, 2039-10-23, 2040-10-21, 2041-10-20, 2042-10-19, 2043-10-18,
     2044-10-23, 2045-10-22, 2046-10-21, 2047-10-20, 2048-10-18, 2049-10-24, 2050-10-23
   - Note : Chaque dimanche du 18 au 24 octobre (avant-dernier dimanche d’octobre).
-- Notes : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul). Deux questions ouvertes sur l'option sub-unica (relecture de P13, 11 décembre 2026 ; ADR 0008, « Points laissés au propriétaire » ; docs/messe.md, règle 7). (1) Forme : la composition joint l'oraison de la Propagation (Tempora/10-DUP, [Commemoratio <type>]) juste après l'oraison du jour, sans « _ » ni $Oremus, titre « !Pro fidei propagatione » gardé ; la conclusion de la Propagation conclut les deux (chemin sub unica de DO d'avant 1960, `pr` l. 218-238, 263-264 et 765-791). Les n. 444 à 446 disent « sous une seule conclusion » sans décrire la forme. Réponses possibles : (a) garder la forme codée ; (b) prendre la forme que DO donne à l'autre oraison sub unica de 1960, celle du pape (n. 449 ; `pr` l. 249-255 : « _ » et un titre avant l'oraison jointe) ; le texte des oraisons ne change pas. Recommandation : (a), forme de DO pour cette oraison même. (2) Couronnement réglé (papalCoronationAnniversary, option configured) un dimanche des Missions : deux oraisons à joindre sub unica (n. 449 et 453). N. 445 n'en admet qu'une, gardée selon l'ordre de n. 444, les autres omises ; le c) de n. 444 cite 449 avant 453, sans dire si cet ordre départage. Latente : aucun cas sans date réglée (le 18 mai de DO n'est jamais un dimanche des Missions). Comportement retenu en attendant, figé par un test (orations.test.ts) : les deux options appliquées telles quelles, soit l'oraison du jour, la Propagation, puis l'oraison du pape sous la seule conclusion de celle-ci (contraire à n. 445). Réponses possibles : (a) oraison du pape jointe, Propagation omise (n. 445 et ordre de n. 444c ; DO joint aussi l'oraison du pape, et jamais la Propagation en 1960) ; (b) oraison du pape jointe, Propagation dite en mémoire, comme sous l'option do (`pr` l. 311-324). Recommandation : (a).
+- Notes : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul). Deux questions ouvertes sur l'option sub-unica (relecture de P13, 11 décembre 2026 ; ADR 0008, « Points laissés au propriétaire » ; docs/messe.md, règle 7). (1) Forme : la composition joint l'oraison de la Propagation (Tempora/10-DUP, [Commemoratio <type>]) juste après l'oraison du jour, sans « _ » ni $Oremus, titre « !Pro fidei propagatione » gardé ; la conclusion de la Propagation conclut les deux (chemin sub unica de DO d'avant 1960, `pr` l. 218-238, 263-264 et 765-791). Les n. 444 à 446 disent « sous une seule conclusion » sans décrire la forme. Réponses possibles : (a) garder la forme codée ; (b) prendre la forme que DO donne à l'autre oraison sub unica de 1960, celle du pape (n. 449 ; `pr` l. 249-255 : « _ » et un titre avant l'oraison jointe) ; le texte des oraisons ne change pas. Recommandation : (a), forme de DO pour cette oraison même. (2) Couronnement réglé (papalCoronationAnniversary, option configured) un dimanche des Missions : deux oraisons à joindre sub unica (n. 449 et 453), n. 445 n'en admet qu'une. Second tour de la relecture de P13 (11 décembre 2026) : la question devient l'entrée coronationOnMissionSunday (point de décision, réglé sur do : oraison du pape jointe, Propagation dite en mémoire ; recommandation : coronation-only, Propagation omise). Le comportement du premier tour (trois oraisons sous la seule conclusion de celle du pape, contraire à n. 445) est retiré.
 
 ### rogationsGreaterLitanies
 
@@ -806,7 +810,32 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2042-05-18, 2043-05-18, 2044-05-18, 2045-05-18, 2045-05-19, 2046-05-18, 2047-05-18, 2048-05-18,
     2049-05-18, 2050-05-18
   - Note : Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
-- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Relecture de P13 (11 décembre 2026) : sous configured, le réglage papalCoronation donne le nom du pape sous deux formes (accusatif pour l'oraison du couronnement, ablatif pour le canon), mises telles quelles ; le moteur ne décline aucun nom (décision technique, ADR 0008, section 6.4 ; docs/messe.md, « Couronnement »). Le propriétaire saisira les deux formes avec la date. Couronnement réglé un dimanche des Missions sous l'option sub-unica de missionSundayCollect : question ouverte écrite dans les notes de cette entrée (question 2 ; CR n. 445, 449, 453).
+- Notes : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Relecture de P13 (11 décembre 2026) : le nom du pape se donne sous deux formes (accusatif pour l'oraison du couronnement, ablatif pour le canon), mises telles quelles ; le moteur ne décline aucun nom (décision technique, ADR 0008, section 6.4 ; docs/messe.md, « Noms du pape et de l'évêque »). Second tour : le nom est un réglage à part (popeName, comme bishopName pour l'évêque), sans date, car le canon le dit chaque jour ; sous configured, le réglage papalCoronation ne donne que le jour (mois, jour). Le propriétaire saisira le jour et les deux formes de chaque nom. Couronnement réglé un dimanche des Missions sous l'option sub-unica de missionSundayCollect : entrée coronationOnMissionSunday (CR n. 444, 445, 449, 453).
+
+### coronationOnMissionSunday
+
+- Sorte : `latent`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Anniversaire du couronnement un dimanche des Missions, sous l'option sub-unica de missionSundayCollect : deux oraisons à joindre sub unica (n. 449 et 453). Laquelle garder, et que devient l'autre ?
+- Règles citées : CR n. 444 ; CR n. 445 ; CR n. 449 ; CR n. 453
+- Comportement de DO : Oraison du pape jointe à celle du jour (« _ », $Papa, conclusions de l'oraison du jour ôtées) ; Propagation de la foi dite à part, en mémoire (code 10 de setcc), avec sa conclusion. DO n'a pas l'option sub-unica : c'est sa seule forme.
+- Lignes de DO : `pr` l. 236-255, 311-324
+- Lecture des rubriques : Une seule oraison jointe sous la conclusion de celle de la messe (n. 445) ; s'il y en a plusieurs, une seule est gardée selon l'ordre de n. 444, les autres omises. Le c) de n. 444 cite n. 449 avant n. 453, sans dire si cet ordre départage (à vérifier).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Oraison du pape jointe, Propagation dite en mémoire (forme de DO)
+  - `coronation-only` : Oraison du pape jointe, Propagation omise
+    - Règles : CR n. 444 ; CR n. 445
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (0)
+  - Note : Consultée seulement si l'oraison du couronnement est dite un dimanche des Missions sous sub-unica : un jour réglé du 18 au 24 octobre (option configured). Aucun cas en 2020-2050 : le 18 mai de DO n'est jamais un dimanche des Missions, et l'option configured omet l'oraison sans réglage.
+- `disagreesOn` : `dates` (0)
+  - Dates : aucune
+  - Note : Latente : aucun jour en 2020-2050.
+- Notes : Relecture de P13, second tour (11 décembre 2026) : la question 2 des notes de missionSundayCollect devient cette entrée. Avant elle, la composition appliquait les deux options telles quelles : l'oraison du jour, la Propagation, puis l'oraison du pape, trois oraisons sous la seule conclusion de la dernière (contraire à n. 445, et ni DO ni une lecture). Le plan décide maintenant la forme de la Propagation (`PlannedMass.propagation`, étape mass.coronation-mission-sunday) avant les mémoires : option do, la Propagation entre dans la liste comme sous l'option do de missionSundayCollect ; option coronation-only, elle n'est pas dite. Le 20 octobre un dimanche, la ligne T17 (Commune/Propaganda) n'est pas reprise : la table des transferts reste celle de sub-unica. Question au propriétaire : do (forme de DO) ou coronation-only (n. 445 et ordre de n. 444c). Recommandation : coronation-only, si l'ordre de n. 444c départage ; DO joint aussi l'oraison du pape, et ne joint jamais la Propagation en 1960. Tests : coronationOnMissionSunday.test.ts (plan, deux options) et orations.test.ts (composition, deux options).
 
 ### commemorationOrder
 
@@ -879,6 +908,31 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `disagreesOn` : `measured` (0)
   - Note : Mesuré au lot P11 : 0 jour (messe 1) ; la première insérée est aussi la première selon l'ordre.
 - Notes : Relecture de P11 (10 décembre 2026) : la dispense de l'octave de Noël (nooctnat) était codée sous les deux options sans être écrite ; elle n'est plus gardée que sous do. L'office ne l'a pas chez DO (or l. 591-601). Sans effet en 2020-2050 (aucun jour de l'octave n'a deux mémoires candidates à la messe ; 2020-2200 sous current, mesure de la relecture). À valider avec la décision.
+
+### secretPostcommunionCommemorations
+
+- Sorte : `disagreement`
+- Phase : `2`
+- Groupe : `commemorations`
+- Question : Secrète et postcommunion : quand une mémoire de la collecte n'a pas de texte pour cette oraison, faut-il dire une autre mémoire à sa place (DO), ou les mêmes mémoires qu'à la collecte ?
+- Règles citées : CR n. 480 ; CR n. 505
+- Comportement de DO : La liste est refaite pour chaque oraison : getcommemoratio($commemo, $type) cherche le texte de cette oraison (propre, commun, avec le suffixe « p » au temps pascal pour un commun C<n>), setcc n'insère que si le texte existe, et la limite de 1960 (une mémoire au jour de IIe classe) se compte pour chaque oraison. Une mémoire sans secrète laisse donc la place à la suivante, ou n'est pas dite à la secrète. En 2020-2050 : aucune mémoire à la secrète ni à la postcommunion de la vigile de l'Ascension le 20 mai 2020 et les 17 mai 2023, 2034, 2045 (S. Bernardin, S. Pascal Baylon : commun C5p absent) ; hors de cette fenêtre, Ss. Gordien et Épimaque à la place de S. Antonin le 10 mai 1961, 1972, 2051, 2056.
+- Lignes de DO : `pr` l. 286-344, 379-410, 511-565
+- Lecture des rubriques : Autant de secrètes et de postcommunions que de collectes, dans le même ordre (n. 480, 505). Le Code ne prévoit pas une mémoire sans secrète ni postcommunion : le cas vient d'un texte que DO ne trouve pas (commun pascal Commune/C4p ou C5p, absent).
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Liste refaite pour chaque oraison : mémoire sans texte passée, une autre peut prendre sa place
+  - `same-as-collect` : Mêmes mémoires qu'à la collecte, texte absent marqué absent
+    - Règles : CR n. 480 ; CR n. 505
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (4)
+  - Note : Consultée quand la liste de la secrète ou de la postcommunion diffère de celle de la collecte (relecture de P13, second tour) : 4 jours en 2020-2050, messe 1, sous les trois politiques (mesuré, test avec base), ceux de disagreesOn. Hors de cette fenêtre, en plus : le 10 mai 1961, 1972, 2051 et 2056 (Pâques le 2 avril, vigile de l'Ascension), où une autre mémoire prend la place.
+- `disagreesOn` : `dates` (4)
+  - Dates : 2020-05-20, 2023-05-17, 2034-05-17, 2045-05-17
+  - Note : Mesuré (relecture de P13, second tour) : vigile de l'Ascension un 20 mai (S. Bernardin, Sancti/05-20) ou un 17 mai (S. Pascal Baylon, Sancti/05-17), communs C5 sans secrète ni postcommunion propres. DO ne dit aucune mémoire à la secrète ni à la postcommunion ; same-as-collect dit celle de la collecte, texte marqué absent.
+- Notes : Relecture de P13, second tour (11 décembre 2026). Les quatre jours hors de 2020-2050 relevés par la relecture (oracle de DO, 1960-1985 et 2051-2075) : S. Antonin (Sancti/05-10, vide C4) est la mémoire de la collecte ; il n'a ni secrète ni postcommunion propres, et DO les cherche dans Commune/C4p, qui n'existe pas (l'office n'ajoute « p » qu'aux communs C1 à C3). DO dit donc Ss. Gordien et Épimaque (Sancti/05-10o) à la secrète et à la postcommunion. Le même défaut de texte touche quatre jours de 2020-2050 (disagreesOn), sans autre mémoire pour prendre la place : DO n'y dit aucune mémoire à la secrète ni à la postcommunion, et l'ancien code de Vigilia, qui passait sans le dire une mémoire sans texte, rendait le même texte (d'où 0 écart avant cette entrée). L'entrée est donc un désaccord, pas une latente (correction faite pendant la relecture). Avant elle, Vigilia reprenait la liste de la collecte et passait S. Antonin sans le dire : ni DO, ni n. 480. Lecture tenue pour non explicite : n. 480 et 505 fixent le nombre et l'ordre, mais aucune des deux options codées ne dit la secrète de la mémoire (le texte que DO cherche manque) ; dire celle du commun non pascal est un choix de texte. Code : la composition refait la liste de chaque oraison avec les réglages du plan (mass/oration-commemorations.ts) ; si elle diffère de celle de la collecte, ce point de décision la choisit, tracé au carnet de la composition (étape commemorations.mass-oration-list). Question au propriétaire : do (forme de DO) ou same-as-collect (n. 480 et 505 ; la secrète absente s'affiche absente). Recommandation : same-as-collect. Troisième lecture possible, non codée : lire la secrète et la postcommunion de la mémoire dans le commun non pascal (Commune/C4, C5) quand le commun pascal manque ; c'est un choix de texte, à faire avec les relecteurs. Tests : secretPostcommunionCommemorations.test.ts (sans base, 10 mai 2051) et compose-mass.test.ts de liturgy-cli (avec base).
 
 ## Messe (phase 2)
 

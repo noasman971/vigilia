@@ -14,6 +14,9 @@ import type { RankLine } from '../data/rank-line.ts';
 import { matchesRule, type RuleLines } from '../data/rule-lines.ts';
 import type { OccurrenceInput } from '../precedence/occurrence-state.ts';
 
+/** Oraison de la messe dont on compose les mémoires (`$type` de `oratio`). */
+export type MassOration = 'Oratio' | 'Secreta' | 'Postcommunio';
+
 /** Jour où se composent les mémoires : gagnant, nombre, règle (après la préséance). */
 export type CommemorationDay = {
   readonly input: OccurrenceInput;
@@ -175,24 +178,31 @@ function findMassCommune(office: OfficeHeaders, day: CommemorationDay): FileId |
 }
 
 /**
- * `getcommemoratio` de la messe (oraison, l. 519-559) : vrai si DO compose la mémoire.
+ * `getcommemoratio` de la messe (l. 519-559) : vrai si DO compose la mémoire pour cette oraison
+ * (`$type` : section propre, du commun, du dimanche `<type>W` ou `<type>`, commun des souverains
+ * pontifes, qui a les trois oraisons ; relecture de P13, second tour).
  * @param file Fichier de la liste.
  * @param day Jour (domaine `missa`).
+ * @param oration Oraison (collecte par défaut).
  */
-export function isMassCommemorationComposed(file: FileId, day: CommemorationDay): boolean {
+export function isMassCommemorationComposed(
+  file: FileId,
+  day: CommemorationDay,
+  oration: MassOration = 'Oratio',
+): boolean {
   if (matchesRule(day.rule, /no commemoratio/i)) return false;
   const { input } = day;
   const office = readOfficeString(file, input);
   if (office === null) return false;
   if (/Feria/.test(office.rank?.oldRank ?? '') && (office.rank?.rank ?? 0) < 2) return false;
   // Fichier normalisé : `Sancti/../Commune/Propaganda` se lit `Commune/Propaganda` (lot P13).
-  if (hasOfficeSection(input, office, office.file, 'Oratio')) return true;
+  if (hasOfficeSection(input, office, office.file, oration)) return true;
   const commune = findMassCommune(office, day);
-  if (commune !== null && hasSectionName(input, commune, 'Oratio')) return true;
+  if (commune !== null && hasSectionName(input, commune, oration)) return true;
   const sunday = findSundayFile(file);
   if (
     matchesRule(office.rule, /Oratio Dominica/i) &&
-    ['OratioW', 'Oratio'].some((s) => hasSectionName(input, sunday, s))
+    [`${oration}W`, oration].some((s) => hasSectionName(input, sunday, s))
   )
     return true;
   return /OPapa(e)?([CMD])=(.*?);/i.test(office.rule.text);

@@ -3,7 +3,7 @@
 // (`papal_rule` l. 2350-2354, `papal_prayer` l. 2361-2392) (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
- * Noms dans les oraisons (lot P13 ; `docs/messe.md`, « Oraisons ») :
+ * Noms dans les oraisons (lot P13 ; `docs/messe.md`, « Composition des propres », règle 5) :
  *
  * - `replaceNdot` : « N. » (ou « N. … N. ») remplacé par le nom de [Name] (ligne `<type>=` si [Name] en
  *   a), à défaut par le [Name] du formulaire, puis de la mémoire retenue ; sans nom, « N. » reste ;

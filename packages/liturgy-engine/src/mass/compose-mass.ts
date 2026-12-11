@@ -6,10 +6,11 @@
  * `docs/messe.md`, « Composition des propres ») : dix sections dans l'ordre de l'Ordo, chacune avec son
  * texte (textes de la base assemblés, jamais réécrits) et ses sources. Messe « Full text » (vendredi et
  * samedi saints) : aucune section. La composition a son propre carnet (décisions consultées en lisant
- * les textes : `nonRubrica1960Condition`, `septemberEmberDays`).
+ * les textes : `nonRubrica1960Condition`, `septemberEmberDays` ; mémoires de la secrète et de la
+ * postcommunion : `secretPostcommunionCommemorations`). La forme de la Propagation de la foi est celle
+ * du plan (`PlannedMass.propagation`).
  */
 import type { CalendarData, FileId, TextLookup } from '@vigilia/content-schema';
-import { isMissionSunday } from '../calendar/day-transfers.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
 import {
   createExplanationRecorder,
@@ -25,6 +26,7 @@ import { createMassInput } from './mass-condition-context.ts';
 import { readMassFormulary } from './mass-formularies.ts';
 import type { MassExplanation, MassPlan, PlannedMass } from './mass-plan.ts';
 import type { MassTexts } from './mass-texts.ts';
+import { listOrationCommemorations } from './oration-commemorations.ts';
 import { composeOration } from './orations.ts';
 import { findCommemorationPreface } from './preface.ts';
 import {
@@ -120,7 +122,6 @@ function createMassTexts(
   const headers = createMassInput(plan.day.candidates, mass.massNumber, data, decisions);
   const reader = createMassReader(plan, mass, { data, texts: lookup, decisions, week: headers.week });
   const retained = plan.day.precedence.retainedCommemoration;
-  const collect = plan.day.candidates.transfer.missionSunday?.collect ?? null;
   return {
     reader,
     headers,
@@ -134,9 +135,9 @@ function createMassTexts(
     dayRank: plan.day.precedence.rank,
     rule: mass.rule.text,
     communeRule: mass.communeRule.text,
-    commemorations: mass.commemorations,
+    commemorations: listOrationCommemorations(plan, mass, data, decisions),
     coronation: mass.coronation,
-    missionSundayCollect: isMissionSunday(plan.date) ? collect : null,
+    missionSundayCollect: mass.propagation,
   };
 }
 

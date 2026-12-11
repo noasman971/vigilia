@@ -246,7 +246,7 @@ export { isCredoSaid } from './mass/credo.ts';
 export { selectCoronation } from './mass/coronation.ts';
 export type { CoronationDay, MassCoronation } from './mass/coronation.ts';
 export type { ForcedWinner } from './precedence/occurrence.ts';
-export type { PapalCoronationSetting, PopeNameForms } from './settings.ts';
+export type { LatinNameForms, PapalCoronationSetting, PopeNameForms } from './settings.ts';
 // Composition des propres (lot P13).
 export { composeMass, PROPER_SECTIONS } from './mass/compose-mass.ts';
 export type { ComposedMass, ComposedSection, ProperSection } from './mass/compose-mass.ts';
