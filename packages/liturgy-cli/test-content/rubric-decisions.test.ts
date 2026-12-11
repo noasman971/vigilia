@@ -8,11 +8,13 @@
 // propres est observé par l'empreinte sha256 du texte composé par le moteur (aucun texte ici) ; sous
 // `do`, la comparaison l'a trouvé égal à celui de l'oracle le même jour.
 //
-// Chaque désaccord de la phase 2 a au moins un exemple (méta-test de
+// Chaque entrée de la phase 2 à deux options ou plus (désaccords, deux affichages, deux entrées
+// latentes) a au moins un exemple (méta-test de
 // `tools/reference/test/liturgy/decision-register-files.test.ts`). Un désaccord dont les options ne
 // divergent aucun jour de 2020-2050 a un exemple d'un jour où il est consulté, options d'accord, ou d'un
-// jour de 2079 ; `lordsFeastsList`, jamais consultée, a un test à part. Les deux affichages à deux
-// options et les deux entrées latentes ont aussi le leur.
+// jour de 2079 ; `lordsFeastsList`, jamais consultée, a un test à part. Exemples sans valeur d'oracle
+// (`oracle: null`) : `massNumbersShown` (affichage, hors des clés comparées) et
+// `coronationOnMissionSunday` (réglages de l'utilisateur, que l'oracle n'a pas).
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -201,15 +203,25 @@ const EXAMPLES: readonly DecisionExampleWithBase[] = [
     oracle: 'missa:1|coronatio',
   },
   {
-    // Latente : jamais en 2020-2050 sans réglage. Couronnement réglé au 18 octobre, dimanche des
-    // Missions en 2026, sous sub-unica et configured (réglages de l'utilisateur : l'oracle n'en a pas).
+    // Latente : jamais en 2020-2050 sans réglage. Couronnement réglé au 24 octobre, dimanche des
+    // Missions en 2021, sous sub-unica et configured (réglages de l'utilisateur : l'oracle n'en a pas).
+    // Pas un 18 octobre : S. Luc y prend la seule mémoire admise, la Propagation n'est dite sous aucune
+    // option, et les deux options donnent la même messe (relecture de P15).
     decisionId: 'coronationOnMissionSunday',
-    date: '2026-10-18',
+    date: '2021-10-24',
     settings: {
-      papalCoronation: { month: 10, day: 18 },
+      papalCoronation: { month: 10, day: 24 },
       overrides: { missionSundayCollect: 'sub-unica', papalCoronationAnniversary: 'configured' },
     },
-    values: { 'mass.propagation': { do: 'commemoration', 'coronation-only': 'omitted' } },
+    values: {
+      'mass.coronation': { do: true, 'coronation-only': true },
+      'mass.propagation': { do: 'commemoration', 'coronation-only': 'omitted' },
+      'mass.commemorations': { do: ['pro-fidei-propagatione'], 'coronation-only': [] },
+      'mass.propers.Oratio': {
+        do: '25804f3c25a12431e8cc0edf0f7d1c9481a330f272f104fa5743c7a066a9cc43',
+        'coronation-only': '3e674e6d18da8d7bdfaf6467c1b55269bd57c23d10bade4217e4e9862e516892',
+      },
+    },
     outcomes: {
       do: 'Propagation de la foi dite en mémoire',
       'coronation-only': 'Propagation de la foi omise',
