@@ -18,11 +18,14 @@ import { renderDecisionBlocks, renderExplanation } from './render-explanation.ts
 /** Options du rendu. */
 export type DayRenderOptions = { readonly explain: boolean; readonly settings: EngineSettings };
 
-/** Ligne du numéro du tableau des préséances (n. 91), étiquette seulement. */
+/**
+ * Ligne du numéro du tableau des préséances (CR n. 91), étiquette seulement. Elle cite toujours le Code :
+ * la sortie de `day` finit donc toujours par la note des numéros « à vérifier ».
+ */
 function describePrecedenceEntry(day: LiturgicalDay): string {
   const entry = day.precedenceEntry;
-  if (entry === null) return 'Tableau des préséances (n. 91) : sans numéro.';
-  return `Tableau des préséances (n. 91) : n° ${entry.number}, ${entry.label} (rattachement supposé, étiquette seulement).`;
+  if (entry === null) return 'Tableau des préséances (CR n. 91) : sans numéro.';
+  return `Tableau des préséances (CR n. 91) : n° ${entry.number}, ${entry.label} (rattachement supposé, étiquette seulement).`;
 }
 
 /** Lignes de l'en-tête : ce que dit le jour. */
@@ -59,5 +62,5 @@ export function renderDay(day: LiturgicalDay, data: CalendarData, options: DayRe
   if (blocks.length > 0) lines.push('', ...blocks);
   const explanation = options.explain ? renderExplanation('Explication (office)', day.explanation.steps) : [];
   if (explanation.length > 0) lines.push('', ...explanation);
-  return [...lines, ...describeCodeNumbers([...blocks, ...explanation])];
+  return [...lines, ...describeCodeNumbers([describePrecedenceEntry(day), ...blocks, ...explanation])];
 }

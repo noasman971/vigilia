@@ -79,4 +79,13 @@ describe('parseCommandLine', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.problems).toContain('Valeur attendue après « --db ».');
   });
+
+  test('valeur vide refusée, en ligne ou séparée, sans devenir un argument libre', () => {
+    for (const args of [['--db='], ['--db', '']]) {
+      expect(parseCommandLine(['day', '2026-10-07', ...args])).toEqual({
+        ok: false,
+        problems: ['Valeur attendue après « --db ».'],
+      });
+    }
+  });
 });

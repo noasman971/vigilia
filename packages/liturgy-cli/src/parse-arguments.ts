@@ -95,8 +95,15 @@ function describeOptionProblem(name: string, command: EngineCommandName): string
   return null;
 }
 
-/** Ajoute une valeur à une option ; `--rubric` seule se répète. */
+/**
+ * Ajoute une valeur à une option ; `--rubric` seule se répète. Une valeur absente ou vide (`--db=`,
+ * `--db ""`) est une erreur d'usage : un chemin vide désignerait le dossier courant.
+ */
 function addOptionValue(sorted: SortedArguments, name: string, value: string): void {
+  if (value === '') {
+    sorted.problems.push(`Valeur attendue après « ${name} ».`);
+    return;
+  }
   const values = sorted.values.get(name) ?? [];
   if (values.length > 0 && name !== '--rubric')
     sorted.problems.push(`Option donnée deux fois : « ${name} ».`);
@@ -122,10 +129,12 @@ function sortArguments(args: readonly string[], command: EngineCommandName): Sor
     else if (name in FLAG_OPTIONS) {
       if (inlineValue !== undefined) sorted.problems.push(`L'option « ${name} » ne prend pas de valeur.`);
       sorted.flags.add(name);
-    } else if (inlineValue !== undefined) addOptionValue(sorted, name, inlineValue);
-    else if (index + 1 < args.length && !(args[index + 1] ?? '').startsWith('--'))
-      addOptionValue(sorted, name, args[++index] ?? '');
-    else sorted.problems.push(`Valeur attendue après « ${name} ».`);
+    } else {
+      const next = args[index + 1];
+      const takesNext = inlineValue === undefined && next !== undefined && !next.startsWith('--');
+      if (takesNext) index++;
+      addOptionValue(sorted, name, inlineValue ?? (takesNext ? next : ''));
+    }
   }
   return sorted;
 }

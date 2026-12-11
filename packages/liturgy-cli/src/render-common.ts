@@ -30,9 +30,10 @@ export const CODE_NUMBERS_NOTE =
   'Numéros du Code des rubriques (CR) : ceux de la traduction anglaise de l’aide de Divinum Officium, à vérifier.';
 
 /**
- * Note des numéros du Code, précédée d'une ligne vide, si des lignes de règles citent le Code ; sinon
- * rien. Seules les lignes des blocs de décision et de l'explication sont lues, jamais un texte.
- * @param ruleLines Lignes des blocs de décision et de l'explication.
+ * Note des numéros du Code, précédée d'une ligne vide, si des lignes de règles citent le Code
+ * (« CR n. ») ; sinon rien. Seules des lignes de règles sont lues (ligne du tableau n. 91 de `day`,
+ * blocs de décision, explication), jamais un texte.
+ * @param ruleLines Lignes de règles de la sortie.
  */
 export function describeCodeNumbers(ruleLines: readonly string[]): string[] {
   return ruleLines.some((line) => line.includes('CR n. ')) ? ['', CODE_NUMBERS_NOTE] : [];

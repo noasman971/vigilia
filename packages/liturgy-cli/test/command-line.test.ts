@@ -59,6 +59,11 @@ describe('erreurs d’usage : code 2, base non ouverte', () => {
     [['day', '2026-10-07', '--structure'], /n'existe pas pour la commande day/u],
     [['day', '2026-10-07', '--mass-number', '1'], /« --mass-number » n'existe pas pour la commande day/u],
     [['day', '2026-10-07', '--policy'], /^Valeur attendue après « --policy »\.$/mu],
+    [['day', '2026-10-07', '--db='], /^Valeur attendue après « --db »\.$/mu],
+    [['day', '2026-10-07', '--db', ''], /^Valeur attendue après « --db »\.$/mu],
+    [['day', '2026-10-07', '--policy='], /^Valeur attendue après « --policy »\.$/mu],
+    [['day', '2026-10-07', '--rubric='], /^Valeur attendue après « --rubric »\.$/mu],
+    [['mass', '2026-10-07', '--mass-number='], /^Valeur attendue après « --mass-number »\.$/mu],
     [['day', '2026-10-07', '--json=oui'], /ne prend pas de valeur/u],
     [
       ['day', '2026-10-07', '--policy', 'current', '--policy=current'],
@@ -161,8 +166,9 @@ describe('day', () => {
     expect(lines).toContain('Politique : current (réglage courant de chaque décision du registre).');
     expect(result.stdout).not.toContain(NOT_COMPARED_LINE);
     expect(result.stdout).not.toContain('Explication');
-    expect(result.stdout).not.toContain('Numéros du Code');
-    expect(result.stdout.endsWith('\n')).toBe(true);
+    // La ligne n. 91 cite le Code : la note des numéros « à vérifier » finit la sortie (Q-E1).
+    expect(lines.filter((line) => line.startsWith('Tableau des préséances (CR n. 91) : '))).toHaveLength(1);
+    expect(result.stdout).toMatch(/\n\nNuméros du Code des rubriques \(CR\) : .*à vérifier\.\n$/u);
   });
 
   test('base par défaut : chemin null', () => {
@@ -200,7 +206,7 @@ describe('day', () => {
     const decision = getRubricDecision('roseVestments');
     expect(decision.status.state).toBe('provisional');
     expect(result.stdout).toContain(
-      'Décision à valider : roseVestments (lecture des rubriques écrites, option violet-or-rose, appliquée à titre provisoire ; à valider par le propriétaire)',
+      'Décision à valider : roseVestments (lecture des rubriques écrites : option violet-or-rose, réglage courant provisoire ; à valider par le propriétaire)',
     );
     expect(result.stdout).toContain(`  Question : ${decision.question}`);
     expect(result.stdout).toContain('  Option prise (politique current) : violet-or-rose');
@@ -210,14 +216,20 @@ describe('day', () => {
     expect(result.stdout).toContain("Couleur de l'office : violet ou rose");
   });
 
-  test('bloc sous une autre politique et sous une option imposée', () => {
+  test('bloc sous une autre politique et sous une option imposée : le titre ne dit pas « appliquée »', () => {
+    const title =
+      'Décision à valider : roseVestments (lecture des rubriques écrites : option violet-or-rose, réglage courant provisoire ; à valider par le propriétaire)';
     const underDo = run('day', '2026-12-13', '--policy', 'divinum-officium');
+    expect(underDo.stdout).toContain(`\n${title}\n`);
+    const titles = underDo.stdout.split('\n').filter((line) => line.startsWith('Décision à valider : '));
+    expect(titles.filter((line) => line.includes('appliquée'))).toEqual([]);
     expect(underDo.stdout).toContain(
       '  Option prise (politique divinum-officium) : do (Rose) ; issue : rose.',
     );
     expect(underDo.stdout).toContain('  Autre issue : violet-or-rose');
     const imposed = run('day', '2026-12-13', '--rubric', 'roseVestments=do');
     expect(imposed.stdout).toContain('Options imposées : roseVestments=do.');
+    expect(imposed.stdout).toContain(`\n${title}\n`);
     expect(imposed.stdout).toContain('  Option prise (imposée par --rubric) : do (Rose) ; issue : rose.');
   });
 

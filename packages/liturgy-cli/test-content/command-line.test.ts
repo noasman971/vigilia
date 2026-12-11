@@ -76,12 +76,22 @@ describe('vérifications du plan de P16', () => {
     );
   });
 
-  test('day 2049-03-09 : office de la férie ; mass : bloc de massPrecedenceRanks', () => {
-    expect(run('day', '2049-03-09').stdout).toContain(
+  test('day 2049-03-09 : office de la férie, note du Code sans --explain ; mass : bloc de massPrecedenceRanks', () => {
+    const day = run('day', '2049-03-09');
+    expect(day.stdout).toContain(
       'Office : Feria Tertia infra Hebdomadam I in Quadragesima (Tempora/Quad1-2)',
     );
+    expect(day.stdout).toMatch(/\nTableau des préséances \(CR n\. 91\) : /u);
+    expect(day.stdout).toMatch(/\nNuméros du Code des rubriques \(CR\) : .*à vérifier\.\n$/u);
     const mass = run('mass', '2049-03-09', '--structure');
     expect(mass.stdout).toMatch(/Décision (à valider|en attente) : massPrecedenceRanks/u);
+    // Sous une autre politique, le titre du bloc dit le réglage du registre, sans le dire appliqué.
+    const underDo = run('mass', '2049-03-09', '--structure', '--policy', 'divinum-officium');
+    expect(underDo.stdout).toContain('  Option prise (politique divinum-officium) : do (');
+    const titles = underDo.stdout.split('\n').filter((line) => line.startsWith('Décision à valider : '));
+    expect(titles.some((line) => line.startsWith('Décision à valider : massPrecedenceRanks ('))).toBe(true);
+    expect(titles.filter((line) => !line.includes(', réglage courant provisoire ;'))).toEqual([]);
+    expect(titles.filter((line) => line.includes('appliquée'))).toEqual([]);
   });
 
   test('mass 2023-05-18 --rubric papalCoronationAnniversary=may-18-with-impediments : omise, option imposée', () => {

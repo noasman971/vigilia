@@ -126,11 +126,14 @@ function renderApplication(
   return [taken, ...others];
 }
 
-/** Titre du bloc selon l'état de l'entrée. */
+/**
+ * Titre du bloc selon l'état de l'entrée. Il dit le réglage courant du registre, pas l'option de ce
+ * calcul : sous une autre politique ou avec `--rubric`, l'option prise est autre (ligne « Option prise »).
+ */
 function describeBlockTitle(decision: RubricDecision): string {
   if (decision.status.state === 'provisional') {
     const { option } = decision.status;
-    return `Décision à valider : ${decision.id} (lecture des rubriques écrites, option ${option}, appliquée à titre provisoire ; à valider par le propriétaire)`;
+    return `Décision à valider : ${decision.id} (lecture des rubriques écrites : option ${option}, réglage courant provisoire ; à valider par le propriétaire)`;
   }
   return `Décision en attente : ${decision.id} (question ouverte au propriétaire)`;
 }
