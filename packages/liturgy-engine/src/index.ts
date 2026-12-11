@@ -5,8 +5,8 @@
  * substitutions (phase 2, lot P03) et les dates (lot P07, `Date.pm` ; Pâques est écrite pour Vigilia).
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
- * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Textes et couleur arrivent
- * dans les lots suivants de la phase 2.
+ * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
+ * P13.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -267,3 +267,27 @@ export {
 export type { TextDay } from './text/text-conditions.ts';
 export { describeMissingTarget, expandKeptReferences } from './text/kept-references.ts';
 export type { ReferenceReader, ReferenceTarget } from './text/kept-references.ts';
+// Couleur liturgique (lot P14).
+export {
+  collectDayColors,
+  COLOR_PARTS,
+  computeColor,
+  computeMassColor,
+  computeOfficeColor,
+  describeColorAssignment,
+  formatVestmentColor,
+  LITURGICAL_COLORS,
+} from './color/liturgical-color.ts';
+export type {
+  ColorAssignment,
+  ColorPart,
+  ColorPartId,
+  ColorResult,
+  ColorRuleId,
+  ColorSubject,
+  LiturgicalColor,
+  MassColor,
+  MassColorInput,
+} from './color/liturgical-color.ts';
+export { COLOR_EXCEPTIONS, readCommuneGenre } from './color/color-exceptions.ts';
+export type { CommuneGenre, TableColor, TableColorRuleId } from './color/color-exceptions.ts';

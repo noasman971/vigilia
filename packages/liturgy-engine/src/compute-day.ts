@@ -1,11 +1,12 @@
 /**
  * Jour liturgique (lot P10 ; ADR 0008, sections 3.4 et 3.5) : candidats du calendrier (lot P09),
- * occurrence, préséance, classe, numéro du tableau n. 91, mémoires de Laudes (lot P11), explication.
- * Couleur (lot P14) : lot suivant. Mémoires d'une messe : `computeMassCommemorations` (lot P11) ; plan
- * de la messe : `planMass` (lot P12, `mass/mass-plan.ts`).
+ * occurrence, préséance, classe, numéro du tableau n. 91, mémoires de Laudes (lot P11), couleur de
+ * l'office (lot P14, `color/liturgical-color.ts`), explication. Mémoires d'une messe :
+ * `computeMassCommemorations` (lot P11) ; plan de la messe : `planMass` (lot P12, `mass/mass-plan.ts`).
  */
 import type { CalendarData, TextDomain } from '@vigilia/content-schema';
 import { computeCalendarCandidates, type CalendarCandidates } from './calendar/calendar-candidates.ts';
+import { computeOfficeColor, type ColorAssignment } from './color/liturgical-color.ts';
 import type { Commemoration } from './commemorations/commemoration.ts';
 import { computeLaudesCommemorations } from './commemorations/laudes-commemorations.ts';
 import { computeDayOfWeek, type CivilDate, type DayOfWeek } from './dates/civil-date.ts';
@@ -90,6 +91,8 @@ export type LiturgicalDay = {
   readonly laudesCommemorations: readonly Commemoration[];
   /** Ligne du tableau n. 91 du gagnant, ou `null`. */
   readonly precedenceEntry: PrecedenceTableEntry | null;
+  /** Couleur de l'office (lot P14), ou `null` si aucune règle ne s'applique. */
+  readonly color: ColorAssignment | null;
   readonly explanation: {
     readonly steps: readonly ExplanationStep[];
     readonly decisions: readonly AppliedDecision[];
@@ -111,6 +114,7 @@ export function computeLiturgicalDay(
   const recorder = createExplanationRecorder();
   const office = computeDayInDomain(date, 'horas', data, { settings, recorder });
   const laudesCommemorations = computeLaudesCommemorations(office, data, { settings, recorder });
+  const color = computeOfficeColor(office, { settings, recorder });
   const slot = office.precedenceSlot;
   return {
     date,
@@ -120,6 +124,7 @@ export function computeLiturgicalDay(
     office,
     laudesCommemorations,
     precedenceEntry: typeof slot === 'number' ? getPrecedenceTableEntry(slot) : null,
+    color,
     explanation: { steps: listRecordedSteps(recorder), decisions: listAppliedDecisions(recorder) },
   };
 }

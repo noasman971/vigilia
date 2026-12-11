@@ -1,6 +1,6 @@
 // Point d'entrée `computeLiturgicalDay` (lot P10 ; ADR 0008, sections 3.4 et 3.5) : champs du jour,
-// explication (étapes et décisions), ligne du tableau n. 91 ; mémoires de Laudes (lot P11). Instantané de
-// test, titres de remplissage.
+// explication (étapes et décisions), ligne du tableau n. 91 ; mémoires de Laudes (lot P11) ; couleur de
+// l'office (lot P14). Instantané de test, titres de remplissage.
 import { describe, expect, it } from 'vitest';
 import { computeLiturgicalDay } from '../src/compute-day.ts';
 import { parseCivilDate } from '../src/dates/civil-date.ts';
@@ -22,7 +22,7 @@ function createData(withSaint: boolean) {
 }
 
 describe('computeLiturgicalDay', () => {
-  it('jour de l’office : champs, gagnant, classe, ligne du tableau n. 91, explication', () => {
+  it('jour de l’office : champs, gagnant, classe, ligne du tableau n. 91, couleur, explication', () => {
     const date = parseCivilDate('2026-07-07');
     const day = computeLiturgicalDay(date, createData(true), { policy: 'current', overrides: {} });
     expect(day).toMatchObject({ date, dayOfWeek: 2, temporalKey: 'Pent06-2', policy: 'current' });
@@ -32,7 +32,18 @@ describe('computeLiturgicalDay', () => {
     expect(typeof day.office.precedenceSlot).toBe('number');
     expect(day.precedenceEntry).toEqual(getPrecedenceTableEntry(day.office.precedenceSlot as number));
     const ruleIds = day.explanation.steps.map((step) => step.ruleId);
-    expect(ruleIds).toEqual(['occurrence.saint-above-temporal', 'class.label', 'precedence.table-number']);
+    expect(ruleIds).toEqual([
+      'occurrence.saint-above-temporal',
+      'class.label',
+      'precedence.table-number',
+      'color.saints-not-martyrs',
+    ]);
+    expect(day.color).toEqual({
+      color: 'white',
+      permittedColor: null,
+      ruleId: 'color.saints-not-martyrs',
+      parts: [],
+    });
     expect(day.explanation.decisions).toEqual([]);
   });
 

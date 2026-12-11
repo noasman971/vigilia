@@ -404,6 +404,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    `composeMass` rend aussi les traces des décisions de la composition (`VigiliaComposedMass` :
    `secretPostcommunionCommemorations`, et les confirmations relues par la composition), jointes à
    celles de la messe : sans elles, une option de cette décision donnerait des écarts inexpliqués.
+   Depuis le lot P14, il rend la couleur de l'office (`color`, `computeOfficeColor`) et de chaque
+   messe (`color` du plan), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le rose
+   est permis), comparée à la couleur normalisée de DO.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

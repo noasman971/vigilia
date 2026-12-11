@@ -5,7 +5,7 @@
  * Plan de la messe d'un jour (lot P12 ; ADR 0008, sections 3.4, 3.5 et 6.3 ; `docs/messe.md`) : jour de
  * la messe (point de décision `massPrecedenceRanks`), messes du jour (`massNumbersShown`), et pour
  * chacune : formulaire, Gloria, Credo, préface, mémoires, Communicantes, Hanc igitur, renvoi, dernier
- * Évangile, oraison du couronnement. Sans les textes (lot P13) ni la couleur (lot P14).
+ * Évangile, oraison du couronnement, couleur (lot P14, `computeMassColor`). Sans les textes (lot P13).
  *
  * Carnets : un pour le jour (occurrence, préséance, messes montrées), un par messe (ses étapes et ses
  * décisions). Le jour de l'office, qu'il faut pour `massPrecedenceRanks`, et les jours qui précèdent
@@ -14,6 +14,7 @@
 import type { CalendarData, FileId } from '@vigilia/content-schema';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import type { Commemoration } from '../commemorations/commemoration.ts';
+import { computeMassColor, type ColorAssignment } from '../color/liturgical-color.ts';
 import { computeMassCommemorations, type PropagationForm } from '../commemorations/mass-commemorations.ts';
 import { computeDayInDomain, type DayInDomain } from '../compute-day.ts';
 import { computeDayOfWeek, formatCivilDate, type CivilDate, type DayOfWeek } from '../dates/civil-date.ts';
@@ -82,6 +83,8 @@ export type PlannedMass = {
   readonly propagation: PropagationForm | null;
   /** Mémoires de la collecte (lot P11) ; la secrète et la postcommunion se composent à part (P13). */
   readonly commemorations: readonly Commemoration[];
+  /** Couleur de la messe (lot P14), ou `null` si aucune règle ne s'applique. */
+  readonly color: ColorAssignment | null;
   readonly explanation: MassExplanation;
 };
 
@@ -207,10 +210,11 @@ function planOneMass(
     });
   }
   const keys = isFullText ? FULL_TEXT_KEYS : planOrdoKeys(day, formulary, coronation);
+  const color = computeMassColor(day, formulary, formulary.input.decisions);
   const { massNumber, file, rankLine, rule, commune, communeRule, isRequiem } = formulary;
   const explanation = describeExplanation(formulary.input.decisions.recorder);
   const base = { massNumber, choice, file, rankLine, rule, commune, communeRule, isRequiem };
-  return { ...base, isFullText, gloria, credo, coronation, ...keys, explanation };
+  return { ...base, isFullText, gloria, credo, coronation, ...keys, color, explanation };
 }
 
 /** Messe montrée par défaut (`massNumbersShown`) : décision consultée les jours à plusieurs messes. */

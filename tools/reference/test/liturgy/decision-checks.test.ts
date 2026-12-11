@@ -243,12 +243,25 @@ const P12_DECISION_POINTS = [
 
 /**
  * Points de décision écrits au lot P13 : conditions des textes (confirmation, `disagreesOn` nul) ; à la
- * relecture, second tour, deux latents (`disagreesOn` vide en 2020-2050).
+ * relecture, second tour, deux de plus : `coronationOnMissionSunday` (latent, aucun jour en 2020-2050)
+ * et `secretPostcommunionCommemorations` (désaccord, 4 jours).
  */
 const P13_DECISION_POINTS = [
   'nonRubrica1960Condition',
   'coronationOnMissionSunday',
   'secretPostcommunionCommemorations',
+] as const;
+
+/** Points de décision écrits au lot P14 (couleur ; quatre de plus à sa relecture). */
+const P14_DECISION_POINTS = [
+  'roseVestments',
+  'dayColorSource',
+  'triduumOfficeColor',
+  'easterVigilMassColor',
+  'pentecostVigilOfficeColor',
+  'sacredHeartColor',
+  'dedicationFeasts',
+  'trinityAndCorpusChristiColor',
 ] as const;
 
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
@@ -265,8 +278,8 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('57 décisions ; aux lots P09 à P13, quarante et un points de décision écrits : 3 des 41 à disagreesOn non nul restent non mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(57);
+  it('62 décisions ; aux lots P09 à P14, quarante-neuf points de décision écrits : les 34 à disagreesOn non nul sont mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(62);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
       [
@@ -275,6 +288,7 @@ describe('registre du moteur vu par la comparaison', () => {
         ...P11_DECISION_POINTS,
         ...P12_DECISION_POINTS,
         ...P13_DECISION_POINTS,
+        ...P14_DECISION_POINTS,
       ].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
@@ -295,15 +309,33 @@ describe('registre du moteur vu par la comparaison', () => {
         'seasonCommemoration',
         'secretPostcommunionCommemorations',
         ...P12_DECISION_POINTS,
+        'roseVestments',
+        'dayColorSource',
+        'triduumOfficeColor',
+        'easterVigilMassColor',
+        'pentecostVigilOfficeColor',
+        'sacredHeartColor',
+        'dedicationFeasts',
+        'trinityAndCorpusChristiColor',
       ].sort(),
     );
-    expect(measurement.unmeasured).toHaveLength(3);
+    expect(measurement.unmeasured).toEqual([]);
   });
 
   it('--decision : refusé tant que le point de décision n’est pas écrit', () => {
-    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose')).toBe(
-      "roseVestments n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    // Entrée de la phase 5 : pas de point de décision avant sa phase.
+    expect(
+      describeDecisionOptionProblem(
+        ENGINE_DECISION_REGISTER,
+        'septemberEmberUnderMatthew',
+        'laudes-and-vespers',
+      ),
+    ).toBe(
+      "septemberEmberUnderMatthew n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
     );
+    expect(
+      describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose'),
+    ).toBeNull();
     expect(describeDecisionOptionProblem(createFixtureDecisions(), 'fictaDecisio', 'do')).toBeNull();
   });
 

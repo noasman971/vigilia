@@ -16,6 +16,7 @@
     "horas.classNumber": "active",
     "horas.classLabel": "active",
     "horas.laudesCommemorations": "active",
+    "horas.color": "active",
     "missa.temporal": "active",
     "missa.winner": "active",
     "missa.massChoice": "active",
@@ -41,7 +42,8 @@
     "missa.propers.Secreta": "active",
     "missa.propers.Prefatio": "active",
     "missa.propers.Communio": "active",
-    "missa.propers.Postcommunio": "active"
+    "missa.propers.Postcommunio": "active",
+    "missa.color": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -69,6 +71,12 @@
       "classified": 0
     },
     "horas.laudesCommemorations": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.color": {
       "identical": 11323,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -229,6 +237,12 @@
       "identicalModuloBlankLines": 2,
       "different": 0,
       "classified": 0
+    },
+    "missa.color": {
+      "identical": 11589,
+      "identicalModuloBlankLines": 0,
+      "different": 3,
+      "classified": 3
     }
   },
   "oracleConsistency": {
@@ -275,6 +289,18 @@
       "optionsDisagreeDays": 120,
       "attributedDifferences": 0
     },
+    "dayColorSource": {
+      "optionsDisagreeDays": 108,
+      "attributedDifferences": 46
+    },
+    "dedicationFeasts": {
+      "optionsDisagreeDays": 27,
+      "attributedDifferences": 0
+    },
+    "easterVigilMassColor": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 0
+    },
     "firstClassFeastOnSundayPreface": {
       "optionsDisagreeDays": 9,
       "attributedDifferences": 0
@@ -315,6 +341,10 @@
       "optionsDisagreeDays": 31,
       "attributedDifferences": 0
     },
+    "pentecostVigilOfficeColor": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 32
+    },
     "prefaceFromCommemoration": {
       "optionsDisagreeDays": 56,
       "attributedDifferences": 134
@@ -322,6 +352,14 @@
     "rogationsGreaterLitanies": {
       "optionsDisagreeDays": 8,
       "attributedDifferences": 38
+    },
+    "roseVestments": {
+      "optionsDisagreeDays": 62,
+      "attributedDifferences": 155
+    },
+    "sacredHeartColor": {
+      "optionsDisagreeDays": 31,
+      "attributedDifferences": 0
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
@@ -337,6 +375,14 @@
     },
     "secretPostcommunionCommemorations": {
       "optionsDisagreeDays": 4,
+      "attributedDifferences": 0
+    },
+    "triduumOfficeColor": {
+      "optionsDisagreeDays": 62,
+      "attributedDifferences": 62
+    },
+    "trinityAndCorpusChristiColor": {
+      "optionsDisagreeDays": 62,
       "attributedDifferences": 0
     }
   },

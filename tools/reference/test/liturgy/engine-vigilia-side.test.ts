@@ -1,7 +1,8 @@
 // Côté Vigilia branché sur le moteur : clé temporal (lot P07), candidats du calendrier et traces de leurs
 // décisions (lot P09), gagnant et classe de l'office (lot P10), mémoires de Laudes et de chaque messe
-// (lot P11), plan de la messe et nombre de messes calculés par le moteur (lot P12). Instantané en
-// mémoire : ni base, ni texte liturgique (titres et libellés de remplissage).
+// (lot P11), plan de la messe et nombre de messes calculés par le moteur (lot P12), propres (lot P13),
+// couleur de l'office et de chaque messe (lot P14). Instantané en mémoire : ni base, ni texte liturgique
+// (titres et libellés de remplissage).
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
 import type { KeyFamily } from '../../src/liturgy/comparable-day.ts';
@@ -226,6 +227,30 @@ describe('createEngineVigiliaSide', () => {
     expect(Object.values(values)).toEqual([null, null, null]);
   });
 
+  it('calcule la couleur de l’office et de chaque messe, avec ses décisions (lot P14)', () => {
+    const data = createMemoryCalendarData({
+      texts: (['horas', 'missa'] as const).map((domain) => ({
+        domain,
+        file: 'Tempora/Adv3-0',
+        section: 'Rank',
+        text: ';;Semiduplex Dominica I classis;;6',
+      })),
+    });
+    const active: ReadonlySet<KeyFamily> = new Set(['horas.color', 'missa.color']);
+    const side = createEngineVigiliaSide(data, NO_TEXTS);
+    const fidelity = collectVigiliaValues(side, '2026-12-13', DIVINUM_OFFICIUM, active);
+    expect(describeValues(fidelity)).toEqual({
+      '2026-12-13|horas|color': 'rose',
+      '2026-12-13|missa:1|color': 'rose',
+    });
+    expect(decisionIds(fidelity).filter((id) => id === 'roseVestments')).toHaveLength(2);
+    const settings = collectVigiliaValues(side, '2026-12-13', CURRENT, active);
+    expect(describeValues(settings)).toEqual({
+      '2026-12-13|horas|color': 'violet-or-rose',
+      '2026-12-13|missa:1|color': 'violet-or-rose',
+    });
+  });
+
   it('trace les décisions du calendrier, office et messe, sous les réglages de la passe', () => {
     const side = createEngineVigiliaSide(EMPTY_DATA, NO_TEXTS);
     // 2026-10-18 : dimanche des Missions (missionSundayCollect), office puis messe.
@@ -248,11 +273,11 @@ describe('createEngineVigiliaSide', () => {
 
   it('refuse une clé active que le moteur ne calcule pas encore', () => {
     const side = createEngineVigiliaSide(EMPTY_DATA, NO_TEXTS);
+    expect(() => collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['missa.rank']))).toThrow(
+      /clé active non calculée/,
+    );
     expect(() =>
-      collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['missa.color'])),
-    ).toThrow(/clé active non calculée/);
-    expect(() =>
-      collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['horas.color'])),
+      collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['horas.title'])),
     ).toThrow(/clé active non calculée/);
   });
 

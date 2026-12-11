@@ -17,13 +17,12 @@ import { getRubricDecision, type RubricDecisionId } from './decision-register.ts
 
 /** Décisions de la phase 2 sans point de décision écrit, par groupe du registre. */
 export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
-  // Calendrier, commémoraisons, messe : tous écrits (lots P09 à P12 ; massPrecedenceRanks,
-  // papalCoronationAnniversary et les dix décisions de la messe au lot P12).
-  // Couleur : lot P14.
-  'roseVestments',
-  'dayColorSource',
-  'sacredHeartColor',
-  'dedicationFeasts',
+  // Tous écrits. Calendrier, commémoraisons, messe : lots P09 à P12 (massPrecedenceRanks,
+  // papalCoronationAnniversary et les dix décisions de la messe au lot P12), puis
+  // secretPostcommunionCommemorations et coronationOnMissionSunday (relecture de P13). Textes :
+  // nonRubrica1960Condition (lot P13). Couleur : les huit écrits au lot P14 et à sa relecture
+  // (roseVestments, dayColorSource, triduumOfficeColor, easterVigilMassColor,
+  // pentecostVigilOfficeColor, sacredHeartColor, dedicationFeasts, trinityAndCorpusChristiColor).
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
