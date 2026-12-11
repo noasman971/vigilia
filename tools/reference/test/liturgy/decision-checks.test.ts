@@ -241,6 +241,14 @@ const P12_DECISION_POINTS = [
   'massNumbersShown',
 ] as const;
 
+/** Points de décision écrits au lot P14 (couleur). */
+const P14_DECISION_POINTS = [
+  'roseVestments',
+  'dayColorSource',
+  'sacredHeartColor',
+  'dedicationFeasts',
+] as const;
+
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
 const P10_DECISION_POINTS = [
   'holyNameSundayJanuary5Commemoration',
@@ -255,11 +263,17 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 à P12, trente-huit points de décision écrits : 3 des 39 à disagreesOn non nul restent non mesurées', () => {
+  it('55 décisions ; aux lots P09 à P12 et P14, quarante-deux points de décision écrits : les 39 à disagreesOn non nul sont mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(55);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
-      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS, ...P12_DECISION_POINTS].sort(),
+      [
+        ...P09_DECISION_POINTS,
+        ...P10_DECISION_POINTS,
+        ...P11_DECISION_POINTS,
+        ...P12_DECISION_POINTS,
+        ...P14_DECISION_POINTS,
+      ].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
     expect(Object.keys(measurement.counts).sort()).toEqual(
@@ -277,15 +291,28 @@ describe('registre du moteur vu par la comparaison', () => {
         'saturdayJanuary12Office',
         'seasonCommemoration',
         ...P12_DECISION_POINTS,
+        'roseVestments',
+        'dayColorSource',
+        'dedicationFeasts',
       ].sort(),
     );
-    expect(measurement.unmeasured).toHaveLength(3);
+    expect(measurement.unmeasured).toEqual([]);
   });
 
   it('--decision : refusé tant que le point de décision n’est pas écrit', () => {
-    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose')).toBe(
-      "roseVestments n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    // Entrée de la phase 5 : pas de point de décision avant sa phase.
+    expect(
+      describeDecisionOptionProblem(
+        ENGINE_DECISION_REGISTER,
+        'septemberEmberUnderMatthew',
+        'laudes-and-vespers',
+      ),
+    ).toBe(
+      "septemberEmberUnderMatthew n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
     );
+    expect(
+      describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose'),
+    ).toBeNull();
     expect(describeDecisionOptionProblem(createFixtureDecisions(), 'fictaDecisio', 'do')).toBeNull();
   });
 

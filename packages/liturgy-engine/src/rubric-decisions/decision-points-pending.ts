@@ -18,12 +18,8 @@ import { getRubricDecision, type RubricDecisionId } from './decision-register.ts
 /** Décisions de la phase 2 sans point de décision écrit, par groupe du registre. */
 export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
   // Calendrier, commémoraisons, messe : tous écrits (lots P09 à P12 ; massPrecedenceRanks,
-  // papalCoronationAnniversary et les dix décisions de la messe au lot P12).
-  // Couleur : lot P14.
-  'roseVestments',
-  'dayColorSource',
-  'sacredHeartColor',
-  'dedicationFeasts',
+  // papalCoronationAnniversary et les dix décisions de la messe au lot P12). Couleur : les quatre
+  // écrits au lot P14 (roseVestments, dayColorSource, sacredHeartColor, dedicationFeasts).
   // Textes : lot P13.
   'nonRubrica1960Condition',
 ];

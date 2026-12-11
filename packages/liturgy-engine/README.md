@@ -76,6 +76,16 @@ les **mémoires dites**, dans `src/commemorations/` et `src/precedence/temporal-
   Écrits pour Vigilia : identifiants, candidates (`commemoration-candidate.ts`), option écrite des
   grandes litanies (`greater-litanies.ts`).
 
+Écrite pour Vigilia (lot P14, ADR 0008, section 6.5 ; règles dans `docs/calendrier.md`, « Couleur
+liturgique ») : la **couleur liturgique** de l'office et de chaque messe, dans `src/color/`. Règles
+du Code (CR n. 117-132) : plages du temps, 25 exceptions du sanctoral (`color-exceptions.ts`), commun
+→ genre → couleur, temps de Noël ; parties (Rameaux, Vendredi saint, vigile pascale, vigile de la
+Pentecôte). `computeLiturgicalDay` rend `color` (office) ; `planMass`, `color` de chaque messe.
+Quatre points de décision (`roseVestments`, `dayColorSource`, `sacredHeartColor`,
+`dedicationFeasts`). `liturgical_color` de DO (`Main.pm` l. 26-58, heuristique du titre) n'est pas
+porté : l'option `do` rend sa couleur là où elle diffère de la règle écrite (cas écrits dans le
+code, contrôlés par la comparaison).
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -173,6 +183,9 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
 | `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
 | `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
+| `computeOfficeColor(day, context)`, `computeMassColor(day, mass, context)`, `computeColor(subject, context)`, `collectDayColors(office, plan)` | Couleur de l'office, d'une messe, d'un sujet (fichier, commun, règle, date, semaine du mois) ; office et messes d'un jour (`ColorResult`). `null` si aucune règle ne s'applique. Note l'étape `color.*` et la décision consultée. |
+| `ColorAssignment`, `ColorPart`, `LITURGICAL_COLORS`, `COLOR_PARTS`, `describeColorAssignment`, `formatVestmentColor` | Couleur, couleur permise (rose sous `violet-or-rose`), règle, parties ; description en français ; valeur comparée (`violet-or-rose` quand le rose est permis). |
+| `COLOR_EXCEPTIONS`, `readCommuneGenre(commune)` | Table des 25 exceptions du sanctoral ; genre d'un commun (`C1` à `C11`, `dedication` pour `C8`). |
 | `formatRubricCitation(citation)`, `formatDoSourceCitation(source)`, `RUBRIC_SOURCES` | Citations au format du registre : « CR n. 91 », « TAB, note 1 », « `hc` l. 365 ». |
 
 ## Exemple
@@ -201,3 +214,4 @@ calendrier (`SetupString.pl`, `Date.pm`, `horascommon.pl`, `Directorium.pm`) : D
 licence MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
 (`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
 et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.
+`src/color/` (lot P14) aussi : écrit d'après le Code des rubriques, sans code de Divinum Officium.

@@ -197,9 +197,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 | [`pentecostVigilHancIgitur`](#pentecostvigilhancigitur) | `disagreement` | `2` | `do` | `pending` | 31 |
 | [`massNumbersShown`](#massnumbersshown) | `display` | `2` | `do` | `pending` | 207 |
 | [`roseVestments`](#rosevestments) | `display` | `2` | `violet-or-rose` | `provisional` | 62 |
-| [`dayColorSource`](#daycolorsource) | `disagreement` | `2` | `office-and-mass` | `provisional` | à mesurer |
+| [`dayColorSource`](#daycolorsource) | `disagreement` | `2` | `office-and-mass` | `provisional` | 170 |
 | [`sacredHeartColor`](#sacredheartcolor) | `confirmation` | `2` | `do` | `provisional` | — |
-| [`dedicationFeasts`](#dedicationfeasts) | `disagreement` | `2` | `all-dedications` | `provisional` | à mesurer |
+| [`dedicationFeasts`](#dedicationfeasts) | `disagreement` | `2` | `all-dedications` | `provisional` | 27 |
 | [`nonRubrica1960Condition`](#nonrubrica1960condition) | `confirmation` | `2` | `do` | `pending` | — |
 | [`septemberEmberUnderMatthew`](#septemberemberundermatthew) | `disagreement` | `5` | `do` | `pending` | — |
 | [`sameClassConcurrence`](#sameclassconcurrence) | `disagreement` | `5` | `do` | `pending` | — |
@@ -1158,7 +1158,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
     2044-03-27, 2044-12-11, 2045-03-19, 2045-12-17, 2046-03-04, 2046-12-16, 2047-03-24, 2047-12-15,
     2048-03-15, 2048-12-13, 2049-03-28, 2049-12-12, 2050-03-20, 2050-12-11
   - Note : Gaudete et Laetare ; égal aux 62 jours deeppink de DO (vérifié).
-- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose.
+- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 155 écarts attribués : 124 de la couleur (office et messe) et 31 préfaces de l’Avent des dimanches Gaudete (adventPreface), l’attribution se faisant par jour.
 
 ### dayColorSource
 
@@ -1166,23 +1166,23 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Phase : `2`
 - Groupe : `color`
 - Question : Couleur : une par domaine, tirée du titre du gagnant (DO), ou office et messe selon les rubriques, avec leurs parties ?
-- Règles citées : CR n. 88 ; CR n. 119b ; CR n. 122 ; CR n. 126 ; CR n. 130a ; CR n. 130c ; CR n. 132a
-- Comportement de DO : Une couleur par page, tirée du titre du gagnant de ce domaine (liturgical_color). La couleur du jour de DO (ordo) est celle du gagnant de l’office. Rogations : violet à l’office comme à la messe (lundi Pasc5-1r, mardi Pasc5-2). Après correspondance, office et messe de DO diffèrent 4 jours : 2049-03-09 (office violet, Tempora/Quad1-2 ; messe blanche, Sancti/03-09) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche par la coquille « Epiiphaniam » de missa/Latin/Tempora/Epi4-1.txt l. 2).
+- Règles citées : CR n. 88 ; CR n. 119b ; CR n. 122 ; CR n. 123 ; CR n. 126 ; CR n. 128b ; CR n. 130a ; CR n. 130c ; CR n. 132a
+- Comportement de DO : Une couleur par page, tirée du titre du gagnant de ce domaine (liturgical_color). La couleur du jour de DO (ordo) est celle du gagnant de l’office. Rogations : violet à l’office comme à la messe (lundi Pasc5-1r, mardi Pasc5-2). Jeudi saint blanc (titre « Cena »), Vendredi saint noir (grey), Samedi saint violet à la messe comme à l’office, vigile de la Pentecôte rouge à l’office ; jamais de parties. Après correspondance, office et messe de DO diffèrent 4 jours : 2049-03-09 (office violet, Tempora/Quad1-2 ; messe blanche, Sancti/03-09) ; 3 février 2020, 2025, 2031 (office vert ; messe blanche par la coquille « Epiiphaniam » de missa/Latin/Tempora/Epi4-1.txt l. 2).
 - Lignes de DO : `Main` l. 26-58 ; `web/cgi-bin/horas/kalendar/ordo.pl` l. 22-31
-- Lecture des rubriques : Office blanc au temps pascal, messe des Rogations violette (n. 88, 130a) ; Rameaux, Triduum : couleurs par partie (n. 119b, 122, 126, 130c, 132a).
+- Lecture des rubriques : Lecture littérale, office (Laudes) et messe chacun : office des Rogations blanc, leur messe violette (n. 88, 119b, 130a) ; office des Jeudi et Vendredi saints violet (n. 128b) ; office de la vigile de la Pentecôte blanc avant la messe, rouge depuis (n. 119b, 123) ; Rameaux, Vendredi saint, vigile pascale : couleurs par partie (n. 119b, 122, 126, 128b, 130c, 132a).
 - `readingIsExplicit` : `true`
 - Options :
   - `do` : Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l’office (ordo de DO)
   - `office-and-mass` : Office et messe selon les rubriques, avec les parties
-    - Règles : CR n. 130a
+    - Règles : CR n. 119b ; CR n. 122 ; CR n. 123 ; CR n. 126 ; CR n. 128b ; CR n. 130a ; CR n. 130c ; CR n. 132a
 - `writtenRubricsOption` : `office-and-mass`
 - Réglage courant : `office-and-mass`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (15)
-  - Note : Rogations : lundi 8, mardi 7 ; plus Rameaux et Triduum pour les parties.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Au moins les 15 jours des Rogations (clé color) ; parties des Rameaux et du Triduum.
-- Notes : Clés comparées : color (horas, couleur de l’office) et mass.\<n>.color (missa). Les 3 février 2020, 2025, 2031, mass.1.color se classe divinum-officium-bug (coquille du titre).
+- `appliesOn` : `measured` (170)
+  - Note : Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7), du Jeudi saint, du Vendredi saint et de la vigile de la Pentecôte ; messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré au lot P14).
+- `disagreesOn` : `measured` (170)
+  - Note : Les jours consultés. Clé color : office 108 jours (Rogations 15 ; Jeudi saint, Vendredi saint, vigile de la Pentecôte : 31 chacun), messe 31 (Samedi saint) ; parties seules : Rameaux, Vendredi saint (mesuré au lot P14).
+- Notes : Clés comparées : color (horas, couleur de l’office) et mass.\<n>.color (missa). Les 3 février 2020, 2025, 2031, mass.1.color se classe divinum-officium-bug (coquille du titre). Point de décision écrit au lot P14 (docs/calendrier.md, « Couleur liturgique ») : consultée seulement quand ses options diffèrent pour cet office ou cette messe ; l’option do rend la couleur du titre de DO, sans parties. La lecture littérale de l’office des Jeudi et Vendredi saints (violet) et de la vigile de la Pentecôte (blanc à Laudes) est à valider avec l’entrée. Sous current, 140 écarts attribués : 139 de la couleur et 1 du couronnement (18 mai 2024, vigile de la Pentecôte ; attribution par jour). Processions des litanies quand une fête gagne : pas de partie (non modélisé).
 
 ### sacredHeartColor
 
@@ -1202,7 +1202,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - État : `provisional` (provisoire, à valider par le propriétaire)
 - `appliesOn` : `measured` (31)
 - `disagreesOn` : `null`
-- Notes : —
+- Notes : Point de décision (confirmation) écrit au lot P14 : Pent02-5 gagnant, office et messe, 31 jours (mesuré).
 
 ### dedicationFeasts
 
@@ -1222,11 +1222,11 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - `writtenRubricsOption` : `all-dedications`
 - Réglage courant : `all-dedications`
 - État : `provisional` (provisoire, à valider par le propriétaire)
-- `appliesOn` : `measured` (0)
-  - Note : Aucun effet mesuré sur le gagnant ni la couleur.
-- `disagreesOn` : `measured` (à mesurer)
-  - Note : Selon le point de décision ; aucun effet mesuré sur le gagnant ni la couleur.
-- Notes : Correction : désaccord, pas confirmation. Lié à lordsFeastsList.
+- `appliesOn` : `measured` (58)
+  - Note : Commun C8 gagnant, office ou messe : 11-09 31 jours, 11-18r 27 (mesuré au lot P14).
+- `disagreesOn` : `measured` (27)
+  - Note : Les 27 jours où 11-18r gagne (non marquée) ; couleur blanche sous les deux options : seule la règle citée change (mesuré au lot P14).
+- Notes : Correction : désaccord, pas confirmation. Lié à lordsFeastsList. Point de décision écrit au lot P14, dans la couleur seulement (commun C8 gagnant) : l’issue décrit la classe de la fête (« fête du Seigneur » ou « autre fête ») ; blanc sous les deux options (n. 120a, ou couleur du titre de DO pour 11-18r sous do). La préséance garde la marque de DO (lordsFeastsList) : 11-18r, de IIIe classe, ne rencontre pas de dimanche qu’elle pourrait remplacer.
 
 ## Textes (phase 2)
 

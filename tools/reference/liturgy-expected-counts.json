@@ -16,6 +16,7 @@
     "horas.classNumber": "active",
     "horas.classLabel": "active",
     "horas.laudesCommemorations": "active",
+    "horas.color": "active",
     "missa.temporal": "active",
     "missa.winner": "active",
     "missa.gloria": "active",
@@ -27,7 +28,8 @@
     "missa.dismissal": "active",
     "missa.lastGospel": "active",
     "missa.coronatio": "active",
-    "missa.commemorations": "active"
+    "missa.commemorations": "active",
+    "missa.color": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -55,6 +57,12 @@
       "classified": 0
     },
     "horas.laudesCommemorations": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.color": {
       "identical": 11323,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -131,6 +139,12 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "classified": 0
+    },
+    "missa.color": {
+      "identical": 11589,
+      "identicalModuloBlankLines": 0,
+      "different": 3,
+      "classified": 3
     }
   },
   "oracleConsistency": {
@@ -139,7 +153,7 @@
   "decisionDisagreements": {
     "adventPreface": {
       "optionsDisagreeDays": 708,
-      "attributedDifferences": 735
+      "attributedDifferences": 797
     },
     "annunciationAndJosephAfterEaster": {
       "optionsDisagreeDays": 8,
@@ -173,6 +187,14 @@
       "optionsDisagreeDays": 120,
       "attributedDifferences": 0
     },
+    "dayColorSource": {
+      "optionsDisagreeDays": 170,
+      "attributedDifferences": 140
+    },
+    "dedicationFeasts": {
+      "optionsDisagreeDays": 27,
+      "attributedDifferences": 0
+    },
     "firstClassFeastOnSundayPreface": {
       "optionsDisagreeDays": 9,
       "attributedDifferences": 0
@@ -195,7 +217,7 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 3
+      "attributedDifferences": 4
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
@@ -207,7 +229,7 @@
     },
     "papalCoronationAnniversary": {
       "optionsDisagreeDays": 34,
-      "attributedDifferences": 31
+      "attributedDifferences": 32
     },
     "pentecostVigilHancIgitur": {
       "optionsDisagreeDays": 31,
@@ -220,6 +242,10 @@
     "rogationsGreaterLitanies": {
       "optionsDisagreeDays": 8,
       "attributedDifferences": 11
+    },
+    "roseVestments": {
+      "optionsDisagreeDays": 62,
+      "attributedDifferences": 155
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,

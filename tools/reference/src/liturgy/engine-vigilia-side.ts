@@ -11,13 +11,18 @@
  * la messe (`planMass`) ; le moteur calcule lui-même les messes du jour et leurs clés (formulaire,
  * Gloria, Credo, préface, canon, renvoi, dernier Évangile, couronnement, mémoires). Les traces du jour
  * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe.
+ * Lot P14 : couleur de l'office (clé `color`) et de chaque messe (clé `color`), sous la forme de
+ * `formatVestmentColor` (`violet-or-rose` quand le rose est permis) ; leurs décisions vont dans les
+ * traces de l'office ou de la messe.
  */
 import type { CalendarData, TextDomain } from '@vigilia/content-schema';
 import {
   computeDayInDomain,
   computeLaudesCommemorations,
+  computeOfficeColor,
   computeTemporalKey,
   createExplanationRecorder,
+  formatVestmentColor,
   listAppliedDecisions,
   parseCivilDate,
   parseEngineSettings,
@@ -63,7 +68,10 @@ function computeTracedDay(
   return { day: computeDayInDomain(parseCivilDate(date), domain, data, context), context };
 }
 
-/** Clés de l'office calculées : temporal (P07), gagnant et classe (P10), mémoires de Laudes (P11). */
+/**
+ * Clés de l'office calculées : temporal (P07), gagnant et classe (P10), mémoires de Laudes (P11),
+ * couleur (P14).
+ */
 function describeOfficeKeys(
   date: string,
   office: TracedDay,
@@ -76,10 +84,11 @@ function describeOfficeKeys(
     classNumber: day.liturgicalClass.classNumber,
     classLabel: day.liturgicalClass.label,
     laudesCommemorations: computeLaudesCommemorations(day, data, context).map((item) => item.id),
+    color: formatVestmentColor(computeOfficeColor(day, context)),
   };
 }
 
-/** Clés d'une messe du plan (lots P07, P11, P12). */
+/** Clés d'une messe du plan (lots P07, P11, P12, P14). */
 function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
   return {
     temporal,
@@ -94,6 +103,7 @@ function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<M
     lastGospel: mass.lastGospel,
     coronatio: mass.coronation !== null,
     commemorations: mass.commemorations.map((item) => item.id),
+    color: formatVestmentColor(mass.color),
   };
 }
 
@@ -112,14 +122,14 @@ function planEngineMasses(data: CalendarData, date: string, settings: VigiliaSet
 }
 
 /**
- * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes) et plan de
- * chaque messe (`planMass`), avec les traces des décisions.
+ * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes, couleur) et
+ * plan de chaque messe (`planMass`, couleur comprise), avec les traces des décisions.
  * @param data Instantané du calendrier (base de contenu au schéma 2).
  */
 export function createEngineVigiliaSide(data: CalendarData): VigiliaSide {
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12)",
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; couleur, lot P14)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);

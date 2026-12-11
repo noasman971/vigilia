@@ -370,7 +370,10 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    par `planMass` : gagnant de chaque messe (`winner`, formulaire `…m<n>` compris), `gloria`,
    `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`,
    `coronatio` et `commemorations`. Les décisions du jour (occurrence, `massPrecedenceRanks`,
-   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe.
+   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Depuis le lot
+   P14, il rend la couleur de l'office (`color`, `computeOfficeColor`) et de chaque messe
+   (`color` du plan), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le rose est
+   permis), comparée à la couleur normalisée de DO.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux

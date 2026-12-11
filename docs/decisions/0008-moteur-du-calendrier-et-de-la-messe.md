@@ -1377,22 +1377,36 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 
 ### 6.5 Couleur
 
-- Méthode : plages du temps, puis commun (`C1` à `C11`) → genre → couleur, puis une table de 28
-  exceptions, chacune citée (CR n. 117-132).
+- Méthode (lot P14, fait le 11 décembre 2026 ; `src/color/`, `docs/calendrier.md`, « Couleur
+  liturgique ») : plages du temps (gagnant du temporal) ; au sanctoral, une table de 25 exceptions,
+  puis commun (`C1` à `C11`) → genre → couleur, puis le temps de Noël (25 décembre-13 janvier).
+  Chaque règle est citée (CR n. 117-132). Sinon, pas de couleur (`null`) : jamais pour un office de
+  2020-2050 (mesuré). Le moteur ne lit pas les titres. Ébauche du lot P00 : 28 exceptions ; la
+  version écrite en garde 25 (les autres suivent du commun).
 - Correspondance avec DO (`documented-choice`) : `black` et `blue` → blanc, `grey` → noir, `deeppink` →
   rose, `purple` → violet, `red` → rouge, `green` → vert.
-- `ColorResult` porte la couleur de l'office, celle de chaque messe, et leurs parties.
+- `ColorResult` porte la couleur de l'office, celle de chaque messe, et leurs parties. Forme
+  (`ColorAssignment`) : couleur, couleur permise à sa place (`permittedColor` : rose sous
+  `violet-or-rose`, sinon `null`), règle, parties (`ColorPart` : partie, couleur, règle). Valeur
+  comparée : `violet-or-rose` quand le rose est permis, sinon la couleur ; les parties ne sont pas
+  comparées (DO n'en a pas). Office : `LiturgicalDay.color` ; messe : `PlannedMass.color`.
 - Ce que fait DO : une couleur par page, tirée du titre du gagnant de ce domaine (`Main` l. 26-58). Sa
   couleur du jour (ordo) est celle du gagnant de l'office (`horas/kalendar/ordo.pl` l. 22-31).
 - Option `do` de `dayColorSource` : couleur du jour = couleur de l'office ; couleur de chaque messe
-  d'après son gagnant ; pas de parties. Option `do` de `roseVestments` : rose les 62 jours où DO met
+  d'après son gagnant ; pas de parties. Le point de décision n'est consulté que là où ses options
+  diffèrent (170 jours, office ou messe) ; ailleurs, la règle écrite et DO s'accordent (mesuré). Option `do` de `roseVestments` : rose les 62 jours où DO met
   `deeppink`.
 - Réglages courants (lectures écrites, provisoires, à valider) :
-  - `dayColorSource` = `office-and-mass` : office et messe selon les rubriques, avec leurs parties. La
-    clé `color` s'écarte de DO au moins les 15 jours des Rogations (office blanc, messe violette) ;
-  - `roseVestments` = `violet-or-rose` : « violet ou rose » les 62 jours. La forme de cette valeur
-    dans `ColorResult` est fixée au lot P14.
-- Les écarts avec DO qui viennent de ces deux réglages sont attribués à leur décision (section 7.5).
+  - `dayColorSource` = `office-and-mass` : office et messe selon les rubriques, avec leurs parties.
+    La clé `color` s'écarte de DO 108 jours à l'office (Rogations 15, office blanc ; Jeudi et Vendredi
+    saints, violet, n. 128b ; vigile de la Pentecôte, blanc à Laudes, n. 119b, 123) ; `mass.1.color`
+    31 jours (Samedi saint, blanc, avec parties). Rameaux et Vendredi saint : parties seules ;
+  - `roseVestments` = `violet-or-rose` : « violet ou rose » les 62 jours, à l'office et à la messe
+    (`color` violet, `permittedColor` rose).
+- Les écarts avec DO qui viennent de ces deux réglages sont attribués à leur décision (section 7.5) :
+  tous l'ont été au lot P14 (`docs/calendrier.md`, mesure de la couleur). `sacredHeartColor`
+  (confirmation, blanc) et `dedicationFeasts` (blanc sous les deux options : seule la règle citée
+  change) ne changent aucune couleur.
 - Clés comparées, toutes deux bloquantes : `color` (office, domaine `horas`) et `mass.<n>.color`
   (domaine `missa`). Chaque écart est corrigé, classé, ou attribué à une décision.
 - Jours où l'office et la messe de DO ont deux couleurs (après correspondance) :
@@ -1664,9 +1678,9 @@ entrées réglées sur une autre option que `do` :
 | `credoThirdClassMarianFeasts` | `no-credo` | 50 (mesuré au lot P12) |
 | `adventPreface` | `trinity-or-common` | 708 (jours de l'Avent sans préface propre ; mesuré au lot P12) |
 | `prefaceFromCommemoration` | `never` | 56 (mesuré au lot P12, 65 jours consultés) |
-| `roseVestments` | `violet-or-rose` | 62 |
-| `dayColorSource` | `office-and-mass` | à mesurer (au moins 15) |
-| `dedicationFeasts` | `all-dedications` | à mesurer (aucun effet vu sur le gagnant ni la couleur) |
+| `roseVestments` | `violet-or-rose` | 62 (mesuré au lot P14 ; 124 écarts de couleur, office et messe) |
+| `dayColorSource` | `office-and-mass` | 170 (mesuré au lot P14 ; couleur de l'office 108 jours, de la messe 31, parties seules 31) |
+| `dedicationFeasts` | `all-dedications` | 27 (mesuré au lot P14 : `11-18r` gagnant ; blanc sous les deux options, seule la règle citée change) |
 | `sungMassCommemorations` | `privileged-only` | sans effet en phase 2 (messe basse seulement) |
 
 | Groupe | Entrées |
@@ -2476,6 +2490,11 @@ l'aide de DO et dans le registre) :
   18 et 19 mai 2023, Credo des 26 et 28 décembre sous les deux options de
   `credoSecondClassFeasts`, 9 mars 2049 (`liturgy-cli/test-content/mass-plan.test.ts`) ; relevé des
   fêtes de IIe classe consultées pour le Credo (seule S. Laurent change de réponse).
+  Lot P14 : clés `color` et `mass.<n>.color` identiques à l'oracle sur 2020-2050, sauf les 3
+  messes du 3 février classées `divinum-officium-bug` (section 6.5) ; sous `current`, chaque écart
+  de couleur attribué ; quatre points de décision testés dans les deux sens sans base ; avec la base,
+  jours de consultation égaux au registre (`liturgy-cli/test-content/color-days.test.ts`) ; lignes
+  `Main.pm` l. 26-58 relues.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2489,6 +2508,9 @@ l'aide de DO et dans le registre) :
     `Festum Domini`, commun C11 ou titre, apôtres et évangélistes par le titre) ; correspondance des
     n° 1, 2, 3 et 8 de n. 449 avec les étiquettes du tableau n. 91 ; renvoi du couronnement examiné
     sur 7 jours ;
+  - lot P14 : rattachement de chaque fichier du sanctoral à son genre (commun du gagnant, 25
+    exceptions) hors des gagnants de 2020-2050 ; lecture littérale de n. 119b, 122, 123, 128b pour
+    l'office des Jeudi et Vendredi saints et de la vigile de la Pentecôte, et pour les parties ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
 - **Non testé** : oracle sous Linux ; port lui-même, hors des parties testées (dates au lot P07 ;
   transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
@@ -2499,7 +2521,8 @@ l'aide de DO et dans le registre) :
   la Propagation et du couronnement depuis la base (textes : lot P13) ; messe solennelle (`$solemn`,
   `docs/messe.md`) ; inversions latentes hors 2020-2050, sauf sur
   les 69 années types du lot P10 ; performance du moteur ; transcription de l'OCC (relecture humaine
-  demandée).
+  demandée) ; parties de la couleur (non comparées : DO n'en a pas) et processions des litanies
+  (n. 130a, non modélisées).
 
 ## Points laissés au propriétaire
 
@@ -2546,6 +2569,14 @@ Reste :
   (3) `firstClassFeastOnSundayPreface` est aussi consultée sous `current` à la vigile de Noël un
   dimanche (4 jours), parce que `adventPreface` ôte la préface de l'Avent : à trancher avec
   `adventPreface`.
+- Lot P14 (11 décembre 2026), lectures écrites de `dayColorSource` à valider avec l'entrée :
+  (1) office des Jeudi et Vendredi saints violet (n. 128b ; DO : blanc, noir) ; (2) office de la
+  vigile de la Pentecôte blanc avant la messe, rouge depuis (n. 119b, 123 ; DO : rouge) ; (3) messe du
+  Samedi saint blanche, avec parties (n. 119b, 122, 128b ; DO : violet) ; (4) processions des litanies
+  quand une fête gagne (n. 130a) : non modélisées ; (5) Sainte Trinité citée par n. 120a (fête du
+  Seigneur), « à vérifier ». Et : 7 fêtes jamais gagnantes en 2020-2050 où le commun donne rouge et le
+  titre de DO blanc (`01-18r`, `02-15`, `05-03r`, `07-20o`, `09-01cc`, `10-21cc`, `11-04cc`) :
+  le moteur suit le commun.
 - Q-E1. Désigner l'édition latine de référence du Code des rubriques : les numéros restent « à
   vérifier » jusque-là, et le n. 109 manque.
 - Jeûne et abstinence : fournir ou désigner la source des normes (Code de 1983, can. 1249-1253 ; normes
