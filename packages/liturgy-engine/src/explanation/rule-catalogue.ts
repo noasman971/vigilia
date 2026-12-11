@@ -444,6 +444,17 @@ const MASS_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
+/** Lecture des textes (lot P13 ; `docs/messe.md`, « Composition des propres »). */
+const TEXT_RULES = {
+  'texts.non-rubrica-1960': {
+    summary: 'Variante « {condition} » : condition {truth} sous les rubriques de 1960.',
+    citations: [],
+    doSource: [{ file: 'SS', lines: 'l. 255-303' }],
+    isDoOnly: true,
+    decisionIds: ['nonRubrica1960Condition'],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
 /** Les règles, par `RuleId`. */
 export const RULE_CATALOGUE = {
   'occurrence.c1-sanctoral-under-major-temporal': {
@@ -700,6 +711,7 @@ export const RULE_CATALOGUE = {
   ...TRANSFER_RULES,
   ...CALENDAR_RULES,
   ...MASS_RULES,
+  ...TEXT_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

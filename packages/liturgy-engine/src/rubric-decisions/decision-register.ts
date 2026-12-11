@@ -727,8 +727,8 @@ export const RUBRIC_DECISIONS = [
     doSource: [{ file: 'hc', lines: 'l. 516-548' }],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1041,8 +1041,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1114,8 +1114,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 69,
-      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
+      expectedCount: 73,
+      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins ; 73 depuis le lot P13 (20 octobre un dimanche, Commune/Propaganda admise). Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
     },
     disagreesOn: {
       kind: 'measured',
@@ -1725,7 +1725,11 @@ export const RUBRIC_DECISIONS = [
     readingIsExplicit: false,
     writtenRubricsOption: null,
     doSource: [{ file: 'SS', lines: 'conditions (vero, sequitur)' }],
-    appliesOn: { kind: 'measured', expectedCount: null, note: '10 clés de textes.' },
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 0,
+      note: '10 clés de textes. Aucun jour en 2020-2050 (lot P13, mesuré) : la composition ne lit pas ces variantes.',
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },

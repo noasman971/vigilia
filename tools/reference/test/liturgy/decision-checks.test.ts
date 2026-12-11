@@ -241,6 +241,9 @@ const P12_DECISION_POINTS = [
   'massNumbersShown',
 ] as const;
 
+/** Point de décision écrit au lot P13 (conditions des textes ; confirmation, `disagreesOn` nul). */
+const P13_DECISION_POINTS = ['nonRubrica1960Condition'] as const;
+
 /** Points de décision écrits au lot P10 (occurrence, préséance, classe). */
 const P10_DECISION_POINTS = [
   'holyNameSundayJanuary5Commemoration',
@@ -255,11 +258,17 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('55 décisions ; aux lots P09 à P12, trente-huit points de décision écrits : 3 des 39 à disagreesOn non nul restent non mesurées', () => {
+  it('55 décisions ; aux lots P09 à P13, trente-neuf points de décision écrits : 3 des 39 à disagreesOn non nul restent non mesurées', () => {
     expect(ENGINE_DECISION_REGISTER.size).toBe(55);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
-      [...P09_DECISION_POINTS, ...P10_DECISION_POINTS, ...P11_DECISION_POINTS, ...P12_DECISION_POINTS].sort(),
+      [
+        ...P09_DECISION_POINTS,
+        ...P10_DECISION_POINTS,
+        ...P11_DECISION_POINTS,
+        ...P12_DECISION_POINTS,
+        ...P13_DECISION_POINTS,
+      ].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
     expect(Object.keys(measurement.counts).sort()).toEqual(

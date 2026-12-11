@@ -10,10 +10,13 @@
  * de Laudes (clé `laudesCommemorations`) et de chaque messe (clé `commemorations`). Lot P12 : plan de
  * la messe (`planMass`) ; le moteur calcule lui-même les messes du jour et leurs clés (formulaire,
  * Gloria, Credo, préface, canon, renvoi, dernier Évangile, couronnement, mémoires). Les traces du jour
- * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe.
+ * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe. Lot P13 :
+ * propres de chaque messe (`composeMass`), lus dans la base comparée ; le plan du jour est gardé pour
+ * la composition de ses messes (même date, mêmes réglages).
  */
-import type { CalendarData, TextDomain } from '@vigilia/content-schema';
+import type { CalendarData, TextDomain, TextLookup } from '@vigilia/content-schema';
 import {
+  composeMass,
   computeDayInDomain,
   computeLaudesCommemorations,
   computeTemporalKey,
@@ -24,10 +27,17 @@ import {
   planMass,
   type AppliedDecision,
   type ExplanationRecorder,
+  type MassPlan,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
-import type { ComparableValue, MassKey, OfficeKey } from './comparable-day.ts';
-import type { AppliedDecisionTrace, VigiliaMass, VigiliaSettings, VigiliaSide } from './vigilia-side.ts';
+import { PROPER_SECTIONS, type ComparableValue, type MassKey, type OfficeKey } from './comparable-day.ts';
+import type {
+  AppliedDecisionTrace,
+  VigiliaMass,
+  VigiliaProperTexts,
+  VigiliaSettings,
+  VigiliaSide,
+} from './vigilia-side.ts';
 
 type EngineDay = ReturnType<typeof computeDayInDomain>;
 type DecisionContext = Parameters<typeof computeDayInDomain>[3];
@@ -97,9 +107,20 @@ function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<M
   };
 }
 
-/** Messes du plan du moteur. Chaque messe a ses traces ; celles du jour vont à la première. */
-function planEngineMasses(data: CalendarData, date: string, settings: VigiliaSettings): VigiliaMass[] {
+/** Dernier plan calculé (date et réglages), pour composer ses messes sans le recalculer. */
+type PlanCache = { key: string; plan: MassPlan } | null;
+
+/** Plan du jour, depuis le cache s'il a la même date et les mêmes réglages. */
+function readPlan(cache: { last: PlanCache }, data: CalendarData, date: string, settings: VigiliaSettings) {
+  const key = JSON.stringify([date, settings]);
+  if (cache.last?.key === key) return cache.last.plan;
   const plan = planMass(parseCivilDate(date), data, parseEngineSettings(settings));
+  cache.last = { key, plan };
+  return plan;
+}
+
+/** Messes du plan du moteur. Chaque messe a ses traces ; celles du jour vont à la première. */
+function describeEngineMasses(plan: MassPlan): VigiliaMass[] {
   const dayTraces = toTraces(plan.explanation.decisions);
   return plan.masses.map((mass, index) => {
     const own = toTraces(mass.explanation.decisions);
@@ -111,21 +132,43 @@ function planEngineMasses(data: CalendarData, date: string, settings: VigiliaSet
   });
 }
 
+/** Propres d'une messe du plan : chaque section, `null` pour toutes si la messe est « Full text ». */
+function composeEngineMass(
+  plan: MassPlan,
+  massNumber: number,
+  input: { data: CalendarData; texts: TextLookup; settings: VigiliaSettings },
+): VigiliaProperTexts {
+  const composed = composeMass(
+    plan,
+    massNumber,
+    input.data,
+    input.texts,
+    parseEngineSettings(input.settings),
+  );
+  const result: VigiliaProperTexts = {};
+  for (const section of PROPER_SECTIONS) result[section] = null;
+  for (const section of composed.sections) result[section.section] = section.text;
+  return result;
+}
+
 /**
- * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes) et plan de
- * chaque messe (`planMass`), avec les traces des décisions.
+ * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes), plan de
+ * chaque messe (`planMass`), avec les traces des décisions, et ses propres (`composeMass`).
  * @param data Instantané du calendrier (base de contenu au schéma 2).
+ * @param texts Lecture des textes de la même base.
  */
-export function createEngineVigiliaSide(data: CalendarData): VigiliaSide {
+export function createEngineVigiliaSide(data: CalendarData, texts: TextLookup): VigiliaSide {
+  const cache: { last: PlanCache } = { last: null };
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12)",
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);
       return { keys, appliedDecisions: listTraces(office.context.recorder) };
     },
-    planMass: (date, settings) => planEngineMasses(data, date, settings),
-    composeMass: () => ({}),
+    planMass: (date, settings) => describeEngineMasses(readPlan(cache, data, date, settings)),
+    composeMass: (date, massNumber, settings) =>
+      composeEngineMass(readPlan(cache, data, date, settings), massNumber, { data, texts, settings }),
   };
 }

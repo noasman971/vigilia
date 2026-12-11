@@ -185,7 +185,8 @@ export function isMassCommemorationComposed(file: FileId, day: CommemorationDay)
   const office = readOfficeString(file, input);
   if (office === null) return false;
   if (/Feria/.test(office.rank?.oldRank ?? '') && (office.rank?.rank ?? 0) < 2) return false;
-  if (hasOfficeSection(input, office, file, 'Oratio')) return true;
+  // Fichier normalisé : `Sancti/../Commune/Propaganda` se lit `Commune/Propaganda` (lot P13).
+  if (hasOfficeSection(input, office, office.file, 'Oratio')) return true;
   const commune = findMassCommune(office, day);
   if (commune !== null && hasSectionName(input, commune, 'Oratio')) return true;
   const sunday = findSundayFile(file);

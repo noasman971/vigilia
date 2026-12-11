@@ -27,7 +27,17 @@
     "missa.dismissal": "active",
     "missa.lastGospel": "active",
     "missa.coronatio": "active",
-    "missa.commemorations": "active"
+    "missa.commemorations": "active",
+    "missa.propers.Introitus": "active",
+    "missa.propers.Oratio": "active",
+    "missa.propers.Lectio": "active",
+    "missa.propers.Graduale": "active",
+    "missa.propers.Evangelium": "active",
+    "missa.propers.Offertorium": "active",
+    "missa.propers.Secreta": "active",
+    "missa.propers.Prefatio": "active",
+    "missa.propers.Communio": "active",
+    "missa.propers.Postcommunio": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -131,6 +141,66 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "classified": 0
+    },
+    "missa.propers.Introitus": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Oratio": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Lectio": {
+      "identical": 11489,
+      "identicalModuloBlankLines": 103,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Graduale": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Evangelium": {
+      "identical": 11424,
+      "identicalModuloBlankLines": 168,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Offertorium": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Secreta": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Prefatio": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Communio": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Postcommunio": {
+      "identical": 11590,
+      "identicalModuloBlankLines": 2,
+      "different": 0,
+      "classified": 0
     }
   },
   "oracleConsistency": {
@@ -139,7 +209,7 @@
   "decisionDisagreements": {
     "adventPreface": {
       "optionsDisagreeDays": 708,
-      "attributedDifferences": 735
+      "attributedDifferences": 1470
     },
     "annunciationAndJosephAfterEaster": {
       "optionsDisagreeDays": 8,
@@ -195,11 +265,11 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 3
+      "attributedDifferences": 12
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
-      "attributedDifferences": 26
+      "attributedDifferences": 97
     },
     "palmSundayLastGospel": {
       "optionsDisagreeDays": 31,
@@ -207,7 +277,7 @@
     },
     "papalCoronationAnniversary": {
       "optionsDisagreeDays": 34,
-      "attributedDifferences": 31
+      "attributedDifferences": 124
     },
     "pentecostVigilHancIgitur": {
       "optionsDisagreeDays": 31,
@@ -215,15 +285,15 @@
     },
     "prefaceFromCommemoration": {
       "optionsDisagreeDays": 56,
-      "attributedDifferences": 64
+      "attributedDifferences": 134
     },
     "rogationsGreaterLitanies": {
       "optionsDisagreeDays": 8,
-      "attributedDifferences": 11
+      "attributedDifferences": 38
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
-      "attributedDifferences": 12
+      "attributedDifferences": 52
     },
     "saturdayOfOurLadyChristmastidePreface": {
       "optionsDisagreeDays": 18,

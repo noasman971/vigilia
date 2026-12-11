@@ -62,15 +62,21 @@ function describeMassDay(
   };
 }
 
-/** Code 2 : un fichier de la liste (l. 293-309). */
-function insertCommemoratedOffice(file: FileId, day: MassDay): void {
+/**
+ * Code 2 : un fichier de la liste (l. 293-309). Sous l'option `sub-unica` de `missionSundayCollect`,
+ * la Propagation de la foi (`Commune/Propaganda`, un 20 octobre dimanche) n'est pas une mémoire à part :
+ * la composition la joint à l'oraison du jour (lot P13), comme `Tempora/10-DUP`.
+ */
+function insertCommemoratedOffice(file: FileId, day: MassDay, collect: string | null): void {
+  const id = identifyCommemoratedOffice(file);
+  if (id === PROPAGATION_ID && day.isMissionSunday && collect === 'sub-unica') return;
   const headers = readOfficeHeaders(day.input.data, day.input.domain, file, day.input.conditions);
   const line = headers?.rank?.line ?? '';
   const isAdmitted =
     day.rank < 6 || /(Dominica|;;6)/i.test(line) || (/Tempora/i.test(file) && /;;[234]/.test(line));
   if (!isAdmitted || !isMassCommemorationComposed(file, day)) return;
   const key = computeSetccKey(line, headers?.rule.text ?? '', 2, day.inserted.length, day.isMissionSunday);
-  day.inserted.push({ id: identifyCommemoratedOffice(file), file, origin: 'commemorated-office', key });
+  day.inserted.push({ id, file, origin: 'commemorated-office', key });
 }
 
 /** Mémoire incluse `[Commemoratio Oratio]` refusée par `commemoratio` (l. 492-502). */
@@ -127,8 +133,9 @@ function insertWinnerEmbedded(
 
 /** Candidates de la messe, dans l'ordre d'insertion ; clés au-dessus de 999 (`getcc`). */
 function listMassCandidates(day: DayInDomain, mass: MassDay): CommemorationCandidate[] {
-  for (const file of day.precedence.commemorations) insertCommemoratedOffice(file, mass);
-  insertWinnerEmbedded(mass, day.precedence, day.candidates.transfer.missionSunday?.collect ?? null);
+  const collect = day.candidates.transfer.missionSunday?.collect ?? null;
+  for (const file of day.precedence.commemorations) insertCommemoratedOffice(file, mass, collect);
+  insertWinnerEmbedded(mass, day.precedence, collect);
   const temporal = day.precedence.temporalCommemoration;
   return mass.inserted
     .filter((item) => Number(item.key) > 999)
