@@ -7,7 +7,7 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P14). Décision : ADR 0008. Registre des
+Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P16). Décision : ADR 0008. Registre des
 décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Ajouté
@@ -214,6 +214,26 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 - Registre des décisions de rubriques : 62 entrées (deux de la relecture de P13, cinq de la couleur
   à la relecture de P14) ; tous les points de décision de la phase 2 sont écrits
   (`DECISION_POINTS_PENDING` vide depuis la fusion des pistes P13 et P14).
+- Dossier de validation des rubriques pour le propriétaire (lot P15),
+  `docs/validation-des-rubriques.md` : 62 sections, une par entrée du registre (question, règles,
+  comportement de DO, lecture, options, réglage, jours touchés par chaque option, notes,
+  recommandation, réponse à venir) ; aucune décision n'y est prise. Procédure d'une réponse au
+  registre, « Modifier ce registre ».
+- Exemples avec la base des décisions de rubriques, une fois par option (lot P15,
+  `liturgy-cli/test-content/rubric-decisions.test.ts` : 34 exemples de 33 entrées, valeurs de `do`
+  égales à l'oracle, sauf deux exemples sans valeur d'oracle).
+- Rapports d'impact par option (lot P15, `liturgie:comparer -- --decision <id>=<option>`, schéma 2) :
+  liste des jours, un fichier par option ; 35 options et la politique `written-rubrics` mesurées,
+  tableau au registre.
+- Méta-tests du registre et du dossier (lot P15) : chaque option exercée par un test sans base,
+  exemple exigé pour chaque entrée de la phase 2 à deux options ou plus, `decisionDisagreements`
+  complet, nombres du registre égaux à la comparaison, dossier égal au registre ligne à ligne
+  (`tools/reference/test/liturgy/validation-dossier-files.test.ts`).
+- Ligne de commande : `liturgy-cli day <date>` et `mass <date>` (lot P16, ADR 0008, section 9) : jour
+  et messe calculés sur la base, explication (`--explain`), JSON, politique et options imposées,
+  décisions de rubriques encore ouvertes montrées, structure sans les textes ; codes de sortie 0 à 3
+  (3 : base indisponible). Cas limites de l'ADR 0008, section 10.3, testés face aux valeurs de DO
+  (301 jours), chaque jour de 2026 sans erreur, fuseaux horaires.
 
 ### Modifié
 
@@ -251,9 +271,19 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   3 février restant classés ; mesures réunies de `docs/messe.md` ; état de `docs/architecture.md`
   (étape 10, renvois gardés, côté du moteur, job « Liturgie ») et de `docs/calendrier.md` ; CI du
   job « Contenu » sous Linux notée comme rapportée dans le README de `tools/reference`.
+- Registre : `lordsFeastsList`, `disagreesOn` mesuré à 0 (« à mesurer » avant) ; cinq lectures, et non
+  trois, sans effet en 2020-2050 ; effet de `dayColorSource` précisé (lot P15).
+- Le méta-test des exemples avec la base n'est plus sauté (lot P15).
+- Pistes P15 et P16 réunies (22 décembre 2026) : conflits de documentation seulement ; mêmes nombres
+  de la comparaison liturgique.
 
 ### Corrigé
 
+- Relecture du lot P16 : `day` finit par la note des numéros du Code « à vérifier » ; le titre d'un
+  bloc « Décision à valider » dit le réglage courant, sans le dire appliqué sous une autre politique ;
+  une valeur d'option vide (`--db=`) est refusée (code 2).
+- Relecture du lot P15 : dossier de validation refait depuis le registre à jour, notes entières ;
+  exemple de `coronationOnMissionSunday` déplacé à un jour qui sépare ses options.
 - Relecture du lot P12 : le jour du renvoi de l'oraison du couronnement empêchée est écrit comme
   question ouverte au registre (n. 450 à la lettre, codé, ou n. 363b, recommandé) ; le réglage
   `papalCoronation` refuse le 29 février ; phrases du Gloria et du Credo neutres (« dit », « omis »),

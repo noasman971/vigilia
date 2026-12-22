@@ -628,12 +628,15 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   mesuré de chaque option » ; détail : `docs/validation-des-rubriques.md`. Puis `--check` : code 0,
   mêmes nombres (`lordsFeastsList` passe de « à mesurer » à 0 au registre, sans avertissement),
   79 s (poste chargé).
+- Fusion des pistes P15 et P16 (22 décembre 2026, `feature/phase-2-messe`, même base, reconstruite) :
+  oracle repris du cache (95 sorties), `--check` à 0 en 43 s, nombres attendus inchangés (3 écarts de
+  fidélité classés ; 2 237 écarts des réglages, 2 234 hors fidélité, tous attribués).
 
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),
 `platformDependentDays` vide, donc mêmes empreintes (`--check` les contrôle). **Rapporté** par la
-session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 et
-P14 n'ont pas encore passé la CI.
+session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 à
+P16 n'ont pas encore passé la CI.
 
 ## Licences
 

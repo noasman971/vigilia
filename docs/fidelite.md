@@ -676,6 +676,10 @@ registre).
   `massPrecedenceRanks` 12 → 16, `saturdayJanuary12Office` 52 → 64, `papalCoronationAnniversary`
   124 → 125, `pentecostVigilOfficeColor` 32 → 35 (détail : README de `tools/reference`, « Mesures »).
   `--check` à 0 (**vérifié**).
+- Fusion des pistes P15 et P16 (22 décembre 2026, `feature/phase-2-messe`) : aucun changement du
+  calcul (moteur, comparateur des deux passes). Même base (`836bc43e…`), même oracle (cache), mêmes
+  nombres : fidélité 3 écarts classés, réglages 2 237 écarts, dont 2 234 hors fidélité, tous
+  attribués ; `--check` à 0 (**vérifié**).
 
 ### Inversions latentes sans effet (lot P10)
 
