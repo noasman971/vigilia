@@ -4,9 +4,8 @@
 // sens ; la seule, `do`, pour une confirmation) ; tous les points sont écrits (lot P15) et chaque entrée
 // de la phase 2 à deux options ou plus a son exemple dans les tests avec la base de la CLI ;
 // `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision à jours de désaccord,
-// au nombre du registre ; le dossier de validation (docs/validation-des-rubriques.md) a une section par
-// entrée, qui reprend les champs et les notes du registre, et une vue d'ensemble aux nombres mesurés.
-// Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test exerce, sans l'exécuter.
+// au nombre du registre. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
+// exerce, sans l'exécuter. Dossier de validation : `validation-dossier-files.test.ts`.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -41,14 +40,19 @@ const CLI_EXAMPLES = join(
   'test-content',
   'rubric-decisions.test.ts',
 );
-const VALIDATION_FILE = join(REPOSITORY_ROOT, 'docs', 'validation-des-rubriques.md');
 
 /** Entrées de la phase 2 jamais consultées en 2020-2050 : un test à part de la CLI, sans jour d'exemple. */
 const NEVER_CONSULTED_IN_RANGE: ReadonlySet<string> = new Set(['lordsFeastsList']);
 
-/** Code d'un fichier de test, sans ses commentaires (blocs, et lignes « // » hors d'une URL). */
-function stripComments(text: string): string {
-  return text.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/(^|[^:])\/\/.*$/gmu, '$1');
+/**
+ * Code d'un fichier de test, sans ce qui n'exerce rien : commentaires (blocs, et lignes « // » hors d'une
+ * URL), et unions de chaînes (« 'a' | 'b' »), qui ne sont que du type (second tour de la relecture de P15).
+ */
+function stripCommentsAndTypes(text: string): string {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//gu, '')
+    .replace(/(^|[^:])\/\/.*$/gmu, '$1')
+    .replace(/(['"])[^'"\n]*\1(?:\s*\|\s*(['"])[^'"\n]*\2)+/gu, '');
 }
 
 /** Une option entre apostrophes ou guillemets, pour une expression régulière. */
@@ -56,23 +60,33 @@ function quoteOption(option: string): string {
   return `['"]${option.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}['"]`;
 }
 
+/** Politique qui prend cette option : `do` en fidélité, le réglage courant (autre que `do`) sous `current`. */
+function findPolicyOfOption(decision: RubricDecision, option: string): string | null {
+  if (option === 'do') return 'divinum-officium';
+  return option === describeCurrentOption(decision) ? 'current' : null;
+}
+
 /**
- * Options que le test n'exerce pas. Une option est exercée si le code (sans commentaires) l'impose
- * (`<id>: '<option>'`), attend sa trace (`option: '<option>'` ou `['<option>', …]`), ou la prend par
- * sa politique : `do` sous `'divinum-officium'`, le réglage courant (autre que `do`) sous `'current'`.
- * Le seul nom de l'option (clé d'un objet d'issues) ne suffit pas (relecture de P15).
+ * Options que le test n'exerce pas. Une option est exercée si le code (sans commentaires ni types)
+ * l'impose (`<id>: '<option>'`), attend sa trace (`option: '<option>'`, ou `['<option>', true]` : option
+ * et désaccord), ou la prend par sa politique, donnée en réglage (`policy: 'current'`) ou en dernier
+ * argument d'un appel (`…, 'current')`). Ne suffisent pas : le seul nom de l'option (clé d'un objet
+ * d'issues), une valeur du même nom (une couleur), la politique citée dans un type. Limite : une
+ * politique prise un jour où la décision n'est pas consultée compte.
  */
-function listUnexercisedOptions(decision: RubricDecision, code: string): string[] {
-  const current = describeCurrentOption(decision);
+function listUnexercisedOptions(decision: RubricDecision, text: string): string[] {
+  const code = stripCommentsAndTypes(text);
   return Object.keys(decision.options).filter((option) => {
     const quoted = quoteOption(option);
     const forms = [
       `\\b${decision.id}['"]?\\s*:\\s*${quoted}`,
       `\\boption\\s*:\\s*${quoted}`,
-      `\\[\\s*${quoted}\\s*,`,
+      `\\[\\s*${quoted}\\s*,\\s*(?:true|false)\\s*\\]`,
     ];
-    const policy = option === 'do' ? 'divinum-officium' : option === current ? 'current' : null;
-    if (policy !== null) forms.push(`['"]${policy}['"]`);
+    const policy = findPolicyOfOption(decision, option);
+    if (policy !== null) {
+      forms.push(`\\bpolicy\\s*:\\s*['"]${policy}['"]\\s*[,}]`, `[(,]\\s*['"]${policy}['"]\\s*,?\\s*\\)`);
+    }
     return !forms.some((form) => new RegExp(form, 'u').test(code));
   });
 }
@@ -81,42 +95,6 @@ function listUnexercisedOptions(decision: RubricDecision, code: string): string[
 function hasCliExample(id: string, code: string): boolean {
   if (NEVER_CONSULTED_IN_RANGE.has(id)) return code.includes(`describe('${id}`);
   return code.includes(`decisionId: '${id}'`);
-}
-
-/** Sections « ### `<id>` » du dossier de validation, chacune jusqu'au titre suivant. */
-function readValidationSections(text: string): Map<string, string> {
-  const sections = new Map<string, string>();
-  for (const part of text.split(/\n(?=#{2,3} )/u)) {
-    const id = /^### `([^`]+)`/u.exec(part)?.[1];
-    if (id !== undefined) sections.set(id, part);
-  }
-  return sections;
-}
-
-/** Colonnes « Jours » et « Écarts » de la vue d'ensemble du dossier, par entrée. */
-function readValidationOverview(text: string): Map<string, { days: string; attributed: string }> {
-  const rows = new Map<string, { days: string; attributed: string }>();
-  for (const line of text.split('\n')) {
-    const id = /^\| \[`([^`]+)`\]/u.exec(line)?.[1];
-    if (id === undefined) continue;
-    const cells = line.split('|').map((cell) => cell.trim());
-    rows.set(id, { days: cells[7] ?? '', attributed: cells[8] ?? '' });
-  }
-  return rows;
-}
-
-/** Textes du registre qu'une section du dossier reprend tels quels (champs, notes des jours, notes). */
-function listRegisterTexts(decision: MarkdownDecision): string[] {
-  return [
-    decision.question,
-    decision.doBehaviour,
-    decision.readingOfRubrics,
-    ...decision.options.map((option) => option.label),
-    decision.appliesOn.note,
-    decision.disagreesOn?.note ?? null,
-    decision.notes === '—' ? null : decision.notes,
-    `Réglage courant : \`${decision.currentOption}\` ; état : \`${decision.state}\``,
-  ].filter((text): text is string => text !== null && text !== '');
 }
 
 /** Nombre de jours de désaccord écrit au registre ; `null` : « à mesurer ». */
@@ -226,7 +204,7 @@ describe('tests des points de décision', () => {
     const unexercised = DECISIONS.filter((decision) =>
       hasDecisionPoint(decision.id as RubricDecisionId),
     ).flatMap((decision) => {
-      const code = stripComments(readFileSync(join(ENGINE_TESTS, `${decision.id}.test.ts`), 'utf8'));
+      const code = readFileSync(join(ENGINE_TESTS, `${decision.id}.test.ts`), 'utf8');
       return listUnexercisedOptions(decision, code).map((option) => `${decision.id} : ${option}`);
     });
     expect(unexercised).toEqual([]);
@@ -243,13 +221,34 @@ describe('tests des points de décision', () => {
     ).toEqual(['do']);
   });
 
+  it('le contrôle des options refuse une politique citée dans un type, et une valeur du même nom', () => {
+    const decision = DECISIONS.find((item) => item.id === 'triduumOfficeColor')!;
+    const fidelity = [
+      "function day(file: string, policy: 'divinum-officium' | 'current') {",
+      '  return compute(file, { policy });',
+      '}',
+      "expect(read(day('Tempora/Quad6-4', 'divinum-officium'))).toEqual(['white', mass]);",
+    ].join('\n');
+    expect(listUnexercisedOptions(decision, fidelity)).toEqual(['violet']);
+    expect(
+      listUnexercisedOptions(decision, `${fidelity}\nexpect(colors).toEqual(['violet', mass]);`),
+    ).toEqual(['violet']);
+    for (const exercise of [
+      "day('Tempora/Quad6-4', 'current');",
+      "compute(file, { policy: 'current' });",
+      "expect(traces).toEqual([['violet', true]]);",
+    ]) {
+      expect(listUnexercisedOptions(decision, `${fidelity}\n${exercise}`), exercise).toEqual([]);
+    }
+  });
+
   // Lot P15 : tous les points de la phase 2 sont écrits (liste vide depuis la fusion des pistes P13 et
   // P14) ; le fichier d'exemples avec la base doit exister, un fichier absent fait échouer. Relecture de
   // P15 : les entrées à deux options ou plus qui ne sont pas des désaccords (affichages, latentes) aussi.
   it('tous les points écrits ; chaque entrée de la phase 2 à deux options ou plus a un exemple avec la base', () => {
     expect(DECISION_POINTS_PENDING).toEqual([]);
     expect(existsSync(CLI_EXAMPLES)).toBe(true);
-    const code = stripComments(readFileSync(CLI_EXAMPLES, 'utf8'));
+    const code = stripCommentsAndTypes(readFileSync(CLI_EXAMPLES, 'utf8'));
     const missing = DECISIONS.filter(
       (decision) => decision.phase === 2 && Object.keys(decision.options).length >= 2,
     )
@@ -277,58 +276,5 @@ describe('jours de désaccord mesurés (liturgy-expected-counts.json)', () => {
       })
       .filter((item) => item.written !== item.measured);
     expect(differences).toEqual([]);
-  });
-});
-
-describe('dossier de validation (docs/validation-des-rubriques.md)', () => {
-  const text = readFileSync(VALIDATION_FILE, 'utf8').replace(/\r\n/gu, '\n');
-  const measured = readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).decisionDisagreements;
-
-  it('une section « ### `<id>` » par entrée du registre, une seule fois', () => {
-    const headings = text
-      .split('\n')
-      .map((line) => /^### `([^`]+)`/u.exec(line)?.[1])
-      .filter((id): id is string => id !== undefined);
-    expect([...headings].sort()).toEqual(DECISIONS.map((decision) => decision.id).sort());
-  });
-
-  // Relecture de P15 : le dossier recopiait une copie du registre d'avant la dernière mesure.
-  it('chaque section reprend du registre question, DO, lecture, options, réglage, notes des jours et notes', () => {
-    const sections = readValidationSections(text);
-    const missing = MARKDOWN.decisions.flatMap((decision) => {
-      const section = sections.get(decision.id) ?? '';
-      return listRegisterTexts(decision)
-        .filter((item) => !section.includes(item))
-        .map((item) => `${decision.id} : ${item.slice(0, 80)}`);
-    });
-    expect(missing).toEqual([]);
-  });
-
-  it('vue d’ensemble : jours de divergence du registre, écarts attribués de la comparaison', () => {
-    const rows = readValidationOverview(text);
-    const wrong = MARKDOWN.overview.flatMap((row) => {
-      const counts = measured[row.id];
-      const expected = {
-        days: counts === undefined ? row.disagreeingDays : String(counts.optionsDisagreeDays),
-        attributed: counts === undefined ? '—' : String(counts.attributedDifferences),
-      };
-      const found = rows.get(row.id);
-      return JSON.stringify(found) === JSON.stringify(expected)
-        ? []
-        : [`${row.id} : ${JSON.stringify(found)}`];
-    });
-    expect(wrong).toEqual([]);
-    expect([...rows.keys()].sort()).toEqual(MARKDOWN.overview.map((row) => row.id).sort());
-  });
-
-  it('chaque section donne les écarts attribués de la comparaison', () => {
-    const sections = readValidationSections(text);
-    const wrong = Object.entries(measured)
-      .filter(([id, counts]) => {
-        const line = `attribués à cette entrée (jour × clé) : ${counts.attributedDifferences}.`;
-        return !(sections.get(id) ?? '').includes(line);
-      })
-      .map(([id]) => id);
-    expect(wrong).toEqual([]);
   });
 });
