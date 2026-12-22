@@ -171,14 +171,20 @@ ligne) ; à confirmer par `gh pr checks 2`.
   registre. Cas limites de l'ADR 10.3 avec la base (valeurs de DO relevées le 11 décembre 2026) ;
   fuseaux horaires sans base. Relu et corrigé (`02a6be6`, `56410e6`, `31a46b0`) : note du Code à la
   fin de `day`, titre des blocs juste sous toute politique, valeur d'option vide refusée (code 2),
-  301 jours de cas limites, forme de la Propagation dans la clé.
+  301 cas limites (300 jours), forme de la Propagation dans la clé.
 - Fusion des pistes P15 et P16 le 22 décembre 2026 sur `feature/phase-2-messe` (merges `db1748b`,
   `cba7f7b`, puis la documentation). Conflits de documentation seulement (README racine,
   `docs/architecture.md`, `docs/fidelite.md`, README de `liturgy-cli`), deux côtés gardés ; aucun
   correctif de code. V-std, V-contenu (non-régression face à `public-p04` et
   `prive-p04` : 0 `changed`) et V-liturgie à 0, nombres inchangés : fidélité 3 écarts (classés),
-  réglages 2 237, dont 2 234 hors fidélité, tous attribués ; plus aucun test sauté.
-- Reste : relecture de la fusion, P17 (performance, documentation finale), PR 3, tag `phase-2`.
+  réglages 2 237, dont 2 234 hors fidélité, tous attribués ; plus aucun test sauté. Relu et corrigé
+  le 23 décembre 2026 (tests et documentation, aucun code) : en-têtes et blocs de `day` et `mass`
+  testés ligne par ligne (`liturgy-cli/test/render-headers.test.ts`, `decision-blocks.test.ts`,
+  `open-engine.test.ts` ; 68 mutations du rendu sur 68 détectées) ; tests de `liturgy-cli` qui ne
+  figent plus l'état ni le réglage courant d'une entrée (35 options et une validation simulées : aucun
+  échec reproductible ; un échec passager, jamais revenu en 19 relances, cause inconnue) ; procédure
+  d'une réponse complétée (« Modifier ce registre »).
+- Reste : P17 (performance, documentation finale), PR 3, tag `phase-2`.
   Questions au propriétaire : `docs/validation-des-rubriques.md` et section « Décisions ouvertes »
   plus bas.
 
@@ -502,7 +508,15 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `docs/calendrier.md` ni l'ADR. Une entrée de la phase 2 à deux options ou plus demande aussi un
   exemple dans `liturgy-cli/test-content/rubric-decisions.test.ts`, une fois par option, et un test
   sans base qui exerce chaque option (`decision-register-files.test.ts`, qui lit le texte des tests
-  sans les exécuter).
+  sans les exécuter). Si l'option change, les tests du moteur et de `tools/reference` qui calculent
+  sous `policy: 'current'` échouent : étape 3 de la procédure.
+- **Tests de `liturgy-cli` et réponses du propriétaire** : ne jamais y figer l'état ni le réglage
+  courant d'une entrée. Politique `written-rubrics` ou `divinum-officium`, option par `--rubric`
+  (`overrides`), état donné par le test (`test/support/register-state.ts`, qui remplace
+  `findRubricDecision` par `vi.mock`). Contrôle : simuler une réponse dans une copie jetable.
+- **Rendu de la CLI** : un champ nouveau de `day` ou de `mass` entre dans `render-headers.test.ts` (une
+  valeur différente par champ) et dans les en-têtes de `test-content/command-line.test.ts` (valeurs
+  lues dans l'oracle).
 - **Lecteur du registre** : une section placée avant « ## Vue d'ensemble » est ignorée ; après, toute
   section « ### <id> » est lue comme une entrée.
 - **`liturgie:comparer` avec `--decision` ou `--policy`** réécrit `summary.json` et `report.md` sans

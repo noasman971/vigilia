@@ -233,7 +233,7 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   et messe calculés sur la base, explication (`--explain`), JSON, politique et options imposées,
   décisions de rubriques encore ouvertes montrées, structure sans les textes ; codes de sortie 0 à 3
   (3 : base indisponible). Cas limites de l'ADR 0008, section 10.3, testés face aux valeurs de DO
-  (301 jours), chaque jour de 2026 sans erreur, fuseaux horaires.
+  (301 cas, 300 jours), chaque jour de 2026 sans erreur, fuseaux horaires.
 
 ### Modifié
 
@@ -262,7 +262,8 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   `popeName` (lot P13, relecture), et sert sous chaque option du couronnement.
 - Pistes P13 et P14 réunies (11 décembre 2026) : 33 clés comparées ; nombres attendus de six
   décisions recalculés (chaque écart compte une fois par clé active ; aucun jour de désaccord ne
-  change). Le méta-test des exemples avec la base (lot P15) est sauté tant que leur fichier manque.
+  change). Le méta-test des exemples avec la base était sauté tant que leur fichier
+  manquait (jusqu'au lot P15).
   Relecture de la fusion : documentation mise à l'état réuni (README racine, des paquets et de
   `tools/reference`, journaux de mesure de `docs/fidelite.md`, `docs/architecture.md`, nombres
   attribués de `roseVestments` et `pentecostVigilOfficeColor` au registre, CI sous Linux de la PR 2
@@ -279,6 +280,11 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### Corrigé
 
+- Relecture de la fusion des lots P15 et P16 (tests et documentation ; aucun changement du moteur ni de
+  la ligne de commande) : chaque ligne d'en-tête de `day` et de `mass`, chaque bloc de décision,
+  l'ouverture de la base et `--db` relatif ont un test ; les tests de la ligne de commande ne dépendent
+  plus de l'état ni du réglage courant d'une décision, donc une réponse du propriétaire n'y change
+  rien ; procédure d'une réponse complétée (`docs/decisions-rubriques.md`).
 - Relecture du lot P16 : `day` finit par la note des numéros du Code « à vérifier » ; le titre d'un
   bloc « Décision à valider » dit le réglage courant, sans le dire appliqué sous une autre politique ;
   une valeur d'option vide (`--db=`) est refusée (code 2).

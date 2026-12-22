@@ -55,8 +55,10 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
   propriétaire (AAAA-MM-JJ) : note. » à la place de « à venir » ; ligne de la vue d'ensemble ; nombres
   d'« État du registre ». Puis `npm run liturgie:comparer -- --update-expected-counts`, diff relu et
   justifié au commit : chaque nombre d'écarts qui bouge se reporte ici, section et vue d'ensemble, y
-  compris pour les autres entrées. Si l'option change, son impact se mesure de nouveau. Étapes
-  complètes : [registre](decisions-rubriques.md), « Modifier ce registre ».
+  compris pour les autres entrées. Si l'option change, son impact se mesure de nouveau, et les tests
+  qui disent l'issue de l'ancien réglage sous `policy: 'current'` se corrigent (moteur et
+  `tools/reference` ; aucun dans `liturgy-cli`). Étapes complètes :
+  [registre](decisions-rubriques.md), « Modifier ce registre ».
 - Une question nouvelle au registre a aussi sa section et sa ligne de la vue d'ensemble ici.
 - Un écart attribué passe de la catégorie `owner-decision` à `documented-choice` quand **toutes** les
   entrées auxquelles il est attribué sont décidées (`tools/reference/src/liturgy/decision-checks.ts`).

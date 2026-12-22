@@ -2393,7 +2393,8 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
   la ligne du tableau des préséances cite CR n. 91 ; pour `mass`, dès qu'un bloc ou l'explication le
   cite.
 - Cas limites (section 10.3, `test-content/edge-cases.test.ts`) : chaque date du tableau, et chaque
-  jour de ses lignes « chaque année » ou comptées (301 jours, et la coquille des trois 3 février). Les
+  jour de ses lignes « chaque année » ou comptées (301 cas pour 300 jours, le 27 avril 2038 étant dans
+  deux lignes ; et la coquille des trois 3 février). Les
   valeurs de DO y sont écrites sous la forme de la clé de la comparaison (`comparable-day.ts`,
   `commemoration-key.ts` : fichiers normalisés, couleurs ramenées, mémoires sous leur identifiant), pas
   telles que DO les écrit ; la forme de la Propagation (`PlannedMass.propagation`) n'est pas une clé de
@@ -2435,8 +2436,10 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
   lecteur, même en test) :
   - fichiers nommés par le moteur présents dans l'instantané ;
   - cas limites (10.3), sous la politique `divinum-officium` : valeurs attendues = sorties de DO,
-    notées en dur avec la date de la mesure ; pour les jours où un réglage courant s'en écarte, aussi
-    l'issue sous `current` ;
+    notées en dur avec la date de la mesure ; pour les jours où une lecture écrite s'en écarte, aussi
+    l'issue sous `written-rubrics`, celle de `current` tant que le registre ne règle pas autrement une
+    décision consultée ce jour-là (relecture de la fusion de P15 et P16 : une réponse du propriétaire ne
+    demande aucun changement à ces tests) ;
   - exemples des décisions, une fois par option ;
   - invariant n. 91 (section 5.6), sous la politique `divinum-officium` ; test de l'OCC (transcription
     « à vérifier », section 5.6) ;
@@ -2756,6 +2759,19 @@ l'aide de DO et dans le registre) :
   P14 : huit points de décision, testés de même ; règles citées relevées par office et par messe
   sur 2020-2050 sous les deux politiques, avant et après (seules les règles voulues changent) ;
   titres de DO des sept commémoraisons à commun de martyrs lus.
+  Lot P13 : dix sections des propres identiques à l'oracle sur 2020-2050 (11 592 messes ; 273 sections
+  aux lignes vides près), Quatre-Temps, Mandatum, Propagation et couronnement compris ; à la relecture,
+  1960-1985 et 2051-2075 de même ; chaque messe de 2026 composée sous les deux politiques
+  (`liturgy-cli/test-content/compose-mass.test.ts` ; `docs/messe.md`).
+  Lot P15 : chaque option des 34 entrées de la phase 2 à deux options ou plus exercée sans base, et une
+  fois sur un vrai jour (`liturgy-cli/test-content/rubric-decisions.test.ts` ; `lordsFeastsList`,
+  jamais consultée, a son test à part) ; 35 options et la politique `written-rubrics` mesurées sur
+  2020-2050 (section 7.5 ; tableau d'impact du registre) ; aucun « à mesurer » ne reste en phase 2.
+  Lot P16 : `day` et `mass` sur chaque jour de 2026 ; cas limites (section 10.3) face aux valeurs de
+  DO ; sorties égales sous quatre fuseaux horaires. Relecture de la fusion de P15 et P16 : en-têtes de
+  `day` et de `mass` comparés ligne par ligne, sans base (chaque champ à une valeur à lui) et avec la
+  base (9 messes, 5 offices, valeurs confrontées à l'oracle) ; blocs des décisions sous chaque état
+  d'entrée ; `--db` relatif lu depuis `INIT_CWD` ; mutations du rendu toutes détectées.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2773,14 +2789,12 @@ l'aide de DO et dans le registre) :
     exceptions) hors des gagnants de 2020-2050 ; lecture littérale de n. 119b, 122, 123, 128b pour
     l'office des Jeudi et Vendredi saints et de la vigile de la Pentecôte, et pour les parties ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
-- **Non testé** : oracle sous Linux (job « Liturgie » vert à la PR 2, rapporté, non revérifié :
-  section 8.9) ; port lui-même, hors des parties testées (dates au lot P07 ;
-  transferts, temporal et sanctoral au lot P09 ; occurrence, préséance et classe au lot P10 ;
-  commémoraisons au lot P11, hors des jours de 2020-2050 et des branches gardées par les tests sans
-  base) ; options autres que `do` (au lot P09, seules
-  `joseph-first` et `sub-unica` sont codées, pour la table des transferts ; les nombres « à mesurer »
-  de la section 7.6) ; composition des Quatre-Temps, du Mandatum, de
-  la Propagation et du couronnement depuis la base (textes : lot P13) ; messe solennelle (`$solemn`,
+- **Non testé** : lots P13 à P16 en CI, donc sous Linux (job « Liturgie » vert à la PR 2, état du lot
+  P12, rapporté, non revérifié : section 8.9) ; port hors des jours de 2020-2050 et des branches
+  gardées par les tests sans base (sauf l'oracle de 1960-1985 et 2051-2075, lu à la relecture de P13) ;
+  issue des options autres que `do` face à une source extérieure (DO ne les rend pas : seuls nos tests
+  les gardent) ; lectures non codées que le registre décrit : jour du renvoi (b) de
+  `papalCoronationAnniversary`, forme (b) de `sub-unica` ; messe solennelle (`$solemn`,
   `docs/messe.md`) ; inversions latentes hors 2020-2050, sauf sur
   les 69 années types du lot P10 ; performance du moteur ; transcription de l'OCC (relecture humaine
   demandée) ; parties de la couleur (non comparées : DO n'en a pas) et processions des litanies

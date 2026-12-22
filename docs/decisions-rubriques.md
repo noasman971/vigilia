@@ -163,7 +163,9 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 
 **Réponse du propriétaire sur une entrée.** Tout dans le même commit. Les tests signalent un oubli dans
 ce registre, le moteur, le dossier (ligne attendue citée) ou les nombres attendus ; rien ne contrôle
-`calendrier.md` ni l'ADR.
+`calendrier.md` ni l'ADR. Des tests échouent aussi sans oubli, parce qu'ils disent l'ancien réglage :
+l'étape 3 les donne. Ceux de `liturgy-cli` (ligne de commande, cas limites, plan de la messe,
+commémoraisons) ne figent ni l'état ni le réglage courant d'une entrée : rien à y changer.
 
 1. Ici : « Réglage courant » et « État », écrit « `decided` (AAAA-MM-JJ : note) » ; la ligne de la vue
    d'ensemble ; les nombres de la section « Politique ».
@@ -171,33 +173,53 @@ ce registre, le moteur, le dossier (ligne attendue citée) ou les nombres attend
    moteur, dans `packages/liturgy-engine/test/rubric-decisions/` : nombres d'états
    (`decision-register.test.ts`) et, si l'option change, réglages autres que `do`
    (`policies.test.ts`).
-3. [calendrier.md](calendrier.md) : ligne et nombres ; ADR 0008, section 7.6 : nombres d'états et
+3. Si l'option change : tests qui calculent sous `policy: 'current'` et disent l'issue de l'ancien
+   réglage. `npm test` les nomme : le plus souvent `<id>.test.ts` ; selon l'entrée aussi, dans le
+   moteur, `apply-decision`, `commemorationOrder`, `coronationOnMissionSunday`, `dayColorSource`,
+   `easterVigilMassColor` (`rubric-decisions/`), `color/liturgical-color`,
+   `commemorations/mass-branches`, `mass/coronation`, et dans `tools/reference/test/liturgy/`,
+   `vigilia-side` et `engine-vigilia-side`. Y poser la politique `written-rubrics` ou l'option
+   (`overrides`) au lieu de `current`, sans changer l'issue attendue ; là où le test porte sur
+   `current` lui-même (`apply-decision`), prendre une autre entrée du même état. Si la **lecture
+   écrite** change (`writtenRubricsOption`, option nouvelle), ou si une entrée nouvelle en a une : aussi
+   les lignes `written` et `decisions` de `edge-cases.test.ts` et les en-têtes de
+   `command-line.test.ts` (`packages/liturgy-cli/test-content/`).
+4. [calendrier.md](calendrier.md) : ligne et nombres ; ADR 0008, section 7.6 : nombres d'états et
    tableau des réglages.
-4. Dossier de validation ([validation-des-rubriques.md](validation-des-rubriques.md)), à la main :
+5. Dossier de validation ([validation-des-rubriques.md](validation-des-rubriques.md)), à la main :
    section de l'entrée (ligne du réglage et de l'état ; « Réponse du propriétaire (AAAA-MM-JJ) :
    note. » à la place de « à venir ») ; sa ligne de la vue d'ensemble (réglage, état) ; nombres de
    « État du registre ».
-5. Si l'option change : `npm run liturgie:comparer -- --decision <id>=<option>` pour chaque option
+6. Si l'option change : `npm run liturgie:comparer -- --decision <id>=<option>` pour chaque option
    autre que le nouveau réglage. Reporter la mesure au tableau « Impact mesuré de chaque option »
    (ci-dessous) et à la ligne « si … remplaçait le réglage courant » du dossier. Remesurer aussi les
    entrées liées (dossier, « Entrées liées »).
-6. `npm run liturgie:comparer -- --update-expected-counts` ; relire le diff, le justifier au commit.
+7. `npm run liturgie:comparer -- --update-expected-counts` ; relire le diff, le justifier au commit.
    Reporter au dossier (ligne des écarts attribués et colonne « Écarts ») chaque nombre qui bouge,
    **pour toute entrée** : un écart compte pour chacune de celles qui divergent ce jour-là.
-7. `npm test`, puis `npm run test:contenu`.
+8. `npm test`, puis `npm run test:contenu`.
 
 Essayé au second tour de la relecture de P15 (22 décembre 2026), sans rien garder : une lecture validée,
 option inchangée (`massPrecedenceRanks` : aucun nombre de la comparaison ne bouge) ; une question
 ouverte réglée sur l'autre option (`palmSundayLastGospel` : ses écarts attribués passent de 0 à 31,
 et ceux de `dayColorSource`, consultée les mêmes dimanches des Rameaux, de 46 à 77).
 
+Essayé de nouveau sur les pistes P15 et P16 réunies (23 décembre 2026), dans une copie jetable :
+`massPrecedenceRanks` validée, option inchangée, étapes 1, 2, 5 et 7 : nombres attendus inchangés ;
+aucun échec aux tests du moteur, de `liturgy-cli` (sans et avec la base) et de `tools/reference`.
+Puis, en ne changeant que `status` : toutes les entrées décidées, et chacune des 35 options autres que
+le réglage courant. Aucun échec reproductible dans `liturgy-cli` ; ailleurs, les fichiers de l'étape 3,
+et les contrôles qui signalent ce que les étapes 1, 2 et 5 n'avaient pas encore changé. Un échec
+passager (`roseVestments` sur `do`, parcours de 2026) n'est pas revenu en 19 relances ; son message n'a
+pas été gardé, sa cause est inconnue.
+
 **Question nouvelle.** Ajouter une section avec tous les champs et sa ligne de la vue d'ensemble.
 Lecture explicite : `provisional`, réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`,
 avec une recommandation dans ses notes (dans sa phase pour une entrée hors de la phase 2). Reporter
 l'entrée dans `decision-register.ts`, [calendrier.md](calendrier.md), l'ADR 0008 (section 7.6) et le
 dossier de validation (une section de la même forme que les autres, une ligne de la vue d'ensemble,
-les nombres). Point de décision à deux options ou plus : aussi le tableau d'impact et un exemple
-avec la base. La signaler au propriétaire.
+les nombres) ; tests d'une lecture écrite nouvelle : étape 3 ci-dessus. Point de décision à deux
+options ou plus : aussi le tableau d'impact et un exemple avec la base. La signaler au propriétaire.
 
 **Toute autre correction** (question, règles, lecture, jours, notes…) : ici, dans
 `decision-register.ts` (sauf « Comportement de DO » et notes), et dans la section du dossier.

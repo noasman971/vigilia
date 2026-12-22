@@ -199,7 +199,7 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
   P12), job « Liturgie » compris, a passé avant le merge du 11 décembre 2026 : mêmes nombres que sous
   Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués), `platformDependentDays`
   vide, d'après la session du merge (`gh pr checks 4` ; `tools/reference/README.md`, « Mesures »).
-  Les lots P13 et P14 n'ont pas encore passé la CI.
+  Les lots P13 à P16 n'ont pas encore passé la CI.
 - La clé du cache est l'empreinte de tout `divinum-officium.json` : changer une règle de tri relance un
   téléchargement des dossiers publics. Sans danger, seulement plus lent.
 - Les vérifications ne sont **pas imposées** par GitHub : la protection de branche n'est pas disponible
