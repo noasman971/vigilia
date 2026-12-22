@@ -1239,8 +1239,9 @@ section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
 [decisions-rubriques.md](decisions-rubriques.md), créé au lot P00 ; le lot P08 le transcrit en code.
-Quand le propriétaire répond sur une entrée, elle passe à `decided`, ici et dans le registre, et la
-comparaison attendue est mise à jour.
+Quand le propriétaire répond sur une entrée, elle passe à `decided`, ici, dans le registre et dans le
+dossier de validation, et la comparaison attendue est mise à jour (étapes : registre, « Modifier ce
+registre »).
 
 ## Cas limites à tester
 

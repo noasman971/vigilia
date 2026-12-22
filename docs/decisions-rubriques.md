@@ -7,7 +7,8 @@ que les deux disent la même chose. Contrat :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), section 7. Résumé en tableaux :
 [calendrier.md](calendrier.md), section « Décisions de rubriques ». Dossier de validation pour le
 propriétaire, point par point, avec les jours touchés par chaque option (lot P15) :
-[validation-des-rubriques.md](validation-des-rubriques.md). Il recopie ce registre, qui fait foi.
+[validation-des-rubriques.md](validation-des-rubriques.md). Il recopie ce registre, qui fait foi, et se
+tient à la main : tout changement d'ici s'y reporte (« Modifier ce registre »).
 
 - 62 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
   une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
@@ -149,8 +150,10 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
   `decision-register.ts`, champ par champ, vue d'ensemble comprise ; depuis le lot P15 : un exemple
-  avec la base de chaque désaccord de la phase 2, chaque nombre de jours égal à la comparaison, une
-  section par entrée dans le dossier de validation).
+  avec la base de chaque entrée de la phase 2 à deux options ou plus, chaque nombre de jours égal à la
+  comparaison) ; `tools/reference/test/liturgy/validation-dossier-files.test.ts` (dossier de
+  validation face à ce document et à la comparaison ; une ligne par option au tableau « Impact
+  mesuré »).
 - Exemples sur de vraies dates, une fois par option, valeur de `do` lue dans l'oracle :
   `packages/liturgy-cli/test-content/rubric-decisions.test.ts` (lot P15).
 - Comparaison : `tools/reference/src/liturgy/decision-checks.ts` (attribution, catégorie,
@@ -158,14 +161,48 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 
 ### Modifier ce registre
 
-- Réponse du propriétaire sur une entrée : changer « Réglage courant » et « État », écrit
-  « `decided` (AAAA-MM-JJ : note) » ; puis la ligne de la vue d'ensemble, la ligne de
-  [calendrier.md](calendrier.md) et l'entrée de `decision-register.ts`. Relancer ensuite la comparaison
-  et justifier le diff des nombres attendus au commit.
-- Question nouvelle : ajouter une section avec tous les champs. Lecture explicite : `provisional`,
-  réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`, avec une recommandation dans ses
-  notes (dans sa phase pour une entrée hors de la phase 2). La signaler au propriétaire.
-- Ne jamais y recopier un texte liturgique ni un passage du Code.
+**Réponse du propriétaire sur une entrée.** Tout dans le même commit. Les tests signalent un oubli dans
+ce registre, le moteur, le dossier (ligne attendue citée) ou les nombres attendus ; rien ne contrôle
+`calendrier.md` ni l'ADR.
+
+1. Ici : « Réglage courant » et « État », écrit « `decided` (AAAA-MM-JJ : note) » ; la ligne de la vue
+   d'ensemble ; les nombres de la section « Politique ».
+2. `decision-register.ts` : `status` de l'entrée (`state`, `option`, `decidedOn`, `note`). Tests du
+   moteur, dans `packages/liturgy-engine/test/rubric-decisions/` : nombres d'états
+   (`decision-register.test.ts`) et, si l'option change, réglages autres que `do`
+   (`policies.test.ts`).
+3. [calendrier.md](calendrier.md) : ligne et nombres ; ADR 0008, section 7.6 : nombres d'états et
+   tableau des réglages.
+4. Dossier de validation ([validation-des-rubriques.md](validation-des-rubriques.md)), à la main :
+   section de l'entrée (ligne du réglage et de l'état ; « Réponse du propriétaire (AAAA-MM-JJ) :
+   note. » à la place de « à venir ») ; sa ligne de la vue d'ensemble (réglage, état) ; nombres de
+   « État du registre ».
+5. Si l'option change : `npm run liturgie:comparer -- --decision <id>=<option>` pour chaque option
+   autre que le nouveau réglage. Reporter la mesure au tableau « Impact mesuré de chaque option »
+   (ci-dessous) et à la ligne « si … remplaçait le réglage courant » du dossier. Remesurer aussi les
+   entrées liées (dossier, « Entrées liées »).
+6. `npm run liturgie:comparer -- --update-expected-counts` ; relire le diff, le justifier au commit.
+   Reporter au dossier (ligne des écarts attribués et colonne « Écarts ») chaque nombre qui bouge,
+   **pour toute entrée** : un écart compte pour chacune de celles qui divergent ce jour-là.
+7. `npm test`, puis `npm run test:contenu`.
+
+Essayé au second tour de la relecture de P15 (22 décembre 2026), sans rien garder : une lecture validée,
+option inchangée (`massPrecedenceRanks` : aucun nombre de la comparaison ne bouge) ; une question
+ouverte réglée sur l'autre option (`palmSundayLastGospel` : ses écarts attribués passent de 0 à 31,
+et ceux de `dayColorSource`, consultée les mêmes dimanches des Rameaux, de 46 à 77).
+
+**Question nouvelle.** Ajouter une section avec tous les champs et sa ligne de la vue d'ensemble.
+Lecture explicite : `provisional`, réglée sur sa lecture écrite ; sinon `pending`, réglée sur `do`,
+avec une recommandation dans ses notes (dans sa phase pour une entrée hors de la phase 2). Reporter
+l'entrée dans `decision-register.ts`, [calendrier.md](calendrier.md), l'ADR 0008 (section 7.6) et le
+dossier de validation (une section de la même forme que les autres, une ligne de la vue d'ensemble,
+les nombres). Point de décision à deux options ou plus : aussi le tableau d'impact et un exemple
+avec la base. La signaler au propriétaire.
+
+**Toute autre correction** (question, règles, lecture, jours, notes…) : ici, dans
+`decision-register.ts` (sauf « Comportement de DO » et notes), et dans la section du dossier.
+
+Ne jamais recopier ici un texte liturgique ni un passage du Code.
 
 ## Impact mesuré de chaque option (lot P15)
 
@@ -186,7 +223,8 @@ qu’aucune entrée n’est décidée : les lectures écrites sont déjà les r�
 ce que la comparaison ne voit pas (règle citée : `sacredHeartColor`, `dedicationFeasts`,
 `trinityAndCorpusChristiColor` ; messe montrée d’abord : `massNumbersShown`) ; remarque de chaque
 entrée au dossier. Les parties de la couleur échappent aussi à la comparaison : `dayColorSource`
-(`do`) change 15 jours vus et 93 où seules les parties changent. L’impact isole une option ; les
+(`do`) change 15 jours vus, et 93 où la couleur reste la même : les parties changent et, aux Rameaux et
+au Vendredi saint (62 jours), la règle citée de la couleur de la messe. L’impact isole une option ; les
 écarts attribués, comptés par jour, en diffèrent (aucun pour une entrée réglée sur `do` ;
 `decisionDisagreements` de `tools/reference/liturgy-expected-counts.json`, repris au dossier) :
 quatre paires d’entrées partagent des écarts le même jour (`adventPreface` et `roseVestments`,
@@ -1316,7 +1354,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 - `appliesOn` : `measured` (108)
   - Note : Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7) ; parties de la messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré à la relecture de P14).
 - `disagreesOn` : `measured` (108)
-  - Note : Les jours consultés. Clé color : office des Rogations, 15 jours ; les autres jours, les parties seules (non comparées : DO n’en a pas).
+  - Note : Les jours consultés. Clé color : office des Rogations, 15 jours. Les 93 autres jours, la couleur de la messe ne change pas : ses parties changent (non comparées : DO n’en a pas) et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (mesuré à la relecture de P15).
 - Notes : Clés comparées : color (horas, couleur de l’office) et mass.\<n>.color (missa). Les 3 février 2020, 2025, 2031, mass.1.color se classe divinum-officium-bug (coquille du titre). Point de décision écrit au lot P14 (docs/calendrier.md, « Couleur liturgique ») : consultée seulement quand ses options diffèrent pour cet office ou cette messe ; l’option do rend la couleur du titre de DO, sans parties. Relecture de P14 (11 décembre 2026) : l’entrée revient à son champ d’avant le lot (office des Rogations, parties des Rameaux et du Triduum). Les lectures que le lot y avait ajoutées ont leurs entrées, à valider une à une : office des Jeudi et Vendredi saints (triduumOfficeColor), office de la vigile de la Pentecôte (pentecostVigilOfficeColor), couleur principale de la vigile pascale (easterVigilMassColor). À la vigile pascale, dayColorSource décide des parties et easterVigilMassColor de la couleur principale ; l’étape porte cette dernière. Sous current, 46 écarts attribués : les 15 de l’office des Rogations et les 31 de l’office du Vendredi saint, attribués aussi à triduumOfficeColor (attribution par jour : la messe du même jour consulte dayColorSource). Processions des litanies : litaniesProcession (hors phase). Seconde relecture de P14 : question et libellés récrits à la mesure de ce champ. dayColorSource à do, seule, ne rend pas la couleur de DO partout : l’office des Jeudi et Vendredi saints suit triduumOfficeColor, celui de la vigile de la Pentecôte pentecostVigilOfficeColor (blanc, avec deux parties, sous son réglage courant), la couleur principale de la vigile pascale easterVigilMassColor. Une couleur par domaine, tirée du titre, sans parties : l’option do de ces quatre entrées (politique divinum-officium).
 
 ### triduumOfficeColor

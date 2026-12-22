@@ -3,11 +3,20 @@
 Dossier préparé pour le propriétaire au lot P15 (11 décembre 2026). Il reprend **chaque entrée** du
 [registre des décisions de rubriques](decisions-rubriques.md), point par point, pour qu'il y réponde
 une à une. **Le registre fait foi** : questions, règles, comportement de DO, lectures, options, jours
-et notes (recommandations, réponses possibles, réserves) sont recopiés de lui, tels qu'il est à la
-fin du lot P15 (notes entières, sous « Notes du registre ») ; les jours touchés sont mesurés. Un
-méta-test vérifie que chaque section reprend ces champs du registre, et que la vue d'ensemble donne
-ses nombres. Contrat : [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 7
-(registre) et 8.7 (rapports d'impact).
+et notes (recommandations, réponses possibles, réserves) sont recopiés de lui (notes entières, sous
+« Notes du registre ») ; les jours touchés sont mesurés. Contrat :
+[ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 7 (registre) et 8.7
+(rapports d'impact).
+
+**Ce dossier se tient à la main** : le script qui l'a préparé n'est pas versionné. Un méta-test
+(`tools/reference/test/liturgy/validation-dossier-files.test.ts`) le compare au registre et aux
+nombres attendus de la comparaison, et cite la ligne attendue. Contrôlés, dans chaque section : sorte,
+phase, groupe, question, règles citées, comportement de DO, lecture et son caractère explicite,
+options et leurs règles, réglage, état, lecture proposée, jours (nombre, dates listées, note), notes,
+réponse, écarts attribués, impact de chaque option (jours, unités, clés, face au tableau du registre) ;
+dans la vue d'ensemble, toutes les colonnes sauf « Partie » ; le nombre d'entrées de chaque état. Non
+contrôlés : les remarques sur la mesure, les dates des lignes d'impact, les lignes « Tests », les
+recommandations, et le texte hors des sections.
 
 **Aucune décision n'est prise ici.** Le propriétaire n'a encore répondu à aucune entrée : aucune
 n'est `decided`. Les réglages courants sont ceux de la politique A (décision du 4 décembre 2026).
@@ -15,13 +24,14 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
 ## État du registre (11 décembre 2026)
 
 - 62 entrées : 29 `provisional`, 33 `pending`, 0 `decided`.
-- 29 `provisional` : lecture écrite explicite, appliquée à titre provisoire. 19 sont réglées sur une
+- 29 `provisional` : lecture écrite explicite, réglage à titre provisoire. 19 sont réglées sur une
   autre option que `do` (partie 1) ; 10 sur `do`, parce que le Code y dit la même chose que DO
   (partie 2). Cinq des 19 ne changent aucun jour de 2020-2050 (mesuré au lot P15) : deux ne sont
   jamais en cause (`ascensionVigilMassRank`, latente ; `commemorationCountLowerClasses`, jamais
-  consultée), une est hors phase (`sungMassCommemorations`), deux sont consultées avec des options aux
-  mêmes issues (`commemorationOrder`, `massCommemorationLimitChoice`). `dedicationFeasts` ne change
-  que la règle citée, pas la couleur.
+  consultée), une est hors phase (`sungMassCommemorations` : réglage retenu, que rien n'applique
+  encore, faute de point de décision), deux sont consultées avec des options aux mêmes issues
+  (`commemorationOrder`, `massCommemorationLimitChoice`). `dedicationFeasts` ne change que la règle
+  citée, pas la couleur.
 - 33 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
   (partie 3) : 16 à deux options, 5 à une seule (quatre confirmations et un affichage, dont les notes
   décrivent les deux réponses possibles). Les 12 autres (phases 3 et 5, hors phase, propres locaux)
@@ -39,17 +49,22 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
   à écrire. Jamais en bloc : une entrée ne passe à `decided` que sur une réponse qui la nomme.
 - Pour une confirmation (une seule option) : « confirmer DO », ou dire l'autre lecture ; elle
   deviendrait alors une option, à coder.
-- Après chaque réponse : état `decided` (date et note) dans le registre et dans
-  `packages/liturgy-engine/src/rubric-decisions/decision-register.ts`, ligne de la vue d'ensemble et
-  de [calendrier.md](calendrier.md) ; puis `npm run liturgie:comparer -- --update-expected-counts`,
-  diff relu et justifié au commit (ADR 0008, section 7.5). Un écart attribué passe de la catégorie
-  `owner-decision` à `documented-choice` quand **toutes** les entrées auxquelles il est attribué
-  sont décidées (`tools/reference/src/liturgy/decision-checks.ts`). Quatre paires partagent des
-  écarts, le même jour : `adventPreface` et `roseVestments` (dimanches Gaudete),
-  `papalCoronationAnniversary` et `pentecostVigilOfficeColor` (18 mai 2024), `dayColorSource` et
-  `triduumOfficeColor` (Vendredi saint), `prefaceFromCommemoration` et `rogationsGreaterLitanies`
-  (dimanches 25 avril 2021, 2027, 2032). Une réponse sur une seule entrée d'une paire laisse ces
-  écarts en `owner-decision`.
+- Après chaque réponse, l'entrée passe à `decided` (date et note) dans le registre, dans
+  `packages/liturgy-engine/src/rubric-decisions/decision-register.ts`, dans
+  [calendrier.md](calendrier.md) **et dans ce dossier** : ligne du réglage et de l'état ; « Réponse du
+  propriétaire (AAAA-MM-JJ) : note. » à la place de « à venir » ; ligne de la vue d'ensemble ; nombres
+  d'« État du registre ». Puis `npm run liturgie:comparer -- --update-expected-counts`, diff relu et
+  justifié au commit : chaque nombre d'écarts qui bouge se reporte ici, section et vue d'ensemble, y
+  compris pour les autres entrées. Si l'option change, son impact se mesure de nouveau. Étapes
+  complètes : [registre](decisions-rubriques.md), « Modifier ce registre ».
+- Une question nouvelle au registre a aussi sa section et sa ligne de la vue d'ensemble ici.
+- Un écart attribué passe de la catégorie `owner-decision` à `documented-choice` quand **toutes** les
+  entrées auxquelles il est attribué sont décidées (`tools/reference/src/liturgy/decision-checks.ts`).
+  Sous les réglages courants, quatre paires partagent des écarts, le même jour : `adventPreface` et
+  `roseVestments` (dimanches Gaudete), `papalCoronationAnniversary` et `pentecostVigilOfficeColor`
+  (18 mai 2024), `dayColorSource` et `triduumOfficeColor` (Vendredi saint),
+  `prefaceFromCommemoration` et `rogationsGreaterLitanies` (dimanches 25 avril 2021, 2027, 2032).
+  Une réponse sur une seule entrée d'une paire laisse ces écarts en `owner-decision`.
 - Une réponse qui retient une lecture non codée (par exemple la lecture (b) du jour de renvoi de
   `papalCoronationAnniversary`) demande d'abord une option nouvelle, testée dans les deux sens.
 
@@ -81,7 +96,8 @@ Mesures du 11 décembre 2026, sur 2020-2050 (11 323 jours, 11 592 messes), base 
   `prefaceFromCommemoration`, `rogationsGreaterLitanies` : remarque de chaque entrée). Il ne voit que
   les clés comparées : une option qui ne change que la règle citée ou la messe montrée d'abord n'y
   change aucune unité ; les parties d'une couleur n'y entrent pas non plus (`dayColorSource` : 15
-  jours vus, 93 autres où seules les parties changent).
+  jours vus, et 93 où la couleur reste la même : les parties changent et, aux Rameaux et au Vendredi
+  saint, 62 jours, la règle citée de la couleur de la messe).
 - Politique `written-rubrics` : aujourd'hui identique à `current` (rapport
   `impact-policy-written-rubrics.json` : aucun jour). Elles se sépareront dès qu'une lecture écrite
   sera refusée, ou qu'une question ouverte recevra une autre option que `do`.
@@ -191,10 +207,11 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 
 ## 1. Lectures écrites appliquées, autres que DO (19)
 
-Lecture écrite explicite ; le réglage courant la suit déjà (politique A). Réponse attendue : valider,
-ou refuser (retour à `do`). Les réserves que le registre attache à une lecture codée (« supposé »,
-« à valider ») sont dans ses notes, recopiées : elles se valident avec elle. Ordre : calendrier,
-commémoraisons, messe, couleur, hors phase.
+Lecture écrite explicite ; le réglage courant la suit déjà (politique A). Exception :
+`sungMassCommemorations` (1.5), hors phase, a ce réglage, mais aucun point de décision ne le lit : il n'a
+pas d'effet aujourd'hui. Réponse attendue : valider, ou refuser (retour à `do`). Les réserves que le
+registre attache à une lecture codée (« supposé », « à valider ») sont dans ses notes, recopiées :
+elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur, hors phase.
 
 ## 1.1 Calendrier
 
@@ -523,10 +540,10 @@ commémoraisons, messe, couleur, hors phase.
 - Réglage courant : `office-and-mass` ; état : `provisional` ; lecture écrite proposée : `office-and-mass`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 108 jours (mesuré). Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7) ; parties de la messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré à la relecture de P14).
-  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 108 jours (mesuré). Les jours consultés. Clé color : office des Rogations, 15 jours ; les autres jours, les parties seules (non comparées : DO n’en a pas).
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 108 jours (mesuré). Les jours consultés. Clé color : office des Rogations, 15 jours. Les 93 autres jours, la couleur de la messe ne change pas : ses parties changent (non comparées : DO n’en a pas) et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (mesuré à la relecture de P15).
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 46.
   - si `do` remplaçait le réglage courant : 15 jours (du 2022-05-23 au 2049-05-24), 15 unités : horas.color 15.
-  - remarque sur la mesure (lot P15) : le rapport d’impact ne voit que la couleur de l’office des Rogations (15 jours). Les 93 autres jours ne changent que les parties de la couleur (Rameaux, Vendredi saint, vigile pascale), que la comparaison ne compare pas : DO n’en donne pas. Écarts attribués (46) : les 15 de la couleur de l’office des Rogations, et les 31 de la couleur de l’office du Vendredi saint (2020 à 2050), attribués aussi à `triduumOfficeColor` : la messe de ce jour consulte cette entrée, et l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`). Exemple avec la base des parties : 5 avril 2020.
+  - remarque sur la mesure (lot P15) : le rapport d’impact ne voit que la couleur de l’office des Rogations (15 jours). Les 93 autres jours (Rameaux, Vendredi saint, vigile pascale), la couleur de la messe ne change pas. Ses parties changent (aucune sous `do`) ; aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (celle du Code, ou le titre de DO sous `do`). La comparaison ne compare ni les parties (DO n’en donne pas) ni la règle. Écarts attribués (46) : les 15 de la couleur de l’office des Rogations, et les 31 de la couleur de l’office du Vendredi saint (2020 à 2050), attribués aussi à `triduumOfficeColor` : la messe de ce jour consulte cette entrée, et l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`). Exemple avec la base des parties : 5 avril 2020.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/dayColorSource.test.ts` ; avec la base, une fois par option : 2020-04-05.
 - Notes du registre (recopiées) : Clés comparées : color (horas, couleur de l’office) et mass.\<n>.color (missa). Les 3 février 2020, 2025, 2031, mass.1.color se classe divinum-officium-bug (coquille du titre). Point de décision écrit au lot P14 (docs/calendrier.md, « Couleur liturgique ») : consultée seulement quand ses options diffèrent pour cet office ou cette messe ; l’option do rend la couleur du titre de DO, sans parties. Relecture de P14 (11 décembre 2026) : l’entrée revient à son champ d’avant le lot (office des Rogations, parties des Rameaux et du Triduum). Les lectures que le lot y avait ajoutées ont leurs entrées, à valider une à une : office des Jeudi et Vendredi saints (triduumOfficeColor), office de la vigile de la Pentecôte (pentecostVigilOfficeColor), couleur principale de la vigile pascale (easterVigilMassColor). À la vigile pascale, dayColorSource décide des parties et easterVigilMassColor de la couleur principale ; l’étape porte cette dernière. Sous current, 46 écarts attribués : les 15 de l’office des Rogations et les 31 de l’office du Vendredi saint, attribués aussi à triduumOfficeColor (attribution par jour : la messe du même jour consulte dayColorSource). Processions des litanies : litaniesProcession (hors phase). Seconde relecture de P14 : question et libellés récrits à la mesure de ce champ. dayColorSource à do, seule, ne rend pas la couleur de DO partout : l’office des Jeudi et Vendredi saints suit triduumOfficeColor, celui de la vigile de la Pentecôte pentecostVigilOfficeColor (blanc, avec deux parties, sous son réglage courant), la couleur principale de la vigile pascale easterVigilMassColor. Une couleur par domaine, tirée du titre, sans parties : l’option do de ces quatre entrées (politique divinum-officium).
 - Recommandation : valider `office-and-mass` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -614,7 +631,7 @@ commémoraisons, messe, couleur, hors phase.
   - jours où la règle joue (`appliesOn`) : à mesurer. Messe basse seulement en phase 2.
 - Tests : aucun point de décision avant la phase de l’entrée.
 - Notes du registre (recopiées) : —
-- Recommandation : valider `privileged-only` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
+- Recommandation : valider `privileged-only` (lecture écrite explicite, retenue comme réglage par la politique A), ou la refuser : le réglage reviendrait à `do`. Rien ne l'applique encore : aucun point de décision tant que la messe chantée n'est pas modélisée (messe basse seulement en phase 2). Une réponse est possible dès maintenant, sans effet d'ici là.
 - Réponse du propriétaire : à venir.
 
 ## 2. Lectures écrites identiques à DO (10)

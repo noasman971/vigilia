@@ -1668,7 +1668,9 @@ export function applyDecision<T>(
      `decisionDisagreements` de `liturgy-expected-counts.json` compte exactement les entrées à point
      écrit et à `disagreesOn` non nul (aucune « non mesurée ») ; chaque nombre du registre (liste ou
      mesure) égale `optionsDisagreeDays`, aucun « à mesurer » ; le dossier de validation
-     (`docs/validation-des-rubriques.md`) a une section « ### `<id>` » par entrée, une seule fois.
+     (`docs/validation-des-rubriques.md`) a une section « ### `<id>` » par entrée, une seule fois
+     (contrôles du dossier : `tools/reference/test/liturgy/validation-dossier-files.test.ts` depuis le
+     second tour de la relecture de P15).
    - Renforcé à la relecture de P15 : une option est « exercée » si le code du test (sans
      commentaires) l'impose (`<id>: '<option>'`), attend sa trace (`option: '<option>'`,
      `['<option>', …]`) ou la prend par sa politique (`do` sous `'divinum-officium'`, le réglage
@@ -1679,6 +1681,18 @@ export function applyDecision<T>(
      chaque section reprend du registre question, comportement de DO, lecture, libellés des options,
      réglage et état, notes des jours et notes ; la vue d'ensemble donne les jours du registre et les
      écarts attribués de la comparaison, comme la ligne de chaque section.
+   - Renforcé au second tour de la relecture de P15 (22 décembre 2026). Options exercées : les unions
+     de chaînes (`'a' | 'b'`, du type seulement) sont ôtées avant la recherche ; la politique ne
+     compte que donnée en réglage (`policy: 'current'`) ou en dernier argument d'un appel ; la trace en
+     tableau est `['<option>', true]` (option et désaccord), pas une valeur du même nom (une couleur).
+     Limite : une politique prise un jour où la décision n'est pas consultée compte. Dossier : chaque
+     section est confrontée ligne à ligne ; s'ajoutent sorte, phase, groupe, règles citées, caractère
+     explicite de la lecture, règles des options, lecture proposée, nombre et dates listées de
+     `appliesOn` et `disagreesOn`, réponse du propriétaire, impact de chaque option (face au tableau
+     du registre) ; vue d'ensemble : toutes les colonnes sauf « Partie » ; nombre d'entrées de chaque
+     état. Le tableau d'impact du registre a une ligne par option autre que le réglage courant. Une
+     copie abîmée par sorte d'erreur fige chaque refus. Non contrôlés : remarques sur la mesure, dates
+     des lignes d'impact, lignes « Tests », recommandations, texte hors des sections.
 
 ### 7.5 Lien avec le classement des écarts
 
@@ -1713,8 +1727,12 @@ Attribution :
 - `--check` refuse : un écart de la passe des réglages sans décision ; un `owner-decision` sur une
   décision déjà prise ; tout `decisionId` inconnu.
 - Quand le propriétaire répond sur une entrée : son `status` passe à `decided`, dans
-  `docs/decisions-rubriques.md` et dans `decision-register.ts` ; on relance
-  `liturgie:comparer -- --update-expected-counts` ; on relit le diff et on le justifie au commit.
+  `docs/decisions-rubriques.md` et dans `decision-register.ts` ; le dossier de validation
+  (`docs/validation-des-rubriques.md`, tenu à la main) prend le réglage, l'état et la réponse, section
+  et vue d'ensemble ; on relance `liturgie:comparer -- --update-expected-counts` ; on relit le diff,
+  on le justifie au commit, et on reporte au dossier chaque nombre d'écarts qui bouge, y compris pour
+  les autres entrées. Une question nouvelle reçoit aussi sa section et sa ligne au dossier. Étapes
+  complètes, avec les tests et l'impact à refaire : registre, « Modifier ce registre ».
 - **Fait au lot P08** (10 décembre 2026) : registre, politiques, point de décision et contrôles de la
   comparaison. Aucun point de décision n'est encore branché dans un calcul. Précisions et décisions
   techniques :
@@ -1801,7 +1819,9 @@ Attribution :
     couleur : `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` ; messe
     montrée d'abord : `massNumbersShown`). Les parties de la couleur échappent aussi à la
     comparaison, mais aucune de ces 11 options n'en dépend : `dayColorSource` change 15 jours vus
-    (couleur de l'office des Rogations) et 93 où seules les parties changent ;
+    (couleur de l'office des Rogations), et 93 où la couleur de la messe reste la même : ses parties
+    changent et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (corrigé au second
+    tour de la relecture de P15 : « seules les parties » avant) ;
   - dossier de validation : [validation-des-rubriques.md](../validation-des-rubriques.md), une section
     par entrée (62), dans l'ordre de « Points laissés au propriétaire », recopiée du registre, avec
     les jours de chaque option et la recommandation des notes. Aucune entrée n'y est décidée ;
@@ -1825,7 +1845,12 @@ Attribution :
     jour (`adventPreface` et `roseVestments`, `papalCoronationAnniversary` et
     `pentecostVigilOfficeColor`, `dayColorSource` et `triduumOfficeColor`,
     `prefaceFromCommemoration` et `rogationsGreaterLitanies`) ; un tel écart ne devient
-    `documented-choice` que si les deux sont décidées (`decision-checks.ts`).
+    `documented-choice` que si les deux sont décidées (`decision-checks.ts`) ;
+  - corrigé au second tour de la relecture de P15 (22 décembre 2026) : la procédure d'une réponse
+    nomme le dossier, les tests de nombres et l'impact à refaire (essayée sur `massPrecedenceRanks`
+    et `palmSundayLastGospel`, sans rien garder) ; méta-tests du dossier et des options exercées
+    (section 7.4, point 4) ; `sungMassCommemorations` : le dossier disait sa lecture « déjà
+    appliquée », alors qu'aucun point de décision ne lit ce réglage (messe chantée non modélisée).
 
 ### 7.6 Liste
 
@@ -1865,7 +1890,7 @@ entrées réglées sur une autre option que `do` :
 | `adventPreface` | `trinity-or-common` | 708 (jours de l'Avent sans préface propre ; mesuré au lot P12) |
 | `prefaceFromCommemoration` | `never` | 56 (mesuré au lot P12, 65 jours consultés) |
 | `roseVestments` | `violet-or-rose` | 62 (mesuré au lot P14 ; 124 écarts de couleur, office et messe) |
-| `dayColorSource` | `office-and-mass` | 108 (mesuré à la relecture de P14 ; couleur de l'office des Rogations 15 jours, parties seules 93) |
+| `dayColorSource` | `office-and-mass` | 108 (mesuré à la relecture de P14 ; couleur de l'office des Rogations 15 jours ; 93 jours à couleur égale : parties, et règle citée 62 jours) |
 | `triduumOfficeColor` | `violet` | 62 (mesuré à la relecture de P14 ; office des Jeudi et Vendredi saints) |
 | `pentecostVigilOfficeColor` | `white-until-mass` | 31 (mesuré à la relecture de P14 ; office de la vigile) |
 | `dedicationFeasts` | `all-dedications` | 27 (mesuré au lot P14 : `11-18r` gagnant ; blanc sous les deux options, seule la règle citée change) |
@@ -2448,6 +2473,7 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 | [calendrier.md](../calendrier.md) | une section par règle, avec ses références, **avant** le code ; résumé des décisions de rubriques ; performance | chaque lot du calendrier |
 | `docs/messe.md` (nouveau) | règles de la messe, avec références | P12, P13 |
 | [decisions-rubriques.md](../decisions-rubriques.md) (nouveau) | registre complet (section 7.1) : question, règles, DO, lecture, options, réglage courant, état, jours ; puis impact | P00 (création), P08, P15, et chaque réponse du propriétaire |
+| [validation-des-rubriques.md](../validation-des-rubriques.md) (nouveau) | dossier de validation pour le propriétaire : une section par entrée du registre, avec les jours touchés par chaque option ; tenu à la main (section 7.5) | P15 (création), chaque réponse du propriétaire, chaque changement du registre |
 | [fidelite.md](../fidelite.md) | comparaison liturgique : clés, nombres, écarts classés, inversions latentes | P02, P17 |
 | [modele-de-donnees.md](../modele-de-donnees.md) | schéma 2, sens élargi de `is_day_dependent` | P04, P06 |
 | [architecture.md](../architecture.md) | paquets, dépendances, contrat de données | P05, P17 |

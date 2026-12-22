@@ -11,8 +11,9 @@
  *
  * Politique A (propriétaire, 4 décembre 2026) : une lecture explicite est `provisional`, réglée sur
  * `writtenRubricsOption`, à valider point par point ; une lecture non explicite est `pending`, réglée sur
- * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici et dans le registre),
- * jamais plusieurs en bloc. Les exemples sur de vraies dates, une fois par option, sont dans les tests
+ * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici, dans le registre et
+ * dans le dossier de validation ; étapes : registre, « Modifier ce registre »), jamais plusieurs en
+ * bloc. Les exemples sur de vraies dates, une fois par option, sont dans les tests
  * avec la base (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`, lot P15) ; le champ
  * `examples` reste vide. Dossier de validation : `docs/validation-des-rubriques.md`.
  */
@@ -1741,7 +1742,7 @@ export const RUBRIC_DECISIONS = [
     disagreesOn: {
       kind: 'measured',
       expectedCount: 108,
-      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours ; les autres jours, les parties seules (non comparées : DO n’en a pas).',
+      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours. Les 93 autres jours, la couleur de la messe ne change pas : ses parties changent (non comparées : DO n’en a pas) et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (mesuré à la relecture de P15).',
     },
     examples: [],
     status: { state: 'provisional', option: 'office-and-mass' },
