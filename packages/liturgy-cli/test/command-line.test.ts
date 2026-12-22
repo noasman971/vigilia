@@ -2,10 +2,10 @@
 // rendu de day et de mass sur un contenu en mémoire (fichiers fictifs, textes de remplissage), blocs
 // « Décision à valider » et « Décision en attente », ligne des années non comparées, JSON, point
 // d'entrée cli.ts lancé par Node.
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { spawnSync, type SpawnSyncOptions } from 'node:child_process';
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { ContentDatabaseError } from '@vigilia/content-reader';
@@ -201,38 +201,6 @@ describe('day', () => {
     expect(result.stdout).toMatch(/\nNuméros du Code des rubriques \(CR\) : .*à vérifier\.\n$/u);
   });
 
-  test('bloc « Décision à valider » : roseVestments à Gaudete, office et messe réunis', () => {
-    const result = run('day', '2026-12-13');
-    const decision = getRubricDecision('roseVestments');
-    expect(decision.status.state).toBe('provisional');
-    expect(result.stdout).toContain(
-      'Décision à valider : roseVestments (lecture des rubriques écrites : option violet-or-rose, réglage courant provisoire ; à valider par le propriétaire)',
-    );
-    expect(result.stdout).toContain(`  Question : ${decision.question}`);
-    expect(result.stdout).toContain('  Option prise (politique current) : violet-or-rose');
-    expect(result.stdout).toContain('  Autre issue : do (Rose) ; issue : rose.');
-    expect(result.stdout).toContain('  Registre : docs/decisions-rubriques.md, entrée roseVestments.');
-    expect(result.stdout.match(/Option prise/gu)).toHaveLength(1);
-    expect(result.stdout).toContain("Couleur de l'office : violet ou rose");
-  });
-
-  test('bloc sous une autre politique et sous une option imposée : le titre ne dit pas « appliquée »', () => {
-    const title =
-      'Décision à valider : roseVestments (lecture des rubriques écrites : option violet-or-rose, réglage courant provisoire ; à valider par le propriétaire)';
-    const underDo = run('day', '2026-12-13', '--policy', 'divinum-officium');
-    expect(underDo.stdout).toContain(`\n${title}\n`);
-    const titles = underDo.stdout.split('\n').filter((line) => line.startsWith('Décision à valider : '));
-    expect(titles.filter((line) => line.includes('appliquée'))).toEqual([]);
-    expect(underDo.stdout).toContain(
-      '  Option prise (politique divinum-officium) : do (Rose) ; issue : rose.',
-    );
-    expect(underDo.stdout).toContain('  Autre issue : violet-or-rose');
-    const imposed = run('day', '2026-12-13', '--rubric', 'roseVestments=do');
-    expect(imposed.stdout).toContain('Options imposées : roseVestments=do.');
-    expect(imposed.stdout).toContain(`\n${title}\n`);
-    expect(imposed.stdout).toContain('  Option prise (imposée par --rubric) : do (Rose) ; issue : rose.');
-  });
-
   test('aucun bloc un jour sans désaccord', () => {
     expect(run('day', '2026-10-07').stdout).not.toMatch(/Décision (à valider|en attente)/u);
   });
@@ -254,7 +222,7 @@ describe('day', () => {
 
 describe('mass', () => {
   test('en-tête, clés de l’Ordo, sections dans l’ordre, textes et marques « manquant » tels quels', () => {
-    const result = run('mass', '2026-10-07');
+    const result = run('mass', '2026-10-07', '--policy', 'written-rubrics');
     expect(result.exitCode).toBe(EXIT_CODES.success);
     expect(result.stdout).toContain('Messe du jour : mercredi 7 octobre 2026 (2026-10-07)');
     expect(result.stdout).toContain('Messes du jour : 1 (montrée par défaut : messe 1)');
@@ -288,23 +256,16 @@ describe('mass', () => {
     expect(result.stdout).not.toContain('⟦manquant');
   });
 
-  test('crédo sous current : bloc « Décision à valider » credoSecondClassFeasts', () => {
-    const result = run('mass', '2026-10-07');
-    expect(result.stdout).toContain('Décision à valider : credoSecondClassFeasts');
-    expect(result.stdout).toContain('  Autre issue : do (Credo) ; issue : Credo.');
-    expect(run('mass', '2026-10-07', '--policy', 'divinum-officium').stdout).toContain(
-      '  Gloria : oui. Credo : oui.',
-    );
+  test('Credo selon l’option : politique, ou --rubric', () => {
+    const readMass = (...args: string[]) => run('mass', '2026-10-07', ...args).stdout;
+    expect(readMass('--policy', 'written-rubrics')).toContain('  Gloria : oui. Credo : non.');
+    expect(readMass('--policy', 'divinum-officium')).toContain('  Gloria : oui. Credo : oui.');
+    expect(readMass('--rubric', 'credoSecondClassFeasts=do')).toContain('  Gloria : oui. Credo : oui.');
   });
 
-  test('deux messes : bloc « Décision en attente » massNumbersShown, messe 1 montrée', () => {
-    const result = run('mass', '2026-11-17');
-    expect(getRubricDecision('massNumbersShown').status.state).toBe('pending');
+  test('deux messes, option do de massNumbersShown : messe 1 montrée', () => {
+    const result = run('mass', '2026-11-17', '--rubric', 'massNumbersShown=do');
     expect(result.stdout).toContain('Messes du jour : 2 (montrée par défaut : messe 1)');
-    expect(result.stdout).toContain(
-      'Décision en attente : massNumbersShown (question ouverte au propriétaire)',
-    );
-    expect(result.stdout).toContain('  Autre issue : choose-per-day');
     expect(result.stdout).toContain('Messe 1 : ');
     expect(result.stdout).not.toContain('Messe 2 : ');
   });
@@ -347,6 +308,19 @@ describe('mass', () => {
 });
 
 describe('registre lu tel qu’il est', () => {
+  // L'état attendu est lu dans le registre : une réponse du propriétaire le change, jamais ce test.
+  const titles = { provisional: 'Décision à valider', pending: 'Décision en attente', decided: null };
+  test.each([
+    ['day', '2026-12-13', 'roseVestments'],
+    ['mass', '2026-10-07', 'credoSecondClassFeasts'],
+    ['mass', '2026-11-17', 'massNumbersShown'],
+  ] as const)('%s %s : bloc de %s selon son état, aucun si elle est décidée', (command, date, id) => {
+    const lines = run(command, date).stdout.split('\n');
+    const found = lines.filter((line) => /^Décision [^:]+ : /u.test(line) && line.includes(` : ${id} (`));
+    const expected = titles[getRubricDecision(id).status.state];
+    expect(found.map((line) => line.split(' : ')[0])).toEqual(expected === null ? [] : [expected]);
+  });
+
   test('chaque option d’une décision peut être imposée', () => {
     for (const option of listRubricDecisionOptions(getRubricDecision('roseVestments'))) {
       expect(run('day', '2026-12-13', '--rubric', `roseVestments=${option}`).exitCode).toBe(
@@ -361,19 +335,14 @@ const SPAWN_TIMEOUT = 60_000;
 
 describe('cli.ts', () => {
   const cliPath = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
-  const runCli = (...args: string[]) =>
-    spawnSync(
-      process.execPath,
-      ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', cliPath, ...args],
-      {
-        encoding: 'utf8',
-      },
-    );
+  const flags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning'];
+  const runCli = (args: readonly string[], options: Pick<SpawnSyncOptions, 'cwd' | 'env'> = {}) =>
+    spawnSync(process.execPath, [...flags, cliPath, ...args], { ...options, encoding: 'utf8' });
 
   test(
     's’exécute avec Node en retirant les types : aide, code 0',
     () => {
-      const help = runCli('--help');
+      const help = runCli(['--help']);
       expect(help.status).toBe(EXIT_CODES.success);
       expect(help.stdout).toMatch(/^Usage : liturgy-cli/u);
     },
@@ -385,13 +354,37 @@ describe('cli.ts', () => {
     () => {
       const folder = mkdtempSync(join(tmpdir(), 'liturgy-cli-'));
       try {
-        const absent = runCli('day', '2026-10-07', '--db', join(folder, 'absente.sqlite'));
+        const absent = runCli(['day', '2026-10-07', '--db', join(folder, 'absente.sqlite')]);
         expect(absent.status).toBe(EXIT_CODES.databaseUnavailable);
         expect(absent.stderr).toMatch(/^Base de contenu absente : .*absente\.sqlite\./u);
-        const wrongDate = runCli('day', '2026-13-01');
+        const wrongDate = runCli(['day', '2026-13-01']);
         expect(wrongDate.status).toBe(EXIT_CODES.usageError);
       } finally {
         rmSync(folder, { recursive: true, force: true });
+      }
+    },
+    SPAWN_TIMEOUT,
+  );
+
+  // « npm start -w » lance la commande dans le dossier du paquet et pose INIT_CWD : sans lui, un chemin
+  // relatif de --db serait cherché dans ce paquet. INIT_CWD est ôté ou posé : npm l'a posé ici aussi.
+  test(
+    '--db relatif : lu depuis INIT_CWD, sinon depuis le dossier courant',
+    () => {
+      const caller = realpathSync.native(mkdtempSync(join(tmpdir(), 'liturgy-cli-')));
+      const args = ['day', '2026-10-07', '--db', 'absente.sqlite'];
+      const env = { ...process.env };
+      delete env.INIT_CWD;
+      const packageFolder = dirname(dirname(cliPath));
+      try {
+        const underNpm = runCli(args, { cwd: packageFolder, env: { ...env, INIT_CWD: caller } });
+        const direct = runCli(args, { cwd: caller, env });
+        for (const result of [underNpm, direct]) {
+          expect(result.status).toBe(EXIT_CODES.databaseUnavailable);
+          expect(result.stderr).toContain(join(caller, 'absente.sqlite'));
+        }
+      } finally {
+        rmSync(caller, { recursive: true, force: true });
       }
     },
     SPAWN_TIMEOUT,

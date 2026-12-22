@@ -164,14 +164,14 @@ describe('exemples du registre (base publique)', () => {
 
   test('Credo le 10 août 2026 (S. Laurent) : DO oui, listed-feasts-only non', () => {
     expect(planFirstMass('2026-08-10', { policy: 'divinum-officium' }).mass.credo).toBe(true);
-    expect(planFirstMass('2026-08-10', { policy: 'current' }).mass.credo).toBe(false);
+    expect(planFirstMass('2026-08-10', { policy: 'written-rubrics' }).mass.credo).toBe(false);
   });
 
   test('9 mars 2049 : la messe de S. Françoise sous do, la férie de Carême sous office-ranks', () => {
     expect(planFirstMass('2049-03-09', { policy: 'divinum-officium' }).mass.file).toBe('Sancti/03-09');
-    const current = planFirstMass('2049-03-09', { policy: 'current' });
-    expect(current.mass.file).toBe('Tempora/Quad1-2');
-    expect(current.plan.day.occurrence.winner.ruleId).toBe('occurrence.office-ranks-for-mass');
+    const written = planFirstMass('2049-03-09', { policy: 'written-rubrics' });
+    expect(written.mass.file).toBe('Tempora/Quad1-2');
+    expect(written.plan.day.occurrence.winner.ruleId).toBe('occurrence.office-ranks-for-mass');
   });
 
   test('Noël : trois messes, messe 1 montrée sous do', () => {

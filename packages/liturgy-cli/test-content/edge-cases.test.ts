@@ -17,10 +17,16 @@
 // `divinum-officium`, c'est la mémoire que décrit le registre (`missionSundayCollect`, « Comportement de
 // DO ») ; son effet se lit dans les mémoires de l'oracle (dite, ou perdue derrière S. Luc le 18 octobre),
 // et l'oraison est comparée par `liturgie:comparer` (`missa.propers.Oratio`). Sous la politique
-// `current`, mêmes valeurs, sauf les jours notés : l'issue du réglage courant, attribuée à une décision
-// consultée ce jour-là (registre lu tel qu'il est). Seule exception : la coquille de DO du 3 février
+// `written-rubrics`, mêmes valeurs, sauf les jours notés (`written`) : l'issue d'une lecture écrite,
+// attribuée à une décision consultée ce jour-là. Seule exception : la coquille de DO du 3 février
 // (`divinum-officium-bug`), où Vigilia s'écarte de DO sous les deux politiques. Les rangs (féries du 17
 // au 23 décembre, Triduum) et la semaine `093` ont leurs propres tests, plus bas.
+//
+// La politique `current` (registre lu tel qu'il est) rend les valeurs de `written-rubrics` tant
+// qu'aucune décision consultée ce jour-là n'y est réglée autrement. Une réponse du propriétaire qui
+// retient une autre option ne demande donc aucun changement ici : les jours où elle est consultée ne
+// sont plus contrôlés sous `current` (`listSettledOtherwise`) ; l'option a son exemple dans
+// `rubric-decisions.test.ts`, et la comparaison attribue ses écarts.
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -35,10 +41,13 @@ import {
   computeLiturgicalDay,
   computeTemporalKey,
   convertDayOfYearToDate,
+  describeCurrentOption,
+  findRubricDecision,
   formatVestmentColor,
   parseCivilDate,
   parseEngineSettings,
   planMass,
+  selectPolicyOption,
   type AppliedDecision,
   type EngineSettingsInput,
   type MassPlan,
@@ -106,9 +115,9 @@ function describeDayLine(date: string, settings: EngineSettingsInput): string {
 /** Date d'une ligne « date | office | messes ». */
 const readLineDate = (line: string): string => line.slice(0, 10);
 
-/** Décisions consultées un jour, sous les réglages courants (office, plan et chaque messe). */
-function listConsultedDecisions(date: string): string[] {
-  const settings = parseEngineSettings({});
+/** Décisions consultées un jour sous une politique (office, plan et chaque messe). */
+function listConsultedDecisions(date: string, policy: string): string[] {
+  const settings = parseEngineSettings({ policy });
   const day = computeLiturgicalDay(parseCivilDate(date), data, settings);
   const plan = planMass(parseCivilDate(date), data, settings);
   const applied: AppliedDecision[] = [
@@ -117,6 +126,15 @@ function listConsultedDecisions(date: string): string[] {
     ...plan.masses.flatMap((mass) => mass.explanation.decisions),
   ];
   return [...new Set(applied.map((decision) => decision.decisionId))];
+}
+
+/** Décisions consultées un jour que le registre règle aujourd'hui autrement que `written-rubrics`. */
+function listSettledOtherwise(date: string): string[] {
+  return listConsultedDecisions(date, 'current').filter((id) => {
+    const decision = findRubricDecision(id);
+    if (decision === null) throw new Error(`Décision absente du registre : ${id}.`);
+    return describeCurrentOption(decision) !== selectPolicyOption(decision, 'written-rubrics');
+  });
 }
 
 /**
@@ -129,10 +147,10 @@ type DecisionDays = 'every-day' | 'except-sundays' | readonly string[];
 type EdgeRow = {
   /** Un jour par entrée, « date | office | messe 1 | messe 2… » : valeurs de DO (normalisées). */
   readonly divinumOfficium: readonly string[];
-  /** Jours où le réglage courant s'écarte de DO, sous la même forme. */
-  readonly current?: readonly string[];
+  /** Jours où une lecture écrite (politique `written-rubrics`) s'écarte de DO, sous la même forme. */
+  readonly written?: readonly string[];
   /**
-   * Décisions consultées : celles que nomme l'ADR, et celles auxquelles chaque écart de `current` est
+   * Décisions consultées : celles que nomme l'ADR, et celles auxquelles chaque écart de `written` est
    * attribué (options divergentes ce jour-là).
    */
   readonly decisions?: Readonly<Record<string, DecisionDays>>;
@@ -182,7 +200,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
     divinumOfficium: [
       '2038-04-27 | Pasc0-2 Tempora/Pasc0-2 Dies Octavæ I. classis white [] | Pasc0-2 Tempora/Pasc0-2 G C Pasch [] white',
     ],
-    current: [
+    written: [
       '2038-04-27 | Pasc0-2 Tempora/Pasc0-2 Dies Octavæ I. classis white [] | Pasc0-2 Tempora/Pasc0-2 G C Pasch [litaniae-majores] white',
     ],
     decisions: { rogationsGreaterLitanies: 'every-day' },
@@ -216,7 +234,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2043-03-25 | Quad6-3 Tempora/Quad6-3 I. classis violet [] | Quad6-3 Tempora/Quad6-3 - - Quad5 [] violet',
       '2043-04-06 | Pasc1-1 Sancti/03-25 I. classis white [] | Pasc1-1 Sancti/03-25 G C Maria [] white',
     ],
-    current: [
+    written: [
       '2027-03-25 | Quad6-4 Tempora/Quad6-4r I. classis violet [] | Quad6-4 Tempora/Quad6-4rm1 G - Chrismatis [] white | Quad6-4 Tempora/Quad6-4rm2 G - Quad5 [] white',
       '2032-03-25 | Quad6-4 Tempora/Quad6-4r I. classis violet [] | Quad6-4 Tempora/Quad6-4rm1 G - Chrismatis [] white | Quad6-4 Tempora/Quad6-4rm2 G - Quad5 [] white',
     ],
@@ -238,7 +256,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2035-03-19 | Quad6-1 Tempora/Quad6-1 I. classis violet [] | Quad6-1 Tempora/Quad6-1 - - Quad5 [] violet',
       '2046-03-19 | Quad6-1 Tempora/Quad6-1 I. classis violet [] | Quad6-1 Tempora/Quad6-1 - - Quad5 [] violet',
     ],
-    current: [
+    written: [
       '2023-03-19 | Quad4-0 Tempora/Quad4-0 I. classis violet-or-rose [] | Quad4-0 Tempora/Quad4-0 - C Quad [] violet-or-rose',
       '2034-03-19 | Quad4-0 Tempora/Quad4-0 I. classis violet-or-rose [] | Quad4-0 Tempora/Quad4-0 - C Quad [] violet-or-rose',
       '2045-03-19 | Quad4-0 Tempora/Quad4-0 I. classis violet-or-rose [] | Quad4-0 Tempora/Quad4-0 - C Quad [] violet-or-rose',
@@ -292,7 +310,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2026-12-22 | Adv4-2 Tempora/Adv4-2 II. classis violet [] | Adv4-2 Tempora/Adv4-2 - - Adv [] violet',
       '2026-12-23 | Adv4-3 Tempora/Adv4-3 II. classis violet [] | Adv4-3 Tempora/Adv4-3 - - Adv [] violet',
     ],
-    current: [
+    written: [
       '2022-11-27 | Adv1-0 Tempora/Adv1-0 I. classis violet [] | Adv1-0 Tempora/Adv1-0 - C Trinitate [] violet',
       '2023-12-03 | Adv1-0 Tempora/Adv1-0 I. classis violet [] | Adv1-0 Tempora/Adv1-0 - C Trinitate [] violet',
       '2023-12-24 | Adv4-0 Sancti/12-24s I. classis violet [] | Adv4-0 Sancti/12-24s - C Trinitate [] violet',
@@ -365,7 +383,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2049-09-22 | Pent15-3 Tempora/Pent15-3 II. classis violet [Sancti/09-22] | Pent15-3 Tempora/Pent15-3 - - Communis [Sancti/09-22] violet',
       '2050-09-21 | Pent16-3 Sancti/09-21 II. classis red [Tempora/Pent16-3] | Pent16-3 Sancti/09-21 G C Apostolis [Tempora/Pent16-3] red',
     ],
-    current: [
+    written: [
       '2025-09-24 | Pent15-3 Tempora/Pent15-3 II. classis violet [Sancti/09-24] | Pent15-3 Tempora/Pent15-3 - - Communis [Sancti/09-24] violet',
       '2031-09-24 | Pent16-3 Tempora/Pent16-3 II. classis violet [Sancti/09-24] | Pent16-3 Tempora/Pent16-3 - - Communis [Sancti/09-24] violet',
       '2036-09-24 | Pent16-3 Tempora/Pent16-3 II. classis violet [Sancti/09-24] | Pent16-3 Tempora/Pent16-3 - - Communis [Sancti/09-24] violet',
@@ -388,7 +406,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis black [] | Quad6-5 Tempora/Quad6-5r - - - full-text [] black',
       '2026-04-04 | Quad6-6 Tempora/Quad6-6r I. classis violet [] | Quad6-6 Tempora/Quad6-6r - - - full-text [] violet',
     ],
-    current: [
+    written: [
       '2026-04-02 | Quad6-4 Tempora/Quad6-4r I. classis violet [] | Quad6-4 Tempora/Quad6-4rm1 G - Chrismatis [] white | Quad6-4 Tempora/Quad6-4rm2 G - Quad5 [] white',
       '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis violet [] | Quad6-5 Tempora/Quad6-5r - - - full-text [] black',
     ],
@@ -420,7 +438,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2047-01-12 | Nat12 Sancti/01-12 IV. classis white [] | Nat12 Sancti/01-12 G - Epi [] white',
       '2047-01-13 | Epi1-0 Tempora/Epi1-0 II. classis white [] | Epi1-0 Tempora/Epi1-0 G C Epi [] white',
     ],
-    current: [
+    written: [
       '2030-01-12 | Nat12 Commune/C10b IV. classis white [] | Nat12 Commune/C10b G - Maria [] white',
       '2036-01-12 | Nat12 Commune/C10b IV. classis white [] | Nat12 Commune/C10b G - Maria [] white',
       '2041-01-12 | Nat12 Commune/C10b IV. classis white [] | Nat12 Commune/C10b G - Maria [] white',
@@ -546,7 +564,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2049-10-24 | Pent20-0 Tempora/Pent20-0 II. classis green [] | Pent20-0 Tempora/Pent20-0 G C Trinitate prop:commemoration [pro-fidei-propagatione] green',
       '2050-10-23 | Pent21-0 Tempora/Pent21-0 II. classis green [] | Pent21-0 Tempora/Pent21-0 G C Trinitate prop:commemoration [pro-fidei-propagatione] green',
     ],
-    current: [
+    written: [
       '2020-10-18 | Pent20-0 Tempora/Pent20-0 II. classis green [Sancti/10-18] | Pent20-0 Tempora/Pent20-0 G C Trinitate prop:sub-unica [Sancti/10-18] green',
       '2021-10-24 | Pent22-0 Tempora/Pent22-0 II. classis green [] | Pent22-0 Tempora/Pent22-0 G C Trinitate prop:sub-unica [] green',
       '2022-10-23 | Pent20-0 Tempora/Pent20-0 II. classis green [] | Pent20-0 Tempora/Pent20-0 G C Trinitate prop:sub-unica [] green',
@@ -592,7 +610,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2041-04-25 | Pasc0-4 Tempora/Pasc0-4 Dies Octavæ I. classis white [] | Pasc0-4 Tempora/Pasc0-4 G C Pasch [] white',
       '2049-04-25 | Pasc1-0 Tempora/Pasc1-0 I. classis white [] | Pasc1-0 Tempora/Pasc1-0 G C Pasch [] white',
     ],
-    current: [
+    written: [
       '2021-04-25 | Pasc3-0 Tempora/Pasc3-0r II. classis white [Sancti/04-25] | Pasc3-0 Tempora/Pasc3-0r G C Pasch [litaniae-majores] white',
       '2025-04-25 | Pasc0-5 Tempora/Pasc0-5 Dies Octavæ I. classis white [] | Pasc0-5 Tempora/Pasc0-5 G C Pasch [litaniae-majores] white',
       '2027-04-25 | Pasc4-0 Tempora/Pasc4-0 II. classis white [Sancti/04-25] | Pasc4-0 Tempora/Pasc4-0 G C Pasch [litaniae-majores] white',
@@ -644,7 +662,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
       '2049-05-18 | Pasc4-2 Sancti/05-18 III. classis red [] | Pasc4-2 Sancti/05-18 G - Pasch coronatio [] red',
       '2050-05-18 | Pasc5-3 Tempora/Pasc5-3 II. classis white [Sancti/05-18] | Pasc5-3 Tempora/Pasc5-3 G - Pasch coronatio [Sancti/05-18] white',
     ],
-    current: [
+    written: [
       '2020-05-18 | Pasc5-1 Sancti/05-18 III. classis red [] | Pasc5-1 Sancti/05-18 G - Pasch [] red',
       '2021-05-18 | Pasc6-2 Sancti/05-18 III. classis red [] | Pasc6-2 Sancti/05-18 G - Asc [] red',
       '2022-05-18 | Pasc4-3 Sancti/05-18 III. classis red [] | Pasc4-3 Sancti/05-18 G - Pasch [] red',
@@ -741,7 +759,7 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
     divinumOfficium: [
       '2049-03-09 | Quad1-2 Tempora/Quad1-2 III. classis violet [Sancti/03-09] | Quad1-2 Sancti/03-09 G - Quad [Tempora/Quad1-2] white',
     ],
-    current: [
+    written: [
       '2049-03-09 | Quad1-2 Tempora/Quad1-2 III. classis violet [Sancti/03-09] | Quad1-2 Tempora/Quad1-2 - - Quad [Sancti/03-09] violet',
     ],
     decisions: { massPrecedenceRanks: 'every-day' },
@@ -758,23 +776,25 @@ const TITLE_TYPO_DIVINUM_OFFICIUM: DayKeys = {
 describe('cas limites (ADR 0008, section 10.3)', () => {
   for (const [title, row] of Object.entries(EDGE_ROWS)) {
     describe(title, () => {
-      const currentByDate = new Map((row.current ?? []).map((line) => [readLineDate(line), line]));
+      const writtenByDate = new Map((row.written ?? []).map((line) => [readLineDate(line), line]));
       const cases = row.divinumOfficium.map((line) => [readLineDate(line), line] as const);
 
       test.each(cases)('%s', (date, expected) => {
         expect(describeDayLine(date, { policy: 'divinum-officium' })).toBe(expected);
-        expect(describeDayLine(date, {})).toBe(currentByDate.get(date) ?? expected);
-        expect(listConsultedDecisions(date)).toEqual(
+        const written = writtenByDate.get(date) ?? expected;
+        expect(describeDayLine(date, { policy: 'written-rubrics' })).toBe(written);
+        expect(listConsultedDecisions(date, 'written-rubrics')).toEqual(
           expect.arrayContaining(listExpectedDecisions(row, date)),
         );
+        if (listSettledOtherwise(date).length === 0) expect(describeDayLine(date, {})).toBe(written);
       });
 
-      test('jours de current et des décisions : jours de la ligne', () => {
+      test('jours de written et des décisions : jours de la ligne', () => {
         const dates = new Set(cases.map(([date]) => date));
         const listed = Object.values(row.decisions ?? {}).flatMap((days) =>
           typeof days === 'string' ? [] : days,
         );
-        expect([...currentByDate.keys(), ...listed].filter((date) => !dates.has(date))).toEqual([]);
+        expect([...writtenByDate.keys(), ...listed].filter((date) => !dates.has(date))).toEqual([]);
       });
     });
   }
@@ -786,7 +806,7 @@ describe('cas limites (ADR 0008, section 10.3)', () => {
       const greenMass = doMass?.replace(/ white$/u, ' green');
       const expected = { office: TITLE_TYPO_DIVINUM_OFFICIUM.office, masses: [greenMass] };
       expect(describeDay(date, { policy: 'divinum-officium' })).toEqual(expected);
-      expect(describeDay(date, {})).toEqual(expected);
+      expect(describeDay(date, { policy: 'written-rubrics' })).toEqual(expected);
     },
   );
 });

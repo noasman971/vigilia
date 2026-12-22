@@ -122,9 +122,16 @@ npm run test:contenu -w @vigilia/liturgy-cli
 `test` (`test/`) n'exige ni la base, ni le réseau, ni Perl :
 
 - ligne de commande sur un contenu en mémoire (`createMemoryCalendarData`, `createMemoryTextLookup` ;
-  fichiers fictifs, textes de remplissage) : aide, codes 0 à 3, blocs des décisions, ligne des années
-  non comparées, JSON, `cli.ts` lancé par Node (`command-line.test.ts`, `parse-arguments.test.ts`,
-  lot P16) ;
+  fichiers fictifs, textes de remplissage) : aide, codes 0 à 3, ligne des années non comparées, JSON,
+  `cli.ts` lancé par Node, `--db` relatif lu depuis `INIT_CWD` (`command-line.test.ts`,
+  `parse-arguments.test.ts`, lot P16) ;
+- en-têtes de `day` et de `mass` ligne par ligne, chaque champ avec une valeur à lui, puis absent
+  (`render-headers.test.ts`) ;
+- blocs « Décision à valider » et « Décision en attente », décision citée par une étape, sous chaque
+  état d'entrée (`provisional`, `pending`, `decided`) donné par le test (`decision-blocks.test.ts`,
+  `support/register-state.ts`) : une réponse du propriétaire ne les change pas ;
+- ouverture de la base : chemin par défaut, chemin relatif, fermeture après une lecture impossible
+  (`open-engine.test.ts`) ;
 - fuseaux horaires : `process.env.TZ` à `Pacific/Kiritimati`, `America/Los_Angeles`, `Europe/Paris`,
   autour du 29 mars et du 25 octobre 2026 ; sorties égales à celles sous UTC (`time-zones.test.ts`,
   ADR 0008, section 10.1).
@@ -152,19 +159,26 @@ npm run test:contenu -w @vigilia/liturgy-cli
   l'oracle (sauf `massNumbersShown` et `coronationOnMissionSunday`) ; `lordsFeastsList`, jamais
   consultée en 2020-2050, par un parcours à part (`rubric-decisions.test.ts`, lot P15) ;
 - cas limites de l'ADR 0008, section 10.3 : chaque date du tableau, et chaque jour des lignes
-  « chaque année » ou comptées (301 jours, et les trois 3 février de la coquille de DO) ; sous
+  « chaque année » ou comptées (301 cas pour 300 jours, et les trois 3 février de la coquille de DO) ; sous
   `divinum-officium`, valeurs de DO notées en dur (oracle du 10 décembre 2026, commit de DO `12159e7`,
   relevé le 11 décembre 2026), écrites sous la forme de la clé de la comparaison (`comparable-day.ts` :
   fichiers normalisés, couleurs ramenées aux couleurs liturgiques, mémoires sous leur identifiant de
   `commemoration-key.ts`), pas telles que DO les écrit ; forme de la Propagation de la foi (`prop:`), qui
-  n'est pas une clé de l'oracle ; sous `current`, l'issue du réglage courant quand elle s'en écarte,
-  attribuée à une décision consultée ce jour-là ; décisions nommées consultées ; rangs du Triduum (7) et
+  n'est pas une clé de l'oracle ; sous `written-rubrics`, l'issue de la lecture écrite quand elle s'en
+  écarte, attribuée à une décision consultée ce jour-là ; sous `current`, la même, tant que le registre
+  ne règle pas autrement une décision consultée ce jour-là ; décisions nommées consultées ; rangs du Triduum (7) et
   des féries du 17 au 23 décembre (4.9, relèvement) ; semaine `093` des mercredis des Quatre-Temps ;
   `11-02oct` sans effet ; couronnement dans les deux sens ; dimanches après la Pentecôte des neuf années
   de l'ADR (`edge-cases.test.ts`, lot P16, complété à sa relecture) ;
 - ligne de commande : chaque jour de 2026, `day --explain` et `mass --explain --structure` sans
-  paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier
-  (`command-line.test.ts`, lot P16).
+  paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier ; en-tête entier de
+  9 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
+  décision née de la composition (`command-line.test.ts`, lot P16, complété à la relecture de la fusion
+  de P15 et P16).
+
+Aucun test de ce paquet ne fige l'état d'une entrée du registre ni son réglage courant : politique
+`written-rubrics` ou `divinum-officium`, option imposée, état donné par le test. Une réponse du
+propriétaire n'y demande donc rien (registre, « Modifier ce registre »).
 
 `npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
 `src`, `test` et `test-content`.
