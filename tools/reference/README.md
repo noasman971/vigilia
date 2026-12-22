@@ -354,8 +354,8 @@ Compare, jour par jour, le calendrier et la messe de Vigilia à l'oracle, clé p
 | `npm run liturgie:comparer` | Les deux passes, rapports complets ; code 0 sauf comparaison impossible. |
 | `npm run liturgie:comparer -- --check` | Le même ; code 1 au moindre problème (liste plus bas). Écrit aussi les empreintes de l'oracle. C'est l'étape de la CI (job « Liturgie »). |
 | `npm run liturgie:comparer -- --update-expected-counts` | Réécrit `liturgy-expected-counts.json` à partir de la mesure (base publique et oracle par défaut seulement). Relire le diff, le justifier au commit. Refusé hors de la plateforme de référence quand des jours dépendent de la plateforme (voir plus bas). |
-| `npm run liturgie:comparer -- --policy <politique>` | Passe sous `divinum-officium`, `written-rubrics` ou `current`, comparée à DO et à `current` : rapport d'impact `impact/impact-policy-<politique>.json`. Sans jugement. |
-| `npm run liturgie:comparer -- --decision <id>=<option>` | Passe sous `current` avec cette option imposée : rapport d'impact `impact/impact-<id>.json`. Sans jugement. Refusé (code 2) pour une décision ou une option absente du registre, et pour une décision dont le point de décision n'est pas encore écrit. |
+| `npm run liturgie:comparer -- --policy <politique>` | Passe sous `divinum-officium`, `written-rubrics` ou `current`, comparée à DO et à `current` : rapport d'impact `impact/impact-policy-<politique>.json`. Sans jugement. Réécrit aussi `summary.json` et `report.md` : relancer `--check` après. |
+| `npm run liturgie:comparer -- --decision <id>=<option>` | Passe sous `current` avec cette option imposée : rapport d'impact `impact/impact-<id>-<option>.json` (un fichier par option essayée, depuis le lot P15). Sans jugement ; même remarque. Refusé (code 2) pour une décision ou une option absente du registre, et pour une décision dont le point de décision n'est pas encore écrit. Les nombres de chaque option sont dans `docs/validation-des-rubriques.md`. |
 | `--output <dossier>`, `--base <base>`, `--oracle <dossier>` | Autres chemins (par défaut `.cache/reference/liturgy`, `content/build/public.sqlite`, `.cache/reference/liturgy/oracle`). |
 
 Codes de sortie : 0 succès ; 1 (avec `--check`) problème ; 2 comparaison impossible (option, oracle
@@ -465,7 +465,21 @@ non nul, point pas encore écrit, listées au rapport, sans échec), contrôle d
 Les jours de désaccord se mesurent sur la passe de fidélité, comme le registre (sous `current`, les
 réglages des autres décisions changent le chemin du calcul) ; des jours différents sous `current` sont
 un avertissement. Un nombre mesuré qui diffère de celui du registre est un avertissement. `decision-register-markdown.ts` lit
-`docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`. `impact-report.ts` : unités où une variante change la valeur de `current`.
+`docs/decisions-rubriques.md` pour le méta-test `test/liturgy/decision-register-files.test.ts`.
+Ce méta-test exige aussi, depuis le lot P15 : le fichier des exemples avec la base
+(`packages/liturgy-cli/test-content/rubric-decisions.test.ts`), un exemple de chaque entrée de la
+phase 2 à deux options ou plus, chaque option exercée par le test sans base de son entrée (imposée,
+trace attendue, ou prise par sa politique ; ni son seul nom, ni une valeur du même nom, ni une
+politique citée dans un type ne suffisent), `decisionDisagreements` égal aux entrées à point écrit et à
+`disagreesOn` non nul (aucune « non mesurée »), et chaque nombre du registre égal au sien.
+`test/liturgy/validation-dossier-files.test.ts` (contrôles dans `validation-dossier.ts`) confronte
+`docs/validation-des-rubriques.md` au registre (champs, notes, tableau d'impact) et à
+`decisionDisagreements`. **Le dossier se tient à la main** : toute réponse du propriétaire, toute
+correction du registre, tout nombre d'écarts qui bouge s'y reporte dans le même commit, sinon
+`npm test` échoue ; le message cite la ligne attendue. Étapes : `docs/decisions-rubriques.md`,
+« Modifier ce registre ».
+`impact-report.ts` : unités où une variante change la valeur de `current`, et jours touchés
+(schéma 2 depuis le lot P15 : `dates`, fichier nommé avec l'option).
 `check-transfer-tables.ts` : lit les 70 tables et les confronte aux tables que le moteur calcule
 par règles (lot P09, options `do` : `DIVINUM_OFFICIUM_TRANSFER_CHOICES`). Deux écarts de forme
 n'en sont pas : les clés `C…` (couronnement, lot P12) sont hors du contrôle, et `11-02oct` de DO
@@ -605,6 +619,15 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   `Postcommunio`, et `horas.color` du 18 mai 2024), `pentecostVigilOfficeColor` 35 (31 `horas.color`,
   et `coronatio`, `Oratio`, `Secreta`, `Postcommunio` du 18 mai 2024). `--check` : code 0, 25,6 s ;
   avertissement attendu sur `firstClassFeastOnSundayPreface`.
+- Lot P15 (11 décembre 2026, piste « options », même base) : rapports d'impact de
+  `--policy written-rubrics` (aucun jour) et des 35 options autres que le réglage courant des 34
+  entrées à point de décision et à deux options ou plus, l'une après l'autre, toutes code 0 (de 20 s à
+  217 s chacune, d'autres calculs tournant en même temps) ; 11 options ne changent aucun jour. Les
+  plus larges : `adventPreface=do` 708 jours (1 470 unités), `dataPrefaces=ignore-data-prefaces` 120
+  jours (240), `roseVestments=do` et `triduumOfficeColor=do` 62 jours. Tableau : registre, « Impact
+  mesuré de chaque option » ; détail : `docs/validation-des-rubriques.md`. Puis `--check` : code 0,
+  mêmes nombres (`lordsFeastsList` passe de « à mesurer » à 0 au registre, sans avertissement),
+  79 s (poste chargé).
 
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),

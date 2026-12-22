@@ -1086,15 +1086,19 @@ pour chacune des deux disciplines. Aucune règle n'est écrite ici avant.
 Chaque désaccord entre Divinum Officium et une lecture des rubriques est une entrée du registre
 (ADR 0008, section 7 ; détail dans [decisions-rubriques.md](decisions-rubriques.md)). Chaque entrée est
 réglable sans réécrire le moteur, et testée dans les deux sens.
+Dossier de validation pour le propriétaire (lot P15), une section par entrée, avec les jours
+touchés par chaque option : [validation-des-rubriques.md](validation-des-rubriques.md).
 
 Politique décidée par le propriétaire le 4 décembre 2026 : **A**. Le Code des rubriques prime là où il
 est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts listés.) Donc :
 
 - **lecture explicite** (29 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
   valider par le propriétaire**, point par point, jamais en bloc. 19 entrées sont réglées sur une autre
-  option que `do` ; trois d'entre elles (`ascensionVigilMassRank`, `commemorationCountLowerClasses`,
-  `sungMassCommemorations`) ne changent aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne
-  change que la règle citée (blanc sous les deux options ; lot P14). Pour 10 entrées, la lecture écrite
+  option que `do` ; cinq d'entre elles ne changent aucun jour de 2020-2050 (impact mesuré au lot
+  P15) : `ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée),
+  `sungMassCommemorations` (hors phase), `commemorationOrder` et `massCommemorationLimitChoice`
+  (options aux mêmes issues) ; `dedicationFeasts` ne change que la règle citée (blanc sous les deux
+  options ; lot P14). Pour 10 entrées, la lecture écrite
   dit la même chose que DO ;
 - **lecture non explicite** (33 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**. Les 21 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
@@ -1235,8 +1239,9 @@ section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
 [decisions-rubriques.md](decisions-rubriques.md), créé au lot P00 ; le lot P08 le transcrit en code.
-Quand le propriétaire répond sur une entrée, elle passe à `decided`, ici et dans le registre, et la
-comparaison attendue est mise à jour.
+Quand le propriétaire répond sur une entrée, elle passe à `decided`, ici, dans le registre et dans le
+dossier de validation, et la comparaison attendue est mise à jour (étapes : registre, « Modifier ce
+registre »).
 
 ## Cas limites à tester
 

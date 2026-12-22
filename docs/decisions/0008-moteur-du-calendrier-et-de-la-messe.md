@@ -1663,6 +1663,36 @@ export function applyDecision<T>(
    - chaque `disagreement` de la phase 2 a son fichier `packages/liturgy-engine/test/rubric-decisions/<id>.test.ts`
      et au moins un exemple dans `packages/liturgy-cli/test-content/rubric-decisions.test.ts` ;
    - chaque `confirmation` de la phase 2 a un test qui fige l'issue de DO.
+   - Ajouté au lot P15 : le fichier des exemples avec la base est exigé (plus de test sauté) ;
+     `DECISION_POINTS_PENDING` est vide ; chaque test sans base exerce chaque option de son point ;
+     `decisionDisagreements` de `liturgy-expected-counts.json` compte exactement les entrées à point
+     écrit et à `disagreesOn` non nul (aucune « non mesurée ») ; chaque nombre du registre (liste ou
+     mesure) égale `optionsDisagreeDays`, aucun « à mesurer » ; le dossier de validation
+     (`docs/validation-des-rubriques.md`) a une section « ### `<id>` » par entrée, une seule fois
+     (contrôles du dossier : `tools/reference/test/liturgy/validation-dossier-files.test.ts` depuis le
+     second tour de la relecture de P15).
+   - Renforcé à la relecture de P15 : une option est « exercée » si le code du test (sans
+     commentaires) l'impose (`<id>: '<option>'`), attend sa trace (`option: '<option>'`,
+     `['<option>', …]`) ou la prend par sa politique (`do` sous `'divinum-officium'`, le réglage
+     courant sous `'current'`) ; son seul nom, clé d'un objet d'issues, ne suffit plus (un cas
+     construit le fige). Le contrôle lit le texte, sans exécuter le test : il approche ce qui est
+     exercé. Exemple avec la base exigé pour chaque entrée de la phase 2 à deux options ou plus
+     (affichages et entrées latentes compris), `lordsFeastsList` par son test à part. Dossier :
+     chaque section reprend du registre question, comportement de DO, lecture, libellés des options,
+     réglage et état, notes des jours et notes ; la vue d'ensemble donne les jours du registre et les
+     écarts attribués de la comparaison, comme la ligne de chaque section.
+   - Renforcé au second tour de la relecture de P15 (22 décembre 2026). Options exercées : les unions
+     de chaînes (`'a' | 'b'`, du type seulement) sont ôtées avant la recherche ; la politique ne
+     compte que donnée en réglage (`policy: 'current'`) ou en dernier argument d'un appel ; la trace en
+     tableau est `['<option>', true]` (option et désaccord), pas une valeur du même nom (une couleur).
+     Limite : une politique prise un jour où la décision n'est pas consultée compte. Dossier : chaque
+     section est confrontée ligne à ligne ; s'ajoutent sorte, phase, groupe, règles citées, caractère
+     explicite de la lecture, règles des options, lecture proposée, nombre et dates listées de
+     `appliesOn` et `disagreesOn`, réponse du propriétaire, impact de chaque option (face au tableau
+     du registre) ; vue d'ensemble : toutes les colonnes sauf « Partie » ; nombre d'entrées de chaque
+     état. Le tableau d'impact du registre a une ligne par option autre que le réglage courant. Une
+     copie abîmée par sorte d'erreur fige chaque refus. Non contrôlés : remarques sur la mesure, dates
+     des lignes d'impact, lignes « Tests », recommandations, texte hors des sections.
 
 ### 7.5 Lien avec le classement des écarts
 
@@ -1697,20 +1727,27 @@ Attribution :
 - `--check` refuse : un écart de la passe des réglages sans décision ; un `owner-decision` sur une
   décision déjà prise ; tout `decisionId` inconnu.
 - Quand le propriétaire répond sur une entrée : son `status` passe à `decided`, dans
-  `docs/decisions-rubriques.md` et dans `decision-register.ts` ; on relance
-  `liturgie:comparer -- --update-expected-counts` ; on relit le diff et on le justifie au commit.
+  `docs/decisions-rubriques.md` et dans `decision-register.ts` ; le dossier de validation
+  (`docs/validation-des-rubriques.md`, tenu à la main) prend le réglage, l'état et la réponse, section
+  et vue d'ensemble ; on relance `liturgie:comparer -- --update-expected-counts` ; on relit le diff,
+  on le justifie au commit, et on reporte au dossier chaque nombre d'écarts qui bouge, y compris pour
+  les autres entrées. Une question nouvelle reçoit aussi sa section et sa ligne au dossier. Étapes
+  complètes, avec les tests et l'impact à refaire : registre, « Modifier ce registre ».
 - **Fait au lot P08** (10 décembre 2026) : registre, politiques, point de décision et contrôles de la
   comparaison. Aucun point de décision n'est encore branché dans un calcul. Précisions et décisions
   techniques :
   - `decision-register.ts` transcrit les 54 entrées, 55 depuis la fusion avec le lot P07
     (`monthWeeksOctoberNovember`) ; identifiants et options typés : `RubricDecisionId`,
     `RubricDecisionOptionId<Id>`. « Comportement de DO » et notes restent au
-    registre seul. `examples` est vide : les exemples arrivent avec les points de décision ;
+    registre seul. `examples` est vide : les exemples arrivent avec les points de décision (au lot
+    P15, ils sont écrits dans `packages/liturgy-cli/test-content/rubric-decisions.test.ts`, avec la
+    base ; `examples` reste vide, le registre garde les dates de `appliesOn` et `disagreesOn`) ;
   - format de l'état `decided` au registre : « `decided` (AAAA-MM-JJ : note) » ;
   - `DECISION_POINTS_PENDING` (`decision-points-pending.ts`) : les 43 entrées de la phase 2 au lot
     P08. Chaque lot retire celles dont il écrit le point ; vide à la fin du lot P15 ; vide en fait
     depuis la fusion des pistes P13 et P14 (11 décembre 2026). Le méta-test des exemples avec la base
-    (un par désaccord de la phase 2, fichier du lot P15) est sauté tant que ce fichier manque ;
+    (un par désaccord de la phase 2, fichier du lot P15) était sauté tant que ce fichier manquait ;
+    le lot P15 a retiré la condition ;
   - `applyDecision` (section 7.3) prend une issue par option **du registre**, vérifiée à la
     compilation (figé par deux `@ts-expect-error` des tests : option manquante, option inconnue ;
     relecture de P08) et à l'exécution ; chaque issue est appelée une fois, dans l'ordre du registre, et ne
@@ -1749,6 +1786,71 @@ Attribution :
     `decision-register.ts` champ par champ (vue d'ensemble comprise), un `<id>.test.ts` pour chaque
     point écrit de la phase 2 (désaccord ou confirmation), et, une fois la liste vide, un exemple de
     chaque désaccord de la phase 2 dans les tests avec la base de la CLI.
+- **Fait au lot P15** (11 décembre 2026, piste « options », branche `feature/phase-2-piste-options`) :
+  - options : aucune ne manquait. Chacune des 34 entrées de la phase 2 à deux options ou plus
+    (désaccords et entrées latentes) a son point de décision et ses options codées, testées dans les
+    deux sens sans base ; trois sont « lecture à préciser » (section 7.6). Les entrées à une option
+    (confirmations, `nonRubrica1960Condition`) ont un test qui fige DO. Aucune option ajoutée : les
+    lectures non codées que le registre décrit (jour du renvoi (b) de `papalCoronationAnniversary`,
+    forme (b) de `sub-unica`) le seront si le propriétaire les retient ;
+  - méta-tests (section 7.4, point 4) : condition `it.skipIf` retirée ; le fichier des exemples avec
+    la base est exigé, comme les autres contrôles ajoutés au lot ;
+  - exemples avec la base (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`) : 34
+    exemples de 33 entrées (deux pour `papalCoronationAnniversary` : 18 mai 2020, 19 mai 2023), une
+    fois par option : valeurs observées (gagnant, mémoires, Credo, préface, dernier Évangile, *Hanc
+    igitur*, couronnement, Propagation, couleur, sa règle et ses parties, messe montrée, oraisons par
+    empreinte) et issues de la trace. Les valeurs de `do` égalent celles de l'oracle (**vérifié** par
+    un script jetable ; 2079 : oracle de cette seule année, calculé à part avec `--output`), sauf deux
+    exemples sans valeur d'oracle : `massNumbersShown` (messe montrée d'abord, hors des clés
+    comparées) et `coronationOnMissionSunday`, latente, essayée avec des réglages (jour du
+    couronnement le 24 octobre, dimanche des Missions en 2021, `sub-unica` : mémoires de la messe et
+    `Oratio` diffèrent entre les options). `lordsFeastsList`, jamais consultée, a son test à part
+    (aucune consultation en 2020-2050, sous ses deux options, office et messe) ;
+  - registre : `lordsFeastsList`, `disagreesOn` mesuré à 0 (« à mesurer » avant ; jamais consultée
+    de 1583 à 4099) ; section « Impact mesuré de chaque option », placée avant la vue d'ensemble,
+    que le lecteur du registre ignore ;
+  - rapports d'impact (section 8.7) : `written-rubrics` (aucun jour : égale à `current` tant
+    qu'aucune entrée n'est décidée) et les 35 options autres que le réglage courant des 34 entrées,
+    toutes mesurées (code 0) ; 11 ne changent aucun jour de 2020-2050 : quatre ne sont jamais en
+    cause (`ascensionVigilMassRank`, `coronationOnMissionSunday`, latentes ;
+    `commemorationCountLowerClasses`, `lordsFeastsList`, jamais consultées), trois ont des options
+    aux mêmes issues les jours consultés (`seasonCommemoration`, `commemorationOrder`,
+    `massCommemorationLimitChoice`), quatre changent hors des clés comparées (règle citée de la
+    couleur : `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` ; messe
+    montrée d'abord : `massNumbersShown`). Les parties de la couleur échappent aussi à la
+    comparaison, mais aucune de ces 11 options n'en dépend : `dayColorSource` change 15 jours vus
+    (couleur de l'office des Rogations), et 93 où la couleur de la messe reste la même : ses parties
+    changent et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (corrigé au second
+    tour de la relecture de P15 : « seules les parties » avant) ;
+  - dossier de validation : [validation-des-rubriques.md](../validation-des-rubriques.md), une section
+    par entrée (62), dans l'ordre de « Points laissés au propriétaire », recopiée du registre, avec
+    les jours de chaque option et la recommandation des notes. Aucune entrée n'y est décidée ;
+  - constats, sans décision (dossier, « Entrées liées ») : sous `current`, `ascensionVigilMassRank`
+    ne change plus rien aux vigiles latentes (2067, 2078, 2079, 2089), `massPrecedenceRanks`
+    (`office-ranks`) faisant déjà gagner la fête ; `commemorationOrder` ne diverge pas, même le 14
+    avril 2079 ; les options de `dedicationFeasts`, `sacredHeartColor`,
+    `trinityAndCorpusChristiColor` et `massNumbersShown` ne changent aucune clé comparée ;
+  - corrigé à la relecture de P15 (11 décembre 2026) : le dossier venait d'une copie du registre
+    d'avant la mesure de `lordsFeastsList` (vue d'ensemble « null », `disagreesOn` « à mesurer ») et
+    coupait les notes avant « Recommandation » (réponses possibles des cinq questions à une option,
+    réserves des lectures codées). Il est refait depuis le registre, notes recopiées entières ; les
+    méta-tests ci-dessus (section 7.4, point 4) le gardent. Exemple de `coronationOnMissionSunday`
+    déplacé du 18 octobre 2026 au 24 octobre 2021 : le 18 octobre, S. Luc prend la seule mémoire
+    admise, la Propagation n'est dite sous aucune option et la messe est la même. Ce jour-là, la
+    trace note pourtant, sous `do`, « Propagation de la foi dite en mémoire », options divergentes :
+    elle décrit la forme que le plan retient avant la limite des mémoires, pas le résultat
+    (`src/mass/mission-sunday-coronation.ts`, relecture de P13 ; constat transmis, hors de ce lot ;
+    sans effet sur la comparaison, où l'entrée n'est jamais consultée). Écarts attribués au-delà de
+    l'impact, vérifiés sur `differences.json` : quatre paires d'entrées partagent des écarts le même
+    jour (`adventPreface` et `roseVestments`, `papalCoronationAnniversary` et
+    `pentecostVigilOfficeColor`, `dayColorSource` et `triduumOfficeColor`,
+    `prefaceFromCommemoration` et `rogationsGreaterLitanies`) ; un tel écart ne devient
+    `documented-choice` que si les deux sont décidées (`decision-checks.ts`) ;
+  - corrigé au second tour de la relecture de P15 (22 décembre 2026) : la procédure d'une réponse
+    nomme le dossier, les tests de nombres et l'impact à refaire (essayée sur `massPrecedenceRanks`
+    et `palmSundayLastGospel`, sans rien garder) ; méta-tests du dossier et des options exercées
+    (section 7.4, point 4) ; `sungMassCommemorations` : le dossier disait sa lecture « déjà
+    appliquée », alors qu'aucun point de décision ne lit ce réglage (messe chantée non modélisée).
 
 ### 7.6 Liste
 
@@ -1781,14 +1883,14 @@ entrées réglées sur une autre option que `do` :
 | `rogationsGreaterLitanies` | `privileged` | 8 |
 | `papalCoronationAnniversary` | `configured` | 34 pour les trois options ; `configured` sans réglage s'écarte de DO les 31 fois où DO dit l'oraison (chaque 18 mai) |
 | `commemorationOrder` | `precedence-table` | 0 (mesuré au lot P11) ; hors de 2020-2050, Laudes et messe départagées autrement 6 jours (14 avril, section 6.2) |
-| `commemorationCountLowerClasses` | `two` | 0 attendu |
+| `commemorationCountLowerClasses` | `two` | 0 (mesuré) ; hors de 2020-2050, le 14 avril 2079 : `two` ôte la troisième mémoire, Laudes et messe ôtent des mémoires différentes (rapport d'impact : aucun jour de 2020-2050) |
 | `massCommemorationLimitChoice` | `first-by-order` | 0 (mesuré au lot P11 ; 69 jours consultés, 73 depuis le lot P13) |
 | `credoSecondClassFeasts` | `listed-feasts-only` | 27 (S. Laurent ; mesuré au lot P12, 772 jours consultés ; jamais dans les octaves de CR n. 475d : ni le 26 ni le 28 décembre) |
 | `credoThirdClassMarianFeasts` | `no-credo` | 50 (mesuré au lot P12) |
 | `adventPreface` | `trinity-or-common` | 708 (jours de l'Avent sans préface propre ; mesuré au lot P12) |
 | `prefaceFromCommemoration` | `never` | 56 (mesuré au lot P12, 65 jours consultés) |
 | `roseVestments` | `violet-or-rose` | 62 (mesuré au lot P14 ; 124 écarts de couleur, office et messe) |
-| `dayColorSource` | `office-and-mass` | 108 (mesuré à la relecture de P14 ; couleur de l'office des Rogations 15 jours, parties seules 93) |
+| `dayColorSource` | `office-and-mass` | 108 (mesuré à la relecture de P14 ; couleur de l'office des Rogations 15 jours ; 93 jours à couleur égale : parties, et règle citée 62 jours) |
 | `triduumOfficeColor` | `violet` | 62 (mesuré à la relecture de P14 ; office des Jeudi et Vendredi saints) |
 | `pentecostVigilOfficeColor` | `white-until-mass` | 31 (mesuré à la relecture de P14 ; office de la vigile) |
 | `dedicationFeasts` | `all-dedications` | 27 (mesuré au lot P14 : `11-18r` gagnant ; blanc sous les deux options, seule la règle citée change) |
@@ -2069,7 +2171,10 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
   `r1-pending-temporal-substitutions` existe avec une base au schéma 2.
 - `--update-expected-counts` : réécrit le fichier ; relire le diff, le justifier au commit.
 - `--decision id=option` : passage avec cette option ; écrit
-  `.cache/reference/liturgy/impact/impact-<id>.json` (jours et clés touchés).
+  `.cache/reference/liturgy/impact/impact-<id>.json` (jours et clés touchés). Depuis le lot P15 :
+  `impact-<id>-<option>.json` (une décision à trois options a deux variantes), schéma 2 (champ
+  `dates`, liste des jours touchés). Un mode `--decision` ou `--policy` réécrit aussi `summary.json`
+  et `report.md`, et ôte les nombres mesurés : relancer `--check` après.
 - `--policy <politique>` : une seule passe sous cette politique, avec son rapport d'impact (sans
   `--check`). Sert à essayer `written-rubrics` quand elle différera de `current`.
 - **Fait au lot P02** (10 décembre 2026) : `tools/reference/src/liturgy/` (jour comparable,
@@ -2368,6 +2473,7 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 | [calendrier.md](../calendrier.md) | une section par règle, avec ses références, **avant** le code ; résumé des décisions de rubriques ; performance | chaque lot du calendrier |
 | `docs/messe.md` (nouveau) | règles de la messe, avec références | P12, P13 |
 | [decisions-rubriques.md](../decisions-rubriques.md) (nouveau) | registre complet (section 7.1) : question, règles, DO, lecture, options, réglage courant, état, jours ; puis impact | P00 (création), P08, P15, et chaque réponse du propriétaire |
+| [validation-des-rubriques.md](../validation-des-rubriques.md) (nouveau) | dossier de validation pour le propriétaire : une section par entrée du registre, avec les jours touchés par chaque option ; tenu à la main (section 7.5) | P15 (création), chaque réponse du propriétaire, chaque changement du registre |
 | [fidelite.md](../fidelite.md) | comparaison liturgique : clés, nombres, écarts classés, inversions latentes | P02, P17 |
 | [modele-de-donnees.md](../modele-de-donnees.md) | schéma 2, sens élargi de `is_day_dependent` | P04, P06 |
 | [architecture.md](../architecture.md) | paquets, dépendances, contrat de données | P05, P17 |
@@ -2651,14 +2757,17 @@ l'aide de DO et dans le registre) :
 Réglé le 4 décembre 2026 (section « Décisions du propriétaire ») : politique générale (A), R1, R2, R3,
 discipline du jeûne et de l'abstinence (Q-D1), origine des numéros du Code en attendant l'édition latine.
 
-Reste :
+Reste (dossier de validation du lot P15 : [validation-des-rubriques.md](../validation-des-rubriques.md),
+une section par entrée du registre, dans l'ordre ci-dessous, avec les jours touchés par chaque option) :
 
 - **Valider, point par point, les 29 lectures écrites appliquées à titre provisoire** (état
   `provisional` du registre). D'abord les 19 réglées sur une autre option que `do` (tableau de la
-  section 7.6), avec leurs rapports d'impact (lot P15) : trois d'entre elles
-  (`ascensionVigilMassRank`, `commemorationCountLowerClasses`, `sungMassCommemorations`) ne changent
-  aucun jour de 2020-2050 en phase 2, et `dedicationFeasts` ne change que la règle citée, pas la
-  couleur (27 jours, mesuré au lot P14) ; puis les 10 où le Code dit la même chose que DO. Pour
+  section 7.6), avec leurs rapports d'impact (lot P15) : cinq d'entre elles ne changent aucun jour
+  de 2020-2050 (mesuré au lot P15 ; « trois » avant sa relecture) : `ascensionVigilMassRank`
+  (latente) et `commemorationCountLowerClasses` (jamais consultée), `sungMassCommemorations` (hors
+  phase), `commemorationOrder` et `massCommemorationLimitChoice` (consultées, options aux mêmes
+  issues) ; `dedicationFeasts` ne change que la règle citée, pas la couleur (27 jours, mesuré au lot
+  P14) ; puis les 10 où le Code dit la même chose que DO. Pour
   `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
 - **Répondre aux 33 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
   chacune une recommandation dans les notes du registre : 16 ont deux options ; 5 n'en ont qu'une

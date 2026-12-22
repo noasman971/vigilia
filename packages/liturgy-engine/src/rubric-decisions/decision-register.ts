@@ -11,8 +11,11 @@
  *
  * Politique A (propriétaire, 4 décembre 2026) : une lecture explicite est `provisional`, réglée sur
  * `writtenRubricsOption`, à valider point par point ; une lecture non explicite est `pending`, réglée sur
- * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici et dans le registre),
- * jamais plusieurs en bloc. Les exemples des tests avec la base arrivent avec les points de décision.
+ * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici, dans le registre et
+ * dans le dossier de validation ; étapes : registre, « Modifier ce registre »), jamais plusieurs en
+ * bloc. Les exemples sur de vraies dates, une fois par option, sont dans les tests
+ * avec la base (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`, lot P15) ; le champ
+ * `examples` reste vide. Dossier de validation : `docs/validation-des-rubriques.md`.
  */
 import type { RubricDecision } from './decision-types.ts';
 
@@ -449,12 +452,12 @@ export const RUBRIC_DECISIONS = [
     appliesOn: {
       kind: 'measured',
       expectedCount: 0,
-      note: 'Aucun effet mesuré sur le gagnant ; à remesurer par la comparaison.',
+      note: 'Mesuré au lot P15 : jamais consultée en 2020-2050, ni de 1583 à 4099 (politique de fidélité, office et messe) ; aucun effet sur le gagnant.',
     },
     disagreesOn: {
       kind: 'measured',
-      expectedCount: null,
-      note: 'Selon le point de décision (branche b2, exclusions de n. 112a-b) ; aucun gagnant changé (mesure de conception).',
+      expectedCount: 0,
+      note: 'Mesuré au lot P15 : 0 jour en 2020-2050 (comparaison) ; jamais consultée (branche b2, exclusions de n. 112a-b) de 1583 à 4099.',
     },
     examples: [],
     status: { state: 'pending' },
@@ -1739,7 +1742,7 @@ export const RUBRIC_DECISIONS = [
     disagreesOn: {
       kind: 'measured',
       expectedCount: 108,
-      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours ; les autres jours, les parties seules (non comparées : DO n’en a pas).',
+      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours. Les 93 autres jours, la couleur de la messe ne change pas : ses parties changent (non comparées : DO n’en a pas) et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (mesuré à la relecture de P15).',
     },
     examples: [],
     status: { state: 'provisional', option: 'office-and-mass' },

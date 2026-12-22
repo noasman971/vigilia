@@ -46,12 +46,17 @@ describe('dayColorSource : office des Rogations', () => {
 });
 
 describe('dayColorSource : parties de la messe', () => {
-  it('Rameaux : violet sous les deux options ; parties sous office-and-mass (n. 126, 128b)', () => {
+  it('Rameaux : violet sous les deux options ; parties et règle sous office-and-mass (n. 126, 128b)', () => {
     const fidelity = temporalDay('Tempora/Quad6-0', '2026-03-29', 'divinum-officium');
     expect(describeColors(fidelity)).toEqual(['violet', 'violet']);
     expect(describeTraces(fidelity)).toEqual({ office: [], mass: [['do', true]] });
     expect(describeMassParts(fidelity)).toEqual([]);
+    expect(fidelity.mass.plan.masses[0]?.color?.ruleId).toBe('color.divinum-officium-title');
     const current = temporalDay('Tempora/Quad6-0', '2026-03-29', 'current');
+    expect(current.mass.plan.masses[0]?.color).toMatchObject({
+      color: 'violet',
+      ruleId: 'color.palm-sunday',
+    });
     expect(describeMassParts(current)).toEqual([
       ['blessing-and-procession', 'red'],
       ['mass', 'violet'],
@@ -79,6 +84,10 @@ describe('dayColorSource : parties de la messe', () => {
     expect(describeTraces(fidelity)).toEqual({ office: [], mass: [['do', true]] });
     expect(describeMassParts(fidelity)).toEqual([]);
     const current = temporalDay('Tempora/Quad6-6', '2026-04-04', 'current');
+    // Règle citée : la même sous les deux options (couleur principale : easterVigilMassColor, à do).
+    for (const day of [fidelity, current]) {
+      expect(day.mass.plan.masses[0]?.color?.ruleId).toBe('color.divinum-officium-title');
+    }
     expect(describeMassParts(current)).toEqual([
       ['rites-before-mass', 'violet'],
       ['exsultet', 'white'],

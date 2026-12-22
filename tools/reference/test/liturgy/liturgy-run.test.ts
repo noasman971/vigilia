@@ -562,9 +562,10 @@ describe('variantes', () => {
     const outcome = run(setup, 'decision', { decision: { decisionId: 'fictaDecisio', option: 'do' } });
     expect(outcome.verdict).toBeNull();
     expect(existsSync(join(setup.paths.output, 'liturgy-expected-counts.measured.json'))).toBe(false);
-    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio.json'));
+    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio-do.json'));
     expect(readJson(outcome.impactPath!)).toMatchObject({
       dayCount: 1,
+      dates: ['2030-01-01'],
       unitCountsByFamily: { 'horas.winner': 1 },
     });
   });
@@ -573,7 +574,7 @@ describe('variantes', () => {
     const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
     const outcome = run(setup, 'policy', { policy: 'written-rubrics' });
     expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-policy-written-rubrics.json'));
-    expect(readJson(outcome.impactPath!)).toMatchObject({ dayCount: 0, units: [] });
+    expect(readJson(outcome.impactPath!)).toMatchObject({ dayCount: 0, dates: [], units: [] });
   });
 });
 

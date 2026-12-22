@@ -36,9 +36,11 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
   sur les 33 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
   titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
   registre. Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
-  [docs/decisions-rubriques.md](docs/decisions-rubriques.md).
-- Reste de la phase 2 : commandes `day` et `mass` en ligne de commande (lot P16), options des
-  rubriques écrites et dossier de validation (lot P15), mesure de performance (lot P17).
+  [docs/decisions-rubriques.md](docs/decisions-rubriques.md), avec le dossier de validation, point
+  par point, et l'impact mesuré de chaque option (lot P15) :
+  [docs/validation-des-rubriques.md](docs/validation-des-rubriques.md).
+- Reste de la phase 2 : commandes `day` et `mass` en ligne de commande (lot P16), mesure de
+  performance (lot P17).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.

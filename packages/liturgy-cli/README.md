@@ -4,7 +4,7 @@ Teste le moteur liturgique sans interface : jour, messe, puis office.
 
 ## État
 
-Phase 2, après les lots P13 et P14 : la commande affiche son aide. Les commandes `day` et `mass`
+Phase 2, après les lots P13 à P15 : la commande affiche son aide. Les commandes `day` et `mass`
 répondent qu'elles arrivent plus tard dans la phase 2 (code de sortie 1 ; lot P16).
 
 Le paquet porte aussi, depuis le lot P09, les tests du moteur qui ont besoin de la base
@@ -79,7 +79,11 @@ base publique `content/build/public.sqlite` (`npm run contenu:construire` à la 
   « manquant » ; jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations` ;
   les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
 - jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
-  `color.*` (`color-days.test.ts`, lot P14).
+  `color.*` (`color-days.test.ts`, lot P14) ;
+- exemples des décisions de rubriques : 34 exemples de 33 entrées de la phase 2 à deux options ou
+  plus (désaccords, affichages, entrées latentes), une fois par option, valeurs de `do` lues dans
+  l'oracle (sauf `massNumbersShown` et `coronationOnMissionSunday`) ; `lordsFeastsList`, jamais
+  consultée en 2020-2050, par un parcours à part (`rubric-decisions.test.ts`, lot P15).
 
 `npm run test:contenu` à la racine le lance avec les autres paquets. `typecheck` couvre
 `src`, `test` et `test-content`.
