@@ -2368,6 +2368,40 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
   règles et les lignes de DO.
 - `runCommandLine` reste pure : l'ouverture de la base est injectée.
 
+**Fait au lot P16** (11 décembre 2026), `packages/liturgy-cli` (`README.md` du paquet). Précisions :
+
+- `runCommandLine(args, environment)` : `environment.openEngineData(chemin | null)` rend l'instantané,
+  la lecture des textes et `close`, appelée même après une erreur. L'hôte Node (`open-engine.ts`,
+  `node:sqlite`) n'est importé que par `cli.ts`. Un chemin relatif de `--db` se lit depuis le dossier de
+  l'appelant (`INIT_CWD` de npm, sinon le dossier courant) ; la base par défaut est celle du dépôt, quel
+  que soit le dossier courant.
+- Code 3 : toute `ContentDatabaseError` (absente, illisible, autre version de schéma), même levée
+  pendant la composition. Code 2 aussi pour une messe que le jour n'a pas (`--mass-number`), connue
+  seulement après le plan, et pour une valeur d'option vide (`--db=`, `--db ""` : un chemin vide
+  désignerait le dossier courant ; relecture de P16).
+- `--json` de `mass` : `{ plan, composed }` (le `MassPlan`, puis une `ComposedMass` par messe
+  composée), car la `ComposedMass` seule ne porte ni les clés de l'Ordo ni la couleur. Les `Map` du
+  jour (tables de transfert de l'année) deviennent des objets.
+- Sans `--mass-number` : la messe que montre le plan ; toutes si le plan les laisse « au choix »
+  (`massNumbersShown`).
+- Blocs des décisions : montrés avec ou sans `--explain`, pour chaque décision du registre consultée
+  dont les options divergent ce jour-là et dont l'état n'est pas `decided` ; une application par issue
+  (office et messe réunis). Le titre d'un bloc « Décision à valider » dit le réglage courant du
+  registre, sans le dire appliqué : sous une autre politique ou avec `--rubric`, la ligne « Option
+  prise » dit l'option de ce calcul (relecture de P16). Une sortie qui cite le Code finit par la note
+  des numéros « à vérifier » (décision du propriétaire du 4 décembre 2026) : toujours pour `day`, dont
+  la ligne du tableau des préséances cite CR n. 91 ; pour `mass`, dès qu'un bloc ou l'explication le
+  cite.
+- Cas limites (section 10.3, `test-content/edge-cases.test.ts`) : chaque date du tableau, et chaque
+  jour de ses lignes « chaque année » ou comptées (301 jours, et la coquille des trois 3 février). Les
+  valeurs de DO y sont écrites sous la forme de la clé de la comparaison (`comparable-day.ts`,
+  `commemoration-key.ts` : fichiers normalisés, couleurs ramenées, mémoires sous leur identifiant), pas
+  telles que DO les écrit ; la forme de la Propagation (`PlannedMass.propagation`) n'est pas une clé de
+  l'oracle (son effet est dans les mémoires et dans `missa.propers.Oratio`). Rangs du Triduum et des
+  féries du 17 au 23 décembre, semaine `093` et `11-02oct` ont leurs propres tests (relecture de P16).
+- Pas d'option pour `popeName`, `bishopName` ni `papalCoronation` (ni le plan ni cette section ne les
+  demandent) : dette notée au `README.md` du paquet.
+
 ## 10. Tests
 
 ### 10.1 Sans base (`npm test` : ni base, ni réseau, ni Perl)

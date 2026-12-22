@@ -39,8 +39,9 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
   [docs/decisions-rubriques.md](docs/decisions-rubriques.md), avec le dossier de validation, point
   par point, et l'impact mesuré de chaque option (lot P15) :
   [docs/validation-des-rubriques.md](docs/validation-des-rubriques.md).
-- Reste de la phase 2 : commandes `day` et `mass` en ligne de commande (lot P16), mesure de
-  performance (lot P17).
+- Ligne de commande (`@vigilia/liturgy-cli`, lot P16) : `day <AAAA-MM-JJ> [--explain]` et
+  `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte.
+- Reste de la phase 2 : mesure de performance, documentation finale (lot P17).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
@@ -86,6 +87,8 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
 | `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
+| `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |
+| `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : clés de l'Ordo, propres et leurs sources (base exigée) |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go |
 
 Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
@@ -98,7 +101,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
-| `packages/liturgy-cli` | Ligne de commande de test (aide seulement) ; tests du moteur avec la base |
+| `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |

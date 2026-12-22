@@ -1,6 +1,19 @@
 /**
- * Ligne de commande de Vigilia, pour tester le moteur sans interface.
- * Phase 0 : aide seulement. Les commandes day et mass arrivent en phase 2.
+ * Ligne de commande de Vigilia, pour tester le moteur sans interface (ADR 0008, section 9).
+ * Phase 2 (lot P16) : `day` et `mass`. `runCommandLine` est pure : l'ouverture de la base est injectée
+ * (`CommandEnvironment`). L'hôte Node (`open-engine.ts`, `node:sqlite`) n'est pas exporté ici : seul
+ * `cli.ts` l'importe.
  */
-export { CLI_NAME, EXIT_CODES, renderHelp, runCommandLine } from './command-line.ts';
-export type { CommandResult } from './command-line.ts';
+export { CLI_NAME, CommandUsageError, EXIT_CODES, renderHelp, runCommandLine } from './command-line.ts';
+export type { CommandEnvironment, CommandResult, OpenedEngineData } from './command-line.ts';
+export { ENGINE_COMMAND_NAMES, parseCommandLine } from './parse-arguments.ts';
+export type {
+  CommandOptions,
+  DayCommand,
+  EngineCommandName,
+  MassCommand,
+  ParsedCommand,
+  ParseResult,
+} from './parse-arguments.ts';
+export { COMPARED_YEARS, NOT_COMPARED_LINE } from './render-common.ts';
+export { collectOpenDecisions, renderStepPhrase } from './render-explanation.ts';
