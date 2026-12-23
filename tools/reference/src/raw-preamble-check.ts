@@ -5,9 +5,9 @@
  * `do_read` (lu au commit épinglé : `web/cgi-bin/horas/horasscripts.pl`, `sub psalm` ;
  * `web/cgi-bin/missa/ordo.pl`, `sub getordinarium`). Aucun appel à `vero` ni à
  * `process_conditional_lines` n'y a été trouvé ; comment l'affichage traite leurs lignes
- * conditionnelles reste à établir (phase 2). La comparaison principale, elle, prend le préambule rendu
- * par `setupstring` (ADR 0007, section 6.3). Ce contrôle compare donc aussi notre texte au fichier tel
- * que `do_read` le lit.
+ * conditionnelles reste à établir (phase 3 pour l'ordinaire de la messe, phase 5 pour les psaumes). La
+ * comparaison principale, elle, prend le préambule rendu par `setupstring` (ADR 0007, section 6.3). Ce
+ * contrôle compare donc aussi notre texte au fichier tel que `do_read` le lit.
  */
 import type { TextDomain } from '@vigilia/content-schema';
 import type { FidelityEntry, FidelityScope } from './fidelity-comparison.ts';
