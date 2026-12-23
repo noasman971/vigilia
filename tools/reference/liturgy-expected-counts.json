@@ -4,7 +4,7 @@
     "last": "2050-12-31",
     "days": 11323,
     "masses": 11592,
-    "properSections": 162288
+    "properSections": 185472
   },
   "policies": {
     "fidelity": "divinum-officium",
@@ -17,6 +17,8 @@
     "horas.classLabel": "active",
     "horas.laudesCommemorations": "active",
     "horas.color": "active",
+    "horas.rank": "active",
+    "horas.title": "active",
     "missa.temporal": "active",
     "missa.winner": "active",
     "missa.massChoice": "active",
@@ -33,6 +35,10 @@
     "missa.lastGospel": "active",
     "missa.coronatio": "active",
     "missa.commemorations": "active",
+    "missa.color": "active",
+    "missa.rank": "active",
+    "missa.title": "active",
+    "missa.propers.Prelude": "active",
     "missa.propers.Introitus": "active",
     "missa.propers.Oratio": "active",
     "missa.propers.Lectio": "active",
@@ -43,7 +49,7 @@
     "missa.propers.Prefatio": "active",
     "missa.propers.Communio": "active",
     "missa.propers.Postcommunio": "active",
-    "missa.color": "active"
+    "missa.propers.PostMissam": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -77,6 +83,18 @@
       "classified": 0
     },
     "horas.color": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.rank": {
+      "identical": 11323,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "horas.title": {
       "identical": 11323,
       "identicalModuloBlankLines": 0,
       "different": 0,
@@ -178,6 +196,30 @@
       "different": 0,
       "classified": 0
     },
+    "missa.color": {
+      "identical": 11589,
+      "identicalModuloBlankLines": 0,
+      "different": 3,
+      "classified": 3
+    },
+    "missa.rank": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.title": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.propers.Prelude": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
     "missa.propers.Introitus": {
       "identical": 11592,
       "identicalModuloBlankLines": 0,
@@ -238,11 +280,11 @@
       "different": 0,
       "classified": 0
     },
-    "missa.color": {
-      "identical": 11589,
+    "missa.propers.PostMissam": {
+      "identical": 11592,
       "identicalModuloBlankLines": 0,
-      "different": 3,
-      "classified": 3
+      "different": 0,
+      "classified": 0
     }
   },
   "oracleConsistency": {
@@ -323,7 +365,7 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 16
+      "attributedDifferences": 18
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
@@ -363,7 +405,7 @@
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
-      "attributedDifferences": 64
+      "attributedDifferences": 80
     },
     "saturdayOfOurLadyChristmastidePreface": {
       "optionsDisagreeDays": 18,
@@ -453,37 +495,37 @@
       "missa-2048.jsonl": "sha256:cc748fdb9665ce7db7c08ffc1a6b6505c67fc0c0d63de1f05a1436ebc42944e3",
       "missa-2049.jsonl": "sha256:36eb42425875761884b86067de8dbd98b40f346d7b51a004153abe9b61e2aff4",
       "missa-2050.jsonl": "sha256:bc0220fa0cc98e763a72b8ddc9f5b1d30094ced9d24dbe8455ec1878417adf6e",
-      "propers-2020.jsonl": "sha256:3f6d34e17c9cfe212ef92ead014550cb6f3dfb4c1558931200a76c8f78a158b1",
-      "propers-2021.jsonl": "sha256:5f2ed93363f71918981c647d10a0965b9c6ee71ecb10930a9202e5b575cc9a32",
-      "propers-2022.jsonl": "sha256:3f1745b227d2a225a8750df9235d4522d2f1427065c13da889bf1123dfbd926e",
-      "propers-2023.jsonl": "sha256:4b2d6d7560249fbc0483dad1aa5e696bc1a3c4f197b8134d29a84e6a139a048b",
-      "propers-2024.jsonl": "sha256:aaca1de287d5ac18f4499b05fafca79850045b4e84f9eb1404a475370557c09d",
-      "propers-2025.jsonl": "sha256:b5964e93807d974eb5a4f172aad55b90f2e6c5f2f91b9614e47429e0f5935294",
-      "propers-2026.jsonl": "sha256:e6e57061a82745c3e09870248654f62da85f40fc61884742106b3c0759f443a6",
-      "propers-2027.jsonl": "sha256:0447b306c6264d97c88935932cb5e9a0a2fb48db9671f7219c37c9887c819664",
-      "propers-2028.jsonl": "sha256:ef33b739352ef392c8a233d1d2462e30bd316a0b21bfab7052098ff2d8fb314e",
-      "propers-2029.jsonl": "sha256:f74af32092ba3373ade64531ba8909410d2492251a1052791a823e815c156b8c",
-      "propers-2030.jsonl": "sha256:f72b9ecfe830882a230f309d91e4744ffe1cff1b4d3d364a753acdfddca9b173",
-      "propers-2031.jsonl": "sha256:77c62f06af12431c35de4c2d3fb015c06a45b5050510b06f479e51fff1a315fe",
-      "propers-2032.jsonl": "sha256:8dd25146cb6714d7d8231d45cb8254edeffdcc57ad14dc945be2110c34f4f4cd",
-      "propers-2033.jsonl": "sha256:005bfedbcd1a41f0f3dc6d8f2d58d32806c6bd9524d79fd9d54d88d7a8f6e17e",
-      "propers-2034.jsonl": "sha256:19ed6cbf7f0429662cf1fc38793e073a42c73098e0555eef5424199c77c4fe41",
-      "propers-2035.jsonl": "sha256:b3e3364173510895961533260ea33d230a9530485d1edc4d703eafc3b4e423eb",
-      "propers-2036.jsonl": "sha256:4d5c1665f3e4802679b0d4fc106afd15b59025dc21a53348ae6a91163fd2382d",
-      "propers-2037.jsonl": "sha256:4014573901e93b1aa9083b795a713f7064be69f078ea023c215dda01f6b2ac43",
-      "propers-2038.jsonl": "sha256:b33bb36401d01c2acf723fa322aea5fb59a99867f9ed75ec36b0f28af1af41a6",
-      "propers-2039.jsonl": "sha256:482765c9f7e208e4104ce2f3b16a2c4d154d341590b12b3c367318a392a068f2",
-      "propers-2040.jsonl": "sha256:4a558f24228bc6a659eb2afaea07d9acd7168d3cae1d87b6a8bbdb8aa6763998",
-      "propers-2041.jsonl": "sha256:e830809434288fb75ef7e879931b74d16cea23f538a24c8f9a0b5859ece8edc9",
-      "propers-2042.jsonl": "sha256:b13d8cf9cceba492afee8dbefdc777b98a4490d54baf12cc51d8a455b25eda3c",
-      "propers-2043.jsonl": "sha256:4d40bfeda3a85e40c89f1321be6cc98a815d6fc2beb227c11f8e343319162188",
-      "propers-2044.jsonl": "sha256:985566e3a1a3d1ecb5f12f2f1c694127deb9d8ec071a6afb1285d4534913351b",
-      "propers-2045.jsonl": "sha256:6b678b0dceb67f1c8c4515acee9dce2da7b7ec805568d0b6ac24e3161de0da1c",
-      "propers-2046.jsonl": "sha256:ad0a5fa9e0acef4a888b330c46ea947006c816f3630f9b8c47f25eabb60bc579",
-      "propers-2047.jsonl": "sha256:49c56fd0ff0c89b207cf3dfcb012f434eb954b7ae72929c783d0075553592ae9",
-      "propers-2048.jsonl": "sha256:ae4e726b08524808f336362f4865c3b1700605be027d23fe78780a01761447ef",
-      "propers-2049.jsonl": "sha256:28da4ca7e0b80a18b208c85eea75cf8dbe0d206c73606d1dc480b2a1a8cd6d33",
-      "propers-2050.jsonl": "sha256:3a77cacb6ed8ae8ef12ec2a81b66116a9a9a5f9f6ebc5cdda897fbeafc22a6f8"
+      "propers-2020.jsonl": "sha256:097313e5fd65b8473229e88c6b894a754f3c4d301f1b8e3ea23ec696c61222cc",
+      "propers-2021.jsonl": "sha256:eab1d87b4b09e021b96b2277763ee1a1421573efe1744cab20de4c12a441aaa4",
+      "propers-2022.jsonl": "sha256:0e82e6727213ef1c432fedaa123ddd695aeb69053eef84829ba6a9e97ed51af5",
+      "propers-2023.jsonl": "sha256:bfa366ecefb1497f3b5f2722644de56a1fddc69a0b188a2ad741cda94c21bd07",
+      "propers-2024.jsonl": "sha256:132a514d1533d293308bd27099921fce611a85e82383eb4a0c29b9e170b1a95e",
+      "propers-2025.jsonl": "sha256:41bee52f157e9bcde6717a74a7d9ae0951c846e162233929abd93b7bd533343a",
+      "propers-2026.jsonl": "sha256:557f31ba046cc44a02352801aa1f3f1245b75e71d0f5ff8dba32cff985305860",
+      "propers-2027.jsonl": "sha256:66b39d9df8f140f0ea967ad412357ba233b3298b1c0a93a6692c0335b65943a5",
+      "propers-2028.jsonl": "sha256:f1b78dc23bbd4be4e22b580386d37a3338a4659b8983d9f11c6b9aea285b1e6d",
+      "propers-2029.jsonl": "sha256:99c65dc1c7761169bd084b9dc8c20cdf0869bea54d27edea5769b8ed37794ac0",
+      "propers-2030.jsonl": "sha256:94b6ab9dc6da51351d0232b0da86bd3a943ec4a815a431f90b2c965626e809db",
+      "propers-2031.jsonl": "sha256:9880f345ed144a018f0af587cb28fff0a85984e213bf993c515045ee2ac2db51",
+      "propers-2032.jsonl": "sha256:19d640d0f988701fd7ca475562b418c562d82ce5360b362bd11cbb18d52255cb",
+      "propers-2033.jsonl": "sha256:b083544d6b0b6261b8073d29a899408bc2bea54facdf097548d01e81b3f4b250",
+      "propers-2034.jsonl": "sha256:34a2702b96367109aa5dcdb50e85b641185c1309a3231d48551358a279f61114",
+      "propers-2035.jsonl": "sha256:657c25a096d18976cdfc754112d564ec0c911cb0e99b54a0f375f99256a8ae94",
+      "propers-2036.jsonl": "sha256:3f469d7965fd95e84f8fca7404e2d38c027efd6cb873849b2e1d3ef333456252",
+      "propers-2037.jsonl": "sha256:363dea6d64b92e453dcf0f0813d86b903e54e26dacce35e59ae3467cbd6b6d52",
+      "propers-2038.jsonl": "sha256:ee50abf9f509b8b12adbf65311a3946fc8c720d1e1c579c8abf5809843444443",
+      "propers-2039.jsonl": "sha256:8737fdbe97acc8c8033a705d65718c4c3cfe6eff4e8e29e74c80248484835d5e",
+      "propers-2040.jsonl": "sha256:863019432b67372a5967ac2857b462d1af2196f63ba6c67fbb41249bfe237431",
+      "propers-2041.jsonl": "sha256:d9cabd7ea9d41e6631e91784873999e0bd8e70e740b7ffc78b60aeb3900791c4",
+      "propers-2042.jsonl": "sha256:399eea7502523cabed980d3aa4a232fdcc89be997ed1e823ac0b2ceffdc427a9",
+      "propers-2043.jsonl": "sha256:e8a1473baad1af5f951814d88d3dd788849a957019a9ea3caeaedb4b70bf497c",
+      "propers-2044.jsonl": "sha256:c814038768ce8ed4c08392361429be9ae271c4a47ae71645ff420bf624e427c7",
+      "propers-2045.jsonl": "sha256:d28f1fc33addcef9a0c170249b015b843817b06ec65483cd98ca42fd4a51a4f0",
+      "propers-2046.jsonl": "sha256:66e7b90929fd2a9fcf66e30b0dad24020e04c10b8d9063ec858c556e4522ef3f",
+      "propers-2047.jsonl": "sha256:46fc214c261fdebd336bf0155d935d70b944f59f125a6a3597fb2d2744533bef",
+      "propers-2048.jsonl": "sha256:0814c4d6f715c9f1fbb54353012384877f893927680816fd3f3371c1eca045e6",
+      "propers-2049.jsonl": "sha256:f5ebd694607b9ee0776bfef798d264c6ee71261227f3425bcb50632a99eb6c8a",
+      "propers-2050.jsonl": "sha256:8923f20af67287268b27b211440ee599a5edc5194511f96c5bbd9c5631eef0a7"
     }
   },
   "platformDependentDays": {},

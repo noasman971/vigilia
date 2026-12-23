@@ -59,6 +59,9 @@ async function runOracle<T>(kind: OracleOutputKind, from: string, to: string): P
   return lines;
 }
 
+/** Parties que la règle ajoute à l'Ordo : première et dernière ligne de chaque messe. */
+const ADDED_PARTS: readonly string[] = ['Prelude', 'PostMissam'];
+
 function findProper(lines: ProperLine[], date: string, massNumber: number, section: string): ProperLine {
   const line = lines.find(
     (item) => item.date === date && item.massNumber === massNumber && item.section === section,
@@ -121,8 +124,12 @@ describe('semaine sainte 2020 : branches de l’Ordo', () => {
 
   test('férie ordinaire (lundi saint) : chaque section par sa fonction, aucune branche', () => {
     const monday = propers.filter((line) => line.date === '2020-04-06');
-    expect(monday).toHaveLength(14);
-    expect(monday.filter((line) => line.source.ordoBranch !== undefined)).toEqual([]);
+    expect(monday).toHaveLength(16);
+    // Seules les deux parties que la règle peut ajouter sont hors de l'Ordo : non demandées ce jour-là.
+    expect(monday.filter((line) => line.source.ordoBranch !== undefined).map((line) => line.section)).toEqual(
+      ADDED_PARTS,
+    );
+    expect(monday.slice(1, -1).map((line) => line.source.ordoBranch)).toEqual(Array(14).fill(undefined));
     expect(findProper(propers, '2020-04-06', 1, 'UltimaEvangelium').text).not.toBeNull();
     expect(findMass(days, '2020-04-06')).toMatchObject({ isFullText: false, lastGospel: 'Initium' });
   });
@@ -162,11 +169,40 @@ describe('semaine sainte 2020 : branches de l’Ordo', () => {
         lastGospel: null,
       });
       const sections = propers.filter((line) => line.date === date);
-      expect(sections).toHaveLength(14);
-      for (const line of sections) {
+      expect(sections).toHaveLength(16);
+      for (const line of sections.filter((item) => !ADDED_PARTS.includes(item.section))) {
         expect(line.source.ordoBranch).toBe('full-text');
         expect(line.text).toBeNull();
       }
+      const prelude = findProper(propers, date, 1, 'Prelude');
+      expect(prelude.source.ordoBranch).toBeUndefined();
+      expect(prelude.text?.length ?? 0).toBeGreaterThan(40_000);
     }
+  });
+
+  test('parties ajoutées : [Prelude] et [Post Missam] du gagnant, demandées par sa règle', () => {
+    const requested = propers.filter((line) => ADDED_PARTS.includes(line.section) && line.text !== null);
+    const describeLine = (line: ProperLine) => {
+      const [item] = line.source.items;
+      return [line.date, line.massNumber, line.section, item?.branch, item?.file, item?.section];
+    };
+    expect(requested.map(describeLine)).toEqual([
+      ['2020-04-05', 1, 'Prelude', 'winner', 'Tempora/Quad6-0r', 'Prelude'],
+      ['2020-04-09', 1, 'Prelude', 'winner', 'Tempora/Quad6-4rm1', 'Prelude'],
+      ['2020-04-09', 2, 'PostMissam', 'winner', 'Tempora/Quad6-4rm2', 'Post Missam'],
+      ['2020-04-10', 1, 'Prelude', 'winner', 'Tempora/Quad6-5r', 'Prelude'],
+      ['2020-04-11', 1, 'Prelude', 'winner', 'Tempora/Quad6-6r', 'Prelude'],
+    ]);
+    // Texte du fichier : première et dernière lignes de la section, « _ » et jetons gardés.
+    for (const line of requested) {
+      const item = line.source.items[0]!;
+      const file = readFileSync(join(COPY, 'web', 'www', 'missa', 'Latin', `${item.file}.txt`), 'utf8');
+      const text = line.text ?? '';
+      expect(text, line.section).not.toMatch(/@@|is missing/u);
+      expect(file).toContain(text.split('\n')[0]);
+    }
+    expect(findProper(propers, '2020-04-11', 1, 'Prelude').text).toContain('\n&DominusVobiscum\n');
+    const others = propers.filter((line) => ADDED_PARTS.includes(line.section) && line.text === null);
+    expect(new Set(others.map((line) => line.source.ordoBranch))).toEqual(new Set(['part-not-requested']));
   });
 });

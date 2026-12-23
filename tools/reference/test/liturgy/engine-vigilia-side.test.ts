@@ -1,13 +1,17 @@
 // Côté Vigilia branché sur le moteur : clé temporal (lot P07), candidats du calendrier et traces de leurs
 // décisions (lot P09), gagnant et classe de l'office (lot P10), mémoires de Laudes et de chaque messe
 // (lot P11), plan de la messe et nombre de messes calculés par le moteur (lot P12), propres (lot P13),
-// couleur de l'office et de chaque messe (lot P14). Instantané en mémoire : ni base, ni texte liturgique
-// (titres et libellés de remplissage).
+// couleur de l'office et de chaque messe (lot P14), parties ajoutées à l'Ordo, rang et titre. Instantané
+// en mémoire : ni base, ni texte liturgique (titres et libellés de remplissage).
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
 import type { KeyFamily } from '../../src/liturgy/comparable-day.ts';
 import { createEngineVigiliaSide } from '../../src/liturgy/engine-vigilia-side.ts';
-import { collectVigiliaValues, type VigiliaSettings } from '../../src/liturgy/vigilia-side.ts';
+import {
+  collectVigiliaValues,
+  type VigiliaSettings,
+  type VigiliaSide,
+} from '../../src/liturgy/vigilia-side.ts';
 
 const DIVINUM_OFFICIUM: VigiliaSettings = { policy: 'divinum-officium', overrides: {} };
 const CURRENT: VigiliaSettings = { policy: 'current', overrides: {} };
@@ -217,7 +221,7 @@ describe('createEngineVigiliaSide', () => {
       '2026-07-07|missa:1|propers.Oratio': '$Oremus\n\nOratio ficta.\n$Per Dominum\n',
       '2026-07-07|missa:1|propers.Offertorium': '⟦manquant Sancti/07-07:Offertorium⟧\n',
     });
-    // Messe « Full text » : toutes les sections à null, comme l’oracle.
+    // Messe « Full text » : toutes les sections de l'Ordo à null, comme l’oracle.
     const fullText = createMemoryCalendarData({
       fixedEntries: [{ ...entry, sourceId: 'test' }],
       texts: [...texts, { domain: 'missa', file: 'Sancti/07-07', section: 'Rule', text: 'Full text' }],
@@ -225,6 +229,93 @@ describe('createEngineVigiliaSide', () => {
     const fullSide = createEngineVigiliaSide(fullText, createMemoryTextLookup(texts));
     const values = describeValues(collectVigiliaValues(fullSide, '2026-07-07', DIVINUM_OFFICIUM, active));
     expect(Object.values(values)).toEqual([null, null, null]);
+  });
+
+  it('rend les parties que la règle ajoute, chacune sous sa section, null sinon', () => {
+    const entry = { monthDay: '07-07', position: 0, file: 'Sancti/07-07', title: 'Titulus', rank: '3' };
+    const own = (section: string, text: string) => ({
+      domain: 'missa' as const,
+      file: 'Sancti/07-07',
+      section,
+      text,
+    });
+    const texts = [
+      own('Rank', 'Titulus;;Duplex;;3'),
+      own('Prelude', '!Rubrica\nPrima.\n_\n&Gloria'),
+      own('Post Missam', 'Ultima.'),
+    ];
+    const readParts = (rule: string) => {
+      const data = createMemoryCalendarData({
+        fixedEntries: [{ ...entry, sourceId: 'test' }],
+        texts: [{ ...own('Rank', 'Titulus;;Duplex;;3'), domain: 'horas' }, ...texts, own('Rule', rule)],
+      });
+      const side = createEngineVigiliaSide(data, createMemoryTextLookup(texts));
+      const active = new Set<KeyFamily>(['missa.propers.Prelude', 'missa.propers.PostMissam']);
+      return Object.values(
+        describeValues(collectVigiliaValues(side, '2026-07-07', DIVINUM_OFFICIUM, active)),
+      );
+    };
+    const prelude = '!Rubrica\nPrima.\n_\n&Gloria\n';
+    expect(readParts('Gloria')).toEqual([null, null]);
+    expect(readParts('Prelude')).toEqual([prelude, null]);
+    expect(readParts('Post Missam')).toEqual([null, 'Ultima.\n']);
+    expect(readParts('Full text\nPost Missam')).toEqual([prelude, null]);
+  });
+
+  it('rend le rang du jour et le titre de [Rank], office et messe', () => {
+    const entry = { monthDay: '07-07', position: 0, file: 'Sancti/07-07', title: 'Titulus', rank: '3' };
+    const data = createMemoryCalendarData({
+      fixedEntries: [{ ...entry, sourceId: 'test' }],
+      texts: (['horas', 'missa'] as const).map((domain) => ({
+        domain,
+        file: 'Sancti/07-07',
+        section: 'Rank',
+        text: `Titulus ${domain} ;;Duplex;;${domain === 'horas' ? '3' : '3.1'}`,
+      })),
+    });
+    const active = new Set<KeyFamily>(['horas.rank', 'horas.title', 'missa.rank', 'missa.title']);
+    const side = createEngineVigiliaSide(data, NO_TEXTS);
+    expect(describeValues(collectVigiliaValues(side, '2026-07-07', DIVINUM_OFFICIUM, active))).toEqual({
+      '2026-07-07|horas|rank': '3',
+      '2026-07-07|horas|title': 'Titulus horas',
+      '2026-07-07|missa:1|rank': '3.1',
+      '2026-07-07|missa:1|title': 'Titulus missa',
+    });
+    // Seconde messe du jour : son propre titre, et le rang du jour.
+    const missa = (file: string, section: string, text: string) => ({
+      domain: 'missa' as const,
+      file,
+      section,
+      text,
+    });
+    const twoMasses = createMemoryCalendarData({
+      fixedEntries: [{ ...entry, sourceId: 'test' }],
+      texts: [
+        missa('Sancti/07-07', 'Rank', 'Prima;;Duplex;;5'),
+        missa('Sancti/07-07', 'Rule', 'multiple2'),
+        missa('Sancti/07-07m2', 'Rank', 'Secunda;;Duplex;;6'),
+      ],
+    });
+    const masses = collectVigiliaValues(
+      createEngineVigiliaSide(twoMasses, NO_TEXTS),
+      '2026-07-07',
+      DIVINUM_OFFICIUM,
+      new Set<KeyFamily>(['missa.rank', 'missa.title']),
+    );
+    expect(describeValues(masses)).toEqual({
+      '2026-07-07|missa:1|rank': '5',
+      '2026-07-07|missa:1|title': 'Prima',
+      '2026-07-07|missa:2|rank': '5',
+      '2026-07-07|missa:2|title': 'Secunda',
+    });
+    // Jour sans gagnant : aucun titre.
+    const empty = collectVigiliaValues(
+      createEngineVigiliaSide(EMPTY_DATA, NO_TEXTS),
+      '2026-07-07',
+      DIVINUM_OFFICIUM,
+      new Set<KeyFamily>(['horas.title', 'missa.title']),
+    );
+    expect(Object.values(describeValues(empty))).toEqual([null, null]);
   });
 
   it('calcule la couleur de l’office et de chaque messe, avec ses décisions (lot P14)', () => {
@@ -271,8 +362,12 @@ describe('createEngineVigiliaSide', () => {
     ).toThrow(/décision inconnue/u);
   });
 
-  it('refuse une clé active que le moteur ne calcule pas encore', () => {
-    const side = createEngineVigiliaSide(EMPTY_DATA, NO_TEXTS);
+  it('refuse une clé active que le côté Vigilia ne rend pas', () => {
+    const side: VigiliaSide = {
+      ...createEngineVigiliaSide(EMPTY_DATA, NO_TEXTS),
+      computeDay: () => ({ keys: {}, appliedDecisions: [] }),
+      planMass: () => [{ massNumber: 1, keys: {}, appliedDecisions: [] }],
+    };
     expect(() => collectVigiliaValues(side, '2026-01-02', DIVINUM_OFFICIUM, new Set(['missa.rank']))).toThrow(
       /clé active non calculée/,
     );

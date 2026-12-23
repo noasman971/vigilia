@@ -319,6 +319,30 @@ describe('passe de fidélité', () => {
     );
   });
 
+  it('rang et titre : bloquants comme les autres clés, dans les deux passes', () => {
+    const plain = createFakeSide(DO_WINNERS);
+    const titles = new Map([
+      ['2030-01-01', 'divinum-officium'],
+      ['2030-01-02', 'current'],
+    ]);
+    const base = createFixtureYear().office.map((line) => [line.date, line.title] as const);
+    const read = new Map<string, string | null>(base);
+    const setup = setUp({
+      comparedKeys: ['horas.title'],
+      side: {
+        ...plain,
+        computeDay: (date, settings) => ({
+          keys: { title: titles.get(date) === settings.policy ? 'Alius' : (read.get(date) ?? null) },
+          appliedDecisions: [],
+        }),
+      },
+    });
+    expect(updateThenCheck(setup).verdict?.problems).toEqual([
+      'écart non classé (passe de fidélité) : 2030-01-01|horas|title',
+      'écart des réglages sans décision (passe current) : 2030-01-02|horas|title',
+    ]);
+  });
+
   it('compte les textes identiques aux lignes vides près (« v. Orémus. » de DO face au jeton)', () => {
     const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side: createFakeSide(DO_WINNERS) });
     const check = updateThenCheck(setup);

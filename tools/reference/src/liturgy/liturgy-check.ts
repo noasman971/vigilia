@@ -5,7 +5,7 @@
  * temporal, et raisons d'échec de `--check`. Les contrôles qui lisent le registre des décisions sont
  * dans `decision-checks.ts` (lot P08).
  */
-import { isInformativeFamily, type KeyFamily } from './comparable-day.ts';
+import type { KeyFamily } from './comparable-day.ts';
 import type { TemporalSubstitutionsCheck } from './check-temporal-substitutions.ts';
 import type { TransferTablesCounts } from './check-transfer-tables.ts';
 import {
@@ -197,9 +197,7 @@ function describeMismatches(
 }
 
 function listClassificationProblems(outcome: LiturgyClassificationOutcome): string[] {
-  const unclassified = outcome.differences.filter(
-    (item) => item.category === 'unclassified' && !isInformativeFamily(item.outcome.family),
-  );
+  const unclassified = outcome.differences.filter((item) => item.category === 'unclassified');
   return [
     ...unclassified.map((item) => `écart non classé (passe de fidélité) : ${item.outcome.unit}`),
     ...outcome.stale.map((stale) => `classement périmé (${stale.reason}) : ${stale.unit}`),
@@ -218,9 +216,7 @@ function judgeDecisions(
     last: input.expected.range.last,
     excludedDates: input.excludedDates,
   });
-  const unattributed = attributed.filter(
-    (item) => item.decisionIds.length === 0 && !isInformativeFamily(item.outcome.family),
-  );
+  const unattributed = attributed.filter((item) => item.decisionIds.length === 0);
   return {
     problems: [
       ...unattributed.map(

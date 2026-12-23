@@ -228,7 +228,9 @@ Ne jamais recopier ici un texte liturgique ni un passage du Code.
 
 ## Impact mesuré de chaque option (lot P15)
 
-Mesuré le 11 décembre 2026 sur 2020-2050 (base publique `836bc43e…`, oracle repris du cache), par
+Mesuré le 11 décembre 2026 sur 2020-2050 (base publique `836bc43e…`, oracle repris du cache), et de
+nouveau le 23 décembre 2026, les clés `horas.rank`, `horas.title`, `missa.rank`, `missa.title`,
+`missa.propers.Prelude` et `missa.propers.PostMissam` étant actives (trois lignes ont changé), par
 `npm run liturgie:comparer -- --decision <id>=<option>` : réglages courants, cette option imposée,
 face au réglage courant. Une ligne par option autre que le réglage courant, pour chaque entrée à
 point de décision et à deux options ou plus (34 entrées, 35 options). « Unités » : jour × lieu ×
@@ -256,11 +258,11 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 
 | Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
 |---|---|---|---|---|---|
-| `massPrecedenceRanks` | `office-ranks` | `do` | 1 | 16 | `missa.color` 1, `missa.commemorations` 1, `missa.commune` 1, `missa.gloria` 1, `missa.propers.Communio` 1, `missa.propers.Evangelium` 1, `missa.propers.Graduale` 1, `missa.propers.Introitus` 1, `missa.propers.Lectio` 1, `missa.propers.Offertorium` 1, `missa.propers.Oratio` 1, `missa.propers.Postcommunio` 1, `missa.propers.Secreta` 1, `missa.rankLine` 1, `missa.rule` 1, `missa.winner` 1 |
+| `massPrecedenceRanks` | `office-ranks` | `do` | 1 | 18 | `missa.color` 1, `missa.commemorations` 1, `missa.commune` 1, `missa.gloria` 1, `missa.propers.Communio` 1, `missa.propers.Evangelium` 1, `missa.propers.Graduale` 1, `missa.propers.Introitus` 1, `missa.propers.Lectio` 1, `missa.propers.Offertorium` 1, `missa.propers.Oratio` 1, `missa.propers.Postcommunio` 1, `missa.propers.Secreta` 1, `missa.rank` 1, `missa.rankLine` 1, `missa.rule` 1, `missa.title` 1, `missa.winner` 1 |
 | `holyNameSundayJanuary5Commemoration` | `do` | `commemorate` | 5 | 25 | `horas.laudesCommemorations` 5, `missa.commemorations` 5, `missa.propers.Oratio` 5, `missa.propers.Postcommunio` 5, `missa.propers.Secreta` 5 |
-| `saturdayJanuary12Office` | `saturday-office` | `do` | 4 | 64 | `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.winner` 4 |
+| `saturdayJanuary12Office` | `saturday-office` | `do` | 4 | 80 | `horas.rank` 4, `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
 | `christmasOctaveSundayCommemoration` | `do` | `octave-day` | 12 | 60 | `horas.laudesCommemorations` 12, `missa.commemorations` 12, `missa.propers.Oratio` 12, `missa.propers.Postcommunio` 12, `missa.propers.Secreta` 12 |
-| `annunciationAndJosephAfterEaster` | `do` | `joseph-first` | 4 | 64 | `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.winner` 4 |
+| `annunciationAndJosephAfterEaster` | `do` | `joseph-first` | 4 | 76 | `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
 | `lordsFeastsList` | `do` | `single-list` | 0 | 0 | — |
 | `ascensionVigilMassRank` | `feast` | `do` | 0 | 0 | — |
 | `seasonCommemoration` | `do` | `listed-season-days` | 0 | 0 | — |

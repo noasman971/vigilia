@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   KEY_FAMILIES,
   describeUnitKey,
-  isInformativeFamily,
   isTextFamily,
   readUnitKey,
   toComparableMass,
@@ -15,6 +14,8 @@ import {
 import { collectReferenceValues, compareSideValues } from '../../src/liturgy/compare-days.ts';
 import { compareProperTexts } from '../../src/liturgy/compare-propers.ts';
 import { normalizeProperText } from '../../src/liturgy/normalize-liturgy.ts';
+import { readLiturgyExpectedCounts } from '../../src/liturgy/liturgy-expected-counts.ts';
+import { LITURGY_EXPECTED_COUNTS_PATH } from '../../src/liturgy/oracle-paths.ts';
 import type { SideValues } from '../../src/liturgy/vigilia-side.ts';
 import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
 
@@ -45,15 +46,18 @@ describe('clés d’unité', () => {
     }
   });
 
-  it('compte 37 familles : 8 de l’office, 19 de la messe, 10 sections des propres', () => {
-    expect(KEY_FAMILIES).toHaveLength(37);
-    expect(KEY_FAMILIES.filter(isTextFamily)).toHaveLength(10);
-    expect(KEY_FAMILIES.filter(isInformativeFamily)).toEqual([
-      'horas.rank',
-      'horas.title',
-      'missa.rank',
-      'missa.title',
-    ]);
+  it('compte 39 familles : 8 de l’office, 19 de la messe, 12 sections des propres', () => {
+    expect(KEY_FAMILIES).toHaveLength(39);
+    const sections = KEY_FAMILIES.filter(isTextFamily);
+    expect(sections).toHaveLength(12);
+    // Parties ajoutées par la règle : avant et après les dix sections de l'Ordo.
+    expect([sections[0], sections[11]]).toEqual(['missa.propers.Prelude', 'missa.propers.PostMissam']);
+  });
+
+  it('chaque famille est comparée : aucune ne reste hors de comparedKeys', () => {
+    expect(readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).comparedKeys).toEqual(
+      Object.fromEntries(KEY_FAMILIES.map((family) => [family, 'active'])),
+    );
   });
 });
 
@@ -101,8 +105,10 @@ describe('toComparable…', () => {
     ).toBeNull();
   });
 
-  it('garde les 10 sections comparées, null compris, et ignore les autres', () => {
+  it('garde les sections comparées, null compris, et ignore les autres', () => {
     const texts = toComparableProperTexts([
+      createProperLine('2030-05-01', { section: 'Prelude', text: 'Prima.\n_\n!Rubrica\n&Gloria\n\n' }),
+      createProperLine('2030-05-01', { section: 'PostMissam', text: null }),
       createProperLine('2030-05-01', { text: 'Textus.  \n\n\n' }),
       createProperLine('2030-05-01', { section: 'Communio', text: null }),
       createProperLine('2030-05-01', { section: 'Communicantes', text: 'Alter.' }),
@@ -112,6 +118,8 @@ describe('toComparable…', () => {
       }),
     ]);
     expect(texts).toEqual({
+      Prelude: 'Prima.\n_\n!Rubrica\n&Gloria\n',
+      PostMissam: null,
       Introitus: 'Textus.\n',
       Communio: null,
       Oratio: '$Oremus\n\nTextus.\n$Qui tecum\n',

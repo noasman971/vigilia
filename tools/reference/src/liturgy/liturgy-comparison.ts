@@ -74,7 +74,7 @@ export type LiturgyComparisonResult = {
   range: {
     days: number;
     masses: number;
-    /** Sections des propres lues dans l'oracle, quatorze par messe : dix seulement sont comparées. */
+    /** Sections des propres lues dans l'oracle, seize par messe : douze seulement sont comparées. */
     properSections: number;
   };
   passes: PassResult[];

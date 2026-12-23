@@ -11,10 +11,12 @@
  * la messe (`planMass`) ; le moteur calcule lui-même les messes du jour et leurs clés (formulaire,
  * Gloria, Credo, préface, canon, renvoi, dernier Évangile, couronnement, mémoires). Les traces du jour
  * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe. Lot P13 :
- * propres de chaque messe (`composeMass`), lus dans la base comparée ; le plan du jour est gardé pour
- * la composition de ses messes (même date, mêmes réglages). Lot P14 : couleur de l'office (clé `color`)
+ * propres de chaque messe (`composeMass`), lus dans la base comparée, et parties que la règle ajoute à
+ * l'Ordo (sections `Prelude` et `PostMissam`) ; le plan du jour est gardé pour la composition de ses
+ * messes (même date, mêmes réglages). Lot P14 : couleur de l'office (clé `color`)
  * et de chaque messe (clé `color`), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le
- * rose est permis) ; leurs décisions vont dans les traces de l'office ou de la messe.
+ * rose est permis) ; leurs décisions vont dans les traces de l'office ou de la messe. Rang et titre
+ * (clés `rank` et `title`) : lus dans l'occurrence, sans autre calcul.
  */
 import type { CalendarData, TextDomain, TextLookup } from '@vigilia/content-schema';
 import {
@@ -78,9 +80,14 @@ function computeTracedDay(
   return { day: computeDayInDomain(parseCivilDate(date), domain, data, context), context };
 }
 
+/** Rang et titre : `$main::rank` écrit par Perl, titre de [Rank] sans espaces de bord (`setheadline`). */
+function describeHeadline(rank: number, rankLine: { readonly title: string } | null) {
+  return { rank: String(rank), title: rankLine?.title.trim() ?? null };
+}
+
 /**
  * Clés de l'office calculées : temporal (P07), gagnant et classe (P10), mémoires de Laudes (P11),
- * couleur (P14).
+ * couleur (P14), rang et titre.
  */
 function describeOfficeKeys(
   date: string,
@@ -95,13 +102,14 @@ function describeOfficeKeys(
     classLabel: day.liturgicalClass.label,
     laudesCommemorations: computeLaudesCommemorations(day, data, context).map((item) => item.id),
     color: formatVestmentColor(computeOfficeColor(day, context)),
+    ...describeHeadline(day.precedence.rank, day.precedence.rankLine),
   };
 }
 
-/** Clés d'une messe du plan (lots P07, P11, P12, P14). */
-function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
+/** Clés d'une messe du plan (lots P07, P11, P12, P14). Le rang est celui du jour, comme chez DO. */
+function describeMassKeys(plan: MassPlan, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
   return {
-    temporal,
+    temporal: plan.temporalKey,
     winner: mass.file,
     massChoice: mass.choice,
     rankLine: mass.rankLine?.line ?? null,
@@ -118,6 +126,7 @@ function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<M
     coronatio: mass.coronation !== null,
     commemorations: mass.commemorations.map((item) => item.id),
     color: formatVestmentColor(mass.color),
+    ...describeHeadline(plan.day.precedence.rank, mass.rankLine),
   };
 }
 
@@ -140,15 +149,16 @@ function describeEngineMasses(plan: MassPlan): VigiliaMass[] {
     const own = toTraces(mass.explanation.decisions);
     return {
       massNumber: mass.massNumber,
-      keys: describeMassKeys(plan.temporalKey, mass),
+      keys: describeMassKeys(plan, mass),
       appliedDecisions: index === 0 ? [...dayTraces, ...own] : own,
     };
   });
 }
 
 /**
- * Propres d'une messe du plan : chaque section, `null` pour toutes si la messe est « Full text » ; traces
- * des décisions de la composition (mémoires de la secrète et de la postcommunion).
+ * Propres d'une messe du plan : chaque section de l'Ordo (`null` pour toutes si la messe est « Full
+ * text »), et les deux parties que la règle ajoute, `null` quand elle ne les demande pas ; traces des
+ * décisions de la composition (mémoires de la secrète et de la postcommunion).
  */
 function composeEngineMass(
   plan: MassPlan,
@@ -165,6 +175,8 @@ function composeEngineMass(
   const result: VigiliaProperTexts = {};
   for (const section of PROPER_SECTIONS) result[section] = null;
   for (const section of composed.sections) result[section.section] = section.text;
+  result.Prelude = composed.prelude?.text ?? null;
+  result.PostMissam = composed.postMissam?.text ?? null;
   return { texts: result, appliedDecisions: toTraces(composed.explanation.decisions) };
 }
 
@@ -179,7 +191,7 @@ export function createEngineVigiliaSide(data: CalendarData, texts: TextLookup): 
   const cache: { last: PlanCache } = { last: null };
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13 ; couleur, lot P14)",
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13 ; couleur, lot P14 ; parties ajoutées à l'Ordo, rang et titre)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);

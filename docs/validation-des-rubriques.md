@@ -73,7 +73,10 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
 ## Lire les mesures
 
 Mesures du 11 décembre 2026, sur 2020-2050 (11 323 jours, 11 592 messes), base publique
-`sha256:836bc43e…`, copie de DO au commit `12159e7…`, oracle de DO repris du cache.
+`sha256:836bc43e…`, copie de DO au commit `12159e7…`, oracle de DO repris du cache. Refaites le
+23 décembre 2026, le titre et le rang (`horas.` et `missa.`) et les parties ajoutées avant et après la
+messe étant comparés aussi : seuls changent les nombres de `massPrecedenceRanks`,
+`saturdayJanuary12Office` et `annunciationAndJosephAfterEaster` (mêmes jours, plus de clés par jour).
 
 - « Jours où la règle joue » (`appliesOn`) et « jours où les options divergent » (`disagreesOn`) :
   ceux du registre. Les jours de divergence sont mesurés sur la passe de fidélité (toutes les autres
@@ -82,7 +85,7 @@ Mesures du 11 décembre 2026, sur 2020-2050 (11 323 jours, 11 592 messes), base 
   passe des réglages (politique `current`) que la comparaison attribue à l'entrée
   (`decisionDisagreements` de `tools/reference/liturgy-expected-counts.json`). L'attribution se fait
   par jour : un écart compte pour chaque entrée dont l'issue de l'option prise diffère ce jour-là de
-  celle de `do`, et pour chaque clé active. Au total : 2 237 écarts sous `current`, dont 2 234 hors de la passe de
+  celle de `do`, et pour chaque clé active. Au total : 2 255 écarts sous `current`, dont 2 252 hors de la passe de
   fidélité, tous attribués (catégorie `owner-decision`) ; les 3 autres sont classés
   (`divinum-officium-bug`, couleur du 3 février).
 - « Si `x` remplaçait le réglage courant » : rapport d'impact de
@@ -144,8 +147,8 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 
 | Entrée | Partie | Sorte | Phase | Réglage courant | État | Jours | Écarts |
 |---|---|---|---|---|---|---|---|
-| [`massPrecedenceRanks`](#massprecedenceranks) | 1.1 | `disagreement` | `2` | `office-ranks` | `provisional` | 1 | 16 |
-| [`saturdayJanuary12Office`](#saturdayjanuary12office) | 1.1 | `disagreement` | `2` | `saturday-office` | `provisional` | 4 | 64 |
+| [`massPrecedenceRanks`](#massprecedenceranks) | 1.1 | `disagreement` | `2` | `office-ranks` | `provisional` | 1 | 18 |
+| [`saturdayJanuary12Office`](#saturdayjanuary12office) | 1.1 | `disagreement` | `2` | `saturday-office` | `provisional` | 4 | 80 |
 | [`ascensionVigilMassRank`](#ascensionvigilmassrank) | 1.1 | `latent` | `2` | `feast` | `provisional` | 0 | 0 |
 | [`missionSundayCollect`](#missionsundaycollect) | 1.2 | `disagreement` | `2` | `sub-unica` | `provisional` | 31 | 97 |
 | [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | 1.2 | `disagreement` | `2` | `privileged` | `provisional` | 8 | 38 |
@@ -231,8 +234,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 1 jour : 2049-03-09.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2049-03-09.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 16.
-  - si `do` remplaçait le réglage courant : 1 jour (2049-03-09), 16 unités : missa.color 1, missa.commemorations 1, missa.commune 1, missa.gloria 1, missa.propers.Communio 1, missa.propers.Evangelium 1, missa.propers.Graduale 1, missa.propers.Introitus 1, missa.propers.Lectio 1, missa.propers.Offertorium 1, missa.propers.Oratio 1, missa.propers.Postcommunio 1, missa.propers.Secreta 1, missa.rankLine 1, missa.rule 1, missa.winner 1.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 18.
+  - si `do` remplaçait le réglage courant : 1 jour (2049-03-09), 18 unités : missa.color 1, missa.commemorations 1, missa.commune 1, missa.gloria 1, missa.propers.Communio 1, missa.propers.Evangelium 1, missa.propers.Graduale 1, missa.propers.Introitus 1, missa.propers.Lectio 1, missa.propers.Offertorium 1, missa.propers.Oratio 1, missa.propers.Postcommunio 1, missa.propers.Secreta 1, missa.rank 1, missa.rankLine 1, missa.rule 1, missa.title 1, missa.winner 1.
   - remarque sur la mesure (lot P15) : aux vigiles de l’Ascension latentes, sous les réglages courants, cette entrée décide aussi de l’issue d’`ascensionVigilMassRank` (voir « Entrées liées »).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/massPrecedenceRanks.test.ts` ; avec la base, une fois par option : 2049-03-09.
 - Notes du registre (recopiées) : Seul gagnant différent entre domaines sur 342 fichiers aux rangs différents (vérifié).
@@ -253,8 +256,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 64.
-  - si `do` remplaçait le réglage courant : 4 jours (2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12), 64 unités : horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rankLine 4, missa.rule 4, missa.winner 4.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 80.
+  - si `do` remplaçait le réglage courant : 4 jours (2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12), 80 unités : horas.rank 4, horas.title 4, horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/saturdayJanuary12Office.test.ts` ; avec la base, une fois par option : 2030-01-12.
 - Notes du registre (recopiées) : VAR n. 24 et CR n. 213 : quand le Ier dimanche après l’Épiphanie tombe le 13 janvier, le début de la Ire épître aux Corinthiens (Écriture occurrente) se lit le samedi qui précède. L’office de la Vierge le samedi est un office ordinaire (CR n. 169) ; ses deux premières leçons sont de l’Écriture occurrente (CR n. 221a) : il lit donc ce début. Les trois règles s’accordent avec n. 78. Lecture proposée, à valider par le propriétaire comme toute writtenRubricsOption.
 - Recommandation : valider `saturday-office` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -877,7 +880,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 8 jours : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02, 2046-04-03.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 8 jours : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02, 2046-04-03. Les 19 et 25 mars (jours empêchés), seul diffère le jour d'arrivée que le carnet note (transfer.transferred-away). Ajoutés le 10 décembre 2026 (relecture de P09).
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `joseph-first` remplaçait le réglage courant : 4 jours (2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03), 64 unités : horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rankLine 4, missa.rule 4, missa.winner 4.
+  - si `joseph-first` remplaçait le réglage courant : 4 jours (2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03), 76 unités : horas.title 4, horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
   - remarque sur la mesure (lot P15) : le rapport d’impact compte 4 jours (2 et 3 avril 2035 et 2046) : les 19 et 25 mars, seul le jour d’arrivée noté dans l’explication diffère.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/annunciationAndJosephAfterEaster.test.ts` ; avec la base, une fois par option : 2035-04-02.
 - Notes du registre (recopiées) : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO), ou n. 98 étendu à deux fêtes qui ne tombent pas à des jours successifs (office empêché le premier ; option joseph-first) ? Recommandation : do. N. 96a vise ce cas à la lettre ; n. 98 ne s'y appliquerait que par extension ; DO suit n. 96a. Une recommandation ne tranche rien : readingIsExplicit, writtenRubricsOption, réglage et état ne changent que sur sa réponse. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu. Corrigé le même jour (seconde relecture) : n. 98 était rendu comme s'il visait toute fête transférée à des jours successifs ; il vise des fêtes qui tombent à des jours successifs.
