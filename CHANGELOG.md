@@ -323,6 +323,8 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 
 ### Corrigé
 
+- **Sécurité des dépendances** : `plist` corrigé (5.2.2) imposé à `simple-plist`, outil iOS d’Expo, pour l’alerte
+  GHSA-rwwr-mcmf-whxp qui faisait échouer la CI (`npm audit`). Rien n’entre dans le code de l’app.
 - Gloria et Credo d'une messe « Full text » (vendredi et samedi saints, 62 messes en 2020-2050) : `mass` disait
   « Gloria : non », et `--explain` « Gloria omis », même à la Vigile pascale, où le Code le prescrit (CR
   n. 431c) et où le texte de `[Prelude]` le contient. Divinum Officium calcule cette réponse, puis la jette

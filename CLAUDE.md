@@ -400,6 +400,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   comme « promisor remote ». `git ls-files --eol`, `git show`, `git log -p`… y téléchargent les fichiers
   absents sans prévenir (vu pendant une relecture : 43 petits paquets). Toujours `git --no-lazy-fetch`
   (ou `GIT_NO_LAZY_FETCH=1`) dans ce dossier ; le code le fait déjà.
+- **Alerte `npm audit` sur `plist`** (GHSA-rwwr-mcmf-whxp, « high », vue à la PR 3 de la phase 2) : `simple-plist`
+  1.3.1 (outils iOS d’Expo, par `xcode`) demande `plist` ^3, sans version corrigée. `package.json` impose
+  `plist` ^5.2.2 à ce seul paquet (`overrides`). Effet mesuré : une valeur `<data>` relue est un `Uint8Array`, plus un
+  `Buffer`. À ôter quand `simple-plist` suivra. npm n’applique un `overrides` ajouté après coup qu’avec
+  `npm update plist`, pas avec `npm install`.
 - **React en double** : les « peer dependencies » d'`expo-router` (`react-dom`, gesture-handler,
   reanimated, worklets) doivent être déclarées dans `apps/mobile/package.json` aux versions du SDK, sinon
   npm installe un second React. Après tout ajout : `npx expo install <paquet>`, puis `npx expo-doctor`.
