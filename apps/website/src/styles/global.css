@@ -1,0 +1,661 @@
+/* Mise en page. Couleurs, polices, tailles et espacements : tokens.css. */
+
+/* Couleur du jour. --c : fond de la lettrine ; --l : sa lettre ; --a : le mot de la couleur */
+[data-color] {
+  --l: var(--paper);
+  --a: var(--c);
+}
+[data-color='violet'] {
+  --c: var(--violet);
+}
+[data-color='red'] {
+  --c: var(--red);
+}
+[data-color='green'] {
+  --c: var(--green);
+}
+[data-color='rose'] {
+  --c: var(--rose);
+}
+[data-color='white'] {
+  --c: var(--white);
+  --l: var(--on-white);
+  --a: var(--ink);
+}
+[data-color='black'] {
+  --c: var(--black);
+  --l: var(--on-black);
+  --a: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body) / var(--line-height) var(--serif);
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2 {
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+sup {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: 0.45em;
+}
+section {
+  padding-block: var(--space-section);
+}
+
+/* Sans JavaScript, les blocs qui en dépendent n'apparaissent pas ; avec lui, les explications non plus */
+html:not(.js) .needs-js,
+.js .without-js {
+  display: none;
+}
+
+.small-caps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+}
+.skip {
+  position: absolute;
+  left: -99rem;
+}
+.skip:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+  background: var(--paper);
+  padding: var(--space-2) var(--space-3);
+  z-index: 5;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Groupe gardé sur une ligne, sauf s'il est plus large que la colonne */
+.unbroken {
+  display: inline-block;
+}
+.target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  min-width: var(--target);
+}
+.column {
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.heading {
+  text-align: center;
+  font-size: var(--text-heading);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--gap-menu);
+}
+.menu a {
+  text-decoration: none;
+  font-size: var(--text-menu);
+}
+.menu a:hover,
+.menu [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.diamond {
+  display: inline-block;
+  width: 0.68rem;
+  height: 0.68rem;
+  transform: rotate(45deg);
+  background: var(--c);
+  border: 1px solid var(--ink);
+}
+
+/* Un jour : lettrine à sa couleur, titre, classe et couleur */
+.day {
+  display: flow-root;
+  text-align: left;
+}
+.day .title {
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.day .title::first-letter {
+  float: left;
+  font-size: var(--initial);
+  line-height: 1;
+  color: var(--l);
+  background: var(--c);
+  padding: 0.2em 0.2em 0;
+  margin: 0.05em 0.16em 0.04em 0;
+  border: 1px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 4px var(--c),
+    inset 0 0 0 5px var(--l);
+}
+.day .facts b {
+  font-weight: 400;
+  color: var(--a);
+}
+.day .open-rubrics {
+  font-style: italic;
+}
+
+/* Accueil : page de titre, filet gras et filet maigre */
+.leaf {
+  margin: var(--leaf-margin);
+  border: 3px solid var(--ink);
+  padding: 4px;
+}
+.leaf > div {
+  border: 1px solid var(--ink);
+  padding: var(--leaf-padding);
+}
+.name {
+  text-align: center;
+  font-size: var(--text-name);
+  line-height: 1;
+  letter-spacing: 0.09em;
+  margin-right: -0.09em;
+  text-transform: uppercase;
+  padding-top: 0.12em;
+}
+.subtitle {
+  text-align: center;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  margin-top: var(--space-1);
+}
+.triptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--width-plate) minmax(0, 1fr);
+  gap: 3.25rem;
+  align-items: center;
+  margin-top: var(--space-4);
+}
+.triptych .date {
+  font-size: var(--text-menu);
+  line-height: 1.35;
+  margin-bottom: var(--space-2);
+  text-wrap: balance;
+}
+.triptych .day {
+  --initial: var(--initial-home);
+}
+.triptych .title {
+  font-size: var(--text-title-home);
+}
+.triptych .facts {
+  margin-top: var(--space-2);
+  clear: left;
+}
+.plate {
+  border: 1px solid var(--ink);
+  padding: 0.5rem;
+  aspect-ratio: 2/3;
+  display: grid;
+}
+.plate svg {
+  opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  display: block;
+  grid-area: 1/1;
+}
+.plate figcaption {
+  grid-area: 1/1;
+  place-self: center;
+  text-align: center;
+  font-size: var(--text-note);
+  line-height: 1.35;
+  max-width: 9.5rem;
+}
+.introduction p + p {
+  margin-top: var(--space-2);
+}
+.contents {
+  max-width: var(--width-table);
+  margin: var(--space-6) auto 0;
+  font-size: var(--text-table);
+  line-height: 1.4;
+}
+.contents div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: 0.6rem;
+}
+.contents div::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 2px dotted var(--rule);
+  transform: translateY(-0.25em);
+}
+.contents dt {
+  flex: none;
+}
+.contents dd {
+  order: 2;
+  text-align: right;
+  color: var(--soft);
+  font-style: italic;
+}
+.promises {
+  background: var(--night);
+  color: var(--night-ink);
+  text-align: center;
+  border-block: 1px solid var(--rule);
+}
+.promises dl {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 36rem;
+}
+.promises dt {
+  font-size: var(--text-promise);
+  line-height: 1.1;
+}
+.promises dd {
+  color: var(--night-soft);
+  margin-top: var(--space-1);
+}
+.feasts {
+  max-width: var(--width-table);
+  margin: var(--space-6) auto 0;
+}
+.feasts li {
+  display: grid;
+  grid-template-columns: 1.25rem 9.5rem minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-items: baseline;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+.feasts li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.feasts .title {
+  font-size: var(--text-feast);
+  line-height: 1.25;
+}
+.feasts .facts {
+  grid-column: 3;
+  color: var(--soft);
+}
+.centered {
+  text-align: center;
+  margin-top: var(--space-5);
+}
+
+/* Calendrier : le jour choisi */
+.calendar-header {
+  padding-top: var(--space-3);
+}
+.brand {
+  text-align: center;
+}
+.brand a {
+  font-size: var(--text-brand);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-right: -0.12em;
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-steps);
+  margin-top: var(--space-3);
+}
+.steps button,
+.month-nav button {
+  flex: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0 var(--space-2);
+}
+.steps button:hover,
+.month-nav button:hover {
+  background: var(--wash);
+}
+.steps .today {
+  border-block: 1px solid var(--ink);
+  padding: 0 var(--gap-steps);
+}
+button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+.arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.chosen {
+  max-width: var(--width-day);
+  margin: var(--space-5) auto 0;
+}
+.chosen .date {
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--text-date);
+  margin-bottom: var(--space-4);
+}
+.chosen .day {
+  --initial: var(--initial-day);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 9.75rem;
+}
+.chosen .title {
+  font-size: var(--text-title-day);
+}
+.chosen .facts {
+  font-size: var(--text-facts);
+  margin-top: 0.6rem;
+}
+.limits {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+/* Calendrier : le mois */
+.month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-month);
+  border-top: 3px solid var(--ink);
+  padding-top: 3px;
+}
+.month-title {
+  font-size: var(--text-month);
+  line-height: 1.2;
+  text-align: center;
+}
+.month-block {
+  border-top: 1px solid var(--ink);
+  margin-top: var(--space-1);
+  padding: 0;
+}
+html:not(.js) .month-block {
+  margin-top: var(--space-6);
+}
+.js .month-block:not(.is-shown),
+.js .month-block .month-title {
+  display: none;
+}
+.weekdays,
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekdays {
+  text-align: center;
+  color: var(--soft);
+  padding-block: var(--space-1);
+}
+.month {
+  padding: 0 1px 1px 0;
+}
+.month li {
+  border: 1px solid var(--rule);
+  margin: 0 -1px -1px 0;
+  min-width: 0;
+}
+.month li:first-child {
+  grid-column-start: var(--first-column);
+}
+.month a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 9rem;
+  padding: 0.6rem 0.65rem 0.7rem;
+  text-decoration: none;
+  line-height: 1.22;
+}
+.month a:hover {
+  background: var(--wash);
+}
+.month a:focus-visible {
+  outline-offset: -4px;
+}
+.month [aria-current] {
+  background: var(--wash);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.month .number {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--text-cell-number);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.month .weekday {
+  display: none;
+}
+.month .is-today .number::after {
+  content: 'aujourd’hui';
+  font-size: var(--text-small);
+  font-style: italic;
+  margin-left: auto;
+}
+.month .text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.month .title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-size: var(--text-cell-other);
+}
+.month [data-class='1'] .title {
+  font-size: var(--text-cell-first);
+}
+.month [data-class='2'] .title {
+  font-size: var(--text-cell-second);
+}
+.month .open-rubrics {
+  font-style: italic;
+  font-size: var(--text-tiny);
+  margin-top: var(--space-1);
+}
+.month .facts {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--text-cell-note);
+  color: var(--soft);
+}
+.about {
+  max-width: var(--width-text);
+  margin: 0 auto;
+}
+.about .heading {
+  margin-bottom: var(--space-5);
+}
+.about p + p {
+  margin-top: var(--space-3);
+}
+.about .drop-cap::first-letter {
+  float: left;
+  font-size: 3.5em;
+  line-height: 0.8;
+  padding: 0.09em 0.1em 0 0;
+}
+
+footer {
+  text-align: center;
+  padding: var(--space-6) var(--gutter) 4rem;
+  border-top: 1px solid var(--rule);
+}
+.colophon {
+  margin: var(--space-4) auto 0;
+  color: var(--soft);
+  line-height: 1.5;
+}
+.colophon span {
+  display: block;
+}
+
+@media (max-width: 64rem) {
+  .triptych {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem var(--space-6);
+  }
+  .triptych .today {
+    grid-column: 1/-1;
+    justify-self: center;
+    max-width: 34rem;
+  }
+  .month {
+    display: block;
+    padding: 0;
+  }
+  .weekdays {
+    display: none;
+  }
+  .month li {
+    border-width: 0 0 1px;
+    margin: 0;
+  }
+  .month a {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+    min-height: 0;
+    padding: 0.85rem var(--space-2);
+  }
+  .month .number {
+    flex: 0 0 5.5rem;
+    flex-wrap: wrap;
+    gap: 0 0.45rem;
+    margin: 0;
+  }
+  .month .is-today .number::after {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .month .weekday {
+    display: inline;
+    font-size: var(--text-note);
+    color: var(--soft);
+  }
+  .month .text {
+    flex: 1 1 9rem;
+  }
+  .month .facts {
+    margin: 0;
+    padding-top: 0.1rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .triptych {
+    display: block;
+  }
+  .triptych .date,
+  .introduction {
+    text-align: center;
+  }
+  .plate {
+    max-width: 19rem;
+    margin: 2.5rem auto;
+  }
+  .contents div {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+  .contents div::before {
+    display: none;
+  }
+  .contents dd {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .feasts li {
+    grid-template-columns: 1.1rem minmax(0, 1fr);
+  }
+  .feasts .title,
+  .feasts .facts {
+    grid-column: 2;
+  }
+  .chosen {
+    margin-top: var(--space-4);
+  }
+  .chosen .day {
+    min-height: 0;
+  }
+  .month-nav {
+    gap: 0.25rem;
+  }
+  .month-nav button {
+    /* En pixels : la flèche ne prend pas plus de place quand le texte grandit */
+    min-width: 44px;
+    padding: 0;
+  }
+  .month a {
+    padding-inline: 0;
+  }
+  .month [aria-current] {
+    padding-inline: 0.6rem;
+  }
+}

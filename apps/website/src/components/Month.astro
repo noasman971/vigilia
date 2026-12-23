@@ -1,0 +1,47 @@
+---
+// Un mois entier, écrit dans la page : il se lit aussi sans JavaScript.
+import RichText from './RichText.astro';
+import type { CalendarMonth } from '../calendar/calendar-day.ts';
+import {
+  describeClass,
+  describeColor,
+  describeDayOfMonth,
+  describeFullDate,
+  describeMonth,
+  OPEN_RUBRICS_LABEL,
+  toPlainText,
+  WEEKDAYS,
+} from '../calendar/wording.ts';
+
+interface Props {
+  month: CalendarMonth;
+}
+const { key, days } = Astro.props.month;
+const firstColumn = (days[0]?.weekday ?? 0) + 1;
+---
+
+<section class="month-block" data-month={key} aria-labelledby={`mois-${key}`}>
+  <h2 class="month-title" id={`mois-${key}`}>{describeMonth(key)}</h2>
+  <div class="weekdays small-caps" aria-hidden="true">{WEEKDAYS.map((name) => <span>{name}</span>)}</div>
+  <ol class="month" style={`--first-column:${firstColumn}`}>
+    {
+      days.map((day) => (
+        <li id={`j${day.date}`}>
+          <a href={`#j${day.date}`} data-date={day.date} data-class={day.classNumber} data-color={day.color}>
+            <span class="number">
+              <span class="diamond" aria-hidden="true" />
+              <span class="weekday" aria-hidden="true">{WEEKDAYS[day.weekday].slice(0, 3)}.</span>
+              <span aria-hidden="true"><RichText parts={describeDayOfMonth(day.date)} /></span>
+              <span class="visually-hidden">{toPlainText(describeFullDate(day))} : </span>
+            </span>
+            <span class="text">
+              <span class="title" lang="la">{day.title}</span>
+              {day.hasOpenRubrics && <span class="open-rubrics">{OPEN_RUBRICS_LABEL}</span>}
+              <span class="facts"><RichText parts={[...describeClass(day.classNumber), `, ${describeColor(day)}`]} /></span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>

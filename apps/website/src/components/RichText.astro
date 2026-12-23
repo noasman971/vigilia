@@ -1,0 +1,10 @@
+---
+// Texte avec lettres supérieures : « 1er », « 2e classe ».
+import type { TextPart } from '../calendar/wording.ts';
+
+interface Props {
+  parts: readonly TextPart[];
+}
+---
+
+{Astro.props.parts.map((part) => (typeof part === 'string' ? part : <sup>{part.superscript}</sup>))}
