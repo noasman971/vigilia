@@ -2191,7 +2191,7 @@ export const RUBRIC_DECISIONS = [
     appliesOn: {
       kind: 'measured',
       expectedCount: 889,
-      note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title, informatives ; 276 jours chacune, ceux dont le titre porte la semaine).",
+      note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine).",
     },
     disagreesOn: null,
     examples: [],

@@ -776,9 +776,9 @@ my ($PART_START, $PART_END) = ('@@PART:', '@@END@@');
 # crochets, évalués juste avant par read_ordo_hooks, ne changent pas $rule) et print_content garde le
 # script au lieu de l'afficher. Les deux sections du gagnant portent une marque de début et une de fin :
 # ordo les coupe sur « _ », et les morceaux remis bout à bout redonnent le texte exact. À appeler avant
-# les fonctions « & » : prefatio et oratio ajoutent des lignes à $rule (propers.pl, l. 340, 347, 1101),
-# qu'ordo ne voit pas. Rend un hachage : nom de la section → texte brut (chaîne vide si le gagnant ne l'a
-# pas), sans les parties que la règle ne demande pas.
+# les fonctions « & » : prefatio ajoute une ligne à $rule (propers.pl, l. 1101), qu'ordo ne voit pas (les
+# suffrages d'oratio, l. 340 et 347, sont hors de 1960 : elle rend l. 336-339). Rend un hachage : nom de la
+# section → texte brut (chaîne vide si le gagnant ne l'a pas), sans les parties que la règle ne demande pas.
 sub read_added_parts {
   my ($hooks) = @_;
   my $script;

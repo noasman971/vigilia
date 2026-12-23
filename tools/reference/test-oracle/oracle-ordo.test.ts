@@ -62,6 +62,16 @@ async function runOracle<T>(kind: OracleOutputKind, from: string, to: string): P
 /** Parties que la règle ajoute à l'Ordo : première et dernière ligne de chaque messe. */
 const ADDED_PARTS: readonly string[] = ['Prelude', 'PostMissam'];
 
+/** Lignes non vides d'une section d'un fichier de la messe, lues dans la copie. */
+function readFileSectionLines(file: string, section: string): string[] {
+  const content = readFileSync(join(COPY, 'web', 'www', 'missa', 'Latin', `${file}.txt`), 'utf8');
+  const lines = content.split(/\r?\n/u);
+  const start = lines.indexOf(`[${section}]`) + 1;
+  if (start === 0) throw new Error(`${file} [${section}] absente de la copie.`);
+  const length = lines.slice(start).findIndex((line) => line.startsWith('['));
+  return lines.slice(start, length < 0 ? undefined : start + length).filter((line) => line.trim() !== '');
+}
+
 function findProper(lines: ProperLine[], date: string, massNumber: number, section: string): ProperLine {
   const line = lines.find(
     (item) => item.date === date && item.massNumber === massNumber && item.section === section,
@@ -193,13 +203,15 @@ describe('semaine sainte 2020 : branches de l’Ordo', () => {
       ['2020-04-10', 1, 'Prelude', 'winner', 'Tempora/Quad6-5r', 'Prelude'],
       ['2020-04-11', 1, 'Prelude', 'winner', 'Tempora/Quad6-6r', 'Prelude'],
     ]);
-    // Texte du fichier : première et dernière lignes de la section, « _ » et jetons gardés.
+    // Texte entier : première et dernière lignes de la section du fichier (au milieu, des conditions ôtent
+    // des lignes) ; « _ » et jetons gardés.
     for (const line of requested) {
-      const item = line.source.items[0]!;
-      const file = readFileSync(join(COPY, 'web', 'www', 'missa', 'Latin', `${item.file}.txt`), 'utf8');
+      const { file, section } = line.source.items[0]!;
       const text = line.text ?? '';
       expect(text, line.section).not.toMatch(/@@|is missing/u);
-      expect(file).toContain(text.split('\n')[0]);
+      const lines = text.split('\n').filter((candidate) => candidate.trim() !== '');
+      const expected = readFileSectionLines(file!, section);
+      expect([lines[0], lines.at(-1)], `${file} [${section}]`).toEqual([expected[0], expected.at(-1)]);
     }
     expect(findProper(propers, '2020-04-11', 1, 'Prelude').text).toContain('\n&DominusVobiscum\n');
     const others = propers.filter((line) => ADDED_PARTS.includes(line.section) && line.text === null);

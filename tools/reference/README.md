@@ -212,7 +212,7 @@ Branches de l'Ordo qui changent ce qui est affiché (champ `source.ordoBranch` d
 |---|---|---|---|
 | Règle « Communicantes » (Jeudi saint, messe 2) | `specials`, l. 43-48 : la section `[Communicantes]` du gagnant remplace `&communicantes`, jusqu'à la consécration ; `&hancigitur` n'est pas appelé | `communicantes` et `hancIgitur` : `winner:Communicantes` | `Communicantes` : texte de cette section (`winner-communicantes`) ; `HancIgitur` : texte `null` (`inside-winner-communicantes`) |
 | `CheckUltimaEv` vrai (Rameaux, Jeudi saint messe 2, Noël messe 3) | bloc « !*&CheckUltimaEv » sauté, `Ultimaev` non appelé | `lastGospel` : `null` | `UltimaEvangelium` : texte `null` (`skipped-by-check-ultima-ev`) |
-| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » | `isFullText` : vrai ; commémoraisons vides ; `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections de l'Ordo et `PostMissam` : texte `null` (`full-text`) ; `Prelude` : le texte de `[Prelude]` |
+| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » | `isFullText` : vrai ; commémoraisons vides ; `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections de l'Ordo : texte `null` (`full-text`) ; `PostMissam` : `null` (`part-not-requested`) ; `Prelude` : le texte de `[Prelude]` |
 | Règles « Prelude » (`Quad6-0r`, `Quad6-4rm1`, `Quadp3-3`, `Sancti/02-02`, `02-02-quadp`) et « Post Missam » (`Quad6-4rm2`) | `ordo`, l. 41-66 : la section du gagnant est mise avant ou après l'Ordo | — | `Prelude`, `PostMissam` : le texte de la section ; `null` (`part-not-requested`) quand la règle ne la demande pas |
 
 `Prelude` et `PostMissam` viennent d'`ordo` lui-même, appelé avec un Ordo d'une ligne : ce qu'il met
@@ -380,10 +380,10 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    algorithme, écrit deux fois : ce contrôle vérifie que la table égale la copie, pas que la lecture
    est fidèle à Divinum Officium (`test:oracle` le teste).
 3. **Jour comparable** (`comparable-day.ts`, `normalize-liturgy.ts`, `commemoration-key.ts`) : les
-   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 37 familles de
-   clés : `horas.<clé>` (8), `missa.<clé>` (19), `missa.propers.<section>` (10). Les quatre clés du
-   formulaire de la messe (`massChoice`, `rankLine`, `rule`, `commune` ; commun sans « .txt ») sont
-   venues à la relecture de P12. Unité :
+   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 39 familles de
+   clés : `horas.<clé>` (8), `missa.<clé>` (19), `missa.propers.<section>` (12 : les dix de l'Ordo,
+   `Prelude`, `PostMissam`). Les quatre clés du formulaire de la messe (`massChoice`, `rankLine`,
+   `rule`, `commune` ; commun sans « .txt ») sont venues à la relecture de P12. Unité :
    `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
 4. **Côté Vigilia** (`vigilia-side.ts`) : une interface (`computeDay`, `planMass`, `composeMass`,
    avec les réglages : politique et options imposées). Au lot P02, l'adaptateur d'amorçage ne rend

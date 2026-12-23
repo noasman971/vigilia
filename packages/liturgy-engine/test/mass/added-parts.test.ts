@@ -32,14 +32,27 @@ function feast(
   };
 }
 
+const SECOND_FILE = 'Sancti/07-07m2';
+
+/** Fête à deux messes : [Prelude] à la première, [Post Missam] à la seconde. */
+const twoMasses = () =>
+  feast('multiple2\nPrelude', { Prelude: 'Textus primæ' }, [
+    ...officeHeaders(SECOND_FILE, 'S. Ficti;;Duplex;;3', 'Post Missam'),
+    ...missaSections(SECOND_FILE, { 'Post Missam': 'Textus secundæ' }),
+  ]);
+
 const ownSource = (section: string) => ({ domain: 'missa', file: FILE, section, variantCondition: '' });
 
-/** Règles notées au plan de la messe 1, parties ajoutées seulement. */
-function listPartRules(composed: ReturnType<typeof composeTestMass>): string[] {
-  const parts = ['mass.full-text', 'mass.prelude', 'mass.post-missam'];
-  const steps = composed.plan.masses[0]!.explanation.steps;
-  return steps.map((step) => step.ruleId).filter((ruleId) => parts.includes(ruleId));
+const PART_RULES = ['mass.full-text', 'mass.prelude', 'mass.post-missam'];
+
+/** Étapes notées au plan pour les parties ajoutées d'une messe (la première par défaut). */
+function listPartSteps(composed: ReturnType<typeof composeTestMass>, massNumber = 1) {
+  const mass = composed.plan.masses.find((candidate) => candidate.massNumber === massNumber)!;
+  return mass.explanation.steps.filter((step) => PART_RULES.includes(step.ruleId));
 }
+
+const listPartRules = (composed: ReturnType<typeof composeTestMass>) =>
+  listPartSteps(composed).map((step) => step.ruleId);
 
 describe('listAddedParts : règle du formulaire', () => {
   it.each([
@@ -78,11 +91,20 @@ describe('plan : parties annoncées et expliquées', () => {
   });
 
   it('chaque étape nomme la messe et son formulaire', () => {
-    const steps = composeTestMass(DATE, feast('Prelude\nPost Missam')).plan.masses[0]!.explanation.steps;
-    const own = steps.filter((step) => step.ruleId === 'mass.prelude' || step.ruleId === 'mass.post-missam');
-    expect(own.map((step) => step.parameters)).toEqual([
+    const steps = listPartSteps(composeTestMass(DATE, feast('Prelude\nPost Missam')));
+    expect(steps.map((step) => step.parameters)).toEqual([
       { mass: 1, file: FILE },
       { mass: 1, file: FILE },
+    ]);
+  });
+
+  it('messe 2 : son numéro et son formulaire, comme le Jeudi saint', () => {
+    const composed = composeTestMass(DATE, twoMasses(), {}, 2);
+    expect(listPartSteps(composed).map((step) => [step.ruleId, step.parameters])).toEqual([
+      ['mass.prelude', { mass: 1, file: FILE }],
+    ]);
+    expect(listPartSteps(composed, 2).map((step) => [step.ruleId, step.parameters])).toEqual([
+      ['mass.post-missam', { mass: 2, file: SECOND_FILE }],
     ]);
   });
 });
@@ -178,18 +200,13 @@ describe('composeMass : texte et sources des parties ajoutées', () => {
   });
 
   it('chaque messe du jour a ses parties : celles de sa propre règle', () => {
-    const second = 'Sancti/07-07m2';
-    const input = feast('multiple2\nPrelude', { Prelude: 'Textus primæ' }, [
-      ...officeHeaders(second, 'S. Ficti;;Duplex;;3', 'Post Missam'),
-      ...missaSections(second, { 'Post Missam': 'Textus secundæ' }),
-    ]);
     const read = (massNumber: number) => {
-      const { mass } = composeTestMass(DATE, input, {}, massNumber);
+      const { mass } = composeTestMass(DATE, twoMasses(), {}, massNumber);
       return [mass.file, mass.prelude?.text ?? null, mass.postMissam?.text ?? null];
     };
     const first = read(1);
     const other = read(2);
     expect([first[1], first[2]]).toEqual(['Textus primæ\n\n', null]);
-    expect(other).toEqual([second, null, 'Textus secundæ\n\n']);
+    expect(other).toEqual([SECOND_FILE, null, 'Textus secundæ\n\n']);
   });
 });

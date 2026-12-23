@@ -301,7 +301,7 @@ describe('mass', () => {
     );
     expect(result.stdout).not.toContain('Parties ajoutées : ');
     expect(result.stdout).toContain(
-      'Messe 1 : règle « Full text », seule la section [Prelude] de Tempora/Quad6-5 est rendue',
+      'Messe 1 : règle « Full text », seule la section [Prelude] de Tempora/Quad6-5 est rendue, à la place de l’Ordo.',
     );
     expect(result.stdout).toContain('Explication (jour de la messe) :');
     expect(result.stdout).toContain('Explication (messe 1) :');
@@ -328,8 +328,12 @@ describe('mass', () => {
     expect(result.stdout).toContain(
       '\n[Post Missam]\nSources : aucune\n⟦manquant Tempora/Quad6-0:Post Missam⟧\n',
     );
-    expect(result.stdout).toContain('règle « Prelude », section [Prelude] de Tempora/Quad6-0 rendue avant');
-    expect(result.stdout).toContain('règle « Post Missam », section [Post Missam] de Tempora/Quad6-0 rendue');
+    expect(result.stdout).toContain(
+      'Messe 1 : règle « Prelude », section [Prelude] de Tempora/Quad6-0 rendue avant l’Ordo.',
+    );
+    expect(result.stdout).toContain(
+      'Messe 1 : règle « Post Missam », section [Post Missam] de Tempora/Quad6-0 rendue après l’Ordo.',
+    );
   });
 
   test('parties ajoutées, --structure et --json : sources sans les textes', () => {

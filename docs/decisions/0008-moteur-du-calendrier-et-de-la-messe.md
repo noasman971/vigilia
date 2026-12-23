@@ -1429,8 +1429,10 @@ complétude l'a relevé.
   et `ComposedMass.postMissam` portent chacune sa section, son texte et ses sources, ou `null`.
 - Champs à part, et non deux sections de plus dans `PROPER_SECTIONS` : ce ne sont pas des propres de
   l'Ordo, `ordo` les ajoute après `specials`, et l'app les montrera autrement.
-- Texte rendu tel quel : `ordo` prend la section sans `getitem` ni `specials` ; ses jetons et « N.p »
-  (Te igitur de la Vigile pascale) y restent, comme à l'affichage de DO.
+- Texte rendu tel quel : `ordo` prend la section sans `getitem` ni `specials` ; ses jetons, « N.p » et
+  « N.b » (Te igitur de la Vigile pascale) y restent, comme à l'affichage de DO. Y restent aussi les
+  marques `wait<n>` et l'accent grave, que DO ôte à l'affichage (`webdia.pl`, `setcell`), et trois
+  entités HTML : à traiter en phase 3 ([messe.md](../messe.md)).
 - Section demandée et absente : marque `⟦manquant …⟧`, sans source. DO n'afficherait rien. Aucun cas en
   2020-2050.
 - Règles de l'explication : `mass.prelude`, `mass.post-missam` ; `mass.full-text` dit maintenant ce qui

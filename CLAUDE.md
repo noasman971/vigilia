@@ -618,8 +618,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Messe (lot P13) : 273 sections identiques à DO aux lignes vides près (fin de fichier, voir « Pièges ») ;
   oraison pour plusieurs papes (`Oratio91`) absente de `Commune/C4b`, non testée ; canon (« N.p »,
   « N.b » d'`Ordo/Ordo.txt`) composé en phase 3. Parties ajoutées : rendues telles que la base les
-  donne ; « N.p » du Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) y reste, comme chez DO ; leur
-  mise en page et ce nom sont une affaire d'affichage (phase 3).
+  donne. À faire à l'affichage (phase 3 ; `docs/messe.md`) : leur mise en page ; « N.p » et « N.b » du Te
+  igitur de la Vigile pascale (`Quad6-6r [Prelude]` ; `popeName`, `bishopName`), que DO montre tels
+  quels ; ôter les marques d'édition `wait<n>` et l'accent grave, comme DO (`webdia.pl`, `setcell`) ;
+  lire `&Alpha;`, `&Omega;` et `&Psi;` comme des entités HTML, pas des jetons.
 - Couleur (lot P14) : processions des litanies (n. 130a) non modélisées (`litaniesProcession`, hors
   phase) ; sept commémoraisons à commun de martyrs, jamais gagnantes en 2020-2050 (`01-18r`, `02-15`,
   `05-03r`, `07-20o`, `09-01cc`, `10-21cc`, `11-04cc`) : rouge chez nous (n. 124e) ; le titre de DO

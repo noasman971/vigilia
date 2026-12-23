@@ -208,11 +208,12 @@ Depuis le lot P13, les clés des propres `Oratio`, `Secreta` et `Postcommunio` c
 ne voit donc pas cet écart (**vérifié** : « N. » dans les trois sections de l'oracle chaque 18 mai
 de 2020-2050, 31 fois chacune, et 0 écart de fidélité ; `tools/reference/README.md`, « Réglages de DO absents de l'oracle »).
 Forme du nom : deux formes saisies, aucune déclinaison (ci-dessous, « Noms du pape et de l'évêque »).
-Le Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) porte aussi « N.p » : DO le montre tel quel.
-`replaceNpb` n'est appelé que par `specials` (`pr` l. 49-50), sur l'Ordo, avant que `ordo` ne mette
-`[Prelude]` à sa place, et par l'oraison du couronnement (l. 253) : **vérifié** dans le code, et sur
-le texte de l'oracle (« N.p » y reste). Vigilia le garde aussi ; y mettre le nom du réglage
-(`popeName.ablative`) est une affaire d'affichage, avec le canon (phase 3).
+Le Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) porte aussi « N.p » et, dans la même phrase,
+« N.b » (l'évêque) : DO les montre tels quels. `replaceNpb` n'est appelé que par `specials` (`pr`
+l. 49-50), sur l'Ordo, avant que `ordo` ne mette `[Prelude]` à sa place, et par l'oraison du
+couronnement (l. 253) : **vérifié** dans le code, et sur le texte de l'oracle (« N.p » et « N.b » y
+restent). Vigilia les garde aussi ; y mettre les noms des réglages (`popeName.ablative` et
+`bishopName.ablative`) est une affaire d'affichage, avec le canon (phase 3).
 
 Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
 l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
@@ -407,9 +408,10 @@ La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ord
 | `/Post Missam/i` | l. 55-66 | `[Post Missam]` après l'Ordo | Jeudi saint, messe 2, in Cena Domini (`Quad6-4rm2`, 31) |
 | `/Full text/i` | l. 35-39 | l'Ordo est vidé, la règle devient « Prelude » : `[Prelude]` seule, « Post Missam » n'est plus lue | vendredi et samedi saints (`Quad6-5r`, `Quad6-6r`, 31 chacun) |
 
-- La règle lue est celle du formulaire de la messe. Les lignes que `pr` ajoute à `$rule`
-  (« Sub unica conc » l. 340 et 347, « Prefatio=… » l. 1101) viennent après ces tests, pendant
-  l'affichage : sans effet (**vérifié**, code relu et oracle).
+- La règle lue est celle du formulaire de la messe. La seule ligne que `pr` ajoute à `$rule` en 1960,
+  « Prefatio=… » (l. 1101), vient après ces tests, pendant l'affichage : sans effet (**vérifié**, code
+  relu et oracle). Les suffrages (« Suffr…=… », l. 340 et 347) ne sont jamais atteints en 1960 :
+  `oratio` rend son texte avant (l. 336-339).
 - **Plan** : `PlannedMass.addedParts`, liste de `Prelude` et `Post Missam` (vide le plus souvent),
   lue sans les textes ; étapes `mass.prelude`, `mass.post-missam` et `mass.full-text`.
 - **Composition** : `ComposedMass.prelude` et `ComposedMass.postMissam`, chacune avec sa section, son
@@ -418,7 +420,12 @@ La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ord
 - **Texte** : lu comme les propres (règles 1 à 3 ci-dessus : variante du jour, conditions, renvois
   gardés, ligne vide de fin), puis rendu tel quel. `ordo` prend la section sans `getitem` ni
   `specials` : parenthèses, « (Alléluia…) », « _ », rubriques « ! », jetons (`&Gloria`,
-  `&DominusVobiscum`, `$Per Dominum`…) et « N.p » y restent.
+  `&DominusVobiscum`, `$Per Dominum`…), « N.p » et « N.b » y restent, et aussi des marques
+  qu'aucune des quatorze sections de l'Ordo de l'oracle ne contient (**mesuré**, 2020-2050) :
+  - `wait5`, `wait10`, `wait16` (Samedi saint) et l'accent grave (vendredi et samedi saints) : marques
+    d'édition, que DO ôte à l'affichage (`webdia.pl`, `setcell`, l. 690 et 694) ;
+  - `&Alpha;`, `&Omega;` et `&Psi;` (Samedi saint) : entités HTML (lettres grecques), pas des jetons
+    « & » de DO.
 - **Texte absent** : une section demandée et absente du formulaire est dite absente
   (`⟦manquant fichier:section⟧`), jamais remplacée. DO n'afficherait rien (chaîne vide). Aucun cas en
   2020-2050.
@@ -426,13 +433,16 @@ La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ord
   Vendredi saint 42 599, des Rameaux 13 539 ; `[Post Missam]` 7 327 ; Chandeleur 7 298, Cendres 4 422,
   messe chrismale 138. Les deux premiers finissent leur fichier : Vigilia y met une ligne vide de plus
   que DO (règle 3, « fin de fichier »), sans autre effet.
-- Durée : composer le Vendredi et le Samedi saints prend 0,2 et 0,3 ms (médiane), moins qu'un jour
-  ordinaire, car aucune section de l'Ordo n'y est composée ([calendrier.md](calendrier.md),
-  « Performance »).
+- Durée : sous Node, composer le Vendredi saint prend 0,2 ms et le Samedi saint 0,4 ms (médianes), pour
+  0,3 ms un jour ordinaire ; sous `--jitless`, 0,2 et 0,4 ms, bien moins qu'un jour ordinaire (1,3 ms).
+  **Mesuré** sur les 365 jours de 2026, propres seuls, textes relus, médiane de 15 calculs par jour, trois
+  fois (script jetable). Dans le budget ([calendrier.md](calendrier.md), « Performance »).
 - Ligne de commande : `mass` les montre à leur place, avec leurs sources
   (`packages/liturgy-cli/README.md`).
-- Hors de la phase : leur mise en page (rubriques, chants, parties du prêtre) et le nom du pape dans
-  le Te igitur de la Vigile (phase 3).
+- Hors de la phase, à faire à l'affichage (phase 3) : leur mise en page (rubriques, chants, parties du
+  prêtre) ; les noms du pape et de l'évêque dans le Te igitur de la Vigile (« N.p » :
+  `popeName.ablative` ; « N.b » : `bishopName.ablative`) ; ôter `wait<n>` et l'accent grave ; lire les
+  entités HTML comme des lettres.
 
 ## Mesures (2020-2050)
 
