@@ -47,7 +47,8 @@ export type DaySet =
 /**
  * Exemple d'une décision, pour les tests avec la base (ADR 0008, section 7.4) : une vraie date, la clé
  * comparée, l'issue décrite de chaque option ; l'issue de l'option `do` est celle de l'oracle, mesurée
- * à la date notée. Les exemples arrivent avec les points de décision (lots P09 à P15).
+ * à la date notée. Non rempli : les exemples sont écrits dans les tests avec la base
+ * (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`, lot P15), une fois par option.
  */
 export type DecisionExample = {
   readonly date: string;
@@ -91,7 +92,12 @@ export type RubricDecision = {
   readonly doOption: 'do';
   /** Lecture des règles écrites, paraphrasée. */
   readonly readingOfRubrics: string;
-  /** Vrai si la règle écrite tranche seule : ni autre lecture possible, ni « à relire ». */
+  /**
+   * Vrai si la règle écrite tranche seule la question posée : explicite sur le principe, sans autre
+   * lecture possible de ce principe ni « à relire ». Un détail d'application peut rester ouvert, posé
+   * dans les notes du registre (`papalCoronationAnniversary`, `missionSundayCollect`,
+   * `commemorationOrder`).
+   */
   readonly readingIsExplicit: boolean;
   /** Lecture proposée, à valider. Non nulle si et seulement si `readingIsExplicit`. */
   readonly writtenRubricsOption: string | null;

@@ -1,5 +1,5 @@
 // Numéro de la messe comme sujet des conditions, d'après Divinum Officium : SetupString.pl (`%subjects`,
-// sujet `missa` lu dans `$missanumber`, l. 17-37) et missa/missa.pl (`$missanumber`, l. 98-99) (licence
+// sujet `missa` lu dans `$missanumber`, l. 18-39) et missa/missa.pl (`$missanumber`, l. 98-99) (licence
 // MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Contexte des conditions de la messe n (lot P12 ; ADR 0008, section 3.4 ; `docs/messe.md`,

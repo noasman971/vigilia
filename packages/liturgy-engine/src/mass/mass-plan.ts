@@ -1,11 +1,12 @@
 // Plan de la messe, d'après Divinum Officium : missa/missa.pl (messes d'un jour, l. 98-99, 244,
-// 474-499), missa/ordo.pl (l. 16-39) et missa/propers.pl (crochets et fonctions de l'Ordo) (licence MIT,
+// 474-499), missa/ordo.pl (l. 16-66) et missa/propers.pl (crochets et fonctions de l'Ordo) (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Plan de la messe d'un jour (lot P12 ; ADR 0008, sections 3.4, 3.5 et 6.3 ; `docs/messe.md`) : jour de
  * la messe (point de décision `massPrecedenceRanks`), messes du jour (`massNumbersShown`), et pour
- * chacune : formulaire, Gloria, Credo, préface, mémoires, Communicantes, Hanc igitur, renvoi, dernier
- * Évangile, oraison du couronnement. Sans les textes (lot P13) ni la couleur (lot P14).
+ * chacune : formulaire, parties ajoutées avant ou après l'Ordo (`added-parts.ts`), Gloria, Credo, préface,
+ * mémoires, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du couronnement, couleur (lot
+ * P14, `computeMassColor`). Sans les textes (lot P13).
  *
  * Carnets : un pour le jour (occurrence, préséance, messes montrées), un par messe (ses étapes et ses
  * décisions). Le jour de l'office, qu'il faut pour `massPrecedenceRanks`, et les jours qui précèdent
@@ -14,7 +15,8 @@
 import type { CalendarData, FileId } from '@vigilia/content-schema';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import type { Commemoration } from '../commemorations/commemoration.ts';
-import { computeMassCommemorations } from '../commemorations/mass-commemorations.ts';
+import { computeMassColor, type ColorAssignment } from '../color/liturgical-color.ts';
+import { computeMassCommemorations, type PropagationForm } from '../commemorations/mass-commemorations.ts';
 import { computeDayInDomain, type DayInDomain } from '../compute-day.ts';
 import { computeDayOfWeek, formatCivilDate, type CivilDate, type DayOfWeek } from '../dates/civil-date.ts';
 import { computeTemporalKey } from '../dates/liturgical-week.ts';
@@ -32,12 +34,14 @@ import type { PrecedenceSlot } from '../precedence/precedence-table.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import type { EngineSettings, RubricPolicyId } from '../settings.ts';
+import { listAddedParts, recordAddedParts, type AddedMassPart } from './added-parts.ts';
 import { selectCanonInserts } from './canon-inserts.ts';
 import { selectCoronation, type CoronationDay, type MassCoronation } from './coronation.ts';
 import { isCredoSaid } from './credo.ts';
 import { selectDismissal, selectLastGospel, type LastGospel, type MassDismissal } from './dismissal.ts';
 import { isGloriaSaid } from './gloria.ts';
 import { createMassInput } from './mass-condition-context.ts';
+import { decidePropagationForm } from './mission-sunday-coronation.ts';
 import {
   isFullTextMass,
   listMassChoices,
@@ -64,17 +68,40 @@ export type PlannedMass = {
   readonly commune: FileId | null;
   readonly communeRule: RuleLines;
   readonly isRequiem: boolean;
-  /** Règle « Full text » : préface, canon, renvoi, dernier Évangile et mémoires ne sont pas calculés. */
+  /**
+   * Règle « Full text » (vendredi et samedi saints) : [Prelude] tient lieu de l'Ordo. Aucune clé de l'Ordo
+   * n'est calculée : `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
+   * `lastGospel`, `coronation` et `propagation` valent `null`, `commemorations` est vide. Ce que la
+   * messe en a est dans le texte de [Prelude] (le Samedi saint : Gloria, préface, canon, renvoi).
+   */
   readonly isFullText: boolean;
-  readonly gloria: boolean;
-  readonly credo: boolean;
+  /**
+   * Sections du formulaire que la règle ajoute à l'Ordo : `Prelude` avant, `Post Missam` après. Messe
+   * « Full text » : `Prelude` seule, qui tient lieu de l'Ordo entier.
+   */
+  readonly addedParts: readonly AddedMassPart[];
+  /** Gloria dit ou omis, ou `null` : messe « Full text », rien n'en est dit. */
+  readonly gloria: boolean | null;
+  /** Credo dit ou omis, ou `null` : messe « Full text », rien n'en est dit. */
+  readonly credo: boolean | null;
   readonly preface: string | null;
   readonly communicantes: string | null;
   readonly hancIgitur: string | null;
   readonly dismissal: MassDismissal | null;
   readonly lastGospel: LastGospel | null;
   readonly coronation: MassCoronation | null;
+  /**
+   * Oraison de la Propagation de la foi un dimanche des Missions : forme retenue (`missionSundayCollect`,
+   * puis `coronationOnMissionSunday` si l'oraison du couronnement est dite), ou `null` un autre jour.
+   */
+  readonly propagation: PropagationForm | null;
+  /**
+   * Mémoires de la collecte (lot P11) ; la secrète et la postcommunion se composent à part (P13). Vide
+   * aussi pour une messe « Full text » : non calculées.
+   */
   readonly commemorations: readonly Commemoration[];
+  /** Couleur de la messe (lot P14), ou `null` si aucune règle ne s'applique. */
+  readonly color: ColorAssignment | null;
   readonly explanation: MassExplanation;
 };
 
@@ -148,25 +175,46 @@ function createCoronationDay(day: DayInDomain, data: CalendarData, settings: Eng
   return { date: day.candidates.date, slot: day.precedenceSlot, readSlot };
 }
 
-/** Clés d'une messe « Full text » : rien après le Credo. */
+/**
+ * Clés d'une messe « Full text » : aucune. DO évalue `gloriflag` et `Credo` dans `specials`, puis `ordo`
+ * jette le résultat (l. 35-39) : rien n'en est montré, et la valeur serait fausse (Samedi saint : « omis »,
+ * alors que [Prelude] contient le Gloria, que prescrit CR n. 431c, à vérifier).
+ */
 const FULL_TEXT_KEYS = {
+  gloria: null,
+  credo: null,
+  coronation: null,
   preface: null,
   communicantes: null,
   hancIgitur: null,
   dismissal: null,
   lastGospel: null,
+  propagation: null,
   commemorations: [],
 } as const;
 
-/** Clés de l'Ordo après le Credo (`read_mass_keys` de l'oracle : mémoires, préface, canon, renvoi). */
-function planOrdoKeys(day: DayInDomain, formulary: MassFormulary) {
+/** Premières clés de l'Ordo : Gloria et Credo (crochets de `specials`), oraison du couronnement. */
+function planOpeningKeys(formulary: MassFormulary, coronationDay: CoronationDay) {
+  const gloria = isGloriaSaid(formulary);
+  const credo = isCredoSaid(formulary);
+  return { gloria, credo, coronation: selectCoronation(formulary, coronationDay) };
+}
+
+/**
+ * Clés de l'Ordo après le Credo (`read_mass_keys` de l'oracle : mémoires, préface, canon, renvoi). La
+ * forme de la Propagation se décide avant les mémoires, avec l'oraison du couronnement.
+ */
+function planOrdoKeys(day: DayInDomain, formulary: MassFormulary, coronation: MassCoronation | null) {
   const lastGospel = selectLastGospel(formulary);
-  const { input } = formulary;
-  const commemorations = computeMassCommemorations(day, formulary.massNumber, input.data, input.decisions);
+  const { input, massNumber } = formulary;
+  const propagation = decidePropagationForm(day, formulary, coronation);
+  const options = { propagation };
+  const commemorations = computeMassCommemorations(day, massNumber, input.data, input.decisions, options);
   const preface = selectPreface(formulary);
   const { communicantes, hancIgitur } = selectCanonInserts(formulary);
   return {
     lastGospel,
+    propagation,
     commemorations,
     preface,
     communicantes,
@@ -175,7 +223,10 @@ function planOrdoKeys(day: DayInDomain, formulary: MassFormulary) {
   };
 }
 
-/** Une messe, dans l'ordre de l'Ordo (crochets de `specials`, puis fonctions « & »). */
+/**
+ * Une messe, dans l'ordre de l'Ordo (crochets de `specials`, puis fonctions « & »). Messe « Full text » :
+ * ni clé, ni étape, ni décision de l'Ordo ; seules restent les parties ajoutées et la couleur.
+ */
 function planOneMass(
   day: DayInDomain,
   formulary: MassFormulary,
@@ -183,20 +234,17 @@ function planOneMass(
   coronationDay: CoronationDay,
 ): PlannedMass {
   const isFullText = isFullTextMass(formulary);
-  const gloria = isGloriaSaid(formulary);
-  const credo = isCredoSaid(formulary);
-  const coronation = selectCoronation(formulary, coronationDay);
-  if (isFullText) {
-    recordStep(formulary.input.decisions.recorder, 'mass.full-text', {
-      mass: formulary.massNumber,
-      file: formulary.file ?? '',
-    });
-  }
-  const keys = isFullText ? FULL_TEXT_KEYS : planOrdoKeys(day, formulary);
+  const opening = isFullText ? null : planOpeningKeys(formulary, coronationDay);
+  const addedParts = listAddedParts(formulary.rule, isFullText);
+  const { recorder } = formulary.input.decisions;
+  recordAddedParts(recorder, { ...formulary, isFullText, addedParts });
+  const keys =
+    opening === null ? FULL_TEXT_KEYS : { ...opening, ...planOrdoKeys(day, formulary, opening.coronation) };
+  const color = computeMassColor(day, formulary, formulary.input.decisions);
   const { massNumber, file, rankLine, rule, commune, communeRule, isRequiem } = formulary;
-  const explanation = describeExplanation(formulary.input.decisions.recorder);
+  const explanation = describeExplanation(recorder);
   const base = { massNumber, choice, file, rankLine, rule, commune, communeRule, isRequiem };
-  return { ...base, isFullText, gloria, credo, coronation, ...keys, explanation };
+  return { ...base, isFullText, addedParts, ...keys, color, explanation };
 }
 
 /** Messe montrée par défaut (`massNumbersShown`) : décision consultée les jours à plusieurs messes. */

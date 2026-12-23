@@ -109,7 +109,8 @@ function decideCredo(
 }
 
 /**
- * Vrai si le Credo est dit à cette messe.
+ * Vrai si le Credo est dit à cette messe. Sans objet pour une messe « Full text », comme le Gloria
+ * (`isGloriaSaid`).
  * @param formulary Formulaire de la messe.
  */
 export function isCredoSaid(formulary: MassFormulary): boolean {

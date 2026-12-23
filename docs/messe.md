@@ -2,8 +2,14 @@
 
 État : **plan de la messe codé (lot P12, 10 décembre 2026)** : jour de la messe, messes du jour,
 formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du
-couronnement, mémoires (lot P11). Sans les textes (composition des propres : lot P13) ni la couleur
-(lot P14). Conception : [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
+couronnement, mémoires (lot P11), couleur (lot P14 ; [calendrier.md](calendrier.md), « Couleur
+liturgique »). **Propres composés (lot P13, 11 décembre 2026)** : dix sections, textes de la base
+assemblés comme DO (section « Composition des propres »), et parties que la règle ajoute avant et
+après la messe (23 décembre 2026 ; section « Parties ajoutées avant et après la messe »). **Phase 2 finie (lot P17, 23 décembre
+2026)** : options et dossier du propriétaire (lot P15), commande `mass` (lot P16), durées
+([calendrier.md](calendrier.md), « Performance »). Hors de la phase : le canon et l'ordinaire à
+l'écran (phase 3), la messe solennelle. Conception :
+[ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
 3.5, 6.2 et 6.3. Calendrier, occurrence et mémoires : [calendrier.md](calendrier.md).
 
 Règle de travail : chaque règle cite sa référence. Une question de rubriques n'est jamais tranchée
@@ -19,8 +25,9 @@ Sigles : ceux de l'ADR 0008 (section « Sigles »). `pr` : `missa/propers.pl` ; 
 `planMass(date, data, settings)` (`packages/liturgy-engine/src/mass/mass-plan.ts`) rend un `MassPlan` :
 jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`) et
 explication du jour. Chaque `PlannedMass` a son explication (étapes et décisions) : formulaire,
-`gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
-`commemorations`. Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
+parties ajoutées (`addedParts`), `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
+`commemorations`, `color` (règles : [calendrier.md](calendrier.md), « Couleur liturgique »).
+Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
 (`src/explanation/rule-catalogue.ts`).
 
 ## Jour de la messe
@@ -41,7 +48,7 @@ explication du jour. Chaque `PlannedMass` a son explication (étapes et décisio
   gagnant (`Quad6-4rm` et ses messes au Jeudi saint, `12-25m1` à `m3` à Noël, `11-02m1` à `m3`).
 - Conditions : DO relance `precedence` par messe avec `$missanumber` = n ; le sujet `missa` des
   conditions (« missa prima », « secunda », « tertia », « longior », « brevior ») vaut n (`SetupString.pl`
-  l. 17-37). Aucun `[Rank]` ni aucune ligne de `[Rule]` lue par l'occurrence n'en dépend (relevé dans
+  l. 18-39). Aucun `[Rank]` ni aucune ligne de `[Rule]` lue par l'occurrence n'en dépend (relevé dans
   la copie) : l'occurrence est calculée une fois, puis chaque formulaire est relu avec son numéro.
 - Messe montrée : point de décision `massNumbersShown` (display) : `do`, messe 1 (toutes calculées) ;
   `choose-per-day`, aucune imposée (`shownMassNumber` nul). Consulté les jours à deux messes ou plus.
@@ -58,8 +65,15 @@ explication du jour. Chaque `PlannedMass` a son explication (étapes et décisio
   les communs `C<chiffre>` dans l'office (couche de domaine, ADR 0008, section 4.2).
 - Messe des défunts : rang dont la ligne contient « Defunctorum ».
 - Règle « Full text » (vendredi et samedi saints, 62 messes) : l'Ordo ne montre que `[Prelude]`
-  (`ordo` l. 35-39). Aucune clé de l'Ordo : ni préface, ni Communicantes, ni renvoi, ni dernier
-  Évangile, ni mémoire. Gloria et Credo restent calculés (comme l'oracle).
+  (`ordo` l. 35-39). Aucune clé de l'Ordo : Gloria, Credo, préface, Communicantes, Hanc igitur,
+  couronnement, renvoi et dernier Évangile à `null`, mémoires vides ; ni étape de l'explication, ni
+  décision à leur sujet. Ce que la messe en a est dans le texte de `[Prelude]`. Seule la couleur est
+  calculée. Texte de `[Prelude]`, et règles « Prelude » et « Post Missam » : « Parties ajoutées avant et
+  après la messe », plus bas.
+- Gloria et Credo d'une messe « Full text » : DO les évalue dans `specials`, puis `ordo` jette le
+  résultat. Cette valeur serait fausse le Samedi saint : « omis », alors que CR n. 431c prescrit le Gloria
+  à la messe de la Vigile pascale et que `[Prelude]` le contient. Le plan, l'oracle et la commande `mass`
+  la rendaient ; corrigé le 23 décembre 2026.
 
 ## Gloria
 
@@ -72,7 +86,8 @@ Port de `gloriflag` (`pr` l. 922-940). CR n. 431, 432. Premier cas vrai :
 4. Avent, Carême (semaines `Adv`, `Quad`) : omis. Temps pascal : dit.
 5. Sinon : dit le dimanche seulement.
 
-Aucune décision. 2020-2050, sous `divinum-officium` : 7 836 messes avec, 3 756 sans.
+Aucune décision. 2020-2050, sous `divinum-officium` : 7 836 messes avec, 3 694 sans, 62 où il n'est pas
+calculé (« Full text »).
 
 ## Credo
 
@@ -96,7 +111,8 @@ Deux points de décision :
   12 septembre, fêtes de IIIe classe de la Vierge, où DO dit le Credo (règle `Credo`, commun `C11`) ;
   50 jours.
 
-2020-2050, sous `divinum-officium` : 3 394 messes avec, 8 198 sans.
+2020-2050, sous `divinum-officium` : 3 394 messes avec, 8 136 sans, 62 où il n'est pas calculé (« Full
+text »).
 
 ## Préface
 
@@ -180,25 +196,32 @@ décision `papalCoronationAnniversary` (réglage `configured`, provisoire ; CR n
 - `may-18-with-impediments` : 18 mai, omise aux messes des défunts et les jours des n° 1, 2, 3 et 8 du
   tableau n. 91, renvoyée au premier jour suivant qui n'est pas aux n° 1, 2, 3 ou 8 (lecture a,
   ci-dessous ; au plus 7 jours examinés) ;
-- `configured` : date lue dans les réglages (`papalCoronation`), même empêchement et renvoi ; omise
-  sans réglage.
+- `configured` : jour lu dans le réglage `papalCoronation` (mois, jour), même empêchement et renvoi ;
+  omise sans réglage. Le nom vient du réglage à part `popeName` (« N. » sans lui ; ci-dessous, « Noms
+  du pape et de l'évêque »).
 
-Nom du pape (relecture de P12, second tour). DO le lit dans son réglage « Pope » (`$pope` ;
-`web/www/missa/missa.setup` l. 2, défaut « Leone,Leo » ; `missa.dialog` l. 2 ; chargé par `missa.pl`
-l. 102-111, `loadsetup` puis `set_runtime_options`). `replaceNpb` (`pr` l. 814-831) le décline : le
-réglage donne l'ablatif (« Leone »), d'où « Leonem » dans l'oraison (`pr` l. 253, accusatif) et
-« Leone » au canon (« una cum fámulo tuo Papa nostro N.p », `Ordo/Ordo.txt` l. 216 ; `pr` l. 49).
-« N. » seulement si le réglage est vide. L'oracle (`liturgie:oracle`) tourne sans ce réglage : il rend
-« N. » (`tools/reference/README.md`, « Réglages de DO absents de l'oracle »). Vigilia prend le nom du
-réglage `papalCoronation` sous chaque option, comme le réglage « Pope » de DO (quelle que soit la date
-réglée) ; sans réglage, `null` (« N. »), comme l'oracle. Le défaut « Leone » de DO n'est pas repris :
+Nom du pape (relecture de P12, second tour ; forme : relecture de P13). DO le lit dans son réglage
+« Pope » (`$pope` ; `web/www/missa/missa.setup` l. 2, défaut « Leone,Leo » ; `missa.dialog` l. 2 ;
+chargé par `missa.pl` l. 102-111, `loadsetup` puis `set_runtime_options`). `replaceNpb` (`pr`
+l. 814-834) le décline : le réglage donne l'ablatif (« Leone »), d'où « Leonem » dans l'oraison (`pr`
+l. 253, accusatif) et « Leone » au canon (« una cum fámulo tuo Papa nostro N.p », `Ordo/Ordo.txt`
+l. 216 ; `pr` l. 49). « N. » seulement si le réglage est vide. L'oracle (`liturgie:oracle`) tourne sans
+ce réglage : il rend « N. » (`tools/reference/README.md`, « Réglages de DO absents de l'oracle »).
+Vigilia prend le nom du réglage `popeName` sous chaque option, comme le réglage « Pope » de DO (quelle
+que soit la date) ; sans réglage, `null` (« N. »), comme l'oracle. Le défaut de DO n'est pas repris :
 le nom du pape régnant est un réglage, pas une donnée du moteur (décision technique). Écart au rendu
-par défaut du site de DO, noté ici ; la clé comparée `coronatio` ne porte que « dite » ou « omise ».
-Reste au lot P13 (composition) : la forme du nom. Un seul `popeName` ne sert pas l'accusatif de
-l'oraison et l'ablatif du canon ; DO déduit l'un de l'autre par la dernière lettre (`[eo]$`), ce qui
-échoue sur un nom composé. Proposition : deux formes données par le réglage, sans déclinaison par le
-moteur (aucun texte latin produit) ; le Te igitur de la Vigile pascale (`Quad6-6r`, « Full text »)
-porte aussi « N.p » (voie de DO à relire, **non vérifié**).
+par défaut du site de DO, noté ici. La clé comparée `coronatio` ne porte que « dite » ou « omise ».
+Depuis le lot P13, les clés des propres `Oratio`, `Secreta` et `Postcommunio` comparent aussi le
+« N. » de l'oraison jointe. Le moteur le rend sans `popeName`, comme l'oracle : la passe de fidélité
+ne voit donc pas cet écart (**vérifié** : « N. » dans les trois sections de l'oracle chaque 18 mai
+de 2020-2050, 31 fois chacune, et 0 écart de fidélité ; `tools/reference/README.md`, « Réglages de DO absents de l'oracle »).
+Forme du nom : deux formes saisies, aucune déclinaison (ci-dessous, « Noms du pape et de l'évêque »).
+Le Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) porte aussi « N.p » et, dans la même phrase,
+« N.b » (l'évêque) : DO les montre tels quels. `replaceNpb` n'est appelé que par `specials` (`pr`
+l. 49-50), sur l'Ordo, avant que `ordo` ne mette `[Prelude]` à sa place, et par l'oraison du
+couronnement (l. 253) : **vérifié** dans le code, et sur le texte de l'oracle (« N.p » et « N.b » y
+restent). Vigilia les garde aussi ; y mettre les noms des réglages (`popeName.ablative` et
+`bishopName.ablative`) est une affaire d'affichage, avec le canon (phase 3).
 
 Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
 l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
@@ -232,8 +255,8 @@ ou fenêtre d'au moins 13 jours. Empêchement perpétuel (n. 363a : nouvelle dat
 réglage, qui donne la date.
 
 Le réglage refuse le 29 février : le Code ne dit pas où tombe l'anniversaire les années communes, et
-`configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, à poser au
-propriétaire si un tel réglage sert un jour (relecture de P12).
+`configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, posée au
+propriétaire dans les notes de `papalCoronationAnniversary` (registre ; relecture de P12).
 
 Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 mai 2023, 2034, 2045
 (Ascension le 18) : 34 jours. Tests dans les deux sens, avec la base : 18 mai 2023 (DO : dite ;
@@ -244,19 +267,258 @@ Correspondance des n° 1, 2, 3, 8 de n. 449 avec les étiquettes du tableau n. 9
 (seuls 1, 2, 3 et 8 empêchent). La fenêtre de 7 jours (lecture a) : la plus longue suite de jours aux
 n° 1, 2, 3 ou 8 est de 4 (Jeudi saint à Pâques ; **vérifié** sur 2026 : n° 2, 2, 2, 1, puis 10).
 
+Couronnement dit un dimanche des Missions sous l'option `sub-unica` de `missionSundayCollect` :
+point de décision `coronationOnMissionSunday` (« Composition des propres », règle 7).
+
+## Noms du pape et de l'évêque
+
+Décision technique (relecture de P13 ; réglages à part depuis le second tour). Deux réglages du moteur,
+sans date, car le canon nomme le pape et l'évêque à chaque messe (« N.p » et « N.b » d'`Ordo/Ordo.txt`
+l. 216 et de `Quad6-6r`, composés en phase 3 ; réglages « Pope » et « Bishop » de `missa.dialog`) :
+
+- `popeName` : nom du pape régnant. Accusatif pour « N.p » de l'oraison du couronnement
+  (`Commune/Coronatio` : « Leonem »), ablatif pour « N.p » du canon (« Leone ») ;
+- `bishopName` : nom de l'évêque du lieu. Ablatif pour « N.b » du canon ; l'accusatif servira à
+  l'oraison pour l'évêque (CR n. 449), que DO ne compose pas.
+
+Chacun se donne sous les deux formes des textes (`LatinNameForms` : `accusative`, `ablative`), saisies
+telles quelles. Le moteur ne décline aucun nom. DO garde l'ablatif seul et en tire l'accusatif par la
+dernière lettre (`replaceNpb`, `pr` l. 814-834) : « Leone » donne « Leonem », mais « Ioanne Paulo »
+donne « Ioanne Paulum », un latin faux. Un nom décliné par le moteur serait un texte inventé ; deux
+formes saisies n'en produisent aucun. Les formes sont contrôlées (non vides, d'une ligne) ; une chaîne
+seule est refusée, comme la forme du premier tour (nom dans `papalCoronation`, qui ne garde que le
+jour). Sans réglage : « N. », comme l'oracle (DO, sur son site, rend le nom de `missa.setup`). À
+signaler au propriétaire, qui saisira les deux formes de chaque nom.
+
 ## Mémoires
 
 Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémoraisons (lot P11) » ; ADR
 0008, section 6.2). Le plan de la messe les calcule avec le formulaire de la messe n.
 
+## Composition des propres
+
+`composeMass(plan, massNumber, data, texts, settings)` (`src/mass/compose-mass.ts`, lot P13) rend un
+`ComposedMass` : dix sections dans l'ordre de l'Ordo (`Introitus`, `Oratio`, `Lectio`, `Graduale`,
+`Evangelium`, `Offertorium`, `Secreta`, `Prefatio`, `Communio`, `Postcommunio`), chacune avec son
+texte et ses sources (domaine, fichier, section, condition de la variante), et son explication. Elle
+prend `data` (l'instantané du plan) en plus de la signature prévue par l'ADR 0008 : les mémoires
+relisent les en-têtes par `officestring`. Messe « Full text » (vendredi et samedi saints) : aucune des
+dix sections, comme l'Ordo de DO (`ordo` l. 35-39). À part des dix sections : `prelude` et
+`postMissam`, les parties que la règle ajoute (section suivante). Port de `pr` et d'`ordo` (licence
+MIT, avis en tête des fichiers).
+
+Règles, dans l'ordre où elles s'appliquent :
+
+1. **Lecture d'un texte** (`src/text/text-resolution.ts`) : domaine de lecture de `setupstring_layers`
+   (un fichier absent de `missa`, et tout nom en « C<n> » ou « Comment », se lit dans `horas`) ;
+   dernière variante dont la condition est vraie, avec le contexte complet du jour
+   (`createTextConditionContext` : `tempore` porté de `get_tempus_id`, `missa`, `die`, `feria`,
+   `commune`, `officio`, `ad missam`, `mense`, `anno`) ; texte dépendant du jour : lignes à conditions
+   (`processConditionalLines`), puis renvois gardés (`src/text/kept-references.ts`, comme
+   `get_loadtime_inclusion` : lignes blanches qui précèdent avalées, cible terminée par un seul « \n »,
+   substitutions, renvois imbriqués jusqu'à 7 niveaux). Cible absente : `⟦manquant fichier:section⟧`
+   (DO : « … is missing! »). Rien n'est inventé ni complété.
+2. **Fichiers lus comme DO les charge** : formulaire (`%winner`) et mémoire retenue par `officestring`
+   (semaine du mois versée sur `Pent…` et `Epi…`), commun (`%commune`) par `setupstring`.
+3. **Forme de `setupstring`** : une section lue est suivie d'une ligne vide (celle qui la sépare de la
+   suivante dans le fichier). La base ne garde pas cette ligne : elle est **supposée** présente. Faux
+   pour la dernière section d'un fichier sans ligne vide finale : 273 sections en 2020-2050,
+   identiques aux lignes vides près (ci-dessous).
+4. **Introït, offertoire, communion, graduel, leçon, Évangile** (`getitem`, `pr` l. 857-903) :
+   section du formulaire, sinon du commun, sinon (formulaire du temporal) du dimanche de la semaine ;
+   `GradualeP` au temps pascal, `Tractus` en Carême, `GradualeF` en semaine pour le dimanche ;
+   « (Alléluia…) » dé-parenthésé au temps pascal, ôté sinon ; « (texte) » devient `<<texte>>`.
+   Séquence (`Sequentia`). Leçon : `$Deo gratias`. Évangile : « ¶ » ôté, « v. » en tête,
+   `$Gloria tibi` et `$Laus tibi`, sauf la Passion (règle `Passio`) ; Jeudi saint, règle `Maundi` :
+   Mandatum, sans ses rubriques simples ni ses parenthèses (`norubr1`).
+5. **Oraisons** (`oratio`, `pr` l. 161-375 ; `src/mass/orations.ts`) : `<type>W` en semaine, sinon
+   `<type>`, du dimanche (règle `Oratio Dominica`), du commun ; « N. » remplacé par [Name] ;
+   oraison du commun des souverains pontifes (règle `OPapa…`) ; Triduum, « &psalm(n) _ » ;
+   *sub unica* (règle du formulaire ou de la mémoire retenue, dimanche des Missions) : conclusion de
+   l'oraison du jour ôtée. Invitation `$Oremus` (sauf la secrète), `Flectamus` aux Quatre-Temps.
+   Oraison du couronnement : conclusions ôtées, `$Papa`, `Commune/Coronatio`, « N.p » remplacé par
+   l'accusatif du nom du pape donné par le réglage (`popeName.accusative`), tel quel, ou par « N. »
+   sans réglage (ci-dessus, « Noms du pape et de l'évêque »).
+6. **Mémoires** : à la collecte, la liste du plan (lot P11), dans son ordre. À la secrète et à la
+   postcommunion, la liste refaite pour chaque oraison, comme DO (`getcommemoratio($commemo, $type)`,
+   `setcc` seulement si le texte existe, limite de 1960 comptée pour chaque oraison ;
+   `src/mass/oration-commemorations.ts`, relecture de P13, second tour) : elle se calcule avec les
+   réglages du plan, dans un carnet à part (ses décisions sont celles de la collecte). Si elle diffère
+   de celle de la collecte, point de décision `secretPostcommunionCommemorations` (désaccord, `pending`,
+   réglé sur `do` ; CR n. 480 et 505 : autant de secrètes et de postcommunions que de collectes, dans
+   le même ordre), tracé au carnet de la composition (étape `commemorations.mass-oration-list`) :
+   `do` garde la liste de l'oraison ; `same-as-collect` reprend celle de la collecte, et une mémoire
+   sans texte pour l'oraison est marquée `⟦manquant fichier:section⟧` (la marque tient lieu de la
+   mémoire, conclusion comprise). Jours (vigile de l'Ascension, **mesuré**) : le 20 mai 2020 et les 17 mai 2023, 2034,
+   2045, S. Bernardin ou S. Pascal Baylon à la collecte, aucune mémoire à la secrète ni à la
+   postcommunion (DO cherche leur secrète dans `Commune/C5p`, absent) ; hors de 2020-2050, le 10 mai
+   1961, 1972, 2051, 2056, S. Antonin à la collecte, Ss. Gordien et Épimaque à la secrète et à la
+   postcommunion (`Commune/C4p`, absent). Avant le second tour, la liste de la collecte servait aux
+   trois oraisons et une mémoire sans texte était passée sans le dire : même texte que DO en
+   2020-2050, pas le 10 mai de ces quatre années. Office commémoré : forme de
+   `getcommemoratio` (« !Commemoratio <titre> », « v. »), avec son commun ; texte inclus
+   (`[Commemoratio <type>]`) : refus de 1960 de `commemoratio` (octave, dimanche, vigiles), « N. » en
+   `<<N.>>`. Chaque mémoire passe par `delconclusio` : « _ » et `$Oremus` avant la première (sauf la
+   secrète), conclusions ôtées, la dernière remise à la fin ; au plus deux oraisons un jour de IIe
+   classe et plus, trois sinon (compte de DO). Vigile (règle `Vigilia`), leçons des Quatre-Temps
+   (`LectionesTemporum`, règle `LectioL<n>`, titres « !! »).
+7. **Dimanche des Missions, option `sub-unica`** (réglage courant de `missionSundayCollect`, CR
+   n. 453 à vérifier) : l'oraison de la Propagation (`Tempora/10-DUP [Commemoratio <type>]`, titre
+   gardé) est jointe juste après l'oraison du jour, sans « _ » ni `$Oremus`, et sa conclusion conclut
+   les deux ; les autres mémoires suivent. Forme du chemin *sub unica* de DO d'avant 1960,
+   **supposée** pour 1960 : question ouverte, écrite au registre (notes de `missionSundayCollect`,
+   question 1 : forme codée, ou celle que DO donne à l'oraison du pape ; recommandation : la forme
+   codée). Sous cette option, la Propagation n'est pas une mémoire de la liste, même un 20 octobre : la
+   table des transferts de l'option n'a pas la ligne T17 (`Commune/Propaganda`), qui n'existe que sous
+   `do` (lot P11 corrigé au lot P13). Oraison du couronnement dite le même dimanche (latent : seul un
+   jour réglé du 18 au 24 octobre le donne) : deux oraisons seraient jointes *sub unica* (n. 449 et
+   453), et n. 445 n'en admet qu'une. Point de décision `coronationOnMissionSunday` (relecture de P13,
+   second tour ; `pending`, réglé sur `do` ; `src/mass/mission-sunday-coronation.ts`), consulté au
+   plan avant les mémoires : `do`, forme de DO, oraison du pape jointe et Propagation dite en mémoire
+   (elle entre dans la liste du plan) ; `coronation-only`, Propagation omise (n. 445 et ordre de
+   n. 444c ; recommandation). Le plan donne la forme retenue (`PlannedMass.propagation` :
+   `commemoration`, `sub-unica`, `omitted`, ou `null` un autre jour) ; la composition la lit. La
+   ligne T17 n'est pas reprise sous `do` : la table des transferts reste celle de `sub-unica`. Avant
+   le second tour, la composition joignait les trois oraisons sous la seule conclusion de celle du
+   pape (contraire à n. 445, ni DO ni une lecture).
+8. **Préface** : section `<préface du plan>` de `Ordo/Prefationes` ; « \*…\* » remplacé par le texte de
+   `Prefatio=X=texte;` (règle, ou ligne ajoutée par une mémoire), sinon les « \* » ôtés ; rubriques
+   simples ôtées (`norubr`).
+9. **Jetons** gardés pour l'affichage (phase 3) : `$Oremus`, `$Per Dominum`, `$Qui tecum`,
+   `$Deo gratias`, `$Gloria tibi`, `$Laus tibi`, `$Papa`, `&Gloria`, `<<…>>`, « _ », « ! », « !! ».
+   `Flectamus` et `Dominus vobiscum` sont lus dans `Ordo/Prayers` (comme DO).
+
+Point de décision `nonRubrica1960Condition` (confirmation, `pending`) : une variante sous « non
+rubrica 1960 » passe par lui (règle `texts.non-rubrica-1960`). Avec le contexte complet du jour, la
+condition est fausse, comme chez DO. Les 10 clés sont dans `missa Tempora/Pasc5-3` et `Pasc5-3t`
+(vigile de l'Ascension). La liste des mémoires de la messe (lot P11) lit `[Commemoratio Oratio]` du
+gagnant avec le temps (`tempore`) et par ce point (relecture de P13) : la condition est tracée au
+plan de chaque vigile de l'Ascension, 31 jours en 2020-2050 (**mesuré**, `compose-mass.test.ts`) ;
+la composition ne lit aucune des 10 clés. Les listes de la secrète et de la postcommunion (règle 6)
+relisent `[Commemoratio Secreta]` et `[Commemoratio Postcommunio]` du gagnant dans leur carnet à
+part : la condition y est fausse aussi, et sa trace n'est pas reprise au carnet de la composition. Le test avec la base lit les 10 clés le 13 mai 2026 :
+toutes fausses, chacune tracée.
+
+Correction du lot P11 faite au lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), la mémoire
+de `Sancti/../Commune/Propaganda` (code 2) n'était pas admise (chemin non normalisé) ; le texte inclus
+`Tempora/10-DUP` (code 10) la remplaçait. Même identifiant, donc la clé `commemorations` était égale ;
+le texte, non. Elle est maintenant admise et gardée, comme chez DO. Jours consultés en 2020-2050 :
+`seasonCommemoration` et `commemorationOrder` 207 (203 avant), `massCommemorationLimitChoice` 73 (69).
+
+## Parties ajoutées avant et après la messe
+
+La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ordo` l. 35-66 ;
+`src/mass/added-parts.ts`). Règle propre à DO : aucun numéro du Code n'est cité.
+
+| Règle | DO | Effet | Jours (messes en 2020-2050) |
+|---|---|---|---|
+| `/prelude/i` | l. 41-53 | `[Prelude]` avant l'Ordo | Chandeleur (`Sancti/02-02` 29, `02-02-quadp` 2), Cendres (`Quadp3-3`, 31), Rameaux (`Quad6-0r`, 31), Jeudi saint, messe 1, chrismale (`Quad6-4rm1`, 31) |
+| `/Post Missam/i` | l. 55-66 | `[Post Missam]` après l'Ordo | Jeudi saint, messe 2, in Cena Domini (`Quad6-4rm2`, 31) |
+| `/Full text/i` | l. 35-39 | l'Ordo est vidé, la règle devient « Prelude » : `[Prelude]` seule, « Post Missam » n'est plus lue | vendredi et samedi saints (`Quad6-5r`, `Quad6-6r`, 31 chacun) |
+
+- La règle lue est celle du formulaire de la messe. La seule ligne que `pr` ajoute à `$rule` en 1960,
+  « Prefatio=… » (l. 1101), vient après ces tests, pendant l'affichage : sans effet (**vérifié**, code
+  relu et oracle). Les suffrages (« Suffr…=… », l. 340 et 347) ne sont jamais atteints en 1960 :
+  `oratio` rend son texte avant (l. 336-339).
+- **Plan** : `PlannedMass.addedParts`, liste de `Prelude` et `Post Missam` (vide le plus souvent),
+  lue sans les textes ; étapes `mass.prelude`, `mass.post-missam` et `mass.full-text`.
+- **Composition** : `ComposedMass.prelude` et `ComposedMass.postMissam`, chacune avec sa section, son
+  texte et ses sources, ou `null` quand la règle ne la demande pas. Champs à part : les dix sections
+  de l'Ordo (`PROPER_SECTIONS`) ne changent pas.
+- **Texte** : lu comme les propres (règles 1 à 3 ci-dessus : variante du jour, conditions, renvois
+  gardés, ligne vide de fin), puis rendu tel quel. `ordo` prend la section sans `getitem` ni
+  `specials` : parenthèses, « (Alléluia…) », « _ », rubriques « ! », jetons (`&Gloria`,
+  `&DominusVobiscum`, `$Per Dominum`…), « N.p » et « N.b » y restent, et aussi des marques
+  qu'aucune des quatorze sections de l'Ordo de l'oracle ne contient (**mesuré**, 2020-2050) :
+  - `wait5`, `wait10`, `wait16` (Samedi saint) et l'accent grave (vendredi et samedi saints) : marques
+    d'édition, que DO ôte à l'affichage (`webdia.pl`, `setcell`, l. 690 et 694) ;
+  - `&Alpha;`, `&Omega;` et `&Psi;` (Samedi saint) : entités HTML (lettres grecques), pas des jetons
+    « & » de DO.
+- **Texte absent** : une section demandée et absente du formulaire est dite absente
+  (`⟦manquant fichier:section⟧`), jamais remplacée. DO n'afficherait rien (chaîne vide). Aucun cas en
+  2020-2050.
+- Ces textes sont longs (blancs de fin ôtés) : `[Prelude]` du Samedi saint 69 581 caractères, du
+  Vendredi saint 42 599, des Rameaux 13 539 ; `[Post Missam]` 7 327 ; Chandeleur 7 298, Cendres 4 422,
+  messe chrismale 138. Les deux premiers finissent leur fichier : Vigilia y met une ligne vide de plus
+  que DO (règle 3, « fin de fichier »), sans autre effet.
+- Durée : sous Node, composer le Vendredi saint prend 0,2 ms et le Samedi saint 0,4 ms (médianes), pour
+  0,3 ms un jour ordinaire ; sous `--jitless`, 0,2 et 0,4 ms, bien moins qu'un jour ordinaire (1,3 ms).
+  **Mesuré** sur les 365 jours de 2026, propres seuls, textes relus, médiane de 15 calculs par jour, trois
+  fois (script jetable). Dans le budget ([calendrier.md](calendrier.md), « Performance »).
+- Ligne de commande : `mass` les montre à leur place, avec leurs sources
+  (`packages/liturgy-cli/README.md`).
+- Hors de la phase, à faire à l'affichage (phase 3) : leur mise en page (rubriques, chants, parties du
+  prêtre) ; les noms du pape et de l'évêque dans le Te igitur de la Vigile (« N.p » :
+  `popeName.ablative` ; « N.b » : `bishopName.ablative`) ; ôter `wait<n>` et l'accent grave ; lire les
+  entités HTML comme des lettres ; l'orthographe (section suivante).
+
+## Orthographe : la base, pas la page de DO
+
+Vaut pour **tout** texte latin rendu : propres et parties ajoutées ; en phase 3, l'ordinaire.
+
+- **DO** change l'orthographe à l'affichage seulement. `setcell` (`horas/webdia.pl`, l. 688) passe tout
+  texte latin par `spell_var` (`horas/horascommon.pl`, l. 2300-2316). Pour la version 1960 : « j »
+  devient « i », « J » devient « I » (sauf « H-Jesu ») et « er eúmdem » devient « er eúndem » (« Per
+  eúmdem », « Per eúndem »), hors des balises HTML. Le latin d'une page de DO n'a donc aucun « j ».
+- **Vigilia** rend l'orthographe de la base, donc des fichiers de DO : rien n'est changé. Les deux
+  orthographes s'y mêlent, parfois dans un même texte : `Quad6-6r [Prelude]` (Vigile pascale) a
+  « Jesum » et « Iesum ». **Mesuré** dans l'oracle, avant l'affichage : 11 837 « j » dans les quatorze
+  sections de l'Ordo en 2026 ; « Per eúmdem » dans un seul texte de la messe en 2020-2050, le
+  `[Prelude]` du Vendredi saint (`Quad6-5r`).
+- La comparaison ne voit pas cet écart : elle porte sur le texte d'avant l'affichage
+  ([fidelite.md](fidelite.md), « Ce que cela ne prouve pas »).
+- **Question au propriétaire** (phase 3 ; rien n'est tranché) : (a) montrer l'orthographe de la base ;
+  (b) appliquer à l'affichage la règle de DO, sans changer la base. Recommandation : (a) tant que le
+  missel de référence n'est pas désigné, puis suivre ce missel.
+- Autre règle de `setcell` (l. 684-685) : à partir de la Septuagésime (semaines
+  `Quadp|Quad[1-5]|Quad6-[0-5]`), DO ôte « allelúia » de tout texte affiché. Sans effet sur nos textes :
+  de la Septuagésime au Vendredi saint, aucun n'en contient en 2020-2050 (**mesuré** dans l'oracle,
+  jetons non développés). Pour l'ordinaire : à voir en phase 3.
+
 ## Mesures (2020-2050)
+
+Parties ajoutées (23 décembre 2026, `liturgie:comparer -- --check`, code 0) : clés
+`missa.propers.Prelude` et `missa.propers.PostMissam`, 0 écart dans les deux passes, texte identique
+partout (11 592 messes chacune ; 186 textes `Prelude`, dont 62 « Full text », et 31 `PostMissam` ;
+`null` des deux côtés ailleurs). Titre et rang aussi (`missa.title`, `missa.rank`) : 0 écart de
+fidélité ; passe des réglages, 5 écarts chacun, les jours où le gagnant de la messe diffère. **Vérifié.**
+
+Gloria et Credo des messes « Full text » (23 décembre 2026) : `null` chez les deux, pour 62 messes ; les
+11 530 autres gardent leur valeur (**vérifié**, ancienne et nouvelle sorties de l'oracle comparées ligne à
+ligne). Mêmes nombres dans les deux passes, `--check` à 0. Une égalité de `null` ne prouve rien : la preuve
+de ces jours est le texte de `[Prelude]`.
+
+Composition des propres (11 décembre 2026, piste « propres » du lot P13, partie de `f51a869`, avant
+la relecture de P12 ; `liturgie:comparer -- --check`) : passe de fidélité, 0 écart sur les dix
+sections (11 592 messes) ; `Introitus`, `Oratio`, `Graduale`, `Offertorium`, `Secreta`, `Prefatio`,
+`Communio` identiques partout ; `Lectio` 103, `Evangelium` 168, `Postcommunio` 2 identiques aux
+lignes vides près (règle 3 ; `Postcommunio` : `Commune/Coronatio` le 18 mai 2039 et 2050). Passe des
+réglages : 1 986 écarts (piste seule : 953 du plan de la messe d'avant les quatre clés de la relecture
+de P12, et 1 033 des propres), tous attribués à une décision du propriétaire (propres : préface 800,
+collecte et postcommunion 75 chacune, secrète 53, autres sections 5 chacune). **Vérifié.**
+
+Second tour de la relecture de P13 (11 décembre 2026, `liturgie:comparer -- --check`) : mêmes nombres
+dans les deux passes ; `decisionDisagreements` : `secretPostcommunionCommemorations` 4 jours, 0 écart
+attribué (réglée sur `do`) ; `coronationOnMissionSunday` 0. Option `same-as-collect` imposée
+(`--decision`) : 8 unités changent (secrète et postcommunion des 4 jours). Hors de 2020-2050, oracle de
+DO de la relecture (1960-1985, 2051-2075, passe de fidélité) : 0 écart sur les dix sections (8 avant le
+second tour : secrète et postcommunion des 10 mai 1961, 1972, 2051, 2056). **Vérifié.**
+
+Après la fusion des pistes P13 et P14 (11 décembre 2026, `feature/phase-2-messe`,
+`liturgie:comparer -- --check`, code 0) : clés des propres, mêmes nombres dans les deux passes. Passe
+des réglages : plan de la messe 968 écarts (gagnant de l'office compris ; ci-dessous) et propres
+1 033, soit 2 001, tous attribués ; avec la couleur (`horas.color` 170, `missa.color` 66, dont les 3
+écarts de fidélité du 3 février, classés), 2 237 en tout, dont 2 234 hors fidélité, tous attribués
+(`docs/fidelite.md`, « Comparaison liturgique », entrée de la fusion). Passe de fidélité : 0 écart
+sur les clés de la messe hors de la couleur. **Vérifié** (relecture de la fusion). Mêmes nombres au
+lot P17 (23 décembre 2026) : **vérifié**.
 
 `npm run liturgie:comparer -- --check` (10 décembre 2026 ; relecture de P12, 11 décembre 2026) :
 
 - Passe de fidélité (`divinum-officium`) : 0 écart sur toutes les clés comparées, dont `missa.winner`,
   `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
   `lastGospel`, `coronatio`, `commemorations` (11 592 messes). **Vérifié.** Depuis la relecture,
-  aussi le formulaire de chaque messe, que la composition (lot P13) lira : `massChoice` (nom de la
+  aussi le formulaire de chaque messe, que la composition (lot P13) lit : `massChoice` (nom de la
   messe), `rankLine`, `rule` (conditions de la messe n jugées), `commune` ; 0 écart. **Vérifié.**
 - Passe des réglages (`current`) : 968 écarts, tous attribués à une décision du propriétaire :
   préface 800, Credo 77, mémoires 35, couronnement 31, gagnant de la messe 5, rang, règle et commun
@@ -283,13 +545,36 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
   clé ou une trace en 2020-2050 (vues par `liturgie:comparer` et `test:contenu`) ; 3 sont sans effet
   avec les données de 1960 : office du samedi relu, borne du 6 janvier de la préface de Noël (non
   atteinte), « =…; » de la préface d’une mémoire (le plan ne garde que le nom ; la composition, lot
-  P13, lira ce reste).
+  P13, lit ce reste depuis la fusion des pistes P13 et P14 : effet de cette mutation sur les propres
+  non mesuré, la mesure étant d'avant la composition).
 - **Vérifié** aussi (second tour de la relecture de P12) : nom du pape du réglage sous chaque option
   du couronnement, « N. » sans lui ; phrase de la préface quand sa section manque (« aucune ») ; tests
   sans base, qui échouent sur le code d'avant. Jours qui séparent les lectures (a) et (b) du renvoi
   (ci-dessus) et fenêtre de (b) : mesurés sur la base publique.
+- **Vérifié (P13)** : propres identiques à l'oracle, ou aux lignes vides près, sur 2020-2050 ; chaque
+  messe de 2026 composée sans exception ni marque « manquant », sous les deux politiques
+  (`liturgy-cli/test-content/compose-mass.test.ts`) ; règles 1 à 9 testées sans base
+  (`liturgy-engine/test/mass/`, `test/text/` ; sujets `tempore` et `die` : chaque branche de
+  `get_tempus_id` et de `get_dayname_for_condition`, hors Vêpres et Complies, relecture de P13).
+- **Vérifié (relecture de P13, second tour)** : listes de la secrète et de la postcommunion refaites
+  comme DO : les quatre 10 mai de DO hors de 2020-2050 (1961, 1972, 2051, 2056) composés comme l'oracle
+  de la relecture (`compose-mass.test.ts`, avec la base ; comparaison de l'oracle 1960-1985 et
+  2051-2075 : 0 écart sur les dix sections) ; `secretPostcommunionCommemorations` consultée les 4
+  jours de son `disagreesOn` en 2020-2050, sous les trois politiques, et `coronationOnMissionSunday`
+  jamais ; chacune testée sans base dans les deux sens. La comparaison lit aussi les décisions de la
+  composition (`VigiliaComposedMass`, `tools/reference`).
+- **Vérifié (parties ajoutées, 23 décembre 2026)** : `[Prelude]` et `[Post Missam]` identiques au texte
+  que rend `ordo` de DO, appelé lui-même par l'oracle, sur les 217 messes qui les ont ; appel contrôlé
+  par un script jetable, avec le vrai Ordo (`getordinarium` et `specials` de DO, affichage seul
+  retenu) : 11 592 messes, 0 différence. Sept textes gardés par leur empreinte
+  (`liturgy-cli/test-content/added-parts.test.ts`) ; chaque branche testée sans base
+  (`liturgy-engine/test/mass/added-parts.test.ts`).
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
   jour du renvoi du couronnement (question ouverte, lecture a codée) ; tous les numéros du Code (à
-  vérifier, Q-E1).
+  vérifier, Q-E1) ; ligne vide après chaque section (règle 3 de la composition) ; forme de l'option
+  `sub-unica` (règle 7, question ouverte au registre) ; présence d'une oraison jugée sur les noms de
+  sections (`sectionNames`) pour les listes de la secrète et de la postcommunion, comme pour la
+  collecte (lot P11).
 - **Non testé** : messe solennelle (`$solemn`), autres versions que 1960, messes votives, propres
-  locaux, années hors de 2020-2050 avec la base (tests sans base seulement).
+  locaux, années hors de 2020-2050 avec la base (tests sans base seulement) ; oraison pour plusieurs
+  papes (`Oratio91`, absente de `Commune/C4b`).

@@ -40,14 +40,15 @@ function selectOn(date: string, impeded: readonly string[], settings: EngineSett
   return selectWithSlots(date, Object.fromEntries(impeded.map((day) => [day, 3])), settings);
 }
 
-const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30, popeName: 'Pius' } };
+const PIUS = { accusative: 'Pium', ablative: 'Pio' };
+const CONFIGURED = { policy: 'current', papalCoronation: { month: 12, day: 30 }, popeName: PIUS };
 
 describe('selectCoronation', () => {
   it('renvoi à travers le changement d’année (30 et 31 décembre empêchés)', () => {
     const impeded = ['2026-12-30', '2026-12-31'];
     expect(selectOn('2026-12-30', impeded, CONFIGURED).coronation).toBeNull();
     expect(selectOn('2026-12-31', impeded, CONFIGURED).decisions).toEqual([]);
-    expect(selectOn('2027-01-01', impeded, CONFIGURED).coronation).toEqual({ popeName: 'Pius' });
+    expect(selectOn('2027-01-01', impeded, CONFIGURED).coronation).toEqual({ popeName: PIUS });
     expect(selectOn('2027-01-02', impeded, CONFIGURED).coronation).toBeNull();
   });
 
@@ -61,6 +62,12 @@ describe('selectCoronation', () => {
     });
   });
 
+  it('jour réglé sans nom du pape : oraison dite avec « N. » ; nom sans jour : rien (relecture de P13)', () => {
+    const settings = { policy: 'current', papalCoronation: { month: 12, day: 30 } };
+    expect(selectOn('2026-12-30', [], settings).coronation).toEqual({ popeName: null });
+    expect(selectOn('2026-12-30', [], { policy: 'current', popeName: PIUS }).coronation).toBeNull();
+  });
+
   it('début du domaine (1583) : les jours d’avant 1583 ne sont pas lus', () => {
     expect(selectOn('1583-01-02', [], CONFIGURED).coronation).toBeNull();
   });
@@ -70,21 +77,21 @@ describe('selectCoronation', () => {
     (slot) => {
       const isImpeded = [1, 2, 3, 8].includes(slot);
       const { coronation } = selectWithSlots('2026-12-30', { '2026-12-30': slot }, CONFIGURED);
-      expect(coronation).toEqual(isImpeded ? null : { popeName: 'Pius' });
+      expect(coronation).toEqual(isImpeded ? null : { popeName: PIUS });
     },
   );
 
   it('n° 8 (Défunts, 2 novembre) : oraison renvoyée au 3 novembre', () => {
-    const settings = { policy: 'current', papalCoronation: { month: 11, day: 2, popeName: 'Pius' } };
+    const settings = { policy: 'current', papalCoronation: { month: 11, day: 2 }, popeName: PIUS };
     const slots = { '2026-11-02': 8 };
     expect(selectWithSlots('2026-11-02', slots, settings).coronation).toBeNull();
-    expect(selectWithSlots('2026-11-03', slots, settings).coronation).toEqual({ popeName: 'Pius' });
+    expect(selectWithSlots('2026-11-03', slots, settings).coronation).toEqual({ popeName: PIUS });
   });
 
   it('date réglée au 28 février : dite les années communes et bissextiles (29 février refusé)', () => {
-    const settings = { policy: 'current', papalCoronation: { month: 2, day: 28, popeName: 'Pius' } };
-    expect(selectOn('2027-02-28', [], settings).coronation).toEqual({ popeName: 'Pius' });
-    expect(selectOn('2028-02-28', [], settings).coronation).toEqual({ popeName: 'Pius' });
+    const settings = { policy: 'current', papalCoronation: { month: 2, day: 28 }, popeName: PIUS };
+    expect(selectOn('2027-02-28', [], settings).coronation).toEqual({ popeName: PIUS });
+    expect(selectOn('2028-02-28', [], settings).coronation).toEqual({ popeName: PIUS });
     expect(selectOn('2028-02-29', [], settings).coronation).toBeNull();
   });
 });

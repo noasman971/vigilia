@@ -1,7 +1,8 @@
 /**
  * Décisions de la phase 2 dont le point de décision n'est pas encore écrit dans le moteur (plan de la
  * phase 2, lot P08, étape 4). Chaque lot retire les siennes quand il écrit leur point
- * (`applyDecision`) ; la liste doit être vide à la fin du lot P15.
+ * (`applyDecision`) ; la liste doit être vide à la fin du lot P15 (vide depuis la fusion des pistes
+ * P13 et P14 ; le méta-test de fichiers l'exige depuis le lot P15).
  *
  * Tant qu'une décision y figure, son réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la
  * comparaison la note « non mesurée », sans échec (les confirmations et les entrées à une option,
@@ -17,15 +18,12 @@ import { getRubricDecision, type RubricDecisionId } from './decision-register.ts
 
 /** Décisions de la phase 2 sans point de décision écrit, par groupe du registre. */
 export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
-  // Calendrier, commémoraisons, messe : tous écrits (lots P09 à P12 ; massPrecedenceRanks,
-  // papalCoronationAnniversary et les dix décisions de la messe au lot P12).
-  // Couleur : lot P14.
-  'roseVestments',
-  'dayColorSource',
-  'sacredHeartColor',
-  'dedicationFeasts',
-  // Textes : lot P13.
-  'nonRubrica1960Condition',
+  // Tous écrits. Calendrier, commémoraisons, messe : lots P09 à P12 (massPrecedenceRanks,
+  // papalCoronationAnniversary et les dix décisions de la messe au lot P12), puis
+  // secretPostcommunionCommemorations et coronationOnMissionSunday (relecture de P13). Textes :
+  // nonRubrica1960Condition (lot P13). Couleur : les huit écrits au lot P14 et à sa relecture
+  // (roseVestments, dayColorSource, triduumOfficeColor, easterVigilMassColor,
+  // pentecostVigilOfficeColor, sacredHeartColor, dedicationFeasts, trinityAndCorpusChristiColor).
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);

@@ -1,11 +1,12 @@
 /**
  * Rapport d'impact d'une variante des réglages (ADR 0008, section 8.7) : `--decision id=option` ou
- * `--policy <politique>`. Squelette du lot P02 : il liste les unités où la valeur de Vigilia sous la
- * variante diffère de sa valeur sous `current`. Vide tant que le moteur ne calcule rien ; complété au
- * lot P15 (impact par décision dans `docs/decisions-rubriques.md`).
+ * `--policy <politique>`. Il liste les unités où la valeur de Vigilia sous la variante diffère de sa
+ * valeur sous `current`, et les jours touchés. Squelette du lot P02, complété au lot P15 : un fichier
+ * par option essayée (une décision à trois options en a deux), liste des jours. Les nombres de chaque
+ * décision vont au dossier de validation (`docs/validation-des-rubriques.md`).
  *
- * Écrit dans `.cache/reference/liturgy/impact/` : `impact-<id>.json` ou `impact-policy-<politique>.json`.
- * Sans texte : un texte des propres y est noté par son empreinte.
+ * Écrit dans `.cache/reference/liturgy/impact/` : `impact-<id>-<option>.json` ou
+ * `impact-policy-<politique>.json`. Sans texte : un texte des propres y est noté par son empreinte.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,11 +24,14 @@ export type ImpactEntry = { unit: string; currentValue: ComparableValue; variant
 
 /** Contenu d'un rapport d'impact. */
 export type ImpactReport = {
-  schema: 1;
+  /** 2 depuis le lot P15 (`dates`, nom du fichier avec l'option). */
+  schema: 2;
   variant: ImpactVariant;
   comparedTo: 'current';
   /** Jours touchés (au moins une unité). */
   dayCount: number;
+  /** Ces jours, dans l'ordre (« AAAA-MM-JJ »). */
+  dates: string[];
   /** Unités touchées, par famille. */
   unitCountsByFamily: Record<string, number>;
   units: ImpactEntry[];
@@ -67,23 +71,26 @@ export function buildImpactReport(variant: ImpactVariant, entries: readonly Impa
     const family = `${place.replace(/:\d+$/u, '')}.${key}`;
     unitCountsByFamily[family] = (unitCountsByFamily[family] ?? 0) + 1;
   }
+  const dates = [...new Set(entries.map(({ unit }) => unit.slice(0, 10)))].sort();
   return {
-    schema: 1,
+    schema: 2,
     variant,
     comparedTo: 'current',
-    dayCount: new Set(entries.map(({ unit }) => unit.slice(0, 10))).size,
+    dayCount: dates.length,
+    dates,
     unitCountsByFamily,
     units: [...entries],
   };
 }
 
 /**
- * Nom du fichier d'un rapport d'impact.
+ * Nom du fichier d'un rapport d'impact : décision et option (une décision à trois options a deux
+ * variantes), ou politique.
  * @param variant Variante mesurée.
  */
 export function describeImpactFileName(variant: ImpactVariant): string {
   return variant.kind === 'decision'
-    ? `impact-${variant.decisionId}.json`
+    ? `impact-${variant.decisionId}-${variant.option}.json`
     : `impact-policy-${variant.policy}.json`;
 }
 

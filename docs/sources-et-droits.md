@@ -134,8 +134,9 @@ Mise en œuvre :
 - Un titre du calendrier déclenché se note dans `calendarTitles` de `language-check-exceptions.json`
   (`monthDay`, `position`, `file`, `reason`), ou se soumet au propriétaire. Le schéma n'a pas de règle
   d'exclusion pour le calendrier. **Jamais de correction du titre.** Un seul, noté : `05-26` position 1
-  (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; son sort
-  se décide en phase 2.
+  (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; il
+  reste tel quel, et rien ne le montre ([modele-de-donnees.md](modele-de-donnees.md),
+  « calendar_entries »).
 - Mesuré le 4 décembre 2026 : 36 661 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
   contrôlés, 1 déclenché, 1 exception. Avant les
   exclusions, sur la base de la phase 0, le même contrôle déclenchait 49 textes, tous en anglais.

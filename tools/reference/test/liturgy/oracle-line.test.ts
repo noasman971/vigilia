@@ -65,6 +65,8 @@ describe('parseOracleLine', () => {
     const mass = createMassLine('2026-04-03', {
       isFullText: true,
       commemorations: [],
+      gloria: null,
+      credo: null,
       preface: null,
       communicantes: null,
       hancIgitur: null,
@@ -93,6 +95,7 @@ describe('parseOracleLine', () => {
       'inside-winner-communicantes',
       'skipped-by-check-ultima-ev',
       'full-text',
+      'part-not-requested',
     ] as const) {
       const line = createProperLine('2026-04-03', {
         text: null,

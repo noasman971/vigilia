@@ -71,7 +71,12 @@ export type LiturgyComparisonInput = {
 
 /** Résultat de la comparaison. */
 export type LiturgyComparisonResult = {
-  range: { days: number; masses: number; properSections: number };
+  range: {
+    days: number;
+    masses: number;
+    /** Sections des propres lues dans l'oracle, seize par messe : douze seulement sont comparées. */
+    properSections: number;
+  };
   passes: PassResult[];
   laudesEqualsMass: number;
   /** Nom de sortie → empreinte (hors des dates exclues). */

@@ -904,7 +904,8 @@ Un autre chiffre arrête la phase : on cherche pourquoi avant de continuer.
   le fichier brut, par `do_read` (`horasscripts.pl`, `sub psalm` ; `missa/ordo.pl`, `sub getordinarium`),
   pas par `setupstring`. L'outil compare donc aussi chaque `__preamble` au fichier brut
   (`src/raw-preamble-check.ts`) : 211 sur 211 identiques aux espaces près. Le traitement des lignes
-  conditionnelles à l'affichage reste à établir en phase 2.
+  conditionnelles à l'affichage reste à établir : phase 3 pour l'ordinaire de la messe, phase 5 pour les
+  psaumes (corrigé le 23 décembre 2026 : la phase 2 ne lit aucun de ces fichiers).
 - La base à comparer : `--base <chemin>`, par défaut `content/build/public.sqlite`. Schéma 0 (phase 0) ou
   1, détecté par `PRAGMA user_version` et la présence de `textes` ou `texts`.
 - `includedFolders` et `exclusions` de `divinum-officium.json`.

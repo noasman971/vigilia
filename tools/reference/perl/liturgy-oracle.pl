@@ -11,7 +11,8 @@
 #   - les tests de getitem (propers.pl, l. 857-879), de oratio (l. 175-211) et le versement de
 #     officestring (SetupString.pl, l. 860-917), pour nommer la source d'une section ;
 #   - l'ordre et les sauts de l'Ordo : ordo (ordo.pl, l. 16-39 : $solemn du triduum, « Full text »),
-#     specials (propers.pl, l. 43-48 : règle « Communicantes » ; l. 64-83 : blocs « !*& ») ;
+#     specials (propers.pl, l. 43-48 : règle « Communicantes » ; l. 64-83 : blocs « !*& ») ; les parties
+#     ajoutées avant et après l'Ordo (ordo.pl, l. 35-66) ne sont pas recopiées : ordo lui-même les rend ;
 #   - les quatre renvois de itemissaest (propers.pl, l. 1257-1260).
 # Avis complet de la licence MIT : THIRD_PARTY_LICENSES.md.
 # Conception : docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md, sections 8.1, 8.2 et 8.6.
@@ -31,16 +32,19 @@
 # Messe : les fonctions sont appelées une fois chacune, dans l'ordre de l'Ordo (ordo.pl, l. 16-69) :
 # d'abord les crochets « !*& » de Ordo/Ordo.txt (GloriaM, Credo, CheckUltimaEv), évalués par specials,
 # puis les fonctions « & » (collect, prefatio, communicantes, hancigitur, itemissaest…). Ce que l'Ordo
-# n'appelle pas n'est pas appelé (règle « Communicantes », dernier Évangile ôté, « Full text »).
+# n'appelle pas n'est pas appelé (règle « Communicantes », dernier Évangile ôté, « Full text »). Ce qu'il
+# évalue puis jette n'est pas rendu : Gloria et Credo d'une messe « Full text » valent null.
 # Les fonctions de Divinum Officium ne sont enveloppées que pour observer (d'où vient une commémoraison,
 # quelle section de Ordo/Prefationes.txt est lue : marque ajoutée à la lecture, ôtée du texte rendu) ;
-# elles rendent le même résultat. Seule exception, en mode --propers : resolve_refs rend son texte tel
-# quel et setfont rend « <<texte>> », pour donner le texte d'avant l'affichage.
+# elles rendent le même résultat. Exceptions, en mode --propers : resolve_refs rend son texte tel quel et
+# setfont rend « <<texte>> », pour donner le texte d'avant l'affichage ; et, le temps de lire les parties
+# ajoutées, ordo est appelé avec un Ordo d'une ligne et un affichage qui garde le script reçu.
 #
 # Sortie standard (UTF-8, JSON::PP, clés triées), une ligne par unité, champ « schema » = 2 :
 #   - office : une ligne par date ;
 #   - messe : une ligne par date et par messe ;
-#   - messe avec --propers : une ligne par date, messe et section.
+#   - messe avec --propers : une ligne par date, messe et section : les quatorze sections de l'Ordo, et
+#     les parties ajoutées avant ([Prelude], première ligne) et après ([Post Missam], dernière ligne).
 # Les valeurs sont les chaînes brutes de Divinum Officium (fichiers avec « .txt », rangs en texte) ; la
 # normalisation est l'affaire du comparateur. Erreur standard : lignes « diagnostic TAB nom TAB valeur »,
 # lues par src/liturgy/run-oracle.ts. Le script ne lit que la copie et n'écrit rien sur le disque.
@@ -595,15 +599,19 @@ sub classify_dismissal {
 # Clés de la messe (ADR 0008, section 6.3), dans l'ordre de l'Ordo : crochets de specials (Gloria, Credo,
 # dernier Évangile), puis fonctions « & » (commémoraisons de la collecte, préface, Communicantes, Hanc
 # igitur, renvoi). Le couronnement ne dépend que de la date. Avec « Full text », specials a évalué les
-# crochets, mais ordo n'affiche que [Prelude] (ordo.pl, l. 35-39) : aucune fonction « & » n'est appelée.
+# crochets, mais ordo jette ce qu'il a rendu et n'affiche que [Prelude] (ordo.pl, l. 35-39) : Gloria et
+# Credo valent null, comme les autres clés de l'Ordo, et aucune fonction « & » n'est appelée. Leur valeur
+# serait d'ailleurs fausse : le Samedi saint, gloriflag dit « omis », et [Prelude] contient le Gloria.
 sub read_mass_keys {
   @main::s = ();
   my $hooks = read_ordo_hooks();
-  my %keys = (gloria => $hooks->{gloria}, credo => $hooks->{credo}, isFullText => to_boolean($hooks->{isFullText}),
+  my %keys = (isFullText => to_boolean($hooks->{isFullText}),
     coronatio => to_boolean(main::check_coronatio($main::day, $main::month)));
   if ($hooks->{isFullText}) {
-    return (%keys, commemorations => [], map { $_ => undef } qw(preface communicantes hancIgitur dismissal lastGospel));
+    my @ordo_keys = qw(gloria credo preface communicantes hancIgitur dismissal lastGospel);
+    return (%keys, commemorations => [], map { $_ => undef } @ordo_keys);
   }
+  @keys{qw(gloria credo)} = @$hooks{qw(gloria credo)};
   # En 1960, Ultimaev rend toujours l'Initium (propers.pl, l. 1296-1311) ; CheckUltimaEv saute le bloc.
   $keys{lastGospel} = $hooks->{isUltimaEvOmitted} ? undef : 'Initium';
   $keys{commemorations} = read_mass_commemorations();
@@ -762,6 +770,79 @@ sub read_ordo_branch_section {
   return ($text, \%source);
 }
 
+# Parties que la règle ajoute avant et après l'Ordo : [section du gagnant, nom dans la sortie].
+my @ADDED_PARTS = (['Prelude', 'Prelude'], ['Post Missam', 'PostMissam']);
+# Marques posées le temps de l'appel d'ordo, sans « _ » (ordo y coupe les textes).
+my $ORDO_LINE = '@@ORDO@@';
+my ($PART_START, $PART_END) = ('@@PART:', '@@END@@');
+
+# Parties ajoutées, rendues par ordo lui-même (ordo.pl, l. 16-69) : la règle n'est pas recopiée. Le temps
+# de l'appel, getordinarium rend une ligne qui tient lieu de l'Ordo, specials la laisse telle quelle (ses
+# crochets, évalués juste avant par read_ordo_hooks, ne changent pas $rule) et print_content garde le
+# script au lieu de l'afficher. Les deux sections du gagnant portent une marque de début et une de fin :
+# ordo les coupe sur « _ », et les morceaux remis bout à bout redonnent le texte exact. À appeler avant
+# les fonctions « & » : prefatio ajoute une ligne à $rule (propers.pl, l. 1101), qu'ordo ne voit pas (les
+# suffrages d'oratio, l. 340 et 347, sont hors de 1960 : elle rend l. 336-339). Rend un hachage : nom de la
+# section → texte brut (chaîne vide si le gagnant ne l'a pas), sans les parties que la règle ne demande pas.
+sub read_added_parts {
+  my ($hooks) = @_;
+  my $script;
+  {
+    no strict 'refs';
+    no warnings 'redefine';
+    local *main::getordinarium = sub { return ($ORDO_LINE) };
+    local *main::specials = sub { return @{$_[0]} };
+    local *main::print_content = sub { $script = [@{$_[1]}]; return };
+    local $main::rule = $main::rule;    # « Full text » : ordo y met « Prelude »
+    local @main::winner{map { $_->[0] } @ADDED_PARTS} = map { mark_added_part($_->[0]) } @ADDED_PARTS;
+    main::ordo();
+  }
+  die "liturgy-oracle.pl : ordo n'a rien affiché.\n" unless defined $script;
+  my ($ordo_index) = grep { $script->[$_] eq $ORDO_LINE } 0 .. $#$script;
+  die "liturgy-oracle.pl : Ordo vidé sans la règle « Full text », ou gardé avec elle.\n"
+    if defined $ordo_index ? $hooks->{isFullText} : !$hooks->{isFullText};
+  $ordo_index = @$script unless defined $ordo_index;
+  return {
+    take_added_part([@$script[0 .. $ordo_index - 1]]),
+    take_added_part([@$script[$ordo_index + 1 .. $#$script]]),
+  };
+}
+
+# Section du gagnant entre ses deux marques.
+sub mark_added_part {
+  my ($section) = @_;
+  my $text = $main::winner{$section};
+  return "$PART_START$section\@\@" . (defined $text ? $text : '') . $PART_END;
+}
+
+# Section et texte d'une partie, d'après les morceaux du script avant ou après l'Ordo ; rien s'il n'y en a
+# pas. Un script d'une autre forme arrête l'oracle : le texte serait faux.
+sub take_added_part {
+  my ($pieces) = @_;
+  my $text = join '_', @$pieces;
+  return () if $text eq '';
+  $text =~ s/_\z//;    # ligne vide mise par ordo entre [Prelude] et l'Ordo (l. 45)
+  $text =~ s/\A\Q$PART_START\E([^@]*)\@\@//
+    or die "liturgy-oracle.pl : partie ajoutée sans marque de début.\n";
+  my $section = $1;
+  $text =~ s/\Q$PART_END\E\z// or die "liturgy-oracle.pl : [$section] sans marque de fin.\n";
+  die "liturgy-oracle.pl : marque restée dans [$section].\n" if $text =~ /\@\@(?:PART|END|ORDO)/;
+  return ($section, $text);
+}
+
+# Ligne d'une partie ajoutée : son texte et le fichier du gagnant d'où il vient. Partie que la règle ne
+# demande pas : texte null, branche « part-not-requested ». Demandée mais absente du gagnant : ordo
+# n'affiche rien, texte vide, branche « missing ».
+sub describe_added_part {
+  my ($section, $parts) = @_;
+  return (undef, {function => 'ordo', items => [], ordoBranch => 'part-not-requested'})
+    unless exists $parts->{$section};
+  my $is_present = defined $main::winner{$section};
+  my %item = (type => $section, section => $section, branch => $is_present ? 'winner' : 'missing',
+    file => $is_present ? find_winner_section_file($section) : undef);
+  return ($parts->{$section}, {function => 'ordo', items => [\%item]});
+}
+
 # Sections, dans l'ordre de l'affichage (Ordo/Ordo.txt) suivi par le prototype de la conception :
 # [section, fonction de propers.pl, étiquette des oraisons].
 my @PROPER_STEPS = (
@@ -781,19 +862,28 @@ my @PROPER_STEPS = (
   ['UltimaEvangelium', 'Ultimaev'],
 );
 
-# Propres d'une messe : crochets de specials d'abord (read_ordo_hooks), puis chaque section dans l'ordre
-# de l'Ordo, par sa fonction ou par la branche de l'Ordo qui en tient lieu.
+# Propres d'une messe : crochets de specials d'abord (read_ordo_hooks), puis les parties ajoutées, avant
+# que les fonctions « & » ne touchent à $rule, puis chaque section dans l'ordre de l'Ordo, par sa fonction
+# ou par la branche de l'Ordo qui en tient lieu. [Prelude] sort en tête, [Post Missam] à la fin.
 sub print_mass_propers {
   my ($iso, $mass) = @_;
   my $winner = $main::winner;
+  my $print_section = sub {
+    my ($section, $text, $source) = @_;
+    print_unit({date => $iso, domain => 'missa', massNumber => $mass->{massNumber}, section => $section,
+      winner => $winner, text => remove_carriage_returns($text), source => $source, error => read_engine_error()});
+  };
   @main::s = ();
   my $hooks = read_ordo_hooks();
+  my $parts = read_added_parts($hooks);
+  my ($before, $after) = map { [$_->[1], describe_added_part($_->[0], $parts)] } @ADDED_PARTS;
+  $print_section->(@$before);
   for my $step (@PROPER_STEPS) {
     my $branch = find_ordo_branch($step->[0], $hooks);
     my ($text, $source) = defined $branch ? read_ordo_branch_section($step, $branch) : read_proper_section($step);
-    print_unit({date => $iso, domain => 'missa', massNumber => $mass->{massNumber}, section => $step->[0],
-      winner => $winner, text => remove_carriage_returns($text), source => $source, error => read_engine_error()});
+    $print_section->($step->[0], $text, $source);
   }
+  $print_section->(@$after);
 }
 
 # Chaque messe d'un jour : precedence avec $missanumber, puis les clés ou les propres.

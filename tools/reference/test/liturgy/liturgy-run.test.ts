@@ -124,7 +124,8 @@ function createFakeSide(
         appliedDecisions: [],
       })),
     composeMass: (date, massNumber) => ({
-      Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null,
+      texts: { Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null },
+      appliedDecisions: [],
     }),
   };
 }
@@ -215,7 +216,8 @@ describe('sans clé active (livrable du lot P02)', () => {
   it('écrit un texte des propres en écart par son empreinte dans le rapport', () => {
     const side = createFakeSide(DO_WINNERS);
     side.composeMass = (date, massNumber) => ({
-      Oratio: date === '2030-01-01' && massNumber === 1 ? 'Alter.' : null,
+      texts: { Oratio: date === '2030-01-01' && massNumber === 1 ? 'Alter.' : null },
+      appliedDecisions: [],
     });
     const setup = setUp({ comparedKeys: ['missa.propers.Oratio'], side });
     const check = updateThenCheck(setup);
@@ -315,6 +317,42 @@ describe('passe de fidélité', () => {
     expect(updateThenCheck(setup).verdict?.problems).toContain(
       'classement périmé (values-changed) : 2030-01-03|horas|winner',
     );
+  });
+
+  it('rang et titre : bloquants comme les autres clés, dans les deux passes', () => {
+    const plain = createFakeSide(DO_WINNERS);
+    // Rang et titre faux : le 1er janvier sous la politique de fidélité, le 2 sous les réglages.
+    const wrongDays = new Map([
+      ['2030-01-01', 'divinum-officium'],
+      ['2030-01-02', 'current'],
+    ]);
+    const headlines = new Map(
+      createFixtureYear().office.map((line) => [line.date, { rank: line.rank, title: line.title }] as const),
+    );
+    const readHeadline = (date: string, settings: VigiliaSettings) =>
+      wrongDays.get(date) === settings.policy ? { rank: '1', title: 'Alius' } : { ...headlines.get(date) };
+    const setup = setUp({
+      comparedKeys: ['horas.rank', 'horas.title', 'missa.rank', 'missa.title'],
+      side: {
+        ...plain,
+        computeDay: (date, settings) => ({ keys: readHeadline(date, settings), appliedDecisions: [] }),
+        planMass: (date, settings) =>
+          plain
+            .planMass(date, settings)
+            .map((mass) => ({ ...mass, keys: { ...mass.keys, ...readHeadline(date, settings) } })),
+      },
+    });
+    const problems = updateThenCheck(setup).verdict?.problems ?? [];
+    expect([...problems].sort()).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-02|horas|rank',
+      'écart des réglages sans décision (passe current) : 2030-01-02|horas|title',
+      'écart des réglages sans décision (passe current) : 2030-01-02|missa:1|rank',
+      'écart des réglages sans décision (passe current) : 2030-01-02|missa:1|title',
+      'écart non classé (passe de fidélité) : 2030-01-01|horas|rank',
+      'écart non classé (passe de fidélité) : 2030-01-01|horas|title',
+      'écart non classé (passe de fidélité) : 2030-01-01|missa:1|rank',
+      'écart non classé (passe de fidélité) : 2030-01-01|missa:1|title',
+    ]);
   });
 
   it('compte les textes identiques aux lignes vides près (« v. Orémus. » de DO face au jeton)', () => {
@@ -560,9 +598,10 @@ describe('variantes', () => {
     const outcome = run(setup, 'decision', { decision: { decisionId: 'fictaDecisio', option: 'do' } });
     expect(outcome.verdict).toBeNull();
     expect(existsSync(join(setup.paths.output, 'liturgy-expected-counts.measured.json'))).toBe(false);
-    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio.json'));
+    expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-fictaDecisio-do.json'));
     expect(readJson(outcome.impactPath!)).toMatchObject({
       dayCount: 1,
+      dates: ['2030-01-01'],
       unitCountsByFamily: { 'horas.winner': 1 },
     });
   });
@@ -571,7 +610,7 @@ describe('variantes', () => {
     const setup = setUp({ comparedKeys: ['horas.winner'], side: createFakeSide(DO_WINNERS) });
     const outcome = run(setup, 'policy', { policy: 'written-rubrics' });
     expect(outcome.impactPath).toBe(join(setup.paths.output, 'impact', 'impact-policy-written-rubrics.json'));
-    expect(readJson(outcome.impactPath!)).toMatchObject({ dayCount: 0, units: [] });
+    expect(readJson(outcome.impactPath!)).toMatchObject({ dayCount: 0, dates: [], units: [] });
   });
 });
 

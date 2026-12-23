@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 55 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 62 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -11,8 +11,11 @@
  *
  * Politique A (propriétaire, 4 décembre 2026) : une lecture explicite est `provisional`, réglée sur
  * `writtenRubricsOption`, à valider point par point ; une lecture non explicite est `pending`, réglée sur
- * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici et dans le registre),
- * jamais plusieurs en bloc. Les exemples des tests avec la base arrivent avec les points de décision.
+ * `do`. Une réponse du propriétaire fait passer **cette** entrée à `decided` (ici, dans le registre et
+ * dans le dossier de validation ; étapes : registre, « Modifier ce registre »), jamais plusieurs en
+ * bloc. Les exemples sur de vraies dates, une fois par option, sont dans les tests
+ * avec la base (`packages/liturgy-cli/test-content/rubric-decisions.test.ts`, lot P15) ; le champ
+ * `examples` reste vide. Dossier de validation : `docs/validation-des-rubriques.md`.
  */
 import type { RubricDecision } from './decision-types.ts';
 
@@ -449,12 +452,12 @@ export const RUBRIC_DECISIONS = [
     appliesOn: {
       kind: 'measured',
       expectedCount: 0,
-      note: 'Aucun effet mesuré sur le gagnant ; à remesurer par la comparaison.',
+      note: 'Mesuré au lot P15 : jamais consultée en 2020-2050, ni de 1583 à 4099 (politique de fidélité, office et messe) ; aucun effet sur le gagnant.',
     },
     disagreesOn: {
       kind: 'measured',
-      expectedCount: null,
-      note: 'Selon le point de décision (branche b2, exclusions de n. 112a-b) ; aucun gagnant changé (mesure de conception).',
+      expectedCount: 0,
+      note: 'Mesuré au lot P15 : 0 jour en 2020-2050 (comparaison) ; jamais consultée (branche b2, exclusions de n. 112a-b) de 1583 à 4099.',
     },
     examples: [],
     status: { state: 'pending' },
@@ -727,8 +730,8 @@ export const RUBRIC_DECISIONS = [
     doSource: [{ file: 'hc', lines: 'l. 516-548' }],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1018,6 +1021,44 @@ export const RUBRIC_DECISIONS = [
     status: { state: 'provisional', option: 'configured' },
   },
   {
+    id: 'coronationOnMissionSunday',
+    kind: 'latent',
+    phase: 2,
+    group: 'commemorations',
+    question:
+      "Anniversaire du couronnement un dimanche des Missions, sous l'option sub-unica de missionSundayCollect : deux oraisons à joindre sub unica (n. 449 et 453). Laquelle garder, et que devient l'autre ?",
+    rules: [
+      { source: 'CR', number: '444' },
+      { source: 'CR', number: '445' },
+      { source: 'CR', number: '449' },
+      { source: 'CR', number: '453' },
+    ],
+    options: {
+      do: { label: 'Oraison du pape jointe, Propagation dite en mémoire (forme de DO)', rules: [] },
+      'coronation-only': {
+        label: 'Oraison du pape jointe, Propagation omise',
+        rules: [
+          { source: 'CR', number: '444' },
+          { source: 'CR', number: '445' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Une seule oraison jointe sous la conclusion de celle de la messe (n. 445) ; s'il y en a plusieurs, une seule est gardée selon l'ordre de n. 444, les autres omises. Le c) de n. 444 cite n. 449 avant n. 453, sans dire si cet ordre départage (à vérifier).",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'pr', lines: 'l. 236-255, 311-324' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 0,
+      note: "Consultée seulement si l'oraison du couronnement est dite un dimanche des Missions sous sub-unica : un jour réglé du 18 au 24 octobre (option configured). Aucun cas en 2020-2050 : le 18 mai de DO n'est jamais un dimanche des Missions, et l'option configured omet l'oraison sans réglage.",
+    },
+    disagreesOn: { kind: 'dates', dates: [], note: 'Latente : aucun jour en 2020-2050.' },
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
     id: 'commemorationOrder',
     kind: 'disagreement',
     phase: 2,
@@ -1045,8 +1086,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 203,
-      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner.',
+      expectedCount: 207,
+      note: 'Mesuré au lot P11 : 203 jours (Laudes 198, messe 1 203), ceux où deux mémoires candidates au moins sont à ordonner. 207 depuis le lot P13 : le 20 octobre un dimanche (2024, 2030, 2041, 2047), Commune/Propaganda admise à la messe à côté de Tempora/10-DUP, comme chez DO.',
     },
     disagreesOn: {
       kind: 'measured',
@@ -1118,8 +1159,8 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 69,
-      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins. Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
+      expectedCount: 73,
+      note: "Mesuré au lot P11 : 69 jours (messe 1), ceux de IIe classe ou plus à deux candidates au moins ; 73 depuis le lot P13 (20 octobre un dimanche, Commune/Propaganda admise). Consultée aussi du 25 au 31 décembre depuis la relecture de P11 : aucun de ces jours n'a deux candidates en 2020-2050.",
     },
     disagreesOn: {
       kind: 'measured',
@@ -1128,6 +1169,50 @@ export const RUBRIC_DECISIONS = [
     },
     examples: [],
     status: { state: 'provisional', option: 'first-by-order' },
+  },
+  {
+    id: 'secretPostcommunionCommemorations',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'commemorations',
+    question:
+      "Secrète et postcommunion : quand une mémoire de la collecte n'a pas de texte pour cette oraison, faut-il dire une autre mémoire à sa place (DO), ou les mêmes mémoires qu'à la collecte ?",
+    rules: [
+      { source: 'CR', number: '480' },
+      { source: 'CR', number: '505' },
+    ],
+    options: {
+      do: {
+        label:
+          'Liste refaite pour chaque oraison : mémoire sans texte passée, une autre peut prendre sa place',
+        rules: [],
+      },
+      'same-as-collect': {
+        label: "Mêmes mémoires qu'à la collecte, texte absent marqué absent",
+        rules: [
+          { source: 'CR', number: '480' },
+          { source: 'CR', number: '505' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Autant de secrètes et de postcommunions que de collectes, dans le même ordre (n. 480, 505). Le Code ne prévoit pas une mémoire sans secrète ni postcommunion : le cas vient d'un texte que DO ne trouve pas (commun pascal Commune/C4p ou C5p, absent).",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'pr', lines: 'l. 286-344, 379-410, 511-565' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 4,
+      note: "Consultée quand la liste de la secrète ou de la postcommunion diffère de celle de la collecte (relecture de P13, second tour) : 4 jours en 2020-2050, messe 1, sous les trois politiques (mesuré, test avec base), ceux de disagreesOn. Hors de cette fenêtre, en plus : le 10 mai 1961, 1972, 2051 et 2056 (Pâques le 2 avril, vigile de l'Ascension), où une autre mémoire prend la place.",
+    },
+    disagreesOn: {
+      kind: 'dates',
+      dates: ['2020-05-20', '2023-05-17', '2034-05-17', '2045-05-17'],
+      note: "Mesuré (relecture de P13, second tour) : vigile de l'Ascension un 20 mai (S. Bernardin, Sancti/05-20) ou un 17 mai (S. Pascal Baylon, Sancti/05-17), communs C5 sans secrète ni postcommunion propres. DO ne dit aucune mémoire à la secrète ni à la postcommunion ; same-as-collect dit celle de la collecte, texte marqué absent.",
+    },
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'credoSecondClassFeasts',
@@ -1609,12 +1694,13 @@ export const RUBRIC_DECISIONS = [
     phase: 2,
     group: 'color',
     question:
-      'Couleur : une par domaine, tirée du titre du gagnant (DO), ou office et messe selon les rubriques, avec leurs parties ?',
+      'Office des Rogations, et parties des messes des Rameaux, du Vendredi saint et de la vigile pascale : couleur du titre (DO), ou selon les rubriques ?',
     rules: [
       { source: 'CR', number: '88' },
       { source: 'CR', number: '119b' },
       { source: 'CR', number: '122' },
       { source: 'CR', number: '126' },
+      { source: 'CR', number: '128b' },
       { source: 'CR', number: '130a' },
       { source: 'CR', number: '130c' },
       { source: 'CR', number: '132a' },
@@ -1622,17 +1708,26 @@ export const RUBRIC_DECISIONS = [
     options: {
       do: {
         label:
-          'Une couleur par domaine, tirée du titre du gagnant ; couleur du jour = celle de l’office (ordo de DO)',
+          'Couleur du titre, sans parties : office des Rogations violet ; Rameaux, Vendredi saint et vigile pascale d’une seule couleur',
         rules: [],
       },
       'office-and-mass': {
-        label: 'Office et messe selon les rubriques, avec les parties',
-        rules: [{ source: 'CR', number: '130a' }],
+        label:
+          'Selon les rubriques : office des Rogations blanc ; parties des messes des Rameaux, du Vendredi saint et de la vigile pascale',
+        rules: [
+          { source: 'CR', number: '119b' },
+          { source: 'CR', number: '122' },
+          { source: 'CR', number: '126' },
+          { source: 'CR', number: '128b' },
+          { source: 'CR', number: '130a' },
+          { source: 'CR', number: '130c' },
+          { source: 'CR', number: '132a' },
+        ],
       },
     },
     doOption: 'do',
     readingOfRubrics:
-      'Office blanc au temps pascal, messe des Rogations violette (n. 88, 130a) ; Rameaux, Triduum : couleurs par partie (n. 119b, 122, 126, 130c, 132a).',
+      'Lecture littérale, office (Laudes) et messe chacun : office des Rogations blanc, leur messe violette (n. 88, 119b, 130a) ; Rameaux, Vendredi saint, vigile pascale : couleurs par partie (n. 119b, 122, 126, 128b, 130c, 132a).',
     readingIsExplicit: true,
     writtenRubricsOption: 'office-and-mass',
     doSource: [
@@ -1641,39 +1736,168 @@ export const RUBRIC_DECISIONS = [
     ],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 15,
-      note: 'Rogations : lundi 8, mardi 7 ; plus Rameaux et Triduum pour les parties.',
+      expectedCount: 108,
+      note: 'Consultée seulement quand ses options diffèrent : office des Rogations (lundi 8, mardi 7) ; parties de la messe des Rameaux, du Vendredi saint et du Samedi saint (31 chacun ; mesuré à la relecture de P14).',
     },
     disagreesOn: {
       kind: 'measured',
-      expectedCount: null,
-      note: 'Au moins les 15 jours des Rogations (clé color) ; parties des Rameaux et du Triduum.',
+      expectedCount: 108,
+      note: 'Les jours consultés. Clé color : office des Rogations, 15 jours. Les 93 autres jours, la couleur de la messe ne change pas : ses parties changent (non comparées : DO n’en a pas) et, aux Rameaux et au Vendredi saint (62 jours), sa règle citée aussi (mesuré à la relecture de P15).',
     },
     examples: [],
     status: { state: 'provisional', option: 'office-and-mass' },
   },
   {
-    id: 'sacredHeartColor',
-    kind: 'confirmation',
+    id: 'triduumOfficeColor',
+    kind: 'disagreement',
     phase: 2,
     group: 'color',
-    question: 'Sacré-Cœur : blanc ?',
+    question: 'Office des Jeudi et Vendredi saints : blanc et noir, couleurs du titre (DO), ou violet ?',
+    rules: [
+      { source: 'CR', number: '122' },
+      { source: 'CR', number: '128b' },
+      { source: 'CR', number: '132a' },
+    ],
+    options: {
+      do: { label: 'Couleur du titre : blanc le Jeudi saint, noir le Vendredi saint', rules: [] },
+      violet: { label: 'Violet', rules: [{ source: 'CR', number: '128b' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Violet de la Septuagésime à la vigile pascale (n. 128b), sauf les parties nommées : messes du Jeudi saint (n. 122), action liturgique du Vendredi saint jusqu’à la communion exclue (n. 132a). L’office n’en est pas : violet.',
+    readingIsExplicit: true,
+    writtenRubricsOption: 'violet',
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Office du Jeudi saint et du Vendredi saint (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Chaque jour consulté (clé color de l’office).',
+    },
+    examples: [],
+    status: { state: 'provisional', option: 'violet' },
+  },
+  {
+    id: 'easterVigilMassColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question: 'Messe de la vigile pascale : quelle couleur principale, violet (DO) ou blanc ?',
+    rules: [
+      { source: 'CR', number: '119b' },
+      { source: 'CR', number: '122' },
+      { source: 'CR', number: '128b' },
+    ],
+    options: {
+      do: { label: 'Violet, couleur du titre', rules: [] },
+      'paschal-white': { label: 'Blanc, couleur de la messe', rules: [{ source: 'CR', number: '119b' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Le Code donne une couleur par partie : violet aux rites d’avant la messe (n. 128b), blanc à l’Exsultet et aux promesses du baptême (n. 122), blanc depuis la messe (n. 119b). Il ne donne pas de couleur unique à l’ensemble : la couleur principale est une lecture. Les parties relèvent de dayColorSource.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Messe du Samedi saint (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté (clé mass.1.color).',
+    },
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'pentecostVigilOfficeColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question:
+      'Office de la vigile de la Pentecôte : rouge, couleur du titre (DO), ou blanc avant la messe et rouge depuis ?',
+    rules: [
+      { source: 'CR', number: '119b' },
+      { source: 'CR', number: '123' },
+    ],
+    options: {
+      do: { label: 'Rouge, couleur du titre', rules: [] },
+      'white-until-mass': {
+        label: 'Blanc avant la messe, rouge depuis ; office du jour (Laudes) blanc',
+        rules: [
+          { source: 'CR', number: '119b' },
+          { source: 'CR', number: '123' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Le blanc du temps pascal va jusqu’à la messe de la vigile de la Pentecôte exclue (n. 119b) ; le rouge commence à cette messe (n. 123). Les heures dites avant la messe, dont Laudes, sont blanches ; les suivantes, rouges.',
+    readingIsExplicit: true,
+    writtenRubricsOption: 'white-until-mass',
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Office de la vigile de la Pentecôte (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté (clé color de l’office).',
+    },
+    examples: [],
+    status: { state: 'provisional', option: 'white-until-mass' },
+  },
+  {
+    id: 'sacredHeartColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question:
+      'Sacré-Cœur : son blanc vient-il de n. 120a (fêtes du Seigneur) à la messe comme à l’office, ou de la marque de DO, que seul l’office porte ?',
     rules: [
       { source: 'CR', number: '120a' },
       { source: 'CR', number: '124a' },
     ],
     options: {
-      do: { label: 'Blanc', rules: [] },
+      do: {
+        label: 'Marques de DO par domaine : fête du Seigneur à l’office, couleur du titre à la messe',
+        rules: [],
+      },
+      'lords-feast': {
+        label: 'Fête du Seigneur à l’office et à la messe',
+        rules: [{ source: 'CR', number: '120a' }],
+      },
     },
     doOption: 'do',
-    readingOfRubrics: 'Blanc (n. 120a), pas rouge (n. 124a ne vise pas cette fête).',
-    readingIsExplicit: true,
-    writtenRubricsOption: 'do',
-    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
-    appliesOn: { kind: 'measured', expectedCount: 31 },
-    disagreesOn: null,
+    readingOfRubrics:
+      'Blanc aux fêtes du Seigneur, sauf celles de la Passion (n. 120a) ; pas rouge (n. 124a ne vise pas cette fête). Le Code ne donne pas la liste des fêtes du Seigneur (lordsFeastsList) : y ranger le Sacré-Cœur est une lecture. Blanc sous les deux options.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'Main', lines: 'l. 26-58' },
+      { file: 'web/www/horas/Latin/Tempora/Pent02-5.txt', lines: '[Rule]' },
+      { file: 'web/www/missa/Latin/Tempora/Pent02-5.txt', lines: '[Rule]' },
+    ],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Tempora/Pent02-5 gagnant, office et messe (mesuré au lot P14 ; les options ne divergent qu’à la messe).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque jour consulté, à la messe : blanc sous les deux options, seule la règle citée change (mesuré à la seconde relecture de P14).',
+    },
     examples: [],
-    status: { state: 'provisional', option: 'do' },
+    status: { state: 'pending' },
   },
   {
     id: 'dedicationFeasts',
@@ -1702,16 +1926,46 @@ export const RUBRIC_DECISIONS = [
     doSource: [{ file: 'web/www/horas/Latin/Sancti/11-18r.txt', lines: '[Rule]' }],
     appliesOn: {
       kind: 'measured',
-      expectedCount: 0,
-      note: 'Aucun effet mesuré sur le gagnant ni la couleur.',
+      expectedCount: 58,
+      note: 'Commun C8 gagnant, office ou messe : 11-09 31 jours, 11-18r 27 (mesuré au lot P14).',
     },
     disagreesOn: {
       kind: 'measured',
-      expectedCount: null,
-      note: 'Selon le point de décision ; aucun effet mesuré sur le gagnant ni la couleur.',
+      expectedCount: 27,
+      note: 'Les 27 jours où 11-18r gagne (non marquée) ; couleur blanche sous les deux options : seule la règle citée change (mesuré au lot P14).',
     },
     examples: [],
     status: { state: 'provisional', option: 'all-dedications' },
+  },
+  {
+    id: 'trinityAndCorpusChristiColor',
+    kind: 'disagreement',
+    phase: 2,
+    group: 'color',
+    question: 'Sainte Trinité et Fête-Dieu : leur blanc vient-il de n. 120a (fêtes du Seigneur) ?',
+    rules: [{ source: 'CR', number: '120a' }],
+    options: {
+      do: { label: 'Marques de DO (aucune) : couleur du titre', rules: [] },
+      'lords-feast': { label: 'Fêtes du Seigneur', rules: [{ source: 'CR', number: '120a' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'Blanc aux fêtes du Seigneur, sauf celles de la Passion (n. 120a). Le Code ne donne pas la liste de ces fêtes (lordsFeastsList). Aucune autre règle du Code ne donne la couleur de ces deux jours. Blanc sous les deux options.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Tempora/Pent01-0r et Pent01-4 gagnants, office ou messe (mesuré à la relecture de P14).',
+    },
+    disagreesOn: {
+      kind: 'measured',
+      expectedCount: 62,
+      note: 'Chaque jour consulté : blanc sous les deux options, seule la règle citée change.',
+    },
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'nonRubrica1960Condition',
@@ -1729,7 +1983,11 @@ export const RUBRIC_DECISIONS = [
     readingIsExplicit: false,
     writtenRubricsOption: null,
     doSource: [{ file: 'SS', lines: 'conditions (vero, sequitur)' }],
-    appliesOn: { kind: 'measured', expectedCount: null, note: '10 clés de textes.' },
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: "10 clés de textes (missa Tempora/Pasc5-3 et Pasc5-3t). Mesuré (relecture de P13) : 31 jours en 2020-2050, chaque vigile de l'Ascension : la liste des mémoires de la messe lit [Commemoratio Oratio] du gagnant (Tempora/Pasc5-3) et trace la décision au plan de la messe. La composition ne lit aucune des 10 clés (0 jour).",
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },
@@ -1933,7 +2191,7 @@ export const RUBRIC_DECISIONS = [
     appliesOn: {
       kind: 'measured',
       expectedCount: 889,
-      note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title, informatives ; 276 jours chacune, ceux dont le titre porte la semaine).",
+      note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine).",
     },
     disagreesOn: null,
     examples: [],
@@ -1982,6 +2240,39 @@ export const RUBRIC_DECISIONS = [
     disagreesOn: null,
     examples: [],
     status: { state: 'provisional', option: 'privileged-only' },
+  },
+  {
+    id: 'litaniesProcession',
+    kind: 'disagreement',
+    phase: 'out-of-phase',
+    group: 'out-of-phase',
+    question:
+      'Litanies majeures et mineures : montrer la procession et la messe des Rogations qui la suit, violettes, quand une autre messe est celle du jour ?',
+    rules: [
+      { source: 'CR', number: '81' },
+      { source: 'CR', number: '82' },
+      { source: 'CR', number: '86' },
+      { source: 'CR', number: '88' },
+      { source: 'CR', number: '89' },
+      { source: 'CR', number: '130a' },
+    ],
+    options: {
+      do: { label: 'Messes du jour seulement, sans procession', rules: [] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      'La procession et la messe des litanies sont violettes (n. 130a). La procession se tient selon les lieux, au jugement de l’Ordinaire (n. 82, 89) ; la messe des Rogations se dit après elle (n. 86, 89). Rien des litanies à l’office (n. 81, 88). Lecture à établir quand processions et messes de plus seront modélisées.',
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'Main', lines: 'l. 26-58' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: null,
+      note: '25 avril (mardi de Pâques si les litanies sont transférées, n. 80) ; lundi, mardi et mercredi des Rogations.',
+    },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
   },
   {
     id: 'condition196WithoutSubject',

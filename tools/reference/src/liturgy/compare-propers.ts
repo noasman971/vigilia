@@ -8,7 +8,8 @@
  *   renvoi) ; compté à part, jamais caché. Aucune autre ligne n'est ignorée : un `$Oremus` ou un « _ »
  *   d'un seul côté reste un écart ;
  * - `different` : tout le reste, dont un texte présent d'un seul côté. Une section absente des deux
- *   côtés (`null`, l'Ordo ne l'affiche pas) est identique.
+ *   côtés (`null`, l'Ordo ne l'affiche pas) est identique. C'est le cas des dix sections de l'Ordo
+ *   d'une messe « Full text » : le texte comparé ce jour-là est celui de `Prelude`.
  */
 import type { ComparableValue } from './comparable-day.ts';
 import { removeBlankLines } from './normalize-liturgy.ts';

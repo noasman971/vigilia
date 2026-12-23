@@ -1,6 +1,7 @@
 # Modèle de données
 
-État : phase 2, lot P06. Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+État : phase 2 finie ; dernier changement au lot P06 (base reconstruite à l'identique au lot P17,
+empreinte `sha256:836bc43e…`). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
 [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
 `temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
 section 4.4).
@@ -197,14 +198,20 @@ Valeurs de `rank` : `1` à `6`, `1.5`, `''` (2 lignes) et ` Mart"` (1 ligne, `11
 (`01-00=01-00=Sanctissimi Nominis Iesu=5=`), et 1954, 1955 et 1960 ne la retirent pas. C'est la
 convention de Divinum Officium pour une fête sans date fixe ; le `CHECK` de `month_day` l'admet. La
 valeur est gardée telle quelle : un lecteur qui demande un vrai jour (`listFixedCalendarEntries('01-02')`)
-ne la trouve pas. Placer cette fête est une question de rubriques, pour la phase 2 (`CLAUDE.md`,
-« Décisions ouvertes ») ; ce qu'en font les tables de Divinum Officium : [calendrier.md](calendrier.md).
+ne la trouve pas. Le moteur place cette fête (règle T1, lot P09) selon l'entrée `holyNamePlacement` du
+[registre](decisions-rubriques.md) : lecture CR n. 17a, même issue que Divinum Officium, provisoire, à
+valider par le propriétaire. Ce qu'en font les tables de Divinum Officium :
+[calendrier.md](calendrier.md).
 Les 280 valeurs distinctes de `month_day` sont donc 279 jours et `01-00`.
 
 Les titres passent par le contrôle de langue (rapport de construction et `verifier-droits`). Un seul est
 déclenché : `05-26` position 1 (`Sancti/05-26o`), en anglais dans `Tabulae/Kalendaria`. Il est gardé
 sans correction et noté, avec sa raison, dans `calendarTitles` de
-`packages/content-builder/language-check-exceptions.json`. Son sort se décide en phase 2.
+`packages/content-builder/language-check-exceptions.json`. Son sort : il reste dans la base tel quel, et
+rien ne le montre. Le moteur et la ligne de commande ne se servent pas de la colonne `title` : ils
+prennent les titres dans `[Rank]` et `[Officium]` du fichier, en latin pour `Sancti/05-26o`
+(**vérifié**, 23 décembre 2026). Le calendrier de l'app (phase 4) doit faire de même. Montrer cette
+colonne, ou écarter ce titre, se demande d'abord au propriétaire.
 
 ### `temporal_substitutions`
 
@@ -425,22 +432,32 @@ ne compare pas les `id`).
   Le renvoi est alors gardé tel quel, sans marque `⟦manquant`, comme dans la sortie de `setupstring`,
   et le texte devient dépendant du jour. Les autres renvois de ces sections sont développés comme
   ailleurs. Ce que `getrefs` en fait à l'affichage (séparateurs `_`, fichier `Feria`, octave déjà
-  commémorée, section visée présente) n'est pas repris : à comparer jour par jour en phase 2.
+  commémorée, section visée présente) n'est pas repris. À la messe, rien à faire : aucun de ces 20 textes
+  n'y est lu (**mesuré**, 2020-2050). Pour l'office : à écrire et à comparer jour par jour en phase 5.
 - Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
 
-**Algorithme de la phase 2** (à porter de `SetupString.pl`, à confirmer par la comparaison jour par
-jour ; aucune décision de rubriques ici) :
+**Algorithme de la phase 2** (porté de `SetupString.pl` pour la messe au lot P13 : `src/text/`,
+`text-resolution.ts`, `kept-references.ts`, `text-conditions.ts` ; règles dans
+[messe.md](messe.md), « Composition des propres ». Confirmé par la comparaison jour par jour : 0 écart
+de fidélité sur les dix sections des propres, 11 592 messes de 2020-2050, 273 sections identiques aux
+lignes vides près. L'office (heures) le reprendra en phase 5 ; aucune décision de rubriques ici, hors
+du point `nonRubrica1960Condition`) :
 
 1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
-   language)`, garder celle de plus grande `position` dont la condition est vraie (`evaluateCondition`).
-   `''` l'est toujours. Aucune vraie : pas de section ce jour-là. Exception connue : 26 clés où une
-   section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
+   language)`, garder celle de plus grande `position` dont la condition est vraie. `''` l'est
+   toujours. Aucune vraie : pas de section ce jour-là. À la messe (lot P13), la condition se juge avec
+   le contexte complet du jour (`createTextConditionContext` : `tempore` porté de `get_tempus_id`,
+   `die` de `get_dayname_for_condition`, `missa`, `feria`, `officio`, `commune`…), par
+   `evaluateTextCondition` : une condition inconnue n'est pas vraie, et « non rubrica 1960 » passe par
+   le point de décision `nonRubrica1960Condition` (fausse, comme DO). Exception connue : 26 clés où
+   une section propre conditionnelle masque la section héritée ([fidelite.md](fidelite.md)), à corriger
    par une variante de repli.
 2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
    les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
    sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
    et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
-   `Psalm223` perd son titre et son premier verset). Leur traitement se décide en phase 2.
+   `Psalm223` perd son titre et son premier verset). La phase 2 ne les lit pas ; leur traitement
+   s'établit en phase 3 pour l'ordinaire de la messe, en phase 5 pour les psaumes.
 3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
    messe ↔ office, substitutions), puis appliquer à la cible les étapes 1 et 2. Après l'étape 2, il
    peut rester un renvoi relatif venu d'une ligne `(condition) @:Section` : le résoudre dans le fichier
@@ -449,6 +466,8 @@ jour ; aucune décision de rubriques ici) :
    (`orationes.pl`, l. 966-1135). Un renvoi de domaine se résout dans le domaine du lecteur : pour la
    messe, chercher le fichier visé selon `setupstring_layers` (dossier `missa`, sauf `C\d`,
    `Comment.txt` ou fichier absent).
+   À la messe (lot P13), le domaine de lecture suit `setupstring_layers` à chaque renvoi, depuis le
+   domaine du lecteur (`findTextReadingDomain`), et le commun pascal ne s'applique pas (`!$missa`).
    Dans l'office, en temps pascal (`$dayname[0]` contient « Pasc »), remplacer d'abord les noms de
    commun dans le fichier visé, selon `get_loadtime_inclusion` (`SetupString.pl`, l. 521-527) :
    - le remplacement est `s/(C[123][abcd]*)(?![p\d])/$1p/g` : `C1`, `C2`, `C3` et leurs formes à
@@ -506,8 +525,9 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
   renvois gardés compris (le moteur les résout).
 - Valeur d'un autre type que prévu, domaine inconnu, empreinte absente : `ContentDatabaseError` de
   code `corrupt`. Dans Node, `openContentDatabase` (`@vigilia/content-reader/node`) ouvre en lecture
-  seule et refuse un fichier absent (`missing`), une autre version (`wrong-schema-version`) ou une
-  base sans `metadata`, `texts` ou `calendar_entries` (`corrupt`).
+  seule et refuse un fichier absent (`missing`), une autre version (`wrong-schema-version`), une base
+  qu'un autre programme écrit (`busy`, par exemple une construction) ou une base sans `metadata`,
+  `texts` ou `calendar_entries` (`corrupt`).
 - Mesures du 10 décembre 2026 (base publique, Windows, Node 22.14.0) : 3 215 fichiers (2 189 de
   l'office, 1 026 de la messe), 36 612 noms de sections, 7 779 sections du motif (7 781 variantes,
   380 530 caractères), 18 sections de `Psalterium/Comment`. `readCalendarData` : 80 à 95 ms au

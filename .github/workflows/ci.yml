@@ -8,7 +8,7 @@
 #   leurs droits ne sont pas clarifiés.
 # - « liturgy » (affiché « Liturgie ») : calcule l'oracle du calendrier et de la messe (moteur Perl de
 #   Divinum Officium, 2020-2050, gardé en cache), puis compare Vigilia à lui jour par jour, clé par
-#   clé (ADR 0008, section 8.9).
+#   clé (ADR 0008, section 8.9), et mesure la durée du calcul d'un jour (rapport seulement).
 #
 # Les noms affichés (« Qualité », « Contenu », « Liturgie ») sont ceux à rendre obligatoires sur main
 # quand la protection de branche sera disponible (indisponible pour ce dépôt privé avec l'offre
@@ -284,3 +284,9 @@ jobs:
             echo "Nombres mesurés ($measured) :"
             cat "$measured"
           fi
+
+      # Rapport seulement (ADR 0008, section 11) : un temps, même au-dessus du budget, ne fait jamais
+      # échouer. Code 2 seulement si la mesure est impossible. Quatre années, dont une bissextile, pour
+      # ménager les minutes de CI ; la mesure complète (2020-2050) se fait en local. Rien n'est téléchargé.
+      - name: Mesure la durée du calcul d'un jour (rapport seulement)
+        run: npm run liturgie:mesurer -- --from 2024 --to 2027

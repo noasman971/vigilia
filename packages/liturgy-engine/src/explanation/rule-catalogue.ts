@@ -291,6 +291,13 @@ const COMMEMORATION_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'commemorations.mass-oration-list': {
+    summary: 'Messe {mass}, {oration} : mémoires {list}.',
+    citations: cr('480', '505'),
+    doSource: [{ file: 'pr', lines: 'l. 286-344, 379-410, 511-565' }],
+    isDoOnly: false,
+    decisionIds: ['secretPostcommunionCommemorations'],
+  },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
@@ -374,9 +381,24 @@ const MASS_RULES = {
     decisionIds: ['massNumbersShown'],
   },
   'mass.full-text': {
-    summary: 'Messe {mass} : règle « Full text », formulaire {file} donné en entier.',
+    summary:
+      'Messe {mass} : règle « Full text », seule la section [Prelude] de {file} est rendue, à la place de l’Ordo.',
     citations: [],
-    doSource: [{ file: 'ordo', lines: 'l. 35-39' }],
+    doSource: [{ file: 'ordo', lines: 'l. 35-53' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.prelude': {
+    summary: 'Messe {mass} : règle « Prelude », section [Prelude] de {file} rendue avant l’Ordo.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 41-53' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.post-missam': {
+    summary: 'Messe {mass} : règle « Post Missam », section [Post Missam] de {file} rendue après l’Ordo.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 55-66' }],
     isDoOnly: true,
     decisionIds: [],
   },
@@ -441,6 +463,120 @@ const MASS_RULES = {
     doSource: [{ file: 'Dir', lines: 'l. 295-299' }, pr('l. 249-255, 814-831')],
     isDoOnly: false,
     decisionIds: ['papalCoronationAnniversary'],
+  },
+  'mass.coronation-mission-sunday': {
+    summary: 'Messe {mass} : oraison du couronnement un dimanche des Missions, {propagation}.',
+    citations: cr('444', '445', '449', '453'),
+    doSource: [pr('l. 236-255, 311-324')],
+    isDoOnly: false,
+    decisionIds: ['coronationOnMissionSunday'],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
+/** Lecture des textes (lot P13 ; `docs/messe.md`, « Composition des propres »). */
+const TEXT_RULES = {
+  'texts.non-rubrica-1960': {
+    summary: 'Variante « {condition} » : condition {truth} sous les rubriques de 1960.',
+    citations: [],
+    doSource: [{ file: 'SS', lines: 'l. 255-303' }],
+    isDoOnly: true,
+    decisionIds: ['nonRubrica1960Condition'],
+  },
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
+/**
+ * Couleur liturgique (lot P14 ; `docs/calendrier.md`, « Couleur liturgique ») : une étape par office et
+ * par messe. Paramètres : `target` (« l’office », « la messe 1 »), `color` (couleur en français, avec la
+ * couleur permise et les parties). DO tire sa couleur du titre (`Main` l. 26-58) : les règles écrites
+ * citent ces lignes comme ce qu'elles remplacent.
+ */
+const MAIN_COLOR: DoSourceCitation[] = [{ file: 'Main', lines: 'l. 26-58' }];
+
+/** Règle de la couleur écrite d'après le Code. */
+const colorRule = (
+  summary: string,
+  numbers: readonly string[],
+  decisionIds: readonly RubricDecisionId[] = [],
+): RuleCatalogueEntry => ({
+  summary: `Couleur de {target} : {color} (${summary}).`,
+  citations: cr(...numbers),
+  doSource: MAIN_COLOR,
+  isDoOnly: false,
+  decisionIds,
+});
+
+const COLOR_RULES = {
+  'color.christmas-season': colorRule('temps de Noël, jusqu’au 13 janvier', ['119a']),
+  'color.paschaltide': colorRule(
+    'temps pascal, jusqu’à la messe de la vigile de la Pentecôte exclue',
+    ['119b'],
+    ['dayColorSource'],
+  ),
+  'color.easter-vigil': colorRule(
+    'vigile pascale : messe, Exsultet et promesses du baptême en blanc, autres rites en violet',
+    ['119b', '122', '128b'],
+    ['easterVigilMassColor'],
+  ),
+  'color.holy-thursday': colorRule('messes du Jeudi saint', ['122']),
+  'color.pentecost': colorRule('de la messe de la vigile de la Pentecôte à None du samedi suivant', ['123']),
+  'color.pentecost-vigil-office': colorRule(
+    'vigile de la Pentecôte : blanc avant la messe, rouge depuis la messe',
+    ['119b', '123'],
+    ['pentecostVigilOfficeColor'],
+  ),
+  'color.palm-sunday': colorRule(
+    'Rameaux : bénédiction et procession en rouge, messe en violet',
+    ['126', '128b'],
+    ['dayColorSource'],
+  ),
+  'color.good-friday': colorRule(
+    'Vendredi saint : action liturgique en noir, communion en violet',
+    ['132a', '130c'],
+    ['dayColorSource'],
+  ),
+  'color.rogation-mass': colorRule('messe des Rogations', ['88', '130a']),
+  'color.time-after-epiphany': colorRule('temps après l’Épiphanie, à partir du 14 janvier', ['127a']),
+  'color.time-after-pentecost': colorRule('temps après la Pentecôte', ['127b']),
+  'color.advent': colorRule('Avent, jusqu’à la vigile de Noël incluse', ['128a']),
+  'color.septuagesima-and-lent': colorRule(
+    'de la Septuagésime à la vigile pascale',
+    ['128b'],
+    ['triduumOfficeColor'],
+  ),
+  'color.september-ember-days': colorRule('Quatre-Temps de septembre', ['128c']),
+  'color.vigil': colorRule('vigile de IIe ou IIIe classe hors du temps pascal', ['128d']),
+  'color.rose-sundays': colorRule('dimanche Gaudete ou Lætare', ['131'], ['roseVestments']),
+  'color.lords-feast': colorRule(
+    'fête du Seigneur',
+    ['120a'],
+    ['sacredHeartColor', 'dedicationFeasts', 'trinityAndCorpusChristiColor'],
+  ),
+  'color.blessed-virgin': colorRule('fête de la Vierge Marie', ['120b']),
+  'color.angels': colorRule('fête des anges', ['120c']),
+  'color.all-saints': colorRule('Toussaint', ['120d']),
+  'color.saints-not-martyrs': colorRule('saint ou sainte non martyr', ['120e']),
+  'color.named-white-feasts': colorRule(
+    'S. Jean, Chaire de S. Pierre, Conversion de S. Paul, Nativité de S. Jean-Baptiste',
+    ['120f'],
+  ),
+  'color.passion-feast': colorRule('mystère ou instrument de la Passion', ['124a']),
+  'color.apostles': colorRule('Apôtre ou Évangéliste', ['124b', '124c']),
+  'color.martyrs': colorRule('martyr', ['124e']),
+  'color.dead': colorRule('défunts', ['132b']),
+  'color.divinum-officium-title': {
+    summary: 'Couleur de {target} : {color} ; couleur principale tirée du titre du gagnant, comme DO.',
+    citations: [],
+    doSource: [...MAIN_COLOR, { file: 'web/cgi-bin/horas/kalendar/ordo.pl', lines: 'l. 22-31' }],
+    isDoOnly: true,
+    decisionIds: [
+      'dayColorSource',
+      'triduumOfficeColor',
+      'easterVigilMassColor',
+      'pentecostVigilOfficeColor',
+      'sacredHeartColor',
+      'dedicationFeasts',
+      'trinityAndCorpusChristiColor',
+    ],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
@@ -700,6 +836,8 @@ export const RULE_CATALOGUE = {
   ...TRANSFER_RULES,
   ...CALENDAR_RULES,
   ...MASS_RULES,
+  ...TEXT_RULES,
+  ...COLOR_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

@@ -3,7 +3,7 @@
 // « measured » : expectedCount, nombre de jours de la réunion, sous la politique de fidélité seulement).
 // Répartition des mémoires de Laudes (0, 1, 2) : celle de l'oracle (lot P11). Chaque modèle de phrase des
 // étapes notées reçoit ses paramètres. Grandes litanies d'un dimanche de IIe classe (relecture de P11) ;
-// égalité de n. 91 le 14 avril 2079, Laudes et messe sous les deux politiques (second tour).
+// égalité de n. 91 le 14 avril 2079, Laudes et messe sous DO et sous la lecture écrite (second tour).
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -39,13 +39,17 @@ const database = openContentDatabase(PUBLIC_DATABASE_PATH);
 afterAll(() => database.close());
 const data = readCalendarData(database.rows);
 
-/** Décisions que consultent les mémoires de Laudes et de la messe (lot P11). */
+/**
+ * Décisions que consultent les mémoires de Laudes et de la messe (lot P11) ; `nonRubrica1960Condition` :
+ * texte inclus du gagnant lu à la vigile de l'Ascension (relecture de P13).
+ */
 const COMMEMORATION_DECISIONS: readonly RubricDecisionId[] = [
   'seasonCommemoration',
   'commemorationOrder',
   'commemorationCountLowerClasses',
   'massCommemorationLimitChoice',
   'rogationsGreaterLitanies',
+  'nonRubrica1960Condition',
 ];
 
 const SETTINGS: readonly (readonly [string, EngineSettings])[] = [
@@ -132,17 +136,18 @@ describe('jours de consultation des décisions des commémoraisons, 2020-2050 (L
 });
 
 describe('grandes litanies un dimanche de IIe classe (rogationsGreaterLitanies, option privileged)', () => {
-  test('2021-04-25, messe 1 : S. Marc commémoré sous do ; litanies seules sous current', () => {
+  test('2021-04-25, messe 1 : S. Marc commémoré sous do ; litanies seules sous written-rubrics', () => {
     const date = convertDayOfYearToDate(2021, 115);
     expect(formatCivilDate(date)).toBe('2021-04-25');
-    const ids = ([, settings]: (typeof SETTINGS)[number]) =>
-      computeCommemorationDay(date, 'missa', settings).said.map((item) => item.id);
-    expect(SETTINGS.map(ids)).toEqual([['Sancti/04-25'], ['litaniae-majores']]);
+    const listIds = (policy: EngineSettings['policy']) =>
+      computeCommemorationDay(date, 'missa', { policy, overrides: {} }).said.map((item) => item.id);
+    expect(listIds('divinum-officium')).toEqual(['Sancti/04-25']);
+    expect(listIds('written-rubrics')).toEqual(['litaniae-majores']);
   });
 });
 
 describe('égalité de n. 91 départagée par les clés de chaque domaine (relecture de P11, second tour)', () => {
-  test('2079-04-14, vendredi de la Passion : trois mémoires sous do ; sous current, pas la même omise', () => {
+  test('2079-04-14, vendredi de la Passion : trois mémoires sous do ; sous written-rubrics, pas la même omise', () => {
     const date = convertDayOfYearToDate(2079, 104);
     expect(formatCivilDate(date)).toBe('2079-04-14');
     const said = (domain: 'horas' | 'missa', policy: EngineSettings['policy']) =>
@@ -159,7 +164,10 @@ describe('égalité de n. 91 départagée par les clés de chaque domaine (relec
       'Tempora/Quad5-5Feria#Commemoratio 5002',
       'Sancti/04-14t 8001',
     ]);
-    expect(said('horas', 'current')).toEqual(['Sancti/04-14 7002', 'Sancti/04-14t 8903']);
-    expect(said('missa', 'current')).toEqual(['Sancti/04-14 3600', 'Tempora/Quad5-5Feria#Commemoratio 5002']);
+    expect(said('horas', 'written-rubrics')).toEqual(['Sancti/04-14 7002', 'Sancti/04-14t 8903']);
+    expect(said('missa', 'written-rubrics')).toEqual([
+      'Sancti/04-14 3600',
+      'Tempora/Quad5-5Feria#Commemoratio 5002',
+    ]);
   });
 });

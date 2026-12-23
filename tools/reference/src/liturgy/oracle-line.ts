@@ -14,7 +14,12 @@ import * as z from 'zod';
 
 /**
  * Version du format des lignes, champ `schema` de chaque ligne. Schéma 2 : `isFullText` de la messe,
- * `source.ordoBranch` des propres, clé `winner:Communicantes`.
+ * `source.ordoBranch` des propres, clé `winner:Communicantes`. Les parties ajoutées (`Prelude`,
+ * `PostMissam`, 23 décembre 2026) gardent ce numéro : deux lignes de plus par messe dans `propers-…`,
+ * mêmes champs ; les autres lignes restent identiques à l'octet, et les empreintes des sorties
+ * `horas-…` et `missa-…` le prouvent. De même `gloria` et `credo` à `null` pour une messe « Full text »
+ * (même jour) : seules ces 62 lignes de `missa-…` changent, et les empreintes par unité le prouvent. Une
+ * sortie plus ancienne n'est jamais reprise : le script entre dans la clé de cache.
  */
 export const ORACLE_LINE_SCHEMA_VERSION = 2;
 
@@ -27,8 +32,13 @@ export const ORACLE_OUTPUT_KINDS = ['horas', 'missa', 'propers'] as const;
 /** Une sortie de l'oracle : office, messe ou propres. */
 export type OracleOutputKind = (typeof ORACLE_OUTPUT_KINDS)[number];
 
-/** Sections des propres, dans l'ordre de l'affichage (fonctions de `missa/propers.pl`). */
+/**
+ * Sections des propres, dans l'ordre de l'affichage : les quatorze de l'Ordo (fonctions de
+ * `missa/propers.pl`), entre les deux parties que la règle ajoute (`ordo.pl` l. 35-66) : `[Prelude]`
+ * avant l'Ordo, `[Post Missam]` après.
+ */
 export const ORACLE_PROPER_SECTIONS = [
+  'Prelude',
   'Introitus',
   'Oratio',
   'Lectio',
@@ -43,6 +53,7 @@ export const ORACLE_PROPER_SECTIONS = [
   'Postcommunio',
   'IteMissa',
   'UltimaEvangelium',
+  'PostMissam',
 ] as const;
 
 /** Renvoi de la messe, d'après les deux lignes que rend `itemissaest` (`pr` l. 1244-1261). */
@@ -93,13 +104,16 @@ export const massDayLineSchema = z.strictObject({
   commemorations: z.array(
     z.strictObject({ key: z.string(), source: z.string().nullable(), code: z.number().int().nullable() }),
   ),
-  /** Crochets `!*&GloriaM` et `!*&Credo` de l'Ordo, évalués par `specials`. */
-  gloria: z.boolean(),
-  credo: z.boolean(),
+  /**
+   * Crochets `!*&GloriaM` et `!*&Credo` de l'Ordo, évalués par `specials`. `null` pour une messe « Full
+   * text » : `ordo` jette ce que `specials` a rendu, Divinum Officium ne montre donc pas ces valeurs.
+   */
+  gloria: z.boolean().nullable(),
+  credo: z.boolean().nullable(),
   /**
    * Règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée
    * (vendredi et samedi saints). Aucune fonction `&` n'est alors appelée : commémoraisons vides ;
-   * préface, Communicantes, Hanc igitur, renvoi et dernier Évangile à `null`.
+   * Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi et dernier Évangile à `null`.
    */
   isFullText: z.boolean(),
   /**
@@ -121,13 +135,15 @@ export const massDayLineSchema = z.strictObject({
  * - `winner-communicantes` : section `[Communicantes]` du gagnant (`pr` l. 43-48) ;
  * - `inside-winner-communicantes` : Hanc igitur, compris dans cette section (texte `null`) ;
  * - `skipped-by-check-ultima-ev` : dernier Évangile ôté par `CheckUltimaEv` (texte `null`) ;
- * - `full-text` : règle « Full text », seule `[Prelude]` est affichée (texte `null`).
+ * - `full-text` : règle « Full text », seule `[Prelude]` est affichée (texte `null`) ;
+ * - `part-not-requested` : `[Prelude]` ou `[Post Missam]` que la règle ne demande pas (texte `null`).
  */
 export const ORACLE_ORDO_BRANCHES = [
   'winner-communicantes',
   'inside-winner-communicantes',
   'skipped-by-check-ultima-ev',
   'full-text',
+  'part-not-requested',
 ] as const;
 
 /** Appel de `getitem` : branche suivie, fichier et section lus. */
@@ -158,11 +174,15 @@ export const properLineSchema = z.strictObject({
   winner: z.string(),
   /**
    * Texte d'avant l'affichage (`resolve_refs` = identité, `setfont` → `<<…>>`) ; `null` quand l'Ordo
-   * n'affiche pas la section (`source.ordoBranch`).
+   * n'affiche pas la section (`source.ordoBranch`). Une partie ajoutée que la règle demande et que le
+   * gagnant n'a pas : texte vide (Divinum Officium n'affiche rien), source `missing`.
    */
   text: z.string().nullable(),
   source: z.strictObject({
-    /** Fonction de `missa/propers.pl` de la section (appelée seulement sans `ordoBranch`). */
+    /**
+     * Fonction de `missa/propers.pl` de la section (appelée seulement sans `ordoBranch`), ou `ordo`
+     * (`missa/ordo.pl`) pour une partie ajoutée.
+     */
     function: z.string(),
     items: z.array(itemSourceSchema),
     oratio: oratioSourceSchema.optional(),

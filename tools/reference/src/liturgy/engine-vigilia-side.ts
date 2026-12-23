@@ -10,24 +10,41 @@
  * de Laudes (clé `laudesCommemorations`) et de chaque messe (clé `commemorations`). Lot P12 : plan de
  * la messe (`planMass`) ; le moteur calcule lui-même les messes du jour et leurs clés (formulaire,
  * Gloria, Credo, préface, canon, renvoi, dernier Évangile, couronnement, mémoires). Les traces du jour
- * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe.
+ * (occurrence de la messe, `massPrecedenceRanks`, `massNumbersShown`) vont à la première messe. Lot P13 :
+ * propres de chaque messe (`composeMass`), lus dans la base comparée, et parties que la règle ajoute à
+ * l'Ordo (sections `Prelude` et `PostMissam`) ; le plan du jour est gardé pour la composition de ses
+ * messes (même date, mêmes réglages). Lot P14 : couleur de l'office (clé `color`)
+ * et de chaque messe (clé `color`), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le
+ * rose est permis) ; leurs décisions vont dans les traces de l'office ou de la messe. Rang et titre
+ * (clés `rank` et `title`) : lus dans l'occurrence, sans autre calcul.
  */
-import type { CalendarData, TextDomain } from '@vigilia/content-schema';
+import type { CalendarData, TextDomain, TextLookup } from '@vigilia/content-schema';
 import {
+  composeMass,
   computeDayInDomain,
   computeLaudesCommemorations,
+  computeOfficeColor,
   computeTemporalKey,
   createExplanationRecorder,
+  formatVestmentColor,
   listAppliedDecisions,
   parseCivilDate,
   parseEngineSettings,
   planMass,
   type AppliedDecision,
   type ExplanationRecorder,
+  type MassPlan,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
-import type { ComparableValue, MassKey, OfficeKey } from './comparable-day.ts';
-import type { AppliedDecisionTrace, VigiliaMass, VigiliaSettings, VigiliaSide } from './vigilia-side.ts';
+import { PROPER_SECTIONS, type ComparableValue, type MassKey, type OfficeKey } from './comparable-day.ts';
+import type {
+  AppliedDecisionTrace,
+  VigiliaComposedMass,
+  VigiliaMass,
+  VigiliaProperTexts,
+  VigiliaSettings,
+  VigiliaSide,
+} from './vigilia-side.ts';
 
 type EngineDay = ReturnType<typeof computeDayInDomain>;
 type DecisionContext = Parameters<typeof computeDayInDomain>[3];
@@ -63,7 +80,15 @@ function computeTracedDay(
   return { day: computeDayInDomain(parseCivilDate(date), domain, data, context), context };
 }
 
-/** Clés de l'office calculées : temporal (P07), gagnant et classe (P10), mémoires de Laudes (P11). */
+/** Rang et titre : `$main::rank` écrit par Perl, titre de [Rank] sans espaces de bord (`setheadline`). */
+function describeHeadline(rank: number, rankLine: { readonly title: string } | null) {
+  return { rank: String(rank), title: rankLine?.title.trim() ?? null };
+}
+
+/**
+ * Clés de l'office calculées : temporal (P07), gagnant et classe (P10), mémoires de Laudes (P11),
+ * couleur (P14), rang et titre.
+ */
 function describeOfficeKeys(
   date: string,
   office: TracedDay,
@@ -76,13 +101,15 @@ function describeOfficeKeys(
     classNumber: day.liturgicalClass.classNumber,
     classLabel: day.liturgicalClass.label,
     laudesCommemorations: computeLaudesCommemorations(day, data, context).map((item) => item.id),
+    color: formatVestmentColor(computeOfficeColor(day, context)),
+    ...describeHeadline(day.precedence.rank, day.precedence.rankLine),
   };
 }
 
-/** Clés d'une messe du plan (lots P07, P11, P12). */
-function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
+/** Clés d'une messe du plan (lots P07, P11, P12, P14). Le rang est celui du jour, comme chez DO. */
+function describeMassKeys(plan: MassPlan, mass: PlannedMass): Partial<Record<MassKey, ComparableValue>> {
   return {
-    temporal,
+    temporal: plan.temporalKey,
     winner: mass.file,
     massChoice: mass.choice,
     rankLine: mass.rankLine?.line ?? null,
@@ -98,38 +125,80 @@ function describeMassKeys(temporal: string, mass: PlannedMass): Partial<Record<M
     lastGospel: mass.lastGospel,
     coronatio: mass.coronation !== null,
     commemorations: mass.commemorations.map((item) => item.id),
+    color: formatVestmentColor(mass.color),
+    ...describeHeadline(plan.day.precedence.rank, mass.rankLine),
   };
 }
 
-/** Messes du plan du moteur. Chaque messe a ses traces ; celles du jour vont à la première. */
-function planEngineMasses(data: CalendarData, date: string, settings: VigiliaSettings): VigiliaMass[] {
+/** Dernier plan calculé (date et réglages), pour composer ses messes sans le recalculer. */
+type PlanCache = { key: string; plan: MassPlan } | null;
+
+/** Plan du jour, depuis le cache s'il a la même date et les mêmes réglages. */
+function readPlan(cache: { last: PlanCache }, data: CalendarData, date: string, settings: VigiliaSettings) {
+  const key = JSON.stringify([date, settings]);
+  if (cache.last?.key === key) return cache.last.plan;
   const plan = planMass(parseCivilDate(date), data, parseEngineSettings(settings));
+  cache.last = { key, plan };
+  return plan;
+}
+
+/** Messes du plan du moteur. Chaque messe a ses traces ; celles du jour vont à la première. */
+function describeEngineMasses(plan: MassPlan): VigiliaMass[] {
   const dayTraces = toTraces(plan.explanation.decisions);
   return plan.masses.map((mass, index) => {
     const own = toTraces(mass.explanation.decisions);
     return {
       massNumber: mass.massNumber,
-      keys: describeMassKeys(plan.temporalKey, mass),
+      keys: describeMassKeys(plan, mass),
       appliedDecisions: index === 0 ? [...dayTraces, ...own] : own,
     };
   });
 }
 
 /**
- * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes) et plan de
- * chaque messe (`planMass`), avec les traces des décisions.
- * @param data Instantané du calendrier (base de contenu au schéma 2).
+ * Propres d'une messe du plan : chaque section de l'Ordo (`null` pour toutes si la messe est « Full
+ * text »), et les deux parties que la règle ajoute, `null` quand elle ne les demande pas ; traces des
+ * décisions de la composition (mémoires de la secrète et de la postcommunion).
  */
-export function createEngineVigiliaSide(data: CalendarData): VigiliaSide {
+function composeEngineMass(
+  plan: MassPlan,
+  massNumber: number,
+  input: { data: CalendarData; texts: TextLookup; settings: VigiliaSettings },
+): VigiliaComposedMass {
+  const composed = composeMass(
+    plan,
+    massNumber,
+    input.data,
+    input.texts,
+    parseEngineSettings(input.settings),
+  );
+  const result: VigiliaProperTexts = {};
+  for (const section of PROPER_SECTIONS) result[section] = null;
+  for (const section of composed.sections) result[section.section] = section.text;
+  result.Prelude = composed.prelude?.text ?? null;
+  result.PostMissam = composed.postMissam?.text ?? null;
+  return { texts: result, appliedDecisions: toTraces(composed.explanation.decisions) };
+}
+
+/**
+ * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes, couleur),
+ * plan de chaque messe (`planMass`, couleur comprise), avec les traces des décisions, et ses propres
+ * (`composeMass`).
+ * @param data Instantané du calendrier (base de contenu au schéma 2).
+ * @param texts Lecture des textes de la même base.
+ */
+export function createEngineVigiliaSide(data: CalendarData, texts: TextLookup): VigiliaSide {
+  const cache: { last: PlanCache } = { last: null };
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12)",
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13 ; couleur, lot P14 ; parties ajoutées à l'Ordo, rang et titre)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);
       return { keys, appliedDecisions: listTraces(office.context.recorder) };
     },
-    planMass: (date, settings) => planEngineMasses(data, date, settings),
-    composeMass: () => ({}),
+    planMass: (date, settings) => describeEngineMasses(readPlan(cache, data, date, settings)),
+    composeMass: (date, massNumber, settings) =>
+      composeEngineMass(readPlan(cache, data, date, settings), massNumber, { data, texts, settings }),
   };
 }

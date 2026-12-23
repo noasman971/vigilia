@@ -199,7 +199,7 @@ export function renderLiturgyMarkdown(
     `- Date : ${context.generatedAt} ; mode : ${context.mode} ; ${context.durationSeconds} s.`,
     `- Divinum Officium : ${context.divinumOfficiumCommit} ; oracle : ${context.oracleLabel} (${context.platform}).`,
     `- Base : ${context.databaseLabel} (version ${context.database.userVersion}) ; côté Vigilia : ${context.vigiliaSide}.`,
-    `- Jours ${comparison.range.days}, messes ${comparison.range.masses}, sections des propres ${comparison.range.properSections}.`,
+    `- Jours ${comparison.range.days}, messes ${comparison.range.masses}, sections des propres lues dans l'oracle ${comparison.range.properSections}.`,
     `- Laudes = messe 1 : ${comparison.laudesEqualsMass} jours ; pendingR1 : ${verdict?.pendingR1 ?? '—'}.`,
     `- Remplacements du temporal : ${describeTemporalSubstitutions(verdict)}.`,
     `- Décisions non mesurées (point de décision pas encore écrit) : ${describeUnmeasured(verdict)}.`,

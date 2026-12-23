@@ -26,6 +26,7 @@
     "contenu:non-regression": "npm run contenu:non-regression -w @vigilia/reference-comparison --",
     "liturgie:oracle": "npm run liturgie:oracle -w @vigilia/reference-comparison --",
     "liturgie:comparer": "npm run liturgie:comparer -w @vigilia/reference-comparison --",
+    "liturgie:mesurer": "npm run liturgie:mesurer -w @vigilia/reference-comparison --",
     "test:oracle": "npm run test:oracle -w @vigilia/reference-comparison"
   },
   "devDependencies": {
@@ -37,5 +38,10 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "simple-plist": {
+      "plist": "^5.2.2"
+    }
   }
 }

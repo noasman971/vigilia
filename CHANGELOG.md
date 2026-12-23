@@ -7,13 +7,36 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P12). Décision : ADR 0008. Registre des
-décisions de rubriques : `docs/decisions-rubriques.md`.
+Phase 2 : calendrier de 1960 et messe en ligne de commande (finie ; lots P00 à P17, du 4 au 23 décembre
+2026 ; tag `phase-2` après le merge de la PR 3). Décision : ADR 0008. Registre des décisions de
+rubriques : `docs/decisions-rubriques.md`.
+
+### En bref
+
+- **Le moteur** (`@vigilia/liturgy-engine`) calcule, pour un jour de 1583 à 4099 : semaine du
+  temporal, fête, classe, couleur, transferts, commémoraisons de Laudes, et chaque messe avec ses clés
+  (Gloria, Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres, les parties
+  ajoutées avant et après la messe (Chandeleur, Cendres, Semaine sainte) et l'explication de chaque
+  choix. TypeScript pur, sans I/O.
+- **La fidélité** : face au moteur Perl de Divinum Officium, sur 2020-2050 (11 323 jours, 11 592
+  messes, 39 clés), 3 écarts, tous dus à une coquille d'un titre de Divinum Officium. Sous les réglages
+  par défaut, 2 252 écarts de plus, chacun attribué à une décision de rubriques nommée.
+- **Les rubriques** : 62 questions au registre, 29 lectures provisoires et 33 questions ouvertes. Aucune
+  n'est tranchée : le propriétaire répond point par point
+  (`docs/validation-des-rubriques.md`).
+- **La ligne de commande** : `liturgy-cli day` et `mass`, avec l'explication et les décisions ouvertes.
+- **La vitesse** : 0,4 ms par jour (médiane) sur le poste de développement, 2,4 ms sans compilation à la
+  volée. Pas encore mesurée sur un téléphone.
+- **Pas dans cette phase** : le temps liturgique d'un jour (Avent, Carême…) comme une valeur (phase 4 ;
+  ses bornes sont écrites dans `docs/calendrier.md`), l'office (phase 5), l'app (phase 3), le français
+  (phase 7), les propres locaux, le jeûne et l'abstinence (phase 4, source à fournir).
+
+Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de son lot.
 
 ### Ajouté
 
-- ADR 0008 (moteur du calendrier et de la messe), `docs/calendrier.md`, registre des 54 décisions de
-  rubriques (`docs/decisions-rubriques.md`). Politique de rubriques A du propriétaire : le Code des
+- ADR 0008 (moteur du calendrier et de la messe), `docs/calendrier.md`, registre des décisions de
+  rubriques (`docs/decisions-rubriques.md` ; 54 entrées au lot P00, 62 à la fin). Politique de rubriques A du propriétaire : le Code des
   rubriques prime là où il est explicite (réglage provisoire, à valider point par point), Divinum
   Officium ailleurs.
 - Oracle du calendrier et de la messe, `npm run liturgie:oracle` (`tools/reference`) :
@@ -30,10 +53,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   classement exact (`tools/reference/liturgy-classifications.json`) ; nombres attendus et empreintes
   de l'oracle (`tools/reference/liturgy-expected-counts.json`) ; garde « base au schéma 1 »
   (`pendingR1`) ; contrôle de l'oracle (Laudes = messe 1 sur 11 273 jours) ; options `--check`,
-  `--update-expected-counts`, `--policy`, `--decision id=option`. Le côté Vigilia ne rend encore
-  aucune clé.
+  `--update-expected-counts`, `--policy`, `--decision id=option`. Chaque lot du moteur y active ses
+  clés : aucune au lot P02, 33 au lot P14, 39 à la fin.
 - CI : job « Liturgie » (oracle 2020-2050 en cache d'Actions, jamais en artefact ; comparaison
-  `--check`). Première exécution pas encore faite.
+  `--check`).
 - Contrat entre le moteur et les données : types de `content-schema/src/engine-data.ts`
   (`CalendarData`, `TextLookup`…) ; `content-reader` : `readCalendarData`, `createTextLookup`,
   versions en mémoire, `ContentDatabaseError` ; adaptateur Node `@vigilia/content-reader/node`
@@ -47,8 +70,8 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   entrées de `docs/decisions-rubriques.md`, transcrites et vérifiées champ par champ par un méta-test ;
   politiques `current`, `divinum-officium`, `written-rubrics` et options imposées ; point de décision
   `applyDecision` ; explication (`recordStep`, catalogue des règles de l'occurrence et de la
-  préséance). Aucun point de décision n'est encore branché : les 43 entrées de la phase 2 attendent
-  dans `DECISION_POINTS_PENDING`. La comparaison lit le registre : catégorie de l'écart attribué
+  préséance). Au lot P08, les 43 entrées de la phase 2 attendaient leur point de décision dans
+  `DECISION_POINTS_PENDING`, vide depuis la fusion de P13 et P14. La comparaison lit le registre : catégorie de l'écart attribué
   (`owner-decision`, `documented-choice`), décisions non mesurées, jours de `disagreesOn`, décisions
   inconnues ; `--decision` refuse une décision sans point de décision. Carnet de l'explication opaque
   (`listRecordedSteps`, `listAppliedDecisions`) : une trace de décision ne vient que
@@ -190,9 +213,73 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   - `liturgy-cli` (`test:contenu`) : jours de consultation des douze décisions sur 2020-2050,
     couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049,
     trois messes de Noël.
+- Composition des propres de la messe (lot P13, `composeMass(plan, massNumber, data, texts, settings)` ;
+  règles dans `docs/messe.md`, « Composition des propres ») : dix sections (introït, collecte,
+  épître, graduel, évangile, offertoire, secrète, préface, communion, postcommunion), textes de la
+  base assemblés comme DO ; lecture des textes du jour (`liturgy-engine/src/text/` : variantes,
+  conditions, renvois gardés résolus pour la messe) ; point de décision `nonRubrica1960Condition` ;
+  clés `missa.propers.*` comparées : 0 écart dans la passe de fidélité (273 sections identiques aux
+  lignes vides près). Relecture : points de décision `secretPostcommunionCommemorations` et
+  `coronationOnMissionSunday` ; réglages `popeName` et `bishopName` (deux formes chacun,
+  accusatif et ablatif, aucune déclinaison) ; décisions de la composition lues par la comparaison
+  (`VigiliaComposedMass`) ; test avec base `liturgy-cli/test-content/compose-mass.test.ts` ; tests
+  sans base des sujets `tempore` et `die` des conditions des textes, une ligne par branche de
+  `get_tempus_id` et de `get_dayname_for_condition`, hors Vêpres et Complies
+  (`liturgy-engine/test/text/text-conditions.test.ts`).
+- Couleur liturgique de l'office et de chaque messe, avec ses parties (lot P14, CR n. 117-132,
+  `liturgy-engine/src/color/`, `LiturgicalDay.color`, `PlannedMass.color` ; règles dans
+  `docs/calendrier.md`) ; points de décision `roseVestments`, `dayColorSource`, `sacredHeartColor`,
+  `dedicationFeasts`, puis, à la relecture, `triduumOfficeColor`, `pentecostVigilOfficeColor`,
+  `easterVigilMassColor`, `trinityAndCorpusChristiColor` (entrée `litaniesProcession`, hors
+  phase) ; comparaison des couleurs avec Divinum Officium : `horas.color` 0 écart, `missa.color`
+  3 écarts classés `divinum-officium-bug` (coquille « Epiiphaniam » d'`Epi4-1`) ; test avec base
+  `liturgy-cli/test-content/color-days.test.ts`.
+- Registre des décisions de rubriques : 62 entrées (deux de la relecture de P13, cinq de la couleur
+  à la relecture de P14) ; tous les points de décision de la phase 2 sont écrits
+  (`DECISION_POINTS_PENDING` vide depuis la fusion des pistes P13 et P14).
+- Dossier de validation des rubriques pour le propriétaire (lot P15),
+  `docs/validation-des-rubriques.md` : 62 sections, une par entrée du registre (question, règles,
+  comportement de DO, lecture, options, réglage, jours touchés par chaque option, notes,
+  recommandation, réponse à venir) ; aucune décision n'y est prise. Procédure d'une réponse au
+  registre, « Modifier ce registre ».
+- Exemples avec la base des décisions de rubriques, une fois par option (lot P15,
+  `liturgy-cli/test-content/rubric-decisions.test.ts` : 34 exemples de 33 entrées, valeurs de `do`
+  égales à l'oracle, sauf deux exemples sans valeur d'oracle).
+- Rapports d'impact par option (lot P15, `liturgie:comparer -- --decision <id>=<option>`, schéma 2) :
+  liste des jours, un fichier par option ; 35 options et la politique `written-rubrics` mesurées,
+  tableau au registre.
+- Méta-tests du registre et du dossier (lot P15) : chaque option exercée par un test sans base,
+  exemple exigé pour chaque entrée de la phase 2 à deux options ou plus, `decisionDisagreements`
+  complet, nombres du registre égaux à la comparaison, dossier égal au registre ligne à ligne
+  (`tools/reference/test/liturgy/validation-dossier-files.test.ts`).
+- Ligne de commande : `liturgy-cli day <date>` et `mass <date>` (lot P16, ADR 0008, section 9) : jour
+  et messe calculés sur la base, explication (`--explain`), JSON, politique et options imposées,
+  décisions de rubriques encore ouvertes montrées, structure sans les textes ; codes de sortie 0 à 3
+  (3 : base indisponible). Cas limites de l'ADR 0008, section 10.3, testés face aux valeurs de DO
+  (301 cas, 300 jours), chaque jour de 2026 sans erreur, fuseaux horaires.
+- Mesure de performance, `npm run liturgie:mesurer` (lot P17, ADR 0008, section 11) : durée du calcul
+  d'un jour à froid et au chaud (médiane, 95e centile, maximum), lectures par jour et mémoire, sous
+  Node et `node --jitless` ; rapport `.cache/reference/liturgy/performance.json`, sans texte. Un temps
+  ne fait jamais échouer ; un processus mesuré qui n'a pas tourné dans le mode demandé, si (code 2).
+  Dernière étape du job « Liturgie », sur quatre années. Résultats : `docs/calendrier.md`,
+  « Performance ».
+- Parties que la règle ajoute avant et après la messe (23 décembre 2026) : `[Prelude]` à la Chandeleur,
+  aux Cendres, aux Rameaux, à la messe chrismale, et seule les vendredi et samedi saints (« Full text ») ;
+  `[Post Missam]` le Jeudi saint. La phase les promettait (ADR 0008, section 1.1) et le moteur ne les
+  composait pas : ces deux jours n'avaient aucun texte. Moteur : `PlannedMass.addedParts`,
+  `ComposedMass.prelude` et `postMissam`, règles `mass.prelude` et `mass.post-missam`. `mass` les montre
+  à leur place, avec leurs sources. Oracle : deux lignes de plus par messe, rendues par `ordo` de DO.
+  Comparaison : 217 textes sur 217 identiques en 2020-2050.
+- Clés `horas.rank`, `horas.title`, `missa.rank` et `missa.title` comparées et bloquantes (23 décembre
+  2026) : l'ADR les disait comptées, elles ne l'étaient pas. 0 écart de fidélité.
 
 ### Modifié
 
+- `openContentDatabase` (`@vigilia/content-reader/node`) garde une transaction de lecture jusqu'à la
+  fermeture (lot P17) : moins de 0,01 ms par requête, au lieu de 0,1 à 0,2 sous Windows. Un autre
+  programme ne peut pas écrire dans la base avant la fermeture.
+- `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) ne sont pas écrits : le budget
+  de durée est tenu sans eux (lot P17).
 - Substitutions des renvois à la façon de Perl (`parseInclusion`, `substituteLikePerl`,
   `translatePerlPattern`, `selectLines`…) déplacées de `content-builder` dans le moteur
   (`liturgy-engine/src/text/perl-substitution.ts`), sans changement de la base.
@@ -214,9 +301,62 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   dépôt ; fichiers de réglages lus par l'oracle, jamais par la base ; téléchargement accepté par le
   propriétaire le 10 décembre 2026). Leur absence n'avait aucun effet :
   oracle 2020-2050 recalculé avec les mêmes empreintes, base inchangée.
+- Réglage `papalCoronation` : il ne garde que le jour (mois, jour) ; le nom du pape se donne dans
+  `popeName` (lot P13, relecture), et sert sous chaque option du couronnement.
+- Pistes P13 et P14 réunies (11 décembre 2026) : 33 clés comparées ; nombres attendus de six
+  décisions recalculés (chaque écart compte une fois par clé active ; aucun jour de désaccord ne
+  change). Le méta-test des exemples avec la base était sauté tant que leur fichier
+  manquait (jusqu'au lot P15).
+  Relecture de la fusion : documentation mise à l'état réuni (README racine, des paquets et de
+  `tools/reference`, journaux de mesure de `docs/fidelite.md`, `docs/architecture.md`, nombres
+  attribués de `roseVestments` et `pentecostVigilOfficeColor` au registre, CI sous Linux de la PR 2
+  notée comme rapportée). Second tour : « N. » de l'oraison du couronnement comparé dans les propres
+  depuis P13 (`docs/messe.md`, registre) ; `missa.color` : 63 écarts attribués sur 66, les 3 du
+  3 février restant classés ; mesures réunies de `docs/messe.md` ; état de `docs/architecture.md`
+  (étape 10, renvois gardés, côté du moteur, job « Liturgie ») et de `docs/calendrier.md` ; CI du
+  job « Contenu » sous Linux notée comme rapportée dans le README de `tools/reference`.
+- Registre : `lordsFeastsList`, `disagreesOn` mesuré à 0 (« à mesurer » avant) ; cinq lectures, et non
+  trois, sans effet en 2020-2050 ; effet de `dayColorSource` précisé (lot P15).
+- Le méta-test des exemples avec la base n'est plus sauté (lot P15).
+- Pistes P15 et P16 réunies (22 décembre 2026) : conflits de documentation seulement ; mêmes nombres
+  de la comparaison liturgique.
 
 ### Corrigé
 
+- **Sécurité des dépendances** : `plist` corrigé (5.2.2) imposé à `simple-plist`, outil iOS d’Expo, pour l’alerte
+  GHSA-rwwr-mcmf-whxp qui faisait échouer la CI (`npm audit`). Rien n’entre dans le code de l’app.
+- Gloria et Credo d'une messe « Full text » (vendredi et samedi saints, 62 messes en 2020-2050) : `mass` disait
+  « Gloria : non », et `--explain` « Gloria omis », même à la Vigile pascale, où le Code le prescrit (CR
+  n. 431c) et où le texte de `[Prelude]` le contient. Divinum Officium calcule cette réponse, puis la jette
+  avec l'Ordo. `PlannedMass.gloria` et `credo` valent maintenant `null` (« rien n'en est dit »), comme
+  `coronation` et la préface, sans étape ni décision ; la commande dit que le Gloria et le Credo, s'il y en a,
+  sont dans `[Prelude]`. Oracle : `null` aussi, recalculé ; seules ces deux clés changent, sur ces 62 messes.
+  Aucun texte rendu ne change.
+- Second tour de la relecture des parties ajoutées : la documentation dit que Divinum Officium change
+  l'orthographe latine à l'affichage (« i » pour « j », « Per eúndem » pour « Per eúmdem » en 1960) et que
+  Vigilia garde celle de la base (`docs/messe.md`, « Orthographe » ; question au propriétaire, phase 3) ;
+  indice de l'anniversaire du 29 février corrigé au registre (aucune fête le 28 février) ; rapport de
+  `contenu:comparer` : psaumes et ordinaire renvoyés aux phases 5 et 3 ; un test garde le rang bloquant
+  comme le titre, à l'office et à la messe. Aucun texte rendu ne change.
+- Base de contenu occupée par une construction : `openContentDatabase` rend le code `busy` et le dit, au
+  lieu de « base illisible » ; la ligne de commande ne conseille plus alors de la construire.
+- Documentation : liste des règles propres à Divinum Officium (`docs/fidelite.md`, 19 règles, tenue
+  égale au catalogue par un test) ; anniversaire du couronnement un 29 février posé au propriétaire dans
+  le registre ; `readingIsExplicit` précisé ; phrases qui renvoyaient encore à la phase 2 des points
+  faits, ou à faire en phases 3 et 5. Aucun réglage ni état du registre ne change.
+- Phrases « formulaire donné en entier » d'une messe « Full text » (commande `mass`, règle
+  `mass.full-text`) : elles étaient fausses, aucun texte n'était rendu. Elles disent maintenant ce qui
+  l'est : la section `[Prelude]`, à la place de l'Ordo.
+- Relecture de la fusion des lots P15 et P16 (tests et documentation ; aucun changement du moteur ni de
+  la ligne de commande) : chaque ligne d'en-tête de `day` et de `mass`, chaque bloc de décision,
+  l'ouverture de la base et `--db` relatif ont un test ; les tests de la ligne de commande ne dépendent
+  plus de l'état ni du réglage courant d'une décision, donc une réponse du propriétaire n'y change
+  rien ; procédure d'une réponse complétée (`docs/decisions-rubriques.md`).
+- Relecture du lot P16 : `day` finit par la note des numéros du Code « à vérifier » ; le titre d'un
+  bloc « Décision à valider » dit le réglage courant, sans le dire appliqué sous une autre politique ;
+  une valeur d'option vide (`--db=`) est refusée (code 2).
+- Relecture du lot P15 : dossier de validation refait depuis le registre à jour, notes entières ;
+  exemple de `coronationOnMissionSunday` déplacé à un jour qui sépare ses options.
 - Relecture du lot P12 : le jour du renvoi de l'oraison du couronnement empêchée est écrit comme
   question ouverte au registre (n. 450 à la lettre, codé, ou n. 363b, recommandé) ; le réglage
   `papalCoronation` refuse le 29 février ; phrases du Gloria et du Credo neutres (« dit », « omis »),
@@ -229,6 +369,19 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   (b) corrigés (13 jours, mesurés). Explication de la préface : « aucune » quand la section manque à
   `Ordo/Prefationes`. Journaux de mesure des lots P11 et P12 ajoutés à `docs/fidelite.md` et au README
   de `tools/reference`.
+- Lot P13 : la mémoire de `Commune/Propaganda` le 20 octobre un dimanche (lot P11) prenait le texte de
+  `Tempora/10-DUP` (chemin `Sancti/../Commune/Propaganda` normalisé). Relecture : nom du pape sous
+  deux formes, sans déclinaison (accusatif de l'oraison, ablatif du canon) ; la condition « non
+  rubrica 1960 » de la vigile de l'Ascension passe par le point de décision ; branche morte de la
+  Propagation ôtée. Second tour : la secrète et la postcommunion disent les mémoires de DO, liste
+  refaite pour chaque oraison ; un couronnement un dimanche des Missions ne joint plus trois oraisons
+  sous une seule conclusion (contraire à n. 445).
+- Relecture du lot P14 : couleur de l'office des semaines `Epi…` reprises en octobre et en novembre
+  (n. 127b) ; lectures de la couleur séparées en entrées du registre, validables une à une ; messe
+  de la vigile pascale violette par défaut (question ouverte) ; fêtes de Noël blanches par le temps de
+  Noël, sans liste des fêtes du Seigneur. Second tour : le Sacré-Cœur passe par une décision
+  (`sacredHeartColor`, question ouverte) ; question de `dayColorSource` limitée à son champ ;
+  parties décrites comme des ensembles de rites.
 - Office de la Vierge le samedi : la section `[Rule]` lue par DO finit par un saut de ligne ;
   « ex C10… » y fait une ligne à part (`applySaturdayCommune`, lot P12 ; vu par la comparaison à
   l'oracle).

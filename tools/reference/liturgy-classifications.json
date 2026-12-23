@@ -1,1 +1,35 @@
-{}
+{
+  "2020-02-03|missa:1|color": {
+    "category": "divinum-officium-bug",
+    "reason": "Coquille « Epiiphaniam » du titre de la messe : sans « Epiphaniam », liturgical_color ne trouve aucune règle et rend sa valeur par défaut, black (blanc) ; l’office, bien écrit, est vert. Férie du temps après l’Épiphanie : vert (CR n. 127a).",
+    "evidence": [
+      "web/www/missa/Latin/Tempora/Epi4-1.txt l. 2 ([Officium] : « post Epiiphaniam »)",
+      "web/cgi-bin/DivinumOfficium/Main.pm l. 26-58 (liturgical_color : green sur /Epiphaniam/ l. 54 ; black par défaut l. 57)",
+      "CR n. 127a"
+    ],
+    "vigiliaValue": "green",
+    "referenceValue": "white"
+  },
+  "2025-02-03|missa:1|color": {
+    "category": "divinum-officium-bug",
+    "reason": "Coquille « Epiiphaniam » du titre de la messe : sans « Epiphaniam », liturgical_color ne trouve aucune règle et rend sa valeur par défaut, black (blanc) ; l’office, bien écrit, est vert. Férie du temps après l’Épiphanie : vert (CR n. 127a).",
+    "evidence": [
+      "web/www/missa/Latin/Tempora/Epi4-1.txt l. 2 ([Officium] : « post Epiiphaniam »)",
+      "web/cgi-bin/DivinumOfficium/Main.pm l. 26-58 (liturgical_color : green sur /Epiphaniam/ l. 54 ; black par défaut l. 57)",
+      "CR n. 127a"
+    ],
+    "vigiliaValue": "green",
+    "referenceValue": "white"
+  },
+  "2031-02-03|missa:1|color": {
+    "category": "divinum-officium-bug",
+    "reason": "Coquille « Epiiphaniam » du titre de la messe : sans « Epiphaniam », liturgical_color ne trouve aucune règle et rend sa valeur par défaut, black (blanc) ; l’office, bien écrit, est vert. Férie du temps après l’Épiphanie : vert (CR n. 127a).",
+    "evidence": [
+      "web/www/missa/Latin/Tempora/Epi4-1.txt l. 2 ([Officium] : « post Epiiphaniam »)",
+      "web/cgi-bin/DivinumOfficium/Main.pm l. 26-58 (liturgical_color : green sur /Epiphaniam/ l. 54 ; black par défaut l. 57)",
+      "CR n. 127a"
+    ],
+    "vigiliaValue": "green",
+    "referenceValue": "white"
+  }
+}

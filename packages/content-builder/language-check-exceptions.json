@@ -5,7 +5,7 @@
       "monthDay": "05-26",
       "position": 1,
       "file": "Sancti/05-26o",
-      "reason": "Titre en anglais tel que dans Tabulae/Kalendaria de Divinum Officium, gardé sans correction. Le schéma n'a pas de règle d'exclusion pour le calendrier ; le sort de ce titre se décide en phase 2 (calendrier, ADR 0007, section 2.8)."
+      "reason": "Titre en anglais tel que dans Tabulae/Kalendaria de Divinum Officium, gardé sans correction. Le schéma n'a pas de règle d'exclusion pour le calendrier ; il reste tel quel, et ni le moteur ni la ligne de commande ne se servent de cette colonne (ADR 0007, section 2.8 ; docs/modele-de-donnees.md)."
     }
   ]
 }

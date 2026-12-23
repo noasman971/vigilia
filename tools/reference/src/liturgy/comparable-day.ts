@@ -22,7 +22,7 @@ import type { MassDayLine, OfficeDayLine, ORACLE_PROPER_SECTIONS, ProperLine } f
 /** Valeur comparable : texte, nombre, booléen, liste ordonnée d'identifiants, ou `null` (absente). */
 export type ComparableValue = string | number | boolean | null | readonly string[];
 
-/** Clés de l'office. `rank` et `title` sont informatives. */
+/** Clés de l'office. `rank` : rang calculé (`$main::rank`) ; `title` : titre affiché, sans la classe. */
 export const OFFICE_KEYS = [
   'temporal',
   'winner',
@@ -35,10 +35,11 @@ export const OFFICE_KEYS = [
 ] as const;
 
 /**
- * Clés de chaque messe (ADR 0008, sections 6.3 et 8.3). `rank` et `title` sont informatives. Formulaire
- * de la messe : `massChoice` (nom de la messe dans « celebranda aut … »), `rankLine`, `rule` (lignes
- * de la règle, conditions de la messe n jugées), `commune` (relecture de P12 : la composition du lot
- * P13 les lit, aucun autre contrôle ne les gardait).
+ * Clés de chaque messe (ADR 0008, sections 6.3 et 8.3). Formulaire de la messe : `massChoice` (nom de
+ * la messe dans « celebranda aut … »), `rankLine`, `rule` (lignes de la règle, conditions de la messe n
+ * jugées), `commune` (relecture de P12 : la composition du lot P13 les lit, aucun autre contrôle ne les
+ * gardait). Messe « Full text » : de `gloria` à `lastGospel`, chaque clé de l'Ordo vaut `null` des deux
+ * côtés (Divinum Officium n'en montre rien), et `commemorations` est vide ; `isFullText` dit ce cas.
  */
 export const MASS_KEYS = [
   'temporal',
@@ -63,11 +64,14 @@ export const MASS_KEYS = [
 ] as const;
 
 /**
- * Sections des propres comparées en texte : les 10 de l'ADR (section 8.6). Les 4 autres sections de
- * l'oracle (Communicantes, Hanc igitur, renvoi, dernier Évangile) sont des textes de l'Ordo choisis
- * par les clés `communicantes`, `hancIgitur`, `dismissal` et `lastGospel`, comparées à part.
+ * Sections des propres comparées en texte : les 10 de l'ADR (section 8.6), et les deux parties que la
+ * règle ajoute à l'Ordo (`Prelude` avant, `PostMissam` après ; `ordo.pl` l. 35-66), `null` quand elle ne
+ * les demande pas. Pour une messe « Full text », `Prelude` est le seul texte comparé. Les 4 autres
+ * sections de l'oracle (Communicantes, Hanc igitur, renvoi, dernier Évangile) sont des textes de l'Ordo
+ * choisis par les clés `communicantes`, `hancIgitur`, `dismissal` et `lastGospel`, comparées à part.
  */
 export const PROPER_SECTIONS = [
+  'Prelude',
   'Introitus',
   'Oratio',
   'Lectio',
@@ -78,6 +82,7 @@ export const PROPER_SECTIONS = [
   'Prefatio',
   'Communio',
   'Postcommunio',
+  'PostMissam',
 ] as const satisfies readonly (typeof ORACLE_PROPER_SECTIONS)[number][];
 
 /** Clé de l'office. */
@@ -97,9 +102,6 @@ export const KEY_FAMILIES: readonly KeyFamily[] = [
   ...PROPER_SECTIONS.map((section): KeyFamily => `missa.propers.${section}`),
 ];
 
-/** Clés non bloquantes : un écart y est compté, sans classement exigé (ADR 0008, section 8.3). */
-const INFORMATIVE_KEYS: ReadonlySet<string> = new Set(['rank', 'title']);
-
 /**
  * Vrai si la chaîne est une famille de clés connue.
  * @param value Chaîne lue (option, fichier versionné).
@@ -114,14 +116,6 @@ export function isKeyFamily(value: string): value is KeyFamily {
  */
 export function isTextFamily(family: KeyFamily): boolean {
   return family.startsWith('missa.propers.');
-}
-
-/**
- * Vrai pour une famille informative (`rank`, `title`) : un écart n'y demande pas de classement.
- * @param family Famille de clés.
- */
-export function isInformativeFamily(family: KeyFamily): boolean {
-  return INFORMATIVE_KEYS.has(family.slice(family.indexOf('.') + 1));
 }
 
 /** Identité d'une unité : date, domaine, numéro de messe (`null` pour l'office). */

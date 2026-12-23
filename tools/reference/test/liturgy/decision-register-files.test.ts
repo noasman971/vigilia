@@ -1,7 +1,11 @@
 // Méta-tests du registre des décisions qui lisent des fichiers (ADR 0008, section 7.4, point 4) :
 // docs/decisions-rubriques.md, qui fait foi, et decision-register.ts, qui le transcrit, disent la même
-// chose ; chaque point de décision écrit a son test sans base ; une fois tous les points écrits (fin du
-// lot P15), chaque désaccord a son exemple dans les tests avec la base de la CLI.
+// chose ; chaque point de décision écrit a son test sans base, qui exerce chacune de ses options (deux
+// sens ; la seule, `do`, pour une confirmation) ; tous les points sont écrits (lot P15) et chaque entrée
+// de la phase 2 à deux options ou plus a son exemple dans les tests avec la base de la CLI ;
+// `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision à jours de désaccord,
+// au nombre du registre. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
+// exerce, sans l'exécuter. Dossier de validation : `validation-dossier-files.test.ts`.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -23,6 +27,8 @@ import {
   type MarkdownDaySet,
   type MarkdownDecision,
 } from '../../src/liturgy/decision-register-markdown.ts';
+import { readLiturgyExpectedCounts } from '../../src/liturgy/liturgy-expected-counts.ts';
+import { LITURGY_EXPECTED_COUNTS_PATH } from '../../src/liturgy/oracle-paths.ts';
 
 const MARKDOWN = readDecisionRegisterMarkdown(join(REPOSITORY_ROOT, 'docs', 'decisions-rubriques.md'));
 const DECISIONS: readonly RubricDecision[] = RUBRIC_DECISIONS;
@@ -34,6 +40,69 @@ const CLI_EXAMPLES = join(
   'test-content',
   'rubric-decisions.test.ts',
 );
+
+/** Entrées de la phase 2 jamais consultées en 2020-2050 : un test à part de la CLI, sans jour d'exemple. */
+const NEVER_CONSULTED_IN_RANGE: ReadonlySet<string> = new Set(['lordsFeastsList']);
+
+/**
+ * Code d'un fichier de test, sans ce qui n'exerce rien : commentaires (blocs, et lignes « // » hors d'une
+ * URL), et unions de chaînes (« 'a' | 'b' »), qui ne sont que du type (second tour de la relecture de P15).
+ */
+function stripCommentsAndTypes(text: string): string {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//gu, '')
+    .replace(/(^|[^:])\/\/.*$/gmu, '$1')
+    .replace(/(['"])[^'"\n]*\1(?:\s*\|\s*(['"])[^'"\n]*\2)+/gu, '');
+}
+
+/** Une option entre apostrophes ou guillemets, pour une expression régulière. */
+function quoteOption(option: string): string {
+  return `['"]${option.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}['"]`;
+}
+
+/** Politique qui prend cette option : `do` en fidélité, le réglage courant (autre que `do`) sous `current`. */
+function findPolicyOfOption(decision: RubricDecision, option: string): string | null {
+  if (option === 'do') return 'divinum-officium';
+  return option === describeCurrentOption(decision) ? 'current' : null;
+}
+
+/**
+ * Options que le test n'exerce pas. Une option est exercée si le code (sans commentaires ni types)
+ * l'impose (`<id>: '<option>'`), attend sa trace (`option: '<option>'`, ou `['<option>', true]` : option
+ * et désaccord), ou la prend par sa politique, donnée en réglage (`policy: 'current'`) ou en dernier
+ * argument d'un appel (`…, 'current')`). Ne suffisent pas : le seul nom de l'option (clé d'un objet
+ * d'issues), une valeur du même nom (une couleur), la politique citée dans un type. Limite : une
+ * politique prise un jour où la décision n'est pas consultée compte.
+ */
+function listUnexercisedOptions(decision: RubricDecision, text: string): string[] {
+  const code = stripCommentsAndTypes(text);
+  return Object.keys(decision.options).filter((option) => {
+    const quoted = quoteOption(option);
+    const forms = [
+      `\\b${decision.id}['"]?\\s*:\\s*${quoted}`,
+      `\\boption\\s*:\\s*${quoted}`,
+      `\\[\\s*${quoted}\\s*,\\s*(?:true|false)\\s*\\]`,
+    ];
+    const policy = findPolicyOfOption(decision, option);
+    if (policy !== null) {
+      forms.push(`\\bpolicy\\s*:\\s*['"]${policy}['"]\\s*[,}]`, `[(,]\\s*['"]${policy}['"]\\s*,?\\s*\\)`);
+    }
+    return !forms.some((form) => new RegExp(form, 'u').test(code));
+  });
+}
+
+/** Vrai si les tests avec la base de la CLI ont un exemple de l'entrée (ou son test à part). */
+function hasCliExample(id: string, code: string): boolean {
+  if (NEVER_CONSULTED_IN_RANGE.has(id)) return code.includes(`describe('${id}`);
+  return code.includes(`decisionId: '${id}'`);
+}
+
+/** Nombre de jours de désaccord écrit au registre ; `null` : « à mesurer ». */
+function readRegisterDisagreeingDays(decision: RubricDecision): number | null {
+  const set = decision.disagreesOn;
+  if (set === null) return null;
+  return set.kind === 'measured' ? set.expectedCount : set.dates.length;
+}
 
 /** Jours du moteur, sous la forme lue dans le registre. */
 function describeDaySet(set: DaySet): MarkdownDaySet {
@@ -131,13 +200,81 @@ describe('tests des points de décision', () => {
     expect(missing).toEqual([]);
   });
 
-  it('une fois tous les points écrits, chaque désaccord de la phase 2 a un exemple avec la base (CLI)', () => {
-    if (DECISION_POINTS_PENDING.length > 0) return;
+  it('chaque test sans base exerce chaque option de son point : imposée, trace attendue ou politique', () => {
+    const unexercised = DECISIONS.filter((decision) =>
+      hasDecisionPoint(decision.id as RubricDecisionId),
+    ).flatMap((decision) => {
+      const code = readFileSync(join(ENGINE_TESTS, `${decision.id}.test.ts`), 'utf8');
+      return listUnexercisedOptions(decision, code).map((option) => `${decision.id} : ${option}`);
+    });
+    expect(unexercised).toEqual([]);
+  });
+
+  it('le contrôle des options refuse un test qui ne fait que nommer une option (objet d’issues)', () => {
+    const decision = DECISIONS.find((item) => item.id === 'massPrecedenceRanks')!;
+    const namesOnly =
+      "const OUTCOMES = { do: 'a', 'office-ranks': 'b' };\nexpect(x).toEqual([{ option: 'do' }]);";
+    expect(listUnexercisedOptions(decision, namesOnly)).toEqual(['office-ranks']);
+    expect(listUnexercisedOptions(decision, `${namesOnly}\nplan({ policy: 'current' });`)).toEqual([]);
+    expect(
+      listUnexercisedOptions(decision, "run({ overrides: { massPrecedenceRanks: 'office-ranks' } });"),
+    ).toEqual(['do']);
+  });
+
+  it('le contrôle des options refuse une politique citée dans un type, et une valeur du même nom', () => {
+    const decision = DECISIONS.find((item) => item.id === 'triduumOfficeColor')!;
+    const fidelity = [
+      "function day(file: string, policy: 'divinum-officium' | 'current') {",
+      '  return compute(file, { policy });',
+      '}',
+      "expect(read(day('Tempora/Quad6-4', 'divinum-officium'))).toEqual(['white', mass]);",
+    ].join('\n');
+    expect(listUnexercisedOptions(decision, fidelity)).toEqual(['violet']);
+    expect(
+      listUnexercisedOptions(decision, `${fidelity}\nexpect(colors).toEqual(['violet', mass]);`),
+    ).toEqual(['violet']);
+    for (const exercise of [
+      "day('Tempora/Quad6-4', 'current');",
+      "compute(file, { policy: 'current' });",
+      "expect(traces).toEqual([['violet', true]]);",
+    ]) {
+      expect(listUnexercisedOptions(decision, `${fidelity}\n${exercise}`), exercise).toEqual([]);
+    }
+  });
+
+  // Lot P15 : tous les points de la phase 2 sont écrits (liste vide depuis la fusion des pistes P13 et
+  // P14) ; le fichier d'exemples avec la base doit exister, un fichier absent fait échouer. Relecture de
+  // P15 : les entrées à deux options ou plus qui ne sont pas des désaccords (affichages, latentes) aussi.
+  it('tous les points écrits ; chaque entrée de la phase 2 à deux options ou plus a un exemple avec la base', () => {
+    expect(DECISION_POINTS_PENDING).toEqual([]);
     expect(existsSync(CLI_EXAMPLES)).toBe(true);
-    const examples = readFileSync(CLI_EXAMPLES, 'utf8');
-    const missing = DECISIONS.filter((decision) => decision.phase === 2 && decision.kind === 'disagreement')
+    const code = stripCommentsAndTypes(readFileSync(CLI_EXAMPLES, 'utf8'));
+    const missing = DECISIONS.filter(
+      (decision) => decision.phase === 2 && Object.keys(decision.options).length >= 2,
+    )
       .map((decision) => decision.id)
-      .filter((id) => !examples.includes(`'${id}'`));
+      .filter((id) => !hasCliExample(id, code));
     expect(missing).toEqual([]);
+  });
+});
+
+describe('jours de désaccord mesurés (liturgy-expected-counts.json)', () => {
+  const measured = readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).decisionDisagreements;
+
+  it('decisionDisagreements compte chaque décision à point écrit et à jours de désaccord, et elles seules', () => {
+    const expected = DECISIONS.filter(
+      (decision) => hasDecisionPoint(decision.id as RubricDecisionId) && decision.disagreesOn !== null,
+    ).map((decision) => decision.id);
+    expect(Object.keys(measured).sort()).toEqual([...expected].sort());
+  });
+
+  it('aucune décision « à mesurer » ; chaque nombre du registre égale celui de la comparaison', () => {
+    const differences = Object.entries(measured)
+      .map(([id, counts]) => {
+        const written = readRegisterDisagreeingDays(DECISIONS.find((decision) => decision.id === id)!);
+        return { id, written, measured: counts.optionsDisagreeDays };
+      })
+      .filter((item) => item.written !== item.measured);
+    expect(differences).toEqual([]);
   });
 });

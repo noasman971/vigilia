@@ -25,7 +25,7 @@ const KEPT_REFERENCE_LINE = /^@([^:\s]+):([^:\s]+)$/;
 
 /**
  * Contexte des conditions des en-têtes, pour un jour et un domaine : sujets connus sans l'occurrence
- * (`SS` l. 17-37, `%subjects`). Office : Laudes (`ad Laudes`, comme l'oracle) ; messe : `ad missam`,
+ * (`SS` l. 18-39, `%subjects`). Office : Laudes (`ad Laudes`, comme l'oracle) ; messe : `ad missam`,
  * messe 1 (le numéro de la messe vient du lot P12). Inconnus ici, donc faux dans une condition :
  * `tempore` (temps, `get_tempus_id`), `die` (nom du jour), `officio`, `commune`, `votiva`,
  * `dioecesis`. Dans le calendrier général, seules quatre [Rule] en dépendent, aucun [Rank] ni
@@ -107,6 +107,12 @@ export function selectVariant(
   return selected;
 }
 
+/**
+ * Choix de la variante d'une section lue : par défaut `selectVariant` avec le contexte de la lecture.
+ * La liste des mémoires de la messe passe le sien (point de décision `nonRubrica1960Condition`, lot P13).
+ */
+export type VariantSelector = (variants: readonly StoredVariant[]) => StoredVariant | null;
+
 function resolveVariantText(variant: StoredVariant, context: ConditionContext): string {
   if (!variant.isDayDependent) return variant.text;
   return processConditionalLines(variant.text.split('\n'), context).lines.join('\n');
@@ -117,17 +123,18 @@ function readSectionAtDepth(
   where: { readonly domain: TextDomain; readonly file: FileId; readonly section: string },
   context: ConditionContext,
   depth: number,
+  select: VariantSelector,
 ): string | null {
   const readingDomain = findHeaderReadingDomain(data, where.domain, where.file);
   const headers = readingDomain === null ? undefined : findFileHeaders(data, readingDomain, where.file);
-  const variant = selectVariant(headers?.sections.get(where.section) ?? [], context);
+  const variant = select(headers?.sections.get(where.section) ?? []);
   if (variant === null) return null;
   const lines = resolveVariantText(variant, context).split('\n');
   const resolved = lines.map((line) => {
     const reference = KEPT_REFERENCE_LINE.exec(line.trim());
     if (reference === null || depth >= MAX_REFERENCE_DEPTH) return line;
     const target = { domain: where.domain, file: reference[1]!, section: reference[2]! };
-    return readSectionAtDepth(data, target, context, depth + 1) ?? line;
+    return readSectionAtDepth(data, target, context, depth + 1, select) ?? line;
   });
   return resolved.join('\n');
 }
@@ -141,13 +148,15 @@ function readSectionAtDepth(
  * @param data Instantané du calendrier.
  * @param where Domaine du lecteur, fichier et section (une section du motif `CALENDAR_SECTION_PATTERN`).
  * @param context Contexte des conditions.
+ * @param select Choix de la variante (par défaut : `selectVariant` avec `context`).
  */
 export function readHeaderSection(
   data: CalendarData,
   where: { readonly domain: TextDomain; readonly file: FileId; readonly section: string },
   context: ConditionContext,
+  select: VariantSelector = (variants) => selectVariant(variants, context),
 ): string | null {
-  return readSectionAtDepth(data, where, context, 0);
+  return readSectionAtDepth(data, where, context, 0, select);
 }
 
 /**

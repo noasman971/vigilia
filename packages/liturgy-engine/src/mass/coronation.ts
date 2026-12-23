@@ -7,16 +7,17 @@
  * `check_coronatio`), sans regarder le jour. Options écrites (n. 449-450) : à toutes les messes sauf
  * celles des défunts ; omise un jour des n° 1, 2, 3 ou 8 du tableau n. 91 ; renvoyée au premier jour
  * suivant qui n'est pas « ainsi empêché » (n. 450 lu à la lettre : ni n° 1, 2, 3 ou 8).
- * `may-18-with-impediments` garde le 18 mai de DO ; `configured` lit la date dans les réglages, et omet
- * l'oraison sans eux. La décision n'est consultée que si une option dit l'oraison ce jour-là.
+ * `may-18-with-impediments` garde le 18 mai de DO ; `configured` lit le jour dans le réglage
+ * `papalCoronation`, et omet l'oraison sans lui. La décision n'est consultée que si une option dit
+ * l'oraison ce jour-là.
  *
- * Nom du pape (relecture de P12, second tour) : DO le lit dans son réglage « Pope » (`$pope`,
- * `missa.setup` l. 2, défaut « Leone,Leo » ; chargé par `missa.pl` l. 102-111) et le décline par
- * `replaceNpb` (`pr` l. 814-831) : « Leonem » dans l'oraison, « Leone » au canon (`pr` l. 49) ; « N. »
- * si le réglage est vide. L'oracle tourne sans ce réglage : il rend « N. ». Ici, le nom vient du réglage
- * `papalCoronation` sous chaque option, comme le réglage « Pope » de DO ; `null` (« N. ») sans lui : le
- * défaut « Leone » de DO n'est pas repris (écart noté, `docs/messe.md`). Forme du nom (accusatif,
- * ablatif) : composition, lot P13.
+ * Nom du pape (relecture de P12, second tour, et de P13) : DO le lit dans son réglage « Pope » (`$pope`,
+ * `missa.setup` l. 2, défaut « Leone,Leo » ; chargé par `missa.pl` l. 102-111) et en tire l'accusatif
+ * de l'oraison par la dernière lettre (`replaceNpb`, `pr` l. 814-834) ; « N. » si le réglage est vide.
+ * L'oracle tourne sans ce réglage : il rend « N. ». Ici, le nom vient du réglage à part `popeName`, sous
+ * chaque option, comme le réglage « Pope » de DO ; il est donné sous ses deux formes (`PopeNameForms`),
+ * et le moteur ne décline rien. Sans lui, `null` (« N. ») : le défaut « Leone » de DO n'est pas repris
+ * (écart noté, `docs/messe.md`, « Couronnement » ; formes : « Noms du pape et de l'évêque »).
  *
  * Jour du renvoi : question ouverte (relecture de P12 ; registre, notes de l'entrée). N. 450 renvoie
  * aussi « de la même manière » que la messe votive conventuelle (n. 364), que n. 363b renvoie au premier
@@ -42,10 +43,11 @@ import {
 } from '../dates/civil-date.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { PrecedenceSlot } from '../precedence/precedence-table.ts';
+import type { PapalCoronationSetting, PopeNameForms } from '../settings.ts';
 import type { MassFormulary } from './mass-formularies.ts';
 
-/** Oraison dite à une messe : nom du pape du réglage `papalCoronation`, ou `null` sans lui (« N. »). */
-export type MassCoronation = { readonly popeName: string | null };
+/** Oraison du couronnement dite : nom du pape (deux formes, réglage `popeName`), ou `null` (« N. »). */
+export type MassCoronation = { readonly popeName: PopeNameForms | null };
 
 /** Jour de l'année (mois, jour). */
 type MonthDay = { readonly month: number; readonly day: number };
@@ -110,12 +112,14 @@ function isAnniversaryObserved(anniversary: MonthDay, day: CoronationDay): boole
 function computeCoronationOptions(
   formulary: MassFormulary,
   day: CoronationDay,
-  configured: (MonthDay & { readonly popeName: string }) | undefined,
+  configured: PapalCoronationSetting | undefined,
+  popeName: PopeNameForms | null,
 ): { do: MassCoronation | null; may18: MassCoronation | null; configured: MassCoronation | null } {
   const isAllowed = !formulary.isRequiem;
   const isConfiguredSaid = configured !== undefined && isAllowed && isAnniversaryObserved(configured, day);
-  // Nom du réglage sous chaque option (DO : réglage « Pope », quelle que soit la date) ; « N. » sans lui.
-  const said: MassCoronation = { popeName: configured?.popeName ?? null };
+  // Nom du réglage `popeName` sous chaque option (DO : réglage « Pope », quelle que soit la date) ;
+  // « N. » sans lui.
+  const said: MassCoronation = { popeName };
   return {
     do: isSameMonthDay(day.date, DO_ANNIVERSARY) ? said : null,
     may18: isAllowed && isAnniversaryObserved(DO_ANNIVERSARY, day) ? said : null,
@@ -124,7 +128,7 @@ function computeCoronationOptions(
 }
 
 const describe = (coronation: MassCoronation | null) =>
-  coronation === null ? 'omise' : `dite (${coronation.popeName ?? 'N.'})`;
+  coronation === null ? 'omise' : `dite (${coronation.popeName?.accusative ?? 'N.'})`;
 
 /**
  * Oraison du couronnement à cette messe, ou `null`.
@@ -133,10 +137,10 @@ const describe = (coronation: MassCoronation | null) =>
  */
 export function selectCoronation(formulary: MassFormulary, day: CoronationDay): MassCoronation | null {
   assertSupportedCivilDate(day.date);
-  const configured = formulary.input.decisions.settings.papalCoronation;
+  const { papalCoronation: configured, popeName = null } = formulary.input.decisions.settings;
   const anniversaries = configured === undefined ? [DO_ANNIVERSARY] : [DO_ANNIVERSARY, configured];
   if (!anniversaries.some((anniversary) => isWithinTransferWindow(day.date, anniversary))) return null;
-  const values = computeCoronationOptions(formulary, day, configured);
+  const values = computeCoronationOptions(formulary, day, configured, popeName);
   // Consultée seulement si une option dit l'oraison (anniversaire ou jour de renvoi).
   if (Object.values(values).every((value) => value === null)) return null;
   const outcomes = {

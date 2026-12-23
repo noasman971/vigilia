@@ -42,19 +42,41 @@ function createStatementRows(database: DatabaseSync): SqlRows {
   };
 }
 
+/**
+ * Ouvre le fichier et commence une transaction de lecture, gardée jusqu'à la fermeture. Sans elle,
+ * SQLite prend et rend son verrou de fichier à chaque requête : 0,1 à 0,2 ms par requête mesurés sous
+ * Windows, moins de 0,01 ms avec elle (lot P17). Rien n'écrit dans une base de contenu : elle est
+ * reconstruite.
+ */
 function openReadOnly(path: string): DatabaseSync {
   if (!existsSync(path)) throw new ContentDatabaseError('missing', `Base de contenu absente : ${path}.`);
   try {
-    return new DatabaseSync(path, { readOnly: true });
+    const database = new DatabaseSync(path, { readOnly: true });
+    database.exec('BEGIN');
+    return database;
   } catch (cause) {
     throw new ContentDatabaseError('corrupt', `Base de contenu impossible à ouvrir : ${path}.`, { cause });
   }
 }
 
+/** Code `SQLITE_BUSY` de SQLite : un autre programme tient le verrou d'écriture du fichier. */
+const SQLITE_BUSY = 5;
+
+/** Vrai si l'erreur de `node:sqlite` (`errcode`, code étendu admis) est `SQLITE_BUSY`. */
+function isBusyError(cause: unknown): boolean {
+  if (!(cause instanceof Error) || !('errcode' in cause)) return false;
+  return typeof cause.errcode === 'number' && (cause.errcode & 0xff) === SQLITE_BUSY;
+}
+
+/** Version du schéma. Première lecture de la transaction : c'est elle que le verrou d'un autre arrête. */
 function readVersionOrFail(rows: SqlRows, path: string): number {
   try {
     return readSchemaVersion(rows);
   } catch (cause) {
+    if (isBusyError(cause)) {
+      const message = `Base de contenu occupée : ${path}. Un autre programme l'écrit (une construction ?) ; relance quand il a fini.`;
+      throw new ContentDatabaseError('busy', message, { cause });
+    }
     throw new ContentDatabaseError('corrupt', `Base de contenu illisible : ${path}.`, { cause });
   }
 }
@@ -85,7 +107,8 @@ function checkRequiredTables(rows: SqlRows, path: string): void {
  * @param path Chemin du fichier SQLite.
  * @param options Versions de schéma admises.
  * @throws {ContentDatabaseError} `missing` (fichier absent), `wrong-schema-version` (autre version),
- *   `corrupt` (fichier illisible, ou table du lecteur absente).
+ *   `busy` (un autre programme écrit le fichier, par exemple une construction), `corrupt` (fichier
+ *   illisible, ou table du lecteur absente).
  */
 export function openContentDatabase(
   path: string,

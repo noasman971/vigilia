@@ -57,6 +57,36 @@ describe('openContentDatabase', () => {
     expect(() => rows.all("INSERT INTO metadata (name, value) VALUES ('essai', 'x')")).toThrow(/readonly/);
   });
 
+  test('une transaction de lecture, de la première lecture à la fermeture', () => {
+    const path = join(temporary.directory, 'transaction.sqlite');
+    writeFixtureDatabase(path);
+    const database = openContentDatabase(path);
+    const writer = new DatabaseSync(path);
+    const write = () => writer.exec("INSERT INTO metadata (name, value) VALUES ('essai', 'x')");
+    try {
+      expect(write).toThrow(/locked/);
+      database.close();
+      expect(write).not.toThrow();
+    } finally {
+      writer.close();
+    }
+  });
+
+  test('base qu’un autre programme écrit : « busy », puis ouverte quand il a fini', () => {
+    const path = join(temporary.directory, 'occupee.sqlite');
+    writeFixtureDatabase(path);
+    const writer = new DatabaseSync(path);
+    try {
+      writer.exec('BEGIN EXCLUSIVE');
+      expect(errorCodeOf(() => open(path))).toBe('busy');
+      expect(() => open(path)).toThrow(/^Base de contenu occupée : .*occupee\.sqlite\. .*relance/u);
+      writer.exec('COMMIT');
+      expect(open(path).schemaVersion).toBe(CONTENT_DATABASE_SCHEMA_VERSION);
+    } finally {
+      writer.close();
+    }
+  });
+
   test('fichier absent : « missing »', () => {
     expect(errorCodeOf(() => open(join(temporary.directory, 'absente.sqlite')))).toBe('missing');
   });
