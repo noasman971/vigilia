@@ -1,8 +1,8 @@
 /**
  * Processus mesuré (`measure-liturgy.ts` le lance, une fois par mode de Node) : ouvre la base, mesure le
  * moteur sous les réglages par défaut (politique `current`), écrit le résultat en JSON sur la sortie
- * standard. Il ne charge que le moteur et le lecteur, comme l'app. En échec : le message sur la sortie
- * d'erreur, code 1.
+ * standard, avec ce qui montre son mode (`hasWebAssembly`, que contrôle `readWorkerMeasurement`). Il ne
+ * charge que le moteur et le lecteur, comme l'app. En échec : le message sur la sortie d'erreur, code 1.
  *
  * Arguments : base, première année, dernière année.
  */
@@ -16,6 +16,7 @@ import {
   type CivilDate,
   type MassPlan,
 } from '@vigilia/liturgy-engine';
+import type { WorkerMeasurement } from './measure-command.ts';
 import {
   createCountingLookup,
   createCountingRows,
@@ -54,12 +55,16 @@ function readEngine(
 
 const [base, firstYear, lastYear] = process.argv.slice(2);
 try {
-  const measurement = measureEngine(listMeasuredDays(Number(firstYear), Number(lastYear)), {
+  const engineMeasurement = measureEngine(listMeasuredDays(Number(firstYear), Number(lastYear)), {
     now,
     openDatabase: () => openContentDatabase(base!),
     readEngine,
     readHeapBytes,
   });
+  const measurement: WorkerMeasurement = {
+    ...engineMeasurement,
+    hasWebAssembly: 'WebAssembly' in globalThis,
+  };
   process.stdout.write(JSON.stringify(measurement));
 } catch (error) {
   process.stderr.write(error instanceof Error ? error.message : String(error));

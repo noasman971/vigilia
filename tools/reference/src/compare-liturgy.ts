@@ -37,7 +37,7 @@ function printPasses(outcome: LiturgyRunOutcome): void {
   const { comparison, context } = outcome;
   console.log(
     `Comparaison liturgique (${context.mode}) : ${formatCount(comparison.range.days)} jours, ` +
-      `${formatCount(comparison.range.masses)} messes, ${formatCount(comparison.range.properSections)} sections des propres ; ` +
+      `${formatCount(comparison.range.masses)} messes, ${formatCount(comparison.range.properSections)} sections des propres lues dans l'oracle ; ` +
       `oracle ${context.platform} (référence ${context.referencePlatform}) ; ${context.durationSeconds} s.`,
   );
   console.log(`Côté Vigilia : ${context.vigiliaSide} ; clés actives : ${context.activeFamilies.length}.`);

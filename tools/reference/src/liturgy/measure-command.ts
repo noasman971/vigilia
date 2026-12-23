@@ -1,6 +1,7 @@
 /**
  * Ligne de commande de la mesure (`npm run liturgie:mesurer`, ADR 0008, section 11) : options, modes de
- * Node, budget, rapport affiché. Sans effet de bord : `measure-liturgy.ts` lance les calculs et écrit.
+ * Node, arguments et résultat du processus mesuré, budget, rapport affiché. Sans effet de bord :
+ * `measure-liturgy.ts` lance les calculs et écrit.
  *
  * Rapport seulement : un temps, même au-dessus du budget, ne donne jamais un code d'échec.
  */
@@ -15,7 +16,7 @@ import { DEFAULT_LITURGY_REPORT_DIRECTORY } from './oracle-paths.ts';
 /** Codes de sortie de la commande : aucun ne juge un temps. */
 export const MEASURE_EXIT_CODES = {
   success: 0,
-  /** Mesure impossible : option, base absente ou d'une autre version, calcul en échec. */
+  /** Mesure impossible : option, base absente ou d'une autre version, calcul en échec, mode non appliqué. */
   impossible: 2,
 } as const;
 
@@ -37,17 +38,20 @@ export type MeasureMode = {
   readonly label: string;
   /** Options de Node qui règlent la compilation à la volée. */
   readonly nodeArguments: readonly string[];
+  /** WebAssembly attendu dans le processus mesuré : `--jitless` l'ôte, ce qui montre que le mode joue. */
+  readonly hasWebAssembly: boolean;
   /** Budget d'un jour au chaud (décision technique, ADR 0008, section 11). */
   readonly warmDayBudgetMilliseconds: number;
 };
 
 /** Modes mesurés, chacun dans son processus. */
 export const MEASURE_MODES: readonly MeasureMode[] = [
-  { id: 'jit', label: 'Node', nodeArguments: [], warmDayBudgetMilliseconds: 5 },
+  { id: 'jit', label: 'Node', nodeArguments: [], hasWebAssembly: true, warmDayBudgetMilliseconds: 5 },
   {
     id: 'jitless',
     label: 'Node sans compilation à la volée (--jitless)',
     nodeArguments: ['--jitless'],
+    hasWebAssembly: false,
     warmDayBudgetMilliseconds: 20,
   },
 ];
@@ -91,6 +95,72 @@ export function readMeasureCommandOptions(args: readonly string[]): MeasureComma
     throw new Error(`--from (${options.firstYear}) après --to (${options.lastYear}).\n${MEASURE_USAGE}`);
   }
   return options;
+}
+
+/** Fichiers que charge le processus mesuré. */
+export type WorkerFiles = {
+  /** Chargeur des sources sans types (URL), passé à `--import`. */
+  readonly loaderUrl: string;
+  /** Script mesuré (`measure-worker.ts`). */
+  readonly workerPath: string;
+};
+
+/**
+ * Arguments de Node pour le processus mesuré : options du mode d'abord, puis le script et ses arguments.
+ * @param mode Mode mesuré.
+ * @param files Chargeur et script.
+ * @param options Base et plage.
+ */
+export function buildWorkerArguments(
+  mode: MeasureMode,
+  files: WorkerFiles,
+  options: MeasureCommandOptions,
+): string[] {
+  return [
+    ...mode.nodeArguments,
+    '--expose-gc',
+    '--disable-warning=ExperimentalWarning',
+    '--import',
+    files.loaderUrl,
+    files.workerPath,
+    options.base,
+    String(options.firstYear),
+    String(options.lastYear),
+  ];
+}
+
+/** Ce qu'écrit le processus mesuré : la mesure, et ce qui montre son mode. */
+export type WorkerMeasurement = EngineMeasurement & {
+  /** Vrai si WebAssembly existe dans le processus mesuré. */
+  readonly hasWebAssembly: boolean;
+};
+
+/** Fin du processus mesuré, telle que la rend `spawnSync`. */
+export type WorkerOutcome = {
+  readonly error?: Error | undefined;
+  readonly status: number | null;
+  readonly stdout: string;
+  readonly stderr: string;
+};
+
+/**
+ * Lit la mesure du processus, ou dit pourquoi elle manque.
+ * @param mode Mode demandé.
+ * @param outcome Fin du processus.
+ * @throws Error si le processus n'a pas démarré, a échoué, ou n'a pas tourné dans le mode demandé : sans ce
+ *   contrôle, un `--jitless` perdu donnerait les durées de Node ordinaire sous le nom de l'autre mode.
+ */
+export function readWorkerMeasurement(mode: MeasureMode, outcome: WorkerOutcome): WorkerMeasurement {
+  if (outcome.error !== undefined) throw outcome.error;
+  if (outcome.status !== 0) {
+    throw new Error(`${mode.label}, code ${outcome.status} : ${outcome.stderr.trim()}`);
+  }
+  const measurement = JSON.parse(outcome.stdout) as WorkerMeasurement;
+  if (measurement.hasWebAssembly !== mode.hasWebAssembly) {
+    const found = measurement.hasWebAssembly ? 'WebAssembly présent' : 'WebAssembly absent';
+    throw new Error(`${mode.label} : mode non appliqué au processus mesuré (${found}).`);
+  }
+  return measurement;
 }
 
 /** Durée en millisecondes, une décimale, virgule française. */

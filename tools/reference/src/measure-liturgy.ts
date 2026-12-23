@@ -7,7 +7,7 @@
 //
 // Rapport : performance.json dans --output (par défaut .cache/reference/liturgy, ignoré par Git), sans
 // texte. Rapport seulement : aucun temps ne fait échouer. Codes de sortie (src/liturgy/measure-command.ts) :
-// 0 mesure faite ; 2 mesure impossible (option, base, calcul).
+// 0 mesure faite ; 2 mesure impossible (option, base, calcul, mode de Node non appliqué).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, cpus, tmpdir, totalmem } from 'node:os';
@@ -17,12 +17,16 @@ import { describeError } from '@vigilia/content-builder';
 import {
   MEASURE_EXIT_CODES,
   MEASURE_MODES,
+  buildWorkerArguments,
   describeMeasurement,
   readMeasureCommandOptions,
+  readWorkerMeasurement,
   type MeasureCommandOptions,
   type MeasureMode,
+  type WorkerFiles,
+  type WorkerMeasurement,
 } from './liturgy/measure-command.ts';
-import { listMeasuredDays, type EngineMeasurement } from './liturgy/measure-engine.ts';
+import { listMeasuredDays } from './liturgy/measure-engine.ts';
 import { describeOraclePlatform } from './liturgy/run-oracle.ts';
 import {
   STRIPPED_SOURCES_LOADER_URL,
@@ -38,34 +42,25 @@ const REPORT_FILE_NAME = 'performance.json';
 /** Version de la forme du rapport. */
 const REPORT_SCHEMA_VERSION = 1;
 
-const WORKER_PATH = fileURLToPath(new URL('./liturgy/measure-worker.ts', import.meta.url));
+/** Processus mesuré et son chargeur. */
+const WORKER_FILES: WorkerFiles = {
+  loaderUrl: STRIPPED_SOURCES_LOADER_URL,
+  workerPath: fileURLToPath(new URL('./liturgy/measure-worker.ts', import.meta.url)),
+};
 
 /** Mesure un mode dans un processus neuf : le démarrage à froid en dépend. */
-function runMode(mode: MeasureMode, options: MeasureCommandOptions, sourcesPath: string): EngineMeasurement {
-  const child = spawnSync(
-    process.execPath,
-    [
-      ...mode.nodeArguments,
-      '--expose-gc',
-      '--disable-warning=ExperimentalWarning',
-      '--import',
-      STRIPPED_SOURCES_LOADER_URL,
-      WORKER_PATH,
-      options.base,
-      String(options.firstYear),
-      String(options.lastYear),
-    ],
-    { encoding: 'utf8', env: { ...process.env, [STRIPPED_SOURCES_VARIABLE]: sourcesPath } },
-  );
-  if (child.error !== undefined) throw child.error;
-  if (child.status !== 0) throw new Error(`${mode.label}, code ${child.status} : ${child.stderr.trim()}`);
-  return JSON.parse(child.stdout) as EngineMeasurement;
+function runMode(mode: MeasureMode, options: MeasureCommandOptions, sourcesPath: string): WorkerMeasurement {
+  const child = spawnSync(process.execPath, buildWorkerArguments(mode, WORKER_FILES, options), {
+    encoding: 'utf8',
+    env: { ...process.env, [STRIPPED_SOURCES_VARIABLE]: sourcesPath },
+  });
+  return readWorkerMeasurement(mode, child);
 }
 
 /** Mesure chaque mode, l'un après l'autre ; les sources sans types sont ôtées à la fin. */
 function measureModes(
   options: MeasureCommandOptions,
-): { mode: MeasureMode; measurement: EngineMeasurement }[] {
+): { mode: MeasureMode; measurement: WorkerMeasurement }[] {
   const directory = mkdtempSync(join(tmpdir(), 'vigilia-mesure-'));
   try {
     const sourcesPath = join(directory, 'sources.json');
