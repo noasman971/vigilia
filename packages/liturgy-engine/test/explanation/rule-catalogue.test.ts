@@ -28,6 +28,8 @@ const RULES_WITHOUT_CODE_CITATION: Readonly<Record<string, string>> = {
     'VAR n. 23 seul (féries du 7 au 12 janvier), comme le tableau de l’ADR 0008, section 5.4',
   'calendar.leap-year-sanctoral-key':
     'CAL (février) et TAB (année bissextile) seuls, comme la décision leapYearFeasts du registre',
+  'mass.ordinary-prayer-for-peace':
+    'OM seul : une rubrique de l’Ordo l’omet aux défunts, le Code n’en parle pas',
 };
 
 const citesCode = (entry: RuleCatalogueEntry) => entry.citations.some((citation) => citation.source === 'CR');

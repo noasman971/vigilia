@@ -81,6 +81,7 @@ function buildTexts(headers: readonly TestHeader[], overrides: TextsOverrides = 
     communeRule: '',
     coronation: null,
     missionSundayCollect: null,
+    showsRubrics: false,
     ...overrides,
     commemorations: sameForAll(overrides.commemorations ?? []),
   };

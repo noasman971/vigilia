@@ -52,10 +52,12 @@ export type MassTexts = {
   readonly commemorations: Readonly<Record<MassOration, OrationCommemorations>>;
   readonly coronation: MassCoronation | null;
   readonly missionSundayCollect: MissionSundayCollectOutcome;
+  /** Rubriques gardées (`$rubrics`) : Mandatum et préface ; faux pour les propres seuls. */
+  readonly showsRubrics: boolean;
 };
 
 /** Fichier des prières de l'Ordo (`missa/Latin/Ordo/Prayers.txt`). */
-const PRAYERS_FILE = 'Ordo/Prayers';
+export const PRAYERS_FILE = 'Ordo/Prayers';
 
 /**
  * Prière de l'Ordo (`prayer`) : section de `Ordo/Prayers`, suivie de la ligne vide qui la sépare de la

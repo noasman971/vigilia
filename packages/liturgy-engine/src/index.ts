@@ -87,7 +87,11 @@ export type {
   RubricDecisionPhase,
   RubricDecisionStatus,
 } from './rubric-decisions/decision-types.ts';
-export { DECISION_POINTS_PENDING, hasDecisionPoint } from './rubric-decisions/decision-points-pending.ts';
+export {
+  DECISION_POINTS_OUTSIDE_PHASE_2,
+  DECISION_POINTS_PENDING,
+  hasDecisionPoint,
+} from './rubric-decisions/decision-points-pending.ts';
 export {
   describeCurrentOption,
   selectDecisionOption,
@@ -251,7 +255,32 @@ export type { ForcedWinner } from './precedence/occurrence.ts';
 export type { LatinNameForms, PapalCoronationSetting, PopeNameForms } from './settings.ts';
 // Composition des propres (lot P13).
 export { composeMass, PROPER_SECTIONS } from './mass/compose-mass.ts';
-export type { ComposedMass, ComposedSection, ProperSection } from './mass/compose-mass.ts';
+export type {
+  ComposedMass,
+  ComposedSection,
+  ComposeMassOptions,
+  ProperSection,
+} from './mass/compose-mass.ts';
+// Ordinaire de la messe, au fil (phase 3).
+export { composeOrdinary, readOrdinaryCalls } from './mass/ordinary/compose-ordinary.ts';
+export { ORDINARY_CALL_NAMES } from './mass/ordinary/ordinary-calls.ts';
+export { ORDINARY_HOOK_NAMES } from './mass/ordinary/ordinary-hooks.ts';
+export { PART_ANCHORS } from './mass/ordinary/ordinary-parts.ts';
+export { assembleOrdinaryScript, readCallToken, readOrdoLines } from './mass/ordinary/ordinary-script.ts';
+export type { OrdinaryScript, OrdinaryScriptLine } from './mass/ordinary/ordinary-script.ts';
+export { MASS_PART_KEYS } from './mass/ordinary/ordinary-types.ts';
+export type {
+  ComposedOrdinary,
+  MassBlock,
+  MassOmission,
+  MassPart,
+  MassPartKey,
+  MassTextNature,
+  MassTextPiece,
+  OmissionReason,
+  OmittedItem,
+  PieceSource,
+} from './mass/ordinary/ordinary-types.ts';
 export {
   findTextReadingDomain,
   openOfficeFile,

@@ -16,7 +16,7 @@
  * les notes de l'entrée (`docs/decisions-rubriques.md` ; `docs/messe.md`, « Couronnement »).
  *
  * Noms du pape et de l'évêque (relecture de P13, second tour) : deux réglages à part, sans date, car le
- * canon les nomme à chaque messe (« N.p » et « N.b » de `Ordo/Ordo.txt` l. 216, composé en phase 3 ;
+ * canon les nomme à chaque messe (« N.p » et « N.b » de `Ordo/Ordo.txt` l. 216, mis par `composeOrdinary` ;
  * réglages « Pope » et « Bishop » de DO). Le nom du pape sert donc sous chaque option de
  * `papalCoronationAnniversary` (relecture de P12, second tour). Chacun se donne sous les deux formes que
  * demandent les textes (`LatinNameForms`), mises telles quelles : le moteur ne décline aucun nom. Sans
@@ -45,7 +45,7 @@ export type RubricPolicyId = (typeof RUBRIC_POLICY_IDS)[number];
 export type LatinNameForms = {
   /** Accusatif : « N.p » de l'oraison du couronnement (`Commune/Coronatio`), « Leonem ». */
   readonly accusative: string;
-  /** Ablatif : « N.p » et « N.b » du canon (`Ordo/Ordo.txt` l. 216, `Quad6-6r` ; phase 3), « Leone ». */
+  /** Ablatif : « N.p » et « N.b » du canon (`Ordo/Ordo.txt` l. 216, `Quad6-6r`), « Leone ». */
   readonly ablative: string;
 };
 
@@ -65,10 +65,10 @@ export type EngineSettings = {
   readonly overrides: Readonly<Partial<Record<RubricDecisionId, string>>>;
   /** Jour de l'anniversaire du couronnement (option `configured`), s'il est donné ; sans le nom. */
   readonly papalCoronation?: PapalCoronationSetting;
-  /** Nom du pape régnant (« N.p » : oraison du couronnement ; canon, phase 3), s'il est donné. */
+  /** Nom du pape régnant (« N.p » : oraison du couronnement ; canon), s'il est donné. */
   readonly popeName?: PopeNameForms;
   /**
-   * Nom de l'évêque du lieu (« N.b » du canon, à l'ablatif ; phase 3), s'il est donné. L'accusatif servira
+   * Nom de l'évêque du lieu (« N.b » du canon, à l'ablatif), s'il est donné. L'accusatif servira
    * à l'oraison pour l'évêque (CR n. 449), que DO ne compose pas.
    */
   readonly bishopName?: LatinNameForms;
