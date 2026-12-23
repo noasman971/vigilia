@@ -1,14 +1,11 @@
 // Semaine sainte, d'après Divinum Officium : missa/propers.pl (`evangelium`, Mandatum, l. 1068-1073 ;
-// `norubr1` l. 1149-1159) et missa/ordo.pl (« Full text », l. 35-39) (licence MIT, Copyright (c) 2026
-// Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// `norubr1` l. 1149-1159) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
+// licence : THIRD_PARTY_LICENSES.md.
 /**
- * Semaine sainte (lot P13 ; `docs/messe.md`, « Composition des propres ») :
- *
- * - Jeudi saint, règle `Maundi` : après l'Évangile, deux « _ » puis la section [Maundi] du formulaire
- *   (lavement des pieds), sans ses rubriques simples (lignes « ! » non doublées) ni ses passages entre
- *   parenthèses (`norubr1`, rubriques non affichées : `$rubrics` = 0) ;
- * - règle « Full text » (vendredi et samedi saints) : l'Ordo ne montre que [Prelude] ; aucune section
- *   des propres n'est composée (`null`, comme l'oracle).
+ * Semaine sainte (lot P13 ; `docs/messe.md`, « Composition des propres ») : Jeudi saint, règle `Maundi`.
+ * Après l'Évangile, deux « _ » puis la section [Maundi] du formulaire (lavement des pieds), sans ses
+ * rubriques simples (lignes « ! » non doublées) ni ses passages entre parenthèses (`norubr1`, rubriques
+ * non affichées : `$rubrics` = 0). Règle « Full text » et parties ajoutées : `added-parts.ts`.
  */
 import { readOfficeSection } from '../text/text-resolution.ts';
 import type { MassTexts } from './mass-texts.ts';

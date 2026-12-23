@@ -163,7 +163,7 @@ export function readMassFormulary(
 
 /**
  * Vrai si la règle dit « Full text » : l'Ordo ne montre que la section [Prelude] du formulaire
- * (`ordo.pl` l. 35-39 ; vendredi et samedi saints).
+ * (`ordo.pl` l. 35-39 ; vendredi et samedi saints ; texte : `added-parts.ts`).
  * @param formulary Formulaire de la messe.
  */
 export function isFullTextMass(formulary: MassFormulary): boolean {

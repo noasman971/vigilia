@@ -1,11 +1,12 @@
 // Plan de la messe, d'après Divinum Officium : missa/missa.pl (messes d'un jour, l. 98-99, 244,
-// 474-499), missa/ordo.pl (l. 16-39) et missa/propers.pl (crochets et fonctions de l'Ordo) (licence MIT,
+// 474-499), missa/ordo.pl (l. 16-66) et missa/propers.pl (crochets et fonctions de l'Ordo) (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Plan de la messe d'un jour (lot P12 ; ADR 0008, sections 3.4, 3.5 et 6.3 ; `docs/messe.md`) : jour de
  * la messe (point de décision `massPrecedenceRanks`), messes du jour (`massNumbersShown`), et pour
- * chacune : formulaire, Gloria, Credo, préface, mémoires, Communicantes, Hanc igitur, renvoi, dernier
- * Évangile, oraison du couronnement, couleur (lot P14, `computeMassColor`). Sans les textes (lot P13).
+ * chacune : formulaire, parties ajoutées avant ou après l'Ordo (`added-parts.ts`), Gloria, Credo, préface,
+ * mémoires, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du couronnement, couleur (lot
+ * P14, `computeMassColor`). Sans les textes (lot P13).
  *
  * Carnets : un pour le jour (occurrence, préséance, messes montrées), un par messe (ses étapes et ses
  * décisions). Le jour de l'office, qu'il faut pour `massPrecedenceRanks`, et les jours qui précèdent
@@ -33,6 +34,7 @@ import type { PrecedenceSlot } from '../precedence/precedence-table.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import type { EngineSettings, RubricPolicyId } from '../settings.ts';
+import { listAddedParts, recordAddedParts, type AddedMassPart } from './added-parts.ts';
 import { selectCanonInserts } from './canon-inserts.ts';
 import { selectCoronation, type CoronationDay, type MassCoronation } from './coronation.ts';
 import { isCredoSaid } from './credo.ts';
@@ -68,6 +70,11 @@ export type PlannedMass = {
   readonly isRequiem: boolean;
   /** Règle « Full text » : préface, canon, renvoi, dernier Évangile et mémoires ne sont pas calculés. */
   readonly isFullText: boolean;
+  /**
+   * Sections du formulaire que la règle ajoute à l'Ordo : `Prelude` avant, `Post Missam` après. Messe
+   * « Full text » : `Prelude` seule, qui tient lieu de l'Ordo entier.
+   */
+  readonly addedParts: readonly AddedMassPart[];
   readonly gloria: boolean;
   readonly credo: boolean;
   readonly preface: string | null;
@@ -203,18 +210,15 @@ function planOneMass(
   const gloria = isGloriaSaid(formulary);
   const credo = isCredoSaid(formulary);
   const coronation = selectCoronation(formulary, coronationDay);
-  if (isFullText) {
-    recordStep(formulary.input.decisions.recorder, 'mass.full-text', {
-      mass: formulary.massNumber,
-      file: formulary.file ?? '',
-    });
-  }
+  const addedParts = listAddedParts(formulary.rule, isFullText);
+  const { recorder } = formulary.input.decisions;
+  recordAddedParts(recorder, { ...formulary, isFullText, addedParts });
   const keys = isFullText ? FULL_TEXT_KEYS : planOrdoKeys(day, formulary, coronation);
   const color = computeMassColor(day, formulary, formulary.input.decisions);
   const { massNumber, file, rankLine, rule, commune, communeRule, isRequiem } = formulary;
-  const explanation = describeExplanation(formulary.input.decisions.recorder);
+  const explanation = describeExplanation(recorder);
   const base = { massNumber, choice, file, rankLine, rule, commune, communeRule, isRequiem };
-  return { ...base, isFullText, gloria, credo, coronation, ...keys, color, explanation };
+  return { ...base, isFullText, addedParts, gloria, credo, coronation, ...keys, color, explanation };
 }
 
 /** Messe montrée par défaut (`massNumbersShown`) : décision consultée les jours à plusieurs messes. */

@@ -1,14 +1,16 @@
 // Composition des propres, d'après Divinum Officium : missa/propers.pl (fonctions de l'Ordo,
-// `postcommunio` l. 1237-1242) et missa/ordo.pl (ordre des sections, « Full text », l. 16-39) (licence
-// MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// `postcommunio` l. 1237-1242) et missa/ordo.pl (ordre des sections, « Full text », parties ajoutées,
+// l. 16-66) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+// THIRD_PARTY_LICENSES.md.
 /**
  * Composition des propres d'une messe du plan (lot P13 ; ADR 0008, sections 3.5 et 6.4 ;
  * `docs/messe.md`, « Composition des propres ») : dix sections dans l'ordre de l'Ordo, chacune avec son
- * texte (textes de la base assemblés, jamais réécrits) et ses sources. Messe « Full text » (vendredi et
- * samedi saints) : aucune section. La composition a son propre carnet (décisions consultées en lisant
- * les textes : `nonRubrica1960Condition`, `septemberEmberDays` ; mémoires de la secrète et de la
- * postcommunion : `secretPostcommunionCommemorations`). La forme de la Propagation de la foi est celle
- * du plan (`PlannedMass.propagation`).
+ * texte (textes de la base assemblés, jamais réécrits) et ses sources ; et, à part, les parties que la
+ * règle ajoute avant et après l'Ordo (`prelude`, `postMissam` ; `added-parts.ts`). Messe « Full text »
+ * (vendredi et samedi saints) : aucune des dix sections, `prelude` seule. La composition a son propre
+ * carnet (décisions consultées en lisant les textes : `nonRubrica1960Condition`, `septemberEmberDays` ;
+ * mémoires de la secrète et de la postcommunion : `secretPostcommunionCommemorations`). La forme de la
+ * Propagation de la foi est celle du plan (`PlannedMass.propagation`).
  */
 import type { CalendarData, FileId, TextLookup } from '@vigilia/content-schema';
 import type { CivilDate } from '../dates/civil-date.ts';
@@ -17,10 +19,12 @@ import {
   listAppliedDecisions,
   listRecordedSteps,
 } from '../explanation/explanation-step.ts';
+import type { OccurrenceInput } from '../precedence/occurrence-state.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import type { EngineSettings } from '../settings.ts';
 import { createTextConditionContext } from '../text/text-conditions.ts';
 import { openOfficeFile, type TextReader, type TextSource } from '../text/text-resolution.ts';
+import { composeAddedPart, type AddedMassPart, type ComposedPart } from './added-parts.ts';
 import { appendMandatum } from './holy-week.ts';
 import { createMassInput } from './mass-condition-context.ts';
 import { readMassFormulary } from './mass-formularies.ts';
@@ -38,7 +42,7 @@ import {
   readProperItem,
 } from './proper-items.ts';
 
-/** Sections des propres, dans l'ordre de l'Ordo. */
+/** Sections des propres, dans l'ordre de l'Ordo (les parties ajoutées n'en sont pas). */
 export const PROPER_SECTIONS = [
   'Introitus',
   'Oratio',
@@ -68,10 +72,14 @@ export type ComposedMass = {
   readonly massNumber: number;
   /** Formulaire (`Sancti/12-25m2`), ou `null`. */
   readonly file: FileId | null;
-  /** Règle « Full text » : aucune section composée. */
+  /** Règle « Full text » : aucune section composée, `prelude` tient lieu de l'Ordo. */
   readonly isFullText: boolean;
+  /** Section [Prelude], rendue avant l'Ordo, ou `null` si la règle ne la demande pas. */
+  readonly prelude: ComposedPart | null;
   /** Sections dans l'ordre de l'Ordo ; vide pour une messe « Full text ». */
   readonly sections: readonly ComposedSection[];
+  /** Section [Post Missam], rendue après l'Ordo, ou `null` si la règle ne la demande pas. */
+  readonly postMissam: ComposedPart | null;
   readonly explanation: MassExplanation;
 };
 
@@ -111,16 +119,14 @@ function createMassReader(
   return { data, texts, domain: 'missa', date: plan.date, conditions, decisions, sources: [] };
 }
 
-/** Contexte de la composition d'une messe du plan. */
+/** Contexte de la composition d'une messe du plan : lecteur des textes et lecture des en-têtes. */
 function createMassTexts(
   plan: MassPlan,
   mass: PlannedMass,
-  data: CalendarData,
-  lookup: TextLookup,
-  decisions: DecisionContext,
+  reader: TextReader,
+  headers: OccurrenceInput,
 ): MassTexts {
-  const headers = createMassInput(plan.day.candidates, mass.massNumber, data, decisions);
-  const reader = createMassReader(plan, mass, { data, texts: lookup, decisions, week: headers.week });
+  const { data, decisions } = reader;
   const retained = plan.day.precedence.retainedCommemoration;
   return {
     reader,
@@ -165,8 +171,25 @@ function composeSection(
   return composeSimpleItem(texts, section);
 }
 
+/** Sections de l'Ordo, dans l'ordre ; aucune pour une messe « Full text ». */
+function composeOrdoSections(
+  plan: MassPlan,
+  mass: PlannedMass,
+  reader: TextReader,
+  headers: OccurrenceInput,
+): ComposedSection[] {
+  if (mass.isFullText) return [];
+  const context = createMassTexts(plan, mass, reader, headers);
+  const added = findAddedPrefaceRule(plan, mass, reader.data, reader.decisions.settings);
+  return PROPER_SECTIONS.map((section) => {
+    const own = { ...context, reader: { ...reader, sources: [] } };
+    const text = composeSection(own, section, added, mass.preface);
+    return { section, text, sources: own.reader.sources };
+  });
+}
+
 /**
- * Propres d'une messe du plan.
+ * Propres d'une messe du plan, et parties que la règle ajoute avant et après l'Ordo.
  * @param plan Plan de la messe du jour (`planMass`).
  * @param massNumber Numéro de la messe (1 à 3).
  * @param data Instantané du calendrier (le même que pour le plan).
@@ -184,20 +207,18 @@ export function composeMass(
   const mass = plan.masses.find((candidate) => candidate.massNumber === massNumber);
   if (mass === undefined) throw new RangeError(`Le plan du jour n'a pas de messe ${massNumber}.`);
   const decisions = { settings, recorder: createExplanationRecorder() };
-  const base = { date: plan.date, massNumber, file: mass.file, isFullText: mass.isFullText };
-  const sections: ComposedSection[] = [];
-  if (!mass.isFullText) {
-    const context = createMassTexts(plan, mass, data, texts, decisions);
-    const added = findAddedPrefaceRule(plan, mass, data, settings);
-    for (const section of PROPER_SECTIONS) {
-      const own = { ...context, reader: { ...context.reader, sources: [] } };
-      const text = composeSection(own, section, added, mass.preface);
-      sections.push({ section, text, sources: own.reader.sources });
-    }
-  }
+  const headers = createMassInput(plan.day.candidates, massNumber, data, decisions);
+  const reader = createMassReader(plan, mass, { data, texts, decisions, week: headers.week });
+  const composePart = (part: AddedMassPart) =>
+    mass.addedParts.includes(part) ? composeAddedPart(reader, mass.file, part) : null;
+  // Dans l'ordre où `ordo` les rend : le carnet de la composition suit cet ordre.
+  const prelude = composePart('Prelude');
+  const sections = composeOrdoSections(plan, mass, reader, headers);
+  const postMissam = composePart('Post Missam');
   const explanation = {
     steps: listRecordedSteps(decisions.recorder),
     decisions: listAppliedDecisions(decisions.recorder),
   };
-  return { ...base, sections, explanation };
+  const { file, isFullText } = mass;
+  return { date: plan.date, massNumber, file, isFullText, prelude, sections, postMissam, explanation };
 }

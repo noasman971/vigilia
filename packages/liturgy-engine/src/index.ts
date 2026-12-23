@@ -239,6 +239,8 @@ export { createMassConditionContext, createMassInput } from './mass/mass-conditi
 export { hasPrefationesSection, PREFATIONES_FILE, selectPreface } from './mass/preface.ts';
 export { selectCanonInserts, WINNER_COMMUNICANTES_KEY } from './mass/canon-inserts.ts';
 export type { CanonInserts } from './mass/canon-inserts.ts';
+export { ADDED_MASS_PARTS, listAddedParts } from './mass/added-parts.ts';
+export type { AddedMassPart, ComposedPart } from './mass/added-parts.ts';
 export { selectDismissal, selectLastGospel } from './mass/dismissal.ts';
 export type { LastGospel, MassDismissal } from './mass/dismissal.ts';
 export { isGloriaSaid } from './mass/gloria.ts';

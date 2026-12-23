@@ -381,9 +381,24 @@ const MASS_RULES = {
     decisionIds: ['massNumbersShown'],
   },
   'mass.full-text': {
-    summary: 'Messe {mass} : règle « Full text », formulaire {file} donné en entier.',
+    summary:
+      'Messe {mass} : règle « Full text », seule la section [Prelude] de {file} est rendue, à la place de l’Ordo.',
     citations: [],
-    doSource: [{ file: 'ordo', lines: 'l. 35-39' }],
+    doSource: [{ file: 'ordo', lines: 'l. 35-53' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.prelude': {
+    summary: 'Messe {mass} : règle « Prelude », section [Prelude] de {file} rendue avant l’Ordo.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 41-53' }],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.post-missam': {
+    summary: 'Messe {mass} : règle « Post Missam », section [Post Missam] de {file} rendue après l’Ordo.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 55-66' }],
     isDoOnly: true,
     decisionIds: [],
   },
