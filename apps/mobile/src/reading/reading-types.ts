@@ -1,0 +1,28 @@
+/** Ce qu'une page de lecture reçoit : des blocs à plat, des repères, une couleur. */
+
+/** Repère du fil : une partie (`parentId` nul), ou un lieu nommé dans une partie longue. */
+export type ReadingMark = {
+  /** Partie : le `partId` de ses blocs. Sous-repère : l'`id` du bloc où il commence. */
+  readonly id: string;
+  readonly title: string;
+  readonly titleLanguage: 'fr' | 'la';
+  readonly parentId: string | null;
+};
+
+/** Bloc de texte : un enfant direct du défilement. */
+export type ReadingBlock = { readonly id: string; readonly partId: string; readonly isPartTitle: boolean };
+
+/** Sens d'un pas : partie précédente ou suivante. */
+export type StepDirection = -1 | 1;
+
+/** Commandes d'une page de lecture. */
+export type ReadingController = {
+  /** Va à un repère ; la place quittée est gardée. */
+  jumpTo(markId: string): void;
+  /** Va à la partie voisine. La flèche inverse défait la flèche si on a lu moins d'un écran. */
+  step(direction: StepDirection): void;
+  /** Revient à la place du premier saut (« Revenir à : … »). */
+  goBack(): void;
+  /** À appeler juste avant un réglage qui change la hauteur du texte : la ligne lue ne bouge pas. */
+  captureAnchor(): void;
+};

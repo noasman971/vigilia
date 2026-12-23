@@ -1,0 +1,20 @@
+/** Noms du pape et de l'évêque au canon : saisie, et état écrit en toutes lettres. Pur. */
+import type { NameForms } from '../../preferences/settings.ts';
+
+/** Nom tel qu'il sera gardé : une seule ligne, sans espace au bord. Rien d'autre n'est changé. */
+export function cleanName(typed: string): string {
+  return typed.replace(/\s+/gu, ' ').trim();
+}
+
+/**
+ * État d'un nom, en une phrase. Il faut les deux formes : l'app n'en tire jamais une de l'autre, car un nom
+ * décliné par elle serait un latin inventé.
+ */
+export function describeNameState(forms: NameForms): string {
+  const accusative = cleanName(forms.accusative);
+  const ablative = cleanName(forms.ablative);
+  if (accusative === '' && ablative === '') return 'Aucun nom saisi : le texte garde « N. ».';
+  if (accusative === '') return 'Il manque l’accusatif : le texte garde « N. ».';
+  if (ablative === '') return 'Il manque l’ablatif : le texte garde « N. ».';
+  return `Au canon : « ${ablative} ».`;
+}

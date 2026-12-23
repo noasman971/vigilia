@@ -1,0 +1,50 @@
+/**
+ * Choix des réglages, avec les mots que l'app affiche : écran Réglages et panneau « Aa ». Une seule liste
+ * pour les deux, donc les mêmes mots partout. Pur : ni React, ni appareil.
+ */
+import type { AppSettings } from '../preferences/settings.ts';
+
+/** Un choix : la valeur gardée, et le mot affiché. */
+export type SettingChoice<Value> = { readonly value: Value; readonly label: string };
+
+/** Réglages à choix nommés. */
+export type ChoiceKey = 'theme' | 'leading' | 'language' | 'hand' | 'bars';
+
+type ChoiceTable = { readonly [Key in ChoiceKey]: readonly SettingChoice<AppSettings[Key]>[] };
+
+/** Choix de chaque réglage, dans l'ordre de l'écran. */
+export const CHOICES: ChoiceTable = {
+  theme: [
+    { value: 'light', label: 'Clair' },
+    { value: 'dark', label: 'Sombre' },
+    { value: 'church', label: 'Église' },
+    { value: 'system', label: 'Système' },
+  ],
+  leading: [
+    { value: 'tight', label: 'Serré' },
+    { value: 'normal', label: 'Normal' },
+    { value: 'wide', label: 'Large' },
+  ],
+  language: [
+    { value: 'latin', label: 'Latin' },
+    { value: 'french', label: 'Français' },
+    { value: 'both', label: 'Les deux' },
+  ],
+  hand: [
+    { value: 'left', label: 'Gauche' },
+    { value: 'right', label: 'Droite' },
+  ],
+  bars: [
+    { value: 'hide', label: 'S’effacent' },
+    { value: 'stay', label: 'Restent' },
+  ],
+};
+
+/** Mots d'un interrupteur : son état est toujours écrit, jamais dit par le seul dessin. */
+export type SwitchWords = { readonly onText: string; readonly offText: string };
+
+/** Mots des rubriques, les mêmes dans l'écran et dans « Aa ». */
+export const RUBRIC_WORDS: SwitchWords = { onText: 'Montrées', offText: 'Masquées' };
+
+/** Taille du texte prié, comme l'écrit la maquette : « 20 pt ». */
+export const describePrayerSize = (size: AppSettings['prayerSize']): string => `${size} pt`;

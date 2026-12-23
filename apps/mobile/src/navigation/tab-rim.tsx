@@ -1,0 +1,136 @@
+import { usePathname } from 'expo-router';
+import { useTabTrigger } from 'expo-router/ui';
+import { useEffect } from 'react';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSettings } from '../preferences/settings-context';
+import { useBars } from '../reading/bars-context';
+import { useHasReadingRow } from '../reading/reading-row-presence';
+import { useAppTheme } from '../theme/app-theme';
+import { STROKE } from '../theme/tokens';
+import { FONT } from '../theme/typography';
+import { AppText } from '../ui/app-text';
+import { Icon } from '../ui/icon';
+import { Touchable } from '../ui/touchable';
+import { SlidingBar } from './sliding-bar';
+import { arrangeTabs, describeTabIcon, hasRoomForIcon, type TabCell } from './tabs';
+import { useBottomSpace } from './use-bottom-space';
+
+/** Largeur de la barre sur tablette, en dp : les onglets restent sous le pouce. */
+const TABLET_WIDTH = 620;
+/** Le trait de l'onglet actif laisse cette part de chaque côté. */
+const MARK_INSET = '22%';
+
+/** Barre des quatre onglets : icône et nom, sur deux rangées si le texte est grand. */
+export function TabRim() {
+  const { settings } = useSettings();
+  const { hasTwoTabRows, tabRowHeight, readingRimHeight, readingSpace, inset } = useBottomSpace();
+  const { show } = useBars();
+  const pathname = usePathname();
+  const isSharing = useSharedLine();
+  const frame = useTabFrame(isSharing);
+
+  // Les barres cachées pendant une lecture reviennent sur l'écran suivant, même atteint par « Retour ».
+  useEffect(() => show(), [pathname, show]);
+
+  const rowHeight = isSharing ? readingRimHeight - STROKE.hair : tabRowHeight;
+  return (
+    <SlidingBar bottom={0} travel={readingSpace} style={frame.bar}>
+      <View accessibilityRole="tablist" style={[{ paddingBottom: inset }, frame.list]}>
+        {arrangeTabs(settings.hand, hasTwoTabRows).map((row) => (
+          <View key={row[0]?.tab.name} style={styles.row}>
+            {row.map((cell) => (
+              <TabButton key={cell.tab.name} cell={cell} row={row} height={rowHeight} />
+            ))}
+          </View>
+        ))}
+      </View>
+    </SlidingBar>
+  );
+}
+
+/** Vrai si la rangée de lecture est à l'écran et partage la ligne des onglets. Seule la messe en a une. */
+function useSharedLine(): boolean {
+  const { isOneLine } = useBottomSpace();
+  const hasReadingRow = useHasReadingRow();
+  const { isFocused } = useTabTrigger({ name: 'mass' }).triggerProps;
+  return isOneLine && hasReadingRow && isFocused;
+}
+
+/** Place de la barre et de sa liste, du côté du pouce si elles ne prennent pas toute la largeur. */
+function useTabFrame(isSharing: boolean): { readonly bar: ViewStyle; readonly list: ViewStyle } {
+  const { shape } = useAppTheme();
+  const { settings } = useSettings();
+  const { left, right } = useSafeAreaInsets();
+  const { tabsWidth } = useBottomSpace();
+  const isLeftHand = settings.hand === 'left';
+  if (isSharing) {
+    const bar: ViewStyle = isLeftHand
+      ? { right: 'auto', width: tabsWidth + left, paddingLeft: left, borderRightWidth: STROKE.hair }
+      : { left: 'auto', width: tabsWidth + right, paddingRight: right, borderLeftWidth: STROKE.hair };
+    return { bar, list: {} };
+  }
+  const list: ViewStyle = { width: TABLET_WIDTH, alignSelf: isLeftHand ? 'flex-start' : 'flex-end' };
+  return { bar: { paddingLeft: left, paddingRight: right }, list: shape.isTablet ? list : {} };
+}
+
+type TabButtonProps = {
+  readonly cell: TabCell;
+  readonly row: readonly TabCell[];
+  readonly height: number;
+};
+
+/**
+ * Un onglet. Déjà actif, il ne navigue pas ; le routeur envoie quand même `tabPress` à son écran, qui peut
+ * alors ouvrir la liste des parties.
+ */
+function TabButton({ cell, row, height }: TabButtonProps) {
+  const { colors, shape } = useAppTheme();
+  const { hasIconsBeside } = useBottomSpace();
+  const { tab, share } = cell;
+  const { isFocused, onPress, onLongPress } = useTabTrigger({ name: tab.name }).triggerProps;
+  const tone = isFocused ? 'ink' : 'inkSoft';
+  const { size, start, gap } = describeTabIcon(shape);
+  const beside = [styles.besideIcon, { paddingLeft: start, gap }];
+  return (
+    <Touchable
+      accessibilityRole="tab"
+      accessibilityLabel={tab.label}
+      accessibilityState={{ selected: isFocused }}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      style={[{ flex: share, height }, hasIconsBeside ? beside : styles.underIcon]}
+    >
+      {(!hasIconsBeside || hasRoomForIcon(cell, row, shape)) && (
+        <Icon name={tab.icon} size={size} color={colors[tone]} />
+      )}
+      <AppText
+        type="small"
+        tone={tone}
+        family={isFocused ? FONT.textSemiBold : FONT.textMedium}
+        numberOfLines={1}
+      >
+        {tab.label}
+      </AppText>
+      {isFocused && (
+        <View
+          style={[hasIconsBeside ? styles.markBeside : styles.markAbove, { backgroundColor: colors.ink }]}
+        />
+      )}
+    </Touchable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row' },
+  underIcon: { alignItems: 'center' },
+  besideIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
+  markAbove: {
+    position: 'absolute',
+    top: -STROKE.hair,
+    left: MARK_INSET,
+    right: MARK_INSET,
+    height: STROKE.strong,
+  },
+  markBeside: { position: 'absolute', top: 0, bottom: 0, left: 0, width: STROKE.strong },
+});

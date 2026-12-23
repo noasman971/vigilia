@@ -1,0 +1,52 @@
+/** Réglages gardés : lus une fois, écrits à chaque changement. Module pur, le stockage en argument. */
+import { forgetReadingPosition } from './reading-position.ts';
+import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './settings.ts';
+import type { PreferencesStore } from './store.ts';
+import { readStoredJson, writeStoredJson } from './stored-json.ts';
+
+const SETTINGS_KEY = 'settings.v1';
+
+/** Réglages gardés ; ceux de départ pour tout ce qui manque ou ne convient pas. */
+export function loadSettings(store: PreferencesStore): AppSettings {
+  return parseSettings(readStoredJson(store, SETTINGS_KEY));
+}
+
+export type SettingsSession = {
+  getSettings(): AppSettings;
+  /** @returns De quoi se désabonner. */
+  subscribe(listener: () => void): () => void;
+  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi la position gardée. */
+  update(patch: Partial<AppSettings>): void;
+  /**
+   * Efface tout ce que l'app garde, position de lecture comprise, et revient aux réglages de départ.
+   * @throws Si l'effacement échoue : l'app ne doit pas faire croire qu'il a eu lieu.
+   */
+  clearAll(): void;
+};
+
+/** Réglages vivants. Hors de React : deux changements de suite partent chacun du dernier état. */
+export function createSettingsSession(store: PreferencesStore): SettingsSession {
+  let settings = loadSettings(store);
+  const listeners = new Set<() => void>();
+  const publish = (next: AppSettings) => {
+    settings = next;
+    for (const listener of listeners) listener();
+  };
+  return {
+    getSettings: () => settings,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    update(patch) {
+      const next = { ...settings, ...patch };
+      writeStoredJson(store, SETTINGS_KEY, next);
+      if (settings.resumeReading && !next.resumeReading) forgetReadingPosition(store);
+      publish(next);
+    },
+    clearAll() {
+      store.clear();
+      publish(DEFAULT_SETTINGS);
+    },
+  };
+}

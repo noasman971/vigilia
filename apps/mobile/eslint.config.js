@@ -25,4 +25,15 @@ module.exports = defineConfig([
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },
+  {
+    // `react-native-svg/css` charge css-select, imposé dans une version que ce module n'a pas essayée
+    // (ADR 0009, « Dépendance corrigée »). L'app n'en a pas besoin.
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { name: 'react-native-svg/css', message: 'Module non essayé avec css-select 7 (ADR 0009).' },
+      ],
+    },
+  },
 ]);

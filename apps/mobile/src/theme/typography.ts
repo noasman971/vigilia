@@ -1,0 +1,61 @@
+/**
+ * Typographie : familles et tailles. Une famille par fichier de police, sans `fontWeight` ni `fontStyle`
+ * (Android fabriquerait un faux gras ou une fausse italique).
+ *
+ * Cormorant : titres. EB Garamond : texte et commandes. Vigilia Signes : ✠, absent des deux autres.
+ * ℣ et ℟ sont dans EB Garamond, pas dans Cormorant.
+ */
+export const FONT = {
+  titleMedium: 'Cormorant_500Medium',
+  titleSemiBold: 'Cormorant_600SemiBold',
+  titleBold: 'Cormorant_700Bold',
+  text: 'EBGaramond_400Regular',
+  textItalic: 'EBGaramond_400Regular_Italic',
+  textMedium: 'EBGaramond_500Medium',
+  textSemiBold: 'EBGaramond_600SemiBold',
+  signs: 'VigiliaSignes-Regular',
+} as const;
+
+/** Famille de police embarquée. */
+export type FontFamily = (typeof FONT)[keyof typeof FONT];
+
+/** Taille : dp à 100 %, plafond en part de la largeur de l'écran, interligne. */
+export type TypeSize = { readonly size: number; readonly widthShare?: number; readonly leading: number };
+
+/** Tailles de l'interface ; le texte prié suit le réglage « Aa » (`prayer-text/`). */
+export const TYPE = {
+  small: { size: 16, leading: 1.25 },
+  ui: { size: 18, leading: 1.3 },
+  lead: { size: 21, leading: 1.25 },
+  block: { size: 26, widthShare: 0.12, leading: 1.1 },
+  part: { size: 33, widthShare: 0.135, leading: 1.08 },
+  mass: { size: 38, widthShare: 0.135, leading: 1.06 },
+  day: { size: 46, widthShare: 0.145, leading: 1.02 },
+  count: { size: 76, widthShare: 0.24, leading: 1 },
+} as const satisfies Readonly<Record<string, TypeSize>>;
+
+/** Nom d'une taille de l'interface. */
+export type TypeName = keyof typeof TYPE;
+
+/** Resserrement des deux plus grands titres, en part du corps. */
+export const TITLE_TRACKING: Partial<Readonly<Record<TypeName, number>>> = { mass: -0.01, day: -0.012 };
+
+/** Le réglage de taille du téléphone est suivi de 100 % à 200 %. */
+export const MIN_FONT_SCALE = 1;
+export const MAX_FONT_SCALE = 2;
+
+/** Réglage de taille du téléphone, borné. */
+export function clampFontScale(fontScale: number): number {
+  return Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, fontScale));
+}
+
+/**
+ * Taille d'un texte de l'interface en dp, réglage du téléphone compris. Le `Text` porte donc
+ * `allowFontScaling={false}` : Android agrandit le corps et l'interligne selon deux courbes différentes.
+ */
+export function resolveTypeSize(name: TypeName, fontScale: number, screenWidth: number) {
+  const type: TypeSize = TYPE[name];
+  const scaled = type.size * clampFontScale(fontScale);
+  const fontSize = type.widthShare === undefined ? scaled : Math.min(scaled, screenWidth * type.widthShare);
+  return { fontSize, lineHeight: fontSize * type.leading };
+}
