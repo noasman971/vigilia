@@ -15,11 +15,12 @@ rubriques : `docs/decisions-rubriques.md`.
 
 - **Le moteur** (`@vigilia/liturgy-engine`) calcule, pour un jour de 1583 à 4099 : semaine du
   temporal, fête, classe, couleur, transferts, commémoraisons de Laudes, et chaque messe avec ses clés
-  (Gloria, Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres et
-  l'explication de chaque choix. TypeScript pur, sans I/O.
+  (Gloria, Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres, les parties
+  ajoutées avant et après la messe (Chandeleur, Cendres, Semaine sainte) et l'explication de chaque
+  choix. TypeScript pur, sans I/O.
 - **La fidélité** : face au moteur Perl de Divinum Officium, sur 2020-2050 (11 323 jours, 11 592
-  messes, 33 clés), 3 écarts, tous dus à une coquille d'un titre de Divinum Officium. Sous les réglages
-  par défaut, 2 234 écarts de plus, chacun attribué à une décision de rubriques nommée.
+  messes, 39 clés), 3 écarts, tous dus à une coquille d'un titre de Divinum Officium. Sous les réglages
+  par défaut, 2 252 écarts de plus, chacun attribué à une décision de rubriques nommée.
 - **Les rubriques** : 62 questions au registre, 29 lectures provisoires et 33 questions ouvertes. Aucune
   n'est tranchée : le propriétaire répond point par point
   (`docs/validation-des-rubriques.md`).
@@ -53,7 +54,7 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
   de l'oracle (`tools/reference/liturgy-expected-counts.json`) ; garde « base au schéma 1 »
   (`pendingR1`) ; contrôle de l'oracle (Laudes = messe 1 sur 11 273 jours) ; options `--check`,
   `--update-expected-counts`, `--policy`, `--decision id=option`. Chaque lot du moteur y active ses
-  clés : aucune au lot P02, 33 à la fin.
+  clés : aucune au lot P02, 33 au lot P14, 39 à la fin.
 - CI : job « Liturgie » (oracle 2020-2050 en cache d'Actions, jamais en artefact ; comparaison
   `--check`).
 - Contrat entre le moteur et les données : types de `content-schema/src/engine-data.ts`
@@ -262,6 +263,15 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
   ne fait jamais échouer ; un processus mesuré qui n'a pas tourné dans le mode demandé, si (code 2).
   Dernière étape du job « Liturgie », sur quatre années. Résultats : `docs/calendrier.md`,
   « Performance ».
+- Parties que la règle ajoute avant et après la messe (23 décembre 2026) : `[Prelude]` à la Chandeleur,
+  aux Cendres, aux Rameaux, à la messe chrismale, et seule les vendredi et samedi saints (« Full text ») ;
+  `[Post Missam]` le Jeudi saint. La phase les promettait (ADR 0008, section 1.1) et le moteur ne les
+  composait pas : ces deux jours n'avaient aucun texte. Moteur : `PlannedMass.addedParts`,
+  `ComposedMass.prelude` et `postMissam`, règles `mass.prelude` et `mass.post-missam`. `mass` les montre
+  à leur place, avec leurs sources. Oracle : deux lignes de plus par messe, rendues par `ordo` de DO.
+  Comparaison : 217 textes sur 217 identiques en 2020-2050.
+- Clés `horas.rank`, `horas.title`, `missa.rank` et `missa.title` comparées et bloquantes (23 décembre
+  2026) : l'ADR les disait comptées, elles ne l'étaient pas. 0 écart de fidélité.
 
 ### Modifié
 
@@ -313,6 +323,9 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 
 ### Corrigé
 
+- Phrases « formulaire donné en entier » d'une messe « Full text » (commande `mass`, règle
+  `mass.full-text`) : elles étaient fausses, aucun texte n'était rendu. Elles disent maintenant ce qui
+  l'est : la section `[Prelude]`, à la place de l'Ordo.
 - Relecture de la fusion des lots P15 et P16 (tests et documentation ; aucun changement du moteur ni de
   la ligne de commande) : chaque ligne d'en-tête de `day` et de `mass`, chaque bloc de décision,
   l'ouverture de la base et `--db` relatif ont un test ; les tests de la ligne de commande ne dépendent

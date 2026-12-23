@@ -33,9 +33,10 @@ contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phas
   (`npm run liturgie:comparer`).
 - Moteur du calendrier et de la messe (`@vigilia/liturgy-engine`) : dates, transferts, temporal
   et sanctoral, occurrence et préséance, classe, commémoraisons de Laudes et de la messe, Gloria,
-  Credo, préface, canon, renvoi ; composition des propres (dix sections, lot P13) ; couleur de
+  Credo, préface, canon, renvoi ; composition des propres (dix sections, lot P13), et parties
+  ajoutées avant et après la messe (Chandeleur, Cendres, Semaine sainte) ; couleur de
   l'office et de chaque messe (lot P14). Face à Divinum Officium sur 2020-2050 : 0 écart non classé
-  sur les 33 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
+  sur les 39 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
   titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
   registre. Pas encore calculé : le temps liturgique (Avent, Carême…) comme une valeur (phase 4).
   Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :

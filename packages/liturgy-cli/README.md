@@ -32,7 +32,7 @@ liturgy-cli help | --help | -h
 | Commande | Rôle |
 |---|---|
 | `day` | Temporal, office du jour (gagnant et titre), classe, numéro du tableau n. 91 (étiquette, rattachement supposé), couleur de l'office, mémoires de Laudes |
-| `mass` | Messes du jour, et pour chacune : formulaire, couleur, Gloria, Credo, préface, Communicantes, Hanc igitur, mémoires, couronnement, Propagation de la foi, renvoi, dernier Évangile ; puis les dix sections des propres, avec leurs sources |
+| `mass` | Messes du jour, et pour chacune : formulaire, couleur, Gloria, Credo, préface, Communicantes, Hanc igitur, mémoires, couronnement, Propagation de la foi, renvoi, dernier Évangile ; puis les dix sections des propres, avec leurs sources, et à leur place les parties que la règle ajoute avant (`[Prelude]`) et après la messe (`[Post Missam]`) |
 
 La commande vient d'abord ; les options suivent, avant ou après la date.
 
@@ -50,10 +50,16 @@ La commande vient d'abord ; les options suivent, avant ou après la date.
   npm, sinon le dossier courant).
 - `--mass-number <n>` : la messe n seule. Sans elle, la messe que montre le plan ; toutes les messes si
   le plan les laisse « au choix ». Une messe que le jour n'a pas : code 2.
-- `--structure` : en-tête et sources, sans les textes (et, avec `--json`, sections sans `text`).
+- `--structure` : en-tête et sources, sans les textes (et, avec `--json`, sections et parties ajoutées
+  sans `text`).
 
 Les textes sont affichés tels que la composition les rend : jetons `$…` et `&…`, marques
 `⟦manquant …⟧`, lignes vides comprises. Rien n'est réécrit.
+
+Parties ajoutées (Chandeleur, Cendres, Rameaux, Jeudi saint, vendredi et samedi saints) : l'en-tête les
+annonce (« Parties ajoutées : [Prelude] avant l'Ordo »), et le texte vient à leur place, avant ou après
+les propres. Une messe « Full text » (vendredi et samedi saints) n'a que `[Prelude]`, qui tient lieu de
+l'Ordo ; la commande le dit. Ces textes sont longs (jusqu'à 70 000 caractères) : `--structure` les ôte.
 
 Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »
 
@@ -152,6 +158,8 @@ npm run test:contenu -w @vigilia/liturgy-cli
 - propres composés : chaque messe de 2026 sous les deux politiques, sans exception ni marque
   « manquant » ; jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations` ;
   les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
+- parties ajoutées avant et après la messe : les 217 messes de 2020-2050 qui en ont une, longueur et
+  empreinte de chaque texte relevées dans l'oracle, sources (`added-parts.test.ts`) ;
 - jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
   `color.*` (`color-days.test.ts`, lot P14) ;
 - exemples des décisions de rubriques : 34 exemples de 33 entrées de la phase 2 à deux options ou

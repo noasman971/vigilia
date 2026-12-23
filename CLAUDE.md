@@ -198,7 +198,16 @@ ligne) ; à confirmer par `gh pr checks 2`.
   contraire) ; la mesure refuse un mode de Node non appliqué ; commande testée de bout en bout sur une
   base vide (32 mutations, 31 détectées, la dernière sans effet) ; 115 920 sections des propres
   comparées, et non 162 288 (lues dans l'oracle) ; durées refaites avec la charge du poste.
-- Reste : PR 3, CI (les lots P13 à P17 ne l'ont pas encore passée), merge, tag `phase-2`.
+- Parties ajoutées avant et après la messe faites le 23 décembre 2026 (livrable de la phase qu'une
+  critique de complétude a trouvé manquant) : `[Prelude]` (Chandeleur, Cendres, Rameaux, messe
+  chrismale ; seule les vendredi et samedi saints, « Full text ») et `[Post Missam]` (Jeudi saint),
+  `src/mass/added-parts.ts`, `PlannedMass.addedParts`, `ComposedMass.prelude` et `postMissam` ; oracle
+  recalculé (seize lignes de propres par messe) ; 217 textes sur 217 identiques. Titre et rang
+  (`horas.`, `missa.`) actifs et bloquants. 39 clés, 3 écarts classés, 2 252 écarts des réglages
+  attribués ; impact des 35 options remesuré (3 lignes changées). Règles : `docs/messe.md`, « Parties
+  ajoutées avant et après la messe ».
+- Reste : PR 3, CI (les lots P13 à P17 et les parties ajoutées ne l'ont pas encore passée), merge, tag
+  `phase-2`.
   Questions au propriétaire : `docs/validation-des-rubriques.md` et section « Décisions ouvertes »
   plus bas.
 
@@ -255,12 +264,12 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; parties ajoutées avant et après la messe (`src/mass/added-parts.ts`) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05 ; transaction de lecture jusqu'à la fermeture, lot P17) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
-| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation). Mesure de performance (`liturgie:mesurer`, P17) |
+| `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation ; depuis le 23 décembre 2026 : `missa.propers.Prelude`, `missa.propers.PostMissam`, `rank` et `title` de l'office et de la messe, 39 clés, toutes bloquantes). Mesure de performance (`liturgie:mesurer`, P17) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
@@ -315,7 +324,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Copies de référence de la phase 2 (plan, section 0.3) | `.cache/reference/public-phase-1.sqlite`, `public-p04.sqlite` (et `prive-…`) | ignoré |
 | Rapports de comparaison | `.cache/reference/fidelity/`, `.cache/reference/non-regression/` | ignoré |
 | Classement des écarts liturgiques, nombres attendus (sans texte) | `tools/reference/liturgy-classifications.json`, `liturgy-expected-counts.json` | suivi |
-| Oracle du calendrier et de la messe (avec textes, environ 125 Mo) | `.cache/reference/liturgy/oracle/` | ignoré, jamais en artefact de CI |
+| Oracle du calendrier et de la messe (avec textes, environ 135 Mo) | `.cache/reference/liturgy/oracle/` | ignoré, jamais en artefact de CI |
 | Rapports de la comparaison liturgique | `.cache/reference/liturgy/` (`summary.json`, `report.md`, `differences.json`) | ignoré |
 | Registre des décisions de rubriques (fait foi), dossier de validation du propriétaire | `docs/decisions-rubriques.md`, `docs/validation-des-rubriques.md` | suivi |
 | Rapports d'impact des options | `.cache/reference/liturgy/impact/` | ignoré |
@@ -530,6 +539,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   courant d'une entrée. Politique `written-rubrics` ou `divinum-officium`, option par `--rubric`
   (`overrides`), état donné par le test (`test/support/register-state.ts`, qui remplace
   `findRubricDecision` par `vi.mock`). Contrôle : simuler une réponse dans une copie jetable.
+- **`null` des deux côtés est « identique »** : une clé à 0 écart ne prouve rien des unités où les deux
+  côtés n'ont rien. Les dix sections des 62 messes « Full text » (620 unités) ont caché que le moteur ne
+  rendait pas leur texte. Avant de conclure sur un jour, vérifier qu'une clé y porte une valeur
+  (`docs/fidelite.md`, « État final »).
 - **Rendu de la CLI** : un champ nouveau de `day` ou de `mass` entre dans `render-headers.test.ts` (une
   valeur différente par champ) et dans les en-têtes de `test-content/command-line.test.ts` (valeurs
   lues dans l'oracle).
@@ -604,7 +617,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   À reprendre avec les propres locaux (vue de la messe des fichiers de l'office).
 - Messe (lot P13) : 273 sections identiques à DO aux lignes vides près (fin de fichier, voir « Pièges ») ;
   oraison pour plusieurs papes (`Oratio91`) absente de `Commune/C4b`, non testée ; canon (« N.p »,
-  « N.b » d'`Ordo/Ordo.txt`) composé en phase 3.
+  « N.b » d'`Ordo/Ordo.txt`) composé en phase 3. Parties ajoutées : rendues telles que la base les
+  donne ; « N.p » du Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) y reste, comme chez DO ; leur
+  mise en page et ce nom sont une affaire d'affichage (phase 3).
 - Couleur (lot P14) : processions des litanies (n. 130a) non modélisées (`litaniesProcession`, hors
   phase) ; sept commémoraisons à commun de martyrs, jamais gagnantes en 2020-2050 (`01-18r`, `02-15`,
   `05-03r`, `07-20o`, `09-01cc`, `10-21cc`, `11-04cc`) : rouge chez nous (n. 124e) ; le titre de DO

@@ -261,7 +261,7 @@ réglage `do`). Deux lectures, calculées toutes deux par `computeMonthWeek` :
 
 Les deux lectures diffèrent sur 889 jours de 2020-2050, chaque année (238 du mois liturgique
 d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches et des féries, à
-l'office **et à la messe** (clés `horas.title` et `missa.title`, informatives ; 276 jours chacune en
+l'office **et à la messe** (clés `horas.title` et `missa.title` ; 276 jours chacune en
 2020-2050, ceux dont le titre porte la semaine). `officestring` ajoute en effet la semaine et le mois
 (« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
 commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
@@ -1283,7 +1283,7 @@ Faite en phase 2, sauf ce qui est dit d'une autre phase. Résultats : [fidelite.
 - Critère : aucun écart inexpliqué sur la fête, la classe et les commémoraisons de 2020 à 2050 ; propres
   latins identiques, sauf écarts documentés. **Atteint** (23 décembre 2026) : sous
   `divinum-officium`, 3 écarts, tous classés (couleur de la messe du 3 février 2020, 2025, 2031 :
-  coquille d'un titre de DO) ; sous `current`, 2 234 écarts de plus, chacun attribué à une décision
+  coquille d'un titre de DO) ; sous `current`, 2 252 écarts de plus, chacun attribué à une décision
   du registre. Ces lectures attendent la validation du propriétaire.
 
 ## Performance
@@ -1321,6 +1321,12 @@ Lectures par jour (médiane, 95e centile, maximum) : 72, 159 et 234 appels à `T
 - Une mesure bouge d'une fois à l'autre, avec la charge du poste. 2020-2050, cinq mesures le même jour,
   textes relus : médiane de 0,4 à 1,0 ms et 95e centile de 0,9 à 3,5 ms sous Node ; 2,2 à 3,3 et 4,1 à
   7,5 ms sous `--jitless`.
+- Parties ajoutées avant et après la messe (23 décembre 2026) : mesure refaite sur 2020-2050, textes
+  relus, médiane et 95e centile 0,4 et 0,8 ms sous Node, 2,2 et 3,8 ms sous `--jitless` ; mêmes lectures
+  par jour. Les textes des 3 et 4 avril 2026 (42 600 et 69 600 caractères) se composent en 0,2 et 0,3 ms
+  sous les deux modes, au lieu de 0,01 quand rien n'était rendu ; le jour entier en prend 0,3 et 0,5 sous
+  Node, 0,6 et 0,8 sous `--jitless`. Ailleurs (Chandeleur, Cendres, Rameaux, Jeudi saint), elles
+  ajoutent 0,2 ms au plus (**mesuré**, médiane de 25 calculs, script jetable).
 - Un processeur saturé fait dépasser le budget, quelle que soit la plage. Sur 2026 (Node, textes
   gardés), médiane et 95e centile : 1,3 et 6,1 ms à 100 % de charge ; 0,7 à 1,1 et 1,6 à 2,3 ms entre
   30 et 75 % (quatre mesures). Le départ à froid le montre : 80 à 160 ms d'ordinaire, plus de 180 ms à

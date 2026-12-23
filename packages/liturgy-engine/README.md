@@ -145,6 +145,12 @@ donné (variante, conditions avec le contexte complet du jour, renvois gardés) 
 les dix sections d'une messe du plan (`composeMass`), avec leurs sources. Port de `missa/propers.pl`
 (licence MIT, avis en tête de chaque fichier).
 
+Parties ajoutées avant et après la messe (23 décembre 2026 ; port de `missa/ordo.pl`, l. 35-66) :
+`src/mass/added-parts.ts` lit la règle du formulaire (« Prelude », « Post Missam », « Full text »). Le
+plan les annonce (`PlannedMass.addedParts`), la composition en rend le texte et les sources
+(`ComposedMass.prelude`, `postMissam`), à part des dix sections. Une messe « Full text » (vendredi et
+samedi saints) n'a que `prelude`.
+
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions
 de 40 lignes au plus. Dans tout le paquet (code et tests) : aucun module de Node (`node:*` et noms
@@ -214,13 +220,14 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `SPECIAL_FILES`, `REMOVAL_TRANSFER_VALUES`, `findTemporalSubstitution` | Fichiers nommés par DO, avec leur ligne ; valeurs qui ôtent l'office (`X-X`, `X/X`) ; remplacement du temporal de 1960. |
 | `readOfficeHeaders`, `readOfficeString`, `computeOfficeMonthWeek`, `describeMonthWeekTitle`, `OfficeHeaders` | En-têtes d'un office avec les effets d'`officestring` (Avent, semaine du mois, Quatre-Temps). |
 | `computeTemporalCandidate`, `computeSanctoralCandidate`, `computeCalendarCandidates`, `CalendarCandidates` | Candidats du temporal et du sanctoral d'un jour, avant l'occurrence (lot P10). |
-| `planMass(date, data, settings)`, `MassPlan`, `PlannedMass`, `MassExplanation` | Plan de la messe d'un jour (lot P12) : jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`), explication. Pour chaque messe : `choice`, `file`, `rankLine`, `rule`, `commune`, `communeRule`, `isRequiem`, `isFullText`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`, `commemorations`, explication. |
+| `planMass(date, data, settings)`, `MassPlan`, `PlannedMass`, `MassExplanation` | Plan de la messe d'un jour (lot P12) : jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`), explication. Pour chaque messe : `choice`, `file`, `rankLine`, `rule`, `commune`, `communeRule`, `isRequiem`, `isFullText`, `addedParts`, `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`, `commemorations`, explication. |
 | `listMassChoices(rule)`, `findMassFormularyFile(winner, massNumber, data)`, `readMassFormulary(day, massNumber, input)`, `isFullTextMass(formulary)`, `MassFormulary` | Messes d'un jour (« celebranda aut … », « multiple »), formulaire `<gagnant>m<n>`, en-têtes de la messe n, règle « Full text ». |
 | `createMassConditionContext(conditions, massNumber)`, `createMassInput(candidates, massNumber, data, decisions)` | Numéro de la messe comme sujet `missa` des conditions (« (si missa secunda) ») ; contexte de lecture de la messe n. |
 | `isGloriaSaid`, `isCredoSaid`, `selectPreface`, `selectCanonInserts`, `selectDismissal`, `selectLastGospel`, `selectCoronation` | Clés d'une messe depuis son formulaire, avec leurs points de décision. Types `CanonInserts`, `MassDismissal`, `LastGospel`, `MassCoronation`, `CoronationDay`. |
 | `PREFATIONES_FILE`, `hasPrefationesSection(data, section)`, `WINNER_COMMUNICANTES_KEY` | `Ordo/Prefationes` ; présence d'une section (sinon aucune clé, comme l'oracle) ; clé `winner:Communicantes` (Jeudi saint, messe du soir). |
 | `PapalCoronationSetting`, `ForcedWinner` | Réglage du couronnement (mois, jour ; 29 février refusé ; le nom vient du réglage `popeName`, sous chaque option, « N. » sans lui) ; gagnant imposé à l'occurrence (`office-ranks` de `massPrecedenceRanks`). |
-| `composeMass(plan, massNumber, data, texts, settings)`, `ComposedMass`, `ComposedSection`, `PROPER_SECTIONS` | Propres d'une messe du plan : dix sections dans l'ordre de l'Ordo, texte et sources de chacune, explication (lot P13). |
+| `composeMass(plan, massNumber, data, texts, settings)`, `ComposedMass`, `ComposedSection`, `PROPER_SECTIONS` | Propres d'une messe du plan : dix sections dans l'ordre de l'Ordo, texte et sources de chacune, explication (lot P13) ; `prelude` et `postMissam`, parties ajoutées avant et après, ou `null`. |
+| `ADDED_MASS_PARTS`, `AddedMassPart`, `ComposedPart` | Parties qu'une règle ajoute à l'Ordo (`Prelude`, `Post Missam`) ; partie composée : section, texte, sources. |
 | `readSection`, `openOfficeFile`, `readOfficeSection`, `findTextReadingDomain`, `createTextConditionContext`, `evaluateTextCondition`, `expandKeptReferences` | Lecture d'un texte un jour donné : domaine de `setupstring_layers`, variante, conditions, renvois gardés (lot P13). |
 | `computeOfficeColor(day, context)`, `computeMassColor(day, mass, context)`, `computeColor(subject, context)`, `collectDayColors(office, plan)` | Couleur de l'office, d'une messe, d'un sujet (fichier, commun, règle, date, semaine du mois) ; office et messes d'un jour (`ColorResult`). `null` si aucune règle ne s'applique. Note l'étape `color.*` et la décision consultée. |
 | `ColorAssignment`, `ColorPart`, `LITURGICAL_COLORS`, `COLOR_PARTS`, `describeColorAssignment`, `formatVestmentColor` | Couleur, couleur permise (rose sous `violet-or-rose`), règle, parties ; description en français ; valeur comparée (`violet-or-rose` quand le rose est permis). |

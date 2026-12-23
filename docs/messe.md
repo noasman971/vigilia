@@ -4,7 +4,8 @@
 formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du
 couronnement, mémoires (lot P11), couleur (lot P14 ; [calendrier.md](calendrier.md), « Couleur
 liturgique »). **Propres composés (lot P13, 11 décembre 2026)** : dix sections, textes de la base
-assemblés comme DO (section « Composition des propres »). **Phase 2 finie (lot P17, 23 décembre
+assemblés comme DO (section « Composition des propres »), et parties que la règle ajoute avant et
+après la messe (23 décembre 2026 ; section « Parties ajoutées avant et après la messe »). **Phase 2 finie (lot P17, 23 décembre
 2026)** : options et dossier du propriétaire (lot P15), commande `mass` (lot P16), durées
 ([calendrier.md](calendrier.md), « Performance »). Hors de la phase : le canon et l'ordinaire à
 l'écran (phase 3), la messe solennelle. Conception :
@@ -24,7 +25,7 @@ Sigles : ceux de l'ADR 0008 (section « Sigles »). `pr` : `missa/propers.pl` ; 
 `planMass(date, data, settings)` (`packages/liturgy-engine/src/mass/mass-plan.ts`) rend un `MassPlan` :
 jour de la messe (`day`), messes (`masses`, une par numéro), messe montrée (`shownMassNumber`) et
 explication du jour. Chaque `PlannedMass` a son explication (étapes et décisions) : formulaire,
-`gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
+parties ajoutées (`addedParts`), `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronation`,
 `commemorations`, `color` (règles : [calendrier.md](calendrier.md), « Couleur liturgique »).
 Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
 (`src/explanation/rule-catalogue.ts`).
@@ -65,7 +66,8 @@ Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
 - Messe des défunts : rang dont la ligne contient « Defunctorum ».
 - Règle « Full text » (vendredi et samedi saints, 62 messes) : l'Ordo ne montre que `[Prelude]`
   (`ordo` l. 35-39). Aucune clé de l'Ordo : ni préface, ni Communicantes, ni renvoi, ni dernier
-  Évangile, ni mémoire. Gloria et Credo restent calculés (comme l'oracle).
+  Évangile, ni mémoire. Gloria et Credo restent calculés (comme l'oracle). Texte de `[Prelude]`, et
+  règles « Prelude » et « Post Missam » : « Parties ajoutées avant et après la messe », plus bas.
 
 ## Gloria
 
@@ -205,9 +207,12 @@ Depuis le lot P13, les clés des propres `Oratio`, `Secreta` et `Postcommunio` c
 « N. » de l'oraison jointe. Le moteur le rend sans `popeName`, comme l'oracle : la passe de fidélité
 ne voit donc pas cet écart (**vérifié** : « N. » dans les trois sections de l'oracle chaque 18 mai
 de 2020-2050, 31 fois chacune, et 0 écart de fidélité ; `tools/reference/README.md`, « Réglages de DO absents de l'oracle »).
-Forme du nom : deux formes saisies, aucune déclinaison (ci-dessous, « Noms du pape et de l'évêque ») ;
-le Te igitur de la Vigile pascale (`Quad6-6r`, « Full text ») porte aussi « N.p » (voie de DO à relire,
-**non vérifié**).
+Forme du nom : deux formes saisies, aucune déclinaison (ci-dessous, « Noms du pape et de l'évêque »).
+Le Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) porte aussi « N.p » : DO le montre tel quel.
+`replaceNpb` n'est appelé que par `specials` (`pr` l. 49-50), sur l'Ordo, avant que `ordo` ne mette
+`[Prelude]` à sa place, et par l'oraison du couronnement (l. 253) : **vérifié** dans le code, et sur
+le texte de l'oracle (« N.p » y reste). Vigilia le garde aussi ; y mettre le nom du réglage
+(`popeName.ablative`) est une affaire d'affichage, avec le canon (phase 3).
 
 Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
 l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
@@ -288,8 +293,10 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
 `Evangelium`, `Offertorium`, `Secreta`, `Prefatio`, `Communio`, `Postcommunio`), chacune avec son
 texte et ses sources (domaine, fichier, section, condition de la variante), et son explication. Elle
 prend `data` (l'instantané du plan) en plus de la signature prévue par l'ADR 0008 : les mémoires
-relisent les en-têtes par `officestring`. Messe « Full text » (vendredi et samedi saints) : aucune
-section, comme l'Ordo de DO (`ordo` l. 35-39). Port de `pr` (licence MIT, avis en tête des fichiers).
+relisent les en-têtes par `officestring`. Messe « Full text » (vendredi et samedi saints) : aucune des
+dix sections, comme l'Ordo de DO (`ordo` l. 35-39). À part des dix sections : `prelude` et
+`postMissam`, les parties que la règle ajoute (section suivante). Port de `pr` et d'`ordo` (licence
+MIT, avis en tête des fichiers).
 
 Règles, dans l'ordre où elles s'appliquent :
 
@@ -389,7 +396,51 @@ de `Sancti/../Commune/Propaganda` (code 2) n'était pas admise (chemin non norma
 le texte, non. Elle est maintenant admise et gardée, comme chez DO. Jours consultés en 2020-2050 :
 `seasonCommemoration` et `commemorationOrder` 207 (203 avant), `massCommemorationLimitChoice` 73 (69).
 
+## Parties ajoutées avant et après la messe
+
+La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ordo` l. 35-66 ;
+`src/mass/added-parts.ts`). Règle propre à DO : aucun numéro du Code n'est cité.
+
+| Règle | DO | Effet | Jours (messes en 2020-2050) |
+|---|---|---|---|
+| `/prelude/i` | l. 41-53 | `[Prelude]` avant l'Ordo | Chandeleur (`Sancti/02-02` 29, `02-02-quadp` 2), Cendres (`Quadp3-3`, 31), Rameaux (`Quad6-0r`, 31), Jeudi saint, messe 1, chrismale (`Quad6-4rm1`, 31) |
+| `/Post Missam/i` | l. 55-66 | `[Post Missam]` après l'Ordo | Jeudi saint, messe 2, in Cena Domini (`Quad6-4rm2`, 31) |
+| `/Full text/i` | l. 35-39 | l'Ordo est vidé, la règle devient « Prelude » : `[Prelude]` seule, « Post Missam » n'est plus lue | vendredi et samedi saints (`Quad6-5r`, `Quad6-6r`, 31 chacun) |
+
+- La règle lue est celle du formulaire de la messe. Les lignes que `pr` ajoute à `$rule`
+  (« Sub unica conc » l. 340 et 347, « Prefatio=… » l. 1101) viennent après ces tests, pendant
+  l'affichage : sans effet (**vérifié**, code relu et oracle).
+- **Plan** : `PlannedMass.addedParts`, liste de `Prelude` et `Post Missam` (vide le plus souvent),
+  lue sans les textes ; étapes `mass.prelude`, `mass.post-missam` et `mass.full-text`.
+- **Composition** : `ComposedMass.prelude` et `ComposedMass.postMissam`, chacune avec sa section, son
+  texte et ses sources, ou `null` quand la règle ne la demande pas. Champs à part : les dix sections
+  de l'Ordo (`PROPER_SECTIONS`) ne changent pas.
+- **Texte** : lu comme les propres (règles 1 à 3 ci-dessus : variante du jour, conditions, renvois
+  gardés, ligne vide de fin), puis rendu tel quel. `ordo` prend la section sans `getitem` ni
+  `specials` : parenthèses, « (Alléluia…) », « _ », rubriques « ! », jetons (`&Gloria`,
+  `&DominusVobiscum`, `$Per Dominum`…) et « N.p » y restent.
+- **Texte absent** : une section demandée et absente du formulaire est dite absente
+  (`⟦manquant fichier:section⟧`), jamais remplacée. DO n'afficherait rien (chaîne vide). Aucun cas en
+  2020-2050.
+- Ces textes sont longs (blancs de fin ôtés) : `[Prelude]` du Samedi saint 69 581 caractères, du
+  Vendredi saint 42 599, des Rameaux 13 539 ; `[Post Missam]` 7 327 ; Chandeleur 7 298, Cendres 4 422,
+  messe chrismale 138. Les deux premiers finissent leur fichier : Vigilia y met une ligne vide de plus
+  que DO (règle 3, « fin de fichier »), sans autre effet.
+- Durée : composer le Vendredi et le Samedi saints prend 0,2 et 0,3 ms (médiane), moins qu'un jour
+  ordinaire, car aucune section de l'Ordo n'y est composée ([calendrier.md](calendrier.md),
+  « Performance »).
+- Ligne de commande : `mass` les montre à leur place, avec leurs sources
+  (`packages/liturgy-cli/README.md`).
+- Hors de la phase : leur mise en page (rubriques, chants, parties du prêtre) et le nom du pape dans
+  le Te igitur de la Vigile (phase 3).
+
 ## Mesures (2020-2050)
+
+Parties ajoutées (23 décembre 2026, `liturgie:comparer -- --check`, code 0) : clés
+`missa.propers.Prelude` et `missa.propers.PostMissam`, 0 écart dans les deux passes, texte identique
+partout (11 592 messes chacune ; 186 textes `Prelude`, dont 62 « Full text », et 31 `PostMissam` ;
+`null` des deux côtés ailleurs). Titre et rang aussi (`missa.title`, `missa.rank`) : 0 écart de
+fidélité ; passe des réglages, 5 écarts chacun, les jours où le gagnant de la messe diffère. **Vérifié.**
 
 Composition des propres (11 décembre 2026, piste « propres » du lot P13, partie de `f51a869`, avant
 la relecture de P12 ; `liturgie:comparer -- --check`) : passe de fidélité, 0 écart sur les dix
@@ -466,6 +517,12 @@ lot P17 (23 décembre 2026) : **vérifié**.
   jours de son `disagreesOn` en 2020-2050, sous les trois politiques, et `coronationOnMissionSunday`
   jamais ; chacune testée sans base dans les deux sens. La comparaison lit aussi les décisions de la
   composition (`VigiliaComposedMass`, `tools/reference`).
+- **Vérifié (parties ajoutées, 23 décembre 2026)** : `[Prelude]` et `[Post Missam]` identiques au texte
+  que rend `ordo` de DO, appelé lui-même par l'oracle, sur les 217 messes qui les ont ; appel contrôlé
+  par un script jetable, avec le vrai Ordo (`getordinarium` et `specials` de DO, affichage seul
+  retenu) : 11 592 messes, 0 différence. Sept textes gardés par leur empreinte
+  (`liturgy-cli/test-content/added-parts.test.ts`) ; chaque branche testée sans base
+  (`liturgy-engine/test/mass/added-parts.test.ts`).
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
   jour du renvoi du couronnement (question ouverte, lecture a codée) ; tous les numéros du Code (à
   vérifier, Q-E1) ; ligne vide après chaque section (règle 3 de la composition) ; forme de l'option

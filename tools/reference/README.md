@@ -212,9 +212,14 @@ Branches de l'Ordo qui changent ce qui est affiché (champ `source.ordoBranch` d
 |---|---|---|---|
 | Règle « Communicantes » (Jeudi saint, messe 2) | `specials`, l. 43-48 : la section `[Communicantes]` du gagnant remplace `&communicantes`, jusqu'à la consécration ; `&hancigitur` n'est pas appelé | `communicantes` et `hancIgitur` : `winner:Communicantes` | `Communicantes` : texte de cette section (`winner-communicantes`) ; `HancIgitur` : texte `null` (`inside-winner-communicantes`) |
 | `CheckUltimaEv` vrai (Rameaux, Jeudi saint messe 2, Noël messe 3) | bloc « !*&CheckUltimaEv » sauté, `Ultimaev` non appelé | `lastGospel` : `null` | `UltimaEvangelium` : texte `null` (`skipped-by-check-ultima-ev`) |
-| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » | `isFullText` : vrai ; commémoraisons vides ; `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections : texte `null` (`full-text`) |
+| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » | `isFullText` : vrai ; commémoraisons vides ; `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections de l'Ordo et `PostMissam` : texte `null` (`full-text`) ; `Prelude` : le texte de `[Prelude]` |
+| Règles « Prelude » (`Quad6-0r`, `Quad6-4rm1`, `Quadp3-3`, `Sancti/02-02`, `02-02-quadp`) et « Post Missam » (`Quad6-4rm2`) | `ordo`, l. 41-66 : la section du gagnant est mise avant ou après l'Ordo | — | `Prelude`, `PostMissam` : le texte de la section ; `null` (`part-not-requested`) quand la règle ne la demande pas |
 
-Branches relevées sans effet sur les clés ni sur les 14 sections (relu dans le code, 1960, 2020-2050) :
+`Prelude` et `PostMissam` viennent d'`ordo` lui-même, appelé avec un Ordo d'une ligne : ce qu'il met
+avant est la première, ce qu'il met après la seconde. Le script ne relit pas la règle. Ces textes ne
+passent ni par `getitem` ni par `specials` : la source n'a que le fichier, la section et la branche.
+
+Branches relevées sans effet sur les clés ni sur les 16 sections (relu dans le code, 1960, 2020-2050) :
 
 - règles « omit … » : `specials` (l. 90) saute une section de l'Ordo dont le titre suit « omit ». Seul
   « Incipit » est touché (`Quad6-0r`, `Quadp3-3`, `Sancti/02-02`) ; « omit Commemoratio »
@@ -223,9 +228,7 @@ Branches relevées sans effet sur les clés ni sur les 14 sections (relu dans le
   `!*S`, `!*R`, `!*D`, `!*SnD`, `!*RnD`, `!*nD` en gardent toujours un seul ;
 - crochets de l'ordinaire (`Introibo`, `AgnusHook`, `CheckQuiDixisti`, `CheckPax`, `placeattibi`,
   `CheckBlessing`) : ils ne touchent que l'ordinaire ;
-- règles « Prelude » (`Quad6-0r`, `Quad6-4rm1`, `Quadp3-3`, `Sancti/02-02`) et « Post Missam »
-  (`Quad6-4rm2`) : des sections ajoutées avant ou après la messe. Les sections `[Prelude]` et
-  `[Post Missam]` n'appellent que `&Gloria` (`Quadp3-3`) et `&DominusVobiscum` (`Quad6-6r`, « Full
+- fonctions « & » des parties ajoutées : les sections `[Prelude]` et `[Post Missam]` n'appellent que `&Gloria` (`Quadp3-3`) et `&DominusVobiscum` (`Quad6-6r`, « Full
   text ») : deux fonctions qui ne changent aucune variable ;
 - `$absolutio` (`Ultimaev`, l. 1285) : jamais posé par Divinum Officium.
 
@@ -289,7 +292,7 @@ plus ou moins de dossiers recalcule tout.
 |---|---|
 | `horas-<année>.jsonl` | Office, une ligne par date : `winner`, `rank`, `rankLine`, `classLabel`, `title`, `color`, `commune`, `communeType`, `week`, `temporal`, `dayOfWeek`, `rule`, `commemorations` (clé de `%cc` et origine, dans l'ordre dit), `error`. |
 | `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria`, `credo`, `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine (fichier lu par `getcommemoratio`, `embedded:<fichier>`, `vigilia:<fichier>` pour une vigile transférée) et le code de `setcc`. |
-| `propers-<année>.jsonl` | Avec `--propers` : une ligne par date, messe et section (14 sections, de l'introït au dernier Évangile, dont le Communicantes) ; texte d'avant l'affichage (`null` si l'Ordo ne l'affiche pas) et sa source : branche de `getitem` ou de `oratio`, fichier, section ; `key` (préface, Communicantes, Hanc igitur) ; `ordoBranch` quand une branche de l'Ordo tient lieu de la fonction. |
+| `propers-<année>.jsonl` | Avec `--propers` : une ligne par date, messe et section (16 : `Prelude`, les 14 sections de l'Ordo, de l'introït au dernier Évangile, dont le Communicantes, puis `PostMissam`) ; texte d'avant l'affichage (`null` si l'Ordo ne l'affiche pas) et sa source : branche de `getitem` ou de `oratio`, fichier, section ; `key` (préface, Communicantes, Hanc igitur) ; `ordoBranch` quand une branche de l'Ordo tient lieu de la fonction. |
 | `transfer-tables.json` | Les 70 tables de transfert. |
 | `temporal-substitutions-1960.json` | Les 25 remplacements de fichiers du temporal, et la ligne écartée. |
 | `oracle-manifest.json` | Clé de cache, années, et pour chaque sortie : empreinte sha256, nombre d'unités, diagnostics (sans la durée). Sans texte. |
@@ -406,7 +409,9 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Depuis le lot
    P13, les propres de chaque messe passent par `composeMass`, sur les textes de la base comparée
    (`createTextLookup`) ; le plan du jour est gardé pour composer ses messes ; une messe « Full text »
-   rend `null` pour chaque section, comme l'oracle. Depuis le second tour de la relecture de P13,
+   rend `null` pour chaque section de l'Ordo, comme l'oracle, et son texte par `Prelude`. Depuis le
+   23 décembre 2026, `Prelude` et `PostMissam` (parties ajoutées, `null` quand la règle ne les demande
+   pas), et `rank` et `title` à l'office et à chaque messe. Depuis le second tour de la relecture de P13,
    `composeMass` rend aussi les traces des décisions de la composition (`VigiliaComposedMass` :
    `secretPostcommunionCommemorations`, et les confirmations relues par la composition), jointes à
    celles de la messe : sans elles, une option de cette décision donnerait des écarts inexpliqués.
@@ -433,7 +438,8 @@ décision ou d'une option inconnue, dont les issues ne sont pas une par option d
 option autre que celle de la passe ; jour de `disagreesOn` absent ou en trop ; confirmation qui diverge ;
 `decisionId` inconnu ou `owner-decision` sur une décision prise dans les classements ; classement de
 la garde R1 avec une base qui a la table des remplacements ; nombre ou empreinte différent de
-`liturgy-expected-counts.json`. `rank` et `title` (informatifs) sont comptés, jamais « non classés ».
+`liturgy-expected-counts.json`. Toutes les clés actives sont bloquantes, `rank` et `title` compris
+depuis le 23 décembre 2026.
 
 ### Classement : `liturgy-classifications.json`
 
@@ -490,7 +496,7 @@ vaut `X-X` du moteur (même effet). Un écart s'écrit « Pâques 04-05 : 06-30 
 ### Nombres attendus : `liturgy-expected-counts.json`
 
 Sans texte ; des objets, jamais de tableau (Prettier). Champs : `range` (dates, jours, messes,
-`properSections` : sections des propres **lues dans l'oracle**, quatorze par messe, dont dix sont
+`properSections` : sections des propres **lues dans l'oracle**, seize par messe, dont douze sont
 comparées texte à texte), `policies`, `comparedKeys` (famille → `active`), `keys` (par famille active,
 passe de fidélité : `identical`, `identicalModuloBlankLines`, `different`, `classified`),
 `oracleConsistency.laudesEqualsMass`, `decisionDisagreements`, `pendingR1`, `oracleFingerprints`
@@ -638,12 +644,19 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
 - Lot P17 (23 décembre 2026, même base, reconstruite) : lecteur Node dans une transaction de lecture ;
   oracle repris du cache, `--check` à 0 en 21 s, nombres attendus inchangés ; `test:oracle` à 0
   (8 tests).
+- Parties ajoutées (23 décembre 2026, même base) : oracle recalculé, 95 sorties en 183 s, diagnostics à
+  0 ; jours identiques à l'octet, propres identiques une fois ôtées les 23 184 lignes ajoutées
+  (`Prelude` : 186 textes ; `PostMissam` : 31 ; `null` ailleurs) ; propres 119,9 Mo. 39 clés comparées ;
+  `missa.propers.Prelude`, `missa.propers.PostMissam`, `horas.rank`, `horas.title`, `missa.rank`,
+  `missa.title` : 0 écart de fidélité. Passe des réglages : 2 255 écarts, dont 2 252 hors fidélité, tous
+  attribués ; `massPrecedenceRanks` 18 (18 clés le 2049-03-09), `saturdayJanuary12Office` 80 (20 clés
+  sur 4 jours). Rapports d'impact des 35 options refaits, code 0 chacun ; `test:oracle` à 0 (9 tests).
 
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),
 `platformDependentDays` vide, donc mêmes empreintes (`--check` les contrôle). **Rapporté** par la
 session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 à
-P17 n'ont pas encore passé la CI.
+P17 et les parties ajoutées n'ont pas encore passé la CI.
 
 ## Mesure de performance (`liturgie:mesurer`)
 

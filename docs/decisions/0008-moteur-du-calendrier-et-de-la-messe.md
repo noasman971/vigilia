@@ -136,7 +136,7 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
   - composition des 10 sections propres en latin, avec les textes de la base : Introitus, Oratio,
     Lectio, Graduale, Evangelium, Offertorium, Secreta, Prefatio, Communio, Postcommunio ;
   - lectures des Quatre-Temps, Mandatum, textes « Full text » de la Semaine sainte (tels que la base les
-    donne).
+    donne), et les autres parties que la règle ajoute avant ou après la messe (section 6.4).
 - Registre des décisions de rubriques, politiques, rapports d'impact.
 - Oracle Perl, comparateur 2020-2050, job de CI.
 - CLI `day` et `mass`.
@@ -294,7 +294,8 @@ packages/liturgy-engine/src/
     orations.ts                 oratio (pr l. 161) : papal, sub unica, couronnement, delconclusio
     proper-items.ts             getitem (pr l. 857-903) seulement
     ember-lessons.ts            LectionesTemporum (pr l. 943-975)
-    holy-week.ts                Mandatum, sections « Full text »
+    holy-week.ts                Mandatum
+    added-parts.ts              [Prelude], [Post Missam] (ordo l. 35-66), « Full text » compris
     mass-plan.ts                planMass
     compose-mass.ts             composeMass
   text/
@@ -1418,6 +1419,25 @@ part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
 - Les 3 causes d'écart des oraisons du prototype sont traitées : renvois de domaine (P04), suffixe
   d'`officestring` et versement `093-x` (P13).
 
+**Fait le 23 décembre 2026 : parties ajoutées avant et après la messe** (`src/mass/added-parts.ts`,
+règles dans [messe.md](../messe.md), « Parties ajoutées avant et après la messe »). La section 1.1
+les promettait (« Full text »), le lot P13 ne les avait pas composées : une messe « Full text » n'avait
+aucun texte, et les deux passes de la comparaison y trouvaient `null` des deux côtés. Une critique de
+complétude l'a relevé.
+
+- `PlannedMass.addedParts` dit les parties que la règle demande, sans les textes ; `ComposedMass.prelude`
+  et `ComposedMass.postMissam` portent chacune sa section, son texte et ses sources, ou `null`.
+- Champs à part, et non deux sections de plus dans `PROPER_SECTIONS` : ce ne sont pas des propres de
+  l'Ordo, `ordo` les ajoute après `specials`, et l'app les montrera autrement.
+- Texte rendu tel quel : `ordo` prend la section sans `getitem` ni `specials` ; ses jetons et « N.p »
+  (Te igitur de la Vigile pascale) y restent, comme à l'affichage de DO.
+- Section demandée et absente : marque `⟦manquant …⟧`, sans source. DO n'afficherait rien. Aucun cas en
+  2020-2050.
+- Règles de l'explication : `mass.prelude`, `mass.post-missam` ; `mass.full-text` dit maintenant ce qui
+  est rendu. Elles sont propres à DO : aucun numéro du Code n'est cité.
+- Mesure : 217 textes sur 217 identiques à l'oracle en 2020-2050 (62 « Full text », 124 autres
+  `[Prelude]`, 31 `[Post Missam]`).
+
 Précision du lot P13 (11 décembre 2026) : `composeMass` (`src/mass/compose-mass.ts`, règles dans
 [messe.md](../messe.md), « Composition des propres ») :
 
@@ -1944,6 +1964,8 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   - messe : chaque fonction appelée une fois, dans l'ordre de l'Ordo (section 6.3) ; les branches de
     l'Ordo qui remplacent un appel (règle « Communicantes », `pr` l. 43-48 ; `CheckUltimaEv` ;
     « Full text », `ordo.pl` l. 35-39) sont suivies, pas contournées ;
+  - parties ajoutées (23 décembre 2026) : `ordo` de DO, appelé lui-même avec un Ordo d'une ligne, dit
+    ce qu'il met avant et après ; la règle n'est pas recopiée ;
   - sortie JSONL (`JSON::PP`, clés triées), une ligne par date, domaine et messe ; diagnostics
     `diagnostic\tnom\tvaleur` sur la sortie d'erreur ; rien d'écrit sur le disque.
 - `tools/reference/perl/transfer-tables.pl` : rend les 70 tables de transfert filtrées pour 1960
@@ -2004,6 +2026,12 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   pièges de l'oracle y entrent après la fusion des pistes (P17 au plus tard). Fait à la fusion
   (10 décembre 2026, section 8.9, « Fusion des pistes »).
 
+  Parties ajoutées (23 décembre 2026) : `propers-…` rend seize lignes par messe, `Prelude` en tête et
+  `PostMissam` à la fin ; `null` avec la branche `part-not-requested` quand la règle ne les demande
+  pas ; marque d'absence habituelle (branche `missing`, aucun cas). Oracle 2020-2050 recalculé en 183 s,
+  diagnostics à 0 ; jours identiques à l'octet, propres identiques une fois ôtées les 23 184 lignes
+  ajoutées ; propres 119,9 Mo (**vérifié**).
+
 ### 8.3 Jour comparable et clés
 
 `ComparableDay` (Vigilia et DO dans la même forme, après normalisation) :
@@ -2016,8 +2044,8 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
 | `laudesCommemorations` | horas | oui |
 | `color` (couleur de l'office, après correspondance) | horas | oui |
 | `mass.<n>.winner`, `massChoice`, `rankLine`, `rule`, `commune`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio`, `commemorations`, `color` (après correspondance) | missa, par numéro de messe | oui |
-| `propers.<n>.<section>` (10 sections) | missa | oui |
-| `rank`, `title` | horas, missa | non (informatif) |
+| `propers.<n>.<section>` (10 sections de l'Ordo, `Prelude`, `PostMissam`) | missa | oui |
+| `rank`, `title` | horas, missa | oui depuis le 23 décembre 2026 (informatif jusque-là) |
 
 Office et messe se comparent chacun à leur domaine de DO.
 
@@ -2039,6 +2067,18 @@ Précisions du lot P02 (10 décembre 2026) :
   (`notCompared` de `summary.json`), jamais en écart. Une famille active que le côté Vigilia ne
   rend pas : comparaison impossible (code 2).
 - `rank` et `title` : comptés, jamais « non classés » ni « sans décision ».
+
+Précisions du 23 décembre 2026 :
+
+- `rank` et `title` étaient dits comptés ; aucun lot ne les avait activés, ils n'étaient donc pas
+  mesurés. Mesure : 0 écart de fidélité pour les quatre familles (`horas.rank`, `horas.title`,
+  `missa.rank`, `missa.title`) ; passe des réglages, 18 écarts, tous attribués (12 janvier 2030, 2036,
+  2041, 2047 : `saturdayJanuary12Office` ; 9 mars 2049 : `massPrecedenceRanks`). Elles sont actives et
+  bloquantes comme les autres : l'exception « informatif » est ôtée du code.
+- Deux familles de texte de plus : `missa.propers.Prelude` et `missa.propers.PostMissam`. 39 familles en
+  tout : 8 de l'office, 19 de la messe, 12 textes.
+- Messes « Full text » : les dix sections de l'Ordo valent `null` des deux côtés (62 messes, 620 unités).
+  Leur texte est `Prelude`, comparé en entier.
 
 Précision du lot P07 (10 décembre 2026) : le nombre de messes d'un jour dépend du gagnant (règle
 « multiple » ou « celebranda aut », `setmissanumber`), calculé au lot P12. D'ici là, le côté du moteur
@@ -2143,11 +2183,12 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
 
 ### 8.6 Propres
 
-- Unité : (date, numéro de messe, section), pour les 10 sections.
+- Unité : (date, numéro de messe, section), pour les 10 sections de l'Ordo, `Prelude` et `PostMissam`.
 - Texte comparé avant affichage. L'ordinaire se compare à part (phase 1).
 - Critère : 0 écart inexpliqué ; « aux lignes vides près » accepté et compté.
 - Section que l'Ordo n'affiche pas : texte `null` dans l'oracle, et `source.ordoBranch` dit pourquoi
-  (`full-text`, `skipped-by-check-ultima-ev`, `inside-winner-communicantes`) ; `winner-communicantes` :
+  (`full-text`, `skipped-by-check-ultima-ev`, `inside-winner-communicantes`, `part-not-requested`
+  pour une partie que la règle ne demande pas) ; `winner-communicantes` :
   le texte est la section `[Communicantes]` du gagnant (section 6.3). Le moteur doit rendre la même
   absence : une section absente de part et d'autre est identique, présente d'un seul côté est un écart.
 
@@ -2375,6 +2416,9 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
   (`databaseUnavailable`, nouveau). `commandNotAvailableYet` disparaît.
 - `--json` : `LiturgicalDay` ou `ComposedMass` sérialisés (dates en `AAAA-MM-JJ`).
 - `--structure` : sans les textes (en-tête et sources).
+- Parties ajoutées (23 décembre 2026) : `mass` les annonce dans l'en-tête et les montre à leur place,
+  `[Prelude]` avant les propres, `[Post Missam]` après, avec leurs sources ; `--json` :
+  `composed[].prelude` et `composed[].postMissam`.
 - Textes : ceux de la base, jamais réécrits ; jetons `$…` montrés tels quels ; `⟦manquant …⟧` montré.
 - Hors 2020-2050 : ligne « Non comparé à Divinum Officium pour cette année ».
 - Un jour où les options d'une décision non décidée divergent : bloc « Décision à valider » (entrée
@@ -2479,7 +2523,7 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 | Avent | 1er dimanche du 27 novembre (2022) au 3 décembre (2023) ; 24 décembre un dimanche : 2023, 2028, 2034, 2045 | `12-24s` (T4) ; féries du 17 au 23 à 4.9 |
 | Quatre-Temps de septembre | mercredis du 18 au 24 (2026-09-23) ; 13 jours sous S. Matthieu | semaine `093` |
 | Christ-Roi | 2026-10-25, 2027-10-31 | T2 |
-| Triduum | 2026-04-02 à 2026-04-04 | rang 7 ; « Full text » ; couleurs |
+| Triduum | 2026-04-02 à 2026-04-04 | rang 7 ; « Full text » ; couleurs ; `[Prelude]` et `[Post Missam]` (`added-parts.test.ts`) |
 | Saint Nom | dimanche 5 janvier : 2020, 2025, 2031, 2042, 2048 | T1 ; `holyNameSundayJanuary5Commemoration` |
 | 13 janvier un dimanche, samedi 12 | 2030, 2036, 2041, 2047 | Sainte Famille sans mémoire ; `saturdayJanuary12Office` |
 | Dimanche 29-31 décembre | 12 jours | `christmasOctaveSundayCommemoration` |
@@ -2820,6 +2864,11 @@ l'aide de DO et dans le registre) :
   clés, 336 fichiers). Bases reconstruites, mêmes empreintes, 0 `changed` face à P04. Durées sous
   Node et `--jitless` (section 11). Chaque fichier qui porte l'avis de DO est dans
   `THIRD_PARTY_LICENSES.md`.
+  Parties ajoutées (23 décembre 2026) : `[Prelude]` et `[Post Missam]` rendues par l'oracle et par le
+  moteur, 217 textes sur 217 identiques ; 39 clés actives, 0 écart de fidélité hors des 3 classés ;
+  2 252 écarts des réglages hors fidélité, tous attribués (titre et rang : 18 de plus). L'appel d'`ordo`
+  par l'oracle, avec un Ordo d'une ligne, donne les mêmes parties que le vrai Ordo de DO
+  (`getordinarium`, `specials`) sur les 11 592 messes (script jetable). Impact des 35 options remesuré.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2837,7 +2886,7 @@ l'aide de DO et dans le registre) :
     exceptions) hors des gagnants de 2020-2050 ; lecture littérale de n. 119b, 122, 123, 128b pour
     l'office des Jeudi et Vendredi saints et de la vigile de la Pentecôte, et pour les parties ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
-- **Non testé** : lots P13 à P17 en CI, donc sous Linux (job « Liturgie » vert à la PR 2, état du lot
+- **Non testé** : lots P13 à P17 et parties ajoutées en CI, donc sous Linux (job « Liturgie » vert à la PR 2, état du lot
   P12, rapporté, non revérifié : section 8.9) ; port hors des jours de 2020-2050 et des branches
   gardées par les tests sans base (sauf l'oracle de 1960-1985 et 2051-2075, lu à la relecture de P13) ;
   issue des options autres que `do` face à une source extérieure (DO ne les rend pas : seuls nos tests
@@ -3026,7 +3075,8 @@ unités de 2026 (vérifié unité par unité, ancienne sortie face à la nouvell
 - 29 mars (Rameaux) et 25 décembre, messe 3 : `CheckUltimaEv` vrai, dernier Évangile `null` ;
 - 2 avril, messe 2 (Jeudi saint) : règle « Communicantes », `communicantes` vaut
   `winner:Communicantes`, `HancIgitur` `null`, dernier Évangile `null` ;
-- 3 et 4 avril (vendredi et samedi saints) : « Full text », préface et les 14 sections `null` ;
+- 3 et 4 avril (vendredi et samedi saints) : « Full text », préface et les 14 sections de l'Ordo
+  `null` (`Prelude` et `PostMissam`, ajoutées le 23 décembre 2026, ne sont pas dans ces tableaux) ;
 - 16 juillet (Notre-Dame du Mont-Carmel) : texte de la préface lu en un seul appel.
 
 Même forme canonique et même correspondance des noms de champs que plus haut. Ces valeurs sont
