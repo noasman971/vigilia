@@ -65,9 +65,15 @@ Fonctions pures, sans texte. Règles de l'explication : `mass.*` du catalogue
   les communs `C<chiffre>` dans l'office (couche de domaine, ADR 0008, section 4.2).
 - Messe des défunts : rang dont la ligne contient « Defunctorum ».
 - Règle « Full text » (vendredi et samedi saints, 62 messes) : l'Ordo ne montre que `[Prelude]`
-  (`ordo` l. 35-39). Aucune clé de l'Ordo : ni préface, ni Communicantes, ni renvoi, ni dernier
-  Évangile, ni mémoire. Gloria et Credo restent calculés (comme l'oracle). Texte de `[Prelude]`, et
-  règles « Prelude » et « Post Missam » : « Parties ajoutées avant et après la messe », plus bas.
+  (`ordo` l. 35-39). Aucune clé de l'Ordo : Gloria, Credo, préface, Communicantes, Hanc igitur,
+  couronnement, renvoi et dernier Évangile à `null`, mémoires vides ; ni étape de l'explication, ni
+  décision à leur sujet. Ce que la messe en a est dans le texte de `[Prelude]`. Seule la couleur est
+  calculée. Texte de `[Prelude]`, et règles « Prelude » et « Post Missam » : « Parties ajoutées avant et
+  après la messe », plus bas.
+- Gloria et Credo d'une messe « Full text » : DO les évalue dans `specials`, puis `ordo` jette le
+  résultat. Cette valeur serait fausse le Samedi saint : « omis », alors que CR n. 431c prescrit le Gloria
+  à la messe de la Vigile pascale et que `[Prelude]` le contient. Le plan, l'oracle et la commande `mass`
+  la rendaient ; corrigé le 23 décembre 2026.
 
 ## Gloria
 
@@ -80,7 +86,8 @@ Port de `gloriflag` (`pr` l. 922-940). CR n. 431, 432. Premier cas vrai :
 4. Avent, Carême (semaines `Adv`, `Quad`) : omis. Temps pascal : dit.
 5. Sinon : dit le dimanche seulement.
 
-Aucune décision. 2020-2050, sous `divinum-officium` : 7 836 messes avec, 3 756 sans.
+Aucune décision. 2020-2050, sous `divinum-officium` : 7 836 messes avec, 3 694 sans, 62 où il n'est pas
+calculé (« Full text »).
 
 ## Credo
 
@@ -104,7 +111,8 @@ Deux points de décision :
   12 septembre, fêtes de IIIe classe de la Vierge, où DO dit le Credo (règle `Credo`, commun `C11`) ;
   50 jours.
 
-2020-2050, sous `divinum-officium` : 3 394 messes avec, 8 198 sans.
+2020-2050, sous `divinum-officium` : 3 394 messes avec, 8 136 sans, 62 où il n'est pas calculé (« Full
+text »).
 
 ## Préface
 
@@ -474,6 +482,11 @@ Parties ajoutées (23 décembre 2026, `liturgie:comparer -- --check`, code 0) : 
 partout (11 592 messes chacune ; 186 textes `Prelude`, dont 62 « Full text », et 31 `PostMissam` ;
 `null` des deux côtés ailleurs). Titre et rang aussi (`missa.title`, `missa.rank`) : 0 écart de
 fidélité ; passe des réglages, 5 écarts chacun, les jours où le gagnant de la messe diffère. **Vérifié.**
+
+Gloria et Credo des messes « Full text » (23 décembre 2026) : `null` chez les deux, pour 62 messes ; les
+11 530 autres gardent leur valeur (**vérifié**, ancienne et nouvelle sorties de l'oracle comparées ligne à
+ligne). Mêmes nombres dans les deux passes, `--check` à 0. Une égalité de `null` ne prouve rien : la preuve
+de ces jours est le texte de `[Prelude]`.
 
 Composition des propres (11 décembre 2026, piste « propres » du lot P13, partie de `f51a869`, avant
 la relecture de P12 ; `liturgie:comparer -- --check`) : passe de fidélité, 0 écart sur les dix

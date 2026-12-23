@@ -32,7 +32,8 @@
 # Messe : les fonctions sont appelées une fois chacune, dans l'ordre de l'Ordo (ordo.pl, l. 16-69) :
 # d'abord les crochets « !*& » de Ordo/Ordo.txt (GloriaM, Credo, CheckUltimaEv), évalués par specials,
 # puis les fonctions « & » (collect, prefatio, communicantes, hancigitur, itemissaest…). Ce que l'Ordo
-# n'appelle pas n'est pas appelé (règle « Communicantes », dernier Évangile ôté, « Full text »).
+# n'appelle pas n'est pas appelé (règle « Communicantes », dernier Évangile ôté, « Full text »). Ce qu'il
+# évalue puis jette n'est pas rendu : Gloria et Credo d'une messe « Full text » valent null.
 # Les fonctions de Divinum Officium ne sont enveloppées que pour observer (d'où vient une commémoraison,
 # quelle section de Ordo/Prefationes.txt est lue : marque ajoutée à la lecture, ôtée du texte rendu) ;
 # elles rendent le même résultat. Exceptions, en mode --propers : resolve_refs rend son texte tel quel et
@@ -598,15 +599,19 @@ sub classify_dismissal {
 # Clés de la messe (ADR 0008, section 6.3), dans l'ordre de l'Ordo : crochets de specials (Gloria, Credo,
 # dernier Évangile), puis fonctions « & » (commémoraisons de la collecte, préface, Communicantes, Hanc
 # igitur, renvoi). Le couronnement ne dépend que de la date. Avec « Full text », specials a évalué les
-# crochets, mais ordo n'affiche que [Prelude] (ordo.pl, l. 35-39) : aucune fonction « & » n'est appelée.
+# crochets, mais ordo jette ce qu'il a rendu et n'affiche que [Prelude] (ordo.pl, l. 35-39) : Gloria et
+# Credo valent null, comme les autres clés de l'Ordo, et aucune fonction « & » n'est appelée. Leur valeur
+# serait d'ailleurs fausse : le Samedi saint, gloriflag dit « omis », et [Prelude] contient le Gloria.
 sub read_mass_keys {
   @main::s = ();
   my $hooks = read_ordo_hooks();
-  my %keys = (gloria => $hooks->{gloria}, credo => $hooks->{credo}, isFullText => to_boolean($hooks->{isFullText}),
+  my %keys = (isFullText => to_boolean($hooks->{isFullText}),
     coronatio => to_boolean(main::check_coronatio($main::day, $main::month)));
   if ($hooks->{isFullText}) {
-    return (%keys, commemorations => [], map { $_ => undef } qw(preface communicantes hancIgitur dismissal lastGospel));
+    my @ordo_keys = qw(gloria credo preface communicantes hancIgitur dismissal lastGospel);
+    return (%keys, commemorations => [], map { $_ => undef } @ordo_keys);
   }
+  @keys{qw(gloria credo)} = @$hooks{qw(gloria credo)};
   # En 1960, Ultimaev rend toujours l'Initium (propers.pl, l. 1296-1311) ; CheckUltimaEv saute le bloc.
   $keys{lastGospel} = $hooks->{isUltimaEvOmitted} ? undef : 'Initium';
   $keys{commemorations} = read_mass_commemorations();

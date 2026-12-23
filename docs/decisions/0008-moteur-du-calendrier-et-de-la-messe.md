@@ -1340,8 +1340,8 @@ au propriétaire (« Points laissés au propriétaire » ; registre, notes de `c
 
 | Clé | DO | Valeurs |
 |---|---|---|
-| `gloria` | `gloriflag` (`pr` l. 922-940) | oui, non |
-| `credo` | `Credo` (`pr` l. 983-1021) | oui, non |
+| `gloria` | `gloriflag` (`pr` l. 922-940) | oui, non ; aucun avec « Full text » (`null`, ni dit, ni omis) |
+| `credo` | `Credo` (`pr` l. 983-1021) | oui, non ; aucun avec « Full text » |
 | `isFullText` | règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée | oui (vendredi et samedi saints), non |
 | `preface` | `prefatio` (`pr` l. 1088-1135), `Ordo/Prefationes.txt` | nom de section ; aucune avec « Full text » |
 | `communicantes` | `communicantes` (`pr` l. 1161) ; si la règle du gagnant contient « Communicantes », `specials` (`pr` l. 43-48) prend la section `[Communicantes]` du gagnant | `C-common1962`, `C-Nat1962`…, `winner:Communicantes` (Jeudi saint, messe 2) |
@@ -1365,8 +1365,8 @@ seulement quand les gagnants de l'office et de la messe diffèrent d'origine : 1
 2020-2050, le 9 mars 2049 ; sous `office-ranks`, gagnant de l'office imposé à l'occurrence de la
 messe, `computeOccurrence(…, forcedWinner)`, règle `occurrence.office-ranks-for-mass`), les messes
 du jour (`setmissanumber`, `massNumbersShown`), puis pour chaque messe son formulaire et les clés
-ci-dessus, dans l'ordre de DO. Avec « Full text », Gloria et Credo restent calculés (l'oracle les
-rend) ; les autres clés sont nulles. Couronnement : point `papalCoronationAnniversary`, consulté
+ci-dessus, dans l'ordre de DO. Avec « Full text », ces clés sont nulles, Gloria et Credo compris depuis
+le 23 décembre 2026 (plus bas). Couronnement : point `papalCoronationAnniversary`, consulté
 seulement quand une option dit l'oraison (34 jours : chaque 18 mai, et le 19 mai 2023, 2034,
 2045) ; réglage `configured` (`papalCoronation` des réglages : mois, jour ; omise sans réglage ;
 29 février refusé). Nom du pape (second tour de la relecture de P12) : DO le lit dans
@@ -1391,6 +1391,19 @@ du lot P13) : 0 écart dans la passe de fidélité (11 592 messes, **vérifié**
 968 écarts (953 avant ces quatre clés), tous attribués. Le samedi de la
 Vierge, la section `[Rule]` lue par DO finit par un saut de ligne : « ex C10… » y fait une ligne à
 part (`applySaturdayCommune`, corrigé au lot P12, vu par l'oracle).
+
+**Corrigé le 23 décembre 2026 : Gloria et Credo d'une messe « Full text ».** Le lot P12 les calculait, parce
+que l'oracle les rendait. Le Samedi saint, `mass` disait donc « Gloria : non » et `--explain` « Gloria
+omis », en citant CR n. 431 et 432, alors que n. 431c prescrit le Gloria à la messe de la Vigile pascale et
+que `[Prelude]` le contient. La comparaison ne voyait rien : les deux côtés rendaient la même valeur.
+
+- DO : `specials` évalue `gloriflag` et `Credo`, puis `ordo` jette ce qu'il a rendu (`ordo.pl`
+  l. 35-39). Rien de cette réponse n'est montré : ce n'est pas un choix de DO à suivre.
+- Moteur : `gloria`, `credo` et `coronation` à `null`, comme la préface ; ni étape, ni décision consultée.
+  Seule la couleur reste calculée. `null` veut dire « rien n'en est dit », jamais « omis ».
+- Oracle : `null` aussi, plutôt qu'une exception dans la comparaison, qui aurait gardé une valeur trompeuse
+  dans la référence (section 8.2). `coronatio` ne change pas : elle ne dépend que de la date.
+- Écarté : lire le Gloria dans le texte de `[Prelude]`. DO ne le fait pas, et le plan se calcule sans les textes.
 
 ### 6.4 Composition des propres
 
@@ -2040,6 +2053,13 @@ option implémente la lecture la plus mécanique ; elle est marquée « lecture 
   diagnostics à 0 ; jours identiques à l'octet, propres identiques une fois ôtées les 23 184 lignes
   ajoutées ; propres 119,9 Mo (**vérifié**).
 
+  Gloria et Credo des messes « Full text » (23 décembre 2026) : `null`, et non plus `false` (section 6.3).
+  Oracle 2020-2050 recalculé en 189 s, diagnostics à 0. Ancienne et nouvelle sorties comparées ligne à
+  ligne (script jetable) : office et propres identiques à l'octet ; 62 lignes de la messe sur 11 592
+  changent (`Quad6-5r` et `Quad6-6r`, 31 chacun), par ces deux clés seulement, et remettre `false`
+  redonne chaque ligne à l'octet ; empreintes par unité : 62 changées sur 34 507 (**vérifié**). Le format
+  des lignes garde le numéro 2 : un autre numéro aurait changé chaque ligne, donc caché cette preuve.
+
 ### 8.3 Jour comparable et clés
 
 `ComparableDay` (Vigilia et DO dans la même forme, après normalisation) :
@@ -2085,8 +2105,9 @@ Précisions du 23 décembre 2026 :
   bloquantes comme les autres : l'exception « informatif » est ôtée du code.
 - Deux familles de texte de plus : `missa.propers.Prelude` et `missa.propers.PostMissam`. 39 familles en
   tout : 8 de l'office, 19 de la messe, 12 textes.
-- Messes « Full text » : les dix sections de l'Ordo valent `null` des deux côtés (62 messes, 620 unités).
-  Leur texte est `Prelude`, comparé en entier.
+- Messes « Full text » : les dix sections de l'Ordo valent `null` des deux côtés (62 messes, 620 unités),
+  et sept clés aussi (`gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
+  `lastGospel` ; 434 unités). Leur texte est `Prelude`, comparé en entier.
 
 Précision du lot P07 (10 décembre 2026) : le nombre de messes d'un jour dépend du gagnant (règle
 « multiple » ou « celebranda aut », `setmissanumber`), calculé au lot P12. D'ici là, le côté du moteur
@@ -3089,6 +3110,12 @@ unités de 2026 (vérifié unité par unité, ancienne sortie face à la nouvell
 - 3 et 4 avril (vendredi et samedi saints) : « Full text », préface et les 14 sections de l'Ordo
   `null` (`Prelude` et `PostMissam`, ajoutées le 23 décembre 2026, ne sont pas dans ces tableaux) ;
 - 16 juillet (Notre-Dame du Mont-Carmel) : texte de la préface lu en un seul appel.
+
+Depuis le 23 décembre 2026, Gloria et Credo valent `null` les 3 et 4 avril 2026 (« Full text », section
+6.3). Quatre des 19 empreintes inchangées changent donc, par ces deux jours seulement (**vérifié** : la même
+forme canonique redonne les anciennes valeurs sur l'ancienne sortie) : `missa-2026` `gloria`
+`ed0e978ed230e511` et `credo` `0378ef5e709ee192` ; `propers-2026` `gloria` `a508cffb655a5410` et `credo`
+`ad3964c6201d5dcb` (lus dans les lignes de la messe, 374 unités).
 
 Même forme canonique et même correspondance des noms de champs que plus haut. Ces valeurs sont
 celles à retrouver désormais.

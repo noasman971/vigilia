@@ -149,7 +149,8 @@ Parties ajoutées avant et après la messe (23 décembre 2026 ; port de `missa/o
 `src/mass/added-parts.ts` lit la règle du formulaire (« Prelude », « Post Missam », « Full text »). Le
 plan les annonce (`PlannedMass.addedParts`), la composition en rend le texte et les sources
 (`ComposedMass.prelude`, `postMissam`), à part des dix sections. Une messe « Full text » (vendredi et
-samedi saints) n'a que `prelude`.
+samedi saints) n'a que `prelude` ; son plan n'a aucune clé de l'Ordo (`gloria` et `credo` compris :
+`null`, ni dit, ni omis).
 
 Garde-fous ESLint (ADR 0008, section 3.7), dans `src` : ni `Date` (valeur, `new Date`, type,
 `typeof Date`, `globalThis.Date`) ni `Intl.DateTimeFormat`, qui lit l'horloge et le fuseau ; fonctions

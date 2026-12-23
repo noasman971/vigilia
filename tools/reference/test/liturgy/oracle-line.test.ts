@@ -65,6 +65,8 @@ describe('parseOracleLine', () => {
     const mass = createMassLine('2026-04-03', {
       isFullText: true,
       commemorations: [],
+      gloria: null,
+      credo: null,
       preface: null,
       communicantes: null,
       hancIgitur: null,

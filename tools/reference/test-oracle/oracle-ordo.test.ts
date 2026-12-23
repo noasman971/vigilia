@@ -141,7 +141,8 @@ describe('semaine sainte 2020 : branches de l’Ordo', () => {
     );
     expect(monday.slice(1, -1).map((line) => line.source.ordoBranch)).toEqual(Array(14).fill(undefined));
     expect(findProper(propers, '2020-04-06', 1, 'UltimaEvangelium').text).not.toBeNull();
-    expect(findMass(days, '2020-04-06')).toMatchObject({ isFullText: false, lastGospel: 'Initium' });
+    const mass = { isFullText: false, gloria: false, credo: false, lastGospel: 'Initium' };
+    expect(findMass(days, '2020-04-06')).toMatchObject(mass);
   });
 
   test('dimanche des Rameaux : dernier Évangile ôté par CheckUltimaEv, Ultimaev non appelé', () => {
@@ -172,6 +173,8 @@ describe('semaine sainte 2020 : branches de l’Ordo', () => {
       expect(findMass(days, date)).toMatchObject({
         isFullText: true,
         commemorations: [],
+        gloria: null,
+        credo: null,
         preface: null,
         communicantes: null,
         hancIgitur: null,

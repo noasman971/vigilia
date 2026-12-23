@@ -38,7 +38,8 @@ export const OFFICE_KEYS = [
  * Clés de chaque messe (ADR 0008, sections 6.3 et 8.3). Formulaire de la messe : `massChoice` (nom de
  * la messe dans « celebranda aut … »), `rankLine`, `rule` (lignes de la règle, conditions de la messe n
  * jugées), `commune` (relecture de P12 : la composition du lot P13 les lit, aucun autre contrôle ne les
- * gardait).
+ * gardait). Messe « Full text » : de `gloria` à `lastGospel`, chaque clé de l'Ordo vaut `null` des deux
+ * côtés (Divinum Officium n'en montre rien), et `commemorations` est vide ; `isFullText` dit ce cas.
  */
 export const MASS_KEYS = [
   'temporal',

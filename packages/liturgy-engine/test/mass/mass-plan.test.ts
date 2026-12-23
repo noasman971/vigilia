@@ -177,21 +177,47 @@ describe('renvoi et dernier Évangile', () => {
   });
 });
 
-describe('messe « Full text »', () => {
-  it('Gloria et Credo calculés ; rien après (ordo.pl l. 35-39)', () => {
-    const planned = planTestMass('2026-07-07', sanctoral('07-07', FEAST, 'Full text\nGloria\nCredo'));
+describe('messe « Full text » : aucune clé de l’Ordo (ordo.pl l. 35-39)', () => {
+  /** Clés de l'Ordo : `null`, et aucune mémoire. */
+  const NO_ORDO_KEYS = {
+    isFullText: true,
+    gloria: null,
+    credo: null,
+    preface: null,
+    communicantes: null,
+    hancIgitur: null,
+    dismissal: null,
+    lastGospel: null,
+    coronation: null,
+    propagation: null,
+    commemorations: [],
+  };
+
+  it.each([
+    ['règle seule (Vendredi et Samedi saints)', 'Full text'],
+    ['règle « Gloria » et « Credo »', 'Full text\nGloria\nCredo'],
+    ['règle « no Gloria » et « no Credo » : pas « omis » pour autant', 'Full text\nno Gloria\nno Credo'],
+  ])('%s', (_, rule) => {
+    const planned = planTestMass('2026-07-07', sanctoral('07-07', FEAST, rule));
     const mass = readFirstMass(planned);
-    expect(mass.isFullText).toBe(true);
-    expect([mass.gloria, mass.credo]).toEqual([true, true]);
-    expect([mass.preface, mass.communicantes, mass.hancIgitur, mass.dismissal, mass.lastGospel]).toEqual([
-      null,
-      null,
-      null,
-      null,
-      null,
-    ]);
-    expect(mass.commemorations).toEqual([]);
-    expect(planned.steps.map((step) => step.ruleId)).toContain('mass.full-text');
+    expect(mass).toMatchObject(NO_ORDO_KEYS);
+    expect(mass.explanation.steps.map((step) => step.ruleId)).toEqual(['mass.full-text']);
+  });
+
+  it('aucune décision consultée pour rien : ni Credo, ni couronnement, ni leurs étapes', () => {
+    const feast = (rule: string) => sanctoral('08-10', 'S. Martyris ficti;;Duplex II classis;;5', rule);
+    const settings = { policy: 'current', papalCoronation: { month: 8, day: 10 } };
+    const listMassDecisions = (rule: string) => {
+      const mass = readFirstMass(planTestMass('2026-08-10', feast(rule), settings));
+      return mass.explanation.decisions.map((decision) => decision.decisionId);
+    };
+    // La même fête, sans « Full text », consulte les deux.
+    expect(listMassDecisions('Gloria')).toEqual(
+      expect.arrayContaining(['credoSecondClassFeasts', 'papalCoronationAnniversary']),
+    );
+    expect(listMassDecisions('Full text\nGloria')).toEqual([]);
+    const mass = readFirstMass(planTestMass('2026-08-10', feast('Full text\nGloria'), settings));
+    expect(mass).toMatchObject(NO_ORDO_KEYS);
   });
 });
 

@@ -229,6 +229,14 @@ describe('createEngineVigiliaSide', () => {
     const fullSide = createEngineVigiliaSide(fullText, createMemoryTextLookup(texts));
     const values = describeValues(collectVigiliaValues(fullSide, '2026-07-07', DIVINUM_OFFICIUM, active));
     expect(Object.values(values)).toEqual([null, null, null]);
+    // Gloria et Credo aussi : DO les évalue sans les montrer, l'oracle rend `null`.
+    const keys = new Set<KeyFamily>(['missa.gloria', 'missa.credo', 'missa.preface', 'missa.isFullText']);
+    expect(describeValues(collectVigiliaValues(fullSide, '2026-07-07', DIVINUM_OFFICIUM, keys))).toEqual({
+      '2026-07-07|missa:1|gloria': null,
+      '2026-07-07|missa:1|credo': null,
+      '2026-07-07|missa:1|isFullText': true,
+      '2026-07-07|missa:1|preface': null,
+    });
   });
 
   it('rend les parties que la règle ajoute, chacune sous sa section, null sinon', () => {

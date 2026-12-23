@@ -29,7 +29,8 @@ function isGloriaOmitted(formulary: MassFormulary): boolean {
 }
 
 /**
- * Vrai si le Gloria est dit à cette messe.
+ * Vrai si le Gloria est dit à cette messe. Sans objet pour une messe « Full text », où `planMass` ne
+ * l'appelle pas : la réponse n'y vaudrait rien (« omis » le Samedi saint).
  * @param formulary Formulaire de la messe.
  */
 export function isGloriaSaid(formulary: MassFormulary): boolean {

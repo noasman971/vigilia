@@ -17,8 +17,9 @@ import * as z from 'zod';
  * `source.ordoBranch` des propres, clé `winner:Communicantes`. Les parties ajoutées (`Prelude`,
  * `PostMissam`, 23 décembre 2026) gardent ce numéro : deux lignes de plus par messe dans `propers-…`,
  * mêmes champs ; les autres lignes restent identiques à l'octet, et les empreintes des sorties
- * `horas-…` et `missa-…` le prouvent. Une sortie plus ancienne n'est jamais reprise : le script entre
- * dans la clé de cache.
+ * `horas-…` et `missa-…` le prouvent. De même `gloria` et `credo` à `null` pour une messe « Full text »
+ * (même jour) : seules ces 62 lignes de `missa-…` changent, et les empreintes par unité le prouvent. Une
+ * sortie plus ancienne n'est jamais reprise : le script entre dans la clé de cache.
  */
 export const ORACLE_LINE_SCHEMA_VERSION = 2;
 
@@ -103,13 +104,16 @@ export const massDayLineSchema = z.strictObject({
   commemorations: z.array(
     z.strictObject({ key: z.string(), source: z.string().nullable(), code: z.number().int().nullable() }),
   ),
-  /** Crochets `!*&GloriaM` et `!*&Credo` de l'Ordo, évalués par `specials`. */
-  gloria: z.boolean(),
-  credo: z.boolean(),
+  /**
+   * Crochets `!*&GloriaM` et `!*&Credo` de l'Ordo, évalués par `specials`. `null` pour une messe « Full
+   * text » : `ordo` jette ce que `specials` a rendu, Divinum Officium ne montre donc pas ces valeurs.
+   */
+  gloria: z.boolean().nullable(),
+  credo: z.boolean().nullable(),
   /**
    * Règle « Full text » (`ordo.pl` l. 35-39) : seule la section `[Prelude]` du gagnant est affichée
    * (vendredi et samedi saints). Aucune fonction `&` n'est alors appelée : commémoraisons vides ;
-   * préface, Communicantes, Hanc igitur, renvoi et dernier Évangile à `null`.
+   * Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi et dernier Évangile à `null`.
    */
   isFullText: z.boolean(),
   /**

@@ -213,8 +213,13 @@ Branches de l'Ordo qui changent ce qui est affiché (champ `source.ordoBranch` d
 |---|---|---|---|
 | Règle « Communicantes » (Jeudi saint, messe 2) | `specials`, l. 43-48 : la section `[Communicantes]` du gagnant remplace `&communicantes`, jusqu'à la consécration ; `&hancigitur` n'est pas appelé | `communicantes` et `hancIgitur` : `winner:Communicantes` | `Communicantes` : texte de cette section (`winner-communicantes`) ; `HancIgitur` : texte `null` (`inside-winner-communicantes`) |
 | `CheckUltimaEv` vrai (Rameaux, Jeudi saint messe 2, Noël messe 3) | bloc « !*&CheckUltimaEv » sauté, `Ultimaev` non appelé | `lastGospel` : `null` | `UltimaEvangelium` : texte `null` (`skipped-by-check-ultima-ev`) |
-| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » | `isFullText` : vrai ; commémoraisons vides ; `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections de l'Ordo : texte `null` (`full-text`) ; `PostMissam` : `null` (`part-not-requested`) ; `Prelude` : le texte de `[Prelude]` |
+| Règle « Full text » (vendredi et samedi saints) | `ordo`, l. 35-39 : seule la section `[Prelude]` du gagnant est affichée ; aucune fonction « & » ; ce que `specials` a rendu, Gloria et Credo compris, est jeté | `isFullText` : vrai ; commémoraisons vides ; `gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel` : `null` | les 14 sections de l'Ordo : texte `null` (`full-text`) ; `PostMissam` : `null` (`part-not-requested`) ; `Prelude` : le texte de `[Prelude]` |
 | Règles « Prelude » (`Quad6-0r`, `Quad6-4rm1`, `Quadp3-3`, `Sancti/02-02`, `02-02-quadp`) et « Post Missam » (`Quad6-4rm2`) | `ordo`, l. 41-66 : la section du gagnant est mise avant ou après l'Ordo | — | `Prelude`, `PostMissam` : le texte de la section ; `null` (`part-not-requested`) quand la règle ne la demande pas |
+
+Gloria et Credo d'une messe « Full text » : l'oracle évalue les deux crochets comme `specials`, mais rend
+`null`, puisque DO ne montre rien de leur réponse. Il rendait `false` jusqu'au 23 décembre 2026, et le
+moteur aussi : 0 écart, et pourtant la Vigile pascale a un Gloria (CR n. 431c), dans le texte de
+`[Prelude]`. Taire l'écart dans la comparaison aurait laissé cette valeur dans la référence.
 
 `Prelude` et `PostMissam` viennent d'`ordo` lui-même, appelé avec un Ordo d'une ligne : ce qu'il met
 avant est la première, ce qu'il met après la seconde. Le script ne relit pas la règle. Ces textes ne
@@ -292,7 +297,7 @@ plus ou moins de dossiers recalcule tout.
 | Fichier | Contenu |
 |---|---|
 | `horas-<année>.jsonl` | Office, une ligne par date : `winner`, `rank`, `rankLine`, `classLabel`, `title`, `color`, `commune`, `communeType`, `week`, `temporal`, `dayOfWeek`, `rule`, `commemorations` (clé de `%cc` et origine, dans l'ordre dit), `error`. |
-| `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria`, `credo`, `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine (fichier lu par `getcommemoratio`, `embedded:<fichier>`, `vigilia:<fichier>` pour une vigile transférée) et le code de `setcc`. |
+| `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria` et `credo` (`null` pour une messe « Full text »), `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine (fichier lu par `getcommemoratio`, `embedded:<fichier>`, `vigilia:<fichier>` pour une vigile transférée) et le code de `setcc`. |
 | `propers-<année>.jsonl` | Avec `--propers` : une ligne par date, messe et section (16 : `Prelude`, les 14 sections de l'Ordo, de l'introït au dernier Évangile, dont le Communicantes, puis `PostMissam`) ; texte d'avant l'affichage (`null` si l'Ordo ne l'affiche pas) et sa source : branche de `getitem` ou de `oratio`, fichier, section ; `key` (préface, Communicantes, Hanc igitur) ; `ordoBranch` quand une branche de l'Ordo tient lieu de la fonction. |
 | `transfer-tables.json` | Les 70 tables de transfert. |
 | `temporal-substitutions-1960.json` | Les 25 remplacements de fichiers du temporal, et la ligne écartée. |
@@ -407,7 +412,8 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    `coronatio` et `commemorations` ; depuis sa relecture, le formulaire de chaque messe :
    `massChoice` (nom de la messe), `rankLine`, `rule` (lignes jugées pour la messe n), `commune`,
    que la composition (lot P13) lit. Les décisions du jour (occurrence, `massPrecedenceRanks`,
-   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Depuis le lot
+   `massNumbersShown`) vont à la première messe, celles d'une messe à cette messe. Messe « Full text » :
+   `null` pour chaque clé de l'Ordo, de `gloria` à `lastGospel`, comme l'oracle. Depuis le lot
    P13, les propres de chaque messe passent par `composeMass`, sur les textes de la base comparée
    (`createTextLookup`) ; le plan du jour est gardé pour composer ses messes ; une messe « Full text »
    rend `null` pour chaque section de l'Ordo, comme l'oracle, et son texte par `Prelude`. Depuis le
@@ -654,6 +660,11 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   `missa.title` : 0 écart de fidélité. Passe des réglages : 2 255 écarts, dont 2 252 hors fidélité, tous
   attribués ; `massPrecedenceRanks` 18 (18 clés le 2049-03-09), `saturdayJanuary12Office` 80 (20 clés
   sur 4 jours). Rapports d'impact des 35 options refaits, code 0 chacun ; `test:oracle` à 0 (9 tests).
+- Gloria et Credo des messes « Full text » (23 décembre 2026, même base) : oracle recalculé, 95 sorties en
+  189 s, diagnostics à 0. Face à l'ancienne sortie : 62 sorties `horas-` et `propers-` identiques à l'octet ;
+  62 lignes `missa-` sur 11 592 changent (`gloria` et `credo`, `false` → `null`, vendredi et samedi
+  saints), rien d'autre. Sommes : Gloria 7 836 oui, 3 694 non, 62 `null` ; Credo 3 394, 8 136, 62. Nombres
+  attendus : 31 empreintes, aucun compte ; `--check` à 0, `test:oracle` à 0 (9 tests).
 
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),

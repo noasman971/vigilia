@@ -1,9 +1,10 @@
 // Plan de la messe (lot P12) sur la base publique, 2020-2050 : jours où `planMass` consulte les points de
 // décision de la messe, égaux à appliesOn du registre (« dates » : mêmes jours sous les deux politiques ;
 // « measured » : expectedCount, sous la politique de fidélité seulement, car d'autres options changent
-// le chemin du calcul) ; chaque modèle de phrase des étapes reçoit ses paramètres. Puis les exemples que
-// le registre promet : couronnement les 18 et 19 mai 2023, Credo les 26 et 28 décembre, rangs de la messe
-// le 9 mars 2049. Exige content/build/public.sqlite (npm run test:contenu).
+// le chemin du calcul) ; chaque modèle de phrase des étapes reçoit ses paramètres. Messes « Full text » :
+// aucune clé de l'Ordo. Puis les exemples que le registre promet : couronnement les 18 et 19 mai 2023,
+// Credo les 26 et 28 décembre, rangs de la messe le 9 mars 2049. Exige content/build/public.sqlite
+// (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -134,6 +135,32 @@ function planFirstMass(date: string, input: EngineSettingsInput) {
 }
 
 const MAY_18 = { papalCoronationAnniversary: 'may-18-with-impediments' };
+
+test('messes « Full text » de 2020-2050 : aucune clé de l’Ordo, ni étape ni décision hors de la couleur', () => {
+  const settings = parseEngineSettings({ policy: 'current' });
+  const found = new Map<string, number>();
+  for (let year = 2020; year <= 2050; year += 1) {
+    for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
+      const plan = planMass(convertDayOfYearToDate(year, dayOfYear), data, settings);
+      for (const mass of plan.masses) {
+        // Hors de ces messes, le Gloria et le Credo sont toujours affirmés, dits ou omis.
+        expect([mass.gloria === null, mass.credo === null]).toEqual([mass.isFullText, mass.isFullText]);
+        if (!mass.isFullText) continue;
+        found.set(mass.file ?? '', (found.get(mass.file ?? '') ?? 0) + 1);
+        const { preface, communicantes, hancIgitur, dismissal, lastGospel, coronation, propagation } = mass;
+        const keys = { preface, communicantes, hancIgitur, dismissal, lastGospel, coronation, propagation };
+        expect(Object.values(keys).filter((value) => value !== null)).toEqual([]);
+        expect(mass.commemorations).toEqual([]);
+        const { steps, decisions } = mass.explanation;
+        const others = steps.filter((step) => !step.ruleId.startsWith('color.'));
+        expect(others.map((step) => step.ruleId)).toEqual(['mass.full-text']);
+        const colorDecisions = ['dayColorSource', 'easterVigilMassColor'];
+        expect(decisions.filter((item) => !colorDecisions.includes(item.decisionId))).toEqual([]);
+      }
+    }
+  }
+  expect(Object.fromEntries(found)).toEqual({ 'Tempora/Quad6-5r': 31, 'Tempora/Quad6-6r': 31 });
+}, 180_000);
 
 describe('exemples du registre (base publique)', () => {
   test('couronnement, 18 mai 2023 (Ascension) : DO dit l’oraison, may-18-with-impediments non', () => {
