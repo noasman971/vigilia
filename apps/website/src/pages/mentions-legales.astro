@@ -1,0 +1,32 @@
+---
+import ToProvide from '../components/ToProvide.astro';
+import { buildPageUrl } from '../build/links.ts';
+import TextPage from '../layouts/TextPage.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<TextPage
+  title="Mentions légales"
+  description="Éditeur et hébergeur du site de Vigilia."
+  current="mentions-legales/"
+  isLegalDraft
+>
+  <h2>Éditeur du site</h2>
+  <dl class="ledger">
+    <div><dt>Nom et forme</dt><dd><ToProvide /></dd></div>
+    <div><dt>Adresse du siège</dt><dd><ToProvide /></dd></div>
+    <div><dt>Contact</dt><dd><ToProvide /></dd></div>
+    <div><dt>Responsable de la publication</dt><dd><ToProvide /></dd></div>
+  </dl>
+  <h2>Hébergeur</h2>
+  <dl class="ledger">
+    <div><dt>Nom</dt><dd><ToProvide /></dd></div>
+    <div><dt>Adresse et téléphone</dt><dd><ToProvide /></dd></div>
+  </dl>
+  <h2>Autres pages</h2>
+  <p>
+    Droits sur le code et les textes : <a href={buildPageUrl(base, 'credits/')}>Crédits et licences</a>. Données
+    personnelles : <a href={buildPageUrl(base, 'confidentialite/')}>Confidentialité</a>.
+  </p>
+</TextPage>

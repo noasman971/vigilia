@@ -3,8 +3,7 @@
 Site de Vigilia : pages statiques, construites avec Astro. Aucun traceur, aucun cookie, aucun appel à un
 service extérieur. Rien n'est en ligne.
 
-Pages faites : accueil, calendrier. À faire : confidentialité, crédits et licences, dons, mentions
-légales.
+Pages : accueil, calendrier, dons, confidentialité, crédits et licences, mentions légales.
 
 ## Commandes
 
@@ -35,6 +34,21 @@ Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website --
   fois par an.**
 - Un jour porte « rubriques à confirmer » quand une question du registre
   (`docs/decisions-rubriques.md`) n'est pas décidée et que ses lectures diffèrent ce jour-là.
+
+## Les pages de texte
+
+- **Confidentialité** : brouillon tiré de `docs/vie-privee.md`. Les deux changent ensemble. Un écart connu : la
+  page dit que le serveur de la carte des messes connaît la zone affichée ; le document est à préciser.
+- **Crédits et licences** : le lien, la licence et le commit de Divinum Officium sont lus dans
+  `content/sources/do-latin.json` et `packages/content-builder/divinum-officium.json`. Un test compare
+  l'avis de licence à `docs/sources-et-droits.md`.
+- **Dons** et **mentions légales** : pages prêtes, contenu à fournir par le propriétaire.
+- Un contenu qui manque porte la marque « À fournir » (`src/components/ToProvide.astro`). Ne rien écrire
+  à la place. Liste : `grep -rn "<ToProvide />" apps/website/src/pages`.
+- « Brouillon à relire par un juriste » vient de `isLegalDraft`, à ôter page par page après la relecture.
+
+**Avant toute mise en ligne** : plus aucune marque « À fournir », les deux brouillons relus, et les droits
+des numérisations clarifiés (ADR 0006).
 
 ## Changer l'apparence
 

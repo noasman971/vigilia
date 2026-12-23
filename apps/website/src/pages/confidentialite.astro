@@ -1,0 +1,86 @@
+---
+// Texte tiré de docs/vie-privee.md. Les deux changent ensemble. Un écart, signalé au propriétaire : le
+// serveur de la carte connaît la zone affichée, ce que le document ne dit pas encore.
+import ToProvide from '../components/ToProvide.astro';
+import TextPage from '../layouts/TextPage.astro';
+
+const plannedData = [
+  [
+    'Préférences (thème, taille du texte)',
+    'Sur le téléphone. Rien de sensible.',
+    'Effacement : dans les réglages, ou en désinstallant l’application.',
+  ],
+  [
+    'Position de lecture, neuvaines, notes, surlignages',
+    'Sur le téléphone, dans le stockage privé de l’application, hors des sauvegardes Android. Sur iPhone, ce point reste à étudier.',
+    'Effacement : dans les réglages, ou en désinstallant l’application.',
+  ],
+  ['Rappels', 'Notifications locales du téléphone, sans serveur.', 'Effacement : dans les réglages.'],
+  [
+    'Carnet de confession',
+    'Sur le téléphone, dans une base chiffrée à part. Verrou biométrique facultatif, contenu masqué dans l’aperçu des applications, exclu des sauvegardes en ligne.',
+    'Effacement : total, en un geste.',
+  ],
+  [
+    'Localisation (carte des messes)',
+    'Facultative, demandée au moment utile. Jamais gardée. Pour afficher la carte, l’application demandera à un serveur les images de la zone affichée : ce serveur connaîtra donc cette zone.',
+  ],
+  [
+    'Sauvegarde',
+    'Un fichier que l’utilisateur exporte lui-même, sans le carnet de confession par défaut.',
+    'Effacement : l’utilisateur supprime le fichier.',
+  ],
+  [
+    'Journal d’erreurs',
+    'Sur le téléphone, sans donnée de prière ni de confession. Partagé seulement si l’utilisateur le décide.',
+    'Effacement : dans les réglages.',
+  ],
+];
+---
+
+<TextPage
+  title="Confidentialité"
+  description="Ce que le site et l’application Vigilia font des données personnelles."
+  current="confidentialite/"
+  isLegalDraft
+>
+  <p>La pratique religieuse est une donnée sensible (RGPD, article 9). D’où les principes de Vigilia :</p>
+  <ul class="principles">
+    <li>aucun compte, aucun serveur, aucune statistique d’usage, aucun traceur ;</li>
+    <li>tout ce qui sert à prier marche hors ligne ;</li>
+    <li>aucune donnée personnelle ne quitte le téléphone, sauf si l’utilisateur l’exporte lui-même.</li>
+  </ul>
+  <h2>Ce site</h2>
+  <p>
+    Le site n’a ni compte, ni cookie, ni traceur, et n’appelle aucun service extérieur. Pour montrer le jour, il lit
+    la date de l’appareil. Cette date n’est ni envoyée ni gardée.
+  </p>
+  <dl class="ledger">
+    <div><dt>Hébergeur, et ce qu’il enregistre à chaque visite</dt><dd><ToProvide /></dd></div>
+  </dl>
+  <h2>L’application aujourd’hui</h2>
+  <p>L’application est en construction. Elle ne garde rien et n’envoie rien.</p>
+  <h2>Ce que l’application gardera</h2>
+  <p>Rien de cette liste n’existe encore. Chaque point sera vérifié sur un vrai téléphone.</p>
+  <dl class="ledger">
+    {
+      plannedData.map(([name, ...details]) => (
+        <div>
+          <dt>{name}</dt>
+          {details.map((detail) => <dd>{detail}</dd>)}
+        </div>
+      ))
+    }
+  </dl>
+  <h2>Réseau</h2>
+  <p>
+    Le réseau ne servira qu’au fond de carte, aux audios à la demande, aux liens externes et aux mises à jour. Les
+    dons passeront par un lien HelloAsso, ouvert dans le navigateur.
+  </p>
+  <h2>Contact et droits</h2>
+  <dl class="ledger">
+    <div><dt>Responsable des données</dt><dd><ToProvide /></dd></div>
+    <div><dt>Adresse de contact</dt><dd><ToProvide /></dd></div>
+    <div><dt>Droits des personnes et recours</dt><dd><ToProvide /></dd></div>
+  </dl>
+</TextPage>
