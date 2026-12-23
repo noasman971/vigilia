@@ -2,9 +2,17 @@
  * Sortie `--json` (ADR 0008, section 9) : `LiturgicalDay` pour `day` ; pour `mass`, le plan du jour
  * (`MassPlan`) et les messes composées (`ComposedMass`), car les propres seuls n'ont ni la couleur, ni
  * le Gloria, ni le Credo, ni la préface (précision du lot P16). Dates en « AAAA-MM-JJ » ; une `Map`
- * devient un objet. `--structure` ôte le texte de chaque section et garde ses sources.
+ * devient un objet. `--structure` ôte le texte de chaque section et de chaque partie ajoutée, et garde
+ * leurs sources.
  */
-import { formatCivilDate, type CivilDate, type ComposedMass, type MassPlan } from '@vigilia/liturgy-engine';
+import {
+  formatCivilDate,
+  type CivilDate,
+  type ComposedMass,
+  type ComposedPart,
+  type ComposedSection,
+  type MassPlan,
+} from '@vigilia/liturgy-engine';
 
 /** Vrai pour une date civile : exactement `year`, `month`, `day`, entiers. */
 function isCivilDate(value: unknown): value is CivilDate {
@@ -32,9 +40,18 @@ export function formatJson(value: unknown): string {
   return `${JSON.stringify(value, replaceForJson, 2)}\n`;
 }
 
+/** Section, ou partie ajoutée, sans son texte. */
+const omitText = ({ section, sources }: ComposedSection | ComposedPart) => ({ section, sources });
+
 /** Messe composée sans les textes (`--structure`). */
 function omitTexts(composed: ComposedMass) {
-  return { ...composed, sections: composed.sections.map(({ section, sources }) => ({ section, sources })) };
+  const { prelude, sections, postMissam } = composed;
+  return {
+    ...composed,
+    prelude: prelude === null ? null : omitText(prelude),
+    sections: sections.map(omitText),
+    postMissam: postMissam === null ? null : omitText(postMissam),
+  };
 }
 
 /**

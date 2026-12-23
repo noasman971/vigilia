@@ -155,8 +155,8 @@ type MassHeader = readonly [args: readonly string[], lines: readonly string[]];
 
 /**
  * En-têtes de messe. Valeurs confrontées une à une à l'oracle de DO le 23 décembre 2026 (temporal,
- * nombre de messes, nom, fichier, titre, couleur ramenée, Gloria, Credo, préface, Communicantes, Hanc
- * igitur, mémoires, renvoi, dernier Évangile). Deux écarts, dus chacun à une lecture écrite : Propagation
+ * nombre de messes, nom, fichier, titre, couleur ramenée, Gloria, Credo, parties ajoutées, préface,
+ * Communicantes, Hanc igitur, mémoires, renvoi, dernier Évangile). Deux écarts, dus chacun à une lecture écrite : Propagation
  * jointe au lieu d'une mémoire (24 octobre 2021), mémoire des litanies (27 avril 2038). Les parties de la
  * couleur (Rameaux, Vendredi saint) n'ont pas d'équivalent chez DO.
  */
@@ -238,6 +238,7 @@ const MASS_HEADERS: readonly MassHeader[] = [
       '  Nom de la messe : missa in coena Domini',
       '  Couleur : blanc',
       '  Gloria : oui. Credo : non.',
+      "  Parties ajoutées : [Post Missam] après l'Ordo",
       '  Préface : Quad5. Communicantes : winner:Communicantes. Hanc igitur : winner:Communicantes.',
       '  Mémoires : aucune',
       NO_CORONATION,
@@ -254,6 +255,7 @@ const MASS_HEADERS: readonly MassHeader[] = [
       'Messe 1 : Dominica II Passionis seu in Palmis (Tempora/Quad6-0r)',
       '  Couleur : violet (bénédiction et procession des rameaux : rouge ; messe : violet)',
       '  Gloria : non. Credo : oui.',
+      "  Parties ajoutées : [Prelude] avant l'Ordo",
       '  Préface : Quad5. Communicantes : C-common1962. Hanc igitur : ordinaire.',
       '  Mémoires : aucune',
       NO_CORONATION,
@@ -270,7 +272,7 @@ const MASS_HEADERS: readonly MassHeader[] = [
       'Messe 1 : Feria Sexta in Passione et Morte Domini (Tempora/Quad6-5r)',
       '  Couleur : noir (action liturgique : noir ; communion : violet)',
       '  Gloria : non. Credo : non.',
-      '  Règle « Full text » : formulaire donné en entier ; préface, mémoires, renvoi et dernier Évangile non calculés.',
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
     ],
   ],
   [
@@ -370,12 +372,52 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
   ],
 ];
 
+describe('parties ajoutées, à leur place', () => {
+  /** Titres des sections montrées, dans l'ordre. */
+  const listTitles = (output: string) => [...output.matchAll(/^\[([\w ]+)\]$/gmu)].map((match) => match[1]);
+
+  test.each([
+    ['2026-02-02', '1', 'Sancti/02-02'],
+    ['2026-02-18', '1', 'Tempora/Quadp3-3'],
+    ['2026-03-29', '1', 'Tempora/Quad6-0r'],
+    ['2026-04-02', '1', 'Tempora/Quad6-4rm1'],
+  ])('mass %s, messe %s : [Prelude] de %s, puis les dix sections', (date, massNumber, file) => {
+    const result = run('mass', date, '--mass-number', massNumber, '--structure');
+    const titles = listTitles(result.stdout);
+    expect(titles).toHaveLength(11);
+    expect(titles.slice(0, 2)).toEqual(['Prelude', 'Introitus']);
+    expect(result.stdout).toContain(`\n[Prelude]\nSources : missa/${file} [Prelude]\n\n[Introitus]\n`);
+  });
+
+  test('mass 2026-04-02, messe 2 : les dix sections, puis [Post Missam]', () => {
+    const result = run('mass', '2026-04-02', '--mass-number', '2', '--structure');
+    const titles = listTitles(result.stdout);
+    expect(titles).toHaveLength(11);
+    expect(titles.slice(9)).toEqual(['Postcommunio', 'Post Missam']);
+    expect(result.stdout).toContain('\n[Post Missam]\nSources : missa/Tempora/Quad6-4rm2 [Post Missam]\n');
+  });
+
+  test.each([
+    ['2026-04-03', 'Tempora/Quad6-5r', 42_000],
+    ['2026-04-04', 'Tempora/Quad6-6r', 69_000],
+  ])('mass %s : le texte entier de [Prelude], aucune section de l’Ordo', (date, file, minimum) => {
+    const bare = run('mass', date, '--structure').stdout;
+    expect(listTitles(bare)).toEqual(['Prelude']);
+    expect(bare).toContain(
+      `\n[Prelude]\nSources : missa/${file} [Prelude]\n\nPropres de la messe 1 : aucune section de l'Ordo`,
+    );
+    const full = run('mass', date).stdout;
+    expect(full.length - bare.length).toBeGreaterThan(minimum);
+    expect(full).not.toContain('⟦manquant');
+  });
+});
+
 describe('en-tête entier, sous la politique written-rubrics', () => {
   test.each(MASS_HEADERS)('mass %j', (args, expected) => {
     const result = run('mass', ...args, '--structure', '--policy', 'written-rubrics');
     expect(result.exitCode).toBe(EXIT_CODES.success);
     const lines = result.stdout.split('\n');
-    const end = lines.findIndex((line) => line === '[Introitus]' || line.startsWith('Propres de la messe'));
+    const end = lines.findIndex((line) => line === '[Introitus]' || line === '[Prelude]');
     const [day, temporal, count, ...mass] = expected;
     expect(lines.slice(0, end - 1)).toEqual([day, temporal, count, POLICY_LINE, ...mass]);
   });

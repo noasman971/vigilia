@@ -54,7 +54,7 @@ function renderMassHeader(mass: Partial<PlannedMass>, day: Partial<MassPlan> = {
   const changed: MassPlan = { ...plan, ...day, masses: [{ ...plannedMass!, ...mass }] };
   const input = { plan: changed, composed: [composed], data, settings, explain: false, structure: true };
   const lines = renderMass(input);
-  return lines.slice(0, lines.indexOf('[Introitus]') - 1);
+  return lines.slice(0, lines.findIndex((line) => line === '[Introitus]' || line === '[Prelude]') - 1);
 }
 
 /** Lignes d'en-tête de `day`, jusqu'à la ligne vide. */
@@ -71,6 +71,7 @@ describe('en-tête de mass', () => {
         color: PURPLE_WITH_PARTS,
         gloria: true,
         credo: false,
+        addedParts: ['Prelude', 'Post Missam'],
         preface: 'PrefFicta',
         communicantes: 'CommFicta',
         hancIgitur: 'HancFictum',
@@ -92,6 +93,7 @@ describe('en-tête de mass', () => {
       '  Nom de la messe : nomen fictum',
       '  Couleur : violet (messe : rouge)',
       '  Gloria : oui. Credo : non.',
+      "  Parties ajoutées : [Prelude] avant l'Ordo ; [Post Missam] après l'Ordo",
       '  Préface : PrefFicta. Communicantes : CommFicta. Hanc igitur : HancFictum.',
       '  Mémoires : Sancti/10-07 (Festum fictum primum) ; Sancti/11-17#Vigilia',
       "  Oraison de l'anniversaire du couronnement : omise",
@@ -141,6 +143,16 @@ describe('en-tête de mass', () => {
     );
   });
 
+  test('parties ajoutées : chacune à sa place, seule ou non ; « Full text » : ni place, ni clés de l’Ordo', () => {
+    const line = '  Parties ajoutées : ';
+    expect(renderMassHeader({ addedParts: ['Prelude'] })).toContain(`${line}[Prelude] avant l'Ordo`);
+    expect(renderMassHeader({ addedParts: ['Post Missam'] })).toContain(`${line}[Post Missam] après l'Ordo`);
+    expect(renderMassHeader({ isFullText: true, addedParts: ['Prelude'] }).slice(-2)).toEqual([
+      '  Gloria : oui. Credo : non.',
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
+    ]);
+  });
+
   test('messe sans gagnant : « aucun gagnant »', () => {
     expect(renderMassHeader({ file: null })).toContain('Messe 1 : aucun gagnant');
   });
@@ -161,6 +173,35 @@ describe('en-tête de mass', () => {
     );
     const withoutSource = render([]);
     expect(withoutSource[withoutSource.indexOf('[Introitus]') + 1]).toBe('Sources : aucune');
+  });
+
+  test('parties ajoutées : [Prelude] avant la première section, [Post Missam] après la dernière', () => {
+    const part = (section: 'Prelude' | 'Post Missam', file: string) => ({
+      section,
+      text: `Textus ${file}`,
+      sources: [{ domain: 'missa' as const, file, section, variantCondition: '' }],
+    });
+    const prelude = part('Prelude', 'Sancti/10-07');
+    const postMissam = part('Post Missam', 'Sancti/11-17');
+    const input = { plan, data, settings, explain: false, structure: false };
+    const render = (changes: Partial<typeof composed>) =>
+      renderMass({ ...input, composed: [{ ...composed, sections: [], ...changes }] });
+    const preludeLines = ['', '[Prelude]', 'Sources : missa/Sancti/10-07 [Prelude]', prelude.text];
+    const postLines = ['', '[Post Missam]', 'Sources : missa/Sancti/11-17 [Post Missam]', postMissam.text];
+    const readTexts = (lines: string[]) => {
+      const last = lines.findIndex((line) => line.startsWith('  Renvoi : '));
+      return lines.slice(last + 1, last + 1 + preludeLines.length + postLines.length);
+    };
+    expect(readTexts(render({ prelude, postMissam }))).toEqual([...preludeLines, ...postLines]);
+    expect(readTexts(render({ prelude })).slice(0, 4)).toEqual(preludeLines);
+    expect(readTexts(render({ postMissam })).slice(0, 4)).toEqual(postLines);
+    const [introitus] = composed.sections;
+    const between = render({ prelude, postMissam, sections: [introitus!] });
+    expect(between.filter((line) => /^\[.*\]$/u.test(line))).toEqual([
+      '[Prelude]',
+      '[Introitus]',
+      '[Post Missam]',
+    ]);
   });
 
   test('--explain : étapes de la composition sous leur titre, à la suite de celles de la messe', () => {

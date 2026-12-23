@@ -1,11 +1,11 @@
 // Composition des propres (lot P13) sur la base publique : chaque messe de 2026 se compose sans
-// exception sous les deux politiques, dix sections chacune (aucune pour « Full text »), sans marque
-// `⟦manquant` ; jours où le plan ou la composition consulte `nonRubrica1960Condition` en 2020-2050 :
-// égaux à appliesOn du registre (`measured`, politique de fidélité ; plan seulement, chaque vigile de
-// l'Ascension). Les 10 clés sous « non rubrica 1960 » (missa `Tempora/Pasc5-3`, `Pasc5-3t`) lues avec
-// le contexte complet de la vigile : fausses, comme chez DO, chacune tracée (relecture de P13). Second
-// tour : coronationOnMissionSunday (latente) jamais consultée en 2020-2050 ; secretPostcommunionCommemorations
-// consultée les jours de son disagreesOn (vigile de l'Ascension, S. Bernardin ou S. Pascal Baylon à la
+// exception sous les deux politiques, dix sections chacune (aucune pour « Full text » :
+// `added-parts.test.ts`), sans marque `⟦manquant` ; jours où le plan ou la composition consulte
+// `nonRubrica1960Condition` en 2020-2050 : égaux à appliesOn du registre (`measured`, politique de
+// fidélité ; plan seulement, chaque vigile de l'Ascension). Les 10 clés sous « non rubrica 1960 »
+// (missa `Tempora/Pasc5-3`, `Pasc5-3t`) lues avec le contexte complet de la vigile : fausses, comme chez
+// DO, chacune tracée (relecture de P13). Second tour : coronationOnMissionSunday (latente) jamais
+// consultée en 2020-2050 ; secretPostcommunionCommemorations consultée les jours de son disagreesOn (vigile de l'Ascension, S. Bernardin ou S. Pascal Baylon à la
 // collecte, aucune mémoire à la secrète ni à la postcommunion chez DO) ; les quatre 10 mai de DO hors de
 // cette fenêtre (1961, 1972, 2051, 2056 : S. Antonin à la collecte, Ss. Gordien et Épimaque à la
 // secrète et à la postcommunion), sous les deux options.

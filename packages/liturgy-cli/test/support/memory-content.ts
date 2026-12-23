@@ -47,10 +47,18 @@ const FEAST_OF_NOVEMBER: readonly MemoryText[] = [
   { domain: 'missa', file: 'Sancti/11-17', section: 'Introitus', text: 'Textus tertius.' },
 ];
 
-/** Vendredi saint fictif : règle « Full text » (aucune section composée). */
+/** Vendredi saint fictif : règle « Full text » ([Prelude] seule). */
 const FULL_TEXT_DAY: readonly MemoryText[] = [
   { domain: 'missa', file: 'Tempora/Quad6-5', section: 'Rank', text: 'Feria ficta;;Feria major;;7' },
   { domain: 'missa', file: 'Tempora/Quad6-5', section: 'Rule', text: 'Full text' },
+  { domain: 'missa', file: 'Tempora/Quad6-5', section: 'Prelude', text: '!Rubrica ficta\nTextus quartus.' },
+];
+
+/** Dimanche des Rameaux fictif : [Prelude] avant l'Ordo, [Post Missam] après, absente du formulaire. */
+const ADDED_PARTS_DAY: readonly MemoryText[] = [
+  { domain: 'missa', file: 'Tempora/Quad6-0', section: 'Rank', text: 'Dominica ficta;;Semiduplex;;6.9' },
+  { domain: 'missa', file: 'Tempora/Quad6-0', section: 'Rule', text: 'Prelude\nPost Missam' },
+  { domain: 'missa', file: 'Tempora/Quad6-0', section: 'Prelude', text: 'Textus quintus.\n_\n&Gloria' },
 ];
 
 /** Textes de remplissage. */
@@ -58,6 +66,7 @@ export const MEMORY_TEXTS: readonly MemoryText[] = [
   ...FEAST_OF_OCTOBER,
   ...FEAST_OF_NOVEMBER,
   ...FULL_TEXT_DAY,
+  ...ADDED_PARTS_DAY,
 ];
 
 /** Entrées fixes du calendrier fictif. */

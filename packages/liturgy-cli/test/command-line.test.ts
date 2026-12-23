@@ -280,14 +280,79 @@ describe('mass', () => {
     expect(second.stdout).toContain('Messe 2 : Festum fictum alterum (Sancti/11-17)');
   });
 
-  test('« Full text » : aucune section, explication de chaque calcul', () => {
+  test('« Full text » : [Prelude] seule, aucune section de l’Ordo, explication de chaque calcul', () => {
     const result = run('mass', '2026-04-03', '--explain');
-    expect(result.stdout).toContain('  Règle « Full text » : formulaire donné en entier');
-    expect(result.stdout).toContain('Propres de la messe 1 : aucune section (« Full text »).');
+    expect(result.stdout).toContain(
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface,",
+    );
+    expect(result.stdout).toContain(
+      [
+        '',
+        '[Prelude]',
+        'Sources : missa/Tempora/Quad6-5 [Prelude]',
+        '!Rubrica ficta',
+        'Textus quartus.',
+        '',
+        '',
+        '',
+        "Propres de la messe 1 : aucune section de l'Ordo (« Full text »).",
+        '',
+      ].join('\n'),
+    );
+    expect(result.stdout).not.toContain('Parties ajoutées : ');
+    expect(result.stdout).toContain(
+      'Messe 1 : règle « Full text », seule la section [Prelude] de Tempora/Quad6-5 est rendue',
+    );
     expect(result.stdout).toContain('Explication (jour de la messe) :');
     expect(result.stdout).toContain('Explication (messe 1) :');
     expect(result.stdout).toContain('Explication (propres de la messe 1) : aucune étape notée.');
-    expect(result.stdout).toContain('     Règle propre à Divinum Officium. Lignes de DO : `ordo` l. 35-39.');
+    expect(result.stdout).toContain('     Règle propre à Divinum Officium. Lignes de DO : `ordo` l. 35-53.');
+  });
+
+  test('parties ajoutées : [Prelude] avant l’Ordo, [Post Missam] après, absence dite', () => {
+    const result = run('mass', '2026-03-29', '--explain');
+    expect(result.stdout).toContain(
+      "\n  Parties ajoutées : [Prelude] avant l'Ordo ; [Post Missam] après l'Ordo\n  Préface : ",
+    );
+    const titles = [...result.stdout.matchAll(/^\[([\w ]+)\]$/gmu)].map((match) => match[1]);
+    expect(titles).toHaveLength(12);
+    expect([titles[0], titles[1], titles[10], titles[11]]).toEqual([
+      'Prelude',
+      'Introitus',
+      'Postcommunio',
+      'Post Missam',
+    ]);
+    expect(result.stdout).toContain(
+      '\n[Prelude]\nSources : missa/Tempora/Quad6-0 [Prelude]\nTextus quintus.\n_\n&Gloria\n',
+    );
+    expect(result.stdout).toContain(
+      '\n[Post Missam]\nSources : aucune\n⟦manquant Tempora/Quad6-0:Post Missam⟧\n',
+    );
+    expect(result.stdout).toContain('règle « Prelude », section [Prelude] de Tempora/Quad6-0 rendue avant');
+    expect(result.stdout).toContain('règle « Post Missam », section [Post Missam] de Tempora/Quad6-0 rendue');
+  });
+
+  test('parties ajoutées, --structure et --json : sources sans les textes', () => {
+    const structure = run('mass', '2026-03-29', '--structure').stdout;
+    expect(structure).toContain('\n[Prelude]\nSources : missa/Tempora/Quad6-0 [Prelude]\n\n[Introitus]\n');
+    expect(structure).toContain('\n[Post Missam]\nSources : aucune\n');
+    expect(structure).not.toContain('Textus quintus.');
+    expect(structure).not.toContain('⟦manquant Tempora/Quad6-0:Post Missam⟧');
+    const read = (...args: string[]) =>
+      (JSON.parse(run('mass', ...args, '--json').stdout) as { composed: ComposedMass[] }).composed[0]!;
+    const source = { domain: 'missa', file: 'Tempora/Quad6-0', section: 'Prelude', variantCondition: '' };
+    const full = read('2026-03-29');
+    expect(full.prelude).toEqual({
+      section: 'Prelude',
+      text: 'Textus quintus.\n_\n&Gloria\n\n',
+      sources: [source],
+    });
+    expect(full.postMissam?.text).toBe('⟦manquant Tempora/Quad6-0:Post Missam⟧\n');
+    const bare = read('2026-03-29', '--structure');
+    expect(bare.prelude).toEqual({ section: 'Prelude', sources: [source] });
+    expect(bare.postMissam).toEqual({ section: 'Post Missam', sources: [] });
+    const without = read('2026-10-07', '--structure');
+    expect([without.prelude, without.postMissam]).toEqual([null, null]);
   });
 
   test('--json : plan et messes composées ; --structure ôte les textes', () => {

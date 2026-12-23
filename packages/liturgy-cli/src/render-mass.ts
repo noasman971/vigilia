@@ -1,15 +1,19 @@
 /**
  * Rendu en texte de `liturgy-cli mass` : jour de la messe, messes du jour, et pour chaque messe
- * montrée ses clés (formulaire, couleur, Gloria, Credo, préface, canon, mémoires, couronnement,
- * renvoi, dernier Évangile), puis ses propres dans l'ordre de l'Ordo. Les textes sont ceux de la base,
- * jamais réécrits : jetons `$…` et marques `⟦manquant …⟧` montrés tels quels (ADR 0008, section 9).
+ * montrée ses clés (formulaire, couleur, Gloria, Credo, parties ajoutées, préface, canon, mémoires,
+ * couronnement, renvoi, dernier Évangile), puis ses textes : [Prelude] si la règle le demande, les propres
+ * dans l'ordre de l'Ordo, [Post Missam] si la règle le demande. Les textes sont ceux de la base, jamais
+ * réécrits : jetons `$…` et `&…`, lignes « _ » et marques `⟦manquant …⟧` montrés tels quels (ADR 0008,
+ * section 9).
  * `--structure` garde l'en-tête et les sources, sans les textes.
  */
 import type { CalendarData } from '@vigilia/content-reader';
 import {
   describeColorAssignment,
+  type AddedMassPart,
   type AppliedDecision,
   type ComposedMass,
+  type ComposedPart,
   type ComposedSection,
   type EngineSettings,
   type MassPlan,
@@ -58,18 +62,26 @@ function describeCoronation(mass: PlannedMass): string {
     : `dite (nom du pape : ${name.accusative})`;
 }
 
-/** Clés de l'Ordo d'une messe (« Full text » : rien après le Credo). */
+/** Place d'une partie ajoutée par la règle. */
+const PART_PLACES: Readonly<Record<AddedMassPart, string>> = {
+  Prelude: "[Prelude] avant l'Ordo",
+  'Post Missam': "[Post Missam] après l'Ordo",
+};
+
+/** Clés de l'Ordo d'une messe (« Full text » : rien après le Credo, [Prelude] tient lieu de l'Ordo). */
 function describeOrdoKeys(mass: PlannedMass, data: CalendarData, plan: MassPlan): string[] {
   if (mass.isFullText) {
     return [
-      '  Règle « Full text » : formulaire donné en entier ; préface, mémoires, renvoi et dernier Évangile non calculés.',
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
     ];
   }
-  const lines = [
+  const places = mass.addedParts.map((part) => PART_PLACES[part]);
+  const lines = places.length === 0 ? [] : [`  Parties ajoutées : ${places.join(' ; ')}`];
+  lines.push(
     `  Préface : ${mass.preface ?? 'aucune'}. Communicantes : ${mass.communicantes ?? 'aucune'}. Hanc igitur : ${mass.hancIgitur ?? 'ordinaire'}.`,
     `  Mémoires : ${describeCommemorations(mass.commemorations, data, 'missa', plan.date)}`,
     `  Oraison de l'anniversaire du couronnement : ${describeCoronation(mass)}`,
-  ];
+  );
   if (mass.propagation !== null) lines.push(`  Oraison de la Propagation de la foi : ${mass.propagation}`);
   lines.push(`  Renvoi : ${mass.dismissal ?? 'aucun'}. Dernier Évangile : ${mass.lastGospel ?? 'aucun'}.`);
   return lines;
@@ -91,19 +103,23 @@ function formatSource(source: TextSource): string {
   return `${source.domain}/${source.file} [${source.section}]${condition}`;
 }
 
-/** Une section des propres : titre, sources, puis le texte (sauf `--structure`). */
-function renderSection(section: ComposedSection, structure: boolean): string[] {
+/** Une section, ou une partie ajoutée : titre, sources, puis le texte (sauf `--structure`). */
+function renderSection(section: ComposedSection | ComposedPart, structure: boolean): string[] {
   const sources = section.sources.length === 0 ? 'aucune' : section.sources.map(formatSource).join(' ; ');
   const lines = ['', `[${section.section}]`, `Sources : ${sources}`];
   if (!structure) lines.push(section.text);
   return lines;
 }
 
-/** Propres d'une messe. */
+/** Textes d'une messe : [Prelude], sections de l'Ordo, [Post Missam] (parties ajoutées si demandées). */
 function renderPropers(composed: ComposedMass, structure: boolean): string[] {
+  const { massNumber, prelude, sections, postMissam } = composed;
+  const render = (section: ComposedSection | ComposedPart) => renderSection(section, structure);
+  const lines = [prelude === null ? [] : render(prelude), ...sections.map(render)];
   if (composed.isFullText)
-    return ['', `Propres de la messe ${composed.massNumber} : aucune section (« Full text »).`];
-  return composed.sections.flatMap((section) => renderSection(section, structure));
+    lines.push(['', `Propres de la messe ${massNumber} : aucune section de l'Ordo (« Full text »).`]);
+  if (postMissam !== null) lines.push(render(postMissam));
+  return lines.flat();
 }
 
 /** Messe planifiée qui porte ce numéro. */
