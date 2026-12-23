@@ -1,6 +1,7 @@
 # Modèle de données
 
-État : phase 2, lot P06. Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+État : phase 2 finie ; dernier changement au lot P06 (base reconstruite à l'identique au lot P17,
+empreinte `sha256:836bc43e…`). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
 [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
 `temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
 section 4.4).

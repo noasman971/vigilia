@@ -370,6 +370,12 @@ messe (règle `occurrence.office-ranks-for-mass`, section 6.3). `EngineSettings`
 `papalCoronation` (mois, jour ; option `configured` de `papalCoronationAnniversary`), et depuis le
 lot P13 `popeName` et `bishopName` (deux formes chacun, section 6.4).
 
+Précision du lot P17 (23 décembre 2026) : `createLiturgicalEngine` et son mémo par année ne sont **pas
+écrits**. Les appelants (ligne de commande, comparaison, mesure) se servent de
+`computeLiturgicalDay`, `planMass` et `composeMass`. Raison : le mémo devait gagner du temps, et la
+mesure tient dans le budget sans lui (section 11). Un mémo inutile serait un état de plus à garder
+juste. À revoir en phase 3, avec la mesure sur un téléphone.
+
 ### 3.6 Explication
 
 ```ts
@@ -625,7 +631,8 @@ Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-dat
   - ouverture en lecture seule ;
   - contrôle de `PRAGMA user_version` ;
   - adaptateur `SqlRows` sur `node:sqlite` ;
-  - erreurs `ContentDatabaseError` avec un code : `missing`, `wrong-schema-version`, `corrupt`.
+  - erreurs `ContentDatabaseError` avec un code : `missing`, `wrong-schema-version`, `corrupt` ;
+  - une transaction de lecture, de l'ouverture à la fermeture (lot P17, section 11).
 - Deux configurations TypeScript, lancées toutes deux par `typecheck` :
   - `tsconfig.json` (sans types Node) : `src` sauf `src/node`, et `test` (tests sans base, données en
     mémoire) ;
@@ -648,7 +655,8 @@ Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-dat
   - mesures (Windows, Node 22.14.0, base publique) : `readCalendarData` 80 à 95 ms au premier appel,
     60 à 80 ms ensuite ; 3 215 fichiers, 7 779 sections du motif (7 781 variantes, 380 530
     caractères), 36 612 noms de sections. La requête des sections du motif parcourt toute la table
-    (pas d'index sur `section`, environ 35 ms) : levier pour le lot P17 si le téléphone est lent ;
+    (pas d'index sur `section`, environ 35 ms) : levier pour le lot P17 si le téléphone est lent
+    (lot P17 : pas pris, l'instantané se lit une fois par ouverture ; à revoir avec le téléphone) ;
   - « environ 6 146 lignes d'en-tête » (mesure du 4 décembre, requête non gardée) : la base de la
     phase 1 et celle d'après P04 donnent 6 131 variantes de `[Rank]`, `[Rule]`, `[Officium]`, `[Name]`
     pour `Tempora`, `Sancti`, `Commune` sans les propres locaux (283 083 caractères dans la base de la
@@ -2297,8 +2305,8 @@ même compilation), casse des noms de fichiers (Linux la respecte, Windows non),
 - Lot P02 : job écrit (`.github/workflows/ci.yml`). Il ne sauve pas la copie de DO (le job « Contenu »
   le fait) ; il sauve l'oracle aussitôt calculé ; il écrit les empreintes de chaque sortie avec
   `--check`, et, seulement si la comparaison échoue, celles de chaque unité
-  (`oracle-line-fingerprints.json`, 1,6 Mo) et les nombres mesurés. `liturgie:mesurer` viendra avec
-  son lot. Première exécution : **pas testée** (rien n'est poussé depuis cette piste) ; la plateforme
+  (`oracle-line-fingerprints.json`, 1,6 Mo) et les nombres mesurés. `liturgie:mesurer` est venu au lot
+  P17, sur quatre années (`--from 2024 --to 2027`) pour ménager les minutes. Première exécution : **pas testée** (rien n'est poussé depuis cette piste) ; la plateforme
   de référence notée est `win32-x64`.
 - Cache de l'oracle (corrigé après la relecture de P02) : la clé d'Actions ne suivait ni la version
   de Perl ni l'architecture, que compte la clé du manifeste ; après un changement de Perl, la
@@ -2502,6 +2510,26 @@ nommée, le test vérifie aussi l'issue de son réglage courant.
 - Téléphone : phase 3 (AVD `Pixel_9`, puis un vrai téléphone). Rien n'est affirmé avant.
 - Leviers si c'est lent : mémo par année ; index des en-têtes préchargé ; motifs compilés une fois ;
   sections composées à la demande.
+
+Fait au lot P17 (23 décembre 2026 ; tableau et réserves : [calendrier.md](../calendrier.md),
+« Performance » ; outil : `tools/reference/README.md`) :
+
+- Deux séries au chaud. Avec un seul `TextLookup`, les textes d'un jour servent aux suivants, et la
+  médiane dépend de la plage mesurée. Une seconde série relit les textes chaque jour.
+- Résultat sur 2020-2050 (Intel Core i5-12400, Windows, Node 22.14.0), textes relus chaque jour,
+  médiane et 95e centile : 0,7 et 1,6 ms sous Node, 3,3 et 7,5 ms sous `--jitless`. Dans le budget.
+  Départ à froid : 156 et 171 ms, surtout `readCalendarData`. Les maximums (24 à 60 ms) changent de
+  jour d'une mesure à l'autre.
+- Levier pris : une transaction de lecture gardée jusqu'à la fermeture, dans l'adaptateur Node
+  (section 4.3). Hors transaction, SQLite prend et rend un verrou de fichier à chaque requête : 0,3 ms
+  sous Windows. Sur une année seule, la médiane passe de 5,2 ms à 1,7 ms.
+- Leviers laissés : ceux de la liste, et le motif de `finishDayOration` (`src/mass/orations.ts`), qui
+  relit toute l'oraison. Le moteur n'a pas été changé : le budget est tenu, et chaque changement
+  demande une comparaison complète.
+- `node --jitless` n'a pas WebAssembly : Node ne peut pas y retirer les types. La mesure les retire
+  avant, et un chargeur sert ces sources aux deux modes (**vérifié**).
+- `now` est injecté dans `measureEngine` (hôte de la mesure) ; le nom `measureDays` de cette section
+  n'existe pas dans le code.
 
 ## 12. Documentation
 
@@ -2772,6 +2800,13 @@ l'aide de DO et dans le registre) :
   `day` et de `mass` comparés ligne par ligne, sans base (chaque champ à une valeur à lui) et avec la
   base (9 messes, 5 offices, valeurs confrontées à l'oracle) ; blocs des décisions sous chaque état
   d'entrée ; `--db` relatif lu depuis `INIT_CWD` ; mutations du rendu toutes détectées.
+  Lot P17 (23 décembre 2026) : critère de fin (section 8.8) atteint sous Windows : 33 clés actives,
+  soit toutes les clés bloquantes ; passe de fidélité, 3 écarts, tous classés, aucun `vigilia-bug` ;
+  passe des réglages, 2 234 écarts de plus, tous attribués ; `pendingR1` 0 ; 70 tables sur 70 ; 25
+  remplacements sur 25 ; `calendar_entries` égal au calendrier fusionné de DO (script jetable : 280
+  clés, 336 fichiers). Bases reconstruites, mêmes empreintes, 0 `changed` face à P04. Durées sous
+  Node et `--jitless` (section 11). Chaque fichier qui porte l'avis de DO est dans
+  `THIRD_PARTY_LICENSES.md`.
 - **Supposé** :
   - API synchrone d'`expo-sqlite` ;
   - durée de l'oracle sur un exécuteur de CI à 2 cœurs ;
@@ -2789,14 +2824,14 @@ l'aide de DO et dans le registre) :
     exceptions) hors des gagnants de 2020-2050 ; lecture littérale de n. 119b, 122, 123, 128b pour
     l'office des Jeudi et Vendredi saints et de la vigile de la Pentecôte, et pour les parties ;
   - chaque lecture écrite appliquée à titre provisoire, jusqu'à sa validation par le propriétaire.
-- **Non testé** : lots P13 à P16 en CI, donc sous Linux (job « Liturgie » vert à la PR 2, état du lot
+- **Non testé** : lots P13 à P17 en CI, donc sous Linux (job « Liturgie » vert à la PR 2, état du lot
   P12, rapporté, non revérifié : section 8.9) ; port hors des jours de 2020-2050 et des branches
   gardées par les tests sans base (sauf l'oracle de 1960-1985 et 2051-2075, lu à la relecture de P13) ;
   issue des options autres que `do` face à une source extérieure (DO ne les rend pas : seuls nos tests
   les gardent) ; lectures non codées que le registre décrit : jour du renvoi (b) de
   `papalCoronationAnniversary`, forme (b) de `sub-unica` ; messe solennelle (`$solemn`,
   `docs/messe.md`) ; inversions latentes hors 2020-2050, sauf sur
-  les 69 années types du lot P10 ; performance du moteur ; transcription de l'OCC (relecture humaine
+  les 69 années types du lot P10 ; durée du calcul sur un téléphone ; transcription de l'OCC (relecture humaine
   demandée) ; parties de la couleur (non comparées : DO n'en a pas) et processions des litanies
   (n. 130a, non modélisées : `litaniesProcession`, hors phase).
 

@@ -7,7 +7,8 @@ Décision : `docs/decisions/0007-schema-definitif-du-contenu.md`, sections 6 et 
 
 Depuis la phase 2, il produit aussi l'oracle du calendrier et de la messe : ce que Divinum Officium
 calcule, jour par jour (section « Oracle du calendrier et de la messe » plus bas ; ADR 0008,
-section 8). Il compare Vigilia à cet oracle, clé par clé (section « Comparaison liturgique »).
+section 8). Il compare Vigilia à cet oracle, clé par clé (section « Comparaison liturgique »), et mesure
+la durée du calcul d'un jour (section « Mesure de performance »).
 
 ## Commandes (à la racine du dépôt)
 
@@ -20,6 +21,7 @@ section 8). Il compare Vigilia à cet oracle, clé par clé (section « Comparai
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. Options `--reference`, `--candidate`, `--output`. |
 | `npm run liturgie:oracle -- --from 2020 --to 2050 --propers` | Oracle du calendrier et de la messe, jour par jour (section plus bas). Sorties dans `.cache/reference/liturgy/oracle`. |
 | `npm run liturgie:comparer -- --check` | Vigilia face à l'oracle, jour par jour, clé par clé (section « Comparaison liturgique »). Rapports dans `.cache/reference/liturgy`. |
+| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
 
 Codes de sortie : 0 succès ; 1 échec (avec `--check` : écart non classé ou périmé, nombre ou texte
@@ -632,11 +634,68 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   oracle repris du cache (95 sorties), `--check` à 0 en 43 s, nombres attendus inchangés (3 écarts de
   fidélité classés ; 2 237 écarts des réglages, 2 234 hors fidélité, tous attribués).
 
+- Lot P17 (23 décembre 2026, même base, reconstruite) : lecteur Node dans une transaction de lecture ;
+  oracle repris du cache, `--check` à 0 en 21 s, nombres attendus inchangés ; `test:oracle` à 0
+  (8 tests).
+
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),
 `platformDependentDays` vide, donc mêmes empreintes (`--check` les contrôle). **Rapporté** par la
 session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 à
-P16 n'ont pas encore passé la CI.
+P17 n'ont pas encore passé la CI.
+
+## Mesure de performance (`liturgie:mesurer`)
+
+Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe
+(`planMass`), propres de la première messe (`composeMass`), sous les réglages par défaut. ADR 0008,
+section 11 (lot P17). Ni Perl ni oracle : la base suffit.
+
+| Option | Effet |
+|---|---|
+| `--from <année>`, `--to <année>` | Années mesurées (2020 et 2050 par défaut) |
+| `--base <base>` | Base de contenu (`content/build/public.sqlite` par défaut) |
+| `--output <dossier>` | Dossier du rapport (`.cache/reference/liturgy` par défaut) |
+
+Codes de sortie : 0 mesure faite ; 2 mesure impossible (option, base, calcul). Un temps au-dessus du
+budget est écrit, jamais un échec.
+
+### Ce qui est mesuré
+
+- **À froid** : ouverture de la base, `readCalendarData`, premier jour. Un processus neuf par mode.
+- **Au chaud, textes gardés** : les autres jours, avec un seul `TextLookup`, qui garde ses réponses. La
+  durée dépend donc de la plage : plus elle est longue, plus les textes sont déjà lus.
+- **Au chaud, textes relus chaque jour** : un `TextLookup` neuf par jour. Plus près d'une app qui
+  affiche un jour, ici ou là.
+- Médiane, 95e centile (rang le plus proche), maximum ; les cinq jours les plus lents ; lectures par
+  jour (`TextLookup`, requêtes SQL) ; tas après un ramassage de la mémoire, en fin de série.
+- **Deux modes** : Node, budget de 5 ms par jour au chaud ; `node --jitless`, budget de 20 ms. Le second
+  n'a pas de compilation à la volée : il approche un téléphone (**supposé**).
+
+### Code
+
+| Fichier | Rôle |
+|---|---|
+| `src/measure-liturgy.ts` | Commande : lance un processus par mode, écrit le rapport |
+| `src/liturgy/measure-engine.ts` | Mesure pure : horloge injectée, compteurs de lectures, résumés |
+| `src/liturgy/measure-command.ts` | Options, modes et budgets, lignes affichées |
+| `src/liturgy/measure-worker.ts` | Processus mesuré : base, moteur, résultat en JSON |
+| `src/liturgy/stripped-sources.ts`, `stripped-sources-loader.mjs` | Sources sans types, et le chargeur qui les sert |
+
+`--jitless` ôte aussi WebAssembly, dont Node 22 se sert pour retirer les types (« WebAssembly is not
+defined », **vérifié**). Les types sont donc retirés avant, dans le processus normal, et le chargeur
+sert ces sources aux deux modes : ils exécutent le même code. Rien n'est écrit dans le dépôt : le
+fichier des sources est temporaire, et ôté à la fin.
+
+### Résultats
+
+Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026). Une mesure complète
+prend environ 2 min ; la lancer sur un poste au repos.
+
+En CI, dernière étape du job « Liturgie » : quatre années (2024-2027), pour ménager les minutes. Pas
+encore passée sous Linux.
+
+Levier connu, non pris : `finishDayOration` (`liturgy-engine/src/mass/orations.ts`), dont un motif
+relit toute l'oraison ; environ 18 % du temps sous `--jitless` avant la transaction de lecture.
 
 ## Licences
 

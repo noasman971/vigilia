@@ -15,8 +15,9 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 2 : moteur du calendrier et messe en ligne de commande** (en cours). Phase 0, fondations, et
-phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
+**Phase 2, moteur du calendrier et messe en ligne de commande : finie** (lots P00 à P17, 23 décembre
+2026 ; tag `phase-2` après le merge de sa dernière pull request). Phase 0, fondations, et phase 1,
+contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phase 3, l'app.
 
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 661 textes, 336 fêtes fixes
   de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
@@ -24,7 +25,8 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
 - Le contenu qui n'est pas du latin de 1962 (notes en anglais, ordinaire de la messe de 1970, autres
   rites) est écarté par des règles nommées, et un contrôle de langue le surveille.
 - Fidélité à Divinum Officium mesurée en une commande : 36 036 sections identiques sur 36 039
-  comparables, 3 écarts classés. Les 466 sections qui dépendent du jour ne sont pas encore comparées.
+  comparables, 3 écarts classés. Les 466 sections qui dépendent du jour n'entrent pas dans cette
+  mesure ; celles que lisent les propres de la messe sont comparées jour par jour (ligne suivante).
   Voir [docs/fidelite.md](docs/fidelite.md).
 - Oracle du calendrier et de la messe (`npm run liturgie:oracle`) : le moteur Perl de Divinum Officium,
   jour par jour, de 2020 à 2050 (11 323 jours, 11 592 messes), et l'outil qui y compare Vigilia
@@ -41,7 +43,12 @@ phase 1, contenu latin et droits : terminées (tags `phase-0` et `phase-1`).
   [docs/validation-des-rubriques.md](docs/validation-des-rubriques.md).
 - Ligne de commande (`@vigilia/liturgy-cli`, lot P16) : `day <AAAA-MM-JJ> [--explain]` et
   `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte.
-- Reste de la phase 2 : mesure de performance, documentation finale (lot P17).
+- Performance (`npm run liturgie:mesurer`, lot P17) : un jour (office, plan et propres de la messe)
+  prend 0,5 à 0,7 ms de médiane sur le poste de développement, environ 3 ms sans compilation à la
+  volée. Sur un téléphone : pas encore mesuré (phase 3). Voir [docs/calendrier.md](docs/calendrier.md),
+  « Performance ».
+- Reste au propriétaire : répondre, point par point, aux questions de rubriques du dossier de
+  validation. Le code n'attend pas ces réponses : chacune change un réglage.
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
@@ -86,6 +93,7 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
 | `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
+| `npm run liturgie:mesurer` | Mesure la durée du calcul d'un jour, sous Node et sans compilation à la volée |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : clés de l'Ordo, propres et leurs sources (base exigée) |
@@ -102,7 +110,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
 | `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`) ; tests du moteur avec la base |
-| `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression |
+| `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure de performance |
 | `apps/mobile` | App Expo |
 | `apps/website` | Site Astro (phase 11) |
 | `content/sources` | Fiches de droits des sources, manifeste des actifs (`assets.json`) |

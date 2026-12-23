@@ -4,7 +4,10 @@
 formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraison du
 couronnement, mémoires (lot P11), couleur (lot P14 ; [calendrier.md](calendrier.md), « Couleur
 liturgique »). **Propres composés (lot P13, 11 décembre 2026)** : dix sections, textes de la base
-assemblés comme DO (section « Composition des propres »). Conception :
+assemblés comme DO (section « Composition des propres »). **Phase 2 finie (lot P17, 23 décembre
+2026)** : options et dossier du propriétaire (lot P15), commande `mass` (lot P16), durées
+([calendrier.md](calendrier.md), « Performance »). Hors de la phase : le canon et l'ordinaire à
+l'écran (phase 3), la messe solennelle. Conception :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
 3.5, 6.2 et 6.3. Calendrier, occurrence et mémoires : [calendrier.md](calendrier.md).
 
@@ -410,7 +413,8 @@ des réglages : plan de la messe 968 écarts (gagnant de l'office compris ; ci-d
 1 033, soit 2 001, tous attribués ; avec la couleur (`horas.color` 170, `missa.color` 66, dont les 3
 écarts de fidélité du 3 février, classés), 2 237 en tout, dont 2 234 hors fidélité, tous attribués
 (`docs/fidelite.md`, « Comparaison liturgique », entrée de la fusion). Passe de fidélité : 0 écart
-sur les clés de la messe hors de la couleur. **Vérifié** (relecture de la fusion).
+sur les clés de la messe hors de la couleur. **Vérifié** (relecture de la fusion). Mêmes nombres au
+lot P17 (23 décembre 2026) : **vérifié**.
 
 `npm run liturgie:comparer -- --check` (10 décembre 2026 ; relecture de P12, 11 décembre 2026) :
 

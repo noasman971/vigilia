@@ -7,13 +7,34 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe (en cours ; lots P00 à P16). Décision : ADR 0008. Registre des
-décisions de rubriques : `docs/decisions-rubriques.md`.
+Phase 2 : calendrier de 1960 et messe en ligne de commande (finie ; lots P00 à P17, du 4 au 23 décembre
+2026 ; tag `phase-2` après le merge de la PR 3). Décision : ADR 0008. Registre des décisions de
+rubriques : `docs/decisions-rubriques.md`.
+
+### En bref
+
+- **Le moteur** (`@vigilia/liturgy-engine`) calcule, pour un jour de 1583 à 4099 : temps et semaine,
+  fête, classe, couleur, transferts, commémoraisons de Laudes, et chaque messe avec ses clés (Gloria,
+  Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres et l'explication de
+  chaque choix. TypeScript pur, sans I/O.
+- **La fidélité** : face au moteur Perl de Divinum Officium, sur 2020-2050 (11 323 jours, 11 592
+  messes, 33 clés), 3 écarts, tous dus à une coquille d'un titre de Divinum Officium. Sous les réglages
+  par défaut, 2 234 écarts de plus, chacun attribué à une décision de rubriques nommée.
+- **Les rubriques** : 62 questions au registre, 29 lectures provisoires et 33 questions ouvertes. Aucune
+  n'est tranchée : le propriétaire répond point par point
+  (`docs/validation-des-rubriques.md`).
+- **La ligne de commande** : `liturgy-cli day` et `mass`, avec l'explication et les décisions ouvertes.
+- **La vitesse** : 0,7 ms par jour (médiane) sur le poste de développement, 3,3 ms sans compilation à la
+  volée. Pas encore mesurée sur un téléphone.
+- **Pas dans cette phase** : l'office (phase 5), l'app (phase 3), le français (phase 7), les propres
+  locaux, le jeûne et l'abstinence (phase 4, source à fournir).
+
+Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de son lot.
 
 ### Ajouté
 
-- ADR 0008 (moteur du calendrier et de la messe), `docs/calendrier.md`, registre des 54 décisions de
-  rubriques (`docs/decisions-rubriques.md`). Politique de rubriques A du propriétaire : le Code des
+- ADR 0008 (moteur du calendrier et de la messe), `docs/calendrier.md`, registre des décisions de
+  rubriques (`docs/decisions-rubriques.md` ; 54 entrées au lot P00, 62 à la fin). Politique de rubriques A du propriétaire : le Code des
   rubriques prime là où il est explicite (réglage provisoire, à valider point par point), Divinum
   Officium ailleurs.
 - Oracle du calendrier et de la messe, `npm run liturgie:oracle` (`tools/reference`) :
@@ -30,10 +51,10 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   classement exact (`tools/reference/liturgy-classifications.json`) ; nombres attendus et empreintes
   de l'oracle (`tools/reference/liturgy-expected-counts.json`) ; garde « base au schéma 1 »
   (`pendingR1`) ; contrôle de l'oracle (Laudes = messe 1 sur 11 273 jours) ; options `--check`,
-  `--update-expected-counts`, `--policy`, `--decision id=option`. Le côté Vigilia ne rend encore
-  aucune clé.
+  `--update-expected-counts`, `--policy`, `--decision id=option`. Chaque lot du moteur y active ses
+  clés : aucune au lot P02, 33 à la fin.
 - CI : job « Liturgie » (oracle 2020-2050 en cache d'Actions, jamais en artefact ; comparaison
-  `--check`). Première exécution pas encore faite.
+  `--check`).
 - Contrat entre le moteur et les données : types de `content-schema/src/engine-data.ts`
   (`CalendarData`, `TextLookup`…) ; `content-reader` : `readCalendarData`, `createTextLookup`,
   versions en mémoire, `ContentDatabaseError` ; adaptateur Node `@vigilia/content-reader/node`
@@ -47,8 +68,8 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   entrées de `docs/decisions-rubriques.md`, transcrites et vérifiées champ par champ par un méta-test ;
   politiques `current`, `divinum-officium`, `written-rubrics` et options imposées ; point de décision
   `applyDecision` ; explication (`recordStep`, catalogue des règles de l'occurrence et de la
-  préséance). Aucun point de décision n'est encore branché : les 43 entrées de la phase 2 attendent
-  dans `DECISION_POINTS_PENDING`. La comparaison lit le registre : catégorie de l'écart attribué
+  préséance). Au lot P08, les 43 entrées de la phase 2 attendaient leur point de décision dans
+  `DECISION_POINTS_PENDING`, vide depuis la fusion de P13 et P14. La comparaison lit le registre : catégorie de l'écart attribué
   (`owner-decision`, `documented-choice`), décisions non mesurées, jours de `disagreesOn`, décisions
   inconnues ; `--decision` refuse une décision sans point de décision. Carnet de l'explication opaque
   (`listRecordedSteps`, `listAppliedDecisions`) : une trace de décision ne vient que
@@ -234,9 +255,19 @@ décisions de rubriques : `docs/decisions-rubriques.md`.
   décisions de rubriques encore ouvertes montrées, structure sans les textes ; codes de sortie 0 à 3
   (3 : base indisponible). Cas limites de l'ADR 0008, section 10.3, testés face aux valeurs de DO
   (301 cas, 300 jours), chaque jour de 2026 sans erreur, fuseaux horaires.
+- Mesure de performance, `npm run liturgie:mesurer` (lot P17, ADR 0008, section 11) : durée du calcul
+  d'un jour à froid et au chaud (médiane, 95e centile, maximum), lectures par jour et mémoire, sous
+  Node et `node --jitless` ; rapport `.cache/reference/liturgy/performance.json`, sans texte. Un temps
+  ne fait jamais échouer. Dernière étape du job « Liturgie », sur quatre années. Résultats :
+  `docs/calendrier.md`, « Performance ».
 
 ### Modifié
 
+- `openContentDatabase` (`@vigilia/content-reader/node`) garde une transaction de lecture jusqu'à la
+  fermeture (lot P17) : 0,01 à 0,04 ms par requête au lieu de 0,3 sous Windows. Un autre programme ne
+  peut pas écrire dans la base avant la fermeture.
+- `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) ne sont pas écrits : le budget
+  de durée est tenu sans eux (lot P17).
 - Substitutions des renvois à la façon de Perl (`parseInclusion`, `substituteLikePerl`,
   `translatePerlPattern`, `selectLines`…) déplacées de `content-builder` dans le moteur
   (`liturgy-engine/src/text/perl-substitution.ts`), sans changement de la base.

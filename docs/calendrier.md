@@ -1,7 +1,7 @@
 # Calendrier liturgique
 
-État : **conception faite, ADR 0008 ; codés, section « Règles écrites » : dates (lot P07),
-transferts, temporal et sanctoral (lot P09), occurrence, préséance et classe (lot P10),
+État : **phase 2 finie (lot P17, 23 décembre 2026) ; codés, section « Règles écrites » : dates
+(lot P07), transferts, temporal et sanctoral (lot P09), occurrence, préséance et classe (lot P10),
 commémoraisons (lot P11), couleur (lot P14). À venir : concurrence et reste du calendrier pour
 l'office (phase 5), jeûne et abstinence (phase 4, source à fournir), propres locaux (phase à
 fixer).** Règles de la messe : [messe.md](messe.md) (lots P12 et P13). La conception du moteur
@@ -14,8 +14,7 @@ base : les transferts sont des règles du moteur (lot P09), confrontées aux 70 
 
 Règle de travail : chaque règle est écrite ici **avec sa référence** avant d'être codée. Une question de
 rubriques n'est jamais tranchée seule : on cite la règle et on demande au propriétaire.
-Chaque lot de la phase 2 écrit ses règles avant son code (section « Règles écrites » ; lot P07 : dates ;
-lot P09 : temps, en-têtes, transferts, temporal, sanctoral).
+Chaque lot de la phase 2 a écrit ses règles avant son code (section « Règles écrites »).
 Ce document liste aussi ce qu'il reste à écrire, où le lire, et les décisions de rubriques, avec leur
 réglage courant. Le détail de chaque décision est dans [decisions-rubriques.md](decisions-rubriques.md).
 
@@ -103,8 +102,9 @@ technique déléguée) :
 
 ## Plan des règles à écrire
 
-Chaque ligne deviendra une section de ce document : énoncé, référence, cas limites, tests. Elle est
-écrite par le lot de la phase 2 qui code la règle, **avant** le code (ADR 0008, section 13).
+Chaque ligne a, ou aura, sa section dans ce document ou dans [messe.md](messe.md) : énoncé, référence,
+cas limites, tests. Elle est écrite par le lot qui code la règle, **avant** le code (ADR 0008,
+section 13). Les lignes de la phase 2 sont écrites et codées ; restent celles des phases 4 et 5.
 La colonne « Référence » donne les numéros de la traduction anglaise, **à vérifier** sur l'édition
 latine quand le propriétaire l'aura désignée (Q-E1).
 
@@ -1251,7 +1251,10 @@ Pâques précoce et tardive, année bissextile, Annonciation en Semaine sainte, 
 Christ-Roi, Triduum. Dates exactes de 2020-2050 : ADR 0008, section 10.3 (dont : un 1er mai un dimanche
 garde S. Joseph artisan, sans transfert).
 
-## Vérification prévue
+## Vérification
+
+Faite en phase 2, sauf ce qui est dit d'une autre phase. Résultats : [fidelite.md](fidelite.md),
+« Comparaison liturgique ».
 
 - Comparaison automatique avec Divinum Officium « Rubrics 1960 », jour par jour, de **2020 à 2050**
   (ADR 0008, section 8) : oracle Perl, comparateur, nombres attendus, job de CI « Liturgie ».
@@ -1262,9 +1265,47 @@ garde S. Joseph artisan, sans transfert).
   dû à une décision du registre est attribué automatiquement à cette décision, et compté. On ne modifie
   pas un test pour le faire passer.
 - Critère : aucun écart inexpliqué sur la fête, la classe et les commémoraisons de 2020 à 2050 ; propres
-  latins identiques, sauf écarts documentés.
-- Performance : une journée en moins de 50 ms sur un téléphone milieu de gamme (indicatif, chiffres réels
-  à rapporter). Mesure sous Node en phase 2 (ADR 0008, section 11), résumé ici ; téléphone en phase 3.
+  latins identiques, sauf écarts documentés. **Atteint** (23 décembre 2026) : sous
+  `divinum-officium`, 3 écarts, tous classés (couleur de la messe du 3 février 2020, 2025, 2031 :
+  coquille d'un titre de DO) ; sous `current`, 2 234 écarts de plus, chacun attribué à une décision
+  du registre. Ces lectures attendent la validation du propriétaire.
+
+## Performance
+
+But de la spécification : une journée en moins de 50 ms sur un téléphone milieu de gamme (indicatif,
+chiffres réels à rapporter). La phase 2 mesure sous Node (ADR 0008, section 11) ; le téléphone vient
+en phase 3. Aucun temps ne fait échouer un test ni la CI.
+
+`npm run liturgie:mesurer`, 23 décembre 2026 : Intel Core i5-12400, Windows (`win32-x64`), Node 22.14.0,
+base publique, réglages par défaut (`current`), 2020-2050 (11 323 jours). Un jour : office
+(`computeLiturgicalDay`), plan de la messe (`planMass`), propres de la première messe
+(`composeMass`). Durées en millisecondes.
+
+| Mesure | Node | `node --jitless` |
+|---|---|---|
+| À froid : ouvrir la base, lire le calendrier, calculer le premier jour | 156 (2, 132, 23) | 171 (2, 149, 20) |
+| Au chaud, textes relus chaque jour : médiane, 95e centile, maximum | 0,7 ; 1,6 ; 43,8 | 3,3 ; 7,5 ; 32,4 |
+| dont office, plan, propres (médianes) | 0,1 ; 0,2 ; 0,4 | 0,4 ; 0,7 ; 2,0 |
+| Au chaud, textes gardés d'un jour à l'autre : médiane, 95e centile, maximum | 0,5 ; 1,3 ; 24,4 | 3,1 ; 8,8 ; 59,7 |
+| Mémoire (tas) en fin de série | 28 Mo | 25 Mo |
+| Budget par jour, au chaud | 5 | 20 |
+
+Lectures par jour (médiane, 95e centile, maximum) : 72, 159 et 234 appels à `TextLookup` ; 28, 48 et
+69 requêtes SQL quand les textes sont relus.
+
+- La médiane et le 95e centile tiennent dans le budget sous les deux modes. Le maximum, non.
+- Les maximums ne désignent pas un jour lent : d'une mesure à l'autre, les jours changent. Le bruit
+  du poste et le ramassage de la mémoire en seraient la cause (**supposé**).
+- Une mesure bouge d'une fois à l'autre. Une première, le même jour : 1,0 et 3,5 ms sous Node, 3,2 et
+  6,5 ms sous `--jitless` (textes relus ; médiane et 95e centile). Sur 2024-2027 seulement : 1,3 et
+  5,7 ms sous Node (textes gardés), au-dessus du budget au 95e centile. Moins de textes y sont déjà
+  lus, et le code est compilé depuis moins longtemps (**supposé**).
+- `--jitless` ôte la compilation à la volée. Il approche un téléphone : **supposé**, le rapport avec
+  Hermes est inconnu. Sur un téléphone : **non testé**.
+- L'essentiel du départ à froid est la lecture du calendrier (`readCalendarData`), une fois par
+  ouverture.
+- La base est lue dans une transaction gardée ouverte : sans elle, chaque requête coûtait 0,3 ms sous
+  Windows, et la médiane d'une année mesurée seule était de 5,2 ms (1,7 ms depuis).
 
 ## Questions ouvertes
 

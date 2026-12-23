@@ -549,6 +549,38 @@ propres. Deux passes : **fidélité** (politique
 **réglages** (politique `current` : chaque écart propre à cette passe est attribué à une décision du
 registre).
 
+### État final de la phase 2 (lot P17, 23 décembre 2026)
+
+`npm run liturgie:comparer -- --check` rend 0, sur la base publique reconstruite (`836bc43e…`) et
+l'oracle repris du cache (**vérifié**, `win32-x64`) :
+
+| Mesure | Résultat |
+|---|---|
+| Étendue | 2020-2050 : 11 323 jours, 11 592 messes, 162 288 sections des propres |
+| Clés comparées | 33, soit toutes les clés bloquantes (`rank` et `title` restent informatives) |
+| Passe de fidélité (`divinum-officium`) | 3 écarts, tous classés ; 0 non classé ; 0 `vigilia-bug` |
+| Passe des réglages (`current`) | 2 237 écarts : les 3 précédents et 2 234 autres, tous attribués à une décision du registre |
+| Sections des propres aux lignes vides près | 273 (`Lectio` 103, `Evangelium` 168, `Postcommunio` 2) |
+| Garde « base au schéma 1 » (`pendingR1`) | 0 |
+| Tables de transfert de 1960 | 70 sur 70 reproduites par les règles |
+| Remplacements du temporal | 25 en base, 25 lus par l'oracle, 25 identiques |
+| Fêtes fixes (`calendar_entries`) | égales au calendrier fusionné de DO (`get_from_directorium`, script jetable, 23 décembre 2026) : 280 clés, 336 fichiers, dans le même ordre |
+| Contrôle de l'oracle, Laudes = messe 1 | 11 273 jours |
+| Jours dépendant de la plateforme | aucun noté (`platformDependentDays` vide) |
+
+- Écarts classés : `missa.color` des 3 février 2020, 2025 et 2031, `divinum-officium-bug`. Le titre de
+  `missa/Latin/Tempora/Epi4-1.txt` porte la coquille « Epiiphaniam » : DO n'y reconnaît pas le temps et
+  rend blanc ; le moteur rend vert.
+- Écarts des réglages : effet voulu de la politique du propriétaire (A). Chaque lecture est
+  provisoire, à valider : [validation-des-rubriques.md](validation-des-rubriques.md).
+- Avertissement attendu : `firstClassFeastOnSundayPreface`, 4 jours de plus sous `current` (lot P12).
+- Inversions latentes : sans effet (plus bas).
+- Textes de la base : mesure du lot P04 inchangée (36 036 identiques sur 36 039 comparables, 3 écarts
+  `vigilia-bug` classés) ; non-régression face aux copies de P04 : 0 `changed`, base publique et privée.
+- Sous Linux : les lots P13 à P17 n'ont pas encore passé la CI (**non testé**).
+
+### Journal des lots
+
 État au lot P02 (10 décembre 2026) :
 
 - Aucune clé comparée : le moteur ne calcule encore rien (`comparedKeys` vide). Chaque lot du moteur
@@ -567,7 +599,7 @@ registre).
 - Plateformes : nombres et empreintes mesurés sous Windows. Sous Linux (CI, job « Liturgie ») : vert
   à la PR 2 (`noasman971/vigilia#4`, état du lot P12), mêmes nombres (0 écart de fidélité, 968 écarts
   des réglages, tous attribués), donc mêmes empreintes (`--check` les contrôle) ; **rapporté** par la
-  session du merge, non revérifié ici (hors ligne ; `gh pr checks 4`). Lots P13 à P16 : pas encore
+  session du merge, non revérifié ici (hors ligne ; `gh pr checks 4`). Lots P13 à P17 : pas encore
   passés en CI. Jours dépendant de la plateforme : aucun noté (`platformDependentDays` vide). S'il en
   vient, chacun est expliqué ici.
 - Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
@@ -680,6 +712,9 @@ registre).
   calcul (moteur, comparateur des deux passes). Même base (`836bc43e…`), même oracle (cache), mêmes
   nombres : fidélité 3 écarts classés, réglages 2 237 écarts, dont 2 234 hors fidélité, tous
   attribués ; `--check` à 0 (**vérifié**).
+- Lot P17 (23 décembre 2026) : aucun changement du calcul ; le lecteur Node garde une transaction de
+  lecture. Bases reconstruites, mêmes empreintes ; mêmes nombres ; `--check` à 0 en 21 s, `test:oracle`
+  à 0 (**vérifié**).
 
 ### Inversions latentes sans effet (lot P10)
 
@@ -715,9 +750,9 @@ point de départ. L'outil les remplace.
 
 ## À venir
 
-- Phase 2 : calendrier et messe comparés jour par jour de **2020 à 2050** (voir [calendrier.md](calendrier.md)) :
-  33 clés actives depuis la fusion des lots P13 et P14 (section « Comparaison liturgique ») ;
-  rapports d'impact de chaque option au lot P15 (`docs/validation-des-rubriques.md`).
+- Rubriques : réponses du propriétaire, point par point. Chacune déplace des écarts attribués ;
+  procédure au registre, « Modifier ce registre ».
+- Office (phase 5) : Vêpres, Complies, autres heures, concurrence ; l'oracle ne calcule que Laudes.
 - Renvois gardés (variante, conditions, commun pascal, repli entre domaines, renvois de domaine,
   lignes échappées « ~ », renvois relatifs après une condition) : appliqués pour la messe et comparés
   avec un jour donné (lot P13, propres) ; pour l'office, avec `getrefs` selon l'heure : phase 5.

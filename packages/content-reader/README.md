@@ -9,6 +9,7 @@ SQL directement.
 |---|---|
 | 1 | Types et interface asynchrone `ContentReader` (pour l'interface de l'app), sans implémentation |
 | 2 (lot P05) | Lecture **synchrone** pour le moteur : `readCalendarData`, `createTextLookup`, versions en mémoire ; adaptateur `node:sqlite` dans le sous-chemin `@vigilia/content-reader/node` |
+| 2 (lot P17) | L'adaptateur Node garde une transaction de lecture de l'ouverture à la fermeture |
 | 3 | Adaptateur `expo-sqlite` (base préremplie, lecture seule, empreinte contrôlée) ; implémentation de `ContentReader` |
 
 Contrat : [ADR 0008](../../docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 4.2 et
@@ -51,6 +52,12 @@ Règles :
 fois. Erreurs : `missing` (fichier absent), `wrong-schema-version` (version hors de
 `acceptedSchemaVersions`, par défaut la version courante), `corrupt` (fichier illisible, ou table
 `metadata`, `texts` ou `calendar_entries` absente).
+
+La base reste dans une **transaction de lecture** jusqu'à `close()` (lot P17). Sans elle, SQLite prend
+et rend son verrou de fichier à chaque requête : 0,3 ms par requête mesurés sous Windows, 0,01 à
+0,04 ms avec elle. Un autre programme ne peut donc pas écrire dans le fichier avant la fermeture :
+sans gêne, une base de contenu n'est jamais modifiée, mais reconstruite. Fermer la base avant de la
+reconstruire. L'adaptateur de l'app devra faire de même (phase 3 ; effet sur un téléphone **supposé**).
 
 L'app n'importe jamais ce sous-chemin. ESLint y refuse les modules de Node partout ailleurs dans `src`.
 

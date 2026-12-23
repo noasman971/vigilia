@@ -51,6 +51,7 @@ repartir du lockfile exact.
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers`, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
 | `npm run liturgie:comparer` | Compare Vigilia à l'oracle, jour par jour de 2020 à 2050, clé par clé, en deux passes (fidélité, réglages) ; rapports dans `.cache/reference/liturgy/` ; `-- --check` en CI (classements de `tools/reference/liturgy-classifications.json`, nombres et empreintes de `tools/reference/liturgy-expected-counts.json`) ; `-- --update-expected-counts`, `--policy`, `--decision id=option` ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | **oui** (et l'oracle) |
+| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur, à froid et au chaud, sous Node et `node --jitless` (2020-2050 par défaut ; `-- --from`, `--to`, `--base`, `--output`) ; rapport `.cache/reference/liturgy/performance.json`, sans texte ; code 0, ou 2 si la mesure est impossible ; un temps ne fait jamais échouer | non | **oui** |
 | `npm run test:oracle` | Tests de l'oracle sur quelques dates, et des deux lectures de `Tabulae/Tempora/Generale.txt` face à `load_tempora` (Perl et copie de Divinum Officium exigés) | non | non |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur : temporal, office, classe, couleur, mémoires de Laudes, décisions de rubriques encore ouvertes ce jour-là ; `--json`, `--policy`, `--rubric <id>=<option>`, `--db <chemin>` ; codes de sortie 0 à 3 ; détail : [packages/liturgy-cli/README.md](../packages/liturgy-cli/README.md) | non | **oui** |
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : messes, clés de l'Ordo, propres avec leurs sources et leurs textes ; `--mass-number <n>`, `--structure` (sans les textes), et les options de `day` | non | **oui** |
@@ -64,7 +65,9 @@ les prend pour lui.
 
 **Fin de phase** : `typecheck`, `lint`, `format:check`, `test` et `verifier-droits` passent. Pour une
 phase qui touche au contenu, aussi `npm run contenu`, `test:contenu`, `contenu:comparer` et
-`contenu:non-regression` (référence : la base d'avant le changement).
+`contenu:non-regression` (référence : la base d'avant le changement). Pour une phase qui touche au
+moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --propers`, puis
+`liturgie:comparer -- --check` ; `liturgie:mesurer` si le calcul d'un jour a changé (poste au repos).
 
 ## Git
 

@@ -189,5 +189,6 @@ propriétaire n'y demande donc rien (registre, « Modifier ce registre »).
   couronnement (`papalCoronation`) : ni le plan ni l'ADR ne les demandent. Sans eux, l'oraison du
   couronnement dit « N. ». Les réglages existent dans le moteur (`EngineSettings`).
 - `createLiturgicalEngine` (ADR 0008, section 3.5) n'est pas écrit : la ligne de commande appelle
-  `computeLiturgicalDay`, `planMass` et `composeMass`.
+  `computeLiturgicalDay`, `planMass` et `composeMass`. La mesure du lot P17 ne le rend pas
+  nécessaire ; à revoir avec l'app (phase 3).
 - Les titres viennent de `[Rank]` (ou `[Officium]`) du fichier gagnant, en latin, sans traduction.
