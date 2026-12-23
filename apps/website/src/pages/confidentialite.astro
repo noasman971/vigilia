@@ -1,5 +1,6 @@
 ---
-// Texte tiré de docs/vie-privee.md. Les deux changent ensemble.
+// Texte tiré de docs/vie-privee.md. Les deux changent ensemble. Un écart, signalé au propriétaire : le
+// serveur de la carte connaît la zone affichée, ce que le document ne dit pas encore.
 import ToProvide from '../components/ToProvide.astro';
 import TextPage from '../layouts/TextPage.astro';
 
@@ -22,7 +23,7 @@ const plannedData = [
   ],
   [
     'Localisation (carte des messes)',
-    'Facultative, demandée au moment utile. Jamais gardée, ni envoyée par l’application à un service.',
+    'Facultative, demandée au moment utile. Jamais gardée. Pour afficher la carte, l’application demandera à un serveur les images de la zone affichée : ce serveur connaîtra donc cette zone.',
   ],
   [
     'Sauvegarde',

@@ -37,7 +37,8 @@ Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website --
 
 ## Les pages de texte
 
-- **Confidentialité** : brouillon tiré de `docs/vie-privee.md`. Les deux changent ensemble.
+- **Confidentialité** : brouillon tiré de `docs/vie-privee.md`. Les deux changent ensemble. Un écart connu : la
+  page dit que le serveur de la carte des messes connaît la zone affichée ; le document est à préciser.
 - **Crédits et licences** : le lien, la licence et le commit de Divinum Officium sont lus dans
   `content/sources/do-latin.json` et `packages/content-builder/divinum-officium.json`. Un test compare
   l'avis de licence à `docs/sources-et-droits.md`.

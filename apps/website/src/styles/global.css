@@ -179,6 +179,10 @@ html:not(.js) .needs-js,
     inset 0 0 0 4px var(--c),
     inset 0 0 0 5px var(--l);
 }
+.day .facts {
+  /* Si la ligne se coupe, la couleur ne reste pas seule */
+  text-wrap: balance;
+}
 .day .facts b {
   font-weight: 400;
   color: var(--a);
@@ -714,6 +718,10 @@ footer {
   }
   .chosen .day {
     min-height: 0;
+  }
+  .chosen .facts {
+    /* Sous la lettrine, même quand le titre est court */
+    clear: left;
   }
   .month-nav {
     gap: 0.25rem;
