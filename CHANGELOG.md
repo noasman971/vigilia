@@ -323,6 +323,13 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 
 ### Corrigé
 
+- Gloria et Credo d'une messe « Full text » (vendredi et samedi saints, 62 messes en 2020-2050) : `mass` disait
+  « Gloria : non », et `--explain` « Gloria omis », même à la Vigile pascale, où le Code le prescrit (CR
+  n. 431c) et où le texte de `[Prelude]` le contient. Divinum Officium calcule cette réponse, puis la jette
+  avec l'Ordo. `PlannedMass.gloria` et `credo` valent maintenant `null` (« rien n'en est dit »), comme
+  `coronation` et la préface, sans étape ni décision ; la commande dit que le Gloria et le Credo, s'il y en a,
+  sont dans `[Prelude]`. Oracle : `null` aussi, recalculé ; seules ces deux clés changent, sur ces 62 messes.
+  Aucun texte rendu ne change.
 - Second tour de la relecture des parties ajoutées : la documentation dit que Divinum Officium change
   l'orthographe latine à l'affichage (« i » pour « j », « Per eúndem » pour « Per eúmdem » en 1960) et que
   Vigilia garde celle de la base (`docs/messe.md`, « Orthographe » ; question au propriétaire, phase 3) ;

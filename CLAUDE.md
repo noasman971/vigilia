@@ -207,6 +207,10 @@ ligne) ; à confirmer par `gh pr checks 2`.
   attribués ; impact des 35 options remesuré (3 lignes changées). Règles : `docs/messe.md`, « Parties
   ajoutées avant et après la messe ». Relu en deux tours et corrigé le même jour ; second tour :
   documentation et un test (rang bloquant), aucun changement du moteur.
+- Gloria et Credo d'une messe « Full text » corrigés le 23 décembre 2026 : `mass` disait « Gloria : non »
+  le Samedi saint (31 jours), contre CR n. 431c et contre le texte de `[Prelude]`. `gloria`, `credo` et
+  `coronation` valent `null` dans le plan, sans étape ni décision ; `gloria` et `credo` aussi dans l'oracle,
+  recalculé : 62 messes changées, ces deux clés seulement ; nombres attendus : 31 empreintes, aucun compte.
 - Copies de travail des pistes : `oracle` et `dates` n'existent plus ; `propres`, `couleur`, `options`
   et `cli` (`D:/vigilia-wt/`) se retirent après le merge de la PR 3 (`git worktree remove`). Les six
   branches `feature/phase-2-piste-…` sont gardées. État réel : `git worktree list`.
@@ -547,6 +551,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   côtés n'ont rien. Les dix sections des 62 messes « Full text » (620 unités) ont caché que le moteur ne
   rendait pas leur texte. Avant de conclure sur un jour, vérifier qu'une clé y porte une valeur
   (`docs/fidelite.md`, « État final »).
+- **Une valeur que DO calcule sans la montrer** : 0 écart ne la rend pas juste. Messe « Full text » : DO
+  évalue Gloria et Credo, puis `ordo` jette la réponse ; l'oracle la rendait, le moteur la suivait, et la
+  CLI l'affirmait. Avant d'ajouter une clé à l'oracle, vérifier que DO affiche ce qu'elle dit.
 - **Rendu de la CLI** : un champ nouveau de `day` ou de `mass` entre dans `render-headers.test.ts` (une
   valeur différente par champ) et dans les en-têtes de `test-content/command-line.test.ts` (valeurs
   lues dans l'oracle).
