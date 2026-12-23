@@ -8,16 +8,16 @@
  * toutes les sections de horas/Psalterium/Comment. Latin seulement : le calendrier ne lit pas les
  * traductions.
  */
+// Sous-chemins : l'index de content-schema charge zod, inutile au lecteur et lourd dans l'app.
+import { TEXT_DOMAINS, type TextDomain } from '@vigilia/content-schema/database-schema';
 import {
   CALENDAR_SECTION_PATTERN,
-  TEXT_DOMAINS,
   type CalendarData,
   type FileHeaders,
   type FileId,
   type FixedCalendarEntry,
   type StoredVariant,
-  type TextDomain,
-} from '@vigilia/content-schema';
+} from '@vigilia/content-schema/engine-data';
 import { ContentDatabaseError } from './errors.ts';
 import { readFlagColumn, readIntegerColumn, readTextColumn, type SqlRow, type SqlRows } from './sql-rows.ts';
 
