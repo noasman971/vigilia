@@ -16,7 +16,8 @@
  * messes (même date, mêmes réglages). Lot P14 : couleur de l'office (clé `color`)
  * et de chaque messe (clé `color`), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le
  * rose est permis) ; leurs décisions vont dans les traces de l'office ou de la messe. Rang et titre
- * (clés `rank` et `title`) : lus dans l'occurrence, sans autre calcul.
+ * (clés `rank` et `title`) : lus dans l'occurrence, sans autre calcul. Phase 3 : ordinaire de chaque messe
+ * (`composeOrdinary`, `engine-ordinary.ts`).
  */
 import type { CalendarData, TextDomain, TextLookup } from '@vigilia/content-schema';
 import {
@@ -36,11 +37,13 @@ import {
   type MassPlan,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
+import { describeEngineOrdinary } from './engine-ordinary.ts';
 import { PROPER_SECTIONS, type ComparableValue, type MassKey, type OfficeKey } from './comparable-day.ts';
 import type {
   AppliedDecisionTrace,
   VigiliaComposedMass,
   VigiliaMass,
+  VigiliaOrdinary,
   VigiliaProperTexts,
   VigiliaSettings,
   VigiliaSide,
@@ -180,10 +183,21 @@ function composeEngineMass(
   return { texts: result, appliedDecisions: toTraces(composed.explanation.decisions) };
 }
 
+/** Ordinaire d'une messe du plan, et décisions de sa composition (celles de ses propres comprises). */
+function composeEngineOrdinary(
+  plan: MassPlan,
+  massNumber: number,
+  input: { data: CalendarData; texts: TextLookup; settings: VigiliaSettings },
+): VigiliaOrdinary {
+  const settings = parseEngineSettings(input.settings);
+  const { texts, composed } = describeEngineOrdinary({ ...input, plan, massNumber, settings });
+  return { texts, appliedDecisions: toTraces(composed.explanation.decisions) };
+}
+
 /**
  * Côté Vigilia du moteur : clés de l'office (temporal, gagnant, classe, mémoires de Laudes, couleur),
  * plan de chaque messe (`planMass`, couleur comprise), avec les traces des décisions, et ses propres
- * (`composeMass`).
+ * (`composeMass`) et son ordinaire (`composeOrdinary`).
  * @param data Instantané du calendrier (base de contenu au schéma 2).
  * @param texts Lecture des textes de la même base.
  */
@@ -191,7 +205,7 @@ export function createEngineVigiliaSide(data: CalendarData, texts: TextLookup): 
   const cache: { last: PlanCache } = { last: null };
   return {
     description:
-      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13 ; couleur, lot P14 ; parties ajoutées à l'Ordo, rang et titre)",
+      "moteur (clé temporal, lot P07 ; candidats du calendrier, lot P09 ; gagnant et classe de l'office, lot P10 ; mémoires de Laudes et de la messe, lot P11 ; plan de la messe, lot P12 ; propres, lot P13 ; couleur, lot P14 ; parties ajoutées à l'Ordo, rang et titre ; ordinaire, phase 3)",
     computeDay: (date, settings) => {
       const office = computeTracedDay(data, date, 'horas', settings);
       const keys = describeOfficeKeys(date, office, data);
@@ -200,5 +214,7 @@ export function createEngineVigiliaSide(data: CalendarData, texts: TextLookup): 
     planMass: (date, settings) => describeEngineMasses(readPlan(cache, data, date, settings)),
     composeMass: (date, massNumber, settings) =>
       composeEngineMass(readPlan(cache, data, date, settings), massNumber, { data, texts, settings }),
+    composeOrdinary: (date, massNumber, settings) =>
+      composeEngineOrdinary(readPlan(cache, data, date, settings), massNumber, { data, texts, settings }),
   };
 }

@@ -2,61 +2,18 @@
 // .cache/divinum-officium (npm run contenu:sources) et Perl : sans eux, ce fichier échoue avec un
 // message qui dit quoi faire. Ils vérifient l'ordre et les branches de l'Ordo (ADR 0008, section 8.6)
 // sur des dates de 2020, sans citer de texte : les valeurs attendues sont lues dans la copie.
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
-import {
-  parseOracleLine,
-  type MassDayLine,
-  type OracleOutputKind,
-  type ProperLine,
-} from '../src/liturgy/oracle-line.ts';
-import { LITURGY_ORACLE_SCRIPT_PATH } from '../src/liturgy/oracle-paths.ts';
-import {
-  ZERO_DIAGNOSTICS,
-  buildPerlEnvironment,
-  parseOracleDiagnostics,
-  runPerlToFile,
-} from '../src/liturgy/run-oracle.ts';
-import { locatePerl, PERL_NOT_FOUND_MESSAGE } from '../src/perl-runtime.ts';
+import { beforeAll, describe, expect, test } from 'vitest';
+import { parseOracleLine, type MassDayLine, type ProperLine } from '../src/liturgy/oracle-line.ts';
+import { COPY, useOracle } from './support/oracle-process.ts';
 
-const COPY = DEFAULT_CONTENT_PATHS.divinumOfficiumCache;
-const perl = locatePerl();
-if (!existsSync(join(COPY, 'web', 'cgi-bin', 'missa', 'propers.pl'))) {
-  throw new Error(`Copie de Divinum Officium absente (${COPY}) : lance « npm run contenu:sources ».`);
-}
-if (perl === null) throw new Error(PERL_NOT_FOUND_MESSAGE);
-const PERL = perl.executable;
+const runOracleLines = useOracle();
 
-let directory = '';
-beforeAll(() => {
-  directory = mkdtempSync(join(tmpdir(), 'vigilia-test-oracle-'));
-});
-afterAll(() => rmSync(directory, { recursive: true, force: true }));
-
-/** Lance l'oracle comme le lanceur (même environnement, lignes validées) et rend les lignes. */
-async function runOracle<T>(kind: OracleOutputKind, from: string, to: string): Promise<T[]> {
-  const path = join(directory, `${kind}-${from}.jsonl`);
-  const args = [LITURGY_ORACLE_SCRIPT_PATH, '--domain', 'missa', '--from', from, '--to', to];
-  const lines: T[] = [];
-  const run = await runPerlToFile({
-    perlExecutable: PERL,
-    args: kind === 'propers' ? [...args, '--propers'] : args,
-    cwd: COPY,
-    env: buildPerlEnvironment(process.env),
-    path,
-    onLine: (line) => lines.push(parseOracleLine(line, kind) as T),
-  });
-  expect(run.exitCode).toBe(0);
-  const diagnostics = parseOracleDiagnostics(run.stderr);
-  expect(diagnostics.otherLines).toEqual([]);
-  for (const name of ZERO_DIAGNOSTICS.filter((name) => name !== 'unexpected-stderr-lines')) {
-    expect(diagnostics.numbers[name], name).toBe(0);
-  }
-  expect(readFileSync(path, 'utf8').split('\n').filter(Boolean)).toHaveLength(lines.length);
-  return lines;
+/** Lance l'oracle et rend ses lignes, validées. */
+async function runOracle<T>(kind: 'missa' | 'propers', from: string, to: string): Promise<T[]> {
+  const lines = await runOracleLines({ kind, from, to });
+  return lines.map((line) => parseOracleLine(line, kind) as T);
 }
 
 /** Parties que la règle ajoute à l'Ordo : première et dernière ligne de chaque messe. */

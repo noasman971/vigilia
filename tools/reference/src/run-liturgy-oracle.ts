@@ -1,11 +1,12 @@
 // Oracle du calendrier et de la messe : interroge le moteur Perl de Divinum Officium, version
 // « Rubrics 1960 - 1960 », jour par jour, au commit épinglé (ADR 0008, sections 8.1, 8.2 et 8.9).
 //
-// npm run liturgie:oracle -- --from 2020 --to 2050 --propers
+// npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary
 //
 // Sorties dans .cache/reference/liturgy/oracle/ (elles contiennent des textes : jamais versionnées) :
-// horas-<année>.jsonl, missa-<année>.jsonl, propers-<année>.jsonl, transfer-tables.json,
-// temporal-substitutions-1960.json, oracle-manifest.json, oracle-line-fingerprints.json.
+// horas-<année>.jsonl, missa-<année>.jsonl, propers-<année>.jsonl, ordinary-<année>.jsonl,
+// transfer-tables.json, temporal-substitutions-1960.json, oracle-manifest.json,
+// oracle-line-fingerprints.json.
 //
 // Codes de sortie (src/liturgy/oracle-command.ts) : 0 tout va bien ; 1 diagnostic non nul, empreintes
 // qui diffèrent ou sortie d'un seul côté de la comparaison ; 2 exécution impossible (copie, Perl,
@@ -155,29 +156,41 @@ function formatMegabytes(bytes: number): string {
   return `${(bytes / 1_000_000).toFixed(1)} Mo`;
 }
 
-/** Taille des sorties de l'exécution, jours (office et messe) et propres séparés. */
+/** Taille des sorties de l'exécution : jours (office et messe), propres, ordinaire. */
 function measureOutputSizes(
   outcomes: readonly OracleJobOutcome[],
   outputDirectory: string,
-): { days: number; propers: number } {
-  const sizes = { days: 0, propers: 0 };
+): { days: number; propers: number; ordinary: number } {
+  const sizes = { days: 0, propers: 0, ordinary: 0 };
   for (const { fileName, output } of outcomes) {
     const size = statSync(join(outputDirectory, fileName)).size;
-    if (output.kind === 'propers') sizes.propers += size;
+    if (output.kind === 'propers' || output.kind === 'ordinary') sizes[output.kind] += size;
     else if (output.kind === 'horas' || output.kind === 'missa') sizes.days += size;
   }
   return sizes;
+}
+
+/** Sorties demandées en plus de l'office et de la messe, pour le résumé. */
+function describeExtraOutputs(options: Options): string {
+  const names = [
+    ...(options.shouldIncludePropers ? ['les propres'] : []),
+    ...(options.shouldIncludeOrdinary ? ["l'ordinaire"] : []),
+  ];
+  return names.length === 0 ? '' : ` avec ${names.join(' et ')}`;
 }
 
 function printRunSummary(outcomes: readonly OracleJobOutcome[], options: Options, durationMs: number): void {
   const computed = outcomes.filter((outcome) => !outcome.isReused).length;
   const sizes = measureOutputSizes(outcomes, options.output);
   console.log(
-    `Oracle ${options.firstYear}-${options.lastYear}${options.shouldIncludePropers ? ' avec les propres' : ''} : ` +
+    `Oracle ${options.firstYear}-${options.lastYear}${describeExtraOutputs(options)} : ` +
       `${computed} sortie(s) calculée(s), ${outcomes.length - computed} reprise(s) du cache, ` +
       `${(durationMs / 1000).toFixed(1)} s (${options.jobs} processus).`,
   );
-  console.log(`Taille : jours ${formatMegabytes(sizes.days)}, propres ${formatMegabytes(sizes.propers)}.`);
+  console.log(
+    `Taille : jours ${formatMegabytes(sizes.days)}, propres ${formatMegabytes(sizes.propers)}, ` +
+      `ordinaire ${formatMegabytes(sizes.ordinary)}.`,
+  );
   for (const { fileName, output } of outcomes.filter((outcome) => outcome.output.year === null)) {
     const details = Object.entries(output.diagnostics)
       .map(([name, value]) => `${name} ${value}`)
@@ -196,7 +209,7 @@ function printRunSummary(outcomes: readonly OracleJobOutcome[], options: Options
 async function runOracle(options: Options): Promise<number> {
   const startedAt = Date.now();
   const context = prepareRunContext(options);
-  const jobs = listOracleJobs(listOracleYears(options), options.shouldIncludePropers);
+  const jobs = listOracleJobs(listOracleYears(options), options);
   prepareOutputDirectory(options.output, jobs.map(describeOracleJobFileName));
   const result = await runOracleJobs(jobs, options.jobs, context);
   result.outcomes.push(writeTemporalSubstitutions(context));

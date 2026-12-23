@@ -25,6 +25,7 @@ describe('readOracleCommandOptions', () => {
       firstYear: DEFAULT_ORACLE_YEARS.first,
       lastYear: DEFAULT_ORACLE_YEARS.last,
       shouldIncludePropers: false,
+      shouldIncludeOrdinary: false,
       jobs: 4,
       output: DEFAULTS.output,
       isForced: false,
@@ -35,13 +36,26 @@ describe('readOracleCommandOptions', () => {
 
   test('chaque option lue ; chemins rendus absolus depuis la racine du dépôt', () => {
     const options = readOracleCommandOptions(
-      ['--from', '2026', '--to', '2027', '--propers', '--force', '--jobs', '2', '--output', 'x/y'],
+      [
+        '--from',
+        '2026',
+        '--to',
+        '2027',
+        '--propers',
+        '--ordinary',
+        '--force',
+        '--jobs',
+        '2',
+        '--output',
+        'x/y',
+      ],
       DEFAULTS,
     );
     expect(options).toMatchObject({
       firstYear: 2026,
       lastYear: 2027,
       shouldIncludePropers: true,
+      shouldIncludeOrdinary: true,
       isForced: true,
       jobs: 2,
       output: resolveRepositoryPath('x/y'),
@@ -62,6 +76,16 @@ describe('readOracleCommandOptions', () => {
       DEFAULTS,
     );
     expect(withRun.isRunRequested).toBe(true);
+  });
+
+  test('--ordinary seul lance l’oracle, sans les propres', () => {
+    const options = readOracleCommandOptions(['--ordinary', '--compare-fingerprints', 'a.json'], DEFAULTS);
+    expect(options).toMatchObject({
+      shouldIncludePropers: false,
+      shouldIncludeOrdinary: true,
+      isForced: false,
+      isRunRequested: true,
+    });
   });
 
   test('argument inconnu, sans valeur, hors bornes, --from après --to : erreur avec l’usage', () => {

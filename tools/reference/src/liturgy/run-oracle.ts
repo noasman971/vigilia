@@ -14,6 +14,7 @@ import { createWriteStream, existsSync, mkdirSync, renameSync, rmSync, writeFile
 import { join } from 'node:path';
 import { computeSha256Label } from './oracle-fingerprints.ts';
 import { parseOracleLine, parseTransferTables, type OracleOutputKind } from './oracle-line.ts';
+import { createOrdinaryLineReader } from './ordinary-output.ts';
 import {
   findReusableOutput,
   type OracleCacheKey,
@@ -42,17 +43,28 @@ export const ZERO_DIAGNOSTICS = [
   'warning-count',
 ] as const;
 
+/** Diagnostics à 0 de la sortie `ordinary` : les mêmes, et les appels sans prière de ce nom. */
+export const ORDINARY_ZERO_DIAGNOSTICS = [...ZERO_DIAGNOSTICS, 'unknown-calls'] as const;
+
 /** Nombre de tables de transfert : 35 dates de Pâques, année bissextile ou non. */
 export const EXPECTED_TRANSFER_TABLE_COUNT = 70;
 
+/** Sorties demandées en plus de l'office et de la messe. */
+export type OracleExtraOutputs = { shouldIncludePropers: boolean; shouldIncludeOrdinary: boolean };
+
 /**
- * Calculs d'une exécution : les tables de transfert, puis, pour chaque année, les propres (le plus
- * long), l'office et la messe.
+ * Calculs d'une exécution : les tables de transfert, puis, pour chaque année, l'ordinaire et les propres
+ * (les plus longs), l'office et la messe.
  * @param years Années civiles, dans l'ordre voulu.
- * @param shouldIncludePropers Calculer aussi les propres.
+ * @param extra Calculer aussi les propres, l'ordinaire.
  */
-export function listOracleJobs(years: readonly number[], shouldIncludePropers: boolean): OracleJob[] {
-  const kinds: OracleOutputKind[] = shouldIncludePropers ? ['propers', 'horas', 'missa'] : ['horas', 'missa'];
+export function listOracleJobs(years: readonly number[], extra: OracleExtraOutputs): OracleJob[] {
+  const kinds: OracleOutputKind[] = [
+    ...(extra.shouldIncludeOrdinary ? (['ordinary'] as const) : []),
+    ...(extra.shouldIncludePropers ? (['propers'] as const) : []),
+    'horas',
+    'missa',
+  ];
   return [
     { kind: 'transfer-tables', year: null },
     ...years.flatMap((year) => kinds.map((kind): OracleJob => ({ kind, year }))),
@@ -86,7 +98,7 @@ export function buildOracleJobArguments(job: OracleJob, scripts: OracleScripts):
     '--domain',
     domain,
     ...range,
-    ...(job.kind === 'propers' ? ['--propers'] : []),
+    ...(job.kind === 'propers' || job.kind === 'ordinary' ? [`--${job.kind}`] : []),
   ];
 }
 
@@ -171,7 +183,8 @@ export function listOutputProblems(fileName: string, output: OracleManifestOutpu
       ...listNonZeroDiagnostics(fileName, diagnostics, TRANSFER_TABLES_ZERO_DIAGNOSTICS),
     ];
   }
-  const problems = listNonZeroDiagnostics(fileName, diagnostics, ZERO_DIAGNOSTICS);
+  const zeroDiagnostics = output.kind === 'ordinary' ? ORDINARY_ZERO_DIAGNOSTICS : ZERO_DIAGNOSTICS;
+  const problems = listNonZeroDiagnostics(fileName, diagnostics, zeroDiagnostics);
   if (diagnostics.units !== output.unitCount) {
     problems.push(
       `${fileName} : ${diagnostics.units ?? 'absent'} unités annoncées, ${output.unitCount} lignes.`,
@@ -404,6 +417,18 @@ function trimTail(stderr: string, count: number): string {
     .join('\n');
 }
 
+/** Lignes de l'ordinaire : empreintes contrôlées, une unité par messe (les définitions n'en sont pas). */
+function createOrdinaryLineHandler(): { onLine: (line: string) => void; finish: () => number } {
+  const reader = createOrdinaryLineReader();
+  let massCount = 0;
+  return {
+    onLine: (line) => {
+      if (reader.readLine(line) !== null) massCount++;
+    },
+    finish: () => massCount,
+  };
+}
+
 /** Traitement des lignes d'un calcul : validation de chaque ligne, ou du JSON des tables à la fin. */
 function createLineHandler(job: OracleJob): { onLine: (line: string) => void; finish: () => number } {
   if (job.kind === 'transfer-tables') {
@@ -413,6 +438,7 @@ function createLineHandler(job: OracleJob): { onLine: (line: string) => void; fi
       finish: () => parseTransferTables(parts.join('\n')).tables.length,
     };
   }
+  if (job.kind === 'ordinary') return createOrdinaryLineHandler();
   const kind = job.kind;
   let count = 0;
   return {

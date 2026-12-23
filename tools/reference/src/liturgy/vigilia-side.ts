@@ -14,6 +14,8 @@ import {
   OFFICE_KEYS,
   PROPER_SECTIONS,
   describeUnitKey,
+  isOrdinaryFamily,
+  isProperFamily,
   isTextFamily,
   type ComparableValue,
   type KeyFamily,
@@ -21,6 +23,7 @@ import {
   type OfficeKey,
   type ProperSection,
 } from './comparable-day.ts';
+import { ORDINARY_KEYS, normalizeOrdinary, type OrdinaryTexts } from './compare-ordinary.ts';
 import { normalizeProperText } from './normalize-liturgy.ts';
 
 /** Politiques de rubriques (ADR 0008, section 7.2). */
@@ -74,6 +77,15 @@ export type VigiliaComposedMass = {
   appliedDecisions: readonly AppliedDecisionTrace[];
 };
 
+/**
+ * Ordinaire d'une messe selon Vigilia : script et appels de l'assemblage, texte des morceaux que l'app
+ * montre mis bout à bout, et décisions consultées par la composition (celles des propres comprises).
+ */
+export type VigiliaOrdinary = {
+  texts: OrdinaryTexts;
+  appliedDecisions: readonly AppliedDecisionTrace[];
+};
+
 /** Ce que le comparateur demande au moteur. */
 export type VigiliaSide = {
   /** Nom affiché dans les rapports. */
@@ -84,6 +96,8 @@ export type VigiliaSide = {
   planMass(date: string, settings: VigiliaSettings): readonly VigiliaMass[];
   /** Propres d'une messe (`composeMass`) : textes et décisions de la composition. */
   composeMass(date: string, massNumber: number, settings: VigiliaSettings): VigiliaComposedMass;
+  /** Ordinaire d'une messe (`composeOrdinary`) ; demandé si une clé `missa.ordinary.*` est active. */
+  composeOrdinary(date: string, massNumber: number, settings: VigiliaSettings): VigiliaOrdinary;
 };
 
 /**
@@ -96,6 +110,7 @@ export function createBootstrapVigiliaSide(): VigiliaSide {
     computeDay: () => ({ keys: {}, appliedDecisions: [] }),
     planMass: () => [],
     composeMass: () => ({ texts: {}, appliedDecisions: [] }),
+    composeOrdinary: () => ({ texts: { script: '', calls: new Map(), text: '' }, appliedDecisions: [] }),
   };
 }
 
@@ -126,8 +141,9 @@ function readActiveValue(
   return value;
 }
 
-function hasActiveFamily(active: ReadonlySet<KeyFamily>, prefix: string, isText: boolean): boolean {
-  return [...active].some((family) => family.startsWith(prefix) && isTextFamily(family) === isText);
+/** Vrai si une clé active, hors des textes, est dans ce domaine. */
+function hasActiveKey(active: ReadonlySet<KeyFamily>, prefix: string): boolean {
+  return [...active].some((family) => family.startsWith(prefix) && !isTextFamily(family));
 }
 
 function collectOffice(
@@ -183,6 +199,25 @@ function collectPropers(
   }
 }
 
+function collectOrdinary(
+  side: VigiliaSide,
+  date: string,
+  massNumber: number,
+  settings: VigiliaSettings,
+  active: ReadonlySet<KeyFamily>,
+  result: VigiliaDayValues,
+): void {
+  const { texts, appliedDecisions } = side.composeOrdinary(date, massNumber, settings);
+  result.appliedDecisions.push(...appliedDecisions);
+  const ordinary = normalizeOrdinary(texts);
+  for (const key of ORDINARY_KEYS) {
+    const family: KeyFamily = `missa.ordinary.${key}`;
+    if (!active.has(family)) continue;
+    const unit = describeUnitKey({ date, domain: 'missa', massNumber }, family);
+    result.values.set(unit, { family, value: ordinary[key] });
+  }
+}
+
 /**
  * Valeurs de Vigilia d'une date, pour les familles actives. Le moteur n'est appelé que pour ce qui est
  * actif : rien quand `comparedKeys` est vide.
@@ -200,13 +235,15 @@ export function collectVigiliaValues(
 ): VigiliaDayValues {
   const result: VigiliaDayValues = { values: new Map(), appliedDecisions: [] };
   if (active.size === 0) return result;
-  if (hasActiveFamily(active, 'horas.', false)) collectOffice(side, date, settings, active, result);
-  const needsPropers = hasActiveFamily(active, 'missa.', true);
-  if (!hasActiveFamily(active, 'missa.', false) && !needsPropers) return result;
+  if (hasActiveKey(active, 'horas.')) collectOffice(side, date, settings, active, result);
+  const needsPropers = [...active].some(isProperFamily);
+  const needsOrdinary = [...active].some(isOrdinaryFamily);
+  if (!hasActiveKey(active, 'missa.') && !needsPropers && !needsOrdinary) return result;
   for (const mass of side.planMass(date, settings)) {
     result.appliedDecisions.push(...mass.appliedDecisions);
     collectMassKeys(mass, date, active, result.values);
     if (needsPropers) collectPropers(side, date, mass.massNumber, settings, active, result);
+    if (needsOrdinary) collectOrdinary(side, date, mass.massNumber, settings, active, result);
   }
   return result;
 }

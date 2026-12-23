@@ -19,7 +19,7 @@ la durée du calcul d'un jour (section « Mesure de performance »).
 | `npm run contenu:comparer -- --check` | N'écrit que `summary.json` (`report.md` et `differences.json` du dossier restent ceux de la mesure précédente). Échoue s'il reste un écart non classé, un classement périmé, si un nombre diffère de `expected-counts.json`, ou si la liste des textes non comparés avec la marque « ⟦manquant » (texte et statut) en diffère. C'est l'étape de la CI. |
 | `npm run contenu:comparer -- --update-expected-counts` | Réécrit `expected-counts.json` à partir de la mesure de la base publique. Relire le diff avant de le versionner. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. Options `--reference`, `--candidate`, `--output`. |
-| `npm run liturgie:oracle -- --from 2020 --to 2050 --propers` | Oracle du calendrier et de la messe, jour par jour (section plus bas). Sorties dans `.cache/reference/liturgy/oracle`. |
+| `npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary` | Oracle du calendrier et de la messe, propres et ordinaire compris, jour par jour (section plus bas) : les deux options sont exigées par `liturgie:comparer`. Sorties dans `.cache/reference/liturgy/oracle`. |
 | `npm run liturgie:comparer -- --check` | Vigilia face à l'oracle, jour par jour, clé par clé (section « Comparaison liturgique »). Rapports dans `.cache/reference/liturgy`. |
 | `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
@@ -146,6 +146,7 @@ bas). Décision : ADR 0008, sections 8.1, 8.2 et 8.9.
 |---|---|
 | `--from <année>`, `--to <année>` | Années civiles, de 1583 à 9999 (défaut : 2020 à 2050). |
 | `--propers` | Calcule aussi les propres de chaque messe. |
+| `--ordinary` | Calcule aussi l'ordinaire de chaque messe (depuis la phase 3), dans son propre processus. Demander les deux : `-- --propers --ordinary`. |
 | `--jobs <n>` | Processus Perl simultanés (défaut : `os.availableParallelism()`). |
 | `--output <dossier>` | Autre dossier de sortie (un chemin relatif part de la racine du dépôt). |
 | `--force` | Recalcule tout ce qui est demandé, même ce que le manifeste donne. Le manifeste est lu quand même : les sorties des autres années y restent, avec leurs empreintes. Un manifeste illisible est alors ignoré, et signalé. |
@@ -163,20 +164,23 @@ Codes de sortie (`src/liturgy/oracle-command.ts`) :
 `npm run test:oracle` (racine ou paquet) lance les tests de `test-oracle/` : l'oracle sur quelques
 dates de 2020 (semaine sainte, 16 juillet), et les deux lectures de `Tabulae/Tempora/Generale.txt`
 (`temporal-substitutions.test.ts` : celle du constructeur, celle de l'oracle) face à
-`get_from_directorium('tempora', …)` de `Directorium.pm`, sur un fichier factice et sur la copie. Ils
-exigent Perl et la copie de Divinum Officium. `npm test` ne les lance pas.
+`get_from_directorium('tempora', …)` de `Directorium.pm`, sur un fichier factice et sur la copie. Depuis
+la phase 3, `ordinary-text.test.ts` (section « Ordinaire de la messe ») compare le texte entier de la messe,
+28 messes types de 2026, à celui que Divinum Officium affiche. Ils exigent Perl et la copie de Divinum
+Officium ; le dernier, aussi la base publique. `npm test` ne les lance pas, la CI non plus.
 
 ### Fonctionnement
 
-1. `perl/liturgy-oracle.pl --domain horas|missa --from AAAA-MM-JJ --to AAAA-MM-JJ [--propers]` charge
-   le code de Divinum Officium comme `officium.pl` ou `missa.pl`, sans CGI ; office et messe dans des
-   processus séparés (fonctions de même nom). Pour chaque date, et chaque messe d'une date, l'état de
-   `main::` est remis comme dans un processus neuf (`$votive` compris, cache de `setupstring` vidé),
+1. `perl/liturgy-oracle.pl --domain horas|missa --from AAAA-MM-JJ --to AAAA-MM-JJ [--propers|--ordinary
+   [--final-text]]` charge le code de Divinum Officium comme `officium.pl` ou `missa.pl`, sans CGI ;
+   office et messe dans des processus séparés (fonctions de même nom). Pour chaque date, et chaque messe
+   d'une date, l'état de `main::` est remis comme dans un processus neuf (`$votive` compris, cache de
+   `setupstring` vidé),
    puis `precedence` et `setsecondcol`. Office : Laudes (`$hora = 'Laudes'`). Messe lue
    (`$solemn = 0`). Les fonctions de Divinum Officium ne sont enveloppées que pour observer. En mode
    `--propers`, `resolve_refs` rend son texte tel quel et `setfont` rend `<<texte>>` : le texte est
    celui d'avant l'affichage, orthographe comprise (« j » gardés : `docs/messe.md`, « Orthographe »).
-   La messe suit l'Ordo (section suivante).
+   La messe suit l'Ordo (section suivante). Mode `--ordinary` : section « Ordinaire de la messe ».
 2. `perl/transfer-tables.pl` rend les 70 tables de transfert de 1960 (35 dates de Pâques, année
    bissextile ou non), lues par `load_transfers`. Les clés parasites `#` des en-têtes sont écartées.
 3. `src/liturgy/temporal-substitutions-1960.ts` lit les lignes 1960 de
@@ -200,9 +204,9 @@ exigent Perl et la copie de Divinum Officium. `npm test` ne les lance pas.
 
 Divinum Officium affiche une messe en deux passes (`missa/ordo.pl`, `ordo`, l. 16-69). D'abord
 `specials` (`missa/propers.pl`, l. 21-113) parcourt `Ordo/Ordo.txt` et évalue les crochets « !*& »
-(`GloriaM`, `Credo`, `CheckUltimaEv`…), avec `$solemn = 1` du mercredi au samedi saints (`ordo`,
-l. 19 et 32). Puis l'affichage appelle chaque fonction « & » une fois, dans l'ordre du texte. L'oracle
-fait de même, une fonction après l'autre, sans rien appeler deux fois. Un second appel fausse le
+(`GloriaM`, `Credo`, `CheckUltimaEv`…), avec `$solemn = 1` du jeudi au samedi saints (`Quad6-4` à
+`Quad6-6` ; `ordo`, l. 19 et 32). Puis l'affichage appelle chaque fonction « & » une fois, dans l'ordre du
+texte. L'oracle fait de même, une fonction après l'autre, sans rien appeler deux fois. Un second appel fausse le
 texte : `prefatio` ajoute « Prefatio=… » à `$rule` (l. 1101) et ne lit plus alors les commémoraisons
 (l. 1094). La clé d'une section de `Ordo/Prefationes.txt` est lue au même appel : une marque
 « @@KEY:nom@@ », mise en tête de chaque section le temps de l'appel, est ôtée du texte rendu.
@@ -233,10 +237,42 @@ Branches relevées sans effet sur les clés ni sur les 16 sections (relu dans le
 - règle « Passio » (`Quad6-0r`, `Quad6-2`, `Quad6-3`) : `&evangelium` reste appelé une fois ; les blocs
   `!*S`, `!*R`, `!*D`, `!*SnD`, `!*RnD`, `!*nD` en gardent toujours un seul ;
 - crochets de l'ordinaire (`Introibo`, `AgnusHook`, `CheckQuiDixisti`, `CheckPax`, `placeattibi`,
-  `CheckBlessing`) : ils ne touchent que l'ordinaire ;
+  `CheckBlessing`) : ils ne touchent que l'ordinaire (clés `missa.ordinary.*`) ;
 - fonctions « & » des parties ajoutées : les sections `[Prelude]` et `[Post Missam]` n'appellent que `&Gloria` (`Quadp3-3`) et `&DominusVobiscum` (`Quad6-6r`, « Full
   text ») : deux fonctions qui ne changent aucune variable ;
 - `$absolutio` (`Ultimaev`, l. 1285) : jamais posé par Divinum Officium.
+
+### Ordinaire de la messe (`--ordinary`)
+
+La messe entière, de l'Incipit aux prières de Léon XIII, dans l'ordre où Divinum Officium la montre. Un
+processus à part : `$rubrics` y vaut 1 (rubriques montrées, comme l'app), 0 dans les autres. `$solemn`
+reste à 0 : `ordo` le met lui-même à 1 aux trois jours saints.
+
+- **Script** : ce que `specials` rend, avec les parties ajoutées : les lignes de l'Ordo gardées ce jour-là,
+  appels non développés (« &collect », « $Per Dominum »).
+- **Appels** : la valeur de chaque appel du script, « & » et « $ », hors des dix fonctions des propres (déjà
+  dans `propers-<année>.jsonl`), lue par `expand`, une fois chacune. `&Gloria` et `&DominusVobiscum` y
+  sont toujours : des propres les appellent. Exception : `&evangelium` d'une règle « Maundi » (Jeudi saint),
+  seul propre dont le texte change quand les rubriques sont montrées (Mandatum).
+- **Prières** : les « $ » de `Ordo/Prayers.txt`, une fois par fichier.
+
+`setfont` rend `<<texte>>`, comme en mode `--propers` ; `setcross` et la mise en forme des versets rendent
+leur texte tel quel. Un même texte revient des centaines de fois : il est écrit une fois (ligne
+`{define, text}`), puis cité par son empreinte (16 premiers caractères du sha256). Schéma 3 pour ces
+lignes ; les trois autres sorties restent au schéma 2.
+
+`--final-text` (avec `--ordinary`, script Perl seulement) ajoute le texte que `resolve_refs` affiche. Le
+lanceur ne la passe jamais : elle sert à `test-oracle/ordinary-text.test.ts`, qui vérifie sur 28 messes
+types de 2026 (Épiphanie, Chandeleur, Cendres, samedi des Quatre-Temps, temps de la Passion, des Rameaux
+au lundi de Pâques, Ascension, Pentecôte, 2 novembre, Noël…) que ce texte égale :
+
+- la référence de `missa.ordinary.text`, refaite en TypeScript depuis le script, les appels, les prières et
+  les propres : sans ce contrôle, une erreur de cette reconstruction passerait pour un écart du moteur, ou
+  en cacherait un ;
+- les morceaux de `composeOrdinary` mis bout à bout.
+
+Marques ôtées des deux textes par ce seul test, parce que `resolve_refs` les consomme : « # », « !! »,
+« ! », « v. », « r. » de début de ligne, et `<br/>`. Elles sont comparées par la clé `missa.ordinary.text`.
 
 ### Réglages de DO absents de l'oracle
 
@@ -244,15 +280,15 @@ Branches relevées sans effet sur les clés ni sur les 16 sections (relu dans le
 `set_runtime_options('general')` et `set_runtime_options('parameters')`). Sans réglage dans l'URL ni
 cookie, ce sont ceux de `web/www/missa/missa.setup`. L'oracle n'appelle ni `loadsetup` ni
 `set_runtime_options` : il pose lui-même les réglages `general` (version, langues, diocèse, messe
-votive : `set_global_options`, `liturgy-oracle.pl` l. 149-157), et laisse vides `$pope` et `$bishop`
+votive : `set_global_options`, dans `liturgy-oracle.pl`), et laisse vides `$pope` et `$bishop`
 (relecture de P12, second tour). `replaceNpb` (`propers.pl`, l. 814-831) rend alors « N. » à la place
 du nom :
 
 - oraison du couronnement, le 18 mai (`propers.pl`, l. 253) : l'oracle rend « fámulum tuum N. » ; le
   site de DO, avec le défaut de `missa.setup` (`$pope='Leone,Leo'`, l. 2), rend « fámulum tuum
   Leonem » ;
-- canon (« N.p » et « N.b » de `Ordo/Ordo.txt`, l. 216 ; `propers.pl`, l. 49-50) : hors des sorties de
-  l'oracle (ordinaire).
+- canon (« N.p » et « N.b » de `Ordo/Ordo.txt`, l. 216 ; `propers.pl`, l. 49-50) : « N. » dans l'ordinaire
+  (`--ordinary`) ; le moteur aussi, sans `popeName` ni `bishopName`.
 
 Le « N. » de l'oracle n'est donc pas le rendu par défaut de DO. Depuis le lot P13, des clés comparées
 en dépendent : la comparaison des propres lit « N. » dans `[Oratio]`, `[Secreta]` et `[Postcommunio]`
@@ -299,10 +335,11 @@ plus ou moins de dossiers recalcule tout.
 | `horas-<année>.jsonl` | Office, une ligne par date : `winner`, `rank`, `rankLine`, `classLabel`, `title`, `color`, `commune`, `communeType`, `week`, `temporal`, `dayOfWeek`, `rule`, `commemorations` (clé de `%cc` et origine, dans l'ordre dit), `error`. |
 | `missa-<année>.jsonl` | Messe, une ligne par date et par messe (`massNumber`, `massCount`, `massChoice`) : les mêmes champs, puis `gloria` et `credo` (`null` pour une messe « Full text »), `isFullText`, `preface`, `communicantes` et `hancIgitur` (sections de `Ordo/Prefationes.txt` lues, ou `winner:Communicantes`), `dismissal`, `lastGospel`, `coronatio` ; `commemorations` donne l'origine (fichier lu par `getcommemoratio`, `embedded:<fichier>`, `vigilia:<fichier>` pour une vigile transférée) et le code de `setcc`. |
 | `propers-<année>.jsonl` | Avec `--propers` : une ligne par date, messe et section (16 : `Prelude`, les 14 sections de l'Ordo, de l'introït au dernier Évangile, dont le Communicantes, puis `PostMissam`) ; texte d'avant l'affichage (`null` si l'Ordo ne l'affiche pas) et sa source : branche de `getitem` ou de `oratio`, fichier, section ; `key` (préface, Communicantes, Hanc igitur) ; `ordoBranch` quand une branche de l'Ordo tient lieu de la fonction. |
+| `ordinary-<année>.jsonl` | Avec `--ordinary` : trois sortes de lignes. `{define, text}` : un texte, écrit avant la première messe qui le cite ; `{prayers}` : nom de chaque prière → empreinte, une fois ; une ligne par messe : `date`, `massNumber`, `winner`, `script` (empreinte), `calls` (appel → empreinte), `error`. |
 | `transfer-tables.json` | Les 70 tables de transfert. |
 | `temporal-substitutions-1960.json` | Les 25 remplacements de fichiers du temporal, et la ligne écartée. |
 | `oracle-manifest.json` | Clé de cache, années, et pour chaque sortie : empreinte sha256, nombre d'unités, diagnostics (sans la durée). Sans texte. |
-| `oracle-line-fingerprints.json` | Empreinte de chaque unité (date, sortie, messe ; les sections d'une messe forment une unité) : 16 premiers caractères du sha256 de ses lignes. Sans texte. |
+| `oracle-line-fingerprints.json` | Empreinte de chaque unité (date, sortie, messe ; les sections d'une messe forment une unité) : 16 premiers caractères du sha256 de ses lignes. Ordinaire : la ligne des prières, puis celle de la messe, qui citent leurs textes par empreinte ; les lignes `define` n'y entrent pas, car leur place dépend de la première année lue. Sans texte. |
 
 Les valeurs sont celles de Divinum Officium, brutes : fichiers avec `.txt`, rangs en texte. La
 normalisation est l'affaire du comparateur (section « Comparaison liturgique »).
@@ -324,8 +361,10 @@ autres y restent à 0) :
 | `unknown-communicantes-keys` | — | Communicantes sans section lue | section `Communicantes` sans clé |
 | `unknown-dismissals` | — | renvoi non reconnu | texte de `IteMissa` non reconnu |
 
-Une section que l'Ordo n'appelle pas (« Full text ») n'est pas comptée. Tables de transfert :
-`warning-count` et `unexpected-stderr-lines` attendus à 0, et 70 tables.
+Une section que l'Ordo n'appelle pas (« Full text ») n'est pas comptée. `ordinary-` a `unknown-calls`
+(attendu à 0 : ligne « & » ou « $ » du script sans fonction ni prière) et `definitions` (nombre de textes
+définis, une simple mesure), avec `error-units`, `warning-count` et `unexpected-stderr-lines`. Tables de
+transfert : `warning-count` et `unexpected-stderr-lines` attendus à 0, et 70 tables.
 
 ### Mesures (10 décembre 2026, après la correction de la relecture ; Windows, Perl 5.38.2 de Git pour Windows, 12 processus)
 
@@ -347,6 +386,17 @@ Une section que l'Ordo n'appelle pas (« Full text ») n'est pas comptée. Table
   noms de champs : `class` → `classLabel`, `prefatio` et `prefatioKey` → `preface`,
   `communicantesKey` → `communicantes` ; gagnant des propres sans `.txt`.
 - Tables de transfert : 70, 376 lignes. Remplacements du temporal : 25.
+
+Ordinaire (23 décembre 2026, poste chargé) : 2026 seulement, 374 messes, 76 textes définis, 0,8 Mo, 25 s
+puis 47 s de Perl, diagnostics à 0. Deux lancements : `horas-`, `missa-`, `propers-` et
+`ordinary-2026.jsonl` identiques à l'octet ; les trois premières gardent l'empreinte de
+`liturgy-expected-counts.json`.
+
+2020-2050 avec `--propers --ordinary` (même jour, poste partagé avec d'autres calculs) : 11 592 messes, 2 367
+textes définis, 24,6 Mo ; diagnostics à 0 ; `horas-`, `missa-` et `propers-` recalculés, aux mêmes empreintes.
+Environ 21 min, par lots de trois années et 6 processus : de 72 s à 6 min par lot, selon la charge. Sur un
+poste au repos : non mesuré. Un lancement interrompu ne garde rien (le manifeste s'écrit à la fin) :
+sur un poste chargé, lancer par lots d'années avec les mêmes options, le manifeste les réunit.
 
 Sous Linux : mêmes sorties, d'après le job « Liturgie » de la PR 2 (`noasman971/vigilia#4`), vert
 avec `platformDependentDays` vide (« Mesures », plus bas) ; **rapporté**, non revérifié ici
@@ -376,7 +426,8 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
 ### Fonctionnement
 
 1. **Oracle contrôlé** (`oracle-outputs.ts`) : manifeste au commit épinglé ; pour chaque année, les
-   sorties `horas`, `missa` et `propers` présentes, à l'empreinte notée, diagnostics à 0.
+   sorties `horas`, `missa` et `propers` présentes, à l'empreinte notée, diagnostics à 0. La sortie
+   `ordinary` n'est exigée et lue que si une clé `missa.ordinary.*` est active ; si elle manque alors, code 2.
 2. **Base** (`r1-pending.ts`) : commit de `metadata` égal au commit épinglé ; version et présence de
    `temporal_substitutions` lues directement (la garde R1 en dépend). Contrôle croisé
    (`check-temporal-substitutions.ts`, depuis le lot P06) : les lignes de la table égalent celles de
@@ -386,11 +437,13 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    algorithme, écrit deux fois : ce contrôle vérifie que la table égale la copie, pas que la lecture
    est fidèle à Divinum Officium (`test:oracle` le teste).
 3. **Jour comparable** (`comparable-day.ts`, `normalize-liturgy.ts`, `commemoration-key.ts`) : les
-   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 39 familles de
+   lignes de l'oracle mises dans la forme commune (ADR 0008, sections 8.3 à 8.5). 42 familles de
    clés : `horas.<clé>` (8), `missa.<clé>` (19), `missa.propers.<section>` (12 : les dix de l'Ordo,
-   `Prelude`, `PostMissam`). Les quatre clés du formulaire de la messe (`massChoice`, `rankLine`,
+   `Prelude`, `PostMissam`), `missa.ordinary.<clé>` (3, phase 3 : « Clés de l'ordinaire »,
+   plus bas). Les quatre clés du formulaire de la messe (`massChoice`, `rankLine`,
    `rule`, `commune` ; commun sans « .txt ») sont venues à la relecture de P12. Unité :
-   `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`.
+   `<date>|horas|<clé>`, `<date>|missa:<n>|<clé>`, `<date>|missa:<n>|propers.<section>`,
+   `<date>|missa:<n>|ordinary.<clé>`.
 4. **Côté Vigilia** (`vigilia-side.ts`) : une interface (`computeDay`, `planMass`, `composeMass`,
    avec les réglages : politique et options imposées). Au lot P02, l'adaptateur d'amorçage ne rend
    rien ; les lots du moteur le remplissent. Seules les familles de `comparedKeys` sont demandées ;
@@ -424,7 +477,8 @@ fichier versionné invalide, clé active que le côté Vigilia ne rend pas).
    celles de la messe : sans elles, une option de cette décision donnerait des écarts inexpliqués.
    Depuis le lot P14, il rend la couleur de l'office (`color`, `computeOfficeColor`) et de chaque
    messe (`color` du plan), sous la forme de `formatVestmentColor` (`violet-or-rose` quand le rose
-   est permis), comparée à la couleur normalisée de DO.
+   est permis), comparée à la couleur normalisée de DO. Depuis la phase 3, `composeOrdinary` rend
+   l'ordinaire de chaque messe (`engine-ordinary.ts`) et les décisions de sa composition.
 5. **Comparaison** (`compare-days.ts`, `compare-propers.ts`) : `identical`, `identicalModuloBlankLines`
    (textes des propres seulement : seules les lignes vides n'y comptent pas), `different`. Une valeur
    d'un seul côté est un écart ; `null` des deux côtés est identique. Avant de comparer, les deux
@@ -447,6 +501,39 @@ option autre que celle de la passe ; jour de `disagreesOn` absent ou en trop ; c
 la garde R1 avec une base qui a la table des remplacements ; nombre ou empreinte différent de
 `liturgy-expected-counts.json`. Toutes les clés actives sont bloquantes, `rank` et `title` compris
 depuis le 23 décembre 2026.
+
+### Clés de l'ordinaire (phase 3)
+
+| Clé | Divinum Officium | Vigilia |
+|---|---|---|
+| `missa.ordinary.script` | Lignes gardées par `specials`, appels non développés, parties ajoutées comprises | `assembleOrdinaryScript`, et les parties ajoutées de `composeMass` |
+| `missa.ordinary.calls` | Valeur de chaque appel du script, hors des dix propres | `readOrdinaryCalls` sur les appels de son propre script |
+| `missa.ordinary.text` | Script, chaque appel remplacé par sa valeur : appels, prières, propres | Morceaux de `composeOrdinary` mis bout à bout : ce que l'app montre |
+
+La troisième clé est la plus forte : un morceau perdu, répété, déplacé ou changé après l'assemblage du
+script ne se verrait pas dans les deux autres. Celles-ci disent où chercher.
+
+Une valeur est comparée entière, puis réduite dans les rapports à son empreinte et à un extrait autour de la
+première différence. Normalisation, la même des deux côtés (`compare-ordinary.ts`), rien d'autre n'est ôté :
+
+- script : lignes vides et espaces de fin ôtés ; « <<N.>> » et « <<…>> » de `specials` remis en « N. » et
+  « (…) » ; une ligne d'appel ramenée à son jeton ;
+- appels et texte : une suite de blancs vaut un blanc, et aucun ne compte après la marque d'un titre
+  (« !! Gloria », « !!Secreta ») ; « _ » et « ~ » de fin de ligne ôtés ; `<<…>>` (`setfont`) vaut « (…) »,
+  `<<N.>>` vaut « N. » ; lien « Communio » du site ôté ; « N.p » et « N.b » valent « N. » (Divinum Officium
+  les laisse dans le `[Prelude]` de la Vigile pascale, le moteur les remplace). Un blanc perdu entre deux
+  mots, une parenthèse ôtée ou déplacée restent des écarts : cette forme a été **resserrée** le 23 décembre
+  2026 (tous les blancs et toutes les parenthèses étaient ôtés), sans qu'aucun écart n'apparaisse.
+
+Le moteur note une omission avec sa raison ; Divinum Officium n'écrit une ligne que pour trois :
+« !omit. psalm », et « !omit. » sous le Gloria et le Credo. `engine-ordinary.ts` remet ces lignes, et les
+titres. **Non comparé**, faute de référence : les autres omissions (baiser de paix, bénédiction, communion
+des fidèles…), la raison et les numéros du Code de chacune, le sens des parenthèses (`parentheses`), la
+nature et les sources d'un morceau, la coupe en paragraphes. C'est l'affaire des tests du moteur.
+
+**État** (23 décembre 2026) : les trois clés sont actives et bloquantes (42 clés en tout) ; 0 écart de fidélité
+sur 11 592 messes (« Mesures », plus bas). L'étape de la CI qui calcule l'oracle passe `--ordinary` : sans
+cette sortie, `liturgie:comparer` rend 2.
 
 ### Classement : `liturgy-classifications.json`
 
@@ -665,12 +752,26 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
   62 lignes `missa-` sur 11 592 changent (`gloria` et `credo`, `false` → `null`, vendredi et samedi
   saints), rien d'autre. Sommes : Gloria 7 836 oui, 3 694 non, 62 `null` ; Credo 3 394, 8 136, 62. Nombres
   attendus : 31 empreintes, aucun compte ; `--check` à 0, `test:oracle` à 0 (9 tests).
+- Ordinaire de la messe (23 décembre 2026, base `836bc43e…`, oracle 2020-2050 avec `--ordinary`) : trois clés
+  actives, 42 en tout. Passe de fidélité : 11 592 messes identiques sur 11 592 pour chacune des trois ; les 3
+  écarts `missa.color` classés restent seuls. Passe des réglages : 3 278 écarts, dont 3 275 hors fidélité, tous
+  attribués ; les 1 023 de plus sont `script` 78, `text` 945, `calls` 0. Chacun a été rejoué avec ses décisions
+  remises à `do` : le moteur rend alors la valeur de DO, 1 023 fois sur 1 023 (script jetable). Nombres attendus : les
+  39 autres clés, les 95 empreintes déjà notées et les jours de désaccord inchangés ; 11 nombres d'écarts
+  attribués montent (`adventPreface` 1 532 → 2 267 ; liste : `docs/fidelite.md`, « Journal des lots »).
+  `--check` : code 0, 290 s sur un poste chargé (59 s le même jour pour les 39 clés d'avant).
+  Impact des 36 options sur les 42 clés : calculé par un script jetable, le moteur face à lui-même les jours
+  où la décision est consultée ; il redonne les 35 lignes déjà mesurées pour les 39 autres clés, et à l'octet
+  les rapports de la commande pour `lowMassIncensation` et `palmSundayLastGospel`.
+  Fautes injectées, pendant l'écriture du moteur, dans cinq messes composées (partie ou morceau ôté, doublé,
+  déplacé, dernière lettre changée) : toutes vues, sauf ce qui ne porte aucun texte (omissions notées plus haut). La clé `text` a montré, pendant l'écriture
+  du moteur, une partie « Incensatio » vide à 367 messes basses, que les deux autres clés ne voyaient pas.
 
 Sous Linux (CI, job « Liturgie », `ubuntu-latest`) : vert à la PR 2 (`noasman971/vigilia#4`), mêmes
 nombres que sous Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués),
 `platformDependentDays` vide, donc mêmes empreintes (`--check` les contrôle). **Rapporté** par la
 session du merge, non revérifié ici (hors ligne ; à confirmer par `gh pr checks 4`). Les lots P13 à
-P17 et les parties ajoutées n'ont pas encore passé la CI.
+P17, les parties ajoutées et l'ordinaire n'ont pas encore passé la CI.
 
 ## Mesure de performance (`liturgie:mesurer`)
 
@@ -741,5 +842,7 @@ Le code de ce dossier est sous MPL-2.0. `perl/dump-sections.pl`, `perl/liturgy-o
 `perl/transfer-tables.pl` chargent et appellent le code de Divinum Officium (MIT), lu dans la copie,
 sans le recopier. `perl/liturgy-oracle.pl` en reproduit la logique de quelques passages (liste en tête
 du fichier : `setmissanumber`, tests de `getitem` et de `oratio`, versement d'`officestring`, ordre et
-branches de l'Ordo, renvois d'`itemissaest`). `src/liturgy/temporal-substitutions-1960.ts` reproduit le
-filtre de `load_tempora`. Avis MIT en tête de ces fichiers ; avis complet : `THIRD_PARTY_LICENSES.md`.
+branches de l'Ordo, renvois d'`itemissaest`, lecture d'un appel par `resolve_refs`, boucle de
+`print_content`). `src/liturgy/temporal-substitutions-1960.ts` reproduit le filtre de `load_tempora`, et
+`src/liturgy/compare-ordinary.ts` la lecture d'un appel. Avis MIT en tête de ces fichiers ; avis complet :
+`THIRD_PARTY_LICENSES.md`.
