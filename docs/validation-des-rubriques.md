@@ -21,9 +21,9 @@ recommandations, et le texte hors des sections.
 **Aucune décision n'est prise ici.** Le propriétaire n'a encore répondu à aucune entrée : aucune
 n'est `decided`. Les réglages courants sont ceux de la politique A (décision du 4 décembre 2026).
 
-## État du registre (11 décembre 2026)
+## État du registre (23 décembre 2026)
 
-- 62 entrées : 29 `provisional`, 33 `pending`, 0 `decided`.
+- 70 entrées : 29 `provisional`, 41 `pending`, 0 `decided`.
 - 29 `provisional` : lecture écrite explicite, réglage à titre provisoire. 19 sont réglées sur une
   autre option que `do` (partie 1) ; 10 sur `do`, parce que le Code y dit la même chose que DO
   (partie 2). Cinq des 19 ne changent aucun jour de 2020-2050 (mesuré au lot P15) : deux ne sont
@@ -32,12 +32,14 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
   encore, faute de point de décision), deux sont consultées avec des options aux mêmes issues
   (`commemorationOrder`, `massCommemorationLimitChoice`). `dedicationFeasts` ne change que la règle
   citée, pas la couleur.
-- 33 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
+- 41 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
   (partie 3) : 16 à deux options, 5 à une seule (quatre confirmations et un affichage, dont les notes
-  décrivent les deux réponses possibles). Les 12 autres (phases 3 et 5, hors phase, propres locaux)
-  n'ont pas de point de décision avant leur phase (partie 4) : aucune réponse n'est attendue
-  maintenant, sauf si le propriétaire le souhaite pour `monthWeeksOctoberNovember`, qui a déjà ses
-  options et sa recommandation. `septemberEmberUnderMatthew` a déjà ses deux options ; sa
+  décrivent les deux réponses possibles). Les 20 autres (phases 3 et 5, hors phase, propres locaux)
+  sont en partie 4. Huit viennent de l'ordinaire de la messe (phase 3, 23 décembre 2026) : elles
+  attendent une réponse, avec une recommandation chacune ; `lowMassIncensation` a seule un point de
+  décision et deux options. Les 12 dernières n'ont pas de point de décision avant leur phase : aucune
+  réponse n'est attendue maintenant, sauf si le propriétaire le souhaite pour
+  `monthWeeksOctoberNovember`, qui a déjà ses options et sa recommandation. `septemberEmberUnderMatthew` a déjà ses deux options ; sa
   recommandation attend la phase 5.
 - Ces nombres sont recomptés depuis le registre (script du lot P15, hors Git) ; ils égalent ceux de
   l'ADR 0008, section 7.6.
@@ -77,6 +79,10 @@ Mesures du 11 décembre 2026, sur 2020-2050 (11 323 jours, 11 592 messes), base 
 23 décembre 2026, le titre et le rang (`horas.` et `missa.`) et les parties ajoutées avant et après la
 messe étant comparés aussi : seuls changent les nombres de `massPrecedenceRanks`,
 `saturdayJanuary12Office` et `annunciationAndJosephAfterEaster` (mêmes jours, plus de clés par jour).
+Refaites encore le même jour, l'ordinaire de la messe étant comparé (`missa.ordinary.script`, les lignes de
+l'Ordo gardées ; `missa.ordinary.calls`, la valeur des appels ; `missa.ordinary.text`, la messe entière) :
+aucun jour ne change ; les nombres de 11 entrées montent, parce qu'un propre, une préface, un Credo ou un
+dernier Évangile changé change aussi le texte de la messe, compté une fois de plus.
 
 - « Jours où la règle joue » (`appliesOn`) et « jours où les options divergent » (`disagreesOn`) :
   ceux du registre. Les jours de divergence sont mesurés sur la passe de fidélité (toutes les autres
@@ -85,7 +91,7 @@ messe étant comparés aussi : seuls changent les nombres de `massPrecedenceRank
   passe des réglages (politique `current`) que la comparaison attribue à l'entrée
   (`decisionDisagreements` de `tools/reference/liturgy-expected-counts.json`). L'attribution se fait
   par jour : un écart compte pour chaque entrée dont l'issue de l'option prise diffère ce jour-là de
-  celle de `do`, et pour chaque clé active. Au total : 2 255 écarts sous `current`, dont 2 252 hors de la passe de
+  celle de `do`, et pour chaque clé active. Au total : 3 278 écarts sous `current`, dont 3 275 hors de la passe de
   fidélité, tous attribués (catégorie `owner-decision`) ; les 3 autres sont classés
   (`divinum-officium-bug`, couleur du 3 février).
 - « Si `x` remplaçait le réglage courant » : rapport d'impact de
@@ -96,7 +102,7 @@ messe étant comparés aussi : seuls changent les nombres de `massPrecedenceRank
   (texte composé d'une section des propres), etc. Une messe compte une fois par messe du jour.
   Rapports (hors Git, sans texte) : `.cache/reference/liturgy/impact/impact-<id>-<option>.json`.
   Le rapport isole l'effet d'une seule option : il peut différer des écarts attribués, comptés par
-  jour (`roseVestments` : 186 écarts attribués, 124 unités changées ; aussi `adventPreface`,
+  jour (`roseVestments` : 217 écarts attribués, 124 unités changées ; aussi `adventPreface`,
   `papalCoronationAnniversary`, `pentecostVigilOfficeColor`, `dayColorSource`,
   `prefaceFromCommemoration`, `rogationsGreaterLitanies` : remarque de chaque entrée). Il ne voit que
   les clés comparées : une option qui ne change que la règle citée ou la messe montrée d'abord n'y
@@ -115,6 +121,16 @@ messe étant comparés aussi : seuls changent les nombres de `massPrecedenceRank
 
 ## Entrées liées : à répondre ensemble
 
+- `footOfTheAltarAfterProcession`, `lowMassIncensation`, `palmSundayLastGospel` : la messe montrée le
+  2 février, aux Cendres et aux Rameaux suit-elle la bénédiction ? DO le suppose (ni prières au bas de
+  l'autel, ni dernier Évangile aux Rameaux). La première la pose aussi pour la messe des Rogations, où DO
+  suppose le contraire : prières dites, donc sans procession (CR n. 424e). La procession elle-même :
+  `litaniesProcession`, hors phase. `requiemLastGospelBeforeAbsolution` pose la même question pour
+  l'absoute (CR n. 510).
+- `holyThursdaySolemnMass`, `kissOfPeaceInLowMass`, `leoninePrayers` : la forme solennelle du Jeudi saint
+  chez DO donne le baiser de paix à la messe chrismale et ôte les prières de Léon XIII.
+- `massNumbersShown` : le 2 novembre et à Noël, l'ordinaire suit la messe choisie ; rien de plus à
+  décider pour lui.
 - `massPrecedenceRanks` et `ascensionVigilMassRank` : sous le réglage courant (`office-ranks`), la
   messe suit le côté gagnant de l'office ; `ascensionVigilMassRank` n'y change alors plus rien. Mesuré
   le 11 décembre 2026 aux quatre années que cite le registre (vigile le 11 mai 2067, 2078 et 2089,
@@ -147,23 +163,23 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 
 | Entrée | Partie | Sorte | Phase | Réglage courant | État | Jours | Écarts |
 |---|---|---|---|---|---|---|---|
-| [`massPrecedenceRanks`](#massprecedenceranks) | 1.1 | `disagreement` | `2` | `office-ranks` | `provisional` | 1 | 18 |
-| [`saturdayJanuary12Office`](#saturdayjanuary12office) | 1.1 | `disagreement` | `2` | `saturday-office` | `provisional` | 4 | 80 |
+| [`massPrecedenceRanks`](#massprecedenceranks) | 1.1 | `disagreement` | `2` | `office-ranks` | `provisional` | 1 | 20 |
+| [`saturdayJanuary12Office`](#saturdayjanuary12office) | 1.1 | `disagreement` | `2` | `saturday-office` | `provisional` | 4 | 84 |
 | [`ascensionVigilMassRank`](#ascensionvigilmassrank) | 1.1 | `latent` | `2` | `feast` | `provisional` | 0 | 0 |
-| [`missionSundayCollect`](#missionsundaycollect) | 1.2 | `disagreement` | `2` | `sub-unica` | `provisional` | 31 | 97 |
-| [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | 1.2 | `disagreement` | `2` | `privileged` | `provisional` | 8 | 38 |
-| [`papalCoronationAnniversary`](#papalcoronationanniversary) | 1.2 | `disagreement` | `2` | `configured` | `provisional` | 34 | 125 |
+| [`missionSundayCollect`](#missionsundaycollect) | 1.2 | `disagreement` | `2` | `sub-unica` | `provisional` | 31 | 128 |
+| [`rogationsGreaterLitanies`](#rogationsgreaterlitanies) | 1.2 | `disagreement` | `2` | `privileged` | `provisional` | 8 | 46 |
+| [`papalCoronationAnniversary`](#papalcoronationanniversary) | 1.2 | `disagreement` | `2` | `configured` | `provisional` | 34 | 156 |
 | [`commemorationOrder`](#commemorationorder) | 1.2 | `disagreement` | `2` | `precedence-table` | `provisional` | 0 | 0 |
 | [`commemorationCountLowerClasses`](#commemorationcountlowerclasses) | 1.2 | `disagreement` | `2` | `two` | `provisional` | 0 | 0 |
 | [`massCommemorationLimitChoice`](#masscommemorationlimitchoice) | 1.2 | `disagreement` | `2` | `first-by-order` | `provisional` | 0 | 0 |
-| [`credoSecondClassFeasts`](#credosecondclassfeasts) | 1.3 | `disagreement` | `2` | `listed-feasts-only` | `provisional` | 27 | 27 |
-| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | 1.3 | `disagreement` | `2` | `no-credo` | `provisional` | 50 | 50 |
-| [`adventPreface`](#adventpreface) | 1.3 | `disagreement` | `2` | `trinity-or-common` | `provisional` | 708 | 1532 |
-| [`prefaceFromCommemoration`](#prefacefromcommemoration) | 1.3 | `disagreement` | `2` | `never` | `provisional` | 56 | 134 |
-| [`roseVestments`](#rosevestments) | 1.4 | `display` | `2` | `violet-or-rose` | `provisional` | 62 | 186 |
+| [`credoSecondClassFeasts`](#credosecondclassfeasts) | 1.3 | `disagreement` | `2` | `listed-feasts-only` | `provisional` | 27 | 81 |
+| [`credoThirdClassMarianFeasts`](#credothirdclassmarianfeasts) | 1.3 | `disagreement` | `2` | `no-credo` | `provisional` | 50 | 150 |
+| [`adventPreface`](#adventpreface) | 1.3 | `disagreement` | `2` | `trinity-or-common` | `provisional` | 708 | 2267 |
+| [`prefaceFromCommemoration`](#prefacefromcommemoration) | 1.3 | `disagreement` | `2` | `never` | `provisional` | 56 | 195 |
+| [`roseVestments`](#rosevestments) | 1.4 | `display` | `2` | `violet-or-rose` | `provisional` | 62 | 217 |
 | [`dayColorSource`](#daycolorsource) | 1.4 | `disagreement` | `2` | `office-and-mass` | `provisional` | 108 | 46 |
 | [`triduumOfficeColor`](#triduumofficecolor) | 1.4 | `disagreement` | `2` | `violet` | `provisional` | 62 | 62 |
-| [`pentecostVigilOfficeColor`](#pentecostvigilofficecolor) | 1.4 | `disagreement` | `2` | `white-until-mass` | `provisional` | 31 | 35 |
+| [`pentecostVigilOfficeColor`](#pentecostvigilofficecolor) | 1.4 | `disagreement` | `2` | `white-until-mass` | `provisional` | 31 | 36 |
 | [`dedicationFeasts`](#dedicationfeasts) | 1.4 | `disagreement` | `2` | `all-dedications` | `provisional` | 27 | 0 |
 | [`sungMassCommemorations`](#sungmasscommemorations) | 1.5 | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — | — |
 | [`saturdayOfOurLadyInChristmastide`](#saturdayofourladyinchristmastide) | 2 | `confirmation` | `2` | `do` | `provisional` | — | — |
@@ -206,6 +222,14 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 | [`immaculateConceptionVespers`](#immaculateconceptionvespers) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`monthWeeksOctoberNovember`](#monthweeksoctobernovember) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
+| [`footOfTheAltarAfterProcession`](#footofthealtarafterprocession) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
+| [`lowMassIncensation`](#lowmassincensation) | 4.2 | `disagreement` | `3` | `do` | `pending` | 93 | 0 |
+| [`holyThursdaySolemnMass`](#holythursdaysolemnmass) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
+| [`communionOfTheFaithful`](#communionofthefaithful) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
+| [`leoninePrayers`](#leonineprayers) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
+| [`kissOfPeaceInLowMass`](#kissofpeaceinlowmass) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
+| [`lavaboGloriaPatriInPassiontide`](#lavabogloriapatriinpassiontide) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
+| [`requiemLastGospelBeforeAbsolution`](#requiemlastgospelbeforeabsolution) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
 | [`litaniesProcession`](#litaniesprocession) | 4.2 | `disagreement` | `out-of-phase` | `do` | `pending` | — | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | 4.2 | `disagreement` | `local` | `do` | `pending` | — | — |
 | [`passauCommemorations1960`](#passaucommemorations1960) | 4.2 | `disagreement` | `local` | `do` | `pending` | — | — |
@@ -234,8 +258,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 1 jour : 2049-03-09.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2049-03-09.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 18.
-  - si `do` remplaçait le réglage courant : 1 jour (2049-03-09), 18 unités : missa.color 1, missa.commemorations 1, missa.commune 1, missa.gloria 1, missa.propers.Communio 1, missa.propers.Evangelium 1, missa.propers.Graduale 1, missa.propers.Introitus 1, missa.propers.Lectio 1, missa.propers.Offertorium 1, missa.propers.Oratio 1, missa.propers.Postcommunio 1, missa.propers.Secreta 1, missa.rank 1, missa.rankLine 1, missa.rule 1, missa.title 1, missa.winner 1.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 20.
+  - si `do` remplaçait le réglage courant : 1 jour (2049-03-09), 20 unités : missa.color 1, missa.commemorations 1, missa.commune 1, missa.gloria 1, missa.ordinary.script 1, missa.ordinary.text 1, missa.propers.Communio 1, missa.propers.Evangelium 1, missa.propers.Graduale 1, missa.propers.Introitus 1, missa.propers.Lectio 1, missa.propers.Offertorium 1, missa.propers.Oratio 1, missa.propers.Postcommunio 1, missa.propers.Secreta 1, missa.rank 1, missa.rankLine 1, missa.rule 1, missa.title 1, missa.winner 1.
   - remarque sur la mesure (lot P15) : aux vigiles de l’Ascension latentes, sous les réglages courants, cette entrée décide aussi de l’issue d’`ascensionVigilMassRank` (voir « Entrées liées »).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/massPrecedenceRanks.test.ts` ; avec la base, une fois par option : 2049-03-09.
 - Notes du registre (recopiées) : Seul gagnant différent entre domaines sur 342 fichiers aux rangs différents (vérifié).
@@ -256,8 +280,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 80.
-  - si `do` remplaçait le réglage courant : 4 jours (2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12), 80 unités : horas.rank 4, horas.title 4, horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 84.
+  - si `do` remplaçait le réglage courant : 4 jours (2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12), 84 unités : horas.rank 4, horas.title 4, horas.winner 4, missa.commune 4, missa.ordinary.text 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/saturdayJanuary12Office.test.ts` ; avec la base, une fois par option : 2030-01-12.
 - Notes du registre (recopiées) : VAR n. 24 et CR n. 213 : quand le Ier dimanche après l’Épiphanie tombe le 13 janvier, le début de la Ire épître aux Corinthiens (Écriture occurrente) se lit le samedi qui précède. L’office de la Vierge le samedi est un office ordinaire (CR n. 169) ; ses deux premières leçons sont de l’Écriture occurrente (CR n. 221a) : il lit donc ce début. Les trois règles s’accordent avec n. 78. Lecture proposée, à valider par le propriétaire comme toute writtenRubricsOption.
 - Recommandation : valider `saturday-office` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -301,8 +325,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 31 jours.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours. Chaque dimanche du 18 au 24 octobre (avant-dernier dimanche d’octobre).
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 97.
-  - si `do` remplaçait le réglage courant : 31 jours (du 2020-10-18 au 2050-10-23), 97 unités : missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.commemorations 26, missa.propers.Secreta 9.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 128.
+  - si `do` remplaçait le réglage courant : 31 jours (du 2020-10-18 au 2050-10-23), 128 unités : missa.ordinary.text 31, missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.commemorations 26, missa.propers.Secreta 9.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/missionSundayCollect.test.ts` ; avec la base, une fois par option : 2021-10-24.
 - Notes du registre (recopiées) : Jours notables : oraison perdue le 18 (2020, 2026, 2037, 2043, 2048) ; mémoire de Commune/Propaganda le 20 (2024, 2030, 2041, 2047). Transfert T17. Incohérence des données de DO (f.txt seul). Deux questions ouvertes sur l'option sub-unica (relecture de P13, 11 décembre 2026 ; ADR 0008, « Points laissés au propriétaire » ; docs/messe.md, règle 7). (1) Forme : la composition joint l'oraison de la Propagation (Tempora/10-DUP, [Commemoratio <type>]) juste après l'oraison du jour, sans « _ » ni $Oremus, titre « !Pro fidei propagatione » gardé ; la conclusion de la Propagation conclut les deux (chemin sub unica de DO d'avant 1960, `pr` l. 218-238, 263-264 et 765-791). Les n. 444 à 446 disent « sous une seule conclusion » sans décrire la forme. Réponses possibles : (a) garder la forme codée ; (b) prendre la forme que DO donne à l'autre oraison sub unica de 1960, celle du pape (n. 449 ; `pr` l. 249-255 : « _ » et un titre avant l'oraison jointe) ; le texte des oraisons ne change pas. Recommandation : (a), forme de DO pour cette oraison même. (2) Couronnement réglé (papalCoronationAnniversary, option configured) un dimanche des Missions : deux oraisons à joindre sub unica (n. 449 et 453), n. 445 n'en admet qu'une. Second tour de la relecture de P13 (11 décembre 2026) : la question devient l'entrée coronationOnMissionSunday (point de décision, réglé sur do : oraison du pape jointe, Propagation dite en mémoire ; recommandation : coronation-only, Propagation omise). Le comportement du premier tour (trois oraisons sous la seule conclusion de celle du pape, contraire à n. 445) est retiré.
 - Recommandation : valider `sub-unica` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`. Question liée (notes du registre, ci-dessus) ; recommandation du registre : (a), forme de DO pour cette oraison même.
@@ -322,9 +346,9 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque 25 avril (mardi de Pâques si Pâques ou le lundi de Pâques tombe le 25).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 8 jours : 2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 38.
-  - si `do` remplaçait le réglage courant : 8 jours (2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25), 32 unités : missa.commemorations 8, missa.propers.Oratio 8, missa.propers.Postcommunio 8, missa.propers.Secreta 8.
-  - remarque sur la mesure (lot P15) : le rapport d’impact compte 32 unités (mémoires et trois oraisons, 8 jours) ; les 6 autres écarts attribués (38) sont la préface et la `Prefatio` des dimanches 25 avril 2021, 2027 et 2032 (DO : `Apostolis` ; Vigilia : `Pasch`), attribuées aussi à `prefaceFromCommemoration` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`).
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 46.
+  - si `do` remplaçait le réglage courant : 8 jours (2021-04-25, 2025-04-25, 2027-04-25, 2030-04-25, 2032-04-25, 2038-04-27, 2041-04-25, 2049-04-25), 40 unités : missa.commemorations 8, missa.ordinary.text 8, missa.propers.Oratio 8, missa.propers.Postcommunio 8, missa.propers.Secreta 8.
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : le rapport d’impact compte 40 unités (mémoires, trois oraisons et texte de la messe, 8 jours) ; les 6 autres écarts attribués (46) sont la préface et la `Prefatio` des dimanches 25 avril 2021, 2027 et 2032 (DO : `Apostolis` ; Vigilia : `Pasch`), attribuées aussi à `prefaceFromCommemoration` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/rogationsGreaterLitanies.test.ts` ; avec la base, une fois par option : 2021-04-25.
 - Notes du registre (recopiées) : 23 des 51 jours où Laudes et messe 1 diffèrent (messe seulement). Option `privileged` telle que codée au lot P11 : mémoire seule aux jours de IIe classe et plus (les 8 jours de désaccord sont tous de rang 5 à 7) ; aux jours de IIIe et IVe classe, en tête des autres mémoires (ordre supposé, CR n. 113, aucun cas en 2020-2050 : les 23 autres jours, S. Marc gagne et sa messe inclut la mémoire). À valider avec la décision.
 - Recommandation : valider `privileged` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`. Réserves du registre, à valider avec la lecture (« supposé », « À valider avec la décision ») : notes du registre, ci-dessus.
@@ -345,10 +369,10 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 34 jours. Consultée quand une option dit l’oraison : chaque 18 mai (DO), et le 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 34 jours. Chaque 18 mai (option configured sans réglage : omise ; DO : dite) ; 19 mai 2023, 2034, 2045 (renvoi de n. 450 sous may-18-with-impediments).
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 125.
-  - si `do` remplaçait le réglage courant : 31 jours (du 2020-05-18 au 2050-05-18), 124 unités : missa.coronatio 31, missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.propers.Secreta 31.
-  - si `may-18-with-impediments` remplaçait le réglage courant : 31 jours (du 2020-05-18 au 2050-05-18), 124 unités : missa.coronatio 31, missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.propers.Secreta 31.
-  - remarque sur la mesure (lot P15) : sous `configured` sans jour réglé, l’oraison n’est jamais dite : les deux autres options changent chacune 31 jours (18 mai, ou 19 mai quand le 18 est l’Ascension, sous `may-18-with-impediments`). L’écart attribué de plus (125) est la couleur de l’office du 18 mai 2024, attribuée aussi à `pentecostVigilOfficeColor`.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 156.
+  - si `do` remplaçait le réglage courant : 31 jours (du 2020-05-18 au 2050-05-18), 155 unités : missa.coronatio 31, missa.ordinary.text 31, missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.propers.Secreta 31.
+  - si `may-18-with-impediments` remplaçait le réglage courant : 31 jours (du 2020-05-18 au 2050-05-18), 155 unités : missa.coronatio 31, missa.ordinary.text 31, missa.propers.Oratio 31, missa.propers.Postcommunio 31, missa.propers.Secreta 31.
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : sous `configured` sans jour réglé, l’oraison n’est jamais dite : les deux autres options changent chacune 31 jours (18 mai, ou 19 mai quand le 18 est l’Ascension, sous `may-18-with-impediments`). L’écart attribué de plus (156) est la couleur de l’office du 18 mai 2024, attribuée aussi à `pentecostVigilOfficeColor`.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/papalCoronationAnniversary.test.ts` ; avec la base, une fois par option : 2020-05-18, 2023-05-19.
 - Notes du registre (recopiées) : Tests dans les deux sens : 2023-05-18 (DO : oraison ; may-18-with-impediments : aucune) et 2023-05-19 (DO : aucune ; may-18-with-impediments : oraison). Ligne morte C05-18=Votive/Coronatio de Generale.txt sans rapport (clé jamais lue). Question au propriétaire (relecture de P12, 11 décembre 2026) : jour du renvoi, lecture (a) ou (b) (voir la lecture des rubriques) ? Recommandation : (b). N. 449 renvoie à n. 363 pour l’empêchement, n. 450 au renvoi de la messe conventuelle (n. 364), et n. 364 lie le renvoi de l’oraison à celui de cette messe ; n. 363b est la seule règle du Code qui nomme le jour d’un renvoi accidentel. « Ainsi empêché » (n. 450) se lirait alors comme un raccourci. À relire sur l’édition latine (Q-E1). Le réglage provisoire (configured) suit la lecture (a), codée au lot P12 ; la lecture (b) n’est pas codée : elle deviendra une option si elle est retenue. Sous (b), le renvoi peut aller jusqu’à 13 jours après l’anniversaire empêché, mesuré sur tout le domaine du moteur (1583-4099, politiques current et divinum-officium ; second tour de la relecture de P12) : Jeudi saint 22 mars 2035 ou 2046 (Pâques le 25 mars), renvoi au 4 avril, l’Annonciation et S. Joseph étant renvoyées aux lundi et mardi après le dimanche in Albis (n° 11) ; plus longue suite de jours de Ire classe : 17 (du dimanche des Rameaux au mardi après le dimanche in Albis, par exemple en 1595). La lecture (b) se coderait par une recherche vers l’avant sans fenêtre fixe, ou avec une fenêtre d’au moins 13 jours. readingIsExplicit reste vrai pour la question posée face à DO (date et nom du pape régnant, empêchement, existence du renvoi : explicites) ; seul le jour du renvoi ne l’est pas, et il est posé ici. Aucun jour de 2020-2050 ne sépare (a) et (b) sous les réglages par défaut : configured n’a pas de date, et le 18 mai à l’Ascension donne le 19 mai sous les deux. Exemples (mesurés par la relecture de P12) : avec une date réglée au 20 avril, Pâques le 20 avril (2025, 2087, 2098) renvoie l’oraison au lundi de Pâques sous (a), après le dimanche in Albis sous (b) ; sous may-18-with-impediments, la Pentecôte un 18 mai (36 fois de 1583 à 2600, aucune en 2020-2050) la renvoie au lundi de Pentecôte sous (a), après la Trinité sous (b). Autres jours qui les séparent, avec une date réglée, en 2020-2050 (mesurés sur la base publique, second tour de la relecture de P12) : Christ-Roi le 31 octobre 2021, 2027 et 2032 : (a) 1er novembre (Toussaint, n° 11), (b) 3 novembre (Défunts le 2, n° 8) ; Sacré-Cœur le 23 juin 2028 : (a) 24 juin (S. Jean-Baptiste, n° 11), (b) 25 juin ; Sacré-Cœur le 28 juin 2030 : (a) 29 juin (S. Pierre et S. Paul, n° 11), (b) 30 juin. Nom du pape (second tour de la relecture de P12, puis relecture de P13) : sous chaque option, celui du réglage popeName, comme le réglage « Pope » de DO (quelle que soit la date) ; « N. » sans réglage, comme l’oracle. Le défaut de DO (réglage « Pope » à « Leone,Leo », d’où « Leonem » dans l’oraison) n’est pas repris : le nom du pape régnant est un réglage, pas une donnée du moteur. Écart au rendu par défaut de DO noté (docs/messe.md, « Couronnement ») ; la clé comparée coronatio ne porte que « dite » ou « omise ». Depuis le lot P13, les clés des propres Oratio, Secreta et Postcommunio comparent aussi le « N. » de l’oraison jointe ; le moteur le rend sans popeName, comme l’oracle : la passe de fidélité ne voit donc pas cet écart (tools/reference/README.md, « Réglages de DO absents de l’oracle »). Relecture de P13 (11 décembre 2026) : le nom du pape se donne sous deux formes (accusatif pour l'oraison du couronnement, ablatif pour le canon), mises telles quelles ; le moteur ne décline aucun nom (décision technique, ADR 0008, section 6.4 ; docs/messe.md, « Noms du pape et de l'évêque »). Second tour : le nom est un réglage à part (popeName, comme bishopName pour l'évêque), sans date, car le canon le dit chaque jour ; sous configured, le réglage papalCoronation ne donne que le jour (mois, jour). Le propriétaire saisira le jour et les deux formes de chaque nom. Couronnement réglé un dimanche des Missions sous l'option sub-unica de missionSundayCollect : entrée coronationOnMissionSunday (CR n. 444, 445, 449, 453). Anniversaire un 29 février (relecture de P12, écrit ici le 23 décembre 2026 ; question ouverte, rien n'est tranché) : n. 449 demande l'oraison au jour anniversaire et ne dit pas où il tombe les années communes. Réponses possibles : le 28 février, le 1er mars, ou les seules années bissextiles. Indice, pas une règle : les années bissextiles, les fêtes d'après le 23 février sont dites un jour plus tard (S. Matthias le 25, S. Gabriel le 28), et le 29 février prend la clé 02-28 du sanctoral, vide en 1960 (leapYearFeasts ; CAL, février ; TAB). En attendant, le réglage papalCoronation refuse cette date (erreur, jamais une oraison omise sans le dire). Recommandation : garder ce refus tant qu'aucun pape régnant n'a été couronné un 29 février. Sans effet sur 2020-2050 : aucune date n'est réglée.
 - Recommandation : valider `configured` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : retenir une autre option (`do`, `may-18-with-impediments`). Deux questions liées (notes du registre, ci-dessus) : jour du renvoi, recommandation du registre : (b) ; anniversaire un 29 février, recommandation du registre : garder le refus du réglage.
@@ -436,8 +460,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 772 jours (mesuré). Fêtes de IIe classe du sanctoral, hors vigiles, à chaque messe où elles sont dites ; exemple 2026-08-10.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 27 jours (mesuré). S. Laurent (10 août) en semaine, seule fête de IIe classe hors de n. 475c et 475e où DO dit le Credo en 2020-2050 (S. Anne et S. Joachim : pas de Credo chez DO) ; exemple 2026-08-10.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 27.
-  - si `do` remplaçait le réglage courant : 27 jours (du 2020-08-10 au 2050-08-10), 27 unités : missa.credo 27.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 81.
+  - si `do` remplaçait le réglage courant : 27 jours (du 2020-08-10 au 2050-08-10), 81 unités : missa.credo 27, missa.ordinary.script 27, missa.ordinary.text 27.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/credoSecondClassFeasts.test.ts` ; avec la base, une fois par option : 2020-08-10.
 - Notes du registre (recopiées) : Corrigé le 9 décembre 2026 (relecture de P00) : sans n. 475d, l'option écrite ôtait le Credo les 26 et 28 décembre, contre DO (Credo ces jours-là de 2020 à 2050, sortie des prototypes) et contre le Code. Test au lot P12 : Credo le 26 et le 28 décembre sous les deux options.
 - Recommandation : valider `listed-feasts-only` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -457,8 +481,8 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 50 jours (mesuré). Chaque 11 février et 12 septembre où la fête est dite.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 50 jours (mesuré). 11 février et 12 septembre quand la fête est dite.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 50.
-  - si `do` remplaçait le réglage courant : 50 jours (du 2020-02-11 au 2050-09-12), 50 unités : missa.credo 50.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 150.
+  - si `do` remplaçait le réglage courant : 50 jours (du 2020-02-11 au 2050-09-12), 150 unités : missa.credo 50, missa.ordinary.script 50, missa.ordinary.text 50.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/credoThirdClassMarianFeasts.test.ts` ; avec la base, une fois par option : 2020-02-11.
 - Notes du registre (recopiées) : —
 - Recommandation : valider `no-credo` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -478,9 +502,9 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 708 jours (mesuré). Tous les jours de l'Avent sans préface propre.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 708 jours (mesuré). Jours de l’Avent sans préface propre.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 1532.
-  - si `do` remplaçait le réglage courant : 708 jours (du 2020-11-29 au 2050-12-24), 1470 unités : missa.preface 735, missa.propers.Prefatio 735.
-  - remarque sur la mesure (lot P15) : le rapport d’impact compte 1 470 unités (préface et `Prefatio`) ; les 62 autres écarts attribués (couleur de l’office et de la messe des dimanches Gaudete) viennent de `roseVestments` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre »).
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 2267.
+  - si `do` remplaçait le réglage courant : 708 jours (du 2020-11-29 au 2050-12-24), 2205 unités : missa.ordinary.text 735, missa.preface 735, missa.propers.Prefatio 735.
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : le rapport d’impact compte 2 205 unités (préface, `Prefatio` et texte de la messe) ; les 62 autres écarts attribués (couleur de l’office et de la messe des dimanches Gaudete) viennent de `roseVestments` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre »).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/adventPreface.test.ts` ; avec la base, une fois par option : 2020-11-29.
 - Notes du registre (recopiées) : —
 - Recommandation : valider `trinity-or-common` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -500,9 +524,9 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 65 jours (mesuré). Jours où une mémoire a une préface propre et la messe aucune : 16 juillet, 24 septembre en férie… ; aussi la Toussaint et S. Michel un dimanche (mémoire du dimanche, Prefatio=Trinitate), où les options s’accordent.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 56 jours (mesuré). Exemples : 16 juillet, 24 septembre en férie.
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 134.
-  - si `do` remplaçait le réglage courant : 56 jours (du 2020-07-16 au 2050-09-24), 122 unités : missa.preface 61, missa.propers.Prefatio 61.
-  - remarque sur la mesure (lot P15) : le rapport d’impact compte 122 unités (préface et `Prefatio`) ; les 12 autres écarts attribués (134) sont les mémoires de la messe et ses trois oraisons (`commemorations`, `Oratio`, `Secreta`, `Postcommunio`) des dimanches 25 avril 2021, 2027 et 2032, attribués aussi à `rogationsGreaterLitanies` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`).
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 195.
+  - si `do` remplaçait le réglage courant : 56 jours (du 2020-07-16 au 2050-09-24), 183 unités : missa.ordinary.text 61, missa.preface 61, missa.propers.Prefatio 61.
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : le rapport d’impact compte 183 unités (préface, `Prefatio` et texte de la messe) ; les 12 autres écarts attribués (195) sont les mémoires de la messe et ses trois oraisons (`commemorations`, `Oratio`, `Secreta`, `Postcommunio`) des dimanches 25 avril 2021, 2027 et 2032, attribués aussi à `rogationsGreaterLitanies` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre ») (vérifié sur `differences.json`).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/prefaceFromCommemoration.test.ts` ; avec la base, une fois par option : 2020-07-16.
 - Notes du registre (recopiées) : —
 - Recommandation : valider `never` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
@@ -524,11 +548,11 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 62 jours (mesuré).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 62 jours. Gaudete et Laetare ; égal aux 62 jours deeppink de DO (vérifié).
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 186.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 217.
   - si `do` remplaçait le réglage courant : 62 jours (du 2020-03-22 au 2050-12-11), 124 unités : horas.color 62, missa.color 62.
-  - remarque sur la mesure (lot P15) : le rapport d’impact compte 124 unités, la couleur seule ; les 62 autres écarts attribués (préface et `Prefatio` des dimanches Gaudete) viennent d’`adventPreface` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre »).
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : le rapport d’impact compte 124 unités, la couleur seule ; les 93 autres écarts attribués (préface, `Prefatio` et texte de la messe des dimanches Gaudete) viennent d’`adventPreface` : l’attribution se fait par jour (« Lire les mesures » ; paires d’entrées : « Comment répondre »).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/roseVestments.test.ts` ; avec la base, une fois par option : 2020-03-22.
-- Notes du registre (recopiées) : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 186 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 155 au lot P14, piste seule) : 124 de la couleur (office et messe), 31 préfaces de l’Avent des dimanches Gaudete (clé preface du plan, adventPreface) et 31 sections Prefatio des propres (lot P13), l’attribution se faisant par jour et par clé comparée.
+- Notes du registre (recopiées) : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 186 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 155 au lot P14, piste seule) : 124 de la couleur (office et messe), 31 préfaces de l’Avent des dimanches Gaudete (clé preface du plan, adventPreface) et 31 sections Prefatio des propres (lot P13), l’attribution se faisant par jour et par clé comparée. 217 depuis que l’ordinaire de la messe est comparé (23 décembre 2026) : 31 textes de l’ordinaire des mêmes dimanches, changés par la préface.
 - Recommandation : valider `violet-or-rose` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
 - Réponse du propriétaire : à venir.
 
@@ -589,11 +613,11 @@ elles se valident avec elle. Ordre : calendrier, commémoraisons, messe, couleur
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Office de la vigile de la Pentecôte (mesuré à la relecture de P14).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours (mesuré). Chaque jour consulté (clé color de l’office).
-  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 35.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 36.
   - si `do` remplaçait le réglage courant : 31 jours (du 2020-05-30 au 2050-05-28), 31 unités : horas.color 31.
-  - remarque sur la mesure (lot P15) : les 4 écarts attribués de plus (35) sont ceux du couronnement le 18 mai 2024 (vigile de la Pentecôte), attribués aussi à `papalCoronationAnniversary`.
+  - remarque sur la mesure (lot P15 ; nombres du 23 décembre 2026) : les 5 écarts attribués de plus (36) sont ceux du couronnement le 18 mai 2024 (vigile de la Pentecôte), attribués aussi à `papalCoronationAnniversary`.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/pentecostVigilOfficeColor.test.ts` ; avec la base, une fois par option : 2020-05-30.
-- Notes du registre (recopiées) : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 35 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 32 au lot P14, piste seule) : 31 de la couleur et 4 du couronnement du 18 mai 2024 (coronatio, Oratio, Secreta, Postcommunio ; attribution par jour et par clé comparée).
+- Notes du registre (recopiées) : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 35 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 32 au lot P14, piste seule) : 31 de la couleur et 4 du couronnement du 18 mai 2024 (coronatio, Oratio, Secreta, Postcommunio ; attribution par jour et par clé comparée). 36 depuis que l’ordinaire de la messe est comparé (23 décembre 2026) : le texte de la messe du même jour, changé par le couronnement.
 - Recommandation : valider `white-until-mass` (lecture écrite explicite, déjà appliquée par la politique A), ou la refuser : le réglage reviendrait à `do`.
 - Réponse du propriétaire : à venir.
 
@@ -838,7 +862,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 5 jours : 2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 5 jours : 2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `commemorate` remplaçait le réglage courant : 5 jours (2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05), 25 unités : horas.laudesCommemorations 5, missa.commemorations 5, missa.propers.Oratio 5, missa.propers.Postcommunio 5, missa.propers.Secreta 5.
+  - si `commemorate` remplaçait le réglage courant : 5 jours (2020-01-05, 2025-01-05, 2031-01-05, 2042-01-05, 2048-01-05), 30 unités : horas.laudesCommemorations 5, missa.commemorations 5, missa.ordinary.text 5, missa.propers.Oratio 5, missa.propers.Postcommunio 5, missa.propers.Secreta 5.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/holyNameSundayJanuary5Commemoration.test.ts` ; avec la base, une fois par option : 2020-01-05.
 - Notes du registre (recopiées) : Question au propriétaire : do (aucune mémoire) ou commemorate (mémoire de Sancti/01-05cc). Recommandation : do, lecture (1), plus proche du texte de n. 17. Une des deux seules exceptions à l’accord entre l’échelle de DO et n. 91 (vérifié).
 - Recommandation : do, lecture (1), plus proche du texte de n. 17. Raisons : notes du registre, ci-dessus.
@@ -859,7 +883,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 12 jours : 2023-12-31, 2024-12-29, 2028-12-31, 2029-12-30, 2030-12-29, 2034-12-31, 2035-12-30, 2040-12-30, 2041-12-29, 2045-12-31, 2046-12-30, 2047-12-29.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 12 jours : 2023-12-31, 2024-12-29, 2028-12-31, 2029-12-30, 2030-12-29, 2034-12-31, 2035-12-30, 2040-12-30, 2041-12-29, 2045-12-31, 2046-12-30, 2047-12-29.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `octave-day` remplaçait le réglage courant : 12 jours (du 2023-12-31 au 2047-12-29), 60 unités : horas.laudesCommemorations 12, missa.commemorations 12, missa.propers.Oratio 12, missa.propers.Postcommunio 12, missa.propers.Secreta 12.
+  - si `octave-day` remplaçait le réglage courant : 12 jours (du 2023-12-31 au 2047-12-29), 72 unités : horas.laudesCommemorations 12, missa.commemorations 12, missa.ordinary.text 12, missa.propers.Oratio 12, missa.propers.Postcommunio 12, missa.propers.Secreta 12.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/christmasOctaveSundayCommemoration.test.ts` ; avec la base, une fois par option : 2023-12-31.
 - Notes du registre (recopiées) : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (aucune mémoire) ou octave-day (mémoire du jour dans l'octave). Recommandation : do. N. 112c pourrait exclure cette mémoire comme « mémoire du temps », et la lecture octave-day reste à préciser ; la politique A garde DO là où le Code n'est pas explicite.
 - Recommandation : do. Raisons : notes du registre, ci-dessus.
@@ -880,7 +904,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 8 jours : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02, 2046-04-03.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 8 jours : 2035-03-19, 2035-03-25, 2035-04-02, 2035-04-03, 2046-03-19, 2046-03-25, 2046-04-02, 2046-04-03. Les 19 et 25 mars (jours empêchés), seul diffère le jour d'arrivée que le carnet note (transfer.transferred-away). Ajoutés le 10 décembre 2026 (relecture de P09).
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `joseph-first` remplaçait le réglage courant : 4 jours (2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03), 76 unités : horas.title 4, horas.winner 4, missa.commune 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
+  - si `joseph-first` remplaçait le réglage courant : 4 jours (2035-04-02, 2035-04-03, 2046-04-02, 2046-04-03), 80 unités : horas.title 4, horas.winner 4, missa.commune 4, missa.ordinary.text 4, missa.preface 4, missa.propers.Communio 4, missa.propers.Evangelium 4, missa.propers.Graduale 4, missa.propers.Introitus 4, missa.propers.Lectio 4, missa.propers.Offertorium 4, missa.propers.Oratio 4, missa.propers.Postcommunio 4, missa.propers.Prefatio 4, missa.propers.Secreta 4, missa.rank 4, missa.rankLine 4, missa.rule 4, missa.title 4, missa.winner 4.
   - remarque sur la mesure (lot P15) : le rapport d’impact compte 4 jours (2 et 3 avril 2035 et 2046) : les 19 et 25 mars, seul le jour d’arrivée noté dans l’explication diffère.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/annunciationAndJosephAfterEaster.test.ts` ; avec la base, une fois par option : 2035-04-02.
 - Notes du registre (recopiées) : Question au propriétaire : n. 96a (place propre de l'Annonciation, le lundi après in Albis ; option do, comme DO), ou n. 98 étendu à deux fêtes qui ne tombent pas à des jours successifs (office empêché le premier ; option joseph-first) ? Recommandation : do. N. 96a vise ce cas à la lettre ; n. 98 ne s'y appliquerait que par extension ; DO suit n. 96a. Une recommandation ne tranche rien : readingIsExplicit, writtenRubricsOption, réglage et état ne changent que sur sa réponse. Lecture complétée le 9 décembre 2026 (relecture de P00) : n. 96a était cité sans être rendu. Corrigé le même jour (seconde relecture) : n. 98 était rendu comme s'il visait toute fête transférée à des jours successifs ; il vise des fêtes qui tombent à des jours successifs.
@@ -970,7 +994,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 4 jours (mesuré). Consultée quand la liste de la secrète ou de la postcommunion diffère de celle de la collecte (relecture de P13, second tour) : 4 jours en 2020-2050, messe 1, sous les trois politiques (mesuré, test avec base), ceux de disagreesOn. Hors de cette fenêtre, en plus : le 10 mai 1961, 1972, 2051 et 2056 (Pâques le 2 avril, vigile de l'Ascension), où une autre mémoire prend la place.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 4 jours : 2020-05-20, 2023-05-17, 2034-05-17, 2045-05-17. Mesuré (relecture de P13, second tour) : vigile de l'Ascension un 20 mai (S. Bernardin, Sancti/05-20) ou un 17 mai (S. Pascal Baylon, Sancti/05-17), communs C5 sans secrète ni postcommunion propres. DO ne dit aucune mémoire à la secrète ni à la postcommunion ; same-as-collect dit celle de la collecte, texte marqué absent.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `same-as-collect` remplaçait le réglage courant : 4 jours (2020-05-20, 2023-05-17, 2034-05-17, 2045-05-17), 8 unités : missa.propers.Postcommunio 4, missa.propers.Secreta 4.
+  - si `same-as-collect` remplaçait le réglage courant : 4 jours (2020-05-20, 2023-05-17, 2034-05-17, 2045-05-17), 12 unités : missa.ordinary.text 4, missa.propers.Postcommunio 4, missa.propers.Secreta 4.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/secretPostcommunionCommemorations.test.ts` ; avec la base, une fois par option : 2020-05-20.
 - Notes du registre (recopiées) : Relecture de P13, second tour (11 décembre 2026). Les quatre jours hors de 2020-2050 relevés par la relecture (oracle de DO, 1960-1985 et 2051-2075) : S. Antonin (Sancti/05-10, vide C4) est la mémoire de la collecte ; il n'a ni secrète ni postcommunion propres, et DO les cherche dans Commune/C4p, qui n'existe pas (l'office n'ajoute « p » qu'aux communs C1 à C3). DO dit donc Ss. Gordien et Épimaque (Sancti/05-10o) à la secrète et à la postcommunion. Le même défaut de texte touche quatre jours de 2020-2050 (disagreesOn), sans autre mémoire pour prendre la place : DO n'y dit aucune mémoire à la secrète ni à la postcommunion, et l'ancien code de Vigilia, qui passait sans le dire une mémoire sans texte, rendait le même texte (d'où 0 écart avant cette entrée). L'entrée est donc un désaccord, pas une latente (correction faite pendant la relecture). Avant elle, Vigilia reprenait la liste de la collecte et passait S. Antonin sans le dire : ni DO, ni n. 480. Lecture tenue pour non explicite : n. 480 et 505 fixent le nombre et l'ordre, mais aucune des deux options codées ne dit la secrète de la mémoire (le texte que DO cherche manque) ; dire celle du commun non pascal est un choix de texte. Code : la composition refait la liste de chaque oraison avec les réglages du plan (mass/oration-commemorations.ts) ; si elle diffère de celle de la collecte, ce point de décision la choisit, tracé au carnet de la composition (étape commemorations.mass-oration-list). Question au propriétaire : do (forme de DO) ou same-as-collect (n. 480 et 505 ; la secrète absente s'affiche absente). Recommandation : same-as-collect. Troisième lecture possible, non codée : lire la secrète et la postcommunion de la mémoire dans le commun non pascal (Commune/C4, C5) quand le commun pascal manque ; c'est un choix de texte, à faire avec les relecteurs. Tests : secretPostcommunionCommemorations.test.ts (sans base, 10 mai 2051) et compose-mass.test.ts de liturgy-cli (avec base).
 - Recommandation : same-as-collect. Raisons : notes du registre, ci-dessus.
@@ -993,7 +1017,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 120 jours (mesuré). Fête-Dieu, 24 juin, 9 et 18 novembre.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 120 jours (mesuré). Fête-Dieu, 24 juin, 9 et 18 novembre quand la fête est dite.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `ignore-data-prefaces` remplaçait le réglage courant : 120 jours (du 2020-06-11 au 2050-11-18), 240 unités : missa.preface 120, missa.propers.Prefatio 120.
+  - si `ignore-data-prefaces` remplaçait le réglage courant : 120 jours (du 2020-06-11 au 2050-11-18), 360 unités : missa.ordinary.text 120, missa.preface 120, missa.propers.Prefatio 120.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/dataPrefaces.test.ts` ; avec la base, une fois par option : 2020-06-11.
 - Notes du registre (recopiées) : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (préfaces des données) ou ignore-data-prefaces. Recommandation : do jusqu'à la lecture du missel de référence. Que ces préfaces manquent au missel universel de 1962 reste supposé, et la politique A garde DO là où le Code n'est pas explicite.
 - Recommandation : do jusqu'à la lecture du missel de référence. Raisons : notes du registre, ci-dessus.
@@ -1014,7 +1038,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 9 jours (mesuré). Toussaint (5 jours) et S. Michel (4) un dimanche ; exemple 2026-11-01. Sous current, aussi la vigile de Noël un dimanche (4 jours : la préface de l’Avent ôtée, la branche du dimanche est atteinte).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 9 jours (mesuré). Mêmes jours ; exemple 2026-11-01.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `common` remplaçait le réglage courant : 13 jours (du 2020-11-01 au 2048-11-01), 26 unités : missa.preface 13, missa.propers.Prefatio 13.
+  - si `common` remplaçait le réglage courant : 13 jours (du 2020-11-01 au 2048-11-01), 39 unités : missa.ordinary.text 13, missa.preface 13, missa.propers.Prefatio 13.
   - remarque sur la mesure (lot P15) : le rapport d’impact compte 13 jours : les 9 de la passe de fidélité et les 4 vigiles de Noël un dimanche (2023, 2028, 2034, 2045), où le réglage courant d’`adventPreface` ôte la préface de l’Avent (avertissement de la comparaison ; voir « Entrées liées »).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/firstClassFeastOnSundayPreface.test.ts` ; avec la base, une fois par option : 2020-11-01.
 - Notes du registre (recopiées) : Autre option = lecture mécanique, marquée à préciser. Question au propriétaire : do (Trinité) ou common (préface commune). Recommandation : do. N. 494b donne la préface de la Trinité comme préface du temps « aux dimanches » de IIe classe, sans dire si cela vaut pour le jour ou pour la seule messe du dimanche ; la lecture common reste à préciser, et la politique A garde DO là où le Code n'est pas explicite.
@@ -1036,7 +1060,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 41 jours (mesuré). Samedis du 2 au 12 janvier où la messe de la Vierge est dite (45 sous current).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 18 jours (mesuré). Samedis du 2 au 5 janvier où la messe de la Vierge est dite.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `christmas-january-2-5` remplaçait le réglage courant : 18 jours (du 2020-01-04 au 2049-01-02), 36 unités : missa.preface 18, missa.propers.Prefatio 18.
+  - si `christmas-january-2-5` remplaçait le réglage courant : 18 jours (du 2020-01-04 au 2049-01-02), 54 unités : missa.ordinary.text 18, missa.preface 18, missa.propers.Prefatio 18.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/saturdayOfOurLadyChristmastidePreface.test.ts` ; avec la base, une fois par option : 2020-01-04.
 - Notes du registre (recopiées) : Corrigé le 4 décembre 2026 : l’ancienne option « Noël ou Épiphanie » lisait mal n. 485b pour le 7 au 12 janvier. Question au propriétaire : do (préface de la Vierge) ou christmas-january-2-5. Recommandation : do. N. 482 garde la préface propre d'une messe ; l'exception de n. 484b n'est sûre que dans l'octave, la portée de l'incise « du 2 au 5 janvier » restant ambiguë ; la politique A garde DO là où le Code n'est pas explicite.
 - Recommandation : do. Raisons : notes du registre, ci-dessus.
@@ -1057,7 +1081,8 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque dimanche des Rameaux.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `proper-without-procession` remplaçait le réglage courant : 31 jours (du 2020-04-05 au 2050-04-03), 31 unités : missa.lastGospel 31.
+  - si `proper-without-procession` remplaçait le réglage courant : 31 jours (du 2020-04-05 au 2050-04-03), 124 unités : missa.lastGospel 31, missa.ordinary.calls 31, missa.ordinary.script 31, missa.ordinary.text 31.
+  - remarque sur la mesure (23 décembre 2026) : sous `proper-without-procession`, l’ordinaire de la messe met une marque de texte manquant au dernier Évangile : le gagnant des Rameaux n’a pas de section pour lui, et le moteur ne choisit pas un texte à sa place. Retenir cette option demande de désigner ce texte.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/palmSundayLastGospel.test.ts` ; avec la base, une fois par option : 2020-04-05.
 - Notes du registre (recopiées) : Question au propriétaire : do (aucun, messe après la procession, n. 510c) ou proper-without-procession (n. 509). Recommandation : do, le cas de la messe principale. Corrigé le 4 décembre 2026 : l’option propre citait n. 510c au lieu de n. 509.
 - Recommandation : do, le cas de la messe principale. Raisons : notes du registre, ci-dessus.
@@ -1078,7 +1103,7 @@ l'état.
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque vigile de la Pentecôte.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours.
   - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
-  - si `from-vigil` remplaçait le réglage courant : 31 jours (du 2020-05-30 au 2050-05-28), 31 unités : missa.hancIgitur 31.
+  - si `from-vigil` remplaçait le réglage courant : 31 jours (du 2020-05-30 au 2050-05-28), 93 unités : missa.hancIgitur 31, missa.ordinary.calls 31, missa.ordinary.text 31.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/pentecostVigilHancIgitur.test.ts` ; avec la base, une fois par option : 2020-05-30.
 - Notes du registre (recopiées) : Question au propriétaire : do (pas à la vigile) ou from-vigil. Recommandation : do jusqu’à la lecture du missel de référence. Corrigé le 4 décembre 2026 : la règle citée était « VAR Hanc igitur », absente des Variationes ; n. 501 est la règle du Code.
 - Recommandation : do jusqu’à la lecture du missel de référence. Raisons : notes du registre, ci-dessus.
@@ -1260,10 +1285,12 @@ l'état.
 - Recommandation : confirmer DO et clore : avec le contexte complet du jour, notre moteur rend aussi faux. Raisons et autre réponse possible (« Réponses possibles ») : notes du registre, ci-dessus.
 - Réponse du propriétaire : à venir.
 
-## 4. Entrées hors de la phase 2 (12)
+## 4. Entrées hors de la phase 2 (20)
 
 Pas de point de décision avant leur phase : leur réglage (`do`) n'a pas d'effet aujourd'hui. Elles
-figurent ici pour que le dossier couvre tout le registre.
+figurent ici pour que le dossier couvre tout le registre. Exception : `lowMassIncensation` (phase 3), que
+l'ordinaire de la messe consulte ; les sept autres questions de l'ordinaire suivent DO et attendent une
+réponse avant d'avoir une seconde option.
 
 ## 4.1 Office (phase 5)
 
@@ -1424,6 +1451,146 @@ figurent ici pour que le dossier couvre tout le registre.
 - Recommandation : aucun point de décision avant la phase 3 : le réglage `do` n'a aucun effet d'ici là. Aucune réponse n'est attendue maintenant : options et recommandation viendront dans la phase 3 (règle des entrées hors de la phase 2).
 - Réponse du propriétaire : à venir.
 
+### `footOfTheAltarAfterProcession`
+
+- Sorte : `disagreement` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Prières au bas de l'autel : les omettre le 2 février, aux Cendres, aux Rameaux et à la messe des Rogations, quand rien ne dit si la messe suit la bénédiction ou la procession ?
+- Règles citées : CR n. 424.
+- Comportement de DO : Omises toujours le 2 février, aux Cendres et aux Rameaux (règle « omit incipit » du formulaire). Dites toujours à la messe des Rogations, dont le formulaire n'a pas cette règle.
+- Lecture des rubriques (non explicite) : Le n. 424 les fait dire à toute messe, sauf six cas : la messe qui suit la bénédiction et la procession des cierges (a) ou des rameaux (c), celle qui suit la bénédiction et l'imposition des cendres (b), celle de la Vigile pascale (d), la messe des Rogations qui suit la procession des litanies majeures ou mineures (e), et certaines messes après certaines consécrations (f). Quelle messe montrer ces jours-là, il ne le dit pas.
+- Options :
+  - `do` : Omises le 2 février, aux Cendres et aux Rameaux ; dites à la messe des Rogations.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 108 jours (mesuré). 2 février, Cendres et Rameaux : 93. Messe des Rogations, quand elle est celle du jour (lundi et mardi avant l'Ascension) : 15.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026) ; messe des Rogations (n. 424e) ajoutée à sa relecture, le même jour. Une seule option codée. Même question que palmSundayLastGospel (n. 509 et 510c) : à répondre ensemble. La procession des Rogations n'est pas modélisée (litaniesProcession). L'autre réponse : un choix de l'utilisateur, la messe après la bénédiction ou la procession (prières omises) ou sans elle (prières dites). Recommandation : confirmer DO, et dire à l'écran que la messe du 2 février, des Cendres ou des Rameaux suit la bénédiction, et que celle des Rogations est montrée sans la procession.
+- Recommandation : confirmer DO, et dire à l'écran que la messe du 2 février, des Cendres ou des Rameaux suit la bénédiction, et que celle des Rogations est montrée sans la procession. À répondre avec `palmSundayLastGospel`.
+- Réponse du propriétaire : à venir.
+
+### `lowMassIncensation`
+
+- Sorte : `disagreement` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : 2 février, Cendres et Rameaux : montrer l'encensement d'avant l'introït dans une messe basse ?
+- Règles citées : CR n. 426.
+- Comportement de DO : Montré ces trois jours, à la messe basse. La règle « omit incipit » saute au titre suivant, celui de l'encensement, et avale la ligne « !*S » qui le réserve à la messe solennelle. Les autres jours, cette ligne le cache.
+- Lecture des rubriques (non explicite) : L'encensement se fait à la messe solennelle, et peut se faire à toute messe chantée (n. 426). Le Code ne dit pas quelle messe montrer ces jours-là.
+- Options :
+  - `do` : Montré ces trois jours.
+  - `solemn-mass-only` : Réservé à la messe solennelle, comme les autres jours (CR n. 426).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 93 jours (mesuré).
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 93 jours (mesuré). Chaque jour consulté.
+  - écarts avec DO sous le réglage courant, attribués à cette entrée (jour × clé) : 0.
+  - si `solemn-mass-only` remplaçait le réglage courant : 93 jours (du 2020-02-02 au 2050-04-03), 186 unités : missa.ordinary.script 93, missa.ordinary.text 93.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/lowMassIncensation.test.ts` ; avec la base, `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Seule entrée de la phase 3 à point de décision : l'ordinaire la consulte (composeOrdinary), pas le plan ni les propres. Une lecture du code de DO : cet encensement y paraît par un saut de ligne, sans règle qui le demande (supposé). Recommandation : solemn-mass-only.
+- Recommandation : `solemn-mass-only`. L'encensement paraît chez DO par un saut de ligne, pas par une règle (supposé).
+- Réponse du propriétaire : à venir.
+
+### `holyThursdaySolemnMass`
+
+- Sorte : `display` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Jeudi saint : montrer les parties de la messe solennelle (encens, diacre, paix) ?
+- Règles citées : CR n. 271 ; CR n. 426.
+- Comportement de DO : Montrées aux deux messes, même quand une messe basse est demandée : deux encensements, Évangile avec diacre, baiser de paix à la messe chrismale. Les prières de Léon XIII sont ôtées.
+- Lecture des rubriques (non explicite) : Choix d'affichage. Le Code distingue messe solennelle, messe chantée et messe basse (n. 271) ; il ne dit pas laquelle montrer.
+- Options :
+  - `do` : Parties de la messe solennelle.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 31 jours (mesuré).
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : la forme de la messe basse, comme les autres jours. Recommandation : confirmer DO.
+- Recommandation : confirmer DO.
+- Réponse du propriétaire : à venir.
+
+### `communionOfTheFaithful`
+
+- Sorte : `display` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Communion des fidèles pendant la messe : quels textes montrer ?
+- Règles citées : CR n. 502 ; CR n. 503.
+- Comportement de DO : Un lien vers une page à part (Ordo/Communio), la même sous toutes les rubriques : Confiteor et absolution, puis Ecce Agnus Dei et Domine, non sum dignus.
+- Lecture des rubriques (non explicite) : À la communion pendant la messe, le Confiteor et l'absolution sont omis ; restent Ecce Agnus Dei et, trois fois, Domine, non sum dignus (n. 503). Le Code ne dit pas ce que l'app doit montrer à cette place.
+- Options :
+  - `do` : Un renvoi, sans texte dans la messe.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 11261 jours (mesuré). Toute messe, sauf les vendredi et samedi saints.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée : le moteur note à cette place une omission, sans texte. L'autre réponse : montrer le texte de Ordo/Communio sans le Confiteor ni l'absolution. Recommandation : cette autre réponse, à coder après l'accord du propriétaire sur les lignes à garder.
+- Recommandation : montrer le texte de `Ordo/Communio` sans le Confiteor ni l'absolution (n. 503). À coder après l'accord du propriétaire sur les lignes à garder.
+- Réponse du propriétaire : à venir.
+
+### `leoninePrayers`
+
+- Sorte : `display` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Prières de Léon XIII après la messe : quels jours les montrer ?
+- Règles citées : —.
+- Comportement de DO : Montrées après toute messe, dimanches, Noël et messes des défunts compris ; ôtées aux deux messes du Jeudi saint (forme solennelle).
+- Lecture des rubriques (non explicite) : Le Code n'en parle pas (cherché dans la traduction de l'aide de DO). Aucune source dans le dépôt.
+- Options :
+  - `do` : Après toute messe non solennelle.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 11230 jours (mesuré). Toute messe, sauf du jeudi au samedi saints.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. Il manque une source écrite : à fournir par le propriétaire, rien n'est inventé. Recommandation : confirmer DO en attendant, dans une partie que l'on peut replier.
+- Recommandation : confirmer DO en attendant une source écrite, dans une partie que l'on peut replier.
+- Réponse du propriétaire : à venir.
+
+### `kissOfPeaceInLowMass`
+
+- Sorte : `display` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Baiser de paix : le montrer à la messe basse ?
+- Règles citées : —.
+- Comportement de DO : Ôté de toute messe non solennelle, des messes des défunts et de la messe du soir du Jeudi saint (« no Pax »). Montré à la seule messe chrismale.
+- Lecture des rubriques (non explicite) : Le Code n'en parle pas (cherché dans la traduction de l'aide de DO). La rubrique de l'Ordo le réserve au cas où la paix est donnée, sans dire quand.
+- Options :
+  - `do` : Montré à la messe solennelle seulement.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 11199 jours (mesuré). Toute messe basse, hors des messes des défunts.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : montrer le paragraphe avec sa rubrique. Recommandation : confirmer DO.
+- Recommandation : confirmer DO.
+- Réponse du propriétaire : à venir.
+
+### `lavaboGloriaPatriInPassiontide`
+
+- Sorte : `disagreement` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Temps de la Passion : omettre aussi le Gloria Patri du psaume du Lavabo ?
+- Règles citées : CR n. 428.
+- Comportement de DO : Omis aux messes du temps, du dimanche de la Passion au Jeudi saint, comme à l’introït.
+- Lecture des rubriques (non explicite) : Le n. 428 omet le Gloria Patri de l'introït aux messes du temps de la Passion et aux messes des défunts. Il ne parle pas du Lavabo.
+- Options :
+  - `do` : Omis, comme à l'introït.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 361 jours (mesuré).
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'Ordo du missel de 1962 a peut-être une rubrique à cette place (supposé) : à lire dans le missel de référence, encore à désigner. L'autre réponse : le dire. Recommandation : confirmer DO.
+- Recommandation : confirmer DO, puis relire la rubrique du Lavabo dans le missel de référence.
+- Réponse du propriétaire : à venir.
+
+### `requiemLastGospelBeforeAbsolution`
+
+- Sorte : `disagreement` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Messe des défunts suivie de l'absoute : omettre le dernier Évangile ?
+- Règles citées : CR n. 510e.
+- Comportement de DO : Toujours montré. Le code prévoit l'omission quand l'absoute suit (variable $absolutio), mais rien ne pose cette variable. La rubrique de l'Ordo, montrée juste avant à la messe des défunts, dit elle-même l'exception et cite le n. 510e.
+- Lecture des rubriques (non explicite) : Omis aux messes des défunts suivies de l'absoute, sur le corps ou au catafalque (n. 510e). Le plan de la messe ne sait pas si une absoute suit.
+- Options :
+  - `do` : Montré.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). 2 novembre (3 en cas de dimanche). Les messes votives des défunts ne sont pas modélisées.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : un choix de l'utilisateur, avec ou sans absoute. Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
+- Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
+- Réponse du propriétaire : à venir.
+
 ### `litaniesProcession`
 
 - Sorte : `disagreement` ; phase : `out-of-phase` ; groupe : hors phase.
@@ -1437,7 +1604,7 @@ figurent ici pour que le dossier couvre tout le registre.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : à mesurer. 25 avril (mardi de Pâques si les litanies sont transférées, n. 80) ; lundi, mardi et mercredi des Rogations.
 - Tests : aucun point de décision avant la phase de l’entrée.
-- Notes du registre (recopiées) : Ouverte à la relecture de P14 (11 décembre 2026) : le lot l’avait laissée dans l’ADR (« non modélisée »). Hors phase : le plan de la messe ne compte que les messes du jour, sans procession ; la couleur n’a donc pas de partie pour elle. Options et recommandation quand processions et messes de plus seront modélisées. Liée à rogationsGreaterLitanies (mémoire des Rogations à la messe du 25 avril).
+- Notes du registre (recopiées) : Ouverte à la relecture de P14 (11 décembre 2026) : le lot l’avait laissée dans l’ADR (« non modélisée »). Hors phase : le plan de la messe ne compte que les messes du jour, sans procession ; la couleur n’a donc pas de partie pour elle. Options et recommandation quand processions et messes de plus seront modélisées. Liée à rogationsGreaterLitanies (mémoire des Rogations à la messe du 25 avril) et à footOfTheAltarAfterProcession (prières au bas de l'autel de la messe des Rogations, n. 424e).
 - Recommandation : aucun point de décision avant la phase où elle entrera : le réglage `do` n'a aucun effet d'ici là. Aucune réponse n'est attendue maintenant : options et recommandation viendront dans la phase où elle entrera (règle des entrées hors de la phase 2).
 - Réponse du propriétaire : à venir.
 
@@ -1493,7 +1660,7 @@ Rappel (ADR 0008, « Points laissés au propriétaire ») ; elles ne se règlent
 
 ```
 npm run contenu:construire
-npm run liturgie:oracle -- --from 2020 --to 2050 --propers   # repris du cache
+npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary   # repris du cache
 npm run liturgie:comparer -- --check                         # nombres attendus, attributions
 npm run liturgie:comparer -- --decision <id>=<option>        # un rapport d'impact par option
 npm run liturgie:comparer -- --policy written-rubrics        # politique des rubriques écrites
@@ -1504,5 +1671,9 @@ Un mode `--decision` ou `--policy` réécrit aussi `summary.json` et `report.md`
 `.cache/reference/liturgy/` : relancer `--check` après pour retrouver la mesure officielle. Au lot
 P15, `written-rubrics`, puis les 35 options autres que le réglage courant des 34 entrées à point de
 décision et à deux options ou plus, ont été mesurées ainsi, l'une après l'autre (de 20 s à 4 min
-chacune sous Windows, d'autres calculs tournant en même temps). Les années hors de 2020-2050 des exemples (2079) viennent d'un oracle
-calculé à part (`npm run liturgie:oracle -- --from 2079 --to 2079 --propers --output <dossier>`).
+chacune sous Windows, d'autres calculs tournant en même temps). Le 23 décembre 2026, l'ordinaire de la
+messe étant comparé, l'impact des 36 options a été recalculé par un script jetable (hors Git) : le moteur
+face à lui-même, les seuls jours où la décision est consultée, écrit par la même fonction que `--decision`.
+Contrôle : les 35 lignes déjà mesurées retrouvées pour les 39 autres clés ; rapport identique à l'octet à
+celui de la commande pour `lowMassIncensation` et pour `palmSundayLastGospel`. Les années hors de
+2020-2050 des exemples (2079) viennent d'un oracle calculé à part (`npm run liturgie:oracle -- --from 2079 --to 2079 --propers --output <dossier>`).

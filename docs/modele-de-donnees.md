@@ -210,8 +210,8 @@ sans correction et noté, avec sa raison, dans `calendarTitles` de
 `packages/content-builder/language-check-exceptions.json`. Son sort : il reste dans la base tel quel, et
 rien ne le montre. Le moteur et la ligne de commande ne se servent pas de la colonne `title` : ils
 prennent les titres dans `[Rank]` et `[Officium]` du fichier, en latin pour `Sancti/05-26o`
-(**vérifié**, 23 décembre 2026). Le calendrier de l'app (phase 4) doit faire de même. Montrer cette
-colonne, ou écarter ce titre, se demande d'abord au propriétaire.
+(**vérifié**, 23 décembre 2026). Le calendrier de l'app fait de même (`apps/mobile/src/liturgy/day-view.ts`).
+Montrer cette colonne, ou écarter ce titre, se demande d'abord au propriétaire.
 
 ### `temporal_substitutions`
 
@@ -279,7 +279,9 @@ ne compare pas les `id`).
   `user_version`, `database_kind` = `public`, `languages` et `text_count` égaux à ceux de `texts`,
   `divinum_officium_commit` égal au commit de `divinum-officium.json`. `built_at`, `vigilia_commit` et
   `divinum_officium_repository` ne sont pas contrôlés. Détail : [sources-et-droits.md](sources-et-droits.md).
-- L'empreinte du **fichier**, pour l'app (phase 3), se calculera après coup. Elle n'est pas dans la base.
+- L'empreinte du **fichier** n'est pas dans la base. L'app s'en sert (phase 3) : Metro donne le MD5 de la base livrée,
+  l'installation le compare à celui du fichier reçu, et le met dans son nom, `contenu-<MD5>.db`
+  (`apps/mobile/src/content/install-content.ts`).
 
 ## Variantes et textes dépendant du jour
 
@@ -456,8 +458,8 @@ du point `nonRubrica1960Condition`) :
    les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
    sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
    et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
-   `Psalm223` perd son titre et son premier verset). La phase 2 ne les lit pas ; leur traitement
-   s'établit en phase 3 pour l'ordinaire de la messe, en phase 5 pour les psaumes.
+   `Psalm223` perd son titre et son premier verset). L'ordinaire de la messe se lit brut depuis la phase 3
+   ([messe.md](messe.md), « Ordinaire de la messe ») ; le traitement des psaumes s'établit en phase 5.
 3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
    messe ↔ office, substitutions), puis appliquer à la cible les étapes 1 et 2. Après l'étape 2, il
    peut rester un renvoi relatif venu d'une ligne `(condition) @:Section` : le résoudre dans le fichier
@@ -538,8 +540,8 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
 
 ## Langues et traductions
 
-- **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joint le latin et la
-  traduction par `(domain, file, section, variant_condition)`.
+- **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joindra le latin et la
+  traduction par `(domain, file, section, variant_condition)` (phase 7 ; la base publique n'a que le latin).
 - **Une seule source par texte et par langue**. Deux corpus de même langue restent possibles, chacun
   limité par `includedPaths`.
 - **Remplacer une traduction** : nouvelle fiche dans `content/sources/`, puis changer le `sourceId` d'un
@@ -619,8 +621,12 @@ sur les bases) :
 ## Recherche plein texte
 
 La base ne contient pas d'index FTS5 : `node:sqlite` de Node 22.14 n'a pas le module FTS5
-(« no such module: fts5 », SQLite 3.47.2). L'app construira l'index dans une base à elle (phase 3), à
-partir de `texts.id` et `texts.content`, et le reconstruira à chaque remplacement de la base.
+(« no such module: fts5 », SQLite 3.47.2). Depuis la phase 3, l'app construit l'index sur le téléphone, dans une base
+à part, au cache (`apps/mobile/src/search/build-index.ts`) :
+
+- il couvre les textes latins de la messe, communs compris, et les titres des formulaires ; pas encore l'office ;
+- il ne garde que des mots repliés (sans accents, « i » pour « j ») et les numéros `texts.id` ;
+- son nom porte celui de la base de contenu, donc son MD5 : une autre base donne un autre index, et l'ancien est effacé.
 
 ## Fiches de sources et manifeste des actifs
 
@@ -639,8 +645,9 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 ## Migrations
 
 - **Base de contenu** : jamais migrée sur place. Elle est reconstruite de zéro, puis remplacée entière
-  dans l'app (phase 3 : copie, contrôle de l'empreinte du fichier, échange atomique, retour arrière).
-  **À venir.**
+  dans l'app. Fait en phase 3 ([ADR 0009](decisions/0009-architecture-de-l-app.md)) : copie vers un fichier
+  « .partiel », contrôle du MD5, renommage. La version précédente ne s'efface qu'une fois la nouvelle ouverte ; si la
+  nouvelle ne s'installe pas, elle reste en service.
 - Un lecteur lit d'abord `PRAGMA user_version`. Version inconnue : il s'arrête avec un message clair.
   `verifier-droits` refuse déjà une base publique d'un autre schéma (« reconstruis-la »).
 - **Changer le schéma** : une ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, le SQL, les lecteurs, ce
@@ -649,9 +656,12 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 - `compareContentDatabases` lit les schémas 0 (phase 0, noms français), 1 et 2. Il compare
   `temporal_substitutions` quand la référence l'a ; face à une référence aux schémas 0 ou 1, les lignes
   du candidat sont comptées sans être comparées.
-- **Données de l'utilisateur** : seconde base SQLite, jamais mêlée au contenu, avec migrations testées
-  depuis chaque version publiée. **À venir** (phase 3 et suivantes). Une clé qui disparaît laissera
-  une annotation orpheline, montrée comme « texte introuvable ».
+- **Réglages et position de lecture** (phase 3) : base `preferences` d'`expo-sqlite/kv-store`, hors de la base de
+  contenu. Trois clés, en JSON : `settings.v1`, `reading-position.v1` et `theme-before-church.v1` (thème à rendre en
+  quittant « Église »). Une valeur illisible est ignorée.
+- **Autres données de l'utilisateur** (neuvaines, notes, surlignages) : seconde base SQLite, jamais mêlée au
+  contenu, avec migrations testées depuis chaque version publiée. **À venir** (phases 6 à 8). Une clé qui
+  disparaît laissera une annotation orpheline, montrée comme « texte introuvable ».
 
 ## Limites de la version 2
 

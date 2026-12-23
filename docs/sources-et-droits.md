@@ -165,7 +165,7 @@ Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 | Champ | Valeur |
 |---|---|
-| Statut | **`licence_ouverte`, provisoire** : valable pendant le développement, dépôt privé (ADR 0006, option A) |
+| Statut | **`licence_ouverte`, provisoire**, pendant le développement (ADR 0006, option A). Cette décision supposait un dépôt privé ; il est public depuis le 18 décembre 2026 : « État réel », plus bas |
 | Auteurs | Équipe du projet Divinum Officium (saisie et adaptation des textes) |
 | Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
 | Lien | <https://github.com/DivinumOfficium/divinum-officium> |
@@ -184,9 +184,21 @@ Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 - la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval.
 
 Décision du 3 décembre 2026 ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md), acceptée,
-option A) : `licence_ouverte` pendant le développement, dépôt privé. Avant toute publication, le
+option A) : `licence_ouverte` pendant le développement, dans un dépôt privé. Avant toute publication, le
 propriétaire écrit aux mainteneurs de Divinum Officium pour clarifier l'état des droits de ces
-numérisations. Rien ne se publie avant, et le dépôt reste privé.
+numérisations. Aucune app ne se publie avant.
+
+**État réel au 23 décembre 2026** :
+
+- le dépôt GitHub est **public** depuis le 18 décembre 2026 : la condition « dépôt privé » n'est plus remplie ;
+- aucune base ni aucun corpus n'y est versionné ;
+- aucune app n'est publiée ;
+- la réponse des mainteneurs est attendue : la fiche n'en note aucune.
+
+Que faire de ce statut ? Question posée au propriétaire, avec deux options :
+[ADR 0006](decisions/0006-divinum-officium-reference-latine.md), « Note du 23 décembre 2026 ». D'ici là, la fiche
+`do-latin.json` ne change pas. Sa note dit encore « dépôt privé » : elle est recopiée dans la base, et la changer
+demande de reconstruire la base.
 
 **Contenu trié.** La base publique ne garde que ce qui passe les règles de tri (section « Tri du contenu
 « latin » » plus haut) et le contrôle de langue.
@@ -206,18 +218,18 @@ Seule la base privée `content/private/prive.sqlite` contient ce français, pour
 Il n'est récupéré que sur demande (`npm run contenu:sources -- --prive`), jamais en CI : il n'entre donc
 pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en phase 0.
 
-### `assets.json` : images de l'app
+### `assets.json` : polices et images de l'app
 
 Chaque actif déclare `path`, `origin`, `license`, `rightsStatus`, `proof` et `sha256`.
 
-| Fichier | Licence | Statut | Remarque |
+| Fichiers | Licence | Statut | Remarque |
 |---|---|---|---|
-| `apps/mobile/assets/images/icon.png` | MIT (650 Industries, Expo) | `licence_ouverte` | Modèle Expo 58.0.37, sans modification |
-| `apps/mobile/assets/images/android-icon-foreground.png` | MIT (650 Industries, Expo) | `licence_ouverte` | Idem |
-| `apps/mobile/assets/images/splash-icon.png` | MIT (650 Industries, Expo) | `licence_ouverte` | Idem |
+| `Cormorant_*.ttf` (3 graisses) | SIL OFL 1.1 | `licence_ouverte` | Paquet npm `@expo-google-fonts/cormorant` 0.4.2, sans modification ; texte de la licence joint |
+| `EBGaramond_*.ttf` (4 fichiers) | SIL OFL 1.1 | `licence_ouverte` | Paquet npm `@expo-google-fonts/eb-garamond` 0.4.3, sans modification ; texte de la licence joint |
+| `VigiliaSignes-Regular.ttf` | MPL-2.0 | `licence_ouverte` | La croix ✠, dessin original du projet |
+| `icon.png`, `android-icon-foreground.png`, `splash-icon.png` | MPL-2.0 | `licence_ouverte` | La lampe sur son fil, dessin original du projet |
 
-Ces images montrent le **logo d'Expo**, une marque que la licence ne couvre pas. Elles sont provisoires et
-**à remplacer avant toute publication**. Détails et SHA-256 : `apps/mobile/ASSETS.md`.
+Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 
 ## Traductions françaises : situation au 1er décembre 2026
 
@@ -262,7 +274,8 @@ Voir aussi [contribuer.md](contribuer.md), « Proposer ou relire un texte ».
 
 ## Mentions
 
-Textes latins, calendriers et algorithme des conditions de rubriques : Divinum Officium, licence MIT.
+Textes latins, calendriers et une partie du code du moteur (liste : `THIRD_PARTY_LICENSES.md`) : Divinum Officium,
+licence MIT.
 
 > MIT License — Copyright (c) 2026 Divinum Officium
 >
@@ -279,5 +292,3 @@ Textes latins, calendriers et algorithme des conditions de rubriques : Divinum O
 > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 > TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
-
-Images provisoires de l'app : modèle Expo, licence MIT, avis complet dans `apps/mobile/ASSETS.md`.

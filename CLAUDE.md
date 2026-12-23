@@ -8,14 +8,20 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase 2 finie (moteur du calendrier et messe en ligne de commande)**. PR 3 (lots P13 à P17) :
-`noasman971/vigilia#5`, branche `feature/phase-2-messe`, ouverte le 23 décembre 2026. Si elle n'est pas
-mergée : CI verte (`gh pr checks 5`), merge, tag `phase-2`. Ensuite : phase 3 (l'app), dont les parcours
-et les maquettes sont faits et attendent le choix du propriétaire (aucun code d'app avant sa réponse).
+**Phase 3 en cours (l'app)**, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
+accepté la maquette C le 23 décembre 2026 (« Oui, code l'app ») : la page de missel de A, la lumière et la
+navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-utilisateur.md`.
+- Fait : Aujourd'hui, messe entière en latin (ordinaire et propre au fil), calendrier, recherche, réglages, installation
+  contrôlée des textes, trois thèmes, écran couché, tablette, 200 %. Relu sous quatre angles, chaque défaut vérifié à part.
+- Moteur : `composeOrdinary` (`src/mass/ordinary/`), identique à DO sur les 11 592 messes de 2020-2050. 42 clés comparées,
+  3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Huit questions de l'ordinaire au registre.
+- Essayé sur l'émulateur Android (Expo Go) seulement. Jamais essayés : iPhone, TalkBack et VoiceOver, vrai téléphone.
+- Un collaborateur (Mac, iOS, site) travaille par PR : ne pas lui prendre `apps/website`, ses études (`docs/etudes/`) ni les
+  correctifs propres à iOS.
+Phase 2 finie : PR `noasman971/vigilia#5` mergée le 23 décembre 2026 (merge `c433e4c`), tag `phase-2`.
 
 **Reprendre sur un autre poste** : cloner ce dépôt, `npm ci`, `npm run contenu` (télécharge la copie
-épinglée de Divinum Officium, puis construit la base), et suivre `REPRISE.md` du dépôt privé de reprise
-du propriétaire (session, mémoire, maquettes, notes de conception).
+épinglée de Divinum Officium, puis construit la base), `npm run contenu:app` (la copie dans l'app).
 
 Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
 `noasman971/vigilia#2` mergée le 4 décembre 2026, tag `phase-1`. CI verte et même empreinte de base
@@ -228,7 +234,9 @@ ligne) ; à confirmer par `gh pr checks 2`.
 ## Façon de travailler
 
 - **Délégation du 3 décembre 2026.** Le propriétaire a délégué les décisions techniques et le merge :
-  « fais tout attend pas ma relecteure et auto merge les pr ». Donc :
+  « fais tout attend pas ma relecteure et auto merge les pr ». **Elle ne vaut que pour les sessions du propriétaire**
+  (compte GitHub `noasman971`). Une session d'un collaborateur ouvre une PR et s'arrête là : elle n'approuve ni ne
+  merge rien, et pose ses questions au propriétaire. Donc, pour le propriétaire :
   - décision technique : choisir l'option recommandée, l'écrire (ADR ou doc) avec ses raisons, avancer ;
   - PR : on la merge soi-même quand la CI est **verte** (`gh pr checks`), jamais rouge ni en attente ;
     on tague chaque phase après son merge (`phase-1`, `phase-2`…), et on n'attend pas de relecture ;
@@ -284,7 +292,8 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05 ; transaction de lecture jusqu'à la fermeture, lot P17) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation ; depuis le 23 décembre 2026 : `missa.propers.Prelude`, `missa.propers.PostMissam`, `rank` et `title` de l'office et de la messe, 39 clés, toutes bloquantes). Mesure de performance (`liturgie:mesurer`, P17) |
-| `@vigilia/mobile` | Expo SDK 58, Expo Router | Écran vide |
+| `@vigilia/text-markup` | D'un texte de la base aux blocs à afficher (rubrique, verset, croix, titre), sans perdre un caractère ; pur, sans dépendance | Fait pour la messe (phase 3) ; l'office en phase 5 |
+| `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Office, chapelet, français : phases 5, 6, 7 |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
 Chaque paquet exporte `./src/index.ts`, sans compilation (`content-reader` aussi `./node`, jamais
@@ -307,13 +316,15 @@ npm run test:contenu                     # exige la base publique
 npm run contenu:comparer                 # base publique face au moteur Perl de DO (tools/reference) ; -- --check en CI
 npm run contenu:comparer -- --update-expected-counts   # réécrit tools/reference/expected-counts.json ; relire le diff
 npm run contenu:non-regression           # deux bases texte par texte (--reference, --candidate, --output)
-npm run liturgie:oracle -- --from 2020 --to 2050 --propers   # oracle Perl de DO, jour par jour ; cache par manifeste (environ 4 min sans cache)
+npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary   # oracle Perl de DO, jour par jour ; cache par manifeste (ordinaire compris : long sans cache)
 npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes (fidélité, réglages) ; CI (job « Liturgie »)
 npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
 npm run liturgie:comparer -- --decision <id>=<option>   # impact d'une option (.cache/reference/liturgy/impact/) ; relancer --check après
 npm run liturgie:mesurer                 # durée d'un jour, Node et --jitless (2 min, poste au repos) ; --from, --to ; jamais d'échec sur un temps
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
+npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
+npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
 npm run android -w @vigilia/mobile       # Expo Go ; poser $env:EXPO_NO_TELEMETRY = "1" avant
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
@@ -493,9 +504,12 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   leurs deux tables.
 - **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
   la fusion les complète. Fait pour chaque piste depuis « oracle » (10 décembre 2026).
-- **Protection de branche** : `main` n'est pas protégée. La règle « protect main » (18 décembre 2026) ne vise
-  aucune branche (liste vide) et n'interdirait que la suppression et le push forcé (lu par l'API le
-  23 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier `gh pr checks`.
+- **Protection de branche** : `main` est protégée depuis le 23 décembre 2026, à la demande du propriétaire :
+  une approbation d'un propriétaire du code (`.github/CODEOWNERS`), périmée par un nouveau push ; push forcé
+  et suppression interdits ; administrateurs exemptés. La règle « CI verte obligatoire sur main » (même jour) exige
+  « Qualité », « Contenu » et « Liturgie » verts, sans exception, propriétaire compris : renommer un de ces jobs
+  bloque tout merge tant que la règle ne suit pas. La règle « protect main » (18 décembre
+  2026) ne vise aucune branche.
 - **`python3` dans Git Bash** ne rend pas la main (alias du Microsoft Store, **supposé**) : écrire les
   scripts jetables en Node.
 - **Restaurer un fichier par Git** (`git restore`, `git checkout -- …`) : demander d'abord au propriétaire,
@@ -605,9 +619,34 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   les maximums sont du bruit : les jours changent d'une fois à l'autre. Sous `--jitless`, le 25 janvier
   et le 22 février sont vraiment plus longs (environ 8 ms de propres ; motif de `finishDayOration`,
   **supposé**).
+- **Une touche autour d'un défilement (Android)** : jamais de `Pressable` autour d'un `ScrollView`. La vue qui
+  tient le geste l'intercepte avant ses enfants (`JSResponderHandler`), et la page ne défile plus une fois sur
+  deux. Donner la touche aux blocs, dans le défilement (`apps/mobile/src/reading/use-text-press.ts`).
+- **`flexWrap: 'wrap'` et hauteur minimale** : la ligne se range en haut de sa case ; ajouter
+  `alignContent: 'center'` (`src/sheets/parts-sheet.tsx`).
+- **Metro sur un poste chargé** : « Failed to start watch mode » (surveillance des fichiers trop lente) ; il gèle
+  aussi pendant un `npm install`. `CI=1 npx expo start --port 8090 --max-workers 4` se passe de la surveillance ;
+  le relancer alors après chaque correction.
+- **Essai à l'écran sans toucher au téléphone** : `adb shell am start -a android.intent.action.VIEW -d
+  'exp://127.0.0.1:8090/--/messe?date=2026-12-25' host.exp.exponent` ouvre un jour (accueil :
+  `exp://127.0.0.1:8090`, sans `/--`). Changer `font_scale` relance Expo Go.
+- **Oracle avec `--ordinary`** : 21 min à 6 processus sur un poste partagé. Le manifeste ne s'écrit qu'à la fin d'un
+  lancement : sur un poste chargé, lancer par lots d'années avec les mêmes options, puis la commande entière (tout vient
+  du cache).
+- **`Redirect` d'Expo Router** empile une seconde copie des onglets ; `router.push` empile deux fois le même écran sur un
+  double appui. Employer `router.dismissTo` et `router.navigate`.
+- **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
 ## Dette connue
 
+- Traits sans graduel : `missa/Sancti/01-27` et `01-31` `[Tractus]` (même lacune chez DO). L'app le dit
+  (`src/screens/mass/lone-tracts.ts`) ; un test avec la base échoue quand la lacune est comblée : ôter alors le fichier de
+  la liste. Texte à fournir par le propriétaire (`docs/fidelite.md`, « Ce que cela ne prouve pas »).
+- iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
+  build iOS (`docs/publication.md`).
+- Textes de l'ordinaire pas encore dans la recherche ; langue latine non déclarée à TalkBack (ADR 0009).
+- « N. » reste dans quelques oraisons du commun (mémoire de S. Marc le 7 octobre, secrète du 18 août ; 27 jours chacune en
+  2020-2050) : le fichier de messe de DO n'a pas de `[Name]`, et DO rend « N. » aussi. L'office a le nom, à d'autres cas.
 - Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés
   (`horas/Sancti/Bavaria/06-05` `[Officium]` et `[Rank]`, `horas/Sancti/Brasilia/07-09-ReginaPacis`
   `[Rank]`) : une section propre sous condition masque la section héritée, il manque la variante de
@@ -748,6 +787,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   missel de référence n'est pas désigné.
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
+  Le dépôt est public depuis le 18 décembre 2026, alors que l'option A le supposait privé : question ouverte, ADR 0006,
+  « Note du 23 décembre 2026 » (garder `licence_ouverte` provisoire, recommandé, ou repasser le dépôt en privé). Après la
+  réponse : corriger la note de `do-latin.json` (« dépôt privé »), qui entre dans la base, et reconstruire.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
   jour, notre moteur rend faux, comme DO ; proposition de clore (`nonRubrica1960Condition`, point écrit
   au lot P13, consulté 31 jours en 2020-2050 : chaque vigile de l'Ascension). Sens de la
@@ -761,9 +803,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   locaux de DO sont gardés en attendant), nom définitif.
 - Dépôt dans OneDrive : le déplacer, par exemple dans `C:\dev\vigilia` (bases et `.cache` y sont
   synchronisés dans le cloud).
-- Protection de `main` : demande GitHub Pro ou un dépôt public (compte du propriétaire).
 
-Décisions techniques à prendre dans leur phase (déléguées) : outil de test de l'app (phase 3, ADR 0001),
-matrice Node 22.x en CI (optionnelle ; `.nvmrc` fixe 22.14.0), forme des variantes de repli (les 3 écarts
+Décisions techniques à prendre dans leur phase (déléguées) : matrice Node 22.x en CI (optionnelle ; `.nvmrc` fixe 22.14.0), forme des variantes de repli (les 3 écarts
 non corrigés de `docs/fidelite.md` et les 26 clés masquées). Décidé au lot P13 : noms du pape et de
 l'évêque saisis sous deux formes, sans déclinaison (`docs/messe.md`, « Noms du pape et de l'évêque »).

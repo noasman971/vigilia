@@ -41,6 +41,7 @@ Liste : [calendrier.md](../calendrier.md) ; détail : [decisions-rubriques.md](.
 | CR n. X | Code des rubriques de 1960, numérotation continue : 1-137 rubriques générales, 138-268 bréviaire, 269-530 missel. Numéros de la traduction anglaise de l'aide de DO (`web/www/horas/Help/Rubrics/`), déjà dans la copie. Paraphrasé en français, jamais recopié. Les numéros restent « à vérifier » jusqu'à ce que le propriétaire désigne l'édition latine (Q-E1). Le n. 109 manque dans cette traduction |
 | TAB, OCC, CONC | `Tables 1960.txt`, `Occurrence table 1960.jpg` (et `.gif`), `Concurrence table 1960.jpg` (même dossier) |
 | VAR, CAL, YP | `Variationes1960.html`, `1960calendarium.pdf`, `yearparts.pdf` (même dossier) |
+| OM | Rubriques de l'ordinaire de la messe, `web/www/missa/Latin/Ordo/Ordo.txt` (ajouté en phase 3, 23 décembre 2026) |
 
 ## Contexte
 
@@ -70,7 +71,7 @@ Liste : [calendrier.md](../calendrier.md) ; détail : [decisions-rubriques.md](.
 | Sujet | Décision |
 |---|---|
 | Base de contenu | Jamais migrée, reconstruite. Changer le schéma : ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, lecteurs, `docs/modele-de-donnees.md`, tests, dans la même PR (ADR 0007) |
-| Droits | Liste blanche `libre`, `licence_ouverte` (ADR 0003). `do-latin` en `licence_ouverte` pendant le développement, dépôt privé (ADR 0006, option A) |
+| Droits | Liste blanche `libre`, `licence_ouverte` (ADR 0003). `do-latin` en `licence_ouverte` pendant le développement (ADR 0006, option A). Dépôt privé alors, public depuis le 18 décembre 2026 : ADR 0006, « Note du 23 décembre 2026 » |
 | Code de DO porté | Pratique de la phase 1 : avis MIT en tête du fichier, ligne dans `THIRD_PARTY_LICENSES.md` (`conditions.ts`, `divinum-officium-corpus.ts`) |
 | Moteur Perl de DO | Chargé depuis la copie, jamais recopié (`tools/reference/perl/dump-sections.pl`). Perl de Git pour Windows en local, `ubuntu-latest` en CI |
 | Catégories d'écart | `vigilia-bug`, `divinum-officium-bug`, `documented-choice`, `owner-decision` (`tools/reference/src/classifications.ts`) |
@@ -392,7 +393,7 @@ export type ExplanationStep = {
   readonly decision: AppliedDecision | null;
 };
 export type RubricCitation = {
-  readonly source: 'CR' | 'TAB' | 'VAR' | 'CAL' | 'OCC' | 'CONC' | 'YP';
+  readonly source: 'CR' | 'TAB' | 'VAR' | 'CAL' | 'OCC' | 'CONC' | 'YP' | 'OM';
   readonly number: string; // « 91 », « 111b »
 };
 export type RuleCatalogueEntry = {
@@ -1909,24 +1910,25 @@ Attribution :
 
 ### 7.6 Liste
 
-62 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07 ; `coronationOnMissionSunday`,
+70 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07 ; `coronationOnMissionSunday`,
 latente, et `secretPostcommunionCommemorations`, désaccord, à la relecture de P13 ; cinq de la couleur
-à la relecture de P14). Résumé :
+à la relecture de P14 ; huit avec l'ordinaire de la messe, phase 3, 23 décembre 2026). Résumé :
 [calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
 complet (options, lectures, réglage courant, état, jours) :
 [decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
 
-État des lectures (11 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 19
-entrées ; égale à `do` pour 10 confirmations ; `null` pour 33 (lecture non explicite, ou entrée hors de
-la phase 2). `disagreesOn` : liste exacte pour 14 entrées, mesurée pour 20, `null` pour 28. (Au lot
+État des lectures (23 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 19
+entrées ; égale à `do` pour 10 confirmations ; `null` pour 41 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 14 entrées, mesurée pour 21, `null` pour 35. (Au lot
 P00 : 17, 11 et 26 ; `disagreesOn` 12, 15 et 27. `monthWeeksOctoberNovember`, lot P07, ajoute un
 `null` à chacun ; les deux entrées de la relecture de P13 portent `null` à 29 et la liste exacte à
 14 : vide pour `coronationOnMissionSunday`, quatre jours pour `secretPostcommunionCommemorations` ;
 la relecture de P14 ajoute deux lectures autres que `do`, trois `null`, quatre mesures et un
 `disagreesOn` nul ; sa seconde relecture fait de `sacredHeartColor`, confirmation à `do`, un
-désaccord à `null`, mesuré.)
+désaccord à `null`, mesuré ; l'ordinaire de la messe ajoute huit `null` et une mesure,
+`lowMassIncensation`.)
 
-Réglages courants (politique A) : 29 entrées `provisional`, 33 `pending`, aucune `decided`. Les 19
+Réglages courants (politique A) : 29 entrées `provisional`, 41 `pending`, aucune `decided`. Les 19
 entrées réglées sur une autre option que `do` :
 
 | Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
@@ -1959,7 +1961,7 @@ entrées réglées sur une autre option que `do` :
 | Couleur (8) | `roseVestments`, `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`, `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` |
 | Textes (1) | `nonRubrica1960Condition` |
 | Phase 5 (8) | `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`, `lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`, `immaculateConceptionVespers`, `monthWeeksOctoberNovember` |
-| Affichage, phase 3 (1) | `laudesOnlyCommemorationsDisplay` |
+| Affichage, phase 3 (9) | `laudesOnlyCommemorationsDisplay`, `footOfTheAltarAfterProcession`, `lowMassIncensation`, `holyThursdaySolemnMass`, `communionOfTheFaithful`, `leoninePrayers`, `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution` |
 | Hors phase (2) | `sungMassCommemorations`, `litaniesProcession` |
 | Propres locaux (2) | `condition196WithoutSubject`, `passauCommemorations1960` |
 
@@ -2104,7 +2106,8 @@ Précisions du 23 décembre 2026 :
   2041, 2047 : `saturdayJanuary12Office` ; 9 mars 2049 : `massPrecedenceRanks`). Elles sont actives et
   bloquantes comme les autres : l'exception « informatif » est ôtée du code.
 - Deux familles de texte de plus : `missa.propers.Prelude` et `missa.propers.PostMissam`. 39 familles en
-  tout : 8 de l'office, 19 de la messe, 12 textes.
+  tout : 8 de l'office, 19 de la messe, 12 textes. La phase 3 en ajoute trois (même jour) : ordinaire de la
+  messe, `missa.ordinary.*`, 42 en tout, actives et bloquantes.
 - Messes « Full text » : les dix sections de l'Ordo valent `null` des deux côtés (62 messes, 620 unités),
   et sept clés aussi (`gloria`, `credo`, `preface`, `communicantes`, `hancIgitur`, `dismissal`,
   `lastGospel` ; 434 unités). Leur texte est `Prelude`, comparé en entier.
@@ -2213,7 +2216,9 @@ préalables » ; cette section et la section 8.7 avant le lot P02) venait des pr
 ### 8.6 Propres
 
 - Unité : (date, numéro de messe, section), pour les 10 sections de l'Ordo, `Prelude` et `PostMissam`.
-- Texte comparé avant affichage. L'ordinaire se compare à part (phase 1).
+- Texte comparé avant affichage. L'ordinaire se compare à part : ses fichiers depuis la phase 1, la messe entière
+  de chaque jour depuis la phase 3 (clés `missa.ordinary.script`, `calls` et `text`, unité (date, numéro de
+  messe) ; [fidelite.md](../fidelite.md), « Ordinaire de la messe »).
 - Critère : 0 écart inexpliqué ; « aux lignes vides près » accepté et compté.
 - Section que l'Ordo n'affiche pas : texte `null` dans l'oracle, et `source.ordoBranch` dit pourquoi
   (`full-text`, `skipped-by-check-ultima-ev`, `inside-winner-communicantes`, `part-not-requested`
@@ -2335,7 +2340,8 @@ Nouveau job « Liturgie » (`timeout-minutes: 60`), actions épinglées par SHA 
 1. code, Node, `npm ci` ;
 2. copie de DO (même cache que le job « Contenu »), `contenu:sources` si besoin, `contenu:construire` ;
 3. `actions/cache/restore` de `.cache/reference/liturgy/oracle` (dernier oracle du système) ;
-4. `npm run liturgie:oracle -- --from 2020 --to 2050 --propers` (rien à faire si le cache est bon) ;
+4. `npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary` (rien à faire si le cache est
+   bon ; `--ordinary` depuis la phase 3) ;
 5. `actions/cache/save` aussitôt (un échec de la comparaison ne perd pas l'oracle), sous l'empreinte
    du manifeste, s'il a changé ;
 6. `npm run liturgie:comparer -- --check` ;
@@ -2943,11 +2949,12 @@ une section par entrée du registre, dans l'ordre ci-dessous, avec les jours tou
   issues) ; `dedicationFeasts` ne change que la règle citée, pas la couleur (27 jours, mesuré au lot
   P14) ; puis les 10 où le Code dit la même chose que DO. Pour
   `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 33 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
+- **Répondre aux 41 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
   chacune une recommandation dans les notes du registre : 16 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
-  (confirmer DO, ou l'autre lecture). Les 12 hors de la phase 2 (phases 3 et 5, hors phase, propres
-  locaux) recevront options et recommandation dans leur phase, sauf `monthWeeksOctoberNovember` (lot P07),
+  (confirmer DO, ou l'autre lecture). Les 20 hors de la phase 2 (phases 3 et 5, hors phase, propres
+  locaux) recevront options et recommandation dans leur phase, sauf les huit de l'ordinaire de la messe
+  (phase 3 ; [messe.md](../messe.md), « Ordinaire de la messe ») et `monthWeeksOctoberNovember` (lot P07),
   qui les a déjà : semaines omises en octobre et en novembre, `do` (DO) ou `last-weeks-omitted`
   (CR n. 19 et 225 à la lettre) ; recommandation `do` jusqu'à la lecture du propre du temps du
   bréviaire de référence. En phase 2 : `holyNameSundayJanuary5Commemoration`,

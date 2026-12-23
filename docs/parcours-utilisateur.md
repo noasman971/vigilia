@@ -1,34 +1,134 @@
 # Parcours utilisateur
 
-État : **pas encore rédigé.** Les parcours puis des maquettes HTML seront proposés au début de la
-phase 3, et validés par le propriétaire avant tout écran.
+État : parcours retenus avec la maquette acceptée par le propriétaire le 23 décembre 2026. Aucun usage n'a été
+observé : les besoins ci-dessous sont des **hypothèses**, à vérifier pendant la bêta.
 
 ## Objectif
 
-**Ouvrir l'app et prier en moins de deux gestes**, y compris dans une église sombre, d'une main, pour
-quelqu'un qui ne connaît pas le latin ou qui voit mal.
+**Ouvrir l'app et prier en moins de deux gestes** : au plus un geste entre l'app ouverte et le premier mot de la
+prière, dans une église sombre, d'une main, pour quelqu'un qui ne connaît pas le latin ou qui voit mal.
 
-## Parcours à concevoir (phase 3)
+Un geste est une touche, un glissement ou un pincement. Déverrouiller, ouvrir l'app et faire défiler en priant ne
+comptent pas.
 
-| Parcours | Contenu attendu | Phase du contenu |
+## Navigation
+
+Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Prières**.
+
+- Le **calendrier** s'ouvre en touchant la date. Ce n'est pas une prière : il n'a pas d'onglet.
+- Les **réglages** : bouton en haut d'Aujourd'hui. Ceux de la lecture (« Aa ») : en bas du texte.
+- La **recherche** : bouton « Rechercher » en haut d'Aujourd'hui, du côté du fil. Elle ne sert pas à chaque prière :
+  elle n'a pas d'onglet.
+- En lecture, les barres s'effacent en descendant et reviennent en remontant, ou d'une touche. Avec un lecteur
+  d'écran, jamais.
+- Écartés : cinq onglets (leurs noms ne tiennent pas à 200 %), menu caché et grille de tuiles (un geste de plus à
+  chaque prière).
+
+## Chemins
+
+| Besoin | Chemin | Gestes |
 |---|---|---|
-| Aujourd'hui | Fête, classe, couleur, prières du jour selon les horaires choisis | 4 |
-| Messe | Ordinaire et propre au fil, sans chercher une page | 4 |
-| Office | De Matines à Complies | 5 |
-| Chapelet | Mystères du jour, grain par grain, utilisable sans regarder l'écran | 6 |
-| Calendrier | À venir, mois, année ; jeûne et abstinence | 4 |
-| Réglages | Langue d'affichage, taille du texte, interligne, thème, rappels | 3 |
+| Suivre la messe du jour | Onglet Messe | 1 |
+| Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour à la même ligne, si on l'a quittée depuis moins de trois heures | 0 |
+| Savoir la fête, la classe, la couleur, les mémoires | Aujourd'hui | 0 |
+| Passer en thème Église | Bouton en haut d'Aujourd'hui | 1 |
+| Le même, en priant | « Aa », « Église » | 2 |
+| Aller à une partie | « Parties », puis la partie | 2 |
+| Voir d'où vient un texte | « Source » | 1 |
+| Préparer un autre jour | Date, jour, « Messe » | 3 |
+| Choisir une autre messe du jour (Noël) | Messe, puis son nom | 2 |
+| Chercher un texte ou une fête | « Rechercher » ; le clavier est déjà ouvert | 1, puis écrire |
+| Ouvrir la messe où ce texte se dit | Le résultat | 1 de plus |
 
-## Principes
+## Ce que la messe dit d'elle-même
 
-- Affichage au choix : latin seul, français seul, l'un sous l'autre, côte à côte sur tablette.
-- Taille du texte et interligne réglables ; position de lecture mémorisée ; écran maintenu allumé.
-- Sous chaque texte : sa source, et un bouton « Signaler une erreur ».
-- Traduction absente : le dire simplement et montrer le latin, sans rien inventer.
-- États vides, chargements et erreurs en français humain. Aucun écran blanc.
-- Un pas à la fois pour les novices : explications courtes, facultatives, masquables.
-- Tout marche en mode avion, sauf la carte, l'audio et les liens externes.
+La page explique ce qui change ce jour-là, en français, à sa place. Elle ne le déduit que du texte composé.
 
-## État provisoire
+- **Une partie omise** : « Pas de Gloria aujourd'hui. » pour la première messe du jour ; « à cette messe » pour toute
+  autre. « Pas de psaume 42 ici. », « Pas de Gloria Patri ici. » : la prière peut se dire ailleurs dans la même messe.
+- **Un Gloria déplacé** (mercredi et samedi des Quatre-Temps de la Pentecôte) : « Le Gloria se dit plus loin, avant la
+  dernière collecte. »
+- **Les signes** : une légende en tête nomme ceux de la page, et eux seuls. Dans la Passion, une autre explique les voix.
+- **Un texte absent** : « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. »
 
-L'app affiche un seul écran : « Vigilia » et « Application en construction ».
+## Reprendre la messe
+
+- L'app va droit à la messe : Aujourd'hui ne paraît pas. Un lien vers un autre écran garde son écran.
+- Une seule place est gardée, celle de la messe du jour. Regarder la messe d'un autre jour ne l'efface pas. La messe de
+  demain peut aussi en garder une, si aucune place du jour n'attend : c'est la messe de minuit.
+- Mettre « Reprendre là où j'étais » sur « Non » oublie la place tout de suite.
+- Sans place à reprendre, une longue messe montre d'abord son début ; le reste suit tout seul.
+
+## Premier lancement : installer les textes
+
+Les textes sont livrés avec l'app (environ 19 Mo). Le téléphone doit les copier une fois, sans réseau, avant le premier
+écran. La copie recommence quand une nouvelle version de l'app apporte d'autres textes.
+
+1. **Pendant la copie** : la lampe descend le long du fil. Le pourcentage et les mégaoctets sont les vrais. Aucun chiffre
+   n'est estimé : sans mesure, l'écran n'en montre pas.
+2. **Contrôle** : la copie n'entre en service que si son empreinte (MD5) est celle des textes de l'app. Une coupure ne
+   laisse rien d'à moitié fait : l'app recommence au lancement suivant.
+3. **Ensuite** : l'app s'ouvre sur Aujourd'hui. Aux lancements suivants, cet écran n'apparaît plus.
+
+Il faut environ 30 Mo libres. S'il en manque, l'écran dit combien en libérer. « Réessayer » est toujours là. Pour une
+autre panne, « Voir le détail » ouvre un texte technique, à copier ou à partager soi-même. Il ne dit rien de la prière,
+et rien ne part seul.
+
+Si de **nouveaux** textes ne s'installent pas, les anciens restent en service. Aujourd'hui et la page de la messe le
+disent en haut, avec « Réessayer » et « Voir le détail ».
+
+## Rechercher
+
+Dans les textes de la messe, en latin. L'office et le français viendront avec leurs textes.
+
+- **Ce qu'on écrit** : un mot, un titre de fête ou une référence (« Luc 1, 26 »). Deux lettres au moins. Les accents ne
+  comptent pas, ni « j » pour « i », ni « ae » pour « æ ». Le dernier mot peut être incomplet.
+- **Où** : le champ est en bas, sous le pouce, au-dessus du clavier.
+- **Ce qu'on lit** : le titre de la fête, la partie de la messe, la couleur, un extrait avec les mots trouvés, et le
+  prochain jour où ce texte se dit. « mémoire » ou « commun » précise pourquoi il se dit ce jour-là.
+- **Où cela mène** : à la messe de ce jour. La recherche se ferme alors : « Retour » ramène à Aujourd'hui, pas aux
+  résultats. Un texte sans messe dans l'année qui vient le dit, et n'ouvre rien.
+- **L'ordre** : d'abord les textes qui se disent dans l'année, et les prières de l'ordinaire. Parmi eux : les titres,
+  puis les mots dans l'ordre écrit, puis les mots dans le désordre. Quarante résultats au plus ; au-delà, l'app propose
+  d'ajouter un mot.
+- **Ce qui est gardé** : rien. Ni la recherche, ni un historique.
+
+L'index se construit sur le téléphone, une fois par version des textes, après le premier affichage. On peut écrire
+avant qu'il soit prêt.
+
+## Deux visages d'Aujourd'hui
+
+- **Jour ordinaire** : la date et la fête sous la lampe, puis la messe et demain.
+- **Dimanche ou fête** : la page de titre du missel, avec les premiers mots de l'introït.
+
+## États
+
+| État | Ce que la personne voit |
+|---|---|
+| Installation des textes | « Nous préparons les textes sur votre téléphone. Cela n'arrive qu'une fois, sans réseau. », avec une vraie progression |
+| Place insuffisante | « Il manque de la place pour installer les textes. Libérez environ [n] Mo, puis réessayez. » |
+| Fichier abîmé | « Les textes n'ont pas pu être installés. Rien n'est perdu sur votre téléphone. » |
+| Nouveaux textes abîmés | « Les nouveaux textes n'ont pas pu être installés. La version précédente reste en service. Vous pouvez prier avec elle. » |
+| Recherche pas encore prête | « La recherche se prépare. Vous pouvez déjà écrire : les résultats viendront seuls. » |
+| Recherche en panne | « La recherche n'a pas pu se préparer. Tout le reste de l'app marche. », avec « Réessayer » |
+| Aucun résultat | « Aucun résultat. Essayez un mot plus court, ou un seul mot. » |
+| Texte trouvé, sans messe à ouvrir | « Aucune messe dans l'année qui vient. », ou « Texte sans jour propre. » pour l'ordinaire |
+| Traduction absente | « Les traductions françaises arrivent plus tard. Le latin est complet. » |
+| Texte absent | « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » |
+| Erreur du calcul | « Nous n'avons pas pu préparer cette messe. », avec un détail technique à copier, sans donnée de prière |
+| Année hors de 2020-2050 | « Non vérifié pour cette année. » |
+| Office | « L'office arrive dans une prochaine version. » |
+| Lien vers une adresse inconnue | Aujourd'hui |
+| Mode avion | Rien : c'est le cas normal |
+
+## Ce que l'app ne fait pas
+
+Pas de série de jours, de compteur de prières, de badge, de rappel culpabilisant, de demande de note, de fenêtre de
+don pendant une prière. À la fin de la messe, rien ne félicite ni ne compte.
+
+## Questions encore ouvertes (au propriétaire)
+
+- Titres français des fêtes : aucun dans la base. Une liste traduite et relue est à prévoir.
+- Explications courtes pour les novices : qui les écrit, qui les relit ? D'ici là, l'app n'en promet pas.
+- « Signaler une erreur » : adresse de réception.
+- Chapelet : source des noms des mystères, de leur répartition et des prières du début et de la fin.

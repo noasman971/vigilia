@@ -1,13 +1,14 @@
 # Publication
 
-État : **rien n'est publié, aucun build n'existe.** Le dépôt reste privé jusqu'à la validation des droits
-du contenu par le propriétaire. Rien n'est publié ni soumis sans son accord explicite.
+État : **aucune app n'est publiée, aucun build n'existe.** Le dépôt GitHub est public depuis le 18 décembre 2026 ; la
+validation des droits du contenu n'est pas encore notée ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md)).
+Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 
 ## Builds
 
 | Étape | Outil | État |
 |---|---|---|
-| App vide, phase 0 | Expo Go (SDK 58) : `npm run android -w @vigilia/mobile` | **Vérifié** : ouverte dans Expo Go 58.0.6 sur l'AVD `Pixel_9` (Android 16), thèmes clair et sombre. Bundle Android produit par `npx expo export --platform android` |
+| Développement | Expo Go (SDK 58) : `npm run android -w @vigilia/mobile` | **Vérifié le 3 décembre 2026**, avec l'app vide de la phase 0 : ouverte dans Expo Go 58.0.6 sur l'AVD `Pixel_9` (Android 16). Bundle Android produit par `npx expo export --platform android`. L'app de la phase 3 : [README de l'app](../apps/mobile/README.md) |
 | Build de développement | `expo-dev-client`, par EAS Build ou `npx expo run:android` | À venir, dès qu'un module natif absent d'Expo Go arrive |
 | Android local | Gradle, avec `JAVA_HOME` sur un JDK 17 ou plus | Sur la machine actuelle, `java` du PATH est une 1.8 : `JAVA_HOME` doit pointer vers un JDK récent |
 | iOS | EAS Build, dans le cloud (pas de Mac) | Demande un compte Apple Developer. **iOS n'est pas testé** |
@@ -19,13 +20,15 @@ du contenu par le propriétaire. Rien n'est publié ni soumis sans son accord ex
 
 - [ ] Nom définitif de l'app et de l'association (« Vigilia » est provisoire, disponibilité non vérifiée).
 - [ ] Identifiants `org.vigilia.app` (iOS et Android) confirmés : ils ne changent plus après la première publication.
-- [ ] Images du modèle Expo (logo d'Expo) remplacées par une identité originale.
+- [x] Images du modèle Expo (logo d'Expo) remplacées par un dessin du projet (23 décembre 2026 ; `apps/mobile/ASSETS.md`).
 - [ ] Captures et fiches des stores originales.
 
 ### Droits
 
 - [ ] `npm run verifier-droits` vert, en local et en CI.
 - [ ] Conditions des numérisations du latin clarifiées (voir [sources-et-droits.md](sources-et-droits.md)).
+- [ ] Statut du latin dans un dépôt public décidé par le propriétaire
+      ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md), « Note du 23 décembre 2026 »).
 - [ ] Chaque texte français publié a une fiche complète et une relecture.
 - [ ] `THIRD_PARTY_LICENSES.md` complet : contenus, polices, images, dépendances.
 - [ ] Licences des dépendances contrôlées : pas de GPL ni d'AGPL (`verifier-droits`, automatique).
@@ -38,6 +41,8 @@ du contenu par le propriétaire. Rien n'est publié ni soumis sans son accord ex
 ### Vie privée et dons
 
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
+- [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
+      sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
 - [ ] Formulaires de confidentialité des stores remplis selon le comportement réel de l'app. **À vérifier** :
       noms et contenu actuels de ces formulaires chez Apple et Google.
 - [ ] Dons : lien HelloAsso ouvert dans le navigateur, sans contrepartie. Aucune promesse de réduction
@@ -68,6 +73,6 @@ Claude peut préparer des brouillons et des checklists, mais ne fait pas :
 - les courriers aux ayants droit ;
 - le choix des relecteurs ;
 - les mots de passe, clés et jetons ;
-- le passage du dépôt GitHub en public, et les réglages de protection de `main`
-  (par exemple : vérifications « Qualité » et « Contenu » obligatoires) ;
+- la visibilité du dépôt GitHub, et les réglages de protection de `main` : protégée depuis le 23 décembre 2026, sans
+  contrôle de CI obligatoire (possible : rendre « Qualité », « Contenu » et « Liturgie » obligatoires) ;
 - la décision de publier ou de soumettre une version.

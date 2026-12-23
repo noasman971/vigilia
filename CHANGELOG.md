@@ -7,9 +7,75 @@ validée.
 
 ## [Non publié]
 
-Phase 2 : calendrier de 1960 et messe en ligne de commande (finie ; lots P00 à P17, du 4 au 23 décembre
-2026 ; tag `phase-2` après le merge de la PR 3). Décision : ADR 0008. Registre des décisions de
-rubriques : `docs/decisions-rubriques.md`.
+Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette a été acceptée par le propriétaire le
+23 décembre 2026.
+
+### En bref
+
+- **L'app s'ouvre et sert** : Aujourd'hui, la messe en latin, le calendrier, la recherche et les réglages. Elle
+  remplace l'écran vide de la phase 0. Android, dans Expo Go ; iOS n'est pas testé.
+- **Hors ligne dès le premier lancement** : les textes sont livrés avec l'app, copiés puis contrôlés sur le téléphone.
+- **Une lampe sur un fil** : trois thèmes (clair, sombre, Église), la couleur du jour, un texte composé comme un missel.
+- **Rien ne sort du téléphone** : ni compte, ni télémétrie, ni appel à un serveur.
+- **Pas dans cette phase** : l'office (phase 5), le chapelet et les rappels (phase 6), les traductions françaises
+  (phase 7).
+
+### Ajouté
+
+- ADR 0009 : architecture de l'app, avec ce qui a été écarté et pourquoi. `docs/design-system.md` et
+  `docs/parcours-utilisateur.md` décrivent l'app réelle.
+- Écran Aujourd'hui : la fête, la classe, la couleur et les mémoires sous la lampe, la messe, demain. Un dimanche ou une
+  fête : une page de titre, avec les premiers mots de l'introït. Trois boutons en haut : Rechercher, Église, Réglages.
+- Écran de la messe, en latin : la messe entière d'un jour, de la première prière au dernier Évangile, ordinaire et propre
+  à leur place. La lampe suit la lecture ; « Parties » mène à un endroit, « Revenir à » en ramène, « Source » dit d'où
+  vient chaque texte, « Aa » règle la taille, la lumière et les rubriques. Plusieurs messes (Noël, 2 novembre) : on choisit.
+  La lecture reprend au même endroit pendant trois heures.
+- Ordinaire de la messe, au fil, dans le moteur (`composeOrdinary`) : 22 parties possibles, chaque texte avec sa source,
+  chaque omission avec sa raison. Aucun texte n'est écrit dans le code. Huit questions de rubriques de plus au registre.
+- Comparaison de l'ordinaire avec Divinum Officium (`liturgie:oracle -- --ordinary`), sur trois clés de plus (42) : texte
+  identique sur les 11 592 messes de 2020-2050. La CI la fait aussi.
+- Calendrier : jours à venir, mois, année, et la fiche d'un jour.
+- Recherche dans les textes de la messe : un mot, un titre de fête ou une référence, sans tenir compte des accents. Elle
+  dit le prochain jour où le texte se dit, et ouvre la messe de ce jour. Index FTS5 dans une base à part, construit sur
+  le téléphone. Ce qu'on cherche n'est pas gardé.
+- Réglages : lecture, lumière, main, noms du pape et de l'évêque (deux formes latines chacun), données gardées, sources
+  et licences.
+- Écrans Office et Prières : ils disent ce qui viendra, sans le promettre pour une date.
+- Installation des textes : copie vers un fichier provisoire, contrôle du MD5, puis renommage. Une coupure ne laisse
+  jamais une base incomplète en service. Progression réelle, messages pour un manque de place ou un fichier abîmé,
+  détail technique à copier.
+- Accessibilité : texte agrandi jusqu'à 200 %, comme le veut le téléphone, mouvement réduit, main gauche, signes et rubriques annoncés
+  au lecteur d'écran, états et échecs dits à voix haute.
+- Écran couché et tablette : l'app suit l'orientation du téléphone. Pendant la messe, la rangée de lecture et les onglets
+  y partagent une ligne.
+- Paquet `@vigilia/text-markup` : d'un texte de la base aux blocs à afficher, sans perdre un caractère. Pur, sans
+  dépendance ; ESLint y interdit `Date`, les modules de Node et les autres paquets.
+- `npm run contenu:app` : copie la base publique dans l'app. Refuse une base absente, privée ou d'un autre schéma.
+  Lancé seul avant `start`, `android` et `ios`.
+- `npm run test:ui` : tests des écrans, avec Jest (`jest-expo`) et React Native Testing Library. Vitest garde la
+  logique pure de l'app (`test/`) et ses tests sur la base publique (`test-content/`).
+- Polices Cormorant et EB Garamond (OFL 1.1, texte de la licence joint) et Vigilia Signes (la croix ✠, dessinée pour le
+  projet), déclarées dans `content/sources/assets.json`.
+- `@vigilia/content-reader` : `checkContentSchema` et `readSchemaVersion`, communs à Node et à l'app.
+  `@vigilia/content-schema` : sous-chemins `./database-schema` et `./engine-data`, sans zod.
+- CI, job « Contenu » : tests des écrans, puis export de l'app Android avec sa base, dont la taille est suivie
+  (`apps/mobile/export-budget.json`).
+- `.github/CODEOWNERS` : le propriétaire du code, dont la protection de `main` demande l'approbation.
+
+### Modifié
+
+- Moteur : les sources d'un graduel ne citent plus que le texte rendu (trait ou graduel pascal). Aucun texte ne change.
+- Icône et image de démarrage : la lampe sur son fil, dessin du projet. Les images du modèle Expo, qui montraient le logo
+  d'Expo, sont retirées. Démarrage presque noir (`#060301`) pour tous.
+- `main` est protégée depuis le 23 décembre 2026 : une approbation d'un propriétaire du code, administrateurs exemptés.
+  Les trois jobs de la CI (« Qualité », « Contenu », « Liturgie ») doivent être verts, pour tout le monde.
+- **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
+  L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
+
+## [phase-2] — 2026-12-23
+
+Phase 2 : calendrier de 1960 et messe en ligne de commande (lots P00 à P17, du 4 au 23 décembre 2026). Décision :
+ADR 0008. Registre des décisions de rubriques : `docs/decisions-rubriques.md`.
 
 ### En bref
 

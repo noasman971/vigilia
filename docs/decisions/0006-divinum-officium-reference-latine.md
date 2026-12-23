@@ -4,7 +4,7 @@
 - Statut : **acceptée** le 3 décembre 2026, par délégation du propriétaire. Doute de droits : option A.
   Tri du contenu : option A, appliqué en phase 1 ([ADR 0007](0007-schema-definitif-du-contenu.md),
   section 4). Reste au propriétaire : le courrier aux mainteneurs de Divinum Officium, avant toute
-  publication.
+  publication ; et la question du dépôt devenu public (« Note du 23 décembre 2026 »).
 
 ## Contexte
 
@@ -68,6 +68,30 @@ et la Vulgate accentuée a été fournie par l'abbaye Saint-Joseph de Clairval.
 Appliqué : la note de `content/sources/do-latin.json` cite cette décision, et son champ `digitalFile`
 décrit les numérisations. Le courrier aux mainteneurs est fait par le propriétaire. Tant que la réponse
 n'est pas notée, **rien n'est publié** et le dépôt reste privé.
+
+## Note du 23 décembre 2026 : le dépôt est public
+
+La décision ci-dessus n'est pas réécrite. Elle supposait un dépôt privé : ce n'est plus le cas. État réel :
+
+- le dépôt GitHub est **public** depuis le 18 décembre 2026 (visibilité relue par l'API de GitHub le 23) ;
+- aucune base ni aucun corpus n'y est versionné : Git ignore les bases, `content/build/`, `content/private/` et
+  `.cache/`, et `verifier-droits` les refuse. Il contient des extraits latins courts, dans des tests et des
+  documents ;
+- aucune app n'est publiée, aucun build n'existe ;
+- la réponse des mainteneurs de Divinum Officium est attendue : `do-latin.json` n'en note aucune.
+
+**Question au propriétaire, non tranchée.** Que devient le statut de `do-latin` en attendant cette réponse ?
+
+| Option | Pour | Contre |
+|---|---|---|
+| (1) Garder `licence_ouverte`, provisoire, avec un dépôt public | Le dépôt ne distribue ni la base ni le corpus. Le code reste ouvert | La condition « dépôt privé » est abandonnée : il faut l'écrire |
+| (2) Repasser le dépôt en privé jusqu'à la réponse | La condition de l'option A est de nouveau remplie, telle quelle | Le code n'est plus visible, et le lien de l'app vers le code source ne s'ouvre plus. La protection de `main` pourrait tomber : elle était refusée à un dépôt privé avec l'offre gratuite (ADR 0007) |
+
+Recommandation, qui ne tranche rien : (1), car la décision protège d'abord la publication des textes, et le dépôt n'en
+distribue pas le corpus. Dans les deux cas, aucune app ne se publie avant la réponse des mainteneurs.
+
+D'ici là, `content/sources/do-latin.json` ne change pas : sa note dit encore « dépôt privé ». La base la recopie, et
+`verifier-droits` compare les deux : la changer demande de reconstruire la base.
 
 ## Contenu à trier (tranché le 3 décembre 2026 : option A)
 

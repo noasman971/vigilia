@@ -58,7 +58,9 @@ puis réduite à un écran.
   part : `platforms` vaut `["ios", "android"]` dans `app.json`, et `react-native-web` n'est pas installé.
   (B) Garder le web d'Expo (`react-dom`, `react-native-web`). Une ADR dédiée suivra la décision.
 - **Tests de l'app.** La spécification prévoit Vitest et React Native Testing Library ; Expo SDK 58
-  fournit `jest-expo` ~58.0.16. Choix en phase 3, avec accord du propriétaire avant tout écart.
+  fournit `jest-expo` ~58.0.16. **Décidé en phase 3**, par délégation : Vitest pour la logique pure, Jest
+  (`jest-expo`) et React Native Testing Library pour les écrans ([ADR 0009](0009-architecture-de-l-app.md), « Tests
+  des écrans »).
 
 ## Dépendances déclarées pour Expo, hors du bundle
 
@@ -79,7 +81,8 @@ déclarées, npm en installe d'autres versions, dont un second React : `npx expo
 - Ouverture réelle sur Android (AVD Pixel_9, Android 16) dans Expo Go 58.0.6, thèmes clair et sombre,
   sans erreur JavaScript (3 décembre 2026).
 
-## À vérifier
+## Vérifié en phase 3
 
-- Résolution par Metro des imports `.ts` et du champ `exports` des paquets `@vigilia/*` (supposée, pas
-  testée : l'app n'importe encore aucun paquet).
+- Metro résout les imports `.ts` et le champ `exports` des paquets `@vigilia/*` : l'app en importe quatre
+  (`liturgy-engine`, `content-reader`, `content-schema`, `text-markup`), sans `metro.config.js`, et Metro produit
+  son bundle Android (23 décembre 2026).

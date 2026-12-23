@@ -10,14 +10,17 @@ propriétaire, point par point, avec les jours touchés par chaque option (lot P
 [validation-des-rubriques.md](validation-des-rubriques.md). Il recopie ce registre, qui fait foi, et se
 tient à la main : tout changement d'ici s'y reporte (« Modifier ce registre »).
 
-- 62 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
+- 70 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
   une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
   (`monthWeeksOctoberNovember`, 2026-12-10) ; deux ajoutées à la relecture de P13
   (`coronationOnMissionSunday`, `secretPostcommunionCommemorations`, 2026-12-11) ; cinq à la relecture
   du lot P14 (2026-12-11 : `triduumOfficeColor`, `easterVigilMassColor`, `pentecostVigilOfficeColor`,
   `trinityAndCorpusChristiColor`, `litaniesProcession`). Tenu à la main depuis. À la seconde relecture
   du lot P14 (2026-12-11), `sacredHeartColor`, confirmation, devient un désaccord (question ouverte).
-  Les deux lots ont été faits en pistes parallèles, réunies le 11 décembre 2026.
+  Les deux lots ont été faits en pistes parallèles, réunies le 11 décembre 2026. Huit ajoutées avec
+  l'ordinaire de la messe au fil (phase 3, 2026-12-23) : `footOfTheAltarAfterProcession`,
+  `lowMassIncensation`, `holyThursdaySolemnMass`, `communionOfTheFaithful`, `leoninePrayers`,
+  `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution`.
 - Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
 - Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
   recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
@@ -42,7 +45,7 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 29 entrées `provisional` (19 réglées sur une autre option que `do`, 10 sur `do`
-parce que le Code y dit la même chose que DO), 33 `pending`, aucune `decided`. Parmi les 19, cinq
+parce que le Code y dit la même chose que DO), 41 `pending`, aucune `decided`. Parmi les 19, cinq
 ne changent aucun jour de 2020-2050 (impact mesuré au lot P15 ; « trois » avant sa relecture) :
 `ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée, 0 jour),
 `sungMassCommemorations` (hors phase : messe basse seulement), `commemorationOrder` et
@@ -53,9 +56,10 @@ Questions ouvertes (`pending`) : chacune des 21 de la phase 2 a une recommandati
 notes (« Recommandation : … »). 16 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
 et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
 `saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
-(confirmer DO, ou l'autre lecture). Les 12 entrées hors de la phase 2 (phases 3 et 5, hors phase,
+(confirmer DO, ou l'autre lecture). Les 20 entrées hors de la phase 2 (phases 3 et 5, hors phase,
 propres locaux) reçoivent options et recommandation dans leur phase ; `monthWeeksOctoberNovember`
-(phase 5, ajoutée au lot P07) a déjà les siennes. Une recommandation ne tranche rien : le réglage reste `do`
+(phase 5, ajoutée au lot P07) a déjà les siennes, comme les huit de l'ordinaire de la messe (phase 3) :
+une seule, `lowMassIncensation`, a deux options. Une recommandation ne tranche rien : le réglage reste `do`
 et l'état `pending` jusqu'à la réponse du propriétaire.
 
 Le propriétaire valide **point par point**, jamais en bloc : une entrée ne passe à `decided` que sur
@@ -83,6 +87,7 @@ Chaque écart avec DO qui vient d'un réglage est attribué à sa décision par 
 | VAR | `web/www/horas/Help/Rubrics/Variationes1960.html` |
 | CAL | `web/www/horas/Help/Rubrics/1960calendarium.pdf` |
 | YP | `web/www/horas/Help/Rubrics/yearparts.pdf` |
+| OM | Rubriques de l'ordinaire de la messe, telles que la base les donne (`web/www/missa/Latin/Ordo/Ordo.txt`). À relire sur le missel de référence, encore à désigner |
 
 « CR n. 91 » : numéro du Code. « TAB, note 3 », « CAL, janvier » : autre repère dans la source.
 
@@ -207,7 +212,8 @@ commémoraisons) ne figent ni l'état ni le réglage courant d'une entrée : rie
 Essayé au second tour de la relecture de P15 (22 décembre 2026), sans rien garder : une lecture validée,
 option inchangée (`massPrecedenceRanks` : aucun nombre de la comparaison ne bouge) ; une question
 ouverte réglée sur l'autre option (`palmSundayLastGospel` : ses écarts attribués passent de 0 à 31,
-et ceux de `dayColorSource`, consultée les mêmes dimanches des Rameaux, de 46 à 77).
+et ceux de `dayColorSource`, consultée les mêmes dimanches des Rameaux, de 46 à 77 ; avant que
+l'ordinaire de la messe soit comparé : l'option change depuis 124 unités, et non 31).
 
 Essayé de nouveau sur les pistes P15 et P16 réunies (23 décembre 2026), dans une copie jetable :
 `massPrecedenceRanks` validée, option inchangée, étapes 1, 2, 5 et 7 : nombres attendus inchangés ;
@@ -238,14 +244,17 @@ nouveau le 23 décembre 2026, les clés `horas.rank`, `horas.title`, `missa.rank
 `missa.propers.Prelude` et `missa.propers.PostMissam` étant actives (trois lignes ont changé), par
 `npm run liturgie:comparer -- --decision <id>=<option>` : réglages courants, cette option imposée,
 face au réglage courant. Une ligne par option autre que le réglage courant, pour chaque entrée à
-point de décision et à deux options ou plus (34 entrées, 35 options). « Unités » : jour × lieu ×
-clé comparée (une messe compte une fois par messe du jour) ; « Clés » : unités par clé. Rapports,
+point de décision et à deux options ou plus (35 entrées, 36 options : `lowMassIncensation` ajoutée avec
+l’ordinaire de la messe). Refait le même jour quand les clés `missa.ordinary.*` sont devenues actives :
+19 lignes changent, par ces trois clés seulement, aucun nombre de jours ; calcul par un script jetable qui
+retrouve les nombres précédents, et à l’octet le rapport de la commande pour `lowMassIncensation` et
+`palmSundayLastGospel`. « Unités » : jour × lieu × clé comparée (une messe compte une fois par messe du jour) ; « Clés » : unités par clé. Rapports,
 hors Git : `.cache/reference/liturgy/impact/impact-<id>-<option>.json`. Détail, entrée par entrée :
 [validation-des-rubriques.md](validation-des-rubriques.md).
 
 Politique `written-rubrics` : 0 jour changé face à `current` (elles se confondent tant
 qu’aucune entrée n’est décidée : les lectures écrites sont déjà les réglages courants, `do` ailleurs).
-11 des 35 options ne changent aucun jour de 2020-2050 : quatre ne sont jamais en cause
+11 des 36 options ne changent aucun jour de 2020-2050 : quatre ne sont jamais en cause
 (`ascensionVigilMassRank`, `coronationOnMissionSunday`, latentes ; `commemorationCountLowerClasses`,
 `lordsFeastsList`, jamais consultées), trois ont des options aux mêmes issues les jours consultés
 (`seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`), quatre changent
@@ -263,32 +272,32 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 
 | Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
 |---|---|---|---|---|---|
-| `massPrecedenceRanks` | `office-ranks` | `do` | 1 | 18 | `missa.color` 1, `missa.commemorations` 1, `missa.commune` 1, `missa.gloria` 1, `missa.propers.Communio` 1, `missa.propers.Evangelium` 1, `missa.propers.Graduale` 1, `missa.propers.Introitus` 1, `missa.propers.Lectio` 1, `missa.propers.Offertorium` 1, `missa.propers.Oratio` 1, `missa.propers.Postcommunio` 1, `missa.propers.Secreta` 1, `missa.rank` 1, `missa.rankLine` 1, `missa.rule` 1, `missa.title` 1, `missa.winner` 1 |
-| `holyNameSundayJanuary5Commemoration` | `do` | `commemorate` | 5 | 25 | `horas.laudesCommemorations` 5, `missa.commemorations` 5, `missa.propers.Oratio` 5, `missa.propers.Postcommunio` 5, `missa.propers.Secreta` 5 |
-| `saturdayJanuary12Office` | `saturday-office` | `do` | 4 | 80 | `horas.rank` 4, `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
-| `christmasOctaveSundayCommemoration` | `do` | `octave-day` | 12 | 60 | `horas.laudesCommemorations` 12, `missa.commemorations` 12, `missa.propers.Oratio` 12, `missa.propers.Postcommunio` 12, `missa.propers.Secreta` 12 |
-| `annunciationAndJosephAfterEaster` | `do` | `joseph-first` | 4 | 76 | `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
+| `massPrecedenceRanks` | `office-ranks` | `do` | 1 | 20 | `missa.color` 1, `missa.commemorations` 1, `missa.commune` 1, `missa.gloria` 1, `missa.ordinary.script` 1, `missa.ordinary.text` 1, `missa.propers.Communio` 1, `missa.propers.Evangelium` 1, `missa.propers.Graduale` 1, `missa.propers.Introitus` 1, `missa.propers.Lectio` 1, `missa.propers.Offertorium` 1, `missa.propers.Oratio` 1, `missa.propers.Postcommunio` 1, `missa.propers.Secreta` 1, `missa.rank` 1, `missa.rankLine` 1, `missa.rule` 1, `missa.title` 1, `missa.winner` 1 |
+| `holyNameSundayJanuary5Commemoration` | `do` | `commemorate` | 5 | 30 | `horas.laudesCommemorations` 5, `missa.commemorations` 5, `missa.ordinary.text` 5, `missa.propers.Oratio` 5, `missa.propers.Postcommunio` 5, `missa.propers.Secreta` 5 |
+| `saturdayJanuary12Office` | `saturday-office` | `do` | 4 | 84 | `horas.rank` 4, `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.ordinary.text` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
+| `christmasOctaveSundayCommemoration` | `do` | `octave-day` | 12 | 72 | `horas.laudesCommemorations` 12, `missa.commemorations` 12, `missa.ordinary.text` 12, `missa.propers.Oratio` 12, `missa.propers.Postcommunio` 12, `missa.propers.Secreta` 12 |
+| `annunciationAndJosephAfterEaster` | `do` | `joseph-first` | 4 | 80 | `horas.title` 4, `horas.winner` 4, `missa.commune` 4, `missa.ordinary.text` 4, `missa.preface` 4, `missa.propers.Communio` 4, `missa.propers.Evangelium` 4, `missa.propers.Graduale` 4, `missa.propers.Introitus` 4, `missa.propers.Lectio` 4, `missa.propers.Offertorium` 4, `missa.propers.Oratio` 4, `missa.propers.Postcommunio` 4, `missa.propers.Prefatio` 4, `missa.propers.Secreta` 4, `missa.rank` 4, `missa.rankLine` 4, `missa.rule` 4, `missa.title` 4, `missa.winner` 4 |
 | `lordsFeastsList` | `do` | `single-list` | 0 | 0 | — |
 | `ascensionVigilMassRank` | `feast` | `do` | 0 | 0 | — |
 | `seasonCommemoration` | `do` | `listed-season-days` | 0 | 0 | — |
-| `missionSundayCollect` | `sub-unica` | `do` | 31 | 97 | `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.commemorations` 26, `missa.propers.Secreta` 9 |
-| `rogationsGreaterLitanies` | `privileged` | `do` | 8 | 32 | `missa.commemorations` 8, `missa.propers.Oratio` 8, `missa.propers.Postcommunio` 8, `missa.propers.Secreta` 8 |
-| `papalCoronationAnniversary` | `configured` | `do` | 31 | 124 | `missa.coronatio` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
-| `papalCoronationAnniversary` | `configured` | `may-18-with-impediments` | 31 | 124 | `missa.coronatio` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
+| `missionSundayCollect` | `sub-unica` | `do` | 31 | 128 | `missa.ordinary.text` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.commemorations` 26, `missa.propers.Secreta` 9 |
+| `rogationsGreaterLitanies` | `privileged` | `do` | 8 | 40 | `missa.commemorations` 8, `missa.ordinary.text` 8, `missa.propers.Oratio` 8, `missa.propers.Postcommunio` 8, `missa.propers.Secreta` 8 |
+| `papalCoronationAnniversary` | `configured` | `do` | 31 | 155 | `missa.coronatio` 31, `missa.ordinary.text` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
+| `papalCoronationAnniversary` | `configured` | `may-18-with-impediments` | 31 | 155 | `missa.coronatio` 31, `missa.ordinary.text` 31, `missa.propers.Oratio` 31, `missa.propers.Postcommunio` 31, `missa.propers.Secreta` 31 |
 | `coronationOnMissionSunday` | `do` | `coronation-only` | 0 | 0 | — |
 | `commemorationOrder` | `precedence-table` | `do` | 0 | 0 | — |
 | `commemorationCountLowerClasses` | `two` | `do` | 0 | 0 | — |
 | `massCommemorationLimitChoice` | `first-by-order` | `do` | 0 | 0 | — |
-| `secretPostcommunionCommemorations` | `do` | `same-as-collect` | 4 | 8 | `missa.propers.Postcommunio` 4, `missa.propers.Secreta` 4 |
-| `credoSecondClassFeasts` | `listed-feasts-only` | `do` | 27 | 27 | `missa.credo` 27 |
-| `credoThirdClassMarianFeasts` | `no-credo` | `do` | 50 | 50 | `missa.credo` 50 |
-| `adventPreface` | `trinity-or-common` | `do` | 708 | 1470 | `missa.preface` 735, `missa.propers.Prefatio` 735 |
-| `dataPrefaces` | `do` | `ignore-data-prefaces` | 120 | 240 | `missa.preface` 120, `missa.propers.Prefatio` 120 |
-| `prefaceFromCommemoration` | `never` | `do` | 56 | 122 | `missa.preface` 61, `missa.propers.Prefatio` 61 |
-| `firstClassFeastOnSundayPreface` | `do` | `common` | 13 | 26 | `missa.preface` 13, `missa.propers.Prefatio` 13 |
-| `saturdayOfOurLadyChristmastidePreface` | `do` | `christmas-january-2-5` | 18 | 36 | `missa.preface` 18, `missa.propers.Prefatio` 18 |
-| `palmSundayLastGospel` | `do` | `proper-without-procession` | 31 | 31 | `missa.lastGospel` 31 |
-| `pentecostVigilHancIgitur` | `do` | `from-vigil` | 31 | 31 | `missa.hancIgitur` 31 |
+| `secretPostcommunionCommemorations` | `do` | `same-as-collect` | 4 | 12 | `missa.ordinary.text` 4, `missa.propers.Postcommunio` 4, `missa.propers.Secreta` 4 |
+| `credoSecondClassFeasts` | `listed-feasts-only` | `do` | 27 | 81 | `missa.credo` 27, `missa.ordinary.script` 27, `missa.ordinary.text` 27 |
+| `credoThirdClassMarianFeasts` | `no-credo` | `do` | 50 | 150 | `missa.credo` 50, `missa.ordinary.script` 50, `missa.ordinary.text` 50 |
+| `adventPreface` | `trinity-or-common` | `do` | 708 | 2205 | `missa.ordinary.text` 735, `missa.preface` 735, `missa.propers.Prefatio` 735 |
+| `dataPrefaces` | `do` | `ignore-data-prefaces` | 120 | 360 | `missa.ordinary.text` 120, `missa.preface` 120, `missa.propers.Prefatio` 120 |
+| `prefaceFromCommemoration` | `never` | `do` | 56 | 183 | `missa.ordinary.text` 61, `missa.preface` 61, `missa.propers.Prefatio` 61 |
+| `firstClassFeastOnSundayPreface` | `do` | `common` | 13 | 39 | `missa.ordinary.text` 13, `missa.preface` 13, `missa.propers.Prefatio` 13 |
+| `saturdayOfOurLadyChristmastidePreface` | `do` | `christmas-january-2-5` | 18 | 54 | `missa.ordinary.text` 18, `missa.preface` 18, `missa.propers.Prefatio` 18 |
+| `palmSundayLastGospel` | `do` | `proper-without-procession` | 31 | 124 | `missa.lastGospel` 31, `missa.ordinary.calls` 31, `missa.ordinary.script` 31, `missa.ordinary.text` 31 |
+| `pentecostVigilHancIgitur` | `do` | `from-vigil` | 31 | 93 | `missa.hancIgitur` 31, `missa.ordinary.calls` 31, `missa.ordinary.text` 31 |
 | `massNumbersShown` | `do` | `choose-per-day` | 0 | 0 | — |
 | `roseVestments` | `violet-or-rose` | `do` | 62 | 124 | `horas.color` 62, `missa.color` 62 |
 | `dayColorSource` | `office-and-mass` | `do` | 15 | 15 | `horas.color` 15 |
@@ -298,6 +307,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 | `sacredHeartColor` | `do` | `lords-feast` | 0 | 0 | — |
 | `dedicationFeasts` | `all-dedications` | `do` | 0 | 0 | — |
 | `trinityAndCorpusChristiColor` | `do` | `lords-feast` | 0 | 0 | — |
+| `lowMassIncensation` | `do` | `solemn-mass-only` | 93 | 186 | `missa.ordinary.script` 93, `missa.ordinary.text` 93 |
 
 ## Vue d'ensemble
 
@@ -361,6 +371,14 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 | [`immaculateConceptionVespers`](#immaculateconceptionvespers) | `disagreement` | `5` | `do` | `pending` | — |
 | [`monthWeeksOctoberNovember`](#monthweeksoctobernovember) | `disagreement` | `5` | `do` | `pending` | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | `display` | `3` | `do` | `pending` | — |
+| [`footOfTheAltarAfterProcession`](#footofthealtarafterprocession) | `disagreement` | `3` | `do` | `pending` | — |
+| [`lowMassIncensation`](#lowmassincensation) | `disagreement` | `3` | `do` | `pending` | 93 |
+| [`holyThursdaySolemnMass`](#holythursdaysolemnmass) | `display` | `3` | `do` | `pending` | — |
+| [`communionOfTheFaithful`](#communionofthefaithful) | `display` | `3` | `do` | `pending` | — |
+| [`leoninePrayers`](#leonineprayers) | `display` | `3` | `do` | `pending` | — |
+| [`kissOfPeaceInLowMass`](#kissofpeaceinlowmass) | `display` | `3` | `do` | `pending` | — |
+| [`lavaboGloriaPatriInPassiontide`](#lavabogloriapatriinpassiontide) | `disagreement` | `3` | `do` | `pending` | — |
+| [`requiemLastGospelBeforeAbsolution`](#requiemlastgospelbeforeabsolution) | `disagreement` | `3` | `do` | `pending` | — |
 | [`sungMassCommemorations`](#sungmasscommemorations) | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — |
 | [`litaniesProcession`](#litaniesprocession) | `disagreement` | `out-of-phase` | `do` | `pending` | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | `disagreement` | `local` | `do` | `pending` | — |
@@ -1360,7 +1378,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
     2044-03-27, 2044-12-11, 2045-03-19, 2045-12-17, 2046-03-04, 2046-12-16, 2047-03-24, 2047-12-15,
     2048-03-15, 2048-12-13, 2049-03-28, 2049-12-12, 2050-03-20, 2050-12-11
   - Note : Gaudete et Laetare ; égal aux 62 jours deeppink de DO (vérifié).
-- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 186 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 155 au lot P14, piste seule) : 124 de la couleur (office et messe), 31 préfaces de l’Avent des dimanches Gaudete (clé preface du plan, adventPreface) et 31 sections Prefatio des propres (lot P13), l’attribution se faisant par jour et par clé comparée.
+- Notes : Correction : DO ne met pas violet, mais rose (deeppink) : l’option do est rose. Point de décision écrit au lot P14 (dimanches Adv3-0 et Quad4-0 gagnants, office et messe) : sous violet-or-rose, couleur violet, rose permis (valeur comparée violet-or-rose). Sous current, 186 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 155 au lot P14, piste seule) : 124 de la couleur (office et messe), 31 préfaces de l’Avent des dimanches Gaudete (clé preface du plan, adventPreface) et 31 sections Prefatio des propres (lot P13), l’attribution se faisant par jour et par clé comparée. 217 depuis que l’ordinaire de la messe est comparé (23 décembre 2026) : 31 textes de l’ordinaire des mêmes dimanches, changés par la préface.
 
 ### dayColorSource
 
@@ -1456,7 +1474,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
   - Note : Office de la vigile de la Pentecôte (mesuré à la relecture de P14).
 - `disagreesOn` : `measured` (31)
   - Note : Chaque jour consulté (clé color de l’office).
-- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 35 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 32 au lot P14, piste seule) : 31 de la couleur et 4 du couronnement du 18 mai 2024 (coronatio, Oratio, Secreta, Postcommunio ; attribution par jour et par clé comparée).
+- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : lecture que le lot avait mise dans dayColorSource, séparée pour être validée seule. L’office du jour est celui de Laudes (ADR 0008, section 1.1). La messe, rouge (n. 123), ne la consulte pas. Sous current, 35 écarts attribués depuis la fusion des pistes P13 et P14 (11 décembre 2026 ; 32 au lot P14, piste seule) : 31 de la couleur et 4 du couronnement du 18 mai 2024 (coronatio, Oratio, Secreta, Postcommunio ; attribution par jour et par clé comparée). 36 depuis que l’ordinaire de la messe est comparé (23 décembre 2026) : le texte de la messe du même jour, changé par le couronnement.
 
 ### sacredHeartColor
 
@@ -1745,6 +1763,174 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 - `disagreesOn` : `null`
 - Notes : —
 
+### footOfTheAltarAfterProcession
+
+- Sorte : `disagreement`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Prières au bas de l'autel : les omettre le 2 février, aux Cendres, aux Rameaux et à la messe des Rogations, quand rien ne dit si la messe suit la bénédiction ou la procession ?
+- Règles citées : CR n. 424
+- Comportement de DO : Omises toujours le 2 février, aux Cendres et aux Rameaux (règle « omit incipit » du formulaire). Dites toujours à la messe des Rogations, dont le formulaire n'a pas cette règle.
+- Lignes de DO : `pr` l. 89-94
+- Lecture des rubriques : Le n. 424 les fait dire à toute messe, sauf six cas : la messe qui suit la bénédiction et la procession des cierges (a) ou des rameaux (c), celle qui suit la bénédiction et l'imposition des cendres (b), celle de la Vigile pascale (d), la messe des Rogations qui suit la procession des litanies majeures ou mineures (e), et certaines messes après certaines consécrations (f). Quelle messe montrer ces jours-là, il ne le dit pas.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Omises le 2 février, aux Cendres et aux Rameaux ; dites à la messe des Rogations
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (108)
+  - Note : 2 février, Cendres et Rameaux : 93. Messe des Rogations, quand elle est celle du jour (lundi et mardi avant l'Ascension) : 15.
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026) ; messe des Rogations (n. 424e) ajoutée à sa relecture, le même jour. Une seule option codée. Même question que palmSundayLastGospel (n. 509 et 510c) : à répondre ensemble. La procession des Rogations n'est pas modélisée (litaniesProcession). L'autre réponse : un choix de l'utilisateur, la messe après la bénédiction ou la procession (prières omises) ou sans elle (prières dites). Recommandation : confirmer DO, et dire à l'écran que la messe du 2 février, des Cendres ou des Rameaux suit la bénédiction, et que celle des Rogations est montrée sans la procession.
+
+### lowMassIncensation
+
+- Sorte : `disagreement`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : 2 février, Cendres et Rameaux : montrer l'encensement d'avant l'introït dans une messe basse ?
+- Règles citées : CR n. 426
+- Comportement de DO : Montré ces trois jours, à la messe basse. La règle « omit incipit » saute au titre suivant, celui de l'encensement, et avale la ligne « !*S » qui le réserve à la messe solennelle. Les autres jours, cette ligne le cache.
+- Lignes de DO : `pr` l. 89-94 ; `web/www/missa/Latin/Ordo/Ordo.txt` l. 60-61
+- Lecture des rubriques : L'encensement se fait à la messe solennelle, et peut se faire à toute messe chantée (n. 426). Le Code ne dit pas quelle messe montrer ces jours-là.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Montré ces trois jours
+  - `solemn-mass-only` : Réservé à la messe solennelle, comme les autres jours
+    - Règles : CR n. 426
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (93)
+- `disagreesOn` : `measured` (93)
+  - Note : Chaque jour consulté.
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Seule entrée de la phase 3 à point de décision : l'ordinaire la consulte (composeOrdinary), pas le plan ni les propres. Une lecture du code de DO : cet encensement y paraît par un saut de ligne, sans règle qui le demande (supposé). Recommandation : solemn-mass-only.
+
+### holyThursdaySolemnMass
+
+- Sorte : `display`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Jeudi saint : montrer les parties de la messe solennelle (encens, diacre, paix) ?
+- Règles citées : CR n. 271 ; CR n. 426
+- Comportement de DO : Montrées aux deux messes, même quand une messe basse est demandée : deux encensements, Évangile avec diacre, baiser de paix à la messe chrismale. Les prières de Léon XIII sont ôtées.
+- Lignes de DO : `ordo` l. 18-19
+- Lecture des rubriques : Choix d'affichage. Le Code distingue messe solennelle, messe chantée et messe basse (n. 271) ; il ne dit pas laquelle montrer.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Parties de la messe solennelle
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : la forme de la messe basse, comme les autres jours. Recommandation : confirmer DO.
+
+### communionOfTheFaithful
+
+- Sorte : `display`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Communion des fidèles pendant la messe : quels textes montrer ?
+- Règles citées : CR n. 502 ; CR n. 503
+- Comportement de DO : Un lien vers une page à part (Ordo/Communio), la même sous toutes les rubriques : Confiteor et absolution, puis Ecce Agnus Dei et Domine, non sum dignus.
+- Lignes de DO : `pr` l. 1268-1273
+- Lecture des rubriques : À la communion pendant la messe, le Confiteor et l'absolution sont omis ; restent Ecce Agnus Dei et, trois fois, Domine, non sum dignus (n. 503). Le Code ne dit pas ce que l'app doit montrer à cette place.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Un renvoi, sans texte dans la messe
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (11261)
+  - Note : Toute messe, sauf les vendredi et samedi saints.
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée : le moteur note à cette place une omission, sans texte. L'autre réponse : montrer le texte de Ordo/Communio sans le Confiteor ni l'absolution. Recommandation : cette autre réponse, à coder après l'accord du propriétaire sur les lignes à garder.
+
+### leoninePrayers
+
+- Sorte : `display`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Prières de Léon XIII après la messe : quels jours les montrer ?
+- Règles citées : —
+- Comportement de DO : Montrées après toute messe, dimanches, Noël et messes des défunts compris ; ôtées aux deux messes du Jeudi saint (forme solennelle).
+- Lignes de DO : `pr` l. 69 ; `web/www/missa/Latin/Ordo/Ordo.txt` l. 393-415
+- Lecture des rubriques : Le Code n'en parle pas (cherché dans la traduction de l'aide de DO). Aucune source dans le dépôt.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Après toute messe non solennelle
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (11230)
+  - Note : Toute messe, sauf du jeudi au samedi saints.
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. Il manque une source écrite : à fournir par le propriétaire, rien n'est inventé. Recommandation : confirmer DO en attendant, dans une partie que l'on peut replier.
+
+### kissOfPeaceInLowMass
+
+- Sorte : `display`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Baiser de paix : le montrer à la messe basse ?
+- Règles citées : —
+- Comportement de DO : Ôté de toute messe non solennelle, des messes des défunts et de la messe du soir du Jeudi saint (« no Pax »). Montré à la seule messe chrismale.
+- Lignes de DO : `pr` l. 1208 ; `web/www/missa/Latin/Ordo/Ordo.txt` l. 314-317
+- Lecture des rubriques : Le Code n'en parle pas (cherché dans la traduction de l'aide de DO). La rubrique de l'Ordo le réserve au cas où la paix est donnée, sans dire quand.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Montré à la messe solennelle seulement
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (11199)
+  - Note : Toute messe basse, hors des messes des défunts.
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : montrer le paragraphe avec sa rubrique. Recommandation : confirmer DO.
+
+### lavaboGloriaPatriInPassiontide
+
+- Sorte : `disagreement`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Temps de la Passion : omettre aussi le Gloria Patri du psaume du Lavabo ?
+- Règles citées : CR n. 428
+- Comportement de DO : Omis aux messes du temps, du dimanche de la Passion au Jeudi saint, comme à l’introït.
+- Lignes de DO : `pr` l. 836-855, 1336-1346
+- Lecture des rubriques : Le n. 428 omet le Gloria Patri de l'introït aux messes du temps de la Passion et aux messes des défunts. Il ne parle pas du Lavabo.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Omis, comme à l'introït
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (361)
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'Ordo du missel de 1962 a peut-être une rubrique à cette place (supposé) : à lire dans le missel de référence, encore à désigner. L'autre réponse : le dire. Recommandation : confirmer DO.
+
+### requiemLastGospelBeforeAbsolution
+
+- Sorte : `disagreement`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Messe des défunts suivie de l'absoute : omettre le dernier Évangile ?
+- Règles citées : CR n. 510e
+- Comportement de DO : Toujours montré. Le code prévoit l'omission quand l'absoute suit (variable $absolutio), mais rien ne pose cette variable. La rubrique de l'Ordo, montrée juste avant à la messe des défunts, dit elle-même l'exception et cite le n. 510e.
+- Lignes de DO : `pr` l. 1275-1285 ; `web/www/missa/Latin/Ordo/Ordo.txt` l. 382-383
+- Lecture des rubriques : Omis aux messes des défunts suivies de l'absoute, sur le corps ou au catafalque (n. 510e). Le plan de la messe ne sait pas si une absoute suit.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Montré
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : 2 novembre (3 en cas de dimanche). Les messes votives des défunts ne sont pas modélisées.
+- `disagreesOn` : `null`
+- Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : un choix de l'utilisateur, avec ou sans absoute. Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
+
 ## Hors phase
 
 ### sungMassCommemorations
@@ -1789,7 +1975,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 - `appliesOn` : `measured` (à mesurer)
   - Note : 25 avril (mardi de Pâques si les litanies sont transférées, n. 80) ; lundi, mardi et mercredi des Rogations.
 - `disagreesOn` : `null`
-- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : le lot l’avait laissée dans l’ADR (« non modélisée »). Hors phase : le plan de la messe ne compte que les messes du jour, sans procession ; la couleur n’a donc pas de partie pour elle. Options et recommandation quand processions et messes de plus seront modélisées. Liée à rogationsGreaterLitanies (mémoire des Rogations à la messe du 25 avril).
+- Notes : Ouverte à la relecture de P14 (11 décembre 2026) : le lot l’avait laissée dans l’ADR (« non modélisée »). Hors phase : le plan de la messe ne compte que les messes du jour, sans procession ; la couleur n’a donc pas de partie pour elle. Options et recommandation quand processions et messes de plus seront modélisées. Liée à rogationsGreaterLitanies (mémoire des Rogations à la messe du 25 avril) et à footOfTheAltarAfterProcession (prières au bas de l'autel de la messe des Rogations, n. 424e).
 
 ## Propres locaux
 

@@ -15,10 +15,13 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 2, moteur du calendrier et messe en ligne de commande : finie** (lots P00 à P17, 23 décembre
-2026 ; tag `phase-2` après le merge de sa dernière pull request). Phase 0, fondations, et phase 1,
-contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phase 3, l'app.
+**Phase 3, l'app : en cours.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
+(tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande (tag `phase-2`, 23 décembre 2026).
 
+- **L'app** (Android, dans Expo Go ; iOS pas testé) : Aujourd'hui, la messe en latin, le calendrier, la recherche et
+  les réglages. Hors ligne : les textes sont livrés avec elle. Pas encore : l'office (phase 5), le chapelet et les
+  rappels (phase 6), les traductions françaises (phase 7). Voir [apps/mobile](apps/mobile/README.md) et
+  l'[ADR 0009](docs/decisions/0009-architecture-de-l-app.md).
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 661 textes, 336 fêtes fixes
   de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
   Schéma version 2 (ADR 0008), chaque texte avec sa source.
@@ -36,9 +39,9 @@ contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phas
   Credo, préface, canon, renvoi ; composition des propres (dix sections, lot P13), et parties
   ajoutées avant et après la messe (Chandeleur, Cendres, Semaine sainte) ; couleur de
   l'office et de chaque messe (lot P14). Face à Divinum Officium sur 2020-2050 : 0 écart non classé
-  sur les 39 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
-  titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
-  registre. Pas encore calculé : le temps liturgique (Avent, Carême…) comme une valeur (phase 4).
+  sur les 42 clés comparées, l'ordinaire de la messe compris (3 écarts `missa.color` classés
+  `divinum-officium-bug` : coquille du titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages
+  viennent tous d'une décision du registre. Pas encore calculé : le temps liturgique (Avent, Carême…) comme une valeur (phase 4).
   Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
   [docs/decisions-rubriques.md](docs/decisions-rubriques.md), avec le dossier de validation, point
   par point, et l'impact mesuré de chaque option (lot P15) :
@@ -47,19 +50,18 @@ contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phas
   `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte.
 - Performance (`npm run liturgie:mesurer`, lot P17) : un jour (office, plan et propres de la messe)
   prend environ 0,5 ms de médiane sur le poste de développement, environ 2,5 ms sans compilation à la
-  volée. Sur un téléphone : pas encore mesuré (phase 3). Voir [docs/calendrier.md](docs/calendrier.md),
+  volée. Sur un téléphone : pas encore mesuré. Voir [docs/calendrier.md](docs/calendrier.md),
   « Performance ».
 - Reste au propriétaire : répondre, point par point, aux questions de rubriques du dossier de
   validation. Rien ne bloque la suite : la plupart des réponses changent un réglage ; quelques-unes
   demanderaient une option nouvelle, à coder (dossier, « Comment répondre »).
-- L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
 
 ## Avertissement sur les droits des textes
 
 Le latin vient de [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT).
-L'origine de certaines numérisations reste à clarifier avant publication : le dépôt reste privé d'ici là.
+L'origine de certaines numérisations reste à clarifier : l'app n'est pas publiée d'ici là.
 Les traductions françaises de ce dépôt ont des ayants droit distincts : elles ne sont **ni publiées ni
 versionnées ici**. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md).
 
@@ -79,6 +81,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 ```powershell
 npm install
 npm run contenu                # copie de Divinum Officium sans le français (réseau, une fois), puis content/build/public.sqlite
+npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/README.md
 ```
 
 ## Commandes
@@ -92,6 +95,8 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run contenu` | Reconstruit la base publique (`contenu:sources` puis `contenu:construire`) |
 | `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
+| `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
+| `npm run contenu:app` | Copie la base publique dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
@@ -100,7 +105,8 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : clés de l'Ordo, propres et leurs sources (base exigée) |
-| `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go |
+| `npm run start -w @vigilia/mobile` | Lance l'app et affiche un QR code pour Expo Go (base exigée) |
+| `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go (base exigée) |
 
 Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 
@@ -112,9 +118,10 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
 | `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
+| `packages/text-markup` | Mise en forme : d'un texte de la base aux blocs à afficher |
 | `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure de performance |
-| `apps/mobile` | App Expo |
+| `apps/mobile` | App Expo, Android et iOS |
 | `apps/website` | Site Astro (phase 11) |
 | `content/sources` | Fiches de droits des sources, manifeste des actifs (`assets.json`) |
 | `docs` | Documentation : commencer par [architecture.md](docs/architecture.md) et [contribuer.md](docs/contribuer.md) |
