@@ -2,8 +2,11 @@
  * Erreurs de lecture de la base de contenu. La CLI et l'app les traduisent par leur code.
  */
 
-/** Codes d'erreur : base absente, schéma d'une autre version, base illisible ou incomplète. */
-export const CONTENT_DATABASE_ERROR_CODES = ['missing', 'wrong-schema-version', 'corrupt'] as const;
+/**
+ * Codes d'erreur : base absente, schéma d'une autre version, base occupée par un autre programme qui
+ * l'écrit (une construction), base illisible ou incomplète.
+ */
+export const CONTENT_DATABASE_ERROR_CODES = ['missing', 'wrong-schema-version', 'busy', 'corrupt'] as const;
 
 /** Code d'une `ContentDatabaseError`. */
 export type ContentDatabaseErrorCode = (typeof CONTENT_DATABASE_ERROR_CODES)[number];

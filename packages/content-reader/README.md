@@ -27,7 +27,7 @@ réexporte. Le moteur ne dépend pas de ce paquet, ni ce paquet du moteur.
 | `createMemoryCalendarData(input)`, `createMemoryTextLookup(texts)` | Les mêmes, depuis des textes en mémoire (tests sans base). `MemoryText` : `language` « la », `variantCondition` « », `isDayDependent` faux par défaut. Deux textes de même clé sont refusés |
 | `makeHeadersKey(domaine, fichier)` | Clé de `CalendarData.headers` : `${domain}:${file}` |
 | `CALENDAR_LANGUAGE`, `COMMENT_FILE`, `MEMORY_CONTENT_FINGERPRINT` | « la », « Psalterium/Comment », empreinte factice des données en mémoire |
-| `ContentDatabaseError`, `CONTENT_DATABASE_ERROR_CODES` | Erreur avec un code : `missing`, `wrong-schema-version`, `corrupt`. Une valeur d'un autre type que prévu est `corrupt` |
+| `ContentDatabaseError`, `CONTENT_DATABASE_ERROR_CODES` | Erreur avec un code : `missing`, `wrong-schema-version`, `busy`, `corrupt`. Une valeur d'un autre type que prévu est `corrupt` |
 
 Règles :
 
@@ -50,8 +50,11 @@ Règles :
 `openContentDatabase(path, { acceptedSchemaVersions })` ouvre la base en **lecture seule**, lit
 `PRAGMA user_version` et rend `{ rows, schemaVersion, close }`. Chaque requête n'est préparée qu'une
 fois. Erreurs : `missing` (fichier absent), `wrong-schema-version` (version hors de
-`acceptedSchemaVersions`, par défaut la version courante), `corrupt` (fichier illisible, ou table
-`metadata`, `texts` ou `calendar_entries` absente).
+`acceptedSchemaVersions`, par défaut la version courante), `busy` (un autre programme écrit le fichier,
+par exemple une construction : attendre sa fin), `corrupt` (fichier illisible, ou table `metadata`,
+`texts` ou `calendar_entries` absente). Au tout début d'une construction, avant que SQLite n'écrive ses
+lignes, le fichier n'est pas encore verrouillé et la base est vide : `readCalendarData` la dit alors
+`corrupt` (« sans empreinte »).
 
 La base reste dans une **transaction de lecture** jusqu'à `close()` (lot P17). Sans elle, SQLite prend
 et rend son verrou de fichier à chaque requête : 0,1 à 0,2 ms par requête mesurés sous Windows, moins

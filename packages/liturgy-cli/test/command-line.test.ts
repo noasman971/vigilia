@@ -37,7 +37,7 @@ describe('aide', () => {
       expect(result.stdout).toMatch(/day <AAAA-MM-JJ>/u);
       expect(result.stdout).toMatch(/mass <AAAA-MM-JJ>/u);
       expect(result.stdout).toMatch(/--policy <politique>\s+divinum-officium, written-rubrics, current/u);
-      expect(result.stdout).toMatch(/3 base absente, illisible ou d’une autre version de schéma/u);
+      expect(result.stdout).toMatch(/3 base absente, occupée, illisible ou d’une autre version de schéma/u);
       expect(result.environment.openedPaths).toEqual([]);
     }
   });
@@ -126,6 +126,12 @@ describe('base indisponible : code 3', () => {
     expect(result.stdout).toBe('');
     expect(result.stderr).toMatch(/^Base de contenu indisponible : x\.sqlite\.\n/u);
     expect(result.stderr).toMatch(/npm run contenu:construire/u);
+  });
+
+  test('base occupée par une construction : code 3, sans conseil de la construire', () => {
+    const result = runCommandLine(['day', '2026-10-07'], createUnavailableEnvironment('busy'));
+    expect(result.exitCode).toBe(EXIT_CODES.databaseUnavailable);
+    expect(result.stderr).toBe('Base de contenu indisponible : défaut.\n');
   });
 
   test('base illisible pendant la composition : code 3, base fermée', () => {

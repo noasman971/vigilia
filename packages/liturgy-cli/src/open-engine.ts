@@ -17,7 +17,7 @@ export const DEFAULT_DATABASE_PATH = fileURLToPath(
 /**
  * Ouvre une base en lecture seule, contrôle sa version et lit l'instantané du calendrier.
  * @param path Chemin du fichier SQLite.
- * @throws ContentDatabaseError `missing`, `wrong-schema-version` ou `corrupt`.
+ * @throws ContentDatabaseError `missing`, `wrong-schema-version`, `busy` ou `corrupt`.
  */
 export function openEngineData(path: string): OpenedEngineData {
   const database = openContentDatabase(path);

@@ -90,8 +90,9 @@ Ce qu'en font les tables de Divinum Officium (lu dans la copie, **non exécuté*
 - La clé `01-00` n'apparaît dans ces tables que pour 1888, 1906 et C1951 (ex. `Transfer/a.txt` :
   `01-15=01-00~01-15~01-15cc;;1888 1906 C1951`), et dans `Stransfer/405.txt` (`01-00=Epi1-0a;;Newcal`).
 
-En phase 2 : placer cette fête comme le fait Divinum Officium (règle T1 de l'ADR 0008, section 5.2), et
-le vérifier par la comparaison jour par jour. Le jour retenu pour 1960 reste une question de rubriques :
+Fait au lot P09 : le moteur place cette fête comme Divinum Officium (règle T1 de l'ADR 0008,
+section 5.2), et la comparaison jour par jour le vérifie (0 écart de fidélité). Le jour retenu pour 1960
+reste une question de rubriques :
 c'est la décision `holyNamePlacement` (plus bas). La lecture écrite (CR n. 17a) donne la même issue que
 DO ; elle reste à valider par le propriétaire.
 

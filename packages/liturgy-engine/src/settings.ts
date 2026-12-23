@@ -12,8 +12,8 @@
  * Réglage du couronnement (lot P12) : jour de l'anniversaire du couronnement du pape régnant, lu par
  * l'option `configured` de `papalCoronationAnniversary` (CR n. 449, à vérifier). Sans lui, cette option
  * omet l'oraison. Le 29 février est refusé (relecture de P12) : le Code ne dit pas où tombe
- * l'anniversaire les années communes ; question de rubriques non tranchée (`docs/messe.md`,
- * « Couronnement »).
+ * l'anniversaire les années communes ; question de rubriques non tranchée, posée dans
+ * les notes de l'entrée (`docs/decisions-rubriques.md` ; `docs/messe.md`, « Couronnement »).
  *
  * Noms du pape et de l'évêque (relecture de P13, second tour) : deux réglages à part, sans date, car le
  * canon les nomme à chaque messe (« N.p » et « N.b » de `Ordo/Ordo.txt` l. 216, composé en phase 3 ;

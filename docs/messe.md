@@ -247,8 +247,8 @@ ou fenêtre d'au moins 13 jours. Empêchement perpétuel (n. 363a : nouvelle dat
 réglage, qui donne la date.
 
 Le réglage refuse le 29 février : le Code ne dit pas où tombe l'anniversaire les années communes, et
-`configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, à poser au
-propriétaire si un tel réglage sert un jour (relecture de P12).
+`configured` ne dirait l'oraison qu'une année sur quatre. Question de rubriques non tranchée, posée au
+propriétaire dans les notes de `papalCoronationAnniversary` (registre ; relecture de P12).
 
 Consultée seulement quand une option dit l'oraison : chaque 18 mai, et le 19 mai 2023, 2034, 2045
 (Ascension le 18) : 34 jours. Tests dans les deux sens, avec la base : 18 mai 2023 (DO : dite ;

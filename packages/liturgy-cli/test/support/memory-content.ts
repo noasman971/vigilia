@@ -5,6 +5,7 @@ import {
   ContentDatabaseError,
   createMemoryCalendarData,
   createMemoryTextLookup,
+  type ContentDatabaseErrorCode,
   type FixedCalendarEntry,
   type MemoryText,
 } from '@vigilia/content-reader';
@@ -136,9 +137,7 @@ export function createMemoryEnvironment(
  * Hôte dont la base manque (ou n'a pas la version attendue).
  * @param code Code de l'erreur de lecture.
  */
-export function createUnavailableEnvironment(
-  code: 'missing' | 'wrong-schema-version' | 'corrupt' = 'missing',
-): CommandEnvironment {
+export function createUnavailableEnvironment(code: ContentDatabaseErrorCode = 'missing'): CommandEnvironment {
   return {
     openEngineData: (databasePath) => {
       throw new ContentDatabaseError(code, `Base de contenu indisponible : ${databasePath ?? 'défaut'}.`);

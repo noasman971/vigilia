@@ -76,8 +76,8 @@ le cas de `day`, dont la ligne du tableau des préséances cite CR n. 91 ; pour 
 l'explication cite le Code.
 
 Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 erreur d'usage (option, valeur absente ou vide,
-date, décision, numéro de messe) ; 3 base absente, illisible ou d'une autre version de schéma
-(`ContentDatabaseError`).
+date, décision, numéro de messe) ; 3 base absente, occupée par une construction, illisible ou
+d'une autre version de schéma (`ContentDatabaseError`).
 
 ## Lancer
 

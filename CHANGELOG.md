@@ -323,6 +323,12 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 
 ### Corrigé
 
+- Base de contenu occupée par une construction : `openContentDatabase` rend le code `busy` et le dit, au
+  lieu de « base illisible » ; la ligne de commande ne conseille plus alors de la construire.
+- Documentation : liste des règles propres à Divinum Officium (`docs/fidelite.md`, 19 règles, tenue
+  égale au catalogue par un test) ; anniversaire du couronnement un 29 février posé au propriétaire dans
+  le registre ; `readingIsExplicit` précisé ; phrases qui renvoyaient encore à la phase 2 des points
+  faits, ou à faire en phases 3 et 5. Aucun réglage ni état du registre ne change.
 - Phrases « formulaire donné en entier » d'une messe « Full text » (commande `mass`, règle
   `mass.full-text`) : elles étaient fausses, aucun texte n'était rendu. Elles disent maintenant ce qui
   l'est : la section `[Prelude]`, à la place de l'Ordo.

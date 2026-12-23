@@ -21,8 +21,8 @@ import { renderMass } from './render-mass.ts';
 export const CLI_NAME = 'liturgy-cli';
 
 /**
- * Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 usage ; 3 base absente, illisible ou de version
- * inconnue (`databaseUnavailable`).
+ * Codes de sortie : 0 succès ; 1 erreur du calcul ; 2 usage ; 3 base absente, occupée, illisible ou
+ * de version inconnue (`databaseUnavailable`).
  */
 export const EXIT_CODES = {
   success: 0,
@@ -46,7 +46,7 @@ export type CommandEnvironment = {
   /**
    * Ouvre une base de contenu et lit l'instantané du calendrier.
    * @param databasePath Chemin donné par `--db`, tel quel ; `null` : base par défaut.
-   * @throws ContentDatabaseError si la base manque, est illisible ou n'a pas la version attendue.
+   * @throws ContentDatabaseError si la base manque, est occupée, est illisible ou n'a pas la version attendue.
    */
   readonly openEngineData: (databasePath: string | null) => OpenedEngineData;
 };
@@ -56,7 +56,7 @@ export class CommandUsageError extends Error {
   override readonly name = 'CommandUsageError';
 }
 
-/** Ce qu'il faut faire quand la base manque. */
+/** Ce qu'il faut faire quand la base manque. Une base occupée dit elle-même d'attendre. */
 const DATABASE_HINT =
   'Construis la base : « npm run contenu:construire » à la racine du dépôt ; ou donne son chemin par --db <chemin>.';
 
@@ -83,7 +83,7 @@ export function renderHelp(): string {
     '  --mass-number <n>         messe n du jour (par défaut : celle que montre le plan, toutes si au choix)',
     '  --structure               en-tête et sources, sans les textes',
     '',
-    'Codes de sortie : 0 succès, 1 erreur du calcul, 2 erreur d’usage, 3 base absente, illisible ou d’une autre version de schéma.',
+    'Codes de sortie : 0 succès, 1 erreur du calcul, 2 erreur d’usage, 3 base absente, occupée, illisible ou d’une autre version de schéma.',
     '',
   ].join('\n');
 }
@@ -97,7 +97,8 @@ function reportUsageError(problems: readonly string[]): CommandResult {
 /** Résultat d'un échec : base indisponible (3), usage (2) ou calcul (1). */
 function reportFailure(error: unknown): CommandResult {
   if (error instanceof ContentDatabaseError) {
-    const stderr = `${error.message}\n${DATABASE_HINT}\n`;
+    const lines = error.code === 'busy' ? [error.message] : [error.message, DATABASE_HINT];
+    const stderr = joinLines(lines);
     return { exitCode: EXIT_CODES.databaseUnavailable, stdout: '', stderr };
   }
   if (error instanceof CommandUsageError) return reportUsageError([error.message]);

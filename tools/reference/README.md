@@ -486,6 +486,8 @@ politique citée dans un type ne suffisent), `decisionDisagreements` égal aux e
 correction du registre, tout nombre d'écarts qui bouge s'y reporte dans le même commit, sinon
 `npm test` échoue ; le message cite la ligne attendue. Étapes : `docs/decisions-rubriques.md`,
 « Modifier ce registre ».
+`test/liturgy/do-only-rules-files.test.ts` tient la liste « Règles propres à DO » de `docs/fidelite.md`
+égale au catalogue du moteur (`isDoOnly`) : règles, lignes de DO, décisions.
 `impact-report.ts` : unités où une variante change la valeur de `current`, et jours touchés
 (schéma 2 depuis le lot P15 : `dates`, fichier nommé avec l'option).
 `check-transfer-tables.ts` : lit les 70 tables et les confronte aux tables que le moteur calcule

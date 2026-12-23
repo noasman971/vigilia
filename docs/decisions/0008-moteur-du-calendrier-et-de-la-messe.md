@@ -638,7 +638,8 @@ Précisions du lot P05 (10 décembre 2026), écrites dans le TSDoc d'`engine-dat
   - ouverture en lecture seule ;
   - contrôle de `PRAGMA user_version` ;
   - adaptateur `SqlRows` sur `node:sqlite` ;
-  - erreurs `ContentDatabaseError` avec un code : `missing`, `wrong-schema-version`, `corrupt` ;
+  - erreurs `ContentDatabaseError` avec un code : `missing`, `wrong-schema-version`, `corrupt`, et
+    `busy` depuis le 23 décembre 2026 (base qu'une construction écrit) ;
   - une transaction de lecture, de l'ouverture à la fermeture (lot P17, section 11).
 - Deux configurations TypeScript, lancées toutes deux par `typecheck` :
   - `tsconfig.json` (sans types Node) : `src` sauf `src/node`, et `test` (tests sans base, données en
@@ -1143,7 +1144,7 @@ de moins de 40 lignes, avec son `RuleId`.
 | `precedence.no-sunday-commemoratio` | l. 1799-1802 | règle `No Sunday commemoratio` : aucune mémoire | 31 | CR n. 17b ; VAR n. 24 |
 | `precedence.lords-feast-pair` | l. 1808-1813 | fête du Seigneur contre fête du Seigneur | 0 | CR n. 112a |
 | `precedence.june-28-on-sunday` | l. 1815-1820 | mémoire de `06-28` un dimanche | 0 | CR n. 33 |
-| `precedence.mass-variants` | l. 1757-1760 | `m1`-`m3`, `Quad6-4rm1`-`2` | 31 × 4 | `isDoOnly` |
+| `precedence.mass-variants` | l. 1757-1760 | `m1`-`m3`, `Quad6-4rm1`-`2` | 31 × 3 (Jeudi saint, Défunts, Noël ; corrigé le 23 décembre 2026) | `isDoOnly` |
 | `precedence.epiphany-week-commune` | l. 1766-1777 | messe, féries qui suivent le Ier dimanche après l'Épiphanie, avant le 13 janvier (semaine `Epi1`, fichier `01-xx` avec xx < 13, pas un dimanche) : commun `Epi1-0a`. Avant ce dimanche, messe de l'Épiphanie | — | VAR n. 23 |
 
 Les lignes de `hc` de ce tableau viennent de la lecture du 4 décembre ; chaque lot les relit avant de
@@ -1577,7 +1578,8 @@ export type RubricDecision = {
   readonly options: Readonly<Record<string, { readonly label: string; readonly rules: readonly RubricCitation[] }>>;
   readonly doOption: 'do';
   readonly readingOfRubrics: string; // lecture des règles écrites, paraphrasée
-  /** Vrai si la règle écrite tranche seule : ni autre lecture possible, ni « à relire ». */
+  /** Vrai si la règle écrite tranche seule la question posée : explicite sur le principe. Un détail
+   *  d'application peut rester ouvert, posé dans les notes du registre (« Champs de chaque entrée »). */
   readonly readingIsExplicit: boolean;
   /** Lecture proposée, à valider. Non null si et seulement si readingIsExplicit. */
   readonly writtenRubricsOption: string | null;
@@ -2435,7 +2437,7 @@ liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--j
   `node:sqlite`) n'est importé que par `cli.ts`. Un chemin relatif de `--db` se lit depuis le dossier de
   l'appelant (`INIT_CWD` de npm, sinon le dossier courant) ; la base par défaut est celle du dépôt, quel
   que soit le dossier courant.
-- Code 3 : toute `ContentDatabaseError` (absente, illisible, autre version de schéma), même levée
+- Code 3 : toute `ContentDatabaseError` (absente, occupée, illisible, autre version de schéma), même levée
   pendant la composition. Code 2 aussi pour une messe que le jour n'a pas (`--mass-number`), connue
   seulement après le plan, et pour une valeur d'option vide (`--db=`, `--db ""` : un chemin vide
   désignerait le dossier courant ; relecture de P16).
@@ -2654,7 +2656,7 @@ PR :
 | Écart caché derrière une décision | deux passes (section 7.5) : le port se mesure sous `divinum-officium` ; sous `current`, un écart sans décision fait échouer |
 | Validations du propriétaire tardives | les réglages provisoires restent, marqués « à valider » partout (registre, CLI, rapports) ; aucune ne bloque le code |
 | Registre perdu avec le dossier de conception | transcrit dans `docs/decisions-rubriques.md` dès P00, avant tout autre lot |
-| Bizarrerie de DO portée par erreur comme règle | `isDoOnly` ; liste dans `docs/fidelite.md` |
+| Bizarrerie de DO portée par erreur comme règle | `isDoOnly` ; liste dans `docs/fidelite.md` (« Règles propres à DO »), tenue égale au catalogue par un test |
 | Lecture synchrone impossible dans l'app | repli C ou D de la section 4.2 |
 
 ## 15. Corrections apportées aux propositions
@@ -2959,7 +2961,10 @@ une section par entrée du registre, dans l'ordre ci-dessous, avec les jours tou
   (b) 3 novembre ; Sacré-Cœur le 23 juin 2028 et le 28 juin 2030) ; sous (b), jusqu'à 13 jours de
   renvoi. Recommandation : (b), à relire sur l'édition latine (Q-E1). Exemple : anniversaire le
   20 avril, Pâques le 20 avril (2025) : (a) le 21 avril, lundi de Pâques (n° 10), (b) le 28 avril, lundi
-  après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur).
+  après le dimanche *in albis* (n° 6) ; **vérifié** sur la base publique (numéros n. 91 du moteur) ;
+  (5) même relecture, écrit au registre le 23 décembre 2026 : anniversaire du couronnement un
+  29 février, que le réglage refuse ; n. 449 ne dit pas où le mettre les années communes. Recommandation :
+  garder le refus tant qu'aucun pape régnant n'a été couronné ce jour-là.
   Registre, notes de `papalCoronationAnniversary`.
 - Lot P13 (relecture, 11 décembre 2026) : (1) forme de l'option `sub-unica` de
   `missionSundayCollect` (notes du registre) : Propagation jointe juste après l'oraison du jour, sans
