@@ -219,6 +219,9 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 ## À venir
 
 - `content/original/` : textes de l'association, relus (phase 7).
+- Temps liturgique d'un jour (Avent, temps de Noël, Carême…), comme une valeur de `LiturgicalDay` : la
+  spécification le demande (section 4), le moteur ne rend que la semaine du temporal. Bornes écrites
+  dans [calendrier.md](calendrier.md), « Temps liturgiques : bornes » (phase 4).
 - Implémentation Expo de `content-reader` et de son interface asynchrone ; `createLiturgicalEngine`
   (ADR 0008, section 3.5) si l'app en a besoin ; mesure sur un téléphone (phase 3).
 - Composition de l'office (phase 5), français (phase 7).

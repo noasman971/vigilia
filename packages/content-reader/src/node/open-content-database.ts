@@ -44,8 +44,9 @@ function createStatementRows(database: DatabaseSync): SqlRows {
 
 /**
  * Ouvre le fichier et commence une transaction de lecture, gardée jusqu'à la fermeture. Sans elle,
- * SQLite prend et rend son verrou de fichier à chaque requête : 0,3 ms par requête mesurés sous Windows,
- * 0,01 à 0,04 ms avec elle (lot P17). Rien n'écrit dans une base de contenu : elle est reconstruite.
+ * SQLite prend et rend son verrou de fichier à chaque requête : 0,1 à 0,2 ms par requête mesurés sous
+ * Windows, moins de 0,01 ms avec elle (lot P17). Rien n'écrit dans une base de contenu : elle est
+ * reconstruite.
  */
 function openReadOnly(path: string): DatabaseSync {
   if (!existsSync(path)) throw new ContentDatabaseError('missing', `Base de contenu absente : ${path}.`);

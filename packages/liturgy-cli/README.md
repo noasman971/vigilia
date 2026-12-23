@@ -191,4 +191,6 @@ propriétaire n'y demande donc rien (registre, « Modifier ce registre »).
 - `createLiturgicalEngine` (ADR 0008, section 3.5) n'est pas écrit : la ligne de commande appelle
   `computeLiturgicalDay`, `planMass` et `composeMass`. La mesure du lot P17 ne le rend pas
   nécessaire ; à revoir avec l'app (phase 3).
+- `day` montre la clé du temporal de DO (`Adv4-3`), pas le temps liturgique : le moteur ne le rend pas
+  encore (phase 4 ; `docs/calendrier.md`, « Temps liturgiques : bornes »).
 - Les titres viennent de `[Rank]` (ou `[Officium]`) du fichier gagnant, en latin, sans traduction.

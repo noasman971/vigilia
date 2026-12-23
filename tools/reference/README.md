@@ -490,7 +490,8 @@ vaut `X-X` du moteur (même effet). Un écart s'écrit « Pâques 04-05 : 06-30 
 ### Nombres attendus : `liturgy-expected-counts.json`
 
 Sans texte ; des objets, jamais de tableau (Prettier). Champs : `range` (dates, jours, messes,
-sections des propres), `policies`, `comparedKeys` (famille → `active`), `keys` (par famille active,
+`properSections` : sections des propres **lues dans l'oracle**, quatorze par messe, dont dix sont
+comparées texte à texte), `policies`, `comparedKeys` (famille → `active`), `keys` (par famille active,
 passe de fidélité : `identical`, `identicalModuloBlankLines`, `different`, `classified`),
 `oracleConsistency.laudesEqualsMass`, `decisionDisagreements`, `pendingR1`, `oracleFingerprints`
 (plateforme de référence, commit, empreinte de chaque sortie), `platformDependentDays` (date →
@@ -525,7 +526,7 @@ par la session du merge, non revérifié ici (« Mesures », plus bas).
 ### Mesures (10 décembre 2026 ; Windows, base publique au schéma 1, puis 2)
 
 - `--check` : code 0 avec `comparedKeys` vide ; 1,2 s de comparaison, 2,8 s pour la commande.
-  11 323 jours, 11 592 messes, 162 288 sections des propres ; `laudesEqualsMass` 11 273 ;
+  11 323 jours, 11 592 messes, 162 288 sections des propres lues dans l'oracle ; `laudesEqualsMass` 11 273 ;
   `pendingR1` 0 ; 70 tables.
 - Laudes = messe 1 : 11 273 jours. Les 50 autres : 26 Propagation et 23 grandes litanies (messe
   seulement), 2049-03-09 (gagnants différents). L'ADR notait 11 272 : mesure des prototypes, sans la
@@ -656,8 +657,12 @@ section 11 (lot P17). Ni Perl ni oracle : la base suffit.
 | `--base <base>` | Base de contenu (`content/build/public.sqlite` par défaut) |
 | `--output <dossier>` | Dossier du rapport (`.cache/reference/liturgy` par défaut) |
 
-Codes de sortie : 0 mesure faite ; 2 mesure impossible (option, base, calcul). Un temps au-dessus du
-budget est écrit, jamais un échec.
+Codes de sortie : 0 mesure faite ; 2 mesure impossible (option, base, calcul, mode non appliqué). Un
+temps au-dessus du budget est écrit, jamais un échec.
+
+Le processus mesuré dit s'il a WebAssembly (`hasWebAssembly` du rapport), que `--jitless` ôte. S'il ne
+répond pas au mode demandé, la mesure est refusée : sinon, un `--jitless` perdu donnerait les durées de
+Node ordinaire sous le nom de l'autre mode.
 
 ### Ce qui est mesuré
 
@@ -677,7 +682,7 @@ budget est écrit, jamais un échec.
 |---|---|
 | `src/measure-liturgy.ts` | Commande : lance un processus par mode, écrit le rapport |
 | `src/liturgy/measure-engine.ts` | Mesure pure : horloge injectée, compteurs de lectures, résumés |
-| `src/liturgy/measure-command.ts` | Options, modes et budgets, lignes affichées |
+| `src/liturgy/measure-command.ts` | Options, modes et budgets, arguments et résultat du processus mesuré, lignes affichées |
 | `src/liturgy/measure-worker.ts` | Processus mesuré : base, moteur, résultat en JSON |
 | `src/liturgy/stripped-sources.ts`, `stripped-sources-loader.mjs` | Sources sans types, et le chargeur qui les sert |
 
@@ -689,13 +694,19 @@ fichier des sources est temporaire, et ôté à la fin.
 ### Résultats
 
 Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026). Une mesure complète
-prend environ 2 min ; la lancer sur un poste au repos.
+prend 1 à 2 min ; la lancer sur un poste au repos. Avant de conclure d'un temps élevé, regarder le
+départ à froid : plus de 180 ms, le processeur est sans doute saturé (80 à 160 ms d'ordinaire).
+
+Tests (`npm test`) : `test/liturgy/measure-command.test.ts` (chaque ligne du rapport, arguments du
+processus, refus) ; `measure-liturgy.test.ts` lance la vraie commande, sous les deux modes, sur une base
+sans aucun texte écrite dans un dossier temporaire.
 
 En CI, dernière étape du job « Liturgie » : quatre années (2024-2027), pour ménager les minutes. Pas
 encore passée sous Linux.
 
 Levier connu, non pris : `finishDayOration` (`liturgy-engine/src/mass/orations.ts`), dont un motif
-relit toute l'oraison ; environ 18 % du temps sous `--jitless` avant la transaction de lecture.
+relit toute l'oraison ; environ 18 % du temps sous `--jitless` avant la transaction de lecture. Il
+serait aussi la cause des deux jours les plus longs de ce mode, 25 janvier et 22 février (**supposé**).
 
 ## Licences
 

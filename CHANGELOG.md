@@ -13,10 +13,10 @@ rubriques : `docs/decisions-rubriques.md`.
 
 ### En bref
 
-- **Le moteur** (`@vigilia/liturgy-engine`) calcule, pour un jour de 1583 à 4099 : temps et semaine,
-  fête, classe, couleur, transferts, commémoraisons de Laudes, et chaque messe avec ses clés (Gloria,
-  Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres et l'explication de
-  chaque choix. TypeScript pur, sans I/O.
+- **Le moteur** (`@vigilia/liturgy-engine`) calcule, pour un jour de 1583 à 4099 : semaine du
+  temporal, fête, classe, couleur, transferts, commémoraisons de Laudes, et chaque messe avec ses clés
+  (Gloria, Credo, préface, canon, renvoi, dernier Évangile), ses dix sections de propres et
+  l'explication de chaque choix. TypeScript pur, sans I/O.
 - **La fidélité** : face au moteur Perl de Divinum Officium, sur 2020-2050 (11 323 jours, 11 592
   messes, 33 clés), 3 écarts, tous dus à une coquille d'un titre de Divinum Officium. Sous les réglages
   par défaut, 2 234 écarts de plus, chacun attribué à une décision de rubriques nommée.
@@ -24,10 +24,11 @@ rubriques : `docs/decisions-rubriques.md`.
   n'est tranchée : le propriétaire répond point par point
   (`docs/validation-des-rubriques.md`).
 - **La ligne de commande** : `liturgy-cli day` et `mass`, avec l'explication et les décisions ouvertes.
-- **La vitesse** : 0,7 ms par jour (médiane) sur le poste de développement, 3,3 ms sans compilation à la
+- **La vitesse** : 0,4 ms par jour (médiane) sur le poste de développement, 2,4 ms sans compilation à la
   volée. Pas encore mesurée sur un téléphone.
-- **Pas dans cette phase** : l'office (phase 5), l'app (phase 3), le français (phase 7), les propres
-  locaux, le jeûne et l'abstinence (phase 4, source à fournir).
+- **Pas dans cette phase** : le temps liturgique d'un jour (Avent, Carême…) comme une valeur (phase 4 ;
+  ses bornes sont écrites dans `docs/calendrier.md`), l'office (phase 5), l'app (phase 3), le français
+  (phase 7), les propres locaux, le jeûne et l'abstinence (phase 4, source à fournir).
 
 Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de son lot.
 
@@ -258,14 +259,15 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 - Mesure de performance, `npm run liturgie:mesurer` (lot P17, ADR 0008, section 11) : durée du calcul
   d'un jour à froid et au chaud (médiane, 95e centile, maximum), lectures par jour et mémoire, sous
   Node et `node --jitless` ; rapport `.cache/reference/liturgy/performance.json`, sans texte. Un temps
-  ne fait jamais échouer. Dernière étape du job « Liturgie », sur quatre années. Résultats :
-  `docs/calendrier.md`, « Performance ».
+  ne fait jamais échouer ; un processus mesuré qui n'a pas tourné dans le mode demandé, si (code 2).
+  Dernière étape du job « Liturgie », sur quatre années. Résultats : `docs/calendrier.md`,
+  « Performance ».
 
 ### Modifié
 
 - `openContentDatabase` (`@vigilia/content-reader/node`) garde une transaction de lecture jusqu'à la
-  fermeture (lot P17) : 0,01 à 0,04 ms par requête au lieu de 0,3 sous Windows. Un autre programme ne
-  peut pas écrire dans la base avant la fermeture.
+  fermeture (lot P17) : moins de 0,01 ms par requête, au lieu de 0,1 à 0,2 sous Windows. Un autre
+  programme ne peut pas écrire dans la base avant la fermeture.
 - `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) ne sont pas écrits : le budget
   de durée est tenu sans eux (lot P17).
 - Substitutions des renvois à la façon de Perl (`parseInclusion`, `substituteLikePerl`,

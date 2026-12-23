@@ -26,7 +26,9 @@ Portés depuis `Date.pm` de Divinum Officium (lot P07, ADR 0008, section 5.1 ; r
 `Directorium.pm`), semaine liturgique (`getweek`), clé du temporal (nom du jour d'`occurrence`,
 `horascommon.pl` l. 141 et 906), semaine du mois d'août à novembre (`monthday`, 1960), clé du
 sanctoral (`get_sday`). Pour le jour même : le « lendemain » (Vêpres, Complies) est en phase 5. La clé
-`temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`). Pâques n'est pas portée :
+`temporal` est comparée à DO sur 2020-2050 : 0 écart (`docs/fidelite.md`). Le temps liturgique d'un
+jour (Avent, Carême…) n'est **pas** rendu : la semaine de DO ne suit pas ses bornes (phase 4 ;
+`docs/calendrier.md`, « Temps liturgiques : bornes »). Pâques n'est pas portée :
 algorithme « anonyme » grégorien, écrit pour Vigilia (`geteaster` de DO, tiré d'un module CPAN de
 licence non vérifiée, ne sert que d'oracle ; mêmes dates de 1583 à 4099).
 

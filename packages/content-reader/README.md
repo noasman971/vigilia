@@ -54,8 +54,8 @@ fois. Erreurs : `missing` (fichier absent), `wrong-schema-version` (version hors
 `metadata`, `texts` ou `calendar_entries` absente).
 
 La base reste dans une **transaction de lecture** jusqu'à `close()` (lot P17). Sans elle, SQLite prend
-et rend son verrou de fichier à chaque requête : 0,3 ms par requête mesurés sous Windows, 0,01 à
-0,04 ms avec elle. Un autre programme ne peut donc pas écrire dans le fichier avant la fermeture :
+et rend son verrou de fichier à chaque requête : 0,1 à 0,2 ms par requête mesurés sous Windows, moins
+de 0,01 ms avec elle. Un autre programme ne peut donc pas écrire dans le fichier avant la fermeture :
 sans gêne, une base de contenu n'est jamais modifiée, mais reconstruite. Fermer la base avant de la
 reconstruire. L'adaptateur de l'app devra faire de même (phase 3 ; effet sur un téléphone **supposé**).
 

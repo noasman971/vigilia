@@ -217,9 +217,9 @@ const { problems } = verifyRights('/chemin/du/depot');
   dépendances et copie de Divinum Officium. Dépôts jetables dans le dossier temporaire du système ;
   téléchargement testé depuis un dépôt local (`file://`), sans réseau. Le téléchargement réel depuis
   GitHub n'est testé que par le job « Contenu » de la CI.
-- `test-content/` (`npm run test:contenu`, 16 tests) : base publique construite (chiffres,
+- `test-content/` (`npm run test:contenu`, 17 tests) : base publique construite (chiffres,
   métadonnées, empreinte, aucune ligne exclue, aucun texte déclenché, renvois gardés et leurs cibles,
   renvois hors de la base ôtés en 1960, messe du 7 octobre, liste figée des renvois et héritages de
   domaine, lignes échappées de `Quad6-6 [Prelude]`).
 
-Nombres au 10 décembre 2026 : 187 tests dans `test/` (`npm run test -w @vigilia/content-builder`).
+Nombres au 23 décembre 2026 : 203 tests dans `test/` (`npm run test -w @vigilia/content-builder`).

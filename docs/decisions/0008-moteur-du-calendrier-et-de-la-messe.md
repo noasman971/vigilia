@@ -148,6 +148,7 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 |---|---|
 | Concurrence, Vêpres, autres heures, `Stransfer` (Écriture occurrente) | Phase 5 |
 | Affichage de l'ordinaire de la messe | Phases 3 et 4 |
+| Temps liturgique d'un jour, comme une valeur (Avent, temps de Noël, Carême… ; CR n. 71-77) | Phase 4. Ajouté à la relecture du lot P17 : la spécification le demande (section 4), et cet ADR ne le disait nulle part. Bornes écrites au lot P09 ([calendrier.md](../calendrier.md), « Temps liturgiques : bornes ») |
 | Jeûne et abstinence | Phase 4. Discipline décidée (Q-D1) : l'actuelle par défaut, celle de 1962 en option. Le calcul attend une source des normes, à demander au propriétaire |
 | Propres locaux (diocèses, ordres), dont Passau | Propriétaire, puis phase à fixer |
 | Psautier de Pie XII | Phase 5 (Q-D3) |
@@ -375,6 +376,11 @@ Précision du lot P17 (23 décembre 2026) : `createLiturgicalEngine` et son mém
 `computeLiturgicalDay`, `planMass` et `composeMass`. Raison : le mémo devait gagner du temps, et la
 mesure tient dans le budget sans lui (section 11). Un mémo inutile serait un état de plus à garder
 juste. À revoir en phase 3, avec la mesure sur un téléphone.
+
+Précision de la relecture du lot P17 (23 décembre 2026) : `LiturgicalDay` ne rend pas le temps
+liturgique, seulement la clé du temporal, dont la semaine ne suit pas les bornes des temps. Décision
+technique : l'écrire en phase 4 (section 1.2), quand l'écran du jour et le calendrier en ont besoin,
+avec ses tests ; pas dans un lot de documentation. Aucune règle de la phase 2 ne l'attend.
 
 ### 3.6 Explication
 
@@ -2517,12 +2523,19 @@ Fait au lot P17 (23 décembre 2026 ; tableau et réserves : [calendrier.md](../c
 - Deux séries au chaud. Avec un seul `TextLookup`, les textes d'un jour servent aux suivants, et la
   médiane dépend de la plage mesurée. Une seconde série relit les textes chaque jour.
 - Résultat sur 2020-2050 (Intel Core i5-12400, Windows, Node 22.14.0), textes relus chaque jour,
-  médiane et 95e centile : 0,7 et 1,6 ms sous Node, 3,3 et 7,5 ms sous `--jitless`. Dans le budget.
-  Départ à froid : 156 et 171 ms, surtout `readCalendarData`. Les maximums (24 à 60 ms) changent de
-  jour d'une mesure à l'autre.
+  médiane et 95e centile : 0,4 et 0,9 ms sous Node, 2,4 et 4,3 ms sous `--jitless` (mesure refaite à la
+  relecture ; 0,7 et 1,6, 3,3 et 7,5 ms sur un poste plus chargé). Dans le budget. Départ à froid : 88 ms
+  sous les deux modes (156 et 171 ms avant), surtout `readCalendarData`. Sous Node, les jours les plus
+  lents changent d'une mesure à l'autre ; sous `--jitless`, le 25 janvier et le 22 février sont vraiment
+  plus longs (environ 8 ms de propres).
 - Levier pris : une transaction de lecture gardée jusqu'à la fermeture, dans l'adaptateur Node
-  (section 4.3). Hors transaction, SQLite prend et rend un verrou de fichier à chaque requête : 0,3 ms
-  sous Windows. Sur une année seule, la médiane passe de 5,2 ms à 1,7 ms.
+  (section 4.3). Hors transaction, SQLite prend et rend un verrou de fichier à chaque requête : 0,1
+  à 0,2 ms sous Windows, au lieu de moins de 0,01. Sur 2026, textes relus, la médiane passe d'environ
+  4 ms à moins de 1 ms (mesure refaite à la relecture, cinq paires alternées).
+- Relecture du lot : un 95e centile au-dessus du budget (5,7 ms sur 2024-2027, première mesure) venait de
+  la charge du poste, pas de la plage : 1,3 à 1,9 ms à sept mesures refaites. Le processus mesuré dit
+  s'il a WebAssembly ; un mode qui n'est pas celui demandé rend la mesure impossible (code 2), pour
+  qu'un `--jitless` perdu ne passe pas inaperçu.
 - Leviers laissés : ceux de la liste, et le motif de `finishDayOration` (`src/mass/orations.ts`), qui
   relit toute l'oraison. Le moteur n'a pas été changé : le budget est tenu, et chaque changement
   demande une comparaison complète.

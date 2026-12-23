@@ -556,7 +556,7 @@ l'oracle repris du cache (**vérifié**, `win32-x64`) :
 
 | Mesure | Résultat |
 |---|---|
-| Étendue | 2020-2050 : 11 323 jours, 11 592 messes, 162 288 sections des propres |
+| Étendue | 2020-2050 : 11 323 jours, 11 592 messes, 115 920 sections des propres comparées (dix par messe). L'oracle en rend 162 288, quatorze par messe : les quatre autres (Communicantes, Hanc igitur, renvoi, dernier Évangile) sont comparées par leurs clés, pas par leur texte |
 | Clés comparées | 33, soit toutes les clés bloquantes (`rank` et `title` restent informatives) |
 | Passe de fidélité (`divinum-officium`) | 3 écarts, tous classés ; 0 non classé ; 0 `vigilia-bug` |
 | Passe des réglages (`current`) | 2 237 écarts : les 3 précédents et 2 234 autres, tous attribués à une décision du registre |

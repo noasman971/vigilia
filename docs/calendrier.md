@@ -2,10 +2,11 @@
 
 État : **phase 2 finie (lot P17, 23 décembre 2026) ; codés, section « Règles écrites » : dates
 (lot P07), transferts, temporal et sanctoral (lot P09), occurrence, préséance et classe (lot P10),
-commémoraisons (lot P11), couleur (lot P14). À venir : concurrence et reste du calendrier pour
-l'office (phase 5), jeûne et abstinence (phase 4, source à fournir), propres locaux (phase à
-fixer).** Règles de la messe : [messe.md](messe.md) (lots P12 et P13). La conception du moteur
-(calendrier et messe) est dans [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md).
+commémoraisons (lot P11), couleur (lot P14). À venir : temps liturgique rendu comme une valeur
+(phase 4 ; ses bornes sont écrites), concurrence et reste du calendrier pour l'office (phase 5), jeûne
+et abstinence (phase 4, source à fournir), propres locaux (phase à fixer).** Règles de la messe :
+[messe.md](messe.md) (lots P12 et P13). La conception du moteur (calendrier et messe) est dans
+[l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md).
 La phase 1 a posé les données : fêtes fixes dans `calendar_entries`, textes et variantes dans `texts`
 ([modele-de-donnees.md](modele-de-donnees.md)). Les remplacements de fichiers du temporal
 (`Tabulae/Tempora/Generale.txt`) entrent au schéma 2 : le propriétaire l'a accepté le 4 décembre 2026
@@ -22,7 +23,8 @@ réglage courant. Le détail de chaque décision est dans [decisions-rubriques.m
 
 Pour une date, un calendrier (général, puis propres locaux) et des options :
 
-- temps liturgique, semaine, fête, classe, couleur ;
+- temps liturgique (**pas encore** : phase 4, « Temps liturgiques : bornes »), semaine, fête, classe,
+  couleur ;
 - occurrence, commémoraisons, vigiles, Quatre-Temps, transferts ;
 - propre de la messe, préface, Gloria, Credo, parties omises ou ajoutées ;
 - concurrence et composition de chaque heure de l'office (phase 5) ;
@@ -104,14 +106,16 @@ technique déléguée) :
 
 Chaque ligne a, ou aura, sa section dans ce document ou dans [messe.md](messe.md) : énoncé, référence,
 cas limites, tests. Elle est écrite par le lot qui code la règle, **avant** le code (ADR 0008,
-section 13). Les lignes de la phase 2 sont écrites et codées ; restent celles des phases 4 et 5.
+section 13). Les lignes de la phase 2 sont écrites et codées, sauf une partie de la ligne 2 : les bornes
+des temps (n. 71-77) sont écrites, mais le moteur ne rend pas le temps d'un jour (phase 4). Restent
+aussi les lignes des phases 4 et 5.
 La colonne « Référence » donne les numéros de la traduction anglaise, **à vérifier** sur l'édition
 latine quand le propriétaire l'aura désignée (Q-E1).
 
 | # | Sujet | Référence (numéros à vérifier) | Divinum Officium | Phase |
 |---|---|---|---|---|
 | 1 | Date de Pâques | — (comput grégorien) | `Date.pm`, `geteaster` (oracle seulement : le moteur a son propre algorithme, lot P07) | 2 |
-| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : écrites au lot P09, « Temps liturgiques : bornes ») |
+| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : écrites au lot P09, « Temps liturgiques : bornes ») ; 4 (le temps d'un jour, comme une valeur : **pas codé**) |
 | 3 | Dimanches après l'Épiphanie et après la Pentecôte reportés | CR n. 18 | `getweek` (`PentEpi` à la messe) ; `Stransfer` pour l'Écriture (phase 5) | 2 |
 | 4 | Fêtes fixes du calendrier général | CAL ; VAR | `Kalendaria/1960.txt` et ses bases ; déjà dans `calendar_entries` (rang brut, pas la classe ; `01-00` placé par T1) ; clé du sanctoral `get_sday` | 2 |
 | 5 | Classes des jours et tableau des préséances | CR n. 91 ; TAB | `horascommon.pl`, `occurrence` (échelle numérique de `[Rank]`), `rankname` ; libellés de `Psalterium/Comment` | 2 |
@@ -124,7 +128,7 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 | 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles écrites dans [messe.md](messe.md), lot P12 ; oraisons et textes : lot P13) |
 | 13 | Jeûne et abstinence | aucune règle dans le Code des rubriques (recherche dans la traduction) ; discipline actuelle par défaut, celle de 1962 en option (décision du propriétaire, Q-D1) ; **source des normes à fournir** (plus bas) | — (DO ne calcule rien) | 4 |
 | 14 | Propres locaux (diocèses, ordres) | à relever | `Tabulae/*/<diocèse>` | à fixer |
-| 15 | Textes dépendant du jour (en latin : 304 par leur contenu, dont 190 avec des renvois gardés, 106 variantes sous condition, 401 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
+| 15 | Textes dépendant du jour (en latin : 465 par leur contenu, dont 351 avec des renvois gardés ; 106 variantes sous condition, dont 9 comptées aussi dans les 465 ; 562 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
 | 16 | Psautier : Vulgate par défaut, Pie XII en option (office) | à relever (Q-D3) | à identifier | 5 |
 
 ## Règles écrites
@@ -316,9 +320,21 @@ novembre sous les deux lectures (novembre à quatre et à trois dimanches : 2026
   la Trinité à None du samedi avant le Ier dimanche de l'Avent (n. 77).
 
 En phase 2, le jour est celui de Laudes et de la messe : une borne placée aux Vêpres ou à None ne
-change que la phase 5. Le moteur ne calcule pas encore le temps comme une valeur. Les lots qui en ont
-besoin s'y référeront : sujet « tempore » des conditions, mémoire du temps (P11), préfaces (P12),
-couleur (P14).
+change que la phase 5.
+
+**Pas codé** : le moteur ne rend pas le temps d'un jour comme une valeur. `LiturgicalDay` donne la clé
+du temporal de DO (`temporalKey`, par exemple `Adv4-3`), qui ne suit pas ces bornes (ci-dessous). La
+spécification demande le temps (section 4) : à écrire en phase 4, avant l'écran du jour et le
+calendrier de l'app, d'après ces bornes et avec ses tests. Rien ne l'attend en phase 2 : chaque règle
+qui dépend du temps le lit à sa façon, dans son propre code :
+
+- sujet « tempore » des conditions : `computeTempusId`, port de `get_tempus_id` de DO, avec ses noms à
+  lui (« Adventus », « post Pentecosten in hieme » ; lot P13) ;
+- mémoire « du temps » : celle du temporal (`seasonCommemoration`, question ouverte ; lot P11) ;
+- préface du temps et Credo : la semaine de DO et la date (`findSeasonPreface`, `isCredoSeasonDay` ;
+  lot P12) ;
+- couleur : le début de la clé du temporal, et le 13 janvier de n. 72 (`SEASON_RULES`,
+  `isChristmasSeason` ; lot P14).
 
 Écarts entre les noms de semaine de DO (`getweek`, section « Semaines : noms de DO ») et les temps,
 avec un exemple :
@@ -1277,35 +1293,51 @@ chiffres réels à rapporter). La phase 2 mesure sous Node (ADR 0008, section 11
 en phase 3. Aucun temps ne fait échouer un test ni la CI.
 
 `npm run liturgie:mesurer`, 23 décembre 2026 : Intel Core i5-12400, Windows (`win32-x64`), Node 22.14.0,
-base publique, réglages par défaut (`current`), 2020-2050 (11 323 jours). Un jour : office
+base publique, réglages par défaut (`current`), 2020-2050 (11 323 jours), poste chargé de 20 à 40 %
+par d'autres programmes (relevé avant et après). Mesure refaite à la relecture du lot. Un jour : office
 (`computeLiturgicalDay`), plan de la messe (`planMass`), propres de la première messe
 (`composeMass`). Durées en millisecondes.
 
 | Mesure | Node | `node --jitless` |
 |---|---|---|
-| À froid : ouvrir la base, lire le calendrier, calculer le premier jour | 156 (2, 132, 23) | 171 (2, 149, 20) |
-| Au chaud, textes relus chaque jour : médiane, 95e centile, maximum | 0,7 ; 1,6 ; 43,8 | 3,3 ; 7,5 ; 32,4 |
-| dont office, plan, propres (médianes) | 0,1 ; 0,2 ; 0,4 | 0,4 ; 0,7 ; 2,0 |
-| Au chaud, textes gardés d'un jour à l'autre : médiane, 95e centile, maximum | 0,5 ; 1,3 ; 24,4 | 3,1 ; 8,8 ; 59,7 |
-| Mémoire (tas) en fin de série | 28 Mo | 25 Mo |
+| À froid : ouvrir la base, lire le calendrier, calculer le premier jour | 88 (1, 72, 14) | 88 (1, 73, 13) |
+| Au chaud, textes relus chaque jour : médiane, 95e centile, maximum | 0,4 ; 0,9 ; 5,5 | 2,4 ; 4,3 ; 11,7 |
+| dont office, plan, propres (médianes) | 0,1 ; 0,1 ; 0,3 | 0,3 ; 0,5 ; 1,5 |
+| Au chaud, textes gardés d'un jour à l'autre : médiane, 95e centile, maximum | 0,3 ; 0,8 ; 4,6 | 2,1 ; 3,8 ; 12,0 |
+| Mémoire (tas) en fin de série | 29 Mo | 25 Mo |
 | Budget par jour, au chaud | 5 | 20 |
 
 Lectures par jour (médiane, 95e centile, maximum) : 72, 159 et 234 appels à `TextLookup` ; 28, 48 et
 69 requêtes SQL quand les textes sont relus.
 
-- La médiane et le 95e centile tiennent dans le budget sous les deux modes. Le maximum, non.
-- Les maximums ne désignent pas un jour lent : d'une mesure à l'autre, les jours changent. Le bruit
-  du poste et le ramassage de la mémoire en seraient la cause (**supposé**).
-- Une mesure bouge d'une fois à l'autre. Une première, le même jour : 1,0 et 3,5 ms sous Node, 3,2 et
-  6,5 ms sous `--jitless` (textes relus ; médiane et 95e centile). Sur 2024-2027 seulement : 1,3 et
-  5,7 ms sous Node (textes gardés), au-dessus du budget au 95e centile. Moins de textes y sont déjà
-  lus, et le code est compilé depuis moins longtemps (**supposé**).
+- La médiane et le 95e centile tiennent dans le budget sous les deux modes. Le maximum en
+  sort souvent sous Node (5 à 44 ms selon la mesure), parfois sous `--jitless` (11 à 60 ms).
+- Sous Node, les maximums ne désignent pas un jour lent : d'une mesure à l'autre, les jours changent.
+  Le bruit du poste et le ramassage de la mémoire en seraient la cause (**supposé**).
+- Sous `--jitless`, sur un poste assez calme, deux jours sont vraiment plus longs : le 25 janvier et le
+  22 février (Conversion de S. Paul, Chaire de S. Pierre). Leurs propres prennent environ 8 ms, contre 1
+  à 1,5 la veille (**mesuré** en 2025, médiane de 25 calculs). Dans le budget. Le motif de
+  `finishDayOration` en serait la cause (**supposé** ; levier noté dans l'ADR 0008, section 11).
+- Une mesure bouge d'une fois à l'autre, avec la charge du poste. 2020-2050, cinq mesures le même jour,
+  textes relus : médiane de 0,4 à 1,0 ms et 95e centile de 0,9 à 3,5 ms sous Node ; 2,2 à 3,3 et 4,1 à
+  7,5 ms sous `--jitless`.
+- Un processeur saturé fait dépasser le budget, quelle que soit la plage. Sur 2026 (Node, textes
+  gardés), médiane et 95e centile : 1,3 et 6,1 ms à 100 % de charge ; 0,7 à 1,1 et 1,6 à 2,3 ms entre
+  30 et 75 % (quatre mesures). Le départ à froid le montre : 80 à 160 ms d'ordinaire, plus de 180 ms à
+  100 %.
+- Sur 2024-2027, la plage de la CI : 0,5 à 0,7 et 1,3 à 1,9 ms sous Node (textes gardés, sept mesures),
+  2,2 à 2,7 et 3,8 à 5,2 ms sous `--jitless` (six mesures), même quand d'autres programmes occupent 50 à
+  70 % du processeur. Dans le budget. La toute première, 1,3 et 5,7 ms sous Node, avait un départ à
+  froid de 371 ms : elle venait d'un poste plus chargé, pas de la plage. Aucune mesure n'a été faite sur
+  un poste vraiment au repos.
 - `--jitless` ôte la compilation à la volée. Il approche un téléphone : **supposé**, le rapport avec
   Hermes est inconnu. Sur un téléphone : **non testé**.
 - L'essentiel du départ à froid est la lecture du calendrier (`readCalendarData`), une fois par
   ouverture.
-- La base est lue dans une transaction gardée ouverte : sans elle, chaque requête coûtait 0,3 ms sous
-  Windows, et la médiane d'une année mesurée seule était de 5,2 ms (1,7 ms depuis).
+- La base est lue dans une transaction gardée ouverte. Effet mesuré sous Windows sur 2026 (Node, textes
+  relus, cinq paires alternées, avec et sans elle) : une requête coûte moins de 0,01 ms, au lieu de 0,1
+  à 0,2 ms. Hors saturation du processeur, la médiane est de 0,5 à 0,8 ms au lieu de 3,9 à 4,7, et le
+  95e centile de 1,0 à 1,6 ms au lieu de 8 à 16 : sans la transaction, il sort du budget.
 
 ## Questions ouvertes
 

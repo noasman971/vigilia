@@ -189,11 +189,15 @@ ligne) ; à confirmer par `gh pr checks 2`.
 - Lot P17 fait le 23 décembre 2026 (commits `8fe265e`, `1596ecd`, puis la documentation) :
   `liturgie:mesurer` (durée d'un jour, rapport seulement ; `tools/reference/src/liturgy/measure-*.ts`),
   étape de CI sur quatre années, transaction de lecture dans `openContentDatabase`. 2020-2050, textes
-  relus chaque jour, médiane et 95e centile : 0,7 et 1,6 ms sous Node, 3,3 et 7,5 ms sous
-  `--jitless` (budgets : 5 et 20 ; `docs/calendrier.md`, « Performance »). Moteur inchangé. V-std,
+  relus chaque jour, médiane et 95e centile : 0,4 et 0,9 ms sous Node, 2,4 et 4,3 ms sous
+  `--jitless` (refait à la relecture ; budgets : 5 et 20 ; `docs/calendrier.md`, « Performance »). Moteur inchangé. V-std,
   V-contenu (mêmes empreintes, 0 `changed`), V-liturgie et `test:oracle` à 0. Critère de fin de
   l'ADR 0008 (section 8.8) atteint sous Windows : 33 clés, 3 écarts classés, 2 234 écarts des réglages
-  attribués, `pendingR1` 0, 70 tables sur 70. État final : `docs/fidelite.md`.
+  attribués, `pendingR1` 0, 70 tables sur 70. État final : `docs/fidelite.md`. Relu et corrigé le même
+  jour : le temps liturgique n'est pas rendu par le moteur (dette, phase 4 ; les documents disaient le
+  contraire) ; la mesure refuse un mode de Node non appliqué ; commande testée de bout en bout sur une
+  base vide (32 mutations, 31 détectées, la dernière sans effet) ; 115 920 sections des propres
+  comparées, et non 162 288 (lues dans l'oracle) ; durées refaites avec la charge du poste.
 - Reste : PR 3, CI (les lots P13 à P17 ne l'ont pas encore passée), merge, tag `phase-2`.
   Questions au propriétaire : `docs/validation-des-rubriques.md` et section « Décisions ouvertes »
   plus bas.
@@ -545,18 +549,25 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Durée affichée d'une comparaison** : fausse si le poste se met en veille pendant le calcul (une
   mesure du lot P14 a affiché 13 h, pour 15 s d'ordinaire ; cause **supposée**). Relancer avant de
   noter une durée.
-
 - **`node --jitless` et TypeScript** : ce mode n'a pas WebAssembly, dont Node 22 se sert pour retirer les
   types (« WebAssembly is not defined »). Retirer les types avant, dans un processus normal, et servir
   les sources par `--import` (`tools/reference/src/liturgy/stripped-sources.ts`). Un fichier `.ts` que
-  charge le processus mesuré doit être dans `MEASURED_SOURCE_DIRECTORIES`.
+  charge le processus mesuré doit être dans `MEASURED_SOURCE_DIRECTORIES` ; `npm test` le vérifie
+  (`measure-liturgy.test.ts` lance la commande sous les deux modes, sur une base vide).
+- **Copie jetable d'un paquet pour des mutations** : ôter son `tsconfig.json`, dont l'`extends` ne se
+  résout plus. Sinon chaque test échoue, et chaque mutation paraît détectée. Lancer d'abord la copie
+  sans mutation, et n'accepter qu'un échec qui compte des tests.
 - **SQLite sous Windows, hors transaction** : chaque requête prend et rend un verrou de fichier,
-  0,3 ms mesurés ici. Lire beaucoup : `BEGIN` d'abord. `openContentDatabase` le fait ; il bloque donc
-  toute écriture jusqu'à `close()`. Même précaution pour `expo-sqlite` (phase 3, **supposé**).
-- **Lire une mesure de performance** : comparer la médiane et le 95e centile de la même plage. Avec les
-  textes gardés, la médiane baisse quand la plage s'allonge ; sur quatre années, le 95e centile dépasse
-  le budget (5,7 ms). Les maximums sont du bruit : les jours changent d'une fois à l'autre. Ne pas
-  mesurer pendant un autre calcul.
+  0,1 à 0,2 ms mesurés ici (moins de 0,01 dans une transaction). Lire beaucoup : `BEGIN` d'abord.
+  `openContentDatabase` le fait ; il bloque donc toute écriture jusqu'à `close()`. Même
+  précaution pour `expo-sqlite` (phase 3, **supposé**).
+- **Lire une mesure de performance** : mesurer sur un poste au repos, et relancer avant de conclure. Un
+  processeur saturé fait dépasser le budget, quelle que soit la plage (95e centile de 6 ms, contre
+  environ 2). Regarder d'abord le départ à froid : 80 à 160 ms d'ordinaire, plus de 180 ms à 100 % de
+  charge. Avec les textes gardés, la médiane baisse un peu quand la plage s'allonge. Sous Node,
+  les maximums sont du bruit : les jours changent d'une fois à l'autre. Sous `--jitless`, le 25 janvier
+  et le 22 février sont vraiment plus longs (environ 8 ms de propres ; motif de `finishDayOration`,
+  **supposé**).
 
 ## Dette connue
 
@@ -603,14 +614,18 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   dite en mémoire » ; la limite des mémoires l'ôte pourtant (S. Luc). Elle décrit la forme que le plan
   retient, pas le résultat (`liturgy-engine/src/mass/mission-sunday-coronation.ts`). Sans effet sur la
   comparaison.
+- Temps liturgique (relecture de P17) : la spécification le demande (section 4), le moteur ne le rend
+  pas. `LiturgicalDay` ne donne que la clé du temporal (`Adv4-3`), dont la semaine ne suit pas les
+  bornes des temps. Bornes écrites (CR n. 71-77 ; `docs/calendrier.md`, « Temps liturgiques : bornes »).
+  À coder en phase 4, avant l'écran du jour et le calendrier (ADR 0008, section 1.2). À dire dans la
+  PR 3, « ce qui reste ».
 - Performance (lot P17) : téléphone non mesuré (phase 3) ; rapport entre `--jitless` et Hermes inconnu.
   `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) non écrits, le budget étant
   tenu ; à revoir en phase 3. Leviers laissés : motif de `finishDayOration`
-  (`liturgy-engine/src/mass/orations.ts`), index sur `section` pour `readCalendarData` (environ
+  (`liturgy-engine/src/mass/orations.ts`), index sur `section` pour `readCalendarData` (75 à
   130 ms à froid, l'essentiel du départ).
 - Ligne de commande (lot P16) : pas d'option pour `popeName`, `bishopName` ni `papalCoronation` (« N. »
-  dans l'oraison) ; une date fausse est
-  redite sans zéro (« 2026-13-1 », message de `parseCivilDate`).
+  dans l'oraison) ; une date fausse est redite sans zéro (« 2026-13-1 », message de `parseCivilDate`).
 - Dossier de validation : remarques sur la mesure, dates des lignes d'impact, lignes « Tests » et
   recommandations ne sont pas contrôlées par le méta-test (écrit dans son en-tête).
 - Base privée, non traité : `horas/Sancti/01-06 [Ant Matutinum]` (fr) garde

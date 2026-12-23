@@ -37,18 +37,20 @@ contenu latin et droits : terminées (tags `phase-0` et `phase-1`). Suite : phas
   l'office et de chaque messe (lot P14). Face à Divinum Officium sur 2020-2050 : 0 écart non classé
   sur les 33 clés comparées (3 écarts `missa.color` classés `divinum-officium-bug` : coquille du
   titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages viennent tous d'une décision du
-  registre. Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
+  registre. Pas encore calculé : le temps liturgique (Avent, Carême…) comme une valeur (phase 4).
+  Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
   [docs/decisions-rubriques.md](docs/decisions-rubriques.md), avec le dossier de validation, point
   par point, et l'impact mesuré de chaque option (lot P15) :
   [docs/validation-des-rubriques.md](docs/validation-des-rubriques.md).
 - Ligne de commande (`@vigilia/liturgy-cli`, lot P16) : `day <AAAA-MM-JJ> [--explain]` et
   `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte.
 - Performance (`npm run liturgie:mesurer`, lot P17) : un jour (office, plan et propres de la messe)
-  prend 0,5 à 0,7 ms de médiane sur le poste de développement, environ 3 ms sans compilation à la
+  prend environ 0,5 ms de médiane sur le poste de développement, environ 2,5 ms sans compilation à la
   volée. Sur un téléphone : pas encore mesuré (phase 3). Voir [docs/calendrier.md](docs/calendrier.md),
   « Performance ».
 - Reste au propriétaire : répondre, point par point, aux questions de rubriques du dossier de
-  validation. Le code n'attend pas ces réponses : chacune change un réglage.
+  validation. Rien ne bloque la suite : la plupart des réponses changent un réglage ; quelques-unes
+  demanderaient une option nouvelle, à coder (dossier, « Comment répondre »).
 - L'app n'affiche qu'un écran « Application en construction » (vérifié sur émulateur Android).
 
 Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
