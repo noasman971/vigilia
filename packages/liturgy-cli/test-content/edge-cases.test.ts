@@ -67,8 +67,8 @@ afterAll(() => database.close());
 /**
  * Clés d'un jour, sous une forme courte. Office : « temporal gagnant classe couleur [mémoires de
  * Laudes] ». Messe : « temporal gagnant G|- C|- préface [full-text] [coronatio] [prop:<forme>]
- * [mémoires] couleur » (G : Gloria ; C : Credo ; « - » : absent ; `prop` : forme de la Propagation de la
- * foi, dimanche des Missions seulement).
+ * [mémoires] couleur » (G : Gloria ; C : Credo ; « - » : absent ; « . » : non calculé, messe « Full
+ * text » ; `prop` : forme de la Propagation de la foi, dimanche des Missions seulement).
  */
 type DayKeys = { readonly office: string; readonly masses: readonly string[] };
 
@@ -80,13 +80,19 @@ function describeOffice(date: string, settings: EngineSettingsInput): string {
   return `${parts.join(' ')} ${formatVestmentColor(day.color)} [${laudes}]`;
 }
 
+/** Gloria ou Credo : la lettre, « - » (omis), ou « . » (`null` : rien n'en est dit). */
+function describeSaid(value: boolean | null, letter: string): string {
+  if (value === null) return '.';
+  return value ? letter : '-';
+}
+
 /** Une messe du plan, sous la forme de `DayKeys`. */
 function describeMass(plan: MassPlan, mass: PlannedMass): string {
   const parts = [
     plan.temporalKey,
     mass.file,
-    mass.gloria ? 'G' : '-',
-    mass.credo ? 'C' : '-',
+    describeSaid(mass.gloria, 'G'),
+    describeSaid(mass.credo, 'C'),
     mass.preface ?? '-',
     ...(mass.isFullText ? ['full-text'] : []),
     ...(mass.coronation === null ? [] : ['coronatio']),
@@ -403,12 +409,12 @@ const EDGE_ROWS: Readonly<Record<string, EdgeRow>> = {
   'Triduum : « Full text », couleurs': {
     divinumOfficium: [
       '2026-04-02 | Quad6-4 Tempora/Quad6-4r I. classis white [] | Quad6-4 Tempora/Quad6-4rm1 G - Chrismatis [] white | Quad6-4 Tempora/Quad6-4rm2 G - Quad5 [] white',
-      '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis black [] | Quad6-5 Tempora/Quad6-5r - - - full-text [] black',
-      '2026-04-04 | Quad6-6 Tempora/Quad6-6r I. classis violet [] | Quad6-6 Tempora/Quad6-6r - - - full-text [] violet',
+      '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis black [] | Quad6-5 Tempora/Quad6-5r . . - full-text [] black',
+      '2026-04-04 | Quad6-6 Tempora/Quad6-6r I. classis violet [] | Quad6-6 Tempora/Quad6-6r . . - full-text [] violet',
     ],
     written: [
       '2026-04-02 | Quad6-4 Tempora/Quad6-4r I. classis violet [] | Quad6-4 Tempora/Quad6-4rm1 G - Chrismatis [] white | Quad6-4 Tempora/Quad6-4rm2 G - Quad5 [] white',
-      '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis violet [] | Quad6-5 Tempora/Quad6-5r - - - full-text [] black',
+      '2026-04-03 | Quad6-5 Tempora/Quad6-5r I. classis violet [] | Quad6-5 Tempora/Quad6-5r . . - full-text [] black',
     ],
     decisions: {
       triduumOfficeColor: ['2026-04-02', '2026-04-03'],

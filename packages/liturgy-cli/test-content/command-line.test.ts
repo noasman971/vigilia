@@ -156,9 +156,9 @@ type MassHeader = readonly [args: readonly string[], lines: readonly string[]];
 /**
  * En-têtes de messe. Valeurs confrontées une à une à l'oracle de DO le 23 décembre 2026 (temporal,
  * nombre de messes, nom, fichier, titre, couleur ramenée, Gloria, Credo, parties ajoutées, préface,
- * Communicantes, Hanc igitur, mémoires, renvoi, dernier Évangile). Deux écarts, dus chacun à une lecture écrite : Propagation
- * jointe au lieu d'une mémoire (24 octobre 2021), mémoire des litanies (27 avril 2038). Les parties de la
- * couleur (Rameaux, Vendredi saint) n'ont pas d'équivalent chez DO.
+ * Communicantes, Hanc igitur, mémoires, renvoi, dernier Évangile). Deux écarts, dus chacun à une lecture
+ * écrite : Propagation jointe au lieu d'une mémoire (24 octobre 2021), mémoire des litanies (27 avril
+ * 2038). Les parties de la couleur (Rameaux, Vendredi et Samedi saints) n'ont pas d'équivalent chez DO.
  */
 const MASS_HEADERS: readonly MassHeader[] = [
   [
@@ -271,8 +271,20 @@ const MASS_HEADERS: readonly MassHeader[] = [
       '',
       'Messe 1 : Feria Sexta in Passione et Morte Domini (Tempora/Quad6-5r)',
       '  Couleur : noir (action liturgique : noir ; communion : violet)',
-      '  Gloria : non. Credo : non.',
-      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo. Gloria, Credo, préface, mémoires, renvoi et dernier Évangile ne sont pas calculés : s'il y en a, ils sont dans le texte de [Prelude].",
+    ],
+  ],
+  [
+    ['2026-04-04', '--rubric', 'easterVigilMassColor=do'],
+    [
+      'Messe du jour : samedi 4 avril 2026 (2026-04-04)',
+      'Temporal de la messe : Quad6-6',
+      'Messes du jour : 1 (montrée par défaut : messe 1)',
+      'Options imposées : easterVigilMassColor=do.',
+      '',
+      'Messe 1 : Sabbato Sancto (Tempora/Quad6-6r)',
+      '  Couleur : violet (rites avant la messe, hors Exsultet et promesses : violet ; Exsultet : blanc ; promesses du baptême : blanc ; messe : blanc)',
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo. Gloria, Credo, préface, mémoires, renvoi et dernier Évangile ne sont pas calculés : s'il y en a, ils sont dans le texte de [Prelude].",
     ],
   ],
   [
@@ -409,6 +421,16 @@ describe('parties ajoutées, à leur place', () => {
     const full = run('mass', date).stdout;
     expect(full.length - bare.length).toBeGreaterThan(minimum);
     expect(full).not.toContain('⟦manquant');
+  });
+
+  test.each([
+    ['2026-04-03', false],
+    ['2026-04-04', true],
+  ])('mass %s : Gloria jamais dit « omis » ; son titre dans [Prelude] : %s', (date, hasGloria) => {
+    // Vigile pascale : CR n. 431c (à vérifier) prescrit le Gloria, et [Prelude] le contient.
+    const result = run('mass', date, '--explain').stdout;
+    expect(/^!!Gloria$/mu.test(result)).toBe(hasGloria);
+    expect(result).not.toMatch(/(?:Gloria|Credo) (?::|dit|omis)/u);
   });
 });
 

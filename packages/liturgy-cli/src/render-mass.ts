@@ -41,7 +41,11 @@ export type MassRenderInput = {
   readonly structure: boolean;
 };
 
-const yesNo = (value: boolean) => (value ? 'oui' : 'non');
+/** Gloria ou Credo. `null` n'est jamais « non » : le plan n'en dit rien. */
+function describeSaid(value: boolean | null): string {
+  if (value === null) return 'non calculé';
+  return value ? 'oui' : 'non';
+}
 
 /** Lignes de l'en-tête du jour de la messe. */
 function describeMassDay(plan: MassPlan): string[] {
@@ -68,15 +72,16 @@ const PART_PLACES: Readonly<Record<AddedMassPart, string>> = {
   'Post Missam': "[Post Missam] après l'Ordo",
 };
 
-/** Clés de l'Ordo d'une messe (« Full text » : rien après le Credo, [Prelude] tient lieu de l'Ordo). */
+/** Clés de l'Ordo d'une messe (« Full text » : aucune, [Prelude] tient lieu de l'Ordo). */
 function describeOrdoKeys(mass: PlannedMass, data: CalendarData, plan: MassPlan): string[] {
   if (mass.isFullText) {
     return [
-      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo. Gloria, Credo, préface, mémoires, renvoi et dernier Évangile ne sont pas calculés : s'il y en a, ils sont dans le texte de [Prelude].",
     ];
   }
+  const lines = [`  Gloria : ${describeSaid(mass.gloria)}. Credo : ${describeSaid(mass.credo)}.`];
   const places = mass.addedParts.map((part) => PART_PLACES[part]);
-  const lines = places.length === 0 ? [] : [`  Parties ajoutées : ${places.join(' ; ')}`];
+  if (places.length > 0) lines.push(`  Parties ajoutées : ${places.join(' ; ')}`);
   lines.push(
     `  Préface : ${mass.preface ?? 'aucune'}. Communicantes : ${mass.communicantes ?? 'aucune'}. Hanc igitur : ${mass.hancIgitur ?? 'ordinaire'}.`,
     `  Mémoires : ${describeCommemorations(mass.commemorations, data, 'missa', plan.date)}`,
@@ -87,13 +92,12 @@ function describeOrdoKeys(mass: PlannedMass, data: CalendarData, plan: MassPlan)
   return lines;
 }
 
-/** En-tête d'une messe : formulaire, couleur, Gloria, Credo, puis l'Ordo. */
+/** En-tête d'une messe : formulaire, couleur, puis les clés de l'Ordo. */
 function describePlannedMass(mass: PlannedMass, data: CalendarData, plan: MassPlan): string[] {
   const title = mass.rankLine?.title.trim() ?? '';
   const lines = [`Messe ${mass.massNumber} : ${describeOffice(mass.file, title === '' ? null : title)}`];
   if (mass.choice !== null) lines.push(`  Nom de la messe : ${mass.choice}`);
   lines.push(`  Couleur : ${mass.color === null ? 'aucune règle' : describeColorAssignment(mass.color)}`);
-  lines.push(`  Gloria : ${yesNo(mass.gloria)}. Credo : ${yesNo(mass.credo)}.`);
   return [...lines, ...describeOrdoKeys(mass, data, plan)];
 }
 

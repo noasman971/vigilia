@@ -147,10 +147,18 @@ describe('en-tête de mass', () => {
     const line = '  Parties ajoutées : ';
     expect(renderMassHeader({ addedParts: ['Prelude'] })).toContain(`${line}[Prelude] avant l'Ordo`);
     expect(renderMassHeader({ addedParts: ['Post Missam'] })).toContain(`${line}[Post Missam] après l'Ordo`);
-    expect(renderMassHeader({ isFullText: true, addedParts: ['Prelude'] }).slice(-2)).toEqual([
-      '  Gloria : oui. Credo : non.',
-      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface, mémoires, renvoi et dernier Évangile non calculés.",
+    const fullText = { isFullText: true, addedParts: ['Prelude'], color: PURPLE_WITH_PARTS } as const;
+    expect(renderMassHeader(fullText).slice(-2)).toEqual([
+      '  Couleur : violet (messe : rouge)',
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo. Gloria, Credo, préface, mémoires, renvoi et dernier Évangile ne sont pas calculés : s'il y en a, ils sont dans le texte de [Prelude].",
     ]);
+  });
+
+  test('Gloria et Credo : `null` n’est jamais « non »', () => {
+    expect(renderMassHeader({ gloria: null, credo: false })).toContain(
+      '  Gloria : non calculé. Credo : non.',
+    );
+    expect(renderMassHeader({ gloria: true, credo: null })).toContain('  Gloria : oui. Credo : non calculé.');
   });
 
   test('messe sans gagnant : « aucun gagnant »', () => {

@@ -59,7 +59,9 @@ Les textes sont affichés tels que la composition les rend : jetons `$…` et `&
 Parties ajoutées (Chandeleur, Cendres, Rameaux, Jeudi saint, vendredi et samedi saints) : l'en-tête les
 annonce (« Parties ajoutées : [Prelude] avant l'Ordo »), et le texte vient à leur place, avant ou après
 les propres. Une messe « Full text » (vendredi et samedi saints) n'a que `[Prelude]`, qui tient lieu de
-l'Ordo ; la commande le dit. Ces textes sont longs (jusqu'à 70 000 caractères) : `--structure` les ôte.
+l'Ordo ; la commande le dit, sans rien affirmer du Gloria, du Credo ni des autres clés de l'Ordo : s'il y en
+a, ils sont dans ce texte (`null` avec `--json`). Ces textes sont longs (jusqu'à 70 000 caractères) :
+`--structure` les ôte.
 
 Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »
 
@@ -180,7 +182,7 @@ npm run test:contenu -w @vigilia/liturgy-cli
   de l'ADR (`edge-cases.test.ts`, lot P16, complété à sa relecture) ;
 - ligne de commande : chaque jour de 2026, `day --explain` et `mass --explain --structure` sans
   paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier ; en-tête entier de
-  9 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
+  10 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
   décision née de la composition (`command-line.test.ts`, lot P16, complété à la relecture de la fusion
   de P15 et P16).
 

@@ -289,8 +289,10 @@ describe('mass', () => {
   test('« Full text » : [Prelude] seule, aucune section de l’Ordo, explication de chaque calcul', () => {
     const result = run('mass', '2026-04-03', '--explain');
     expect(result.stdout).toContain(
-      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo ; préface,",
+      "  Règle « Full text » : la section [Prelude] du formulaire tient lieu de l'Ordo. Gloria, Credo,",
     );
+    // Rien n'est affirmé du Gloria ni du Credo, en tête comme dans l'explication.
+    expect(result.stdout).not.toMatch(/(?:Gloria|Credo) (?::|dit|omis)/u);
     expect(result.stdout).toContain(
       [
         '',
@@ -363,6 +365,29 @@ describe('mass', () => {
     expect(bare.postMissam).toEqual({ section: 'Post Missam', sources: [] });
     const without = read('2026-10-07', '--structure');
     expect([without.prelude, without.postMissam]).toEqual([null, null]);
+  });
+
+  test('« Full text », --json : aucune clé de l’Ordo, avec ou sans les textes', () => {
+    for (const options of [[], ['--structure']]) {
+      const { stdout } = run('mass', '2026-04-03', '--json', ...options);
+      const { plan } = JSON.parse(stdout) as { plan: MassPlan };
+      expect(plan.masses).toHaveLength(1);
+      expect(plan.masses[0]).toMatchObject({
+        isFullText: true,
+        addedParts: ['Prelude'],
+        gloria: null,
+        credo: null,
+        coronation: null,
+        preface: null,
+        communicantes: null,
+        hancIgitur: null,
+        dismissal: null,
+        lastGospel: null,
+        propagation: null,
+        commemorations: [],
+      });
+      expect(stdout).not.toMatch(/"mass\.(?:gloria|credo)"/u);
+    }
   });
 
   test('--json : plan et messes composées ; --structure ôte les textes', () => {
