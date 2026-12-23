@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 70 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 71 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -2415,6 +2415,34 @@ export const RUBRIC_DECISIONS = [
       kind: 'measured',
       expectedCount: 31,
       note: '2 novembre (3 en cas de dimanche). Les messes votives des défunts ne sont pas modélisées.',
+    },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'requiemPrayerAfterGospel',
+    kind: 'disagreement',
+    phase: 3,
+    group: 'display-phase-3',
+    question:
+      'Messe des défunts : après l’Évangile, le prêtre dit-il la prière qui suit la réponse du ministre ?',
+    rules: [{ source: 'OM', place: 'Évangile des messes des défunts' }],
+    options: { do: { label: 'Prière montrée, comme aux autres messes', rules: [] } },
+    doOption: 'do',
+    readingOfRubrics:
+      "Aux messes ordinaires, la rubrique de l'Ordo joint cette prière au baiser du livre. Aux messes des défunts, le célébrant ne baise pas le livre, et la rubrique s'arrête à la réponse du ministre. Elle ne dit pas en toutes lettres que la prière est omise.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'pr', lines: 'l. 1067' },
+      { file: 'web/www/missa/Latin/Ordo/Ordo.txt', lines: 'l. 126, 131, 136' },
+      { file: 'web/www/missa/Latin/Ordo/Prayers.txt', lines: 'l. 87-89' },
+    ],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: '2 novembre (3 en cas de dimanche), aux trois messes. Les messes votives des défunts ne sont pas modélisées.',
     },
     disagreesOn: null,
     examples: [],

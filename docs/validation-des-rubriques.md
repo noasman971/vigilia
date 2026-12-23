@@ -21,9 +21,9 @@ recommandations, et le texte hors des sections.
 **Aucune décision n'est prise ici.** Le propriétaire n'a encore répondu à aucune entrée : aucune
 n'est `decided`. Les réglages courants sont ceux de la politique A (décision du 4 décembre 2026).
 
-## État du registre (23 décembre 2026)
+## État du registre (24 décembre 2026)
 
-- 70 entrées : 29 `provisional`, 41 `pending`, 0 `decided`.
+- 71 entrées : 29 `provisional`, 42 `pending`, 0 `decided`.
 - 29 `provisional` : lecture écrite explicite, réglage à titre provisoire. 19 sont réglées sur une
   autre option que `do` (partie 1) ; 10 sur `do`, parce que le Code y dit la même chose que DO
   (partie 2). Cinq des 19 ne changent aucun jour de 2020-2050 (mesuré au lot P15) : deux ne sont
@@ -32,10 +32,10 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
   encore, faute de point de décision), deux sont consultées avec des options aux mêmes issues
   (`commemorationOrder`, `massCommemorationLimitChoice`). `dedicationFeasts` ne change que la règle
   citée, pas la couleur.
-- 41 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
+- 42 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
   (partie 3) : 16 à deux options, 5 à une seule (quatre confirmations et un affichage, dont les notes
-  décrivent les deux réponses possibles). Les 20 autres (phases 3 et 5, hors phase, propres locaux)
-  sont en partie 4. Huit viennent de l'ordinaire de la messe (phase 3, 23 décembre 2026) : elles
+  décrivent les deux réponses possibles). Les 21 autres (phases 3 et 5, hors phase, propres locaux)
+  sont en partie 4. Neuf viennent de l'ordinaire de la messe (phase 3, 23 et 24 décembre 2026) : elles
   attendent une réponse, avec une recommandation chacune ; `lowMassIncensation` a seule un point de
   décision et deux options. Les 12 dernières n'ont pas de point de décision avant leur phase : aucune
   réponse n'est attendue maintenant, sauf si le propriétaire le souhaite pour
@@ -230,6 +230,7 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 | [`kissOfPeaceInLowMass`](#kissofpeaceinlowmass) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
 | [`lavaboGloriaPatriInPassiontide`](#lavabogloriapatriinpassiontide) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
 | [`requiemLastGospelBeforeAbsolution`](#requiemlastgospelbeforeabsolution) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
+| [`requiemPrayerAfterGospel`](#requiemprayeraftergospel) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
 | [`litaniesProcession`](#litaniesprocession) | 4.2 | `disagreement` | `out-of-phase` | `do` | `pending` | — | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | 4.2 | `disagreement` | `local` | `do` | `pending` | — | — |
 | [`passauCommemorations1960`](#passaucommemorations1960) | 4.2 | `disagreement` | `local` | `do` | `pending` | — | — |
@@ -1589,6 +1590,23 @@ réponse avant d'avoir une seconde option.
 - Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
 - Notes du registre (recopiées) : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : un choix de l'utilisateur, avec ou sans absoute. Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
 - Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
+- Réponse du propriétaire : à venir.
+
+### `requiemPrayerAfterGospel`
+
+- Sorte : `disagreement` ; phase : `3` ; groupe : affichage (phase 3).
+- Question : Messe des défunts : après l’Évangile, le prêtre dit-il la prière qui suit la réponse du ministre ?
+- Règles citées : OM, Évangile des messes des défunts.
+- Comportement de DO : La même fin qu'aux autres messes : la réponse du ministre, puis la prière du prêtre (« Per evangélica dicta »). Un seul appel, $Laus tibi, porte les deux ; il n'est ôté que pour la Passion.
+- Lecture des rubriques (non explicite) : Aux messes ordinaires, la rubrique de l'Ordo joint cette prière au baiser du livre. Aux messes des défunts, le célébrant ne baise pas le livre, et la rubrique s'arrête à la réponse du ministre. Elle ne dit pas en toutes lettres que la prière est omise.
+- Options :
+  - `do` : Prière montrée, comme aux autres messes.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). 2 novembre (3 en cas de dimanche), aux trois messes. Les messes votives des défunts ne sont pas modélisées.
+- Tests : une seule option, celle de DO : `packages/liturgy-engine/test/mass/ordinary-*.test.ts` et `packages/liturgy-cli/test-content/ordinary.test.ts`.
+- Notes du registre (recopiées) : Ouverte à la relecture de l'ordinaire de la messe (24 décembre 2026). Une seule option codée. L'autre réponse : omettre la prière et garder la réponse du ministre. Recommandation : omettre cette prière aux messes des défunts, une fois la rubrique relue dans le missel de référence, encore à désigner ; suivre DO en attendant.
+- Recommandation : omettre cette prière aux messes des défunts, une fois la rubrique relue dans le missel de référence, encore à désigner ; suivre DO en attendant.
 - Réponse du propriétaire : à venir.
 
 ### `litaniesProcession`

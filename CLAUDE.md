@@ -14,7 +14,8 @@ navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-
 - Fait : Aujourd'hui, messe entière en latin (ordinaire et propre au fil), calendrier, recherche, réglages, installation
   contrôlée des textes, trois thèmes, écran couché, tablette, 200 %. Relu sous quatre angles, chaque défaut vérifié à part.
 - Moteur : `composeOrdinary` (`src/mass/ordinary/`), identique à DO sur les 11 592 messes de 2020-2050. 42 clés comparées,
-  3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Huit questions de l'ordinaire au registre.
+  3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Registre :
+  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 124 règles, source `OM` (rubriques de l'Ordo).
 - Essayé sur l'émulateur Android (Expo Go) seulement. Jamais essayés : iPhone, TalkBack et VoiceOver, vrai téléphone.
 - Un collaborateur (Mac, iOS, site) travaille par PR : ne pas lui prendre `apps/website`, ses études (`docs/etudes/`) ni les
   correctifs propres à iOS.
@@ -244,6 +245,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
     partitions, données), toute question de rubriques, toute question de droits, et ce que liste la
     section 9 de la spécification (association, banque, comptes, conditions, courriers, relecteurs,
     mots de passe et clés).
+- **Pousser à chaque avancée** (demande du propriétaire, 24 décembre 2026) : committer et pousser sa branche à chaque lot,
+  correction ou document fini, sans redemander ; jamais directement sur `main`.
 - Phase par phase (spec, section 7). À la fin : `typecheck`, `lint`, `format:check`, `test`,
   `verifier-droits` passent (et, si le contenu change : `contenu`, `test:contenu`, `contenu:comparer`,
   `contenu:non-regression` ; si le moteur ou le comparateur change : `liturgie:oracle`,
@@ -639,6 +642,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 
 ## Dette connue
 
+- Neuf paquets d'Expo en retard d'une version corrective (`npx expo-doctor`, 23 décembre 2026) : PR à part, avec un nouvel
+  essai à l'écran.
 - Traits sans graduel : `missa/Sancti/01-27` et `01-31` `[Tractus]` (même lacune chez DO). L'app le dit
   (`src/screens/mass/lone-tracts.ts`) ; un test avec la base échoue quand la lacune est comblée : ôter alors le fichier de
   la liste. Texte à fournir par le propriétaire (`docs/fidelite.md`, « Ce que cela ne prouve pas »).
@@ -763,7 +768,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   de P11, second tour ; `papalCoronationAnniversary` : jour du renvoi de l'oraison empêchée, n. 450
   à la lettre, codé, ou n. 363b, recommandé, relecture de P12 ; et anniversaire un 29 février, refusé
   par le réglage : où le dire les années communes ? Notes du registre) ;
-  répondre aux 33 questions `pending` (réglage `do` en attendant ; `monthWeeksOctoberNovember`,
+  répondre aux 42 questions `pending` (33 à la fin de la phase 2, neuf de l'ordinaire de la messe, `docs/messe.md`, « Questions au
+  propriétaire » ; réglage `do` en attendant ; `monthWeeksOctoberNovember`,
   semaines omises en octobre et en novembre, vient de la relecture de P07 ; relecture de P13 :
   `secretPostcommunionCommemorations`, recommandation `same-as-collect`, et
   `coronationOnMissionSunday`, recommandation `coronation-only` ; relecture de P14 :

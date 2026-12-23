@@ -10,7 +10,7 @@ propriétaire, point par point, avec les jours touchés par chaque option (lot P
 [validation-des-rubriques.md](validation-des-rubriques.md). Il recopie ce registre, qui fait foi, et se
 tient à la main : tout changement d'ici s'y reporte (« Modifier ce registre »).
 
-- 70 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
+- 71 entrées : 54 préparées à la conception de la phase 2 (2026-12-04), révisées le même jour après
   une relecture adverse, versionnées au lot P00 ; une ajoutée au lot P07
   (`monthWeeksOctoberNovember`, 2026-12-10) ; deux ajoutées à la relecture de P13
   (`coronationOnMissionSunday`, `secretPostcommunionCommemorations`, 2026-12-11) ; cinq à la relecture
@@ -20,7 +20,8 @@ tient à la main : tout changement d'ici s'y reporte (« Modifier ce registre »
   Les deux lots ont été faits en pistes parallèles, réunies le 11 décembre 2026. Huit ajoutées avec
   l'ordinaire de la messe au fil (phase 3, 2026-12-23) : `footOfTheAltarAfterProcession`,
   `lowMassIncensation`, `holyThursdaySolemnMass`, `communionOfTheFaithful`, `leoninePrayers`,
-  `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution`.
+  `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution` ; une neuvième à
+  sa relecture (2026-12-24) : `requiemPrayerAfterGospel`.
 - Copie de Divinum Officium (DO) lue : commit `12159e7156102b5c1aad29c612beab281ea96ec5`.
 - Aucun texte liturgique ici : questions, règles et lectures sont paraphrasées en français, sans
   recopie. Quelques mots du Code entre guillemets sont notre traduction de la traduction anglaise,
@@ -45,7 +46,7 @@ Application à chaque entrée :
 | Réponse du propriétaire sur cette entrée | l'option choisie | `decided`, avec la date et sa note |
 
 Aujourd'hui : 29 entrées `provisional` (19 réglées sur une autre option que `do`, 10 sur `do`
-parce que le Code y dit la même chose que DO), 41 `pending`, aucune `decided`. Parmi les 19, cinq
+parce que le Code y dit la même chose que DO), 42 `pending`, aucune `decided`. Parmi les 19, cinq
 ne changent aucun jour de 2020-2050 (impact mesuré au lot P15 ; « trois » avant sa relecture) :
 `ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée, 0 jour),
 `sungMassCommemorations` (hors phase : messe basse seulement), `commemorationOrder` et
@@ -56,9 +57,9 @@ Questions ouvertes (`pending`) : chacune des 21 de la phase 2 a une recommandati
 notes (« Recommandation : … »). 16 ont deux options. Les 5 autres n'en ont qu'une (quatre confirmations
 et un affichage : `septemberEmberDays`, `lordsFeastOnSundayCommemoration`, `carmelOnSaturday`,
 `saturdayOfficeClass`, `nonRubrica1960Condition`) : leurs notes décrivent les deux réponses possibles
-(confirmer DO, ou l'autre lecture). Les 20 entrées hors de la phase 2 (phases 3 et 5, hors phase,
+(confirmer DO, ou l'autre lecture). Les 21 entrées hors de la phase 2 (phases 3 et 5, hors phase,
 propres locaux) reçoivent options et recommandation dans leur phase ; `monthWeeksOctoberNovember`
-(phase 5, ajoutée au lot P07) a déjà les siennes, comme les huit de l'ordinaire de la messe (phase 3) :
+(phase 5, ajoutée au lot P07) a déjà les siennes, comme les neuf de l'ordinaire de la messe (phase 3) :
 une seule, `lowMassIncensation`, a deux options. Une recommandation ne tranche rien : le réglage reste `do`
 et l'état `pending` jusqu'à la réponse du propriétaire.
 
@@ -379,6 +380,7 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 | [`kissOfPeaceInLowMass`](#kissofpeaceinlowmass) | `display` | `3` | `do` | `pending` | — |
 | [`lavaboGloriaPatriInPassiontide`](#lavabogloriapatriinpassiontide) | `disagreement` | `3` | `do` | `pending` | — |
 | [`requiemLastGospelBeforeAbsolution`](#requiemlastgospelbeforeabsolution) | `disagreement` | `3` | `do` | `pending` | — |
+| [`requiemPrayerAfterGospel`](#requiemprayeraftergospel) | `disagreement` | `3` | `do` | `pending` | — |
 | [`sungMassCommemorations`](#sungmasscommemorations) | `disagreement` | `out-of-phase` | `privileged-only` | `provisional` | — |
 | [`litaniesProcession`](#litaniesprocession) | `disagreement` | `out-of-phase` | `do` | `pending` | — |
 | [`condition196WithoutSubject`](#condition196withoutsubject) | `disagreement` | `local` | `do` | `pending` | — |
@@ -1930,6 +1932,27 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
   - Note : 2 novembre (3 en cas de dimanche). Les messes votives des défunts ne sont pas modélisées.
 - `disagreesOn` : `null`
 - Notes : Ouverte avec l'ordinaire de la messe au fil (23 décembre 2026). Une seule option codée. L'autre réponse : un choix de l'utilisateur, avec ou sans absoute. Recommandation : confirmer DO : la rubrique de l'Ordo, que l'écran montre déjà en latin, dit l'exception ; la dire aussi en français.
+
+### requiemPrayerAfterGospel
+
+- Sorte : `disagreement`
+- Phase : `3`
+- Groupe : `display-phase-3`
+- Question : Messe des défunts : après l’Évangile, le prêtre dit-il la prière qui suit la réponse du ministre ?
+- Règles citées : OM, Évangile des messes des défunts
+- Comportement de DO : La même fin qu'aux autres messes : la réponse du ministre, puis la prière du prêtre (« Per evangélica dicta »). Un seul appel, $Laus tibi, porte les deux ; il n'est ôté que pour la Passion.
+- Lignes de DO : `pr` l. 1067 ; `web/www/missa/Latin/Ordo/Ordo.txt` l. 126, 131, 136 ; `web/www/missa/Latin/Ordo/Prayers.txt` l. 87-89
+- Lecture des rubriques : Aux messes ordinaires, la rubrique de l'Ordo joint cette prière au baiser du livre. Aux messes des défunts, le célébrant ne baise pas le livre, et la rubrique s'arrête à la réponse du ministre. Elle ne dit pas en toutes lettres que la prière est omise.
+- `readingIsExplicit` : `false`
+- Options :
+  - `do` : Prière montrée, comme aux autres messes
+- `writtenRubricsOption` : `null`
+- Réglage courant : `do`
+- État : `pending` (question ouverte au propriétaire)
+- `appliesOn` : `measured` (31)
+  - Note : 2 novembre (3 en cas de dimanche), aux trois messes. Les messes votives des défunts ne sont pas modélisées.
+- `disagreesOn` : `null`
+- Notes : Ouverte à la relecture de l'ordinaire de la messe (24 décembre 2026). Une seule option codée. L'autre réponse : omettre la prière et garder la réponse du ministre. Recommandation : omettre cette prière aux messes des défunts, une fois la rubrique relue dans le missel de référence, encore à désigner ; suivre DO en attendant.
 
 ## Hors phase
 

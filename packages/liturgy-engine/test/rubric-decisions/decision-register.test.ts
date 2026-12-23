@@ -63,9 +63,9 @@ function count(predicate: (decision: RubricDecision) => boolean): number {
 }
 
 describe('registre : identifiants et options', () => {
-  it('70 entrées, identifiants uniques en camelCase', () => {
-    expect(DECISIONS).toHaveLength(70);
-    expect(new Set(RUBRIC_DECISION_IDS).size).toBe(70);
+  it('71 entrées, identifiants uniques en camelCase', () => {
+    expect(DECISIONS).toHaveLength(71);
+    expect(new Set(RUBRIC_DECISION_IDS).size).toBe(71);
     for (const id of RUBRIC_DECISION_IDS) expect(id).toMatch(/^[a-z][A-Za-z0-9]*$/u);
   });
 
@@ -160,28 +160,28 @@ describe('registre : lectures et états (politique A)', () => {
 });
 
 describe('registre : comptes attendus (ADR 0008, section 7.6 ; changent sur réponse du propriétaire ou question nouvelle)', () => {
-  it('writtenRubricsOption : autre que do 19, do 10, nulle 41', () => {
+  it('writtenRubricsOption : autre que do 19, do 10, nulle 42', () => {
     expect(count((d) => d.writtenRubricsOption !== null && d.writtenRubricsOption !== 'do')).toBe(19);
     expect(count((d) => d.writtenRubricsOption === 'do')).toBe(10);
-    expect(count((d) => d.writtenRubricsOption === null)).toBe(41);
+    expect(count((d) => d.writtenRubricsOption === null)).toBe(42);
   });
 
-  it('états : provisional 29, pending 41, decided 0', () => {
+  it('états : provisional 29, pending 42, decided 0', () => {
     expect(count((d) => d.status.state === 'provisional')).toBe(29);
-    expect(count((d) => d.status.state === 'pending')).toBe(41);
+    expect(count((d) => d.status.state === 'pending')).toBe(42);
     expect(count((d) => d.status.state === 'decided')).toBe(0);
   });
 
-  it('disagreesOn : dates 14, mesuré 21, nul 35', () => {
+  it('disagreesOn : dates 14, mesuré 21, nul 36', () => {
     expect(count((d) => d.disagreesOn?.kind === 'dates')).toBe(14);
     expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(21);
-    expect(count((d) => d.disagreesOn === null)).toBe(35);
+    expect(count((d) => d.disagreesOn === null)).toBe(36);
   });
 
-  it('phases : 49 entrées de la phase 2, 8 de la phase 5, 9 de la phase 3, 2 hors phase, 2 locales', () => {
+  it('phases : 49 entrées de la phase 2, 8 de la phase 5, 10 de la phase 3, 2 hors phase, 2 locales', () => {
     expect(count((d) => d.phase === 2)).toBe(49);
     expect(count((d) => d.phase === 5)).toBe(8);
-    expect(count((d) => d.phase === 3)).toBe(9);
+    expect(count((d) => d.phase === 3)).toBe(10);
     expect(count((d) => d.phase === 'out-of-phase')).toBe(2);
     expect(count((d) => d.phase === 'local')).toBe(2);
   });

@@ -1118,12 +1118,12 @@ est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts lis
   (options aux mêmes issues) ; `dedicationFeasts` ne change que la règle citée (blanc sous les deux
   options ; lot P14). Pour 10 entrées, la lecture écrite
   dit la même chose que DO ;
-- **lecture non explicite** (41 entrées) : le réglage courant est le comportement de DO. La question
+- **lecture non explicite** (42 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**. Les 21 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
   16 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
-  possibles, confirmer DO ou l'autre lecture. Les 20 hors de la phase 2 reçoivent options et
+  possibles, confirmer DO ou l'autre lecture. Les 21 hors de la phase 2 reçoivent options et
   recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5, ajoutée au lot P07) a déjà
-  les siennes, comme les huit de l'ordinaire de la messe (phase 3).
+  les siennes, comme les neuf de l'ordinaire de la messe (phase 3).
 
 Trois politiques existent : `current` (ces réglages, par défaut), `divinum-officium` (DO partout) et
 `written-rubrics` (la lecture écrite partout où il y en a une), les deux dernières pour comparer.
@@ -1225,6 +1225,7 @@ ouverte » pour une lecture non explicite.
 | `kissOfPeaceInLowMass` | A, phase 3 | Baiser de paix à la messe basse ? | — (aucune source) | Ôté (`pr` l. 1208) | DO, question ouverte |
 | `lavaboGloriaPatriInPassiontide` | D, phase 3 | Temps de la Passion : Gloria Patri du Lavabo ? | CR n. 428 | Omis (`pr` l. 836-855) ; 361 jours | DO, question ouverte |
 | `requiemLastGospelBeforeAbsolution` | D, phase 3 | Défunts suivis de l'absoute : dernier Évangile ? | CR n. 510e | Montré (`pr` l. 1275-1285), après une rubrique de l'Ordo qui dit l'exception ; 31 jours | DO, question ouverte |
+| `requiemPrayerAfterGospel` | D, phase 3 | Défunts : prière du prêtre après l'Évangile ? | — (rubriques de l'Ordo) | Montrée, comme aux autres messes (`pr` l. 1067) ; 31 jours | DO, question ouverte |
 | `sungMassCommemorations` | D, hors phase | Messe chantée : quelles mémoires ? | CR n. 111a, 434 | Toutes ôtées (`pr` l. 257-258) | `privileged-only`, à valider (sans effet en phase 2 : messe basse seulement) |
 | `litaniesProcession` | D, hors phase | Litanies : procession et messe des Rogations quand une autre messe est celle du jour ? | CR n. 81, 82, 86, 88, 89, 130a | Messes du jour seulement, sans procession | DO, question ouverte |
 | `condition196WithoutSubject` | D, propre local | Sens de « (196) » sans sujet ? | — | `horas/Sancti/Brasilia/07-09-ReginaPacis` | DO, question ouverte |
@@ -1247,9 +1248,9 @@ En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommem
 `coronationOnMissionSunday`, `secretPostcommunionCommemorations` (relecture de P13),
 `easterVigilMassColor`, `trinityAndCorpusChristiColor` (relecture de P14), `sacredHeartColor` (seconde
 relecture de P14).
-Hors de la phase 2 (20 entrées : phases 3 et 5, hors phase, propres locaux), options et
+Hors de la phase 2 (21 entrées : phases 3 et 5, hors phase, propres locaux), options et
 recommandation viennent dans la phase de l'entrée ; `monthWeeksOctoberNovember` (lot P07) a déjà
-les siennes, comme les huit de l'ordinaire de la messe (phase 3 ; `docs/messe.md`, « Ordinaire de la
+les siennes, comme les neuf de l'ordinaire de la messe (phase 3 ; `docs/messe.md`, « Ordinaire de la
 messe ») ; `litaniesProcession` (hors phase) les recevra quand processions et messes de plus seront
 modélisées.
 
@@ -1366,7 +1367,7 @@ Reste :
 
 - Valider, point par point, les 29 lectures écrites appliquées à titre provisoire (dont deux de la
   couleur, `triduumOfficeColor` et `pentecostVigilOfficeColor`, relecture de P14) ; répondre aux
-  41 questions ouvertes du registre (dont huit de l'ordinaire de la messe, phase 3 ; `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
+  42 questions ouvertes du registre (dont neuf de l'ordinaire de la messe, phase 3 ; `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
   omises en octobre et en novembre ; `coronationOnMissionSunday`, latente, et
   `secretPostcommunionCommemorations`, ajoutées à la relecture de P13 ; trois de la couleur, ajoutées à
   la relecture de P14 : `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession` ;

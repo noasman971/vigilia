@@ -31,7 +31,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   vient chaque texte, « Aa » règle la taille, la lumière et les rubriques. Plusieurs messes (Noël, 2 novembre) : on choisit.
   La lecture reprend au même endroit pendant trois heures.
 - Ordinaire de la messe, au fil, dans le moteur (`composeOrdinary`) : 22 parties possibles, chaque texte avec sa source,
-  chaque omission avec sa raison. Aucun texte n'est écrit dans le code. Huit questions de rubriques de plus au registre.
+  chaque omission avec sa raison. Aucun texte n'est écrit dans le code. Neuf questions de rubriques de plus au registre.
 - Comparaison de l'ordinaire avec Divinum Officium (`liturgie:oracle -- --ordinary`), sur trois clés de plus (42) : texte
   identique sur les 11 592 messes de 2020-2050. La CI la fait aussi.
 - Calendrier : jours à venir, mois, année, et la fiche d'un jour.
@@ -64,7 +64,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Modifié
 
-- Moteur : les sources d'un graduel ne citent plus que le texte rendu (trait ou graduel pascal). Aucun texte ne change.
+- Moteur : les sources d'un graduel ne citent plus que le texte rendu (trait ou graduel pascal), et celles d'une section ne
+  citent plus la règle du jour, lue sans être montrée. Aucun texte ne change.
 - Icône et image de démarrage : la lampe sur son fil, dessin du projet. Les images du modèle Expo, qui montraient le logo
   d'Expo, sont retirées. Démarrage presque noir (`#060301`) pour tous.
 - `main` est protégée depuis le 23 décembre 2026 : une approbation d'un propriétaire du code, administrateurs exemptés.

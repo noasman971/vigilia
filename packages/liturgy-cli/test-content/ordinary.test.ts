@@ -132,6 +132,7 @@ describe('toutes les messes de 2020-2050, réglages par défaut', () => {
     const forms: Record<string, number> = {};
     const incensationDays = new Set<string>();
     const footOfTheAltarDays = new Set<string>();
+    const requiemPrayerDays = new Set<string>();
     for (let year = 2020; year <= 2050; year++) {
       for (let day = 1; day <= countDaysInYear(year); day++) {
         const date = convertDayOfYearToDate(year, day);
@@ -154,6 +155,10 @@ describe('toutes les messes de 2020-2050, réglages par défaut', () => {
           if (isRogationMass && listOmissions(ordinary).some((item) => item.startsWith('foot-of-the-altar')))
             problems.set('Rogations : prières au bas de l’autel omises', label);
           if (omitsFoot || isRogationMass) footOfTheAltarDays.add(label);
+          // Messe des défunts : la prière qui suit l'Évangile est montrée (question au registre).
+          const isRequiem = listOmissions(ordinary).includes('conclusion : blessing, requiem');
+          if (isRequiem && describePart(ordinary, 'gospel').includes('$Laus tibi Laus tibi'))
+            requiemPrayerDays.add(label);
         }
       }
     }
@@ -169,6 +174,12 @@ describe('toutes les messes de 2020-2050, réglages par défaut', () => {
     const { appliesOn } = findRubricDecision('footOfTheAltarAfterProcession')!;
     expect(appliesOn).toMatchObject({ kind: 'measured', expectedCount: footOfTheAltarDays.size });
     expect(footOfTheAltarDays.size).toBe(108);
+    const requiemPrayer = findRubricDecision('requiemPrayerAfterGospel')!;
+    expect(requiemPrayer.appliesOn).toMatchObject({
+      kind: 'measured',
+      expectedCount: requiemPrayerDays.size,
+    });
+    expect(requiemPrayerDays.size).toBe(31);
     expect(omissions).toEqual({
       'foot-of-the-altar : part, rule': 93,
       'foot-of-the-altar : psalm-42, passiontide': 361,

@@ -306,7 +306,8 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
 `ComposedMass` : dix sections dans l'ordre de l'Ordo (`Introitus`, `Oratio`, `Lectio`, `Graduale`,
 `Evangelium`, `Offertorium`, `Secreta`, `Prefatio`, `Communio`, `Postcommunio`), chacune avec son
 texte et ses sources (domaine, fichier, section, condition de la variante), et son explication. Les sources ne citent
-que les textes rendus : `[Graduale]` n'y paraît plus quand `[GradualeP]` ou `[Tractus]` le remplace. Elle
+que les textes rendus : `[Graduale]` n'y paraît plus quand `[GradualeP]` ou `[Tractus]` le remplace ; la `[Rule]`, lue
+sans être montrée, n'est pas citée. Elle
 prend `data` (l'instantané du plan) en plus de la signature prévue par l'ADR 0008 : les mémoires
 relisent les en-têtes par `officestring`. Messe « Full text » (vendredi et samedi saints) : aucune des
 dix sections, comme l'Ordo de DO (`ordo` l. 35-39). À part des dix sections : `prelude` et
@@ -606,6 +607,7 @@ DO est suivi en attendant ([registre](decisions-rubriques.md), « Affichage (pha
 | `kissOfPeaceInLowMass` | Baiser de paix à la messe basse ? |
 | `lavaboGloriaPatriInPassiontide` | Temps de la Passion : Gloria Patri du Lavabo ? |
 | `requiemLastGospelBeforeAbsolution` | Messe des défunts suivie de l'absoute : dernier Évangile ? |
+| `requiemPrayerAfterGospel` | Messe des défunts : prière du prêtre après l'Évangile, que l'Ordo joint au baiser du livre ? |
 
 Laquelle des messes d'un même jour montrer d'abord : `massNumbersShown`, déjà au registre.
 

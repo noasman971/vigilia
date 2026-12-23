@@ -649,7 +649,7 @@ messes, diagnostics à 0) ; base publique `836bc43e…` ; `npm run liturgie:comp
   paragraphe d'une partie ajoutée) ; sans celle du lien, 11 530 ; sans celle de « ~ », aucune.
 - **Ce que cela ne prouve pas** : la raison et les numéros du Code d'une omission, les sources d'un morceau, la
   coupe en paragraphes (Divinum Officium ne les donne pas : tests du moteur) ; l'affichage ; que l'ordinaire de
-  Divinum Officium soit celui d'un missel de 1962 (relecture humaine) ; les huit questions ouvertes au registre,
+  Divinum Officium soit celui d'un missel de 1962 (relecture humaine) ; les neuf questions ouvertes au registre,
   où Vigilia suit Divinum Officium en attendant.
 - Sous Linux : pas encore passé (**non testé**).
 

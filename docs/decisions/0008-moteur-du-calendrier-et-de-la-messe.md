@@ -1910,25 +1910,25 @@ Attribution :
 
 ### 7.6 Liste
 
-70 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07 ; `coronationOnMissionSunday`,
+71 entrées (54 au lot P00 ; `monthWeeksOctoberNovember` ajoutée au lot P07 ; `coronationOnMissionSunday`,
 latente, et `secretPostcommunionCommemorations`, désaccord, à la relecture de P13 ; cinq de la couleur
-à la relecture de P14 ; huit avec l'ordinaire de la messe, phase 3, 23 décembre 2026). Résumé :
+à la relecture de P14 ; neuf avec l'ordinaire de la messe, phase 3, 23 et 24 décembre 2026). Résumé :
 [calendrier.md](../calendrier.md), section « Décisions de rubriques ». Détail
 complet (options, lectures, réglage courant, état, jours) :
 [decisions-rubriques.md](../decisions-rubriques.md), versionné au lot P00 et seul à faire foi depuis.
 
-État des lectures (23 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 19
-entrées ; égale à `do` pour 10 confirmations ; `null` pour 41 (lecture non explicite, ou entrée hors de
-la phase 2). `disagreesOn` : liste exacte pour 14 entrées, mesurée pour 21, `null` pour 35. (Au lot
+État des lectures (24 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 19
+entrées ; égale à `do` pour 10 confirmations ; `null` pour 42 (lecture non explicite, ou entrée hors de
+la phase 2). `disagreesOn` : liste exacte pour 14 entrées, mesurée pour 21, `null` pour 36. (Au lot
 P00 : 17, 11 et 26 ; `disagreesOn` 12, 15 et 27. `monthWeeksOctoberNovember`, lot P07, ajoute un
 `null` à chacun ; les deux entrées de la relecture de P13 portent `null` à 29 et la liste exacte à
 14 : vide pour `coronationOnMissionSunday`, quatre jours pour `secretPostcommunionCommemorations` ;
 la relecture de P14 ajoute deux lectures autres que `do`, trois `null`, quatre mesures et un
 `disagreesOn` nul ; sa seconde relecture fait de `sacredHeartColor`, confirmation à `do`, un
-désaccord à `null`, mesuré ; l'ordinaire de la messe ajoute huit `null` et une mesure,
+désaccord à `null`, mesuré ; l'ordinaire de la messe ajoute neuf `null` et une mesure,
 `lowMassIncensation`.)
 
-Réglages courants (politique A) : 29 entrées `provisional`, 41 `pending`, aucune `decided`. Les 19
+Réglages courants (politique A) : 29 entrées `provisional`, 42 `pending`, aucune `decided`. Les 19
 entrées réglées sur une autre option que `do` :
 
 | Entrée | Réglage courant | Jours où les options divergent (2020-2050) |
@@ -1961,7 +1961,7 @@ entrées réglées sur une autre option que `do` :
 | Couleur (8) | `roseVestments`, `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`, `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` |
 | Textes (1) | `nonRubrica1960Condition` |
 | Phase 5 (8) | `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`, `lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`, `immaculateConceptionVespers`, `monthWeeksOctoberNovember` |
-| Affichage, phase 3 (9) | `laudesOnlyCommemorationsDisplay`, `footOfTheAltarAfterProcession`, `lowMassIncensation`, `holyThursdaySolemnMass`, `communionOfTheFaithful`, `leoninePrayers`, `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution` |
+| Affichage, phase 3 (10) | `laudesOnlyCommemorationsDisplay`, `footOfTheAltarAfterProcession`, `lowMassIncensation`, `holyThursdaySolemnMass`, `communionOfTheFaithful`, `leoninePrayers`, `kissOfPeaceInLowMass`, `lavaboGloriaPatriInPassiontide`, `requiemLastGospelBeforeAbsolution`, `requiemPrayerAfterGospel` |
 | Hors phase (2) | `sungMassCommemorations`, `litaniesProcession` |
 | Propres locaux (2) | `condition196WithoutSubject`, `passauCommemorations1960` |
 
@@ -2949,11 +2949,11 @@ une section par entrée du registre, dans l'ordre ci-dessous, avec les jours tou
   issues) ; `dedicationFeasts` ne change que la règle citée, pas la couleur (27 jours, mesuré au lot
   P14) ; puis les 10 où le Code dit la même chose que DO. Pour
   `papalCoronationAnniversary`, le choix porte aussi entre `configured` (réglage courant) et `may-18-with-impediments`.
-- **Répondre aux 41 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
+- **Répondre aux 42 questions ouvertes** (état `pending`, réglage `do`). Les 21 de la phase 2 ont
   chacune une recommandation dans les notes du registre : 16 ont deux options ; 5 n'en ont qu'une
   (quatre confirmations et un affichage) et leurs notes décrivent les deux réponses possibles
-  (confirmer DO, ou l'autre lecture). Les 20 hors de la phase 2 (phases 3 et 5, hors phase, propres
-  locaux) recevront options et recommandation dans leur phase, sauf les huit de l'ordinaire de la messe
+  (confirmer DO, ou l'autre lecture). Les 21 hors de la phase 2 (phases 3 et 5, hors phase, propres
+  locaux) recevront options et recommandation dans leur phase, sauf les neuf de l'ordinaire de la messe
   (phase 3 ; [messe.md](../messe.md), « Ordinaire de la messe ») et `monthWeeksOctoberNovember` (lot P07),
   qui les a déjà : semaines omises en octobre et en novembre, `do` (DO) ou `last-weeks-omitted`
   (CR n. 19 et 225 à la lettre) ; recommandation `do` jusqu'à la lecture du propre du temps du
