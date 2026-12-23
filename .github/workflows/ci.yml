@@ -3,17 +3,20 @@
 # - « quality » (affiché « Qualité ») : types, lint, format, tests, droits (licences des dépendances
 #   comprises) et alertes de sécurité. Sans base de contenu ni Divinum Officium, comme « npm test ».
 # - « content » (affiché « Contenu ») : récupère les dossiers publics de Divinum Officium au commit
-#   épinglé, construit la base publique, la teste, puis compare ses textes au moteur Perl de Divinum
-#   Officium. Ni le français de Divinum Officium ni la base privée (« --prive ») ne passent par ici :
+#   épinglé, construit la base publique, la teste, teste les écrans de l'app avec elle (Jest), compare
+#   ses textes au moteur Perl de Divinum Officium, puis exporte l'app Android avec cette base et suit sa
+#   taille. Ni le français de Divinum Officium ni la base privée (« --prive ») ne passent par ici :
 #   leurs droits ne sont pas clarifiés.
 # - « liturgy » (affiché « Liturgie ») : calcule l'oracle du calendrier et de la messe (moteur Perl de
 #   Divinum Officium, 2020-2050, gardé en cache), puis compare Vigilia à lui jour par jour, clé par
 #   clé (ADR 0008, section 8.9), et mesure la durée du calcul d'un jour (rapport seulement).
 #
-# Les noms affichés (« Qualité », « Contenu », « Liturgie ») sont ceux à rendre obligatoires sur main
-# quand la protection de branche sera disponible (indisponible pour ce dépôt privé avec l'offre
-# gratuite).
-# Ne pas les changer sans mettre à jour cette protection, si elle existe.
+# Protection de main (dépôt public ; lue par l'API de GitHub le 23 décembre 2026) : une PR demande
+# l'approbation d'un propriétaire du code (.github/CODEOWNERS), périmée par un nouveau push. Les
+# administrateurs en sont exemptés. Push forcé et suppression sont interdits.
+# Les trois jobs, par leur nom affiché (« Qualité », « Contenu », « Liturgie »), sont obligatoires pour tout
+# merge (règle « CI verte obligatoire sur main »), administrateurs compris. Changer un nom ici sans changer
+# cette règle bloquerait tout merge.
 #
 # Les actions sont épinglées par empreinte de commit : une étiquette comme « v7 » peut être déplacée.
 # Pour les mettre à jour : gh api repos/<action>/git/ref/tags/<étiquette>, puis la version en commentaire.
@@ -156,6 +159,11 @@ jobs:
       - name: Tests du contenu
         run: npm run test:contenu
 
+      # Vraies routes de l'app et vraie base ; seul le téléphone est simulé (ADR 0009, « Tests des écrans »).
+      # Sans cache de Jest pour commencer : à ajouter si cette étape dépasse deux minutes.
+      - name: Tests des écrans
+        run: npm run test:ui
+
       - name: Vérifie les droits
         run: npm run verifier-droits
 
@@ -170,6 +178,24 @@ jobs:
         run: |
           perl -e 'print "Perl $^V\n"'
           npm run contenu:comparer -- --check
+
+      # L'app avec sa base et ses polices, compilée pour Hermes : ni les types ni les tests ne voient une
+      # erreur de Metro. EXPO_OFFLINE coupe les appels au réseau de la CLI d'Expo. L'export contient des
+      # textes : jamais publié en artefact.
+      - name: Exporte l'app Android
+        env:
+          EXPO_NO_TELEMETRY: '1'
+          EXPO_OFFLINE: '1'
+        run: |
+          npm run contenu:app
+          cd apps/mobile
+          npx --no-install expo export --platform android --output-dir dist
+
+      # Code 1 au-dessus d'un plafond de apps/mobile/export-budget.json. Un plafond relevé se justifie dans
+      # le commit. Le tableau va dans le résumé du job.
+      - name: Suit la taille de l'app
+        working-directory: apps/mobile
+        run: node scripts/measure-export.mjs dist --check
 
   # Comparaison liturgique jour par jour avec le moteur Perl de Divinum Officium (ADR 0008, section 8.9).
   # L'oracle (sorties de Perl, avec des textes) reste dans le cache d'Actions : jamais en artefact.
@@ -237,12 +263,12 @@ jobs:
           restore-keys: |
             liturgy-oracle-${{ runner.os }}-${{ runner.arch }}-
 
-      # Rien à recalculer si le manifeste restauré a la même clé de cache. Sans cache : 25 à 30 min sur
-      # 2 cœurs (supposé).
-      - name: Calcule l'oracle 2020-2050 (office, messe, propres)
+      # Rien à recalculer si le manifeste restauré a la même clé de cache. Sans cache, avant l'ordinaire :
+      # 4 à 5 min (passages des 10 et 11 décembre 2026) ; avec lui, pas encore mesuré.
+      - name: Calcule l'oracle 2020-2050 (office, messe, propres, ordinaire)
         run: |
           perl -e 'print "Perl $^V\n"'
-          npm run liturgie:oracle -- --from 2020 --to 2050 --propers
+          npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary
 
       # Clé de sauvegarde : empreinte du manifeste (clé de cache et empreinte de chaque sortie). Elle
       # change à chaque recalcul, quelle qu'en soit la cause (scripts, copie, version de Perl), et
