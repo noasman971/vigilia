@@ -175,7 +175,8 @@ exigent Perl et la copie de Divinum Officium. `npm test` ne les lance pas.
    puis `precedence` et `setsecondcol`. Office : Laudes (`$hora = 'Laudes'`). Messe lue
    (`$solemn = 0`). Les fonctions de Divinum Officium ne sont enveloppées que pour observer. En mode
    `--propers`, `resolve_refs` rend son texte tel quel et `setfont` rend `<<texte>>` : le texte est
-   celui d'avant l'affichage. La messe suit l'Ordo (section suivante).
+   celui d'avant l'affichage, orthographe comprise (« j » gardés : `docs/messe.md`, « Orthographe »).
+   La messe suit l'Ordo (section suivante).
 2. `perl/transfer-tables.pl` rend les 70 tables de transfert de 1960 (35 dates de Pâques, année
    bissextile ou non), lues par `load_transfers`. Les clés parasites `#` des en-têtes sont écartées.
 3. `src/liturgy/temporal-substitutions-1960.ts` lit les lignes 1960 de

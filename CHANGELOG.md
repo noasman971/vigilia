@@ -323,6 +323,12 @@ Les entrées ci-dessous suivent l'ordre des lots. Un nombre cité y est celui de
 
 ### Corrigé
 
+- Second tour de la relecture des parties ajoutées : la documentation dit que Divinum Officium change
+  l'orthographe latine à l'affichage (« i » pour « j », « Per eúndem » pour « Per eúmdem » en 1960) et que
+  Vigilia garde celle de la base (`docs/messe.md`, « Orthographe » ; question au propriétaire, phase 3) ;
+  indice de l'anniversaire du 29 février corrigé au registre (aucune fête le 28 février) ; rapport de
+  `contenu:comparer` : psaumes et ordinaire renvoyés aux phases 5 et 3 ; un test garde le rang bloquant
+  comme le titre, à l'office et à la messe. Aucun texte rendu ne change.
 - Base de contenu occupée par une construction : `openContentDatabase` rend le code `busy` et le dit, au
   lieu de « base illisible » ; la ligne de commande ne conseille plus alors de la construire.
 - Documentation : liste des règles propres à Divinum Officium (`docs/fidelite.md`, 19 règles, tenue

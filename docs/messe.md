@@ -442,7 +442,30 @@ La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ord
 - Hors de la phase, à faire à l'affichage (phase 3) : leur mise en page (rubriques, chants, parties du
   prêtre) ; les noms du pape et de l'évêque dans le Te igitur de la Vigile (« N.p » :
   `popeName.ablative` ; « N.b » : `bishopName.ablative`) ; ôter `wait<n>` et l'accent grave ; lire les
-  entités HTML comme des lettres.
+  entités HTML comme des lettres ; l'orthographe (section suivante).
+
+## Orthographe : la base, pas la page de DO
+
+Vaut pour **tout** texte latin rendu : propres et parties ajoutées ; en phase 3, l'ordinaire.
+
+- **DO** change l'orthographe à l'affichage seulement. `setcell` (`horas/webdia.pl`, l. 688) passe tout
+  texte latin par `spell_var` (`horas/horascommon.pl`, l. 2300-2316). Pour la version 1960 : « j »
+  devient « i », « J » devient « I » (sauf « H-Jesu ») et « er eúmdem » devient « er eúndem » (« Per
+  eúmdem », « Per eúndem »), hors des balises HTML. Le latin d'une page de DO n'a donc aucun « j ».
+- **Vigilia** rend l'orthographe de la base, donc des fichiers de DO : rien n'est changé. Les deux
+  orthographes s'y mêlent, parfois dans un même texte : `Quad6-6r [Prelude]` (Vigile pascale) a
+  « Jesum » et « Iesum ». **Mesuré** dans l'oracle, avant l'affichage : 11 837 « j » dans les quatorze
+  sections de l'Ordo en 2026 ; « Per eúmdem » dans un seul texte de la messe en 2020-2050, le
+  `[Prelude]` du Vendredi saint (`Quad6-5r`).
+- La comparaison ne voit pas cet écart : elle porte sur le texte d'avant l'affichage
+  ([fidelite.md](fidelite.md), « Ce que cela ne prouve pas »).
+- **Question au propriétaire** (phase 3 ; rien n'est tranché) : (a) montrer l'orthographe de la base ;
+  (b) appliquer à l'affichage la règle de DO, sans changer la base. Recommandation : (a) tant que le
+  missel de référence n'est pas désigné, puis suivre ce missel.
+- Autre règle de `setcell` (l. 684-685) : à partir de la Septuagésime (semaines
+  `Quadp|Quad[1-5]|Quad6-[0-5]`), DO ôte « allelúia » de tout texte affiché. Sans effet sur nos textes :
+  de la Septuagésime au Vendredi saint, aucun n'en contient en 2020-2050 (**mesuré** dans l'oracle,
+  jetons non développés). Pour l'ordinaire : à voir en phase 3.
 
 ## Mesures (2020-2050)
 

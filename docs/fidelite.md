@@ -543,6 +543,11 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 - L'ordinaire de l'office au sens strict (`web/www/horas/Ordinarium/`) : ni dans la copie ni dans la
   base (phase 5).
 - Le **français** : non comparé, et hors de la base publique.
+- La **page que DO affiche** : les deux comparaisons, celle-ci et celle du calendrier et de la messe,
+  portent sur le texte d'avant l'affichage. DO le change encore ensuite (`setcell`, `horas/webdia.pl`) :
+  en 1960, « i » pour « j » et « Per eúndem » pour « Per eúmdem » dans tout texte latin (`spell_var`,
+  `horas/horascommon.pl`, l. 2300-2316) ; marques d'édition ôtées. Vigilia garde l'orthographe de la
+  base ([messe.md](messe.md), « Orthographe »).
 - Le calendrier et la messe d'un jour donné : comparés à part, jour par jour (section suivante).
 
 ## Comparaison liturgique (calendrier et messe, phase 2)
@@ -585,9 +590,9 @@ l'oracle recalculé pour les parties ajoutées (**vérifié**, `win32-x64`) :
   rendait pas le texte que DO affiche à la place. Depuis, `[Prelude]` y est comparée en entier
   (42 599 et 69 581 caractères), comme les 155 autres parties ajoutées (124 `[Prelude]` à la
   Chandeleur, aux Cendres, aux Rameaux et à la messe chrismale ; 31 `[Post Missam]` du Jeudi saint) :
-  217 textes identiques sur 217. `null` des deux côtés y veut dire « la règle ne demande pas la partie »
-  (11 406 messes sans `Prelude`, 11 561 sans `PostMissam`). Règles : [messe.md](messe.md), « Parties
-  ajoutées avant et après la messe ».
+  217 textes identiques sur 217, avant l'affichage (« Ce que cela ne prouve pas »). `null` des deux
+  côtés y veut dire « la règle ne demande pas la partie » (11 406 messes sans `Prelude`, 11 561 sans
+  `PostMissam`). Règles : [messe.md](messe.md), « Parties ajoutées avant et après la messe ».
 - **Titre et rang** (`horas.title`, `horas.rank`, `missa.title`, `missa.rank`) : 0 écart de fidélité.
   L'ADR 0008 (section 8.3) les disait comptés, ils ne l'étaient pas. Ils sont actifs depuis le
   23 décembre 2026, et bloquants comme les autres : rien ne justifie une clé dont l'écart ne compte pas.

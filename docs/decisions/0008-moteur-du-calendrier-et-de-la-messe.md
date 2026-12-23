@@ -1434,6 +1434,10 @@ complétude l'a relevé.
   « N.b » (Te igitur de la Vigile pascale) y restent, comme à l'affichage de DO. Y restent aussi les
   marques `wait<n>` et l'accent grave, que DO ôte à l'affichage (`webdia.pl`, `setcell`), et trois
   entités HTML : à traiter en phase 3 ([messe.md](../messe.md)).
+- Orthographe : celle de la base, pour ces textes comme pour les propres. En 1960, DO la change à
+  l'affichage (`setcell`, puis `spell_var`, `horas/horascommon.pl`, l. 2300-2316 : « i » pour « j »,
+  « Per eúndem » pour « Per eúmdem »). La suivre ou non en phase 3 se demande au propriétaire
+  ([messe.md](../messe.md), « Orthographe » ; relevé le 23 décembre 2026).
 - Section demandée et absente : marque `⟦manquant …⟧`, sans source. DO n'afficherait rien. Aucun cas en
   2020-2050.
 - Règles de l'explication : `mass.prelude`, `mass.post-missam` ; `mass.full-text` dit maintenant ce qui

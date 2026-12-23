@@ -205,7 +205,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
   recalculé (seize lignes de propres par messe) ; 217 textes sur 217 identiques. Titre et rang
   (`horas.`, `missa.`) actifs et bloquants. 39 clés, 3 écarts classés, 2 252 écarts des réglages
   attribués ; impact des 35 options remesuré (3 lignes changées). Règles : `docs/messe.md`, « Parties
-  ajoutées avant et après la messe ».
+  ajoutées avant et après la messe ». Relu en deux tours et corrigé le même jour ; second tour :
+  documentation et un test (rang bloquant), aucun changement du moteur.
 - Copies de travail des pistes : `oracle` et `dates` n'existent plus ; `propres`, `couleur`, `options`
   et `cli` (`D:/vigilia-wt/`) se retirent après le merge de la PR 3 (`git worktree remove`). Les six
   branches `feature/phase-2-piste-…` sont gardées. État réel : `git worktree list`.
@@ -627,6 +628,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   igitur de la Vigile pascale (`Quad6-6r [Prelude]` ; `popeName`, `bishopName`), que DO montre tels
   quels ; ôter les marques d'édition `wait<n>` et l'accent grave, comme DO (`webdia.pl`, `setcell`) ;
   lire `&Alpha;`, `&Omega;` et `&Psi;` comme des entités HTML, pas des jetons.
+- Orthographe du latin (second tour, 23 décembre 2026) : le moteur rend celle de la base, où « j » et « i »
+  se mêlent. En 1960, DO la change à l'affichage (`setcell`, `spell_var`, `horascommon.pl` l. 2300-2316 :
+  « i » pour « j », « Per eúndem » pour « Per eúmdem »). La comparaison, faite avant l'affichage, ne le
+  voit pas. Phase 3 : question au propriétaire (« Décisions ouvertes » ; `docs/messe.md`, « Orthographe »).
 - Couleur (lot P14) : processions des litanies (n. 130a) non modélisées (`litaniesProcession`, hors
   phase) ; sept commémoraisons à commun de martyrs, jamais gagnantes en 2020-2050 (`01-18r`, `02-15`,
   `05-03r`, `07-20o`, `09-01cc`, `10-21cc`, `11-04cc`) : rouge chez nous (n. 124e) ; le titre de DO
@@ -718,6 +723,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Noms du pape et de l'évêque (pas une question de rubriques) : à saisir dans les réglages `popeName`
   et `bishopName`, chacun sous deux formes latines (accusatif, ablatif ; par exemple « Leonem » et
   « Leone »). Le moteur ne les décline pas ; sans eux, « N. ».
+- Orthographe du latin à l'affichage (phase 3 ; `docs/messe.md`, « Orthographe ») : (a) celle de la base,
+  ou (b) celle que DO affiche en 1960 (« i » pour « j »), base inchangée. Recommandation : (a) tant que le
+  missel de référence n'est pas désigné.
 - Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
   avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
