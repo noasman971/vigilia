@@ -57,6 +57,21 @@ describe('openContentDatabase', () => {
     expect(() => rows.all("INSERT INTO metadata (name, value) VALUES ('essai', 'x')")).toThrow(/readonly/);
   });
 
+  test('une transaction de lecture, de la première lecture à la fermeture', () => {
+    const path = join(temporary.directory, 'transaction.sqlite');
+    writeFixtureDatabase(path);
+    const database = openContentDatabase(path);
+    const writer = new DatabaseSync(path);
+    const write = () => writer.exec("INSERT INTO metadata (name, value) VALUES ('essai', 'x')");
+    try {
+      expect(write).toThrow(/locked/);
+      database.close();
+      expect(write).not.toThrow();
+    } finally {
+      writer.close();
+    }
+  });
+
   test('fichier absent : « missing »', () => {
     expect(errorCodeOf(() => open(join(temporary.directory, 'absente.sqlite')))).toBe('missing');
   });

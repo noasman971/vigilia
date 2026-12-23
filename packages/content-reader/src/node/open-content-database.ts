@@ -42,10 +42,17 @@ function createStatementRows(database: DatabaseSync): SqlRows {
   };
 }
 
+/**
+ * Ouvre le fichier et commence une transaction de lecture, gardée jusqu'à la fermeture. Sans elle,
+ * SQLite prend et rend son verrou de fichier à chaque requête : 0,3 ms par requête mesurés sous Windows,
+ * 0,01 à 0,04 ms avec elle (lot P17). Rien n'écrit dans une base de contenu : elle est reconstruite.
+ */
 function openReadOnly(path: string): DatabaseSync {
   if (!existsSync(path)) throw new ContentDatabaseError('missing', `Base de contenu absente : ${path}.`);
   try {
-    return new DatabaseSync(path, { readOnly: true });
+    const database = new DatabaseSync(path, { readOnly: true });
+    database.exec('BEGIN');
+    return database;
   } catch (cause) {
     throw new ContentDatabaseError('corrupt', `Base de contenu impossible à ouvrir : ${path}.`, { cause });
   }
