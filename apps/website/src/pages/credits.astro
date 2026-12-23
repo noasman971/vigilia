@@ -1,0 +1,44 @@
+---
+import ToProvide from '../components/ToProvide.astro';
+import { DIVINUM_OFFICIUM_NOTICE, LATIN_SOURCE } from '../build/credits.ts';
+import { buildSourceFileUrl, SOURCE_CODE_URL } from '../build/links.ts';
+import TextPage from '../layouts/TextPage.astro';
+---
+
+<TextPage
+  title="Crédits et licences"
+  description="D’où viennent le code, les textes latins et les images de Vigilia, et sous quelles licences."
+  current="credits/"
+>
+  <h2>Code</h2>
+  <p>
+    Le code de Vigilia est ouvert, sous <a href={buildSourceFileUrl('LICENSE')}>licence MPL-2.0</a>. Il se lit sur
+    <a href={SOURCE_CODE_URL}>GitHub</a>. Les logiciels dont il se sert sont dans la
+    <a href={buildSourceFileUrl('THIRD_PARTY_LICENSES.md')}>liste des composants tiers</a>.
+  </p>
+  <h2>Textes latins</h2>
+  <p>
+    Les titres latins du calendrier viennent de <a href={LATIN_SOURCE.url}>Divinum Officium</a>. Une partie du
+    calcul du calendrier est reprise du code du même projet.
+  </p>
+  <dl class="ledger">
+    <div><dt>Licence</dt><dd>{LATIN_SOURCE.license}</dd></div>
+    <div><dt>Version</dt><dd class="commit">{LATIN_SOURCE.commit}</dd></div>
+  </dl>
+  <p>
+    Selon les crédits de Divinum Officium, ce latin vient d’abord d’une numérisation du Bréviaire romain de
+    Ratisbonne (1888), faite par l’University of St Michael’s College de Toronto. Il a ensuite été adapté sur des
+    bréviaires de 1943 à 1962. La Vulgate accentuée a été fournie par l’abbaye Saint-Joseph de Clairval.
+  </p>
+  <p>Les conditions de ces numérisations restent à clarifier avant la mise en ligne.</p>
+  <h3>Avis de licence</h3>
+  <div class="notice" lang="en">{DIVINUM_OFFICIUM_NOTICE.map((paragraph) => <p>{paragraph}</p>)}</div>
+  <h2>Images et polices</h2>
+  <p>
+    Le site se sert des polices de l’appareil. Les rayons de l’accueil sont tracés par calcul, et tiennent la place
+    d’une gravure.
+  </p>
+  <dl class="ledger">
+    <div><dt>Gravure : titre, auteur, source, licence</dt><dd><ToProvide /></dd></div>
+  </dl>
+</TextPage>
