@@ -209,11 +209,12 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
   P12), job « Liturgie » compris, a passé avant le merge du 11 décembre 2026 : mêmes nombres que sous
   Windows (0 écart de fidélité, 968 écarts des réglages, tous attribués), `platformDependentDays`
   vide, d'après la session du merge (`gh pr checks 4` ; `tools/reference/README.md`, « Mesures »).
-  Les lots P13 à P17 n'ont pas encore passé la CI (rien n'est poussé avant la PR 3).
+  Lots P13 à P17 (PR 3, `noasman971/vigilia#5`) : jobs « Contenu » et « Liturgie » verts sous Linux le
+  23 décembre 2026.
 - La clé du cache est l'empreinte de tout `divinum-officium.json` : changer une règle de tri relance un
   téléchargement des dossiers publics. Sans danger, seulement plus lent.
-- Les vérifications ne sont **pas imposées** par GitHub : la protection de branche n'est pas disponible
-  pour ce dépôt privé avec l'offre gratuite (API GitHub, HTTP 403, vérifié le 3 décembre 2026). Une PR
+- Les vérifications ne sont **pas imposées** par GitHub : `main` n'est pas protégée (la règle
+  « protect main » ne vise aucune branche ; lu par l'API GitHub le 23 décembre 2026). Une PR
   ne se merge qu'après avoir vu la CI verte.
 
 ## À venir

@@ -8,9 +8,15 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase 2 finie (moteur du calendrier et messe en ligne de commande), PR 3 à ouvrir** : branche
-`feature/phase-2-messe` (lots P13 à P17, rien de poussé). Il reste à pousser, ouvrir la PR 3, attendre
-la CI verte (`gh pr checks`), merger, poser le tag `phase-2`. Ensuite : phase 3 (l'app).
+**Phase 2 finie (moteur du calendrier et messe en ligne de commande)**. PR 3 (lots P13 à P17) :
+`noasman971/vigilia#5`, branche `feature/phase-2-messe`, ouverte le 23 décembre 2026. Si elle n'est pas
+mergée : CI verte (`gh pr checks 5`), merge, tag `phase-2`. Ensuite : phase 3 (l'app), dont les parcours
+et les maquettes sont faits et attendent le choix du propriétaire (aucun code d'app avant sa réponse).
+
+**Reprendre sur un autre poste** : cloner ce dépôt, `npm ci`, `npm run contenu` (télécharge la copie
+épinglée de Divinum Officium, puis construit la base), et suivre `REPRISE.md` du dépôt privé de reprise
+du propriétaire (session, mémoire, maquettes, notes de conception).
+
 Phase 0 : PR `noasman971/vigilia#1`, tag `phase-0`. Phase 1 : PR
 `noasman971/vigilia#2` mergée le 4 décembre 2026, tag `phase-1`. CI verte et même empreinte de base
 sous Linux (`sha256:1f7470f6…`) : **rapporté** par la session du merge, non revérifié depuis (hors
@@ -214,8 +220,8 @@ ligne) ; à confirmer par `gh pr checks 2`.
 - Copies de travail des pistes : `oracle` et `dates` n'existent plus ; `propres`, `couleur`, `options`
   et `cli` (`D:/vigilia-wt/`) se retirent après le merge de la PR 3 (`git worktree remove`). Les six
   branches `feature/phase-2-piste-…` sont gardées. État réel : `git worktree list`.
-- Reste : PR 3, CI (les lots P13 à P17 et les parties ajoutées ne l'ont pas encore passée), merge, tag
-  `phase-2`, retrait des quatre copies de travail.
+- Reste : PR 3 (`noasman971/vigilia#5` ; le 23 décembre 2026, jobs « Contenu » et « Liturgie » verts sous
+  Linux, « Qualité » rouge pour la seule alerte `plist`, corrigée depuis), CI verte, merge, tag `phase-2`, retrait des quatre copies de travail.
   Questions au propriétaire : `docs/validation-des-rubriques.md` et section « Décisions ouvertes »
   plus bas.
 
@@ -344,7 +350,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Git** : jamais sur `main` ; branches `feature/`, `fix/`, `content/`, `docs/`, `refactor/`, `test/`,
   `chore/` ; Conventional Commits avec le pourquoi ; PR claire ; merge par soi-même seulement avec la
   CI verte (délégation ci-dessus) ; un tag par phase ; `CHANGELOG.md` à jour. Pas de hook pre-commit :
-  la CI est le garde-fou (décidé le 3 décembre 2026). Dépôt privé jusqu'à validation des droits.
+  la CI est le garde-fou (décidé le 3 décembre 2026). Dépôt GitHub public depuis
+  le 18 décembre 2026 (constaté le 23) ; la validation des droits par le propriétaire n'est pas notée
+  (ADR 0006). Vérifier la visibilité avant de pousser un contenu nouveau.
 - **Langue** : code, identifiants, champs JSON, tables et colonnes en anglais ; commentaires et `.md` en
   français, phrases courtes. Restent en français : scripts npm imposés (`verifier-droits`,
   `contenu:…`, `test:contenu`), option `--prive`, valeurs de statut (`libre`, `licence_ouverte`,
@@ -485,9 +493,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   leurs deux tables.
 - **Pistes parallèles** : une piste ne touche ni `CLAUDE.md` ni `CHANGELOG.md` (fichiers partagés) ;
   la fusion les complète. Fait pour chaque piste depuis « oracle » (10 décembre 2026).
-- **Protection de branche** : indisponible pour ce dépôt privé avec l'offre gratuite de GitHub (HTTP 403,
-  vérifié le 3 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier
-  `gh pr checks` avant tout merge.
+- **Protection de branche** : `main` n'est pas protégée. La règle « protect main » (18 décembre 2026) ne vise
+  aucune branche (liste vide) et n'interdirait que la suppression et le push forcé (lu par l'API le
+  23 décembre 2026). GitHub n'empêche donc pas un merge avec une CI rouge : vérifier `gh pr checks`.
 - **`python3` dans Git Bash** ne rend pas la main (alias du Microsoft Store, **supposé**) : écrire les
   scripts jetables en Node.
 - **Restaurer un fichier par Git** (`git restore`, `git checkout -- …`) : demander d'abord au propriétaire,

@@ -80,10 +80,11 @@ moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --prop
   non clarifiés, gros fichiers générés. Un fichier retiré reste dans l'historique : vérifier **avant**.
 - Pull request : quoi, pourquoi, comment tester, captures. Merge seulement quand la CI est verte. Le
   propriétaire merge, ou Claude Code, à qui il a délégué le merge le 3 décembre 2026 (voir `CLAUDE.md`).
-  GitHub n'impose pas les vérifications (pas de protection de branche sur ce dépôt privé) : regarder
+  GitHub n'impose pas les vérifications (`main` n'est pas protégée) : regarder
   `gh pr checks` avant de merger.
 - Un tag par phase validée, et `CHANGELOG.md` à jour.
-- Le dépôt reste **privé** jusqu'à la validation des droits du contenu.
+- Règle du projet : dépôt **privé** jusqu'à la validation des droits du contenu. Il est public depuis le
+  18 décembre 2026, sans que cette validation soit notée : au propriétaire de confirmer (ADR 0006).
 
 ## Code
 
