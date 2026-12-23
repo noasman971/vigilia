@@ -228,7 +228,9 @@ ligne) ; à confirmer par `gh pr checks 2`.
 ## Façon de travailler
 
 - **Délégation du 3 décembre 2026.** Le propriétaire a délégué les décisions techniques et le merge :
-  « fais tout attend pas ma relecteure et auto merge les pr ». Donc :
+  « fais tout attend pas ma relecteure et auto merge les pr ». **Elle ne vaut que pour les sessions du propriétaire**
+  (compte GitHub `noasman971`). Une session d'un collaborateur ouvre une PR et s'arrête là : elle n'approuve ni ne
+  merge rien, et pose ses questions au propriétaire. Donc, pour le propriétaire :
   - décision technique : choisir l'option recommandée, l'écrire (ADR ou doc) avec ses raisons, avancer ;
   - PR : on la merge soi-même quand la CI est **verte** (`gh pr checks`), jamais rouge ni en attente ;
     on tague chaque phase après son merge (`phase-1`, `phase-2`…), et on n'attend pas de relecture ;
