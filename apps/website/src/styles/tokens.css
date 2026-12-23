@@ -1,0 +1,141 @@
+/*
+ * Apparence du site : couleurs, polices, tailles et espacements. Tout est ici, et seulement ici.
+ * Changer de style : changer ces valeurs. La mise en page est dans global.css.
+ */
+:root {
+  color-scheme: light;
+
+  /* Couleurs */
+  --paper: #f3efe4;
+  --ink: #1b1713;
+  --soft: #5a5145;
+  --rule: #a59a86;
+  --wash: #e8e1d1;
+  --night: #1b1713;
+  --night-ink: #f0e9da;
+  --night-soft: #c3b8a3;
+
+  /* Couleurs liturgiques : fond de la lettrine, et mot de la couleur quand il reste lisible */
+  --violet: #5a2a7d;
+  --red: #981b25;
+  --green: #1f5a3a;
+  --rose: #a04468;
+  --white: #fffefb;
+  --on-white: #1b1713;
+  --black: #0a0908;
+  --on-black: #f3efe4;
+
+  /* Police : celles du système, aucun fichier */
+  --serif:
+    'Hoefler Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Garamond, 'Noto Serif',
+    Georgia, serif;
+  --line-height: 1.6;
+
+  /* Tailles du texte */
+  --text-tiny: 0.9375rem;
+  --text-small: 1rem;
+  --text-note: 1.0625rem;
+  --text-body: 1.1875rem;
+  --text-menu: 1.25rem;
+  --text-lead: 1.5rem;
+  --text-table: 1.375rem;
+  --text-feast: 1.5rem;
+  --text-facts: 1.375rem;
+  --text-date: 1.5rem;
+  --text-brand: 2.25rem;
+  --text-name: clamp(3.25rem, 1.6rem + 8vw, 8rem);
+  --text-heading: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-month: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-promise: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-title-home: 2.3125rem;
+  --text-title-day: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+  --initial-home: 6.1rem;
+  --initial-day: 8.5rem;
+
+  /* Cases du mois */
+  --text-cell-number: 1.5rem;
+  --text-cell-first: 1.25rem;
+  --text-cell-second: 1.125rem;
+  --text-cell-other: 1rem;
+  --text-cell-note: 0.9375rem;
+
+  /* Espacements */
+  --space-1: 0.35rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-section: 6.5rem;
+  --space-month: 4.5rem;
+  --gap-menu: 2.25rem;
+  --gap-steps: 1.25rem;
+  --gutter: 2rem;
+  --leaf-margin: 1rem;
+  --leaf-padding: 0.75rem 2rem 2.25rem;
+
+  /* Largeurs */
+  --width-page: 72rem;
+  --width-table: 50rem;
+  --width-day: 46rem;
+  --width-text: 42rem;
+  --width-plate: 20.5rem;
+  /* Cible tactile : 44 px au moins */
+  --target: 2.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #191510;
+    --ink: #ece4d3;
+    --soft: #b9ae9a;
+    --rule: #6a6050;
+    --wash: #28221a;
+    --night: #0c0a07;
+    --violet: #bd98dc;
+    --red: #e8858a;
+    --green: #7cc09a;
+    --rose: #e6a3bc;
+  }
+}
+
+/* Tablette : le mois devient une liste */
+@media (max-width: 64rem) {
+  :root {
+    --text-cell-number: 1.375rem;
+    --text-cell-first: 1.5rem;
+    --text-cell-second: 1.3125rem;
+    --text-cell-other: 1.1875rem;
+    --text-cell-note: 1.0625rem;
+  }
+}
+
+/* Téléphone */
+@media (max-width: 44rem) {
+  :root {
+    --text-body: 1.125rem;
+    --text-menu: 1.125rem;
+    --text-lead: 1.25rem;
+    --text-table: 1.25rem;
+    --text-feast: 1.375rem;
+    --text-facts: 1.25rem;
+    --text-date: 1.25rem;
+    --text-brand: min(2.25rem, 11vw);
+    --text-name: min(3.75rem, 15vw);
+    --text-heading: min(2rem, 10vw);
+    --text-month: min(1.875rem, 9vw);
+    --text-promise: min(2.25rem, 11vw);
+    --text-title-home: min(2rem, 10vw);
+    --text-title-day: min(2rem, 10vw);
+    --initial-home: min(5.2rem, 24vw);
+    --initial-day: min(5.6rem, 24vw);
+    --space-section: 4.5rem;
+    --space-month: 3rem;
+    --gap-menu: 1.35rem;
+    --gap-steps: 0.5rem;
+    --gutter: 1.25rem;
+    --leaf-margin: 0.5rem;
+    --leaf-padding: 0.25rem 1rem 1.75rem;
+  }
+}

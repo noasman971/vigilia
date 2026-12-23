@@ -1,0 +1,10 @@
+{
+  // Construction du site (Node) : configuration, lecture de la base, tests. Le code du navigateur a
+  // sa propre configuration (tsconfig.client.json). « tsc » ne lit pas les fichiers .astro.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["astro.config.ts", "src", "test"],
+  "exclude": ["src/client"]
+}

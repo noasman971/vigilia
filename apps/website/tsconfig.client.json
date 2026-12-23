@@ -1,0 +1,8 @@
+{
+  // Code du navigateur : DOM, sans types Node.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/client", "src/calendar"]
+}

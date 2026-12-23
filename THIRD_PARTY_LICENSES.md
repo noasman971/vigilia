@@ -98,6 +98,7 @@ Les paquets internes `@vigilia/*` sont sous MPL-2.0. Ils ne sont pas répétés 
 | `@types/node` | `^22.20.7` | 22.20.7 | MIT |
 | `eslint` | `^9.39.5` | 9.39.5 | MIT |
 | `prettier` | `3.10.2` | 3.10.2 | MIT |
+| `sharp` | `file:apps/website/sharp-absent` | 0.34.0 (paquet vide de Vigilia, pas le vrai `sharp`) | MPL-2.0 |
 | `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
 | `typescript-eslint` | `^8.74.0` | 8.74.0 | MIT |
 | `vitest` | `^5.1.2` | 5.1.2 | MIT |
@@ -181,24 +182,32 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/content-reader` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 
-### Sans dépendance
+### `@vigilia/website`
 
-`@vigilia/website` n'a aucune dépendance npm.
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-reader` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `astro` (outil de développement) | `6.4.8` | 6.4.8 | MIT |
+
+Le vrai `sharp`, facultatif pour Astro, n'est pas installé : ses binaires contiennent du code sous LGPL
+(`apps/website/README.md`).
 
 ## Dépendances indirectes : contrôle des licences
 
-Contrôle fait sur le champ `license` des 866 paquets du lockfile, binaires de toutes les plateformes
+Contrôle fait sur le champ `license` des 1142 paquets du lockfile, binaires de toutes les plateformes
 compris.
 
 | Licence | Paquets |
 |---|---|
-| MIT | 773 |
-| ISC | 34 |
-| Apache-2.0 | 20 |
+| MIT | 1027 |
+| ISC | 39 |
+| Apache-2.0 | 22 |
+| BSD-2-Clause | 17 |
 | MPL-2.0 | 12 |
-| BSD-2-Clause | 8 |
-| BlueOak-1.0.0 | 5 |
-| BSD-3-Clause | 5 |
+| BlueOak-1.0.0 | 7 |
+| BSD-3-Clause | 7 |
+| CC0-1.0 | 2 |
 | (MIT OR CC0-1.0) | 2 |
 | Unlicense | 2 |
 | 0BSD | 1 |

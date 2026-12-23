@@ -27,6 +27,7 @@ dist/
 /apps/*/build/
 /packages/*/build/
 .expo/
+.astro/
 web-build/
 coverage/
 *.tsbuildinfo
