@@ -321,25 +321,37 @@ describe('passe de fidélité', () => {
 
   it('rang et titre : bloquants comme les autres clés, dans les deux passes', () => {
     const plain = createFakeSide(DO_WINNERS);
-    const titles = new Map([
+    // Rang et titre faux : le 1er janvier sous la politique de fidélité, le 2 sous les réglages.
+    const wrongDays = new Map([
       ['2030-01-01', 'divinum-officium'],
       ['2030-01-02', 'current'],
     ]);
-    const base = createFixtureYear().office.map((line) => [line.date, line.title] as const);
-    const read = new Map<string, string | null>(base);
+    const headlines = new Map(
+      createFixtureYear().office.map((line) => [line.date, { rank: line.rank, title: line.title }] as const),
+    );
+    const readHeadline = (date: string, settings: VigiliaSettings) =>
+      wrongDays.get(date) === settings.policy ? { rank: '1', title: 'Alius' } : { ...headlines.get(date) };
     const setup = setUp({
-      comparedKeys: ['horas.title'],
+      comparedKeys: ['horas.rank', 'horas.title', 'missa.rank', 'missa.title'],
       side: {
         ...plain,
-        computeDay: (date, settings) => ({
-          keys: { title: titles.get(date) === settings.policy ? 'Alius' : (read.get(date) ?? null) },
-          appliedDecisions: [],
-        }),
+        computeDay: (date, settings) => ({ keys: readHeadline(date, settings), appliedDecisions: [] }),
+        planMass: (date, settings) =>
+          plain
+            .planMass(date, settings)
+            .map((mass) => ({ ...mass, keys: { ...mass.keys, ...readHeadline(date, settings) } })),
       },
     });
-    expect(updateThenCheck(setup).verdict?.problems).toEqual([
-      'écart non classé (passe de fidélité) : 2030-01-01|horas|title',
+    const problems = updateThenCheck(setup).verdict?.problems ?? [];
+    expect([...problems].sort()).toEqual([
+      'écart des réglages sans décision (passe current) : 2030-01-02|horas|rank',
       'écart des réglages sans décision (passe current) : 2030-01-02|horas|title',
+      'écart des réglages sans décision (passe current) : 2030-01-02|missa:1|rank',
+      'écart des réglages sans décision (passe current) : 2030-01-02|missa:1|title',
+      'écart non classé (passe de fidélité) : 2030-01-01|horas|rank',
+      'écart non classé (passe de fidélité) : 2030-01-01|horas|title',
+      'écart non classé (passe de fidélité) : 2030-01-01|missa:1|rank',
+      'écart non classé (passe de fidélité) : 2030-01-01|missa:1|title',
     ]);
   });
 
