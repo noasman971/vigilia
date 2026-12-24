@@ -90,3 +90,60 @@ describe('catalogue des règles', () => {
     expect(formatDoSourceCitation({ file: 'hc', lines: '' })).toBe('`hc`');
   });
 });
+
+describe('temps liturgique : phrase et numéros du Code (n. 71-77)', () => {
+  // La phrase nomme la partie, jamais le temps entier : n. 72 mène le temps de Noël au 13 janvier, n. 72a
+  // sa première partie au 5. Écrit à la main d'après le Code, pas recopié du catalogue.
+  it.each([
+    ['season.advent', 'Avent, du Ier dimanche de l’Avent à la vigile de Noël', '71'],
+    ['season.christmas', 'temps de Noël proprement dit, de Noël au 5 janvier', '72 72a'],
+    ['season.epiphany', 'temps de l’Épiphanie, du 6 au 13 janvier, dans le temps de Noël', '72 72b'],
+    ['season.after-epiphany', 'temps « per annum », du 14 janvier au samedi avant la Septuagésime', '77'],
+    [
+      'season.septuagesima',
+      'Septuagésime, du dimanche de la Septuagésime au mardi de la Quinquagésime',
+      '73',
+    ],
+    [
+      'season.lent',
+      'Carême proprement dit, du mercredi des Cendres au samedi avant le Ier dimanche de la Passion',
+      '74 74a',
+    ],
+    [
+      'season.passion',
+      'première semaine du temps de la Passion, du Ier dimanche de la Passion au samedi avant les Rameaux, dans le Carême',
+      '74 74b',
+    ],
+    [
+      'season.holy-week',
+      'Semaine sainte, des Rameaux au Samedi saint, dans le temps de la Passion',
+      '74b 75',
+    ],
+    [
+      'season.easter',
+      'temps de Pâques, de Pâques à la vigile de l’Ascension, dans le temps pascal',
+      '76 76a',
+    ],
+    [
+      'season.ascension',
+      'temps de l’Ascension, de l’Ascension à la vigile de la Pentecôte, dans le temps pascal',
+      '76 76b',
+    ],
+    [
+      'season.pentecost-octave',
+      'octave de la Pentecôte, de la Pentecôte au samedi suivant, dans le temps pascal',
+      '76 76c',
+    ],
+    [
+      'season.after-pentecost',
+      'temps « per annum », de la Trinité au samedi avant le Ier dimanche de l’Avent',
+      '77',
+    ],
+  ] as const)('%s', (ruleId, summary, numbers) => {
+    const entry = getRuleCatalogueEntry(ruleId);
+    expect(entry.summary).toBe(`Temps liturgique : ${summary}.`);
+    expect(entry.citations.map(({ source, number }) => `${source} ${number}`)).toEqual(
+      numbers.split(' ').map((number) => `CR ${number}`),
+    );
+  });
+});

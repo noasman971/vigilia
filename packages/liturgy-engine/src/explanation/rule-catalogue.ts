@@ -315,7 +315,7 @@ const seasonRule = (summary: string, ...numbers: readonly string[]): RuleCatalog
 
 const SEASON_RULES = {
   'season.advent': seasonRule('Avent, du Ier dimanche de l’Avent à la vigile de Noël', '71'),
-  'season.christmas': seasonRule('temps de Noël, de Noël au 5 janvier', '72', '72a'),
+  'season.christmas': seasonRule('temps de Noël proprement dit, de Noël au 5 janvier', '72', '72a'),
   'season.epiphany': seasonRule(
     'temps de l’Épiphanie, du 6 au 13 janvier, dans le temps de Noël',
     '72',
@@ -329,9 +329,13 @@ const SEASON_RULES = {
     'Septuagésime, du dimanche de la Septuagésime au mardi de la Quinquagésime',
     '73',
   ),
-  'season.lent': seasonRule('Carême, du mercredi des Cendres au samedi avant la Passion', '74', '74a'),
+  'season.lent': seasonRule(
+    'Carême proprement dit, du mercredi des Cendres au samedi avant le Ier dimanche de la Passion',
+    '74',
+    '74a',
+  ),
   'season.passion': seasonRule(
-    'temps de la Passion, du Ier dimanche de la Passion au samedi avant les Rameaux, dans le Carême',
+    'première semaine du temps de la Passion, du Ier dimanche de la Passion au samedi avant les Rameaux, dans le Carême',
     '74',
     '74b',
   ),
@@ -340,7 +344,11 @@ const SEASON_RULES = {
     '74b',
     '75',
   ),
-  'season.easter': seasonRule('temps pascal, de Pâques à la vigile de l’Ascension', '76', '76a'),
+  'season.easter': seasonRule(
+    'temps de Pâques, de Pâques à la vigile de l’Ascension, dans le temps pascal',
+    '76',
+    '76a',
+  ),
   'season.ascension': seasonRule(
     'temps de l’Ascension, de l’Ascension à la vigile de la Pentecôte, dans le temps pascal',
     '76',

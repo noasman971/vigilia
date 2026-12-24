@@ -68,7 +68,7 @@ export function renderHelp(): string {
     'Teste le moteur liturgique de Vigilia sans interface (rubriques de 1960, latin).',
     '',
     'Commandes :',
-    '  day <AAAA-MM-JJ>          office du jour : temporal, fête, classe, couleur, mémoires de Laudes',
+    '  day <AAAA-MM-JJ>          office du jour : temps liturgique, temporal, fête, classe, couleur, mémoires de Laudes',
     '  mass <AAAA-MM-JJ>         messe du jour : clés de l’Ordo et propres, textes de la base',
     '  help                      affiche cette aide',
     '',
