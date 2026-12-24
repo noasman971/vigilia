@@ -376,7 +376,12 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
 - `getrefs` (`or` l. 954-1146) : renvois d'une mémoire écrite dans un office (`[Commemoratio 2]`). `@Fichier:Oratio`
   donne l'antienne et le verset du côté de l'heure (de l'office cité, de son commun, du commun de ce commun, puis du
   psautier pour un office du temps), `$Oremus` et l'oraison. Pas portés : le fichier `Feria` (aucun renvoi, et DO y lit
-  un fichier qui n'existe pas) et les papes commémorés (office monastique).
+  un fichier qui n'existe pas) et les papes commémorés (office monastique). Une section vidée par ses conditions arrête
+  la recherche, comme pour `getproprium` : ni le commun ne donne l'oraison, ni `[Commemoratio 2]` la mémoire. Sauf
+  l'antienne et le verset (`chompd`, l. 1055-1072) : vidés dans l'office cité, ils se prennent au commun ; vidés dans ce
+  commun, ils cachent le commun suivant (`||=`, l. 1046-1049), et le psautier suit pour un office du temps, sinon la
+  marque d'absence [exécuté sur des fichiers de remplissage, 2026-12-25 : 18 lectures sur 18 égales]. Aucun cas au
+  calendrier général.
 
 Différences voulues avec DO, aucune sur les mots : une section absente rend une absence ou la marque `⟦manquant …⟧`, pas
 « missing » ; un séparateur « _ » est toujours seul sur sa ligne (DO le colle au verset fini par « allelúja. ») ; pas de

@@ -200,6 +200,68 @@ describe('expandInsertedReferences (getrefs)', () => {
     );
   });
 
+  // Valeurs relevées dans DO le 25 décembre 2026 : `getrefs` exécuté sur des fichiers de remplissage, à Laudes.
+  describe('section vidée par ses conditions', () => {
+    const EMPTIED = '(ad Vespera)\nTextus vesperarum';
+    const rank = (common: string) => `Titulus;;Simplex;;1.1;;vide ${common}`;
+    const common = officeSections('Commune/C4', { ...memorial, Rank: ';;;;;;', Oratio: 'Textus communis.' });
+    const second = officeSections('Commune/C5', { Rank: rank('C4'), 'Ant 2': EMPTIED, 'Versum 2': EMPTIED });
+    const psalter = officeSections('Psalterium/Special/Major Special', {
+      'Feria Ant 2': 'Textus psalterii.',
+      'Feria Versum 2': 'V. Psalterium.',
+    });
+
+    it('oraison : la recherche s’y arrête, dans l’office cité comme dans son commun', () => {
+      const own = officeSections('Sancti/07-08', { Rank: rank('C4'), Oratio: EMPTIED });
+      const { text } = expand('@Sancti/07-08:Oratio', [...own, ...common]);
+      expect(text).toMatch(/\n_\n\$Oremus\n_\n$/);
+      const emptiedCommon = officeSections('Commune/C5', { Rank: rank('C4'), Oratio: EMPTIED });
+      const cited = officeSections('Sancti/07-08', { Rank: rank('C5') });
+      expect(expand('@Sancti/07-08:Oratio', [...cited, ...emptiedCommon, ...common]).text).toMatch(
+        /\n_\n\$Oremus\n_\n$/,
+      );
+    });
+
+    it('antienne et verset : l’office cité vidé laisse lire son commun', () => {
+      const own = officeSections('Sancti/07-08', {
+        Rank: rank('C4'),
+        'Ant 2': EMPTIED,
+        'Versum 2': EMPTIED,
+      });
+      expect(expand('@Sancti/07-08:Oratio', [...own, ...common]).text).toContain(
+        'Ant. Textus antiphonae.\n_\nV. Textus.\nR. Alius.\n_\n',
+      );
+    });
+
+    it('antienne et verset : le commun vidé cache le commun suivant, pas le psautier', () => {
+      const cited = (file: string) => officeSections(file, { Rank: rank('C5'), Oratio: 'Textus.' });
+      const rest = [...second, ...common, ...psalter];
+      expect(expand('@Sancti/07-08:Oratio', [...cited('Sancti/07-08'), ...rest]).text).toContain(
+        'Ant. ⟦manquant Sancti/07-08:Ant 2⟧\n_\n⟦manquant Sancti/07-08:Versum 2⟧\n_\n',
+      );
+      expect(expand('@Tempora/Pent06-2:Oratio', [...cited('Tempora/Pent06-2'), ...rest]).text).toContain(
+        'Ant. Textus psalterii.\n_\nV. Psalterium.\n_\n',
+      );
+    });
+
+    it.each([
+      ['Commemoratio', { Commemoratio: EMPTIED, 'Commemoratio 2': 'Alius' }, '!Titulus\n\n_\n'],
+      ['Octava', { 'Octava 2': EMPTIED, 'Octava 1': 'Alius' }, '!Titulus\n\n_\n'],
+      ['Lectio9', { Lectio9: EMPTIED }, '!Titulus\n_\n\n'],
+    ] as const)('[%s] : ni la section suivante, ni la marque d’absence', (section, sections, expected) => {
+      const headers = officeSections('Sancti/07-08', sections);
+      expect(expand(`!Titulus\n@Sancti/07-08:${section}`, headers).text).toBe(expected);
+    });
+
+    it('[Name] : « N. » reste, sans le nom de l’office du jour', () => {
+      const headers = [
+        ...officeSections('Sancti/07-08', { ...memorial, Name: EMPTIED, Oratio: 'Textus N. fictus.' }),
+        ...officeSections(TEST_OFFICE_FILE, { Name: 'Alium' }),
+      ];
+      expect(expand('@Sancti/07-08:Oratio', headers).text).toContain('$Oremus\nTextus N. fictus.\n');
+    });
+  });
+
   it('un renvoi qui se rend lui-même s’arrête', () => {
     const headers = officeSections('Sancti/07-08', {
       'Commemoratio 2': 'Textus\n@Sancti/07-08:Commemoratio',

@@ -11,6 +11,11 @@
  *   octave est déjà dite à cette heure (`alreadySaidOctaves`) ;
  * - toute autre section : son texte.
  *
+ * Une section arrête la recherche dès qu'elle existe ce jour-là, même vidée par ses conditions : son texte est alors
+ * vide (DO garde une ligne blanche, vraie en Perl). L'antienne et le verset font exception (`chompd`) : vidés dans
+ * l'office cité, ils se prennent au commun ; vidés dans le commun, au psautier pour un office du temps. Un [Name] vidé
+ * vaut un [Name] absent.
+ *
  * Au temps pascal, `C2` et `C3` deviennent `C2p` et `C3p`. Comme dans DO, tout ce qui suit « : » après la section,
  * lignes suivantes comprises, est lu comme des substitutions, donc perdu si ce n'en est pas une.
  *
@@ -72,13 +77,27 @@ function substitute(text: string, reference: InsertedReference): string {
   return applyInclusionSubstitutions(text, reference.substitutions).text;
 }
 
-/** Première section présente et non vide, ou `null`. */
-function readFirst(texts: OfficeTexts, file: FileId, sections: readonly string[]): OfficeText | null {
+/** Première section présente d'un fichier, même vidée par ses conditions, ou `null`. */
+function readFirstSection(texts: OfficeTexts, file: FileId, sections: readonly string[]): OfficeText | null {
   for (const section of sections) {
     const found = readFileText(texts, file, section);
-    if (found !== null && found.text !== '') return found;
+    if (found !== null) return found;
   }
   return null;
+}
+
+/** Section du premier fichier qui l'a, même vidée par ses conditions, ou `null`. */
+function readFirstFile(texts: OfficeTexts, files: readonly FileId[], section: string): OfficeText | null {
+  for (const file of files) {
+    const found = readFileText(texts, file, section);
+    if (found !== null) return found;
+  }
+  return null;
+}
+
+/** Texte, ou `null` si ses conditions l'ont vidé : la recherche continue (`chompd`). */
+function skipEmptied(found: OfficeText | null): OfficeText | null {
+  return found === null || found.text === '' ? null : found;
 }
 
 /** Marque d'une section absente, à la place de son texte. */
@@ -96,7 +115,7 @@ function expandCommemoration(
   const { before, after, file, section } = reference;
   const name = /commemoratio|Octava/i.exec(section)![0];
   const found =
-    readFirst(texts, file, [name, `${name} ${side}`, `${name} ${side === 2 ? 1 : 2}`]) ??
+    readFirstSection(texts, file, [name, `${name} ${side}`, `${name} ${side === 2 ? 1 : 2}`]) ??
     describeAbsence(file, `${section} ${side}`);
   const octave = /!.*?(?:octava|commemoratio)(.*?)\n/i.exec(found.text)?.[1];
   if (octave && saidOctaves.includes(octave)) {
@@ -121,16 +140,10 @@ function listCommons(texts: OfficeTexts, file: FileId): readonly FileId[] {
   return commons;
 }
 
-/** Section de l'office cité, sinon de l'un de ses communs. */
-function readWithCommons(texts: OfficeTexts, files: readonly FileId[], section: string): OfficeText | null {
-  for (const file of files) {
-    const found = readFirst(texts, file, [section]);
-    if (found !== null) return found;
-  }
-  return null;
-}
-
-/** Antienne ou verset d'une mémoire (l. 1055-1072). */
+/**
+ * Antienne ou verset d'une mémoire (l. 1055-1072). Une section vidée de l'office cité laisse lire ses communs ; vidée
+ * dans le premier commun qui l'a, elle cache le commun suivant (`||=`, l. 1046-1049), et le psautier suit.
+ */
 function readMemorialItem(
   texts: OfficeTexts,
   files: readonly FileId[],
@@ -138,10 +151,12 @@ function readMemorialItem(
   side: OfficeSide,
 ): OfficeText {
   const file = files[0]!;
+  const section = `${item} ${side}`;
   const found =
-    readWithCommons(texts, files, `${item} ${side}`) ??
+    skipEmptied(readFileText(texts, file, section)) ??
+    skipEmptied(readFirstFile(texts, files.slice(1), section)) ??
     (/tempora/i.test(file) ? findPsalterAntiphonOrVersicle(texts, item, side) : null);
-  if (found === null) return describeAbsence(file, `${item} ${side}`);
+  if (found === null) return describeAbsence(file, section);
   return item === 'Ant' ? completeAntiphon(texts, found) : completeVersicle(texts, found);
 }
 
@@ -149,10 +164,10 @@ function readMemorialItem(
 function readMemorialCollect(texts: OfficeTexts, files: readonly FileId[], section: string): OfficeText {
   const name = section.replace(/\sgregem.*/isu, '');
   const file = files[0]!;
-  const found = readWithCommons(texts, files, name) ?? describeAbsence(file, section);
+  const found = readFirstFile(texts, files, name) ?? describeAbsence(file, section);
   const text = /\$Oremus/i.test(found.text) ? found.text : `$Oremus\n${found.text}`;
   const collect: OfficeText = { text, sources: found.sources };
-  const saint = readFirst(texts, file, ['Name']);
+  const saint = skipEmptied(readFileText(texts, file, 'Name'));
   return saint === null ? collect : insertOfficeName(texts, collect, saint);
 }
 
@@ -193,7 +208,7 @@ function expandCollect(texts: OfficeTexts, reference: InsertedReference, side: O
 /** Toute autre section : son texte, séparé de ce qui l'entoure (l. 1136-1142). */
 function expandSection(texts: OfficeTexts, reference: InsertedReference): OfficeText {
   const { file, section } = reference;
-  const found = readFirst(texts, file, [section]) ?? describeAbsence(file, section);
+  const found = readFileText(texts, file, section) ?? describeAbsence(file, section);
   const before = /\S/.test(reference.before) ? `${trimLines(reference.before)}\n_\n` : reference.before;
   const after = /\S/.test(reference.after) ? `_\n${reference.after}` : '';
   return {

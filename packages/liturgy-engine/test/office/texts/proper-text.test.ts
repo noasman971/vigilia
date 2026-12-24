@@ -96,6 +96,18 @@ describe('findProperText (getproprium)', () => {
     });
   });
 
+  it('section de repli vidée par ses conditions : la recherche s’y arrête, sans passer au psautier', () => {
+    // DO rend « \n » (vérifié sur des fichiers de remplissage, 25 décembre 2026).
+    const texts = openWithCommon(
+      officeSections('Commune/C4', { 'Nocturn 3 Versum': '(ad Vespera)\nTextus' }),
+    );
+    expect(findProperText(texts, 'Versum Sexta', ALL)).toMatchObject({
+      text: '',
+      origin: 'common',
+      section: 'Nocturn 3 Versum',
+    });
+  });
+
   describe('autre office pris pour commun', () => {
     const chain = (rank: string, extra: readonly TestHeader[] = []) =>
       openWithCommon(
