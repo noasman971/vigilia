@@ -14,6 +14,15 @@ import {
   RULE_IDS,
   type RuleCatalogueEntry,
 } from '../../src/explanation/rule-catalogue.ts';
+import { CONCURRENCE_RULES } from '../../src/explanation/rule-catalogue-office-concurrence.ts';
+import { LAUDS_AND_VESPERS_RULES } from '../../src/explanation/rule-catalogue-office-lauds-vespers.ts';
+import { MATINS_RULES } from '../../src/explanation/rule-catalogue-office-matins.ts';
+import { MINOR_HOUR_RULES } from '../../src/explanation/rule-catalogue-office-minor-hours.ts';
+import { OFFICE_ORATION_RULES } from '../../src/explanation/rule-catalogue-office-orations.ts';
+import { PRIME_RULES } from '../../src/explanation/rule-catalogue-office-prime.ts';
+import { PSALMODY_RULES } from '../../src/explanation/rule-catalogue-office-psalmody.ts';
+import { SPECIAL_DAY_RULES } from '../../src/explanation/rule-catalogue-office-special-days.ts';
+import { HOUR_STRUCTURE_RULES } from '../../src/explanation/rule-catalogue-office-structure.ts';
 import { hasDecisionPoint } from '../../src/rubric-decisions/decision-points-pending.ts';
 import { isRubricDecisionId, RUBRIC_DECISION_IDS } from '../../src/rubric-decisions/decision-register.ts';
 
@@ -88,6 +97,45 @@ describe('catalogue des règles', () => {
       '`SS`, conditions (vero, sequitur)',
     );
     expect(formatDoSourceCitation({ file: 'hc', lines: '' })).toBe('`hc`');
+  });
+});
+
+describe('catalogues de l’office : un fichier par lot, ou par suite de lots', () => {
+  // ADR 0010, sections 3.5 et 5.4 : deux lots parallèles n'écrivent jamais le même fichier. Lots qui se
+  // suivent dans un même fichier : L6 puis L7, L12 puis L13, L15 puis L16.
+  const OFFICE_CATALOGUES: readonly {
+    readonly lots: string;
+    readonly prefixes: readonly string[];
+    readonly rules: Readonly<Record<string, RuleCatalogueEntry>>;
+  }[] = [
+    { lots: 'L5', prefixes: ['psalmody'], rules: PSALMODY_RULES },
+    { lots: 'L6, L7', prefixes: ['concurrence'], rules: CONCURRENCE_RULES },
+    { lots: 'L8', prefixes: ['hour'], rules: HOUR_STRUCTURE_RULES },
+    { lots: 'L9', prefixes: ['minorhour', 'compline'], rules: MINOR_HOUR_RULES },
+    { lots: 'L10', prefixes: ['lauds', 'vespers'], rules: LAUDS_AND_VESPERS_RULES },
+    { lots: 'L11', prefixes: ['oration'], rules: OFFICE_ORATION_RULES },
+    { lots: 'L12, L13', prefixes: ['matins'], rules: MATINS_RULES },
+    { lots: 'L14', prefixes: ['prime'], rules: PRIME_RULES },
+    { lots: 'L15, L16', prefixes: ['specialday', 'littleoffice'], rules: SPECIAL_DAY_RULES },
+  ];
+  const prefixOf = (ruleId: string) => ruleId.slice(0, ruleId.indexOf('.'));
+
+  it('chaque préfixe et chaque fichier n’ont qu’un propriétaire', () => {
+    const prefixes = OFFICE_CATALOGUES.flatMap((catalogue) => catalogue.prefixes);
+    expect(new Set(prefixes).size).toBe(prefixes.length);
+    expect(new Set(OFFICE_CATALOGUES.map(({ rules }) => rules)).size).toBe(OFFICE_CATALOGUES.length);
+  });
+
+  it('une règle porte un préfixe de son fichier, et entre au catalogue ; aucune règle d’un préfixe de l’office n’est ailleurs', () => {
+    const officeRuleIds = OFFICE_CATALOGUES.flatMap(({ lots, prefixes, rules }) =>
+      Object.keys(rules).map((ruleId) => {
+        expect(prefixes, `${lots} : ${ruleId}`).toContain(prefixOf(ruleId));
+        return ruleId;
+      }),
+    );
+    const officePrefixes = new Set(OFFICE_CATALOGUES.flatMap((catalogue) => catalogue.prefixes));
+    const inCatalogue = RULE_IDS.filter((ruleId) => officePrefixes.has(prefixOf(ruleId)));
+    expect([...inCatalogue].sort()).toEqual([...officeRuleIds].sort());
   });
 });
 

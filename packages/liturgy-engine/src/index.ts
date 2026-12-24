@@ -6,7 +6,7 @@
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
- * P13. Temps liturgique (phase 4).
+ * P13. Temps liturgique (phase 4). Office divin (phase 5) : types seulement, au lot L1.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -283,6 +283,52 @@ export type {
   OmittedItem,
   PieceSource,
 } from './mass/ordinary/ordinary-types.ts';
+// Office divin (phase 5, lot L1) : types.
+export { OFFICE_HOURS } from './office/office-types.ts';
+export type {
+  ChapterReplacement,
+  ComposedHour,
+  ConcurrentOffice,
+  FifthVespersPsalm,
+  FirstLessonRule,
+  HourAbsence,
+  HourBlock,
+  HourCommemoration,
+  HourCommemorationOrigin,
+  HourContext,
+  HourExplanation,
+  HourItem,
+  HourOffice,
+  HourOfficeBase,
+  HourOmission,
+  HourOmissionReason,
+  HourPart,
+  HourPartKey,
+  HourPsalmPiece,
+  HourRules,
+  HourRuleSet,
+  HourTextPiece,
+  HourTextProvenance,
+  HourTextSource,
+  LaudsScheme,
+  LittleOffice,
+  MajorHourPsalms,
+  MatinsRule,
+  MinorHour,
+  MinorHourAntiphons,
+  MinorHourPsalms,
+  NocturnLessonsSource,
+  NocturnPsalmody,
+  OfficeHour,
+  OfficeRule,
+  OfficeSide,
+  OrationRule,
+  PsalmAntiphon,
+  PsalmAssignment,
+  PsalmReference,
+  PsalmVerseReference,
+  RuleOmission,
+} from './office/office-types.ts';
 export {
   findTextReadingDomain,
   openOfficeFile,
