@@ -350,8 +350,8 @@ autre lot **demande** une entrée. `src/index.ts`, `package-lock.json`, `CLAUDE.
 | Famille | Clés après `hours.<h>.` (`hours-keys.ts` fait foi) |
 |---|---|
 | Choix, toute heure | `winner`, `rank`, `side`, `color`, `commune`, `week`, `dayOfWeek`, `laudsScheme`, `monthWeek` ; Vêpres et Complies : `concurrent` |
-| Matines | `scripture`, `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions`, `lessons`, `responsories`, `teDeum`, `collect` |
-| Laudes, Vêpres | `psalmody`, `chapter`, `hymn`, `versicle`, `canticle`, `preces`, `collect`, `commemorations`, `commemorationTexts`, `commonConclusion` |
+| Matines | `scripture`, `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions`, `lessons`, `responsories`, `teDeum`, `collect`, `prelude`, `ownConclusion` |
+| Laudes, Vêpres | `psalmody`, `chapter`, `hymn`, `versicle`, `canticle`, `preces`, `collect`, `commemorations`, `commemorationTexts`, `commonConclusion`, `prelude`, `ownConclusion` ; Laudes : `litany` |
 | Prime | `hymn`, `psalmody`, `chapter`, `shortResponsory`, `collect`, `martyrology`, `shortLesson` |
 | Tierce, Sexte, None | `hymn`, `psalmody`, `chapter`, `shortResponsory`, `preces`, `collect` |
 | Complies | `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson`, `finalAntiphon` |
@@ -367,15 +367,46 @@ autre lot **demande** une entrée. `src/index.ts`, `package-lock.json`, `CLAUDE.
 - Coût estimé par les études : 90 584 heures, 2 à 4 h de calcul cumulé, 60 Mo de textes (**supposé**, règle de trois).
   En PR, un échantillon d'années ; plage entière à la main, ou de nuit ; job de CI à part.
 
-## 7. Ce qui attend les gabarits
+## 7. Ce que disent les gabarits
 
-- L'ordre des parties, donc `ComposedHour.parts`, et la clé `script`.
-- Les lignes fixes : « Pater », « Ave », « Credo », début et fin de chaque heure, « Oremus », absolution de Complies.
-- La présence de `#Preces Dominicales`, `#Suffragium`, `#Commemoratio defunctorum`, `De Officio Capituli`, l'examen de
-  conscience.
-- Les heures où paraît l'antienne de la Vierge (CR n. 181 : après Complies).
+Lot L0, 24 décembre 2026 : le propriétaire a donné son accord, les six fichiers sont dans la copie et dans la base. Les
+sections 1.1, 1.3, 8 (deux premières lignes), 10 (point 1) et 11 disent l'état d'avant. L'ordre et les lignes de chaque
+heure : [office.md](../office.md), 2.1. Réponses à ce qui attendait :
 
-**Rien de cela ne s'écrit de mémoire**, ni dans le code, ni dans un test. Un lot qui en a besoin s'arrête et le note.
+| Ce qui attendait | Réponse, en 1960 |
+|---|---|
+| Ordre des parties (`ComposedHour.parts`, clé `script`) | une seule suite de lignes par gabarit, chaque jour de 2020-2050 : elle se lit dans la base, elle ne s'écrit pas dans le code |
+| « Pater », « Ave », « Credo » | « Pater » dans `De Officio Capituli` (Prime) et à Complies ; ni « Ave », ni « Credo », ni prière secrète au début ou à la fin |
+| `#Preces Dominicales`, `#Suffragium`, `#Commemoratio defunctorum` | absents à toute heure : branches à ne pas porter (section 2, confirmée) |
+| `#Preces Feriales` | à Laudes et à Vêpres seulement |
+| `De Officio Capituli` | à Prime, entre le martyrologe et la leçon brève. C'est une section à part : une omission du martyrologe ne l'emporte pas (`sp` l. 85-89) |
+| Examen de conscience | rubrique `$rubrica examen` à Complies, puis `$Pater noster` |
+| Oraison et conclusion de Matines | présentes, après `$rubrica Matutinum` |
+| Antienne de la Vierge | dernière ligne de Complies, nulle part ailleurs |
+
+Pour le répartiteur (L8) :
+
+- Lire `horas/Ordinarium/<Heure>`, `__preamble` (`Minor` pour Tierce, Sexte et None) ; appliquer
+  `processConditionalLines` au texte entier ; ajouter `#Prelude` et une ligne vide en tête (`ho` l. 607-608).
+- Dix-huit titres en 1960 : `#Prelude`, `#Incipit`, `#Invitatorium`, `#Hymnus`, `#Psalmi cum lectionibus`, `#Psalmi`,
+  `#Capitulum Hymnus Versus`, `#Capitulum Responsorium Versus`, `#Canticum: Benedictus`, `#Canticum: Magnificat`,
+  `#Canticum: Nunc dimittis`, `#Preces Feriales`, `#Oratio`, `#Conclusio`, `#Martyrologium`, `#De Officio Capituli`,
+  `#Lectio brevis`, `#Antiphona finalis`. Un titre inconnu est une erreur.
+- Le gabarit agit sur le **contenu** : `#Preces Feriales` décide si l'oraison qui suit garde « Dómine, exáudi ».
+- Trois parties viennent de `specials`, pas du gabarit : prélude, litanies, conclusion propre. L'oracle des heures les
+  donne à part (`prelude`, `litany`, `ownConclusion`) et compte toute ligne qu'aucune clé ne lit.
+
+Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues, **inactives**.
+La ligne « Preuve finale, après L0 » de la section 6 est donc levée.
+
+Deux points d'affichage nés des gabarits, au propriétaire :
+
+- **Complies : examen ou « Pater » ?** DO dit chaque soir la rubrique « examen ou Pater », puis le « Pater ». Le Code
+  (n. 147, à vérifier) dit le « Pater », et l'examen à sa place quand Complies finissent la journée. (a) Comme DO ; (b)
+  les mêmes lignes, avec une note de l'app qui donne la condition du n. 147, recommandé.
+- **Fin de Matines** : point 10 de la section 10. La règle est claire (n. 179a, 246, rubrique de DO) ; reste l'affichage.
+
+**Rien ne s'écrit de mémoire**, ni dans le code, ni dans un test : tout se lit dans la base.
 
 ## 8. Risques et cas limites
 

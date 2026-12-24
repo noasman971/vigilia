@@ -5,8 +5,8 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 24 décembre 2026 (lot L1) : règles relevées, **aucune codée**. Chaque lot relit sa section dans le Perl
-avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+État au 24 décembre 2026 (lots L0 à L2) : règles relevées, gabarits lus, **aucune règle codée**. Chaque lot relit sa
+section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
 
@@ -27,13 +27,12 @@ avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 | `pc` | `web/cgi-bin/horas/specials/preces.pl` (le registre garde `pr` pour la messe) |
 | `SS` | `web/cgi-bin/DivinumOfficium/SetupString.pl` |
 
-Marques : **[lu]** dans le code ou les textes ; **[exécuté]** vu en lançant le Perl de DO avec un échafaudage à la
-place des gabarits ; **[après L0]** : dépend des six gabarits `web/www/horas/Ordinarium/`, absents de la copie.
-Sans marque : [lu].
+Marques : **[lu]** dans le code ou les textes ; **[exécuté]** vu en lançant le Perl de DO ; **[après L0]** :
+attendait les six gabarits `web/www/horas/Ordinarium/`, réponse en 2.1. Sans marque : [lu].
 
-**Ce que personne ne sait avant les gabarits** : l'ordre des parties d'une heure, ses lignes fixes, la présence
-des preces dominicales, la place de « Pater » et de « Credo », les heures où paraît l'antienne mariale. Rien de
-cela n'est écrit ici, sauf ce que le Code dit lui-même.
+Les gabarits sont dans la copie et dans la base depuis le 24 décembre 2026 (lot L0). Les [exécuté] du lot L1 datent
+d'avant : un échafaudage, liste d'étiquettes supposée, tenait leur place. Il faussait une partie, l'oraison de Tierce,
+Sexte et None les jours de prières (lot L2). Aucun [exécuté] de ce document n'en dépend.
 
 Une branche de DO d'une autre version (monastique, cistercienne, 1570, 1955 seul…) est hors sujet : ADR 0010,
 section 2. `/196/` prend 1960 et 1963 ; `/1955|196/` prend aussi 1960. Lire chaque test avec la version entière.
@@ -67,6 +66,41 @@ section 2. `/196/` prend 1960 et 1963 ; `/1955|196/` prend aussi 1960. Lire chaq
 - Les seules conditions de texte que le soir change, pour l'office romain de 1960, sont celles de la férie
   (recensement de 223 lignes) [exécuté]. Les branches « Vêpres ou Complies » de `SS` l. 165-252 se portent
   quand même, avec un test de table.
+
+### 2.1 Ordre des parties : les gabarits
+
+Lus en 1960, les six gabarits donnent **la même suite de lignes chaque jour** : 90 584 heures, 2020-2050 [exécuté ;
+[fidelite.md](fidelite.md), « Gabarits des heures »]. Ce qui change au triduum, à Pâques, le 6 janvier ou le 2 novembre
+vient ensuite, des règles et des sections de l'office (`sp`). La suite exacte est gardée par
+`liturgy-cli/test-content/hour-templates.test.ts`.
+
+| Heure | Début | Parties, dans l'ordre | Fin |
+|---|---|---|---|
+| Matines | « Dómine, lábia », « Deus, in adjutórium », « Allelúja » | invitatoire ; hymne ; psaumes et leçons ; rubrique `[Matutinum]` ; oraison | salut, « Benedicámus », « Fidélium ánimæ » |
+| Laudes, Vêpres | « Deus, in adjutórium », « Allelúja » | psaumes ; capitule, hymne, verset ; *Benedíctus* ou *Magníficat* ; preces fériales ; oraison | salut, « Benedicámus », « Fidélium ánimæ » |
+| Prime | « Deus, in adjutórium », « Allelúja » | hymne ; psaumes ; capitule, répons bref, verset ; oraison fixe, salut, « Benedicámus » ; martyrologe ; *De Officio Capituli* ; leçon brève | « Adjutórium nostrum », « Benedícite », bénédiction |
+| Tierce, Sexte, None | « Deus, in adjutórium », « Allelúja » | hymne ; psaumes ; capitule, répons bref, verset ; oraison | salut, « Benedicámus », « Fidélium ánimæ » |
+| Complies | bénédiction ; leçon brève ; « Adjutórium nostrum », rubrique `[examen]`, « Pater noster », « Confíteor », « Misereátur », « Indulgéntiam », « Convérte nos » ; « Deus, in adjutórium », « Allelúja » | psaumes ; hymne ; capitule, répons bref, verset ; *Nunc dimíttis* ; oraison fixe | salut, « Benedicámus », bénédiction ; antienne de la Vierge |
+
+« Allelúja » : ou « Laus tibi », selon le temps. Salut : « Dómine, exáudi » ou « Dóminus vobíscum » (8.1) ;
+il précède aussi l'oraison fixe de Prime et de Complies.
+
+- **Preces fériales** : à Laudes et à Vêpres seulement ; le jour décide si elles se disent (7.2). Preces dominicales,
+  suffrage, *Commemorátio defunctórum* : dans aucun gabarit de 1960, à aucune heure (CR n. 260 ; VAR II, n. 13).
+- **« Pater »** : au *De Officio Capituli* de Prime, et à Complies, après l'examen. Ni « Pater », ni « Ave », ni
+  « Credo » secrets au début ou à la fin d'une heure. Ceux des nocturnes viennent du code (`sm` l. 674-678).
+- **Antienne de la Vierge** : à Complies seulement (CR n. 181).
+- **Oraison et conclusion de Matines** : la rubrique qui les précède les réserve à qui sépare Laudes, comme le Code
+  (n. 179a, 246). DO les affiche toujours (affichage : section 13).
+
+**DO ajoute lui-même trois parties, hors du gabarit** [exécuté ; clés `prelude`, `litany`, `ownConclusion` de l'oracle
+des heures] :
+
+| Partie | Quand | `sp` |
+|---|---|---|
+| Rubrique de tête (`[Prelude …]`) | Pâques, à Matines et à Laudes ; Jeudi et Vendredi saints, à Vêpres | 124-129 |
+| Litanies des saints | fin de Laudes, 33 jours de 2020-2050 : 25 avril, sauf en 2038, le 27 ; 30 avril 2035 et 2046 (8.3) | 356-377 |
+| Conclusion propre (`[Special Conclusio]`) | jour des défunts, à Matines, Laudes et Vêpres | 379-385 |
 
 ## 3. Concurrence : l'office de Vêpres
 
@@ -611,16 +645,20 @@ Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurence
 | `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | L16 |
 | `aprilRogationLitanies` | litanies des Rogations en avril | L11 |
 
-**Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : téléchargement des gabarits,
-psautier de Pie XII, bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et
-des versets, prêtre ou diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines. Et une
-question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
+**Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,
+bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et des versets, prêtre ou
+diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies
+(ADR 0010, section 7). Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée
+avant le Carême (6.1).
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 
 ## 14. Non vérifié
 
-- Tout ce qui est marqué [après L0].
+- L'**ordre et les lignes fixes** (2.1) : lus et exécutés chez DO, jamais confrontés à un bréviaire de 1962, faute de
+  livre désigné.
+- Les parties hors du gabarit : relevées par l'oracle sur 2026 et les dates d'essai ; litanies, sur toutes les
+  Laudes de 2020-2050 (lot L0). Une partie ajoutée une autre année serait comptée par l'oracle (`uncovered-lines`).
 - Propres locaux, votifs autres que le Petit Office : aucune heure essayée.
 - Les nombres de soirs et de jours viennent des études, non remesurés par une commande du dépôt : L2 et L7 les
   refont.
