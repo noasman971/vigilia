@@ -15,7 +15,7 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 3, l'app : en cours.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
+**Phase 3, l'app : codée, pas encore mergée. Phase 4, premier vrai usage : commencée.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
 (tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande (tag `phase-2`, 23 décembre 2026).
 
 - **L'app** (Android, dans Expo Go ; iOS pas testé) : Aujourd'hui, la messe en latin, le calendrier, la recherche et

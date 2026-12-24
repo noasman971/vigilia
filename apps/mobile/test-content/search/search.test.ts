@@ -14,9 +14,11 @@ import { createAppEngine } from '../../src/liturgy/engine.ts';
 import { openSearchIndex, readContentPath } from '../../src/search/build-index.ts';
 import { createFormularyDates, listComingDates } from '../../src/search/date-of-file.ts';
 import { foldSql, foldText } from '../../src/search/fold.ts';
+import type { OrdinaryIndex } from '../../src/search/ordinary.ts';
 import { parseSearchQuery } from '../../src/search/query.ts';
+import { findTodayMass, prepareOrdinary } from '../../src/screens/search/prepare-ordinary.ts';
 import { searchTexts } from '../../src/search/search.ts';
-import type { SearchDatabase, SearchOutcome } from '../../src/search/types.ts';
+import type { SearchDatabase, SearchOutcome, TextResult } from '../../src/search/types.ts';
 import { createNodeConnection } from '../../test/node-connection.ts';
 import { createNodeSearchFolder, hasFts5 } from '../../test/search/node-search-folder.ts';
 
@@ -100,11 +102,14 @@ describe('index', () => {
   const isAvailable = hasFts5();
   const directory = mkdtempSync(join(tmpdir(), 'vigilia-recherche-'));
   let index: SearchDatabase | null = null;
+  let ordinary: OrdinaryIndex | null = null;
 
   beforeAll(async () => {
     if (!isAvailable) return;
     const input = { contentPath: readContentPath(content.rows), signal: { aborted: false } };
     index = await openSearchIndex({ folder: createNodeSearchFolder(directory), ...input });
+    const sources = { engine, texts: content.texts, names: {} };
+    ordinary = await prepareOrdinary(sources, findTodayMass(engine, TODAY, null), { aborted: false });
   }, SLOW_TEST_MS);
   afterAll(async () => {
     await index?.close();
@@ -120,17 +125,19 @@ describe('index', () => {
   };
   const search = (typed: string): Promise<SearchOutcome> => {
     const query = parseSearchQuery(typed);
-    if (query === null) throw new Error('Requête attendue.');
-    return searchTexts(query, { database: getIndex(), data: content.data, dates });
+    if (query === null || ordinary === null) throw new Error('Requête et ordinaire attendus.');
+    return searchTexts(query, { database: getIndex(), data: content.data, dates, ordinary });
   };
-  const listFound = ({ results }: SearchOutcome) =>
+  /** Réponses de l'index, sans celles de l'ordinaire (`ordinary.test.ts`). */
+  const searchIndex = async (typed: string): Promise<readonly TextResult[]> =>
+    (await search(typed)).results.filter((result) => result.kind !== 'ordinary');
+  const listFound = (results: readonly TextResult[]) =>
     results.map(({ file, section }) => `${file} [${section}]`);
 
   test.each(['rorate caeli', 'RORÁTE CŒLI', 'rorate celi', 'rorate cae'])(
     '« %s » trouve l’introït du 4e dimanche de l’Avent',
     async (typed) => {
-      const outcome = await search(typed);
-      const result = outcome.results.find(({ file }) => file === 'Tempora/Adv4-0');
+      const result = (await searchIndex(typed)).find(({ file }) => file === 'Tempora/Adv4-0');
       expect(result).toMatchObject({ kind: 'passage', section: 'Introitus', domain: 'missa' });
       expect(result?.occurrence).toEqual({ date: '2027-12-19', massNumber: 1, role: 'formulary' });
       expect(result?.excerpt.filter(({ isMatch }) => isMatch)).toHaveLength(2);
@@ -138,7 +145,7 @@ describe('index', () => {
   );
 
   test('« immaculat » trouve des titres, les fêtes de l’année d’abord', async () => {
-    const { results } = await search('immaculat');
+    const results = await searchIndex('immaculat');
     const titles = results.filter(({ kind }) => kind === 'title');
     expect(
       titles
@@ -150,20 +157,40 @@ describe('index', () => {
   });
 
   test('une référence biblique trouve l’Évangile, avec ou sans son verset de fin', async () => {
-    const found = listFound(await search('Luc 1:26'));
+    const found = listFound(await searchIndex('Luc 1:26'));
     expect(found).toContain('Sancti/03-25 [Evangelium]');
-    expect(listFound(await search('luc 1, 26-38'))).toEqual(found);
+    expect(listFound(await searchIndex('luc 1, 26-38'))).toEqual(found);
   });
 
-  test('les mots à la suite passent avant les mots épars', async () => {
-    expect((await search('pater noster')).results[0]).toMatchObject({
-      file: 'Ordo/Prayers',
-      section: 'Pater noster',
-    });
+  test('« pater noster » : celui de la messe d’abord, qui s’ouvre ; la prière sans jour ne le répète pas', async () => {
+    const { results } = await search('pater noster');
+    expect(results[0]).toMatchObject({ kind: 'ordinary', part: 'communion-preparation' });
+    expect(results.filter(({ kind }) => kind === 'ordinary')).toHaveLength(1);
+    expect(listFound(await searchIndex('pater noster'))).not.toContain('Ordo/Prayers [Pater noster]');
   });
+
+  test('une prière commune qu’aucune messe ne dit reste, sans jour', async () => {
+    const result = (await searchIndex('te deum laudamus')).find(({ section }) => section === 'Te Deum');
+    expect(result).toMatchObject({ file: 'Ordo/Prayers', occurrence: null });
+  });
+
+  test('un propre qui reprend l’ordinaire reste, après lui', async () => {
+    const { results } = await search('introibo ad altare');
+    expect(results[0]).toMatchObject({ kind: 'ordinary', part: 'foot-of-the-altar' });
+    expect(listFound(await searchIndex('introibo ad altare'))).toContain('Tempora/Quadp2-0 [Communio]');
+  });
+
+  test.each(['rorate caeli', 'vere dignum'])(
+    '« %s » ne donne aucune prière de l’ordinaire',
+    async (typed) => {
+      const { results } = await search(typed);
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.filter(({ kind }) => kind === 'ordinary')).toEqual([]);
+    },
+  );
 
   test('un commun, rangé avec l’office, se trouve et se date', async () => {
-    const { results } = await search('salve sancta parens');
+    const results = await searchIndex('salve sancta parens');
     const commons = results.filter(({ domain, occurrence }) => domain === 'horas' && occurrence !== null);
     expect(commons.length).toBeGreaterThan(0);
   });
@@ -186,7 +213,7 @@ describe('index', () => {
   });
 
   test('un graduel remplacé par le trait n’ouvre pas la messe de ce jour', async () => {
-    const { results } = await search('senex puerum portabat');
+    const results = await searchIndex('senex puerum portabat');
     expect(results.map(({ section, occurrence }) => [section, occurrence])).toEqual([['Graduale', null]]);
   });
 

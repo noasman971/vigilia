@@ -21,8 +21,8 @@ const PARTIAL_SUFFIX = '.partiel';
 const quoteSql = (value: string) => `'${value.replaceAll("'", "''")}'`;
 
 /**
- * Sections du domaine de la messe qui n'en sont pas des textes, en motifs GLOB : les en-têtes ; les lignes
- * de l'ordinaire hors section (`__preamble`), dont les conditions ne sont pas encore appliquées ; et
+ * Sections du domaine de la messe qui n'en sont pas des textes, en motifs GLOB : les en-têtes ; l'ordinaire
+ * brut (`__preamble`), plein de conditions, que la recherche lit une fois composé (`ordinary.ts`) ; et
  * l'office que onze fichiers portent aussi (sainte Marthe, propres locaux).
  */
 const SKIPPED_SECTIONS = [

@@ -3,7 +3,7 @@
  * messe ; une section sans nom d'usage garde son nom latin, dit comme tel. Un nom technique (« Ant 1_ »)
  * n'est jamais montré. Pur.
  */
-import type { SearchResult } from '../../search/types.ts';
+import type { TextResult } from '../../search/types.ts';
 
 export type SectionName = { readonly text: string; readonly language: 'fr' | 'la' };
 
@@ -52,7 +52,7 @@ function namePreface(section: string): SectionName {
 }
 
 /** Nom de la partie où se trouve un texte ; `null` si la section n'a qu'un nom technique. */
-export function nameSection({ file, section }: Pick<SearchResult, 'file' | 'section'>): SectionName | null {
+export function nameSection({ file, section }: Pick<TextResult, 'file' | 'section'>): SectionName | null {
   if (file === PREFACE_FILE) return namePreface(section);
   const part = section.replace(COMMEMORATION_PREFIX, '');
   const name = FRENCH_NAMES.find(([pattern]) => pattern.test(part))?.[1];
@@ -64,6 +64,6 @@ export function nameSection({ file, section }: Pick<SearchResult, 'file' | 'sect
 export function isSaidAsCommemoration({
   section,
   occurrence,
-}: Pick<SearchResult, 'section' | 'occurrence'>): boolean {
+}: Pick<TextResult, 'section' | 'occurrence'>): boolean {
   return occurrence?.role === 'commemoration' || COMMEMORATION_PREFIX.test(section);
 }

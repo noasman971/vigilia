@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  describeMassLink,
   describeResult,
   describeResultDay,
   describeSearch,
@@ -7,10 +8,10 @@ import {
   findOccurrenceColor,
 } from '../../src/screens/search/search-view.ts';
 import { isSaidAsCommemoration, nameSection } from '../../src/screens/search/section-names.ts';
-import type { MassOccurrence, SearchResult, SearchState } from '../../src/search/types.ts';
+import type { MassOccurrence, OrdinaryResult, SearchState, TextResult } from '../../src/search/types.ts';
 
 /** Mots sans aucun texte de la base : la forme seule compte ici. */
-const RESULT: SearchResult = {
+const RESULT: TextResult = {
   id: 1,
   kind: 'passage',
   domain: 'missa',
@@ -23,7 +24,15 @@ const RESULT: SearchResult = {
   ],
   occurrence: { date: '2027-01-01', massNumber: 2, role: 'formulary' },
 };
-const createResult = (changes: Partial<SearchResult>): SearchResult => ({ ...RESULT, ...changes });
+const createResult = (changes: Partial<TextResult>): TextResult => ({ ...RESULT, ...changes });
+const ORDINARY_RESULT: OrdinaryResult = {
+  id: -1,
+  kind: 'ordinary',
+  part: 'communion-preparation',
+  rank: 12,
+  excerpt: RESULT.excerpt,
+  occurrence: { date: '2027-01-01', massNumber: 2, role: 'ordinary' },
+};
 const createOccurrence = (role: MassOccurrence['role']): MassOccurrence => ({
   date: '2027-01-01',
   massNumber: 1,
@@ -43,8 +52,7 @@ const createReady = (count: number | null, options: { hasMore?: boolean; isSearc
   }) satisfies SearchState;
 
 describe('nameSection', () => {
-  const name = (section: string, file: SearchResult['file'] = 'Sancti/01-01') =>
-    nameSection({ file, section });
+  const name = (section: string, file: TextResult['file'] = 'Sancti/01-01') => nameSection({ file, section });
 
   it.each([
     ['Introitus', 'Introït'],
@@ -180,8 +188,18 @@ describe('describeResult', () => {
     expect(nameRole('ordinary')).toBeNull();
   });
 
-  it('ne dit pas « aucune messe » d’une prière de l’ordinaire', () => {
-    const explain = (file: SearchResult['file']) =>
+  it('nomme la partie d’une prière de l’ordinaire, qui n’a pas de titre à elle', () => {
+    expect(describeResult(ORDINARY_RESULT)).toEqual({
+      title: [],
+      part: { text: 'Préparation à la communion', language: 'fr' },
+      roleWord: 'ordinaire',
+      excerpt: RESULT.excerpt,
+      closedReason: null,
+    });
+  });
+
+  it('ne dit pas « aucune messe » d’une prière commune', () => {
+    const explain = (file: TextResult['file']) =>
       describeResult(createResult({ file, occurrence: null })).closedReason;
     expect(explain('Sancti/01-01')).toBe('Aucune messe dans l’année qui vient.');
     expect(explain('Ordo/Prefationes')).toBe('Aucune messe dans l’année qui vient.');
@@ -189,10 +207,30 @@ describe('describeResult', () => {
   });
 });
 
+describe('describeMassLink', () => {
+  it('ouvre la messe du jour trouvé, et l’ordinaire à sa ligne', () => {
+    expect(describeMassLink(RESULT)).toEqual({ date: '2027-01-01', messe: '2' });
+    expect(describeMassLink(ORDINARY_RESULT)).toEqual({
+      ...{ date: '2027-01-01', messe: '2', partie: 'communion-preparation', ligne: '12' },
+    });
+  });
+
+  it('n’ouvre rien sans messe', () => {
+    expect(describeMassLink(createResult({ occurrence: null }))).toBeNull();
+  });
+});
+
 describe('describeSpokenResult', () => {
   it('lit le titre, la partie, le jour en entier et l’extrait', () => {
     expect(describeSpokenResult(RESULT, ['Collecte', 'Blanc'])).toBe(
       'Titulus. Collecte, Blanc. Vendredi 1er janvier 2027. ante verbum',
+    );
+  });
+
+  it('lit la partie d’une prière de l’ordinaire en premier', () => {
+    const { part, roleWord } = describeResult(ORDINARY_RESULT);
+    expect(describeSpokenResult(ORDINARY_RESULT, [part?.text ?? '', roleWord ?? ''])).toBe(
+      'Préparation à la communion, ordinaire. Vendredi 1er janvier 2027. ante verbum',
     );
   });
 

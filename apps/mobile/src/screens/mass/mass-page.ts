@@ -105,7 +105,7 @@ function createMissingGradualBlock({ key, title }: MassPart): MassPageBlock {
 }
 
 /** Rang du texte d'où vient un bloc (`canon-12`, `canon-12-nature`) ; -1 pour un titre ou une omission. */
-const readRank = ({ id, partId }: ReadingBlock): number =>
+export const readRank = ({ id, partId }: ReadingBlock): number =>
   Number(/^-(\d+)(?:-(?:nature|voices))?$/.exec(id.slice(partId.length))?.[1] ?? -1);
 
 /** Place, parmi les blocs montrés, du texte de rang `rank`, ou de ce qui le suit s'il est masqué. */
