@@ -161,41 +161,41 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/content-schema` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/text-markup` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
-| `expo` | `~58.1.1` | 58.1.1 | MIT |
+| `expo` | `~58.1.5` | 58.1.5 | MIT |
 | `expo-asset` | `~58.0.21` | 58.0.21 | MIT |
 | `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
 | `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
 | `expo-keep-awake` | `~58.0.4` | 58.0.4 | MIT |
-| `expo-linking` | `~58.0.17` | 58.0.17 | MIT |
-| `expo-router` | `~58.0.34` | 58.0.34 | MIT |
-| `expo-splash-screen` | `~58.0.15` | 58.0.15 | MIT |
+| `expo-linking` | `~58.0.18` | 58.0.18 | MIT |
+| `expo-router` | `~58.1.2` | 58.1.2 | MIT |
+| `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |
-| `expo-status-bar` | `~58.0.5` | 58.0.5 | MIT |
+| `expo-status-bar` | `~58.0.6` | 58.0.6 | MIT |
 | `expo-system-ui` | `~58.0.7` | 58.0.7 | MIT |
 | `react` | `19.3.0` | 19.3.0 | MIT |
 | `react-dom` | `19.3.0` | 19.3.0 | MIT |
-| `react-native` | `0.88.1` | 0.88.1 | MIT |
+| `react-native` | `0.88.2` | 0.88.2 | MIT |
 | `react-native-gesture-handler` | `~3.3.0` | 3.3.0 | MIT |
 | `react-native-reanimated` | `4.7.1` | 4.7.1 | MIT |
 | `react-native-safe-area-context` | `~5.11.1` | 5.11.1 | MIT |
-| `react-native-screens` | `~4.30.1` | 4.30.1 | MIT |
+| `react-native-screens` | `~4.31.0` | 4.31.0 | MIT |
 | `react-native-svg` | `15.16.0` | 15.16.0 | MIT |
-| `react-native-worklets` | `0.13.0` | 0.13.0 | MIT |
+| `react-native-worklets` | `0.13.3` | 0.13.3 | MIT |
 
 ### `@vigilia/mobile` : outils de développement
 
 | Paquet | Plage déclarée | Version installée | Licence |
 |---|---|---|---|
-| `@react-native/jest-preset` | `0.88.1` | 0.88.1 | MIT |
+| `@react-native/jest-preset` | `0.88.2` | 0.88.2 | MIT |
 | `@testing-library/react-native` | `^14.1.1` | 14.1.1 | MIT |
 | `@types/jest` | `^30.0.0` | 30.0.0 | MIT |
 | `@types/react` | `~19.3.0` | 19.3.3 | MIT |
 | `eslint` | `^9.39.5` | 9.39.5 | MIT |
 | `eslint-config-expo` | `~58.0.4` | 58.0.4 | MIT |
 | `jest` | `^30.5.2` | 30.5.2 | MIT |
-| `jest-expo` | `58.0.16` | 58.0.16 | MIT |
+| `jest-expo` | `58.0.18` | 58.0.18 | MIT |
 | `test-renderer` | `1.3.0` | 1.3.0 | MIT |
 | `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
 

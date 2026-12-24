@@ -264,7 +264,7 @@ jobs:
             liturgy-oracle-${{ runner.os }}-${{ runner.arch }}-
 
       # Rien à recalculer si le manifeste restauré a la même clé de cache. Sans cache, avant l'ordinaire :
-      # 4 à 5 min (passages des 10 et 11 décembre 2026) ; avec lui, pas encore mesuré.
+      # 4 à 5 min (passages des 10 et 11 décembre 2026) ; avec lui, 217 s (24 décembre 2026).
       - name: Calcule l'oracle 2020-2050 (office, messe, propres, ordinaire)
         run: |
           perl -e 'print "Perl $^V\n"'

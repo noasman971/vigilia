@@ -636,14 +636,15 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Oracle avec `--ordinary`** : 21 min à 6 processus sur un poste partagé. Le manifeste ne s'écrit qu'à la fin d'un
   lancement : sur un poste chargé, lancer par lots d'années avec les mêmes options, puis la commande entière (tout vient
   du cache).
+- **Relever Expo** : `npx expo install --fix` échoue si `jest-expo` et `@react-native/jest-preset` ne suivent pas React Native ; il
+  laisse aussi un second React Native (`npm ls react-native`) et reformate `app.json`. Aligner les deux, ôter du lockfile les
+  entrées de React Native et de Metro, `npm install`, puis `npx expo-doctor` et un essai dans Expo Go.
 - **`Redirect` d'Expo Router** empile une seconde copie des onglets ; `router.push` empile deux fois le même écran sur un
   double appui. Employer `router.dismissTo` et `router.navigate`.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
 ## Dette connue
 
-- Neuf paquets d'Expo en retard d'une version corrective (`npx expo-doctor`, 23 décembre 2026) : PR à part, avec un nouvel
-  essai à l'écran.
 - Traits sans graduel : `missa/Sancti/01-27` et `01-31` `[Tractus]` (même lacune chez DO). L'app le dit
   (`src/screens/mass/lone-tracts.ts`) ; un test avec la base échoue quand la lacune est comblée : ôter alors le fichier de
   la liste. Texte à fournir par le propriétaire (`docs/fidelite.md`, « Ce que cela ne prouve pas »).

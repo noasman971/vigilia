@@ -82,9 +82,9 @@ La spécification demande Vitest, React Native Testing Library et Maestro. **Jes
   dans le job « Contenu ».
 - **Ce que Jest ne voit pas** : mise en page, polices, fluidité, voix du lecteur d'écran, modules natifs. À
   juger sur un appareil.
-- **Versions fixées.** `jest-expo` 58.0.16, `@react-native/jest-preset` 0.88.1 et `test-renderer` 1.3.0,
-  exactement. `jest-expo` 58.0.18 demande le préréglage de React Native 0.88.2 : npm refuse l'ensemble. Les
-  relever avec React Native, jamais seules.
+- **Versions fixées.** `jest-expo` 58.0.18, `@react-native/jest-preset` 0.88.2 et `test-renderer` 1.3.0,
+  exactement. `jest-expo` demande le préréglage de la même version que React Native : sinon npm refuse l'ensemble. Les
+  relever avec React Native, jamais seules (fait le 24 décembre 2026).
 - **Audit.** `expo-router` déclare React Native Testing Library en dépendance facultative. npm ne range donc plus
   Jest parmi les seuls outils : `npm audit --omit=dev` le compte aussi. Aujourd'hui, aucune alerte « high » ; une
   alerte de Jest pourrait un jour faire échouer « Qualité » sans toucher l'app.
