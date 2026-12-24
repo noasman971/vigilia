@@ -21,11 +21,15 @@ import {
   type HourItem,
 } from '@vigilia/liturgy-engine';
 import { readCallToken } from '../../liturgy-engine/src/mass/ordinary/ordinary-script.ts';
-import { expandPrayer } from '../../liturgy-engine/src/office/prayers/expand-prayer.ts';
+import { expandPrayer, splitHourText } from '../../liturgy-engine/src/office/prayers/expand-prayer.ts';
 import type { PrayerContext, PrayerOffice } from '../../liturgy-engine/src/office/prayers/prayer-context.ts';
 import { cutPsalm, readPsalmFile } from '../../liturgy-engine/src/office/psalms/psalm-lines.ts';
 import { parsePsalmList } from '../../liturgy-engine/src/office/psalms/psalm-reference.ts';
-import { readPsalm, type PsalmReading } from '../../liturgy-engine/src/office/psalms/read-psalm.ts';
+import {
+  readPsalm,
+  type PsalmPiece,
+  type PsalmReading,
+} from '../../liturgy-engine/src/office/psalms/read-psalm.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {
@@ -231,8 +235,7 @@ describe('références du psautier de la semaine', () => {
     let count = 0;
     for (const { file, section, content } of rows) {
       for (const list of listAntiphonReferences(String(content))) {
-        // Virgule ou point-virgule de fin (`Tempora/Pent02-5 [Ant Matutinum]`) : DO n'en fait rien.
-        const parsed = parsePsalmList(list.replace(/[;,]\s*$/u, ''));
+        const parsed = parsePsalmList(list);
         expect(parsed, `${String(file)} [${String(section)}] ${list}`).not.toBeNull();
         for (const reference of parsed!) {
           count++;
@@ -241,6 +244,15 @@ describe('références du psautier de la semaine', () => {
       }
     }
     expect(count).toBeGreaterThan(1500);
+  });
+
+  test('Sacré-Cœur, Matines : « ;;46; » se lit, le psaume 46 est dit', () => {
+    const lists = listAntiphonReferences(readRaw('Tempora/Pent02-5', 'Ant Matutinum'));
+    expect(lists).toContain('46;');
+    const parsed = lists.map((list) => parsePsalmList(list));
+    expect(parsed).toHaveLength(9);
+    expect(parsed).not.toContain(null);
+    expect(parsed).toContainEqual([{ number: 46, from: null, to: null }]);
   });
 });
 
@@ -273,6 +285,15 @@ describe('prières appelées', () => {
     }
   });
 
+  test('&teDeum : l’hymne de la base, sans la ligne de titre de DO (lot L13)', () => {
+    const [hymn, ...others] = expandPrayer(createFeria(), '&teDeum');
+    expect(others).toEqual([]);
+    expect(hymn).toMatchObject({
+      kind: 'text',
+      text: readRaw('Psalterium/Common/Prayers', 'Te Deum').trimEnd(),
+    });
+  });
+
   test('chaque appel des six gabarits de 1960 se développe', () => {
     const templates = ['Matutinum', 'Laudes', 'Prima', 'Minor', 'Vespera', 'Completorium'];
     const context = createFeria();
@@ -286,6 +307,53 @@ describe('prières appelées', () => {
     );
     expect(tokens.size).toBeGreaterThan(15);
     for (const token of tokens) expect(listAbsences(expandPrayer(context, token)), token).toEqual([]);
+  });
+});
+
+describe('texte de l’heure : antienne juste avant un psaume', () => {
+  const origin = { token: null, parentheses: 'rubric', sources: [] } as const;
+  const countMarks = (text: string) => text.split('/:‡:/').length - 1;
+
+  test('psaumes 1 à 150 : l’antienne faite des premiers mots porte la marque, et le psaume aussi', () => {
+    const context = createFeria();
+    for (let number = 1; number <= 150; number++) {
+      const [first = ''] =
+        readRaw(`Psalterium/Psalmorum/Psalm${number}`, '__preamble').match(/^\d+:\d+.*$/mu) ?? [];
+      const words = first.split(' ').slice(1, 4).join(' ');
+      const [antiphon, psalm] = splitHourText(context, `Ant. ${words}\n&psalm(${number})`, origin);
+      expect(antiphon, String(number)).toMatchObject({ text: `Ant. ${words} /:‡:/` });
+      expect(countMarks((psalm as PsalmPiece).text), String(number)).toBe(1);
+    }
+  });
+
+  test('Petit Office et autres textes entiers : aucune de leurs antiennes n’est reprise', () => {
+    const rows = database.rows.all(
+      "SELECT content FROM texts WHERE domain = 'horas' AND language = 'la' AND content LIKE '%&psalm%'",
+    );
+    const context = createFeria();
+    let count = 0;
+    for (const { content } of rows) {
+      const lines = String(content).split('\n');
+      for (const [index, line] of lines.entries()) {
+        const before = lines[index - 1] ?? '';
+        if (!line.startsWith('&psalm') || !before.startsWith('Ant. ')) continue;
+        count++;
+        const [antiphon] = splitHourText(context, `${before}\n${line}`, origin);
+        expect(antiphon, line).toMatchObject({ text: before.trim() });
+      }
+    }
+    expect(count).toBeGreaterThan(20);
+  });
+});
+
+describe('Semaine sainte : l’écart avec DO sur « Allelúja » (CR n. 195) est sans effet', () => {
+  test('aucun texte propre de ces jours n’a le mot', () => {
+    const rows = database.rows.all(
+      "SELECT file, section, content FROM texts WHERE domain = 'horas' AND language = 'la' AND file GLOB 'Tempora/Quad6*'",
+    );
+    expect(rows.length).toBeGreaterThan(100);
+    const found = rows.filter(({ content }) => /allel[uú][ij]a/iu.test(String(content)));
+    expect(found.map(({ file, section }) => `${String(file)} [${String(section)}]`)).toEqual([]);
   });
 });
 

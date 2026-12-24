@@ -1,8 +1,8 @@
 // Ce que le temps change aux prières (lot L5), sans base : bornes de chaque question.
 import { describe, expect, it } from 'vitest';
 import {
+  findAlleluiaOmission,
   isAlleluiaAdded,
-  isAlleluiaOmitted,
   isInvitatoryGloriaOmitted,
   isLausTibiSaid,
   isPsalmGloriaOmitted,
@@ -27,7 +27,7 @@ describe('Vêpres de la veille de la Septuagésime', () => {
     expect(isVespersBeforeSeptuagesima(officeOf(first))).toBe(true);
     expect(isVespersBeforeSeptuagesima(officeOf(second))).toBe(true);
     expect(isLausTibiSaid(officeOf(first))).toBe(false);
-    expect(isAlleluiaOmitted(officeOf(first))).toBe(false);
+    expect(findAlleluiaOmission(officeOf(first))).toBe('none');
   });
 
   it.each<[string, TestPrayerOffice]>([
@@ -50,23 +50,28 @@ describe('Vêpres de la veille de la Septuagésime', () => {
 
 describe('« Allelúja » selon la semaine', () => {
   it.each([
-    ['Epi6', false],
-    ['Quadp1', true],
-    ['Quadp3', true],
-    ['Quad1', true],
-    ['Quad6', true],
-    ['Pasc0', false],
-    ['Pent01', false],
-    ['Adv1', false],
-  ])('%s : « Laus tibi » %s', (week, expected) => {
-    expect(isLausTibiSaid(officeOf({ week }))).toBe(expected);
-    expect(isAlleluiaOmitted(officeOf({ week }))).toBe(expected);
+    ['Epi6', false, 'none'],
+    ['Quadp1', true, 'every-text'],
+    ['Quadp3', true, 'every-text'],
+    ['Quad1', true, 'every-text'],
+    ['Quad5', true, 'every-text'],
+    ['Quad6', true, 'antiphons'],
+    ['Pasc0', false, 'none'],
+    ['Pent01', false, 'none'],
+    ['Adv1', false, 'none'],
+  ])('%s : « Laus tibi » %s ; ôté : %s', (week, isLausTibi, omission) => {
+    expect(isLausTibiSaid(officeOf({ week }))).toBe(isLausTibi);
+    expect(findAlleluiaOmission(officeOf({ week }))).toBe(omission);
   });
 
-  it('Samedi saint : rien n’est ôté ; Ires Vêpres des Rameaux : ôté', () => {
-    expect(isAlleluiaOmitted(officeOf({ week: 'Quad6', dayOfWeek: 6, side: 2 }))).toBe(false);
-    expect(isAlleluiaOmitted(officeOf({ week: 'Quad6', dayOfWeek: 6, side: 1 }))).toBe(true);
-    expect(isAlleluiaOmitted(officeOf({ week: 'Quad5', dayOfWeek: 6, side: 2 }))).toBe(true);
+  it.each<[string, TestPrayerOffice, string]>([
+    ['samedi de la Passion', { week: 'Quad5', dayOfWeek: 6, side: 2 }, 'every-text'],
+    ['Ires Vêpres des Rameaux', { week: 'Quad6', dayOfWeek: 6, side: 1 }, 'antiphons'],
+    ['Rameaux', { week: 'Quad6', dayOfWeek: 0, side: 2 }, 'antiphons'],
+    ['Vendredi saint', { week: 'Quad6', dayOfWeek: 5, side: 3 }, 'antiphons'],
+    ['Samedi saint', { week: 'Quad6', dayOfWeek: 6, side: 2 }, 'none'],
+  ])('Semaine sainte (CR n. 195), %s', (_name, office, omission) => {
+    expect(findAlleluiaOmission(officeOf(office))).toBe(omission);
   });
 
   it('ajouté au temps pascal, jusqu’à l’octave de la Pentecôte ; pas au Petit Office', () => {

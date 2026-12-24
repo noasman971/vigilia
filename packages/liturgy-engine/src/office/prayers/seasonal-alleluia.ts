@@ -1,6 +1,6 @@
 /**
  * « Allelúja » selon le jour (`docs/office.md`, section 4.3) : ajouté au temps pascal, ôté de la Septuagésime au
- * Samedi saint. Chaque changement est noté dans l'explication ; un texte que rien ne change ne note rien.
+ * Vendredi saint. Chaque changement est noté dans l'explication ; un texte que rien ne change ne note rien.
  *
  * Deux temps, dans l'ordre de DO : `addPaschalAlleluia…` et `finishShortResponsory` quand l'antienne, le verset ou
  * le répons est choisi ; `settleAlleluias` à la fin, sur tout texte rendu, après la marque de reprise du psaume.
@@ -10,9 +10,10 @@ import {
   addAlleluiaToVersicle,
   ensureSingleAlleluia,
   removeAlleluias,
+  removeAntiphonAlleluias,
   resolveInlineAlleluias,
 } from './alleluia.ts';
-import { isAlleluiaAdded, isAlleluiaOmitted, type PrayerContext } from './prayer-context.ts';
+import { findAlleluiaOmission, isAlleluiaAdded, type PrayerContext } from './prayer-context.ts';
 import { notePsalmodyRule, type PsalmodyRuleId } from './prayer-rules.ts';
 import { readAlleluiaWord } from './prayer-texts.ts';
 
@@ -68,14 +69,17 @@ export function finishShortResponsory(context: PrayerContext, lines: readonly st
 }
 
 /**
- * Texte rendu : « (Allelúja.) » dit au temps pascal seulement, et tout « Allelúja » ôté de la Septuagésime au
- * Samedi saint (CR n. 195). À appliquer en dernier.
+ * Texte rendu : « (Allelúja.) » dit au temps pascal seulement, et « Allelúja » ôté de la Septuagésime au Vendredi
+ * saint (CR n. 195) ; pendant la Semaine sainte, des antiennes seules (`findAlleluiaOmission`). À appliquer en
+ * dernier.
  * @param context Contexte de l'heure.
- * @param text Texte rendu.
+ * @param text Texte rendu ; une antienne y a son « Ant. », qui la distingue des autres lignes.
  */
 export function settleAlleluias(context: PrayerContext, text: string): string {
   const { office } = context;
   const settled = resolveInlineAlleluias(text, office.week.startsWith('Pasc'));
-  if (!isAlleluiaOmitted(office)) return settled;
-  return noteChange(context, settled, removeAlleluias(settled), 'psalmody.alleluia-omitted');
+  const omission = findAlleluiaOmission(office);
+  if (omission === 'none') return settled;
+  const after = omission === 'antiphons' ? removeAntiphonAlleluias(settled) : removeAlleluias(settled);
+  return noteChange(context, settled, after, 'psalmody.alleluia-omitted');
 }

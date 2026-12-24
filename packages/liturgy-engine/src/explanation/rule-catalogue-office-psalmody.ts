@@ -85,7 +85,7 @@ export const PSALMODY_RULES = {
     decisionIds: [],
   },
   'psalmody.alleluia-omitted': {
-    summary: 'De la Septuagésime au Samedi saint : « alleluia » ôté des antiennes.',
+    summary: 'De la Septuagésime au Vendredi saint : « alleluia » ôté des antiennes.',
     citations: cr('195'),
     doSource: [lines('horas/webdia.pl', 'l. 683-684'), lines(LANGUAGE_TOOLS, 'l. 38-51')],
     isDoOnly: false,

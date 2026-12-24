@@ -38,7 +38,18 @@ describe('liste de références', () => {
 
   it('un seul élément illisible refuse la liste : rien n’est omis sans bruit', () => {
     expect(parsePsalmList("23,18(2-'7b'),[46]")).toBeNull();
-    expect(parsePsalmList('109,')).toBeNull();
+    expect(parsePsalmList('109;;110')).toBeNull();
+    expect(parsePsalmList(';109')).toBeNull();
+  });
+
+  it('séparateur de fin sans effet, comme `split` de Perl (« 46; », Matines du Sacré-Cœur)', () => {
+    expect(parsePsalmList('46;')).toEqual([whole(46)]);
+    expect(parsePsalmList('46;47;;')).toEqual([whole(46), whole(47)]);
+    expect(parsePsalmList('53,')).toEqual([whole(53)]);
+  });
+
+  it.each(['', ';', ','])('liste vide « %s » : refusée, pas une liste sans psaume', (list) => {
+    expect(parsePsalmList(list)).toBeNull();
   });
 });
 

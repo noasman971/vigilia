@@ -116,7 +116,8 @@ Porté pour l'office (phase 5, lot L5 ; règles dans `docs/office.md`, sections 
   des cantiques, marque « /:‡:/ » là où finit l'antienne reprise (CR n. 198), doxologie (`readPsalm`). Le texte est
   celui de la base, lettres et flexes comprises ;
 - `src/office/prayers/` : « Allelúja » ajouté ou ôté selon le temps, *Glória Patri* et ses exceptions, appels « $… »
-  et « &… » développés à leur place (`expandPrayer`). Contexte : `PrayerContext`, une part de `HourContext`.
+  et « &… » développés à leur place (`expandPrayer` ; `splitHourText` pour un texte entier, antiennes comprises).
+  Contexte : `PrayerContext`, une part de `HourContext`.
 
 Pas encore exportés par `src/index.ts` : les lots de l'office les importent par chemin relatif.
 

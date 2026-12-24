@@ -236,8 +236,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   renvoi gardé non résolu parmi ceux que lit l'office.
 - **L5.** `readPsalm(reference, context, { antiphon, hasDoxology })` : versets, lettres, « ‡ », cantiques ; rend le
   psaume et sa doxologie, un morceau, une omission notée, ou rien (*Benedícite*). `expandPrayer(context, token)` :
-  prières `$…` et `&…`. `seasonal-alleluia.ts` : « Allelúja » ajouté ou ôté. Contexte : `PrayerContext`, une part de
-  `HourContext`. Preuve : psaumes d'un mois entier égaux à DO ; 31 janvier 2026, Vêpres et Complies.
+  prières `$…` et `&…`. `splitHourText(context, text, origin)` : un texte entier, ses appels développés à leur place ;
+  l'antienne de la ligne juste avant un psaume lui est passée. `seasonal-alleluia.ts` : « Allelúja » ajouté ou ôté.
+  Contexte : `PrayerContext`, une part de `HourContext`. Preuve : psaumes d'un mois entier égaux à DO ; 31 janvier 2026,
+  Vêpres et Complies.
 - **L6.** `computeHourOffice(date, hour, data, settings): HourOffice` : demain vu de la veille, aujourd'hui vu à
   Vêpres, branches C1 à C7, explication. Remplit `ruleLines` depuis `CalendarData` : `exCommune` d'après la ligne de
   [Rank], `commune` dans les deux cas, `commemoration` et `scripture` s'il y en a. Preuve : `winner`, `side`, `rank`,

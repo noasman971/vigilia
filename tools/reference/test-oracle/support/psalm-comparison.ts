@@ -16,17 +16,14 @@ import {
   type OfficeSide,
 } from '@vigilia/liturgy-engine';
 import { readCallToken } from '../../../../packages/liturgy-engine/src/mass/ordinary/ordinary-script.ts';
-import { expandPrayer } from '../../../../packages/liturgy-engine/src/office/prayers/expand-prayer.ts';
+import { splitHourText } from '../../../../packages/liturgy-engine/src/office/prayers/expand-prayer.ts';
 import {
   readPrayerCall,
   type PrayerCircumstances,
 } from '../../../../packages/liturgy-engine/src/office/prayers/prayer-calls.ts';
 import type { PrayerContext } from '../../../../packages/liturgy-engine/src/office/prayers/prayer-context.ts';
 import { settleAlleluias } from '../../../../packages/liturgy-engine/src/office/prayers/seasonal-alleluia.ts';
-import {
-  parsePsalmCall,
-  type PsalmCall,
-} from '../../../../packages/liturgy-engine/src/office/psalms/psalm-reference.ts';
+import { parsePsalmCall } from '../../../../packages/liturgy-engine/src/office/psalms/psalm-reference.ts';
 import {
   readPsalm,
   type PsalmPiece,
@@ -122,7 +119,7 @@ export function describePsalm({ psalm, doxology }: PsalmReading): string {
 }
 
 /** Antienne dite à la ligne juste avant un psaume, ou `null` (`resolve_refs`, `ho` l. 89-140). */
-export function findAntiphon(lines: readonly string[], index: number): string | null {
+function findAntiphon(lines: readonly string[], index: number): string | null {
   return /^\s*Ant\. (.*)$/u.exec(lines[index - 1] ?? '')?.[1] ?? null;
 }
 
@@ -135,11 +132,6 @@ export const collapse = (text: string): string =>
     .replace(/[^\S\n]+/gu, ' ')
     .replace(/\s*\n\s*/gu, '\n')
     .trim();
-
-/** Psaume lu pour un appel du script, avec l'antienne de la ligne d'avant. */
-export function readScriptPsalm(context: PrayerContext, call: PsalmCall, antiphon: string | null) {
-  return readPsalm(call.reference, context, { antiphon, hasDoxology: call.hasDoxology });
-}
 
 /** Résultat d'un appel : texte de DO, texte du moteur, et ce qui les situe. */
 export type CallComparison = {
@@ -162,7 +154,7 @@ function describeCall(
     const engine = value.kind === 'text' ? value.text : `<${value.kind}>`;
     return { engine, isPsalm: false, resumesAntiphon: false };
   }
-  const reading = readScriptPsalm(context, call, antiphon);
+  const reading = readPsalm(call.reference, context, { antiphon, hasDoxology: call.hasDoxology });
   if ('kind' in reading) return { engine: '<absence>', isPsalm: true, resumesAntiphon: false };
   return { engine: describePsalm(reading), isPsalm: true, resumesAntiphon: reading.psalm.resumesAntiphon };
 }
@@ -205,13 +197,17 @@ export function compareCalls(hour: OracleHour, section: OracleHourSection, base:
 /** Morceau rendu, sous la forme que DO affiche. */
 function displayItem(item: HourItem): string {
   if (item.kind === 'psalm') return describePsalm({ psalm: item as PsalmPiece, doxology: null });
-  if (item.kind === 'text') return item.text;
+  if (item.kind === 'text') return addFinalDots(item.text);
   if (item.kind === 'omission') return (item as { notice?: string | null }).notice ?? '';
   return `<absence ${item.file}>`;
 }
 
-/** Point final que DO ajoute, à l'affichage, à une antienne qui n'en a pas (`ho` l. 132). */
-const addFinalDot = (line: string): string => line.replace(/^\s*Ant\..*[\p{L}\p{N}_]$/u, (ant) => `${ant}.`);
+/** Point final que DO ajoute, à l'affichage, à une antienne qui n'en a pas (`ho` l. 139), avant ou sans la marque. */
+const addFinalDots = (text: string): string =>
+  text.replace(
+    /^(\s*Ant\..*[\p{L}\p{N}_])( \/:‡:\/)?$/gmu,
+    (_line, ant: string, mark = '') => `${ant}.${mark}`,
+  );
 
 /** Marques de mise en page, blancs, rang des psaumes : ce que l'affichage de DO change sans toucher au texte. */
 const removeLayout = (text: string): string =>
@@ -226,36 +222,18 @@ const removeLayout = (text: string): string =>
     .replace(/[\s_~{}]+/gu, '');
 
 /**
- * Section entière : ce que DO affiche, et le script développé par le moteur, sans mise en page. La première ligne
+ * Section entière : ce que DO affiche, et le script développé par `splitHourText`, sans mise en page. La première ligne
  * affichée, l'étiquette et son renseignement (« Psalmi {ex Psalterio…} »), n'est pas dans le script : elle est ôtée.
  * @returns `null` si la section a un appel d'un autre lot, ou n'affiche rien.
  */
 export function compareSection(hour: OracleHour, section: OracleHourSection, base: OfficeBase) {
-  const lines = (section.script ?? '').split('\n');
-  const tokens = lines.map(readCallToken);
+  const script = section.script ?? '';
+  const tokens = script.split('\n').map(readCallToken);
   if (section.display === null || tokens.some((token) => token !== null && isForAnotherLot(token)))
     return null;
   const context = createOracleContext(hour, base);
-  const circumstances = readCircumstances(section);
-  const rendered = lines.map((line, index) => {
-    const token = tokens[index]!;
-    const nextCall = parsePsalmCall(tokens[index + 1] ?? '');
-    if (token === null) {
-      const said = addFinalDot(line);
-      if (nextCall === null) return said;
-      const reading = readScriptPsalm(context, nextCall, findAntiphon(lines, index + 1));
-      return !('kind' in reading) && reading.psalm.resumesAntiphon ? `${said} ‡` : said;
-    }
-    const call = parsePsalmCall(token);
-    if (call === null) return expandPrayer(context, token, circumstances).map(displayItem).join('\n');
-    const reading = readScriptPsalm(context, call, findAntiphon(lines, index));
-    if ('kind' in reading) return '<absence>';
-    const { psalm, doxology } = reading;
-    return [
-      describePsalm({ psalm, doxology: null }),
-      ...(doxology === null ? [] : [displayItem(doxology)]),
-    ].join('\n');
-  });
+  const origin = { token: null, parentheses: 'rubric', sources: [] } as const;
+  const rendered = splitHourText(context, script, origin, readCircumstances(section)).map(displayItem);
   return {
     reference: removeLayout(section.label === '' ? section.display : section.display.replace(/^.*\n?/u, '')),
     engine: removeLayout(settleAlleluias(context, rendered.join('\n'))),

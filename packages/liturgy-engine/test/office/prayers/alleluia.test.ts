@@ -7,6 +7,7 @@ import {
   ensureDoubleAlleluia,
   ensureSingleAlleluia,
   removeAlleluias,
+  removeAntiphonAlleluias,
   resolveInlineAlleluias,
 } from '../../../src/office/prayers/alleluia.ts';
 import {
@@ -93,6 +94,14 @@ describe('« Allelúja » ôté', () => {
     expect(removeAlleluias('Antiphona ficta.')).toBe('Antiphona ficta.');
   });
 
+  it('des antiennes seules : lignes « Ant. … »', () => {
+    expect(
+      removeAntiphonAlleluias(
+        'R. Responsum, allelúja.\n\nAnt. Prima, allelúja.\nAnt. Altera, allelúja.\nV. Allelúja.',
+      ),
+    ).toBe('R. Responsum, allelúja.\n\nAnt. Prima.\nAnt. Altera.\nV. Allelúja.');
+  });
+
   it('entre parenthèses : dit au temps pascal, ôté sinon', () => {
     const text = 'Antiphona ficta. (Allelúja.)';
     expect(resolveInlineAlleluias(text, true)).toBe('Antiphona ficta.  Allelúja. ');
@@ -136,11 +145,25 @@ describe('selon le jour, règle notée', () => {
     expect([...listNotedRules(paschal), ...listNotedRules(ordinary)]).toEqual([]);
   });
 
-  it('de la Septuagésime au Samedi saint : tout est ôté', () => {
+  it('de la Septuagésime au samedi de la Passion : tout est ôté', () => {
     const lent = createPrayerContext({ week: 'Quad2' });
-    expect(settleAlleluias(lent, 'Antiphona, allelúja.')).toBe('Antiphona.');
+    expect(settleAlleluias(lent, 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.')).toBe(
+      'Ant. Antiphona.\nR. Responsum.',
+    );
     expect(listNotedRules(lent)).toEqual(['psalmody.alleluia-omitted']);
     expect(settleAlleluias(PASCHAL, 'Antiphona. (Allelúja.)')).toBe('Antiphona.  Allelúja. ');
+  });
+
+  // Écart avec DO, qui n'ôte rien pendant la Semaine sainte : CR n. 195, explicite pour les antiennes.
+  it('Semaine sainte : ôté des antiennes seules ; Samedi saint : rien', () => {
+    const text = 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.';
+    const holyWeek = createPrayerContext({ week: 'Quad6', dayOfWeek: 1 });
+    expect(settleAlleluias(holyWeek, 'R. Responsum, allelúja.')).toBe('R. Responsum, allelúja.');
+    expect(listNotedRules(holyWeek)).toEqual([]);
+    expect(settleAlleluias(holyWeek, text)).toBe('Ant. Antiphona.\nR. Responsum, allelúja.');
+    expect(listNotedRules(holyWeek)).toEqual(['psalmody.alleluia-omitted']);
+    const holySaturday = createPrayerContext({ week: 'Quad6', dayOfWeek: 6 });
+    expect(settleAlleluias(holySaturday, text)).toBe(text);
   });
 
   it('mot absent de la base : rien n’est ajouté', () => {

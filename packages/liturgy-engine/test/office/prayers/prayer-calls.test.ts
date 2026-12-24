@@ -160,6 +160,7 @@ describe('autres appels', () => {
   it('fonctions qui rendent une section, et Divinum auxilium', () => {
     expect(textOf(context, '&Domine_labia')).toBe('V. Labia ficta.');
     expect(textOf(context, '&Deus_in_adjutorium')).toBe('V. Adjutorium fictum.');
+    // Sans la ligne « !Te Deum » que DO ajoute : le titre revient au bloc des Matines (lot L13).
     expect(textOf(context, '&teDeum')).toBe('v. Laus longa ficta.');
     expect(textOf(context, '&Divinum_auxilium')).toBe('V. Auxilium fictum.\nR. Fiat.');
   });
@@ -208,6 +209,43 @@ describe('autres appels', () => {
       { text: 'Secundus.', token: null },
     ]);
     expect(splitHourText(context, '\n \n', origin)).toEqual([]);
+  });
+
+  describe('antienne juste avant un psaume (`resolve_refs`)', () => {
+    const origin = { token: null, parentheses: 'rubric', sources: [] } as const;
+    const split = (text: string, prayers: PrayerContext = context) =>
+      splitHourText(prayers, text, origin).map((item) => ('text' in item ? item.text : item.kind));
+    const [PLAIN, MARKED] = ['8:1 Primus * versus.', '8:1 Primus * /:‡:/ versus.'];
+
+    it('le psaume la reprend : la marque dans le verset et au bout de l’antienne', () => {
+      expect(split('Ante.\nAnt. Primus.\n&psalm(8,1)\n\nAnt. Primus.')).toEqual([
+        'Ante.\nAnt. Primus. /:‡:/',
+        MARKED,
+        'Ant. Primus.',
+      ]);
+      // Espaces du bord et casse de « Ant. » : admises par DO.
+      expect(split(' ant. Primus. \n&psalm(8,1)')).toEqual([' ant. Primus. /:‡:/', MARKED]);
+    });
+
+    it.each([
+      ['autre début', 'Ant. Secundus.'],
+      ['ligne vide entre les deux', 'Ant. Primus.\n'],
+      ['ligne qui n’est pas une antienne', 'v. Primus.'],
+    ])('%s : aucune marque', (_name, before) => {
+      expect(split(`${before}\n&psalm(8,1)`)).toEqual([before.trimEnd(), PLAIN]);
+    });
+
+    it('second psaume d’une même antienne : pas de marque', () => {
+      expect(split('Ant. Primus.\n&psalm(8,1)\n&psalm(8,1)')).toEqual(['Ant. Primus. /:‡:/', MARKED, PLAIN]);
+    });
+
+    it('dans une prière appelée aussi', () => {
+      const nested = createPrayerContext({}, [
+        ...texts,
+        prayer('Cum antiphona', 'Ant. Primus.\n&psalm(8,1)'),
+      ]);
+      expect(split('$Cum antiphona', nested)).toEqual(['Ant. Primus. /:‡:/', MARKED]);
+    });
   });
 
   it('les sources du lecteur de l’heure ne bougent pas', () => {

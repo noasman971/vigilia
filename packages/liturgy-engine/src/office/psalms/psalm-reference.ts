@@ -52,11 +52,17 @@ export function parsePsalmReference(text: string): PsalmReference | null {
  * Références d'une liste, dans l'ordre : « 26(1-6), 26(7-14), 27 » (petites heures) ou « 109;110;111 »
  * (antiennes et psaumes, après « ;; »). Un psaume entre crochets (« [46] », Prime) n'en est pas une : l'appelant
  * décide d'abord s'il se dit.
+ *
+ * Un séparateur en fin de liste ne compte pas (« 46; », `Tempora/Pent02-5 [Ant Matutinum]`) : le `split` de Perl jette
+ * les champs vides de la fin. Un champ vide ailleurs, ou une liste vide, ne se lit pas.
  * @param list Liste.
  * @returns Les références, ou `null` si une seule ne se lit pas.
  */
 export function parsePsalmList(list: string): readonly PsalmReference[] | null {
-  const references = list.split(/[;,]/).map(parsePsalmReference);
+  const references = list
+    .replace(/[;,]+$/, '')
+    .split(/[;,]/)
+    .map(parsePsalmReference);
   return references.includes(null) ? null : (references as PsalmReference[]);
 }
 

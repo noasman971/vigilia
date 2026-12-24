@@ -21,6 +21,9 @@ const ENDS_WITH_TWO_ALLELUIAS = new RegExp(`${ALLELUIA}[,.] ${ALLELUIA}\\p{P}?\\
 const ANY_ALLELUIA = new RegExp(`[,.]?\\s*${ALLELUIA}`, 'giu');
 const INLINE_ALLELUIA = new RegExp(`\\((${ALLELUIA}.*?)\\)`, 'gisu');
 
+/** Chaque ligne d'antienne d'un texte. */
+const ANTIPHON_LINES = /^[^\S\n]*Ant\. .*$/gmu;
+
 /** Ponctuation et blancs de la fin, que l'ajout remplace. */
 const FINAL_PUNCTUATION = /\p{P}?\s*$/u;
 
@@ -116,4 +119,12 @@ export function resolveInlineAlleluias(text: string, isPaschaltide: boolean): st
  */
 export function removeAlleluias(text: string): string {
   return text.replace(ANY_ALLELUIA, '');
+}
+
+/**
+ * Texte dont les antiennes seules, lignes « Ant. … », n'ont plus d'« Allelúja ».
+ * @param text Texte rendu, une ligne par antienne.
+ */
+export function removeAntiphonAlleluias(text: string): string {
+  return text.replace(ANTIPHON_LINES, removeAlleluias);
 }

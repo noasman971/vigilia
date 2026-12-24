@@ -183,9 +183,17 @@ recherche dans tout le Perl). Elle ne se porte pas.
 ### 4.3 Antiennes
 
 - Dites en entier avant et après, à toutes les heures (n. 191).
-- Temps pascal : « Allelúja » ajouté à la fin s'il manque (n. 195), aussi aux versets (n. 206). De la Septuagésime au
-  Samedi saint, tout « Allelúja » d'une antienne est ôté (n. 195). Exception de DO : Vêpres du samedi avant la
-  Septuagésime ; Complies disent déjà « Laus tibi » (`ho` l. 216) [exécuté, 2026-01-31].
+- Temps pascal : « Allelúja » ajouté à la fin s'il manque (n. 195), aussi aux versets (n. 206).
+- De la Septuagésime au Vendredi saint, « Allelúja » d'une antienne est ôté (n. 195 : « from Septuagesima to Holy
+  Saturday »). Exception de DO : Vêpres du samedi avant la Septuagésime ; Complies disent déjà « Laus tibi » (`ho`
+  l. 216) [exécuté, 2026-01-31]. Trois cas (`findAlleluiaOmission`) :
+  - jusqu'au samedi de la Passion : ôté de tout texte, comme DO ;
+  - Semaine sainte, des Ires Vêpres des Rameaux au Vendredi saint : ôté des antiennes seules, lignes « Ant. … ».
+    C'est un **écart avec DO**, qui n'ôte rien ces jours-là : son motif `Quad6-[0-5]` se compare à un nom de semaine
+    sans jour, « Quad6 » (`webdia.pl` l. 683-684) [exécuté]. N. 195 est explicite pour les antiennes ; il ne dit rien
+    des autres textes, laissés comme chez DO. Écart sans effet, à soumettre au propriétaire :
+    [fidelite.md](fidelite.md), « Écarts voulus avec DO à l'office » ;
+  - Samedi saint : rien n'est ôté, comme DO. N. 195 ne dit pas si ce jour est compris ; aucun texte n'en dépend.
 - Ordre de DO, suivi (`src/office/prayers/seasonal-alleluia.ts`) : l'ajout, quand le texte est choisi ; puis la
   comparaison de l'antienne au début du psaume (4.4) ; le retrait en dernier, à l'affichage. « (Allelúja.) », écrit au
   25 mars, se dit au temps pascal et tombe ailleurs. En 2026, deux antiennes seulement montrent le retrait : celles du
@@ -206,6 +214,8 @@ recherche dans tout le Perl). Elle ne se porte pas.
 ### 4.4 Texte d'un psaume
 
 - Parts de psaume (« 118(1-16) », « 9(2-11) ») et lettres de demi-versets : `hs` l. 640-649.
+- Liste de psaumes : un séparateur de fin ne compte pas, comme `split` de Perl (`ps` l. 696). Un seul cas dans l'office
+  de 1960 : « ;;46; », Matines du Sacré-Cœur (`Tempora/Pent02-5 [Ant Matutinum]`).
 - Un verset est une ligne entière de la base : la coupe n'ôte ni n'ajoute aucun caractère. Les parts du psautier de la
   semaine redonnent chaque psaume en entier, chaque verset une fois ; deux exceptions : 49, divisé de deux façons, et
   *Audíte, cæli* (226), dit jusqu'au verset 27 [vérifié avec la base].
@@ -244,13 +254,19 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
 - *Dóminus vobíscum* : prêtre ou diacre. Sinon *Dómine, exáudi* ; après les preces ou les litanies, qui l'ont déjà
   dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-140).
 - *Divínum auxílium* : la base donne une réponse longue ; en 1960, DO n'en garde que « Amen » (`hs` l. 709-717).
-- Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 132). Le moteur rend le texte de la base.
+- « Ant. … » sur la ligne juste avant « &psalm(…) » : c'est l'antienne de ce psaume. S'il la reprend (4.4), la marque se
+  met dans le psaume et à la fin de cette ligne (`ho` l. 123-128 ; `splitHourText`). Une ligne vide entre les deux les
+  sépare. Forme des `[Special …]` du Petit Office, du dimanche de Pâques et de l'Itinéraire, dont aucune antienne n'est
+  reprise [vérifié avec la base].
+- *Te Deum* : la fonction `teDeum` de DO met avant l'hymne une ligne de titre, « !Te Deum » (`hs` l. 21-24), qui n'est
+  pas dans la base. Le moteur rend l'hymne seule ; le titre revient au bloc des Matines (`HourBlock.title`, lot L13).
+- Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 139). Le moteur rend le texte de la base.
 
 **Vérifié** le 24 décembre 2026, face à l'oracle des heures de toute l'année 2026 : 13 423 psaumes (799 repris),
-40 907 autres appels et 20 014 sections entières, telles que DO les affiche, sans aucun écart (marques de mise en page
-et blancs à part ; antiennes et office pris dans l'oracle, pas encore calculés). `npm run test:oracle` le refait sur un
-mois et sur les jours à part (`office-psalms.test.ts`). Fonctions d'alléluia : égales à celles de DO sur les 5 127
-antiennes, 1 054 versets et 447 répons brefs de la base, par un script jetable (un seul écart, dû à un
+40 907 autres appels et 20 014 sections entières (`splitHourText`), telles que DO les affiche, sans aucun écart (marques
+de mise en page et blancs à part ; antiennes et office pris dans l'oracle, pas encore calculés). `npm run test:oracle`
+le refait sur un mois et sur les jours à part (`office-psalms.test.ts`). Fonctions d'alléluia : égales à celles de DO
+sur les 5 127 antiennes, 1 054 versets et 447 répons brefs de la base, par un script jetable (un seul écart, dû à un
 état que ce script gardait d'un texte à l'autre ; lu seul, ce répons est égal).
 
 ## 5. Matines

@@ -929,6 +929,19 @@ année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés 
 La liste, les lignes et les décisions sont tenues égales au catalogue par
 `tools/reference/test/liturgy/do-only-rules-files.test.ts` ; les phrases et les jours ne le sont pas.
 
+### Écarts voulus avec DO à l'office
+
+Là où le Code des rubriques est explicite, le moteur le suit, et non DO (politique du propriétaire, 4 décembre 2026).
+Un écart de l'office (phase 5) s'écrit ici dès qu'il est codé. Il lui faut ensuite une entrée au registre, puis la
+réponse du propriétaire ; sans entrée, il vaut aussi sous la politique de fidélité.
+
+| Écart | DO | Moteur | Règle | Effet |
+|---|---|---|---|---|
+| « Allelúja » d'une antienne, des Ires Vêpres des Rameaux au Vendredi saint | Gardé : `webdia.pl` l. 683-684 compare `Quad6-[0-5]` à un nom de semaine sans jour, « Quad6 » | Ôté des antiennes seules (`findAlleluiaOmission`) | CR n. 195, « from Septuagesima to Holy Saturday » (à vérifier) | Aucun : le mot n'est dans aucun texte de `Tempora/Quad6…` (test avec la base), ni dans aucune heure de DO de cette semaine en 2026 |
+
+Entrée au registre : pas encore, à créer au lot L7. Deux points à demander avec elle : le Samedi saint est-il compris ?
+Et les textes qui ne sont pas des antiennes ? Le moteur suit DO dans les deux cas : rien n'est ôté.
+
 ## Contrôles en place
 
 | Contrôle | Où | Ce qu'il vérifie |
