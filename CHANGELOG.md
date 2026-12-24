@@ -81,6 +81,10 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   rubriques (n. 71-77) : `computeLiturgicalSeason`, `LiturgicalDay.season`. Douze règles de plus au catalogue (136).
   `liturgy-cli day` l'affiche. Dans l'app, le calendrier dit où chaque temps commence, et la fiche d'un jour dit dans
   quel temps il tombe.
+- Recherche : les prières de l'ordinaire de la messe se trouvent (« Unde et memores », « Munda cor meum »), avec leur
+  partie et un extrait ; un appui ouvre la messe à leur ligne. Le Pater, le Credo, le Gloria et le Confiteor ouvrent
+  désormais une messe. Une prière que la messe du jour ne dit pas (le Gloria en Carême) ouvre le jour le plus proche
+  qui la dit. À Noël, on reste dans la messe qu'on suivait.
 
 ## [phase-2] — 2026-12-23
 

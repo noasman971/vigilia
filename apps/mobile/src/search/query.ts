@@ -19,6 +19,12 @@ const MAXIMUM_WORDS = 12;
 /** Référence biblique repliée : livre, chapitre, puis verset au plus (« luc 1 26 », « 1 cor 13 4 »). */
 const SCRIPTURE_REFERENCE_PATTERN = /^((?:\d )?\p{L}{2,} \d+(?: \d+)?)(?: \d+)*$/u;
 
+/** Mots d'un texte, repliés, dans l'ordre. L'index coupe aux mêmes endroits. */
+export const listWords = (text: string): readonly string[] =>
+  normalizeForMatch(text)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word !== '');
+
 /** Mots entre guillemets, donc sans syntaxe ; « * » : le dernier peut être un début de mot. */
 const quote = (parts: readonly string[]) => `${parts.map((part) => `"${part}"`).join(' ')} *`;
 
@@ -29,10 +35,7 @@ const quote = (parts: readonly string[]) => `${parts.map((part) => `"${part}"`).
  * @param typed Texte tapé. Seuls les lettres et les chiffres passent : aucune syntaxe de FTS5.
  */
 export function parseSearchQuery(typed: string): SearchQuery | null {
-  const words = normalizeForMatch(typed)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== '')
-    .slice(0, MAXIMUM_WORDS);
+  const words = listWords(typed).slice(0, MAXIMUM_WORDS);
   if (words.join('').length < MINIMUM_LETTERS) return null;
   const reference = SCRIPTURE_REFERENCE_PATTERN.exec(words.join(' '))?.[1];
   if (reference === undefined) return { words, phrase: quote([words.join(' ')]), allWords: quote(words) };

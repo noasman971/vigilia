@@ -1,10 +1,9 @@
 /** Messe demandée par l'adresse de l'écran : `/messe?date=2026-12-25&messe=2`. Pur. */
 import { formatCivilDate, parseCivilDate } from '@vigilia/liturgy-engine';
-import type { DayView, MassSummary } from '../../liturgy/day-view.ts';
-import { findShownMass } from '../../liturgy/shown-mass.ts';
+import { findShownMass, type DayMasses } from '../../liturgy/shown-mass.ts';
 
 /** Paramètre d'une adresse : absent, ou répété, il ne dit rien. */
-type Param = string | readonly string[] | undefined;
+export type Param = string | readonly string[] | undefined;
 
 export type MassRequest = {
   /** « 2026-12-25 » ; `null` : le jour du téléphone. */
@@ -64,9 +63,9 @@ export function followMass(previous: FollowedMass | null, request: MassRequest, 
 }
 
 /** Messe à montrer : celle qu'on a choisie si ce jour l'a, sinon celle que le moteur montre d'abord. */
-export function selectMass(
-  day: Pick<DayView, 'masses' | 'shownMassNumber'>,
+export function selectMass<Mass extends { readonly massNumber: number }>(
+  day: DayMasses<Mass>,
   massNumber: number | null,
-): MassSummary | null {
+): Mass | null {
   return day.masses.find((mass) => mass.massNumber === massNumber) ?? findShownMass(day);
 }

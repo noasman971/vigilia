@@ -3,6 +3,7 @@
 import { describe, expect, test } from 'vitest';
 import { createMemoryCalendarData, type SqlRow } from '@vigilia/content-reader';
 import type { FormularyDates } from '../../src/search/date-of-file.ts';
+import { createOrdinaryIndex, indexPrayer } from '../../src/search/ordinary.ts';
 import { parseSearchQuery, type SearchQuery } from '../../src/search/query.ts';
 import { searchTexts } from '../../src/search/search.ts';
 import type { SearchDatabase } from '../../src/search/types.ts';
@@ -50,12 +51,22 @@ function createDatabase(texts: readonly Text[], answers: Answers): SearchDatabas
   };
 }
 
-async function search(texts: readonly Text[], answers: Answers) {
+/** `prayers` : prières de l'ordinaire, une ligne chacune. */
+async function search(texts: readonly Text[], answers: Answers, prayers: readonly string[] = []) {
   const titles = texts.filter(({ section }) => section === 'Officium');
   const data = createMemoryCalendarData({
     texts: titles.map(({ file, section, content }) => ({ domain: 'missa', file, section, text: content })),
   });
-  return searchTexts(query, { database: createDatabase(texts, answers), data, dates });
+  const ordinary = createOrdinaryIndex(
+    prayers.map((text, rank) =>
+      indexPrayer({
+        part: 'canon',
+        occurrence: { date: '2027-01-01', massNumber: 1, role: 'ordinary' },
+        lines: [{ text, rank }],
+      }),
+    ),
+  );
+  return searchTexts(query, { database: createDatabase(texts, answers), data, dates, ordinary });
 }
 
 const makeText = (
@@ -78,11 +89,39 @@ describe('searchTexts', () => {
       [1, 'passage'],
       [0, 'passage'],
     ]);
-    expect(results.map(({ title }) => title)).toEqual(['Arbor Alta', null, 'Arbor Alta']);
+    expect(results.map((result) => ('title' in result ? result.title : ''))).toEqual([
+      'Arbor Alta',
+      null,
+      'Arbor Alta',
+    ]);
     expect(hasMore).toBe(false);
   });
 
-  test('met après ce qui n’a pas de jour, sauf les prières de l’ordinaire', async () => {
+  test('à chaque rang après les titres, l’ordinaire passe avant les autres textes', async () => {
+    const texts = [
+      makeText('Sancti/01-01', 'v. Alta domus, parva arbor.'),
+      makeText('Sancti/01-02', 'v. Arbor alta est.'),
+      makeText('Sancti/01-01', 'Arbor Alta', 'Officium'),
+      makeText('Sancti/09-09', 'v. Arbor alta procul.'),
+    ];
+    const answers = { title: [2], phrase: [3, 1], allWords: [0, 1, 3] };
+    const { results } = await search(texts, answers, ['Alta et arbor.', 'Procul arbor alta.', 'Arbor alta.']);
+    expect(results.map((result) => ('rank' in result ? `rang ${result.rank}` : result.id))).toEqual([
+      ...[2, 'rang 2', 'rang 1', 1, 'rang 0', 0, 3],
+    ]);
+  });
+
+  test('une prière commune que l’ordinaire dit ne sort pas deux fois ; un propre qui la cite reste', async () => {
+    const texts = [
+      makeText('Ordo/Prayers', 'v. Arbor alta, semper viva.', 'Arbor'),
+      makeText('Sancti/01-01', 'v. Arbor alta semper viva.'),
+      makeText('Ordo/Prayers', 'v. Arbor alta cadit.', 'Altera'),
+    ];
+    const { results } = await search(texts, { phrase: [0, 1, 2] }, ['Arbor alta semper viva est.']);
+    expect(results.map(({ id }) => id)).toEqual([-1, 1, 2]);
+  });
+
+  test('met après ce qui n’a pas de jour, sauf les prières communes', async () => {
     const texts = [
       makeText('Sancti/09-09', 'v. Arbor alta procul.'),
       makeText('Ordo/Prayers', 'v. Arbor alta semper.'),
@@ -129,6 +168,9 @@ describe('searchTexts', () => {
     expect(cut.hasMore).toBe(true);
     const whole = await search(texts, { phrase: ids.slice(0, 40) });
     expect(whole.hasMore).toBe(false);
+    const withOrdinary = await search(texts, { phrase: ids.slice(0, 40) }, ['Arbor alta.']);
+    expect(withOrdinary.results).toHaveLength(40);
+    expect(withOrdinary.hasMore).toBe(true);
   });
 
   test('dit qu’il en manque si l’index lui-même a coupé la liste', async () => {

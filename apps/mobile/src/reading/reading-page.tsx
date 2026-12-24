@@ -28,6 +28,8 @@ export type ReadingPageProps<B extends ReadingBlock> = {
   renderBlock(block: B): JSX.Element;
   /** Place à reprendre, lue une seule fois. */
   readonly initialPosition?: Pick<ReadingPosition, 'blockId' | 'part'> | null;
+  /** Bloc demandé, où la page s'ouvre : il passe avant la place à reprendre, quel que soit le réglage. */
+  readonly openingBlockId?: string | null;
   /** Place lue, 400 ms après l'arrêt du défilement, si le réglage « Reprendre » le permet. */
   onPositionChange?(position: { blockId: string; part: number }): void;
   readonly controllerRef: Ref<ReadingController>;
@@ -58,6 +60,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     marks,
     bottomBarHeight: readingSpace,
     initialPosition: settings.resumeReading ? (props.initialPosition ?? null) : null,
+    openingBlockId: props.openingBlockId ?? null,
     controllerRef: props.controllerRef,
     onPositionChange: settings.resumeReading ? props.onPositionChange : undefined,
     onMarkChange: props.onMarkChange,

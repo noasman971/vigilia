@@ -1,5 +1,5 @@
 /**
- * Recherche dans l'index : requête, classement, résultats prêts à montrer.
+ * Recherche dans l'index et dans l'ordinaire de la messe : requête, classement, résultats prêts à montrer.
  *
  * Ce que la personne cherche ne sort pas d'ici : jamais écrit, jamais noté, passé à SQLite en paramètre. Une
  * erreur de SQLite peut citer la requête : l'appelant ne doit ni la noter ni la montrer.
@@ -8,8 +8,9 @@ import type { CalendarData, SqlRow } from '@vigilia/content-reader';
 import { TITLE_SECTIONS, type FormularyDates } from './date-of-file.ts';
 import { createExcerpt, highlightTitle } from './excerpt.ts';
 import { normalizeForMatch } from './fold.ts';
+import { searchOrdinary, type OrdinaryAnswers, type OrdinaryIndex } from './ordinary.ts';
 import type { SearchQuery } from './query.ts';
-import type { SearchDatabase, SearchOutcome, SearchResult } from './types.ts';
+import type { OrdinaryResult, SearchDatabase, SearchOutcome, SearchResult, TextResult } from './types.ts';
 
 /** Au-delà, des mots de plus servent mieux qu'une liste plus longue. */
 const MAXIMUM_RESULTS = 40;
@@ -30,10 +31,14 @@ export type SearchSource = {
   readonly database: SearchDatabase;
   readonly data: CalendarData;
   readonly dates: FormularyDates;
+  readonly ordinary: OrdinaryIndex;
 };
 
 /** Réponse de l'index, avant lecture de son texte. */
-type Candidate = Omit<SearchResult, 'title' | 'excerpt'>;
+type Candidate = Omit<TextResult, 'title' | 'excerpt'>;
+
+/** Réponse, à sa place dans le classement. Une prière de l'ordinaire est déjà prête à montrer. */
+type Answer = Candidate | OrdinaryResult;
 
 const isTitleSection = (section: string) => (TITLE_SECTIONS as readonly string[]).includes(section);
 
@@ -46,36 +51,52 @@ function readCandidate(row: SqlRow, dates: FormularyDates): Candidate {
   return { id: Number(row.id), kind, domain, file, section, occurrence };
 }
 
+/** Fichiers communs à toute messe : prières et préfaces. */
+const COMMON_FILES_PREFIX = 'Ordo/';
+
 /**
- * Vrai pour un texte dit dans l'année, ou une prière de l'ordinaire. Le reste passe après : fêtes empêchées
- * cette année, propres locaux, formulaires d'autres éditions des rubriques.
+ * Vrai pour un texte dit dans l'année, ou une prière commune. Le reste passe après : fêtes empêchées cette
+ * année, propres locaux, formulaires d'autres éditions des rubriques.
  */
-const isInUse = ({ occurrence, file }: Candidate) => occurrence !== null || file === 'Ordo/Prayers';
+const isInUse = (answer: Answer) =>
+  answer.kind === 'ordinary' || answer.occurrence !== null || answer.file === 'Ordo/Prayers';
 
-type CandidateList = { readonly candidates: readonly Candidate[]; readonly isCut: boolean };
+type AnswerList = { readonly answers: readonly Answer[]; readonly isCut: boolean };
 
-/** Réponses de l'index, sans doublon : les titres, les mots à la suite, puis les mots dans un même texte. */
-async function listCandidates(query: SearchQuery, source: SearchSource): Promise<CandidateList> {
-  const candidates = new Map<number, Candidate>();
+/**
+ * Réponses, sans doublon : les titres, les mots à la suite, puis les mots dans un même texte. À chaque rang,
+ * l'ordinaire passe avant le propre : il se dit à toute messe, et il est court ; après lui, une prière connue
+ * de tous se perdrait parmi les textes qui la citent.
+ */
+async function listAnswers(
+  query: SearchQuery,
+  source: SearchSource,
+  ordinary: OrdinaryAnswers,
+): Promise<AnswerList> {
+  const answers = new Map<number, Answer>();
   let isCut = false;
-  for (const match of [
-    `title : (${query.allWords})`,
-    `body : (${query.phrase})`,
-    `body : (${query.allWords})`,
-  ]) {
+  const add = (found: readonly Answer[]) => {
+    for (const answer of found) if (!answers.has(answer.id)) answers.set(answer.id, answer);
+  };
+  const addTexts = async (match: string) => {
     const rows = await source.database.all(SELECT_CANDIDATES, [match]);
     isCut ||= rows.length === MAXIMUM_CANDIDATES;
-    for (const candidate of rows.map((row) => readCandidate(row, source.dates))) {
-      if (!candidates.has(candidate.id)) candidates.set(candidate.id, candidate);
-    }
-  }
+    add(rows.map((row) => readCandidate(row, source.dates)));
+  };
+  await addTexts(`title : (${query.allWords})`);
+  add(ordinary.inOrder);
+  await addTexts(`body : (${query.phrase})`);
+  add(ordinary.scattered);
+  await addTexts(`body : (${query.allWords})`);
   // Le tri est stable : l'ordre ci-dessus reste dans chaque moitié.
-  const sorted = [...candidates.values()].sort((a, b) => Number(isInUse(b)) - Number(isInUse(a)));
-  return { candidates: sorted, isCut };
+  const sorted = [...answers.values()].sort((a, b) => Number(isInUse(b)) - Number(isInUse(a)));
+  return { answers: sorted, isCut };
 }
 
-async function readContents(database: SearchDatabase, candidates: readonly Candidate[]) {
-  const rows = await database.all(SELECT_CONTENTS, [JSON.stringify(candidates.map(({ id }) => id))]);
+async function readContents(database: SearchDatabase, answers: readonly Answer[]) {
+  const ids = answers.filter(({ kind }) => kind !== 'ordinary').map(({ id }) => id);
+  if (ids.length === 0) return new Map<number, string>();
+  const rows = await database.all(SELECT_CONTENTS, [JSON.stringify(ids)]);
   return new Map(rows.map((row) => [Number(row.id), String(row.content)]));
 }
 
@@ -93,7 +114,7 @@ function createResult(
   content: string,
   query: SearchQuery,
   data: CalendarData,
-): SearchResult | null {
+): TextResult | null {
   const title = readTitle(data, candidate);
   const excerpt =
     candidate.kind === 'title' ? highlightTitle(title ?? '', query) : createExcerpt(content, query);
@@ -115,20 +136,34 @@ function createRepetitionFilter(): (result: SearchResult) => boolean {
 }
 
 /**
- * Cherche dans les titres et dans les textes de la messe.
+ * Vrai pour une prière commune que l'ordinaire vient de donner (Pater, Confiteor) : la base la garde aussi à
+ * part, sans jour, et elle n'ouvrirait rien. Un propre qui la cite, lui, reste.
+ */
+const isSaidByOrdinary = ({ file, excerpt }: TextResult, ordinary: OrdinaryAnswers) =>
+  file.startsWith(COMMON_FILES_PREFIX) && ordinary.says(excerpt);
+
+/**
+ * Cherche dans les titres, dans l'ordinaire et dans les autres textes de la messe.
  * @param query Requête (`parseSearchQuery`).
  * @throws Toute erreur de SQLite : l'index est alors à refaire.
  */
 export async function searchTexts(query: SearchQuery, source: SearchSource): Promise<SearchOutcome> {
-  const { candidates, isCut } = await listCandidates(query, source);
+  const ordinary = searchOrdinary(query, source.ordinary);
+  const { answers, isCut } = await listAnswers(query, source, ordinary);
   const isNew = createRepetitionFilter();
+  /** Résultat à montrer ; `null` : rien à y voir, ou déjà montré. */
+  const finish = (answer: Answer, contents: ReadonlyMap<number, string>): SearchResult | null => {
+    if (answer.kind === 'ordinary') return answer;
+    const result = createResult(answer, contents.get(answer.id) ?? '', query, source.data);
+    return result === null || isSaidByOrdinary(result, ordinary) || !isNew(result) ? null : result;
+  };
   const results: SearchResult[] = [];
-  for (let start = 0; start < candidates.length; start += BATCH_SIZE) {
-    const batch = candidates.slice(start, start + BATCH_SIZE);
+  for (let start = 0; start < answers.length; start += BATCH_SIZE) {
+    const batch = answers.slice(start, start + BATCH_SIZE);
     const contents = await readContents(source.database, batch);
-    for (const candidate of batch) {
-      const result = createResult(candidate, contents.get(candidate.id) ?? '', query, source.data);
-      if (result === null || !isNew(result)) continue;
+    for (const answer of batch) {
+      const result = finish(answer, contents);
+      if (result === null) continue;
       if (results.length === MAXIMUM_RESULTS) return { results, hasMore: true };
       results.push(result);
     }

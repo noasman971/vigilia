@@ -36,6 +36,21 @@ describe('origine des passages', () => {
     ]);
   });
 
+  test('ce qu’un propre appelle n’est pourtant pas du jour : la recherche le lit avec l’ordinaire', () => {
+    const items = [
+      proper('Lorem.', { token: '&evangelium' }),
+      piece('R. Ipsum.', { token: '$Laus tibi' }),
+      proper('dolor,', { token: '&communicantes' }),
+      piece('sit amet.', { isJoined: true }),
+    ];
+    const { passages } = read(part('gospel', [paragraph(...items)]));
+    expect(passages.map(({ isProper, hasProperText }) => [isProper, hasProperText])).toEqual([
+      [true, true],
+      [true, false],
+      [true, true],
+    ]);
+  });
+
   test('un paragraphe nouveau repart de l’ordinaire', () => {
     const blocks = [paragraph(proper('Lorem.')), paragraph(piece('Ipsum.', { token: '$Oremus' }))];
     expect(outline(part('collect', blocks))).toEqual([
