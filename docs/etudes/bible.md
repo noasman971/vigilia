@@ -1,7 +1,7 @@
 # Étude : la Bible
 
-Étude pour la phase 8, écrite le 24 décembre 2026. Aucun code, aucun texte biblique. Six questions pour le
-propriétaire à la fin.
+Étude pour la phase 8, écrite et mise à jour le 24 décembre 2026. Aucun code, aucun texte biblique en dehors de
+quelques mots cités pour comparer. Six questions pour le propriétaire à la fin.
 
 Elle dit si l'écran Bible proposé est possible, et à quelles conditions. Personne n'a été contacté. Ce n'est
 pas un avis juridique.
@@ -9,7 +9,8 @@ pas un avis juridique.
 Chaque fait porte une marque :
 
 - **lu** : écrit sur la page de la source, lue le 24 décembre 2026 ;
-- **mesuré** : compté ce jour-là dans une liste de fichiers ou une table de numéros ;
+- **mesuré** : compté ce jour-là dans un fichier, une liste de fichiers ou une table de numéros ;
+- **rapporté** : pris d'une copie de la page, que je n'ai pas pu relire à la source ;
 - **supposé** : probable, sans preuve ;
 - **pas trouvé** : cherché, sans résultat ;
 - **pas testé** : à vérifier plus tard.
@@ -17,15 +18,17 @@ Chaque fait porte une marque :
 ## En bref
 
 1. **La Vulgate clémentine est possible.** Ceux qui l'ont saisie l'ont versée dans le domaine public (**lu**).
-2. **Fillion est possible, sous condition.** L'œuvre est libre en France, mais le fichier trouvé vient d'un ePub
-   dont l'origine n'est pas dite (**lu**).
-3. **Crampon est possible sous une licence ouverte**, CC BY-SA 4.0. Deux textes existent : la « néo-Crampon
-   Libre » de 2022 et l'édition de 1923. Ce ne sont pas les mêmes : l'app doit dire laquelle elle montre.
-4. **Les commentaires ne sont pas possibles aujourd'hui.** Le latin en ligne vient d'éditions de 1951 à 1953, et
-   le site qui le publie réserve tous ses droits (**lu**).
+2. **Fillion est proposé comme Bible française**, dans l'édition de Scriptura, la bibliothèque numérique de la
+   Fraternité Saint-Pie X. Le texte est complet (**mesuré**) et l'œuvre est libre en France. L'éditeur accueille
+   la réutilisation si on le cite (**rapporté**), mais ce n'est pas une licence : il faut sa réponse écrite.
+3. **Un « Vigouroux » en ligne est en fait surtout du Fillion** (**mesuré**). Un « Glaire » en ligne, contrôlé sur un
+   seul verset, a le même défaut (**lu**). À écarter tous les deux.
+4. **Le commentaire français de Fillion peut remplacer l'attente des commentaires latins.** Ceux-ci viennent
+   d'éditions de 1951 à 1953, sur un site qui réserve tous ses droits (**lu**).
 5. **La numérotation diffère dans 42 livres sur 73** (**mesuré**), pas seulement dans les psaumes, et sans
    compter Esther. Pour Tobie, Judith et l'Ecclésiastique, un affichage verset sous verset n'est pas sûr.
-6. **La place n'est pas un obstacle** : environ 6 Mo par Bible (**supposé**), pour une app de 27 Mo.
+6. **La place n'est pas un obstacle, sans les images** : 5 Mo pour le français de Fillion, 15 Mo pour son
+   commentaire (**mesuré**), pour une app de 27 Mo.
 
 ## Le cadre
 
@@ -46,12 +49,17 @@ serait versionné : le dépôt garde la fiche, et la construction va chercher le
 | Texte | App | Dépôt | Ce qui manque |
 |---|---|---|---|
 | Vulgate clémentine | `libre` | `libre` | L'accord du propriétaire sur la réserve ci-dessous |
-| Fillion | `a_clarifier` | `a_clarifier` | L'origine du fichier |
+| **Fillion, édition de Scriptura** | `a_clarifier` | `a_clarifier` | La réponse écrite de l'éditeur |
+| Bible de Tours (1866), édition de Scriptura | `a_clarifier` | `a_clarifier` | Idem, et l'origine du fichier |
+| Crampon (1894-1904), édition de Scriptura | `a_clarifier` | `a_clarifier` | Idem ; pas pour l'affichage principal |
 | Néo-Crampon Libre (2022) | `licence_ouverte` | `licence_ouverte` | Rien pour la licence ; ses effets sont à accepter |
 | Crampon 1923 | `a_clarifier` | `a_clarifier` | Les noms des réviseurs de 1923 |
-| Glaire | `a_clarifier` | `a_clarifier` | La licence du fichier |
+| Glaire (1905), Wikisource | `licence_ouverte` | `licence_ouverte` | La fin de la relecture, et l'extraction sans les notes |
 | *Catena aurea*, latin | `autorisation_requise` | `autorisation_requise` | Un accord écrit, ou une autre édition |
 | Saint Thomas sur saint Matthieu et saint Jean, latin | `autorisation_requise` | `autorisation_requise` | Idem |
+
+**À écarter** : le Fillion de La Porte Latine, `janvier-s/bible-fillion`, le « Vigouroux 1902 » de Scriptura et
+`MarjorieBurghart/VulgateGlaire`. Raisons plus bas.
 
 ### Vulgate clémentine
 
@@ -74,24 +82,106 @@ serait versionné : le dépôt garde la fiche, et la construction va chercher le
   aucun texte. Il faudra une règle : montrer tel quel, ou corriger d'après un fac-similé avec un relecteur.
 - L'app a déjà les psaumes latins de l'office, avec accents et coupes pour le chant. Ils restent à part.
 
+### Les éditions de Scriptura : ce que dit l'éditeur
+
+Scriptura (scriptura.fsspx.org) publie plusieurs Bibles en EPUB. Sa notice légale, mise à jour le 6 décembre 2026
+[33], dit ceci (**rapporté** : copie de la page anglaise faite le 24 décembre 2026 ; le site refuse la lecture
+automatique, erreur 403) :
+
+- Éditeur : Fraternité Sacerdotale Saint-Pie X, Maison générale, Menzingen (Suisse). Droit suisse.
+- Les éditions imprimées sont dans le domaine public.
+- « Reusing the texts […] is welcome with credit to Scriptura » : la phrase vise les EPUB, l'API publique et le
+  lecteur intégrable. Il faut citer aussi la source de l'édition.
+- La mise en page, les corrections, la structure du texte et le code du site restent à l'éditeur.
+- En cas d'écart, la version française l'emporte. **Elle reste à lire.**
+
+**Ce n'est pas une licence type.** La notice ne dit rien de la modification, ni de la copie par d'autres depuis un
+dépôt public. Et le texte des EPUB contient les corrections que l'éditeur se réserve. D'où le statut
+`a_clarifier`, pour l'app et pour le dépôt, jusqu'à une réponse écrite.
+
+Points à demander, par le propriétaire :
+
+1. Pouvons-nous livrer le texte français, le latin et le commentaire dans une app gratuite, sur iPhone et Android ?
+2. Pouvons-nous changer le format (de l'EPUB à une base SQLite), sans changer les mots ?
+3. Le code de Vigilia est public. D'autres peuvent-ils construire et diffuser l'app avec ce texte, aux mêmes
+   conditions ?
+4. Si nous trouvons une faute de lecture, pouvons-nous la corriger, ou seulement vous la signaler ?
+5. Quelle phrase exacte faut-il afficher ?
+
 ### Fillion
 
 | | |
 |---|---|
-| Œuvre | *La Sainte Bible*, texte latin et traduction française, Letouzey et Ané, Paris |
+| Œuvre | *La Sainte Bible commentée d'après la Vulgate*, latin, français et commentaire, Letouzey et Ané, Paris, 1922-1925 |
 | Auteur | Louis-Claude Fillion (1843-1927) [8], mort le 12 octobre 1927 [9] |
-| Fichier | `janvier-s/bible-fillion`, commit `e2d366d` (29 août 2025), 73 livres |
+| Fichier | EPUB de Scriptura, version 1.12 du 17 décembre 2026, 73,3 Mo |
+| Empreinte SHA-256 | `273c07f2188a5000387dd41cd9586fefaf9688bc457f2e19a10bb8ecdcd0fb22` |
+| Origine du fichier | archive.org, lecture automatique par Mistral, puis travail de l'éditeur (**lu** dans l'EPUB) |
 | Licence de l'œuvre | Protection finie en France depuis le 1ᵉʳ janvier 1998 (70 ans après 1927, calcul) |
-| Licence du fichier | CC0 1.0, déclarée par l'auteur du dépôt [10] |
-| Taille | 5,7 Mo en SQLite, 5,4 Mo en USFM (**mesuré**) |
+| Licence du fichier | Aucune licence type : voir ci-dessus |
 
-- **Réserve 1.** Le dépôt dit « 1904 » et part d'un ePub, sans dire qui l'a fait [10]. On ne peut donner en CC0
-  que ce que l'on possède : la licence ne prouve rien sur le travail de l'ePub.
-- **Réserve 2.** La fidélité au livre imprimé n'est pas prouvée. Des fac-similés permettent de la contrôler :
-  volumes datés de 1889 et des années 1920 sur Internet Archive [11] (**pas testé**).
-- Le même texte est sur magnificat.ca [9] et levangile.com [12], qui le dit dans le domaine public. Je n'ai pas
-  trouvé d'où vient leur saisie.
-- Fillion traduit la Vulgate. Ses versets doivent donc suivre ceux du latin (**supposé**).
+**Le contenu** (**mesuré**) :
+
+- 73 livres, 1 334 chapitres, 35 808 versets. **Aucun verset vide**, ni en français ni en latin.
+- Français : 5,1 Mo. Latin en regard : 4,0 Mo. Commentaire : 15,1 Mo, en 10 829 blocs.
+- 1 457 images, 60,4 Mo : l'essentiel du poids. **Proposition : ne pas les prendre.**
+- Un fichier par chapitre. Chaque verset est un `<p class="verset" id="vN">`, son latin est dans
+  `<span class="texte-latin">`, le commentaire dans `<aside class="commentaires">`. C'est facile à lire par un
+  programme.
+- Les pronoms qui désignent Dieu y sont en minuscule (Genèse 1, 4 : « il sépara »). L'édition de 1921 ferait de
+  même (**rapporté**, non contrôlé sur le livre).
+
+**Réserves :**
+
+1. **Il reste des fautes de lecture.** Vues dans le texte : 1 Paralipomènes 27, 27, « Séméias 1e Romathite » ;
+   3 Rois 8, 35, « pleur » pour « pleut » ; Psaume 72, 23, « hôte de somme » pour « bête de somme ». Vues dans le
+   commentaire : « Præfæti », « Éphraïni » (1 Paralipomènes 27). D'autres sont probables. L'app n'en corrige aucune :
+   on les note et on les signale.
+2. **Ecclésiastique 29** n'a pas de versets 17 et 18. Leur texte semble réuni au verset 16. La Bible de Tours a le même
+   trou ; le Fillion de La Porte Latine coupe cette phrase en trois. À vérifier sur le fac-similé (**pas testé**). C'est
+   le seul saut de numéro du fichier (**mesuré**).
+3. **L'édition exacte.** L'EPUB dit « 6ᵉ édition, 1922-1925 ». Des catalogues donnent, selon les tomes,
+   de la 6ᵉ à la 9ᵉ édition pour ces années (vu dans des résultats de recherche [34]). À vérifier avant d'écrire la fiche.
+4. La fidélité au livre imprimé n'est **pas testée**. Des fac-similés permettent de la contrôler [11].
+
+**L'autre Fillion, à écarter.** Celui de La Porte Latine (EPUB de 2021, SHA-256 `1d0bcc01…5395ab`, 73 livres,
+35 809 versets, sans commentaire continu) met des majuscules aux pronoms divins : environ 13 200, contre 9 dans celui
+de Scriptura (**mesuré**, par un motif simple). `janvier-s/bible-fillion` [10] a les mêmes majuscules aux deux versets
+contrôlés, et ne dit pas d'où vient son ePub (**lu**). magnificat.ca [9] et levangile.com [12] ne disent pas non plus
+d'où vient leur saisie.
+
+Face à La Porte Latine, 93 % des versets de Scriptura ont les mêmes mots, et 96 % si l'on ne compte pas les accents
+(**mesuré**). Restent 1 441 versets, presque toujours pour un seul mot (1 241 versets). Dans les cas les plus nets,
+comparés un à un au latin, **Scriptura a le plus souvent raison** : Marc 2, 16 (« pharisiens », et non « publicains »),
+2 Corinthiens 10, 17 (« Seigneur », et non « Christ »), des mots en double ôtés (Exode 16, 35), et deux versets absents
+de l'autre fichier (Marc 2, 28 ; Jacques 4, 17). Un cas inverse : Genèse 19, 24, où il manque « a Domino de cælo ».
+Ces 1 441 versets sont la meilleure liste à contrôler sur le fac-similé.
+
+### Bible de Tours (1866), second choix
+
+| | |
+|---|---|
+| Œuvre | *La Sainte Bible*, traduite de la Vulgate, Mame, Tours, 1866 |
+| Auteurs | J.-J. Bourassé (1813-1872) et P.-D. Janvier (1817-1888), gravures de Gustave Doré (1832-1883) [35] |
+| Fichier | EPUB de Scriptura, version 1.1 du 24 novembre 2026, 100,4 Mo |
+| Empreinte SHA-256 | `14be7364f0e04fb53b6fa88f494b78b22072773a791a08f81c7dede29e3d0a97` |
+| Contenu | 73 livres, 35 806 versets, aucun vide ; 5,2 Mo de français ; 4 074 blocs de notes, 0,7 Mo ; pas de latin (**mesuré**) |
+
+- L'œuvre est libre : ses auteurs sont morts depuis plus de 70 ans.
+- **Réserve** : l'EPUB dit seulement « Source : EPUB fourni ». L'origine de la saisie n'est donc pas connue.
+- Le style est plus libre : en Matthieu 16, 18, le Christ dit « vous » à saint Pierre ; chez Fillion, « tu ».
+
+### Le « Vigouroux 1902 » de Scriptura : à ne pas utiliser
+
+EPUB, version 1.1, SHA-256 `764a3a2f907a8952f80f963d1c651d95982496bec176f1f6e35e45557708b863`, 73 livres,
+35 827 versets, avec des notes.
+
+- La Bible de Vigouroux donne la traduction de Glaire. Or **79 % des versets de ce fichier sont ceux du Fillion de La
+  Porte Latine**, et 95 % en saint Matthieu (**mesuré**, sans la ponctuation, les majuscules, ni les mots entre
+  parenthèses ; en comptant ces mots, 52 % et 95 %).
+- Matthieu 16, 18 y commence par « Et Moi, Je te dis que tu es Pierre ». Le Glaire imprimé de 1905 donne « Aussi moi je
+  te dis que tu es Pierre » [24] (**lu**).
+- L'EPUB dit lui-même : « EPUB fourni (travail en cours) » (**lu**).
 
 ### Crampon
 
@@ -125,6 +215,18 @@ serait versionné : le dépôt garde la fiche, et la construction va chercher le
 - **À écarter** : les éditions suivantes, revues par Bonsirven (mort en 1958) et Tricot (mort en 1971) [19], et la
   révision de 2023 chez Téqui.
 
+**Crampon 1894-1904, édition de Scriptura**
+
+EPUB, version 1.5, 13,3 Mo, SHA-256 `8103824c4540921f88d7c8dd3c99ee31573925cbd1566d220a1f9ca91f566729`. 73 livres et 3
+apocryphes (3 et 4 Esdras, Prière de Manassé), avec la Vulgate en regard et des notes.
+
+- L'œuvre est libre pour ce que Crampon a écrit : il est mort en 1894. Qui a fini l'édition : **pas trouvé**.
+- Il traduit les textes originaux, pas la Vulgate, et écrit « Jéhovah » dans 5 743 versets (**mesuré**).
+- **Lecture automatique encore fautive** (**mesuré**) : 96 versets sans français, dont 85 dans l'Ecclésiastique, et 35
+  sans latin. Des morceaux de notes sont entrés dans des versets (Zacharie 1, 12), et le latin de 1 Paralipomènes 27, 1
+  est dans le désordre.
+- **Pas pour l'affichage principal.**
+
 **Ce qu'impose CC BY-SA** [20] [21] :
 
 1. **Citer** : le nom du texte, le titulaire, la licence avec son lien, et nos modifications.
@@ -136,13 +238,28 @@ serait versionné : le dépôt garde la fiche, et la construction va chercher le
    ajoutent parfois. Réponse proposée : offrir aussi le fichier, sans verrou, sur GitHub. Si cela suffit :
    **supposé**, à faire confirmer.
 
-### Glaire, en secours
+### Glaire
 
 - Jean-Baptiste Glaire (1798-1879) [22] : l'œuvre est libre. Comme Fillion, il traduit la Vulgate.
-- `MarjorieBurghart/VulgateGlaire`, commit `9f57b7e` (2017), 6,2 Mo : le README dit la traduction dans le domaine
-  public, sans licence pour le fichier [23].
-- Wikisource : édition de 1905, validée, CC BY-SA 4.0 [24]. Il faut en ôter les notes de Vigouroux (1837-1915),
-  comme le veut la spécification.
+- **`MarjorieBurghart/VulgateGlaire` n'est pas un Glaire fidèle.** Au commit `9f57b7e`, Matthieu 16, 18 y commence par
+  « Et Moi, Je te dis que tu es Pierre », comme le Fillion de La Porte Latine, et non comme l'imprimé de 1905 (**lu**
+  [23] [24]). Le README ne dit pas d'où vient la saisie. **À écarter.** Contrôlé sur ce verset seulement, pas
+  sur tout le dépôt.
+- Un Glaire fidèle est à chercher sur **Wikisource** : édition de 1905, Ancien et Nouveau Testament, CC BY-SA 4.0 [24].
+  Correction : la première version de cette étude le disait validé. Il est encore « à valider », et des erreurs de
+  transcription y sont signalées le 9 décembre 2026 (**lu** [36]).
+- Il faudrait l'extraire, et en ôter les notes de Vigouroux (1837-1915), comme le veut la spécification. À garder comme
+  recours si l'éditeur de Scriptura refuse.
+
+### Le commentaire de Fillion
+
+- Il suit chaque verset, en français, dans le même EPUB que le texte : 10 829 blocs, 15,1 Mo (**mesuré**), avec des
+  renvois déjà liés aux versets.
+- Même auteur, donc mêmes droits que la traduction, et même question à poser à l'éditeur.
+- **Proposition : le prendre pour la première version**, à la place des commentaires latins.
+- À savoir : il explique le latin mot à mot, avec des termes hébreux et grecs, et garde des fautes de lecture. Il
+  est de son temps (premiers volumes en 1888). Un prêtre devrait en lire un échantillon avant la publication.
+- Ses images ne sont pas reprises : une phrase qui renvoie à une gravure restera sans elle (**supposé**).
 
 ### Les commentaires latins
 
@@ -164,7 +281,7 @@ serait versionné : le dépôt garde la fiche, et la construction va chercher le
   et 12, et 16 et 17 (**supposé**) [30]. Il n'y a que des images et une lecture automatique : tout serait à
   relire ligne à ligne. Un texte déjà saisi et libre : **pas trouvé**.
 
-**En français.** Rien n'est traduit ici, et rien ne doit l'être par une machine. Trois voies :
+**Ces textes en français.** Rien n'est traduit ici, et rien ne doit l'être par une machine. Trois voies :
 
 1. Le latin seul, avec la mention « français : à fournir ». Possible dès que le latin est autorisé.
 2. Une traduction ancienne aux droits finis. Celle de l'abbé Péronne (1823-1892) est à chercher ; notice et
@@ -209,6 +326,11 @@ Pour la néo-Crampon, j'ai regardé quels chapitres existent chez eBible, sans l
 4, Malachie 3, Daniel 14, Esther 16, et ses psaumes suivent la numérotation hébraïque. Elle **mélange** donc deux
 systèmes. Une règle générale ne suffit pas : il faut une table par édition.
 
+**Fillion** (**mesuré**) : son latin et son français sont dans le même verset. L'affichage l'un sous l'autre y est
+donc sûr, même pour Tobie, Judith et l'Ecclésiastique. Mais deux traductions de la Vulgate ne comptent pas toujours
+pareil : Fillion et Tours diffèrent dans 4 chapitres (Psaume 15, Isaïe 45, Actes 7, 2 Thessaloniciens 2). Le latin de
+Fillion est aussi à comparer à celui du *Clementine Vulgate Project* avant de les relier (**pas testé**).
+
 ### Un identifiant de verset stable
 
 Proposition : **la référence de la Vulgate clémentine sert d'identifiant**, car c'est le texte principal.
@@ -245,7 +367,7 @@ Attribution proposée au partage :
 | Texte | Ligne ajoutée |
 |---|---|
 | Vulgate | « Vulgate clémentine, Clementine Vulgate Project » (demandé, non imposé) |
-| Fillion | « Trad. L.-Cl. Fillion », puis la source du fichier |
+| Fillion | « Trad. L.-Cl. Fillion, Letouzey et Ané, 1922-1925, édition numérique Scriptura (scriptura.fsspx.org) » ; phrase exacte à confirmer par l'éditeur |
 | Néo-Crampon | « Sainte Bible néo-Crampon Libre, © 2022 Fraternité de Tibériade, CC BY-SA 4.0 », le lien, et « modifié » s'il y a lieu |
 
 Points à prévoir :
@@ -261,10 +383,13 @@ L'app exportée pèse environ **27 Mo** (PR 12 : code 5,2, textes 18,9, polices 
 
 | Ajout | Taille | Total |
 |---|---|---|
-| Vulgate | environ 6 Mo (**supposé**, d'après Fillion) | 33 Mo |
-| et Fillion | 5,7 Mo (**mesuré**) | 39 Mo |
-| et néo-Crampon | environ 6 Mo (**supposé**) | 45 Mo |
-| et la *Catena* | environ 5,5 Mo (**supposé**) | 50 Mo |
+| Vulgate | environ 6 Mo (**supposé**) | 33 Mo |
+| et Fillion, français | 5,1 Mo de texte (**mesuré**) | 38 Mo |
+| et le commentaire de Fillion | 15,1 Mo de texte (**mesuré**) | 53 Mo |
+| et néo-Crampon | environ 6 Mo (**supposé**) | 59 Mo |
+
+Ce sont des textes bruts : une fois en base, un peu plus ; dans l'app compressée, moins (**pas testé**). Les 60,4 Mo
+d'images de l'EPUB ne sont pas comptés. Le latin de Fillion (4,0 Mo) ne l'est pas non plus : un seul latin suffit.
 
 Sur le téléphone, compter le double : la base livrée est copiée avant d'être ouverte. L'index de recherche s'y
 ajoute (**pas testé**).
@@ -274,7 +399,7 @@ ajoute (**pas testé**).
 | Pour | Hors ligne dès le début, aucune adresse IP envoyée, rien à entretenir | App plus légère, un texte se corrige sans nouvelle version |
 | Contre | App plus lourde | Il faut un hébergeur, contrôler l'empreinte, gérer les échecs ; ce tiers voit l'adresse IP |
 
-**Conseil** : livrer la Vulgate et une Bible française avec l'app. Une seconde Bible attend que la première marche.
+**Conseil** : livrer la Vulgate, Fillion et son commentaire avec l'app. Une seconde Bible attend que la première marche.
 
 ## Ce qu'il faut changer dans le projet
 
@@ -288,11 +413,14 @@ ajoute (**pas testé**).
 ## Recommandation
 
 1. D'abord la Vulgate seule : identifiant, surbrillances, notes, recherche, partage.
-2. Puis Fillion sous le latin, dès que l'origine du fichier est connue et qu'un échantillon est conforme au livre.
+2. Puis Fillion sous le latin, avec son commentaire, dès que l'éditeur de Scriptura a répondu par écrit et qu'un
+   échantillon est conforme au livre.
 3. Puis la néo-Crampon, sous son vrai nom, dans son propre fichier.
-4. Les commentaires plus tard, après un accord écrit.
+4. Les commentaires latins plus tard, après un accord écrit.
 
-L'écran peut être construit et testé avant ces accords, avec des versets inventés marqués « exemple ».
+Rien de la Bible n'est codé avant la fin de la phase 3.
+
+Ensuite, l'écran peut être construit et testé avant ces accords, avec des versets inventés marqués « exemple ».
 
 ## Questions pour le propriétaire
 
@@ -303,19 +431,23 @@ L'écran peut être construit et testé avant ces accords, avec des versets inve
 - *Conseil : A.*
 
 **2. La première Bible française.**
-- A : Fillion, après avoir demandé l'origine de l'ePub à l'auteur du dépôt et comparé un échantillon au fac-similé.
-- B : la néo-Crampon tout de suite, car sa licence est claire.
-- *Conseil : A. Fillion suit la Vulgate, donc le latin affiché au-dessus. B si l'origine reste inconnue.*
+- A : Fillion, édition de Scriptura, après la réponse écrite de l'éditeur et la comparaison d'un échantillon au
+  fac-similé.
+- B : la Bible de Tours (1866), même éditeur, mêmes questions à lui poser.
+- *Conseil : A. Fillion suit la Vulgate de près, a le latin en regard et un commentaire, et l'origine de son fichier
+  est connue. Le courrier est à toi ; les cinq points à demander sont plus haut.*
 
 **3. Quel Crampon ?**
 - A : la néo-Crampon Libre, nommée ainsi, avec les conditions de CC BY-SA.
 - B : l'édition de 1923, après recherche de ses réviseurs et extraction du texte.
-- *Conseil : A. Fais confirmer par une personne compétente le point des verrous des magasins d'apps.*
+- *Conseil : A, et seulement comme seconde Bible. Fais confirmer par une personne compétente le point des verrous des
+  magasins d'apps. Le Crampon de 1894-1904 de Scriptura a encore trop de fautes.*
 
 **4. Les commentaires.**
-- A : écrire à la Fundación Tomás de Aquino pour demander un accord, app et dépôt séparément.
-- B : transcrire une édition du XIXᵉ siècle, avec relecture ligne à ligne.
-- *Conseil : A, et ne pas retenir la phase 8 pour cela. Le courrier est à toi.*
+- A : celui de Fillion dans la première version, avec la même demande à l'éditeur de Scriptura. Les commentaires
+  latins attendent un accord de la Fundación Tomás de Aquino.
+- B : attendre les commentaires latins.
+- *Conseil : A. Il est en français, lié aux versets, et son auteur est mort en 1927.*
 
 **5. La table de numérotation.** Acceptes-tu le téléchargement de la table de STEPBible (CC BY 4.0, 5,8 Mo) ?
 - A : oui, puis contrôle sur nos fichiers.
@@ -323,13 +455,13 @@ L'écran peut être construit et testé avant ces accords, avec des versets inve
 - *Conseil : A. À la main, le risque d'erreur est plus grand.*
 
 **6. Où mettre les textes ?**
-- A : la Vulgate et une Bible française livrées avec l'app.
-- B : la Vulgate livrée, le reste à télécharger une fois.
-- *Conseil : A. Environ 12 Mo de plus, et aucun serveur.*
+- A : la Vulgate, Fillion et son commentaire livrés avec l'app, sans les images.
+- B : la Vulgate et le français livrés, le commentaire à télécharger une fois.
+- *Conseil : A. Environ 26 Mo de plus avant compression, et aucun serveur.*
 
 ## Sources
 
-Pages lues le 24 décembre 2026.
+Pages lues le 24 décembre 2026, sauf mention. Les cinq EPUB mesurés ne sont pas dans le dépôt.
 
 1. [IPKat, sur l'arrêt C-649/23](https://ipkitten.blogspot.com/2026/03/cjeu-rules-that-derivative-works-enjoy.html)
 2. [Livres Hebdo, éditions critiques et droit d'auteur](https://www.livreshebdo.fr/article/la-protection-des-editions-critiques-par-le-droit-dauteur)
@@ -363,3 +495,7 @@ Pages lues le 24 décembre 2026.
 30. [Bodleian Library, notice de la *Catena*](https://textinc7-person.bodleian.ox.ac.uk/catalog/tit00225000) (vu dans un résultat de recherche ; le site n'a pas répondu)
 31. [Alliance de Copenhague, tables de numérotation](https://github.com/Copenhagen-Alliance/versification-specification) (données CC BY-SA 4.0)
 32. [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data), dossier `Versification`
+33. [Scriptura, notice légale](https://scriptura.fsspx.org/en/legal-notice), mise à jour le 6 décembre 2026 (copie du 24 décembre 2026 ; page non relue, accès automatique refusé)
+34. [Internet Archive, Fillion, tome 4](https://archive.org/details/lasaintebibletex04fill) et [catalogue de Kozani, tome VII](https://catalogue.kozlib.gr/vufind/Record/38692/Details?lng=en) (vus dans des résultats de recherche)
+35. [BnF, *La Sainte Bible*, Mame, 1866](https://archive.org/download/bnf-bpt6k1044316d/bnf-bpt6k1044316d.pdf) (vu dans un résultat de recherche)
+36. [Wikisource, page de discussion du Glaire de 1905](https://fr.wikisource.org/wiki/Discussion:La_sainte_Bible_selon_la_Vulgate_(J.-B._Glaire)) et page « Livre » du même fichier
