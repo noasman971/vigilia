@@ -25,10 +25,13 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
-/** Faux script : rend le mois préparé, note chaque lancement, échoue si le mois n'est pas préparé. */
-function writeFakeScript(): string {
+/**
+ * Faux script : rend le mois préparé, note chaque lancement, échoue si le mois n'est pas préparé.
+ * `changes` remplace ou ajoute des diagnostics.
+ */
+function writeFakeScript(changes: Readonly<Record<string, string>> = {}): string {
   const path = join(directory, 'fake-oracle.mjs');
-  const diagnostics = Object.entries(createHoursDiagnostics(224)).filter(
+  const diagnostics = Object.entries({ ...createHoursDiagnostics(224), ...changes }).filter(
     ([name]) => name !== 'unexpected-stderr-lines',
   );
   writeFileSync(
@@ -96,6 +99,16 @@ describe('runHoursMonths', () => {
       expect(again.outcomes).toMatchObject([{ isReused: true }]);
     },
   );
+});
+
+test('lignes sans clé : un problème, et les heures à regarder', { timeout: 60_000 }, async () => {
+  prepareMonth('2026-02');
+  const messages: string[] = [];
+  const context = createContext({ log: (message) => messages.push(message) });
+  writeFakeScript({ 'uncovered-lines': '3', 'uncovered-hours': '2026-02-03, Laudes' });
+  const { outcomes } = await runHoursMonths(['2026-02'], 1, context);
+  expect(messages).toContain('hours-2026-02.jsonl : lignes sans clé : 2026-02-03, Laudes.');
+  expect(listHoursOutputProblems('f', outcomes[0]!.output)).toEqual(['f : uncovered-lines = 3 (0 attendu).']);
 });
 
 describe('listHoursOutputProblems', () => {

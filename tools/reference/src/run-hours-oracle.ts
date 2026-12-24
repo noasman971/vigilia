@@ -13,9 +13,10 @@ import {
   readDivinumOfficiumConfig,
 } from '@vigilia/content-builder';
 import { listMonths, readHoursOracleOptions, type HoursOracleOptions } from './liturgy/hours-command.ts';
-import { readHoursManifest, type HoursCacheKey, type HoursManifest } from './liturgy/hours-manifest.ts';
+import { readHoursManifest, type HoursManifest } from './liturgy/hours-manifest.ts';
 import {
   HOURS_MANIFEST_FILE_NAME,
+  HOURS_ORACLE_SCRIPTS,
   HOURS_ORACLE_SCRIPT_PATH,
   describeHoursFileName,
 } from './liturgy/hours-paths.ts';
@@ -25,7 +26,6 @@ import {
   type HoursMonthOutcome,
   type HoursRunContext,
 } from './liturgy/hours-run.ts';
-import { describeMissingTemplates, readHoursTemplate } from './liturgy/hours-template.ts';
 import { ORACLE_EXIT_CODES, chooseOracleExitCode } from './liturgy/oracle-command.ts';
 import { computeOracleCacheKey, readSparseCheckoutPatterns } from './liturgy/oracle-manifest.ts';
 import { describeOraclePlatform, prepareOutputDirectory, readPerlVersion } from './liturgy/run-oracle.ts';
@@ -43,19 +43,7 @@ function readPreviousManifest(options: HoursOracleOptions): HoursManifest | null
   }
 }
 
-function computeCacheKey(commit: string, cacheDirectory: string, perlExecutable: string): HoursCacheKey {
-  const template = readHoursTemplate(cacheDirectory);
-  const key = computeOracleCacheKey({
-    divinumOfficiumCommit: commit,
-    sparseCheckoutPatterns: readSparseCheckoutPatterns(cacheDirectory),
-    perlVersion: readPerlVersion(perlExecutable),
-    platform: describeOraclePlatform(),
-    scripts: { [describeRepositoryPath(HOURS_ORACLE_SCRIPT_PATH)]: HOURS_ORACLE_SCRIPT_PATH },
-  });
-  return { ...key, template: { state: template.state, files: { ...template.files } } };
-}
-
-/** Contrôle la copie de Divinum Officium et Perl, puis prépare le contexte. */
+/** Contrôle la copie de Divinum Officium (gabarits compris) et Perl, puis prépare le contexte. */
 function prepareContext(options: HoursOracleOptions): HoursRunContext {
   const config = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig);
   const cacheDirectory = DEFAULT_CONTENT_PATHS.divinumOfficiumCache;
@@ -69,7 +57,13 @@ function prepareContext(options: HoursOracleOptions): HoursRunContext {
     scriptPath: HOURS_ORACLE_SCRIPT_PATH,
     cacheDirectory,
     outputDirectory: options.output,
-    cacheKey: computeCacheKey(config.commit, cacheDirectory, perl.executable),
+    cacheKey: computeOracleCacheKey({
+      divinumOfficiumCommit: config.commit,
+      sparseCheckoutPatterns: readSparseCheckoutPatterns(cacheDirectory),
+      perlVersion: readPerlVersion(perl.executable),
+      platform: describeOraclePlatform(),
+      scripts: HOURS_ORACLE_SCRIPTS,
+    }),
     previousManifest: readPreviousManifest(options),
     isForced: options.isForced,
     log: (message) => console.log(message),
@@ -99,8 +93,6 @@ async function runHoursOracle(options: HoursOracleOptions): Promise<number> {
   const context = prepareContext(options);
   const months = listMonths(options.range);
   prepareOutputDirectory(options.output, months.map(describeHoursFileName));
-  const missingTemplates = describeMissingTemplates(context.cacheKey.template);
-  if (missingTemplates !== null) console.log(`Attention : ${missingTemplates}`);
   const { outcomes, failures } = await runHoursMonths(months, options.jobs, context);
   if (failures.length > 0) {
     const messages = failures.map(({ fileName, error }) => `- ${fileName} : ${describeError(error)}`);

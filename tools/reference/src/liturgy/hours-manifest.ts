@@ -3,32 +3,22 @@
  *
  * Il est à part de celui de l'oracle du calendrier et de la messe : ni l'un ni l'autre ne fait recalculer
  * l'autre. Clé de cache : celle de `oracle-manifest.ts` (commit, motifs du sparse-checkout, script, Perl,
- * plateforme), et l'état des gabarits. Il est écrit après chaque mois fini : un lancement interrompu reprend
- * où il s'est arrêté. Il ne contient aucun texte.
+ * plateforme). Le commit et les motifs, sur une copie sans modification, disent aussi les gabarits. Il est écrit
+ * après chaque mois fini : un lancement interrompu reprend où il s'est arrêté. Il ne contient aucun texte.
  */
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateWithSchema } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { describeRepositoryPath } from '../paths.ts';
-import { HOURS_TEMPLATE_STATES } from './hours-line.ts';
 import { HOURS_MANIFEST_FILE_NAME } from './hours-paths.ts';
-import { HOURS_TEMPLATE_NAMES } from './hours-template.ts';
 import { computeFileSha256Label } from './oracle-fingerprints.ts';
-import { oracleManifestSchema } from './oracle-manifest.ts';
+import { oracleManifestSchema, type OracleCacheKey } from './oracle-manifest.ts';
 
 /** Version du format. Un manifeste d'une autre version est ignoré (tout est recalculé). */
-export const HOURS_MANIFEST_SCHEMA_VERSION = 1;
+export const HOURS_MANIFEST_SCHEMA_VERSION = 2;
 
 const sha256Schema = z.string().regex(/^sha256:[0-9a-f]{64}$/u);
-
-const cacheKeySchema = z.strictObject({
-  ...oracleManifestSchema.shape.cacheKey.shape,
-  template: z.strictObject({
-    state: z.enum(HOURS_TEMPLATE_STATES),
-    files: z.record(z.enum(HOURS_TEMPLATE_NAMES), sha256Schema.nullable()),
-  }),
-});
 
 const outputSchema = z.strictObject({
   month: z.string().regex(/^\d{4}-\d{2}$/u),
@@ -41,13 +31,13 @@ const outputSchema = z.strictObject({
 /** Contenu de `hours-manifest.json`. */
 export const hoursManifestSchema = z.strictObject({
   schema: z.literal(HOURS_MANIFEST_SCHEMA_VERSION),
-  cacheKey: cacheKeySchema,
+  cacheKey: oracleManifestSchema.shape.cacheKey,
   /** Nom du fichier → sortie, triés. */
   outputs: z.record(z.string(), outputSchema),
 });
 
 /** Clé de cache des heures. */
-export type HoursCacheKey = z.infer<typeof cacheKeySchema>;
+export type HoursCacheKey = OracleCacheKey;
 /** Une sortie notée au manifeste. */
 export type HoursManifestOutput = z.infer<typeof outputSchema>;
 /** Contenu du manifeste. */

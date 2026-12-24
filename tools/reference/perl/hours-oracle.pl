@@ -34,14 +34,16 @@
 # Deux caches restent, sans effet sur les textes : les lignes brutes des fichiers (do_read) et la liste des
 # couches d'un fichier (setupstring_layers, qui interroge le disque). Ils ne dépendent ni du jour ni de l'heure.
 #
-# ÉCHAFAUDAGE. Les gabarits web/www/horas/Ordinarium/*.txt disent l'ordre des parties et les lignes fixes. Si
-# le gabarit d'une heure manque à la copie, une liste d'étiquettes « # » (%SCAFFOLD) en tient lieu, et la ligne
-# porte « template":"scaffold ». Ce n'est PAS le gabarit de Divinum Officium : ni l'ordre des parties, ni les
-# lignes fixes n'y sont justes, et rien ne doit être comparé sur eux. Ce que calculent les fonctions de Divinum
-# Officium (« state », « commemorations », « content ») n'en dépend pas, sauf la présence d'une partie. Quand
-# les gabarits seront là, getordinarium les lira sans autre changement (« template":"divinum-officium »).
+# GABARITS. getordinarium (horas.pl, l. 587-610) lit web/www/horas/Ordinarium/<Heure>.txt (Minor pour Tierce, Sexte
+# et None) : l'ordre des parties et les lignes fixes. Sans gabarit, le script s'arrête. Le gabarit décide aussi
+# de fonctions appelées, donc de « content » : sans « #Preces Feriales » à Tierce, pas de prières, et l'oraison
+# garde son « &Dominus_vobiscum » (« $precesferiales » : specials.pl, puis orationes.pl, l. 192-206).
 #
-# Sortie standard (UTF-8, JSON::PP, clés triées), champ « schema » = 4 :
+# PARTIES HORS DU GABARIT. specials en ajoute : prélude, litanies, conclusion propre. « content » les donne. Toute
+# ligne d'une heure sans section « Special » doit venir du gabarit, d'une partie de « content », ou de la liste
+# fermée @ADDED_LINES ; sinon elle est comptée (« uncovered-lines », 0 attendu).
+#
+# Sortie standard (UTF-8, JSON::PP, clés triées), champ « schema » = 5 :
 #   - définition : {define, text}, le texte d'une empreinte (16 premiers chiffres de son SHA-256), une fois,
 #     avant la première ligne qui la cite ;
 #   - heure : une ligne par date et par heure :
@@ -135,9 +137,10 @@ POSIX->import(qw(floor));
 
 binmode STDOUT, ':raw:encoding(UTF-8)';
 
-my $SCHEMA_VERSION = 4;
+my $SCHEMA_VERSION = 5;
 my %COUNTS = map { $_ => 0 } qw(units error-units definitions unknown-commemoration-sources missing-prayers
-  repeated-parts merged-headings scaffold-units special-units transfered-calls transfered-tempora-return);
+  repeated-parts merged-headings html-tags uncovered-lines special-units transfered-calls
+  transfered-tempora-return);
 
 # CGI est absent du Perl de Git pour Windows : un objet muet suffit à strictparam.
 {
@@ -227,43 +230,10 @@ sub restore_snapshot {
 }
 take_snapshot();
 
-# --- Échafaudage : étiquettes que specials reconnaît, quand le gabarit de l'heure manque ---
-# Ce n'est pas un gabarit de Divinum Officium. L'ordre est supposé et ne sert à rien ; seules comptent les
-# fonctions que chaque étiquette fait appeler.
-my %SCAFFOLD = (
-  Matutinum => ['#Invitatorium', '#Hymnus', '#Psalmi cum lectionibus', '#Oratio'],
-  Laudes => [
-    '#Psalmi', '#Capitulum Hymnus Versus', '#Canticum: Benedictus', '#Preces Feriales', '#Oratio', '#Conclusio'
-  ],
-  Prima => [
-    '#Hymnus', '#Psalmi', '#Capitulum Responsorium Versus', '#Oratio', '#Martyrologium', '#Lectio brevis',
-    '#Conclusio'
-  ],
-  Minor => ['#Hymnus', '#Psalmi', '#Capitulum Responsorium Versus', '#Preces Feriales', '#Oratio', '#Conclusio'],
-  Vespera => [
-    '#Psalmi', '#Capitulum Hymnus Versus', '#Canticum: Magnificat', '#Preces Feriales', '#Oratio', '#Conclusio'
-  ],
-  Completorium => [
-    '#Lectio brevis', '#Psalmi', '#Hymnus', '#Capitulum Responsorium Versus', '#Canticum: Nunc dimittis',
-    '#Oratio', '#Conclusio', '#Antiphona finalis'
-  ],
-);
-
-# Gabarit d'une heure : Tierce, Sexte et None ont le même (getordinarium, horas.pl, l. 591-592).
-sub describe_template_name {
-  my ($hour) = @_;
-  return $hour =~ /\A(?:Tertia|Sexta|Nona)\z/ ? 'Minor' : $hour;
-}
-
-sub is_template_present {
-  my ($hour) = @_;
-  return -f "$COPY_ROOT/web/www/horas/Ordinarium/" . describe_template_name($hour) . '.txt';
-}
-
 # --- Observation des fonctions de Divinum Officium ---
 # Ce que l'heure courante a rendu : une entrée par partie (voir read_content).
 my (%PARTS, %RAW_PARTS, @OFFICE_RECORDS, $LAST_COMMEMORATED_FILE, $COLLECT_END, @COMMEMORATION_TEXTS);
-my ($CURRENT_CALLS, $ARE_SUNDAY_PRECES_COUNTED);
+my ($CURRENT_CALLS, $ARE_SUNDAY_PRECES_COUNTED, @UNCOVERED_HOURS);
 
 sub reset_observations {
   %PARTS = (nocturns => [], absolutions => [], benedictions => [], lessons => [], preces => []);
@@ -547,16 +517,6 @@ sub neutralize_display_marks {
   *main::setvrbar = sub { return $_[0] };
 }
 
-# Gabarit : celui de Divinum Officium s'il est dans la copie, l'échafaudage sinon.
-sub provide_scaffold {
-  observe('getordinarium', sub {
-    my ($original, @arguments) = @_;
-    my $hour = $arguments[1];
-    return $original->(@arguments) if is_template_present($hour);
-    return ('#Prelude', '', map { ($_, '') } @{$SCAFFOLD{describe_template_name($hour)}});
-  });
-}
-
 # Caches sans effet sur les textes : ni les lignes brutes d'un fichier, ni la liste de ses couches ne dépendent du
 # jour ou de l'heure. Les prototypes de Divinum Officium sont gardés.
 sub cache_file_access {
@@ -593,7 +553,6 @@ observe_collect();
 observe_commemoration_sources();
 observe_display();
 neutralize_display_marks();
-provide_scaffold();
 cache_file_access();
 
 # --- Utilitaires ---
@@ -771,13 +730,73 @@ sub find_element_after_heading {
   return defined $index && $index < $#$script ? $script->[$index + 1] : undef;
 }
 
-# Parties que specials pousse lui-même : verset à la place du capitule, leçon brève de Complies.
+# Gabarit d'une heure, conditions de 1960 appliquées. getordinarium met « #Prelude » en tête, même sans fichier.
+sub read_template {
+  my ($hour) = @_;
+  my @template = main::getordinarium('Latin', $hour);
+  die "gabarit absent ou vide : $main::error\n" unless grep {/\S/} @template[2 .. $#template];
+  return @template;
+}
+
+# Lignes utiles d'éléments de script : ni ligne vide, ni étiquette.
+sub list_script_lines {
+  return grep { $_ ne '' && !/\A#/ } map { s/\A\s+|\s+\z//gr } map { split /\n/ } grep {defined} @_;
+}
+
+# Textes d'une valeur de %PARTS : chaîne, liste ou table.
+sub list_part_texts {
+  my ($value) = @_;
+  return map { list_part_texts($_) } @$value if ref $value eq 'ARRAY';
+  return map { list_part_texts($_) } values %$value if ref $value eq 'HASH';
+  return defined $value && !ref $value ? ($value) : ();
+}
+
+# Parties que specials pousse lui-même : verset à la place du capitule, leçon brève de Complies ; et, hors du
+# gabarit, le prélude (avant la première étiquette), les litanies (« $litaniaflag », specials.pl, l. 356-377), la
+# conclusion propre d'un office ou celle qui annonce l'office des défunts (l. 379-409).
 sub record_inline_parts {
-  my ($script) = @_;
+  my ($template, $script) = @_;
   my $in_loco = '#' . main::translate('Versus in loco', 'Latin');
   record_part('versicleInPlaceOfChapter', find_element_after_heading($script, qr/\A\Q$in_loco\E/));
   record_part('shortLesson', find_element_after_heading($script, qr/\A\s*#Lectio brevis/i))
     if $main::hora eq 'Completorium';
+  my ($first) = grep { defined && /\S/ } @$script;
+  record_part('prelude', $first) if $first !~ /\A\s*#/;
+  if ($main::litaniaflag) {
+    my ($start) = grep { ($script->[$_] // '') =~ /\A\s*#Litani/ } 0 .. $#$script;
+    record_part('litany', join_lines(@$script[$start .. $#$script]) =~ s/\A[^\n]*\n//r);
+    return;
+  }
+  my $conclusion = find_element_after_heading($script, qr/\A\s*#Conclusio/);
+  my %is_fixed = map { $_ => 1 } list_script_lines(@$template);
+  record_part('ownConclusion', $conclusion) if grep { !$is_fixed{$_} } list_script_lines($conclusion);
+}
+
+# Lignes que Divinum Officium ajoute au gabarit et que « content » ne donne pas. Liste fermée.
+my @ADDED_LINES = (
+  qr/\A_\z/,                                        # séparation
+  qr/\A!Hymnus\z/,                                  # titre de l'hymne (hymni.pl)
+  qr/\A!(?:Ad Nocturnum|Nocturnus I{1,3})\z/,       # titre d'un nocturne (specmatins.pl, l. 205-232)
+  qr/\A\$(?:rubrica Pater secreto|Pater noster Et|Pater totum secreto|Amen)\z/,    # leçons (l. 666-704)
+  qr/\A\&lectio\(\d\)\z/,                           # leçon, notée à son affichage
+  qr/\A\$Pretiosa\z/,                               # après le martyrologe (specials.pl)
+  qr/\A(?:\$ant [\w ]+|\&Divinum_auxilium)\z/,      # antienne finale (specials.pl)
+  qr/\A(?:\$Domine exaudi|\&Benedicamus_Domino)\z/, # avant les litanies (specials.pl, l. 367)
+);
+
+# Compte les lignes de l'heure qui ne viennent ni du gabarit, ni d'une partie notée, ni de @ADDED_LINES : une partie
+# que rien ne comparerait. « Jube, domne » est dit avant chaque bénédiction ; absolutions et bénédictions sont
+# notées sans leur titre.
+sub count_uncovered_lines {
+  my ($place, $template, $script) = @_;
+  my @known_texts = (@$template, list_part_texts(\%PARTS), main::prayer('Jube domne', 'Latin'));
+  my %is_known = map { $_ => 1 } list_script_lines(@known_texts);
+  for my $line (list_script_lines(@$script)) {
+    next if $is_known{$line} || $is_known{$line =~ s/\A(?:Absolutio|Benedictio)\.\s*//r};
+    next if grep { $line =~ $_ } @ADDED_LINES;
+    $COUNTS{'uncovered-lines'}++;
+    push @UNCOVERED_HOURS, $place unless @UNCOVERED_HOURS && $UNCOVERED_HOURS[-1] eq $place;
+  }
 }
 
 # Sections du script : étiquette, commentaire entre accolades (setcomment, specials.pl, l. 415-440), lignes.
@@ -794,6 +813,15 @@ sub split_sections {
     push @{$sections[-1]{lines}}, $line;
   }
   return \@sections;
+}
+
+# Texte affiché sans HTML : resolve_refs (horas.pl, l. 189 et 206) n'emploie que « <br/> », avant chaque saut de ligne,
+# et « <span> » autour des mots en noir d'une rubrique. Une autre balise est comptée (« html-tags »).
+sub remove_html {
+  my ($text) = @_;
+  $text =~ s{<br/>|</?span[^<>]*>}{}g;
+  $COUNTS{'html-tags'}++ while $text =~ m{(?<!<)</?[A-Za-z][^<>]*>}g;
+  return $text;
 }
 
 # Donne à chaque section ses unités affichées et ses appels, comme print_content et setcell (webdia.pl), sans HTML
@@ -817,9 +845,8 @@ sub display_units {
     main::process_inline_alleluias(\$text, 'Latin', $main::dayname[0] =~ /Pasc/);
     main::suppress_alleluia(\$text, 0)
       if $main::dayname[0] =~ /Quadp|Quad[1-5]|Quad6-[0-5]/i && !main::Septuagesima_vesp();
-    $text =~ s/\r//g;
-    next unless $text =~ /\S/;
-    push @{$owner->{units}}, $text;
+    $text = remove_html($text =~ s/\r//gr);
+    push @{$owner->{units}}, $text if $text =~ /\S/;
   }
 }
 
@@ -829,8 +856,9 @@ sub read_content {
   my ($sections) = @_;
   my ($final) = map { $_->{text} } grep { $_->{call} =~ /\A\$ant / } map { @{$_->{calls}} }
     grep { $_->{label} =~ /\AAntiphona finalis/i } @$sections;
-  my %content = map { $_ => define_text($PARTS{$_}) } qw(invitatory hymn versicle psalmody chapter
-    versicleInPlaceOfChapter shortResponsory canticle collect commonConclusion martyrology shortLesson);
+  my %content = map { $_ => define_text($PARTS{$_}) } qw(prelude invitatory hymn versicle psalmody
+    chapter versicleInPlaceOfChapter shortResponsory canticle collect commonConclusion martyrology shortLesson litany
+    ownConclusion);
   $content{finalAntiphon} = define_text(clean_part($final));
   $content{$_} = [map { define_text($_) } @{$PARTS{$_}}] for qw(absolutions benedictions preces);
   $content{nocturns} = [
@@ -857,11 +885,13 @@ sub print_hour {
   my ($iso, $hour) = @_;
   prepare_hour($iso, $hour);
   my %unit = (schema => $SCHEMA_VERSION, date => $iso, hour => $hour, state => read_state());
-  $unit{template} = is_template_present($hour) ? 'divinum-officium' : 'scaffold';
   $unit{isSpecial} = is_special_hour() ? JSON::PP::true : JSON::PP::false;
-  my @template = main::getordinarium('Latin', $hour);
+  my @template = read_template($hour);
   my @script = main::specials(\@template, 'Latin');
-  record_inline_parts(\@script) unless $unit{isSpecial};
+  if (!$unit{isSpecial}) {
+    record_inline_parts(\@template, \@script);
+    count_uncovered_lines("$iso, $hour", \@template, \@script);
+  }
   my $sections = split_sections(\@script);
   display_units(\@script, $sections);
   $unit{commemorations} =
@@ -871,7 +901,6 @@ sub print_hour {
   $unit{error} = present($main::error);
   $COUNTS{units}++;
   $COUNTS{'error-units'}++ if defined $unit{error};
-  $COUNTS{'scaffold-units'}++ if $unit{template} eq 'scaffold';
   $COUNTS{'special-units'}++ if $unit{isSpecial};
   print $JSON->encode(\%unit), "\n";
 }
@@ -891,6 +920,8 @@ printf STDERR "diagnostic\tmode\thours\n";
 printf STDERR "diagnostic\tperl-version\t%s\n", $^V;
 printf STDERR "diagnostic\tdates\t%d\n", scalar @DATES;
 printf STDERR "diagnostic\t%s\t%d\n", $_, $COUNTS{$_} for sort keys %COUNTS;
+printf STDERR "diagnostic\tuncovered-hours\t%s\n", join(' ; ', grep {defined} @UNCOVERED_HOURS[0 .. 9])
+  if @UNCOVERED_HOURS;
 printf STDERR "diagnostic\twarning-count\t%d\n", $WARNING_COUNT;
 printf STDERR "diagnostic\tseconds\t%.1f\n", $ELAPSED;
 my @frequent_warnings = (sort { $WARNING_SAMPLES{$b} <=> $WARNING_SAMPLES{$a} || $a cmp $b } keys %WARNING_SAMPLES)[0 .. 9];

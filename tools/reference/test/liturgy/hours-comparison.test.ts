@@ -106,12 +106,18 @@ describe('createHoursComparison', () => {
     ]);
   });
 
-  test('l’état d’une heure « Special » se compare, son contenu non', () => {
-    const hours = [createHour({ isSpecial: true })];
-    const side = createSide({ values: () => ({ winner: 'Sancti/99-01' }) });
-    const { fidelity } = compare(['hours.lauds.winner', family], hours, side);
-    expect(fidelity.countsByFamily.get('hours.lauds.winner')!.identical).toBe(1);
-    expect(fidelity.countsByFamily.get(family)!.special).toBe(1);
+  test('heure « Special » : l’état et une partie rendue se comparent, une partie vide non', () => {
+    const content = createHourContent({ martyrology: 'Martyrologium fictum.' });
+    const hours = [createHour({ hour: 'Prima', isSpecial: true, content })];
+    const values = { winner: 'Sancti/99-01', martyrology: 'Aliud.\n', psalmody: 'Psalmi ficti.\n' };
+    const families = ['hours.prime.winner', 'hours.prime.martyrology', 'hours.prime.psalmody'];
+    const { fidelity } = compare(families, hours, createSide({ values: () => values }));
+    expect(fidelity.countsByFamily.get('hours.prime.winner')).toMatchObject({ identical: 1, special: 0 });
+    expect(fidelity.countsByFamily.get('hours.prime.martyrology')).toMatchObject({
+      different: 1,
+      special: 0,
+    });
+    expect(fidelity.countsByFamily.get('hours.prime.psalmody')).toMatchObject({ different: 0, special: 1 });
   });
 
   test('sans clé active pour une heure, le moteur n’est pas appelé', () => {
@@ -171,10 +177,11 @@ describe('attribution des écarts des réglages', () => {
 test('createHoursCoverage : valeurs, vides, heures « Special », parties sans clé', () => {
   const coverage = createHoursCoverage(HOUR_KEYS);
   coverage.add(createHour({ state: createHourState({ commune: null }) }));
-  coverage.add(createHour({ isSpecial: true, content: createHourContent() }));
+  coverage.add(createHour({ isSpecial: true, content: createHourContent({ psalmody: 'Psalmi ficti.' }) }));
   coverage.add(createHour({ content: createHourContent({ martyrology: 'Textus fictus.' }) }));
   const { byFamily, uncoveredParts } = coverage.finish();
   expect(byFamily.get('hours.lauds.collect')).toEqual({ present: 1, empty: 1, special: 1 });
+  expect(byFamily.get('hours.lauds.psalmody')).toEqual({ present: 2, empty: 1, special: 0 });
   expect(byFamily.get('hours.lauds.commune')).toEqual({ present: 2, empty: 1, special: 0 });
   expect(byFamily.get('hours.lauds.script')).toEqual({ present: 3, empty: 0, special: 0 });
   expect(byFamily.get('hours.prime.collect')).toEqual({ present: 0, empty: 0, special: 0 });

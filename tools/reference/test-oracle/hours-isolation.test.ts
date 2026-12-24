@@ -39,10 +39,8 @@ function listChangedHours(name: keyof typeof REQUESTS): string[] {
 }
 
 describe('état neuf pour chaque heure (26 décembre 2026)', () => {
-  test('huit heures, dans l’ordre du jour, sous l’échafaudage ou les gabarits, jamais les deux', () => {
-    const hours = results.get('alone')!;
-    expect(hours.map(({ hour }) => hour)).toEqual([...ORACLE_HOUR_NAMES]);
-    expect(new Set(hours.map(({ template }) => template)).size).toBe(1);
+  test('huit heures, dans l’ordre du jour', () => {
+    expect(results.get('alone')!.map(({ hour }) => hour)).toEqual([...ORACLE_HOUR_NAMES]);
   });
 
   test('le jour précédent et le suivant, dans le même processus, ne changent rien', () => {

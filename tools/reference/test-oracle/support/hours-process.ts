@@ -16,8 +16,6 @@ export type HoursRequest = {
   readonly hours?: readonly OracleHourName[];
   /** Raccourci fautif du script, pour les tests : l'étape de remise à neuf qu'il saute. */
   readonly skipReset?: 'setupstring-cache' | 'languages';
-  /** Autre copie de Divinum Officium (gabarits factices) ; celle du dépôt par défaut. */
-  readonly copyDirectory?: string;
 };
 
 function buildArguments({ from, to = from, hours, skipReset }: HoursRequest): string[] {
@@ -46,7 +44,7 @@ export function useHoursOracle(): (request: HoursRequest) => Promise<OracleHour[
     const run = await runPerlToFile({
       perlExecutable,
       args: buildArguments(request),
-      cwd: request.copyDirectory ?? COPY,
+      cwd: COPY,
       env: buildPerlEnvironment(process.env),
       path: join(directory, `${++runCount}.jsonl`),
       onLine: (line) => {

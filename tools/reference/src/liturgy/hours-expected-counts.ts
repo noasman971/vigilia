@@ -12,7 +12,6 @@ import { validateWithSchema } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { describeRepositoryPath } from '../paths.ts';
 import { findHourKey } from './hours-keys.ts';
-import { HOURS_TEMPLATE_STATES } from './hours-line.ts';
 
 /** Conseil affiché quand un nombre change. */
 export const HOURS_EXPECTED_COUNTS_UPDATE_HINT =
@@ -30,7 +29,7 @@ const familyCountsSchema = z.strictObject({
   different: countSchema,
   /** Vides des deux côtés : cela ne prouve rien. */
   bothEmpty: countSchema,
-  /** Heures « Special » : non comparées. */
+  /** Partie vide d'une heure « Special » : non comparée. */
   special: countSchema,
 });
 
@@ -39,7 +38,6 @@ export const hoursExpectedCountsSchema = z.strictObject({
   range: z
     .strictObject({ first: monthSchema, last: monthSchema, days: countSchema, hours: countSchema })
     .refine((range) => range.first <= range.last, { error: 'premier mois après le dernier' }),
-  template: z.enum(HOURS_TEMPLATE_STATES),
   policies: z.strictObject({ fidelity: z.literal('divinum-officium'), settings: z.literal('current') }),
   comparedKeys: z.record(familySchema, z.literal('active')),
   keys: z.record(familySchema, familyCountsSchema),

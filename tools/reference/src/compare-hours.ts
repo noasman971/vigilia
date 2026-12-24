@@ -18,8 +18,9 @@ import {
   writeHoursExpectedCounts,
 } from './liturgy/hours-expected-counts.ts';
 import { HOUR_KEYS } from './liturgy/hours-keys.ts';
-import { HOURS_EXPECTED_COUNTS_PATH } from './liturgy/hours-paths.ts';
+import { HOURS_EXPECTED_COUNTS_PATH, HOURS_ORACLE_SCRIPTS } from './liturgy/hours-paths.ts';
 import { LITURGY_EXIT_CODES } from './liturgy/liturgy-command.ts';
+import { computeScriptFingerprints } from './liturgy/oracle-manifest.ts';
 import { describeRepositoryPath } from './paths.ts';
 
 /**
@@ -37,8 +38,6 @@ function writeReports(outcome: HoursCompareOutcome, directory: string): void {
     writeFileSync(join(directory, name), `${JSON.stringify(value, null, 2)}\n`);
   write('summary.json', {
     measured: outcome.measured,
-    missingTemplates: outcome.missingTemplates,
-    suspendedKeys: outcome.suspendedKeys.map(({ family }) => family),
     coverage: Object.fromEntries(outcome.coverage.byFamily),
     uncoveredParts: Object.fromEntries(outcome.coverage.uncoveredParts),
     problems: outcome.problems,
@@ -51,16 +50,9 @@ function writeReports(outcome: HoursCompareOutcome, directory: string): void {
 }
 
 function printKeys(outcome: HoursCompareOutcome): void {
-  const { comparedKeys, comparison, missingTemplates, suspendedKeys } = outcome;
-  const templateKeys = HOUR_KEYS.filter(({ definition }) => definition.source === 'template');
+  const { comparedKeys, comparison } = outcome;
   console.log(`Clés : ${HOUR_KEYS.length} définies, ${comparedKeys.length} comparée(s).`);
   if (comparison === null) console.log('Côté Vigilia : le moteur ne calcule pas encore les heures.');
-  if (missingTemplates !== null) {
-    const names = [...new Set(templateKeys.map(({ definition }) => definition.key))].join(', ');
-    console.log(
-      `Clés désactivées (${templateKeys.length} : ${names}), dont ${suspendedKeys.length} déclarée(s) : ${missingTemplates}`,
-    );
-  }
   for (const [family, counts] of comparison?.fidelity.countsByFamily ?? []) {
     console.log(
       `- ${family} : ${counts.identical} identiques, ${counts.identicalModuloBlankLines} aux lignes vides près, ` +
@@ -69,13 +61,11 @@ function printKeys(outcome: HoursCompareOutcome): void {
   }
 }
 
-/** Familles disponibles auxquelles l'oracle ne donne jamais de valeur sur la plage. */
-function listAlwaysEmptyFamilies({ coverage, missingTemplates }: HoursCompareOutcome): string[] {
-  return HOUR_KEYS.filter(
-    ({ definition, family }) =>
-      (definition.source !== 'template' || missingTemplates === null) &&
-      coverage.byFamily.get(family)?.present === 0,
-  ).map(({ family }) => family);
+/** Familles auxquelles l'oracle ne donne jamais de valeur sur la plage. */
+function listAlwaysEmptyFamilies({ coverage }: HoursCompareOutcome): string[] {
+  return HOUR_KEYS.filter(({ family }) => coverage.byFamily.get(family)?.present === 0).map(
+    ({ family }) => family,
+  );
 }
 
 function printOutcome(outcome: HoursCompareOutcome, options: HoursCompareOptions): void {
@@ -83,8 +73,7 @@ function printOutcome(outcome: HoursCompareOutcome, options: HoursCompareOptions
   const { range } = measured;
   const { counts } = crossCheck;
   console.log(
-    `Comparaison des heures, ${range.first} à ${range.last} : ${range.days} jours, ${range.hours} heures ; ` +
-      `gabarit ${measured.template === 'scaffold' ? 'ÉCHAFAUDAGE' : 'de Divinum Officium'}.`,
+    `Comparaison des heures, ${range.first} à ${range.last} : ${range.days} jours, ${range.hours} heures.`,
   );
   printKeys(outcome);
   const alwaysEmpty = listAlwaysEmptyFamilies(outcome);
@@ -113,6 +102,7 @@ export function runHoursCompareCommand(args: readonly string[]): number {
     const options = readHoursCompareOptions(args);
     const outcome = runHoursComparison(options, {
       pinnedCommit: readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig).commit,
+      scripts: computeScriptFingerprints(HOURS_ORACLE_SCRIPTS),
       expected: readHoursExpectedCounts(HOURS_EXPECTED_COUNTS_PATH),
       side: ENGINE_HOURS_SIDE,
     });

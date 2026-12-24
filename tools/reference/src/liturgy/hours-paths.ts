@@ -6,10 +6,15 @@
  */
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REFERENCE_CACHE_DIRECTORY } from '../paths.ts';
+import { REFERENCE_CACHE_DIRECTORY, describeRepositoryPath } from '../paths.ts';
 
 /** Script Perl qui interroge le moteur de Divinum Officium, heure par heure. */
 export const HOURS_ORACLE_SCRIPT_PATH = fileURLToPath(new URL('../../perl/hours-oracle.pl', import.meta.url));
+
+/** Scripts qui font l'oracle des heures : nom affiché → chemin. Leurs empreintes entrent dans la clé de cache. */
+export const HOURS_ORACLE_SCRIPTS: Readonly<Record<string, string>> = {
+  [describeRepositoryPath(HOURS_ORACLE_SCRIPT_PATH)]: HOURS_ORACLE_SCRIPT_PATH,
+};
 
 /** Dossier des sorties, à part de celui de l'oracle du calendrier et de la messe. */
 export const DEFAULT_HOURS_OUTPUT_DIRECTORY = join(REFERENCE_CACHE_DIRECTORY, 'liturgy', 'hours');

@@ -15,6 +15,7 @@ const REQUESTS: readonly HoursRequest[] = [
   { from: '2026-01-10', hours: ['Matutinum'] },
   { from: '2026-01-21', hours: ['Matutinum'] },
   { from: '2026-04-02', to: '2026-04-05' },
+  { from: '2026-04-25', hours: ['Laudes', 'Vespera'] },
   { from: '2026-05-14', hours: ['Matutinum'] },
   { from: '2026-10-10', hours: ['Laudes', 'Vespera', 'Completorium'] },
   { from: '2026-11-02' },
@@ -214,6 +215,16 @@ describe('heures « Special »', () => {
     }
   });
 
+  test('2 novembre : Prime rend son martyrologe, seule partie notée d’une heure « Special »', () => {
+    const { martyrology, ...others } = find('2026-11-02', 'Prima').content;
+    expect(martyrology).not.toBeNull();
+    expect(
+      Object.values(others)
+        .flat()
+        .filter((value) => value !== null),
+    ).toEqual([]);
+  });
+
   test('2 novembre : un verset à la place du capitule à Laudes', () => {
     const { chapter, versicleInPlaceOfChapter } = find('2026-11-02', 'Laudes').content;
     expect(chapter).toBeNull();
@@ -245,8 +256,39 @@ describe('Prime et Complies', () => {
   });
 });
 
-test('avril 2035 : litanies des Rogations un 30 avril, dans l’Écriture de la Ve semaine', () => {
-  const { scripture, winner } = find('2035-04-30', 'Laudes').state;
-  expect(winner).toBe('Sancti/04-30.txt');
-  expect(scripture).toBe('Tempora/Pasc5-1r.txt');
+describe('parties que Divinum Officium ajoute hors du gabarit', () => {
+  // [date, heure, parties rendues]
+  const ADDED_PARTS = ['prelude', 'litany', 'ownConclusion'] as const;
+  test.each([
+    ['2026-04-02', 'Vespera', ['prelude']],
+    ['2026-04-03', 'Vespera', ['prelude']],
+    ['2026-04-05', 'Matutinum', ['prelude']],
+    ['2026-04-05', 'Laudes', ['prelude']],
+    ['2026-04-05', 'Vespera', []],
+    ['2026-04-25', 'Laudes', ['litany']],
+    ['2026-04-25', 'Vespera', []],
+    ['2026-11-02', 'Matutinum', ['ownConclusion']],
+    ['2026-11-02', 'Laudes', ['ownConclusion']],
+    ['2026-11-02', 'Vespera', ['ownConclusion']],
+    ['2026-12-26', 'Laudes', []],
+    ['2035-04-30', 'Laudes', ['litany']],
+  ] as const)('%s, %s : %j', (date, name, expected) => {
+    const { content } = find(date, name);
+    expect(ADDED_PARTS.filter((part) => content[part] !== null)).toEqual(expected);
+  });
+
+  test.each(['2026-04-25', '2035-04-30'])('%s : les litanies closent Laudes, et elles seules', (date) => {
+    const { content, sections } = find(date, 'Laudes');
+    const litany = sections.at(-1)!;
+    expect(litany.label).toBe('Litaniæ');
+    expect(litany.script?.split('\n').filter((line) => line !== '')).toEqual(content.litany?.split('\n'));
+    expect(litany.calls.map(({ call }) => call)).toContain('&psalm(69)');
+    expect(sections.at(-2)!.script).toBe('$Domine exaudi\n&Benedicamus_Domino');
+  });
+
+  test('Rogations de 2035, un 30 avril : dans l’Écriture de la Ve semaine', () => {
+    const { scripture, winner } = find('2035-04-30', 'Laudes').state;
+    expect(winner).toBe('Sancti/04-30.txt');
+    expect(scripture).toBe('Tempora/Pasc5-1r.txt');
+  });
 });

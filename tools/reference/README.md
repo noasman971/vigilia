@@ -430,22 +430,24 @@ commit épinglé. C'est la référence du moteur de l'office (phase 5, lot L2). 
 
 Codes de sortie : ceux de l'oracle du calendrier (0 succès ; 1 diagnostic non nul ; 2 exécution impossible).
 
-### Gabarits absents : l'échafaudage
+### Gabarits, et parties hors du gabarit
 
 Les six fichiers `web/www/horas/Ordinarium/` (`Completorium`, `Laudes`, `Matutinum`, `Minor`, `Prima`,
-`Vespera`) disent l'ordre des parties d'une heure et ses lignes fixes. La copie ne les a pas, et leur
-téléchargement attend l'accord du propriétaire (lot L0). D'ici là, `perl/hours-oracle.pl` emploie un
-**échafaudage** (`%SCAFFOLD`) : une liste d'étiquettes, qui ne sert qu'à faire appeler les fonctions. Son
-ordre est supposé : **il ne dit rien de l'office**. Chaque ligne et le manifeste le notent
-(`template: "scaffold"`), et la commande l'annonce.
+`Vespera`) disent l'ordre des parties d'une heure et ses lignes fixes. Ils sont dans la copie depuis le
+24 décembre 2026 (lot L0) ; le script les lit par `getordinarium`, comme Divinum Officium. Sans un gabarit
+demandé, il s'arrête en le nommant (testé). L'échafaudage qui en tenait lieu n'existe plus.
 
-- Ce qui n'en dépend pas : l'état, les mémoires, le contenu de chaque partie.
-- Ce qui en dépend, donc à ne pas lire avant L0 : l'ordre des parties, les lignes fixes, le début de l'heure
-  (« Allelúja » ou « Laus tibi »), les prières de Prime et de Complies, l'oraison de Prime hors du triduum.
-
-Quand les six fichiers seront là, rien n'est à réécrire : le script les lit par `getordinarium`, la clé de cache
-change (les empreintes des gabarits y sont), tout est recalculé, et la comparaison lève la suspension des clés
-du gabarit. **Vérifié avec un gabarit factice** (`test-oracle/hours-template.test.ts`) ; pas testé avec les vrais.
+- Le gabarit décide aussi du **contenu**, pas seulement de l'ordre. `#Preces Feriales` n'est qu'à Laudes et à
+  Vêpres ; l'oraison qui suit des prières perd son « Dómine, exáudi » (`$precesferiales`, `specials.pl` puis
+  `specials/orationes.pl`, l. 192-206). L'échafaudage mettait des prières à Tierce, Sexte et None : leur oraison
+  était fausse ces jours-là. Test : 18 février 2026, `hours-template.test.ts`.
+- Divinum Officium ajoute des parties **hors du gabarit** (`specials.pl`) : prélude avant la première étiquette
+  (Matines et Laudes de Pâques, Vêpres des Jeudi et Vendredi saints), litanies des saints à la fin de Laudes
+  (l. 356-377), conclusion propre (défunts, l. 379-385). `content` les donne : `prelude`, `litany`,
+  `ownConclusion`.
+- **Aucune ligne ne reste sans clé en silence.** Dans une heure sans section « Special », chaque ligne doit
+  venir du gabarit, d'une partie de `content`, ou d'une liste fermée d'appels et de titres (`@ADDED_LINES`).
+  Les autres sont comptées (`uncovered-lines`, 0 attendu), et la commande nomme les heures touchées.
 
 ### Fonctionnement
 
@@ -463,24 +465,25 @@ du gabarit. **Vérifié avec un gabarit factice** (`test-oracle/hours-template.t
    recalculées). Le manifeste est réécrit après chaque mois : un lancement interrompu reprend où il s'est arrêté.
    Un mois en échec n'arrête pas les autres.
 4. Clé de cache (`src/liturgy/hours-manifest.ts`) : celle de l'autre oracle (commit, motifs du sparse-checkout,
-   script, Perl, plateforme), et l'état des gabarits.
+   script, Perl, plateforme). Le commit et les motifs disent aussi les gabarits : la copie est refusée si un
+   fichier y est modifié ou absent. **Changer `perl/hours-oracle.pl` fait donc tout recalculer**, et la
+   comparaison refuse les sorties d'un autre script.
 
 Ne pas lancer deux fois l'oracle en même temps dans le même dossier : le dernier manifeste écrit l'emporte.
 
 ### Sorties (jamais versionnées, jamais en artefact de CI)
 
 `.cache/reference/liturgy/hours/` : `hours-AAAA-MM.jsonl` (avec les textes) et `hours-manifest.json` (sans
-texte). Deux sortes de lignes (champ `schema` : 4) : `{define, text}`, le texte d'une empreinte, écrit une seule
+texte). Deux sortes de lignes (champ `schema` : 5) : `{define, text}`, le texte d'une empreinte, écrit une seule
 fois par fichier ; et une ligne par heure :
 
 | Champ | Contenu |
 |---|---|
-| `template` | `scaffold` ou `divinum-officium`. |
-| `isSpecial` | Le gagnant a une section « Special <Heure> », qui remplace le gabarit (Complies du triduum ; Prime, Tierce, Sexte, None et Complies des défunts). Les fonctions ne sont alors pas appelées : `content` est vide, `sections` dit tout. |
+| `isSpecial` | Le gagnant a une section « Special <Heure> », qui remplace le gabarit (Complies du triduum ; Prime, Tierce, Sexte, None et Complies des défunts). `sections` dit tout ; `content` ne donne que ce que cette section appelle : en 2026, le martyrologe de Prime le 2 novembre, rien d'autre. |
 | `state` | Après `precedence` : gagnant, rang, titre, classe, couleur, commun, semaine, jour, semaine du mois, côté (1 : Ires Vêpres et leurs Complies ; 2 : de Matines à None ; 3 : IIes), office concurrent et son côté, office en occurrence, Écriture courante, schéma de Laudes, règles. |
 | `commemorations` | Mémoires dites : clé de tri, origine, texte. `null` si `oratio` n'est pas appelée. |
-| `content` | Ce que rend chaque fonction : invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons et répons, Te Deum, psalmodie (antiennes et appels `&psalm(n)`), capitule, verset (ou verset à la place du capitule), répons bref, cantique, prières, oraison, conclusion commune des mémoires, martyrologe, leçon brève, antienne finale. |
-| `sections` | L'heure entière, découpée sur ses étiquettes : lignes d'avant l'affichage, texte affiché sans HTML, appels développés. |
+| `content` | Chaque partie, avant l'affichage : prélude, invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons et répons, Te Deum, psalmodie (antiennes et appels `&psalm(n)`), capitule, verset (ou verset à la place du capitule), répons bref, cantique, prières, oraison, conclusion commune des mémoires, martyrologe, leçon brève, litanies, conclusion propre, antienne finale. |
+| `sections` | L'heure entière, découpée sur ses étiquettes : lignes d'avant l'affichage, texte affiché, balises HTML ôtées (`<br/>`, `<span>` ; une autre est comptée, `html-tags`), appels développés. |
 
 Lire un fichier : `createHoursLineReader()` rend chaque heure avec ses textes.
 
@@ -488,16 +491,19 @@ Lire un fichier : `createHoursLineReader()` rend chaque heure avec ses textes.
 
 `npm run test:oracle` lance aussi, avec Perl : `hours-isolation.test.ts` (26 décembre 2026 : seul, en série, une
 heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates limites de la phase 5) et
-`hours-template.test.ts` (gabarit factice). Les dates limites gardent les réponses de Divinum Officium, dont ses
+`hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent). Les dates limites gardent les réponses de Divinum Officium, dont ses
 défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
-### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, 4 processus, poste partagé)
+### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
-- 2026, 2 920 heures : 146 s en trois lancements de quatre mois (30 à 66 s chacun), 35,6 Mo, tous les
-  diagnostics à 0. Reprise d'un mois du cache : 0,8 s.
-- 2020-2050 : **pas lancé**. Extrapolation : 1 h 15 et 1,1 Go ; davantage si le poste est chargé.
-- Le texte affiché de 96 heures (12 dates) est identique à celui du prototype sans observateur.
-- Pas testés : Linux, les offices votifs, les vrais gabarits.
+- 2026, 2 920 heures : 225 s avec 3 processus, 36,5 Mo, tous les diagnostics à 0, dont `uncovered-lines` et
+  `html-tags`. Le même calcul avec le script d'avant (7 processus, 64 s, 37,5 Mo) : état, mémoires, contenu,
+  étiquettes, lignes et appels identiques, heure par heure ; seules changent les trois parties ajoutées et les
+  balises ôtées.
+- 2020-2050 : **pas lancé**. Extrapolation : environ 35 min avec 7 processus, 2 h avec 3, et 1,1 Go.
+- Le texte affiché de 96 heures (12 dates) était identique à celui du prototype sans observateur (avant les
+  gabarits ; pas refait).
+- Pas testés : Linux, les offices votifs, `uncovered-lines` hors de 2026 et des dates limites.
 
 ## Comparaison liturgique (`liturgie:comparer`)
 
@@ -882,7 +888,7 @@ le contrôle croisé, contrôle les empreintes et mesure ce que l'oracle dit de 
 | Option | Effet |
 |---|---|
 | (aucune) | Rapport sur la plage de `hours-expected-counts.json`. |
-| `--check` | Code 1 : écart inexpliqué, clé active sans moteur, contrôle croisé en désaccord, partie sans clé, nombre ou empreinte différents. Code 2 : comparaison impossible (oracle absent, modifié, d'un autre commit, ou de diagnostic non nul). |
+| `--check` | Code 1 : écart inexpliqué, clé active sans moteur, contrôle croisé en désaccord, partie sans clé, nombre ou empreinte différents. Code 2 : comparaison impossible (oracle absent, modifié, d'un autre commit, d'un autre `hours-oracle.pl`, ou de diagnostic non nul). La version de Perl n'est pas exigée. |
 | `--update-expected-counts` | Réécrit les nombres mesurés, garde `comparedKeys`. Relire le diff. |
 | `--from`, `--to` | Autre plage (année ou `AAAA-MM`) ; ses nombres ne sont pas jugés. Refusé avec `--check`. |
 | `--hours-oracle`, `--oracle`, `--output` | Dossiers de l'oracle des heures, de celui du calendrier, des rapports. |
@@ -890,15 +896,17 @@ le contrôle croisé, contrôle les empreintes et mesure ce que l'oracle dit de 
 ### Clés
 
 `hours.<heure>.<clé>`, heures sous le nom du moteur (`matins`, `lauds`, `prime`, `terce`, `sext`, `none`,
-`vespers`, `compline`) : 160 familles, définies dans `src/liturgy/hours-keys.ts`. Trois sources :
+`vespers`, `compline`) : 167 familles, définies dans `src/liturgy/hours-keys.ts`. Trois sources :
 
 - **`state`** : `winner`, `rank`, `side`, `color`, `commune`, `week`, `dayOfWeek`, `laudsScheme`, `monthWeek` à
   chaque heure ; `scripture` à Matines ; `concurrent` à Vêpres et à Complies ;
 - **`content`** : une clé par partie rendue, et `commemorations` (identifiants, comme
   `horas.laudesCommemorations`) et `commemorationTexts` à Laudes et à Vêpres ;
-- **`template`** : `script` (étiquettes et lignes d'avant l'affichage) et `text` (texte affiché) des huit heures,
-  `preces` de Prime et de Complies. **Désactivées tant qu'un gabarit manque**, même déclarées : la commande le dit
-  et donne la raison.
+- **`whole`** : l'heure entière, `script` (étiquettes et lignes d'avant l'affichage) et `text` (texte affiché),
+  aux huit heures.
+
+`preces` existe à chaque heure sauf Matines. Elle est toujours vide à Prime, aux petites heures et à Complies
+(lus en 1960, les gabarits de ces heures n'ont pas de prières) : elle ne peut y montrer que des prières que Vigilia dirait de trop.
 
 Chaque unité (une clé, une heure, un jour) reçoit un statut :
 
@@ -908,7 +916,7 @@ Chaque unité (une clé, une heure, un jour) reçoit un statut :
 | `identicalModuloBlankLines` | Même texte, aux lignes vides près. |
 | `different` | Écart. Aucun classement n'existe encore pour les heures : un écart de fidélité fait échouer `--check`. |
 | `bothEmpty` | Rien des deux côtés. **Compté à part, jamais comme identique : cela ne prouve rien.** |
-| `special` | Contenu d'une heure « Special » : non comparé (`state`, `script` et `text` le sont). |
+| `special` | Partie que l'oracle laisse vide dans une heure « Special » : non comparée. Une partie qu'il y donne (martyrologe du 2 novembre) l'est, comme `state`, `script` et `text`. |
 
 `summary.json` donne aussi la couverture de l'oracle : pour chaque clé, active ou non, le nombre d'heures avec une
 valeur, vides, « Special ». La consulter avant d'activer une clé (mémoires à Vêpres : 22 jours sur 365 en 2026 ;
