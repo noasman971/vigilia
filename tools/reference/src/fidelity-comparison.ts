@@ -12,7 +12,9 @@
  * 2. présente chez eux, absente chez nous : `excluded` si une règle de tri la vise, sinon
  *    `missing-from-vigilia` ;
  * 3. présente chez nous, absente chez eux : `absent-from-reference` ;
- * 4. plusieurs variantes chez nous, ou une variante qui dépend du jour : `day-dependent`, non comparée ;
+ * 4. plusieurs variantes chez nous, ou une variante qui dépend du jour : `day-dependent`, non comparée.
+ *    Exception : un fichier d'un dossier hors langue (gabarits des heures). Les deux côtés en donnent
+ *    le texte brut, conditions comprises : il se compare, bien qu'il dépende du jour ;
  * 5. égaux aux espaces près : `identical` ;
  * 6. sinon : `different`.
  *
@@ -37,6 +39,7 @@ import {
   type ComparableText,
   type ContentExclusions,
   type ExclusionMatch,
+  type LanguageIndependentFolder,
 } from '@vigilia/content-builder';
 import { normalizeWhitespace } from './normalization.ts';
 import { describeSectionKey, type ReferenceSection } from './reference-dump.ts';
@@ -74,6 +77,7 @@ export function isComparedStatus(status: FidelityStatus): boolean {
 export const FIDELITY_SCOPES = [
   { scope: 'mass-ordinary', label: 'Ordinaire de la messe', prefixes: ['missa/Ordo/'] },
   { scope: 'office-ordinary', label: "Prières communes de l'office", prefixes: ['horas/Psalterium/Common/'] },
+  { scope: 'hour-templates', label: 'Gabarits des heures', prefixes: ['horas/Ordinarium/'] },
   { scope: 'psalter', label: 'Psautier', prefixes: ['horas/Psalterium/'] },
   { scope: 'martyrology', label: 'Martyrologe', prefixes: ['horas/Martyrologium/'] },
   {
@@ -131,6 +135,8 @@ export type FidelityComparisonInput = {
   /** Textes de la base ; seules les lignes `la` sont lues. */
   vigiliaTexts: readonly ComparableText[];
   exclusions: ContentExclusions;
+  /** Dossiers hors langue, dont les deux côtés rendent les fichiers bruts. Aucun par défaut. */
+  languageIndependentFolders?: readonly LanguageIndependentFolder[];
 };
 
 /**
@@ -158,6 +164,8 @@ type KeyedRecord = {
   section: string;
   reference: ReferenceSection | null;
   variants: VigiliaVariant[];
+  /** Fichier d'un dossier hors langue : texte brut des deux côtés. */
+  isRawFile: boolean;
 };
 
 function selectStatus(
@@ -183,7 +191,7 @@ function selectStatus(
   if (reference === null || variant === undefined) {
     return { status: 'absent-from-reference', exclusion: null, isIdenticalExactly: false };
   }
-  if (variants.length > 1 || variant.isDayDependent) {
+  if (variants.length > 1 || (variant.isDayDependent && !record.isRawFile)) {
     return { status: 'day-dependent', exclusion: null, isIdenticalExactly: false };
   }
   if (normalizeWhitespace(variant.content) === normalizeWhitespace(reference.text)) {
@@ -200,18 +208,29 @@ function compareKeys(left: KeyedRecord, right: KeyedRecord): number {
   return 0;
 }
 
+/** Le fichier vient-il d'un dossier hors langue, que les deux côtés rendent brut ? */
+function isRawFileOf(
+  folders: readonly LanguageIndependentFolder[],
+  { domain, file }: { domain: TextDomain; file: string },
+): boolean {
+  return folders.some((entry) => entry.domain === domain && file.startsWith(`${entry.folder}/`));
+}
+
 /**
  * Compare chaque clé (domaine, fichier, section) des deux côtés.
- * @param input Sections de Divinum Officium, textes de la base, règles de tri.
+ * @param input Sections de Divinum Officium, textes de la base, règles de tri, dossiers hors langue.
  * @returns Une entrée par clé, triée par domaine, fichier, section.
  */
 export function compareWithReference(input: FidelityComparisonInput): FidelityEntry[] {
+  const rawFolders = input.languageIndependentFolders ?? [];
   const records = new Map<string, KeyedRecord>();
   const recordFor = (key: { domain: TextDomain; file: string; section: string }): KeyedRecord => {
     const id = describeSectionKey(key);
     let record = records.get(id);
     if (!record) {
-      record = { domain: key.domain, file: key.file, section: key.section, reference: null, variants: [] };
+      const { domain, file, section } = key;
+      const isRawFile = isRawFileOf(rawFolders, key);
+      record = { domain, file, section, reference: null, variants: [], isRawFile };
       records.set(id, record);
     }
     return record;

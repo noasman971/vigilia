@@ -54,6 +54,7 @@ export {
   ensureDivinumOfficiumCache,
   inspectDivinumOfficiumCache,
   isContentPath,
+  listLanguageIndependentFolders,
   readDivinumOfficiumConfig,
   selectSparseCheckoutPaths,
 } from './divinum-officium.ts';
@@ -64,6 +65,7 @@ export type {
   DivinumOfficiumCorpusConfig,
   DivinumOfficiumScope,
   EnsureCacheOptions,
+  LanguageIndependentFolder,
 } from './divinum-officium.ts';
 export { DivinumOfficiumCorpus, parseSections } from './divinum-officium-corpus.ts';
 export type { CorpusSection, ResolvedSection } from './divinum-officium-corpus.ts';

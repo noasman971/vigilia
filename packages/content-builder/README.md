@@ -32,13 +32,15 @@ Validée par zod (`divinumOfficiumConfigSchema`). Un champ inconnu ou un doublon
 - `commit` : commit épinglé. Pour le changer : modifier ce champ, supprimer `.cache/divinum-officium`,
   relancer `npm run contenu`, puis comparer les chiffres.
 - `publicSparseCheckoutPaths` : motifs sparse-checkout « no-cone » toujours récupérés (dossiers latins,
-  `horas/Help`, `Tabulae`, moteur Perl, `LICENSE`, `README.md`, et le code Perl MIT de
+  `horas/Ordinarium`, `horas/Help`, `Tabulae`, moteur Perl, `LICENSE`, `README.md`, et le code Perl MIT de
   `web/cgi-bin/horas/` et `web/cgi-bin/missa/`, lu par `tools/reference`).
 - `privateSparseCheckoutPaths` : le français, récupéré seulement avec `-- --prive`.
 - `corpora` : corpus lus, dans l'ordre. `languageFolder` (dossier de Divinum Officium), `language`
   (code écrit dans la base), `sourceId` (fiche de `content/sources/`). Deux corpus peuvent avoir la
   même langue ; une fiche ne sert qu'à un corpus. `includedPaths`, facultatif, limite un corpus à
-  certains fichiers.
+  certains fichiers. `languageIndependentFolders`, facultatif : dossiers « domaine/dossier » hors des
+  dossiers de langue (`horas/Ordinarium`, les six gabarits des heures). Chaque fichier entre brut, en
+  `__preamble`, conditions gardées. Un tel dossier n'appartient qu'à un corpus : le latin.
 - `calendarSourceId` : fiche du calendrier et des remplacements du temporal (`Generale.txt`). Elle
   doit être retenue par la construction.
 - `includedFolders` : dossiers lus dans `missa` et `horas`.
@@ -119,12 +121,12 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
   introuvables), textes déclenchés.
 
-Chiffres au commit `12159e71` de Divinum Officium (vérifiés le 10 décembre 2026, après le lot P06 ;
-textes et calendrier inchangés depuis la relecture du lot P04) :
+Chiffres au commit `12159e71` de Divinum Officium (base publique et calendrier : vérifiés le
+24 décembre 2026, avec les six gabarits des heures ; base privée : le 10 décembre 2026, après le lot P06) :
 
 | Base | Textes | Exclus |
 |---|---|---|
-| Publique, `la` | 36 661, dont 465 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
+| Publique, `la` | 36 667, dont 471 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
 | Privée, `fr` | 19 730, dont 55 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
 | Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
 | Remplacements du temporal | 25 lignes de `temporal_substitutions`, dans chaque base | 1 ligne écartée (`C05-18`, jamais lue par Divinum Officium) |
@@ -132,7 +134,7 @@ textes et calendrier inchangés depuis la relecture du lot P04) :
 0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
 `calendarTitles`), 0 substitution refusée. `domainReferences` : 158 en latin (18 renvois écrits,
 140 héritages, dont 2 dans un fichier exclu), 2 en français. Empreinte du contenu de la base publique :
-`sha256:836bc43e…` (`07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
+`sha256:d29ade9c…` (`836bc43e…` avant les gabarits des heures, `07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
 P04) ; base privée : `sha256:1259399a…` (`de6664db…` avant P06). Chiffres courants :
 `docs/modele-de-donnees.md`.
 

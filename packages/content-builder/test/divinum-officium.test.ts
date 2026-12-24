@@ -11,6 +11,7 @@ import {
   ensureDivinumOfficiumCache,
   inspectDivinumOfficiumCache,
   isContentPath,
+  listLanguageIndependentFolders,
   readDivinumOfficiumConfig,
   selectSparseCheckoutPaths,
   type DivinumOfficiumConfig,
@@ -306,6 +307,50 @@ describe('divinumOfficiumConfigSchema', () => {
     expect(config.calendarSourceId).toBe('do-latin');
     expect(config.exclusions.sectionNames.flatMap((group) => group.names)).toEqual(['Comment']);
     expect(config.exclusions.files.flatMap((group) => group.paths)).toContain('missa/Ordo/OrdoN');
+  });
+
+  test('gabarits des heures : lus par le seul corpus latin, dossier dans la copie publique', () => {
+    const config = readDivinumOfficiumConfig(DIVINUM_OFFICIUM_CONFIG_PATH);
+
+    expect(config.corpora.map(listLanguageIndependentFolders)).toEqual([
+      [{ domain: 'horas', folder: 'Ordinarium' }],
+      [],
+    ]);
+    expect(config.publicSparseCheckoutPaths).toContain('/web/www/horas/Ordinarium/');
+  });
+
+  test('dossier hors langue : mal formé, lu deux fois ou lu aussi par includedFolders, refusé', () => {
+    const latin = { languageFolder: 'Latin', language: 'la', sourceId: 'do-latin' };
+    const french = { languageFolder: 'Francais', language: 'fr', sourceId: 'do-french' };
+    const folders = ['horas/Ordinarium'];
+
+    expect(validate({ corpora: [{ ...latin, languageIndependentFolders: folders }, french] })).toEqual([]);
+    // Un dossier sans langue lu par deux corpus entrerait deux fois : en latin, puis en français.
+    expect(
+      validate({
+        corpora: [
+          { ...latin, languageIndependentFolders: folders },
+          { ...french, languageIndependentFolders: folders },
+        ],
+      }),
+    ).toEqual([
+      expect.stringMatching(
+        /^corpora\.1\.languageIndependentFolders\.0 : dossier hors langue lu deux fois : horas\/Ordinarium$/,
+      ),
+    ]);
+    expect(validate({ corpora: [{ ...latin, languageIndependentFolders: ['horas/Psalterium'] }] })).toEqual([
+      expect.stringMatching(
+        /^corpora\.0\.languageIndependentFolders\.0 : dossier hors langue déjà lu par includedFolders : horas\/Psalterium$/,
+      ),
+    ]);
+    const malformed = ['Ordinarium', 'horas/Ordinarium/Laudes', 'horas/Laudes.txt'];
+    expect(validate({ corpora: [{ ...latin, languageIndependentFolders: malformed }] })).toEqual(
+      malformed.map((_, index) =>
+        expect.stringMatching(
+          new RegExp(`^corpora\\.0\\.languageIndependentFolders\\.${index} : dossier attendu sous la forme`),
+        ),
+      ),
+    );
   });
 
   test('configuration de test valide', () => {
