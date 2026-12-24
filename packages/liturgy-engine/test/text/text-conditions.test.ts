@@ -147,7 +147,7 @@ describe('le soir : computeTempusId à Vêpres et à Complies ($vesp_or_comp)', 
     const saturday = parseCivilDate('2026-10-03');
     const evaluate = (monthWeek: string) =>
       computeTempusId('Pent19', saturday, 6, { isEvening: true, monthWeek });
-    expect(evaluate('095-6')).toBe('post Pentecosten');
+    expect(evaluate('094-6')).toBe('post Pentecosten');
     expect(evaluate('101-0')).toBe('post Pentecosten in hieme');
   });
 });

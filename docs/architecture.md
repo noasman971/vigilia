@@ -117,7 +117,7 @@ dépend elle-même du jour, que la messe la lit autrement que l'office, ou que D
 résout à l'affichage (`getrefs`) : 351 textes.
 Le moteur les résout, le jour connu, pour la messe depuis le lot P13 (`liturgy-engine/src/text/` :
 variante, conditions, renvois gardés, `officestring` ; [messe.md](messe.md), « Composition des
-propres ») ; pour l'office, en phase 5. Six d'entre eux sont les gabarits des heures (`horas/Ordinarium/`), que
+propres ») ; pour l'office depuis le lot L4 de la phase 5 (`src/office/texts/` ; [office.md](office.md), 6.1). Six d'entre eux sont les gabarits des heures (`horas/Ordinarium/`), que
 les conditions de 1960 rendent pareils chaque jour ([fidelite.md](fidelite.md), « Gabarits des heures »).
 Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 

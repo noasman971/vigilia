@@ -192,6 +192,7 @@ export function computeDayNameForCondition(day: NamedDay, isEvening = false): st
   if (/Doctor/i.test(day.winnerTitle) || /Doctor/i.test(day.commemorationTitle ?? '')) return 'doctorum';
   const { month, day: dayOfMonth } = day.date;
   if (month === 8 && (dayOfMonth === 6 || (dayOfMonth === 5 && isEvening))) return 'transfigurationis';
+  // DO n'y arrive jamais en 1960 (`$winner` y finit par « .txt », et le motif par « $ ») ; aucun texte ne lit ce nom.
   if (/09-15$|09-DT|Quad5-5$/.test(winner)) return 'septem doloris';
   if (/12-25/.test(winner)) return 'Nativitatis';
   if (/Epi1-[1-6]/.test(day.week)) return 'post Dominicam infra Octavam Epiphaniæ';

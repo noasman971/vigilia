@@ -187,7 +187,10 @@ npm run test:contenu -w @vigilia/liturgy-cli
   paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier ; en-tête entier de
   10 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
   décision née de la composition (`command-line.test.ts`, lot P16, complété à la relecture de la fusion
-  de P15 et P16).
+  de P15 et P16) ;
+- textes de l'office : chaque renvoi gardé d'un fichier du calendrier général se résout, à quatre heures et aux sept
+  féries de sa saison ; liste des 30 conditions qui parlent du temps, du jour ou de l'heure : une nouvelle fait
+  échouer (`office-texts.test.ts`, phase 5, lot L4 ; il importe le lecteur interne du moteur).
 
 Aucun test de ce paquet ne fige l'état d'une entrée du registre ni son réglage courant : politique
 `written-rubrics` ou `divinum-officium`, option imposée, état donné par le test. Une réponse du

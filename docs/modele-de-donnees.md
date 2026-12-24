@@ -448,17 +448,19 @@ ne compare pas les `id`).
 
   Le renvoi est alors gardé tel quel, sans marque `⟦manquant`, comme dans la sortie de `setupstring`,
   et le texte devient dépendant du jour. Les autres renvois de ces sections sont développés comme
-  ailleurs. Ce que `getrefs` en fait à l'affichage (séparateurs `_`, fichier `Feria`, octave déjà
-  commémorée, section visée présente) n'est pas repris. À la messe, rien à faire : aucun de ces 20 textes
-  n'y est lu (**mesuré**, 2020-2050). Pour l'office : à écrire et à comparer jour par jour en phase 5.
+  ailleurs. À la messe, rien à faire : aucun de ces 20 textes n'y est lu (**mesuré**, 2020-2050). Pour
+  l'office, le moteur les développe selon le côté de l'heure depuis le lot L4 de la phase 5
+  (`src/office/texts/inserted-references.ts`, `expandInsertedReferences` ; [office.md](office.md), 6.1) :
+  séparateurs `_` et octave déjà commémorée compris ; pas le fichier `Feria`, qu'aucun renvoi ne vise.
 - Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
 
 **Algorithme de la phase 2** (porté de `SetupString.pl` pour la messe au lot P13 : `src/text/`,
 `text-resolution.ts`, `kept-references.ts`, `text-conditions.ts` ; règles dans
 [messe.md](messe.md), « Composition des propres ». Confirmé par la comparaison jour par jour : 0 écart
 de fidélité sur les dix sections des propres, 11 592 messes de 2020-2050, 273 sections identiques aux
-lignes vides près. L'office (heures) le reprendra en phase 5 ; aucune décision de rubriques ici, hors
-du point `nonRubrica1960Condition`) :
+lignes vides près. L'office (heures) le reprend depuis le lot L4 de la phase 5, avec `TextReader.office` :
+conditions de l'heure, commun pascal, renvois des mémoires laissés à `getrefs` ; [office.md](office.md),
+section 6.1. Aucune décision de rubriques ici, hors du point `nonRubrica1960Condition`) :
 
 1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
    language)`, garder celle de plus grande `position` dont la condition est vraie. `''` l'est
