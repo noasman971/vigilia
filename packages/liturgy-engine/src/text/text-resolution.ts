@@ -24,7 +24,8 @@
  *    **demandé** (le plus externe) qui en décide, pas celui où le renvoi est écrit : s'il est lui-même un
  *    commun `C1`, `C2`, `C3` (`C10` et `C12` comptent, même motif), rien ne change ;
  * 6. une section `[Commemoratio…]` garde ses renvois : `getrefs` les lit selon l'heure
- *    (`src/office/texts/inserted-references.ts`).
+ *    (`src/office/texts/inserted-references.ts`). `[LectioE…]` et `[Evangelium…]` aussi, sauf si leur texte cite un
+ *    commun. DO n'en juge qu'une fois, sur le texte de la section demandée : tous les renvois qui suivent sont lus.
  *
  * Jetons `$…` et `&…`, marques `⟦manquant …⟧` : gardés. Un `__preamble` n'est jamais lu ici.
  * Forme rendue : celle de `setupstring`, lignes jointes par « \n » et terminées par « \n ».
@@ -103,7 +104,7 @@ function applyPaschalCommon(
   return { ...target, file: target.file.replace(/(C[123][abcd]*)(?![p\d])/g, '$1p') };
 }
 
-/** Vrai si `setupstring` laisse les renvois de cette section de l'office à `getrefs` (`SS` l. 813-820). */
+/** Vrai si `setupstring` laisse à `getrefs` les renvois de la section demandée, d'après son texte (`SS` l. 813-820). */
 function keepsReferences(reader: TextReader, section: string, text: string): boolean {
   if (reader.office === undefined) return false;
   if (section.includes('Commemoratio')) return true;
@@ -127,7 +128,8 @@ function readSectionAtDepth(
   if (!variant.isDayDependent) return `${variant.text}\n`;
   const lines = processConditionalLines(variant.text.split('\n'), reader.conditions).lines;
   const text = lines.length === 0 ? '' : `${lines.join('\n')}\n`;
-  if (depth >= MAX_REFERENCE_DEPTH || keepsReferences(reader, requested.section, text)) return text;
+  if (depth === 0 && keepsReferences(reader, requested.section, text)) return text;
+  if (depth >= MAX_REFERENCE_DEPTH) return text;
   return expandKeptReferences(text, { file, section: target.section }, (next) =>
     readSectionAtDepth(reader, applyPaschalCommon(reader, requested, next), requested, depth + 1),
   );

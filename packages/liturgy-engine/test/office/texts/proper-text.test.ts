@@ -24,10 +24,11 @@ describe('findProperText (getproprium)', () => {
     expect(found?.sources).toMatchObject([{ file: TEST_OFFICE_FILE, provenance: 'proper-of-saints' }]);
   });
 
-  it('propre vidé par ses conditions : le commun', () => {
+  it('propre vidé par ses conditions : la recherche s’y arrête, sans prendre au commun', () => {
+    // DO rend « \n », vrai en Perl (vérifié sur des fichiers de remplissage, 24 décembre 2026).
     const own = officeSections(TEST_OFFICE_FILE, { 'Capitulum Sexta': '(ad Vespera)\nTextus proprius' });
     const found = findProperText(openWithCommon([...own, ...common]), 'Capitulum Sexta', ALL);
-    expect(found).toMatchObject({ text: 'Textus communis\n', origin: 'common' });
+    expect(found).toMatchObject({ text: '', origin: 'proper', section: 'Capitulum Sexta' });
   });
 
   it('« ex » toujours, « vide » si la partie l’admet, sans commun jamais', () => {
@@ -43,8 +44,27 @@ describe('findProperText (getproprium)', () => {
   it('« N. » : remplacé dans le commun, gardé dans le propre', () => {
     const name = officeSections(TEST_OFFICE_FILE, { Name: 'Fictum', 'Oratio 1': 'Textus N.' });
     const texts = openWithCommon([...name, ...officeSections('Commune/C4', { Oratio: 'Textus N. alius' })]);
-    expect(findProperText(texts, 'Oratio', ALL)?.text).toBe('Textus Fictum alius\n');
-    expect(findProperText(texts, 'Oratio 1', ALL)?.text).toBe('Textus N.\n');
+    const common = findProperText(texts, 'Oratio', ALL);
+    expect(common?.text).toBe('Textus Fictum alius\n');
+    expect(common?.sources).toMatchObject([
+      { file: 'Commune/C4', section: 'Oratio' },
+      { file: TEST_OFFICE_FILE, section: 'Name' },
+    ]);
+    const proper = findProperText(texts, 'Oratio 1', ALL);
+    expect(proper?.text).toBe('Textus N.\n');
+    expect(proper?.sources).toMatchObject([{ file: TEST_OFFICE_FILE, section: 'Oratio 1' }]);
+  });
+
+  it('septième répons d’un commun de martyrs : celui de `readCommuneText`', () => {
+    const headers = [
+      ...officeSections('Commune/C2p', { Responsory7: 'R. Primum', Responsory7c: 'R. Alterum' }),
+      ...officeSections('Tempora/Pasc2-2', { Responsory1: 'R. Primum' }),
+    ];
+    const texts = createTestOfficeTexts(headers, {
+      commune: { type: 'ex', file: 'Commune/C2p' },
+      scriptureFile: 'Tempora/Pasc2-2',
+    });
+    expect(findProperText(texts, 'Responsory7', ALL)?.text).toBe('R. Alterum\n');
   });
 
   it.each([
@@ -69,7 +89,11 @@ describe('findProperText (getproprium)', () => {
       'Versum 2': 'Textus',
       'Versum Nona': '(ad Vespera)\nAlius',
     });
-    expect(findProperText(openWithCommon(emptied), 'Versum Nona', ALL)).toBeNull();
+    expect(findProperText(openWithCommon(emptied), 'Versum Nona', ALL)).toMatchObject({
+      text: '',
+      origin: 'common',
+      section: 'Versum Nona',
+    });
   });
 
   describe('autre office pris pour commun', () => {
@@ -91,6 +115,28 @@ describe('findProperText (getproprium)', () => {
       ['Titulus;;Duplex;;3', ALL, null],
     ])('« %s », %o → %j', (rank, options, expected) => {
       expect(findProperText(chain(rank), 'Oratio', options)?.text ?? null).toBe(expected);
+    });
+
+    it.each([
+      [5, 'Textus ultimus\n'],
+      [6, null],
+    ])('%i communs de suite → %j', (length, expected) => {
+      const headers = Array.from({ length }, (_, index) =>
+        officeSections(`Sancti/02-0${index + 1}`, {
+          Rank: `Titulus;;Duplex;;3;;ex Sancti/02-0${index + 2}`,
+          ...(index === length - 1 ? { Oratio: 'Textus ultimus' } : {}),
+        }),
+      ).flat();
+      const texts = openWithCommon(headers, 'ex', 'Sancti/02-01');
+      expect(findProperText(texts, 'Oratio', ALL)?.text ?? null).toBe(expected);
+    });
+
+    it('un vrai commun ne renvoie pas à un autre', () => {
+      const headers = [
+        ...officeSections('Commune/C4', { Rank: ';;;;;;ex C5' }),
+        ...officeSections('Commune/C5', { Oratio: 'Textus alius' }),
+      ];
+      expect(findProperText(openWithCommon(headers), 'Oratio', ALL)).toBeNull();
     });
 
     it('puis un autre encore, cinq fois au plus', () => {
@@ -128,6 +174,31 @@ describe('findAntiphonOrVersicle (getantvers)', () => {
     const texts = openWithCommon([...common, ...psalter], 'vide');
     expect(text(findAntiphonOrVersicle(texts, 'Ant', 2))).toBe('Textus communis\n');
     expect(text(findAntiphonOrVersicle(texts, 'Versum', 2))).toBe('V. Textus\nR. Alius\n');
+  });
+
+  it('psautier : le côté 1 avant le 3, le 3 avant le 2', () => {
+    const find = (sides: readonly number[], side: 1 | 2 | 3) => {
+      const sections = Object.fromEntries(sides.map((value) => [`Feria Ant ${value}`, `Textus ${value}`]));
+      const headers = officeSections('Psalterium/Special/Major Special', sections);
+      return text(findAntiphonOrVersicle(createTestOfficeTexts(headers), 'Ant', side));
+    };
+    expect(find([1, 3], 2)).toBe('Textus 1\n');
+    expect(find([2, 3], 1)).toBe('Textus 3\n');
+    expect(find([2], 1)).toBe('Textus 2\n');
+  });
+
+  it('psautier : une section que ses conditions vident arrête la recherche, comme dans DO', () => {
+    const headers = officeSections('Psalterium/Special/Major Special', {
+      'Feria Ant 2': '(ad Vespera)\nTextus',
+      'Feria Ant 1': 'Alius',
+    });
+    expect(text(findAntiphonOrVersicle(createTestOfficeTexts(headers), 'Ant', 2))).toBe('');
+  });
+
+  it('propre vidé par ses conditions : ni l’autre côté, ni le psautier', () => {
+    const own = officeSections(TEST_OFFICE_FILE, { 'Ant 3': '(ad Vespera)\nTextus', 'Ant 1': 'Alius' });
+    const texts = createTestOfficeTexts([...own, ...psalter, ...prayers], { week: 'Pasc2' });
+    expect(text(findAntiphonOrVersicle(texts, 'Ant', 3))).toBe('');
   });
 
   it('temps pascal : nom du temps et alléluia', () => {

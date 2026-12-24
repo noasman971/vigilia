@@ -151,8 +151,16 @@ function readMemorialCollect(texts: OfficeTexts, files: readonly FileId[], secti
   const file = files[0]!;
   const found = readWithCommons(texts, files, name) ?? describeAbsence(file, section);
   const text = /\$Oremus/i.test(found.text) ? found.text : `$Oremus\n${found.text}`;
-  const saint = readFileText(texts, file, 'Name')?.text ?? '';
-  return { text: saint === '' ? text : insertOfficeName(texts, text, saint), sources: found.sources };
+  const collect: OfficeText = { text, sources: found.sources };
+  const saint = readFirst(texts, file, ['Name']);
+  return saint === null ? collect : insertOfficeName(texts, collect, saint);
+}
+
+/** Titre d'une mémoire : ce qui est écrit avant le renvoi, sinon le titre de l'office cité ([Officium]). */
+function readMemorialTitle(texts: OfficeTexts, { before, file }: InsertedReference): OfficeText {
+  if (before !== '') return { text: trimLines(before), sources: [] };
+  const office = readFileText(texts, file, 'Officium');
+  return { text: trimLines(`!Commemoratio ${office?.text ?? ''}`), sources: office?.sources ?? [] };
 }
 
 /** Mémoire entière d'un office cité : antienne, verset, oraison (l. 1026-1134). */
@@ -164,12 +172,12 @@ function expandCollect(texts: OfficeTexts, reference: InsertedReference, side: O
   const collect = /proper/.test(section)
     ? { text: '', sources: [] }
     : readMemorialCollect(texts, files, section);
-  const title = `!Commemoratio ${trimLines(readFileText(texts, file, 'Officium')?.text ?? '')}`;
+  const title = readMemorialTitle(texts, reference);
   const [said, response, prayer] = [antiphon, versicle, collect].map(({ text }) =>
     trimLines(substitute(text, reference)),
   );
   const lines = [
-    trimLines(reference.before === '' ? title : reference.before),
+    title.text,
     `Ant. ${said!.replace(/\s*\*\s*/u, ' ')}`,
     '_',
     response!,
@@ -178,7 +186,7 @@ function expandCollect(texts: OfficeTexts, reference: InsertedReference, side: O
     '_',
     reference.after,
   ];
-  const sources: HourTextSource[] = [...antiphon.sources, ...versicle.sources, ...collect.sources];
+  const sources: HourTextSource[] = [title, antiphon, versicle, collect].flatMap((part) => part.sources);
   return { text: lines.join('\n'), sources };
 }
 

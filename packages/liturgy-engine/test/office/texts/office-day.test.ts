@@ -73,6 +73,17 @@ describe('createOfficeConditionContext', () => {
     expect(context.subjects?.anno).toBe('bissextili');
   });
 
+  it.each([
+    ['gagnant', { file: 'Tempora/Quad6-4' }, 'Tridui Sacri in Cœna Domini'],
+    ['office commémoré', { commemorated: { file: 'Sancti/10-DU', side: 2 } }, 'regis DNJC'],
+    ['titre', { title: 'S. Ficti Doctoris Duplex' }, 'doctorum'],
+    ['règle', { rule: '3 lectiones' }, '3 lectionum'],
+    ['rien de tel', {}, ''],
+  ] as const)('« die » lit %s', (_label, changes, expected) => {
+    const context = createOfficeConditionContext({ ...TEST_OFFICE_DAY, ...changes });
+    expect(context.subjects?.die).toBe(expected);
+  });
+
   it('« tempore » et « die » changent dès Vêpres', () => {
     const eve = {
       ...TEST_OFFICE_DAY,
@@ -157,6 +168,16 @@ describe('describeOfficeTextDay', () => {
       votive: 'Hodie',
       title: 'Titulus Duplex II classis',
     });
+  });
+
+  it('commun : sa forme pascale au temps pascal seulement', () => {
+    const describeCommon = (week: string) => {
+      const office = { ...base, week, kind: 'day', commune: { type: 'ex', name: 'C2' } };
+      const files = withFiles('Commune/C2', 'Commune/C2p');
+      return describeOfficeTextDay(office as unknown as HourOffice, details, files).commune;
+    };
+    expect(describeCommon('Pasc2')).toEqual({ type: 'ex', file: 'Commune/C2p' });
+    expect(describeCommon('Pent19')).toEqual({ type: 'ex', file: 'Commune/C2' });
   });
 
   it('Petit Office : votif C12, sans Écriture courante ; semaine du mois du jour civil', () => {

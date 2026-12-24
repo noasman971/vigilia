@@ -9,7 +9,8 @@
  * 2. si le côté dépasse 1, les mêmes de l'autre côté (`4 - côté` : de 2 à 2, de 3 à 1) ;
  * 3. le psautier (`Psalterium/Special/Major Special`), sous le nom du temps, du côté demandé, puis 1, 3, 2.
  *
- * Au temps pascal, l'alléluia est ajouté à la fin. Rien trouvé : une absence, jamais le « missing » de DO.
+ * Au temps pascal, l'alléluia est ajouté à la fin. Rien trouvé : une absence, jamais le « missing » de DO. Une section
+ * que ses conditions vident arrête la recherche, comme dans DO (`findProperText`) : son texte est vide.
  *
  * `getseant` n'est **pas** porté (l. 602-609 et 631-642) : à Vêpres, sous `Tempora/Quadp1` et `Quadp2`, il dit
  * avant le psautier l'antienne `[Ant 3]` d'une autre férie, omise auparavant, que nomme la table `Stransfer`
@@ -49,7 +50,7 @@ export function findPsalterAntiphonOrVersicle(
 ): OfficeText | null {
   for (const candidate of [side, ...PSALTER_SIDES]) {
     const found = readFileText(texts, MAJOR_SPECIAL_FILE, describePsalterSection(texts, item, candidate));
-    if (found !== null && found.text !== '') return found;
+    if (found !== null) return found;
   }
   return null;
 }

@@ -39,6 +39,17 @@ export function describeMissingTarget(target: ReferenceTarget): string {
   return `⟦manquant ${target.file}:${target.section}⟧`;
 }
 
+/** Marque d'une cible absente (`describeMissingTarget`), à la fin d'un texte. */
+const FINAL_MISSING_MARK = /⟦manquant [^⟧]*⟧\s*$/u;
+
+/**
+ * Vrai si le texte finit par la marque d'une cible absente : rien ne doit s'y ajouter, la marque deviendrait illisible.
+ * @param text Texte lu.
+ */
+export function endsWithMissingMark(text: string): boolean {
+  return FINAL_MISSING_MARK.test(text);
+}
+
 /** Texte de la cible tel que `get_loadtime_inclusion` le rend, substitutions faites. */
 function readInclusionText(target: ReferenceTarget, substitutions: string, read: ReferenceReader): string {
   const text = read(target);

@@ -7,7 +7,9 @@
  * `Pasc7`, une antienne et chaque part d'un verset finissent par « allelúja » ; s'il n'y est pas, il est
  * ajouté : la ponctuation finale devient une virgule. Le mot vient de la base (`Psalterium/Common/Prayers
  * [Alleluia]`), jamais du code : absent, rien n'est ajouté. L'office des défunts et le Petit Office n'en ont pas.
+ * Un texte qui finit par la marque d'une cible absente la garde entière : une absence ne reçoit pas d'alléluia.
  */
+import { endsWithMissingMark } from '../../text/kept-references.ts';
 import type { OfficeText, OfficeTexts } from './office-texts.ts';
 import { readFileText } from './office-texts.ts';
 
@@ -34,9 +36,9 @@ function readAlleluia(texts: OfficeTexts): OfficeText | null {
   return prayer === null || word === undefined ? null : { text: word.toLowerCase(), sources: prayer.sources };
 }
 
-/** Ajoute le mot à la fin d'un texte non vide qui ne l'a pas (`ensure_single_alleluia`). */
+/** Ajoute le mot à la fin d'un texte non vide, ni absent, qui ne l'a pas (`ensure_single_alleluia`). */
 function appendAlleluia(text: string, word: string): string {
-  if (text === '' || ALLELUIA_ENDING.test(text)) return text;
+  if (text === '' || ALLELUIA_ENDING.test(text) || endsWithMissingMark(text)) return text;
   return text.replace(/\p{P}?\s*$/u, () => `, ${word}.`);
 }
 

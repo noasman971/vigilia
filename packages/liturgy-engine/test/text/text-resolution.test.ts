@@ -146,11 +146,25 @@ describe("lecture de l'office (phase 5, lot L4)", () => {
     expect(read({ ...createHourReader(headers, false), office: undefined })).toBe('Textus communis\n');
   });
 
-  it('commun pascal : verset, hymne, oraison et leçon gardent le commun écrit', () => {
-    const headers = [...commons, horas('Sancti/04-07', 'Versum 1', '@Commune/C2:Versum 1', true)];
-    expect(readSection(createHourReader(headers, true), 'Sancti/04-07', 'Versum 1')).toBe(
-      'Versus communis\n',
-    );
+  it.each([
+    // Verset, hymne, oraison et leçon gardent le commun écrit (`SS` l. 519-524).
+    ['Versum 1', 'C2', 'Textus C2'],
+    ['Hymnus Laudes', 'C2', 'Textus C2'],
+    ['Oratio', 'C2', 'Textus C2'],
+    ['Lectio4', 'C2', 'Textus C2'],
+    ['Ant Laudes', 'C1', 'Textus C1p'],
+    ['Ant Laudes', 'C2a', 'Textus C2ap'],
+    ['Ant Laudes', 'C3', 'Textus C3p'],
+    ['Ant Laudes', 'C4', 'Textus C4'],
+  ])('commun pascal : [%s] par un renvoi vers %s → « %s »', (section, common, expected) => {
+    const headers = [
+      ...[common, `${common}p`].map((name) => horas(`Commune/${name}`, section, `Textus ${name}`)),
+      horas('Sancti/04-07', section, `@Commune/${common}:${section}`, true),
+    ];
+    const read = (isPaschaltide: boolean) =>
+      readSection(createHourReader(headers, isPaschaltide), 'Sancti/04-07', section);
+    expect(read(true)).toBe(`${expected}\n`);
+    expect(read(false)).toBe(`Textus ${common}\n`);
   });
 
   it('commun pascal : le fichier demandé (le plus externe) décide, pas celui où le renvoi est écrit', () => {
@@ -195,15 +209,21 @@ describe("lecture de l'office (phase 5, lot L4)", () => {
     );
   });
 
-  it('[Evangelium…] : renvois laissés, sauf vers un commun', () => {
+  it.each(['Evangelium', 'LectioE1'])('[%s] : renvois laissés, sauf vers un commun', (section) => {
     const headers = [
-      horas('Sancti/04-07', 'Evangelium', '@Sancti/04-08:Evangelium', true),
-      horas('Sancti/04-09', 'Evangelium', '@Commune/C4:Evangelium', true),
-      horas('Commune/C4', 'Evangelium', 'Textus communis'),
+      horas('Sancti/04-07', section, `@Sancti/04-08:${section}`, true),
+      horas('Sancti/04-09', section, `@Commune/C4:${section}`, true),
+      horas('Commune/C4', section, 'Textus communis'),
+      // Un commun qui renvoie à un saint : DO juge le texte de la section demandée, une seule fois, puis lit tout
+      // (vérifié avec son Perl sur des fichiers de remplissage, 24 décembre 2026).
+      horas('Sancti/04-10', section, `@Commune/C5:${section}`, true),
+      horas('Commune/C5', section, `@Sancti/04-11:${section}`, true),
+      horas('Sancti/04-11', section, 'Textus ultimus'),
     ];
     const reader = createHourReader(headers, false);
-    expect(readSection(reader, 'Sancti/04-07', 'Evangelium')).toBe('@Sancti/04-08:Evangelium\n');
-    expect(readSection(reader, 'Sancti/04-09', 'Evangelium')).toBe('Textus communis\n');
+    expect(readSection(reader, 'Sancti/04-07', section)).toBe(`@Sancti/04-08:${section}\n`);
+    expect(readSection(reader, 'Sancti/04-09', section)).toBe('Textus communis\n');
+    expect(readSection(reader, 'Sancti/04-10', section)).toBe('Textus ultimus\n');
   });
 
   it("semaine du mois donnée : l'office du lendemain lit celle du lendemain", () => {

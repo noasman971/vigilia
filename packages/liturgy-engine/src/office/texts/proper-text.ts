@@ -8,8 +8,13 @@
  *    office pris pour commun (`Sancti/…`, `Tempora/…`) renvoie au sien, cinq fois au plus ;
  * 3. dans un vrai commun, une section de repli : le verset d'une petite heure est celui d'un nocturne.
  *
- * Une section du commun arrête la recherche dès qu'elle existe, même si ses conditions ôtent tout son texte.
+ * Une section, du propre ou du commun, arrête la recherche dès qu'elle existe ce jour-là, même si ses conditions ôtent
+ * tout son texte : le texte rendu est alors vide, et la partie ne dit rien (DO rend une ligne blanche, vraie en Perl).
  * « N. » n'est remplacé que dans un texte du commun.
+ *
+ * Limite : la base ne garde pas une section que les rubriques de 1960 vident toujours (`Sancti/10-24 [Lectio3]`). DO
+ * s'y arrête, ce module passe au commun. Aucune section que `getproprium` cherche n'est dans ce cas ; une leçon de
+ * Matines, que DO ne cherche pas ainsi, ne doit pas se lire par `findProperText`.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { insertOfficeName } from './office-name.ts';
@@ -48,10 +53,9 @@ function findNextCommon(texts: OfficeTexts, file: FileId, options: ProperTextOpt
   return /^Sancti/i.test(name) ? name : `Commune/${name}`;
 }
 
-/** Texte d'un commun, le nom du saint mis ; `null` si les conditions l'ont vidé. */
-function describeCommonText(texts: OfficeTexts, found: OfficeText, section: string): ProperText | null {
-  if (found.text === '') return null;
-  return { ...found, text: insertOfficeName(texts, found.text), origin: 'common', section };
+/** Texte d'un commun, le nom du saint mis. */
+function describeCommonText(texts: OfficeTexts, found: OfficeText, section: string): ProperText {
+  return { ...insertOfficeName(texts, found), origin: 'common', section };
 }
 
 function findCommonText(texts: OfficeTexts, section: string, options: ProperTextOptions): ProperText | null {
@@ -70,8 +74,8 @@ function findCommonText(texts: OfficeTexts, section: string, options: ProperText
 }
 
 /**
- * Texte d'une partie : propre, sinon commun (`getproprium`). `null` : ni l'un ni l'autre ; la partie prend alors
- * son défaut (psautier), ou rend une absence.
+ * Texte d'une partie : propre, sinon commun (`getproprium`). `null` : ni l'un ni l'autre n'a la section ; la partie
+ * prend alors son défaut (psautier), ou rend une absence. Texte vide : ses conditions l'ôtent ce jour-là, sans défaut.
  * @param texts Textes de l'heure.
  * @param section Section (`Capitulum Sexta`, `Versum Tertia`).
  * @param options Portée du commun « vide ».
@@ -82,7 +86,7 @@ export function findProperText(
   options: ProperTextOptions,
 ): ProperText | null {
   const proper = readOfficeText(texts, texts.winner, section);
-  if (proper !== null && proper.text !== '') return { ...proper, origin: 'proper', section };
+  if (proper !== null) return { ...proper, origin: 'proper', section };
   const type = texts.day.commune?.type ?? '';
   if (type === '' || !(/^ex/i.test(type) || options.followsVide)) return null;
   return findCommonText(texts, section, options);

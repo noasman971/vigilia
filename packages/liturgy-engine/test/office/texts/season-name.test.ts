@@ -55,6 +55,10 @@ describe('selectSeasonName', () => {
       expectNames('Pent', { 'minor-psalms': 'Pasch', invitatory: 'Pasch', 'matins-hymn': 'Pasch' }),
     ],
     ['Noël', selectNames('Nat29', '2026-12-29', 2), expectNames('Nat', { 'minor-psalms': '' })],
+    ['5 janvier', selectNames('Nat05', '2026-01-05', 1), expectNames('Nat', { 'minor-psalms': '' })],
+    // `$day < 13` sous « Nat », `$day < 14` sous « Epi » (l. 2445-2449).
+    ['13 sous « Nat »', selectNames('Nat13', '2026-01-13', 2), expectNames('Nat', { 'minor-psalms': '' })],
+    ['« Epi0 »', selectNames('Epi0', '2026-01-07', 3), expectNames('Epi', { 'minor-psalms': '' })],
     [
       'Épiphanie (semaine de Noël)',
       selectNames('Nat06', '2026-01-06', 2),
@@ -111,6 +115,7 @@ describe('selectSeasonName', () => {
     ],
     ['Septuagésime (« Quadp »)', selectNames('Quadp1', '2026-02-03', 2), 'Feria', 'Feria', 'Day2'],
     ['14 janvier, après l’Épiphanie', selectNames('Epi1', '2026-01-14', 3), 'Feria', 'Feria', 'Day3'],
+    ['« Epi2 »', selectNames('Epi2', '2026-01-13', 2), 'Feria', 'Feria', 'Day2'],
   ])('sans nom de temps, %s', (_label, names, major, minor, hymn) => {
     expect(names).toEqual({
       ...DEFAULTS,

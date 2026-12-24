@@ -330,25 +330,39 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
 - **Conditions** (`SS` l. 18-39, 165-252) : `ad` est l'heure, `feria` la férie du **jour civil**, `commune` le fichier du
   commun. `tempore` et `die` changent dès Vêpres : le 5 janvier au soir est « Epiphaniæ », le mercredi soir avant
   l'Ascension « Octava Ascensionis », le Samedi saint au soir « Vigilia Paschalis ». Table du soir :
-  `test/text/text-conditions.test.ts`. Les 30 conditions du calendrier général qui parlent du temps, du jour ou de
-  l'heure sont relevées dans `liturgy-cli/test-content/office-texts.test.ts` : une nouvelle le fait échouer.
+  `test/text/text-conditions.test.ts`. Les 38 conditions du calendrier général qui lisent `tempore`, `die` ou `ad` sont
+  relevées dans `liturgy-cli/test-content/office-texts.test.ts` : une nouvelle le fait échouer. Huit ne nomment pas
+  leur sujet (« sed Paschali », « sed Vigilia Paschalis omittitur ») : DO lit alors `tempore` (`SS` l. 281-288). Les
+  titres de cantiques entre parenthèses (« Canticum Annæ * … », en tête des psaumes) n'en sont pas.
 - Au soir du 1er novembre, DO demande la férie du **11 janvier** (mois et jour inversés, `SS` l. 236). Porté à la lettre :
   aucun texte de 1960 ne lit « die Omnium Defunctorum ».
 - **Commun pascal** (`SS` l. 519-527) : au temps pascal, un renvoi écrit vers `C1`, `C2` ou `C3` lit `C1p`, `C2p` ou
   `C3p`, sauf pour une hymne, une oraison, une leçon ou un verset, et sauf si le fichier **demandé** (le plus externe)
   est lui-même un de ces communs. Son motif prend aussi `C10` à `C12`. À part, `extract_common` (`hc` l. 1596-1611)
   donne à l'office la forme `p` de son commun, si elle existe.
+- **Renvois laissés à `getrefs`** (`SS` l. 812-842) : ceux d'une section `[Commemoratio…]`, et ceux d'un `[Evangelium…]`
+  ou d'un `[LectioE…]` dont le texte ne cite aucun commun. DO en juge **une seule fois**, sur le texte de la section
+  demandée, puis lit tous les renvois qui suivent [exécuté sur des fichiers de remplissage, 2026-12-24]. Dans le
+  calendrier général, aucun `[Evangelium…]` ni `[LectioE…]` n'a de renvoi.
 - **Septième répons des martyrs** (`hc` l. 1856-1864) : `[Responsory7c]` du commun remplace `[Responsory7]` si celui-ci
   est déjà le premier répons de l'Écriture courante.
 - `getproprium` (`sp` l. 444-519) : le propre ; puis le commun s'il est « ex » (ou « vide », pour une partie qui
   l'admet), en suivant jusqu'à cinq renvois ; puis des sections de repli : `Versum Tertia` vaut
   `Nocturn 2 Versum`, `Versum Sexta` vaut `Nocturn 3 Versum`, `Versum Nona` vaut `Versum 2`,
-  `Nocturn 1 Versum` vaut `Versum 1`. « N. » n'est remplacé par le nom que dans un texte du commun. Une section du
-  commun arrête la recherche dès qu'elle existe, même vidée par ses conditions.
+  `Nocturn 1 Versum` vaut `Versum 1`. « N. » n'est remplacé par le nom que dans un texte du commun. Une section, du
+  propre ou du commun, arrête la recherche dès qu'elle existe, même vidée par ses conditions : DO rend une ligne
+  blanche, le moteur un texte vide, et ni le commun, ni le psautier ne la remplacent [exécuté sur des fichiers de
+  remplissage, 2026-12-24 ; si la condition ôte aussi la ligne blanche finale, DO passe au commun, pas le moteur].
+  Aucun cas : aucune section du propre ni du commun, au calendrier général, ne peut être vidée un jour donné, quelle
+  que soit la valeur de ses conditions. Limite : une section que les rubriques de 1960 vident **toujours** n'est pas
+  dans la base (`Sancti/10-24 [Lectio3]`) ; DO s'y arrête, le moteur passe au commun.
+  `getproprium` ne cherche aucune de ces sections ; ne pas lire une leçon de Matines par `findProperText`.
 - « N. » (`replaceNdot`, `sp` l. 788-825) : le [Name] de l'office, sinon celui de l'office commémoré. La ligne `Ant=`
   sert à un texte qui commence par « O », la ligne `Invit=` à l'invitatoire, `Oratio=` ailleurs. Sans nom, « N. » reste.
+  Le [Name] lu entre aux sources du texte ; de même l'[Officium] mis en titre d'une mémoire.
 - **Alléluia** (`ho` l. 668-701, 739-743) : de `Pasc0` à `Pasc7`, sauf au Petit Office, une antienne et chaque part
-  d'un verset finissent par « allelúja ». Le mot vient de `Psalterium/Common/Prayers [Alleluia]`.
+  d'un verset finissent par « allelúja ». Le mot vient de `Psalterium/Common/Prayers [Alleluia]`. La marque d'un texte
+  absent (`⟦manquant …⟧`) reste entière.
 - `getantvers` (`sp` l. 582-627) : antienne ou verset du côté demandé, puis de l'autre côté si le côté dépasse 1,
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et

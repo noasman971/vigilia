@@ -50,6 +50,45 @@ describe('createOfficeTexts', () => {
     expect(own.retained?.overlay).toBe('Tempora/094-6');
   });
 
+  it("commun d'un office du lendemain : la semaine du mois du jour civil", () => {
+    const commune = { type: 'ex', file: 'Tempora/Pent19-0' };
+    expect(createTestOfficeTexts(headers, { ...saturday, side: 1, commune }).commune?.overlay).toBe(
+      'Tempora/094-6',
+    );
+  });
+
+  it("commun pascal des renvois : d'après la semaine de l'office", () => {
+    const files = [
+      ...officeSections('Commune/C2', { 'Ant Laudes': 'Textus communis' }),
+      ...officeSections('Commune/C2p', { 'Ant Laudes': 'Textus paschalis' }),
+      ...officeSections(TEST_OFFICE_FILE, { 'Ant Laudes': '@Commune/C2:Ant Laudes' }),
+    ];
+    const read = (week: string) => {
+      const texts = createTestOfficeTexts(files, { week });
+      return readOfficeText(texts, texts.winner, 'Ant Laudes');
+    };
+    expect(read('Pasc2')?.text).toBe('Textus paschalis\n');
+    expect(read('Pasc2')?.sources).toMatchObject([{ file: TEST_OFFICE_FILE }, { file: 'Commune/C2p' }]);
+    expect(read('Pent06')?.text).toBe('Textus communis\n');
+  });
+
+  it("conditions de l'heure : « die » d'après l'office", () => {
+    const files = officeSections('Tempora/Quad6-4', { Oratio: 'Textus\n(sed die in Cœna Domini)\nAlius' });
+    const texts = createTestOfficeTexts(files, { file: 'Tempora/Quad6-4', week: 'Quad6' });
+    expect(readOfficeText(texts, texts.winner, 'Oratio')?.text).toBe('Alius\n');
+    expect(readFileText(createTestOfficeTexts(files), 'Tempora/Quad6-4', 'Oratio')?.text).toBe('Textus\n');
+  });
+
+  it("domaine : l'office, même si la messe a le même fichier", () => {
+    const mass = officeSections(TEST_OFFICE_FILE, { Oratio: 'Textus missae' }).map((header) => ({
+      ...header,
+      domain: 'missa' as const,
+    }));
+    const own = officeSections(TEST_OFFICE_FILE, { Oratio: 'Textus officii' });
+    const texts = createTestOfficeTexts([...mass, ...own]);
+    expect(readOfficeText(texts, texts.winner, 'Oratio')?.text).toBe('Textus officii\n');
+  });
+
   it('sans commun, mémoire ni Écriture : rien d’ouvert, et rien de lu', () => {
     const texts = createTestOfficeTexts([]);
     expect([texts.commune, texts.retained, texts.scripture]).toEqual([null, null, null]);
@@ -152,6 +191,34 @@ describe('alléluia du temps pascal', () => {
     );
   });
 
+  it('marque d’une cible absente : gardée entière, sans alléluia ni source', () => {
+    const mark = '⟦manquant Sancti/07-99:Ant 2⟧';
+    const antiphon = text(`${mark}\n`);
+    expect(completeAntiphon(at('Pasc2'), antiphon)).toEqual(antiphon);
+    expect(completeVersicle(at('Pasc2'), antiphon)).toEqual(antiphon);
+    expect(completeVersicle(at('Pasc2'), text(`V. Textus.\n${mark}\n`)).text).toBe(`V. Textus.\n${mark}\n`);
+    expect(completeVersicle(at('Pasc2'), text(`${mark}\nR. Textus.\n`)).text).toBe(
+      `${mark}\nR. Textus, allelúja.`,
+    );
+    // Une marque au milieu du texte ne change pas sa fin.
+    expect(completeAntiphon(at('Pasc2'), text(`${mark}\nTextus.\n`)).text).toBe(`${mark}\nTextus, allelúja.`);
+  });
+
+  it('réponse écrite « R/. » ; les sources du texte passent avant celle du mot', () => {
+    expect(completeVersicle(at('Pasc2'), text('V/. Textus.\nR/. Alius.\n')).text).toBe(
+      'V/. Textus, allelúja.\nR/. Alius, allelúja.',
+    );
+    const own = createTestOfficeTexts(
+      [...prayers, ...officeSections(TEST_OFFICE_FILE, { 'Ant 2': 'Textus.' })],
+      { week: 'Pasc2' },
+    );
+    const found = readOfficeText(own, own.winner, 'Ant 2')!;
+    expect(completeAntiphon(own, found).sources).toMatchObject([
+      { file: TEST_OFFICE_FILE, section: 'Ant 2' },
+      { file: 'Psalterium/Common/Prayers', section: 'Alleluia' },
+    ]);
+  });
+
   it('le mot vient de la base, et sa source est notée ; absent, rien n’est ajouté', () => {
     const completed = completeAntiphon(at('Pasc2'), text('Textus.\n'));
     expect(completed.sources).toMatchObject([{ file: 'Psalterium/Common/Prayers', section: 'Alleluia' }]);
@@ -165,6 +232,9 @@ describe('alléluia du temps pascal', () => {
 describe('insertOfficeName (replaceNdot)', () => {
   const NAME = 'Oratio=Fictum\nAnt=Ficte\nInvit=Ficti';
   const withName = (name: string) => createTestOfficeTexts(officeSections(TEST_OFFICE_FILE, { Name: name }));
+  const bare = (text: string) => ({ text, sources: [] });
+  const insert = (texts: ReturnType<typeof withName>, text: string) =>
+    insertOfficeName(texts, bare(text)).text;
 
   it.each([
     ['Textus N. alius', 'Textus Fictum alius'],
@@ -172,16 +242,22 @@ describe('insertOfficeName (replaceNdot)', () => {
     ['O textus N. alius', 'O textus Ficte alius'],
     ['L textus N..', 'L textus Ficti.'],
     ['Textus N. et N. alius', 'Textus Fictum alius'],
+    ['Textus N. et N. alius N. et N.', 'Textus Fictum alius Fictum et Fictum'],
+    ['Ó textus N. alius', 'Ó textus Ficte alius'],
+    ['Textus. O Doctor optime, N.', 'Textus. O Doctor optime, Ficte'],
+    ['L textus N. alius', 'L textus Fictum alius'],
     ['Textus sine nomine', 'Textus sine nomine'],
   ])('%j → %j', (text, expected) => {
-    expect(insertOfficeName(withName(NAME), text)).toBe(expected);
+    expect(insert(withName(NAME), text)).toBe(expected);
   });
 
   it('[Name] sans étiquette : sa première ligne ; aucun nom : « N. » reste', () => {
-    expect(insertOfficeName(withName('Fictum\nAlium'), 'Textus N. alius')).toBe('Textus Fictum alius');
-    expect(insertOfficeName(createTestOfficeTexts([]), 'Textus N. alius')).toBe('Textus N. alius');
-    expect(insertOfficeName(withName('Ant=Ficte'), 'Textus N. alius')).toBe('Textus Ficte alius');
-    expect(insertOfficeName(withName('Oratio=Fictum'), 'O textus N.')).toBe('O textus Fictum');
+    expect(insert(withName('Fictum\nAlium'), 'Textus N. alius')).toBe('Textus Fictum alius');
+    expect(insert(createTestOfficeTexts([]), 'Textus N. alius')).toBe('Textus N. alius');
+    expect(insert(withName('Ant=Ficte'), 'Textus N. alius')).toBe('Textus Ficte alius');
+    expect(insert(withName('Oratio=Fictum'), 'O textus N.')).toBe('O textus Fictum');
+    expect(insert(withName('Oratio=Fictum'), 'L textus N..')).toBe('L textus Fictum.');
+    expect(insert(withName('Fictum\r\nAlium'), 'Textus N. alius')).toBe('Textus Fictum alius');
   });
 
   it("nom donné, puis celui de l'office, puis celui de l'office commémoré", () => {
@@ -189,10 +265,26 @@ describe('insertOfficeName (replaceNdot)', () => {
     const retained = officeSections('Sancti/07-08', { Name: 'Alium' });
     const own = officeSections(TEST_OFFICE_FILE, { Name: 'Fictum' });
     const both = createTestOfficeTexts([...retained, ...own], { commemorated });
-    expect(insertOfficeName(both, 'Textus N.', 'Tertium')).toBe('Textus Tertium');
-    expect(insertOfficeName(both, 'Textus N.')).toBe('Textus Fictum');
-    expect(insertOfficeName(createTestOfficeTexts(retained, { commemorated }), 'Textus N.')).toBe(
-      'Textus Alium',
-    );
+    expect(insertOfficeName(both, bare('Textus N.'), bare('Tertium')).text).toBe('Textus Tertium');
+    expect(insert(both, 'Textus N.')).toBe('Textus Fictum');
+    expect(insert(createTestOfficeTexts(retained, { commemorated }), 'Textus N.')).toBe('Textus Alium');
+  });
+
+  it('source du nom : après celles du texte, et seulement si le nom a servi', () => {
+    const texts = createTestOfficeTexts([
+      ...officeSections(TEST_OFFICE_FILE, { Name: 'Fictum' }),
+      ...officeSections('Commune/C4', { Oratio: 'Textus N.', 'Ant 2': 'Textus' }),
+    ]);
+    const list = (section: string) =>
+      insertOfficeName(texts, readFileText(texts, 'Commune/C4', section)!).sources.map(
+        ({ file, section: read, provenance }) => [file, read, provenance],
+      );
+    expect(list('Oratio')).toEqual([
+      ['Commune/C4', 'Oratio', 'common'],
+      [TEST_OFFICE_FILE, 'Name', 'proper-of-saints'],
+    ]);
+    expect(list('Ant 2')).toEqual([['Commune/C4', 'Ant 2', 'common']]);
+    const found = { text: 'Textus N.', sources: [] };
+    expect(insertOfficeName(withName('Oratio='), found)).toEqual(found);
   });
 });

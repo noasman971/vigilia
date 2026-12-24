@@ -54,6 +54,7 @@ describe('expandInsertedReferences (getrefs)', () => {
     );
     expect(result.sources.map(({ file, section }) => `${file} ${section}`)).toEqual([
       `${TEST_OFFICE_FILE} Commemoratio`,
+      'Sancti/07-08 Officium',
       'Sancti/07-08 Ant 2',
       'Sancti/07-08 Versum 2',
       'Sancti/07-08 Oratio',
@@ -62,9 +63,10 @@ describe('expandInsertedReferences (getrefs)', () => {
 
   it('titre écrit avant le renvoi et $Oremus déjà là : gardés, pas doublés', () => {
     const headers = officeSections('Sancti/07-08', { ...memorial, Oratio: '$Oremus\nTextus.' });
-    const { text } = expand('!Commemoratio alia\n@Sancti/07-08:Oratio', headers);
+    const { text, sources } = expand('!Commemoratio alia\n@Sancti/07-08:Oratio', headers);
     expect(text.startsWith('!Commemoratio alia\nAnt. ')).toBe(true);
     expect(text.match(/\$Oremus/g)).toHaveLength(1);
+    expect(sources.map(({ section }) => section)).not.toContain('Officium');
   });
 
   it("le côté vient de l'heure ; ce qui manque vient du commun, puis du commun de ce commun", () => {
@@ -99,7 +101,9 @@ describe('expandInsertedReferences (getrefs)', () => {
       Oratio: 'Textus N. fictus.',
       Name: 'Fictum',
     });
-    expect(expand('@Sancti/07-08:Oratio', headers).text).toContain('$Oremus\nTextus Fictum fictus.\n');
+    const named = expand('@Sancti/07-08:Oratio', headers);
+    expect(named.text).toContain('$Oremus\nTextus Fictum fictus.\n');
+    expect(named.sources.slice(-2).map(({ section }) => section)).toEqual(['Oratio', 'Name']);
     const substituted = expand('@Sancti/07-08:Oratio:s/Textus/Novus/', headers).text;
     expect(substituted).toContain('Ant. Novus antiphonae.\n_\nV. Novus.\n');
     expect(substituted).toContain('\nNovus Fictum fictus.\n');
@@ -179,11 +183,18 @@ describe('expandInsertedReferences (getrefs)', () => {
       const again = expand('!Titulus\n@Sancti/07-06:Octava', octave, { said: once.saidOctaves });
       expect(again.text).toBe('!Titulus\n');
     });
+
+    it("les octaves dites s'ajoutent à celles d'avant", () => {
+      const { saidOctaves } = expand('@Sancti/07-06:Octava', octave, { said: ' Alia' });
+      expect(saidOctaves).toBe(' Alia Octavae fictae');
+    });
   });
 
   it('autre section : son texte, séparé de ce qui l’entoure ; plusieurs renvois de suite', () => {
     const headers = officeSections('Sancti/07-08', { Lectio9: 'Textus nonus', Lectio8: 'Textus octavus' });
     expect(expand('!Titulus\n@Sancti/07-08:Lectio8', headers).text).toBe('!Titulus\n_\nTextus octavus\n');
+    // Espace de fin de la section : ôté (`or` l. 980).
+    expect(expand('@Sancti/07-08:Lectio8 ', headers).text).toBe('Textus octavus\n');
     expect(expand('@Sancti/07-08:Lectio8\n@Sancti/07-08:Lectio9', headers).text).toBe(
       'Textus octavus\n_\nTextus nonus\n',
     );

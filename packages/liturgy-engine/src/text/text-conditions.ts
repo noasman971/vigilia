@@ -10,7 +10,7 @@
  *
  * L'office (phase 5, lot L4 ; ADR 0010, section 4.3) lit les deux mêmes sujets, `tempore` et `die`, avec
  * l'heure (`TextMoment`) : à Vêpres et à Complies, plusieurs temps et plusieurs jours commencent la veille au
- * soir. Contexte de l'office : `createOfficeConditionContext` (`src/office/texts/office-conditions.ts`). Sans
+ * soir. Contexte de l'office : `createOfficeConditionContext` (`src/office/texts/office-day.ts`). Sans
  * moment donné, les deux fonctions rendent ce que lit la messe.
  *
  * Point de décision `nonRubrica1960Condition` (confirmation, une seule option `do`) : une condition
