@@ -16,13 +16,14 @@ import { listHoursCountMismatches, type HoursExpectedCounts } from './hours-expe
 import { HOUR_KEYS, findHourKey, type HourKey } from './hours-keys.ts';
 import { describeHoursFileName } from './hours-paths.ts';
 import { openHoursOracle, readCalendarOffice, type HoursOracle } from './hours-outputs.ts';
-import { describeMissingTemplates } from './hours-template.ts';
 import type { OfficeDayLine } from './oracle-line.ts';
 import { DEFAULT_ORACLE_OUTPUT_DIRECTORY } from './oracle-paths.ts';
 
 /** Ce dont la comparaison a besoin, en plus des options. */
 export type HoursCompareInput = {
   readonly pinnedCommit: string;
+  /** Scripts de l'oracle aujourd'hui : nom affiché → empreinte. */
+  readonly scripts: Readonly<Record<string, string>>;
   readonly expected: HoursExpectedCounts;
   /** Côté Vigilia, ou `null` : le moteur n'a pas encore d'heures. */
   readonly side: HoursVigiliaSide | null;
@@ -33,10 +34,6 @@ export type HoursCompareOutcome = {
   readonly measured: HoursExpectedCounts;
   /** Clés comparées. */
   readonly comparedKeys: readonly HourKey[];
-  /** Clés déclarées actives, mais suspendues : elles exigent les gabarits. */
-  readonly suspendedKeys: readonly HourKey[];
-  /** Pourquoi les clés du gabarit sont désactivées, ou `null` si les six gabarits sont là. */
-  readonly missingTemplates: string | null;
   /** `null` sans côté Vigilia. */
   readonly comparison: HoursComparison | null;
   readonly coverage: HoursCoverage;
@@ -55,16 +52,6 @@ function createCalendarReader(directory: string, pinnedCommit: string) {
     const offices = years.get(year) ?? readCalendarOffice(directory, pinnedCommit, year);
     years.set(year, offices);
     return offices.get(date);
-  };
-}
-
-/** Clés déclarées, partagées entre comparées et suspendues faute de gabarit. */
-function splitDeclaredKeys(expected: HoursExpectedCounts, hasTemplates: boolean) {
-  const declared = Object.keys(expected.comparedKeys).flatMap((family) => findHourKey(family) ?? []);
-  const isSuspended = ({ definition }: HourKey): boolean => definition.source === 'template' && !hasTemplates;
-  return {
-    comparedKeys: declared.filter((key) => !isSuspended(key)),
-    suspendedKeys: declared.filter(isSuspended),
   };
 }
 
@@ -135,24 +122,23 @@ function listProblems(outcome: Omit<HoursCompareOutcome, 'problems' | 'mismatche
 /**
  * Compare les heures.
  * @param options Options de la ligne de commande.
- * @param input Commit, nombres attendus, côté Vigilia.
+ * @param input Commit, scripts, nombres attendus, côté Vigilia.
  * @throws Error en français si un oracle manque ou n'est pas valable.
  */
 export function runHoursComparison(
   options: HoursCompareOptions,
   input: HoursCompareInput,
 ): HoursCompareOutcome {
-  const { expected, pinnedCommit, side } = input;
+  const { expected, pinnedCommit, scripts, side } = input;
   const range = options.range ?? expected.range;
-  const oracle = openHoursOracle(options.hoursOracle, pinnedCommit, range);
-  const { template, platform, divinumOfficiumCommit } = oracle.manifest.cacheKey;
-  const { comparedKeys, suspendedKeys } = splitDeclaredKeys(expected, template.state === 'divinum-officium');
+  const oracle = openHoursOracle(options.hoursOracle, { pinnedCommit, scripts }, range);
+  const { platform, divinumOfficiumCommit } = oracle.manifest.cacheKey;
+  const comparedKeys = Object.keys(expected.comparedKeys).flatMap((family) => findHourKey(family) ?? []);
   const readCalendar = createCalendarReader(options.oracle ?? DEFAULT_ORACLE_OUTPUT_DIRECTORY, pinnedCommit);
   const result = readRange(oracle, range, comparedKeys, side, readCalendar);
   const { comparison, coverage, crossCheck } = result;
   const measured: HoursExpectedCounts = {
     range: result.counts,
-    template: template.state,
     policies: expected.policies,
     comparedKeys: expected.comparedKeys,
     keys: Object.fromEntries(comparison?.fidelity.countsByFamily ?? []),
@@ -160,8 +146,7 @@ export function runHoursComparison(
     crossCheck: crossCheck.counts,
     oracleFingerprints: { platform, divinumOfficiumCommit, outputs: listOracleFingerprints(oracle, range) },
   };
-  const missingTemplates = describeMissingTemplates(template);
-  const outcome = { comparedKeys, suspendedKeys, missingTemplates, comparison, coverage, crossCheck };
+  const outcome = { comparedKeys, comparison, coverage, crossCheck };
   const isExpectedRange = range.first === expected.range.first && range.last === expected.range.last;
   const mismatches = isExpectedRange ? listHoursCountMismatches(expected, measured) : [];
   return { ...outcome, measured, problems: listProblems(outcome), mismatches };

@@ -5,7 +5,6 @@ import { listMonthDates } from '../../src/liturgy/hours-command.ts';
 import {
   ORACLE_HOURS_SCHEMA_VERSION,
   ORACLE_HOUR_NAMES,
-  type HoursTemplateState,
   type OracleHour,
   type OracleHourContent,
   type OracleHourState,
@@ -19,7 +18,6 @@ import {
 } from '../../src/liturgy/hours-manifest.ts';
 import { describeHoursFileName } from '../../src/liturgy/hours-paths.ts';
 import { HOURS_ZERO_DIAGNOSTICS } from '../../src/liturgy/hours-run.ts';
-import { HOURS_TEMPLATE_NAMES } from '../../src/liturgy/hours-template.ts';
 import { computeFileSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
 import { computeShortFingerprint } from '../../src/liturgy/ordinary-output.ts';
 
@@ -28,6 +26,9 @@ export const FAKE_COLOR = 'green';
 
 /** Commit inventé. */
 export const FAKE_COMMIT = 'a'.repeat(40);
+
+/** Script inventé, et son empreinte. */
+export const FAKE_SCRIPTS = { 'perl/fake.pl': `sha256:${'c'.repeat(64)}` };
 
 /** État inventé, le même que `createOfficeLine` (`oracle-fixtures.ts`) pour les champs communs, sauf la couleur. */
 export function createHourState(overrides: Partial<OracleHourState> = {}): OracleHourState {
@@ -59,6 +60,7 @@ export function createHourState(overrides: Partial<OracleHourState> = {}): Oracl
 /** Contenu vide, sauf ce que le test donne. */
 export function createHourContent(overrides: Partial<OracleHourContent> = {}): OracleHourContent {
   return {
+    prelude: null,
     invitatory: null,
     hymn: null,
     versicle: null,
@@ -71,6 +73,8 @@ export function createHourContent(overrides: Partial<OracleHourContent> = {}): O
     commonConclusion: null,
     martyrology: null,
     shortLesson: null,
+    litany: null,
+    ownConclusion: null,
     finalAntiphon: null,
     absolutions: [],
     benedictions: [],
@@ -86,7 +90,6 @@ export function createHour(overrides: Partial<OracleHour> = {}): OracleHour {
   return {
     date: '2026-02-03',
     hour: 'Laudes',
-    template: 'scaffold',
     isSpecial: false,
     state: createHourState(),
     commemorations: [
@@ -171,21 +174,15 @@ export function createMonth(
   );
 }
 
-/** Clé de cache inventée ; `state` : gabarits présents ou non. */
-export function createHoursCacheKey(state: HoursTemplateState = 'scaffold'): HoursCacheKey {
-  const fingerprint = state === 'scaffold' ? null : `sha256:${'b'.repeat(64)}`;
+/** Clé de cache inventée. */
+export function createHoursCacheKey(overrides: Partial<HoursCacheKey> = {}): HoursCacheKey {
   return {
     divinumOfficiumCommit: FAKE_COMMIT,
     sparseCheckoutPatterns: ['/web/www/horas/Latin/'],
-    scripts: { 'perl/fake.pl': `sha256:${'c'.repeat(64)}` },
+    scripts: FAKE_SCRIPTS,
     perlVersion: 'v5.38.2',
     platform: 'win32-x64',
-    template: {
-      state,
-      files: Object.fromEntries(
-        HOURS_TEMPLATE_NAMES.map((name) => [name, fingerprint]),
-      ) as HoursCacheKey['template']['files'],
-    },
+    ...overrides,
   };
 }
 

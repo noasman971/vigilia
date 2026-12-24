@@ -29,14 +29,17 @@ export const HOURS_PER_DAY = 8;
 /**
  * Diagnostics qui doivent valoir 0. `repeated-parts` : une fonction a rendu deux fois une partie dite une
  * fois. `merged-headings` : une étiquette au milieu d'une unité affichée. `missing-prayers` : un appel « $ »
- * sans prière de ce nom.
+ * sans prière de ce nom. `html-tags` : une balise que le script n'ôte pas. `uncovered-lines` : une ligne qui
+ * ne vient ni du gabarit ni d'une partie de `content`, donc qu'aucune clé de partie ne lirait.
  */
 export const HOURS_ZERO_DIAGNOSTICS = [
   'error-units',
+  'html-tags',
   'merged-headings',
   'missing-prayers',
   'repeated-parts',
   'transfered-tempora-return',
+  'uncovered-lines',
   'unexpected-stderr-lines',
   'unknown-commemoration-sources',
   'warning-count',
@@ -123,8 +126,10 @@ async function computeMonth(month: string, context: HoursRunContext): Promise<Ho
     throw new Error(`Perl a rendu le code ${run.exitCode}.\n${readLastLines(run.stderr, 20)}`);
   }
   context.log(`${fileName} : ${hourCount} heures, ${(run.durationMs / 1000).toFixed(1)} s.`);
-  const diagnostics = selectManifestDiagnostics(parseOracleDiagnostics(run.stderr));
-  return { month, sha256: run.sha256, hourCount, diagnostics };
+  const diagnostics = parseOracleDiagnostics(run.stderr);
+  const uncoveredHours = diagnostics.texts['uncovered-hours'];
+  if (uncoveredHours !== undefined) context.log(`${fileName} : lignes sans clé : ${uncoveredHours}.`);
+  return { month, sha256: run.sha256, hourCount, diagnostics: selectManifestDiagnostics(diagnostics) };
 }
 
 /**

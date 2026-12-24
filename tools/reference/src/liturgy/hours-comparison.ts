@@ -4,7 +4,8 @@
  * Quatre précautions :
  * - une unité vide des deux côtés est comptée à part (`bothEmpty`), jamais « identique » : elle ne prouve rien
  *   (piège des messes « Full text », `CLAUDE.md`) ;
- * - les clés `content` d'une heure « Special » sont comptées `special`, sans comparaison ;
+ * - une clé `content` que l'oracle laisse vide dans une heure « Special » est comptée `special`, sans
+ *   comparaison : la fonction n'y est pas appelée ;
  * - une décision consultée pour demain change les Vêpres et les Complies d'aujourd'hui : un écart du soir est
  *   attribué aux décisions des deux jours réunies ;
  * - une partie que l'oracle rend sans clé pour la lire est un problème, pas un silence.
@@ -18,6 +19,7 @@ import {
   listUncoveredParts,
   type HourId,
   type HourKey,
+  type HourKeyDefinition,
   type HourKeyFamily,
 } from './hours-keys.ts';
 import type { OracleHour } from './hours-line.ts';
@@ -119,12 +121,13 @@ export function compareHourValues(reference: ComparableValue, vigilia: Comparabl
 }
 
 /**
- * Vrai si une clé se compare pour cette heure : tout, sauf le contenu d'une heure « Special ».
- * @param key Famille.
+ * Vrai si une clé se compare pour cette heure : tout, sauf une partie que l'oracle laisse vide dans une heure
+ * « Special ». Une partie qu'il y donne (martyrologe de Prime, le 2 novembre) se compare.
+ * @param definition Définition de la clé.
  * @param hour Heure de l'oracle.
  */
-export function isComparableForHour(key: HourKey, hour: OracleHour): boolean {
-  return !(hour.isSpecial && key.definition.source === 'content');
+export function isComparableForHour({ read, source }: HourKeyDefinition, hour: OracleHour): boolean {
+  return !(hour.isSpecial && source === 'content' && isEmptyValue(read(hour)));
 }
 
 /**
@@ -156,7 +159,7 @@ function createPass(
     for (const key of hourKeys) {
       const { family, definition } = key;
       const counts = countsByFamily.get(family)!;
-      if (!isComparableForHour(key, hour)) {
+      if (!isComparableForHour(definition, hour)) {
         counts.special++;
         continue;
       }
@@ -206,7 +209,7 @@ export type HoursAccumulator<Result> = { add(hour: OracleHour): void; finish(): 
 
 /**
  * Compare les heures lues aux valeurs de Vigilia, en deux passes : fidélité, réglages.
- * @param keys Familles à comparer (actives, et dont la source est disponible).
+ * @param keys Familles à comparer (actives).
  * @param side Côté Vigilia.
  */
 export function createHoursComparison(
@@ -227,7 +230,7 @@ export function createHoursComparison(
   };
 }
 
-/** Ce que l'oracle donne pour une famille : unités avec une valeur, vides, ou d'une heure « Special ». */
+/** Ce que l'oracle donne pour une famille : unités avec une valeur, vides, ou vides dans une heure « Special ». */
 export type HourKeyCoverage = { present: number; empty: number; special: number };
 
 /** Couverture de l'oracle, et parties qu'aucune clé ne lit. */
@@ -249,7 +252,7 @@ export function createHoursCoverage(keys: readonly HourKey[]): HoursAccumulator<
       const id = describeHourId(hour.hour);
       for (const key of keys.filter((candidate) => candidate.hour === id)) {
         const coverage = byFamily.get(key.family)!;
-        if (!isComparableForHour(key, hour)) coverage.special++;
+        if (!isComparableForHour(key.definition, hour)) coverage.special++;
         else if (isEmptyValue(key.definition.read(hour))) coverage.empty++;
         else coverage.present++;
       }

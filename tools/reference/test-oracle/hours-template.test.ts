@@ -1,82 +1,95 @@
-// Arrivée des gabarits (`Ordinarium/*.txt`), avec un gabarit factice : le script le lit sans changement, l'ordre
-// des parties et les lignes fixes viennent de lui, et ce que calculent les fonctions ne bouge pas. Le gabarit est
-// posé dans une copie réduite et temporaire ; celle du dépôt n'est jamais touchée. Ses lignes sont inventées : elles
-// ne disent rien des vrais gabarits.
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+// Gabarits (`Ordinarium/*.txt`) : l'ordre des parties vient d'eux, et une partie qu'ils n'ont pas n'est pas dite. Un
+// gabarit absent arrête le script : Divinum Officium, lui, rendrait une heure vide. L'essai se fait dans une copie
+// réduite et temporaire ; celle du dépôt n'est jamais touchée. Des étiquettes et des appels, aucun texte liturgique.
+import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import type { OracleHour } from '../src/liturgy/hours-line.ts';
-import {
-  HOURS_TEMPLATE_DIRECTORY,
-  HOURS_TEMPLATE_NAMES,
-  readHoursTemplate,
-} from '../src/liturgy/hours-template.ts';
+import { beforeAll, describe, expect, test } from 'vitest';
+import type { OracleHour, OracleHourName } from '../src/liturgy/hours-line.ts';
+import { HOURS_ORACLE_SCRIPT_PATH } from '../src/liturgy/hours-paths.ts';
+import { buildPerlEnvironment, runPerlToFile } from '../src/liturgy/run-oracle.ts';
 import { useHoursOracle } from './support/hours-process.ts';
-import { COPY } from './support/oracle-process.ts';
-
-const DAY = '2026-10-07';
-const FAKE_MINOR = `#Psalmi
-
-#Incipit fictum
-v. Linea ficta omnium annorum.
-v. Linea ficta aliorum annorum.
-(sed rubrica 1960)
-v. Linea ficta anni 1960.
-
-#Hymnus
-
-#Capitulum Responsorium Versus
-
-#Oratio
-`;
+import { COPY, requirePerl } from './support/oracle-process.ts';
 
 const runHours = useHoursOracle();
-let copyDirectory = '';
-let scaffold: OracleHour[] = [];
-let templated: OracleHour[] = [];
 
+/** Une férie de prières : mercredi des Cendres 2026. */
+const ASH_WEDNESDAY = '2026-02-18';
+const found = new Map<OracleHourName, OracleHour>();
 beforeAll(async () => {
-  copyDirectory = mkdtempSync(join(tmpdir(), 'vigilia-test-template-'));
-  for (const path of ['web/cgi-bin', 'web/www/Tabulae', 'web/www/horas/Latin', 'web/www/missa/Latin']) {
-    cpSync(join(COPY, path), join(copyDirectory, path), { recursive: true });
-  }
-  mkdirSync(join(copyDirectory, HOURS_TEMPLATE_DIRECTORY));
-  writeFileSync(join(copyDirectory, HOURS_TEMPLATE_DIRECTORY, 'Minor.txt'), FAKE_MINOR);
-  const request = { from: DAY, hours: ['Prima', 'Tertia'] } as const;
-  [scaffold, templated] = await Promise.all([runHours(request), runHours({ ...request, copyDirectory })]);
+  for (const hour of await runHours({ from: ASH_WEDNESDAY })) found.set(hour.hour, hour);
 });
-afterAll(() => rmSync(copyDirectory, { recursive: true, force: true }));
 
-function listLabels(hour: OracleHour | undefined): string[] {
-  return (hour?.sections ?? []).map(({ label }) => label);
-}
+const MAJOR_HOUR_START = 'Incipit, Psalmi, Capitulum Hymnus Versus';
+const LITTLE_HOUR = 'Incipit, Hymnus, Psalmi, Capitulum Responsorium Versus, Oratio, Conclusio';
 
-describe('un gabarit factice de Tierce', () => {
-  test('Tierce le suit ; Prime, sans gabarit, garde l’échafaudage', () => {
-    expect(templated.map(({ hour, template }) => [hour, template])).toEqual([
-      ['Prima', 'scaffold'],
-      ['Tertia', 'divinum-officium'],
-    ]);
-    expect(templated[0]).toEqual(scaffold[0]);
+describe('ordre des parties', () => {
+  test.each([
+    ['Matutinum', 'Incipit, Invitatorium, Hymnus, Psalmi cum lectionibus, Oratio, Conclusio'],
+    ['Laudes', `${MAJOR_HOUR_START}, Canticum: Benedictus, Preces Feriales, Oratio, Conclusio`],
+    [
+      'Prima',
+      'Incipit, Hymnus, Psalmi, Capitulum Responsorium Versus, Oratio, Martyrologium, De Officio Capituli, ' +
+        'Lectio brevis, Conclusio',
+    ],
+    ['Tertia', LITTLE_HOUR],
+    ['Sexta', LITTLE_HOUR],
+    ['Nona', LITTLE_HOUR],
+    ['Vespera', `${MAJOR_HOUR_START}, Canticum: Magnificat, Preces Feriales, Oratio, Conclusio`],
+    [
+      'Completorium',
+      'Incipit, Lectio brevis, Psalmi, Hymnus, Capitulum Responsorium Versus, Canticum: Nunc dimittis, Oratio, ' +
+        'Conclusio, Antiphona finalis B.M.V.',
+    ],
+  ] as const)('%s', (name, labels) => {
+    expect(
+      found
+        .get(name)!
+        .sections.map(({ label }) => label)
+        .join(', '),
+    ).toBe(labels);
+  });
+});
+
+describe('mercredi des Cendres : les prières changent l’oraison qui les suit', () => {
+  test.each(['Laudes', 'Vespera'] as const)('%s : des prières, sans « Dómine, exáudi »', (name) => {
+    const { collect, preces } = found.get(name)!.content;
+    expect(preces).toHaveLength(1);
+    expect(collect).not.toContain('&Dominus_vobiscum');
   });
 
-  test('l’ordre des parties et les lignes fixes sont ceux du gabarit, conditions appliquées', () => {
-    expect(listLabels(templated[1]).slice(0, 3)).toEqual(['Psalmi', 'Incipit fictum', 'Hymnus']);
-    expect(listLabels(scaffold[1]).slice(0, 2)).toEqual(['Hymnus', 'Psalmi']);
-    const fixed = templated[1]!.sections.find(({ label }) => label === 'Incipit fictum')!;
-    expect(fixed.script).toBe('v. Linea ficta omnium annorum.\nv. Linea ficta anni 1960.');
+  test.each(['Tertia', 'Sexta', 'Nona'] as const)('%s : aucune prière, « Dómine, exáudi » dit', (name) => {
+    const { collect, preces } = found.get(name)!.content;
+    expect(preces).toEqual([]);
+    expect(collect).toMatch(/^&Dominus_vobiscum\n/u);
   });
+});
 
-  test('état et contenu : les mêmes que sous l’échafaudage', () => {
-    expect(templated[1]!.state).toEqual(scaffold[1]!.state);
-    expect(templated[1]!.content).toEqual(scaffold[1]!.content);
-    expect(templated[1]!.content.psalmody).not.toBeNull();
-  });
+test('le texte affiché est sans balises HTML', () => {
+  const displays = [...found.values()].flatMap(({ sections }) =>
+    sections.map(({ display }) => display ?? ''),
+  );
+  expect(displays.join('\n')).toContain('<<Hymnus>>');
+  expect(displays.filter((display) => /<br|<\/?span/iu.test(display))).toEqual([]);
+});
 
-  test('un gabarit sur six : l’oracle entier reste noté « échafaudage »', () => {
-    const { files, state } = readHoursTemplate(copyDirectory);
-    expect(state).toBe('scaffold');
-    expect(HOURS_TEMPLATE_NAMES.filter((name) => files[name] !== null)).toEqual(['Minor']);
-  });
+test('gabarit absent : le script s’arrête, et le nomme', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'vigilia-test-template-'));
+  try {
+    for (const path of ['web/cgi-bin', 'web/www/Tabulae', 'web/www/horas/Latin', 'web/www/missa/Latin']) {
+      cpSync(join(COPY, path), join(directory, path), { recursive: true });
+    }
+    const run = await runPerlToFile({
+      perlExecutable: requirePerl(),
+      args: [HOURS_ORACLE_SCRIPT_PATH, '--from', ASH_WEDNESDAY, '--to', ASH_WEDNESDAY, '--hours', 'Tertia'],
+      cwd: directory,
+      env: buildPerlEnvironment(process.env),
+      path: join(directory, 'hours.jsonl'),
+      onLine: () => {},
+    });
+    expect(run.exitCode).not.toBe(0);
+    expect(run.stderr).toMatch(/2026-02-18, Tertia : gabarit absent ou vide .*Ordinarium\/Minor\.txt/u);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

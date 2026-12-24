@@ -3,13 +3,13 @@
  *
  * Trois sources, côté Divinum Officium :
  * - `state` : ce que `precedence` décide (office, côté, mémoires…) ;
- * - `content` : ce que rend une fonction, avant l'affichage. Elle ne dépend pas du gabarit ;
- * - `template` : ce que le gabarit décide (ordre des parties, lignes fixes, prières de Prime et de Complies).
- *   Sans les six gabarits, ces clés sont suspendues, même déclarées ; à leur arrivée, elles sont comparées
- *   sans rien changer ici.
+ * - `content` : une partie de l'heure, avant l'affichage. Le gabarit décide des parties dites, et parfois de
+ *   leur texte : une oraison qui suit des prières n'a pas son « Dómine, exáudi » ;
+ * - `whole` : l'heure entière, ordre des parties et lignes fixes compris.
  *
- * Une heure « Special » (triduum, défunts) n'appelle pas les fonctions : ses clés `content` ne sont pas
- * comparées, et comptées à part.
+ * Une heure « Special » (triduum, défunts) n'appelle presque aucune fonction. Une clé `content` à laquelle
+ * l'oracle ne donne alors aucune valeur n'est pas comparée, mais comptée à part ; les autres le sont
+ * (martyrologe de Prime, le 2 novembre).
  */
 import type { ComparableValue } from './comparable-day.ts';
 import { identifyOfficeCommemoration } from './commemoration-key.ts';
@@ -29,7 +29,7 @@ export const HOUR_IDS = ['matins', 'lauds', 'prime', 'terce', 'sext', 'none', 'v
 export type HourId = (typeof HOUR_IDS)[number];
 
 /** D'où vient la valeur de Divinum Officium. */
-export type HourKeySource = 'state' | 'content' | 'template';
+export type HourKeySource = 'state' | 'content' | 'whole';
 
 /** Définition d'une clé. */
 export type HourKeyDefinition = {
@@ -68,21 +68,14 @@ function defineState(
   return { key, source: 'state', hours, parts: [], read };
 }
 
-function defineText(
-  part: HourTextPart,
-  hours: readonly HourId[],
-  source: HourKeySource = 'content',
-): HourKeyDefinition {
-  return { key: part, source, hours, parts: [part], read: (hour) => normalizeHourText(hour.content[part]) };
+function defineText(part: HourTextPart, hours: readonly HourId[]): HourKeyDefinition {
+  const read = (hour: OracleHour): ComparableValue => normalizeHourText(hour.content[part]);
+  return { key: part, source: 'content', hours, parts: [part], read };
 }
 
-function defineList(
-  part: HourListPart,
-  hours: readonly HourId[],
-  source: HourKeySource = 'content',
-): HourKeyDefinition {
+function defineList(part: HourListPart, hours: readonly HourId[]): HourKeyDefinition {
   const read = (hour: OracleHour): ComparableValue => hour.content[part].map(normalizeLiturgyText);
-  return { key: part, source, hours, parts: [part], read };
+  return { key: part, source: 'content', hours, parts: [part], read };
 }
 
 /** Clés de Matines tirées des leçons ; une leçon ou un répons absents valent la chaîne vide. */
@@ -121,7 +114,7 @@ function readScript({ sections }: OracleHour): ComparableValue {
   return sections.map(({ label, script }) => normalizeLiturgyText(`#${label}\n${script ?? ''}`));
 }
 
-/** Heure entière telle que Divinum Officium l'affiche, sans HTML. */
+/** Heure entière telle que Divinum Officium l'affiche, balises HTML ôtées. */
 function readDisplay({ sections }: OracleHour): ComparableValue {
   return normalizeHourText(sections.flatMap(({ display }) => display ?? []).join('\n\n'));
 }
@@ -140,6 +133,7 @@ export const HOUR_KEY_DEFINITIONS: readonly HourKeyDefinition[] = [
   defineState('scripture', ({ state }) => normalizeFile(state.scripture), ['matins']),
   defineState('concurrent', ({ state }) => normalizeFile(state.concurrent), EVENING_HOURS),
   { ...defineState('commemorations', readCommemorationIds, LAUDS_AND_VESPERS), source: 'content' },
+  defineText('prelude', ['matins', 'lauds', 'vespers']),
   defineText('invitatory', ['matins']),
   defineText('hymn', HOUR_IDS),
   { key: 'nocturns', source: 'content', hours: ['matins'], parts: ['nocturns'], read: readNocturns },
@@ -160,8 +154,11 @@ export const HOUR_KEY_DEFINITIONS: readonly HourKeyDefinition[] = [
   defineText('shortResponsory', ['prime', ...LITTLE_HOURS, 'compline']),
   defineText('versicle', LAUDS_AND_VESPERS),
   defineText('canticle', ['lauds', 'vespers', 'compline']),
-  defineList('preces', ['lauds', ...LITTLE_HOURS, 'vespers']),
-  defineList('preces', ['prime', 'compline'], 'template'),
+  // En 1960, le gabarit n'a de prières qu'à Laudes et à Vêpres. Ailleurs, la clé dit qu'il n'y en a pas.
+  defineList(
+    'preces',
+    HOUR_IDS.filter((hour) => hour !== 'matins'),
+  ),
   defineText(
     'collect',
     HOUR_IDS.filter((hour) => hour !== 'compline'),
@@ -176,9 +173,11 @@ export const HOUR_KEY_DEFINITIONS: readonly HourKeyDefinition[] = [
   defineText('commonConclusion', LAUDS_AND_VESPERS),
   defineText('martyrology', ['prime']),
   defineText('shortLesson', ['prime', 'compline']),
+  defineText('litany', ['lauds']),
+  defineText('ownConclusion', ['matins', 'lauds', 'vespers']),
   defineText('finalAntiphon', ['compline']),
-  { key: 'script', source: 'template', hours: HOUR_IDS, parts: [], read: readScript },
-  { key: 'text', source: 'template', hours: HOUR_IDS, parts: [], read: readDisplay },
+  { key: 'script', source: 'whole', hours: HOUR_IDS, parts: [], read: readScript },
+  { key: 'text', source: 'whole', hours: HOUR_IDS, parts: [], read: readDisplay },
 ];
 
 /** Famille de clés : `hours.lauds.winner`. */

@@ -1,8 +1,9 @@
 /**
  * Lecture des sorties des deux oracles pour la comparaison des heures.
  *
- * Avant toute lecture : manifeste présent, commit épinglé, diagnostics à 0, et fichier dont l'empreinte est
- * encore celle du manifeste. Sinon la comparaison est impossible, et l'erreur donne la commande à lancer.
+ * Avant toute lecture : manifeste présent, commit épinglé, script d'aujourd'hui, diagnostics à 0, et fichier
+ * dont l'empreinte est encore celle du manifeste. Sinon la comparaison est impossible, et l'erreur donne la
+ * commande à lancer. La version de Perl et la plateforme ne sont pas exigées : comparer ne demande pas Perl.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,6 +28,12 @@ export type HoursOracle = {
   readMonth(month: string): OracleHour[];
 };
 
+/** Ce dont l'oracle doit venir : commit épinglé, et scripts d'aujourd'hui (nom affiché → empreinte). */
+export type HoursOracleOrigin = {
+  readonly pinnedCommit: string;
+  readonly scripts: Readonly<Record<string, string>>;
+};
+
 function describeRunHint(range: MonthRange): string {
   return `Lance « npm run liturgie:oracle -- --hours ${describeRangeOptions(range)} ».`;
 }
@@ -34,18 +41,28 @@ function describeRunHint(range: MonthRange): string {
 /**
  * Ouvre l'oracle des heures.
  * @param directory Dossier des sorties.
- * @param pinnedCommit Commit épinglé de Divinum Officium.
+ * @param origin Commit et scripts attendus.
  * @param range Plage demandée, pour la commande que cite une erreur.
- * @throws Error en français : manifeste absent, ou d'un autre commit.
+ * @throws Error en français : manifeste absent, d'un autre commit, ou d'un script changé depuis.
  */
-export function openHoursOracle(directory: string, pinnedCommit: string, range: MonthRange): HoursOracle {
+export function openHoursOracle(
+  directory: string,
+  { pinnedCommit, scripts }: HoursOracleOrigin,
+  range: MonthRange,
+): HoursOracle {
   const label = describeRepositoryPath(directory);
   const hint = describeRunHint(range);
   const manifest = readHoursManifest(directory);
-  if (manifest === null) throw new Error(`Oracle des heures absent (${label}). ${hint}`);
+  if (manifest === null) {
+    throw new Error(`Oracle des heures absent, ou d'un ancien format (${label}). ${hint}`);
+  }
   const { divinumOfficiumCommit } = manifest.cacheKey;
   if (divinumOfficiumCommit !== pinnedCommit) {
     throw new Error(`Oracle des heures du commit ${divinumOfficiumCommit}, et non ${pinnedCommit}. ${hint}`);
+  }
+  const changed = Object.keys(scripts).filter((name) => manifest.cacheKey.scripts[name] !== scripts[name]);
+  if (changed.length > 0) {
+    throw new Error(`Oracle des heures périmé (${label}) : ${changed.join(', ')} a changé. ${hint}`);
   }
   return {
     manifest,

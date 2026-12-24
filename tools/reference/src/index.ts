@@ -126,7 +126,6 @@ export {
 } from './liturgy/hours-line.ts';
 export type {
   HoursLineReader,
-  HoursTemplateState,
   OracleHour,
   OracleHourContent,
   OracleHourName,
@@ -140,12 +139,6 @@ export {
   HOURS_ORACLE_SCRIPT_PATH,
   describeHoursFileName,
 } from './liturgy/hours-paths.ts';
-export {
-  HOURS_TEMPLATE_NAMES,
-  describeMissingTemplates,
-  readHoursTemplate,
-} from './liturgy/hours-template.ts';
-export type { HoursTemplate, HoursTemplateName } from './liturgy/hours-template.ts';
 export {
   LINE_FINGERPRINTS_SCHEMA_VERSION,
   buildLineFingerprints,

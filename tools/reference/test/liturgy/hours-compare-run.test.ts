@@ -1,5 +1,5 @@
-// Comparaison des heures de bout en bout, sur un mois factice : contrôle croisé, clés suspendues faute de
-// gabarit, clé active sans moteur, nombres attendus, oracles absents ou modifiés.
+// Comparaison des heures de bout en bout, sur un mois factice : contrôle croisé, clé active sans moteur, nombres
+// attendus, oracles absents, modifiés ou périmés.
 import { appendFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -15,7 +15,7 @@ import {
   writeHoursExpectedCounts,
   type HoursExpectedCounts,
 } from '../../src/liturgy/hours-expected-counts.ts';
-import type { HoursTemplateState, OracleHour } from '../../src/liturgy/hours-line.ts';
+import type { OracleHour } from '../../src/liturgy/hours-line.ts';
 import { HOURS_EXPECTED_COUNTS_PATH } from '../../src/liturgy/hours-paths.ts';
 import { computeFileSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
 import { buildOracleManifest, writeOracleManifest } from '../../src/liturgy/oracle-manifest.ts';
@@ -24,6 +24,7 @@ import { ORACLE_MANIFEST_FILE_NAME } from '../../src/liturgy/oracle-paths.ts';
 import {
   FAKE_COLOR,
   FAKE_COMMIT,
+  FAKE_SCRIPTS,
   createHour,
   createHourContent,
   createHourState,
@@ -65,21 +66,16 @@ function writeCalendarOracle(directory: string): void {
   );
 }
 
-function writeHours(
-  name: string,
-  state: HoursTemplateState,
-  change?: (hour: OracleHour) => OracleHour,
-): string {
+function writeHours(name: string, change?: (hour: OracleHour) => OracleHour): string {
   const directory = join(root, name);
   mkdirSync(directory, { recursive: true });
-  writeMonth(directory, MONTH, createMonth(MONTH, change), createHoursCacheKey(state));
+  writeMonth(directory, MONTH, createMonth(MONTH, change));
   return directory;
 }
 
 function createExpected(comparedKeys: Record<string, 'active'> = {}): HoursExpectedCounts {
   return {
     range: { ...RANGE, days: 0, hours: 0 },
-    template: 'scaffold',
     policies: { fidelity: 'divinum-officium', settings: 'current' },
     comparedKeys,
     keys: {},
@@ -96,7 +92,7 @@ function run(
 ) {
   return runHoursComparison(
     { mode: 'report', range: null, hoursOracle, oracle: join(root, 'calendar'), output: root, ...options },
-    { pinnedCommit: FAKE_COMMIT, expected: createExpected(), side: null, ...input },
+    { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS, expected: createExpected(), side: null, ...input },
   );
 }
 
@@ -107,17 +103,17 @@ const AGREEING_SIDE: HoursVigiliaSide = {
   listDayDecisions: () => [],
 };
 
-let scaffold = '';
+let oracle = '';
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'vigilia-hours-compare-'));
   writeCalendarOracle(join(root, 'calendar'));
-  scaffold = writeHours('scaffold', 'scaffold');
+  oracle = writeHours('hours');
 });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 describe('runHoursComparison', () => {
   test('sans moteur ni clé active : contrôle croisé complet, aucun problème de fond', () => {
-    const outcome = run(scaffold);
+    const outcome = run(oracle);
     expect(outcome.problems).toEqual([]);
     expect(outcome.comparison).toBeNull();
     expect(outcome.measured.range).toEqual({ ...RANGE, days: 28, hours: 224 });
@@ -132,45 +128,40 @@ describe('runHoursComparison', () => {
   });
 
   test('les nombres mesurés, une fois attendus, sont égaux ; une plage demandée n’est pas jugée', () => {
-    const { measured, mismatches } = run(scaffold);
+    const { measured, mismatches } = run(oracle);
     expect(mismatches.length).toBeGreaterThan(0);
-    expect(run(scaffold, { expected: measured }).mismatches).toEqual([]);
+    expect(run(oracle, { expected: measured }).mismatches).toEqual([]);
     const elsewhere = {
       ...createExpected(),
       range: { first: '2030-01', last: '2030-01', days: 0, hours: 0 },
     };
-    expect(run(scaffold, { expected: elsewhere }, { range: RANGE }).mismatches).toEqual([]);
+    expect(run(oracle, { expected: elsewhere }, { range: RANGE }).mismatches).toEqual([]);
   });
 
-  test('clé du gabarit déclarée : suspendue sous l’échafaudage, comparée dès que les gabarits sont là', () => {
+  test('une clé déclarée est comparée, celle de l’heure entière aussi ; les autres non', () => {
     const expected = createExpected({ 'hours.prime.script': 'active', 'hours.prime.winner': 'active' });
-    const suspended = run(scaffold, { expected, side: AGREEING_SIDE });
-    expect(suspended.suspendedKeys.map(({ family }) => family)).toEqual(['hours.prime.script']);
-    expect(suspended.missingTemplates).toMatch(/gabarits absents/u);
-    expect(Object.keys(suspended.measured.keys)).toEqual(['hours.prime.winner']);
-    const complete = run(writeHours('templates', 'divinum-officium'), { expected, side: AGREEING_SIDE });
-    expect(complete.suspendedKeys).toEqual([]);
-    expect(complete.missingTemplates).toBeNull();
-    expect(complete.measured.keys['hours.prime.script']).toMatchObject({ identical: 28, different: 0 });
-    expect(complete.problems).toEqual([]);
+    const outcome = run(oracle, { expected, side: AGREEING_SIDE });
+    expect(Object.keys(outcome.measured.keys)).toEqual(['hours.prime.script', 'hours.prime.winner']);
+    expect(outcome.measured.keys['hours.prime.script']).toMatchObject({ identical: 28, different: 0 });
+    expect(outcome.problems).toEqual([]);
   });
 
   test('clé active sans moteur : un problème, pas un silence', () => {
     const expected = createExpected({ 'hours.lauds.winner': 'active' });
-    expect(run(scaffold, { expected }).problems).toEqual([expect.stringMatching(/ne calcule pas encore/u)]);
+    expect(run(oracle, { expected }).problems).toEqual([expect.stringMatching(/ne calcule pas encore/u)]);
   });
 
   test('écart de fidélité, et écart des réglages sans décision : deux problèmes par unité, au plus', () => {
     const expected = createExpected({ 'hours.lauds.winner': 'active' });
     const wrong: HoursVigiliaSide = { ...AGREEING_SIDE, computeHour: () => ({ winner: 'Sancti/99-09' }) };
-    expect(run(scaffold, { expected, side: wrong }).problems).toHaveLength(28);
+    expect(run(oracle, { expected, side: wrong }).problems).toHaveLength(28);
     const settingsOnly: HoursVigiliaSide = {
       ...AGREEING_SIDE,
       computeHour: (_date, _hour, { policy }) => ({
         winner: policy === 'current' ? 'Sancti/99-09' : 'Sancti/99-01',
       }),
     };
-    const { problems } = run(scaffold, { expected, side: settingsOnly });
+    const { problems } = run(oracle, { expected, side: settingsOnly });
     expect(problems).toHaveLength(28);
     expect(problems[0]).toMatch(/écart des réglages sans décision/u);
   });
@@ -189,13 +180,13 @@ describe('runHoursComparison', () => {
       }),
       listDayDecisions: (date) => (date === '2026-03-01' ? [trace] : []),
     };
-    const outcome = run(scaffold, { expected: createExpected({ 'hours.vespers.winner': 'active' }), side });
+    const outcome = run(oracle, { expected: createExpected({ 'hours.vespers.winner': 'active' }), side });
     expect(outcome.problems).toEqual([]);
     expect(outcome.measured.attributedDifferences).toEqual({ fictaDecisio: 1 });
   });
 
   test('partie sans clé et Laudes en désaccord avec le calendrier : des problèmes', () => {
-    const directory = writeHours('wrong', 'scaffold', (hour) => {
+    const directory = writeHours('wrong', (hour) => {
       if (hour.date !== '2026-02-03' || hour.hour !== 'Laudes') return hour;
       const content = createHourContent({ martyrology: 'Textus fictus.' });
       return { ...hour, content, state: createHourState({ winner: 'Sancti/99-09.txt' }) };
@@ -210,15 +201,20 @@ describe('runHoursComparison', () => {
 describe('oracles inutilisables', () => {
   test('mois absent : la commande à lancer', () => {
     const range = { first: '2026-02', last: '2026-03' };
-    expect(() => run(scaffold, {}, { range })).toThrow(
+    expect(() => run(oracle, {}, { range })).toThrow(
       /hours-2026-03\.jsonl.*--hours --from 2026-02 --to 2026-03/su,
     );
   });
 
+  test('script changé depuis le calcul : oracle périmé, et la commande à lancer', () => {
+    const scripts = { 'perl/fake.pl': `sha256:${'d'.repeat(64)}` };
+    expect(() => run(oracle, { scripts })).toThrow(/périmé.*perl\/fake\.pl a changé.*liturgie:oracle/su);
+  });
+
   test('dossier vide, autre commit, fichier modifié, diagnostic non nul', () => {
     expect(() => run(join(root, 'nowhere'))).toThrow(/Oracle des heures absent/u);
-    expect(() => run(scaffold, { pinnedCommit: 'd'.repeat(40) })).toThrow(/du commit a{40}/u);
-    const changed = writeHours('changed', 'scaffold');
+    expect(() => run(oracle, { pinnedCommit: 'd'.repeat(40) })).toThrow(/du commit a{40}/u);
+    const changed = writeHours('changed');
     appendFileSync(join(changed, 'hours-2026-02.jsonl'), '\n');
     expect(() => run(changed)).toThrow(/ou modifié/u);
     const short = join(root, 'short');
@@ -228,7 +224,7 @@ describe('oracles inutilisables', () => {
   });
 
   test('oracle du calendrier absent : le contrôle croisé le dit', () => {
-    expect(() => run(scaffold, {}, { oracle: join(root, 'nowhere') })).toThrow(/le contrôle croisé le lit/u);
+    expect(() => run(oracle, {}, { oracle: join(root, 'nowhere') })).toThrow(/le contrôle croisé le lit/u);
   });
 });
 

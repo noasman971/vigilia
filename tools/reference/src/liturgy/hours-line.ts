@@ -1,5 +1,5 @@
 /**
- * Lignes de l'oracle des heures (`perl/hours-oracle.pl`), au schéma 4, et leur lecteur.
+ * Lignes de l'oracle des heures (`perl/hours-oracle.pl`), au schéma 5, et leur lecteur.
  *
  * Un même psaume revient chaque semaine : la sortie ne répète pas les textes. Deux sortes de lignes :
  *
@@ -15,7 +15,7 @@ import * as z from 'zod';
 import { computeShortFingerprint } from './ordinary-output.ts';
 
 /** Version du format des lignes de `hours-<mois>.jsonl`. Les sorties du calendrier gardent 2 et 3. */
-export const ORACLE_HOURS_SCHEMA_VERSION = 4;
+export const ORACLE_HOURS_SCHEMA_VERSION = 5;
 
 /** Heures, dans l'ordre du jour, sous leur nom dans Divinum Officium (`$hora`). */
 export const ORACLE_HOUR_NAMES = [
@@ -33,16 +33,11 @@ export const ORACLE_HOUR_NAMES = [
 export type OracleHourName = (typeof ORACLE_HOUR_NAMES)[number];
 
 /**
- * D'où viennent l'ordre des parties et les lignes fixes : gabarit de Divinum Officium (`Ordinarium/*.txt`), ou
- * échafaudage du script, qui n'en est pas un.
+ * Parties d'une heure dites au plus une fois : un texte, ou `null` si rien n'est rendu. Divinum Officium
+ * ajoute `prelude` (avant la première étiquette), `litany` et `ownConclusion` hors du gabarit.
  */
-export const HOURS_TEMPLATE_STATES = ['scaffold', 'divinum-officium'] as const;
-
-/** Origine du gabarit d'une heure. */
-export type HoursTemplateState = (typeof HOURS_TEMPLATE_STATES)[number];
-
-/** Parties d'une heure dites au plus une fois : un texte, ou `null` si la fonction n'a rien rendu. */
 export const HOUR_TEXT_PARTS = [
+  'prelude',
   'invitatory',
   'hymn',
   'versicle',
@@ -55,6 +50,8 @@ export const HOUR_TEXT_PARTS = [
   'commonConclusion',
   'martyrology',
   'shortLesson',
+  'litany',
+  'ownConclusion',
   'finalAntiphon',
 ] as const;
 
@@ -99,7 +96,7 @@ export type OracleHourSection = {
   readonly comment: string | null;
   /** Lignes d'avant l'affichage ; `null` si elles sont toutes vides. */
   readonly script: string | null;
-  /** Texte affiché, sans HTML ; `null` si rien ne l'est. */
+  /** Texte affiché, balises HTML ôtées ; `null` si rien ne l'est. */
   readonly display: string | null;
   /** Appels « $ » et « & » développés, dans l'ordre. */
   readonly calls: readonly { readonly call: string; readonly text: string | null }[];
@@ -181,10 +178,9 @@ export const oracleHourLineSchema = z.strictObject({
   schema: z.literal(ORACLE_HOURS_SCHEMA_VERSION),
   date: isoDateSchema,
   hour: z.enum(ORACLE_HOUR_NAMES),
-  template: z.enum(HOURS_TEMPLATE_STATES),
   /**
-   * Le gagnant a une section « Special <Heure> », qui remplace tout le gabarit (triduum, défunts) : les
-   * fonctions ne sont pas appelées, seul `sections` dit l'heure.
+   * Le gagnant a une section « Special <Heure> », qui remplace tout le gabarit (triduum, défunts). Seul
+   * `sections` dit l'heure entière ; `content` ne donne que ce que cette section appelle (martyrologe).
    */
   isSpecial: z.boolean(),
   state: stateSchema,
@@ -211,7 +207,6 @@ export type OracleHoursDefinition = z.infer<typeof oracleHoursDefinitionSchema>;
 export type OracleHour = {
   readonly date: string;
   readonly hour: OracleHourName;
-  readonly template: HoursTemplateState;
   readonly isSpecial: boolean;
   readonly state: OracleHourState;
   readonly commemorations: readonly OracleHourCommemoration[] | null;
@@ -269,11 +264,10 @@ function resolveContent(content: OracleHourLine['content'], findText: FindText):
 }
 
 function resolveHour(line: OracleHourLine, findText: FindText): OracleHour {
-  const { date, hour, template, isSpecial, state, error } = line;
+  const { date, hour, isSpecial, state, error } = line;
   return {
     date,
     hour,
-    template,
     isSpecial,
     state,
     error,

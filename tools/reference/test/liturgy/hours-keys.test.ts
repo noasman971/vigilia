@@ -38,18 +38,16 @@ describe('familles', () => {
     expect(findHourKey('hours.matins.canticle')).toBeNull();
   });
 
-  test('script et text existent pour les huit heures, et dépendent du gabarit', () => {
+  test('script et text existent pour les huit heures, et disent l’heure entière', () => {
     for (const hour of HOUR_IDS) {
       for (const name of ['script', 'text']) {
-        expect(findHourKey(`hours.${hour}.${name}`)!.definition.source).toBe('template');
+        expect(findHourKey(`hours.${hour}.${name}`)!.definition.source).toBe('whole');
       }
     }
   });
 
-  test('les prières de Prime et de Complies dépendent du gabarit, celles de Laudes non', () => {
-    expect(findHourKey('hours.prime.preces')!.definition.source).toBe('template');
-    expect(findHourKey('hours.compline.preces')!.definition.source).toBe('template');
-    expect(findHourKey('hours.lauds.preces')!.definition.source).toBe('content');
+  test('prières : une clé partout, sauf à Matines, pour voir aussi celles que Vigilia dirait de trop', () => {
+    expect(HOUR_IDS.filter((hour) => findHourKey(`hours.${hour}.preces`) === null)).toEqual(['matins']);
   });
 });
 
@@ -90,6 +88,20 @@ describe('valeurs', () => {
     const none = createHour({ commemorations: null });
     expect(read('hours.lauds.commemorations', none)).toBeNull();
     expect(read('hours.lauds.commemorationTexts', none)).toBeNull();
+  });
+
+  test('parties que Divinum Officium ajoute au gabarit : prélude, litanies, conclusion propre', () => {
+    const content = createHourContent({
+      prelude: 'Praeludium fictum.',
+      litany: 'Litania ficta.',
+      ownConclusion: 'Conclusio ficta.',
+    });
+    const hour = createHour({ content });
+    expect(read('hours.lauds.prelude', hour)).toBe('Praeludium fictum.\n');
+    expect(read('hours.lauds.litany', hour)).toBe('Litania ficta.\n');
+    expect(read('hours.lauds.ownConclusion', hour)).toBe('Conclusio ficta.\n');
+    expect(listUncoveredParts(hour)).toEqual([]);
+    expect(listUncoveredParts({ ...hour, hour: 'Prima' })).toEqual(['prelude', 'litany', 'ownConclusion']);
   });
 
   test('Matines : nocturnes, leçons, répons et Te Deum, une place par élément', () => {
