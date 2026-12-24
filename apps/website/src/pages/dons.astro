@@ -1,18 +1,14 @@
 ---
-import ToProvide from '../components/ToProvide.astro';
-import TextPage from '../layouts/TextPage.astro';
+import { readSiteOnce } from '../build/read-site.ts';
+import Page from '../layouts/Page.astro';
+import { renderDonations } from '../views/donations.ts';
+
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
 ---
 
-<TextPage title="Dons" description="Comment Vigilia sera financée. Les dons ne sont pas encore ouverts." current="dons/">
-  <p>
-    Vigilia est gratuite : rien de verrouillé, aucun achat, aucune publicité. Elle sera financée par des dons à une
-    association.
-  </p>
-  <p>Aucun don ne débloque quoi que ce soit.</p>
-  <h2>Faire un don</h2>
-  <p>Les dons ne sont pas encore ouverts. Ils passeront par HelloAsso, dans le navigateur.</p>
-  <dl class="ledger">
-    <div><dt>Association</dt><dd><ToProvide /></dd></div>
-    <div><dt>Lien HelloAsso</dt><dd><ToProvide /></dd></div>
-  </dl>
-</TextPage>
+<Page
+  description="Comment Vigilia sera financée. Les dons ne sont pas encore ouverts."
+  page="dons"
+>
+  <Fragment set:html={renderDonations(content)} />
+</Page>

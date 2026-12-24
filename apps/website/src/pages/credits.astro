@@ -1,14 +1,21 @@
 ---
 import ToProvide from '../components/ToProvide.astro';
-import { DIVINUM_OFFICIUM_NOTICE, LATIN_SOURCE } from '../build/credits.ts';
-import { buildSourceFileUrl, SOURCE_CODE_URL } from '../build/links.ts';
+import { buildSourceFileUrl, DIVINUM_OFFICIUM_NOTICE, LATIN_SOURCE } from '../build/credits.ts';
+import { hasFonts } from '../build/fonts.ts';
+import { readSiteOnce } from '../build/read-site.ts';
+import { findFile } from '../content/site-content.ts';
 import TextPage from '../layouts/TextPage.astro';
+import { SOURCE_CODE_URL } from '../views/html.ts';
+
+const { content, masses } = readSiteOnce(import.meta.env.BASE_URL);
+const hasEngravings = findFile(content, 'img/autel.webp') !== null;
+const isTranslated = [...masses.values()].flat().some(({ french }) => Object.keys(french).length > 0);
 ---
 
 <TextPage
   title="Crédits et licences"
   description="D’où viennent le code, les textes latins et les images de Vigilia, et sous quelles licences."
-  current="credits/"
+  page="credits"
 >
   <h2>Code</h2>
   <p>
@@ -18,10 +25,10 @@ import TextPage from '../layouts/TextPage.astro';
   </p>
   <h2>Textes latins</h2>
   <p>
-    Les titres latins du calendrier viennent de <a href={LATIN_SOURCE.url}>Divinum Officium</a>. Une partie du
+    Les titres latins du calendrier et le latin de la messe viennent de <a href={LATIN_SOURCE.url}>Divinum Officium</a>. Une partie du
     calcul du calendrier est reprise du code du même projet.
   </p>
-  <dl class="ledger">
+  <dl>
     <div><dt>Licence</dt><dd>{LATIN_SOURCE.license}</dd></div>
     <div><dt>Version</dt><dd class="commit">{LATIN_SOURCE.commit}</dd></div>
   </dl>
@@ -33,12 +40,35 @@ import TextPage from '../layouts/TextPage.astro';
   <p>Les conditions de ces numérisations restent à clarifier avant la mise en ligne.</p>
   <h3>Avis de licence</h3>
   <div class="notice" lang="en">{DIVINUM_OFFICIUM_NOTICE.map((paragraph) => <p>{paragraph}</p>)}</div>
+  {
+    isTranslated && (
+      <>
+        <h2>Traductions</h2>
+        <p>Épîtres et évangiles : Bible de l’abbé Fillion, 1904.</p>
+        <dl>
+          <div><dt>Autres traductions : accords et sources</dt><dd><ToProvide /></dd></div>
+        </dl>
+      </>
+    )
+  }
   <h2>Images et polices</h2>
-  <p>
-    Le site se sert des polices de l’appareil. Les rayons de l’accueil sont tracés par calcul, et tiennent la place
-    d’une gravure.
-  </p>
-  <dl class="ledger">
+  {
+    hasFonts(content) ? (
+      <p>
+        Le site sert lui-même ses polices, Cormorant et EB Garamond, sous licence SIL Open Font License 1.1 :
+        <a href={findFile(content, 'polices/OFL-cormorant.txt')}>avis de Cormorant</a>,
+        <a href={findFile(content, 'polices/OFL-eb-garamond.txt')}>avis d’EB Garamond</a>.
+      </p>
+    ) : (
+      <p>Le site se sert des polices de l’appareil.</p>
+    )
+  }
+  {
+    !hasEngravings && (
+      <p>Les rayons de l’accueil sont tracés par calcul, et tiennent la place d’une gravure.</p>
+    )
+  }
+  <dl>
     <div><dt>Gravure : titre, auteur, source, licence</dt><dd><ToProvide /></dd></div>
   </dl>
 </TextPage>

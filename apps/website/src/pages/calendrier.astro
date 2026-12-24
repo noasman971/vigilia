@@ -1,66 +1,15 @@
 ---
-import Arrow from '../components/Arrow.astro';
-import CalendarData from '../components/CalendarData.astro';
-import Month from '../components/Month.astro';
-import PageHeader from '../components/PageHeader.astro';
+import { readSiteOnce } from '../build/read-site.ts';
 import Page from '../layouts/Page.astro';
-import { readSiteCalendar } from '../build/read-calendar.ts';
-import { groupByMonth } from '../calendar/calendar-day.ts';
-import { OPEN_RUBRICS_LABEL } from '../calendar/wording.ts';
+import { renderCalendarLists } from '../views/calendar.ts';
 
-const days = readSiteCalendar();
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
 ---
 
 <Page
-  title="Calendrier de Vigilia"
-  description="Calendrier liturgique selon les livres de 1962 : le jour, sa classe et sa couleur, mois par mois."
-  current="calendrier/"
+  description="Calendrier liturgique selon les livres de 1962 : fête, classe et couleur de chaque jour."
+  page="calendrier"
+  isLive
 >
-  <PageHeader current="calendrier/" />
-  <main id="contenu" class="column">
-    <h1 class="visually-hidden">Calendrier</h1>
-    <div class="needs-js">
-      <div class="steps" id="steps">
-        <button class="target" type="button" id="previous-day">
-          <Arrow direction="previous" /><span class="visually-hidden">Jour précédent</span>
-        </button>
-        <button class="target today" type="button" id="today">Aujourd’hui</button>
-        <button class="target" type="button" id="next-day">
-          <Arrow direction="next" /><span class="visually-hidden">Jour suivant</span>
-        </button>
-      </div>
-      <article class="chosen" aria-labelledby="date">
-        <h2 class="date" id="date" tabindex="-1">Jour choisi</h2>
-        <p class="limits" id="limits" hidden></p>
-        <div class="day" id="day" data-rubrics-url="#rubriques"></div>
-      </article>
-      <p class="visually-hidden" role="status" id="status"></p>
-      <div class="month-nav">
-        <button class="target" type="button" id="previous-month">
-          <Arrow direction="previous" /><span class="visually-hidden">Mois précédent</span>
-        </button>
-        <h2 class="month-title" id="shown-month">Mois</h2>
-        <button class="target" type="button" id="next-month">
-          <Arrow direction="next" /><span class="visually-hidden">Mois suivant</span>
-        </button>
-      </div>
-    </div>
-    {groupByMonth(days).map((month) => <Month month={month} />)}
-    <section class="about" id="rubriques" aria-labelledby="about">
-      <h2 class="heading" id="about">Ce que montre ce calendrier</h2>
-      <p class="drop-cap">
-        Il est calculé par le moteur de Vigilia, selon les livres de 1962. La couleur est celle de l’office du jour.
-        Les titres sont en latin, tels que la source les donne.
-      </p>
-      <p>
-        Certaines questions de rubriques ne sont pas encore tranchées. Les jours où la réponse changerait le résultat
-        portent la mention <span class="unbroken">« {OPEN_RUBRICS_LABEL} »</span>.
-      </p>
-    </section>
-  </main>
-  <CalendarData days={days} />
+  <Fragment set:html={renderCalendarLists(content)} />
 </Page>
-
-<script>
-  import '../client/calendar.ts';
-</script>

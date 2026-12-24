@@ -1,79 +1,15 @@
 ---
-import CalendarData from '../components/CalendarData.astro';
-import MainMenu from '../components/MainMenu.astro';
+import { readSiteOnce } from '../build/read-site.ts';
 import Page from '../layouts/Page.astro';
-import { drawRays, RAYS_VIEW_BOX } from '../build/engraved-rays.ts';
-import { buildPageUrl } from '../build/links.ts';
-import { readSiteCalendar } from '../build/read-calendar.ts';
+import { renderHome } from '../views/home.ts';
 
-const calendarUrl = buildPageUrl(import.meta.env.BASE_URL, 'calendrier/');
-const contents = [
-  ['La messe', 'l’ordinaire et le propre, au fil du texte'],
-  ['L’office divin', 'de Matines à Complies'],
-  ['Le chapelet', 'les mystères du jour, grain par grain'],
-  ['Le calendrier', 'le jour, le mois, l’année'],
-];
-const promises = [
-  ['Gratuite', 'Rien de verrouillé, aucun achat, aucune publicité.'],
-  ['Hors ligne', 'Tout ce qui sert à prier marche sans réseau.'],
-  ['Sans compte', 'Aucune inscription, aucun mot de passe.'],
-  ['Sans traceur', 'Rien ne quitte le téléphone.'],
-];
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
 ---
 
 <Page
-  title="Vigilia, application de prière selon les livres de 1962"
-  description="Application de prière selon les livres liturgiques de 1962, gratuite, hors ligne et sans compte. En construction."
-  current=""
+  description="Application de prière selon les livres liturgiques de 1962. Gratuite, sans publicité, sans compte."
+  page="accueil"
+  isLive
 >
-  <div class="leaf">
-    <div>
-      <header><MainMenu current="" /></header>
-      <main id="contenu">
-        <h1 class="name">Vigilia</h1>
-        <p class="subtitle">Application de prière selon les livres liturgiques de 1962</p>
-        <div class="triptych">
-          <article class="today" aria-labelledby="date">
-            <h2 class="date" id="date">Aujourd’hui</h2>
-            <div class="day needs-js" id="day" data-rubrics-url={`${calendarUrl}#rubriques`}></div>
-            <p class="without-js">Le calendrier donne chaque jour, mois par mois.</p>
-            <p><a class="target" href={calendarUrl}>Ouvrir le calendrier</a></p>
-          </article>
-          {/* Aucune gravure avant l'accord du propriétaire. */}
-          <figure class="plate">
-            <svg viewBox={RAYS_VIEW_BOX} preserveAspectRatio="none" aria-hidden="true">
-              <path fill="currentColor" d={drawRays()}></path>
-            </svg>
-            <figcaption>Emplacement réservé à la gravure</figcaption>
-          </figure>
-          <div class="introduction">
-            <p>La messe, l’office divin, le calendrier et les dévotions, réunis sur le téléphone.</p>
-            <p>L’application est en construction. Le calendrier se consulte déjà ici.</p>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
-  <section class="column" aria-labelledby="contents">
-    <h2 class="heading" id="contents">Ce que l’application contiendra</h2>
-    <dl class="contents">
-      {contents.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-  <section class="promises" aria-labelledby="promises">
-    <h2 class="visually-hidden" id="promises">Ce que l’application promet</h2>
-    <dl class="column">
-      {promises.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-  <section class="column needs-js" aria-labelledby="feasts" id="feasts-section">
-    <h2 class="heading" id="feasts">Prochains jours de première classe</h2>
-    <ol class="feasts" id="feasts-list"></ol>
-    <p class="centered"><a class="target" href={calendarUrl}>Voir tout le calendrier</a></p>
-  </section>
-  <CalendarData days={readSiteCalendar()} />
+  <Fragment set:html={renderHome(content, null)} />
 </Page>
-
-<script>
-  import '../client/home.ts';
-</script>
