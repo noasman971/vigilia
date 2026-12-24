@@ -227,9 +227,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   unités vides comptées à part ; décisions des **deux** jours réunies pour Vêpres et Complies.
 - **L3.** `readOfficeRule(rule: RuleLines): OfficeRule`, pour la [Rule] de **n'importe quel** fichier, et
   `readHourRules(lines: HourRuleSet<RuleLines>): HourRules`, qui la lance sur chacune des cinq. L3 ne cherche aucun
-  fichier : L6 lui donne les lignes. Preuve : test avec la base qui lit la [Rule] de chaque gagnant, commun, office
-  commémoré et fichier d'Écriture de 2020-2050 et exige `unknownWords` vide ; chaque ligne des tableaux 11.1 à 11.4
-  d'office.md a un exemple ; 2 octobre (deux jeux de psaumes) et 16 août (règle du commun).
+  fichier : L6 lui donne les lignes. Et `omitsSection(rule: OfficeRule, titleWord: string, hour: OfficeHour): boolean` :
+  la partie est omise à cette heure (`sp` l. 89-95, titre comparé par le début, sans la casse). Preuve : test avec la
+  base qui lit la [Rule] de chaque gagnant, commun, office commémoré et fichier d'Écriture de 2020-2050 et exige
+  `unknownWords` vide ; chaque ligne des tableaux 11.1 à 11.4 d'office.md a un exemple ; 2 octobre (deux jeux de
+  psaumes) et 16 août (règle du commun).
 - **L4.** Conditions de l'heure, commun pascal d'après le fichier le plus externe, `getproprium`, `getantvers` (sans
   `getseant`), `gettempora`, semaine du mois du lendemain ; noms des saints et des papes sortis de `src/mass/`, sans
   changer la messe. Preuve : `liturgie:comparer -- --check` inchangé ; test de table des conditions du soir ; aucun

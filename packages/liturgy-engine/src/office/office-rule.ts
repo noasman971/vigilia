@@ -44,7 +44,7 @@ import type {
  * - `not-ported` : DO le lit, le moteur pas encore, faute de réponse du propriétaire (ADR 0010, section 2).
  * - `other-versions` : lu par d'autres versions des rubriques, ou sans effet en 1960.
  * - `mass` : lu par la messe seule.
- * - `never-read` : aucun code de DO ne le lit ; fautes de frappe comprises.
+ * - `never-read` : aucun code de DO ne le lit ; fautes de frappe supposées comprises.
  */
 export type RuleWordUse =
   'read' | 'commune' | 'precedence' | 'not-ported' | 'other-versions' | 'mass' | 'never-read';
@@ -79,7 +79,7 @@ export const RULE_WORDS: readonly RuleWord[] = [
     /^Ant Matutinum [0-9]+ special$/i,
     /^Invit2$/i,
     /^Quorum Festum$/,
-    /^Limit Benedictiones Oratio$/,
+    /^Limit Benedictiones Oratio$/i,
     /^Special Lectio [0-9]+$/,
     /^Lectio1 (?:tempora|TempNat|OctNat|Quad|QT)$/i,
     /^in [123] Nocturno Lectiones ex (?:Commun[ei]|C\d+[a-z]*) in \d+ loco$/i,
@@ -182,8 +182,9 @@ export const RULE_WORDS: readonly RuleWord[] = [
     /^[Cc]ommemoratio3$/,
     /^Responsory9$/,
     /^Divinum auxilium$/,
-    // Fautes de frappe que les motifs de DO ne lisent pas : 6 mars, 29 juin, 25 janvier, 2 novembre.
+    // 6 mars : la forme féminine de la bénédiction vient du titre et du commun (`cujus_q`, `sm` l. 480-499).
     /^Quarum festum$/,
+    // Fautes de frappe supposées, que les motifs de DO ne lisent pas : 29 juin, 25 janvier, octave des Défunts.
     /^nor commemoratio$/,
     /^Psalm5Vespera=116$/,
     /^Vespera Defunctorum$/,

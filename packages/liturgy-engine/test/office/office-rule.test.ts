@@ -180,6 +180,31 @@ describe('casse : là où DO n’écrit pas « /i », une autre casse n’est pa
   });
 });
 
+describe('casse : là où DO écrit « /i », toute casse est lue', () => {
+  const CASE_SENSITIVE = /^(?:Quorum Festum|Special Lectio|no Te Deum|ex |vide |Doxology)/;
+  const lines = SINGLE_WORDS.map(([line]) => line).filter((line) => !CASE_SENSITIVE.test(line));
+
+  it.each(lines)('« %s », en majuscules et en minuscules', (line) => {
+    expect(read(line.toUpperCase())).toEqual(read(line));
+    expect(read(line.toLowerCase())).toEqual(read(line));
+  });
+
+  it('« Doxology= » : le temps reste comme il est écrit', () => {
+    expect(read('DOXOLOGY=Corp')).toEqual(only({ doxology: 'Corp' }));
+    expect(read('Doxology=corp').doxology).toBe('corp');
+  });
+
+  it('« omit … », verset à la place du capitule, leçons du commun', () => {
+    const omit = read('omit hymnus preces');
+    expect(omit.omissions).toEqual(omissions('hymnus', 'preces'));
+    expect([omit.allowsFerialPreces, omitsSection(omit, 'Hymnus', 'lauds')]).toEqual([false, true]);
+    expect(read('IN 2 NOCTURNO LECTIONES EX COMMUNE IN 3 LOCO')).toEqual(
+      only({ matins: { lessonsFromCommune: [{ nocturn: 2, commune: null, place: 3 }] } }),
+    );
+    expect(read('in 1 nocturno lectiones ex commune 1 loco').unknownWords).toEqual([]);
+  });
+});
+
 describe('ordre des tests de DO', () => {
   it('*Te Deum* : « no Te Deum » passe avant « Feria Te Deum » (`sm` l. 1515, 1521)', () => {
     expect(read('Feria Te Deum', 'no Te Deum').matins.teDeum).toBe('omitted');
@@ -307,7 +332,7 @@ describe('leçons prises à un commun (`sm` l. 968-985)', () => {
   });
 });
 
-describe('fautes de frappe de la base : DO ne les lit pas', () => {
+describe('mots proches d’un mot lu : les motifs de DO ne les prennent pas', () => {
   it.each([
     ['Quarum festum', 'Sancti/03-06'],
     ['nor commemoratio', 'Sancti/06-29'],
@@ -328,6 +353,7 @@ describe('mots ignorés', () => {
     ['mass', ['Gloria', 'no Gloria', 'Credo', 'CredoDA', 'no Credo', 'Comkey=20', 'Sequentia']],
     ['mass', ['Prefatio=Maria=veneratione;', 'Suffr=Maria3;Ecclesiæ,Papa;;', 'Suffragium=Maria3;;']],
     ['mass', ['Evangelium non appropriatum']],
+    ['never-read', ['Duplex', 'proprium', 'proper', 'Divinum auxilium', 'Responsory9', 'commemoratio3']],
     ['never-read', ['Una Antiphona', 'Versum Feria', 'Special Benedictio', 'Commemoratio3', 'Proper;']],
     ['never-read', ['Symbolum Athanasium(rubrica tridentina)', 'Ipsa Virgo Virginum', 'BMV', 'Domini']],
     ['commune', ['m.t.v.', 'ex Sancti/01-06', 'vide C10']],
