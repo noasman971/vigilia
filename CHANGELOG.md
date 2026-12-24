@@ -70,6 +70,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   d'Expo, sont retirées. Démarrage presque noir (`#060301`) pour tous.
 - `main` est protégée depuis le 23 décembre 2026 : une approbation d'un propriétaire du code, administrateurs exemptés.
   Les trois jobs de la CI (« Qualité », « Contenu », « Liturgie ») doivent être verts, pour tout le monde.
+- Expo 58.1.5, Expo Router 58.1.2, React Native 0.88.2, `react-native-screens` 4.31, `react-native-worklets` 0.13.3 et les outils
+  de test qui vont avec.
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 

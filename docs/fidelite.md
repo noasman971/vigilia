@@ -617,7 +617,7 @@ clés et 3 278 écarts des réglages ; le reste du tableau n'a pas changé.
 - Inversions latentes : sans effet (plus bas).
 - Textes de la base : mesure du lot P04 inchangée (36 036 identiques sur 36 039 comparables, 3 écarts
   `vigilia-bug` classés) ; non-régression face aux copies de P04 : 0 `changed`, base publique et privée.
-- Sous Linux : les lots P13 à P17 et les parties ajoutées n'ont pas encore passé la CI (**non testé**).
+- Sous Linux : passé le 24 décembre 2026, avec l'ordinaire (section suivante).
 
 ### Ordinaire de la messe (phase 3, 23 décembre 2026)
 
@@ -651,7 +651,9 @@ messes, diagnostics à 0) ; base publique `836bc43e…` ; `npm run liturgie:comp
   coupe en paragraphes (Divinum Officium ne les donne pas : tests du moteur) ; l'affichage ; que l'ordinaire de
   Divinum Officium soit celui d'un missel de 1962 (relecture humaine) ; les neuf questions ouvertes au registre,
   où Vigilia suit Divinum Officium en attendant.
-- Sous Linux : pas encore passé (**non testé**).
+- Sous Linux (CI de la PR `noasman971/vigilia#12`, 24 décembre 2026, **vérifié**) : `--check` à 0, donc mêmes empreintes et
+  mêmes nombres que sous Windows : 42 clés, 3 écarts classés, 3 275 écarts des réglages. Oracle calculé en entier en 217 s
+  (4 processus).
 
 ### Journal des lots
 
@@ -673,8 +675,8 @@ messes, diagnostics à 0) ; base publique `836bc43e…` ; `npm run liturgie:comp
 - Plateformes : nombres et empreintes mesurés sous Windows. Sous Linux (CI, job « Liturgie ») : vert
   à la PR 2 (`noasman971/vigilia#4`, état du lot P12), mêmes nombres (0 écart de fidélité, 968 écarts
   des réglages, tous attribués), donc mêmes empreintes (`--check` les contrôle) ; **rapporté** par la
-  session du merge, non revérifié ici (hors ligne ; `gh pr checks 4`). Lots P13 à P17 : pas encore
-  passés en CI. Jours dépendant de la plateforme : aucun noté (`platformDependentDays` vide). S'il en
+  session du merge, non revérifié ici (hors ligne ; `gh pr checks 4`). Lots P13 à P17 et
+  ordinaire : verts à la PR 12 (**vérifié**, 24 décembre 2026). Jours dépendant de la plateforme : aucun noté (`platformDependentDays` vide). S'il en
   vient, chacun est expliqué ici.
 - Revérifié à la fusion des pistes (10 décembre 2026), sur la base publique du lot P04 (empreinte
   `07b7dc18…`) : oracle recalculé, identique à l'octet ; `--check` à 0, mêmes nombres (**vérifié**).
