@@ -111,13 +111,14 @@ en place depuis le lot P05 de la phase 2.
 `npm run contenu` enchaîne les étapes 2 à 7 en un seul processus, avec les mêmes fonctions que
 `contenu:sources` et `contenu:construire`. Il ne lance pas `verifier-droits`.
 
-Les 465 textes latins dont le contenu dépend du jour (`is_day_dependent = 1`), et les 106 variantes
+Les 471 textes latins dont le contenu dépend du jour (`is_day_dependent = 1`), et les 106 variantes
 sous condition, gardent leurs conditions dans la base, et leurs renvois non développés quand la cible
 dépend elle-même du jour, que la messe la lit autrement que l'office, ou que Divinum Officium les
 résout à l'affichage (`getrefs`) : 351 textes.
 Le moteur les résout, le jour connu, pour la messe depuis le lot P13 (`liturgy-engine/src/text/` :
 variante, conditions, renvois gardés, `officestring` ; [messe.md](messe.md), « Composition des
-propres ») ; pour l'office, en phase 5.
+propres ») ; pour l'office, en phase 5. Six d'entre eux sont les gabarits des heures (`horas/Ordinarium/`), que
+les conditions de 1960 rendent pareils chaque jour ([fidelite.md](fidelite.md), « Gabarits des heures »).
 Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## L'app
@@ -192,7 +193,8 @@ L'app n'envoie rien. Reste à couper la sauvegarde iCloud avant tout build iOS :
 ## Comparaison et non-régression (`tools/reference`)
 
 - `perl/dump-sections.pl` (code de Vigilia) charge `web/cgi-bin/DivinumOfficium/SetupString.pl` depuis
-  la copie et fait résoudre chaque fichier latin par `setupstring`, version « Rubrics 1960 - 1960 ».
+  la copie et fait résoudre chaque fichier latin par `setupstring`, version « Rubrics 1960 - 1960 ». Les six
+  gabarits des heures, hors des dossiers de langue, sont lus bruts, par `do_read`.
 - `src/` lit cette sortie en flux, compare aux lignes `la` de la base, aux espaces près, par
   périmètre, rapproche les écarts de `classifications.json`, et compare chaque nombre, et la liste
   des textes non comparés avec la marque « ⟦manquant », à `expected-counts.json` (versionné, sans texte

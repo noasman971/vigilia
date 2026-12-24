@@ -43,11 +43,14 @@ correction des substitutions, 188 des renvois gardés et des relectures, 5 texte
 changement, copier la base **avant** lui (par exemple dans `.cache/reference/`), puis passer
 `--reference <copie>`. Ne jamais supprimer `public-phase-0.sqlite` ni `prive-phase-0.sqlite`.
 
+Mesure du 24 décembre 2026 (base publique, empreinte `d29ade9c…`, avec les six gabarits des heures) :
+36 042 identiques sur 36 045 comparables ; autres nombres inchangés ; 29,4 s, dont 27,7 s pour Perl.
+
 Mesure du 10 décembre 2026 (base publique, empreinte `07b7dc18…`, commit `12159e71` de Divinum
 Officium) : 36 036 identiques sur 36 039 comparables, dont 25 sous condition ; 3 écarts classés
 `vigilia-bug` ; 466 dépendant du jour ; 11 textes non comparés avec la marque « ⟦manquant » ; 25,4 s,
 dont 23,7 s pour Perl (10,5 à 13,7 s le 4 décembre ; dossier dans OneDrive). Ces nombres, et la
-liste des 11 textes, sont ceux de `expected-counts.json`. Détail : `docs/fidelite.md`.
+liste des 11 textes, étaient ceux de `expected-counts.json`. Détail : `docs/fidelite.md`.
 
 Exemples :
 
@@ -71,7 +74,8 @@ npm run contenu:non-regression -- --reference .cache/reference/prive-phase-0.sql
 
 1. `perl/dump-sections.pl` fait résoudre chaque fichier latin des dossiers lus (`includedFolders`) par
    `setupstring`, et écrit une ligne par section. Les fichiers sans en-tête (psaumes, ordinaire)
-   donnent leur `__preamble`.
+   donnent leur `__preamble`. Un argument `raw:<domaine>:<dossier>` lit un dossier hors des dossiers de
+   langue (`languageIndependentFolders` : gabarits des heures) par `do_read` seul, comme `getordinarium`.
 2. `src/reference-dump.ts` lit cette sortie (coupure aux trois premières tabulations). Il refuse une
    sortie sans section, un nombre de sections annoncé autre que celui lu, et un diagnostic de problème
    absent ou différent de sa valeur attendue (`EXPECTED_PERL_PROBLEM_COUNTS` : 0 avertissement de
@@ -80,8 +84,8 @@ npm run contenu:non-regression -- --reference .cache/reference/prive-phase-0.sql
    seulement, aux espaces près (`src/normalization.ts`) : `reported-missing-by-reference` (Divinum
    Officium écrit « … is missing! »), `unresolved-by-reference` (il laisse une ligne « @ »), `excluded`,
    `missing-from-vigilia`, `absent-from-reference`, `day-dependent`, `identical`, `different`.
-   Périmètres : ordinaire de la messe, prières communes de l'office, psautier, martyrologe, propres et
-   communs, appendice. Sans changer les statuts : le sous-compte des « identiques sous condition »
+   Périmètres : ordinaire de la messe, prières communes de l'office, gabarits des heures, psautier,
+   martyrologe, propres et communs, appendice. Les gabarits sont comparés bruts, bien que dépendant du jour. Sans changer les statuts : le sous-compte des « identiques sous condition »
    (clé `identical` dont la seule variante a une condition : Divinum Officium l'a rendue sans jour, où
    la condition était vraie) et la liste des textes non comparés qui portent la marque « ⟦manquant ».
 4. `src/raw-preamble-check.ts` compare aussi chaque `__preamble` au fichier brut, lu comme `do_read`.

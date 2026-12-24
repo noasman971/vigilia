@@ -126,7 +126,7 @@ latine quand le propriétaire l'aura désignée (Q-E1).
 | 12 | Messe : Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, oraisons | CR n. 269-530 (missel), dont 431, 444-453, 475-499, 509-510 | `missa/propers.pl` (fonctions ci-dessus) ; `Ordo/Prefationes.txt` | 2 (règles écrites dans [messe.md](messe.md), lot P12 ; oraisons et textes : lot P13) |
 | 13 | Jeûne et abstinence | aucune règle dans le Code des rubriques (recherche dans la traduction) ; discipline actuelle par défaut, celle de 1962 en option (décision du propriétaire, Q-D1) ; **source des normes à fournir** (plus bas) | — (DO ne calcule rien) | 4 |
 | 14 | Propres locaux (diocèses, ordres) | à relever | `Tabulae/*/<diocèse>` | à fixer |
-| 15 | Textes dépendant du jour (en latin : 465 par leur contenu, dont 351 avec des renvois gardés ; 106 variantes sous condition, dont 9 comptées aussi dans les 465 ; 562 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
+| 15 | Textes dépendant du jour (en latin : 471 par leur contenu, dont six gabarits des heures et 351 avec des renvois gardés ; 106 variantes sous condition, dont 9 comptées aussi dans les 471 ; 568 lignes en tout) | — | `evaluateCondition` et `processConditionalLines` de `liturgy-engine`, avec le contexte du jour ; renvois gardés et de domaine ; choix de la variante : [modele-de-donnees.md](modele-de-donnees.md) | 2 (messe), 5 (office) |
 | 16 | Psautier : Vulgate par défaut, Pie XII en option (office) | à relever (Q-D3) | à identifier | 5 |
 
 ## Règles écrites

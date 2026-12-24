@@ -24,6 +24,7 @@ import {
   TEXT_DOMAINS,
   isRepositoryRelativePath,
   validateWithSchema,
+  type TextDomain,
 } from '@vigilia/content-schema';
 import * as z from 'zod';
 
@@ -61,6 +62,13 @@ const contentPathSchema = z.string().refine(isContentPath, {
   error: 'chemin attendu sous la forme « missa/Dossier/Fichier » ou « horas/… », avec « / », sans « .txt »',
 });
 
+/** Dossier hors du dossier de langue : « domaine/dossier », un seul niveau (« horas/Ordinarium »). */
+const languageIndependentFolderSchema = z
+  .string()
+  .refine((path) => isContentPath(path) && path.split('/').length === 2, {
+    error: 'dossier attendu sous la forme « horas/Dossier » ou « missa/Dossier », un seul niveau',
+  });
+
 /** Nom de section : au moins un caractère, sans « trim » (une section s'appelle « [ ] »). */
 const sectionNameSchema = z.string().min(1);
 
@@ -75,8 +83,15 @@ const corpusSchema = z.strictObject({
   sourceId: z.string().regex(SOURCE_ID_PATTERN, {
     error: 'identifiant de fiche attendu en minuscules, chiffres et tirets (ex. do-latin)',
   }),
-  /** Facultatif : seuls ces fichiers, ou ceux placés dessous, sont lus. */
+  /** Facultatif : de `includedFolders`, seuls ces fichiers, ou ceux placés dessous, sont lus. */
   includedPaths: z.array(contentPathSchema).min(1).optional(),
+  /**
+   * Facultatif : dossiers que Divinum Officium range **hors** du dossier de langue
+   * (web/www/horas/Ordinarium, et non web/www/horas/Latin/Ordinarium), lus en plus pour ce corpus.
+   * Fichiers sans en-tête de section, gardés bruts : lignes et conditions telles quelles. Un dossier
+   * n'appartient qu'à un corpus : ses textes entrent une seule fois, sous sa langue et sa fiche.
+   */
+  languageIndependentFolders: z.array(languageIndependentFolderSchema).min(1).optional(),
 });
 
 const folderListSchema = z
@@ -139,6 +154,41 @@ const divinumOfficiumConfigFieldsSchema = z.strictObject({
 
 /** Champs de divinum-officium.json. */
 type DivinumOfficiumConfigFields = z.infer<typeof divinumOfficiumConfigFieldsSchema>;
+
+/**
+ * Dossiers hors langue : un dossier lu deux fois, par un corpus ou par deux, ou lu aussi par
+ * `includedFolders` (le fichier aurait la même clé dans la base).
+ */
+function addLanguageIndependentFolderIssues(
+  config: DivinumOfficiumConfigFields,
+  context: z.core.$RefinementCtx,
+): void {
+  const entries = config.corpora.flatMap((corpus, corpusIndex) =>
+    (corpus.languageIndependentFolders ?? []).map((path, index) => ({
+      path,
+      location: ['corpora', corpusIndex, 'languageIndependentFolders', index],
+    })),
+  );
+  addDuplicateIssues(
+    {
+      values: entries.map((entry) => entry.path),
+      describe: (path) => `dossier hors langue lu deux fois : ${path}`,
+      path: (index) => entries[index]!.location,
+    },
+    context,
+  );
+  const includedFolders = new Set(
+    TEXT_DOMAINS.flatMap((domain) => config.includedFolders[domain].map((folder) => `${domain}/${folder}`)),
+  );
+  for (const { path, location } of entries) {
+    if (!includedFolders.has(path)) continue;
+    context.addIssue({
+      code: 'custom',
+      path: location,
+      message: `dossier hors langue déjà lu par includedFolders : ${path}`,
+    });
+  }
+}
 
 /** Doublons dans les corpus : fiche utilisée deux fois, chemin cité deux fois. */
 function addCorpusDuplicateIssues(config: DivinumOfficiumConfigFields, context: z.core.$RefinementCtx): void {
@@ -219,6 +269,7 @@ function addSectionDuplicateIssues(
 export const divinumOfficiumConfigSchema = divinumOfficiumConfigFieldsSchema.superRefine(
   (config, context) => {
     addCorpusDuplicateIssues(config, context);
+    addLanguageIndependentFolderIssues(config, context);
     addExclusionDuplicateIssues(config, context);
     addSectionDuplicateIssues(config, context);
   },
@@ -229,6 +280,23 @@ export type DivinumOfficiumConfig = z.infer<typeof divinumOfficiumConfigSchema>;
 
 /** Un corpus : un dossier de langue de Divinum Officium, lu pour une fiche. */
 export type DivinumOfficiumCorpusConfig = DivinumOfficiumConfig['corpora'][number];
+
+/** Un dossier hors du dossier de langue : web/www/<domaine>/<dossier>. */
+export type LanguageIndependentFolder = { domain: TextDomain; folder: string };
+
+/**
+ * Dossiers hors langue d'un corpus (`languageIndependentFolders`), dans l'ordre de la configuration.
+ * @param corpus Corpus de divinum-officium.json.
+ */
+export function listLanguageIndependentFolders(
+  corpus: DivinumOfficiumCorpusConfig,
+): LanguageIndependentFolder[] {
+  return (corpus.languageIndependentFolders ?? []).map((path) => {
+    // Chemin validé : « domaine/dossier », domaine connu.
+    const [domain, folder] = path.split('/') as [TextDomain, string];
+    return { domain, folder };
+  });
+}
 
 /** Règles de tri du contenu, telles que divinum-officium.json les donne. */
 export type ContentExclusions = DivinumOfficiumConfig['exclusions'];

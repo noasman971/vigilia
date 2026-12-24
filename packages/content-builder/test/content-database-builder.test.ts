@@ -315,6 +315,84 @@ describe('buildContentDatabase', () => {
     );
   });
 
+  test('dossier hors langue : textes bruts, une seule fois, sous la langue de son corpus', () => {
+    writeRepositoryFile(
+      cacheDirectory,
+      'web/www/horas/Ordinarium/Vespera.txt',
+      '#Pars exempli\r\n(rubrica 1570 dicuntur)\r\n$linea antiqua \r\n#Finis\r\n\r\n',
+    );
+    writeRepositoryFile(cacheDirectory, 'web/www/horas/Ordinarium/Laudes.txt', '#Pars exempli\n');
+    const corpora = [
+      {
+        languageFolder: 'Latin',
+        language: 'la',
+        sourceId: 'do-latin',
+        // includedPaths ne limite que includedFolders : le dossier hors langue est nommé à part.
+        includedPaths: ['missa/Ordo', 'missa/Sancti', 'horas/Sancti'],
+        languageIndependentFolders: ['horas/Ordinarium'],
+      },
+      { languageFolder: 'Francais', language: 'fr', sourceId: 'do-french' },
+    ];
+    const options = buildOptions({ ...withConfig({ corpora }), scope: 'private' });
+
+    const report = buildContentDatabase(options);
+
+    const rows = readRows(
+      options.databasePath,
+      `SELECT domain, file, section, variant_condition, language, position, is_day_dependent, source_id, content
+       FROM texts WHERE file LIKE 'Ordinarium/%' ORDER BY id`,
+    );
+    const common = {
+      domain: 'horas',
+      section: '__preamble',
+      variant_condition: '',
+      language: 'la',
+      position: 0,
+    };
+    expect(rows).toEqual([
+      {
+        ...common,
+        file: 'Ordinarium/Laudes',
+        is_day_dependent: 0,
+        source_id: 'do-latin',
+        content: '#Pars exempli',
+      },
+      {
+        ...common,
+        file: 'Ordinarium/Vespera',
+        is_day_dependent: 1,
+        source_id: 'do-latin',
+        content: '#Pars exempli\n(rubrica 1570 dicuntur)\n$linea antiqua \n#Finis',
+      },
+    ]);
+    // Après les dossiers de includedFolders du même domaine, avant le corpus suivant.
+    expect(
+      readRows(options.databasePath, 'SELECT DISTINCT file FROM texts ORDER BY id').map((row) => row.file),
+    ).toEqual(['Sancti/10-07', 'Ordo/Ordo', 'Sancti/04-23', 'Ordinarium/Laudes', 'Ordinarium/Vespera']);
+    expect(report.corpora.map((corpus) => corpus.dayDependentTextCount)).toEqual([1, 0]);
+    expect(report.languageCheck.checkedTextCount).toBe(report.corpora[0]?.textCount);
+  });
+
+  test('dossier hors langue absent de la copie : erreur, aucune base écrite', () => {
+    const options = buildOptions(
+      withConfig({
+        corpora: [
+          {
+            languageFolder: 'Latin',
+            language: 'la',
+            sourceId: 'do-latin',
+            languageIndependentFolders: ['horas/Ordinarium'],
+          },
+        ],
+      }),
+    );
+
+    expect(() => buildContentDatabase(options)).toThrow(
+      /^Corpus « do-latin » : languageIndependentFolders sans fichier : web\/www\/horas\/Ordinarium/,
+    );
+    expect(existsSync(options.databasePath)).toBe(false);
+  });
+
   test('section gardée brute : renvoi vers un fichier hors des dossiers lus développé (une ligne fixe)', () => {
     // horas/SanctiM n'est pas dans includedFolders : aucune ligne de la base ne le donnerait.
     writeRepositoryFile(

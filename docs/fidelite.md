@@ -36,6 +36,30 @@ rend aucune section, si le nombre de sections annoncé n'est pas celui lu, ou si
 (avertissements, U+001F déjà présent, erreur du moteur) manque ou ne vaut pas 0. Un changement voulu se
 note par `npm run contenu:comparer -- --update-expected-counts`, puis la relecture du diff.
 
+## Mesure du 24 décembre 2026 (gabarits des heures, lot L0 de la phase 5)
+
+Seul changement depuis la mesure du 10 décembre, plus bas : les six gabarits
+`web/www/horas/Ordinarium/*.txt` (accord du propriétaire, 24 décembre 2026) entrent dans la copie, dans la
+base et dans la comparaison.
+
+- Base `content/build/public.sqlite`, schéma 2, empreinte
+  `sha256:d29ade9ce16beb8db7491a3e12d527875db5841c8b84b2c567c01be96de77104`. Même commit de Divinum
+  Officium, même version des rubriques.
+- Périmètre nouveau, **« Gabarits des heures »** (`hour-templates`, `horas/Ordinarium/`) : 6 identiques sur 6.
+  Il est à part de « Prières communes de l'office » : ces fichiers se lisent autrement (ci-dessous).
+- **Total : 36 042 identiques sur 36 045 comparables**, dont 25 sous condition ; 3 écarts, les mêmes. Chaque
+  autre nombre du tableau du 10 décembre est inchangé : le diff de `expected-counts.json` n'ajoute que ce
+  périmètre. Identiques à l'octet : 35 676.
+- Textes de Vigilia par statut : 36 667 au total. Perl : 3 288 fichiers, 36 910 sections, 222 préambules,
+  0 avertissement ; 29,4 s, dont 27,7 s pour Perl.
+
+Comment ces six fichiers sont comparés :
+
+- Côté Divinum Officium : `do_read`, sans `setupstring` (argument `raw:horas:Ordinarium` de
+  `dump-sections.pl`), comme `getordinarium` (`horas/horas.pl`, l. 587-610). Les deux côtés donnent le texte
+  brut, conditions comprises. Ils se comparent donc, alors qu'un autre texte dépendant du jour ne l'est pas.
+- Ce qu'en font les conditions de 1960 : « Gabarits des heures », plus bas.
+
 ## Mesure du 10 décembre 2026 (lot P04, après sa relecture)
 
 - Commit de Divinum Officium `12159e7156102b5c1aad29c612beab281ea96ec5`, version « Rubrics 1960 -
@@ -503,13 +527,35 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 - `setupstring` change 56 préambules par rapport au fichier brut : 51 cantiques (`Psalm210` à
   `Psalm273`) et `Ordo`, `Ordo67`, `OrdoM`, `OrdoN`, `OrdoS`. Ce sont des fichiers à lignes
   conditionnelles.
-- Chez nous, 211 préambules sur 211 sont, aux espaces près, le fichier brut ; 52 portent
-  `is_day_dependent`. Comment Divinum Officium traite ces lignes conditionnelles à l'affichage : pas
-  encore établi (aucun appel à `vero` ni à `process_conditional_lines` trouvé dans ces deux
-  fonctions). La phase 2 ne lit aucun de ces fichiers : à établir en phase 3 pour l'ordinaire de la
+- Chez nous, 217 préambules sur 217 sont, aux espaces près, le fichier brut (211 avant les six gabarits des
+  heures) ; 58 portent `is_day_dependent` : 52 fichiers à lignes conditionnelles, et les six gabarits (section
+  suivante). Pour les 52, comment Divinum Officium traite ces lignes à l'affichage : pas encore établi (aucun
+  appel à `vero` ni à `process_conditional_lines` trouvé dans ces deux fonctions). La phase 2 ne lit aucun de ces fichiers : à établir en phase 3 pour l'ordinaire de la
   messe, en phase 5 pour les psaumes. D'ici là, ne pas leur appliquer `processConditionalLines` :
   rejoué sur ces 52 textes, il ôte des titres et des versets (relecture du 4 décembre ; ex. le titre de
   `Psalm223`).
+
+## Gabarits des heures
+
+Divinum Officium les lit par `do_read`, puis juge leurs conditions à chaque heure par
+`process_conditional_lines` (`horas/horas.pl`, l. 597). C'est la seule exception parmi les fichiers sans
+en-tête. Relevé du 24 décembre 2026, version « Rubrics 1960 - 1960 » (**vérifié** en exécutant ce code ;
+sondes jetables, hors de Git) :
+
+- Chaque jour de 2020 à 2050, aux huit heures (90 584 heures) : **une seule suite de lignes par gabarit**.
+  Triduum, Pâques, Épiphanie, Noël et 2 novembre compris. Ce qui change ces jours-là vient ensuite de la
+  `[Rule]` et des sections `[Special …]` de l'office (`specials.pl`), pas du gabarit.
+- Avec chaque valeur possible du temps (21) et du jour (21), pour l'office du jour, le petit office (`C12`) et
+  l'office des morts (`C9`) : une seule suite aussi, sauf à Complies pour le temps « Vigilia Paschalis ». Elle
+  n'y perd qu'une ligne vide, et aucun soir de 2020-2050 n'a ce temps. Divinum Officium ne propose l'office votif
+  des morts qu'à Matines, Laudes et Vêpres (`DivinumOfficium/dialogcommon.pl`, l. 54-60) : aux autres heures, l'essai
+  est forcé.
+- `processConditionalLines` du moteur rend **la même suite que Perl**, ligne vide par ligne vide : chaque heure
+  ci-dessus, et quinze versions des rubriques avec leurs sujets du jour. Aucune correction du moteur.
+- Tests, attendus rendus par Perl : `liturgy-engine/test/conditions.test.ts` (30 formes de conditions des
+  gabarits, lignes factices, sans base) et `liturgy-cli/test-content/hour-templates.test.ts` (suite de 1960 des six
+  gabarits, lignes vides comprises, avec la base). Les autres versions et les sujets du jour imposés ne sont gardés
+  par aucun test sur les gabarits eux-mêmes : les sondes seules les ont vus.
 
 ## Ce que cela ne prouve pas
 
@@ -540,8 +586,8 @@ un prochain changement, prendre pour référence une copie de la base courante, 
 - Les 320 clés exclues par le tri : non comparées. La comparaison ne dit pas si le tri est juste.
 - Que la section choisie un jour donné est la bonne : cette comparaison est faite fichier par fichier,
   sans date. Pour la messe, la section suivante le montre jour par jour ; pour l'office, phase 5.
-- L'ordinaire de l'office au sens strict (`web/www/horas/Ordinarium/`) : ni dans la copie ni dans la
-  base (phase 5).
+- L'ordre et le contenu d'une **heure** : les gabarits sont comparés comme textes, et leurs lignes de 1960 sont
+  relevées ; ce que `specials` met dans chaque partie reste à comparer (phase 5).
 - Le **français** : non comparé, et hors de la base publique.
 - La **page que DO affiche** : les deux comparaisons, celle-ci et celle du calendrier et de la messe,
   portent sur le texte d'avant l'affichage. DO le change encore ensuite (`setcell`, `horas/webdia.pl`) :
@@ -886,9 +932,9 @@ La liste, les lignes et les décisions sont tenues égales au catalogue par
 | `npm run liturgie:comparer -- --check` | `tools/reference`, CI (job « Liturgie ») | Oracle complet, du commit épinglé, sans diagnostic ; aucun écart non classé ni sans décision ; table `temporal_substitutions` égale aux lignes 1960 de `Generale.txt` lues par l'oracle (depuis le lot P06) ; nombres et empreintes de l'oracle égaux à `liturgy-expected-counts.json` (code 1). Vérifié en local ; en CI : vert à la PR 2 (`noasman971/vigilia#4`), mêmes nombres que sous Windows, **rapporté** par la session du merge, non revérifié ici (hors ligne) |
 | `npm run contenu:non-regression` | `tools/reference`, en local | Deux bases comparées texte par texte ; tout texte retiré expliqué par une règle |
 | `npm run test:oracle` | `tools/reference/test-oracle/`, en local (Perl et copie exigés ; base publique pour l'ordinaire) | 21 tests. L'oracle sur quelques dates de 2020 (branches de l'Ordo, parties ajoutées) ; les deux lectures de `Tabulae/Tempora/Generale.txt` (constructeur, oracle) égales à `get_from_directorium` de Divinum Officium, sur un fichier factice et sur la copie (depuis la relecture du lot P06 : le contrôle croisé de `liturgie:comparer` ne vérifie que leur accord) ; ordinaire de la messe (phase 3) : sur 28 messes types de 2026, le texte que Divinum Officium affiche (`resolve_refs`) égal à la référence de la clé `missa.ordinary.text` et aux morceaux de `composeOrdinary` |
-| `npm run test:contenu` | `packages/content-builder/test-content/` | 17 tests. 25 remplacements du temporal, de `do-latin`, chaque fichier lu présent dans les deux domaines ; 36 661 textes latins, 465 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |
+| `npm run test:contenu` | `packages/content-builder/test-content/` | 18 tests. Six gabarits des heures, une seule fois, égaux aux fichiers octet pour octet ; 25 remplacements du temporal, de `do-latin`, chaque fichier lu présent dans les deux domaines ; 36 667 textes latins, 471 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |
 | `npm run test:contenu` | `packages/content-reader/test-content/` | 16 tests. Lecture de la base par le moteur (lot P05 de la phase 2) : 25 remplacements du temporal, ceux de la table (lot P06) ; instantané du calendrier égal, fichier par fichier, à des requêtes directes (sections du motif et variantes dans leur ordre, condition, texte, drapeau ; noms de sections triés, sans doublon) ; 336 fêtes fixes ; 6 131 variantes d'en-tête du calendrier général ; `findVariants` égal à la base sur quatre fichiers ; durée de `readCalendarData` affichée |
-| `npm run test:contenu` | `packages/liturgy-cli/test-content/` | Jours où le moteur consulte chaque point de décision du calendrier (lots P09 et P10), des commémoraisons (lot P11 ; répartition des mémoires de Laudes égale à l'oracle ; égalité de n. 91 du 14 avril 2079), du plan de la messe (lot P12) et de la couleur (lot P14, `color-days.test.ts`), égaux à `appliesOn` ; exemples du plan de la messe (couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049, messes de Noël) ; 62 messes « Full text » sans aucune clé de l'Ordo ; composition des propres (lot P13, `compose-mass.test.ts`) : chaque messe de 2026 composée sous les deux politiques, sans exception ni marque « manquant », jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations`, les quatre 10 mai de DO hors de 2020-2050 ; parties ajoutées (`added-parts.test.ts`) : les 217 messes de 2020-2050 qui ont `[Prelude]` ou `[Post Missam]`, longueur et empreinte de chaque texte relevées dans l'oracle ; ordinaire de la messe au fil (phase 3, `ordinary.test.ts`) : titres, crochets et appels de l'Ordo connus du moteur, toutes les messes de 2020-2050 sans texte absent ni appel oublié, nombre de chaque omission, jours types ; exemples des décisions de rubriques (lot P15, `rubric-decisions.test.ts`) : 34 exemples de 33 entrées de la phase 2 à deux options ou plus (désaccords, affichages, entrées latentes), une fois par option, valeurs de `do` lues dans l'oracle (sauf `massNumbersShown` et `coronationOnMissionSunday`, sans clé ou sous des réglages que l'oracle n'a pas), et `lordsFeastsList` jamais consultée en 2020-2050 ; invariant du tableau n. 91 sur 69 types d'année, écarts attribués aux décisions ; tableau d'occurrence de 1960 (transcription à vérifier) face aux gagnants de DO ; fichiers spéciaux ; cas limites de l'ADR 0008, section 10.3 (lot P16, `edge-cases.test.ts` : chaque date du tableau et chaque jour de ses lignes « chaque année » ou comptées, 301 cas pour 300 jours ; valeurs de DO notées en dur, relevées le 11 décembre 2026 dans l'oracle du commit `12159e7`, sous la forme de la clé de la comparaison (`comparable-day.ts` : fichiers normalisés, couleurs ramenées, mémoires sous leur identifiant de `commemoration-key.ts`), pas telles que DO les écrit ; issue de la lecture écrite (`written-rubrics`) quand elle s'en écarte, attribuée à une décision, et la même sous `current` tant que le registre ne règle pas autrement une décision consultée ce jour-là ; rangs du Triduum et des féries du 17 au 23 décembre, semaine `093`, `11-02oct` sans effet) ; ligne de commande (lot P16, `command-line.test.ts`) : chaque jour de 2026, en-tête entier de 10 messes et de 5 offices, blocs des décisions ; Gloria et Credo jamais dits « omis » les 3 et 4 avril 2026 |
+| `npm run test:contenu` | `packages/liturgy-cli/test-content/` | Suite de 1960 des six gabarits des heures, lignes vides comprises (lot L0 de la phase 5, `hour-templates.test.ts`) ; jours où le moteur consulte chaque point de décision du calendrier (lots P09 et P10), des commémoraisons (lot P11 ; répartition des mémoires de Laudes égale à l'oracle ; égalité de n. 91 du 14 avril 2079), du plan de la messe (lot P12) et de la couleur (lot P14, `color-days.test.ts`), égaux à `appliesOn` ; exemples du plan de la messe (couronnement des 18 et 19 mai 2023, Credo des 26 et 28 décembre et du 10 août, 9 mars 2049, messes de Noël) ; 62 messes « Full text » sans aucune clé de l'Ordo ; composition des propres (lot P13, `compose-mass.test.ts`) : chaque messe de 2026 composée sous les deux politiques, sans exception ni marque « manquant », jours de `nonRubrica1960Condition` et de `secretPostcommunionCommemorations`, les quatre 10 mai de DO hors de 2020-2050 ; parties ajoutées (`added-parts.test.ts`) : les 217 messes de 2020-2050 qui ont `[Prelude]` ou `[Post Missam]`, longueur et empreinte de chaque texte relevées dans l'oracle ; ordinaire de la messe au fil (phase 3, `ordinary.test.ts`) : titres, crochets et appels de l'Ordo connus du moteur, toutes les messes de 2020-2050 sans texte absent ni appel oublié, nombre de chaque omission, jours types ; exemples des décisions de rubriques (lot P15, `rubric-decisions.test.ts`) : 34 exemples de 33 entrées de la phase 2 à deux options ou plus (désaccords, affichages, entrées latentes), une fois par option, valeurs de `do` lues dans l'oracle (sauf `massNumbersShown` et `coronationOnMissionSunday`, sans clé ou sous des réglages que l'oracle n'a pas), et `lordsFeastsList` jamais consultée en 2020-2050 ; invariant du tableau n. 91 sur 69 types d'année, écarts attribués aux décisions ; tableau d'occurrence de 1960 (transcription à vérifier) face aux gagnants de DO ; fichiers spéciaux ; cas limites de l'ADR 0008, section 10.3 (lot P16, `edge-cases.test.ts` : chaque date du tableau et chaque jour de ses lignes « chaque année » ou comptées, 301 cas pour 300 jours ; valeurs de DO notées en dur, relevées le 11 décembre 2026 dans l'oracle du commit `12159e7`, sous la forme de la clé de la comparaison (`comparable-day.ts` : fichiers normalisés, couleurs ramenées, mémoires sous leur identifiant de `commemoration-key.ts`), pas telles que DO les écrit ; issue de la lecture écrite (`written-rubrics`) quand elle s'en écarte, attribuée à une décision, et la même sous `current` tant que le registre ne règle pas autrement une décision consultée ce jour-là ; rangs du Triduum et des féries du 17 au 23 décembre, semaine `093`, `11-02oct` sans effet) ; ligne de commande (lot P16, `command-line.test.ts`) : chaque jour de 2026, en-tête entier de 10 messes et de 5 offices, blocs des décisions ; Gloria et Credo jamais dits « omis » les 3 et 4 avril 2026 |
 | `npm run verifier-droits` | `packages/content-builder/src/verify-rights.ts` | Droits, pas fidélité |
 
 Les brouillons du prototype (`.cache/brouillons/dump.pl`, `cmp.py`), non versionnés, ont servi de
