@@ -21,6 +21,7 @@ import {
   describeDayForReader,
   describeMassColors,
   describeMassCount,
+  describePeriodStart,
   describeUntitledMemories,
   FAILED_DAY_TEXT,
   isProminentDay,
@@ -142,6 +143,7 @@ function DayNumber({ date, view }: { readonly date: string; readonly view: DayVi
 
 function DaySummary({ day }: { readonly day: DayView }) {
   const facts = [describeColorAndClass(day).written, describeMassCount(day)];
+  const periodStart = describePeriodStart(day);
   const notes = [
     facts.filter((fact) => fact !== null && fact !== '').join(' · '),
     describeMassColors(day),
@@ -150,6 +152,11 @@ function DaySummary({ day }: { readonly day: DayView }) {
   ].filter((note) => note !== null && note !== '');
   return (
     <>
+      {periodStart !== null && (
+        <AppText type="small" family={FONT.textSemiBold}>
+          {periodStart}
+        </AppText>
+      )}
       <DayTitle title={day.title} type={isProminentDay(day) ? 'block' : 'ui'} />
       {notes.map((note) => (
         <AppText key={note} type="small" tone="inkSoft">

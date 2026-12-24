@@ -153,6 +153,7 @@ describe('describeDay', () => {
     const day = {
       date,
       dayOfWeek: 6,
+      season: { season: 'per-annum', period: 'after-pentecost' },
       color,
       office: { precedence: { rankLine }, liturgicalClass },
       laudesCommemorations: [mention('Sancti/B'), mention('Sancti/absent')],
@@ -171,6 +172,8 @@ describe('describeDay', () => {
     expect(view).toEqual({
       date: '2051-12-26',
       dayOfWeek: 6,
+      period: 'after-pentecost',
+      isPeriodStart: false,
       title: 'Titulus',
       classNumber: 2,
       color: { color: 'violet', allowedColor: 'rose', parts: [] },

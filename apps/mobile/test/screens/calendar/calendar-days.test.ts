@@ -26,6 +26,7 @@ function createEngine(failingDate?: string) {
     return {
       date: { year: Number(date.slice(0, 4)), month: Number(date.slice(5, 7)), day: Number(date.slice(8)) },
       dayOfWeek: 3,
+      season: { season: 'per-annum', period: 'after-pentecost' },
       office: { precedence: { rankLine: null }, liturgicalClass: { classNumber: 4 } },
       laudesCommemorations: [],
       color: null,

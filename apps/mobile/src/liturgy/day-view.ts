@@ -27,9 +27,11 @@ import {
   type DayOfWeek,
   type LiturgicalClassNumber,
   type LiturgicalColor,
+  type LiturgicalPeriodId,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
 import type { AppEngine } from './engine.ts';
+import { isFirstDayOfPeriod } from './season-words.ts';
 
 /** Années confrontées, jour par jour, à Divinum Officium (`docs/fidelite.md`). */
 export const VERIFIED_YEARS = { first: 2020, last: 2050 } as const;
@@ -68,6 +70,10 @@ export type DayView = {
   readonly date: string;
   /** 0 = dimanche, comme le moteur. */
   readonly dayOfWeek: DayOfWeek;
+  /** Temps liturgique (« Avent », « Semaine sainte »), à Laudes. */
+  readonly period: LiturgicalPeriodId;
+  /** Vrai le premier jour de ce temps. */
+  readonly isPeriodStart: boolean;
   /** Titre latin de l'office ; vide si la base n'en a pas (aucun cas de 2020 à 2050). */
   readonly title: string;
   readonly classNumber: LiturgicalClassNumber | null;
@@ -204,6 +210,8 @@ export function describeDay(
   };
   return {
     ...heading,
+    period: day.season.period,
+    isPeriodStart: isFirstDayOfPeriod(day.date),
     color: describeColor(day.color),
     ...describeCommemorations(data, 'horas', day.laudesCommemorations, day.date),
     masses: plan.masses.map((mass) =>
