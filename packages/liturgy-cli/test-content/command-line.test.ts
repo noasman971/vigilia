@@ -331,6 +331,7 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
     '2026-10-07',
     [
       'Jour : mercredi 7 octobre 2026 (2026-10-07)',
+      'Temps liturgique : temps « per annum » (après la Pentecôte)',
       'Temporal : Pent19-3 (Feria Quarta infra Hebdomadam XIX post Octavam Pentecostes I. Octobris)',
       'Office : Beatæ Mariæ Virginis a Rosario (Sancti/10-07)',
       'Classe : II. classis',
@@ -342,6 +343,7 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
     '2026-12-25',
     [
       'Jour : vendredi 25 décembre 2026 (2026-12-25)',
+      'Temps liturgique : temps de Noël',
       'Temporal : Nat25',
       'Office : In Nativitate Domini (Sancti/12-25)',
       'Classe : I. classis',
@@ -353,6 +355,7 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
     '2026-12-13',
     [
       'Jour : dimanche 13 décembre 2026 (2026-12-13)',
+      'Temps liturgique : Avent',
       'Temporal : Adv3-0 (Dominica III Adventus)',
       'Office : Dominica III Adventus (Tempora/Adv3-0)',
       'Classe : I. classis',
@@ -364,6 +367,7 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
     '2049-03-09',
     [
       'Jour : mardi 9 mars 2049 (2049-03-09)',
+      'Temps liturgique : Carême',
       'Temporal : Quad1-2 (Feria Tertia infra Hebdomadam I in Quadragesima)',
       'Office : Feria Tertia infra Hebdomadam I in Quadragesima (Tempora/Quad1-2)',
       'Classe : III. classis',
@@ -375,6 +379,7 @@ const DAY_HEADERS: readonly (readonly [string, readonly string[]])[] = [
     '2038-04-27',
     [
       'Jour : mardi 27 avril 2038 (2038-04-27)',
+      'Temps liturgique : temps pascal',
       'Temporal : Pasc0-2 (Die III infra octavam Paschæ)',
       'Office : Die III infra octavam Paschæ (Tempora/Pasc0-2)',
       'Classe : Dies Octavæ I. classis',
@@ -449,7 +454,7 @@ describe('en-tête entier, sous la politique written-rubrics', () => {
     expect(result.exitCode).toBe(EXIT_CODES.success);
     const lines = result.stdout.split('\n');
     const isPrecedence = (line: string) => line.startsWith('Tableau des préséances (CR n. 91) : n° ');
-    expect(lines.findIndex(isPrecedence)).toBe(4);
+    expect(lines.findIndex(isPrecedence)).toBe(5);
     const header = lines.slice(0, lines.indexOf(''));
     expect(header.filter((line) => !isPrecedence(line))).toEqual([...expected, POLICY_LINE]);
   });

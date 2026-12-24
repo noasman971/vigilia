@@ -254,6 +254,7 @@ describe('en-tête de day', () => {
   test('chaque champ à sa place', () => {
     const { office } = day;
     const header = renderDayHeader({
+      season: { season: 'lent', period: 'holy-week' },
       temporalKey: 'TempFictum',
       office: { ...office, liturgicalClass: { ...office.liturgicalClass, label: 'Classis ficta' } },
       precedenceEntry: { ...day.precedenceEntry!, number: 28, label: 'Étiquette fictive' },
@@ -262,6 +263,7 @@ describe('en-tête de day', () => {
     });
     expect(header).toEqual([
       'Jour : mercredi 7 octobre 2026 (2026-10-07)',
+      'Temps liturgique : Carême (Semaine sainte)',
       'Temporal : TempFictum',
       'Office : Festum fictum primum (Sancti/10-07)',
       'Classe : Classis ficta',
@@ -284,7 +286,7 @@ describe('en-tête de day', () => {
       color: null,
       laudesCommemorations: [],
     });
-    expect(header.slice(2, 7)).toEqual([
+    expect(header.slice(3, 8)).toEqual([
       'Office : aucun gagnant',
       'Classe : sans libellé',
       'Tableau des préséances (CR n. 91) : sans numéro.',
@@ -301,6 +303,6 @@ describe('en-tête de day', () => {
     ]);
     const withTemporal = computeLiturgicalDay(date, opened.data, settings);
     const lines = renderDay(withTemporal, opened.data, { explain: false, settings });
-    expect(lines[1]).toBe('Temporal : Pent19-3 (Feria ficta temporis)');
+    expect(lines[2]).toBe('Temporal : Pent19-3 (Feria ficta temporis)');
   });
 });

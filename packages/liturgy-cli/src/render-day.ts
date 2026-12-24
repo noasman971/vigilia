@@ -1,10 +1,15 @@
 /**
- * Rendu en texte de `liturgy-cli day` : jour, temporal, office du jour (Laudes), classe, numéro du
+ * Rendu en texte de `liturgy-cli day` : jour, temps liturgique, temporal, office du jour (Laudes), classe, numéro du
  * tableau des préséances, couleur de l'office, mémoires de Laudes, réglages ; puis les décisions non
  * décidées dont les options divergent ce jour-là, et l'explication avec `--explain`.
  */
 import type { CalendarData } from '@vigilia/content-reader';
-import { describeColorAssignment, type EngineSettings, type LiturgicalDay } from '@vigilia/liturgy-engine';
+import {
+  describeColorAssignment,
+  describeLiturgicalSeason,
+  type EngineSettings,
+  type LiturgicalDay,
+} from '@vigilia/liturgy-engine';
 import {
   describeCodeNumbers,
   describeCommemorations,
@@ -36,6 +41,7 @@ function describeDay(day: LiturgicalDay, data: CalendarData): string[] {
   const classLabel = office.liturgicalClass.label;
   return [
     `Jour : ${formatFrenchDate(day.date, day.dayOfWeek)}`,
+    `Temps liturgique : ${describeLiturgicalSeason(day.season)}`,
     `Temporal : ${day.temporalKey}${temporalTitle === '' ? '' : ` (${temporalTitle})`}`,
     `Office : ${describeOffice(office.precedence.winnerFile, winnerTitle === '' ? null : winnerTitle)}`,
     `Classe : ${classLabel === '' ? 'sans libellé' : classLabel}`,

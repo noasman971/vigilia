@@ -35,6 +35,7 @@ Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Pri
 | Le même, en priant | « Aa », « Église » | 2 |
 | Aller à une partie | « Parties », puis la partie | 2 |
 | Voir d'où vient un texte | « Source » | 1 |
+| Savoir le temps liturgique (Avent, Carême…) | Date, puis le jour ; la liste dit aussi où un temps commence | 2 |
 | Préparer un autre jour | Date, jour, « Messe » | 3 |
 | Choisir une autre messe du jour (Noël) | Messe, puis son nom | 2 |
 | Chercher un texte ou une fête | « Rechercher » ; le clavier est déjà ouvert | 1, puis écrire |

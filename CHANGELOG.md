@@ -7,6 +7,13 @@ validée.
 
 ## [Non publié]
 
+### Phase 4 : premier vrai usage (en cours)
+
+- Temps liturgique d'un jour (Avent, temps de Noël, Carême, Semaine sainte, temps pascal…), d'après le Code des
+  rubriques (n. 71-77) : `computeLiturgicalSeason`, `LiturgicalDay.season`. Douze règles de plus au catalogue (136).
+  `liturgy-cli day` l'affiche. Dans l'app, le calendrier dit où chaque temps commence, et la fiche d'un jour dit dans
+  quel temps il tombe.
+
 Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette a été acceptée par le propriétaire le
 23 décembre 2026.
 

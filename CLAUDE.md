@@ -8,14 +8,17 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase 3 en cours (l'app)**, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
+**Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
+`feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`).
+
+**Phase 3 en cours (l'app)**, PR `noasman971/vigilia#12`, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
 accepté la maquette C le 23 décembre 2026 (« Oui, code l'app ») : la page de missel de A, la lumière et la
 navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-utilisateur.md`.
 - Fait : Aujourd'hui, messe entière en latin (ordinaire et propre au fil), calendrier, recherche, réglages, installation
   contrôlée des textes, trois thèmes, écran couché, tablette, 200 %. Relu sous quatre angles, chaque défaut vérifié à part.
 - Moteur : `composeOrdinary` (`src/mass/ordinary/`), identique à DO sur les 11 592 messes de 2020-2050. 42 clés comparées,
   3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Registre :
-  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 124 règles, source `OM` (rubriques de l'Ordo).
+  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 136 règles, source `OM` (rubriques de l'Ordo).
 - Essayé sur l'émulateur Android (Expo Go) seulement. Jamais essayés : iPhone, TalkBack et VoiceOver, vrai téléphone.
 - Un collaborateur (Mac, iOS, site) travaille par PR : ne pas lui prendre `apps/website`, ses études (`docs/etudes/`) ni les
   correctifs propres à iOS.
@@ -706,11 +709,6 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   dite en mémoire » ; la limite des mémoires l'ôte pourtant (S. Luc). Elle décrit la forme que le plan
   retient, pas le résultat (`liturgy-engine/src/mass/mission-sunday-coronation.ts`). Sans effet sur la
   comparaison.
-- Temps liturgique (relecture de P17) : la spécification le demande (section 4), le moteur ne le rend
-  pas. `LiturgicalDay` ne donne que la clé du temporal (`Adv4-3`), dont la semaine ne suit pas les
-  bornes des temps. Bornes écrites (CR n. 71-77 ; `docs/calendrier.md`, « Temps liturgiques : bornes »).
-  À coder en phase 4, avant l'écran du jour et le calendrier (ADR 0008, section 1.2). À dire dans la
-  PR 3, « ce qui reste ».
 - Performance (lot P17) : téléphone non mesuré (phase 3) ; rapport entre `--jitless` et Hermes inconnu.
   `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) non écrits, le budget étant
   tenu ; à revoir en phase 3. Leviers laissés : motif de `finishDayOration`
