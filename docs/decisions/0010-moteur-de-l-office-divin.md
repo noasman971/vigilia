@@ -244,7 +244,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `commune`, `dayOfWeek` et `laudsScheme` de toute heure à 0 écart non classé sur 2020-2050 ; 8 janvier 2026 et 2
   novembre 2024 ; test par classes (4.2).
 - **L7.** Filtres et mémoires du soir, semaine, couleur, temps ; points de décision des neuf entrées de la concurrence
-  (section 9). Preuve : `concurrent`, `commemorations`, `week`, `monthWeek` et `color` à 0 écart non classé ;
+  (section 9). Entre deux jours du temporal, « no commemoratio » se lit dans la règle du **lendemain** (`hc` l. 1149 ;
+  `docs/office.md`, 11.4). Preuve : `concurrent`, `commemorations`, `week`, `monthWeek` et `color` à 0 écart non classé ;
   chaque option testée sans base et avec ; impact mesuré.
 - **L8.** `composeHour(context): ComposedHour` : gabarit conditionné, étiquettes, `Omit`, `[Prelude]`, `[Special]`,
   `Capitulum Versum 2`, `Limit`, conclusion propre. Preuve : clé `script` des heures assemblées ; heures `[Special]`

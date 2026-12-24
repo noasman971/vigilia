@@ -550,7 +550,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Capitulum Versum 2` (seul, « ad Laudes tantum », « ad Laudes et Vesperas ») | verset à la place du capitule et de l'hymne | `sp` 62, 92 |
 | `Special Conclusio` | `[Conclusio]`, plus d'antienne finale | `sp` 380 |
 | `Requiem gloria` | « Réquiem » au lieu de « Glória Patri » | `ho` 306, `hs` 92, 106, `sm` 1587 |
-| `Limit … Oratio` | oraison sans salut ni conclusion chantée | `sp` 260, `or` 159, 229 |
+| `Limit … Oratio` | oraison sans salut ni conclusion chantée. `sp` 260 (Prime et Complies) et `or` 229 (grégorien) le cherchent avec sa casse, `or` 159 sans ; une autre casse se signale comme ligne inconnue | `sp` 260, `or` 159, 229 |
 | `Ave only` | « Ave María » seul au début (votif) | `sp` 131 |
 | `ex C9` | pas de « Pretiósa » | `sp` 302 |
 | `C4…`, `C5…`, dans toute ligne | Matines et Vêpres : l'hymne des confesseurs au vers changé (`[Hymnus1 …]`, « méruit suprémos »), avec ou sans `mtv` ; règle de l'office seule | `sp` 535-540 ; `hy` 72, `sm` 158 |
@@ -565,11 +565,14 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Oratio Dominica` | oraison du dimanche qui précède ; pour une mémoire, lu dans la règle de l'office commémoré | `or` 55, 730 |
 | `Infra octavam Epiphaniæ Domini` | après le dimanche, vaut `Oratio Dominica` ; clé de la mémoire de l'office concurrent | `or` 49, 386 |
 | `Sub unica conc` | mémoire jointe sous une seule conclusion | `or` 220 |
-| `Omit … Commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison. Il faut un autre mot entre les deux | `or` 248 |
-| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain | `or` 399, 510, 661-666 |
+| `Omit … Commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison. Il faut un autre mot entre les deux (`or`). Dans la règle du temporal, à l'occurrence : aucune mémoire du sanctoral, sans qu'il faille un autre mot (`hc`, porté dans `src/precedence/`) | `or` 248 ; `hc` 686, 724 |
+| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, **pas porté**, lot L7) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
 | `nocomm1960` | la mémoire écrite dans le fichier qui porte ce mot ne se dit pas, qu'il gagne ou soit commémoré (1er juin) | `or` 273, 400, 511 |
 | `No Sunday commemoratio` | pas de mémoire du dimanche | `hc` 1799 |
 | `Tempora none`, `Festum Domini`, `No prima vespera`, `No secunda Vespera` | occurrence et concurrence : lus par `src/precedence/` et `src/concurrence/`, pas par `OfficeRule` | `hc` 1790, 1241-1342, 1044, 1143 |
+
+Les lignes des trois mots en « commemoratio » sont tenues égales aux lectures du Perl de DO par
+`tools/reference/test-oracle/commemoration-rule-citations.test.ts` (`npm run test:oracle`).
 
 ### 11.5 Mots reconnus et ignorés
 
