@@ -84,6 +84,13 @@ const HOUR_TEMPLATE_FORMS: ReadonlyArray<
     ['a', 'b', 'c'],
   ],
   [
+    'omittitur vrai : ôte toutes les lignes vides avant le bloc, « _ » compris',
+    ['a', '', '_', '', 'b', '(sed rubrica 196 omittitur)', 'd'],
+    DEFAULT_RUBRICS_VERSION,
+    {},
+    ['a', 'd'],
+  ],
+  [
     'deinde dicuntur, puis omittuntur vrai : ôte jusqu’au « deinde »',
     ['a', '(deinde dicuntur)', 'b', '', 'c', '(sed rubrica 196 aut rubrica 1955 omittuntur)', 'd'],
     DEFAULT_RUBRICS_VERSION,

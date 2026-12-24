@@ -228,7 +228,7 @@ describe('gabarits des heures en 1960', () => {
       expect(result.isDayDependent, hour).toBe(hour === 'Prima' || hour === 'Completorium');
       expect(result.lines, hour).toEqual(expected);
     }
-    // « Vigilia Paschalis » n'ôte que la dernière ligne vide, comme chez Divinum Officium : 1960 a déjà ôté le
+    // « Vigilia Paschalis » n'ôte qu'une ligne vide, à la fin, comme chez Divinum Officium : 1960 a déjà ôté le
     // bloc qu'elle vise. Aucun soir de 2020 à 2050 n'a ce temps.
     const vigil = processConditionalLines(readTemplate('Completorium'), {
       subjects: { tempore: 'Vigilia Paschalis' },
