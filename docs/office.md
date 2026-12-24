@@ -188,7 +188,8 @@ recherche dans tout le Perl). Elle ne se porte pas.
   Septuagésime ; Complies disent déjà « Laus tibi » (`ho` l. 216) [exécuté, 2026-01-31].
 - Ordre de DO, suivi (`src/office/prayers/seasonal-alleluia.ts`) : l'ajout, quand le texte est choisi ; puis la
   comparaison de l'antienne au début du psaume (4.4) ; le retrait en dernier, à l'affichage. « (Allelúja.) », écrit au
-  25 mars, se dit au temps pascal et tombe ailleurs.
+  25 mars, se dit au temps pascal et tombe ailleurs. En 2026, deux antiennes seulement montrent le retrait : celles du
+  *Magníficat* des 11 et 24 février [exécuté].
 - Répons bref au temps pascal : « …, * Allelúja, allelúja. » au répons, son ancien astérisque ôté ; « Allelúja,
   allelúja. » en réponse au verset ; un seul au verset qui suit (n. 245 ; `ho` l. 705-734). Son *Glória Patri* est
   toujours celui des répons (4.4). Le mot de règle « Responsory Breve cum Alleluja » est dominicain : pas en 1960.

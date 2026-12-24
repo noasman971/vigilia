@@ -2,8 +2,8 @@
  * « Allelúja » selon le jour (`docs/office.md`, section 4.3) : ajouté au temps pascal, ôté de la Septuagésime au
  * Samedi saint. Chaque changement est noté dans l'explication ; un texte que rien ne change ne note rien.
  *
- * Deux temps, dans l'ordre de DO : `addPaschalAlleluia…` et `finishShortResponsory` quand l'antienne, le verset ou le répons est choisi ;
- * `settleAlleluias` à la fin, sur tout texte rendu, après la marque de reprise du psaume.
+ * Deux temps, dans l'ordre de DO : `addPaschalAlleluia…` et `finishShortResponsory` quand l'antienne, le verset ou
+ * le répons est choisi ; `settleAlleluias` à la fin, sur tout texte rendu, après la marque de reprise du psaume.
  */
 import {
   addAlleluiaToShortResponsory,
@@ -46,7 +46,7 @@ export function addPaschalAlleluiaToAntiphon(context: PrayerContext, antiphon: s
  */
 export function addPaschalAlleluiaToVersicle(context: PrayerContext, versicle: string): string {
   const word = findAddedWord(context);
-  if (word === null || versicle === '') return versicle;
+  if (word === null) return versicle;
   const after = addAlleluiaToVersicle(versicle, word);
   return noteChange(context, versicle, after, 'psalmody.paschal-verse-alleluia');
 }

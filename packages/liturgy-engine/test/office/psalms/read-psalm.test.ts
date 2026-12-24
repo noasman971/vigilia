@@ -124,7 +124,7 @@ describe('reprise de l’antienne (CR n. 198)', () => {
   });
 
   it('psaume 94 : l’antienne à la place de « $ant », et rien sans elle', () => {
-    expect(read('94', contextOf(), { antiphon: 'Venite * omnes.' }).psalm.text.split('\n')).toEqual([
+    expect(read('94', contextOf(), { antiphon: ' Venite * omnes. ' }).psalm.text.split('\n')).toEqual([
       '94:1 Venite ficti * omnes.',
       'Ant. Venite * omnes.',
       '94:2 Secundus * versus.',

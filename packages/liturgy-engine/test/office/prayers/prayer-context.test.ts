@@ -33,7 +33,9 @@ describe('Vêpres de la veille de la Septuagésime', () => {
   it.each<[string, TestPrayerOffice]>([
     ['Complies du même soir', { ...first, hour: 'compline' }],
     ['dimanche soir', { ...first, dayOfWeek: 0, side: 3 }],
+    ['un autre jour que le samedi', { ...first, dayOfWeek: 5 }],
     ['samedi suivant', { ...first, week: 'Quadp2' }],
+    ['côté 1 d’une autre semaine : l’office concurrent ne compte pas', { ...second, side: 1 }],
     ['autre office concurrent', { ...second, concurrentFile: 'Tempora/Epi4-0' }],
     ['sans office concurrent', { hour: 'vespers', side: 3, dayOfWeek: 6, week: 'Epi3' }],
     ['Petit Office, IIes Vêpres', { ...second, kind: 'little-office' }],
