@@ -3,7 +3,8 @@
  *
  * Les scripts sont dans package.json : « contenu:comparer » (src/compare-with-divinum-officium.ts),
  * « contenu:non-regression » (src/check-non-regression.ts) et « liturgie:oracle »
- * (src/run-liturgy-oracle.ts). Ce point d'entrée expose leurs briques.
+ * (src/run-liturgy-oracle.ts ; heures de l'office : src/run-hours-oracle.ts). Ce point d'entrée expose leurs
+ * briques.
  */
 export {
   CLASSIFIED_STATUSES,
@@ -116,6 +117,35 @@ export {
 export type { PerlDiagnostics, ReferenceSection } from './reference-dump.ts';
 export { computeFileSha256, readVigiliaDatabase, readVigiliaDatabaseFile } from './vigilia-database.ts';
 export type { VigiliaDatabase } from './vigilia-database.ts';
+export {
+  ORACLE_HOURS_SCHEMA_VERSION,
+  ORACLE_HOUR_NAMES,
+  createHoursLineReader,
+  oracleHourLineSchema,
+  oracleHoursDefinitionSchema,
+} from './liturgy/hours-line.ts';
+export type {
+  HoursLineReader,
+  HoursTemplateState,
+  OracleHour,
+  OracleHourContent,
+  OracleHourName,
+  OracleHourState,
+} from './liturgy/hours-line.ts';
+export { hoursManifestSchema, readHoursManifest } from './liturgy/hours-manifest.ts';
+export type { HoursCacheKey, HoursManifest, HoursManifestOutput } from './liturgy/hours-manifest.ts';
+export {
+  DEFAULT_HOURS_OUTPUT_DIRECTORY,
+  HOURS_MANIFEST_FILE_NAME,
+  HOURS_ORACLE_SCRIPT_PATH,
+  describeHoursFileName,
+} from './liturgy/hours-paths.ts';
+export {
+  HOURS_TEMPLATE_NAMES,
+  describeMissingTemplates,
+  readHoursTemplate,
+} from './liturgy/hours-template.ts';
+export type { HoursTemplate, HoursTemplateName } from './liturgy/hours-template.ts';
 export {
   LINE_FINGERPRINTS_SCHEMA_VERSION,
   buildLineFingerprints,
