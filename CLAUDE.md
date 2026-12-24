@@ -11,10 +11,10 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 **Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
 (L0 à L19), contrats et fichiers de chacun : ADR 0010. Première heure visée : Complies ; Matines en dernier.
 - L0 (gabarits des heures dans la base ; accord du propriétaire pour ces six fichiers seulement) : piste `feature/phase-5-piste-gabarits`,
-  relue, correction en cours. Reste : oracle de la messe et `liturgie:comparer -- --check` sur 2020-2050, puis fusion ici ; ensuite,
-  compléter les points « après L0 » de `docs/office.md` et de l'ADR, et ôter la suspension des clés `script`, `text` et `preces`.
+  codée et relue ; oracle de la messe recalculé et `liturgie:comparer -- --check` à 0 sur 2020-2050. Reste : finir les sept remarques de la
+  relecture (deux importantes, dans la note `gabarits.md` : CR n. 147 à Complies, CR n. 179 à Matines), puis fusion ici ; ensuite, compléter les points « après L0 » de `docs/office.md` et de l'ADR, et ôter la suspension des clés `script`, `text` et `preces`.
 - L1 (règles, types, onze questions) : fait, relu, corrigé. L2 (`liturgie:oracle -- --hours`, `liturgie:comparer -- --hours`, 160 clés
-  inactives) : codé, relecture en cours. La marche à suivre pour activer une clé est dans `tools/reference/README.md`.
+  inactives) : codé et relu ; six remarques à corriger, dont deux importantes (`cache/phase-5/bilans/` de `vigilia-reprise`). La marche à suivre pour activer une clé est dans `tools/reference/README.md`.
 - Ensuite, en parallèle, une copie de travail par lot : L3 (`OfficeRule`), L4 (textes de l'office), L5 (psaumes et prières) ; puis L6 et L7
   (Vêpres et Complies : quel office), L8 (assemblage d'une heure), L9 (Complies).
 - Notes d'étude : `.cache/phase-5/understand/` (hors Git ; copie dans le dépôt privé `vigilia-reprise`).
