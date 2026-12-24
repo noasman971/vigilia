@@ -7,7 +7,7 @@ import type { PagePath } from '../build/links.ts';
 interface Props {
   title: string;
   description: string;
-  current: PagePath;
+  current: PagePath | null;
   /** Texte juridique non relu : la page le dit en tête. */
   isLegalDraft?: boolean;
 }
