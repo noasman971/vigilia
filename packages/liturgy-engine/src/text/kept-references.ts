@@ -16,7 +16,12 @@
  * - cible absente ce jour-là : marque `⟦manquant Fichier:Section⟧` (DO écrit « … is missing! » ; un
  *   texte absent s'affiche absent, jamais remplacé).
  *
- * Le commun pascal (`get_loadtime_inclusion`, l. 521-527) ne vaut pas à la messe (`!$missa`).
+ * Le commun pascal (`get_loadtime_inclusion`, l. 519-527) ne vaut pas à la messe (`!$missa`). Dans l'office,
+ * la lecture d'une cible l'applique (`text-resolution.ts`, règle 5), d'après le fichier le plus externe.
+ *
+ * Un renvoi sans fichier d'un texte lui-même inclus : DO le cherche dans le fichier le plus externe, ce module
+ * dans celui du texte. Aucun cas : les douze renvois sans fichier de la base sont dans `Psalterium/Special/Major
+ * Special [Feria Ant 2]` et `[Feria Ant 3]`, que rien ne cite (relevé le 24 décembre 2026).
  */
 import { applyInclusionSubstitutions, parseInclusion } from './perl-substitution.ts';
 

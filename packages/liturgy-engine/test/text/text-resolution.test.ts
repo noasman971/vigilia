@@ -115,6 +115,105 @@ describe('readSection', () => {
   });
 });
 
+describe("lecture de l'office (phase 5, lot L4)", () => {
+  /** Section de l'office. */
+  const horas = (file: string, section: string, value: string, isDayDependent = false): TestHeader => ({
+    domain: 'horas',
+    file,
+    section,
+    text: value,
+    isDayDependent,
+  });
+
+  const createHourReader = (headers: readonly TestHeader[], isPaschaltide: boolean): TextReader => ({
+    ...createReader(headers),
+    domain: 'horas',
+    office: { isPaschaltide },
+  });
+
+  const commons = [
+    horas('Commune/C2', 'Ant Laudes', 'Textus communis'),
+    horas('Commune/C2p', 'Ant Laudes', 'Textus paschalis'),
+    horas('Commune/C2', 'Versum 1', 'Versus communis'),
+    horas('Commune/C2p', 'Versum 1', 'Versus paschalis'),
+  ];
+
+  it('commun pascal : un renvoi vers C2 lit C2p au temps pascal, jamais à la messe', () => {
+    const headers = [...commons, horas('Sancti/04-07', 'Ant Laudes', '@Commune/C2:Ant Laudes', true)];
+    const read = (reader: TextReader) => readSection(reader, 'Sancti/04-07', 'Ant Laudes');
+    expect(read(createHourReader(headers, true))).toBe('Textus paschalis\n');
+    expect(read(createHourReader(headers, false))).toBe('Textus communis\n');
+    expect(read({ ...createHourReader(headers, false), office: undefined })).toBe('Textus communis\n');
+  });
+
+  it('commun pascal : verset, hymne, oraison et leçon gardent le commun écrit', () => {
+    const headers = [...commons, horas('Sancti/04-07', 'Versum 1', '@Commune/C2:Versum 1', true)];
+    expect(readSection(createHourReader(headers, true), 'Sancti/04-07', 'Versum 1')).toBe(
+      'Versus communis\n',
+    );
+  });
+
+  it('commun pascal : le fichier demandé (le plus externe) décide, pas celui où le renvoi est écrit', () => {
+    // C4 renvoie à C2 ; lu par un saint qui renvoie à C4, ou par C2a, commun des martyrs lui-même.
+    const headers = [
+      ...commons,
+      horas('Commune/C4', 'Ant Laudes', '@Commune/C2:Ant Laudes', true),
+      horas('Sancti/04-07', 'Ant Laudes', '@Commune/C4:Ant Laudes', true),
+      horas('Commune/C2a', 'Ant Laudes', '@Commune/C4:Ant Laudes', true),
+      horas('Commune/C10', 'Ant Laudes', '@Commune/C4:Ant Laudes', true),
+    ];
+    const read = (file: string) => readSection(createHourReader(headers, true), file, 'Ant Laudes');
+    expect(read('Commune/C4')).toBe('Textus paschalis\n');
+    expect(read('Sancti/04-07')).toBe('Textus paschalis\n');
+    expect(read('Commune/C2a')).toBe('Textus communis\n');
+    // « C10 » répond au motif de DO (`C[123]`), comme un commun des apôtres ou des martyrs.
+    expect(read('Commune/C10')).toBe('Textus communis\n');
+  });
+
+  it('un commun déjà pascal, ou suivi d’un chiffre, ne change pas', () => {
+    const headers = [
+      ...commons,
+      horas('Commune/C10', 'Ant Laudes', 'Textus Mariae'),
+      horas('Sancti/04-07', 'Ant Laudes', '@Commune/C2p:Ant Laudes\n@Commune/C10:Ant Laudes', true),
+    ];
+    expect(readSection(createHourReader(headers, true), 'Sancti/04-07', 'Ant Laudes')).toBe(
+      'Textus paschalis\nTextus Mariae\n',
+    );
+  });
+
+  it('[Commemoratio…] : renvois laissés à getrefs, sauf à la messe ou dans une section qui les cite', () => {
+    const headers = [
+      horas('Sancti/04-07', 'Commemoratio 2', '!Titulus\n@Sancti/04-08:Oratio', true),
+      horas('Sancti/04-07', 'Lectio9', '@Sancti/04-07:Commemoratio 2', true),
+      horas('Sancti/04-08', 'Oratio', 'Textus alius'),
+    ];
+    const reader = createHourReader(headers, false);
+    expect(readSection(reader, 'Sancti/04-07', 'Commemoratio 2')).toBe('!Titulus\n@Sancti/04-08:Oratio\n');
+    expect(readSection(reader, 'Sancti/04-07', 'Lectio9')).toBe('!Titulus\nTextus alius\n');
+    expect(readSection({ ...reader, office: undefined }, 'Sancti/04-07', 'Commemoratio 2')).toBe(
+      '!Titulus\nTextus alius\n',
+    );
+  });
+
+  it('[Evangelium…] : renvois laissés, sauf vers un commun', () => {
+    const headers = [
+      horas('Sancti/04-07', 'Evangelium', '@Sancti/04-08:Evangelium', true),
+      horas('Sancti/04-09', 'Evangelium', '@Commune/C4:Evangelium', true),
+      horas('Commune/C4', 'Evangelium', 'Textus communis'),
+    ];
+    const reader = createHourReader(headers, false);
+    expect(readSection(reader, 'Sancti/04-07', 'Evangelium')).toBe('@Sancti/04-08:Evangelium\n');
+    expect(readSection(reader, 'Sancti/04-09', 'Evangelium')).toBe('Textus communis\n');
+  });
+
+  it("semaine du mois donnée : l'office du lendemain lit celle du lendemain", () => {
+    const reader = createHourReader([horas('Tempora/Pent18-0', 'Oratio', 'Textus')], false);
+    expect(openOfficeFile(reader, 'Tempora/Pent18-0', '101-0').overlay).toBe('Tempora/101-0');
+    expect(openOfficeFile(reader, 'Tempora/Pent18-0', null).overlay).toBeNull();
+    expect(openOfficeFile(reader, 'Sancti/04-07', '101-0').overlay).toBeNull();
+  });
+});
+
 describe('expandKeptReferences', () => {
   it('avale les lignes blanches qui précèdent un renvoi, comme `$InclusionRegex`', () => {
     const read = () => 'Inclusus\n';

@@ -1,6 +1,6 @@
-// Sujets `tempore` et `die` des conditions d'un texte de la messe (lot P13, relecture) : une ligne par
-// branche de `get_tempus_id` (`SS` l. 165-217) et de `get_dayname_for_condition` (`SS` l. 220-252), hors
-// Vêpres et Complies. Valeurs attendues lues dans le code de DO, pas dans le port. `week` est
+// Sujets `tempore` et `die` des conditions d'un texte (lot P13, relecture) : une ligne par branche de
+// `get_tempus_id` (`SS` l. 165-217) et de `get_dayname_for_condition` (`SS` l. 220-252) : d'abord la messe,
+// puis Vêpres et Complies (phase 5, lot L4), chaque jour dit aussi à None pour montrer ce que le soir change. Valeurs attendues lues dans le code de DO, pas dans le port. `week` est
 // `$dayname[0]` (nom de `getweek`, sans jour : « Pasc6 ») ; les motifs de DO à jour (« Pasc6-5 »,
 // « Epi1-3 ») sont testés tels quels. Fichiers et titres de remplissage.
 import { describe, expect, it } from 'vitest';
@@ -112,5 +112,68 @@ describe('computeDayNameForCondition (get_dayname_for_condition)', () => {
     ['autre jour', textDay('2026-07-07', 2), ''],
   ] as const)('%s : « %s »', (_label, day, expected) => {
     expect(computeDayNameForCondition(day)).toBe(expected);
+  });
+});
+
+describe('le soir : computeTempusId à Vêpres et à Complies ($vesp_or_comp)', () => {
+  it.each([
+    // Semaine de l'office, jour civil, férie civile : à None, puis le soir.
+    ['Nat5', '2026-01-05', 1, 'Nativitatis', 'Epiphaniæ'],
+    ['Nat4', '2026-01-04', 0, 'Nativitatis', 'Nativitatis'],
+    ['Epi4', '2027-02-01', 1, 'post Epiphaniam post partum', 'post Epiphaniam post partum'],
+    ['Epi4', '2027-02-02', 2, 'post Epiphaniam post partum', 'post Epiphaniam'],
+    ['Quadp1', '2026-02-01', 0, 'Septuagesimæ post partum', 'Septuagesimæ post partum'],
+    ['Quadp1', '2026-02-02', 1, 'Septuagesimæ post partum', 'Septuagesimæ'],
+    // Samedi saint au soir : la semaine de l'office est déjà celle de Pâques ; de même le samedi in albis,
+    // si une heure y gardait la semaine `Pasc0`.
+    ['Pasc0', '2026-04-04', 6, 'Octava Paschæ', 'Vigilia Paschalis'],
+    ['Pasc0', '2026-04-05', 0, 'Octava Paschæ', 'Octava Paschæ'],
+    ['Pasc5', '2026-05-12', 2, 'post Octavam Paschæ', 'post Octavam Paschæ'],
+    ['Pasc5', '2026-05-13', 3, 'post Octavam Paschæ', 'Octava Ascensionis'],
+    ['Pasc5', '2026-05-14', 4, 'Octava Ascensionis', 'Octava Ascensionis'],
+    // 1960 : ni octave du Saint-Sacrement ni du Sacré-Cœur, donc rien ne commence ni ne finit le samedi soir.
+    ['Pent01', '2026-06-06', 6, 'post Pentecosten', 'post Pentecosten'],
+    ['Pent02', '2026-06-13', 6, 'post Pentecosten', 'post Pentecosten'],
+    ['Adv1', '2026-11-28', 6, 'Adventus', 'Adventus'],
+  ] as const)('%s, %s, férie %i : « %s », le soir « %s »', (week, date, dayOfWeek, atNone, atEvening) => {
+    const civil = parseCivilDate(date);
+    const evaluate = (isEvening: boolean) =>
+      computeTempusId(week, civil, dayOfWeek, { isEvening, monthWeek: null });
+    expect(evaluate(false)).toBe(atNone);
+    expect(evaluate(true)).toBe(atEvening);
+  });
+
+  it("le samedi soir, la semaine du mois est celle de l'office : « in hieme » commence avant octobre", () => {
+    const saturday = parseCivilDate('2026-10-03');
+    const evaluate = (monthWeek: string) =>
+      computeTempusId('Pent19', saturday, 6, { isEvening: true, monthWeek });
+    expect(evaluate('095-6')).toBe('post Pentecosten');
+    expect(evaluate('101-0')).toBe('post Pentecosten in hieme');
+  });
+});
+
+describe('le soir : computeDayNameForCondition à Vêpres et à Complies ($vesp_or_comp)', () => {
+  it.each([
+    ['5 janvier', textDay('2026-01-05', 1), '', 'Epiphaniæ'],
+    ['12 janvier', textDay('2026-01-12', 1), '', 'Baptismatis Domini'],
+    ['Samedi saint', textDay('2026-04-04', 6, { winnerFile: 'Tempora/Pasc0-0' }), '', 'Vigilia Paschalis'],
+    ['Pâques', textDay('2026-04-05', 0, { winnerFile: 'Tempora/Pasc0-0' }), '', ''],
+    ['1er novembre, dimanche', textDay('2026-11-01', 0), '', 'Omnium Defunctorum'],
+    // DO demande le jour du 11 janvier à la place de celui du 1er novembre : 2025, un samedi, est exclu ;
+    // 2020 (bissextile, un dimanche) l'est à tort.
+    ['1er novembre, samedi', textDay('2025-11-01', 6), '', ''],
+    ['1er novembre 2020, dimanche', textDay('2020-11-01', 0), '', ''],
+    ['5 août', textDay('2026-08-05', 3), '', 'transfigurationis'],
+    ['6 janvier', textDay('2026-01-06', 2), 'Epiphaniæ', 'Epiphaniæ'],
+    ['2 novembre', textDay('2026-11-02', 1), 'Omnium Defunctorum', 'Omnium Defunctorum'],
+    ['autre jour', textDay('2026-07-07', 2), '', ''],
+  ] as const)('%s : « %s », le soir « %s »', (_label, day, atNone, atEvening) => {
+    expect(computeDayNameForCondition(day)).toBe(atNone);
+    expect(computeDayNameForCondition(day, true)).toBe(atEvening);
+  });
+
+  it('« Doctor » se cherche aussi dans le texte de la mémoire ($dayname[2]), que la messe ne donne pas', () => {
+    const day = { ...textDay('2026-07-07', 2), commemorationTitle: 'Commemoratio: S. Ficti Doctoris' };
+    expect(computeDayNameForCondition(day)).toBe('doctorum');
   });
 });
