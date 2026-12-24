@@ -222,14 +222,14 @@ recherche dans tout le Perl). Elle ne se porte pas.
   l'antienne dite avant lui (`ho` l. 89-140, 240-299). Le moteur fait de même. Si l'antienne couvre tout le premier
   verset, la marque est en tête du second.
 - La comparaison suit DO mot à mot, sans accents ni ponctuation. Trois limites, sans effet en 2026 [vérifié sur les
-  303 appels et leurs antiennes] : jamais de marque au *Magníficat* ; une croix « + » ou une parenthèse au milieu du
-  verset l'empêche ; une antienne dont l'« Allelúja » est ôté par le temps n'est pas reprise, alors que n. 198 le
-  voudrait peut-être.
+  9 095 psaumes dits sous une antienne, 1 976 couples différents] : jamais de marque au *Magníficat* ; une croix
+  « + » ou une parenthèse au milieu du verset l'empêche ; une antienne dont l'« Allelúja » est ôté par le temps n'est
+  pas reprise, alors que n. 198 le voudrait peut-être.
 - Un psaume qui ne peut se dire à son heure est omis (n. 199).
 
 ### 4.5 Prières appelées
 
-Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `expand`, l. 1094-1139 ;
+Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `expand`, l. 1094-1135 ;
 `src/office/prayers/`) :
 
 | Appel | Section |
@@ -242,7 +242,7 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
 
 - « &lectio(n) » et « &special(…) » appartiennent aux Matines et aux jours à part. Un appel inconnu rend une absence.
 - *Dóminus vobíscum* : prêtre ou diacre. Sinon *Dómine, exáudi* ; après les preces ou les litanies, qui l'ont déjà
-  dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-145).
+  dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-140).
 - *Divínum auxílium* : la base donne une réponse longue ; en 1960, DO n'en garde que « Amen » (`hs` l. 709-717).
 - Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 132). Le moteur rend le texte de la base.
 

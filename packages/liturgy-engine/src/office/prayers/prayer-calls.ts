@@ -1,7 +1,7 @@
 // Appels « $… » et « &… » de l'office, d'après horasscripts.pl (`teDeum`, `Deus_in_adjutorium`, `Alleluia`,
 // `Dominus_vobiscum`, `Dominus_vobiscum1`, `Dominus_vobiscum2`, `Benedicamus_Domino` l. 18-190,
 // `Divinum_auxilium` et `Domine_labia` l. 709-730), horas.pl (`adjust_refs` l. 320-328) et webdia.pl (`expand`
-// l. 1094-1139) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
+// l. 1094-1135) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
 // licence : THIRD_PARTY_LICENSES.md.
 /**
  * Valeur d'un appel de l'office (`docs/office.md`, section 4.5) : « $Nom » est une prière, « $rubrica Nom » une
