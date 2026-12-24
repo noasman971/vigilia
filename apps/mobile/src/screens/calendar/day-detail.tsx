@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { nameCelebrationOf } from '../../liturgy/celebration-name';
 import { UNVERIFIED_YEAR_TEXT, type DayView } from '../../liturgy/day-view';
+import { PERIOD_WORDS } from '../../liturgy/season-words';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -26,7 +27,7 @@ type DayDetailProps = {
   readonly onLeave?: () => void;
 };
 
-/** Un jour en entier : date, titre, couleur, classe, mémoires, et la porte de sa messe. */
+/** Un jour en entier : date, temps liturgique, titre, couleur, classe, mémoires, et la porte de sa messe. */
 export function DayDetail({ day, hasTitle, onLeave }: DayDetailProps) {
   const { date, view } = day;
   return (
@@ -34,6 +35,11 @@ export function DayDetail({ day, hasTitle, onLeave }: DayDetailProps) {
       <AppText type="ui" numerals="oldstyle">
         {formatLongDate(date)}
       </AppText>
+      {view !== null && (
+        <AppText type="small" tone="inkSoft">
+          {PERIOD_WORDS[view.period].name}
+        </AppText>
+      )}
       {view === null && hasTitle && <AppText type="ui">{FAILED_DAY_TEXT}</AppText>}
       {view !== null && <DayFacts day={view} hasTitle={hasTitle} onLeave={onLeave} />}
     </>

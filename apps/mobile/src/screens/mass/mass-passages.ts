@@ -16,9 +16,14 @@ import type { PrayerPassage } from '../../prayer-text/display-blocks.ts';
 /** Omission, à placer avant le bloc de rang `rank` (compté dans toute la partie, depuis 0). */
 export type PlacedOmission = { readonly omission: MassOmission; readonly rank: number };
 
+export type MassPassage = PrayerPassage & {
+  /** Vrai si un de ses mots est du jour. Faux pour ce qu'un propre appelle, bien que la page le montre avec lui. */
+  readonly hasProperText: boolean;
+};
+
 /** Contenu d'une partie. Le rang d'un bloc est celui que `buildDisplayBlocks` met dans son identifiant. */
 export type MassPartContent = {
-  readonly passages: readonly PrayerPassage[];
+  readonly passages: readonly MassPassage[];
   readonly omissions: readonly PlacedOmission[];
 };
 
@@ -92,35 +97,36 @@ const isProperPiece = ({ nature, token, sources }: MassTextPiece): boolean =>
 const CONSECRATION = '!!!';
 
 /**
- * Dit si une phrase est du jour. Ce qu'un propre appelle (« Per Dóminum », « Glória Patri », « Deo grátias »)
- * en fait partie : le mot « ordinaire » n'y couperait la lecture que pour une réponse. De même les paroles de
- * la consécration après le « Qui prídie » propre du Jeudi saint : rien ne s'écrit entre les deux.
+ * Dit si une phrase se montre avec le propre qui la précède. Ce qu'il appelle (« Per Dóminum », « Glória
+ * Patri », « Deo grátias ») en fait partie : le mot « ordinaire » n'y couperait la lecture que pour une réponse.
+ * De même les paroles de la consécration après le « Qui prídie » propre du Jeudi saint : rien ne s'écrit entre
+ * les deux.
  */
-const isProperSentence = ({ first, others }: Sentence, follows: boolean): boolean =>
-  [first, ...others].some(isProperPiece) ||
-  (follows && (first.token !== null || first.text.startsWith(CONSECRATION)));
+const continuesProper = ({ first }: Sentence): boolean =>
+  first.token !== null || first.text.startsWith(CONSECRATION);
 
-function readParagraph(block: MassBlock, resolve: TokenResolver): (PrayerPassage | MassOmission)[] {
+function readParagraph(block: MassBlock, resolve: TokenResolver): (MassPassage | MassOmission)[] {
   let isProper = false;
-  const heading: PrayerPassage[] =
-    block.title === null
-      ? []
-      : [{ blocks: parseMarkup(`!! ${block.title}`, HEADING_CONTEXT), isProper: false }];
-  const contents = groupSentences(block.items).map((item): PrayerPassage | MassOmission => {
+  const heading: MassPassage[] = [];
+  if (block.title !== null) {
+    const blocks = parseMarkup(`!! ${block.title}`, HEADING_CONTEXT);
+    heading.push({ blocks, isProper: false, hasProperText: false });
+  }
+  const contents = groupSentences(block.items).map((item): MassPassage | MassOmission => {
     if (item.kind === 'omission') return item;
-    isProper = isProperSentence(item, isProper);
+    const hasProperText = [item.first, ...item.others].some(isProperPiece);
+    isProper = hasProperText || (isProper && continuesProper(item));
     const context = readContext(item);
-    return { blocks: resolveTokens(parseMarkup(readSource(item), context), resolve, context), isProper };
+    const blocks = resolveTokens(parseMarkup(readSource(item), context), resolve, context);
+    return { blocks, isProper, hasProperText };
   });
   return [...heading, ...contents];
 }
 
-const isPassage = (content: PrayerPassage | MassOmission): content is PrayerPassage => 'blocks' in content;
+const isPassage = (content: MassPassage | MassOmission): content is MassPassage => 'blocks' in content;
 
 /** Ajoute la fin de paragraphe au dernier passage : un passage de plus fausserait l'origine de la partie. */
-function closeParagraph(
-  contents: readonly (PrayerPassage | MassOmission)[],
-): (PrayerPassage | MassOmission)[] {
+function closeParagraph(contents: readonly (MassPassage | MassOmission)[]): (MassPassage | MassOmission)[] {
   const last = contents.findLastIndex(isPassage);
   return contents.map((content, index) =>
     index === last && isPassage(content)
@@ -131,7 +137,7 @@ function closeParagraph(
 
 /** Lit une partie de la messe. */
 export function readMassPart(part: Pick<MassPart, 'blocks'>, resolve: TokenResolver): MassPartContent {
-  const passages: PrayerPassage[] = [];
+  const passages: MassPassage[] = [];
   const omissions: PlacedOmission[] = [];
   let rank = 0;
   for (const content of part.blocks.flatMap((block) => closeParagraph(readParagraph(block, resolve)))) {

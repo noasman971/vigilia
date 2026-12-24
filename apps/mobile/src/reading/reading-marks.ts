@@ -16,6 +16,13 @@ export function findMarkBlocks(
   );
 }
 
+/** Rang du dernier repère qui commence au bloc de rang `place`, ou avant lui ; -1 : aucun. */
+export const findReachedMark = (
+  marks: readonly ReadingMark[],
+  blocks: readonly ReadingBlock[],
+  place: number,
+): number => findMarkBlocks(marks, blocks).findLastIndex((index) => index >= 0 && index <= place);
+
 /** Blocs de chaque partie qui a un repère. */
 export function findPartRanges(
   marks: readonly ReadingMark[],

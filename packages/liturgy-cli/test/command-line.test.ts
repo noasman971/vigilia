@@ -164,8 +164,9 @@ describe('day', () => {
     expect(result.environment.openedPaths).toEqual(['autre.sqlite']);
     expect(result.environment.opened.closeCount()).toBe(1);
     const lines = result.stdout.split('\n');
-    expect(lines.slice(0, 3)).toEqual([
+    expect(lines.slice(0, 4)).toEqual([
       'Jour : mercredi 7 octobre 2026 (2026-10-07)',
+      'Temps liturgique : temps « per annum » (après la Pentecôte)',
       'Temporal : Pent19-3',
       'Office : Festum fictum primum (Sancti/10-07)',
     ]);
@@ -201,7 +202,7 @@ describe('day', () => {
     const result = run('day', '2026-10-07', '--explain', '--policy=divinum-officium');
     expect(result.stdout).toContain('Politique : divinum-officium (option de Divinum Officium partout).');
     expect(result.stdout).toContain(
-      'Explication (office) :\n  1. Saint de rang supérieur au temporal : le saint gagne.',
+      'Explication (office) :\n  1. Temps liturgique : temps « per annum », de la Trinité au samedi avant le Ier dimanche de l’Avent.\n     Règles : CR n. 77. Lignes de DO : `Date` l. 18-78.\n  2. Saint de rang supérieur au temporal : le saint gagne.',
     );
     expect(result.stdout).toContain('     Règles : CR n. 91. Lignes de DO : `hc` l. 484-485.');
     expect(result.stdout).toMatch(/\nNuméros du Code des rubriques \(CR\) : .*à vérifier\.\n$/u);

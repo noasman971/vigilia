@@ -21,6 +21,9 @@ type MatchedLine = { readonly line: string; readonly matches: readonly Match[] }
 
 type Range = { readonly start: number; readonly end: number };
 
+/** Extrait, et la ligne d'où il vient. */
+export type LineExcerpt = { readonly pieces: readonly ExcerptPiece[]; readonly lineIndex: number };
+
 const countWords = (matches: readonly Match[]) => new Set(matches.flatMap(({ words }) => words)).size;
 
 function listMatches(line: string, query: SearchQuery): readonly Match[] {
@@ -90,20 +93,29 @@ function cutLine({ line, matches }: MatchedLine): readonly ExcerptPiece[] {
 
 /**
  * Extrait de la première ligne qui a tous les mots cherchés, sinon de celle qui en réunit le plus.
+ * @param lines Lignes montrées, sans marque.
+ * @returns `null` s'il manque un mot.
+ */
+export function createLineExcerpt(lines: readonly string[], query: SearchQuery): LineExcerpt | null {
+  const wordCount = new Set(query.words).size;
+  const read: MatchedLine[] = [];
+  for (const [lineIndex, line] of lines.entries()) {
+    const matches = listMatches(line, query);
+    if (countWords(matches) === wordCount) return { pieces: cutLine({ line, matches }), lineIndex };
+    read.push({ line, matches });
+  }
+  if (countWords(read.flatMap(({ matches }) => matches)) < wordCount) return null;
+  const fullest = read.reduce((best, next) =>
+    countWords(next.matches) > countWords(best.matches) ? next : best,
+  );
+  return { pieces: cutLine(fullest), lineIndex: read.indexOf(fullest) };
+}
+
+/**
+ * Extrait d'un texte de la base.
  * @param content Texte de la base, avec ses marques.
  * @returns `null` si un mot n'est que dans une marque (« &Gloria ») : la personne ne verrait pas pourquoi ce
  *   texte répond.
  */
-export function createExcerpt(content: string, query: SearchQuery): readonly ExcerptPiece[] | null {
-  const wordCount = new Set(query.words).size;
-  const lines: MatchedLine[] = [];
-  for (const line of listShownLines(content)) {
-    const matches = listMatches(line, query);
-    if (countWords(matches) === wordCount) return cutLine({ line, matches });
-    lines.push({ line, matches });
-  }
-  if (countWords(lines.flatMap(({ matches }) => matches)) < wordCount) return null;
-  return cutLine(
-    lines.reduce((best, next) => (countWords(next.matches) > countWords(best.matches) ? next : best)),
-  );
-}
+export const createExcerpt = (content: string, query: SearchQuery): readonly ExcerptPiece[] | null =>
+  createLineExcerpt(listShownLines(content), query)?.pieces ?? null;

@@ -3,7 +3,7 @@
  * repliées. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
  */
 import type { AppSettings } from '../../preferences/settings.ts';
-import { findMarkBlocks } from '../../reading/reading-marks.ts';
+import { findMarkBlocks, findReachedMark } from '../../reading/reading-marks.ts';
 import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
 import type { MassHeading } from './mass-heading.ts';
 import type { MassPage, MassPageBlock, MassPagePart } from './mass-page.ts';
@@ -111,6 +111,5 @@ export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
 /** Repère du bloc où la page s'ouvre : le dernier qui commence avant lui, ou le premier de la page. */
 export function findMarkAt({ blocks, marks }: MassBlocks, blockId: string | undefined): string | null {
   const place = blocks.findIndex((block) => block.id === blockId);
-  const reached = findMarkBlocks(marks, blocks).findLastIndex((index) => index <= place);
-  return (marks[reached] ?? marks[0])?.id ?? null;
+  return (marks[findReachedMark(marks, blocks, place)] ?? marks[0])?.id ?? null;
 }

@@ -12,6 +12,7 @@ import { ColorDot } from '../../ui/color-dot';
 import { formatColorName } from '../../ui/liturgical-words';
 import { Touchable } from '../../ui/touchable';
 import {
+  describeMassLink,
   describeResult,
   describeResultDay,
   describeSpokenResult,
@@ -29,12 +30,13 @@ const DOT_SIZE = 15;
 
 type ResultRowProps = { readonly result: SearchResult; readonly today: string };
 
-/** Un résultat, pendu au fil comme un jour du calendrier. Il ouvre la messe où ce texte est dit. */
+/** Un résultat, pendu au fil comme un jour du calendrier. Il ouvre la messe où ce texte se dit. */
 export const ResultRow = memo(function ResultRow({ result, today }: ResultRowProps) {
   const router = useRouter();
   const { occurrence } = result;
   const color = findOccurrenceColor(useEngine(), occurrence);
   const view = describeResult(result);
+  const link = describeMassLink(result);
   const colorName = color === null ? null : formatColorName(color);
   const spokenDetails = [view.part?.text, colorName, view.roleWord].filter((word) => word != null);
   const label = describeSpokenResult(result, spokenDetails);
@@ -46,20 +48,21 @@ export const ResultRow = memo(function ResultRow({ result, today }: ResultRowPro
       <ResultText view={view} colorName={colorName} />
     </RowLayout>
   );
-  if (occurrence === null) {
+  if (link === null) {
     return (
       <View accessible accessibilityLabel={label}>
         {content}
       </View>
     );
   }
-  const { date, massNumber } = occurrence;
   return (
     <Touchable
       accessibilityLabel={label}
-      accessibilityHint="Ouvre la messe de ce jour"
+      accessibilityHint={
+        result.kind === 'ordinary' ? 'Ouvre la messe de ce jour, à cette prière' : 'Ouvre la messe de ce jour'
+      }
       // Revient aux onglets : les empiler une seconde fois garderait deux pages de lecture, et des retours en trop.
-      onPress={() => router.dismissTo({ pathname: '/messe', params: { date, messe: String(massNumber) } })}
+      onPress={() => router.dismissTo({ pathname: '/messe', params: link })}
     >
       {content}
     </Touchable>

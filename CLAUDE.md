@@ -8,14 +8,19 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase 3 en cours (l'app)**, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
+**Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
+`feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de
+l'ordinaire dans la recherche (`src/search/ordinary.ts`, messes témoins dans `witness-dates.ts`). Attend le propriétaire : essai d'une messe
+entière sur un vrai téléphone, source du jeûne et de l'abstinence.
+
+**Phase 3 en cours (l'app)**, PR `noasman971/vigilia#12`, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
 accepté la maquette C le 23 décembre 2026 (« Oui, code l'app ») : la page de missel de A, la lumière et la
 navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-utilisateur.md`.
 - Fait : Aujourd'hui, messe entière en latin (ordinaire et propre au fil), calendrier, recherche, réglages, installation
   contrôlée des textes, trois thèmes, écran couché, tablette, 200 %. Relu sous quatre angles, chaque défaut vérifié à part.
 - Moteur : `composeOrdinary` (`src/mass/ordinary/`), identique à DO sur les 11 592 messes de 2020-2050. 42 clés comparées,
   3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Registre :
-  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 124 règles, source `OM` (rubriques de l'Ordo).
+  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 136 règles, source `OM` (rubriques de l'Ordo).
 - Essayé sur l'émulateur Android (Expo Go) seulement. Jamais essayés : iPhone, TalkBack et VoiceOver, vrai téléphone.
 - Un collaborateur (Mac, iOS, site) travaille par PR : ne pas lui prendre `apps/website`, ses études (`docs/etudes/`) ni les
   correctifs propres à iOS.
@@ -641,6 +646,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   entrées de React Native et de Metro, `npm install`, puis `npx expo-doctor` et un essai dans Expo Go.
 - **`Redirect` d'Expo Router** empile une seconde copie des onglets ; `router.push` empile deux fois le même écran sur un
   double appui. Employer `router.dismissTo` et `router.navigate`.
+- **Reanimated sous Jest** : le simulacre recrée les `useSharedValue` à chaque rendu ; un test qui suit le défilement refait une
+  mise en page (`test-ui/search-in-open-mass.test.tsx`).
+- **`adb` qui ne répond plus** : le serveur du port 5037 sert aussi aux autres appareils, ne pas le tuer. En lancer un à soi :
+  `adb -P 5047 start-server`, puis `adb -P 5047 connect 127.0.0.1:<port de l'émulateur + 1>`.
+- **Autre date sur l'émulateur** : `adb shell "settings put global auto_time 0; cmd alarm set-time <ms>"`, puis remettre `auto_time 1`.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
 ## Dette connue
@@ -650,7 +660,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   la liste. Texte à fournir par le propriétaire (`docs/fidelite.md`, « Ce que cela ne prouve pas »).
 - iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
   build iOS (`docs/publication.md`).
-- Textes de l'ordinaire pas encore dans la recherche ; langue latine non déclarée à TalkBack (ADR 0009).
+- Langue latine non déclarée à TalkBack (ADR 0009).
 - « N. » reste dans quelques oraisons du commun (mémoire de S. Marc le 7 octobre, secrète du 18 août ; 27 jours chacune en
   2020-2050) : le fichier de messe de DO n'a pas de `[Name]`, et DO rend « N. » aussi. L'office a le nom, à d'autres cas.
 - Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés
@@ -706,11 +716,6 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   dite en mémoire » ; la limite des mémoires l'ôte pourtant (S. Luc). Elle décrit la forme que le plan
   retient, pas le résultat (`liturgy-engine/src/mass/mission-sunday-coronation.ts`). Sans effet sur la
   comparaison.
-- Temps liturgique (relecture de P17) : la spécification le demande (section 4), le moteur ne le rend
-  pas. `LiturgicalDay` ne donne que la clé du temporal (`Adv4-3`), dont la semaine ne suit pas les
-  bornes des temps. Bornes écrites (CR n. 71-77 ; `docs/calendrier.md`, « Temps liturgiques : bornes »).
-  À coder en phase 4, avant l'écran du jour et le calendrier (ADR 0008, section 1.2). À dire dans la
-  PR 3, « ce qui reste ».
 - Performance (lot P17) : téléphone non mesuré (phase 3) ; rapport entre `--jitless` et Hermes inconnu.
   `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) non écrits, le budget étant
   tenu ; à revoir en phase 3. Leviers laissés : motif de `finishDayOration`

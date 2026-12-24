@@ -7,8 +7,10 @@ import type {
   SearchOutcome,
   SearchResult,
   SearchState,
+  TextResult,
 } from '../../search/types.ts';
 import { formatLongDate } from '../../ui/liturgical-words.ts';
+import { nameMassPart } from '../mass/part-names.ts';
 import { isSaidAsCommemoration, nameSection, PREFACE_FILE, type SectionName } from './section-names.ts';
 
 /** Message sous le champ : une phrase, une aide, et ce qu'on peut faire. */
@@ -103,7 +105,7 @@ export type ResultView = {
   readonly title: readonly ExcerptPiece[];
   /** Partie de la messe ; `null` si c'est le titre lui-même qui répond, ou si elle n'a pas de nom. */
   readonly part: SectionName | null;
-  /** Pourquoi ce texte se dit à cette messe, s'il n'en est pas le propre : « mémoire », « commun ». */
+  /** Pourquoi ce texte se dit à cette messe, s'il n'en est pas le propre : « mémoire », « commun », « ordinaire ». */
   readonly roleWord: string | null;
   /** Extrait du texte ; `null` si c'est le titre qui répond. */
   readonly excerpt: readonly ExcerptPiece[] | null;
@@ -111,19 +113,23 @@ export type ResultView = {
   readonly closedReason: string | null;
 };
 
-function nameRole(result: SearchResult): string | null {
+function nameRole(result: TextResult): string | null {
   if (isSaidAsCommemoration(result)) return 'mémoire';
   return result.occurrence?.role === 'commune' ? 'commun' : null;
 }
 
-/** Un texte de l'ordinaire se dit à toute messe : il n'a pas de jour à lui. */
-function describeMissingDay({ occurrence, file }: SearchResult): string | null {
+/** Une prière commune que les messes cherchées ne disent pas (« Te Deum ») n'a pas de jour à elle. */
+function describeMissingDay({ occurrence, file }: TextResult): string | null {
   if (occurrence !== null) return null;
-  const isOrdinary = file.startsWith('Ordo/') && file !== PREFACE_FILE;
-  return isOrdinary ? 'Texte sans jour propre.' : 'Aucune messe dans l’année qui vient.';
+  const isCommon = file.startsWith('Ordo/') && file !== PREFACE_FILE;
+  return isCommon ? 'Texte sans jour propre.' : 'Aucune messe dans l’année qui vient.';
 }
 
 export function describeResult(result: SearchResult): ResultView {
+  if (result.kind === 'ordinary') {
+    const part = { text: nameMassPart({ key: result.part, title: null }).title, language: 'fr' } as const;
+    return { title: [], part, roleWord: 'ordinaire', excerpt: result.excerpt, closedReason: null };
+  }
   const isTitle = result.kind === 'title';
   const plainTitle = result.title === null ? [] : [{ text: result.title, isMatch: false }];
   return {
@@ -149,6 +155,22 @@ export function describeSpokenResult(result: SearchResult, details: readonly str
     .map((sentence) => sentence.trim().replace(/\.$/, ''))
     .filter((sentence) => sentence !== '')
     .join('. ');
+}
+
+/** Paramètres de l'adresse de la messe (`mass-request.ts`). */
+export type MassLink = {
+  readonly date: string;
+  readonly messe: string;
+  readonly partie?: string;
+  readonly ligne?: string;
+};
+
+/** Adresse qu'un résultat ouvre : la messe, et l'endroit où se dit une prière de l'ordinaire. */
+export function describeMassLink(result: SearchResult): MassLink | null {
+  if (result.occurrence === null) return null;
+  const { date, massNumber } = result.occurrence;
+  const mass = { date, messe: String(massNumber) };
+  return result.kind === 'ordinary' ? { ...mass, partie: result.part, ligne: String(result.rank) } : mass;
 }
 
 /** Couleur de la messe qu'un résultat ouvre ; `null` si elle ne se calcule pas. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findReadPlace } from '../../src/reading/reading-marks.ts';
+import { findReachedMark, findReadPlace } from '../../src/reading/reading-marks.ts';
 import type { ReadingMark } from '../../src/reading/reading-types.ts';
 
 const introit: ReadingMark = { id: 'introit', title: 'Introït', titleLanguage: 'fr', parentId: null };
@@ -25,5 +25,28 @@ describe('le lieu lu', () => {
     expect(findReadPlace(marks, null)).toBeNull();
     expect(findReadPlace(marks, 'credo')).toBeNull();
     expect(findReadPlace([hancIgitur], 'canon-3')).toBeNull();
+  });
+});
+
+describe('le repère d’un bloc', () => {
+  const block = (id: string, partId: string) => ({ id, partId, isPartTitle: id.endsWith('title') });
+  const blocks = [
+    block('head-massHeading', 'head'),
+    block('introit-title', 'introit'),
+    block('introit-0', 'introit'),
+    block('canon-title', 'canon'),
+    block('canon-1', 'canon'),
+    block('canon-3', 'canon'),
+    block('canon-4', 'canon'),
+  ];
+
+  it('est le dernier qui commence avant lui, ou avec lui', () => {
+    expect([0, 1, 2, 3, 4, 5, 6].map((place) => findReachedMark(marks, blocks, place))).toEqual([
+      ...[-1, 0, 0, 1, 1, 2, 2],
+    ]);
+  });
+
+  it('ne compte pas un repère sans bloc', () => {
+    expect(findReachedMark([hancIgitur], blocks.slice(0, 5), 4)).toBe(-1);
   });
 });

@@ -1,5 +1,6 @@
 /** Types de la recherche : ce qu'elle rend aux écrans, et ce qu'elle attend du téléphone. */
 import type { FileId, SqlParameter, SqlRow, TextDomain } from '@vigilia/content-reader';
+import type { MassPartKey } from '@vigilia/liturgy-engine';
 
 /** Morceau d'un extrait ; `isMatch` : un mot cherché, à distinguer autrement que par la seule couleur. */
 export type ExcerptPiece = { readonly text: string; readonly isMatch: boolean };
@@ -18,8 +19,8 @@ export type MassOccurrence = {
   readonly role: MassRole;
 };
 
-/** Un résultat. */
-export type SearchResult = {
+/** Texte de l'index : le propre, un commun, une préface, un titre. */
+export type TextResult = {
   /** Clé de liste, valable pour cette base seulement : ne jamais l'enregistrer. */
   readonly id: number;
   /** `title` : le titre du formulaire répond, `excerpt` est ce titre. `passage` : un de ses textes. */
@@ -34,6 +35,22 @@ export type SearchResult = {
   /** Prochaine messe où il est dit, ou `null` : aucune dans l'année qui vient. */
   readonly occurrence: MassOccurrence | null;
 };
+
+/** Prière de l'ordinaire : elle ouvre la messe à l'endroit où elle se dit. */
+export type OrdinaryResult = {
+  /** Clé de liste, toujours négative : un texte de l'index a le numéro de la base, positif. */
+  readonly id: number;
+  readonly kind: 'ordinary';
+  readonly part: MassPartKey;
+  /** Rang de la ligne trouvée dans sa partie, comme la page de la messe les compte. */
+  readonly rank: number;
+  /** Texte dit, sans ses rubriques. « … » : coupé là. */
+  readonly excerpt: readonly ExcerptPiece[];
+  readonly occurrence: MassOccurrence;
+};
+
+/** Un résultat. */
+export type SearchResult = TextResult | OrdinaryResult;
 
 /** Résultats d'une recherche, les plus utiles d'abord. */
 export type SearchOutcome = {

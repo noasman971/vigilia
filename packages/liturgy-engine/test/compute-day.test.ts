@@ -26,6 +26,7 @@ describe('computeLiturgicalDay', () => {
     const date = parseCivilDate('2026-07-07');
     const day = computeLiturgicalDay(date, createData(true), { policy: 'current', overrides: {} });
     expect(day).toMatchObject({ date, dayOfWeek: 2, temporalKey: 'Pent06-2', policy: 'current' });
+    expect(day.season).toEqual({ season: 'per-annum', period: 'after-pentecost' });
     expect(day.office.domain).toBe('horas');
     expect(day.office.precedence.winnerFile).toBe('Sancti/07-07');
     expect(day.office.liturgicalClass).toMatchObject({ classNumber: 3, label: 'III. classis' });
@@ -33,6 +34,7 @@ describe('computeLiturgicalDay', () => {
     expect(day.precedenceEntry).toEqual(getPrecedenceTableEntry(day.office.precedenceSlot as number));
     const ruleIds = day.explanation.steps.map((step) => step.ruleId);
     expect(ruleIds).toEqual([
+      'season.after-pentecost',
       'occurrence.saint-above-temporal',
       'class.label',
       'precedence.table-number',

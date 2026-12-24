@@ -61,7 +61,10 @@ describe('ce que dit le lecteur d’écran', () => {
       '2026-12-19',
       'Samedi 19 décembre, Sabbato Quattuor Temporum Adventus, Violet, deuxième classe, deux messes',
     ],
-    ['2026-12-25', 'Vendredi 25 décembre, In Nativitate Domini, Blanc, première classe, trois messes'],
+    [
+      '2026-12-25',
+      'Vendredi 25 décembre, Début du temps de Noël, In Nativitate Domini, Blanc, première classe, trois messes',
+    ],
     [
       '2026-12-27',
       'Dimanche 27 décembre, Dominica Infra Octavam Nativitatis, Blanc, deuxième classe, ' +

@@ -9,7 +9,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
-| Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe |
+| Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
 
 ## Ce qu'elle ne fait pas encore
@@ -83,7 +83,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
-| `search/` | Index de recherche, dans sa propre base ; requêtes, extraits, prochain jour d'un texte |
+| `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
 | `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
@@ -103,12 +103,29 @@ Trois règles :
   ([design-system.md](../../docs/design-system.md)).
 - **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour ni la messe.
 
-La page de la messe a deux particularités :
+La page de la messe a trois particularités :
 
 - `screens/mass/mass-place.ts` décide quelle place se garde : celle de la messe du jour, ou de demain (messe de minuit) si
   aucune place du jour n'attend. Couper « Reprendre » l'oublie.
 - `screens/mass/use-staged-page.ts` monte une longue messe en deux temps : 30 blocs, puis la page entière. Un saut demandé
   entre les deux attend la page entière. Une place à reprendre fait tout monter d'un coup.
+- `screens/mass/requested-place.ts` lit l'endroit que l'adresse demande : `/messe?date=2026-12-23&messe=1&partie=canon&ligne=35`.
+  `partie` est une clé de `MASS_PART_KEYS`, `ligne` le rang d'un bloc dans la partie. Il passe avant la place à reprendre,
+  que « Revenir à » garde ; il sert une fois, puis sort de l'adresse. Une partie inconnue, ou que cette messe omet, est
+  ignorée.
+
+L'ordinaire se cherche à part de l'index, car la base le garde en une seule section pleine de conditions :
+
+- `search/witness-dates.ts` donne les jours à lire ; `screens/search/prepare-ordinary.ts` en choisit les messes et les
+  compose, par tranches, à l'ouverture de la recherche. Un autre jour, une autre messe suivie ce jour-là
+  (`screens/mass/followed-mass.ts`), une autre base, ou d'autres noms du pape et de l'évêque les font refaire.
+- `screens/search/ordinary-prayers.ts` ne garde que ce qui se dit. Les propres, les inserts du canon et la préface commune
+  sont déjà dans l'index, avec leur jour. Ce qu'un propre appelle (« Laus tibi, Christe ») est de l'ordinaire, bien que la
+  page le montre avec le propre.
+- `search/ordinary.ts` cherche dans une prière entière, même coupée en plusieurs lignes.
+- Mesuré sous Node 24, sur un poste de bureau occupé (24 décembre 2026) : préparation, 100 à 180 ms en médiane (200 à
+  600 ms la première fois) ; recherche dans l'ordinaire, 0,3 à 0,5 ms. L'attente à l'ouverture vient surtout des dates des
+  textes (`search/date-of-file.ts`), environ 600 ms. Pas mesuré sous `--jitless`, ni sur un téléphone.
 
 ## Tests
 

@@ -14,6 +14,7 @@ import { BelowStatusBar, Screen, ScreenTitle, useThreadMargins } from '../../ui/
 import { ResultRow } from './result-row';
 import { SearchField } from './search-field';
 import { describeSearch } from './search-view';
+import { useOrdinary } from './use-ordinary';
 
 const listResults = (state: SearchState): readonly SearchResult[] =>
   state.status === 'ready' ? (state.outcome?.results ?? []) : [];
@@ -21,7 +22,7 @@ const listResults = (state: SearchState): readonly SearchResult[] =>
 /** Recherche : un champ sous le pouce, et les textes trouvés, pendus au fil. Rien n'est gardé. */
 export function SearchScreen() {
   const [typed, setTyped] = useState('');
-  const state = useSearch(typed);
+  const state = useSearch(typed, useOrdinary());
   const today = useToday();
   const field = useRef<TextInputInstance>(null);
   const clear = () => {

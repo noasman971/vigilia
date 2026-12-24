@@ -2,8 +2,7 @@
 
 État : **phase 2 finie (lot P17, 23 décembre 2026) ; codés, section « Règles écrites » : dates
 (lot P07), transferts, temporal et sanctoral (lot P09), occurrence, préséance et classe (lot P10),
-commémoraisons (lot P11), couleur (lot P14). À venir : temps liturgique rendu comme une valeur
-(phase 4 ; ses bornes sont écrites), concurrence et reste du calendrier pour l'office (phase 5), jeûne
+commémoraisons (lot P11), couleur (lot P14), temps liturgique (phase 4). À venir : concurrence et reste du calendrier pour l'office (phase 5), jeûne
 et abstinence (phase 4, source à fournir), propres locaux (phase à fixer).** Règles de la messe :
 [messe.md](messe.md) (lots P12 et P13). La conception du moteur (calendrier et messe) est dans
 [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md).
@@ -23,8 +22,7 @@ réglage courant. Le détail de chaque décision est dans [decisions-rubriques.m
 
 Pour une date, un calendrier (général, puis propres locaux) et des options :
 
-- temps liturgique (**pas encore** : phase 4, « Temps liturgiques : bornes »), semaine, fête, classe,
-  couleur ;
+- temps liturgique (« Temps liturgiques : bornes »), semaine, fête, classe, couleur ;
 - occurrence, commémoraisons, vigiles, Quatre-Temps, transferts ;
 - propre de la messe, préface, Gloria, Credo, parties omises ou ajoutées ;
 - concurrence et composition de chaque heure de l'office (phase 5) ;
@@ -107,16 +105,15 @@ technique déléguée) :
 
 Chaque ligne a, ou aura, sa section dans ce document ou dans [messe.md](messe.md) : énoncé, référence,
 cas limites, tests. Elle est écrite par le lot qui code la règle, **avant** le code (ADR 0008,
-section 13). Les lignes de la phase 2 sont écrites et codées, sauf une partie de la ligne 2 : les bornes
-des temps (n. 71-77) sont écrites, mais le moteur ne rend pas le temps d'un jour (phase 4). Restent
-aussi les lignes des phases 4 et 5.
+section 13). Les lignes de la phase 2 sont écrites et codées, comme les bornes des temps (ligne 2,
+n. 71-77, codées en phase 4). Restent le jeûne et l'abstinence (phase 4) et les lignes de la phase 5.
 La colonne « Référence » donne les numéros de la traduction anglaise, **à vérifier** sur l'édition
 latine quand le propriétaire l'aura désignée (Q-E1).
 
 | # | Sujet | Référence (numéros à vérifier) | Divinum Officium | Phase |
 |---|---|---|---|---|
 | 1 | Date de Pâques | — (comput grégorien) | `Date.pm`, `geteaster` (oracle seulement : le moteur a son propre algorithme, lot P07) | 2 |
-| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : écrites au lot P09, « Temps liturgiques : bornes ») ; 4 (le temps d'un jour, comme une valeur : **pas codé**) |
+| 2 | Temps liturgiques et semaines (Avent, Noël, Épiphanie, Septuagésime, Carême, Passion, Pâques, après la Pentecôte) | CR n. 18-20, 71-77 | `Date.pm`, `getweek`, `getadvent`, `monthday` ; fichiers `Tempora/<Temps><semaine>-<jour>` ; `Tabulae/Tempora/Generale.txt` | 2 (semaines : lot P07 ; bornes des temps, n. 71-77 : écrites au lot P09, « Temps liturgiques : bornes ») ; 4 (le temps d'un jour, comme une valeur) |
 | 3 | Dimanches après l'Épiphanie et après la Pentecôte reportés | CR n. 18 | `getweek` (`PentEpi` à la messe) ; `Stransfer` pour l'Écriture (phase 5) | 2 |
 | 4 | Fêtes fixes du calendrier général | CAL ; VAR | `Kalendaria/1960.txt` et ses bases ; déjà dans `calendar_entries` (rang brut, pas la classe ; `01-00` placé par T1) ; clé du sanctoral `get_sday` | 2 |
 | 5 | Classes des jours et tableau des préséances | CR n. 91 ; TAB | `horascommon.pl`, `occurrence` (échelle numérique de `[Rank]`), `rankname` ; libellés de `Psalterium/Comment` | 2 |
@@ -323,11 +320,39 @@ novembre sous les deux lectures (novembre à quatre et à trois dimanches : 2026
 En phase 2, le jour est celui de Laudes et de la messe : une borne placée aux Vêpres ou à None ne
 change que la phase 5.
 
-**Pas codé** : le moteur ne rend pas le temps d'un jour comme une valeur. `LiturgicalDay` donne la clé
-du temporal de DO (`temporalKey`, par exemple `Adv4-3`), qui ne suit pas ces bornes (ci-dessous). La
-spécification demande le temps (section 4) : à écrire en phase 4, avant l'écran du jour et le
-calendrier de l'app, d'après ces bornes et avec ses tests. Rien ne l'attend en phase 2 : chaque règle
-qui dépend du temps le lit à sa façon, dans son propre code :
+**Codé en phase 4** (24 décembre 2026) : `computeLiturgicalSeason`
+(`liturgy-engine/src/dates/liturgical-season.ts`), code écrit pour Vigilia. `LiturgicalDay.season` donne
+le temps (`season`, six valeurs) et sa partie (`period`, douze valeurs) :
+
+| Partie | Temps | Du … au … (à Laudes) | Code |
+|---|---|---|---|
+| `advent` | `advent` | Ier dimanche de l'Avent, 24 décembre | n. 71 |
+| `christmas` | `christmas` | 25 décembre, 5 janvier | n. 72, 72a |
+| `epiphany` | `christmas` | 6 janvier, 13 janvier | n. 72, 72b |
+| `after-epiphany` | `per-annum` | 14 janvier, samedi avant la Septuagésime | n. 77 |
+| `septuagesima` | `septuagesima` | dimanche de la Septuagésime, mardi de la Quinquagésime | n. 73 |
+| `lent` | `lent` | mercredi des Cendres, samedi avant le Ier dimanche de la Passion | n. 74, 74a |
+| `passion` | `lent` | Ier dimanche de la Passion, samedi avant les Rameaux | n. 74, 74b |
+| `holy-week` | `lent` | Rameaux, Samedi saint | n. 74b, 75 |
+| `easter` | `paschal` | Pâques, vigile de l'Ascension | n. 76, 76a |
+| `ascension` | `paschal` | Ascension, vigile de la Pentecôte | n. 76, 76b |
+| `pentecost-octave` | `paschal` | Pentecôte, samedi suivant | n. 76, 76c |
+| `after-pentecost` | `per-annum` | Trinité, samedi avant l'Avent | n. 77 |
+
+- Le jour est celui de ses Laudes. Une borne placée aux Vêpres ou à None tombe donc le lendemain.
+- Deux jours changent de temps à la messe et gardent ici celui de leurs Laudes : le Samedi saint (la messe
+  de la vigile ouvre le temps pascal, n. 76) et la vigile de la Pentecôte (sa messe ouvre l'octave,
+  n. 76c).
+- La Semaine sainte (n. 75) est dans le temps de la Passion : la partie la plus précise l'emporte.
+- L'explication d'un jour commence par son temps (douze règles `season.…` du catalogue).
+- Affiché par `liturgy-cli day` et, dans l'app, par le calendrier. Les mots français « temps après
+  l'Épiphanie » et « temps après la Pentecôte » sont ceux de l'app : le Code dit « per annum » pour les deux.
+- Divinum Officium n'a pas cette valeur : rien à comparer jour par jour. Tests : bornes écrites à la main pour
+  1818 (Pâques le 22 mars), 2024 (bissextile), 2026 et 2038 (Pâques le 25 avril) ; chaque jour de 2020-2050
+  contre la semaine de DO ; chaque borne mobile de 1583 à 4099.
+
+Les règles de la phase 2 qui dépendent du temps ne s'en servent pas : elles sont comparées à DO, et
+chacune le lit à sa façon, dans son propre code :
 
 - sujet « tempore » des conditions : `computeTempusId`, port de `get_tempus_id` de DO, avec ses noms à
   lui (« Adventus », « post Pentecosten in hieme » ; lot P13) ;

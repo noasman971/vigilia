@@ -9,7 +9,7 @@ import { createFakeContent, createFakeFolder } from './fake-folder.ts';
 const CONTENT = createFakeContent('/contenu/contenu-0123.db');
 const NAME = 'recherche-contenu-0123-v2.db';
 const data = createMemoryCalendarData({});
-const source = { data, dates: createFormularyDates() };
+const source = { data, dates: createFormularyDates(), ordinary: [] };
 const query = parseSearchQuery('arbor alta') as SearchQuery;
 
 const LOGS = ['debug', 'error', 'info', 'log', 'warn'] as const;

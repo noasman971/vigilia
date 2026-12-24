@@ -31,7 +31,7 @@ liturgy-cli help | --help | -h
 
 | Commande | Rôle |
 |---|---|
-| `day` | Temporal, office du jour (gagnant et titre), classe, numéro du tableau n. 91 (étiquette, rattachement supposé), couleur de l'office, mémoires de Laudes |
+| `day` | Temps liturgique, temporal, office du jour (gagnant et titre), classe, numéro du tableau n. 91 (étiquette, rattachement supposé), couleur de l'office, mémoires de Laudes |
 | `mass` | Messes du jour, et pour chacune : formulaire, couleur, Gloria, Credo, préface, Communicantes, Hanc igitur, mémoires, couronnement, Propagation de la foi, renvoi, dernier Évangile ; puis les dix sections des propres, avec leurs sources, et à leur place les parties que la règle ajoute avant (`[Prelude]`) et après la messe (`[Post Missam]`) |
 
 La commande vient d'abord ; les options suivent, avant ou après la date.
@@ -204,6 +204,6 @@ propriétaire n'y demande donc rien (registre, « Modifier ce registre »).
 - `createLiturgicalEngine` (ADR 0008, section 3.5) n'est pas écrit : la ligne de commande appelle
   `computeLiturgicalDay`, `planMass` et `composeMass`. La mesure du lot P17 ne le rend pas
   nécessaire ; à revoir avec l'app (phase 3).
-- `day` montre la clé du temporal de DO (`Adv4-3`), pas le temps liturgique : le moteur ne le rend pas
-  encore (phase 4 ; `docs/calendrier.md`, « Temps liturgiques : bornes »).
+- Le temps liturgique de `day` est celui de Laudes. Le Samedi saint et la vigile de la Pentecôte, la messe est déjà
+  du temps suivant (`docs/calendrier.md`, « Temps liturgiques : bornes ») ; `mass` n'en dit rien.
 - Les titres viennent de `[Rank]` (ou `[Officium]`) du fichier gagnant, en latin, sans traduction.

@@ -17,6 +17,8 @@ export const massSummary = (options: Partial<MassSummary> = {}): MassSummary => 
 export const dayView = (masses: readonly MassSummary[], options: Partial<DayView> = {}): DayView => ({
   date: '2026-12-23',
   dayOfWeek: 3,
+  period: 'advent',
+  isPeriodStart: false,
   title: 'Titulus',
   classNumber: 2,
   color: { color: 'violet', allowedColor: null, parts: [] },

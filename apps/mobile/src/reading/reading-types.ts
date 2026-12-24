@@ -19,6 +19,11 @@ export type StepDirection = -1 | 1;
 export type ReadingController = {
   /** Va à un repère ; la place quittée est gardée. */
   jumpTo(markId: string): void;
+  /**
+   * Va à un bloc ; la place quittée est gardée. Si la page est cachée, ou si ce bloc n'y est pas encore, elle y
+   * va dès qu'elle est mise en page.
+   */
+  goToBlock(blockId: string): void;
   /** Va à la partie voisine. La flèche inverse défait la flèche si on a lu moins d'un écran. */
   step(direction: StepDirection): void;
   /** Revient à la place du premier saut (« Revenir à : … »). */

@@ -6,7 +6,7 @@
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
- * P13.
+ * P13. Temps liturgique (phase 4).
  */
 export {
   BLANK_LINE_PATTERN,
@@ -42,6 +42,8 @@ export {
   describeWeekDay,
 } from './dates/liturgical-week.ts';
 export type { LiturgicalWeek } from './dates/liturgical-week.ts';
+export { computeLiturgicalSeason, describeLiturgicalSeason } from './dates/liturgical-season.ts';
+export type { LiturgicalPeriodId, LiturgicalSeason, LiturgicalSeasonId } from './dates/liturgical-season.ts';
 export { computeMonthWeek } from './dates/month-week.ts';
 export type { MonthWeekReading } from './dates/month-week.ts';
 export { LEAP_DAY_SANCTORAL_KEY, computeSanctoralKey } from './dates/sanctoral-day.ts';

@@ -7,6 +7,7 @@ import type { AppEngine } from '../liturgy/engine';
 import { useEngine } from '../liturgy/engine-context';
 import { useToday } from '../liturgy/use-today';
 import { createFormularyDates, listComingDates, type FormularyDates } from './date-of-file';
+import type { OrdinaryIndex } from './ordinary';
 import { parseSearchQuery } from './query';
 import { useSearchSession } from './search-context';
 import type { SearchOutcome, SearchState } from './types';
@@ -66,8 +67,9 @@ type Answer = { readonly typed: string; readonly outcome: SearchOutcome };
 /**
  * Cherche ce que la personne tape, après une courte pause. À n'appeler que sous une base prête.
  * @param typed Contenu du champ, tel quel.
+ * @param ordinary Prières de l'ordinaire ; `null` tant qu'elles ne sont pas prêtes.
  */
-export function useSearch(typed: string): SearchState {
+export function useSearch(typed: string, ordinary: OrdinaryIndex | null): SearchState {
   const session = useSearchSession();
   const status = useSyncExternalStore(session.subscribe, session.getStatus);
   const { state } = useContentState();
@@ -77,10 +79,11 @@ export function useSearch(typed: string): SearchState {
 
   useEffect(() => {
     const query = parseSearchQuery(typed);
-    if (status !== 'ready' || data === null || dates === null || query === null) return undefined;
+    if (status !== 'ready' || data === null || dates === null || ordinary === null || query === null)
+      return undefined;
     let isCurrent = true;
     const search = async () => {
-      const outcome = await session.search(query, { data, dates });
+      const outcome = await session.search(query, { data, dates, ordinary });
       if (isCurrent && outcome !== null) setAnswer({ typed, outcome });
     };
     const timer = setTimeout(() => void search(), TYPING_PAUSE_MS);
@@ -88,10 +91,10 @@ export function useSearch(typed: string): SearchState {
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [session, status, data, dates, typed]);
+  }, [session, status, data, dates, ordinary, typed]);
 
   if (status === 'unavailable') return { status, retry: session.retry };
-  if (status === 'preparing' || dates === null) return { status: 'preparing' };
+  if (status === 'preparing' || dates === null || ordinary === null) return { status: 'preparing' };
   if (parseSearchQuery(typed) === null) return { status, outcome: null, isSearching: false };
   return { status, outcome: answer?.outcome ?? null, isSearching: answer?.typed !== typed };
 }

@@ -300,6 +300,71 @@ const COMMEMORATION_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
+/**
+ * Temps liturgique (phase 4 ; `docs/calendrier.md`, « Temps liturgiques : bornes ») : une étape par jour,
+ * celle de la partie du temps où tombent ses Laudes. DO ne nomme que des semaines, par `getweek` : ces
+ * lignes sont citées comme ce que la règle remplace.
+ */
+const seasonRule = (summary: string, ...numbers: readonly string[]): RuleCatalogueEntry => ({
+  summary: `Temps liturgique : ${summary}.`,
+  citations: cr(...numbers),
+  doSource: [{ file: 'Date', lines: 'l. 18-78' }],
+  isDoOnly: false,
+  decisionIds: [],
+});
+
+const SEASON_RULES = {
+  'season.advent': seasonRule('Avent, du Ier dimanche de l’Avent à la vigile de Noël', '71'),
+  'season.christmas': seasonRule('temps de Noël proprement dit, de Noël au 5 janvier', '72', '72a'),
+  'season.epiphany': seasonRule(
+    'temps de l’Épiphanie, du 6 au 13 janvier, dans le temps de Noël',
+    '72',
+    '72b',
+  ),
+  'season.after-epiphany': seasonRule(
+    'temps « per annum », du 14 janvier au samedi avant la Septuagésime',
+    '77',
+  ),
+  'season.septuagesima': seasonRule(
+    'Septuagésime, du dimanche de la Septuagésime au mardi de la Quinquagésime',
+    '73',
+  ),
+  'season.lent': seasonRule(
+    'Carême proprement dit, du mercredi des Cendres au samedi avant le Ier dimanche de la Passion',
+    '74',
+    '74a',
+  ),
+  'season.passion': seasonRule(
+    'première semaine du temps de la Passion, du Ier dimanche de la Passion au samedi avant les Rameaux, dans le Carême',
+    '74',
+    '74b',
+  ),
+  'season.holy-week': seasonRule(
+    'Semaine sainte, des Rameaux au Samedi saint, dans le temps de la Passion',
+    '74b',
+    '75',
+  ),
+  'season.easter': seasonRule(
+    'temps de Pâques, de Pâques à la vigile de l’Ascension, dans le temps pascal',
+    '76',
+    '76a',
+  ),
+  'season.ascension': seasonRule(
+    'temps de l’Ascension, de l’Ascension à la vigile de la Pentecôte, dans le temps pascal',
+    '76',
+    '76b',
+  ),
+  'season.pentecost-octave': seasonRule(
+    'octave de la Pentecôte, de la Pentecôte au samedi suivant, dans le temps pascal',
+    '76',
+    '76c',
+  ),
+  'season.after-pentecost': seasonRule(
+    'temps « per annum », de la Trinité au samedi avant le Ier dimanche de l’Avent',
+    '77',
+  ),
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
 /** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
 const CALENDAR_RULES = {
   'calendar.leap-year-sanctoral-key': {
@@ -912,6 +977,7 @@ export const RULE_CATALOGUE = {
     decisionIds: [],
   },
   ...TRANSFER_RULES,
+  ...SEASON_RULES,
   ...CALENDAR_RULES,
   ...MASS_RULES,
   ...TEXT_RULES,

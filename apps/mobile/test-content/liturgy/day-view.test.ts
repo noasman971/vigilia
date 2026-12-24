@@ -140,6 +140,8 @@ describe('jours de 2026, comme liturgy-cli', () => {
       },
     });
     expect(view.isFeast).toBe(true);
+    expect(view).toMatchObject({ period: 'holy-week', isPeriodStart: false });
+    expect(describeDate('2026-04-05')).toMatchObject({ period: 'easter', isPeriodStart: true });
   });
 
   test('un jour de l’octave de Noël, mémoire d’un saint, garde son titre à l’office et à la messe', () => {

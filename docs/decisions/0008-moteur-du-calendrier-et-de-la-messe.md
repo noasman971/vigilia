@@ -149,7 +149,7 @@ sur `content/build/public.sqlite`. Perl 5.38.2 de Git pour Windows, Node 22.14.0
 |---|---|
 | Concurrence, Vêpres, autres heures, `Stransfer` (Écriture occurrente) | Phase 5 |
 | Affichage de l'ordinaire de la messe | Phases 3 et 4 |
-| Temps liturgique d'un jour, comme une valeur (Avent, temps de Noël, Carême… ; CR n. 71-77) | Phase 4. Ajouté à la relecture du lot P17 : la spécification le demande (section 4), et cet ADR ne le disait nulle part. Bornes écrites au lot P09 ([calendrier.md](../calendrier.md), « Temps liturgiques : bornes ») |
+| Temps liturgique d'un jour, comme une valeur (Avent, temps de Noël, Carême… ; CR n. 71-77) | Phase 4. Ajouté à la relecture du lot P17 : la spécification le demande (section 4), et cet ADR ne le disait nulle part. Bornes écrites au lot P09 ([calendrier.md](../calendrier.md), « Temps liturgiques : bornes »). Fait le 24 décembre 2026 (section 3.5) |
 | Jeûne et abstinence | Phase 4. Discipline décidée (Q-D1) : l'actuelle par défaut, celle de 1962 en option. Le calcul attend une source des normes, à demander au propriétaire |
 | Propres locaux (diocèses, ordres), dont Passau | Propriétaire, puis phase à fixer |
 | Psautier de Pie XII | Phase 5 (Q-D3) |
@@ -383,6 +383,10 @@ Précision de la relecture du lot P17 (23 décembre 2026) : `LiturgicalDay` ne r
 liturgique, seulement la clé du temporal, dont la semaine ne suit pas les bornes des temps. Décision
 technique : l'écrire en phase 4 (section 1.2), quand l'écran du jour et le calendrier en ont besoin,
 avec ses tests ; pas dans un lot de documentation. Aucune règle de la phase 2 ne l'attend.
+
+Fait en phase 4 (24 décembre 2026) : `LiturgicalDay.season`, par `computeLiturgicalSeason`
+(`src/dates/liturgical-season.ts`). Une seule valeur par jour, celle de Laudes. Écarté : une valeur par
+domaine, qui ne différerait que le Samedi saint et la vigile de la Pentecôte, et qu'aucun écran ne montre.
 
 ### 3.6 Explication
 

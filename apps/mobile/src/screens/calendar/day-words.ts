@@ -2,6 +2,7 @@
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import { nameCelebrationOf } from '../../liturgy/celebration-name.ts';
 import { UNVERIFIED_YEAR_TEXT, type ColorView, type DayView } from '../../liturgy/day-view.ts';
+import { PERIOD_WORDS } from '../../liturgy/season-words.ts';
 import { CLASS_WORDS, COLOR_NAMES, formatColorName, formatLongDate } from '../../ui/liturgical-words.ts';
 import type { CalendarDay } from './calendar-days.ts';
 
@@ -52,6 +53,11 @@ export function describeUntitledMemories(day: Pick<DayView, 'untitledCommemorati
     : `${count} mémoires, sans titre dans nos textes.`;
 }
 
+/** « Début de l'Avent », le premier jour d'un temps ; `null` un autre jour. */
+export function describePeriodStart(day: Pick<DayView, 'period' | 'isPeriodStart'>): string | null {
+  return day.isPeriodStart ? PERIOD_WORDS[day.period].start : null;
+}
+
 /** Couleur et classe, « Violet · 2e classe », à l'écran et pour le lecteur d'écran, qui lit mal « 2e ». */
 export function describeColorAndClass(day: Pick<DayView, 'classNumber' | 'color'>) {
   const color = day.color === null ? null : formatColorName(day.color.color, day.color.allowedColor);
@@ -69,6 +75,7 @@ export function describeDayForReader({ date, view }: CalendarDay, today: string)
   const memories = view.commemorationTitles.map((title) => `Mémoire : ${title}`);
   return [
     ...day,
+    describePeriodStart(view),
     view.title === '' ? MISSING_TITLE_TEXT : view.title,
     describeColorAndClass(view).spoken,
     describeMassCount(view),

@@ -7,6 +7,7 @@ import {
   describeDayForReader,
   describeMassColors,
   describeMassCount,
+  describePeriodStart,
   describeUntitledMemories,
   isProminentDay,
 } from '../../../src/screens/calendar/day-words.ts';
@@ -33,6 +34,8 @@ const mass = (other: Partial<MassSummary> = {}): MassSummary => ({
 const day = (other: Partial<DayView> = {}): DayView => ({
   date: '2026-12-23',
   dayOfWeek: 3,
+  period: 'advent',
+  isPeriodStart: false,
   title: 'Titulus',
   classNumber: 3,
   color: color('violet'),
@@ -49,6 +52,14 @@ test('ressortent les dimanches et la 1re classe, pas une fête de 2e classe', ()
   expect(isProminentDay(day({ classNumber: 1 }))).toBe(true);
   expect(isProminentDay(day({ classNumber: 2, dayOfWeek: 0 }))).toBe(true);
   expect(isProminentDay(day({ classNumber: 2 }))).toBe(false);
+});
+
+test('le premier jour d’un temps se dit, à l’écran et au lecteur d’écran ; pas les autres', () => {
+  expect(describePeriodStart(day())).toBeNull();
+  const first = day({ date: '2026-11-29', dayOfWeek: 0, isPeriodStart: true });
+  expect(describePeriodStart(first)).toBe('Début de l’Avent');
+  const spoken = describeDayForReader({ date: first.date, view: first }, '2026-12-23');
+  expect(spoken).toMatch(/^Dimanche 29 novembre, Début de l’Avent, Titulus, /);
 });
 
 test('couleur et classe, à l’écran et pour le lecteur d’écran', () => {

@@ -15,7 +15,7 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 3, l'app : en cours.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
+**Phase 3, l'app : codée, pas encore mergée. Phase 4, premier vrai usage : commencée.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
 (tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande (tag `phase-2`, 23 décembre 2026).
 
 - **L'app** (Android, dans Expo Go ; iOS pas testé) : Aujourd'hui, la messe en latin, le calendrier, la recherche et
@@ -41,7 +41,7 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
   l'office et de chaque messe (lot P14). Face à Divinum Officium sur 2020-2050 : 0 écart non classé
   sur les 42 clés comparées, l'ordinaire de la messe compris (3 écarts `missa.color` classés
   `divinum-officium-bug` : coquille du titre du 3 février 2020, 2025 et 2031) ; les écarts des réglages
-  viennent tous d'une décision du registre. Pas encore calculé : le temps liturgique (Avent, Carême…) comme une valeur (phase 4).
+  viennent tous d'une décision du registre. Le moteur rend aussi le temps liturgique d'un jour (Avent, Carême…), d'après le Code des rubriques, n. 71-77 (phase 4).
   Conception : ADR 0008 ; questions de rubriques, toutes encore à valider :
   [docs/decisions-rubriques.md](docs/decisions-rubriques.md), avec le dossier de validation, point
   par point, et l'impact mesuré de chaque option (lot P15) :

@@ -35,6 +35,7 @@ Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Pri
 | Le même, en priant | « Aa », « Église » | 2 |
 | Aller à une partie | « Parties », puis la partie | 2 |
 | Voir d'où vient un texte | « Source » | 1 |
+| Savoir le temps liturgique (Avent, Carême…) | Date, puis le jour ; la liste dit aussi où un temps commence | 2 |
 | Préparer un autre jour | Date, jour, « Messe » | 3 |
 | Choisir une autre messe du jour (Noël) | Messe, puis son nom | 2 |
 | Chercher un texte ou une fête | « Rechercher » ; le clavier est déjà ouvert | 1, puis écrire |
@@ -86,11 +87,21 @@ Dans les textes de la messe, en latin. L'office et le français viendront avec l
 - **Où** : le champ est en bas, sous le pouce, au-dessus du clavier.
 - **Ce qu'on lit** : le titre de la fête, la partie de la messe, la couleur, un extrait avec les mots trouvés, et le
   prochain jour où ce texte se dit. « mémoire » ou « commun » précise pourquoi il se dit ce jour-là.
-- **Où cela mène** : à la messe de ce jour. La recherche se ferme alors : « Retour » ramène à Aujourd'hui, pas aux
-  résultats. Un texte sans messe dans l'année qui vient le dit, et n'ouvre rien.
-- **L'ordre** : d'abord les textes qui se disent dans l'année, et les prières de l'ordinaire. Parmi eux : les titres,
-  puis les mots dans l'ordre écrit, puis les mots dans le désordre. Quarante résultats au plus ; au-delà, l'app propose
-  d'ajouter un mot.
+- **Les prières de l'ordinaire** (« Unde et memores », « Munda cor meum ») portent le nom de leur partie et le mot
+  « ordinaire ». L'app les cherche dans quelques messes, qui disent ensemble tout l'ordinaire de l'année : celle
+  d'aujourd'hui, celle du prochain dimanche, un jour proche qui a le Gloria si ce dimanche ne l'a pas (Avent, de la
+  Septuagésime à Pâques), les prochains Défunts, Pâques et le Jeudi saint. Une même prière ne sort qu'une fois, avec la
+  première de ces messes qui la dit. Les rubriques en rouge ne se cherchent pas : ce ne sont pas des prières, « sacerdos »
+  ou « altare » y reviennent sans cesse, et un réglage peut les cacher.
+- **Où cela mène** : à la messe de ce jour. Une prière de l'ordinaire ouvre la messe à sa ligne, et le lecteur d'écran y
+  va ; un propre l'ouvre en haut. Si une autre place attendait d'être reprise, « Revenir à » y ramène, comme après un saut
+  dans la page. Un jour à plusieurs messes (Noël), une prière qu'elles ont toutes s'ouvre dans celle qu'on suivait, sinon
+  dans celle que l'app montre d'abord. La recherche se ferme alors : « Retour » ramène à Aujourd'hui, pas
+  aux résultats. Un texte sans messe dans l'année qui vient le dit, et n'ouvre rien.
+- **L'ordre** : d'abord les textes qui se disent dans l'année, et les prières communes. Parmi eux : les titres, puis les
+  mots dans l'ordre écrit, puis les mots dans le désordre. À chacun de ces deux derniers rangs, l'ordinaire passe avant les
+  autres textes, et une prière qui commence par les mots cherchés passe avant celle qui les contient. Quarante résultats au
+  plus ; au-delà, l'app propose d'ajouter un mot.
 - **Ce qui est gardé** : rien. Ni la recherche, ni un historique.
 
 L'index se construit sur le téléphone, une fois par version des textes, après le premier affichage. On peut écrire
@@ -112,7 +123,7 @@ avant qu'il soit prêt.
 | Recherche pas encore prête | « La recherche se prépare. Vous pouvez déjà écrire : les résultats viendront seuls. » |
 | Recherche en panne | « La recherche n'a pas pu se préparer. Tout le reste de l'app marche. », avec « Réessayer » |
 | Aucun résultat | « Aucun résultat. Essayez un mot plus court, ou un seul mot. » |
-| Texte trouvé, sans messe à ouvrir | « Aucune messe dans l'année qui vient. », ou « Texte sans jour propre. » pour l'ordinaire |
+| Texte trouvé, sans messe à ouvrir | « Aucune messe dans l'année qui vient. », ou « Texte sans jour propre. » pour une prière commune que les messes cherchées ne disent pas (Te Deum) |
 | Traduction absente | « Les traductions françaises arrivent plus tard. Le latin est complet. » |
 | Texte absent | « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » |
 | Erreur du calcul | « Nous n'avons pas pu préparer cette messe. », avec un détail technique à copier, sans donnée de prière |
