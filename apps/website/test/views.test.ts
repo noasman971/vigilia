@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { renderCalendar } from '../src/views/calendar.ts';
 import { renderHome } from '../src/views/home.ts';
 import { escapeText } from '../src/views/html.ts';
+import { renderMass, selectMass } from '../src/views/mass.ts';
+import { renderPrayer, renderPrayers } from '../src/views/prayers.ts';
 import { makeContent, makeDay, makeMass, makeState } from './support.ts';
 
 const countOf = (html: string, part: string): number => html.split(part).length - 1;
@@ -18,12 +20,18 @@ describe('contenu absent', () => {
   it('met le latin à la place du français', () => {
     const html = renderHome(makeContent(), makeState(), [makeMass()]);
     expect(html).toContain('<p lang="la">Textus exempli.</p>');
+    expect(renderMass(makeContent(), makeState(), [makeMass()])).toContain('Traduction à fournir.');
   });
 
   it('ne montre aucun jour quand la page est construite', () => {
     const html = renderHome(makeContent(), null);
     expect(html).not.toContain('class="b jour"');
     expect(html).not.toContain('Titulus exempli');
+  });
+
+  it('ne présente aucune messe comme celle d’un jour hors du calendrier', () => {
+    const html = renderMass(makeContent(), makeState({ day: '' }), []);
+    expect(html).toContain('Il doit être mis à jour');
   });
 });
 
@@ -37,6 +45,30 @@ describe('contenu présent', () => {
     const content = makeContent({ titles: { '2027-01-01': 'Titre d’essai' } });
     const html = renderCalendar(content, makeState());
     expect(html).toContain('<h2><span>Titre d’essai</span></h2><p lang="la"><i>Titulus exempli</i></p>');
+  });
+});
+
+describe('messe', () => {
+  const masses = [makeMass({ id: 'a', choice: 'missa prima' }), makeMass({ id: 'b', choice: '2' })];
+
+  it('est la dernière du jour, sauf si on en choisit une autre', () => {
+    expect(selectMass(masses, '')?.id).toBe('b');
+    expect(selectMass(masses, 'a')?.id).toBe('a');
+  });
+
+  it('offre un bouton par messe, en latin quand le nom français manque', () => {
+    const html = renderMass(makeContent(), makeState(), masses);
+    expect(html).toContain('data-mass="a" aria-pressed="false" lang="la">Missa prima</button>');
+    expect(html).toContain('data-mass="b" aria-pressed="true">Messe 2</button>');
+  });
+
+  it('suit la langue choisie', () => {
+    const translated = [makeMass({ french: { Introitus: [null, 'Texte d’essai'] } })];
+    const render = (language: 'both' | 'la' | 'fr') =>
+      renderMass(makeContent(), makeState({ language }), translated);
+    expect(render('both')).toMatch(/Textus exempli[^]*Texte d’essai/);
+    expect(render('la')).not.toContain('Texte d’essai');
+    expect(render('fr')).not.toContain('Textus exempli');
   });
 });
 
@@ -57,6 +89,26 @@ describe('calendrier', () => {
   it('dit combien de messes a le jour', () => {
     const days = [makeDay('2027-01-01', { massCount: 3 })];
     expect(renderCalendar(makeContent({ days }), makeState())).toContain('Lire les 3 messes');
+  });
+});
+
+describe('prières', () => {
+  const content = makeContent({
+    prayers: {
+      groupes: [['Groupe', ['essai', 'absente']]],
+      textes: { essai: ['Titre', '℣. Unus. ℟. Duo.', 'Texte français'] },
+    },
+  });
+
+  it('n’en listent que celles qui existent', () => {
+    expect(countOf(renderPrayers(content), '<li>')).toBe(1);
+    expect(renderPrayer(content, 'absente', 'both')).toBe('');
+  });
+
+  it('mettent chaque répons sur sa ligne', () => {
+    expect(renderPrayer(content, 'essai', 'la')).toContain(
+      '<span class="red">℣.</span> Unus.<br><span class="red">℟.</span> Duo.',
+    );
   });
 });
 

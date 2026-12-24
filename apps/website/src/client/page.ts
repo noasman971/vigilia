@@ -13,9 +13,13 @@ import {
   type SiteMass,
   type SiteState,
 } from '../content/site-content.ts';
+import { renderApplicationPage } from '../views/application.ts';
 import { renderCalendar } from '../views/calendar.ts';
 import { renderDonations } from '../views/donations.ts';
 import { renderHome } from '../views/home.ts';
+import { renderMass, selectMass } from '../views/mass.ts';
+import { renderMissal } from '../views/missal.ts';
+import { renderPrayer, renderPrayers } from '../views/prayers.ts';
 
 /**
  * Élément de la page.
@@ -77,19 +81,44 @@ async function loadMassesOfDay(): Promise<readonly SiteMass[]> {
   return (loadedMasses.get(month) ?? []).filter(({ id }) => id.startsWith(day));
 }
 
+/** Donne au missel, page à part, le jour montré. Il garde ses réglages dans le navigateur. */
+async function prepareMissal(): Promise<void> {
+  const mass = selectMass(await loadMassesOfDay(), state.massId);
+  try {
+    const settings = JSON.parse(localStorage.getItem('missel') ?? '{}') as Record<string, unknown>;
+    if (mass !== undefined) settings['day'] = mass.id;
+    settings['t'] = 'auto';
+    localStorage.setItem('missel', JSON.stringify(settings));
+  } catch {
+    // Stockage refusé par le navigateur : le missel s'ouvre sur son propre jour.
+  }
+}
+
 /** Texte d'une page que les vues ne savent pas écrire : lu dans la page elle-même. */
 async function fetchPageText(page: PageName): Promise<string> {
   const html = await (await fetchFile(`${base}${page}/`)).text();
   return new DOMParser().parseFromString(html, 'text/html').getElementById('contenu')?.innerHTML ?? '';
 }
 
-async function renderRoute({ page }: Route): Promise<string> {
+async function renderRoute({ page, item }: Route): Promise<string> {
   if (page === 'accueil') {
     const masses = await loadMassesOfDay();
     return renderHome(content, state.day === '' ? null : state, masses);
   }
+  if (page === 'messe') {
+    const masses = await loadMassesOfDay();
+    return renderMass(content, state, masses);
+  }
   if (page === 'calendrier') return renderCalendar(content, state);
+  if (page === 'application') return renderApplicationPage(content);
   if (page === 'dons') return renderDonations(content);
+  if (page === 'prieres') {
+    return item === '' ? renderPrayers(content) : renderPrayer(content, item, state.language);
+  }
+  if (page === 'missel') {
+    await prepareMissal();
+    return renderMissal(content);
+  }
   return fetchPageText(page);
 }
 

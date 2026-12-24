@@ -3,8 +3,9 @@
 Site de Vigilia : pages statiques, construites avec Astro. Aucun traceur, aucun cookie, aucun appel à un
 service extérieur. Rien n'est en ligne.
 
-Pages : accueil, calendrier, soutenir, confidentialité, crédits et licences, mentions légales, et « Page
-introuvable » (`404.html`) : l'hébergeur doit la servir quand une adresse n'existe pas.
+Pages : accueil, messe du jour, ordinaire de la messe, calendrier, prières, l'application, soutenir,
+confidentialité, crédits et licences, mentions légales, et « Page introuvable » (`404.html`) : l'hébergeur doit
+la servir quand une adresse n'existe pas.
 
 ## Commandes
 
@@ -15,10 +16,12 @@ npm run contenu                             # la base publique, une fois
 npm run dev -w @vigilia/website             # le site en local, rechargé à chaque changement
 npm run build -w @vigilia/website           # le site public, dans apps/website/dist
 npm run preview -w @vigilia/website         # le site public construit, en local
+npm run apercu -w @vigilia/website          # le site complet, avec les fichiers privés du poste
 npm run test -w @vigilia/website            # sans la base
+npm run test:contenu -w @vigilia/website    # avec la base : construit le site deux fois
 ```
 
-`dev` et `build` lisent `content/build/public.sqlite`. Si elle manque, ils s'arrêtent et donnent la
+`dev`, `build` et `apercu` lisent `content/build/public.sqlite`. Si elle manque, ils s'arrêtent et donnent la
 commande à lancer. `typecheck`, `lint` et `test` marchent sans elle.
 
 Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website -- --base /dossier`.
@@ -29,23 +32,27 @@ Ils ne sont pas dans le code. Le site les cherche par leur chemin, dans cet ordr
 
 1. `apps/website/contenu/`, publié. Une image ou un texte n'y entre qu'avec sa preuve de droits : fiche dans
    `content/sources/`, et ligne dans `content/sources/assets.json` pour un fichier binaire.
-2. `content/private/site/`, lu seulement avec `VIGILIA_SITE_APERCU=1`, pour un essai local. Git
-   ignore ce dossier, et le site s'écrit alors dans `.cache/apercu-site/`, jamais dans `dist/`.
+2. `content/private/site/`, **pour l'aperçu seulement**. Git ignore ce dossier.
 
 Les polices viennent aussi de `apps/mobile/assets/fonts/`, si elles y sont.
 
 Quand un fichier obtient ses droits, il suffit de le déplacer du second dossier au premier, au même chemin. Le
 code ne change pas. Un fichier absent n'arrête rien : des rayons remplacent une gravure, le latin remplace le
-français, et ce que rien ne remplace n'est pas montré.
+français, et ce que rien ne remplace n'est pas montré (pages Prières et Ordinaire, liens compris).
 
 | Fichier | Contenu |
 |---|---|
 | `img/*.webp` | Gravures : `autel`, `elevation`, `saints`, `communion`, `croix` |
 | `img/*.jpg` | Chapelets (`<clé>.jpg`) et écrans de l'application (`app-<clé>.jpg`) |
 | `polices/` | Cormorant et EB Garamond, et leurs licences |
+| `missel/`, `gravures/` | L'ordinaire de la messe, page à part montrée dans un cadre |
 | `titres.json`, `versets.json`, `evangiles.json` | Par date `AAAA-MM-JJ` |
 | `saints.json` | Par jour `MM-JJ` |
 | `prieres.json`, `chapelets.json`, `messes.json` | Formes décrites dans `src/content/site-content.ts` et `src/build/content-files.ts` |
+
+`apercu` écrit dans `.cache/apercu-site/`, jamais dans `dist/`, et ne sert le site que sur le poste.
+`test-content/private-content.test.ts` construit le site avec un faux dossier privé et vérifie que rien n'en
+passe dans la version publique.
 
 ## Le calendrier et la messe
 
@@ -53,7 +60,7 @@ français, et ce que rien ne remplace n'est pas montré.
   premier jour du mois en cours au 31 décembre de l'année suivante. Un jour sans titre, sans classe ou sans
   couleur arrête la construction ; une prière que nomme la messe et que la base n'a pas, aussi.
 - Le latin de la messe est celui du moteur. `src/content/mass-lines.ts` le découpe en lignes et en ôte les
-  marques d'édition ; il ne change aucun mot.
+  marques d'édition ; il ne change aucun mot. Une traduction absente s'affiche « Traduction à fournir ».
 - Les conclusions des oraisons et le « Deo gratias » de l'épître s'affichent comme dans la maquette : sans le
   répons.
 - « Aujourd'hui » n'est pas calculé à la construction : il serait faux dès le lendemain. Le navigateur lit la
@@ -70,6 +77,7 @@ français, et ce que rien ne remplace n'est pas montré.
 - Chaque page a sa vraie adresse et existe sans JavaScript ; le calendrier y montre alors tous ses mois.
 - Avec JavaScript, un lien change le contenu sans recharger. Le jour, la langue et la taille choisis restent
   d'une page à l'autre, en mémoire seulement (`src/client/`). Recharger revient à aujourd'hui.
+- Seul le missel, s'il est là, garde ses réglages et le jour ouvert dans le navigateur (`localStorage`).
 
 ## Les pages de texte
 

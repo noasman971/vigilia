@@ -1,0 +1,29 @@
+---
+// Pages qui n'existent que si leur contenu est là : l'ordinaire de la messe, et la liste des prières.
+import { readSiteOnce } from '../build/read-site.ts';
+import { hasPage } from '../content/site-content.ts';
+import Page from '../layouts/Page.astro';
+import { renderMissalFallback } from '../views/missal.ts';
+import { renderPrayers } from '../views/prayers.ts';
+
+export function getStaticPaths() {
+  const { content } = readSiteOnce(import.meta.env.BASE_URL);
+  return (['missel', 'prieres'] as const)
+    .filter((page) => hasPage(content, page))
+    .map((page) => ({ params: { page } }));
+}
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
+const { page } = Astro.params;
+---
+
+{
+  page === 'missel' ? (
+    <Page description="L’ordinaire de la messe selon le missel de 1962." page="missel" isLive>
+      <Fragment set:html={renderMissalFallback()} />
+    </Page>
+  ) : (
+    <Page description="Prières et chapelets, en latin et en français." page="prieres" isLive>
+      <Fragment set:html={renderPrayers(content)} />
+    </Page>
+  )
+}
