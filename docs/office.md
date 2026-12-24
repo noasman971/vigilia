@@ -356,10 +356,47 @@ d'étude disait « trois psaumes ».)
 
 ### 6.1 Où un texte se cherche
 
+Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec la messe.
+
+- **Quatre fichiers ouverts** (`hc` l. 1757-1864) : l'office, l'office commémoré, l'Écriture courante, le commun. Tous
+  lisent la semaine du mois (août à novembre). Un office du temps dit aux premières Vêpres, ou commémoré à ses
+  premières Vêpres, lit celle du **lendemain** ; l'Écriture courante, toujours celle du jour civil.
+- **Conditions** (`SS` l. 18-39, 165-252) : `ad` est l'heure, `feria` la férie du **jour civil**, `commune` le fichier du
+  commun. `tempore` et `die` changent dès Vêpres : le 5 janvier au soir est « Epiphaniæ », le mercredi soir avant
+  l'Ascension « Octava Ascensionis », le Samedi saint au soir « Vigilia Paschalis ». Table du soir :
+  `test/text/text-conditions.test.ts`. Les 38 conditions du calendrier général qui lisent `tempore`, `die` ou `ad` sont
+  relevées dans `liturgy-cli/test-content/office-texts.test.ts` : une nouvelle le fait échouer. Huit ne nomment pas
+  leur sujet (« sed Paschali », « sed Vigilia Paschalis omittitur ») : DO lit alors `tempore` (`SS` l. 281-288). Les
+  titres de cantiques entre parenthèses (« Canticum Annæ * … », en tête des psaumes) n'en sont pas.
+- Au soir du 1er novembre, DO demande la férie du **11 janvier** (mois et jour inversés, `SS` l. 236). Porté à la lettre :
+  aucun texte de 1960 ne lit « die Omnium Defunctorum ».
+- **Commun pascal** (`SS` l. 519-527) : au temps pascal, un renvoi écrit vers `C1`, `C2` ou `C3` lit `C1p`, `C2p` ou
+  `C3p`, sauf pour une hymne, une oraison, une leçon ou un verset, et sauf si le fichier **demandé** (le plus externe)
+  est lui-même un de ces communs. Son motif prend aussi `C10` à `C12`. À part, `extract_common` (`hc` l. 1596-1611)
+  donne à l'office la forme `p` de son commun, si elle existe.
+- **Renvois laissés à `getrefs`** (`SS` l. 812-842) : ceux d'une section `[Commemoratio…]`, et ceux d'un `[Evangelium…]`
+  ou d'un `[LectioE…]` dont le texte ne cite aucun commun. DO en juge **une seule fois**, sur le texte de la section
+  demandée, puis lit tous les renvois qui suivent [exécuté sur des fichiers de remplissage, 2026-12-24]. Dans le
+  calendrier général, aucun `[Evangelium…]` ni `[LectioE…]` n'a de renvoi.
+- **Septième répons des martyrs** (`hc` l. 1856-1864) : `[Responsory7c]` du commun remplace `[Responsory7]` si celui-ci
+  est déjà le premier répons de l'Écriture courante.
 - `getproprium` (`sp` l. 444-519) : le propre ; puis le commun s'il est « ex » (ou « vide », pour une partie qui
   l'admet), en suivant jusqu'à cinq renvois ; puis des sections de repli : `Versum Tertia` vaut
   `Nocturn 2 Versum`, `Versum Sexta` vaut `Nocturn 3 Versum`, `Versum Nona` vaut `Versum 2`,
-  `Nocturn 1 Versum` vaut `Versum 1`. « N. » n'est remplacé par le nom que dans un texte du commun.
+  `Nocturn 1 Versum` vaut `Versum 1`. « N. » n'est remplacé par le nom que dans un texte du commun. Une section, du
+  propre ou du commun, arrête la recherche dès qu'elle existe, même vidée par ses conditions : DO rend une ligne
+  blanche, le moteur un texte vide, et ni le commun, ni le psautier ne la remplacent [exécuté sur des fichiers de
+  remplissage, 2026-12-24 ; si la condition ôte aussi la ligne blanche finale, DO passe au commun, pas le moteur].
+  Aucun cas : aucune section du propre ni du commun, au calendrier général, ne peut être vidée un jour donné, quelle
+  que soit la valeur de ses conditions. Limite : une section que les rubriques de 1960 vident **toujours** n'est pas
+  dans la base (`Sancti/10-24 [Lectio3]`) ; DO s'y arrête, le moteur passe au commun.
+  `getproprium` ne cherche aucune de ces sections ; ne pas lire une leçon de Matines par `findProperText`.
+- « N. » (`replaceNdot`, `sp` l. 788-825) : le [Name] de l'office, sinon celui de l'office commémoré. La ligne `Ant=`
+  sert à un texte qui commence par « O », la ligne `Invit=` à l'invitatoire, `Oratio=` ailleurs. Sans nom, « N. » reste.
+  Le [Name] lu entre aux sources du texte ; de même l'[Officium] mis en titre d'une mémoire.
+- **Alléluia** (`ho` l. 668-701, 739-743) : de `Pasc0` à `Pasc7`, sauf au Petit Office, une antienne et chaque part
+  d'un verset finissent par « allelúja ». Le mot vient de `Psalterium/Common/Prayers [Alleluia]`. La marque d'un texte
+  absent (`⟦manquant …⟧`) reste entière.
 - `getantvers` (`sp` l. 582-627) : antienne ou verset du côté demandé, puis de l'autre côté si le côté dépasse 1,
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
@@ -370,6 +407,29 @@ d'étude disait « trois psaumes ».)
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas
   par « Dominica » (l. 2412). Cette réserve vise le samedi soir **avant** la semaine `Pasc5` : férie 6, office du
   dimanche `Pasc5-0`, donc encore `Pasch`. Le nom dépend de la partie qui appelle.
+- `getrefs` (`or` l. 954-1146) : renvois d'une mémoire écrite dans un office (`[Commemoratio 2]`). `@Fichier:Oratio`
+  donne l'antienne et le verset du côté de l'heure (de l'office cité, de son commun, du commun de ce commun, puis du
+  psautier pour un office du temps), `$Oremus` et l'oraison. Pas portés : le fichier `Feria` (aucun renvoi, et DO y lit
+  un fichier qui n'existe pas) et les papes commémorés (office monastique). Une section vidée par ses conditions arrête
+  la recherche, comme pour `getproprium` : ni le commun ne donne l'oraison, ni `[Commemoratio 2]` la mémoire. Sauf
+  l'antienne et le verset (`chompd`, l. 1055-1072) : vidés dans l'office cité, ils se prennent au commun ; vidés dans ce
+  commun, ils cachent le commun suivant (`||=`, l. 1046-1049), et le psautier suit pour un office du temps, sinon la
+  marque d'absence [exécuté sur des fichiers de remplissage, 2026-12-25 : 18 lectures sur 18 égales]. Aucun cas au
+  calendrier général.
+
+Différences voulues avec DO, aucune sur les mots : une section absente rend une absence ou la marque `⟦manquant …⟧`, pas
+« missing » ; un séparateur « _ » est toujours seul sur sa ligne (DO le colle au verset fini par « allelúja. ») ; pas de
+ligne vide entre un verset et sa réponse.
+
+Mesure du 24 décembre 2026 [exécuté, script Perl hors de Git] : les huit heures de chaque jour de 2026 (2 920 heures),
+avec l'office, le commun et les mémoires que DO a trouvés. Aux lignes vides et aux séparateurs près, 0 écart sur le
+temps, le nom du jour (sauf « septem doloris », le 15 septembre, que DO n'atteint pas et qu'aucun texte ne lit), les noms de temps des onze parties (32 120), `getproprium` pour 43 sections avec et sans
+« vide » (251 120 appels, dont 89 446 non vides), `getantvers` (17 520) et les renvois des mémoires présentes. Les sections
+des quatre fichiers (168 335 comparées) ne diffèrent que par : la ligne [Rank], dont `officestring` complète le titre (lue
+par `src/calendar/`) ; les commentaires [Comment], absents de la base ; une leçon anglaise écartée ; des sections
+que leurs conditions vident ; trois sections de la messe. Semaine du mois du jour et du lendemain : 0 écart
+sur 51 500 jours (1960-2100). Même résultat à Laudes et à Vêpres de 2024 (732 heures). Chaque section du calendrier général à condition ou à renvoi, lue par DO en sept
+moments de l'année : égale, sauf des cibles que DO dit aussi « missing », hors de leur saison.
 
 ### 6.2 Laudes et Vêpres
 

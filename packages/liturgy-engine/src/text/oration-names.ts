@@ -3,7 +3,8 @@
 // (`papal_rule` l. 2350-2354, `papal_prayer` l. 2361-2392) (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
- * Noms dans les oraisons (lot P13 ; `docs/messe.md`, « Composition des propres », règle 5) :
+ * Noms dans les oraisons (lot P13 ; `docs/messe.md`, « Composition des propres », règle 5). Écrit pour la messe,
+ * sorti de `src/mass/` au lot L4 de la phase 5, sans changement :
  *
  * - `replaceNdot` : « N. » (ou « N. … N. ») remplacé par le nom de [Name] (ligne `<type>=` si [Name] en
  *   a), à défaut par le [Name] du formulaire, puis de la mémoire retenue ; sans nom, « N. » reste ;
@@ -12,11 +13,20 @@
  * - `replaceNpb` : « N.p » de l'oraison du couronnement remplacé par l'accusatif du nom du pape donné
  *   par le réglage (mis tel quel, jamais décliné ; relecture de P13), ou par « N. ».
  */
-import { readSection } from '../text/text-resolution.ts';
-import type { MassTexts } from './mass-texts.ts';
+import { readSection, type OfficeFile, type TextReader } from './text-resolution.ts';
+
+/**
+ * Où se cherche un nom que le texte ne donne pas : le lecteur, l'office qui gagne (`%winner`) et la mémoire
+ * retenue (`%commemoratio`). La messe passe ses textes (`MassTexts`), l'office les siens (`OfficeTexts`).
+ */
+export type NameSources = {
+  readonly reader: TextReader;
+  readonly winner: OfficeFile | null;
+  readonly retained: OfficeFile | null;
+};
 
 /** Section d'un fichier lue pour la composition (`setupstring`), ou chaîne vide. */
-function readText(texts: MassTexts, file: string | null, section: string): string {
+function readText(texts: NameSources, file: string | null, section: string): string {
   return file === null ? '' : (readSection(texts.reader, file, section) ?? '');
 }
 
@@ -39,7 +49,7 @@ export function selectNameLine(nameSection: string, type: string): string {
  * @param text Oraison.
  * @param name Nom tiré du [Name] du fichier de l'oraison, ou chaîne vide.
  */
-export function replaceNameDot(texts: MassTexts, text: string, name: string): string {
+export function replaceNameDot(texts: NameSources, text: string, name: string): string {
   if (!/N\./u.test(text)) return text;
   let chosen = name;
   if (chosen === '') chosen = readText(texts, texts.winner?.file ?? null, 'Name');
@@ -68,7 +78,7 @@ export function readPapalRule(rule: string): PapalRule | null {
  * @param papal Règle lue.
  * @param type Oraison.
  */
-export function composePapalPrayer(texts: MassTexts, papal: PapalRule, type: string): string {
+export function composePapalPrayer(texts: NameSources, papal: PapalRule, type: string): string {
   const section = papal.isPlural && type === 'Oratio' ? 'Oratio91' : type;
   let prayer = readText(texts, 'Commune/C4b', section);
   prayer = prayer.replace(/ N\.([a-z ]+N\.)*/u, () => ` ${papal.name}`);

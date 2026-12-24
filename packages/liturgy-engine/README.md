@@ -146,6 +146,13 @@ donné (variante, conditions avec le contexte complet du jour, renvois gardés) 
 les dix sections d'une messe du plan (`composeMass`), avec leurs sources. Port de `missa/propers.pl`
 (licence MIT, avis en tête de chaque fichier).
 
+Textes de l'office (phase 5, lot L4 ; règles dans `docs/office.md`, section 6.1) : `src/office/texts/` ouvre les
+fichiers d'une heure (`createOfficeTexts`) et y cherche un texte : propre puis commun (`findProperText`), antienne et
+verset (`findAntiphonOrVersicle`), nom du temps dans le psautier (`selectSeasonName`), alléluia du temps pascal, « N. »,
+renvois d'une mémoire (`expandInsertedReferences`). Chaque texte rend ses sources avec leur provenance. Port de
+`horascommon.pl`, `specials.pl`, `orationes.pl` et `horas.pl` (licence MIT, avis en tête de chaque fichier). Rien n'est
+exporté encore : l'app ne s'en sert pas.
+
 Parties ajoutées avant et après la messe (23 décembre 2026 ; port de `missa/ordo.pl`, l. 35-66) :
 `src/mass/added-parts.ts` lit la règle du formulaire (« Prelude », « Post Missam », « Full text »). Le
 plan les annonce (`PlannedMass.addedParts`), la composition en rend le texte et les sources
@@ -262,8 +269,9 @@ npm run test -w @vigilia/liturgy-engine
 ## Mentions
 
 Algorithme des conditions, lecture des renvois et substitutions, dates, en-têtes et candidats du
-calendrier, plan et propres de la messe (`SetupString.pl`, `Date.pm`, `horascommon.pl`,
-`Directorium.pm`, `missa/propers.pl`) : Divinum Officium,
+calendrier, plan et propres de la messe, textes de l'office (`SetupString.pl`, `Date.pm`, `horascommon.pl`,
+`Directorium.pm`, `LanguageTextTools.pm`, `missa/propers.pl`, `horas/specials.pl`, `horas/horas.pl`,
+`horas/specials/orationes.pl`) : Divinum Officium,
 licence MIT, Copyright (c) 2026 Divinum Officium. `src/text/escapes.ts` et le calcul de Pâques
 (`computeEasterDate`) sont du code de Vigilia (MPL-2.0). `src/settings.ts`, `src/rubric-decisions/`
 et `src/explanation/` aussi : ils citent les lignes de Divinum Officium, sans en porter le code.
