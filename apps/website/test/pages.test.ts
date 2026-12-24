@@ -10,11 +10,11 @@ const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
 const readPage = (name: string): string => readFileSync(PAGES + name, 'utf8');
 
 describe('menus', () => {
-  it('mènent à toutes les pages du site, et seulement à elles', () => {
+  it('mènent à toutes les pages du site, sauf « Page introuvable »', () => {
     const linked = [...MAIN_PAGES, ...INFORMATION_PAGES].map(
       ({ path }) => `${path.slice(0, -1) || 'index'}.astro`,
     );
-    expect(linked.toSorted()).toEqual(readdirSync(PAGES).toSorted());
+    expect([...linked, '404.astro'].toSorted()).toEqual(readdirSync(PAGES).toSorted());
   });
 
   it('gardent le sous-dossier où le site est servi', () => {

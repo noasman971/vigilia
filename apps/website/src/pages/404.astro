@@ -1,0 +1,17 @@
+---
+// Page servie quand l'adresse demandée n'existe pas. L'hébergeur doit la désigner (voir README.md).
+import { buildPageUrl } from '../build/links.ts';
+import TextPage from '../layouts/TextPage.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<TextPage title="Page introuvable" description="Cette adresse ne mène à aucune page de Vigilia." current={null}>
+  <p class="centered">Cette adresse ne mène à aucune page du site.</p>
+  <p class="centered">
+    <a class="target" href={buildPageUrl(base, '')}>Revenir à l’accueil</a>
+  </p>
+  <p class="centered">
+    <a class="target" href={buildPageUrl(base, 'calendrier/')}>Ouvrir le calendrier</a>
+  </p>
+</TextPage>

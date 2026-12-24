@@ -3,7 +3,8 @@
 Site de Vigilia : pages statiques, construites avec Astro. Aucun traceur, aucun cookie, aucun appel à un
 service extérieur. Rien n'est en ligne.
 
-Pages : accueil, calendrier, dons, confidentialité, crédits et licences, mentions légales.
+Pages : accueil, calendrier, dons, confidentialité, crédits et licences, mentions légales, et « Page
+introuvable » (`404.html`) : l'hébergeur doit la servir quand une adresse n'existe pas.
 
 ## Commandes
 
