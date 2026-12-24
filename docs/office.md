@@ -506,9 +506,25 @@ Les lignes de janvier résument les *Variationes* ; ce que fait DO est à confro
 ## 11. Mots de la [Rule]
 
 DO lit la [Rule] par des expressions sans ancre : « Omit Preces » contient « Preces », `1 nocturn` se trouve dans
-« 1 nocturno ». Le moteur en fait une lecture **fermée** (`OfficeRule`, lot L3) : chaque mot connu a son champ ou sa
-raison d'être ignoré ; un mot inconnu échoue au test avec la base. « Votif » : jamais atteint par un office du jour en
-2020-2050 [exécuté].
+« 1 nocturno ». Le moteur en fait une lecture **fermée** (lot L3 ; `readOfficeRule` et `readHourRules`,
+`packages/liturgy-engine/src/office/office-rule.ts` et `hour-rules.ts`) :
+
+- chaque champ d'`OfficeRule` se lit par le motif même de DO, sur la section entière, avec sa casse ; un mot que DO
+  cherche sans `/i` (« Quorum Festum », « no Te Deum », « ex C9 »…) n'est pas lu sous une autre casse ;
+- chaque **ligne** doit être couverte d'un bout à l'autre par un mot connu (`RULE_WORDS`), lu ou ignoré avec sa raison.
+  Sinon elle va dans `unknownWords`, et le test avec la base échoue
+  (`packages/liturgy-cli/test-content/office-rules.test.ts`).
+
+Vérifié le 24 décembre 2026 :
+
+- aucune ligne inconnue dans les règles des offices de 2020-2050 (gagnants, communs, offices commémorés, fichiers du
+  temporal), ni dans celles du Petit Office (test avec la base) ;
+- les motifs de DO, pris dans son code et lancés par Perl sur les 1 393 règles de la base, donnent les mêmes champs que le
+  moteur : 0 écart (script jetable, hors Git) ;
+- la règle que DO garde pour chaque heure de 2026 (`$rule`, oracle des heures, 2 920 unités) n'a aucune ligne
+  inconnue ; avant les Vêpres (2 190 unités), elle est celle du moteur, à une espace de fin de ligne près (script jetable).
+
+« Votif » : jamais atteint par un office du jour en 2020-2050 [exécuté].
 
 **Quelle [Rule] est lue.** Une heure en lit jusqu'à cinq, plus celle de chaque mémoire. Un mot cherché dans la mauvaise
 se perd sans bruit. Type : `HourRuleSet`.
@@ -520,7 +536,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 | du commun « ex » (`exCommune`) | `$communerule` | ligne de [Rank] « ex » (`hc` 1872-1875) | `Psalmi Dominica` et `Psalmi minores Dominica` aux petites heures et à Complies (`ps` 99, 133, 232) ; `Antiphonas horas` (`sp` 550) |
 | de l'office commémoré (`commemoration`) | `$commemoratio{Rule}` | un office est commémoré ce jour | `Doxology=` à Prime (`pp` 119) ; `Laudes Litania` (`sp` 363) |
 | de l'Écriture courante (`scripture`) | `$scriptura{Rule}` | il y a une Écriture courante | `Laudes Litania` (`sp` 364) |
-| de chaque mémoire (`HourCommemoration.ruleLines`) | `$c{Rule}`, `$w{Rule}` | Laudes, Vêpres | `nocomm1960` (`or` 400, 511) ; `Oratio Dominica` (`or` 730) |
+| de chaque mémoire (`HourCommemoration.ruleLines`) | `$c{Rule}`, `$w{Rule}` | Laudes, Vêpres | `nocomm1960` (`or` 400, 511) ; `Oratio Dominica` (`or` 730) ; `Infra octavam Epi…`, pour la clé de l'office concurrent (`or` 386 : 5600 au lieu de 9000) |
 
 - « ex » de la ligne de [Rank] et type du commun ne disent pas toujours la même chose : le samedi de la Vierge, DO écrit
   « ex C10… » dans la ligne et laisse le type « vide » (`hc` l. 1866-1870) [exécuté, douze samedis de 2026].
@@ -531,7 +547,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 
 | Mot | Effet | Lignes |
 |---|---|---|
-| `9 lectiones` | trois nocturnes si le type de 1960 le permet | `sm` 334, 511, 1503 |
+| `9 lectiones` | trois nocturnes si le type de 1960 le permet | `sm` 334, 511, 1503, 1507 |
 | `9 lectiones 1960` | trois nocturnes dans tous les cas | `sm` 1571 |
 | `Votive nocturn` | trois psaumes selon la férie (votif) | `sm` 451 |
 | `Ant Matutinum <n> special` | la section `[Ant Matutinum <n>]` remplace la ligne n ; 12 au temps pascal : la ligne 10 | `sm` 297-309 |
@@ -539,11 +555,12 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Quorum Festum` | bénédiction de plusieurs saints | `sm` 481 |
 | `Limit Benedictio` | ni absolution, ni bénédictions, ni « Tu autem » | `sm` 673, 689, 1312 |
 | `Special Lectio 3` | leçon du mois, à la place de la 3e (samedi de la Vierge) ; lu dans le commun **seul** | `sm` 1078 |
-| `Lectio1 tempora`, `TempNat`, `OctNat`, `Quad`, `QT` | source de la première leçon | `sm` 818, 822, 916, 917 |
-| `in <n> Nocturno Lectiones ex … (in <m> loco)` | leçons d'un nocturne prises à un commun | `sm` 949-980, 1108 |
-| `scriptura1960` | Écriture courante et ses répons, malgré des leçons propres | `sm` 869, 1353, 1954 |
+| `Lectio1 tempora`, `Lectio1 TempNat`, `Lectio1 OctNat` | source des leçons du Ier nocturne ; Noël passe avant `tempora` | `sm` 818, 822 |
+| `Lectio1 Quad`, `Lectio1 QT` | leçons propres du Ier nocturne en Carême, ou aux Quatre-Temps, seulement ; ailleurs, DO les ôte, avec la ligne `in 1 Nocturno … loco`. Se lit à part de la ligne précédente. `QT` : un seul fichier, un propre local | `sm` 916-924 |
+| `in <n> Nocturno Lectiones ex … (in <m> loco)` | leçons d'un nocturne prises à un commun : celui du jour (`Commune`) ou un commun nommé (`C8`). « in 1 loco » : la section simple ; de même `Commune 1 loco`, sans « in », le 22 novembre | `sm` 949, 968-985 |
+| `scriptura1960` | Écriture courante et ses répons, malgré des leçons propres ; trois lectures à part | `sm` 869, 1353, 1954 |
 | `Responsory Feria` | répons de la férie | `sm` 1352 |
-| `Feria Te Deum`, `no Te Deum` | dit, ou omis | `sm` 1515, 1521 |
+| `Feria Te Deum`, `no Te Deum` | dit, ou omis ; « no Te Deum » l'emporte | `sm` 1515, 1521 |
 | `StJamesRule=`, `Initia cum Responsory` | reports de l'Écriture : **pas portés** (5.5) | `sm` 905, 1878 |
 
 ### 11.2 Psaumes et antiennes
@@ -553,8 +570,8 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Psalmi Dominica` | psaumes du dimanche à toutes les heures ; aux petites heures, seulement si le rang est 6 ou plus, 5 pour Complies ; lu aussi dans le commun : « ex » ou « vide » à Laudes et à Vêpres, « ex » ailleurs | `ps` 98-110, 133, 232, 495-500 |
 | `Psalmi minores Dominica` | de même, petites heures et Complies seulement ; lu aussi dans le commun « ex » | `ps` 98, 133, 232 |
 | `Antiphonas horas` | antiennes de Laudes aux petites heures, rang 6 au moins ; lu aussi dans le commun « ex » | `sp` 550 |
-| `Minores sine Antiphona` | petites heures sans antienne | `ps` 261 |
-| `Horas1960 feria` | petites heures et Complies de la férie, même avec `Psalmi Dominica`, qui garde alors Laudes et Vêpres | `ps` 107 |
+| `Minores sine Antiphona` | petites heures et Complies sans antienne ; l'emporte sur `Antiphonas horas` (triduum : les deux) | `ps` 261 |
+| `Horas1960 feria` | petites heures et Complies de la férie, même avec `Psalmi Dominica`, qui garde alors Laudes et Vêpres (2 et 24 octobre). À Complies, au rang 6 ou plus, le dimanche reviendrait (`ps` 133) : aucun cas | `ps` 107 |
 | `Prima=53` | 53 au lieu de 117 à Prime | `ps` 122 |
 | `Laudes 2` | second schéma | `hc` 1982 |
 | `Psalm5 Vespera=<n>`, `Psalm5 Vespera3=<n>`, `no Psalm5` | cinquième psaume des Vêpres ; lu aussi dans le commun, « ex » ou « vide », si les antiennes en viennent (« no Psalm5 » : règle de l'office seule) | `ps` 575-590 |
@@ -563,15 +580,16 @@ se perd sans bruit. Type : `HourRuleSet`.
 
 | Mot | Effet | Lignes |
 |---|---|---|
-| `Omit …`, `Omit ad Matutinum …` | saute les parties nommées, partout ou à Matines (Épiphanie) | `sp` 89, 95 |
+| `Omit …`, `Omit ad Matutinum …` | saute les parties nommées, partout ou à Matines (Épiphanie). DO compare le premier mot du titre, sans la casse et par le début : « Conclusion » omet `#Conclusio` (`omitsSection`) | `sp` 89, 95 |
 | `Capitulum Versum 2` (seul, « ad Laudes tantum », « ad Laudes et Vesperas ») | verset à la place du capitule et de l'hymne | `sp` 62, 92 |
 | `Special Conclusio` | `[Conclusio]`, plus d'antienne finale | `sp` 380 |
 | `Requiem gloria` | « Réquiem » au lieu de « Glória Patri » | `ho` 306, `hs` 92, 106, `sm` 1587 |
-| `Limit … Oratio` | oraison sans salut ni conclusion chantée | `sp` 260, `or` 159, 229 |
+| `Limit … Oratio` | oraison sans salut ni conclusion chantée. `sp` 260 (Prime et Complies) et `or` 229 (grégorien) le cherchent avec sa casse, `or` 159 sans ; une autre casse se signale comme ligne inconnue | `sp` 260, `or` 159, 229 |
 | `Ave only` | « Ave María » seul au début (votif) | `sp` 131 |
 | `ex C9` | pas de « Pretiósa » | `sp` 302 |
-| `Preces feriales` | preces possibles hors de l'Avent et du Carême | `pc` 27 |
-| `Laudes Litania` | litanies à la fin de Laudes, en avril ; lu aussi dans la mémoire et l'Écriture | `sp` 362 |
+| `C4…`, `C5…`, dans toute ligne | Matines et Vêpres : l'hymne des confesseurs au vers changé (`[Hymnus1 …]`, « méruit suprémos »), avec ou sans `mtv` ; règle de l'office seule | `sp` 535-540 ; `hy` 72, `sm` 158 |
+| `Preces feriales` | preces possibles hors de l'Avent et du Carême ; jamais si la règle dit `Omit … Preces` | `pc` 17, 27 |
+| `Laudes Litania` | litanies à la fin de Laudes, en avril ; lu aussi dans la mémoire et l'Écriture. Dans la règle d'un saint, DO l'ôte hors du 25 du mois | `sp` 351, 362-364 |
 | `Doxology=<temps>` | propose le verset du répons bref de Prime ; sans effet pour `Corp` et `Heart`, et derrière `[Versum Prima]` (section 9) ; lu aussi dans la mémoire du jour | `pp` 88-134 |
 
 ### 11.4 Oraison, mémoires, préséance
@@ -579,22 +597,47 @@ se perd sans bruit. Type : `HourRuleSet`.
 | Mot | Effet | Lignes |
 |---|---|---|
 | `Oratio Dominica` | oraison du dimanche qui précède ; pour une mémoire, lu dans la règle de l'office commémoré | `or` 55, 730 |
-| `Infra octavam Epiphaniæ Domini` | après le dimanche, vaut `Oratio Dominica` | `or` 49 |
+| `Infra octavam Epiphaniæ Domini` | après le dimanche, vaut `Oratio Dominica` ; clé de la mémoire de l'office concurrent | `or` 49, 386 |
 | `Sub unica conc` | mémoire jointe sous une seule conclusion | `or` 220 |
-| `omit … commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison | `or` 248 |
-| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain | `or` 399, 510, 661-666 |
+| `Omit … Commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison. Il faut un autre mot entre les deux (`or`). Dans la règle du temporal, à l'occurrence : aucune mémoire du sanctoral, sans qu'il faille un autre mot (`hc`, porté dans `src/precedence/`) | `or` 248 ; `hc` 686, 724 |
+| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, **pas porté**, lot L7) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
 | `nocomm1960` | la mémoire écrite dans le fichier qui porte ce mot ne se dit pas, qu'il gagne ou soit commémoré (1er juin) | `or` 273, 400, 511 |
 | `No Sunday commemoratio` | pas de mémoire du dimanche | `hc` 1799 |
 | `Tempora none`, `Festum Domini`, `No prima vespera`, `No secunda Vespera` | occurrence et concurrence : lus par `src/precedence/` et `src/concurrence/`, pas par `OfficeRule` | `hc` 1790, 1241-1342, 1044, 1143 |
 
+Les lignes des trois mots en « commemoratio » sont tenues égales aux lectures du Perl de DO par
+`tools/reference/test-oracle/commemoration-rule-citations.test.ts` (`npm run test:oracle`).
+
 ### 11.5 Mots reconnus et ignorés
 
-- Sans effet en 1960 : `1 nocturn`, `Omit Suffragium`, `no suffragium`, `Matins simplex`, `Contract8`, `no93`, `;mtv`,
-  `1 et 2 lectiones`, `3 lectiones`, `Special Benedictio`.
-- Jamais atteints par un office du jour : `Gloria responsory`, `Psalmi ex Psalterio`, `Psalmi Feria`.
-- Messe seule, ou jamais lus par l'office : `Gloria`, `no Gloria`, `Credo`, `CredoDA`, `no Credo`, `Prefatio=`, `Suffr=`,
-  `Una Antiphona`, `Comkey=`, `Sequentia` et quelques autres. La liste entière se fixe au lot L3, sur la base.
-- `ex …` et `vide …` en tête : commun, déjà lu par le moteur (`readCommuneReference`).
+Liste entière, égale à celle du code (`RULE_WORDS`, champ `use`), relevée sur les 1 393 règles de l'office.
+
+| Raison (`use`) | Mots |
+|---|---|
+| nom du commun, pris dans [Rank] (`readCommuneReference`) ; deux effets gardés (11.3 : `ex C9`, `C4…` et `C5…`) | `ex …`, `vide …`, avec `;mtv` ou `;-1` ; `m.t.v.` |
+| lu par l'occurrence et la concurrence | `Festum Domini`, `Tempora none`, `No prima vespera`, `No secunda vespera` |
+| lu par DO, **pas porté**, en attente du propriétaire (5.5) | `StJamesRule=`, `Initia cum Responsory` |
+| autres versions, ou sans effet en 1960 | `1 nocturn`, `1 et 2 lectiones`, `3 lectiones`, `Matins simplex`, `Contract8`, `no93`, `no suffragium`, `Feria` |
+| messe seule | `Gloria`, `no Gloria`, `Credo`, `CredoDA`, `no Credo`, `Prefatio=`, `Suffr=`, `Suffragium=`, `Comkey=`, `Sequentia`, `Evangelium non appropriatum` |
+| lu par aucun code de DO | `Quarum festum` (6 mars : la forme féminine de la bénédiction vient du titre et du commun, `sm` 480-499), `Una Antiphona`, `Versum Feria`, `Special Benedictio`, `Symbolum Athanasium`, `Ipsa Virgo Virginum`, `BMV`, `proper`, `proprium`, `Duplex`, `Domini`, `Commemoratio3`, `Responsory9`, `Divinum auxilium` |
+| de même, faute de frappe supposée | `nor commemoratio` (29 juin), `Psalm5Vespera=116` (25 janvier), `Vespera Defunctorum` (`11-02oct`) |
+
+- `3 lectiones` a un effet hors de la règle : c'est le « 3 lectionum » des conditions (`SS` 249 ; `text-conditions.ts`).
+  Aucune condition de la base ne le demande.
+- `Omit Suffragium` se lit comme toute ligne `Omit` ; l'office de 1960 n'a pas de suffrage.
+- Une condition collée à la **fin** d'une ligne (« Limit Benedictiones Oratio(rubrica 1955 aut rubrica 196) », Samedi
+  saint) est inerte : DO n'évalue une condition qu'en tête de ligne. Le mot est lu.
+
+**Laissés inconnus exprès**, pour qu'un office qui les porterait échoue au lieu de les perdre. DO les lirait en 1960, le
+moteur non ; aucun office du jour ne les porte :
+
+| Mot | Où | Lignes |
+|---|---|---|
+| `Psalmi ex Psalterio` | propre local de Passau (`01-02`) | `ps` 99, 219, 233, 435, 502 |
+| `Psalmi Feria` | trois octaves abolies, sous une condition cistercienne | `ps` 502 |
+| `Gloria responsory` | `Tempora/Quad5-5`, remplacé en 1960 | `ho` 315, `hs` 99, `sm` 108 |
+| `Matutinum et Laudes Defunctorum` | `Sancti/11-02oct`, `11-03oct` | `sp` 398 |
+| `Vesperae Defunctorum`, `Capitulum Versum 2 nisi ad Laudes`, `Non dicitur Quicumque` | nulle part | `sp` 391, 66 ; `ps` 310 |
 
 ### 11.6 Sections qui changent la structure
 
