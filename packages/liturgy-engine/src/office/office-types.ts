@@ -295,7 +295,10 @@ export type OrationRule = {
   readonly isWithinEpiphanyOctave: boolean;
   /** « Sub unica conc » : l'oraison jointe sous une seule conclusion (CR n. 110a, à vérifier). */
   readonly hasSingleConclusion: boolean;
-  /** « Limit … Oratio » : oraison sans salut ni conclusion chantée. */
+  /**
+   * « Limit … Oratio » : oraison sans salut ni conclusion chantée (`or` l. 159), même à Prime et à Complies (`sp`
+   * l. 260). La première lecture ignore la casse, la seconde non ; aucune règle de la base n'a une autre casse.
+   */
   readonly isLimited: boolean;
   /** « omit … commemoratio » : l'heure s'arrête après l'oraison, sans aucune mémoire (`or` l. 248). */
   readonly omitsAllCommemorations: boolean;

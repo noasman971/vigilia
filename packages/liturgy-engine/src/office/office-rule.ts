@@ -8,7 +8,9 @@
  * Deux lectures de la même section, qui ne se remplacent pas :
  *
  * 1. **Les champs** : chaque mot est cherché comme DO le cherche, par le même motif, sur la section entière, avec la
- *    même casse. Les motifs de DO n'ont pas d'ancre. Là où il n'écrit pas `/i`, une autre casse n'est pas lue.
+ *    même casse. Les motifs de DO n'ont pas d'ancre. Là où il n'écrit pas `/i`, une autre casse n'est pas lue. Une
+ *    exception, « Limit … Oratio », que DO cherche des deux façons : `isLimited` suit `/i`, et une autre casse va dans
+ *    `unknownWords`.
  * 2. **Les mots inconnus** : chaque ligne doit être couverte d'un bout à l'autre par un mot de `RULE_WORDS`, lu ou
  *    ignoré avec sa raison. Une autre ligne va dans `unknownWords`, même si un motif de DO en reconnaît un morceau :
  *    rien ne se perd sans bruit.
@@ -79,7 +81,8 @@ export const RULE_WORDS: readonly RuleWord[] = [
     /^Ant Matutinum [0-9]+ special$/i,
     /^Invit2$/i,
     /^Quorum Festum$/,
-    /^Limit Benedictiones Oratio$/i,
+    // Sans `/i`, quoique `sm` et `or` l. 159 en aient un : `sp` l. 260 n'en a pas. Une autre casse se signale.
+    /^Limit Benedictiones Oratio$/,
     /^Special Lectio [0-9]+$/,
     /^Lectio1 (?:tempora|TempNat|OctNat|Quad|QT)$/i,
     /^in [123] Nocturno Lectiones ex (?:Commun[ei]|C\d+[a-z]*) in \d+ loco$/i,
@@ -331,7 +334,8 @@ function readOrationRule(rule: RuleLines): OrationRule {
     hasSundayCollect: matchesRule(rule, /Oratio Dominica/i), // or 55, 730
     isWithinEpiphanyOctave: matchesRule(rule, /Infra octavam Epiphaniæ Domini/i), // or 49, 386
     hasSingleConclusion: matchesRule(rule, /Sub unica conc/i), // or 220
-    isLimited: matchesRule(rule, /Limit.*?Oratio/i), // or 159 ; sp 260
+    // or 159. DO relit ce mot avec sa casse pour Prime et Complies (sp 260) : une autre casse y serait sans effet.
+    isLimited: matchesRule(rule, /Limit.*?Oratio/i),
     omitsAllCommemorations: matchesRule(rule, /omit .*? commemoratio/i), // or 248
     hasNoCommemoration: matchesRule(rule, /no commemoratio/i), // or 399, 510, 661
     ignoresOwnCommemoration: matchesRule(rule, /nocomm1960/i), // or 273, 400, 511
@@ -347,7 +351,8 @@ function readDoxology(rule: RuleLines): string | null {
 /**
  * Lit la [Rule] d'un fichier de l'office, quel qu'il soit : gagnant, commun, office commémoré, Écriture courante.
  * @param rule Section après conditions et renvois (`parseRuleLines`), avec les ajouts de DO le samedi de la Vierge.
- * @returns Un champ par mot lu ; dans `unknownWords`, les lignes qu'aucun mot de `RULE_WORDS` ne couvre, telles quelles.
+ * @returns Un champ par mot lu ; dans `unknownWords`, les lignes de `rule.lines` qu'aucun mot de `RULE_WORDS` ne
+ *   couvre, telles quelles.
  */
 export function readOfficeRule(rule: RuleLines): OfficeRule {
   return {

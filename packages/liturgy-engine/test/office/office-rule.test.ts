@@ -178,10 +178,19 @@ describe('casse : là où DO n’écrit pas « /i », une autre casse n’est pa
     expect(rule.omissions.every(({ isMatinsOnly }) => !isMatinsOnly)).toBe(true);
     expect(rule.unknownWords).toEqual(['Omit ad matutinum Hymnus']);
   });
+
+  it.each(['limit benedictiones oratio', 'LIMIT BENEDICTIONES ORATIO'])(
+    '« %s » : DO se contredit (`or` l. 159 le lit, `sp` l. 260 non) ; les champs suivent « /i », la ligne se signale',
+    (line) => {
+      expect(read(line)).toEqual(
+        only({ matins: { hasNoBlessings: true }, oration: { isLimited: true }, unknownWords: [line] }),
+      );
+    },
+  );
 });
 
 describe('casse : là où DO écrit « /i », toute casse est lue', () => {
-  const CASE_SENSITIVE = /^(?:Quorum Festum|Special Lectio|no Te Deum|ex |vide |Doxology)/;
+  const CASE_SENSITIVE = /^(?:Quorum Festum|Special Lectio|no Te Deum|ex |vide |Doxology|Limit )/;
   const lines = SINGLE_WORDS.map(([line]) => line).filter((line) => !CASE_SENSITIVE.test(line));
 
   it.each(lines)('« %s », en majuscules et en minuscules', (line) => {
@@ -292,6 +301,13 @@ describe('parties omises (`sp` l. 89-95)', () => {
     expect(read('Omit Suffragium mute').omissions).toEqual(omissions('Suffragium'));
   });
 
+  it('« Omit » se cherche dans toute la ligne, sans ancre (`sp` l. 89) ; la ligne reste inconnue', () => {
+    const rule = read('Festum Domini Omit Preces');
+    expect(rule.omissions).toEqual(omissions('Preces'));
+    expect(omitsSection(rule, 'Preces', 'lauds')).toBe(true);
+    expect(rule.unknownWords).toEqual(['Festum Domini Omit Preces']);
+  });
+
   it('« Omit … Commemoratio » : le mot doit être le deuxième au moins (`or` l. 248)', () => {
     expect(read('Omit Hymnus Preces Suffragium Commemoratio;').oration.omitsAllCommemorations).toBe(true);
     // DO demande deux espaces : « omit », un texte même vide, puis « commemoratio ».
@@ -372,6 +388,13 @@ describe('lecture fermée', () => {
     expect(rule.matins.hasNineLessons).toBe(true);
     expect(rule.oration.hasSundayCollect).toBe(true);
   });
+
+  it.each(['Psalmi ex Psalterio;', 'Gloria responsory(rubrica 1960)'])(
+    '« %s » : la fin de ligne, ôtée pour chercher le mot, reste dans la ligne rendue',
+    (line) => {
+      expect(read(line).unknownWords).toEqual([line]);
+    },
+  );
 
   it('un mot connu suivi d’autre chose n’est pas couvert : DO le lirait, la ligne se signale quand même', () => {
     const rule = read('9 lectiones secundum Romanos', 'Omit Hymnus Psalmi', 'vide C4 Preces feriales');
