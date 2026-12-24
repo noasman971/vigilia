@@ -31,6 +31,8 @@ Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website --
 - « Aujourd'hui » n'est pas calculé à la construction : il serait faux dès le lendemain. Un petit script
   lit la date de l'appareil et choisit le jour parmi ceux de la page. Il n'envoie rien et ne garde rien.
 - Sans JavaScript, le calendrier montre tous ses mois, l'un après l'autre.
+- L'accueil montre le jour avec deux flèches. Il s'ouvre toujours sur aujourd'hui ; l'adresse du calendrier,
+  elle, garde le jour choisi (`#j2027-05-16`).
 - Après le dernier jour, le site dit qu'il doit être mis à jour. **Il faut le reconstruire au moins une
   fois par an.**
 - Un jour porte « rubriques à confirmer » quand une question du registre
@@ -55,8 +57,14 @@ des numérisations clarifiés (ADR 0006).
 
 Couleurs, polices, tailles et espacements sont dans un seul fichier : `src/styles/tokens.css`. La mise en
 page est dans `src/styles/global.css`, qui se sert de ces valeurs. Les polices sont celles du système.
+`test/colors.test.ts` lit les couleurs et refuse un texte sous 4,5:1, en clair et en sombre.
 
-Le cadre de l'accueil garde la place d'une gravure. Ses rayons sont tracés par calcul
+**Couleur du jour.** L'en-tête et le bandeau prennent la couleur de l'office du jour. Le blanc est rendu par
+de l'or et s'appelle toujours « blanc » ; le noir est éclairci. Un court script écrit dans chaque page
+(`src/calendar/day-color.ts`) la pose avant l'affichage, d'après la date de l'appareil. Sur l'accueil et le
+calendrier, elle suit ensuite le jour choisi. Sans JavaScript, ou hors du calendrier, la teinte est neutre.
+
+**Gravure.** Le bandeau de l'accueil garde la place d'une gravure. Ses rayons sont tracés par calcul
 (`src/build/engraved-rays.ts`) et ne représentent rien. La gravure attend l'accord du propriétaire.
 
 ## Astro sans sharp

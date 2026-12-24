@@ -55,27 +55,37 @@ export function watchToday(): string {
   return today;
 }
 
+/** Donne à l'en-tête et au bandeau la couleur d'un jour. Avant ce script, `day-color.ts` a posé la première. */
+export function paintDay(day: CalendarDay): void {
+  document.documentElement.dataset.day = day.color;
+}
+
+/** « 1re classe, couleur de l'office : violet ». */
+export const createFacts = (day: CalendarDay): HTMLElement =>
+  createNode(
+    'p',
+    { class: 'facts' },
+    ...createText(describeClass(day.classNumber)),
+    ', couleur de ',
+    // Groupe non coupé, et non une espace insécable : Hoefler Text la dessine bien trop large.
+    createNode('span', { class: 'unbroken' }, 'l’office :'),
+    ' ',
+    createNode('b', {}, describeColor(day)),
+  );
+
+/** Mention d'un jour que touche une question de rubriques ouverte ; rien pour les autres jours. */
+export function createRubricsNote(day: CalendarDay, url: string): HTMLElement[] {
+  if (!day.hasOpenRubrics) return [];
+  const link = createNode('a', { class: 'target', href: url }, capitalize(OPEN_RUBRICS_LABEL));
+  return [createNode('p', { class: 'open-rubrics' }, link)];
+}
+
 /** Écrit un jour : titre, classe et couleur, et la mention des rubriques ouvertes. */
 export function showDay(root: HTMLElement, day: CalendarDay): void {
   root.dataset.color = day.color;
   root.replaceChildren(
     createNode('p', { class: 'title', lang: 'la' }, day.title),
-    createNode(
-      'p',
-      { class: 'facts' },
-      ...createText(describeClass(day.classNumber)),
-      ', couleur de ',
-      // Groupe non coupé, et non une espace insécable : Hoefler Text la dessine bien trop large.
-      createNode('span', { class: 'unbroken' }, 'l’office :'),
-      ' ',
-      createNode('b', {}, describeColor(day)),
-    ),
+    createFacts(day),
+    ...createRubricsNote(day, root.dataset.rubricsUrl ?? ''),
   );
-  if (!day.hasOpenRubrics) return;
-  const link = createNode(
-    'a',
-    { class: 'target', href: root.dataset.rubricsUrl ?? '' },
-    capitalize(OPEN_RUBRICS_LABEL),
-  );
-  root.append(createNode('p', { class: 'open-rubrics' }, link));
 }

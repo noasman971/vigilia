@@ -3,7 +3,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DIVINUM_OFFICIUM_NOTICE } from '../src/build/credits.ts';
-import { buildPageUrl, buildSourceFileUrl, INFORMATION_PAGES, MAIN_PAGES } from '../src/build/links.ts';
+import {
+  buildPageUrl,
+  buildSourceFileUrl,
+  HEADER_PAGES,
+  INFORMATION_PAGES,
+  MAIN_PAGES,
+} from '../src/build/links.ts';
 
 const PAGES = fileURLToPath(new URL('../src/pages/', import.meta.url));
 const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
@@ -15,6 +21,10 @@ describe('menus', () => {
       ({ path }) => `${path.slice(0, -1) || 'index'}.astro`,
     );
     expect([...linked, '404.astro'].toSorted()).toEqual(readdirSync(PAGES).toSorted());
+  });
+
+  it('ne répètent pas l’accueil dans l’en-tête : le nom du site y mène', () => {
+    expect(HEADER_PAGES.map(({ path }) => path)).toEqual(['calendrier/', 'dons/']);
   });
 
   it('gardent le sous-dossier où le site est servi', () => {

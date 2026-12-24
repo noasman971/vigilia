@@ -7,7 +7,7 @@ import {
   describeMonth,
   toPlainText,
 } from '../calendar/wording.ts';
-import { createText, getElement, readDays, showDay, watchToday } from './page.ts';
+import { createText, getElement, paintDay, readDays, showDay, watchToday } from './page.ts';
 
 const days = readDays();
 const today = watchToday();
@@ -70,6 +70,7 @@ function selectDay(index: number): CalendarDay | undefined {
   dateHeading.replaceChildren(...createText(title));
   document.title = `${toPlainText(title)}, calendrier de Vigilia`;
   showDay(dayRoot, day);
+  paintDay(day);
   previousDay.disabled = index === 0;
   nextDay.disabled = index === days.length - 1;
   showMonth(monthKeys.indexOf(getMonthKey(day.date)));

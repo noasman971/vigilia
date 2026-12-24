@@ -1,7 +1,10 @@
 ---
 // Cadre commun des pages. Aucune ressource extérieure : ni police, ni image, ni script d'un autre site.
-import PageLinks from '../components/PageLinks.astro';
-import { INFORMATION_PAGES, SOURCE_CODE_URL, type PagePath } from '../build/links.ts';
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { PagePath } from '../build/links.ts';
+import { readSiteCalendar } from '../build/read-calendar.ts';
+import { buildDayColorScript } from '../calendar/day-color.ts';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -25,21 +28,12 @@ const { title, description, current } = Astro.props;
       // Avant le premier affichage. Sans les modules, la page reste dans sa forme lisible sans JavaScript.
       if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('js');
     </script>
+    <script is:inline set:html={buildDayColorScript(readSiteCalendar())} />
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
+    <PageHeader current={current} />
     <slot />
-    <footer>
-      <nav class="menu" aria-label="Informations">
-        <ul>
-          <PageLinks pages={INFORMATION_PAGES} current={current} />
-          <li class="small-caps"><a class="target" href={SOURCE_CODE_URL}>Code source</a></li>
-        </ul>
-      </nav>
-      <p class="colophon">
-        <span>Ce site n’a ni traceur ni cookie, et n’appelle aucun service extérieur.</span>
-        <span>Vigilia est un nom provisoire.</span>
-      </p>
-    </footer>
+    <PageFooter current={current} />
   </body>
 </html>

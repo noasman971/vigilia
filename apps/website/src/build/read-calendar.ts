@@ -30,11 +30,15 @@ export function readSiteData(path: string): CalendarData {
   }
 }
 
-/**
- * Jours du site, calculés à la construction.
- * @param clock Horloge de la construction : elle ne fixe que les bornes, jamais « aujourd'hui ».
- */
-export function readSiteCalendar(clock = new Date()): CalendarDay[] {
-  const dates = listSiteDates(clock.getFullYear(), clock.getMonth() + 1);
-  return computeCalendar(dates, readSiteData(resolve(DATABASE_PATH)));
+/** Calculés une seule fois : chaque page s'en sert pour la couleur du jour. */
+let siteDays: readonly CalendarDay[] | undefined;
+
+/** Jours du site, calculés à la construction. L'horloge ne fixe que les bornes, jamais « aujourd'hui ». */
+export function readSiteCalendar(): readonly CalendarDay[] {
+  if (siteDays === undefined) {
+    const clock = new Date();
+    const dates = listSiteDates(clock.getFullYear(), clock.getMonth() + 1);
+    siteDays = computeCalendar(dates, readSiteData(resolve(DATABASE_PATH)));
+  }
+  return siteDays;
 }

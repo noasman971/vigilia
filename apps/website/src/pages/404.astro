@@ -7,11 +7,11 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <TextPage title="Page introuvable" description="Cette adresse ne mène à aucune page de Vigilia." current={null}>
-  <p class="centered">Cette adresse ne mène à aucune page du site.</p>
-  <p class="centered">
+  <p>Cette adresse ne mène à aucune page du site.</p>
+  <p>
     <a class="target" href={buildPageUrl(base, '')}>Revenir à l’accueil</a>
   </p>
-  <p class="centered">
+  <p>
     <a class="target" href={buildPageUrl(base, 'calendrier/')}>Ouvrir le calendrier</a>
   </p>
 </TextPage>

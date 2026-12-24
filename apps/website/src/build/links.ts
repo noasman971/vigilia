@@ -10,6 +10,9 @@ export const MAIN_PAGES = [
   { path: 'dons/', label: 'Dons' },
 ] as const;
 
+/** Pages du menu d'en-tête : le nom du site mène déjà à l'accueil. */
+export const HEADER_PAGES = MAIN_PAGES.filter(({ path }) => path !== '');
+
 /** Pages du menu de bas de page, dans l'ordre. */
 export const INFORMATION_PAGES = [
   { path: 'confidentialite/', label: 'Confidentialité' },

@@ -1,0 +1,34 @@
+---
+// Pied de chaque page : les menus, et ce que le site ne fait pas.
+import PageLinks from './PageLinks.astro';
+import { INFORMATION_PAGES, MAIN_PAGES, SOURCE_CODE_URL, type PagePath } from '../build/links.ts';
+
+interface Props {
+  current: PagePath | null;
+}
+const { current } = Astro.props;
+---
+
+<footer class="page-footer">
+  <div class="column">
+    <div class="about-site">
+      <p class="brand">Vigilia</p>
+      <p>Application de prière selon les livres liturgiques de 1962.</p>
+    </div>
+    <nav aria-labelledby="footer-site">
+      <h2 id="footer-site">Le site</h2>
+      <ul><PageLinks pages={MAIN_PAGES} current={current} /></ul>
+    </nav>
+    <nav aria-labelledby="footer-information">
+      <h2 id="footer-information">Informations</h2>
+      <ul>
+        <PageLinks pages={INFORMATION_PAGES} current={current} />
+        <li><a class="target" href={SOURCE_CODE_URL}>Code source</a></li>
+      </ul>
+    </nav>
+    <p class="colophon">
+      <span>Ce site n’a ni traceur ni cookie, et n’appelle aucun service extérieur.</span>
+      <span>Vigilia est un nom provisoire.</span>
+    </p>
+  </div>
+</footer>

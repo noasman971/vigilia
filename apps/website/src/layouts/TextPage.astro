@@ -1,6 +1,5 @@
 ---
 // Page de texte : confidentialité, crédits, dons, mentions légales.
-import PageHeader from '../components/PageHeader.astro';
 import Page from './Page.astro';
 import type { PagePath } from '../build/links.ts';
 
@@ -15,9 +14,8 @@ const { title, description, current, isLegalDraft = false } = Astro.props;
 ---
 
 <Page title={`${title}, Vigilia`} description={description} current={current}>
-  <PageHeader current={current} />
   <main id="contenu" class="column text-page">
-    <h1 class="heading">{title}</h1>
+    <h1>{title}</h1>
     {isLegalDraft && <p class="draft">Brouillon à relire par un juriste avant la mise en ligne.</p>}
     <slot />
   </main>

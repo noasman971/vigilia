@@ -1,23 +1,26 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import CalendarData from '../components/CalendarData.astro';
-import MainMenu from '../components/MainMenu.astro';
+import Rays from '../components/Rays.astro';
 import Page from '../layouts/Page.astro';
-import { drawRays, RAYS_VIEW_BOX } from '../build/engraved-rays.ts';
 import { buildPageUrl } from '../build/links.ts';
 import { readSiteCalendar } from '../build/read-calendar.ts';
+import { OPEN_RUBRICS_LABEL } from '../calendar/wording.ts';
 
 const calendarUrl = buildPageUrl(import.meta.env.BASE_URL, 'calendrier/');
+const donationsUrl = buildPageUrl(import.meta.env.BASE_URL, 'dons/');
+const privacyUrl = buildPageUrl(import.meta.env.BASE_URL, 'confidentialite/');
+const promises = [
+  ['Gratuite', 'Rien de verrouillé, aucun achat, aucune publicité.'],
+  ['Hors ligne', 'Tout ce qui sert à prier marchera sans réseau.'],
+  ['Sans compte', 'Aucune inscription, aucun mot de passe.'],
+  ['Code public', 'Il se lit sur GitHub, sous licence MPL-2.0.'],
+];
 const contents = [
   ['La messe', 'l’ordinaire et le propre, au fil du texte'],
   ['L’office divin', 'de Matines à Complies'],
   ['Le chapelet', 'les mystères du jour, grain par grain'],
   ['Le calendrier', 'le jour, le mois, l’année'],
-];
-const promises = [
-  ['Gratuite', 'Rien de verrouillé, aucun achat, aucune publicité.'],
-  ['Hors ligne', 'Tout ce qui sert à prier marche sans réseau.'],
-  ['Sans compte', 'Aucune inscription, aucun mot de passe.'],
-  ['Sans traceur', 'Rien ne quitte le téléphone.'],
 ];
 ---
 
@@ -26,51 +29,99 @@ const promises = [
   description="Application de prière selon les livres liturgiques de 1962, gratuite, hors ligne et sans compte. En construction."
   current=""
 >
-  <div class="leaf">
-    <div>
-      <header><MainMenu current="" /></header>
-      <main id="contenu">
-        <h1 class="name">Vigilia</h1>
-        <p class="subtitle">Application de prière selon les livres liturgiques de 1962</p>
-        <div class="triptych">
-          <article class="today" aria-labelledby="date">
-            <h2 class="date" id="date">Aujourd’hui</h2>
-            <div class="day needs-js" id="day" data-rubrics-url={`${calendarUrl}#rubriques`}></div>
-            <p class="without-js">Le calendrier donne chaque jour, mois par mois.</p>
-            <p><a class="target" href={calendarUrl}>Ouvrir le calendrier</a></p>
-          </article>
-          {/* Aucune gravure avant l'accord du propriétaire. */}
-          <figure class="plate">
-            <svg viewBox={RAYS_VIEW_BOX} preserveAspectRatio="none" aria-hidden="true">
-              <path fill="currentColor" d={drawRays()}></path>
-            </svg>
-            <figcaption>Emplacement réservé à la gravure</figcaption>
-          </figure>
-          <div class="introduction">
-            <p>La messe, l’office divin, le calendrier et les dévotions, réunis sur le téléphone.</p>
-            <p>L’application est en construction. Le calendrier se consulte déjà ici.</p>
-          </div>
+  <main id="contenu">
+    <div class="hero">
+      <div class="column">
+        <div class="hero-text">
+          <h1>Prier selon les livres de 1962</h1>
+          <p>
+            La messe, l’office divin, le calendrier et les dévotions seront réunis sur le téléphone. L’application est
+            en construction. Le calendrier se consulte déjà ici.
+          </p>
+          <p><a class="button" href={calendarUrl}>Ouvrir le calendrier</a></p>
         </div>
-      </main>
+        {/* Aucune gravure avant l'accord du propriétaire. */}
+        <figure class="plate">
+          <Rays />
+          <figcaption>Emplacement réservé à la gravure</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-  <section class="column" aria-labelledby="contents">
-    <h2 class="heading" id="contents">Ce que l’application contiendra</h2>
-    <dl class="contents">
-      {contents.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-  <section class="promises" aria-labelledby="promises">
-    <h2 class="visually-hidden" id="promises">Ce que l’application promet</h2>
-    <dl class="column">
-      {promises.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
-    </dl>
-  </section>
-  <section class="column needs-js" aria-labelledby="feasts" id="feasts-section">
-    <h2 class="heading" id="feasts">Prochains jours de première classe</h2>
-    <ol class="feasts" id="feasts-list"></ol>
-    <p class="centered"><a class="target" href={calendarUrl}>Voir tout le calendrier</a></p>
-  </section>
+    <section class="band needs-js" id="band" aria-label="Le jour" data-calendar-url={calendarUrl}>
+      <div class="column">
+        <button class="step" type="button" id="previous-day">
+          <Arrow direction="previous" /><span class="visually-hidden">Jour précédent</span>
+        </button>
+        <div class="band-day" id="day"></div>
+        <button class="step" type="button" id="next-day">
+          <Arrow direction="next" /><span class="visually-hidden">Jour suivant</span>
+        </button>
+        <p class="band-links">
+          <button class="target" type="button" id="today">Aujourd’hui</button>
+          <a class="target" id="day-link" href={calendarUrl}>Voir dans le calendrier</a>
+        </p>
+        <p class="visually-hidden" role="status" id="status"></p>
+      </div>
+    </section>
+    <section class="promises" aria-labelledby="promises">
+      <div class="column">
+        <h2 id="promises">Ce que l’application promet</h2>
+        <dl>{promises.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+      </div>
+    </section>
+    <section class="column split needs-js" aria-labelledby="feasts" id="feasts-section">
+      <div>
+        <h2 id="feasts">Prochains jours de première classe</h2>
+        <p><a class="target" href={calendarUrl}>Voir tout le calendrier</a></p>
+      </div>
+      <ol class="feasts" id="feasts-list"></ol>
+    </section>
+    <section class="column split" aria-labelledby="questions">
+      <h2 id="questions">Questions</h2>
+      <div class="questions">
+        <details open>
+          <summary>Quand l’application sera-t-elle prête ?</summary>
+          <p>Elle se construit encore, sur Android et sur iPhone. Aucune date n’est annoncée.</p>
+        </details>
+        <details>
+          <summary>Que contiendra-t-elle ?</summary>
+          <dl>{contents.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+        </details>
+        <details>
+          <summary>Faudra-t-il payer ?</summary>
+          <p>Non. Rien ne sera verrouillé, et aucun don ne débloquera quoi que ce soit.</p>
+        </details>
+        <details>
+          <summary>Et si je ne lis pas le latin ?</summary>
+          <p>
+            L’application montrera le latin, le français, ou les deux. Quand une traduction manquera, elle le dira et
+            montrera le latin.
+          </p>
+        </details>
+        <details>
+          <summary>Que veut dire « {OPEN_RUBRICS_LABEL} » ?</summary>
+          <p>
+            Certaines questions de rubriques ne sont pas encore tranchées. Les jours où la réponse changerait le
+            résultat portent cette mention.
+          </p>
+        </details>
+        <details>
+          <summary>Où iront mes notes et mon carnet de confession ?</summary>
+          <p>
+            Ils resteront sur le téléphone. Le carnet sera chiffré à part, et s’effacera en un geste. Le détail est
+            dans la page <a href={privacyUrl}>Confidentialité</a>.
+          </p>
+        </details>
+      </div>
+    </section>
+    <section class="donations" aria-labelledby="donations">
+      <div class="column">
+        <h2 id="donations">Vigilia sera financée par des dons</h2>
+        <p>Les dons ne sont pas encore ouverts. Ils passeront par HelloAsso, dans le navigateur.</p>
+        <p><a class="button" href={donationsUrl}>Lire la page des dons</a></p>
+      </div>
+    </section>
+  </main>
   <CalendarData days={readSiteCalendar()} />
 </Page>
 

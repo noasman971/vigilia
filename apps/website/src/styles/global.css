@@ -1,29 +1,61 @@
 /* Mise en page. Couleurs, polices, tailles et espacements : tokens.css. */
 
-/* Couleur du jour. --c : fond de la lettrine ; --l : sa lettre ; --a : le mot de la couleur */
+/* Couleur du jour sur l'en-tête et le bandeau (calendar/day-color.ts). Jour inconnu : teinte neutre. */
+:root {
+  --day: var(--night);
+}
+:root[data-day='violet'] {
+  --day: var(--day-violet);
+}
+:root[data-day='white'] {
+  --day: var(--day-white);
+}
+:root[data-day='red'] {
+  --day: var(--day-red);
+}
+:root[data-day='green'] {
+  --day: var(--day-green);
+}
+:root[data-day='rose'] {
+  --day: var(--day-rose);
+}
+:root[data-day='black'] {
+  --day: var(--day-black);
+}
+
+/*
+ * Couleur d'un jour dans la page. --c : fond de la lettrine ; --l : sa lettre ; --a : le mot de la couleur ;
+ * --s : la pastille
+ */
 [data-color] {
   --l: var(--paper);
   --a: var(--c);
 }
 [data-color='violet'] {
   --c: var(--violet);
+  --s: var(--day-violet);
 }
 [data-color='red'] {
   --c: var(--red);
+  --s: var(--day-red);
 }
 [data-color='green'] {
   --c: var(--green);
+  --s: var(--day-green);
 }
 [data-color='rose'] {
   --c: var(--rose);
+  --s: var(--day-rose);
 }
 [data-color='white'] {
   --c: var(--white);
+  --s: var(--white);
   --l: var(--on-white);
-  --a: var(--ink);
+  --a: var(--gold);
 }
 [data-color='black'] {
   --c: var(--black);
+  --s: var(--day-black);
   --l: var(--on-black);
   --a: var(--ink);
 }
@@ -40,7 +72,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: var(--text-body) / var(--line-height) var(--serif);
+  font: var(--text-body) / var(--line-height) var(--font-text);
   font-variant-numeric: oldstyle-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -63,7 +95,13 @@ ul {
 h1,
 h2,
 h3 {
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--text-heading);
 }
 a {
   color: inherit;
@@ -74,8 +112,15 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 sup {
   font-size: 0.62em;
@@ -105,7 +150,7 @@ html:not(.js) .needs-js,
   top: var(--space-4);
   background: var(--paper);
   padding: var(--space-2) var(--space-3);
-  z-index: 5;
+  z-index: 6;
 }
 .visually-hidden {
   position: absolute;
@@ -130,27 +175,6 @@ html:not(.js) .needs-js,
   max-width: var(--width-page);
   margin: 0 auto;
   padding-inline: var(--gutter);
-}
-.heading {
-  text-align: center;
-  font-size: var(--text-heading);
-  line-height: 1.15;
-  text-wrap: balance;
-}
-.menu ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--gap-menu);
-}
-.menu a {
-  text-decoration: none;
-  font-size: var(--text-menu);
-}
-.menu a:hover,
-.menu [aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 .diamond {
   display: inline-block;
@@ -196,168 +220,353 @@ html:not(.js) .needs-js,
   font-style: italic;
 }
 
-/* Accueil : page de titre, filet gras et filet maigre */
-.leaf {
-  margin: var(--leaf-margin);
-  border: 3px solid var(--ink);
-  padding: 4px;
+/* Pastille : la vraie couleur, claire ou sombre ; son bord la détache du papier */
+.swatch,
+.band-day .facts b::before {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--s);
+  border: 1px solid var(--soft);
+  forced-color-adjust: none;
 }
-.leaf > div {
-  border: 1px solid var(--ink);
-  padding: var(--leaf-padding);
-}
-.name {
-  text-align: center;
-  font-size: var(--text-name);
-  line-height: 1;
-  letter-spacing: 0.09em;
-  margin-right: -0.09em;
-  text-transform: uppercase;
-  padding-top: 0.12em;
-}
-.subtitle {
-  text-align: center;
-  font-size: var(--text-lead);
-  line-height: 1.35;
-  margin-top: var(--space-1);
-}
-.triptych {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--width-plate) minmax(0, 1fr);
-  gap: 3.25rem;
+.button {
+  display: inline-flex;
   align-items: center;
-  margin-top: var(--space-4);
+  justify-content: center;
+  min-height: var(--button);
+  padding: 0.5rem 1.6rem;
+  border: 1px solid var(--day-ink);
+  background: var(--day-ink);
+  color: var(--day);
+  text-align: center;
+  text-decoration: none;
 }
-.triptych .date {
+
+.arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+/* En-tête, à la couleur du jour */
+.page-header,
+.hero,
+.donations {
+  background: var(--day);
+  color: var(--day-ink);
+  transition: background-color var(--duration);
+}
+.page-header .column {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  min-height: var(--height-header);
+}
+.brand {
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  font-size: var(--text-brand);
+  line-height: 1;
+  text-decoration: none;
+}
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--gap-menu);
+}
+.menu a {
   font-size: var(--text-menu);
-  line-height: 1.35;
-  margin-bottom: var(--space-2);
-  text-wrap: balance;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
 }
-.triptych .day {
-  --initial: var(--initial-home);
+.menu [aria-current] {
+  border-color: currentColor;
 }
-.triptych .title {
-  font-size: var(--text-title-home);
+.menu-button {
+  gap: 0.5rem;
+  font-size: var(--text-menu);
 }
-.triptych .facts {
-  margin-top: var(--space-2);
-  clear: left;
+/* Collé en haut quand il laisse assez de place au texte. En « em » : pas avec un texte très agrandi. */
+@media (min-width: 60em) and (min-height: 40em) {
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  html {
+    scroll-padding-top: calc(var(--height-header) + 1rem);
+  }
 }
-.plate {
-  border: 1px solid var(--ink);
-  padding: 0.5rem;
-  aspect-ratio: 2/3;
+@media (min-width: 44.01rem) {
+  .js .menu-button {
+    display: none;
+  }
+}
+
+/* Accueil : le bandeau */
+.hero .column {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-6);
+  align-items: end;
 }
-.plate svg {
-  opacity: 0.8;
-  width: 100%;
-  height: 100%;
+.hero-text {
+  align-self: center;
+  padding-block: var(--space-section);
+}
+.hero h1 {
+  font-size: var(--text-hero);
+  line-height: 1.05;
+}
+.hero-text p {
+  max-width: var(--width-lead);
+  margin-top: var(--space-4);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+.hero-text .button {
+  font-size: var(--text-body);
+}
+/* L'image se pose sur le bas du bandeau et garde ses proportions */
+.plate {
+  position: relative;
+  padding-top: var(--space-5);
+}
+.rays {
   display: block;
-  grid-area: 1/1;
+  width: 100%;
+  height: auto;
 }
 .plate figcaption {
-  grid-area: 1/1;
-  place-self: center;
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(11rem, 36%);
+  padding-bottom: 4%;
   text-align: center;
-  font-size: var(--text-note);
-  line-height: 1.35;
-  max-width: 9.5rem;
+  font-size: var(--text-caption);
+  line-height: 1.3;
 }
-.introduction p + p {
-  margin-top: var(--space-2);
+
+/* Accueil : la bande du jour */
+.band {
+  padding-block: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
 }
-.contents {
-  max-width: var(--width-table);
-  margin: var(--space-6) auto 0;
-  font-size: var(--text-table);
-  line-height: 1.4;
+.band .column {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  /* Les flèches ne bougent pas quand le titre prend une ligne de plus */
+  align-items: start;
 }
-.contents div {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding-block: 0.6rem;
+.step {
+  display: grid;
+  place-items: center;
+  width: var(--button);
+  height: var(--button);
+  border: 1px solid var(--soft);
+  touch-action: manipulation;
 }
-.contents div::before {
+.band-day {
+  min-height: var(--height-band);
+}
+.band-day .title {
+  font-size: var(--text-band);
+  overflow-wrap: break-word;
+}
+.band-day .date {
+  margin-top: var(--space-1);
+}
+.band-day .facts b {
+  /* La pastille ne se sépare pas de son mot */
+  display: inline-block;
+  font-weight: 400;
+  color: var(--a);
+}
+.band-day .facts b::before {
   content: '';
-  order: 1;
-  flex: 1;
-  min-width: 2rem;
-  border-bottom: 2px dotted var(--rule);
-  transform: translateY(-0.25em);
+  margin-right: 0.4rem;
 }
-.contents dt {
-  flex: none;
-}
-.contents dd {
-  order: 2;
-  text-align: right;
-  color: var(--soft);
+.band-day .open-rubrics {
   font-style: italic;
 }
+.band-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--gap-menu);
+}
+.band-links button {
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.is-out-of-range .step,
+.is-out-of-range .band-links {
+  display: none;
+}
+.is-out-of-range .band-day {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding-bottom: var(--space-2);
+}
+
+/* Accueil : promesses, fêtes, questions, dons */
 .promises {
-  background: var(--night);
-  color: var(--night-ink);
-  text-align: center;
-  border-block: 1px solid var(--rule);
+  background: var(--wash);
 }
 .promises dl {
   display: grid;
-  gap: 2.75rem;
-  max-width: 36rem;
-}
-.promises dt {
-  font-size: var(--text-promise);
-  line-height: 1.1;
-}
-.promises dd {
-  color: var(--night-soft);
-  margin-top: var(--space-1);
-}
-.feasts {
-  max-width: var(--width-table);
-  margin: var(--space-6) auto 0;
-}
-.feasts li {
-  display: grid;
-  grid-template-columns: 1.25rem 9.5rem minmax(0, 1fr);
-  gap: 0 var(--space-3);
-  align-items: baseline;
-  padding-block: 0.9rem;
-  border-top: 1px solid var(--rule);
-}
-.feasts li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-.feasts .title {
-  font-size: var(--text-feast);
-  line-height: 1.25;
-}
-.feasts .facts {
-  grid-column: 3;
-  color: var(--soft);
-}
-.centered {
-  text-align: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-4) var(--space-5);
   margin-top: var(--space-5);
 }
-
-/* En-tête des pages autres que l'accueil */
-.page-header {
-  padding-top: var(--space-3);
+.promises dt {
+  font-family: var(--font-title);
+  font-size: var(--text-item);
+  line-height: 1.25;
 }
-.brand {
-  text-align: center;
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: var(--space-4) var(--gap-columns);
+  align-items: start;
 }
-.brand a {
-  font-size: var(--text-brand);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.split + .split {
+  padding-top: 0;
+}
+.feasts,
+.questions {
+  border-top: 1px solid var(--rule);
+}
+.feasts li,
+.questions details {
+  border-bottom: 1px solid var(--rule);
+}
+.feasts a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-items: baseline;
+  padding-block: 0.85rem;
   text-decoration: none;
-  margin-right: -0.12em;
 }
+.feasts .title {
+  font-family: var(--font-title);
+  font-size: var(--text-item);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.feasts .facts {
+  grid-column: 2;
+  color: var(--soft);
+}
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 0.85rem;
+  font-family: var(--font-title);
+  font-size: var(--text-item);
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary::after {
+  content: '+';
+  /* Signe tu au lecteur d'écran, là où la syntaxe est connue */
+  content: '+' / '';
+  color: var(--rubric);
+}
+.questions [open] summary::after {
+  content: '−';
+  content: '−' / '';
+}
+.questions summary:focus-visible {
+  outline-offset: 0;
+}
+.questions details > :not(summary) {
+  padding-top: var(--space-1);
+  max-width: var(--width-lead);
+  padding-bottom: var(--space-3);
+}
+.questions dt {
+  display: inline;
+}
+.questions dt::after {
+  content: ' : ';
+}
+.questions dd {
+  display: inline;
+  color: var(--soft);
+}
+.donations h2 + p {
+  max-width: var(--width-lead);
+  margin-block: var(--space-3) var(--space-4);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+/* Pied de page */
+.page-footer {
+  background: var(--night);
+  color: var(--night-soft);
+  padding-block: var(--space-6) var(--space-4);
+}
+.page-footer .column {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-5) var(--gap-columns);
+}
+.page-footer h2,
+.page-footer .brand {
+  color: var(--night-ink);
+}
+.page-footer h2 {
+  font-size: var(--text-item);
+}
+.page-footer .brand {
+  margin-bottom: var(--space-2);
+}
+.about-site {
+  max-width: 24rem;
+}
+.page-footer a {
+  text-decoration: none;
+}
+.page-footer [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.page-footer .target {
+  justify-content: start;
+}
+.colophon {
+  grid-column: 1 / -1;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--night-rule);
+  font-size: var(--text-small);
+}
+.colophon span {
+  display: block;
+}
+
 /* Calendrier : le jour choisi */
 .steps {
   display: flex;
@@ -370,11 +579,6 @@ html:not(.js) .needs-js,
 .steps button,
 .month-nav button {
   flex: none;
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
   padding: 0 var(--space-2);
   /* Deux appuis rapides avancent de deux jours, sans agrandir la page. Le zoom à deux doigts reste. */
   touch-action: manipulation;
@@ -382,17 +586,6 @@ html:not(.js) .needs-js,
 .steps .today {
   border-block: 1px solid var(--ink);
   padding: 0 var(--gap-steps);
-}
-button[disabled] {
-  opacity: 0.35;
-  cursor: default;
-}
-.arrow {
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
 }
 .chosen {
   max-width: var(--width-day);
@@ -532,41 +725,28 @@ html:not(.js) .month-block {
   font-size: var(--text-cell-note);
   color: var(--soft);
 }
+/* Calendrier : les explications */
 .about {
   max-width: var(--width-text);
   margin: 0 auto;
 }
-.about .heading {
-  margin-bottom: var(--space-5);
-}
-.about p + p {
+.about p {
   margin-top: var(--space-3);
-}
-.about .drop-cap::first-letter {
-  float: left;
-  font-size: 3.5em;
-  line-height: 0.8;
-  padding: 0.09em 0.1em 0 0;
-}
-
-/* Avec une souris seulement : sur un écran tactile, le fond du survol reste après l'appui */
-@media (hover: hover) {
-  .steps button:hover,
-  .month-nav button:hover,
-  .month a:hover {
-    background: var(--wash);
-  }
 }
 
 /* Pages de texte */
 .text-page {
-  max-width: calc(var(--width-text) + 2 * var(--gutter));
   padding-block: var(--space-6) var(--space-section);
+}
+.text-page > * {
+  max-width: var(--width-text);
 }
 .text-page > * + * {
   margin-top: var(--space-3);
 }
-.text-page > .heading {
+.text-page > h1 {
+  font-size: var(--text-page-title);
+  line-height: 1.05;
   margin-bottom: var(--space-5);
 }
 .text-page > h2 {
@@ -582,7 +762,6 @@ html:not(.js) .month-block {
 .draft {
   border: 3px double var(--ink);
   padding: var(--space-2) var(--space-3);
-  text-align: center;
 }
 .principles {
   list-style: disc;
@@ -609,9 +788,9 @@ html:not(.js) .month-block {
 }
 .to-provide {
   display: inline-block;
-  background: var(--wash);
+  border: 1px dashed currentColor;
+  color: var(--rubric);
   padding-inline: 0.5em;
-  font-style: italic;
 }
 .commit {
   overflow-wrap: anywhere;
@@ -626,30 +805,31 @@ html:not(.js) .month-block {
   margin-top: var(--space-2);
 }
 
-footer {
-  text-align: center;
-  padding: var(--space-6) var(--gutter) 4rem;
-  border-top: 1px solid var(--rule);
-}
-.colophon {
-  margin: var(--space-4) auto 0;
-  color: var(--soft);
-  line-height: 1.5;
-}
-.colophon span {
-  display: block;
+/* Avec une souris seulement : sur un écran tactile, le fond du survol reste après l'appui */
+@media (hover: hover) {
+  .menu a:hover {
+    border-color: currentColor;
+  }
+  .page-footer a:hover,
+  .feasts a:hover .title,
+  .questions summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  .button:hover {
+    background: var(--day);
+    color: var(--day-ink);
+  }
+  .step:not([disabled]):hover,
+  .steps button:hover,
+  .month-nav button:hover,
+  .month a:hover {
+    background: var(--wash);
+  }
 }
 
 @media (max-width: 64rem) {
-  .triptych {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2.5rem var(--space-6);
-  }
-  .triptych .today {
-    grid-column: 1/-1;
-    justify-self: center;
-    max-width: 34rem;
-  }
   .month {
     display: block;
     padding: 0;
@@ -693,34 +873,50 @@ footer {
 }
 
 @media (max-width: 44rem) {
-  .triptych {
-    display: block;
+  .hero .column,
+  .split,
+  .page-footer .column {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .triptych .date,
-  .introduction {
-    text-align: center;
+  /* Menu replié : une ligne entière sous le nom quand il s'ouvre */
+  .menu {
+    flex-basis: 100%;
   }
-  .plate {
-    max-width: 19rem;
-    margin: 2.5rem auto;
-  }
-  .contents div {
-    flex-wrap: wrap;
-    gap: 0 0.5rem;
-  }
-  .contents div::before {
+  .js .menu-button[aria-expanded='false'] + .menu {
     display: none;
   }
-  .contents dd {
-    flex-basis: 100%;
-    text-align: left;
+  .js .menu ul {
+    display: block;
+    padding-bottom: var(--space-2);
   }
-  .feasts li {
-    grid-template-columns: 1.1rem minmax(0, 1fr);
+  .js .menu li {
+    border-top: 1px solid currentColor;
   }
-  .feasts .title,
-  .feasts .facts {
-    grid-column: 2;
+  .js .menu a {
+    display: flex;
+    justify-content: start;
+    border: 0;
+  }
+  .js .menu [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .hero .column {
+    gap: 0;
+  }
+  .hero-text {
+    padding-block: var(--space-5) 0;
+  }
+  .hero-text .button {
+    width: 100%;
+  }
+  .band .column {
+    gap: 0 var(--space-1);
+  }
+  .step {
+    /* En pixels : la flèche ne prend pas plus de place quand le texte grandit */
+    width: 44px;
+    height: 44px;
   }
   .chosen {
     margin-top: var(--space-4);

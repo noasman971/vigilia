@@ -2,7 +2,6 @@
 import Arrow from '../components/Arrow.astro';
 import CalendarData from '../components/CalendarData.astro';
 import Month from '../components/Month.astro';
-import PageHeader from '../components/PageHeader.astro';
 import Page from '../layouts/Page.astro';
 import { readSiteCalendar } from '../build/read-calendar.ts';
 import { groupByMonth } from '../calendar/calendar-day.ts';
@@ -16,7 +15,6 @@ const days = readSiteCalendar();
   description="Calendrier liturgique selon les livres de 1962 : le jour, sa classe et sa couleur, mois par mois."
   current="calendrier/"
 >
-  <PageHeader current="calendrier/" />
   <main id="contenu" class="column">
     <h1 class="visually-hidden">Calendrier</h1>
     <div class="needs-js">
@@ -47,8 +45,8 @@ const days = readSiteCalendar();
     </div>
     {groupByMonth(days).map((month) => <Month month={month} />)}
     <section class="about" id="rubriques" aria-labelledby="about">
-      <h2 class="heading" id="about">Ce que montre ce calendrier</h2>
-      <p class="drop-cap">
+      <h2 id="about">Ce que montre ce calendrier</h2>
+      <p>
         Il est calculé par le moteur de Vigilia, selon les livres de 1962. La couleur est celle de l’office du jour.
         Les titres sont en latin, tels que la source les donne.
       </p>
