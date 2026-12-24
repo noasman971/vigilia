@@ -204,9 +204,13 @@ export type FifthVespersPsalm = {
 /** Antiennes des petites heures. `none` : « Minores sine Antiphona ». `lauds` : « Antiphonas horas ». */
 export type MinorHourAntiphons = 'season' | 'lauds' | 'none';
 
-/** Mots de la [Rule] sur les parties omises (« Omit … », « Omit ad Matutinum … »). */
+/**
+ * Mots de la [Rule] sur les parties omises (« Omit … », « Omit ad Matutinum … »). DO les compare au premier mot
+ * du titre d'une partie, sans la casse et par le début seulement : « Conclusion » omet `#Conclusio`. Lire par
+ * `omitsSection` (`office-rule.ts`), jamais par une égalité.
+ */
 export type RuleOmission = {
-  /** Mot de DO, tel que la règle le donne (`Incipit`, `Hymnus`, `Preces`). */
+  /** Mot de DO, tel que la règle le donne (`Incipit`, `Hymnus`, `Preces`, `Conclusion`). */
   readonly section: string;
   /** Vrai : à Matines seulement (Épiphanie). */
   readonly isMatinsOnly: boolean;
@@ -218,26 +222,23 @@ export type RuleOmission = {
  */
 export type ChapterReplacement = 'never' | 'all-hours' | 'lauds' | 'lauds-and-vespers';
 
-/** Leçons prises dans un autre commun (« in 2 Nocturno Lectiones ex Commune/C6 in 3 loco »). */
+/** Leçons d'un nocturne prises à un commun (« in 3 Nocturno Lectiones ex Commune in 2 loco » ; `sm` l. 968-985). */
 export type NocturnLessonsSource = {
   readonly nocturn: 1 | 2 | 3;
-  /** Commun nommé, tel que la règle le donne. */
-  readonly commune: string;
-  /** Rang de la série dans ce commun, ou `null`. */
+  /** `null` : le commun du jour (« ex Commune »). Sinon le commun nommé, tel que la règle le donne (`C8`). */
+  readonly commune: string | null;
+  /**
+   * Série demandée : `2` donne la section `[Lectio7 in 2 loco]`. `null` : la section simple (`[Lectio7]`), que
+   * DO lit aussi pour « in 1 loco ».
+   */
   readonly place: number | null;
 };
 
 /**
- * D'où vient la première leçon quand la règle le dit (« Lectio1 tempora », « Lectio1 TempNat »…). `null`
- * dans `MatinsRule` : la règle n'en dit rien.
+ * D'où viennent les leçons du Ier nocturne quand la règle le dit : « Lectio1 tempora », « Lectio1 TempNat »,
+ * « Lectio1 OctNat » (`sm` l. 818, 822). `null` dans `MatinsRule` : la règle n'en dit rien.
  */
-export type FirstLessonRule =
-  | 'tempora'
-  | 'christmas-season'
-  | 'christmas-octave'
-  | 'lent-only'
-  | 'ember-days-only'
-  | 'occurring-scripture';
+export type FirstLessonRule = 'tempora' | 'christmas-season' | 'christmas-octave';
 
 /** Ce que la [Rule] dit de Matines. */
 export type MatinsRule = {
@@ -260,6 +261,17 @@ export type MatinsRule = {
   /** « Limit Benedictio » : ni absolution, ni bénédictions, ni « Tu autem » (triduum, défunts). */
   readonly hasNoBlessings: boolean;
   readonly firstLesson: FirstLessonRule | null;
+  /**
+   * « Lectio1 Quad », « Lectio1 QT » : les leçons propres du Ier nocturne, et la ligne « in 1 Nocturno … loco », ne
+   * valent qu'en Carême ou aux Quatre-Temps. Hors de là, DO les ôte et cherche plus loin (Écriture courante). Lu à
+   * part de `firstLesson`, comme dans DO (`sm` l. 916-924).
+   */
+  readonly firstNocturnOnlyIn: 'lent' | 'ember-days' | null;
+  /**
+   * « scriptura1960 » : Écriture courante, et ses répons, malgré des leçons propres. Lu à trois endroits (`sm`
+   * l. 869, 1353, 1954), donc à part de `firstLesson`, qui l'emporte pour les leçons (`sm` l. 818-869).
+   */
+  readonly usesOccurringScripture: boolean;
   readonly lessonsFromCommune: readonly NocturnLessonsSource[];
   /**
    * « Special Lectio 3 » : leçon du mois, à la place de la leçon de ce numéro (samedi de la Vierge) ; `null` :
@@ -276,7 +288,10 @@ export type MatinsRule = {
 export type OrationRule = {
   /** « Oratio Dominica » : oraison du dimanche qui précède. */
   readonly hasSundayCollect: boolean;
-  /** « Infra octavam Epiphaniæ Domini ». */
+  /**
+   * « Infra octavam Epiphaniæ Domini » : après le dimanche, vaut « Oratio Dominica » (`or` l. 49). Dans la règle de
+   * l'office concurrent, change aussi la clé de sa mémoire (`or` l. 386).
+   */
   readonly isWithinEpiphanyOctave: boolean;
   /** « Sub unica conc » : l'oraison jointe sous une seule conclusion (CR n. 110a, à vérifier). */
   readonly hasSingleConclusion: boolean;
@@ -328,14 +343,22 @@ export type OfficeRule = {
   readonly hasOnlyAveAtOpening: boolean;
   /** « Special Conclusio » : la section `[Conclusio]` remplace la fin de l'heure. */
   readonly hasSpecialConclusion: boolean;
-  /** « Preces feriales ». */
+  /** « ex C9 » : pas de « Pretiósa » après le martyrologe (`sp` l. 302). */
+  readonly omitsPretiosa: boolean;
+  /**
+   * La règle nomme un commun de confesseurs (`C4…`, `C5…`) : à Matines et à Vêpres, DO lit en 1960 la section
+   * `[Hymnus1 …]`, où le vers de l'hymne est changé, « mtv » ou non (`checkmtv`, `sp` l. 535-540 ; `hy` l. 72,
+   * `sm` l. 158). Lu dans la règle de l'office seule.
+   */
+  readonly usesConfessorHymn: boolean;
+  /** « Preces feriales ». Faux si la règle les omet (« Omit … Preces ») : DO le regarde d'abord (`pc` l. 17, 27). */
   readonly allowsFerialPreces: boolean;
-  /** « Laudes Litania ». */
+  /** « Laudes Litania ». Dans la règle d'un saint, DO l'oublie hors du 25 du mois (`sp` l. 351). */
   readonly hasLitanyAtLauds: boolean;
   /**
-   * « Doxology=Nat » : temps du verset du répons bref de Prime, ou `null`. La règle propose seulement : en 1960,
-   * DO écarte `Corp` et `Heart`, impose `Adv` en décembre, et préfère toujours `[Versum Prima]`
-   * (`docs/office.md`, section 9).
+   * « Doxology=Nat » : temps du verset du répons bref de Prime (`Nat`, `Epi`, `Pasch`, `Asc`, `Corp`, `Heart` ;
+   * `pp` l. 118), ou `null`. La règle propose seulement : en 1960, DO écarte `Corp` et `Heart`, impose `Adv` en
+   * décembre, et préfère toujours `[Versum Prima]` (`docs/office.md`, section 9).
    */
   readonly doxology: string | null;
   readonly matins: MatinsRule;
