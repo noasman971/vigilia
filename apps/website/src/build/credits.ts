@@ -1,5 +1,6 @@
 // Source des textes latins, lue dans les fichiers du dépôt : la page des crédits ne peut pas s'en écarter.
 import latinSource from '../../../../content/sources/do-latin.json' with { type: 'json' };
+import { SOURCE_CODE_URL } from '../views/html.ts';
 import pinnedCopy from '../../../../packages/content-builder/divinum-officium.json' with { type: 'json' };
 
 /** Divinum Officium, d'après sa fiche de droits et le commit épinglé. */
@@ -16,3 +17,6 @@ export const DIVINUM_OFFICIUM_NOTICE = [
   'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.',
   'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.',
 ] as const;
+
+/** Adresse d'un fichier du dépôt, sur la branche `main`. */
+export const buildSourceFileUrl = (file: string): string => `${SOURCE_CODE_URL}/blob/main/${file}`;

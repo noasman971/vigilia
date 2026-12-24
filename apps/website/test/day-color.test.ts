@@ -1,26 +1,17 @@
 // Script qui pose la couleur du jour avant l'affichage : exécuté ici avec une page et une horloge d'essai.
 import { runInNewContext } from 'node:vm';
-import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import { describe, expect, it } from 'vitest';
-import { buildDayColorScript } from '../src/calendar/day-color.ts';
-import type { CalendarDay } from '../src/calendar/calendar-day.ts';
+import { buildDayColorScript } from '../src/content/day-color.ts';
+import type { CalendarDay } from '../src/content/calendar-day.ts';
+import { makeDay } from './support.ts';
 
-const makeDay = (date: string, color: LiturgicalColor): CalendarDay => ({
-  date,
-  weekday: 0,
-  title: 'Titulus exempli',
-  classNumber: 1,
-  color,
-  permittedColor: null,
-  hasOpenRubrics: false,
-});
 const DAYS = [
-  makeDay('2027-02-27', 'violet'),
-  makeDay('2027-02-28', 'white'),
-  makeDay('2027-03-01', 'red'),
-  makeDay('2027-03-02', 'green'),
-  makeDay('2027-03-03', 'rose'),
-  makeDay('2027-03-04', 'black'),
+  makeDay('2027-02-27', { color: 'violet' }),
+  makeDay('2027-02-28', { color: 'white' }),
+  makeDay('2027-03-01', { color: 'red' }),
+  makeDay('2027-03-02', { color: 'green' }),
+  makeDay('2027-03-03', { color: 'rose' }),
+  makeDay('2027-03-04', { color: 'black' }),
 ];
 
 function runScript(clock: Date, hash = '', days: readonly CalendarDay[] = DAYS): string | undefined {

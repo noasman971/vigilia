@@ -2,35 +2,20 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatLocalDate,
-  groupByMonth,
+  getWeekday,
+  listMonths,
   selectUpcomingFirstClass,
-  type CalendarDay,
-} from '../src/calendar/calendar-day.ts';
+} from '../src/content/calendar-day.ts';
 import {
   capitalize,
   describeClass,
   describeColor,
+  describeDate,
   describeFullDate,
-  describeFullDateAsTitle,
   describeLimits,
   describeMonth,
-  toPlainText,
-} from '../src/calendar/wording.ts';
-
-const EXAMPLE: CalendarDay = {
-  date: '2027-01-01',
-  weekday: 5,
-  title: 'Titulus exempli',
-  classNumber: 1,
-  color: 'white',
-  permittedColor: null,
-  hasOpenRubrics: false,
-};
-const makeDay = (date: string, change: Partial<CalendarDay> = {}): CalendarDay => ({
-  ...EXAMPLE,
-  date,
-  ...change,
-});
+} from '../src/content/wording.ts';
+import { makeDay } from './support.ts';
 
 describe('jours du calendrier', () => {
   const days = [
@@ -40,11 +25,13 @@ describe('jours du calendrier', () => {
     makeDay('2027-01-02'),
   ];
 
-  it('range les jours par mois, dans leur ordre', () => {
-    expect(groupByMonth(days).map((month) => [month.key, month.days.length])).toEqual([
-      ['2026-12', 2],
-      ['2027-01', 2],
-    ]);
+  it('range les mois dans leur ordre', () => {
+    expect(listMonths(days)).toEqual(['2026-12', '2027-01']);
+  });
+
+  it('connaît le jour de la semaine', () => {
+    expect(getWeekday('2027-01-03')).toBe(0);
+    expect(getWeekday('2028-02-29')).toBe(2);
   });
 
   it('donne les prochains jours de première classe, sans celui d’aujourd’hui', () => {
@@ -62,26 +49,22 @@ describe('jours du calendrier', () => {
 });
 
 describe('mots français', () => {
-  it('écrit la date, avec « 1er » pour le premier jour du mois', () => {
-    expect(describeFullDate(EXAMPLE)).toEqual(['vendredi ', '1', { superscript: 'er' }, ' janvier', ' 2027']);
-    expect(toPlainText(describeFullDate(makeDay('2027-08-02', { weekday: 1 })))).toBe('lundi 2 août 2027');
-    expect(toPlainText(describeFullDateAsTitle(EXAMPLE))).toBe('Vendredi 1er janvier 2027');
+  it('écrit la date, avec « 1ᵉʳ » pour le premier jour du mois', () => {
+    expect(describeFullDate('2027-01-01')).toBe('vendredi 1ᵉʳ janvier 2027');
+    expect(describeDate('2027-08-02')).toBe('lundi 2 août');
     expect(describeMonth('2026-12')).toBe('Décembre 2026');
     expect(capitalize('été')).toBe('Été');
   });
 
   it('écrit la classe et la couleur', () => {
-    expect(toPlainText(describeClass(1))).toBe('1re classe');
-    expect(toPlainText(describeClass(4))).toBe('4e classe');
-    expect(describeColor(EXAMPLE)).toBe('blanc');
-    expect(describeColor(makeDay('2026-12-13', { color: 'violet', permittedColor: 'rose' }))).toBe(
-      'violet ou rose',
-    );
+    expect(describeClass(1)).toBe('première classe');
+    expect(describeClass(4)).toBe('quatrième classe');
+    expect(describeColor('white')).toBe('blanc');
   });
 
   it('dit les bornes du calendrier quand le jour n’y est pas', () => {
     expect(describeLimits([makeDay('2026-12-01'), makeDay('2027-12-31')])).toBe(
-      'Ce calendrier va du 1er décembre 2026 au 31 décembre 2027. Il doit être mis à jour pour afficher ce jour.',
+      'Ce calendrier va du mardi 1ᵉʳ décembre 2026 au vendredi 31 décembre 2027. Il doit être mis à jour pour afficher ce jour.',
     );
     expect(describeLimits([])).toBe('Ce calendrier est vide. Il doit être mis à jour.');
   });

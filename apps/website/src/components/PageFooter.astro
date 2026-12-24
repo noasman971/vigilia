@@ -1,34 +1,58 @@
 ---
-// Pied de chaque page : les menus, et ce que le site ne fait pas.
-import PageLinks from './PageLinks.astro';
-import { INFORMATION_PAGES, MAIN_PAGES, SOURCE_CODE_URL, type PagePath } from '../build/links.ts';
+// Pied de page : les liens du site, en trois groupes.
+import { hasPage, linkTo, type PageName, type SiteContent } from '../content/site-content.ts';
+import { SOURCE_CODE_URL } from '../views/html.ts';
 
 interface Props {
-  current: PagePath | null;
+  content: SiteContent;
+  isHidden: boolean;
 }
-const { current } = Astro.props;
+const { content, isHidden } = Astro.props;
+const GROUPS: readonly (readonly [string, readonly (readonly [PageName, string])[]])[] = [
+  [
+    'Prier',
+    [
+      ['messe', 'Messe du jour'],
+      ['missel', 'Ordinaire de la messe'],
+      ['calendrier', 'Calendrier'],
+      ['prieres', 'Prières et chapelets'],
+    ],
+  ],
+  [
+    'Le projet',
+    [
+      ['application', 'L’application'],
+      ['dons', 'Soutenir Vigilia'],
+    ],
+  ],
+  [
+    'Informations',
+    [
+      ['confidentialite', 'Confidentialité'],
+      ['credits', 'Crédits et licences'],
+      ['mentions-legales', 'Mentions légales'],
+    ],
+  ],
+];
 ---
 
-<footer class="page-footer">
-  <div class="column">
-    <div class="about-site">
-      <p class="brand">Vigilia</p>
-      <p>Application de prière selon les livres liturgiques de 1962.</p>
-    </div>
-    <nav aria-labelledby="footer-site">
-      <h2 id="footer-site">Le site</h2>
-      <ul><PageLinks pages={MAIN_PAGES} current={current} /></ul>
-    </nav>
-    <nav aria-labelledby="footer-information">
-      <h2 id="footer-information">Informations</h2>
-      <ul>
-        <PageLinks pages={INFORMATION_PAGES} current={current} />
-        <li><a class="target" href={SOURCE_CODE_URL}>Code source</a></li>
-      </ul>
-    </nav>
-    <p class="colophon">
-      <span>Ce site n’a ni traceur ni cookie, et n’appelle aucun service extérieur.</span>
-      <span>Vigilia est un nom provisoire.</span>
-    </p>
+<footer hidden={isHidden}>
+  <div>
+    <p class="nom">Vigilia</p>
+    <p>Application de prière selon les livres liturgiques de 1962. Gratuite, sans publicité, sans compte.</p>
   </div>
+  {
+    GROUPS.map(([title, links]) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        {links
+          .filter(([name]) => hasPage(content, name))
+          .map(([name, label]) => (
+            <a href={linkTo(content, name)}>{label}</a>
+          ))}
+        {title === 'Le projet' && <a href={SOURCE_CODE_URL}>Code source</a>}
+      </nav>
+    ))
+  }
+  <p class="fin">Maquette du 24 décembre 2026. Textes, traductions et gravures à valider avant la mise en ligne.</p>
 </footer>

@@ -1,171 +1,50 @@
-/*
- * Apparence du site : couleurs, polices, tailles et espacements. Tout est ici, et seulement ici.
- * Changer de style : changer ces valeurs. La mise en page est dans global.css.
- * test/colors.test.ts vérifie les contrastes : 4,5:1 au moins pour le texte.
- */
+/* Couleurs du site, en clair et en sombre, et couleur du jour. Reprises de la maquette. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --bg: light-dark(#f6efe0, #16110d);
+  --ink: light-dark(#1c1613, #efe5d1);
+  --soft: light-dark(#62584a, #b3a68e);
+  --line: light-dark(#cdc2aa, #443a2e);
+  --pan: light-dark(#ece3cf, #221b15);
+  --red: light-dark(#9b1116, #ef8c80);
+  /* Texte clair sur la couleur du jour, et fond des parties toujours sombres. */
+  --iv: #f6efe0;
+  --night: #1c1613;
 
-  /* Papier et encre */
-  --paper: #f5eee0;
-  --ink: #1d1713;
-  --soft: #5e5446;
-  --rule: #cfc4ad;
-  --wash: #eae1cd;
-  --rubric: #951319;
-  --night: #1b1612;
-  --night-ink: #f5eee0;
-  --night-soft: #c5b9a2;
-  --night-rule: #4b4136;
+  /* Couleurs liturgiques. Le blanc est rendu par de l'or. */
+  --day-violet: #561c70;
+  --day-white: #7a6022;
+  --day-red: #9b1116;
+  --day-green: #24513a;
+  --day-rose: #a04a6c;
+  --day-black: #4a4038;
 
-  /* Fond de l'en-tête et du bandeau, à la couleur du jour. Le blanc est rendu par de l'or, le noir est éclairci. */
-  --day-ink: #f5eee0;
-  --day-violet: #571d72;
-  --day-white: #765f20;
-  --day-red: #971219;
-  --day-green: #24523a;
-  --day-rose: #9a4667;
-  --day-black: #494038;
-
-  /* Mot de la couleur et lettrine, sur le papier */
-  --violet: #571d72;
-  --gold: #765f20;
-  --red: #971219;
-  --green: #24523a;
-  --rose: #9a4667;
-  --white: #fffefb;
-  --on-white: #1d1713;
-  --black: #0a0908;
-  --on-black: #f5eee0;
-
-  /* Polices : celles du système, aucun fichier. Titres et texte sont séparés pour en recevoir deux un jour. */
-  --font-title:
-    'Hoefler Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Garamond, 'Noto Serif',
-    Georgia, serif;
-  --font-text:
-    'Hoefler Text', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Garamond, 'Noto Serif',
-    Georgia, serif;
-  --title-weight: 400;
-  --line-height: 1.55;
-
-  /* Tailles du texte */
-  --text-tiny: 0.9375rem;
-  --text-small: 1rem;
-  /* Légende dans les rayons : elle suit la largeur du dessin */
-  --text-caption: min(1rem, 3.8vw);
-  --text-note: 1.0625rem;
-  --text-body: 1.1875rem;
-  --text-menu: 1.1875rem;
-  --text-lead: 1.375rem;
-  --text-item: 1.5rem;
-  --text-facts: 1.375rem;
-  --text-date: 1.5rem;
-  --text-brand: 1.9375rem;
-  --text-hero: clamp(2.5rem, 1.2rem + 4.2vw, 4.25rem);
-  --text-page-title: clamp(2.375rem, 1.4rem + 3.2vw, 3.75rem);
-  --text-heading: clamp(1.9375rem, 1.4rem + 1.8vw, 2.75rem);
-  --text-subheading: 1.75rem;
-  --text-band: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
-  --text-month: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
-  --text-title-day: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
-  --initial-day: 8.5rem;
-
-  /* Cases du mois */
-  --text-cell-number: 1.5rem;
-  --text-cell-first: 1.25rem;
-  --text-cell-second: 1.125rem;
-  --text-cell-other: 1rem;
-  --text-cell-note: 0.9375rem;
-
-  /* Espacements */
-  --space-1: 0.35rem;
-  --space-2: 0.75rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-section: 5.5rem;
-  --space-month: 4.5rem;
-  --gap-menu: 2rem;
-  --gap-steps: 1.25rem;
-  --gap-columns: 5rem;
-  --gutter: 2rem;
-
-  /* Largeurs */
-  --width-page: 77.5rem;
-  --width-day: 46rem;
-  --width-text: 44rem;
-  --width-lead: 34rem;
-  --height-header: 4.5rem;
-  --height-band: 7.25rem;
-  /* Cible tactile : 44 px au moins */
-  --target: 2.75rem;
-  --button: 3.25rem;
-
-  /* Durée du changement de couleur ; aucune si l'appareil demande moins de mouvement */
-  --duration: 0.4s;
+  /* Le jour montré : fond (--day), et mots de cette couleur (--mot). */
+  --day: var(--day-violet);
+  --mot: light-dark(var(--day-violet), #c9a6e0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #17120e;
-    --ink: #ede3d0;
-    --soft: #b5a992;
-    --rule: #473d31;
-    --wash: #241d16;
-    --rubric: #ee8e83;
-    --night: #0d0a07;
-    --night-rule: #3b3228;
-    --violet: #c7a4de;
-    --gold: #d9c083;
-    --red: #ee8e83;
-    --green: #9ac8a9;
-    --rose: #e6a8be;
-  }
+:root[data-day='white'] {
+  --day: var(--day-white);
+  --mot: light-dark(var(--day-white), #dcc383);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --duration: 0s;
-  }
+:root[data-day='red'] {
+  --day: var(--day-red);
+  --mot: light-dark(var(--day-red), #ef8c80);
 }
 
-/* Tablette : le mois devient une liste */
-@media (max-width: 64rem) {
-  :root {
-    --gap-columns: 3rem;
-    --text-cell-number: 1.375rem;
-    --text-cell-first: 1.5rem;
-    --text-cell-second: 1.3125rem;
-    --text-cell-other: 1.1875rem;
-    --text-cell-note: 1.0625rem;
-  }
+:root[data-day='green'] {
+  --day: var(--day-green);
+  --mot: light-dark(var(--day-green), #9ccbab);
 }
 
-/* Téléphone. « min(…, vw) » : un titre ne dépasse pas l'écran quand le texte est agrandi. */
-@media (max-width: 44rem) {
-  :root {
-    --text-body: 1.125rem;
-    --text-lead: 1.25rem;
-    --text-item: min(1.375rem, 11.5vw);
-    --text-facts: 1.25rem;
-    --text-date: 1.25rem;
-    --text-brand: min(1.875rem, 10vw);
-    --text-hero: min(2.5rem, 11.5vw);
-    --text-page-title: min(2.375rem, 10.5vw);
-    --text-heading: min(1.9375rem, 12vw);
-    --text-subheading: min(1.5rem, 11.5vw);
-    --text-band: min(1.5rem, 9vw);
-    --text-month: min(1.875rem, 9vw);
-    --text-title-day: min(2rem, 10vw);
-    --initial-day: min(5.6rem, 24vw);
-    --space-section: 3.75rem;
-    --space-month: 3rem;
-    --gap-steps: 0.5rem;
-    --gap-columns: 1.75rem;
-    --gutter: 1.25rem;
-    --height-header: 4rem;
-    --height-band: 9.25rem;
-  }
+:root[data-day='rose'] {
+  --day: var(--day-rose);
+  --mot: light-dark(var(--day-rose), #e8a9c0);
+}
+
+:root[data-day='black'] {
+  --day: var(--day-black);
+  --mot: light-dark(var(--day-black), #d8d0c0);
 }

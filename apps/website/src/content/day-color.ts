@@ -1,6 +1,6 @@
 /**
- * Couleur du jour sur l'en-tête et le bandeau. Un petit script la pose avant le premier affichage : la page
- * n'apparaît jamais dans une autre couleur. Sans JavaScript, l'en-tête garde une teinte neutre.
+ * Couleur du jour. Un petit script la pose avant le premier affichage : la page n'apparaît jamais dans une
+ * autre couleur. Sans JavaScript, l'en-tête reste violet.
  */
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import type { CalendarDay } from './calendar-day.ts';

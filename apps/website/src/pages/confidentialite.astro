@@ -41,11 +41,11 @@ const plannedData = [
 <TextPage
   title="Confidentialité"
   description="Ce que le site et l’application Vigilia font des données personnelles."
-  current="confidentialite/"
+  page="confidentialite"
   isLegalDraft
 >
   <p>La pratique religieuse est une donnée sensible (RGPD, article 9). D’où les principes de Vigilia :</p>
-  <ul class="principles">
+  <ul>
     <li>aucun compte, aucun serveur, aucune statistique d’usage, aucun traceur ;</li>
     <li>tout ce qui sert à prier marche hors ligne ;</li>
     <li>aucune donnée personnelle ne quitte le téléphone, sauf si l’utilisateur l’exporte lui-même.</li>
@@ -55,14 +55,14 @@ const plannedData = [
     Le site n’a ni compte, ni cookie, ni traceur, et n’appelle aucun service extérieur. Pour montrer le jour, il lit
     la date de l’appareil. Cette date n’est ni envoyée ni gardée.
   </p>
-  <dl class="ledger">
+  <dl>
     <div><dt>Hébergeur, et ce qu’il enregistre à chaque visite</dt><dd><ToProvide /></dd></div>
   </dl>
   <h2>L’application aujourd’hui</h2>
   <p>L’application est en construction. Elle ne garde rien et n’envoie rien.</p>
   <h2>Ce que l’application gardera</h2>
   <p>Rien de cette liste n’existe encore. Chaque point sera vérifié sur un vrai téléphone.</p>
-  <dl class="ledger">
+  <dl>
     {
       plannedData.map(([name, ...details]) => (
         <div>
@@ -78,7 +78,7 @@ const plannedData = [
     dons passeront par un lien HelloAsso, ouvert dans le navigateur.
   </p>
   <h2>Contact et droits</h2>
-  <dl class="ledger">
+  <dl>
     <div><dt>Responsable des données</dt><dd><ToProvide /></dd></div>
     <div><dt>Adresse de contact</dt><dd><ToProvide /></dd></div>
     <div><dt>Droits des personnes et recours</dt><dd><ToProvide /></dd></div>

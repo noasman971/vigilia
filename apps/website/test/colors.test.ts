@@ -4,14 +4,23 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const TOKENS = readFileSync(fileURLToPath(new URL('../src/styles/tokens.css', import.meta.url)), 'utf8');
-const [LIGHT_BLOCK = '', DARK_BLOCK = ''] = TOKENS.split('@media (prefers-color-scheme: dark)');
 
-const readColors = (css: string): Record<string, string> =>
-  Object.fromEntries(
-    [...css.matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map(([, name, value]) => [name, value]),
-  );
-const LIGHT = readColors(LIGHT_BLOCK);
-const THEMES = { clair: LIGHT, sombre: { ...LIGHT, ...readColors(DARK_BLOCK.split('@media')[0] ?? '') } };
+/** Valeur de chaque couleur, dans un thème : `light-dark(claire, sombre)`, ou la même dans les deux. */
+function readColors(index: 0 | 1): Record<string, string> {
+  const colors: Record<string, string> = {};
+  for (const [, selector = '', block = ''] of TOKENS.matchAll(/(:root[^{]*)\{([^}]*)\}/g)) {
+    const day = /data-day='(\w+)'/.exec(selector)?.[1] ?? 'violet';
+    for (const [, name = '', value = ''] of block.matchAll(/--([\w-]+): ([^;]+);/g)) {
+      const pair = /^light-dark\((.+), (.+)\)$/.exec(value);
+      const color = pair?.[index + 1] ?? value;
+      const known = /^var\(--([\w-]+)\)$/.exec(color)?.[1];
+      colors[name === 'mot' ? `mot-${day}` : name] = known === undefined ? color : (colors[known] ?? '');
+    }
+  }
+  return colors;
+}
+const THEMES = { clair: readColors(0), sombre: readColors(1) };
+const DAY_COLORS = ['violet', 'white', 'red', 'green', 'rose', 'black'];
 
 /** Luminance relative d'une couleur (WCAG 2.2). */
 function computeLuminance(color: string): number {
@@ -29,10 +38,14 @@ function computeContrast(first: string, second: string): number {
 
 /** Texte et fond, par leurs noms dans tokens.css. */
 const TEXT_PAIRS = [
-  ...['violet', 'white', 'red', 'green', 'rose', 'black'].map((color) => ['day-ink', `day-${color}`]),
-  ...['ink', 'soft', 'rubric', 'violet', 'gold', 'red', 'green', 'rose'].map((color) => [color, 'paper']),
-  ...['ink', 'soft'].map((color) => [color, 'wash']),
-  ...['night-ink', 'night-soft', 'day-ink'].map((color) => [color, 'night']),
+  ...DAY_COLORS.map((color) => ['iv', `day-${color}`]),
+  ...DAY_COLORS.map((color) => [`mot-${color}`, 'bg']),
+  ...['ink', 'soft', 'red'].flatMap((color) => [
+    [color, 'bg'],
+    [color, 'pan'],
+  ]),
+  ['bg', 'ink'],
+  ['iv', 'night'],
 ] as [string, string][];
 
 describe.each(Object.entries(THEMES))('contraste du thème %s', (_theme, colors) => {

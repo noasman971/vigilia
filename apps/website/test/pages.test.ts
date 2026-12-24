@@ -2,34 +2,20 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { DIVINUM_OFFICIUM_NOTICE } from '../src/build/credits.ts';
-import {
-  buildPageUrl,
-  buildSourceFileUrl,
-  HEADER_PAGES,
-  INFORMATION_PAGES,
-  MAIN_PAGES,
-} from '../src/build/links.ts';
+import { buildSourceFileUrl, DIVINUM_OFFICIUM_NOTICE } from '../src/build/credits.ts';
+import { linkTo } from '../src/content/site-content.ts';
+import { renderDonations } from '../src/views/donations.ts';
+import { makeContent } from './support.ts';
 
 const PAGES = fileURLToPath(new URL('../src/pages/', import.meta.url));
 const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
 const readPage = (name: string): string => readFileSync(PAGES + name, 'utf8');
 
-describe('menus', () => {
-  it('mènent à toutes les pages du site, sauf « Page introuvable »', () => {
-    const linked = [...MAIN_PAGES, ...INFORMATION_PAGES].map(
-      ({ path }) => `${path.slice(0, -1) || 'index'}.astro`,
-    );
-    expect([...linked, '404.astro'].toSorted()).toEqual(readdirSync(PAGES).toSorted());
-  });
-
-  it('ne répètent pas l’accueil dans l’en-tête : le nom du site y mène', () => {
-    expect(HEADER_PAGES.map(({ path }) => path)).toEqual(['calendrier/', 'dons/']);
-  });
-
+describe('adresses', () => {
   it('gardent le sous-dossier où le site est servi', () => {
-    expect(buildPageUrl('/', 'dons/')).toBe('/dons/');
-    expect(buildPageUrl('/vigilia', 'credits/')).toBe('/vigilia/credits/');
+    expect(linkTo(makeContent(), 'accueil')).toBe('/');
+    expect(linkTo(makeContent({ base: '/vigilia/' }), 'prieres', 'essai')).toBe('/vigilia/prieres/essai/');
+    expect(linkTo(makeContent(), 'messe', '', 'evangelium')).toBe('/messe/#evangelium');
   });
 });
 
@@ -55,12 +41,16 @@ describe('textes à relire ou à fournir', () => {
     for (const page of ['confidentialite.astro', 'mentions-legales.astro']) {
       expect(readPage(page)).toContain('isLegalDraft');
     }
-    for (const page of ['confidentialite.astro', 'dons.astro', 'mentions-legales.astro']) {
+    for (const page of ['confidentialite.astro', 'mentions-legales.astro']) {
       expect(readPage(page)).toContain('<ToProvide />');
     }
+    expect(renderDonations(makeContent())).toContain('À fournir');
   });
 
   it('ne parlent pas de réduction d’impôt', () => {
-    for (const page of readdirSync(PAGES)) expect(readPage(page)).not.toMatch(/imp[ôo]t|fiscal|déducti/i);
+    const pages = readdirSync(PAGES).filter((name) => name.endsWith('.astro'));
+    for (const text of [...pages.map(readPage), renderDonations(makeContent())]) {
+      expect(text).not.toMatch(/imp[ôo]t|fiscal|déducti/i);
+    }
   });
 });

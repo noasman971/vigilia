@@ -1,16 +1,15 @@
 // Calcul à la construction : données en mémoire, titres de remplissage, jamais la base publique.
-import { createMemoryCalendarData, type MemoryText } from '@vigilia/content-reader';
+import { createMemoryCalendarData, createMemoryTextLookup, type MemoryText } from '@vigilia/content-reader';
 import {
   computeLiturgicalDay,
   createCivilDate,
   DEFAULT_ENGINE_SETTINGS,
   formatCivilDate,
-  type AppliedDecision,
-  type LiturgicalDay,
 } from '@vigilia/liturgy-engine';
 import { describe, expect, it } from 'vitest';
 import { computeCalendar, listSiteDates, toCalendarDay } from '../src/build/compute-calendar.ts';
-import { readSiteData } from '../src/build/read-calendar.ts';
+import { computeMasses } from '../src/build/compute-masses.ts';
+import { readDatabase } from '../src/build/read-site.ts';
 
 const horas = (file: string, section: string, text: string): MemoryText => ({
   domain: 'horas',
@@ -53,32 +52,41 @@ describe('jours du site', () => {
     expect(computeCalendar([EXAMPLE_DATE], DATA)).toEqual([
       {
         date: '2026-07-07',
-        weekday: 2,
         title: 'Titulus exempli',
         classNumber: 3,
         color: 'white',
-        permittedColor: null,
-        hasOpenRubrics: false,
+        massCount: 1,
       },
     ]);
   });
 
   it('refusent un jour que le moteur ne décrit pas entièrement', () => {
-    expect(() => toCalendarDay({ ...EXAMPLE_DAY, color: null })).toThrow(/absent le 2026-07-07/);
+    expect(() => toCalendarDay({ ...EXAMPLE_DAY, color: null }, 1)).toThrow(/absent le 2026-07-07/);
   });
+});
 
-  it('ne signalent une question de rubriques que si ses lectures diffèrent ce jour-là', () => {
-    const withDecision = (optionsDisagree: boolean): LiturgicalDay => {
-      const applied = { decisionId: 'sacredHeartColor', optionsDisagree } as AppliedDecision;
-      return { ...EXAMPLE_DAY, explanation: { steps: [], decisions: [applied] } };
-    };
-    expect(toCalendarDay(withDecision(true)).hasOpenRubrics).toBe(true);
-    expect(toCalendarDay(withDecision(false)).hasOpenRubrics).toBe(false);
+describe('messes du site', () => {
+  it('portent la date, le titre du moteur et les traductions qui existent', () => {
+    const translations = new Map([
+      ['2026-07-07', { id: '2026-07-07', about: 'Titre d’essai', francais: { Lectio: ['Réf', 'Texte'] } }],
+    ] as const);
+    const texts = createMemoryTextLookup(
+      ['Oremus', 'Gloria tibi', 'Laus tibi', 'Dominus vobiscum', 'Per Dominum'].map((section) => ({
+        domain: 'missa',
+        file: 'Ordo/Prayers',
+        section,
+        text: 'v. Textus.',
+      })),
+    );
+    const [mass] = computeMasses(EXAMPLE_DATE, DATA, texts, translations);
+    expect(mass).toMatchObject({ id: '2026-07-07', label: 'Titre d’essai' });
+    expect(mass?.french).toEqual({ Lectio: ['Réf', 'Texte'] });
+    expect(computeMasses(EXAMPLE_DATE, DATA, texts)[0]).toMatchObject({ label: null, french: {} });
   });
 });
 
 describe('base publique absente', () => {
   it('donne la commande à lancer', () => {
-    expect(() => readSiteData('dossier-absent/public.sqlite')).toThrow(/npm run contenu/);
+    expect(() => readDatabase('dossier-absent/public.sqlite', () => null)).toThrow(/npm run contenu/);
   });
 });
