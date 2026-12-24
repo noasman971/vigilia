@@ -86,6 +86,13 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   désormais une messe. Une prière que la messe du jour ne dit pas (le Gloria en Carême) ouvre le jour le plus proche
   qui la dit. À Noël, on reste dans la messe qu'on suivait.
 
+### Phase 5 : office divin (en cours)
+
+- Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures
+  (ADR 0010). Types de l'office dans le moteur. Onze questions de rubriques de plus, toutes ouvertes (82 entrées).
+- Outil de comparaison : `liturgie:oracle -- --hours` calcule les huit heures de chaque jour avec le Perl de Divinum
+  Officium, `liturgie:comparer -- --hours` les comparera à celles de Vigilia. Aucune heure n'est encore calculée.
+
 ## [phase-2] — 2026-12-23
 
 Phase 2 : calendrier de 1960 et messe en ligne de commande (lots P00 à P17, du 4 au 23 décembre 2026). Décision :

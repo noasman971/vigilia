@@ -8,6 +8,17 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
+**Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
+(L0 à L19), contrats et fichiers de chacun : ADR 0010. Première heure visée : Complies ; Matines en dernier.
+- L0 (gabarits des heures dans la base ; accord du propriétaire pour ces six fichiers seulement) : piste `feature/phase-5-piste-gabarits`,
+  relue, correction en cours. Reste : oracle de la messe et `liturgie:comparer -- --check` sur 2020-2050, puis fusion ici ; ensuite,
+  compléter les points « après L0 » de `docs/office.md` et de l'ADR, et ôter la suspension des clés `script`, `text` et `preces`.
+- L1 (règles, types, onze questions) : fait, relu, corrigé. L2 (`liturgie:oracle -- --hours`, `liturgie:comparer -- --hours`, 160 clés
+  inactives) : codé, relecture en cours. La marche à suivre pour activer une clé est dans `tools/reference/README.md`.
+- Ensuite, en parallèle, une copie de travail par lot : L3 (`OfficeRule`), L4 (textes de l'office), L5 (psaumes et prières) ; puis L6 et L7
+  (Vêpres et Complies : quel office), L8 (assemblage d'une heure), L9 (Complies).
+- Notes d'étude : `.cache/phase-5/understand/` (hors Git ; copie dans le dépôt privé `vigilia-reprise`).
+
 **Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
 `feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de
 l'ordinaire dans la recherche (`src/search/ordinary.ts`, messes témoins dans `witness-dates.ts`). Attend le propriétaire : essai d'une messe
@@ -20,7 +31,7 @@ navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-
   contrôlée des textes, trois thèmes, écran couché, tablette, 200 %. Relu sous quatre angles, chaque défaut vérifié à part.
 - Moteur : `composeOrdinary` (`src/mass/ordinary/`), identique à DO sur les 11 592 messes de 2020-2050. 42 clés comparées,
   3 écarts classés, 3 275 écarts des réglages attribués ; 36 options. Registre :
-  71 entrées (29 `provisional`, 42 `pending`), dont neuf de l'ordinaire. Catalogue : 136 règles, source `OM` (rubriques de l'Ordo).
+  82 entrées (29 `provisional`, 53 `pending`), dont neuf de l'ordinaire et dix-neuf de l'office. Catalogue : 136 règles, source `OM` (rubriques de l'Ordo).
 - Essayé sur l'émulateur Android (Expo Go) seulement. Jamais essayés : iPhone, TalkBack et VoiceOver, vrai téléphone.
 - Un collaborateur (Mac, iOS, site) travaille par PR : ne pas lui prendre `apps/website`, ses études (`docs/etudes/`) ni les
   correctifs propres à iOS.
@@ -328,6 +339,8 @@ npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary   # oracle
 npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes (fidélité, réglages) ; CI (job « Liturgie »)
 npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
 npm run liturgie:comparer -- --decision <id>=<option>   # impact d'une option (.cache/reference/liturgy/impact/) ; relancer --check après
+npm run liturgie:oracle -- --hours       # les huit heures de chaque jour, avec le Perl de DO (année courante par défaut ; reprise par mois)
+npm run liturgie:comparer -- --hours     # heures de Vigilia face à l'oracle ; aucune clé active tant que le moteur ne les calcule pas
 npm run liturgie:mesurer                 # durée d'un jour, Node et --jitless (2 min, poste au repos) ; --from, --to ; jamais d'échec sur un temps
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
