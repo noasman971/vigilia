@@ -15,9 +15,16 @@ import {
   type DayOfWeek,
 } from '@vigilia/liturgy-engine';
 // Lecteur interne du moteur : les parties de l'heure (lots L6 et suivants) s'en servent, pas l'app.
+import { CONDITIONAL_PATTERN, evaluateCondition } from '../../liturgy-engine/src/conditions.ts';
 import type { OfficeTextDay } from '../../liturgy-engine/src/office/texts/office-day.ts';
-import { createOfficeTexts, readFileText } from '../../liturgy-engine/src/office/texts/office-texts.ts';
+import {
+  createOfficeTexts,
+  readFileText,
+  readOfficeText,
+  type OfficeText,
+} from '../../liturgy-engine/src/office/texts/office-texts.ts';
 import { expandInsertedReferences } from '../../liturgy-engine/src/office/texts/inserted-references.ts';
+import { findProperText } from '../../liturgy-engine/src/office/texts/proper-text.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {
@@ -46,14 +53,48 @@ type OfficeRow = {
   readonly text: string;
 };
 
-/**
- * Conditions des fichiers du calendrier général dont la valeur dépend de l'heure : sujets `tempore` et `die` (jugés
- * autrement à Vêpres et à Complies) et `ad`. Autres rits et repas compris : une condition est relevée où qu'elle soit.
- */
-const HOUR_DEPENDENT_CONDITION = /\b(?:tempore|die|ad)\b/i;
+/** Sujets dont la valeur dépend de l'heure : `tempore` et `die` (jugés autrement à Vêpres et à Complies), et `ad`. */
+const HOUR_DEPENDENT_SUBJECTS: readonly string[] = ['tempore', 'die', 'ad'];
+
+/** Une condition entière, comme le moteur la lit : mot de liaison, condition, portée. */
+const WHOLE_CONDITION = new RegExp(`^${CONDITIONAL_PATTERN}$`, 'iu');
 
 /**
- * Conditions connues, relevées le 24 décembre 2026. Une condition nouvelle : chercher sa branche dans
+ * Sujets que lit une condition, trouvés par le moteur lui-même : sans sujet reconnu, DO lit `tempore`
+ * (`SetupString.pl` l. 281-288 : « sed Vigilia Paschalis omittitur », « sed Paschali »). Chaque terme est évalué à
+ * part, pour qu'un terme déjà faux (« rubrica cisterciensis et … ») ne cache pas le suivant.
+ * @param written Condition telle que la base la donne, sans parenthèses.
+ */
+function listConditionSubjects(written: string): readonly string[] {
+  const condition = WHOLE_CONDITION.exec(`(${written})`)?.[2];
+  if (condition === undefined) throw new Error(`Condition illisible : « ${written} ».`);
+  const read = new Set<string>();
+  const subjects = new Proxy<Record<string, string>>(
+    {},
+    {
+      get: (_target, name) => {
+        read.add(String(name));
+        return undefined;
+      },
+    },
+  );
+  for (const term of condition.split(/\b(?:aut|et|nisi)\b/u)) {
+    if (term.trim() !== '') evaluateCondition(term, { subjects });
+  }
+  return [...read];
+}
+
+/** Vrai si la valeur de la condition peut changer avec l'heure. */
+function isHourDependent(written: string): boolean {
+  return listConditionSubjects(written).some((subject) => HOUR_DEPENDENT_SUBJECTS.includes(subject));
+}
+
+/** Titre d'un cantique dans le fichier d'un psaume (« Canticum Annæ * 3 Reg 2:1-16 ») : pas une condition. */
+const CANTICLE_TITLE = /^Canticum .*\*/u;
+
+/**
+ * Conditions connues, relevées le 24 décembre 2026, sujet écrit ou non. Autres rits et repas compris : une condition est
+ * relevée où qu'elle soit. « numquam » n'est la valeur d'aucun temps : toujours faux. Une condition nouvelle : chercher sa branche dans
  * `text-conditions.ts` (`computeTempusId`, `computeDayNameForCondition`), l'ajouter à la table du soir de
  * `liturgy-engine/test/text/text-conditions.test.ts` si elle n'y est pas, puis l'écrire ici.
  */
@@ -62,6 +103,12 @@ const KNOWN_CONDITIONS: readonly string[] = [
   'die Baptismatis Domini',
   'die in Cœna Domini',
   'die in Parasceve',
+  'numquam omittitur',
+  'rubrica Barroux et post Octavam Paschæ',
+  'rubrica cisterciensis et Vigilia Paschalis',
+  'sed Adventus aut Nativitatis aut Epiphaniæ aut post partum dicitur',
+  'sed Paschali',
+  'sed Vigilia Paschalis omittitur',
   'sed communi Summorum Pontificum et ad missam',
   'sed die Bernardi',
   'sed die Epiphaniæ aut rubrica 196 aut rubrica 1955 aut rubrica altovadensis omittitur',
@@ -71,6 +118,8 @@ const KNOWN_CONDITIONS: readonly string[] = [
   'sed die Tridui Sacri',
   'sed die in Cœna Domini aut die in Parasceve aut die Sabbato Sancto',
   'sed feria 5 et ad Vespera',
+  'sed post Septuagesimam dicitur',
+  'sed post partum omittitur',
   'sed rubrica cisterciensis et die Tridui Sacri omittitur',
   'sed tempore Nativitatis',
   'sed tempore Nativitatis aut tempore Epiphaniæ aut tempore post Epiphaniam aut tempore Septuagesimæ dicitur',
@@ -106,7 +155,8 @@ const rows: readonly OfficeRow[] = database.rows
 
 /** Conditions d'une section : celle de sa variante, et celles qui ouvrent ses lignes. */
 function listConditions({ condition, text }: OfficeRow): readonly string[] {
-  return [condition, ...Array.from(text.matchAll(/^\s*\((.*?)\)/gmu), (match) => match[1]!)];
+  const lines = Array.from(text.matchAll(/^\s*\((.*?)\)/gmu), (match) => match[1]!);
+  return [condition, ...lines.filter((line) => !CANTICLE_TITLE.test(line))];
 }
 
 /** Un temps de l'année où lire un fichier : semaine et jour civil plausibles. */
@@ -136,8 +186,14 @@ const HOURS = [
   ['vespers', 3],
 ] as const;
 
-/** Lit une section comme l'heure la lirait, renvois des mémoires compris. */
-function readAtHour(row: OfficeRow, season: SeasonContext, dayOfWeek: number, hour: (typeof HOURS)[number]) {
+/** Ouvre les textes d'une heure dont l'office est ce fichier. */
+function openHour(
+  file: string,
+  season: SeasonContext,
+  dayOfWeek: number,
+  hour: (typeof HOURS)[number],
+  changes: Partial<OfficeTextDay> = {},
+) {
   const day: OfficeTextDay = {
     date: parseCivilDate(season.date),
     dayOfWeek: dayOfWeek as DayOfWeek,
@@ -145,7 +201,7 @@ function readAtHour(row: OfficeRow, season: SeasonContext, dayOfWeek: number, ho
     side: hour[1],
     week: season.week,
     monthWeek: null,
-    file: row.file,
+    file,
     title: '',
     rule: '',
     commune: null,
@@ -153,9 +209,15 @@ function readAtHour(row: OfficeRow, season: SeasonContext, dayOfWeek: number, ho
     commemorationTitle: '',
     scriptureFile: null,
     votive: 'Hodie',
+    ...changes,
   };
   const decisions = { settings, recorder: createExplanationRecorder() };
-  const opened = createOfficeTexts(day, { data, texts, decisions });
+  return createOfficeTexts(day, { data, texts, decisions });
+}
+
+/** Lit une section comme l'heure la lirait, renvois des mémoires compris. */
+function readAtHour(row: OfficeRow, season: SeasonContext, dayOfWeek: number, hour: (typeof HOURS)[number]) {
+  const opened = openHour(row.file, season, dayOfWeek, hour);
   const found = readFileText(opened, row.file, row.section);
   if (found === null || !row.section.includes('Commemoratio')) return found?.text ?? '';
   return expandInsertedReferences(opened, found, hour[1]).text;
@@ -199,7 +261,50 @@ describe("renvois gardés que lit l'office", () => {
 
 describe("conditions que lit l'office", () => {
   test('aucune condition nouvelle sur le temps, le jour ou l’heure', () => {
-    const found = new Set(rows.flatMap(listConditions).filter((text) => HOUR_DEPENDENT_CONDITION.test(text)));
+    const found = new Set(rows.flatMap(listConditions).filter(isHourDependent));
     expect([...found].sort()).toEqual([...KNOWN_CONDITIONS].sort());
+  });
+
+  test.each([
+    ['sed Octava Ascensionis omittitur', ['tempore']],
+    ['sed tempore Octava Ascensionis omittitur', ['tempore']],
+    ['sed Paschali', ['tempore']],
+    ['sed rubrica cisterciensis et die Tridui Sacri omittitur', ['die']],
+    ['rubrica 1960 aut ad Vespera', ['ad']],
+    ['sed commune C4 aut feria 1', ['commune', 'feria']],
+    ['sed rubrica 1960 aut rubrica 1955 omittitur', []],
+    ['deinde dicuntur', []],
+  ])('« (%s) » lit %j', (condition, subjects) => {
+    expect(listConditionSubjects(condition)).toEqual(subjects);
+  });
+});
+
+describe("textes d'une heure ouverte", () => {
+  const LAUDS = ['lauds', 2] as const;
+  const listSources = (found: OfficeText | null) =>
+    found?.sources.map(({ file, section }) => `${file} [${section}]`);
+
+  test('Ss. Prime et Félicien, 9 juin : l’antienne de leur commun, pascale au temps pascal', () => {
+    const read = (season: SeasonContext) => {
+      const opened = openHour('Sancti/06-09', season, 2, LAUDS);
+      const common = readFileText(opened, season === PASCHAL ? 'Commune/C3p' : 'Commune/C3', 'Ant 2');
+      return { found: readOfficeText(opened, opened.winner, 'Ant 2'), common };
+    };
+    const paschal = read(PASCHAL);
+    expect(listSources(paschal.found)).toEqual(['Sancti/06-09 [Ant 2]', 'Commune/C3p [Ant 2]']);
+    expect(paschal.found?.text.trim()).toBe(paschal.common?.text.trim());
+    const perAnnum = read(PER_ANNUM);
+    expect(listSources(perAnnum.found)).toEqual(['Sancti/06-09 [Ant 2]', 'Commune/C3 [Ant 2]']);
+    expect(perAnnum.found?.text.trim()).toBe(perAnnum.common?.text.trim());
+    expect(perAnnum.found?.text).not.toBe(paschal.found?.text);
+  });
+
+  test('S. Hilaire, 14 janvier : le nom mis dans l’oraison du commun est aux sources', () => {
+    const season: SeasonContext = { week: 'Epi1', date: '2026-01-14' };
+    const commune = { type: 'vide', file: 'Commune/C4a' };
+    const opened = openHour('Sancti/01-14', season, 3, LAUDS, { commune });
+    const found = findProperText(opened, 'Oratio', { followsVide: true });
+    expect(found?.text).not.toContain('N.');
+    expect(listSources(found)).toEqual(['Commune/C4a [Oratio]', 'Sancti/01-14 [Name]']);
   });
 });
