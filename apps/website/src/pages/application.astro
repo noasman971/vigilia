@@ -1,0 +1,14 @@
+---
+import { readSiteOnce } from '../build/read-site.ts';
+import Page from '../layouts/Page.astro';
+import { renderApplicationPage } from '../views/application.ts';
+
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
+---
+
+<Page
+  description="Un missel, un bréviaire, une Bible et un livre de prières, dans un seul téléphone. En construction."
+  page="application"
+>
+  <Fragment set:html={renderApplicationPage(content)} />
+</Page>

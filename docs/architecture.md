@@ -23,7 +23,7 @@ vigilia/
 │   └── reference/           comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure (Node, Perl)
 ├── apps/
 │   ├── mobile/              app Expo SDK 58, Expo Router (écran vide)
-│   └── website/             site Astro, statique : accueil, calendrier, pages d'information
+│   └── website/             site Astro, statique : accueil, messe du jour, calendrier, prières, pages d'information
 ├── content/
 │   ├── sources/             fiches de droits (*.json) et manifeste des actifs (assets.json), versionnés
 │   ├── build/               base publique et son rapport, générés : ignorés par Git
@@ -53,7 +53,7 @@ vigilia/
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17) |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58 | Un écran « Application en construction » |
-| `@vigilia/website` | `apps/website` | Node (construction), navigateur | `liturgy-engine`, `content-reader`, Astro | Accueil et calendrier, calculés à la construction avec la base publique ; dons, confidentialité, crédits, mentions légales, à compléter et à relire ; rien en ligne ([README](../apps/website/README.md)) |
+| `@vigilia/website` | `apps/website` | Node (construction), navigateur | `liturgy-engine`, `content-reader`, Astro | Accueil, calendrier et messe du jour, calculés à la construction avec la base publique ; images et textes français lus à part, aperçu local avec les fichiers privés ; pages d'information à compléter et à relire ; rien en ligne ([README](../apps/website/README.md)) |
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
 dans `node_modules/@vigilia/`. Chaque paquet exporte `./src/index.ts` (champ `exports`) : pas de

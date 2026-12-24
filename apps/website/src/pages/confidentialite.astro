@@ -1,9 +1,12 @@
 ---
 // Texte tiré de docs/vie-privee.md. Les deux changent ensemble. Un écart, signalé au propriétaire : le
 // serveur de la carte connaît la zone affichée, ce que le document ne dit pas encore.
+import { readSiteOnce } from '../build/read-site.ts';
 import ToProvide from '../components/ToProvide.astro';
+import { hasPage } from '../content/site-content.ts';
 import TextPage from '../layouts/TextPage.astro';
 
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
 const plannedData = [
   [
     'Préférences (thème, taille du texte)',
@@ -55,6 +58,13 @@ const plannedData = [
     Le site n’a ni compte, ni cookie, ni traceur, et n’appelle aucun service extérieur. Pour montrer le jour, il lit
     la date de l’appareil. Cette date n’est ni envoyée ni gardée.
   </p>
+  {
+    hasPage(content, 'missel') && (
+      <p>
+        L’ordinaire de la messe garde dans le navigateur ses réglages et le jour ouvert. Rien n’en est envoyé.
+      </p>
+    )
+  }
   <dl>
     <div><dt>Hébergeur, et ce qu’il enregistre à chaque visite</dt><dd><ToProvide /></dd></div>
   </dl>

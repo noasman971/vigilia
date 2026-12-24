@@ -9,7 +9,9 @@ import {
 import { describe, expect, it } from 'vitest';
 import { computeCalendar, listSiteDates, toCalendarDay } from '../src/build/compute-calendar.ts';
 import { computeMasses } from '../src/build/compute-masses.ts';
-import { readDatabase } from '../src/build/read-site.ts';
+import { listPages, readDatabase } from '../src/build/read-site.ts';
+import { MISSAL_FILE } from '../src/views/missal.ts';
+import { makeContent } from './support.ts';
 
 const horas = (file: string, section: string, text: string): MemoryText => ({
   domain: 'horas',
@@ -82,6 +84,17 @@ describe('messes du site', () => {
     expect(mass).toMatchObject({ id: '2026-07-07', label: 'Titre d’essai' });
     expect(mass?.french).toEqual({ Lectio: ['Réf', 'Texte'] });
     expect(computeMasses(EXAMPLE_DATE, DATA, texts)[0]).toMatchObject({ label: null, french: {} });
+  });
+});
+
+describe('pages du site', () => {
+  it('n’existent que si leur contenu est là', () => {
+    const empty = listPages(makeContent(), []);
+    expect(empty).not.toContain('missel');
+    expect(empty).not.toContain('prieres');
+    const prayers = { groupes: [], textes: { essai: ['Titre', null, 'Texte'] } } as const;
+    const full = listPages(makeContent({ prayers }), [MISSAL_FILE]);
+    expect(full).toEqual(expect.arrayContaining(['missel', 'prieres']));
   });
 });
 

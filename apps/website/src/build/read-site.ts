@@ -10,7 +10,8 @@ import {
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import { formatCivilDate, type CivilDate } from '@vigilia/liturgy-engine';
 import { getMonthKey } from '../content/calendar-day.ts';
-import type { PageName, SiteContent, SiteMass } from '../content/site-content.ts';
+import type { PageName, SiteContent, SiteMass, SiteTexts } from '../content/site-content.ts';
+import { MISSAL_FILE } from '../views/missal.ts';
 import { computeCalendar, listSiteDates } from './compute-calendar.ts';
 import { computeMasses } from './compute-masses.ts';
 import { findServedFiles, readMassTexts, readSiteTexts } from './content-files.ts';
@@ -40,15 +41,14 @@ export function readDatabase<T>(path: string, read: (data: CalendarData, texts: 
   }
 }
 
-/** Pages du site. Les liens vers une page qui n'est pas ici ne sont pas montrés. */
-const PAGES: readonly PageName[] = [
-  'accueil',
-  'calendrier',
-  'dons',
-  'confidentialite',
-  'credits',
-  'mentions-legales',
-];
+/** Pages qui ont de quoi être montrées. */
+export function listPages(texts: SiteTexts, files: readonly string[]): PageName[] {
+  const pages: PageName[] = ['accueil', 'messe'];
+  if (files.includes(MISSAL_FILE)) pages.push('missel');
+  pages.push('calendrier');
+  if (Object.keys(texts.prayers.textes).length > 0) pages.push('prieres');
+  return [...pages, 'application', 'dons', 'confidentialite', 'credits', 'mentions-legales'];
+}
 
 /** Contenu commun à toutes les pages, et messes par mois (`AAAA-MM`). */
 export type Site = {
@@ -82,7 +82,7 @@ function readSite(base: string): Site {
     const files = [...findServedFiles().keys()];
     const content: SiteContent = {
       base: `${base.replace(/\/$/, '')}/`,
-      pages: PAGES,
+      pages: listPages(siteTexts, files),
       days: computeCalendar(dates, data),
       files,
       ...siteTexts,

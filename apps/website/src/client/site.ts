@@ -1,4 +1,5 @@
 /** Boutons, liens et clavier du site. */
+import { linkTo, type Language } from '../content/site-content.ts';
 import { capitalize, describeFullDate, describeMonth } from '../content/wording.ts';
 import { renderPhones } from '../views/home.ts';
 import {
@@ -13,9 +14,16 @@ import {
   state,
   watchToday,
 } from './page.ts';
+import { closeSearch, openSearch } from './search.ts';
 
+const FONT_SIZES = { min: 16, max: 30 } as const;
 const main = getElement('contenu');
 const menuButton = getElement('ham');
+
+function changeFontSize(step: number): void {
+  state.fontSize = Math.min(FONT_SIZES.max, Math.max(FONT_SIZES.min, state.fontSize + step));
+  document.documentElement.style.setProperty('--fs', `${state.fontSize}px`);
+}
 
 function toggleSaint(button: HTMLElement): void {
   const isHidden = getElement('saint').toggleAttribute('hidden');
@@ -51,6 +59,14 @@ async function changeMonth(month: string, label: string): Promise<void> {
   announce(describeMonth(month));
 }
 
+/** Jour d'un résultat de recherche : la page de la messe s'ouvre dessus. */
+async function openDay(date: string): Promise<void> {
+  closeSearch();
+  selectDay(date);
+  await redraw();
+  await goTo(new URL(linkTo(content, 'messe'), location.href), { push: true });
+}
+
 function changeByStep(step: string): Promise<void> | undefined {
   const index = content.days.findIndex(({ date }) => date === state.day);
   const day = content.days[index + Number(step)];
@@ -60,8 +76,18 @@ function changeByStep(step: string): Promise<void> | undefined {
 /** Actions des boutons, par leur attribut `data-…`. */
 const ACTIONS: Readonly<Record<string, (value: string, button: HTMLElement) => unknown>> = {
   step: (value) => changeByStep(value),
-  day: (value) => changeDay(value, `[data-day="${value}"]`),
+  day: (value, button) =>
+    button.closest('#res') === null ? changeDay(value, `[data-day="${value}"]`) : openDay(value),
+  mass: (value) => {
+    state.massId = value;
+    return redrawAt(`[data-mass="${value}"]`);
+  },
+  language: (value) => {
+    state.language = value as Language;
+    return redrawAt(`[data-language="${value}"]`);
+  },
   month: (value, button) => changeMonth(value, button.getAttribute('aria-label') ?? ''),
+  size: (value) => changeFontSize(Number(value)),
   screen: (value) => showScreen(Number(value)),
   saint: (_value, button) => toggleSaint(button),
 };
@@ -70,15 +96,18 @@ function followLink(event: MouseEvent, link: HTMLAnchorElement): void {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const url = new URL(link.href);
   const isSkipLink = link.getAttribute('href') === '#contenu';
-  // Une ancre de la page reste l'affaire du navigateur.
+  // Une ancre de la page (« Au fil de la messe ») reste l'affaire du navigateur.
   if (!isSkipLink && (link.getAttribute('href')?.startsWith('#') || readRoute(url) === null)) return;
   event.preventDefault();
   if (isSkipLink) return main.focus();
+  closeSearch();
   void goTo(url, { push: true });
 }
 
 function pressButton(button: HTMLButtonElement): void {
   if (button.id === 'ham') return setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
+  if (button.id === 'cher') return openSearch();
+  if (button.id === 'fer') return closeSearch();
   const [name, value] = Object.entries(button.dataset)[0] ?? [];
   if (name !== undefined) ACTIONS[name]?.(value ?? '', button);
 }
@@ -92,7 +121,10 @@ document.addEventListener('click', (event) => {
 });
 
 addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+    event.preventDefault();
+    openSearch();
+  } else if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     setMenuOpen(false);
     menuButton.focus();
   }
