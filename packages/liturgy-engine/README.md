@@ -109,6 +109,18 @@ devient un désaccord à sa seconde relecture). `liturgical_color` de DO (`Main.
 porté : l'option `do` rend sa couleur là où elle diffère de la règle écrite (cas écrits dans le
 code, contrôlés par la comparaison).
 
+Porté pour l'office (phase 5, lot L5 ; règles dans `docs/office.md`, sections 4.3 à 4.5) : les **psaumes** et les
+**prières appelées** :
+
+- `src/office/psalms/` : références (« 144('13b'-21) », « &psalm(144,'13b',21) »), coupe par lignes entières, titre
+  des cantiques, marque « /:‡:/ » là où finit l'antienne reprise (CR n. 198), doxologie (`readPsalm`). Le texte est
+  celui de la base, lettres et flexes comprises ;
+- `src/office/prayers/` : « Allelúja » ajouté ou ôté selon le temps, *Glória Patri* et ses exceptions, appels « $… »
+  et « &… » développés à leur place (`expandPrayer` ; `splitHourText` pour un texte entier, antiennes comprises).
+  Contexte : `PrayerContext`, une part de `HourContext`.
+
+Pas encore exportés par `src/index.ts` : les lots de l'office les importent par chemin relatif.
+
 Code de Vigilia, rien de porté :
 
 - l'**échappement « ~ »** des lignes déjà traitées (`src/text/escapes.ts`, lot P04, ADR 0008,
@@ -218,7 +230,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `selectPolicyOption(decision, policy)`, `selectDecisionOption(id, settings)`, `describeCurrentOption(decision)` | Option d'une entrée sous une politique ; option prise avec des réglages (option imposée d'abord) ; réglage courant. |
 | `applyDecision(id, outcomes, context, describe)` | Point de décision : une issue par option du registre (fonctions sans effet ; options vérifiées à la compilation, figé par des `@ts-expect-error` dans les tests, et à l'exécution), l'issue de l'option prise est rendue ; la trace `AppliedDecision` (option, `isDoOption`, `isOverride`, issues décrites, `optionsDisagree`), gelée, est notée au carnet. Erreur si les options ne sont pas celles du registre, ou si une issue note au carnet. |
 | `createExplanationRecorder()`, `recordStep(recorder, ruleId, parameters?, decision?)`, `listRecordedSteps(recorder)`, `listAppliedDecisions(recorder)`, `findLastAppliedDecision(recorder, id)` | Carnet d'un calcul, **opaque** : son contenu est dans une table interne du module. Un littéral n'est pas un carnet (refusé à la compilation : marque non exportée) ; une copie (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction les refuse à l'exécution (« Carnet inconnu »). Les listes se lisent par copie, étapes et traces sont gelées. `recordStep` note une étape (la règle doit déclarer la décision dans `decisionIds`, et la décision doit être la trace notée par `applyDecision` dans ce calcul) ; `listAppliedDecisions` rend les traces que lit la comparaison ; `findLastAppliedDecision` rend la dernière application d'une décision. Les fonctions qui notent une trace, comptent les entrées ou contrôlent une étape (`recordAppliedDecision`, `countRecordedEntries`, `describeStepDecisionProblem`) restent internes, et le champ `exports` du paquet n'expose pas leur fichier : une trace ne vient que d'`applyDecision`. |
-| `HourOffice`, `LittleOffice`, `OfficeRule`, `HourRuleSet`, `HourRules`, `HourContext`, `PsalmAssignment`, `ComposedHour`, `OFFICE_HOURS`… | Office divin (phase 5, lot L1) : **types seulement**, aucun calcul (`src/office/office-types.ts` ; ADR 0010, section 3). Les règles de l'office auront leurs fichiers dans le catalogue (`src/explanation/rule-catalogue-office-*.ts`, encore vides). Règles et références : `docs/office.md`. |
+| `HourOffice`, `LittleOffice`, `OfficeRule`, `HourRuleSet`, `HourRules`, `HourContext`, `PsalmAssignment`, `ComposedHour`, `OFFICE_HOURS`… | Office divin (phase 5, lot L1) : **types seulement**, aucun calcul (`src/office/office-types.ts` ; ADR 0010, section 3). Les règles de l'office auront leurs fichiers dans le catalogue (`src/explanation/rule-catalogue-office-*.ts` ; premier rempli : `-psalmody.ts`, lot L5). Règles et références : `docs/office.md`. |
 | `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf les exceptions listées par le test avec leur raison (`precedence.epiphany-week-commune` : VAR n. 23 seul ; `calendar.leap-year-sanctoral-key` : CAL et TAB seuls ; `mass.ordinary-prayer-for-peace` : OM, rubrique de l'Ordo). Les paramètres d'un modèle (« {key} ») sont ceux de l'étape notée ; un test avec base de `liturgy-cli` vérifie, sur 2020-2050, que chaque étape les fournit. |
 | `makeCalendarHeadersKey`, `findFileHeaders`, `findHeaderReadingDomain`, `selectVariant`, `readHeaderSection`, `readRankLine`, `createHeaderConditionContext` | En-têtes d'un fichier (lot P09) : clé de `CalendarData.headers`, domaine lu (`setupstring_layers`), variante gardée, section un jour donné, ligne de [Rank] avec le titre de [Officium], contexte des conditions sans l'occurrence. |
 | `parseRankLine`, `appendToRankTitle`, `replaceRankNumber`, `readPerlNumber`, `RankLine` ; `parseRuleLines`, `matchesRule`, `RuleLines` | Ligne de [Rank] (`Titre;;Rang;;Nombre;;Commun`) ; lignes de [Rule]. |

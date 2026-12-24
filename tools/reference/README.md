@@ -490,8 +490,11 @@ Lire un fichier : `createHoursLineReader()` rend chaque heure avec ses textes.
 ### Tests
 
 `npm run test:oracle` lance aussi, avec Perl : `hours-isolation.test.ts` (26 décembre 2026 : seul, en série, une
-heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates limites de la phase 5) et
-`hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent). Les dates limites gardent les réponses de Divinum Officium, dont ses
+heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates limites de la phase 5),
+`hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent),
+`commemoration-rule-citations.test.ts` (lot L3 : lignes de Perl citées pour « commemoratio » dans `docs/office.md`,
+11.4) et `office-psalms.test.ts` (lot L5 : psaumes et prières du moteur, un mois entier et les jours à part ; exige
+aussi la base publique). Les dates limites gardent les réponses de Divinum Officium, dont ses
 défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
