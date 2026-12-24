@@ -1,21 +1,79 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useColorScheme } from 'react-native';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import { ContentProvider, useContentState } from '../content/content-context';
+import { describeNavigationTheme } from '../navigation/navigation-theme';
+import { SettingsProvider, useSettings } from '../preferences/settings-context';
+import { BarsProvider } from '../reading/bars-context';
+import { InstallationScreen } from '../screens/installation/installation-screen';
+import { SearchProvider } from '../search/search-context';
+import { AppThemeProvider, useAppTheme } from '../theme/app-theme';
+import { describeWindowTheme, prepareStartup } from '../theme/startup';
+import { applyWindowTheme, revealApp, startupDevice } from '../theme/window-theme';
+import { FONT_FILES } from '../ui/font-files';
+
+// Au chargement du module, avant tout rendu : la fenêtre a déjà le fond du thème choisi.
+prepareStartup(startupDevice);
+
+/** Un lien vers un écran sans onglet garde l'accueil derrière lui. */
+export const unstable_settings = { anchor: '(tabs)' };
 
 /**
- * Mise en page racine de l'app.
- *
- * Une pile de navigation sans en-tête, aux couleurs claires ou sombres selon le réglage du téléphone.
- * Les thèmes propres à Vigilia (dont le thème « église ») remplaceront ceux d'Expo Router en phase 3.
+ * Racine de l'app. L'ordre compte : le thème lit les réglages, la recherche lit la base, les barres lisent le
+ * thème. Le moteur n'a pas de fournisseur : `useEngine` part de la base ouverte.
  */
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const navigationTheme = colorScheme === 'dark' ? DarkTheme : DefaultTheme;
-
   return (
-    <ThemeProvider value={navigationTheme}>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="auto" />
+    <SettingsProvider>
+      <AppThemeProvider>
+        <ContentProvider>
+          <SearchProvider>
+            <BarsProvider>
+              <AppFrame />
+            </BarsProvider>
+          </SearchProvider>
+        </ContentProvider>
+      </AppThemeProvider>
+    </SettingsProvider>
+  );
+}
+
+function AppFrame() {
+  const theme = useAppTheme();
+  const { settings } = useSettings();
+  const { state } = useContentState();
+  const [areFontsLoaded, fontError] = useFonts(FONT_FILES);
+  const window = describeWindowTheme(settings.theme, theme.name);
+
+  useEffect(
+    () => applyWindowTheme(describeWindowTheme(settings.theme, theme.name)),
+    [settings.theme, theme.name],
+  );
+
+  // L'écran de démarrage est encore là. Une police illisible n'arrête rien : celle du téléphone la remplace.
+  if (!areFontsLoaded && fontError === null) return null;
+  return (
+    <ThemeProvider value={describeNavigationTheme(theme)}>
+      <StatusBar style={window.statusBarInk} />
+      <View style={{ flex: 1, backgroundColor: theme.colors.background }} onLayout={revealApp}>
+        {state.status === 'ready' ? <Screens /> : <InstallationScreen />}
+      </View>
     </ThemeProvider>
+  );
+}
+
+/** Pile des écrans, sans en-tête : chacun porte son titre et son « Retour » en bas. */
+function Screens() {
+  const { colors, duration } = useAppTheme();
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        animation: duration.medium === 0 ? 'none' : 'fade',
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    />
   );
 }

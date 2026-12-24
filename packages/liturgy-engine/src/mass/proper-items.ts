@@ -40,15 +40,19 @@ function readItem(texts: MassTexts, office: OfficeFile | null, section: string):
   return text === null ? null : appendSectionBlankLine(text);
 }
 
-/** Graduel du temps pascal (`GradualeP`) ou trait (`Tractus`), s'ils existent dans ce hachage. */
+/**
+ * Section du formulaire ou du commun ; pour le graduel, celle du temps pascal (`GradualeP`) ou le trait
+ * (`Tractus`), s'ils existent dans ce hachage. DO lit d'abord `Graduale`, puis le remplace : ici, la
+ * section est choisie avant d'être lue, car toute lecture est notée aux sources.
+ */
 function readGradualeItem(texts: MassTexts, office: OfficeFile | null, type: string): string | null {
-  const base = readItem(texts, office, type);
-  if (type !== 'Graduale' || office === null) return base;
-  if (isPaschalWeek(texts) && hasOfficeSection(texts.reader, office, 'GradualeP'))
-    return readItem(texts, office, 'GradualeP');
-  if (/Quad/i.test(texts.week) && hasOfficeSection(texts.reader, office, 'Tractus'))
-    return readItem(texts, office, 'Tractus');
-  return base;
+  if (type === 'Graduale' && office !== null) {
+    if (isPaschalWeek(texts) && hasOfficeSection(texts.reader, office, 'GradualeP'))
+      return readItem(texts, office, 'GradualeP');
+    if (/Quad/i.test(texts.week) && hasOfficeSection(texts.reader, office, 'Tractus'))
+      return readItem(texts, office, 'Tractus');
+  }
+  return readItem(texts, office, type);
 }
 
 /** Dimanche de la semaine pour un formulaire du temporal (`getitem`, l. 873-881). */
@@ -140,7 +144,8 @@ function removePrefaceRubrics(text: string): string {
 /**
  * Texte de la préface (`prefatio`, l. 1088-1135) : section du nom choisi par le plan (lot P12), dont
  * le passage `*…*` est remplacé par le texte de `Prefatio=nom=texte;` de la règle (ou de la mémoire
- * qui donne la préface), sinon gardé sans astérisques ; rubriques simples ôtées (`norubr`).
+ * qui donne la préface), sinon gardé sans astérisques ; rubriques simples ôtées (`norubr`), sauf si la
+ * composition les garde (`showsRubrics`).
  * @param texts Composition.
  * @param name Nom de la préface (plan de la messe), ou `null` : texte vide, comme DO.
  * @param addedRule Ligne `Prefatio=` prise d'une mémoire et ajoutée à la règle, ou `null`.
@@ -152,7 +157,8 @@ export function composePrefatio(texts: MassTexts, name: string | null, addedRule
   const rule = addedRule === null ? texts.rule : `${texts.rule}\n${addedRule}`;
   const proper = /prefatio=(.*?)=(.*?);/iu.exec(rule);
   const filled = proper === null ? text.replace(/\*/gu, '') : text.replace(/\*.*?\*/u, () => proper[2]!);
-  return removePrefaceRubrics(appendSectionBlankLine(filled));
+  const complete = appendSectionBlankLine(filled);
+  return texts.showsRubrics ? complete : removePrefaceRubrics(complete);
 }
 
 /**

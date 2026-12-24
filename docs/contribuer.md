@@ -16,7 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 | Perl | Oui | Celui de Git pour Windows (`<Git>\usr\bin\perl.exe`, testé : 5.38.2), pour `npm run contenu:comparer`, `npm run liturgie:oracle` et `npm run test:oracle`. `tools/reference` le trouve seul, même hors du PATH de PowerShell |
 | GitHub CLI (`gh`) | Non | Pour les pull requests |
 | JDK 17 ou plus dans `JAVA_HOME` | Non | Pour un build natif Android |
-| Android Studio avec un AVD, ou un téléphone autorisé | Oui | Pour ouvrir l'app (critère de fin de la phase 0) |
+| Android Studio avec un AVD, ou un téléphone autorisé | Oui | Pour ouvrir l'app |
 | SDK, émulateur, adb | Non | Détail de l'outillage Android |
 
 Détails du script : `scripts/README.md`.
@@ -46,16 +46,19 @@ repartir du lockfile exact.
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
 | `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
 | `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
-| `npm run test:contenu` | Tests de la base publique | non | **oui** |
+| `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
+| `npm run test:ui` | Tests des écrans de l'app (Jest) | non | **oui** |
+| `npm run contenu:app` | Copie la base publique dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, jamais versionné) ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
-| `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers`, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
+| `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers --ordinary`, exigés par la comparaison, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
 | `npm run liturgie:comparer` | Compare Vigilia à l'oracle, jour par jour de 2020 à 2050, clé par clé, en deux passes (fidélité, réglages) ; rapports dans `.cache/reference/liturgy/` ; `-- --check` en CI (classements de `tools/reference/liturgy-classifications.json`, nombres et empreintes de `tools/reference/liturgy-expected-counts.json`) ; `-- --update-expected-counts`, `--policy`, `--decision id=option` ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | **oui** (et l'oracle) |
 | `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur, à froid et au chaud, sous Node et `node --jitless` (2020-2050 par défaut ; `-- --from`, `--to`, `--base`, `--output`) ; rapport `.cache/reference/liturgy/performance.json`, sans texte ; code 0, ou 2 si la mesure est impossible ; un temps ne fait jamais échouer | non | **oui** |
 | `npm run test:oracle` | Tests de l'oracle sur quelques dates, et des deux lectures de `Tabulae/Tempora/Generale.txt` face à `load_tempora` (Perl et copie de Divinum Officium exigés) | non | non |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur : temporal, office, classe, couleur, mémoires de Laudes, décisions de rubriques encore ouvertes ce jour-là ; `--json`, `--policy`, `--rubric <id>=<option>`, `--db <chemin>` ; codes de sortie 0 à 3 ; détail : [packages/liturgy-cli/README.md](../packages/liturgy-cli/README.md) | non | **oui** |
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : messes, clés de l'Ordo, propres avec leurs sources et leurs textes ; `--mass-number <n>`, `--structure` (sans les textes), et les options de `day` | non | **oui** |
-| `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android (Expo Go) | oui (local) | non |
+| `npm run start -w @vigilia/mobile` | Lance Metro et affiche un QR code pour Expo Go ; détail : [apps/mobile/README.md](../apps/mobile/README.md) | oui (local) | **oui** |
+| `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android (Expo Go) | oui (local) | **oui** |
 
 Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w @vigilia/<paquet>`,
 `npx eslint packages/<paquet>`. `tools/reference` s'appelle `@vigilia/reference-comparison`.
@@ -66,8 +69,10 @@ les prend pour lui.
 **Fin de phase** : `typecheck`, `lint`, `format:check`, `test` et `verifier-droits` passent. Pour une
 phase qui touche au contenu, aussi `npm run contenu`, `test:contenu`, `contenu:comparer` et
 `contenu:non-regression` (référence : la base d'avant le changement). Pour une phase qui touche au
-moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --propers`, puis
-`liturgie:comparer -- --check` ; `liturgie:mesurer` si le calcul d'un jour a changé (poste au repos).
+moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary`, puis
+`liturgie:comparer -- --check` ; `liturgie:mesurer` si le calcul d'un jour a changé (poste au repos). Pour une
+phase qui touche à l'app, aussi `test:contenu` et `test:ui`, puis des captures sur un appareil
+([design-system.md](design-system.md), « Contrôle à chaque PR visible »).
 
 ## Git
 
@@ -80,8 +85,9 @@ moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --prop
   non clarifiés, gros fichiers générés. Un fichier retiré reste dans l'historique : vérifier **avant**.
 - Pull request : quoi, pourquoi, comment tester, captures. Merge seulement quand la CI est verte. Le
   propriétaire merge, ou Claude Code, à qui il a délégué le merge le 3 décembre 2026 (voir `CLAUDE.md`).
-  GitHub n'impose pas les vérifications (`main` n'est pas protégée) : regarder
-  `gh pr checks` avant de merger.
+  `main` est protégée depuis le 23 décembre 2026 : une PR demande l'approbation d'un propriétaire du code
+  (`.github/CODEOWNERS`), administrateurs exemptés, et la CI verte (« Qualité », « Contenu », « Liturgie »), sans
+  exception.
 - Un tag par phase validée, et `CHANGELOG.md` à jour.
 - Règle du projet : dépôt **privé** jusqu'à la validation des droits du contenu. Il est public depuis le
   18 décembre 2026, sans que cette validation soit notée : au propriétaire de confirmer (ADR 0006).
@@ -102,7 +108,10 @@ moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --prop
 - Données extérieures validées à l'entrée (zod).
 - Fonctions courtes (moins de 40 lignes visées), pas de nombre magique, pas de duplication.
 - Pas de `TODO` dans une fonctionnalité annoncée comme terminée.
-- Le moteur (`liturgy-engine`) ne fait aucune I/O et ne dépend ni d'Expo ni de React.
+- Le moteur (`liturgy-engine`) et la mise en forme (`text-markup`) ne font aucune I/O et ne dépendent ni d'Expo ni de
+  React.
+- Dans l'app, la logique est à part du dessin : modules purs, testés par Vitest (règles :
+  [apps/mobile/README.md](../apps/mobile/README.md), « Organisation de `src/` »).
 - Pas d'objet `Date` avec heure dans le moteur : une date liturgique est un jour civil.
 
 ### Ajouter un paquet

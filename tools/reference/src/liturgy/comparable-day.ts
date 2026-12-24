@@ -5,12 +5,14 @@
  * Familles de clés (celles que `comparedKeys` active) :
  * - `horas.<clé>` : office (Laudes), une unité par date ;
  * - `missa.<clé>` : messe, une unité par date et numéro de messe (`mass.<n>.<clé>` de l'ADR) ;
- * - `missa.propers.<section>` : texte d'une section des propres (`propers.<n>.<section>`).
+ * - `missa.propers.<section>` : texte d'une section des propres (`propers.<n>.<section>`) ;
+ * - `missa.ordinary.<clé>` : ordinaire de la messe (script, appels, texte entier ; `compare-ordinary.ts`).
  *
  * Unité : `<date>|<domaine>[:<messe>]|<clé>`, par exemple `2049-03-09|missa:1|winner` ou
  * `2026-01-01|missa:1|propers.Introitus`. C'est aussi la clé d'un classement.
  */
 import { identifyMassCommemoration, identifyOfficeCommemoration } from './commemoration-key.ts';
+import { ORDINARY_KEYS, type ComparableOrdinary, type OrdinaryKey } from './compare-ordinary.ts';
 import {
   mapDivinumOfficiumColor,
   normalizeFileName,
@@ -93,13 +95,18 @@ export type MassKey = (typeof MASS_KEYS)[number];
 export type ProperSection = (typeof PROPER_SECTIONS)[number];
 
 /** Famille de clés, telle qu'écrite dans `comparedKeys`. */
-export type KeyFamily = `horas.${OfficeKey}` | `missa.${MassKey}` | `missa.propers.${ProperSection}`;
+export type KeyFamily =
+  | `horas.${OfficeKey}`
+  | `missa.${MassKey}`
+  | `missa.propers.${ProperSection}`
+  | `missa.ordinary.${OrdinaryKey}`;
 
 /** Toutes les familles, dans l'ordre des rapports. */
 export const KEY_FAMILIES: readonly KeyFamily[] = [
   ...OFFICE_KEYS.map((key): KeyFamily => `horas.${key}`),
   ...MASS_KEYS.map((key): KeyFamily => `missa.${key}`),
   ...PROPER_SECTIONS.map((section): KeyFamily => `missa.propers.${section}`),
+  ...ORDINARY_KEYS.map((key): KeyFamily => `missa.ordinary.${key}`),
 ];
 
 /**
@@ -111,11 +118,27 @@ export function isKeyFamily(value: string): value is KeyFamily {
 }
 
 /**
- * Vrai pour une famille dont les valeurs sont des textes (propres).
+ * Vrai pour une famille des propres (`missa.propers.*`).
+ * @param family Famille de clés.
+ */
+export function isProperFamily(family: KeyFamily): boolean {
+  return family.startsWith('missa.propers.');
+}
+
+/**
+ * Vrai pour une famille de l'ordinaire (`missa.ordinary.*`).
+ * @param family Famille de clés.
+ */
+export function isOrdinaryFamily(family: KeyFamily): boolean {
+  return family.startsWith('missa.ordinary.');
+}
+
+/**
+ * Vrai pour une famille dont les valeurs sont des textes (propres, ordinaire).
  * @param family Famille de clés.
  */
 export function isTextFamily(family: KeyFamily): boolean {
-  return family.startsWith('missa.propers.');
+  return isProperFamily(family) || isOrdinaryFamily(family);
 }
 
 /** Identité d'une unité : date, domaine, numéro de messe (`null` pour l'office). */
@@ -153,13 +176,15 @@ export type ComparableMass = Readonly<Record<MassKey, ComparableValue>>;
 /** Textes normalisés des propres d'une messe (`null` : section que l'Ordo n'affiche pas). */
 export type ComparableProperTexts = Readonly<Partial<Record<ProperSection, string | null>>>;
 
-/** Jour comparable de Divinum Officium : office, messes et propres par numéro de messe. */
+/** Jour comparable de Divinum Officium : office ; messes, propres et ordinaire par numéro de messe. */
 export type ComparableDay = {
   date: string;
   office: ComparableOffice;
   masses: ReadonlyMap<number, ComparableMass>;
   /** Vide si les propres ne sont pas lus (aucune famille de texte active). */
   propers: ReadonlyMap<number, ComparableProperTexts>;
+  /** Vide si l'ordinaire n'est pas lu (aucune famille `missa.ordinary.*` active). */
+  ordinary: ReadonlyMap<number, ComparableOrdinary>;
 };
 
 /**

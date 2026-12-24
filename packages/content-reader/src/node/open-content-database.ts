@@ -2,17 +2,14 @@
  * Ouverture d'une base de contenu dans Node (`node:sqlite`), en lecture seule.
  *
  * Seul fichier du paquet qui dépend de Node : sous-chemin `@vigilia/content-reader/node`. L'app ne
- * l'importe jamais ; elle aura son adaptateur `expo-sqlite` (phase 3).
+ * l'importe jamais ; elle a son adaptateur `expo-sqlite` (`apps/mobile/src/content/open-content.ts`).
  */
 import { existsSync } from 'node:fs';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
-import { CONTENT_DATABASE_SCHEMA_VERSION } from '@vigilia/content-schema';
 import { readSchemaVersion } from '../calendar-data.ts';
 import { ContentDatabaseError } from '../errors.ts';
+import { checkContentSchema } from '../schema-check.ts';
 import type { SqlParameter, SqlRow, SqlRows } from '../sql-rows.ts';
-
-/** Tables que lit le lecteur ; une base sans l'une d'elles est refusée (`corrupt`). */
-export const REQUIRED_CONTENT_TABLES = ['metadata', 'texts', 'calendar_entries'] as const;
 
 /** Options d'ouverture. */
 export interface OpenContentDatabaseOptions {
@@ -81,27 +78,6 @@ function readVersionOrFail(rows: SqlRows, path: string): number {
   }
 }
 
-function checkSchemaVersion(version: number, accepted: readonly number[], path: string): void {
-  if (accepted.includes(version)) return;
-  throw new ContentDatabaseError(
-    'wrong-schema-version',
-    `Base de contenu au schéma ${version}, attendu : ${accepted.join(' ou ')} (${path}). Reconstruis-la.`,
-  );
-}
-
-function checkRequiredTables(rows: SqlRows, path: string): void {
-  const tables = new Set(
-    rows.all("SELECT name FROM sqlite_master WHERE type = 'table'").map((row) => row.name),
-  );
-  const missing = REQUIRED_CONTENT_TABLES.filter((table) => !tables.has(table));
-  if (missing.length > 0) {
-    throw new ContentDatabaseError(
-      'corrupt',
-      `Base de contenu incomplète, table absente : ${missing.join(', ')} (${path}).`,
-    );
-  }
-}
-
 /**
  * Ouvre une base de contenu en lecture seule et contrôle sa version (`PRAGMA user_version`).
  * @param path Chemin du fichier SQLite.
@@ -118,12 +94,7 @@ export function openContentDatabase(
   try {
     const rows = createStatementRows(database);
     const schemaVersion = readVersionOrFail(rows, path);
-    checkSchemaVersion(
-      schemaVersion,
-      options.acceptedSchemaVersions ?? [CONTENT_DATABASE_SCHEMA_VERSION],
-      path,
-    );
-    checkRequiredTables(rows, path);
+    checkContentSchema(rows, schemaVersion, path, options.acceptedSchemaVersions);
     return { rows, schemaVersion, close: () => database.close() };
   } catch (error) {
     database.close();

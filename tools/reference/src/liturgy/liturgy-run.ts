@@ -17,6 +17,7 @@ import {
   describeDecisionOptionProblem,
   type DecisionRegisterView,
 } from './decision-register-view.ts';
+import { isOrdinaryFamily } from './comparable-day.ts';
 import type { LiturgyCommandOptions } from './liturgy-command.ts';
 import { judgeLiturgyComparison, type LiturgyVerdict } from './liturgy-check.ts';
 import { readLiturgyClassifications } from './liturgy-classifications.ts';
@@ -163,9 +164,13 @@ type PreparedRun = {
 function prepareRun(options: LiturgyCommandOptions, environment: LiturgyRunEnvironment): PreparedRun {
   checkDecisionOption(options, environment);
   const stored = readExpected(options, environment);
-  const years = listYears(stored ?? createInitialExpectedCounts(environment.pinnedCommit, ''));
-  const platform = readComparedOracleManifest(options.oracle, years, environment.pinnedCommit).cacheKey
-    .platform;
+  const initial = stored ?? createInitialExpectedCounts(environment.pinnedCommit, '');
+  const { platform } = readComparedOracleManifest(
+    options.oracle,
+    listYears(initial),
+    environment.pinnedCommit,
+    listActiveFamilies(initial).some(isOrdinaryFamily),
+  ).cacheKey;
   const expected = stored ?? createInitialExpectedCounts(environment.pinnedCommit, platform);
   const isReferencePlatform = platform === expected.oracleFingerprints.platform;
   const excludedDates = isReferencePlatform ? [] : Object.keys(expected.platformDependentDays).sort();

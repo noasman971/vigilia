@@ -13,13 +13,16 @@
 #   - l'ordre et les sauts de l'Ordo : ordo (ordo.pl, l. 16-39 : $solemn du triduum, « Full text »),
 #     specials (propers.pl, l. 43-48 : règle « Communicantes » ; l. 64-83 : blocs « !*& ») ; les parties
 #     ajoutées avant et après l'Ordo (ordo.pl, l. 35-66) ne sont pas recopiées : ordo lui-même les rend ;
-#   - les quatre renvois de itemissaest (propers.pl, l. 1257-1260).
+#   - les quatre renvois de itemissaest (propers.pl, l. 1257-1260) ;
+#   - la lecture d'un appel « & » ou « $ » par resolve_refs (ordo.pl, l. 92-108) et la boucle sur les unités
+#     de print_content (horas/webdia.pl, l. 1024-1043), pour l'ordinaire.
 # Avis complet de la licence MIT : THIRD_PARTY_LICENSES.md.
 # Conception : docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md, sections 8.1, 8.2 et 8.6.
 #
 # Usage, avec pour dossier courant la racine de la copie de Divinum Officium :
 #   perl liturgy-oracle.pl --domain horas --from 2026-01-01 --to 2026-12-31
-#   perl liturgy-oracle.pl --domain missa --from 2026-01-01 --to 2026-12-31 [--propers]
+#   perl liturgy-oracle.pl --domain missa --from 2026-01-01 --to 2026-12-31 [--propers | --ordinary]
+#   perl liturgy-oracle.pl --domain missa --from 2026-04-02 --to 2026-04-02 --ordinary --final-text
 # Lancé par src/liturgy/run-oracle.ts, avec PERL_HASH_SEED=0 et PERL_PERTURB_KEYS=0.
 #
 # Réglages : « Rubrics 1960 - 1960 », latin, langue de repli « English », diocèse « Generale », messe lue
@@ -39,12 +42,19 @@
 # elles rendent le même résultat. Exceptions, en mode --propers : resolve_refs rend son texte tel quel et
 # setfont rend « <<texte>> », pour donner le texte d'avant l'affichage ; et, le temps de lire les parties
 # ajoutées, ordo est appelé avec un Ordo d'une ligne et un affichage qui garde le script reçu.
+# En mode --ordinary, ordo est appelé tel quel (vrais getordinarium et specials) : seul print_content est
+# remplacé, pour garder le script ; setfont rend « <<texte>> », setcross et setvrbar leur argument. Ce mode a
+# son propre processus : prefatio change $rule (propers.pl, l. 1101), et un second appel des propres
+# fausserait le texte. Rubriques montrées ($rubrics = 1), comme sur le site de Divinum Officium.
 #
 # Sortie standard (UTF-8, JSON::PP, clés triées), une ligne par unité, champ « schema » = 2 :
 #   - office : une ligne par date ;
 #   - messe : une ligne par date et par messe ;
 #   - messe avec --propers : une ligne par date, messe et section : les quatorze sections de l'Ordo, et
-#     les parties ajoutées avant ([Prelude], première ligne) et après ([Post Missam], dernière ligne).
+#     les parties ajoutées avant ([Prelude], première ligne) et après ([Post Missam], dernière ligne) ;
+#   - messe avec --ordinary, champ « schema » = 3 : une ligne par date et par messe, qui ne donne que des
+#     empreintes (script, appels ; avec --final-text, unités affichées). Avant elles, une ligne « prayers » :
+#     les prières « $ ». Le texte d'une empreinte est écrit une fois, avant la première ligne qui la cite.
 # Les valeurs sont les chaînes brutes de Divinum Officium (fichiers avec « .txt », rangs en texte) ; la
 # normalisation est l'affaire du comparateur. Erreur standard : lignes « diagnostic TAB nom TAB valeur »,
 # lues par src/liturgy/run-oracle.ts. Le script ne lit que la copie et n'écrit rien sur le disque.
@@ -55,13 +65,13 @@ use utf8;
 
 our (%OPTIONS, $COPY_ROOT, $WARNING_COUNT, %WARNING_SAMPLES);
 
-# Lit la ligne de commande : --domain, --from, --to (une valeur chacune), --propers.
+# Lit la ligne de commande : --domain, --from, --to (une valeur chacune), --propers, --ordinary, --final-text.
 sub read_command_line {
   my @arguments = @_;
-  my %options = (propers => 0);
+  my %options = (propers => 0, ordinary => 0, 'final-text' => 0);
   while (@arguments) {
     my $name = shift @arguments;
-    if ($name eq '--propers') { $options{propers} = 1; next }
+    if ($name =~ /\A--(propers|ordinary|final-text)\z/) { $options{$1} = 1; next }
     my ($key) = $name =~ /\A--(domain|from|to)\z/
       or die "liturgy-oracle.pl : option inconnue « $name ».\n";
     die "liturgy-oracle.pl : valeur manquante après $name.\n" unless @arguments;
@@ -74,8 +84,14 @@ sub read_command_line {
       unless defined $options{$bound} && $options{$bound} =~ /\A\d{4}-\d{2}-\d{2}\z/;
   }
   die "liturgy-oracle.pl : --from après --to.\n" if $options{from} gt $options{to};
-  die "liturgy-oracle.pl : --propers ne vaut que pour --domain missa.\n"
-    if $options{propers} && $options{domain} ne 'missa';
+  for my $mode (qw(propers ordinary)) {
+    die "liturgy-oracle.pl : --$mode ne vaut que pour --domain missa.\n"
+      if $options{$mode} && $options{domain} ne 'missa';
+  }
+  die "liturgy-oracle.pl : --propers et --ordinary demandent deux processus.\n"
+    if $options{propers} && $options{ordinary};
+  die "liturgy-oracle.pl : --final-text ne vaut qu'avec --ordinary.\n"
+    if $options{'final-text'} && !$options{ordinary};
   return %options;
 }
 
@@ -105,6 +121,8 @@ BEGIN {
   };
 }
 
+use Digest::SHA ();
+use Encode ();
 use JSON::PP ();
 use Time::HiRes ();
 use Time::Local ();
@@ -113,7 +131,9 @@ binmode STDOUT, ':raw:encoding(UTF-8)';
 
 my $DOMAIN = $OPTIONS{domain};
 my $IS_PROPERS_MODE = $OPTIONS{propers};
+my $IS_ORDINARY_MODE = $OPTIONS{ordinary};
 my $SCHEMA_VERSION = 2;
+my $ORDINARY_SCHEMA_VERSION = 3;
 
 # Valeur des clés « communicantes » et « hancIgitur » quand l'Ordo prend la section [Communicantes] du
 # gagnant (propers.pl, l. 43-48).
@@ -122,6 +142,7 @@ my $WINNER_COMMUNICANTES_KEY = 'winner:Communicantes';
 my $PREFATIONES_SETUPSTRING_DEPTH = 0;
 my %COUNTS = map { $_ => 0 } qw(units error-units unknown-commemoration-sources unknown-preface-keys
   unknown-communicantes-keys unknown-dismissals transfered-calls transfered-tempora-return);
+@COUNTS{qw(definitions unknown-calls)} = (0, 0) if $IS_ORDINARY_MODE;
 
 # CGI est absent du Perl de Git pour Windows : un objet muet suffit à strictparam.
 {
@@ -158,7 +179,8 @@ sub set_global_options {
   $main::votive = 'Hodie';
   ($main::Ck, $main::only, $main::caller, $main::column) = (0, 1, 0, 1);
   ($main::error, $main::debug) = ('', '');
-  ($main::rubrics, $main::solemn, $main::priest) = (0, 0, 0);
+  # Ordinaire : rubriques montrées. $solemn reste à 0 : ordo le met lui-même à 1 au triduum (l. 18-19).
+  ($main::rubrics, $main::solemn, $main::priest) = ($IS_ORDINARY_MODE ? 1 : 0, 0, 0);
   $main::datafolder = "web/www/$DOMAIN";
   ($main::comrank, $main::litaniaflag, $main::octavam) = (0, 0, '');
   if ($DOMAIN eq 'horas') {
@@ -308,10 +330,20 @@ sub watch_propers {
   };
 }
 
+# Mode --ordinary : marques d'affichage neutres. resolve_refs reste la vraie fonction (--final-text).
+sub watch_ordinary {
+  no strict 'refs';
+  no warnings 'redefine';
+  *main::setfont = sub { my (undef, $text) = @_; return defined $text ? "<<$text>>" : '' };
+  *main::setcross = sub { return $_[0] };
+  *main::setvrbar = sub { return $_[0] };
+}
+
 watch_transfered();
 watch_office_commemorations() if $DOMAIN eq 'horas';
-watch_mass_commemorations() if $DOMAIN eq 'missa';
+watch_mass_commemorations() if $DOMAIN eq 'missa' && !$IS_ORDINARY_MODE;
 watch_propers() if $IS_PROPERS_MODE;
+watch_ordinary() if $IS_ORDINARY_MODE;
 
 # --- Utilitaires ---
 sub clean {
@@ -483,7 +515,7 @@ sub read_mass_choices {
 }
 
 # Passe de specials (propers.pl, l. 21-113) sur Ordo/Ordo.txt : les crochets « !*& » sont évalués avant
-# toute fonction « & », avec $solemn = 1 du mercredi au samedi saints (ordo.pl, l. 18-19 et 32). Plus
+# toute fonction « & », avec $solemn = 1 du jeudi au samedi saints (ordo.pl, l. 18-19 et 32). Plus
 # deux branches de l'Ordo, lues sur $rule à ce moment-là : la règle « Communicantes » (propers.pl,
 # l. 43-48) et « Full text » (ordo.pl, l. 35-39 : seule la section [Prelude] du gagnant est affichée).
 sub read_ordo_hooks {
@@ -886,7 +918,113 @@ sub print_mass_propers {
   $print_section->(@$after);
 }
 
-# Chaque messe d'un jour : precedence avec $missanumber, puis les clés ou les propres.
+# --- Ordinaire (mode --ordinary) ---
+
+# Fonctions des dix propres : leurs textes sont dans la sortie --propers, elles ne sont pas appelées ici.
+my %PROPER_CALLS = map { ("&$_" => 1) }
+  qw(introitus collect lectio graduale evangelium offertorium secreta prefatio communio postcommunio);
+# Fonctions que les propres citent (« &Gloria » de l'introït) : toujours évaluées, même si le script ne les
+# appelle pas (messe des défunts). Elles ne changent aucune variable (propers.pl, l. 836-855 et 1229-1235).
+my @CALLS_CITED_BY_PROPERS = ('&Gloria', '&DominusVobiscum');
+
+# Empreinte d'un texte (16 premiers chiffres du SHA-256 de son UTF-8). Une ligne de définition donne le texte
+# la première fois.
+my %DEFINED_TEXTS;
+
+sub define_text {
+  my ($text) = @_;
+  my $fingerprint = substr(Digest::SHA::sha256_hex(Encode::encode('UTF-8', $text)), 0, 16);
+  if (!$DEFINED_TEXTS{$fingerprint}++) {
+    $COUNTS{definitions}++;
+    print $JSON->encode({schema => $ORDINARY_SCHEMA_VERSION, define => $fingerprint, text => $text}), "\n";
+  }
+  return $fingerprint;
+}
+
+# Prières « $Nom » : chaque section de Ordo/Prayers.txt, rendue par expand comme à l'affichage. Les propres en
+# citent (« $Per Dominum ») que le script d'une messe ne porte pas. Une fois par sortie : elles ne dépendent
+# que de la version (LanguageTextTools.pm, l. 152-167).
+sub print_prayers {
+  my %sections = %{main::setupstring('Latin', 'Ordo/Prayers.txt')};
+  my %prayers;
+  for my $name (sort grep { $_ ne '__preamble' } keys %sections) {
+    $prayers{"\$$name"} = define_text(remove_carriage_returns(main::expand("\$$name", 'Latin')));
+  }
+  die "liturgy-oracle.pl : aucune prière dans Ordo/Prayers.txt.\n" unless %prayers;
+  print $JSON->encode({schema => $ORDINARY_SCHEMA_VERSION, prayers => \%prayers}), "\n";
+}
+
+# Script de la messe : ce qu'ordo donne à l'affichage, après specials et les parties ajoutées. Un élément par
+# ligne de l'Ordo, ou par morceau de [Prelude] et de [Post Missam] (coupés sur « _ »).
+sub read_ordinary_script {
+  my $script;
+  {
+    no strict 'refs';
+    no warnings 'redefine';
+    local *main::print_content = sub { $script = [@{$_[1]}]; return };
+    main::ordo();
+  }
+  die "liturgy-oracle.pl : ordo n'a rien affiché.\n" unless defined $script;
+  return $script;
+}
+
+# Appel d'une ligne du script, comme resolve_refs le lit (ordo.pl, l. 92-108) : « ~ » de fin, points et
+# espaces de bord ôtés ; undef pour une autre ligne.
+sub read_call_token {
+  my ($line) = @_;
+  $line =~ s/\A\s+|\s+\z//g;
+  $line =~ s/~\z//;
+  return undef if $line !~ /\A[\$\&]/ || $line =~ /(?:callpopup|rubrics)/i;
+  $line =~ s/\.//g;
+  return $line =~ s/\s+\z//r;
+}
+
+# Valeur de chaque appel du script hors des dix propres. Exception : « &evangelium » d'une règle « Maundi »,
+# seul propre dont le texte change avec $rubrics (rubriques du Mandatum : norubr1, l. 1070-1073 et 1149-1159).
+sub read_ordinary_calls {
+  my ($script) = @_;
+  my $has_mandatum = (defined $main::rule ? $main::rule : '') =~ /Maundi/i;
+  my %calls;
+  for my $token (@CALLS_CITED_BY_PROPERS, map { read_call_token($_) } map { split /\n/ } @$script) {
+    next if !defined $token || exists $calls{$token};
+    next if $PROPER_CALLS{$token} && !($token eq '&evangelium' && $has_mandatum);
+    my $text = remove_carriage_returns(main::expand($token, 'Latin'));
+    # Prière absente de Ordo/Prayers.txt : prayer rend son nom (LanguageTextTools.pm, l. 157-161).
+    $COUNTS{'unknown-calls'}++ if !defined $text || $token eq "\$$text";
+    $calls{$token} = define_text(defined $text ? $text : '');
+  }
+  return \%calls;
+}
+
+# Unités affichées (--final-text) : découpe de print_content, « resolve_refs » de chaque unité ; une unité
+# faite de « _ » et de blancs n'affiche aucun texte.
+sub read_final_units {
+  my ($script) = @_;
+  my @units;
+  my $index = 0;
+  while ($index < @$script) {
+    (my $text, $index) = main::getunit($script, $index);
+    next unless $text && $text !~ /\A[_\s]+\z/;
+    $text = remove_carriage_returns(main::resolve_refs($text, 'Latin'));
+    push @units, define_text($text) if $text =~ /\S/;
+  }
+  return \@units;
+}
+
+sub print_mass_ordinary {
+  my ($iso, $mass) = @_;
+  my $script = read_ordinary_script();
+  my @lines = map { remove_carriage_returns(defined $_ ? $_ : '') =~ s/\n\z//r } @$script;
+  my %unit = (schema => $ORDINARY_SCHEMA_VERSION, date => $iso, domain => 'missa',
+    massNumber => $mass->{massNumber}, winner => $main::winner);
+  $unit{script} = define_text(join("\n", @lines));
+  $unit{calls} = read_ordinary_calls($script);
+  $unit{finalText} = read_final_units($script) if $OPTIONS{'final-text'};
+  $unit{error} = read_engine_error();
+  print_unit(\%unit);
+}
+
+# Chaque messe d'un jour : precedence avec $missanumber, puis les clés, les propres ou l'ordinaire.
 sub print_mass_date {
   my ($iso) = @_;
   my @choices;
@@ -898,20 +1036,23 @@ sub print_mass_date {
       $count = @choices || 1;
     }
     my %mass = (massNumber => $number, massCount => $count, massChoice => (@choices ? $choices[$number - 1] : undef));
-    $IS_PROPERS_MODE ? print_mass_propers($iso, \%mass) : print_mass_day($iso, \%mass);
+    if ($IS_ORDINARY_MODE) { print_mass_ordinary($iso, \%mass) }
+    elsif ($IS_PROPERS_MODE) { print_mass_propers($iso, \%mass) }
+    else { print_mass_day($iso, \%mass) }
   }
 }
 
 # --- Boucle principale ---
 my @DATES = list_dates($OPTIONS{from}, $OPTIONS{to});
 my $STARTED_AT = Time::HiRes::time();
+print_prayers() if $IS_ORDINARY_MODE;
 for my $iso (@DATES) {
   $DOMAIN eq 'horas' ? print_office_day($iso) : print_mass_date($iso);
 }
 my $ELAPSED = Time::HiRes::time() - $STARTED_AT;
 
 printf STDERR "diagnostic\tdomain\t%s\n", $DOMAIN;
-printf STDERR "diagnostic\tmode\t%s\n", $IS_PROPERS_MODE ? 'propers' : 'days';
+printf STDERR "diagnostic\tmode\t%s\n", $IS_ORDINARY_MODE ? 'ordinary' : $IS_PROPERS_MODE ? 'propers' : 'days';
 printf STDERR "diagnostic\tperl-version\t%s\n", $^V;
 printf STDERR "diagnostic\tdates\t%d\n", scalar @DATES;
 printf STDERR "diagnostic\t%s\t%d\n", $_, $COUNTS{$_} for sort keys %COUNTS;

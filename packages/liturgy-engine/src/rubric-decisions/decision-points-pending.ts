@@ -12,7 +12,8 @@
  * (`packages/liturgy-engine/test/rubric-decisions/<id>.test.ts`).
  *
  * Les entrées hors de la phase 2 (phases 3 et 5, hors phase, propres locaux) n'y sont pas : elles n'ont
- * pas de point de décision avant leur phase.
+ * pas de point de décision avant leur phase. Celles dont le point est écrit sont nommées par
+ * `DECISION_POINTS_OUTSIDE_PHASE_2`.
  */
 import { getRubricDecision, type RubricDecisionId } from './decision-register.ts';
 
@@ -26,13 +27,17 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
   // pentecostVigilOfficeColor, sacredHeartColor, dedicationFeasts, trinityAndCorpusChristiColor).
 ];
 
+/** Décisions hors de la phase 2 dont le point est écrit : l'ordinaire de la messe (phase 3). */
+export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = ['lowMassIncensation'];
+
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
 
 /**
- * Vrai si le point de décision est écrit : décision de la phase 2, hors de `DECISION_POINTS_PENDING`.
- * Une entrée hors de la phase 2 n'a pas de point de décision avant sa phase.
+ * Vrai si le point de décision est écrit : décision de la phase 2, hors de `DECISION_POINTS_PENDING`, ou
+ * nommée par `DECISION_POINTS_OUTSIDE_PHASE_2`.
  * @param id Décision du registre.
  */
 export function hasDecisionPoint(id: RubricDecisionId): boolean {
+  if (DECISION_POINTS_OUTSIDE_PHASE_2.includes(id)) return true;
   return getRubricDecision(id).phase === 2 && !PENDING.has(id);
 }

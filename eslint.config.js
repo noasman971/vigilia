@@ -9,6 +9,7 @@
 // (pas dans les tests) ; ni `Date` ni module de Node dans le moteur ; pas de module de Node dans le
 // lecteur de contenu, sauf dans `src/node/` ; contrat de données lu par `import type` seulement dans
 // le moteur, qui n'importe aucun autre paquet de Vigilia ni rien par `import()` (lot P05).
+// Phase 3 : `text-markup` est pur lui aussi, sans `Date`, sans module de Node, sans autre paquet.
 import { builtinModules } from 'node:module';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -108,10 +109,28 @@ export default defineConfig(
       'packages/liturgy-engine/src/**/*.ts',
       'packages/liturgy-engine/test/**/*.ts',
       'packages/content-reader/src/**/*.ts',
+      'packages/text-markup/src/**/*.ts',
+      'packages/text-markup/test/**/*.ts',
     ],
     ignores: ['packages/content-reader/src/node/**'],
     rules: {
       'no-restricted-imports': ['error', NODE_MODULES_RESTRICTION],
+    },
+  },
+  {
+    // Mise en forme des textes : du texte à des blocs, rien d'autre. Elle tourne dans l'app et le site.
+    files: ['packages/text-markup/src/**/*.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'Date', message: "Pas de Date : la mise en forme d'un texte ne dépend pas du jour." },
+      ],
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [{ group: ['@vigilia/*'], message: "text-markup ne dépend d'aucun autre paquet." }],
+        },
+      ],
     },
   },
   {

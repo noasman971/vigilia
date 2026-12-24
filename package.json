@@ -18,6 +18,7 @@
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces --if-present",
     "test:contenu": "npm run test:contenu --workspaces --if-present",
+    "test:ui": "npm run test:ui --workspaces --if-present",
     "verifier-droits": "npm run verifier-droits -w @vigilia/content-builder",
     "contenu": "npm run contenu -w @vigilia/content-builder --",
     "contenu:sources": "npm run contenu:sources -w @vigilia/content-builder --",
@@ -27,7 +28,8 @@
     "liturgie:oracle": "npm run liturgie:oracle -w @vigilia/reference-comparison --",
     "liturgie:comparer": "npm run liturgie:comparer -w @vigilia/reference-comparison --",
     "liturgie:mesurer": "npm run liturgie:mesurer -w @vigilia/reference-comparison --",
-    "test:oracle": "npm run test:oracle -w @vigilia/reference-comparison"
+    "test:oracle": "npm run test:oracle -w @vigilia/reference-comparison",
+    "contenu:app": "npm run contenu:app -w @vigilia/mobile --"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -42,6 +44,9 @@
   "overrides": {
     "simple-plist": {
       "plist": "^5.2.2"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0"
     }
   }
 }

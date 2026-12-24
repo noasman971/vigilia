@@ -84,6 +84,17 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
 | `CalendarData`, `TextLookup`, `FileHeaders`, `StoredVariant`, `FixedCalendarEntry`, `FileId`, `CALENDAR_SECTION_PATTERN` | Contrat entre le moteur et les données (`src/engine-data.ts`, plus bas) |
 
+### Sous-chemins
+
+| Import | Contenu | Charge zod ? |
+|---|---|---|
+| `@vigilia/content-schema` | Tout ce qui précède | oui |
+| `@vigilia/content-schema/database-schema` | Schéma SQL, version, `TEXT_DOMAINS`, noms de `metadata` (`src/database-schema.ts`) | non |
+| `@vigilia/content-schema/engine-data` | Contrat du moteur (`src/engine-data.ts`) | non |
+
+`content-reader` prend ses valeurs par les sous-chemins : zod, qui ne sert qu'à valider les fiches, n'entre pas dans
+l'app par lui. Un `import type` peut viser l'index : il ne charge rien.
+
 ## Contrat du moteur : `src/engine-data.ts`
 
 Types seulement, plus une expression régulière (ADR 0008, section 4.2). Le moteur l'importe par

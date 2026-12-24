@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { RUBRIC_SOURCES, type RubricCitation } from '../../src/explanation/citations.ts';
 import {
+  DECISION_POINTS_OUTSIDE_PHASE_2,
   DECISION_POINTS_PENDING,
   hasDecisionPoint,
 } from '../../src/rubric-decisions/decision-points-pending.ts';
@@ -14,6 +15,7 @@ import {
   listRubricDecisionOptions,
   RUBRIC_DECISION_IDS,
   RUBRIC_DECISIONS,
+  type RubricDecisionId,
 } from '../../src/rubric-decisions/decision-register.ts';
 import type { DaySet, RubricDecision } from '../../src/rubric-decisions/decision-types.ts';
 
@@ -61,9 +63,9 @@ function count(predicate: (decision: RubricDecision) => boolean): number {
 }
 
 describe('registre : identifiants et options', () => {
-  it('62 entrées, identifiants uniques en camelCase', () => {
-    expect(DECISIONS).toHaveLength(62);
-    expect(new Set(RUBRIC_DECISION_IDS).size).toBe(62);
+  it('71 entrées, identifiants uniques en camelCase', () => {
+    expect(DECISIONS).toHaveLength(71);
+    expect(new Set(RUBRIC_DECISION_IDS).size).toBe(71);
     for (const id of RUBRIC_DECISION_IDS) expect(id).toMatch(/^[a-z][A-Za-z0-9]*$/u);
   });
 
@@ -125,12 +127,12 @@ describe('registre : lectures et états (politique A)', () => {
     }
   });
 
-  it('disagreesOn nul si et seulement si confirmation, une seule option, ou hors de la phase 2', () => {
+  it('disagreesOn nul si et seulement si confirmation, une seule option, ou point hors de la phase 2 pas écrit', () => {
     for (const decision of DECISIONS) {
       const hasNoChoice =
         decision.kind === 'confirmation' ||
         listRubricDecisionOptions(decision).length === 1 ||
-        decision.phase !== 2;
+        (decision.phase !== 2 && !hasDecisionPoint(decision.id as RubricDecisionId));
       expect(decision.disagreesOn === null, decision.id).toBe(hasNoChoice);
     }
   });
@@ -158,28 +160,28 @@ describe('registre : lectures et états (politique A)', () => {
 });
 
 describe('registre : comptes attendus (ADR 0008, section 7.6 ; changent sur réponse du propriétaire ou question nouvelle)', () => {
-  it('writtenRubricsOption : autre que do 19, do 10, nulle 33', () => {
+  it('writtenRubricsOption : autre que do 19, do 10, nulle 42', () => {
     expect(count((d) => d.writtenRubricsOption !== null && d.writtenRubricsOption !== 'do')).toBe(19);
     expect(count((d) => d.writtenRubricsOption === 'do')).toBe(10);
-    expect(count((d) => d.writtenRubricsOption === null)).toBe(33);
+    expect(count((d) => d.writtenRubricsOption === null)).toBe(42);
   });
 
-  it('états : provisional 29, pending 33, decided 0', () => {
+  it('états : provisional 29, pending 42, decided 0', () => {
     expect(count((d) => d.status.state === 'provisional')).toBe(29);
-    expect(count((d) => d.status.state === 'pending')).toBe(33);
+    expect(count((d) => d.status.state === 'pending')).toBe(42);
     expect(count((d) => d.status.state === 'decided')).toBe(0);
   });
 
-  it('disagreesOn : dates 14, mesuré 20, nul 28', () => {
+  it('disagreesOn : dates 14, mesuré 21, nul 36', () => {
     expect(count((d) => d.disagreesOn?.kind === 'dates')).toBe(14);
-    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(20);
-    expect(count((d) => d.disagreesOn === null)).toBe(28);
+    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(21);
+    expect(count((d) => d.disagreesOn === null)).toBe(36);
   });
 
-  it('phases : 49 entrées de la phase 2, 8 de la phase 5, 1 de la phase 3, 2 hors phase, 2 locales', () => {
+  it('phases : 49 entrées de la phase 2, 8 de la phase 5, 10 de la phase 3, 2 hors phase, 2 locales', () => {
     expect(count((d) => d.phase === 2)).toBe(49);
     expect(count((d) => d.phase === 5)).toBe(8);
-    expect(count((d) => d.phase === 3)).toBe(1);
+    expect(count((d) => d.phase === 3)).toBe(10);
     expect(count((d) => d.phase === 'out-of-phase')).toBe(2);
     expect(count((d) => d.phase === 'local')).toBe(2);
   });
@@ -191,11 +193,18 @@ describe('points de décision en attente', () => {
     for (const id of DECISION_POINTS_PENDING) expect(getRubricDecision(id).phase, id).toBe(2);
   });
 
-  it('hasDecisionPoint : phase 2 et hors de la liste ; jamais hors de la phase 2', () => {
+  it('DECISION_POINTS_OUTSIDE_PHASE_2 : l’encensement de l’ordinaire, seul', () => {
+    expect(DECISION_POINTS_OUTSIDE_PHASE_2).toEqual(['lowMassIncensation']);
+    for (const id of DECISION_POINTS_OUTSIDE_PHASE_2) expect(getRubricDecision(id).phase, id).toBe(3);
+  });
+
+  it('hasDecisionPoint : phase 2 et hors de la liste, ou point écrit hors de la phase 2', () => {
     for (const id of RUBRIC_DECISION_IDS) {
-      const expected = getRubricDecision(id).phase === 2 && !DECISION_POINTS_PENDING.includes(id);
+      const isPhase2Point = getRubricDecision(id).phase === 2 && !DECISION_POINTS_PENDING.includes(id);
+      const expected = isPhase2Point || DECISION_POINTS_OUTSIDE_PHASE_2.includes(id);
       expect(hasDecisionPoint(id), id).toBe(expected);
     }
     expect(hasDecisionPoint('sungMassCommemorations')).toBe(false);
+    expect(hasDecisionPoint('leoninePrayers')).toBe(false);
   });
 });

@@ -69,7 +69,7 @@ export const liturgyExpectedCountsSchema = z.strictObject({
     platform: z.string().min(1),
     divinumOfficiumCommit: z.string().regex(/^[0-9a-f]{40}$/u),
     outputs: z.record(
-      z.string().regex(/^(?:horas|missa|propers)-\d{4}\.jsonl$/u),
+      z.string().regex(/^(?:horas|missa|propers|ordinary)-\d{4}\.jsonl$/u),
       z.string().regex(/^sha256:[0-9a-f]{64}$/u),
     ),
   }),

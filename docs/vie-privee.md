@@ -6,22 +6,30 @@ La pratique religieuse est une donnée sensible (RGPD, article 9). D'où les pri
 - tout ce qui sert à prier marche **hors ligne** ;
 - **aucune donnée personnelle ne quitte le téléphone**, sauf si l'utilisateur l'exporte lui-même.
 
-## État en phase 0
+## État en phase 3
 
-L'app n'a qu'un écran vide. Elle ne stocke rien et n'envoie rien.
+Tout reste sur le téléphone. L'app n'appelle aucun serveur. Une exception, à régler avant tout build iOS : la
+sauvegarde iCloud (tableau).
 
 | Point | État |
 |---|---|
-| Données stockées | Aucune |
+| Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
+| Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
+| Effacement | « Effacer mes réglages et ma place » vide la base des préférences. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
+| Recherche | Ce que la personne cherche n'est ni gardé ni noté |
+| Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
+| Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `INTERNET` seulement. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
+| Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
 
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.
 
-**À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6).
+**À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6), avec
+`expo-haptics`, qui n'est pas installé d'ici là.
 
 ## Outils de développement
 
@@ -40,8 +48,7 @@ Rien de ce tableau n'existe encore. Chaque ligne sera vérifiée sur un vrai té
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
-| Préférences (thème, taille du texte) | MMKV | Rien de sensible dedans | Réglages, ou désinstallation | 3 |
-| Position de lecture, neuvaines, notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à étudier | Réglages, ou désinstallation | 3 à 8 |
+| Neuvaines, notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à étudier | Réglages, ou désinstallation | 6 à 8 |
 | Rappels | Notifications locales du système | Aucun serveur | Réglages | 6 |
 | Carnet de confession | Base chiffrée séparée (SQLCipher), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |

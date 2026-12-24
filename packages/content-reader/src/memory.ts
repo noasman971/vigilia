@@ -2,15 +2,14 @@
  * Données en mémoire, pour les tests sans base : mêmes règles que la lecture de la base
  * (`assembleCalendarData`), textes donnés dans « l'ordre de la base ».
  */
-import {
-  CONTENT_DATABASE_SCHEMA_VERSION,
-  type CalendarData,
-  type FileId,
-  type FixedCalendarEntry,
-  type StoredVariant,
-  type TextDomain,
-  type TextLookup,
-} from '@vigilia/content-schema';
+import { CONTENT_DATABASE_SCHEMA_VERSION, type TextDomain } from '@vigilia/content-schema/database-schema';
+import type {
+  CalendarData,
+  FileId,
+  FixedCalendarEntry,
+  StoredVariant,
+  TextLookup,
+} from '@vigilia/content-schema/engine-data';
 import {
   assembleCalendarData,
   CALENDAR_LANGUAGE,

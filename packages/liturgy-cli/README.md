@@ -162,6 +162,9 @@ npm run test:contenu -w @vigilia/liturgy-cli
   les quatre 10 mai de DO hors de 2020-2050 (`compose-mass.test.ts`, lot P13) ;
 - parties ajoutées avant et après la messe : les 217 messes de 2020-2050 qui en ont une, longueur et
   empreinte de chaque texte relevées dans l'oracle, sources (`added-parts.test.ts`) ;
+- ordinaire de la messe au fil (phase 3) : titres, crochets et appels de l'Ordo connus du moteur ; toutes
+  les messes de 2020-2050 (ordre des parties, omissions, aucun texte absent, aucun appel oublié) ; jours
+  types ; `lowMassIncensation` sous ses deux options (`ordinary.test.ts`, environ 1 min 30) ;
 - jours des décisions de la couleur, office et messe, égaux à `appliesOn`, et paramètres des étapes
   `color.*` (`color-days.test.ts`, lot P14) ;
 - exemples des décisions de rubriques : 34 exemples de 33 entrées de la phase 2 à deux options ou

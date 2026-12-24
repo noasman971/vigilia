@@ -61,6 +61,12 @@ function hasFrom(texts: MassTexts, office: OfficeFile | null, section: string): 
   return office !== null && hasOfficeSection(texts.reader, office, section);
 }
 
+/** [Rule] du fichier. Elle dit quel texte prendre et n'est pas dite : rien n'est noté aux sources. */
+function readRuleFrom({ reader }: MassTexts, office: OfficeFile | null): string {
+  if (office === null) return '';
+  return readOfficeSection({ ...reader, sources: [] }, office, 'Rule') ?? '';
+}
+
 /** `%w` de `oratio` : formulaire, ou dimanche de la semaine (`Oratio Dominica`, l. 172-176). */
 function selectOrationOffice(texts: MassTexts, type: OrationType): OfficeFile | null {
   if (!/Oratio Dominica/i.test(texts.rule) || hasFrom(texts, texts.winner, type)) return texts.winner;
@@ -87,7 +93,7 @@ function readDayOration(texts: MassTexts, office: OfficeFile | null, type: Orati
   let text = readFrom(texts, office, weekday ? `${type}W` : type) ?? '';
   if (text === '' && texts.commune !== null) text = readFrom(texts, texts.commune, type) ?? '';
   text = applyName(texts, office, text, type);
-  text = applyPapalRule(texts, readFrom(texts, office, 'Rule') ?? '', text, type);
+  text = applyPapalRule(texts, readRuleFrom(texts, office), text, type);
   if (text === '' && /tempora/i.test(texts.winnerFile ?? '')) {
     const sunday = openOfficeFile(texts.reader, `Tempora/${texts.week}-0`);
     text = readFrom(texts, sunday, type) ?? '';
@@ -97,7 +103,7 @@ function readDayOration(texts: MassTexts, office: OfficeFile | null, type: Orati
 
 /** Vrai si *sub unica* ôte la conclusion de l'oraison du jour (l. 218-222). */
 function isSubUnica(texts: MassTexts): boolean {
-  const retainedRule = readFrom(texts, texts.retained, 'Rule') ?? '';
+  const retainedRule = readRuleFrom(texts, texts.retained);
   return (
     /Sub unica conclusione in commemoratione/i.test(retainedRule) ||
     /Sub unica concl(usione)?\s*$/im.test(texts.rule) ||

@@ -50,6 +50,11 @@ function createCountingSide(): { side: VigiliaSide; calls: string[] } {
         appliedDecisions: [createTrace('composita')],
       };
     },
+    composeOrdinary: () => {
+      calls.push('composeOrdinary');
+      const texts = { script: '&ficta  \n\n', calls: new Map([['&ficta', 'Tex tus.']]), text: 'Tex\ntus.' };
+      return { texts, appliedDecisions: [createTrace('ordinaria')] };
+    },
   };
   return { side, calls };
 }
@@ -81,6 +86,23 @@ describe('collectVigiliaValues', () => {
     expect(propers.appliedDecisions.map((trace) => trace.decisionId)).toEqual(['composita']);
     expect(propers.values.get('2030-01-01|missa:1|propers.Introitus')?.value).toBe('Textus.\n');
     expect(propers.values.get('2030-01-01|missa:1|propers.Lectio')?.value).toBeNull();
+  });
+
+  it('ordinaire : composeOrdinary seul, même normalisation que pour Divinum Officium', () => {
+    const { side, calls } = createCountingSide();
+    const active = new Set<KeyFamily>([
+      'missa.ordinary.script',
+      'missa.ordinary.calls',
+      'missa.ordinary.text',
+    ]);
+    const { values, appliedDecisions } = collectVigiliaValues(side, '2030-01-01', CURRENT, active);
+    expect(calls).toEqual(['planMass', 'composeOrdinary']);
+    expect(appliedDecisions.map((trace) => trace.decisionId)).toEqual(['ordinaria']);
+    expect([...values].map(([unit, { value }]) => [unit, value])).toEqual([
+      ['2030-01-01|missa:1|ordinary.script', '&ficta'],
+      ['2030-01-01|missa:1|ordinary.calls', '&ficta Tex tus.'],
+      ['2030-01-01|missa:1|ordinary.text', 'Tex tus.'],
+    ]);
   });
 
   it('refuse une clé active non calculée', () => {

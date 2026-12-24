@@ -18,8 +18,8 @@ export const ORACLE_EXIT_CODES = {
 
 /** Rappel de l'usage, ajouté aux erreurs d'options. */
 export const ORACLE_USAGE =
-  'Usage : npm run liturgie:oracle [-- --from <année> --to <année> --propers --jobs <n> --output <dossier> ' +
-  '--force --compare-fingerprints <fichier>]';
+  'Usage : npm run liturgie:oracle [-- --from <année> --to <année> --propers --ordinary --jobs <n> ' +
+  '--output <dossier> --force --compare-fingerprints <fichier>]';
 
 /** Années par défaut : celles de la comparaison (ADR 0008, section 8.8). */
 export const DEFAULT_ORACLE_YEARS = { first: 2020, last: 2050 } as const;
@@ -33,6 +33,7 @@ export type OracleCommandOptions = {
   firstYear: number;
   lastYear: number;
   shouldIncludePropers: boolean;
+  shouldIncludeOrdinary: boolean;
   jobs: number;
   /** Dossier des sorties, absolu. */
   output: string;
@@ -71,12 +72,22 @@ function createDefaultOptions(defaults: { jobs: number; output: string }): Oracl
     firstYear: DEFAULT_ORACLE_YEARS.first,
     lastYear: DEFAULT_ORACLE_YEARS.last,
     shouldIncludePropers: false,
+    shouldIncludeOrdinary: false,
     jobs: defaults.jobs,
     output: defaults.output,
     isForced: false,
     compareFingerprintsPath: null,
     isRunRequested: false,
   };
+}
+
+/** Option sans valeur ; faux si le nom n'en est pas une. */
+function applyFlagOption(options: OracleCommandOptions, name: string | undefined): boolean {
+  if (name === '--propers') options.shouldIncludePropers = true;
+  else if (name === '--ordinary') options.shouldIncludeOrdinary = true;
+  else if (name === '--force') options.isForced = true;
+  else return false;
+  return true;
 }
 
 /**
@@ -93,9 +104,7 @@ export function readOracleCommandOptions(
   let hasRunOption = false;
   for (let index = 0; index < args.length; index++) {
     const name = args[index];
-    if (name === '--propers' || name === '--force') {
-      if (name === '--propers') options.shouldIncludePropers = true;
-      else options.isForced = true;
+    if (applyFlagOption(options, name)) {
       hasRunOption = true;
       continue;
     }

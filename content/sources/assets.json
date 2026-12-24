@@ -1,28 +1,92 @@
 {
   "assets": [
     {
-      "path": "apps/mobile/assets/images/android-icon-foreground.png",
-      "origin": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
-      "license": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "path": "apps/mobile/assets/fonts/Cormorant_500Medium.ttf",
+      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
       "rightsStatus": "licence_ouverte",
-      "proof": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
-      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391"
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
+      "sha256": "a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/Cormorant_600SemiBold.ttf",
+      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
+      "sha256": "dbcded15dd9192ae6af1040f644ea969856540f43d58a15e0e7a6cfcdb16bb99"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/Cormorant_700Bold.ttf",
+      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
+      "sha256": "28c03542210bb543d301320b49ce3d75436db9dab08f72c3e0b7c6dbce66045a"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/EBGaramond_400Regular.ttf",
+      "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
+      "sha256": "d5baed6e48bf4c99a770e6edc86ddaf67942bb1850491ed54f94d5c2c213531e"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/EBGaramond_400Regular_Italic.ttf",
+      "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
+      "sha256": "228da33df456ec4e0a149f33cfc2264d5bd500bdfcf55ee36710ca8df923cbd6"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/EBGaramond_500Medium.ttf",
+      "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
+      "sha256": "fa216955996d7490192e361eced78f5e3b50ae1742c5441bb635672f1600541a"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/EBGaramond_600SemiBold.ttf",
+      "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
+      "sha256": "32638f825bcb55d6940914fa0c3facdc81ce50d7761463efc46f3b7d1baf619d"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/VigiliaSignes-Regular.ttf",
+      "origin": "Vigilia Signes : dessin original du projet (la croix ✠), écrit par apps/mobile/scripts/build-signs-font.mjs. Aucune police n'a servi de source. Voir apps/mobile/ASSETS.md.",
+      "license": "MPL-2.0, comme le code du projet",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Le script contient tout le dessin et rend ce fichier octet pour octet (node scripts/build-signs-font.mjs --check).",
+      "sha256": "051693bc70691f1f4a874496cc4a20dcd50b90925ba1130b8347d26508019569"
+    },
+    {
+      "path": "apps/mobile/assets/images/android-icon-foreground.png",
+      "origin": "Dessin original du projet (la lampe sur son fil), écrit par apps/mobile/scripts/build-images.mjs. Aucune image n'a servi de source. Voir apps/mobile/ASSETS.md.",
+      "license": "MPL-2.0, comme le code du projet",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
+      "sha256": "13046d1c9de22dc770b0de629b74ac65922f718e3f4625a1c9604645f491644e"
     },
     {
       "path": "apps/mobile/assets/images/icon.png",
-      "origin": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
-      "license": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "origin": "Dessin original du projet (la lampe sur son fil), écrit par apps/mobile/scripts/build-images.mjs. Aucune image n'a servi de source. Voir apps/mobile/ASSETS.md.",
+      "license": "MPL-2.0, comme le code du projet",
       "rightsStatus": "licence_ouverte",
-      "proof": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
-      "sha256": "7a667804bb80a6a424a5daf18a2599c4f32237cf06fe78fc0de45dbb09e0eccf"
+      "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
+      "sha256": "9543ce7ff783e5232d3640990436cb9ffb2c4c010570f76016b952e681f25b38"
     },
     {
       "path": "apps/mobile/assets/images/splash-icon.png",
-      "origin": "Modèle officiel Expo expo-template-default 58.0.37 (npm, étiquette sdk-58), repris sans modification. Image provisoire : elle montre le logo d'Expo, marque non couverte par la licence, à remplacer avant publication. Voir apps/mobile/ASSETS.md.",
-      "license": "MIT, Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)",
+      "origin": "Dessin original du projet (la lampe sur son fil), écrit par apps/mobile/scripts/build-images.mjs. Aucune image n'a servi de source. Voir apps/mobile/ASSETS.md.",
+      "license": "MPL-2.0, comme le code du projet",
       "rightsStatus": "licence_ouverte",
-      "proof": "Fichier LICENSE de l'archive expo-template-default-58.0.37.tgz (SHA-1 b2b85c60d17067e647456c8778942d4885d8a697) ; fichier identique à celui de l'archive (même SHA-256).",
-      "sha256": "27b060a757a29038c9618586baa0ba3894dbe60d084c6059df497ff429c2d92f"
+      "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
+      "sha256": "a5566d1fb9630a08dc39efab85423b708c155f5c764ff4469204fc606108882f"
     }
   ]
 }

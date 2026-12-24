@@ -1,93 +1,178 @@
 # @vigilia/mobile
 
-L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Router.
+L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Router. Hors ligne, sans compte.
 
-Pour l'instant, elle n'a qu'un écran : « Vigilia » et « Application en construction ».
-Les vrais écrans arrivent en phase 3, après validation des parcours et des maquettes.
+## Ce que l'app fait
 
-## Commandes
-
-À lancer depuis la racine du dépôt, après `npm install` à la racine.
-
-| Commande | Rôle |
+| Écran | Ce qu'on y trouve |
 |---|---|
-| `npm run start -w @vigilia/mobile` | Lance le serveur Metro et affiche un QR code |
-| `npm run android -w @vigilia/mobile` | Lance Metro et ouvre l'app sur l'appareil Android branché ou l'émulateur |
-| `npm run ios -w @vigilia/mobile` | Même chose sur iOS : demande un Mac, donc inutilisable sous Windows |
-| `npm run typecheck -w @vigilia/mobile` | Vérifie les types (`tsc --noEmit`) |
-| `npm run lint -w @vigilia/mobile` | ESLint avec `eslint-config-expo`, aucun avertissement toléré |
+| Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
+| Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
+| Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
+| Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe |
+| Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
 
-Il n'y a pas de script `test` : l'app n'a pas encore de test (voir « Tests »).
+## Ce qu'elle ne fait pas encore
+
+| Quoi | Phase | Ce que l'app dit d'ici là |
+|---|---|---|
+| Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
+| Chapelet, rappels | 6 | La page du chapelet dit qu'il arrive. Rien n'annonce les rappels |
+| Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
+
+Un texte absent s'affiche absent. L'app n'en invente aucun.
 
 ## Ouvrir l'app sur Android
 
-L'app vide n'utilise que des modules inclus dans **Expo Go**. Pour l'ouvrir :
+L'app n'emploie que des modules présents dans **Expo Go** (choix du propriétaire, 3 décembre 2026).
 
-1. Installer Expo Go depuis le Play Store, sur le téléphone ou dans l'émulateur. Il doit prendre en charge le
+1. À la racine du dépôt, une seule fois :
+
+   ```powershell
+   npm install
+   npm run contenu        # construit la base publique (réseau la première fois)
+   ```
+
+2. Installer Expo Go depuis le Play Store, sur le téléphone ou dans l'émulateur. Il doit prendre en charge le
    SDK 58 : le Play Store ne propose que la version du dernier SDK.
-2. Au choix :
+3. Au choix :
    - `npm run start -w @vigilia/mobile`, puis scanner le QR code avec Expo Go (même réseau Wi-Fi) ;
    - `npm run android -w @vigilia/mobile`, avec un émulateur démarré ou un téléphone branché en débogage USB
      (visible dans `adb devices`).
 
-Plus tard, l'app utilisera des modules natifs absents d'Expo Go (SQLite chiffré, MMKV…). Il faudra alors un
-**build de développement** (`expo-dev-client`, construit par EAS Build ou `npx expo run:android`).
+Avant ces commandes, couper les statistiques d'usage de l'outil d'Expo : `$env:EXPO_NO_TELEMETRY = "1"`.
 
-**Vérifié le 3 décembre 2026** sur l'AVD `Pixel_9` (Android 16), avec Expo Go **58.0.6** :
-- `npm run android -w @vigilia/mobile` construit le bundle (1 282 modules) et ouvre l'écran d'accueil ;
-- thème clair, puis thème sombre (`adb shell cmd uimode night yes`) : le texte et le fond suivent le système,
-  sans rechargement ;
-- aucune erreur JavaScript dans Metro ni dans `logcat`.
+Au premier lancement, l'app copie ses textes dans le téléphone et les contrôle. Il faut environ 30 Mo libres.
 
-Expo Go a été installé depuis sa publication officielle
-(`github.com/expo/expo-go-releases`, `Expo-Go-58.0.6.apk`, 224 216 011 octets). Son SHA-256 est égal à celui
-publié par GitHub (`d15a4e02…0fb8`), et l'APK est signé par Expo (« Exponent JS »).
+### « Base absente »
 
-## Configuration (`app.json`)
+Metro a besoin de `apps/mobile/assets/content/contenu.db`, une copie de `content/build/public.sqlite`. Elle n'est
+jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` le lancent d'abord, tout seuls.
 
-- **Identifiants provisoires** : `ios.bundleIdentifier` et `android.package` valent `org.vigilia.app`.
-  Ils ne changent plus après la première publication : **à confirmer avant publication** (phase 12), avec le
-  nom définitif et le domaine de l'association.
-- **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
-  `SYSTEM_ALERT_WINDOW` et `VIBRATE`. Le modèle natif d'Expo les ajoute par défaut et les marque comme
-  facultatives. Reste `INTERNET`, utile à Metro en développement, puis au fond de carte, à l'audio et aux mises
-  à jour. Ce réglage s'applique aux builds, pas à Expo Go.
-  **À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6).
-- **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`
-  et Android peut copier les données de l'app vers Google Drive. Les futures notes, neuvaines et le carnet
-  sont des données sensibles (RGPD, art. 9) : voir `docs/vie-privee.md`. Ce réglage s'applique aux builds.
-- **Pas de version web** : le site est un projet à part (`apps/website`). `platforms` vaut
-  `["ios", "android"]` et `react-native-web` n'est pas installé.
-- **Dépendances attendues par Expo** : `react-dom` 19.3.0, `react-native-gesture-handler` ~3.3.0,
-  `react-native-reanimated` 4.7.1 et `react-native-worklets` 0.13.0 sont déclarés aux versions du SDK 58.
-  `expo-router` et ses modules les attendent ; sans eux, npm installe d'autres versions, dont un second
-  React. `react-dom` n'entre pas dans le bundle Android.
-- **Plugins** : `expo-router` et `expo-splash-screen`, rien d'autre.
-- **Expériences** du modèle Expo gardées : routes typées (`typedRoutes`) et React Compiler (`reactCompiler`).
-- **Images et couleurs** : provisoires, reprises du modèle Expo. Voir [ASSETS.md](ASSETS.md). Elles
-  montrent le logo d'Expo : à remplacer en phase 3, et en tout cas avant publication.
+- « Base absente. Lancez d'abord : npm run contenu » : la base publique n'est pas construite.
+- Une base privée, ou d'un autre schéma, est refusée.
+- `npx expo …` lancé à la main ne passe pas par là : lancer `npm run contenu:app` avant.
+- La base publique a changé : relancer `npm run contenu:app`. L'app voit une autre empreinte et installe les
+  nouveaux textes.
 
-Après tout ajout ou changement de dépendance : `npx expo install <paquet>` (versions du SDK), puis
-`npx expo-doctor` pour repérer un React en double.
+## Commandes
 
-## Vie privée
+À lancer depuis la racine du dépôt.
 
-L'app n'a ni télémétrie, ni compte, ni service externe. En revanche, l'outil en ligne de commande d'Expo envoie
-des statistiques d'usage pendant le développement. Pour les couper dans PowerShell :
+| Commande | Rôle | Base publique ? |
+|---|---|---|
+| `npm run start -w @vigilia/mobile` | Lance Metro et affiche un QR code | oui |
+| `npm run android -w @vigilia/mobile` | Lance Metro et ouvre l'app sur l'appareil Android ou l'émulateur | oui |
+| `npm run ios -w @vigilia/mobile` | Même chose sur iOS : demande un Mac | oui |
+| `npm run contenu:app` | Copie la base publique dans les actifs de l'app | oui |
+| `npm run typecheck -w @vigilia/mobile` | Types | non |
+| `npm run lint -w @vigilia/mobile` | ESLint, aucun avertissement toléré | non |
+| `npm run test -w @vigilia/mobile` | Logique pure (Vitest) | non |
+| `npm run test:contenu -w @vigilia/mobile` | Logique pure sur les vrais textes (Vitest) | oui |
+| `npm run test:ui -w @vigilia/mobile` | Écrans et navigation (Jest) | oui |
 
-```powershell
-$env:EXPO_NO_TELEMETRY = "1"
-```
+## Organisation de `src/`
 
-## Structure
+Un dossier, un rôle. Raisons des choix : [ADR 0009](../../docs/decisions/0009-architecture-de-l-app.md). Vue
+d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 
-- `src/app/` : routes d'Expo Router. `_layout.tsx` pose la navigation et le thème, `index.tsx` est l'écran
-  d'accueil.
-- `assets/images/` : icône, icône adaptative Android, écran de démarrage.
-- `tsconfig.json` : étend la base du monorepo puis celle d'Expo.
-- `eslint.config.js` : configuration ESLint propre à l'app. Celle de la racine ignore ce dossier.
+| Dossier | Rôle |
+|---|---|
+| `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à Aujourd'hui |
+| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `installation` |
+| `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
+| `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
+| `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
+| `search/` | Index de recherche, dans sa propre base ; requêtes, extraits, prochain jour d'un texte |
+| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
+| `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
+| `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
+| `light/` | La lampe, sa lueur et le fil |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe à reprendre au lancement (`launch-resume.ts`) |
+| `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
+| `layout/` | Forme de l'écran : étroit, large, échelle du texte |
+| `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
+| `ui/` | Pièces communes : texte, bouton, feuille, icône, mots liturgiques |
+
+Trois règles :
+
+- **La logique est à part du dessin.** Un module pur est un fichier `.ts` qui n'importe ni `react-native` ni Expo,
+  et dont les imports portent l'extension `.ts`. Il reçoit ce dont il a besoin en argument : fichiers, base,
+  horloge. Vitest le lit tel quel.
+- **Aucune valeur en dur dans un composant** : couleurs, espacements, tailles et durées viennent de `theme/`
+  ([design-system.md](../../docs/design-system.md)).
+- **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour ni la messe.
+
+La page de la messe a deux particularités :
+
+- `screens/mass/mass-place.ts` décide quelle place se garde : celle de la messe du jour, ou de demain (messe de minuit) si
+  aucune place du jour n'attend. Couper « Reprendre » l'oublie.
+- `screens/mass/use-staged-page.ts` monte une longue messe en deux temps : 30 blocs, puis la page entière. Un saut demandé
+  entre les deux attend la page entière. Une place à reprendre fait tout monter d'un coup.
 
 ## Tests
 
-Aucun pour l'instant. Expo SDK 58 fournit `jest-expo` ; la spécification prévoit Vitest et React Native
-Testing Library. Le choix sera fait en phase 3 ; tout écart à la spécification sera validé avant.
+| Dossier | Outil | Ce qu'il éprouve |
+|---|---|---|
+| `test/` | Vitest | Logique pure, avec un faux téléphone : installation des textes, recherche, réglages, lettrines, repères |
+| `test-content/` | Vitest | La même logique sur la base publique : jours, messes, recherche, sources |
+| `test-ui/` | Jest (`jest-expo`) et React Native Testing Library | Les écrans : ce qui s'affiche, ce qu'une touche ouvre |
+
+Pourquoi deux outils : un écran demande Babel et les simulacres d'Expo, que Jest a et que Vitest n'a pas.
+
+Jest ne voit ni la mise en page, ni les polices, ni la fluidité, ni la voix du lecteur d'écran. Un rendu se juge
+sur un appareil : captures dans les trois thèmes, à 100 et 200 %.
+
+## Fichiers produits par un script
+
+Depuis `apps/mobile`. Les deux premiers acceptent `--check`, qui compare sans écrire.
+
+| Script | Ce qu'il écrit |
+|---|---|
+| `node scripts/build-signs-font.mjs` | La police Vigilia Signes (la croix ✠) |
+| `node scripts/build-font-metrics.mjs` | `src/prayer-text/font-metrics.generated.ts` (texte prié) et `src/ui/title-metrics.generated.ts` (grands titres) : largeur de chaque lettre, lue dans les polices |
+| `node scripts/build-images.mjs` | Icône et image de démarrage |
+
+Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
+
+`node scripts/measure-export.mjs dist` donne la taille de chaque partie d'un export Android (`npx expo export
+--platform android --output-dir dist`) : code, base, polices, reste. Avec `--check`, il échoue au-dessus d'un plafond de
+`export-budget.json`. La CI le fait. `dist` contient des textes : ne pas le partager.
+
+## Configuration (`app.json`)
+
+- **Identifiants provisoires** : `ios.bundleIdentifier` et `android.package` valent `org.vigilia.app`. Ils ne
+  changent plus après la première publication : **à confirmer avant** (phase 12), avec le nom définitif et le
+  domaine de l'association.
+- **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
+  `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut. Reste `INTERNET`, utile à
+  Metro en développement, puis au fond de carte, à l'audio et aux mises à jour. **À rétablir en phase 6** :
+  `VIBRATE`, pour le chapelet.
+- **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`, et
+  Android peut copier les données de l'app vers Google Drive ([vie-privee.md](../../docs/vie-privee.md)).
+- **Sauvegarde iOS pas coupée** : à régler avant tout build iOS ([vie-privee.md](../../docs/vie-privee.md)).
+- Permissions et sauvegarde ne s'appliquent qu'aux builds, pas à Expo Go.
+- **Page technique d'Expo Router coupée** : `sitemap` vaut `false` dans le greffon `expo-router`. Sans ce réglage,
+  `vigilia://_sitemap` montre la liste des écrans.
+- **Pas de version web** : le site est un projet à part (`apps/website`). `platforms` vaut `["ios", "android"]` et
+  `react-native-web` n'est pas installé.
+- **Démarrage presque noir** pour tous (`#060301`) : l'écran natif ne connaît pas le thème choisi dans l'app.
+- Routes typées (`typedRoutes`) et React Compiler (`reactCompiler`) sont actifs.
+
+## Dépendances
+
+- Ajouter ou changer un module : `npx expo install <paquet>` (version du SDK), puis `npx expo-doctor`, qui repère
+  un React en double.
+- `react-dom`, `react-native-gesture-handler`, `react-native-reanimated` et `react-native-worklets` sont fixés aux
+  versions du SDK 58 : `expo-router` et ses modules les attendent. Sans eux, npm en installe d'autres, dont un
+  second React. `react-dom` n'entre pas dans le bundle Android.
+- `expo-haptics` n'est pas installé : son manifeste demande `VIBRATE`. Il reviendra avec le chapelet (phase 6).
+- Un module absent d'Expo Go demanderait un **build de développement** (`expo-dev-client`). Rien n'en a besoin
+  avant la base chiffrée de la phase 8.
+
+## Vérifié, pas testé
+
+- **Vérifié le 3 décembre 2026** : l'app vide de la phase 0 s'ouvre dans Expo Go **58.0.6** sur l'AVD `Pixel_9`
+  (Android 16). Expo Go venait de sa publication officielle (`github.com/expo/expo-go-releases`), SHA-256 contrôlé.
+- **Pas testé** : iOS (le poste de développement est sous Windows), un build hors d'Expo Go, le manifeste Android
+  final ([vie-privee.md](../../docs/vie-privee.md)).

@@ -1,0 +1,97 @@
+/** Recherche d'un écran. Ce que la personne tape reste dans le composant, et disparaît avec lui. */
+import type { CalendarData } from '@vigilia/content-reader';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useContentState } from '../content/content-context';
+import { computeRange } from '../liturgy/compute-range';
+import type { AppEngine } from '../liturgy/engine';
+import { useEngine } from '../liturgy/engine-context';
+import { useToday } from '../liturgy/use-today';
+import { createFormularyDates, listComingDates, type FormularyDates } from './date-of-file';
+import { parseSearchQuery } from './query';
+import { useSearchSession } from './search-context';
+import type { SearchOutcome, SearchState } from './types';
+
+/** Pause dans la frappe avant de chercher. */
+const TYPING_PAUSE_MS = 200;
+
+type KnownDates = { readonly data: CalendarData; readonly today: string; readonly dates: FormularyDates };
+
+/** Dates déjà calculées : revenir à la recherche le même jour ne les refait pas. */
+let knownDates: KnownDates | null = null;
+
+/** Dates des textes pour l'année qui vient, par tranches ; `null` si l'arrêt a été demandé. */
+async function computeDates(
+  data: CalendarData,
+  engine: AppEngine,
+  today: string,
+  signal: { readonly aborted: boolean },
+): Promise<KnownDates | null> {
+  if (knownDates?.data === data && knownDates.today === today) return knownDates;
+  const dates = createFormularyDates();
+  const onDay = (date: string) => {
+    try {
+      for (const mass of engine.plan(date).masses) {
+        dates.addMass(date, mass, engine.mass(date, mass.massNumber));
+      }
+    } catch {
+      // Un jour que le moteur refuse n'a pas de lien ; l'écran de ce jour, lui, dira l'erreur.
+    }
+  };
+  if (!(await computeRange(listComingDates(today), { signal, onDay }))) return null;
+  knownDates = { data, today, dates };
+  return knownDates;
+}
+
+/** Dates des textes, calculées seulement quand un écran de recherche est ouvert. */
+function useFormularyDates(data: CalendarData | null): FormularyDates | null {
+  const engine = useEngine();
+  const today = useToday();
+  const [known, setKnown] = useState<KnownDates | null>(null);
+  useEffect(() => {
+    if (data === null) return undefined;
+    const signal = { aborted: false };
+    void computeDates(data, engine, today, signal).then((computed) => {
+      if (computed !== null && !signal.aborted) setKnown(computed);
+    });
+    return () => {
+      signal.aborted = true;
+    };
+  }, [data, engine, today]);
+  return known?.data === data && known.today === today ? known.dates : null;
+}
+
+/** Réponse, avec la frappe à laquelle elle répond. */
+type Answer = { readonly typed: string; readonly outcome: SearchOutcome };
+
+/**
+ * Cherche ce que la personne tape, après une courte pause. À n'appeler que sous une base prête.
+ * @param typed Contenu du champ, tel quel.
+ */
+export function useSearch(typed: string): SearchState {
+  const session = useSearchSession();
+  const status = useSyncExternalStore(session.subscribe, session.getStatus);
+  const { state } = useContentState();
+  const data = state.status === 'ready' ? state.content.data : null;
+  const dates = useFormularyDates(data);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+
+  useEffect(() => {
+    const query = parseSearchQuery(typed);
+    if (status !== 'ready' || data === null || dates === null || query === null) return undefined;
+    let isCurrent = true;
+    const search = async () => {
+      const outcome = await session.search(query, { data, dates });
+      if (isCurrent && outcome !== null) setAnswer({ typed, outcome });
+    };
+    const timer = setTimeout(() => void search(), TYPING_PAUSE_MS);
+    return () => {
+      isCurrent = false;
+      clearTimeout(timer);
+    };
+  }, [session, status, data, dates, typed]);
+
+  if (status === 'unavailable') return { status, retry: session.retry };
+  if (status === 'preparing' || dates === null) return { status: 'preparing' };
+  if (parseSearchQuery(typed) === null) return { status, outcome: null, isSearching: false };
+  return { status, outcome: answer?.outcome ?? null, isSearching: answer?.typed !== typed };
+}

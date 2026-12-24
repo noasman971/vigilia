@@ -1,0 +1,108 @@
+import { Children, type ReactNode, type Ref } from 'react';
+import { StyleSheet, Text, type HostInstance, type TextProps } from 'react-native';
+import { useAppTheme } from '../theme/app-theme';
+import { FONT, resolveTypeSize, TITLE_TRACKING, type FontFamily, type TypeName } from '../theme/typography';
+import { protectFrenchSpacing } from './french-spacing';
+
+/** Encre d'un texte ; jamais la seule marque d'un sens. */
+export type TextTone = 'ink' | 'inkSoft' | 'rubric';
+
+/** Titres en Cormorant, texte et commandes en EB Garamond, comme la maquette. */
+const DEFAULT_FAMILY: Readonly<Record<TypeName, FontFamily>> = {
+  small: FONT.textMedium,
+  ui: FONT.textMedium,
+  lead: FONT.textMedium,
+  block: FONT.titleSemiBold,
+  part: FONT.titleSemiBold,
+  mass: FONT.titleMedium,
+  day: FONT.titleMedium,
+  count: FONT.titleMedium,
+};
+
+const TITLES: ReadonlySet<TypeName> = new Set(['block', 'part', 'mass', 'day']);
+
+export type AppTextProps = Omit<
+  TextProps,
+  'allowFontScaling' | 'accessibilityLanguage' | 'accessibilityRole' | 'role'
+> & {
+  readonly ref?: Ref<HostInstance>;
+  readonly type: TypeName;
+  readonly family?: FontFamily;
+  readonly tone?: TextTone;
+  /** Langue du texte entier, dite au lecteur d'écran d'iOS (Android l'ignore dans React Native). */
+  readonly language?: 'fr' | 'la';
+  /** Vrai : un titre, où le lecteur d'écran s'arrête. */
+  readonly heading?: boolean;
+  /** Chiffres elzéviriens dans une phrase, alignés dans un compte ou un réglage. */
+  readonly numerals?: 'oldstyle' | 'lining';
+};
+
+/**
+ * Texte de l'interface. La taille du téléphone est déjà comptée par `resolveTypeSize`, d'où
+ * `allowFontScaling={false}`. Le texte prié passe par `prayer-text/`, jamais par ce composant.
+ */
+export function AppText({
+  type,
+  family = DEFAULT_FAMILY[type],
+  tone = 'ink',
+  language = 'fr',
+  heading = false,
+  numerals,
+  style,
+  children,
+  ...rest
+}: AppTextProps) {
+  const { colors, shape } = useAppTheme();
+  const { fontSize, lineHeight } = resolveTypeSize(type, shape.fontScale, shape.width);
+  const tracking = TITLE_TRACKING[type];
+  return (
+    <Text
+      textBreakStrategy={TITLES.has(type) ? 'balanced' : 'highQuality'}
+      {...(heading ? { accessible: true, accessibilityRole: 'header' } : {})}
+      {...rest}
+      allowFontScaling={false}
+      accessibilityLanguage={language}
+      style={[
+        styles.text,
+        { color: colors[tone], fontFamily: family, fontSize, lineHeight },
+        tracking !== undefined && { letterSpacing: tracking * fontSize },
+        numerals !== undefined && { fontVariant: [numerals === 'lining' ? 'lining-nums' : 'oldstyle-nums'] },
+        style,
+      ]}
+    >
+      {language === 'fr' ? protectChildren(children) : children}
+    </Text>
+  );
+}
+
+/** Les phrases données telles quelles ; un morceau stylé (`TextSpan`) garde les siennes. */
+function protectChildren(children: ReactNode): ReactNode {
+  return Children.map(children, (child) => (typeof child === 'string' ? protectFrenchSpacing(child) : child));
+}
+
+type TextSpanProps = {
+  readonly family?: FontFamily;
+  readonly tone?: TextTone;
+  readonly children: ReactNode;
+};
+
+/**
+ * Morceau stylé à l'intérieur d'un `AppText`. Sans taille ni interligne : sur Android, l'interligne d'un
+ * morceau s'applique à toutes les lignes du paragraphe.
+ */
+export function TextSpan({ family, tone, children }: TextSpanProps) {
+  const { colors } = useAppTheme();
+  return (
+    <Text
+      allowFontScaling={false}
+      style={[family !== undefined && { fontFamily: family }, tone !== undefined && { color: colors[tone] }]}
+    >
+      {children}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  // `overflow` : les capitales accentuées dépassent un interligne serré, et React Native les couperait.
+  text: { includeFontPadding: false, overflow: 'visible' },
+});

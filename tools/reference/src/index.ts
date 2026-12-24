@@ -146,6 +146,7 @@ export type { FingerprintsVerdict, OracleCommandOptions } from './liturgy/oracle
 export {
   ORACLE_DISMISSALS,
   ORACLE_LINE_SCHEMA_VERSION,
+  ORACLE_ORDINARY_SCHEMA_VERSION,
   ORACLE_ORDO_BRANCHES,
   ORACLE_OUTPUT_KINDS,
   ORACLE_PROPER_SECTIONS,
@@ -153,6 +154,9 @@ export {
   describeOracleUnit,
   massDayLineSchema,
   officeDayLineSchema,
+  ordinaryDefinitionLineSchema,
+  ordinaryMassLineSchema,
+  ordinaryPrayersLineSchema,
   parseOracleLine,
   parseTransferTables,
   properLineSchema,
@@ -163,6 +167,8 @@ export type {
   OfficeDayLine,
   OracleLine,
   OracleOutputKind,
+  OrdinaryMassLine,
+  OrdinaryOutputLine,
   ProperLine,
   TransferTablesFile,
 } from './liturgy/oracle-line.ts';
@@ -195,8 +201,11 @@ export {
   TRANSFER_TABLES_SCRIPT_PATH,
   describeOracleOutputFileName,
 } from './liturgy/oracle-paths.ts';
+export { computeShortFingerprint, createOrdinaryLineReader } from './liturgy/ordinary-output.ts';
+export type { CallTexts, OrdinaryLineReader, OrdinaryMassTexts } from './liturgy/ordinary-output.ts';
 export {
   EXPECTED_TRANSFER_TABLE_COUNT,
+  ORDINARY_ZERO_DIAGNOSTICS,
   TRANSFER_TABLES_ZERO_DIAGNOSTICS,
   ZERO_DIAGNOSTICS,
   buildOracleJobArguments,
@@ -217,6 +226,7 @@ export {
 } from './liturgy/run-oracle.ts';
 export type {
   OracleDiagnostics,
+  OracleExtraOutputs,
   OracleJob,
   OracleJobOutcome,
   OracleJobsResult,

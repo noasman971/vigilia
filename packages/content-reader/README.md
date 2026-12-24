@@ -10,7 +10,10 @@ SQL directement.
 | 1 | Types et interface asynchrone `ContentReader` (pour l'interface de l'app), sans implémentation |
 | 2 (lot P05) | Lecture **synchrone** pour le moteur : `readCalendarData`, `createTextLookup`, versions en mémoire ; adaptateur `node:sqlite` dans le sous-chemin `@vigilia/content-reader/node` |
 | 2 (lot P17) | L'adaptateur Node garde une transaction de lecture de l'ouverture à la fermeture |
-| 3 | Adaptateur `expo-sqlite` (base préremplie, lecture seule, empreinte contrôlée) ; implémentation de `ContentReader` |
+| 3 | `checkContentSchema` et `readSchemaVersion`, communs aux deux adaptateurs. Celui d'`expo-sqlite` est dans l'app : `apps/mobile/src/content/open-content.ts` |
+
+L'interface asynchrone `ContentReader` n'a toujours pas d'implémentation : l'app lit de façon synchrone, comme le
+moteur.
 
 Contrat : [ADR 0008](../../docs/decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections 4.2 et
 4.3. Les types du contrat (`CalendarData`, `TextLookup`, `FixedCalendarEntry`, `StoredVariant`,
@@ -25,6 +28,8 @@ réexporte. Le moteur ne dépend pas de ce paquet, ni ce paquet du moteur.
 | `readCalendarData(rows)` | Instantané `CalendarData` : version, empreinte, fêtes fixes, remplacements du temporal (table exigée dès le schéma 2, sinon `corrupt` ; vide pour une base au schéma 1 qu'un appelant admet), en-têtes de chaque fichier latin des deux domaines, sections de `horas/Psalterium/Comment`. Latin seulement |
 | `createTextLookup(rows)` | `TextLookup` : `findVariants(domaine, fichier, section, langue)` (par `position`, tableau vide si absente) et `hasFile(domaine, fichier)` (au moins un texte latin du fichier dans ce seul domaine ; ce n'est pas `checklatinfile` de Divinum Officium, qui pour la messe regarde aussi `horas` : voir plus bas). Réponses gardées en mémoire |
 | `createMemoryCalendarData(input)`, `createMemoryTextLookup(texts)` | Les mêmes, depuis des textes en mémoire (tests sans base). `MemoryText` : `language` « la », `variantCondition` « », `isDayDependent` faux par défaut. Deux textes de même clé sont refusés |
+| `readSchemaVersion(rows)` | `PRAGMA user_version` de la base ouverte |
+| `checkContentSchema(rows, version, nom, versionsAdmises?)` | Refuse une base d'une autre version (`wrong-schema-version`), ou sans les tables `metadata`, `texts` et `calendar_entries` (`corrupt`). Par défaut, la version courante seulement |
 | `makeHeadersKey(domaine, fichier)` | Clé de `CalendarData.headers` : `${domain}:${file}` |
 | `CALENDAR_LANGUAGE`, `COMMENT_FILE`, `MEMORY_CONTENT_FINGERPRINT` | « la », « Psalterium/Comment », empreinte factice des données en mémoire |
 | `ContentDatabaseError`, `CONTENT_DATABASE_ERROR_CODES` | Erreur avec un code : `missing`, `wrong-schema-version`, `busy`, `corrupt`. Une valeur d'un autre type que prévu est `corrupt` |
@@ -60,9 +65,23 @@ La base reste dans une **transaction de lecture** jusqu'à `close()` (lot P17). 
 et rend son verrou de fichier à chaque requête : 0,1 à 0,2 ms par requête mesurés sous Windows, moins
 de 0,01 ms avec elle. Un autre programme ne peut donc pas écrire dans le fichier avant la fermeture :
 sans gêne, une base de contenu n'est jamais modifiée, mais reconstruite. Fermer la base avant de la
-reconstruire. L'adaptateur de l'app devra faire de même (phase 3 ; effet sur un téléphone **supposé**).
+reconstruire.
 
-L'app n'importe jamais ce sous-chemin. ESLint y refuse les modules de Node partout ailleurs dans `src`.
+L'app n'importe jamais ce sous-chemin. ESLint refuse les modules de Node partout ailleurs dans `src`.
+
+## App : `expo-sqlite`
+
+L'adaptateur vit dans l'app, pour que ce paquet ne dépende pas d'Expo. `expo-sqlite` n'ouvre pas en lecture seule :
+`query_only` refuse toute écriture. La transaction reste ouverte jusqu'à la fermeture, comme dans Node (gain sur un
+téléphone : **supposé**, pas mesuré). L'essentiel, tiré de `apps/mobile/src/content/open-content.ts` :
+
+```ts
+connection.execSync('PRAGMA query_only = 1; BEGIN');
+const rows = createStatementRows(connection); // SqlRows : chaque requête préparée une fois
+checkContentSchema(rows, readSchemaVersion(rows), name);
+const data = readCalendarData(rows);
+const texts = createTextLookup(rows);
+```
 
 ## Exemple
 
@@ -82,9 +101,9 @@ try {
 }
 ```
 
-## Interface asynchrone (app)
+## Interface asynchrone (sans implémentation)
 
-`ContentReader` : `readMetadata()`, `findTexts(key)` (variantes par `position`, tableau vide si
+`ContentReader`, écrite en phase 1 pour l'app : `readMetadata()`, `findTexts(key)` (variantes par `position`, tableau vide si
 absent : l'app affiche « absent », sans remplacer le texte), `readTextProvenance(key)`,
 `listFixedCalendarEntries(monthDay)`. Types : `TextKey`, `TextVariantKey` (clé stable, celle que
 gardent les notes et signets, jamais `texts.id`), `StoredText`, `ContentDatabaseMetadata`,

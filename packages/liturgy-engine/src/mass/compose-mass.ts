@@ -11,6 +11,9 @@
  * carnet (décisions consultées en lisant les textes : `nonRubrica1960Condition`, `septemberEmberDays` ;
  * mémoires de la secrète et de la postcommunion : `secretPostcommunionCommemorations`). La forme de la
  * Propagation de la foi est celle du plan (`PlannedMass.propagation`).
+ *
+ * Rubriques non montrées par défaut (`$rubrics` = 0), comme dans l'oracle des propres. `showsRubrics` garde
+ * celles du Mandatum et de la préface : l'ordinaire au fil (`ordinary/`) s'en sert.
  */
 import type { CalendarData, FileId, TextLookup } from '@vigilia/content-schema';
 import type { CivilDate } from '../dates/civil-date.ts';
@@ -20,15 +23,14 @@ import {
   listRecordedSteps,
 } from '../explanation/explanation-step.ts';
 import type { OccurrenceInput } from '../precedence/occurrence-state.ts';
-import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import type { EngineSettings } from '../settings.ts';
-import { createTextConditionContext } from '../text/text-conditions.ts';
 import { openOfficeFile, type TextReader, type TextSource } from '../text/text-resolution.ts';
 import { composeAddedPart, type AddedMassPart, type ComposedPart } from './added-parts.ts';
 import { appendMandatum } from './holy-week.ts';
 import { createMassInput } from './mass-condition-context.ts';
 import { readMassFormulary } from './mass-formularies.ts';
 import type { MassExplanation, MassPlan, PlannedMass } from './mass-plan.ts';
+import { createMassReader, findPlannedMass } from './mass-reader.ts';
 import type { MassTexts } from './mass-texts.ts';
 import { listOrationCommemorations } from './oration-commemorations.ts';
 import { composeOration } from './orations.ts';
@@ -83,6 +85,12 @@ export type ComposedMass = {
   readonly explanation: MassExplanation;
 };
 
+/** Options de la composition. */
+export type ComposeMassOptions = {
+  /** Garde les rubriques que DO n'affiche qu'à la demande (`$rubrics` = 1) ; faux par défaut. */
+  readonly showsRubrics?: boolean;
+};
+
 /** Ligne `Prefatio=` d'une mémoire qui donne la préface du plan, ou `null` (`prefatio`, l. 1092-1105). */
 function findAddedPrefaceRule(
   plan: MassPlan,
@@ -98,33 +106,13 @@ function findAddedPrefaceRule(
   return isSamePreface ? added : null;
 }
 
-/** Lecteur des textes de la messe : contexte complet du jour (`createTextConditionContext`). */
-function createMassReader(
-  plan: MassPlan,
-  mass: PlannedMass,
-  input: { data: CalendarData; texts: TextLookup; decisions: DecisionContext; week: string },
-): TextReader {
-  const conditions = createTextConditionContext({
-    date: plan.date,
-    dayOfWeek: plan.dayOfWeek,
-    week: input.week,
-    massNumber: mass.massNumber,
-    winnerFile: mass.file,
-    winnerTitle: mass.rankLine?.title ?? '',
-    winnerRule: mass.rule.text,
-    retainedCommemoration: plan.day.precedence.retainedCommemoration,
-    commune: mass.commune,
-  });
-  const { data, texts, decisions } = input;
-  return { data, texts, domain: 'missa', date: plan.date, conditions, decisions, sources: [] };
-}
-
 /** Contexte de la composition d'une messe du plan : lecteur des textes et lecture des en-têtes. */
 function createMassTexts(
   plan: MassPlan,
   mass: PlannedMass,
   reader: TextReader,
   headers: OccurrenceInput,
+  showsRubrics: boolean,
 ): MassTexts {
   const { data, decisions } = reader;
   const retained = plan.day.precedence.retainedCommemoration;
@@ -144,6 +132,7 @@ function createMassTexts(
     commemorations: listOrationCommemorations(plan, mass, data, decisions),
     coronation: mass.coronation,
     missionSundayCollect: mass.propagation,
+    showsRubrics,
   };
 }
 
@@ -177,9 +166,10 @@ function composeOrdoSections(
   mass: PlannedMass,
   reader: TextReader,
   headers: OccurrenceInput,
+  showsRubrics: boolean,
 ): ComposedSection[] {
   if (mass.isFullText) return [];
-  const context = createMassTexts(plan, mass, reader, headers);
+  const context = createMassTexts(plan, mass, reader, headers, showsRubrics);
   const added = findAddedPrefaceRule(plan, mass, reader.data, reader.decisions.settings);
   return PROPER_SECTIONS.map((section) => {
     const own = { ...context, reader: { ...reader, sources: [] } };
@@ -195,6 +185,7 @@ function composeOrdoSections(
  * @param data Instantané du calendrier (le même que pour le plan).
  * @param texts Lecture des textes de la base.
  * @param settings Politique et options imposées (les mêmes que pour le plan).
+ * @param options Rubriques gardées (`showsRubrics`), faux par défaut.
  * @throws RangeError si le plan n'a pas cette messe.
  */
 export function composeMass(
@@ -203,9 +194,9 @@ export function composeMass(
   data: CalendarData,
   texts: TextLookup,
   settings: EngineSettings,
+  options: ComposeMassOptions = {},
 ): ComposedMass {
-  const mass = plan.masses.find((candidate) => candidate.massNumber === massNumber);
-  if (mass === undefined) throw new RangeError(`Le plan du jour n'a pas de messe ${massNumber}.`);
+  const mass = findPlannedMass(plan, massNumber);
   const decisions = { settings, recorder: createExplanationRecorder() };
   const headers = createMassInput(plan.day.candidates, massNumber, data, decisions);
   const reader = createMassReader(plan, mass, { data, texts, decisions, week: headers.week });
@@ -213,7 +204,7 @@ export function composeMass(
     mass.addedParts.includes(part) ? composeAddedPart(reader, mass.file, part) : null;
   // Dans l'ordre où `ordo` les rend : le carnet de la composition suit cet ordre.
   const prelude = composePart('Prelude');
-  const sections = composeOrdoSections(plan, mass, reader, headers);
+  const sections = composeOrdoSections(plan, mass, reader, headers, options.showsRubrics ?? false);
   const postMissam = composePart('Post Missam');
   const explanation = {
     steps: listRecordedSteps(decisions.recorder),

@@ -2,7 +2,7 @@
  * Accès minimal et synchrone à une base SQLite, et lecture sûre des colonnes.
  *
  * Un adaptateur de quelques lignes suffit : `node:sqlite` (`@vigilia/content-reader/node`) dans Node,
- * `expo-sqlite` dans l'app (phase 3 ; API synchrone `getAllSync` **supposée**, ADR 0008, 4.2).
+ * `expo-sqlite` dans l'app (`apps/mobile/src/content/open-content.ts`).
  */
 import { ContentDatabaseError } from './errors.ts';
 

@@ -1,0 +1,65 @@
+/** Repères d'une page : où ils commencent, leur partie, leurs voisins. Fonctions pures. */
+import type { ReadingBlock, ReadingMark, StepDirection } from './reading-types.ts';
+
+/** Morceau continu de blocs, premier et dernier compris. */
+export type BlockRange = { readonly first: number; readonly last: number };
+
+/** Rang du bloc où commence chaque repère ; -1 si aucun bloc ne lui répond. */
+export function findMarkBlocks(
+  marks: readonly ReadingMark[],
+  blocks: readonly ReadingBlock[],
+): readonly number[] {
+  return marks.map((mark) =>
+    mark.parentId === null
+      ? blocks.findIndex((block) => block.partId === mark.id)
+      : blocks.findIndex((block) => block.id === mark.id),
+  );
+}
+
+/** Blocs de chaque partie qui a un repère. */
+export function findPartRanges(
+  marks: readonly ReadingMark[],
+  blocks: readonly ReadingBlock[],
+): ReadonlyMap<string, BlockRange> {
+  const ranges = new Map<string, BlockRange>();
+  const parts = new Set(marks.filter((mark) => mark.parentId === null).map((mark) => mark.id));
+  blocks.forEach((block, index) => {
+    if (!parts.has(block.partId)) return;
+    ranges.set(block.partId, { first: ranges.get(block.partId)?.first ?? index, last: index });
+  });
+  return ranges;
+}
+
+/** Partie d'un repère : lui-même, ou son parent. */
+export function findPartOf(
+  marks: readonly ReadingMark[],
+  mark: ReadingMark | undefined,
+): ReadingMark | undefined {
+  return mark?.parentId == null ? mark : marks.find((part) => part.id === mark.parentId);
+}
+
+/** Lieu lu. `part` : la partie longue qui le contient ; `null` si le lieu est une partie. */
+export type ReadPlace = { readonly mark: ReadingMark; readonly part: ReadingMark | null };
+
+/** Lieu d'un repère, ou `null` tant que la page n'a pas dit où l'on en est. */
+export function findReadPlace(marks: readonly ReadingMark[], markId: string | null): ReadPlace | null {
+  const mark = marks.find(({ id }) => id === markId);
+  const part = findPartOf(marks, mark);
+  if (mark === undefined || part === undefined) return null;
+  return { mark, part: part === mark ? null : part };
+}
+
+/** Partie voisine de celle du repère `markId`, ou `null` au bout de la page (la flèche se grise). */
+export function findNeighbourPart(
+  marks: readonly ReadingMark[],
+  markId: string,
+  direction: StepDirection,
+): ReadingMark | null {
+  const parts = marks.filter((mark) => mark.parentId === null);
+  const current = findPartOf(
+    marks,
+    marks.find((mark) => mark.id === markId),
+  );
+  const index = parts.findIndex((part) => part.id === current?.id);
+  return index < 0 ? null : (parts[index + direction] ?? null);
+}
