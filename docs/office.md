@@ -5,8 +5,8 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 24 décembre 2026 (lot L1) : règles relevées, **aucune codée**. Chaque lot relit sa section dans le Perl
-avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+État au 24 décembre 2026 : règles relevées au lot L1. Codées : texte des psaumes et prières (sections 4.3 à 4.5, lot
+L5). Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
 
@@ -186,6 +186,16 @@ recherche dans tout le Perl). Elle ne se porte pas.
 - Temps pascal : « Allelúja » ajouté à la fin s'il manque (n. 195), aussi aux versets (n. 206). De la Septuagésime au
   Samedi saint, tout « Allelúja » d'une antienne est ôté (n. 195). Exception de DO : Vêpres du samedi avant la
   Septuagésime ; Complies disent déjà « Laus tibi » (`ho` l. 216) [exécuté, 2026-01-31].
+- Ordre de DO, suivi (`src/office/prayers/seasonal-alleluia.ts`) : l'ajout, quand le texte est choisi ; puis la
+  comparaison de l'antienne au début du psaume (4.4) ; le retrait en dernier, à l'affichage. « (Allelúja.) », écrit au
+  25 mars, se dit au temps pascal et tombe ailleurs.
+- Répons bref au temps pascal : « …, * Allelúja, allelúja. » au répons, son ancien astérisque ôté ; « Allelúja,
+  allelúja. » en réponse au verset ; un seul au verset qui suit (n. 245 ; `ho` l. 705-734). Son *Glória Patri* est
+  toujours celui des répons (4.4). Le mot de règle « Responsory Breve cum Alleluja » est dominicain : pas en 1960.
+- « Laus tibi, Dómine » à la place d'« Allelúja », au début des heures, de la Septuagésime au Mercredi saint : aucun
+  numéro du Code trouvé, règle de DO (`hs` l. 64-85).
+- *Benedicámus Dómino, allelúja, allelúja* : Laudes et Vêpres de l'octave de Pâques, et Vêpres de la veille de la
+  Septuagésime. Même remarque (`hs` l. 160-179).
 - « Dum esset summus Póntifex », au Magnificat des **IIes** Vêpres d'un pape, vient d'un renvoi ordinaire : la section
   `[Ant 3]` (`@Commune/C4:Ant 3 summi Pontificis`) des communs `C4b`, `C4b-1`, `C4b-3` et de `Sancti/02-22`, `05-05`,
   `05-19`, `05-25`, `09-03` [exécuté, 2027-02-22, côté 3]. Aucune règle papale ne joue à l'office
@@ -195,11 +205,52 @@ recherche dans tout le Perl). Elle ne se porte pas.
 ### 4.4 Texte d'un psaume
 
 - Parts de psaume (« 118(1-16) », « 9(2-11) ») et lettres de demi-versets : `hs` l. 640-649.
+- Un verset est une ligne entière de la base : la coupe n'ôte ni n'ajoute aucun caractère. Les parts du psautier de la
+  semaine redonnent chaque psaume en entier, chaque verset une fois ; deux exceptions : 49, divisé de deux façons, et
+  *Audíte, cæli* (226), dit jusqu'au verset 27 [vérifié avec la base].
+- Le moteur garde les lettres (« 144:13b »), la flexe « † » et la médiante « ‡ » de la base. DO les ôte à l'affichage
+  (`hs` l. 398-424) : à faire par l'app.
 - *Glória Patri* après chaque psaume et cantique, sauf le *Benedícite* (n. 201). *Réquiem* à l'office des défunts
-  (règle `Requiem gloria`). Rien pendant le triduum (`ho` l. 226-235).
+  (règle `Requiem gloria`). Rien pendant le triduum, sauf aux Ires Vêpres de Pâques (`ho` l. 224-236).
+- Répons : *Glória Patri* omis à l'office du temps, aux deux semaines de la Passion (n. 230 pour Matines, n. 245 pour
+  les répons brefs ; `hs` l. 97-101). Les fêtes de ces jours le gardent. N. 230 demande alors de reprendre tout le
+  répons : à la charge de Matines (section 5).
+- Invitatoire : omis aux mêmes jours (`hs` l. 103-108, `sm` l. 106-116). N. 182 renvoie à l'ordinaire : règle de DO.
 - Un psaume qui commence par les mots de son antienne ne les redit pas, sauf si un alléluia suit l'antienne
-  (n. 198). DO marque l'endroit d'un « ‡ » (`ho` l. 240-299).
+  (n. 198). DO garde ces mots et marque l'endroit d'un « ‡ » rouge, écrit « /:‡:/ », dans le psaume et à la fin de
+  l'antienne dite avant lui (`ho` l. 89-140, 240-299). Le moteur fait de même. Si l'antienne couvre tout le premier
+  verset, la marque est en tête du second.
+- La comparaison suit DO mot à mot, sans accents ni ponctuation. Trois limites, sans effet en 2026 [vérifié sur les
+  303 appels et leurs antiennes] : jamais de marque au *Magníficat* ; une croix « + » ou une parenthèse au milieu du
+  verset l'empêche ; une antienne dont l'« Allelúja » est ôté par le temps n'est pas reprise, alors que n. 198 le
+  voudrait peut-être.
 - Un psaume qui ne peut se dire à son heure est omis (n. 199).
+
+### 4.5 Prières appelées
+
+Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `expand`, l. 1094-1139 ;
+`src/office/prayers/`) :
+
+| Appel | Section |
+|---|---|
+| « $Per Dominum » | `Psalterium/Common/Prayers` |
+| « $rubrica Pater secreto » | `Psalterium/Common/Rubricae` |
+| « $Preces feriales Laudes » | `Psalterium/Special/Preces` |
+| « &Gloria », « &Alleluia »… | une fonction (`hs`) : douze portées, liste dans `PRAYER_FUNCTION_NAMES` |
+| « &psalm(144,'13b',21) » | un psaume (4.4) ; « &psalm(129,1) » : sans *Glória Patri* |
+
+- « &lectio(n) » et « &special(…) » appartiennent aux Matines et aux jours à part. Un appel inconnu rend une absence.
+- *Dóminus vobíscum* : prêtre ou diacre. Sinon *Dómine, exáudi* ; après les preces ou les litanies, qui l'ont déjà
+  dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-145).
+- *Divínum auxílium* : la base donne une réponse longue ; en 1960, DO n'en garde que « Amen » (`hs` l. 709-717).
+- Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 132). Le moteur rend le texte de la base.
+
+**Vérifié** le 24 décembre 2026, face à l'oracle des heures de toute l'année 2026 : 13 423 psaumes (799 repris),
+40 907 autres appels et 20 014 sections entières, telles que DO les affiche, sans aucun écart (marques de mise en page
+et blancs à part ; antiennes et office pris dans l'oracle, pas encore calculés). `npm run test:oracle` le refait sur un
+mois et sur les jours à part (`office-psalms.test.ts`). Fonctions d'alléluia : égales à celles de DO sur les 5 127
+antiennes, 1 054 versets et 447 répons brefs de la base, par un script jetable (un seul écart, dû à un
+état que ce script gardait d'un texte à l'autre ; lu seul, ce répons est égal).
 
 ## 5. Matines
 
