@@ -37,16 +37,19 @@ type StepCountProps = {
   readonly words: Pick<RosaryStepWords, 'prayer' | 'count'>;
   /** Taille du rang. */
   readonly size: number;
-  /** Vrai : le texte de la prière est masqué, le compte prend sa place, en colonne. */
-  readonly isAlone: boolean;
+  /**
+   * À côté de la prière ; ou à sa place quand son texte est masqué : en colonne, et sur une ligne quand l'écran est
+   * couché, où une colonne ne tiendrait pas.
+   */
+  readonly place: 'besidePrayer' | 'aloneInColumn' | 'aloneInRow';
 };
 
 /** « Ave 4 sur 10 », ou le nom de la prière. Le rang est grand : il se lit de loin, téléphone posé. */
-export function StepCount({ words: { prayer, count }, size, isAlone }: StepCountProps) {
+export function StepCount({ words: { prayer, count }, size, place }: StepCountProps) {
   if (prayer === null) return null;
-  const nameType: TypeName = isAlone ? 'part' : 'lead';
+  const nameType: TypeName = place === 'besidePrayer' ? 'lead' : 'part';
   return (
-    <View style={[styles.count, isAlone && styles.alone]}>
+    <View style={[styles.count, place !== 'besidePrayer' && styles[place]]}>
       <AppText type={nameType} family={FONT.titleMedium} language="la">
         {prayer}
       </AppText>
@@ -74,5 +77,6 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     columnGap: SPACE[2],
   },
-  alone: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'center', rowGap: SPACE[4] },
+  aloneInColumn: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'center', rowGap: SPACE[4] },
+  aloneInRow: { columnGap: SPACE[4] },
 });

@@ -5,6 +5,7 @@ import { computeLampStrength } from '../../../src/light/lamp-color.ts';
 import { describeRosaryLayout } from '../../../src/screens/rosary/rosary-layout.ts';
 import { describeRosaryRing } from '../../../src/screens/rosary/rosary-ring.ts';
 import { THEME_NAMES } from '../../../src/theme/tokens.ts';
+import { resolveTypeSize } from '../../../src/theme/typography.ts';
 
 const WINDOWS = [
   ...[320, 360, 390, 430].map((width) => ({ width, height: width * 2 })),
@@ -41,6 +42,18 @@ describe('disposition', () => {
     expect(layoutOf(390, 844, 2).arrangement).toBe('largeText');
     expect(layoutOf(844, 390).arrangement).toBe('landscape');
     expect(layoutOf(844, 390, 2).arrangement).toBe('landscape');
+  });
+
+  test('couché, un *Ave* en trois lignes et « Touchez la page… » tiennent dans le cadre, au large', () => {
+    // Pixel 9 couché : 411 dp de haut ; barre d'état 52, « Retour » 52, geste du bas 24. Dix points de marge, car
+    // d'autres téléphones ont un peu moins de hauteur.
+    const layout = layoutOf(869, 411);
+    const field = 411 - 52 - 52 - 24 - layout.barHeight - 2 * layout.inset.y;
+    const line = 20 * layout.sizeRatio * 1.5;
+    const { lineHeight: titleLine } = resolveTypeSize('lead', 1, 869);
+    const { lineHeight: hintLine } = resolveTypeSize('small', 1, 869);
+    const content = titleLine + 3 * line + 2 * layout.prayerPadding + layout.hintGap + hintLine;
+    expect(field - content).toBeGreaterThanOrEqual(10);
   });
 
   test('la prière grandit quand la place le permet', () => {

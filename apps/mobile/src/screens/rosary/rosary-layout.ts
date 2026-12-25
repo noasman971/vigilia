@@ -18,6 +18,10 @@ export type RosaryLayout = {
   readonly inset: { readonly x: number; readonly y: number };
   /** Agrandissement du texte prié. */
   readonly sizeRatio: number;
+  /** Blanc au-dessus et au-dessous de la prière. */
+  readonly prayerPadding: number;
+  /** Blanc au-dessus de « Touchez la page pour avancer. ». */
+  readonly hintGap: number;
   /** Taille du rang de l'*Ave*, en dp, réglage du téléphone compris. */
   readonly countSize: number;
   /** La même, quand le texte de la prière est masqué. */
@@ -55,6 +59,9 @@ const TABLET = { insetY: 72, leastInsetX: 120, halfColumn: 260 } as const;
 
 /** La tablette agrandit déjà le texte de 15 % (`resolvePrayerSize`) ; ici, le reste de la maquette. */
 const SIZE_RATIO = { tablet: 1.45, phone: 1.2, low: 1.05, landscape: 1 } as const;
+/** Couché, la hauteur manque : l'*Ave* en trois lignes et « Touchez la page… » doivent tenir sans défiler. */
+const PRAYER_PADDING = { landscape: SPACE[2], other: SPACE[3] } as const;
+const HINT_GAP = { landscape: 0, other: SPACE[1] } as const;
 const BAR_HEIGHT = { phone: 72, low: 60, landscape: 52, twoRows: 52 } as const;
 const COUNT_SIZE = { portrait: TYPE.count.size, landscape: 30 } as const;
 /** Texte masqué : le rang se lit de loin. */
@@ -118,6 +125,8 @@ export function describeRosaryLayout(shape: ScreenShape): RosaryLayout {
     arrangement: isLandscape ? 'landscape' : hasLargeText ? 'largeText' : 'portrait',
     inset,
     sizeRatio: selectSizeRatio(shape, isLandscape),
+    prayerPadding: PRAYER_PADDING[isLandscape ? 'landscape' : 'other'],
+    hintGap: HINT_GAP[isLandscape ? 'landscape' : 'other'],
     countSize: Math.min(countSize * shape.fontScale, shape.width * TYPE.count.widthShare),
     hiddenTextCountSize: Math.min(largest, shape.width * widthShare, shape.height * hiddenTextShare),
     ...describeBar(shape, isLandscape),

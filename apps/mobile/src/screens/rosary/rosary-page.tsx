@@ -62,7 +62,8 @@ export function RosaryPage({ progress, onMove, onChangeSeries, onRestart, onFini
   const { shape } = useAppTheme();
   const { settings } = useSettings();
   const { day } = useTodayView();
-  const [zoneHeight, setZoneHeight] = useState(0);
+  // Place mesurée entre l'en-tête et la barre : le cadre et ses grains la suivent.
+  const [zone, setZone] = useState({ width: 0, height: 0 });
   const [touches, setTouches] = useState(0);
   const [sheet, setSheet] = useState<'mysteries' | 'text' | null>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -104,12 +105,14 @@ export function RosaryPage({ progress, onMove, onChangeSeries, onRestart, onFini
         <View
           testID="rosary-zone"
           style={styles.zone}
-          onLayout={({ nativeEvent }: LayoutChangeEvent) => setZoneHeight(nativeEvent.layout.height)}
+          onLayout={({ nativeEvent: { layout: place } }: LayoutChangeEvent) =>
+            setZone({ width: place.width, height: place.height })
+          }
         >
-          {zoneHeight > 0 && (
+          {zone.height > 0 && (
             <RingView
-              width={shape.width}
-              height={zoneHeight}
+              width={zone.width}
+              height={zone.height}
               step={progress.step}
               color={day?.color?.color ?? null}
               inkDistance={layout.inkDistance}

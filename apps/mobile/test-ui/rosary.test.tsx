@@ -271,7 +271,7 @@ it.each<[string, WindowSize, boolean]>([
   mockIsMotionReduced = isMotionReduced;
   await openAtStep(4);
   await fireEvent(screen.getByTestId('rosary-zone'), 'layout', {
-    nativeEvent: { layout: { height: size.height - 150 } },
+    nativeEvent: { layout: { width: size.width, height: size.height - 150 } },
   });
   await touchPage();
   await act(async () => void jest.advanceTimersByTime(2000));
@@ -286,4 +286,17 @@ it.each<[string, WindowSize, boolean]>([
     expect(screen.getByRole('button', { name })).toBeOnTheScreen();
   }
   expect(screen.getByRole('button', { name: 'Aa, réglages de lecture' })).toBeOnTheScreen();
+});
+
+it('le tour suit la place mesurée à l’écran, pas la largeur annoncée', async () => {
+  // Une largeur annoncée trop petite (encoche ôtée deux fois) laissait un vide à droite du cadre.
+  mockWindow = { width: 815, height: 411, fontScale: 1 };
+  await openAtStep(4);
+  await fireEvent(screen.getByTestId('rosary-zone'), 'layout', {
+    nativeEvent: { layout: { width: 869, height: 231 } },
+  });
+  const [ring] = screen
+    .getByTestId('rosary-zone')
+    .queryAll(({ type }) => type === 'RNSVGSvgViewAndroid' || type === 'RNSVGSvgView');
+  expect(ring).toHaveStyle({ width: 869, height: 231 });
 });

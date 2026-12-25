@@ -23,14 +23,18 @@ type StepFieldProps = {
 export function StepField({ words, blocks, layout, hasHint }: StepFieldProps) {
   const { arrangement } = layout;
   const title = <StepTitle lines={words.title} arrangement={arrangement} />;
-  const count = <StepCount words={words} size={layout.countSize} isAlone={false} />;
-  const hint = hasHint && <Hint />;
+  const count = <StepCount words={words} size={layout.countSize} place="besidePrayer" />;
+  const hint = hasHint && <Hint gap={layout.hintGap} />;
   if (blocks === null) {
     return (
       <>
         {title}
         <View style={styles.middle}>
-          <StepCount words={words} size={layout.hiddenTextCountSize} isAlone />
+          <StepCount
+            words={words}
+            size={layout.hiddenTextCountSize}
+            place={arrangement === 'landscape' ? 'aloneInRow' : 'aloneInColumn'}
+          />
         </View>
         {hint}
       </>
@@ -71,11 +75,11 @@ export function StepField({ words, blocks, layout, hasHint }: StepFieldProps) {
 
 type StepPrayerProps = { readonly blocks: readonly DisplayBlock[]; readonly layout: RosaryLayout };
 
-function StepPrayer({ blocks, layout: { inset, sizeRatio } }: StepPrayerProps) {
+function StepPrayer({ blocks, layout: { inset, sizeRatio, prayerPadding } }: StepPrayerProps) {
   const { shape } = useAppTheme();
   return (
     <PrayerMetricsProvider columnWidth={shape.width - 2 * inset.x} marginIn={0} sizeRatio={sizeRatio}>
-      <View style={styles.prayer}>
+      <View style={{ paddingVertical: prayerPadding }}>
         {blocks.map((block) => (
           <PrayerBlockView key={block.id} block={block} />
         ))}
@@ -84,15 +88,18 @@ function StepPrayer({ blocks, layout: { inset, sizeRatio } }: StepPrayerProps) {
   );
 }
 
-const Hint = () => (
-  <AppText type="small" family={FONT.textItalic} tone="inkSoft" style={styles.hint}>
+const Hint = ({ gap }: { readonly gap: number }) => (
+  <AppText
+    type="small"
+    family={FONT.textItalic}
+    tone="inkSoft"
+    style={{ textAlign: 'center', marginTop: gap }}
+  >
     Touchez la page pour avancer.
   </AppText>
 );
 
 const styles = StyleSheet.create({
   middle: { marginVertical: 'auto' },
-  prayer: { paddingVertical: SPACE[3] },
   headLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: SPACE[6] },
-  hint: { textAlign: 'center', marginTop: SPACE[1] },
 });
