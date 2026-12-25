@@ -48,6 +48,30 @@
       "conditionalIdenticalCount": 0,
       "uncomparedMissingMarkerTexts": {}
     },
+    "hour-templates": {
+      "statusCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 0,
+        "identical": 6,
+        "different": 0
+      },
+      "vigiliaTextCounts": {
+        "reported-missing-by-reference": 0,
+        "unresolved-by-reference": 0,
+        "excluded": 0,
+        "missing-from-vigilia": 0,
+        "absent-from-reference": 0,
+        "day-dependent": 0,
+        "identical": 6,
+        "different": 0
+      },
+      "conditionalIdenticalCount": 0,
+      "uncomparedMissingMarkerTexts": {}
+    },
     "psalter": {
       "statusCounts": {
         "reported-missing-by-reference": 0,

@@ -8,6 +8,8 @@
 // npm run liturgie:comparer -- --update-expected-counts → réécrit tools/reference/liturgy-expected-counts.json
 // npm run liturgie:comparer -- --policy written-rubrics  → rapport d'impact face à current
 // npm run liturgie:comparer -- --decision <id>=<option>  → rapport d'impact face à current
+// npm run liturgie:comparer -- --hours …             → les heures de l'office, à part (src/compare-hours.ts) ;
+//                                                      rien de ce qui suit n'est lancé
 //
 // Rapports dans --output (par défaut .cache/reference/liturgy, ignoré par Git) : summary.json,
 // differences.json, report.md, impact/, et liturgy-expected-counts.measured.json (nombres mesurés, sans
@@ -17,8 +19,10 @@
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
+import { runHoursCompareCommand } from './compare-hours.ts';
 import { formatCount } from './fidelity-report.ts';
 import { createEngineVigiliaSide } from './liturgy/engine-vigilia-side.ts';
+import { HOURS_FLAG } from './liturgy/hours-command.ts';
 import {
   LITURGY_EXIT_CODES,
   chooseLiturgyExitCode,
@@ -102,34 +106,44 @@ function printOutputs(outcome: LiturgyRunOutcome, options: LiturgyCommandOptions
   );
 }
 
-let options: LiturgyCommandOptions;
-try {
-  options = readLiturgyCommandOptions(process.argv.slice(2));
-} catch (error) {
-  console.error(describeError(error));
-  process.exit(LITURGY_EXIT_CODES.impossible);
+/** Lance la comparaison du calendrier et de la messe. */
+function compareCalendarAndMass(options: LiturgyCommandOptions): number {
+  // Le moteur lit le calendrier et les textes de la base comparée (--base), au schéma courant : une base à reconstruire
+  // rend la comparaison impossible (code 2).
+  let database: ReturnType<typeof openContentDatabase> | null = null;
+  try {
+    const config = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig);
+    database = openContentDatabase(options.base);
+    const outcome = runLiturgyCommand(options, {
+      pinnedCommit: config.commit,
+      classificationsPath: LITURGY_CLASSIFICATIONS_PATH,
+      expectedCountsPath: LITURGY_EXPECTED_COUNTS_PATH,
+      side: createEngineVigiliaSide(readCalendarData(database.rows), createTextLookup(database.rows)),
+    });
+    printPasses(outcome);
+    if (options.mode === 'check' || options.mode === 'update-expected-counts') printFingerprints(outcome);
+    printVerdict(outcome, options);
+    printOutputs(outcome, options);
+    return chooseLiturgyExitCode(options.mode, outcome.verdict?.problems.length ?? 0);
+  } catch (error) {
+    console.error(describeError(error));
+    return LITURGY_EXIT_CODES.impossible;
+  } finally {
+    database?.close();
+  }
 }
 
-// Le moteur lit le calendrier et les textes de la base comparée (--base), au schéma courant : une base à reconstruire
-// rend la comparaison impossible (code 2).
-let database: ReturnType<typeof openContentDatabase> | null = null;
-try {
-  const config = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig);
-  database = openContentDatabase(options.base);
-  const outcome = runLiturgyCommand(options, {
-    pinnedCommit: config.commit,
-    classificationsPath: LITURGY_CLASSIFICATIONS_PATH,
-    expectedCountsPath: LITURGY_EXPECTED_COUNTS_PATH,
-    side: createEngineVigiliaSide(readCalendarData(database.rows), createTextLookup(database.rows)),
-  });
-  printPasses(outcome);
-  if (options.mode === 'check' || options.mode === 'update-expected-counts') printFingerprints(outcome);
-  printVerdict(outcome, options);
-  printOutputs(outcome, options);
-  process.exitCode = chooseLiturgyExitCode(options.mode, outcome.verdict?.problems.length ?? 0);
-} catch (error) {
-  console.error(describeError(error));
-  process.exitCode = LITURGY_EXIT_CODES.impossible;
-} finally {
-  database?.close();
+/** Options, puis comparaison du calendrier et de la messe. */
+function runCalendarCompareCommand(args: readonly string[]): number {
+  let options: LiturgyCommandOptions;
+  try {
+    options = readLiturgyCommandOptions(args);
+  } catch (error) {
+    console.error(describeError(error));
+    return LITURGY_EXIT_CODES.impossible;
+  }
+  return compareCalendarAndMass(options);
 }
+
+const args = process.argv.slice(2);
+process.exitCode = args.includes(HOURS_FLAG) ? runHoursCompareCommand(args) : runCalendarCompareCommand(args);

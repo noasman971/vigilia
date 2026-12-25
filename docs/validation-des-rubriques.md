@@ -23,7 +23,7 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
 
 ## État du registre (24 décembre 2026)
 
-- 71 entrées : 29 `provisional`, 42 `pending`, 0 `decided`.
+- 82 entrées : 29 `provisional`, 53 `pending`, 0 `decided`.
 - 29 `provisional` : lecture écrite explicite, réglage à titre provisoire. 19 sont réglées sur une
   autre option que `do` (partie 1) ; 10 sur `do`, parce que le Code y dit la même chose que DO
   (partie 2). Cinq des 19 ne changent aucun jour de 2020-2050 (mesuré au lot P15) : deux ne sont
@@ -32,13 +32,15 @@ n'est `decided`. Les réglages courants sont ceux de la politique A (décision d
   encore, faute de point de décision), deux sont consultées avec des options aux mêmes issues
   (`commemorationOrder`, `massCommemorationLimitChoice`). `dedicationFeasts` ne change que la règle
   citée, pas la couleur.
-- 42 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
+- 53 `pending` : lecture non explicite, réglage `do`, question ouverte. 21 sont de la phase 2
   (partie 3) : 16 à deux options, 5 à une seule (quatre confirmations et un affichage, dont les notes
-  décrivent les deux réponses possibles). Les 21 autres (phases 3 et 5, hors phase, propres locaux)
+  décrivent les deux réponses possibles). Les 32 autres (phases 3 et 5, hors phase, propres locaux)
   sont en partie 4. Neuf viennent de l'ordinaire de la messe (phase 3, 23 et 24 décembre 2026) : elles
   attendent une réponse, avec une recommandation chacune ; `lowMassIncensation` a seule un point de
-  décision et deux options. Les 12 dernières n'ont pas de point de décision avant leur phase : aucune
-  réponse n'est attendue maintenant, sauf si le propriétaire le souhaite pour
+  décision et deux options. Onze viennent de la conception de l'office (phase 5, lot L1, 24 décembre
+  2026), avec une recommandation chacune : une réponse est possible dès maintenant. Les 12 dernières
+  n'ont pas de point de décision avant leur phase : aucune réponse n'est attendue maintenant, sauf si
+  le propriétaire le souhaite pour
   `monthWeeksOctoberNovember`, qui a déjà ses options et sa recommandation. `septemberEmberUnderMatthew` a déjà ses deux options ; sa
   recommandation attend la phase 5.
 - Ces nombres sont recomptés depuis le registre (script du lot P15, hors Git) ; ils égalent ceux de
@@ -148,6 +150,12 @@ dernier Évangile changé change aussi le texte de la messe, compté une fois de
   toutes les options) ; seule la règle citée change. Détail : notes de `lordsFeastsList`.
 - `missionSundayCollect`, `coronationOnMissionSunday`, `papalCoronationAnniversary` : oraison de la
   Propagation de la foi, forme de l'option `sub-unica`, et couronnement réglé un dimanche des Missions.
+- `sameClassConcurrence`, `concurrentUnderHighestRank`, `newYearsEveConcurrence` : Vêpres entre deux jours de Ire
+  classe, ou avant le 1er janvier ; quel office, et quelle mémoire. Les deux premières se répondent ensemble (n. 105).
+- `january12Scripture`, `saintJamesEpistleBeginning`, `monthWeeksOctoberNovember` : ordre des leçons de l'Écriture à
+  Matines (n. 212, 213, 220, 225).
+- `littleOfficeTeDeum`, `littleOfficeChristmasVespersPrayer` : un même livre du Petit Office répond aux deux.
+- `aprilRogationLitanies` et `litaniesProcession` : ce qui reste des litanies mineures dans l'office et à la messe.
 - `commemorationOrder` et `commemorationCountLowerClasses` : départage de l'égalité de n. 91 quand trois
   mémoires dépassent le plafond (14 avril, vendredi de la Passion : 2079 et autres années hors de
   2020-2050). `seasonCommemoration` et `christmasOctaveSundayCommemoration` touchent la même liste.
@@ -221,6 +229,17 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 | [`allSoulsFirstVespers`](#allsoulsfirstvespers) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`immaculateConceptionVespers`](#immaculateconceptionvespers) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`monthWeeksOctoberNovember`](#monthweeksoctobernovember) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`newYearsEveConcurrence`](#newyearseveconcurrence) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`concurrentUnderHighestRank`](#concurrentunderhighestrank) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`january12Scripture`](#january12scripture) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`saintJamesEpistleBeginning`](#saintjamesepistlebeginning) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`conversionOfSaintPaulLesson`](#conversionofsaintpaullesson) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`singleNocturnSundayVersicle`](#singlenocturnsundayversicle) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`fridayBeforePentecostMagnificat`](#fridaybeforepentecostmagnificat) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`easterOctaveNuncDimittis`](#easteroctavenuncdimittis) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`littleOfficeTeDeum`](#littleofficetedeum) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`littleOfficeChristmasVespersPrayer`](#littleofficechristmasvespersprayer) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`aprilRogationLitanies`](#aprilrogationlitanies) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
 | [`footOfTheAltarAfterProcession`](#footofthealtarafterprocession) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
 | [`lowMassIncensation`](#lowmassincensation) | 4.2 | `disagreement` | `3` | `do` | `pending` | 93 | 0 |
@@ -1286,12 +1305,14 @@ l'état.
 - Recommandation : confirmer DO et clore : avec le contexte complet du jour, notre moteur rend aussi faux. Raisons et autre réponse possible (« Réponses possibles ») : notes du registre, ci-dessus.
 - Réponse du propriétaire : à venir.
 
-## 4. Entrées hors de la phase 2 (20)
+## 4. Entrées hors de la phase 2 (32)
 
 Pas de point de décision avant leur phase : leur réglage (`do`) n'a pas d'effet aujourd'hui. Elles
 figurent ici pour que le dossier couvre tout le registre. Exception : `lowMassIncensation` (phase 3), que
-l'ordinaire de la messe consulte ; les sept autres questions de l'ordinaire suivent DO et attendent une
-réponse avant d'avoir une seconde option.
+l'ordinaire de la messe consulte ; les huit autres questions de l'ordinaire suivent DO et attendent une
+réponse avant d'avoir une seconde option. Les onze questions de l'office ajoutées au lot L1 (de
+`newYearsEveConcurrence` à `aprilRogationLitanies`) se branchent chacune dans son lot de la phase 5
+([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 9).
 
 ## 4.1 Office (phase 5)
 
@@ -1431,6 +1452,202 @@ réponse avant d'avoir une seconde option.
 - Tests : aucun point de décision avant la phase de l’entrée.
 - Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026). Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision se branche en phase 5 ; il couvre les leçons de Matines et les deux titres. `officestring` ajoute en effet la semaine et le mois (« IV. Octobris ») à la ligne de rang dans l'office comme à la messe (`SS` l. 909) : le gagnant est lu par `officestring` dans `precedence` (`hc` l. 1763), que la messe appelle aussi (`web/cgi-bin/missa/missa.pl` l. 150). Le titre de la messe doit donc suivre la même option que celui de l'office, et l'écart de la passe des réglages être attribué à cette décision. D'ici là, les deux titres suivent l'option `do`. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5` et `093-6`). Novembre n'a que trois dimanches avant l'Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Question au propriétaire : do (semaines de DO) ou last-weeks-omitted (n. 19 et 225 à la lettre). Recommandation : do, jusqu'à la lecture du propre du temps du bréviaire de référence. Les commentaires de DO (`Date` l. 230-241) décrivent un schéma propre aux rubriques de 1960, qui viendrait de rubriques particulières du bréviaire (supposé, non vérifié). Si ce propre n'en porte aucune : last-weeks-omitted.
 - Recommandation : aucun point de décision avant la phase 5 : le réglage `do` n'a aucun effet d'ici là. Options et recommandation déjà écrites au registre : une réponse est possible dès maintenant, sans effet avant la phase 5. Recommandation du registre : do, jusqu'à la lecture du propre du temps du bréviaire de référence. Raisons : notes du registre, ci-dessus.
+- Réponse du propriétaire : à venir.
+
+### `newYearsEveConcurrence`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : 31 décembre au soir : les Ires Vêpres du 1er janvier font-elles mémoire du jour qui finit (octave de Noël, ou dimanche) ?
+- Règles citées : CR n. 104 ; CR n. 108c ; CR n. 112a ; CR n. 175d ; CONC n. 2.
+- Comportement de DO : Vêpres du 1er janvier, rien du jour qui précède : une branche nomme la veille de Noël et le 31 décembre.
+- Lecture des rubriques (non explicite) : La case du tableau de concurrence (jour d'octave de IIe classe, puis fête de Ire classe) porte le code 2 : Vêpres du suivant, mémoire de celui qui précède. Le n. 112a (même Personne divine) pourrait ôter cette mémoire. Aucune règle lue ne nomme ce soir-là. À relire.
+- Options :
+  - `do` : Rien du jour qui finit.
+  - `commemorate-day` : Mémoire du jour qui finit (CR n. 108c ; CONC n. 2).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque 31 décembre ; un dimanche en 2023, 2028, 2034 et 2045.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). La même case du tableau sert aussi à une fête particulière de Ire classe dans l'octave (n. 68f). Transcription du tableau à relire à la main. Recommandation : `do`, jusqu'à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
+- Réponse du propriétaire : à venir.
+
+### `concurrentUnderHighestRank`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : IIes Vêpres d'un jour du rang le plus haut (Fête-Dieu), suivi d'une fête de Ire classe : la mémoire de cette fête est-elle dite ?
+- Règles citées : CR n. 105 ; CR n. 108b ; CR n. 111a.
+- Comportement de DO : Le choix des Vêpres retient la mémoire du jour suivant ; l'oraison n'en dit aucune quand le rang vaut 7. La mémoire se perd.
+- Lecture des rubriques (non explicite) : À classe égale, le jour qui précède a ses Vêpres et le suivant sa mémoire (n. 105). Celle d'un jour de Ire classe est privilégiée (n. 108b), donc admise un jour de Ire classe (n. 111a). À confirmer.
+- Options :
+  - `do` : Aucune mémoire.
+  - `commemorate-following-day` : Mémoire du jour qui suit (CR n. 105 ; CR n. 108b ; CR n. 111a).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 1 jour : 2038-06-24.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Un seul jour en 2020-2050 : Fête-Dieu, puis S. Jean-Baptiste dit le 25. Le 1er juillet 2038 (Précieux Sang, puis Sacré-Cœur) est un autre cas, celui de `sameClassConcurrence`. Recommandation : `commemorate-following-day`.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `commemorate-following-day`.
+- Réponse du propriétaire : à venir.
+
+### `january12Scripture`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : 12 janvier, quand le 13 est un dimanche : quelles leçons de l'Écriture à Matines ?
+- Règles citées : CR n. 213 ; VAR n. 24.
+- Comportement de DO : Le fichier du 12 janvier donne déjà les leçons du dimanche. Une table de transferts les applique une seconde fois : les versets 1 à 3 sont dits deux fois, les versets 10 à 13 sont perdus.
+- Lecture des rubriques (non explicite) : Le début de la Ire épître aux Corinthiens se lit le samedi quand le Ier dimanche après l'Épiphanie tombe le 13 janvier (n. 213 ; VAR n. 24) : une fois, dans l'ordre.
+- Options :
+  - `do` : Leçons de DO, avec la répétition.
+  - `each-verse-once` : Début de l'épître dit une fois, dans l'ordre (CR n. 213 ; VAR n. 24).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO en 2030 et 2036 ; 2041 et 2047 ont le même calendrier (non lancés). Le texte dit sous l'autre option est celui du fichier `Tempora/Nat12`, inchangé. VAR n. 24 dit la même règle que n. 213, à propos de la Sainte Famille célébrée ce dimanche 13 (relecture du lot L1). Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
+- Réponse du propriétaire : à venir.
+
+### `saintJamesEpistleBeginning`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : IVe dimanche après Pâques tombant un 2 mai : le début de l'épître de S. Jacques se lit-il ce dimanche ?
+- Règles citées : CR n. 212 ; CR n. 220.
+- Comportement de DO : Le dimanche prend les leçons du lundi si la veille a déjà lu ce début. DO regarde le 1er mai d'avant 1955 (Ss. Philippe et Jacques), pas S. Joseph artisan : le début de l'épître n'est jamais lu, et le lundi répète des versets du dimanche.
+- Lecture des rubriques (non explicite) : Le dimanche lit l'Écriture du jour, distribuée dans un ordre établi (n. 212, 220a) : le début de l'épître, comme les autres années.
+- Options :
+  - `do` : Leçons du lundi.
+  - `epistle-beginning` : Début de l'épître, comme les autres années (CR n. 212 ; CR n. 220a).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 1 jour : 2021-05-02.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Seul cas en 2020-2050 : Pâques le 4 avril. La même règle vise le dimanche après l'Ascension un 7 mai : aucun cas dans la plage. Recommandation : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
+- Réponse du propriétaire : à venir.
+
+### `conversionOfSaintPaulLesson`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : 25 janvier (Conversion de S. Paul) : quelle est la IIIe leçon de Matines ?
+- Règles citées : CR n. 221b.
+- Comportement de DO : Suite du récit des Actes (ancienne IIIe leçon) : le fichier de 1960 la met à la place de la leçon de la fête.
+- Lecture des rubriques (non explicite) : Sans leçon abrégée, les leçons propres de l'ancien second nocturne se réunissent en une (n. 221b) : ici un sermon de S. Augustin. À relire : le bréviaire peut porter la leçon que donne DO.
+- Options :
+  - `do` : Suite du récit des Actes.
+  - `former-second-nocturn` : Leçons de l'ancien second nocturne, réunies (CR n. 221b).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 27 jours (mesuré). Chaque 25 janvier hors dimanche.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du bréviaire de référence.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du bréviaire de référence.
+- Réponse du propriétaire : à venir.
+
+### `singleNocturnSundayVersicle`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Dimanche à un seul nocturne : quel verset suit les neuf psaumes ?
+- Règles citées : CR n. 166c ; CR n. 204.
+- Comportement de DO : Verset du Ier nocturne les dimanches qui ont des versets du temps (Avent, Carême, Noël, temps pascal) ; du IIIe nocturne les autres dimanches.
+- Lecture des rubriques (non explicite) : Le verset du nocturne unique est celui du psautier pour le dimanche (n. 166c), après l'antienne du dernier psaume (n. 204). Le Code ne dit pas lequel des trois anciens versets.
+- Options :
+  - `do` : Ier nocturne aux temps qui ont leurs versets, IIIe ailleurs.
+  - `first-nocturn` : Ier nocturne, tous les dimanches (CR n. 166c).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : à mesurer. À mesurer en phase 5.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO le 18 janvier 2026 (IIIe nocturne). Les deux options ne divergent que les dimanches sans verset du temps. Recommandation : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
+- Réponse du propriétaire : à venir.
+
+### `fridayBeforePentecostMagnificat`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Vendredis entre l'Ascension et la Pentecôte : quelle antienne au Magnificat ?
+- Règles citées : CR n. 194 ; CR n. 76a ; VAR n. 26 ; VAR n. 29a.
+- Comportement de DO : Antienne des IIes Vêpres de l'Ascension, dont les fichiers de ces deux vendredis prennent le commun. Avant l'Ascension, les vendredis reprennent celle du dimanche.
+- Lecture des rubriques (non explicite) : Les vendredis du temps pascal, l'antienne du Magnificat des IIes Vêpres du dimanche qui précède est reprise (n. 194), et le temps pascal va jusqu'à la Pentecôte (n. 76). Mais VAR n. 26 donne cette règle au temps de Pâques : au sens strict, il finit avant l'Ascension (n. 76a). Et VAR n. 29a donne aux féries d'après l'Ascension, hors psaumes, antiennes des psaumes, verset du nocturne et leçons, tout ce que dit la fête. Sens des mots à relire sur le latin.
+- Options :
+  - `do` : Antienne de l'Ascension.
+  - `preceding-sunday` : Antienne des IIes Vêpres du dimanche qui précède (CR n. 194 ; VAR n. 26).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : exemples : 2025-05-30, 2026-05-22.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Deux vendredis par an au plus, quand aucune fête ne les occupe : le lendemain de l'Ascension et celui d'avant la Pentecôte (vus dans DO en 2025 et 2026 ; l'identifiant ne nomme que le second). VAR n. 26 et 29a ajoutées à la relecture du lot L1 : la seconde est le seul texte écrit qui appuie DO. Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Réponse du propriétaire : à venir.
+
+### `easterOctaveNuncDimittis`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Octave de Pâques, Complies : le Nunc dimittis a-t-il une antienne ?
+- Règles citées : CR n. 190.
+- Comportement de DO : Des alléluias avant le cantique, et l'antienne « Hæc dies » après.
+- Lecture des rubriques (non explicite) : Les antiennes sont omises aux petites heures et à Complies le jour de Pâques et toute l'octave (n. 190). À relire : la rubrique peut viser les psaumes seuls, et « Hæc dies » tenir une autre place au bréviaire.
+- Options :
+  - `do` : Alléluias avant, « Hæc dies » après.
+  - `no-antiphon` : Aucune antienne (CR n. 190).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : à mesurer. À mesurer en phase 5 ; Complies du dimanche de Pâques au vendredi.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Réponse du propriétaire : à venir.
+
+### `littleOfficeTeDeum`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Petit Office de la Sainte Vierge, de la Septuagésime à Pâques : le Te Deum se dit-il les jours d'une fête de la Vierge ?
+- Règles citées : —.
+- Comportement de DO : Omis à ce temps et en Avent, sauf si l'office du jour prend le commun de la Vierge (11 février, 25 mars).
+- Lecture des rubriques (non explicite) : Aucune règle écrite lue sur le Petit Office. Le choix de DO dépend de l'office du jour, que le Petit Office ne célèbre pas.
+- Options :
+  - `do` : Dit si l'office du jour prend le commun de la Vierge.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : exemples : 2026-02-11, 2026-03-25.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou la règle du livre que le propriétaire désigne.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, ou la règle du livre que le propriétaire désigne.
+- Réponse du propriétaire : à venir.
+
+### `littleOfficeChristmasVespersPrayer`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Petit Office de la Sainte Vierge, Vêpres au temps de Noël : quelle oraison ?
+- Règles citées : —.
+- Comportement de DO : Deux oraisons, selon que l'office du jour en est à ses Ires ou à ses IIes Vêpres : le formulaire de Noël n'a que les deux premières des trois sections.
+- Lecture des rubriques (non explicite) : Aucune règle écrite lue sur le Petit Office. Un même formulaire change donc d'oraison selon la fête du jour, ce qui paraît une suite du code plus qu'une règle.
+- Options :
+  - `do` : Oraison selon les Vêpres de l'office du jour.
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : exemples : 2026-12-24, 2026-12-25.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou l'oraison du livre que le propriétaire désigne.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, ou l'oraison du livre que le propriétaire désigne.
+- Réponse du propriétaire : à venir.
+
+### `aprilRogationLitanies`
+
+- Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
+- Question : Lundi des Rogations tombant en avril : les litanies des saints à la fin de Laudes ?
+- Règles citées : CR n. 88 ; CR n. 90 ; VAR n. 27.
+- Comportement de DO : Litanies à la fin de Laudes quand les Rogations tombent en avril ; rien en mai. Le code de 1960 ne regarde que le mois, prévu pour S. Marc.
+- Lecture des rubriques (non explicite) : Les litanies mineures n'ont rien dans l'office (n. 88 ; VAR n. 27) ; qui ne prend pas part à la procession n'est pas tenu de les dire (n. 90 ; VAR n. 27).
+- Options :
+  - `do` : Litanies à la fin de Laudes en avril.
+  - `none-in-office` : Rien dans l'office, avril ou mai (CR n. 88 ; CR n. 90 ; VAR n. 27).
+- Réglage courant : `do` ; état : `pending`.
+- Jours touchés (2020-2050) :
+  - jours où la règle joue (`appliesOn`) : 2 jours : 2035-04-30, 2046-04-30.
+- Tests : aucun point de décision avant la phase de l’entrée.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Pâques le 25 mars. Le 25 avril (litanies majeures) est un autre cas : le Code les demande à qui est tenu à l'office (n. 84). VAR n. 27, ajoutée à la relecture du lot L1, dit la même chose dans la rubrique même du bréviaire. Recommandation : `none-in-office`.
+- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `none-in-office`.
 - Réponse du propriétaire : à venir.
 
 ## 4.2 Affichage (phase 3), hors phase, propres locaux

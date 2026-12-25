@@ -8,6 +8,7 @@
  * `readDumpSectionsRun` refuse une sortie sans section, ou des diagnostics de problème différents de
  * leur valeur attendue : « contenu:comparer » rend alors le code 2 (comparaison impossible).
  */
+import type { LanguageIndependentFolder } from '@vigilia/content-builder';
 import { TEXT_DOMAINS, type TextDomain } from '@vigilia/content-schema';
 import type { DumpSectionsRun } from './perl-runtime.ts';
 
@@ -17,7 +18,10 @@ export const UNIT_SEPARATOR = String.fromCharCode(0x1f);
 /** Une section rendue par le moteur de Divinum Officium. */
 export type ReferenceSection = {
   domain: TextDomain;
-  /** Chemin relatif au dossier de langue, sans « .txt », avec « / » (ex. `Sancti/10-07`). */
+  /**
+   * Chemin relatif au dossier de langue, sans « .txt », avec « / » (ex. `Sancti/10-07`) ; pour un
+   * dossier hors langue, relatif au dossier du domaine (`Ordinarium/Laudes`).
+   */
   file: string;
   section: string;
   /** Texte rendu, sauts de ligne rétablis. */
@@ -233,9 +237,17 @@ export function readDumpSectionsRun(run: Pick<DumpSectionsRun, 'exitCode' | 'std
 }
 
 /**
- * Arguments du script Perl : un par dossier lu, dans l'ordre des domaines puis de la configuration.
+ * Arguments du script Perl : un par dossier lu, dans l'ordre des domaines puis de la configuration ;
+ * ensuite « raw:domaine:dossier » pour chaque dossier hors langue, rendu par `do_read` seul.
  * @param includedFolders `includedFolders` de divinum-officium.json.
+ * @param languageIndependentFolders Dossiers hors langue du corpus comparé.
  */
-export function listFolderArguments(includedFolders: Record<TextDomain, readonly string[]>): string[] {
-  return TEXT_DOMAINS.flatMap((domain) => includedFolders[domain].map((folder) => `${domain}:${folder}`));
+export function listFolderArguments(
+  includedFolders: Record<TextDomain, readonly string[]>,
+  languageIndependentFolders: readonly LanguageIndependentFolder[],
+): string[] {
+  return [
+    ...TEXT_DOMAINS.flatMap((domain) => includedFolders[domain].map((folder) => `${domain}:${folder}`)),
+    ...languageIndependentFolders.map(({ domain, folder }) => `raw:${domain}:${folder}`),
+  ];
 }

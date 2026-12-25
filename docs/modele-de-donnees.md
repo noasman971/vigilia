@@ -1,7 +1,7 @@
 # Modèle de données
 
-État : phase 2 finie ; dernier changement au lot P06 (base reconstruite à l'identique au lot P17,
-empreinte `sha256:836bc43e…`). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+État : phase 5 commencée ; dernier changement le 24 décembre 2026 (lot L0 : six gabarits des heures,
+empreinte `sha256:d29ade9c…` ; schéma inchangé). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
 [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
 `temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
 section 4.4).
@@ -134,8 +134,8 @@ Une ligne par section de fichier de Divinum Officium, après résolution, et par
 |---|---|
 | `id` | Numéro interne, valable pour **une** construction. Jamais stocké hors de la base |
 | `domain` | `missa` (messe) ou `horas` (office) |
-| `file` | Chemin relatif au dossier de langue, sans `.txt`, avec « / » (`Sancti/10-07`) |
-| `section` | Nom de section (`Introitus`) ; `__preamble` pour un fichier sans en-tête (psaumes, ordinaire de la messe) |
+| `file` | Chemin relatif au dossier de langue, sans `.txt`, avec « / » (`Sancti/10-07`). Gabarit d'une heure : relatif au dossier du domaine (`Ordinarium/Laudes`) |
+| `section` | Nom de section (`Introitus`) ; `__preamble` pour un fichier sans en-tête (psaumes, ordinaire de la messe, gabarits des heures) |
 | `variant_condition` | Condition de l'en-tête de section, gardée parce qu'elle dépend du jour ; `''` sinon |
 | `language` | Code de langue du **corpus** (`la`, `fr`), pas du texte (voir « Tri du contenu ») |
 | `position` | Rang de la section dans le fichier, compté avant le retrait des sections vides et des exclusions |
@@ -150,6 +150,20 @@ Dossiers lus (`includedFolders` de `packages/content-builder/divinum-officium.js
 |---|---|
 | `missa` | `Commune`, `Sancti`, `Tempora`, `Ordo` |
 | `horas` | `Commune`, `Sancti`, `Tempora`, `Psalterium`, `Martyrologium`, `Appendix` |
+
+**Gabarits des heures** (`languageIndependentFolders` du corpus latin, depuis le 24 décembre 2026) : six
+textes, `horas/Ordinarium/` `Completorium`, `Laudes`, `Matutinum`, `Minor` (tierce, sexte, none), `Prima` et
+`Vespera`. Ils donnent l'ordre des parties d'une heure : titres « # », appels « $ » et « & », conditions.
+Leur dossier est `web/www/horas/Ordinarium`, hors des dossiers de langue : Divinum Officium les lit une
+fois, pour toutes les langues. Ils entrent donc avec le corpus latin seul, jamais une seconde fois avec le
+français.
+
+- Une ligne par fichier : `section = '__preamble'`, `language = 'la'`, `position = 0`.
+- Texte **brut** : rien n'est tranché, même pour 1960. Seule la fin de ligne du fichier est ôtée. Remettre un
+  saut de ligne redonne le fichier, octet pour octet (`test:contenu`, empreintes SHA-256).
+- `is_day_dependent = 1` : des lignes conditionnelles restent. En 1960, le jour ne change pourtant aucune
+  ligne non vide ([fidelite.md](fidelite.md), « Gabarits des heures »).
+- Un en-tête de section dans un tel fichier arrête la construction : il serait lu autrement.
 
 **Clé stable** : `(domain, file, section, variant_condition, language)`, contrainte `UNIQUE`. Les
 données de l'utilisateur (notes, signets) s'y réfèrent, jamais à `id`. Deux corpus qui produiraient la
@@ -260,7 +274,8 @@ un texte relu.
 3. `COMMIT`, puis `VACUUM`. En cas d'erreur, la base à moitié écrite est supprimée.
 
 Ordre d'insertion, donc des `id` : corpus de `corpora`, domaines `missa` puis `horas`, dossiers de
-`includedFolders`, fichiers triés par chemin avec « / », sections dans l'ordre du fichier. Les `id`
+`includedFolders` puis de `languageIndependentFolders`, fichiers triés par chemin avec « / », sections dans
+l'ordre du fichier. Les gabarits des heures ferment donc le corpus latin. Les `id`
 sont donc les mêmes sous Windows et sous Linux (**supposé** pour Linux : la CI construit la base, mais
 ne compare pas les `id`).
 
@@ -433,17 +448,19 @@ ne compare pas les `id`).
 
   Le renvoi est alors gardé tel quel, sans marque `⟦manquant`, comme dans la sortie de `setupstring`,
   et le texte devient dépendant du jour. Les autres renvois de ces sections sont développés comme
-  ailleurs. Ce que `getrefs` en fait à l'affichage (séparateurs `_`, fichier `Feria`, octave déjà
-  commémorée, section visée présente) n'est pas repris. À la messe, rien à faire : aucun de ces 20 textes
-  n'y est lu (**mesuré**, 2020-2050). Pour l'office : à écrire et à comparer jour par jour en phase 5.
+  ailleurs. À la messe, rien à faire : aucun de ces 20 textes n'y est lu (**mesuré**, 2020-2050). Pour
+  l'office, le moteur les développe selon le côté de l'heure depuis le lot L4 de la phase 5
+  (`src/office/texts/inserted-references.ts`, `expandInsertedReferences` ; [office.md](office.md), 6.1) :
+  séparateurs `_` et octave déjà commémorée compris ; pas le fichier `Feria`, qu'aucun renvoi ne vise.
 - Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
 
 **Algorithme de la phase 2** (porté de `SetupString.pl` pour la messe au lot P13 : `src/text/`,
 `text-resolution.ts`, `kept-references.ts`, `text-conditions.ts` ; règles dans
 [messe.md](messe.md), « Composition des propres ». Confirmé par la comparaison jour par jour : 0 écart
 de fidélité sur les dix sections des propres, 11 592 messes de 2020-2050, 273 sections identiques aux
-lignes vides près. L'office (heures) le reprendra en phase 5 ; aucune décision de rubriques ici, hors
-du point `nonRubrica1960Condition`) :
+lignes vides près. L'office (heures) le reprend depuis le lot L4 de la phase 5, avec `TextReader.office` :
+conditions de l'heure, commun pascal, renvois des mémoires laissés à `getrefs` ; [office.md](office.md),
+section 6.1. Aucune décision de rubriques ici, hors du point `nonRubrica1960Condition`) :
 
 1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
    language)`, garder celle de plus grande `position` dont la condition est vraie. `''` l'est
@@ -456,9 +473,11 @@ du point `nonRubrica1960Condition`) :
    par une variante de repli.
 2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
    les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
-   sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
-   et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
-   `Psalm223` perd son titre et son premier verset). L'ordinaire de la messe se lit brut depuis la phase 3
+   sur un psaume, l'invitatoire ni l'ordinaire de la messe** : Divinum Officium les lit par `do_read`,
+   et `processConditionalLines` ôterait des titres et des versets à ces 52 préambules marqués (ex.
+   `Psalm223` perd son titre et son premier verset). **Seule exception parmi les `__preamble`** : les six
+   gabarits `horas/Ordinarium/`, que Divinum Officium passe à `process_conditional_lines` à chaque heure
+   (`horas.pl`, l. 597). L'ordinaire de la messe se lit brut depuis la phase 3
    ([messe.md](messe.md), « Ordinaire de la messe ») ; le traitement des psaumes s'établit en phase 5.
 3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
    messe ↔ office, substitutions), puis appliquer à la cible les étapes 1 et 2. Après l'étape 2, il
@@ -480,14 +499,15 @@ du point `nonRubrica1960Condition`) :
      (test `/C[123]/` : `C10` à `C12Q` compris, pas seulement les communs `C1` à `C3`).
    Code de la construction : `isChangedByPaschalCommon`, même expression.
 
-Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le lot P04 et sa relecture) :
+Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le lot P04 et sa relecture) ; les
+lignes qui comptent les gabarits des heures, le 24 décembre 2026 :
 
 | Mesure | Valeur |
 |---|---|
-| Lignes `is_day_dependent = 1` | 465 (200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`, 304 avant les renvois de domaine, 327 avant les héritages de domaine) |
+| Lignes `is_day_dependent = 1` | 471 (465 avant les gabarits des heures, 200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`, 304 avant les renvois de domaine, 327 avant les héritages de domaine) |
 | dont avec au moins une ligne `@` gardée | 349 (188 avant les renvois de domaine, 211 avant les héritages) |
 | dont avec un renvoi gardé, toutes formes | 351 (190, 213) |
-| dont `__preamble` | 52 |
+| dont `__preamble` | 58 (52 avant les gabarits des heures) |
 | Lignes de renvoi gardé | 473 : 457 commencent par `@`, 16 suivent une condition (311 avant les renvois de domaine, 335 avant les héritages) |
 | dont renvois de domaine | 24 lignes, dans 24 textes (18 renvois distincts) |
 | dont héritages de domaine | 138 lignes `@Parent:Section`, chacune seule dans son texte |
@@ -496,7 +516,7 @@ Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le l
 | Lignes échappées « ~ » | 3, dans `missa/Tempora/Quad6-6 [Prelude]` |
 | Lignes avec `variant_condition <> ''` | 106 |
 | Les deux à la fois | 9 |
-| Lignes qui dépendent du jour, en tout | 562 (401 avant les renvois de domaine, 424 avant les héritages) |
+| Lignes qui dépendent du jour, en tout | 568 (562 avant les gabarits des heures, 401 avant les renvois de domaine, 424 avant les héritages) |
 | Clés à plusieurs variantes | 34 |
 | Clés à une seule variante, conditionnelle | 57 |
 
@@ -583,20 +603,22 @@ ADR 0007, section 4) :
 
 ## Chiffres au commit épinglé `12159e71`
 
-Mesurés le 10 décembre 2026, après le lot P04 et sa relecture (rapports de construction et requêtes
-sur les bases) :
+Base publique : mesurés le 24 décembre 2026, avec les gabarits des heures. Base privée : mesurés le
+10 décembre 2026, après le lot P04 et sa relecture, avant les gabarits (pas reconstruite depuis ; attendu en
+latin : les nombres de la base publique). Rapports de construction et requêtes sur les bases :
 
 | Base | Textes | Dépendant du jour | Exclus | Renvois introuvables | Textes avec la marque | Substitutions refusées |
 |---|---|---|---|---|---|---|
-| Publique, latin | 36 661 | 465 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
+| Publique, latin | 36 667 | 471 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
 | Privée, latin | 36 661 | 465 | 321 | 11 | 11 | 0 |
 | Privée, français | 19 730 | 55 | 161 : 160 par fichier, 1 section | 27 | 28 | 0 |
 
 - « Renvois introuvables » : `missingReferenceCount` du rapport de construction (renvois distincts
   notés) ; « textes avec la marque » : textes dont le contenu contient `⟦manquant`.
 - Empreinte du contenu de la base publique :
-  `sha256:836bc43e79e84cebd9982a962a6e99c55729845148fa63ad8db40dec35e6c9cb` (lot P06 : table
-  `temporal_substitutions` et champ `edition` de `do-latin`, textes inchangés). Avant :
+  `sha256:d29ade9ce16beb8db7491a3e12d527875db5841c8b84b2c567c01be96de77104` (24 décembre 2026 : six
+  gabarits des heures et champ `edition` de `do-latin`, autres textes inchangés). Avant :
+  `836bc43e…` (lot P06 : table `temporal_substitutions` et champ `edition` de `do-latin`, textes inchangés),
   `07b7dc18…` (après la relecture du lot P04), `042250aa…`
   (avant les héritages de domaine, relecture du lot P04), `1f7470f6…`
   (avant les renvois de domaine et les lignes échappées, lot P04), `597321c5…`
@@ -605,17 +627,17 @@ sur les bases) :
   Base privée : `sha256:1259399a…` (`de6664db…` avant le lot P06, `4270f8a2…` avant la relecture
   du lot P04, `5c9f18ed…` avant le lot P04).
 - Remplacements du temporal : 25 lignes dans chaque base ; 1 ligne écartée (`C05-18`).
-- Base publique par domaine : 28 357 textes de l'office, 8 304 de la messe.
-- 211 sections `__preamble` (psaumes, cantiques, ordinaire de la messe).
+- Base publique par domaine : 28 363 textes de l'office, 8 304 de la messe.
+- 217 sections `__preamble` (psaumes, cantiques, ordinaire de la messe, six gabarits des heures).
 - Calendrier : 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`), identiques à la phase 0.
-- Contrôle de langue : 36 661 textes et 336 titres contrôlés ; 0 texte et 1 titre déclenchés, ce titre
+- Contrôle de langue : 36 667 textes et 336 titres contrôlés ; 0 texte et 1 titre déclenchés, ce titre
   étant noté dans les exceptions.
 - Phase 0 : 36 982 textes latins, 205 dépendant du jour. La différence de textes (321) et la baisse à
   200 dépendant du jour (5) viennent exactement des exclusions : vérifié par
   `npm run contenu:non-regression`. Puis les renvois gardés font passer 84 textes fixes à « dépendant
   du jour » (284), puis la règle `Octava` de `getrefs` 8 autres (292), puis sa règle `…:Oratio` 12
   autres (304), puis les renvois de domaine 23 autres (327 ; un 24e texte l'était déjà), puis les
-  héritages de domaine 138 autres (465). Voir
+  héritages de domaine 138 autres (465), puis les six gabarits des heures (471). Voir
   [fidelite.md](fidelite.md).
 
 ## Recherche plein texte

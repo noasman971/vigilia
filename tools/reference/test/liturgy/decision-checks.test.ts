@@ -278,8 +278,8 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('71 décisions ; quarante-neuf points de décision aux lots P09 à P14, un en phase 3 : les 35 à disagreesOn non nul sont mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(71);
+  it('82 décisions ; quarante-neuf points de décision aux lots P09 à P14, un en phase 3 : les 35 à disagreesOn non nul sont mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(82);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
       [

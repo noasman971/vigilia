@@ -137,8 +137,8 @@ Mise en œuvre :
   (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; il
   reste tel quel, et rien ne le montre ([modele-de-donnees.md](modele-de-donnees.md),
   « calendar_entries »).
-- Mesuré le 4 décembre 2026 : 36 661 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
-  contrôlés, 1 déclenché, 1 exception. Avant les
+- Mesuré le 24 décembre 2026 : 36 667 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
+  contrôlés, 1 déclenché, 1 exception (36 661 textes le 4 décembre, mêmes résultats). Avant les
   exclusions, sur la base de la phase 0, le même contrôle déclenchait 49 textes, tous en anglais.
 
 ## Tri du contenu « latin »
@@ -156,7 +156,8 @@ La langue d'un texte vient de son dossier (`Latin` → `la`), pas du texte. L'AD
 - trois sections en anglais : `horas/Sancti/04-23 [Lectio94]`, sa copie bavaroise, et la section `[ ]`
   de `horas/Psalterium/Special/Matutinum Special`.
 
-Résultat : 321 textes de moins dans la base publique (36 982 → 36 661), chacun expliqué par une règle.
+Résultat : 321 textes de moins dans la base publique (36 982 → 36 661), chacun expliqué par une règle. Les six
+gabarits des heures, entrés le 24 décembre 2026, la portent à 36 667 ; aucune règle ne les vise.
 Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## Fiches actuelles
@@ -167,7 +168,7 @@ Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 |---|---|
 | Statut | **`licence_ouverte`, provisoire**, pendant le développement (ADR 0006, option A). Cette décision supposait un dépôt privé ; il est public depuis le 18 décembre 2026 : « État réel », plus bas |
 | Auteurs | Équipe du projet Divinum Officium (saisie et adaptation des textes) |
-| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
+| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/horas/Ordinarium` (six gabarits des heures, 8 874 octets ; accord du propriétaire le 24 décembre 2026, champ étendu le même jour), `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
 | Lien | <https://github.com/DivinumOfficium/divinum-officium> |
 | Licence | MIT, Copyright (c) 2026 Divinum Officium |
 | Preuve | Fichier `LICENSE` à la racine du dépôt, au commit épinglé |
@@ -269,8 +270,9 @@ avant de passer une fiche en `libre`.
 1. Demander l'accord du propriétaire : source, taille, licence. Rien n'est téléchargé avant.
 2. Écrire `content/sources/<id>.json` avec tous les champs. Mettre `a_clarifier` tant que la preuve manque.
    Pour des textes au format de Divinum Officium, déclarer le corpus dans `corpora` de
-   `packages/content-builder/divinum-officium.json` (`languageFolder`, `language`, `sourceId`, et
-   `includedPaths` si une autre source couvre déjà cette langue).
+   `packages/content-builder/divinum-officium.json` (`languageFolder`, `language`, `sourceId`,
+   `includedPaths` si une autre source couvre déjà cette langue, et `languageIndependentFolders` pour un
+   dossier hors des dossiers de langue, déclaré dans un seul corpus).
 3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
 4. Lancer `npm run verifier-droits`.

@@ -1,0 +1,40 @@
+{
+  "range": {
+    "first": "2026-01",
+    "last": "2026-12",
+    "days": 365,
+    "hours": 2920
+  },
+  "policies": {
+    "fidelity": "divinum-officium",
+    "settings": "current"
+  },
+  "comparedKeys": {},
+  "keys": {},
+  "attributedDifferences": {},
+  "crossCheck": {
+    "days": 365,
+    "sameWinner": 365,
+    "sameState": 365,
+    "sameCommemorations": 365,
+    "withoutCommemorations": 0
+  },
+  "oracleFingerprints": {
+    "platform": "win32-x64",
+    "divinumOfficiumCommit": "12159e7156102b5c1aad29c612beab281ea96ec5",
+    "outputs": {
+      "hours-2026-01.jsonl": "sha256:139d27ba3d184ab23b32bff9581cc1fdec52597ea15008a446203d80839022e8",
+      "hours-2026-02.jsonl": "sha256:31a994572fe42502aeda878328e56497f460e76d571fb2dfea5c011c269a9f86",
+      "hours-2026-03.jsonl": "sha256:25df7decfdad68e1b3402087fa79c2810ca44f900013c509a82425e35658f07f",
+      "hours-2026-04.jsonl": "sha256:cede38c2240ccb4d8b93e4d51121493b8df8a292cd0d12a7715a8e9740b4c7db",
+      "hours-2026-05.jsonl": "sha256:16ab15cee49ec028889190edadb3bbeada0711e90d4e41f2ce7f45b21d94540f",
+      "hours-2026-06.jsonl": "sha256:b08613ca9e51f6947df6ca3ca502b1ab9c461f00417fa43de946fa114557e3d8",
+      "hours-2026-07.jsonl": "sha256:0ffdeb128896507486868fa49a7dc51351f70e0a7e6e9a14fc9de844a0a1b07b",
+      "hours-2026-08.jsonl": "sha256:97bbe776651a1377e6fedfc036981c77d9e75a8f73c2548deca0a4f89f0e7c59",
+      "hours-2026-09.jsonl": "sha256:4d5d4d9be266f7909776bbbaab1a6f2ad0acc757962772b15627c57b7c8d143d",
+      "hours-2026-10.jsonl": "sha256:261df8abb2291999a13dd666f2aa68fa208edd55d8d5c4d14286051f4f75f382",
+      "hours-2026-11.jsonl": "sha256:43c6cba87a43ab1a3392e89b50230f76261856edfc3d835a23818c28751018f8",
+      "hours-2026-12.jsonl": "sha256:b0a900707a3ffe0190fdde73e2d393ed8ce529d5aecd3d62486b58da8814481d"
+    }
+  }
+}

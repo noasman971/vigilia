@@ -1,0 +1,173 @@
+// « Allelúja » ajouté ou ôté (lot L5), sans base. Textes de remplissage autour du mot.
+import { describe, expect, it } from 'vitest';
+import {
+  addAlleluiaToShortResponsory,
+  addAlleluiaToVersicle,
+  buildAlleluiaAntiphon,
+  ensureDoubleAlleluia,
+  ensureSingleAlleluia,
+  removeAlleluias,
+  removeAntiphonAlleluias,
+  resolveInlineAlleluias,
+} from '../../../src/office/prayers/alleluia.ts';
+import {
+  addPaschalAlleluiaToAntiphon,
+  addPaschalAlleluiaToVersicle,
+  finishShortResponsory,
+  settleAlleluias,
+} from '../../../src/office/prayers/seasonal-alleluia.ts';
+import { createPrayerContext, listNotedRules } from '../../support/office-prayers.ts';
+
+const WORD = 'Allelúja';
+
+describe('un seul « Allelúja »', () => {
+  it.each([
+    ['Antiphona * ficta.', 'Antiphona * ficta, allelúja.'],
+    ['Antiphona ficta', 'Antiphona ficta, allelúja.'],
+    ['Quid est?', 'Quid est, allelúja.'],
+    ['Antiphona ficta, allelúja.', 'Antiphona ficta, allelúja.'],
+    ['Antiphona ficta. Alleluia', 'Antiphona ficta. Alleluia'],
+    ['Antiphona ficta. (Allelúja.)', 'Antiphona ficta. (Allelúja.)'],
+    ['Allelúja ficta.', 'Allelúja ficta, allelúja.'],
+    ['', ''],
+  ])('« %s »', (text, expected) => {
+    expect(ensureSingleAlleluia(text, WORD)).toBe(expected);
+  });
+});
+
+describe('deux « Allelúja » du répons bref', () => {
+  it.each([
+    ['R.br. Primum fictum: * Alterum fictum.', 'R.br. Primum fictum: alterum fictum, * Allelúja, allelúja.'],
+    ['R. Sine asterisco.', 'R. Sine asterisco, * Allelúja, allelúja.'],
+    ['R. Jam paratum, * Allelúja, allelúja.', 'R. Jam paratum, * Allelúja, allelúja.'],
+  ])('« %s »', (text, expected) => {
+    expect(ensureDoubleAlleluia(text, WORD)).toBe(expected);
+  });
+});
+
+describe('verset, répons bref, antienne', () => {
+  it('verset et réponse, chacun le sien', () => {
+    expect(addAlleluiaToVersicle('V. Versus fictus.\nR. Responsum fictum.', WORD)).toBe(
+      'V. Versus fictus, allelúja.\nR. Responsum fictum, allelúja.',
+    );
+    expect(addAlleluiaToVersicle('V. Versus fictus, allelúja.\nR. Responsum fictum.', WORD)).toBe(
+      'V. Versus fictus, allelúja.\nR. Responsum fictum, allelúja.',
+    );
+    expect(addAlleluiaToVersicle('V. Versus solus.', WORD)).toBe('V. Versus solus, allelúja.');
+  });
+
+  it('répons bref entier : deux au répons et à la réponse du verset, un seul au verset suivant', () => {
+    const lines = [
+      'R.br. Primum fictum: * Alterum fictum.',
+      'R. Primum fictum: * Alterum fictum.',
+      'V. Versus fictus.',
+      'R. Alterum fictum.',
+      '&Gloria1',
+      'R. Primum fictum: * Alterum fictum.',
+      '_',
+      'V. Alius versus.',
+      'R. Aliud responsum.',
+    ];
+    const paschal = 'Primum fictum: alterum fictum, * Allelúja, allelúja.';
+    expect(addAlleluiaToShortResponsory(lines, WORD)).toEqual([
+      `R.br. ${paschal}`,
+      `R. ${paschal}`,
+      'V. Versus fictus.',
+      'R. Allelúja, allelúja.',
+      '&Gloria1',
+      `R. ${paschal}`,
+      '_',
+      'V. Alius versus, allelúja.',
+      'R. Aliud responsum, allelúja.',
+    ]);
+  });
+
+  it('antienne « Allelúja » du temps pascal', () => {
+    expect(buildAlleluiaAntiphon(WORD)).toBe('Allelúja, * allelúja, allelúja.');
+  });
+});
+
+describe('« Allelúja » ôté', () => {
+  it('avec la ponctuation qui le précède', () => {
+    expect(removeAlleluias('Antiphona ficta, allelúja, allelúja.')).toBe('Antiphona ficta.');
+    expect(removeAlleluias('Antiphona ficta. Alleluia.')).toBe('Antiphona ficta.');
+    expect(removeAlleluias('Antiphona ficta.')).toBe('Antiphona ficta.');
+  });
+
+  it('des antiennes seules : lignes « Ant. … »', () => {
+    expect(
+      removeAntiphonAlleluias(
+        'R. Responsum, allelúja.\n\nAnt. Prima, allelúja.\nAnt. Altera, allelúja.\nV. Allelúja.',
+      ),
+    ).toBe('R. Responsum, allelúja.\n\nAnt. Prima.\nAnt. Altera.\nV. Allelúja.');
+  });
+
+  it('entre parenthèses : dit au temps pascal, ôté sinon', () => {
+    const text = 'Antiphona ficta. (Allelúja.)';
+    expect(resolveInlineAlleluias(text, true)).toBe('Antiphona ficta.  Allelúja. ');
+    expect(resolveInlineAlleluias(text, false)).toBe('Antiphona ficta. ');
+    expect(resolveInlineAlleluias('Aliud (fictum).', false)).toBe('Aliud (fictum).');
+  });
+});
+
+describe('selon le jour, règle notée', () => {
+  const PASCHAL = createPrayerContext({ week: 'Pasc2' });
+
+  it('temps pascal : antienne, verset, répons bref', () => {
+    expect(addPaschalAlleluiaToAntiphon(PASCHAL, 'Antiphona ficta.')).toBe('Antiphona ficta, allelúja.');
+    expect(listNotedRules(PASCHAL)).toEqual(['psalmody.paschal-antiphon-alleluia']);
+    expect(addPaschalAlleluiaToVersicle(PASCHAL, 'V. Versus.\nR. Responsum.')).toBe(
+      'V. Versus, allelúja.\nR. Responsum, allelúja.',
+    );
+    expect(finishShortResponsory(PASCHAL, ['R.br. Primum: * Alterum.', '&Gloria'])).toEqual([
+      'R.br. Primum: alterum, * Allelúja, allelúja.',
+      '&Gloria1',
+    ]);
+    expect(listNotedRules(PASCHAL)).toEqual([
+      'psalmody.paschal-antiphon-alleluia',
+      'psalmody.paschal-verse-alleluia',
+    ]);
+  });
+
+  it('un texte qui ne change pas ne note rien', () => {
+    const paschal = createPrayerContext({ week: 'Pasc2' });
+    expect(addPaschalAlleluiaToAntiphon(paschal, 'Antiphona, allelúja.')).toBe('Antiphona, allelúja.');
+    expect(addPaschalAlleluiaToVersicle(paschal, '')).toBe('');
+    const ordinary = createPrayerContext();
+    expect(addPaschalAlleluiaToAntiphon(ordinary, 'Antiphona.')).toBe('Antiphona.');
+    expect(addPaschalAlleluiaToVersicle(ordinary, 'V. Versus.')).toBe('V. Versus.');
+    expect(finishShortResponsory(ordinary, ['R.br. Primum.', '&Gloria', '&Gloria1'])).toEqual([
+      'R.br. Primum.',
+      '&Gloria1',
+      '&Gloria1',
+    ]);
+    expect(settleAlleluias(ordinary, 'Antiphona, allelúja. (Allelúja.)')).toBe('Antiphona, allelúja. ');
+    expect([...listNotedRules(paschal), ...listNotedRules(ordinary)]).toEqual([]);
+  });
+
+  it('de la Septuagésime au samedi de la Passion : tout est ôté', () => {
+    const lent = createPrayerContext({ week: 'Quad2' });
+    expect(settleAlleluias(lent, 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.')).toBe(
+      'Ant. Antiphona.\nR. Responsum.',
+    );
+    expect(listNotedRules(lent)).toEqual(['psalmody.alleluia-omitted']);
+    expect(settleAlleluias(PASCHAL, 'Antiphona. (Allelúja.)')).toBe('Antiphona.  Allelúja. ');
+  });
+
+  // Écart avec DO, qui n'ôte rien pendant la Semaine sainte : CR n. 195, explicite pour les antiennes.
+  it('Semaine sainte : ôté des antiennes seules ; Samedi saint : rien', () => {
+    const text = 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.';
+    const holyWeek = createPrayerContext({ week: 'Quad6', dayOfWeek: 1 });
+    expect(settleAlleluias(holyWeek, 'R. Responsum, allelúja.')).toBe('R. Responsum, allelúja.');
+    expect(listNotedRules(holyWeek)).toEqual([]);
+    expect(settleAlleluias(holyWeek, text)).toBe('Ant. Antiphona.\nR. Responsum, allelúja.');
+    expect(listNotedRules(holyWeek)).toEqual(['psalmody.alleluia-omitted']);
+    const holySaturday = createPrayerContext({ week: 'Quad6', dayOfWeek: 6 });
+    expect(settleAlleluias(holySaturday, text)).toBe(text);
+  });
+
+  it('mot absent de la base : rien n’est ajouté', () => {
+    const empty = createPrayerContext({ week: 'Pasc2' }, []);
+    expect(addPaschalAlleluiaToAntiphon(empty, 'Antiphona.')).toBe('Antiphona.');
+  });
+});

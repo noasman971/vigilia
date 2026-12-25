@@ -2,7 +2,7 @@
   "id": "do-latin",
   "name": "Divinum Officium, textes latins",
   "authors": ["Équipe du projet Divinum Officium (saisie et adaptation des textes)"],
-  "edition": "Dépôt DivinumOfficium/divinum-officium, commit 12159e7156102b5c1aad29c612beab281ea96ec5 (épinglé dans packages/content-builder/divinum-officium.json) : dossiers web/www/missa/Latin, web/www/horas/Latin et web/www/Tabulae/Kalendaria, et fichier web/www/Tabulae/Tempora/Generale.txt.",
+  "edition": "Dépôt DivinumOfficium/divinum-officium, commit 12159e7156102b5c1aad29c612beab281ea96ec5 (épinglé dans packages/content-builder/divinum-officium.json) : dossiers web/www/missa/Latin, web/www/horas/Latin, web/www/horas/Ordinarium et web/www/Tabulae/Kalendaria, et fichier web/www/Tabulae/Tempora/Generale.txt.",
   "url": "https://github.com/DivinumOfficium/divinum-officium",
   "license": "MIT, Copyright (c) 2026 Divinum Officium",
   "rightsStatus": "licence_ouverte",

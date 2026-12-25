@@ -14,14 +14,16 @@
     "/web/www/horas/horas.dialog",
     "/web/www/horas/horas.setup",
     "/web/www/missa/missa.dialog",
-    "/web/www/missa/missa.setup"
+    "/web/www/missa/missa.setup",
+    "/web/www/horas/Ordinarium/"
   ],
   "privateSparseCheckoutPaths": ["/web/www/missa/Francais/", "/web/www/horas/Francais/"],
   "corpora": [
     {
       "languageFolder": "Latin",
       "language": "la",
-      "sourceId": "do-latin"
+      "sourceId": "do-latin",
+      "languageIndependentFolders": ["horas/Ordinarium"]
     },
     {
       "languageFolder": "Francais",

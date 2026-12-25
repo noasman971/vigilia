@@ -7,7 +7,7 @@ import { parseCivilDate, type DayOfWeek } from '../../src/dates/civil-date.ts';
 import { countEmberLessons, composeEmberLessons } from '../../src/mass/ember-lessons.ts';
 import { appendMandatum } from '../../src/mass/holy-week.ts';
 import type { MassTexts } from '../../src/mass/mass-texts.ts';
-import { replacePopeName, selectNameLine } from '../../src/mass/oration-names.ts';
+import { replacePopeName, selectNameLine } from '../../src/text/oration-names.ts';
 import { composeOration } from '../../src/mass/orations.ts';
 import type { TestHeader } from '../support/calendar-data.ts';
 import { createDecisionContext, createTestCalendarData } from '../support/calendar-data.ts';
