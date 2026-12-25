@@ -158,11 +158,14 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 - Cinq dizaines : un *Pater*, dix *Ave*, un *Glória Patri*. Début et fin attendent une source.
 - Trois vibrations différentes : *Ave*, *Pater*, *Glória Patri*. Rien en reculant. Un réglage les coupe.
 - Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
+- Un iPhone en mode économie d'énergie ne vibre pas : le réglage le dit.
 - L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit.
+- Au dernier pas, « Suivant » devient « Terminer ». Toucher la page n'y fait plus rien : on ne sort pas sans le vouloir.
 - À la fin, rien ne félicite, rien ne compte. La place s'efface.
 
 **Neuvaine**
 - L'app dit quel jour on est, d'après la date. Elle ne demande pas si l'on a prié et ne dit jamais qu'un jour manque.
+- Fête à moins de neuf jours : la neuvaine s'ouvre à son jour du moment.
 - « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface.
 
 **Rappels**
@@ -178,7 +181,8 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 | Nom d'un mystère absent | « Mystères joyeux, première dizaine. » |
 | Autre prière sans texte | Rien : elle n'est pas dans la liste |
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
-| File des rappels pleine | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
+| Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
+| File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
 | Avant l'envoi d'une sauvegarde | « Ce fichier n'est pas protégé par un mot de passe. » |
 | Sauvegarde illisible | « Ce fichier n'est pas une sauvegarde de Vigilia. » Rien n'est changé |
 | Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. » Rien n'est changé |
@@ -194,5 +198,5 @@ don pendant une prière. À la fin de la messe, rien ne félicite ni ne compte.
 - Explications courtes pour les novices : qui les écrit, qui les relit ? D'ici là, l'app n'en promet pas.
 - « Signaler une erreur » : adresse de réception.
 - Chapelet : source des noms des mystères, de leur répartition et des prières du début et de la fin.
-- Phase 6 : dix-huit points, chacun avec deux options et une recommandation
+- Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.

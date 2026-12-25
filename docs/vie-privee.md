@@ -44,6 +44,9 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
 la vide, ôte aussi les rappels confiés au téléphone, et la copie temporaire d'une sauvegarde.
 
+Aujourd'hui, la place dans la messe reste écrite après trois heures, sans être reprise. La phase 6 l'effacera à l'ouverture,
+comme celle du chapelet.
+
 **Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
 texte d'une prière ; pas de pastille.
