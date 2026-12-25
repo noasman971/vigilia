@@ -10,6 +10,7 @@ import {
   TAG_BYTES,
   type VaultCipher,
 } from '../../src/confession/sealed-box.ts';
+import androidBox from './android-box.json' with { type: 'json' };
 import { LEAK, phoneError } from './fake-phone.ts';
 import { nodeCipher } from './node-cipher.ts';
 
@@ -180,6 +181,18 @@ describe('le chiffre du téléphone', () => {
     expect(failure).toMatchObject({ code: 'CIPHER', message: 'CIPHER' });
     expect(String((failure as Error).stack)).not.toContain(LEAK);
     expect((failure as Error).cause).toBeUndefined();
+  });
+
+  test('un bloc scellé par expo-crypto sur Android s’ouvre avec Node', async () => {
+    const [box, itsKey] = [androidBox.box, androidBox.key].map(
+      (text) => new Uint8Array(Buffer.from(text, 'base64')),
+    );
+    if (box === undefined || itsKey === undefined) throw new Error('bloc d’Android absent');
+    const text = await open(box, BOX_FORMAT, nodeCipher, itsKey);
+    expect(JSON.parse(text)).toEqual({
+      notes: { text: 'Une phrase neutre, « accentuée » : é à ç œ ✠ 🕯.', writtenOn: '2026-12-25' },
+      lastConfession: null,
+    });
   });
 
   test('un texte que Node scelle de son côté, sans ce module, s’ouvre ici ; et l’inverse', async () => {
