@@ -77,7 +77,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Phase 8 : carnet de confession (proposé, rien à voir dans l'app)
 
-Décision : ADR 0013, dont les points attendent le propriétaire. Rien n'est essayé sur un téléphone.
+Décision : ADR 0013. Le propriétaire a choisi le chiffrement du téléphone (point 1) ; les autres points l'attendent. Rien n'est essayé sur un
+téléphone.
 
 - **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
   l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.

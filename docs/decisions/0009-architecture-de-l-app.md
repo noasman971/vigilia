@@ -20,7 +20,8 @@
 
 - Polices Cormorant et EB Garamond (licence OFL 1.1), par les paquets `@expo-google-fonts`. Seules les
   graisses employées sont embarquées et déclarées dans `content/sources/assets.json`.
-- Rester sur **Expo Go** : aucun module natif qui en est absent. SQLCipher attend la phase 8.
+- Rester sur **Expo Go** : aucun module natif qui en est absent. SQLCipher attend la phase 8 (remplacé depuis
+  par le chiffrement du téléphone, décision du 25 décembre 2026 : [ADR 0013](0013-carnet-de-confession.md)).
 
 ## Choix techniques
 

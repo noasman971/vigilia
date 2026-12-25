@@ -1,7 +1,8 @@
 # 0013. Carnet de confession
 
 - Date : 2026-12-25, relu et corrigé le même jour
-- Statut : **proposé**. Les points de la section 13 attendent le propriétaire. Codés, sans rien d'eux : les lots T (règles de
+- Statut : **proposé**, sauf le point 1, **décidé** par le propriétaire le 25 décembre 2026 : chiffrement du téléphone. Les autres
+  points de la section 13 l'attendent. Codés, sans rien d'eux : les lots T (règles de
   transfert) et C1 (logique pure). Ni stockage, ni verrou, ni écran, ni entrée dans l'app (section 12, « État des lots »).
 - Phase : 8, « Bible, confession et bibliothèque » (spécification, sections 1, 3, 6 et 7)
 - Liens : ADR [0002](0002-sans-backend-ni-compte.md), [0004](0004-licence-mpl-2-0.md),
@@ -20,8 +21,8 @@ Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une doc
   pour tout le monde, nous compris.** L'app le dit avant la première note.
 - Un verrou s'ajoute, facultatif : celui du téléphone (empreinte, visage ou code). Qui peut déverrouiller le téléphone peut
   donc ouvrir le carnet : l'app le dit.
-- Le propriétaire a retenu SQLCipher le 3 décembre 2026. Des faits relevés depuis font recommander une autre voie, le
-  chiffrement du téléphone lui-même. **Sa décision tient tant qu'il n'en change pas** (section 5, point 1).
+- Le propriétaire avait retenu SQLCipher le 3 décembre 2026. Au vu des faits relevés depuis, il a choisi le 25 décembre le
+  **chiffrement du téléphone** lui-même : AES-256-GCM, dans une base à part (section 5, point 1).
 - Préparation, examen de conscience et déroulement sont des contenus doctrinaux : absents, et dits absents, tant que le
   propriétaire n'a pas donné une source relue par un prêtre.
 
@@ -34,7 +35,8 @@ Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une doc
 | Préparation, examen relu par un prêtre, carnet privé, déroulement | Spécification, section 6 |
 | Sauvegarde locale : sans le carnet par défaut | Spécification, section 6 ; ADR 0012, section 7 |
 | Phase finie quand les données sont illisibles hors de l'app et l'effacement total testé | Spécification, section 7 |
-| Rester sur Expo Go jusque-là ; SQLCipher en phase 8 | Propriétaire, 3 décembre 2026 (ADR 0009) |
+| Rester sur Expo Go jusque-là ; SQLCipher en phase 8 (**remplacé** le 25 décembre) | Propriétaire, 3 décembre 2026 (ADR 0009) |
+| Chiffrement du téléphone au lieu de SQLCipher (point 1) | Propriétaire, 25 décembre 2026 : « oui, prends le chiffrement du téléphone » |
 
 ## 3. Ce que le carnet garde
 
@@ -177,7 +179,9 @@ Un module local (`apps/mobile/modules/device-guard`) fait le peu qu'il faut, san
 - SQLCipher écrit ses avertissements dans le journal du téléphone (vérifié) ; à couper par `PRAGMA cipher_log_level = NONE`.
 - **`expo-crypto` chiffre en AES-GCM, dans Expo Go** (vérifié).
 
-### 5.3 Recommandation : B
+### 5.3 Choix : B
+
+Recommandé pour les raisons qui suivent ; **décidé par le propriétaire le 25 décembre 2026**.
 
 1. Le besoin est petit : quelques kilooctets, lus et écrits d'un bloc, sans recherche. SQLCipher sert les grandes bases.
 2. Le chiffrement est celui du téléphone, que le système met à jour. L'app n'embarque aucune bibliothèque à surveiller.
@@ -193,7 +197,7 @@ la clé. Le prototype demandé reste dû : le lot C2 commence par un aller et re
 **Contre B** : le format est à nous. Donc il est petit, écrit, testé avec un vrai AES-GCM, et relu sous deux angles, comme un lot
 du moteur. **Pour A** : un format connu, et rien à inventer.
 
-**Si le propriétaire garde A** : le build de développement (C0) passe devant, et les lots C2 à C5 ne s'essaient plus dans Expo Go.
+**Si l'on revenait à A** : le build de développement (C0) passe devant, et les lots C2 à C5 ne s'essaient plus dans Expo Go.
 Il faut `useSQLCipher: true` dans `app.json`, le contrôle de `cipher_version`, une clé brute de 64 caractères hexadécimaux
 (`PRAGMA key = "x'…'"`), la lecture de `sqlite_master` pour savoir si la clé est bonne, OpenSSL 3.5 imposé, l'avis de licence
 dans l'app. L'essai E2 change aussi : plus de bloc à mesurer.
@@ -547,7 +551,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 
 | N° | Point | (a) | (b) | Recommandé | D'ici là |
 |---|---|---|---|---|---|
-| 1 | Chiffrement | SQLCipher, comme décidé le 3 décembre et écrit dans la spécification | Chiffrement du téléphone (AES-GCM, `expo-crypto`), dans une base à part. **Écart avec la spécification** | (b) : rien à embarquer ni à surveiller, essai possible dans Expo Go (section 5) | (a) tient ; C2 n'est pas commencé |
+| 1 | Chiffrement | SQLCipher, comme décidé le 3 décembre et écrit dans la spécification | Chiffrement du téléphone (AES-GCM, `expo-crypto`), dans une base à part. **Écart avec la spécification** | (b) : rien à embarquer ni à surveiller, essai possible dans Expo Go (section 5) | **Décidé : (b)**, le 25 décembre 2026 |
 | 2 | Verrou | Celui du téléphone : qui peut le déverrouiller entre, par le code, ou par une empreinte ou un visage enregistrés | Clé liée aux empreintes : une empreinte ajoutée détruit les notes ; celle d'un proche déjà enregistrée ouvre quand même | (a), puis (b) en option plus tard | (a) |
 | 3 | Verrou, au départ | Allumé si le téléphone a un code | Éteint, à allumer soi-même | (a) | (a) |
 | 4 | Après la confession | L'app propose d'effacer, la personne décide | Les notes s'effacent seules, après un délai choisi | (a) : ne rien perdre sans l'avoir voulu | (a) |
@@ -566,7 +570,8 @@ Ce que ce lot a trouvé, à régler plus loin :
 | 17 | Claviers ajoutés, sur iPhone | Refusés dans toute l'app : seul celui d'Apple y écrit | Permis, et l'app prévient | (a) : l'app a très peu de champs. À revoir si une personne handicapée a besoin du sien, ou si le refus peut ne valoir que pour le carnet (**pas testé**) | (b) |
 | 18 | Dernière modification perdue, puis app arrêtée par le téléphone | L'app ne le sait plus, et ne le dit pas | Une marque sur le téléphone, hors du coffre : l'app le dit à l'ouverture suivante | (a) : il faut une écriture refusée, puis une app arrêtée avant d'être rouverte (rare, **supposé**), et la marque dirait à qui lit les fichiers qu'une écriture a échoué. En face : la modification manque, et l'app ne l'a pas dit | (a) |
 
-**Le plus utile** : répondre au point 1, et désigner les textes avec leur relecteur (point 8).
+**Le plus utile** : désigner les textes avec leur relecteur (point 8), et dire si les outils de compilation d'Android peuvent être
+téléchargés (lot C0, section 12).
 
 ## 14. Ce qui n'est pas prouvé, et conséquences
 

@@ -99,7 +99,7 @@ des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai télép
 |---|---|---|---|---|
 | Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
 | Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
-| Carnet de confession ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base chiffrée séparée (SQLCipher ; autre moyen proposé au propriétaire), clé gardée par le système du téléphone | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
+| Carnet de confession ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base séparée, chiffrée par le téléphone (AES-256-GCM), clé gardée par le système du téléphone | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 
