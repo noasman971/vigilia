@@ -1,15 +1,25 @@
 /** Tête de la page d'une heure : son nom, son jour, l'office qu'elle dit. Pur. */
 import type { CalendarData } from '@vigilia/content-schema';
 import {
+  FIRST_SUPPORTED_YEAR,
   formatCivilDate,
   type ComposedHour,
   type HourOffice,
   type LiturgicalColor,
 } from '@vigilia/liturgy-engine';
 import { describeOfficeColorLine, type ColorLine } from '../../liturgy/color-lines.ts';
-import { describeColor, isVerifiedYear, readFileTitle, readOfficeTitle } from '../../liturgy/day-view.ts';
+import {
+  addDays,
+  describeColor,
+  isVerifiedYear,
+  readFileTitle,
+  readOfficeTitle,
+} from '../../liturgy/day-view.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
 import type { HourAddress } from './hour-place.ts';
+
+/** Vêpres d'un office qui en a deux : celles de la veille au soir, celles de son jour. */
+export type VespersRank = 'first' | 'second';
 
 /** Office que l'heure dit. */
 export type SaidOffice = {
@@ -17,6 +27,8 @@ export type SaidOffice = {
   readonly title: string | null;
   /** Le soir, une heure peut déjà être de l'office du lendemain : son jour, « 2026-12-25 » ; `null` sinon. */
   readonly nextDay: string | null;
+  /** `null` : une autre heure, ou l'office n'a que ces Vêpres-là (férie, mémoire, fête sans premières Vêpres). */
+  readonly vespers: VespersRank | null;
   readonly colorLine: ColorLine | null;
 };
 
@@ -29,7 +41,10 @@ export type HourHeading = HourAddress & {
 };
 
 /** De quoi nommer l'office d'une heure. */
-export type HeadingSources = { readonly engine: Pick<AppEngine, 'day'>; readonly data: CalendarData };
+export type HeadingSources = {
+  readonly engine: Pick<AppEngine, 'day' | 'hourOffice'>;
+  readonly data: CalendarData;
+};
 
 /**
  * Titre de l'office dit : celui qu'Aujourd'hui montre à son jour. Pas `office.title` : le rang ancien (« Duplex I
@@ -45,13 +60,35 @@ function readSaidTitle({ engine, data }: HeadingSources, { file, officeDate }: H
   return title === '' ? null : title;
 }
 
-function describeOffice(sources: HeadingSources, date: string, office: ComposedHour['office']): SaidOffice {
+/**
+ * Premières ou secondes Vêpres, d'après le moteur seul. Celles du jour ne sont « secondes » que si le moteur fait dire
+ * les premières du même office la veille au soir.
+ */
+function rankVespers(
+  { engine }: HeadingSources,
+  { date, hour }: HourAddress,
+  { side, file }: HourOffice,
+): VespersRank | null {
+  if (hour !== 'vespers') return null;
+  if (side === 1) return 'first';
+  // Le premier jour que le moteur connaît n'a pas de veille.
+  if (date === `${FIRST_SUPPORTED_YEAR}-01-01`) return null;
+  const eve = engine.hourOffice(addDays(date, -1), 'vespers');
+  return eve.side === 1 && eve.file === file ? 'second' : null;
+}
+
+function describeOffice(
+  sources: HeadingSources,
+  address: HourAddress,
+  office: ComposedHour['office'],
+): SaidOffice {
   // Le Petit Office de la Vierge n'est d'aucun jour ; l'app ne le demande pas encore.
-  if (office.kind !== 'day') return { title: null, nextDay: null, colorLine: null };
+  if (office.kind !== 'day') return { title: null, nextDay: null, vespers: null, colorLine: null };
   const officeDay = formatCivilDate(office.officeDate);
   return {
     title: readSaidTitle(sources, office),
-    nextDay: officeDay === date ? null : officeDay,
+    nextDay: officeDay === address.date ? null : officeDay,
+    vespers: rankVespers(sources, address, office),
     colorLine: describeOfficeColorLine(describeColor(office.color)),
   };
 }
@@ -68,6 +105,6 @@ export function describeHourHeading(
   address: HourAddress,
   { office }: Pick<ComposedHour, 'office'>,
 ): HourHeading {
-  const said = describeOffice(sources, address.date, office);
+  const said = describeOffice(sources, address, office);
   return { ...announceHour(address), office: said, lampColor: said.colorLine?.color ?? 'black' };
 }

@@ -450,6 +450,36 @@ describe('jours témoins', () => {
     expect(lampColor).toBe('white');
   });
 
+  test.each<[string, OfficeHour, object]>([
+    // La veille d'une fête, d'un samedi à un dimanche : l'office du lendemain, et son jour.
+    ['2026-12-24', 'vespers', { nextDay: '2026-12-25', vespers: 'first' }],
+    ['2026-10-10', 'vespers', { nextDay: '2026-10-11', vespers: 'first' }],
+    ['2026-10-10', 'compline', { nextDay: '2026-10-11', vespers: null }],
+    ['2026-10-31', 'vespers', { nextDay: '2026-11-01', vespers: 'first' }],
+    ['2026-10-31', 'compline', { nextDay: '2026-11-01', vespers: null }],
+    // Le jour même : secondes Vêpres si les premières se sont dites.
+    ['2026-12-25', 'vespers', { nextDay: null, vespers: 'second' }],
+    ['2026-10-11', 'vespers', { nextDay: null, vespers: 'second' }],
+    // Une fête de IIe classe, une férie, Pâques après le Samedi saint : une seule fois les Vêpres.
+    ['2026-12-28', 'vespers', { nextDay: null, vespers: null }],
+    ['2026-12-23', 'vespers', { nextDay: null, vespers: null }],
+    ['2026-04-05', 'vespers', { nextDay: null, vespers: null }],
+  ])('%s, %s : le jour et le rang des Vêpres', (date, hour, expected) => {
+    expect(read(date, hour).heading.office).toMatchObject(expected);
+  });
+
+  test('en 2026, aucune heure du jour ne dit l’office du lendemain ; Complies suivent les Vêpres', () => {
+    const said = YEAR.map(({ ready: { heading } }) => heading);
+    const isOfNextDay = (hour: OfficeHour) =>
+      said
+        .filter((heading) => heading.hour === hour && heading.office?.nextDay !== null)
+        .map(({ date }) => date);
+    for (const hour of OFFICE_HOURS.slice(0, 6)) expect(isOfNextDay(hour), hour).toEqual([]);
+    expect(isOfNextDay('compline')).toEqual(isOfNextDay('vespers'));
+    const count = (rank: string) => said.filter(({ office }) => office?.vespers === rank).length;
+    expect([count('first'), count('second'), isOfNextDay('vespers').length]).toEqual([61, 60, 61]);
+  });
+
   test('le Vendredi saint : l’heure écrite en entier, sans Gloria Patri', () => {
     const hour = read('2026-04-03');
     expect(listParts(hour)).toEqual(['Complies']);

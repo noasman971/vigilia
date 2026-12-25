@@ -25,7 +25,7 @@ export type HourContent = ReadyHour | FailedHour;
 
 /** De quoi préparer une heure : le moteur et ce qu'il lit. */
 export type HourSources = {
-  readonly engine: Pick<AppEngine, 'day' | 'hour'>;
+  readonly engine: Pick<AppEngine, 'day' | 'hour' | 'hourOffice'>;
   readonly data: CalendarData;
   readonly texts: TextLookup;
 };

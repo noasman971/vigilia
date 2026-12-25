@@ -24,7 +24,7 @@ describe('une heure qui ne se prépare pas', () => {
     const fail = () => {
       throw new RangeError('Texte secret du 2026-12-23');
     };
-    const engine = { day: fail, hour: fail };
+    const engine = { day: fail, hour: fail, hourOffice: fail };
     const sources = { engine, data: createMemoryCalendarData({}), texts: NO_TEXTS };
     const content = readHourContent(sources, ADDRESS, SETTINGS);
     expect(content).toMatchObject({ status: 'failed', heading: { ...ADDRESS, office: null } });
@@ -66,6 +66,9 @@ describe('describeHourHeading', () => {
       const rankLine = title === '' ? null : { title };
       return { office: { precedence: { winnerFile, rankLine } } } as unknown as LiturgicalDay;
     },
+    hourOffice(): HourOffice {
+      throw new Error('Office de la veille demandé hors des Vêpres.');
+    },
   });
   const office = {
     ...{ kind: 'day', file: 'Tempora/Lorem', title: 'Lorem ipsum\tSemiduplex', color: null },
@@ -76,12 +79,35 @@ describe('describeHourHeading', () => {
 
   test('le titre complété par le moteur, au jour de l’office, sans son ancien rang', () => {
     expect(readOffice('Tempora/Lorem', 'Lorem ipsum I. Dolor ')).toEqual({
-      ...{ title: 'Lorem ipsum I. Dolor', nextDay: '2026-12-24', colorLine: null },
+      ...{ title: 'Lorem ipsum I. Dolor', nextDay: '2026-12-24', vespers: null, colorLine: null },
     });
   });
 
   test('un autre office gagne ce jour-là : le titre du fichier, jamais celui de l’autre', () => {
     expect(readOffice('Sancti/Dolor', 'Dolor sit')?.title).toBe('Lorem ipsum');
+  });
+
+  test('Vêpres : premières le soir d’avant ; secondes si la veille a dit les premières ; sinon, rien', () => {
+    const file = 'Tempora/Lorem';
+    /** Office des Vêpres du 24 : son côté, et celles que le moteur fait dire la veille. */
+    const rank = (side: 1 | 3, eve: { readonly side: 1 | 3; readonly file: string }, date = '2026-12-24') => {
+      const engine = {
+        ...createEngine(file, 'Lorem ipsum'),
+        hourOffice: (day: string) => {
+          expect(day).toBe('2026-12-23');
+          return eve as unknown as HourOffice;
+        },
+      };
+      const said = { ...office, side } as HourOffice;
+      return describeHourHeading({ engine, data }, { date, hour: 'vespers' }, { office: said }).office
+        ?.vespers;
+    };
+    expect(rank(1, { side: 3, file }, '2026-12-23')).toBe('first');
+    expect(rank(3, { side: 1, file })).toBe('second');
+    expect(rank(3, { side: 1, file: 'Sancti/Dolor' })).toBeNull();
+    expect(rank(3, { side: 3, file })).toBeNull();
+    // Aucune veille avant le premier jour du moteur.
+    expect(rank(3, { side: 1, file }, '1583-01-01')).toBeNull();
   });
 
   test('sans titre dans la base : `null`, que l’écran dit', () => {

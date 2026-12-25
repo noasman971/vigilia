@@ -8,6 +8,7 @@ import {
   composeMass,
   composeOrdinary,
   computeHour,
+  computeHourOffice,
   computeLiturgicalDay,
   listEngineSettingsProblems,
   parseCivilDate,
@@ -17,6 +18,7 @@ import {
   type ComposedMass,
   type ComposedOrdinary,
   type EngineSettings,
+  type HourOffice,
   type LiturgicalDay,
   type MassPlan,
   type OfficeHour,
@@ -36,6 +38,8 @@ export type AppEngine = {
    * aucun réglage de l'app n'en dit plus.
    */
   hour(date: string, hour: OfficeHour): ComposedHour;
+  /** L'office qu'une heure dit, sans ses textes. */
+  hourOffice(date: string, hour: OfficeHour): HourOffice;
 };
 
 /** Une année affichée, et de quoi en regarder une autre. Un jour ou un plan pèse quelques Ko. */
@@ -78,6 +82,8 @@ export function createAppEngine(data: CalendarData, texts: TextLookup, settings:
       ),
     hour: (date, hour) =>
       hours(`${date}|${hour}`, () => computeHour(parseCivilDate(date), hour, { data, texts, settings })),
+    // Rien de gardé : un quart de milliseconde, une fois par page.
+    hourOffice: (date, hour) => computeHourOffice(parseCivilDate(date), hour, data, settings),
   };
 }
 

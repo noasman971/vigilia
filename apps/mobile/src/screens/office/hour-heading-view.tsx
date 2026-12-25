@@ -23,6 +23,16 @@ import { nameHour } from './hours';
 /** « vendredi 25 décembre ». */
 const formatDay = (date: string): string => formatLongDate(date, false).toLowerCase();
 
+/**
+ * Ce que l'heure dit d'un autre soir que le sien, ou des Vêpres d'un office qui en a deux : « Premières Vêpres du vendredi
+ * 25 décembre », « Secondes Vêpres », « Office du vendredi 25 décembre » à Complies.
+ */
+function describeEvening({ nextDay, vespers }: SaidOffice): string | null {
+  if (vespers === 'second') return 'Secondes Vêpres';
+  if (nextDay === null) return null;
+  return `${vespers === 'first' ? 'Premières Vêpres' : 'Office'} du ${formatDay(nextDay)}`;
+}
+
 /** Page de titre d'une heure : son jour, toujours écrit ; son nom ; l'office qu'elle dit ; les heures du jour. */
 export function HourHeadingView({ heading }: { readonly heading: HourHeading }) {
   const { shape } = useAppTheme();
@@ -63,7 +73,9 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
   );
 }
 
-function OfficeLines({ office: { title, nextDay, colorLine } }: { readonly office: SaidOffice }) {
+function OfficeLines({ office }: { readonly office: SaidOffice }) {
+  const { title, colorLine } = office;
+  const evening = describeEvening(office);
   return (
     <>
       <AppText
@@ -75,9 +87,9 @@ function OfficeLines({ office: { title, nextDay, colorLine } }: { readonly offic
       >
         {title ?? 'Cet office n’a pas de titre dans nos textes.'}
       </AppText>
-      {nextDay !== null && (
+      {evening !== null && (
         <AppText type="ui" family={FONT.text} tone="inkSoft" numerals="oldstyle" style={styles.centered}>
-          {`Office du ${formatDay(nextDay)}`}
+          {evening}
         </AppText>
       )}
       {colorLine === null ? (

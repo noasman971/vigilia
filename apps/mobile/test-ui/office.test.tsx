@@ -152,6 +152,18 @@ describe('jours', () => {
     expect(screen.getByText('Office du vendredi 25 décembre')).toBeOnTheScreen();
   });
 
+  it('les Vêpres disent si elles sont les premières ou les secondes de leur office', async () => {
+    await openApp('/office?date=2026-12-24&heure=vepres');
+    expect(screen.getByText('In Nativitate Domini')).toBeOnTheScreen();
+    expect(screen.getByText('Premières Vêpres du vendredi 25 décembre')).toBeOnTheScreen();
+    await act(() => testRouter.setParams({ date: '2026-12-25', heure: 'vepres' }));
+    expect(screen.getByText('Secondes Vêpres')).toBeOnTheScreen();
+    // Une férie n'a que les siennes.
+    await act(() => testRouter.setParams({ date: '2026-12-23', heure: 'vepres' }));
+    expect(screen.getByRole('header', { name: 'Vêpres' })).toBeOnTheScreen();
+    expect(screen.queryByText(/^(?:Premières|Secondes) Vêpres/)).toBeNull();
+  });
+
   it('le Vendredi saint : ce qui ne se dit pas est écrit', async () => {
     await openApp('/office?date=2026-04-03&heure=complies');
     expect(screen.getAllByText('Pas de Gloria Patri ici.')).toHaveLength(4);
