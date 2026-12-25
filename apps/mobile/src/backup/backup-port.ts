@@ -8,7 +8,7 @@ export interface BackupPort {
   /**
    * Écrit le fichier dans le cache de l'app, puis ouvre la feuille de partage du téléphone. Elle ne dit pas si la
    * personne a gardé le fichier. La copie reste : l'app qui reçoit peut encore la lire. `removeCopies` l'ôte plus tard.
-   * @throws Si le fichier ne s'écrit pas, ou si la feuille ne s'ouvre pas.
+   * @throws Si le fichier ne s'écrit pas, ou si la feuille ne s'ouvre pas. La copie, même coupée, est alors ôtée aussitôt.
    */
   share(name: string, text: string): Promise<void>;
   /**
@@ -28,14 +28,29 @@ function removeCopies(): void {
   if (copies.exists) copies.delete();
 }
 
+/** Après un échec, la feuille ne s'est pas ouverte : aucune app ne lit la copie, et son texte est en clair. */
+function removeFailedCopy(): void {
+  try {
+    removeCopies();
+  } catch (error) {
+    // L'ouverture suivante de l'app réessaiera (`clean-up-at-launch.ts`).
+    console.warn('Copie de sauvegarde non ôtée.', error);
+  }
+}
+
 export const backupPort: BackupPort = {
   async share(name, text) {
     removeCopies();
-    const copies = openCopies();
-    copies.create({ intermediates: true });
-    const file = new File(copies, name);
-    file.writeSync(text);
-    await shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
+    try {
+      const copies = openCopies();
+      copies.create({ intermediates: true });
+      const file = new File(copies, name);
+      file.writeSync(text);
+      await shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
+    } catch (error) {
+      removeFailedCopy();
+      throw error;
+    }
   },
   async pick() {
     const { result: file } = await File.pickFileAsync({});

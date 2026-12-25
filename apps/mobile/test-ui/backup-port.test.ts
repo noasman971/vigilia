@@ -6,6 +6,9 @@ import type { BackupPort } from '../src/backup/backup-port';
 /** Fichiers et dossiers du téléphone simulé, par adresse. */
 const mockFiles = new Map<string, string>();
 let mockPicked: { uri: string; size: number } | null = null;
+/** Pannes du téléphone simulé : place qui manque au milieu de l'écriture, dossier qui résiste à l'effacement. */
+let mockWriteFailure: Error | null = null;
+let mockDeleteFailure: Error | null = null;
 
 jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(async () => undefined) }));
 jest.mock('expo-file-system', () => {
@@ -24,13 +27,15 @@ jest.mock('expo-file-system', () => {
       mockFiles.set(this.uri, '<dossier>');
     }
     delete() {
+      if (mockDeleteFailure !== null) throw mockDeleteFailure;
       for (const uri of [...mockFiles.keys()]) if (uri.startsWith(this.uri)) mockFiles.delete(uri);
     }
   }
   class File extends Entry {
     size = mockPicked?.size ?? 0;
     writeSync(text: string) {
-      mockFiles.set(this.uri, text);
+      mockFiles.set(this.uri, mockWriteFailure === null ? text : text.slice(0, 3));
+      if (mockWriteFailure !== null) throw mockWriteFailure;
     }
     text = async () => mockFiles.get(this.uri);
     delete() {
@@ -51,6 +56,8 @@ beforeEach(() => {
   mockFiles.clear();
   mockFiles.set('file:///cache/autre.bin', 'autre');
   mockPicked = null;
+  mockWriteFailure = null;
+  mockDeleteFailure = null;
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -71,6 +78,28 @@ it('ôter les copies n’emporte rien d’autre, et passe s’il n’y en a pas'
   backupPort.removeCopies();
   backupPort.removeCopies();
   expect([...mockFiles.keys()]).toEqual(['file:///cache/autre.bin']);
+});
+
+describe('une création qui échoue ne laisse aucun texte en clair dans le cache', () => {
+  const failure = new Error('plus de place');
+  const refuseSheet = () => jest.mocked(shareAsync).mockRejectedValueOnce(failure);
+
+  it.each([
+    ['la feuille de partage ne s’ouvre pas', refuseSheet],
+    ['l’écriture s’arrête au milieu', () => void (mockWriteFailure = failure)],
+  ])('%s', async (_case, breakPhone) => {
+    breakPhone();
+    await expect(backupPort.share('s.json', 'texte en clair')).rejects.toBe(failure);
+    expect(Object.fromEntries(mockFiles)).toEqual({ 'file:///cache/autre.bin': 'autre' });
+  });
+
+  it('la copie résiste : c’est noté, et l’erreur rendue reste celle de la création', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    refuseSheet();
+    mockDeleteFailure = new Error('dossier occupé');
+    await expect(backupPort.share('s.json', 'texte en clair')).rejects.toBe(failure);
+    expect(warn).toHaveBeenCalledWith(expect.any(String), mockDeleteFailure);
+  });
 });
 
 it('une taille de 0 n’est pas connue ; renoncer rend « null »', async () => {

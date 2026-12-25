@@ -186,7 +186,7 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
 | Réglages, neuvaines, dernière place dans la messe et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
-| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, et par « Effacer mes données » |
+| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à la sauvegarde suivante, et par « Effacer mes données » ; aussitôt si la création échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
 (`screens/mass/mass-place.ts`). Les avertissements du journal ne nomment ni le jour ni la messe.
