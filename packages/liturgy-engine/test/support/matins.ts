@@ -5,6 +5,7 @@ import { computeMatinsLesson } from '../../src/office/matins/lessons.ts';
 import type { MatinsContext } from '../../src/office/matins/matins-context.ts';
 import type { OfficeText } from '../../src/office/texts/office-texts.ts';
 import type { TestHeader } from './calendar-data.ts';
+import { listExplanationProblems } from './matins-explanation.ts';
 import { parseRuleLines } from '../../src/data/rule-lines.ts';
 import { readOfficeRule } from '../../src/office/office-rule.ts';
 import { createTestMinorHour, type TestMinorHour } from './minor-hours.ts';
@@ -164,12 +165,15 @@ const showResponsory = (found: OfficeText | HourAbsence): string => {
 };
 
 /**
- * Leçons en bref, une ligne chacune : son texte, puis son répons (« + » : avec « Glória Patri ») ou « Te Deum ».
+ * Leçons en bref, une ligne chacune : son texte, puis son répons (« + » : avec « Glória Patri ») ou « Te Deum ». Refuse une
+ * leçon dont l'explication dit autre chose que ce qui est lu (`listExplanationProblems`).
  * @param context Contexte de l'heure.
  * @param count Nombre de leçons.
  */
 export const showLessons = (context: MatinsContext, count: 3 | 9 = 3): readonly string[] =>
   Array.from({ length: count }, (_, index) => {
+    const problems = listExplanationProblems(context, index + 1);
+    if (problems.length > 0) throw new Error(problems.join('\n'));
     const { lesson, responsory, hasTeDeum } = computeMatinsLesson(context, index + 1);
     const said = showText(lesson).replace('\n$Tu autem', '').replaceAll('\n\n', ' & ').replaceAll('\n', ' ');
     return `${said} / ${responsory === null ? (hasTeDeum ? 'Te Deum' : '?') : showResponsory(responsory)}`;

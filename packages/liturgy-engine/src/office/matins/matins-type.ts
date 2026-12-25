@@ -41,6 +41,14 @@ export function hasThreeNocturns(context: MatinsContext): boolean {
 }
 
 /**
+ * Vrai si la leçon est celle du mois (« Special Lectio 3 », dans la règle du commun) : la 3e, le samedi de la Vierge.
+ * @param context Contexte de l'heure.
+ * @param lesson Rang de la leçon.
+ */
+export const isLessonOfMonth = ({ rules }: MatinsContext, lesson: number): boolean =>
+  rules.commune?.matins.specialLesson === lesson;
+
+/**
  * Nocturne du jour de la semaine (`dayofweek2i`) : le Ier le dimanche, le lundi et le jeudi ; le IIe le mardi et le
  * vendredi ; le IIIe le mercredi et le samedi. C'était l'ordre des leçons d'une férie, avant 1960.
  * @param dayOfWeek Jour civil de la semaine.

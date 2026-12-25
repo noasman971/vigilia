@@ -1,6 +1,6 @@
-// Texte des leçons de Matines, d'après horas/specmatins.pl (`lectio` l. 756-790, 1064-1078, 1267-1318 ;
-// `contract_scripture` l. 1945-1960 ; `getC10readingname`) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
-// Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// Texte des leçons de Matines, d'après horas/specmatins.pl (`lectio` l. 756-779, 1051-1056, 1072-1083, 1285-1316 ;
+// `contract_scripture` l. 1946-1960 ; `getC10readingname` l. 722-727) de Divinum Officium (licence MIT, Copyright (c)
+// 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Texte de chaque leçon (`docs/office.md`, section 5.5). À un seul nocturne, l'ancien ordre à neuf leçons se réduit (CR
  * n. 220, 221, à vérifier) : la 2e réunit les anciennes 2e et 3e ; la 3e est l'ancienne 7e, début de l'homélie, le
@@ -8,8 +8,8 @@
  * vigile gardent leurs trois leçons (n. 222).
  *
  * Trois lignes de DO ne sont pas portées, faute d'effet en 1960 : la leçon d'une mémoire à la place de la dernière
- * (l. 1120-1262), écrasée par celle du saint et contraire au n. 214 ; la 2e leçon coupée à « _ » (l. 1066), qu'aucune ne
- * porte dans la base ; `[In Finem Lectio]` (l. 1314), qu'aucun office n'a.
+ * (l. 1121-1283), écrasée par celle du saint et contraire au n. 214 ; la 2e leçon coupée à « _ » (l. 1053, et 878), qu'aucune
+ * ne porte dans la base ; `[In Finem Lectio]` (l. 1312), qu'aucun office n'a.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { findLastAppliedDecision } from '../../explanation/explanation-step.ts';
@@ -17,9 +17,9 @@ import { applyDecision } from '../../rubric-decisions/apply-decision.ts';
 import type { HourAbsence } from '../office-types.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
 import { isSaid, joinTexts, openFileBook, openOfficeBook } from './lesson-book.ts';
-import { findLessonSource, type LessonSource } from './lesson-source.ts';
+import { findLessonSource, noteLessonSource, type LessonSource } from './lesson-source.ts';
 import { noteMatinsRule, type MatinsContext } from './matins-context.ts';
-import { selectMatinsType } from './matins-type.ts';
+import { isLessonOfMonth, selectMatinsType } from './matins-type.ts';
 
 /** Commun de la Vierge, le samedi : une leçon par mois. */
 const OUR_LADY_FILE: FileId = 'Commune/C10';
@@ -82,15 +82,20 @@ function decideConversionOfPaul(context: MatinsContext, found: OfficeText | null
   return lesson;
 }
 
-/** Troisième leçon d'un saint : la leçon abrégée, sinon l'ancien IIe nocturne réuni. */
-function readSaintLesson(context: MatinsContext, { lessons, rest }: LessonSource): OfficeText | null {
+/**
+ * Troisième leçon d'un saint : la leçon abrégée, sinon l'ancien IIe nocturne réuni. La première est toujours celle de
+ * l'office, d'où que vienne l'ancienne 4e : sa source ne se note pas.
+ */
+function readSaintLesson(context: MatinsContext, source: LessonSource): OfficeText | null {
   const abridged = openOfficeBook(context)('Lectio94');
   if (abridged !== null) {
     noteMatinsRule(context, 'matins.abridged-lesson');
     return abridged;
   }
+  const { lessons, rest } = source;
   const joined = joinSecondNocturn([lessons('Lectio4'), rest('Lectio5'), rest('Lectio6')]);
   if (context.office.file === CONVERSION_OF_PAUL_FILE) return decideConversionOfPaul(context, joined);
+  noteLessonSource(context, SAINT_LESSON, source);
   noteMatinsRule(context, 'matins.second-nocturn-joined');
   return joined;
 }
@@ -99,6 +104,7 @@ function readSaintLesson(context: MatinsContext, { lessons, rest }: LessonSource
 function readLessonText(context: MatinsContext, place: number, source: LessonSource): OfficeText | null {
   if (place === SAINT_LESSON && selectMatinsType(context) === 'saint')
     return readSaintLesson(context, source);
+  noteLessonSource(context, place, source);
   if (place === 2 && joinsSecondLesson(context)) {
     noteMatinsRule(context, 'matins.second-lesson-joined');
     return joinTexts([source.lessons('Lectio2'), source.lessons('Lectio3')]);
@@ -127,8 +133,9 @@ const removeMarks = (text: string): string => text.replace('¶', '').replace(/&t
 export function readLesson(context: MatinsContext, lesson: number): FoundLesson {
   const place = selectLessonPlace(context, lesson);
   const source = findLessonSource(context, place);
-  const isOfMonth = context.rules.commune?.matins.specialLesson === place;
-  const found = isOfMonth ? readLessonOfMonth(context) : readLessonText(context, place, source);
+  const found = isLessonOfMonth(context, place)
+    ? readLessonOfMonth(context)
+    : readLessonText(context, place, source);
   if (!isSaid(found)) {
     const file = context.texts.day.commune?.file ?? context.office.file;
     return { lesson: { kind: 'absence', file, section: `Lectio${place}` }, source };

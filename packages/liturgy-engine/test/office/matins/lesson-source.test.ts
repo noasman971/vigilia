@@ -190,7 +190,7 @@ describe('un seul nocturne', () => {
       rules: [
         'matins.lessons-of-office',
         'matins.second-lesson-joined',
-        'matins.lessons-of-office',
+        'matins.third-lesson-of-office',
         'matins.sunday-homily',
       ],
     });

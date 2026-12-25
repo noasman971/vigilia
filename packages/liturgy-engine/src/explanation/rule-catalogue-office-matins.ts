@@ -276,21 +276,36 @@ export const MATINS_RULES = {
   'matins.lessons-of-office': {
     summary: 'Leçons du nocturne {nocturn} : celles de l’office.',
     citations: cr('217', '218', '219', '220', '221', '222', '224'),
-    doSource: [lines('l. 934-939')],
+    doSource: [lines('l. 928-939')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.lessons-of-common': {
     summary: 'Leçons du nocturne {nocturn} : celles du commun.',
     citations: cr('217', '218', '219', '221'),
-    doSource: [lines('l. 941-1010, 1058-1076')],
+    doSource: [lines('l. 940-1006, 1059-1076')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  // Un seul nocturne : la 3e leçon est l'ancienne 7e, ou l'ancienne 4e. Les IIe et IIIe nocturnes n'existent pas.
+  'matins.third-lesson-of-office': {
+    summary: 'Un seul nocturne : la troisième leçon est prise à l’office.',
+    citations: cr('220b', '221b'),
+    doSource: [lines('l. 756-779, 928-939')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.third-lesson-of-common': {
+    summary: 'Un seul nocturne : la troisième leçon est prise au commun.',
+    citations: cr('221b'),
+    doSource: [lines('l. 756-779, 940-1006, 1059-1076')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.lessons-of-scripture': {
     summary: 'Leçons du nocturne {nocturn} : l’Écriture du jour.',
     citations: cr('212', '220', '221', '222'),
-    doSource: [lines('l. 822-884, 1011-1041')],
+    doSource: [lines('l. 822-848, 867-884, 1008-1042')],
     isDoOnly: false,
     decisionIds: [],
   },
@@ -327,7 +342,7 @@ export const MATINS_RULES = {
     summary:
       'Fête de IIIe classe sans leçon abrégée : la troisième leçon réunit celles de l’ancien IIe nocturne, ou vient du commun.',
     citations: cr('221b'),
-    doSource: [lines('l. 759-776, 1290-1306')],
+    doSource: [lines('l. 759-776, 1290-1305')],
     isDoOnly: false,
     decisionIds: [],
   },
@@ -346,14 +361,16 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.scripture-before-january-13': {
-    summary: '12 janvier, veille du Ier dimanche après l’Épiphanie : début de la Ire épître aux Corinthiens.',
+    summary:
+      '12 janvier, veille du Ier dimanche après l’Épiphanie : la troisième leçon redit le début de la Ire épître aux Corinthiens, ou poursuit l’Écriture du jour.',
     citations: cr('213'),
     doSource: [lines('l. 886-903, 1745-1888')],
     isDoOnly: false,
     decisionIds: ['january12Scripture'],
   },
   'matins.epistle-beginning': {
-    summary: 'Dimanche dont la veille ouvrait déjà l’épître d’un apôtre.',
+    summary:
+      'Dimanche dont la veille ouvrait déjà l’épître d’un apôtre : la première leçon et le début de la deuxième sont pris au lundi, ou restent ceux du dimanche.',
     citations: cr('212', '220a'),
     doSource: [lines('l. 905-913, 1892-1942')],
     isDoOnly: false,
@@ -369,20 +386,20 @@ export const MATINS_RULES = {
   'matins.responsories-with-lessons': {
     summary: 'Répons : pris avec les leçons.',
     citations: cr('227', '232', '233', '234', '236'),
-    doSource: [lines('l. 1350-1351, 1376-1384')],
+    doSource: [lines('l. 1350-1351, 1370-1375')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.responsories-of-office': {
     summary: 'Répons : ceux de l’office, ou de son commun.',
     citations: cr('232', '235'),
-    doSource: [lines('l. 1385-1395')],
+    doSource: [lines('l. 1376-1379, 1385-1395')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.responsories-of-weekday': {
     summary: 'Répons : ceux du jour, que la règle de l’office demande.',
-    citations: cr('234'),
+    citations: cr('234', '236'),
     doSource: [lines('l. 1352-1369')],
     isDoOnly: false,
     decisionIds: [],
@@ -404,14 +421,14 @@ export const MATINS_RULES = {
   'matins.responsory-alleluia': {
     summary: 'Temps pascal : « Allelúja » à la fin du répons.',
     citations: cr('229'),
-    doSource: [lines('l. 708-720, 1396')],
+    doSource: [lines('l. 708-718, 1396')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.responsory-gloria': {
     summary: 'Dernier répons du nocturne : « Glória Patri », et la reprise.',
     citations: cr('230', '233b'),
-    doSource: [lines('l. 1580-1650')],
+    doSource: [lines('l. 1580-1649')],
     isDoOnly: false,
     decisionIds: [],
   },

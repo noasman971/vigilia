@@ -1,4 +1,4 @@
-// *Te Deum* de Matines, d'après horas/specmatins.pl (`tedeum_required` l. 1495-1535) de Divinum Officium (licence MIT,
+// *Te Deum* de Matines, d'après horas/specmatins.pl (`tedeum_required` l. 1496-1527) de Divinum Officium (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * *Te Deum* après la dernière leçon, à la place du dernier répons (`docs/office.md`, section 5.6 ; CR n. 237-239, à

@@ -1,19 +1,21 @@
-// Répons des leçons de Matines, d'après horas/specmatins.pl (`matins_lectio_responsory_alleluia` l. 708-720 ; `lectio`
-// l. 1320-1395 ; `responsory_gloria` l. 1580-1650) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
+// Répons des leçons de Matines, d'après horas/specmatins.pl (`matins_lectio_responsory_alleluia` l. 708-718 ; `lectio`
+// l. 1318-1398 ; `responsory_gloria` l. 1580-1649) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Répons de chaque leçon (`docs/office.md`, section 5.6 ; CR n. 226-236, à vérifier) : ils se prennent d'ordinaire au même
  * livre que les leçons, avec trois rangs changés. Après une 2e leçon réunie, l'ancien 3e répons (n. 233b, 234b) ; à la 3e
  * leçon d'un dimanche sans *Te Deum*, l'ancien 9e (n. 233c) ; ailleurs, le répons du même rang.
  *
- * Le dernier répons de chaque nocturne a le *Glória Patri*. Au temps de la Passion, il se reprend en entier (n. 230) :
- * c'est écrit dans les répons du temps, après « &Gloria » ; le moteur n'y change rien.
+ * Le dernier répons de chaque nocturne a le *Glória Patri*. Au temps de la Passion, il ne se dit pas, et le répons se reprend
+ * en entier (n. 230) : la reprise est écrite dans les répons du temps, après « &Gloria » ; le moteur n'y change rien, et la
+ * lecture de cet appel note l'omission (`prayers/gloria-patri.ts`).
  *
  * Non porté : le répons attaché à une leçon de l'Écriture, derrière « _ » (l. 1358-1364). Le motif de DO ne rend jamais
  * que « _ », et aucune leçon de la base n'en a.
  */
 import type { HourAbsence } from '../office-types.ts';
 import { ensureSingleAlleluia } from '../prayers/alleluia.ts';
+import { isResponsoryGloriaOmitted } from '../prayers/prayer-context.ts';
 import { readAlleluiaWord } from '../prayers/prayer-texts.ts';
 import { isOfficeOfTime } from '../minor-hours/minor-hour-context.ts';
 import { requiresAlleluia } from '../texts/alleluia-endings.ts';
@@ -51,23 +53,39 @@ function usesFerialResponsories({ rules }: MatinsContext, own: OfficeText | null
   return hasFerialResponsories || (usesOccurringScripture && own === null);
 }
 
+/** Lecture d'un répons, et la règle qui dit où il se prend. */
+type Candidate = readonly [ruleId: MatinsRuleId, read: () => OfficeText | null];
+
+/**
+ * Répons du livre de la leçon. Quand la règle ne prend ailleurs que les leçons (Écriture du jour, lundi), ou un seul répons
+ * (Noël), ce livre garde ceux de l'office : la phrase ne dit pas alors « avec les leçons ».
+ */
+function readWithLessons(context: MatinsContext, { rest, ruleId }: LessonSource, section: string): Candidate {
+  const found = rest(section);
+  const own = openOfficeBook(context)(section);
+  const isOfOffice = ruleId !== 'matins.lessons-of-office' && own !== null && own.text === found?.text;
+  return [isOfOffice ? 'matins.responsories-of-office' : 'matins.responsories-with-lessons', () => found];
+}
+
 /** Répons d'un rang, premier texte qui se dit. */
-function findResponsory(context: MatinsContext, place: number, { rest }: LessonSource): OfficeText | null {
+function findResponsory(context: MatinsContext, place: number, source: LessonSource): OfficeText | null {
   const section = `Responsory${place}`;
   const common = openCommuneBook(context);
   const scripture = openScriptureBook(context);
   const own = openOfficeBook(context)(section);
-  const reformed = rest(`${section} 1960`);
-  const candidates: [MatinsRuleId, () => OfficeText | null][] = [];
-  if (reformed !== null) {
-    candidates.push(['matins.responsories-with-lessons', () => reformed]);
+  const reformed = `${section} 1960`;
+  const candidates: Candidate[] = [];
+  if (source.rest(reformed) !== null) {
+    candidates.push(readWithLessons(context, source, reformed));
   } else if (usesFerialResponsories(context, own)) {
     candidates.push(
       ['matins.responsories-of-weekday', () => scripture(section)],
-      ['matins.responsories-of-weekday', () => scripture(`${section} 1960`)],
+      ['matins.responsories-of-weekday', () => scripture(reformed)],
     );
   } else if (own === null || isOfficeOfTime(context)) {
-    candidates.push(['matins.responsories-with-lessons', () => rest(section) ?? common(section)]);
+    // Le commun ne sert que si le livre de la leçon n'a pas la section, même vidée (« exists », l. 1374-1379).
+    if (source.rest(section) !== null) candidates.push(readWithLessons(context, source, section));
+    else candidates.push(['matins.responsories-of-office', () => common(section)]);
   }
   candidates.push(['matins.responsories-of-office', () => own ?? common(section)]);
   for (const [ruleId, read] of candidates) {
@@ -106,7 +124,7 @@ function settleGloria(context: MatinsContext, lesson: number, found: OfficeText)
   const isAsWritten = lesson === 1 && FIRST_RESPONSORY_WITH_GLORIA.test(context.office.file);
   if (isAsWritten || context.rules.office.hasRequiemInsteadOfGloria) return { ...found, text };
   if (!isLastResponsory(context, lesson)) return { ...found, text: text.replace(/.&Gloria.*/s, '') };
-  noteMatinsRule(context, 'matins.responsory-gloria');
+  if (!isResponsoryGloriaOmitted(context.office)) noteMatinsRule(context, 'matins.responsory-gloria');
   if (/&Gloria/i.test(text)) return { ...found, text };
   const ended = text.replace(/[\s_]*$/, '');
   return { ...found, text: ended.replace(/R\..*?$/, (end) => `${end}\n&Gloria1\n${end}`) };

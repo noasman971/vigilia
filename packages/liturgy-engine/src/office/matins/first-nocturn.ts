@@ -1,4 +1,4 @@
-// Leçons du Ier nocturne, d'après horas/specmatins.pl (`lectio` l. 816-925 ; `resolveTempNat` l. 1700-1741 ; `initiarule`,
+// Leçons du Ier nocturne, d'après horas/specmatins.pl (`lectio` l. 817-926 ; `resolveTempNat` l. 1700-1741 ; `initiarule`,
 // `resolveitable`, `tferifile` l. 1745-1888 ; `StJamesRule`, `prevdayl1` l. 1892-1942) de Divinum Officium (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
@@ -9,7 +9,8 @@
  * Une Écriture empêchée est omise, jamais reportée (CR n. 213, 225, à vérifier). DO sait la reporter par une table
  * (`Tabulae/Stransfer`), que trois fonctions générales appliquent ; une seule de ses lignes vaut en 1960, le 12 janvier.
  * Seul l'effet de cette ligne est porté, comme option `do` de `january12Scripture`. De même, un dimanche dont la veille a
- * déjà lu le début du livre d'un apôtre prend chez DO les leçons du lundi : option `do` de `saintJamesEpistleBeginning`.
+ * déjà lu le début du livre d'un apôtre prend chez DO les 1re et 2e leçons du lundi, la 2e suivie de la 3e du dimanche :
+ * option `do` de `saintJamesEpistleBeginning`.
  */
 import type { FileId } from '@vigilia/content-schema';
 import {
@@ -29,7 +30,8 @@ import {
   takeSections,
   type LessonBook,
 } from './lesson-book.ts';
-import { noteMatinsRule, type MatinsContext } from './matins-context.ts';
+import { noteMatinsRule, type MatinsContext, type MatinsRuleId } from './matins-context.ts';
+import { isLessonOfMonth } from './matins-type.ts';
 
 /** Leçons du nocturne. */
 const LESSONS = ['Lectio1', 'Lectio2', 'Lectio3'];
@@ -40,6 +42,13 @@ const FIRST_DAY_WITH_OWN_LESSONS = 29;
 
 /** Ier dimanche après l'Épiphanie avec son Écriture : elle se lit la veille s'il tombe le 13 janvier. */
 const FIRST_SUNDAY_AFTER_EPIPHANY: FileId = 'Tempora/Epi1-0a';
+
+/** Livre du Ier nocturne, et la règle qui dit d'où vient sa leçon : elle ne se note que si la leçon s'y lit. */
+export type FirstNocturnBook = {
+  readonly lessons: LessonBook;
+  /** `null` : la règle d'une décision, déjà notée, le dit. */
+  readonly ruleId: MatinsRuleId | null;
+};
 
 const twoDigits = (value: number): string => String(value).padStart(2, '0');
 
@@ -54,20 +63,20 @@ function selectChristmasFile({ month, day }: CivilDate): FileId {
  * répons, DO ne prend que celui de même rang que la leçon : la 2e leçon réunie garde le 3e répons de l'office, s'il en a un
  * (dimanche dans l'octave de Noël).
  */
-function applyFirstLessonRule(context: MatinsContext, own: LessonBook, lesson: number): LessonBook {
+function applyFirstLessonRule(context: MatinsContext, own: LessonBook, lesson: number): FirstNocturnBook {
   const withResponsory = [...LESSONS, `Responsory${lesson}`];
   const { firstLesson, usesOccurringScripture } = context.rules.office.matins;
   if (firstLesson === 'christmas-octave' || firstLesson === 'christmas-season') {
-    noteMatinsRule(context, 'matins.lessons-of-christmas');
     const christmas = openFileBook(context, selectChristmasFile(context.office.date));
-    return takeSections(own, withResponsory, christmas);
+    return { lessons: takeSections(own, withResponsory, christmas), ruleId: 'matins.lessons-of-christmas' };
   }
   const scripture = openScriptureBook(context);
-  if (firstLesson !== 'tempora' && !usesOccurringScripture) return own;
-  if (scripture('Lectio1') === null) return own;
-  noteMatinsRule(context, 'matins.lessons-of-scripture');
+  const isScriptureAsked = firstLesson === 'tempora' || usesOccurringScripture;
+  if (!isScriptureAsked || scripture('Lectio1') === null) {
+    return { lessons: own, ruleId: 'matins.lessons-of-office' };
+  }
   const taken = firstLesson === 'tempora' ? withResponsory : LESSONS;
-  return takeSections(own, taken, scripture);
+  return { lessons: takeSections(own, taken, scripture), ruleId: 'matins.lessons-of-scripture' };
 }
 
 /** Référence d'une leçon (« !1 Cor 1:1-3 »), pour dire laquelle c'est. */
@@ -78,15 +87,21 @@ const describeLesson = (book: LessonBook, lesson: number): string =>
  * 12 janvier, veille d'un dimanche 13 : question `january12Scripture`. Le fichier du jour a déjà le début de l'épître ; la
  * table de DO le remet à la 3e leçon, dont les versets sont perdus.
  */
-function decideJanuary12(context: MatinsContext, book: LessonBook): LessonBook {
+function decideJanuary12(context: MatinsContext, book: FirstNocturnBook): FirstNocturnBook {
   const sunday = openFileBook(context, FIRST_SUNDAY_AFTER_EPIPHANY);
   const beginning: LessonBook = (section) => sunday(section.replace('3', '1'));
   const { decisions } = context.texts.reader;
-  const chosen = applyDecision<'january12Scripture', LessonBook>(
+  const chosen = applyDecision<'january12Scripture', FirstNocturnBook>(
     'january12Scripture',
-    { do: () => takeSections(book, ['Lectio3', 'Responsory3'], beginning), 'each-verse-once': () => book },
+    {
+      do: () => ({
+        lessons: takeSections(book.lessons, ['Lectio3', 'Responsory3'], beginning),
+        ruleId: null,
+      }),
+      'each-verse-once': () => book,
+    },
     decisions,
-    (option) => describeLesson(option, 3),
+    ({ lessons }) => describeLesson(lessons, 3),
   );
   const decision = findLastAppliedDecision(decisions.recorder, 'january12Scripture');
   noteMatinsRule(context, 'matins.scripture-before-january-13', {}, decision);
@@ -110,15 +125,25 @@ function wasBookOpenedTheDayBefore(context: MatinsContext, book: string): boolea
   return new RegExp(`!.*?${book} 1:`, 'i').test(lesson);
 }
 
-/** Dimanche dont la veille ouvrait déjà le livre : question `saintJamesEpistleBeginning`. */
-function decideEpistleBeginning(context: MatinsContext, book: LessonBook, lesson: number): LessonBook {
+/**
+ * Dimanche dont la veille ouvrait déjà le livre : question `saintJamesEpistleBeginning`. DO ne change que la leçon demandée :
+ * la 3e du dimanche, réunie à la 2e, y reste.
+ */
+function decideEpistleBeginning(
+  context: MatinsContext,
+  book: FirstNocturnBook,
+  lesson: number,
+): FirstNocturnBook {
   const monday = openFileBook(context, `Tempora/${context.office.week}-1`);
   const { decisions } = context.texts.reader;
-  const chosen = applyDecision<'saintJamesEpistleBeginning', LessonBook>(
+  const chosen = applyDecision<'saintJamesEpistleBeginning', FirstNocturnBook>(
     'saintJamesEpistleBeginning',
-    { do: () => takeSections(book, [`Lectio${lesson}`], monday), 'epistle-beginning': () => book },
+    {
+      do: () => ({ lessons: takeSections(book.lessons, [`Lectio${lesson}`], monday), ruleId: null }),
+      'epistle-beginning': () => book,
+    },
     decisions,
-    (option) => describeLesson(option, lesson),
+    ({ lessons }) => describeLesson(lessons, lesson),
   );
   const decision = findLastAppliedDecision(decisions.recorder, 'saintJamesEpistleBeginning');
   noteMatinsRule(context, 'matins.epistle-beginning', {}, decision);
@@ -129,7 +154,7 @@ function decideEpistleBeginning(context: MatinsContext, book: LessonBook, lesson
  * « StJamesRule= » : le livre d'un apôtre. Un dimanche, son début ne se lit pas deux jours de suite ; à la fête de l'apôtre
  * (11 mai, Ss. Philippe et Jacques), l'Écriture du jour passe avant les leçons de la fête si elle est de lui.
  */
-function applyApostleBooks(context: MatinsContext, book: LessonBook, lesson: number): LessonBook {
+function applyApostleBooks(context: MatinsContext, book: FirstNocturnBook, lesson: number): FirstNocturnBook {
   const { apostleBooks } = context.rules.office.matins;
   const [first] = apostleBooks;
   if (first === undefined) return book;
@@ -140,8 +165,7 @@ function applyApostleBooks(context: MatinsContext, book: LessonBook, lesson: num
   const isOfApostle = new RegExp(`!.*?(?:${apostleBooks.join('|')}) `, 'i');
   if (!/Jacobi|Joannis/.test(context.texts.day.title)) return book;
   if (!isOfApostle.test(scripture('Lectio1')?.text ?? '')) return book;
-  noteMatinsRule(context, 'matins.scripture-of-apostle');
-  return takeSections(book, LESSONS, scripture);
+  return { lessons: takeSections(book.lessons, LESSONS, scripture), ruleId: 'matins.scripture-of-apostle' };
 }
 
 /**
@@ -157,16 +181,24 @@ export function isFirstNocturnSetAside({ office, rules, texts }: MatinsContext):
 }
 
 /**
+ * Vrai pour la 3e leçon du 12 janvier, veille d'un dimanche 13. Le samedi de la Vierge, cette leçon est celle du mois : la
+ * question ne se pose pas.
+ */
+function isLessonBeforeJanuary13(context: MatinsContext, lesson: number): boolean {
+  const { date, dayOfWeek } = context.office;
+  if (lesson !== 3 || isLessonOfMonth(context, lesson)) return false;
+  return date.month === 1 && date.day === 12 && dayOfWeek === 6;
+}
+
+/**
  * Livre du Ier nocturne : celui de l'office, et l'Écriture que sa règle prend ailleurs.
  * @param context Contexte de l'heure.
  * @param lesson Leçon demandée, de 1 à 3 : une décision n'est consultée qu'à la leçon qu'elle change.
  */
-export function openFirstNocturnBook(context: MatinsContext, lesson: number): LessonBook {
-  const { month, day } = context.office.date;
-  let book = applyFirstLessonRule(context, openOfficeBook(context), lesson);
-  if (lesson === 3 && month === 1 && day === 12 && context.office.dayOfWeek === 6) {
-    book = decideJanuary12(context, book);
-  }
-  book = applyApostleBooks(context, book, lesson);
-  return isFirstNocturnSetAside(context) ? takeSections(book, LESSONS, () => null) : book;
+export function openFirstNocturnBook(context: MatinsContext, lesson: number): FirstNocturnBook {
+  const asked = applyFirstLessonRule(context, openOfficeBook(context), lesson);
+  const decided = isLessonBeforeJanuary13(context, lesson) ? decideJanuary12(context, asked) : asked;
+  const book = applyApostleBooks(context, decided, lesson);
+  if (!isFirstNocturnSetAside(context)) return book;
+  return { ...book, lessons: takeSections(book.lessons, LESSONS, () => null) };
 }

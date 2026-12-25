@@ -69,10 +69,13 @@ describe('saintJamesEpistleBeginning', () => {
     expect(steps.filter(({ decision }) => decision !== null)).toMatchObject([
       { ruleId: 'matins.epistle-beginning', decision: { decisionId: 'saintJamesEpistleBeginning' } },
     ]);
+    // La règle de la décision dit seule d'où viennent les deux leçons : elles ne sont pas « celles de l'office ».
+    expect(steps.map(({ ruleId }) => ruleId)).not.toContain('matins.lessons-of-office');
   });
 
   it('epistle-beginning : le début de l’épître, comme les autres années', () => {
-    const { lessons, traces } = read(EPISTLE_BEGINNING);
+    const { lessons, traces, steps } = read(EPISTLE_BEGINNING);
+    expect(steps.map(({ ruleId }) => ruleId)).toContain('matins.lessons-of-office');
     expect(lessons.slice(0, 2)).toEqual([
       'Incipit. !Jas 1:1-6 / Dominica 1',
       '!Jas 1:7-11 & !Jas 1:12-16 / Dominica 3+',

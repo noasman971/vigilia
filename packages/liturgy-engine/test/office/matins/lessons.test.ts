@@ -93,6 +93,20 @@ describe('buildLessonCall : les paragraphes dits à la place de l’appel', () =
     });
   });
 
+  test('la 2e leçon réunie dit ses deux sources (n. 221a)', () => {
+    const context = createTestMatins({ day: { scriptureFile: FERIA }, headers: LESSONS });
+    const { blocks } = buildLessonCall(context, 2);
+    expect(blocks?.[0]!.items).toMatchObject([
+      {
+        text: 'Feria lectio 2.\n\nFeria lectio 3.\n$Tu autem',
+        sources: [
+          { file: FERIA, section: 'Lectio2' },
+          { file: FERIA, section: 'Lectio3' },
+        ],
+      },
+    ]);
+  });
+
   test('après la dernière, le *Te Deum* sous son titre, et pas de répons', () => {
     const context = createTestMatins({ day, rank: 1, rule: 'Feria Te Deum', headers: LESSONS });
     const { blocks } = buildLessonCall(context, 3);

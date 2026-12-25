@@ -26,7 +26,12 @@ const HEADERS = [
 ];
 
 /** Samedi 12 janvier 2030 ; `date` et `dayOfWeek` pour un autre jour. */
-function read(settings?: EngineSettings, day: TestMatins['day'] = {}, rule = 'Lectio1 tempora') {
+function read(
+  settings?: EngineSettings,
+  day: TestMatins['day'] = {},
+  rule = 'Lectio1 tempora',
+  others: TestMatins = {},
+) {
   const context = createTestMatins({
     day: {
       file: 'Sancti/01-12',
@@ -40,6 +45,7 @@ function read(settings?: EngineSettings, day: TestMatins['day'] = {}, rule = 'Le
     rank: 1.8,
     rule,
     headers: HEADERS,
+    ...others,
     ...(settings === undefined ? {} : { settings }),
   });
   const lessons = showLessons(context);
@@ -88,5 +94,29 @@ describe('january12Scripture', () => {
     const { lessons, traces } = read(undefined, day);
     expect(lessons[2]).toBe('!1 Cor 1:10-13 / Te Deum');
     expect(traces).toEqual([]);
+  });
+
+  // Réglage courant de saturdayJanuary12Office : ce samedi a l'office de la Vierge, dont la 3e leçon est celle du mois.
+  it('non consultée : le samedi de la Vierge, dont la 3e leçon est celle du mois', () => {
+    const file = 'Commune/C10';
+    const { lessons, traces, steps } = read(
+      undefined,
+      { file, title: 'Sanctæ Mariæ Sabbato', commune: { type: 'vide', file } },
+      '',
+      {
+        communeRule: 'Special Lectio 3',
+        headers: [
+          ...HEADERS,
+          ...officeSections(file, { 'Lectio M011': 'Mensis Januarii.', 'Lectio M01': 'Mensis Januarii.' }),
+        ],
+      },
+    );
+    expect(lessons).toEqual([
+      'Caput. !1 Cor 1:1-3 / Feria 1',
+      '!1 Cor 1:4-9 & !1 Cor 1:10-13 / Feria 3+',
+      'Mensis Januarii. / Te Deum',
+    ]);
+    expect(traces).toEqual([]);
+    expect(steps.map(({ ruleId }) => ruleId)).not.toContain('matins.scripture-before-january-13');
   });
 });
