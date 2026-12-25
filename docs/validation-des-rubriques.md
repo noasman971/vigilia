@@ -154,8 +154,8 @@ dernier Évangile changé change aussi le texte de la messe, compté une fois de
 - `sameClassConcurrence`, `concurrentUnderHighestRank`, `firstClassOctaveDaysConcurrence`, `newYearsEveConcurrence` :
   Vêpres entre deux jours de Ire classe, ou avant le 1er janvier ; quel office, et quelle mémoire. Les trois premières
   tiennent au même numéro (n. 105).
-- `monthWeeksOctoberNovember` et `eveningMonthWeek` : semaine du mois ; la première dit laquelle, la seconde de quel
-  office, le soir.
+- `monthWeeksOctoberNovember` et `eveningMonthWeek` : semaine du mois ; la première dit laquelle, et avec elle
+  l'antienne du *Magníficat* du samedi soir ; la seconde, de quel office, le soir.
 - `january12Scripture`, `saintJamesEpistleBeginning`, `monthWeeksOctoberNovember` : ordre des leçons de l'Écriture à
   Matines (n. 212, 213, 220, 225).
 - `littleOfficeTeDeum`, `littleOfficeChristmasVespersPrayer` : un même livre du Petit Office répond aux deux.
@@ -1322,9 +1322,10 @@ réponse avant d'avoir une seconde option. Les neuf autres questions de l'office
 `january12Scripture` à `aprilRogationLitanies`) se branchent chacune dans son lot de la phase 5
 ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 9).
 
-Mesures des heures (lot L7, 25 décembre 2026) : 2020-2050, huit heures par jour, clés `hours.<heure>.<clé>` des lots L6 et
-L7. Leurs écarts avec DO ne sont pas dans la colonne « Écarts », qui vient de la comparaison du calendrier et de la messe :
-voir [office.md](office.md), « Preuves ».
+Mesures des heures (refaites à la réunion des sept heures, 25 décembre 2026) : 2020-2050, huit heures par jour, clés
+`hours.<heure>.<clé>` : l'office de chaque heure, et les textes de Laudes à Complies ; pas encore ceux de Matines. `script`
+et `text` disent l'heure entière : ils changent avec chacune de ses parties. Leurs écarts avec DO ne sont pas dans la
+colonne « Écarts », qui vient de la comparaison du calendrier et de la messe : voir [office.md](office.md), « Preuves ».
 
 ## 4.1 Office (phase 5)
 
@@ -1342,7 +1343,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 9 jours : 2022-09-21, 2029-09-21, 2033-09-21, 2035-09-21, 2039-09-21, 2040-09-21, 2044-09-21, 2046-09-21, 2050-09-21.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 9 jours : 2022-09-21, 2029-09-21, 2033-09-21, 2035-09-21, 2039-09-21, 2040-09-21, 2044-09-21, 2046-09-21, 2050-09-21.
-  - si `laudes-and-vespers` remplaçait le réglage courant : 9 jours (du 2022-09-21 au 2050-09-21), 9 unités : hours.vespers.commemorations 9.
+  - si `laudes-and-vespers` remplaçait le réglage courant : 9 jours (du 2022-09-21 au 2050-09-21), 45 unités : hours.vespers.commemorationTexts 9, hours.vespers.commemorations 9, hours.vespers.commonConclusion 9, hours.vespers.script 9, hours.vespers.text 9.
   - remarque sur la mesure (lot L7) : la règle joue aux Vêpres ; Laudes ne changent pas.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/septemberEmberUnderMatthew.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Les 21 septembre de 2020-2050 qui tombent un mercredi ou un vendredi des Quatre-Temps. Les quatre samedis (2024, 2030, 2041, 2047) ne sont pas une question : l’office d’un samedi finit après None (n. 27). Laudes gardent la mémoire sous les deux options. Relecture humaine de la transcription du tableau : à faire (réponse R3). Recommandation : `laudes-and-vespers`, une fois la transcription relue et le n. 109 lu dans l’édition latine.
@@ -1363,7 +1364,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 153 jours (mesuré). Soirs entre deux jours de Ire classe, ou de IIe classe, dont un saint au moins.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2038-07-01.
-  - si `do` remplaçait le réglage courant : 1 jour (2038-07-01), 6 unités : hours.compline.color 1, hours.compline.side 1, hours.compline.winner 1, hours.vespers.color 1, hours.vespers.side 1, hours.vespers.winner 1.
+  - si `do` remplaçait le réglage courant : 1 jour (2038-07-01), 14 unités : hours.compline.color 1, hours.compline.side 1, hours.compline.winner 1, hours.vespers.canticle 1, hours.vespers.chapter 1, hours.vespers.collect 1, hours.vespers.color 1, hours.vespers.hymn 1, hours.vespers.psalmody 1, hours.vespers.script 1, hours.vespers.side 1, hours.vespers.text 1, hours.vespers.versicle 1, hours.vespers.winner 1.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/sameClassConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Un seul soir diverge en 2020-2050 : le 1er juillet 2038, Précieux Sang (Ire classe), puis Sacré-Cœur. DO dit les Vêpres du Sacré-Cœur, rien du Précieux Sang ; l’option écrite dit celles du Précieux Sang, sans mémoire du Sacré-Cœur (n. 112a). Hors de la plage, vu dans DO : 1er mai 2391 et 1er juillet 3784. Les classes sont lues dans les nombres de DO (6 et plus : Ire ; de 5 à 6 : IIe). La vigile de Noël n’entre pas ici : son office finit quand la fête commence (n. 34). Deux jours du temps sont comparés à part (`firstClassOctaveDaysConcurrence`). La classe seule ne suffit pas à une fête de IIIe classe : elle n’a pas de premières Vêpres (n. 37b). Recommandation : `preceding-day`.
 - Recommandation : `preceding-day`.
@@ -1417,7 +1418,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 62 jours (mesuré). Les deux samedis de chaque année.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours (mesuré). Chaque samedi in Albis.
-  - si `preceding-day` remplaçait le réglage courant : 31 jours (du 2020-04-18 au 2050-04-16), 403 unités : hours.compline.commune 31, hours.compline.concurrent 31, hours.compline.rank 31, hours.compline.side 31, hours.compline.week 31, hours.compline.winner 31, hours.vespers.commemorations 31, hours.vespers.commune 31, hours.vespers.concurrent 31, hours.vespers.rank 31, hours.vespers.side 31, hours.vespers.week 31, hours.vespers.winner 31.
+  - si `preceding-day` remplaçait le réglage courant : 31 jours (du 2020-04-18 au 2050-04-16), 961 unités : hours.compline.canticle 31, hours.compline.chapter 31, hours.compline.commune 31, hours.compline.concurrent 31, hours.compline.hymn 31, hours.compline.psalmody 31, hours.compline.rank 31, hours.compline.script 31, hours.compline.shortResponsory 31, hours.compline.side 31, hours.compline.text 31, hours.compline.week 31, hours.compline.winner 31, hours.vespers.canticle 31, hours.vespers.chapter 31, hours.vespers.collect 31, hours.vespers.commemorationTexts 31, hours.vespers.commemorations 31, hours.vespers.commonConclusion 31, hours.vespers.commune 31, hours.vespers.concurrent 31, hours.vespers.hymn 31, hours.vespers.psalmody 31, hours.vespers.rank 31, hours.vespers.script 31, hours.vespers.side 31, hours.vespers.text 31, hours.vespers.versicle 31, hours.vespers.versicleInPlaceOfChapter 31, hours.vespers.week 31, hours.vespers.winner 31.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/firstClassOctaveDaysConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Le samedi de la Pentecôte, les deux options disent les Vêpres de la Trinité. Recommandation : `do`, jusqu’à la lecture des rubriques du samedi in Albis dans le bréviaire de référence.
 - Recommandation : `do`, jusqu’à la lecture des rubriques du samedi in Albis dans le bréviaire de référence.
@@ -1471,10 +1472,10 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 889 jours (mesuré). Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d’octobre, 651 de novembre). Aux Vêpres, la semaine du lendemain compte aussi.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 889 jours (mesuré). Les mêmes jours.
-  - si `last-weeks-omitted` remplaçait le réglage courant : 914 jours (du 2020-10-17 au 2050-11-26), 7154 unités : hours.compline.monthWeek 910, hours.vespers.monthWeek 910, hours.lauds.monthWeek 889, hours.matins.monthWeek 889, hours.none.monthWeek 889, hours.prime.monthWeek 889, hours.sext.monthWeek 889, hours.terce.monthWeek 889.
-  - remarque sur la mesure (lot L7) : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère ; le titre de l’office et les leçons ne sont pas encore des clés comparées.
+  - si `last-weeks-omitted` remplaçait le réglage courant : 929 jours (du 2020-10-17 au 2050-11-26), 7460 unités : hours.compline.monthWeek 910, hours.vespers.monthWeek 910, hours.lauds.monthWeek 889, hours.matins.monthWeek 889, hours.none.monthWeek 889, hours.prime.monthWeek 889, hours.sext.monthWeek 889, hours.terce.monthWeek 889, hours.vespers.script 102, hours.vespers.text 102, hours.vespers.canticle 98, hours.vespers.commemorationTexts 4.
+  - remarque sur la mesure (réunion des sept heures, 25 décembre 2026) : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère, et quinze samedis où seule l’antienne du Magníficat change ; le titre de l’office et les leçons de Matines ne sont pas encore des clés comparées.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/monthWeeksOctoberNovember.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
-- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois et titre de l’office. Il reste à le faire suivre aux textes de l’office (leçons de Matines, lot L13), qui lisent encore la semaine de DO. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
+- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et, depuis la réunion des sept heures (25 décembre 2026), textes. `last-weeks-omitted` change ainsi l’antienne du Magníficat de 102 samedis soir de 2020-2050 : 98 aux premières Vêpres du dimanche, quatre dans la mémoire du dimanche (18 octobre 2025, 2031, 2036 et 2042). Restent les leçons de Matines (lot L13), dont l’impact n’est pas mesuré. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
 - Recommandation : `do`.
 - Réponse du propriétaire : à venir.
 
@@ -1492,7 +1493,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque 31 décembre ; un dimanche en 2023, 2028, 2034 et 2045.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours (mesuré). Les mêmes soirs.
-  - si `commemorate-day` remplaçait le réglage courant : 31 jours (du 2020-12-31 au 2050-12-31), 93 unités : hours.compline.concurrent 31, hours.vespers.commemorations 31, hours.vespers.concurrent 31.
+  - si `commemorate-day` remplaçait le réglage courant : 31 jours (du 2020-12-31 au 2050-12-31), 217 unités : hours.compline.concurrent 31, hours.vespers.commemorationTexts 31, hours.vespers.commemorations 31, hours.vespers.commonConclusion 31, hours.vespers.concurrent 31, hours.vespers.script 31, hours.vespers.text 31.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/newYearsEveConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026) ; point de décision écrit au lot L7. Avec `commemorate-day`, la mémoire se dit malgré « no commemoratio ». La même case du tableau sert aussi à une fête particulière de Ire classe dans l’octave (n. 68f). Transcription du tableau à relire à la main. Recommandation : `do`, jusqu’à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
 - Recommandation : `do`, jusqu’à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
@@ -1512,7 +1513,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 1 jour : 2038-06-24.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2038-06-24.
-  - si `commemorate-following-day` remplaçait le réglage courant : 1 jour (2038-06-24), 1 unité : hours.vespers.commemorations 1.
+  - si `commemorate-following-day` remplaçait le réglage courant : 1 jour (2038-06-24), 5 unités : hours.vespers.commemorationTexts 1, hours.vespers.commemorations 1, hours.vespers.commonConclusion 1, hours.vespers.script 1, hours.vespers.text 1.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/concurrentUnderHighestRank.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026) ; point de décision écrit au lot L7. Un seul jour en 2020-2050 : Fête-Dieu, puis S. Jean-Baptiste dit le 25. Le 1er juillet 2038 (Précieux Sang, puis Sacré-Cœur) est un autre cas, celui de `sameClassConcurrence`. Recommandation : `commemorate-following-day`.
 - Recommandation : `commemorate-following-day`.
@@ -1554,7 +1555,7 @@ voir [office.md](office.md), « Preuves ».
   - jours où la règle joue (`appliesOn`) : 0 jour (mesuré). Aucun texte de la Semaine sainte n’a ce mot : la question ne se pose jamais (relevé sur les textes de la base).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 0 jour. Latente : aucun jour en 2020-2050.
   - si `do` remplaçait le réglage courant : aucun jour changé.
-  - remarque sur la mesure (lot L7) : aucun texte de la Semaine sainte n’a ce mot (relevé sur les textes de la base) ; l’impact n’a donc pas été calculé jour par jour.
+  - remarque sur la mesure (lot L7) : aucun texte de la Semaine sainte n’a ce mot (relevé sur les textes de la base) ; de Laudes à Complies, aucune heure ne consulte la décision (mesuré à la réunion des sept heures).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/holyWeekAntiphonAlleluia.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Demandée par le lot L5 (point 19 de l’ADR 0010), écrite au lot L7 (25 décembre 2026). Deux précisions à donner : le Samedi saint est-il compris ? Et les textes qui ne sont pas des antiennes ? DO suivi dans les deux cas. Recommandation : `omitted`.
 - Recommandation : `omitted`.

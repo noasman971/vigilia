@@ -245,6 +245,10 @@ dossier de validation (une section de la même forme que les autres, une ligne d
 les nombres) ; tests d'une lecture écrite nouvelle : étape 3 ci-dessus. Point de décision à deux
 options ou plus : aussi le tableau d'impact et un exemple avec la base. La signaler au propriétaire.
 
+**Une clé des heures activée, ou une décision que d'autres textes suivent.** Les lignes `hours.…` du tableau d'impact
+changent : `npm run test:oracle` (`hour-decision-impact.test.ts`) échoue et donne les nombres. Les reporter ici et au
+dossier, et relire la note de l'entrée.
+
 **Toute autre correction** (question, règles, lecture, jours, notes…) : ici, dans
 `decision-register.ts` (sauf « Comportement de DO » et notes), et dans la section du dossier.
 
@@ -284,11 +288,13 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 `triduumOfficeColor`, `prefaceFromCommemoration` et `rogationsGreaterLitanies` ; vérifié sur
 `differences.json`, relecture de P15).
 
-Les neuf entrées des heures (lignes `hours.…`) sont mesurées le 25 décembre 2026 par un script jetable du lot
-L7 : la commande ne sait pas encore imposer une option avec `--hours`. Mêmes règles : réglages courants, cette
-option imposée, 2020-2050, les huit heures, clés des lots L6 et L7 (`hours.<heure>.<clé>`). Une option de
-`monthWeeksOctoberNovember` change aussi le titre de l’office et, plus tard, des leçons : ce ne sont pas encore
-des clés comparées. `holyWeekAntiphonAlleluia` n’a pas été parcourue : aucun texte n’a le mot.
+Les neuf entrées des heures (lignes `hours.…`) sont remesurées le 25 décembre 2026, après la réunion des sept
+heures. Mêmes règles : réglages courants, cette option imposée, 2020-2050, les huit heures, les 145 clés actives
+(`hours.<heure>.<clé>`), textes de Laudes à Complies compris. Pas encore des clés comparées : le titre de l’office et
+les textes de Matines. La commande ne sait pas imposer une option avec `--hours` ;
+`hour-decision-impact.test.ts` (`npm run test:oracle`) refait la mesure et échoue si une de ces neuf lignes n’est
+plus juste. À refaire quand des clés s’ajoutent. Les autres entrées ne sont pas mesurées sur les heures : une au moins
+y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours).
 
 | Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
 |---|---|---|---|---|---|
@@ -328,12 +334,12 @@ des clés comparées. `holyWeekAntiphonAlleluia` n’a pas été parcourue : auc
 | `dedicationFeasts` | `all-dedications` | `do` | 0 | 0 | — |
 | `trinityAndCorpusChristiColor` | `do` | `lords-feast` | 0 | 0 | — |
 | `lowMassIncensation` | `do` | `solemn-mass-only` | 93 | 186 | `missa.ordinary.script` 93, `missa.ordinary.text` 93 |
-| `septemberEmberUnderMatthew` | `do` | `laudes-and-vespers` | 9 | 9 | `hours.vespers.commemorations` 9 |
-| `sameClassConcurrence` | `preceding-day` | `do` | 1 | 6 | `hours.compline.color` 1, `hours.compline.side` 1, `hours.compline.winner` 1, `hours.vespers.color` 1, `hours.vespers.side` 1, `hours.vespers.winner` 1 |
-| `firstClassOctaveDaysConcurrence` | `do` | `preceding-day` | 31 | 403 | `hours.compline.commune` 31, `hours.compline.concurrent` 31, `hours.compline.rank` 31, `hours.compline.side` 31, `hours.compline.week` 31, `hours.compline.winner` 31, `hours.vespers.commemorations` 31, `hours.vespers.commune` 31, `hours.vespers.concurrent` 31, `hours.vespers.rank` 31, `hours.vespers.side` 31, `hours.vespers.week` 31, `hours.vespers.winner` 31 |
-| `monthWeeksOctoberNovember` | `do` | `last-weeks-omitted` | 914 | 7154 | `hours.compline.monthWeek` 910, `hours.vespers.monthWeek` 910, `hours.lauds.monthWeek` 889, `hours.matins.monthWeek` 889, `hours.none.monthWeek` 889, `hours.prime.monthWeek` 889, `hours.sext.monthWeek` 889, `hours.terce.monthWeek` 889 |
-| `newYearsEveConcurrence` | `do` | `commemorate-day` | 31 | 93 | `hours.compline.concurrent` 31, `hours.vespers.commemorations` 31, `hours.vespers.concurrent` 31 |
-| `concurrentUnderHighestRank` | `do` | `commemorate-following-day` | 1 | 1 | `hours.vespers.commemorations` 1 |
+| `septemberEmberUnderMatthew` | `do` | `laudes-and-vespers` | 9 | 45 | `hours.vespers.commemorationTexts` 9, `hours.vespers.commemorations` 9, `hours.vespers.commonConclusion` 9, `hours.vespers.script` 9, `hours.vespers.text` 9 |
+| `sameClassConcurrence` | `preceding-day` | `do` | 1 | 14 | `hours.compline.color` 1, `hours.compline.side` 1, `hours.compline.winner` 1, `hours.vespers.canticle` 1, `hours.vespers.chapter` 1, `hours.vespers.collect` 1, `hours.vespers.color` 1, `hours.vespers.hymn` 1, `hours.vespers.psalmody` 1, `hours.vespers.script` 1, `hours.vespers.side` 1, `hours.vespers.text` 1, `hours.vespers.versicle` 1, `hours.vespers.winner` 1 |
+| `firstClassOctaveDaysConcurrence` | `do` | `preceding-day` | 31 | 961 | `hours.compline.canticle` 31, `hours.compline.chapter` 31, `hours.compline.commune` 31, `hours.compline.concurrent` 31, `hours.compline.hymn` 31, `hours.compline.psalmody` 31, `hours.compline.rank` 31, `hours.compline.script` 31, `hours.compline.shortResponsory` 31, `hours.compline.side` 31, `hours.compline.text` 31, `hours.compline.week` 31, `hours.compline.winner` 31, `hours.vespers.canticle` 31, `hours.vespers.chapter` 31, `hours.vespers.collect` 31, `hours.vespers.commemorationTexts` 31, `hours.vespers.commemorations` 31, `hours.vespers.commonConclusion` 31, `hours.vespers.commune` 31, `hours.vespers.concurrent` 31, `hours.vespers.hymn` 31, `hours.vespers.psalmody` 31, `hours.vespers.rank` 31, `hours.vespers.script` 31, `hours.vespers.side` 31, `hours.vespers.text` 31, `hours.vespers.versicle` 31, `hours.vespers.versicleInPlaceOfChapter` 31, `hours.vespers.week` 31, `hours.vespers.winner` 31 |
+| `monthWeeksOctoberNovember` | `do` | `last-weeks-omitted` | 929 | 7460 | `hours.compline.monthWeek` 910, `hours.vespers.monthWeek` 910, `hours.lauds.monthWeek` 889, `hours.matins.monthWeek` 889, `hours.none.monthWeek` 889, `hours.prime.monthWeek` 889, `hours.sext.monthWeek` 889, `hours.terce.monthWeek` 889, `hours.vespers.script` 102, `hours.vespers.text` 102, `hours.vespers.canticle` 98, `hours.vespers.commemorationTexts` 4 |
+| `newYearsEveConcurrence` | `do` | `commemorate-day` | 31 | 217 | `hours.compline.concurrent` 31, `hours.vespers.commemorationTexts` 31, `hours.vespers.commemorations` 31, `hours.vespers.commonConclusion` 31, `hours.vespers.concurrent` 31, `hours.vespers.script` 31, `hours.vespers.text` 31 |
+| `concurrentUnderHighestRank` | `do` | `commemorate-following-day` | 1 | 5 | `hours.vespers.commemorationTexts` 1, `hours.vespers.commemorations` 1, `hours.vespers.commonConclusion` 1, `hours.vespers.script` 1, `hours.vespers.text` 1 |
 | `secondClassFeastBeforeFirstClass` | `nothing-of-day` | `do` | 0 | 0 | — |
 | `holyWeekAntiphonAlleluia` | `omitted` | `do` | 0 | 0 | — |
 | `eveningMonthWeek` | `do` | `office-week` | 322 | 644 | `hours.compline.monthWeek` 322, `hours.vespers.monthWeek` 322 |
@@ -1801,7 +1807,7 @@ des clés comparées. `holyWeekAntiphonAlleluia` n’a pas été parcourue : auc
   - Note : Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d’octobre, 651 de novembre). Aux Vêpres, la semaine du lendemain compte aussi.
 - `disagreesOn` : `measured` (889)
   - Note : Les mêmes jours.
-- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois et titre de l’office. Il reste à le faire suivre aux textes de l’office (leçons de Matines, lot L13), qui lisent encore la semaine de DO. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
+- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et, depuis la réunion des sept heures (25 décembre 2026), textes. `last-weeks-omitted` change ainsi l’antienne du Magníficat de 102 samedis soir de 2020-2050 : 98 aux premières Vêpres du dimanche, quatre dans la mémoire du dimanche (18 octobre 2025, 2031, 2036 et 2042). Restent les leçons de Matines (lot L13), dont l’impact n’est pas mesuré. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
 
 ### newYearsEveConcurrence
 

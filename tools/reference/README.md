@@ -963,8 +963,9 @@ réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisi
 Laudes (`listDayDecisions`). S'y joignent celles que l'heure comparée consulte d'elle-même (`listHourDecisions`,
 `isDecisionOfTheHours` ; lot L7), pour son office ou pour ses textes : elles n'expliquent ni une autre heure de ce jour, ni le soir de la veille. Ainsi,
 `sameClassConcurrence` peut expliquer les Vêpres et les Complies du 1er juillet 2038, pas ses Matines. La commande
-ne force pas une option avec `--hours` : l'effet des options de L7 vient d'un script jetable (registre, tableau
-d'impact, lignes `hours.…`).
+ne force pas une option avec `--hours` : `test-oracle/hour-decision-impact.test.ts` mesure l'effet de chaque option des
+heures sur les clés actives (2020-2050, environ 90 s, sans Perl) et le confronte au registre (tableau d'impact, lignes
+`hours.…`). Une clé activée le fait échouer tant que ces lignes ne sont pas refaites.
 
 ### Contrôle croisé
 

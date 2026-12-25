@@ -3,12 +3,13 @@
 // option sur de vraies dates, valeurs de « do » lues chez Divinum Officium. La comparaison du calendrier et de la messe
 // (`decisionDisagreements`) ne voit pas ces décisions : ce test seul garde leurs jours. Exige
 // content/build/public.sqlite (npm run test:contenu).
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { readCalendarData } from '@vigilia/content-reader';
+import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
+  composeHour,
   computeHourOffice,
   convertDayOfYearToDate,
   countDaysInYear,
@@ -16,6 +17,7 @@ import {
   formatCivilDate,
   getRubricDecision,
   getRuleCatalogueEntry,
+  openHourContext,
   parseCivilDate,
   type DaySet,
   type EngineSettings,
@@ -110,6 +112,60 @@ describe('jours des décisions des heures, 2020-2050 (politique de fidélité)',
   test('chaque phrase de l’explication a ses paramètres', () => {
     expect(measured.problems).toEqual([]);
   });
+});
+
+describe('`monthWeeksOctoberNovember` : ce que l’option change dans les Vêpres, 2020-2050', () => {
+  const REGISTER = readFileSync(
+    fileURLToPath(new URL('../../../docs/decisions-rubriques.md', import.meta.url)),
+    'utf8',
+  );
+  const texts = createTextLookup(database.rows);
+  const CURRENT: EngineSettings = { policy: 'current', overrides: {} };
+  const LAST_WEEKS: EngineSettings = {
+    policy: 'current',
+    overrides: { monthWeeksOctoberNovember: 'last-weeks-omitted' },
+  };
+
+  /** Texte des parties que l'option change, un soir donné. */
+  function listChangedParts(date: string, office: HourOffice): readonly string[] {
+    const compose = (settings: EngineSettings, chosen: HourOffice) =>
+      new Map(
+        composeHour(openHourContext(chosen, { data, texts, settings })).parts.map(({ key, blocks }) => [
+          key,
+          JSON.stringify(blocks),
+        ]),
+      );
+    const before = compose(CURRENT, office);
+    const other = computeHourOffice(parseCivilDate(date), 'vespers', data, LAST_WEEKS);
+    const after = compose(LAST_WEEKS, other);
+    return [...before].filter(([key, text]) => after.get(key) !== text).map(([key]) => key);
+  }
+
+  test('l’antienne du Magníficat de 102 samedis soir, dont quatre dans une mémoire ; le registre le dit', () => {
+    const evenings = new Map<string, readonly string[]>();
+    for (let year = 2020; year <= 2050; year += 1) {
+      for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
+        const date = convertDayOfYearToDate(year, dayOfYear);
+        const office = computeHourOffice(date, 'vespers', data, CURRENT);
+        const trace = office.explanation.decisions.find(
+          ({ decisionId }) => decisionId === 'monthWeeksOctoberNovember',
+        );
+        if (trace?.optionsDisagree !== true) continue;
+        const changed = listChangedParts(formatCivilDate(date), office);
+        if (changed.length > 0) evenings.set(`${formatCivilDate(date)} ${office.dayOfWeek}`, changed);
+      }
+    }
+    const ofCanticle = [...evenings.values()].filter((keys) => keys.join() === 'gospel-canticle').length;
+    const ofMemory = [...evenings.values()].filter((keys) => keys.join() === 'commemorations').length;
+    expect([evenings.size, ofCanticle, ofMemory]).toEqual([102, 98, 4]);
+    expect([...evenings.keys()].filter((evening) => !evening.endsWith(' 6'))).toEqual([]);
+    const row = REGISTER.split('\n').find((line) =>
+      line.startsWith('| `monthWeeksOctoberNovember` | `do` | `last-weeks-omitted` |'),
+    );
+    expect(row).toContain(`\`hours.vespers.canticle\` ${ofCanticle},`);
+    expect(row).toContain(`\`hours.vespers.commemorationTexts\` ${ofMemory} |`);
+    expect(row).toContain(`\`hours.vespers.text\` ${evenings.size},`);
+  }, 300_000);
 });
 
 /** Ce qu'une option peut changer dans une heure. */
