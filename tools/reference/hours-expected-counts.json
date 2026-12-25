@@ -20,6 +20,17 @@
     "hours.matins.week": "active",
     "hours.matins.monthWeek": "active",
     "hours.matins.scripture": "active",
+    "hours.matins.invitatory": "active",
+    "hours.matins.hymn": "active",
+    "hours.matins.nocturns": "active",
+    "hours.matins.absolutions": "active",
+    "hours.matins.benedictions": "active",
+    "hours.matins.lessons": "active",
+    "hours.matins.responsories": "active",
+    "hours.matins.teDeum": "active",
+    "hours.matins.collect": "active",
+    "hours.matins.script": "active",
+    "hours.matins.text": "active",
     "hours.lauds.winner": "active",
     "hours.lauds.rank": "active",
     "hours.lauds.side": "active",
@@ -225,6 +236,83 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 190,
+      "special": 0
+    },
+    "hours.matins.invitatory": {
+      "identical": 361,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 4,
+      "special": 0
+    },
+    "hours.matins.hymn": {
+      "identical": 353,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 12,
+      "special": 0
+    },
+    "hours.matins.nocturns": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.absolutions": {
+      "identical": 361,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 4,
+      "special": 0
+    },
+    "hours.matins.benedictions": {
+      "identical": 361,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 4,
+      "special": 0
+    },
+    "hours.matins.lessons": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.responsories": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.teDeum": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.collect": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.script": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.text": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
       "special": 0
     },
     "hours.lauds.winner": {

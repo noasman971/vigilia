@@ -1,9 +1,9 @@
 // Matines face à Divinum Officium (npm run test:oracle ; phase 5, lots L12 et L13) : invitatoire, hymne, psaumes,
 // antiennes et versets, absolutions et bénédictions, leçons, répons et Te Deum ; le script de ces trois sections ; et tout
-// le texte affiché, l'oraison prise dans la sortie de DO.
+// le texte affiché, oraison comprise.
 //
 // Les jours où une règle change quelque chose, et des jours rares hors de 2020-2050. L'office de l'heure est pris dans la
-// sortie de DO. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
+// sortie de DO ; choisi par le moteur : `office-whole-hours.test.ts`. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
@@ -158,7 +158,7 @@ describe('Matines égales à Divinum Officium', () => {
     for (const key of ['lessons', 'responsories', 'teDeum'] as const) expect(listEmptyDates(key)).toEqual([]);
   });
 
-  test('Matines entières : tout le texte affiché, l’oraison prise dans l’oracle', () => {
+  test('Matines entières : tout le texte affiché, oraison comprise', () => {
     const days = new Set(comparisons.map(({ date }) => date)).size;
     expect(wholes).toHaveLength(days);
     for (const { date, reference, engine } of wholes) {

@@ -1,19 +1,17 @@
 // Matines du moteur face à l'oracle des heures : les cinq clés du lot L12, les trois du lot L13, puis le script des trois
-// sections ; et Matines entières, dont l'oraison est prise dans l'oracle en attendant le lot L11.
+// sections ; et Matines entières, oraison comprise (lot L11).
 //
 // L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle
 // (`hours-oracle-office.ts`).
-import { HOUR_PROVIDERS, type EngineSettings, type HourProviders } from '@vigilia/liturgy-engine';
+import { getLastLesson, type EngineSettings } from '@vigilia/liturgy-engine';
 import type { ComparableValue } from '../../src/liturgy/comparable-day.ts';
 import { compareHourValues } from '../../src/liturgy/hours-comparison.ts';
 import { HOUR_KEYS } from '../../src/liturgy/hours-keys.ts';
 import type { OracleHour } from '../../src/liturgy/hours-line.ts';
 import { createOracleHourContext, type OfficeBase } from '../../src/liturgy/hours-oracle-office.ts';
 import { readMatinsContent } from '../../src/liturgy/matins-reading.ts';
-import { getLastLesson } from '../../../../packages/liturgy-engine/src/office/matins/te-deum.ts';
 import { listExplanationProblems } from '../../../../packages/liturgy-engine/test/support/matins-explanation.ts';
 import { compareHourScript, compareHourText, type SectionStatus } from '../../src/liturgy/whole-hours.ts';
-import { createOracleProviders } from './oracle-providers.ts';
 
 /** Clés comparées : celles de Matines avant les leçons, puis les leçons. */
 export const MATINS_KEYS = [
@@ -43,7 +41,7 @@ const KEYS = MATINS_KEYS.map((name) => {
   return { name, read: key.definition.read };
 });
 
-/** Sections du script que Matines remplissent ; l'oraison est au lot L11. */
+/** Sections du script que Matines ont en propre ; les autres : `office-whole-hours.test.ts`. */
 const SECTIONS = /^(?:Invitatorium|Hymnus|Psalmi cum lectionibus)/u;
 
 /**
@@ -89,11 +87,6 @@ export function listMatinsExplanationProblems(oracle: OracleHour, base: OfficeBa
     .map((problem) => `${oracle.date}, ${problem}`);
 }
 
-/** Fournisseurs du moteur ; l'oraison vient de l'oracle, jusqu'au lot L11. */
-const createMatinsProviders = (oracle: OracleHour): HourProviders => ({
-  matins: { ...HOUR_PROVIDERS.matins, Oratio: createOracleProviders(oracle).matins!.Oratio! },
-});
-
 /** Matines entières d'un jour : le texte affiché des deux côtés. */
 export type WholeMatins = { readonly date: string; readonly reference: string; readonly engine: string };
 
@@ -104,5 +97,5 @@ export type WholeMatins = { readonly date: string; readonly reference: string; r
  */
 export function compareWholeMatins(oracle: OracleHour, base: OfficeBase): WholeMatins {
   const context = createOracleHourContext(oracle, base);
-  return { date: oracle.date, ...compareHourText(oracle, context, createMatinsProviders(oracle)) };
+  return { date: oracle.date, ...compareHourText(oracle, context) };
 }

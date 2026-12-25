@@ -39,8 +39,8 @@ export function openHourContext(office: HourOffice, input: HourInput): HourConte
 }
 
 /**
- * Heure d'un jour, composée. Une partie que le moteur n'a pas encore se voit (`isAssembled`) ; au 25 décembre 2026,
- * seules Matines en ont encore : les sept autres heures sont entières.
+ * Heure d'un jour, composée. Une partie que le moteur n'a pas encore se voit (`isAssembled`) ; au 25 décembre 2026, il
+ * n'y en a plus : les huit heures de l'office du jour sont entières.
  *
  * L'explication de l'office est dans `office.explanation` ; celle des textes, dans `explanation`.
  * @param date Jour civil où l'heure se dit, accepté (1583 à 4099).

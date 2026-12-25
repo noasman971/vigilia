@@ -604,9 +604,9 @@ export type HourPart = {
   /** Partie entière omise, ou `null` si elle est dite. */
   readonly omission: HourOmission | null;
   /**
-   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14), ou un de ses morceaux (`HourScriptCall` :
-   * une leçon de Matines). Ni un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. À ôter
-   * quand toute heure est assemblée.
+   * Faux : aucun fournisseur ne compose cette partie, ou un de ses morceaux (`HourScriptCall` : une leçon de Matines). Ni
+   * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout dans l'office du jour
+   * depuis la réunion des huit heures ; à ôter quand l'office des défunts et le Petit Office le seront aussi (L15, L16).
    */
   readonly isAssembled: boolean;
 };

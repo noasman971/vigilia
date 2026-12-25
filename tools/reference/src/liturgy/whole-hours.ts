@@ -27,8 +27,9 @@ import { createOracleHourContext, type OfficeBase } from './hours-oracle-office.
 import type { HoursOracle } from './hours-outputs.ts';
 import { formatHourSection } from './hours-script.ts';
 
-/** Heures dont chaque partie est écrite. Un lot qui finit une heure l'ajoute ici. */
+/** Heures dont chaque partie est écrite : les huit, depuis la réunion des lots L12 et L13. */
 export const ASSEMBLED_HOURS: readonly OracleHourName[] = [
+  'Matutinum',
   'Laudes',
   'Prima',
   'Tertia',

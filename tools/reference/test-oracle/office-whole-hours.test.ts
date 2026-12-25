@@ -1,5 +1,5 @@
 // Heures entières, composées par le moteur seul, face à Divinum Officium (DO) (npm run test:oracle ; phase 5, lots L6 à
-// L11 et L14) : étiquettes, lignes d'avant l'affichage, et tout le texte affiché. Le moteur choisit l'office et ses
+// L14) : étiquettes, lignes d'avant l'affichage, et tout le texte affiché. Le moteur choisit l'office et ses
 // mémoires ; de DO, il ne reçoit que la date et l'heure.
 //
 // Échantillon court : chaque temps, le triduum, l'octave de Pâques, la Trinité, les fidèles défunts, Noël, un samedi soir et
@@ -70,8 +70,9 @@ function countEmptySections(hour: OracleHourName): Readonly<Record<string, numbe
 
 describe('heures entières', () => {
   // Triduum et fidèles défunts : l'office écrit Complies en entier ; Prime et les petites heures, le 2 novembre seulement ;
-  // Laudes et Vêpres, jamais.
+  // Matines, Laudes et Vêpres, jamais.
   test.each([
+    ['Matutinum', 0],
     ['Laudes', 0],
     ['Prima', 1],
     ['Tertia', 1],
@@ -90,6 +91,7 @@ describe('heures entières', () => {
 
   test('chaque heure que le moteur dit entière est jugée ici', () => {
     expect([...comparison.countsByHour.keys()]).toEqual([
+      'Matutinum',
       'Laudes',
       'Prima',
       'Tertia',
@@ -101,6 +103,14 @@ describe('heures entières', () => {
   });
 
   test('rien n’est égal faute de texte, sauf ce que le triduum et l’octave de Pâques omettent', () => {
+    // Matines : la conclusion, au triduum ; l'invitatoire, à l'Épiphanie aussi ; le début, le 2 novembre en plus ; l'hymne,
+    // du dimanche au samedi de Pâques en plus. Nocturnes et oraison ont toujours un texte.
+    expect(countEmptySections('Matutinum')).toEqual({
+      Incipit: 5,
+      Invitatorium: 4,
+      Hymnus: 12,
+      Conclusio: 3,
+    });
     // Complies : l'hymne, du dimanche au vendredi ; le samedi soir est déjà du dimanche in albis.
     expect(countEmptySections('Completorium')).toEqual({ Hymnus: 6 });
     // Petites heures : début, répons et conclusion au triduum ; l'hymne aussi, et jusqu'au samedi de Pâques.

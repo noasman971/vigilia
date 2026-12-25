@@ -7,18 +7,16 @@
  * voit. Les nocturnes viennent du plan (`selectMatinsNocturns`) ; leur script est jugé à part, par `compareHourScript`.
  */
 import {
-  selectMatinsNocturns,
-  type MatinsNocturns,
-} from '../../../../packages/liturgy-engine/src/office/matins/matins-plan.ts';
-import { computeMatinsLesson } from '../../../../packages/liturgy-engine/src/office/matins/lessons.ts';
-import { buildNocturnPsalmody } from '../../../../packages/liturgy-engine/src/office/matins/providers.ts';
-import {
+  buildNocturnPsalmody,
+  computeMatinsLesson,
   HOUR_PROVIDERS,
   omitsSection,
   readOfficeText,
+  selectMatinsNocturns,
   type HourAbsence,
   type HourContext,
   type HourScriptItem,
+  type MatinsNocturns,
   type OfficeText,
 } from '@vigilia/liturgy-engine';
 import type { OracleHourContent } from './hours-line.ts';

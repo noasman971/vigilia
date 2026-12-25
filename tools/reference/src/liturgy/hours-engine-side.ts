@@ -7,13 +7,14 @@
  * - Lot L6 : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`, à toute heure.
  * - Lot L7 : `color`, `week` et `monthWeek`, à toute heure ; `scripture`, à Matines ; `concurrent`, à Vêpres et à
  *   Complies ; `commemorations`, à Laudes et à Vêpres.
- * - Lot L8 : `versicleInPlaceOfChapter` de Prime aux petites heures ; `script` et `text` des heures assemblées en entier,
- *   de Laudes à Complies.
+ * - Lot L8 : `versicleInPlaceOfChapter` de Prime aux petites heures ; `script` et `text` des heures assemblées en entier :
+ *   les huit.
  * - Lot L9 : hymne et psaumes de Prime ; hymne, psaumes, capitule et répons de Tierce, Sexte, None et Complies ;
  *   cantique, leçon brève et antienne de la Sainte Vierge à Complies.
  * - Lot L10 : à Laudes et à Vêpres, psaumes, capitule ou verset à sa place, hymne, verset, cantique et preces.
- * - Lot L11 : `collect` de Laudes à Vêpres ; `commemorationTexts` et `commonConclusion` à Laudes et à Vêpres ; `litany` à
+ * - Lot L11 : `collect` de Matines à Vêpres ; `commemorationTexts` et `commonConclusion` à Laudes et à Vêpres ; `litany` à
  *   Laudes.
+ * - Lots L12 et L13 : invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons, répons et *Te Deum* de Matines.
  * - Lot L14 : capitule, répons bref, martyrologe et leçon brève de Prime.
  *
  * L'office de chaque heure est celui que le moteur choisit : rien n'est pris dans l'oracle.
@@ -37,10 +38,11 @@ import {
 } from '@vigilia/liturgy-engine';
 import type { HoursVigiliaSide, VigiliaHourValues } from './hours-comparison.ts';
 import { displayHour } from './hours-display.ts';
-import { normalizeHourText, type HourId } from './hours-keys.ts';
+import { normalizeHourText, readMatinsLists, type HourId } from './hours-keys.ts';
 import type { OfficeBase } from './hours-oracle-office.ts';
 import { readHourScriptValue, readVersicleInPlaceOfChapter } from './hours-script.ts';
 import { readLaudsVespersContent } from './lauds-vespers-reading.ts';
+import { readMatinsContent } from './matins-reading.ts';
 import { readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
 import { normalizeFileName, normalizeLiturgyText } from './normalize-liturgy.ts';
 import { readOrationContent, type OrationContent } from './orations-reading.ts';
@@ -116,6 +118,18 @@ const readLaudsVespers: TextReader = (open) => {
   return { ...Object.fromEntries(texts), preces: preces.map(normalizeLiturgyText) } as VigiliaHourValues;
 };
 
+/** Lots L12 et L13 : Matines, sauf l'oraison (lot L11). */
+const readMatins: TextReader = (open) => {
+  const { invitatory, hymn, absolutions, benedictions, ...lists } = readMatinsContent(open());
+  return {
+    invitatory: normalizeHourText(invitatory),
+    hymn: normalizeHourText(hymn),
+    absolutions: absolutions.map(normalizeLiturgyText),
+    benedictions: benedictions.map(normalizeLiturgyText),
+    ...readMatinsLists(lists),
+  };
+};
+
 /** Lot L8 : le verset dit à la place du capitule. */
 const readReplacedChapter: TextReader = (open) => ({
   versicleInPlaceOfChapter: readVersicleInPlaceOfChapter(buildHourScript(open())),
@@ -133,8 +147,9 @@ const COMPLINE_PARTS = [...LITTLE_HOUR_PARTS, 'canticle', 'shortLesson', 'finalA
 const VESPERS_ORATIONS = ['collect', 'commemorationTexts', 'commonConclusion'] as const;
 const readCollect = readOrations(['collect']);
 
-/** Lectures des textes, heure par heure. Une heure absente n'a encore aucun texte à comparer. */
-const TEXT_READERS: Readonly<Partial<Record<HourId, readonly TextReader[]>>> = {
+/** Lectures des textes, heure par heure. */
+const TEXT_READERS: Readonly<Record<HourId, readonly TextReader[]>> = {
+  matins: [readMatins, readCollect, readWholeHour],
   lauds: [readLaudsVespers, readOrations([...VESPERS_ORATIONS, 'litany']), readWholeHour],
   prime: [readMinorHour('prime', PRIME_PARTS), readReplacedChapter, readCollect, readWholeHour],
   terce: [readMinorHour('terce', LITTLE_HOUR_PARTS), readReplacedChapter, readCollect, readWholeHour],
@@ -161,7 +176,7 @@ function toTraces(decisions: readonly AppliedDecision[]): AppliedDecisionTrace[]
  *
  * - celles que les heures seules consultent pour leur office (concurrence, semaine du mois, mémoires du soir), lues à
  *   cette heure même ;
- * - celles que ses textes consultent (antienne du *Nunc dimíttis*, litanies), si un texte au moins s'y compare.
+ * - celles que ses textes consultent (leçons de Matines, litanies, antienne du *Nunc dimíttis*).
  *
  * Les autres décisions des Vêpres sont celles du lendemain : le comparateur les joint lui-même, pour un écart du soir
  * seulement (`listAttributionDates`).
@@ -176,8 +191,7 @@ export function createEngineHoursSide(base: OfficeBase): HoursVigiliaSide {
     computeHour: (date, hour, given) => {
       const input = openInput(given);
       const office = computeOffice(date, hour, input);
-      const readers = TEXT_READERS[hour] ?? [];
-      const texts = readers.map((read) => read(() => openHourContext(office, input)));
+      const texts = TEXT_READERS[hour].map((read) => read(() => openHourContext(office, input)));
       const ofOffice = { ...readOfficeChoice(office, input.data), ...readDayAndMemories(office) };
       return Object.assign(ofOffice, ...texts) as VigiliaHourValues;
     },
@@ -189,10 +203,7 @@ export function createEngineHoursSide(base: OfficeBase): HoursVigiliaSide {
       const ofOffice = office.explanation.decisions.filter(({ decisionId }) =>
         isDecisionOfTheHours(decisionId as RubricDecisionId),
       );
-      const ofTexts =
-        TEXT_READERS[hour] === undefined
-          ? []
-          : composeHour(openHourContext(office, input)).explanation.decisions;
+      const ofTexts = composeHour(openHourContext(office, input)).explanation.decisions;
       return toTraces([...ofOffice, ...ofTexts]);
     },
   };

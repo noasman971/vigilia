@@ -1,7 +1,7 @@
 // Heures de bout en bout sur la base publique (phase 5 ; ADR 0010, sections 3 et 5) : d'une date à l'heure composée, avec
-// l'office et les mémoires que le moteur choisit (`computeHour`). Sept heures de chaque jour d'une année : entières, sans
-// absence, avec leurs sources ; Matines ne le sont pas encore (lots L12 et L13). L'égalité avec Divinum Officium :
-// `npm run liturgie:heures`. Aucun texte n'est écrit ici.
+// l'office et les mémoires que le moteur choisit (`computeHour`). Les huit heures de chaque jour d'une année : entières,
+// sans absence, avec leurs sources. L'égalité avec Divinum Officium : `npm run liturgie:heures`. Aucun texte n'est écrit
+// ici.
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -36,14 +36,18 @@ const INPUT: HourInput = {
   settings: parseEngineSettings({}),
 };
 
-/** Heures que le moteur compose en entier. */
-const WHOLE_HOURS: readonly OfficeHour[] = OFFICE_HOURS.filter((hour) => hour !== 'matins');
 /** Heures du soir : leur office peut être celui du lendemain. */
 const EVENING_HOURS: ReadonlySet<OfficeHour> = new Set<OfficeHour>(['vespers', 'compline']);
 const DAYS_OF_2026 = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
 
 const listItems = ({ parts }: ComposedHour) =>
   parts.flatMap(({ blocks }) => blocks.flatMap(({ items }) => items));
+
+type ComposedItem = ReturnType<typeof listItems>[number];
+
+/** Textes à parenthèse, hors des rubriques que la base écrit « /:(…):/ » : leur sens est au moteur de le dire. */
+const listParenthesized = (items: readonly ComposedItem[]) =>
+  items.flatMap((item) => (item.kind === 'text' && /(?<!\/:)\(/u.test(item.text) ? [item] : []));
 
 /** Marque de mise en page : aucune lettre (« _ », que Divinum Officium met avant l'hymne). Elle n'a pas de source. */
 const isLayoutMark = (text: string): boolean => !/\p{L}/u.test(text);
@@ -64,7 +68,7 @@ function listGaps(hour: ComposedHour): string[] {
 }
 
 describe('computeHour', () => {
-  test.each(WHOLE_HOURS)(
+  test.each(OFFICE_HOURS)(
     '%s de chaque jour de 2026 : entière, sans absence, chaque texte avec sa source',
     (id) => {
       const hours = DAYS_OF_2026.map((date) => computeHour(date, id, INPUT));
@@ -94,7 +98,7 @@ describe('computeHour', () => {
     // Jours où l'oracle des heures a des mémoires, en 2026 (hours-expected-counts.json).
     expect(countMemories('lauds')).toBe(110);
     expect(countMemories('vespers')).toBe(22);
-    for (const id of WHOLE_HOURS.filter((hour) => hour !== 'lauds' && hour !== 'vespers')) {
+    for (const id of OFFICE_HOURS.filter((hour) => hour !== 'lauds' && hour !== 'vespers')) {
       expect(countMemories(id)).toBe(0);
     }
   }, 300_000);
@@ -107,9 +111,7 @@ describe('computeHour', () => {
 
   test('parenthèse dite dans le capitule de Sexte de l’Ascension ; aucune à Laudes ni à Vêpres de 2026', () => {
     const listParentheses = (hour: ComposedHour) =>
-      listItems(hour).flatMap((item) =>
-        item.kind === 'text' && item.text.includes('(') ? [item.parentheses] : [],
-      );
+      listParenthesized(listItems(hour)).map(({ parentheses }) => parentheses);
     expect(listParentheses(computeHour(parseCivilDate('2026-05-14'), 'sext', INPUT))).toEqual(['said']);
     // Un texte qui entrerait ici se relit : sa parenthèse se dit, ou c'est une rubrique (docs/office.md, 11.7).
     const found = DAYS_OF_2026.flatMap((date) =>
@@ -118,10 +120,15 @@ describe('computeHour', () => {
     expect(found).toEqual([]);
   }, 300_000);
 
-  test('Matines : une partie que personne n’a écrite se voit, sans texte inventé', () => {
-    const { office, parts } = computeHour(parseCivilDate('2026-10-07'), 'matins', INPUT);
-    expect(office.hour).toBe('matins');
-    const unwritten = parts.filter(({ isAssembled }) => !isAssembled);
-    expect(unwritten.flatMap(({ blocks }) => blocks)).toEqual([]);
-  });
+  test('parenthèses de Matines : dites, et dans les leçons seulement', () => {
+    const found = DAYS_OF_2026.flatMap((date) =>
+      listParenthesized(listItems(computeHour(date, 'matins', INPUT))),
+    );
+    // Aucune clé de la comparaison ne voit ce sens : 0 écart n'en dit rien. Relues une à une sur 2020-2050 (docs/office.md,
+    // 11.7) : des incises du texte, et les lettres des Lamentations le 15 septembre ; aucune n'est une rubrique.
+    expect(found.length).toBeGreaterThan(40);
+    expect(new Set(found.map(({ parentheses }) => parentheses))).toEqual(new Set(['said']));
+    const sections = found.flatMap(({ sources }) => sources.map(({ section }) => section));
+    expect(sections.filter((section) => !/^Lectio\d+$/u.test(section))).toEqual([]);
+  }, 300_000);
 });

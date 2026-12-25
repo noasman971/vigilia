@@ -401,6 +401,7 @@ export type {
   HourProgress,
   HourProviders,
   HourScriptBlock,
+  HourScriptCall,
   HourScriptItem,
   HourScriptPart,
   HourScriptText,
@@ -412,6 +413,14 @@ export type {
 } from './office/hour-provider.ts';
 export { HOUR_PROVIDERS, mergeHourProviders } from './office/hour-parts.ts';
 export { isLitanySaid } from './office/litany-days.ts';
+// Matines (lots L12 et L13) : plan (invitatoire, hymne, nocturnes, bénédictions), puis chaque leçon et son répons.
+export type { MatinsContext } from './office/matins/matins-context.ts';
+export { computeMatinsPlan, selectMatinsNocturns } from './office/matins/matins-plan.ts';
+export type { MatinsNocturn, MatinsNocturns, MatinsPlan } from './office/matins/matins-plan.ts';
+export { buildNocturnPsalmody } from './office/matins/providers.ts';
+export { computeMatinsLesson } from './office/matins/lessons.ts';
+export type { MatinsLesson } from './office/matins/lessons.ts';
+export { getLastLesson } from './office/matins/te-deum.ts';
 // Laudes et Vêpres (lot L10) : textes de chaque partie, sauf l'oraison et les mémoires (lot L11).
 export type { MajorHour, MajorHourContext } from './office/lauds-vespers/major-hour-context.ts';
 export { selectMajorHourPsalmody } from './office/lauds-vespers/major-hour-psalmody.ts';
