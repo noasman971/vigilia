@@ -135,6 +135,14 @@ describe('buildHourBlocks', () => {
     ]);
   });
 
+  test('au bout, l’heure suivante du même jour ; après Complies, rien', () => {
+    const vespers = list({ heading: announceHour({ ...ADDRESS, hour: 'vespers' }) });
+    expect(vespers.blocks.at(-1)).toMatchObject({ kind: 'nextHour', address: ADDRESS });
+    // Sans repère : ni nœud sur le fil, ni ligne dans « Parties ».
+    expect(vespers.marks).toBe(page.marks);
+    expect(kinds()).not.toContain('nextHour');
+  });
+
   test('chaque bloc a son identifiant, et la tête n’est d’aucune partie', () => {
     const { blocks, marks } = list({ keepsPreviousVersion: true, language: 'both' });
     expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);

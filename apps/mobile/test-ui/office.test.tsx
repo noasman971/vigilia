@@ -104,6 +104,17 @@ describe('les huit heures', () => {
     },
   );
 
+  it('au bout de la page, une touche mène à l’heure suivante du même jour ; après Complies, aucune', async () => {
+    await openApp('/office?date=2026-12-26&heure=none');
+    await press('Heure suivante : Vêpres');
+    expect(screen.getByRole('header', { name: 'Vêpres' })).toBeOnTheScreen();
+    expect(getParts()).toHaveAccessibleName(/Début/);
+    await press('Heure suivante : Complies');
+    expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
+    expect(queryDate(/^Samedi 26 décembre 2026/)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /^Heure suivante/ })).toBeNull();
+  });
+
   it('le soir, Complies se dit « maintenant », seulement au jour du téléphone', async () => {
     jest.setSystemTime(new Date(2026, 11, 23, 21));
     await openApp(COMPLINE);
