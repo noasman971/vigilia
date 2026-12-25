@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import { composeHour } from '../../../src/office/compose-hour.ts';
 import { officeSections } from '../../support/office-texts.ts';
-import { createOrationContext, readParts } from '../../support/orations.ts';
+import { createOrationContext, listSources, readParts } from '../../support/orations.ts';
 
 const LITANY = officeSections('Psalterium/Special/Preces', {
   Litania:
@@ -18,6 +18,13 @@ describe('litanies', () => {
         '$Pater fictum\n_\nV. Versus fictus.',
         '!Oratio\nv. Oratio ficta.',
       ],
+    });
+  });
+
+  test('chaque paragraphe a la section des litanies pour source (ADR 0010, 3.2, point 6)', () => {
+    const own = [['Psalterium/Special/Preces [Litania]']];
+    expect(listSources(createOrationContext({ texts: LITANY }), { title: 'Litaniæ' })).toEqual({
+      litany: [own, own, own],
     });
   });
 

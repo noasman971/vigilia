@@ -22,8 +22,8 @@ export type CommemorationScript = {
 
 /** Textes d'une mémoire. */
 export type CommemorationTexts = {
-  /** Titre, séparateur compris (`describeCommemorationTitle`). */
-  readonly title: HourScriptItem;
+  /** Ligne de titre, séparateur compris (`describeCommemorationTitle`). */
+  readonly title: readonly HourScriptItem[];
   readonly antiphon: OfficeText | HourAbsence;
   readonly versicle: OfficeText | HourAbsence;
   /** Oraison, conclusion comprise. */
@@ -31,23 +31,26 @@ export type CommemorationTexts = {
 };
 
 /**
- * Ligne de titre d'une mémoire : « !Commemoratio S. Marci Evangelistæ ». Le mot vient de la base (`Translate`).
+ * Ligne de titre d'une mémoire : « !Commemoratio S. Marci Evangelistæ ». Le mot vient de la base (`Translate`). Un titre
+ * qui manque est une absence, après ce mot.
  * @param texts Textes de l'heure.
- * @param title Titre de l'office commémoré.
+ * @param title Titre de l'office commémoré, ou son absence.
  * @param separator Ce qui les sépare : « : » pour une vigile.
  */
 export function describeCommemorationTitle(
   texts: OfficeTexts,
-  title: OfficeText,
+  title: OfficeText | HourAbsence,
   separator = '',
-): HourScriptItem {
+): readonly HourScriptItem[] {
+  const isMissing = 'kind' in title;
   const { found, file } = readOfficeWord(texts, 'Commemoratio');
-  if (found === null) return { kind: 'absence', file, section: 'Commemoratio' };
-  return {
-    kind: 'script',
-    text: `${SEPARATOR_LINE}!${found.text}${separator} ${title.text}`,
-    sources: [...found.sources, ...title.sources],
-  };
+  if (found === null) {
+    const word: HourAbsence = { kind: 'absence', file, section: 'Commemoratio' };
+    return isMissing ? [word, title] : [word];
+  }
+  const text = `${SEPARATOR_LINE}!${found.text}${separator}`;
+  if (isMissing) return [{ kind: 'script', text, sources: found.sources }, title];
+  return [{ kind: 'script', text: `${text} ${title.text}`, sources: [...found.sources, ...title.sources] }];
 }
 
 /**
@@ -77,7 +80,7 @@ export function buildCommemorationItems({
   const { rest, conclusion } = isMissing ? { rest: collect, conclusion: null } : detachConclusion(collect);
   return {
     items: [
-      title,
+      ...title,
       createScriptText(antiphon, 'Ant. '),
       createScriptText(versicle, SEPARATOR_LINE),
       createScriptText(rest, `${SEPARATOR_LINE}$Oremus\n`),

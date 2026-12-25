@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 26 règles sur 189 ; 7 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 27 règles sur 190 ; 8 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -914,6 +914,7 @@ année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés 
 | `occurrence.c2-pre-1960-octaves` | Règle des octaves d'avant 1960. Jamais notée : `c1` la couvre | `hc` l. 366-371 | — | 0 |
 | `occurrence.epiphany-octave-day-lowered` | Jour dans l'octave de l'Épiphanie (5.6) sous `Epi1-0` : nombre ramené à 2.9 | `hc` l. 470-473 | — | 0 |
 | `officestring.advent-feria-christmas-eve` | Férie de l'Avent un 24 décembre : rang 2.1 porté à 4.9, comme du 17 au 23 | `SS` l. 877-879 | — | 22 |
+| `oration.two-conclusions` | Mémoire de la Chaire de S. Pierre, qui contient S. Paul : la seconde oraison garde sa conclusion, et celle de la première se dit à la fin. Contre les n. 110 et 249 : question au propriétaire (`office.md`, 8.3). Premier jour après 2050 : 22 février 2060 | `or` l. 620-624, 644-646 | — | 0 |
 | `precedence.mass-variants` | Formulaire propre de chaque messe d'un jour (fichiers `m1` à `m3`) : Jeudi saint, Défunts, Noël | `hc` l. 1757-1760 | — | 93 |
 | `psalmody.benedicamus-alleluia` | *Benedicámus Dómino* avec « allelúja, allelúja » : Laudes et Vêpres de l'octave de Pâques, Vêpres de la veille de la Septuagésime | `hs` l. 160-179, `ho` l. 214-222 | — | 248 |
 | `psalmody.laus-tibi` | « Laus tibi, Dómine » à la place d'« Allelúja » au début des heures, des Complies de la veille de la Septuagésime au Mercredi saint | `hs` l. 64-85, `ho` l. 214-222 | — | 1891 |

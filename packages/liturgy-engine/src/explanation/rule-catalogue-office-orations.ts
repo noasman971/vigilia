@@ -107,4 +107,12 @@ export const OFFICE_ORATION_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  // Contre le n. 249 ; posé au propriétaire (docs/office.md, 8.3).
+  'oration.two-conclusions': {
+    summary: 'Mémoire à deux oraisons : la seconde garde sa conclusion, et une autre se dit à la fin.',
+    citations: [],
+    doSource: [lines('or', 'l. 620-624, 644-646')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;

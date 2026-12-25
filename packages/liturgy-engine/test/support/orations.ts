@@ -39,16 +39,41 @@ function describeBlocks({ blocks }: HourScriptPart): readonly string[] {
   );
 }
 
-/** Parties d'une section, chacune avec ses paragraphes. */
-export function readParts(
+/** Section demandée, et si des prières la précèdent. */
+type TestSection = { readonly title?: ProvidedSectionTitle; readonly hasPreces?: boolean };
+
+/** Parties que rend le fournisseur d'une section. */
+function provideParts(
   context: HourContext,
-  { title = 'Oratio', hasPreces = false }: { title?: ProvidedSectionTitle; hasPreces?: boolean } = {},
-): Readonly<Partial<Record<HourPartKey, readonly string[]>>> {
+  { title = 'Oratio', hasPreces = false }: TestSection,
+): readonly HourScriptPart[] {
   const provide = HOUR_PROVIDERS[context.office.hour]?.[title];
   if (provide === undefined) throw new Error(`Titre sans fournisseur : « ${title} ».`);
-  const { parts } = provide(context, { title, progress: { hasPreces, hasLitany: false } });
-  return Object.fromEntries(parts.map((part) => [part.key, describeBlocks(part)]));
+  return provide(context, { title, progress: { hasPreces, hasLitany: false } }).parts;
 }
+
+/** Parties d'une section, chacune avec ses paragraphes. */
+export const readParts = (
+  context: HourContext,
+  section: TestSection = {},
+): Readonly<Partial<Record<HourPartKey, readonly string[]>>> =>
+  Object.fromEntries(provideParts(context, section).map((part) => [part.key, describeBlocks(part)]));
+
+/** Sources de chaque morceau (« Sancti/07-06 [Oratio] »), par partie et par paragraphe ; `null` : une absence. */
+export const listSources = (
+  context: HourContext,
+  section: TestSection = {},
+): Readonly<Partial<Record<HourPartKey, readonly (readonly (readonly string[] | null)[])[]>>> =>
+  Object.fromEntries(
+    provideParts(context, section).map(({ key, blocks }) => [
+      key,
+      blocks.map(({ items }) =>
+        items.map((item) =>
+          item.kind === 'script' ? item.sources.map(({ file, section: name }) => `${file} [${name}]`) : null,
+        ),
+      ),
+    ]),
+  );
 
 /** Oraison seule, sans ce qui la précède. */
 export const readCollect = (given: TestHour): string =>

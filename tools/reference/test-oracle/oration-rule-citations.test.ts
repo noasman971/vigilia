@@ -63,6 +63,10 @@ const EXTRACTS: Readonly<Record<RuleId, readonly Extracts[]>> = {
     ['if ((!checksuffragium() ', '}'],
     ['sub delconclusio {', '}'],
   ],
+  'oration.two-conclusions': [
+    ['if ((!checksuffragium() ', '}'],
+    ['} elsif ($ostr =~ s/^(', '}'],
+  ],
 };
 
 /** Plages « l. 122, 232-239 », bornes comprises. */

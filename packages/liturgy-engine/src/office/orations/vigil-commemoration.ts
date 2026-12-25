@@ -11,6 +11,7 @@ import { readOfficeHeaders } from '../../calendar/office-string.ts';
 import type { HourAbsence, HourCommemoration, HourContext } from '../office-types.ts';
 import { MAJOR_SPECIAL_FILE } from '../texts/antiphon-and-versicle.ts';
 import { readFileText, type OfficeText, type OfficeTexts } from '../texts/office-texts.ts';
+import { describeOfficeTitle } from './commemorated-office.ts';
 import {
   buildCommemorationItems,
   describeCommemorationTitle,
@@ -59,16 +60,15 @@ export function readVigilCommemoration(
 ): CommemorationScript {
   const { data, conditions } = texts.reader;
   const rank = readOfficeHeaders(data, 'horas', file, conditions)?.rank ?? null;
-  const titled = readFileText(texts, file, 'Officium') ?? readFileText(texts, file, 'Rank');
-  const title: OfficeText = { text: rank?.title ?? '', sources: titled?.sources ?? [] };
-  noteOrationRule(texts, 'oration.vigil-commemoration', { title: title.text });
+  const title = describeOfficeTitle(texts, { file, overlay: null }, rank);
+  noteOrationRule(texts, 'oration.vigil-commemoration', { title: 'kind' in title ? title.file : title.text });
   const found = findCollect(texts, file, rank?.commune ?? null);
   const written = found === null ? null : splitWrittenTitle(found);
   return buildCommemorationItems({
     title:
       written === null || written.title === null
         ? describeCommemorationTitle(texts, title, ':')
-        : { kind: 'script', text: `_\n${written.title}`, sources: written.collect.sources },
+        : [{ kind: 'script', text: `_\n${written.title}`, sources: written.collect.sources }],
     antiphon: removeIntonationMark(readFerial(texts, 'Feria Ant 2')),
     versicle: readFerial(texts, 'Feria Versum 2'),
     collect:

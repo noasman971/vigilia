@@ -2,7 +2,14 @@
 import { describe, expect, test } from 'vitest';
 import { OFFICE_HOURS } from '../../../src/office/office-types.ts';
 import { officeSections } from '../../support/office-texts.ts';
-import { createOrationContext, listOrationRules, readCollect, readParts } from '../../support/orations.ts';
+import type { TestHour } from '../../support/hour-context.ts';
+import {
+  createOrationContext,
+  listOrationRules,
+  listSources,
+  readCollect,
+  readParts,
+} from '../../support/orations.ts';
 
 const COLLECT = 'Oratio ficta.\n$Per Dominum';
 
@@ -205,6 +212,39 @@ describe('nom du saint', () => {
     expect(named({ Name: 'Ficti\n' })).toBe('v. Beáti Ficti festum.');
     expect(named({ Name: 'Ant=Ficte\nOratio=Ficti\n' })).toBe('v. Beáti Ficti festum.');
     expect(named({})).toBe('v. Beáti N. festum.');
+  });
+
+  test('férie sans oraison : le [Name] du dimanche dont elle prend l’oraison, non celui de l’office', () => {
+    const texts = officeSections('Tempora/Pent04-0', { Oratio: 'v. Festum N. fictum.', Name: 'Dominicum' });
+    const office = { file: 'Tempora/Pent04-2', week: 'Pent04' } as const;
+    expect(readCollect({ office, sections: { Name: 'Feriale' }, texts })).toBe('v. Festum Dominicum fictum.');
+  });
+});
+
+describe('sources (ADR 0010, 3.2, point 6)', () => {
+  const WORD = 'Psalterium/Common/Translate [Oremus]';
+  const read = (given: TestHour, hasPreces = false) =>
+    listSources(createOrationContext(given), { hasPreces }).oration?.[0];
+
+  test('salut sans source, « Orémus » de la base, oraison ; après les prières, l’avis de DO', () => {
+    const given = { sections: { Oratio: COLLECT } };
+    expect(read(given)).toEqual([[], [WORD], ['Sancti/07-07 [Oratio]']]);
+    expect(read(given, true)).toEqual([
+      ['Psalterium/Common/Prayers [Dominus]'],
+      [WORD],
+      ['Sancti/07-07 [Oratio]'],
+    ]);
+  });
+
+  test('oraison du commun : sa section, puis le [Name] de l’office si le nom a servi', () => {
+    const readCommon = (Oratio: string) =>
+      read({
+        commune: 'Commune/C9',
+        sections: { Name: 'Ficti' },
+        texts: officeSections('Commune/C9', { Oratio }),
+      })?.[2];
+    expect(readCommon('v. Beáti N. festum.')).toEqual(['Commune/C9 [Oratio]', 'Sancti/07-07 [Name]']);
+    expect(readCommon('v. Communis.')).toEqual(['Commune/C9 [Oratio]']);
   });
 });
 

@@ -9,6 +9,7 @@ import {
   createCommemoration,
   createOrationContext,
   listOrationRules,
+  listSources,
   readParts,
 } from '../../support/orations.ts';
 
@@ -103,6 +104,56 @@ describe('forme d’une mémoire (n. 251)', () => {
     expect(readMemories([createCommemoration(FILE)], texts).blocks).toEqual([
       `_\n!Memoria ficta S. Ficti\n<${FILE} [Ant 2]>\n<${FILE} [Versum 2]>\n<${FILE} [Oratio]>`,
     ]);
+  });
+
+  test('titre absent ou vide : une absence, après « Commemoratio »', () => {
+    const memory = createCommemoration(FILE);
+    for (const Rank of [null, ';;Simplex;;1.1']) {
+      const { blocks, rules } = readMemories([memory], memorySections(FILE, { Rank }));
+      expect(blocks[0], String(Rank)).toMatch(
+        /^_\n!Memoria ficta\n<Sancti\/07-06 \[Officium\]>\nAnt\. Antiphona Laudum\.\n/u,
+      );
+      expect(rules).toContainEqual(['commemoration', FILE]);
+    }
+  });
+
+  test('« Commemoratio » absent de la base : une absence, avec celle du titre s’il manque aussi', () => {
+    const readWithoutWord = (Rank: string | null) => {
+      const context = createOrationContext({
+        office: { commemorations: [createCommemoration(FILE)] },
+        texts: memorySections(FILE, { Rank }),
+      });
+      const { texts } = context.reader;
+      const findVariants: typeof texts.findVariants = (domain, file, section, language) =>
+        section === 'Commemoratio' ? [] : texts.findVariants(domain, file, section, language);
+      const reader = { ...context.reader, texts: { ...texts, findVariants } };
+      const { commemorations } = readParts({ ...context, reader, texts: { ...context.texts, reader } });
+      return commemorations?.[0]?.split('\nAnt. ')[0];
+    };
+    const word = '<Psalterium/Common/Translate [Commemoratio]>';
+    expect(readWithoutWord('S. Ficti;;Simplex;;1.1')).toBe(word);
+    expect(readWithoutWord(null)).toBe(`${word}\n<${FILE} [Officium]>`);
+  });
+});
+
+describe('S. Pierre et S. Paul en mémoire : 22 février, dimanche d’avant le Carême (n. 110c)', () => {
+  const CHAIR = 'Sancti/02-22';
+  // Forme de la base : l'autre apôtre est dans l'oraison, chacune avec sa conclusion.
+  const chair = memorySections(CHAIR, {
+    Oratio: 'Petri.\n$Qui vivis\n_\n!Commemoratio Pauli Ap.\nv. Pauli.\n$Per Dominum',
+  });
+  const memory = createCommemoration(CHAIR, { key: '5001', rule: 'Sub unica concl' });
+
+  // Connu et voulu : le texte de DO, contre le n. 249. Question posée au propriétaire (docs/office.md, 8.3).
+  test('comme DO, deux conclusions de suite : celle de S. Paul, puis celle ôtée à S. Pierre', () => {
+    const { blocks, rules } = readMemories([memory], chair, { date: '2060-02-22' });
+    expect(blocks).toHaveLength(2);
+    expect(blocks[0]).toMatch(
+      /\n\$Oremus\nv\. Petri\.\n!Commemoratio Pauli Ap\.\nv\. Pauli\.\n\$Per Dominum$/u,
+    );
+    expect(blocks[1]).toBe('$Qui vivis\n_');
+    // L'explication ne dit pas « une seule conclusion ».
+    expect(rules.slice(-2)).toEqual([['commemoration', 'S. Ficti'], ['two-conclusions']]);
   });
 });
 
@@ -311,6 +362,27 @@ describe('où se cherche chaque texte (n. 252)', () => {
     expect(readAt(1, 'next-day')).toEqual(['!Memoria ficta Sequens', 'Ant. Antiphona sequentis.']);
     expect(readAt(3, 'day')).toEqual(['!Memoria ficta Sabbatum', 'Ant. Antiphona sabbati.']);
   });
+
+  test('31 décembre au soir : le lendemain n’a plus de semaine du mois', () => {
+    const file = 'Tempora/Epi2-0';
+    const texts = memorySections(file, { 'Ant 1': 'Antiphona Dominicæ.' });
+    const memory = createCommemoration(file, { side: 1, origin: 'next-day' });
+    const { lines } = read(memory, texts, { date: '2026-12-31', ...vespers(1) });
+    expect(lines.slice(1, 3)).toEqual(['!Memoria ficta S. Ficti', 'Ant. Antiphona Dominicæ.']);
+  });
+
+  test('le nom du saint dans l’oraison de son propre office, à toute section ; l’alléluia à tout verset', () => {
+    const paschal = officeSections(MAJOR_SPECIAL, { 'Pasch Versum 2': 'V. Versus paschalis.\nR. R.' });
+    const readOwn = (sections: Readonly<Record<string, string | null>>, week: 'Pent06' | 'Pasc2') =>
+      read(createCommemoration(FILE), [...paschal, ...memorySections(FILE, { Name: 'Ficti', ...sections })], {
+        office: { week },
+      }).lines;
+    expect(readOwn({ Oratio: 'Beáti N. festum.' }, 'Pent06').at(-1)).toBe('v. Beáti Ficti festum.');
+    const bySide = { Oratio: null, 'Oratio 2': 'Beáti N. Laudes.' };
+    expect(readOwn(bySide, 'Pent06').at(-1)).toBe('v. Beáti Ficti Laudes.');
+    expect(readOwn({}, 'Pasc2')).toContain('V. Versus Laudum, allelúja.');
+    expect(readOwn({ 'Versum 2': null }, 'Pasc2')).toContain('V. Versus paschalis, allelúja.');
+  });
 });
 
 describe('mémoire écrite dans un office', () => {
@@ -417,6 +489,14 @@ describe('mémoire d’une vigile (n. 252)', () => {
     expect(blocks[0]).toMatch(/\$Oremus\nv\. Vigilia\.$/u);
   });
 
+  test('titre absent : une absence, après les deux points', () => {
+    const { blocks, rules } = read({ Oratio: 'Vigilia.' });
+    expect(blocks[0]).toMatch(
+      /^_\n!Memoria ficta:\n<Sancti\/06-28 \[Officium\]>\nAnt\. Antiphona feriæ\.\n/u,
+    );
+    expect(rules).toContainEqual(['vigil-commemoration', VIGIL]);
+  });
+
   test('sans oraison : celle du commun des vigiles des apôtres, avec le nom ; sinon une absence', () => {
     const common = officeSections('Commune/C1v', { Oratio: 'Vigilia N. apostoli.' });
     const sections = { Rank: 'In Vigilia ficta;;Simplex;;1.5;;ex C1v', Name: 'Ficti' };
@@ -424,5 +504,94 @@ describe('mémoire d’une vigile (n. 252)', () => {
     const without = { ...sections, Rank: 'In Vigilia ficta;;Simplex;;1.5' };
     expect(read(without, common).blocks[0]).toMatch(/<Sancti\/06-28 \[Oratio\]>$/u);
     expect(read(sections).blocks[0]).toMatch(/<Sancti\/06-28 \[Oratio\]>$/u);
+  });
+});
+
+describe('sources (ADR 0010, 3.2, point 6)', () => {
+  const WORD = 'Psalterium/Common/Translate [Commemoratio]';
+  /** Sources de chaque morceau : une liste par mémoire, puis celle de la conclusion. */
+  const read = (memory: HourCommemoration, texts: readonly TestHeader[], given: TestHour = {}) => {
+    const office = { ...given.office, commemorations: [memory] };
+    return listSources(createOrationContext({ ...given, office, texts })).commemorations;
+  };
+  const own = (section: string) => [`${FILE} [${section}]`];
+
+  test('titre, antienne, verset, oraison ; la conclusion garde la source de son oraison', () => {
+    expect(read(createCommemoration(FILE), memorySections(FILE))).toEqual([
+      [[WORD, ...own('Rank')], own('Ant 2'), own('Versum 2'), own('Oratio')],
+      [own('Oratio')],
+    ]);
+  });
+
+  test('titre lu dans [Officium] quand l’office en a un ; titre absent : le mot seul', () => {
+    const readTitle = (sections: Readonly<Record<string, string | null>>) =>
+      read(createCommemoration(FILE), memorySections(FILE, sections))?.[0]?.slice(0, 2);
+    expect(readTitle({ Officium: 'S. Alteri' })?.[0]).toEqual([WORD, ...own('Officium')]);
+    expect(readTitle({ Rank: null })).toEqual([[WORD], null]);
+  });
+
+  test('dimanche d’août à novembre : la semaine et le mois ajoutés au titre ont leurs sources', () => {
+    const file = 'Tempora/Pent12-0';
+    const comment = 'Psalterium/Comment';
+    const texts = [
+      ...memorySections(file, { Rank: 'Dominica ficta;;Semiduplex;;5', 'Ant 1': 'A.', 'Versum 1': 'V. V.' }),
+      ...officeSections(comment, { Hebdomadae: 'I.\nII.\nIII.\nIV.\nV.', Menses: 'Mensis\nAlter\nTertius' }),
+    ];
+    // Samedi 14 août 2027 au soir : le dimanche 15, troisième semaine d'août.
+    const given = { date: '2027-08-14', office: { hour: 'vespers', side: 1, dayOfWeek: 6 } } as const;
+    const memory = createCommemoration(file, { side: 1, origin: 'next-day' });
+    const readTitle = (added: readonly TestHeader[] = []) => {
+      const all = [...texts, ...added];
+      const line = readMemories([memory], all, given).blocks[0]?.split('\n')[1];
+      return [line, read(memory, all, given)?.[0]?.[0]];
+    };
+    expect(readTitle()).toEqual([
+      '!Memoria ficta Dominica ficta III. Mensis',
+      [WORD, `${file} [Rank]`, `${comment} [Hebdomadae]`, `${comment} [Menses]`],
+    ]);
+    // La semaine du mois a son propre titre (Quatre-Temps de septembre) : rien n'y est ajouté.
+    const titled = officeSections('Tempora/083-0', { Rank: 'Propria;;Feria major;;4.9' });
+    expect(readTitle(titled)).toEqual(['!Memoria ficta Propria', [WORD, 'Tempora/083-0 [Rank]']]);
+  });
+
+  test('commun : sa section, puis le [Name] de l’office où le nom a servi ; « allelúja » ajouté', () => {
+    const texts = [
+      ...memorySections(FILE, {
+        ...{ Rank: 'S. Ficti;;Simplex;;1.1;;ex C9', Name: 'Ficti' },
+        ...{ 'Ant 2': null, 'Versum 2': null, Oratio: null },
+      }),
+      ...officeSections('Commune/C9', {
+        'Ant 2': 'A. N.',
+        'Versum 2': 'V. V.\nR. R.',
+        Oratio: 'O. N. festum.',
+      }),
+    ];
+    const alleluia = 'Psalterium/Common/Prayers [Alleluia]';
+    const [items] = read(createCommemoration(FILE), texts, { office: { week: 'Pasc2' } }) ?? [];
+    expect(items?.slice(1)).toEqual([
+      ['Commune/C9 [Ant 2]', ...own('Name'), alleluia],
+      ['Commune/C9 [Versum 2]', alleluia],
+      ['Commune/C9 [Oratio]', ...own('Name')],
+    ]);
+  });
+
+  test('mémoire écrite dans un office : la section qui l’écrit, pour elle et pour sa conclusion', () => {
+    const host = 'Tempora/Quad5-5Feria';
+    const texts = officeSections(host, { 'Commemoratio 2': '!Titulus fictus\nv. Oratio.\n$Per Dominum' });
+    const memory = createCommemoration(host, { origin: 'embedded', key: '9901' });
+    const written = [`${host} [Commemoratio 2]`];
+    expect(read(memory, texts, { office: { file: host } })).toEqual([[written], [written]]);
+  });
+
+  test('vigile : titre de l’office ou de l’oraison, psautier, oraison', () => {
+    const vigil = createCommemoration(FILE, { origin: 'vigil' });
+    const ferial = officeSections(MAJOR_SPECIAL, { 'Feria Ant 2': 'A.', 'Feria Versum 2': 'V. V.\nR. R.' });
+    const psalter = [[`${MAJOR_SPECIAL} [Feria Ant 2]`], [`${MAJOR_SPECIAL} [Feria Versum 2]`]];
+    const readVigil = (Oratio: string) => read(vigil, [...ferial, ...memorySections(FILE, { Oratio })]);
+    expect(readVigil('Vigilia.\n$Per Dominum')).toEqual([
+      [[WORD, ...own('Rank')], ...psalter, own('Oratio')],
+      [own('Oratio')],
+    ]);
+    expect(readVigil('!Titulus fictus\nVigilia.')?.[0]?.[0]).toEqual(own('Oratio'));
   });
 });

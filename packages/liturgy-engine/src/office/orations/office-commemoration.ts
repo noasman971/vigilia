@@ -13,7 +13,6 @@
  * `Sancti/01-12t` ; l. 765 et 800-803) et du samedi de la Vierge avant une fête du commun des vierges (l. 703, 720).
  * Aucun de ces offices n'est dit en 1960 un jour où la branche joue (2020-2050, oracle des heures).
  */
-import type { HourScriptItem } from '../hour-provider.ts';
 import { readOfficeRule } from '../office-rule.ts';
 import type { HourAbsence, HourCommemoration, HourContext } from '../office-types.ts';
 import { openOfficeFile } from '../../text/text-resolution.ts';
@@ -153,10 +152,10 @@ export function readOfficeCommemoration(
   const opened = openCommemoration(texts, commemoration);
   const { text, namedFile } = findCollect(texts, commemoration, opened);
   const reading = { texts, commemoration, opened, namedFile };
-  const title: HourScriptItem = describeCommemorationTitle(texts, opened.title);
-  noteOrationRule(texts, 'oration.commemoration', { title: opened.title.text });
+  const { title } = opened;
+  noteOrationRule(texts, 'oration.commemoration', { title: 'kind' in title ? title.file : title.text });
   return buildCommemorationItems({
-    title,
+    title: describeCommemorationTitle(texts, title),
     antiphon: readAntiphon(reading),
     versicle: readVersicle(reading),
     collect:

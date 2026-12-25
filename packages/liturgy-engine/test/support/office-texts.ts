@@ -57,10 +57,15 @@ export function createTestOfficeTexts(
   day: Partial<OfficeTextDay> = {},
   decisions: DecisionContext = createDecisionContext(),
 ): OfficeTexts {
+  // Noms des semaines et des mois : lus par le calendrier et par les textes, comme dans la base.
+  const comment = headers.filter(({ file }) => file === 'Psalterium/Comment');
   return createOfficeTexts(
     { ...TEST_OFFICE_DAY, ...day },
     {
-      data: createTestCalendarData({ headers }),
+      data: createTestCalendarData({
+        headers,
+        comment: Object.fromEntries(comment.map(({ section, text }) => [section, text])),
+      }),
       texts: createTestTextLookup(headers),
       decisions,
     },
