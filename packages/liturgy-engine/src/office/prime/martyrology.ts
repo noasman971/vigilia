@@ -26,7 +26,6 @@ import { computeDayOfWeek, type CivilDate } from '../../dates/civil-date.ts';
 import { computeSanctoralKey, LEAP_DAY_SANCTORAL_KEY } from '../../dates/sanctoral-day.ts';
 import { readMinorHourSection } from '../minor-hours/minor-hour-texts.ts';
 import { createScriptText, type ScriptItem } from '../minor-hours/script-parts.ts';
-import type { HourAbsence } from '../office-types.ts';
 import { OFFICE_PRAYERS_FILE } from '../prayers/prayer-texts.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
 import { computeMoonDay } from './moon.ts';
@@ -104,18 +103,12 @@ function readEntries({ texts }: PrimeContext, file: FileId): OfficeText | null {
   return found === null || text === '' ? null : { ...found, text };
 }
 
-/** Morceau du martyrologe : dit en entier, parenthèses comprises. */
-function createSaidText(found: OfficeText | HourAbsence): ScriptItem {
-  const item = createScriptText(found);
-  return item.kind === 'script' ? { ...item, parentheses: 'said' } : item;
-}
-
 /** Date du jour annoncé, sa lune et l'année. DO laisse une ligne vide après elles (l. 187, 817). */
 function readHeading(context: PrimeContext, file: FileId, announcedDay: CivilDate): ScriptItem {
   const title = readMinorHourSection(context, 'Titulus', file);
   if ('kind' in title) return title;
   notePrimeRule(context, 'prime.martyrology-moon');
-  return createSaidText({ ...title, text: `v. ${title.text} ${describeMoon(announcedDay)}\n` });
+  return createScriptText({ ...title, text: `v. ${title.text} ${describeMoon(announcedDay)}\n` });
 }
 
 /**
@@ -135,7 +128,7 @@ export function readMartyrology(context: PrimeContext): readonly ScriptItem[] {
   const announcement = entries === null ? null : readMovableAnnouncement(context);
   return [
     readHeading(context, file, announcedDay),
-    ...[announcement, entries].filter((text) => text !== null).map(createSaidText),
-    createSaidText(readMinorHourSection(context, 'Conclmart', OFFICE_PRAYERS_FILE)),
+    ...[announcement, entries].filter((text) => text !== null).map((text) => createScriptText(text)),
+    createScriptText(readMinorHourSection(context, 'Conclmart', OFFICE_PRAYERS_FILE)),
   ];
 }

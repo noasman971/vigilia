@@ -157,6 +157,18 @@ describe('table des petites heures', () => {
     expect(parts.map(({ key }) => key)).toEqual(['chapter', 'versicle']);
   });
 
+  test('parenthèses d’un texte et d’une antienne : dites, jamais une rubrique', () => {
+    const chapter = createScriptText({ text: 'v. Quam ficta (inquit) dicta.', sources: [] });
+    const [opening, , closing] = buildPsalmodyScript({
+      antiphon: say('Ficta * (ait Fictus) dicta.'),
+      psalms: [wholePsalm(4)],
+      psalmSources: [],
+    });
+    expect([chapter, opening, closing]).toMatchObject(
+      Array.from({ length: 3 }, () => ({ parentheses: 'said' })),
+    );
+  });
+
   test('une absence passe sans la ligne qui la précède', () => {
     const absence = { kind: 'absence', file: 'Fictus', section: 'Versum' } as const;
     expect(createScriptText(absence, '_\n')).toEqual(absence);

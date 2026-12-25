@@ -812,9 +812,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   3. **les éloges** du lendemain, « r. » en tête de chacun ;
   4. « Et álibi… », puis « Pretiósa », que l'assembleur ajoute ; pas aux défunts.
 
-  Ses parenthèses se prient (« (ut sanctus Gregórius Papa scribit) ») : chaque morceau est rendu avec
-  `parentheses: 'said'`. Ses rubriques s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). La comparaison
-  avec DO ne voit pas ce champ ; `providers.test.ts` le garde.
+  Ses parenthèses se prient (« (ut sanctus Gregórius Papa scribit) »), comme celles de tout texte de l'office (11.7).
 - **Lune** (l. 701-788) : du nombre d'or et de l'épacte grégorienne, une lettre ; de la lettre et du jour de l'année, le
   jour de la table imprimée. DO a les lettres de 1582 à 2299 et les calcule ensuite ; le moteur les calcule toujours.
 - **Année bissextile** : le 24 février est redoublé. Le 23, le fichier `02-29`, que 1960 vide, ne donne que la date ; du 24
@@ -1049,6 +1047,15 @@ Une étiquette est celle de `Psalterium/Common/Translate` (« Antiphona finalis 
 Complies, la leçon de Complies, « Pretiósa », la conclusion. Le reste vient d'un **fournisseur**, une fonction par heure
 et par titre (`hour-provider.ts` : contrat et exemple ; `hour-parts.ts` : qui fournit quoi). Une section sans
 fournisseur rend ses parties « pas assemblées » (`HourPart.isAssembled`) : ni un texte, ni une omission.
+
+**Parenthèses.** Dans un texte de l'office (antienne, capitule, hymne, répons, verset, leçon, martyrologe), elles se
+disent : chaque morceau est rendu avec `parentheses: 'said'` (`createScriptText`, `listAntiphonItems`). Ses rubriques
+s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). Dans une prière commune et dans les lignes du gabarit,
+« (…) » reste une rubrique. Relevé sur la base, 2020-2050 : aucune parenthèse à Laudes ni à Vêpres, hors des psaumes
+(numéros de verset, « (20) ») ; au capitule de Sexte de l'Ascension, dit 125 fois avec les féries qui le reprennent, « quam
+audístis (inquit) per os meum », que le moteur rendait en rubrique jusqu'à la réunion de L10 et L14. La comparaison avec DO
+ne voit pas ce champ : 0 écart n'y prouve rien. Gardé par les tests `providers.test.ts` et, sur la base, par
+`compute-hour.test.ts`.
 
 **Rien ne manque sans trace.** Un fournisseur qui ne rend aucune partie, ou qui rend une ligne de titre (« #… »), arrête le
 calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien sous lui, sont des omissions de raison

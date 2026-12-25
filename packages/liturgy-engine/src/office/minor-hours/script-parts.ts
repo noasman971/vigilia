@@ -15,17 +15,18 @@ import type { OfficeText } from '../texts/office-texts.ts';
 export type ScriptItem = HourScriptText | HourAbsence;
 
 /**
- * Morceau du script : un texte, précédé au besoin d'une ligne, ou son absence.
+ * Morceau du script : un texte, précédé au besoin d'une ligne, ou son absence. Ses parenthèses se disent : « quam audístis
+ * (inquit) per os meum », capitule de Sexte à l'Ascension. Les rubriques d'un texte de l'office s'écrivent « /:…:/ ».
  * @param found Texte lu, ou son absence.
  * @param before Ligne mise avant le texte (« _ »), saut de ligne compris.
  */
 export function createScriptText(found: OfficeText | HourAbsence, before = ''): ScriptItem {
   if ('kind' in found) return found;
-  return { kind: 'script', text: `${before}${found.text}`, sources: found.sources };
+  return { kind: 'script', text: `${before}${found.text}`, parentheses: 'said', sources: found.sources };
 }
 
 /**
- * Antienne : « Ant. … » ; rien si elle ne se dit pas.
+ * Antienne : « Ant. … » ; rien si elle ne se dit pas. Ses parenthèses se disent (« (ait ad Maríam Símeon) »).
  * @param antiphon Antienne.
  * @param format Texte de la ligne, d'après celui de l'antienne.
  */
@@ -35,7 +36,8 @@ export function listAntiphonItems(
 ): readonly ScriptItem[] {
   if (antiphon.kind === 'none') return [];
   if (antiphon.kind === 'absence') return [antiphon];
-  return [{ kind: 'script', text: `Ant. ${format(antiphon.text)}`, sources: antiphon.sources }];
+  const text = `Ant. ${format(antiphon.text)}`;
+  return [{ kind: 'script', text, parentheses: 'said', sources: antiphon.sources }];
 }
 
 const formatVerse = ({ verse, letter }: PsalmVerseReference): string =>

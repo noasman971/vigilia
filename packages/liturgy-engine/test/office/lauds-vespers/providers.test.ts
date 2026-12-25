@@ -166,6 +166,28 @@ describe('table de Laudes et de Vêpres', () => {
     });
   });
 
+  // Aucun texte de la base n'en a à ces heures de 2020 à 2050 (docs/office.md, 11.7) : textes fictifs.
+  test.each(['lauds', 'vespers'] as const)('parenthèses : dites, jamais une rubrique (%s)', (hour) => {
+    const withParentheses = headers.map((header) => ({
+      ...header,
+      text: header.text.replace(/\.$/gmu, ' (inquit).'),
+    }));
+    const context = createContext(hour, { headers: withParentheses });
+    const said = Object.values(LAUDS_VESPERS_PROVIDERS[hour])
+      .flatMap((provide) => provide(context).parts)
+      .flatMap(({ key, blocks }) => blocks.flatMap(({ items }) => items.map((item) => ({ key, item }))))
+      .flatMap(({ key, item }) =>
+        item.kind === 'script' && item.text.includes('(inquit)') ? [[key, item.parentheses]] : [],
+      );
+    expect(said).toEqual([
+      ['chapter', 'said'],
+      ['hymn', 'said'],
+      ['versicle', 'said'],
+      ['gospel-canticle', 'said'],
+      ['gospel-canticle', 'said'],
+    ]);
+  });
+
   test('tableau des psaumes absent : une absence', () => {
     const context = createTestMajorHour();
     const missing = { ...context, office: { ...context.office, dayOfWeek: 9 as 0 } };
