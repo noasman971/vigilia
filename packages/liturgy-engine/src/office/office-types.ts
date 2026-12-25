@@ -606,7 +606,7 @@ export type HourPart = {
   /**
    * Faux : aucun fournisseur ne compose cette partie, ou un de ses morceaux (`HourScriptCall` : une leçon de Matines). Ni
    * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout dans l'office du jour
-   * depuis la réunion des huit heures ; à ôter quand l'office des défunts et le Petit Office le seront aussi (L15, L16).
+   * depuis la réunion des huit heures ; à ôter quand le Petit Office le sera aussi (L16).
    */
   readonly isAssembled: boolean;
 };
