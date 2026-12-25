@@ -125,7 +125,9 @@ describe('ce qui ne s’ouvre pas', () => {
   });
 
   test('un autre format, annoncé ou scellé', async () => {
-    await expect(open(await seal(NEUTRAL), BOX_FORMAT + 1)).rejects.toMatchObject({ code: 'BOX_FORMAT' });
+    // D'une version plus récente de l'app : rien n'est abîmé.
+    await expect(open(await seal(NEUTRAL), BOX_FORMAT + 1)).rejects.toMatchObject({ code: 'NEWER_FORMAT' });
+    await expect(open(await seal(NEUTRAL), BOX_FORMAT - 1)).rejects.toMatchObject({ code: 'BOX_FORMAT' });
     const clear = new Uint8Array(PAGE).fill(0x20);
     const sealWith = (bound: string) => nodeCipher.seal(clear, key, Buffer.from(bound));
     // Témoin : la donnée liée est bien celle-ci.
@@ -145,6 +147,30 @@ describe('le chiffre du téléphone', () => {
     expect(new Set(starts).size).toBe(3);
     const texts = boxes.map((box) => Buffer.from(box.slice(NONCE_BYTES)).toString('hex'));
     expect(new Set(texts).size).toBe(3);
+  });
+
+  test('le clair ne reste pas en mémoire : chaque tableau échangé avec le chiffre finit à zéro', async () => {
+    const seen: Uint8Array[] = [];
+    const keep = (bytes: Uint8Array) => {
+      // Témoin : le clair y était.
+      expect(Buffer.from(bytes).toString()).toContain('phrase neutre');
+      seen.push(bytes);
+      return bytes;
+    };
+    const spied: VaultCipher = {
+      ...nodeCipher,
+      seal: (clear, ...others) => nodeCipher.seal(keep(clear), ...others),
+      open: async (...args) => keep(await nodeCipher.open(...args)),
+    };
+    const box = await seal(NEUTRAL, spied);
+    expect((await open(box, BOX_FORMAT, spied)).trimEnd()).toBe(NEUTRAL);
+    // Un scellé raté, à l'écriture puis à la relecture.
+    await findCode(seal(NEUTRAL, { ...spied, open: () => Promise.reject(phoneError()) }));
+    await findCode(
+      seal(NEUTRAL, { ...spied, open: async (...args) => (await spied.open(...args)).fill(7, 40) }),
+    );
+    expect(seen).toHaveLength(6);
+    for (const bytes of seen) expect(bytes.every((byte) => byte === 0)).toBe(true);
   });
 
   test('une panne ne passe pas pour un bloc abîmé', async () => {

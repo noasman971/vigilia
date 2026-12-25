@@ -1,7 +1,12 @@
 // Entrée de la clé et trousseau : lus ensemble ou pas du tout, avec la bonne classe d'accès, et relus avant d'y croire.
 import { randomBytes } from 'node:crypto';
 import { describe, expect, test, vi } from 'vitest';
-import { parseKeyEntry, serializeKeyEntry, type KeyEntry } from '../../src/confession/key-entry.ts';
+import {
+  parseKeyEntry,
+  peekKeyEntry,
+  serializeKeyEntry,
+  type KeyEntry,
+} from '../../src/confession/key-entry.ts';
 import { createSecureStoreKeeper } from '../../src/confession/secure-store-keeper.ts';
 import { findVaultProtection } from '../../src/confession/vault-port.ts';
 import { createFakeSecureStore } from './fake-phone.ts';
@@ -30,7 +35,9 @@ describe('entrée', () => {
     ['un texte qui n’est pas du JSON', 'x'],
     ['un JSON coupé', serializeKeyEntry(ENTRY).slice(0, -1)],
     ['rien', 'null'],
-    ['un autre format', JSON.stringify({ ...stored, format: 2 })],
+    ['un format qui n’a jamais existé', JSON.stringify({ ...stored, format: 0 })],
+    ['aucun format', JSON.stringify({ ...stored, format: undefined })],
+    ['un format d’une autre forme', JSON.stringify({ ...stored, format: '2' })],
     ['une clé trop courte', JSON.stringify({ ...stored, key: btoa('x'.repeat(16)) })],
     ['une clé trop longue', JSON.stringify({ ...stored, key: btoa('x'.repeat(33)) })],
     ['une clé qui n’est pas en base64', JSON.stringify({ ...stored, key: '*'.repeat(44) })],
@@ -47,6 +54,28 @@ describe('entrée', () => {
     }
     expect(caught).toMatchObject({ code: 'KEY_FORM', message: 'KEY_FORM' });
     expect(caught).not.toHaveProperty('cause');
+  });
+
+  test('écrite par une version plus récente : elle n’est pas dite abîmée, même si le reste a changé', () => {
+    for (const text of [JSON.stringify({ ...stored, format: 2 }), '{"format":2}']) {
+      expect(() => parseKeyEntry(text)).toThrow(expect.objectContaining({ code: 'NEWER_FORMAT' }));
+    }
+  });
+
+  test('la clé décodée ne reste pas en mémoire : entrée seulement regardée, ou refusée', () => {
+    const decode = vi.spyOn(Uint8Array, 'from');
+    let wasKeyThere = false;
+    const look = ({ key, isLockOn }: KeyEntry) => {
+      wasKeyThere = key.some((byte) => byte !== 0);
+      return isLockOn;
+    };
+    expect(peekKeyEntry(serializeKeyEntry(ENTRY), look)).toBe(true);
+    expect(wasKeyThere).toBe(true);
+    expect(() => parseKeyEntry(JSON.stringify({ ...stored, isLockOn: 'false' }))).toThrow();
+    const keys = decode.mock.results.map(({ value }) => value as Uint8Array);
+    decode.mockRestore();
+    expect(keys).toHaveLength(2);
+    for (const key of keys) expect(key).toEqual(new Uint8Array(32));
   });
 });
 

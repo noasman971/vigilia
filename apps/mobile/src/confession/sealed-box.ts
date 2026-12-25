@@ -12,7 +12,7 @@ export const BOX_FORMAT = 1;
 export const KEY_BYTES = 32;
 export const NONCE_BYTES = 12;
 export const TAG_BYTES = 16;
-/** La taille du fichier ne dit ce qu'on a écrit qu'à ce pas près. */
+/** La taille du bloc ne dit ce qu'on a écrit qu'à ce pas près ; celle du fichier aussi (`auto_vacuum`, vault-base.ts). */
 const PAGE_BYTES = 4_096;
 const SPACE = 0x20;
 
@@ -25,6 +25,14 @@ export type VaultCipher = {
   /** Se rejette si la marque ne convient pas : autre clé, autre donnée liée, ou un octet changé. */
   open(box: Uint8Array, key: Uint8Array, boundData: Uint8Array): Promise<Uint8Array>;
 };
+
+/**
+ * À appeler avant de juger la clé ou le bloc.
+ * @throws {VaultFault} `NEWER_FORMAT` : une version plus récente de l'app l'a écrit. `BOX_FORMAT` : aucune ne l'a fait.
+ */
+export function checkBoxFormat(format: number): void {
+  if (format !== BOX_FORMAT) throw new VaultFault(format > BOX_FORMAT ? 'NEWER_FORMAT' : 'BOX_FORMAT');
+}
 
 /** Donnée liée : un bloc d'un autre usage ou d'un autre format ne s'ouvre pas. */
 const bindFormat = (format: number): Uint8Array => new TextEncoder().encode(`vigilia-vault/${format}`);
@@ -39,19 +47,27 @@ function padToPages(json: string): Uint8Array {
   const pages = Math.max(1, Math.ceil(bytes.length / PAGE_BYTES));
   const padded = new Uint8Array(pages * PAGE_BYTES).fill(SPACE);
   padded.set(bytes);
+  bytes.fill(0);
   return padded;
 }
 
 /** Scelle, puis rouvre : ce bloc va remplacer le seul qui existe. */
 async function sealBytes(cipher: VaultCipher, key: Uint8Array, clear: Uint8Array): Promise<Uint8Array> {
   const boundData = bindFormat(BOX_FORMAT);
-  const box = await cipher.seal(clear, key, boundData);
-  if (!areSameBytes(await cipher.open(box, key, boundData), clear)) throw new VaultFault('CIPHER');
-  return box;
+  try {
+    const box = await cipher.seal(clear, key, boundData);
+    const reopened = await cipher.open(box, key, boundData);
+    const isSame = areSameBytes(reopened, clear);
+    reopened.fill(0);
+    if (!isSame) throw new VaultFault('CIPHER');
+    return box;
+  } finally {
+    clear.fill(0);
+  }
 }
 
 /**
- * Scelle un texte JSON.
+ * Scelle un texte JSON. Ses octets en clair sont mis à zéro ensuite ; le texte lui-même ne peut qu'être abandonné.
  * @throws {VaultFault} `TOO_LARGE` au-delà de 64 Ko, `CIPHER` si le téléphone n'a pas pu.
  */
 export const sealText = (cipher: VaultCipher, key: Uint8Array, json: string): Promise<Uint8Array> =>
@@ -70,7 +86,8 @@ const isCipherWorking = (cipher: VaultCipher, key: Uint8Array): Promise<boolean>
  * Le téléphone dit d'une même voix « la marque ne convient pas » et « je n'ai pas pu ». Or seul le premier propose
  * d'effacer. En cas d'échec, on lui fait donc sceller et rouvrir une page vide. S'il y arrive, et refuse encore ce bloc, c'est
  * le bloc.
- * @throws {VaultFault} `BOX_FORMAT` ou `BOX_REFUSED` : ce bloc ne s'ouvrira pas. `CIPHER` : panne du téléphone.
+ * @throws {VaultFault} `BOX_FORMAT` ou `BOX_REFUSED` : ce bloc ne s'ouvrira pas. `NEWER_FORMAT` : pas avec cette version de
+ * l'app. `CIPHER` : panne du téléphone.
  */
 export async function openBox(
   cipher: VaultCipher,
@@ -78,7 +95,7 @@ export async function openBox(
   format: number,
   box: Uint8Array,
 ): Promise<string> {
-  if (format !== BOX_FORMAT) throw new VaultFault('BOX_FORMAT');
+  checkBoxFormat(format);
   const open = () => cipher.open(box, key, bindFormat(format));
   let clear: Uint8Array;
   try {
@@ -87,5 +104,7 @@ export async function openBox(
     if (!(await isCipherWorking(cipher, key))) throw new VaultFault('CIPHER');
     clear = await orFault('BOX_REFUSED', open);
   }
-  return new TextDecoder().decode(clear);
+  const json = new TextDecoder().decode(clear);
+  clear.fill(0);
+  return json;
 }

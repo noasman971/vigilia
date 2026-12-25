@@ -33,7 +33,10 @@ function readKey(stored: unknown): Uint8Array | null {
   }
 }
 
-/** @throws {VaultFault} `KEY_FORM` si un champ manque ou ne convient pas. */
+/**
+ * @throws {VaultFault} `KEY_FORM` si un champ manque ou ne convient pas. `NEWER_FORMAT` si une version plus récente de l'app
+ * l'a écrite.
+ */
 export function parseKeyEntry(text: string): KeyEntry {
   let stored: unknown;
   try {
@@ -41,11 +44,24 @@ export function parseKeyEntry(text: string): KeyEntry {
   } catch {
     throw new VaultFault('KEY_FORM');
   }
-  const entry = isRecord(stored) && stored.format === FORMAT ? stored : {};
+  const fields = isRecord(stored) ? stored : {};
+  if (typeof fields.format === 'number' && fields.format > FORMAT) throw new VaultFault('NEWER_FORMAT');
+  const entry = fields.format === FORMAT ? fields : {};
   const key = readKey(entry.key);
   const inBackups = TRACES.find((trace) => trace === entry.inBackups);
   if (key === null || typeof entry.isLockOn !== 'boolean' || inBackups === undefined) {
+    key?.fill(0);
     throw new VaultFault('KEY_FORM');
   }
   return { key, isLockOn: entry.isLockOn, inBackups };
+}
+
+/** Lit l'entrée sans garder sa clé : ses octets sont mis à zéro après `look`, qui ne doit pas les rendre. */
+export function peekKeyEntry<T>(text: string, look: (entry: KeyEntry) => T): T {
+  const entry = parseKeyEntry(text);
+  try {
+    return look(entry);
+  } finally {
+    entry.key.fill(0);
+  }
 }
