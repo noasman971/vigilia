@@ -57,11 +57,11 @@ export function joinsSecondLesson(context: MatinsContext): boolean {
   return type === 'sunday' || type === 'saint' || /C10/.test(context.texts.day.commune?.file ?? '');
 }
 
-/** Vie du saint faite de l'ancien IIe nocturne : une leçon qui s'ouvre par une référence n'en est pas la suite. */
-function joinSecondNocturn(texts: readonly (OfficeText | null)[]): OfficeText | null {
+/** Leçons de l'ancien IIe nocturne qui font la vie du saint : celle qui s'ouvre par une référence n'en est pas la suite. */
+function listSecondNocturn(texts: readonly (OfficeText | null)[]): readonly (OfficeText | null)[] {
   const [first = null, ...others] = texts;
   const end = others.findIndex((text) => !isSaid(text) || text.text.startsWith('!'));
-  return joinTexts([first, ...(end === -1 ? others : others.slice(0, end))]);
+  return [first, ...(end === -1 ? others : others.slice(0, end))];
 }
 
 /** 25 janvier : question `conversionOfSaintPaulLesson`. DO garde la suite du récit des Actes. */
@@ -72,7 +72,8 @@ function decideConversionOfPaul(context: MatinsContext, found: OfficeText | null
     'conversionOfSaintPaulLesson',
     {
       do: () => found,
-      'former-second-nocturn': () => joinSecondNocturn(['Lectio4', 'Lectio5', 'Lectio6'].map(former)),
+      'former-second-nocturn': () =>
+        joinTexts(listSecondNocturn(['Lectio4', 'Lectio5', 'Lectio6'].map(former))),
     },
     decisions,
     (text) => text?.text.split('\n')[0] ?? 'absente',
@@ -93,10 +94,11 @@ function readSaintLesson(context: MatinsContext, source: LessonSource): OfficeTe
     return abridged;
   }
   const { lessons, rest } = source;
-  const joined = joinSecondNocturn([lessons('Lectio4'), rest('Lectio5'), rest('Lectio6')]);
+  const parts = listSecondNocturn([lessons('Lectio4'), rest('Lectio5'), rest('Lectio6')]);
+  const joined = joinTexts(parts);
   if (context.office.file === CONVERSION_OF_PAUL_FILE) return decideConversionOfPaul(context, joined);
   noteLessonSource(context, SAINT_LESSON, source);
-  noteMatinsRule(context, 'matins.second-nocturn-joined');
+  if (parts.length > 1) noteMatinsRule(context, 'matins.second-nocturn-joined');
   return joined;
 }
 

@@ -36,7 +36,7 @@ function read(
 ) {
   const context = createTestMatins(input);
   const book = open(context);
-  const found = readResponsory(context, lesson, { lessons: book, rest: book, ruleId });
+  const found = readResponsory(context, lesson, { lessons: book, rest: book, ruleId, commonFile: null });
   return { lines: showText(found).split('\n'), rules: listRules(context), found };
 }
 const written = (file: string, sections: Readonly<Record<string, string>>) => officeSections(file, sections);

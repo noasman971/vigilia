@@ -12,7 +12,7 @@ import type { FileId } from '@vigilia/content-schema';
 import { isOfficeOfTime } from '../minor-hours/minor-hour-context.ts';
 import type { HourAbsence } from '../office-types.ts';
 import { readFileText, readOfficeText, type OfficeText, type OfficeTexts } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import { describeProperPlace, findProperText } from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import {
   isPaschaltideAfterOctave,
@@ -172,9 +172,11 @@ function readPsalterTable(context: MatinsContext): MatinsPsalmTable | HourAbsenc
 }
 
 /** Liste de l'office, ou de son commun « ex ». */
-function findProperTable({ texts }: MatinsContext): MatinsPsalmTable | null {
+function findProperTable(context: MatinsContext): MatinsPsalmTable | null {
+  const { texts } = context;
   const found = findProperText(texts, OWN_LIST, { followsVide: false });
   if (found === null) return null;
+  noteMatinsRule(context, 'matins.psalms-of-office', { source: describeProperPlace(found) });
   const nocturns = groupNocturns(parseList(found), (nocturn) => {
     const section = `Nocturn ${nocturn} Versum`;
     const versicle = findProperText(texts, section, { followsVide: true });
@@ -218,8 +220,5 @@ export function replaceSpecialAntiphon(context: MatinsContext, table: MatinsPsal
  * @param context Contexte de l'heure.
  */
 export function readMatinsPsalmTable(context: MatinsContext): MatinsPsalmTable | HourAbsence {
-  const proper = findProperTable(context);
-  if (proper === null) return readPsalterTable(context);
-  noteMatinsRule(context, 'matins.psalms-of-office');
-  return proper;
+  return findProperTable(context) ?? readPsalterTable(context);
 }

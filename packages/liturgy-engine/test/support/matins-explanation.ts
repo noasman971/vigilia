@@ -54,11 +54,10 @@ export const renderPhrase = ({ ruleId, parameters }: ExplanationStep): string =>
 function listBooks({ office, texts }: MatinsContext, file: string): readonly BookName[] {
   const { winner, scripture, day } = texts;
   const isOpenedAs = (opened: typeof scripture) => file === opened?.file || file === opened?.overlay;
-  const isOfTimeFollowed = day.commune?.file === file && file.startsWith('Tempora/');
   // Le 25 janvier, l'autre option lit l'office d'avant 1960 : `Sancti/01-25` pour `Sancti/01-25r`.
   const isFormer = file.startsWith('Sancti/') && `${file}r` === winner.file;
   const books: readonly (readonly [BookName, boolean])[] = [
-    ['office', isOpenedAs(winner) || isOfTimeFollowed || isFormer],
+    ['office', isOpenedAs(winner) || isFormer],
     ['common', file.startsWith('Commune/') || file === day.commune?.file],
     ['scripture', isOpenedAs(scripture)],
     ['christmas', file === 'Sancti/12-25' || /^Tempora\/Nat\d\d$/u.test(file)],

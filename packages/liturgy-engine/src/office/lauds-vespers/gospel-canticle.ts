@@ -24,12 +24,11 @@ import {
   isLateAdvent,
   isOfficeOfTime,
   noteMajorHourRule,
-  noteSharedRule,
   selectTextSide,
   type MajorHour,
   type MajorHourContext,
 } from './major-hour-context.ts';
-import { isFromPsalter } from './major-hour-texts.ts';
+import { noteTextSource } from './major-hour-texts.ts';
 
 /** *Benedíctus* et *Magníficat*, numérotés comme des psaumes. */
 const CANTICLES: Readonly<Record<MajorHour, number>> = { lauds: 231, vespers: 232 };
@@ -99,11 +98,7 @@ function findCanticleAntiphon(context: MajorHourContext, hour: MajorHour): Offic
   if (hour === 'vespers' && office.side === 3 && sunday !== undefined) {
     return decideFridayAntiphon(context, sunday, antiphon);
   }
-  noteSharedRule(
-    context,
-    hour,
-    isFromPsalter(antiphon) ? 'psalter-canticle-antiphon' : 'proper-canticle-antiphon',
-  );
+  noteTextSource(context, hour, 'canticle-antiphon', 'kind' in antiphon ? null : antiphon.place);
   return antiphon;
 }
 

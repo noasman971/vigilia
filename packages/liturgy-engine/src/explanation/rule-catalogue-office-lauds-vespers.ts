@@ -6,8 +6,8 @@
  * La plupart valent aux deux heures : écrites une fois (`SHARED_RULES`), elles portent le préfixe de chacune.
  * « Commun » chez DO : tout office que nomme le rang ou la [Rule], une fête comprise (octave de la Pentecôte : le dimanche ;
  * 13 janvier : l'Épiphanie ; Conversion de S. Paul, au jour empêché : la même fête). Une phrase ne dit « du commun » que d'un
- * fichier de `Commune/` (`isCommonOfSaints`) ; l'autre cas a sa règle, `cited-office-…`, qui nomme le fichier. Restent les
- * phrases « de l'office, ou de son commun », où « commun » a le sens de DO.
+ * fichier de `Commune/` (`isCommonOfSaints`) ; l'autre cas a sa règle, `cited-office-…`, qui nomme le fichier, ou se lit
+ * dans `{source}` : « de l'office », « du commun (…) », « de …, que l'office de ce jour reprend » (`describeProperPlace`).
  *
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans
  * `docs/office.md`. Chacune est notée une seule fois par heure (`noteMajorHourRule`).
@@ -39,7 +39,7 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'own-psalms': {
-    summary: 'Psaumes : ceux que l’office, ou son commun, écrit avec ses antiennes.',
+    summary: 'Psaumes : ceux {source}, écrits avec ses antiennes.',
     citations: cr('167', '168', '177'),
     doSource: [lines('ps', 'l. 611-614')],
     isDoOnly: false,
@@ -47,7 +47,7 @@ const SHARED_RULES = {
   },
   'some-own-psalms': {
     summary:
-      'Psaumes et cantiques : certains, que l’office ou son commun écrit avec ses antiennes, remplacent ceux du psautier.',
+      'Psaumes et cantiques : certains sont ceux {source}, écrits avec ses antiennes ; les autres, ceux du psautier.',
     citations: cr('173', '177'),
     doSource: [lines('ps', 'l. 611-614')],
     isDoOnly: false,
@@ -89,7 +89,7 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'proper-chapter': {
-    summary: 'Capitule : celui de l’office, ou de son commun.',
+    summary: 'Capitule : celui {source}.',
     citations: cr('241'),
     doSource: [lines(CHAPTERS, 'l. 5-37')],
     isDoOnly: false,
@@ -103,7 +103,7 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'proper-hymn': {
-    summary: 'Hymne : celle de l’office, ou de son commun.',
+    summary: 'Hymne : celle {source}.',
     citations: cr('167', '169', '185'),
     doSource: [lines(HYMNS, 'l. 67-104')],
     isDoOnly: false,
@@ -117,7 +117,7 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'proper-versicle': {
-    summary: 'Verset : celui de l’office, ou de son commun.',
+    summary: 'Verset : celui {source}.',
     citations: cr('167', '169', '204'),
     doSource: [lines('sp', 'l. 582-627')],
     isDoOnly: false,
@@ -131,7 +131,7 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'proper-canticle-antiphon': {
-    summary: 'Antienne du cantique : celle de l’office, ou de son commun.',
+    summary: 'Antienne du cantique : celle {source}.',
     citations: cr('166', '167', '169', '190'),
     doSource: [lines('ho', 'l. 547-565'), lines('sp', 'l. 582-627')],
     isDoOnly: false,

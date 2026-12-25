@@ -4,7 +4,8 @@
  * *Te Deum* (lot L13 ; `docs/office.md`, section 5). Préfixe : `matins.`.
  *
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans `docs/office.md`.
- * Chacune est notée une seule fois par heure pour les mêmes paramètres (`noteMatinsRule`).
+ * Chacune est notée une seule fois par heure pour les mêmes paramètres (`noteMatinsRule`). « Commun », dans le nom d'une
+ * règle, a le sens de DO : tout office cité. La phrase dit lequel (`{source}`, `describeProperPlace`).
  */
 import type { DoSourceCitation, RubricCitation } from './citations.ts';
 import type { RuleCatalogueEntry } from './rule-catalogue.ts';
@@ -37,7 +38,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.invitatory-of-office': {
-    summary: 'Invitatoire : celui de l’office, ou de son commun.',
+    summary: 'Invitatoire : celui {source}.',
     citations: cr('167', '169', '184'),
     doSource: [lines('l. 53-78')],
     isDoOnly: false,
@@ -80,7 +81,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.hymn-of-office': {
-    summary: 'Hymne de Matines : celle de l’office, ou de son commun.',
+    summary: 'Hymne de Matines : celle {source}.',
     citations: cr('167', '169', '185'),
     doSource: [lines('l. 152-176')],
     isDoOnly: false,
@@ -130,7 +131,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.psalms-of-office': {
-    summary: 'Antiennes et psaumes de Matines : ceux de l’office, ou de son commun.',
+    summary: 'Antiennes et psaumes de Matines : ceux {source}.',
     citations: [...cr('167', '169', '175', '177'), changes('40')],
     doSource: [lines('l. 284-291, 1969-2015')],
     isDoOnly: false,
@@ -252,7 +253,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.blessing-of-saint': {
-    summary: 'Bénédiction du saint dont c’est la fête, d’après son titre et son commun.',
+    summary: 'Bénédiction du saint dont c’est la fête, d’après le titre et la ligne de rang de l’office.',
     citations: cr('208'),
     doSource: [lines('l. 478-494, 520-530, 639-642')],
     isDoOnly: false,
@@ -281,7 +282,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.lessons-of-common': {
-    summary: 'Leçons du nocturne {nocturn} : celles du commun.',
+    summary: 'Leçons du nocturne {nocturn} : celles {source}.',
     citations: cr('217', '218', '219', '221'),
     doSource: [lines('l. 940-1006, 1059-1076')],
     isDoOnly: false,
@@ -289,14 +290,14 @@ export const MATINS_RULES = {
   },
   // Un seul nocturne : la 3e leçon est l'ancienne 7e, ou l'ancienne 4e. Les IIe et IIIe nocturnes n'existent pas.
   'matins.third-lesson-of-office': {
-    summary: 'Un seul nocturne : la troisième leçon est prise à l’office.',
+    summary: 'Un seul nocturne : la troisième leçon est celle de l’office.',
     citations: cr('220b', '221b'),
     doSource: [lines('l. 756-779, 928-939')],
     isDoOnly: false,
     decisionIds: [],
   },
   'matins.third-lesson-of-common': {
-    summary: 'Un seul nocturne : la troisième leçon est prise au commun.',
+    summary: 'Un seul nocturne : la troisième leçon est celle {source}.',
     citations: cr('221b'),
     doSource: [lines('l. 756-779, 940-1006, 1059-1076')],
     isDoOnly: false,
@@ -340,7 +341,7 @@ export const MATINS_RULES = {
   },
   'matins.second-nocturn-joined': {
     summary:
-      'Fête de IIIe classe sans leçon abrégée : la troisième leçon réunit celles de l’ancien IIe nocturne, ou vient du commun.',
+      'Fête de IIIe classe sans leçon abrégée : la troisième leçon réunit celles de l’ancien IIe nocturne.',
     citations: cr('221b'),
     doSource: [lines('l. 759-776, 1290-1305')],
     isDoOnly: false,
@@ -391,7 +392,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.responsories-of-office': {
-    summary: 'Répons : ceux de l’office, ou de son commun.',
+    summary: 'Répons : ceux {source}.',
     citations: cr('232', '235'),
     doSource: [lines('l. 1376-1379, 1385-1395')],
     isDoOnly: false,

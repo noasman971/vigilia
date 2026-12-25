@@ -33,7 +33,7 @@ describe('Ier nocturne : la phrase dit le livre lu, et lui seul', () => {
     const headers = [...PROPER, ...WEEKDAY];
     expect(listLessonPhrases({ day: { scriptureFile: SCRIPTURE }, rule: 'scriptura1960', headers })).toEqual([
       'Leçons du nocturne I : l’Écriture du jour.',
-      'Un seul nocturne : la troisième leçon est prise à l’office.',
+      'Un seul nocturne : la troisième leçon est celle de l’office.',
     ]);
   });
 
@@ -72,17 +72,40 @@ describe('à un seul nocturne, la phrase nomme la 3e leçon, jamais un nocturne 
     const headers = buildTestLessons(file, 'Dominica', ALL);
     expect(listLessonPhrases({ day: sunday, rank: 5, rule: NINE, headers }).slice(0, 2)).toEqual([
       'Leçons du nocturne I : celles de l’office.',
-      'Un seul nocturne : la troisième leçon est prise à l’office.',
+      'Un seul nocturne : la troisième leçon est celle de l’office.',
     ]);
   });
 
   test('un saint sans leçon à lui : celle du commun', () => {
     expect(listLessonPhrases({ day, headers: [...COMMON, ...WEEKDAY] })).toContain(
-      'Un seul nocturne : la troisième leçon est prise au commun.',
+      'Un seul nocturne : la troisième leçon est celle du commun (Commune/C4).',
     );
   });
 
-  test('leçon abrégée sans ancienne 4e : elle est de l’office, la phrase ne dit pas « au commun »', () => {
+  test('une fête reprise est nommée, jamais dite « commun »', () => {
+    const file = 'Sancti/01-06';
+    const cited = { commune: { type: 'ex', file } as const, scriptureFile: SCRIPTURE };
+    const headers = [...buildTestLessons(file, 'Epiphania', ALL), ...WEEKDAY];
+    expect(listLessonPhrases({ day: cited, headers })).toContain(
+      'Un seul nocturne : la troisième leçon est celle de Sancti/01-06, que l’office de ce jour reprend.',
+    );
+    expect(listLessonPhrases({ day: cited, rank: 6, rule: NINE, headers }, 9)).toEqual([
+      'Leçons du nocturne I : l’Écriture du jour.',
+      'Leçons du nocturne II : celles de Sancti/01-06, que l’office de ce jour reprend.',
+      'Leçons du nocturne III : celles de Sancti/01-06, que l’office de ce jour reprend.',
+    ]);
+  });
+
+  test('un office qui dépend d’un office du temps : ses leçons sont celles de celui-ci', () => {
+    const file = 'Tempora/Pasc0-0';
+    const cited = { commune: { type: 'ex', file } as const, scriptureFile: SCRIPTURE };
+    const headers = [...buildTestLessons(file, 'Paschalis', ALL), ...WEEKDAY];
+    expect(listLessonPhrases({ day: cited, rank: 6, rule: NINE, headers }, 9)[0]).toBe(
+      'Leçons du nocturne I : celles de Tempora/Pasc0-0, que l’office de ce jour reprend.',
+    );
+  });
+
+  test('leçon abrégée sans ancienne 4e : elle est de l’office, la phrase ne dit pas « du commun »', () => {
     const abridged = officeSections(TEST_OFFICE_FILE, { Lectio94: 'Contracta.' });
     expect(listLessonPhrases({ day, headers: [...abridged, ...COMMON, ...WEEKDAY] })).toEqual([
       'Leçons du nocturne I : l’Écriture du jour.',

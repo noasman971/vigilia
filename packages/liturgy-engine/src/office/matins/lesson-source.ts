@@ -13,7 +13,10 @@
  * Non porté : `[Lectio4]` de l'office commémoré (l. 1044-1049). Une mémoire n'a pas de leçon (CR n. 214), et aucune fête
  * de IIIe classe du calendrier n'est sans sa leçon (relevé dans la base).
  */
+import type { FileId } from '@vigilia/content-schema';
+import type { ExplanationParameters } from '../../explanation/explanation-step.ts';
 import { readOfficeText } from '../texts/office-texts.ts';
+import { describeProperPlace } from '../texts/proper-text.ts';
 import { isFirstNocturnSetAside, openFirstNocturnBook } from './first-nocturn.ts';
 import {
   isSaid,
@@ -45,6 +48,8 @@ export type LessonSource = {
   readonly rest: LessonBook;
   /** Règle qui dit d'où vient la leçon ; `null` : elle ne s'y lit pas, ou la règle d'une décision le dit déjà. */
   readonly ruleId: MatinsRuleId | null;
+  /** Office cité d'où vient la leçon (« commun » chez DO, une fête comprise) ; `null` : elle n'en vient pas. */
+  readonly commonFile: FileId | null;
 };
 
 /** Rang de DO d'une fête qui prend ses leçons à son commun « ex » : au-dessus d'une IIIe classe, ou 1,5. */
@@ -77,19 +82,32 @@ function isHomilyReplaced(context: MatinsContext, lesson: number, nocturn: Noctu
   return commemoratesHomily(context) && openCommuneBook(context)(`Lectio${lesson}`) !== null;
 }
 
+/** Livre d'un office cité, et son fichier. */
+type CommonBook = { readonly lessons: LessonBook; readonly commonFile: FileId | null };
+
+/** Livre du commun de l'office. */
+const openCommonBook = (context: MatinsContext): CommonBook => ({
+  lessons: openCommuneBook(context),
+  commonFile: context.texts.day.commune?.file ?? null,
+});
+
 /** Commun que la règle nomme, ou celui de l'office ; `null` : ni sa règle ni son rang ne l'y envoient. */
-function findCommonLessons(context: MatinsContext, nocturn: NocturnNumber): LessonBook | null {
+function findCommonLessons(context: MatinsContext, nocturn: NocturnNumber): CommonBook | null {
   const { office, texts } = context;
   const { commune } = texts.day;
   if (!office.file.startsWith('Sancti/') || !commune?.file.startsWith('Commune/')) return null;
   const named = findNamedSource(context, nocturn);
   if (named !== undefined) {
-    const book =
-      named.commune === null ? openCommuneBook(context) : openFileBook(context, `Commune/${named.commune}`);
-    return (section) => book(named.place === null ? section : `${section} in ${named.place} loco`);
+    const namedFile = named.commune === null ? null : `Commune/${named.commune}`;
+    const { lessons, commonFile } =
+      namedFile === null
+        ? openCommonBook(context)
+        : { lessons: openFileBook(context, namedFile), commonFile: namedFile };
+    const place = named.place === null ? '' : ` in ${named.place} loco`;
+    return { lessons: (section) => lessons(`${section}${place}`), commonFile };
   }
   const isRanked = office.rank >= COMMON_LESSONS_RANK || office.rank === SIMPLE_WITH_COMMON_LESSONS_RANK;
-  return commune.type === 'ex' && isRanked ? openCommuneBook(context) : null;
+  return commune.type === 'ex' && isRanked ? openCommonBook(context) : null;
 }
 
 /** Vrai pour un office qui dépend d'un office du temps (« ex Tempora/… »), au-dessus d'une IIIe classe. */
@@ -103,21 +121,30 @@ const takeBook = (book: LessonBook, ruleId: MatinsRuleId | null): LessonSource =
   lessons: book,
   rest: book,
   ruleId,
+  commonFile: null,
+});
+
+/** Même livre, celui du commun ou de l'office du temps que l'office cite. */
+const takeCommonBook = ({ lessons, commonFile }: CommonBook): LessonSource => ({
+  lessons,
+  rest: lessons,
+  ruleId: 'matins.lessons-of-common',
+  commonFile,
 });
 
 /** Livre d'une leçon que l'office n'a pas, premier cas qui convient ; il peut manquer de cette leçon. */
 function findOtherSource(context: MatinsContext, lesson: number, own: LessonBook): LessonSource {
   const nocturn = getLessonNocturn(lesson);
-  const common = openCommuneBook(context);
-  if (followsOfficeOfTime(context)) return takeBook(common, 'matins.lessons-of-office');
-  if (isHomilyReplaced(context, lesson, nocturn)) return takeBook(common, 'matins.lessons-of-common');
-  const lessons = findCommonLessons(context, nocturn);
-  if (lessons !== null) return { lessons, rest: own, ruleId: 'matins.lessons-of-common' };
+  const common = openCommonBook(context);
+  if (followsOfficeOfTime(context) || isHomilyReplaced(context, lesson, nocturn))
+    return takeCommonBook(common);
+  const ranked = findCommonLessons(context, nocturn);
+  if (ranked !== null) return { ...takeCommonBook(ranked), rest: own };
   const scripture = openScriptureBook(context);
   if (nocturn === 1 && scripture(`Lectio${lesson}`) !== null) {
     return takeBook(scripture, 'matins.lessons-of-scripture');
   }
-  return { lessons: common, rest: own, ruleId: 'matins.lessons-of-common' };
+  return { ...takeCommonBook(common), rest: own };
 }
 
 /** Livre de l'office, avec sa règle ; au Ier nocturne, avec l'Écriture que la sienne demande. */
@@ -139,9 +166,9 @@ export function findLessonSource(context: MatinsContext, lesson: number): Lesson
   if (isSaid(own.lessons(section))) return own;
   const other = findOtherSource(context, lesson, own.lessons);
   if (isSaid(other.lessons(section))) return other;
-  const common = openCommuneBook(context);
-  const ruleId = isSaid(common(section)) ? 'matins.lessons-of-common' : null;
-  return { lessons: common, rest: other.rest, ruleId };
+  const common = openCommonBook(context);
+  const isFound = isSaid(common.lessons(section));
+  return { ...takeCommonBook(common), rest: other.rest, ...(isFound ? {} : { ruleId: null }) };
 }
 
 /**
@@ -150,13 +177,20 @@ export function findLessonSource(context: MatinsContext, lesson: number): Lesson
  * @param lesson Rang dans l'ancien ordre à neuf leçons.
  * @param source Source de cette leçon.
  */
-export function noteLessonSource(context: MatinsContext, lesson: number, { ruleId }: LessonSource): void {
+export function noteLessonSource(
+  context: MatinsContext,
+  lesson: number,
+  { ruleId, commonFile: file }: LessonSource,
+): void {
   if (ruleId === null) return;
   const nocturn = getLessonNocturn(lesson);
+  const source: ExplanationParameters =
+    file === null ? {} : { source: describeProperPlace({ origin: 'common', file }) };
   if (nocturn === 1 || hasThreeNocturns(context)) {
-    noteMatinsRule(context, ruleId, { nocturn: 'I'.repeat(nocturn) });
+    noteMatinsRule(context, ruleId, { nocturn: 'I'.repeat(nocturn), ...source });
     return;
   }
   const isOfCommon = ruleId === 'matins.lessons-of-common';
-  noteMatinsRule(context, isOfCommon ? 'matins.third-lesson-of-common' : 'matins.third-lesson-of-office');
+  const thirdLesson = isOfCommon ? 'matins.third-lesson-of-common' : 'matins.third-lesson-of-office';
+  noteMatinsRule(context, thirdLesson, source);
 }

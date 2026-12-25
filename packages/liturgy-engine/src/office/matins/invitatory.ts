@@ -12,7 +12,7 @@ import type { HourAbsence } from '../office-types.ts';
 import { isInvitatoryGloriaOmitted } from '../prayers/prayer-context.ts';
 import { completeAntiphon } from '../texts/alleluia-endings.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import { describeProperPlace, findProperText } from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import { noteMatinsRule, type MatinsContext } from './matins-context.ts';
 import { readFileLine } from './text-lines.ts';
@@ -67,7 +67,7 @@ function readPsalterAntiphon(context: MatinsContext): OfficeText | HourAbsence {
 function selectAntiphon(context: MatinsContext) {
   const own = findProperText(context.texts, 'Invit', { followsVide: true });
   if (own === null) return { found: readPsalterAntiphon(context), isProper: false };
-  noteMatinsRule(context, 'matins.invitatory-of-office');
+  noteMatinsRule(context, 'matins.invitatory-of-office', { source: describeProperPlace(own) });
   return { found: { ...own, text: own.text.trimEnd() }, isProper: true };
 }
 

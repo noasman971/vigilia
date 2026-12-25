@@ -228,7 +228,8 @@ describe('un seul nocturne', () => {
     const headers = [...officeSections(TEST_OFFICE_FILE, sections), ...COMMON];
     const { lessons, rules } = read({ day: { commune: commune('Commune/C4', 'vide') }, headers });
     expect(lessons[2]).toBe(`${expected} / Te Deum`);
-    expect(rules).toContain('matins.second-nocturn-joined');
+    // Une seule leçon n'en réunit pas plusieurs : la phrase ne le dit pas.
+    expect(rules.includes('matins.second-nocturn-joined')).toBe(expected.includes('&'));
   });
 
   test('férie à homélie commémorée : le commun remplace l’Écriture absente, sauf une vigile', () => {

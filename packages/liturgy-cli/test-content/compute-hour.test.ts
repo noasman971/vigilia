@@ -45,6 +45,12 @@ const INPUT: HourInput = {
 const EVENING_HOURS: ReadonlySet<OfficeHour> = new Set<OfficeHour>(['vespers', 'compline']);
 const DAYS_OF_2026 = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
 
+/** Phrase d'une étape de l'explication ; un paramètre qui manque reste entre accolades. */
+const renderPhrase = ({ ruleId, parameters }: ComposedHour['explanation']['steps'][number]): string =>
+  getRuleCatalogueEntry(ruleId).summary.replace(/\{(\w+)\}/gu, (placeholder, name: string) =>
+    String(parameters[name] ?? placeholder),
+  );
+
 const listItems = ({ parts }: ComposedHour) =>
   parts.flatMap(({ blocks }) => blocks.flatMap(({ items }) => items));
 
@@ -145,23 +151,23 @@ describe('computeHour', () => {
 
   test('l’explication ne dit « commun » que d’un commun : une fête reprise est nommée', () => {
     // Chez Divinum Officium, « ex Sancti/12-25 » se lit comme « ex C1 » : la phrase, elle, doit les distinguer.
-    // De Laudes à Complies : les phrases de Matines ne nomment pas encore le fichier repris.
-    const steps = DAYS_OF_2026.flatMap((date) =>
-      OFFICE_HOURS.filter((hour) => hour !== 'matins').flatMap(
-        (hour) => computeHour(date, hour, INPUT).explanation.steps,
-      ),
-    );
-    const listFiles = (says: (summary: string) => boolean): readonly string[] => [
+    const phrases = [
       ...new Set(
-        steps
-          .filter(({ ruleId }) => says(getRuleCatalogueEntry(ruleId).summary))
-          .map(({ parameters }) => String(parameters['file'])),
+        DAYS_OF_2026.flatMap((date) =>
+          OFFICE_HOURS.flatMap((hour) => computeHour(date, hour, INPUT).explanation.steps.map(renderPhrase)),
+        ),
       ),
     ];
-    const commons = listFiles((summary) => / du commun\b/u.test(summary));
-    const citedOffices = listFiles((summary) => summary.includes('{file}, qu'));
+    expect(phrases.filter((phrase) => /\{\w+\}/u.test(phrase))).toEqual([]);
+    const listNamed = (pattern: RegExp): readonly string[] => [
+      ...new Set(phrases.flatMap((phrase) => [...phrase.matchAll(pattern)].map(([, file]) => file!))),
+    ];
+    const commons = listNamed(/ du commun \((\S+)\)/gu);
+    const citedOffices = listNamed(/(\S+), qu(?:e l’office (?:de ce jour|commémoré)|’il) reprend/gu);
+    // « Commun » n'est jamais dit sans son fichier.
+    expect(phrases.filter((phrase) => / commun\b(?! \()/u.test(phrase))).toEqual([]);
     expect(commons.filter((file) => !file.startsWith('Commune/'))).toEqual([]);
-    expect(citedOffices.filter((file) => !/^(?:Sancti|Tempora)\//u.test(file))).toEqual([]);
+    expect(citedOffices.filter((file) => !/^\(?(?:Sancti|Tempora)\//u.test(file))).toEqual([]);
     expect(commons).toContain('Commune/C2');
     expect(citedOffices).toEqual(expect.arrayContaining(['Tempora/Pasc0-0', 'Sancti/12-25', 'Sancti/01-06']));
   }, 300_000);

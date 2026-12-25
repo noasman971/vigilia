@@ -20,6 +20,7 @@ import { parsePsalmList } from '../psalms/psalm-reference.ts';
 import { completeAntiphon } from '../texts/alleluia-endings.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { isCommonOfSaints, readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
+import { describeProperPlace, type ProperPlace } from '../texts/proper-text.ts';
 import {
   findMajorHourAntiphons,
   hasSingleAlleluia,
@@ -68,15 +69,18 @@ function measureOwnPsalms(antiphons: MajorHourAntiphons | null, fifth: FifthPsal
 function notePsalmRules(
   context: MajorHourContext,
   hour: MajorHour,
-  isSunday: boolean,
-  own: OwnPsalmShare,
+  antiphons: MajorHourAntiphons | null,
+  { isSunday, own }: { readonly isSunday: boolean; readonly own: OwnPsalmShare },
 ): void {
+  const place: ProperPlace =
+    antiphons?.origin === 'common' ? antiphons : { origin: 'proper', file: context.office.file };
+  const source = describeProperPlace(place);
   if (isSunday) noteSharedRule(context, hour, 'sunday-psalms');
-  else if (own === 'all') noteSharedRule(context, hour, 'own-psalms');
+  else if (own === 'all') noteSharedRule(context, hour, 'own-psalms', { source });
   else if (hour === 'lauds' && context.office.laudsScheme === 2) {
     noteMajorHourRule(context, 'lauds.second-scheme-psalms');
   } else noteSharedRule(context, hour, 'psalter-psalms');
-  if (own === 'some') noteSharedRule(context, hour, 'some-own-psalms');
+  if (own === 'some') noteSharedRule(context, hour, 'some-own-psalms', { source });
 }
 
 /** Section du tableau. */
@@ -182,7 +186,7 @@ export function selectMajorHourPsalmody(
   const antiphons = findMajorHourAntiphons(context, hour);
   const fifth = findFifthPsalm(context, hour, antiphons);
   const isSunday = hasSundayPsalms(context, antiphons);
-  notePsalmRules(context, hour, isSunday, measureOwnPsalms(antiphons, fifth));
+  notePsalmRules(context, hour, antiphons, { isSunday, own: measureOwnPsalms(antiphons, fifth) });
   const table = readPsalterLines(context.texts, nameTableSection(context, hour, isSunday));
   if ('kind' in table) return table;
   const fifthPsalm = fifth === null ? null : readFifthPsalm(context, fifth);

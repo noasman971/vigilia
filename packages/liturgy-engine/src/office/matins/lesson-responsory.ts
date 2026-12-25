@@ -13,6 +13,7 @@
  * Non porté : le répons attaché à une leçon de l'Écriture, derrière « _ » (l. 1358-1364). Le motif de DO ne rend jamais
  * que « _ », et aucune leçon de la base n'en a.
  */
+import type { ExplanationParameters } from '../../explanation/explanation-step.ts';
 import type { HourAbsence } from '../office-types.ts';
 import { ensureSingleAlleluia } from '../prayers/alleluia.ts';
 import { isResponsoryGloriaOmitted } from '../prayers/prayer-context.ts';
@@ -20,6 +21,7 @@ import { readAlleluiaWord } from '../prayers/prayer-texts.ts';
 import { isOfficeOfTime } from '../minor-hours/minor-hour-context.ts';
 import { requiresAlleluia } from '../texts/alleluia-endings.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
+import { describeProperPlace, type ProperPlace } from '../texts/proper-text.ts';
 import { isSaid, openCommuneBook, openOfficeBook, openScriptureBook } from './lesson-book.ts';
 import { LESSONS_PER_NOCTURN, type LessonSource } from './lesson-source.ts';
 import { joinsSecondLesson } from './lesson-text.ts';
@@ -53,8 +55,23 @@ function usesFerialResponsories({ rules }: MatinsContext, own: OfficeText | null
   return hasFerialResponsories || (usesOccurringScripture && own === null);
 }
 
-/** Lecture d'un répons, et la règle qui dit où il se prend. */
-type Candidate = readonly [ruleId: MatinsRuleId, read: () => OfficeText | null];
+/** Répons possible : son texte, et la règle qui dit où il se prend. */
+type Candidate = {
+  readonly found: OfficeText | null;
+  readonly ruleId: MatinsRuleId;
+  readonly parameters?: ExplanationParameters;
+};
+
+/** Répons de l'office, ou de celui qu'il cite. */
+function describeOfficeResponsory(
+  { texts }: MatinsContext,
+  origin: ProperPlace['origin'],
+  found: OfficeText | null,
+): Candidate {
+  const file = origin === 'proper' ? texts.winner.file : (texts.day.commune?.file ?? texts.winner.file);
+  const source = describeProperPlace({ origin, file });
+  return { found, ruleId: 'matins.responsories-of-office', parameters: { source } };
+}
 
 /**
  * Répons du livre de la leçon. Quand la règle ne prend ailleurs que les leçons (Écriture du jour, lundi), ou un seul répons
@@ -64,7 +81,8 @@ function readWithLessons(context: MatinsContext, { rest, ruleId }: LessonSource,
   const found = rest(section);
   const own = openOfficeBook(context)(section);
   const isOfOffice = ruleId !== 'matins.lessons-of-office' && own !== null && own.text === found?.text;
-  return [isOfOffice ? 'matins.responsories-of-office' : 'matins.responsories-with-lessons', () => found];
+  if (isOfOffice) return describeOfficeResponsory(context, 'proper', found);
+  return { found, ruleId: 'matins.responsories-with-lessons' };
 }
 
 /** Répons d'un rang, premier texte qui se dit. */
@@ -78,20 +96,21 @@ function findResponsory(context: MatinsContext, place: number, source: LessonSou
   if (source.rest(reformed) !== null) {
     candidates.push(readWithLessons(context, source, reformed));
   } else if (usesFerialResponsories(context, own)) {
-    candidates.push(
-      ['matins.responsories-of-weekday', () => scripture(section)],
-      ['matins.responsories-of-weekday', () => scripture(reformed)],
-    );
+    const ruleId = 'matins.responsories-of-weekday';
+    candidates.push({ found: scripture(section), ruleId }, { found: scripture(reformed), ruleId });
   } else if (own === null || isOfficeOfTime(context)) {
     // Le commun ne sert que si le livre de la leçon n'a pas la section, même vidée (« exists », l. 1374-1379).
     if (source.rest(section) !== null) candidates.push(readWithLessons(context, source, section));
-    else candidates.push(['matins.responsories-of-office', () => common(section)]);
+    else candidates.push(describeOfficeResponsory(context, 'common', common(section)));
   }
-  candidates.push(['matins.responsories-of-office', () => own ?? common(section)]);
-  for (const [ruleId, read] of candidates) {
-    const found = read();
+  candidates.push(
+    own === null
+      ? describeOfficeResponsory(context, 'common', common(section))
+      : describeOfficeResponsory(context, 'proper', own),
+  );
+  for (const { found, ruleId, parameters } of candidates) {
     if (!isSaid(found)) continue;
-    noteMatinsRule(context, ruleId);
+    noteMatinsRule(context, ruleId, parameters);
     return found;
   }
   return null;

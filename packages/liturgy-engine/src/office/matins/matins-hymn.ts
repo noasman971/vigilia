@@ -10,7 +10,7 @@
 import { markHymnStanzas } from '../minor-hours/line-initials.ts';
 import type { HourAbsence } from '../office-types.ts';
 import { readFileText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import { describeProperPlace, findProperText } from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import { isWinterSunday, MATINS_SPECIAL_FILE } from './invitatory.ts';
 import { noteMatinsRule, type MatinsContext } from './matins-context.ts';
@@ -27,7 +27,8 @@ function findProperHymn(context: MatinsContext): OfficeText | null {
   const section = usesConfessorHymn ? CONFESSOR_SECTION : PROPER_SECTION;
   const found = findProperText(texts, section, { followsVide: true });
   if (found === null) return null;
-  noteMatinsRule(context, usesConfessorHymn ? 'matins.confessor-hymn' : 'matins.hymn-of-office');
+  if (usesConfessorHymn) noteMatinsRule(context, 'matins.confessor-hymn');
+  else noteMatinsRule(context, 'matins.hymn-of-office', { source: describeProperPlace(found) });
   return found;
 }
 
