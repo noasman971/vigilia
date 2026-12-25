@@ -7,6 +7,7 @@ import type {
   HourAbsence,
   HourOmission,
   HourPart,
+  HourPartKey,
   HourPsalmPiece,
   HourTextPiece,
   PsalmReference,
@@ -21,18 +22,20 @@ import {
 } from '@vigilia/text-markup';
 import type { PrayerPassage } from '../../prayer-text/display-blocks.ts';
 import { createCommonPrayerResolver } from '../../prayer-text/token-resolver.ts';
-import { nameGospelCanticle } from './hour-part-names.ts';
+import { nameGospelCanticle, nameTextTitle } from './hour-part-names.ts';
 
 /** Ligne de l'app, à placer avant le bloc de rang `rank` (compté dans toute la partie, depuis 0). */
 export type PlacedLine = { readonly rank: number; readonly item: HourOmission | HourAbsence };
 
-/** Psaume ou cantique : le rang de son titre, et ce titre. */
-export type PlacedPsalm = {
+/** Titre dans une partie : un psaume, un cantique, une leçon, le « Te Deum ». */
+export type PlacedHeading = {
   readonly rank: number;
+  /** Rang de ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon ; à défaut, le titre. */
+  readonly startRank: number;
   readonly title: string;
   /** Titre français de l'app (« Psaume 4 »), ou titre latin de la base, faute de nom français (« Canticum Annæ »). */
   readonly titleLanguage: 'fr' | 'la';
-  /** Titre latin de la base, à garder sous un nom français (« Canticum Simeonis »). */
+  /** Titre latin de la base, à garder sous un nom français (« Canticum Simeonis », « Lectio 4 »). */
   readonly latinTitle: string | null;
   /** Ce que dit le lecteur d'écran. */
   readonly spoken: string;
@@ -41,7 +44,7 @@ export type PlacedPsalm = {
 /** Contenu d'une partie. Le rang d'un bloc est celui que `buildDisplayBlocks` met dans son identifiant. */
 export type HourPartContent = {
   readonly passages: readonly PrayerPassage[];
-  readonly psalms: readonly PlacedPsalm[];
+  readonly headings: readonly PlacedHeading[];
   readonly lines: readonly PlacedLine[];
 };
 
@@ -53,6 +56,19 @@ const HEADING_CONTEXT: MarkupContext = { domain: 'horas', parentheses: 'said' };
  */
 const PSALM_CONTEXT: MarkupContext = { domain: 'horas', parentheses: 'rubric' };
 
+/** Parties dont une ligne « ! » nomme une mémoire (« !Commemoratio S. … »). */
+const PARTS_WITH_MEMORIES: ReadonlySet<HourPartKey> = new Set(['oration', 'commemorations']);
+const LESSON_TITLE = /^Lectio \d+$/;
+
+/** Section d'une leçon : une ligne « ! » y dit d'où vient le texte. */
+const LESSON_SECTION = 'Lectio';
+
+/** Section, pour le lecteur de marques : il y reconnaît le titre d'une mémoire, l'ouvrage d'où vient une leçon. */
+function findSection(key: HourPartKey, title: string | null): string | undefined {
+  if (title !== null && LESSON_TITLE.test(title)) return LESSON_SECTION;
+  return PARTS_WITH_MEMORIES.has(key) ? 'Oratio' : undefined;
+}
+
 /** Fin d'un paragraphe : le groupe qui suit prend son blanc. */
 const PARAGRAPH_END: Block = { kind: 'separator', pieces: [], line: 1, lineCount: 1 };
 
@@ -63,23 +79,47 @@ const GLORIA_TOKEN = '&Gloria';
 const continuesPrevious = ({ text, token }: HourTextPiece): boolean =>
   RESPONSE_PATTERN.test(text) || (token?.startsWith(GLORIA_TOKEN) ?? false);
 
+/** Ce qui se dit avant un titre, et lui appartient : l'antienne d'un psaume, la demande de bénédiction d'une leçon. */
+const OPENING_PATTERN = /^(?:Ant\.|V\. Jube,) /;
+const BLESSING_PATTERN = /^Benedictio\. /;
+
 type VerseReference = NonNullable<PsalmReference['from']>;
 
 const formatVerse = ({ verse, letter }: VerseReference): string => `${verse}${letter ?? ''}`;
 
+type HeadingWords = Pick<PlacedHeading, 'title' | 'spoken'>;
+
 /** « Psaume 33 (2–11) » ; le lecteur d'écran dit « Psaume 33, versets 2 à 11 ». */
-function namePsalm({ number, from, to }: PsalmReference): Pick<PlacedPsalm, 'title' | 'spoken'> {
+function namePsalm({ number, from, to }: PsalmReference): HeadingWords {
   const name = `Psaume ${number}`;
   if (from === null || to === null) return { title: name, spoken: name };
   const [first, last] = [formatVerse(from), formatVerse(to)];
   return { title: `${name} (${first}–${last})`, spoken: `${name}, versets ${first} à ${last}` };
 }
 
-/** Titre d'un psaume, et la référence d'un cantique. */
-function readPsalmHeading({ psalm, heading }: HourPsalmPiece): {
+type HeadingContent = {
   readonly blocks: readonly Block[];
-  readonly placed: Omit<PlacedPsalm, 'rank'>;
-} {
+  readonly placed: Omit<PlacedHeading, 'rank' | 'startRank'>;
+};
+
+/** Titre latin de la base, sous le nom français que l'app lui donne, si elle en a un. */
+const nameLatinTitle = (title: string, frenchTitle: string | null): HeadingContent['placed'] =>
+  frenchTitle === null
+    ? { title, titleLanguage: 'la', latinTitle: null, spoken: title }
+    : { title: frenchTitle, titleLanguage: 'fr', latinTitle: title, spoken: `${frenchTitle}, ${title}` };
+
+/** Titre écrit dans une partie : « Lectio 4 ». */
+const readTextTitle = (title: string): HeadingContent => ({
+  blocks: parseMarkup(`!! ${title}`, HEADING_CONTEXT),
+  placed: nameLatinTitle(title, nameTextTitle(title)),
+});
+
+/** D'où vient un cantique : une référence, comme pour une leçon, même sans livre ni chapitre (« Symbolum Athanasium »). */
+const readPlaceOfCanticle = (place: string): Block[] =>
+  parseMarkup(`!${place}`, { ...HEADING_CONTEXT, section: LESSON_SECTION });
+
+/** Titre d'un psaume, et la référence d'un cantique. */
+function readPsalmHeading({ psalm, heading }: HourPsalmPiece, key: HourPartKey): HeadingContent {
   if (heading === null) {
     const name = namePsalm(psalm);
     return {
@@ -88,49 +128,73 @@ function readPsalmHeading({ psalm, heading }: HourPsalmPiece): {
     };
   }
   const { title, place } = heading;
-  const frenchTitle = nameGospelCanticle(psalm.number);
+  // La partie du cantique de l'Évangile porte déjà son nom français : il ne se répète pas.
+  const frenchTitle = key === 'gospel-canticle' ? null : nameGospelCanticle(psalm.number);
   return {
-    blocks: [...parseMarkup(`!! ${title}`, HEADING_CONTEXT), ...parseMarkup(`!${place}`, HEADING_CONTEXT)],
-    placed:
-      frenchTitle === null
-        ? { title, titleLanguage: 'la', latinTitle: null, spoken: title }
-        : { title: frenchTitle, titleLanguage: 'fr', latinTitle: title, spoken: `${frenchTitle}, ${title}` },
+    blocks: [...parseMarkup(`!! ${title}`, HEADING_CONTEXT), ...readPlaceOfCanticle(place)],
+    placed: nameLatinTitle(title, frenchTitle),
   };
 }
 
+/**
+ * Sens des signes d'un texte. L'invitatoire est un psaume, le 94, avec ses reprises : sa parenthèse (« (genuflectitur) »)
+ * est une rubrique, comme dans les autres psaumes, même si le moteur la dit prononcée.
+ */
+const readTextContext = (
+  key: HourPartKey,
+  { parentheses }: HourTextPiece,
+  section: string | undefined,
+): MarkupContext => ({
+  ...{ domain: 'horas', parentheses: key === 'invitatory' ? PSALM_CONTEXT.parentheses : parentheses },
+  ...(section === undefined ? {} : { section }),
+});
+
 /** Lit une partie. Aucun mot de la base ne change : `showOfficeSigns` ne touche que ses signes. */
-export function readHourPart(part: Pick<HourPart, 'blocks'>, resolve: TokenResolver): HourPartContent {
+export function readHourPart(
+  { key, blocks: textBlocks }: Pick<HourPart, 'key' | 'blocks'>,
+  resolve: TokenResolver,
+): HourPartContent {
   const passages: PrayerPassage[] = [];
-  const psalms: PlacedPsalm[] = [];
+  const headings: PlacedHeading[] = [];
   const lines: PlacedLine[] = [];
   let rank = 0;
+  /** Rang de l'antienne ou de la bénédiction qui vient d'être lue, tant que rien d'autre ne la suit. */
+  let openingRank: number | null = null;
   const add = (blocks: readonly Block[]) => {
     passages.push({ blocks, isProper: false });
     rank += blocks.length;
   };
   const read = (text: string, context: MarkupContext) =>
     showOfficeSigns(resolveTokens(parseMarkup(text, context), resolve, context));
-  for (const { title, items } of part.blocks) {
-    if (title !== null) add(parseMarkup(`!! ${title}`, HEADING_CONTEXT));
+  const addHeading = ({ blocks, placed }: HeadingContent) => {
+    headings.push({ ...placed, rank, startRank: openingRank ?? rank });
+    openingRank = null;
+    add(blocks);
+  };
+  for (const { title, items } of textBlocks) {
+    if (title !== null) addHeading(readTextTitle(title));
+    const section = findSection(key, title);
     for (const item of items) {
       switch (item.kind) {
-        case 'text':
-          if (rank > 0 && !continuesPrevious(item)) add([PARAGRAPH_END]);
-          add(read(item.text, { domain: 'horas', parentheses: item.parentheses }));
-          break;
-        case 'psalm': {
-          const { blocks, placed } = readPsalmHeading(item);
-          if (rank > 0) add([PARAGRAPH_END]);
-          psalms.push({ ...placed, rank });
-          add([...blocks, ...read(item.text, PSALM_CONTEXT)]);
+        case 'text': {
+          const isContinuing = continuesPrevious(item);
+          if (rank > 0 && !isContinuing) add([PARAGRAPH_END]);
+          if (OPENING_PATTERN.test(item.text)) openingRank = rank;
+          else if (!isContinuing && !BLESSING_PATTERN.test(item.text)) openingRank = null;
+          add(read(item.text, readTextContext(key, item, section)));
           break;
         }
+        case 'psalm':
+          if (rank > 0) add([PARAGRAPH_END]);
+          addHeading(readPsalmHeading(item, key));
+          add(read(item.text, PSALM_CONTEXT));
+          break;
         default:
           lines.push({ rank, item });
       }
     }
   }
-  return { passages, psalms, lines };
+  return { passages, headings, lines };
 }
 
 /**

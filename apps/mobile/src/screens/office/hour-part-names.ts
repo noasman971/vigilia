@@ -36,7 +36,8 @@ function nameCanticleOfHour(hour: OfficeHour): string | null {
 
 const PART_WORDS: Readonly<Record<Exclude<HourPartKey, 'special'>, PartWords>> = {
   opening: { title: 'Début', absence: 'Pas de prières du début' },
-  prelude: { title: 'Prélude', absence: 'Pas de prélude' },
+  // Une rubrique dit là qui doit dire l'heure (jours saints).
+  prelude: { title: 'Avant de commencer', absence: 'Rien avant de commencer' },
   invitatory: { title: 'Invitatoire', absence: 'Pas d’invitatoire' },
   hymn: { title: 'Hymne', absence: 'Pas d’hymne' },
   psalmody: { title: 'Psaumes', absence: 'Pas de psaumes' },
@@ -56,6 +57,24 @@ const PART_WORDS: Readonly<Record<Exclude<HourPartKey, 'special'>, PartWords>> =
   'marian-antiphon': { title: 'Antienne à la Vierge', absence: 'Pas d’antienne à la Vierge' },
 };
 
+/** Ordre des nocturnes. */
+const NOCTURNES = ['Premier nocturne', 'Deuxième nocturne', 'Troisième nocturne'] as const;
+
+/** « Premier nocturne » ; « Nocturne » s'il est le seul. */
+export const nameNocturne = (index: number, count: number): string =>
+  count === 1 ? 'Nocturne' : (NOCTURNES[index] ?? 'Nocturne');
+
+/** Nom français d'un titre que la base met dans une partie : « Lectio 4 ». `null` : l'app n'en a pas (« Te Deum »). */
+export function nameTextTitle(latinTitle: string): string | null {
+  const number = /^Lectio (\d+)$/.exec(latinTitle)?.[1];
+  return number === undefined ? null : `Leçon ${number}`;
+}
+
+/** Étiquettes latines qui disent plus que la clé de leur partie. */
+const TITLES_OF_LABELS: Readonly<Record<string, string>> = {
+  'Versus (In loco Capituli)': 'À la place du capitule',
+};
+
 /** Étiquettes d'une heure écrite en entier dans le propre (2 novembre), quand l'app a leur nom français. */
 const SPECIAL_TITLES: Readonly<Record<string, string>> = { Oratio: PART_WORDS.oration.title };
 
@@ -65,22 +84,28 @@ const CONFITEOR = '$Confiteor';
 const hasConfiteor = ({ blocks }: Pick<HourPart, 'blocks'>): boolean =>
   blocks.some(({ items }) => items.some((item) => item.kind === 'text' && item.token === CONFITEOR));
 
-function nameSpecialPart(title: string | null, hour: OfficeHour): string {
-  if (title === null) return nameHour(hour);
+function nameSpecialPart(title: string | null, hour: OfficeHour, isContinued: boolean): string {
+  if (title === null) return isContinued ? `${nameHour(hour)} (suite)` : nameHour(hour);
   return SPECIAL_TITLES[title] ?? title;
 }
 
-/** Titre d'une partie : son nom français, et l'étiquette latine de la base si elle en a une. */
+/**
+ * Titre d'une partie : son nom français, et l'étiquette latine de la base si elle en a une.
+ * @param options.isContinued Vrai si une partie de même clé, sans étiquette elle non plus, l'a précédée (Prime du 2 novembre,
+ * après le martyrologe).
+ */
 export function nameHourPart(
   part: Pick<HourPart, 'key' | 'title' | 'blocks'>,
   hour: OfficeHour,
+  { isContinued = false }: { readonly isContinued?: boolean } = {},
 ): Omit<PartTitle, 'signLegend'> {
   const { key, title: latinTitle } = part;
   if (key === 'special') {
-    const title = nameSpecialPart(latinTitle, hour);
+    const title = nameSpecialPart(latinTitle, hour, isContinued);
     return { title, titleLanguage: title === latinTitle ? 'la' : 'fr', latinTitle };
   }
-  const words = key === 'gospel-canticle' ? nameCanticleOfHour(hour) : null;
+  const words =
+    key === 'gospel-canticle' ? nameCanticleOfHour(hour) : (TITLES_OF_LABELS[latinTitle ?? ''] ?? null);
   const title = key === 'opening' && hasConfiteor(part) ? 'Examen et Confiteor' : PART_WORDS[key].title;
   return { title: words ?? title, titleLanguage: 'fr', latinTitle };
 }

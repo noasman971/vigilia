@@ -25,13 +25,14 @@ import { writeSignLegend } from '../../prayer-text/sign-legend.ts';
 import type { ReadingMark } from '../../reading/reading-types.ts';
 import { listDistinctSources } from '../../sheets/part-sources.ts';
 import type { ReadingPart } from '../../sheets/parts-list.ts';
-import { describeOmittedPart, nameHourPart, OMITTED_WORDS } from './hour-part-names.ts';
+import { listPageParts, type PagePart } from './hour-page-parts.ts';
+import { describeOmittedPart, OMITTED_WORDS } from './hour-part-names.ts';
 import {
   createHourTokenResolver,
   readHourPart,
   type HourPartContent,
+  type PlacedHeading,
   type PlacedLine,
-  type PlacedPsalm,
 } from './hour-passages.ts';
 
 /** Bloc de la page. */
@@ -87,28 +88,34 @@ function insertLines(
   return blocks;
 }
 
-/** Titre français d'un psaume ou d'un cantique : il ne se lit pas comme du latin. Le titre latin de la base reste dessous. */
-function translateHeadings(blocks: readonly DisplayBlock[], psalms: readonly PlacedPsalm[]): DisplayBlock[] {
-  const titles = new Map(psalms.map((psalm) => [psalm.rank, psalm]));
+/** Titre français d'un psaume ou d'une leçon : il ne se lit pas comme du latin. Le titre latin de la base reste dessous. */
+function translateHeadings(
+  blocks: readonly DisplayBlock[],
+  headings: readonly PlacedHeading[],
+): DisplayBlock[] {
+  const titles = new Map(headings.map((heading) => [heading.rank, heading]));
   return blocks.map((block) => {
-    const psalm = block.kind === 'heading' ? titles.get(readRank(block)) : undefined;
-    if (block.kind !== 'heading' || psalm === undefined) return block;
-    const { title, titleLanguage: language, latinTitle, spoken } = psalm;
+    const heading = block.kind === 'heading' ? titles.get(readRank(block)) : undefined;
+    if (block.kind !== 'heading' || heading === undefined) return block;
+    const { title, titleLanguage: language, latinTitle, spoken } = heading;
     return latinTitle === null
       ? { ...block, language, spoken }
       : { ...block, text: title, latinTitle, language, spoken };
   });
 }
 
-/** Sous-repères : un par psaume, dans une partie qui en a plusieurs. Les flèches s'y arrêtent. */
-function createPsalmMarks(
+/**
+ * Sous-repères : un par psaume ou leçon, dans une partie qui en a plusieurs. Les flèches s'y arrêtent, sur ce qui s'y dit
+ * d'abord : l'antienne avant le psaume, la bénédiction avant la leçon.
+ */
+function createPlaceMarks(
   partId: string,
-  psalms: readonly PlacedPsalm[],
+  headings: readonly PlacedHeading[],
   blocks: readonly HourPageBlock[],
 ): ReadingMark[] {
-  if (psalms.length < 2) return [];
-  return psalms.flatMap(({ rank, title, titleLanguage }) => {
-    const block = blocks[findPlace(blocks, rank)];
+  if (headings.length < 2) return [];
+  return headings.flatMap(({ startRank, title, titleLanguage }) => {
+    const block = blocks[findPlace(blocks, startRank)];
     return block === undefined
       ? []
       : [{ id: block.id, title, titleLanguage, parentId: partId, isStep: true }];
@@ -124,12 +131,10 @@ const listSources = ({ blocks }: HourPart): TextSource[] =>
   );
 
 /** Partie dite. `null` : elle n'a que des rubriques, et les réglages les masquent. */
-function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltPart | null {
-  const { hour, resolve, settings } = context;
-  const names = nameHourPart(part, hour);
-  const { passages, psalms, lines }: HourPartContent = readHourPart(part, resolve);
+function buildSaidPart({ id, names, part }: PagePart, { resolve, settings }: PageContext): BuiltPart | null {
+  const { passages, headings, lines }: HourPartContent = readHourPart(part, resolve);
   const prayer: PrayerPart = { id, heading: { ...names, signLegend: null }, isCanon: false, passages };
-  const blocks = insertLines(translateHeadings(buildDisplayBlocks(prayer, settings), psalms), id, lines);
+  const blocks = insertLines(translateHeadings(buildDisplayBlocks(prayer, settings), headings), id, lines);
   const isBare = hasOnlyTitle(blocks);
   if (part.isAssembled && isBare && isHiddenBySettings(prayer, settings)) return null;
   // Une partie que le moteur n'a pas su assembler, ou qu'il rend vide, se dit : jamais un titre sans rien dessous.
@@ -145,12 +150,11 @@ function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltP
   return {
     parts: [{ ...listed, sources: listSources(part) }],
     blocks,
-    marks: [mark, ...createPsalmMarks(id, psalms, blocks)],
+    marks: [mark, ...createPlaceMarks(id, headings, blocks)],
   };
 }
 
-function buildOmittedPart(part: HourPart, id: string, { hour }: PageContext): BuiltPart {
-  const { title } = nameHourPart(part, hour);
+function buildOmittedPart({ id, names: { title }, part }: PagePart, { hour }: PageContext): BuiltPart {
   const line = createOmissionBlock(id, 'part', describeOmittedPart(part.key, hour));
   const listed = { id, title, nature: 'ordinary', isOmitted: true, omittedWords: OMITTED_WORDS } as const;
   return {
@@ -158,14 +162,6 @@ function buildOmittedPart(part: HourPart, id: string, { hour }: PageContext): Bu
     blocks: [{ ...line, spaceBefore: LINE_SPACE_EM.omittedPart }],
     marks: [],
   };
-}
-
-/** Identifiant de chaque partie : sa clé, ou « opening.2 » si l'heure en a deux. */
-function listPartIds(parts: readonly HourPart[]): string[] {
-  return parts.map(({ key }, index) => {
-    const rank = parts.slice(0, index + 1).filter((part) => part.key === key).length;
-    return rank === 1 ? key : `${key}.${rank}`;
-  });
 }
 
 /** La légende des signes suit le premier titre de la page, et ne dit que les signes de cette page. */
@@ -191,12 +187,10 @@ export function buildHourPage(
   settings: DisplaySettings,
 ): HourPage {
   const context: PageContext = { hour, resolve: createHourTokenResolver(texts), settings };
-  const ids = listPartIds(parts);
-  const built = parts
-    .map((part, index) => {
-      const id = ids[index] ?? part.key;
-      return part.omission === null ? buildSaidPart(part, id, context) : buildOmittedPart(part, id, context);
-    })
+  const built = listPageParts(parts, hour)
+    .map((listed) =>
+      listed.part.omission === null ? buildSaidPart(listed, context) : buildOmittedPart(listed, context),
+    )
     .filter((part) => part !== null);
   return {
     parts: built.flatMap((part) => part.parts),
