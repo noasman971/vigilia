@@ -42,6 +42,14 @@ it('une référence écrite à côté de « propre » prend le reste de la ligne
   for (const reference of references) expect(reference).toHaveStyle({ ...ROOMY, textAlign: 'right' });
 });
 
+it('devant un long titre, « Mémoire : » garde sa largeur : seul le titre va à la ligne', async () => {
+  // S. Matthieu, un mercredi des Quatre-Temps.
+  await openApp('/messe?date=2022-09-21');
+  const [label] = screen.getAllByText(/^Mémoire\s:$/);
+  expect(label).not.toHaveStyle({ flexShrink: 1 });
+  expect(screen.getByText('Feria Quarta Quattuor Temporum Septembris')).toHaveStyle({ flexShrink: 1 });
+});
+
 it('un jeudi, dont le « J » dépasse, la case de la date est plus large que la date', async () => {
   await openApp('/messe?date=2026-12-24');
   const [titlePage] = screen.getAllByText('Jeudi 24 décembre 2026');

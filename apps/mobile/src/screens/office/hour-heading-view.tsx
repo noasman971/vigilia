@@ -58,7 +58,7 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
     <LinkButton
       label={`${other.label}, ${formatDay(other.date)}`}
       onPress={() => choose({ date: other.date, hour: shown.hour })}
-      style={styles.otherDay}
+      isCentered
     />
   );
 }
@@ -93,6 +93,5 @@ function OfficeLines({ office: { title, nextDay, colorLine } }: { readonly offic
 
 const styles = StyleSheet.create({
   centered: { textAlign: 'center' },
-  otherDay: { alignSelf: 'center' },
   titlePage: { gap: SPACE[3], paddingVertical: SPACE[4] },
 });

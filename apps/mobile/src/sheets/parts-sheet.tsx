@@ -160,13 +160,14 @@ function RowNode({ row, color }: { readonly row: PartsRow; readonly color: Litur
   const size = NODE_SIZE[row.isCurrent ? 'current' : row.isInsidePart ? 'place' : 'part'];
   const fill = row.isCurrent ? colors.liturgical[color] : row.isInsidePart ? colors.contour : colors.blockLit;
   return (
-    <View
-      style={[
-        styles.node,
-        { left: THREAD.x - size / 2, marginTop: -size / 2, width: size, height: size },
-        { backgroundColor: fill, borderColor: colors.contour },
-      ]}
-    />
+    <View style={[styles.nodePlace, { left: THREAD.x - size / 2 }]}>
+      <View
+        style={[
+          styles.node,
+          { width: size, height: size, backgroundColor: fill, borderColor: colors.contour },
+        ]}
+      />
+    </View>
   );
 }
 
@@ -197,5 +198,7 @@ const styles = StyleSheet.create({
   // Le titre et les mots se partagent la ligne : ni l'un ni l'autre dans une case à sa mesure (`AppText`).
   title: { flexGrow: 1, flexShrink: 1 },
   words: { flexGrow: 1, flexShrink: 1, paddingRight: SPACE[2], textAlign: 'right' },
-  node: { position: 'absolute', top: '50%', borderRadius: RADIUS.round, borderWidth: STROKE.contour },
+  // Toute la hauteur de la ligne, et non « top: 50 % » : Yoga ne compte pas les marges du haut et du bas.
+  nodePlace: { position: 'absolute', top: 0, bottom: 0, justifyContent: 'center' },
+  node: { borderRadius: RADIUS.round, borderWidth: STROKE.contour },
 });

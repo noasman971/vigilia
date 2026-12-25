@@ -27,4 +27,5 @@ it('au temps pascal, l’écran s’ouvre sur le Regina cæli', async () => {
   await openApp('/angelus');
   expect(screen.getByRole('radio', { name: 'Prière : Regina cæli' })).toBeChecked();
   expect(screen.getByLabelText(/^Regína cæli/)).toBeOnTheScreen();
+  expect(screen.getByText(/^Au temps pascal, cette page s’ouvre sur le Regina cæli/)).toBeOnTheScreen();
 });

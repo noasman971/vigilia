@@ -25,13 +25,18 @@ export function Button({ label, icon, style, ...rest }: ButtonProps) {
   );
 }
 
+type LinkButtonProps = ButtonProps & {
+  /** Vrai : sur une page de titre, où les lignes d'un long lien se centrent aussi. */
+  readonly isCentered?: boolean;
+};
+
 /** Action secondaire : un mot souligné, sans cadre. */
-export function LinkButton({ label, icon, style, ...rest }: ButtonProps) {
+export function LinkButton({ label, icon, isCentered = false, style, ...rest }: LinkButtonProps) {
   const { colors } = useAppTheme();
   return (
-    <Touchable {...rest} style={[styles.link, style]}>
+    <Touchable {...rest} style={[styles.link, isCentered && styles.centered, style]}>
       {icon !== undefined && <Icon name={icon} color={colors.inkSoft} />}
-      <AppText type="small" tone="inkSoft" style={styles.underlined}>
+      <AppText type="small" tone="inkSoft" style={[styles.underlined, isCentered && styles.centeredText]}>
         {label}
       </AppText>
     </Touchable>
@@ -51,5 +56,7 @@ const styles = StyleSheet.create({
   },
   label: { flexShrink: 1, textAlign: 'center' },
   link: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: SPACE[2] },
+  centered: { alignSelf: 'center' },
+  centeredText: { textAlign: 'center' },
   underlined: { flexShrink: 1, textDecorationLine: 'underline' },
 });

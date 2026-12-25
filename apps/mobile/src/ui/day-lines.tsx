@@ -68,19 +68,24 @@ type LabelledTitleProps = LineStyle & {
 
 /**
  * Mots français, puis un titre latin : deux textes, pour que le lecteur d'écran change de voix entre les
- * deux.
+ * deux. Seul le titre rétrécit : un peu moins de place, et « Mémoire : » se coupait au milieu du mot.
  */
 export function LabelledTitle(props: LabelledTitleProps) {
   const { label, title, type = 'ui', tone = 'ink', isCentered = false } = props;
   const { shape } = useAppTheme();
   const family = isCentered ? FONT.text : FONT.textMedium;
-  const text = [styles.words, isCentered && styles.centeredText];
   return (
     <View style={[styles.memory, isCentered && styles.centered, shape.isNarrow && styles.stacked]}>
-      <AppText type={type} tone={tone} family={family} style={text}>
+      <AppText type={type} tone={tone} family={family} style={isCentered && styles.centeredText}>
         {label}
       </AppText>
-      <AppText type={type} tone={tone} family={family} language="la" style={text}>
+      <AppText
+        type={type}
+        tone={tone}
+        family={family}
+        language="la"
+        style={[styles.words, isCentered && styles.centeredText]}
+      >
         {title}
       </AppText>
     </View>

@@ -144,7 +144,9 @@ describe('jours', () => {
   it('le Vendredi saint : ce qui ne se dit pas est écrit', async () => {
     await openApp('/office?date=2026-04-03');
     expect(screen.getAllByText('Pas de Gloria Patri ici.')).toHaveLength(4);
-    expect(screen.getByRole('button', { name: /^Complies d’aujourd’hui, / })).toBeOnTheScreen();
+    const link = screen.getByRole('button', { name: /^Complies d’aujourd’hui, / });
+    // Sur plusieurs lignes, à 200 %, il reste centré comme la page de titre.
+    expect(within(link).getByText(/^Complies/)).toHaveStyle({ textAlign: 'center' });
   });
 
   it('un psaume se dit en français avec ses versets, son texte en latin', async () => {
@@ -152,16 +154,16 @@ describe('jours', () => {
     const heading = screen.getByRole('header', { name: 'Psaume 33, versets 2 à 11' });
     expect(heading.props.accessibilityLanguage).toBe('fr');
   });
-});
-
-it.each<[string, WindowSize]>([
-  ['à 200 %', { width: 360, height: 740, fontScale: 2 }],
 
   it('le cantique porte le nom français de sa partie, et dessous le titre latin de nos textes', async () => {
     await openApp('/office');
     const heading = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
     expect(within(heading).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
   });
+});
+
+it.each<[string, WindowSize]>([
+  ['à 200 %', { width: 360, height: 740, fontScale: 2 }],
   ['à 200 % sur un petit écran', { width: 320, height: 640, fontScale: 2 }],
   ['couché', { width: 844, height: 390, fontScale: 1 }],
   ['sur une tablette', { width: 820, height: 1180, fontScale: 1 }],
@@ -175,8 +177,6 @@ it.each<[string, WindowSize]>([
   expect(getParts()).toBeOnTheScreen();
 });
 
-it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
-  createSettingsSession(preferences).update({ language: 'both' });
 it('changer de thème pendant la lecture refait les titres : repeints à leur place, ils perdaient leurs jambages', async () => {
   await openApp('/office');
   const readTitles = () =>
@@ -204,6 +204,8 @@ it('changer de thème pendant la lecture refait les lettrines : repeintes à leu
   expect(readCapital()).toHaveStyle({ color: COLORS.dark.ink });
 });
 
+it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
+  createSettingsSession(preferences).update({ language: 'both' });
   await openApp('/office');
   expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
   await press('Afficher le latin seul');

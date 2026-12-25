@@ -11,7 +11,8 @@ import { PrayerFrame } from './prayer-frame';
 
 /** Phrases de l'écran, à valider par le propriétaire. */
 const MISSING_ANGELUS_TEXT = 'Le texte de l’Angélus n’est pas encore dans l’app. Prenez votre livre.';
-const CHOICE_NOTE = 'Au temps pascal, l’app s’ouvre sur le Regina cæli ; le reste de l’année, sur l’Angélus.';
+const CHOICE_NOTE =
+  'Au temps pascal, cette page s’ouvre sur le Regina cæli ; le reste de l’année, sur l’Angélus.';
 
 const TITLES: Readonly<Record<AngelusChoice, string>> = {
   angelus: 'Angélus',
