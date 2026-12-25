@@ -279,8 +279,9 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     `093-5` (VAR n. 37).
   - **Pour L10 et L13.** La semaine du mois est `HourOffice.monthWeek`. La lecture des textes (`src/office/texts/`)
     recalcule encore celle de DO : sous `last-weeks-omitted`, titre et textes ne s'accordent pas.
-  - **Pour L16.** Le Petit Office ne consulte aucun de ces points : il n'a pas de mémoires. Son office du soir vient de
-    `computeHourOffice`.
+  - **Pour L16.** Le Petit Office n'a pas de mémoires : ne pas lire `commemorations`. L'Avent et le Carême
+    de son formulaire suivent l'office de l'heure (`week` : le samedi soir, celle du dimanche) ; Noël, la date civile
+    (`hc` l. 1885-1893).
   - **Décisions des heures.** `DECISION_POINTS_OF_THE_HOURS` les nomme ; `liturgie:comparer` sans `--hours` ne les compte
     pas. Un lot qui branche une décision des heures l'y ajoute, avec ses jours dans `hour-decision-days.test.ts`.
     `listDayDecisions` lit Laudes, et de Vêpres les décisions des heures seules ; une décision consultée à une autre heure
