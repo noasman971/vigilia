@@ -10,7 +10,6 @@ import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
   computeHour,
-  computeHourOffice,
   convertDayOfYearToDate,
   countDaysInYear,
   formatCivilDate,
@@ -79,7 +78,7 @@ function listGaps(hour: ComposedHour): string[] {
 }
 
 /**
- * Heures de 2020-2050 dont le texte change des réglages courants à la politique de fidélité. Les
+ * Heures de 2020-2050 dont le texte change des réglages du 25 décembre 2026 à la politique de fidélité. Les
  * documents qui disent les huit heures égales à Divinum Officium donnent ce nombre (`office-documents-files.test.ts`).
  */
 const HOURS_CHANGED_BY_SETTINGS = 25;
@@ -99,8 +98,10 @@ describe('computeHour', () => {
   );
 
   test('les mémoires que l’office annonce se disent, à Laudes et à Vêpres, et nulle part ailleurs', () => {
+    // Politique de fidélité : les nombres sont ceux de l'oracle, quel que soit le réglage courant.
+    const settings = parseEngineSettings({ policy: 'divinum-officium' });
     const countMemories = (id: OfficeHour): number => {
-      const hours = DAYS_OF_2026.map((date) => computeHour(date, id, INPUT));
+      const hours = DAYS_OF_2026.map((date) => computeHour(date, id, { ...INPUT, settings }));
       const said = hours.filter(({ parts }) =>
         parts.some(({ key, blocks }) => key === 'commemorations' && blocks.length > 0),
       );
@@ -141,8 +142,9 @@ describe('computeHour', () => {
     const found = DAYS_OF_2026.flatMap((date) =>
       listParenthesized(listItems(computeHour(date, 'matins', INPUT))),
     );
-    // Aucune clé de la comparaison ne voit ce sens : 0 écart n'en dit rien. Relues une à une sur 2020-2050 (docs/office.md,
-    // 11.7) : des incises du texte, et les lettres des Lamentations le 15 septembre ; aucune n'est une rubrique.
+    // Aucune clé de la comparaison ne voit ce sens : 0 écart n'en dit rien. Relues une à une sur 2020-2050, 67 incises
+    // distinctes en 1 942 endroits (docs/office.md, 11.7) : le texte lui-même, et les lettres des Lamentations le 15
+    // septembre ; aucune n'est une rubrique.
     expect(found.length).toBeGreaterThan(40);
     expect(new Set(found.map(({ parentheses }) => parentheses))).toEqual(new Set(['said']));
     const sections = found.flatMap(({ sources }) => sources.map(({ section }) => section));
@@ -171,45 +173,87 @@ describe('computeHour', () => {
     expect(commons).toContain('Commune/C2');
     expect(citedOffices).toEqual(expect.arrayContaining(['Tempora/Pasc0-0', 'Sancti/12-25', 'Sancti/01-06']));
   }, 300_000);
+});
 
-  test('réglages courants : 25 heures de 2020-2050 s’écartent de la politique de fidélité, chacune par sa décision', () => {
-    const FIDELITY = parseEngineSettings({ policy: 'divinum-officium' });
-    const DAY_HOURS = OFFICE_HOURS.filter((hour) => !EVENING_HOURS.has(hour));
-    const readText = (date: CivilDate, hour: OfficeHour, settings: EngineSettings) =>
-      JSON.stringify(computeHour(date, hour, { ...INPUT, settings }).parts);
-    const describeOffice = (date: CivilDate, hour: OfficeHour, settings: EngineSettings) =>
-      JSON.stringify({ ...computeHourOffice(date, hour, INPUT.data, settings), explanation: null });
-    /** Heures à relire : de Matines à None, l'office est celui de Laudes (Matines : l'Écriture en plus) ; à Complies, celui de Vêpres. */
-    const listHoursToRead = (date: CivilDate): readonly OfficeHour[] => {
-      const isChanged = (hour: OfficeHour) =>
-        describeOffice(date, hour, INPUT.settings) !== describeOffice(date, hour, FIDELITY);
-      return [
-        ...(isChanged('matins') || isChanged('lauds') ? DAY_HOURS : []),
-        ...(isChanged('vespers') ? EVENING_HOURS : []),
-      ];
-    };
-    const changed = new Map<string, number>();
-    for (let year = 2020; year <= 2050; year += 1) {
-      for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
-        const date = convertDayOfYearToDate(year, dayOfYear);
-        for (const hour of listHoursToRead(date)) {
-          const fidelity = readText(date, hour, FIDELITY);
-          if (readText(date, hour, INPUT.settings) === fidelity) continue;
-          // La décision du jour, remise seule à l'option de Divinum Officium, rend son texte.
-          const decisionId = hour === 'vespers' ? 'sameClassConcurrence' : 'saturdayJanuary12Office';
-          const restored = parseEngineSettings({ overrides: { [decisionId]: 'do' } });
-          expect(readText(date, hour, restored), `${formatCivilDate(date)} ${hour}`).toBe(fidelity);
-          changed.set(formatCivilDate(date), (changed.get(formatCivilDate(date)) ?? 0) + 1);
-        }
-      }
-    }
-    expect(Object.fromEntries(changed)).toEqual({
-      '2030-01-12': 6,
-      '2036-01-12': 6,
-      '2038-07-01': 1,
-      '2041-01-12': 6,
-      '2047-01-12': 6,
+/** Heure dont le texte change, et la décision qui, remise seule à l'option de Divinum Officium, rend son texte. */
+type ChangedHour = {
+  readonly date: string;
+  readonly hour: OfficeHour;
+  readonly decisionId: string | undefined;
+};
+
+/**
+ * Heures dont le texte change avec ces options. Une décision que l'heure ne consulte pas ne peut rien y changer : l'heure est
+ * relue dès que son office **ou ses textes** en consultent une, même si l'office reste le même.
+ * @param overrides Options à la place de celles de Divinum Officium.
+ * @param years Années.
+ */
+function listChangedHours(overrides: EngineSettings['overrides'], years: readonly number[]): ChangedHour[] {
+  const compute = (date: CivilDate, hour: OfficeHour, options: EngineSettings['overrides']) =>
+    computeHour(date, hour, {
+      ...INPUT,
+      settings: parseEngineSettings({ policy: 'divinum-officium', overrides: options }),
     });
-    expect([...changed.values()].reduce((sum, count) => sum + count, 0)).toBe(HOURS_CHANGED_BY_SETTINGS);
+  const readText = ({ parts }: ComposedHour) => JSON.stringify(parts);
+  const ids = Object.keys(overrides) as (keyof typeof overrides)[];
+  return years.flatMap((year) =>
+    Array.from({ length: countDaysInYear(year) }, (_, index) =>
+      convertDayOfYearToDate(year, index + 1),
+    ).flatMap((date) =>
+      OFFICE_HOURS.flatMap((hour) => {
+        const fidelity = compute(date, hour, {});
+        const decisions = [...fidelity.office.explanation.decisions, ...fidelity.explanation.decisions];
+        const consulted = ids.filter((id) => decisions.some(({ decisionId }) => decisionId === id));
+        const text = readText(fidelity);
+        if (consulted.length === 0 || readText(compute(date, hour, overrides)) === text) return [];
+        const decisionId = consulted.find(
+          (id) => readText(compute(date, hour, { ...overrides, [id]: 'do' })) === text,
+        );
+        return [{ date: formatCivilDate(date), hour, decisionId }];
+      }),
+    ),
+  );
+}
+
+describe('ce que les options du registre changent au texte des heures', () => {
+  test('une option qui ne change que le texte est vue, l’office restant le même', () => {
+    const changed = listChangedHours({ easterOctaveNuncDimittis: 'no-antiphon' }, [2026]);
+    expect(changed.map(({ date }) => date)).toEqual(
+      ['05', '06', '07', '08', '09', '10'].map((day) => `2026-04-${day}`),
+    );
+    expect(new Set(changed.map(({ hour, decisionId }) => `${hour} ${decisionId}`))).toEqual(
+      new Set(['compline easterOctaveNuncDimittis']),
+    );
+  }, 60_000);
+
+  test('réglages du 25 décembre 2026 : 25 heures de 2020-2050 changent, chacune par sa décision', () => {
+    // Toutes les options d'alors qui ne sont pas celles de Divinum Officium, parmi les décisions qu'une heure consulte ;
+    // écrites ici, et non lues au registre : une réponse du propriétaire ne fait pas échouer ce test.
+    const changed = listChangedHours(
+      {
+        saturdayJanuary12Office: 'saturday-office',
+        sameClassConcurrence: 'preceding-day',
+        commemorationOrder: 'precedence-table',
+        missionSundayCollect: 'sub-unica',
+        dedicationFeasts: 'all-dedications',
+        dayColorSource: 'office-and-mass',
+        triduumOfficeColor: 'violet',
+        pentecostVigilOfficeColor: 'white-until-mass',
+        roseVestments: 'violet-or-rose',
+      },
+      Array.from({ length: 31 }, (_, index) => 2020 + index),
+    );
+    const january = ['2030', '2036', '2041', '2047'].flatMap((year) =>
+      OFFICE_HOURS.filter((hour) => !EVENING_HOURS.has(hour)).map((hour) => ({
+        date: `${year}-01-12`,
+        hour,
+        decisionId: 'saturdayJanuary12Office',
+      })),
+    );
+    const july = { date: '2038-07-01', hour: 'vespers', decisionId: 'sameClassConcurrence' };
+    expect(changed.toSorted((a, b) => a.date.localeCompare(b.date))).toEqual(
+      [...january, july].toSorted((a, b) => a.date.localeCompare(b.date)),
+    );
+    expect(changed).toHaveLength(HOURS_CHANGED_BY_SETTINGS);
   }, 600_000);
 });

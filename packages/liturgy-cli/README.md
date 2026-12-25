@@ -240,11 +240,13 @@ npm run test:contenu -w @vigilia/liturgy-cli
   (`office-psalms.test.ts`, phase 5, lot L5) ;
 - petites heures et Complies : sections que le moteur ne lit pas, absentes du calendrier général ; une antienne et des
   psaumes par heure, par jour et par temps (`office-minor-hours.test.ts`, phase 5, lot L9) ;
-- heures entières, de la date au texte : Laudes, Prime, Tierce, Sexte, None, Vêpres et Complies de chaque jour de 2026,
+- heures entières, de la date au texte : les huit heures de chaque jour de 2026,
   sans absence, chaque texte avec sa source ; mémoires dites les jours où l'office en a (`compute-hour.test.ts`, phase 5) ;
 - jours à part : un exemple par genre de jour, aux huit heures (psaumes, ce qui s'omet, se remplace ou se dit à part) ; ce
   qu'un jour prend à un autre, texte contre texte ; ce qu'en dit l'explication ; un texte absent de la base dit absent
-  (`special-days.test.ts`, phase 5, lot L15).
+  (`special-days.test.ts`, phase 5, lot L15). Le même fichier garde les jours des usages de Divinum Officium que le Code
+  contredit, et cache une section à la fois : chacune doit être dite absente ;
+- heures dont une option du registre change le texte, l'office restant le même ou non (`compute-hour.test.ts`).
 
 Aucun test de ce paquet ne fige l'état d'une entrée du registre ni son réglage courant : politique
 `written-rubrics` ou `divinum-officium`, option imposée, état donné par le test. Une réponse du

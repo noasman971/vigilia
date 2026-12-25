@@ -13,6 +13,7 @@ import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
   computeHour,
   convertDayOfYearToDate,
+  countDaysInYear,
   formatCivilDate,
   getRuleCatalogueEntry,
   OFFICE_HOURS,
@@ -671,6 +672,75 @@ describe('ce qu’un jour prend à un autre', () => {
   });
 });
 
+/**
+ * Usages de Divinum Officium que le Code contredit ou ne dit pas : suivis, dits propres à lui, et soumis au propriétaire (ADR
+ * 0010, section 10). Leurs jours sont nommés : une heure égale à Divinum Officium n'en dit rien.
+ */
+describe('usages de Divinum Officium, de 2020 à 2050', () => {
+  const settings = parseEngineSettings({ policy: 'divinum-officium' });
+  /** Jours où ces heures notent une règle, chacun avec son office. */
+  const listDays = (hours: readonly OfficeHour[], ruleIds: readonly string[]) => {
+    const found = Object.fromEntries(ruleIds.map((id) => [id, [] as string[]]));
+    for (let year = 2020; year <= 2050; year += 1) {
+      for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
+        const date = convertDayOfYearToDate(year, dayOfYear);
+        for (const hour of hours) {
+          const { office, explanation } = computeHour(date, hour, { ...INPUT, settings });
+          const file = 'file' in office ? office.file : '';
+          for (const { ruleId } of explanation.steps) found[ruleId]?.push(`${formatCivilDate(date)} ${file}`);
+        }
+      }
+    }
+    return found;
+  };
+
+  test('Matines : le samedi 16 juillet, le lundi des Rogations, et les deux saints sans ancienne troisième leçon', () => {
+    const [carmel, rogations, alone, joined] = [
+      'matins.weekday-blessings-on-carmel-saturday',
+      'matins.gospel-blessing-on-rogation-monday',
+      'matins.second-lesson-alone',
+      'matins.second-lesson-joined',
+    ] as const;
+    const days = listDays(['matins'], [carmel, rogations, alone, joined]);
+    expect(days[carmel]).toEqual(
+      ['2022', '2033', '2039', '2044', '2050'].map((year) => `${year}-07-16 Sancti/07-16sab`),
+    );
+    expect(days[rogations]).toEqual(
+      [
+        ...['2022-05-23', '2024-05-06', '2027-05-03', '2028-05-22'],
+        ...['2032-05-03', '2033-05-23', '2044-05-23', '2049-05-24'],
+      ].map((date) => `${date} Tempora/Pasc5-1r`),
+    );
+    const countDays = (day: string) => days[alone]!.filter((found) => found.slice(5) === day).length;
+    expect([countDays('01-25 Sancti/01-25r'), countDays('10-24 Sancti/10-24')]).toEqual([27, 26]);
+    expect(days[alone]).toHaveLength(27 + 26);
+    expect(days[joined]!.filter((day) => days[alone]!.includes(day))).toEqual([]);
+    expect(days[joined]!.length).toBeGreaterThan(5000);
+  }, 300_000);
+
+  test('dimanche après l’Ascension : le verset de Laudes et de Vêpres, ce dimanche seulement', () => {
+    const [lauds, vespers] = [
+      'lauds.sunday-after-ascension-versicle',
+      'vespers.sunday-after-ascension-versicle',
+    ] as const;
+    const days = listDays(['lauds', 'vespers'], [lauds, vespers]);
+    expect(new Set(Object.values(days).flatMap((all) => all.map((day) => day.slice(11))))).toEqual(
+      new Set(['Tempora/Pasc6-0']),
+    );
+    // Laudes et secondes Vêpres chaque année ; premières Vêpres, sauf deux fois.
+    expect([days[lauds]!.length, days[vespers]!.length]).toEqual([31, 60]);
+  }, 300_000);
+
+  test('21 août : l’invitatoire dit la première ligne de [Name], jamais sa ligne « Invit= » (question 35)', () => {
+    const [name] = INPUT.texts.findVariants('horas', 'Sancti/08-21', 'Name', 'la');
+    const [first, genitive] = name!.text.trimEnd().split('\n');
+    expect(genitive).toMatch(/^Invit=/u);
+    const invitatory = readPart('2026-08-21', 'matins', 'invitatory');
+    expect(invitatory).toContain(first);
+    expect(invitatory).not.toContain(genitive!.replace('Invit=', ''));
+  });
+});
+
 describe('ce que dit l’explication', () => {
   /** Numéros que donnent les parties omises, et que nulle règle notée ne cite ; paramètres restés vides. */
   const listProblems = (date: string, hour: OfficeHour): readonly string[] => {
@@ -694,6 +764,41 @@ describe('ce que dit l’explication', () => {
       OFFICE_HOURS.flatMap((hour) => listProblems(date, hour)),
     );
     expect(problems).toEqual([]);
+  });
+
+  /** Phrases d'une heure, entières, dont la règle a ce nom. */
+  const listPhrases = (date: string, hour: OfficeHour, name: RegExp): readonly string[] =>
+    compute(date, hour).explanation.steps.flatMap(({ ruleId, parameters }) =>
+      name.test(ruleId)
+        ? [
+            getRuleCatalogueEntry(ruleId).summary.replace(/\{(\w+)\}/gu, (_, key: string) =>
+              String(parameters[key]),
+            ),
+          ]
+        : [],
+    );
+
+  test('14 septembre : le répons bref et le verset ne se lisent pas au même endroit, la phrase le dit', () => {
+    for (const hour of SMALL_HOURS) {
+      expect(listPhrases('2026-09-14', hour, /responsory/u), hour).toEqual([
+        'Répons bref : celui de l’office. Verset : celui de Sancti/05-03, que l’office de ce jour reprend.',
+      ]);
+    }
+  });
+
+  test('Quatre-Temps de septembre : l’oraison est dite de la semaine du mois, où elle se lit', () => {
+    for (const [date, file] of [
+      ['2026-09-23', 'Tempora/093-3'],
+      ['2026-09-25', 'Tempora/093-5'],
+      ['2026-09-26', 'Tempora/093-6'],
+    ] as const) {
+      expect(listPhrases(date, 'lauds', /own-collect/u)).toEqual([`Oraison de l’office lui-même (${file}).`]);
+      const [oration] = compute(date, 'lauds').parts.filter(({ key }) => key === 'oration');
+      const files = listItems([oration!]).flatMap((item) => ('sources' in item ? item.sources : []));
+      expect(files.filter(({ section }) => section === 'Oratio').map((source) => source.file)).toEqual([
+        file,
+      ]);
+    }
   });
 
   test('« verset » ou « antienne » à la place du capitule : ce que le texte est', () => {
@@ -756,14 +861,23 @@ describe('un texte absent de la base est dit absent', () => {
     ['2026-04-05', 'lauds', 'versicle', 'Tempora/Pasc0-0', 'Versum 2'],
     ['2026-05-24', 'terce', 'hymn', 'Psalterium/Special/Minor Special', 'Hymnus Pasc7 Tertia'],
     ['2026-11-02', 'lauds', 'conclusion', 'Sancti/11-02', 'Conclusio'],
+    // Leçons réunies : la seconde des deux, à l'Écriture du jour, puis à la vie du saint.
+    ['2026-01-26', 'matins', 'nocturns', 'Tempora/Epi3-1', 'Lectio3'],
+    ['2026-01-26', 'matins', 'nocturns', 'Sancti/01-26', 'Lectio6'],
+    ['2026-03-25', 'matins', 'nocturns', 'Sancti/03-25', 'Ant Matutinum 12'],
+    ['2026-01-26', 'terce', 'short-responsory', 'Commune/C2-1', 'Responsory Breve Tertia'],
+    ['2026-01-01', 'prime', 'martyrology', 'Martyrologium/01-02', 'Martyrologium'],
+    ['2026-04-05', 'prime', 'martyrology', 'Martyrologium/Mobile', 'Pasc0-1'],
+    ['2026-12-10', 'prime', 'short-responsory', 'Psalterium/Special/Prima Special', 'Responsory Adv'],
   ] as const)('%s, %s, %s : %s [%s]', (date, hour, key, file, section) => {
     const listAbsences = (input: HourInput) =>
       compute(date, hour, input).parts.flatMap((part) =>
         listItems([part]).flatMap((item) => (item.kind === 'absence' ? [{ key: part.key, item }] : [])),
       );
     expect(listAbsences(INPUT)).toEqual([]);
-    expect(listAbsences(hideSection(file, section))).toEqual([
-      { key, item: { kind: 'absence', file, section } },
-    ]);
+    // Une antienne se dit avant et après son psaume : son absence aussi.
+    const found = listAbsences(hideSection(file, section));
+    expect(found).toHaveLength(section.startsWith('Ant ') ? 2 : 1);
+    for (const absence of found) expect(absence).toEqual({ key, item: { kind: 'absence', file, section } });
   });
 });
