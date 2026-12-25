@@ -16,6 +16,7 @@ import { useHoursOracle } from './support/hours-process.ts';
 import {
   compareMatins,
   compareWholeMatins,
+  listMatinsExplanationProblems,
   type MATINS_KEYS,
   type MatinsComparison,
   type WholeMatins,
@@ -53,6 +54,9 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
   // Annonciation remise après l'octave de Pâques ; vigile de Noël un dimanche.
   ['2027-04-05', '2027-04-05'],
   ['2028-12-24', '2028-12-24'],
+  // Explication d'une leçon : commun sans répons à l'office ; leçon abrégée sans ancienne 4e, avec celle du commun.
+  ['2020-08-22', '2020-08-22'],
+  ['2020-10-23', '2020-10-23'],
   // Leçons : jours que nomme une décision (S. Jacques, 12 janvier, S. Paul) ; Écriture de S. Jacques le 11 mai ;
   // dimanche dans l'octave de Noël.
   ['2021-05-02', '2021-05-02'],
@@ -82,6 +86,7 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
 let database: OpenedContentDatabase | undefined;
 const comparisons: MatinsComparison[] = [];
 const wholes: WholeMatins[] = [];
+const explanationProblems: string[] = [];
 
 beforeAll(async () => {
   if (!existsSync(PUBLIC_DATABASE_PATH)) {
@@ -93,6 +98,7 @@ beforeAll(async () => {
     const hours: readonly OracleHour[] = await runHours({ from, to, hours: ['Matutinum'] });
     comparisons.push(...hours.flatMap((hour) => compareMatins(hour, base)));
     wholes.push(...hours.map((hour) => compareWholeMatins(hour, base)));
+    explanationProblems.push(...hours.flatMap((hour) => listMatinsExplanationProblems(hour, base)));
   });
 });
 afterAll(() => database?.close());
@@ -160,6 +166,10 @@ describe('Matines égales à Divinum Officium', () => {
       expect(engine.length, date).toBeGreaterThan(2000);
     }
   });
+});
+
+test('explication : chaque leçon dit une source, celle où elle se lit, et celle de son répons', () => {
+  expect(explanationProblems).toEqual([]);
 });
 
 describe('jours que la règle change : la comparaison les voit', () => {

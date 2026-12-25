@@ -10,6 +10,8 @@ import { HOUR_KEYS } from '../../src/liturgy/hours-keys.ts';
 import type { OracleHour } from '../../src/liturgy/hours-line.ts';
 import { createOracleHourContext, type OfficeBase } from '../../src/liturgy/hours-oracle-office.ts';
 import { readMatinsContent } from '../../src/liturgy/matins-reading.ts';
+import { getLastLesson } from '../../../../packages/liturgy-engine/src/office/matins/te-deum.ts';
+import { listExplanationProblems } from '../../../../packages/liturgy-engine/test/support/matins-explanation.ts';
 import { compareHourScript, compareHourText, type SectionStatus } from '../../src/liturgy/whole-hours.ts';
 import { createOracleProviders } from './oracle-providers.ts';
 
@@ -72,6 +74,19 @@ export function compareMatins(
     .filter(({ label }) => SECTIONS.test(label))
     .map(({ label, ...section }): MatinsComparison => ({ date, what: `script : ${label}`, ...section }));
   return [...keys, ...script];
+}
+
+/**
+ * Leçons dont l'explication ne dit pas le livre lu, avec leur jour ; vide si tout est juste.
+ * @param oracle Matines de l'oracle.
+ * @param base Base publique.
+ */
+export function listMatinsExplanationProblems(oracle: OracleHour, base: OfficeBase): readonly string[] {
+  const context = createOracleHourContext(oracle, base);
+  const lessons = Array.from({ length: getLastLesson(context) }, (_, index) => index + 1);
+  return lessons
+    .flatMap((lesson) => listExplanationProblems(context, lesson))
+    .map((problem) => `${oracle.date}, ${problem}`);
 }
 
 /** Fournisseurs du moteur ; l'oraison vient de l'oracle, jusqu'au lot L11. */
