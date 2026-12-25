@@ -155,7 +155,7 @@ export type SessionEvent =
   | { readonly kind: 'left' }
   /**
    * La clé est détruite (section 9, étape 2) : il n'y a plus rien à sceller, à rouvrir ni à dire de l'ancien carnet.
-   * Jamais avant : si cette étape échoue, rien n'a changé et le texte ouvert reste. L'écran dit alors « Carnet effacé ».
+   * À ne pas raconter avant : si cette étape échoue, rien n'a changé, et le texte ouvert reste.
    */
   | { readonly kind: 'erased' };
 

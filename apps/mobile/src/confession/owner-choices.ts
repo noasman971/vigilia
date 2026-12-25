@@ -5,9 +5,10 @@
  * suivent (`notebook-words.ts`), et les tests essaient déjà les deux options.
  * Aucune de ces valeurs n'est décidée : d'ici là, rien n'est diffusé.
  *
- * Trois recommandations sont dans la forme du code, pas dans une valeur : le verrou est celui du téléphone (point 2,
- * `judgePhoneAnswer`), rien ne s'efface sans que la personne le demande (point 4), et les notes sont une page, pas une
- * liste (point 16, `NotesPage`). Les autres points ne touchent pas encore de code.
+ * Quatre recommandations sont dans la forme du code, pas dans une valeur : le verrou est celui du téléphone (point 2,
+ * `judgePhoneAnswer`), rien ne s'efface sans que la personne le demande (point 4), les notes sont une page, pas une liste
+ * (point 16, `NotesPage`), et une perte s'oublie si le téléphone arrête l'app (point 18, `hasLostChange`). Les autres points
+ * ne touchent pas encore de code.
  */
 
 /** Point 3 : verrou allumé tant que la personne n'a rien choisi. Un téléphone sans code ouvre quand même, et l'app le dit. */

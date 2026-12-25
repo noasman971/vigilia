@@ -304,6 +304,8 @@ describe('sans activité (point 15)', () => {
       for (const event of [{ kind: 'ticked' }, { kind: 'touched' }, { kind: 'retried' }] as const) {
         expect(at(10 * MINUTE, stuck, event).step.kind).toBe('closed');
       }
+      // Rien ne s'écrit ici : un changement n'y est pas une activité.
+      expect(at(9 * MINUTE, stuck, { kind: 'changed' })).toBe(stuck);
       // Une personne encore là garde l'écran.
       const touched = at(9 * MINUTE, stuck, { kind: 'touched' });
       expect(at(18 * MINUTE, touched).step.kind).toBe('stuck');
