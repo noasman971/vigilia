@@ -104,6 +104,13 @@ describe('les huit heures', () => {
     },
   );
 
+  it('la grille garde le jour de l’heure lue, même un autre que celui du téléphone', async () => {
+    await openApp('/office?date=2026-12-26&heure=none');
+    await press('Laudes');
+    expect(screen.getByRole('header', { name: 'Laudes' })).toBeOnTheScreen();
+    expect(queryDate(/^Samedi 26 décembre 2026/)).toBeOnTheScreen();
+  });
+
   it('au bout de la page, une touche mène à l’heure suivante du même jour ; après Complies, aucune', async () => {
     await openApp('/office?date=2026-12-26&heure=none');
     await press('Heure suivante : Vêpres');

@@ -44,6 +44,20 @@ describe('parties et repères', () => {
     expect(page.blocks.find(({ isPartTitle }) => isPartTitle)).toMatchObject({ latinTitle: 'Hymnus' });
   });
 
+  test('la légende suit le premier titre seul, et ne nomme que les signes de la page', () => {
+    const readLegends = (...texts: readonly string[]) =>
+      buildPage([
+        hourPart('opening', [piece(LOREM)]),
+        hourPart(
+          'oration',
+          texts.map((text) => piece(text)),
+        ),
+      ]).blocks.flatMap((block) => (block.kind === 'partTitle' ? [block.signLegend] : []));
+    expect(readLegends('V. Lorem.\nR. Ipsum.')).toEqual(['℣ : verset. ℟ : répons.', null]);
+    expect(readLegends('V. Lorem.')).toEqual(['℣ : verset.', null]);
+    expect(readLegends('Lorem.')).toEqual([null, null]);
+  });
+
   test('deux débuts : le second, avec le Confiteor, a son nom et son identifiant', () => {
     const page = buildPage([
       hourPart('opening', [piece(LOREM)]),
