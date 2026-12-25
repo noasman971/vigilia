@@ -150,6 +150,12 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
+Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres**, sauf
+l'oraison et les mémoires (lot L11). `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
+capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat* (`selectGospelCanticle`, décision
+`fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
+`HourContext`.
+
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
 `openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Complies sont entières ; les autres heures
@@ -256,7 +262,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (82 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré (`lowMassIncensation`) ; vrai si le point est écrit et vu par la comparaison. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (pour l'office : `aprilRogationLitanies`, `easterOctaveNuncDimittis`). |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré (`lowMassIncensation`) ; vrai si le point est écrit et vu par la comparaison. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (pour l'office : `aprilRogationLitanies`, `easterOctaveNuncDimittis`, `fridayBeforePentecostMagnificat`). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |

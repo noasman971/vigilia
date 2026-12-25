@@ -38,7 +38,8 @@ export type MinorHourComparison = {
   readonly engine: string | null;
 };
 
-function findStatus(reference: string | null, engine: string | null): MinorHourStatus {
+/** Statut d'une clé, d'après ses deux textes normalisés. */
+export function findStatus(reference: string | null, engine: string | null): MinorHourStatus {
   if (reference === null || engine === null) return reference === engine ? 'empty' : 'different';
   if (reference === engine) return 'identical';
   return removeBlankLines(reference) === removeBlankLines(engine) ? 'blank-lines' : 'different';

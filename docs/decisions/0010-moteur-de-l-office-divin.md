@@ -65,8 +65,8 @@ les vrais gabarits, et une heure entière peut maintenant se comparer.
 - **Reports d'Écriture** : `Stransfer`, `StJamesRule`, `tferifile`, `resolveitable`. Rien n'est porté avant la réponse
   du propriétaire (section 9) : les seuls jours touchés sont contraires au Code.
 - **Antienne reprise avant le Carême** : `getseant` (`sp` l. 602-609, 631-642), que `getantvers` appelle à Vêpres. La
-  table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis en 2088 [exécuté, 2000-2300] : aucun jour de 2020-2050.
-  L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
+  table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300] : aucun jour de
+  2020-2050. L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
 - **Hors de la phase** : propres locaux, votifs autres que le Petit Office, psautier de Pie XII, traductions (phase
   7), Angélus et prières hors de l'office (phase 6), anticipation de Matines la veille (affaire d'écran ; CR n. 144).
 
@@ -219,9 +219,9 @@ est dans la mémoire **dite**, donc au lot L7.
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8 et L9 faits,
+**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9 et L10 faits,
 relus, corrigés, réunis sur `feature/phase-5-heures` : l'office de chaque heure de 2020-2050 est celui de DO, et Complies
-se composent en entier. L7, L10, L11, L12 et L14 en cours, une copie de travail chacun.
+se composent en entier. L7, L11, L12, L13 et L14 en cours, une copie de travail chacun.
 
 ### 5.2 Contrat de chaque lot
 
@@ -311,7 +311,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre
-  2026, 16 août 2027.
+  2026, 16 août 2027. Fait : `selectMajorHourPsalmody`, `selectGospelCanticle`, `readMajorHourChapter`,
+  `readMajorHourHymn`, `readMajorHourVersicle`, `readFerialPreces`, contexte `MajorHourContext`, une part de
+  `HourContext`. Chaque partie égale à DO de 2020 à 2050, et l'heure entière avec l'oraison de l'oracle
+  ([office.md](../office.md), 4.2). Il lui faut de L6 et L7 : `monthWeek` (hymne d'hiver) et le titre de l'office, rang
+  ancien compris (preces). L11 ajoute l'oraison et les mémoires, puis « Laudes » et « Vespera » à `ASSEMBLED_HOURS`.
 - **L11.** Oraison de toute heure, `[Oratio Matutinum]`, texte des mémoires, conclusion unique, litanies. La règle de
   chaque mémoire se lit par `readOfficeRule(commemoration.ruleLines)` ; `Laudes Litania` aussi dans
   `rules.commemoration` et `rules.scripture`. Preuve : `collect` de toute heure, `commemorationTexts` et
@@ -563,8 +567,10 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
 15. Office votif des défunts (VAR n. 61) et Vêpres des morts du 1er novembre (VAR n. 58) : (a) hors de la phase,
     recommandé ; (b) dans la phase.
 16. Antiennes du *Magníficat* d'avant le Carême qu'une fête a empêchées : DO les reprend un autre soir (`getseant`,
-    en 2004, 2009, 2011, puis 2088). (a) Pas portées, recommandé : n. 192, à vérifier, veut qu'une antienne empêchée soit
-    omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun jour de 2020-2050.
+    en 2004, 2009 et 2011, puis à partir de 2088 : 2088, 2093, 2095…). Exemple : le 25 février 2095, DO dit celle du
+    jeudi de la Septuagésime (« Non licet mihi »), le moteur celle du psautier. (a) Pas portées, recommandé : n. 192, à
+    vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
+    jour de 2020-2050.
 
 **Rubriques relevées par les lots L2 à L5** (rien n'est tranché ; aucune n'a d'entrée au registre ; le moteur suit DO,
 sauf au point 19 ; numéros du Code à vérifier)

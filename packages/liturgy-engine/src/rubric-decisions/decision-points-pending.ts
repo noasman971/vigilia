@@ -43,6 +43,8 @@ export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
   'aprilRogationLitanies',
   // Antiennes du Nunc dimíttis : `office/compline/compline-texts.ts` (lot L9).
   'easterOctaveNuncDimittis',
+  // Antienne du Magníficat : `office/lauds-vespers/gospel-canticle.ts` (lot L10).
+  'fridayBeforePentecostMagnificat',
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
