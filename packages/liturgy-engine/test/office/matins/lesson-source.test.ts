@@ -57,6 +57,43 @@ describe('trois nocturnes (n. 217-219)', () => {
     expect(first({ day: { ...vide, scriptureFile: null }, rank: 6 })).toBe('Communis lectio 1. / Communis 1');
   });
 
+  test('commun « ex » : ses leçons aussi pour un simple de rang 1,5, pas pour une IIIe classe', () => {
+    const headers = [...COMMON, ...WEEKDAY];
+    const first = (rank: number) => read({ day, rank, headers }).lessons[0];
+    expect(first(1.5)).toBe('Communis lectio 1. / Communis 1');
+    expect(first(1.4)).toBe('Feria lectio 1. / Feria 1');
+    expect(first(3)).toBe('Feria lectio 1. / Feria 1');
+  });
+
+  test('un office du temps ne prend pas les leçons d’un commun avant l’Écriture', () => {
+    const input = { day: { ...day, file: 'Tempora/Pent06-1' }, rank: 6, headers: [...COMMON, ...WEEKDAY] };
+    expect(read(input).lessons[0]).toBe('Feria lectio 1. / Feria 1');
+  });
+
+  test('l’Écriture ne donne que le Ier nocturne ; sans leçon ce jour-là, elle ne donne pas ses répons', () => {
+    const vide = { ...day, commune: commune('Commune/C4', 'vide') };
+    const fourth = [...COMMON, ...WEEKDAY, ...buildTestLessons(SCRIPTURE, 'Feria', [4])];
+    expect(read({ day: vide, rank: 6, rule: NINE, headers: fourth }, 9).lessons[3]).toBe(
+      'Communis lectio 4. / Communis 4',
+    );
+    const responsories = [...COMMON, ...buildTestLessons(SCRIPTURE, 'Feria', [], [1])];
+    expect(read({ day: vide, rank: 6, rule: NINE, headers: responsories }, 9).lessons[0]).toBe(
+      'Communis lectio 1. / Communis 1',
+    );
+  });
+
+  test('une Écriture que ses conditions vident laisse la place au commun, et l’explication le dit', () => {
+    const headers = [...COMMON, ...officeSections(SCRIPTURE, { Lectio1: '(rubrica tridentina)\nVetus.' })];
+    const context = createTestMatins({
+      day: { ...day, commune: commune('Commune/C4', 'vide') },
+      rank: 6,
+      rule: NINE,
+      headers,
+    });
+    expect(showLessons(context, 9)[0]).toMatch(/^Communis lectio 1\./u);
+    expect(listRules(context)).not.toContain('matins.lessons-of-scripture');
+  });
+
   test('un commun pris au sanctoral n’est pas un commun de leçons : l’Écriture passe avant', () => {
     const headers = [...buildTestLessons('Sancti/08-15', 'Alia', ALL), ...WEEKDAY];
     const input = { day: { ...day, commune: commune('Sancti/08-15') }, rank: 6, rule: NINE, headers };
@@ -74,6 +111,8 @@ describe('trois nocturnes (n. 217-219)', () => {
     const input = { day: { file, commune: commune('Tempora/Pasc5-4'), scriptureFile: SCRIPTURE }, headers };
     expect(read({ ...input, rank: 5 }).lessons[0]).toBe('Ascensio lectio 1. / Ascensio 1');
     expect(read({ ...input, rank: 3 }).lessons[0]).toBe('Feria lectio 1. / Feria 1');
+    const vide = { ...input.day, commune: commune('Tempora/Pasc5-4', 'vide') };
+    expect(read({ ...input, day: vide, rank: 5 }).lessons[0]).toBe('Feria lectio 1. / Feria 1');
   });
 
   test('aucune source : l’absence se voit, leçon et répons', () => {
@@ -95,11 +134,30 @@ describe('leçons qu’une ligne « in <n> Nocturno » prend à un commun (n. 21
   test.each([
     ['le commun du jour', 'in 1 Nocturno Lectiones ex Commune in 1 loco', 'Communis lectio 1.'],
     ['un commun nommé, et sa série', 'in 1 Nocturno Lectiones ex C8 in 2 loco', 'Secundo loco 1.'],
+    ['un commun nommé, sa section simple', 'in 1 Nocturno Lectiones ex C8 in 1 loco', 'Simplex.'],
     ['un autre nocturne : l’Écriture reste', 'in 3 Nocturno Lectiones ex C8 in 2 loco', 'Feria lectio 1.'],
     ['série absente : le commun du jour', 'in 1 Nocturno Lectiones ex C8 in 3 loco', 'Communis lectio 1.'],
   ])('%s', (_, line, expected) => {
     const { lessons } = read({ day, rank: 6, rule: `${NINE}\n${line}`, headers }, 9);
     expect(lessons[0]!.split(' / ')[0]).toBe(expected);
+  });
+
+  test('IIe nocturne : la série du commun, même quand la règle ôte au Ier ses leçons', () => {
+    const series = officeSections('Commune/C4', { 'Lectio4 in 2 loco': 'Secundo loco 4.' });
+    const rule = `${NINE}\nLectio1 Quad\nin 2 Nocturno Lectiones ex Commune in 2 loco`;
+    const { lessons } = read({ day, rank: 6, rule, headers: [...headers, ...series] }, 9);
+    expect(lessons[3]).toBe('Secundo loco 4. / Communis 4');
+  });
+
+  test('la leçon d’un commun nommé ne donne pas sa suite : l’ancien IIe nocturne reste celui de l’office', () => {
+    const series = officeSections('Commune/C8', {
+      'Lectio4 in 2 loco': 'Secundo loco 4.',
+      Lectio5: 'Dedicatio 5.',
+    });
+    const own = officeSections(TEST_OFFICE_FILE, { Lectio5: 'Propria 5.' });
+    const rule = 'in 2 Nocturno Lectiones ex C8 in 2 loco';
+    const { lessons } = read({ day, rule, headers: [...headers, ...series, ...own] });
+    expect(lessons[2]).toBe('Secundo loco 4. & Propria 5. / Te Deum');
   });
 
   test('fête de IIIe classe : la 2e réunit deux leçons de la même série ; les répons restent ceux du commun', () => {
@@ -174,10 +232,10 @@ describe('un seul nocturne', () => {
   });
 
   test('férie à homélie commémorée : le commun remplace l’Écriture absente, sauf une vigile', () => {
-    const first = (rank: string, reference = '!Matt 5:1-3') => {
+    const readAll = (rank: string, reference = '!Matt 5:1-3', others = COMMON, rule = '') => {
       const file = 'Tempora/Quad1-2';
       const headers = [
-        ...COMMON,
+        ...others,
         ...officeSections(file, {
           Rank: rank,
           Lectio1: `Homilia ficta.\n${reference}`,
@@ -189,11 +247,23 @@ describe('un seul nocturne', () => {
         commemorated: { file, side: 2 },
         scriptureFile: file,
       } as const;
-      return read({ day, headers }).lessons[0];
+      return read({ day, headers, rule }).lessons;
     };
+    const first = (...input: Parameters<typeof readAll>) => readAll(...input)[0];
     expect(first('Feria ficta;;Feria;;2')).toBe('Communis lectio 1. / Communis 1');
     expect(first('In Vigilia ficta;;Feria;;2')).toBe('Homilia ficta. !Matt 5:1-3 / Homilia.');
     expect(first('Feria ficta;;Feria;;2', '!Gen 1:1-3')).toBe('Homilia ficta. !Gen 1:1-3 / Homilia.');
+    // Un commun sans leçons : l'homélie reste.
+    expect(first('Feria ficta;;Feria;;2', undefined, [])).toBe('Homilia ficta. !Matt 5:1-3 / Homilia.');
+    // Une série que la règle nomme passe avant le commun simple.
+    const series = [...COMMON, ...officeSections('Commune/C4', { 'Lectio1 in 2 loco': 'Secundo loco.' })];
+    const rule = 'in 1 Nocturno Lectiones ex Commune in 2 loco';
+    expect(first('Feria ficta;;Feria;;2', undefined, series, rule)).toBe('Secundo loco. / Communis 1');
+    // Au Ier nocturne seulement : la vie du saint garde sa suite.
+    const own = [...COMMON, ...officeSections(TEST_OFFICE_FILE, { Lectio5: 'Propria 5.' })];
+    expect(readAll('Feria ficta;;Feria;;2', undefined, own)[2]).toBe(
+      'Communis lectio 4. & Propria 5. / Te Deum',
+    );
   });
 });
 

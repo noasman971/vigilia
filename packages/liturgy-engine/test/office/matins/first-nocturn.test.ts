@@ -42,7 +42,7 @@ describe('Noël : « Lectio1 TempNat », « Lectio1 OctNat »', () => {
     expect(first(date, 'Lectio1 OctNat')).toEqual(first(date));
   });
 
-  test('dimanche dans l’octave : la 2e leçon réunie garde le 3e répons que l’office écrit', () => {
+  test('dimanche dans l’octave : le 1er répons est de Noël ; la 2e leçon réunie garde le 3e que l’office écrit', () => {
     const file = 'Tempora/Nat1-0';
     const day = {
       file,
@@ -51,7 +51,7 @@ describe('Noël : « Lectio1 TempNat », « Lectio1 OctNat »', () => {
       dayOfWeek: 0,
       week: 'Nat29',
     } as const;
-    const own = buildTestLessons(file, 'Dominica', [7], [3]);
+    const own = buildTestLessons(file, 'Dominica', [7], [1, 3]);
     expect(readAll({ day, rank: 5, rule: 'Lectio1 OctNat', headers: [...headers, ...own] })).toMatchObject({
       lessons: [
         'Dies 29 lectio 1. / Dies 29 1',
@@ -98,6 +98,13 @@ describe('« scriptura1960 » : l’Écriture du jour, IIIe classe', () => {
       'Feria lectio 2. & Feria lectio 3. / Propria 3+',
       'Propria lectio 4. / Te Deum',
     ]);
+  });
+
+  test('un office du temps garde aussi les siens : la règle ne prend que les leçons', () => {
+    const file = 'Tempora/Pent07-3';
+    const headers = [...buildTestLessons(file, 'Tempus', [1, 2, 3]), ...WEEKDAY];
+    const day = { file, title: 'Feria ficta', scriptureFile: SCRIPTURE };
+    expect(read({ ...input, day, rank: 1, headers })[0]).toBe('Feria lectio 1. / Tempus 1');
   });
 
   test('sinon les répons du jour, avant ceux du commun', () => {
@@ -173,6 +180,23 @@ describe('fête d’un apôtre : « StJamesRule= »', () => {
       'Feria 3. / Propria 3+',
     ]);
     expect(rules).toContain('matins.scripture-of-apostle');
+  });
+
+  test('sans répons à elle, elle garde ceux de son commun : seules les leçons viennent du jour', () => {
+    const headers = [
+      ...LESSONS_ONLY,
+      ...officeSections(SCRIPTURE, { Lectio1: 'Feria 1.\n!Jas 1:1' }),
+      ...buildTestLessons(SCRIPTURE, 'Feria', [], [1]),
+      ...buildTestLessons('Commune/C1p', 'Communis', [], [1]),
+    ];
+    const day = {
+      title: 'Ss. Philippi et Jacobi ficta Duplex',
+      commune: { type: 'ex', file: 'Commune/C1p' },
+      scriptureFile: SCRIPTURE,
+    } as const;
+    expect(read({ day, rank: 5, rule: `${NINE}\nStJamesRule=Jas`, headers }, 9)[0]).toBe(
+      'Feria 1. !Jas 1:1 / Communis 1',
+    );
   });
 
   test.each([

@@ -1,7 +1,9 @@
 // Une leçon de Matines telle que l'heure la dit (docs/office.md, 5.5 et 5.6), sans base : titre, fin, nom du saint, *Te
 // Deum*. D'où elle vient : `lesson-source.test.ts` ; ses répons : `lesson-responsory.test.ts`.
 import { describe, expect, test } from 'vitest';
+import { joinTexts, openFileBook } from '../../../src/office/matins/lesson-book.ts';
 import { buildLessonCall, computeMatinsLesson } from '../../../src/office/matins/lessons.ts';
+import type { OfficeText } from '../../../src/office/texts/office-texts.ts';
 import { buildTestLessons, createTestMatins, showText, type TestMatins } from '../../support/matins.ts';
 import { listRules } from '../../support/minor-hours.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
@@ -27,6 +29,24 @@ describe('texte d’une leçon', () => {
 
   test('« ¶ » et l’appel du *Te Deum* sont ôtés', () => {
     expect(readFirst('Textus ¶ fictus.\n&teDeum\n')).toBe('Textus  fictus.\n$Tu autem');
+  });
+});
+
+describe('leçons réunies (n. 220a, 221)', () => {
+  const lookup = (section: string, text: string): OfficeText | null =>
+    openFileBook(createTestMatins({ headers: officeSections(FERIA, { [section]: text }) }), FERIA)(section);
+
+  const EMPTIED = lookup('Lectio5', '(rubrica tridentina)\nVetus.');
+
+  test('une ligne vide entre deux textes, et les sources de chacun ; un texte absent ou vidé n’y est pas', () => {
+    const joined = joinTexts([lookup('Lectio2', 'Secunda.'), null, EMPTIED, lookup('Lectio3', 'Tertia.')]);
+    expect(joined?.text).toBe('Secunda.\n\nTertia.\n');
+    expect(joined?.sources.map(({ section }) => section)).toEqual(['Lectio2', 'Lectio3']);
+  });
+
+  test('aucun texte à dire : rien, et non un texte vide', () => {
+    expect(EMPTIED?.text).toBe('');
+    expect(joinTexts([null, EMPTIED])).toBeNull();
   });
 });
 
@@ -100,6 +120,13 @@ describe('buildLessonCall : les paragraphes dits à la place de l’appel', () =
     expect(blocks).toEqual([
       { title: 'Lectio 1', items: [{ kind: 'absence', file: FERIA, section: 'Lectio1' }] },
       { title: null, items: [{ kind: 'absence', file: FERIA, section: 'Responsory1' }] },
+    ]);
+    // Au dernier livre cherché : le commun, s'il y en a un.
+    const commune = { type: 'vide', file: 'Commune/C4' } as const;
+    const context = createTestMatins({ day: { ...day, commune }, rank: 1 });
+    expect(buildLessonCall(context, 1).blocks?.flatMap(({ items }) => items)).toMatchObject([
+      { kind: 'absence', file: 'Commune/C4' },
+      { kind: 'absence', file: 'Commune/C4' },
     ]);
   });
 });

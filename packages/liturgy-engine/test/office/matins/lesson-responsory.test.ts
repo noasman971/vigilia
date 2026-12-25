@@ -71,15 +71,18 @@ describe('« Glória Patri » (n. 230)', () => {
     '%s : le premier répons reste comme il est écrit',
     (file) => {
       const long = [...RESPONSORY, '&Gloria', REPEAT].join('\n');
-      const input = {
-        day: { file, title: 'Dominica ficta Semiduplex', dayOfWeek: 0 },
-        rank: 7,
-        headers: written(file, { Responsory1: long, Responsory2: long }),
-      } as const;
-      expect(read(1, input).lines).toContain('&Gloria1');
-      expect(read(1, { ...input, day: { ...input.day, file: 'Tempora/Adv2-0' } }).lines).not.toContain(
-        '&Gloria1',
-      );
+      // Le 3e répons suit la 2e leçon, réunie.
+      const sections = { Responsory1: long, Responsory3: long };
+      const readOf = (lesson: number, own: string) =>
+        read(lesson, {
+          day: { file: own, title: 'Dominica ficta Semiduplex', dayOfWeek: 0 },
+          rank: 5,
+          headers: written(own, sections),
+        }).lines;
+      expect(readOf(1, file)).toContain('&Gloria1');
+      // Le 2e ne l'a que s'il est le dernier : à Pâques, où le *Te Deum* suit la 3e leçon.
+      expect(readOf(2, file).includes('&Gloria1')).toBe(file.includes('Pasc'));
+      expect(readOf(1, 'Tempora/Adv2-0')).toEqual(RESPONSORY);
     },
   );
 
@@ -112,6 +115,14 @@ describe('« Allelúja » du temps pascal (n. 229)', () => {
     ]);
     expect(rules).toContain('matins.responsory-alleluia');
     expect(sources(found)).toEqual(['Responsory3', 'Alleluia']);
+  });
+
+  test('à chaque reprise, avant et après le « Glória Patri » qu’il écrit déjà', () => {
+    const headers = written(FERIA, { Responsory3: [...RESPONSORY, '&Gloria', REPEAT].join('\n') });
+    expect(read(3, { day, rank: 1, headers }).lines).toEqual([
+      ...['R. Fictum primum', '* Fictum finis, allelúja.', 'V. Fictum versus.', 'R. Fictum finis, allelúja.'],
+      ...['&Gloria1', 'R. Fictum finis, allelúja.'],
+    ]);
   });
 
   test('rien si le répons les a déjà, ni hors du temps pascal, ni si la base n’a pas le mot', () => {
@@ -147,6 +158,17 @@ describe('rang et livre', () => {
     expect(readThird('Quad3', 1)).toBe('R. Tempus 3 primum');
   });
 
+  test('le 9e après la 3e seulement, et jamais à une fête', () => {
+    const penitential = { week: 'Adv2', dayOfWeek: 0 } as const;
+    const sunday = { ...penitential, file: 'Tempora/Adv2-0', title: 'ficta Semiduplex' };
+    const own = buildTestLessons(sunday.file, 'Tempus', [], [1, 9]);
+    expect(read(1, { day: sunday, rank: 6, headers: own }).lines[0]).toBe('R. Tempus 1 primum');
+    const feast = buildTestLessons(TEST_OFFICE_FILE, 'Propria', [], [3, 9]);
+    expect(read(3, { day: penitential, rank: 7, rule: NINE, headers: feast }).lines[0]).toBe(
+      'R. Propria 3 primum',
+    );
+  });
+
   test('un saint sans répons : ceux de l’Écriture, avec ses leçons (n. 234)', () => {
     const input = { day, headers };
     expect(showLessons(createTestMatins(input)).slice(0, 2)).toEqual([
@@ -170,6 +192,9 @@ describe('rang et livre', () => {
     expect(read(1, alone).lines[0]).toBe('R. Propria 1 primum');
     const reformed = written(FERIA, { 'Responsory1 1960': buildTestResponsory('Novum') });
     expect(read(1, { day, rule, headers: [...own, ...reformed] }).lines[0]).toBe('R. Novum primum');
+    // Ni répons du jour, ni répons propre : celui du commun.
+    const common = buildTestLessons('Commune/C4', 'Communis', [], [1]);
+    expect(read(1, { day, rule, headers: common }).lines[0]).toBe('R. Communis 1 primum');
   });
 
   test('un répons de 1960 passe avant l’ancien, dans le livre de la leçon', () => {

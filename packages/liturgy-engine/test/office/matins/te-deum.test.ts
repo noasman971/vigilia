@@ -21,6 +21,10 @@ describe('*Te Deum* dit (n. 237)', () => {
     ],
     ['une fête du temps en semaine', { day: weekday('Tempora/Pent01-2', 'Die III ficta'), rank: 6 }],
     ['le samedi de la Vierge', { day: weekday('Commune/C10', 'Sanctæ Mariæ Sabbato'), rank: 1.3 }],
+    [
+      'une fête locale dont le fichier porte un nom du Carême',
+      { day: { file: 'Sancti/aliquibus locis/Quad4-5-Ficta' } },
+    ],
     ['une vigile dont la règle le demande', { day: { title: 'In Vigilia ficta' }, rule: 'Feria Te Deum' }],
   ])('%s', (_, input) => {
     expect(isSaid(input)).toBe(true);
@@ -35,6 +39,7 @@ describe('*Te Deum* omis (n. 238)', () => {
     ['un dimanche de la Septuagésime', { day: sunday('Tempora/Quadp1-0'), rank: 5 }],
     ['un jour du Carême, même au plus haut rang', { day: weekday('Tempora/Quad6-4r'), rank: 7 }],
     ['une vigile du sanctoral', { day: { title: 'In Vigilia ficta' } }],
+    ['une vigile de Ire classe', { day: { title: 'In Vigilia ficta' }, rank: 6.9 }],
     ['une vigile un dimanche', { day: { title: 'In Vigilia ficta', dayOfWeek: 0 } }],
     ['l’office des défunts', { day: { commune: { type: 'ex', file: 'Commune/C9' } }, rank: 7 }],
     ['une règle qui l’ôte, même contre une autre', { rule: 'Feria Te Deum\nno Te Deum' }],

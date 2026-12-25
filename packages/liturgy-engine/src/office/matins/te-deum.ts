@@ -13,8 +13,8 @@ import { hasThreeNocturns } from './matins-type.ts';
 /** Rang au-dessus duquel un jour de semaine du temps a le *Te Deum* : une Ire classe (Ascension). */
 const FEAST_OF_TIME_RANK = 5;
 
-/** Office du temps au *Te Deum* : Pâques, Noël et leurs temps ; et le commun de la Vierge, le samedi. */
-const FESTAL_FILE = /Pasc|Nat|C10/;
+/** Office du temps au *Te Deum* : Pâques, Noël et leurs temps. */
+const FESTAL_FILE = /Pasc|Nat/;
 
 /** Office du temps sans *Te Deum* : de l'Avent à la vigile de Noël, de la Septuagésime au Samedi saint. */
 const PENITENTIAL_FILE = /^Tempora.*(?:Adv|Quad)/;
@@ -26,7 +26,7 @@ function isFestal(context: MatinsContext): boolean {
   const isVigil = texts.day.title.includes('Vigilia');
   if (!isVigil && (office.dayOfWeek === 0 || !isOfTime)) return true;
   if (rules.office.matins.teDeum === 'forced' || FESTAL_FILE.test(office.file)) return true;
-  return isOfTime && office.dayOfWeek !== 0 && office.rank > FEAST_OF_TIME_RANK;
+  return isOfTime && office.rank > FEAST_OF_TIME_RANK;
 }
 
 /**
