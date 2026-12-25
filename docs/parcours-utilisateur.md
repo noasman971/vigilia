@@ -163,7 +163,8 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
   **Pas encore codé** (lot D5).
 - Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
 - Une touche avance, quelle que soit sa durée ; un pouce qui bouge un peu compte pour une touche. Glisser vers la droite
-  recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer).
+  recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer), sur la page comme
+  sur « Suivant » et « Précédent ».
 - Feuille « Mystères » : la série, le texte de la prière montré ou masqué, et « Recommencer », après confirmation. Texte
   masqué, le rang de l'*Ave* se lit de loin.
 - Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et
@@ -180,6 +181,7 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 - « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface à l'ouverture suivante, sans un mot.
 - La base n'a aucun texte de neuvaine : la personne choisit ses prières, ou aucune si elle prie avec son livre.
 - Trois neuvaines au plus. La quatrième demande d'en arrêter une.
+- « Le neuvième jour est la veille de la fête » ne se lit que si c'est vrai : le premier jour se change à la main.
 
 **Rappels**
 - Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel.
@@ -193,6 +195,7 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 | Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. » Le *Regina cæli* est à une touche |
 | Nom d'un mystère absent | « Mystères joyeux, première dizaine. » |
 | Autre prière sans texte | Rien : elle n'est pas dans la liste |
+| Neuvaine que le téléphone refuse de garder ou d'effacer | « Votre téléphone n'a rien enregistré : rien n'a changé. Libérez un peu de place, puis réessayez. » L'écran ne change pas |
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
 | Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
 | File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
