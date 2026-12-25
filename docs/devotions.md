@@ -5,7 +5,8 @@ le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-ra
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
 État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
-(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2).
+(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2). Le chapelet se dit
+(lot D4), avec ce que la section 2 atteste.
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 

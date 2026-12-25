@@ -50,6 +50,9 @@ const CORNER_RADIUS = 26;
 const CROSS_DISC = 13;
 const PHONE = { inset: 19, beadScale: 1, lampRing: 12.5 } as const;
 const TABLET = { inset: 40, beadScale: 1.3, lampRing: 16 } as const;
+/** Distance du fil au bord de la zone, en dp. */
+export const selectRingInset = (isTablet: boolean): number => (isTablet ? TABLET : PHONE).inset;
+
 /** À l'échelle 1. */
 const BEAD = { ave: 7, pater: 9.5, aveTick: 3.5, paterTick: 7 } as const;
 /** Blanc gardé entre deux grains, contour compris. */

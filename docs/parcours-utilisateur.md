@@ -134,7 +134,7 @@ avant qu'il soit prêt.
 
 ## Dévotions et rappels (phase 6, en cours)
 
-Codé : la liste des prières et la page d'une prière. Le reste est décidé, pas encore codé.
+Codé : la liste des prières, la page d'une prière, le chapelet sans vibration. Le reste est décidé, pas encore codé.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
 maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
@@ -159,9 +159,17 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 **Chapelet**
 - Cinq dizaines : un *Pater*, dix *Ave*, un *Glória Patri*. Début et fin attendent une source.
 - Trois vibrations différentes : *Ave*, *Pater*, *Glória Patri*. Rien en reculant. Un réglage les coupe.
+  **Pas encore codé** (lot D5).
 - Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
+- Une touche avance, quelle que soit sa durée ; un pouce qui bouge un peu compte pour une touche. Glisser vers la droite
+  recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer).
+- Feuille « Mystères » : la série, le texte de la prière montré ou masqué, et « Recommencer », après confirmation. Texte
+  masqué, le rang de l'*Ave* se lit de loin.
+- Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et
+  dit le grain suivant, une fois. Deux autres actions : « Grain précédent » et « Lire la prière ».
 - Un iPhone en mode économie d'énergie ne vibre pas : le réglage le dit.
-- L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit.
+- L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit. **Codé** : la reprise
+  en rouvrant le chapelet ; au lancement, au lot D5.
 - Au dernier pas, « Suivant » devient « Terminer ». Toucher la page n'y fait plus rien : on ne sort pas sans le vouloir.
 - À la fin, rien ne félicite, rien ne compte. La place s'efface.
 

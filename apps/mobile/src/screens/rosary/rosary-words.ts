@@ -18,6 +18,16 @@ export const SERIES_NAMES: Readonly<Record<MysterySeries, string>> = {
   glorious: 'Mystères glorieux',
 };
 
+/** Les mêmes, à côté du mot « Mystères ». */
+export const SERIES_LABELS: Readonly<Record<MysterySeries, string>> = {
+  joyful: 'Joyeux',
+  sorrowful: 'Douloureux',
+  glorious: 'Glorieux',
+};
+
+/** Ce qui manque, dit une fois là où on le cherche. */
+export const MYSTERIES_NOTE = 'Les noms des mystères et leurs jours attendent une source relue.';
+
 /** En toutes lettres : la police des titres n'a pas l'exposant de « 3ᵉ ». */
 const DECADE_NAMES: Readonly<Record<Decade, string>> = {
   1: 'Première dizaine',

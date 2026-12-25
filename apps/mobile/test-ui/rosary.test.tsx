@@ -1,0 +1,201 @@
+// Chapelet, avec la vraie base : la série, le pas, la place gardée, la fin, et ce que dit le lecteur d'écran.
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { screen } from 'expo-router/testing-library';
+import { AccessibilityInfo } from 'react-native';
+import type { WindowSize } from '../src/layout/screen-shape';
+import { createSettingsSession } from '../src/preferences/stored-settings';
+import { openApp, preferences, takeReadyPhone } from './support/phone';
+
+const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
+let mockWindow = PHONE;
+jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
+let mockIsMotionReduced = false;
+jest.mock('../src/accessibility/use-reduced-motion-setting', () => ({
+  useReducedMotionSetting: () => mockIsMotionReduced,
+}));
+
+const PLACE_KEY = 'rosary-place.v1';
+const HINT = 'Touchez la page pour avancer.';
+const LAST_STEP = 59;
+
+const announceSpy = jest
+  .spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
+  .mockImplementation(() => undefined);
+
+beforeEach(() => {
+  takeReadyPhone();
+  mockWindow = PHONE;
+  mockIsMotionReduced = false;
+  announceSpy.mockClear();
+});
+
+const press = (name: string | RegExp) => userEvent.setup().press(screen.getByRole('button', { name }));
+/** Page entière : pour le lecteur d'écran, un seul bouton, dont le nom dit le grain. */
+const getPage = () => screen.getByRole('button', { name: /dizaine$/ });
+const readPlace = () => JSON.parse(preferences.get(PLACE_KEY) ?? 'null');
+const savePlace = (place: object) =>
+  preferences.set(
+    PLACE_KEY,
+    JSON.stringify({ form: 'decades-only', series: 'joyful', step: 4, savedAt: Date.now() - 1000, ...place }),
+  );
+
+let clock = 0;
+/** Pose le doigt sur la page, le déplace, le lève ; `after` : temps depuis le geste d'avant. */
+async function touchPage(move = { x: 0, y: 0 }, after = 1000) {
+  clock += after;
+  await fireEvent(getPage(), 'responderGrant', { nativeEvent: { pageX: 200, pageY: 400, timestamp: clock } });
+  const [pageX, pageY] = [200 + move.x, 400 + move.y];
+  await fireEvent(getPage(), 'responderRelease', { nativeEvent: { pageX, pageY, timestamp: clock } });
+}
+
+const openAtStep = async (step: number) => {
+  savePlace({ step });
+  await openApp('/chapelet');
+};
+
+it('s’ouvre sur les trois séries, sans en proposer une, et dit ce qui manque', async () => {
+  await openApp('/chapelet');
+  for (const name of ['Mystères joyeux', 'Mystères douloureux', 'Mystères glorieux']) {
+    expect(screen.getByRole('button', { name })).toBeOnTheScreen();
+  }
+  expect(screen.getByText(/attendent une source relue/)).toBeOnTheScreen();
+  expect(readPlace()).toBeNull();
+  await press('Mystères douloureux');
+  expect(getPage()).toHaveAccessibleName('Pater. Mystères douloureux, première dizaine');
+  expect(screen.getByText('Première dizaine', { includeHiddenElements: true })).toBeOnTheScreen();
+  expect(readPlace()).toMatchObject({ series: 'sorrowful', step: 0 });
+});
+
+it('toute la page avance d’un grain, se dit une seule fois, et garde sa place', async () => {
+  await openAtStep(4);
+  expect(getPage()).toHaveAccessibleName('Ave, 4 sur 10, première dizaine');
+  await touchPage();
+  expect(getPage()).toHaveAccessibleName('Ave, 5 sur 10, première dizaine');
+  expect(announceSpy.mock.calls.map(([sentence]) => sentence)).toEqual(['Ave, 5 sur 10, première dizaine']);
+  expect(readPlace()).toMatchObject({ series: 'joyful', step: 5 });
+  expect(screen.getByText(/^Ave,? María/, { includeHiddenElements: true })).toBeOnTheScreen();
+});
+
+it('« Précédent », glisser et le lecteur d’écran reculent ; deux touches trop proches n’en font qu’une', async () => {
+  await openAtStep(4);
+  await press('Précédent');
+  expect(readPlace().step).toBe(3);
+  await touchPage({ x: 90, y: 5 });
+  expect(readPlace().step).toBe(2);
+  await touchPage({ x: 0, y: 0 }, 100);
+  expect(readPlace().step).toBe(2);
+  await touchPage({ x: -90, y: 5 });
+  expect(readPlace().step).toBe(3);
+  await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'previous' } });
+  expect(readPlace().step).toBe(2);
+  await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'activate' } });
+  expect(readPlace().step).toBe(3);
+});
+
+it('le lecteur d’écran peut demander le texte de la prière, sans avancer', async () => {
+  await openAtStep(4);
+  await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'read' } });
+  expect(announceSpy.mock.calls).toEqual([
+    [expect.stringMatching(/^Ave,? María.*Amen\.$/s), { queue: true }],
+  ]);
+  expect(readPlace().step).toBe(4);
+});
+
+it('l’aide disparaît après trois touches', async () => {
+  await openAtStep(4);
+  for (const isShown of [true, true, true, false]) {
+    const hints = screen.queryAllByText(HINT, { includeHiddenElements: true });
+    expect(hints).toHaveLength(isShown ? 1 : 0);
+    await touchPage();
+  }
+});
+
+it('au premier grain, « Précédent » est éteint', async () => {
+  await openAtStep(0);
+  expect(screen.getByRole('button', { name: 'Précédent' })).toBeDisabled();
+});
+
+it('au dernier grain, la page ne fait plus rien : seul « Terminer » ferme, et la place s’oublie', async () => {
+  await openApp('/prieres');
+  savePlace({ step: LAST_STEP - 1 });
+  await press('Chapelet');
+  await press('Suivant');
+  announceSpy.mockClear();
+  // Le même doigt, une fois de trop : « Terminer » vient d'arriver dessous.
+  await fireEvent.press(screen.getByRole('button', { name: 'Terminer' }));
+  expect(screen).toHavePathname('/chapelet');
+  await act(async () => void jest.advanceTimersByTime(1000));
+  expect(screen.queryByRole('button', { name: 'Suivant' })).toBeNull();
+  await touchPage();
+  expect(screen).toHavePathname('/chapelet');
+  expect(announceSpy).not.toHaveBeenCalled();
+  expect(readPlace().step).toBe(LAST_STEP);
+  // Rien ne compte ni ne félicite.
+  expect(screen.queryByText(/bravo|félicit|terminé|jours/i, { includeHiddenElements: true })).toBeNull();
+  await press('Terminer');
+  expect(screen).toHavePathname('/prieres');
+  expect(readPlace()).toBeNull();
+});
+
+it('rouvert avant trois heures, le chapelet reprend ; plus tard, il redemande la série', async () => {
+  savePlace({ step: 30, savedAt: Date.now() - 2 * 3_600_000 });
+  const { unmount } = await openApp('/chapelet');
+  expect(getPage()).toHaveAccessibleName(/troisième dizaine$/);
+  await unmount();
+  savePlace({ step: 30, savedAt: Date.now() - 4 * 3_600_000 });
+  await openApp('/chapelet');
+  expect(screen.getByRole('header', { name: 'Chapelet' })).toBeOnTheScreen();
+  expect(readPlace()).toBeNull();
+});
+
+it('« Reprendre » coupé : aucune place ne se garde', async () => {
+  createSettingsSession(preferences).update({ resumeReading: false });
+  await openApp('/chapelet');
+  await press('Mystères glorieux');
+  await touchPage();
+  expect(getPage()).toHaveAccessibleName('Ave, 1 sur 10, première dizaine');
+  expect(readPlace()).toBeNull();
+});
+
+it('la feuille « Mystères » change la série, masque le texte, et recommence après confirmation', async () => {
+  await openAtStep(17);
+  await press('Mystères et réglages du chapelet');
+  await userEvent.setup().press(screen.getByRole('radio', { name: 'Mystères : Glorieux' }));
+  expect(readPlace()).toMatchObject({ series: 'glorious', step: 17 });
+  await userEvent.setup().press(screen.getByRole('switch', { name: /Texte de la prière/ }));
+  expect(screen.queryByText(/^Ave,? María/, { includeHiddenElements: true })).toBeNull();
+  await press('Recommencer');
+  expect(readPlace().step).toBe(17);
+  await press('Oui, reprendre au début');
+  await act(async () => void jest.advanceTimersByTime(1000));
+  expect(readPlace()).toBeNull();
+  expect(getPage()).toHaveAccessibleName('Pater. Mystères glorieux, première dizaine');
+});
+
+it.each<[string, WindowSize, boolean]>([
+  ['debout', PHONE, false],
+  ['couché', { width: 844, height: 390, fontScale: 1 }, false],
+  ['à 200 %', { width: 360, height: 740, fontScale: 2 }, false],
+  ['sur une tablette', { width: 820, height: 1180, fontScale: 1 }, false],
+  ['sans mouvement', PHONE, true],
+])('%s, la prière, le compte, les grains et les commandes sont là', async (_, size, isMotionReduced) => {
+  mockWindow = size;
+  mockIsMotionReduced = isMotionReduced;
+  await openAtStep(4);
+  await fireEvent(screen.getByTestId('rosary-zone'), 'layout', {
+    nativeEvent: { layout: { height: size.height - 150 } },
+  });
+  await touchPage();
+  await act(async () => void jest.advanceTimersByTime(2000));
+  const hidden = { includeHiddenElements: true };
+  expect(screen.getByText('5', hidden)).toBeOnTheScreen();
+  expect(screen.getByText('sur 10', hidden)).toBeOnTheScreen();
+  expect(screen.getByText(/^Ave,? María/, hidden)).toBeOnTheScreen();
+  // Dix *Ave* de la dizaine, le fond de la croix et l'anneau de la lampe.
+  const zone = screen.getByTestId('rosary-zone').toJSON();
+  expect(JSON.stringify(zone).match(/"RNSVGCircle"/g)).toHaveLength(12);
+  for (const name of ['Retour', 'Précédent', 'Mystères et réglages du chapelet', 'Suivant']) {
+    expect(screen.getByRole('button', { name })).toBeOnTheScreen();
+  }
+  expect(screen.getByRole('button', { name: 'Aa, réglages de lecture' })).toBeOnTheScreen();
+});

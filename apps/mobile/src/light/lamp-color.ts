@@ -163,6 +163,26 @@ export function describeHalo(setting: LampSetting): string | null {
   return `radial-gradient(circle closest-side, ${stops.join(', ')})`;
 }
 
+/**
+ * Part de la couleur du jour dans l'anneau du grain éclairé ; le reste est l'encre. La maquette en mettait 55 % :
+ * un jour blanc, sur le fond clair, l'anneau n'avait que 2,1:1.
+ */
+const RING_SHARE = 0.4;
+
+/**
+ * Grain éclairé du chapelet : son fond, et l'anneau autour de lui. Un jour noir, ou sans couleur, le grain est rouge
+ * comme une rubrique : il doit toujours se voir.
+ */
+export function describeLitBead(
+  theme: ThemeName,
+  color: LiturgicalColor | null,
+): { fill: string; ring: string } {
+  const colors = COLORS[theme];
+  if (color === null || color === 'black') return { fill: colors.rubric, ring: colors.rubric };
+  const fill = colors.liturgical[color];
+  return { fill, ring: writeRgba(mix(readHex(colors.ink), readHex(fill), RING_SHARE), 1) };
+}
+
 /** Pastille de la lampe. Éteinte : le fond de l'écran, cerné. */
 export function describeLampDot(theme: ThemeName, color: LiturgicalColor): { fill: string; border: string } {
   const colors = COLORS[theme];

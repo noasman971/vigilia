@@ -42,6 +42,8 @@ export type AppSettings = {
   readonly hand: (typeof SETTING_CHOICES.hand)[number];
   readonly bars: (typeof SETTING_CHOICES.bars)[number];
   readonly rosaryVibration: boolean;
+  /** Texte de la prière montré pendant le chapelet. Masqué, il reste le compte. */
+  readonly showRosaryText: boolean;
   readonly resumeReading: boolean;
   readonly popeName: NameForms;
   readonly bishopName: NameForms;
@@ -62,6 +64,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   hand: 'right',
   bars: 'hide',
   rosaryVibration: true,
+  showRosaryText: true,
   resumeReading: true,
   popeName: { accusative: '', ablative: '' },
   bishopName: { accusative: '', ablative: '' },

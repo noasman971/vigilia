@@ -1,4 +1,5 @@
 /** Réglages gardés : lus une fois, écrits à chaque changement. Module pur, le stockage en argument. */
+import { forgetRosaryPlace } from '../devotions/rosary-place.ts';
 import { forgetReadingPosition } from './reading-position.ts';
 import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './settings.ts';
 import type { PreferencesStore } from './store.ts';
@@ -15,7 +16,7 @@ export type SettingsSession = {
   getSettings(): AppSettings;
   /** @returns De quoi se désabonner. */
   subscribe(listener: () => void): () => void;
-  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi la position gardée. */
+  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi les places gardées. */
   update(patch: Partial<AppSettings>): void;
   /**
    * Efface tout ce que l'app garde, position de lecture comprise, et revient aux réglages de départ.
@@ -41,7 +42,10 @@ export function createSettingsSession(store: PreferencesStore): SettingsSession 
     update(patch) {
       const next = { ...settings, ...patch };
       writeStoredJson(store, SETTINGS_KEY, next);
-      if (settings.resumeReading && !next.resumeReading) forgetReadingPosition(store);
+      if (settings.resumeReading && !next.resumeReading) {
+        forgetReadingPosition(store);
+        forgetRosaryPlace(store);
+      }
       publish(next);
     },
     clearAll() {

@@ -11,6 +11,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
+| Chapelet | Cinq dizaines, grain par grain : toucher la page avance, glisser recule. La prière en latin, montrée ou masquée ; la place reprise pendant trois heures. Rien ne compte les chapelets |
 | Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
 
 ## Ce qu'elle ne fait pas encore
@@ -18,7 +19,8 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
-| Chapelet, rappels | 6 | La page du chapelet dit qu'il arrive. Rien n'annonce les rappels |
+| Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
+| Vibration du chapelet, reprise au lancement, rappels | 6 | Rien ne les annonce |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
@@ -80,7 +82,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | Dossier | Rôle |
 |---|---|
 | `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à Aujourd'hui |
-| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `rosary` (logique seulement : l'écran vient au lot D4), `installation` |
+| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `rosary` (grains, gestes et mesures dans des `.ts` purs), `installation` |
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
@@ -188,7 +190,7 @@ Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
 - `react-dom`, `react-native-gesture-handler`, `react-native-reanimated` et `react-native-worklets` sont fixés aux
   versions du SDK 58 : `expo-router` et ses modules les attendent. Sans eux, npm en installe d'autres, dont un
   second React. `react-dom` n'entre pas dans le bundle Android.
-- `expo-haptics` n'est pas installé : son manifeste demande `VIBRATE`. Il reviendra avec le chapelet (phase 6).
+- `expo-haptics` n'est pas installé : son manifeste demande `VIBRATE`. Il reviendra avec la vibration du chapelet (phase 6, lot D5).
 - Un module absent d'Expo Go demanderait un **build de développement** (`expo-dev-client`). Rien n'en a besoin
   avant la base chiffrée de la phase 8.
 

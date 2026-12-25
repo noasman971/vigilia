@@ -16,7 +16,7 @@ export type DevotionLink = {
 
 /** Lignes du haut, dans l'ordre. La première est le bloc principal de l'écran. */
 export const DEVOTION_LINKS: readonly [DevotionLink, ...DevotionLink[]] = [
-  { title: 'Chapelet', detail: 'Il arrive dans une prochaine version.', address: '/chapelet' },
+  { title: 'Chapelet', detail: null, address: '/chapelet' },
 ];
 
 const GROUP_NAMES: Readonly<Record<PrayerGroup, string>> = {

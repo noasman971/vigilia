@@ -6,6 +6,7 @@ import {
   describeCenterInk,
   describeHalo,
   describeLampDot,
+  describeLitBead,
   fadeColor,
   type LampBase,
   type LampSetting,
@@ -190,5 +191,31 @@ describe('la pastille', () => {
   it('est éteinte en noir : le fond, cerné', () => {
     const { background, contour } = COLORS.church;
     expect(describeLampDot('church', 'black')).toEqual({ fill: background, border: contour });
+  });
+});
+
+describe('le grain du chapelet', () => {
+  it('prend la couleur du jour, et le rouge des rubriques un jour noir ou sans couleur', () => {
+    for (const theme of THEME_NAMES) {
+      const { rubric, liturgical } = COLORS[theme];
+      expect(describeLitBead(theme, 'violet').fill).toBe(liturgical.violet);
+      expect(describeLitBead(theme, 'black')).toEqual({ fill: rubric, ring: rubric });
+      expect(describeLitBead(theme, null)).toEqual({ fill: rubric, ring: rubric });
+    }
+  });
+
+  it.each(THEME_NAMES)('son anneau se voit sur le fond, 3:1 au moins, thème %s', (theme) => {
+    const background = measureLuminance(readChannels(COLORS[theme].background));
+    for (const color of [...LIT_COLORS, 'black'] as const) {
+      const { ring } = describeLitBead(theme, color);
+      const channels = ring.startsWith('#')
+        ? readChannels(ring)
+        : ring
+            .match(/[\d.]+/g)!
+            .slice(0, 3)
+            .map(Number);
+      const [low, high] = [measureLuminance(channels), background].sort((x, y) => x - y) as [number, number];
+      expect((high + 0.05) / (low + 0.05), color).toBeGreaterThanOrEqual(3);
+    }
   });
 });

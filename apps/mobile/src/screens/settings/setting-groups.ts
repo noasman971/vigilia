@@ -74,10 +74,12 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
 /** Sous « Langue », tant que la base n'a pas de français. */
 export const NO_FRENCH_NOTE = 'Les traductions françaises arrivent plus tard. Le latin est complet.';
 
-/** Réglages gardés, mais sans effet aujourd'hui : l'écran ne les montre pas. */
+/** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou réglés ailleurs. */
 export const HIDDEN_SETTINGS = {
   showExplanations: 'Aucune explication n’est encore écrite ni relue.',
-  rosaryVibration: 'Le chapelet vient plus tard (phase 6), et la permission VIBRATE est bloquée d’ici là.',
+  rosaryVibration:
+    'La vibration vient au lot D5 : elle demande un paquet, et la permission VIBRATE est bloquée.',
+  showRosaryText: 'Il se règle là où il sert : la feuille « Mystères » du chapelet.',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

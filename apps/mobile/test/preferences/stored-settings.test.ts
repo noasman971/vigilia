@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DEFAULT_SETTINGS } from '../../src/preferences/settings.ts';
 import { createSettingsSession, loadSettings } from '../../src/preferences/stored-settings.ts';
+import { readStoredJson, writeStoredJson } from '../../src/preferences/stored-json.ts';
 import { createMemoryStore } from './memory-store.ts';
 
 const warn = vi.spyOn(console, 'warn');
@@ -65,6 +66,26 @@ describe('createSettingsSession', () => {
     session.clearAll();
     expect(values.size).toBe(0);
     expect(session.getSettings()).toEqual(DEFAULT_SETTINGS);
+  });
+
+  test('couper « Reprendre » oublie la page lue et la place du chapelet', () => {
+    const { store, values } = createMemoryStore({ 'reading-position.v1': '{}', 'rosary-place.v1': '{}' });
+    const session = createSettingsSession(store);
+    session.update({ theme: 'dark' });
+    expect(values.size).toBe(3);
+    session.update({ resumeReading: false });
+    expect([...values.keys()]).toEqual(['settings.v1']);
+  });
+
+  test('le journal ne nomme jamais ce qui était gardé', () => {
+    const { store } = createMemoryStore({ 'rosary-place.v1': '{' });
+    readStoredJson(store, 'rosary-place.v1');
+    store.set = () => {
+      throw new Error('database or disk is full');
+    };
+    writeStoredJson(store, 'rosary-place.v1', {});
+    expect(warn).toHaveBeenCalledTimes(2);
+    for (const [message] of warn.mock.calls) expect(message).not.toMatch(/rosary/);
   });
 
   test('un effacement manqué se dit, et ne change rien à l’écran', () => {

@@ -31,7 +31,11 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 **À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6), avec
 `expo-haptics`, qui n'est pas installé d'ici là.
 
-## Phase 6 : décidé, pas encore codé
+## Phase 6 : décidé, codé en partie
+
+Codé : la place dans le chapelet (lot D4). Elle s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais »
+passe à « Non », ou en rouvrant le chapelet après trois heures ; à l'ouverture de l'app, au lot D5. Le journal technique ne dit
+jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une prière.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier sur un vrai téléphone à la fin de la phase.
 
