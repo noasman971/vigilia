@@ -277,7 +277,7 @@ describe('restrictions du soir', () => {
   /** Règles de la concurrence d'un soir, sans les deux séparateurs, avec leurs paramètres. */
   const restrictionsOf = (date: string, input: Parameters<typeof computeTestHour>[2]) =>
     computeTestHour(date, 'vespers', input)
-      .explanation.steps.filter(({ ruleId }) => /^concurrence\.(eve|vigil|low|all|epiph)/.test(ruleId))
+      .explanation.steps.filter(({ ruleId }) => /^concurrence\.(eve-of|vigil|low|all|epiph)/.test(ruleId))
       .map(({ ruleId, parameters }) => [ruleId, parameters.file]);
 
   it('une vigile finit avant Vêpres, sauf celle du 9 août', () => {
@@ -379,7 +379,9 @@ describe('restrictions du soir', () => {
     const temporal = createTestSide('Tempora/Pent21-0', 'Dominica;;Semiduplex;;5');
     const restrict = (date: string, moment: OfficeMoment) => {
       const decisions = createDecisionContext();
-      const candidates = computeCalendarCandidates(parseCivilDate(date), 'horas', data, decisions, moment);
+      const candidates = computeCalendarCandidates(parseCivilDate(date), 'horas', data, decisions, {
+        moment,
+      });
       const input = createOccurrenceInput(candidates, data, decisions);
       const state = { temporal, sanctoral: removed, commemorations: ['Sancti/11-02cc'] };
       const { sanctoral, commemorations } = restrictEveningSanctoral(state, input);
@@ -485,8 +487,8 @@ describe('le lendemain, vu de la veille', () => {
     const next = parseCivilDate('2026-12-17');
     const civilDate = parseCivilDate('2026-12-16');
     const rankAt = (moment?: { kind: 'eve'; civilDate: typeof civilDate }) =>
-      computeCalendarCandidates(next, 'horas', data, createDecisionContext(), moment).temporal.office?.rank
-        ?.rank;
+      computeCalendarCandidates(next, 'horas', data, createDecisionContext(), { moment }).temporal.office
+        ?.rank?.rank;
     expect(computeDayOfWeek(next)).toBe(4);
     expect(rankAt({ kind: 'eve', civilDate })).toBe(2.1);
     expect(rankAt()).toBe(4.9);

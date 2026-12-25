@@ -10,9 +10,9 @@ import {
   addAlleluiaToVersicle,
   ensureSingleAlleluia,
   removeAlleluias,
-  removeAntiphonAlleluias,
   resolveInlineAlleluias,
 } from './alleluia.ts';
+import { settleHolyWeekAntiphons } from './holy-week-alleluia.ts';
 import { findAlleluiaOmission, isAlleluiaAdded, type PrayerContext } from './prayer-context.ts';
 import { notePsalmodyRule, type PsalmodyRuleId } from './prayer-rules.ts';
 import { readAlleluiaWord } from './prayer-texts.ts';
@@ -70,8 +70,8 @@ export function finishShortResponsory(context: PrayerContext, lines: readonly st
 
 /**
  * Texte rendu : « (Allelúja.) » dit au temps pascal seulement, et « Allelúja » ôté de la Septuagésime au Vendredi
- * saint (CR n. 195) ; pendant la Semaine sainte, des antiennes seules (`findAlleluiaOmission`). À appliquer en
- * dernier.
+ * saint (CR n. 195) ; pendant la Semaine sainte, des antiennes seules, d'après la décision
+ * `holyWeekAntiphonAlleluia`. À appliquer en dernier.
  * @param context Contexte de l'heure.
  * @param text Texte rendu ; une antienne y a son « Ant. », qui la distingue des autres lignes.
  */
@@ -80,6 +80,6 @@ export function settleAlleluias(context: PrayerContext, text: string): string {
   const settled = resolveInlineAlleluias(text, office.week.startsWith('Pasc'));
   const omission = findAlleluiaOmission(office);
   if (omission === 'none') return settled;
-  const after = omission === 'antiphons' ? removeAntiphonAlleluias(settled) : removeAlleluias(settled);
-  return noteChange(context, settled, after, 'psalmody.alleluia-omitted');
+  if (omission === 'antiphons') return settleHolyWeekAntiphons(context, settled);
+  return noteChange(context, settled, removeAlleluias(settled), 'psalmody.alleluia-omitted');
 }

@@ -2,11 +2,8 @@
 // celles qu'aucun soir de 2020-2050 n'atteint. Offices fabriqués, sans base ; les vrais soirs sont dans
 // liturgy-cli/test-content/hour-office.test.ts et dans la comparaison avec DO.
 import { describe, expect, it } from 'vitest';
-import {
-  resolveConcurrence,
-  type ConcurrenceResult,
-  type ConcurrenceRuleId,
-} from '../../src/concurrence/concurrence.ts';
+import type { ConcurrenceResult, ConcurrenceRuleId } from '../../src/concurrence/comparison.ts';
+import { resolveConcurrence } from '../../src/concurrence/concurrence.ts';
 import { computeDayOfWeek, parseCivilDate } from '../../src/dates/civil-date.ts';
 import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
 import { EMPTY_SIDE } from '../../src/precedence/occurrence-state.ts';
@@ -46,11 +43,8 @@ function resolve(
     sameDay: createTestView({ date: day, ...sameDay }, { kind: 'second-vespers' }, decisions, headers),
     dayOfWeek: computeDayOfWeek(civilDate),
   });
-  const last = listRecordedSteps(decisions.recorder).at(-1);
-  expect(last).toMatchObject({
-    ruleId: result.ruleId,
-    parameters: { sameDay: sameDay.file, next: next.file },
-  });
+  const chosen = listRecordedSteps(decisions.recorder).filter(({ ruleId }) => ruleId === result.ruleId);
+  expect(chosen).toMatchObject([{ parameters: { sameDay: sameDay.file, next: next.file } }]);
   return result;
 }
 

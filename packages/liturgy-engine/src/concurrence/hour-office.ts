@@ -15,13 +15,18 @@
  * pour `concurrent.isCommemoratedAtVespers`, mais aucune ne s'y dit.
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
+import type { HourReading } from '../calendar/calendar-candidates.ts';
 import { computeOfficeMonthWeek, readOfficeString } from '../calendar/office-string.ts';
 import { computeOfficeColor } from '../color/liturgical-color.ts';
 import { computeDayOfWeek, type CivilDate } from '../dates/civil-date.ts';
 import { computeLiturgicalSeason } from '../dates/liturgical-season.ts';
 import type { CommemorationDay } from '../commemorations/commemoration-sources.ts';
 import { listLaudesCommemorations } from '../commemorations/laudes-commemorations.ts';
-import { listVespersCommemorations, type VespersSide } from '../commemorations/vespers-commemorations.ts';
+import {
+  listVespersCommemorations,
+  type VespersOffice,
+  type VespersSide,
+} from '../commemorations/vespers-commemorations.ts';
 import { computeNextDay } from '../calendar/next-day-week.ts';
 import { isLatinFile } from '../data/domain-fallback.ts';
 import type { RankLine } from '../data/rank-line.ts';
@@ -32,7 +37,7 @@ import {
   listRecordedSteps,
   recordStep,
 } from '../explanation/explanation-step.ts';
-import { computeNextDayMonthWeek, isEveningHour, resolveCommuneFile } from '../office/texts/office-day.ts';
+import { isEveningHour, resolveCommuneFile } from '../office/texts/office-day.ts';
 import type { HourCommemoration, HourOffice, HourRuleSet, OfficeHour } from '../office/office-types.ts';
 import { describeSide, readSideTitle, type OccurrenceInput } from '../precedence/occurrence-state.ts';
 import {
@@ -46,10 +51,11 @@ import {
 } from '../precedence/precedence.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import type { EngineSettings } from '../settings.ts';
-import { resolveConcurrence, type ConcurrenceResult } from './concurrence.ts';
-import { findLastMonthWeekDay } from './evening-month-week.ts';
+import type { ConcurrenceResult } from './comparison.ts';
+import { resolveConcurrence } from './concurrence.ts';
 import { computeLaudsScheme } from './lauds-scheme.ts';
 import { filterEveningMemories, type FilteredMemories } from './memory-filters.ts';
+import { decideEveningMonthWeek, decideMonthWeekReading } from './month-week-decisions.ts';
 import { viewOffice, type OfficeView } from './office-view.ts';
 
 /** Ce que le soir a de plus : lecture du lendemain, temporal des deux jours. */
@@ -57,7 +63,7 @@ type EveningReading = {
   /** Contexte du jour civil, qui lit la semaine du mois du lendemain (`$flag` d'`officestring`). */
   readonly nextInput: OccurrenceInput;
   readonly side: VespersSide;
-  readonly concurrent: { readonly file: FileId; readonly side: VespersSide; readonly rank: number } | null;
+  readonly concurrent: (NonNullable<VespersOffice['concurrent']> & { readonly rank: number }) | null;
   readonly temporalFile: FileId | null;
   readonly nextTemporalFile: FileId | null;
 };
@@ -81,15 +87,16 @@ type ChosenOffice = {
   readonly evening: EveningReading | null;
 };
 
+/** Ce que chaque passe lit : instantané, réglages et carnet, semaines du mois. */
+type ReadingContext = Pick<HourReading, 'monthWeekReading'> & {
+  readonly data: CalendarData;
+  readonly decisions: DecisionContext;
+};
+
 /** Office de Matines à None. À Laudes, aucun moment : le calcul de la phase 2, tel quel. */
-function chooseDayOffice(
-  date: CivilDate,
-  hour: OfficeHour,
-  data: CalendarData,
-  decisions: DecisionContext,
-): ChosenOffice {
+function chooseDayOffice(date: CivilDate, hour: OfficeHour, context: ReadingContext): ChosenOffice {
   const moment = hour === 'lauds' ? undefined : ({ kind: 'day-hour' } as const);
-  const view = viewOffice(date, { data, decisions, moment, isMatins: hour === 'matins' });
+  const view = viewOffice(date, { ...context, moment, isMatins: hour === 'matins' });
   return {
     view,
     side: 2,
@@ -111,7 +118,8 @@ function describeConcurrent(
   if (result.commemorated === null) return null;
   const isNext = result.commemorated === 'next';
   const { file, value } = (isNext ? next : sameDay).winning;
-  return file === null ? null : { file, side: isNext ? 1 : 3, rank: value };
+  const { isMemoryImposed: isImposed = false } = result;
+  return file === null ? null : { file, side: isNext ? 1 : 3, rank: value, isImposed };
 }
 
 /** Les deux offices du soir, comparés. */
@@ -139,18 +147,13 @@ function filterMemories({ next, sameDay, result, nextInput }: EveningComparison)
 }
 
 /** Office de Vêpres et de Complies : deux passes, puis la concurrence (`hc` l. 919-1440). */
-function chooseEveningOffice(
-  date: CivilDate,
-  hour: OfficeHour,
-  data: CalendarData,
-  decisions: DecisionContext,
-): ChosenOffice {
-  const { recorder } = decisions;
+function chooseEveningOffice(date: CivilDate, hour: OfficeHour, context: ReadingContext): ChosenOffice {
+  const { recorder } = context.decisions;
   const nextDate = computeNextDay(date);
   recordStep(recorder, 'concurrence.next-day', {});
-  const next = viewOffice(nextDate, { data, decisions, moment: { kind: 'eve', civilDate: date } });
+  const next = viewOffice(nextDate, { ...context, moment: { kind: 'eve', civilDate: date } });
   recordStep(recorder, 'concurrence.same-day', {});
-  const sameDay = viewOffice(date, { data, decisions, moment: { kind: 'second-vespers' } });
+  const sameDay = viewOffice(date, { ...context, moment: { kind: 'second-vespers' } });
   const result = resolveConcurrence({ next, sameDay, dayOfWeek: computeDayOfWeek(date) });
   const side = result.said === 'next' ? 1 : 3;
   const nextInput = { ...sameDay.input, date: nextDate, moment: next.input.moment };
@@ -306,28 +309,36 @@ function listCommemorations(
   return listVespersCommemorations(vespers, decisions);
 }
 
+/** Autre office de la concurrence, tel que `HourOffice` le donne, ou `null`. */
+function describeConcurrentOffice(
+  { evening }: ChosenOffice,
+  said: readonly HourCommemoration[],
+): HourOffice['concurrent'] {
+  if (evening === null || evening.concurrent === null) return null;
+  const { file, side, rank } = evening.concurrent;
+  return { file, side, rank, isCommemoratedAtVespers: said.some((item) => item.origin === 'concurrent') };
+}
+
 /** Mémoires de l'heure. L'office commémoré a le côté dont DO ouvre son fichier (`$tvesp`, l. 1805). */
 function describeMemory(settled: SettledOffice, chosen: ChosenOffice, hour: OfficeHour): HourMemory {
   const { retained, memoryTitle, scriptureFile } = settled.kept;
-  const concurrent = chosen.evening?.concurrent ?? null;
   const said = listCommemorations(settled, chosen, hour);
-  const isCommemoratedAtVespers = said.some((item) => item.origin === 'concurrent');
   return {
     commemorated: retained === null ? null : { file: retained, side: isEveningHour(hour) ? 3 : 2 },
     commemorationTitle: memoryTitle,
-    concurrent: concurrent === null ? null : { ...concurrent, isCommemoratedAtVespers },
+    concurrent: describeConcurrentOffice(chosen, said),
     commemorations: hour === 'compline' ? [] : said,
     scriptureFile,
   };
 }
 
-/** Semaine du mois de l'heure (`$monthday`) : celle du jour, ou ce que DO garde de sa dernière lecture le soir. */
+/** Semaine du mois de l'heure (`$monthday`) : celle du jour ; le soir, d'après les offices que DO lit. */
 function computeHourMonthWeek(settled: SettledOffice, chosen: ChosenOffice): string | null {
   const { evening, civilInput } = chosen;
-  const { date } = civilInput;
-  if (evening === null) return computeOfficeMonthWeek(date);
+  const { date, monthWeekReading: reading, decisions } = civilInput;
+  if (evening === null) return computeOfficeMonthWeek(date, reading);
   const { retained, scriptureFile, memories } = settled.kept;
-  const day = findLastMonthWeekDay({
+  const readings = {
     scriptureFile,
     communeFile: findCommuneFile(settled, chosen),
     retained,
@@ -337,9 +348,8 @@ function computeHourMonthWeek(settled: SettledOffice, chosen: ChosenOffice): str
     ...memories,
     temporalFile: evening.temporalFile,
     nextTemporalFile: evening.nextTemporalFile,
-  });
-  if (day === null) return null;
-  return day === 'today' ? computeOfficeMonthWeek(date) : computeNextDayMonthWeek(date);
+  };
+  return decideEveningMonthWeek({ date, reading, readings }, decisions);
 }
 
 /** Schéma de Laudes de l'office choisi. */
@@ -376,8 +386,9 @@ export function computeHourOffice(
 ): HourOffice {
   const recorder = createExplanationRecorder();
   const decisions: DecisionContext = { settings, recorder };
+  const monthWeekReading = decideMonthWeekReading(date, isEveningHour(hour), decisions);
   const choose = isEveningHour(hour) ? chooseEveningOffice : chooseDayOffice;
-  const chosen = choose(date, hour, data, decisions);
+  const chosen = choose(date, hour, { data, decisions, monthWeekReading });
   const settled = settleOffice(chosen);
   const { view, side } = chosen;
   const { file, rule, commune } = settled;

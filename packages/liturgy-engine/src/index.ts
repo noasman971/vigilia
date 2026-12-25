@@ -91,9 +91,11 @@ export type {
   RubricDecisionStatus,
 } from './rubric-decisions/decision-types.ts';
 export {
+  DECISION_POINTS_OF_THE_HOURS,
   DECISION_POINTS_OUTSIDE_PHASE_2,
   DECISION_POINTS_PENDING,
   hasDecisionPoint,
+  isDecisionOfTheHours,
 } from './rubric-decisions/decision-points-pending.ts';
 export {
   describeCurrentOption,

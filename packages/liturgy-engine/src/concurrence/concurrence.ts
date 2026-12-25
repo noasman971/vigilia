@@ -16,99 +16,38 @@
  * - « a capitulo » (l. 1354-1399) et jour plus fort (l. 1412-1438) : pris avant, avec l'égalité de rang (l. 1345-1346).
  *
  * Les filtres des mémoires (l. 1444-1581) sont à part (`memory-filters.ts`, lot L7). Ce module rend les listes telles que
- * les branches les laissent (`dayMemories`, `nextDayMemories`).
+ * les branches les laissent (`dayMemories`, `nextDayMemories`). Les questions du registre (lot L7) sont posées après la
+ * branche de DO, dans `concurrence-decisions.ts` : sous `do`, l'issue est celle de la branche.
  */
-import type { FileId } from '@vigilia/content-schema';
-import {
-  EMPTY_SIDE,
-  readSideLine,
-  readSideTitle,
-  type OccurrenceSide,
-} from '../precedence/occurrence-state.ts';
+import { EMPTY_SIDE, readSideLine, readSideTitle } from '../precedence/occurrence-state.ts';
 import { readSetupRank } from '../precedence/commemoration-limit.ts';
 import { matchesRule } from '../data/rule-lines.ts';
-import type { DayOfWeek } from '../dates/civil-date.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
+import {
+  DOMINICA,
+  keepMemories,
+  LORDS_FEAST,
+  sayOnlyNext,
+  sayOnlySameDay,
+  sayWithMemory,
+  type BranchResult,
+  type ComparedDay,
+  type Comparison,
+  type ConcurrenceInput,
+  type ConcurrenceResult,
+  type ConcurrenceRuleId,
+  type RetainedMemory,
+} from './comparison.ts';
+import {
+  decideNewYearsEve,
+  decideOctaveSaturday,
+  decideSameClass,
+  decideSecondClassFeast,
+  noteConfirmations,
+  type DecidedBranch,
+} from './concurrence-decisions.ts';
 import { PRIVILEGED_RANKS, SUNDAY_FERIA_OR_OCTAVE } from './memory-filters.ts';
-import { describeConcurrentTitle } from './memory-title.ts';
 import type { OfficeView } from './office-view.ts';
-
-/** Règles qui choisissent l'office du soir. */
-export type ConcurrenceRuleId =
-  | 'concurrence.no-first-vespers'
-  | 'concurrence.new-year-day-kept'
-  | 'concurrence.temporal-next-day'
-  | 'concurrence.temporal-same-day'
-  | 'concurrence.first-class-feast-before-sunday'
-  | 'concurrence.christmas-before-sunday'
-  | 'concurrence.next-day-too-low'
-  | 'concurrence.lords-feasts-first-kept'
-  | 'concurrence.lords-feast-before-sunday'
-  | 'concurrence.sacred-heart-before-precious-blood'
-  | 'concurrence.same-day-too-low'
-  | 'concurrence.sunday-or-lords-feast-next'
-  | 'concurrence.first-class-next'
-  | 'concurrence.christmas-or-new-year-eve'
-  | 'concurrence.same-day-with-memory'
-  | 'concurrence.next-day-with-memory';
-
-/** Mémoire retenue le soir (`$commemoratio`), avec son rang (`$comrank`). */
-export type RetainedMemory = { readonly file: FileId; readonly rank: number };
-
-/** Issue de la concurrence. */
-export type ConcurrenceResult = {
-  readonly ruleId: ConcurrenceRuleId;
-  /** `next` : Ires Vêpres du lendemain (côté 1). `same-day` : IIes Vêpres du jour (côté 3). */
-  readonly said: 'next' | 'same-day';
-  /** Office sur lequel l'autre l'emporte, et dont les Vêpres font mémoire ; `null` : rien de l'autre. */
-  readonly commemorated: 'next' | 'same-day' | null;
-  /** Mémoire retenue : cet autre office, une mémoire du jour, ou `null`. */
-  readonly retained: RetainedMemory | null;
-  /** Texte de la mémoire (`$dayname[2]`). */
-  readonly memoryTitle: string;
-  /** Mémoires du jour (`@commemoentries`), avant les filtres. */
-  readonly dayMemories: readonly FileId[];
-  /** Mémoires du lendemain (`@ccommemoentries`), avant les filtres. */
-  readonly nextDayMemories: readonly FileId[];
-  /** Temporal du jour que lisent les filtres (`@trank`) ; vide si le lendemain est un dimanche. */
-  readonly dayTemporal: OccurrenceSide;
-};
-
-/** Issue d'une branche, sans le temporal du jour, qu'aucune ne change. */
-type BranchResult = Omit<ConcurrenceResult, 'dayTemporal'>;
-
-/** Les deux offices du soir, et le jour où l'on est. */
-export type ConcurrenceInput = {
-  /** Lendemain, vu de la veille. */
-  readonly next: OfficeView;
-  /** Jour, à ses secondes Vêpres. */
-  readonly sameDay: OfficeView;
-  /** Férie du jour civil. */
-  readonly dayOfWeek: DayOfWeek;
-};
-
-/** Le jour, tel que la concurrence le compare : `prepareSameDay` peut l'avoir vidé. */
-type ComparedDay = {
-  readonly view: OfficeView;
-  /** Gagnant (`$winner`, `%winner`, `$rank`) ; vide si le dimanche du lendemain l'a ôté. */
-  readonly winning: OccurrenceSide;
-  /** Titre du gagnant (`$wrank[0]`), gardé même alors. */
-  readonly title: string;
-  /** Temporal du jour (`%tempora`, `@trank`) ; vide de même. */
-  readonly temporal: OccurrenceSide;
-  readonly memories: readonly FileId[];
-  readonly retained: RetainedMemory | null;
-};
-
-/** Offices comparés. */
-type Comparison = {
-  readonly next: OfficeView;
-  readonly today: ComparedDay;
-  readonly dayOfWeek: DayOfWeek;
-};
-
-const DOMINICA = /Dominica/i;
-const LORDS_FEAST = /Festum Domini/i;
 
 /**
  * Mémoire du jour. Si l'occurrence ne l'a pas posée, DO garde celle qu'a donnée l'office du lendemain, calculé le
@@ -242,17 +181,6 @@ function findNothingOfSameDay({ next, today }: Comparison): ConcurrenceRuleId | 
   return /12-25|01-01/.test(nextFile ?? '') ? 'concurrence.christmas-or-new-year-eve' : null;
 }
 
-/** Aux Ires Vêpres « rien du jour », la mémoire d'une férie privilégiée ou d'un dimanche reste (l. 1297-1299). */
-function keepsPrivilegedMemory({ next, today }: Comparison): boolean {
-  const nextFile = next.winning.file ?? '';
-  return (
-    today.retained !== null &&
-    PRIVILEGED_RANKS.includes(today.retained.rank) &&
-    !/12-25|01-01/.test(nextFile) &&
-    !(/07-01/.test(nextFile) && /Sangu|Cor[dp]/.test(readSideTitle(today.temporal)))
-  );
-}
-
 /** Entre deux jours du temporal, une mémoire du jour reste (l. 1149-1158). */
 function keepsMemoryBetweenTemporals({ next, today }: Comparison): boolean {
   const { value, rule } = next.winning;
@@ -265,99 +193,74 @@ function keepsMemoryBetweenTemporals({ next, today }: Comparison): boolean {
   );
 }
 
-/** Mémoires du jour gardées ou toutes ôtées. */
-function keepMemories(day: ComparedDay, isKept: boolean): Pick<BranchResult, 'retained' | 'dayMemories'> {
-  return isKept ? { retained: day.retained, dayMemories: day.memories } : { retained: null, dayMemories: [] };
-}
-
-/** Vêpres du jour, sans le lendemain. */
-function sayOnlySameDay(ruleId: ConcurrenceRuleId, { today }: Comparison, memoryTitle: string): BranchResult {
-  const memories = keepMemories(today, true);
-  return { ruleId, said: 'same-day', commemorated: null, ...memories, memoryTitle, nextDayMemories: [] };
-}
-
 /** Deux jours du temporal (l. 1140-1176 ; CR n. 13, 27, à vérifier). */
-function resolveTwoTemporals(comparison: Comparison): BranchResult {
+function resolveTwoTemporals(comparison: Comparison): DecidedBranch {
   const { next, today } = comparison;
   const isNextSaid =
     next.winning.value >= today.winning.value || matchesRule(today.temporal.rule, /No secunda vespera/i);
   const nextDayMemories = next.memory.entries;
   if (!isNextSaid) {
     const ruleId = 'concurrence.temporal-same-day';
-    return { ...sayOnlySameDay(ruleId, comparison, today.view.memoryTitle), nextDayMemories };
+    const branch = { ...sayOnlySameDay(ruleId, comparison, today.view.memoryTitle), nextDayMemories };
+    return { branch, decision: null };
   }
-  return {
+  return decideOctaveSaturday(comparison, {
     ruleId: 'concurrence.temporal-next-day',
     said: 'next',
     commemorated: null,
     ...keepMemories(today, keepsMemoryBetweenTemporals(comparison)),
     memoryTitle: next.memoryTitle,
     nextDayMemories,
-  };
+  });
 }
 
-/** Un des deux offices l'emporte, et fait mémoire de l'autre (l. 1213-1230, 1345-1353, 1400-1411). */
-function sayWithMemory(
-  ruleId: ConcurrenceRuleId,
-  said: ConcurrenceResult['said'],
-  { next, today }: Comparison,
-): BranchResult {
-  const commemorated = said === 'next' ? 'same-day' : 'next';
-  const other = commemorated === 'next' ? next.winning : today.view.winning;
-  const retained = other.file === null ? null : { file: other.file, rank: other.value };
-  return {
-    ruleId,
-    said,
-    commemorated,
-    retained,
-    memoryTitle: describeConcurrentTitle(other),
-    dayMemories: today.memories,
-    nextDayMemories: next.memory.entries,
-  };
+/** Fête de Ire classe devant un dimanche de rang plus haut (l. 1213-1230). */
+function isFirstClassBeforeSunday({ next, today }: Comparison): boolean {
+  return (
+    today.winning.value >= 6 &&
+    next.winning.value > today.winning.value &&
+    today.view.origin === 'sanctoral' &&
+    next.origin === 'temporal' &&
+    DOMINICA.test(readSideTitle(next.winning))
+  );
 }
 
 /** Un saint, ou l'office du samedi, d'un côté au moins (l. 1177-1440). */
-function resolveWithSaint(comparison: Comparison): BranchResult {
+function resolveWithSaint(comparison: Comparison): DecidedBranch {
   const { next, today } = comparison;
-  const rank = today.winning.value;
-  const nextRank = next.winning.value;
-  const isFirstClassBeforeSunday =
-    rank >= 6 &&
-    nextRank > rank &&
-    today.view.origin === 'sanctoral' &&
-    next.origin === 'temporal' &&
-    DOMINICA.test(readSideTitle(next.winning));
-  if (isFirstClassBeforeSunday) {
-    return sayWithMemory('concurrence.first-class-feast-before-sunday', 'same-day', comparison);
+  const without = (branch: BranchResult): DecidedBranch => ({ branch, decision: null });
+  if (isFirstClassBeforeSunday(comparison)) {
+    return without(sayWithMemory('concurrence.first-class-feast-before-sunday', 'same-day', comparison));
   }
   const nothingOfNext = findNothingOfNext(comparison);
-  if (nothingOfNext !== null) return sayOnlySameDay(nothingOfNext, comparison, today.view.memoryTitle);
+  if (nothingOfNext !== null) {
+    return without(sayOnlySameDay(nothingOfNext, comparison, today.view.memoryTitle));
+  }
   const nothingOfSameDay = findNothingOfSameDay(comparison);
   if (nothingOfSameDay !== null) {
-    return {
-      ruleId: nothingOfSameDay,
-      said: 'next',
-      commemorated: null,
-      ...keepMemories(today, keepsPrivilegedMemory(comparison)),
-      memoryTitle: next.memoryTitle,
-      nextDayMemories: next.memory.entries,
-    };
+    return decideNewYearsEve(comparison, sayOnlyNext(nothingOfSameDay, comparison));
   }
-  return rank >= nextRank
-    ? sayWithMemory('concurrence.same-day-with-memory', 'same-day', comparison)
-    : sayWithMemory('concurrence.next-day-with-memory', 'next', comparison);
+  if (today.winning.value >= next.winning.value) {
+    return without(sayWithMemory('concurrence.same-day-with-memory', 'same-day', comparison));
+  }
+  return decideSecondClassFeast(
+    comparison,
+    sayWithMemory('concurrence.next-day-with-memory', 'next', comparison),
+  );
 }
 
-function compareOffices(comparison: Comparison): BranchResult {
+/** Branche de DO, puis les points de décision du registre. */
+function compareOffices(comparison: Comparison): DecidedBranch {
   const { next, today } = comparison;
   const noFirstVespers = findNoFirstVespers(comparison);
   if (noFirstVespers !== null) {
     const title = keepMemoryTitle(today.view.memoryTitle, today.retained);
-    return sayOnlySameDay(noFirstVespers, comparison, title);
+    return { branch: sayOnlySameDay(noFirstVespers, comparison, title), decision: null };
   }
   const areBothTemporal = today.view.origin === 'temporal' && next.origin === 'temporal';
   if (areBothTemporal && !/C10/.test(next.winning.file ?? '')) return resolveTwoTemporals(comparison);
-  return resolveWithSaint(comparison);
+  const decided = resolveWithSaint(comparison);
+  return decided.decision === null ? decideSameClass(comparison, decided.branch) : decided;
 }
 
 /**
@@ -372,9 +275,10 @@ function compareOffices(comparison: Comparison): BranchResult {
 export function resolveConcurrence(input: ConcurrenceInput): ConcurrenceResult {
   const { next, sameDay, dayOfWeek } = input;
   const today = prepareSameDay(input);
-  const result = compareOffices({ next, today, dayOfWeek });
+  const { branch, decision } = compareOffices({ next, today, dayOfWeek });
   const { recorder } = sameDay.input.decisions;
   const describe = (view: OfficeView): string => view.winning.file ?? '—';
-  recordStep(recorder, result.ruleId, { sameDay: describe(sameDay), next: describe(next) });
-  return { ...result, dayTemporal: today.temporal };
+  recordStep(recorder, branch.ruleId, { sameDay: describe(sameDay), next: describe(next) }, decision);
+  noteConfirmations(input, branch);
+  return { ...branch, dayTemporal: today.temporal };
 }

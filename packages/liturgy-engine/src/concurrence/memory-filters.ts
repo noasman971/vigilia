@@ -15,6 +15,7 @@
 import type { FileId } from '@vigilia/content-schema';
 import { readOfficeString } from '../calendar/office-string.ts';
 import { matchesRule } from '../data/rule-lines.ts';
+import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import { readSideTitle, type OccurrenceInput, type OccurrenceSide } from '../precedence/occurrence-state.ts';
 
@@ -50,20 +51,49 @@ function computeDayLimit({ said, rank, title }: EveningMemories): number {
   return 2;
 }
 
+/** Quatre-Temps de septembre (l. 1485, 1521). */
+const isSeptemberEmberDay = (temporal: OccurrenceSide): boolean =>
+  /Quattuor.*Sept/i.test(readSideTitle(temporal));
+
+/**
+ * Quatre-Temps de septembre empêchés, un mercredi ou un vendredi : ont-ils leur mémoire aux Vêpres
+ * (`septemberEmberUnderMatthew`) ? DO : non. Le samedi n'est pas une question : son office finit après None (CR n. 27).
+ */
+function isSeptemberEmberMemoryKept(file: FileId, { dayInput }: EveningMemories): boolean {
+  if (dayInput.dayOfWeek === 6) return false;
+  const { decisions } = dayInput;
+  const { value: isKept, decision } = decideWithTrace<'septemberEmberUnderMatthew', boolean>(
+    'septemberEmberUnderMatthew',
+    { do: () => false, 'laudes-and-vespers': () => true },
+    decisions,
+    (kept) => (kept ? 'mémoire à Laudes et aux Vêpres' : 'mémoire à Laudes seulement'),
+  );
+  const ruleId = isKept ? 'concurrence.september-ember-memory' : 'concurrence.september-ember-without-memory';
+  recordStep(decisions.recorder, ruleId, { file }, decision);
+  return isKept;
+}
+
 /**
  * Le temporal du jour n'a pas de Vêpres quand il est empêché (l. 1484-1487, 1519-1527) : férie mineure, vigile,
- * Rogations, Quatre-Temps de septembre. La clause de la veille d'un jour octave (l. 1525) n'est pas portée : elle compare
- * `$1` à `$2`, toujours vide, et ne joue jamais.
+ * Rogations. Les Quatre-Temps de septembre sont à part (`isSeptemberEmberMemoryKept`). La clause de la veille d'un jour
+ * octave (l. 1525) n'est pas portée : elle compare `$1` à `$2`, toujours vide, et ne joue jamais.
  */
 function hasNoVespersWhenSuperseded({ said, temporal }: EveningMemories): boolean {
   if (temporal.value === 1.15 && said === 'next') return false;
   const isLow = temporal.value < 2 && temporal.value !== 1.15;
-  return isLow || /Rogatio|Quattuor.*Sept/i.test(readSideTitle(temporal));
+  return isLow || /Rogatio/i.test(readSideTitle(temporal));
+}
+
+/** Vrai si une mémoire du temporal du jour est écartée d'emblée (l. 1484-1487, 1519-1527). */
+function isTemporalMemoryRefused(file: FileId, memories: EveningMemories): boolean {
+  if (!/tempora/i.test(file)) return false;
+  if (isSeptemberEmberDay(memories.temporal)) return !isSeptemberEmberMemoryKept(file, memories);
+  return hasNoVespersWhenSuperseded(memories);
 }
 
 /** Vrai si une mémoire du jour est gardée (l. 1482-1504, 1516-1545). */
 function isDayMemoryKept(file: FileId, memories: EveningMemories): boolean {
-  if (/tempora/i.test(file) && hasNoVespersWhenSuperseded(memories)) return false;
+  if (isTemporalMemoryRefused(file, memories)) return false;
   const office = readOfficeString(file, memories.dayInput);
   if (office === null || matchesRule(office.rule, /No secunda vespera/i)) return false;
   const rank = office.rank?.rank ?? 0;

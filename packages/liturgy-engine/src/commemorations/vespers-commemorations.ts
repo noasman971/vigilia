@@ -9,10 +9,12 @@
  * 3. offices empêchés du lendemain, puis du jour, que les filtres ont laissés (`concurrence/memory-filters.ts`), et
  *    leurs mémoires incluses.
  *
- * Aucune mémoire le soir d'un jour du rang le plus haut (7). Une seule aux jours de IIe classe ou plus. Pas de vigile :
+ * Aucune mémoire le soir d'un jour du rang le plus haut (7), chez DO ; celle du lendemain est une question
+ * (`concurrentUnderHighestRank`). Une seule aux jours de IIe classe ou plus. Pas de vigile :
  * elle n'a pas de Vêpres. Règles : CR n. 104-114 (à vérifier).
  */
 import type { FileId } from '@vigilia/content-schema';
+import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import { readOfficeString } from '../calendar/office-string.ts';
 import { readHeaderSection } from '../data/office-header.ts';
 import { matchesRule, parseRuleLines, type RuleLines } from '../data/rule-lines.ts';
@@ -20,6 +22,7 @@ import { recordStep } from '../explanation/explanation-step.ts';
 import type { HourCommemoration, HourCommemorationOrigin, OfficeSide } from '../office/office-types.ts';
 import type { OccurrenceInput } from '../precedence/occurrence-state.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
+import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { identifyCommemoratedOffice } from './commemoration.ts';
 import {
   computeOfficeKey,
@@ -27,6 +30,7 @@ import {
   describeCommemorationIds,
   insertCommemoration,
   insertEmbeddedPieces,
+  listInsertedCommemorations,
   selectInsertedCommemorations,
   type Insertion,
 } from './commemoration-insertion.ts';
@@ -42,8 +46,15 @@ export type VespersOffice = {
   /** Lecture d'un office du lendemain : sa semaine du mois (`$flag` d'`officestring`). */
   readonly nextInput: OccurrenceInput;
   readonly side: VespersSide;
-  /** Autre office de la concurrence (`$cwinner`, `$cvespera`), ou `null`. */
-  readonly concurrent: { readonly file: FileId; readonly side: VespersSide } | null;
+  /**
+   * Autre office de la concurrence (`$cwinner`, `$cvespera`), ou `null`. `isImposed` : sa mémoire se dit malgré « no
+   * commemoratio » dans la [Rule] de l'office dit (`newYearsEveConcurrence`).
+   */
+  readonly concurrent: {
+    readonly file: FileId;
+    readonly side: VespersSide;
+    readonly isImposed?: boolean;
+  } | null;
   /** Mémoires du lendemain (`@ccommemoentries`), filtrées. */
   readonly nextDayMemories: readonly FileId[];
   /** Mémoires du jour (`@commemoentries`), filtrées. */
@@ -106,8 +117,9 @@ function insertWinnerEmbedded({ day, side }: VespersOffice, insertion: Insertion
 function insertConcurrent(vespers: VespersOffice, insertion: Insertion): void {
   const { concurrent, day, nextInput } = vespers;
   if (concurrent === null) return;
-  const { file, side } = concurrent;
-  const reading = { ...day, input: side === 1 ? nextInput : day.input };
+  const { file, side, isImposed = false } = concurrent;
+  const rule = isImposed ? parseRuleLines(null) : day.rule;
+  const reading = { ...day, rule, input: side === 1 ? nextInput : day.input };
   const ruleLines = readOfficeString(file, reading.input)?.rule ?? parseRuleLines(null);
   if (isOfficeCommemorationComposed(file, reading, { memory: side, office: vespers.side })) {
     insertion.index += 1;
@@ -156,6 +168,45 @@ function insertCommemoratedOffice(
   insertEmbedded({ file, side, ruleLines, ...embedding }, day, insertion);
 }
 
+/** Rang le plus haut de DO (l. 259) : aucune mémoire. */
+const HIGHEST_RANK = 7;
+
+/** Mémoires retenues, et la règle qui les nomme. */
+function noteSaid(
+  said: HourCommemoration[],
+  decisions: DecisionContext,
+  decision: AppliedDecision | null,
+): HourCommemoration[] {
+  if (said.length > 0) {
+    const parameters = { list: describeCommemorationIds(said) };
+    recordStep(decisions.recorder, 'concurrence.vespers-memories', parameters, decision);
+  }
+  return said;
+}
+
+/**
+ * Vêpres d'un jour du rang le plus haut : la mémoire du lendemain se dit-elle (`concurrentUnderHighestRank`) ? DO la
+ * retient dans la concurrence, puis n'en dit aucune (l. 259). Règles : CR n. 105, 108b, 111a (à vérifier).
+ */
+function listUnderHighestRank(vespers: VespersOffice, decisions: DecisionContext): HourCommemoration[] {
+  const { side, concurrent } = vespers;
+  if (side === 1 || concurrent === null) return [];
+  const insertion = createInsertion();
+  insertConcurrent(vespers, insertion);
+  const following = listInsertedCommemorations(insertion);
+  if (following.length === 0) return [];
+  const { value: said, decision } = decideWithTrace<'concurrentUnderHighestRank', HourCommemoration[]>(
+    'concurrentUnderHighestRank',
+    { do: () => [], 'commemorate-following-day': () => following },
+    decisions,
+    (list) => (list.length === 0 ? 'aucune mémoire' : `mémoire : ${describeCommemorationIds(list)}`),
+  );
+  if (said.length > 0) return noteSaid(said, decisions, decision);
+  const parameters = { file: concurrent.file };
+  recordStep(decisions.recorder, 'concurrence.no-memory-under-highest-rank', parameters, decision);
+  return said;
+}
+
 /**
  * Mémoires des Vêpres, dans l'ordre où elles sont dites, avec la source de chacune.
  * @param vespers Office des Vêpres, après la préséance.
@@ -166,16 +217,12 @@ export function listVespersCommemorations(
   decisions: DecisionContext,
 ): HourCommemoration[] {
   const { day, temporal } = vespers;
-  if (matchesRule(day.rule, /omit .*? commemoratio/i) || day.rank >= 7) return [];
+  if (matchesRule(day.rule, /omit .*? commemoratio/i)) return [];
+  if (day.rank >= HIGHEST_RANK) return listUnderHighestRank(vespers, decisions);
   const insertion = createInsertion();
   insertWinnerEmbedded(vespers, insertion);
   insertConcurrent(vespers, insertion);
   for (const file of vespers.nextDayMemories) insertCommemoratedOffice(file, 'next-day', vespers, insertion);
   for (const file of vespers.dayMemories) insertCommemoratedOffice(file, 'day', vespers, insertion);
-  const said = selectInsertedCommemorations(insertion, { day, temporal, decisions });
-  if (said.length > 0) {
-    const parameters = { list: describeCommemorationIds(said) };
-    recordStep(decisions.recorder, 'concurrence.vespers-memories', parameters);
-  }
-  return said;
+  return noteSaid(selectInsertedCommemorations(insertion, { day, temporal, decisions }), decisions, null);
 }

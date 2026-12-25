@@ -107,6 +107,25 @@ export function computeOfficeKey(file: FileId, day: CommemorationDay, index: num
   return formatPerlNumber(10000 - (isSunday ? 7000 : (rank?.rank ?? 0) * 1000) + index);
 }
 
+/** Mémoire insérée, telle que l'heure la rend. */
+function describeInserted({
+  commemoration,
+  origin,
+  side,
+  ruleLines,
+}: InsertedCommemoration): HourCommemoration {
+  const { id, file, key } = commemoration;
+  return { id, file, origin, side, key, ruleLines };
+}
+
+/**
+ * Toutes les mémoires insérées, sans ordre ni limite.
+ * @param insertion Mémoires insérées.
+ */
+export function listInsertedCommemorations(insertion: Insertion): HourCommemoration[] {
+  return [...insertion.byKey.values()].map(describeInserted);
+}
+
 /** Ce que lit la sélection finale. */
 export type InsertedSelection = {
   readonly day: CommemorationDay;
@@ -138,10 +157,8 @@ export function selectInsertedCommemorations(
     isLowerClass: !isLimited,
     decisions,
   });
-  return said.flatMap(({ id, file, key }) =>
-    inserted
-      .filter(({ commemoration }) => commemoration.key === key)
-      .map(({ origin, side, ruleLines }) => ({ id, file, origin, side, key, ruleLines })),
+  return said.flatMap(({ key }) =>
+    inserted.filter(({ commemoration }) => commemoration.key === key).map(describeInserted),
   );
 }
 

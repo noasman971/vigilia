@@ -60,12 +60,13 @@ export type AlleluiaOmission = 'every-text' | 'antiphons' | 'none';
  * Textes dont « Allelúja » est ôté, de la Septuagésime au Vendredi saint, sauf aux Vêpres de la veille.
  *
  * - Jusqu'au samedi de la Passion : tout texte, comme DO.
- * - Semaine sainte, des Ires Vêpres des Rameaux au Vendredi saint : les antiennes. **Écart avec DO**, qui n'ôte rien :
- *   son motif (`Quad6-[0-5]`, `webdia.pl` l. 683-684) se compare à un nom de semaine sans jour (`Quad6`). CR n. 195 (à
- *   vérifier) est explicite pour les antiennes ; pour les autres textes il ne dit rien, et le moteur suit DO.
+ * - Semaine sainte, des Ires Vêpres des Rameaux au Vendredi saint : les antiennes, **si** la décision
+ *   `holyWeekAntiphonAlleluia` le dit (`holy-week-alleluia.ts`). DO n'ôte rien : son motif (`Quad6-[0-5]`,
+ *   `webdia.pl` l. 683-684) se compare à un nom de semaine sans jour (`Quad6`). CR n. 195 (à vérifier) est explicite
+ *   pour les antiennes ; pour les autres textes il ne dit rien, et le moteur suit DO.
  * - Samedi saint : aucun, comme DO. N. 195 dit « jusqu'au Samedi saint », sans dire si ce jour est compris.
  *
- * L'écart est sans effet : aucun texte de ces jours n'a d'« Allelúja » (`docs/fidelite.md`).
+ * La décision est sans effet constaté : aucun texte de ces jours n'a d'« Allelúja » (`docs/fidelite.md`).
  * @param office Office de l'heure.
  */
 export function findAlleluiaOmission(office: PrayerOffice): AlleluiaOmission {

@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 27 règles sur 171 ; 8 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 31 règles sur 184 ; 9 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -896,7 +896,7 @@ composition ou ordinaire au fil), mesurés le 23 décembre 2026 sur la base publ
 quand ils diffèrent : politique de fidélité (`divinum-officium`), puis réglages courants (`current`). Règles `psalmody.`
 (lot L5 de la phase 5, 24 décembre 2026) : jours comptés sur l'oracle des heures de 2026, 61 et 8, les mêmes chaque
 année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés sur 2020-2050 d'après le gagnant du jour.
-Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de script.
+Règles `concurrence.` (lots L6 et L7) : soirs de 2020-2050, par le même genre de script.
 
 | Règle | Ce qu'elle fait | Lignes de DO | Décisions du registre | Jours |
 |---|---|---|---|---|
@@ -904,6 +904,9 @@ Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de scri
 | `commemorations.christmas-octave-mass` | Messe, du 25 au 31 décembre : mémoires non limitées à une (option `do`). Aucun de ces jours n'a deux mémoires en 2020-2050 | `pr` l. 391-400, `hc` l. 2295-2297 | `massCommemorationLimitChoice` | 0 |
 | `commemorations.epiphany-at-lauds` | Laudes : mémoire de l'Épiphanie en tête | `hc` l. 534-537, 772-778 | — | 0 |
 | `concurrence.epiphany-at-second-vespers` | Dimanche `Epi1-0a`, sauf le 12 janvier : mémoire de l'Épiphanie en tête, à ses secondes Vêpres | `hc` l. 772-778 | — | 0 |
+| `concurrence.evening-month-week` | D'août à novembre, le soir : semaine du mois du dernier fichier lu, quand elle diffère de celle de l'office dit (option `do`) | `SS` l. 885, `hc` l. 1660-1678, 1804-1875 | `eveningMonthWeek` | 322 |
+| `concurrence.no-memory-under-highest-rank` | Vêpres d'un jour du rang le plus haut (Fête-Dieu) : mémoire du jour suivant retenue, puis perdue (option `do`) | `or` l. 259 | `concurrentUnderHighestRank` | 1 |
+| `concurrence.september-ember-without-memory` | Vêpres de S. Matthieu : Quatre-Temps de septembre sans mémoire (option `do`) | `hc` l. 547-548, 1485, 1521 | `septemberEmberUnderMatthew` | 9 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
 | `mass.full-text` | « Full text » : la seule section `[Prelude]` est rendue, à la place de l'Ordo (vendredi et samedi saints) | `ordo` l. 35-53 | — | 62 |
 | `mass.ordinary-dominus-vobiscum` | Règle « LectioL » (leçons avant la collecte) : Dominus vobiscum de l'Ordo omis, le propre a le sien | `pr` l. 1229-1235 | — | 291 |
@@ -918,6 +921,7 @@ Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de scri
 | `officestring.advent-feria-christmas-eve` | Férie de l'Avent un 24 décembre : rang 2.1 porté à 4.9, comme du 17 au 23 | `SS` l. 877-879 | — | 22 |
 | `precedence.mass-variants` | Formulaire propre de chaque messe d'un jour (fichiers `m1` à `m3`) : Jeudi saint, Défunts, Noël | `hc` l. 1757-1760 | — | 93 |
 | `psalmody.benedicamus-alleluia` | *Benedicámus Dómino* avec « allelúja, allelúja » : Laudes et Vêpres de l'octave de Pâques, Vêpres de la veille de la Septuagésime | `hs` l. 160-179, `ho` l. 214-222 | — | 248 |
+| `psalmody.holy-week-alleluia-kept` | Semaine sainte : « Allelúja » d'une antienne gardé (option `do`). Aucun texte ne l'a | `horas/webdia.pl` l. 683-684 | `holyWeekAntiphonAlleluia` | 0 |
 | `psalmody.laus-tibi` | « Laus tibi, Dómine » à la place d'« Allelúja » au début des heures, des Complies de la veille de la Septuagésime au Mercredi saint | `hs` l. 64-85, `ho` l. 214-222 | — | 1891 |
 | `psalmody.passiontide-invitatory-without-gloria` | Invitatoire sans Glória Patri à l'office du temps de la Passion | `hs` l. 103-108, `sm` l. 106-116 | — | 330 |
 | `sanctoral.leap-year-matthias-guard` | Année bissextile, 22 et 23 février : la vigile de S. Matthias n'est pas dite deux fois | `hc` l. 233-237 | — | 0 |
@@ -958,14 +962,17 @@ composée se mesurera avec les lots qui la composent : **pas testé** ici.
 
 Là où le Code des rubriques est explicite, le moteur le suit, et non DO (politique du propriétaire, 4 décembre 2026).
 Un écart de l'office (phase 5) s'écrit ici dès qu'il est codé. Il lui faut ensuite une entrée au registre, puis la
-réponse du propriétaire ; sans entrée, il vaut aussi sous la politique de fidélité.
+réponse du propriétaire ; sans entrée, il vaut aussi sous la politique de fidélité. Les trois ci-dessous ont la leur
+(lot L7, 25 décembre 2026, `provisional`) : sous « divinum-officium », le moteur fait comme DO.
 
 | Écart | DO | Moteur | Règle | Effet |
 |---|---|---|---|---|
-| « Allelúja » d'une antienne, des Ires Vêpres des Rameaux au Vendredi saint | Gardé : `webdia.pl` l. 683-684 compare `Quad6-[0-5]` à un nom de semaine sans jour, « Quad6 » | Ôté des antiennes seules (`findAlleluiaOmission`) | CR n. 195, « from Septuagesima to Holy Saturday » (à vérifier) | Aucun : le mot n'est dans aucun texte de `Tempora/Quad6…` (test avec la base), ni dans aucune heure de DO de cette semaine en 2026 |
+| « Allelúja » d'une antienne, des Ires Vêpres des Rameaux au Vendredi saint | Gardé : `webdia.pl` l. 683-684 compare `Quad6-[0-5]` à un nom de semaine sans jour, « Quad6 » | Ôté des antiennes seules (`findAlleluiaOmission`) | CR n. 195, « from Septuagesima to Holy Saturday » (à vérifier) | Aucun : le mot n'est dans aucun texte de `Tempora/Quad6…` (test avec la base), ni dans aucune heure de DO de cette semaine en 2026 (`holyWeekAntiphonAlleluia`) |
+| Vêpres entre deux jours de même classe | `hc` l. 1213-1254, 1270-1274 : à classe égale, un rang plus haut ou « Festum Domini » donne les Vêpres du suivant | Vêpres du jour qui précède, avec la mémoire du suivant sauf même Personne divine | CR n. 105, 112a, 112b (à vérifier) | Un soir en 2020-2050 : 1er juillet 2038, Précieux Sang puis Sacré-Cœur (`sameClassConcurrence`) |
+| Fête de IIe classe, puis fête de Ire classe | `hc` l. 1400-1411, `or` l. 259 : mémoire du jour annoncée, jamais dite | Rien du jour | CR n. 106, 108, 111a ; CONC n. 3 (à vérifier) | Aucun en 2020-2050 ; 31 mai 2051 et 2056, une ligne d'annonce (`secondClassFeastBeforeFirstClass`) |
 
-Entrée au registre : pas encore, à créer au lot L7 ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 10,
-point 19). Deux points à demander avec elle : le Samedi saint est-il compris ?
+Deux points à demander avec `holyWeekAntiphonAlleluia` ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section
+10, point 19) : le Samedi saint est-il compris ?
 Et les textes qui ne sont pas des antiennes ? Le moteur suit DO dans les deux cas : rien n'est ôté.
 
 ## Contrôles en place
