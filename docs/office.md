@@ -740,23 +740,44 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   effet de 1900 à 2100 : quand l'office ne nomme pas de verset, la mémoire n'en nomme un qu'un dimanche après la Pentecôte
   (`Nat`) ou le 24 juin (`Corp`), et l'exception ci-dessus rend « Qui sedes » [mesuré par un script jetable]. Règle
   `prime.commemorated-verse`, propre à DO.
-- **Martyrologe** du **lendemain** (`pp` l. 143-307), omis au triduum (n. 173). Le Code ne dit rien de son contenu : ses
-  règles sont propres à DO. Dans l'ordre :
+- **Martyrologe** du **lendemain** (`pp` l. 143-307), omis au triduum (n. 173). Le Code ne dit rien de son contenu. Une
+  source écrite en parle : les *Variationes in Martyrologio Romano* (S. C. des Rites, AAS 52, 1960, p. 722-729 ; PDF de
+  l'aide de DO). Le moteur suit DO, qui s'en écarte au moins trois fois (plus bas ; les éloges que changent ses n. 11 à
+  61 ne sont pas confrontés). Dans l'ordre :
   1. **la date**, la lune et l'année du jour annoncé : « Luna décima séptima. Anno Dómini 2026 ». Ces mots ne sont pas
-     dans la base : DO les a dans son code (l. 799-817), d'où ils sont repris ;
-  2. **l'annonce d'une fête mobile** du lendemain (`Martyrologium/Mobile`), avant les éloges : par la semaine et la férie
-     du lendemain (`Pasc5-4`) ; le Christ Roi, un samedi du 24 au 30 octobre ; à l'office des défunts, la Commémoration
-     (l. 149-156) ;
+     dans la base : DO les a dans son code (l. 799-817), d'où ils sont repris. La phrase de la règle
+     `prime.martyrology-moon` le dit au lecteur ;
+  2. **l'annonce d'une fête mobile** (`Martyrologium/Mobile`, l. 149-156), avant les éloges, dont deux lignes vides la
+     séparent. Celle du **lendemain**, par sa semaine et sa férie (`Pasc5-4`) ; le Christ Roi, un samedi du 24 au 30
+     octobre. Celle du **jour même** (« Hac die… »), sous une règle à part, deux fois : à **Pâques** (`Pasc0-1` porte le
+     nom du lundi ; la veille, le triduum n'a pas de martyrologe) et à l'office des défunts, la Commémoration ;
   3. **les éloges** du lendemain, « r. » en tête de chacun ;
   4. « Et álibi… », puis « Pretiósa », que l'assembleur ajoute ; pas aux défunts.
+
+  Ses parenthèses se prient (« (ut sanctus Gregórius Papa scribit) ») : chaque morceau est rendu avec
+  `parentheses: 'said'`. Ses rubriques s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). La comparaison
+  avec DO ne voit pas ce champ ; `providers.test.ts` le garde.
 - **Lune** (l. 701-788) : du nombre d'or et de l'épacte grégorienne, une lettre ; de la lettre et du jour de l'année, le
   jour de la table imprimée. DO a les lettres de 1582 à 2299 et les calcule ensuite ; le moteur les calcule toujours.
 - **Année bissextile** : le 24 février est redoublé. Le 23, le fichier `02-29`, que 1960 vide, ne donne que la date ; du 24
   au 28, les éloges du 24 au 28 sont dits sous la lune du 25 au 29. Le 24 et le 25 ont la même lune.
-- **Ce que DO ne dit pas**, et que le moteur ne dit pas non plus (sans entrée au registre ; au propriétaire) :
-  - `[Nat1-0]` (Saint Nom de Jésus) et `[Nat2-0]` (Sainte Famille) : DO nomme ces semaines `Nat02` à `Nat05` et `Epi1`, et ne
-    trouve donc jamais ces annonces [exécuté, 2026-01-03 et 2026-01-10]. Or les *Variationes* du Martyrologe (AAS 1960,
-    n. 1) annoncent la Sainte Famille le samedi avant le dimanche du 7 au 13 janvier ;
+- **Trois écarts entre DO et les *Variationes* du Martyrologe** (question au propriétaire ; rien n'est tranché, sans entrée
+  au registre ; le moteur fait comme DO sous toute politique) :
+  - **n. 20, 24 février d'une année bissextile** : « legitur tantum : Commemoratio plurimorum… ». La base le dit aussi, dans
+    une rubrique de 1960 (`Martyrologium/02-23 [Matthiae-Item]`) : la date, la lune, puis cette commémoraison. DO montre la
+    rubrique le 22, et ne rend le 23 que la date et la conclusion [exécuté, 2028-02-22 et 2028-02-23]. 8 jours de 2020
+    à 2050. La base n'a ces mots que dans la rubrique, pas comme un éloge ;
+  - **n. 5, litanies majeures** : annoncées au mardi de Pâques quand Pâques ou son lundi tombe le 25 avril. DO ne les
+    annonce ni le 25, ni le 26, ni le 27 [exécuté, 2038]. Un seul cas de 2020 à 2050. À confirmer : les autres lemmes
+    (n. 1 à 4) nomment le jour où l'annonce se lit, la veille ; celui-ci nomme le mardi, jour des litanies (CR n. 80) ;
+  - **n. 1, Sainte Famille** : annoncée le samedi avant le dimanche du 7 au 13 janvier. DO nomme cette semaine `Epi1` et ne
+    trouve jamais `[Nat2-0]` [exécuté, 2026-01-10]. Un samedi par an.
+
+  Options : (a) comme DO ; (b) suivre les *Variationes*, recommandé, puisqu'elles sont explicites, et garder DO sous la
+  politique de fidélité. Pour n. 20 et n. 5, d'abord confirmer le texte et le jour.
+- **Autres annonces que DO ne dit pas**, ou dit à côté ; le moteur aussi (sans entrée au registre ; au propriétaire) :
+  - `[Nat1-0]` (Saint Nom de Jésus) : DO nomme cette semaine `Nat02` à `Nat05`, et ne la trouve jamais [exécuté,
+    2026-01-03]. Les *Variationes* n'en parlent pas ;
   - les Cendres un 24 février bissextile : sans éloge, pas d'annonce (l. 210) [exécuté, 2072-02-23]. Aucun cas de 2020 à
     2050 ;
   - le 1er novembre, `11-02` annonce la Commémoration des défunts même l'année où elle passe au 3 [exécuté, 2025-11-01].
@@ -765,13 +786,14 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - **Preuve** : capitule, répons et verset, leçon brève, martyrologe égaux à DO chaque jour de 2020 à 2050 (11 323 jours) :
   0 écart sur 44 393 textes, dont 25 826 aux lignes vides près ; 899 unités vides des deux côtés, comptées à part (triduum,
   octave de Pâques, défunts). DO laisse une ligne vide à la fin d'une section de sa base : après le capitule, la leçon et
-  un verset changé. Le martyrologe est identique, lignes vides comprises.
+  un verset changé. Le martyrologe est identique, lignes vides comprises : comparé aussi **sans** réduire les suites de
+  lignes vides, ce que fait `normalizeHourText` et qui avait caché une ligne en moins 620 jours, après une annonce.
 - **Prime entière**, composée par `composeHour` : étiquettes, lignes et texte affiché égaux à DO **11 230 jours sur
   11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
   dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
-- `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune à celle du Perl
-  de DO **chaque jour de 1583 à 4099** (919 316 jours, 0 écart). Limite : c'est le même algorithme ; aucun martyrologe
-  imprimé n'a été ouvert.
+- `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune, son nom et
+  l'année au Perl de DO **chaque jour de 1583 à 4099** (919 316 jours, 0 écart). Limite : c'est le même algorithme ;
+  aucun martyrologe imprimé n'a été ouvert.
 
 - **Complies** : hymne, capitule, répons bref, oraison et bénédiction de la leçon ne changent jamais (n. 186, 210,
   241, 244, 248), sauf le 2 novembre et au triduum. Le capitule suit l'hymne (n. 240). Psaumes : 4.1.
