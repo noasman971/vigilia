@@ -138,9 +138,8 @@ describe('dossier de validation (docs/validation-des-rubriques.md)', () => {
 
 describe('impact mesuré de chaque option (docs/decisions-rubriques.md)', () => {
   it('une ligne par option autre que le réglage courant, pour chaque point écrit à deux options ou plus', () => {
-    // L'office (phase 5) n'a pas encore d'impact à mesurer : ses heures ne sont pas comparées (lot L6).
     const expected = (RUBRIC_DECISIONS as readonly RubricDecision[])
-      .filter(({ id, phase }) => phase !== 5 && hasDecisionPoint(id as RubricDecisionId))
+      .filter((decision) => hasDecisionPoint(decision.id as RubricDecisionId))
       .flatMap((decision) => {
         const current = describeCurrentOption(decision);
         return Object.keys(decision.options)

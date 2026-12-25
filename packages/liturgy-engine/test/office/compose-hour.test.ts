@@ -3,10 +3,17 @@
 // du triduum et du 2 novembre est confronté à Divinum Officium par `test:oracle`.
 import { describe, expect, it } from 'vitest';
 import { composeHour } from '../../src/office/compose-hour.ts';
-import { createPart } from '../../src/office/hour-provider.ts';
+import {
+  createOmittedPart,
+  createPart,
+  type HourProviders,
+  type HourScriptItem,
+  type HourSectionContent,
+  type ProvidedSectionTitle,
+} from '../../src/office/hour-provider.ts';
 import { listScriptSections } from '../../src/office/hour-script-section.ts';
 import { buildHourScript } from '../../src/office/hour-script.ts';
-import type { ComposedHour, HourBlock, HourPart } from '../../src/office/office-types.ts';
+import type { ComposedHour, HourBlock, HourPart, HourTextSource } from '../../src/office/office-types.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../support/office-texts.ts';
 import { createTestHourContext, type TestHour } from '../support/hour-context.ts';
 import { createTestProviders } from '../support/hour-providers.ts';
@@ -26,8 +33,25 @@ const outline = ({ parts }: ComposedHour) =>
 const partOf = ({ parts }: ComposedHour, key: HourPart['key']): HourPart | undefined =>
   parts.find((part) => part.key === key);
 
+/** Laudes de remplissage, un titre rendu autrement. */
+const laudsWith = (title: ProvidedSectionTitle, content: HourSectionContent): HourProviders => {
+  const { providers } = createTestProviders();
+  return { lauds: { ...providers.lauds, [title]: () => content } };
+};
+
+const scriptOf = (text: string, more: object = {}): HourScriptItem => ({
+  kind: 'script',
+  text,
+  sources: [],
+  ...more,
+});
+
+/** Morceaux d'une partie. */
+const itemsOf = (hour: ComposedHour, key: HourPart['key']) =>
+  partOf(hour, key)!.blocks.flatMap(({ items }) => items);
+
 describe('composeHour : une heure du gabarit', () => {
-  it('développe les appels à leur place ; l’étiquette va à la première partie', () => {
+  it('développe les appels à leur place, chaque section sous son étiquette', () => {
     const hour = compose({});
     expect(outline(hour)).toEqual([
       ['Incipit', 'opening', ['v. Allelúja.']],
@@ -143,6 +167,187 @@ describe('composeHour : une heure du gabarit', () => {
   });
 });
 
+describe('composeHour : les parties d’un fournisseur', () => {
+  it('une section à deux parties : l’étiquette sur la première seule, les lignes fixes à la fin de la dernière', () => {
+    const parts = [
+      createPart('nocturns', [scriptOf('Nocturnus fictus.')]),
+      createPart('versicle', [scriptOf('V. Finis fictus.')]),
+    ];
+    const providers = { matins: { 'Psalmi cum lectionibus': () => ({ parts }) } };
+    const texts = officeSections('Psalterium/Common/Rubricae', { Matutinum: '/:rubrica ficta:/' });
+    const hour = compose({ office: { hour: 'matins' }, texts }, providers);
+    expect(outline(hour).filter(([, key]) => key === 'nocturns' || key === 'versicle')).toEqual([
+      ['Psalmi cum lectionibus', 'nocturns', ['Nocturnus fictus.']],
+      [null, 'versicle', ['V. Finis fictus.', '/:rubrica ficta:/']],
+    ]);
+  });
+
+  it('les lignes fixes ont leur propre partie après une omission, et après une partie pas assemblée', () => {
+    const texts = officeSections('Psalterium/Common/Rubricae', { Matutinum: '/:rubrica ficta:/' });
+    const given = { office: { hour: 'matins' }, texts } as const satisfies TestHour;
+    const omitted = { parts: [createOmittedPart('nocturns', 'class')] };
+    for (const providers of [{ matins: { 'Psalmi cum lectionibus': () => omitted } }, {}]) {
+      const nocturns = compose(given, providers).parts.filter(({ key }) => key === 'nocturns');
+      expect(nocturns.map(({ title, blocks }) => [title, listTexts(blocks)])).toEqual([
+        ['Psalmi cum lectionibus', []],
+        [null, ['/:rubrica ficta:/']],
+      ]);
+      expect(nocturns[1]).toMatchObject({ isAssembled: true, omission: null });
+    }
+  });
+
+  it('un paragraphe titré garde son titre, dans le script (« !… ») et dans l’heure', () => {
+    const blocks = [
+      { title: 'Nocturnus fictus', items: [scriptOf('Primum fictum.')] },
+      { title: null, items: [scriptOf('Secundum fictum.')] },
+    ];
+    const providers = laudsWith('Psalmi', { parts: [{ key: 'psalmody', blocks, omission: null }] });
+    const { blocks: composed } = partOf(compose({}, providers), 'psalmody')!;
+    expect(composed.map(({ title }) => title)).toEqual(['Nocturnus fictus', null]);
+    const script = listScriptSections(buildHourScript(createTestHourContext(), providers).sections);
+    expect(script.find(({ label }) => label === 'Psalmi')?.text).toBe(
+      '!Nocturnus fictus\nPrimum fictum.\nSecundum fictum.',
+    );
+  });
+
+  it('une omission et une absence entre deux textes restent à leur place', () => {
+    const { omission } = createOmittedPart('commemorations', 'class', ['110']);
+    const absence = { kind: 'absence', file: TEST_OFFICE_FILE, section: 'Ignota' } as const;
+    const items = [
+      scriptOf('Ante fictum.'),
+      omission!,
+      scriptOf('Inter fictum.'),
+      absence,
+      scriptOf('Post.'),
+    ];
+    const hour = compose({}, laudsWith('Oratio', { parts: [createPart('oration', items)] }));
+    expect(listTexts(partOf(hour, 'oration')!.blocks)).toEqual([
+      'Ante fictum.',
+      'omission',
+      'Inter fictum.',
+      'absence',
+      'Post.',
+    ]);
+    expect(itemsOf(hour, 'oration')[1]).toEqual(omission);
+  });
+
+  it('le sens des parenthèses est celui du fournisseur ; rubrique par défaut', () => {
+    const items = [scriptOf('(dictum fictum)', { parentheses: 'said' }), scriptOf('(rubrica ficta)')];
+    const hour = compose({}, laudsWith('Oratio', { parts: [createPart('oration', items)] }));
+    expect(itemsOf(hour, 'oration')).toMatchObject([
+      { text: '(dictum fictum)', parentheses: 'said' },
+      { text: '(rubrica ficta)', parentheses: 'rubric' },
+    ]);
+  });
+
+  it('en Carême, l’« allelúja » est ôté aussi d’un psaume', () => {
+    const psalm = createPart('psalmody', [scriptOf('&psalm(8)')]);
+    const text = (week: string): string => {
+      const texts = [psalmFile(8, ['8:1 Primus * versus, allelúja.'])];
+      return listTexts(
+        partOf(compose({ office: { week }, texts }, laudsWith('Psalmi', { parts: [psalm] })), 'psalmody')!
+          .blocks,
+      )[0]!;
+    };
+    expect(text('Pent06')).toContain('versus, allelúja.');
+    expect(text('Quad3')).toContain('8:1 Primus * versus.');
+  });
+
+  it('les litanies, comme les preces, changent la salutation de l’heure (DO : `$litaniaflag`)', () => {
+    const oration = createPart('oration', [scriptOf('&Dominus_vobiscum1')]);
+    const providers = laudsWith('Oratio', { parts: [oration] });
+    const greet = (given: TestHour) => listTexts(partOf(compose(given, providers), 'oration')!.blocks);
+    const day = { office: { week: 'Pasc2', dayOfWeek: 6 } } as const satisfies TestHour;
+    expect(greet({ ...day, date: '2026-04-25' })).toEqual(['/:avis fictus:/']);
+    expect(greet({ ...day, date: '2026-04-18' })).toEqual(['V. Exauditio ficta.\nR. Clamor fictus.']);
+  });
+});
+
+describe('composeHour : rien ne manque sans trace', () => {
+  const EMPTY = { blocks: [], omission: { reason: 'empty-text', codeNumbers: [] }, isAssembled: true };
+  /** Texte qui n'est dit qu'avant 1960 : ses conditions le vident. */
+  const EMPTIED = '(rubrica tridentina)\nTextus fictus.';
+
+  it('un fournisseur qui ne rend aucune partie, ou rend une ligne de titre, est une erreur', () => {
+    expect(() => compose({}, laudsWith('Psalmi', { parts: [] }))).toThrow(
+      'Aucune partie rendue pour « Psalmi » (lauds)',
+    );
+    const titled = createPart('litany', [scriptOf('#Litaniæ\nLitaniae fictae.')]);
+    const providers = laudsWith('Litaniæ', { parts: [titled] });
+    const day = { date: '2026-04-25', office: { week: 'Pasc2', dayOfWeek: 6 } } as const satisfies TestHour;
+    expect(() => compose(day, providers)).toThrow(
+      'Ligne de titre « #Litaniæ » rendue pour « Litaniæ » (lauds)',
+    );
+  });
+
+  it('un texte que ses conditions vident est une omission `empty-text`, sous son étiquette', () => {
+    const own = compose({ rule: ['Capitulum Versum 2'], sections: { 'Versum 2': EMPTIED } });
+    expect(partOf(own, 'versicle')).toMatchObject({ ...EMPTY, title: 'Versus (In loco Capituli)' });
+    const items = [scriptOf('\n'), scriptOf('_')];
+    const provided = compose({}, laudsWith('Oratio', { parts: [createPart('oration', items)] }));
+    expect(partOf(provided, 'oration')).toMatchObject({ ...EMPTY, title: 'Oratio' });
+  });
+
+  it('une partie qui dit au moins un mot, une absence ou un titre n’est pas vide', () => {
+    const absence = { kind: 'absence', file: TEST_OFFICE_FILE, section: 'Ignota' } as const;
+    const blocks = [
+      [{ title: null, items: [scriptOf('_'), scriptOf('Verbum.')] }],
+      [{ title: null, items: [absence] }],
+      [{ title: 'Titulus fictus', items: [] }],
+      // Un paragraphe vide à côté d'un paragraphe dit : la partie se dit.
+      [
+        { title: null, items: [scriptOf('')] },
+        { title: null, items: [scriptOf('Verbum.')] },
+      ],
+    ];
+    for (const given of blocks) {
+      const part = { key: 'oration', blocks: given, omission: null } as const;
+      const oration = partOf(compose({}, laudsWith('Oratio', { parts: [part] })), 'oration');
+      expect(oration?.omission).toBeNull();
+      expect(oration?.blocks).toHaveLength(given.length);
+    }
+  });
+});
+
+describe('composeHour : provenance', () => {
+  const SOURCE: HourTextSource = {
+    domain: 'horas',
+    file: 'Psalterium/Fictum',
+    section: 'Sectio ficta',
+    variantCondition: '',
+    lines: null,
+    provenance: 'psalter',
+  };
+
+  it('un texte de fournisseur garde ses sources', () => {
+    const oration = createPart('oration', [scriptOf('Oratio ficta.', { sources: [SOURCE] })]);
+    const hour = compose({}, laudsWith('Oratio', { parts: [oration] }));
+    expect(itemsOf(hour, 'oration')).toMatchObject([{ text: 'Oratio ficta.', sources: [SOURCE] }]);
+  });
+
+  it('les lignes fixes ont pour source le gabarit', () => {
+    const { sections } = buildHourScript(createTestHourContext(), createTestProviders().providers);
+    const source = { file: 'Ordinarium/Laudes', section: '__preamble' };
+    const fixed = sections.filter(({ title }) => title === 'Incipit' || title === 'Conclusio');
+    expect(fixed.map(({ parts }) => parts[0]?.blocks[0]?.items[0])).toMatchObject([
+      { text: '&Alleluia\n', sources: [source] },
+      { text: '&Dominus_vobiscum', sources: [source] },
+    ]);
+  });
+
+  it('heure écrite en entier : chaque texte a sa section, celle qu’un appel nomme comprise', () => {
+    const sections = {
+      'Special Prima': "Primum fictum.\n&special('Oratio mortuorum', 'Latin')\nUltimum fictum.",
+      'Oratio mortuorum': 'Medium fictum.',
+    };
+    const [part] = compose({ office: { hour: 'prime' }, sections }).parts;
+    const items = part!.blocks.flatMap((block) => block.items);
+    expect(
+      items.map((item) => ('sources' in item ? item.sources.map(({ section }) => section) : null)),
+    ).toEqual([['Special Prima'], ['Oratio mortuorum'], ['Special Prima']]);
+  });
+});
+
 describe('composeHour : heure écrite en entier', () => {
   const prime = { office: { hour: 'prime' } } as const satisfies TestHour;
 
@@ -153,7 +358,9 @@ describe('composeHour : heure écrite en entier', () => {
     expect(outline(hour)).toEqual([
       [null, 'special', ['!Prima ficta', 'V. Gloria ficta.\nR. Sicut fictum.']],
       ['Oratio', 'special', ['Oratio ficta.']],
+      ['Finis fictus', 'special', []],
     ]);
+    expect(partOf({ ...hour, parts: hour.parts.slice(-1) }, 'special')?.omission?.reason).toBe('empty-text');
     expect(requests).toEqual([]);
     expect(hour.explanation.steps.map(({ ruleId, parameters }) => [ruleId, parameters])).toContainEqual([
       'hour.whole-hour-written',
@@ -185,6 +392,39 @@ describe('composeHour : heure écrite en entier', () => {
       [null, 'special', ['Primum fictum.']],
       ['Oratio', 'special', ['Medium fictum.']],
     ]);
+  });
+
+  it('un titre reste, même sans rien sous lui ; il ne se redit pas après une section du gabarit', () => {
+    const sections = {
+      'Special Prima':
+        "#Titulus fictus\nPrimum fictum.\n&special('#Martyrologium', 'Latin')\nMedium fictum.\n\n",
+    };
+    expect(outline(compose({ ...prime, sections, rule: ['ex C9;'] }))).toEqual([
+      ['Titulus fictus', 'special', ['Primum fictum.']],
+      ['Martyrologium', 'martyrology', ['Fictum : Martyrologium.']],
+      [null, 'special', ['Medium fictum.']],
+    ]);
+  });
+
+  it('des lignes vides entre deux appels ne font pas une partie', () => {
+    const call = "&special('#Martyrologium', 'Latin')";
+    const sections = { 'Special Prima': `${call}\n\n_\n${call}` };
+    expect(outline(compose({ ...prime, sections })).map(([title]) => title)).toEqual([
+      'Martyrologium',
+      'Martyrologium',
+    ]);
+  });
+
+  it('un appel se lit avec des espaces autour ; la section de l’office passe avant celle du gabarit', () => {
+    const sections = {
+      'Special Prima': "  &special('#Martyrologium' , 'Latin')  ",
+      '#Martyrologium': 'Proprium fictum.',
+    };
+    const { providers, requests } = createTestProviders();
+    expect(outline(compose({ ...prime, sections }, providers))).toEqual([
+      [null, 'special', ['Proprium fictum.']],
+    ]);
+    expect(requests).toEqual([]);
   });
 
   it('« #Martyrologium » demande la section du gabarit ; un nom inconnu est une absence', () => {

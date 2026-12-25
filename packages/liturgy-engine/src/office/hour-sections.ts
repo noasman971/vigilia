@@ -18,6 +18,7 @@ import {
   type ProvidedSectionTitle,
 } from './hour-provider.ts';
 import {
+  checkProvidedParts,
   createFixedBlock,
   createTitledSection,
   listSectionPartKeys,
@@ -67,14 +68,18 @@ type SectionBuilder = (request: SectionRequest) => SectionResult;
 /** Rubriques communes à Complies (`[Lectio Completorium]`). */
 const COMPLINE_LESSON_FILE = 'Psalterium/Special/Minor Special';
 
-/** Numéros du Code qui disent l'omission de chaque partie (à vérifier). Absente : aucun numéro ne la nomme. */
+/**
+ * Numéros du Code qui disent l'omission de chaque partie (à vérifier). Absente : aucun numéro ne la nomme. Le n. 173 ne
+ * vaut que pour le triduum, la vigile de Noël et les défunts ; le n. 205 dit seul où le verset se dit au triduum, dans
+ * l'octave de Pâques et aux défunts.
+ */
 const OMISSION_NUMBERS: Readonly<Partial<Record<HourPartKey, string>>> = {
   opening: '180',
   invitatory: '182',
   hymn: '185',
   chapter: '240',
   'short-responsory': '243',
-  versicle: '173',
+  versicle: '205',
   preces: '260',
   martyrology: '173',
   'chapter-office': '173',
@@ -114,6 +119,7 @@ function provideParts(
   const provider = providers[context.office.hour]?.[title];
   if (provider !== undefined) {
     const content = provider(context, { title, progress });
+    checkProvidedParts(content.parts, `« ${title} » (${context.office.hour})`);
     return { parts: content.parts.map(markAssembled), progress: content.progress ?? {} };
   }
   const missing = { blocks: [], omission: null, isAssembled: false } as const;
