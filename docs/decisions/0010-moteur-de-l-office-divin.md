@@ -221,7 +221,7 @@ est dans la mémoire **dite**, donc au lot L7.
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8 et L9 faits,
 relus, corrigés, réunis sur `feature/phase-5-heures` : l'office de chaque heure de 2020-2050 est celui de DO, et Complies
-se composent en entier. L18 fait sur `feature/phase-5-piste-ecran`, pas encore relu ni essayé à l'écran : l'onglet Office
+se composent en entier. L18 fait sur `feature/phase-5-piste-ecran`, relu et corrigé, pas essayé à l'écran : l'onglet Office
 ouvre Complies. L7, L10, L11, L12 et L14 en cours, une copie de travail chacun.
 
 ### 5.2 Contrat de chaque lot

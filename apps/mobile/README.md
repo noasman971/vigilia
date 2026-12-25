@@ -8,7 +8,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 |---|---|
 | Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
-| Office | Complies, au fil, en latin : celles du jour ou d'un autre jour ; la reprise à la même ligne, même passé minuit. Les sept autres heures se voient, et se disent pas encore disponibles |
+| Office | Complies, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. La reprise à la même ligne, même passé minuit. Les sept autres heures se voient, et se disent pas encore disponibles |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
