@@ -11,6 +11,7 @@ export type {
   TextPieceKind,
   TokenCall,
 } from './markup-types.ts';
+export { showOfficeSigns } from './office-signs.ts';
 export { parseMarkup } from './parse-markup.ts';
 export { rawOf, readPieceText, textOf } from './read-blocks.ts';
 export type { PrayerNames } from './read-blocks.ts';

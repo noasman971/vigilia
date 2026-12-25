@@ -44,7 +44,9 @@ export type TextPieceKind =
   | 'muteVowel'
   | 'asterisk'
   | 'flexa'
-  | 'mediant';
+  | 'mediant'
+  /** « /:‡:/ » : là où finit l'antienne, quand le psaume commence par elle. Le « ‡ » d'un verset est `mediant`. */
+  | 'resumption';
 
 /** Morceau d'un bloc. */
 export type Piece =

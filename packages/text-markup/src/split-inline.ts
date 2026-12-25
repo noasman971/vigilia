@@ -84,10 +84,10 @@ const readInlineRubric: InlineReader = (source, start, options) =>
       : splitInline(inner, { ...options, base: 'rubric' }),
   );
 
-/** `/:…:/` : rubrique en petit, à l'office surtout. */
+/** `/:…:/` : rubrique en petit, à l'office surtout, ou la marque de reprise de l'antienne (« /:‡:/ »). */
 const readSmallRubric: InlineReader = (source, start) =>
   readEnclosed(source, start, { open: '/:', close: ':/', mark: 'delimiter' }, (inner) => [
-    { kind: 'rubric', text: inner, raw: inner },
+    { kind: inner === '‡' ? 'resumption' : 'rubric', text: inner, raw: inner },
   ]);
 
 /** `%…%` : lien de DO vers une autre page. Le texte reste, le lien non. */
