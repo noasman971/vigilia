@@ -33,9 +33,11 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 
 ## Phase 6 : décidé, codé en partie
 
-Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), et la place dans le chapelet (lot D4). La place s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais »
-passe à « Non », ou en rouvrant le chapelet après trois heures ; à l'ouverture de l'app, au lot D5. Le journal technique ne dit
-jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une prière.
+Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), et, sans
+écran, la logique des rappels et de la sauvegarde (lots D8 et D10) : l'app ne garde encore aucun rappel et n'écrit aucun
+fichier. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou en
+rouvrant le chapelet après trois heures ; à l'ouverture de l'app, au lot D5. Le journal technique ne dit jamais quelle donnée
+n'a pas pu être lue ou gardée : sa clé nommerait une prière.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier sur un vrai téléphone à la fin de la phase.
 

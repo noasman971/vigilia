@@ -1,10 +1,5 @@
 /** Noms du pape et de l'évêque au canon : saisie, et état écrit en toutes lettres. Pur. */
-import type { NameForms } from '../../preferences/settings.ts';
-
-/** Nom tel qu'il sera gardé : une seule ligne, sans espace au bord. Rien d'autre n'est changé. */
-export function cleanName(typed: string): string {
-  return typed.replace(/\s+/gu, ' ').trim();
-}
+import { cleanName, type NameForms } from '../../preferences/settings.ts';
 
 /**
  * État d'un nom, en une phrase. Il faut les deux formes : l'app n'en tire jamais une de l'autre, car un nom

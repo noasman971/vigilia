@@ -180,10 +180,14 @@ type ReminderTarget =
   /** Clé du catalogue. Une clé inconnue ouvre la liste des prières (lot D9). */
   | { readonly kind: 'prayer'; readonly prayer: string };
 
-type Reminder = { readonly id: string; readonly target: ReminderTarget; readonly time: WallTime; readonly isOn: boolean };
+/** Un rappel de chaque jour ne vise jamais une neuvaine : il sonnerait après elle. */
+type DailyTarget = Exclude<ReminderTarget, { readonly kind: 'novena' }>;
+
+type Reminder = { readonly id: string; readonly target: DailyTarget; readonly time: WallTime; readonly isOn: boolean };
 
 /** Rappel d'un seul jour : « 2026-11-29 ». */
 type DatedReminder = {
+  /** Identifiant donné tel quel au téléphone : « novena:<id>:<date> ». */
   readonly id: string;
   readonly target: ReminderTarget;
   readonly date: string;
@@ -200,6 +204,7 @@ type ReminderSettings = {
 ```
 
 - Ces types sont dans `reminders.ts` et n'importent rien de `devotions/` : le lot D8 se code seul.
+- Une clé gardée (rappel, prière, neuvaine) a 1 à 64 signes : lettres sans accent, chiffres, tirets (`isStoredId`).
 - Le rappel d'une neuvaine est dans la neuvaine : il finit avec elle.
 - 24 rappels de chaque jour au plus. Il reste au moins 36 places pour les rappels datés ; trois neuvaines en demandent 27.
   **La file ne peut donc pas être pleine avec ces bornes** (51 au plus, sur 60). Le cas reste codé et testé avec une limite
@@ -214,7 +219,7 @@ type ReminderSettings = {
   "version": 1,
   "createdOn": "2026-12-25",
   "excluded": ["confession"],
-  "data": { "settings": {}, "reminders": {}, "novenas": [] }
+  "data": { "settings": {}, "reminders": { "reminders": [] }, "novenas": [] }
 }
 ```
 
@@ -243,7 +248,8 @@ niveau des données, avec `liturgy/` et `preferences/`.
 | `screens/prayers/` | `prayer-list.ts` | liste, page d'une prière, Angélus, neuvaine |
 | `reminders/` | `reminders.ts`, `stored-reminders.ts`, `plan-reminders.ts`, `wall-time.ts` | `notification-port.ts`, seul à importer `expo-notifications` ; `reminder-session.ts` |
 | `screens/reminders/` | `reminder-words.ts` | écran « Rappels » |
-| `backup/` | `backup-file.ts` | `backup-port.ts` |
+| `preferences/` | `set-all.ts` (écriture groupée, tout ou rien) ; `stored-json.ts` : lecture d'une liste, élément par élément | `store.ts` |
+| `backup/` | `backup-file.ts`, `restore-backup.ts` | `backup-port.ts` |
 | `device/` | — | `haptics.ts` |
 
 Routes nouvelles : `/priere/[id]`, `/angelus`, `/neuvaine/[id]`, `/rappels`. `/chapelet` existe.
@@ -269,6 +275,11 @@ Règles qui valent pour tous les lots :
 3. Les rappels datés à venir se rangent du plus proche au plus lointain, jusqu'à **60** places en tout.
 4. Rendre les rappels à poser, ceux qui sont ôtés et pourquoi, et le dernier jour couvert si la file est pleine.
 
+Précisions du lot D8 :
+- Un rappel daté à la minute présente est passé.
+- Heures silencieuses de même début et de même fin : aucune, plutôt que toute la journée.
+- « Dernier jour couvert » : la veille du premier rappel daté laissé faute de place. Un jour servi à moitié n'est pas couvert.
+
 Pourquoi 60 et pas 64 : iOS ne garde que 64 rappels par app, sans rien dire de plus. **Mesuré** par l'étude du
 collaborateur sur iOS 27.3 : il garde les **derniers ajoutés**, pas les plus proches. On ne compte donc pas sur lui.
 
@@ -282,6 +293,9 @@ collaborateur sur iOS 27.3 : il garde les **derniers ajoutés**, pas les plus pr
 - `toInstant` est `new Date(année, mois, jour, heure, minute)` : JavaScript applique les règles du fuseau. **Vérifié**
   sous Node : 2 h 30 le 28 mars 2027 à Paris, heure qui n'existe pas, donne 3 h 30 ; 2 h 30 le 31 octobre 2027, qui
   existe deux fois, donne la première. Sous Hermes : **supposé**.
+- **Pour le lot D9.** La nuit où l'on recule, la montre annonce une seconde fois 2 h 30 : le plan dit « à venir », alors que
+  l'instant est passé. Ne pas confier au téléphone un rappel daté dont l'instant est passé. *Limite acceptée* : la nuit où
+  l'on avance, un rappel daté à 2 h 30 est ôté si l'app s'ouvre entre 3 h et 3 h 30, car la montre a sauté son heure.
 - Tests du « changement d'heure simulé » : `process.env.TZ`, comme `test/liturgy/day-clock.test.ts`. Fuseaux : Paris,
   New York, Lord Howe (décalage de 30 minutes), et un fuseau sans changement d'heure.
 
@@ -292,6 +306,12 @@ un vol peut sonner à l'ancienne heure, puis se corrige.
 
 `reminders-posted.v1` garde le fuseau du dernier plan. S'il a changé à l'ouverture ou au retour au premier plan, tout est
 reposé. Pas de récepteur natif : il demanderait de quitter Expo Go.
+
+**À prouver au lot D9.** Hermes garde le décalage du fuseau en mémoire et ne voit pas seul qu'il a changé : l'app doit
+appeler `resetTimezoneCache()` (vérifié, `hermes-interfaces.h`). Rien dans les sources de React Native 0.88.2 ne l'appelle
+(vérifié par recherche). Une app restée ouverte pendant un vol poserait donc les rappels datés d'une neuvaine à l'ancienne
+heure, et `useToday` pourrait garder l'ancien jour, jusqu'au prochain démarrage (**supposé**, pas testé). Les rappels de
+chaque jour n'y sont pas exposés : le système calcule leur instant.
 
 ### 6.4 Temps pascal
 
@@ -360,13 +380,16 @@ demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, av
 | Champ inconnu | Ignoré |
 | Réglage faux | Valeur de départ (`parseSettings`, déjà écrit) |
 | Rappel ou neuvaine de forme inconnue | Laissé de côté, et compté dans le résumé |
-| Nom du pape ou de l'évêque de plus de 60 caractères | Laissé de côté |
+| Partie absente ou d'un autre type (`settings`, `reminders`, sa liste `reminders.reminders`, `novenas`) | Fichier abîmé, refusé comme illisible : le restaurer viderait ce que le téléphone garde. L'app écrit toujours ces listes, même vides |
+| Nom du pape ou de l'évêque que la saisie n'aurait pas pu garder : plus de 80 caractères, deux lignes, espaces au bord ou doublés, blancs seuls | Laissé de côté sous ses deux formes, et compté. 80 est la longueur que la saisie permet (`MAX_NAME_LENGTH`) ; les espaces sont ceux que `cleanName` ôte. Un nom fait de blancs effacerait « N. » du canon |
+| Jour de création absent ou impossible | Fichier lu ; l'app ne dit pas de quand il date |
 
 3. Montrer ce qui sera remplacé, demander, puis écrire les trois clés **en une transaction** : `PreferencesStore` gagne
    `setAll(entries)`, dans `securedDatabase.withTransactionSync`. `kv-store` écrit une valeur sans transaction à lui, et
    `expo-sqlite` donne la même connexion à deux ouvertures de même chemin et de mêmes options, sur Android et sur iOS
    (vérifié dans le code installé, **pas testé** sur un téléphone). Si `securedDatabase` vaut `null`, la restauration est
-   refusée, sans rien changer.
+   refusée, sans rien changer. La première lecture de `kv-store` ouvre sa propre transaction (vérifié) : elle doit avoir eu
+   lieu avant, ce que fait la lecture des réglages au lancement.
 4. `syncReminders()`. Demander l'autorisation si des rappels arrivent sur un téléphone neuf.
 
 **Remplacer, pas fusionner** : pas de doublon, un résultat prévisible.
@@ -560,6 +583,8 @@ signale à la phase 5.
 | D4 | Codé, relu et corrigé le 25 décembre 2026 | Pas de captures, pas essayé à l'écran. Texte montré ou masqué : un réglage gardé (`showRosaryText`), réglé dans la feuille « Mystères » seulement. Anneau du grain : 40 % de couleur au lieu de 55 %, sinon 2,1:1 un jour blanc. Barre sur deux rangées dès qu'un de ses mots serait coupé (largeurs mesurées dans la police), et non à un seuil fixe. Marges de la page touchées aussi, par une vue à côté du défilement. La touche n'a pas de durée limite. Troisième action du lecteur d'écran : « Lire la prière ». Couper « Reprendre » efface déjà la place du chapelet (prévu au lot D5). Le journal ne dit plus aucune clé (`stored-json.ts`). Seuil de deux touches trop proches : 350 ms, à essayer ; il vaut pour la page et pour la barre, pas pour les actions du lecteur d'écran |
 | D6 | Codé, relu et corrigé le 25 décembre 2026 | Pas essayé à l'écran. Une seule ligne dans la liste, « Angélus et Regina cæli », vraie toute l'année. Un choix à deux cases montre lequel des deux est à l'écran. Le test des bornes compte depuis Pâques, sans `computeLiturgicalSeason` : il la contrôle aussi. Phrases à valider |
 | D7 | Codé, relu et corrigé le 25 décembre 2026, **sans rappel** | Le champ `reminder` et `listNovenaReminders` manquent : leurs types viennent du lot D8, sur une autre branche. À la fusion, un `reminder` absent se lira `null`. `stored-json.ts` a déjà `readStoredList`, repris mot pour mot de D8. Pas essayé à l'écran. Une neuvaine peut commencer sans prière choisie : la base n'a aucun texte de neuvaine. Fêtes proposées : 1ʳᵉ et 2ᵉ classe, filtrées par leur titre (`isProposedFeast`) ; les autres jours, par le calendrier (`day-detail.tsx`, un lien de plus). Verset et oraison de la fête : point 7, rien de codé. Une neuvaine finie s'efface au retour sur un écran de prières, jamais à minuit sous les yeux de qui prie. Si le téléphone refuse d'écrire, l'écran le dit et rien ne change. « Effacer » (`my-data-group.tsx`) nomme déjà les neuvaines et la place du chapelet, sans attendre le lot D10 |
+| D8 | Codé, relu et corrigé le 25 décembre 2026, sans écran | Le temps pascal n'y tient qu'en une règle : la destination `angelus` ne dit pas quelle prière est du jour, et le plan est le même avant, pendant et après (tests avec Pâques le 22 mars 2285, le 25 mars 2035, le 28 mars 2027 et le 25 avril 2038). Les mots d'un rappel restent au lot D9 |
+| D10 | Part pure codée, relue et corrigée le 25 décembre 2026 : `backup-file.ts` (écrire, contrôler, lire), `restore-backup.ts`, `set-all.ts` | La lecture des neuvaines arrive en argument. *Reste* : `setAll` dans `store.ts` (`createSetAll`, avec `withTransactionSync`) ; faire relire les réglages à la session après une restauration, et oublier les deux places si « Reprendre là où j'étais » y vaut « Non » ; `backup-port.ts`, `expo-sharing`, l'écran, « Effacer mes données » |
 
 ## 10. Hors de la phase
 
