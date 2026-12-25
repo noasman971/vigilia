@@ -188,11 +188,8 @@ export type HourOffice = HourOfficeBase & {
   readonly commemorationTitle: string;
   /** Autre office de la concurrence, ou `null` : une autre heure, ou aucune concurrence. */
   readonly concurrent: ConcurrentOffice | null;
-  /**
-   * Mémoires, dans l'ordre ; vide hors de Laudes et de Vêpres. `null` : pas encore calculées à cette heure (Laudes
-   * et Vêpres, jusqu'au lot L7). Ce n'est pas « aucune mémoire ».
-   */
-  readonly commemorations: readonly HourCommemoration[] | null;
+  /** Mémoires dites, dans l'ordre ; vide hors de Laudes et de Vêpres. */
+  readonly commemorations: readonly HourCommemoration[];
   /** Fichier du temporal qui donne l'Écriture courante (`$scriptura`), ou `null`. */
   readonly scriptureFile: FileId | null;
 };
