@@ -3,12 +3,14 @@ import { StyleSheet, View } from 'react-native';
 import { nameCelebrationOf } from '../../liturgy/celebration-name';
 import { UNVERIFIED_YEAR_TEXT, type DayView } from '../../liturgy/day-view';
 import { PERIOD_WORDS } from '../../liturgy/season-words';
+import { useToday } from '../../liturgy/use-today';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
-import { Button } from '../../ui/button';
+import { Button, LinkButton } from '../../ui/button';
 import { ColorDot } from '../../ui/color-dot';
 import { capitalize, formatLongDate } from '../../ui/liturgical-words';
+import { NOVENA_TEXTS } from '../prayers/novena-words';
 import type { CalendarDay } from './calendar-days';
 import { DayTitle } from './day-title';
 import {
@@ -50,6 +52,7 @@ type DayFactsProps = Pick<DayDetailProps, 'hasTitle' | 'onLeave'> & { readonly d
 
 function DayFacts({ day, hasTitle, onLeave }: DayFactsProps) {
   const router = useRouter();
+  const today = useToday();
   const massCount = describeMassCount(day);
   const notes = [
     describeMassColors(day),
@@ -57,6 +60,10 @@ function DayFacts({ day, hasTitle, onLeave }: DayFactsProps) {
     describeUntitledMemories(day),
     day.isVerifiedYear ? null : UNVERIFIED_YEAR_TEXT,
   ].filter((note) => note !== null);
+  const openNovena = () => {
+    onLeave?.();
+    router.navigate({ pathname: '/neuvaine/[id]', params: { id: 'nouvelle', fete: day.date } });
+  };
   const openMass = () => {
     onLeave?.();
     // Revient aux onglets, sur la messe : les empiler une seconde fois garderait deux pages de lecture.
@@ -75,6 +82,7 @@ function DayFacts({ day, hasTitle, onLeave }: DayFactsProps) {
         </AppText>
       ))}
       <Button label={`${nameCelebrationOf(day)} de ce jour`} onPress={openMass} style={styles.button} />
+      {day.date > today && <LinkButton label={NOVENA_TEXTS.beforeThisDay} onPress={openNovena} />}
     </>
   );
 }

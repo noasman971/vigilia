@@ -8,6 +8,7 @@ import { createOpenContent } from '../../src/content/open-content';
 import { FakePhone, makeDatabaseFile, type PhoneOptions } from '../../test/content/fake-phone';
 import { createNodeConnection } from '../../test/node-connection';
 import { createMemoryStore } from '../../test/preferences/memory-store';
+import { FakeBackupPort } from './fake-backup-port';
 
 const DATABASE_PATH = join(__dirname, '../../../../content/build/public.sqlite');
 
@@ -24,6 +25,9 @@ const { createContentSession } = jest.requireActual<typeof import('../../src/con
 
 /** Ce que l'app garde sur le téléphone, d'un lancement à l'autre du même test. */
 export const { store: preferences } = createMemoryStore();
+
+/** Fichiers de sauvegarde du téléphone. */
+export const backupPort = new FakeBackupPort();
 
 let publicContent: OpenContent | null = null;
 
@@ -63,6 +67,7 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
   };
   jest.useFakeTimers({ now: NOON });
   preferences.clear();
+  backupPort.reset();
   session = createContentSession({ ...phone.ports, open });
   return phone;
 }

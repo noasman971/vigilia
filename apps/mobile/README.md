@@ -10,14 +10,19 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
-| Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
+| Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
+| Chapelet | Cinq dizaines, grain par grain : toucher la page avance, glisser recule. La prière en latin, montrée ou masquée ; la place reprise pendant trois heures. Rien ne compte les chapelets |
+| Angélus et *Regina cæli* | Celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : l'écran le dit |
+| Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
+| Réglages | Lecture, lumière, main, vibration du chapelet, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer |
 
 ## Ce qu'elle ne fait pas encore
 
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
-| Chapelet, rappels | 6 | La page du chapelet dit qu'il arrive. Rien n'annonce les rappels |
+| Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
+| Rappels | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
@@ -79,16 +84,20 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | Dossier | Rôle |
 |---|---|
 | `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à Aujourd'hui |
-| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `installation` |
+| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `rosary` (grains, gestes et mesures dans des `.ts` purs), `installation` |
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
+| `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
-| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
-| `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
-| `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
+| `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
+| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
+| `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
+| `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers et la feuille de partage |
+| `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
+| `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe à reprendre au lancement (`launch-resume.ts`) |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
@@ -101,7 +110,10 @@ Trois règles :
   horloge. Vitest le lit tel quel.
 - **Aucune valeur en dur dans un composant** : couleurs, espacements, tailles et durées viennent de `theme/`
   ([design-system.md](../../docs/design-system.md)).
-- **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour ni la messe.
+- **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour, ni la messe, ni une prière.
+
+Une prière hors de la messe : `screens/prayers/prayer-list.ts` donne la liste, `prayer-frame.tsx` la page (colonne de la
+messe, « Retour », « Source », « Aa »), `prayer-body.tsx` le texte lu dans la base. Une clé inconnue ramène à la liste.
 
 La page de la messe a trois particularités :
 
@@ -162,9 +174,8 @@ Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
   changent plus après la première publication : **à confirmer avant** (phase 12), avec le nom définitif et le
   domaine de l'association.
 - **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
-  `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut. Reste `INTERNET`, utile à
-  Metro en développement, puis au fond de carte, à l'audio et aux mises à jour. **À rétablir en phase 6** :
-  `VIBRATE`, pour le chapelet.
+  et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut. Restent `VIBRATE`, pour le chapelet, et
+  `INTERNET`, utile à Metro en développement, puis au fond de carte, à l'audio et aux mises à jour.
 - **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`, et
   Android peut copier les données de l'app vers Google Drive ([vie-privee.md](../../docs/vie-privee.md)).
 - **Sauvegarde iOS pas coupée** : à régler avant tout build iOS ([vie-privee.md](../../docs/vie-privee.md)).
@@ -183,7 +194,8 @@ Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
 - `react-dom`, `react-native-gesture-handler`, `react-native-reanimated` et `react-native-worklets` sont fixés aux
   versions du SDK 58 : `expo-router` et ses modules les attendent. Sans eux, npm en installe d'autres, dont un
   second React. `react-dom` n'entre pas dans le bundle Android.
-- `expo-haptics` n'est pas installé : son manifeste demande `VIBRATE`. Il reviendra avec le chapelet (phase 6).
+- `npx expo install` reformate `app.json`, y ajoute parfois un greffon (celui d'`expo-sharing` ne fait rien sans option :
+  ôté), et peut récrire d'autres entrées de `package-lock.json`. Relire les deux diffs, et n'y garder que le nouveau paquet.
 - Un module absent d'Expo Go demanderait un **build de développement** (`expo-dev-client`). Rien n'en a besoin
   avant la base chiffrée de la phase 8.
 

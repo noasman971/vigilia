@@ -55,7 +55,7 @@ vigilia/
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError` ; une transaction de lecture gardée jusqu'à la fermeture, lot P17). Depuis la phase 3 : contrôle du schéma commun aux deux adaptateurs (`checkContentSchema`) ; celui d'`expo-sqlite` est dans l'app. Interface asynchrone `ContentReader` toujours sans implémentation : l'app lit de façon synchrone |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17) |
-| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : Aujourd'hui, messe en latin, calendrier, recherche, réglages. Office en phase 5, chapelet et rappels en phase 6, français en phase 7. Section « L'app » |
+| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : Aujourd'hui, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Office en phase 5, français en phase 7. Section « L'app » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
@@ -132,18 +132,19 @@ Choix, raisons et limites : [ADR 0009](decisions/0009-architecture-de-l-app.md).
 
 Une couche n'importe que la sienne et celles du dessous (dossiers de `apps/mobile/src/`). Deux exceptions, relevées le
 23 décembre 2026 : `liturgy/color-lines.ts` prend ses mots dans `ui/liturgical-words.ts`, et
-`navigation/launch-resume.ts` demande la place à reprendre à `screens/mass/mass-place.ts`. Les deux modules importés
+`navigation/latest-place.ts` demande la place à reprendre à `screens/mass/mass-place.ts`. Les deux modules importés
 sont purs.
 
 ```
-app/                                                routes : adresse, écran, fournisseurs
-screens/  sheets/                                   écrans et feuilles : ce qui se montre, ce qu'un geste fait
-reading/  prayer-text/  light/  navigation/  ui/    dessin commun : page de lecture, texte, lampe, barres, pièces
-liturgy/  search/  content/  preferences/           données : jour et messe, recherche, base, réglages
-liturgy-engine  content-reader  text-markup         paquets @vigilia/*, partagés avec la CLI et le site
+app/                                                    routes : adresse, écran, fournisseurs
+screens/  sheets/                                       écrans et feuilles : ce qui se montre, ce qu'un geste fait
+reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de lecture, texte, lampe, barres, pièces
+liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
+reminders/  backup/                                     données : plan des rappels (pas encore d'écran), fichier de sauvegarde
+liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
-`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine.
+`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine. `device/` fait vibrer le téléphone.
 
 La logique est à part du dessin : un module pur reçoit fichiers, base et horloge en argument, et n'importe ni React
 Native ni Expo. Node le teste sans téléphone.
@@ -151,9 +152,10 @@ Native ni Expo. Node le teste sans téléphone.
 ### Au lancement
 
 1. Avant tout rendu, la fenêtre prend le fond du thème choisi. Les réglages se lisent de façon synchrone.
-2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe
-   quittée depuis moins de trois heures (`navigation/launch-resume.ts`, une seule fois par lancement). Un lien garde son
-   écran ; une adresse inconnue ouvre Aujourd'hui (`app/+not-found.tsx`).
+2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe ou
+   au chapelet quitté depuis moins de trois heures, le plus récent des deux (`navigation/launch-resume.ts`, une seule fois
+   par lancement). Une place périmée s'efface alors. Un lien garde son écran ; une adresse inconnue ouvre Aujourd'hui
+   (`app/+not-found.tsx`).
 3. La base installée porte son empreinte dans son nom, `contenu-<MD5>.db`. Si c'est celle de l'app, elle s'ouvre au
    premier rendu.
 4. Sinon, l'écran d'installation : copie depuis l'app vers un fichier « .partiel », contrôle du MD5, renommage,
@@ -170,6 +172,7 @@ Native ni Expo. Node le teste sans téléphone.
 | Décrire | `liturgy/day-view.ts` | Ce qu'un écran dit du jour : fête, classe, couleur, mémoires, messes |
 | Lire les marques | `screens/mass/mass-passages.ts`, sur `parseMarkup` et `resolveTokens` | Blocs, et place de ce qui est omis. Un appel sans texte devient un bloc « absent » |
 | Préparer | `prayer-text/display-blocks.ts` | Blocs à dessiner : lettrine, verset, strophe, rubrique ; phrase du lecteur d'écran |
+| Une prière du catalogue | `devotions/prayer-blocks.ts`, sur `read-prayer.ts` et `prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
 | Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |
@@ -183,12 +186,13 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 |---|---|---|
 | Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
-| Réglages, dernière place de lecture | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie la place |
+| Réglages, neuvaines, dernière place dans la messe et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à la sauvegarde suivante, et par « Effacer mes données » ; aussitôt si la création échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
 (`screens/mass/mass-place.ts`). Les avertissements du journal ne nomment ni le jour ni la messe.
 
-L'app n'envoie rien. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
+L'app n'envoie rien ; une sauvegarde part par la feuille de partage du téléphone, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
 
 ## Comparaison et non-régression (`tools/reference`)
 

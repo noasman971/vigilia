@@ -3,9 +3,13 @@ import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { View } from 'react-native';
+import { backupPort } from '../backup/backup-port';
+import { cleanUpAtLaunch } from '../backup/clean-up-at-launch';
 import { ContentProvider, useContentState } from '../content/content-context';
+import { todayInPhoneTimeZone } from '../liturgy/day-view';
 import { describeNavigationTheme } from '../navigation/navigation-theme';
 import { SettingsProvider, useSettings } from '../preferences/settings-context';
+import { preferences } from '../preferences/store';
 import { BarsProvider } from '../reading/bars-context';
 import { InstallationScreen } from '../screens/installation/installation-screen';
 import { SearchProvider } from '../search/search-context';
@@ -25,6 +29,7 @@ export const unstable_settings = { anchor: '(tabs)' };
  * thème. Le moteur n'a pas de fournisseur : `useEngine` part de la base ouverte.
  */
 export default function RootLayout() {
+  useEffect(() => cleanUpAtLaunch(preferences, backupPort, todayInPhoneTimeZone(new Date())), []);
   return (
     <SettingsProvider>
       <AppThemeProvider>

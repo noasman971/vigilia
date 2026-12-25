@@ -1,10 +1,12 @@
 /** Réglages gardés : lus une fois, écrits à chaque changement. Module pur, le stockage en argument. */
+import { forgetRosaryPlace } from '../devotions/rosary-place.ts';
 import { forgetReadingPosition } from './reading-position.ts';
 import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './settings.ts';
 import type { PreferencesStore } from './store.ts';
 import { readStoredJson, writeStoredJson } from './stored-json.ts';
 
-const SETTINGS_KEY = 'settings.v1';
+/** Clé des réglages dans la base des préférences. */
+export const SETTINGS_KEY = 'settings.v1';
 
 /** Réglages gardés ; ceux de départ pour tout ce qui manque ou ne convient pas. */
 export function loadSettings(store: PreferencesStore): AppSettings {
@@ -15,10 +17,13 @@ export type SettingsSession = {
   getSettings(): AppSettings;
   /** @returns De quoi se désabonner. */
   subscribe(listener: () => void): () => void;
-  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi la position gardée. */
+  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi les places gardées. */
   update(patch: Partial<AppSettings>): void;
+  /** Relit les réglages gardés, après une restauration. « Reprendre » s'y lit « Non » : les places s'oublient aussi. */
+  reload(): void;
   /**
-   * Efface tout ce que l'app garde, position de lecture comprise, et revient aux réglages de départ.
+   * Efface tout ce que l'app garde, neuvaines et places comprises, et revient aux réglages de départ. L'écran nomme
+   * chaque donnée avant de le faire (`my-data-words.ts`).
    * @throws Si l'effacement échoue : l'app ne doit pas faire croire qu'il a eu lieu.
    */
   clearAll(): void;
@@ -28,6 +33,10 @@ export type SettingsSession = {
 export function createSettingsSession(store: PreferencesStore): SettingsSession {
   let settings = loadSettings(store);
   const listeners = new Set<() => void>();
+  const forgetPlaces = () => {
+    forgetReadingPosition(store);
+    forgetRosaryPlace(store);
+  };
   const publish = (next: AppSettings) => {
     settings = next;
     for (const listener of listeners) listener();
@@ -41,7 +50,12 @@ export function createSettingsSession(store: PreferencesStore): SettingsSession 
     update(patch) {
       const next = { ...settings, ...patch };
       writeStoredJson(store, SETTINGS_KEY, next);
-      if (settings.resumeReading && !next.resumeReading) forgetReadingPosition(store);
+      if (settings.resumeReading && !next.resumeReading) forgetPlaces();
+      publish(next);
+    },
+    reload() {
+      const next = loadSettings(store);
+      if (!next.resumeReading) forgetPlaces();
       publish(next);
     },
     clearAll() {

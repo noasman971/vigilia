@@ -6,12 +6,15 @@
  */
 import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { SQLiteStorage } from 'expo-sqlite/kv-store';
+import { createSetAll, type SetAll } from './set-all';
 import type { AppSettings } from './settings';
 import { loadSettings } from './stored-settings';
 
 export interface PreferencesStore {
   get(key: string): string | null;
   set(key: string, value: string): void;
+  /** Écrit plusieurs valeurs, ou aucune. */
+  readonly setAll: SetAll;
   remove(key: string): void;
   clear(): void;
 }
@@ -41,6 +44,11 @@ const storage = new SQLiteStorage(DATABASE_NAME);
 export const preferences: PreferencesStore = {
   get: (key) => storage.getItemSync(key),
   set: (key, value) => storage.setItemSync(key, value),
+  // La même connexion que `storage` : ses écritures entrent dans cette transaction.
+  setAll: createSetAll(
+    securedDatabase === null ? null : (task) => securedDatabase.withTransactionSync(task),
+    (key, value) => storage.setItemSync(key, value),
+  ),
   remove: (key) => void storage.removeItemSync(key),
   clear: () => void storage.clearSync(),
 };

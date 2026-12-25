@@ -132,6 +132,86 @@ avant qu'il soit prêt.
 | Lien vers une adresse inconnue | Aujourd'hui |
 | Mode avion | Rien : c'est le cas normal |
 
+## Dévotions et rappels (phase 6, en cours)
+
+Codé : la liste des prières, la page d'une prière, le chapelet, l'écran de l'Angélus et du *Regina cæli*,
+les neuvaines sans rappel, la sauvegarde. Les rappels sont décidés, pas encore codés : aucun écran n'en
+propose ; Réglages ne les nomme que s'ils viennent d'une sauvegarde.
+
+Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
+maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
+sont à valider.
+
+| Besoin | Chemin | Gestes |
+|---|---|---|
+| Dire le chapelet | Aujourd'hui, « Chapelet », puis la série de mystères | 2 ; 1 quand la série du jour aura une source |
+| Passer au grain suivant | Toucher n'importe où, sans regarder ; une vibration répond, l'écran reste allumé | 1 |
+| Revenir d'un grain | « Précédent », ou glisser | 1 |
+| Reprendre un chapelet interrompu | Ouverte par son icône, moins de trois heures après | 0 |
+| Dire une prière | Onglet Prières, puis son nom | 2 |
+| Dire l'Angélus ou le *Regina cæli* | Onglet Prières, puis son nom ; l'app montre celui du jour, l'autre est à une touche | 2 |
+| Ouvrir la prière d'un rappel | Toucher le rappel | 1 |
+| Commencer une neuvaine | Prières, « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 4 |
+| Dire la prière de la neuvaine en cours | Onglet Prières, première ligne | 2 |
+| Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
+| Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis la feuille de partage du téléphone |
+| Reprendre ses réglages sur un autre téléphone | Réglages, « Restaurer une sauvegarde », le fichier, « Oui, restaurer » | 4 |
+| Tout effacer | Réglages, « Effacer mes données », « Oui, tout effacer » | 3 |
+
+Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un rappel l'évite aux heures choisies.
+
+**Chapelet**
+- Cinq dizaines : un *Pater*, dix *Ave*, un *Glória Patri*. Début et fin attendent une source.
+- Trois vibrations différentes, quand on avance : *Ave*, un coup bref ; *Pater*, deux coups ; *Glória Patri*, un coup long.
+  Rien en reculant. Un réglage les coupe, dans la feuille « Mystères » ou dans Réglages. Force à essayer en main.
+- Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
+- Une touche avance, quelle que soit sa durée ; un pouce qui bouge un peu compte pour une touche. Glisser vers la droite
+  recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer), sur la page comme
+  sur « Suivant » et « Précédent ».
+- Feuille « Mystères » : la série, le texte de la prière montré ou masqué, la vibration, et « Recommencer », après confirmation. Texte
+  masqué, le rang de l'*Ave* se lit de loin.
+- Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et
+  dit le grain suivant, une fois. Deux autres actions : « Grain précédent » et « Lire la prière ».
+- Un téléphone qui économise sa batterie peut ne pas vibrer (un iPhone ne vibre pas) : le réglage le dit.
+- L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit. Resté au premier
+  grain, il ne se rouvre pas seul : rien n'a encore été dit.
+- Au dernier pas, « Suivant » devient « Terminer ». Toucher la page n'y fait plus rien : on ne sort pas sans le vouloir.
+- À la fin, rien ne félicite, rien ne compte. La place s'efface.
+
+**Neuvaine**
+- L'app dit quel jour on est, d'après la date. Elle ne demande pas si l'on a prié et ne dit jamais qu'un jour manque.
+- Fête à moins de neuf jours : la neuvaine s'ouvre à son jour du moment.
+- « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface à l'ouverture suivante, sans un mot.
+- La base n'a aucun texte de neuvaine : la personne choisit ses prières, ou aucune si elle prie avec son livre.
+- Trois neuvaines au plus. La quatrième demande d'en arrêter une.
+- « Le neuvième jour est la veille de la fête » ne se lit que si c'est vrai : le premier jour se change à la main.
+
+**Rappels**
+- Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel.
+- Le rappel est discret au départ : il ne nomme pas la prière. Il ne contient jamais le texte d'une prière.
+- L'écran dit « vers 7 h » : le téléphone peut retarder un rappel.
+- Un rappel dans les heures silencieuses ne sonne pas. L'écran le dit à côté de lui.
+- Un rappel oublié ne revient pas. Aucune pastille, aucun compte.
+
+| État | Ce que la personne voit |
+|---|---|
+| Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. » Le *Regina cæli* est à une touche |
+| Nom d'un mystère absent | « Mystères joyeux, première dizaine. » |
+| Autre prière sans texte | Rien : elle n'est pas dans la liste |
+| Neuvaine que le téléphone refuse de garder ou d'effacer | « Votre téléphone n'a rien enregistré : rien n'a changé. Libérez un peu de place, puis réessayez. » L'écran ne change pas |
+| Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
+| Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
+| File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
+| Avant l'envoi d'une sauvegarde | Ce que le fichier contient, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
+| Après l'envoi | Rien : le téléphone ne dit pas à l'app si le fichier a été gardé |
+| Sauvegarde que le téléphone n'a pas pu écrire | « La sauvegarde n'a pas pu être créée. Libérez un peu de place, puis réessayez. » |
+| Avant de restaurer | Le jour du fichier, ce qu'il remplace et qui sera perdu, ce que l'app n'a pas su y lire |
+| Fichier qui n'est pas une sauvegarde, ou trop grand | « Ce fichier n'est pas une sauvegarde de Vigilia. Rien n'a changé. » |
+| Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. Rien n'a changé. » |
+| Fichier que le téléphone n'ouvre pas (dans un nuage, hors ligne) | « Votre téléphone n'a pas pu ouvrir ce fichier. Rien n'a changé. » |
+| Restauration interrompue | « La restauration n'a pas abouti : rien n'a changé. Libérez un peu de place, puis réessayez. » |
+| Sauvegarde avec des rappels | « Ce fichier contient des rappels. Cette version de l'app ne les fait pas sonner : elle les garde seulement. » |
+
 ## Ce que l'app ne fait pas
 
 Pas de série de jours, de compteur de prières, de badge, de rappel culpabilisant, de demande de note, de fenêtre de
@@ -143,3 +223,5 @@ don pendant une prière. À la fin de la messe, rien ne félicite ni ne compte.
 - Explications courtes pour les novices : qui les écrit, qui les relit ? D'ici là, l'app n'en promet pas.
 - « Signaler une erreur » : adresse de réception.
 - Chapelet : source des noms des mystères, de leur répartition et des prières du début et de la fin.
+- Phase 6 : vingt et un points, chacun avec deux options et une recommandation
+  ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.

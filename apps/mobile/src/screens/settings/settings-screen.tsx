@@ -22,8 +22,8 @@ import { SettingsBlock } from './settings-block';
 /** Écran Réglages : un bloc par groupe, chaque réglage écrit son état en toutes lettres. */
 export function SettingsScreen() {
   const [isReadingSheetOpen, setReadingSheetOpen] = useState(false);
-  // Effacer remonte le groupe des noms : ses champs repartent des réglages, pas de ce qui était tapé.
-  const [eraseCount, setEraseCount] = useState(0);
+  // Effacer ou restaurer remonte le groupe des noms : ses champs repartent des réglages, pas de ce qui était tapé.
+  const [replacedCount, setReplacedCount] = useState(0);
   const { state } = useContentState();
   const { day } = useTodayView();
   const hasFrench = state.status === 'ready' && readContentFacts(state.content.rows).hasFrench;
@@ -46,8 +46,8 @@ export function SettingsScreen() {
                   ))}
                 </SettingsBlock>
               ))}
-              <CanonNamesGroup key={eraseCount} />
-              <MyDataGroup onErased={() => setEraseCount((count) => count + 1)} />
+              <CanonNamesGroup key={replacedCount} />
+              <MyDataGroup onReplaced={() => setReplacedCount((count) => count + 1)} />
               <AboutGroup />
             </ScrollView>
           </BelowStatusBar>

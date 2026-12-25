@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cleanName, describeNameState } from '../../src/screens/settings/canon-names.ts';
+import { cleanName } from '../../src/preferences/settings.ts';
+import { describeNameState } from '../../src/screens/settings/canon-names.ts';
 
 describe('noms au canon', () => {
   it('ôtent les espaces de trop, et rien d’autre', () => {

@@ -1,4 +1,3 @@
-import { useNavigation, useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +8,7 @@ import { SPACE, STROKE, TARGET } from '../theme/tokens';
 import { AppText } from '../ui/app-text';
 import { Icon } from '../ui/icon';
 import { Touchable } from '../ui/touchable';
+import { useGoBack } from './use-go-back';
 
 /**
  * Barre du bas d'un écran sans onglet (calendrier, réglages, recherche) : « Retour » sous le pouce, puis
@@ -19,15 +19,7 @@ export function BackRim({ children }: { readonly children?: ReactNode }) {
   const { settings } = useSettings();
   const { bottom } = useSafeAreaInsets();
   const bleed = useSideBleed();
-  const router = useRouter();
-  const navigation = useNavigation();
-  // Ouvert par un lien, l'écran peut n'avoir rien derrière lui : l'accueil, jamais un cul-de-sac.
-  const goBack = () => {
-    // Un second appui, pendant que l'écran part, reculerait d'un écran de trop.
-    if (!navigation.isFocused()) return;
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
-  };
+  const goBack = useGoBack();
   const side = settings.hand === 'left' && styles.mirrored;
   const colorsOfRim = { backgroundColor: colors.rim, borderColor: colors.hairline };
   return (

@@ -15,12 +15,12 @@ sauvegarde iCloud (tableau).
 |---|---|
 | Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
 | Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
-| Effacement | « Effacer mes réglages et ma place » vide la base des préférences. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
+| Effacement | « Effacer mes données » vide la base des préférences, et ôte la copie d'une sauvegarde restée dans l'app ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
-| Permissions Android | `INTERNET` seulement. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut |
+| Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
@@ -28,8 +28,55 @@ sauvegarde iCloud (tableau).
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.
 
-**À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6), avec
-`expo-haptics`, qui n'est pas installé d'ici là.
+## Phase 6 : décidé, codé en partie
+
+Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), la
+sauvegarde (lot D10). Pas codé : les rappels (lot D9). Aucun écran n'en propose ; ceux d'une sauvegarde restaurée seraient
+gardés sans sonner, et l'app le dit. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou
+après trois heures : à l'ouverture de l'app, ou en rouvrant le chapelet. La place dans la messe s'efface maintenant aux
+mêmes moments (lot D5). Le journal technique ne dit jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une
+prière.
+
+Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier sur un vrai téléphone à la fin de la phase.
+
+| Donnée | Ce qui est gardé | Ce qui ne l'est jamais | Disparaît |
+|---|---|---|---|
+| Chapelet | Série, grain, heure : une seule place | Nombre de chapelets, dates, série de jours | À la fin, à « Recommencer », ou à l'ouverture de l'app après trois heures |
+| Neuvaines | Fête, premier jour, prières choisies, heure du rappel | Jours priés, jours manqués | À l'ouverture qui suit le neuvième jour, ou à la main |
+| Rappels | Prière, heure, heures silencieuses, libellé | Si le rappel a été touché | À la main |
+
+Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
+la vide, avec la copie temporaire d'une sauvegarde. Désinstaller l'app l'ôte aussi. Au lot D9, « Effacer mes données » ôtera
+aussi les rappels confiés au téléphone.
+
+**Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
+téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
+texte d'une prière ; pas de pastille.
+
+**Sauvegarde.** Un fichier JSON créé par la personne, et envoyé où elle veut par la feuille de partage du téléphone.
+- Dedans : réglages, noms du pape et de l'évêque, rappels, neuvaines. Dehors : la place dans la messe et dans le chapelet.
+  Le carnet de confession (phase 8) n'y sera pas par défaut.
+- Il n'est **pas chiffré**. L'app le dit avant de le créer. L'envoyer dans un nuage ou par courriel, c'est le confier à ce
+  service.
+- L'app garde une copie du fichier dans son cache, le temps que l'app choisie le lise. Elle l'ôte à son ouverture suivante, à
+  la sauvegarde suivante, et par « Effacer mes données ». Si la création échoue, elle l'ôte aussitôt. Un fichier déjà envoyé
+  ailleurs, elle ne peut pas l'effacer : elle le dit.
+- Restaurer remplace les données, après confirmation. Un fichier refusé ne change rien.
+- L'app ne lit que le fichier que la personne choisit. iOS en fait une copie pour l'app : elle s'efface après lecture. Android
+  laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des
+  deux (vérifié dans le code, **pas essayé sur un téléphone**).
+
+**Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
+`RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins
+ajoutent seront bloquées ; le manifeste final est à relire.
+
+**Firebase.** La bibliothèque des rappels, `expo-notifications`, met du code de Google (Firebase) dans l'app Android, même
+pour des rappels purement locaux. Sans compte ni fichier Firebase, il ne devrait rien envoyer : **supposé**, à prouver par une
+capture du réseau avant toute diffusion. La page de confidentialité devra le nommer. Le propriétaire doit confirmer ce choix
+(ADR 0012, point 12).
+
+**iOS.** Tant que la base des préférences part dans la sauvegarde iCloud (tableau ci-dessus), les rappels et les neuvaines y
+partiraient aussi. La dette devient plus grave : à régler avant tout build iOS.
 
 ## Outils de développement
 
@@ -44,15 +91,15 @@ modèle), avant que la variable soit posée. Cela concerne la machine de dévelo
 
 ## Prévu
 
-Rien de ce tableau n'existe encore. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
+Rien de ce tableau n'existe encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
+des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
-| Neuvaines, notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à étudier | Réglages, ou désinstallation | 6 à 8 |
-| Rappels | Notifications locales du système | Aucun serveur | Réglages | 6 |
+| Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
+| Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
 | Carnet de confession | Base chiffrée séparée (SQLCipher), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
-| Sauvegarde | Fichier local exporté par l'utilisateur | Sans le carnet de confession par défaut | Fichier supprimé par l'utilisateur | 6 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 
 **À vérifier** dans leur phase : exclusion réelle des sauvegardes cloud sur Android et iOS, masquage dans

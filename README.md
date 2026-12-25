@@ -19,8 +19,8 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 (tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande (tag `phase-2`, 23 décembre 2026).
 
 - **L'app** (Android, dans Expo Go ; iOS pas testé) : Aujourd'hui, la messe en latin, le calendrier, la recherche et
-  les réglages. Hors ligne : les textes sont livrés avec elle. Pas encore : l'office (phase 5), le chapelet et les
-  rappels (phase 6), les traductions françaises (phase 7). Voir [apps/mobile](apps/mobile/README.md) et
+  les réglages. Hors ligne : les textes sont livrés avec elle. Les prières, le chapelet, les neuvaines et une sauvegarde y entrent
+  (phase 6, en cours). Pas encore : l'office (phase 5), les rappels (phase 6), les traductions françaises (phase 7). Voir [apps/mobile](apps/mobile/README.md) et
   l'[ADR 0009](docs/decisions/0009-architecture-de-l-app.md).
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 667 textes, 336 fêtes fixes
   de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
