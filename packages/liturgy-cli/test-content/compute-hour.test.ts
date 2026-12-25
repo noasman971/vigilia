@@ -1,6 +1,7 @@
 // Heures de bout en bout sur la base publique (phase 5 ; ADR 0010, sections 3 et 5) : d'une date à l'heure composée, avec
-// l'office que le moteur choisit (`computeHour`). Complies de chaque jour d'une année : entières, sans absence, avec
-// leurs sources. L'égalité avec Divinum Officium : `npm run liturgie:heures`. Aucun texte n'est écrit ici.
+// l'office et les mémoires que le moteur choisit (`computeHour`). Sept heures de chaque jour d'une année : entières, sans
+// absence, avec leurs sources ; Matines ne le sont pas encore (lots L12 et L13). L'égalité avec Divinum Officium :
+// `npm run liturgie:heures`. Aucun texte n'est écrit ici.
 // Exige content/build/public.sqlite (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,7 @@ import {
   parseEngineSettings,
   type ComposedHour,
   type HourInput,
+  type OfficeHour,
 } from '@vigilia/liturgy-engine';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
@@ -34,15 +36,26 @@ const INPUT: HourInput = {
   settings: parseEngineSettings({}),
 };
 
+/** Heures que le moteur compose en entier. */
+const WHOLE_HOURS: readonly OfficeHour[] = OFFICE_HOURS.filter((hour) => hour !== 'matins');
+/** Heures du soir : leur office peut être celui du lendemain. */
+const EVENING_HOURS: ReadonlySet<OfficeHour> = new Set<OfficeHour>(['vespers', 'compline']);
+const DAYS_OF_2026 = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
+
 const listItems = ({ parts }: ComposedHour) =>
   parts.flatMap(({ blocks }) => blocks.flatMap(({ items }) => items));
+
+/** Marque de mise en page : aucune lettre (« _ », que Divinum Officium met avant l'hymne). Elle n'a pas de source. */
+const isLayoutMark = (text: string): boolean => !/\p{L}/u.test(text);
 
 /** Ce qui manque à une heure : partie pas assemblée, texte absent, texte sans source. */
 function listGaps(hour: ComposedHour): string[] {
   const date = formatCivilDate(hour.office.date);
   const missing = hour.parts.filter(({ isAssembled }) => !isAssembled).map(({ key }) => `${date} ${key}`);
   const absences = listItems(hour).filter(({ kind }) => kind === 'absence');
-  const unsourced = listItems(hour).filter((item) => 'sources' in item && item.sources.length === 0);
+  const unsourced = listItems(hour).filter(
+    (item) => 'sources' in item && item.sources.length === 0 && !isLayoutMark(item.text),
+  );
   return [
     ...missing,
     ...absences.map(() => `${date} : texte absent`),
@@ -51,14 +64,39 @@ function listGaps(hour: ComposedHour): string[] {
 }
 
 describe('computeHour', () => {
-  test('Complies de chaque jour de 2026 : entières, sans absence, chaque texte avec sa source', () => {
-    const days = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
-    const hours = days.map((date) => computeHour(date, 'compline', INPUT));
-    expect(hours.flatMap(listGaps)).toEqual([]);
-    // Chaque heure dit quelque chose, et son office est celui du soir.
-    expect(hours.filter((hour) => listItems(hour).length === 0)).toEqual([]);
-    expect(hours.filter(({ office }) => office.side === 2)).toEqual([]);
-    expect(new Set(hours.map(({ office }) => office.side))).toEqual(new Set([1, 3]));
+  test.each(WHOLE_HOURS)(
+    '%s de chaque jour de 2026 : entière, sans absence, chaque texte avec sa source',
+    (id) => {
+      const hours = DAYS_OF_2026.map((date) => computeHour(date, id, INPUT));
+      expect(hours.flatMap(listGaps)).toEqual([]);
+      // Chaque heure dit quelque chose, et son office est du bon côté du jour.
+      expect(hours.filter((hour) => listItems(hour).length === 0)).toEqual([]);
+      const sides = new Set(hours.map(({ office }) => office.side));
+      expect(sides).toEqual(new Set(EVENING_HOURS.has(id) ? [1, 3] : [2]));
+    },
+    300_000,
+  );
+
+  test('les mémoires que l’office annonce se disent, à Laudes et à Vêpres, et nulle part ailleurs', () => {
+    const countMemories = (id: OfficeHour): number => {
+      const hours = DAYS_OF_2026.map((date) => computeHour(date, id, INPUT));
+      const said = hours.filter(({ parts }) =>
+        parts.some(({ key, blocks }) => key === 'commemorations' && blocks.length > 0),
+      );
+      const announced = hours.filter(
+        ({ office }) => 'commemorations' in office && office.commemorations.length > 0,
+      );
+      expect(said.map(({ office }) => formatCivilDate(office.date))).toEqual(
+        announced.map(({ office }) => formatCivilDate(office.date)),
+      );
+      return said.length;
+    };
+    // Jours où l'oracle des heures a des mémoires, en 2026 (hours-expected-counts.json).
+    expect(countMemories('lauds')).toBe(110);
+    expect(countMemories('vespers')).toBe(22);
+    for (const id of WHOLE_HOURS.filter((hour) => hour !== 'lauds' && hour !== 'vespers')) {
+      expect(countMemories(id)).toBe(0);
+    }
   }, 300_000);
 
   test('veille de Noël : Laudes de la vigile, Complies du jour de Noël', () => {
@@ -74,20 +112,16 @@ describe('computeHour', () => {
       );
     expect(listParentheses(computeHour(parseCivilDate('2026-05-14'), 'sext', INPUT))).toEqual(['said']);
     // Un texte qui entrerait ici se relit : sa parenthèse se dit, ou c'est une rubrique (docs/office.md, 11.7).
-    const days = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
-    const found = days.flatMap((date) =>
+    const found = DAYS_OF_2026.flatMap((date) =>
       (['lauds', 'vespers'] as const).flatMap((hour) => listParentheses(computeHour(date, hour, INPUT))),
     );
     expect(found).toEqual([]);
   }, 300_000);
 
-  test('les autres heures : une partie que personne n’a écrite se voit, sans texte inventé', () => {
-    const date = parseCivilDate('2026-10-07');
-    for (const hour of OFFICE_HOURS) {
-      const { office, parts } = computeHour(date, hour, INPUT);
-      expect(office.hour).toBe(hour);
-      const unwritten = parts.filter(({ isAssembled }) => !isAssembled);
-      expect(unwritten.flatMap(({ blocks }) => blocks)).toEqual([]);
-    }
+  test('Matines : une partie que personne n’a écrite se voit, sans texte inventé', () => {
+    const { office, parts } = computeHour(parseCivilDate('2026-10-07'), 'matins', INPUT);
+    expect(office.hour).toBe('matins');
+    const unwritten = parts.filter(({ isAssembled }) => !isAssembled);
+    expect(unwritten.flatMap(({ blocks }) => blocks)).toEqual([]);
   });
 });
