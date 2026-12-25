@@ -18,12 +18,15 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 22 : rubriques relevées par L2 à L5, sans entrée au registre).
 - Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
-**Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
-`feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de
-l'ordinaire dans la recherche (`src/search/ordinary.ts`, messes témoins dans `witness-dates.ts`). Attend le propriétaire : essai d'une messe
-entière sur un vrai téléphone, source du jeûne et de l'abstinence.
+**Phase 4, première partie mergée** (24 décembre 2026 ; PR `noasman971/vigilia#19` pour Expo, `#20` pour la phase) : temps liturgique d'un jour
+(`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de l'ordinaire dans la recherche (`src/search/ordinary.ts`,
+messes témoins dans `witness-dates.ts`). Pas de tag `phase-4` : attend le propriétaire (messe entière en mode avion sur un vrai téléphone ; source du
+jeûne et de l'abstinence).
 
-**Phase 3 en cours (l'app)**, PR `noasman971/vigilia#12`, branche `feature/phase-3-socle`, partie de `main` à `c433e4c`. Le propriétaire a
+**Bible française au choix de l'utilisateur** (demande du propriétaire, 25 décembre 2026) : proposition, ADR 0011, PR `noasman971/vigilia#21`. Aucun
+téléchargement sans son accord.
+
+**Phase 3 finie (l'app)** : PR `noasman971/vigilia#12` mergée le 24 décembre 2026 (merge `a1f5f8b`), tag `phase-3`. Le propriétaire a
 accepté la maquette C le 23 décembre 2026 (« Oui, code l'app ») : la page de missel de A, la lumière et la
 navigation de B. Décisions : ADR 0009, `docs/design-system.md`, `docs/parcours-utilisateur.md`.
 - Fait : Aujourd'hui, messe entière en latin (ordinaire et propre au fil), calendrier, recherche, réglages, installation
