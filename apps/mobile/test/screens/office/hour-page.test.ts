@@ -84,20 +84,23 @@ describe('parties et repères', () => {
 });
 
 describe('psaumes', () => {
-  test('un cantique de l’Évangile : le nom français de sa partie, et le titre latin de la base dessous', () => {
+  test('un cantique de l’Évangile : sa partie dit son nom français, il ne garde que le titre latin de la base', () => {
     const canticle = { title: 'Canticum Lorem', place: 'Lor. 1:2-3' };
     const number = { number: 233, from: null, to: null };
     const simeon = psalm(VERSES, { psalm: number, heading: canticle });
-    const [heading] = buildPage([hourPart('gospel-canticle', [simeon])]).blocks.filter(
-      ({ kind }) => kind === 'heading',
-    );
-    expect(heading).toMatchObject({
+    const listHeadings = ({ blocks }: ReturnType<typeof buildPage>) =>
+      blocks.filter((block) => block.kind === 'heading');
+    const alone = buildPage([hourPart('gospel-canticle', [simeon])]);
+    expect(alone.marks).toMatchObject([{ title: 'Cantique de Siméon' }]);
+    expect(listHeadings(alone)).toMatchObject([{ text: 'Canticum Lorem', spoken: 'Canticum Lorem' }]);
+    expect(listHeadings(alone)[0]?.language).not.toBe('fr');
+    // Parmi des psaumes (Vendredi saint), rien ne dit son nom : il le porte, le titre latin dessous.
+    const among = buildPage([hourPart('special', [psalm(VERSES), simeon])]);
+    expect(listHeadings(among)[1]).toMatchObject({
       ...{ text: 'Cantique de Siméon', latinTitle: 'Canticum Lorem', language: 'fr' },
       spoken: 'Cantique de Siméon, Canticum Lorem',
     });
-    // Parmi des psaumes (Vendredi saint), son repère prend le même nom.
-    const { marks } = buildPage([hourPart('special', [psalm(VERSES), simeon])]);
-    expect(marks.slice(1)).toMatchObject([
+    expect(among.marks.slice(1)).toMatchObject([
       { title: 'Psaume 4', titleLanguage: 'fr', isStep: true },
       { title: 'Cantique de Siméon', titleLanguage: 'fr', isStep: true },
     ]);

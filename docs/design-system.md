@@ -81,9 +81,11 @@ messe : rien n'est redessiné.
 - **« maintenant »** : un mot en italique sous le nom, jamais une couleur seule.
 - **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
   « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
-- **Cantique de l'Évangile** : son nom français (« Cantique de Siméon »), et dessous, en italique, le titre latin de nos textes.
-  Un autre cantique garde son seul titre latin : l'app n'a pas de nom français pour lui.
-- **Flèches** : de partie en partie, et de psaume en psaume, dans l'ordre de la feuille des parties.
+- **Cantique de l'Évangile** : le titre de sa partie dit son nom français (« Cantique de Siméon »). Sur le cantique, le seul titre
+  latin de nos textes : deux fois le même nom, à quelques lignes, n'apprenait rien. Le Vendredi saint, aucune partie ne le nomme :
+  il porte les deux. Un autre cantique garde son seul titre latin : l'app n'a pas de nom français pour lui.
+- **Flèches** : de partie en partie, et de psaume en psaume, dans l'ordre de la feuille des parties. Elles se nomment « Passage
+  précédent » et « Passage suivant ».
 - **Aujourd'hui** : « Complies » et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
 
 ## Prières et chapelet

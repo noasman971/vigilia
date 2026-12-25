@@ -87,12 +87,19 @@ function insertLines(
   return blocks;
 }
 
-/** Titre français d'un psaume ou d'un cantique : il ne se lit pas comme du latin. Le titre latin de la base reste dessous. */
-function translateHeadings(blocks: readonly DisplayBlock[], psalms: readonly PlacedPsalm[]): DisplayBlock[] {
+/**
+ * Titre français d'un psaume ou d'un cantique : il ne se lit pas comme du latin. Le titre latin de la base reste dessous ;
+ * il reste seul quand la partie porte déjà le nom français (« Cantique de Siméon »).
+ */
+function translateHeadings(
+  blocks: readonly DisplayBlock[],
+  psalms: readonly PlacedPsalm[],
+  partTitle: string,
+): DisplayBlock[] {
   const titles = new Map(psalms.map((psalm) => [psalm.rank, psalm]));
   return blocks.map((block) => {
     const psalm = block.kind === 'heading' ? titles.get(readRank(block)) : undefined;
-    if (block.kind !== 'heading' || psalm === undefined) return block;
+    if (block.kind !== 'heading' || psalm === undefined || psalm.title === partTitle) return block;
     const { title, titleLanguage: language, latinTitle, spoken } = psalm;
     return latinTitle === null
       ? { ...block, language, spoken }
@@ -129,7 +136,11 @@ function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltP
   const names = nameHourPart(part, hour);
   const { passages, psalms, lines }: HourPartContent = readHourPart(part, resolve);
   const prayer: PrayerPart = { id, heading: { ...names, signLegend: null }, isCanon: false, passages };
-  const blocks = insertLines(translateHeadings(buildDisplayBlocks(prayer, settings), psalms), id, lines);
+  const blocks = insertLines(
+    translateHeadings(buildDisplayBlocks(prayer, settings), psalms, names.title),
+    id,
+    lines,
+  );
   const isBare = hasOnlyTitle(blocks);
   if (part.isAssembled && isBare && isHiddenBySettings(prayer, settings)) return null;
   // Une partie que le moteur n'a pas su assembler, ou qu'il rend vide, se dit : jamais un titre sans rien dessous.

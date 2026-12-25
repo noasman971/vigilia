@@ -1,5 +1,5 @@
 // Écran d'une heure de l'office, avec la vraie base : la tête, les huit heures, les feuilles, la reprise, minuit.
-import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
@@ -155,10 +155,15 @@ describe('jours', () => {
     expect(heading.props.accessibilityLanguage).toBe('fr');
   });
 
-  it('le cantique porte le nom français de sa partie, et dessous le titre latin de nos textes', async () => {
+  it('le cantique dit son nom français une seule fois : dans sa partie, ou sur lui le Vendredi saint', async () => {
     await openApp('/office');
-    const heading = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
-    expect(within(heading).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getAllByText('Cantique de Siméon', { includeHiddenElements: true })).toHaveLength(1);
+    const heading = screen.getByRole('header', { name: 'Canticum Simeonis' });
+    expect(heading.props.accessibilityLanguage).toBe('la');
+    await cleanup();
+    await openApp('/office?date=2026-04-03');
+    const named = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
+    expect(within(named).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });
 
