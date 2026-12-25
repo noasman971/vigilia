@@ -63,4 +63,18 @@ describe('computePrayerMetrics', () => {
     expect(measure({ prayerSize: 25 })).toMatchObject({ hasMarginSigns: false, scale: 'large' });
     expect(measure({ prayerSize: 40, width: 800, height: 1280 }).hasMarginSigns).toBe(true);
   });
+
+  test('un facteur agrandit le corps et l’interligne, sans passer le plafond de largeur', () => {
+    const input = {
+      shape: describeScreenShape({ width: 360, height: 800, fontScale: 1 }, 20),
+      settings: { prayerSize: 20, leading: 'normal' },
+      ...{ columnWidth: 276, marginIn: 60, density: 1, roundsSizesUp: false },
+    } as const;
+    const usual = computePrayerMetrics(input);
+    expect(computePrayerMetrics({ ...input, sizeRatio: 1 })).toEqual(usual);
+    const larger = computePrayerMetrics({ ...input, sizeRatio: 1.5 });
+    expect(larger).toEqual({ ...usual, size: 30, lineHeight: 45 });
+    // 12 % de 360 dp : 43,2.
+    expect(computePrayerMetrics({ ...input, sizeRatio: 3 }).size).toBe(43);
+  });
 });

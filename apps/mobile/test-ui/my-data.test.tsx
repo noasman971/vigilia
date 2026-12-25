@@ -1,0 +1,250 @@
+// « Mes données » : créer une sauvegarde, la restaurer, tout effacer. Le résultat se dit, et rien ne se promet.
+import { act, userEvent } from '@testing-library/react-native';
+import { screen } from 'expo-router/testing-library';
+import { formatBackup, readBackup, type BackupContent } from '../src/backup/backup-file';
+import type { Novena } from '../src/devotions/novena';
+import { readNovenas } from '../src/devotions/stored-novenas';
+import { DEFAULT_SETTINGS } from '../src/preferences/settings';
+import { loadSettings, SETTINGS_KEY } from '../src/preferences/stored-settings';
+import { DEFAULT_REMINDER_SETTINGS } from '../src/reminders/reminders';
+import { loadReminders } from '../src/reminders/stored-reminders';
+import { COLORS } from '../src/theme/tokens';
+import { backupPort, openApp, preferences, takeReadyPhone } from './support/phone';
+
+const NOVENA: Novena = { id: 'n1', feast: null, firstDay: '2026-12-20', prayers: ['ave'], reminder: null };
+const BACKUP: BackupContent<Novena> = {
+  settings: { ...DEFAULT_SETTINGS, theme: 'dark', popeName: { accusative: 'Leonem', ablative: 'Leone' } },
+  reminders: DEFAULT_REMINDER_SETTINGS,
+  novenas: [NOVENA],
+};
+const REMINDER = {
+  id: 'reminder-1',
+  target: { kind: 'rosary' },
+  time: { hour: 20, minute: 30 },
+  isOn: true,
+} as const;
+const PLACES = {
+  'rosary-place.v1': JSON.stringify({ form: 'decades-only', series: 'joyful', step: 4, savedAt: 0 }),
+  'reading-position.v1': JSON.stringify({ date: '2026-12-23' }),
+};
+
+const press = (name: string) => userEvent.setup().press(screen.getByRole('button', { name }));
+const keep = (values: Readonly<Record<string, string>>) =>
+  Object.entries(values).forEach(([key, value]) => preferences.set(key, value));
+const readAll = () =>
+  Object.fromEntries(
+    [SETTINGS_KEY, 'novenas.v1', 'reminders.v1', ...Object.keys(PLACES)].map((key) => [
+      key,
+      preferences.get(key),
+    ]),
+  );
+const silenceWarnings = () => jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+beforeEach(() => void takeReadyPhone());
+afterEach(() => jest.restoreAllMocks());
+
+describe('« Créer une sauvegarde »', () => {
+  it('dit d’abord que le fichier n’est pas protégé, puis ouvre la feuille de partage, sans dire « sauvegardé »', async () => {
+    keep({ [SETTINGS_KEY]: JSON.stringify(BACKUP.settings), 'novenas.v1': JSON.stringify([NOVENA]) });
+    await openApp('/reglages');
+    expect(screen.getByText(/n’est pas protégé par un mot de passe/)).toBeOnTheScreen();
+    await press('Créer une sauvegarde');
+    // Un second appui pendant la feuille ne la rouvre pas, et ne dit pas d'échec.
+    await press('Créer une sauvegarde');
+    expect(backupPort.sheetCount).toBe(1);
+    expect(backupPort.copy?.name).toBe('vigilia-sauvegarde-2026-12-23.json');
+    expect(readBackup(backupPort.copy?.text ?? '', readNovenas)).toMatchObject({
+      kind: 'ready',
+      content: BACKUP,
+    });
+    await act(async () => backupPort.closeSheet());
+    expect(screen.queryByText(/sauvegardé|n’a pas pu/i)).toBeNull();
+    await press('Créer une sauvegarde');
+    expect(backupPort.sheetCount).toBe(2);
+    await act(async () => backupPort.closeSheet());
+  });
+
+  it('un échec se dit', async () => {
+    silenceWarnings();
+    await openApp('/reglages');
+    backupPort.failure = new Error('disque plein');
+    await press('Créer une sauvegarde');
+    expect(await screen.findByText(/^La sauvegarde n’a pas pu être créée/)).toBeOnTheScreen();
+  });
+
+  it('la copie du cache part à l’ouverture suivante de l’app', async () => {
+    backupPort.copy = { name: 'vigilia-sauvegarde-2026-12-22.json', text: '{}' };
+    await openApp('/');
+    expect(backupPort.copy).toBeNull();
+  });
+});
+
+describe('« Restaurer une sauvegarde »', () => {
+  const chooseFile = async (choice: typeof backupPort.choice) => {
+    backupPort.choice = choice;
+    await press('Restaurer une sauvegarde');
+  };
+
+  it('montre ce qui sera remplacé, puis remplace tout, à l’écran aussi', async () => {
+    keep({ ...PLACES, 'novenas.v1': JSON.stringify([{ ...NOVENA, id: 'old' }]) });
+    await openApp('/reglages');
+    await chooseFile(formatBackup(BACKUP, '2026-12-20'));
+    expect(screen.getByRole('header', { name: 'Restaurer cette sauvegarde ?' })).toBeOnTheScreen();
+    expect(screen.getByText('Sauvegarde du dimanche 20 décembre 2026.')).toBeOnTheScreen();
+    expect(screen.getByText(/^Elle remplacera vos réglages, .* vos neuvaines\./)).toBeOnTheScreen();
+    expect(screen.queryByText(/rappel|Illisible/)).toBeNull();
+    // Rien n'a encore changé.
+    expect(JSON.parse(preferences.get('novenas.v1') ?? '[]')).toMatchObject([{ id: 'old' }]);
+
+    await press('Oui, restaurer');
+    expect(await screen.findByText('Votre sauvegarde est restaurée.')).toBeOnTheScreen();
+    expect(loadSettings(preferences)).toEqual(BACKUP.settings);
+    expect(readNovenas(JSON.parse(preferences.get('novenas.v1') ?? '[]')).kept).toEqual([NOVENA]);
+    expect(screen.getByRole('header', { name: 'Réglages' })).toHaveStyle({ color: COLORS.dark.ink });
+    expect(screen.getByDisplayValue('Leonem')).toBeOnTheScreen();
+    // Les places restent : le fichier n'en parle pas.
+    expect(preferences.get('rosary-place.v1')).toBe(PLACES['rosary-place.v1']);
+  });
+
+  it('« Reprendre là où j’étais » restauré sur « Non » oublie les deux places', async () => {
+    keep(PLACES);
+    await openApp('/reglages');
+    const settings = { ...DEFAULT_SETTINGS, resumeReading: false };
+    await chooseFile(formatBackup({ ...BACKUP, settings }, '2026-12-20'));
+    await press('Oui, restaurer');
+    expect(Object.keys(PLACES).map((key) => preferences.get(key))).toEqual([null, null]);
+  });
+
+  it('refermer sans confirmer ne change rien et ne dit rien', async () => {
+    keep(PLACES);
+    await openApp('/reglages');
+    const before = readAll();
+    await chooseFile(formatBackup(BACKUP, '2026-12-20'));
+    await press('Fermer');
+    expect(readAll()).toEqual(before);
+    expect(screen.queryByText(/restaurée|rien n’a changé/i)).toBeNull();
+  });
+
+  it('renoncer à choisir ne dit rien', async () => {
+    await openApp('/reglages');
+    await chooseFile(null);
+    expect(screen.queryByText(/pas pu|rien n’a changé/i)).toBeNull();
+  });
+
+  it.each([
+    ['un autre fichier', '{"liste":[]}', 'Ce fichier n’est pas une sauvegarde de Vigilia. Rien n’a changé.'],
+    ['un fichier vide', '', 'Ce fichier n’est pas une sauvegarde de Vigilia. Rien n’a changé.'],
+    [
+      'une version plus récente',
+      '{"format":"vigilia-sauvegarde","version":2}',
+      'Cette sauvegarde vient d’une version plus récente de l’app. Rien n’a changé.',
+    ],
+    [
+      'un fichier que le téléphone n’ouvre pas',
+      new Error('hors ligne'),
+      'Votre téléphone n’a pas pu ouvrir ce fichier. Rien n’a changé.',
+    ],
+  ])('%s est refusé, sans feuille ni changement', async (_, choice, sentence) => {
+    silenceWarnings();
+    keep(PLACES);
+    await openApp('/reglages');
+    const before = readAll();
+    await chooseFile(choice);
+    expect(await screen.findByText(sentence)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Oui, restaurer' })).toBeNull();
+    expect(readAll()).toEqual(before);
+  });
+
+  it('téléphone plein au milieu de l’écriture : rien n’a changé, et l’app le dit', async () => {
+    silenceWarnings();
+    keep({ ...PLACES, 'novenas.v1': JSON.stringify([{ ...NOVENA, id: 'old' }]) });
+    await openApp('/reglages');
+    const before = readAll();
+    await chooseFile(formatBackup(BACKUP, '2026-12-20'));
+    const write = preferences.set;
+    let writeCount = 0;
+    jest.spyOn(preferences, 'set').mockImplementation((key, value) => {
+      writeCount += 1;
+      if (writeCount === 3) throw new Error('database or disk is full');
+      write(key, value);
+    });
+    await press('Oui, restaurer');
+    expect(await screen.findByText(/^La restauration n’a pas abouti : rien n’a changé\./)).toBeOnTheScreen();
+    expect(writeCount).toBe(3);
+    expect(readAll()).toEqual(before);
+    expect(screen.getByRole('header', { name: 'Réglages' })).toHaveStyle({ color: COLORS.light.ink });
+  });
+
+  it('des rappels dans le fichier : gardés, et l’app dit qu’ils ne sonnent pas ; ce qui est illisible se compte', async () => {
+    const reminders = { ...DEFAULT_REMINDER_SETTINGS, reminders: [REMINDER] };
+    const file = JSON.parse(formatBackup({ ...BACKUP, reminders }, '2026-12-20'));
+    file.data.novenas.push({ id: 'n2' });
+    await openApp('/reglages');
+    await chooseFile(JSON.stringify(file));
+    expect(
+      screen.getByText(/^Ce fichier contient des rappels\. .* ne les fait pas sonner/),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Illisible dans ce fichier, et laissé de côté : 1 neuvaine.')).toBeOnTheScreen();
+    await press('Oui, restaurer');
+    expect(loadReminders(preferences).settings.reminders).toEqual([REMINDER]);
+    // Gardés, ils entrent dans la sauvegarde suivante, et l'écran les nomme.
+    expect(await screen.findByText(/Il contient .*vos rappels et vos neuvaines/)).toBeOnTheScreen();
+  });
+});
+
+describe('« Effacer mes données »', () => {
+  const DONE = 'Vos réglages, vos neuvaines et votre place dans la messe et le chapelet sont effacés.';
+
+  it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
+    keep({ ...PLACES, 'novenas.v1': JSON.stringify([NOVENA]) });
+    keep({ [SETTINGS_KEY]: JSON.stringify(BACKUP.settings), 'theme-before-church.v1': '"dark"' });
+    await openApp('/reglages');
+    backupPort.copy = { name: 'vigilia-sauvegarde-2026-12-23.json', text: '{}' };
+    await press('Effacer mes données');
+    expect(screen.getByRole('header', { name: 'Effacer mes données ?' })).toBeOnTheScreen();
+    const question = screen.getByText(/^Les réglages reviennent à ceux du départ\./);
+    for (const name of [
+      /noms/,
+      /vos neuvaines/,
+      /votre place dans la messe/,
+      /votre place dans le chapelet/,
+    ]) {
+      expect(question).toHaveTextContent(name);
+    }
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(DONE)).toBeOnTheScreen();
+    expect(Object.values(readAll())).toEqual([null, null, null, null, null]);
+    expect(preferences.get('theme-before-church.v1')).toBeNull();
+    expect(backupPort.copy).toBeNull();
+    expect(screen.queryByDisplayValue('Leonem')).toBeNull();
+  });
+
+  it('dit le résultat une fois la feuille partie, et le redit la fois suivante', async () => {
+    await openApp('/reglages');
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(DONE)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Oui, tout effacer' })).toBeNull();
+
+    // Rouverte, la feuille remet la zone à vide : sans cela, un second effacement ne changerait rien à dire.
+    await press('Effacer mes données');
+    expect(screen.queryByText(DONE)).toBeNull();
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(DONE)).toBeOnTheScreen();
+  });
+
+  it('une copie que le téléphone garde se dit ; un effacement refusé aussi', async () => {
+    silenceWarnings();
+    await openApp('/reglages');
+    backupPort.failure = new Error('refusé');
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(/sauf la copie temporaire d’une sauvegarde/)).toBeOnTheScreen();
+    jest.spyOn(preferences, 'clear').mockImplementation(() => {
+      throw new Error('database or disk is full');
+    });
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(/^L’effacement n’a pas abouti : rien n’a changé/)).toBeOnTheScreen();
+  });
+});

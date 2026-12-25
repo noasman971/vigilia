@@ -14,9 +14,13 @@ export default function TodayRoute() {
   useFocusEffect(
     useCallback(() => {
       if (resumed === null) return undefined;
-      const { date, massNumber } = resumed;
-      router.navigate({ pathname: '/messe', params: { date, messe: String(massNumber) } });
-      // Quitté pour la messe, l'écran redevient Aujourd'hui.
+      if (resumed.kind === 'rosary') {
+        router.navigate('/chapelet');
+      } else {
+        const { date, massNumber } = resumed;
+        router.navigate({ pathname: '/messe', params: { date, messe: String(massNumber) } });
+      }
+      // Quitté pour la messe ou le chapelet, l'écran redevient Aujourd'hui.
       return () => setResumed(null);
     }, [resumed, router]),
   );

@@ -4,6 +4,7 @@ import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useSettings } from '../../preferences/settings-context';
 import { ReadingPage } from '../../reading/reading-page';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
+import { useReadingColumn } from '../../reading/use-reading-column';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
@@ -13,7 +14,6 @@ import { MassControls, type OpenSheet } from './mass-controls';
 import { findRequestedBlock, type PlaceRequest } from './requested-place';
 import { useActiveTabPress } from './use-active-tab-press';
 import { useMassPlace } from './use-mass-place';
-import { useReadingColumn } from './use-reading-column';
 import { useRequestedPlace } from './use-requested-place';
 import { useStagedPage } from './use-staged-page';
 

@@ -1,22 +1,29 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { findNovenaDay } from '../../devotions/novena';
+import type { Prayer } from '../../devotions/prayer-catalogue';
 import type { ScreenShape } from '../../layout/screen-shape';
 import { StillThread } from '../../light/still-thread';
+import { useToday } from '../../liturgy/use-today';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { useBottomSpace } from '../../navigation/use-bottom-space';
+import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE } from '../../theme/tokens';
+import { RADIUS, SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { useBlockShape } from '../../ui/block';
 import { BelowStatusBar, Screen, ScreenTitle, useThreadMargins } from '../../ui/screen';
 import { Touchable } from '../../ui/touchable';
+import { describeNovenaProgress, NOVENA_TEXTS } from './novena-words';
+import { DEVOTION_LINKS, listPrayerSections, type DevotionLink } from './prayer-list';
+import { useFeastTitles, useNovenas } from './use-novenas';
 
 /** Hauteur du bloc principal, comme sur Aujourd'hui : un cinquième de l'écran, sous le pouce. */
 const MAIN_ACTION = { share: 0.21, atLeast: 132, onSmallScreen: 104, onTablet: 176 } as const;
+/** Hauteur des autres blocs, au moins. */
+const OTHER_ACTION_HEIGHT = 76;
 /** En dessous, l'écran est petit : le bloc laisse sa place au reste. */
 const SMALL_SCREEN_HEIGHT = 700;
-/** Largeur de lecture au plus, en dp. */
-const TEXT_WIDTH = 560;
 
 function selectActionHeight({ isTablet, height }: ScreenShape): number {
   if (isTablet) return MAIN_ACTION.onTablet;
@@ -24,51 +31,128 @@ function selectActionHeight({ isTablet, height }: ScreenShape): number {
   return Math.max(MAIN_ACTION.atLeast, height * MAIN_ACTION.share);
 }
 
-/** Écran Prières : ce qui vient, sans rien promettre pour aujourd'hui. */
+/** Écran Prières : les dévotions qui ont leur écran, puis chaque prière que l'app possède, par groupe. */
 export function PrayersScreen() {
   const { day } = useTodayView();
   const { tabSpace } = useBottomSpace();
-  const sides = useThreadMargins();
   return (
     <Screen>
       <StillThread color={day?.color?.color ?? null} />
       <BelowStatusBar>
         <ScrollView contentContainerStyle={{ paddingBottom: tabSpace + SPACE[6] }}>
           <ScreenTitle>Prières</ScreenTitle>
-          <RosaryAction />
-          <View style={[sides, styles.later]}>
-            <AppText type="ui" tone="inkSoft" style={styles.text}>
-              L’Angélus, les neuvaines et les litanies viendront plus tard.
-            </AppText>
-          </View>
+          <Devotions />
+          {listPrayerSections().map(({ group, title, prayers }) => (
+            <PrayerGroupList key={group} title={title} prayers={prayers} />
+          ))}
         </ScrollView>
       </BelowStatusBar>
     </Screen>
   );
 }
 
-/** Bloc du chapelet : le lien existe, et dit que la prière n'est pas encore là. */
-function RosaryAction() {
-  const { shape, margins } = useAppTheme();
-  const blockShape = useBlockShape('blockLit');
+/** Neuvaines en cours, puis ce qui a son écran. Une neuvaine vient d'abord : elle se dit chaque jour. */
+function Devotions() {
   const router = useRouter();
-  const size = { minHeight: selectActionHeight(shape), paddingHorizontal: margins.margin };
+  const today = useToday();
+  const { novenas } = useNovenas();
+  const readTitle = useFeastTitles();
+  return (
+    <View style={styles.devotions}>
+      {novenas.map(({ id, feast, firstDay }, index) => {
+        const title = readTitle(feast);
+        const progress = describeNovenaProgress(findNovenaDay({ firstDay }, today), firstDay, today);
+        return (
+          <DevotionBlock
+            key={id}
+            title={title ?? NOVENA_TEXTS.title}
+            language={title === null ? 'fr' : 'la'}
+            detail={title === null ? progress : `${NOVENA_TEXTS.title} · ${progress}`}
+            isMain={false}
+            isFirst={index === 0}
+            onPress={() => router.navigate({ pathname: '/neuvaine/[id]', params: { id } })}
+          />
+        );
+      })}
+      {DEVOTION_LINKS.map(({ title, detail, address }, index) => (
+        <DevotionBlock
+          key={address}
+          title={title}
+          detail={detail}
+          isMain={index === 0}
+          isFirst={index === 0 && novenas.length === 0}
+          onPress={() => router.navigate(address)}
+        />
+      ))}
+    </View>
+  );
+}
+
+type DevotionBlockProps = Pick<DevotionLink, 'title' | 'detail'> & {
+  readonly language?: 'fr' | 'la';
+  /** Grand bloc éclairé, sous le pouce. */
+  readonly isMain: boolean;
+  readonly isFirst: boolean;
+  readonly onPress: () => void;
+};
+
+/** Bloc d'une dévotion. Un seul grand coin rond pour tout le groupe : celui du premier bloc. */
+function DevotionBlock({ title, language = 'fr', detail, isMain, isFirst, onPress }: DevotionBlockProps) {
+  const { shape, margins } = useAppTheme();
+  const { settings } = useSettings();
+  const blockShape = useBlockShape(isMain ? 'blockLit' : 'block');
+  const smallCorner =
+    settings.hand === 'left' ? { borderTopRightRadius: RADIUS.small } : { borderTopLeftRadius: RADIUS.small };
+  const minHeight = isMain ? selectActionHeight(shape) : OTHER_ACTION_HEIGHT;
   return (
     <Touchable
-      accessibilityLabel="Chapelet. Il arrive dans une prochaine version."
-      onPress={() => router.navigate('/chapelet')}
-      style={[blockShape, styles.action, size]}
+      onPress={onPress}
+      style={[
+        blockShape,
+        !isFirst && smallCorner,
+        styles.devotion,
+        { minHeight, paddingHorizontal: margins.margin },
+      ]}
     >
-      <AppText type="part">Chapelet</AppText>
-      <AppText type="small" tone="inkSoft">
-        Il arrive dans une prochaine version.
+      <AppText type={isMain ? 'part' : 'block'} language={language}>
+        {title}
       </AppText>
+      {detail !== null && (
+        <AppText type="small" tone="inkSoft">
+          {detail}
+        </AppText>
+      )}
     </Touchable>
   );
 }
 
+type PrayerGroupListProps = { readonly title: string; readonly prayers: readonly Prayer[] };
+
+/** Un groupe : son nom, puis une ligne par prière, sur toute la largeur. */
+function PrayerGroupList({ title, prayers }: PrayerGroupListProps) {
+  const sides = useThreadMargins();
+  const router = useRouter();
+  return (
+    <View style={styles.group}>
+      <AppText type="block" heading style={sides}>
+        {title}
+      </AppText>
+      {prayers.map((prayer) => (
+        <Touchable
+          key={prayer.id}
+          onPress={() => router.navigate({ pathname: '/priere/[id]', params: { id: prayer.id } })}
+          style={[sides, styles.prayer]}
+        >
+          <AppText type="ui">{prayer.title}</AppText>
+        </Touchable>
+      ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  action: { justifyContent: 'flex-end', gap: SPACE[1], paddingVertical: SPACE[3], overflow: 'hidden' },
-  later: { paddingTop: SPACE[3] },
-  text: { maxWidth: TEXT_WIDTH },
+  devotions: { gap: SPACE[1] },
+  devotion: { justifyContent: 'flex-end', gap: SPACE[1], paddingVertical: SPACE[3], overflow: 'hidden' },
+  group: { paddingTop: SPACE[8] },
+  prayer: { paddingVertical: SPACE[2] },
 });

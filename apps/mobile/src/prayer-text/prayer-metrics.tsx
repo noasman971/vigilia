@@ -12,16 +12,23 @@ type PrayerMetricsProviderProps = {
   readonly columnWidth: number;
   /** Place libre à gauche de la colonne : les signes rouges y pendent. */
   readonly marginIn: number;
+  /** Agrandit le corps et l'interligne de cette page (chapelet). `1` au départ : la taille des réglages. */
+  readonly sizeRatio?: number;
   readonly children: ReactNode;
 };
 
 /** À poser autour des blocs d'une page de lecture. */
-export function PrayerMetricsProvider({ columnWidth, marginIn, children }: PrayerMetricsProviderProps) {
+export function PrayerMetricsProvider({
+  columnWidth,
+  marginIn,
+  sizeRatio = 1,
+  children,
+}: PrayerMetricsProviderProps) {
   const { settings } = useSettings();
   const { shape } = useAppTheme();
   const { scale: density } = useWindowDimensions();
   const metrics = computePrayerMetrics({
-    ...{ shape, settings, columnWidth, marginIn, density },
+    ...{ shape, settings, sizeRatio, columnWidth, marginIn, density },
     roundsSizesUp: Platform.OS === 'android',
   });
   return <PrayerMetricsContext.Provider value={metrics}>{children}</PrayerMetricsContext.Provider>;

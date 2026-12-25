@@ -1,16 +1,9 @@
 import { describe, expect, test, vi } from 'vitest';
 import type { PreferencesStore } from '../../../src/preferences/store.ts';
 import { toggleChurchTheme } from '../../../src/screens/today/church-theme.ts';
+import { createMemoryStore } from '../../preferences/memory-store.ts';
 
-function createStore(): PreferencesStore {
-  const values = new Map<string, string>();
-  return {
-    get: (key) => values.get(key) ?? null,
-    set: (key, value) => void values.set(key, value),
-    remove: (key) => void values.delete(key),
-    clear: () => values.clear(),
-  };
-}
+const createStore = () => createMemoryStore().store;
 
 describe('toggleChurchTheme', () => {
   test('revient au thème quitté', () => {

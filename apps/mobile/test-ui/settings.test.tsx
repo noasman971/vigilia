@@ -62,20 +62,3 @@ it('« Église » assombrit l’app ; relancée, elle s’ouvre encore ainsi', a
   expect(church()).toBeChecked();
   expect(title()).toHaveStyle({ color: COLORS.church.ink });
 });
-
-it('« Effacer » dit le résultat une fois la feuille partie, et le redit la fois suivante', async () => {
-  const user = userEvent.setup();
-  const press = (name: string) => user.press(screen.getByRole('button', { name }));
-  const done = 'Vos réglages et votre place sont effacés.';
-  await openApp('/reglages');
-  await press('Effacer mes réglages et ma place');
-  await press('Oui, tout effacer');
-  expect(await screen.findByText(done)).toBeOnTheScreen();
-  expect(screen.queryByRole('button', { name: 'Oui, tout effacer' })).toBeNull();
-
-  // Rouverte, la feuille remet la zone à vide : sans cela, un second effacement ne changerait rien à dire.
-  await press('Effacer mes réglages et ma place');
-  expect(screen.queryByText(done)).toBeNull();
-  await press('Oui, tout effacer');
-  expect(await screen.findByText(done)).toBeOnTheScreen();
-});

@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import { useContentState, type ContentState } from '../../content/content-context';
 import { useBottomSpace } from '../../navigation/use-bottom-space';
+import { useReadingColumn } from '../../reading/use-reading-column';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
@@ -14,7 +15,6 @@ import { DetailSheet } from '../installation/detail-sheet';
 import { MassActionsProvider } from './mass-actions';
 import type { FailedMass } from './mass-content';
 import { MassHeadingView } from './mass-heading-view';
-import { useReadingColumn } from './use-reading-column';
 
 /** Messe qui ne se prépare pas : la tête de la page si elle se calcule, ce qui se passe, et quoi faire. */
 export function MassFailure({ mass }: { readonly mass: FailedMass }) {

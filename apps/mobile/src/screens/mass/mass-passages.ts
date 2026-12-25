@@ -12,6 +12,7 @@ import {
   type TokenResolver,
 } from '@vigilia/text-markup';
 import type { PrayerPassage } from '../../prayer-text/display-blocks.ts';
+import { createCommonPrayerResolver, type CommonPrayersFile } from '../../prayer-text/token-resolver.ts';
 
 /** Omission, à placer avant le bloc de rang `rank` (compté dans toute la partie, depuis 0). */
 export type PlacedOmission = { readonly omission: MassOmission; readonly rank: number };
@@ -34,7 +35,7 @@ type Sentence = {
   readonly others: readonly MassTextPiece[];
 };
 
-const PRAYERS_FILE = 'Ordo/Prayers';
+const MASS_PRAYERS: CommonPrayersFile = { domain: 'missa', file: 'Ordo/Prayers' };
 const COMMON_PREFACE = 'Communis';
 
 /** Section d'où vient un propre : elle dit à l'analyseur ce qui est titre de préface ou de mémoire. */
@@ -150,13 +151,8 @@ export function readMassPart(part: Pick<MassPart, 'blocks'>, resolve: TokenResol
 }
 
 /**
- * Texte d'un jeton que le moteur aurait laissé : la prière commune de ce nom, si la base n'en a qu'une. Le
+ * Texte d'un jeton que le moteur aurait laissé : la prière commune de ce nom, dans le fichier de la messe. Le
  * moteur les développe tous ; sans réponse, l'écran dit que le passage manque, il ne montre jamais « $Nom ».
  */
-export const createTokenResolver =
-  (texts: TextLookup): TokenResolver =>
-  ({ sigil, name }) => {
-    if (sigil !== '$') return null;
-    const [variant, ...others] = texts.findVariants('missa', PRAYERS_FILE, name, 'la');
-    return variant === undefined || variant.isDayDependent || others.length > 0 ? null : variant.text;
-  };
+export const createTokenResolver = (texts: TextLookup): TokenResolver =>
+  createCommonPrayerResolver(texts, MASS_PRAYERS);

@@ -1,7 +1,5 @@
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
-import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { useFocusEffect } from 'expo-router';
-import { memo, useCallback, useEffect, type JSX, type Ref } from 'react';
+import { memo, useEffect, type JSX, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +14,7 @@ import { PartBand } from './part-band';
 import { describeReadingColumn, widenColumn } from './reading-column';
 import type { ReadingBlock, ReadingController, ReadingMark } from './reading-types';
 import { useReadingPage } from './use-reading-page';
+import { useScreenAwake } from './use-screen-awake';
 import { useTextPress, type TextPressHandlers } from './use-text-press';
 
 export type ReadingPageProps<B extends ReadingBlock> = {
@@ -66,7 +65,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     onMarkChange: props.onMarkChange,
     onReturnTargetChange: props.onReturnTargetChange,
   });
-  useScreenAwake(settings.keepAwake);
+  useScreenAwake(settings.keepAwake, KEEP_AWAKE_TAG);
   // Une page qui s'en va barres effacées ne laisse pas l'app sans barres.
   useEffect(() => showBars, [showBars]);
 
@@ -133,23 +132,6 @@ function PlainTextBlock<B>({ block, render, press }: TextBlockProps<B>) {
   );
 }
 const TextBlock = memo(PlainTextBlock) as typeof PlainTextBlock;
-
-/**
- * Écran allumé pendant la lecture. Suivi par écran affiché, pas par composant monté : un onglet quitté reste
- * monté, et l'écran resterait allumé partout.
- */
-function useScreenAwake(isKeptAwake: boolean) {
-  useFocusEffect(
-    useCallback(() => {
-      if (!isKeptAwake) return undefined;
-      // Un refus du téléphone laisse seulement l'écran s'éteindre comme d'habitude.
-      activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => undefined);
-      return () => {
-        deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => undefined);
-      };
-    }, [isKeptAwake]),
-  );
-}
 
 const styles = StyleSheet.create({
   screen: { flex: 1, overflow: 'hidden' },

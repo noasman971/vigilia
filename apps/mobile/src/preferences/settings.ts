@@ -4,6 +4,7 @@
  * Tout reste sur le téléphone. Un champ inconnu ou faux reprend sa valeur de départ, sans perdre les
  * autres. Valeurs de départ : maquette C ; latin seul au départ, tant qu'aucune traduction n'est publiée.
  */
+import { isRecord } from './stored-json.ts';
 
 /** Tailles du texte prié, en dp à 100 %. */
 export const PRAYER_SIZES = [16, 18, 20, 22, 25, 28, 32, 36, 40] as const;
@@ -24,6 +25,14 @@ export const SETTING_CHOICES = {
 /** Nom latin saisi sous deux formes ; l'app ne décline rien. Vide : le texte garde « N. ». */
 export type NameForms = { readonly accusative: string; readonly ablative: string };
 
+/** Longueur d'une forme de nom, au plus : à la saisie comme dans une sauvegarde. */
+export const MAX_NAME_LENGTH = 80;
+
+/** Nom tel qu'il sera gardé : une seule ligne, sans espace au bord. Rien d'autre n'est changé. */
+export function cleanName(typed: string): string {
+  return typed.replace(/\s+/gu, ' ').trim();
+}
+
 /** Réglages de l'app. */
 export type AppSettings = {
   readonly theme: (typeof SETTING_CHOICES.theme)[number];
@@ -42,6 +51,8 @@ export type AppSettings = {
   readonly hand: (typeof SETTING_CHOICES.hand)[number];
   readonly bars: (typeof SETTING_CHOICES.bars)[number];
   readonly rosaryVibration: boolean;
+  /** Texte de la prière montré pendant le chapelet. Masqué, il reste le compte. */
+  readonly showRosaryText: boolean;
   readonly resumeReading: boolean;
   readonly popeName: NameForms;
   readonly bishopName: NameForms;
@@ -62,13 +73,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
   hand: 'right',
   bars: 'hide',
   rosaryVibration: true,
+  showRosaryText: true,
   resumeReading: true,
   popeName: { accusative: '', ablative: '' },
   bishopName: { accusative: '', ablative: '' },
 };
-
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const readNameForms = (value: unknown): NameForms => {
   const forms = isRecord(value) ? value : {};

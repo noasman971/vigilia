@@ -16,7 +16,12 @@ export type SwitchKey = {
 export type SettingField =
   | { readonly kind: 'choice'; readonly key: ChoiceKey; readonly label: string; readonly note?: string }
   | { readonly kind: 'size'; readonly key: 'prayerSize'; readonly label: string }
-  | ({ readonly kind: 'switch'; readonly key: SwitchKey; readonly label: string } & SwitchWords);
+  | ({
+      readonly kind: 'switch';
+      readonly key: SwitchKey;
+      readonly label: string;
+      readonly note?: string;
+    } & SwitchWords);
 
 /** Un groupe : un bloc de l'écran, avec son titre. */
 export type SettingGroup = { readonly title: string; readonly fields: readonly SettingField[] };
@@ -66,6 +71,13 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
         label: 'Barres pendant la lecture',
         note: 'Avec un lecteur d’écran, elles restent toujours.',
       },
+      {
+        kind: 'switch',
+        key: 'rosaryVibration',
+        label: 'Vibration du chapelet',
+        ...YES_NO,
+        note: 'Un téléphone qui économise sa batterie peut ne pas vibrer.',
+      },
       { kind: 'switch', key: 'resumeReading', label: 'Reprendre là où j’étais', ...YES_NO },
     ],
   },
@@ -74,10 +86,10 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
 /** Sous « Langue », tant que la base n'a pas de français. */
 export const NO_FRENCH_NOTE = 'Les traductions françaises arrivent plus tard. Le latin est complet.';
 
-/** Réglages gardés, mais sans effet aujourd'hui : l'écran ne les montre pas. */
+/** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou réglés ailleurs. */
 export const HIDDEN_SETTINGS = {
   showExplanations: 'Aucune explication n’est encore écrite ni relue.',
-  rosaryVibration: 'Le chapelet vient plus tard (phase 6), et la permission VIBRATE est bloquée d’ici là.',
+  showRosaryText: 'Il se règle là où il sert : la feuille « Mystères » du chapelet.',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

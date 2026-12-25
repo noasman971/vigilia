@@ -57,6 +57,8 @@ export function selectCapLines(lines: 'canon' | 3 | 2, metrics: PrayerMetrics): 
 export type PrayerMetricsInput = {
   readonly shape: ScreenShape;
   readonly settings: Pick<AppSettings, 'prayerSize' | 'leading'>;
+  /** Facteur de la page sur le corps réglé ; le plafond de largeur reste le même. `1` s'il manque. */
+  readonly sizeRatio?: number;
   readonly columnWidth: number;
   readonly marginIn: number;
   readonly density: number;
@@ -66,8 +68,8 @@ export type PrayerMetricsInput = {
 
 /** Mesures d'une colonne de texte prié. */
 export function computePrayerMetrics(input: PrayerMetricsInput): PrayerMetrics {
-  const { shape, settings, columnWidth, marginIn, density, roundsSizesUp } = input;
-  const size = resolvePrayerSize(shape, settings.prayerSize);
+  const { shape, settings, sizeRatio = 1, columnWidth, marginIn, density, roundsSizesUp } = input;
+  const size = resolvePrayerSize(shape, settings.prayerSize * sizeRatio);
   return {
     size: Math.round(size * density) / density,
     lineHeight: Math.round(size * LEADINGS[settings.leading] * density) / density,

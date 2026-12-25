@@ -1,0 +1,113 @@
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import type { BackupReading } from '../../backup/backup-file';
+import { backupPort } from '../../backup/backup-port';
+import { readPickedBackup } from '../../backup/read-picked-backup';
+import { restoreBackup } from '../../backup/restore-backup';
+import type { Novena } from '../../devotions/novena';
+import { readNovenas } from '../../devotions/stored-novenas';
+import { useSettings } from '../../preferences/settings-context';
+import { preferences } from '../../preferences/store';
+import { SPACE } from '../../theme/tokens';
+import { AppText } from '../../ui/app-text';
+import { BottomSheet } from '../../ui/bottom-sheet';
+import { Button } from '../../ui/button';
+import {
+  DATA_TEXTS,
+  describeBackupDay,
+  describeLeftAside,
+  describeRefusal,
+  describeReplacement,
+} from './my-data-words';
+import { Outcome, useOutcome } from './outcome';
+
+type ReadyBackup = Extract<BackupReading<Novena>, { readonly kind: 'ready' }>;
+
+type RestoreBackupProps = {
+  readonly hasReminders: boolean;
+  /** Appelé après une restauration réussie : réglages, rappels et neuvaines ne sont plus les mêmes. */
+  readonly onRestored: () => void;
+};
+
+/** « Restaurer une sauvegarde » : choisir un fichier, lire ce qu'il remplace, confirmer. Refusé, il ne change rien. */
+export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) {
+  const { reloadSettings } = useSettings();
+  const { sentence, show, forget, hold, showHeld } = useOutcome();
+  const [backup, setBackup] = useState<ReadyBackup | null>(null);
+  const [isAsking, setAsking] = useState(false);
+  const choose = async () => {
+    forget();
+    try {
+      const file = await backupPort.pick();
+      const reading = file === null ? null : await readPickedBackup(file, readNovenas);
+      if (reading?.kind === 'refused') show(describeRefusal(reading.reason));
+      if (reading?.kind === 'ready') {
+        setBackup(reading);
+        setAsking(true);
+      }
+    } catch (error) {
+      console.warn('Fichier non lu.', error);
+      show(DATA_TEXTS.notOpened);
+    }
+  };
+  const restore = ({ content }: ReadyBackup) => {
+    setAsking(false);
+    try {
+      restoreBackup(content, preferences.setAll);
+    } catch (error) {
+      console.warn('Restauration impossible.', error);
+      hold(DATA_TEXTS.notRestored);
+      return;
+    }
+    reloadSettings();
+    onRestored();
+    hold(DATA_TEXTS.restored);
+  };
+  return (
+    <View style={styles.line}>
+      <Button label={DATA_TEXTS.restore} onPress={choose} style={styles.button} />
+      <Outcome sentence={sentence} />
+      <BottomSheet
+        visible={isAsking}
+        title={DATA_TEXTS.restoreTitle}
+        variant="tall"
+        onClose={() => setAsking(false)}
+        onClosed={showHeld}
+      >
+        {backup !== null && (
+          <View style={styles.line}>
+            <BackupSummary backup={backup} hasReminders={hasReminders} />
+            <Button label={DATA_TEXTS.restoreAnswer} onPress={() => restore(backup)} style={styles.button} />
+          </View>
+        )}
+      </BottomSheet>
+    </View>
+  );
+}
+
+type BackupSummaryProps = { readonly backup: ReadyBackup; readonly hasReminders: boolean };
+
+/** Ce qu'il faut savoir avant de confirmer : le jour du fichier, ce qui se perd, ce qui n'a pas pu se lire. */
+function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
+  const { createdOn, content, leftAside } = backup;
+  const bringsReminders = content.reminders.reminders.length > 0;
+  const sentences = [
+    createdOn === null ? null : describeBackupDay(createdOn),
+    describeReplacement(hasReminders),
+    bringsReminders ? DATA_TEXTS.silentReminders : null,
+    describeLeftAside(leftAside),
+  ];
+  return sentences.map(
+    (sentence) =>
+      sentence !== null && (
+        <AppText key={sentence} type="ui">
+          {sentence}
+        </AppText>
+      ),
+  );
+}
+
+const styles = StyleSheet.create({
+  line: { gap: SPACE[3] },
+  button: { alignSelf: 'flex-start' },
+});

@@ -22,7 +22,7 @@ describe('réglages de l’écran', () => {
 
   it('écrivent les deux états de chaque interrupteur, par deux mots différents', () => {
     const switches = fields.filter((field) => field.kind === 'switch');
-    expect(switches).toHaveLength(6);
+    expect(switches).toHaveLength(7);
     for (const { key, onText, offText } of switches) {
       expect(typeof DEFAULT_SETTINGS[key], key).toBe('boolean');
       expect(onText, key).not.toBe('');
