@@ -166,7 +166,7 @@ Le rang de DO est un nombre (de 1 à 7), pas une classe. Le Code compare des cla
 que « saint de Ire classe devant un dimanche » (`hc` l. 1213-1230). Le moteur garde le nombre (`HourOffice.rank`). Un
 test confronte chaque soir de 2020-2050 au tableau CONC par classes (office, et mémoire de l'autre office). Un seul écart,
 le 1er juillet 2038, attribué à une décision ; un autre fait échouer. L'étude en comptait un second, le 24 juin 2038 : il
-est dans la mémoire **dite**, donc au lot L7.
+est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 
 ### 4.3 Conditions du soir
 
@@ -213,9 +213,10 @@ est dans la mémoire **dite**, donc au lot L7.
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6 codé, à relire :
-l'office de chaque heure de 2020-2050 est celui de DO (48 clés `hours.*` actives, 0 écart). Aucune heure n'est encore
-composée. Après L6 : L7.
+**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6 relu et corrigé :
+l'office de chaque heure de 2020-2050 est celui de DO. L7 codé, à relire : mémoires, semaine, couleur et Écriture de même
+(77 clés `hours.*` actives, 0 écart sous la politique de fidélité), et treize points de décision. Aucune heure n'est encore
+composée sur cette branche.
 
 ### 5.2 Contrat de chaque lot
 
@@ -258,21 +259,32 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   Relevé par L3 : DO réécrit parfois `$rule` avant de la lire, `readOfficeRule` non. Le samedi de la Vierge est déjà
   fait (`precedence.ts`) ; `sp` l. 351 n'a aucun cas en 2020-2050 ; reste le Petit Office (L16).
   Ce que L6 laisse, et ce qu'il a établi :
-  - **Types.** `HourOffice` gagne `title`, `commemorated` et `commemorationTitle` ; `commemorations` peut valoir `null`
-    (Laudes et Vêpres, jusqu'à L7) et `color` aussi. `title` n'a pas la ligne du commun : les mots cherchés y sont les
+  - **Types.** `HourOffice` gagne `title`, `commemorated` et `commemorationTitle` ; `commemorations` valait `null`
+    à Laudes et à Vêpres (rempli par L7) ; `color` peut valoir `null`. `title` n'a pas la ligne du commun : les mots cherchés y sont les
     mêmes, 11 323 soirs. `describeOfficeTextDay` (L4) peut donc recevoir l'office lui-même pour ses « détails ».
   - **Moment.** Le calendrier et l'occurrence reçoivent un `OfficeMoment` facultatif (`day-hour`, `second-vespers`,
     `eve`) ; absent, le calcul de Laudes et de la messe est celui de la phase 2.
   - **Place de L7.** `resolveConcurrence` rend les mémoires des deux jours avant tout filtre (`dayMemories`,
-    `nextDayMemories`). `week`, `season`, `color`, `concurrent` et `scriptureFile` sont remplis ; leurs clés ne sont pas
-    actives. `monthWeek` diffère de DO 322 soirs sur 11 323 : son `$monthday` est ce que laisse le dernier appel
-    d'`officestring`, parfois celui d'une mémoire. Une décision consultée seulement par la concurrence devra entrer dans
-    `listDayDecisions` (`hours-engine-side.ts`), qui ne lit que Laudes.
-- **L7.** Filtres et mémoires du soir, semaine, couleur, temps ; points de décision des neuf entrées de la concurrence
-  (section 9). Entre deux jours du temporal, « no commemoratio » se lit dans la règle du **lendemain** (`hc` l. 1149 ;
-  `docs/office.md`, 11.4). Entrée à créer, demandée par L5 : `holyWeekAntiphonAlleluia` (section 10, point 19). Tant
-  qu'elle manque, l'écart vaut aussi sous la politique de fidélité. Preuve : `concurrent`, `commemorations`, `week`,
-  `monthWeek` et `color` à 0 écart non classé ; chaque option testée sans base et avec ; impact mesuré.
+    `nextDayMemories`) ; L7 les filtre. `$monthday` de DO est ce que laisse le dernier appel d'`officestring`, parfois
+    celui d'une mémoire : reproduit par L7 (`eveningMonthWeek`, 322 soirs).
+- **L7.** **Fait le 25 décembre 2026**, reste à relire. Filtres et mémoires du soir, semaine, couleur, temps ; points de
+  décision des entrées de la concurrence (section 9). Entre deux jours du temporal, « no commemoratio » se lit dans la
+  règle du **lendemain** (`hc` l. 1149 ; `docs/office.md`, 11.4). Preuve : `concurrent`, `commemorations`, `week`,
+  `monthWeek`, `color` et `scripture` à 0 écart ; chaque option testée sans base et avec ; impact mesuré. Ce que L7
+  laisse, et ce qu'il a établi :
+  - **Pour L11.** `HourOffice.commemorations` est la liste **dite** : filtrée, triée, limitée. Ne pas la filtrer de nouveau
+    avec la [Rule] de l'office : sous `newYearsEveConcurrence` (`commemorate-day`), la mémoire passe outre « no
+    commemoratio ». Chaque mémoire porte son côté : `Ant 1` ou `Ant 3`, et sa [Rule] (`ruleLines`). Quatre-Temps de
+    septembre sous S. Matthieu, option `laudes-and-vespers` : leur antienne du soir est `[Ant 3]` de `Tempora/093-3` et
+    `093-5` (VAR n. 37).
+  - **Pour L10 et L13.** La semaine du mois est `HourOffice.monthWeek`. La lecture des textes (`src/office/texts/`)
+    recalcule encore celle de DO : sous `last-weeks-omitted`, titre et textes ne s'accordent pas.
+  - **Pour L16.** Le Petit Office ne consulte aucun de ces points : il n'a pas de mémoires. Son office du soir vient de
+    `computeHourOffice`.
+  - **Décisions des heures.** `DECISION_POINTS_OF_THE_HOURS` les nomme ; `liturgie:comparer` sans `--hours` ne les compte
+    pas. Un lot qui branche une décision des heures l'y ajoute, avec ses jours dans `hour-decision-days.test.ts`.
+    `listDayDecisions` lit Laudes, et de Vêpres les décisions des heures seules ; une décision consultée à une autre heure
+    seulement devra s'y ajouter.
 - **L8.** `composeHour(context): ComposedHour` : gabarit conditionné, étiquettes, `Omit`, `[Prelude]`, `[Special]`,
   `Capitulum Versum 2`, `Limit`, conclusion propre. Preuve : clé `script` des heures assemblées ; heures `[Special]`
   du triduum et du 2 novembre. Trois reprises laissées par la fusion de L3 à L5 :
@@ -492,12 +504,16 @@ Cas à garder en tests :
 
 ## 9. Décisions de rubriques
 
-Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
+Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
 
-- Huit ouvertes avant la phase. Sept touchent la concurrence ; L7 les confirme ou leur donne une seconde option, avec
-  les jours mesurés par l'étude (`concurrence.md`, section 9). `sameClassConcurrence` couvre le 1er juillet 2038.
-  `monthWeeksOctoberNovember` : L10 et L13.
-- Onze ouvertes au lot L1 ; lot de chacune : [office.md](../office.md), section 13.
+- Huit ouvertes avant la phase, établies au lot L7, avec leurs jours. À valider : `sameClassConcurrence`
+  (`preceding-day`, n. 105 ; 1er juillet 2038), et quatre où DO suit la règle : `lordsFeastReplacingSundayConcurrence`,
+  `allSoulsFirstVespers` (VAR n. 58), `immaculateConceptionVespers`, `monthWeeksOctoberNovember` (VAR n. 38 et 39 ; textes :
+  L10 et L13). Questions : `septemberEmberUnderMatthew`, `laurenceVigilSecondVespers`, `firstClassOctaveDaysConcurrence`.
+- Trois ouvertes au lot L7 : `secondClassFeastBeforeFirstClass` (point 23) et `holyWeekAntiphonAlleluia` (point 19), à
+  valider, sans aucun jour de 2020-2050 ; `eveningMonthWeek`, question.
+- Onze ouvertes au lot L1, toutes `pending` ; `newYearsEveConcurrence` et `concurrentUnderHighestRank` ont leur point de
+  décision depuis L7 ; lot de chacune : [office.md](../office.md), section 13.
 - `concurrentUnderHighestRank`, `january12Scripture`, `saintJamesEpistleBeginning` et `aprilRogationLitanies` ont une
   recommandation autre que `do`. Aucune n'est appliquée : la question reste ouverte jusqu'à la réponse du
   propriétaire.
@@ -517,7 +533,7 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
 3. **Psautier de Pie XII** (`Latin-Bea`). (a) Après la phase 5, recommandé : droits à établir ; (b) maintenant.
 4. **Tableau CONC** : relire la transcription à la main ([office.md](../office.md), 3.1).
 
-**Au registre** : les 19 entrées, avec leur recommandation.
+**Au registre** : les 22 entrées, avec leur recommandation.
 
 **Affichage** (aucun calcul n'en dépend)
 
@@ -547,8 +563,8 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
     en 2004, 2009, 2011, puis 2088). (a) Pas portées, recommandé : n. 192, à vérifier, veut qu'une antienne empêchée soit
     omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun jour de 2020-2050.
 
-**Rubriques relevées par les lots L2 à L5** (rien n'est tranché ; aucune n'a d'entrée au registre ; le moteur suit DO,
-sauf au point 19 ; numéros du Code à vérifier)
+**Rubriques relevées par les lots L2 à L6** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre depuis le
+lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
     (`Ordinarium/Completorium`). N. 147 : le « Pater », et l'examen à sa place quand Complies finissent la journée. (a)
@@ -558,10 +574,9 @@ sauf au point 19 ; numéros du Code à vérifier)
     n'est relevé pour ce cas. (a) Garder la mémoire et signaler le mot à DO, recommandé ; (b) l'ôter.
 19. **« Allelúja » d'une antienne en Semaine sainte**, des Ires Vêpres des Rameaux au Vendredi saint. N. 195 l'ôte « from
     Septuagesima to Holy Saturday » ; DO le garde, car son motif `Quad6-[0-5]` n'est jamais atteint (`webdia.pl`
-    l. 683-684). Le moteur l'**ôte** déjà, d'après n. 195 : seul écart voulu sur une règle, alors que la section 9 demande
-    de garder DO en attendant la réponse. (a) Ôté, recommandé ; (b) gardé, comme DO. Deux précisions à donner : le Samedi
+    l. 683-684). Le moteur l'**ôte**, d'après n. 195, sauf sous la politique de fidélité. (a) Ôté, recommandé ; (b) gardé, comme DO. Deux précisions à donner : le Samedi
     saint est-il compris ? Et les textes qui ne sont pas des antiennes ? DO suivi dans les deux cas. Aucun texte de ces
-    jours n'a ce mot : sans effet constaté. Entrée proposée au lot L7 : `holyWeekAntiphonAlleluia`, `provisional`, options
+    jours n'a ce mot : sans effet constaté. Entrée `holyWeekAntiphonAlleluia`, `provisional`, options
     `do` et `omitted`.
 20. **Antienne qui ouvre son psaume** (n. 198 : ses mots ne se redisent pas). DO ne la reprend jamais au *Magníficat*
     (`hs` l. 652), ni si une croix « + » ou une parenthèse coupe le verset, ni si le temps lui ôte son « Allelúja ».
@@ -575,8 +590,9 @@ sauf au point 19 ; numéros du Code à vérifier)
 23. **Fête de IIe classe, puis fête de Ire classe** (relevé par L6). Aucun soir de 2020-2050. Avant : 31 mai 1961 et
     1972, la Vierge Reine avant la Fête-Dieu, et 31 mai 2000, avant l'Ascension [exécuté dans DO] ; 11 mai 1983, 1988 et
     1994, SS. Philippe et Jacques avant l'Ascension (moteur seul). Le premier après 2050 : 31 mai 2051. Le tableau de la concurrence dit « Vêpres du suivant, rien du jour » (code
-    3) ; DO fait mémoire du jour, dont le rang passe 4,2 (`hc` l. 1276-1280). (a) Comme DO ; (b) comme le tableau,
-    recommandé, puisqu'il est explicite. Entrée à demander à L7.
+    3) ; DO annonce la mémoire du jour, dont le rang passe 4,2 (`hc` l. 1276-1280), sans la dire (`or` l. 259, 670-677 :
+    exécuté au lot L7). (a) Comme DO ; (b) comme le tableau, recommandé et appliqué, puisqu'il est explicite. Entrée
+    `secondClassFeastBeforeFirstClass`, `provisional`.
 
 Déjà au registre, rappelés par le lot L3 : les reports de l'Écriture (`StJamesRule=`, `sm` l. 905 ; `Initia cum
 Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJamesEpistleBeginning` ;
