@@ -14,7 +14,10 @@ export interface MarkupContext {
   /** Le même signe change de sens : `!!!` est la consécration à la messe, un titre omis à l'office. */
   readonly domain: 'missa' | 'horas';
   readonly parentheses: ParenthesesMeaning;
-  /** Section de la base (« Prefatio », « Oratio »…) : elle nomme les titres de préface et les mémoires. */
+  /**
+   * Section de la base (« Prefatio », « Oratio », « Lectio »…) : elle nomme les titres de préface, les mémoires, et à
+   * l'office l'ouvrage d'où vient une leçon.
+   */
   readonly section?: string;
 }
 

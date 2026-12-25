@@ -45,7 +45,8 @@ Contexte, que seul l'appelant connaît :
 | Reste de l'office | `horas` | celui que le moteur donne avec chaque texte (`HourTextPiece.parentheses`) |
 
 Se tromper de sens cache du texte prié : « (quod interpretátur Missus) », dit dans un Évangile, deviendrait
-une rubrique. `section` (« Prefatio », « Oratio »…) nomme les titres de préface et les mémoires.
+une rubrique. `section` (« Prefatio », « Oratio », « Lectio »…) nomme les titres de préface, les mémoires, et à
+l'office l'ouvrage d'où vient une leçon (« !Homilia 8 in Evangelia »).
 
 ## Signes de l'office
 
@@ -99,5 +100,5 @@ Dans l'app : `apps/mobile/src/screens/mass/mass-passages.ts` (une partie de la m
 
 ## Limites
 
-Office (phase 5) : marques de l'invitatoire (`=`, `^`), HTML de `Psalterium/Benedictions`, sources d'une
-leçon rendues comme rubriques. Le texte n'est pas perdu, mais ces signes se verraient.
+Office : les marques de l'invitatoire (`=`, `^`) et le HTML de `Psalterium/Benedictions` se verraient si on lisait la base
+seule. Le moteur les ôte ; `apps/mobile/test-content/screens/office/` le vérifie sur les huit heures.

@@ -131,6 +131,15 @@ describe('ce que le contexte change', () => {
     expect(parseOne(source, { ...PROPER, section: 'Lectio' }).kind).toBe('rubric');
   });
 
+  test('ouvrage d’où vient une leçon de Matines : une référence, à l’office seulement', () => {
+    const source = '!Homilia 8 in Evangelia';
+    for (const section of ['Lectio', 'Lectio7', 'Lectio 7']) {
+      expect(parseOne(source, { ...OFFICE, section })).toMatchObject({ kind: 'reference' });
+      expect(parseOne(source, { ...PROPER, section }).kind).toBe('rubric');
+    }
+    expect(parseOne(source, OFFICE).kind).toBe('rubric');
+  });
+
   test('ligne entière entre parenthèses : dite dans un propre, rubrique dans l’Ordo', () => {
     expect(describeShown(parseOne('(Jungit manus.)', PROPER))).toEqual(['text:(Jungit manus.)']);
     const rubric = parseOne('(Jungit manus.)', ORDO);

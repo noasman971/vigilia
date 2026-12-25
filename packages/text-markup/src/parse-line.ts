@@ -132,10 +132,15 @@ const isCommemoration = (text: string, section: string) =>
   /^(?:Oratio|Secreta|Postcommunio)/.test(section) &&
   /^(?:Commemoratio |Pro |In Anniversario |Extra Ecclesiam )/.test(text);
 
+/** Dans une leçon de Matines, une ligne « ! » dit d'où vient le texte : « Homilia 8 in Evangelia », « Isa 9:1-6 ». */
+const isInLesson = ({ domain, section = '' }: LineContext) =>
+  domain === 'horas' && /^Lectio ?\d*$/.test(section);
+
 /** Nature d'une ligne « ! ». DO les met toutes en rouge : une erreur ici ne change que le style. */
-function classifyBangLine(text: string, { isFirst, section = '' }: LineContext): BlockKind {
+function classifyBangLine(text: string, context: LineContext): BlockKind {
+  const { isFirst, section = '' } = context;
   if (CHOIR.test(text)) return 'choir';
-  if (isScriptureReference(text)) return 'reference';
+  if (isInLesson(context) || isScriptureReference(text)) return 'reference';
   if (isFirst && section.startsWith('Prefatio')) return 'prefaceTitle';
   if (isLabel(text)) return 'label';
   return isCommemoration(text, section) ? 'commemoration' : 'rubric';
