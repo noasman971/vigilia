@@ -43,6 +43,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
 - [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
       sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
+- [ ] Carnet de confession : formalités du chiffrement (Apple, Google, ANSSI) réglées par le propriétaire, et essais E1 à
+      E12 et I1 à I5 passés ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 10 et 11).
 - [ ] Formulaires de confidentialité des stores remplis selon le comportement réel de l'app. **À vérifier** :
       noms et contenu actuels de ces formulaires chez Apple et Google.
 - [ ] Dons : lien HelloAsso ouvert dans le navigateur, sans contrepartie. Aucune promesse de réduction
