@@ -24,7 +24,7 @@ const provideCanticle: MinorHourProvider = (context) => {
   };
 };
 
-/** Prière qui finit l'heure, après l'antienne de la Sainte Vierge (`sp` l. 340). */
+/** Prière qui finit l'heure, après l'antienne de la Sainte Vierge (`sp` l. 339). */
 const FINAL_BLESSING_CALL = '&Divinum_auxilium';
 
 /** Antienne appelée par son nom, comme DO : « $ant Regina caeli ». `composeHour` développe l'appel. */

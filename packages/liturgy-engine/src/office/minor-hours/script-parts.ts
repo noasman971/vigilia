@@ -1,4 +1,4 @@
-// Lignes d'une psalmodie, d'après horas/specials/psalmi.pl (`antetpsalm` l. 664-707) de Divinum Officium (licence MIT,
+// Lignes d'une psalmodie, d'après horas/specials/psalmi.pl (`antetpsalm` l. 666-710) de Divinum Officium (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Script d'une partie de l'heure : les lignes que Divinum Officium aurait avant de les développer, avec leurs appels
