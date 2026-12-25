@@ -1,14 +1,27 @@
 // Chapelet, avec la vraie base : la série, le pas, la place gardée, la fin, et ce que dit le lecteur d'écran.
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { AccessibilityInfo, ScrollView, Vibration } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet, Vibration } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
 let mockWindow = PHONE;
-jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
+const mockTurned = new Set<() => void>();
+jest.mock('../src/layout/use-safe-window', () => {
+  const { useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
+  const listen = (turned: () => void) => {
+    mockTurned.add(turned);
+    return () => mockTurned.delete(turned);
+  };
+  return { useSafeWindow: () => useSyncExternalStore(listen, () => mockWindow) };
+});
+/** Tourne le téléphone, l'écran restant ouvert. */
+async function turnTo(size: WindowSize) {
+  mockWindow = size;
+  await act(async () => mockTurned.forEach((turned) => turned()));
+}
 let mockIsMotionReduced = false;
 jest.mock('../src/accessibility/use-reduced-motion-setting', () => ({
   useReducedMotionSetting: () => mockIsMotionReduced,
@@ -285,6 +298,27 @@ it.each<[string, WindowSize, boolean]>([
     expect(screen.getByRole('button', { name })).toBeOnTheScreen();
   }
   expect(screen.getByRole('button', { name: 'Aa, réglages de lecture' })).toBeOnTheScreen();
+});
+
+it('couché, le texte masqué : la prière et le compte tiennent sur une ligne', async () => {
+  createSettingsSession(preferences).update({ showRosaryText: false });
+  await openAtStep(4);
+  const readDirection = () =>
+    StyleSheet.flatten(screen.getByText('4', { includeHiddenElements: true }).parent!.props.style)
+      .flexDirection;
+  expect(readDirection()).toBe('column');
+  await turnTo({ width: 844, height: 390, fontScale: 1 });
+  expect(readDirection()).toBe('row');
+});
+
+it('à 200 %, tourner le téléphone refait la barre : « Précédent » ne garde pas le nom de « Mystères »', async () => {
+  mockWindow = { width: 411, height: 860, fontScale: 2 };
+  await openAtStep(4);
+  // Debout, « Mystères » ouvre la première rangée ; couché, c'est « Précédent ».
+  const mysteries = screen.getByRole('button', { name: 'Mystères et réglages du chapelet' });
+  await turnTo({ width: 860, height: 411, fontScale: 2 });
+  expect(mysteries).not.toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Précédent' })).toBeOnTheScreen();
 });
 
 it('le tour suit la place mesurée à l’écran, pas la largeur annoncée', async () => {

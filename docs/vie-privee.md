@@ -54,18 +54,22 @@ aussi les rappels confiés au téléphone.
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
 texte d'une prière ; pas de pastille.
 
-**Sauvegarde.** Un fichier JSON créé par la personne, et envoyé où elle veut par la feuille de partage du téléphone.
+**Sauvegarde.** Un fichier JSON créé par la personne. Sur Android, l'app l'écrit dans le dossier choisi, ou l'envoie à une autre
+app ; sur iOS, il part par la feuille de partage.
+- Android laisse à l'app l'accès au dossier choisi, à ce qu'il contient et contiendra (vu sur l'émulateur). L'app n'y écrit que ses
+  sauvegardes et n'y lit rien d'autre. `expo-file-system` ne sait pas rendre cet accès : il se retire dans les réglages d'Android
+  (l'app, « Stockage et cache »).
 - Dedans : réglages, noms du pape et de l'évêque, rappels, neuvaines. Dehors : la place dans la messe, dans l'office et dans le chapelet.
   Le carnet de confession (phase 8) n'y sera pas par défaut.
 - Il n'est **pas chiffré**. L'app le dit avant de le créer. L'envoyer dans un nuage ou par courriel, c'est le confier à ce
   service.
-- L'app garde une copie du fichier dans son cache, le temps que l'app choisie le lise. Elle l'ôte à son ouverture suivante, à
-  la sauvegarde suivante, et par « Effacer mes données ». Si la création échoue, elle l'ôte aussitôt. Un fichier déjà envoyé
-  ailleurs, elle ne peut pas l'effacer : elle le dit.
+- Envoyé, le fichier laisse une copie dans le cache, le temps que l'app choisie le lise. Elle s'ôte à l'ouverture suivante, à
+  l'envoi suivant, et par « Effacer mes données ». Si l'envoi échoue, elle s'ôte aussitôt. L'app n'efface pas un
+  fichier gardé dans un dossier ou envoyé ailleurs : elle le dit.
 - Restaurer remplace les données, après confirmation. Un fichier refusé ne change rien.
 - L'app ne lit que le fichier que la personne choisit. iOS en fait une copie pour l'app : elle s'efface après lecture. Android
   laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des
-  deux (vérifié dans le code, **pas essayé sur un téléphone**).
+  deux (vérifié dans le code ; droit gardé, vu sur l'émulateur).
 
 **Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
 `RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins

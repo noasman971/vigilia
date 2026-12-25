@@ -14,7 +14,8 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
 - Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
   règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
-- Jamais essayés : écrans des dévotions sur un émulateur, force des vibrations, feuille de partage, choix d'un fichier.
+- Essayé sur l'émulateur Android (Expo Go) : garder une sauvegarde dans un dossier, effacer, restaurer. Jamais : vrai téléphone, force des vibrations,
+  iOS.
 - Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
 
 **Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
@@ -38,8 +39,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; comparé à DO hors de 2020-2050 aussi
   (section 10.3). Huit heures et L15 relus sous deux angles et corrigés (même jour), aucun texte changé : textes manquants dits
   absents (10.1), usages de DO contre le Code sous leur règle (`isDoOnly`), points 33 à 35.
-- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu et corrigé, Complies essayées sur l'émulateur Android
-  seulement. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), **à relire, pas encore vues à
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu, essayé sur l'émulateur Android et corrigé. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), **à relire, pas encore vues à
   l'écran** : Matines rangées par nocturne, « Heure suivante », premières ou secondes Vêpres dites à la tête. À valider par le
   propriétaire : noms français des parties (`hour-part-names.ts`), table de l'heure du moment
   (`docs/parcours-utilisateur.md`, « Office »). Signes affichés : `docs/office.md`, 4.6.
@@ -765,7 +765,15 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
   build iOS (`docs/publication.md`).
 - Langue latine non déclarée à TalkBack (ADR 0009).
-- App : adresse reçue au démarrage perdue une fois (émulateur, 25 décembre 2026) ; non reproduit, cause inconnue, elle arrive sous Jest.
+- App, Expo Go 58.0.6 seulement : un paragraphe qui remplit sa ligne au point près peut prendre une ligne de plus que sa case, et
+  chevaucher le suivant. À 411 dp et au corps 20, les trois « Dómine, non sum dignus » de chaque messe. Mesuré : 34 paragraphes sur
+  19 746, en 18 réglages. Le code de React Native 0.88.2 le corrige (**lu**, pas essayé dans une app compilée) : aucun contournement.
+  Un Expo Go plus récent ou un build : à télécharger avec l'accord du propriétaire.
+- App : chapelet redressé (écran couché, puis debout), la mise en page couchée reste 0,3 à 0,6 s dans la fenêtre debout, puis tout est
+  juste (émulateur, Expo Go, mode développement ; app compilée pas essayée). Pas de petit remède trouvé.
+- App : un lien touché dans la première seconde du démarrage se perd encore, React Native le jette avant que l'app n'existe
+  (« onNewIntent while context is not ready », émulateur, Expo Go). Ensuite, `navigation/early-address.ts` le garde. App
+  installée : pas essayée.
 - « N. » reste dans quelques oraisons du commun (mémoire de S. Marc le 7 octobre, secrète du 18 août ; 27 jours chacune en
   2020-2050) : le fichier de messe de DO n'a pas de `[Name]`, et DO rend « N. » aussi. L'office a le nom, à d'autres cas.
 - Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés

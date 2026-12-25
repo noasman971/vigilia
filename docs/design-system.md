@@ -82,14 +82,15 @@ messe : rien n'est redessiné.
 - **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
   « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
 - **Cantique de l'Évangile** : la partie porte son nom français (« Cantique de Siméon ») et son étiquette latine ; le cantique,
-  après l'antienne, son seul titre latin. Le même nom français ne paraît pas deux fois. Un autre cantique garde aussi son
-  seul titre latin : l'app n'a pas de nom français pour lui.
+  après l'antienne, son seul titre latin : deux fois le même nom, à quelques lignes, n'apprenait rien. Le Vendredi saint, aucune
+  partie ne le nomme : il porte les deux. Un autre cantique garde aussi son seul titre latin : l'app n'a pas de nom français pour lui.
 - **Matines** : chaque nocturne est une partie ; ses psaumes et ses leçons sont des étapes, un cran plus bas dans la feuille des
   parties. Une leçon porte « Leçon 4 », l'étiquette latine dessous ; sa référence biblique ou l'ouvrage d'où elle vient, en
   petit, comme la référence d'une lecture de la messe.
 - **Flèches** : de partie en partie, puis d'étape en étape (psaume, leçon), dans l'ordre de la feuille des parties. Une étape
   commence à ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon. La première leçon d'un nocturne, au
-  verset qui suit les psaumes, avant le « Pater » et l'absolution : aucune flèche ne les saute.
+  verset qui suit les psaumes, avant le « Pater » et l'absolution : aucune flèche ne les saute. Elles se nomment « Passage
+  précédent » et « Passage suivant ».
 - **Fin de page** : « Heure suivante : Laudes », le bouton courant de l'app, centré.
 - **Aujourd'hui** : l'heure du moment et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
 
@@ -114,6 +115,8 @@ messe : rien n'est redessiné.
 | Écran couché | Même app, dans la largeur que laissent l'encoche et les boutons. Pendant la messe, la rangée de lecture et les onglets partagent une ligne ; sur deux lignes si un nom ne tient plus |
 | Téléphone tourné | La ligne lue reste à sa place, sans glisser d'un tour à l'autre |
 | Texte court | Dans une rangée, il prend la place libre, jamais une case à sa mesure : Android 15 peut y couper « Répons / bref » (`src/ui/app-text.tsx`) |
+| Chiffres | Elzéviriens dans une phrase, alignés dans un compte, et toujours autour de « 1ᵉʳ » et de « 1ʳᵉ », qui se liraient « Iᵉʳ » |
+| Lien | Un trait sous le mot : celui de sa case, qu'un changement de thème ne fait pas perdre |
 | Grand titre | Il rapetisse si son mot le plus long dépasse la colonne ; un mot n'est jamais coupé |
 | Langue | `la` déclaré sur le latin. Sans effet avec TalkBack : React Native ne le transmet pas à Android |
 

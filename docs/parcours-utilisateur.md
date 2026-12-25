@@ -231,7 +231,7 @@ sont à valider.
 | Commencer une neuvaine | Prières, « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 4 |
 | Dire la prière de la neuvaine en cours | Onglet Prières, première ligne | 2 |
 | Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
-| Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis la feuille de partage du téléphone |
+| Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis le choix d'un dossier (Android) ou la feuille de partage (iOS) |
 | Reprendre ses réglages sur un autre téléphone | Réglages, « Restaurer une sauvegarde », le fichier, « Oui, restaurer » | 4 |
 | Tout effacer | Réglages, « Effacer mes données », « Oui, tout effacer » | 3 |
 
@@ -280,9 +280,11 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
 | Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
 | File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
-| Avant l'envoi d'une sauvegarde | Ce que le fichier contient, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
-| Après l'envoi | Rien : le téléphone ne dit pas à l'app si le fichier a été gardé |
-| Sauvegarde que le téléphone n'a pas pu écrire | « La sauvegarde n'a pas pu être créée. Libérez un peu de place, puis réessayez. » |
+| Avant de créer une sauvegarde | Ce que le fichier contient, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
+| Sauvegarde écrite dans le dossier choisi (Android) | « Votre sauvegarde est dans le dossier que vous avez choisi. » Rien si la personne renonce au dossier |
+| Dossier qui refuse le fichier | « La sauvegarde n'a pas pu être écrite dans ce dossier. Choisissez-en un autre, ou libérez un peu de place. » |
+| Après l'envoi à une autre app | Rien : le téléphone ne dit pas à l'app si le fichier a été gardé |
+| Sauvegarde qui n'a pas pu être envoyée | « La sauvegarde n'a pas pu être créée. Libérez un peu de place, puis réessayez. » |
 | Avant de restaurer | Le jour du fichier, ce qu'il remplace et qui sera perdu, ce que l'app n'a pas su y lire |
 | Fichier qui n'est pas une sauvegarde, ou trop grand | « Ce fichier n'est pas une sauvegarde de Vigilia. Rien n'a changé. » |
 | Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. Rien n'a changé. » |

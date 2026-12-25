@@ -106,6 +106,8 @@ export function useReadingScroll({ onMark, onDrag, onRest, onReturnRange }: Read
   const onScroll = useAnimatedScrollHandler({
     onBeginDrag: () => {
       scheduleOnRN(onDrag);
+      // Au bord de la page, un geste ne la fait pas défiler : aucun autre événement ne redonnerait la ligne lue.
+      watchRest();
     },
     onScroll: (event) => {
       const { y } = event.contentOffset;

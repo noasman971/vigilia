@@ -3,6 +3,8 @@
 //   jest.mock('../src/reading/use-reading-scroll', () => jest.requireActual('./support/reading-page').scrollModule);
 import { act, fireEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import * as Reanimated from 'react-native-reanimated';
+import type { ScrollHandler } from 'react-native-reanimated';
 import type { ContentRuler } from '../../src/reading/content-ruler';
 
 type ScrollModule = typeof import('../../src/reading/use-reading-scroll');
@@ -10,6 +12,8 @@ type ScrollEvents = Parameters<ScrollModule['useReadingScroll']>[0];
 
 /** Hauteur de l'écran, en dp. */
 export const VIEWPORT_HEIGHT = 800;
+/** Un geste qui ne fait pas défiler : la page n'en lit que le début. */
+const NO_EVENT = {} as Parameters<ScrollHandler>[0];
 const NOTHING: ScrollEvents = {
   ...{ onMark: () => undefined, onDrag: () => undefined, onRest: () => undefined },
   onReturnRange: () => undefined,
@@ -25,6 +29,8 @@ export const page = {
   /** Défilement vu à l'écran ; un `goTo` de la page le change. */
   scrollY: 0,
   events: NOTHING,
+  /** Début d'un geste, tel que la page l'a branché sur la vue : sous Jest, Reanimated ne le branche pas. */
+  beginDrag: (): void => undefined,
 };
 
 export function resetPage() {
@@ -48,7 +54,11 @@ export const rulerModule = {
 export const scrollModule: ScrollModule = {
   useReadingScroll: (events) => {
     const actual = jest.requireActual<ScrollModule>('../../src/reading/use-reading-scroll');
+    const wiring = jest.spyOn(Reanimated, 'useAnimatedScrollHandler');
     const scroll = actual.useReadingScroll(events);
+    const [handlers] = wiring.mock.calls.at(-1) ?? [];
+    wiring.mockRestore();
+    if (typeof handlers === 'object') page.beginDrag = () => handlers.onBeginDrag?.(NO_EVENT, {});
     page.events = events;
     return {
       ...scroll,
@@ -59,6 +69,12 @@ export const scrollModule: ScrollModule = {
     };
   },
 };
+
+/** Le doigt tire une page déjà à son bord : elle ne bouge pas, et rien d'autre que le geste ne s'annonce. */
+export async function dragWithoutScroll() {
+  await act(async () => page.beginDrag());
+  await act(async () => void jest.advanceTimersByTime(1000));
+}
 
 /** Dit à la page sa hauteur, comme le téléphone à chaque mise en page. */
 export async function layOut(height = VIEWPORT_HEIGHT) {

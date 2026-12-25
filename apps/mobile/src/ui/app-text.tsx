@@ -2,7 +2,7 @@ import { Children, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, type HostInstance, type TextProps } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { FONT, resolveTypeSize, TITLE_TRACKING, type FontFamily, type TypeName } from '../theme/typography';
-import { protectFrenchSpacing, raiseOrdinals } from './french-spacing';
+import { protectFrenchSpacing, raiseOrdinals, writesFirst } from './french-spacing';
 
 /** Encre d'un texte ; jamais la seule marque d'un sens. */
 export type TextTone = 'ink' | 'inkSoft' | 'rubric';
@@ -20,7 +20,7 @@ const DEFAULT_FAMILY: Readonly<Record<TypeName, FontFamily>> = {
 };
 
 const TITLES: ReadonlySet<TypeName> = new Set(['block', 'part', 'mass', 'day']);
-/** Interligne trop serré pour leurs lettres : les titres, et le grand compte du chapelet. */
+/** Interligne trop serré pour leurs lettres : les titres, et le grand compte du chapelet. L'appelant en serre d'autres. */
 const TIGHT_TYPES: ReadonlySet<TypeName> = new Set([...TITLES, 'count']);
 
 export type AppTextProps = Omit<
@@ -35,7 +35,7 @@ export type AppTextProps = Omit<
   readonly language?: 'fr' | 'la';
   /** Vrai : un titre, où le lecteur d'écran s'arrête. */
   readonly heading?: boolean;
-  /** Chiffres elzéviriens dans une phrase, alignés dans un compte ou un réglage. */
+  /** Chiffres elzéviriens dans une phrase, alignés dans un compte ou un réglage, et toujours autour de « 1ᵉʳ ». */
   readonly numerals?: 'oldstyle' | 'lining';
 };
 
@@ -48,8 +48,9 @@ export type AppTextProps = Omit<
  * Android coupe d'après leur encre, qui dépasse d'une fraction de point (« Répons / bref »). React Native le corrige,
  * mais pas dans l'Expo Go 58.0.6.
  *
- * Un titre est une vue neuve à chaque thème (`key`). Repeint à sa place, sans changer de taille, un texte se coupe à sa
- * boîte malgré `overflow` : le bas des « g » et des « ç » manquait. Même cause, et même remède, dans `prayer-text/`.
+ * Un titre, ou un texte dont l'appelant donne l'interligne, est une vue neuve quand le thème ou ses mots changent
+ * (`key`). Repeint à sa place, sans changer de taille, un texte se coupe à sa boîte malgré `overflow` : le bas des
+ * « g », des « ç » et du « J » de « Janvier » manquait. Même cause, et même remède, dans `prayer-text/`.
  */
 export function AppText({
   type,
@@ -67,9 +68,11 @@ export function AppText({
   const tracking = TITLE_TRACKING[type];
   const hasOrdinals = language === 'fr' && family.startsWith('EBGaramond') && typeof children === 'string';
   const words = hasOrdinals ? raiseOrdinals(children) : children;
+  const figures = typeof words === 'string' && writesFirst(words) ? 'lining' : numerals;
+  const isTight = TIGHT_TYPES.has(type) || StyleSheet.flatten(style)?.lineHeight !== undefined;
   return (
     <Text
-      key={TIGHT_TYPES.has(type) ? themeName : undefined}
+      key={isTight ? `${themeName} ${typeof words === 'string' ? words : ''}` : undefined}
       textBreakStrategy={TITLES.has(type) ? 'balanced' : 'highQuality'}
       {...(heading ? { accessible: true, accessibilityRole: 'header' } : {})}
       // Un lecteur d'écran lit mal l'exposant : il garde « 1er ».
@@ -81,7 +84,7 @@ export function AppText({
         styles.text,
         { color: colors[tone], fontFamily: family, fontSize, lineHeight },
         tracking !== undefined && { letterSpacing: tracking * fontSize },
-        numerals !== undefined && { fontVariant: [numerals === 'lining' ? 'lining-nums' : 'oldstyle-nums'] },
+        figures !== undefined && { fontVariant: [figures === 'lining' ? 'lining-nums' : 'oldstyle-nums'] },
         style,
       ]}
     >

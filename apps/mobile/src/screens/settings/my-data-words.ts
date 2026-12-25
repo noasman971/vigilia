@@ -5,6 +5,10 @@ import { formatLongDate } from '../../ui/liturgical-words.ts';
 export const DATA_TEXTS = {
   local: 'Tout reste sur ce téléphone.',
   create: 'Créer une sauvegarde',
+  send: 'Envoyer la sauvegarde à une autre app',
+  saved: 'Votre sauvegarde est dans le dossier que vous avez choisi.',
+  notSaved:
+    'La sauvegarde n’a pas pu être écrite dans ce dossier. Choisissez-en un autre, ou libérez un peu de place.',
   notCreated: 'La sauvegarde n’a pas pu être créée. Libérez un peu de place, puis réessayez.',
   restore: 'Restaurer une sauvegarde',
   restoreTitle: 'Restaurer cette sauvegarde ?',

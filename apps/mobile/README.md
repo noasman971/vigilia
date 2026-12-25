@@ -93,11 +93,11 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
-| `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers et la feuille de partage |
+| `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers, le dossier choisi et la feuille de partage |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`), lien touché pendant le démarrage (`early-address.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
@@ -133,14 +133,19 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
   fois. Un dessin qui suit un cadre prend sa place par `onLayout` (tour du chapelet).
 - **Un arrêt de la page ne vient pas toujours du lecteur** (`reading/page-rest.ts`). Téléphone tourné, la page est recoupée et
   bouge toute seule. La ligne tenue ne se relève que si le lecteur a bougé ; sinon elle se remet à sa place. Le défilement se
-  mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement.
+  mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement. Un geste au bout de la page ne la fait pas
+  défiler : son début demande déjà un arrêt.
 - **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
   d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
   (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
+  Un paragraphe qui remplit sa ligne au point près peut donc chevaucher le suivant dans Expo Go : trop rare pour un
+  contournement (dette connue de `CLAUDE.md`).
 - **La hauteur d'une feuille est en dp, jamais en « % »** (`ui/bottom-sheet.tsx`). Android ouvre la fenêtre sans la place des
   barres, puis l'agrandit ; un pourcentage ne se recalcule qu'au premier changement du contenu, sous le doigt.
-- **Un titre serré est une vue neuve à chaque thème** (`key`, dans `ui/app-text.tsx` et `prayer-text/`). Repeint à sa place, un
-  texte se coupe à sa boîte malgré `overflow: 'visible'`. Le titre d'une feuille, réécrit quand son contenu change, a une marge
+- **Un texte serré est une vue neuve quand le thème ou ses mots changent** (`key`, dans `ui/app-text.tsx` ; dans `prayer-text/`,
+  le thème seul, car la page est refaite avec l'heure ou la messe). Serré : un titre, ou un texte dont l'appelant donne
+  l'interligne. Repeint à sa place, un texte se coupe à sa boîte malgré `overflow: 'visible'`, et perd son soulignement : le
+  trait d'un lien est donc celui de sa case (`ui/button.tsx`). Le titre d'une feuille, réécrit quand son contenu change, a une marge
   intérieure reprise à l'extérieur (`ui/bottom-sheet.tsx`) : le remède à donner à un autre titre qui se couperait. Vu dans
   l'Expo Go 58.0.6 ; React Native 0.88.2 le corrige (lu dans son code ; **supposé** pour un vrai build).
 - **Pas de `top: '50%'` dans une ligne qui a une marge intérieure** : Yoga compte sans elle. Centrer dans une vue qui prend

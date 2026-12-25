@@ -7,6 +7,7 @@ import { backupPort } from '../backup/backup-port';
 import { cleanUpAtLaunch } from '../backup/clean-up-at-launch';
 import { ContentProvider, useContentState } from '../content/content-context';
 import { todayInPhoneTimeZone } from '../liturgy/day-view';
+import { replayEarlyAddress } from '../navigation/early-address';
 import { describeNavigationTheme } from '../navigation/navigation-theme';
 import { SettingsProvider, useSettings } from '../preferences/settings-context';
 import { preferences } from '../preferences/store';
@@ -72,6 +73,7 @@ function AppFrame() {
 /** Pile des écrans, sans en-tête : chacun porte son titre et son « Retour » en bas. */
 function Screens() {
   const { colors, duration } = useAppTheme();
+  useEffect(() => replayEarlyAddress(), []);
   return (
     <Stack
       screenOptions={{

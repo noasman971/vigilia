@@ -544,7 +544,7 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   celle qui n'a que des rubriques, quand la personne les masque.
 - **Cantique de l'Évangile** : la partie porte son nom français (« Cantique de Siméon ») et l'étiquette de la base ; le cantique,
   après l'antienne, son seul titre latin (« Canticum Simeonis »). Le nom français ne paraît donc pas deux fois, et rien
-  n'est ôté de la base. Un autre cantique garde son seul titre latin.
+  n'est ôté de la base. Le Vendredi saint, aucune partie ne le nomme : il porte les deux. Un autre cantique garde son seul titre latin.
 - **Noms des parties** : des mots français de l'app, tous à valider par le propriétaire (`hour-part-names.ts`), l'étiquette
   latine de la base dessous. La base n'en donne pas au répons bref, au verset, aux mémoires, au début de Complies ni aux
   textes d'un seul tenant (triduum, 2 novembre).

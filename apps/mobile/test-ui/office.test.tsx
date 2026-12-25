@@ -1,5 +1,5 @@
 // Écran d'une heure de l'office, avec la vraie base : la tête, les huit heures, les feuilles, la reprise, minuit.
-import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
@@ -202,6 +202,11 @@ describe('jours', () => {
     const part = screen.getByRole('header', { name: /^Cantique de Siméon, Canticum/ });
     expect(within(part).getByText(/Nunc dimittis/, { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Canticum Simeonis' })).toBeOnTheScreen();
+    await cleanup();
+    // Le Vendredi saint, aucune partie ne le nomme : il porte les deux noms.
+    await openApp('/office?date=2026-04-03&heure=complies');
+    const named = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
+    expect(within(named).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });
 
@@ -226,7 +231,8 @@ it('changer de thème pendant la lecture refait les titres : repeints à leur pl
     ['Complies', 'Psaumes', 'Psaume 33 (2–11)'].map((title) =>
       screen.getAllByText(title, { includeHiddenElements: true }).at(0),
     );
-  const before = readTitles();
+  // « Parties », dans la rangée de lecture, a un interligne serré lui aussi.
+  const before = [...readTitles(), within(getParts()).getByText('Parties')];
   await press('Aa, réglages de lecture');
   await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
   for (const title of before) expect(title).not.toBeOnTheScreen();
