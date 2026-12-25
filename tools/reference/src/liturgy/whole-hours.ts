@@ -22,7 +22,7 @@ import type { HoursOracle } from './hours-outputs.ts';
 import { formatHourSection } from './hours-script.ts';
 
 /** Heures dont chaque partie est écrite. Un lot qui finit une heure l'ajoute ici. */
-export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Completorium'];
+export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Tertia', 'Sexta', 'Nona', 'Completorium'];
 
 /** Résultat d'une section : `not-assembled`, ou le statut d'une unité comparée. */
 export type SectionStatus = ReturnType<typeof compareHourValues> | 'not-assembled';
@@ -193,14 +193,16 @@ export function createWholeHoursComparison(
  * @param oracle Oracle des heures, déjà contrôlé.
  * @param range Plage de mois.
  * @param base Base publique.
+ * @param names Heures à comparer ; les autres sont passées.
  * @throws Error en français si un mois manque ou a changé.
  */
 export function runWholeHoursComparison(
   oracle: HoursOracle,
   range: MonthRange,
   base: OfficeBase,
+  names: readonly OracleHourName[] = ASSEMBLED_HOURS,
 ): WholeHoursComparison {
-  const comparison = createWholeHoursComparison(base);
+  const comparison = createWholeHoursComparison(base, names);
   for (const month of listMonths(range)) {
     for (const hour of oracle.readMonth(month)) comparison.add(hour);
   }
