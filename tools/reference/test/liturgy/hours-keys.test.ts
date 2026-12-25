@@ -128,6 +128,16 @@ describe('valeurs', () => {
     expect(read('hours.matins.teDeum', createHour({ hour: 'Matutinum' }))).toBeNull();
   });
 
+  test('appel de psaume : les espaces que le tableau du psautier y laisse ne comptent pas', () => {
+    const lines = 'Ant. Ficta.\n&psalm(- 26,7,14)\n&psalm( 27)\n&psalm(28) &psalm( 29)';
+    const expected = 'Ant. Ficta.\n&psalm(-26,7,14)\n&psalm(27)\n&psalm(28) &psalm( 29)\n';
+    const [section] = createHour().sections;
+    const content = createHourContent({ psalmody: lines });
+    const hour = createHour({ content, sections: [{ ...section!, script: lines }] });
+    expect(read('hours.lauds.psalmody', hour)).toBe(expected);
+    expect(read('hours.lauds.script', hour)).toEqual([`#Pars ficta\n${expected}`]);
+  });
+
   test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché', () => {
     const [section] = createHour().sections;
     const hour = createHour({

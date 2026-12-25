@@ -47,12 +47,21 @@ const LAUDS_AND_VESPERS = ['lauds', 'vespers'] as const;
 const EVENING_HOURS = ['vespers', 'compline'] as const;
 
 /**
- * Texte d'une clé dans la forme comparée, pour les deux côtés : `normalizeLiturgyText` ; un texte vide ou fait de
+ * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête d'un appel de psaume ôtées. Le tableau du
+ * psautier en a (« 26(1-6), 26(7-14), 27 »), et DO les garde : « &psalm(- 26,7,14) », « &psalm( 27) ». Le psaume est le
+ * même.
+ */
+function normalizeScriptLines(text: string): string {
+  return normalizeLiturgyText(text).replace(/^&psalm\((-?) +/gmu, '&psalm($1');
+}
+
+/**
+ * Texte d'une clé dans la forme comparée, pour les deux côtés : `normalizeScriptLines` ; un texte vide ou fait de
  * lignes vides vaut `null`.
  * @param text Texte d'avant l'affichage, ou `null`.
  */
 export function normalizeHourText(text: string | null): string | null {
-  const normalized = text === null ? '' : normalizeLiturgyText(text);
+  const normalized = text === null ? '' : normalizeScriptLines(text);
   return normalized === '' ? null : normalized;
 }
 
@@ -111,7 +120,7 @@ function readCommemorationIds({ commemorations, state }: OracleHour): Comparable
 
 /** Heure entière avant l'affichage : étiquette, puis lignes, section après section. */
 function readScript({ sections }: OracleHour): ComparableValue {
-  return sections.map(({ label, script }) => normalizeLiturgyText(`#${label}\n${script ?? ''}`));
+  return sections.map(({ label, script }) => normalizeScriptLines(`#${label}\n${script ?? ''}`));
 }
 
 /** Heure entière telle que Divinum Officium l'affiche, balises HTML ôtées. */

@@ -1,0 +1,126 @@
+// Script des petites heures : les lignes que DO aurait avant de les développer, par heure et par titre du gabarit.
+import { describe, expect, test } from 'vitest';
+import { MINOR_HOURS_PROVIDERS, buildChapterParts } from '../../../src/office/minor-hours/providers.ts';
+import {
+  buildPsalmodyScript,
+  createScriptText,
+  formatPsalmCall,
+  type ScriptItem,
+  type ScriptSection,
+} from '../../../src/office/minor-hours/script-parts.ts';
+import type { PsalmAntiphon } from '../../../src/office/office-types.ts';
+import { createTestMinorHour } from '../../support/minor-hours.ts';
+import { officeSections } from '../../support/office-texts.ts';
+
+const readItems = (items: readonly ScriptItem[]) =>
+  items.map((item) => (item.kind === 'absence' ? `<${item.section}>` : item.text));
+
+/** Parties d'une section, et leurs lignes. */
+const readSection = ({ parts }: ScriptSection) =>
+  parts.map(({ key, blocks }) => [key, ...blocks.flatMap(({ items }) => readItems(items))]);
+
+const wholePsalm = (number: number) => ({ number, from: null, to: null });
+const say = (text: string): PsalmAntiphon => ({ kind: 'said', text, sources: [] });
+
+describe('psalmodie', () => {
+  test('appel d’un psaume : versets, lettres, « - » devant un psaume que suit un autre', () => {
+    const verses = { number: 144, from: { verse: 13, letter: 'b' }, to: { verse: 21, letter: null } };
+    expect(formatPsalmCall(wholePsalm(4), true)).toBe('&psalm(4)');
+    expect(formatPsalmCall(wholePsalm(4), false)).toBe('&psalm(-4)');
+    expect(formatPsalmCall(verses, false)).toBe("&psalm(-144,'13b',21)");
+  });
+
+  test('antienne, psaumes, puis antienne sans l’astérisque de l’intonation', () => {
+    const assignment = {
+      antiphon: say('Ficta * una * duae.'),
+      psalms: [4, 90].map(wholePsalm),
+      psalmSources: [],
+    };
+    expect(readItems(buildPsalmodyScript(assignment))).toEqual([
+      'Ant. Ficta * una * duae.',
+      '&psalm(-4)\n',
+      '&psalm(90)',
+      'Ant. Ficta una * duae.',
+    ]);
+  });
+
+  test('antienne d’après différente : telle que la base l’écrit', () => {
+    const assignment = { antiphon: say('Prima * ficta.'), psalms: [wholePsalm(233)], psalmSources: [] };
+    expect(readItems(buildPsalmodyScript(assignment, say('Altera * ficta.')))).toEqual([
+      'Ant. Prima * ficta.',
+      '&psalm(233)',
+      'Ant. Altera * ficta.',
+    ]);
+  });
+
+  test('sans antienne : les psaumes seuls ; antienne absente : l’absence, avant et après', () => {
+    const build = (antiphon: PsalmAntiphon) =>
+      readItems(buildPsalmodyScript({ antiphon, psalms: [wholePsalm(4)], psalmSources: [] }));
+    expect(build({ kind: 'none', reason: 'rule' })).toEqual(['&psalm(4)']);
+    expect(build({ kind: 'absence', file: 'Fictus', section: 'Ant' })).toEqual([
+      '<Ant>',
+      '&psalm(4)',
+      '<Ant>',
+    ]);
+  });
+});
+
+describe('table des petites heures', () => {
+  test('heures et titres du lot', () => {
+    const titles = Object.entries(MINOR_HOURS_PROVIDERS).map(([hour, sections]) => [
+      hour,
+      Object.keys(sections),
+    ]);
+    const littleHour = ['Hymnus', 'Psalmi', 'Capitulum Responsorium Versus'];
+    expect(titles).toEqual([
+      ['prime', ['Hymnus', 'Psalmi']],
+      ['terce', littleHour],
+      ['sext', littleHour],
+      ['none', littleHour],
+    ]);
+  });
+
+  test('chaque fournisseur lit son heure', () => {
+    const psalms = (['terce', 'sext', 'none'] as const).map(
+      (hour) => readSection(MINOR_HOURS_PROVIDERS[hour].Psalmi(createTestMinorHour({ hour })))[0]?.[1],
+    );
+    expect(psalms).toEqual([
+      'Ant. Antiphona Tertia 2 * ficta.',
+      'Ant. Antiphona Sexta 2 * ficta.',
+      'Ant. Antiphona Nona 2 * ficta.',
+    ]);
+    expect(readSection(MINOR_HOURS_PROVIDERS.prime.Hymnus(createTestMinorHour({ hour: 'prime' })))).toEqual([
+      ['hymn', '<Hymnus Prima>'],
+    ]);
+  });
+
+  test('psautier absent : la partie dit son absence', () => {
+    const context = createTestMinorHour({ psalter: [] });
+    expect(readSection(MINOR_HOURS_PROVIDERS.terce.Psalmi(context))).toEqual([['psalmody', '<Tertia>']]);
+  });
+
+  test('capitule, répons bref et verset, séparés par « _ »', () => {
+    const headers = officeSections('Psalterium/Special/Minor Special', {
+      'Feria Sexta': '!Fict 1:1\nTextus.',
+      'Responsory breve Feria Sexta': 'R.br. Ficta * Pars.',
+      'Versum Feria Sexta': 'V. Unus.\nR. Alter.',
+    });
+    const context = createTestMinorHour({ hour: 'sext', headers, day: { title: 'Feria ficta' } });
+    expect(readSection(MINOR_HOURS_PROVIDERS.sext['Capitulum Responsorium Versus'](context))).toEqual([
+      ['chapter', '!Fict 1:1\nv. Textus.\n$Deo gratias'],
+      ['short-responsory', '_\nR.br. Ficta * Pars.'],
+      ['versicle', '_\nV. Unus.\nR. Alter.'],
+    ]);
+  });
+
+  test('verset sans répons : deux parties', () => {
+    const text = { text: 'V. Unus.', sources: [] };
+    const parts = buildChapterParts(text, { responsory: null, versicle: text });
+    expect(parts.map(({ key }) => key)).toEqual(['chapter', 'versicle']);
+  });
+
+  test('une absence passe sans la ligne qui la précède', () => {
+    const absence = { kind: 'absence', file: 'Fictus', section: 'Versum' } as const;
+    expect(createScriptText(absence, '_\n')).toEqual(absence);
+  });
+});
