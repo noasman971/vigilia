@@ -1,5 +1,5 @@
 // Ligne de commande sans base (lot P16 ; ADR 0008, section 9) : aide, codes de sortie (0, 1, 2, 3),
-// rendu de day et de mass sur un contenu en mémoire (fichiers fictifs, textes de remplissage), blocs
+// rendu de day, de mass et de hour sur un contenu en mémoire (fichiers fictifs, textes de remplissage), blocs
 // « Décision à valider » et « Décision en attente », ligne des années non comparées, JSON, point
 // d'entrée cli.ts lancé par Node.
 import { spawnSync, type SpawnSyncOptions } from 'node:child_process';
@@ -12,15 +12,18 @@ import { ContentDatabaseError } from '@vigilia/content-reader';
 import {
   getRubricDecision,
   listRubricDecisionOptions,
+  OFFICE_HOURS,
+  type ComposedHour,
   type ComposedMass,
   type MassPlan,
 } from '@vigilia/liturgy-engine';
-import { EXIT_CODES, NOT_COMPARED_LINE, runCommandLine } from '../src/index.ts';
+import { EXIT_CODES, NOT_COMPARED_LINE, runCommandLine, type HourCompleteness } from '../src/index.ts';
 import {
   createMemoryEngineData,
   createMemoryEnvironment,
   createUnavailableEnvironment,
 } from './support/memory-content.ts';
+import { createMemoryHourData } from './support/memory-hours.ts';
 
 /** Lance une commande sur le contenu en mémoire. */
 function run(...args: string[]) {
@@ -36,6 +39,11 @@ describe('aide', () => {
       expect(result.stdout).toMatch(/^Usage : liturgy-cli <commande> <AAAA-MM-JJ> \[options\]/u);
       expect(result.stdout).toMatch(/day <AAAA-MM-JJ>/u);
       expect(result.stdout).toMatch(/mass <AAAA-MM-JJ>/u);
+      expect(result.stdout).toMatch(/hour <AAAA-MM-JJ> <heure>/u);
+      expect(result.stdout).toContain(`heures : ${OFFICE_HOURS.join(', ')}\n`);
+      expect(result.stdout).toMatch(
+        /--priest\s+récitant prêtre ou diacre \(par défaut : ni l’un ni l’autre\)/u,
+      );
       expect(result.stdout).toMatch(/--policy <politique>\s+divinum-officium, written-rubrics, current/u);
       expect(result.stdout).toMatch(/3 base absente, occupée, illisible ou d’une autre version de schéma/u);
       expect(result.environment.openedPaths).toEqual([]);
@@ -80,6 +88,19 @@ describe('erreurs d’usage : code 2, base non ouverte', () => {
     ],
     [['mass', '2026-10-07', '--mass-number', '0'], /Numéro de messe attendu/u],
     [['mass', '2026-10-07', '--mass-number', 'deux'], /Numéro de messe attendu/u],
+    [['hour'], /^Date attendue \(AAAA-MM-JJ\)\.\nHeure attendue après la date \(matins, .*, compline\)\.$/mu],
+    [['hour', '2026-10-07'], /^Heure attendue après la date \(matins, lauds, .*, compline\)\.$/mu],
+    [['hour', '2026-13-07', 'lauds'], /^Date non acceptée : 2026-13-7 /mu],
+    [['hour', '2026-10-07', 'tierce'], /^Heure inconnue : « tierce » \(heures : matins, .*, compline\)\.$/mu],
+    [['hour', '2026-10-07', 'terce', 'sext'], /^Argument en trop : « sext »\.$/mu],
+    [
+      ['hour', '2026-10-07', 'terce', '--mass-number', '1'],
+      /« --mass-number » n'existe pas pour la commande hour/u,
+    ],
+    [['hour', '2026-10-07', 'terce', '--priest=oui'], /ne prend pas de valeur/u],
+    [['day', '2026-10-07', '--priest'], /« --priest » n'existe pas pour la commande day/u],
+    [['mass', '2026-10-07', '--priest'], /« --priest » n'existe pas pour la commande mass/u],
+    [['day', '2026-10-07', 'lauds'], /^Argument en trop : « lauds »\.$/mu],
   ];
 
   test.each(cases)('%j', (args, message) => {
@@ -405,6 +426,84 @@ describe('mass', () => {
       section: 'Introitus',
       sources: [{ domain: 'missa', file: 'Sancti/10-07', section: 'Introitus', variantCondition: '' }],
     });
+  });
+});
+
+describe('hour', () => {
+  /** Lance `hour` sur les heures en mémoire. */
+  const runHour = (...args: string[]) => {
+    const environment = createMemoryEnvironment(createMemoryHourData());
+    return { ...runCommandLine(['hour', ...args], environment), environment };
+  };
+
+  test('en-tête, puis la partie, ses sources et ses textes ; base ouverte une fois, puis fermée', () => {
+    const result = runHour('2026-10-07', 'compline', '--policy', 'divinum-officium', '--db', 'autre.sqlite');
+    expect([result.exitCode, result.stderr]).toEqual([EXIT_CODES.success, '']);
+    expect(result.environment.openedPaths).toEqual(['autre.sqlite']);
+    expect(result.environment.opened.closeCount()).toBe(1);
+    expect(result.stdout).toMatch(
+      /^Heure : Complies \(compline\), mercredi 7 octobre 2026 \(2026-10-07\)\nComposition : heure entière \(1 partie\)\.\n/u,
+    );
+    expect(result.stdout).toContain(
+      '\nPolitique : divinum-officium (option de Divinum Officium partout).\n\n[special] Oratio\nSources : horas/Sancti/10-07 [Special Completorium] ; horas/Psalterium/Common/Prayers [Oremus]\nTextus sextus.\nOratio ficta.\n',
+    );
+    expect(result.stdout).not.toContain('Explication');
+  });
+
+  test('--structure : sans les textes ; --explain : le choix de l’office et les textes ; --priest', () => {
+    const structure = runHour('2026-10-07', 'compline', '--structure').stdout;
+    expect(structure).toContain('[Special Completorium]');
+    expect(structure).not.toMatch(/Textus|Oratio ficta/u);
+    const explained = runHour('2026-10-07', 'compline', '--explain').stdout;
+    expect(explained).toMatch(/\nExplication \(office de l'heure\) :\n {2}1\. /u);
+    expect(explained).toMatch(/\nExplication \(textes de l'heure\) :\n {2}1\. /u);
+    expect(explained).toMatch(/\nNuméros du Code des rubriques \(CR\) : .*à vérifier\.\n$/u);
+    expect(explained).toContain('\nRécitant : ni prêtre ni diacre (par défaut)\n');
+    expect(runHour('2026-10-07', 'compline', '--priest').stdout).toContain(
+      '\nRécitant : prêtre ou diacre (--priest)\n',
+    );
+  });
+
+  type HourJson = HourCompleteness & {
+    hour: Omit<ComposedHour, 'office'> & { office: { date: string; officeDate: string; file: string } };
+  };
+  test('--json : l’heure et ce qui lui manque, dates en AAAA-MM-JJ ; --structure ôte les textes', () => {
+    const read = (...args: string[]) =>
+      JSON.parse(runHour('2026-10-07', 'compline', '--json', ...args).stdout) as HourJson;
+    const { hour, ...completeness } = read();
+    expect(completeness).toEqual({ isComplete: true, unassembledParts: [], absentTexts: [] });
+    expect(hour.office).toMatchObject({
+      date: '2026-10-07',
+      officeDate: '2026-10-07',
+      file: 'Sancti/10-07',
+    });
+    const listTexts = (parts: ComposedHour['parts']) =>
+      parts.flatMap(({ blocks }) =>
+        blocks.flatMap(({ items }) => items.map((item) => ('text' in item ? item.text : null))),
+      );
+    expect(listTexts(hour.parts)).toEqual(['Textus sextus.', 'Oratio ficta.']);
+    expect(listTexts(read('--structure').hour.parts)).toEqual([null, null]);
+  });
+
+  test('hors des années comparées : dit, comme pour day', () => {
+    expect(runHour('2051-10-07', 'compline').stdout).toContain(`\n${NOT_COMPARED_LINE}\n`);
+    expect(runHour('2026-10-07', 'compline').stdout).not.toContain(NOT_COMPARED_LINE);
+  });
+
+  test('gabarit absent, ou soir du dernier jour accepté : code 1, base fermée', () => {
+    const missing = runHour('2026-10-07', 'terce');
+    expect(missing).toMatchObject({ exitCode: EXIT_CODES.computationError, stdout: '' });
+    expect(missing.stderr).toBe('Erreur du calcul : Gabarit absent ou vide : Ordinarium/Minor.\n');
+    expect(missing.environment.opened.closeCount()).toBe(1);
+    const last = runHour('4099-12-31', 'compline');
+    expect(last).toMatchObject({ exitCode: EXIT_CODES.computationError, stdout: '' });
+    expect(last.stderr).toMatch(/^Erreur du calcul : Date non acceptée : 4100-1-1/u);
+  });
+
+  test('base absente : code 3', () => {
+    const result = runCommandLine(['hour', '2026-10-07', 'compline'], createUnavailableEnvironment());
+    expect(result).toMatchObject({ exitCode: EXIT_CODES.databaseUnavailable, stdout: '' });
+    expect(result.stderr).toMatch(/npm run contenu:construire/u);
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * Morceaux communs du rendu en texte (`day`, `mass`) : date en français, réglages, ligne des années non
+ * Morceaux communs du rendu en texte (`day`, `mass`, `hour`) : date en français, réglages, ligne des années non
  * comparées, titres lus dans la base, mémoires. Aucun texte liturgique n'est écrit ici : un titre vient
  * de l'en-tête [Rank] (ou [Officium]) du fichier, tel que la base le garde.
  */
@@ -14,6 +14,7 @@ import {
   type Commemoration,
   type DayOfWeek,
   type EngineSettings,
+  type TextSource,
 } from '@vigilia/liturgy-engine';
 
 /**
@@ -116,9 +117,26 @@ export function readOfficeTitle(
 }
 
 /**
- * Mémoires, séparées par « ; », ou « aucune ». Le titre n'est ajouté que si l'identifiant est le
+ * Une mémoire, avec son titre. Le titre n'est ajouté que si l'identifiant est le
  * fichier lui-même : un texte inclus ou une mémoire renommée (grandes litanies, Propagation de la foi)
  * garde son seul identifiant, pour ne pas lui prêter le titre d'un autre office.
+ * @param item Mémoire du jour, de la messe ou d'une heure.
+ * @param data Instantané du calendrier.
+ * @param domain Domaine du lecteur.
+ * @param date Jour dont l'en-tête est lu.
+ */
+export function describeCommemoration(
+  item: Pick<Commemoration, 'id' | 'file'>,
+  data: CalendarData,
+  domain: TextDomain,
+  date: CivilDate,
+): string {
+  const title = item.id === item.file ? readOfficeTitle(data, domain, item.file, date) : null;
+  return title === null ? item.id : `${item.id} (${title})`;
+}
+
+/**
+ * Mémoires, séparées par « ; », ou « aucune ».
  * @param items Mémoires, dans l'ordre où elles sont dites.
  * @param data Instantané du calendrier.
  * @param domain Domaine du lecteur.
@@ -131,11 +149,16 @@ export function describeCommemorations(
   date: CivilDate,
 ): string {
   if (items.length === 0) return 'aucune';
-  const describe = (item: Commemoration) => {
-    const title = item.id === item.file ? readOfficeTitle(data, domain, item.file, date) : null;
-    return title === null ? item.id : `${item.id} (${title})`;
-  };
-  return items.map(describe).join(' ; ');
+  return items.map((item) => describeCommemoration(item, data, domain, date)).join(' ; ');
+}
+
+/**
+ * Source d'un texte : « missa/Sancti/10-07 [Introitus] », avec sa condition s'il en a une.
+ * @param source Source rendue par le moteur.
+ */
+export function formatTextSource(source: TextSource): string {
+  const condition = source.variantCondition === '' ? '' : ` (${source.variantCondition})`;
+  return `${source.domain}/${source.file} [${source.section}]${condition}`;
 }
 
 /**
