@@ -156,14 +156,19 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
 Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres**, sauf
-l'oraison et les mémoires (lot L11). `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
+l'oraison et les mémoires (lot L11, plus bas). `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
 capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat* (`selectGospelCanticle`, décision
 `fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
 `HourContext`.
 
 Porté pour l'office (phase 5, lot L14 ; règles dans `docs/office.md`, section 9) : ce que **Prime** a en propre
 (`src/office/prime/`, contexte `PrimeContext`) : capitule, répons bref et son verset, leçon brève (`prime-texts.ts`),
-martyrologe du lendemain (`martyrology.ts`) et sa lune (`moon.ts`). Il ne lui manque que l'oraison du triduum (lot L11).
+martyrologe du lendemain (`martyrology.ts`) et sa lune (`moon.ts`). L'oraison du triduum vient du lot L11.
+
+Porté pour l'office (phase 5, lot L11 ; règles dans `docs/office.md`, section 8) : l'**oraison** de toute heure, le texte des
+**mémoires** de Laudes et de Vêpres, leur conclusion unique et les **litanies**, dans `src/office/orations/`. La liste des
+mémoires est lue dans `HourOffice.commemorations` ; ce dossier n'en choisit aucune. Un texte que la base n'a pas est une
+absence. Tests sans base : `test/office/orations/`, par la table des fournisseurs.
 
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :

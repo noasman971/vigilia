@@ -224,8 +224,9 @@ L'app n'envoie rien. Reste à couper la sauvegarde iCloud avant tout build iOS :
   l'oracle.
 - `test:oracle` : tests de l'oracle sur quelques dates, et des deux lectures de `Generale.txt` face à
   `load_tempora` de Divinum Officium (Perl et copie exigés), hors de `npm test`.
-- `liturgie:heures` (phase 5) : heures que le moteur compose en entier (Complies), face à l'oracle des heures, l'office
-  choisi par le moteur, ou pris dans l'oracle (`--office oracle`) ; hors de la CI (`tools/reference/README.md`, « Heures entières »).
+- `liturgie:heures` (phase 5) : heures que le moteur compose en entier (Tierce, Sexte, None, Complies), face à l'oracle des
+  heures, l'office choisi par le moteur, ou pris dans l'oracle (`--office oracle`) ; hors de la CI
+  (`tools/reference/README.md`, « Heures entières »).
 - `liturgie:mesurer` (lot P17) : durée du calcul d'un jour (office, plan et propres de la première
   messe), à froid et au chaud, dans un processus neuf par mode : Node, puis `node --jitless`. Le
   calcul des mesures est pur, horloge injectée (`src/liturgy/measure-engine.ts`). Sans WebAssembly,

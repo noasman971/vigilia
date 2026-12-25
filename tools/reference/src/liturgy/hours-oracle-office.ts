@@ -1,6 +1,7 @@
 /**
  * Office d'une heure pris dans l'état de l'oracle des heures (lot L8) : pour comparer une heure entière sans attendre le
  * choix de l'office (lots L6 et L7). Aucun champ n'est calculé : ce que l'oracle ne dit pas a une valeur quelconque.
+ * Mémoires de Laudes et de Vêpres : `hours-oracle-commemorations.ts`.
  */
 import type { CalendarData, TextLookup } from '@vigilia/content-schema';
 import {
@@ -26,6 +27,7 @@ import {
 } from '@vigilia/liturgy-engine';
 import { describeHourId } from './hours-keys.ts';
 import type { OracleHour } from './hours-line.ts';
+import { listOracleCommemorations } from './hours-oracle-commemorations.ts';
 
 /** Base publique ouverte. */
 export type OfficeBase = { readonly data: CalendarData; readonly texts: TextLookup };
@@ -123,5 +125,6 @@ export function createOracleHourContext(
   const decisions = { settings, recorder: createExplanationRecorder() };
   const texts = createOfficeTexts(day, { ...base, decisions });
   const ruleLines = { ...office.ruleLines, ...readOtherRules(texts, oracle.state.rankLine) };
-  return createHourContext({ office: { ...office, ruleLines }, texts });
+  const commemorations = listOracleCommemorations(oracle, texts.reader);
+  return createHourContext({ office: { ...office, ruleLines, commemorations }, texts });
 }

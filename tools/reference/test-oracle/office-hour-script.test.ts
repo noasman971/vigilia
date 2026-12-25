@@ -2,8 +2,9 @@
 // des sections, étiquettes, lignes fixes, omissions, conclusions, heures écrites en entier.
 //
 // Deux tables de fournisseurs (`support/oracle-providers.ts`) : celle du moteur, où une partie que personne n'écrit
-// encore est « pas assemblée », comptée à part et jamais égale ; et une table de test qui rend les lignes de l'oracle, pour
-// juger tout ce qui les entoure. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
+// encore est « pas assemblée », comptée à part et jamais égale (sauf les preces, prises dans l'oracle : l'oraison en
+// dépend) ; et une table de test qui rend les lignes de l'oracle, pour juger tout ce qui les entoure. Exige aussi la base
+// publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
@@ -17,7 +18,7 @@ import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import { compareHourScript, compareHourText, type HourScriptComparison } from '../src/liturgy/whole-hours.ts';
 import { createExampleProviders } from './support/example-provider.ts';
 import { useHoursOracle, type HoursRequest } from './support/hours-process.ts';
-import { createOracleProviders } from './support/oracle-providers.ts';
+import { createEngineProvidersWithPreces, createOracleProviders } from './support/oracle-providers.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();
@@ -94,7 +95,7 @@ function listSections(
 }
 
 const compareWithRegistry = (hour: OracleHour) =>
-  compareHourScript(hour, createOracleHourContext(hour, base));
+  compareHourScript(hour, createOracleHourContext(hour, base), createEngineProvidersWithPreces(hour));
 const compareWithOracleParts = (hour: OracleHour) =>
   compareHourScript(hour, createOracleHourContext(hour, base), createOracleProviders(hour));
 

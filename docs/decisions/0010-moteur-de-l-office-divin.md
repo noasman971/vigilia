@@ -334,7 +334,9 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   chaque mémoire se lit par `readOfficeRule(commemoration.ruleLines)` ; `Laudes Litania` aussi dans
   `rules.commemoration` et `rules.scripture`. Preuve : `collect` de toute heure, `commemorationTexts` et
   `commonConclusion` ; 22 février 2027, 2 avril 2026, 24 juin 2038. Nombre de jours où deux mémoires viennent du même
-  commun : mesuré.
+  commun : mesuré. Fait ([office.md](../office.md), 8.4), office et liste des mémoires pris dans l'oracle : 0 écart ;
+  Tierce, Sexte et None entières. Reste, après L7 : remplacer `listOracleCommemorations` (`tools/reference`) par la liste
+  que calcule le moteur, puis activer les quatre clés (`litany` comprise), que rend `readOrationContent`.
 - **L12.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
   Preuve : clés `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions` ; 21 janvier, 12 avril, 14 et 15 mai,
   1er, 6 et 25 décembre 2026, 5 avril 2027.

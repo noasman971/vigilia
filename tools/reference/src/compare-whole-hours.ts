@@ -1,5 +1,5 @@
-// Script « liturgie:heures » : chaque heure que le moteur sait composer en entier (Complies), confrontée à Divinum
-// Officium ligne à ligne, sur les mois de l'oracle des heures (`liturgie:oracle -- --hours`).
+// Script « liturgie:heures » : chaque heure que le moteur sait composer en entier (`ASSEMBLED_HOURS`, whole-hours.ts),
+// confrontée à Divinum Officium ligne à ligne, sur les mois de l'oracle des heures (`liturgie:oracle -- --hours`).
 //
 // npm run liturgie:heures                                                  → la plage de hours-expected-counts.json
 // npm run liturgie:heures -- --from 2020 --to 2050 --hours-oracle <dossier> → une autre plage, un autre dossier

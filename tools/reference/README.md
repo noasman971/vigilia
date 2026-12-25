@@ -500,14 +500,15 @@ fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de 
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
 `office-lauds-vespers.test.ts` (lot L10 : Laudes et Vêpres du moteur, lues par `lauds-vespers-reading.ts`, 44 jours dont six
-de 2008, 2095 et 2285 ; puis l'heure entière, l'oraison et les litanies prises dans l'oracle), `office-prime.test.ts`
-(lot L14 : ce que Prime a en propre, 60 jours, l'heure entière avec l'oraison du triduum prise dans l'oracle, et la lune du
-martyrologe, son nom et l'année confrontés au Perl de Divinum Officium, chaque jour de 1583 à 4099) et
-`office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces six derniers exigent aussi
-la base publique. `minor-hour-rule-citations.test.ts`, `prime-rule-citations.test.ts` (lots L9 et L14, par
-`support/rule-citations.ts`) et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs règles ;
+de 2008, 2095 et 2285 ; puis l'heure entière), `office-prime.test.ts` (lot L14 : ce que Prime a en propre, 60 jours, l'heure
+entière, et la lune du martyrologe, son nom et l'année confrontés au Perl de Divinum Officium, chaque jour de 1583 à 4099),
+`office-orations.test.ts` (lot L11 : oraison, mémoires, conclusion et litanies, jours à part ; mémoire d'une vigile face à
+`vigilia_commemoratio` appelée seule) et `office-whole-hours.test.ts` (heures entières, 34 jours : section « Heures
+entières ») ; ces sept derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
+`prime-rule-citations.test.ts` et `oration-rule-citations.test.ts` (lots L9, L14 et L11, par `support/rule-citations.ts`)
+et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs règles ;
 `omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et documents
-qui les disent. Ces quatre-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses
+qui les disent. Ces cinq-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses
 défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
@@ -1049,8 +1050,8 @@ chaque section avant l'affichage, puis tout le texte affiché, mise en page ôt�
 npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
 ```
 
-- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Complies seules au 25 décembre 2026. Un lot qui finit une
-  heure l'y ajoute. Laudes et Vêpres attendent leur oraison (lot L11).
+- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Tierce, Sexte, None et Complies au 25 décembre 2026. Un
+  lot qui finit une heure l'y ajoute.
 - **Office** (`--office`) : `engine`, par défaut, le moteur le choisit et l'oracle ne lui donne que la date et l'heure ;
   `oracle`, il est pris dans l'état de Divinum Officium (`hours-oracle-office.ts`), et seule la composition est jugée. Une
   différence qui disparaît sous `oracle` vient du choix de l'office. Politique : `divinum-officium`.
@@ -1062,9 +1063,10 @@ npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [-
 - **Rapport** `whole-hours.json` : nombres, et 200 différences au plus **avec leurs textes** ; jamais versionné ni publié. La
   console n'écrit que des nombres, des dates et des noms de sections.
 
-Mesure du 25 décembre 2026 (Windows, 2020-2050, office du moteur) : code 0, 11 323 Complies égales sur 11 323, dont 120
-écrites en entier par l'office ; aucune partie pas assemblée. Mêmes nombres avec l'office de l'oracle.
-L'hymne est vide des deux côtés 186 jours (octave de Pâques). Aux lignes vides
+Mesure du 25 décembre 2026 (Windows, 2020-2050, 5 min 35 s) : code 0. Tierce, Sexte et None : 11 323 égales sur 11 323
+chacune, dont 31 écrites en entier par l'office ; début et conclusion vides des deux côtés 93 jours (triduum), hymne 310.
+Complies : 11 323 égales sur 11 323, dont 120 écrites en entier par l'office ; aucune partie pas assemblée. L'hymne est
+vide des deux côtés 186 jours (octave de Pâques). Aux lignes vides
 près : leçon brève (11 203), répons bref (1 519, temps pascal), heures écrites en entier (120). Hors de la CI, comme
 l'oracle des heures. Échantillon de 34 jours : `npm run test:oracle` (`office-whole-hours.test.ts`). Sans la base ni Perl :
 `test/liturgy/whole-hours.test.ts`.

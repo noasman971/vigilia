@@ -28,7 +28,7 @@ import type { HoursOracle } from './hours-outputs.ts';
 import { formatHourSection } from './hours-script.ts';
 
 /** Heures dont chaque partie est écrite. Un lot qui finit une heure l'ajoute ici. */
-export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Completorium'];
+export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Tertia', 'Sexta', 'Nona', 'Completorium'];
 
 /** Ouvre une heure de l'oracle dans le moteur, un contexte neuf à chaque appel : son carnet sert à une composition. */
 export type HourOpener = (oracle: OracleHour) => HourContext;
@@ -211,14 +211,16 @@ export function createWholeHoursComparison(
  * @param oracle Oracle des heures, déjà contrôlé.
  * @param range Plage de mois.
  * @param open Contexte d'une heure (`createHourOpener`).
+ * @param names Heures à comparer ; les autres sont passées.
  * @throws Error en français si un mois manque ou a changé.
  */
 export function runWholeHoursComparison(
   oracle: HoursOracle,
   range: MonthRange,
   open: HourOpener,
+  names: readonly OracleHourName[] = ASSEMBLED_HOURS,
 ): WholeHoursComparison {
-  const comparison = createWholeHoursComparison(open);
+  const comparison = createWholeHoursComparison(open, names);
   for (const month of listMonths(range)) {
     for (const hour of oracle.readMonth(month)) comparison.add(hour);
   }
