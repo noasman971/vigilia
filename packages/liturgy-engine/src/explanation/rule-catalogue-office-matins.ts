@@ -87,7 +87,7 @@ export const MATINS_RULES = {
     decisionIds: [],
   },
   'matins.confessor-hymn': {
-    summary: 'Hymne des confesseurs : la troisième strophe est toujours « Méruit suprémos laudis honóres ».',
+    summary: 'Hymne des confesseurs : le troisième vers est toujours « Méruit suprémos laudis honóres ».',
     citations: [...cr('167', '169', '185'), changes('59')],
     doSource: [lines('l. 158-159'), { file: 'sp', lines: 'l. 535-540' }],
     isDoOnly: false,
@@ -256,6 +256,14 @@ export const MATINS_RULES = {
     citations: cr('208'),
     doSource: [lines('l. 478-494, 520-530, 639-642')],
     isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.blessing-of-basilica': {
+    summary:
+      'Dédicace d’une basilique : la deuxième bénédiction reste « Divínum auxílium » et ne nomme aucun saint.',
+    citations: [],
+    doSource: [lines('l. 486')],
+    isDoOnly: true,
     decisionIds: [],
   },
   'matins.blessings-of-weekday': {

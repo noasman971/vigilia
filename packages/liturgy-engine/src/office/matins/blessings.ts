@@ -39,6 +39,9 @@ type BlessingLine = readonly [section: string, index: number];
 const GOSPEL_BLESSING: BlessingLine = ['Evangelica', 0];
 const SUNDAY_GOSPEL_BLESSING: BlessingLine = ['Evangelica9', 0];
 
+/** « Divínum auxílium » : deuxième bénédiction du IIIe nocturne, quand elle ne nomme aucun saint. */
+const ORDINARY_BLESSING: BlessingLine = ['Nocturn 3', 1];
+
 /** « Cujus festum cólimus, ipse… », première des bénédictions d'un saint, au IIIe nocturne. */
 const FIRST_SAINT_LINE = 3;
 
@@ -56,23 +59,24 @@ const readRankText = ({ texts }: MatinsContext): string =>
 
 /**
  * Rang de la bénédiction du saint, compté depuis « Cujus festum cólimus, ipse » (`cujus_q`) : `1` au pluriel, `2` au
- * féminin, `3` aux deux, `4` pour la Vierge, `5` pour S. Benoît chez les siens. `-2` : la dédicace d'une basilique
- * garde « Divínum auxílium ».
+ * féminin, `3` aux deux, `4` pour la Vierge, `5` pour S. Benoît chez les siens. `null` : la dédicace d'une basilique
+ * ne nomme aucun saint (`-2` chez DO, le rang de « Divínum auxílium »).
  */
-function selectSaintForm(context: MatinsContext, rank: string): number {
+function selectSaintForm(context: MatinsContext, rank: string): number | null {
   if (context.rules.office.matins.hasPluralBlessing) return 1;
   if (OUR_LADY_COMMON.test(getCommuneFile(context))) return 4;
-  if (/basilic/i.test(rank)) return -2;
+  if (/basilic/i.test(rank)) return null;
   if (rank.includes('S. P. N. Benedicti Abbatis')) return 5;
   const isWoman = /virgin|vidu[aæ]|poenitentis|pœnitentis|C6|C7/i.test(rank) && !/C[2-5]/.test(rank);
   const isPlural = /ss\.|bb\.|sanctorum|sociorum/i.test(rank);
   return (isWoman ? 2 : 0) + (isPlural ? 1 : 0);
 }
 
-/** Bénédiction du saint. */
+/** Bénédiction du saint, ou celle du nocturne si la fête est la dédicace d'une basilique : la règle notée le dit. */
 function readSaintLine(context: MatinsContext, rank: string): BlessingLine {
-  noteMatinsRule(context, 'matins.blessing-of-saint');
-  return ['Nocturn 3', FIRST_SAINT_LINE + selectSaintForm(context, rank)];
+  const form = selectSaintForm(context, rank);
+  noteMatinsRule(context, form === null ? 'matins.blessing-of-basilica' : 'matins.blessing-of-saint');
+  return form === null ? ORDINARY_BLESSING : ['Nocturn 3', FIRST_SAINT_LINE + form];
 }
 
 /** IIIe nocturne : l'Évangile, et le saint (l. 520-569). */

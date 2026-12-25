@@ -21,6 +21,7 @@ const readSaint = (rank: string, input: TestMatins = {}, nocturn: NocturnNumber 
   read(nocturn, { headers: rankOf(input.day?.file ?? TEST_OFFICE_FILE, rank), ...input }).texts?.[2];
 
 const SAINT = 'S. Ficti;;Duplex;;3;;vide C1';
+const BASILICA = 'In Dedicatione Basilicæ S. Ficti;;Duplex;;3;;ex C8';
 
 describe('trois nocturnes', () => {
   test('une absolution et une série par nocturne ; au IIIe, l’Évangile puis le saint', () => {
@@ -46,6 +47,21 @@ describe('trois nocturnes', () => {
     expect(readSaint('B. Ficti;;Duplex;;5', {}, 3)).toBe('Sanctus.');
     expect(readSaint('Omnium Sanctorum;;Duplex;;6', {}, 3)).toBe('Sancti.');
     expect(readSaint('Fictus. Titulus;;Duplex;;6', {}, 3)).toBe('Tertia 2.');
+  });
+
+  test('dédicace d’une basilique : « Tertia 2 » reste, et la règle notée ne parle pas d’un saint', () => {
+    const headers = rankOf(TEST_OFFICE_FILE, BASILICA);
+    expect(read(3, { headers })).toEqual({
+      texts: ['Absolutio 3.', 'Evangelica prima.', 'Tertia 2.', 'Tertia 3.'],
+      rules: ['matins.blessing-of-gospel', 'matins.blessing-of-basilica'],
+    });
+    // Celle d'une église de la Vierge a la bénédiction de la Vierge : son commun passe avant le titre.
+    const day = { commune: { type: 'ex', file: 'Commune/C11' } };
+    expect(read(3, { headers, day }).rules).toEqual([
+      'matins.blessing-of-gospel',
+      'matins.blessing-of-saint',
+    ]);
+    expect(readSaint(BASILICA, { day }, 3)).toBe('Virgo.');
   });
 
   test('fête de la Vierge : son commun, ou une de ses fêtes prise pour commun', () => {
@@ -130,6 +146,13 @@ describe('un nocturne, premier cas qui convient', () => {
     expect(readSaint(SAINT, { day: { file: 'Tempora/Pent06-2' } })).toBe('Secunda 2.');
   });
 
+  test('dédicace d’une basilique : la série du IIIe, sans bénédiction de saint', () => {
+    expect(read(null, { headers: rankOf(TEST_OFFICE_FILE, BASILICA) })).toEqual({
+      texts: ['Absolutio 2.', 'Tertia 1.', 'Tertia 2.', 'Tertia 3.'],
+      rules: ['matins.blessing-of-basilica'],
+    });
+  });
+
   test('samedi de la Vierge : absolution et bénédictions de son commun (n. 209)', () => {
     const day = { file: 'Commune/C10', dayOfWeek: 6 } as const;
     expect(read(null, { day })).toEqual({
@@ -148,6 +171,8 @@ describe('bénédiction du saint : genre et nombre', () => {
     ['S. Fictæ Virginis', 'Sancta.'],
     ['S. Fictæ Viduæ', 'Sancta.'],
     ['S. Fictæ Pœnitentis', 'Sancta.'],
+    ['S. Fictæ Poenitentis', 'Sancta.'],
+    ['Ss. Fictæ et Alterius Viduarum', 'Sanctæ.'],
     ['Ss. Fictæ et Alterius Virginum', 'Sanctæ.'],
     ['S. Ficti et Sociorum Martyrum', 'Sancti.'],
     ['S. P. N. Benedicti Abbatis', 'Abbas.'],
@@ -191,6 +216,12 @@ describe('sans bénédictions, ou sans texte', () => {
       '<Nocturn 2>',
       '<Nocturn 2>',
     ]);
+    // Une ligne vide au milieu d'un tableau n'est pas un texte vide.
+    const holed = officeSections('Psalterium/Benedictions', {
+      Absolutiones: 'Absolutio 1.\n\nAbsolutio 3.',
+      'Nocturn 2': 'Una.\n\nTertia.',
+    });
+    expect(read(2, { psalter: holed }).texts).toEqual(['<Absolutiones>', 'Una.', '<Nocturn 2>', 'Tertia.']);
     const day = { file: 'Commune/C10', dayOfWeek: 6 } as const;
     expect(read(null, { day, psalter: [] }).texts).toEqual(Array(4).fill('<Benedictio>'));
   });

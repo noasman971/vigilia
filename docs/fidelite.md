@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 29 règles sur 211 ; 7 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 30 règles sur 212 ; 7 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -912,9 +912,10 @@ l'oracle.
 | `mass.ordinary-solemn-form` | Jeudi saint : forme de la messe solennelle | `ordo` l. 18-19 | — | 31 |
 | `mass.post-missam` | `[Post Missam]` rendue après l'Ordo : Jeudi saint | `ordo` l. 55-66 | — | 31 |
 | `mass.prelude` | `[Prelude]` rendue avant l'Ordo : Chandeleur, Cendres, Rameaux, messe chrismale | `ordo` l. 41-53 | — | 124 |
+| `matins.blessing-of-basilica` | Matines de la dédicace d'une basilique, 9 et 18 novembre : la deuxième bénédiction reste « Divínum auxílium », sans nommer de saint | `sm` l. 486 | — | 58 |
 | `matins.paschal-first-antiphon` | Matines d'une fête à antiennes propres, en semaine, du lundi après l'octave de Pâques à la vigile de la Pentecôte : la première de chaque nocturne sert à tous ses psaumes | `sm` l. 1667-1680 | — | 96 |
-| `matins.versicle-of-ascensiontide` | De l'Ascension à la vigile de la Pentecôte, nocturne unique : l'un des trois versets de la fête, selon le jour de la semaine. VAR n. 29a demande celui du psautier pascal ([office.md](office.md), 5.3) | `sm` l. 376-380 | — | 262 |
-| `matins.versicle-of-christmastide` | Du 2 au 12 janvier, nocturne unique, à tout office sans antiennes propres : le verset de Noël ou de l'Épiphanie, selon le jour de la semaine. VAR n. 22a et 23a demandent celui du psautier ([office.md](office.md), 5.3) | `sm` l. 264-283, 429-433 | — | 252 |
+| `matins.versicle-of-ascensiontide` | De l'Ascension à la vigile de la Pentecôte, nocturne unique : l'un des trois versets de la fête, selon le jour de la semaine. Le Code demande celui du psautier pascal : VAR n. 29a et 32, CR n. 166c, 169a et 171a, selon l'office ([office.md](office.md), 5.3) | `sm` l. 376-380 | — | 262 |
+| `matins.versicle-of-christmastide` | Du 2 au 12 janvier, nocturne unique, à tout office sans antiennes propres : le verset de Noël ou de l'Épiphanie, selon le jour de la semaine. Le Code demande celui du psautier : VAR n. 22a et 23a aux féries, CR n. 169a au samedi de la Vierge ([office.md](office.md), 5.3) | `sm` l. 264-283, 429-433 | — | 252 |
 | `occurrence.advent-vigil-mass` | Messe : une vigile gagne en Avent, hors Quatre-Temps | `hc` l. 508-511 | — | 0 |
 | `occurrence.c2-pre-1960-octaves` | Règle des octaves d'avant 1960. Jamais notée : `c1` la couvre | `hc` l. 366-371 | — | 0 |
 | `occurrence.epiphany-octave-day-lowered` | Jour dans l'octave de l'Épiphanie (5.6) sous `Epi1-0` : nombre ramené à 2.9 | `hc` l. 470-473 | — | 0 |
