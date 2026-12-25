@@ -28,7 +28,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   (petites heures et Complies, `office/minor-hours/`, `office/compline/`). De la date à l'heure : `computeHour`.
   **Complies entières égales à DO**, 11 323 jours sur 11 323 en 2020-2050, l'office choisi par le moteur
   (`npm run liturgie:heures`). 75 clés des heures actives, 0 écart. Aucune autre heure n'est entière.
-- L18, écran d'une heure (`feature/phase-5-piste-ecran`, 25 décembre 2026), pas relu, pas essayé à l'écran : l'onglet Office ouvre
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, 25 décembre 2026), relu, essayé sur l'émulateur Android et corrigé : l'onglet Office ouvre
   Complies. Ouvrir une heure de plus : `AVAILABLE_HOURS` (`apps/mobile/src/screens/office/hours.ts`). Passage de minuit :
   `docs/parcours-utilisateur.md`, « Office » ; signes affichés : `docs/office.md`, 4.6.
 - Ensuite : L7 (mémoires du soir, semaine, couleur), L10 à L14 (les autres parties ; qui fournit quoi : `office/hour-parts.ts`).
@@ -734,6 +734,12 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
   build iOS (`docs/publication.md`).
 - Langue latine non déclarée à TalkBack (ADR 0009).
+- App, Expo Go 58.0.6 seulement : un paragraphe qui remplit sa ligne au point près peut prendre une ligne de plus que sa case, et
+  chevaucher le suivant. À 411 dp et au corps 20, les trois « Dómine, non sum dignus » de chaque messe. Mesuré : 34 paragraphes sur
+  19 746, en 18 réglages. Le code de React Native 0.88.2 le corrige (**lu**, pas essayé dans une app compilée) : aucun contournement.
+  Un Expo Go plus récent ou un build : à télécharger avec l'accord du propriétaire.
+- App : chapelet redressé (écran couché, puis debout), la mise en page couchée reste 0,3 à 0,6 s dans la fenêtre debout, puis tout est
+  juste (émulateur, Expo Go, mode développement ; app compilée pas essayée). Pas de petit remède trouvé.
 - App : un lien touché dans la première seconde du démarrage se perd encore, React Native le jette avant que l'app n'existe
   (« onNewIntent while context is not ready », émulateur, Expo Go). Ensuite, `navigation/early-address.ts` le garde. App
   installée : pas essayée.

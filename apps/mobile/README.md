@@ -139,6 +139,8 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
 - **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
   d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
   (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
+  Un paragraphe qui remplit sa ligne au point près peut donc chevaucher le suivant dans Expo Go : trop rare pour un
+  contournement (dette connue de `CLAUDE.md`).
 - **La hauteur d'une feuille est en dp, jamais en « % »** (`ui/bottom-sheet.tsx`). Android ouvre la fenêtre sans la place des
   barres, puis l'agrandit ; un pourcentage ne se recalcule qu'au premier changement du contenu, sous le doigt.
 - **Un texte serré est une vue neuve quand le thème ou ses mots changent** (`key`, dans `ui/app-text.tsx` ; dans `prayer-text/`,
