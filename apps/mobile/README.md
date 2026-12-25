@@ -17,7 +17,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
-| Chapelet, rappels | 6 | La page du chapelet dit qu'il arrive. Rien n'annonce les rappels |
+| Chapelet, rappels, sauvegarde | 6 | La page du chapelet dit qu'il arrive. Rien n'annonce les rappels ni la sauvegarde |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
@@ -84,8 +84,9 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
-| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). |
+| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
+| `backup/` | Sauvegarde : écrire le fichier, le contrôler, le restaurer. Logique seule : aucun écran, aucun fichier encore créé |
 | `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
 | `light/` | La lampe, sa lueur et le fil |

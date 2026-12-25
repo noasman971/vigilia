@@ -25,6 +25,9 @@ export const SETTING_CHOICES = {
 /** Nom latin saisi sous deux formes ; l'app ne décline rien. Vide : le texte garde « N. ». */
 export type NameForms = { readonly accusative: string; readonly ablative: string };
 
+/** Longueur d'une forme de nom, au plus : à la saisie comme dans une sauvegarde. */
+export const MAX_NAME_LENGTH = 80;
+
 /** Réglages de l'app. */
 export type AppSettings = {
   readonly theme: (typeof SETTING_CHOICES.theme)[number];

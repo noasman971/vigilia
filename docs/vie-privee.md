@@ -33,7 +33,8 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 
 ## Phase 6 : décidé, codé en partie
 
-Codée le 25 décembre 2026, sans écran : la logique des rappels. L'app ne garde encore ni rappel ni neuvaine.
+Codée le 25 décembre 2026, sans écran : la logique des rappels et de la sauvegarde. L'app ne garde encore ni rappel ni
+neuvaine, et n'écrit aucun fichier.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier sur un vrai téléphone à la fin de la phase.
 

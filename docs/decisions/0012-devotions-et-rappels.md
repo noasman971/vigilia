@@ -14,7 +14,7 @@
 Marques : **vérifié**, lu pour cette note dans le code, la base ou une documentation officielle ; **lu**, repris d'une étude
 sans nouvelle lecture ; **mesuré** ; **supposé** ; **pas testé**.
 Rien n'a été essayé sur un téléphone. Note relue et corrigée le même jour : adresses relues dans la base, faits techniques
-relus à leur source, lots redécoupés. Code écrit depuis : lot D8 (section 9.2).
+relus à leur source, lots redécoupés. Code écrit depuis : lot D8, et la part pure du lot D10 (section 9.2).
 
 ## 1. Contexte
 
@@ -247,8 +247,8 @@ niveau des données, avec `liturgy/` et `preferences/`.
 | `screens/prayers/` | `prayer-list.ts` | liste, page d'une prière, Angélus, neuvaine |
 | `reminders/` | `reminders.ts`, `stored-reminders.ts`, `plan-reminders.ts`, `wall-time.ts` | `notification-port.ts`, seul à importer `expo-notifications` ; `reminder-session.ts` |
 | `screens/reminders/` | `reminder-words.ts` | écran « Rappels » |
-| `preferences/` | `stored-json.ts` : lecture d'une liste, élément par élément | — |
-| `backup/` | `backup-file.ts` | `backup-port.ts` |
+| `preferences/` | `set-all.ts` (écriture groupée, tout ou rien) ; `stored-json.ts` : lecture d'une liste, élément par élément | `store.ts` |
+| `backup/` | `backup-file.ts`, `restore-backup.ts` | `backup-port.ts` |
 | `device/` | — | `haptics.ts` |
 
 Routes nouvelles : `/priere/[id]`, `/angelus`, `/neuvaine/[id]`, `/rappels`. `/chapelet` existe.
@@ -379,13 +379,16 @@ demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, av
 | Champ inconnu | Ignoré |
 | Réglage faux | Valeur de départ (`parseSettings`, déjà écrit) |
 | Rappel ou neuvaine de forme inconnue | Laissé de côté, et compté dans le résumé |
-| Nom du pape ou de l'évêque de plus de 60 caractères | Laissé de côté |
+| Partie absente ou d'un autre type (`settings`, `reminders`, `novenas`) | Fichier abîmé, refusé comme illisible : le restaurer viderait ce que le téléphone garde |
+| Nom du pape ou de l'évêque de plus de 80 caractères, ou sur deux lignes | Laissé de côté sous ses deux formes, et compté. 80 est la longueur que la saisie permet (`MAX_NAME_LENGTH`) |
+| Jour de création absent ou impossible | Fichier lu ; l'app ne dit pas de quand il date |
 
 3. Montrer ce qui sera remplacé, demander, puis écrire les trois clés **en une transaction** : `PreferencesStore` gagne
    `setAll(entries)`, dans `securedDatabase.withTransactionSync`. `kv-store` écrit une valeur sans transaction à lui, et
    `expo-sqlite` donne la même connexion à deux ouvertures de même chemin et de mêmes options, sur Android et sur iOS
    (vérifié dans le code installé, **pas testé** sur un téléphone). Si `securedDatabase` vaut `null`, la restauration est
-   refusée, sans rien changer.
+   refusée, sans rien changer. La première lecture de `kv-store` ouvre sa propre transaction (vérifié) : elle doit avoir eu
+   lieu avant, ce que fait la lecture des réglages au lancement.
 4. `syncReminders()`. Demander l'autorisation si des rappels arrivent sur un téléphone neuf.
 
 **Remplacer, pas fusionner** : pas de doublon, un résultat prévisible.
@@ -521,6 +524,10 @@ du système différente ; deux demandes à la fois) ; ouverture à froid par un 
 section 7. *Preuves* : aller et retour identiques ; chaque ligne du tableau de la section 7 ; panne au milieu de
 l'écriture, donc rien de changé ; « Effacer » vide les six clés et appelle l'annulation ; la place et le grain ne sont
 jamais dans le fichier.
+*Fait le 25 décembre 2026*, la part pure : `backup-file.ts` (écrire, contrôler, lire), `restore-backup.ts`, `set-all.ts`. La
+lecture des neuvaines arrive en argument, le lot D7 n'étant pas codé. *Reste*, après D5, D7 et D9 : `setAll` dans `store.ts`
+(`createSetAll`, avec `withTransactionSync`) ; faire relire les réglages à la session après une restauration, et oublier les
+deux places si « Reprendre là où j'étais » y vaut « Non » ; `backup-port.ts`, `expo-sharing`, l'écran, « Effacer mes données ».
 
 **D11, prières longues.** `splitHourText` dans `read-prayer.ts` : il coupe un texte entier et donne à chaque psaume
 l'antienne qui le précède ; `expandPrayer` et `readPsalm` lui servent. Entrées nouvelles du catalogue. Il faut un

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import type { NameForms } from '../../preferences/settings';
+import { MAX_NAME_LENGTH, type NameForms } from '../../preferences/settings';
 import { useSettings } from '../../preferences/settings-context';
 import { ControlName } from '../../sheets/setting-controls';
 import { useAppTheme } from '../../theme/app-theme';
@@ -16,8 +16,6 @@ import { SettingsBlock } from './settings-block';
  * et la messe se recompose.
  */
 const SAVE_DELAY = 500;
-/** Un nom de pape ou d'évêque tient largement dedans. */
-const MAX_NAME_LENGTH = 80;
 
 /** Noms du pape et de l'évêque, sous les deux formes que lisent les textes. */
 export function CanonNamesGroup() {
