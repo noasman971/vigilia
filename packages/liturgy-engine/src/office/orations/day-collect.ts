@@ -45,7 +45,7 @@ function openSundayByRule({ rules, texts }: HourContext): OfficeFile | null {
 }
 
 /**
- * Oraison de l'office, ou du dimanche que sa règle nomme (l. 63-81). Chez DO, l'existence d'une section se lit toujours
+ * Oraison de l'office, ou du dimanche que sa règle nomme (l. 63-77). Chez DO, l'existence d'une section se lit toujours
  * dans l'office, son texte dans le fichier choisi.
  */
 function findOwnCollect(context: HourContext, chosen: OfficeFile): OfficeText | null {
@@ -114,7 +114,7 @@ function findCollect(context: HourContext): FoundCollect | null {
 }
 
 /**
- * Autre apôtre écrit dans l'oraison (S. Pierre et S. Paul) : ôté hors des grandes heures (l. 153-163) ; à Laudes et à
+ * Autre apôtre écrit dans l'oraison (S. Pierre et S. Paul) : ôté hors des grandes heures (l. 142-153) ; à Laudes et à
  * Vêpres, la première conclusion est ôtée, celle de l'autre apôtre reste (l. 220-227 ; CR n. 110a).
  */
 function settleJoinedApostle(context: HourContext, text: string): string {
@@ -130,7 +130,7 @@ function settleJoinedApostle(context: HourContext, text: string): string {
 }
 
 /**
- * Texte de l'oraison, conclusion comprise, ou son absence. DO écrit alors « Oratio missing » (l. 164).
+ * Texte de l'oraison, conclusion comprise, ou son absence. DO écrit alors « Oratio missing » (l. 154).
  * @param context Contexte de l'heure.
  */
 export function readDayCollect(context: HourContext): OfficeText | HourAbsence {
@@ -142,7 +142,7 @@ export function readDayCollect(context: HourContext): OfficeText | HourAbsence {
 }
 
 /**
- * Lignes qui précèdent l'oraison (l. 158-217 ; CR n. 247) : le salut, puis « Orémus ». Après les prières, qui ont déjà
+ * Lignes qui précèdent l'oraison (l. 158-218 ; CR n. 247) : le salut, puis « Orémus ». Après les prières, qui ont déjà
  * dit « Dómine, exáudi », DO écrit à la place l'avis de sa cinquième ligne ; un prêtre salue toujours. Rien quand la
  * [Rule] écrit l'oraison avec ce qui l'entoure (« Limit … Oratio » : triduum, défunts).
  * @param context Contexte de l'heure.

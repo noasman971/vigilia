@@ -370,7 +370,7 @@ describe('mémoire écrite dans un office', () => {
     ]);
   });
 
-  test('octave écrite dans l’office concurrent : clé d’une autre mémoire (`or` l. 436-446)', () => {
+  test('octave écrite dans l’office concurrent : clé d’une autre mémoire (`or` l. 449-457)', () => {
     const { blocks } = readMemories(
       [embedded({ key: '9902' })],
       officeSections(HOST, { Commemoratio: piece('Octavæ fictæ') }),

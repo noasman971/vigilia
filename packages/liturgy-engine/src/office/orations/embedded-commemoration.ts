@@ -1,5 +1,5 @@
-// Mémoire écrite dans un office, d'après horas/specials/orationes.pl de Divinum Officium (`oratio` l. 269-338, 398-450
-// et 510-583) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// Mémoire écrite dans un office, d'après horas/specials/orationes.pl de Divinum Officium (`oratio` l. 269-338, 397-460
+// et 508-577) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Mémoire qu'un office écrit lui-même (`[Commemoratio 2]`, sinon `[Commemoratio]` ; phase 5, lot L11 ;
  * `docs/office.md`, 8.2), par exemple les Sept Douleurs le vendredi de la Passion. Ses renvois sont développés
@@ -20,13 +20,13 @@ import { openCelebratedOffice, readOfficeText, type OfficeText } from '../texts/
 import { buildWrittenCommemoration, type CommemorationScript } from './commemoration-script.ts';
 import { noteOrationRule } from './oration-context.ts';
 
-/** Clé de toute mémoire de dimanche écrite dans un office : la dernière remplace les autres (l. 321-324). */
+/** Clé de toute mémoire de dimanche écrite dans un office : la dernière remplace les autres (l. 322-328). */
 const SUNDAY_KEY = 3000;
 
 /** Sorte d'une mémoire écrite, d'après sa clé : `3000`, `79…` (octave), `99…`. */
 const classifyKey = (key: number): number => Math.floor(key / 1000);
 
-/** Section qui porte la mémoire : celle du côté, sinon la commune (l. 279-290). */
+/** Section qui porte la mémoire : celle du côté, sinon la commune (l. 276-284). */
 function readEmbeddedText({ texts }: HourContext, { file, side }: HourCommemoration): OfficeText | null {
   const office = openCelebratedOffice(texts.reader, file, side);
   const own = `Commemoratio ${side}`;
@@ -54,7 +54,7 @@ function selectPiece(
       side === selected.side &&
       classifyKey(Number(other)) === classifyKey(key),
   );
-  // Écrite dans l'office concurrent, une octave prend la clé de toute autre mémoire (l. 436-446).
+  // Écrite dans l'office concurrent, une octave prend la clé de toute autre mémoire (l. 449-457).
   const candidates = sameSort.length === 0 ? pieces : sameSort;
   return candidates[Math.max(siblings.indexOf(selected), 0)] ?? null;
 }

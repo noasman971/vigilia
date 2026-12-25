@@ -62,7 +62,7 @@ export function readOfficeWord(
 
 /**
  * Oraison où « N. » devient le nom du saint, si le fichier de l'office a une section [Name] ; sinon « N. » reste, comme
- * chez DO (`or` l. 137-150, 727 et 742) : le nom d'un autre office n'y entre pas.
+ * chez DO (`or` l. 126-140, 728 et 747) : le nom d'un autre office n'y entre pas.
  * @param texts Textes de l'heure.
  * @param collect Oraison lue.
  * @param office Fichier de l'office dont c'est l'oraison.
@@ -83,7 +83,7 @@ export function readOwnName(texts: OfficeTexts, office: OfficeFile): OfficeText 
 }
 
 /**
- * « v. » en tête, qui fait la grande initiale (`or` l. 243 et 752) ; pas devant un appel, un titre ou une rubrique.
+ * « v. » en tête, qui fait la grande initiale (`or` l. 244 et 760) ; pas devant un appel, un titre ou une rubrique.
  * @param text Oraison.
  */
 export function markInitial(text: string): string {

@@ -1,4 +1,4 @@
-// Conclusion ôtée d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`delconclusio` l. 628-649)
+// Conclusion ôtée d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`delconclusio` l. 627-649)
 // (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Conclusion unique des mémoires (phase 5, lot L11 ; CR n. 249 ; `docs/office.md`, 8.2) : chaque mémoire perd la sienne,
@@ -7,7 +7,7 @@
 
 /**
  * Première ligne qui commence par « $ », sauf « $Oremus », et les lignes vides ou « _ » qui la suivent. En 1960, la
- * branche de DO qui sépare « $Per » et « $Qui » ne joue pas (l. 632).
+ * branche de DO qui sépare « $Per » et « $Qui » ne joue pas (l. 634).
  */
 const CONCLUSION = /^(\$(?!Oremus).*?(?:\n|$)(?:(?:_|\s*)(?:\n|$))*)/mu;
 

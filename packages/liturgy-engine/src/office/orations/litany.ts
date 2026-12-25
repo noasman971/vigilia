@@ -1,4 +1,4 @@
-// Litanies des saints à Laudes, d'après horas/specials.pl de Divinum Officium (l. 363-377) (licence MIT, Copyright (c)
+// Litanies des saints à Laudes, d'après horas/specials.pl de Divinum Officium (l. 367-373) (licence MIT, Copyright (c)
 // 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Litanies majeures (phase 5, lot L11 ; `docs/office.md`, 8.3) : trois paragraphes, les invocations, le psaume 69 avec ses

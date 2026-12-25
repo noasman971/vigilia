@@ -1,4 +1,4 @@
-// Texte d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`getcommemoratio` l. 722-829) (licence
+// Texte d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`getcommemoratio` l. 726-829) (licence
 // MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Mémoire d'un office empêché ou concurrent (phase 5, lot L11 ; `docs/office.md`, 8.2 ; CR n. 251, 252) : le titre,
@@ -6,11 +6,11 @@
  * puis de l'autre, puis dans ses communs ; le verset, enfin, dans le psautier.
  *
  * Quelles mémoires se disent, et dans quel ordre : `HourOffice.commemorations` (lots P11 et L7). Ici, un texte qui
- * manque est une absence ; DO, lui, tait la mémoire sans oraison ni antienne, et écrit « versus missing » (l. 744, 799
+ * manque est une absence ; DO, lui, tait la mémoire sans oraison ni antienne, et écrit « versus missing » (l. 750, 796
  * et 810).
  *
  * Non portés, sans cas en 1960 : les papes, et les versets de l'octave de l'Épiphanie (`Tempora/Epi1-0a`,
- * `Sancti/01-12t` ; l. 764 et 800-803) et du samedi de la Vierge avant une fête du commun des vierges (l. 705, 719).
+ * `Sancti/01-12t` ; l. 765 et 800-803) et du samedi de la Vierge avant une fête du commun des vierges (l. 703, 720).
  * Aucun de ces offices n'est dit en 1960 un jour où la branche joue (2020-2050, oracle des heures).
  */
 import type { HourScriptItem } from '../hour-provider.ts';
@@ -74,7 +74,7 @@ function findCollect(
 }
 
 /**
- * Antienne « O » de la mémoire d'une férie de l'Avent (l. 773-787) : à Vêpres du 17 au 23 décembre ; à Laudes, les 21 et
+ * Antienne « O » de la mémoire d'une férie de l'Avent (l. 781-795) : à Vêpres du 17 au 23 décembre ; à Laudes, les 21 et
  * 23, leur antienne propre. `null` : un autre jour, ou un autre office.
  */
 function describeAdventAntiphon({ texts, namedFile }: CommemorationReading): string | null {
@@ -92,7 +92,7 @@ function readSeasonal(texts: OfficeTexts, section: string): OfficeText | HourAbs
   );
 }
 
-/** Antienne telle que la base la donne (l. 758-787). */
+/** Antienne telle que la base la donne (l. 763-795). */
 function findAntiphon(reading: CommemorationReading): OfficeText | HourAbsence {
   const { texts, commemoration, opened, namedFile } = reading;
   const { side, file } = commemoration;
@@ -121,7 +121,7 @@ function readAntiphon(reading: CommemorationReading): OfficeText | HourAbsence {
   return { ...said, text: said.text.replace(/\s*\*\s*/, ' ') };
 }
 
-/** Verset et réponse (l. 800-811). */
+/** Verset et réponse (l. 798-811). */
 function readVersicle({ texts, commemoration, opened }: CommemorationReading): OfficeText | HourAbsence {
   const { side, file } = commemoration;
   const sections = [`Versum ${side}`, `Versum ${4 - side}`];

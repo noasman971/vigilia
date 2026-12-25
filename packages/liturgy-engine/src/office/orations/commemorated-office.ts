@@ -1,11 +1,11 @@
-// Fichiers d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`getcommemoratio` l. 651-725)
+// Fichiers d'une mémoire, d'après horas/specials/orationes.pl de Divinum Officium (`getcommemoratio` l. 651-724)
 // (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Office commémoré, ouvert pour en lire l'antienne, le verset et l'oraison (phase 5, lot L11 ; `docs/office.md`, 8.2) :
  * son fichier, son titre, et ses communs, sur deux degrés. Aux premières Vêpres, il se lit comme le lendemain (semaine du
  * mois du dimanche qui commence).
  *
- * Non porté : « Comex= », commun propre à la mémoire (`or` l. 690), que seules d'autres versions écrivent.
+ * Non porté : « Comex= », commun propre à la mémoire (`or` l. 698), que seules d'autres versions écrivent.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { readOfficeString } from '../../calendar/office-string.ts';
@@ -40,7 +40,7 @@ function computeNextDay(date: CivilDate): CivilDate {
   return dayOfYear === countDaysInYear(date.year) ? date : convertDayOfYearToDate(date.year, dayOfYear + 1);
 }
 
-/** Fichier d'un commun nommé par une ligne de [Rank], forme pascale comprise (l. 691-693, 702-704). */
+/** Fichier d'un commun nommé par une ligne de [Rank], forme pascale comprise (l. 699-701, 709-711). */
 function describeCommonFile(texts: OfficeTexts, name: string): FileId {
   const isPaschal = /^C[1-3](?![v\d])/.test(name) && /Pasc/i.test(texts.day.week);
   const file = isPaschal ? name.replace(/p?$/, 'p') : name;
@@ -52,7 +52,7 @@ function readCommonName(field: string): string | null {
   return /(?:ex|vide)\s+(.*)$/i.exec(field.trimEnd())?.[1] ?? null;
 }
 
-/** Communs d'une mémoire, sur deux degrés (l. 688-717). */
+/** Communs d'une mémoire, sur deux degrés (l. 696-721). */
 function listCommons(texts: OfficeTexts, field: string | null): readonly FileId[] {
   const first = field === null ? null : readCommonName(field);
   if (first === null) return [];

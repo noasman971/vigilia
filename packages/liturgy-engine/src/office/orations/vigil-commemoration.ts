@@ -4,7 +4,7 @@
  * Mémoire d'une vigile à Laudes (phase 5, lot L11 ; `docs/office.md`, 8.2 ; CR n. 252) : antienne et verset de la férie,
  * au psautier, et l'oraison propre. Quand elle se dit : lot L7. Aucun cas en 2020-2050 ; confronté à DO par `test:oracle`.
  *
- * Non porté : `[Oratio Vigilia]` (l. 862), absente de la base.
+ * Non porté : `[Oratio Vigilia]` (l. 866-867), absente de la base.
  */
 import type { FileId } from '@vigilia/content-schema';
 import { readOfficeHeaders } from '../../calendar/office-string.ts';
@@ -28,7 +28,7 @@ function readFerial(texts: OfficeTexts, section: string): OfficeText | HourAbsen
   );
 }
 
-/** Oraison de la vigile, sinon celle du commun des vigiles des apôtres (l. 854-861). */
+/** Oraison de la vigile, sinon celle du commun des vigiles des apôtres (l. 858-865). */
 function findCollect(texts: OfficeTexts, file: FileId, commune: string | null): OfficeText | null {
   const own = readFileText(texts, file, 'Oratio');
   if (own !== null || !/^(?:ex|vide) C1v/.test(commune ?? '')) return own;
@@ -38,7 +38,7 @@ function findCollect(texts: OfficeTexts, file: FileId, commune: string | null): 
   return insertOwnName(texts, common, { file, overlay: null });
 }
 
-/** Oraison sans la ligne de titre « !… » qu'elle peut porter, et ce titre (l. 868). */
+/** Oraison sans la ligne de titre « !… » qu'elle peut porter, et ce titre (l. 872). */
 function splitWrittenTitle(collect: OfficeText): {
   readonly title: string | null;
   readonly collect: OfficeText;
@@ -78,7 +78,7 @@ export function readVigilCommemoration(
   });
 }
 
-/** Antienne sans l'astérisque de l'intonation (l. 884). */
+/** Antienne sans l'astérisque de l'intonation (l. 886). */
 function removeIntonationMark(antiphon: OfficeText | HourAbsence): OfficeText | HourAbsence {
   return 'kind' in antiphon ? antiphon : { ...antiphon, text: antiphon.text.replace(/\s*\*\s*/, ' ') };
 }
