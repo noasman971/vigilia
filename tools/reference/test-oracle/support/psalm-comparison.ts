@@ -190,7 +190,7 @@ export function compareCalls(hour: OracleHour, section: OracleHourSection, base:
 }
 
 /** Morceau rendu, sous la forme que DO affiche. */
-function displayItem(item: HourItem): string {
+export function displayItem(item: HourItem): string {
   if (item.kind === 'psalm') return describePsalm({ psalm: item as PsalmPiece, doxology: null });
   if (item.kind === 'text') return addFinalDots(item.text);
   if (item.kind === 'omission') return (item as { notice?: string | null }).notice ?? '';
@@ -205,7 +205,7 @@ const addFinalDots = (text: string): string =>
   );
 
 /** Marques de mise en page, blancs, rang des psaumes : ce que l'affichage de DO change sans toucher au texte. */
-const removeLayout = (text: string): string =>
+export const removeLayout = (text: string): string =>
   text
     .replace(/\{:.*?:\}/gu, '')
     .replace(/<br\/>|<\/?span[^>]*>|<<|>>|[«»]|\/:|:\//gu, ' ')
