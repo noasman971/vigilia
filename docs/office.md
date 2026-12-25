@@ -11,9 +11,10 @@ de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et se
 assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10),
 oraison, mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), jours à part (10,
 lot L15), commande `hour` et mesure des heures (14.1, lot L17), écran d'une heure dans l'app (4.6, lot L18). **Les huit
-heures se composent en entier**, de la date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la
-politique de fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une décision du registre.
-Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+heures se composent en entier**, de la date à l'heure (`computeHour`),
+égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un
+autre texte, chacune par une décision du registre. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige
+s'il y a lieu, et note ce qu'il a vérifié.
 
 Ces 25 heures sur 90 584 [exécuté, 2020-2050] : de Matines à None, les samedis 12 janvier 2030, 2036, 2041 et 2047, samedi
 de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux Sang au lieu du
