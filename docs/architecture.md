@@ -188,13 +188,13 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
 | Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
-| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à la sauvegarde suivante, et par « Effacer mes données » ; aussitôt si la création échoue |
+| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à l'envoi suivant, et par « Effacer mes données » ; aussitôt si l'envoi échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
 (`screens/mass/mass-place.ts`). À l'office : celle d'aujourd'hui ou de la veille (`screens/office/hour-place.ts`). Les
 avertissements du journal ne nomment ni le jour, ni la messe, ni l'heure.
 
-L'app n'envoie rien ; une sauvegarde part par la feuille de partage du téléphone, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
+L'app n'envoie rien ; une sauvegarde va dans un dossier choisi (Android) ou part par la feuille de partage, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
 
 ## Comparaison et non-régression (`tools/reference`)
 

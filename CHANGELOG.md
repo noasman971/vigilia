@@ -118,7 +118,7 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - **Angélus et *Regina cæli*** : celui du jour, l'autre à une touche. Le texte de l'Angélus manque encore : l'app le dit.
 - **Neuvaines** : une fête, un premier jour, des prières au choix. L'app dit quel jour on est, et ne dit jamais qu'un jour manque.
 - **Sauvegarde** : garder ses réglages et ses neuvaines dans un fichier, et les restaurer sur un autre téléphone. Le fichier n'est pas protégé par un
-  mot de passe : l'app le dit avant.
+  mot de passe : l'app le dit avant. Sur Android, il va dans un dossier choisi ; l'envoyer à une autre app vient en second.
 - **« Effacer mes données »** : tout part d'un coup, après confirmation.
 - **Pas de rappel pour l'instant** : l'app n'en propose aucun, car aucun ne sonnerait encore.
 - Android : la permission de vibrer est rétablie, pour le chapelet. Deux paquets de plus, `expo-haptics` et `expo-sharing` (licence MIT).

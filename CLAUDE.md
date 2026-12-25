@@ -14,7 +14,8 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
 - Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
   règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
-- Jamais essayés : écrans des dévotions sur un émulateur, force des vibrations, feuille de partage, choix d'un fichier.
+- Essayé sur l'émulateur Android (Expo Go) : garder une sauvegarde dans un dossier, effacer, restaurer. Jamais : vrai téléphone, force des vibrations,
+  iOS.
 - Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
 
 **Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots

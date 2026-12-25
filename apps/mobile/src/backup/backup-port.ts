@@ -1,10 +1,21 @@
-/** Fichiers de sauvegarde sur le téléphone : seul fichier qui les écrit, les partage et les fait choisir. */
+/** Fichiers de sauvegarde sur le téléphone : seul fichier qui les écrit, les envoie et les fait choisir. */
 import { Directory, File, Paths } from 'expo-file-system';
 import { shareAsync } from 'expo-sharing';
 import { Platform } from 'react-native';
 import type { PickedFile } from './read-picked-backup';
 
 export interface BackupPort {
+  /**
+   * Vrai si le fichier peut aller droit dans un dossier du téléphone : sur Android, dont la feuille de partage n'offre
+   * parfois que des services en ligne. Celle d'iOS a « Enregistrer dans Fichiers ».
+   */
+  readonly canSave: boolean;
+  /**
+   * Fait choisir un dossier, puis y écrit le fichier. Android renomme de lui-même si le nom est pris.
+   * @returns Faux si la personne renonce : rien n'est écrit.
+   * @throws Si le fichier ne s'écrit pas. Un fichier coupé est alors ôté du dossier.
+   */
+  save(name: string, text: string): Promise<boolean>;
   /**
    * Écrit le fichier dans le cache de l'app, puis ouvre la feuille de partage du téléphone. Elle ne dit pas si la
    * personne a gardé le fichier. La copie reste : l'app qui reçoit peut encore la lire. `removeCopies` l'ôte plus tard.
@@ -28,6 +39,31 @@ function removeCopies(): void {
   if (copies.exists) copies.delete();
 }
 
+/**
+ * Dossier « Documents », où s'ouvre le choix. Android 11 et suivants refusent « Téléchargements » et la racine du
+ * téléphone ; il le dit lui-même.
+ */
+const FIRST_FOLDER = 'content://com.android.externalstorage.documents/document/primary%3ADocuments';
+
+/** `null` si la personne renonce : `expo-file-system` lève alors une erreur, à distinguer d'une panne par son code. */
+async function pickFolder(): Promise<Directory | null> {
+  try {
+    return await Directory.pickDirectoryAsync(FIRST_FOLDER);
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ERR_PICKER_CANCELLED') return null;
+    throw error;
+  }
+}
+
+/** Un fichier coupé passerait pour une sauvegarde. */
+function removeCutFile(file: File): void {
+  try {
+    file.delete();
+  } catch (error) {
+    console.warn('Sauvegarde coupée non ôtée.', error);
+  }
+}
+
 /** Après un échec, la feuille ne s'est pas ouverte : aucune app ne lit la copie, et son texte est en clair. */
 function removeFailedCopy(): void {
   try {
@@ -39,6 +75,21 @@ function removeFailedCopy(): void {
 }
 
 export const backupPort: BackupPort = {
+  get canSave() {
+    return Platform.OS === 'android';
+  },
+  async save(name, text) {
+    const folder = await pickFolder();
+    if (folder === null) return false;
+    const file = folder.createFile(name, 'application/json');
+    try {
+      file.writeSync(text);
+    } catch (error) {
+      removeCutFile(file);
+      throw error;
+    }
+    return true;
+  },
   async share(name, text) {
     removeCopies();
     try {

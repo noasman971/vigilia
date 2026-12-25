@@ -44,31 +44,64 @@ beforeEach(() => void takeReadyPhone());
 afterEach(() => jest.restoreAllMocks());
 
 describe('« Créer une sauvegarde »', () => {
-  it('dit d’abord que le fichier n’est pas protégé, puis ouvre la feuille de partage, sans dire « sauvegardé »', async () => {
+  const SEND = 'Envoyer la sauvegarde à une autre app';
+  const isWhole = (file: { readonly text: string } | null) =>
+    expect(readBackup(file?.text ?? '', readNovenas)).toMatchObject({ kind: 'ready', content: BACKUP });
+  const openWithData = async () => {
     keep({ [SETTINGS_KEY]: JSON.stringify(BACKUP.settings), 'novenas.v1': JSON.stringify([NOVENA]) });
     await openApp('/reglages');
+  };
+
+  it('Android : dit d’abord que le fichier n’est pas protégé, puis l’écrit dans le dossier choisi, et le dit', async () => {
+    await openWithData();
     expect(screen.getByText(/n’est pas protégé par un mot de passe/)).toBeOnTheScreen();
     await press('Créer une sauvegarde');
-    // Un second appui pendant la feuille ne la rouvre pas, et ne dit pas d'échec.
-    await press('Créer une sauvegarde');
-    expect(backupPort.sheetCount).toBe(1);
-    expect(backupPort.copy?.name).toBe('vigilia-sauvegarde-2026-12-23.json');
-    expect(readBackup(backupPort.copy?.text ?? '', readNovenas)).toMatchObject({
-      kind: 'ready',
-      content: BACKUP,
-    });
-    await act(async () => backupPort.closeSheet());
-    expect(screen.queryByText(/sauvegardé|n’a pas pu/i)).toBeNull();
-    await press('Créer une sauvegarde');
-    expect(backupPort.sheetCount).toBe(2);
-    await act(async () => backupPort.closeSheet());
+    expect(await screen.findByText(/^Votre sauvegarde est dans le dossier/)).toBeOnTheScreen();
+    expect(backupPort.saved?.name).toBe('vigilia-sauvegarde-2026-12-23.json');
+    isWhole(backupPort.saved);
+    expect(backupPort.sheetCount).toBe(0);
   });
 
-  it('un échec se dit', async () => {
+  it('Android : renoncer au dossier ne dit rien, et n’écrit rien', async () => {
+    await openWithData();
+    backupPort.choosesFolder = false;
+    await press('Créer une sauvegarde');
+    expect(backupPort.saved).toBeNull();
+    expect(screen.queryByText(/^Votre sauvegarde est|n’a pas pu/)).toBeNull();
+  });
+
+  it.each([
+    ['Android, « Envoyer… »', true, SEND],
+    ['iPhone, « Créer… »', false, 'Créer une sauvegarde'],
+  ])(
+    '%s : ouvre la feuille de partage, sans dire que le fichier est gardé',
+    async (_phone, canSave, button) => {
+      backupPort.canSave = canSave;
+      await openWithData();
+      expect(screen.queryAllByRole('button', { name: SEND })).toHaveLength(canSave ? 1 : 0);
+      await press(button);
+      // Un second appui pendant la feuille ne la rouvre pas, et ne dit pas d'échec.
+      await press(button);
+      expect(backupPort.sheetCount).toBe(1);
+      expect(backupPort.copy?.name).toBe('vigilia-sauvegarde-2026-12-23.json');
+      isWhole(backupPort.copy);
+      await act(async () => backupPort.closeSheet());
+      expect(screen.queryByText(/^Votre sauvegarde est|n’a pas pu/)).toBeNull();
+      await press(button);
+      expect(backupPort.sheetCount).toBe(2);
+      await act(async () => backupPort.closeSheet());
+    },
+  );
+
+  it('un échec se dit, à l’écriture comme à l’envoi', async () => {
     silenceWarnings();
     await openApp('/reglages');
     backupPort.failure = new Error('disque plein');
     await press('Créer une sauvegarde');
+    expect(
+      await screen.findByText(/^La sauvegarde n’a pas pu être écrite dans ce dossier/),
+    ).toBeOnTheScreen();
+    await press(SEND);
     expect(await screen.findByText(/^La sauvegarde n’a pas pu être créée/)).toBeOnTheScreen();
   });
 

@@ -6,6 +6,8 @@ import type { BackupPort } from '../src/backup/backup-port';
 /** Fichiers et dossiers du téléphone simulé, par adresse. */
 const mockFiles = new Map<string, string>();
 let mockPicked: { uri: string; size: number } | null = null;
+/** Dossier choisi, ou ce que lève `expo-file-system` : la personne renonce, ou le choix échoue. */
+let mockFolder: string | Error = '';
 /** Pannes du téléphone simulé : place qui manque au milieu de l'écriture, dossier qui résiste à l'effacement. */
 let mockWriteFailure: Error | null = null;
 let mockDeleteFailure: Error | null = null;
@@ -30,6 +32,14 @@ jest.mock('expo-file-system', () => {
       if (mockDeleteFailure !== null) throw mockDeleteFailure;
       for (const uri of [...mockFiles.keys()]) if (uri.startsWith(this.uri)) mockFiles.delete(uri);
     }
+    createFile(name: string, type: string) {
+      mockFiles.set(`${this.uri}/${name}`, `<vide, ${type}>`);
+      return new File(this, name);
+    }
+    static pickDirectoryAsync = async () => {
+      if (typeof mockFolder !== 'string') throw mockFolder;
+      return new Directory(mockFolder);
+    };
   }
   class File extends Entry {
     size = mockPicked?.size ?? 0;
@@ -39,6 +49,7 @@ jest.mock('expo-file-system', () => {
     }
     text = async () => mockFiles.get(this.uri);
     delete() {
+      if (mockDeleteFailure !== null) throw mockDeleteFailure;
       if (!mockFiles.delete(this.uri)) throw new Error('absent');
     }
     static pickFileAsync = async () =>
@@ -98,6 +109,42 @@ describe('une création qui échoue ne laisse aucun texte en clair dans le cache
     refuseSheet();
     mockDeleteFailure = new Error('dossier occupé');
     await expect(backupPort.share('s.json', 'texte en clair')).rejects.toBe(failure);
+    expect(warn).toHaveBeenCalledWith(expect.any(String), mockDeleteFailure);
+  });
+});
+
+describe('Android : dans le dossier choisi', () => {
+  const FOLDER = 'content://tree/Documents';
+  const cancelled = Object.assign(new Error('cancelled'), { code: 'ERR_PICKER_CANCELLED' });
+  beforeEach(() => void (mockFolder = FOLDER));
+  const listSaved = () => [...mockFiles].filter(([uri]) => uri.startsWith(FOLDER));
+
+  it('écrit le fichier entier, sans copie dans le cache ; un iPhone n’y a pas droit', async () => {
+    expect(backupPort.canSave).toBe(true);
+    expect(await backupPort.save('s.json', 'texte')).toBe(true);
+    expect(Object.fromEntries(mockFiles)).toEqual({
+      'file:///cache/autre.bin': 'autre',
+      [`${FOLDER}/s.json`]: 'texte',
+    });
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    expect(backupPort.canSave).toBe(false);
+  });
+
+  it('renoncer n’écrit rien ; un choix qui échoue se dit', async () => {
+    mockFolder = cancelled;
+    expect(await backupPort.save('s.json', 'texte')).toBe(false);
+    mockFolder = new Error('aucune app de fichiers');
+    await expect(backupPort.save('s.json', 'texte')).rejects.toBe(mockFolder);
+    expect(listSaved()).toEqual([]);
+  });
+
+  it('une écriture coupée ne laisse pas de faux fichier ; s’il résiste, c’est noté', async () => {
+    mockWriteFailure = new Error('plus de place');
+    await expect(backupPort.save('s.json', 'texte')).rejects.toBe(mockWriteFailure);
+    expect(listSaved()).toEqual([]);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    mockDeleteFailure = new Error('dossier occupé');
+    await expect(backupPort.save('s.json', 'texte')).rejects.toBe(mockWriteFailure);
     expect(warn).toHaveBeenCalledWith(expect.any(String), mockDeleteFailure);
   });
 });
