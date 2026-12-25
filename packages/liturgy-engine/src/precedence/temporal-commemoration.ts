@@ -42,14 +42,22 @@ const EPIPHANY_RANK = 5.6;
 /** Épiphanie commémorée à Laudes (`hc` l. 534-537 et 772-778). */
 const EPIPHANY_FILE = 'Sancti/01-06';
 
-/** Règle du temporal qui retient toute mémoire (l. 686-687, 724-725). */
+/**
+ * Vrai si la règle du temporal gagnant admet une mémoire : ni « omit … commemoratio », ni « No commemoratio »
+ * (l. 686-687, 724-725).
+ * @param temporal Temporal gagnant.
+ */
 export function isCommemorationAllowedBy(temporal: OccurrenceSide): boolean {
   return (
     !matchesRule(temporal.rule, /omit.*? commemoratio/i) && !matchesRule(temporal.rule, /No commemoratio/i)
   );
 }
 
-/** Le temporal est-il commémoré sous le saint gagnant (l. 537-540) ? */
+/**
+ * Vrai si le temporal est commémoré sous le saint gagnant (l. 537-540).
+ * @param saint Saint gagnant.
+ * @param temporal Temporal perdant.
+ */
 export function isTemporalCommemorated(saint: OccurrenceSide, temporal: OccurrenceSide): boolean {
   const threshold = saint.value >= 5 ? 2.1 : 1.5;
   return (
