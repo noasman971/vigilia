@@ -98,7 +98,7 @@ concurrence, sans Écriture du jour. Le champ `kind` les distingue ; une partie 
 4. **Une absence n'est jamais un texte** : là où DO écrit « missing » ou « versus missing », le moteur rend
    `HourAbsence` (fichier et section cherchés). L'app l'affiche absente.
 5. **Une omission voulue porte sa raison** (`HourOmission`) : règle, temps, nature de l'office, classe, remplacée,
-   dite par l'heure qui suit ; et ses numéros du Code.
+   dite par l'heure qui suit, texte que ses conditions vident ; et ses numéros du Code.
 6. **Chaque morceau garde ses sources**, avec leur provenance (`proper-of-time`, `proper-of-saints`, `common`,
    `psalter`, `ordinary`). La phrase de DO (« ex Proprio Sanctorum ») n'est pas portée : l'app compose la sienne.
 7. **Aucun état partagé.** DO emploie une trentaine de variables globales, dont deux `$precesferiales` distinctes. Une
@@ -270,7 +270,7 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     par le même `readFileText`, preces comprises (provenance `psalter`). Une seule fonction ajoute « allelúja »
     (`addPaschalAlleluia`) : elle garde les sources et la marque d'un texte absent, et note la règle une fois.
   - **Types.** `HourPartKey` a `chapter-office` ; `HourPsalmPiece`, `heading` et `resumesAntiphon` ; `HourOmission`,
-    `token` et `notice` ; `HourPart`, `title` et `isAssembled`.
+    `token` et `notice` ; `HourPart`, `title` et `isAssembled` ; `HourOmissionReason`, `empty-text`.
   - **Ce que l'appelant dit à une prière.** `HourContext.isPriest`, et ce que les parties déjà dites annoncent
     (`HourProgress` : preces, litanies). Les réglages d'une heure sont ceux de ses textes, sans copie.
 - **L9.** Psaumes et antiennes des petites heures, Prime comprise, et de Complies (`psalmi_minor`) ; hymnes ; capitule
