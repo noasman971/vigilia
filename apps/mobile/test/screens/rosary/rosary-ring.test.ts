@@ -29,20 +29,17 @@ const radiusOf = ({ sizes }: RosaryRing, { ave }: RingBead) => (ave === null ? s
 /** Longueur du fil, mesurée sur le tracé lui-même : lignes droites et quarts de cercle. */
 function measureCord(cord: string): number {
   let [x, y] = [0, 0];
-  let start = { x, y };
   let length = 0;
-  for (const [, command = '', values = ''] of cord.matchAll(/([MHVAZ])([^MHVAZ]*)/g)) {
+  for (const [, command = '', values = ''] of cord.matchAll(/([MHVA])([^MHVA]*)/g)) {
     const numbers = values.trim().split(/\s+/).map(Number);
     const target = {
       M: () => ({ x: numbers[0]!, y: numbers[1]! }),
       H: () => ({ x: numbers[0]!, y }),
       V: () => ({ x, y: numbers[0]! }),
       A: () => ({ x: numbers[5]!, y: numbers[6]! }),
-      Z: () => start,
     }[command]!();
     const straight = Math.hypot(target.x - x, target.y - y);
-    if (command === 'M') start = target;
-    else length += command === 'A' ? (numbers[0]! * Math.PI) / 2 : straight;
+    if (command !== 'M') length += command === 'A' ? (numbers[0]! * Math.PI) / 2 : straight;
     ({ x, y } = target);
   }
   return length;
@@ -51,8 +48,14 @@ function measureCord(cord: string): number {
 describe.each(FRAMES)('zone de $width sur $height', (frame) => {
   const ring = describeRosaryRing(frame);
 
-  test('la longueur calculée est celle du tracé', () => {
-    expect(ring.length).toBeCloseTo(measureCord(ring.cord), 6);
+  test('la longueur calculée est celle du tracé, blanc de la croix compris', () => {
+    expect(ring.length).toBeCloseTo(measureCord(ring.cord) + 2 * ring.sizes.crossGap, 6);
+  });
+
+  test('le fil s’ouvre autour de la croix, d’un blanc égal de chaque côté', () => {
+    const { x, y } = ring.cross;
+    expect(ring.cord.startsWith(`M${x - ring.sizes.crossGap} ${y} `)).toBe(true);
+    expect(ring.cord.endsWith(` H${x + ring.sizes.crossGap}`)).toBe(true);
   });
 
   test('onze grains par dizaine, tous dans la zone', () => {
@@ -81,7 +84,7 @@ describe.each(FRAMES)('zone de $width sur $height', (frame) => {
   test('aucun grain n’en touche un autre, ni la croix', () => {
     for (const [index, bead] of ring.beads.entries()) {
       const radius = radiusOf(ring, bead) + STROKE;
-      expect(measureGap(bead, ring.cross)).toBeGreaterThan(radius + ring.sizes.crossDisc);
+      expect(measureGap(bead, ring.cross)).toBeGreaterThan(radius + ring.sizes.crossGap);
       for (const other of ring.beads.slice(index + 1)) {
         expect(measureGap(bead, other)).toBeGreaterThan(radius + radiusOf(ring, other));
       }

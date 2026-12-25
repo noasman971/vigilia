@@ -15,7 +15,7 @@ type StepFieldProps = {
   /** Prière à dire ; `null` : le texte est masqué. */
   readonly blocks: readonly DisplayBlock[] | null;
   readonly layout: RosaryLayout;
-  /** Vrai aux trois premières touches. */
+  /** Vrai aux trois premières touches. Sa place reste ensuite : le compte et la prière ne sautent pas. */
   readonly hasHint: boolean;
 };
 
@@ -24,7 +24,7 @@ export function StepField({ words, blocks, layout, hasHint }: StepFieldProps) {
   const { arrangement } = layout;
   const title = <StepTitle lines={words.title} arrangement={arrangement} />;
   const count = <StepCount words={words} size={layout.countSize} place="besidePrayer" />;
-  const hint = hasHint && <Hint gap={layout.hintGap} />;
+  const hint = <Hint gap={layout.hintGap} isShown={hasHint} />;
   if (blocks === null) {
     return (
       <>
@@ -88,12 +88,12 @@ function StepPrayer({ blocks, layout: { inset, sizeRatio, prayerPadding } }: Ste
   );
 }
 
-const Hint = ({ gap }: { readonly gap: number }) => (
+const Hint = ({ gap, isShown }: { readonly gap: number; readonly isShown: boolean }) => (
   <AppText
     type="small"
     family={FONT.textItalic}
     tone="inkSoft"
-    style={{ textAlign: 'center', marginTop: gap }}
+    style={{ textAlign: 'center', marginTop: gap, opacity: isShown ? 1 : 0 }}
   >
     Touchez la page pour avancer.
   </AppText>

@@ -25,8 +25,8 @@ export type RingSizes = {
   readonly paterTick: number;
   /** Rayon de l'anneau de la lampe. */
   readonly lampRing: number;
-  /** Rayon du fond de la croix, qui coupe le fil. */
-  readonly crossDisc: number;
+  /** Blanc du fil de chaque côté de la croix. Un blanc, et non un disque de fond : la lueur passe derrière. */
+  readonly crossGap: number;
 };
 
 export type RosaryRing = {
@@ -47,7 +47,7 @@ export type RingFrame = {
 };
 
 const CORNER_RADIUS = 26;
-const CROSS_DISC = 13;
+const CROSS_GAP = 13;
 const PHONE = { inset: 19, beadScale: 1, lampRing: 12.5 } as const;
 const TABLET = { inset: 40, beadScale: 1.3, lampRing: 16 } as const;
 /** Distance du fil au bord de la zone, en dp. */
@@ -127,10 +127,12 @@ function listStretches({ left, right, top, bottom, radius, middle }: CordBox): S
   ];
 }
 
+/** Tracé du fil, ouvert autour de la croix. */
 function writeCord({ left, right, top, bottom, radius, middle }: CordBox): string {
+  const gap = Math.min(CROSS_GAP, middle - left - radius);
   const turnTo = (x: number, y: number) => `A${radius} ${radius} 0 0 1 ${x} ${y}`;
   return [
-    `M${middle} ${bottom}`,
+    `M${middle - gap} ${bottom}`,
     `H${left + radius}`,
     turnTo(left, bottom - radius),
     `V${top + radius}`,
@@ -139,7 +141,7 @@ function writeCord({ left, right, top, bottom, radius, middle }: CordBox): strin
     turnTo(right, top + radius),
     `V${bottom - radius}`,
     turnTo(right - radius, bottom),
-    'Z',
+    `H${middle + gap}`,
   ].join(' ');
 }
 
@@ -183,7 +185,7 @@ function describeSizes(aveStep: number, { beadScale, lampRing }: typeof PHONE | 
     aveTick: BEAD.aveTick * scale,
     paterTick: BEAD.paterTick * scale,
     lampRing,
-    crossDisc: CROSS_DISC,
+    crossGap: CROSS_GAP,
   };
 }
 

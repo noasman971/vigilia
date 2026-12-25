@@ -189,11 +189,10 @@ it('le lecteur d’écran peut demander le texte de la prière, sans avancer', a
   expect(readPlace().step).toBe(4);
 });
 
-it('l’aide disparaît après trois touches', async () => {
+it('l’aide disparaît après trois touches, et garde sa place : rien ne saute', async () => {
   await openAtStep(4);
-  for (const isShown of [true, true, true, false]) {
-    const hints = screen.queryAllByText(HINT, { includeHiddenElements: true });
-    expect(hints).toHaveLength(isShown ? 1 : 0);
+  for (const opacity of [1, 1, 1, 0]) {
+    expect(screen.getByText(HINT, { includeHiddenElements: true })).toHaveStyle({ opacity });
     await touchPage();
   }
 });
@@ -279,9 +278,9 @@ it.each<[string, WindowSize, boolean]>([
   expect(screen.getByText('5', hidden)).toBeOnTheScreen();
   expect(screen.getByText('sur 10', hidden)).toBeOnTheScreen();
   expect(screen.getByText(/^Ave,? María/, hidden)).toBeOnTheScreen();
-  // Dix *Ave* de la dizaine, le fond de la croix et l'anneau de la lampe.
+  // Dix *Ave* de la dizaine et l'anneau de la lampe : aucun disque de fond ne coupe la lueur.
   const zone = screen.getByTestId('rosary-zone').toJSON();
-  expect(JSON.stringify(zone).match(/"RNSVGCircle"/g)).toHaveLength(12);
+  expect(JSON.stringify(zone).match(/"RNSVGCircle"/g)).toHaveLength(11);
   for (const name of ['Retour', 'Précédent', 'Mystères et réglages du chapelet', 'Suivant']) {
     expect(screen.getByRole('button', { name })).toBeOnTheScreen();
   }

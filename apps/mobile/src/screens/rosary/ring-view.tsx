@@ -56,7 +56,6 @@ export function RingView({ width, height, step, color, inkDistance }: RingViewPr
       {color !== null && <Lamp place={lamp} color={color} inkDistance={inkDistance} />}
       <Svg width={width} height={height}>
         <Path d={ring.cord} fill="none" stroke={colors.hairline} strokeWidth={STROKE.hair} />
-        <Circle cx={ring.cross.x} cy={ring.cross.y} r={ring.sizes.crossDisc} fill={colors.background} />
         <Text
           x={ring.cross.x}
           y={ring.cross.y + CROSS.baseline}
