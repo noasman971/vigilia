@@ -68,6 +68,16 @@ describe.each(FRAMES)('zone de $width sur $height', (frame) => {
     }
   });
 
+  test('un trait se dessine en travers du fil', () => {
+    for (const [index, { normal }] of ring.beads.entries()) {
+      const [before, after] = [ring.beads[index - 1], ring.beads[index + 1]];
+      if (before === undefined || after === undefined) continue;
+      const along = normal.x * (after.x - before.x) + normal.y * (after.y - before.y);
+      // Zéro sur un bord droit ; un peu plus dans un coin, où les deux voisins ne sont pas symétriques.
+      expect(Math.abs(along) / measureGap(before, after)).toBeLessThan(0.6);
+    }
+  });
+
   test('aucun grain n’en touche un autre, ni la croix', () => {
     for (const [index, bead] of ring.beads.entries()) {
       const radius = radiusOf(ring, bead) + STROKE;

@@ -36,6 +36,16 @@ describe('catalogue', () => {
     expect(met).toEqual(PRAYER_GROUPS);
   });
 
+  test('l’ordre de plusieurs morceaux est celui des gabarits de l’office', () => {
+    // `horas` `Ordinarium/Prima`, l. 48-50 et 76-77 ; `Ordinarium/Completorium`, l. 58-60 (docs/devotions.md).
+    const severalParts = PRAYERS.filter(({ parts }) => parts.length > 1);
+    expect(severalParts.map(({ id, parts }) => [id, ...parts.map(({ section }) => section)])).toEqual([
+      ['domine-deus', 'Oremus', 'oratio_Domine', 'Per Dominum'],
+      ['dirigere', 'dirigere', 'Amen'],
+      ['visita', 'Oremus', 'Oratio Visita_', 'Per Dominum'],
+    ]);
+  });
+
   test('aucune lettre à accent de lecture : signe d’un texte latin recopié', () => {
     const source = readFile('../../src/devotions/prayer-catalogue.ts').normalize('NFC');
     expect(source.match(/[áíóúýǽ]/giu)).toBeNull();

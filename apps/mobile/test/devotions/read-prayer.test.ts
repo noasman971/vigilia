@@ -16,6 +16,8 @@ const HYMN = ['v. Lorem ipsum', 'Dolor sit', 'Amet.', '_', '* Sed do', 'Eiusmod'
 const texts = createMemoryTextLookup([
   { ...OFFICE_PRAYERS, section: 'Conclusio', text: 'r. Magna, aliqua.\nR. Ut.' },
   { ...OFFICE_PRAYERS, section: 'Gloria', text: 'V. Enim, * minim.' },
+  // Texte que la base peut avoir, mais dont l'office seul sait quand il se dit (lot D11).
+  { ...OFFICE_PRAYERS, section: 'Gloria1', text: 'V. Enim.' },
   { ...MASS_PRAYERS, section: 'Conclusio', text: 'r. Magna aliqua.\nR. Ut.' },
   { ...MASS_PRAYERS, section: 'Gloria', text: 'V. Enim, minim.' },
   { ...FILE, section: 'Oratio', text: 'v. Lorem ipsum.\n$Conclusio' },
