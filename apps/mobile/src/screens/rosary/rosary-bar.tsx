@@ -35,8 +35,9 @@ export function RosaryBar(props: RosaryBarProps) {
     { minHeight: layout.barHeight, paddingHorizontal: layout.barPadding },
     isShared && styles.half,
   ];
+  // Une vue par commande (`key`) : quand la barre passe à une rangée, « Précédent » gardait le nom de « Mystères ».
   const previous = (
-    <Touchable disabled={onPrevious === null} onPress={onPrevious ?? undefined} style={size}>
+    <Touchable key="previous" disabled={onPrevious === null} onPress={onPrevious ?? undefined} style={size}>
       <AppText type="ui" tone={onPrevious === null ? 'inkSoft' : 'ink'}>
         Précédent
       </AppText>
@@ -44,16 +45,30 @@ export function RosaryBar(props: RosaryBarProps) {
   );
   const settings = (
     <>
-      <Touchable accessibilityLabel="Mystères et réglages du chapelet" onPress={onOpenMysteries} style={size}>
+      <Touchable
+        key="mysteries"
+        accessibilityLabel="Mystères et réglages du chapelet"
+        onPress={onOpenMysteries}
+        style={size}
+      >
         <AppText type="ui">Mystères</AppText>
       </Touchable>
-      <Touchable accessibilityLabel="Aa, réglages de lecture" onPress={onOpenTextSettings} style={size}>
+      <Touchable
+        key="text-settings"
+        accessibilityLabel="Aa, réglages de lecture"
+        onPress={onOpenTextSettings}
+        style={size}
+      >
         <AaMark />
       </Touchable>
     </>
   );
   const next = (
-    <Touchable onPress={onNext ?? onFinish} style={[size, styles.next, { backgroundColor: colors.selected }]}>
+    <Touchable
+      key="next"
+      onPress={onNext ?? onFinish}
+      style={[size, styles.next, { backgroundColor: colors.selected }]}
+    >
       <AppText type={isShared ? 'ui' : 'lead'} family={FONT.textSemiBold}>
         {onNext === null ? 'Terminer' : 'Suivant'}
       </AppText>
