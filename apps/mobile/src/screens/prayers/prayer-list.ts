@@ -11,12 +11,13 @@ export type DevotionLink = {
   readonly title: string;
   /** Phrase sous le nom, ou `null`. */
   readonly detail: string | null;
-  readonly address: '/chapelet';
+  readonly address: '/chapelet' | '/angelus';
 };
 
 /** Lignes du haut, dans l'ordre. La première est le bloc principal de l'écran. */
 export const DEVOTION_LINKS: readonly [DevotionLink, ...DevotionLink[]] = [
   { title: 'Chapelet', detail: null, address: '/chapelet' },
+  { title: 'Angélus et Regina cæli', detail: null, address: '/angelus' },
 ];
 
 const GROUP_NAMES: Readonly<Record<PrayerGroup, string>> = {

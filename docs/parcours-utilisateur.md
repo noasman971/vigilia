@@ -134,7 +134,7 @@ avant qu'il soit prêt.
 
 ## Dévotions et rappels (phase 6, en cours)
 
-Codé : la liste des prières, la page d'une prière, le chapelet sans vibration. Le reste est décidé, pas encore codé.
+Codé : la liste des prières, la page d'une prière, le chapelet sans vibration, l'écran de l'Angélus et du *Regina cæli*. Le reste est décidé, pas encore codé.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
 maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
@@ -187,7 +187,7 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 
 | État | Ce que la personne voit |
 |---|---|
-| Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. » |
+| Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. » Le *Regina cæli* est à une touche |
 | Nom d'un mystère absent | « Mystères joyeux, première dizaine. » |
 | Autre prière sans texte | Rien : elle n'est pas dans la liste |
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |

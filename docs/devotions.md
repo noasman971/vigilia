@@ -6,7 +6,7 @@ le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-ra
 
 État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
 (`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2). Le chapelet se dit
-(lot D4), avec ce que la section 2 atteste.
+(lot D4), avec ce que la section 2 atteste. L'écran Angélus dit que son texte manque, et donne le *Regina cæli* (lot D6).
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
@@ -125,7 +125,7 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 | Verset final | `horas` `Commune/C11 [Versum 0]` |
 | Oraison | dans `MA [Advent]`, l. 12 |
 
-- **Quel jour l'un, quel jour l'autre** : `computeLiturgicalSeason(jour).season`. `paschal` : *Regina cæli* ; sinon,
+- **Quel jour l'un, quel jour l'autre** (`chooseAngelus`) : `computeLiturgicalSeason(jour).season`. `paschal` : *Regina cæli* ; sinon,
   Angélus. Soit du dimanche de Pâques au samedi après la Pentecôte. Les soirs du Samedi saint et de ce dernier samedi
   font la question 2. Cas gardé par un test : Pâques 2027 tombe le 28 mars, jour où l'heure change en France.
 
