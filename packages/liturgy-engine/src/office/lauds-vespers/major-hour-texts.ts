@@ -151,6 +151,19 @@ export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): O
   return 'kind' in hymn ? hymn : { text: markHymnStanzas(hymn.text), sources: hymn.sources };
 }
 
+/** Dimanche après l'Ascension : seul office du temps dont DO échange les versets de Laudes et de Vêpres. */
+const SUNDAY_AFTER_ASCENSION = 'Tempora/Pasc6-0';
+
+/**
+ * Note d'où vient le verset. Le dimanche après l'Ascension, c'est un usage de DO, que VAR n. 30a contredit : question au
+ * propriétaire (ADR 0010, section 10, point 32).
+ */
+function noteVersicleSource(context: MajorHourContext, hour: MajorHour, place: ProperPlace | null): void {
+  if (place?.origin === 'proper' && context.office.file === SUNDAY_AFTER_ASCENSION) {
+    noteSharedRule(context, hour, 'sunday-after-ascension-versicle');
+  } else noteTextSource(context, hour, 'versicle', place);
+}
+
 /**
  * Verset qui suit l'hymne.
  * @param context Contexte de l'heure.
@@ -158,6 +171,6 @@ export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): O
  */
 export function readMajorHourVersicle(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
   const versicle = findAntiphonOrVersicle(context.texts, 'Versum', selectTextSide(context, hour));
-  noteTextSource(context, hour, 'versicle', 'kind' in versicle ? null : versicle.place);
+  noteVersicleSource(context, hour, 'kind' in versicle ? null : versicle.place);
   return 'kind' in versicle ? versicle : { text: versicle.text, sources: versicle.sources };
 }

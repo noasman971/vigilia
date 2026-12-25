@@ -114,6 +114,12 @@ describe('un nocturne, premier cas qui convient', () => {
     ]) {
       expect(readFile(file), file).toEqual(gospel);
     }
+    // 1960 : trois leçons de l'Écriture ; DO garde la bénédiction, et la règle notée ne parle pas d'homélie.
+    const file = 'Tempora/Pasc5-1r';
+    expect(read(null, { day: { file }, headers: rankOf(file, FERIA) })).toEqual({
+      texts: gospel,
+      rules: ['matins.gospel-blessing-on-rogation-monday'],
+    });
     for (const file of ['Tempora/Quad6-2', 'Tempora/Pasc5-2', 'Tempora/Adv1-2']) {
       expect(readFile(file)?.[1], file).toBe('Secunda 1.');
     }
@@ -161,6 +167,16 @@ describe('un nocturne, premier cas qui convient', () => {
     });
     const found = read(null, { day: { ...day, file: 'Commune/C10t' } }).texts;
     expect(found?.[0]).toBe('Absolutio Virginis.');
+  });
+
+  test('16 juillet, un samedi : le même office sous un autre fichier ; la férie, comme DO, et la règle le dit', () => {
+    const file = 'Sancti/07-16sab';
+    const day = { file, dayOfWeek: 6, commune: { type: 'ex', file: 'Commune/C10' } } as const;
+    const headers = rankOf(file, 'Sanctæ Fictæ Sabbato;;Feria;;1.4;;ex C10');
+    expect(read(null, { day, headers })).toEqual({
+      texts: ['Absolutio 3.', 'Tertia 1.', 'Tertia 2.', 'Tertia 3.'],
+      rules: ['matins.weekday-blessings-on-carmel-saturday'],
+    });
   });
 });
 

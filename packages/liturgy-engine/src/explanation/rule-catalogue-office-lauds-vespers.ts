@@ -123,6 +123,16 @@ const SHARED_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  // DO met à Laudes le verset des Vêpres de l'Ascension, et à Vêpres celui de ses Laudes. VAR n. 30a demande ceux de la fête,
+  // à leur heure : ADR 0010, section 10, point 32.
+  'sunday-after-ascension-versicle': {
+    summary:
+      'Verset : celui que Divinum Officium écrit pour ce dimanche. Les féries voisines disent celui de l’Ascension, à son heure.',
+    citations: [],
+    doSource: [lines('sp', 'l. 582-627')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
   'psalter-versicle': {
     summary: 'Verset : celui du temps, au psautier.',
     citations: cr('166', '171', '204'),

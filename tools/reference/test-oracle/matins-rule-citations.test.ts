@@ -41,6 +41,10 @@ const EXTRACTS: Readonly<Record<LessonRuleId, readonly Extracts[]>> = {
     ['if (contract_scripture($num)) {', '}'],
     ['sub contract_scripture {', '}'],
   ],
+  'matins.second-lesson-alone': [
+    ['if (contract_scripture($num)) {', '}'],
+    ['sub contract_scripture {', '}'],
+  ],
   'matins.sunday-homily': [['if ($ltype1960 == LT1960_SUNDAY && $num == 3)', 'Lectio3: Diverged to Homily']],
   'matins.abridged-lesson': [
     DIVERGED_TO_LEGEND,
