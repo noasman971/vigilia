@@ -26,6 +26,7 @@
       ]
     },
     "plugins": [
+      "./plugins/with-no-data-transfer.ts",
       ["expo-router", { "sitemap": false }],
       [
         "expo-splash-screen",
@@ -41,7 +42,8 @@
       ],
       "expo-sqlite",
       "expo-font",
-      "expo-asset"
+      "expo-asset",
+      ["expo-secure-store", { "configureAndroidBackup": false, "faceIDPermission": false }]
     ],
     "experiments": {
       "typedRoutes": true,

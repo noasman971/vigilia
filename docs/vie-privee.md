@@ -9,7 +9,7 @@ La pratique religieuse est une donnée sensible (RGPD, article 9). D'où les pri
 ## État en phase 3
 
 Tout reste sur le téléphone. L'app n'appelle aucun serveur. Une exception, à régler avant tout build iOS : la
-sauvegarde iCloud (tableau).
+sauvegarde iCloud. Et un essai à faire avant de diffuser un build Android : le transfert direct entre téléphones (tableau).
 
 | Point | État |
 |---|---|
@@ -22,8 +22,9 @@ sauvegarde iCloud (tableau).
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
+| Transfert direct entre téléphones Android | Sous Android 12 et suivants, `allowBackup` ne l'empêche pas (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants »). L'app pose donc ses propres règles, qui excluent toutes ses données, en ligne et vers un autre téléphone (`apps/mobile/plugins/with-no-data-transfer.ts`). **Codé, pas essayé sur un téléphone** ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9) |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
-| Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
+| Vérification du manifeste final | Relu le 25 décembre 2026 après `expo prebuild`, dans une copie : `allowBackup` à `false`, règles de transfert posées, `INTERNET` et `VIBRATE` seules, les trois permissions bloquées marquées à retirer. **Reste à relire** : celui du build, où Gradle ajoute les manifestes des bibliothèques |
 
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.
@@ -91,14 +92,14 @@ modèle), avant que la variable soit posée. Cela concerne la machine de dévelo
 
 ## Prévu
 
-Rien de ce tableau n'existe encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
-des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
+Rien de ce tableau ne sert encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
+des préférences, sans sonner. Le coffre du carnet de confession est codé, mais aucun écran n'y mène : l'app n'y écrit rien. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
 | Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
 | Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
-| Carnet de confession | Base chiffrée séparée (SQLCipher), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
+| Carnet de confession ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base séparée, chiffrée par le téléphone (AES-256-GCM), clé gardée par le système du téléphone. Qui lit les fichiers du téléphone voit que le carnet a servi, le jour et l'heure de la dernière écriture, et environ combien il y en a eu ; pas ce qu'il dit | Verrou du téléphone, facultatif ; contenu masqué dans l'aperçu des apps ; exclu des sauvegardes. Sur iPhone, cette exclusion est une demande au système, pas une garantie : une copie ne s'ouvrirait que sur ce même iPhone | Effacement total, après une confirmation. **Limite** : sur un iPhone sans code, ou qui n'en avait pas à la première note, restaurer une sauvegarde de cet iPhone peut rendre des notes effacées | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 

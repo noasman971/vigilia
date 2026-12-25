@@ -8,6 +8,10 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
+**Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
+téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
+C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger), les textes (point 8).
+
 **Phase 6 en cours, dévotions et rappels** (25 décembre 2026), branche `feature/phase-6-devotions`. Conception, lots D0 à D12, état de chacun
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des

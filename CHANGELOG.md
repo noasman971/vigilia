@@ -75,6 +75,23 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Phase 8 : carnet de confession (proposé, rien à voir dans l'app)
+
+Décision : ADR 0013. Le propriétaire a choisi le chiffrement du téléphone (point 1) ; les autres points l'attendent. Rien n'est essayé sur un
+vrai téléphone.
+
+- **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
+  l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.
+- **Carnet, logique seule** : une page de notes, ouverte et fermée comme l'ADR le dit, et ses phrases, à valider.
+- **Coffre du carnet, employé nulle part** : les notes chiffrées par le téléphone (AES-256-GCM) dans une base à part, et leur clé. Aucune
+  erreur n'efface rien. iPhone : la clé va dans le trousseau. Android : dans Expo Go, pour essayer ; un build n'écrit rien tant que
+  le module qui gardera la clé n'existe pas. Deux paquets de plus : `expo-crypto` et `expo-secure-store` (MIT). Essayé à l'émulateur Android,
+  dans Expo Go : écrire, arrêter l'app, relire. Ni verrou, ni écran.
+- **Coffre du carnet, corrigé après relecture** : une note n'est plus dite gardée si le téléphone a perdu la clé ; un téléphone muet ne
+  bloque plus le coffre, sauf pendant qu'il garde la clé ; un carnet écrit par une version plus récente n'est plus dit abîmé ; la
+  taille du fichier ne trahit plus la plus longue page jamais écrite ; clé et texte en clair mis à zéro dès qu'ils ne servent plus.
+  `docs/vie-privee.md` dit ce que voit quand même qui lit les fichiers du téléphone, et la limite de l'iPhone.
+
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 
 Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.

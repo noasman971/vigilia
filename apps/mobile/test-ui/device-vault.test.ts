@@ -1,0 +1,241 @@
+// Coffre relié au téléphone. Les modules d'Expo sont simulés, mais sur un vrai SQLite, un vrai AES-GCM et de vrais fichiers,
+// ceux de Node : une adresse, une longueur ou une donnée liée qui change se voit ici, et rendrait les notes illisibles là-bas.
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import * as Expo from 'expo';
+import { AESEncryptionKey, aesDecryptAsync, aesEncryptAsync, AESSealedData } from 'expo-crypto';
+import { openDatabaseSync } from 'expo-sqlite';
+import { Platform } from 'react-native';
+import { createDeviceVault, deviceCipher } from '../src/confession/device-vault';
+import { BOX_FORMAT, openBox } from '../src/confession/sealed-box';
+import androidBox from '../test/confession/android-box.json';
+import { createFakeSecureStore } from '../test/confession/fake-phone';
+
+const mockRoot = mkdtempSync(join(tmpdir(), 'vigilia-telephone-'));
+afterAll(() => rmSync(mockRoot, { recursive: true, force: true }));
+
+jest.mock('expo', () => ({
+  ...jest.requireActual('expo'),
+  isRunningInExpoGo: jest.fn(() => false),
+}));
+
+/** Clés natives créées, et si elles ont été lâchées. */
+const mockNativeKeys: { readonly bits: number; isReleased: boolean }[] = [];
+jest.mock('expo-crypto', () => {
+  const { randomBytes } = jest.requireActual<typeof import('node:crypto')>('node:crypto');
+  const { nodeCipher } = jest.requireActual('../test/confession/node-cipher');
+  class Key {
+    isReleased = false;
+    readonly secret: Uint8Array;
+    constructor(bytes: Uint8Array) {
+      this.secret = bytes;
+      mockNativeKeys.push(this);
+    }
+    get bits() {
+      return this.secret.length * 8;
+    }
+    /** Une clé lâchée ne sert plus. */
+    use() {
+      if (this.isReleased) throw new Error('clé lâchée');
+      return new Uint8Array(this.secret);
+    }
+    async bytes() {
+      return this.use();
+    }
+    release() {
+      this.isReleased = true;
+    }
+  }
+  return {
+    AESKeySize: { AES128: 128, AES192: 192, AES256: 256 },
+    AESEncryptionKey: {
+      generate: jest.fn(async (bits: number) => new Key(new Uint8Array(randomBytes(bits / 8)))),
+      import: jest.fn(async (bytes: Uint8Array) => new Key(new Uint8Array(bytes))),
+    },
+    AESSealedData: { fromCombined: jest.fn((combined: Uint8Array) => ({ combined: () => combined })) },
+    aesEncryptAsync: jest.fn(async (clear: Uint8Array, key: Key, options: { additionalData: Uint8Array }) => {
+      const box = await nodeCipher.seal(clear, key.use(), options.additionalData);
+      return { combined: async () => box };
+    }),
+    aesDecryptAsync: jest.fn(
+      async (
+        sealed: { combined(): Uint8Array },
+        key: Key,
+        options: { additionalData?: Uint8Array } | undefined,
+      ) => nodeCipher.open(sealed.combined(), key.use(), options?.additionalData ?? new Uint8Array()),
+    ),
+  };
+});
+
+jest.mock('expo-file-system', () => {
+  const { existsSync } = jest.requireActual<typeof import('node:fs')>('node:fs');
+  const { fileURLToPath, pathToFileURL: toUrl } = jest.requireActual<typeof import('node:url')>('node:url');
+  class Entry {
+    readonly uri: string;
+    constructor(...parts: (string | Entry)[]) {
+      this.uri = parts.map((part) => (typeof part === 'string' ? part : part.uri)).join('/');
+    }
+    get exists() {
+      return existsSync(fileURLToPath(this.uri));
+    }
+  }
+  const at = (name: string) => new Entry(toUrl(`${mockRoot}/${name}`).href);
+  return {
+    Directory: Entry,
+    File: Entry,
+    Paths: {
+      get document() {
+        return at('document');
+      },
+      get cache() {
+        return at('cache');
+      },
+    },
+  };
+});
+
+jest.mock('expo-sqlite', () => {
+  const { mkdirSync } = jest.requireActual<typeof import('node:fs')>('node:fs');
+  const { fileURLToPath } = jest.requireActual<typeof import('node:url')>('node:url');
+  const { DatabaseSync } = jest.requireActual<typeof import('node:sqlite')>('node:sqlite');
+  return {
+    ...jest.requireActual('expo-sqlite'),
+    openDatabaseSync: jest.fn((name: string, _options: object, directory = `file:///${mockRoot}/SQLite`) => {
+      mkdirSync(fileURLToPath(directory), { recursive: true });
+      const database = new DatabaseSync(fileURLToPath(`${directory}/${name}`));
+      return {
+        execSync: (sql: string) => database.exec(sql),
+        runSync: (sql: string, values: (number | Uint8Array | null)[]) =>
+          database.prepare(sql).run(...values),
+        getAllSync: (sql: string) => database.prepare(sql).all(),
+        closeSync: () => database.close(),
+      };
+    }),
+  };
+});
+
+/** Faux : comme dans un build Android, où le module natif manque, et où le charger lève une erreur. */
+let mockHasSecureStore = false;
+const mockSecure = createFakeSecureStore();
+const mockLoadSecureStore = jest.fn(() => {
+  if (!mockHasSecureStore) throw new Error("Cannot find native module 'ExpoSecureStore'");
+  return mockSecure.store;
+});
+jest.mock('expo-secure-store', () => mockLoadSecureStore());
+
+const NOTEBOOK = { notes: { text: 'Une phrase neutre.', writtenOn: '2026-12-25' }, lastConfession: null };
+const askForCode = jest.fn(async () => true);
+const DIRECTORY = pathToFileURL(join(mockRoot, 'document', 'vault')).href;
+
+beforeEach(() => {
+  mockNativeKeys.length = 0;
+  askForCode.mockImplementation(async () => true);
+});
+
+it('build Android, même de développement : indisponible, sans charger expo-secure-store ni ouvrir de base', async () => {
+  const vault = createDeviceVault(askForCode);
+  expect(vault.protection).toBe('missing');
+  expect(await vault.readLock()).toBe('unreadable');
+  expect(await vault.open()).toEqual({ state: 'unavailable', code: 'NO_KEEPER' });
+  expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: false, code: 'NO_KEEPER' });
+  expect(mockLoadSecureStore).not.toHaveBeenCalled();
+  expect(openDatabaseSync).not.toHaveBeenCalled();
+  expect(askForCode).not.toHaveBeenCalled();
+});
+
+it('Expo Go et iPhone : le trousseau se charge alors, et seulement alors', () => {
+  jest.mocked(Expo.isRunningInExpoGo).mockReturnValueOnce(true);
+  expect(() => createDeviceVault(askForCode)).toThrow(/ExpoSecureStore/);
+  const system = jest.replaceProperty(Platform, 'OS', 'ios');
+  expect(() => createDeviceVault(askForCode)).toThrow(/ExpoSecureStore/);
+  system.restore();
+});
+
+describe('sur iPhone, un carnet entier', () => {
+  let system: { restore(): void };
+  beforeEach(() => {
+    system = jest.replaceProperty(Platform, 'OS', 'ios');
+    mockHasSecureStore = true;
+    mockSecure.kept.clear();
+    mockSecure.state.accesses.length = 0;
+  });
+  afterEach(() => {
+    system.restore();
+    rmSync(join(mockRoot, 'document'), { recursive: true, force: true });
+  });
+
+  it('écrire, relancer l’app, relire : une seule base, dans son dossier des documents', async () => {
+    const vault = createDeviceVault(askForCode);
+    expect(vault.protection).toBe('phoneKey');
+    expect(await vault.open()).toEqual({ state: 'empty' });
+    // Regarder un carnet qui n'existe pas ne crée rien.
+    expect(openDatabaseSync).not.toHaveBeenCalled();
+    expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
+    await vault.close();
+    expect(mockSecure.state.accesses).toEqual([mockSecure.store.WHEN_PASSCODE_SET_THIS_DEVICE_ONLY]);
+    expect(await createDeviceVault(askForCode).open()).toEqual({
+      state: 'readable',
+      notebook: NOTEBOOK,
+      isKeyInOldBackups: false,
+    });
+    for (const call of jest.mocked(openDatabaseSync).mock.calls) {
+      expect(call).toEqual(['vault.db', { useNewConnection: true }, DIRECTORY]);
+    }
+    expect(mockNativeKeys.length).toBeGreaterThan(3);
+    for (const { bits, isReleased } of mockNativeKeys) expect([bits, isReleased]).toEqual([256, true]);
+  });
+
+  it('téléphone sans code : la clé prend l’autre classe d’accès, et le carnet le dit', async () => {
+    askForCode.mockImplementation(async () => false);
+    const vault = createDeviceVault(askForCode);
+    await vault.open();
+    expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
+    expect(mockSecure.state.accesses).toEqual([mockSecure.store.WHEN_UNLOCKED_THIS_DEVICE_ONLY]);
+    expect(await vault.open()).toMatchObject({ state: 'readable', isKeyInOldBackups: true });
+  });
+});
+
+describe('le chiffre d’Expo', () => {
+  const KEY = new Uint8Array(32).fill(1);
+  const BOUND = new Uint8Array([1, 2]);
+
+  it('sceller : une longueur de nonce, jamais un nonce, et la marque entière', async () => {
+    const clear = new Uint8Array(1);
+    await deviceCipher.seal(clear, KEY, BOUND);
+    expect(AESEncryptionKey.import).toHaveBeenCalledWith(KEY);
+    expect(aesEncryptAsync).toHaveBeenCalledWith(clear, expect.anything(), {
+      nonce: { length: 12 },
+      tagLength: 16,
+      additionalData: BOUND,
+    });
+  });
+
+  it('ouvrir : les mêmes longueurs, et la même donnée liée', async () => {
+    const box = await deviceCipher.seal(new Uint8Array([7]), KEY, BOUND);
+    expect(await deviceCipher.open(box, KEY, BOUND)).toEqual(new Uint8Array([7]));
+    expect(AESSealedData.fromCombined).toHaveBeenCalledWith(box, { ivLength: 12, tagLength: 16 });
+    expect(aesDecryptAsync).toHaveBeenCalledWith(expect.anything(), expect.anything(), {
+      additionalData: BOUND,
+    });
+  });
+
+  it('un bloc scellé par Android s’ouvre par ce chemin', async () => {
+    const [box, key] = [androidBox.box, androidBox.key].map(
+      (text) => new Uint8Array(Buffer.from(text, 'base64')),
+    ) as [Uint8Array, Uint8Array];
+    expect(JSON.parse(await openBox(deviceCipher, key, BOX_FORMAT, box))).toMatchObject({
+      lastConfession: null,
+    });
+  });
+
+  it('la clé native est lâchée, même après une erreur', async () => {
+    const wrongBox = new Uint8Array(40);
+    await expect(deviceCipher.open(wrongBox, KEY, BOUND)).rejects.toThrow();
+    jest.mocked(aesEncryptAsync).mockRejectedValueOnce(new Error('panne'));
+    await expect(deviceCipher.seal(wrongBox, KEY, BOUND)).rejects.toThrow('panne');
+    expect(await deviceCipher.createKey()).toHaveLength(32);
+    expect(mockNativeKeys.map(({ isReleased }) => isReleased)).toEqual([true, true, true]);
+  });
+});

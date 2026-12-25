@@ -43,6 +43,10 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
 - [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
       sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
+- [ ] **Avant de diffuser un build Android** : transfert direct essayé entre deux téléphones. `allowBackup` à `false` ne l'empêche pas
+      sous Android 12 et suivants. Nos règles sont codées, pas essayées ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9).
+- [ ] Carnet de confession : formalités du chiffrement (Apple, Google, ANSSI) réglées par le propriétaire, et essais de fin
+      de phase passés ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 10 et 11).
 - [ ] Formulaires de confidentialité des stores remplis selon le comportement réel de l'app. **À vérifier** :
       noms et contenu actuels de ces formulaires chez Apple et Google.
 - [ ] Dons : lien HelloAsso ouvert dans le navigateur, sans contrepartie. Aucune promesse de réduction
@@ -55,7 +59,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] Ouverture à froid en moins de 2 s sur un Android modeste (mesure rapportée).
 - [ ] Taille de l'app relevée.
 - [ ] Mode avion, très grand texte, lecteur d'écran, thèmes clair, sombre et « église ».
-- [ ] Manifeste Android final relu : permissions bloquées bien retirées.
+- [ ] Manifeste Android final relu, celui du build : permissions bloquées bien retirées, `allowBackup` à `false`,
+      `dataExtractionRules` et `fullBackupContent` posés. Celui d'`expo prebuild` l'est déjà ; Gradle y ajoute ceux des bibliothèques.
 - [ ] Bêta fermée : TestFlight et test interne Google, sur des appareils réels Android **et** iPhone.
 - [ ] Tag de version et `CHANGELOG.md` à jour.
 
