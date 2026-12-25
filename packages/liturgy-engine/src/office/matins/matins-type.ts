@@ -3,7 +3,7 @@
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * De quoi Matines sont faites (`docs/office.md`, section 5.1 ; CR n. 161-163, à vérifier). DO lit le titre de l'office et
- * son rang, jamais sa classe. Le type choisit aussi les leçons (lot L13).
+ * son rang, jamais sa classe. Le type choisit aussi les leçons (`lesson-text.ts`).
  */
 import type { DayOfWeek } from '../../dates/civil-date.ts';
 import type { MatinsContext, NocturnNumber } from './matins-context.ts';

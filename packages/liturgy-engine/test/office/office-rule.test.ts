@@ -58,6 +58,7 @@ describe('règle vide', () => {
         firstNocturnOnlyIn: null,
         usesOccurringScripture: false,
         lessonsFromCommune: [],
+        apostleBooks: [],
         specialLesson: null,
         hasFerialResponsories: false,
         teDeum: 'season',
@@ -103,6 +104,9 @@ const SINGLE_WORDS: readonly (readonly [string, Expected])[] = [
   ['Responsory Feria', { matins: { hasFerialResponsories: true } }],
   ['Feria Te Deum', { matins: { teDeum: 'forced' } }],
   ['no Te Deum', { matins: { teDeum: 'omitted' } }],
+  ['StJamesRule=Jas', { matins: { apostleBooks: ['Jas'] } }],
+  ['StJamesRule=1 Joannes', { matins: { apostleBooks: ['1 Joannes'] } }],
+  ['StJamesRule=Joannes|Apo', { matins: { apostleBooks: ['Joannes', 'Apo'] } }],
   // Psaumes et antiennes.
   ['Psalmi Dominica', { majorHourPsalms: 'sunday', minorHourPsalms: 'sunday' }],
   ['Psalmi Dominica;', { majorHourPsalms: 'sunday', minorHourPsalms: 'sunday' }],
@@ -190,7 +194,7 @@ describe('casse : là où DO n’écrit pas « /i », une autre casse n’est pa
 });
 
 describe('casse : là où DO écrit « /i », toute casse est lue', () => {
-  const CASE_SENSITIVE = /^(?:Quorum Festum|Special Lectio|no Te Deum|ex |vide |Doxology|Limit )/;
+  const CASE_SENSITIVE = /^(?:Quorum Festum|Special Lectio|no Te Deum|ex |vide |Doxology|StJamesRule|Limit )/;
   const lines = SINGLE_WORDS.map(([line]) => line).filter((line) => !CASE_SENSITIVE.test(line));
 
   it.each(lines)('« %s », en majuscules et en minuscules', (line) => {
@@ -201,6 +205,11 @@ describe('casse : là où DO écrit « /i », toute casse est lue', () => {
   it('« Doxology= » : le temps reste comme il est écrit', () => {
     expect(read('DOXOLOGY=Corp')).toEqual(only({ doxology: 'Corp' }));
     expect(read('Doxology=corp').doxology).toBe('corp');
+  });
+
+  it('« StJamesRule= » : le livre reste comme il est écrit', () => {
+    expect(read('STJAMESRULE=Jas').matins.apostleBooks).toEqual(['Jas']);
+    expect(read('stjamesrule=jas').matins.apostleBooks).toEqual(['jas']);
   });
 
   it('« omit … », verset à la place du capitule, leçons du commun', () => {
@@ -348,6 +357,14 @@ describe('leçons prises à un commun (`sm` l. 968-985)', () => {
   });
 });
 
+describe('livre d’un apôtre (`sm` l. 905)', () => {
+  it('un nom que le motif de DO ne prend pas entier : aucun livre, et ligne inconnue', () => {
+    const rule = read('StJamesRule=Judæ');
+    expect(rule.matins.apostleBooks).toEqual([]);
+    expect(rule.unknownWords).toEqual(['StJamesRule=Judæ']);
+  });
+});
+
 describe('mots proches d’un mot lu : les motifs de DO ne les prennent pas', () => {
   it.each([
     ['Quarum festum', 'Sancti/03-06'],
@@ -363,7 +380,7 @@ describe('mots proches d’un mot lu : les motifs de DO ne les prennent pas', ()
 describe('mots ignorés', () => {
   it.each([
     ['precedence', ['Festum Domini', 'Tempora none', 'No prima Vespera', 'no secunda vesperas']],
-    ['not-ported', ['StJamesRule=Joannes|Apo', 'StJamesRule=1 Joannes', 'Initia cum responsory']],
+    ['not-ported', ['Initia cum responsory']],
     ['other-versions', ['1 nocturn;', '1 et 2 lectiones', '3 lectiones', 'Matins simplex', 'Contract8']],
     ['other-versions', ['no93', 'No suffragium', 'Feria']],
     ['mass', ['Gloria', 'no Gloria', 'Credo', 'CredoDA', 'no Credo', 'Comkey=20', 'Sequentia']],

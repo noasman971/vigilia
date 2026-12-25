@@ -1,7 +1,7 @@
 /**
  * Règles de l'office divin (phase 5 ; ADR 0010, section 3.5).
- * Matines : nocturnes, invitatoire, hymne, psaumes, versets, absolutions et bénédictions (lot L12 ; `docs/office.md`,
- * section 5). Leçons, répons et *Te Deum* : lot L13. Préfixe : `matins.`.
+ * Matines : nocturnes, invitatoire, hymne, psaumes, versets, absolutions et bénédictions (lot L12), leçons, répons et
+ * *Te Deum* (lot L13 ; `docs/office.md`, section 5). Préfixe : `matins.`.
  *
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans `docs/office.md`.
  * Chacune est notée une seule fois par heure pour les mêmes paramètres (`noteMatinsRule`).
@@ -270,6 +270,162 @@ export const MATINS_RULES = {
     summary: 'Bénédictions du nocturne qui revient au jour de la semaine.',
     citations: cr('208'),
     doSource: [lines('l. 652-657')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.lessons-of-office': {
+    summary: 'Leçons du nocturne {nocturn} : celles de l’office.',
+    citations: cr('217', '218', '219', '220', '221', '222', '224'),
+    doSource: [lines('l. 934-939')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.lessons-of-common': {
+    summary: 'Leçons du nocturne {nocturn} : celles du commun.',
+    citations: cr('217', '218', '219', '221'),
+    doSource: [lines('l. 941-1010, 1058-1076')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.lessons-of-scripture': {
+    summary: 'Leçons du nocturne {nocturn} : l’Écriture du jour.',
+    citations: cr('212', '220', '221', '222'),
+    doSource: [lines('l. 822-884, 1011-1041')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.lessons-of-christmas': {
+    summary:
+      'Temps de Noël : l’Écriture du Ier nocturne est celle de Noël, ou celle du jour au temps de Noël.',
+    citations: cr('212', '217', '220'),
+    doSource: [lines('l. 818-820, 1700-1741')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.second-lesson-joined': {
+    summary: 'Un seul nocturne : la deuxième leçon réunit les anciennes deuxième et troisième.',
+    citations: cr('220a', '221a'),
+    doSource: [lines('l. 1051-1056, 1946-1960')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.sunday-homily': {
+    summary: 'Dimanche : la troisième leçon est la première de l’homélie sur l’évangile.',
+    citations: cr('220b'),
+    doSource: [lines('l. 756-758')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.abridged-lesson': {
+    summary: 'Fête de IIIe classe : la troisième leçon est la leçon abrégée du saint.',
+    citations: cr('221b'),
+    doSource: [lines('l. 759-776, 1285-1289')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.second-nocturn-joined': {
+    summary:
+      'Fête de IIIe classe sans leçon abrégée : la troisième leçon réunit celles de l’ancien IIe nocturne, ou vient du commun.',
+    citations: cr('221b'),
+    doSource: [lines('l. 759-776, 1290-1306')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.lesson-of-saint-paul': {
+    summary: '25 janvier : troisième leçon de la Conversion de S. Paul.',
+    citations: cr('221b'),
+    doSource: [lines('l. 1285-1306')],
+    isDoOnly: false,
+    decisionIds: ['conversionOfSaintPaulLesson'],
+  },
+  'matins.lesson-of-month': {
+    summary: 'Office de la Sainte Vierge le samedi : la troisième leçon est celle du mois.',
+    citations: [],
+    doSource: [lines('l. 722-727, 1078-1083')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'matins.scripture-before-january-13': {
+    summary: '12 janvier, veille du Ier dimanche après l’Épiphanie : début de la Ire épître aux Corinthiens.',
+    citations: cr('213'),
+    doSource: [lines('l. 886-903, 1745-1888')],
+    isDoOnly: false,
+    decisionIds: ['january12Scripture'],
+  },
+  'matins.epistle-beginning': {
+    summary: 'Dimanche dont la veille ouvrait déjà l’épître d’un apôtre.',
+    citations: cr('212', '220a'),
+    doSource: [lines('l. 905-913, 1892-1942')],
+    isDoOnly: false,
+    decisionIds: ['saintJamesEpistleBeginning'],
+  },
+  'matins.scripture-of-apostle': {
+    summary: 'Fête d’un apôtre : l’Écriture du jour, si elle est de lui, passe avant les leçons de sa fête.',
+    citations: [],
+    doSource: [lines('l. 905-913, 1916-1921')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'matins.responsories-with-lessons': {
+    summary: 'Répons : pris avec les leçons.',
+    citations: cr('227', '232', '233', '234', '236'),
+    doSource: [lines('l. 1350-1351, 1376-1384')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.responsories-of-office': {
+    summary: 'Répons : ceux de l’office, ou de son commun.',
+    citations: cr('232', '235'),
+    doSource: [lines('l. 1385-1395')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.responsories-of-weekday': {
+    summary: 'Répons : ceux du jour, que la règle de l’office demande.',
+    citations: cr('234'),
+    doSource: [lines('l. 1352-1369')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.third-responsory': {
+    summary: 'Un seul nocturne : après la deuxième leçon, l’ancien troisième répons.',
+    citations: cr('233b', '234b'),
+    doSource: [lines('l. 1346-1348')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.ninth-responsory': {
+    summary: 'Dimanche sans Te Deum : après la troisième leçon, l’ancien neuvième répons.',
+    citations: cr('233c', '239'),
+    doSource: [lines('l. 1342-1344')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.responsory-alleluia': {
+    summary: 'Temps pascal : « Allelúja » à la fin du répons.',
+    citations: cr('229'),
+    doSource: [lines('l. 708-720, 1396')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.responsory-gloria': {
+    summary: 'Dernier répons du nocturne : « Glória Patri », et la reprise.',
+    citations: cr('230', '233b'),
+    doSource: [lines('l. 1580-1650')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.te-deum': {
+    summary: '« Te Deum » après la dernière leçon, à la place du répons.',
+    citations: cr('226', '237'),
+    doSource: [lines('l. 1496-1527')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.te-deum-omitted': {
+    summary: 'Pas de « Te Deum » : un répons après la dernière leçon.',
+    citations: cr('238', '239'),
+    doSource: [lines('l. 1496-1527')],
     isDoOnly: false,
     decisionIds: [],
   },

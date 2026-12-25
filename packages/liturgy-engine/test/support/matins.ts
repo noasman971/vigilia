@@ -1,9 +1,12 @@
 // Matines sans base (phase 5, lot L12) : un psautier de remplissage, et les Matines d'un jour simple, à compléter. Les
 // numéros de psaumes sont des nombres : « 213 », le 3e psaume du Ier nocturne du mardi. Aucun texte liturgique.
 import type { HourAbsence, NocturnPsalmody, PsalmAntiphon } from '../../src/office/office-types.ts';
+import { computeMatinsLesson } from '../../src/office/matins/lessons.ts';
 import type { MatinsContext } from '../../src/office/matins/matins-context.ts';
 import type { OfficeText } from '../../src/office/texts/office-texts.ts';
 import type { TestHeader } from './calendar-data.ts';
+import { parseRuleLines } from '../../src/data/rule-lines.ts';
+import { readOfficeRule } from '../../src/office/office-rule.ts';
 import { createTestMinorHour, type TestMinorHour } from './minor-hours.ts';
 import { officeSections } from './office-texts.ts';
 
@@ -94,14 +97,20 @@ export const TEST_MATINS_PSALTER: readonly TestHeader[] = [
 ];
 
 /** Matines d'un jour de test : ce qui change du mardi 7 juillet 2026, une fête de IIIe classe. */
-export type TestMatins = Omit<TestMinorHour, 'hour'>;
+export type TestMatins = Omit<TestMinorHour, 'hour'> & {
+  /** [Rule] du commun, « ex » ou « vide » : la leçon du mois, le samedi de la Vierge. */
+  readonly communeRule?: string;
+};
 
 /**
  * Contexte de Matines.
  * @param input Ce qui change du jour simple.
  */
-export const createTestMatins = (input: TestMatins = {}): MatinsContext =>
-  createTestMinorHour({ psalter: TEST_MATINS_PSALTER, ...input, hour: 'matins' });
+export function createTestMatins({ communeRule, ...input }: TestMatins = {}): MatinsContext {
+  const context = createTestMinorHour({ psalter: TEST_MATINS_PSALTER, ...input, hour: 'matins' });
+  const commune = communeRule === undefined ? null : readOfficeRule(parseRuleLines(communeRule));
+  return { ...context, rules: { ...context.rules, commune } };
+}
 
 /** Texte trouvé, sans son dernier saut de ligne, ou « <section> » s'il manque. */
 export const showText = (found: OfficeText | HourAbsence): string =>
@@ -121,3 +130,47 @@ export const showNocturns = (nocturns: readonly NocturnPsalmody[]) =>
     ]),
     versicle: showText(versicle).split('\n')[0],
   }));
+
+/** Répons de remplissage, sans « Glória Patri » : le premier vers, la reprise, le verset, la reprise. */
+export const buildTestResponsory = (name: string): string =>
+  [`R. ${name} primum`, `* ${name} finis.`, `V. ${name} versus.`, `R. ${name} finis.`].join('\n');
+
+/**
+ * Leçons et répons d'un fichier : « Propria lectio 1. », « R. Propria 1 primum »…
+ * @param file Fichier.
+ * @param name Nom mis dans chaque texte.
+ * @param lessons Rangs des leçons.
+ * @param responsories Rangs des répons ; les mêmes par défaut.
+ */
+export const buildTestLessons = (
+  file: string,
+  name: string,
+  lessons: readonly number[],
+  responsories: readonly number[] = lessons,
+): readonly TestHeader[] =>
+  officeSections(file, {
+    ...buildSections(lessons, (lesson) => [`Lectio${lesson}`, `${name} lectio ${lesson}.`]),
+    ...buildSections(responsories, (lesson) => [
+      `Responsory${lesson}`,
+      buildTestResponsory(`${name} ${lesson}`),
+    ]),
+  });
+
+/** Répons, sa première ligne seulement, et le nombre de ses « Glória Patri ». */
+const showResponsory = (found: OfficeText | HourAbsence): string => {
+  const text = showText(found);
+  const mark = '+'.repeat(text.split('&Gloria1').length - 1);
+  return `${text.split('\n')[0]!.replace(/^R\. | primum.*$/gu, '')}${mark}`;
+};
+
+/**
+ * Leçons en bref, une ligne chacune : son texte, puis son répons (« + » : avec « Glória Patri ») ou « Te Deum ».
+ * @param context Contexte de l'heure.
+ * @param count Nombre de leçons.
+ */
+export const showLessons = (context: MatinsContext, count: 3 | 9 = 3): readonly string[] =>
+  Array.from({ length: count }, (_, index) => {
+    const { lesson, responsory, hasTeDeum } = computeMatinsLesson(context, index + 1);
+    const said = showText(lesson).replace('\n$Tu autem', '').replaceAll('\n\n', ' & ').replaceAll('\n', ' ');
+    return `${said} / ${responsory === null ? (hasTeDeum ? 'Te Deum' : '?') : showResponsory(responsory)}`;
+  });

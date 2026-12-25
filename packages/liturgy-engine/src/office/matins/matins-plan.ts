@@ -1,5 +1,5 @@
 /**
- * Plan de Matines (lot L12 ; `docs/office.md`, section 5) : de quoi l'heure est faite, avant ses leçons. Chaque partie se
+ * Plan de Matines (lot L12 ; `docs/office.md`, section 5) : de quoi l'heure est faite, sauf ses leçons (`lessons.ts`). Chaque partie se
  * calcule à part : les fournisseurs (`providers.ts`) demandent la leur, `computeMatinsPlan` les réunit.
  */
 import { omitsSection } from '../office-rule.ts';
@@ -7,7 +7,7 @@ import type { HourAbsence, NocturnPsalmody } from '../office-types.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
 import { selectNocturnBlessings, type NocturnBlessings } from './blessings.ts';
 import { selectInvitatory } from './invitatory.ts';
-import { LESSONS_PER_NOCTURN } from './lessons.ts';
+import { LESSONS_PER_NOCTURN } from './lesson-source.ts';
 import type { MatinsContext } from './matins-context.ts';
 import { selectMatinsHymn } from './matins-hymn.ts';
 import { selectMatinsType, type MatinsType } from './matins-type.ts';
@@ -29,7 +29,7 @@ export type MatinsNocturns = {
 
 /** Plan de Matines. */
 export type MatinsPlan = {
-  /** Type de 1960 : il choisit aussi les leçons (lot L13). */
+  /** Type de 1960 : il choisit aussi les leçons (`lesson-text.ts`). */
   readonly type: MatinsType;
   /** Antienne et psaume 94 ; `null` : la règle l'omet (triduum, Épiphanie). */
   readonly invitatory: OfficeText | HourAbsence | null;
@@ -60,7 +60,7 @@ export function selectMatinsNocturns(context: MatinsContext): MatinsNocturns | H
 }
 
 /**
- * Plan de Matines, leçons, répons et *Te Deum* à part (lot L13). Une heure écrite en entier par l'office n'en a pas :
+ * Plan de Matines, leçons, répons et *Te Deum* à part (`computeMatinsLesson`). Une heure écrite en entier par l'office n'en a pas :
  * l'appelant la reconnaît d'abord (`[Special Matutinum]`).
  * @param context Contexte de l'heure.
  */

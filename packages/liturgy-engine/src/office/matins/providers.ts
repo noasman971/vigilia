@@ -2,9 +2,9 @@
 // horas/specials/psalmi.pl (`antetpsalm` l. 664-707) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
- * Fournisseurs du lot L12, Matines : `Invitatorium`, `Hymnus` et `Psalmi cum lectionibus`. Un paragraphe par nocturne :
- * psaumes, verset, « Pater noster », absolution, puis chaque leçon après sa bénédiction. Les leçons elles-mêmes sont au
- * lot L13 (`lessons.ts`). Règles : les fichiers voisins.
+ * Fournisseurs de Matines (lots L12 et L13) : `Invitatorium`, `Hymnus` et `Psalmi cum lectionibus`. Un paragraphe par
+ * nocturne : psaumes, verset, « Pater noster », absolution, puis l'appel de chaque leçon après sa bénédiction
+ * (`lessons.ts`). L'oraison est au lot L11. Règles : les fichiers voisins.
  */
 import {
   createPart,

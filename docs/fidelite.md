@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 30 règles sur 212 ; 7 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 32 règles sur 234 ; 7 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -896,7 +896,7 @@ composition ou ordinaire au fil), mesurés le 23 décembre 2026 sur la base publ
 quand ils diffèrent : politique de fidélité (`divinum-officium`), puis réglages courants (`current`). Règles `psalmody.`
 (lot L5 de la phase 5, 24 décembre 2026) : jours comptés sur l'oracle des heures de 2026, 61 et 8, les mêmes chaque
 année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés sur 2020-2050 d'après le gagnant du jour.
-Règles `matins.` (lot L12, 25 décembre 2026) : jours comptés sur l'oracle des heures de 2020-2050, l'office pris dans
+Règles `matins.` (lots L12 et L13, 25 décembre 2026) : jours comptés sur l'oracle des heures de 2020-2050, l'office pris dans
 l'oracle.
 
 | Règle | Ce qu'elle fait | Lignes de DO | Décisions du registre | Jours |
@@ -913,7 +913,9 @@ l'oracle.
 | `mass.post-missam` | `[Post Missam]` rendue après l'Ordo : Jeudi saint | `ordo` l. 55-66 | — | 31 |
 | `mass.prelude` | `[Prelude]` rendue avant l'Ordo : Chandeleur, Cendres, Rameaux, messe chrismale | `ordo` l. 41-53 | — | 124 |
 | `matins.blessing-of-basilica` | Matines de la dédicace d'une basilique, 9 et 18 novembre : la deuxième bénédiction reste « Divínum auxílium », sans nommer de saint | `sm` l. 486 | — | 58 |
+| `matins.lesson-of-month` | Matines de la Vierge le samedi : la troisième leçon est celle du mois, à `Commune/C10` (« Special Lectio 3 »). Le Code ne règle pas les leçons de cet office | `sm` l. 722-727, 1078-1083 | — | 364 |
 | `matins.paschal-first-antiphon` | Matines d'une fête à antiennes propres, en semaine, du lundi après l'octave de Pâques à la vigile de la Pentecôte : la première de chaque nocturne sert à tous ses psaumes | `sm` l. 1667-1680 | — | 96 |
+| `matins.scripture-of-apostle` | 11 mai, Ss. Philippe et Jacques : les leçons de l'Écriture du jour, si elle est de l'épître de S. Jacques, à la place de celles que la fête écrit (« StJamesRule= »). Le Code garde les leçons « proper or specially assigned » : CR n. 221a, à vérifier ([office.md](office.md), 5.5) | `sm` l. 905-913, 1916-1921 | — | 6 |
 | `matins.versicle-of-ascensiontide` | De l'Ascension à la vigile de la Pentecôte, nocturne unique : l'un des trois versets de la fête, selon le jour de la semaine. Le Code demande celui du psautier pascal : VAR n. 29a et 32, CR n. 166c, 169a et 171a, selon l'office ([office.md](office.md), 5.3) | `sm` l. 376-380 | — | 262 |
 | `matins.versicle-of-christmastide` | Du 2 au 12 janvier, nocturne unique, à tout office sans antiennes propres : le verset de Noël ou de l'Épiphanie, selon le jour de la semaine. Le Code demande celui du psautier : VAR n. 22a et 23a aux féries, CR n. 169a au samedi de la Vierge ([office.md](office.md), 5.3) | `sm` l. 264-283, 429-433 | — | 252 |
 | `occurrence.advent-vigil-mass` | Messe : une vigile gagne en Avent, hors Quatre-Temps | `hc` l. 508-511 | — | 0 |
@@ -956,7 +958,8 @@ composée se mesurera avec les lots qui la composent : **pas testé** ici.
 | « Lectiones ex Commune 1 loco », sans « in » (22 novembre) | la ligne compte, pas sa série : section simple du commun du jour | `sm` l. 968, 980 | 26 |
 | Condition collée à la fin d'une ligne : « Limit Benedictiones Oratio(rubrica 1955 aut rubrica 196) » | inerte : une condition ne s'évalue qu'en tête de ligne (Samedi saint) | `SS`, `process_conditional_lines` | 31 |
 | `Laudes Litania` dans la règle d'un saint | ôtée hors du 25 du mois ; `Sancti/04-25` est le seul saint qui la porte, et il ne gagne que ce jour-là | `sp` l. 351 | 0 |
-| `StJamesRule=`, `Initia cum Responsory` | reports de l'Écriture : reconnus, **pas portés**, en attente du propriétaire (`docs/office.md`, 5.5) | `sm` l. 905, 1878 | 89 et 9 (gagnant) |
+| `StJamesRule=` | livres d'un apôtre : le début de l'épître ne se lit pas deux jours de suite, et l'Écriture du jour passe avant les leçons de la fête (lot L13 ; `docs/office.md`, 5.5) | `sm` l. 905-913, 1892-1942 | 89 (gagnant) |
+| `Initia cum Responsory` | report du début d'un livre, avec ses répons : reconnu, **pas porté**. Un seul report joue en 1960, le 12 janvier avant un dimanche 13 ; le moteur le connaît sans ce mot (`january12Scripture`) | `sm` l. 1878 | 9 (gagnant) |
 
 ### Écarts voulus avec DO à l'office
 

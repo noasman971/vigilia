@@ -276,6 +276,12 @@ export type MatinsRule = {
   readonly usesOccurringScripture: boolean;
   readonly lessonsFromCommune: readonly NocturnLessonsSource[];
   /**
+   * « StJamesRule=Jas » : livres d'un apôtre, tels que la règle les écrit ; vide : aucun. À la fête de l'apôtre, l'Écriture
+   * du jour se lit si elle est d'un de ces livres. Un dimanche, DO saute le début du premier s'il est au fichier de la
+   * veille (`sm` l. 905-913, 1892-1942 ; `docs/office.md`, 5.5).
+   */
+  readonly apostleBooks: readonly string[];
+  /**
    * « Special Lectio 3 » : leçon du mois, à la place de la leçon de ce numéro (samedi de la Vierge) ; `null` :
    * aucune. DO ne lit ce mot que dans la règle du commun (`HourRules.commune` ; `sm` l. 1078).
    */

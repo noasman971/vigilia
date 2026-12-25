@@ -1,5 +1,5 @@
 // Script de Matines (docs/office.md, 5), sans base : les lignes que DO aurait avant de les développer, un paragraphe par
-// nocturne, la place de chaque leçon ; et le plan, qui réunit les parties.
+// nocturne, l'appel de chaque leçon ; et le plan, qui réunit les parties. Leçons : `lessons.test.ts`.
 import { describe, expect, test } from 'vitest';
 import type { HourSectionContent } from '../../../src/office/hour-provider.ts';
 import { formatScriptPart } from '../../../src/office/hour-script-section.ts';
@@ -138,10 +138,13 @@ describe('Psalmi cum lectionibus', () => {
     expect(readScript({ parts: [part!] })).toContain('Benedictio. Secunda 3.');
   });
 
-  test('les leçons attendent leur lot ; un tableau absent se voit', () => {
+  test('chaque appel porte sa leçon, à son rang ; un tableau absent se voit', () => {
     const items = provide('Psalmi cum lectionibus', { day: FERIA }).parts[0]!.blocks[0]!.items;
-    expect(items.filter(({ kind }) => kind === 'call')).toEqual(
-      [1, 2, 3].map((lesson) => ({ kind: 'call', token: `&lectio(${lesson})`, blocks: null })),
+    expect(items.filter(({ kind }) => kind === 'call')).toMatchObject(
+      [1, 2, 3].map((lesson) => ({
+        token: `&lectio(${lesson})`,
+        blocks: [{ title: `Lectio ${lesson}` }, { title: null }],
+      })),
     );
     expect(readScript(provide('Psalmi cum lectionibus', { day: FERIA, psalter: [] }))).toContain('Day2');
   });

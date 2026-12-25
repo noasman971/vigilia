@@ -1,5 +1,6 @@
 /**
- * Ce que lit Matines (lot L12 ; `docs/office.md`, section 5) : la même part de `HourContext` que les petites heures.
+ * Ce que lit Matines (lots L12 et L13 ; `docs/office.md`, section 5) : la même part de `HourContext` que les petites
+ * heures, et la règle du commun.
  * Chaque partie est une fonction pure de ce contexte.
  */
 import type { ExplanationParameters } from '../../explanation/explanation-step.ts';
@@ -7,9 +8,12 @@ import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import type { MATINS_RULES } from '../../explanation/rule-catalogue-office-matins.ts';
 import type { AppliedDecision } from '../../rubric-decisions/decision-types.ts';
 import type { MinorHourContext } from '../minor-hours/minor-hour-context.ts';
+import type { HourRules } from '../office-types.ts';
 
-/** Contexte de Matines. */
-export type MatinsContext = MinorHourContext;
+/** Contexte de Matines. La leçon du mois, le samedi de la Vierge, se lit dans la règle du commun. */
+export type MatinsContext = Omit<MinorHourContext, 'rules'> & {
+  readonly rules: Pick<HourRules, 'office' | 'exCommune' | 'commune'>;
+};
 
 /** Règle de Matines. */
 export type MatinsRuleId = keyof typeof MATINS_RULES;

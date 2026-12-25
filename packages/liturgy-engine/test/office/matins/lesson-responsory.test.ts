@@ -1,0 +1,204 @@
+// Répons des leçons de Matines (docs/office.md, 5.6 ; CR n. 226-236), sans base. « + » : « Glória Patri » au répons.
+import { describe, expect, test } from 'vitest';
+import { readResponsory } from '../../../src/office/matins/lesson-responsory.ts';
+import { openFileBook, openOfficeBook, type LessonBook } from '../../../src/office/matins/lesson-book.ts';
+import {
+  buildTestLessons,
+  buildTestResponsory,
+  createTestMatins,
+  showLessons,
+  showText,
+  type TestMatins,
+} from '../../support/matins.ts';
+import { listRules } from '../../support/minor-hours.ts';
+import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
+
+const NINE = '9 lectiones';
+const FERIA = 'Tempora/Pent06-2';
+const feria = { file: FERIA, title: 'Feria III ficta' } as const;
+const RESPONSORY = buildTestResponsory('Fictum').split('\n');
+const [, , , REPEAT] = RESPONSORY;
+
+/** Répons d'une leçon, pris au livre de l'office, ligne par ligne ; et les règles notées. */
+function read(
+  lesson: number,
+  input: TestMatins,
+  open: (c: ReturnType<typeof createTestMatins>) => LessonBook = openOfficeBook,
+) {
+  const context = createTestMatins(input);
+  const book = open(context);
+  const found = readResponsory(context, lesson, { lessons: book, rest: book });
+  return { lines: showText(found).split('\n'), rules: listRules(context), found };
+}
+const written = (file: string, sections: Readonly<Record<string, string>>) => officeSections(file, sections);
+
+describe('« Glória Patri » (n. 230)', () => {
+  const headers = written(FERIA, {
+    Responsory1: RESPONSORY.join('\n'),
+    Responsory2: [...RESPONSORY, '&Gloria', REPEAT].join('\n'),
+    Responsory3: `${RESPONSORY.join('\n')}\n_\n`,
+  });
+
+  test('au dernier répons du nocturne : ajouté avec la reprise, s’il n’y est pas', () => {
+    expect(read(3, { day: feria, rank: 1, headers })).toMatchObject({
+      lines: [...RESPONSORY, '&Gloria1', REPEAT],
+      rules: expect.arrayContaining(['matins.responsory-gloria']) as string[],
+    });
+  });
+
+  test('ôté aux autres, avec ce qui le suit', () => {
+    const { lines, rules } = read(2, { day: feria, rank: 1, headers });
+    expect(lines).toEqual(RESPONSORY);
+    expect(rules).not.toContain('matins.responsory-gloria');
+  });
+
+  test('au 2e répons quand le *Te Deum* suit la 3e leçon ; celui qui est écrit reste', () => {
+    const day = { ...feria, file: 'Tempora/Pasc2-2' };
+    const paschal = headers.map((header) => ({ ...header, file: day.file }));
+    expect(read(2, { day, rank: 1, headers: paschal }).lines).toEqual([...RESPONSORY, '&Gloria1', REPEAT]);
+  });
+
+  test('une reprise entière, écrite après « &Gloria » (temps de la Passion), reste telle quelle', () => {
+    const passion = [...RESPONSORY, '&Gloria', RESPONSORY[0], RESPONSORY[1]].join('\n');
+    const input = {
+      day: { ...feria, week: 'Quad5' },
+      headers: written(FERIA, { Responsory3: passion }),
+    } as const;
+    expect(read(3, input).lines).toEqual([...RESPONSORY, '&Gloria1', RESPONSORY[0], RESPONSORY[1]]);
+  });
+
+  test.each(['Tempora/Adv1-0', 'Tempora/Pasc0-0'])(
+    '%s : le premier répons reste comme il est écrit',
+    (file) => {
+      const long = [...RESPONSORY, '&Gloria', REPEAT].join('\n');
+      const input = {
+        day: { file, title: 'Dominica ficta Semiduplex', dayOfWeek: 0 },
+        rank: 7,
+        headers: written(file, { Responsory1: long, Responsory2: long }),
+      } as const;
+      expect(read(1, input).lines).toContain('&Gloria1');
+      expect(read(1, { ...input, day: { ...input.day, file: 'Tempora/Adv2-0' } }).lines).not.toContain(
+        '&Gloria1',
+      );
+    },
+  );
+
+  test('« Requiem gloria » : rien n’est ajouté ni ôté (défunts)', () => {
+    const rule = 'Requiem gloria';
+    const requiem = [...RESPONSORY, '$Requiem', REPEAT].join('\n');
+    const input = {
+      rule,
+      headers: written(TEST_OFFICE_FILE, { Responsory1: requiem, Responsory3: RESPONSORY.join('\n') }),
+    };
+    expect(read(1, input).lines).toEqual([...RESPONSORY, '$Requiem', REPEAT]);
+    expect(read(3, input).lines).toEqual(RESPONSORY);
+  });
+});
+
+describe('« Allelúja » du temps pascal (n. 229)', () => {
+  const day = { ...feria, week: 'Pasc3' } as const;
+  const sources = (found: ReturnType<typeof read>['found']) =>
+    'kind' in found ? [] : found.sources.map(({ section }) => section);
+
+  test('à la fin du répons et de chaque reprise, jamais au verset ; la source du mot est dite', () => {
+    const { lines, rules, found } = read(3, {
+      day,
+      rank: 1,
+      headers: written(FERIA, { Responsory3: RESPONSORY.join('\n') }),
+    });
+    expect(lines).toEqual([
+      ...['R. Fictum primum', '* Fictum finis, allelúja.', 'V. Fictum versus.', 'R. Fictum finis, allelúja.'],
+      ...['&Gloria1', 'R. Fictum finis, allelúja.'],
+    ]);
+    expect(rules).toContain('matins.responsory-alleluia');
+    expect(sources(found)).toEqual(['Responsory3', 'Alleluia']);
+  });
+
+  test('rien si le répons les a déjà, ni hors du temps pascal, ni si la base n’a pas le mot', () => {
+    const complete = RESPONSORY.join('\n').replaceAll('finis.', 'finis, allelúja.');
+    const own = read(1, { day, rank: 1, headers: written(FERIA, { Responsory1: complete }) });
+    expect(own.lines).toEqual(complete.split('\n'));
+    expect(own.rules).not.toContain('matins.responsory-alleluia');
+    expect(sources(own.found)).toEqual(['Responsory1']);
+    const headers = written(FERIA, { Responsory1: RESPONSORY.join('\n') });
+    expect(read(1, { day: feria, rank: 1, headers }).lines).toEqual(RESPONSORY);
+    expect(read(1, { day, rank: 1, headers, hasAlleluiaWord: false }).lines).toEqual(RESPONSORY);
+  });
+});
+
+describe('rang et livre', () => {
+  const headers = [
+    ...buildTestLessons(FERIA, 'Feria', [1, 2, 3]),
+    ...buildTestLessons('Commune/C4', 'Communis', [1, 2, 3]),
+  ];
+  const day = { commune: { type: 'vide', file: 'Commune/C4' }, scriptureFile: FERIA } as const;
+
+  test('dimanche de l’Avent, de la Septuagésime ou du Carême : le 9e après la 3e leçon (n. 233c)', () => {
+    const readThird = (week: string, dayOfWeek: 0 | 1 = 0) => {
+      const file = `Tempora/${week}-${dayOfWeek}`;
+      const own = buildTestLessons(file, 'Tempus', [], [3, 9]);
+      return read(3, { day: { file, week, title: 'ficta Semiduplex', dayOfWeek }, rank: 6, headers: own })
+        .lines[0];
+    };
+    expect(['Adv2', 'Quadp1', 'Quad3'].map((week) => readThird(week))).toEqual(
+      Array(3).fill('R. Tempus 9 primum'),
+    );
+    expect(readThird('Pent06')).toBe('R. Tempus 3 primum');
+    expect(readThird('Quad3', 1)).toBe('R. Tempus 3 primum');
+  });
+
+  test('un saint sans répons : ceux de l’Écriture, avec ses leçons (n. 234)', () => {
+    const input = { day, headers };
+    expect(showLessons(createTestMatins(input)).slice(0, 2)).toEqual([
+      'Feria lectio 1. / Feria 1',
+      'Feria lectio 2. & Feria lectio 3. / Feria 3+',
+    ]);
+  });
+
+  test('un répons propre passe avant celui de l’Écriture (n. 232, 235)', () => {
+    const own = buildTestLessons(TEST_OFFICE_FILE, 'Propria', [], [1]);
+    const context = createTestMatins({ day, headers: [...headers, ...own] });
+    expect(showLessons(context)[0]).toBe('Feria lectio 1. / Propria 1');
+    expect(listRules(context)).toContain('matins.responsories-of-office');
+  });
+
+  test('« Responsory Feria » : les répons du jour, même contre un répons propre ; sinon ceux de l’office', () => {
+    const own = buildTestLessons(TEST_OFFICE_FILE, 'Propria', [1, 2, 3]);
+    const rule = 'Responsory Feria';
+    expect(read(1, { day, rule, headers: [...headers, ...own] }).lines[0]).toBe('R. Feria 1 primum');
+    const alone = { day: { ...day, scriptureFile: null }, rule, headers: [...headers, ...own] };
+    expect(read(1, alone).lines[0]).toBe('R. Propria 1 primum');
+    const reformed = written(FERIA, { 'Responsory1 1960': buildTestResponsory('Novum') });
+    expect(read(1, { day, rule, headers: [...own, ...reformed] }).lines[0]).toBe('R. Novum primum');
+  });
+
+  test('un répons de 1960 passe avant l’ancien, dans le livre de la leçon', () => {
+    const reformed = written(FERIA, { 'Responsory1 1960': buildTestResponsory('Novum') });
+    const own = buildTestLessons(TEST_OFFICE_FILE, 'Propria', [], [1]);
+    const input = { day, headers: [...headers, ...reformed, ...own] };
+    expect(read(1, input, (context) => openFileBook(context, FERIA)).lines[0]).toBe('R. Novum primum');
+    expect(read(1, input).lines[0]).toBe('R. Propria 1 primum');
+  });
+
+  test('un office du temps : son livre, puis son commun', () => {
+    const temporal = { file: 'Tempora/Pasc6-1', title: 'Feria ficta', week: 'Pent06' } as const;
+    const { lines, rules } = read(1, { day: { ...day, ...temporal }, headers });
+    expect(lines[0]).toBe('R. Communis 1 primum');
+    expect(rules).toContain('matins.responsories-with-lessons');
+  });
+
+  test('un répons vidé par ses conditions n’est pas dit : le suivant l’est ; sans aucun, l’absence se voit', () => {
+    const emptied = written(TEST_OFFICE_FILE, { Responsory1: '(rubrica tridentina)\nR. Vetus.' });
+    expect(read(1, { headers: emptied }).lines).toEqual(['<Responsory1>']);
+  });
+});
+
+test('trois nocturnes : « Glória Patri » au 3e, au 6e et au 8e, ou au 9e sans *Te Deum*', () => {
+  const headers = buildTestLessons(TEST_OFFICE_FILE, 'Propria', [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const marks = (rule: string) =>
+    showLessons(createTestMatins({ rank: 5, rule: `${NINE}\n${rule}`, headers }), 9).flatMap((line, index) =>
+      line.endsWith('+') ? [index + 1] : [],
+    );
+  expect(marks('')).toEqual([3, 6, 8]);
+  expect(marks('no Te Deum')).toEqual([3, 6, 9]);
+});
