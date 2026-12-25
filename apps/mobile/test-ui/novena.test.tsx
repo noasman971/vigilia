@@ -1,6 +1,7 @@
 // Neuvaines, avec la vraie base : choisir la fête, commencer, changer de jour, arrêter, et rien après le neuvième jour.
-import { userEvent } from '@testing-library/react-native';
+import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import { AccessibilityInfo } from 'react-native';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 const KEY = 'novenas.v1';
@@ -52,6 +53,90 @@ it('fête à moins de neuf jours : la neuvaine s’ouvre à son jour du moment, 
   await press('Commencer');
   expect(screen.getByRole('header', { name: 'Huitième jour' })).toBeOnTheScreen();
   expect(screen.getByText(/^Aucune prière choisie\. Priez avec votre livre/)).toBeOnTheScreen();
+});
+
+const EVE_NOTE = /^Le neuvième jour est la veille de la fête\./;
+
+it('« la veille de la fête » ne se dit que si le neuvième jour l’est', async () => {
+  await openApp('/neuvaine/nouvelle');
+  await press(/^In Epiphania Domini, Mercredi 6 janvier/);
+  expect(screen.getByText(EVE_NOTE)).toBeOnTheScreen();
+  await press('Un jour plus tard');
+  expect(screen.getByText('Du mardi 29 décembre au mercredi 6 janvier 2027.')).toBeOnTheScreen();
+  expect(screen.queryByText(EVE_NOTE)).toBeNull();
+  await press('Un jour plus tôt');
+  expect(screen.getByText(EVE_NOTE)).toBeOnTheScreen();
+});
+
+it('minuit passe pendant le choix : la neuvaine sans fête part du nouveau jour', async () => {
+  jest.setSystemTime(new Date(2026, 11, 23, 23, 59, 30));
+  await openApp('/neuvaine/nouvelle');
+  await press('Sans fête');
+  expect(screen.getByText('Du mercredi 23 décembre au jeudi 31 décembre.')).toBeOnTheScreen();
+  await act(async () => void jest.advanceTimersByTime(60_000));
+  expect(screen.getByText('Du jeudi 24 décembre au vendredi 1er janvier 2027.')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Un jour plus tôt' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Un jour plus tard' })).toBeEnabled();
+  await press('Commencer');
+  expect(screen.getByRole('header', { name: 'Premier jour' })).toBeOnTheScreen();
+  expect(readNovenas()[0].firstDay).toBe('2026-12-24');
+});
+
+describe('téléphone plein', () => {
+  const REFUSED = /^Votre téléphone n’a rien enregistré/;
+  let refusals: jest.SpyInstance[] = [];
+  /** Le téléphone refuse d'écrire et d'effacer, jusqu'à `accept`. */
+  const refuse = () => {
+    const fail = () => {
+      throw new Error('database or disk is full');
+    };
+    refusals = [
+      jest.spyOn(preferences, 'set').mockImplementation(fail),
+      jest.spyOn(preferences, 'remove').mockImplementation(fail),
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined),
+    ];
+  };
+  const accept = () => refusals.forEach((refusal) => refusal.mockRestore());
+  afterEach(accept);
+
+  it('« Commencer » reste sur le formulaire, le dit à chaque essai, et garde le brouillon', async () => {
+    await openApp('/neuvaine/nouvelle');
+    await press('Sans fête');
+    await press('Un jour plus tard');
+    refuse();
+    const announceSpy = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions');
+    const countSaid = () => announceSpy.mock.calls.filter(([sentence]) => REFUSED.test(sentence)).length;
+    for (const times of [1, 2]) {
+      await press('Commencer');
+      expect(screen).toHavePathname('/neuvaine/nouvelle');
+      expect(screen.getByText(REFUSED)).toBeOnTheScreen();
+      expect(countSaid()).toBe(times);
+    }
+    accept();
+    await press('Commencer');
+    expect(screen.getByRole('header', { name: 'Commence le jeudi 24 décembre' })).toBeOnTheScreen();
+    expect(readNovenas()).toHaveLength(1);
+  });
+
+  it('changer ou arrêter : rien ne change à l’écran non plus, et il le dit', async () => {
+    save(CURRENT);
+    await openApp('/neuvaine/n1');
+    await press('Changer de jour ou de prières');
+    refuse();
+    await press('Un jour avant');
+    expect(screen.getByRole('header', { name: 'Huitième jour', includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText(REFUSED)).toBeOnTheScreen();
+    await press('Arrêter cette neuvaine');
+    await press('Oui, l’arrêter');
+    expect(screen).toHavePathname('/neuvaine/n1');
+    expect(screen.getByText(REFUSED)).toBeOnTheScreen();
+    // Rouverte, la feuille ne redit pas un refus passé.
+    await press('Fermer');
+    await press('Changer de jour ou de prières');
+    expect(screen.queryByText(REFUSED)).toBeNull();
+    accept();
+    expect(readNovenas()).toEqual([CURRENT]);
+  });
 });
 
 it('« Changer de jour » déplace la neuvaine ; l’arrêter demande confirmation, et l’efface', async () => {

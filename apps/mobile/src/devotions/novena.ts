@@ -59,13 +59,16 @@ export const moveNovenaToDay = (novena: Novena, day: number, today: string): Nov
 
 /**
  * Premiers jours au choix, dans l'ordre. Pour une fête : du neuvième jour avant elle au huitième, ou jusqu'à
- * aujourd'hui si elle est plus proche. Sans fête : neuf jours à partir d'aujourd'hui.
+ * aujourd'hui si elle est plus proche. Sans fête : neuf jours à partir d'aujourd'hui. Jamais une neuvaine déjà finie :
+ * minuit peut passer pendant qu'on choisit.
  */
-export function listFirstDays(feastDate: string | null, today: string): readonly string[] {
-  const first = feastDate === null ? today : computeNovenaStart(feastDate, 'eve');
-  const nextDay = addDays(first, feastDate === null ? NOVENA_LENGTH - 1 : 1);
+export function listFirstDays(feastDate: string | null, today: string): readonly [string, ...string[]] {
+  const usual = feastDate === null ? today : computeNovenaStart(feastDate, 'eve');
+  const oldest = addDays(today, 1 - NOVENA_LENGTH);
+  const first = usual < oldest ? oldest : usual;
+  const nextDay = addDays(usual, feastDate === null ? NOVENA_LENGTH - 1 : 1);
   const last = nextDay > today ? nextDay : today;
-  const days = [first];
+  const days: [string, ...string[]] = [first];
   for (let day = addDays(first, 1); day <= last; day = addDays(day, 1)) days.push(day);
   return days;
 }

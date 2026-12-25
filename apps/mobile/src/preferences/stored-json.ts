@@ -15,12 +15,17 @@ export function readStoredJson(store: PreferencesStore, key: string): unknown {
   }
 }
 
-/** Garde une valeur tout de suite. Un échec (téléphone plein) est noté : elle ne vaudra que cette fois. */
-export function writeStoredJson(store: PreferencesStore, key: string, value: unknown): void {
+/**
+ * Garde une valeur tout de suite. Un échec (téléphone plein) est noté : elle ne vaudra que cette fois.
+ * @returns Faux si rien n'a été gardé : un écran dont le travail se perdrait doit le dire.
+ */
+export function writeStoredJson(store: PreferencesStore, key: string, value: unknown): boolean {
   try {
     store.set(key, JSON.stringify(value));
+    return true;
   } catch (error) {
     console.warn('Préférence non gardée.', error);
+    return false;
   }
 }
 

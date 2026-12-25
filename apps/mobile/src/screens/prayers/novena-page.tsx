@@ -25,8 +25,8 @@ export function NovenaPage({ novenaId }: { readonly novenaId: string }) {
 
 type NovenaDayProps = {
   readonly novena: Novena;
-  readonly onChange: (novena: Novena) => void;
-  readonly onStop: () => void;
+  readonly onChange: (novena: Novena) => boolean;
+  readonly onStop: () => boolean;
 };
 
 /** Le jour, déduit de la date, puis les prières choisies. Rien ne demande si l'on a prié. */

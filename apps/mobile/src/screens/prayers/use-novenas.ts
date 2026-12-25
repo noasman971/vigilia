@@ -19,9 +19,14 @@ export function useNovenas() {
   useFocusEffect(useCallback(() => setNovenas(readCurrentNovenas()), []));
   return {
     novenas,
-    save(next: readonly Novena[]) {
-      saveNovenas(preferences, next);
-      setNovenas(next);
+    /**
+     * Garde ces neuvaines.
+     * @returns Faux si le téléphone a refusé : rien ne change à l'écran non plus, et `SaveFailure` doit le dire.
+     */
+    save(next: readonly Novena[]): boolean {
+      const isSaved = saveNovenas(preferences, next);
+      if (isSaved) setNovenas(next);
+      return isSaved;
     },
   };
 }

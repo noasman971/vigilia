@@ -56,16 +56,18 @@ function readNovena(stored: unknown): Novena | null {
 export const readNovenas = (stored: unknown): StoredList<Novena> =>
   readStoredList(stored, readNovena, MAX_NOVENAS);
 
-/** Garde les neuvaines. Sans aucune, rien ne reste sur le téléphone. */
-export function saveNovenas(store: PreferencesStore, novenas: readonly Novena[]): void {
-  if (novenas.length > 0) {
-    writeStoredJson(store, NOVENAS_KEY, novenas);
-    return;
-  }
+/**
+ * Garde les neuvaines. Sans aucune, rien ne reste sur le téléphone.
+ * @returns Faux si le téléphone a refusé : ce qui était gardé n'a pas changé, et l'écran doit le dire.
+ */
+export function saveNovenas(store: PreferencesStore, novenas: readonly Novena[]): boolean {
+  if (novenas.length > 0) return writeStoredJson(store, NOVENAS_KEY, novenas);
   try {
     store.remove(NOVENAS_KEY);
+    return true;
   } catch (error) {
     console.warn('Préférence non effacée.', error);
+    return false;
   }
 }
 

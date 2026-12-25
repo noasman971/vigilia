@@ -28,6 +28,7 @@ export const NOVENA_TEXTS = {
   stopAnswer: 'Oui, l’arrêter',
   full: 'Trois neuvaines sont déjà gardées. Pour en commencer une autre, arrêtez-en une.',
   beforeThisDay: 'Neuvaine avant ce jour',
+  notSaved: 'Votre téléphone n’a rien enregistré : rien n’a changé. Libérez un peu de place, puis réessayez.',
 } as const;
 
 const DAY_NAMES = [

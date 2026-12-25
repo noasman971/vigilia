@@ -9,6 +9,7 @@ import { Button } from '../../ui/button';
 import { Stepper } from '../../ui/stepper';
 import { nameNovenaDay, NOVENA_TEXTS } from './novena-words';
 import { PrayerChecklist } from './prayer-checklist';
+import { SaveFailure, useSaveFailures } from './save-failure';
 
 const DAYS = Array.from({ length: NOVENA_LENGTH }, (_, index) => index + 1);
 
@@ -16,18 +17,22 @@ type NovenaSheetProps = {
   readonly visible: boolean;
   readonly novena: Novena;
   readonly today: string;
-  readonly onChange: (novena: Novena) => void;
-  readonly onStop: () => void;
+  /** Rend faux si le téléphone n'a pas gardé le changement ; `onStop`, s'il n'a pas effacé la neuvaine. */
+  readonly onChange: (novena: Novena) => boolean;
+  readonly onStop: () => boolean;
   readonly onClose: () => void;
 };
 
 /** Changer une neuvaine : le jour d'aujourd'hui, les prières, ou l'arrêter, après confirmation. */
 export function NovenaSheet({ visible, novena, today, onChange, onStop, onClose }: NovenaSheetProps) {
   const [isAsking, setAsking] = useState(false);
+  const failures = useSaveFailures();
   const progress = findNovenaDay(novena, today);
-  const moveTo = (day: number) => onChange(moveNovenaToDay(novena, day, today));
+  const change = (next: Novena) => failures.report(onChange(next));
+  const moveTo = (day: number) => change(moveNovenaToDay(novena, day, today));
   const close = () => {
     setAsking(false);
+    failures.forget();
     onClose();
   };
   return (
@@ -54,16 +59,21 @@ export function NovenaSheet({ visible, novena, today, onChange, onStop, onClose 
         {isAsking ? (
           <>
             <AppText type="ui">{NOVENA_TEXTS.stopQuestion}</AppText>
-            <Button label={NOVENA_TEXTS.stopAnswer} onPress={onStop} style={styles.start} />
+            <Button
+              label={NOVENA_TEXTS.stopAnswer}
+              onPress={() => failures.report(onStop())}
+              style={styles.start}
+            />
           </>
         ) : (
           <Button label={NOVENA_TEXTS.stop} onPress={() => setAsking(true)} style={styles.start} />
         )}
+        <SaveFailure count={failures.count} />
       </View>
       <AppText type="block" heading style={styles.prayers}>
         {NOVENA_TEXTS.prayers}
       </AppText>
-      <PrayerChecklist chosen={novena.prayers} onChange={(prayers) => onChange({ ...novena, prayers })} />
+      <PrayerChecklist chosen={novena.prayers} onChange={(prayers) => change({ ...novena, prayers })} />
     </BottomSheet>
   );
 }

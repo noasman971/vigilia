@@ -1,5 +1,5 @@
 // Neuvaine : le jour se déduit de la date ; rien ne se perd au changement d'année, rien ne reste à la fin.
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import {
   computeNovenaStart,
   findLastDay,
@@ -52,6 +52,9 @@ describe('dates', () => {
     expect(listFirstDays('2027-02-02', '2026-12-23')).toEqual(['2027-01-24', '2027-01-25']);
     const near = listFirstDays('2026-12-27', '2026-12-23');
     expect([near[0], near.at(-1), near.length]).toEqual(['2026-12-18', '2026-12-23', 6]);
+    // Fête du jour même, si minuit passe pendant le choix : jamais une neuvaine déjà finie.
+    const today = listFirstDays('2026-12-25', '2026-12-25');
+    expect([today[0], today.at(-1), today.length]).toEqual(['2026-12-17', '2026-12-25', 9]);
     const free = listFirstDays(null, '2026-12-28');
     expect([free[0], free.at(-1), free.length]).toEqual(['2026-12-28', '2027-01-05', 9]);
   });
@@ -93,6 +96,21 @@ describe('neuvaines gardées', () => {
     const four = ['a', 'b', 'c', 'd'].map((id) => ({ ...NOVENA, id }));
     expect(readNovenas(four)).toEqual({ kept: four.slice(0, 3), leftAside: 1 });
     expect(readNovenas(null)).toEqual({ kept: [], leftAside: 0 });
+  });
+
+  test('dit si le téléphone a gardé, ou effacé ; refusée, l’écriture ne change rien', () => {
+    const { store, values } = createMemoryStore({ [KEY]: JSON.stringify([NOVENA]) });
+    const refuse = () => {
+      throw new Error('database or disk is full');
+    };
+    const full = { ...store, set: refuse, remove: refuse };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect([saveNovenas(full, [NOVENA, NOVENA]), saveNovenas(full, [])]).toEqual([false, false]);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
+    expect(JSON.parse(values.get(KEY) ?? '')).toEqual([NOVENA]);
+    expect([saveNovenas(store, [NOVENA]), saveNovenas(store, [])]).toEqual([true, true]);
+    expect(values.has(KEY)).toBe(false);
   });
 
   test('une prière que cette version n’a pas s’oublie, la neuvaine reste', () => {
