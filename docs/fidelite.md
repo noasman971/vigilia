@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 26 règles sur 176 ; 7 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 29 règles sur 211 ; 7 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -896,6 +896,8 @@ composition ou ordinaire au fil), mesurés le 23 décembre 2026 sur la base publ
 quand ils diffèrent : politique de fidélité (`divinum-officium`), puis réglages courants (`current`). Règles `psalmody.`
 (lot L5 de la phase 5, 24 décembre 2026) : jours comptés sur l'oracle des heures de 2026, 61 et 8, les mêmes chaque
 année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés sur 2020-2050 d'après le gagnant du jour.
+Règles `matins.` (lot L12, 25 décembre 2026) : jours comptés sur l'oracle des heures de 2020-2050, l'office pris dans
+l'oracle.
 
 | Règle | Ce qu'elle fait | Lignes de DO | Décisions du registre | Jours |
 |---|---|---|---|---|
@@ -910,6 +912,9 @@ année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés 
 | `mass.ordinary-solemn-form` | Jeudi saint : forme de la messe solennelle | `ordo` l. 18-19 | — | 31 |
 | `mass.post-missam` | `[Post Missam]` rendue après l'Ordo : Jeudi saint | `ordo` l. 55-66 | — | 31 |
 | `mass.prelude` | `[Prelude]` rendue avant l'Ordo : Chandeleur, Cendres, Rameaux, messe chrismale | `ordo` l. 41-53 | — | 124 |
+| `matins.paschal-first-antiphon` | Matines d'une fête à antiennes propres, en semaine, du lundi après l'octave de Pâques à la vigile de la Pentecôte : la première de chaque nocturne sert à tous ses psaumes | `sm` l. 1667-1680 | — | 96 |
+| `matins.versicle-of-ascensiontide` | De l'Ascension à la vigile de la Pentecôte, nocturne unique : l'un des trois versets de la fête, selon le jour de la semaine. VAR n. 29a demande celui du psautier pascal ([office.md](office.md), 5.3) | `sm` l. 376-380 | — | 262 |
+| `matins.versicle-of-christmastide` | Du 2 au 12 janvier, nocturne unique, à tout office sans antiennes propres : le verset de Noël ou de l'Épiphanie, selon le jour de la semaine. VAR n. 22a et 23a demandent celui du psautier ([office.md](office.md), 5.3) | `sm` l. 264-283, 429-433 | — | 252 |
 | `occurrence.advent-vigil-mass` | Messe : une vigile gagne en Avent, hors Quatre-Temps | `hc` l. 508-511 | — | 0 |
 | `occurrence.c2-pre-1960-octaves` | Règle des octaves d'avant 1960. Jamais notée : `c1` la couvre | `hc` l. 366-371 | — | 0 |
 | `occurrence.epiphany-octave-day-lowered` | Jour dans l'octave de l'Épiphanie (5.6) sous `Epi1-0` : nombre ramené à 2.9 | `hc` l. 470-473 | — | 0 |

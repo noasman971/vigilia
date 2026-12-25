@@ -4,6 +4,7 @@ import { parseRuleLines } from '../../src/data/rule-lines.ts';
 import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
 import type { MinorHourContext, PsalterHour } from '../../src/office/minor-hours/minor-hour-context.ts';
 import { readOfficeRule } from '../../src/office/office-rule.ts';
+import type { OfficeHour } from '../../src/office/office-types.ts';
 import { DIVINUM_OFFICIUM_HOURS, type OfficeTextDay } from '../../src/office/texts/office-day.ts';
 import { createOfficeTexts } from '../../src/office/texts/office-texts.ts';
 import type { EngineSettings } from '../../src/settings.ts';
@@ -43,7 +44,7 @@ export const TEST_ALLELUIA: readonly TestHeader[] = officeSections('Psalterium/C
 
 /** Heure d'un jour de test. */
 export type TestMinorHour = {
-  readonly hour?: PsalterHour;
+  readonly hour?: OfficeHour;
   /** Ce qui change du mardi 7 juillet 2026. */
   readonly day?: Partial<OfficeTextDay>;
   readonly rank?: number;

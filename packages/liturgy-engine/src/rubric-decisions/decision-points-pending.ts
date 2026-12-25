@@ -34,9 +34,10 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
  */
 export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = [
   'lowMassIncensation',
-  // Phase 5 : Complies (lot L9), litanies à la fin de Laudes (lot L8).
+  // Phase 5 : Complies (lot L9), litanies à la fin de Laudes (lot L8), Matines (lot L12).
   'easterOctaveNuncDimittis',
   'aprilRogationLitanies',
+  'singleNocturnSundayVersicle',
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
