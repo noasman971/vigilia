@@ -284,8 +284,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     (`hc` l. 1885-1893).
   - **Décisions des heures.** `DECISION_POINTS_OF_THE_HOURS` les nomme ; `liturgie:comparer` sans `--hours` ne les compte
     pas. Un lot qui branche une décision des heures l'y ajoute, avec ses jours dans `hour-decision-days.test.ts`.
-    `listDayDecisions` lit Laudes, et de Vêpres les décisions des heures seules ; une décision consultée à une autre heure
-    seulement devra s'y ajouter.
+    `listDayDecisions` lit Laudes ; `listHourDecisions` lit, à l'heure comparée, les décisions des heures seules. Une
+    décision que la composition d'une heure consulte s'ajoute à `listHourDecisions`, à cette heure seulement.
 - **L8.** `composeHour(context): ComposedHour` : gabarit conditionné, étiquettes, `Omit`, `[Prelude]`, `[Special]`,
   `Capitulum Versum 2`, `Limit`, conclusion propre. Preuve : clé `script` des heures assemblées ; heures `[Special]`
   du triduum et du 2 novembre. Trois reprises laissées par la fusion de L3 à L5 :

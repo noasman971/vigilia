@@ -73,9 +73,10 @@ function toTraces({ explanation }: HourOffice): AppliedDecisionTrace[] {
 /**
  * Crée le côté Vigilia des heures.
  *
- * Décisions d'un jour : celles de l'office à Laudes, puis celles que les heures seules consultent, à Vêpres (concurrence,
- * semaine du mois, mémoires du soir). Les autres décisions des Vêpres sont celles du lendemain : le comparateur les joint
- * lui-même, pour un écart du soir seulement (`listAttributionDates`).
+ * Décisions d'un jour : celles de l'office à Laudes. Décisions d'une heure : celles que les heures seules consultent
+ * (concurrence, semaine du mois, mémoires du soir), lues à cette heure même ; elles n'expliquent aucun écart d'une autre
+ * heure. Les autres décisions des Vêpres sont celles du lendemain : le comparateur les joint lui-même, pour un écart du
+ * soir seulement (`listAttributionDates`).
  * @param data Instantané du calendrier de la base comparée.
  */
 export function createEngineHoursSide(data: CalendarData): HoursVigiliaSide {
@@ -87,11 +88,10 @@ export function createEngineHoursSide(data: CalendarData): HoursVigiliaSide {
       const office = compute(date, hour, settings);
       return { ...readOfficeChoice(office, data), ...readDayAndMemories(office) };
     },
-    listDayDecisions: (date, settings) => [
-      ...toTraces(compute(date, 'lauds', settings)),
-      ...toTraces(compute(date, 'vespers', settings)).filter(({ decisionId }) =>
+    listDayDecisions: (date, settings) => toTraces(compute(date, 'lauds', settings)),
+    listHourDecisions: (date, hour, settings) =>
+      toTraces(compute(date, hour, settings)).filter(({ decisionId }) =>
         isDecisionOfTheHours(decisionId as RubricDecisionId),
       ),
-    ],
   };
 }

@@ -2,12 +2,16 @@
 // en mémoire, titres de remplissage : ni base, ni texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData } from '@vigilia/content-reader';
+import { attributeHourDifferences, type HoursPass } from '../../src/liturgy/hours-comparison.ts';
 import { createEngineHoursSide } from '../../src/liturgy/hours-engine-side.ts';
 import type { VigiliaSettings } from '../../src/liturgy/vigilia-side.ts';
 
 const DIVINUM_OFFICIUM: VigiliaSettings = { policy: 'divinum-officium', overrides: {} };
+const CURRENT: VigiliaSettings = { policy: 'current', overrides: {} };
 
 const rank = (file: string, text: string) => ({ domain: 'horas', file, section: 'Rank', text }) as const;
+const lordsFeast = (file: string) =>
+  ({ domain: 'horas', file, section: 'Rule', text: 'Festum Domini' }) as const;
 const entry = (file: string, monthDay: string) => ({
   monthDay,
   position: 0,
@@ -29,7 +33,8 @@ const COMMENT = {
 } as const;
 
 // Mercredi 8 et jeudi 9 juillet 2026 ; mercredi 15 et jeudi 16 avril 2026 (temps pascal) ; du vendredi 4 au lundi 7
-// décembre 2026 (Avent) ; samedi 10 et mardi 20 octobre 2026.
+// décembre 2026 (Avent) ; samedi 10 et mardi 20 octobre 2026 ; jeudi 1er et vendredi 2 juillet 2038 (deux fêtes du Seigneur
+// de Ire classe).
 const SIDE = createEngineHoursSide(
   createMemoryCalendarData({
     fixedEntries: [
@@ -38,6 +43,7 @@ const SIDE = createEngineHoursSide(
       entry('Sancti/04-16', '04-16'),
       entry('Sancti/12-04', '12-04'),
       entry('Sancti/12-07', '12-07'),
+      entry('Sancti/07-01', '07-01'),
     ],
     texts: [
       rank('Tempora/Pent06-3', 'Feria;;Feria;;1'),
@@ -58,6 +64,10 @@ const SIDE = createEngineHoursSide(
       rank('Tempora/Pent20-0', 'Dominica XX;;Semiduplex;;5'),
       rank('Tempora/Pent21-2', 'Feria tertia;;Feria;;1'),
       rank('Tempora/Pent21-3', 'Feria quarta;;Feria;;1'),
+      rank('Sancti/07-01', 'Festum fictum;;Duplex I classis;;6'),
+      lordsFeast('Sancti/07-01'),
+      rank('Tempora/Pent02-5', 'Festum alterum;;Duplex I classis;;6.5'),
+      lordsFeast('Tempora/Pent02-5'),
       COMMENT,
     ],
   }),
@@ -115,13 +125,24 @@ describe('createEngineHoursSide', () => {
     expect(SIDE.computeHour('2026-04-16', 'lauds', DIVINUM_OFFICIUM).commune).toBe('Commune/C4');
   });
 
-  it('décisions d’un jour : celles de Laudes, puis celles des heures seules à Vêpres, sous les réglages demandés', () => {
+  it('décisions d’un jour : celles de Laudes ; d’une heure : celles que les heures seules y consultent', () => {
     expect(SIDE.listDayDecisions('2026-07-08', DIVINUM_OFFICIUM)).toEqual([]);
-    // Mardi 20 octobre 2026 : semaines omises, consultées à Laudes et à Vêpres. Samedi 10 : à Vêpres seulement.
-    const listIds = (date: string) =>
-      SIDE.listDayDecisions(date, DIVINUM_OFFICIUM).map(({ decisionId }) => decisionId);
-    expect(listIds('2026-10-20')).toEqual(['monthWeeksOctoberNovember', 'monthWeeksOctoberNovember']);
-    expect(listIds('2026-10-10')).toEqual(['eveningMonthWeek']);
+    expect(SIDE.listHourDecisions('2026-07-08', 'vespers', DIVINUM_OFFICIUM)).toEqual([]);
+    const listIds = (traces: readonly { readonly decisionId: string }[]) =>
+      traces.map(({ decisionId }) => decisionId);
+    const ofDay = (date: string) => listIds(SIDE.listDayDecisions(date, DIVINUM_OFFICIUM));
+    const ofHour = (date: string, hour: Parameters<typeof SIDE.listHourDecisions>[1]) =>
+      listIds(SIDE.listHourDecisions(date, hour, DIVINUM_OFFICIUM));
+    // Mardi 20 octobre 2026 : semaines omises, consultées à toute heure. Samedi 10 : une question du soir seulement.
+    expect(ofDay('2026-10-20')).toEqual(['monthWeeksOctoberNovember']);
+    expect(ofHour('2026-10-20', 'terce')).toEqual(['monthWeeksOctoberNovember']);
+    expect(ofDay('2026-10-10')).toEqual([]);
+    expect(ofHour('2026-10-10', 'lauds')).toEqual([]);
+    for (const hour of ['vespers', 'compline'] as const) {
+      expect(ofHour('2026-10-10', hour)).toEqual(['eveningMonthWeek']);
+    }
+    // Une décision du calendrier est du jour, jamais de l'heure.
+    expect(ofHour('2026-01-10', 'vespers')).not.toContain('saturdayOfOurLadyInChristmastide');
     // Samedi 10 janvier 2026 : une décision du calendrier.
     const [decision] = SIDE.listDayDecisions('2026-01-10', DIVINUM_OFFICIUM);
     expect(decision).toMatchObject({ decisionId: 'saturdayOfOurLadyInChristmastide', option: 'do' });
@@ -131,5 +152,32 @@ describe('createEngineHoursSide', () => {
       'optionsDisagree',
       'outcomes',
     ]);
+  });
+
+  it('écart des réglages : une décision des Vêpres n’explique que les Vêpres et les Complies de ce jour', () => {
+    // 1er juillet 2038 : `sameClassConcurrence` change les Vêpres et les Complies. Tous ces écarts sont simulés.
+    const units = [
+      '2038-06-30|vespers|winner',
+      '2038-07-01|matins|scripture',
+      '2038-07-01|lauds|commemorations',
+      '2038-07-01|vespers|winner',
+      '2038-07-01|compline|side',
+      '2038-07-02|lauds|winner',
+    ];
+    const createPass = (settings: VigiliaSettings, differing: readonly string[]): HoursPass => ({
+      settings,
+      countsByFamily: new Map(),
+      differences: differing.map((unit) => ({
+        unit,
+        family: 'hours.lauds.winner',
+        referenceValue: 'Sancti/99-01',
+        vigiliaValue: 'Sancti/99-02',
+      })),
+    });
+    const fidelity = createPass(DIVINUM_OFFICIUM, []);
+    const attributed = attributeHourDifferences(createPass(CURRENT, units), fidelity, SIDE);
+    expect(attributed.map(({ difference, decisionIds }) => [difference.unit, decisionIds])).toEqual(
+      units.map((unit) => [unit, /07-01\|(?:vespers|compline)/.test(unit) ? ['sameClassConcurrence'] : []]),
+    );
   });
 });

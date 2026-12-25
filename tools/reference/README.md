@@ -885,8 +885,10 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (lot L6)** : 48 clés actives, le choix de l'office à chaque heure (`winner`, `rank`, `side`, `commune`,
-`dayOfWeek`, `laudsScheme`). Pour les autres, la commande mesure ce que l'oracle en dit.
+**État (lot L7)** : 77 clés actives. Lot L6, 48 clés, le choix de l'office à chaque heure : `winner`, `rank`, `side`,
+`commune`, `dayOfWeek`, `laudsScheme`. Lot L7, 29 clés : `color`, `week` et `monthWeek` à chaque heure ; `scripture` à
+Matines ; `concurrent` à Vêpres et à Complies ; `commemorations` à Laudes et à Vêpres. Aucun texte. Pour les autres,
+la commande mesure ce que l'oracle en dit.
 
 | Option | Effet |
 |---|---|
@@ -932,9 +934,11 @@ Comme pour la messe : passe de fidélité (`divinum-officium`), puis passe des r
 n'est que dans la seconde doit être attribué à une décision du registre. Différence : les Vêpres et les Complies
 peuvent être celles du lendemain. Un écart du soir est donc attribué aux décisions du jour **et du lendemain**
 réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisions d'un jour sont celles de son office à
-Laudes, et, de ses Vêpres, celles que les heures seules consultent (`listDayDecisions`, `isDecisionOfTheHours` ; lot L7).
-Une décision consultée à une autre heure seulement devra s'y ajouter. La commande ne force pas une option avec `--hours` :
-l'effet des options de L7 vient d'un script jetable (registre, tableau d'impact, lignes `hours.…`).
+Laudes (`listDayDecisions`). S'y joignent celles que l'heure comparée consulte d'elle-même (`listHourDecisions`,
+`isDecisionOfTheHours` ; lot L7) : elles n'expliquent ni une autre heure de ce jour, ni le soir de la veille. Ainsi,
+`sameClassConcurrence` peut expliquer les Vêpres et les Complies du 1er juillet 2038, pas ses Matines. La commande
+ne force pas une option avec `--hours` : l'effet des options de L7 vient d'un script jetable (registre, tableau
+d'impact, lignes `hours.…`).
 
 ### Contrôle croisé
 
