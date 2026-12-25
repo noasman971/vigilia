@@ -225,5 +225,5 @@ don pendant une prière. À la fin de la messe, rien ne félicite ni ne compte.
 - Chapelet : source des noms des mystères, de leur répartition et des prières du début et de la fin.
 - Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
-- Phase 8, confession : écrans et parcours proposés, treize points, aucune maquette
+- Phase 8, confession : écrans et parcours proposés, dix-sept points, aucune maquette
   ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 8 et 13).

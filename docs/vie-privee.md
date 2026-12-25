@@ -8,8 +8,8 @@ La pratique religieuse est une donnée sensible (RGPD, article 9). D'où les pri
 
 ## État en phase 3
 
-Tout reste sur le téléphone. L'app n'appelle aucun serveur. Une exception, à régler avant tout build iOS : la
-sauvegarde iCloud (tableau).
+Tout reste sur le téléphone. L'app n'appelle aucun serveur. Deux exceptions, à régler avant de diffuser un build : la
+sauvegarde iCloud, et le transfert direct entre téléphones Android (tableau).
 
 | Point | État |
 |---|---|
@@ -21,7 +21,7 @@ sauvegarde iCloud (tableau).
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
-| Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive. **Limite** : sous Android 12 et suivants, chez certains fabricants, ce réglage n'empêche pas le transfert direct vers un nouveau téléphone (documentation d'Android, pas testé). Règles à écrire : [ADR 0013](decisions/0013-carnet-de-confession.md), section 4 |
+| Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive. **Limite** : sous Android 12 et suivants, ce réglage n'empêche pas le transfert direct vers un nouveau téléphone (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants » ; pas testé). Règles à écrire : [ADR 0013](decisions/0013-carnet-de-confession.md), lot T |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
 
@@ -98,7 +98,7 @@ des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai télép
 |---|---|---|---|---|
 | Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
 | Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
-| Carnet de confession ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base chiffrée séparée (SQLCipher ; autre moyen proposé au propriétaire), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
+| Carnet de confession ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base chiffrée séparée (SQLCipher ; autre moyen proposé au propriétaire), clé gardée par le système du téléphone | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 
