@@ -10,15 +10,16 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
 (L0 à L19), contrats et fichiers de chacun : ADR 0010. Première heure visée : Complies ; Matines en dernier.
-- Faits, relus, corrigés et fusionnés ici (25 décembre 2026) : L0 (gabarits), L1 (règles, types), L2 (oracle des heures, 167 clés
-  inactives ; activer une clé : `tools/reference/README.md`), L3 (mots de la [Rule], `office-rule.ts`), L4 (textes, `office/texts/`),
+- Faits, relus, corrigés et fusionnés ici (25 décembre 2026) : L0 (gabarits), L1 (règles, types), L2 (oracle des heures, 167 clés ;
+  activer une clé : `tools/reference/README.md`), L3 (mots de la [Rule], `office-rule.ts`), L4 (textes, `office/texts/`),
   L5 (psaumes et prières, `office/psalms/`, `office/prayers/`).
-- Réunis, relus et corrigés sur `feature/phase-5-heures` (25 décembre 2026) : L8 (assemblage, `composeHour` ; une partie vient d'un
-  fournisseur, `office/hour-provider.ts`) et L9 (petites heures et Complies, `office/minor-hours/`, `office/compline/`).
-  **Complies entières égales à DO**, 11 323 jours sur 11 323 en 2020-2050, l'office pris dans l'oracle
-  (`npm run liturgie:heures`). Le moteur ne choisit pas encore l'office du soir ; aucune autre heure n'est entière.
-- Ensuite : L6 et L7 (Vêpres et Complies : quel office), L10 à L14 (les autres parties ; qui fournit quoi : `office/hour-parts.ts`).
-  Une copie de travail par lot. Ce que chacun reçoit des précédents : ADR 0010, 5.2.
+- Réunis, relus et corrigés sur `feature/phase-5-heures` (25 décembre 2026) : L6 (office de chaque heure, `computeHourOffice`,
+  `src/concurrence/`), L8 (assemblage, `composeHour` ; une partie vient d'un fournisseur, `office/hour-provider.ts`) et L9
+  (petites heures et Complies, `office/minor-hours/`, `office/compline/`). De la date à l'heure : `computeHour`.
+  **Complies entières égales à DO**, 11 323 jours sur 11 323 en 2020-2050, l'office choisi par le moteur
+  (`npm run liturgie:heures`). 75 clés des heures actives, 0 écart. Aucune autre heure n'est entière.
+- Ensuite : L7 (mémoires du soir, semaine, couleur), L10 à L14 (les autres parties ; qui fournit quoi : `office/hour-parts.ts`).
+  Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 22 : rubriques relevées par L2 à L5, sans entrée au registre).
 - Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
@@ -346,8 +347,8 @@ npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes
 npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
 npm run liturgie:comparer -- --decision <id>=<option>   # impact d'une option (.cache/reference/liturgy/impact/) ; relancer --check après
 npm run liturgie:oracle -- --hours       # les huit heures de chaque jour, avec le Perl de DO (année courante par défaut ; reprise par mois)
-npm run liturgie:comparer -- --hours     # heures de Vigilia face à l'oracle ; aucune clé active tant que le moteur ne les calcule pas
-npm run liturgie:heures                  # heures entières (Complies) face à l'oracle des heures ; --from, --to, --hours-oracle <dossier>
+npm run liturgie:comparer -- --hours     # heures de Vigilia face à l'oracle, clés actives seulement (75 sur 167) ; --check, --from, --to
+npm run liturgie:heures                  # heures entières (Complies) face à l'oracle ; --office oracle : juge la composition seule
 npm run liturgie:mesurer                 # durée d'un jour, Node et --jitless (2 min, poste au repos) ; --from, --to ; jamais d'échec sur un temps
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
@@ -687,6 +688,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Fournisseur d'une partie de l'office** (`hour-provider.ts`) : ni `parts: []`, ni ligne de titre « #… » (le calcul s'arrête). Il
   fait d'abord ce que DO fait au texte ; un texte changé garde la source de ce qu'on ajoute. Un test lit la table
   (`HOUR_PROVIDERS`, ou celle du lot), pas la fonction : un mauvais branchement passait tous les tests.
+- **Contexte d'une heure** (`openHourContext`) : un par composition, son carnet donne l'explication. `describeOfficeTextDay` ne prend
+  de ses « détails » que trois champs : les reprendre tous y mettrait le commun de la ligne de [Rank], pas son fichier.
 - **Lignes de DO citées par une règle** : l'explication les montre, et elles étaient fausses à plusieurs endroits.
   `minor-hour-rule-citations.test.ts` (`test:oracle`) relit celles des petites heures et de Complies dans la copie ; faire de
   même pour un autre catalogue.

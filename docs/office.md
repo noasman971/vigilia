@@ -621,15 +621,17 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   heures) : 0 écart sur 232 851 textes, dont 6 076 répons brefs du temps pascal aux lignes vides près ; 4 932 unités vides
   des deux côtés, comptées à part. Office de l'heure pris dans l'oracle, textes lus par la table de fournisseurs
   (`HOUR_PROVIDERS`). `npm run test:oracle` le refait sur les jours à part (`office-minor-hours.test.ts`).
-- Complies entières, composées par `composeHour` (lot L8) : étiquettes, lignes et texte affiché égaux à DO chaque jour de
-  2020 à 2050, **11 323 heures sur 11 323**, dont 120 que l'office écrit en entier (triduum, 2 novembre). Commande :
+- Complies entières, de la date à l'heure (`computeHour` : office du lot L6, assemblage du lot L8) : étiquettes, lignes et
+  texte affiché égaux à DO chaque jour de 2020 à 2050, **11 323 heures sur 11 323**, dont 120 que l'office écrit en entier
+  (triduum, 2 novembre). Rien n'est pris dans l'oracle. Commande :
   `npm run liturgie:heures` (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc
   sans preuve : l'hymne omise de l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la
   leçon brève, toujours ; le répons bref, au temps pascal ; les heures écrites en entier.
 - Tierce, Sexte et None entières aussi, si leur oraison est prise dans l'oracle (lot L11) : 11 323 jours sur 11 323 pour
   chacune, dont 31 heures écrites en entier (2 novembre) ; relevé d'un script jetable, sans commande du dépôt.
-- Mesures refaites le 25 décembre 2026 après la réunion des lots L8 et L9 corrigés, sous la politique de fidélité, l'office
-  pris dans l'oracle : à refaire avec l'office calculé par le moteur (lots L6 et L7).
+- Mesures du 25 décembre 2026, sous la politique de fidélité. Celles de la preuve du lot L9 et de Tierce, Sexte et None
+  entières prennent l'office dans l'oracle. Avec l'office du moteur : Complies, plus haut, et les parties de Prime à None,
+  clé par clé (`liturgie:comparer -- --hours` ; nombres dans `tools/reference/README.md`).
 
 ### 6.4 Omissions
 
@@ -985,7 +987,7 @@ Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurence
 | `aprilRogationLitanies` | litanies des Rogations en avril | L8 (le jour) ; L11 (le texte) |
 
 Points de décision écrits : `aprilRogationLitanies` (`litany-days.ts`) et `easterOctaveNuncDimittis`
-(`compline-texts.ts`). Leur impact n'est pas mesuré : `liturgie:comparer` ne compose encore aucune heure
+(`compline-texts.ts`). Leur impact n'est pas mesuré : la comparaison des heures n'essaie pas une option
 (`DECISION_POINTS_NOT_MEASURED`).
 
 **Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,

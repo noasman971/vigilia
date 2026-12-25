@@ -91,7 +91,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures
   (ADR 0010). Types de l'office dans le moteur. Onze questions de rubriques de plus, toutes ouvertes (82 entrées).
 - Outil de comparaison : `liturgie:oracle -- --hours` calcule les huit heures de chaque jour avec le Perl de Divinum
-  Officium, `liturgie:comparer -- --hours` les comparera à celles de Vigilia. Aucune clé n'est encore active.
+  Officium, `liturgie:comparer -- --hours` les compare à celles de Vigilia, clé par clé.
 - Oracle des heures : vrais gabarits, parties hors du gabarit comparées, oracle d'un autre script refusé.
 - Office : lecture fermée de la [Rule] (`readOfficeRule`, `readHourRules`, `omitsSection`) ; un mot inconnu fait échouer
   le test avec la base.
@@ -104,9 +104,14 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Office : assemblage d'une heure (`composeHour`), partie par partie. Ce qui manque se voit : une partie pas encore écrite, une
   section absente ou une omission n'est jamais un texte inventé, et une omission dit sa raison.
 - Office : petites heures (psaumes, antiennes, hymnes ; capitule et répons, sauf ceux de Prime) et Complies. **Complies sont la
-  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323), pour un office donné ; le moteur ne
-  choisit pas encore celui du soir. L'app ne les montre pas.
+  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323). L'app ne les montre pas.
+- Office de chaque heure (`computeHourOffice`) : premières et secondes Vêpres, concurrence, et l'explication du choix.
+  Office, rang, côté et commun égaux à Divinum Officium à chaque heure de 2020 à 2050 (90 584). Les mémoires de Laudes et de
+  Vêpres n'y sont pas encore.
+- `computeHour` : d'une date et d'une heure à l'heure composée, sans autre donnée que la base et les réglages.
 - `npm run liturgie:heures` : compare chaque heure composée en entier à l'oracle des heures, étiquettes, lignes et texte affiché.
+  Le moteur choisit l'office ; `--office oracle` le prend dans l'oracle.
+- `liturgie:comparer -- --hours` : 75 clés actives, office de chaque heure, Complies, et parties déjà écrites de Prime à None.
 
 ## [phase-2] — 2026-12-23
 

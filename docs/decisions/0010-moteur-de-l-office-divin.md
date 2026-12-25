@@ -84,6 +84,12 @@ les vrais gabarits, et une heure entière peut maintenant se comparer.
 | `PsalmAssignment` | une antienne, ses psaumes par versets, la source de chacun | L9, L10, L12 |
 | `ComposedHour` | parties, dans l'ordre du gabarit : textes, psaumes, omissions avec raison, absences ; explication | L8 à L16 |
 
+De la date à l'heure, une seule fonction (`src/office/compute-hour.ts`, réunion des lots L6, L8 et L9) :
+`computeHour(date, hour, { data, texts, settings, isPriest }): ComposedHour`. Elle enchaîne `computeHourOffice` et
+`composeHour` par `openHourContext(office, …)`, qui décrit le jour, ouvre les textes et prend un carnet neuf. Un contexte
+ne sert qu'à une composition. `computeHourOffice` part de la date et refait l'occurrence à chaque heure : `LiturgicalDay`
+(`computeLiturgicalDay`) n'y entre pas ; il ne dit que Laudes et la messe.
+
 `LittleOffice` prend la place de `HourOffice` au Petit Office (L16) : même base (`HourOfficeBase`), sans mémoire, sans
 concurrence, sans Écriture du jour. Le champ `kind` les distingue ; une partie qui lit une mémoire doit le regarder.
 
@@ -248,7 +254,7 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   l'antienne de la ligne juste avant un psaume lui est passée. `seasonal-alleluia.ts` : « Allelúja » ajouté ou ôté.
   Contexte : `PrayerContext`, une part de `HourContext`. Preuve : psaumes d'un mois entier égaux à DO ; 31 janvier 2026,
   Vêpres et Complies.
-- **L6.** **Fait le 25 décembre 2026**, reste à relire. `computeHourOffice(date, hour, data, settings): HourOffice` :
+- **L6.** **Fait, relu, corrigé et réuni le 25 décembre 2026.** `computeHourOffice(date, hour, data, settings): HourOffice` :
   demain vu de la veille, aujourd'hui vu à Vêpres, branches C1 à C7, explication. Remplit `ruleLines` depuis `CalendarData` : `exCommune` d'après la ligne de
   [Rank], `commune` dans les deux cas, `commemoration` et `scripture` s'il y en a. Preuve : `winner`, `side`, `rank`,
   `commune`, `dayOfWeek` et `laudsScheme` de toute heure à 0 écart non classé sur 2020-2050 ; 8 janvier 2026 et 2
@@ -260,14 +266,15 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   Ce que L6 laisse, et ce qu'il a établi :
   - **Types.** `HourOffice` gagne `title`, `commemorated` et `commemorationTitle` ; `commemorations` peut valoir `null`
     (Laudes et Vêpres, jusqu'à L7) et `color` aussi. `title` n'a pas la ligne du commun : les mots cherchés y sont les
-    mêmes, 11 323 soirs. `describeOfficeTextDay` (L4) peut donc recevoir l'office lui-même pour ses « détails ».
+    mêmes, 11 323 soirs. `describeOfficeTextDay` (L4) reçoit donc l'office lui-même pour ses « détails », et n'y prend
+    que ces trois champs.
   - **Moment.** Le calendrier et l'occurrence reçoivent un `OfficeMoment` facultatif (`day-hour`, `second-vespers`,
     `eve`) ; absent, le calcul de Laudes et de la messe est celui de la phase 2.
   - **Place de L7.** `resolveConcurrence` rend les mémoires des deux jours avant tout filtre (`dayMemories`,
     `nextDayMemories`). `week`, `season`, `color`, `concurrent` et `scriptureFile` sont remplis ; leurs clés ne sont pas
     actives. `monthWeek` diffère de DO 322 soirs sur 11 323 : son `$monthday` est ce que laisse le dernier appel
     d'`officestring`, parfois celui d'une mémoire. Une décision consultée seulement par la concurrence devra entrer dans
-    `listDayDecisions` (`hours-engine-side.ts`), qui ne lit que Laudes.
+    `listDayDecisions` (`hours-engine-side.ts`), qui lit l'office de Laudes et les textes de Prime à Complies.
 - **L7.** Filtres et mémoires du soir, semaine, couleur, temps ; points de décision des neuf entrées de la concurrence
   (section 9). Entre deux jours du temporal, « no commemoratio » se lit dans la règle du **lendemain** (`hc` l. 1149 ;
   `docs/office.md`, 11.4). Entrée à créer, demandée par L5 : `holyWeekAntiphonAlleluia` (section 10, point 19). Tant
@@ -291,10 +298,16 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies. Fait : une fonction par
   partie (`selectMinorHourPsalmody`, `readMinorHourHymn`, `readMinorHourChapter`, `readMinorHourResponsory`,
   `readCompline…`, `selectComplineCanticle`, `readMarianAntiphon`), contexte `MinorHourContext`, une part de
-  `HourContext`. Prouvé partie par partie ; et Complies entières avec l'assembleur de L8, 11 323 jours sur 11 323, l'office
-  pris dans l'oracle (`npm run liturgie:heures`). Reste à le refaire avec l'office que calculent L6 et L7 : clés
-  `hours.compline.script` et `hours.compline.text`. Un lot qui finit une heure l'ajoute à `ASSEMBLED_HOURS`
-  (`tools/reference/src/liturgy/whole-hours.ts`), et la même commande la compare.
+  `HourContext`. Prouvé partie par partie ; et Complies entières avec l'assembleur de L8 et l'office de L6, sans rien
+  prendre dans l'oracle : 11 323 jours sur 11 323 (`npm run liturgie:heures`). Clés actives : celles de Complies,
+  `script` et `text` compris ; hymne et psaumes de Prime ; hymne, psaumes, capitule et répons de Tierce, Sexte et None ;
+  verset à la place du capitule de Prime à None (L8).
+- **Brancher une heure de plus** (L10 à L14). (1) Remplir la table `providers.ts` du dossier. (2) Rendre ses clés :
+  `hours-engine-side.ts`, une fonction de lecture par lot, inscrite à son heure dans `TEXT_READERS` ; les déclarer dans
+  `comparedKeys`, puis refaire les nombres par la commande. Un test exige que chaque clé active soit rendue, et elle
+  seule. (3) Heure finie : l'ajouter à `ASSEMBLED_HOURS` (`tools/reference/src/liturgy/whole-hours.ts`), lui donner
+  `readWholeHour` dans `TEXT_READERS` (`script` et `text`), activer ces deux clés. `npm run liturgie:heures` la compare
+  alors ; `--office oracle` dit si un écart vient de l'office ou de la composition.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre
