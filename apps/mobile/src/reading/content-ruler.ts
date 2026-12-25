@@ -9,6 +9,8 @@ export type BlockFrame = { readonly top: number; readonly height: number };
 /** Vue mesurable : ce que ce fichier demande à une vue de React Native. */
 export type MeasurableView = {
   readonly children: { readonly length: number; item(index: number): Measurable | null };
+  /** La vue qui défile. */
+  readonly parentElement: Measurable | null;
 } & Measurable;
 
 type Measurable = { getBoundingClientRect(): { readonly y: number; readonly height: number } };
@@ -16,6 +18,11 @@ type Measurable = { getBoundingClientRect(): { readonly y: number; readonly heig
 /** Règle posée sur la page. `frame` ne mesure un bloc que si on le demande. */
 export type ContentRuler = {
   readonly contentHeight: number;
+  /**
+   * Défilement mesuré. Il vaut mieux que le dernier événement de défilement : Android en perd parfois un quand la page se
+   * refait et se déplace dans la même image (vu dans Expo Go 58.0.6, une fois sur trente environ).
+   */
+  readonly scrollY: number;
   readonly blockCount: number;
   frame(index: number): BlockFrame;
 };
@@ -26,11 +33,13 @@ export type ContentRuler = {
  */
 export function openContentRuler(content: MeasurableView | null, blockCount: number): ContentRuler | null {
   if (content === null) return null;
-  const { children } = content;
+  const { children, parentElement } = content;
+  if (parentElement === null || blockCount === 0 || children.length !== blockCount) return null;
   const box = content.getBoundingClientRect();
-  if (box.height === 0 || blockCount === 0 || children.length !== blockCount) return null;
+  if (box.height === 0) return null;
   return {
     contentHeight: box.height,
+    scrollY: parentElement.getBoundingClientRect().y - box.y,
     blockCount,
     frame(index) {
       const rect = children.item(index)?.getBoundingClientRect();

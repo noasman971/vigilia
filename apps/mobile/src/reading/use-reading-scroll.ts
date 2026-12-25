@@ -28,8 +28,8 @@ type ReadingScrollEvents = {
   readonly onMark: (markIndex: number) => void;
   /** Le doigt reprend la page. */
   readonly onDrag: () => void;
-  /** La page est immobile depuis un moment. */
-  readonly onRest: (y: number, arrivalIndex: number | null) => void;
+  /** La page est immobile depuis un moment, ou depuis la fin d'un `goTo`, même s'il ne l'a pas fait bouger. */
+  readonly onRest: (arrivalIndex: number | null) => void;
   /** On entre dans les trois écrans autour de la dernière arrivée, ou on en sort. */
   readonly onReturnRange: (isNear: boolean) => void;
 };
@@ -90,7 +90,7 @@ export function useReadingScroll({ onMark, onDrag, onRest, onReturnRange }: Read
     scheduleOnRN(onReturnRange, isNear);
   };
 
-  const watchRest = (y: number) => {
+  const watchRest = () => {
     'worklet';
     const running = restTimer.get();
     if (running !== null) clearTimeout(running);
@@ -98,7 +98,7 @@ export function useReadingScroll({ onMark, onDrag, onRest, onReturnRange }: Read
       setTimeout(() => {
         'worklet';
         restTimer.set(null);
-        scheduleOnRN(onRest, y, arrival.get()?.markIndex ?? null);
+        scheduleOnRN(onRest, arrival.get()?.markIndex ?? null);
       }, REST_MS),
     );
   };
@@ -113,7 +113,7 @@ export function useReadingScroll({ onMark, onDrag, onRest, onReturnRange }: Read
       light(y);
       moveBars(y, performance.now() <= frozenUntil.get());
       watchReturn(y);
-      watchRest(y);
+      watchRest();
     },
   });
 
@@ -145,10 +145,17 @@ export function useReadingScroll({ onMark, onDrag, onRest, onReturnRange }: Read
         'worklet';
         frozenUntil.set(performance.now() + FREEZE_MS);
         arrival.set(arrivalIndex === null ? null : { markIndex: arrivalIndex, y });
+        // Dite d'avance : l'événement peut manquer, et la lumière resterait à l'ancienne hauteur.
+        scrollY.set(y);
         scrollTo(scrollRef, 0, y, false);
         // Deux parties proches du bas arrivent à la même hauteur : la page ne bouge pas, le repère si.
         light(y);
+        watchRest();
       });
+    },
+    /** Redemande l'arrêt, pour une page qui n'aura peut-être plus à bouger. */
+    watchRest: () => {
+      scheduleOnUI(watchRest);
     },
     /** Hauteur de la dernière arrivée, d'où se compte « Revenir à » ; `null` : rien à proposer. */
     setReturnArrival: (y: number | null) => {

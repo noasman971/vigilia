@@ -1,27 +1,20 @@
 // De la recherche à la page de la messe, avec une mise en page simulée : Jest ne mesure aucune vue. Déjà ouverte
 // ou non, la page va à la prière, le lecteur d'écran aussi, et la place quittée n'est pas perdue.
-import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { saveReadingPosition } from '../src/preferences/reading-position';
-import type { ContentRuler } from '../src/reading/content-ruler';
 import { focusBlock } from '../src/reading/focus-block';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
+import { layOut, page, resetPage, VIEWPORT_HEIGHT } from './support/reading-page';
 
-const VIEWPORT_HEIGHT = 800;
-
-/** Faux : la page est cachée, et rien ne s'y mesure (Android). */
-let mockIsLaidOut = true;
-jest.mock('../src/reading/content-ruler', () => ({
-  openContentRuler: (_content: unknown, blockCount: number): ContentRuler | null =>
-    mockIsLaidOut
-      ? {
-          contentHeight: blockCount * 40,
-          blockCount,
-          frame: (index) => ({ top: index * 40, height: 40 }),
-        }
-      : null,
-}));
-
+jest.mock(
+  '../src/reading/content-ruler',
+  () => jest.requireActual<typeof import('./support/reading-page')>('./support/reading-page').rulerModule,
+);
+jest.mock(
+  '../src/reading/use-reading-scroll',
+  () => jest.requireActual<typeof import('./support/reading-page')>('./support/reading-page').scrollModule,
+);
 jest.mock('../src/reading/focus-block', () => ({
   ...jest.requireActual('../src/reading/focus-block'),
   focusBlock: jest.fn(),
@@ -29,15 +22,8 @@ jest.mock('../src/reading/focus-block', () => ({
 
 beforeEach(() => {
   takeReadyPhone();
-  mockIsLaidOut = true;
+  resetPage();
 });
-
-/** Dit à la page sa hauteur, comme le téléphone à chaque mise en page. */
-async function layOut(height: number) {
-  const [page] = screen.root!.queryAll(({ type, props }) => type === 'RCTScrollView' && 'onLayout' in props);
-  await fireEvent(page!, 'layout', { nativeEvent: { layout: { height } } });
-  await act(async () => void jest.advanceTimersByTime(100));
-}
 
 /**
  * Une mise en page de plus : le simulacre de Reanimated oublie ses valeurs à chaque rendu, et la page redit alors
@@ -79,11 +65,11 @@ it('va à la prière, et propose de revenir à la partie quittée', async () => 
 
 it('cachée quand on la demande, elle y va dès qu’elle se remet en page', async () => {
   await searchFromToday('unde et memores', /^Canon, /, async () => {
-    mockIsLaidOut = false;
+    page.isLaidOut = false;
     await layOut(0);
   });
   expect(findPartsButton()).toHaveAccessibleName(/Prières au bas de l’autel/);
-  mockIsLaidOut = true;
+  page.isLaidOut = true;
   await layOut(VIEWPORT_HEIGHT);
   expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);
 });
