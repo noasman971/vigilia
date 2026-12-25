@@ -477,7 +477,13 @@ describe('jours témoins', () => {
     for (const hour of OFFICE_HOURS.slice(0, 6)) expect(isOfNextDay(hour), hour).toEqual([]);
     expect(isOfNextDay('compline')).toEqual(isOfNextDay('vespers'));
     const count = (rank: string) => said.filter(({ office }) => office?.vespers === rank).length;
-    expect([count('first'), count('second'), isOfNextDay('vespers').length]).toEqual([61, 60, 61]);
+    // Ou si la veille en a fait mémoire : un dimanche après S. Marc, la Toussaint après le Christ Roi.
+    ['2026-04-26', 'vespers', { nextDay: null, vespers: 'second' }],
+    ['2027-11-01', 'vespers', { nextDay: null, vespers: 'second' }],
+    ['2025-12-08', 'vespers', { nextDay: null, vespers: 'second' }],
+    // Le dimanche après une fête du Seigneur : la veille n'en a rien dit, la tête non plus.
+    ['2024-01-14', 'vespers', { nextDay: null, vespers: null }],
+    expect([count('first'), count('second'), isOfNextDay('vespers').length]).toEqual([61, 65, 61]);
   });
 
   test('le Vendredi saint : l’heure écrite en entier, sans Gloria Patri', () => {

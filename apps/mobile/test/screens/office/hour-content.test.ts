@@ -87,15 +87,20 @@ describe('describeHourHeading', () => {
     expect(readOffice('Sancti/Dolor', 'Dolor sit')?.title).toBe('Lorem ipsum');
   });
 
-  test('Vêpres : premières le soir d’avant ; secondes si la veille a dit les premières ; sinon, rien', () => {
+  test('Vêpres : premières le soir d’avant ; secondes si la veille a eu les premières ; sinon, rien', () => {
     const file = 'Tempora/Lorem';
     /** Office des Vêpres du 24 : son côté, et celles que le moteur fait dire la veille. */
-    const rank = (side: 1 | 3, eve: { readonly side: 1 | 3; readonly file: string }, date = '2026-12-24') => {
+    type Evening = {
+      readonly side: 1 | 3;
+      readonly file: string;
+      readonly commemorations?: readonly Evening[];
+    };
+    const rank = (side: 1 | 3, eve: Evening, date = '2026-12-24') => {
       const engine = {
         ...createEngine(file, 'Lorem ipsum'),
         hourOffice: (day: string) => {
           expect(day).toBe('2026-12-23');
-          return eve as unknown as HourOffice;
+          return { commemorations: [], ...eve } as unknown as HourOffice;
         },
       };
       const said = { ...office, side } as HourOffice;
@@ -106,6 +111,12 @@ describe('describeHourHeading', () => {
     expect(rank(3, { side: 1, file })).toBe('second');
     expect(rank(3, { side: 1, file: 'Sancti/Dolor' })).toBeNull();
     expect(rank(3, { side: 3, file })).toBeNull();
+    // Empêchées la veille, mais rappelées en mémoire : l'office a eu ses premières Vêpres.
+    const other = { side: 3, file: 'Sancti/Dolor' } as const;
+    expect(rank(3, { ...other, commemorations: [other, { side: 1, file }] })).toBe('second');
+    // La mémoire d'un autre office, ou celle des secondes Vêpres d'un office du même fichier, ne compte pas.
+    expect(rank(3, { ...other, commemorations: [{ side: 1, file: 'Sancti/Amet' }] })).toBeNull();
+    expect(rank(3, { ...other, commemorations: [{ side: 3, file }] })).toBeNull();
     // Aucune veille avant le premier jour du moteur.
     expect(rank(3, { side: 1, file }, '1583-01-01')).toBeNull();
   });

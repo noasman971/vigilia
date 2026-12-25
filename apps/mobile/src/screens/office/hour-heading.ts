@@ -27,7 +27,7 @@ export type SaidOffice = {
   readonly title: string | null;
   /** Le soir, une heure peut déjà être de l'office du lendemain : son jour, « 2026-12-25 » ; `null` sinon. */
   readonly nextDay: string | null;
-  /** `null` : une autre heure, ou l'office n'a que ces Vêpres-là (férie, mémoire, fête sans premières Vêpres). */
+  /** `null` : une autre heure, ou des Vêpres dont la veille au soir n'a rien dit, pas même une mémoire. */
   readonly vespers: VespersRank | null;
   readonly colorLine: ColorLine | null;
 };
@@ -61,8 +61,9 @@ function readSaidTitle({ engine, data }: HeadingSources, { file, officeDate }: H
 }
 
 /**
- * Premières ou secondes Vêpres, d'après le moteur seul. Celles du jour ne sont « secondes » que si le moteur fait dire
- * les premières du même office la veille au soir.
+ * Premières ou secondes Vêpres, d'après le moteur seul. Celles du jour sont « secondes » si l'office a eu ses premières la
+ * veille au soir : dites, ou rappelées par une mémoire quand un autre office les empêchait (un dimanche après S. Marc). Sinon
+ * la tête ne dit rien, même d'un dimanche : ses premières n'ont eu aucune place (Pâques, le lendemain d'une fête du Seigneur).
  */
 function rankVespers(
   { engine }: HeadingSources,
@@ -74,7 +75,8 @@ function rankVespers(
   // Le premier jour que le moteur connaît n'a pas de veille.
   if (date === `${FIRST_SUPPORTED_YEAR}-01-01`) return null;
   const eve = engine.hourOffice(addDays(date, -1), 'vespers');
-  return eve.side === 1 && eve.file === file ? 'second' : null;
+  const evening = [eve, ...eve.commemorations];
+  return evening.some((said) => said.side === 1 && said.file === file) ? 'second' : null;
 }
 
 function describeOffice(

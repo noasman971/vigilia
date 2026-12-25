@@ -553,7 +553,11 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
 - **La ligne « _ »** seule est une marque de mise en page de DO : elle ne se montre pas, même quand elle fait un bloc à
   elle seule, comme avant l'hymne de Laudes et de Vêpres.
 - **Premières et secondes Vêpres** : la tête suit le côté que rend le moteur (`HourOffice.side`). Premières : l'office du soir est
-  celui du lendemain. Secondes : celui du jour, si la veille au soir était déjà à lui. Sinon, rien.
+  celui du lendemain. Secondes : celui du jour, si la veille au soir était déjà à lui, ou en faisait mémoire comme de premières
+  Vêpres (`side` 1). Sinon, rien. De 2020 à 2050 [exécuté] : 1 835 premières ; 1 954 secondes, dont 154 par une mémoire (118
+  dimanches, et des fêtes de Iʳᵉ classe comme la Toussaint après le Christ Roi). Restent sans mention, outre les féries et les
+  fêtes sans premières Vêpres : Pâques et les jours de son octave et de celle de la Pentecôte ; les dimanches dont la veille
+  ne fait pas mémoire.
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
 - **Vérifié** le 25 décembre 2026, sur 4 608 heures : les huit de chaque jour de 2026, celles de dix jours à part, et du premier

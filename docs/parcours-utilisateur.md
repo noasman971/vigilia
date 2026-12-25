@@ -78,8 +78,9 @@ lecteur d'écran. Les phrases entre guillemets sont à valider.
   qu'Aujourd'hui montre à ce jour.
 - **Quel office, le soir** : la veille d'une fête ou d'un dimanche, l'heure est déjà du lendemain. La tête l'écrit : à Vêpres,
   « Premières Vêpres du vendredi 25 décembre » ; à Complies, « Office du vendredi 25 décembre ». Le soir du jour même,
-  « Secondes Vêpres », si cet office a eu ses premières la veille. Une férie, ou une fête qui n'a que ses Vêpres du
-  jour, ne dit rien de plus. Tout vient de l'office que rend le moteur pour les deux soirs.
+  « Secondes Vêpres », si cet office a eu ses premières la veille, dites ou rappelées en mémoire. Sinon la tête ne dit rien
+  de plus : une férie, une fête qui n'a que ses Vêpres du jour, Pâques, ou un dimanche dont la veille au soir ne fait pas même
+  mémoire (après la fête du 13 janvier, par exemple). Tout vient de l'office que rend le moteur pour les deux soirs.
 - **Le titre des parties** : un nom français de l'app, et dessous l'étiquette latine de nos textes, quand elle existe. Ces noms
   sont **à valider par le propriétaire** (`apps/mobile/src/screens/office/hour-part-names.ts`).
 - **La feuille des parties** : à Matines, un nocturne par ligne, avec ses psaumes et ses leçons dessous. Les flèches suivent
