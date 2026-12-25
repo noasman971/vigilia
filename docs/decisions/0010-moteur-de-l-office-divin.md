@@ -314,7 +314,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
 - **L14.** Capitule, verset du répons bref ([office.md](../office.md), section 9), leçon brève, martyrologe du lendemain et
   lune, années bissextiles. Lit `Doxology=` dans `rules.office` et `rules.commemoration`. Preuve : `chapter`,
   `shortResponsory`, `shortLesson`, `martyrology` de Prime ; 4 juin, 1er juillet, 2 novembre et 31 décembre 2026, 28 et
-  29 février 2028.
+  29 février 2028. Fait : `readPrimeChapter`, `readPrimeResponsory`, `readPrimeLesson`, `readMartyrology`,
+  `computeMoonDay`, contexte `PrimeContext` ; ces quatre clés égales à DO chaque jour de 2020-2050, l'office pris dans
+  l'oracle, et la lune chaque jour de 1583 à 2499. Reste à L11 : l'oraison du triduum ; Prime s'ajoute alors à
+  `ASSEMBLED_HOURS`.
 - **L15.** Triduum, octaves, Noël, Épiphanie, défunts, samedi de la Vierge, Quatre-Temps, vigiles : relit chaque ligne
   de la section 10 d'[office.md](../office.md). Preuve : chaque heure de ces jours sur 2020-2050, à 0 écart non
   classé.

@@ -716,22 +716,63 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 
 ## 9. Prime, Complies, antienne finale
 
-- **Prime** : capitule « Regi sæculórum » (n. 241). Leçon brève du temps (n. 242 ; `pp` l. 5-53). Oraison fixe.
-- **Verset du répons bref de Prime** : « Qui sedes », que le temps ou la fête change (n. 244 ; `pp` l. 88-140). Premier
-  cas qui convient :
-  1. `[Versum Prima]` de l'office l'emporte sur tout (l. 91-92) : `Sancti/07-01`, `09-15`, `10-DU`, `Tempora/Epi1-0`,
-     `Quad5-5` [exécuté, 2026-07-01 : « Qui tuo nos sánguine redemísti » ; 2026-09-15] ;
-  2. du 9 au 15 décembre, sauf le 12 : celui de l'Avent, même contre `Doxology=` (l. 126-128) ;
-  3. `Doxology=<temps>` de la règle, ou de la mémoire du jour (l. 118-121). Le Code dit : jamais pour une fête commémorée
-     (n. 244). Sans effet dans les cas essayés ;
-  4. le temps (`gettempora`).
+**Prime** (lot L14 ; `packages/liturgy-engine/src/office/prime/`). Hymne et psaumes : 4.1 et 6.3 (lot L9). Oraison et
+*De Officio Capituli* : lignes fixes du gabarit (2.1 ; lot L8), sauf l'oraison du triduum (8.1 ; lot L11).
+
+- **Capitule** : « Regi sæculórum », chaque jour, férie comprise (n. 241 ; `pp` l. 62-75).
+- **Leçon brève** : celle du temps, jamais celle de l'office (n. 242 ; `pp` l. 5-53), entre une bénédiction qui ne change
+  pas (n. 210) et « Tu autem ».
+- **Verset du répons bref** : « Qui sedes », que le temps ou la fête change (n. 244 ; `pp` l. 86-139). Premier cas qui
+  convient :
+  1. `[Versum Prima]` de l'office l'emporte sur tout (l. 92) : `Sancti/07-01`, `09-15`, `10-DU`, `Tempora/Epi1-0`,
+     `Quad5-5` ; celui du commun ne se lit pas ;
+  2. du 9 au 15 décembre, sauf le 12 : celui de l'Avent, même contre `Doxology=` (l. 126-128). Le 12, un calendrier local
+     (`Brasilia/12-12n`) garde le sien ;
+  3. `Doxology=<temps>` de la règle de l'office, sinon de la mémoire du jour (l. 118-121) ;
+  4. le temps (`gettempora`) ; en Carême, aucun verset n'a ce nom.
 
   **Mais** aux cas 2 à 4, DO rend « Qui sedes » si le résultat est `Corp` ou `Heart`, ou `Nat` un dimanche après la
   Pentecôte (l. 130-134 ; VAR n. 33 pour la Fête-Dieu) : `Doxology=Corp` et `Doxology=Heart` ne changent donc rien
   en 1960 [exécuté, 2026-06-04 et 2026-06-12]. Aux fêtes du 2 au 12 janvier et après l'Ascension, le verset du
   temps reste, sauf verset propre (VAR n. 22b, 23b, 29b).
-- **Martyrologe** du **lendemain** (`pp` l. 143-217), avec la lune (l. 701-790) ; années bissextiles : 24 et 25
-  février. 2 novembre : sans « Pretiósa ».
+
+  Le Code dit : jamais pour une fête commémorée (n. 244). DO lit pourtant sa règle (cas 3), sans
+  effet de 1900 à 2100 : quand l'office ne nomme pas de verset, la mémoire n'en nomme un qu'un dimanche après la Pentecôte
+  (`Nat`) ou le 24 juin (`Corp`), et l'exception ci-dessus rend « Qui sedes » [mesuré par un script jetable]. Règle
+  `prime.commemorated-verse`, propre à DO.
+- **Martyrologe** du **lendemain** (`pp` l. 143-307), omis au triduum (n. 173). Le Code ne dit rien de son contenu : ses
+  règles sont propres à DO. Dans l'ordre :
+  1. **la date**, la lune et l'année du jour annoncé : « Luna décima séptima. Anno Dómini 2026 ». Ces mots ne sont pas
+     dans la base : DO les a dans son code (l. 799-817), d'où ils sont repris ;
+  2. **l'annonce d'une fête mobile** du lendemain (`Martyrologium/Mobile`), avant les éloges : par la semaine et la férie
+     du lendemain (`Pasc5-4`) ; le Christ Roi, un samedi du 24 au 30 octobre ; à l'office des défunts, la Commémoration
+     (l. 149-156) ;
+  3. **les éloges** du lendemain, « r. » en tête de chacun ;
+  4. « Et álibi… », puis « Pretiósa », que l'assembleur ajoute ; pas aux défunts.
+- **Lune** (l. 701-788) : du nombre d'or et de l'épacte grégorienne, une lettre ; de la lettre et du jour de l'année, le
+  jour de la table imprimée. DO a les lettres de 1582 à 2299 et les calcule ensuite ; le moteur les calcule toujours.
+- **Année bissextile** : le 24 février est redoublé. Le 23, le fichier `02-29`, que 1960 vide, ne donne que la date ; du 24
+  au 28, les éloges du 24 au 28 sont dits sous la lune du 25 au 29. Le 24 et le 25 ont la même lune.
+- **Ce que DO ne dit pas**, et que le moteur ne dit pas non plus (sans entrée au registre ; au propriétaire) :
+  - `[Nat1-0]` (Saint Nom de Jésus) et `[Nat2-0]` (Sainte Famille) : DO nomme ces semaines `Nat02` à `Nat05` et `Epi1`, et ne
+    trouve donc jamais ces annonces [exécuté, 2026-01-03 et 2026-01-10]. Or les *Variationes* du Martyrologe (AAS 1960,
+    n. 1) annoncent la Sainte Famille le samedi avant le dimanche du 7 au 13 janvier ;
+  - les Cendres un 24 février bissextile : sans éloge, pas d'annonce (l. 210) [exécuté, 2072-02-23]. Aucun cas de 2020 à
+    2050 ;
+  - le 1er novembre, `11-02` annonce la Commémoration des défunts même l'année où elle passe au 3 [exécuté, 2025-11-01].
+- **Hors du calendrier général**, non traité : trois `[Versum Prima]` locaux (`aliquibus locis/10-23-Redemptor`,
+  `Quad1-5-LanceaDNJC`, `Quad3-5-QuinqueVulneraDNJC`) commencent déjà par « V. », que DO mettrait deux fois.
+- **Preuve** : capitule, répons et verset, leçon brève, martyrologe égaux à DO chaque jour de 2020 à 2050 (11 323 jours) :
+  0 écart sur 44 393 textes, dont 25 826 aux lignes vides près ; 899 unités vides des deux côtés, comptées à part (triduum,
+  octave de Pâques, défunts). DO laisse une ligne vide à la fin d'une section de sa base : après le capitule, la leçon et
+  un verset changé. Le martyrologe est identique, lignes vides comprises.
+- **Prime entière**, composée par `composeHour` : étiquettes, lignes et texte affiché égaux à DO **11 230 jours sur
+  11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
+  dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
+- `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune à celle du Perl
+  de DO **chaque jour de 1583 à 2499** (334 928 jours, 0 écart). Limite : c'est le même algorithme ; aucun martyrologe
+  imprimé n'a été ouvert.
+
 - **Complies** : hymne, capitule, répons bref, oraison et bénédiction de la leçon ne changent jamais (n. 186, 210,
   241, 244, 248), sauf le 2 novembre et au triduum. Le capitule suit l'hymne (n. 240). Psaumes : 4.1.
 - **Antienne de la Vierge** après Complies (n. 181 ; `sp` l. 314-341) : *Alma* de l'Avent au 2 février avant
@@ -940,7 +981,7 @@ l'assembleur lit seul.
 - lignes fixes, omissions, conclusions : aucun écart. Une section vide des deux côtés se compte à part. Les parties
   sans fournisseur ont été remplacées, pour cet essai, par les lignes de l'oracle : il ne prouve rien d'elles ;
 - texte développé, dans les mêmes conditions, toutes les heures sauf Matines (« &lectio(n) ») : 17 899 sur 17 899 ;
-- les 55 heures écrites en entier, texte compris ; seul le martyrologe de Prime du jour des défunts reste au lot L14.
+- les 55 heures écrites en entier, texte compris, avec le martyrologe de Prime du jour des défunts (lot L14).
 
 `npm run test:oracle` le refait sur onze jours de 2026 et sur huit Laudes de litanies, dont 2011, 2035 et 2038
 (`office-hour-script.test.ts`). Il y confronte aussi l'exemple du contrat (preces de Laudes, 25 février et 1er avril 2026).

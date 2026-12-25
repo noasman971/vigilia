@@ -498,11 +498,13 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 `office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes, heures écrites en entier et exemple du contrat des
 fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de l'oracle, par
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
-dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048) et
-`office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces quatre derniers exigent aussi
-la base publique. `minor-hour-rule-citations.test.ts` (lot L9 : lignes de Perl que citent leurs règles) n'exige que la
-copie. Les dates limites gardent les réponses de Divinum Officium, dont ses défauts probables (2 mai 2021) : ce n'est pas
-une validation des rubriques.
+dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048), `office-prime.test.ts`
+(lot L14 : ce que Prime a en propre, 60 jours, l'heure entière avec l'oraison du triduum prise dans l'oracle, et la lune du
+martyrologe confrontée au Perl de Divinum Officium, chaque jour de 1583 à 2499) et `office-whole-hours.test.ts` (Complies
+entières, 34 jours : section « Heures entières ») ; ces cinq derniers exigent aussi la base publique.
+`minor-hour-rule-citations.test.ts` et `prime-rule-citations.test.ts` (lots L9 et L14 : lignes de Perl que citent leurs
+règles, par `support/rule-citations.ts`) n'exigent que la copie. Les dates limites gardent les réponses de Divinum
+Officium, dont ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 

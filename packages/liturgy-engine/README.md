@@ -150,6 +150,10 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
+Porté pour l'office (phase 5, lot L14 ; règles dans `docs/office.md`, section 9) : ce que **Prime** a en propre
+(`src/office/prime/`, contexte `PrimeContext`) : capitule, répons bref et son verset, leçon brève (`prime-texts.ts`),
+martyrologe du lendemain (`martyrology.ts`) et sa lune (`moon.ts`). Il ne lui manque que l'oraison du triduum (lot L11).
+
 L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
 (`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
 
