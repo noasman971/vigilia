@@ -158,21 +158,21 @@ dans `screens/office/` :
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
   23 décembre) prend le titre du fichier de cet office. « Premières » et « Secondes Vêpres » se lisent dans l'office que rend le
   moteur pour ce soir et pour la veille (`AppEngine.hourOffice`, sans texte).
-- `hour-page-parts.ts` : les parties de la page. Un nocturne en est une ; un texte d'un seul tenant (triduum, 2 novembre) se
-  coupe où la base met un titre.
+- `hour-page-parts.ts` : les parties de la page, celles du moteur. Deux changements : chaque nocturne en est une, et un titre
+  que la base met en tête du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux blocs à montrer. Aucun caractère du moteur ne se perd.
 - `hour-part-names.ts` : noms français des parties et des leçons, à valider par le propriétaire.
 - Les psaumes d'une partie qui en a plusieurs, et les leçons, sont des étapes (`isStep`) : les flèches s'y arrêtent, comme la
   feuille des parties les liste (`reading/reading-marks.ts`, `findNeighbourStep`).
 - `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image. Seule l'heure ouverte se
   compose, jamais les huit d'avance.
-- Longueur des pages en 2026 : Matines, 291 blocs au milieu de l'année, 455 au plus (25 décembre) ; la messe, 303 et 587 (4 avril).
-  Le montage en deux temps de la messe sert donc tel quel.
+- Longueur des pages en 2026, médiane et maximum : Matines, 291 et 455 blocs (25 décembre) ; la messe, 303 et 587 (4 avril), sans
+  compter sa tête. Le montage en deux temps de la messe sert donc tel quel. Pas mesuré sur un téléphone.
 - Durée du 25 décembre 2026, composition et page, sous Node 22, poste partagé : 5 à 6 ms pour Matines, 1,5 à 2,2 ms pour
   chacune des autres (médiane de 15 fois) ; première heure après l'ouverture de la base, environ 50 ms.
-- Complies seules, mesurées sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms
-  par jour en 2026, 95e centile de 37 à 77 ms selon le lancement ; le premier jour après l'ouverture, 80 à 200 ms, lecture de
-  la base comprise. L'objectif de la spécification (moins de 50 ms) est donc tenu en médiane, pas au premier jour. Pas mesuré
+- Complies seules, mesurées sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble :
+  médiane de 5 à 6 ms par jour en 2026, 95e centile de 37 à 77 ms selon le lancement ; le premier jour après l'ouverture, 80
+  à 200 ms, lecture de la base comprise. L'objectif de la spécification (moins de 50 ms) est donc tenu en médiane, pas au premier jour. Pas mesuré
   sous `--jitless`, ni sur un téléphone.
 
 L'ordinaire se cherche à part de l'index, car la base le garde en une seule section pleine de conditions :
