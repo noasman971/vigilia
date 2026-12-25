@@ -98,17 +98,26 @@ function describeCompleteness(hour: ComposedHour): string[] {
 const readSideDate = (date: CivilDate, side: OfficeSide): CivilDate =>
   side === 1 ? computeNextDay(date) : date;
 
-/** Office sur lequel celui de l'heure l'emporte le soir, avec son côté et sa mémoire. */
-function describeConcurrentOffice(
-  concurrent: ConcurrentOffice | null,
-  data: CalendarData,
-  date: CivilDate,
+/**
+ * Mémoire de l'office concurrent. La concurrence la retient, mais les Vêpres peuvent encore la perdre (24 juin 2038 ;
+ * `docs/office.md`, 3.5). Seules des Vêpres dont les mémoires sont calculées l'affirment ; ailleurs, la ligne y renvoie.
+ */
+function describeConcurrentMemory(
+  { isCommemoratedAtVespers }: ConcurrentOffice,
+  { hour, commemorations }: HourOffice,
 ): string {
+  if (!isCommemoratedAtVespers) return 'sans mémoire à Vêpres';
+  if (hour === 'vespers' && commemorations !== null) return 'en mémoire à Vêpres';
+  return 'mémoire retenue par la concurrence ; dite ou non : voir « Mémoires » à Vêpres';
+}
+
+/** Office sur lequel celui de l'heure l'emporte le soir, avec son côté et sa mémoire. */
+function describeConcurrentOffice(office: HourOffice, data: CalendarData): string {
+  const { concurrent, date } = office;
   if (concurrent === null) return 'aucun';
-  const { file, side, isCommemoratedAtVespers } = concurrent;
+  const { file, side } = concurrent;
   const title = readOfficeTitle(data, 'horas', file, readSideDate(date, side));
-  const memory = isCommemoratedAtVespers ? 'en mémoire à Vêpres' : 'sans mémoire à Vêpres';
-  return `${describeOffice(file, title)}, côté ${side}, ${memory}`;
+  return `${describeOffice(file, title)}, côté ${side}, ${describeConcurrentMemory(concurrent, office)}`;
 }
 
 /**
@@ -144,7 +153,7 @@ function describeDayOffice(office: HourOffice, data: CalendarData): string[] {
     `Office de l'heure : ${describeOffice(office.file, title === '' ? null : title)}`,
     `Jour de l'office : ${formatFrenchDate(officeDate, computeDayOfWeek(officeDate))}`,
     describeSide(office),
-    `Office concurrent : ${describeConcurrentOffice(office.concurrent, data, office.date)}`,
+    `Office concurrent : ${describeConcurrentOffice(office, data)}`,
     `Temps liturgique : ${describeLiturgicalSeason(season)}`,
     `Semaine : ${office.week}${month}`,
     `Couleur de l'office : ${color === null ? 'aucune règle' : describeColorAssignment(color)}`,

@@ -120,7 +120,10 @@ function describeExpectedGaps(hour: ComposedHour): readonly string[] {
   ];
 }
 
-/** Dix soirs qui diffèrent : dimanche qui commence, Carême, Passion, triduum, Pâques, fêtes de Ire classe, défunts. */
+/**
+ * Onze soirs qui diffèrent : dimanche qui commence, Carême, Passion, triduum, Pâques, fêtes de Ire classe, défunts, et
+ * une mémoire retenue par la concurrence que les Vêpres ne disent pas (24 juin 2038).
+ */
 const DAYS = [
   '2026-01-03',
   '2026-02-18',
@@ -132,6 +135,7 @@ const DAYS = [
   '2026-10-07',
   '2026-11-02',
   '2026-12-24',
+  '2038-06-24',
 ];
 
 describe('textes', () => {
@@ -173,6 +177,39 @@ describe('textes', () => {
     expect(describeExpectedParts(priest)).not.toEqual(
       describeExpectedParts(compose('2026-10-07', 'compline')),
     );
+  });
+});
+
+describe('office concurrent', () => {
+  const readLine = (date: string, hour: OfficeHour) =>
+    runHour(date, hour, '--structure')
+      .split('\n')
+      .find((line) => line.startsWith('Office concurrent : '));
+  const SAID = /, en mémoire à Vêpres$/u;
+
+  /** Vrai si le moteur dit cette mémoire à Vêpres ; faux aussi tant qu'il ne l'a pas calculée. */
+  function isSaidAtVespers(date: string): boolean {
+    const { office } = compose(date, 'vespers');
+    if (office.kind !== 'day') return false;
+    return (office.commemorations ?? []).some(({ origin }) => origin === 'concurrent');
+  }
+
+  test('« en mémoire à Vêpres » seulement si les Vêpres la disent', () => {
+    const wrong: string[] = [];
+    for (const date of [...DAYS, '2026-08-15']) {
+      for (const hour of ['vespers', 'compline'] as const) {
+        if (SAID.test(readLine(date, hour) ?? '') && !isSaidAtVespers(date)) wrong.push(`${date} ${hour}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  }, 60_000);
+
+  test('24 juin 2038 : S. Jean retenu par la concurrence, jamais annoncé en mémoire', () => {
+    for (const hour of ['vespers', 'compline'] as const) {
+      const line = readLine('2038-06-24', hour);
+      expect(line).toContain('(Sancti/06-24), côté 1, ');
+      expect(line).not.toMatch(SAID);
+    }
   });
 });
 

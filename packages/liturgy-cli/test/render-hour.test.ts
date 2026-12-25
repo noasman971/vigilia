@@ -216,6 +216,19 @@ describe('en-tête : l’office de l’heure', () => {
     );
   });
 
+  test('mémoire de l’office concurrent : affirmée par des Vêpres aux mémoires calculées, elles seules', () => {
+    const concurrent = { file: 'Sancti/11-30', side: 1, rank: 5, isCommemoratedAtVespers: true } as const;
+    const describeAt = (changes: Partial<HourOffice>) =>
+      renderHeader({ concurrent, ...changes }).find((line) => line.startsWith('Office concurrent'));
+    const retained =
+      'Office concurrent : Sancti/11-30, côté 1, mémoire retenue par la concurrence ; dite ou non : voir « Mémoires » à Vêpres';
+    expect(describeAt({ hour: 'vespers', commemorations: [commemorate('Sancti/11-30', 1)] })).toBe(
+      'Office concurrent : Sancti/11-30, côté 1, en mémoire à Vêpres',
+    );
+    expect(describeAt({ hour: 'vespers', ...UNCOMPUTED })).toBe(retained);
+    expect(describeAt({ hour: 'compline', commemorations: [] })).toBe(retained);
+  });
+
   test('mémoires pas encore calculées : jamais « aucune »', () => {
     const { date } = base.office;
     expect(describeHourCommemorations(null, data, date)).toBe(
