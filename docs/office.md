@@ -1051,14 +1051,18 @@ Complies, la leçon de Complies, « Pretiósa », la conclusion. Le reste vient 
 et par titre (`hour-provider.ts` : contrat et exemple ; `hour-parts.ts` : qui fournit quoi). Une section sans
 fournisseur rend ses parties « pas assemblées » (`HourPart.isAssembled`) : ni un texte, ni une omission.
 
-**Parenthèses.** Dans un texte de l'office (antienne, capitule, hymne, répons, verset, leçon, martyrologe), elles se
-disent : chaque morceau est rendu avec `parentheses: 'said'` (`createScriptText`, `listAntiphonItems`). Ses rubriques
-s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). Dans une prière commune et dans les lignes du gabarit,
-« (…) » reste une rubrique. Relevé sur la base, 2020-2050 : aucune parenthèse à Laudes ni à Vêpres, hors des psaumes
-(numéros de verset, « (20) ») ; au capitule de Sexte de l'Ascension, dit 125 fois avec les féries qui le reprennent, « quam
-audístis (inquit) per os meum », que le moteur rendait en rubrique jusqu'à la réunion de L10 et L14. La comparaison avec DO
-ne voit pas ce champ : 0 écart n'y prouve rien. Gardé par les tests `providers.test.ts` et, sur la base, par
-`compute-hour.test.ts`.
+**Parenthèses.** Dans un texte qu'un fournisseur rend (antienne, capitule, hymne, répons, verset, leçon de Prime,
+martyrologe), elles se disent : chaque morceau a `parentheses: 'said'` (`createScriptText`, `listAntiphonItems`). Ses
+rubriques s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). Ailleurs, « (…) » reste une rubrique : prières
+communes, lignes du gabarit, textes que l'assembleur lit seul (leçon de Complies, heure écrite en entier). La comparaison
+avec DO ne voit pas ce champ : 0 écart n'y prouve rien. Gardé par les tests `providers.test.ts` et, sur la base, par
+`compute-hour.test.ts`. Relevé sur la base, 2020-2050, de Laudes à Complies, hors des psaumes (numéros de verset, « (20) ») :
+
+- à Laudes et à Vêpres, aucune parenthèse ;
+- à Prime, celles du martyrologe, dites ;
+- à Sexte, le capitule de l'Ascension et des féries qui le reprennent, « quam audístis (inquit) per os meum », 125 fois :
+  dit ; le moteur le rendait en rubrique jusqu'à la réunion de L10 et L14 ;
+- à Complies, le *Confíteor* seul, « /:(percutit sibi pectus):/ » : une rubrique.
 
 **Rien ne manque sans trace.** Un fournisseur qui ne rend aucune partie, ou qui rend une ligne de titre (« #… »), arrête le
 calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien sous lui, sont des omissions de raison
