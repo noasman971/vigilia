@@ -64,7 +64,10 @@ describe('psautier : antiennes et psaumes du jour civil', () => {
   test('Vêpres : le schéma de Laudes n’y change rien ; le samedi soir, celles du samedi', () => {
     expect(readFirst(vespers({ laudsScheme: 2 }))).toBe('Vespera 1 * ficta. 221');
     expect(readFirst(vespers({ day: { dayOfWeek: 6, side: 1 } }))).toBe('Vespera 1 * ficta. 261');
-    expect(readPsalmody(vespers({})).rules).toEqual(['vespers.psalter-psalms', 'vespers.psalter-antiphons']);
+    for (const laudsScheme of [1, 2] as const) {
+      const { rules } = readPsalmody(vespers({ laudsScheme }));
+      expect(rules).toEqual(['vespers.psalter-psalms', 'vespers.psalter-antiphons']);
+    }
   });
 
   test('chaque antienne et chaque psaume disent leur ligne', () => {
@@ -170,7 +173,39 @@ describe('psaumes écrits avec les antiennes', () => {
   test('une ligne sans numéro garde celui du tableau', () => {
     const { psalms, rules } = readPsalmody({ own: { 'Ant Laudes': written.replace(';;83', '') } });
     expect(psalms).toEqual(['81', '82', '23', '84', '85']);
-    expect(rules).toContain('lauds.psalter-psalms');
+    expect(rules).toEqual(['lauds.psalter-psalms', 'lauds.some-own-psalms', 'lauds.proper-antiphons']);
+  });
+
+  test('Laudes du Samedi saint : un seul cantique à l’office, le reste du second schéma ; les deux règles', () => {
+    const own = { 'Ant Laudes': OWN.replace('Propria 4 * ficta.', 'Propria 4 * ficta.;;222') };
+    const { psalms, rules } = readPsalmody({ own, laudsScheme: 2 });
+    expect(psalms).toEqual(['121', '122', '123', '222', '125']);
+    expect(rules).toEqual(['lauds.second-scheme-psalms', 'lauds.some-own-psalms', 'lauds.proper-antiphons']);
+  });
+
+  test('moins de lignes que le tableau : ce qui reste vient de lui, et la règle le dit', () => {
+    const own = { 'Ant Laudes': 'Una.;;81\nAltera.;;82' };
+    const { psalms, rules } = readPsalmody({ own });
+    expect(psalms).toEqual(['81', '82', '23', '24', '25']);
+    expect(rules).toEqual(['lauds.psalter-psalms', 'lauds.some-own-psalms', 'lauds.proper-antiphons']);
+  });
+
+  test('cinquième psaume donné par la règle : ni de l’office, ni du tableau', () => {
+    const rule = 'Psalm5 Vespera=116';
+    const readRules = (antiphons: string) =>
+      readPsalmody(vespers({ rule, own: { 'Ant Vespera': antiphons } })).rules;
+    // Quatre psaumes à l'office, le cinquième à la règle : aucun du tableau.
+    expect(readRules(written.replace(';;85', ''))).toEqual([
+      'vespers.own-psalms',
+      'vespers.fifth-psalm',
+      'vespers.proper-antiphons',
+    ]);
+    // Celui que la cinquième antienne porte ne se dit pas : les quatre autres sont du tableau.
+    expect(readRules(`${OWN};;147`)).toEqual([
+      'vespers.psalter-psalms',
+      'vespers.fifth-psalm',
+      'vespers.proper-antiphons',
+    ]);
   });
 
   test('après « ;; », ce qui n’est pas un numéro n’est pas un psaume', () => {
@@ -191,6 +226,15 @@ describe('« Psalmi Dominica » (n. 167, 168)', () => {
     expect(psalms).toEqual(['1', '2', '3', '4', '5']);
     expect(rules).toEqual(['lauds.sunday-psalms', 'lauds.proper-antiphons']);
     expect(readFirst(vespers({ own, rule: SUNDAY_RULE }))).toBe('Propria 1 * ficta. 201');
+  });
+
+  test('un psaume écrit plus loin que la première antienne remplace celui du dimanche', () => {
+    const { psalms, rules } = readPsalmody({
+      rule: SUNDAY_RULE,
+      own: { 'Ant Laudes': `${OWN};;90` },
+    });
+    expect(psalms).toEqual(['1', '2', '3', '4', '90']);
+    expect(rules).toEqual(['lauds.sunday-psalms', 'lauds.some-own-psalms', 'lauds.proper-antiphons']);
   });
 
   test('le mot vaut aussi dans la règle du commun, même « vide »', () => {
@@ -309,12 +353,21 @@ describe('cinquième psaume des Vêpres', () => {
     expect(readFifth({ own: { 'Ant Laudes': OWN }, rule: 'Psalm5 Vespera=116' })).toBe('25');
   });
 
-  test('sa source est la [Rule] qui le dit', () => {
+  test('sa source est la [Rule] qui le dit, celle de l’office ou du commun ; la règle notée aussi', () => {
     const fromOffice = readPsalmody(vespers({ own, rule: 'Psalm5 Vespera=116' }));
     expect(fromOffice.sources[4]).toBe('Sancti/07-07:Rule');
-    expect(fromOffice.rules).toContain('vespers.fifth-psalm');
+    expect(fromOffice.rules).toEqual([
+      'vespers.psalter-psalms',
+      'vespers.fifth-psalm',
+      'vespers.proper-antiphons',
+    ]);
     const fromCommon = readPsalmody(vespers({ common: common('Psalm5 Vespera=115') }));
     expect(fromCommon.sources[4]).toBe(`${TEST_COMMON_FILE}:Rule`);
+    expect(fromCommon.rules).toEqual([
+      'vespers.psalter-psalms',
+      'vespers.common-fifth-psalm',
+      'vespers.common-antiphons',
+    ]);
   });
 });
 

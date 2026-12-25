@@ -32,8 +32,11 @@ import {
 } from './major-hour-context.ts';
 import { readPsalterLines, type PsalmodyLine } from './psalmody-lines.ts';
 
+/** Lignes de chaque heure (`$lim`, l. 532). */
+const LINE_COUNT = 5;
+
 /** Rang, depuis 0, du psaume que la [Rule] peut changer à Vêpres. */
-const FIFTH_LINE = 4;
+const FIFTH_LINE = LINE_COUNT - 1;
 
 /** Psaumes du dimanche : la règle les demande, et l'office a des antiennes à mettre dessus (l. 493-509). */
 function hasSundayPsalms({ rules }: MajorHourContext, antiphons: MajorHourAntiphons | null): boolean {
@@ -42,31 +45,44 @@ function hasSundayPsalms({ rules }: MajorHourContext, antiphons: MajorHourAntiph
   return antiphons.lines[0]?.psalms === null;
 }
 
-/** Section du tableau, sa règle notée. */
-function selectTableSection(
-  context: MajorHourContext,
-  hour: MajorHour,
-  antiphons: MajorHourAntiphons | null,
-): string {
-  const { dayOfWeek, laudsScheme } = context.office;
-  const isLauds = hour === 'lauds';
-  const name = DIVINUM_OFFICIUM_HOURS[hour];
-  if (hasSundayPsalms(context, antiphons)) {
-    noteSharedRule(context, hour, 'sunday-psalms');
-    return `Day0 ${name}${isLauds ? '1' : ''}`;
-  }
-  if (antiphons?.lines.every(({ psalms }) => psalms !== null) === true) {
-    noteSharedRule(context, hour, 'own-psalms');
-  } else if (isLauds && laudsScheme === 2) {
-    noteMajorHourRule(context, 'lauds.second-scheme-psalms');
-  } else {
-    noteSharedRule(context, hour, 'psalter-psalms');
-  }
-  return `Day${dayOfWeek} ${name}${isLauds ? laudsScheme : ''}`;
-}
-
 /** Psaume que la règle met à la fin des Vêpres, avec la [Rule] qui le dit. */
 type FifthPsalm = { readonly number: number; readonly isFromCommon: boolean };
+
+/** Part des psaumes que l'office, ou son commun, écrit avec ses antiennes. */
+type OwnPsalmShare = 'all' | 'some' | 'none';
+
+/**
+ * Combien de lignes disent les psaumes que l'office, ou son commun, écrit avec ses antiennes. Le cinquième psaume que
+ * la [Rule] donne ne vient ni de lui, ni du tableau : sa ligne ne compte pas.
+ */
+function measureOwnPsalms(antiphons: MajorHourAntiphons | null, fifth: FifthPsalm | null): OwnPsalmShare {
+  const lineCount = fifth === null ? LINE_COUNT : FIFTH_LINE;
+  const lines = antiphons?.lines.slice(0, lineCount) ?? [];
+  const ownCount = lines.filter(({ psalms }) => psalms !== null).length;
+  if (ownCount === 0) return 'none';
+  return ownCount === lineCount ? 'all' : 'some';
+}
+
+/** Note d'où viennent les psaumes, hors du cinquième que la [Rule] donne. */
+function notePsalmRules(
+  context: MajorHourContext,
+  hour: MajorHour,
+  isSunday: boolean,
+  own: OwnPsalmShare,
+): void {
+  if (isSunday) noteSharedRule(context, hour, 'sunday-psalms');
+  else if (own === 'all') noteSharedRule(context, hour, 'own-psalms');
+  else if (hour === 'lauds' && context.office.laudsScheme === 2) {
+    noteMajorHourRule(context, 'lauds.second-scheme-psalms');
+  } else noteSharedRule(context, hour, 'psalter-psalms');
+  if (own === 'some') noteSharedRule(context, hour, 'some-own-psalms');
+}
+
+/** Section du tableau. */
+function nameTableSection({ office }: MajorHourContext, hour: MajorHour, isSunday: boolean): string {
+  const scheme = isSunday ? 1 : office.laudsScheme;
+  return `Day${isSunday ? 0 : office.dayOfWeek} ${DIVINUM_OFFICIUM_HOURS[hour]}${hour === 'lauds' ? scheme : ''}`;
+}
 
 /**
  * Cinquième psaume que dit la règle (l. 565-594). Aux secondes Vêpres, « Psalm5 Vespera3 » d'abord. La règle du commun
@@ -74,11 +90,12 @@ type FifthPsalm = { readonly number: number; readonly isFromCommon: boolean };
  */
 function findFifthPsalm(
   { office, rules }: MajorHourContext,
-  origin: MajorHourAntiphons['origin'],
+  hour: MajorHour,
+  antiphons: MajorHourAntiphons | null,
 ): FifthPsalm | null {
   const own = rules.office.fifthVespersPsalm;
-  if (own.isIgnored) return null;
-  const common = origin === 'common' ? rules.commune?.fifthVespersPsalm : undefined;
+  if (hour !== 'vespers' || antiphons === null || own.isIgnored) return null;
+  const common = antiphons.origin === 'common' ? rules.commune?.fifthVespersPsalm : undefined;
   const readNumber = (key: 'psalm' | 'secondVespersPsalm'): FifthPsalm | null => {
     const number = own[key] ?? common?.[key] ?? null;
     return number === null ? null : { number, isFromCommon: own[key] === null };
@@ -86,26 +103,20 @@ function findFifthPsalm(
   return (office.side === 3 ? readNumber('secondVespersPsalm') : null) ?? readNumber('psalm');
 }
 
-/** Cinquième psaume, sous la forme d'une liste de psaumes. */
-function readFifthPsalm(context: MajorHourContext, antiphons: MajorHourAntiphons): OfficeText | null {
-  const fifth = findFifthPsalm(context, antiphons.origin);
-  if (fifth === null) return null;
-  noteMajorHourRule(context, 'vespers.fifth-psalm', { number: fifth.number });
+/** Cinquième psaume, sous la forme d'une liste de psaumes ; la règle notée dit de quelle [Rule] il vient. */
+function readFifthPsalm(context: MajorHourContext, { number, isFromCommon }: FifthPsalm): OfficeText {
   const { texts } = context;
-  const rule = fifth.isFromCommon
-    ? readCommuneText(texts, 'Rule')
-    : readOfficeText(texts, texts.winner, 'Rule');
-  return { text: String(fifth.number), sources: rule?.sources ?? [] };
+  noteMajorHourRule(context, isFromCommon ? 'vespers.common-fifth-psalm' : 'vespers.fifth-psalm', { number });
+  const rule = isFromCommon ? readCommuneText(texts, 'Rule') : readOfficeText(texts, texts.winner, 'Rule');
+  return { text: String(number), sources: rule?.sources ?? [] };
 }
 
 /** Lignes du tableau, les antiennes et les psaumes de l'office mis à leur place. */
 function replaceLines(
-  context: MajorHourContext,
-  hour: MajorHour,
   table: readonly PsalmodyLine[],
   antiphons: MajorHourAntiphons,
+  fifth: OfficeText | null,
 ): readonly PsalmodyLine[] {
-  const fifth = hour === 'vespers' ? readFifthPsalm(context, antiphons) : null;
   return table.map((line, index) => {
     const own = antiphons.lines[index];
     const psalms = own?.psalms ?? line.psalms;
@@ -155,9 +166,13 @@ export function selectMajorHourPsalmody(
   hour: MajorHour,
 ): readonly PsalmAssignment[] | HourAbsence {
   const antiphons = findMajorHourAntiphons(context, hour);
-  const table = readPsalterLines(context.texts, selectTableSection(context, hour, antiphons));
+  const fifth = findFifthPsalm(context, hour, antiphons);
+  const isSunday = hasSundayPsalms(context, antiphons);
+  notePsalmRules(context, hour, isSunday, measureOwnPsalms(antiphons, fifth));
+  const table = readPsalterLines(context.texts, nameTableSection(context, hour, isSunday));
   if ('kind' in table) return table;
-  const lines = antiphons === null ? table : replaceLines(context, hour, table, antiphons);
+  const fifthPsalm = fifth === null ? null : readFifthPsalm(context, fifth);
+  const lines = antiphons === null ? table : replaceLines(table, antiphons, fifthPsalm);
   const isSingle = hasSingleAlleluia(context, hour);
   noteAntiphonRule(context, hour, antiphons, isSingle);
   const selectAntiphon = ({ antiphon }: PsalmodyLine, index: number): PsalmAntiphon => {

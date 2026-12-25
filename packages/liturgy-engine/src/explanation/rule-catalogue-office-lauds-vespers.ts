@@ -4,6 +4,9 @@
  * sections 4.2, 6.2 et 7). Préfixes : `lauds.`, `vespers.`.
  *
  * La plupart valent aux deux heures : écrites une fois (`SHARED_RULES`), elles portent le préfixe de chacune.
+ * « Commun » : l'office que nomme le rang ou la [Rule]. C'est un commun, ou l'office dont le jour prend les textes (octave
+ * de la Pentecôte : le dimanche ; 13 janvier : l'Épiphanie).
+ *
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans
  * `docs/office.md`. Chacune est notée une seule fois par heure (`noteMajorHourRule`).
  */
@@ -22,7 +25,7 @@ const SHARED_RULES = {
   'psalter-psalms': {
     summary: 'Psaumes : ceux du jour de la semaine, au psautier.',
     citations: cr('166', '169', '171'),
-    doSource: [lines('ps', 'l. 391-394, 514')],
+    doSource: [lines('ps', 'l. 391-394, 518')],
     isDoOnly: false,
     decisionIds: [],
   },
@@ -36,6 +39,14 @@ const SHARED_RULES = {
   'own-psalms': {
     summary: 'Psaumes : ceux que l’office, ou son commun, écrit avec ses antiennes.',
     citations: cr('167', '168', '177'),
+    doSource: [lines('ps', 'l. 611-614')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'some-own-psalms': {
+    summary:
+      'Psaumes et cantiques : certains, que l’office ou son commun écrit avec ses antiennes, remplacent ceux du psautier.',
+    citations: cr('173', '177'),
     doSource: [lines('ps', 'l. 611-614')],
     isDoOnly: false,
     decisionIds: [],
@@ -182,6 +193,13 @@ export const LAUDS_AND_VESPERS_RULES = {
   },
   'vespers.fifth-psalm': {
     summary: 'Cinquième psaume des Vêpres : le psaume {number}, que la règle de l’office donne.',
+    citations: cr('167', '177'),
+    doSource: [lines('ps', 'l. 565-594')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'vespers.common-fifth-psalm': {
+    summary: 'Cinquième psaume des Vêpres : le psaume {number}, que la règle du commun donne.',
     citations: cr('167', '177'),
     doSource: [lines('ps', 'l. 565-594')],
     isDoOnly: false,
