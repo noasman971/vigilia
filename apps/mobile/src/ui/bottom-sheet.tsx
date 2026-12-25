@@ -227,7 +227,9 @@ const styles = StyleSheet.create({
   // Rétrécit sous la hauteur au plus, mais ne grandit pas : une feuille courte reste basse.
   scroll: { flexGrow: 0, flexShrink: 1 },
   content: { paddingTop: SPACE[5], paddingBottom: SPACE[3] },
-  title: { marginBottom: SPACE[3] },
+  // Une marge intérieure, reprise à l'extérieur : le bas des « q » et des « j » a sa place dans la boîte du titre. Au
+  // premier choix dans la feuille, Expo Go 58.0.6 réécrit ce texte et le coupe à sa boîte (voir `AppText`).
+  title: { marginTop: -SPACE[2], paddingVertical: SPACE[2], marginBottom: SPACE[3] - SPACE[2] },
   spokenTitle: { position: 'absolute', height: 1, overflow: 'hidden', color: 'transparent' },
   closeRow: { borderTopWidth: STROKE.hair },
   close: { minHeight: CLOSE_HEIGHT, alignItems: 'center' },
