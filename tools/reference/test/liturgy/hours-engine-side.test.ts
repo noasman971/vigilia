@@ -1,5 +1,5 @@
-// Côté Vigilia des heures (lot L6) : clés rendues, noms et formes de l'oracle, décisions du jour. Instantané en
-// mémoire, titres de remplissage : ni base, ni texte liturgique.
+// Côté Vigilia des heures (lots L6 et L7) : clés rendues, noms et formes de l'oracle, décisions du jour. Instantané
+// en mémoire, titres de remplissage : ni base, ni texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData } from '@vigilia/content-reader';
 import { createEngineHoursSide } from '../../src/liturgy/hours-engine-side.ts';
@@ -17,13 +17,27 @@ const entry = (file: string, monthDay: string) => ({
   sourceId: 'test',
 });
 
-// Mercredi 8 et jeudi 9 juillet 2026 ; mercredi 15 et jeudi 16 avril 2026 (temps pascal).
+const memory = (file: string) =>
+  (['Oratio', 'Ant 2', 'Ant 3'] as const).map(
+    (section) => ({ domain: 'horas', file, section, text: 'Ficta' }) as const,
+  );
+const COMMENT = {
+  domain: 'horas',
+  file: 'Psalterium/Comment',
+  section: 'Hebdomadae',
+  text: 'I.\nII.\nIII.\nIV.\nV.',
+} as const;
+
+// Mercredi 8 et jeudi 9 juillet 2026 ; mercredi 15 et jeudi 16 avril 2026 (temps pascal) ; du vendredi 4 au lundi 7
+// décembre 2026 (Avent) ; samedi 10 et mardi 20 octobre 2026.
 const SIDE = createEngineHoursSide(
   createMemoryCalendarData({
     fixedEntries: [
       entry('Sancti/07-09', '07-09'),
       entry('Sancti/04-15', '04-15'),
       entry('Sancti/04-16', '04-16'),
+      entry('Sancti/12-04', '12-04'),
+      entry('Sancti/12-07', '12-07'),
     ],
     texts: [
       rank('Tempora/Pent06-3', 'Feria;;Feria;;1'),
@@ -34,12 +48,23 @@ const SIDE = createEngineHoursSide(
       rank('Sancti/04-16', 'S. Alterius;;Duplex;;3;;ex C4'),
       rank('Commune/C2', 'Commune;;Duplex;;3'),
       rank('Commune/C2p', 'Commune;;Duplex;;3'),
+      rank('Tempora/Adv1-5', 'Feria sexta;;Feria major;;2.1'),
+      ...memory('Tempora/Adv1-5'),
+      rank('Tempora/Adv2-0', 'Dominica II Adventus;;Duplex I classis;;6.5'),
+      rank('Tempora/Adv2-1', 'Feria secunda;;Feria major;;2.1'),
+      rank('Sancti/12-04', 'S. Ficti;;Duplex;;3'),
+      rank('Sancti/12-07', 'S. Alterius;;Duplex;;3'),
+      rank('Tempora/Pent19-6', 'Sabbato;;Feria;;1'),
+      rank('Tempora/Pent20-0', 'Dominica XX;;Semiduplex;;5'),
+      rank('Tempora/Pent21-2', 'Feria tertia;;Feria;;1'),
+      rank('Tempora/Pent21-3', 'Feria quarta;;Feria;;1'),
+      COMMENT,
     ],
   }),
 );
 
 describe('createEngineHoursSide', () => {
-  it('lot L6 : six clés, dans la forme de l’oracle', () => {
+  it('petite heure : les six clés du lot L6, la couleur et les semaines, dans la forme de l’oracle', () => {
     expect(SIDE.computeHour('2026-07-08', 'terce', DIVINUM_OFFICIUM)).toEqual({
       winner: 'Tempora/Pent06-3',
       rank: 1,
@@ -47,7 +72,30 @@ describe('createEngineHoursSide', () => {
       commune: null,
       dayOfWeek: 3,
       laudsScheme: 1,
+      color: 'green',
+      week: 'Pent06',
+      monthWeek: null,
     });
+  });
+
+  it('lot L7 : Écriture à Matines, mémoires à Laudes et à Vêpres, office de la concurrence le soir', () => {
+    const readKeys = (hour: Parameters<typeof SIDE.computeHour>[1]) =>
+      SIDE.computeHour('2026-12-04', hour, DIVINUM_OFFICIUM);
+    expect(readKeys('matins')).toMatchObject({ winner: 'Sancti/12-04', scripture: 'Tempora/Adv1-5' });
+    expect(readKeys('lauds')).toMatchObject({ commemorations: ['Tempora/Adv1-5'] });
+    expect(readKeys('vespers')).toMatchObject({ concurrent: null, commemorations: ['Tempora/Adv1-5'] });
+    expect(readKeys('compline')).toMatchObject({ concurrent: null });
+    expect(Object.keys(readKeys('matins'))).not.toContain('commemorations');
+    expect(Object.keys(readKeys('compline'))).not.toContain('commemorations');
+  });
+
+  it('semaine du mois : août à novembre ; le samedi soir, celle du dernier fichier lu (DO) ou de l’office dit', () => {
+    const read = (hour: 'lauds' | 'vespers', settings: VigiliaSettings) =>
+      SIDE.computeHour('2026-10-10', hour, settings).monthWeek;
+    expect(read('lauds', DIVINUM_OFFICIUM)).toBe('101-6');
+    expect(read('vespers', DIVINUM_OFFICIUM)).toBe('101-6');
+    const overrides = { eveningMonthWeek: 'office-week' };
+    expect(read('vespers', { policy: 'divinum-officium', overrides })).toBe('102-0');
   });
 
   it('Vêpres et Complies : l’office du lendemain, la férie du jour civil', () => {
@@ -67,8 +115,13 @@ describe('createEngineHoursSide', () => {
     expect(SIDE.computeHour('2026-04-16', 'lauds', DIVINUM_OFFICIUM).commune).toBe('Commune/C4');
   });
 
-  it('décisions d’un jour : celles de Laudes, sous les réglages demandés', () => {
+  it('décisions d’un jour : celles de Laudes, puis celles des heures seules à Vêpres, sous les réglages demandés', () => {
     expect(SIDE.listDayDecisions('2026-07-08', DIVINUM_OFFICIUM)).toEqual([]);
+    // Mardi 20 octobre 2026 : semaines omises, consultées à Laudes et à Vêpres. Samedi 10 : à Vêpres seulement.
+    const listIds = (date: string) =>
+      SIDE.listDayDecisions(date, DIVINUM_OFFICIUM).map(({ decisionId }) => decisionId);
+    expect(listIds('2026-10-20')).toEqual(['monthWeeksOctoberNovember', 'monthWeeksOctoberNovember']);
+    expect(listIds('2026-10-10')).toEqual(['eveningMonthWeek']);
     // Samedi 10 janvier 2026 : une décision du calendrier.
     const [decision] = SIDE.listDayDecisions('2026-01-10', DIVINUM_OFFICIUM);
     expect(decision).toMatchObject({ decisionId: 'saturdayOfOurLadyInChristmastide', option: 'do' });

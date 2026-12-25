@@ -932,7 +932,9 @@ Comme pour la messe : passe de fidélité (`divinum-officium`), puis passe des r
 n'est que dans la seconde doit être attribué à une décision du registre. Différence : les Vêpres et les Complies
 peuvent être celles du lendemain. Un écart du soir est donc attribué aux décisions du jour **et du lendemain**
 réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisions d'un jour sont celles de son office à
-Laudes (`listDayDecisions`) : une décision que la concurrence seule consulterait devra s'y ajouter (lot L7).
+Laudes, et, de ses Vêpres, celles que les heures seules consultent (`listDayDecisions`, `isDecisionOfTheHours` ; lot L7).
+Une décision consultée à une autre heure seulement devra s'y ajouter. La commande ne force pas une option avec `--hours` :
+l'effet des options de L7 vient d'un script jetable (registre, tableau d'impact, lignes `hours.…`).
 
 ### Contrôle croisé
 
@@ -960,6 +962,19 @@ Mesure du 25 décembre 2026, lot L6, 48 clés : `--check`, code 0, sur 2026. 16 
 vides des deux côtés (heures sans commun), 0 écart des réglages. Environ 45 s, poste chargé.
 Même jour, 2020-2050 (oracle de la plage entière) : code 0, 11 323 jours, 90 584 heures, 0 différente ; contrôle croisé de
 Laudes, 11 323 jours sur 11 323. 2 min 23 s. Les nombres attendus suivis par Git restent ceux de 2026.
+
+Mesure du 25 décembre 2026, lot L7, 77 clés (29 de plus : `color`, `week` et `monthWeek` à chaque heure ; `scripture` ;
+`concurrent` ; `commemorations`). Contrôle croisé de Laudes complet dans les deux cas.
+
+| Plage | Unités | Identiques | Différentes | Vides des deux côtés | Écarts des réglages |
+|---|---|---|---|---|---|
+| 2026 (`--check`, code 0) | 28 105 | 23 229 | 0 | 4 876 | 42, tous attribués |
+| 2020-2050 (code 0, 4 min) | 871 871 | 720 399 | 0 | 151 472 | 1 494, tous attribués |
+
+Les vides ne prouvent rien : `concurrent` a une valeur 224 soirs sur 11 323, `commemorations` 642 soirs à Vêpres et 3 420
+jours à Laudes, `monthWeek` 3 667 soirs. Écarts des réglages, 2020-2050 : `roseVestments` 614, `triduumOfficeColor` 496,
+`pentecostVigilOfficeColor` 186, `dayColorSource` 120, `saturdayJanuary12Office` 72, `sameClassConcurrence` 6.
+
 ## Mesure de performance (`liturgie:mesurer`)
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe

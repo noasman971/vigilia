@@ -16,48 +16,77 @@
     "hours.matins.commune": "active",
     "hours.matins.dayOfWeek": "active",
     "hours.matins.laudsScheme": "active",
+    "hours.matins.color": "active",
+    "hours.matins.week": "active",
+    "hours.matins.monthWeek": "active",
+    "hours.matins.scripture": "active",
     "hours.lauds.winner": "active",
     "hours.lauds.rank": "active",
     "hours.lauds.side": "active",
     "hours.lauds.commune": "active",
     "hours.lauds.dayOfWeek": "active",
     "hours.lauds.laudsScheme": "active",
+    "hours.lauds.color": "active",
+    "hours.lauds.week": "active",
+    "hours.lauds.monthWeek": "active",
+    "hours.lauds.commemorations": "active",
     "hours.prime.winner": "active",
     "hours.prime.rank": "active",
     "hours.prime.side": "active",
     "hours.prime.commune": "active",
     "hours.prime.dayOfWeek": "active",
     "hours.prime.laudsScheme": "active",
+    "hours.prime.color": "active",
+    "hours.prime.week": "active",
+    "hours.prime.monthWeek": "active",
     "hours.terce.winner": "active",
     "hours.terce.rank": "active",
     "hours.terce.side": "active",
     "hours.terce.commune": "active",
     "hours.terce.dayOfWeek": "active",
     "hours.terce.laudsScheme": "active",
+    "hours.terce.color": "active",
+    "hours.terce.week": "active",
+    "hours.terce.monthWeek": "active",
     "hours.sext.winner": "active",
     "hours.sext.rank": "active",
     "hours.sext.side": "active",
     "hours.sext.commune": "active",
     "hours.sext.dayOfWeek": "active",
     "hours.sext.laudsScheme": "active",
+    "hours.sext.color": "active",
+    "hours.sext.week": "active",
+    "hours.sext.monthWeek": "active",
     "hours.none.winner": "active",
     "hours.none.rank": "active",
     "hours.none.side": "active",
     "hours.none.commune": "active",
     "hours.none.dayOfWeek": "active",
     "hours.none.laudsScheme": "active",
+    "hours.none.color": "active",
+    "hours.none.week": "active",
+    "hours.none.monthWeek": "active",
     "hours.vespers.winner": "active",
     "hours.vespers.rank": "active",
     "hours.vespers.side": "active",
     "hours.vespers.commune": "active",
     "hours.vespers.dayOfWeek": "active",
     "hours.vespers.laudsScheme": "active",
+    "hours.vespers.color": "active",
+    "hours.vespers.week": "active",
+    "hours.vespers.monthWeek": "active",
+    "hours.vespers.concurrent": "active",
+    "hours.vespers.commemorations": "active",
     "hours.compline.winner": "active",
     "hours.compline.rank": "active",
     "hours.compline.side": "active",
     "hours.compline.commune": "active",
     "hours.compline.dayOfWeek": "active",
-    "hours.compline.laudsScheme": "active"
+    "hours.compline.laudsScheme": "active",
+    "hours.compline.color": "active",
+    "hours.compline.week": "active",
+    "hours.compline.monthWeek": "active",
+    "hours.compline.concurrent": "active"
   },
   "keys": {
     "hours.matins.winner": {
@@ -102,6 +131,34 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.matins.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.matins.scripture": {
+      "identical": 175,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 190,
+      "special": 0
+    },
     "hours.lauds.winner": {
       "identical": 365,
       "identicalModuloBlankLines": 0,
@@ -142,6 +199,34 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.lauds.commemorations": {
+      "identical": 110,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 255,
       "special": 0
     },
     "hours.prime.winner": {
@@ -186,6 +271,27 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.prime.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
     "hours.terce.winner": {
       "identical": 365,
       "identicalModuloBlankLines": 0,
@@ -226,6 +332,27 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
       "special": 0
     },
     "hours.sext.winner": {
@@ -270,6 +397,27 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.sext.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
     "hours.none.winner": {
       "identical": 365,
       "identicalModuloBlankLines": 0,
@@ -310,6 +458,27 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
       "special": 0
     },
     "hours.vespers.winner": {
@@ -354,6 +523,41 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.vespers.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.vespers.concurrent": {
+      "identical": 8,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 357,
+      "special": 0
+    },
+    "hours.vespers.commemorations": {
+      "identical": 22,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 343,
+      "special": 0
+    },
     "hours.compline.winner": {
       "identical": 365,
       "identicalModuloBlankLines": 0,
@@ -395,9 +599,41 @@
       "different": 0,
       "bothEmpty": 0,
       "special": 0
+    },
+    "hours.compline.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.compline.concurrent": {
+      "identical": 8,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 357,
+      "special": 0
     }
   },
-  "attributedDifferences": {},
+  "attributedDifferences": {
+    "pentecostVigilOfficeColor": 6,
+    "roseVestments": 20,
+    "triduumOfficeColor": 16
+  },
   "crossCheck": {
     "days": 365,
     "sameWinner": 365,

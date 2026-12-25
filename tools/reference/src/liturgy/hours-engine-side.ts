@@ -4,12 +4,17 @@
  * l'oracle. Ajouter une clé : `tools/reference/README.md`, « Activer une clé ».
  *
  * - Lot L6 : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`, à toute heure.
- *
- * `week`, `monthWeek`, `color`, `concurrent`, `scripture` et `commemorations` attendent le lot L7 : le moteur en
- * remplit déjà quelques-uns, mais une clé non active n'est pas rendue ici.
+ * - Lot L7 : `color`, `week` et `monthWeek`, à toute heure ; `scripture`, à Matines ; `concurrent`, à Vêpres et à
+ *   Complies ; `commemorations`, à Laudes et à Vêpres.
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
-import { parseCivilDate, parseEngineSettings, type HourOffice } from '@vigilia/liturgy-engine';
+import {
+  isDecisionOfTheHours,
+  parseCivilDate,
+  parseEngineSettings,
+  type HourOffice,
+  type RubricDecisionId,
+} from '@vigilia/liturgy-engine';
 // Lot L6 : `src/index.ts` du moteur est un fichier commun, complété à la fusion (comme les lots L3 à L5).
 import { computeHourOffice } from '../../../../packages/liturgy-engine/src/concurrence/hour-office.ts';
 import { isLatinFile } from '../../../../packages/liturgy-engine/src/data/domain-fallback.ts';
@@ -38,6 +43,23 @@ function readOfficeChoice(office: HourOffice, data: CalendarData): VigiliaHourVa
   };
 }
 
+const normalizeFile = (file: FileId | null): string | null =>
+  file === null ? null : normalizeFileName(file);
+
+/** Lot L7 : couleur, semaines, Écriture de Matines, autre office du soir, mémoires dites à Laudes et à Vêpres. */
+function readDayAndMemories(office: HourOffice): VigiliaHourValues {
+  const { hour, color, week, monthWeek, scriptureFile, concurrent, commemorations } = office;
+  const isEvening = hour === 'vespers' || hour === 'compline';
+  return {
+    color: color?.color ?? null,
+    week,
+    monthWeek,
+    ...(hour === 'matins' && { scripture: normalizeFile(scriptureFile) }),
+    ...(isEvening && { concurrent: normalizeFile(concurrent?.file ?? null) }),
+    ...((hour === 'lauds' || hour === 'vespers') && { commemorations: commemorations.map(({ id }) => id) }),
+  };
+}
+
 /** Décisions d'un office, dans la forme du comparateur. */
 function toTraces({ explanation }: HourOffice): AppliedDecisionTrace[] {
   return explanation.decisions.map(({ decisionId, option, outcomes, optionsDisagree }) => ({
@@ -51,16 +73,25 @@ function toTraces({ explanation }: HourOffice): AppliedDecisionTrace[] {
 /**
  * Crée le côté Vigilia des heures.
  *
- * Décisions d'un jour : celles de l'office à Laudes. Le comparateur y joint celles du lendemain pour un écart du
- * soir (`listAttributionDates`). Une décision que la concurrence seule consulterait (lot L7) s'ajoutera ici.
+ * Décisions d'un jour : celles de l'office à Laudes, puis celles que les heures seules consultent, à Vêpres (concurrence,
+ * semaine du mois, mémoires du soir). Les autres décisions des Vêpres sont celles du lendemain : le comparateur les joint
+ * lui-même, pour un écart du soir seulement (`listAttributionDates`).
  * @param data Instantané du calendrier de la base comparée.
  */
 export function createEngineHoursSide(data: CalendarData): HoursVigiliaSide {
   const compute = (date: string, hour: HourId, settings: VigiliaSettings): HourOffice =>
     computeHourOffice(parseCivilDate(date), hour, data, parseEngineSettings(settings));
   return {
-    label: 'moteur de Vigilia, heures (lot L6)',
-    computeHour: (date, hour, settings) => readOfficeChoice(compute(date, hour, settings), data),
-    listDayDecisions: (date, settings) => toTraces(compute(date, 'lauds', settings)),
+    label: 'moteur de Vigilia, heures (lots L6 et L7)',
+    computeHour: (date, hour, settings) => {
+      const office = compute(date, hour, settings);
+      return { ...readOfficeChoice(office, data), ...readDayAndMemories(office) };
+    },
+    listDayDecisions: (date, settings) => [
+      ...toTraces(compute(date, 'lauds', settings)),
+      ...toTraces(compute(date, 'vespers', settings)).filter(({ decisionId }) =>
+        isDecisionOfTheHours(decisionId as RubricDecisionId),
+      ),
+    ],
   };
 }

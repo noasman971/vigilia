@@ -171,6 +171,9 @@ npm run test:contenu -w @vigilia/liturgy-cli
   plus (désaccords, affichages, entrées latentes), une fois par option, valeurs de `do` lues dans
   l'oracle (sauf `massNumbersShown` et `coronationOnMissionSunday`) ; `lordsFeastsList`, jamais
   consultée en 2020-2050, par un parcours à part (`rubric-decisions.test.ts`, lot P15) ;
+- office de chaque heure, phase 5 : tableau de la concurrence refait par classes, phrases de l'explication
+  (`hour-office.test.ts`, lot L6) ; jours des treize décisions que les heures seules consultent, égaux au registre,
+  paramètres de leurs phrases, un exemple par option (`hour-decision-days.test.ts`, lot L7, environ 1 min) ;
 - cas limites de l'ADR 0008, section 10.3 : chaque date du tableau, et chaque jour des lignes
   « chaque année » ou comptées (301 cas pour 300 jours, et les trois 3 février de la coquille de DO) ; sous
   `divinum-officium`, valeurs de DO notées en dur (oracle du 10 décembre 2026, commit de DO `12159e7`,
