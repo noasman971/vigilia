@@ -10,6 +10,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
+| Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
 | Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
 
 ## Ce qu'elle ne fait pas encore
@@ -102,7 +103,10 @@ Trois règles :
   horloge. Vitest le lit tel quel.
 - **Aucune valeur en dur dans un composant** : couleurs, espacements, tailles et durées viennent de `theme/`
   ([design-system.md](../../docs/design-system.md)).
-- **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour ni la messe.
+- **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour, ni la messe, ni une prière.
+
+Une prière hors de la messe : `screens/prayers/prayer-list.ts` donne la liste, `prayer-frame.tsx` la page (colonne de la
+messe, « Retour », « Source », « Aa »), `prayer-body.tsx` le texte lu dans la base. Une clé inconnue ramène à la liste.
 
 La page de la messe a trois particularités :
 

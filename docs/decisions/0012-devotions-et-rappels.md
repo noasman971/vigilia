@@ -555,6 +555,7 @@ signale à la phase 5.
 |---|---|---|
 | D0 | Codé le 25 décembre 2026, pas relu | Le facteur de taille (`sizeRatio`) multiplie la taille choisie **avant** le plafond de 12 % de la largeur : une page courte grossit sans couper un mot long. À la place des captures : l'arbre de rendu de cinq adresses de l'app, dans trois fenêtres, est le même au caractère près avant et après (script jetable). Pas essayé à l'écran |
 | D1 | Codé le 25 décembre 2026, pas relu | Quarante-deux prières. `readPrayer` ne reçoit pas de réglages (4.1). Une section aux variantes multiples, sous condition ou qui dépend du jour est dite absente, car une dévotion n'a pas de jour. Seule exception : un morceau d'une section qui dépend du jour se lit (`sancte-michael`), et un test prouve qu'il ne porte aucune condition. Titres français à valider |
+| D2 | Codé le 25 décembre 2026, pas relu | Pas de captures : ni Metro ni émulateur sur un poste saturé. Pas essayé à l'écran. La page garde l'écran allumé, selon le réglage de la messe. Noms français des dix groupes à valider |
 | D3 | Codé le 25 décembre 2026, pas relu | Tour : la maquette laissait moins de place à la croix après le dernier grain qu'avant le premier ; ici, les deux blancs sont égaux (tour de 60,2 pas au lieu de 59,9). Sur une zone basse, les grains rapetissent au lieu de se toucher. La durée de reprise est partagée avec la messe (`isStillResumable`, `preferences/reading-position.ts`, une extraction sans changement). Noms des séries et phrases dites à valider |
 
 ## 10. Hors de la phase

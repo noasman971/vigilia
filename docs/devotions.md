@@ -5,7 +5,7 @@ le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-ra
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
 État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
-(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1). Aucun écran ne les montre encore.
+(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2).
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
@@ -33,7 +33,7 @@ cette branche ou `main` (36 661 textes, autre empreinte). Aucune prière ci-dess
 section existent, avec une seule variante, et disent ce qui est annoncé. Sauf les deux gabarits cités (section 5), elles ont
 le même texte dans la base de la phase 2 (`public-p04`). `rawOf` rend chaque prière prête entière après `parseMarkup`
 (`@vigilia/text-markup`). Un test le refait à chaque fois sur la vraie base, pour chaque prière du catalogue
-(`apps/mobile/test-content/devotions/prayers.test.ts`). **Pas testé** : leur rendu à l'écran.
+(`apps/mobile/test-content/devotions/prayers.test.ts`). **Pas testé** : leur rendu sur un téléphone.
 
 Abréviations : `CP` = `horas` `Psalterium/Common/Prayers` ; `MA` = `horas` `Psalterium/Mariaant` ; `MS` = `horas`
 `Psalterium/Special/Minor Special` ; `FD` = `horas` `Tempora/Pent01-4`. « l. 4-56 » : lignes de la section, comptées

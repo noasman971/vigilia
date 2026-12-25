@@ -132,7 +132,9 @@ avant qu'il soit prêt.
 | Lien vers une adresse inconnue | Aujourd'hui |
 | Mode avion | Rien : c'est le cas normal |
 
-## Dévotions et rappels (phase 6 : décidé, pas encore codé)
+## Dévotions et rappels (phase 6, en cours)
+
+Codé : la liste des prières et la page d'une prière. Le reste est décidé, pas encore codé.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
 maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
