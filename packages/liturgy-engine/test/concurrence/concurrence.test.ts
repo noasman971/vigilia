@@ -105,7 +105,7 @@ describe('le lendemain n’a pas d’Ires Vêpres (l. 1042-1083)', () => {
     [
       'jour d’octave qui suit un jour du sanctoral',
       WEDNESDAY,
-      feast(3, 'infra octavam'),
+      { file: 'Sancti/07-08', rank: 'Die ficta infra octavam;;Duplex;;6' },
       { file: 'Tempora/Pasc0-4', rank: 'Die V infra octavam Paschæ;;Duplex;;7' },
     ],
   ])('il en a : %s', (_name, dates, sameDay, next) => {
@@ -259,6 +259,10 @@ describe('avec un saint : quel office, et quelle mémoire (l. 1213-1440)', () =>
     expect(resolve(SATURDAY, feast(5.9), sunday(6.9)).ruleId).toBe('concurrence.sunday-or-lords-feast-next');
     expect(resolve(WEDNESDAY, feast(6), nextFeast(6.9)).ruleId).toBe('concurrence.next-day-with-memory');
     expect(resolve(WEDNESDAY, feria(6), nextFeast(6.9)).ruleId).toBe('concurrence.next-day-with-memory');
+    // Un « dimanche » du sanctoral, ou un dimanche de même rang, n'en est pas un.
+    const fromSaints = { file: 'Sancti/07-12', rank: 'Dominica ficta;;Duplex;;6.9' };
+    expect(resolve(SATURDAY, feast(6), fromSaints).ruleId).toBe('concurrence.next-day-with-memory');
+    expect(resolve(SATURDAY, feast(6), sunday(6)).ruleId).toBe('concurrence.same-day-with-memory');
   });
 
   it('Ire classe, lendemain de IIe : rien ; un samedi, il faut le rang 7', () => {

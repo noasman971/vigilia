@@ -112,6 +112,42 @@ describe('le temporal gagne', () => {
     expect(titleOf('2026-03-06', lent)).toBe(' In Commemoratione S. Ficti');
   });
 
+  it('vigile en Avent ou en Carême : à la messe seulement ; ailleurs, à Laudes', () => {
+    const vigilOn = (date: string, temporal: readonly [string, string], title = 'In Vigilia ficta') =>
+      titleOf(date, dayWith(temporal, [`Sancti/${date.slice(5)}`, `${title};;Simplex;;1.5`]));
+    const lent = ['Tempora/Quad2-5', 'Feria sexta;;Feria major;;4.9'] as const;
+    expect(vigilOn('2026-03-06', lent)).toBe('Commemoratio  ad Missam tantum: In Vigilia ficta');
+    expect(vigilOn('2026-03-06', lent, 'In Vigilia Epiphaniæ')).toBe(
+      'Commemoratio  ad Laudes tantum: In Vigilia Epiphaniæ',
+    );
+    const advent = ['Tempora/Adv2-3', 'Feria quarta;;Feria major;;2.1'] as const;
+    expect(vigilOn('2026-12-09', advent)).toBe('Commemoratio  ad Missam tantum: In Vigilia ficta');
+    // Mercredi et jeudi des Cendres (18 et 19 février 2026) : la limite commence le jeudi.
+    const ashWeek = (day: number) => [`Tempora/Quadp3-${day}`, 'Feria;;Feria major;;4.9'] as const;
+    expect(vigilOn('2026-02-18', ashWeek(3))).toBe('Commemoratio  ad Laudes tantum: In Vigilia ficta');
+    expect(vigilOn('2026-02-19', ashWeek(4))).toBe('Commemoratio  ad Missam tantum: In Vigilia ficta');
+    const ember = ['Tempora/Pent16-3', 'Feria Quattuor Temporum Septembris;;Feria major;;4.9'] as const;
+    expect(vigilOn('2026-09-16', ember)).toBe('Commemoratio  ad Missam tantum: In Vigilia ficta');
+  });
+
+  it('un jour de janvier n’est pas annoncé', () => {
+    expect(onSunday('5.6', 'Die ficta Januarii;;Duplex;;5')).toBe('');
+  });
+
+  it('rang inférieur à 2 sous un rang 5, hors des saints : une limite vide, avec son espace', () => {
+    const headers = [
+      ...officeHeaders('Tempora/Pent06-3', 'Feria quarta;;Feria major;;5'),
+      ...officeHeaders('Commune/C4', 'S. Ficti;;Simplex;;1.5'),
+    ];
+    const first = { headers, fixedEntries: [{ monthDay: '07-08', file: 'Commune/C4' }] };
+    expect(titleOf('2026-07-08', first)).toBe('Commemoratio : S. Ficti');
+    const second = {
+      headers: [...headers, ...officeHeaders('Sancti/07-08', 'S. Alterius;;Simplex;;0')],
+      fixedEntries: ['Sancti/07-08', 'Commune/C4'].map((file) => ({ monthDay: '07-08', file })),
+    };
+    expect(titleOf('2026-07-08', second)).toBe('Commemoratio : S. Ficti');
+  });
+
   it('second du calendrier, sans premier : son titre, avec sa limite', () => {
     const base = dayWith(['Tempora/Quad2-5', 'Feria sexta;;Feria major;;4.9']);
     const alone = {

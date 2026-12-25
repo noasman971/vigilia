@@ -220,7 +220,8 @@ describe('modèle par classes (ADR 0010, 4.2)', () => {
   });
 
   test('un an de chaque type', { timeout: 300_000 }, () => {
-    // Hors de 2020-2050, DO s'écarte encore des classes, toujours parce qu'il compare des nombres. À soumettre.
+    // Hors de 2020-2050, DO s'écarte encore des classes, toujours parce qu'il compare des nombres. À soumettre. Relevé
+    // dans DO même, année par année, le 25 décembre 2026 (docs/office.md, 3.5).
     expect(listClassExceptions(listYearTypes()).exceptions).toEqual([
       '2038-07-01 Sancti/07-01 / Tempora/Pent02-5 : 1, rien',
       // Fête de IIe classe avant une fête de Ire classe : le tableau dit « rien du jour », DO en fait mémoire.

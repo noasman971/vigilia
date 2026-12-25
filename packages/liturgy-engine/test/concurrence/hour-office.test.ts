@@ -70,6 +70,24 @@ describe('de Matines à None : l’office du jour', () => {
     expect(other.ruleLines.commune).not.toBeNull();
   });
 
+  it('« Tempora none » ôte aussi l’Écriture ; une férie : titre avec la tabulation de DO', () => {
+    const headers = [...WEEK, ...officeHeaders('Sancti/07-08', 'S. Ficti;;Duplex;;3', 'Tempora none')];
+    const office = computeTestHour('2026-07-08', 'matins', { ...input, headers });
+    expect([office.scriptureFile, office.ruleLines.scripture]).toEqual([null, null]);
+    const feria = computeTestHour('2026-07-08', 'matins', { headers: WEEK });
+    expect(feria.title).toBe(`Feria quarta${String.fromCharCode(9)}Feria`);
+  });
+
+  it('Écriture à Matines, même sous une mémoire annoncée', () => {
+    const headers = [
+      ...officeHeaders('Tempora/Pent06-3', 'Feria quarta;;Feria major;;2.1'),
+      ...officeHeaders('Sancti/07-08', 'S. Ficti;;Duplex;;5'),
+    ];
+    const scriptureAt = (hour: 'matins' | 'terce') =>
+      computeTestHour('2026-07-08', hour, { ...input, headers }).scriptureFile;
+    expect([scriptureAt('matins'), scriptureAt('terce')]).toEqual(['Tempora/Pent06-3', null]);
+  });
+
   it('aucune étape de la concurrence ; l’office de Laudes est celui du calendrier', () => {
     const office = computeTestHour('2026-07-08', 'lauds', input);
     expect(listOfficeRules(office)).toEqual(['occurrence.saint-above-temporal', 'color.saints-not-martyrs']);
@@ -245,6 +263,17 @@ describe('restrictions du soir', () => {
     ]);
   });
 
+  it('l’office des défunts, hors de novembre : gardé, même un samedi', () => {
+    const july = {
+      headers: [
+        ...officeHeaders('Sancti/07-11', 'Omnium Fidelium Defunctorum;;Duplex;;6'),
+        ...officeHeaders('Tempora/Pent06-6', 'Sabbato;;Feria;;1'),
+      ],
+      fixedEntries: saintsOf('Sancti/07-11'),
+    };
+    expect(restrictionsOf('2026-07-11', july)).toEqual([]);
+  });
+
   const allSouls = {
     headers: [
       ...officeHeaders('Sancti/11-01', 'Omnium Sanctorum ficta;;Duplex I classis;;6'),
@@ -418,7 +447,8 @@ describe('préséance, avec le jour civil', () => {
       scriptureFile: 'Tempora/Pent06-6',
       laudsScheme: 1,
     });
-    expect(office.ruleLines.office.text).toContain('Regula sabbati');
+    expect(office.ruleLines.office.text).toBe('Regula sabbati\nex C10');
+    expect(office.ruleLines.exCommune).toBe(office.ruleLines.commune);
     expect(office.ruleLines.scripture?.text).toBe('Regula temporis');
     // La veille au soir, l'office de la Vierge n'a pas de premières Vêpres.
     const friday = { headers: [...input.headers, ...officeHeaders('Tempora/Pent06-5', 'Feria;;Feria;;1')] };

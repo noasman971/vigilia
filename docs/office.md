@@ -231,6 +231,10 @@ Une année de chaque type (Pâques, bissextile ou non ; 69 types) montre d'autre
 - **deux fêtes de Ire classe** : 1er mai 2391 (S. Joseph artisan, puis l'Ascension) et 1er juillet 3784. DO dit la seconde ;
   CR n. 105 dit la première. Même question que le 1er juillet 2038.
 
+Le moteur suit DO ces soirs-là aussi [exécuté, le 25 décembre 2026, par un script jetable : l'état de DO à chaque
+Vêpres de 45 années prises hors de 2020-2050, une pour chaque type qui y manque, 16 451 soirs ; seul `monthWeek`
+diffère, 481 soirs].
+
 ## 4. Psalmodie
 
 ### 4.1 Petites heures et Complies
