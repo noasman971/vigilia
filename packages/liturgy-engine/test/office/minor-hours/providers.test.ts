@@ -94,6 +94,42 @@ describe('table des petites heures', () => {
     ]);
   });
 
+  test('Prime : ses propres psaumes et leur antienne', () => {
+    const context = createTestMinorHour({ hour: 'prime' });
+    expect(readSection(MINOR_HOURS_PROVIDERS.prime.Psalmi(context))).toEqual([
+      [
+        'psalmody',
+        'Ant. Antiphona Prima 2 * ficta.',
+        '&psalm(-21)\n',
+        '&psalm(22)',
+        'Ant. Antiphona Prima 2 ficta.',
+      ],
+    ]);
+  });
+
+  test('chaque petite heure lit son hymne et son capitule', () => {
+    const texts = ['Tertia', 'Sexta', 'Nona'].flatMap((name) => [
+      [`Hymnus ${name}`, `Hymnus ${name} ficta.`],
+      [`Feria ${name}`, `!Fict 1:1\nCapitulum ${name}.`],
+    ]);
+    const headers = officeSections(
+      'Psalterium/Special/Minor Special',
+      Object.fromEntries(texts) as Record<string, string>,
+    );
+    const read = (['terce', 'sext', 'none'] as const).map((hour) => {
+      const context = createTestMinorHour({ hour, headers, day: { title: 'Feria ficta' } });
+      const table = MINOR_HOURS_PROVIDERS[hour];
+      return [table.Hymnus, table['Capitulum Responsorium Versus']].map(
+        (provide) => readSection(provide(context))[0]?.[1],
+      );
+    });
+    expect(read).toEqual([
+      ['v. Hymnus Tertia ficta.', '!Fict 1:1\nv. Capitulum Tertia.\n$Deo gratias'],
+      ['v. Hymnus Sexta ficta.', '!Fict 1:1\nv. Capitulum Sexta.\n$Deo gratias'],
+      ['v. Hymnus Nona ficta.', '!Fict 1:1\nv. Capitulum Nona.\n$Deo gratias'],
+    ]);
+  });
+
   test('psautier absent : la partie dit son absence', () => {
     const context = createTestMinorHour({ psalter: [] });
     expect(readSection(MINOR_HOURS_PROVIDERS.terce.Psalmi(context))).toEqual([['psalmody', '<Tertia>']]);

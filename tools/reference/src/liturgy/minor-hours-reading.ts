@@ -3,33 +3,33 @@
  * Clés : `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson` et `finalAntiphon` de Tierce, Sexte,
  * None et Complies ; `hymn` et `psalmody` de Prime.
  *
+ * Les parties d'un gabarit sont lues par les tables du moteur (`MINOR_HOURS_PROVIDERS`, `COMPLINE_PROVIDERS`), celles que
+ * lit `composeHour` : un mauvais branchement se voit. Seules la leçon brève et le texte de l'antienne de la Sainte Vierge,
+ * que la table appelle par son nom, sont lus par leur fonction.
+ *
  * Ce que le répartiteur décide avant d'appeler une partie est refait ici, en trois lignes : une heure écrite en entier
  * (« Special ») n'appelle rien ; la [Rule] omet une partie, ou remplace le capitule par un verset. Quand `composeHour`
  * assemble ces heures, lire ses parties, et garder cette lecture pour ses seuls textes.
  */
-import {
-  readComplineChapter,
-  readComplineLesson,
-  readComplineResponsory,
-  selectComplineCanticle,
-} from '../../../../packages/liturgy-engine/src/office/compline/compline-texts.ts';
+import { readComplineLesson } from '../../../../packages/liturgy-engine/src/office/compline/compline-texts.ts';
 import { readMarianAntiphon } from '../../../../packages/liturgy-engine/src/office/compline/marian-antiphon.ts';
+import { COMPLINE_PROVIDERS } from '../../../../packages/liturgy-engine/src/office/compline/providers.ts';
 import type {
   MinorHourContext,
   PsalterHour,
 } from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-context.ts';
-import { selectMinorHourPsalmody } from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-psalmody.ts';
 import {
-  readMinorHourChapter,
-  readMinorHourHymn,
-  readMinorHourResponsory,
-  type ResponsoryAndVersicle,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-texts.ts';
+  MINOR_HOURS_PROVIDERS,
+  type MinorHourProvider,
+} from '../../../../packages/liturgy-engine/src/office/minor-hours/providers.ts';
+import type { ScriptItem } from '../../../../packages/liturgy-engine/src/office/minor-hours/script-parts.ts';
 import {
-  buildPsalmodyScript,
-  type ScriptItem,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/script-parts.ts';
-import { omitsSection, readOfficeText, type HourAbsence, type OfficeText } from '@vigilia/liturgy-engine';
+  omitsSection,
+  readOfficeText,
+  type HourAbsence,
+  type HourPartKey,
+  type OfficeText,
+} from '@vigilia/liturgy-engine';
 import type { HourTextPart } from './hours-line.ts';
 
 /** Clés de `content` que ce lot rend. */
@@ -68,13 +68,25 @@ const describeText = (found: OfficeText | HourAbsence): string =>
 const describeItems = (items: readonly ScriptItem[]): string =>
   items.map((item) => (item.kind === 'absence' ? describeAbsence(item) : item.text.trimEnd())).join('\n');
 
-const describeResponsory = ({ responsory, versicle }: ResponsoryAndVersicle): string =>
-  [...(responsory === null ? [] : [describeText(responsory), '_']), describeText(versicle)].join('\n');
+/** Fournisseurs d'une heure, tels que `composeHour` les lit. */
+const PROVIDERS = { ...MINOR_HOURS_PROVIDERS, ...COMPLINE_PROVIDERS };
 
-function describePsalmody(context: MinorHourContext, hour: PsalterHour): string {
-  const assignment = selectMinorHourPsalmody(context, hour);
-  return describeItems('kind' in assignment ? [assignment] : buildPsalmodyScript(assignment));
+/**
+ * Texte de quelques parties que rend un fournisseur, dans leur ordre. Il en faut au moins une : une partie qui manque
+ * ne passe pas pour une partie qui ne se dit pas.
+ */
+function readParts(
+  context: MinorHourContext,
+  provide: MinorHourProvider,
+  keys: readonly HourPartKey[],
+): string {
+  const parts = provide(context).parts.filter(({ key }) => keys.includes(key));
+  if (parts.length === 0) throw new Error(`Partie absente de la table : ${keys.join(', ')}.`);
+  return parts.map(({ blocks }) => blocks.map(({ items }) => describeItems(items)).join('\n')).join('\n');
 }
+
+/** Ligne « _ » qui sépare le capitule du répons : le script la met en tête du répons, l'oracle ne la garde pas. */
+const LEADING_SEPARATOR = /^_\n/u;
 
 /** Capitule et répons, ou rien si un verset les remplace ou si la règle les omet. */
 function readChapterParts(
@@ -84,27 +96,23 @@ function readChapterParts(
   const { office: rule } = context.rules;
   const isReplaced = rule.chapterReplacement === 'all-hours';
   if (isReplaced || omitsSection(rule, 'Capitulum', hour)) return { chapter: null, shortResponsory: null };
-  if (hour === 'compline')
-    return {
-      chapter: describeText(readComplineChapter(context)),
-      shortResponsory: describeResponsory(readComplineResponsory(context)),
-    };
+  const provide = PROVIDERS[hour]['Capitulum Responsorium Versus'];
   return {
-    chapter: describeText(readMinorHourChapter(context, hour)),
-    shortResponsory: describeResponsory(readMinorHourResponsory(context, hour)),
+    chapter: readParts(context, provide, ['chapter']),
+    shortResponsory: readParts(context, provide, ['short-responsory', 'versicle']).replace(
+      LEADING_SEPARATOR,
+      '',
+    ),
   };
 }
 
-function readComplineParts(
+const readComplineParts = (
   context: MinorHourContext,
-): Pick<MinorHourContent, 'canticle' | 'shortLesson' | 'finalAntiphon'> {
-  const canticle = selectComplineCanticle(context);
-  return {
-    canticle: describeItems(buildPsalmodyScript(canticle, canticle.closingAntiphon)),
-    shortLesson: describeText(readComplineLesson(context)),
-    finalAntiphon: describeText(readMarianAntiphon(context)),
-  };
-}
+): Pick<MinorHourContent, 'canticle' | 'shortLesson' | 'finalAntiphon'> => ({
+  canticle: readParts(context, PROVIDERS.compline['Canticum: Nunc dimittis'], ['gospel-canticle']),
+  shortLesson: describeText(readComplineLesson(context)),
+  finalAntiphon: describeText(readMarianAntiphon(context)),
+});
 
 /** Section du gagnant qui remplace l'heure entière (`sp` l. 37-38) : « Special Completorium ». */
 const SPECIAL_SECTIONS: Readonly<Record<PsalterHour, string>> = {
@@ -125,8 +133,8 @@ export function readMinorHourContent(context: MinorHourContext, hour: PsalterHou
   const { office: rule } = context.rules;
   return {
     ...NOTHING,
-    hymn: omitsSection(rule, 'Hymnus', hour) ? null : describeText(readMinorHourHymn(context, hour)),
-    psalmody: describePsalmody(context, hour),
+    hymn: omitsSection(rule, 'Hymnus', hour) ? null : readParts(context, PROVIDERS[hour].Hymnus, ['hymn']),
+    psalmody: readParts(context, PROVIDERS[hour].Psalmi, ['psalmody']),
     ...(hour === 'prime' ? {} : readChapterParts(context, hour)),
     ...(hour === 'compline' ? readComplineParts(context) : {}),
   };
