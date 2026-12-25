@@ -149,11 +149,7 @@ describe('heures écrites en entier', () => {
     for (const hour of listWhole()) {
       const context = createOracleHourContext(hour, base);
       const missing = composeHour(context).parts.filter(({ isAssembled }) => !isAssembled);
-      // Prime du 2 novembre dit le martyrologe : le lot L14 l'apporte.
-      const isPrimeOfTheDead = describeHour(hour) === '2026-11-02 Prima';
-      expect(missing.map(({ key }) => key).filter((key) => key !== 'martyrology')).toEqual([]);
-      if (!isPrimeOfTheDead) expect(missing).toEqual([]);
-      if (missing.length > 0) continue;
+      expect(missing, describeHour(hour)).toEqual([]);
       const { reference, engine } = compareHourText(hour, createOracleHourContext(hour, base));
       expect(engine, describeHour(hour)).toBe(reference);
     }

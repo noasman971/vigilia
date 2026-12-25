@@ -1,5 +1,6 @@
 // Petites heures et Complies face à Divinum Officium (npm run test:oracle ; phase 5, lot L9) : hymne, psaumes et
-// antiennes, capitule, répons bref et verset, leçon brève et cantique de Complies, antienne de la Sainte Vierge.
+// antiennes, capitule, répons bref et verset, leçon brève et cantique de Complies, antienne de la Sainte Vierge. Ce que
+// Prime a en propre (lot L14) est comparé ici aussi, et jugé dans `office-prime.test.ts`.
 //
 // Les jours où une règle change quelque chose : Chandeleur, Semaine sainte et octave de Pâques, Ascension, Pentecôte et
 // Trinité, antiennes du 17 au 23 décembre, Noël, 2 novembre ; et, hors de 2020-2050 ou presque, la fête du Seigneur un
@@ -79,8 +80,10 @@ describe('petites heures et Complies égales à Divinum Officium', () => {
     expect(compared.length).toBeGreaterThan(900);
   });
 
-  test('lignes vides : au répons bref du temps pascal seulement', () => {
-    const parts = comparisons.filter(({ status }) => status === 'blank-lines').map(({ part }) => part);
+  test('lignes vides, hors de Prime : au répons bref du temps pascal seulement', () => {
+    const parts = comparisons
+      .filter(({ hour, status }) => hour !== 'prime' && status === 'blank-lines')
+      .map(({ part }) => part);
     expect(new Set(parts)).toEqual(new Set(['shortResponsory']));
   });
 

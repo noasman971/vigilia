@@ -45,7 +45,7 @@ export const PRIME_RULES = {
   'prime.proper-verse': {
     summary: 'Répons bref de Prime : le verset propre de l’office.',
     citations: cr('244'),
-    doSource: [lines('l. 91-100')],
+    doSource: [lines('l. 92')],
     isDoOnly: false,
     decisionIds: [],
   },
@@ -80,7 +80,7 @@ export const PRIME_RULES = {
   'prime.martyrology-moon': {
     summary: 'Martyrologe : le jour de la lune et l’année du lendemain suivent sa date.',
     citations: [],
-    doSource: [lines('l. 167-187, 701-788, 799-817')],
+    doSource: [lines('l. 167-187, 701-730, 738-744, 746-788, 799-817')],
     isDoOnly: true,
     decisionIds: [],
   },
