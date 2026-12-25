@@ -330,7 +330,7 @@ describe('modèle par classes (ADR 0010, 4.2)', () => {
 });
 
 /** Ce que dit la phrase de chaque règle : côté de l'office, et mémoire de l'autre. */
-const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, hasMemory: boolean]>> = {
+const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, isAnnounced: boolean]>> = {
   'no-first-vespers': [3, false],
   'temporal-next-day': [1, false],
   'first-class-feast-before-sunday': [3, true],
@@ -399,6 +399,25 @@ function listNamedWithoutRank({ date, explanation }: HourOffice): string[] {
     .filter((file) => (readOfficeHeaders(data, 'horas', file, conditions)?.rank ?? null) === null);
 }
 
+/** Offices dont une étape dit que la mémoire, annoncée par la règle qui choisit, ne se dit pas. */
+function listLostMemories({ explanation }: HourOffice): string[] {
+  const rules = /^concurrence\.(?:announced-memory-not-said|no-memory-under-highest-rank)$/;
+  return explanation.steps
+    .filter(({ ruleId }) => rules.test(ruleId))
+    .map(({ ruleId, parameters }) => `${ruleId.replace('concurrence.', '')} ${String(parameters.file)}`);
+}
+
+/**
+ * Vrai si l'explication se trompe sur la mémoire de l'autre office : annoncée par la règle qui choisit, elle se dit, ou
+ * une étape, une seule, dit qu'elle ne se dit pas ; non annoncée, ni l'une ni l'autre.
+ */
+function contradictsAnnouncedMemory(office: HourOffice, isAnnounced: boolean): boolean {
+  const said = office.commemorations.filter(({ origin }) => origin === 'concurrent').map(({ file }) => file);
+  const lost = listLostMemories(office).map((line) => line.split(' ')[1]);
+  if (office.concurrent === null) return isAnnounced || said.length + lost.length > 0;
+  return !isAnnounced || !isDeepStrictEqual([...said, ...lost], [office.concurrent.file]);
+}
+
 /** Vrai si une phrase des mémoires contredit celles que l'heure dit (lot L7). */
 function contradictsMemories({ commemorations, explanation }: HourOffice): boolean {
   const said = commemorations.map(({ id }) => id).join(', ');
@@ -406,15 +425,16 @@ function contradictsMemories({ commemorations, explanation }: HourOffice): boole
   if (listed.map(({ parameters }) => parameters.list).join() !== said) return true;
   return explanation.steps.some(
     ({ ruleId, parameters }) =>
-      /^concurrence\.(?:day-memory-without|september-ember-without|no-memory-under)/.test(ruleId) &&
-      commemorations.some(({ file, origin }) => file === parameters.file && origin !== 'embedded'),
+      /^concurrence\.(?:day-memory-without|september-ember-without|no-memory-under|announced-memory-not)/.test(
+        ruleId,
+      ) && commemorations.some(({ file, origin }) => file === parameters.file && origin !== 'embedded'),
   );
 }
 
 /** Vrai si une phrase de l'explication contredit l'office : règle qui choisit, mémoires, office dit sans Vêpres. */
 function contradictsPhrase(office: HourOffice): boolean {
-  const [side, hasMemory] = PHRASES[choiceOf(office)] ?? [null, null];
-  if (office.side !== side || (office.concurrent !== null) !== hasMemory) return true;
+  const [side, isAnnounced] = PHRASES[choiceOf(office)] ?? [null, false];
+  if (office.side !== side || contradictsAnnouncedMemory(office, isAnnounced)) return true;
   if (misnamesTemporal(office) || contradictsMemories(office)) return true;
   return office.explanation.steps.some(
     ({ ruleId, parameters }) =>
@@ -431,6 +451,7 @@ describe('chaque type d’année', () => {
     const withoutOffice: string[] = [];
     const contradictions: string[] = [];
     const rare: string[] = [];
+    const lostMemories: string[] = [];
     const withoutRank: string[] = [];
     for (const year of listYearTypes()) {
       let today = classifyDay({ year, month: 1, day: 1 });
@@ -448,6 +469,7 @@ describe('chaque type d’année', () => {
         evenings[choice] = (evenings[choice] ?? 0) + 1;
         if (/precious-blood/.test(choice)) rare.push(`${formatCivilDate(date)} ${choice}`);
         if (contradictsPhrase(office)) contradictions.push(`${formatCivilDate(date)} ${choice}`);
+        lostMemories.push(...listLostMemories(office).map((line) => `${formatCivilDate(date)} ${line}`));
         // Le dimanche du lendemain ôte le temporal du jour : il doit avoir ses premières Vêpres.
         if (choice !== 'no-first-vespers' || office.origin !== 'temporal') continue;
         const decisions = { settings: FIDELITY, recorder: createExplanationRecorder() };
@@ -465,6 +487,25 @@ describe('chaque type d’année', () => {
     expect(rare).toEqual([
       '2079-06-30 sacred-heart-before-precious-blood',
       '2152-06-30 sacred-heart-before-precious-blood',
+    ]);
+    // Annoncées, puis perdues sous le rang le plus haut (`or` l. 259) : Ires Vêpres d'un côté, IIes Vêpres de l'autre.
+    // Relevé : DO nomme l'autre office en tête de ces Vêpres, et n'en compose pas la mémoire.
+    expect(lostMemories.sort()).toEqual([
+      '1940-05-01 announced-memory-not-said Sancti/05-01r',
+      '2038-06-24 no-memory-under-highest-rank Sancti/06-24',
+      '2051-05-31 announced-memory-not-said Sancti/05-31',
+      '2056-05-31 announced-memory-not-said Sancti/05-31',
+      '2067-05-11 announced-memory-not-said Sancti/05-11r',
+      '2079-05-31 announced-memory-not-said Sancti/05-31',
+      '2095-06-23 no-memory-under-highest-rank Sancti/06-24',
+      '2140-05-11 announced-memory-not-said Sancti/05-11r',
+      '2152-05-31 announced-memory-not-said Sancti/05-31',
+      '2160-05-01 no-memory-under-highest-rank Sancti/05-01r',
+      '2285-04-30 no-memory-under-highest-rank Sancti/05-01r',
+      '2391-05-01 announced-memory-not-said Sancti/05-01r',
+      '2600-05-01 no-memory-under-highest-rank Sancti/05-01r',
+      '2972-04-30 no-memory-under-highest-rank Sancti/05-01r',
+      '3784-06-24 no-memory-under-highest-rank Sancti/06-24',
     ]);
     expect(evenings).toEqual({
       'christmas-before-sunday': 10,

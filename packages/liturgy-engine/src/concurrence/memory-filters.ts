@@ -57,10 +57,10 @@ const isSeptemberEmberDay = (temporal: OccurrenceSide): boolean =>
 
 /**
  * Quatre-Temps de septembre empêchés, un mercredi ou un vendredi : ont-ils leur mémoire aux Vêpres
- * (`septemberEmberUnderMatthew`) ? DO : non. Le samedi n'est pas une question : son office finit après None (CR n. 27).
+ * (`septemberEmberUnderMatthew`) ? DO : non. Le samedi n'arrive pas ici : son office finit après None (CR n. 27), et la
+ * concurrence a déjà vidé le temporal du jour (`prepareSameDay`).
  */
 function isSeptemberEmberMemoryKept(file: FileId, { dayInput }: EveningMemories): boolean {
-  if (dayInput.dayOfWeek === 6) return false;
   const { decisions } = dayInput;
   const { value: isKept, decision } = decideWithTrace<'septemberEmberUnderMatthew', boolean>(
     'septemberEmberUnderMatthew',
@@ -84,21 +84,28 @@ function hasNoVespersWhenSuperseded({ said, temporal }: EveningMemories): boolea
   return isLow || /Rogatio/i.test(readSideTitle(temporal));
 }
 
-/** Vrai si une mémoire du temporal du jour est écartée d'emblée (l. 1484-1487, 1519-1527). */
-function isTemporalMemoryRefused(file: FileId, memories: EveningMemories): boolean {
-  if (!/tempora/i.test(file)) return false;
-  if (isSeptemberEmberDay(memories.temporal)) return !isSeptemberEmberMemoryKept(file, memories);
-  return hasNoVespersWhenSuperseded(memories);
-}
-
-/** Vrai si une mémoire du jour est gardée (l. 1482-1504, 1516-1545). */
-function isDayMemoryKept(file: FileId, memories: EveningMemories): boolean {
-  if (isTemporalMemoryRefused(file, memories)) return false;
+/** Vrai si l'office empêché a ces Vêpres, et passe le seuil (l. 1488-1504, 1528-1545). */
+function hasMemoryAtVespers(file: FileId, memories: EveningMemories): boolean {
   const office = readOfficeString(file, memories.dayInput);
   if (office === null || matchesRule(office.rule, /No secunda vespera/i)) return false;
   const rank = office.rank?.rank ?? 0;
   if (memories.said === 'next' && /De VII di|Die VII infra/i.test(office.rank?.title ?? '')) return false;
   return rank >= computeDayLimit(memories) || PRIVILEGED_RANKS.includes(rank);
+}
+
+/**
+ * Vrai si une mémoire du jour est gardée (l. 1482-1504, 1516-1545). Un office écarté est noté une seule fois : les
+ * Quatre-Temps de septembre par leur question, tout autre par la règle commune.
+ */
+function isDayMemoryKept(file: FileId, memories: EveningMemories): boolean {
+  const isTemporal = /tempora/i.test(file);
+  const isEmber = isTemporal && isSeptemberEmberDay(memories.temporal);
+  if (isEmber && !isSeptemberEmberMemoryKept(file, memories)) return false;
+  const isRefused = isTemporal && !isEmber && hasNoVespersWhenSuperseded(memories);
+  const isKept = !isRefused && hasMemoryAtVespers(file, memories);
+  const { recorder } = memories.dayInput.decisions;
+  if (!isKept) recordStep(recorder, 'concurrence.day-memory-without-vespers', { file });
+  return isKept;
 }
 
 /** Seuil des mémoires du lendemain, à ses Ires Vêpres (l. 1548-1553). */
@@ -123,16 +130,13 @@ function isNextDayMemoryKept(file: FileId, memories: EveningMemories): boolean {
 }
 
 /**
- * Mémoires des deux jours que les Vêpres peuvent garder, dans l'ordre. Un office écarté est noté : il n'a pas ces
- * Vêpres.
+ * Mémoires des deux jours que les Vêpres peuvent garder, dans l'ordre. Un office du jour écarté est noté : il n'a pas
+ * ces Vêpres.
  * @param memories Office dit, et mémoires avant les filtres.
  */
 export function filterEveningMemories(memories: EveningMemories): FilteredMemories {
-  const dayMemories = memories.dayMemories.filter((file) => isDayMemoryKept(file, memories));
-  const nextDayMemories = memories.nextDayMemories.filter((file) => isNextDayMemoryKept(file, memories));
-  const { recorder } = memories.dayInput.decisions;
-  for (const file of memories.dayMemories.filter((item) => !dayMemories.includes(item))) {
-    recordStep(recorder, 'concurrence.day-memory-without-vespers', { file });
-  }
-  return { dayMemories, nextDayMemories };
+  return {
+    dayMemories: memories.dayMemories.filter((file) => isDayMemoryKept(file, memories)),
+    nextDayMemories: memories.nextDayMemories.filter((file) => isNextDayMemoryKept(file, memories)),
+  };
 }

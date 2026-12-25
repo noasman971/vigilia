@@ -187,12 +187,16 @@ DO compare des **nombres** de rang, pas des classes. Le moteur porte ses nombres
    - du **jour** : pas une férie de rang inférieur à 2 (sauf 1,15), ni les Rogations, ni les Quatre-Temps de septembre
      (question `septemberEmberUnderMatthew`) ; pas un office sans IIes Vêpres ; pas un office sous le seuil, sauf un rang
      de férie privilégiée ou de dimanche (1,15, 2,1, 2,99, 3,9). Seuil : 2, ou 4,2 sous un office de rang 6, ou 2,1 et
-     2,99 sous un office de rang 5 (IIes et Ires Vêpres). Étape `day-memory-without-vespers` : 1 188 soirs ;
+     2,99 sous un office de rang 5 (IIes et Ires Vêpres). Étape `day-memory-without-vespers` : 1 179 soirs. Les
+     Quatre-Temps de septembre ont la leur, celle de leur question, 9 soirs : le Code leur donne une mémoire
+     privilégiée (n. 108d), la phrase commune ne vaut pas pour eux ;
    - du **lendemain** : un dimanche seulement, aux Ires Vêpres.
 7. Mémoires dites (`or` l. 248-601 ; `src/commemorations/vespers-commemorations.ts`) : celles qu'inclut l'office dit ;
    l'autre office de la concurrence, clé 1000 ; les offices empêchés que les filtres laissent. Tri par la clé, en chaînes.
    Une seule un jour de IIe classe ou plus ; aucune un jour du rang le plus haut (7). Étape `vespers-memories`, 642 soirs,
-   avec l'ordre retenu.
+   avec l'ordre retenu. L'étape 5 peut annoncer la mémoire de l'autre office, et DO ne pas la dire : une étape le note.
+   Aux IIes Vêpres d'un jour de rang 7, c'est `no-memory-under-highest-rank` (24 juin 2038, une question) ; dans tout
+   autre cas, `announced-memory-not-said` (aucun soir de 2020-2050 ; 31 mai 2051).
 
 L'ordre compte : C1 avant C3, C2 avant C3, C3 avant C5. Soirs : 2020-2050, politique de fidélité, 11 323 en tout.
 
@@ -242,7 +246,8 @@ Explication du soir, dans l'ordre : semaine omise en octobre ou en novembre, s'i
 du lendemain ; `same-day` et celles du jour ; la règle qui choisit, avec les deux offices ; puis la semaine du mois et
 les mémoires. Les décisions sont celles des deux jours. Chaque phrase est confrontée aux classes des deux jours et aux
 mémoires dites, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est
-dit que si le lendemain n'en a pas, et aucune étape ne nomme un office sans [Rank].
+dit que si le lendemain n'en a pas ; aucune étape ne nomme un office sans [Rank] ; une mémoire annoncée est dite, ou une
+étape dit qu'elle ne l'est pas (15 soirs, dont un en 2020-2050).
 
 ### 3.5 Le tableau par classes, en test
 
@@ -850,7 +855,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Infra octavam Epiphaniæ Domini` | après le dimanche, vaut `Oratio Dominica` ; clé de la mémoire de l'office concurrent | `or` 49, 386 |
 | `Sub unica conc` | mémoire jointe sous une seule conclusion | `or` 220 |
 | `Omit … Commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison. Il faut un autre mot entre les deux (`or`). Dans la règle du temporal, à l'occurrence : aucune mémoire du sanctoral, sans qu'il faille un autre mot (`hc`, porté dans `src/precedence/`) | `or` 248 ; `hc` 686, 724 |
-| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, **pas porté**, lot L7) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
+| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, porté dans `src/concurrence/`) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
 | `nocomm1960` | la mémoire écrite dans le fichier qui porte ce mot ne se dit pas, qu'il gagne ou soit commémoré (1er juin) | `or` 273, 400, 511 |
 | `No Sunday commemoratio` | pas de mémoire du dimanche | `hc` 1799 |
 | `Tempora none`, `Festum Domini`, `No prima vespera`, `No secunda Vespera` | occurrence et concurrence : lus par `src/precedence/` et `src/concurrence/`, pas par `OfficeRule` | `hc` 1790, 1241-1342, 1044, 1143 |

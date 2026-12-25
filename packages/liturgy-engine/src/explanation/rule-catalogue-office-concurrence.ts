@@ -231,9 +231,12 @@ export const CONCURRENCE_RULES = {
     isDoOnly: false,
     decisionIds: ['septemberEmberUnderMatthew'],
   },
+  // Mémoire ordinaire (fin du n. 108). Où elle se dit : n. 109, absent de la traduction de l'aide de DO, donc ni lu ni
+  // cité. Les n. 111a et 111b n'en sont pas la raison : hors d'un jour de Ire classe ou d'un dimanche de IIe, les n. 111c
+  // et 111d admettraient cette mémoire.
   'concurrence.day-memory-without-vespers': {
     summary: 'Pas de mémoire aux Vêpres : {file}.',
-    citations: cr('108', '111a', '111b'),
+    citations: cr('108'),
     doSource: hc('l. 1473-1545'),
     isDoOnly: false,
     decisionIds: [],
@@ -244,6 +247,13 @@ export const CONCURRENCE_RULES = {
     doSource: [{ file: 'or', lines: 'l. 259' }],
     isDoOnly: true,
     decisionIds: ['concurrentUnderHighestRank'],
+  },
+  'concurrence.announced-memory-not-said': {
+    summary: 'Mémoire de l’autre office ({file}) annoncée, mais non dite aux Vêpres.',
+    citations: [],
+    doSource: [{ file: 'or', lines: 'l. 248, 259, 353-396, 661-677' }],
+    isDoOnly: true,
+    decisionIds: [],
   },
   'concurrence.omitted-month-week': {
     summary: 'Octobre ou novembre, une semaine du mois étant omise : semaine {week}.',

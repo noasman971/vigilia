@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { commemoratedHeaders } from '../support/commemorations.ts';
 import { describeHourDecision, NOT_CONSULTED } from '../support/hour-decisions.ts';
-import { computeTestHour, saintsOf } from '../support/hour-office.ts';
+import { computeTestHour, listOfficeRules, saintsOf } from '../support/hour-office.ts';
 import { officeHeaders } from '../support/liturgical-day.ts';
 
 // Mercredi 21 septembre 2022 : S. Matthieu, sur le mercredi des Quatre-Temps.
@@ -32,6 +32,8 @@ describe('septemberEmberUnderMatthew', () => {
       traces: [{ option: 'do', outcomes: OUTCOMES, optionsDisagree: true }],
       rules: ['concurrence.september-ember-without-memory'],
     });
+    // La règle commune cite le Code (n. 108, mémoires ordinaires) : elle trancherait la question. Elle n'est pas notée.
+    expect(listOfficeRules(office)).not.toContain('concurrence.day-memory-without-vespers');
   });
 
   it('laudes-and-vespers : la mémoire de la férie', () => {
@@ -56,7 +58,7 @@ describe('septemberEmberUnderMatthew', () => {
   });
 
   it('non consultée : un samedi (l’office de la férie finit après None), ou une férie ordinaire', () => {
-    // 21 septembre 2024 : samedi des Quatre-Temps.
+    // 21 septembre 2024 : samedi des Quatre-Temps. La concurrence a déjà ôté le temporal du jour, devant le dimanche.
     const saturday = computeTestHour('2024-09-21', 'vespers', {
       headers: [
         ...commemoratedHeaders('Tempora/Pent17-6', RANK, undefined, 'Ant 3'),

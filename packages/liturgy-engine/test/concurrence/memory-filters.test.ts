@@ -11,7 +11,10 @@ import { createDecisionContext, createTestCalendarData, type TestHeader } from '
 import { officeHeaders } from '../support/liturgical-day.ts';
 import { createTestSide } from '../support/office-view.ts';
 
-type Given = Partial<Pick<EveningMemories, 'said' | 'rank' | 'title' | 'temporal'>>;
+type Given = Partial<Pick<EveningMemories, 'said' | 'rank' | 'title' | 'temporal'>> & {
+  /** En-têtes que lit l'entrée du lendemain, s'ils ne sont pas ceux du jour. */
+  readonly nextHeaders?: readonly TestHeader[];
+};
 
 const SAINT = 'Sancti/07-08cc';
 const FERIA = 'Tempora/Pent06-3';
@@ -21,11 +24,11 @@ const NEXT_SUNDAY = 'Tempora/Pent07-0';
 function filter(
   memories: Partial<Pick<EveningMemories, 'dayMemories' | 'nextDayMemories'>>,
   headers: readonly TestHeader[],
-  given: Given = {},
+  { nextHeaders = headers, ...given }: Given = {},
 ) {
   const decisions = createDecisionContext();
-  const data = createTestCalendarData({ headers });
-  const read = (date: string) => {
+  const read = (date: string, dayHeaders: readonly TestHeader[]) => {
+    const data = createTestCalendarData({ headers: dayHeaders });
     const candidates = computeCalendarCandidates(parseCivilDate(date), 'horas', data, decisions);
     return createOccurrenceInput(candidates, data, decisions);
   };
@@ -38,19 +41,28 @@ function filter(
     nextDayMemories: [],
     ...memories,
     ...given,
-    dayInput: read('2026-07-08'),
-    nextInput: read('2026-07-09'),
+    dayInput: read('2026-07-08', headers),
+    nextInput: read('2026-07-09', nextHeaders),
   });
-  const removed = listRecordedSteps(decisions.recorder)
-    .filter(({ ruleId }) => ruleId === 'concurrence.day-memory-without-vespers')
-    .map(({ parameters }) => parameters.file);
-  return { ...kept, removed };
+  const notesOf = (rule: string) =>
+    listRecordedSteps(decisions.recorder)
+      .filter(({ ruleId }) => ruleId === `concurrence.${rule}`)
+      .map(({ parameters }) => parameters.file);
+  return {
+    ...kept,
+    removed: notesOf('day-memory-without-vespers'),
+    emberRefused: notesOf('september-ember-without-memory'),
+  };
 }
 
-/** Vrai si un office du jour, de ce rang, garde sa mémoire. */
+/** Vrai si un office du jour, de ce rang, garde sa mémoire. Écarté, il est noté une fois, par une seule règle. */
 function keepsDay(rank: string, given: Given = {}, rule?: string, file = SAINT): boolean {
-  const { dayMemories, removed } = filter({ dayMemories: [file] }, officeHeaders(file, rank, rule), given);
-  expect(removed).toEqual(dayMemories.length === 0 ? [file] : []);
+  const { dayMemories, removed, emberRefused } = filter(
+    { dayMemories: [file] },
+    officeHeaders(file, rank, rule),
+    given,
+  );
+  expect([...removed, ...emberRefused]).toEqual(dayMemories.length === 0 ? [file] : []);
   return dayMemories.length === 1;
 }
 
@@ -76,6 +88,8 @@ describe('mémoires du jour : seuil de l’office dit (l. 1475-1480, 1509-1514)'
     ['jour dans une octave', { rank: 5, title: 'Dies III in ficta Octava' }, 2],
   ])('%s', (_case, given, limit) => {
     expect(keepsDay(saint(limit), given)).toBe(true);
+    // 2,1 et 2,99 sont aussi des rangs privilégiés, gardés sous tout seuil : juste au-dessus, le seuil seul décide.
+    expect(keepsDay(saint(limit + 0.005), given)).toBe(true);
     // 1,9 : sous tout seuil, et ni rang d'une férie privilégiée ni d'un dimanche.
     expect(keepsDay(saint(limit === 2 ? 1.9 : limit - 0.05), given)).toBe(false);
   });
@@ -103,6 +117,41 @@ describe('mémoires du jour : offices sans ces Vêpres', () => {
     }
   });
 
+  it('chaque office se lit avec l’entrée de son jour : semaine du mois et conditions (l. 1484-1492, 1557)', () => {
+    const memories = { dayMemories: [SAINT], nextDayMemories: [NEXT_SUNDAY] };
+    const readable = [
+      ...officeHeaders(SAINT, saint(3)),
+      ...officeHeaders(NEXT_SUNDAY, 'Dominica ficta;;Semiduplex;;5'),
+    ];
+    const keep = (headers: readonly TestHeader[], nextHeaders: readonly TestHeader[]) => {
+      const { dayMemories, nextDayMemories } = filter(memories, headers, { said: 'next', nextHeaders });
+      return [...dayMemories, ...nextDayMemories];
+    };
+    expect(keep(readable, [])).toEqual([SAINT]);
+    expect(keep([], readable)).toEqual([NEXT_SUNDAY]);
+  });
+
+  it('férie de rang 2 : elle a ses Vêpres quand un autre office les prend ; en dessous, non, sauf 1,15 (l. 1486)', () => {
+    const keeps = (rank: number) => {
+      const line = `Feria IV ficta;;Feria;;${rank}`;
+      return keepsDay(line, { temporal: createTestSide(FERIA, line), said: 'next' }, undefined, FERIA);
+    };
+    expect([2, 1.15].map(keeps)).toEqual([true, true]);
+    expect([1.95, 1].map(keeps)).toEqual([false, false]);
+  });
+
+  it('Quatre-Temps de septembre : une seule étape, celle de leur question, jamais la règle commune (CR n. 108d)', () => {
+    const rank = 'Feria IV Quattuor Temporum Septembris;;Feria major;;4';
+    const memories = { dayMemories: [FERIA, SAINT] };
+    const headers = [...officeHeaders(FERIA, rank), ...officeHeaders(SAINT, saint(1.1))];
+    expect(filter(memories, headers, { temporal: createTestSide(FERIA, rank) })).toEqual({
+      dayMemories: [],
+      nextDayMemories: [],
+      removed: [SAINT],
+      emberRefused: [FERIA],
+    });
+  });
+
   it('rang 1,15 : gardé sous les Ires Vêpres du lendemain ; aux IIes Vêpres, le titre compte encore', () => {
     expect(feria('Feria II in Rogationibus;;Feria;;1.15', { said: 'next' })).toBe(true);
     expect(feria('Feria II in Rogationibus;;Feria;;1.15')).toBe(false);
@@ -119,9 +168,11 @@ describe('mémoires du jour : offices sans ces Vêpres', () => {
   });
 
   it('septième jour dans une octave : écarté sous les Ires Vêpres du lendemain (l. 1501)', () => {
-    const seventh = 'De VII die infra Octavam;;Semiduplex;;3';
-    expect(keepsDay(seventh, { said: 'next' })).toBe(false);
-    expect(keepsDay(seventh)).toBe(true);
+    for (const title of ['De VII die infra Octavam', 'Die VII infra Octavam']) {
+      expect(keepsDay(`${title};;Semiduplex;;3`, { said: 'next' })).toBe(false);
+      expect(keepsDay(`${title};;Semiduplex;;3`)).toBe(true);
+    }
+    expect(keepsDay('Die VI infra Octavam;;Semiduplex;;3', { said: 'next' })).toBe(true);
   });
 
   it('office absent de la base : écarté', () => {
@@ -158,6 +209,7 @@ describe('mémoires du lendemain (l. 1470, 1546-1581)', () => {
       dayMemories: [],
       nextDayMemories: [],
       removed: [],
+      emberRefused: [],
     });
   });
 });

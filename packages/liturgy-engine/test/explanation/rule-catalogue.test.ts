@@ -88,6 +88,14 @@ describe('catalogue des règles', () => {
     expect(missing).toEqual([]);
   });
 
+  it('mémoire ordinaire écartée des Vêpres : la fin du n. 108 seule, jamais les n. 111a ou 111b, qui comptent les mémoires', () => {
+    // 1 179 soirs de 2020-2050, chacun d'un saint en mémoire ordinaire (relecture du lot L7).
+    for (const ruleId of ['day-memory-without-vespers', 'low-rank-ends-before-vespers'] as const) {
+      const { citations } = getRuleCatalogueEntry(`concurrence.${ruleId}`);
+      expect(citations.map(formatRubricCitation), ruleId).toEqual(['CR n. 108']);
+    }
+  });
+
   it('citations rendues comme dans le registre', () => {
     const entry = getRuleCatalogueEntry('occurrence.b2-sunday-under-lords-feast');
     expect(entry.citations.map(formatRubricCitation)).toEqual([
