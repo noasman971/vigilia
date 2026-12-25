@@ -238,10 +238,11 @@ phase 2. Le 31 décembre 4099 au soir est refusé : pas de lendemain.
 | `ruleLines` | les cinq [Rule] (section 11). Le 28 décembre un dimanche, « no Te Deum » en est ôté (l. 1780-1782) |
 | `laudsScheme` | à toute heure (4.2) ; un office du temps se reconnaît à son dossier `Tempora/` |
 
-Explication du soir, dans l'ordre : semaine omise en octobre ou en novembre, s'il y en a une ; `next-day` et les étapes du lendemain ; `same-day` et celles du jour ; la règle qui
-choisit, avec les deux offices ; puis la semaine du mois et les mémoires. Les décisions sont celles des deux jours. Chaque
-phrase est confrontée aux classes des deux jours et aux mémoires dites, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est dit que si
-le lendemain n'en a pas, et aucune étape ne nomme un office sans [Rank].
+Explication du soir, dans l'ordre : semaine omise en octobre ou en novembre, s'il y en a une ; `next-day` et les étapes
+du lendemain ; `same-day` et celles du jour ; la règle qui choisit, avec les deux offices ; puis la semaine du mois et
+les mémoires. Les décisions sont celles des deux jours. Chaque phrase est confrontée aux classes des deux jours et aux
+mémoires dites, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est
+dit que si le lendemain n'en a pas, et aucune étape ne nomme un office sans [Rank].
 
 ### 3.5 Le tableau par classes, en test
 
