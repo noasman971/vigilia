@@ -262,18 +262,17 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `monthWeek` et `color` à 0 écart non classé ; chaque option testée sans base et avec ; impact mesuré.
 - **L8.** `composeHour(context): ComposedHour` : gabarit conditionné, étiquettes, `Omit`, `[Prelude]`, `[Special]`,
   `Capitulum Versum 2`, `Limit`, conclusion propre. Preuve : clé `script` des heures assemblées ; heures `[Special]`
-  du triduum et du 2 novembre. Trois reprises laissées par la fusion de L3 à L5 :
-  - **Un seul accès aux textes.** L4 et L5 lisent par le même `TextReader`, sous deux enveloppes : `OfficeTexts`
-    (`readFileText`, `completeAntiphon`, `completeVersicle`) et `PrayerContext` (`readPrayerText`,
-    `addPaschalAlleluiaToAntiphon`, `addPaschalAlleluiaToVersicle`). Pas réunies à la fusion, car elles diffèrent : L4 rend
-    le texte avec ses sources, L5 le texte seul et note la règle ; une preces vient de `psalter` chez L4, d'`ordinary`
-    chez L5 ; L4 seul garde entière la marque d'un texte absent, au lieu d'y ajouter « allelúja ». Proposé :
-    `HourContext.texts: OfficeTexts`, qui contient déjà `reader`, et une seule fonction d'ajout, avec les sources et la
-    garde de L4 et la règle notée de L5. D'ici là, une antienne trouvée par `findAntiphonOrVersicle` a déjà son
-    « allelúja » : ne pas l'ajouter encore (sans effet sur le mot, mais aucune règle n'est notée).
-  - **Types.** `HourPartKey` n'a pas de clé pour « De Officio Capituli » (Prime). `HourPsalmPiece` n'a ni titre de
-    cantique ni `resumesAntiphon`, `HourOmission` ni `token` ni `notice` : les types de L5 les ajoutent.
-  - **Ce que l'appelant dit à une prière** (`PrayerCircumstances`) : prêtre ou diacre ; preces ou litanies déjà dites.
+  du triduum et du 2 novembre. Fait : `buildHourScript` (le script, avant les appels) et `composeHour` (l'heure à lire) ;
+  règles et preuves dans `docs/office.md`, 11.7. Une partie est rendue par un **fournisseur**, une fonction par heure et
+  par titre du gabarit (`hour-provider.ts`), que chaque lot met dans la table `providers.ts` de son dossier ; sans
+  fournisseur, `HourPart.isAssembled` est faux. Trois reprises laissées par la fusion de L3 à L5, faites :
+  - **Un seul accès aux textes.** `HourContext.texts: OfficeTexts` ; `HourContext.reader` est le sien. Une prière se lit
+    par le même `readFileText`, preces comprises (provenance `psalter`). Une seule fonction ajoute « allelúja »
+    (`addPaschalAlleluia`) : elle garde les sources et la marque d'un texte absent, et note la règle une fois.
+  - **Types.** `HourPartKey` a `chapter-office` ; `HourPsalmPiece`, `heading` et `resumesAntiphon` ; `HourOmission`,
+    `token` et `notice` ; `HourPart`, `title` et `isAssembled`.
+  - **Ce que l'appelant dit à une prière.** `HourContext.isPriest`, et ce que les parties déjà dites annoncent
+    (`HourProgress` : preces, litanies). Les réglages d'une heure sont ceux de ses textes, sans copie.
 - **L9.** Psaumes et antiennes des petites heures, Prime comprise, et de Complies (`psalmi_minor`) ; hymnes ; capitule
   et répons bref, sauf ceux de Prime ; antienne mariale. Lit `rules.office` et `rules.exCommune`. Preuve : Complies,
   première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies.
@@ -339,8 +338,8 @@ PR : (1) L0 à L5 ; (2) L6, L7 ; (3) L8 à L11, L14 ; (4) L12, L13, L15 ; (5) L1
 | L4 | `src/text/` (seul à y toucher), `src/office/texts/`, déplacement de `src/mass/oration-names.ts` |
 | L5 | `src/office/psalms/`, `src/office/prayers/` |
 | L6, L7 | `src/concurrence/` ; `src/precedence/`, `src/calendar/`, `src/commemorations/`, `src/color/`, `src/dates/liturgical-season.ts` |
-| L8 | `src/office/hour-script.ts`, `hour-parts.ts` |
-| L9, L10, L14 | `src/office/minor-hours/`, `compline/`, `lauds-vespers/`, `prime/` |
+| L8 | `src/office/hour-*.ts` (sauf `hour-rules.ts`), `compose-hour.ts`, `whole-hour.ts`, `litany-days.ts` ; `src/explanation/note-rule-once.ts` |
+| L9, L10, L14 | `src/office/minor-hours/`, `compline/`, `lauds-vespers/`, `prime/` ; dans chaque dossier, `providers.ts` est la table que `hour-parts.ts` réunit |
 | L11 | `src/office/orations/` ; lit `src/commemorations/` sans l'écrire |
 | L12, L13 | `src/office/matins/` |
 | L15, L16 | `src/office/special-days/`, `src/office/little-office/` |

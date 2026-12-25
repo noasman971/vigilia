@@ -12,7 +12,8 @@
  * 4. Une section absente rend une absence (`HourAbsence`), jamais un texte « missing ».
  *
  * L'ordre des parties d'une heure et ses lignes fixes viennent des six gabarits de Divinum Officium
- * (`Ordinarium`), absents de la copie : aucun type ne les suppose. À préciser après le lot L0.
+ * (`Ordinarium`, dans la base depuis le lot L0) : `composeHour` les lit, aucun type ne les suppose. Le script d'une
+ * heure, d'avant l'affichage, et ses fournisseurs : `hour-provider.ts`.
  */
 import type { FileId } from '@vigilia/content-schema';
 import type { ColorAssignment } from '../color/liturgical-color.ts';
@@ -26,6 +27,7 @@ import type { WinnerOrigin } from '../precedence/winner.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import type { EngineSettings } from '../settings.ts';
 import type { TextReader, TextSource } from '../text/text-resolution.ts';
+import type { OfficeTexts } from './texts/office-texts.ts';
 
 /**
  * Heures de l'office, dans l'ordre du jour (CR n. 138, à vérifier). Dans DO (`$hora`) : `Matutinum`,
@@ -375,14 +377,22 @@ export type HourRules = HourRuleSet<OfficeRule>;
 
 /**
  * Tout ce que lit la composition d'une heure. Immuable : aucune partie n'y écrit (dans DO, une trentaine de
- * variables globales). Chaque partie rend ce qu'une autre doit savoir (preces dites, litanies dites).
+ * variables globales). Chaque partie rend ce qu'une autre doit savoir (preces dites, litanies dites :
+ * `HourProgress`). Se construit par `createHourContext`.
  */
 export type HourContext = {
   readonly office: HourOffice | LittleOffice;
   readonly rules: HourRules;
   readonly settings: EngineSettings;
-  /** Lecteur du domaine `horas`, avec les conditions de l'heure et du jour civil. */
+  /**
+   * Textes de l'heure : le seul accès à la base (lot L8). `readOfficeText`, `readCommuneText`, `readFileText`,
+   * `findProperText` et `findAntiphonOrVersicle` le lisent ; chaque texte rendu a ses sources.
+   */
+  readonly texts: OfficeTexts;
+  /** Le lecteur de `texts`, le même objet : ce que demandent les psaumes et les prières (`PrayerContext`). */
   readonly reader: TextReader;
+  /** Récitant prêtre ou diacre : « Dóminus vobíscum » (CR n. 247, à vérifier). */
+  readonly isPriest: boolean;
 };
 
 /**
@@ -439,6 +449,7 @@ export type NocturnPsalmody = {
 /**
  * Parties d'une heure. L'ordre de cette liste n'est **pas** celui de la prière : il vient des gabarits
  * (`docs/office.md`, 2.1). `special` : heure écrite en entier par l'office (`[Special …]` : triduum, défunts).
+ * `chapter-office` : « De Officio Capituli », à Prime. `chapter` : le capitule, ou le verset qui en tient lieu.
  */
 export type HourPartKey =
   | 'opening'
@@ -455,6 +466,7 @@ export type HourPartKey =
   | 'oration'
   | 'commemorations'
   | 'martyrology'
+  | 'chapter-office'
   | 'short-lesson'
   | 'litany'
   | 'conclusion'
@@ -473,6 +485,13 @@ export type HourTextPiece = {
   readonly sources: readonly HourTextSource[];
 };
 
+/** Titre d'un cantique et son lieu dans l'Écriture : « Canticum Zachariæ », « Luc. 1:68-79 ». */
+export type CanticleHeading = {
+  readonly title: string;
+  /** Lieu tel que la base l'écrit ; pour un cantique coupé, les versets dits (`hs` l. 611). */
+  readonly place: string;
+};
+
 /** Psaume ou cantique dit, avec son texte. */
 export type HourPsalmPiece = {
   readonly kind: 'psalm';
@@ -482,6 +501,13 @@ export type HourPsalmPiece = {
   /** Fin du psaume. `none` : triduum, et cantique des trois enfants (CR n. 201, à vérifier). */
   readonly doxology: 'gloria' | 'requiem' | 'none';
   readonly sources: readonly HourTextSource[];
+  /** Titre et lieu d'un cantique ; `null` pour un psaume. */
+  readonly heading: CanticleHeading | null;
+  /**
+   * Vrai si le psaume commence par les mots de son antienne : la marque est dans son texte, et DO la met aussi à
+   * la fin de l'antienne dite avant lui (`ANTIPHON_RESUMPTION_MARK`), pas à celle d'après.
+   */
+  readonly resumesAntiphon: boolean;
 };
 
 /**
@@ -491,13 +517,17 @@ export type HourPsalmPiece = {
  */
 export type HourOmissionReason = 'rule' | 'season' | 'office' | 'class' | 'replaced' | 'follows';
 
-/** Partie qui ne se dit pas, et c'est voulu. Notée à sa place. */
+/** Partie ou appel qui ne se dit pas, et c'est voulu. Noté à sa place. */
 export type HourOmission = {
   readonly kind: 'omission';
   readonly part: HourPartKey;
   readonly reason: HourOmissionReason;
   /** Numéros du Code (« 201 »), à vérifier ; vide si l'omission vient de DO seul. */
   readonly codeNumbers: readonly string[];
+  /** Appel omis (« &Gloria »), ou `null` : une partie entière. */
+  readonly token: string | null;
+  /** Avis que DO affiche à la place (« Gloria omittitur »), tel que la base l'écrit, ou `null`. */
+  readonly notice: string | null;
 };
 
 /**
@@ -524,10 +554,21 @@ export type HourBlock = {
 /** Partie d'une heure. */
 export type HourPart = {
   readonly key: HourPartKey;
-  /** Vide si la partie est omise. */
+  /**
+   * Titre de la section du gabarit, tel que la base l'écrit (« Capitulum Hymnus Versus »), sur la première partie de
+   * cette section ; `null` pour les suivantes (l'hymne, après le capitule) et pour ce qui n'a pas de titre (prélude,
+   * heure écrite en entier).
+   */
+  readonly title: string | null;
+  /** Vide si la partie est omise, ou pas assemblée. */
   readonly blocks: readonly HourBlock[];
   /** Partie entière omise, ou `null` si elle est dite. */
   readonly omission: HourOmission | null;
+  /**
+   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14). Ni un texte, ni une omission, ni une
+   * lacune de la base : l'app dit qu'elle manque. À ôter quand toute heure est assemblée.
+   */
+  readonly isAssembled: boolean;
 };
 
 /** Heure composée, dans l'ordre où elle se dit. */

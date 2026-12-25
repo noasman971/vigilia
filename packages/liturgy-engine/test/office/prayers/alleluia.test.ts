@@ -30,6 +30,8 @@ describe('un seul « Allelúja »', () => {
     ['Antiphona ficta. (Allelúja.)', 'Antiphona ficta. (Allelúja.)'],
     ['Allelúja ficta.', 'Allelúja ficta, allelúja.'],
     ['', ''],
+    // Marque d'une cible absente : gardée entière.
+    ['⟦manquant Ficta:Ant 1⟧', '⟦manquant Ficta:Ant 1⟧'],
   ])('« %s »', (text, expected) => {
     expect(ensureSingleAlleluia(text, WORD)).toBe(expected);
   });
@@ -53,7 +55,8 @@ describe('verset, répons bref, antienne', () => {
     expect(addAlleluiaToVersicle('V. Versus fictus, allelúja.\nR. Responsum fictum.', WORD)).toBe(
       'V. Versus fictus, allelúja.\nR. Responsum fictum, allelúja.',
     );
-    expect(addAlleluiaToVersicle('V. Versus solus.', WORD)).toBe('V. Versus solus, allelúja.');
+    // Un verset sans réponse finit par un saut de ligne, comme chez DO, qui les réunit toujours ainsi.
+    expect(addAlleluiaToVersicle('V. Versus solus.', WORD)).toBe('V. Versus solus, allelúja.\n');
   });
 
   it('répons bref entier : deux au répons et à la réponse du verset, un seul au verset suivant', () => {

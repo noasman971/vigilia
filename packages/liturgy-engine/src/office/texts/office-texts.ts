@@ -92,21 +92,24 @@ function describeSource(source: TextSource): HourTextSource {
   return { ...source, lines: null, provenance: describeTextProvenance(source.file) };
 }
 
+/** Ce qu'il faut pour lire une section : le lecteur seul. Un `OfficeTexts` et un `PrayerContext` conviennent. */
+export type TextAccess = Pick<OfficeTexts, 'reader'>;
+
 /**
  * Section d'un fichier ouvert, ou `null` si elle n'existe pas ce jour-là (`exists` de Perl). Une section dont les
  * conditions ôtent toutes les lignes existe : son texte est vide.
- * @param texts Textes de l'heure.
+ * @param access Textes de l'heure.
  * @param office Fichier ouvert, ou `null`.
  * @param section Section.
  */
 export function readOfficeText(
-  texts: OfficeTexts,
+  { reader }: TextAccess,
   office: OfficeFile | null,
   section: string,
 ): OfficeText | null {
   if (office === null) return null;
   const sources: TextSource[] = [];
-  const text = readOfficeSection({ ...texts.reader, sources }, office, section);
+  const text = readOfficeSection({ ...reader, sources }, office, section);
   return text === null ? null : { text, sources: sources.map(describeSource) };
 }
 
@@ -132,10 +135,10 @@ export function readCommuneText(texts: OfficeTexts, section: string): OfficeText
 
 /**
  * Section d'un fichier lu par `setupstring`, sans semaine du mois : psautier, prières, commun cité.
- * @param texts Textes de l'heure.
+ * @param access Textes de l'heure.
  * @param file Fichier.
  * @param section Section.
  */
-export function readFileText(texts: OfficeTexts, file: FileId, section: string): OfficeText | null {
-  return readOfficeText(texts, { file, overlay: null }, section);
+export function readFileText(access: TextAccess, file: FileId, section: string): OfficeText | null {
+  return readOfficeText(access, { file, overlay: null }, section);
 }

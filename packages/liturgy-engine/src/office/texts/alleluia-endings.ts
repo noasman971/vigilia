@@ -1,24 +1,32 @@
 // « Allelúia » ajouté à la fin d'une antienne ou d'un verset au temps pascal, d'après Divinum Officium :
-// horas/horas.pl (`postprocess_ant` l. 668-684, `postprocess_vr` l. 688-701, `alleluia_required` l. 739-743) et
-// DivinumOfficium/LanguageTextTools.pm (`alleluia` l. 27-32, `ensure_single_alleluia` l. 77-95) (licence MIT,
-// Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// horas/horas.pl (`postprocess_ant` l. 668-684, `postprocess_vr` l. 688-701, `alleluia_required` l. 739-743)
+// (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Alléluia du temps pascal (phase 5, lot L4 ; `docs/office.md`, section 6.1). De la semaine `Pasc0` à la semaine
- * `Pasc7`, une antienne et chaque part d'un verset finissent par « allelúja » ; s'il n'y est pas, il est
- * ajouté : la ponctuation finale devient une virgule. Le mot vient de la base (`Psalterium/Common/Prayers
+ * `Pasc7`, une antienne et chaque part d'un verset finissent par « allelúja » (CR n. 195 et 206, à vérifier) ; s'il n'y
+ * est pas, il est ajouté : la ponctuation finale devient une virgule. Le mot vient de la base (`Psalterium/Common/Prayers
  * [Alleluia]`), jamais du code : absent, rien n'est ajouté. L'office des défunts et le Petit Office n'en ont pas.
  * Un texte qui finit par la marque d'une cible absente la garde entière : une absence ne reçoit pas d'alléluia.
+ *
+ * Seul ajout d'alléluia à une antienne ou à un verset (réuni au lot L8) : le texte change dans `prayers/alleluia.ts`,
+ * la source du mot s'ajoute à celles du texte, et la règle est notée. Un texte inchangé ne note rien.
  */
-import { endsWithMissingMark } from '../../text/kept-references.ts';
+import type { TextReader } from '../../text/text-resolution.ts';
+import { addAlleluiaToVersicle, ensureSingleAlleluia } from '../prayers/alleluia.ts';
+import { notePsalmodyRule, type PsalmodyRuleId } from '../prayers/prayer-rules.ts';
+import { readAlleluiaWord } from '../prayers/prayer-texts.ts';
 import type { OfficeText, OfficeTexts } from './office-texts.ts';
-import { readFileText } from './office-texts.ts';
 
-/** Prière qui donne le mot. */
-const ALLELUIA_FILE = 'Psalterium/Common/Prayers';
-const ALLELUIA_SECTION = 'Alleluia';
+/** Fin d'un texte, et la règle qui la demande. */
+type AlleluiaEnding = {
+  readonly complete: (text: string, word: string) => string;
+  readonly ruleId: PsalmodyRuleId;
+};
 
-/** Fin « allelúja », avec ou sans ponctuation, dans les orthographes de la base (`$alleluia_regexp`). */
-const ALLELUIA_ENDING = /allel[uú][ij]a\p{P}?\)?\s*$/iu;
+const ENDINGS: Readonly<Record<'antiphon' | 'versicle', AlleluiaEnding>> = {
+  antiphon: { complete: ensureSingleAlleluia, ruleId: 'psalmody.paschal-antiphon-alleluia' },
+  versicle: { complete: addAlleluiaToVersicle, ruleId: 'psalmody.paschal-verse-alleluia' },
+};
 
 /**
  * Vrai si l'heure demande l'alléluia (`alleluia_required`) : temps pascal, hors du Petit Office. DO excepte aussi
@@ -29,29 +37,26 @@ export function requiresAlleluia(texts: OfficeTexts): boolean {
   return /Pasc/i.test(texts.day.week) && texts.day.votive !== 'C12';
 }
 
-/** Mot de la base, en minuscules (« allelúja »), et sa source, ou `null`. */
-function readAlleluia(texts: OfficeTexts): OfficeText | null {
-  const prayer = readFileText(texts, ALLELUIA_FILE, ALLELUIA_SECTION);
-  const word = /^v\. (.*?)\./.exec(prayer?.text ?? '')?.[1];
-  return prayer === null || word === undefined ? null : { text: word.toLowerCase(), sources: prayer.sources };
-}
-
-/** Ajoute le mot à la fin d'un texte non vide, ni absent, qui ne l'a pas (`ensure_single_alleluia`). */
-function appendAlleluia(text: string, word: string): string {
-  if (text === '' || ALLELUIA_ENDING.test(text) || endsWithMissingMark(text)) return text;
-  return text.replace(/\p{P}?\s*$/u, () => `, ${word}.`);
-}
-
-/** Applique une fin à un texte, et ajoute la source du mot s'il a servi. */
-function completeText(
-  texts: OfficeTexts,
+/**
+ * Texte fini par l'alléluia, s'il en manque un ; la source du mot est ajoutée, la règle notée.
+ * @param reader Lecteur de l'heure.
+ * @param isRequired Vrai si l'heure le demande.
+ * @param found Texte trouvé.
+ * @param kind Antienne, ou verset avec sa réponse.
+ */
+export function addPaschalAlleluia(
+  reader: TextReader,
+  isRequired: boolean,
   found: OfficeText,
-  complete: (text: string, word: string) => string,
+  kind: keyof typeof ENDINGS,
 ): OfficeText {
-  const word = requiresAlleluia(texts) && found.text !== '' ? readAlleluia(texts) : null;
+  const word = isRequired && found.text !== '' ? readAlleluiaWord(reader) : null;
   if (word === null) return found;
+  const { complete, ruleId } = ENDINGS[kind];
   const text = complete(found.text, word.text);
-  return text === found.text ? found : { text, sources: [...found.sources, ...word.sources] };
+  if (text === found.text) return found;
+  notePsalmodyRule(reader.decisions.recorder, ruleId);
+  return { text, sources: [...found.sources, ...word.sources] };
 }
 
 /**
@@ -60,23 +65,15 @@ function completeText(
  * @param antiphon Antienne, sans numéro de psaume.
  */
 export function completeAntiphon(texts: OfficeTexts, antiphon: OfficeText): OfficeText {
-  return completeText(texts, antiphon, appendAlleluia);
+  return addPaschalAlleluia(texts.reader, requiresAlleluia(texts), antiphon, 'antiphon');
 }
 
 /**
- * Verset et réponse, chacun fini par l'alléluia ; DO ne garde que les deux premières parts. Une ligne chacun :
- * DO laisse une ligne vide entre eux quand le verset avait déjà son alléluia.
- */
-function completeVersicleLines(text: string, word: string): string {
-  const [versicle = '', response = ''] = text.split(/(?=^\s*R\/?\.)/mu);
-  return `${appendAlleluia(versicle, word).replace(/\s+$/u, '')}\n${appendAlleluia(response, word)}`;
-}
-
-/**
- * Verset et réponse finis comme l'heure les demande (`postprocess_vr`).
+ * Verset et réponse finis comme l'heure les demande (`postprocess_vr`). Pas pour un verset que l'ordinaire donne sans
+ * « Allelúja » : l'appelant ne le passe pas ici.
  * @param texts Textes de l'heure.
  * @param versicle Verset (« V. … », puis « R. … »).
  */
 export function completeVersicle(texts: OfficeTexts, versicle: OfficeText): OfficeText {
-  return completeText(texts, versicle, completeVersicleLines);
+  return addPaschalAlleluia(texts.reader, requiresAlleluia(texts), versicle, 'versicle');
 }

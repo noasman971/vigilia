@@ -287,14 +287,15 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
 | « &Gloria », « &Alleluia »… | une fonction (`hs`) : douze portées, liste dans `PRAYER_FUNCTION_NAMES` |
 | « &psalm(144,'13b',21) » | un psaume (4.4) ; « &psalm(129,1) » : sans *Glória Patri* |
 
-- « &lectio(n) » et « &special(…) » appartiennent aux Matines et aux jours à part. Un appel inconnu rend une absence.
+- « &special(…) » se lit dans une heure écrite en entier (11.6). « &lectio(n) » appartient aux Matines : à développer au
+  lot L13, comme « &psalm(…) ». Un appel inconnu rend une absence.
 - *Dóminus vobíscum* : prêtre ou diacre. Sinon *Dómine, exáudi* ; après les preces ou les litanies, qui l'ont déjà
   dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-140).
 - *Divínum auxílium* : la base donne une réponse longue ; en 1960, DO n'en garde que « Amen » (`hs` l. 709-717).
 - « Ant. … » sur la ligne juste avant « &psalm(…) » : c'est l'antienne de ce psaume. S'il la reprend (4.4), la marque se
-  met dans le psaume et à la fin de cette ligne (`ho` l. 123-128 ; `splitHourText`). Une ligne vide entre les deux les
-  sépare. Forme des `[Special …]` du Petit Office, du dimanche de Pâques et de l'Itinéraire, dont aucune antienne n'est
-  reprise [vérifié avec la base].
+  met dans le psaume et à la fin de cette ligne (`ho` l. 123-128 ; `splitHourText`, et `splitHourTexts` quand l'antienne
+  et l'appel viennent de deux textes). Une ligne vide entre les deux les sépare. Forme des `[Special …]` du Petit
+  Office, du dimanche de Pâques et de l'Itinéraire, dont aucune antienne n'est reprise [vérifié avec la base].
 - *Te Deum* : la fonction `teDeum` de DO met avant l'hymne une ligne de titre, « !Te Deum » (`hs` l. 21-24), qui n'est
   pas dans la base. Le moteur rend l'hymne seule ; le titre revient au bloc des Matines (`HourBlock.title`, lot L13).
 - Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 139). Le moteur rend le texte de la base.
@@ -519,8 +520,13 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 ### 6.4 Omissions
 
 - Du Jeudi saint à None du samedi de Pâques : ni hymne, ni capitule, ni répons bref (n. 185, 240, 243). DO : règle
-  `Capitulum Versum 2` : `[Versum 2]` remplace le capitule et ce qui suit ; rien à Complies (`sp` l. 61-82).
+  `Capitulum Versum 2` : `[Versum 2]` de l'office, sinon du commun, remplace le capitule et ce qui suit, sous l'étiquette
+  « Versus (In loco Capituli) » ; à Complies, rien, pas même l'étiquette (`sp` l. 61-82).
 - Défunts : ni hymne, ni capitule, ni répons bref.
+- Une partie omise par `Omit` garde son étiquette, vide ; ses lignes fixes tombent avec elle (`sp` l. 84-122). Vigilia
+  rend la partie avec sa raison (`HourOmission`) et les numéros du Code qui la nomment : 180 (début, fin), 182
+  (invitatoire), 185 (hymne), 240 (capitule), 243 (répons bref), 260 (preces), 181 (antienne de la Vierge), 173 pour le
+  reste. À vérifier (Q-E1).
 
 ## 7. Cantiques évangéliques et preces
 
@@ -586,8 +592,10 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   adjutórium » ; Complies « Jube, domne » ; fin « Fidélium ánimæ », sauf Prime et Complies, qui ont une bénédiction.
   Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : 2.1.
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
-  (n. 80, 84 ; `sp` l. 343-377). Elles remplacent la conclusion et l'antienne finale. Rogations : question
-  `aprilRogationLitanies`.
+  (n. 80, 84 ; `sp` l. 343-377). Elles remplacent l'antienne finale, et la conclusion est plus courte : « Dómine,
+  exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 366),
+  qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire. Rogations : question
+  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8).
 
 ## 9. Prime, Complies, antienne finale
 
@@ -716,8 +724,8 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Capitulum Versum 2` (seul, « ad Laudes tantum », « ad Laudes et Vesperas ») | verset à la place du capitule et de l'hymne | `sp` 62, 92 |
 | `Special Conclusio` | `[Conclusio]`, plus d'antienne finale | `sp` 380 |
 | `Requiem gloria` | « Réquiem » au lieu de « Glória Patri » | `ho` 306, `hs` 92, 106, `sm` 1587 |
-| `Limit … Oratio` | oraison sans salut ni conclusion chantée. `sp` 260 (Prime et Complies) et `or` 229 (grégorien) le cherchent avec sa casse, `or` 159 sans ; une autre casse se signale comme ligne inconnue | `sp` 260, `or` 159, 229 |
-| `Ave only` | « Ave María » seul au début (votif) | `sp` 131 |
+| `Limit … Oratio` | oraison sans salut ni conclusion chantée ; à Prime, celle de l'office au lieu de celle du gabarit (n. 248). `sp` 260 (Prime et Complies) et `or` 229 (grégorien) le cherchent avec sa casse, `or` 159 sans ; une autre casse se signale comme ligne inconnue | `sp` 260, `or` 159, 229 |
+| `Ave only` | « Ave María » seul au début (votif) ; sans effet en 1960, où aucun gabarit n'a « Pater » ni « Credo » au début (2.1) | `sp` 131 |
 | `ex C9` | pas de « Pretiósa » | `sp` 302 |
 | `C4…`, `C5…`, dans toute ligne | Matines et Vêpres : l'hymne des confesseurs au vers changé (`[Hymnus1 …]`, « méruit suprémos »), avec ou sans `mtv` ; règle de l'office seule | `sp` 535-540 ; `hy` 72, `sm` 158 |
 | `Preces feriales` | preces possibles hors de l'Avent et du Carême ; jamais si la règle dit `Omit … Preces` | `pc` 17, 27 |
@@ -775,11 +783,45 @@ moteur non ; aucun office du jour ne les porte :
 
 | Section | Où | Effet |
 |---|---|---|
-| `[Special <Heure>]` | Petit Office, triduum, 2 et 3 novembre, Pâques (jamais atteinte) | l'heure écrite en entier |
+| `[Special <Heure>]` | Petit Office, triduum, 2 et 3 novembre, Pâques (jamais atteinte) | l'heure écrite en entier : ni gabarit, ni omission, ni litanie |
 | `[Prelude <Heure>]` | `Quad6-4`, `Quad6-5`, `Pasc0-0` | texte avant l'heure |
 | `[Conclusio]` | C9, 2 et 3 novembre | fin propre |
 | `[Oratio Matutinum]` | triduum, 2 et 3 novembre | oraison de Matines (5.7) |
 | `[Versum Prima]` | cinq offices (section 9) | verset du répons bref de Prime, avant toute règle |
+
+Une heure écrite en entier a ses propres lignes de titre (« #… ») et ses appels : « &special('Oratio mortuorum', 'Latin') »
+dit une section du même office ; « &special('#Martyrologium', 'Latin') » (Prime du 2 novembre) redemande une section du
+gabarit (`hs` l. 731-753). Le nom de la section suit l'heure et le côté : `Special Laudes 2`, `Special Vespera 1`,
+`Special Vespera 3`, `Special Prima` (`sp` l. 37).
+
+### 11.7 Assemblage d'une heure (lot L8)
+
+`buildHourScript` rend le **script** : les sections dans l'ordre, leur étiquette, leurs lignes et leurs appels, comme DO
+les a avant l'affichage. `composeHour` développe les appels (4.5), puis ajoute ou ôte les « Allelúja » du temps. Ordre
+des questions, celui de `specials` (`sp` l. 37-122), à garder :
+
+1. l'office a-t-il `[Special <Heure>]` ? L'heure est cette section, et rien d'autre ;
+2. au capitule : un verset en tient-il lieu (`Capitulum Versum 2`) ? Avant `Omit`, qui nomme aussi le capitule ;
+3. la règle omet-elle la section (`Omit …`) ?
+4. sinon, la partie du jour, puis les lignes fixes du gabarit.
+
+Une étiquette est celle de `Psalterium/Common/Translate` (« Antiphona finalis B.M.V. »), ou le titre du gabarit.
+
+**Qui rend quoi.** L'assembleur fait seul le prélude, le début, *De Officio Capituli*, l'oraison fixe de Prime et de
+Complies, la leçon de Complies, « Pretiósa », la conclusion. Le reste vient d'un **fournisseur**, une fonction par heure
+et par titre (`hour-provider.ts` : contrat et exemple ; `hour-parts.ts` : qui fournit quoi). Une section sans
+fournisseur rend ses parties « pas assemblées » (`HourPart.isAssembled`) : ni un texte, ni une omission.
+
+**Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé) :
+
+- ordre et étiquettes : 20 456 heures sur 20 456 ;
+- lignes fixes, omissions, conclusions : aucun écart. Une section vide des deux côtés se compte à part. Les parties
+  sans fournisseur ont été remplacées, pour cet essai, par les lignes de l'oracle : il ne prouve rien d'elles ;
+- texte développé, dans les mêmes conditions, toutes les heures sauf Matines (« &lectio(n) ») : 17 899 sur 17 899 ;
+- les 55 heures écrites en entier, texte compris ; seul le martyrologe de Prime du jour des défunts reste au lot L14.
+
+`npm run test:oracle` le refait sur onze jours de 2026 et sur huit Laudes de litanies, dont 2011, 2035 et 2038
+(`office-hour-script.test.ts`).
 
 ## 12. Petit Office de la Sainte Vierge
 
