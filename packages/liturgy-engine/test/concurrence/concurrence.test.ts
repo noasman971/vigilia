@@ -9,6 +9,7 @@ import {
 } from '../../src/concurrence/concurrence.ts';
 import { computeDayOfWeek, parseCivilDate } from '../../src/dates/civil-date.ts';
 import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
+import { EMPTY_SIDE } from '../../src/precedence/occurrence-state.ts';
 import { createDecisionContext, rankHeaders, type TestHeader } from '../support/calendar-data.ts';
 import { createTestView, type TestOffice } from '../support/office-view.ts';
 
@@ -270,6 +271,7 @@ describe('avec un saint : quel office, et quelle mémoire (l. 1213-1440)', () =>
       memoryTitle: 'Commemoratio: Dominica VII',
       dayMemories: [],
       nextDayMemories: ['Sancti/07-12cc'],
+      dayTemporal: EMPTY_SIDE,
     });
   });
 

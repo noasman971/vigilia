@@ -11,6 +11,7 @@ import { OFFICE_HOURS } from '../../src/office/office-types.ts';
 import { restrictEveningSanctoral } from '../../src/precedence/evening-restrictions.ts';
 import { createOccurrenceInput, EMPTY_SIDE } from '../../src/precedence/occurrence-state.ts';
 import { createDecisionContext, createTestCalendarData } from '../support/calendar-data.ts';
+import { commemoratedHeaders } from '../support/commemorations.ts';
 import { computeTestHour, listOfficeRules, saintsOf } from '../support/hour-office.ts';
 import { officeHeaders } from '../support/liturgical-day.ts';
 import { createTestSide } from '../support/office-view.ts';
@@ -55,11 +56,45 @@ describe('de Matines à None : l’office du jour', () => {
     }
   });
 
-  it('mémoires : « pas encore calculées » à Laudes, aucune à une autre heure', () => {
+  it('mémoires d’un office empêché : à Laudes ; aucune à une autre heure, ni à des Vêpres qu’il n’a pas', () => {
+    const headers = [
+      ...input.headers,
+      ...commemoratedHeaders('Sancti/07-08cc', 'S. Alii;;Simplex;;1.1', 'Regula'),
+    ];
+    const fixedEntries = [...input.fixedEntries, { monthDay: '07-08', file: 'Sancti/07-08cc' }];
     const memoriesAt = (hour: (typeof OFFICE_HOURS)[number]) =>
-      computeTestHour('2026-07-08', hour, input).commemorations;
-    expect(OFFICE_HOURS.filter((hour) => memoriesAt(hour) === null)).toEqual(['lauds', 'vespers']);
-    expect(memoriesAt('terce')).toEqual([]);
+      computeTestHour('2026-07-08', hour, { headers, fixedEntries }).commemorations;
+    expect(memoriesAt('lauds')).toMatchObject([
+      { file: 'Sancti/07-08cc', origin: 'day', side: 2, key: '8901', ruleLines: { text: 'Regula' } },
+    ]);
+    for (const hour of OFFICE_HOURS.filter((item) => item !== 'lauds')) expect(memoriesAt(hour)).toEqual([]);
+  });
+
+  it('vigile et texte inclus, à Laudes : leur origine est dite', () => {
+    // 14 août : une des quatre vigiles que 1960 commémore encore (`or` l. 840-842).
+    const office = computeTestHour('2026-08-14', 'lauds', {
+      headers: [
+        ...officeHeaders('Tempora/Pent11-5', 'Feria;;Feria;;1'),
+        ...officeHeaders('Sancti/08-14', 'S. Ficti;;Duplex;;3'),
+        {
+          domain: 'horas' as const,
+          file: 'Sancti/08-14',
+          section: 'Commemoratio 2',
+          text: '!Commemoratio S. ficti',
+        },
+        ...commemoratedHeaders('Sancti/08-14cc', 'S. Alii;;Simplex;;1.1', 'Regula'),
+        { domain: 'horas' as const, file: 'Sancti/08-14cc', section: 'Oratio Vigilia', text: 'Oratio' },
+      ],
+      fixedEntries: [
+        { monthDay: '08-14', file: 'Sancti/08-14' },
+        { monthDay: '08-14', file: 'Sancti/08-14cc' },
+      ],
+    });
+    expect(office.commemorations.map(({ file, origin }) => [file, origin])).toEqual([
+      ['Sancti/08-14cc', 'vigil'],
+      ['Sancti/08-14cc', 'day'],
+      ['Sancti/08-14', 'embedded'],
+    ]);
   });
 
   it('Écriture courante et règles lues : office, commun, « ex », Écriture', () => {
@@ -166,8 +201,11 @@ describe('Vêpres et Complies', () => {
   });
 
   it('Complies : le même office, sans le texte de la mémoire', () => {
-    const strong = [...input.headers, ...officeHeaders('Sancti/07-08', 'S. Ficti;;Duplex I classis;;6')];
-    const files = strong.filter((header) => header.text !== 'S. Ficti;;Duplex;;3');
+    const files = [
+      ...input.headers.filter(({ file }) => !file.startsWith('Sancti/')),
+      ...officeHeaders('Sancti/07-08', 'S. Ficti;;Duplex I classis;;6'),
+      ...commemoratedHeaders('Sancti/07-09', 'S. Majoris;;Duplex I classis;;6', undefined, 'Ant 1'),
+    ];
     const vespers = computeTestHour('2026-07-08', 'vespers', { ...input, headers: files });
     const compline = computeTestHour('2026-07-08', 'compline', { ...input, headers: files });
     expect(vespers).toMatchObject({
@@ -176,6 +214,7 @@ describe('Vêpres et Complies', () => {
       commemorationTitle: 'Commemoratio: S. Majoris',
       commemorated: { file: 'Sancti/07-09', side: 3 },
       concurrent: { file: 'Sancti/07-09', side: 1, rank: 6, isCommemoratedAtVespers: true },
+      commemorations: [{ file: 'Sancti/07-09', origin: 'concurrent', side: 1, key: '1000' }],
     });
     expect(compline).toMatchObject({
       file: 'Sancti/07-08',
@@ -187,18 +226,35 @@ describe('Vêpres et Complies', () => {
     });
   });
 
-  it('mémoire du jour sous une fête de Ire classe : côté 3 pour DO comme pour l’autre office', () => {
-    const headers = [
+  /** Un jour de IIe classe, puis une fête de Ire classe. */
+  const secondClassDay = (rank: string) => ({
+    ...input,
+    headers: [
       ...input.headers.filter((header) => header.file !== 'Sancti/07-08'),
-      ...officeHeaders('Sancti/07-08', 'S. Ficti;;Duplex II classis;;5', 'Regula sancti'),
-    ];
-    const office = computeTestHour('2026-07-08', 'vespers', { ...input, headers });
+      ...commemoratedHeaders('Sancti/07-08', rank, 'Regula sancti', 'Ant 3'),
+    ],
+  });
+
+  it('mémoire du jour sous une fête de Ire classe : côté 3 pour DO comme pour l’autre office', () => {
+    // « Dominica » : mémoire privilégiée (CR n. 108a, 111a).
+    const office = computeTestHour('2026-07-08', 'vespers', secondClassDay('Dominica ficta;;Duplex;;5'));
     expect(office).toMatchObject({
       file: 'Sancti/07-09',
       commemorated: { file: 'Sancti/07-08', side: 3 },
       concurrent: { file: 'Sancti/07-08', side: 3, rank: 5, isCommemoratedAtVespers: true },
+      commemorations: [{ origin: 'concurrent', side: 3, ruleLines: { text: 'Regula sancti' } }],
     });
     expect(office.ruleLines.commemoration?.text).toBe('Regula sancti');
+  });
+
+  it('fête de IIe classe sous une fête de Ire classe : annoncée, mais pas dite (l. 670-677 ; CR n. 111a)', () => {
+    const office = computeTestHour('2026-07-08', 'vespers', secondClassDay('S. Ficti;;Duplex;;5'));
+    expect(office).toMatchObject({
+      commemorated: { file: 'Sancti/07-08', side: 3 },
+      commemorationTitle: 'Commemoratio: S. Ficti',
+      concurrent: { file: 'Sancti/07-08', isCommemoratedAtVespers: false },
+      commemorations: [],
+    });
   });
 
   it('la règle de l’office choisi peut ôter cette mémoire : l’autre office reste, non commémoré', () => {
@@ -436,7 +492,7 @@ describe('le lendemain, vu de la veille', () => {
     expect(rankAt()).toBe(4.9);
   });
 
-  it('semaine du mois : celle du dimanche, le samedi soir', () => {
+  it('semaine du mois : celle de la dernière lecture de DO, le samedi soir (322 soirs de 2020-2050)', () => {
     const input = {
       headers: [
         ...officeHeaders('Tempora/Pent12-6', 'Sabbato;;Feria;;1'),
@@ -448,7 +504,10 @@ describe('le lendemain, vu de la veille', () => {
     const lauds = computeTestHour('2026-08-22', 'lauds', input);
     const vespers = computeTestHour('2026-08-22', 'vespers', input);
     expect(vespers).toMatchObject({ file: 'Tempora/Pent13-0', side: 1 });
-    expect([lauds.monthWeek, vespers.monthWeek]).toEqual(['083-6', '084-0']);
+    expect([lauds.monthWeek, vespers.monthWeek]).toEqual(['083-6', '083-6']);
+    // Un saint le samedi, un dimanche aussi : l'Écriture du samedi n'est pas relue, le dimanche l'est en dernier.
+    const withoutScripture = { headers: input.headers.filter(({ file }) => file !== 'Tempora/Pent12-6') };
+    expect(computeTestHour('2026-08-22', 'vespers', withoutScripture).monthWeek).toBe('084-0');
   });
 
   it('dernier jour accepté : Vêpres et Complies refusées, faute de lendemain', () => {

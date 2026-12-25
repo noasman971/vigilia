@@ -188,4 +188,18 @@ export const CONCURRENCE_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'concurrence.day-memory-without-vespers': {
+    summary: 'Pas de mémoire aux Vêpres : {file}.',
+    citations: cr('108', '111a', '111b'),
+    doSource: hc('l. 1473-1545'),
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'concurrence.vespers-memories': {
+    summary: 'Mémoires des Vêpres : {list}.',
+    citations: cr('104', '105', '106', '111a', '111b', '111c', '111d'),
+    doSource: [{ file: 'or', lines: 'l. 248-601' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
