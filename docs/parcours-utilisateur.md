@@ -124,7 +124,8 @@ liturgique : l'app ne dit pas jusqu'à quand Complies se disent.
   aussi.
 - Sans rien à reprendre, l'onglet s'ouvre au jour du téléphone, donc à Matines. De minuit à 3 h, une ligne sous la date
   propose la veille : la même heure, ou, depuis Matines, « Complies d'hier, mercredi 23 décembre ». Sur un autre jour que
-  celui du téléphone, une ligne ramène à aujourd'hui.
+  celui du téléphone, une ligne ramène à aujourd'hui, à la même heure ; mais la nuit, les Complies d'hier mènent aux
+  « Matines d'aujourd'hui », qui les suivent.
 
 Écartés :
 

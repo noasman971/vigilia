@@ -48,7 +48,7 @@ it('à 0 h 30, l’app rouvre les Complies de la veille à leur psaume, et leur 
   expect(screen).toHavePathname('/office');
   expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
   expect(getParts()).toHaveAccessibleName(/Psaume 33/);
-  await press('Complies d’aujourd’hui, jeudi 24 décembre');
+  await press('Matines d’aujourd’hui, jeudi 24 décembre');
   expect(queryDate(TONIGHT)).toBeOnTheScreen();
   expect(getParts()).toHaveAccessibleName(/Début/);
   await press('Complies d’hier, mercredi 23 décembre');
@@ -260,7 +260,7 @@ describe('minuit', () => {
     await passTime(new Date(2026, 11, 23, 23, 50));
     expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
     expect(
-      screen.getByRole('button', { name: 'Complies d’aujourd’hui, jeudi 24 décembre' }),
+      screen.getByRole('button', { name: 'Matines d’aujourd’hui, jeudi 24 décembre' }),
     ).toBeOnTheScreen();
     await pressTab('Aujourd’hui');
     await pressTab('Office');

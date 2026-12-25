@@ -100,7 +100,7 @@ describe('findOtherDay', () => {
   const compline = (date: string) => ({ date, hour: 'compline' }) as const;
 
   test('sur un autre jour, à toute heure : revenir à aujourd’hui', () => {
-    for (const phoneHour of [0, 12, 23]) {
+    for (const phoneHour of [3, 12, 23]) {
       expect(findOtherDay(compline(YESTERDAY), { today: TODAY, phoneHour })).toEqual({
         ...{ date: TODAY, hour: 'compline', label: 'Complies d’aujourd’hui' },
       });
@@ -113,6 +113,16 @@ describe('findOtherDay', () => {
     expect(find(2)).not.toBeNull();
     expect(find(0, '2027-01-01')?.date).toBe('2026-12-31');
     expect([3, 12, 23].map((phoneHour) => find(phoneHour))).toEqual([null, null, null]);
+  });
+
+  test('la nuit, les Complies de la veille mènent aux Matines du jour nouveau ; le jour, aux Complies', () => {
+    const find = (phoneHour: number, date = YESTERDAY) =>
+      findOtherDay(compline(date), { today: TODAY, phoneHour });
+    const matins = { date: TODAY, hour: 'matins', label: 'Matines d’aujourd’hui' };
+    expect([find(0), find(2)]).toEqual([matins, matins]);
+    expect(find(3)).toMatchObject({ date: TODAY, hour: 'compline' });
+    expect(find(0, '2026-12-22')).toMatchObject({ date: TODAY, hour: 'compline' });
+    expect(findOtherDay({ date: YESTERDAY, hour: 'vespers' }, NIGHT)?.label).toBe('Vêpres d’aujourd’hui');
   });
 
   test('depuis les Matines du jour nouveau, la veille propose ses Complies, pas ses Matines', () => {

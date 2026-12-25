@@ -95,13 +95,19 @@ export type OtherDay = HourAddress & { readonly label: string };
 
 /**
  * Autre jour où aller d'une touche. Un autre jour que celui du téléphone ramène à aujourd'hui ; de minuit à trois
- * heures, aujourd'hui propose la veille : la même heure, ou, depuis Matines qui ouvrent le jour, les Complies d'avant. Rien
- * d'autre : le reste du jour, une seule réponse est possible.
+ * heures, aujourd'hui propose la veille. À la même heure ; mais la nuit, des Complies d'hier aux Matines d'aujourd'hui, et
+ * retour : l'une suit l'autre. Rien d'autre : le reste du jour, une seule réponse est possible.
  */
 export function findOtherDay({ date, hour }: HourAddress, moment: PhoneMoment): OtherDay | null {
   const { today, phoneHour } = moment;
-  if (date !== today) return { date: today, hour, label: `${nameHour(hour)} d’aujourd’hui` };
-  if (phoneHour >= NIGHT_ENDS_AT) return null;
+  const isNight = phoneHour < NIGHT_ENDS_AT;
+  const lastNight = addDays(today, -1);
+  if (date !== today) {
+    const isBeforeMatins = isNight && date === lastNight && hour === 'compline';
+    const todayHour = isBeforeMatins ? 'matins' : hour;
+    return { date: today, hour: todayHour, label: `${nameHour(todayHour)} d’aujourd’hui` };
+  }
+  if (!isNight) return null;
   const lastHour = hour === 'matins' ? 'compline' : hour;
-  return { date: addDays(today, -1), hour: lastHour, label: `${nameHour(lastHour)} d’hier` };
+  return { date: lastNight, hour: lastHour, label: `${nameHour(lastHour)} d’hier` };
 }
