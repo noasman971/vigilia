@@ -11,7 +11,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 **Phase 6 en cours, dévotions et rappels** (25 décembre 2026), branche `feature/phase-6-devotions`. Conception, lots D0 à D12, état de chacun
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
-  rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). D5 et l'écran de D10 : pas encore relus.
+  rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
 - Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
   règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
 - Jamais essayés : écrans des dévotions sur un émulateur, force des vibrations, feuille de partage, choix d'un fichier.
