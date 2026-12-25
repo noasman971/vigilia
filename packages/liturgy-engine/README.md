@@ -124,6 +124,16 @@ fermée (`src/office/office-rule.ts`, `hour-rules.ts`). `readOfficeRule` lit une
 heure, `omitsSection` dit si une partie est omise. Une ligne inconnue va dans `unknownWords`, et un test avec la base
 échoue. Motifs de DO, licence MIT.
 
+Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 4.1, 6.3 et 9) : les **petites heures** et
+**Complies**, une fonction par partie, chacune testable seule (contexte : `MinorHourContext`, une part de `HourContext`) :
+
+- `src/office/minor-hours/` : psaumes et antienne de Prime, Tierce, Sexte, None et Complies
+  (`selectMinorHourPsalmody`), hymne, capitule, répons bref et verset ; lettrines et script d'une psalmodie, que Laudes
+  et Vêpres peuvent reprendre (`line-initials.ts`, `script-parts.ts`) ;
+- `src/office/compline/` : leçon brève, capitule, répons, *Nunc dimíttis* (décision `easterOctaveNuncDimittis`),
+  antienne de la Sainte Vierge ;
+- `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
+
 Psaumes, prières, [Rule] et textes de l'office sont exportés par `src/index.ts` ; l'app ne s'en sert pas encore.
 
 Code de Vigilia, rien de porté :

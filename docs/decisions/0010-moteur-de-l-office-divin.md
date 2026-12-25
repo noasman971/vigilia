@@ -276,7 +276,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   - **Ce que l'appelant dit à une prière** (`PrayerCircumstances`) : prêtre ou diacre ; preces ou litanies déjà dites.
 - **L9.** Psaumes et antiennes des petites heures, Prime comprise, et de Complies (`psalmi_minor`) ; hymnes ; capitule
   et répons bref, sauf ceux de Prime ; antienne mariale. Lit `rules.office` et `rules.exCommune`. Preuve : Complies,
-  première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies.
+  première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies. Fait : une fonction par
+  partie (`selectMinorHourPsalmody`, `readMinorHourHymn`, `readMinorHourChapter`, `readMinorHourResponsory`,
+  `readCompline…`, `selectComplineCanticle`, `readMarianAntiphon`), contexte `MinorHourContext`, une part de
+  `HourContext`. Prouvé partie par partie, l'office pris dans l'oracle ; l'heure entière attend L6 et L8.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre

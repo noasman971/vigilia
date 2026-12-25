@@ -192,7 +192,17 @@ recherche dans tout le Perl). Elle ne se porte pas.
   férie (n. 169), sauf psaumes propres aux grandes heures. Les 2 et 24 octobre ont les deux mots dans leur règle :
   `Psalmi Dominica` donne le dimanche à Laudes et à Vêpres, `Horas1960 feria` la férie aux petites heures. L'un n'ôte
   pas l'autre [exécuté, 2026-10-02 : Laudes 92, 99, 62, 210, 148 ; Tierce 79 et 81].
-- Une antienne du temps prend la place de celle du psautier : en Avent, en Carême, au temps pascal.
+- Une antienne du temps prend la place de celle du psautier : en Avent, en Carême, à la Passion, à l'office du temps
+  seulement ; au temps pascal, à tout office, Complies comprises. Du 17 au 23 décembre, sauf le dimanche, celle de la
+  férie (`[Adv42]` à `[Adv47]`, `ps` l. 156-167).
+- Antienne d'une petite heure, premier cas qui convient (`ps` l. 145-264) :
+  1. `Minores sine Antiphona` dans la règle de l'office : aucune ;
+  2. la section `[Ant Prima]`, `[Ant Tertia]`… de l'office, à tout rang : dimanches de la Septuagésime aux Rameaux,
+     et `Sancti/02-02-quadp` ;
+  3. `Antiphonas horas` dans la règle de l'office ou de son commun « ex », rang 6 ou plus : celle de Laudes ;
+  4. celle du temps ; 5. celle du psautier, au jour des psaumes choisis.
+
+  Complies n'ont que les cas 1, 4 (temps pascal) et 5.
 - Octaves de Pâques et de la Pentecôte : psaumes du dimanche, 53 à Prime (n. 172).
 - Complies du samedi, avant un dimanche : du samedi, psaumes 87, 102 (deux parts) (n. 166b). Avant une fête de Ire
   classe : du dimanche (n. 167b).
@@ -201,7 +211,13 @@ recherche dans tout le Perl). Elle ne se porte pas.
   exécuté, 2026-11-02, Tierce].
 - Prime de la Trinité : symbole de S. Athanase après les psaumes, avant la reprise de l'antienne (n. 203).
 - Fête du Seigneur de IIe classe un dimanche de la Septuagésime à la Quinquagésime : antiennes de Laudes, psaumes du
-  dimanche gardés à Prime (n. 174). À éprouver en 2042 et 2048.
+  dimanche gardés à Prime (n. 174). DO suit le Code : le 117 à Prime, et quatre antiennes propres, qui sont celles de
+  Laudes, dans un fichier à part (`Sancti/02-02-quadp`) [exécuté, 2042-02-02, 2048-02-02].
+
+Dans le moteur (lot L9) : `src/office/minor-hours/` (`selectMinorHourPsalmody`) et `src/office/compline/`. Une fonction
+par partie, chacune rend son texte et ses sources, ou l'absence ; les tables `MINOR_HOURS_PROVIDERS` et
+`COMPLINE_PROVIDERS` les donnent au répartiteur. Limite : au rang 6 ou plus, `Horas1960 feria` cache `Psalmi Dominica` au
+moteur, pas à DO ; aucun office n'a ces deux mots à ce rang.
 
 ### 4.2 Laudes et Vêpres
 
@@ -512,9 +528,18 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 
 ### 6.3 Petites heures
 
-- Hymne de l'ordinaire, toujours ; sauf Tierce à la Pentecôte et dans son octave, « Veni Creátor » (n. 186).
-- Capitule, répons bref et verset : de la même source (n. 244). `ca` l. 161-257.
-- Temps pascal : deux « Allelúja » au répons bref (n. 245 ; `ho` l. 705-734).
+- Hymne de l'ordinaire, toujours ; sauf Tierce à la Pentecôte et dans son octave, « Veni Creátor » (n. 186). Une hymne
+  propre des petites heures n'est jamais cherchée : il n'y en a pas dans la base, hors du Petit Office.
+- Capitule, répons bref et verset : de la même source (n. 244). `ca` l. 161-257. DO les cherche chacun à part, propre
+  puis commun, et le temps seulement si ni le répons ni le verset n'ont été trouvés : un propre peut donc avoir son
+  verset et le répons de son commun. Aucun fichier du calendrier général n'a de verset sans répons [lu dans la base ; un
+  test le garde]. Capitule de Tierce : celui de Laudes.
+- Temps pascal : deux « Allelúja » au répons bref (n. 245 ; `ho` l. 705-734). DO laisse là une ligne vide, que le moteur
+  ne met pas : seul écart, compté « aux lignes vides près ».
+- Preuve (lot L9) : hymne, psaumes et antiennes, capitule, répons et verset de Tierce, Sexte, None et Complies, hymne et
+  psaumes de Prime, leçon, cantique et antienne de la Vierge à Complies, égaux à DO sur 2026 (1 825 heures) et de
+  janvier 2020 à octobre 2023 (7 000 heures) : 0 écart, office de l'heure pris dans l'oracle. `npm run test:oracle` le
+  refait sur les jours à part (`office-minor-hours.test.ts`).
 
 ### 6.4 Omissions
 
