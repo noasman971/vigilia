@@ -303,8 +303,8 @@ chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée,
   (`isMemoryImposed`) ; sinon l'heure l'annoncerait sans la dire.
 - **Semaine du mois.** L'option de `monthWeeksOctoberNovember` change `monthWeek`, le titre de l'heure et ses textes, lus
   avec la même semaine (`HourOffice.monthWeekReading`, réunion des sept heures). Sous `last-weeks-omitted`, 2020-2050 :
-  l'antienne de Magnificat de 102 samedis soir ; rien de Laudes à None, ni à Complies ; Matines pas encore mesurées. Les
-  titres du calendrier et de la messe gardent `do`. `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322
+  l'antienne de Magnificat de 102 samedis soir, dont quatre dans la mémoire du dimanche (18 octobre, S. Luc) ; rien de Laudes à
+  None, ni à Complies ; Matines pas encore mesurées. Les titres du calendrier et de la messe gardent `do`. `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322
   soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
 - **Preuves.** Oracle des heures, 2020-2050, politique de fidélité : les 77 clés de l'office, 0 différence ; depuis la
   réunion, les textes de Laudes à Complies aussi (8.4). Passe des réglages : chaque écart est attribué à une décision
