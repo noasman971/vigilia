@@ -707,6 +707,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   dans `hour-decision-days.test.ts` (liturgy-cli), qui compose les heures de chaque jour pour garder ses nombres.
 - **Règle ajoutée ou ligne de DO changée au catalogue de Laudes et Vêpres** : compléter `EXPECTED` de
   `lauds-vespers-rule-citations.test.ts`, et le nombre de règles de `docs/fidelite.md`.
+- **`liturgie:comparer -- --hours`** lit deux oracles : celui des heures (`--hours-oracle`) et celui du calendrier (`--oracle`),
+  pour le contrôle de Laudes. Dans une copie de travail sans oracle, donner les deux chemins, sinon code 2.
 - **Ce que la comparaison des heures ne voit pas** : `normalizeHourText` réduit les lignes vides, et aucune clé ne voit
   `parentheses` : 0 écart ne prouve rien là. Un texte de l'office passe par `createScriptText`, qui dit ses parenthèses.
 - **`applyDecision`** : écrire l'identifiant en toutes lettres dans l'appel. `decision-register-files.test.ts` lit le texte des
