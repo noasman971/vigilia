@@ -11,6 +11,7 @@ import type { DoSourceCitation, RubricCitation } from './citations.ts';
 import type { RuleCatalogueEntry } from './rule-catalogue.ts';
 
 const cr = (...numbers: string[]): RubricCitation[] => numbers.map((number) => ({ source: 'CR', number }));
+const variationes = (number: string): RubricCitation => ({ source: 'VAR', number });
 const lines = (file: string, range: string): DoSourceCitation => ({ file, lines: range });
 const HYMNS = 'web/cgi-bin/horas/specials/hymni.pl';
 const CHAPTERS = 'web/cgi-bin/horas/specials/capitulis.pl';
@@ -195,8 +196,8 @@ export const LAUDS_AND_VESPERS_RULES = {
   },
   'vespers.ascension-antiphon': {
     summary:
-      'Antienne du « Magnificat », un vendredi entre l’Ascension et la Pentecôte : celle de l’Ascension.',
-    citations: cr('194'),
+      'Antienne du « Magnificat », un vendredi entre l’Ascension et la Pentecôte : celle de l’Ascension, comme DO.',
+    citations: [...cr('76a'), variationes('29a')],
     doSource: [lines('sp', 'l. 582-627')],
     isDoOnly: false,
     decisionIds: ['fridayBeforePentecostMagnificat'],
@@ -204,7 +205,7 @@ export const LAUDS_AND_VESPERS_RULES = {
   'vespers.preceding-sunday-antiphon': {
     summary:
       'Antienne du « Magnificat », un vendredi entre l’Ascension et la Pentecôte : celle des IIes Vêpres du dimanche d’avant.',
-    citations: cr('194'),
+    citations: [...cr('194'), variationes('26')],
     doSource: [lines('sp', 'l. 582-627')],
     isDoOnly: false,
     decisionIds: ['fridayBeforePentecostMagnificat'],
