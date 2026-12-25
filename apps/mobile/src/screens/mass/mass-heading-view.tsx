@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSettings } from '../../preferences/settings-context';
+import { useReadingColumn } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -15,7 +16,6 @@ import { useFocusIfChosen, useNoteChosenMass } from './chosen-mass';
 import { useMassActions } from './mass-actions';
 import type { MassChoice, MassHeading } from './mass-heading';
 import { resolveHeaderTitle, resolvePageTitle } from './mass-sizes';
-import { useReadingColumn } from './use-reading-column';
 
 /** Largeur du titre sur tablette, en corps. */
 const TABLET_TITLE_EM = 13;

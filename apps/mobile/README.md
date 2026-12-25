@@ -85,8 +85,8 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
-| `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
-| `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
+| `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
+| `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
 | `navigation/` | Barre des onglets, « Retour », barre de lecture, messe à reprendre au lancement (`launch-resume.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |

@@ -13,8 +13,8 @@
 
 Marques : **vérifié**, lu pour cette note dans le code, la base ou une documentation officielle ; **lu**, repris d'une étude
 sans nouvelle lecture ; **mesuré** ; **supposé** ; **pas testé**.
-Aucune ligne de code n'est écrite, et rien n'a été essayé sur un téléphone. Note relue et corrigée le même jour : adresses
-relues dans la base, faits techniques relus à leur source, lots redécoupés.
+Rien n'a été essayé sur un téléphone. État du code : section 9.5. Note relue et corrigée le même jour : adresses relues dans
+la base, faits techniques relus à leur source, lots redécoupés.
 
 ## 1. Contexte
 
@@ -547,6 +547,12 @@ Un fichier partagé n'a qu'un lot à la fois, dans cet ordre :
 
 Hors des lots : `packages/liturgy-engine`, `content-reader`, `text-markup` et `content-schema`. Un défaut trouvé là se
 signale à la phase 5.
+
+### 9.5 État des lots
+
+| Lot | État | Ce qui diffère du contrat, et pourquoi |
+|---|---|---|
+| D0 | Codé le 25 décembre 2026, pas relu | Le facteur de taille (`sizeRatio`) multiplie la taille choisie **avant** le plafond de 12 % de la largeur : une page courte grossit sans couper un mot long. À la place des captures : l'arbre de rendu de cinq adresses de l'app, dans trois fenêtres, est le même au caractère près avant et après (script jetable). Pas essayé à l'écran |
 
 ## 10. Hors de la phase
 

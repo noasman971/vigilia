@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
+import { useReadingColumn } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -14,7 +15,6 @@ import { useMassActions } from './mass-actions';
 import type { MassScreenBlock, TranslationChoice } from './mass-blocks';
 import { MassHeadingView } from './mass-heading-view';
 import type { OmissionBlock } from './mass-page';
-import { useReadingColumn } from './use-reading-column';
 
 /** Rend un bloc de la page. Fonction du module : la même à chaque rendu, sinon 300 blocs se redessinent. */
 export function renderMassBlock(block: MassScreenBlock): JSX.Element {
