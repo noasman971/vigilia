@@ -641,7 +641,9 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Vigile (`or` l. 833-889 ; n. 252) : antienne et verset du psautier, oraison propre. Aucun cas en 2020-2050 ; égale à DO
   sur les quatre vigiles que cette fonction garde en 1960, appelée seule.
 - DO tait une mémoire sans oraison, et écrit « versus missing » si aucun verset n'est trouvé (l. 750, 810) : le moteur
-  rend une **absence**. Aucun cas en 2020-2050.
+  rend une **absence**. Un titre qui manque aussi, après « Commemorátio ». Aucun cas en 2020-2050.
+- Un dimanche d'août à novembre dit dans son titre sa semaine du mois (« III. Augusti ») : les mots viennent de
+  `Psalterium/Comment` `[Hebdomadae]` et `[Menses]`, qui entrent aux sources du titre.
 - Une même antienne ne se redit pas dans une heure ; un texte du même commun change de place ; une même oraison aussi
   (n. 253-258). DO n'a pas cette règle, et le moteur non plus. **Aucun cas en 2020-2050** [exécuté] : dans les 4 062 heures
   à mémoire, ni antienne, ni verset, ni oraison dits deux fois.
@@ -651,12 +653,22 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   (n. 110a ; règle `Sub unica conc`, `or` l. 220-227). Aux autres heures, la première oraison seule. Quand une autre
   mémoire suit, chaque texte garde la sienne (n. 249) : « Per Dóminum » se dit deux fois à Laudes de neuf 22 février de
   2020-2050 (2027), et à Vêpres de dix [exécuté].
-- n. 110c, la mémoire de l'un appelle aussitôt celle de l'autre : aucun cas en 2020-2050 [exécuté], non codé.
+- La mémoire de l'un appelle aussitôt celle de l'autre (n. 110c). Rien à coder : l'oraison de la Chaire de S. Pierre
+  (`Sancti/02-22 [Oratio]`) contient déjà S. Paul. Cette mémoire se dit à Laudes seulement, un 22 février qui tombe le
+  dimanche de la Sexagésime ou de la Quinquagésime : **aucun cas en 2020-2050** ; avant, 1976, 1981, 1987, 1998, 2004 et
+  2009 ; après, 2060, 2071, 2082, 2088, 2093 et 2099 [exécuté, liste de Laudes du moteur, 1960-2100]. Sa conclusion :
+  8.3.
 
 ### 8.3 Conclusions et litanies
 
 - Mémoires : chacune perd sa conclusion, et celle de la dernière se dit une seule fois, à la fin (n. 249 ; `or`
   l. 603-625, 628-649). L'oraison du jour garde la sienne.
+- **Une exception : deux conclusions de suite**, à la mémoire de la Chaire de S. Pierre (8.2, mêmes jours). En 1960, DO
+  n'ôte d'une mémoire que sa première conclusion (`or` l. 644), ici « Qui vivis », de S. Pierre. S. Paul garde « Per
+  Dóminum », puis « Qui vivis » se dit à la fin [exécuté, 2060-02-22 et 2088-02-22]. C'est contre les n. 110 (deux
+  oraisons qui n'en font qu'une) et 249. Pour ses autres versions, DO n'en garde qu'une, la dernière (l. 634-643) [lu]. Le
+  moteur suit DO, et l'explication le dit (`oration.two-conclusions`, règle propre à DO). **Question au propriétaire** :
+  (a) comme DO ; (b) une seule conclusion, celle de la dernière oraison (n. 110, 249), recommandé.
 - Début et fin des heures (n. 178, 179) : Matines « Dómine, lábia mea » ; Laudes, petites heures et Vêpres « Deus, in
   adjutórium » ; Complies « Jube, domne » ; fin « Fidélium ánimæ », sauf Prime et Complies, qui ont une bénédiction.
   Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : 2.1.
@@ -681,6 +693,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   gabarit ou l'heure écrite en entier ; Tierce, Sexte et None du 2 novembre (31 jours).
 - Liste de Laudes : fichier, sorte et clé de `computeLaudesCommemorations` égaux à la liste prise dans l'oracle, 11 323
   jours, dont 3 420 avec mémoire [exécuté ; script jetable].
+- Sources (ADR 0010, 3.2, point 6) : dans les 155 812 morceaux que rend le lot en 2020-2050 (petites heures : Tierce
+  seule), chaque mot de plus de trois lettres se trouve dans une source déclarée [exécuté ; script jetable].
 - Jours à part, avec Perl : `npm run test:oracle` (`office-orations.test.ts`). Sans base : `test/office/orations/` du moteur
   et `test/liturgy/orations-reading.test.ts` de `tools/reference`.
 
