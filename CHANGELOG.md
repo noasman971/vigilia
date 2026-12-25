@@ -64,6 +64,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Modifié
 
+- Thème clair : fond crème, `RGB(244, 239, 228)`, choisi par le propriétaire le 26 décembre 2026, à la place du gris vert. Les
+  blocs, les barres et les filets prennent les mêmes tons chauds. L'encre, le rouge des rubriques et les couleurs liturgiques
+  ne changent pas ; chaque texte y est au moins aussi lisible qu'avant.
 - Moteur : les sources d'un graduel ne citent plus que le texte rendu (trait ou graduel pascal), et celles d'une section ne
   citent plus la règle du jour, lue sans être montrée. Aucun texte ne change.
 - Icône et image de démarrage : la lampe sur son fil, dessin du projet. Les images du modèle Expo, qui montraient le logo

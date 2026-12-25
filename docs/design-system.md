@@ -38,7 +38,7 @@ Aucune couleur, mesure ou durée n'est écrite dans un composant.
 
 | Thème | Usage | Particularité |
 |---|---|---|
-| Clair | De jour | Gris vert très pâle, encre presque noire |
+| Clair | De jour | Crème, `RGB(244, 239, 228)` (choix du propriétaire, 26 décembre 2026), encre presque noire |
 | Sombre | De nuit | Fond presque noir |
 | Église | Église sombre | Noir chaud, encre ambrée, presque pas de bleu. Les lettrines ne sont pas rouges : l'œil va au texte |
 | Système | Au départ | Clair ou sombre, selon le téléphone. « Église » se choisit toujours à la main |
