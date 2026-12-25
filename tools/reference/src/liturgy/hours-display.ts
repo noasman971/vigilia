@@ -1,8 +1,8 @@
 /**
  * Heure du moteur sous la forme que Divinum Officium (DO) affiche, et ce que cette mise en page ajoute, ôté des deux
  * côtés : pour comparer un texte entier (phase 5, lots L5 et L8). `displayVerse` suit horasscripts.pl (`handleverses`
- * l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
- * THIRD_PARTY_LICENSES.md.
+ * l. 398-424), `displayLesson` specmatins.pl (`format_lectio` l. 1405-1465) de Divinum Officium (licence MIT, Copyright
+ * (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
  */
 import type { ComposedHour, HourItem, PsalmPiece, PsalmReading } from '@vigilia/liturgy-engine';
 
@@ -50,6 +50,10 @@ const addFinalDots = (text: string): string =>
     (_line, ant: string, mark = '') => `${ant}.${mark}`,
   );
 
+/** Leçon de Matines : DO met une majuscule au premier mot de chaque verset numéroté (« 2 Per quem… »). */
+export const displayLesson = (text: string): string =>
+  text.replace(/^(\d+\s+)(.)/gmu, (_match, number: string, first: string) => number + first.toUpperCase());
+
 /** Marques de mise en page, blancs, rang des psaumes : ce que l'affichage de DO change sans toucher au texte. */
 export const removeLayout = (text: string): string =>
   text
@@ -69,11 +73,12 @@ export const removeLayout = (text: string): string =>
  *   comparent à part.
  */
 export function displayHour({ parts }: ComposedHour, hasOwnTitles: boolean): string {
-  const lines = parts.flatMap(({ title, blocks }) => [
+  const lines = parts.flatMap(({ key, title, blocks }) => [
     ...(hasOwnTitles && title !== null ? [title] : []),
     ...blocks.flatMap((block) => [
       ...(block.title === null ? [] : [block.title]),
-      ...block.items.map(displayItem),
+      // Seules les leçons ont des versets numérotés hors d'un psaume.
+      ...block.items.map(displayItem).map(key === 'nocturns' ? displayLesson : String),
     ]),
   ]);
   return removeLayout(lines.join('\n'));

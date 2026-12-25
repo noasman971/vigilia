@@ -1,5 +1,6 @@
-// Matines face à Divinum Officium (npm run test:oracle ; phase 5, lot L12) : invitatoire, hymne, psaumes, antiennes et
-// versets, absolutions et bénédictions ; puis le script de ces trois sections. Leçons, répons et Te Deum : lot L13.
+// Matines face à Divinum Officium (npm run test:oracle ; phase 5, lots L12 et L13) : invitatoire, hymne, psaumes,
+// antiennes et versets, absolutions et bénédictions, leçons, répons et Te Deum ; le script de ces trois sections ; et tout
+// le texte affiché, l'oraison prise dans la sortie de DO.
 //
 // Les jours où une règle change quelque chose, et des jours rares hors de 2020-2050. L'office de l'heure est pris dans la
 // sortie de DO. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
@@ -11,12 +12,19 @@ import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/conten
 import type { ComparableValue } from '../src/liturgy/comparable-day.ts';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
-import type { MatinsPart } from '../src/liturgy/matins-reading.ts';
 import { useHoursOracle } from './support/hours-process.ts';
-import { compareMatins, type MatinsComparison } from './support/matins-comparison.ts';
+import {
+  compareMatins,
+  compareWholeMatins,
+  type MATINS_KEYS,
+  type MatinsComparison,
+  type WholeMatins,
+} from './support/matins-comparison.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();
+
+type MatinsKey = (typeof MATINS_KEYS)[number];
 
 /** Périodes, dates comprises. */
 const PERIODS: readonly (readonly [from: string, to: string])[] = [
@@ -45,6 +53,27 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
   // Annonciation remise après l'octave de Pâques ; vigile de Noël un dimanche.
   ['2027-04-05', '2027-04-05'],
   ['2028-12-24', '2028-12-24'],
+  // Leçons : jours que nomme une décision (S. Jacques, 12 janvier, S. Paul) ; Écriture de S. Jacques le 11 mai ;
+  // dimanche dans l'octave de Noël.
+  ['2021-05-02', '2021-05-02'],
+  ['2030-01-12', '2030-01-12'],
+  ['2027-01-25', '2027-01-25'],
+  ['2020-05-11', '2020-05-11'],
+  ['2024-12-29', '2024-12-29'],
+  // Quatre-Temps : Carême, Pentecôte, septembre, Avent.
+  ['2026-02-25', '2026-02-28'],
+  ['2026-05-27', '2026-05-30'],
+  ['2026-09-23', '2026-09-26'],
+  ['2026-12-16', '2026-12-19'],
+  // Vigiles de S. Jean et de l'Assomption ; semaines du mois, d'août à novembre ; dédicace des basiliques.
+  ['2026-06-23', '2026-06-24'],
+  ['2026-08-14', '2026-08-15'],
+  ['2026-08-30', '2026-09-01'],
+  ['2026-10-25', '2026-10-27'],
+  ['2026-11-07', '2026-11-09'],
+  ['2026-11-15', '2026-11-18'],
+  // Hors de 2020-2050 : début de l'épître de S. Jean, le lendemain de son 6 mai.
+  ['1989-05-07', '1989-05-07'],
   // Hors de 2020-2050 : Pâques le 23 mars, l'Annonciation et S. Joseph remis ; Pâques le 24 avril, S. Marc remis.
   ['2008-03-31', '2008-04-01'],
   ['2011-04-25', '2011-04-26'],
@@ -52,6 +81,7 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
 
 let database: OpenedContentDatabase | undefined;
 const comparisons: MatinsComparison[] = [];
+const wholes: WholeMatins[] = [];
 
 beforeAll(async () => {
   if (!existsSync(PUBLIC_DATABASE_PATH)) {
@@ -62,18 +92,19 @@ beforeAll(async () => {
   await runWithLimit(PERIODS, 2, async ([from, to]) => {
     const hours: readonly OracleHour[] = await runHours({ from, to, hours: ['Matutinum'] });
     comparisons.push(...hours.flatMap((hour) => compareMatins(hour, base)));
+    wholes.push(...hours.map((hour) => compareWholeMatins(hour, base)));
   });
 });
 afterAll(() => database?.close());
 
 /** Valeur du moteur, égale à celle de DO : le premier test le prouve. */
-function findValue(date: string, part: MatinsPart): ComparableValue {
+function findValue(date: string, part: MatinsKey): ComparableValue {
   const found = comparisons.find((unit) => unit.date === date && unit.what === part);
   if (found === undefined) throw new Error(`Matines non demandées : ${date}.`);
   return found.engine;
 }
 
-const findList = (date: string, part: MatinsPart): readonly string[] =>
+const findList = (date: string, part: MatinsKey): readonly string[] =>
   findValue(date, part) as readonly string[];
 
 /** Antiennes dites avant leurs psaumes, nocturne par nocturne. */
@@ -90,7 +121,7 @@ const countPsalms = (date: string): number =>
     .join('\n')
     .match(/^&psalm\(/gmu)?.length ?? 0;
 
-const listEmptyDates = (part: MatinsPart) =>
+const listEmptyDates = (part: MatinsKey) =>
   comparisons
     .filter(({ what, status }) => what === part && status === 'bothEmpty')
     .map(({ date }) => date)
@@ -100,9 +131,9 @@ describe('Matines égales à Divinum Officium', () => {
   test('aucun écart : ni une clé, ni une ligne du script', () => {
     const failed = comparisons.filter(({ status }) => status === 'different' || status === 'not-assembled');
     expect(failed.map(({ date, what }) => `${date} ${what}`)).toEqual([]);
-    // Cinq clés et trois sections par jour ; aucune n'est égale aux lignes vides près.
+    // Huit clés et trois sections par jour ; aucune n'est égale aux lignes vides près.
     const days = new Set(comparisons.map(({ date }) => date)).size;
-    expect(comparisons).toHaveLength(8 * days);
+    expect(comparisons).toHaveLength(11 * days);
     expect(comparisons.filter(({ status }) => status === 'identicalModuloBlankLines')).toEqual([]);
     expect(comparisons.filter(({ status }) => status === 'identical').length).toBeGreaterThan(500);
   });
@@ -118,6 +149,16 @@ describe('Matines égales à Divinum Officium', () => {
     expect(listEmptyDates('nocturns')).toEqual([]);
     expect(listEmptyDates('absolutions')).toEqual([...triduum, allSouls]);
     expect(listEmptyDates('benedictions')).toEqual([...triduum, allSouls]);
+    for (const key of ['lessons', 'responsories', 'teDeum'] as const) expect(listEmptyDates(key)).toEqual([]);
+  });
+
+  test('Matines entières : tout le texte affiché, l’oraison prise dans l’oracle', () => {
+    const days = new Set(comparisons.map(({ date }) => date)).size;
+    expect(wholes).toHaveLength(days);
+    for (const { date, reference, engine } of wholes) {
+      expect(engine, date).toBe(reference);
+      expect(engine.length, date).toBeGreaterThan(2000);
+    }
   });
 });
 

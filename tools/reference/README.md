@@ -499,9 +499,9 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de l'oracle, par
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
-`office-matins.test.ts` (lot L12 : Matines sans leurs leçons, lues par `matins-reading.ts` et jugées par
-`test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections ; jours à part de 2026 à 2028,
-2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
+`office-matins.test.ts` (lots L12 et L13 : Matines, leçons comprises, lues par `matins-reading.ts` et jugées par
+`test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections et tout le texte affiché,
+l'oraison prise dans l'oracle en attendant le lot L11 ; jours à part de 2020 à 2030, 1989, 2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
 derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts` (lot L9 : lignes de Perl que citent leurs
 règles) n'exige que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses défauts probables
 (2 mai 2021) : ce n'est pas une validation des rubriques.
@@ -971,7 +971,8 @@ champs et les mémoires ; aucune partie sans clé.
 
 Une heure peut avoir chaque partie juste et rester fausse : une partie oubliée, déplacée, un appel non développé. Cette
 commande compose l'heure **entière** (`composeHour`) et la compare à Divinum Officium : étiquettes dans l'ordre, lignes de
-chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`).
+chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`). DO met une majuscule à
+chaque verset numéroté d'une leçon de Matines : `displayLesson` la refait, le moteur garde le texte de la base.
 
 ```
 npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
