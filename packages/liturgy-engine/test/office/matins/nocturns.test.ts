@@ -215,8 +215,13 @@ describe('antienne que la règle remplace', () => {
     expect(readThird({ rule, day: { week: 'Pasc1' } })).toEqual([['Alia, allelúja.', 931, 932, 933]]);
   });
 
-  test('sans la section, rien ne change ; la règle n’est pas notée', () => {
+  test('sans la section, son absence à sa place ; la règle n’est pas notée', () => {
     const rule = `${NINE}\nAnt Matutinum 11 special`;
+    expect(readThird({ headers: OWN, rule })).toEqual([
+      ['Propria 31 * ficta.', 931],
+      ['<Ant Matutinum 11>', 932],
+      ['Propria 33 * ficta.', 933],
+    ]);
     expect(read({ rank: 6, headers: OWN, rule }).rules).not.toContain('matins.special-antiphon');
     expect(read({ rank: 6, headers, rule }).rules).toContain('matins.special-antiphon');
   });

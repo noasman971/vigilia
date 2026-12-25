@@ -74,24 +74,36 @@ function nameMysteryVerse({ office, commemoration }: PrimeContext['rules']): Ver
   return name === null ? null : { name, ruleId: 'prime.commemorated-verse' };
 }
 
-/** Verset qui remplace « Qui sedes », ou `null` ; sa règle notée. */
-function readVerse(context: PrimeContext): OfficeText | null {
+/** Vrai si un nom n'appelle aucun verset : aucun nom, ou celui du Carême, qui n'a pas le sien. */
+const isWithoutVerse = (name: string): boolean => name === '' || name.startsWith('Quad');
+
+/**
+ * Verset qui remplace « Qui sedes », ou `null` ; sa règle notée. Un verset nommé que la base n'a pas est une absence :
+ * « Qui sedes » n'est pas celui du jour.
+ */
+function readVerse(context: PrimeContext): OfficeText | HourAbsence | null {
   const { texts } = context;
   const own = readOfficeText(texts, texts.winner, 'Versum Prima');
   const { name, ruleId } =
     own === null ? nameVerse(context) : { name: '', ruleId: 'prime.proper-verse' as const };
-  const verse =
-    own ??
-    (name === '' ? null : readOfficeText(texts, { file: PRIME_FILE, overlay: null }, `Responsory ${name}`));
-  notePrimeRule(context, verse === null ? 'prime.ordinary-verse' : ruleId);
-  return verse;
+  if (own === null && isWithoutVerse(name)) {
+    notePrimeRule(context, 'prime.ordinary-verse');
+    return null;
+  }
+  notePrimeRule(context, ruleId);
+  return own ?? readMinorHourSection(context, `Responsory ${name}`, PRIME_FILE);
 }
 
 /** Rang du verset dans le répons : « R.br. … », « R. … », « V. … ». */
 const VERSE_LINE = 2;
 
-/** Répons où le verset du jour prend la place de « Qui sedes », avec les sources des deux. */
-function replaceVerse(responsory: OfficeText, verse: OfficeText): OfficeText {
+/** Répons où le verset du jour prend la place de « Qui sedes », avec les sources des deux ; ou celui des deux qui manque. */
+function replaceVerse(
+  responsory: OfficeText | HourAbsence,
+  verse: OfficeText | HourAbsence | null,
+): OfficeText | HourAbsence {
+  if (verse === null || 'kind' in responsory) return responsory;
+  if ('kind' in verse) return verse;
   const lines = responsory.text.split('\n');
   lines[VERSE_LINE] = `V. ${verse.text.trimEnd()}`;
   return { text: lines.join('\n'), sources: [...responsory.sources, ...verse.sources] };
@@ -103,9 +115,8 @@ function replaceVerse(responsory: OfficeText, verse: OfficeText): OfficeText {
  */
 export function readPrimeResponsory(context: PrimeContext): ResponsoryAndVersicle {
   const responsory = readMinorHourSection(context, 'Responsory', PRIME_FILE);
-  const verse = readVerse(context);
   return finishResponsory(context, {
-    responsory: 'kind' in responsory || verse === null ? responsory : replaceVerse(responsory, verse),
+    responsory: replaceVerse(responsory, readVerse(context)),
     versicle: readMinorHourSection(context, 'Versum', PRIME_FILE),
   });
 }

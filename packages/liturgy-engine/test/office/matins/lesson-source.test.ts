@@ -222,14 +222,54 @@ describe('un seul nocturne', () => {
       { Lectio4: 'Quarta.', Lectio5: '!Sermo 1\nQuinta.' },
       'Quarta.',
     ],
-    ['rien après une leçon qui manque', { Lectio4: 'Quarta.', Lectio6: 'Sexta.' }, 'Quarta.'],
+    ['une 5e qui manque est dite absente', { Lectio4: 'Quarta.', Lectio6: 'Sexta.' }, 'Quarta. & <Lectio5>'],
+    [
+      'une 6e qui manque est dite absente',
+      { Lectio4: 'Quarta.', Lectio5: 'Quinta.' },
+      'Quarta. & Quinta. & <Lectio6>',
+    ],
+    [
+      'une 5e que ses conditions vident n’est pas absente',
+      { Lectio4: 'Quarta.', Lectio5: '(rubrica tridentina)\nVetus.' },
+      'Quarta.',
+    ],
     ['sans leçon propre : la 4e du commun, seule', {}, 'Communis lectio 4.'],
   ])('IIIe classe sans leçon abrégée : %s (n. 221b)', (_, sections, expected) => {
     const headers = [...officeSections(TEST_OFFICE_FILE, sections), ...COMMON];
     const { lessons, rules } = read({ day: { commune: commune('Commune/C4', 'vide') }, headers });
     expect(lessons[2]).toBe(`${expected} / Te Deum`);
     // Une seule leçon n'en réunit pas plusieurs : la phrase ne le dit pas.
-    expect(rules.includes('matins.second-nocturn-joined')).toBe(expected.includes('&'));
+    expect(rules.includes('matins.second-nocturn-joined')).toBe(/\. & [^<]/u.test(expected));
+  });
+
+  test('offices de 1960 dont la 3e leçon tient dans la seule 4e : rien d’absent', () => {
+    for (const file of ['Sancti/01-25r', 'Sancti/11-18r']) {
+      const headers = officeSections(file, { Lectio4: 'Quarta.' });
+      expect(read({ day: { file }, headers }).lessons[2], file).toBe('Quarta. / Te Deum');
+    }
+  });
+
+  test('l’ancienne 3e leçon : réunie à la 2e, absente à sa place, ou que l’office n’a pas', () => {
+    const readSecond = (file: string, sections: Readonly<Record<string, string>>) => {
+      const others = { Lectio1: 'Prima.', Lectio94: 'Contracta.', Responsory3: 'R. Ficta.' };
+      const headers = officeSections(file, { ...others, ...sections });
+      const { lessons, rules } = read({ day: { file }, headers });
+      return [
+        lessons[1]!.replace(' / Ficta.+', ''),
+        rules.find((id) => id.startsWith('matins.second-lesson')) ?? null,
+      ];
+    };
+    const both = { Lectio2: 'Secunda.', Lectio3: 'Tertia.' };
+    expect(readSecond(TEST_OFFICE_FILE, both)).toEqual(['Secunda. & Tertia.', 'matins.second-lesson-joined']);
+    // La phrase « réunit les anciennes deuxième et troisième » n'est dite que si les deux sont lues.
+    expect(readSecond(TEST_OFFICE_FILE, { Lectio2: 'Secunda.' })).toEqual(['Secunda. & <Lectio3>', null]);
+    expect(readSecond(TEST_OFFICE_FILE, { Lectio3: 'Tertia.' })[0]).toBe('<Lectio2>');
+    for (const file of ['Sancti/01-25r', 'Sancti/10-24']) {
+      expect(readSecond(file, { Lectio2: 'Secunda.' }), file).toEqual([
+        'Secunda.',
+        'matins.second-lesson-alone',
+      ]);
+    }
   });
 
   test('férie à homélie commémorée : le commun remplace l’Écriture absente, sauf une vigile', () => {

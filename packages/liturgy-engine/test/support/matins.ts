@@ -165,7 +165,8 @@ const showResponsory = (found: OfficeText | HourAbsence): string => {
 };
 
 /**
- * Leçons en bref, une ligne chacune : son texte, puis son répons (« + » : avec « Glória Patri ») ou « Te Deum ». Refuse une
+ * Leçons en bref, une ligne chacune : son texte, la suite qui manque (« <Lectio3> »), puis son répons (« + » : avec « Glória
+ * Patri ») ou « Te Deum ». Refuse une
  * leçon dont l'explication dit autre chose que ce qui est lu (`listExplanationProblems`).
  * @param context Contexte de l'heure.
  * @param count Nombre de leçons.
@@ -174,7 +175,8 @@ export const showLessons = (context: MatinsContext, count: 3 | 9 = 3): readonly 
   Array.from({ length: count }, (_, index) => {
     const problems = listExplanationProblems(context, index + 1);
     if (problems.length > 0) throw new Error(problems.join('\n'));
-    const { lesson, responsory, hasTeDeum } = computeMatinsLesson(context, index + 1);
+    const { lesson, missing, responsory, hasTeDeum } = computeMatinsLesson(context, index + 1);
     const said = showText(lesson).replace('\n$Tu autem', '').replaceAll('\n\n', ' & ').replaceAll('\n', ' ');
-    return `${said} / ${responsory === null ? (hasTeDeum ? 'Te Deum' : '?') : showResponsory(responsory)}`;
+    const rest = missing === null ? '' : ` & ${showText(missing)}`;
+    return `${said}${rest} / ${responsory === null ? (hasTeDeum ? 'Te Deum' : '?') : showResponsory(responsory)}`;
   });

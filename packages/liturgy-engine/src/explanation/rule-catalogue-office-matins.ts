@@ -252,6 +252,14 @@ export const MATINS_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'matins.gospel-blessing-on-rogation-monday': {
+    summary:
+      'Lundi des Rogations : « Evangélica léctio » avant la première leçon, qui n’est plus une homélie mais l’Écriture du jour.',
+    citations: [],
+    doSource: [lines('l. 618-623')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
   'matins.blessing-of-saint': {
     summary: 'Bénédiction du saint dont c’est la fête, d’après le titre et la ligne de rang de l’office.',
     citations: cr('208'),
@@ -272,6 +280,14 @@ export const MATINS_RULES = {
     citations: cr('208'),
     doSource: [lines('l. 652-657')],
     isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.weekday-blessings-on-carmel-saturday': {
+    summary:
+      '16 juillet, un samedi : absolution et bénédictions du nocturne qui revient au jour de la semaine, et non celles de la Sainte Vierge.',
+    citations: [],
+    doSource: [lines('l. 567, 652-657')],
+    isDoOnly: true,
     decisionIds: [],
   },
   'matins.lessons-of-office': {
@@ -313,7 +329,7 @@ export const MATINS_RULES = {
   'matins.lessons-of-christmas': {
     summary:
       'Temps de Noël : l’Écriture du Ier nocturne est celle de Noël, ou celle du jour au temps de Noël.',
-    citations: cr('212', '217', '220'),
+    citations: cr('176', '212', '217', '220'),
     doSource: [lines('l. 818-820, 1700-1741')],
     isDoOnly: false,
     decisionIds: [],
@@ -323,6 +339,13 @@ export const MATINS_RULES = {
     citations: cr('220a', '221a'),
     doSource: [lines('l. 1051-1056, 1946-1960')],
     isDoOnly: false,
+    decisionIds: [],
+  },
+  'matins.second-lesson-alone': {
+    summary: 'Un seul nocturne : la deuxième leçon se dit seule, l’office n’ayant pas d’ancienne troisième.',
+    citations: [],
+    doSource: [lines('l. 1051-1056, 1946-1960')],
+    isDoOnly: true,
     decisionIds: [],
   },
   'matins.sunday-homily': {

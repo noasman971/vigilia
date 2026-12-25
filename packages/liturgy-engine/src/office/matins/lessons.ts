@@ -26,15 +26,20 @@ export type MatinsLesson = {
   readonly number: number;
   /** Texte de la base et l'appel de « Tu autem » ; « N. » n'est pas encore remplacé. */
   readonly lesson: OfficeText | HourAbsence;
+  /** Suite d'une leçon réunie que la base n'a pas : « Tu autem » vient alors après elle, et non dans `lesson`. */
+  readonly missing: HourAbsence | null;
   /** `null` : le *Te Deum* le remplace. */
   readonly responsory: OfficeText | HourAbsence | null;
   /** *Te Deum* après cette leçon : la dernière seule en a un. */
   readonly hasTeDeum: boolean;
 };
 
-/** Leçon finie par « Tu autem », sauf au triduum et aux défunts (CR n. 216, à vérifier). */
+/** Vrai si une leçon finit par « Tu autem » : partout, sauf au triduum et aux défunts (CR n. 216, à vérifier). */
+const hasEnding = ({ rules }: MatinsContext): boolean => !rules.office.matins.hasNoBlessings;
+
+/** Leçon finie par « Tu autem ». */
 function addEnding(context: MatinsContext, lesson: OfficeText | HourAbsence): OfficeText | HourAbsence {
-  if ('kind' in lesson || context.rules.office.matins.hasNoBlessings) return lesson;
+  if ('kind' in lesson || !hasEnding(context)) return lesson;
   return { ...lesson, text: lesson.text.replace(/~?\s*$/, () => `\n${LESSON_ENDING}`) };
 }
 
@@ -44,13 +49,14 @@ function addEnding(context: MatinsContext, lesson: OfficeText | HourAbsence): Of
  * @param lesson Rang de la leçon : de 1 à 3, ou de 1 à 9.
  */
 export function computeMatinsLesson(context: MatinsContext, lesson: number): MatinsLesson {
-  const { lesson: found, source } = readLesson(context, lesson);
+  const { lesson: found, missing, source } = readLesson(context, lesson);
   const isLast = lesson === getLastLesson(context);
   const hasTeDeum = isLast && isTeDeumSaid(context);
   if (isLast) noteMatinsRule(context, hasTeDeum ? 'matins.te-deum' : 'matins.te-deum-omitted');
   return {
     number: lesson,
-    lesson: addEnding(context, found),
+    lesson: missing === null ? addEnding(context, found) : found,
+    missing,
     responsory: hasTeDeum ? null : readResponsory(context, lesson, source),
     hasTeDeum,
   };
@@ -63,6 +69,17 @@ function createItem({ texts }: MatinsContext, found: OfficeText | HourAbsence): 
   return { kind: 'script', text, parentheses: 'said', sources };
 }
 
+/** Leçon à dire ; après elle, la suite qui manque et « Tu autem ». */
+function listLessonItems(
+  context: MatinsContext,
+  { lesson, missing }: MatinsLesson,
+): readonly HourScriptItem[] {
+  const item = createItem(context, lesson);
+  if (missing === null) return [item];
+  const ending: HourScriptItem = { kind: 'script', text: LESSON_ENDING, sources: [] };
+  return hasEnding(context) ? [item, missing, ending] : [item, missing];
+}
+
 /**
  * Leçon d'un nocturne, avec son répons ou le *Te Deum* : un paragraphe chacun.
  * @param context Contexte de l'heure.
@@ -71,7 +88,7 @@ function createItem({ texts }: MatinsContext, found: OfficeText | HourAbsence): 
 export function buildLessonCall(context: MatinsContext, lesson: number): HourScriptCall {
   const found = computeMatinsLesson(context, lesson);
   const blocks: HourScriptBlock[] = [
-    { title: `${readLabel(context.texts, 'Lectio')} ${lesson}`, items: [createItem(context, found.lesson)] },
+    { title: `${readLabel(context.texts, 'Lectio')} ${lesson}`, items: listLessonItems(context, found) },
   ];
   if (found.responsory !== null) {
     blocks.push({ title: null, items: [createItem(context, found.responsory)] });

@@ -888,7 +888,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 46 règles sur 352 ; 12 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 51 règles sur 358 ; 12 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -901,7 +901,8 @@ Règles `concurrence.` (lots L6 et L7) : soirs de 2020-2050, par le même genre 
 2026) : matins de 2020-2050, l'office pris dans l'oracle des heures. Celles du martyrologe ont une source écrite, sans
 sigle au catalogue : les *Variationes* du Martyrologe de 1960, dont DO s'écarte (`docs/office.md`, section 9).
 Règles `matins.` (lots L12 et L13, 25 décembre 2026) : jours comptés sur l'oracle des heures de 2020-2050, l'office pris dans
-l'oracle.
+l'oracle. Celles que la relecture des huit heures a ajoutées le même jour (`lauds.`, `vespers.`, bénédictions, deuxième leçon
+seule) : comptées sur l'office que calcule le moteur, 2020-2050 ; leurs jours sont gardés par `special-days.test.ts`.
 
 | Règle | Ce qu'elle fait | Lignes de DO | Décisions du registre | Jours |
 |---|---|---|---|---|
@@ -913,6 +914,7 @@ l'oracle.
 | `concurrence.evening-month-week` | Du mois d'août au samedi avant l'Avent, le soir : semaine du mois du dernier fichier lu, quand elle diffère de celle de l'office dit (option `do`) | `SS` l. 885, `hc` l. 1660-1678, 1804-1875 | `eveningMonthWeek` | 322 |
 | `concurrence.no-memory-under-highest-rank` | Vêpres d'un jour du rang le plus haut (Fête-Dieu) : mémoire du jour suivant retenue, puis perdue (option `do`) | `or` l. 259 | `concurrentUnderHighestRank` | 1 |
 | `concurrence.september-ember-without-memory` | Vêpres de S. Matthieu : Quatre-Temps de septembre sans mémoire (option `do`) | `hc` l. 547-548, 1485, 1521 | `septemberEmberUnderMatthew` | 9 |
+| `lauds.sunday-after-ascension-versicle` | Laudes du dimanche après l'Ascension : le verset des Vêpres de la fête, et non celui de ses Laudes. VAR n. 30a demande les parties de l'Ascension ([office.md](office.md), 13) | `sp` l. 582-627 | — | 31 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
 | `mass.full-text` | « Full text » : la seule section `[Prelude]` est rendue, à la place de l'Ordo (vendredi et samedi saints) | `ordo` l. 35-53 | — | 62 |
 | `mass.ordinary-dominus-vobiscum` | Règle « LectioL » (leçons avant la collecte) : Dominus vobiscum de l'Ordo omis, le propre a le sien | `pr` l. 1229-1235 | — | 291 |
@@ -922,11 +924,14 @@ l'oracle.
 | `mass.post-missam` | `[Post Missam]` rendue après l'Ordo : Jeudi saint | `ordo` l. 55-66 | — | 31 |
 | `mass.prelude` | `[Prelude]` rendue avant l'Ordo : Chandeleur, Cendres, Rameaux, messe chrismale | `ordo` l. 41-53 | — | 124 |
 | `matins.blessing-of-basilica` | Matines de la dédicace d'une basilique, 9 et 18 novembre : la deuxième bénédiction reste « Divínum auxílium », sans nommer de saint | `sm` l. 486 | — | 58 |
+| `matins.gospel-blessing-on-rogation-monday` | Lundi des Rogations : « Evangélica léctio » avant trois leçons de l'Écriture. Les autres féries sans homélie prennent la série du jour : n. 208 et 222b ([office.md](office.md), 5.4) | `sm` l. 618-623 | — | 8 |
 | `matins.lesson-of-month` | Matines de la Vierge le samedi : la troisième leçon est celle du mois, à `Commune/C10` (« Special Lectio 3 »). Le Code ne règle pas les leçons de cet office | `sm` l. 722-727, 1078-1083 | — | 364 |
 | `matins.paschal-first-antiphon` | Matines d'une fête à antiennes propres, en semaine, du lundi après l'octave de Pâques à la vigile de la Pentecôte : la première de chaque nocturne sert à tous ses psaumes | `sm` l. 1667-1680 | — | 96 |
 | `matins.scripture-of-apostle` | 11 mai, Ss. Philippe et Jacques : les leçons de l'Écriture du jour, si elle est de l'épître de S. Jacques, à la place de celles que la fête écrit (« StJamesRule= »). Le Code garde les leçons « proper or specially assigned » : CR n. 221a, à vérifier ([office.md](office.md), 5.5) | `sm` l. 905-913, 1916-1921 | — | 6 |
+| `matins.second-lesson-alone` | 25 janvier et 24 octobre : la deuxième leçon seule. Ailleurs, elle réunit les anciennes deuxième et troisième ; ces deux offices n'ont pas de troisième | `sm` l. 1051-1056, 1946-1960 | — | 53 |
 | `matins.versicle-of-ascensiontide` | De l'Ascension à la vigile de la Pentecôte, nocturne unique : l'un des trois versets de la fête, selon le jour de la semaine. Le Code demande celui du psautier pascal : VAR n. 29a et 32, CR n. 166c, 169a et 171a, selon l'office ([office.md](office.md), 5.3) | `sm` l. 376-380 | — | 262 |
 | `matins.versicle-of-christmastide` | Du 2 au 12 janvier, nocturne unique, à tout office sans antiennes propres : le verset de Noël ou de l'Épiphanie, selon le jour de la semaine. Le Code demande celui du psautier : VAR n. 22a et 23a aux féries, CR n. 169a au samedi de la Vierge ([office.md](office.md), 5.3) | `sm` l. 264-283, 429-433 | — | 252 |
+| `matins.weekday-blessings-on-carmel-saturday` | 16 juillet, un samedi : absolution et bénédictions du jour de la semaine, et non celles de la Vierge, que n. 209 donne à cet office ([office.md](office.md), 5.4) | `sm` l. 567, 652-657 | — | 5 |
 | `occurrence.advent-vigil-mass` | Messe : une vigile gagne en Avent, hors Quatre-Temps | `hc` l. 508-511 | — | 0 |
 | `occurrence.c2-pre-1960-octaves` | Règle des octaves d'avant 1960. Jamais notée : `c1` la couvre | `hc` l. 366-371 | — | 0 |
 | `occurrence.epiphany-octave-day-lowered` | Jour dans l'octave de l'Épiphanie (5.6) sous `Epi1-0` : nombre ramené à 2.9 | `hc` l. 470-473 | — | 0 |
@@ -951,6 +956,7 @@ l'oracle.
 | `transfer.t17-mission-sunday` | Dimanche des Missions un 20 octobre : `Commune/Propaganda` à la place du sanctoral, dit en mémoire | `Transfer/f.txt` l. 22 | `missionSundayCollect` | 4 ; 0 |
 | `transfer.t8-carmel-on-saturday` | 16 juillet un samedi : office de la Vierge le samedi, avec la mémoire du jour (`07-16sab`) | `Transfer/b.txt` l. 19 | `carmelOnSaturday` | 5 |
 | `transfer.t9-octave-day-placeholder` | 2 novembre un dimanche : DO y met `11-02oct`, que l'occurrence ôte ; le moteur ôte l'office du jour (même effet) | `Transfer/e.txt` l. 34, `hc` l. 376 | — | 4 |
+| `vespers.sunday-after-ascension-versicle` | Vêpres du dimanche après l'Ascension, premières et secondes : le verset des Laudes de la fête, et non celui de ses Vêpres | `sp` l. 582-627 | — | 60 |
 
 La liste, les lignes et les décisions sont tenues égales au catalogue par
 `tools/reference/test/liturgy/do-only-rules-files.test.ts` ; les phrases et les jours ne le sont pas.

@@ -107,6 +107,20 @@ describe('buildLessonCall : les paragraphes dits à la place de l’appel', () =
     ]);
   });
 
+  test('une suite qui manque : son absence après la leçon, puis « Tu autem », sauf au triduum', () => {
+    const headers = buildTestLessons(FERIA, 'Feria', [1, 2]);
+    const readItems = (rule: string) =>
+      buildLessonCall(createTestMatins({ day: { scriptureFile: FERIA }, headers, rule }), 2).blocks?.[0]!
+        .items;
+    const missing = { kind: 'absence', file: FERIA, section: 'Lectio3' };
+    expect(readItems('')).toMatchObject([
+      { text: 'Feria lectio 2.\n', sources: [{ file: FERIA, section: 'Lectio2' }] },
+      missing,
+      { kind: 'script', text: '$Tu autem', sources: [] },
+    ]);
+    expect(readItems('Limit Benedictio')).toMatchObject([{ text: 'Feria lectio 2.\n' }, missing]);
+  });
+
   test('après la dernière, le *Te Deum* sous son titre, et pas de répons', () => {
     const context = createTestMatins({ day, rank: 1, rule: 'Feria Te Deum', headers: LESSONS });
     const { blocks } = buildLessonCall(context, 3);

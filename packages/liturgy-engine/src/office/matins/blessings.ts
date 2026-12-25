@@ -11,6 +11,12 @@
  * DO lit le saint dans le titre latin (« S. », « Ss. », « Virginis ») et dans le commun, jamais dans une donnée à part ;
  * le moteur fait de même. Il lit aussi la 9e leçon, pour dire « Per evangélica dicta » avant un évangile : aucun office
  * de 1960 n'en a, hors Noël, dont les bénédictions sont écrites (relevé dans la base). Non porté.
+ *
+ * Deux offices ont chez DO une autre série que celle que le Code leur donne. Le moteur suit DO, sous une règle à part qui
+ * le dit (`isDoOnly`) ; question au propriétaire (ADR 0010, section 10, points 33 et 34) :
+ *
+ * - 16 juillet, un samedi : l'office de la Vierge (`Sancti/07-16sab`), sous les bénédictions de la férie ;
+ * - lundi des Rogations (`Tempora/Pasc5-1r`) : « Evangélica léctio » avant l'Écriture du jour.
  */
 import type { FileId } from '@vigilia/content-schema';
 import type { HourAbsence } from '../office-types.ts';
@@ -31,6 +37,9 @@ const ABSOLUTIONS = 'Absolutiones';
 /** Commun de la Vierge, le samedi : son absolution, puis ses trois bénédictions. */
 const OUR_LADY_FILE: FileId = 'Commune/C10';
 const OUR_LADY_SECTION = 'Benedictio';
+
+/** Lundi des Rogations en 1960 : l'homélie sur l'Évangile a cédé la place à l'Écriture du jour. */
+const ROGATION_MONDAY_FILE: FileId = 'Tempora/Pasc5-1r';
 
 /** Ligne du tableau : section et rang, depuis 0. */
 type BlessingLine = readonly [section: string, index: number];
@@ -95,8 +104,8 @@ function selectThirdNocturnLines(context: MatinsContext): readonly BlessingLine[
   return [GOSPEL_BLESSING, namesSaint ? readSaintLine(context, rank) : second!, third!];
 }
 
-/** Féries et vigiles dont les trois leçons sont une homélie, d'après le titre ou le fichier. */
-const hasGospelHomily = ({ office }: MatinsContext, rank: string): boolean =>
+/** Féries et vigiles que DO tient pour avoir trois leçons d'homélie, d'après le titre ou le fichier. */
+const hasGospelBlessing = ({ office }: MatinsContext, rank: string): boolean =>
   /vigil|quatt|ciner/i.test(rank) || /Quad[1-5]-[^0]|Quad6-1|Pasc5-1|Pasc[07]/.test(office.file);
 
 /** Nocturne unique, premier cas qui convient (l. 607-654). */
@@ -104,8 +113,12 @@ function selectSingleNocturnLines(context: MatinsContext): readonly BlessingLine
   const { office } = context;
   const rank = readRankText(context);
   const [first, second, third] = listSeries('Nocturn 3');
-  if (hasGospelHomily(context, rank)) {
-    noteMatinsRule(context, 'matins.blessing-of-gospel');
+  if (hasGospelBlessing(context, rank)) {
+    const isBeforeScripture = office.file === ROGATION_MONDAY_FILE;
+    noteMatinsRule(
+      context,
+      isBeforeScripture ? 'matins.gospel-blessing-on-rogation-monday' : 'matins.blessing-of-gospel',
+    );
     return [GOSPEL_BLESSING, second!, third!];
   }
   if (/dominica/i.test(rank)) {
@@ -116,7 +129,11 @@ function selectSingleNocturnLines(context: MatinsContext): readonly BlessingLine
   if (namesSaint || /C11/.test(getCommuneFile(context))) {
     return [first!, readSaintLine(context, rank), third!];
   }
-  noteMatinsRule(context, 'matins.blessings-of-weekday');
+  const isOurLadyOnSaturday = getCommuneFile(context) === OUR_LADY_FILE;
+  noteMatinsRule(
+    context,
+    isOurLadyOnSaturday ? 'matins.weekday-blessings-on-carmel-saturday' : 'matins.blessings-of-weekday',
+  );
   return listSeries(`Nocturn ${selectWeekdayNocturn(office.dayOfWeek)}`);
 }
 

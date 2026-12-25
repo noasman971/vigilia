@@ -8,7 +8,9 @@
  *
  * - **Hymne** : celle de l'ordinaire, toujours ; à Tierce de la Pentecôte et de son octave, « Veni Creátor » (CR n. 186).
  * - **Capitule** : propre, du commun « ex » ou « vide », sinon du temps. Tierce prend celui de Laudes.
- * - **Répons bref et verset** : de même, cherchés chacun à part.
+ * - **Répons bref et verset** : de même, cherchés chacun à part ; la phrase de la règle nomme les deux lieux s'ils diffèrent
+ *   (14 septembre : le répons de l'office, le verset du 3 mai). Un seul des deux trouvé : l'autre est dit absent. DO, lui,
+ *   dit le verset seul ; aucun office de 1960 ne l'écrit ainsi.
  * - **Complies** : tout vient du psautier, chaque jour (n. 186, 241, 244).
  */
 import type { FileId } from '@vigilia/content-schema';
@@ -76,8 +78,7 @@ export function readMinorHourChapter(context: MinorHourContext, hour: MinorHour)
 
 /** Répons bref, et le verset qui le suit. */
 export type ResponsoryAndVersicle = {
-  /** `null` : l'office n'écrit que le verset, et DO ne dit que lui. Aucun cas en 1960. */
-  readonly responsory: OfficeText | HourAbsence | null;
+  readonly responsory: OfficeText | HourAbsence;
   readonly versicle: OfficeText | HourAbsence;
 };
 
@@ -85,8 +86,8 @@ export type ResponsoryAndVersicle = {
 const SEPARATOR = '_';
 
 /** Lignes d'un texte, ou aucune s'il manque. */
-const splitLines = (found: OfficeText | HourAbsence | null): readonly string[] =>
-  found === null || 'kind' in found ? [] : found.text.trimEnd().split('\n');
+const splitLines = (found: OfficeText | HourAbsence): readonly string[] =>
+  'kind' in found ? [] : found.text.trimEnd().split('\n');
 
 /** Texte où le *Glória Patri* des répons s'écrit comme un autre : `finishShortResponsory` le marque à tout répons. */
 const ignoreGloriaMark = (text: string): string => text.trimEnd().replaceAll('&Gloria1', '&Gloria');
@@ -95,12 +96,12 @@ const ignoreGloriaMark = (text: string): string => text.trimEnd().replaceAll('&G
  * Texte, ses lignes remplacées. Si « Allelúja » l'a changé, la prière qui donne le mot s'ajoute à ses sources, comme
  * pour une antienne (`completeAntiphon`). Une absence reste telle.
  */
-function replaceLines<Found extends OfficeText | HourAbsence | null>(
+function replaceLines(
   { texts }: MinorHourContext,
-  found: Found,
+  found: OfficeText | HourAbsence,
   lines: readonly string[],
-): Found | OfficeText {
-  if (found === null || 'kind' in found) return found;
+): OfficeText | HourAbsence {
+  if ('kind' in found) return found;
   const text = lines.join('\n');
   if (ignoreGloriaMark(text) === ignoreGloriaMark(found.text)) return { ...found, text };
   const word = readFileText(texts, OFFICE_PRAYERS_FILE, 'Alleluia');
@@ -126,18 +127,33 @@ export function finishResponsory(
   };
 }
 
-/** Répons bref et verset du propre ou du commun, et d'où vient le verset ; ou `null`. */
-function findOwnResponsory(
-  { texts }: MinorHourContext,
-  hour: MinorHour,
-): (ResponsoryAndVersicle & { readonly place: ProperPlace }) | null {
+/** Répons bref et verset du propre ou du commun, et d'où vient chaque texte trouvé ; ou `null`. */
+type OwnResponsory = ResponsoryAndVersicle & { readonly places: readonly ProperPlace[] };
+
+function findOwnResponsory({ texts }: MinorHourContext, hour: MinorHour): OwnResponsory | null {
   const name = DIVINUM_OFFICIUM_HOURS[hour];
   const responsory = findProperText(texts, `Responsory Breve ${name}`, { followsVide: true });
   const versicle = findProperText(texts, `Versum ${name}`, { followsVide: true });
-  if (versicle !== null) return { responsory, versicle, place: versicle };
-  if (responsory === null) return null;
-  const absence: HourAbsence = { kind: 'absence', file: texts.winner.file, section: `Versum ${name}` };
-  return { responsory, versicle: absence, place: responsory };
+  const places = [responsory, versicle].filter((found) => found !== null);
+  const [first] = places;
+  if (first === undefined) return null;
+  const createAbsence = (section: string): HourAbsence => ({ kind: 'absence', file: first.file, section });
+  return {
+    responsory: responsory ?? createAbsence(`Responsory Breve ${name}`),
+    versicle: versicle ?? createAbsence(`Versum ${name}`),
+    places,
+  };
+}
+
+/** Note d'où viennent le répons bref et le verset : un lieu pour les deux, ou un pour chacun. */
+function noteOwnResponsory(context: MinorHourContext, { places }: OwnResponsory): void {
+  const [source, versicleSource = source] = places.map(describeProperPlace);
+  if (source === versicleSource)
+    noteMinorHourRule(context, 'minorhour.proper-responsory', { source: source! });
+  else {
+    const sources = { responsorySource: source!, versicleSource: versicleSource! };
+    noteMinorHourRule(context, 'minorhour.proper-responsory-and-versicle', sources);
+  }
 }
 
 /** Répons bref et verset du temps. */
@@ -157,6 +173,6 @@ function readSeasonResponsory(context: MinorHourContext, hour: MinorHour): Respo
 export function readMinorHourResponsory(context: MinorHourContext, hour: MinorHour): ResponsoryAndVersicle {
   const own = findOwnResponsory(context, hour);
   if (own === null) noteMinorHourRule(context, 'minorhour.season-responsory');
-  else noteMinorHourRule(context, 'minorhour.proper-responsory', { source: describeProperPlace(own.place) });
+  else noteOwnResponsory(context, own);
   return finishResponsory(context, own ?? readSeasonResponsory(context, hour));
 }

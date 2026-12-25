@@ -193,17 +193,22 @@ function locateSpecialAntiphon(context: MatinsContext, line: number): readonly [
 }
 
 /**
- * Tableau dont la règle remplace une antienne (« Ant Matutinum 12 special ») : 25 mars, 28 décembre.
+ * Tableau dont la règle remplace une antienne (« Ant Matutinum 12 special ») : 25 mars, 28 décembre. Si la base n'a pas la
+ * nouvelle, son absence prend la place de l'ancienne, que la règle écarte.
  * @param context Contexte de l'heure.
  * @param table Tableau, antiennes du temps pascal déjà mises.
  */
 export function replaceSpecialAntiphon(context: MatinsContext, table: MatinsPsalmTable): MatinsPsalmTable {
   const line = context.rules.office.matins.specialAntiphonNumber;
   if (line === null) return table;
-  const own = readOfficeText(context.texts, context.texts.winner, `${OWN_LIST} ${line}`);
-  if (own === null) return table;
-  noteMatinsRule(context, 'matins.special-antiphon');
-  const antiphon = { ...own, text: own.text.trimEnd() };
+  const { texts } = context;
+  const section = `${OWN_LIST} ${line}`;
+  const own = readOfficeText(texts, texts.winner, section);
+  if (own !== null) noteMatinsRule(context, 'matins.special-antiphon');
+  const antiphon: OfficeText | HourAbsence =
+    own === null
+      ? { kind: 'absence', file: texts.winner.file, section }
+      : { ...own, text: own.text.trimEnd() };
   const [nocturnIndex, psalmIndex] = locateSpecialAntiphon(context, line);
   const replaceIn = (lines: NocturnLines): NocturnLines => ({
     ...lines,

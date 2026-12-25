@@ -152,10 +152,12 @@ describe('table des petites heures', () => {
     ]);
   });
 
-  test('verset sans répons : deux parties', () => {
+  test('répons absent : sa partie reste, et dit l’absence', () => {
     const text = { text: 'V. Unus.', sources: [] };
-    const parts = buildChapterParts(text, { responsory: null, versicle: text });
-    expect(parts.map(({ key }) => key)).toEqual(['chapter', 'versicle']);
+    const responsory = { kind: 'absence', file: 'Fictus', section: 'Responsory Breve Tertia' } as const;
+    const parts = buildChapterParts(text, { responsory, versicle: text });
+    expect(parts.map(({ key }) => key)).toEqual(['chapter', 'short-responsory', 'versicle']);
+    expect(parts[1]).toMatchObject({ blocks: [{ items: [responsory] }] });
   });
 
   test('parenthèses d’un texte et d’une antienne : dites, jamais une rubrique', () => {

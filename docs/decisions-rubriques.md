@@ -221,6 +221,10 @@ commémoraisons) ne figent ni l'état ni le réglage courant d'une entrée : rie
    Reporter au dossier (ligne des écarts attribués et colonne « Écarts ») chaque nombre qui bouge,
    **pour toute entrée** : un écart compte pour chacune de celles qui divergent ce jour-là.
 8. `npm test`, puis `npm run test:contenu`.
+9. Si l'option change et qu'une heure de l'office la consulte : le nombre d'heures que les réglages courants éloignent de
+   DO (25 le 25 décembre 2026) a pu changer. `compute-hour.test.ts` (`packages/liturgy-cli/test-content/`) le mesure sur des
+   options écrites dans le test : il n'échoue pas. Y mettre la nouvelle option, puis reporter le nombre
+   (`HOURS_CHANGED_BY_SETTINGS`) ; `npm test` nomme alors chaque document à changer.
 
 Essayé au second tour de la relecture de P15 (22 décembre 2026), sans rien garder : une lecture validée,
 option inchangée (`massPrecedenceRanks` : aucun nombre de la comparaison ne bouge) ; une question
@@ -784,7 +788,7 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
 - `appliesOn` : `dates` (5)
   - Dates : 2022-07-16, 2033-07-16, 2039-07-16, 2044-07-16, 2050-07-16
 - `disagreesOn` : `null`
-- Notes : Transfert T8. Réponses possibles : confirmer DO (option do : 07-16sab, office de la Vierge le samedi avec l'oraison du 16 juillet, messe par repli) ; ou l'office de la Vierge le samedi sans l'oraison du 16 juillet, que n. 112d semble exclure (même Vierge implorée), avec la messe de la Vierge le samedi. Recommandation : confirmer DO jusqu'à la lecture du bréviaire et du missel de référence : aucune règle du Code n'est trouvée pour ce cas, et la politique A garde DO là où le Code n'est pas explicite. La messe par repli devait être relue à la composition des propres (P13) : ces 5 jours, ses dix sections sont celles de l'oracle sous les deux politiques (0 écart ; mesuré à la relecture de la fusion des pistes P13 et P14, 11 décembre 2026). La question de rubriques reste ouverte.
+- Notes : Transfert T8. Réponses possibles : confirmer DO (option do : 07-16sab, office de la Vierge le samedi avec l'oraison du 16 juillet, messe par repli) ; ou l'office de la Vierge le samedi sans l'oraison du 16 juillet, que n. 112d semble exclure (même Vierge implorée), avec la messe de la Vierge le samedi. Recommandation : confirmer DO jusqu'à la lecture du bréviaire et du missel de référence : aucune règle du Code n'est trouvée pour ce cas, et la politique A garde DO là où le Code n'est pas explicite. La messe par repli devait être relue à la composition des propres (P13) : ces 5 jours, ses dix sections sont celles de l'oracle sous les deux politiques (0 écart ; mesuré à la relecture de la fusion des pistes P13 et P14, 11 décembre 2026). À Matines de ces 5 jours, DO dit l'absolution et les bénédictions du jour de la semaine, et non celles de la Vierge (CR n. 209) : question liée, à répondre ensemble (ADR 0010, section 10, point 33). La question de rubriques reste ouverte.
 
 ### purificationOnPreLentSunday
 

@@ -241,6 +241,18 @@ describe('verset', () => {
     expect(readVersicle({ own }).rules).toEqual(['lauds.proper-versicle']);
   });
 
+  test('dimanche après l’Ascension : celui de DO, dit propre à DO ; les autres offices, non', () => {
+    const own = { 'Versum 2': 'V. Secundum.', 'Versum 3': 'V. Tertium.' };
+    const readRules = (input: TestMajorHour) =>
+      readVersicle({ own, ...input }).rules.filter((id) => id.endsWith('versicle'));
+    const day = { file: 'Tempora/Pasc6-0', week: 'Pasc6', dayOfWeek: 0 } as const;
+    expect(readRules({ day })).toEqual(['lauds.sunday-after-ascension-versicle']);
+    expect(readRules({ day, hour: 'vespers' })).toEqual(['vespers.sunday-after-ascension-versicle']);
+    expect(readRules({ day: { ...day, file: 'Tempora/Pasc6-1' } })).toEqual(['lauds.proper-versicle']);
+    // Sans verset à lui, il dirait celui du psautier : la règle ordinaire.
+    expect(readRules({ day, own: {} })).toEqual(['lauds.psalter-versicle']);
+  });
+
   test('du psautier, sinon', () => {
     expect(readVersicle({})).toEqual({
       text: 'V. Laudes ficta.\nR. Ficta.',

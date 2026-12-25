@@ -94,11 +94,34 @@ describe('martyrologe', () => {
     ]);
   });
 
-  test('fichier absent : la date et la conclusion disent leur absence', () => {
+  test('fichier absent : la date, les éloges et la conclusion disent leur absence', () => {
     expect(readLines({})).toEqual([
       '<Martyrologium/07-08 [Titulus]>',
+      '<Martyrologium/07-08 [Martyrologium]>',
       '<Psalterium/Common/Prayers [Conclmart]>',
     ]);
+  });
+});
+
+describe('un texte attendu qui manque est dit absent', () => {
+  test('les éloges, sauf le 24 février bissextile, seul jour qui n’en a pas ; l’annonce mobile reste', () => {
+    const headers = [...day('05-14', null), ...CONCLUSION, ...movable({ 'Pasc5-4': 'Ascensio ficta.' })];
+    expect(readLines({ date: '2026-05-13', headers }).slice(1, -1)).toEqual([
+      'r. Ascensio ficta.\n\n',
+      '<Martyrologium/05-14 [Martyrologium]>',
+    ]);
+    const leapDay = [...day('02-29', null), ...CONCLUSION];
+    expect(readLines({ date: '2028-02-23', headers: leapDay })).toHaveLength(2);
+  });
+
+  test('l’annonce que DO nomme : Pâques, le Christ Roi, les défunts ; aucune autre', () => {
+    const readAnnouncement = (date: string, key: string, input: TestPrime = {}) =>
+      readLines({ ...input, date, headers: [...day(key, 'Elogium.'), ...CONCLUSION] })[1];
+    expect(readAnnouncement('2026-04-05', '04-06')).toBe('<Martyrologium/Mobile [Pasc0-1]>');
+    expect(readAnnouncement('2026-10-24', '10-25')).toBe('<Martyrologium/Mobile [10-DU]>');
+    const dead = { day: { commune: { type: 'ex', file: 'Commune/C9' } } };
+    expect(readAnnouncement('2026-11-02', '11-03', dead)).toBe('<Martyrologium/Mobile [Defuncti]>');
+    expect(readAnnouncement('2026-05-13', '05-14')).toBe('r. Elogium.');
   });
 });
 
