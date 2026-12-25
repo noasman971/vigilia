@@ -57,16 +57,23 @@ export type ProtectionLimit = { readonly threats: readonly number[]; readonly wo
 
 /**
  * Vrai si restaurer cet iPhone peut rendre des notes effacées (menace 12). La clé ne reste hors des sauvegardes que sur un
- * iPhone qui a un code (point 14). Un code posé **après** la première note ne l'en ôte pas : à régler au lot C2.
+ * iPhone qui a un code (point 14). Un code posé après la première note l'en ôte, mais une ancienne sauvegarde la garde.
+ * @param isKeyInOldBackups Ce que dit le coffre ouvert. `null`, carnet fermé : l'app ne le sait pas sans lire la clé, et ne
+ * promet donc rien.
  */
-const canBackupReturnNotes = ({ system, hasCode }: Phone): boolean =>
-  system === 'ios' && !(IS_IPHONE_KEY_OUT_OF_BACKUPS && hasCode);
+const canBackupReturnNotes = ({ system, hasCode }: Phone, isKeyInOldBackups: boolean | null): boolean =>
+  system === 'ios' && !(IS_IPHONE_KEY_OUT_OF_BACKUPS && hasCode && isKeyInOldBackups === false);
 
 /**
  * Ce que le carnet ne protège pas. Une menace « pas protégé » de plus dans l'ADR demande sa phrase ici : un test le garde.
  * @param isLockOn Faux si la personne a éteint le verrou.
+ * @param isKeyInOldBackups Ce que dit le coffre ouvert, ou `null`, carnet fermé.
  */
-export function listProtectionLimits(phone: Phone, isLockOn: boolean): readonly ProtectionLimit[] {
+export function listProtectionLimits(
+  phone: Phone,
+  isLockOn: boolean,
+  isKeyInOldBackups: boolean | null,
+): readonly ProtectionLimit[] {
   const isIphone = phone.system === 'ios';
   const hidesAddedKeyboards = isIphone && ARE_ADDED_IPHONE_KEYBOARDS_REFUSED;
   return [
@@ -101,7 +108,7 @@ export function listProtectionLimits(phone: Phone, isLockOn: boolean): readonly 
           },
         ]
       : []),
-    ...(canBackupReturnNotes(phone)
+    ...(canBackupReturnNotes(phone, isKeyInOldBackups)
       ? [{ threats: [12], words: 'Restaurer une sauvegarde de cet iPhone peut rendre des notes effacées.' }]
       : []),
     {
@@ -117,10 +124,13 @@ export function listProtectionLimits(phone: Phone, isLockOn: boolean): readonly 
   ];
 }
 
-/** Avant d'effacer. La même phrase, que le carnet ait servi ou non. */
-export const describeNotebookErasure = (phone: Phone): string =>
+/**
+ * Avant d'effacer. La même phrase, que le carnet ait servi ou non.
+ * @param isKeyInOldBackups Ce que dit le coffre ouvert, ou `null`, carnet fermé.
+ */
+export const describeNotebookErasure = (phone: Phone, isKeyInOldBackups: boolean | null): string =>
   'Toutes les notes de ce carnet seront effacées, s’il y en a. ' +
-  (canBackupReturnNotes(phone)
+  (canBackupReturnNotes(phone, isKeyInOldBackups)
     ? 'Restaurer une sauvegarde de cet iPhone pourrait les rendre.'
     : 'Personne ne pourra les retrouver.');
 

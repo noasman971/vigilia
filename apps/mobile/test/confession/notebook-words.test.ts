@@ -19,6 +19,9 @@ const ANDROID: Phone = { system: 'android', hasCode: true };
 const IPHONE: Phone = { system: 'ios', hasCode: true };
 const PHONES = [ANDROID, IPHONE, { ...ANDROID, hasCode: false }, { ...IPHONE, hasCode: false }];
 
+/** Ce que le coffre dit des anciennes sauvegardes ; `null` : carnet fermé. */
+const BACKUP_ANSWERS = [true, false, null];
+
 const NOW = { awake: 0, clock: 0 };
 const OPEN = { kind: 'open', mode: 'reading', lastActivityAt: NOW, isClosingSoon: false } as const;
 /** Tout ce qui peut se dire, à la fois. */
@@ -33,7 +36,9 @@ const TROUBLED: VaultSession = {
 };
 
 const EVERY_LIMIT = PHONES.flatMap((phone) =>
-  [true, false].flatMap((isLockOn) => words.listProtectionLimits(phone, isLockOn)),
+  [true, false].flatMap((isLockOn) =>
+    BACKUP_ANSWERS.flatMap((answer) => words.listProtectionLimits(phone, isLockOn, answer)),
+  ),
 );
 
 /** Chaque phrase que le carnet peut montrer ou dire. Un export de plus dans le module entre ici. */
@@ -41,7 +46,9 @@ const SENTENCES: Readonly<Record<keyof typeof words, readonly string[]>> = {
   NOTEBOOK_TEXTS: Object.values(words.NOTEBOOK_TEXTS),
   FAILURE_WORDS: Object.values(words.FAILURE_WORDS).flatMap(({ text, choices }) => [text, ...choices]),
   listProtectionLimits: EVERY_LIMIT.map((limit) => limit.words),
-  describeNotebookErasure: PHONES.map(words.describeNotebookErasure),
+  describeNotebookErasure: PHONES.flatMap((phone) =>
+    BACKUP_ANSWERS.map((answer) => words.describeNotebookErasure(phone, answer)),
+  ),
   listSessionNotices: words.listSessionNotices(TROUBLED),
   announceStep: ['Carnet ouvert', 'Carnet fermé'],
   describeOldNotes: [words.describeOldNotes() ?? ''],
@@ -75,8 +82,8 @@ describe('toutes les phrases', () => {
 });
 
 describe('ce que le carnet ne protège pas', () => {
-  const listThreats = (phone: Phone, isLockOn = true) =>
-    words.listProtectionLimits(phone, isLockOn).flatMap(({ threats }) => threats);
+  const listThreats = (phone: Phone, isLockOn = true, isKeyInOldBackups: boolean | null = false) =>
+    words.listProtectionLimits(phone, isLockOn, isKeyInOldBackups).flatMap(({ threats }) => threats);
 
   /** De quoi parle la phrase de chaque menace : un numéro collé à une autre phrase ne passe pas. */
   const SUBJECTS: Readonly<Record<number, RegExp>> = {
@@ -127,7 +134,7 @@ describe('ce que le carnet ne protège pas', () => {
       ({ words: sentence }) =>
         phone.system === 'ios' ? sentence.replace(', surtout si vous l’avez ajouté,', '') : sentence,
     );
-    expect(words.listProtectionLimits(phone, isLockOn).map(({ words: sentence }) => sentence)).toEqual(
+    expect(words.listProtectionLimits(phone, isLockOn, false).map(({ words: sentence }) => sentence)).toEqual(
       written,
     );
   });
@@ -137,7 +144,7 @@ describe('ce que le carnet ne protège pas', () => {
     for (const sentence of [`${encrypted} ${noRecovery}`, notBackedUp, limits, missingTexts]) {
       expect(ADR_WORDS).toContain(sentence);
     }
-    expect(ADR_WORDS).toContain(words.describeNotebookErasure(ANDROID));
+    expect(ADR_WORDS).toContain(words.describeNotebookErasure(ANDROID, null));
   });
 
   test.each([
@@ -160,13 +167,23 @@ describe('ce que le carnet ne protège pas', () => {
   test('iPhone sans code : une sauvegarde peut rendre des notes effacées, et l’app ne promet pas le contraire', () => {
     const withoutCode = { ...IPHONE, hasCode: false };
     expect(listThreats(withoutCode)).toContain(12);
-    expect(words.describeNotebookErasure(withoutCode)).toMatch(
+    expect(words.describeNotebookErasure(withoutCode, false)).toMatch(
       /sauvegarde de cet iPhone pourrait les rendre\.$/,
     );
     expect(ADR_WORDS).toContain('Restaurer une sauvegarde de cet iPhone pourrait les rendre.');
     for (const phone of [IPHONE, ANDROID, { ...ANDROID, hasCode: false }]) {
       expect(listThreats(phone)).not.toContain(12);
-      expect(words.describeNotebookErasure(phone)).toMatch(/Personne ne pourra les retrouver\.$/);
+      expect(words.describeNotebookErasure(phone, false)).toMatch(/Personne ne pourra les retrouver\.$/);
+    }
+  });
+
+  test('code posé après la première note, ou carnet fermé : l’app ne promet rien sur les anciennes sauvegardes', () => {
+    for (const answer of [true, null]) {
+      expect(listThreats(IPHONE, true, answer)).toContain(12);
+      expect(words.describeNotebookErasure(IPHONE, answer)).toMatch(/pourrait les rendre\.$/);
+      // Android ne sauvegarde pas le carnet : rien n'y change.
+      expect(listThreats(ANDROID, true, answer)).not.toContain(12);
+      expect(words.describeNotebookErasure(ANDROID, answer)).toMatch(/Personne ne pourra les retrouver\.$/);
     }
   });
 });
@@ -202,7 +219,9 @@ describe('carnet fermé, rien ne laisse voir qu’il a servi', () => {
   });
 
   test('effacer : la même phrase, qu’il y ait des notes ou non', () => {
-    for (const phone of PHONES) expect(words.describeNotebookErasure(phone)).toMatch(/s’il y en a\./);
+    for (const phone of PHONES) {
+      expect(words.describeNotebookErasure(phone, null)).toMatch(/s’il y en a\./);
+    }
   });
 
   test('le lecteur d’écran dit l’ouverture et la fermeture, une fois', () => {

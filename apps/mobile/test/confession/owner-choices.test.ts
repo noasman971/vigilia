@@ -83,7 +83,7 @@ describe('l’autre option de chaque point', () => {
       CAN_ERASE_WHILE_CLOSED: false,
     });
     expect(canErase(CLOSED_SESSION)).toBe(false);
-    const limits = listProtectionLimits(ANDROID, true);
+    const limits = listProtectionLimits(ANDROID, true, false);
     expect(joinLimits(limits)).not.toMatch(/effacer/);
     expect(limits.find(({ threats }) => threats.includes(23))?.words).toMatch(/peut être lu/);
   });
@@ -107,10 +107,12 @@ describe('l’autre option de chaque point', () => {
     const { describeNotebookErasure, listProtectionLimits } = await loadWith({
       IS_IPHONE_KEY_OUT_OF_BACKUPS: false,
     });
-    expect(describeNotebookErasure(IPHONE)).not.toMatch(/Personne ne pourra/);
-    expect(describeNotebookErasure(ANDROID)).toMatch(/Personne ne pourra/);
-    expect(listProtectionLimits(IPHONE, true).some(({ threats }) => threats.includes(12))).toBe(true);
-    expect(listProtectionLimits(ANDROID, true).some(({ threats }) => threats.includes(12))).toBe(false);
+    expect(describeNotebookErasure(IPHONE, false)).not.toMatch(/Personne ne pourra/);
+    expect(describeNotebookErasure(ANDROID, false)).toMatch(/Personne ne pourra/);
+    expect(listProtectionLimits(IPHONE, true, false).some(({ threats }) => threats.includes(12))).toBe(true);
+    expect(listProtectionLimits(ANDROID, true, false).some(({ threats }) => threats.includes(12))).toBe(
+      false,
+    );
   });
 
   test('15, deux minutes sans activité', async () => {
@@ -126,11 +128,17 @@ describe('l’autre option de chaque point', () => {
 
   test('17, claviers ajoutés permis sur iPhone : la phrase le dit, comme sur Android', async () => {
     const refused = await loadWith({ ARE_ADDED_IPHONE_KEYBOARDS_REFUSED: true });
-    expect(joinLimits(refused.listProtectionLimits(IPHONE, true))).toMatch(/Votre clavier et la dictée/);
-    expect(joinLimits(refused.listProtectionLimits(ANDROID, true))).toMatch(/surtout si vous l’avez ajouté/);
+    expect(joinLimits(refused.listProtectionLimits(IPHONE, true, false))).toMatch(
+      /Votre clavier et la dictée/,
+    );
+    expect(joinLimits(refused.listProtectionLimits(ANDROID, true, false))).toMatch(
+      /surtout si vous l’avez ajouté/,
+    );
     const allowed = await loadWith({ ARE_ADDED_IPHONE_KEYBOARDS_REFUSED: false });
     for (const phone of [IPHONE, ANDROID]) {
-      expect(joinLimits(allowed.listProtectionLimits(phone, true))).toMatch(/surtout si vous l’avez ajouté/);
+      expect(joinLimits(allowed.listProtectionLimits(phone, true, false))).toMatch(
+        /surtout si vous l’avez ajouté/,
+      );
     }
   });
 });
