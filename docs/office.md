@@ -490,9 +490,10 @@ neuf psaumes 9 373.
   - `Stransfer` et `tferifile` : une seule ligne joue en 1960, celle du 12 janvier avant un dimanche 13 (4 jours en
     2020-2050). DO y met le début de l'épître à la 3e leçon, alors que l'office du jour l'a déjà à la 1re. Le moteur ne
     porte que cet effet, comme option `do`. Le mot `Initia cum Responsory` n'est lu que par `tferifile` (`sm` l. 1878) :
-    sans effet le 24 mai 2027.
-  - `StJamesRule`, un dimanche : si le fichier de la veille civile ouvrait déjà le livre, DO prend les leçons du lundi ;
-    question `saintJamesEpistleBeginning` (2 mai 2021 seulement ; pour S. Jean, un 7 mai, aucun cas de 1990 à 2061).
+    sans effet le 24 mai 2027. La question ne se pose pas le samedi de la Vierge, dont la 3e leçon est celle du mois :
+    elle est sans effet tant que `saturdayJanuary12Office` vaut `saturday-office`, réglage courant.
+  - `StJamesRule`, un dimanche : si le fichier de la veille civile ouvrait déjà le livre, DO prend les 1re et 2e leçons
+    du lundi, la 2e suivie de la 3e du dimanche ; question `saintJamesEpistleBeginning` (2 mai 2021 seulement ; pour S. Jean, un 7 mai, aucun cas de 1990 à 2061).
   - `StJamesRule`, à la fête de l'apôtre : l'Écriture du jour, si elle est de lui, passe avant ses leçons. **Écart avec le
     Code**, qui garde des leçons « proper or specially assigned » (n. 217a, 221a) : le 11 mai, Ss. Philippe et Jacques, 6
     jours en 2020-2050 (2020, 2023, 2034, 2039, 2045, 2050). Sans entrée au registre : question au propriétaire (ADR 0010,
@@ -503,6 +504,10 @@ neuf psaumes 9 373.
 - « Tu autem » finit chaque leçon, sauf au triduum et aux défunts (n. 216). DO met une majuscule au premier mot de chaque
   verset numéroté : c'est de l'affichage, le moteur rend le texte de la base (`displayLesson`, dans `tools/reference`).
 
+- L'explication dit d'où vient chaque leçon : une source et une seule, celle où elle se lit. À un seul nocturne, elle nomme
+  la troisième leçon, jamais un nocturne II ou III. La leçon abrégée du saint, celle du mois et celle d'une décision ont
+  leur propre règle, qui la dit seule.
+
 ### 5.6 Répons et *Te Deum*
 
 - Un répons après chaque leçon, sauf la dernière quand le *Te Deum* suit (n. 226 ; `sm` l. 1320-1398, 1580-1649).
@@ -511,7 +516,8 @@ neuf psaumes 9 373.
   féries et aux vigiles (n. 236).
 - Source, premier texte qui se dit : la variante de 1960 du livre de la leçon (`[Responsory<n> 1960]`) ; les répons du jour,
   si la règle le veut (« Responsory Feria », ou « scriptura1960 » à une fête sans répons) ; ceux de l'office (n. 232, 235) ;
-  sinon ceux du livre de la leçon (n. 227) ; enfin ceux du commun.
+  sinon ceux du livre de la leçon (n. 227) ; enfin ceux du commun. L'explication ne les dit « pris avec les leçons » que
+  s'ils se lisent au même livre qu'elles.
 - Temps pascal : « Allelúja » ajouté à la fin du répons, avant le verset, s'il manque ; jamais après le verset (n. 229).
   DO l'ajoute aux lignes 2 (fin du répons), 4 (reprise) et dernière (`sm` l. 708-716, appelé l. 1396). Sauf aux votifs C9
   et C12 (`ho` l. 739-743).
