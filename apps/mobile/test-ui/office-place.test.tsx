@@ -43,6 +43,8 @@ it('la place se garde, et se reprend passé minuit au même jour, à la même li
   await layOut();
   expect(screen.getByRole('button', { name: /^Mercredi 23 décembre 2026/ })).toBeOnTheScreen();
   expect(getParts()).toHaveAccessibleName(/Psaume/);
+  // Le bandeau du bas, pour l'œil seul : une phrase, et non une rangée de mots qu'Android couperait.
+  expect(screen.getByText(/^Psaumes · Psaume \d+/, { includeHiddenElements: true })).toBeOnTheScreen();
 });
 
 it('« Reprendre là où j’étais » sur « Non » : rien ne se garde', async () => {

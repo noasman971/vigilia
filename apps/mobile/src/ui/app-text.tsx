@@ -40,6 +40,11 @@ export type AppTextProps = Omit<
 /**
  * Texte de l'interface. La taille du téléphone est déjà comptée par `resolveTypeSize`, d'où
  * `allowFontScaling={false}`. Le texte prié passe par `prayer-text/`, jamais par ce composant.
+ *
+ * Dans une rangée, un texte de plusieurs mots prend la place libre (`flexGrow: 1`, ou une seule phrase sur toute la
+ * largeur). Dans une case faite à sa mesure, Android 15 peut le couper : React Native mesure la chasse des lettres,
+ * Android coupe d'après leur encre, qui dépasse d'une fraction de point (« Répons / bref »). React Native le corrige,
+ * mais pas dans l'Expo Go 58.0.6.
  */
 export function AppText({
   type,

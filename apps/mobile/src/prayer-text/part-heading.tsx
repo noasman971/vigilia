@@ -15,6 +15,8 @@ const TITLE = { size: 28, tabletSize: 33, widthShare: 0.11, leading: 1.1 } as co
 const RULE_WIDTH = 72;
 /** Un trait fort, un blanc, un trait fin. */
 const DOUBLE_RULE_HEIGHT = 5;
+/** Blanc d'un demi-cadratin (U+2002) entre le nom latin et l'origine. */
+const EN_SPACE = String.fromCharCode(0x2002);
 
 type PartHeadingProps = { readonly block: DisplayBlockOf<'partTitle'> };
 
@@ -68,22 +70,20 @@ function HeadingRule({ isDouble, isWide }: { readonly isDouble: boolean; readonl
 
 type SubtitleProps = { readonly latinTitle: string | null; readonly nature: PartNature };
 
+/** Une seule phrase, sur toute la largeur : une case faite à la mesure d'un texte le laisse se couper (`AppText`). */
 function Subtitle({ latinTitle, nature }: SubtitleProps) {
   if (latinTitle === null && nature === 'ordinary') return null;
   return (
-    <View style={styles.subtitle}>
+    <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.subtitle}>
       {latinTitle !== null && (
         <AppText type="small" family={FONT.textItalic} tone="inkSoft" language="la">
           {latinTitle}
         </AppText>
       )}
+      {latinTitle !== null && nature !== 'ordinary' && EN_SPACE}
       {nature === 'proper' && <NatureWord nature="proper" />}
-      {nature === 'mixed' && (
-        <AppText type="small" family={FONT.text} tone="inkSoft">
-          {NATURE_WORDS.mixed}
-        </AppText>
-      )}
-    </View>
+      {nature === 'mixed' && NATURE_WORDS.mixed}
+    </AppText>
   );
 }
 
@@ -98,12 +98,6 @@ const styles = StyleSheet.create({
   },
   wide: { width: '100%', marginBottom: SPACE[8] },
   title: { textAlign: 'center', includeFontPadding: false, overflow: 'visible' },
-  subtitle: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'baseline',
-    columnGap: SPACE[2],
-  },
+  subtitle: { textAlign: 'center' },
   legend: { marginTop: SPACE[2] },
 });

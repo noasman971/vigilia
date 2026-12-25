@@ -91,7 +91,7 @@ export function SectionHeading({ text }: { readonly text: string }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  reference: { textAlign: 'right', flexShrink: 1 },
+  reference: { textAlign: 'right', flexGrow: 1, flexShrink: 1 },
   centered: { textAlign: 'center' },
   heading: { textAlign: 'center', includeFontPadding: false, overflow: 'visible' },
 });

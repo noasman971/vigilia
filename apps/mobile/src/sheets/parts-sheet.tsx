@@ -194,7 +194,8 @@ const styles = StyleSheet.create({
   },
   inside: { paddingLeft: SPACE[7] + SPACE[5] },
   current: { borderRadius: RADIUS.small },
-  title: { flexShrink: 1 },
-  words: { marginLeft: 'auto', paddingRight: SPACE[2] },
+  // Le titre et les mots se partagent la ligne : ni l'un ni l'autre dans une case à sa mesure (`AppText`).
+  title: { flexGrow: 1, flexShrink: 1 },
+  words: { flexGrow: 1, flexShrink: 1, paddingRight: SPACE[2], textAlign: 'right' },
   node: { position: 'absolute', top: '50%', borderRadius: RADIUS.round, borderWidth: STROKE.contour },
 });

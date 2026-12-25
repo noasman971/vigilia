@@ -67,5 +67,6 @@ const styles = StyleSheet.create({
   group: { paddingTop: SPACE[4] },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: SPACE[3] },
   box: { borderWidth: STROKE.medium },
-  label: { flexShrink: 1 },
+  // Toute la ligne, et non une case à la mesure du titre (`AppText`).
+  label: { flexGrow: 1, flexShrink: 1 },
 });

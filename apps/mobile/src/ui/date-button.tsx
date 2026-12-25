@@ -10,6 +10,13 @@ import { Touchable } from './touchable';
 
 const CALENDAR_ICON_EM = 1.2;
 
+/**
+ * Ici la case épouse la date, et le « J » de « Jeudi » en sort : Android 15 rejetait l'année sur une seconde ligne, hors
+ * de la case (`AppText` dit pourquoi). L'espace de la fin élargit la case ; elle ne compte pas dans la ligne.
+ * Au milieu d'une page de titre, une seconde, devant, garde la date centrée sur son trait.
+ */
+const INK_ROOM = ' ';
+
 const describeDate = (date: string) => {
   const words = formatLongDate(date);
   return { words, spoken: `${words}, ouvrir le calendrier` };
@@ -28,7 +35,7 @@ export function TitlePageDate({ date }: { readonly date: string }) {
     >
       <View style={[styles.underline, { borderColor: colors.contour }]}>
         <AppText type="ui" family={FONT.text} numerals="oldstyle" style={styles.centeredText}>
-          {words}
+          {`${INK_ROOM}${words}${INK_ROOM}`}
         </AppText>
       </View>
     </Touchable>
@@ -54,7 +61,7 @@ export function ThreadDate({ date, type }: ThreadDateProps) {
       style={styles.besideThread}
     >
       <AppText type={type} numerals="oldstyle" style={styles.shrink}>
-        {words}
+        {`${words}${INK_ROOM}`}
       </AppText>
       <Icon name="calendar" size={fontSize * CALENDAR_ICON_EM} color={colors.inkSoft} />
     </Touchable>

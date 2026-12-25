@@ -42,19 +42,18 @@ export function PartBand({ marks, markIndex }: PartBandProps) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <AppText type="small" tone="inkSoft" language={part.titleLanguage}>
-        {part.title}
-      </AppText>
-      {mark !== part && (
-        <>
-          <AppText type="small" tone="inkSoft">
-            {' · '}
-          </AppText>
+      {/* Une seule phrase, sur toute la largeur : une case à la mesure d'un titre le laisse se couper (`AppText`). */}
+      <AppText type="small" tone="inkSoft">
+        <AppText type="small" tone="inkSoft" language={part.titleLanguage}>
+          {part.title}
+        </AppText>
+        {mark !== part && ' · '}
+        {mark !== part && (
           <AppText type="small" tone="inkSoft" language={mark.titleLanguage}>
             {mark.title}
           </AppText>
-        </>
-      )}
+        )}
+      </AppText>
     </Animated.View>
   );
 }
@@ -66,8 +65,6 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     paddingTop: SPACE[1],
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
