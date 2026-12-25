@@ -87,7 +87,9 @@ messe : rien n'est redessiné.
 - **Matines** : chaque nocturne est une partie ; ses psaumes et ses leçons sont des étapes, un cran plus bas dans la feuille des
   parties. Une leçon porte « Leçon 4 », l'étiquette latine dessous ; sa référence biblique ou l'ouvrage d'où elle vient, en
   petit, comme la référence d'une lecture de la messe.
-- **Flèches** : de partie en partie, puis d'étape en étape (psaume, leçon), dans l'ordre de la feuille des parties.
+- **Flèches** : de partie en partie, puis d'étape en étape (psaume, leçon), dans l'ordre de la feuille des parties. Une étape
+  commence à ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon. La première leçon d'un nocturne, au
+  verset qui suit les psaumes, avant le « Pater » et l'absolution : aucune flèche ne les saute.
 - **Fin de page** : « Heure suivante : Laudes », le bouton courant de l'app, centré.
 - **Aujourd'hui** : l'heure du moment et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
 

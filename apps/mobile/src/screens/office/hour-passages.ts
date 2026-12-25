@@ -30,7 +30,10 @@ export type PlacedLine = { readonly rank: number; readonly item: HourOmission | 
 /** Titre dans une partie : un psaume, un cantique, une leçon, le « Te Deum ». */
 export type PlacedHeading = {
   readonly rank: number;
-  /** Rang de ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon ; à défaut, le titre. */
+  /**
+   * Rang de ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon, et pour la première leçon après
+   * les psaumes, le verset qui les sépare ; à défaut, le titre.
+   */
   readonly startRank: number;
   readonly title: string;
   /** Titre français de l'app (« Psaume 4 »), ou titre latin de la base, faute de nom français (« Canticum Annæ »). */
@@ -81,7 +84,33 @@ const continuesPrevious = ({ text, token }: HourTextPiece): boolean =>
 
 /** Ce qui se dit avant un titre, et lui appartient : l'antienne d'un psaume, la demande de bénédiction d'une leçon. */
 const OPENING_PATTERN = /^(?:Ant\.|V\. Jube,) /;
+const ANTIPHON_PATTERN = /^Ant\. /;
 const BLESSING_PATTERN = /^Benedictio\. /;
+
+type HeadingKind = 'psalm' | 'text';
+
+/** Suit, au fil d'une partie, ce qui se dit avant un titre et lui appartient. */
+function createOpeningTracker() {
+  /** Rang de l'antienne ou de la bénédiction qui vient d'être lue, tant que rien d'autre ne la suit. */
+  let openingRank: number | null = null;
+  /** Après un psaume et son antienne, rang du premier texte : à Matines, le verset, puis « Pater » et l'absolution. */
+  let bridgeRank: number | null = null;
+  let isAfterPsalm = false;
+  return {
+    noteText(item: HourTextPiece, rank: number) {
+      if (OPENING_PATTERN.test(item.text)) openingRank = rank;
+      else if (!continuesPrevious(item) && !BLESSING_PATTERN.test(item.text)) openingRank = null;
+      if (ANTIPHON_PATTERN.test(item.text)) bridgeRank = null;
+      else if (isAfterPsalm && !continuesPrevious(item)) bridgeRank ??= rank;
+    },
+    /** Rang où commence ce titre, écrit au rang `rank`. */
+    takeStart(kind: HeadingKind, rank: number): number {
+      const start = (kind === 'text' ? bridgeRank : null) ?? openingRank ?? rank;
+      [openingRank, bridgeRank, isAfterPsalm] = [null, null, kind === 'psalm'];
+      return start;
+    },
+  };
+}
 
 type VerseReference = NonNullable<PsalmReference['from']>;
 
@@ -136,16 +165,9 @@ function readPsalmHeading({ psalm, heading }: HourPsalmPiece, key: HourPartKey):
   };
 }
 
-/**
- * Sens des signes d'un texte. L'invitatoire est un psaume, le 94, avec ses reprises : sa parenthèse (« (genuflectitur) »)
- * est une rubrique, comme dans les autres psaumes, même si le moteur la dit prononcée.
- */
-const readTextContext = (
-  key: HourPartKey,
-  { parentheses }: HourTextPiece,
-  section: string | undefined,
-): MarkupContext => ({
-  ...{ domain: 'horas', parentheses: key === 'invitatory' ? PSALM_CONTEXT.parentheses : parentheses },
+/** Sens des signes d'un texte : le moteur dit si ses parenthèses se prononcent. */
+const readTextContext = ({ parentheses }: HourTextPiece, section: string | undefined): MarkupContext => ({
+  ...{ domain: 'horas', parentheses },
   ...(section === undefined ? {} : { section }),
 });
 
@@ -157,36 +179,31 @@ export function readHourPart(
   const passages: PrayerPassage[] = [];
   const headings: PlacedHeading[] = [];
   const lines: PlacedLine[] = [];
+  const opening = createOpeningTracker();
   let rank = 0;
-  /** Rang de l'antienne ou de la bénédiction qui vient d'être lue, tant que rien d'autre ne la suit. */
-  let openingRank: number | null = null;
   const add = (blocks: readonly Block[]) => {
     passages.push({ blocks, isProper: false });
     rank += blocks.length;
   };
   const read = (text: string, context: MarkupContext) =>
     showOfficeSigns(resolveTokens(parseMarkup(text, context), resolve, context));
-  const addHeading = ({ blocks, placed }: HeadingContent) => {
-    headings.push({ ...placed, rank, startRank: openingRank ?? rank });
-    openingRank = null;
+  const addHeading = (kind: HeadingKind, { blocks, placed }: HeadingContent) => {
+    headings.push({ ...placed, rank, startRank: opening.takeStart(kind, rank) });
     add(blocks);
   };
   for (const { title, items } of textBlocks) {
-    if (title !== null) addHeading(readTextTitle(title));
+    if (title !== null) addHeading('text', readTextTitle(title));
     const section = findSection(key, title);
     for (const item of items) {
       switch (item.kind) {
-        case 'text': {
-          const isContinuing = continuesPrevious(item);
-          if (rank > 0 && !isContinuing) add([PARAGRAPH_END]);
-          if (OPENING_PATTERN.test(item.text)) openingRank = rank;
-          else if (!isContinuing && !BLESSING_PATTERN.test(item.text)) openingRank = null;
-          add(read(item.text, readTextContext(key, item, section)));
+        case 'text':
+          if (rank > 0 && !continuesPrevious(item)) add([PARAGRAPH_END]);
+          opening.noteText(item, rank);
+          add(read(item.text, readTextContext(item, section)));
           break;
-        }
         case 'psalm':
           if (rank > 0) add([PARAGRAPH_END]);
-          addHeading(readPsalmHeading(item, key));
+          addHeading('psalm', readPsalmHeading(item, key));
           add(read(item.text, PSALM_CONTEXT));
           break;
         default:

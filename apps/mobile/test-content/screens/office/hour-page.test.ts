@@ -144,10 +144,10 @@ const translateMarks = (line: string): string =>
     .replace(/(\/:‡:\/)|‡/g, (_, resumption?: string) => (resumption === undefined ? '†' : '‡'))
     .replace(/\/:|:\//g, '');
 
-function readComposedItem(item: HourItem, key: HourPart['key']): string {
+function readComposedItem(item: HourItem): string {
   if (item.kind !== 'text' && item.kind !== 'psalm') return '';
   const heading = item.kind === 'psalm' && item.heading !== null ? item.heading : { title: '', place: '' };
-  const isRubric = item.kind === 'psalm' || key === 'invitatory' || item.parentheses === 'rubric';
+  const isRubric = item.kind === 'psalm' || item.parentheses === 'rubric';
   const lines = item.text.split('\n').map((line) => (isRubric ? dropRubricParentheses(line) : line));
   return [heading.title, heading.place, ...lines.map(translateMarks)].join('\n');
 }
@@ -155,10 +155,7 @@ function readComposedItem(item: HourItem, key: HourPart['key']): string {
 /** Une partie dite, avec l'étiquette de la base. Celle du premier nocturne suit celle de l'ensemble, après une virgule. */
 function readComposedPart({ key, title: label, blocks, omission }: HourPart): string {
   if (omission !== null) return '';
-  const text = blocks.flatMap(({ title, items }) => [
-    title ?? '',
-    ...items.map((item) => readComposedItem(item, key)),
-  ]);
+  const text = blocks.flatMap(({ title, items }) => [title ?? '', ...items.map(readComposedItem)]);
   return [key === 'nocturns' ? `${label},` : (label ?? ''), ...text].join('\n');
 }
 
@@ -315,6 +312,26 @@ describe('toute l’année 2026, et les jours à part des autres années', () =>
     }
   });
 
+  test('à Matines, la première leçon d’un nocturne commence au verset qui suit les psaumes', () => {
+    let count = 0;
+    const wrong = HOURS.filter(({ ready }) => ready.heading.hour === 'matins').flatMap(({ name, ready }) => {
+      const { blocks, marks } = ready.page;
+      return marks.flatMap((mark, index) => {
+        if (!mark.title.startsWith('Leçon ') || marks[index - 1]?.title.startsWith('Leçon ')) return [];
+        count += 1;
+        const place = blocks.findIndex(({ id }) => id === mark.id);
+        const [before, start] = blocks
+          .slice(place - 1, place + 1)
+          .map((block) => block && readShownText(block));
+        const isVersicle = start?.startsWith('℣ ') === true && !start.startsWith('℣ Jube');
+        return isVersicle && before?.startsWith('Ant. ') === true ? [] : [`${name}, ${mark.title}`];
+      });
+    });
+    expect(wrong).toEqual([]);
+    // Un nocturne ou trois : jamais moins d'un par jour.
+    expect(count).toBeGreaterThan(DATES.length + OTHER_DATES.length);
+  });
+
   test('sans rubriques, seules des rubriques partent', { timeout: 120_000 }, () => {
     const isRubric = ({ kind }: HourPageBlock) => kind === 'rubric';
     for (const { name, ready } of HOURS) {
@@ -460,6 +477,12 @@ describe('jours témoins', () => {
     // Le jour même : secondes Vêpres si les premières se sont dites.
     ['2026-12-25', 'vespers', { nextDay: null, vespers: 'second' }],
     ['2026-10-11', 'vespers', { nextDay: null, vespers: 'second' }],
+    // Ou si la veille en a fait mémoire : un dimanche après S. Marc, la Toussaint après le Christ Roi.
+    ['2026-04-26', 'vespers', { nextDay: null, vespers: 'second' }],
+    ['2027-11-01', 'vespers', { nextDay: null, vespers: 'second' }],
+    ['2025-12-08', 'vespers', { nextDay: null, vespers: 'second' }],
+    // Le dimanche après une fête du Seigneur : la veille n'en a rien dit, la tête non plus.
+    ['2024-01-14', 'vespers', { nextDay: null, vespers: null }],
     // Une fête de IIe classe, une férie, Pâques après le Samedi saint : une seule fois les Vêpres.
     ['2026-12-28', 'vespers', { nextDay: null, vespers: null }],
     ['2026-12-23', 'vespers', { nextDay: null, vespers: null }],
@@ -477,12 +500,6 @@ describe('jours témoins', () => {
     for (const hour of OFFICE_HOURS.slice(0, 6)) expect(isOfNextDay(hour), hour).toEqual([]);
     expect(isOfNextDay('compline')).toEqual(isOfNextDay('vespers'));
     const count = (rank: string) => said.filter(({ office }) => office?.vespers === rank).length;
-    // Ou si la veille en a fait mémoire : un dimanche après S. Marc, la Toussaint après le Christ Roi.
-    ['2026-04-26', 'vespers', { nextDay: null, vespers: 'second' }],
-    ['2027-11-01', 'vespers', { nextDay: null, vespers: 'second' }],
-    ['2025-12-08', 'vespers', { nextDay: null, vespers: 'second' }],
-    // Le dimanche après une fête du Seigneur : la veille n'en a rien dit, la tête non plus.
-    ['2024-01-14', 'vespers', { nextDay: null, vespers: null }],
     expect([count('first'), count('second'), isOfNextDay('vespers').length]).toEqual([61, 65, 61]);
   });
 

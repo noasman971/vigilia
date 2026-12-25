@@ -106,7 +106,8 @@ function translateHeadings(
 
 /**
  * Sous-repères : un par psaume ou leçon, dans une partie qui en a plusieurs. Les flèches s'y arrêtent, sur ce qui s'y dit
- * d'abord : l'antienne avant le psaume, la bénédiction avant la leçon.
+ * d'abord : l'antienne avant le psaume, la bénédiction avant la leçon. À Matines, la première leçon d'un nocturne commence au
+ * verset qui suit les psaumes : sans cela, les flèches le sauteraient, avec le « Pater » et l'absolution.
  */
 function createPlaceMarks(
   partId: string,

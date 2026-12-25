@@ -536,9 +536,9 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   numéro placé au milieu d'un verset. L'app montre « † » et garde ce numéro, sans sa lettre ; le réglage « Numéros de
   versets » les masque tous. Les mots sont les mêmes. Question au propriétaire : ADR 0010, section 10, point 5.
 - **Parenthèses.** Le moteur dit, texte par texte, si elles se disent ou sont une rubrique (`HourTextPiece.parentheses`) ;
-  l'app suit, sauf à l'invitatoire : « (genuflectitur) » y est une rubrique, et le moteur la dit prononcée. Dans
-  un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les psaumes et cantiques de
-  la base].
+  l'app suit. Celle de l'invitatoire s'écrit « /:(genuflectitur):/ » : ses marques suffisent à en faire une rubrique, quoi que
+  dise le moteur. Dans un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les
+  psaumes et cantiques de la base].
 - **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Une partie dite que le moteur rendrait
   vide se dit manquante, sous son titre (aucun cas dans les heures vérifiées plus bas). Une seule se tait :
   celle qui n'a que des rubriques, quand la personne les masque.
@@ -548,7 +548,8 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
 - **Noms des parties** : des mots français de l'app, tous à valider par le propriétaire (`hour-part-names.ts`), l'étiquette
   latine de la base dessous. La base n'en donne pas au répons bref, au verset, aux mémoires, au début de Complies ni aux
   textes d'un seul tenant (triduum, 2 novembre).
-- **Matines** : une partie par nocturne ; une étape par psaume et par leçon. L'ouvrage d'où vient une leçon (« ! » en tête de
+- **Matines** : une partie par nocturne ; une étape par psaume et par leçon. Celle de la première leçon commence au verset
+  qui suit les psaumes [vérifié sur les Matines des 4 608 heures plus bas]. L'ouvrage d'où vient une leçon (« ! » en tête de
   ligne) se montre comme une référence.
 - **La ligne « _ »** seule est une marque de mise en page de DO : elle ne se montre pas, même quand elle fait un bloc à
   elle seule, comme avant l'hymne de Laudes et de Vêpres.

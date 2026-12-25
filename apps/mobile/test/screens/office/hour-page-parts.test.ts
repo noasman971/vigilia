@@ -1,5 +1,5 @@
 // Parties de la page d'une heure factice : nocturnes à part, étiquettes, leçons, mémoires. Textes d'aucun livre.
-import type { HourPart } from '@vigilia/liturgy-engine';
+import type { HourItem, HourPart } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
 import { listPageParts } from '../../../src/screens/office/hour-page-parts.ts';
 import type { HourPageBlock } from '../../../src/screens/office/hour-page.ts';
@@ -128,10 +128,42 @@ describe('étiquettes', () => {
   });
 });
 
-test('invitatoire : la parenthèse est une rubrique, même si le moteur la dit prononcée', () => {
-  const verse = piece('v. Lorem (ipsum) dolor.', { parentheses: 'said' });
+test('« /:(genuflectitur):/ » est une rubrique, même si le moteur dit les parenthèses prononcées', () => {
+  const verse = piece('v. Lorem /:(ipsum):/ dolor (sit).', { parentheses: 'said' });
   const { blocks } = buildPage([hourPart('invitatory', [verse])], { ...SETTINGS, showRubrics: false });
   expect(blocks.at(-1)?.spoken).not.toMatch(/ipsum/i);
-  const said = buildPage([hourPart('oration', [verse])], { ...SETTINGS, showRubrics: false });
-  expect(said.blocks.at(-1)?.spoken).toMatch(/ipsum/i);
+  expect(blocks.at(-1)?.spoken).toMatch(/sit/i);
+});
+
+describe('à Matines, où commence une leçon', () => {
+  const psalms = [piece('Ant. Primum.'), psalm('4:2 Lorem.'), piece('V. Gloria.', { token: '&Gloria' })];
+  const bridge = [piece('V. Versus.\nR. Ipsum.'), piece('v. Pater.'), piece('Absolutio. Dolor.')];
+  const blessing = [piece('V. Jube, domne.'), piece('Benedictio. Sit.')];
+  /** Ce que dit d'abord le lecteur d'écran là où mène chaque repère. */
+  const readStarts = (opening: readonly HourItem[]) => {
+    const { blocks, marks } = buildPage([
+      hourPart('nocturns', [], {
+        blocks: [
+          { title: null, items: [...psalms, piece('Ant. Primum ipsum.'), ...opening] },
+          textBlock('Lectio 1', 'Amet.'),
+          { title: null, items: [piece('R. Elit.'), ...blessing] },
+          textBlock('Lectio 2', 'Tempor.'),
+        ],
+      }),
+    ]);
+    return marks.slice(1).map(({ id, title }) => {
+      const words = findBlock(blocks, id)?.spoken.match(/\p{L}+/gu) ?? [];
+      return [title, ...words.slice(0, 2)].join(' ');
+    });
+  };
+
+  test('la première, au verset qui suit les psaumes : la flèche ne le saute pas ; les autres, à leur bénédiction', () => {
+    expect(readStarts([...bridge, ...blessing])).toEqual([
+      ...['Psaume 4 Antienne Primum', 'Leçon 1 Verset Versus', 'Leçon 2 Verset Jube'],
+    ]);
+  });
+
+  test('sans bénédiction (triduum, défunts), au verset aussi', () => {
+    expect(readStarts(bridge)).toContain('Leçon 1 Verset Versus');
+  });
 });
