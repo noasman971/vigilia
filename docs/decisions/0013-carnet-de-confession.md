@@ -531,7 +531,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | Où garder la demande « garder le jour de ma confession », avant la première confession ? Aucune section ne le dit | Il la reçoit en argument, et ne la garde pas | C5 |
 | Bloc abîmé, ou contenu qui n'a pas la forme attendue : la section 6 n'avait ni phrase ni sortie | Phrase et ligne ajoutées à la section 6. Il propose d'effacer, comme une clé perdue. Mots à valider | C5 |
 | Réponse du téléphone reçue, mais l'app ne revient pas au premier plan (écran éteint au même instant) | Rien ne se lit avant le retour ; après cinq secondes, sommeil compris, il faut une nouvelle demande. Durée **supposée** | À mesurer en C4 |
-| Coffre qui ne répond plus à la fermeture | Le carnet se ferme au bout de cinq secondes, durée **supposée**. Si la réponse vient après, l'app ne parle pas de perte | À mesurer en C4 ; en C2, une lecture attend la fin de l'écriture en cours |
+| Coffre qui ne répond plus à la fermeture | Le carnet se ferme au bout de cinq secondes, durée **supposée**. Si l'écriture aboutit quand même après, l'app ne parle pas de perte | À mesurer en C4 ; en C2, une lecture attend la fin de l'écriture en cours |
 | Dernière écriture refusée à la fermeture : l'app le dit au retour, carnet ouvert (fermé, ce serait montrer qu'il a servi) | Elle ne le sait plus si le téléphone l'a arrêtée entre-temps | Proposé, à confirmer par le propriétaire : point 18 |
 | iPhone sans code à la première note, code posé ensuite : la clé reste dans la sauvegarde, et une ancienne sauvegarde la garde | L'app ne regarde que le code du jour : la promesse « Personne ne pourra les retrouver » serait alors trop forte. La même phrase, au-dessus de la page vide, l'est aussi sur un iPhone sans code | C2 : récrire la clé dès qu'un code existe, et savoir comment elle a été écrite. C5 : la phrase de la page vide |
 
@@ -564,7 +564,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | 15 | Fermeture sans activité | Dix minutes, avec un avertissement | Deux minutes : mieux si l'on pose son téléphone, gênant au confessionnal | (a) | (a) |
 | 16 | Forme des notes | Une page de texte libre | Une liste de lignes à ranger | (a) : ni rang ni nombre. À faire relire par le prêtre | (a) |
 | 17 | Claviers ajoutés, sur iPhone | Refusés dans toute l'app : seul celui d'Apple y écrit | Permis, et l'app prévient | (a) : l'app a très peu de champs. À revoir si une personne handicapée a besoin du sien, ou si le refus peut ne valoir que pour le carnet (**pas testé**) | (b) |
-| 18 | Dernière modification perdue, puis app arrêtée par le téléphone | L'app ne le sait plus, et ne le dit pas | Une marque sur le téléphone, hors du coffre : l'app le dit à l'ouverture suivante | (a) : il faut deux pannes de suite, et la marque dirait à qui lit les fichiers qu'une écriture a échoué. En face : des mots manquent sans que l'app l'ait dit | (a) |
+| 18 | Dernière modification perdue, puis app arrêtée par le téléphone | L'app ne le sait plus, et ne le dit pas | Une marque sur le téléphone, hors du coffre : l'app le dit à l'ouverture suivante | (a) : il faut une écriture refusée, puis une app arrêtée avant d'être rouverte (rare, **supposé**), et la marque dirait à qui lit les fichiers qu'une écriture a échoué. En face : la modification manque, et l'app ne l'a pas dit | (a) |
 
 **Le plus utile** : répondre au point 1, et désigner les textes avec leur relecteur (point 8).
 
