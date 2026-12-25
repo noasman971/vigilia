@@ -455,7 +455,9 @@ autre lot **demande** une entrée. `src/index.ts`, `package-lock.json`, `CLAUDE.
 - **Activer une clé**, dans le lot qui la calcule : (1) rendre sa valeur du côté du moteur
   (`tools/reference/src/liturgy/hours-engine-side.ts`, une fonction de lecture par lot) ; (2) l'écrire dans `comparedKeys`
   (`"hours.lauds.winner": "active"`) ; (3) `npm run liturgie:comparer -- --hours --update-expected-counts`, puis relire
-  le diff. La mise à jour garde `comparedKeys` et refait les nombres. Mode d'emploi : `tools/reference/README.md`.
+  le diff ; (4) mettre à jour la liste des clés encore inactives (`tools/reference/README.md`, contrôlé par `npm test`) et
+  remesurer les lignes `hours.…` du registre (`npm run test:oracle`, `hour-decision-impact.test.ts`). La mise à jour garde
+  `comparedKeys` et refait les nombres. Mode d'emploi : `tools/reference/README.md`.
 - `null` des deux côtés n'est pas « identique » : les heures `[Special …]` n'ont qu'une clé utile, `script`. Les
   unités vides se comptent à part et s'affichent.
 - Coût estimé par les études : 90 584 heures, 2 à 4 h de calcul cumulé, 60 Mo de textes (**supposé**, règle de trois).

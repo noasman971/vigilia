@@ -134,6 +134,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   la nomme, pour les antiennes, le cinquième psaume, l'oraison et les mémoires. Aucun texte de l'office ne change.
 - `liturgie:comparer -- --hours` : 145 clés actives. Un écart des réglages s'explique aussi par les décisions que l'heure
   comparée consulte seule (`listHourDecisions`).
+- Registre des rubriques : impact des décisions sur les heures remesuré après la réunion ; six entrées corrigées. Celle des
+  semaines d'octobre et de novembre dit les 102 samedis soir où le texte change sous la même date.
 
 ## [phase-2] — 2026-12-23
 

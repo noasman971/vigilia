@@ -681,6 +681,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   L'écarter (le déplacer hors du dossier) et relancer ; Expo le refait.
 - **Oracle des heures périmé** : changer `tools/reference/perl/hours-oracle.pl` change sa clé. `liturgie:comparer -- --hours`
   le refuse (code 2) jusqu'à `npm run liturgie:oracle -- --hours`.
+- **Clé des heures activée** : elle périme les lignes `hours.…` du registre et du dossier. `npm test` ne le voit pas ;
+  `npm run test:oracle` (`hour-decision-impact.test.ts`) échoue et donne les nombres.
 - **Mot nouveau dans une [Rule]** : l'ajouter à `RULE_WORDS` avec sa raison et la ligne de Perl. Une ligne nouvelle des tableaux
   11.1 à 11.4 de `docs/office.md` demande un exemple dans `office-rules.test.ts`.
 - **Fichier porté de DO** : si son avis renvoie à `THIRD_PARTY_LICENSES.md`, il lui faut sa ligne là-bas, chemin et nom, sinon
