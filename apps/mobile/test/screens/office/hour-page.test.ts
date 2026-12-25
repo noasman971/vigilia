@@ -92,6 +92,13 @@ describe('parties et repères', () => {
     const starts = marks.slice(1).map((mark) => blocks.find(({ id }) => id === mark.id));
     expect(starts.map((block) => block && show(block))).toEqual(['Ant. Primum.', 'Ant. Secundum.']);
   });
+
+  test('une antienne suivie d’un autre texte ne commence pas le psaume qui vient après', () => {
+    const { blocks, marks } = buildPage([
+      hourPart('psalmody', [psalm(VERSES), piece('Ant. Ultimum.'), piece('V. Lorem ipsum.'), psalm(VERSES)]),
+    ]);
+    expect(blocks.find(({ id }) => id === marks.at(-1)?.id)).toMatchObject({ kind: 'heading' });
+  });
 });
 
 describe('psaumes', () => {
@@ -128,6 +135,12 @@ describe('psaumes', () => {
     ]);
     expect(blocks.map(show)).toContain('Psaume 33 (2–11)');
     expect(blocks.map(show)).toContain('Lor. 1:2-3');
+  });
+
+  test('d’où vient un cantique reste une référence, même sans chapitre : elle ne part pas avec les rubriques', () => {
+    const creed = psalm(VERSES, { heading: { title: 'Lorem', place: 'Symbolum Ipsum' } });
+    const { blocks } = buildPage([hourPart('psalmody', [creed])], { ...SETTINGS, showRubrics: false });
+    expect(blocks.filter(({ kind }) => kind === 'reference').map(show)).toEqual(['Symbolum Ipsum']);
   });
 
   test('la lettre d’un demi-verset ne se montre pas', () => {
