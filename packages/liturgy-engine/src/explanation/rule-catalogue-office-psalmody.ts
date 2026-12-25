@@ -85,10 +85,24 @@ export const PSALMODY_RULES = {
     decisionIds: [],
   },
   'psalmody.alleluia-omitted': {
-    summary: 'De la Septuagésime au Vendredi saint : « alleluia » ôté des antiennes.',
+    summary: 'De la Septuagésime au samedi de la Passion : « alleluia » ôté.',
     citations: cr('195'),
     doSource: [lines('horas/webdia.pl', 'l. 683-684'), lines(LANGUAGE_TOOLS, 'l. 38-51')],
     isDoOnly: false,
     decisionIds: [],
+  },
+  'psalmody.holy-week-alleluia-omitted': {
+    summary: 'Semaine sainte, jusqu’au Vendredi saint : « alleluia » ôté des antiennes.',
+    citations: cr('195'),
+    doSource: [lines('horas/webdia.pl', 'l. 683-684')],
+    isDoOnly: false,
+    decisionIds: ['holyWeekAntiphonAlleluia'],
+  },
+  'psalmody.holy-week-alleluia-kept': {
+    summary: 'Semaine sainte : « alleluia » d’une antienne gardé, comme chez Divinum Officium.',
+    citations: [],
+    doSource: [lines('horas/webdia.pl', 'l. 683-684')],
+    isDoOnly: true,
+    decisionIds: ['holyWeekAntiphonAlleluia'],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;

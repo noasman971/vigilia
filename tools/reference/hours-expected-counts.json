@@ -16,12 +16,20 @@
     "hours.matins.commune": "active",
     "hours.matins.dayOfWeek": "active",
     "hours.matins.laudsScheme": "active",
+    "hours.matins.color": "active",
+    "hours.matins.week": "active",
+    "hours.matins.monthWeek": "active",
+    "hours.matins.scripture": "active",
     "hours.lauds.winner": "active",
     "hours.lauds.rank": "active",
     "hours.lauds.side": "active",
     "hours.lauds.commune": "active",
     "hours.lauds.dayOfWeek": "active",
     "hours.lauds.laudsScheme": "active",
+    "hours.lauds.color": "active",
+    "hours.lauds.week": "active",
+    "hours.lauds.monthWeek": "active",
+    "hours.lauds.commemorations": "active",
     "hours.lauds.hymn": "active",
     "hours.lauds.psalmody": "active",
     "hours.lauds.chapter": "active",
@@ -35,6 +43,9 @@
     "hours.prime.commune": "active",
     "hours.prime.dayOfWeek": "active",
     "hours.prime.laudsScheme": "active",
+    "hours.prime.color": "active",
+    "hours.prime.week": "active",
+    "hours.prime.monthWeek": "active",
     "hours.prime.hymn": "active",
     "hours.prime.psalmody": "active",
     "hours.prime.chapter": "active",
@@ -48,6 +59,9 @@
     "hours.terce.commune": "active",
     "hours.terce.dayOfWeek": "active",
     "hours.terce.laudsScheme": "active",
+    "hours.terce.color": "active",
+    "hours.terce.week": "active",
+    "hours.terce.monthWeek": "active",
     "hours.terce.hymn": "active",
     "hours.terce.psalmody": "active",
     "hours.terce.chapter": "active",
@@ -59,6 +73,9 @@
     "hours.sext.commune": "active",
     "hours.sext.dayOfWeek": "active",
     "hours.sext.laudsScheme": "active",
+    "hours.sext.color": "active",
+    "hours.sext.week": "active",
+    "hours.sext.monthWeek": "active",
     "hours.sext.hymn": "active",
     "hours.sext.psalmody": "active",
     "hours.sext.chapter": "active",
@@ -70,6 +87,9 @@
     "hours.none.commune": "active",
     "hours.none.dayOfWeek": "active",
     "hours.none.laudsScheme": "active",
+    "hours.none.color": "active",
+    "hours.none.week": "active",
+    "hours.none.monthWeek": "active",
     "hours.none.hymn": "active",
     "hours.none.psalmody": "active",
     "hours.none.chapter": "active",
@@ -81,6 +101,11 @@
     "hours.vespers.commune": "active",
     "hours.vespers.dayOfWeek": "active",
     "hours.vespers.laudsScheme": "active",
+    "hours.vespers.color": "active",
+    "hours.vespers.week": "active",
+    "hours.vespers.monthWeek": "active",
+    "hours.vespers.concurrent": "active",
+    "hours.vespers.commemorations": "active",
     "hours.vespers.hymn": "active",
     "hours.vespers.psalmody": "active",
     "hours.vespers.chapter": "active",
@@ -94,6 +119,10 @@
     "hours.compline.commune": "active",
     "hours.compline.dayOfWeek": "active",
     "hours.compline.laudsScheme": "active",
+    "hours.compline.color": "active",
+    "hours.compline.week": "active",
+    "hours.compline.monthWeek": "active",
+    "hours.compline.concurrent": "active",
     "hours.compline.hymn": "active",
     "hours.compline.psalmody": "active",
     "hours.compline.chapter": "active",
@@ -147,6 +176,34 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.matins.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.matins.scripture": {
+      "identical": 175,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 190,
+      "special": 0
+    },
     "hours.lauds.winner": {
       "identical": 365,
       "identicalModuloBlankLines": 0,
@@ -187,6 +244,34 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.lauds.commemorations": {
+      "identical": 110,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 255,
       "special": 0
     },
     "hours.lauds.hymn": {
@@ -280,6 +365,27 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.prime.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
     "hours.prime.hymn": {
       "identical": 354,
       "identicalModuloBlankLines": 0,
@@ -371,6 +477,27 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.terce.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
     "hours.terce.hymn": {
       "identical": 354,
       "identicalModuloBlankLines": 0,
@@ -446,6 +573,27 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
       "special": 0
     },
     "hours.sext.hymn": {
@@ -525,6 +673,27 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.none.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
     "hours.none.hymn": {
       "identical": 354,
       "identicalModuloBlankLines": 0,
@@ -600,6 +769,41 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.vespers.concurrent": {
+      "identical": 8,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 357,
+      "special": 0
+    },
+    "hours.vespers.commemorations": {
+      "identical": 22,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 343,
       "special": 0
     },
     "hours.vespers.hymn": {
@@ -693,6 +897,34 @@
       "bothEmpty": 0,
       "special": 0
     },
+    "hours.compline.color": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.week": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.monthWeek": {
+      "identical": 119,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 246,
+      "special": 0
+    },
+    "hours.compline.concurrent": {
+      "identical": 8,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 357,
+      "special": 0
+    },
     "hours.compline.hymn": {
       "identical": 355,
       "identicalModuloBlankLines": 0,
@@ -757,7 +989,11 @@
       "special": 0
     }
   },
-  "attributedDifferences": {},
+  "attributedDifferences": {
+    "pentecostVigilOfficeColor": 6,
+    "roseVestments": 20,
+    "triduumOfficeColor": 16
+  },
   "crossCheck": {
     "days": 365,
     "sameWinner": 365,

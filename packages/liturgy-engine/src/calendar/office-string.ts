@@ -18,7 +18,7 @@
 import type { CalendarData, FileId, TextDomain } from '@vigilia/content-schema';
 import type { ConditionContext } from '../conditions.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
-import { computeMonthWeek } from '../dates/month-week.ts';
+import { computeMonthWeek, type MonthWeekReading } from '../dates/month-week.ts';
 import { normalizeFileId } from '../data/domain-fallback.ts';
 import {
   findHeaderReadingDomain,
@@ -74,6 +74,8 @@ export type OfficeStringInput = {
   readonly decisions: DecisionContext;
   /** Moment ; absent : Laudes, ou la messe. */
   readonly moment?: OfficeMoment | undefined;
+  /** Semaines omises en octobre et en novembre (heures de l'office, lot L7) ; absent : lecture de DO. */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
 };
 
 /**
@@ -86,12 +88,14 @@ export function readCivilDate(input: Pick<OfficeStringInput, 'date' | 'moment'>)
 
 /**
  * Semaine du mois de `officestring` (`monthday`, rubriques de 1960, jour même), en un seul endroit
- * pour l'office et la messe (titre ; lot P13) : le point de décision de `monthWeeksOctoberNovember`
- * (phase 5) se placera ici. Lecture `do` d'ici là.
+ * pour l'office et la messe (titre ; lot P13). Pour les heures de l'office, la décision
+ * `monthWeeksOctoberNovember` choisit la lecture (`concurrence/month-week-decisions.ts`, lot L7). Le calendrier et
+ * la messe gardent celle de DO.
  * @param date Jour.
+ * @param reading Lecture des semaines omises.
  */
-export function computeOfficeMonthWeek(date: CivilDate): string | null {
-  return computeMonthWeek(date, 'do');
+export function computeOfficeMonthWeek(date: CivilDate, reading: MonthWeekReading = 'do'): string | null {
+  return computeMonthWeek(date, reading);
 }
 
 /**
@@ -203,6 +207,6 @@ export function readOfficeString(file: FileId, input: OfficeStringInput): Office
   const base = readOfficeHeaders(input.data, input.domain, file, input.conditions);
   if (base === null) return null;
   if (!usesMonthWeek(base.file)) return raiseAdventFeria(base, readCivilDate(input));
-  const monthWeek = computeOfficeMonthWeek(input.date);
+  const monthWeek = computeOfficeMonthWeek(input.date, input.monthWeekReading);
   return monthWeek === null ? base : overlayMonthWeek(base, monthWeek, input);
 }

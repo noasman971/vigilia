@@ -898,9 +898,11 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (réunion des lots L6, L8 à L10 et L14)** : 93 clés actives. Pour les autres, la commande mesure ce que l'oracle en dit.
+**État (réunion des lots L6 à L10 et L14)** : 122 clés actives. Pour les autres, la commande mesure ce que l'oracle en dit.
 
 - Choix de l'office à chaque heure (48) : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`.
+- Couleur, `week` et `monthWeek` à chaque heure ; `scripture` à Matines ; `concurrent` à Vêpres et à Complies ;
+  `commemorations` à Laudes et à Vêpres (29).
 - Complies, toutes leurs parties (9) : `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson`,
   `finalAntiphon`, et l'heure entière, `script` et `text`. Sauf `preces`, toujours vide.
 - Tierce, Sexte, None (15) : `hymn`, `psalmody`, `chapter`, `versicleInPlaceOfChapter`, `shortResponsory`. Prime (7) : les
@@ -953,8 +955,11 @@ Comme pour la messe : passe de fidélité (`divinum-officium`), puis passe des r
 n'est que dans la seconde doit être attribué à une décision du registre. Différence : les Vêpres et les Complies
 peuvent être celles du lendemain. Un écart du soir est donc attribué aux décisions du jour **et du lendemain**
 réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisions d'un jour sont celles de son office à
-Laudes, et celles que ses textes consultent, de Laudes à Complies (`listDayDecisions`) : une décision que la concurrence
-seule consulterait devra s'y ajouter (lot L7).
+Laudes (`listDayDecisions`). S'y joignent celles que l'heure comparée consulte d'elle-même (`listHourDecisions`,
+`isDecisionOfTheHours` ; lot L7), pour son office ou pour ses textes : elles n'expliquent ni une autre heure de ce jour, ni le soir de la veille. Ainsi,
+`sameClassConcurrence` peut expliquer les Vêpres et les Complies du 1er juillet 2038, pas ses Matines. La commande
+ne force pas une option avec `--hours` : l'effet des options de L7 vient d'un script jetable (registre, tableau
+d'impact, lignes `hours.…`).
 
 ### Contrôle croisé
 
@@ -989,6 +994,18 @@ Mesure du 25 décembre 2026, lot L6, 48 clés : `--check`, code 0, sur 2026. 16 
 vides des deux côtés (heures sans commun), 0 écart des réglages. Environ 45 s, poste chargé.
 Même jour, 2020-2050 (oracle de la plage entière) : code 0, 11 323 jours, 90 584 heures, 0 différente ; contrôle croisé de
 Laudes, 11 323 jours sur 11 323. 2 min 23 s. Les nombres attendus suivis par Git restent ceux de 2026.
+
+Mesure du 25 décembre 2026, lot L7, 77 clés (29 de plus : `color`, `week` et `monthWeek` à chaque heure ; `scripture` ;
+`concurrent` ; `commemorations`). Contrôle croisé de Laudes complet dans les deux cas.
+
+| Plage | Unités | Identiques | Différentes | Vides des deux côtés | Écarts des réglages |
+|---|---|---|---|---|---|
+| 2026 (`--check`, code 0) | 28 105 | 23 229 | 0 | 4 876 | 42, tous attribués |
+| 2020-2050 (code 0, 4 min) | 871 871 | 720 399 | 0 | 151 472 | 1 494, tous attribués |
+
+Les vides ne prouvent rien : `concurrent` a une valeur 224 soirs sur 11 323, `commemorations` 642 soirs à Vêpres et 3 420
+jours à Laudes, `monthWeek` 3 667 soirs. Écarts des réglages, 2020-2050 : `roseVestments` 614, `triduumOfficeColor` 496,
+`pentecostVigilOfficeColor` 186, `dayColorSource` 120, `saturdayJanuary12Office` 72, `sameClassConcurrence` 6.
 
 Mesure du 25 décembre 2026, 75 clés (réunion des lots L6, L8 et L9), poste chargé. Les 27 clés de texte seulement ; les
 48 autres n'ont pas bougé :

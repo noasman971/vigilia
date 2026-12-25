@@ -13,9 +13,9 @@
  *
  * Les entrées hors de la phase 2 (phases 3 et 5, hors phase, propres locaux) n'y sont pas : elles n'ont
  * pas de point de décision avant leur phase. Celles dont le point est écrit et mesuré sont nommées par
- * `DECISION_POINTS_OUTSIDE_PHASE_2` ; écrit, mais pas encore vu par la comparaison, par
- * `DECISION_POINTS_NOT_MEASURED`. Un méta-test exige que toute décision consultée soit dans un de ces cas
- * (`tools/reference/test/liturgy/decision-register-files.test.ts`).
+ * `DECISION_POINTS_OUTSIDE_PHASE_2` (ordinaire de la messe) et par `DECISION_POINTS_OF_THE_HOURS` (heures de l'office) ;
+ * écrit, mais pas encore mesuré, par `DECISION_POINTS_NOT_MEASURED`. Un méta-test exige que toute décision consultée soit
+ * dans un de ces cas (`tools/reference/test/liturgy/decision-register-files.test.ts`).
  */
 import { getRubricDecision, type RubricDecisionId } from './decision-register.ts';
 
@@ -33,10 +33,34 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
 export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = ['lowMassIncensation'];
 
 /**
+ * Décisions des heures de l'office (phase 5) dont le point est écrit et mesuré. Le calcul du calendrier et de la messe ne
+ * les consulte jamais : `liturgie:comparer` sans `--hours` ne les compte pas. Leurs jours sont vérifiés par
+ * `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
+ */
+export const DECISION_POINTS_OF_THE_HOURS: readonly RubricDecisionId[] = [
+  // Concurrence, semaine du mois, mémoires du soir (lot L7) : `src/concurrence/`, `src/commemorations/`.
+  'septemberEmberUnderMatthew',
+  'sameClassConcurrence',
+  'laurenceVigilSecondVespers',
+  'lordsFeastReplacingSundayConcurrence',
+  'firstClassOctaveDaysConcurrence',
+  'allSoulsFirstVespers',
+  'immaculateConceptionVespers',
+  'monthWeeksOctoberNovember',
+  'newYearsEveConcurrence',
+  'concurrentUnderHighestRank',
+  'secondClassFeastBeforeFirstClass',
+  'eveningMonthWeek',
+  // Psaumes et prières : `src/office/prayers/holy-week-alleluia.ts` (lots L5 et L7).
+  'holyWeekAntiphonAlleluia',
+];
+
+/**
  * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré. La comparaison du
- * calendrier et de la messe (`liturgie:comparer`) ne compose aucune heure ; celle des heures (`--hours`) voit les textes
- * de Complies sous les réglages courants, mais n'essaie pas une option (`--decision`). Une entrée passe dans `DECISION_POINTS_OUTSIDE_PHASE_2` avec sa ligne d'impact et
- * ses jours de désaccord au registre, jamais avant : les méta-tests du registre et du dossier les exigent.
+ * calendrier et de la messe (`liturgie:comparer`) ne compose aucune heure ; celle des heures (`--hours`) voit leurs textes
+ * sous les réglages courants, mais n'essaie pas une option (`--decision`). Une entrée passe dans
+ * `DECISION_POINTS_OF_THE_HOURS` avec sa ligne d'impact et ses jours de désaccord au registre, jamais avant : les
+ * méta-tests du registre et du dossier les exigent.
  */
 export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
   // Litanies à la fin de Laudes : `office/litany-days.ts` (lot L8).
@@ -50,11 +74,19 @@ export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
 
 /**
- * Vrai si le point de décision est écrit et vu par la comparaison : décision de la phase 2, hors de
- * `DECISION_POINTS_PENDING`, ou nommée par `DECISION_POINTS_OUTSIDE_PHASE_2`.
+ * Vrai si seules les heures de l'office consultent cette décision (`DECISION_POINTS_OF_THE_HOURS`).
+ * @param id Décision du registre.
+ */
+export function isDecisionOfTheHours(id: RubricDecisionId): boolean {
+  return DECISION_POINTS_OF_THE_HOURS.includes(id);
+}
+
+/**
+ * Vrai si le point de décision est écrit et mesuré : décision de la phase 2, hors de `DECISION_POINTS_PENDING`, ou nommée par
+ * `DECISION_POINTS_OUTSIDE_PHASE_2` ou par `DECISION_POINTS_OF_THE_HOURS`.
  * @param id Décision du registre.
  */
 export function hasDecisionPoint(id: RubricDecisionId): boolean {
-  if (DECISION_POINTS_OUTSIDE_PHASE_2.includes(id)) return true;
+  if (DECISION_POINTS_OUTSIDE_PHASE_2.includes(id) || isDecisionOfTheHours(id)) return true;
   return getRubricDecision(id).phase === 2 && !PENDING.has(id);
 }

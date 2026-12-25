@@ -741,14 +741,15 @@ messes, diagnostics à 0) ; base publique `836bc43e…` ; `npm run liturgie:comp
   0 écart (`liturgie:comparer -- --check`, **vérifié**). Semaines d'octobre et de novembre : l'option
   `do` de `computeMonthWeek` est celle comparée plus haut ; l'autre (`last-weeks-omitted`, décision
   `monthWeeksOctoberNovember`, phase 5) s'en écarte sur 889 jours de 2020-2050 (test sans base). Un
-  écart dû à cette option sera attribué à la décision quand son point sera branché (phase 5), jamais
-  classé.
+  écart dû à cette option est attribué à la décision, jamais classé : aux heures depuis le lot L7 (son point est
+  écrit) ; les titres de la phase 2 gardent `do`.
 - Seconde relecture de P07 (10 décembre 2026) : un script jetable a relu les titres de l'oracle qui
   portent la semaine du mois. 2 412 lignes (1 206 de l'office, 1 206 de la messe, toutes à gagnant du
   temporal ; dont 79 messes `PentEpi<n>` que le contrôle précédent ne lisait pas), 0 désaccord avec
   l'option `do` de `computeMonthWeek`. L'option `last-weeks-omitted` changerait le titre de 276 jours
   dans chaque domaine (les mêmes jours) : les clés `horas.title` et `missa.title`
-  (**vérifié**). Le point de décision (phase 5) couvre donc les deux titres.
+  (**vérifié**). La question couvre donc les deux titres ; son point, écrit au lot L7 de la phase 5, ne vaut encore que
+  pour les heures de l'office.
 - Lot P10 (10 décembre 2026) : clés `horas.winner`, `horas.classNumber`, `horas.classLabel` actives.
   Passe de fidélité : 11 323 jours identiques pour chacune, 0 écart ; passe des réglages : 4 écarts,
   les samedis 12 janvier 2030, 2036, 2041 et 2047, attribués à `saturdayJanuary12Office` (réglage
@@ -887,7 +888,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 34 règles sur 258 ; 9 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 39 règles sur 272 ; 11 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -896,7 +897,7 @@ composition ou ordinaire au fil), mesurés le 23 décembre 2026 sur la base publ
 quand ils diffèrent : politique de fidélité (`divinum-officium`), puis réglages courants (`current`). Règles `psalmody.`
 (lot L5 de la phase 5, 24 décembre 2026) : jours comptés sur l'oracle des heures de 2026, 61 et 8, les mêmes chaque
 année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés sur 2020-2050 d'après le gagnant du jour.
-Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de script. Règles `prime.` (lot L14, 25 décembre
+Règles `concurrence.` (lots L6 et L7) : soirs de 2020-2050, par le même genre de script. Règles `prime.` (lot L14, 25 décembre
 2026) : matins de 2020-2050, l'office pris dans l'oracle des heures. Celles du martyrologe ont une source écrite, sans
 sigle au catalogue : les *Variationes* du Martyrologe de 1960, dont DO s'écarte (`docs/office.md`, section 9).
 
@@ -905,7 +906,11 @@ sigle au catalogue : les *Variationes* du Martyrologe de 1960, dont DO s'écarte
 | `color.divinum-officium-title` | Couleur tirée du titre du gagnant, quand l'option retenue est celle de DO | `Main` l. 26-58, `web/cgi-bin/horas/kalendar/ordo.pl` l. 22-31 | `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`, `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` | 290 ; 124 |
 | `commemorations.christmas-octave-mass` | Messe, du 25 au 31 décembre : mémoires non limitées à une (option `do`). Aucun de ces jours n'a deux mémoires en 2020-2050 | `pr` l. 391-400, `hc` l. 2295-2297 | `massCommemorationLimitChoice` | 0 |
 | `commemorations.epiphany-at-lauds` | Laudes : mémoire de l'Épiphanie en tête | `hc` l. 534-537, 772-778 | — | 0 |
+| `concurrence.announced-memory-not-said` | Vêpres : la règle qui choisit l'office annonce la mémoire de l'autre, et DO ne la dit pas. Le plus souvent, celle du jour, aux Ires Vêpres d'un jour du rang le plus haut (31 mai 2051) | `or` l. 248, 259, 353-396, 661-677 | — | 0 |
 | `concurrence.epiphany-at-second-vespers` | Dimanche `Epi1-0a`, sauf le 12 janvier : mémoire de l'Épiphanie en tête, à ses secondes Vêpres | `hc` l. 772-778 | — | 0 |
+| `concurrence.evening-month-week` | D'août à novembre, le soir : semaine du mois du dernier fichier lu, quand elle diffère de celle de l'office dit (option `do`) | `SS` l. 885, `hc` l. 1660-1678, 1804-1875 | `eveningMonthWeek` | 322 |
+| `concurrence.no-memory-under-highest-rank` | Vêpres d'un jour du rang le plus haut (Fête-Dieu) : mémoire du jour suivant retenue, puis perdue (option `do`) | `or` l. 259 | `concurrentUnderHighestRank` | 1 |
+| `concurrence.september-ember-without-memory` | Vêpres de S. Matthieu : Quatre-Temps de septembre sans mémoire (option `do`) | `hc` l. 547-548, 1485, 1521 | `septemberEmberUnderMatthew` | 9 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
 | `mass.full-text` | « Full text » : la seule section `[Prelude]` est rendue, à la place de l'Ordo (vendredi et samedi saints) | `ordo` l. 35-53 | — | 62 |
 | `mass.ordinary-dominus-vobiscum` | Règle « LectioL » (leçons avant la collecte) : Dominus vobiscum de l'Ordo omis, le propre a le sien | `pr` l. 1229-1235 | — | 291 |
@@ -927,6 +932,7 @@ sigle au catalogue : les *Variationes* du Martyrologe de 1960, dont DO s'écarte
 | `prime.martyrology-of-the-dead` | Office des défunts : leur Commémoration est annoncée avant les éloges du lendemain | `web/cgi-bin/horas/specials/specprima.pl` l. 152-155, 210 | — | 31 |
 | `prime.martyrology-of-the-next-day` | Prime dit le martyrologe du lendemain ; omis au triduum | `web/cgi-bin/horas/specials/specprima.pl` l. 158-159 | — | 11230 |
 | `psalmody.benedicamus-alleluia` | *Benedicámus Dómino* avec « allelúja, allelúja » : Laudes et Vêpres de l'octave de Pâques, Vêpres de la veille de la Septuagésime | `hs` l. 160-179, `ho` l. 214-222 | — | 248 |
+| `psalmody.holy-week-alleluia-kept` | Semaine sainte : « Allelúja » d'une antienne gardé (option `do`). Aucun texte ne l'a | `horas/webdia.pl` l. 683-684 | `holyWeekAntiphonAlleluia` | 0 |
 | `psalmody.laus-tibi` | « Laus tibi, Dómine » à la place d'« Allelúja » au début des heures, des Complies de la veille de la Septuagésime au Mercredi saint | `hs` l. 64-85, `ho` l. 214-222 | — | 1891 |
 | `psalmody.passiontide-invitatory-without-gloria` | Invitatoire sans Glória Patri à l'office du temps de la Passion | `hs` l. 103-108, `sm` l. 106-116 | — | 330 |
 | `sanctoral.leap-year-matthias-guard` | Année bissextile, 22 et 23 février : la vigile de S. Matthias n'est pas dite deux fois | `hc` l. 233-237 | — | 0 |
@@ -967,14 +973,17 @@ composée se mesurera avec les lots qui la composent : **pas testé** ici.
 
 Là où le Code des rubriques est explicite, le moteur le suit, et non DO (politique du propriétaire, 4 décembre 2026).
 Un écart de l'office (phase 5) s'écrit ici dès qu'il est codé. Il lui faut ensuite une entrée au registre, puis la
-réponse du propriétaire ; sans entrée, il vaut aussi sous la politique de fidélité.
+réponse du propriétaire ; sans entrée, il vaut aussi sous la politique de fidélité. Les trois ci-dessous ont la leur
+(lot L7, 25 décembre 2026, `provisional`) : sous « divinum-officium », le moteur fait comme DO.
 
 | Écart | DO | Moteur | Règle | Effet |
 |---|---|---|---|---|
-| « Allelúja » d'une antienne, des Ires Vêpres des Rameaux au Vendredi saint | Gardé : `webdia.pl` l. 683-684 compare `Quad6-[0-5]` à un nom de semaine sans jour, « Quad6 » | Ôté des antiennes seules (`findAlleluiaOmission`) | CR n. 195, « from Septuagesima to Holy Saturday » (à vérifier) | Aucun : le mot n'est dans aucun texte de `Tempora/Quad6…` (test avec la base), ni dans aucune heure de DO de cette semaine en 2026 |
+| « Allelúja » d'une antienne, des Ires Vêpres des Rameaux au Vendredi saint | Gardé : `webdia.pl` l. 683-684 compare `Quad6-[0-5]` à un nom de semaine sans jour, « Quad6 » | Ôté des antiennes seules (`findAlleluiaOmission`) | CR n. 195, « from Septuagesima to Holy Saturday » (à vérifier) | Aucun : le mot n'est dans aucun texte de `Tempora/Quad6…` (test avec la base), ni dans aucune heure de DO de cette semaine en 2026 (`holyWeekAntiphonAlleluia`) |
+| Vêpres entre deux jours de même classe | `hc` l. 1213-1254, 1270-1274 : à classe égale, un rang plus haut ou « Festum Domini » donne les Vêpres du suivant | Vêpres du jour qui précède, avec la mémoire du suivant sauf même Personne divine | CR n. 105, 112a, 112b (à vérifier) | Un soir en 2020-2050 : 1er juillet 2038, Précieux Sang puis Sacré-Cœur (`sameClassConcurrence`) |
+| Fête de IIe classe, puis fête de Ire classe | `hc` l. 1400-1411, `or` l. 259 : mémoire du jour annoncée, jamais dite | Rien du jour | CR n. 106, 108, 111a ; CONC n. 3 (à vérifier) | Aucun en 2020-2050 ; 31 mai 2051 et 2056, une ligne d'annonce (`secondClassFeastBeforeFirstClass`) |
 
-Entrée au registre : pas encore, à créer au lot L7 ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 10,
-point 19). Deux points à demander avec elle : le Samedi saint est-il compris ?
+Deux points à demander avec `holyWeekAntiphonAlleluia` ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section
+10, point 19) : le Samedi saint est-il compris ?
 Et les textes qui ne sont pas des antiennes ? Le moteur suit DO dans les deux cas : rien n'est ôté.
 
 ## Contrôles en place
@@ -983,7 +992,7 @@ Et les textes qui ne sont pas des antiennes ? Le moteur suit DO dans les deux ca
 |---|---|---|
 | `npm run contenu:comparer -- --check` | `tools/reference`, CI (job « Contenu ») | Aucun écart non classé, aucun classement périmé, chaque nombre et la liste des textes marqués non comparés égaux à `expected-counts.json` (code 1) ; sortie de Perl complète et diagnostics à 0 (code 2). Vérifié en local ; en CI : vert à la PR de la phase 1 (`noasman971/vigilia#2`, même empreinte de base sous Linux) et à la PR 2 (`noasman971/vigilia#4`), **rapporté** par les sessions des merges, non revérifié ici (hors ligne) |
 | `npm run liturgie:comparer -- --check` | `tools/reference`, CI (job « Liturgie ») | Oracle complet, du commit épinglé, sans diagnostic ; aucun écart non classé ni sans décision ; table `temporal_substitutions` égale aux lignes 1960 de `Generale.txt` lues par l'oracle (depuis le lot P06) ; nombres et empreintes de l'oracle égaux à `liturgy-expected-counts.json` (code 1). Vérifié en local ; en CI : vert à la PR 2 (`noasman971/vigilia#4`), mêmes nombres que sous Windows, **rapporté** par la session du merge, non revérifié ici (hors ligne) |
-| `npm run liturgie:comparer -- --hours --check` | `tools/reference`, en local (oracle des heures et base exigés) | Office de chaque heure de 2026 égal à celui de DO : gagnant, rang, côté, commun, férie, schéma de Laudes (lot L6 de la phase 5, 48 clés) ; Complies entières et parties écrites de Laudes à Vêpres, sans l'oraison (lots L8 à L10 et L14, 45 clés), l'office choisi par le moteur ; Laudes égales dans les deux oracles ; nombres et empreintes égaux à `hours-expected-counts.json` (code 1) |
+| `npm run liturgie:comparer -- --hours --check` | `tools/reference`, en local (oracle des heures et base exigés) | Office de chaque heure de 2026 égal à celui de DO : gagnant, rang, côté, commun, férie, schéma de Laudes (lot L6 de la phase 5, 48 clés) ; couleur, semaine, semaine du mois, Écriture à Matines, autre office de la concurrence à Vêpres et à Complies, mémoires à Laudes et à Vêpres (lot L7, 29 clés) ; Complies entières et parties écrites de Laudes à Vêpres, sans l'oraison (lots L8 à L10 et L14, 45 clés ; 122 en tout), l'office choisi par le moteur ; Laudes égales dans les deux oracles ; nombres et empreintes égaux à `hours-expected-counts.json` (code 1) |
 | `npm run contenu:non-regression` | `tools/reference`, en local | Deux bases comparées texte par texte ; tout texte retiré expliqué par une règle |
 | `npm run test:oracle` | `tools/reference/test-oracle/`, en local (Perl et copie exigés ; base publique pour l'ordinaire et les psaumes) | 206 tests, dix-sept fichiers (recomptés le 25 décembre 2026, à la réunion des lots L10 et L14). L'oracle sur quelques dates de 2020 (branches de l'Ordo, parties ajoutées) ; les deux lectures de `Tabulae/Tempora/Generale.txt` (constructeur, oracle) égales à `get_from_directorium` de Divinum Officium, sur un fichier factice et sur la copie (depuis la relecture du lot P06 : le contrôle croisé de `liturgie:comparer` ne vérifie que leur accord) ; ordinaire de la messe (phase 3) : sur 28 messes types de 2026, le texte que Divinum Officium affiche (`resolve_refs`) égal à la référence de la clé `missa.ordinary.text` et aux morceaux de `composeOrdinary` ; lignes de Perl citées pour les mots en « commemoratio » de `docs/office.md`, 11.4 (lot L3 de la phase 5) ; oracle des heures (lot L2 de la phase 5) : une heure seule ou en série, dates limites, ordre des parties (`hours-isolation`, `hours-edge-dates`, `hours-template`) ; psaumes et prières de l'office (lot L5 de la phase 5, `office-psalms.test.ts`, 6 tests) : du 24 janvier au 23 février 2026, au triduum, à Pâques et le 2 novembre, chaque psaume, chaque appel et chaque section affichée ; petites heures et Complies (lot L9, `office-minor-hours.test.ts`, 8 tests) : hymne, psaumes et antiennes, capitule, répons bref, verset, cantique, antienne de la Vierge, aux jours où une règle les change, lus par la table de fournisseurs du moteur ; lignes de Perl que citent leurs règles (`minor-hour-rule-citations.test.ts`, 21 tests) ; Laudes et Vêpres (lot L10, `office-lauds-vespers.test.ts`, 11 tests) : chaque partie, puis l'heure entière avec l'oraison de l'oracle, 44 jours, dont un écart connu (25 février 2095, `docs/office.md`, 4.2) ; lignes de Perl que citent les règles de ces deux heures (`lauds-vespers-rule-citations.test.ts`, 21 tests), années où Divinum Officium reprend une antienne d'avant le Carême (`omitted-antiphon-years.test.ts`, 4 tests) ; Prime (lot L14, `office-prime.test.ts`, 21 tests) : capitule, répons bref et verset, leçon brève, martyrologe, 60 jours, puis l'heure entière ; martyrologe aussi sans réduire les lignes vides ; la lune, son nom et l'année, chaque jour de 1583 à 4099, demandés au Perl de Divinum Officium ; lignes de Perl que citent ses règles (`prime-rule-citations.test.ts`, 13 tests) ; assemblage d'une heure (lot L8, `office-hour-script.test.ts`, 8 tests) : ordre, étiquettes, lignes fixes, heures écrites en entier, exemple du contrat des fournisseurs ; Complies entières (`office-whole-hours.test.ts`, 2 tests) : 34 jours, étiquettes, lignes et texte affiché, l'office choisi par le moteur. Toute la plage 2020-2050 : `npm run liturgie:heures` |
 | `npm run test:contenu` | `packages/content-builder/test-content/` | 18 tests. Six gabarits des heures, une seule fois, égaux aux fichiers octet pour octet ; 25 remplacements du temporal, de `do-latin`, chaque fichier lu présent dans les deux domaines ; 36 667 textes latins, 471 dépendant du jour, 280 valeurs de `month_day` ; aucun texte non publiable ; titres du calendrier déclenchés seulement s'ils sont notés ; renvois gardés (lignes `@` et renvois après une condition) seulement dans les textes dépendant du jour, cible dans la base sauf 12 vers `SanctiM/` et 22 résolus par `getrefs` (10 `Octava`, 12 `…:Oratio`) ; les 12 ôtés par les conditions de 1960, `feria` 1 à 7 ; messe du 7 octobre ; aucun renvoi cassé dans les fêtes du calendrier ; liste figée des 26 textes à renvoi de domaine écrit et des 138 sections à héritage de domaine (« @Parent:Section » seule, autre texte pour la messe) ; parenthèses échappées de `Quad6-6 [Prelude]` |

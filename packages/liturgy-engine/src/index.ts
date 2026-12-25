@@ -92,9 +92,11 @@ export type {
   RubricDecisionStatus,
 } from './rubric-decisions/decision-types.ts';
 export {
+  DECISION_POINTS_OF_THE_HOURS,
   DECISION_POINTS_OUTSIDE_PHASE_2,
   DECISION_POINTS_PENDING,
   hasDecisionPoint,
+  isDecisionOfTheHours,
 } from './rubric-decisions/decision-points-pending.ts';
 export {
   describeCurrentOption,
@@ -331,12 +333,12 @@ export type {
   PsalmVerseReference,
   RuleOmission,
 } from './office/office-types.ts';
-// Office d'une heure (lot L6) : lendemain, office vu à une heure, concurrence.
+// Office d'une heure (lots L6 et L7) : lendemain, office vu à une heure, concurrence, mémoires, semaine du mois.
 export { computeNextDay } from './calendar/next-day-week.ts';
 export { computeHourOffice } from './concurrence/hour-office.ts';
 export { viewOffice } from './concurrence/office-view.ts';
 export type { OfficeView } from './concurrence/office-view.ts';
-export type { ConcurrenceRuleId } from './concurrence/concurrence.ts';
+export type { ConcurrenceRuleId } from './concurrence/comparison.ts';
 // [Rule] d'un office, en lecture fermée (lot L3).
 export { findRuleWord, omitsSection, readOfficeRule, RULE_WORDS } from './office/office-rule.ts';
 export type { RuleWord, RuleWordUse } from './office/office-rule.ts';
