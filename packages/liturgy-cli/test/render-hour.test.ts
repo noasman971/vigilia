@@ -18,7 +18,7 @@ import {
   type HourTextPiece,
   type HourTextSource,
 } from '@vigilia/liturgy-engine';
-import { assessHourCompleteness } from '../src/index.ts';
+import { assessHourCompleteness, renderStepPhrase } from '../src/index.ts';
 import { describeHourJson } from '../src/json-output.ts';
 import { CODE_NUMBERS_NOTE } from '../src/render-common.ts';
 import { describeHourCommemorations, renderHour } from '../src/render-hour.ts';
@@ -441,6 +441,9 @@ describe('après les parties', () => {
     expect(lines.filter((line) => /^ {2}\d+\. /u.test(line))).toHaveLength(2);
     expect(lines.indexOf(office!)).toBeGreaterThan(lines.indexOf('[oration]'));
     expect(lines.indexOf(texts!)).toBeGreaterThan(lines.indexOf(office!));
+    expect(renderStepPhrase(first!)).not.toBe(renderStepPhrase(second!));
+    expect(lines[lines.indexOf(office!) + 1]).toContain(renderStepPhrase(first!));
+    expect(lines[lines.indexOf(texts!) + 1]).toContain(renderStepPhrase(second!));
     expect(renderHour({ ...input, explain: false }).join('\n')).not.toContain('Explication');
   });
 

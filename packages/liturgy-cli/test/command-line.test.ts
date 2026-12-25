@@ -23,7 +23,7 @@ import {
   createMemoryEnvironment,
   createUnavailableEnvironment,
 } from './support/memory-content.ts';
-import { createMemoryHourData } from './support/memory-hours.ts';
+import { createMemoryHourData, MEMORY_HOUR_TEXTS } from './support/memory-hours.ts';
 
 /** Lance une commande sur le contenu en mémoire. */
 function run(...args: string[]) {
@@ -483,6 +483,22 @@ describe('hour', () => {
       );
     expect(listTexts(hour.parts)).toEqual(['Textus sextus.', 'Oratio ficta.']);
     expect(listTexts(read('--structure').hour.parts)).toEqual([null, null]);
+  });
+
+  test('--priest arrive au moteur : la prière qui en dépend change, en texte et en JSON', () => {
+    const special = { domain: 'horas', file: 'Sancti/10-07', section: 'Special Completorium' } as const;
+    const prayers = { domain: 'horas', file: 'Psalterium/Common/Prayers', section: 'Dominus' } as const;
+    const data = createMemoryEngineData([
+      ...MEMORY_HOUR_TEXTS.filter(({ section }) => section !== special.section),
+      { ...special, text: '#Oratio\n&Dominus_vobiscum' },
+      { ...prayers, text: 'Sacerdos.\nRespondet.\nLaicus.\nRespondet laico.\nPost preces.' },
+    ]);
+    const runPrayer = (...args: string[]) =>
+      runCommandLine(['hour', '2026-10-07', 'compline', ...args], createMemoryEnvironment(data)).stdout;
+    expect(runPrayer()).toMatch(/\nLaicus\.\nRespondet laico\.\n/u);
+    expect(runPrayer('--priest')).toMatch(/\nSacerdos\.\nRespondet\.\n/u);
+    expect(runPrayer('--priest', '--json')).toContain('Sacerdos.');
+    expect(runPrayer('--priest') + runPrayer('--priest', '--json')).not.toContain('Laicus');
   });
 
   test('hors des années comparées : dit, comme pour day', () => {

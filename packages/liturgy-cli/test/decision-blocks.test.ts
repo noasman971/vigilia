@@ -227,4 +227,12 @@ describe('décisions d’une heure', () => {
     forcedStates.set('easterOctaveNuncDimittis', { ...DECIDED, option: 'do' });
     expect(renderWithDecisions().join('\n')).not.toMatch(/Décision/u);
   });
+
+  test('un seul bloc : une ligne vide le sépare des parties', () => {
+    forcedStates.set('roseVestments', VIOLET_OR_ROSE);
+    forcedStates.set('easterOctaveNuncDimittis', { ...DECIDED, option: 'do' });
+    const lines = renderWithDecisions();
+    expect(lines.filter((line) => line.startsWith('Décision '))).toEqual([PROVISIONAL_TITLE]);
+    expect(lines[lines.indexOf(PROVISIONAL_TITLE) - 1]).toBe('');
+  });
 });
