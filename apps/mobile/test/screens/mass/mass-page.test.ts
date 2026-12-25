@@ -192,6 +192,27 @@ describe('omissions', () => {
 });
 
 describe('passages que la base n’a pas', () => {
+  test('une partie vide se dit manquante, à sa place : dans la page, les repères et la feuille', () => {
+    for (const settings of [{}, { showRubrics: false }]) {
+      const page = build([KYRIE, part('secret', []), COLLECT], {}, settings);
+      expect(page.blocks.filter(({ partId }) => partId === 'secret')).toMatchObject([
+        { id: 'secret-title', kind: 'partTitle', title: 'Secrète' },
+        {
+          ...{ id: 'secret-missing', kind: 'missing' },
+          spoken: 'Ce passage manque dans nos textes. Prenez votre missel pour celui-ci.',
+        },
+      ]);
+      expect(page.marks.map(({ id }) => id)).toEqual(['kyrie', 'secret', 'collect']);
+      expect(page.parts.map(({ id }) => id)).toEqual(['kyrie', 'secret', 'collect']);
+      expect(page.parts.every(({ isOmitted }) => !isOmitted)).toBe(true);
+    }
+  });
+
+  test('une partie où rien ne se dit ce jour-là n’annonce aucun manque', () => {
+    const silent = part('communion-preparation', [paragraph(omission('kiss-of-peace', 'low-mass'))]);
+    expect(build([silent, KYRIE]).parts.map(({ id }) => id)).toEqual(['kyrie']);
+  });
+
   const gradual = (file: string, section: string) => {
     const source = { domain: 'missa', file, section, variantCondition: '', lines: null } as const;
     return part('gradual', [

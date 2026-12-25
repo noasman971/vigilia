@@ -15,11 +15,19 @@ import type { TokenResolver } from '@vigilia/text-markup';
 import { hasGloriaInCollectPart } from '../../liturgy/moved-gloria.ts';
 import {
   buildDisplayBlocks,
-  describeMissingPassage,
   type DisplayBlock,
   type DisplaySettings,
+  type PrayerPart,
 } from '../../prayer-text/display-blocks.ts';
-import { findPlace, insertLine, LINE_SPACE_EM, type OmissionBlock } from '../../prayer-text/placed-lines.ts';
+import {
+  createMissingBlock,
+  findPlace,
+  hasOnlyTitle,
+  insertLine,
+  isHiddenBySettings,
+  LINE_SPACE_EM,
+  type OmissionBlock,
+} from '../../prayer-text/placed-lines.ts';
 import { writeSignLegend } from '../../prayer-text/sign-legend.ts';
 import type { ReadingMark } from '../../reading/reading-types.ts';
 import { listDistinctSources } from '../../sheets/part-sources.ts';
@@ -78,11 +86,8 @@ function createOmissionBlock(
 }
 
 /** Un trait sans son graduel : le manque se dit au-dessus, le trait reste tel quel. */
-function createMissingGradualBlock({ key, title }: MassPart): MassPageBlock {
-  const { title: name } = nameMassPart({ key, title });
-  const place = { id: `${key}-missing`, partId: key, isPartTitle: false, spaceBefore: LINE_SPACE_EM.line };
-  return { ...place, kind: 'missing', name, spoken: describeMissingPassage(name) };
-}
+const createMissingGradualBlock = ({ key, title }: MassPart): MassPageBlock =>
+  createMissingBlock(`${key}-missing`, key, nameMassPart({ key, title }).title);
 
 /** Pose à leur place les lignes d'omission, et le graduel que la base n'a pas. */
 function insertLines(
@@ -147,7 +152,10 @@ const buildMovedGloria = (part: MassPart, omission: MassOmission): BuiltPart => 
   marks: [],
 });
 
-/** Partie dite, ou `null` s'il n'en reste rien : la messe chrismale n'a qu'une rubrique avant l'introït. */
+/**
+ * Partie dite. Vide, elle se dit manquante : jamais elle ne disparaît sans un mot. `null` si rien n'y manque : elle n'a
+ * que des rubriques, et les réglages les masquent (messe chrismale, avant l'introït), ou rien ne s'y dit ce jour-là.
+ */
 function buildSaidPart(
   part: MassPart,
   names: PartNames,
@@ -156,10 +164,14 @@ function buildSaidPart(
   const { key } = part;
   const { passages, omissions } = readMassPart(part, resolve);
   const heading = { ...names, titleLanguage: 'fr', signLegend: null } as const;
-  const display = buildDisplayBlocks({ id: key, heading, isCanon: key === 'canon', passages }, settings);
-  const blocks = insertLines(display, omissions, part, mass);
+  const prayer: PrayerPart = { id: key, heading, isCanon: key === 'canon', passages };
+  const blocks = insertLines(buildDisplayBlocks(prayer, settings), omissions, part, mass);
   const [title] = blocks;
-  if (title?.kind !== 'partTitle' || blocks.length === 1) return null;
+  if (title?.kind !== 'partTitle') return null;
+  if (hasOnlyTitle(blocks)) {
+    if (omissions.length > 0 || isHiddenBySettings(prayer, settings)) return null;
+    blocks.push(createMissingBlock(`${key}-missing`, key));
+  }
   const placedMarks = listPlacedMarks(
     key,
     passages.flatMap((passage) => passage.blocks),
@@ -190,7 +202,8 @@ function addSignLegend(blocks: readonly MassPageBlock[]): readonly MassPageBlock
  * @param texts Textes de la base, pour un jeton que le moteur aurait laissé.
  * @param settings Rubriques, numéros de versets, noms du pape et de l'évêque.
  * @param isToday Vrai si la page suit le jour du téléphone. Sans lui, les lignes parlent de « cette messe ».
- * @returns Parties, blocs et repères. Une partie dont les réglages ne laissent rien n'y est pas.
+ * @returns Parties, blocs et repères. Une partie dont les réglages ne laissent rien n'y est pas ; une partie vide y est,
+ *   dite manquante.
  */
 export function buildMassPage(
   mass: ComposedOrdinary,

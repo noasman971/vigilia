@@ -7,14 +7,16 @@ import type { ComposedHour, HourOmission, HourPart, OfficeHour, TextSource } fro
 import type { TokenResolver } from '@vigilia/text-markup';
 import {
   buildDisplayBlocks,
-  describeMissingPassage,
   type DisplayBlock,
   type DisplaySettings,
   type PrayerPart,
 } from '../../prayer-text/display-blocks.ts';
 import {
+  createMissingBlock,
   findPlace,
+  hasOnlyTitle,
   insertLine,
+  isHiddenBySettings,
   LINE_SPACE_EM,
   readRank,
   type OmissionBlock,
@@ -65,15 +67,10 @@ function createOmissionBlock(partId: string, name: string | number, text: string
   return { ...place, kind: 'omission', spaceBefore: LINE_SPACE_EM.line, text, spoken: text };
 }
 
-function createMissingBlock(partId: string, name: string | number): HourPageBlock {
-  const place = { id: `${partId}-missing-${name}`, partId, isPartTitle: false };
-  return { ...place, kind: 'missing', spaceBefore: LINE_SPACE_EM.line, spoken: describeMissingPassage() };
-}
-
 /** Ce que l'app dit à la place d'un texte : il ne se dit pas ici, ou la base ne l'a pas. */
 function createLine(partId: string, { item }: PlacedLine, index: number): HourPageBlock {
   return item.kind === 'absence'
-    ? createMissingBlock(partId, index)
+    ? createMissingBlock(`${partId}-missing-${index}`, partId)
     : createOmissionBlock(partId, index, describeOmission(item));
 }
 
@@ -121,14 +118,6 @@ const listSources = ({ blocks }: HourPart): TextSource[] =>
       .flatMap((item) => (item.kind === 'text' || item.kind === 'psalm' ? item.sources : [])),
   );
 
-/** Vrai si une liste de blocs n'a que son titre. */
-const hasOnlyTitle = (blocks: readonly HourPageBlock[]): boolean =>
-  blocks.every(({ isPartTitle }) => isPartTitle);
-
-/** Vrai si les réglages masquent tout ce qu'une partie montrerait. */
-const isHiddenBySettings = (part: PrayerPart, settings: DisplaySettings): boolean =>
-  !hasOnlyTitle(buildDisplayBlocks(part, { ...settings, showRubrics: true, showVerseNumbers: true }));
-
 /** Partie dite. `null` : elle n'a que des rubriques, et les réglages les masquent. */
 function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltPart | null {
   const { hour, resolve, settings } = context;
@@ -139,7 +128,7 @@ function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltP
   const isBare = hasOnlyTitle(blocks);
   if (part.isAssembled && isBare && isHiddenBySettings(prayer, settings)) return null;
   // Une partie que le moteur n'a pas su assembler, ou qu'il rend vide, se dit : jamais un titre sans rien dessous.
-  if (!part.isAssembled || isBare) blocks.push(createMissingBlock(id, 'part'));
+  if (!part.isAssembled || isBare) blocks.push(createMissingBlock(`${id}-missing-part`, id));
   const mark: ReadingMark = { id, title: names.title, titleLanguage: names.titleLanguage, parentId: null };
   const listed = {
     id,

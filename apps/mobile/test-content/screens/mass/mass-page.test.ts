@@ -145,8 +145,9 @@ describe('toutes les messes de 2026', () => {
         [...added, ...lost].map(({ id }) => id),
         name,
       ).toEqual([]);
+      // Ni rubrique, ni partie dite manquante parce que les réglages l'ont vidée.
       expect(
-        bare.blocks.some(({ kind }) => kind === 'rubric'),
+        bare.blocks.some(({ kind }) => kind === 'rubric' || kind === 'missing'),
         name,
       ).toBe(false);
     }

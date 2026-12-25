@@ -1,5 +1,12 @@
 /** Lignes que l'app pose entre deux blocs de texte : ce qui ne se dit pas, ce qui manque. Pur. */
 import type { ReadingBlock } from '../reading/reading-types.ts';
+import {
+  buildDisplayBlocks,
+  describeMissingPassage,
+  type DisplayBlockOf,
+  type DisplaySettings,
+  type PrayerPart,
+} from './display-blocks.ts';
 
 /** Ligne courte à la place de ce qui ne se dit pas. */
 export type OmissionBlock = ReadingBlock & {
@@ -12,6 +19,24 @@ export type OmissionBlock = ReadingBlock & {
 
 /** Blancs avant une ligne, en corps du texte : celle qui remplace une partie, celle qui est dedans. */
 export const LINE_SPACE_EM = { omittedPart: 2, line: 0.7 } as const;
+
+/**
+ * Ligne à la place d'un texte que la base n'a pas.
+ * @param name Ce qui manque, si le titre de la partie ne suffit pas à le dire.
+ */
+export const createMissingBlock = (id: string, partId: string, name?: string): DisplayBlockOf<'missing'> => ({
+  ...{ id, partId, isPartTitle: false, kind: 'missing', spaceBefore: LINE_SPACE_EM.line },
+  ...(name === undefined ? {} : { name }),
+  spoken: describeMissingPassage(name),
+});
+
+/** Vrai si une partie n'a que son titre : jamais montrée ainsi, elle s'efface ou se dit manquante. */
+export const hasOnlyTitle = (blocks: readonly ReadingBlock[]): boolean =>
+  blocks.every(({ isPartTitle }) => isPartTitle);
+
+/** Vrai si les réglages masquent tout ce qu'une partie montrerait : rien ne manque, elle s'efface. */
+export const isHiddenBySettings = (part: PrayerPart, settings: DisplaySettings): boolean =>
+  !hasOnlyTitle(buildDisplayBlocks(part, { ...settings, showRubrics: true, showVerseNumbers: true }));
 
 /** Rang du texte d'où vient un bloc (`canon-12`, `canon-12-nature`) ; -1 pour un titre ou une omission. */
 export const readRank = ({ id, partId }: ReadingBlock): number =>

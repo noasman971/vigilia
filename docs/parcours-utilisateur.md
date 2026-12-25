@@ -52,7 +52,9 @@ La page explique ce qui change ce jour-là, en français, à sa place. Elle ne l
 - **Un Gloria déplacé** (mercredi et samedi des Quatre-Temps de la Pentecôte) : « Le Gloria se dit plus loin, avant la
   dernière collecte. »
 - **Les signes** : une légende en tête nomme ceux de la page, et eux seuls. Dans la Passion, une autre explique les voix.
-- **Un texte absent** : « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. »
+- **Un texte absent** : « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » Une partie
+  vide le dit aussi, sous son titre : elle ne disparaît jamais sans un mot. Une partie qui n'a que des rubriques s'efface si
+  on les masque : rien n'y manque.
 
 ## Reprendre la messe
 
