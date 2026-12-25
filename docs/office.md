@@ -5,13 +5,12 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L6, L8 à L10 et L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 25 décembre 2026 (lots L0 à L11 et L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
-de chaque heure (section 3, lot L6), assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et
-Vêpres sans leur oraison (4.2, 6.2, 7, lot L10), Prime (9, lot L14). **Complies se composent en entier**, de la date à
-l'heure (`computeHour`). Il manque à Laudes et à Vêpres leur oraison et leurs mémoires, à Prime l'oraison du triduum (lot
-L11). Les mémoires de Laudes et de Vêpres viennent avec le lot L7, comme la preuve de la semaine et de la couleur, que le
-moteur rend déjà sans clé active.
+de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage
+(11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
+mémoires et litanies (8, lot L11), Prime (9, lot L14). **Sept heures se composent en entier**, de Laudes à Complies, de la
+date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050. Les Matines viennent avec les lots L12 et L13.
 Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
@@ -307,8 +306,9 @@ chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée,
   l'antienne de Magnificat de 102 samedis soir ; rien de Laudes à None, ni à Complies ; Matines pas encore mesurées. Les
   titres du calendrier et de la messe gardent `do`. `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322
   soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
-- **Preuves.** Oracle des heures, 2020-2050, politique de fidélité : 77 clés actives, 0 différence. Passe des réglages :
-  chaque écart est attribué à une décision (`tools/reference/README.md`, « Mesures »).
+- **Preuves.** Oracle des heures, 2020-2050, politique de fidélité : les 77 clés de l'office, 0 différence ; depuis la
+  réunion, les textes de Laudes à Complies aussi (8.4). Passe des réglages : chaque écart est attribué à une décision
+  (`tools/reference/README.md`, « Mesures »).
 
 ## 4. Psalmodie
 
@@ -387,14 +387,15 @@ vient chaque psaume : le tableau, l'office pour tous ou pour certains, la règle
 cinquième des Vêpres (441 soirs de 2020 à 2050 pour le commun, dont 182 où ce « commun » est la Pentecôte ou l'Épiphanie).
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
-l'oracle, oraison et litanies aussi :
+l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4) :
 
 - Partie par partie, chaque jour de 2020 à 2050 (11 323 Laudes, 11 323 Vêpres) : 0 écart. Psaumes et antiennes, et le
   cantique, ont un texte chaque jour. Vides des deux côtés, donc sans preuve : capitule, hymne et verset à Laudes 341 jours
   (triduum, octave de Pâques, 2 novembre), à Vêpres 306 ; preces 10 688 et 10 788 jours, dites 635 et 535.
 - Depuis la réunion des lots, les mêmes parties se comparent avec l'office que le **moteur** choisit : 0 différente, mêmes
   nombres (`npm run liturgie:comparer -- --hours` ; `tools/reference/README.md`, « Comparaison des heures »).
-- Heure entière : étiquettes et texte affiché égaux les 22 646 fois.
+- Heure entière : étiquettes et texte affiché égaux les 22 646 fois. De même avec l'office, les mémoires et l'oraison du
+  moteur (`npm run liturgie:heures`).
 - Égaux aux lignes vides près : la psalmodie (DO met deux lignes vides entre deux psaumes, que l'oracle ne garde pas dans
   cette clé), et le verset au temps pascal (une ligne vide après « allelúja »).
 - Hors de cette plage, trois années entières calculées par le Perl : 2008 (Pâques le 23 mars), 2285 (le 22 mars) et 2095
@@ -727,8 +728,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   sans preuve : l'hymne omise de l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la
   leçon brève, toujours ; le répons bref, au temps pascal ; les heures écrites en entier.
 - Tierce, Sexte et None entières aussi, avec l'oraison du lot L11 : 11 323 jours sur 11 323 pour chacune, dont 31 heures
-  écrites en entier (2 novembre) ; même commande. Vides des deux côtés : début et conclusion du triduum (93 jours), hymne
-  du Jeudi saint au samedi de Pâques (310).
+  écrites en entier (2 novembre) ; même commande. Vides des deux côtés : début, capitule et conclusion du triduum (93
+  jours), hymne du Jeudi saint au samedi de Pâques (310).
 
 ### 6.4 Omissions
 
@@ -778,8 +779,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   secondes Vêpres seulement.
 - `readFerialPreces` : `null` si elles ne se disent pas ; l'heure porte alors une omission avec le n. 260. Dites, elles
   préviennent l'oraison (`HourProgress.hasPreces`).
-- DO juge « office double » sur le **titre** : un titre vide compte pour double (`hc` l. 1738-1746). Le titre que donneront
-  L6 et L7 doit donc garder ces mots.
+- DO juge « office double » sur le **titre** : un titre vide compte pour double (`hc` l. 1738-1746). `HourOffice.title`
+  (lot L6) garde donc ces mots.
 - Pas portés, sans effet en 1960 : antiennes « a capitulo », hymnes déplacées, antienne « Dum esset » des saints Papes.
 - Preuve : 4.2.
 
@@ -871,6 +872,10 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   l'oracle : **0 écart** sur 67 938 oraisons, 4 196 mémoires (Laudes 3 554, Vêpres 642), 4 062 conclusions et
   33 litanies [exécuté ; script jetable, lecture par `orations-reading.ts`]. 248 mémoires égales aux lignes vides près :
   verset du temps pascal (DO laisse une ligne vide entre « V. » et « R. ») et mémoire des Sept Douleurs.
+- **Refaite à la réunion des lots L7, L10, L11 et L14**, rien n'étant pris dans l'oracle : le moteur choisit l'office, la
+  liste des mémoires et les textes. Laudes, Prime, Tierce, Sexte, None, Vêpres et Complies entières, chaque jour de
+  2020-2050 : 11 323 sur 11 323 pour chacune (`npm run liturgie:heures` ; nombres : `tools/reference/README.md`, « Heures
+  entières »).
 - Vides des deux côtés, donc sans preuve : l'oraison de Prime (11 230 jours) et de Complies (toujours), qui est dans le
   gabarit ou l'heure écrite en entier ; Tierce, Sexte et None du 2 novembre (31 jours).
 - Liste de Laudes : fichier, sorte et clé de `computeLaudesCommemorations` égaux à la liste prise dans l'oracle, 11 323
@@ -953,9 +958,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   un verset changé. Le martyrologe est identique, lignes vides comprises : comparé aussi **sans** réduire les suites de
   lignes vides, ce que fait `normalizeHourText` et qui avait caché une ligne en moins 620 jours, après une annonce.
   Depuis la réunion des lots : 0 différente aussi avec l'office que le moteur choisit.
-- **Prime entière**, composée par `composeHour` : étiquettes, lignes et texte affiché égaux à DO **11 230 jours sur
-  11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
-  dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
+- **Prime entière**, de la date à l'heure, avec l'oraison du triduum (lot L11) : étiquettes, lignes et texte affiché égaux à
+  DO **11 323 jours sur 11 323**, dont 31 écrits en entier (défunts) ; `npm run liturgie:heures`, politique de fidélité.
 - `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune, son nom et
   l'année au Perl de DO **chaque jour de 1583 à 4099** (919 316 jours, 0 écart). Limite : c'est le même algorithme ;
   aucun martyrologe imprimé n'a été ouvert.
@@ -1175,7 +1179,8 @@ calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien so
 `empty-text`, sous leur étiquette ; le script, lui, reste celui de DO. Aucun cas en 2020-2026 parmi les textes que
 l'assembleur lit seul.
 
-**Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé) :
+**Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé alors ;
+sept heures entières, office du moteur, 2020-2050 : 8.4) :
 
 - ordre et étiquettes : 20 456 heures sur 20 456 ;
 - lignes fixes, omissions, conclusions : aucun écart. Une section vide des deux côtés se compte à part. Les parties
@@ -1231,9 +1236,10 @@ bréviaire de référence, relecture de CONC, affichage du triduum, présentatio
 diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies.
 Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
 
-**Relevées par les lots L2 à L6 et L14**, sans entrée encore (ADR 0010, section 10, points 17, 18, 20 à 22 et 24) : examen
-ou « Pater » ; mémoire du dimanche le 29 juin ; reprise de l'antienne (4.4) ; répons au temps de la Passion (5.6) ; trois
-usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* de 1960 (section 9).
+**Relevées par les lots L2 à L6, L11 et L14**, sans entrée encore (ADR 0010, section 10, points 17, 18, 20 à 22, 24 et 25) :
+examen ou « Pater » ; mémoire du dimanche le 29 juin ; reprise de l'antienne (4.4) ; répons au temps de la Passion (5.6) ;
+trois usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* de 1960 (section 9) ; deux conclusions de suite
+à la mémoire de la Chaire de S. Pierre (8.3). Et, notée en 8.3 seulement : « Dómine, exáudi » d'un prêtre aux litanies.
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 

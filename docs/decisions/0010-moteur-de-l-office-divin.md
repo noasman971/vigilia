@@ -220,8 +220,9 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
-faits, relus, corrigés, réunis sur `feature/phase-5-heures` : l'office de chaque heure de 2020-2050 est celui de DO, et
-Complies se composent en entier. L7, L11, L12 et L13 en cours, une copie de travail chacun.
+faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents :
+**sept heures se composent en entier**, de Laudes à Complies, office, mémoires et textes choisis par le moteur, égales à DO
+chaque jour de 2020 à 2050. L12 et L13 en cours, une copie de travail chacun : il ne manque que Matines.
 
 ### 5.2 Contrat de chaque lot
 
@@ -327,16 +328,21 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `readMajorHourHymn`, `readMajorHourVersicle`, `readFerialPreces`, contexte `MajorHourContext`, une part de
   `HourContext`. Chaque partie égale à DO de 2020 à 2050, et l'heure entière avec l'oraison de l'oracle
   ([office.md](../office.md), 4.2). Il lit de L6 `monthWeek` (hymne d'hiver) et le titre de l'office, rang ancien compris
-  (preces). La valeur du soir de `monthWeek`, encore fausse 322 soirs (L6), ne change aucun texte de Vêpres de 2020 à 2050. Clés
-  actives depuis la réunion : les sept de chaque heure, `versicleInPlaceOfChapter` comprise, l'office choisi par le moteur, 0
-  différente sur ces années. L11 ajoute l'oraison et les mémoires, puis « Laudes » et « Vespera » à `ASSEMBLED_HOURS`.
-- **L11.** Oraison de toute heure, `[Oratio Matutinum]`, texte des mémoires, conclusion unique, litanies. La règle de
+  (preces). La valeur du soir de `monthWeek` (`eveningMonthWeek`, 322 soirs) ne change aucun texte de Vêpres ni de Complies
+  de 2020 à 2050. Clés actives depuis la réunion : les sept de chaque heure, `versicleInPlaceOfChapter` comprise, l'office
+  choisi par le moteur, 0 différente sur ces années. Avec L11, Laudes et Vêpres sont entières.
+- **L11.** **Fait, relu, corrigé et réuni le 25 décembre 2026.** Oraison de toute heure, `[Oratio Matutinum]`, texte des
+  mémoires, conclusion unique, litanies. La règle de
   chaque mémoire se lit par `readOfficeRule(commemoration.ruleLines)` ; `Laudes Litania` aussi dans
   `rules.commemoration` et `rules.scripture`. Preuve : `collect` de toute heure, `commemorationTexts` et
   `commonConclusion` ; 22 février 2027, 2 avril 2026, 24 juin 2038. Nombre de jours où deux mémoires viennent du même
-  commun : mesuré. Fait ([office.md](../office.md), 8.4), office et liste des mémoires pris dans l'oracle : 0 écart ;
-  Tierce, Sexte et None entières. Reste, après L7 : remplacer `listOracleCommemorations` (`tools/reference`) par la liste
-  que calcule le moteur, puis activer les quatre clés (`litany` comprise), que rend `readOrationContent`.
+  commun : mesuré. Preuve faite deux fois ([office.md](../office.md), 8.4) : office et mémoires pris dans l'oracle, puis,
+  depuis la réunion, calculés par le moteur. Ce que L11 laisse :
+  - **Clés.** `collect` à six heures (Complies n'en ont pas : l'oraison est dans le gabarit), `commemorationTexts`,
+    `commonConclusion` et `litany`, rendues par `readOrationContent` (`tools/reference`), actives.
+  - **La liste n'est jamais refiltrée** : `HourOffice.commemorations` est ce qui se dit. `concurrent` peut être non nul
+    sans mémoire dite. Un texte de mémoire introuvable (titre, antienne, verset, oraison) est **une** absence.
+  - **Pour L12 et L13.** L'oraison de Matines est écrite (`ORATION_PROVIDERS`) ; aucune clé ne la compare encore.
 - **L12.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
   Preuve : clés `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions` ; 21 janvier, 12 avril, 14 et 15 mai,
   1er, 6 et 25 décembre 2026, 5 avril 2027.
@@ -349,8 +355,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `shortResponsory`, `shortLesson`, `martyrology` de Prime ; 4 juin, 1er juillet, 2 novembre et 31 décembre 2026, 28 et
   29 février 2028. Fait : `readPrimeChapter`, `readPrimeResponsory`, `readPrimeLesson`, `readMartyrology`,
   `computeMoonDay`, contexte `PrimeContext` ; ces quatre clés égales à DO chaque jour de 2020-2050, actives depuis la
-  réunion, l'office choisi par le moteur ; la lune chaque jour de 1583 à 4099. Reste à L11 : l'oraison du triduum ; Prime s'ajoute alors à
-  `ASSEMBLED_HOURS`. Au propriétaire : trois écarts entre DO et les *Variationes* du Martyrologe de 1960 (section 10,
+  réunion, l'office choisi par le moteur ; la lune chaque jour de 1583 à 4099. L'oraison du triduum vient de L11 : Prime est
+  entière. Au propriétaire : trois écarts entre DO et les *Variationes* du Martyrologe de 1960 (section 10,
   point 24 ; [office.md](../office.md), section 9).
 - **L15.** Triduum, octaves, Noël, Épiphanie, défunts, samedi de la Vierge, Quatre-Temps, vigiles : relit chaque ligne
   de la section 10 d'[office.md](../office.md). Preuve : chaque heure de ces jours sur 2020-2050, à 0 écart non
@@ -540,8 +546,9 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
 
 - Huit ouvertes avant la phase, établies au lot L7, avec leurs jours. À valider : `sameClassConcurrence`
   (`preceding-day`, n. 105 ; 1er juillet 2038), et quatre où DO suit la règle : `lordsFeastReplacingSundayConcurrence`,
-  `allSoulsFirstVespers` (VAR n. 58), `immaculateConceptionVespers`, `monthWeeksOctoberNovember` (VAR n. 38 et 39 ; textes :
-  L10 et L13). Questions : `septemberEmberUnderMatthew`, `laurenceVigilSecondVespers`, `firstClassOctaveDaysConcurrence`.
+  `allSoulsFirstVespers` (VAR n. 58), `immaculateConceptionVespers`, `monthWeeksOctoberNovember` (VAR n. 38 et 39 ; les textes
+  suivent son option, [office.md](../office.md), 3.6 ; leçons de Matines : L13). Questions :
+  `septemberEmberUnderMatthew`, `laurenceVigilSecondVespers`, `firstClassOctaveDaysConcurrence`.
 - Trois ouvertes au lot L7 : `secondClassFeastBeforeFirstClass` (point 23) et `holyWeekAntiphonAlleluia` (point 19), à
   valider, sans aucun jour de 2020-2050 ; `eveningMonthWeek`, question.
 - Onze ouvertes au lot L1, toutes `pending` ; `newYearsEveConcurrence` et `concurrentUnderHighestRank` ont leur point de
@@ -597,7 +604,7 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
     vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
     jour de 2020-2050.
 
-**Rubriques relevées par les lots L2 à L6 et L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
+**Rubriques relevées par les lots L2 à L6, L11 et L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
 depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
@@ -633,6 +640,10 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
     année bissextile, il ne dit que la date, sans la commémoraison prescrite pour le 24 (n. 20, huit fois). Nombres de
     2020 à 2050. (a) Comme DO ; (b) les suivre, recommandé, DO gardé sous la politique de fidélité. Avant de coder (b) :
     confirmer le jour du n. 5 et le texte du n. 20, que la base n'a que dans une rubrique.
+25. **Mémoire de la Chaire de S. Pierre un dimanche avant le Carême** (relevé par L11 ; 2060, 2088… ; aucun jour de
+    2020-2050). DO dit deux conclusions de suite : celle de S. Paul, puis celle de S. Pierre ([office.md](../office.md), 8.3).
+    N. 249 : une seule conclusion, à la fin de la dernière oraison ; n. 110 : ces deux oraisons n'en font qu'une. (a) Deux
+    conclusions, comme DO ; (b) une seule, celle de la dernière oraison, recommandé.
 
 Déjà au registre, rappelés par le lot L3 : les reports de l'Écriture (`StJamesRule=`, `sm` l. 905 ; `Initia cum
 Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJamesEpistleBeginning` ;
@@ -650,10 +661,10 @@ Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJa
   nouvelle signalée (L4) ; psaumes et prières de 2026 égaux à DO (L5). Détail : [office.md](../office.md) et
   [fidelite.md](../fidelite.md).
 - **Supposé** : la durée et la taille de l'oracle entier.
-- **Vérifié à la réunion des lots L6, L8 à L10 et L14** : Complies entières, et les parties écrites de Laudes à Vêpres, sur
-  2020-2050, avec l'office que le moteur choisit.
-- **Pas testé** : une autre heure entière avec cet office (il y manque l'oraison, lot L11) ; propres locaux ; votifs autres
-  que `C12` ; performance ; oracle sous Linux.
+- **Vérifié à la réunion des lots L6 à L11 et L14** : sept heures entières, de Laudes à Complies, chaque jour de 2020-2050,
+  avec l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
+- **Pas testé** : Matines (lots L12 et L13) ; propres locaux ; votifs autres que `C12` ; performance ; oracle sous Linux ;
+  heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
 
 ## 12. Conséquences
 
