@@ -1,9 +1,10 @@
 // Oraison, mémoires, conclusion unique et litanies face à Divinum Officium (DO) (npm run test:oracle ; phase 5, lot L11).
 //
 // Les jours où une règle change quelque chose : apôtre joint, triduum, défunts, dimanches d'après l'Épiphanie dits en
-// novembre, antiennes « O » d'une mémoire, mémoire écrite dans un office, litanies majeures et des Rogations. La plage
-// 2020-2050 se compare à la demande (`docs/office.md`, 8.4). La mémoire d'une vigile n'a aucun cas en 2020-2050 : la
-// fonction de DO est appelée seule, sur les quatre vigiles qu'elle garde en 1960.
+// novembre, antiennes « O » d'une mémoire, mémoire écrite dans un office, litanies majeures et des Rogations ; et un
+// jour hors de 2020-2050, la Chaire de S. Pierre en mémoire. La plage 2020-2050 se compare à la demande
+// (`docs/office.md`, 8.4). La mémoire d'une vigile n'a aucun cas en 2020-2050 : la fonction de DO est appelée seule, sur
+// les quatre vigiles qu'elle garde en 1960.
 // Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -33,6 +34,12 @@ const PERIODS: readonly (readonly [from: string, to: string, hours?: readonly Or
   ['2020-02-22', '2020-02-22', MAJOR_HOURS],
   ['2027-02-22', '2027-02-22'],
   ['2026-06-29', '2026-06-30'],
+  // S. Pierre en mémoire, un dimanche d'avant le Carême : S. Paul est dans son oraison.
+  ['2060-02-22', '2060-02-22', MAJOR_HOURS],
+  // Nom du saint dans l'oraison propre d'une mémoire ; « allelúja » ajouté à un verset propre ; dimanche d'août.
+  ['2026-07-23', '2026-07-23', MAJOR_HOURS],
+  ['2035-04-02', '2035-04-02', MAJOR_HOURS],
+  ['2027-08-14', '2027-08-14', MAJOR_HOURS],
   // Vendredi de la Passion : mémoire écrite dans l'office ; puis S. Joseph ce vendredi-là, la férie en mémoire.
   ['2026-03-27', '2026-03-27', MAJOR_HOURS],
   ['2027-03-19', '2027-03-19', MAJOR_HOURS],
@@ -141,6 +148,23 @@ describe('jours que la règle change : la comparaison les voit', () => {
     expect(readAntiphon('Laudes')).not.toMatch(/^Ant\. O /u);
   });
 
+  test('S. Pierre en mémoire : DO, et donc le moteur, disent deux conclusions de suite', () => {
+    const [memory] = findTexts('2060-02-22', 'Laudes', 'memory');
+    expect(countLines(memory, /^!Commemoratio/gmu)).toBe(2);
+    expect(countLines(memory, /^\$(?!Oremus)/gmu)).toBe(1);
+    expect(memory).toMatch(/\$Per Dominum\s*$/u);
+    expect(findTexts('2060-02-22', 'Laudes', 'conclusion')[0]).toMatch(/^\$Qui vivis/u);
+  });
+
+  test('mémoire : le nom du saint dans son oraison propre, l’alléluia à son verset propre', () => {
+    const [collect] = findTexts('2026-07-23', 'Laudes', 'memory');
+    expect(collect).toMatch(/\$Oremus\nv\. /u);
+    expect(collect).not.toMatch(/\bN\./u);
+    const [paschal] = findTexts('2035-04-02', 'Vespera', 'memory');
+    expect(paschal).toMatch(/^V\. .*allelúja\.$/mu);
+    expect(paschal).toMatch(/^R\. .*allelúja\.$/mu);
+  });
+
   test('mémoires présentes aux jours choisis pour elles, avec une conclusion', () => {
     const days: readonly (readonly [string, OracleHourName])[] = [
       ['2027-02-22', 'Laudes'],
@@ -148,6 +172,7 @@ describe('jours que la règle change : la comparaison les voit', () => {
       ['2027-03-19', 'Vespera'],
       ['2043-10-31', 'Vespera'],
       ['2043-11-01', 'Laudes'],
+      ['2027-08-14', 'Vespera'],
     ];
     for (const [date, hour] of days) {
       expect(findTexts(date, hour, 'memory').length, `${date} ${hour}`).toBeGreaterThan(0);
