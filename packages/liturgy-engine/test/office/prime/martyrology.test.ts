@@ -1,5 +1,6 @@
 // Martyrologe de Prime (docs/office.md, section 9), sans base : jour annoncé, lune, annonces, mise en lignes.
 import { describe, expect, test } from 'vitest';
+import { getRuleCatalogueEntry } from '../../../src/explanation/rule-catalogue.ts';
 import type { ScriptItem } from '../../../src/office/minor-hours/script-parts.ts';
 import { describeMoon, readMartyrology } from '../../../src/office/prime/martyrology.ts';
 import type { TestHeader } from '../../support/calendar-data.ts';
@@ -26,6 +27,16 @@ const movable = (sections: Readonly<Record<string, string>>) =>
 const heading = (key: string, year: number, month: number, dayOfMonth: number) =>
   `v. Titulus ${key} ${describeMoon({ year, month, day: dayOfMonth })}\n`;
 
+/** Les trente jours de la lune, écrits à la main d'après DO (`_luna`) ; `test:oracle` les confronte à son Perl. */
+const MOON_DAY_NAMES = [
+  ...['prima', 'secúnda', 'tértia', 'quarta', 'quinta'],
+  ...['sexta', 'séptima', 'octáva', 'nona', 'décima'],
+  ...['undécima', 'duodécima', 'tértia décima', 'quarta décima', 'quinta décima'],
+  ...['sexta décima', 'décima séptima', 'duodevicésima', 'undevicésima', 'vicésima'],
+  ...['vicésima prima', 'vicésima secúnda', 'vicésima tértia', 'vicésima quarta', 'vicésima quinta'],
+  ...['vicésima sexta', 'vicésima séptima', 'vicésima octáva', 'vicésima nona', 'tricésima'],
+];
+
 describe('lune et année', () => {
   test('« Luna … Anno Dómini … » : le nom du jour de la lune, l’année du jour annoncé', () => {
     expect(describeMoon({ year: 2026, month: 1, day: 6 })).toBe('Luna décima séptima. Anno Dómini 2026');
@@ -34,11 +45,11 @@ describe('lune et année', () => {
       const date = index < 11 ? { month: 2, day: index + 18 } : { month: 3, day: index - 10 };
       return /^Luna (.*)\. Anno/u.exec(describeMoon({ year: 2026, ...date }))![1];
     });
-    expect([1, 2, 10, 17, 18, 19, 20, 28, 29, 30].map((moonDay) => names[moonDay - 1])).toEqual([
-      ...['prima', 'secúnda', 'décima', 'décima séptima', 'duodevicésima', 'undevicésima'],
-      ...['vicésima', 'vicésima octáva', 'vicésima nona', 'tricésima'],
-    ]);
-    expect(new Set(names).size).toBe(30);
+    expect(names).toEqual(MOON_DAY_NAMES);
+  });
+
+  test('ces mots ne sont pas dans la base : la phrase de la règle dit d’où ils viennent', () => {
+    expect(getRuleCatalogueEntry('prime.martyrology-moon').summary).toContain('code de Divinum Officium');
   });
 });
 
@@ -147,7 +158,7 @@ describe('février d’une année bissextile', () => {
     expect(read('2072-02-23')).toHaveLength(2);
     // En 2026, les Cendres sont le 18 février ; en 2027, le 10.
     const common = [...day('02-18', 'Elogium.'), ...CONCLUSION, ...ashWednesday];
-    expect(readLines({ date: '2026-02-17', headers: common })[1]).toBe('r. Dies ficta.\n');
+    expect(readLines({ date: '2026-02-17', headers: common })[1]).toBe('r. Dies ficta.\n\n');
   });
 });
 
@@ -158,11 +169,22 @@ describe('annonces mobiles', () => {
       ...input,
       date,
       headers: [
-        ...['05-14', '07-26', '10-24', '10-25', '10-26', '10-31', '11-01', '11-03', '12-25'].flatMap((key) =>
-          day(key, 'Elogium.'),
-        ),
+        ...[
+          '04-06',
+          '04-07',
+          '05-14',
+          '07-26',
+          '10-24',
+          '10-25',
+          '10-26',
+          '10-31',
+          '11-01',
+          '11-03',
+          '12-25',
+        ].flatMap((key) => day(key, 'Elogium.')),
         ...CONCLUSION,
         ...movable({
+          'Pasc0-1': 'Pascha fictum.',
           'Pasc5-4': 'Ascensio ficta.\nAltera linea.',
           '10-DU': 'Rex fictus.',
           Defuncti: 'Defuncti ficti.',
@@ -171,7 +193,7 @@ describe('annonces mobiles', () => {
       ],
     });
     const items = readMartyrology(context).map(readItem);
-    const rules = listRules(context).filter((id) => /movable|dead/u.test(id));
+    const rules = listRules(context).filter((id) => /movable|dead|easter/u.test(id));
     return [items.length === 4 ? items[1]!.trimEnd() : null, rules];
   };
 
@@ -180,6 +202,23 @@ describe('annonces mobiles', () => {
       'r. Ascensio ficta.\nAltera linea.',
       ['prime.martyrology-movable-announcement'],
     ]);
+  });
+
+  test('Pâques : le jour même, sous sa règle ; rien le lundi', () => {
+    expect(announce('2026-04-05')).toEqual(['r. Pascha fictum.', ['prime.martyrology-easter']]);
+    expect(announce('2026-04-06')).toEqual([null, []]);
+  });
+
+  test('deux lignes vides entre l’annonce et les éloges, comme chez DO ; aucune sans annonce', () => {
+    const headers = [
+      ...day('05-14', 'Elogium.'),
+      ...day('05-15', 'Elogium.'),
+      ...CONCLUSION,
+      ...movable({ 'Pasc5-4': 'Ascensio ficta.' }),
+    ];
+    const readBody = (date: string) => readLines({ date, headers }).slice(1, -1).join('\n').split('\n');
+    expect(readBody('2026-05-13')).toEqual(['r. Ascensio ficta.', '', '', 'r. Elogium.']);
+    expect(readBody('2026-05-14')).toEqual(['r. Elogium.']);
   });
 
   test('le Christ Roi : le samedi 24 au 30 octobre', () => {

@@ -1,9 +1,11 @@
 // Script de Prime : les lignes que DO aurait avant de les développer, par titre du gabarit.
 import { describe, expect, test } from 'vitest';
+import { composeHour } from '../../../src/office/compose-hour.ts';
 import type { HourSectionContent } from '../../../src/office/hour-provider.ts';
 import { HOUR_PROVIDERS } from '../../../src/office/hour-parts.ts';
 import { PRIME_PROVIDERS } from '../../../src/office/prime/providers.ts';
 import { describeMoon } from '../../../src/office/prime/martyrology.ts';
+import { createTestHourContext } from '../../support/hour-context.ts';
 import { officeSections } from '../../support/office-texts.ts';
 import { createTestPrime } from '../../support/prime.ts';
 
@@ -40,6 +42,32 @@ describe('table de Prime', () => {
       ],
       ['versicle', '_\nV. Unus.\nR. Alter.'],
     ]);
+  });
+
+  test('martyrologe : ses parenthèses se prient, dans la table comme dans l’heure composée', () => {
+    const texts = [
+      ...officeSections('Martyrologium/07-08', {
+        Titulus: 'Titulus fictus',
+        Martyrologium: 'Elogium (ut fictus scribit).',
+      }),
+      ...officeSections('Martyrologium/Mobile', { 'Pent06-3': 'Annuntiatio (ficta).' }),
+      ...officeSections('Psalterium/Common/Prayers', { Conclmart: 'V. Finis.' }),
+    ];
+    const { parts } = PRIME_PROVIDERS.prime.Martyrologium(createTestPrime({ headers: texts }));
+    const items = parts.flatMap(({ blocks }) => blocks.flatMap((block) => block.items));
+    expect(items.map((item) => (item.kind === 'script' ? item.parentheses : item.kind))).toEqual([
+      'said',
+      'said',
+      'said',
+      'said',
+    ]);
+
+    const composed = composeHour(createTestHourContext({ office: { hour: 'prime' }, texts }));
+    const martyrology = composed.parts.find(({ key }) => key === 'martyrology')!;
+    const withParentheses = martyrology.blocks
+      .flatMap((block) => block.items)
+      .flatMap((item) => (item.kind === 'text' && item.text.includes('(') ? [item.parentheses] : []));
+    expect(withParentheses).toEqual(['said', 'said']);
   });
 
   test('martyrologe et leçon brève', () => {

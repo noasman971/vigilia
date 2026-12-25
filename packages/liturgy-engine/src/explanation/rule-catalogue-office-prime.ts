@@ -7,7 +7,9 @@
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans
  * `docs/office.md`. Chacune est notée une seule fois par heure (`notePrimeRule`).
  *
- * Le Code ne dit rien du contenu du martyrologe : ses règles sont propres à DO (`docs/fidelite.md`).
+ * Le Code ne dit rien du contenu du martyrologe. Ses règles sont marquées propres à DO (`docs/fidelite.md`), faute de
+ * pouvoir citer la seule source écrite relevée, les *Variationes in Martyrologio Romano* (AAS 52, 1960, p. 722-729), qui
+ * n'a pas de sigle dans `citations.ts`. DO s'en écarte au moins trois fois : `docs/office.md`, section 9.
  */
 import type { DoSourceCitation, RubricCitation } from './citations.ts';
 import type { RuleCatalogueEntry } from './rule-catalogue.ts';
@@ -78,7 +80,8 @@ export const PRIME_RULES = {
     decisionIds: [],
   },
   'prime.martyrology-moon': {
-    summary: 'Martyrologe : le jour de la lune et l’année du lendemain suivent sa date.',
+    summary:
+      'Martyrologe : le jour de la lune et l’année du lendemain suivent sa date, en des mots pris dans le code de Divinum Officium.',
     citations: [],
     doSource: [lines('l. 167-187, 701-730, 738-744, 746-788, 799-817')],
     isDoOnly: true,
@@ -93,6 +96,13 @@ export const PRIME_RULES = {
   },
   'prime.martyrology-movable-announcement': {
     summary: 'Martyrologe : la fête mobile du lendemain est annoncée avant les autres.',
+    citations: [],
+    doSource: [lines('l. 149-156, 210')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'prime.martyrology-easter': {
+    summary: 'Martyrologe du jour de Pâques : la Résurrection est annoncée en tête, le jour même.',
     citations: [],
     doSource: [lines('l. 149-156, 210')],
     isDoOnly: true,

@@ -5,12 +5,17 @@
  * Martyrologe, dit à Prime la veille du jour qu'il annonce (`docs/office.md`, section 9). Dans l'ordre :
  *
  * 1. la date (`[Titulus]` du fichier du lendemain), la lune et l'année ;
- * 2. l'annonce d'une fête mobile du lendemain, ou, aux défunts, celle de la Commémoration (`Martyrologium/Mobile`) ;
+ * 2. l'annonce d'une fête mobile (`Martyrologium/Mobile`) : celle du lendemain ; à Pâques et aux défunts, celle du jour
+ *    même, « Hac die… » ;
  * 3. les éloges du lendemain ;
  * 4. « Et álibi… ».
  *
  * La date et les textes viennent de la base. « Luna … Anno Dómini … » et le nom du jour de la lune n'y sont pas : DO les
- * a dans son code (l. 805-817), d'où ils sont repris. La règle `prime.martyrology-moon` le dit au lecteur.
+ * a dans son code (l. 805-817), d'où ils sont repris. La phrase de la règle `prime.martyrology-moon` le dit au lecteur ;
+ * les sources du morceau ne nomment que la base, donc `[Titulus]` seul.
+ *
+ * Tout ce qu'il dit se prie, parenthèses comprises (« (ut scribit…) ») : ses rubriques s'écrivent « /:…:/ », seule forme
+ * que DO met en petit (horas.pl l. 190).
  *
  * La base donne les éloges déjà mis dans l'ordre de `[Martyrologium]`. Rien n'est porté de ce que nul texte latin de 1960
  * ne demande : renvois dans un titre, séparateur propre, éloges d'un calendrier local (l. 312-668).
@@ -21,10 +26,11 @@ import { computeDayOfWeek, type CivilDate } from '../../dates/civil-date.ts';
 import { computeSanctoralKey, LEAP_DAY_SANCTORAL_KEY } from '../../dates/sanctoral-day.ts';
 import { readMinorHourSection } from '../minor-hours/minor-hour-texts.ts';
 import { createScriptText, type ScriptItem } from '../minor-hours/script-parts.ts';
+import type { HourAbsence } from '../office-types.ts';
 import { OFFICE_PRAYERS_FILE } from '../prayers/prayer-texts.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
 import { computeMoonDay } from './moon.ts';
-import { notePrimeRule, type PrimeContext } from './prime-context.ts';
+import { notePrimeRule, type PrimeContext, type PrimeRuleId } from './prime-context.ts';
 
 /** Annonces des fêtes mobiles : une section par jour de la semaine liturgique, « Pasc5-4 ». */
 const MOVABLE_FILE: FileId = 'Martyrologium/Mobile';
@@ -64,15 +70,22 @@ function nameMovableAnnouncement(context: PrimeContext): string {
   return `${computeNextDayWeek(date, 'horas')}-${computeDayOfWeek(computeNextDay(date))}`;
 }
 
-/** Annonce d'une fête mobile, ou `null`. */
+/**
+ * Règles des annonces qui parlent du jour même. Pâques porte le nom du lundi : DO la dit donc le dimanche ; la veille, le
+ * triduum omet le martyrologe.
+ */
+const SAME_DAY_RULES: Readonly<Record<string, PrimeRuleId>> = {
+  Defuncti: 'prime.martyrology-of-the-dead',
+  'Pasc0-1': 'prime.martyrology-easter',
+};
+
+/** Annonce d'une fête mobile, ou `null`. Deux lignes vides la séparent des éloges, comme chez DO. */
 function readMovableAnnouncement(context: PrimeContext): OfficeText | null {
   const name = nameMovableAnnouncement(context);
   const found = readFileText(context.texts, MOVABLE_FILE, name);
   if (found === null) return null;
-  const ruleId =
-    name === 'Defuncti' ? 'prime.martyrology-of-the-dead' : 'prime.martyrology-movable-announcement';
-  notePrimeRule(context, ruleId);
-  return { ...found, text: `r. ${found.text}` };
+  notePrimeRule(context, SAME_DAY_RULES[name] ?? 'prime.martyrology-movable-announcement');
+  return { ...found, text: `r. ${found.text}\n` };
 }
 
 /**
@@ -91,12 +104,18 @@ function readEntries({ texts }: PrimeContext, file: FileId): OfficeText | null {
   return found === null || text === '' ? null : { ...found, text };
 }
 
+/** Morceau du martyrologe : dit en entier, parenthèses comprises. */
+function createSaidText(found: OfficeText | HourAbsence): ScriptItem {
+  const item = createScriptText(found);
+  return item.kind === 'script' ? { ...item, parentheses: 'said' } : item;
+}
+
 /** Date du jour annoncé, sa lune et l'année. DO laisse une ligne vide après elles (l. 187, 817). */
 function readHeading(context: PrimeContext, file: FileId, announcedDay: CivilDate): ScriptItem {
   const title = readMinorHourSection(context, 'Titulus', file);
   if ('kind' in title) return title;
   notePrimeRule(context, 'prime.martyrology-moon');
-  return createScriptText({ ...title, text: `v. ${title.text} ${describeMoon(announcedDay)}\n` });
+  return createSaidText({ ...title, text: `v. ${title.text} ${describeMoon(announcedDay)}\n` });
 }
 
 /**
@@ -116,7 +135,7 @@ export function readMartyrology(context: PrimeContext): readonly ScriptItem[] {
   const announcement = entries === null ? null : readMovableAnnouncement(context);
   return [
     readHeading(context, file, announcedDay),
-    ...[announcement, entries].filter((text) => text !== null).map((text) => createScriptText(text)),
-    createScriptText(readMinorHourSection(context, 'Conclmart', OFFICE_PRAYERS_FILE)),
+    ...[announcement, entries].filter((text) => text !== null).map(createSaidText),
+    createSaidText(readMinorHourSection(context, 'Conclmart', OFFICE_PRAYERS_FILE)),
   ];
 }
