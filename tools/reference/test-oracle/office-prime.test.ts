@@ -13,13 +13,14 @@ import {
   convertDayOfYearToDate,
   countDaysInYear,
 } from '../../../packages/liturgy-engine/src/dates/civil-date.ts';
-import { computeMoonDay } from '../../../packages/liturgy-engine/src/office/prime/moon.ts';
+import { describeMoon } from '../../../packages/liturgy-engine/src/office/prime/martyrology.ts';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { createOracleHourContext, type OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
+import { readMinorHourContent } from '../src/liturgy/minor-hours-reading.ts';
 import { compareHourScript, compareHourText } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle } from './support/hours-process.ts';
-import { readMoonDays } from './support/martyrology-moon.ts';
+import { readMoonTexts } from './support/martyrology-moon.ts';
 import { compareMinorHour, type MinorHourComparison } from './support/minor-hours-comparison.ts';
 import { createOracleProviders } from './support/oracle-providers.ts';
 
@@ -34,7 +35,7 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
   ['2072-02-22', '2072-02-25'],
   // Notre-Dame de Lourdes : une férie de Carême (2027), un mercredi des Cendres (2032).
   ['2027-02-10', '2027-02-11'],
-  // Verset et leçon de chaque temps ; Pâques annoncée le Samedi saint à la suite du triduum.
+  // Verset et leçon de chaque temps ; Pâques, annoncée le jour même : la veille, le triduum omet le martyrologe.
   ['2026-03-22', '2026-03-22'],
   ['2026-04-01', '2026-04-06'],
   ['2026-05-13', '2026-05-14'],
@@ -147,6 +148,19 @@ describe('verset du répons bref : la règle notée chaque jour', () => {
 });
 
 describe('martyrologe', () => {
+  test('lignes vides comprises, jour par jour : les réduire, comme les clés, cacherait un écart', () => {
+    /** Seules les espaces de fin de ligne sont ôtées. */
+    const listLines = (text: string | null) => (text ?? '').split('\n').map((line) => line.trimEnd());
+    const different = [...hours].flatMap(([date, hour]) => {
+      const { martyrology } = readMinorHourContent(createOracleHourContext(hour, base), 'prime');
+      const [reference, engine] = [listLines(hour.content.martyrology), listLines(martyrology)];
+      return reference.join('\n') === engine.join('\n') ? [] : [date];
+    });
+    expect(different).toEqual([]);
+    // Deux lignes vides après l'annonce : sans elles, ce test ne prouverait rien de plus.
+    expect(listLines(hours.get('2026-05-13')!.content.martyrology).slice(3, 5)).toEqual(['', '']);
+  });
+
   const readLines = (date: string) =>
     findText(date, 'martyrology')
       .split('\n')
@@ -171,6 +185,17 @@ describe('martyrologe', () => {
     expect(listPrimeRules('2072-02-23')).not.toContain(rule);
     // Une année commune les annonce.
     expect(listPrimeRules('2026-05-13')).toContain(rule);
+  });
+
+  test('Pâques : annoncée le jour même, sous sa règle ; la veille, pas de martyrologe', () => {
+    const movable = 'prime.martyrology-movable-announcement';
+    expect(listPrimeRules('2026-04-05')).toContain('prime.martyrology-easter');
+    expect(listPrimeRules('2026-04-05')).not.toContain(movable);
+    expect(findText('2026-04-04', 'martyrology')).toBe('');
+    const days = [...hours.keys()].filter((date) =>
+      listPrimeRules(date).includes('prime.martyrology-easter'),
+    );
+    expect(days).toEqual(['2026-04-05']);
   });
 
   test('31 décembre : l’année qui commence', () => {
@@ -212,25 +237,28 @@ describe('lune du martyrologe', () => {
   /** Années que le moteur accepte ; DO a les lettres imprimées jusqu'en 2299, et les calcule ensuite. */
   const [FROM, TO] = [1583, 4099];
 
-  test(`chaque jour de ${FROM} à ${TO}, comme DO`, () => {
-    const reference = readMoonDays(FROM, TO);
+  test(`chaque jour de ${FROM} à ${TO}, comme DO : son jour, son nom, l’année`, () => {
+    const reference = readMoonTexts(FROM, TO);
     expect(reference.size).toBe(TO - FROM + 1);
     const differences: string[] = [];
     let dayCount = 0;
-    for (const [year, moonDays] of reference) {
+    const names = new Set<string>();
+    for (const [year, moons] of reference) {
       const dates = Array.from({ length: countDaysInYear(year) }, (_, index) =>
         convertDayOfYearToDate(year, index + 1),
       );
-      expect(moonDays, String(year)).toHaveLength(dates.length);
+      expect(moons, String(year)).toHaveLength(dates.length);
       dayCount += dates.length;
       for (const [index, date] of dates.entries()) {
-        const moonDay = computeMoonDay(date);
-        if (moonDay !== moonDays[index]) {
-          differences.push(`${year}-${date.month}-${date.day} : ${moonDays[index]}, et non ${moonDay}`);
+        const moon = describeMoon(date);
+        names.add(moon.split('.')[0]!);
+        if (moon !== moons[index]) {
+          differences.push(`${year}-${date.month}-${date.day} : ${moons[index]}, et non ${moon}`);
         }
       }
     }
     expect(differences).toEqual([]);
     expect(dayCount).toBe(919_316);
+    expect(names.size).toBe(30);
   });
 });

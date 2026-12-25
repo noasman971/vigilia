@@ -38,6 +38,7 @@ const EXTRACTS: Readonly<Record<keyof typeof PRIME_RULES, readonly Extracts[]>> 
     ['return @lines unless @entries;'],
   ],
   'prime.martyrology-movable-announcement': [['my $mobile = do {', '};'], SEPARATOR],
+  'prime.martyrology-easter': [['my $mobile = do {', '};'], SEPARATOR],
   'prime.martyrology-of-the-dead': [["$a = 'Defuncti' if $winner{Rank} =~ /ex C9/i;", '$a{$a};'], SEPARATOR],
 };
 

@@ -500,7 +500,7 @@ fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de 
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048), `office-prime.test.ts`
 (lot L14 : ce que Prime a en propre, 60 jours, l'heure entière avec l'oraison du triduum prise dans l'oracle, et la lune du
-martyrologe confrontée au Perl de Divinum Officium, chaque jour de 1583 à 4099) et `office-whole-hours.test.ts` (Complies
+martyrologe, son nom et l'année confrontés au Perl de Divinum Officium, chaque jour de 1583 à 4099) et `office-whole-hours.test.ts` (Complies
 entières, 34 jours : section « Heures entières ») ; ces cinq derniers exigent aussi la base publique.
 `minor-hour-rule-citations.test.ts` et `prime-rule-citations.test.ts` (lots L9 et L14 : lignes de Perl que citent leurs
 règles, par `support/rule-citations.ts`) n'exigent que la copie. Les dates limites gardent les réponses de Divinum
