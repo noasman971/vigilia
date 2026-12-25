@@ -221,7 +221,8 @@ est dans la mémoire **dite**, donc au lot L7.
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
 faits, relus, corrigés, réunis sur `feature/phase-5-heures` : l'office de chaque heure de 2020-2050 est celui de DO, et
-Complies se composent en entier. L7, L11, L12 et L13 en cours, une copie de travail chacun.
+Complies se composent en entier. L17 fait, à relire, sur `feature/phase-5-piste-commande`. L7, L11, L12 et L13 en cours, une
+copie de travail chacun.
 
 ### 5.2 Contrat de chaque lot
 
@@ -350,7 +351,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `--votive=C12` de l'oracle sur trois années (Pâques tôt, Pâques tard, bissextile).
 - **L17.** `liturgy-cli hour <date> <heure>` : mêmes options que `day` et `mass`, étapes, « Décision à valider ».
   Mesure : les huit heures d'un jour, sous Node et `--jitless` ; objectif de la spécification : moins de 50 ms par
-  jour sur téléphone.
+  jour sur téléphone. Fait : la commande, avec `--priest` (récitant ; faux par défaut, comme `HourInput.isPriest`), et
+  `liturgie:mesurer -- --hours`. Ni l'une ni l'autre n'a de liste d'heures : ce qui manque se lit dans l'heure rendue
+  (`isAssembled`, `commemorations` nul, `HourAbsence`) ; un lot qui complète une heure n'a rien à y changer. L'explication
+  par heure est celle du moteur (`office.explanation`, puis `explanation`). Relevé et durées : [office.md](../office.md),
+  14.1 ; la mesure est à refaire sur un poste au repos.
 - **L18.** Écran d'une heure sur la page de lecture existante, reprise, passage à l'heure suivante, jour civil passé
   minuit. À l'affichage, comme DO : lettres des demi-versets ôtées, « ‡ » d'un verset changé en « † » (sauf la marque
   de reprise, « /:‡:/ »), point final d'une antienne (`hs` l. 398-424 ; `ho` l. 139). Après la fusion de la phase 4.
@@ -385,7 +390,7 @@ PR : (1) L0 à L5 ; (2) L6, L7 ; (3) L8 à L11, L14 ; (4) L12, L13, L15 ; (5) L1
 | L11 | `src/office/orations/` ; lit `src/commemorations/` sans l'écrire |
 | L12, L13 | `src/office/matins/` |
 | L15, L16 | `src/office/special-days/`, `src/office/little-office/` |
-| L17 | `packages/liturgy-cli/src/render-hour.ts`, `parse-arguments.ts` |
+| L17 | `packages/liturgy-cli/src/render-hour*.ts`, `hour-completeness.ts`, `parse-arguments.ts` ; `tools/reference/src/liturgy/measure-*.ts`, `processor-load.ts` |
 | L18 | `apps/mobile/src/screens/office/`, `packages/text-markup` |
 
 Fichiers que plusieurs lots complètent :

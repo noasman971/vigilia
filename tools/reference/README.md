@@ -27,7 +27,7 @@ des heures » et « Comparaison des heures »).
 | `npm run liturgie:oracle -- --hours` | Oracle des heures de l'office, l'année courante par défaut (section « Oracle des heures »). Sorties dans `.cache/reference/liturgy/hours`. |
 | `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Exige la base. |
 | `npm run liturgie:heures -- --hours-oracle <dossier>` | Heures que le moteur compose en entier, face à cet oracle (section « Heures entières »). Rapport `.cache/reference/liturgy/hours/whole-hours.json`. |
-| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
+| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur, ou de ses huit heures avec `-- --hours` (section « Mesure de performance »). Rapports `performance.json` et `performance-hours.json` dans `.cache/reference/liturgy/`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
 
 Codes de sortie : 0 succès ; 1 échec (avec `--check` : écart non classé ou périmé, nombre ou texte
@@ -1056,10 +1056,12 @@ l'oracle des heures. Échantillon de 34 jours : `npm run test:oracle` (`office-w
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe
 (`planMass`), propres de la première messe (`composeMass`), sous les réglages par défaut. ADR 0008,
-section 11 (lot P17). Ni Perl ni oracle : la base suffit.
+section 11 (lot P17). Ni Perl ni oracle : la base suffit. Avec `--hours` : les huit heures de l'office de chaque jour
+(`computeHour` ; ADR 0010, lot L17).
 
 | Option | Effet |
 |---|---|
+| `--hours` | Les huit heures de l'office, au lieu du jour et de sa messe |
 | `--from <année>`, `--to <année>` | Années mesurées (2020 et 2050 par défaut) |
 | `--base <base>` | Base de contenu (`content/build/public.sqlite` par défaut) |
 | `--output <dossier>` | Dossier du rapport (`.cache/reference/liturgy` par défaut) |
@@ -1083,12 +1085,23 @@ Node ordinaire sous le nom de l'autre mode.
 - **Deux modes** : Node, budget de 5 ms par jour au chaud ; `node --jitless`, budget de 20 ms. Le second
   n'a pas de compilation à la volée : il approche un téléphone (**supposé**).
 
+- **Charge du processeur** pendant chaque mode (`os.cpus()`, avant et après), écrite à côté des durées et au rapport
+  (`processorLoad`). Une fois ôté le processeur logique de la mesure, au-delà d'un quart pris par d'autres programmes,
+  la ligne dit « POSTE CHARGÉ : mesure à refaire au repos ». Ce seuil est un choix, pas une mesure.
+
+Avec `--hours` : à froid, puis au chaud, textes relus chaque jour et gardés d'une heure à l'autre du même jour, comme une
+app qui prépare une journée. Durée du jour et de chaque heure, et **nombre de jours où l'heure est entière**, lu dans l'heure
+rendue : une heure que le moteur ne compose pas encore en entier va plus vite qu'elle n'ira, et le total est dit partiel.
+Repère affiché : 50 ms par jour, l'objectif de la spécification pour un téléphone. Aucun des deux modes n'est un téléphone.
+
 ### Code
 
 | Fichier | Rôle |
 |---|---|
 | `src/measure-liturgy.ts` | Commande : lance un processus par mode, écrit le rapport |
 | `src/liturgy/measure-engine.ts` | Mesure pure : horloge injectée, compteurs de lectures, résumés |
+| `src/liturgy/measure-hours.ts` | La même chose pour les huit heures d'un jour (`--hours`) |
+| `src/liturgy/processor-load.ts` | Charge du processeur entre deux relevés, et ce qu'elle dit de la mesure |
 | `src/liturgy/measure-command.ts` | Options, modes et budgets, arguments et résultat du processus mesuré, lignes affichées |
 | `src/liturgy/measure-worker.ts` | Processus mesuré : base, moteur, résultat en JSON |
 | `src/liturgy/stripped-sources.ts`, `stripped-sources-loader.mjs` | Sources sans types, et le chargeur qui les sert |
@@ -1100,13 +1113,14 @@ fichier des sources est temporaire, et ôté à la fin.
 
 ### Résultats
 
-Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026). Une mesure complète
+Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026) ; heures : `docs/office.md`, 14.1. Une mesure complète
 prend 1 à 2 min ; la lancer sur un poste au repos. Avant de conclure d'un temps élevé, regarder le
 départ à froid : plus de 180 ms, le processeur est sans doute saturé (80 à 160 ms d'ordinaire).
 
 Tests (`npm test`) : `test/liturgy/measure-command.test.ts` (chaque ligne du rapport, arguments du
-processus, refus) ; `measure-liturgy.test.ts` lance la vraie commande, sous les deux modes, sur une base
-sans aucun texte écrite dans un dossier temporaire.
+processus, refus) ; `measure-hours.test.ts` et `processor-load.test.ts` (horloge et relevés factices) ;
+`measure-liturgy.test.ts` lance la vraie commande, sous les deux modes, sur une base sans aucun texte écrite dans un
+dossier temporaire, et sur une base d'une fête fictive par jour pour les heures.
 
 En CI, dernière étape du job « Liturgie » : quatre années (2024-2027), pour ménager les minutes. Pas
 encore passée sous Linux.
