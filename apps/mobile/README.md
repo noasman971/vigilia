@@ -134,7 +134,8 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
   fois. Un dessin qui suit un cadre prend sa place par `onLayout` (tour du chapelet).
 - **Un arrêt de la page ne vient pas toujours du lecteur** (`reading/page-rest.ts`). Téléphone tourné, la page est recoupée et
   bouge toute seule. La ligne tenue ne se relève que si le lecteur a bougé ; sinon elle se remet à sa place. Le défilement se
-  mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement.
+  mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement. Un geste au bout de la page ne la fait pas
+  défiler : son début demande déjà un arrêt.
 - **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
   d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
   (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.

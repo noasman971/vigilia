@@ -2,7 +2,15 @@
 // ligne lue reste la même, au fil des tours. Vaut pour la messe et l'office, qui ont la même page.
 import { act } from '@testing-library/react-native';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
-import { layOut, page, readTo, resetPage, restAt, VIEWPORT_HEIGHT } from './support/reading-page';
+import {
+  dragWithoutScroll,
+  layOut,
+  page,
+  readTo,
+  resetPage,
+  restAt,
+  VIEWPORT_HEIGHT,
+} from './support/reading-page';
 
 jest.mock(
   '../src/reading/content-ruler',
@@ -61,6 +69,18 @@ describe.each([
       expect(await turn(PORTRAIT)).toBe(START);
       expect(await turn(LANDSCAPE)).toBe(landscape);
     }
+    expect(readPlace(key)).toEqual(place);
+  });
+
+  it('un geste au bout de la page, qui ne la fait pas défiler, garde la ligne au tour suivant', async () => {
+    await openApp(url);
+    await layOut();
+    await readTo(START);
+    const place = readPlace(key);
+    await dragWithoutScroll();
+    const landscape = await turn(LANDSCAPE);
+    expect(landscape).not.toBe(START);
+    expect(await turn(PORTRAIT)).toBe(START);
     expect(readPlace(key)).toEqual(place);
   });
 

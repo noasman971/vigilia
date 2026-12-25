@@ -80,7 +80,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
 
 - **Tourner le téléphone garde la ligne lue**, à la messe comme à Complies. Chaque tour en faisait perdre un peu, jusqu'à
-  plusieurs parties. Vérifié : 25 allers-retours à la messe et 45 à Complies, sans un écart.
+  plusieurs parties. Vérifié : 25 allers-retours à la messe et 45 à Complies, sans un écart. Un geste au bout de la page, qui ne la
+  fait pas défiler, ne la perd plus.
 - **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
   avancer. » était coupé. Texte masqué, le compte tient sur une ligne.
 - **Textes courts coupés en deux** (« Répons / bref », « Lectio / brevis », « Veni / Creator ») : ils tiennent sur leur ligne. Un
