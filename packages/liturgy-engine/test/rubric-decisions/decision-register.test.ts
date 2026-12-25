@@ -174,10 +174,10 @@ describe('registre : comptes attendus (ADR 0008, section 7.6 ; changent sur rép
     expect(count((d) => d.status.state === 'decided')).toBe(0);
   });
 
-  it('disagreesOn : dates 19, mesuré 25, nul 41', () => {
-    expect(count((d) => d.disagreesOn?.kind === 'dates')).toBe(19);
-    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(25);
-    expect(count((d) => d.disagreesOn === null)).toBe(41);
+  it('disagreesOn : dates 22, mesuré 29, nul 34', () => {
+    expect(count((d) => d.disagreesOn?.kind === 'dates')).toBe(22);
+    expect(count((d) => d.disagreesOn?.kind === 'measured')).toBe(29);
+    expect(count((d) => d.disagreesOn === null)).toBe(34);
   });
 
   it('phases : 49 entrées de la phase 2, 22 de la phase 5, 10 de la phase 3, 2 hors phase, 2 locales', () => {

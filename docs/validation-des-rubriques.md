@@ -238,15 +238,15 @@ Une ligne par entrée, dans l’ordre du dossier. « Jours » : jours de 2020-20
 | [`secondClassFeastBeforeFirstClass`](#secondclassfeastbeforefirstclass) | 4.1 | `latent` | `5` | `nothing-of-day` | `provisional` | 0 | — |
 | [`holyWeekAntiphonAlleluia`](#holyweekantiphonalleluia) | 4.1 | `latent` | `5` | `omitted` | `provisional` | 0 | — |
 | [`eveningMonthWeek`](#eveningmonthweek) | 4.1 | `disagreement` | `5` | `do` | `pending` | 322 | — |
-| [`january12Scripture`](#january12scripture) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`saintJamesEpistleBeginning`](#saintjamesepistlebeginning) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`conversionOfSaintPaulLesson`](#conversionofsaintpaullesson) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`singleNocturnSundayVersicle`](#singlenocturnsundayversicle) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`fridayBeforePentecostMagnificat`](#fridaybeforepentecostmagnificat) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`easterOctaveNuncDimittis`](#easteroctavenuncdimittis) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`january12Scripture`](#january12scripture) | 4.1 | `disagreement` | `5` | `do` | `pending` | 4 | — |
+| [`saintJamesEpistleBeginning`](#saintjamesepistlebeginning) | 4.1 | `disagreement` | `5` | `do` | `pending` | 1 | — |
+| [`conversionOfSaintPaulLesson`](#conversionofsaintpaullesson) | 4.1 | `disagreement` | `5` | `do` | `pending` | 27 | — |
+| [`singleNocturnSundayVersicle`](#singlenocturnsundayversicle) | 4.1 | `disagreement` | `5` | `do` | `pending` | 865 | — |
+| [`fridayBeforePentecostMagnificat`](#fridaybeforepentecostmagnificat) | 4.1 | `disagreement` | `5` | `do` | `pending` | 22 | — |
+| [`easterOctaveNuncDimittis`](#easteroctavenuncdimittis) | 4.1 | `disagreement` | `5` | `do` | `pending` | 186 | — |
 | [`littleOfficeTeDeum`](#littleofficetedeum) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
 | [`littleOfficeChristmasVespersPrayer`](#littleofficechristmasvespersprayer) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
-| [`aprilRogationLitanies`](#aprilrogationlitanies) | 4.1 | `disagreement` | `5` | `do` | `pending` | — | — |
+| [`aprilRogationLitanies`](#aprilrogationlitanies) | 4.1 | `disagreement` | `5` | `do` | `pending` | 2 | — |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | 4.2 | `display` | `3` | `do` | `pending` | — | — |
 | [`footOfTheAltarAfterProcession`](#footofthealtarafterprocession) | 4.2 | `disagreement` | `3` | `do` | `pending` | — | — |
 | [`lowMassIncensation`](#lowmassincensation) | 4.2 | `disagreement` | `3` | `do` | `pending` | 93 | 0 |
@@ -1314,16 +1314,16 @@ l'état.
 
 ## 4. Entrées hors de la phase 2 (35)
 
-Point de décision écrit : `lowMassIncensation` (phase 3), que l'ordinaire de la messe consulte, et les treize entrées de
-la concurrence, de la semaine du mois et des mémoires du soir (phase 5, lot L7), que seules les heures de l'office
-consultent. Les autres n'en ont pas avant leur lot : leur réglage (`do`) n'a pas d'effet aujourd'hui ; elles figurent ici
+Point de décision écrit : `lowMassIncensation` (phase 3), que l'ordinaire de la messe consulte, et vingt entrées de la
+phase 5, que seules les heures de l'office consultent : treize de la concurrence, de la semaine du mois et des mémoires du
+soir (lot L7), sept que les textes d'une heure consultent (de `january12Scripture` à `aprilRogationLitanies`, sauf les
+deux du Petit Office). Les autres n'en ont pas avant leur lot : leur réglage (`do`) n'a pas d'effet aujourd'hui ; elles figurent ici
 pour que le dossier couvre tout le registre. Les huit autres questions de l'ordinaire suivent DO et attendent une
-réponse avant d'avoir une seconde option. Les neuf autres questions de l'office ajoutées au lot L1 (de
-`january12Scripture` à `aprilRogationLitanies`) se branchent chacune dans son lot de la phase 5
+réponse avant d'avoir une seconde option. Les deux questions du Petit Office se branchent au lot L16 de la phase 5
 ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 9).
 
-Mesures des heures (lot L7, 25 décembre 2026) : 2020-2050, huit heures par jour, clés `hours.<heure>.<clé>` des lots L6 et
-L7. Leurs écarts avec DO ne sont pas dans la colonne « Écarts », qui vient de la comparaison du calendrier et de la messe :
+Mesures des heures (refaites à la réunion des huit heures, 25 décembre 2026) : 2020-2050, huit heures par jour, toutes les
+clés actives `hours.<heure>.<clé>`, textes compris. Leurs écarts avec DO ne sont pas dans la colonne « Écarts », qui vient de la comparaison du calendrier et de la messe :
 voir [office.md](office.md), « Preuves ».
 
 ## 4.1 Office (phase 5)
@@ -1342,7 +1342,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 9 jours : 2022-09-21, 2029-09-21, 2033-09-21, 2035-09-21, 2039-09-21, 2040-09-21, 2044-09-21, 2046-09-21, 2050-09-21.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 9 jours : 2022-09-21, 2029-09-21, 2033-09-21, 2035-09-21, 2039-09-21, 2040-09-21, 2044-09-21, 2046-09-21, 2050-09-21.
-  - si `laudes-and-vespers` remplaçait le réglage courant : 9 jours (du 2022-09-21 au 2050-09-21), 9 unités : hours.vespers.commemorations 9.
+  - si `laudes-and-vespers` remplaçait le réglage courant : 9 jours (du 2022-09-21 au 2050-09-21), 45 unités : hours.vespers.commemorationTexts 9, hours.vespers.commemorations 9, hours.vespers.commonConclusion 9, hours.vespers.script 9, hours.vespers.text 9.
   - remarque sur la mesure (lot L7) : la règle joue aux Vêpres ; Laudes ne changent pas.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/septemberEmberUnderMatthew.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Les 21 septembre de 2020-2050 qui tombent un mercredi ou un vendredi des Quatre-Temps. Les quatre samedis (2024, 2030, 2041, 2047) ne sont pas une question : l’office d’un samedi finit après None (n. 27). Laudes gardent la mémoire sous les deux options. Relecture humaine de la transcription du tableau : à faire (réponse R3). Recommandation : `laudes-and-vespers`, une fois la transcription relue et le n. 109 lu dans l’édition latine.
@@ -1363,7 +1363,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 153 jours (mesuré). Soirs entre deux jours de Ire classe, ou de IIe classe, dont un saint au moins.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2038-07-01.
-  - si `do` remplaçait le réglage courant : 1 jour (2038-07-01), 6 unités : hours.compline.color 1, hours.compline.side 1, hours.compline.winner 1, hours.vespers.color 1, hours.vespers.side 1, hours.vespers.winner 1.
+  - si `do` remplaçait le réglage courant : 1 jour (2038-07-01), 14 unités : hours.compline.color 1, hours.compline.side 1, hours.compline.winner 1, hours.vespers.canticle 1, hours.vespers.chapter 1, hours.vespers.collect 1, hours.vespers.color 1, hours.vespers.hymn 1, hours.vespers.psalmody 1, hours.vespers.script 1, hours.vespers.side 1, hours.vespers.text 1, hours.vespers.versicle 1, hours.vespers.winner 1.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/sameClassConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Un seul soir diverge en 2020-2050 : le 1er juillet 2038, Précieux Sang (Ire classe), puis Sacré-Cœur. DO dit les Vêpres du Sacré-Cœur, rien du Précieux Sang ; l’option écrite dit celles du Précieux Sang, sans mémoire du Sacré-Cœur (n. 112a). Hors de la plage, vu dans DO : 1er mai 2391 et 1er juillet 3784. Les classes sont lues dans les nombres de DO (6 et plus : Ire ; de 5 à 6 : IIe). La vigile de Noël n’entre pas ici : son office finit quand la fête commence (n. 34). Deux jours du temps sont comparés à part (`firstClassOctaveDaysConcurrence`). La classe seule ne suffit pas à une fête de IIIe classe : elle n’a pas de premières Vêpres (n. 37b). Recommandation : `preceding-day`.
 - Recommandation : `preceding-day`.
@@ -1417,7 +1417,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 62 jours (mesuré). Les deux samedis de chaque année.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours (mesuré). Chaque samedi in Albis.
-  - si `preceding-day` remplaçait le réglage courant : 31 jours (du 2020-04-18 au 2050-04-16), 403 unités : hours.compline.commune 31, hours.compline.concurrent 31, hours.compline.rank 31, hours.compline.side 31, hours.compline.week 31, hours.compline.winner 31, hours.vespers.commemorations 31, hours.vespers.commune 31, hours.vespers.concurrent 31, hours.vespers.rank 31, hours.vespers.side 31, hours.vespers.week 31, hours.vespers.winner 31.
+  - si `preceding-day` remplaçait le réglage courant : 31 jours (du 2020-04-18 au 2050-04-16), 961 unités : hours.compline.canticle 31, hours.compline.chapter 31, hours.compline.commune 31, hours.compline.concurrent 31, hours.compline.hymn 31, hours.compline.psalmody 31, hours.compline.rank 31, hours.compline.script 31, hours.compline.shortResponsory 31, hours.compline.side 31, hours.compline.text 31, hours.compline.week 31, hours.compline.winner 31, hours.vespers.canticle 31, hours.vespers.chapter 31, hours.vespers.collect 31, hours.vespers.commemorationTexts 31, hours.vespers.commemorations 31, hours.vespers.commonConclusion 31, hours.vespers.commune 31, hours.vespers.concurrent 31, hours.vespers.hymn 31, hours.vespers.psalmody 31, hours.vespers.rank 31, hours.vespers.script 31, hours.vespers.side 31, hours.vespers.text 31, hours.vespers.versicle 31, hours.vespers.versicleInPlaceOfChapter 31, hours.vespers.week 31, hours.vespers.winner 31.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/firstClassOctaveDaysConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Point de décision écrit au lot L7 (25 décembre 2026). Le samedi de la Pentecôte, les deux options disent les Vêpres de la Trinité. Recommandation : `do`, jusqu’à la lecture des rubriques du samedi in Albis dans le bréviaire de référence.
 - Recommandation : `do`, jusqu’à la lecture des rubriques du samedi in Albis dans le bréviaire de référence.
@@ -1471,10 +1471,10 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 889 jours (mesuré). Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d’octobre, 651 de novembre). Aux Vêpres, la semaine du lendemain compte aussi.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 889 jours (mesuré). Les mêmes jours.
-  - si `last-weeks-omitted` remplaçait le réglage courant : 914 jours (du 2020-10-17 au 2050-11-26), 7154 unités : hours.compline.monthWeek 910, hours.vespers.monthWeek 910, hours.lauds.monthWeek 889, hours.matins.monthWeek 889, hours.none.monthWeek 889, hours.prime.monthWeek 889, hours.sext.monthWeek 889, hours.terce.monthWeek 889.
-  - remarque sur la mesure (lot L7) : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère ; le titre de l’office et les leçons ne sont pas encore des clés comparées.
+  - si `last-weeks-omitted` remplaçait le réglage courant : 929 jours (du 2020-10-17 au 2050-11-26), 8944 unités : hours.compline.monthWeek 910, hours.vespers.monthWeek 910, hours.lauds.monthWeek 889, hours.matins.monthWeek 889, hours.none.monthWeek 889, hours.prime.monthWeek 889, hours.sext.monthWeek 889, hours.terce.monthWeek 889, hours.matins.lessons 742, hours.matins.text 742, hours.vespers.script 102, hours.vespers.text 102, hours.vespers.canticle 98, hours.vespers.commemorationTexts 4.
+  - remarque sur la mesure : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère ; le titre de l’office n’est pas une clé comparée.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/monthWeeksOctoberNovember.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
-- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois et titre de l’office. Il reste à le faire suivre aux textes de l’office (leçons de Matines, lot L13), qui lisent encore la semaine de DO. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
+- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et textes. Avec `last-weeks-omitted`, les leçons de Matines changent 742 jours, et l’antienne du Magnificat 102 soirs, dont quatre dans la mémoire du dimanche (mesuré à la réunion des huit heures). Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
 - Recommandation : `do`.
 - Réponse du propriétaire : à venir.
 
@@ -1492,7 +1492,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 31 jours (mesuré). Chaque 31 décembre ; un dimanche en 2023, 2028, 2034 et 2045.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 31 jours (mesuré). Les mêmes soirs.
-  - si `commemorate-day` remplaçait le réglage courant : 31 jours (du 2020-12-31 au 2050-12-31), 93 unités : hours.compline.concurrent 31, hours.vespers.commemorations 31, hours.vespers.concurrent 31.
+  - si `commemorate-day` remplaçait le réglage courant : 31 jours (du 2020-12-31 au 2050-12-31), 217 unités : hours.compline.concurrent 31, hours.vespers.commemorationTexts 31, hours.vespers.commemorations 31, hours.vespers.commonConclusion 31, hours.vespers.concurrent 31, hours.vespers.script 31, hours.vespers.text 31.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/newYearsEveConcurrence.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026) ; point de décision écrit au lot L7. Avec `commemorate-day`, la mémoire se dit malgré « no commemoratio ». La même case du tableau sert aussi à une fête particulière de Ire classe dans l’octave (n. 68f). Transcription du tableau à relire à la main. Recommandation : `do`, jusqu’à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
 - Recommandation : `do`, jusqu’à la lecture des rubriques du 31 décembre dans le bréviaire de référence.
@@ -1512,7 +1512,7 @@ voir [office.md](office.md), « Preuves ».
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 1 jour : 2038-06-24.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2038-06-24.
-  - si `commemorate-following-day` remplaçait le réglage courant : 1 jour (2038-06-24), 1 unité : hours.vespers.commemorations 1.
+  - si `commemorate-following-day` remplaçait le réglage courant : 1 jour (2038-06-24), 5 unités : hours.vespers.commemorationTexts 1, hours.vespers.commemorations 1, hours.vespers.commonConclusion 1, hours.vespers.script 1, hours.vespers.text 1.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/concurrentUnderHighestRank.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026) ; point de décision écrit au lot L7. Un seul jour en 2020-2050 : Fête-Dieu, puis S. Jean-Baptiste dit le 25. Le 1er juillet 2038 (Précieux Sang, puis Sacré-Cœur) est un autre cas, celui de `sameClassConcurrence`. Recommandation : `commemorate-following-day`.
 - Recommandation : `commemorate-following-day`.
@@ -1563,7 +1563,7 @@ voir [office.md](office.md), « Preuves ».
 ### `eveningMonthWeek`
 
 - Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
-- Question : D’août à novembre, au soir : la semaine du mois est-elle celle de l’office dit, ou celle que laisse la dernière lecture de DO ?
+- Question : Du mois d’août au samedi avant l’Avent, au soir : la semaine du mois est-elle celle de l’office dit, ou celle que laisse la dernière lecture de DO ?
 - Règles citées : —.
 - Comportement de DO : Il n’a pas de semaine propre à l’heure : il garde celle du dernier fichier lu, qui peut être l’autre office du soir, ou une mémoire.
 - Lecture des rubriques (non explicite) : Aucune règle lue ne parle de cette valeur : c’est un repère de calcul. Le n. 13 fait commencer le dimanche, donc sa semaine, au samedi soir.
@@ -1593,9 +1593,11 @@ voir [office.md](office.md), « Preuves ».
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
-- Tests : aucun point de décision avant la phase de l’entrée.
-- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO en 2030 et 2036 ; 2041 et 2047 ont le même calendrier (non lancés). Le texte dit sous l'autre option est celui du fichier `Tempora/Nat12`, inchangé. VAR n. 24 dit la même règle que n. 213, à propos de la Sainte Famille célébrée ce dimanche 13 (relecture du lot L1). Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 4 jours : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12.
+  - si `each-verse-once` remplaçait le réglage courant : aucun jour changé.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/january12Scripture.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
+- Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO en 2030 et 2036 ; 2041 et 2047 aussi, à la réunion des huit heures (25 décembre 2026). Sans effet tant que `saturdayJanuary12Office` vaut `saturday-office` : la 3e leçon est alors celle du mois. Le texte dit sous l'autre option est celui du fichier `Tempora/Nat12`, inchangé. VAR n. 24 dit la même règle que n. 213, à propos de la Sainte Famille célébrée ce dimanche 13 (relecture du lot L1). Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
+- Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
 - Réponse du propriétaire : à venir.
 
 ### `saintJamesEpistleBeginning`
@@ -1603,17 +1605,19 @@ voir [office.md](office.md), « Preuves ».
 - Sorte : `disagreement` ; phase : `5` ; groupe : office (phase 5).
 - Question : IVe dimanche après Pâques tombant un 2 mai : le début de l'épître de S. Jacques se lit-il ce dimanche ?
 - Règles citées : CR n. 212 ; CR n. 220.
-- Comportement de DO : Le dimanche prend les leçons du lundi si la veille a déjà lu ce début. DO regarde le 1er mai d'avant 1955 (Ss. Philippe et Jacques), pas S. Joseph artisan : le début de l'épître n'est jamais lu, et le lundi répète des versets du dimanche.
+- Comportement de DO : Si la veille a déjà lu ce début, le dimanche prend les 1re et 2e leçons du lundi ; la 2e est suivie de la 3e du dimanche. L'ordre de l'épître est rompu. DO regarde le 1er mai d'avant 1955 (Ss. Philippe et Jacques), pas S. Joseph artisan : le début de l'épître n'est jamais lu, et le lundi répète des versets du dimanche.
 - Lecture des rubriques (non explicite) : Le dimanche lit l'Écriture du jour, distribuée dans un ordre établi (n. 212, 220a) : le début de l'épître, comme les autres années.
 - Options :
-  - `do` : Leçons du lundi.
+  - `do` : 1re et 2e leçons du lundi, la 2e suivie de la 3e du dimanche.
   - `epistle-beginning` : Début de l'épître, comme les autres années (CR n. 212 ; CR n. 220a).
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 1 jour : 2021-05-02.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 1 jour : 2021-05-02.
+  - si `epistle-beginning` remplaçait le réglage courant : 1 jour (2021-05-02), 2 unités : hours.matins.lessons 1, hours.matins.text 1.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/saintJamesEpistleBeginning.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Seul cas en 2020-2050 : Pâques le 4 avril. La même règle vise le dimanche après l'Ascension un 7 mai : aucun cas dans la plage. Recommandation : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
+- Recommandation : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
 - Réponse du propriétaire : à venir.
 
 ### `conversionOfSaintPaulLesson`
@@ -1629,9 +1633,11 @@ voir [office.md](office.md), « Preuves ».
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 27 jours (mesuré). Chaque 25 janvier hors dimanche.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 27 jours (mesuré). Les mêmes jours.
+  - si `former-second-nocturn` remplaçait le réglage courant : 27 jours (du 2020-01-25 au 2050-01-25), 54 unités : hours.matins.lessons 27, hours.matins.text 27.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/conversionOfSaintPaulLesson.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du bréviaire de référence.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du bréviaire de référence.
+- Recommandation : `do`, jusqu'à la lecture du bréviaire de référence.
 - Réponse du propriétaire : à venir.
 
 ### `singleNocturnSundayVersicle`
@@ -1646,10 +1652,12 @@ voir [office.md](office.md), « Preuves ».
   - `first-nocturn` : Ier nocturne, tous les dimanches (CR n. 166c).
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
-  - jours où la règle joue (`appliesOn`) : à mesurer. À mesurer en phase 5.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où la règle joue (`appliesOn`) : 1167 jours (mesuré). Dimanches dont le verset vient du psautier, hors du temps pascal et du 24 décembre.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 865 jours (mesuré). Dimanches hors des temps qui ont leurs versets.
+  - si `first-nocturn` remplaçait le réglage courant : 865 jours (du 2020-01-19 au 2050-11-20), 2595 unités : hours.matins.nocturns 865, hours.matins.script 865, hours.matins.text 865.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/singleNocturnSundayVersicle.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO le 18 janvier 2026 (IIIe nocturne). Les deux options ne divergent que les dimanches sans verset du temps. Recommandation : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
+- Recommandation : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
 - Réponse du propriétaire : à venir.
 
 ### `fridayBeforePentecostMagnificat`
@@ -1664,10 +1672,12 @@ voir [office.md](office.md), « Preuves ».
   - `preceding-sunday` : Antienne des IIes Vêpres du dimanche qui précède (CR n. 194 ; VAR n. 26).
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
-  - jours où la règle joue (`appliesOn`) : exemples : 2025-05-30, 2026-05-22.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où la règle joue (`appliesOn`) : 22 jours (mesuré). Soirs des deux vendredis, quand aucune fête ne les occupe.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 22 jours (mesuré). Les mêmes soirs.
+  - si `preceding-sunday` remplaçait le réglage courant : 22 jours (du 2020-05-22 au 2048-05-22), 66 unités : hours.vespers.canticle 22, hours.vespers.script 22, hours.vespers.text 22.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/fridayBeforePentecostMagnificat.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Deux vendredis par an au plus, quand aucune fête ne les occupe : le lendemain de l'Ascension et celui d'avant la Pentecôte (vus dans DO en 2025 et 2026 ; l'identifiant ne nomme que le second). VAR n. 26 et 29a ajoutées à la relecture du lot L1 : la seconde est le seul texte écrit qui appuie DO. Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
 - Réponse du propriétaire : à venir.
 
 ### `easterOctaveNuncDimittis`
@@ -1682,10 +1692,12 @@ voir [office.md](office.md), « Preuves ».
   - `no-antiphon` : Aucune antienne (CR n. 190).
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
-  - jours où la règle joue (`appliesOn`) : à mesurer. À mesurer en phase 5 ; Complies du dimanche de Pâques au vendredi.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où la règle joue (`appliesOn`) : 186 jours (mesuré). Complies du dimanche de Pâques au vendredi.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 186 jours (mesuré). Les mêmes soirs.
+  - si `no-antiphon` remplaçait le réglage courant : 186 jours (du 2020-04-12 au 2050-04-15), 558 unités : hours.compline.canticle 186, hours.compline.script 186, hours.compline.text 186.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/easterOctaveNuncDimittis.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
+- Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
 - Réponse du propriétaire : à venir.
 
 ### `littleOfficeTeDeum`
@@ -1735,9 +1747,11 @@ voir [office.md](office.md), « Preuves ».
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : 2 jours : 2035-04-30, 2046-04-30.
-- Tests : aucun point de décision avant la phase de l’entrée.
+  - jours où les options divergent (`disagreesOn`, passe de fidélité) : 2 jours : 2035-04-30, 2046-04-30.
+  - si `none-in-office` remplaçait le réglage courant : 2 jours (2035-04-30, 2046-04-30), 6 unités : hours.lauds.litany 2, hours.lauds.script 2, hours.lauds.text 2.
+- Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/aprilRogationLitanies.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Pâques le 25 mars. Le 25 avril (litanies majeures) est un autre cas : le Code les demande à qui est tenu à l'office (n. 84). VAR n. 27, ajoutée à la relecture du lot L1, dit la même chose dans la rubrique même du bréviaire. Recommandation : `none-in-office`.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `none-in-office`.
+- Recommandation : `none-in-office`.
 - Réponse du propriétaire : à venir.
 
 ## 4.2 Affichage (phase 3), hors phase, propres locaux

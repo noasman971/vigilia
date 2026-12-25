@@ -1245,13 +1245,13 @@ ouverte » pour une lecture non explicite.
 | `concurrentUnderHighestRank` | D, phase 5 | Fête-Dieu, puis fête de Ire classe : mémoire ? | CR n. 105, 108b, 111a | Retenue, puis perdue (`hc` l. 1346-1353, `or` l. 259) ; 2038-06-24 | DO, question ouverte |
 | `secondClassFeastBeforeFirstClass` | L, phase 5 | Fête de IIe classe, puis de Ire classe : mémoire du jour ? | CR n. 106, 108, 111a ; CONC (code 3) | Annoncée, jamais dite (`hc` l. 1400-1411, `or` l. 259) ; aucun jour | `nothing-of-day`, à valider |
 | `holyWeekAntiphonAlleluia` | L, phase 5 | Semaine sainte : « Allelúja » d'une antienne ? | CR n. 195 | Gardé (`horas/webdia.pl` l. 683-684) ; aucun texte ne l'a | `omitted`, à valider |
-| `eveningMonthWeek` | D, phase 5 | Le soir, d'août à novembre : semaine du mois de quel office ? | — (repère de calcul) | Celle du dernier fichier lu (`SS` l. 885) ; 322 jours | DO, question ouverte |
+| `eveningMonthWeek` | D, phase 5 | Le soir, du mois d'août au samedi avant l'Avent : semaine du mois de quel office ? | — (repère de calcul) | Celle du dernier fichier lu (`SS` l. 885) ; 322 jours | DO, question ouverte |
 | `january12Scripture` | D, phase 5 | 12 janvier avant un dimanche 13 : Écriture ? | CR n. 213 ; VAR n. 24 | Versets 1 à 3 répétés, 10 à 13 perdus (`Stransfer/f.txt` l. 2) ; 4 jours | DO, question ouverte |
 | `saintJamesEpistleBeginning` | D, phase 5 | IVe dimanche après Pâques un 2 mai : Écriture ? | CR n. 212, 220 | Leçons du lundi (`specmatins.pl` l. 905, 1892-1942) ; 2021-05-02 | DO, question ouverte |
 | `conversionOfSaintPaulLesson` | D, phase 5 | 25 janvier : IIIe leçon ? | CR n. 221b | Suite des Actes (`Sancti/01-25r` `[Lectio4]`) ; 27 jours | DO, question ouverte |
-| `singleNocturnSundayVersicle` | D, phase 5 | Dimanche à un nocturne : quel verset ? | CR n. 166c, 204 | Ier nocturne aux temps à versets propres, IIIe ailleurs (`specmatins.pl` l. 266-283) | DO, question ouverte |
-| `fridayBeforePentecostMagnificat` | D, phase 5 | Vendredis entre l'Ascension et la Pentecôte : antienne du Magnificat ? | CR n. 194, 76a ; VAR n. 26, 29a | Celle de l'Ascension (`Tempora/Pasc5-5`, `Pasc6-5`) ; ex. 2025-05-30, 2026-05-22 | DO, question ouverte |
-| `easterOctaveNuncDimittis` | D, phase 5 | Octave de Pâques, Complies : antienne du Nunc dimittis ? | CR n. 190 | Alléluias, puis « Hæc dies » (`Pasc0-0` `[Ant 43]`) | DO, question ouverte |
+| `singleNocturnSundayVersicle` | D, phase 5 | Dimanche à un nocturne : quel verset ? | CR n. 166c, 204 | Ier nocturne aux temps à versets propres, IIIe ailleurs (`specmatins.pl` l. 266-283) ; 865 jours | DO, question ouverte |
+| `fridayBeforePentecostMagnificat` | D, phase 5 | Vendredis entre l'Ascension et la Pentecôte : antienne du Magnificat ? | CR n. 194, 76a ; VAR n. 26, 29a | Celle de l'Ascension (`Tempora/Pasc5-5`, `Pasc6-5`) ; 22 jours | DO, question ouverte |
+| `easterOctaveNuncDimittis` | D, phase 5 | Octave de Pâques, Complies : antienne du Nunc dimittis ? | CR n. 190 | Alléluias, puis « Hæc dies » (`Pasc0-0` `[Ant 43]`) ; 186 jours | DO, question ouverte |
 | `littleOfficeTeDeum` | D, phase 5 | Petit Office en Carême : Te Deum aux fêtes de la Vierge ? | — (aucune règle lue) | Dit (`hc` l. 1922) ; ex. 2026-02-11 | DO, question ouverte |
 | `littleOfficeChristmasVespersPrayer` | D, phase 5 | Petit Office, Vêpres au temps de Noël : oraison ? | — (aucune règle lue) | Selon les Vêpres du jour (`or` l. 74-77) ; ex. 2026-12-24 | DO, question ouverte |
 | `aprilRogationLitanies` | D, phase 5 | Rogations en avril : litanies à Laudes ? | CR n. 88, 90 ; VAR n. 27 | Dites en avril, rien en mai (`specials.pl` l. 361-365) ; 2 jours | DO, question ouverte |
@@ -1298,13 +1298,13 @@ Les jours touchés sont de deux sortes : ceux où la règle joue (`appliesOn`) e
 divergent (`disagreesOn`, contrôlés par la comparaison). Un nombre de jours de la colonne
 « Comportement de DO » est celui de `disagreesOn` quand l'entrée en a une liste exacte. Sinon, c'est
 celui d'`appliesOn` : confirmation, affichage ou entrée sans point de décision, où `disagreesOn` est nul
-(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364,
-`conversionOfSaintPaulLesson` 27 ; lot L7 : `laurenceVigilSecondVespers` 22,
+(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364 ; lot L7 : `laurenceVigilSecondVespers` 22,
 `lordsFeastReplacingSundayConcurrence` 58, `allSoulsFirstVespers` 31, `immaculateConceptionVespers` 12) ; désaccord mesuré sans liste
 de dates (`dayColorSource` 108 ; `triduumOfficeColor` 62, `easterVigilMassColor` 31,
 `pentecostVigilOfficeColor` 31, `trinityAndCorpusChristiColor` 62, `sacredHeartColor` 31 ; lot P14 et sa
 relecture ; `firstClassOctaveDaysConcurrence` 31, `monthWeeksOctoberNovember` 889, `newYearsEveConcurrence` 31,
-`eveningMonthWeek` 322 ; lot L7). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
+`eveningMonthWeek` 322 ; lot L7 ; `conversionOfSaintPaulLesson` 27, `singleNocturnSundayVersicle` 865,
+`fridayBeforePentecostMagnificat` 22, `easterOctaveNuncDimittis` 186 ; réunion des huit heures). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
 section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est

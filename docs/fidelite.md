@@ -910,7 +910,7 @@ l'oracle.
 | `commemorations.epiphany-at-lauds` | Laudes : mémoire de l'Épiphanie en tête | `hc` l. 534-537, 772-778 | — | 0 |
 | `concurrence.announced-memory-not-said` | Vêpres : la règle qui choisit l'office annonce la mémoire de l'autre, et DO ne la dit pas. Le plus souvent, celle du jour, aux Ires Vêpres d'un jour du rang le plus haut (31 mai 2051) | `or` l. 248, 259, 353-396, 661-677 | — | 0 |
 | `concurrence.epiphany-at-second-vespers` | Dimanche `Epi1-0a`, sauf le 12 janvier : mémoire de l'Épiphanie en tête, à ses secondes Vêpres | `hc` l. 772-778 | — | 0 |
-| `concurrence.evening-month-week` | D'août à novembre, le soir : semaine du mois du dernier fichier lu, quand elle diffère de celle de l'office dit (option `do`) | `SS` l. 885, `hc` l. 1660-1678, 1804-1875 | `eveningMonthWeek` | 322 |
+| `concurrence.evening-month-week` | Du mois d'août au samedi avant l'Avent, le soir : semaine du mois du dernier fichier lu, quand elle diffère de celle de l'office dit (option `do`) | `SS` l. 885, `hc` l. 1660-1678, 1804-1875 | `eveningMonthWeek` | 322 |
 | `concurrence.no-memory-under-highest-rank` | Vêpres d'un jour du rang le plus haut (Fête-Dieu) : mémoire du jour suivant retenue, puis perdue (option `do`) | `or` l. 259 | `concurrentUnderHighestRank` | 1 |
 | `concurrence.september-ember-without-memory` | Vêpres de S. Matthieu : Quatre-Temps de septembre sans mémoire (option `do`) | `hc` l. 547-548, 1485, 1521 | `septemberEmberUnderMatthew` | 9 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
