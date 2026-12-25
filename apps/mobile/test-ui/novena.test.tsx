@@ -1,7 +1,7 @@
 // Neuvaines, avec la vraie base : choisir la fête, commencer, changer de jour, arrêter, et rien après le neuvième jour.
 import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 const KEY = 'novenas.v1';
@@ -54,6 +54,16 @@ it('fête à moins de neuf jours : la neuvaine s’ouvre à son jour du moment, 
   await press('Commencer');
   expect(screen.getByRole('header', { name: 'Huitième jour' })).toBeOnTheScreen();
   expect(screen.getByText(/^Aucune prière choisie\. Priez avec votre livre/)).toBeOnTheScreen();
+});
+
+it('la feuille des prières a sa hauteur en dp : en part de l’écran, elle montait au premier choix', async () => {
+  await openApp('/neuvaine/nouvelle');
+  await press('Sans fête');
+  // Le réglage du premier jour porte son nom, à l'écran aussi.
+  expect(screen.getByText('Premier jour')).toBeOnTheScreen();
+  await press('Choisir les prières');
+  const { maxHeight } = StyleSheet.flatten(screen.getByTestId('bottom-sheet').props.style);
+  expect(maxHeight).toEqual(expect.any(Number));
 });
 
 const EVE_NOTE = /^Le neuvième jour est la veille de la fête\./;

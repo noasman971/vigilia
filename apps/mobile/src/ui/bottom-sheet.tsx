@@ -29,7 +29,7 @@ import { Touchable } from './touchable';
 export type SheetVariant = 'half' | 'tall';
 
 /** Hauteur au plus, en part de l'écran. Sur un écran bas, une moitié ne montrerait rien. */
-const MAX_HEIGHT = { half: '50%', tall: '82%', tallOnTablet: '70%', short: '92%' } as const;
+const MAX_HEIGHT = { half: 0.5, tall: 0.82, tallOnTablet: 0.7, short: 0.92 } as const;
 /** Voile de la page : le fond du thème à 72 %, écrit en fin de « #rrggbb ». */
 const VEIL_ALPHA = 'b8';
 const ENTRY_TRAVEL = 24;
@@ -98,7 +98,12 @@ export function BottomSheet(props: BottomSheetProps) {
         onPress={onClose}
         style={StyleSheet.absoluteFill}
       />
-      <Animated.View accessibilityViewIsModal onAccessibilityEscape={onClose} style={[frame, motion]}>
+      <Animated.View
+        testID="bottom-sheet"
+        accessibilityViewIsModal
+        onAccessibilityEscape={onClose}
+        style={[frame, motion]}
+      >
         <ScrollView
           ref={scrollRef}
           style={styles.scroll}
@@ -192,13 +197,15 @@ function useSheetFrame(variant: SheetVariant): ViewStyle {
     paddingRight: shape.isWide && isLeftHand ? 0 : right,
     ...(isLeftHand ? styles.roundRight : styles.roundLeft),
     ...(shape.isWide && (isLeftHand ? styles.columnLeft : styles.columnRight)),
-    maxHeight: selectMaxHeight(variant, shape),
+    // En dp, jamais en « % » : Android ouvre la fenêtre sans la place des barres, puis l'agrandit, et la feuille ne
+    // reprendrait sa part qu'au premier changement de son contenu. Elle montait alors sous le doigt.
+    maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)),
     backgroundColor: colors.blockLit,
     borderColor: colors.contour,
   };
 }
 
-function selectMaxHeight(variant: SheetVariant, shape: ScreenShape) {
+function selectHeightShare(variant: SheetVariant, shape: ScreenShape): number {
   if (shape.isShort) return MAX_HEIGHT.short;
   if (variant === 'half') return MAX_HEIGHT.half;
   return shape.isTablet ? MAX_HEIGHT.tallOnTablet : MAX_HEIGHT.tall;

@@ -17,6 +17,7 @@ import { useEngine } from '../../liturgy/engine-context';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { BackRim } from '../../navigation/back-rim';
 import { SPACE } from '../../theme/tokens';
+import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
 import { Button, LinkButton } from '../../ui/button';
@@ -120,15 +121,20 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
       </View>
       <AppText type="ui">{writeNovenaDates(firstDay, findLastDay(firstDay), today)}</AppText>
       {isNear && <AppText type="ui">{describeNearFeast(progress.day)}</AppText>}
-      <Stepper
-        label={NOVENA_TEXTS.firstDay}
-        value={firstDay}
-        choices={firstDays}
-        onChange={setFirstDay}
-        formatValue={(date) => capitalize(writeNovenaDate(date, today))}
-        lessLabel="Un jour plus tôt"
-        moreLabel="Un jour plus tard"
-      />
+      <View style={styles.setting}>
+        <AppText type="ui" family={FONT.textSemiBold}>
+          {NOVENA_TEXTS.firstDay}
+        </AppText>
+        <Stepper
+          label={NOVENA_TEXTS.firstDay}
+          value={firstDay}
+          choices={firstDays}
+          onChange={setFirstDay}
+          formatValue={(date) => capitalize(writeNovenaDate(date, today))}
+          lessLabel="Un jour plus tôt"
+          moreLabel="Un jour plus tard"
+        />
+      </View>
       {feast !== null && firstDay === usualFirstDay && (
         <AppText type="small" tone="inkSoft">
           {NOVENA_TEXTS.end}
@@ -166,6 +172,7 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
 const styles = StyleSheet.create({
   content: { paddingBottom: SPACE[8] },
   rows: { gap: SPACE[4] },
+  setting: { gap: SPACE[2] },
   prayers: { gap: SPACE[2] },
   start: { alignSelf: 'flex-start' },
 });
