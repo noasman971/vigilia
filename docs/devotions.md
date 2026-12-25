@@ -1,0 +1,272 @@
+# Dévotions
+
+Règles et adresses des textes : chapelet, Angélus, litanies, prières courantes, neuvaines. Elles s'écrivent ici **avant**
+le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-rappels.md). Écrans :
+[parcours-utilisateur.md](parcours-utilisateur.md).
+
+État au 25 décembre 2026 : textes relevés, **rien n'est codé**.
+
+Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
+
+## 1. Règles
+
+1. **Un texte vient de la base, par son adresse** : domaine, fichier, section. Aucun mot latin n'est écrit dans le code.
+2. **Un texte absent est dit absent.** Il ne se complète pas de mémoire, même très connu.
+3. **On n'assemble pas une prière.** Des morceaux justes, mis dans un ordre que rien n'atteste, font un texte inventé.
+4. **Un morceau de section** se désigne par sa première ligne et son nombre de lignes. Un test garde l'empreinte
+   (SHA-256) de chaque morceau : si la base bouge d'une ligne, il échoue. L'app et sa base sont livrées ensemble.
+5. **Une dévotion, une adresse** : quand un texte existe deux fois avec une autre orthographe (*Salve Regína*), chaque
+   dévotion en choisit une et s'y tient.
+6. **Une coquille se note** (section 10), elle ne se corrige pas.
+7. **Les noms français** des prières et des groupes sont des mots de l'app, à valider avec elle. Ce ne sont pas des textes
+   liturgiques.
+8. Une question de dévotion (ordre, répartition, jour, indulgence) n'est jamais tranchée ici : section 11, puis
+   l'ADR 0012, section 11.
+
+Base lue : 36 667 textes latins, empreinte `sha256:d29ade9c…`, commit de Divinum Officium `12159e71…`. Droits : ceux de la
+fiche `do-latin`, provisoires ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md)).
+
+**Vérifié le 25 décembre 2026**, par un script jetable qui relit ce document : les 55 adresses écrites avec leur section
+existent, avec une seule variante, et `parseMarkup` (`@vigilia/text-markup`) lit chacune sans perdre un caractère. Le lot
+D1 en fait un test durable. **Pas testé** : leur rendu à l'écran.
+
+Abréviations : `CP` = `horas` `Psalterium/Common/Prayers` ; `MA` = `horas` `Psalterium/Mariaant` ; `MS` = `horas`
+`Psalterium/Special/Minor Special` ; `FD` = `horas` `Tempora/Pent01-4`. « l. 4-56 » : lignes de la section, comptées
+depuis 1.
+
+### Appels dans un texte
+
+| Appel | Réponse | Lot de la phase 6 |
+|---|---|---|
+| `$Oremus`, `$Per Dominum`, `$Per eumdem`, `$Per Dominum eiusdem`, `$Qui vivis`, `$Pater noster Et`, `$Requiem`, `$A porta inferi`, `$Fidelium animae` | Section du même nom de `CP` (vérifié, une variante chacune) | D1 |
+| `&Gloria` | `CP [Gloria]` | D1 |
+| `&psalm(N)`, `&Gloria1`, `&Dominus_vobiscum`, `&Dominus_vobiscum1` | `expandPrayer` et `readPsalm` du moteur, écrits en phase 5 (branche `feature/phase-5-office`, pas encore sur `main`) | D11 |
+
+- `&psalm(N)` finit par le *Glória Patri* ; `&psalm(N,1)` ne l'a pas.
+- `&Dominus_vobiscum` : qui prie seul dit « Dómine, exáudi », comme à l'office (réglage du récitant, phase 5). Après les
+  litanies, `&Dominus_vobiscum1` ne le redit pas (`followsPreces`).
+- Une dévotion n'a pas d'heure ni d'office : son contexte est neutre. Aucun *Glória Patri* n'y tombe à cause du jour
+  (**choix technique, à relire** au lot D11 pour les trois jours saints).
+
+### États d'une prière
+
+| État | Ce que l'app montre |
+|---|---|
+| Prête | La prière |
+| En attente de l'office | Rien : elle n'est pas dans la liste avant le lot D11 |
+| À relire | Rien : texte abîmé ou de provenance douteuse (section 10) |
+| À fournir | Rien, sauf pour l'Angélus et les noms des mystères : l'app dit que le texte manque, car on l'y cherche |
+
+## 2. Chapelet
+
+### Ce qui se récite
+
+| Pièce | Adresse | État |
+|---|---|---|
+| *Pater* | `CP [Pater noster]` | Prête |
+| *Ave* | `CP [Ave Maria]` | Prête |
+| *Glória Patri* | `CP [Gloria]` | Prête |
+| Symbole des Apôtres | `CP [Credo]` | Prête ; place dans le chapelet : question 5 |
+| *Salve Regína*, verset, oraison | `MA [Postpentecost]` | Prête ; place : question 5 |
+| Signe de croix | `missa` `Ordo/Ordo` `[__preamble]`, l. 5 | Prête ; place : question 5. La section dépend du jour, pas cette ligne |
+| Verset du Rosaire | `horas` `Sancti/10-07 [Versum 1]` | Prête ; place : question 5 |
+| Oraison du Rosaire | `horas` `Sancti/10-07 [Oratio]` | Prête ; place : question 5 |
+| « O mi Jesu » | — | À fournir, si l'édition choisie l'a |
+
+### Ce qu'atteste la base
+
+`horas` `Sancti/10-07 [Lectio4]` dit quinze dizaines d'*Ave*, un *Pater* entre elles, un mystère par dizaine. Elle ne dit
+rien du *Glória Patri*, du début, de la fin, ni des jours. La maquette acceptée met un *Glória Patri* à la fin de chaque
+dizaine et le *Salve Regína* à la fin : ce second point y était marqué sans source.
+
+**En attendant une source** : cinq dizaines, chacune faite d'un *Pater*, de dix *Ave* et d'un *Glória Patri*. Rien avant,
+rien après.
+
+### Les mystères
+
+- **Noms : à fournir.** Le 7 octobre les chante sans les nommer. D'ici là, l'app dit « Mystères joyeux, première dizaine ».
+- **Répartition par jour : à fournir.** D'ici là, la personne choisit sa série.
+- Les quinze mystères seulement : les livres de 1962 n'en connaissent pas d'autres (**supposé** ; question 4).
+
+| Série | Strophes (une par mystère, puis une doxologie) | Antiennes |
+|---|---|---|
+| Joyeux | `Sancti/10-07 [Hymnus Vespera]` | `[Ant Matutinum]`, l. 1-5 |
+| Douloureux | `Sancti/10-07 [Hymnus Matutinum_]` | `[Ant Matutinum]`, l. 6-9 : quatre. **La crucifixion n'en a pas** |
+| Glorieux | `Sancti/10-07 [Hymnus Laudes]` | `[Ant Laudes]`, l. 1-5 |
+
+Le lien entre une strophe ou une antienne et un mystère est notre lecture : **supposé**, question 3. Les lignes de
+`[Ant Matutinum]` finissent par un numéro de psaume (« ;;8 »), qui ne se dit pas.
+
+## 3. Angélus et *Regina cæli*
+
+- ***Regina cæli* : prêt.** `MA [Paschalis]` : antienne, verset, oraison. C'est la forme de l'antienne finale de
+  Complies ; que l'Angélus pascal soit le même texte est **à confirmer** par l'édition fournie.
+- **Angélus : à fournir, entier** (question 1). La base n'en a que des morceaux, dont aucun texte ne donne l'ordre :
+
+| Partie | Où en est la base |
+|---|---|
+| Premier verset | dans `MA [Advent]`, l. 8-9 |
+| Deuxième verset | dans `CP [Conclusio cisterciensis]`, l. 3-4, texte d'un autre rite |
+| Troisième verset | pas sous cette forme : en prose dans `missa` `Ordo/Prayers [Ultima Evangelium]`, l. 6 ; avec *allelúja* dans `horas` `Sancti/01-01 [Versum 1]` |
+| Verset final | `horas` `Commune/C11 [Versum 0]` |
+| Oraison | dans `MA [Advent]`, l. 12 |
+
+- **Quel jour l'un, quel jour l'autre** : `computeLiturgicalSeason(jour).season`. `paschal` : *Regina cæli* ; sinon,
+  Angélus. Soit du dimanche de Pâques au samedi après la Pentecôte. Les soirs du Samedi saint et de ce dernier samedi
+  font la question 2. Cas gardé par un test : Pâques 2027 tombe le 28 mars, jour où l'heure change en France.
+
+## 4. Litanies
+
+| Litanies | Adresse | État |
+|---|---|---|
+| Des saints (`litaniae-sanctorum`), avec psaume 69, versets et oraisons | `horas` `Appendix/Litaniae [Litaniae]` | En attente de l'office : `&psalm(69)`, `&Dominus_vobiscum1` |
+| De la Vigile pascale | `missa` `Tempora/Quad6-6r [Prelude]` | Reste à la messe |
+| Des agonisants | `horas` `Appendix/Ordo Commendationis Animae` | Hors de la phase : formes au masculin et au féminin mêlées, usage délicat |
+| De Lorette, du Saint Nom, du Sacré-Cœur, de S. Joseph, du Précieux Sang | — | À fournir (question 6) |
+
+**Nom du pape aux litanies des saints.** Deux places « N. » : l. 146, à l'ablatif (« pro Pontífice nostro ») ; l. 169, au
+**datif** (« Pontífici nostro »). L'app ne demande que l'accusatif et l'ablatif, et ne décline rien. D'ici la réponse
+(question 11), « N. » reste aux deux places, comme dans la base.
+
+## 5. Prières courantes
+
+État « prête », sauf mention. La clé sert aux liens, aux rappels et à la sauvegarde : elle ne change plus une fois
+publiée.
+
+| Groupe | Prière | Clé | Adresse |
+|---|---|---|---|
+| Chaque jour | *Pater* | `pater` | `CP [Pater noster]` |
+| | *Ave* | `ave` | `CP [Ave Maria]` |
+| | *Glória Patri* | `gloria-patri` | `CP [Gloria]` |
+| | Symbole des Apôtres | `credo` | `CP [Credo]` |
+| | *Confíteor* | `confiteor` | `CP [Confiteor]` |
+| | *Te Deum* | `te-deum` | `CP [Te Deum]` |
+| | *Te decet laus* | `te-decet` | `CP [Te decet]` |
+| Le matin | *Jam lucis* | `jam-lucis` | `horas` `Psalterium/Special/Prima Special [Hymnus Prima]` |
+| | *Dómine Deus omnípotens* | `domine-deus` | `CP [oratio_Domine]` |
+| | *Dirígere* | `dirigere` | `CP [dirigere]` |
+| Le soir | *Te lucis* | `te-lucis` | `MS [Hymnus Completorium]` |
+| | *Salva nos* | `salva-nos` | `MS [Ant 4]` |
+| | *Vísita* | `visita` | `CP [Oratio Visita_]` |
+| | *In manus tuas* | `in-manus-tuas` | `MS [Responsory Completorium]` ; en attente de l'office (`&Gloria1`) |
+| À la Vierge | *Salve Regína* | `salve-regina` | `MA [Postpentecost]` |
+| | *Regina cæli* | `regina-caeli` | `MA [Paschalis]` |
+| | *Alma Redemptóris* (Avent) | `alma-advent` | `MA [Advent]` |
+| | *Alma Redemptóris* (Noël) | `alma-christmas` | `MA [Nativiti]` |
+| | *Ave Regína cælórum* | `ave-regina` | `MA [Quadragesimae]` |
+| | *Sub tuum* | `sub-tuum` | `horas` `Commune/C12 [Ant Completorium_]` |
+| | *Ave maris stella* | `ave-maris-stella` | `horas` `Commune/C10 [Hymnus Vespera]` |
+| | *Stabat Mater* | `stabat-mater` | `missa` `Sancti/09-15 [Sequentia]` |
+| | *Magníficat* | `magnificat` | `horas` `Psalterium/Psalmorum/Psalm232` ; en attente de l'office |
+| Au Saint-Esprit | *Veni Creátor* | `veni-creator` | `horas` `Tempora/Pasc7-0 [Hymnus Vespera]` |
+| | *Veni, Sancte Spíritus* | `veni-sancte-spiritus` | `missa` `Tempora/Pasc7-0 [Sequentia]` |
+| | *Deus, qui corda fidélium* | `deus-qui-corda` | `missa` `Ordo/Suffragium [Oratio Spiritu]` |
+| Au Saint-Sacrement | *Pange lingua*, avec *Tantum ergo* | `pange-lingua` | `FD [Hymnus Vespera]` |
+| | *Tantum ergo* | `tantum-ergo` | `FD [Hymnus Vespera]`, l. 31-44 |
+| | *O salutáris hóstia* | `o-salutaris` | `FD [Hymnus Laudes]`, l. 21-30 |
+| | *O sacrum convívium* | `o-sacrum-convivium` | `FD [Ant 3]` |
+| | Oraison du Saint-Sacrement | `deus-qui-nobis` | `FD [Oratio]` |
+| | *Adóro te* | `adoro-te` | `missa` `Ordo/Post [__preamble]`, l. 67-101 |
+| Aux anges et aux saints | S. Michel | `sancte-michael` | `missa` `Ordo/Ordo [__preamble]`, l. 408 |
+| | Anges gardiens, oraison | `angeli-custodes` | `horas` `Sancti/10-02 [Oratio]` |
+| | *Te, Joseph, célebrent* | `te-joseph` | `horas` `Sancti/03-19 [Hymnus Vespera]` |
+| Pour les défunts | *Réquiem ætérnam* | `requiem` | `CP [Requiem]` |
+| | *Fidélium, Deus* | `fidelium-deus` | `horas` `Commune/C9 [Oratio_Fid]` |
+| | *De profúndis* | `de-profundis` | psaume 129 ; en attente de l'office |
+
+- Les titres « Avent » et « Noël » de l'*Alma* sont ceux des sections de la base. Quand l'office sera là, sa règle de
+  l'antienne finale dira laquelle est celle du jour. D'ici là, l'app les range sans rien proposer.
+- Les prières de Léon XIII restent à la fin de la messe (`leoninePrayers`, au registre). S. Michel est repris seul, à la
+  même adresse. La ligne commence par la marque « O. » : l'écran la traite comme à la messe.
+- *Pange lingua* et *Tantum ergo* : la rubrique de la l. 29 reste dans le premier, le second n'en a pas.
+
+**À fournir** : *Memoráre*, *Ángele Dei*, actes de foi, d'espérance, de charité et de contrition, *Ad te, beáte Joseph*,
+*Vírginum custos*, *En ego*, *Súscipe, Dómine*, *Ave verum*, chemin de croix. Leurs premiers mots ne sont nulle part dans
+la base ; un texte aux mots différents a pu échapper à la recherche.
+
+## 6. Autour de la messe
+
+| Prière | Clé | Adresse | État |
+|---|---|---|---|
+| Grâces : *Trium puerórum*, cantique, psaume 150, versets, oraisons | `gratiarum-actio` | `missa` `Ordo/Post [__preamble]`, l. 4-56 | Prête ; coquilles notées |
+| Prière de S. Thomas | `gratias-tibi-ago` | même section, l. 60 | Prête |
+| Prière de S. Bonaventure | `transfige` | même section, l. 63 | Prête |
+| *Asperges me*, *Vidi aquam* | `asperges`, `vidi-aquam` | `missa` `Ordo/Prayers`, sections du même nom | Prêtes |
+| Ornements | — | `missa` `Ordo/Ante [__preamble]` | Hors de la liste : prières du prêtre |
+| *Ánima Christi* | — | `missa` `Tempora/Quad6-6r [Prelude]`, l. 730 | **À relire** : entre accolades, sans accents, au milieu d'une rubrique de la Vigile pascale |
+| Préparation du missel | — | — | À fournir. Ne pas l'assembler avec les psaumes de la base |
+
+**Indulgences.** Les l. 3 et 66 d'`Ordo/Post` portent d'anciennes indulgences (1884). Les morceaux ci-dessus les
+laissent de côté (question 9).
+
+## 7. Autour de l'office, à table, en voyage
+
+| Prière | Clé | Adresse | État |
+|---|---|---|---|
+| Avant l'office | `ante-officium` | `CP [Ante]`, rubrique `horas` `Psalterium/Common/Rubricae [Ante]` | Prête |
+| Après l'office | `post-officium` | `CP [Post]`, rubrique `[Post]` du même fichier | Prête |
+| Psaumes de la pénitence | `psalmi-paenitentiales` | `horas` `Appendix/Septem psalmi paenitentiales`, l. 1-17 | En attente de l'office |
+| Psaumes graduels | `psalmi-graduales` | `horas` `Appendix/Psalmi graduales [Psalmi graduales]` | En attente de l'office |
+| Bénédiction de la table | — | `horas` `Appendix/Benedictio mensae` | **À relire** (section 10) |
+| *Itinerarium* | — | `horas` `Appendix/Itinerarium` | **À relire** (section 10) |
+
+- L. 19 des psaumes de la pénitence : « %Litaniae% cum VV. et Orationibus » renvoie aux litanies des saints. L'app en fait
+  un lien vers `litaniae-sanctorum`, elle n'affiche pas la marque.
+
+## 8. Neuvaines
+
+- **Aucun texte de neuvaine dans la base** (vérifié : aucun « novena »). Elle a, pour chaque fête, une oraison, et
+  souvent un verset et une hymne. Tous ne sont pas dans le fichier de la fête : celui du 8 décembre n'a pas d'hymne
+  de Vêpres, il renvoie au commun (« ex C11 »). Les textes se demandent donc au moteur, jamais à un fichier seul.
+- **Compte** : neuf jours de suite. Le neuvième est la veille de la fête, en attendant la réponse (question 8). Pour une
+  fête le 8 décembre : du 29 novembre au 7 décembre.
+- **Date de la fête** : celle où elle est vraiment célébrée cette année-là, transfert compris. Le moteur la donne ; le
+  premier jour se change toujours à la main.
+- **Ce qu'on prie** : une ou plusieurs prières de ce document, choisies par la personne. Verset et oraison de la fête :
+  question 7.
+- **Suivi** : l'app dit quel jour on est, d'après la date. Elle ne demande pas si le jour a été prié et ne garde aucun jour
+  manqué. « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface.
+
+## 9. Sources à proposer
+
+Contenu **supposé** d'après des notices : à vérifier livre en main. Dates de fin des droits calculées ici (œuvre anonyme ou
+collective, 70 ans après la publication) : ce n'est pas un avis juridique. Une numérisation a ses propres conditions.
+
+| Édition | Donnerait | Droits (calcul) |
+|---|---|---|
+| Le livre de prières ou le missel du propriétaire, ancien | Angélus, noms et répartition des mystères | selon sa date |
+| *Enchiridion Indulgentiarum. Preces et pia opera*, 2e éd., Typis Polyglottis Vaticanis, 1952 | Angélus, Rosaire, litanies sauf celles du Précieux Sang, *Memoráre*, *Ángele Dei*, actes | fin 2022, à confirmer |
+| *Rituale Romanum*, édition typique de 1952 | Litanies, contrôle de l'*Itinerarium* et de la table | fin 2022, à confirmer |
+| *Missale Romanum*, 1962 | Préparation à la messe | fin 2032 |
+
+Recommandation : l'*Enchiridion* de 1952, une seule source pour presque tout. Chaque source nouvelle demande l'accord du
+propriétaire, une fiche dans `content/sources/`, et une relecture notée de chaque texte.
+
+## 10. Défauts relevés, non corrigés
+
+| Texte | Défaut |
+|---|---|
+| `Appendix/Itinerarium` | Mots coupés (« valea mus », « pro pria », « uni tate »), « nocto nobis », « tuto nos », points à la place de virgules |
+| `Appendix/Benedictio mensae` | Une partie sans accents ; variantes selon le temps, dont une pour l'octave de l'Ascension, qui n'existe plus en 1960 (**supposé**) |
+| `missa` `Ordo/Post`, l. 13 et 20 | « æstus. Dómino » ; un verset sans astérisque |
+| `MA [Postpentecost]` | « spes nóstra », accent de trop |
+| `missa` `Tempora/Quad6-6r [Prelude]`, l. 730 | *Ánima Christi* sans accents, provenance à établir |
+
+Les deux premiers et le dernier ne paraissent pas dans l'app avant relecture sur un livre (question 10). Les deux autres
+se lisent : ils paraissent tels quels.
+
+## 11. Questions au propriétaire
+
+Options et recommandations : [ADR 0012](decisions/0012-devotions-et-rappels.md), section 11, mêmes numéros.
+
+1. Texte de l'Angélus.
+2. Bornes du *Regina cæli*, les deux soirs qui les touchent.
+3. Noms des mystères.
+4. Mystères du jour.
+5. Début et fin du chapelet.
+6. Litanies à ajouter.
+7. Textes des neuvaines.
+8. Dernier jour d'une neuvaine.
+9. Lignes d'indulgence.
+10. Textes abîmés.
+11. Nom du pape au datif.

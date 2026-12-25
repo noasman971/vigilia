@@ -132,6 +132,57 @@ avant qu'il soit prêt.
 | Lien vers une adresse inconnue | Aujourd'hui |
 | Mode avion | Rien : c'est le cas normal |
 
+## Dévotions et rappels (phase 6 : décidé, pas encore codé)
+
+Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
+maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
+sont à valider.
+
+| Besoin | Chemin | Gestes |
+|---|---|---|
+| Dire le chapelet | Aujourd'hui, « Chapelet », puis la série de mystères | 2 ; 1 quand la série du jour aura une source |
+| Passer au grain suivant | Toucher n'importe où, sans regarder ; une vibration répond, l'écran reste allumé | 1 |
+| Revenir d'un grain | « Précédent », ou glisser | 1 |
+| Reprendre un chapelet interrompu | Ouverte par son icône, moins de trois heures après | 0 |
+| Dire une prière | Onglet Prières, puis son nom | 2 |
+| Dire l'Angélus ou le *Regina cæli* | Onglet Prières, puis son nom ; l'app montre celui du jour, l'autre est à une touche | 2 |
+| Ouvrir la prière d'un rappel | Toucher le rappel | 1 |
+| Commencer une neuvaine | Prières, « Neuvaine », la fête, « Commencer » | 4 |
+| Dire la prière de la neuvaine en cours | Onglet Prières, première ligne | 2 |
+| Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
+| Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis la feuille de partage du téléphone |
+
+Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un rappel l'évite aux heures choisies.
+
+**Chapelet**
+- Cinq dizaines : un *Pater*, dix *Ave*, un *Glória Patri*. Début et fin attendent une source.
+- Trois vibrations différentes : *Ave*, *Pater*, *Glória Patri*. Rien en reculant. Un réglage les coupe.
+- Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
+- L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit.
+- À la fin, rien ne félicite, rien ne compte. La place s'efface.
+
+**Neuvaine**
+- L'app dit quel jour on est, d'après la date. Elle ne demande pas si l'on a prié et ne dit jamais qu'un jour manque.
+- « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface.
+
+**Rappels**
+- Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel.
+- Le rappel est discret au départ : il ne nomme pas la prière. Il ne contient jamais le texte d'une prière.
+- L'écran dit « vers 7 h » : le téléphone peut retarder un rappel.
+- Un rappel dans les heures silencieuses ne sonne pas. L'écran le dit à côté de lui.
+- Un rappel oublié ne revient pas. Aucune pastille, aucun compte.
+
+| État | Ce que la personne voit |
+|---|---|
+| Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. » |
+| Nom d'un mystère absent | « Mystères joyeux, première dizaine. » |
+| Autre prière sans texte | Rien : elle n'est pas dans la liste |
+| Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
+| File des rappels pleine | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
+| Avant l'envoi d'une sauvegarde | « Ce fichier n'est pas protégé par un mot de passe. » |
+| Sauvegarde illisible | « Ce fichier n'est pas une sauvegarde de Vigilia. » Rien n'est changé |
+| Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. » Rien n'est changé |
+
 ## Ce que l'app ne fait pas
 
 Pas de série de jours, de compteur de prières, de badge, de rappel culpabilisant, de demande de note, de fenêtre de
@@ -143,3 +194,5 @@ don pendant une prière. À la fin de la messe, rien ne félicite ni ne compte.
 - Explications courtes pour les novices : qui les écrit, qui les relit ? D'ici là, l'app n'en promet pas.
 - « Signaler une erreur » : adresse de réception.
 - Chapelet : source des noms des mystères, de leur répartition et des prières du début et de la fin.
+- Phase 6 : dix-huit points, chacun avec deux options et une recommandation
+  ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
