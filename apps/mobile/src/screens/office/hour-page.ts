@@ -10,6 +10,7 @@ import {
   describeMissingPassage,
   type DisplayBlock,
   type DisplaySettings,
+  type PrayerPart,
 } from '../../prayer-text/display-blocks.ts';
 import {
   findPlace,
@@ -120,16 +121,25 @@ const listSources = ({ blocks }: HourPart): TextSource[] =>
       .flatMap((item) => (item.kind === 'text' || item.kind === 'psalm' ? item.sources : [])),
   );
 
+/** Vrai si une liste de blocs n'a que son titre. */
+const hasOnlyTitle = (blocks: readonly HourPageBlock[]): boolean =>
+  blocks.every(({ isPartTitle }) => isPartTitle);
+
+/** Vrai si les réglages masquent tout ce qu'une partie montrerait. */
+const isHiddenBySettings = (part: PrayerPart, settings: DisplaySettings): boolean =>
+  !hasOnlyTitle(buildDisplayBlocks(part, { ...settings, showRubrics: true, showVerseNumbers: true }));
+
+/** Partie dite. `null` : elle n'a que des rubriques, et les réglages les masquent. */
 function buildSaidPart(part: HourPart, id: string, context: PageContext): BuiltPart | null {
   const { hour, resolve, settings } = context;
   const names = nameHourPart(part, hour);
   const { passages, psalms, lines }: HourPartContent = readHourPart(part, resolve);
-  const heading = { ...names, signLegend: null };
-  const display = buildDisplayBlocks({ id, heading, isCanon: false, passages }, settings);
-  const blocks = insertLines(translateHeadings(display, psalms), id, lines);
-  // Une partie que le moteur n'a pas su assembler se dit : jamais un titre sans rien dessous.
-  if (!part.isAssembled) blocks.push(createMissingBlock(id, 'part'));
-  if (blocks.length === 1) return null;
+  const prayer: PrayerPart = { id, heading: { ...names, signLegend: null }, isCanon: false, passages };
+  const blocks = insertLines(translateHeadings(buildDisplayBlocks(prayer, settings), psalms), id, lines);
+  const isBare = hasOnlyTitle(blocks);
+  if (part.isAssembled && isBare && isHiddenBySettings(prayer, settings)) return null;
+  // Une partie que le moteur n'a pas su assembler, ou qu'il rend vide, se dit : jamais un titre sans rien dessous.
+  if (!part.isAssembled || isBare) blocks.push(createMissingBlock(id, 'part'));
   const mark: ReadingMark = { id, title: names.title, titleLanguage: names.titleLanguage, parentId: null };
   const listed = {
     id,

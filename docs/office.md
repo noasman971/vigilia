@@ -423,7 +423,9 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
 - **Parenthèses.** Le moteur dit, texte par texte, si elles se disent ou sont une rubrique (`HourTextPiece.parentheses`) ;
   l'app suit. Dans un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les
   psaumes et cantiques de la base].
-- **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Aucune partie ne disparaît sans un mot.
+- **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Une partie dite que le moteur rendrait
+  vide se dit manquante, sous son titre (aucun cas aux Complies de 2020-2050). Une seule se tait : celle qui n'a que des
+  rubriques, quand la personne les masque.
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
 - **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, au caractère près, le texte

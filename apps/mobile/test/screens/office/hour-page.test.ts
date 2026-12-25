@@ -144,8 +144,27 @@ describe('ce qui ne se dit pas, et ce qui manque', () => {
     expect(showAll([part])).toEqual(['== Nocturnes', '(manque)']);
   });
 
-  test('une partie sans rien à montrer ne laisse pas un titre seul', () => {
-    expect(buildPage([hourPart('hymn', [], { blocks: [] })])).toEqual({ parts: [], blocks: [], marks: [] });
+  test('une partie dite, mais que le moteur rend vide, se dit manquante sous son titre', () => {
+    const empty = [
+      hourPart('hymn', [], { blocks: [] }),
+      hourPart('hymn', []),
+      hourPart('hymn', [piece('_')]),
+    ];
+    for (const part of empty) {
+      expect(showAll([part])).toEqual(['== Hymne', '(manque)']);
+      expect(showAll([part], { ...SETTINGS, showRubrics: false })).toEqual(['== Hymne', '(manque)']);
+    }
+    expect(buildPage(empty.slice(0, 1))).toMatchObject({
+      parts: [{ id: 'hymn', isOmitted: false, sources: [] }],
+      marks: [{ id: 'hymn' }],
+    });
+  });
+
+  test('une partie qui n’a que des rubriques se tait, titre compris, quand on les masque', () => {
+    const part = hourPart('hymn', [piece('/:Lorem ipsum.:/')]);
+    expect(showAll([part])).toEqual(['== Hymne', 'Lorem ipsum.']);
+    const hidden = buildPage([part], { ...SETTINGS, showRubrics: false });
+    expect(hidden).toEqual({ parts: [], blocks: [], marks: [] });
   });
 });
 
