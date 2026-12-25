@@ -37,10 +37,11 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - L15 (jours à part) fait sur la même branche (même jour), **à relire** : `docs/office.md`, section 10, refaite ; un exemple par
   genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; aucun texte changé, des phrases de
   l'explication corrigées ; comparé à DO hors de 2020-2050 aussi (section 10.3).
-- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu et corrigé, essayé sur l'émulateur Android
-  seulement : l'onglet Office ouvre Complies. Ouvrir une heure de plus : `AVAILABLE_HOURS`
-  (`apps/mobile/src/screens/office/hours.ts`). Passage de minuit : `docs/parcours-utilisateur.md`, « Office » ; signes
-  affichés : `docs/office.md`, 4.6.
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu et corrigé, Complies essayées sur l'émulateur Android
+  seulement. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), **à relire, pas encore vues à
+  l'écran** : Matines rangées par nocturne, « Heure suivante », premières ou secondes Vêpres dites à la tête. À valider par le
+  propriétaire : noms français des parties (`hour-part-names.ts`), table de l'heure du moment
+  (`docs/parcours-utilisateur.md`, « Office »). Signes affichés : `docs/office.md`, 4.6.
 - Ensuite : L16 (Petit Office), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 32 : rubriques relevées par L2 à L6 et L11 à L15 ; seuls 19 et 23 ont leur

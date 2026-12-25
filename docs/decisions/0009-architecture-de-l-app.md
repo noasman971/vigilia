@@ -54,8 +54,8 @@
   Contrôle de sélection n'envoie pas ce signal : le réglage qui garde les barres y répond.
 - **Traductions.** La base publique n'a que le latin. L'app part donc en latin seul, et dit une fois que les
   traductions viendront.
-- **Office.** Seules les heures composées en entier s'ouvrent : Complies depuis le lot L18 de la phase 5. L'onglet montre
-  les autres, et dit qu'elles ne sont pas encore disponibles.
+- **Office.** Complies d'abord (lot L18 de la phase 5), puis les huit heures quand le moteur les a composées en entier. Une
+  heure est une page de lecture, comme la messe ; Matines sont de sa longueur. Seule l'heure ouverte se compose.
 
 ## Dépendance corrigée
 

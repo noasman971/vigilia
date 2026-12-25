@@ -536,18 +536,31 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   numéro placé au milieu d'un verset. L'app montre « † » et garde ce numéro, sans sa lettre ; le réglage « Numéros de
   versets » les masque tous. Les mots sont les mêmes. Question au propriétaire : ADR 0010, section 10, point 5.
 - **Parenthèses.** Le moteur dit, texte par texte, si elles se disent ou sont une rubrique (`HourTextPiece.parentheses`) ;
-  l'app suit. Dans un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les
-  psaumes et cantiques de la base].
+  l'app suit, sauf à l'invitatoire : « (genuflectitur) » y est une rubrique, et le moteur la dit prononcée. Dans
+  un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les psaumes et cantiques de
+  la base].
 - **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Une partie dite que le moteur rendrait
-  vide se dit manquante, sous son titre (aucun cas aux Complies de 2020-2050). Une seule se tait : celle qui n'a que des
-  rubriques, quand la personne les masque.
-- **Cantique de l'Évangile** : l'app écrit son nom français, le même que celui de la partie, et garde dessous le titre latin de la
-  base (« Canticum Simeonis »). Rien n'en est ôté. Un autre cantique garde son seul titre latin.
+  vide se dit manquante, sous son titre (aucun cas dans les heures vérifiées plus bas). Une seule se tait :
+  celle qui n'a que des rubriques, quand la personne les masque.
+- **Cantique de l'Évangile** : la partie porte son nom français (« Cantique de Siméon ») et l'étiquette de la base ; le cantique,
+  après l'antienne, son seul titre latin (« Canticum Simeonis »). Le nom français ne paraît donc pas deux fois, et rien
+  n'est ôté de la base. Un autre cantique garde son seul titre latin.
+- **Noms des parties** : des mots français de l'app, tous à valider par le propriétaire (`hour-part-names.ts`), l'étiquette
+  latine de la base dessous. La base n'en donne pas au répons bref, au verset, aux mémoires, au début de Complies ni aux
+  textes d'un seul tenant (triduum, 2 novembre).
+- **Matines** : une partie par nocturne ; une étape par psaume et par leçon. L'ouvrage d'où vient une leçon (« ! » en tête de
+  ligne) se montre comme une référence.
+- **La ligne « _ »** seule est une marque de mise en page de DO : elle ne se montre pas, même quand elle fait un bloc à
+  elle seule, comme avant l'hymne de Laudes et de Vêpres.
+- **Premières et secondes Vêpres** : la tête suit le côté que rend le moteur (`HourOffice.side`). Premières : l'office du soir est
+  celui du lendemain. Secondes : celui du jour, si la veille au soir était déjà à lui. Sinon, rien.
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
-- **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, mot à mot, le texte que rend le
-  moteur, signes du tableau traduits ; seule la longueur des blancs n'est pas comparée
-  (`apps/mobile/test-content/screens/office/hour-page.test.ts`). À l'écran, vu sur l'émulateur Android seulement.
+- **Vérifié** le 25 décembre 2026, sur 4 608 heures : les huit de chaque jour de 2026, celles de dix jours à part, et du premier
+  jour de chaque office de 2020-2050 que 2026 n'a pas. Les blocs affichés redonnent, mot à mot, le texte que rend le
+  moteur, signes du tableau traduits ; seule la longueur des blancs n'est pas comparée. Aucun jeton ni marque de la base,
+  aucun texte absent, aucune partie sans nom (`apps/mobile/test-content/screens/office/hour-page.test.ts`). À l'écran, seules
+  Complies ont été vues, sur l'émulateur Android.
 
 ## 5. Matines
 

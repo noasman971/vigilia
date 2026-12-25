@@ -226,8 +226,8 @@ L12, L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5
 branche, à relire : **les huit heures se composent en entier**, office, mémoires et textes choisis par le moteur, égales
 à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un autre
 texte, chacune par une décision du registre ([office.md](../office.md), début).
-L18 fait sur `feature/phase-5-piste-ecran`, relu et corrigé, essayé sur l'émulateur Android seulement : l'onglet Office
-ouvre Complies.
+L18 fait sur `feature/phase-5-piste-ecran`, relu et corrigé, Complies essayées sur l'émulateur Android seulement ; sur
+`feature/phase-5-ecran-huit-heures`, l'onglet Office ouvre les huit heures : **à relire**, et à voir à l'écran.
 
 ### 5.2 Contrat de chaque lot
 
@@ -409,11 +409,9 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
 - **L18.** Écran d'une heure sur la page de lecture existante, reprise, passage à l'heure suivante, jour civil passé
   minuit. À l'affichage, comme DO : lettres des demi-versets ôtées, « ‡ » d'un verset changé en « † » (sauf la marque
   de reprise, « /:‡:/ »), point final d'une antienne (`hs` l. 398-424 ; `ho` l. 139). Après la fusion de la phase 4.
-  **Codé le 25 décembre 2026.** Ouvrir une heure de plus : l'ajouter à `AVAILABLE_HOURS`
-  (`apps/mobile/src/screens/office/hours.ts`). Un test avec la base échoue alors si une de ses parties n'est pas
-  assemblée ; compléter aussi les noms français des parties (`hour-part-names.ts`). Affichage : [office.md](../office.md),
-  4.6. Jour passé minuit : [parcours-utilisateur.md](../parcours-utilisateur.md), « Office ». Pas fait : passer à l'heure
-  suivante depuis la fin de la page, sans objet tant qu'une seule heure s'ouvre.
+  **Codé le 25 décembre 2026**, pour les huit heures. Un test avec la base échoue si une partie d'une heure n'est pas
+  assemblée, n'a pas de nom français ou montre une marque de la base. Affichage : [office.md](../office.md), 4.6. Heure du
+  moment, heure suivante, jour passé minuit : [parcours-utilisateur.md](../parcours-utilisateur.md), « Office ».
 - **L19.** Plage entière, écarts classés, dossier du propriétaire, pages du bréviaire à relire à la main, CI sous
   Linux, documents, `CHANGELOG.md`.
 
@@ -746,6 +744,6 @@ demande en 1960.
 ## 12. Conséquences
 
 - Aucun changement du schéma de la base. Les gabarits entrent comme des fichiers du domaine `horas`.
-- L'onglet « Office » de l'app ouvre les heures que le moteur compose en entier, et elles seules (L18).
+- L'onglet « Office » de l'app ouvre les huit heures, que le moteur compose en entier (L18).
 - La phase finit quand chaque heure de 2020-2050 est à 0 écart non classé en passe de fidélité, chaque écart des
   réglages attribué, et une journée entière priée dans l'app sans blocage (spécification, phase 5).

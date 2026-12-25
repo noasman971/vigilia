@@ -6,9 +6,9 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 
 | Écran | Ce qu'on y trouve |
 |---|---|
-| Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
+| Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour et l'heure de l'office du moment ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
-| Office | Complies, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. La reprise à la même ligne, même passé minuit. Les sept autres heures se voient, et se disent pas encore disponibles |
+| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'onglet s'ouvre à l'heure du moment ; une touche, au bout, mène à la suivante. La reprise à la même ligne, même passé minuit |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
@@ -21,7 +21,6 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
-| Autres heures de l'office | 5 | La grille des heures les montre plus pâles ; une feuille dit qu'elles ne sont pas encore disponibles |
 | Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
 | Rappels | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
@@ -150,17 +149,28 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
 La page d'une heure de l'office réemploie celle de la messe (`reading/`, `prayer-text/`, `sheets/`). Ce qui lui est propre,
 dans `screens/office/` :
 
-- `hours.ts` : les heures qui s'ouvrent, en une constante (`AVAILABLE_HOURS`). `test-content/screens/office/` échoue si une
-  heure annoncée rend une part non assemblée.
-- `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, et le passage de minuit.
+- `hours.ts` : noms des heures, et la table de l'heure du moment. `test-content/screens/office/` échoue si une heure rend une
+  part non assemblée.
+- `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, l'heure que nomme
+  Aujourd'hui, et le passage de minuit. Une demande servie quitte l'adresse : sans cela, la même, faite deux fois, ne
+  mènerait nulle part.
 - `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme dans Aujourd'hui (`readOfficeTitle`) : le moteur
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
-  23 décembre) prend le titre du fichier de cet office.
-- `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux parties à montrer. Aucun caractère du moteur ne se perd.
-- Les psaumes d'une partie qui en a plusieurs sont des étapes (`isStep`) : les flèches s'y arrêtent, comme la feuille des
-  parties les liste (`reading/reading-marks.ts`, `findNeighbourStep`).
-- `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image.
-- Mesuré sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms
+  23 décembre) prend le titre du fichier de cet office. « Premières » et « Secondes Vêpres » se lisent dans l'office que rend le
+  moteur pour ce soir et pour la veille (`AppEngine.hourOffice`, sans texte).
+- `hour-page-parts.ts` : les parties de la page. Un nocturne en est une ; un texte d'un seul tenant (triduum, 2 novembre) se
+  coupe où la base met un titre.
+- `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux blocs à montrer. Aucun caractère du moteur ne se perd.
+- `hour-part-names.ts` : noms français des parties et des leçons, à valider par le propriétaire.
+- Les psaumes d'une partie qui en a plusieurs, et les leçons, sont des étapes (`isStep`) : les flèches s'y arrêtent, comme la
+  feuille des parties les liste (`reading/reading-marks.ts`, `findNeighbourStep`).
+- `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image. Seule l'heure ouverte se
+  compose, jamais les huit d'avance.
+- Longueur des pages en 2026 : Matines, 291 blocs au milieu de l'année, 455 au plus (25 décembre) ; la messe, 303 et 587 (4 avril).
+  Le montage en deux temps de la messe sert donc tel quel.
+- Durée du 25 décembre 2026, composition et page, sous Node 22, poste partagé : 5 à 6 ms pour Matines, 1,5 à 2,2 ms pour
+  chacune des autres (médiane de 15 fois) ; première heure après l'ouverture de la base, environ 50 ms.
+- Complies seules, mesurées sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms
   par jour en 2026, 95e centile de 37 à 77 ms selon le lancement ; le premier jour après l'ouverture, 80 à 200 ms, lecture de
   la base comprise. L'objectif de la spécification (moins de 50 ms) est donc tenu en médiane, pas au premier jour. Pas mesuré
   sous `--jitless`, ni sur un téléphone.

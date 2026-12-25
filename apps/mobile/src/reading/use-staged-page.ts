@@ -14,7 +14,8 @@ type StagedPage = {
 
 /**
  * Montage en deux temps : le début de la page paraît d'abord, le reste suit en arrière-plan. Une messe a
- * environ 300 blocs ; tous d'un coup, ils retarderaient la première image.
+ * environ 300 blocs, Matines autant, et le double aux jours les plus longs ; tous d'un coup, ils retarderaient la
+ * première image.
  * @param startsWhole Page courte, ou place à reprendre : tout se monte d'un coup, sinon la place manquerait.
  */
 export function useStagedPage(startsWhole: boolean): StagedPage {

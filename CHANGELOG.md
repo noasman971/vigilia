@@ -129,11 +129,17 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 ### Phase 5 : office divin (en cours)
 
-- **App : Complies dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du texte,
-  reprise pendant trois heures. Les sept autres heures se voient et se disent pas encore disponibles. « Complies » est aussi
-  dans Aujourd'hui, et se dit « maintenant » le soir. Essayé sur l'émulateur Android seulement.
+- **App : les huit heures dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du
+  texte, reprise pendant trois heures. Complies essayées sur l'émulateur Android ; les sept autres, pas encore vues à l'écran.
+- App : l'onglet s'ouvre à l'heure du moment, d'après l'horloge du téléphone ; Aujourd'hui la nomme aussi. Au bout d'une heure,
+  « Heure suivante : Laudes ». Une simple commodité, à valider.
+- App : à Matines, la feuille des parties range les psaumes et les leçons sous leur nocturne ; les flèches la suivent. Chaque
+  partie a un nom français, à valider, et son étiquette latine quand nos textes en ont une.
+- App : le soir, la tête dit « Premières Vêpres du vendredi 25 décembre » ou « Secondes Vêpres ».
+- App : « Cantique de Siméon » ne paraît plus deux fois ; Benedictus et Magnificat de même.
 - App : passé minuit, les Complies commencées la veille se reprennent ; de minuit à 3 h, l'onglet propose celles d'hier. La
   date est toujours écrite.
+- `@vigilia/text-markup` : l'ouvrage d'où vient une leçon de Matines se lit comme une référence.
 - App : un numéro de verset au milieu d'une ligne ne se colle plus au mot qui le suit.
 - `@vigilia/text-markup` : signes de l'office à l'affichage (`showOfficeSigns`), marque de reprise d'une antienne.
 - Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures

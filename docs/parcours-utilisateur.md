@@ -29,7 +29,9 @@ Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Pri
 | Besoin | Chemin | Gestes |
 |---|---|---|
 | Suivre la messe du jour | Onglet Messe | 1 |
-| Dire Complies | Onglet Office ; ou Aujourd'hui, « Complies » | 1 |
+| Dire l'heure de l'office du moment | Onglet Office ; ou Aujourd'hui, où elle est nommée | 1 |
+| Dire une autre heure du jour | Onglet Office, puis l'heure dans la grille | 2 |
+| Passer à l'heure suivante | Au bout de la page, « Heure suivante : Laudes » | 1 |
 | Dire Complies passé minuit, quand on ne les a pas commencées | Onglet Office, puis « Complies d'hier » sous la date (jusqu'à 3 h) | 2 |
 | Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, ou l'heure de l'office, à la même ligne, si on l'a quittée depuis moins de trois heures | 0 |
 | Savoir la fête, la classe, la couleur, les mémoires | Aujourd'hui | 0 |
@@ -68,22 +70,47 @@ La page explique ce qui change ce jour-là, en français, à sa place. Elle ne l
 ## Office : une heure du jour
 
 L'onglet Office ouvre une heure, pas une liste : le premier mot de la prière est à une touche. Sous le titre, les huit
-heures du jour. **Essayé sur l'émulateur Android** (Expo Go, 25 décembre 2026) ; ni sur un vrai téléphone, ni
-avec un lecteur d'écran. Les phrases entre guillemets sont à valider.
+heures du jour, et toutes s'ouvrent. **Complies : essayées sur l'émulateur Android** (Expo Go, 25 décembre 2026). Les sept
+autres heures n'ont que leurs tests : pas encore vues à l'écran. Rien n'est essayé sur un vrai téléphone, ni avec un
+lecteur d'écran. Les phrases entre guillemets sont à valider.
 
-- **Celles qui s'ouvrent** : Complies seulement, la seule heure que le moteur compose en entier. Les sept autres se voient,
-  plus pâles. Une touche ouvre une feuille : « Les Laudes ne sont pas encore disponibles dans l'app. » Aucune date
-  n'est promise. Une adresse qui demande une de ces heures ouvre Complies.
 - **Ce que dit la tête** : la date, toujours ; le nom de l'heure ; l'office qu'elle dit, avec sa couleur. Son titre est celui
-  qu'Aujourd'hui montre à ce jour. Quand l'heure est déjà du lendemain (24 décembre au soir), la tête l'écrit : « Office du
-  vendredi 25 décembre ».
+  qu'Aujourd'hui montre à ce jour.
+- **Quel office, le soir** : la veille d'une fête ou d'un dimanche, l'heure est déjà du lendemain. La tête l'écrit : à Vêpres,
+  « Premières Vêpres du vendredi 25 décembre » ; à Complies, « Office du vendredi 25 décembre ». Le soir du jour même,
+  « Secondes Vêpres », si cet office a eu ses premières la veille. Une férie, ou une fête qui n'a que ses Vêpres du
+  jour, ne dit rien de plus. Tout vient de l'office que rend le moteur pour les deux soirs.
+- **Le titre des parties** : un nom français de l'app, et dessous l'étiquette latine de nos textes, quand elle existe. Ces noms
+  sont **à valider par le propriétaire** (`apps/mobile/src/screens/office/hour-part-names.ts`).
+- **La feuille des parties** : à Matines, un nocturne par ligne, avec ses psaumes et ses leçons dessous. Les flèches suivent
+  l'ordre de la feuille.
+- **L'heure suivante** : au bout de la page, une touche, « Heure suivante : Laudes ». Le jour reste celui de l'heure lue. Après
+  Complies il n'y en a pas : l'app ne passe jamais seule au lendemain.
 - **Ce que l'heure dit d'elle-même** : une partie omise se dit à sa place (« Pas d'hymne ce jour-là. », « Pas de Gloria
   Patri ici. »), et la feuille des parties la garde, sans y mener. Un texte absent se dit comme à la messe.
-- **« Maintenant »** : de 19 h à minuit, Complies se disent « maintenant », dans Aujourd'hui et dans la grille. C'est une
-  commodité ; elles s'ouvrent à tout moment. À valider.
-- **Reprendre** : une seule place, celle d'aujourd'hui ou de la veille, pendant trois heures. L'office d'un autre jour,
-  seulement consulté, ne la prend pas. L'app rouvre ce qu'on a quitté en dernier : la messe, l'office ou le chapelet.
+- **« Maintenant »** : l'heure du téléphone désigne une heure de l'office. C'est elle qui s'ouvre d'elle-même, qu'Aujourd'hui
+  nomme, et que la grille dit « maintenant ». La table est plus bas.
+- **Reprendre** : une seule place, celle d'aujourd'hui ou de la veille, pendant trois heures. Elle passe devant l'heure du
+  moment. L'office d'un autre jour, seulement consulté, ne la prend pas. L'app rouvre ce qu'on a quitté en dernier : la messe,
+  l'office ou le chapelet.
 - La date ouvre le calendrier, comme à la messe. Le calendrier ne mène encore qu'à la messe d'un jour.
+
+**L'heure du moment**, à l'horloge du téléphone. Une commodité d'affichage, pas une règle liturgique : chaque heure
+s'ouvre à tout moment. **À valider par le propriétaire.**
+
+| De | À | Heure |
+|---|---|---|
+| 0 h | 6 h | Matines |
+| 6 h | 7 h | Laudes |
+| 7 h | 9 h | Prime |
+| 9 h | 12 h | Tierce |
+| 12 h | 15 h | Sexte |
+| 15 h | 17 h | None |
+| 17 h | 19 h | Vêpres |
+| 19 h | minuit | Complies |
+
+Aujourd'hui nomme l'heure du moment, même si une autre attend d'être reprise. Seule exception, de minuit à 3 h : l'heure
+de la veille qu'on n'a pas finie.
 
 **Passé minuit.** Règle : *une heure ouverte garde son jour, et la date est toujours écrite.* Ce n'est pas une règle
 liturgique : l'app ne dit pas jusqu'à quand Complies se disent.
@@ -92,8 +119,9 @@ liturgique : l'app ne dit pas jusqu'à quand Complies se disent.
   heures.
 - Rouverte à 0 h 30, l'app reprend les Complies commencées la veille, à la même ligne. Aujourd'hui, « Complies », y ramène
   aussi.
-- Sans rien à reprendre, l'onglet s'ouvre au jour du téléphone. De minuit à 3 h, une ligne sous la date propose l'autre :
-  « Complies d'hier, mercredi 23 décembre ». Sur un autre jour que celui du téléphone, une ligne ramène à aujourd'hui.
+- Sans rien à reprendre, l'onglet s'ouvre au jour du téléphone, donc à Matines. De minuit à 3 h, une ligne sous la date
+  propose la veille : la même heure, ou, depuis Matines, « Complies d'hier, mercredi 23 décembre ». Sur un autre jour que
+  celui du téléphone, une ligne ramène à aujourd'hui.
 
 Écartés :
 
@@ -152,8 +180,9 @@ avant qu'il soit prêt.
 
 ## Deux visages d'Aujourd'hui
 
-- **Jour ordinaire** : la date et la fête sous la lampe, puis la messe, Complies et le chapelet, et demain.
-- **Dimanche ou fête** : la page de titre du missel, avec les premiers mots de l'introït ; Complies et le chapelet au-dessous.
+- **Jour ordinaire** : la date et la fête sous la lampe, puis la messe, l'heure de l'office du moment et le chapelet, et demain.
+- **Dimanche ou fête** : la page de titre du missel, avec les premiers mots de l'introït ; l'heure du moment et le chapelet
+  au-dessous.
 
 ## États
 
@@ -171,7 +200,6 @@ avant qu'il soit prêt.
 | Texte absent | « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » |
 | Erreur du calcul | « Nous n'avons pas pu préparer cette messe. », avec un détail technique à copier, sans donnée de prière |
 | Année hors de 2020-2050 | « Non vérifié pour cette année. » |
-| Heure de l'office pas encore disponible | « Les Laudes ne sont pas encore disponibles dans l'app. », dans une feuille ; sous la grille : « Les autres heures ne sont pas encore disponibles. » |
 | Heure qui ne se prépare pas | La date et le nom de l'heure, puis « Nous n'avons pas pu préparer cette heure. », avec un détail technique à copier, sans donnée de prière |
 | Lien vers une adresse inconnue | Aujourd'hui |
 | Mode avion | Rien : c'est le cas normal |

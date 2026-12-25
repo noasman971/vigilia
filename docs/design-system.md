@@ -69,22 +69,27 @@ thème et chaque couleur.
 
 ## Office
 
-Réalisé d'après la maquette acceptée ; essayé sur l'émulateur Android seulement (25 décembre 2026). Page de lecture, fil, lampe et feuilles sont ceux de la
+Réalisé d'après la maquette acceptée ; Complies essayées sur l'émulateur Android seulement (25 décembre 2026), les sept autres
+heures pas encore vues à l'écran. Page de lecture, fil, lampe et feuilles sont ceux de la
 messe : rien n'est redessiné.
 
 - **Tête** : la date (elle ouvre le calendrier), le nom de l'heure en grand titre, l'office en latin, sa couleur, entre
-  deux filets doubles.
+  deux filets doubles. Le soir, une ligne sous l'office : « Premières Vêpres du vendredi 25 décembre », « Secondes Vêpres ».
 - **Heures du jour** : quatre par ligne, comme la maquette ; deux, puis une, quand le nom le plus large n'y tient plus. La
   largeur est calculée dans la police (`src/screens/office/hour-sizes.ts`). Noms en `small`, et non en `ui` : à cette
-  taille, « Complies » dépassait sa case sur les téléphones courants. L'heure montrée est en gras ; une heure pas encore
-  disponible, à l'encre secondaire, **et** dite par une phrase sous la grille et au lecteur d'écran.
+  taille, « Complies » dépassait sa case sur les téléphones courants. L'heure montrée est en gras.
 - **« maintenant »** : un mot en italique sous le nom, jamais une couleur seule.
 - **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
   « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
-- **Cantique de l'Évangile** : son nom français (« Cantique de Siméon »), et dessous, en italique, le titre latin de nos textes.
-  Un autre cantique garde son seul titre latin : l'app n'a pas de nom français pour lui.
-- **Flèches** : de partie en partie, et de psaume en psaume, dans l'ordre de la feuille des parties.
-- **Aujourd'hui** : « Complies » et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
+- **Cantique de l'Évangile** : la partie porte son nom français (« Cantique de Siméon ») et son étiquette latine ; le cantique,
+  après l'antienne, son seul titre latin. Le même nom français ne paraît pas deux fois. Un autre cantique garde aussi son
+  seul titre latin : l'app n'a pas de nom français pour lui.
+- **Matines** : chaque nocturne est une partie ; ses psaumes et ses leçons sont des étapes, un cran plus bas dans la feuille des
+  parties. Une leçon porte « Leçon 4 », l'étiquette latine dessous ; sa référence biblique ou l'ouvrage d'où elle vient, en
+  petit, comme la référence d'une lecture de la messe.
+- **Flèches** : de partie en partie, puis d'étape en étape (psaume, leçon), dans l'ordre de la feuille des parties.
+- **Fin de page** : « Heure suivante : Laudes », le bouton courant de l'app, centré.
+- **Aujourd'hui** : l'heure du moment et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
 
 ## Prières et chapelet
 
