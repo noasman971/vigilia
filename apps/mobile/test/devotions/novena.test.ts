@@ -1,0 +1,103 @@
+// Neuvaine : le jour se déduit de la date ; rien ne se perd au changement d'année, rien ne reste à la fin.
+import { describe, expect, test } from 'vitest';
+import {
+  computeNovenaStart,
+  findLastDay,
+  findNovenaDay,
+  listFirstDays,
+  moveNovenaToDay,
+  NOVENA_END,
+  type Novena,
+} from '../../src/devotions/novena.ts';
+import { readNovenas, saveNovenas, takeCurrentNovenas } from '../../src/devotions/stored-novenas.ts';
+import { addDays } from '../../src/liturgy/day-view.ts';
+import { createMemoryStore } from '../preferences/memory-store.ts';
+
+const KEY = 'novenas.v1';
+const NOVENA: Novena = {
+  id: 'n1',
+  feast: { file: 'Sancti/12-08', date: '2026-12-08' },
+  firstDay: '2026-11-29',
+  prayers: ['salve-regina', 'ave'],
+};
+
+describe('dates', () => {
+  test('pour le 8 décembre 2026 : du 29 novembre au 7 décembre, la veille', () => {
+    const firstDay = computeNovenaStart('2026-12-08', NOVENA_END);
+    expect([firstDay, findLastDay(firstDay)]).toEqual(['2026-11-29', '2026-12-07']);
+    expect(findLastDay(computeNovenaStart('2026-12-08', 'feast'))).toBe('2026-12-08');
+  });
+
+  test('passe d’une année à l’autre', () => {
+    const firstDay = computeNovenaStart('2027-01-06', NOVENA_END);
+    expect(firstDay).toBe('2026-12-28');
+    expect(findNovenaDay({ firstDay }, '2027-01-01')).toEqual({ kind: 'day', day: 5 });
+  });
+
+  test('neuf jours, un avant et un après', () => {
+    const days = Array.from({ length: 11 }, (_, index) => addDays('2026-11-28', index));
+    const kinds = days.map((today) => findNovenaDay(NOVENA, today));
+    expect(kinds[0]).toEqual({ kind: 'notBegun' });
+    expect(kinds.slice(1, 10)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((day) => ({ kind: 'day', day })));
+    expect(kinds[10]).toEqual({ kind: 'finished' });
+  });
+
+  test('« Changer de jour » : aujourd’hui devient ce jour, les autres suivent', () => {
+    const moved = moveNovenaToDay(NOVENA, 2, '2026-12-03');
+    expect(moved).toEqual({ ...NOVENA, firstDay: '2026-12-02' });
+    expect(findNovenaDay(moved, '2026-12-03')).toEqual({ kind: 'day', day: 2 });
+  });
+
+  test('premiers jours au choix : la veille ou la fête pour dernier jour, et aujourd’hui si elle est proche', () => {
+    expect(listFirstDays('2027-02-02', '2026-12-23')).toEqual(['2027-01-24', '2027-01-25']);
+    const near = listFirstDays('2026-12-27', '2026-12-23');
+    expect([near[0], near.at(-1), near.length]).toEqual(['2026-12-18', '2026-12-23', 6]);
+    const free = listFirstDays(null, '2026-12-28');
+    expect([free[0], free.at(-1), free.length]).toEqual(['2026-12-28', '2027-01-05', 9]);
+  });
+});
+
+describe('neuvaines gardées', () => {
+  test('se relisent telles quelles, sans dire quel jour a été prié', () => {
+    const { store, values } = createMemoryStore();
+    saveNovenas(store, [NOVENA]);
+    expect(takeCurrentNovenas(store, '2026-12-01')).toEqual([NOVENA]);
+    expect(Object.keys(JSON.parse(values.get(KEY) ?? '[]')[0])).toEqual([
+      ...['id', 'feast', 'firstDay', 'prayers'],
+    ]);
+  });
+
+  test('le neuvième jour elle est là ; le lendemain elle s’efface, et rien n’en reste', () => {
+    const { store, values } = createMemoryStore({ [KEY]: JSON.stringify([NOVENA]) });
+    expect(takeCurrentNovenas(store, '2026-12-07')).toHaveLength(1);
+    expect(takeCurrentNovenas(store, '2026-12-08')).toEqual([]);
+    expect(values.has(KEY)).toBe(false);
+  });
+
+  test('une neuvaine finie n’emporte pas les autres', () => {
+    const other = { ...NOVENA, id: 'n2', feast: null, firstDay: '2026-12-08' };
+    const { store, values } = createMemoryStore({ [KEY]: JSON.stringify([NOVENA, other]) });
+    expect(takeCurrentNovenas(store, '2026-12-08')).toEqual([other]);
+    expect(JSON.parse(values.get(KEY) ?? '')).toEqual([other]);
+  });
+
+  test('un enregistrement abîmé se laisse de côté, les autres restent ; trois au plus', () => {
+    const broken = [
+      { ...NOVENA, id: '../n' },
+      { ...NOVENA, id: 'n3', firstDay: '2026-02-30' },
+      { ...NOVENA, id: 'n4', firstDay: '4099-12-31' },
+      { ...NOVENA, id: 'n5', feast: { file: 'Sancti/12-08' } },
+      'neuvaine',
+    ];
+    expect(readNovenas([...broken, NOVENA, NOVENA])).toEqual({ kept: [NOVENA], leftAside: 6 });
+    const four = ['a', 'b', 'c', 'd'].map((id) => ({ ...NOVENA, id }));
+    expect(readNovenas(four)).toEqual({ kept: four.slice(0, 3), leftAside: 1 });
+    expect(readNovenas(null)).toEqual({ kept: [], leftAside: 0 });
+  });
+
+  test('une prière que cette version n’a pas s’oublie, la neuvaine reste', () => {
+    const stored = { ...NOVENA, prayers: ['ave', 'priere-future', 4, 'ave'] };
+    expect(readNovenas([stored]).kept).toEqual([{ ...NOVENA, prayers: ['ave'] }]);
+    expect(readNovenas([{ ...NOVENA, prayers: 'ave' }]).kept).toEqual([{ ...NOVENA, prayers: [] }]);
+  });
+});

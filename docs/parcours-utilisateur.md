@@ -134,7 +134,8 @@ avant qu'il soit prêt.
 
 ## Dévotions et rappels (phase 6, en cours)
 
-Codé : la liste des prières, la page d'une prière, le chapelet sans vibration, l'écran de l'Angélus et du *Regina cæli*. Le reste est décidé, pas encore codé.
+Codé : la liste des prières, la page d'une prière, le chapelet sans vibration, l'écran de l'Angélus et du *Regina cæli*,
+les neuvaines sans rappel. Le reste est décidé, pas encore codé.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
 maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
@@ -149,7 +150,7 @@ sont à valider.
 | Dire une prière | Onglet Prières, puis son nom | 2 |
 | Dire l'Angélus ou le *Regina cæli* | Onglet Prières, puis son nom ; l'app montre celui du jour, l'autre est à une touche | 2 |
 | Ouvrir la prière d'un rappel | Toucher le rappel | 1 |
-| Commencer une neuvaine | Prières, « Neuvaine », la fête, « Commencer » | 4 |
+| Commencer une neuvaine | Prières, « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 4 |
 | Dire la prière de la neuvaine en cours | Onglet Prières, première ligne | 2 |
 | Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
 | Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis la feuille de partage du téléphone |
@@ -176,7 +177,9 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 **Neuvaine**
 - L'app dit quel jour on est, d'après la date. Elle ne demande pas si l'on a prié et ne dit jamais qu'un jour manque.
 - Fête à moins de neuf jours : la neuvaine s'ouvre à son jour du moment.
-- « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface.
+- « Changer de jour » reprend où l'on veut. Le neuvième jour passé, la neuvaine s'efface à l'ouverture suivante, sans un mot.
+- La base n'a aucun texte de neuvaine : la personne choisit ses prières, ou aucune si elle prie avec son livre.
+- Trois neuvaines au plus. La quatrième demande d'en arrêter une.
 
 **Rappels**
 - Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel.

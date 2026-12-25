@@ -13,6 +13,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
 | Chapelet | Cinq dizaines, grain par grain : toucher la page avance, glisser recule. La prière en latin, montrée ou masquée ; la place reprise pendant trois heures. Rien ne compte les chapelets |
 | Angélus et *Regina cæli* | Celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : l'écran le dit |
+| Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
 | Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
 
 ## Ce qu'elle ne fait pas encore
@@ -87,7 +88,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
-| `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée ([devotions.md](../../docs/devotions.md)) |
+| `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |

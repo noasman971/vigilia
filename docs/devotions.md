@@ -7,6 +7,7 @@ le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-ra
 État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
 (`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2). Le chapelet se dit
 (lot D4), avec ce que la section 2 atteste. L'écran Angélus dit que son texte manque, et donne le *Regina cæli* (lot D6).
+Les neuvaines suivent la section 8, sans rappel (lot D7).
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
@@ -253,6 +254,9 @@ question 20.
   de Vêpres, il renvoie au commun (« ex C11 »). Les textes se demandent donc au moteur, jamais à un fichier seul.
 - **Compte** : neuf jours de suite. Le neuvième est la veille de la fête, en attendant la réponse (question 8). Pour une
   fête le 8 décembre : du 29 novembre au 7 décembre.
+- **Choix de la fête** : l'app propose les fêtes à venir de 1ʳᵉ et de 2ᵉ classe, sans les féries, les vigiles, les jours dans
+  une octave ni les dimanches de 2ᵉ classe. Un choix de liste, pas une règle : tout autre jour à venir se choisit dans le
+  calendrier. Une neuvaine peut n'avoir aucune fête.
 - **Date de la fête** : celle où elle est vraiment célébrée cette année-là, transfert compris. Le moteur la donne ; le
   premier jour se change toujours à la main.
 - **Ce qu'on prie** : une ou plusieurs prières de ce document, choisies par la personne. Verset et oraison de la fête :

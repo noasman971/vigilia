@@ -1,8 +1,10 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { findNovenaDay } from '../../devotions/novena';
 import type { Prayer } from '../../devotions/prayer-catalogue';
 import type { ScreenShape } from '../../layout/screen-shape';
 import { StillThread } from '../../light/still-thread';
+import { useToday } from '../../liturgy/use-today';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { useBottomSpace } from '../../navigation/use-bottom-space';
 import { useSettings } from '../../preferences/settings-context';
@@ -12,7 +14,9 @@ import { AppText } from '../../ui/app-text';
 import { useBlockShape } from '../../ui/block';
 import { BelowStatusBar, Screen, ScreenTitle, useThreadMargins } from '../../ui/screen';
 import { Touchable } from '../../ui/touchable';
+import { describeNovenaProgress, NOVENA_TEXTS } from './novena-words';
 import { DEVOTION_LINKS, listPrayerSections, type DevotionLink } from './prayer-list';
+import { useFeastTitles, useNovenas } from './use-novenas';
 
 /** Hauteur du bloc principal, comme sur Aujourd'hui : un cinquième de l'écran, sous le pouce. */
 const MAIN_ACTION = { share: 0.21, atLeast: 132, onSmallScreen: 104, onTablet: 176 } as const;
@@ -37,11 +41,7 @@ export function PrayersScreen() {
       <BelowStatusBar>
         <ScrollView contentContainerStyle={{ paddingBottom: tabSpace + SPACE[6] }}>
           <ScreenTitle>Prières</ScreenTitle>
-          <View style={styles.devotions}>
-            {DEVOTION_LINKS.map((link, index) => (
-              <DevotionBlock key={link.address} link={link} isMain={index === 0} />
-            ))}
-          </View>
+          <Devotions />
           {listPrayerSections().map(({ group, title, prayers }) => (
             <PrayerGroupList key={group} title={title} prayers={prayers} />
           ))}
@@ -51,29 +51,75 @@ export function PrayersScreen() {
   );
 }
 
+/** Neuvaines en cours, puis ce qui a son écran. Une neuvaine vient d'abord : elle se dit chaque jour. */
+function Devotions() {
+  const router = useRouter();
+  const today = useToday();
+  const { novenas } = useNovenas();
+  const readTitle = useFeastTitles();
+  return (
+    <View style={styles.devotions}>
+      {novenas.map(({ id, feast, firstDay }, index) => {
+        const title = readTitle(feast);
+        const progress = describeNovenaProgress(findNovenaDay({ firstDay }, today), firstDay, today);
+        return (
+          <DevotionBlock
+            key={id}
+            title={title ?? NOVENA_TEXTS.title}
+            language={title === null ? 'fr' : 'la'}
+            detail={title === null ? progress : `${NOVENA_TEXTS.title} · ${progress}`}
+            isMain={false}
+            isFirst={index === 0}
+            onPress={() => router.navigate({ pathname: '/neuvaine/[id]', params: { id } })}
+          />
+        );
+      })}
+      {DEVOTION_LINKS.map(({ title, detail, address }, index) => (
+        <DevotionBlock
+          key={address}
+          title={title}
+          detail={detail}
+          isMain={index === 0}
+          isFirst={index === 0 && novenas.length === 0}
+          onPress={() => router.navigate(address)}
+        />
+      ))}
+    </View>
+  );
+}
+
+type DevotionBlockProps = Pick<DevotionLink, 'title' | 'detail'> & {
+  readonly language?: 'fr' | 'la';
+  /** Grand bloc éclairé, sous le pouce. */
+  readonly isMain: boolean;
+  readonly isFirst: boolean;
+  readonly onPress: () => void;
+};
+
 /** Bloc d'une dévotion. Un seul grand coin rond pour tout le groupe : celui du premier bloc. */
-function DevotionBlock({ link, isMain }: { readonly link: DevotionLink; readonly isMain: boolean }) {
+function DevotionBlock({ title, language = 'fr', detail, isMain, isFirst, onPress }: DevotionBlockProps) {
   const { shape, margins } = useAppTheme();
   const { settings } = useSettings();
-  const router = useRouter();
   const blockShape = useBlockShape(isMain ? 'blockLit' : 'block');
   const smallCorner =
     settings.hand === 'left' ? { borderTopRightRadius: RADIUS.small } : { borderTopLeftRadius: RADIUS.small };
   const minHeight = isMain ? selectActionHeight(shape) : OTHER_ACTION_HEIGHT;
   return (
     <Touchable
-      onPress={() => router.navigate(link.address)}
+      onPress={onPress}
       style={[
         blockShape,
-        !isMain && smallCorner,
+        !isFirst && smallCorner,
         styles.devotion,
         { minHeight, paddingHorizontal: margins.margin },
       ]}
     >
-      <AppText type={isMain ? 'part' : 'block'}>{link.title}</AppText>
-      {link.detail !== null && (
+      <AppText type={isMain ? 'part' : 'block'} language={language}>
+        {title}
+      </AppText>
+      {detail !== null && (
         <AppText type="small" tone="inkSoft">
-          {link.detail}
+          {detail}
         </AppText>
       )}
     </Touchable>
