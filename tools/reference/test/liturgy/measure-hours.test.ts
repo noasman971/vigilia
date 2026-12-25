@@ -25,6 +25,7 @@ const part = (isAssembled: boolean, ...items: HourItem[]): HourPart => ({
   omission: null,
   isAssembled,
 });
+const OFFICE = { kind: 'day', commemorations: [] } as const;
 const ABSENCE: HourItem = { kind: 'absence', file: 'Sancti/Fictum', section: 'Hymnus' };
 
 /** Horloge qui n'avance que si on le lui demande. */
@@ -43,7 +44,7 @@ function createFakeEngine(clock: ReturnType<typeof createManualClock>, counters:
       counters.sqlQueries += 1;
       counters.sqlMilliseconds += 0.5;
       computed.push(`${date.day} ${hour}`);
-      return { parts: [part(hour !== 'lauds')] };
+      return { office: OFFICE, parts: [part(hour !== 'lauds')] };
     },
   };
   return { engine, computed };
@@ -53,11 +54,19 @@ const HOUR_MILLISECONDS = Object.fromEntries(OFFICE_HOURS.map((hour, index) => [
 const WITHOUT_LAUDS = OFFICE_HOURS.filter((hour) => hour !== 'lauds');
 
 describe('isWholeHour', () => {
+  const isWhole = (...parts: HourPart[]) => isWholeHour({ office: OFFICE, parts });
+
   it('entière : au moins une partie, toutes composées, aucun texte absent', () => {
-    expect(isWholeHour({ parts: [part(true), part(true)] })).toBe(true);
-    expect(isWholeHour({ parts: [part(true), part(false)] })).toBe(false);
-    expect(isWholeHour({ parts: [part(true), part(true, ABSENCE)] })).toBe(false);
-    expect(isWholeHour({ parts: [] })).toBe(false);
+    expect(isWhole(part(true), part(true))).toBe(true);
+    expect(isWhole(part(true), part(false))).toBe(false);
+    expect(isWhole(part(true), part(true, ABSENCE))).toBe(false);
+    expect(isWhole()).toBe(false);
+  });
+
+  it('mémoires pas encore calculées : pas entière ; le Petit Office n’en a jamais', () => {
+    const parts = [part(true)];
+    expect(isWholeHour({ office: { kind: 'day', commemorations: null }, parts })).toBe(false);
+    expect(isWholeHour({ office: { kind: 'little-office' }, parts })).toBe(true);
   });
 });
 

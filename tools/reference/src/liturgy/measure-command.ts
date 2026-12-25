@@ -260,7 +260,7 @@ function describeHour(hour: (typeof OFFICE_HOURS)[number], { hours, days }: Hour
   const state =
     wholeDays === days
       ? 'entière chaque jour'
-      : `ENTIÈRE ${formatCount(wholeDays)} JOURS SUR ${formatCount(days)}`;
+      : `ENTIÈRE : ${formatCount(wholeDays)} SUR ${formatCount(days)} JOURS`;
   return `  ${hour} : ${formatDurations(milliseconds)} (${state}) ;`;
 }
 
@@ -268,7 +268,8 @@ function describeHour(hour: (typeof OFFICE_HOURS)[number], { hours, days }: Hour
 function describeWholeness({ hours, days }: HoursSeriesSummary): string {
   const partial = OFFICE_HOURS.filter((hour) => hours[hour].wholeDays < days);
   if (partial.length === 0) return '  les huit heures sont entières chaque jour ;';
-  return `  TOTAL PARTIEL : le moteur ne compose pas encore en entier ${partial.join(', ')} ; le jour complet sera plus long ;`;
+  const names = partial.join(', ');
+  return `  TOTAL PARTIEL : heures que le moteur ne compose pas encore en entier chaque jour : ${names} ; le jour complet sera plus long ;`;
 }
 
 /**

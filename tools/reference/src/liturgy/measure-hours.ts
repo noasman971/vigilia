@@ -8,8 +8,15 @@
  *
  * Horloge, base et tas injectés, comme dans `measure-engine.ts`. Aucun texte n'entre dans le résultat.
  */
-import { formatCivilDate, OFFICE_HOURS, type CivilDate, type ComposedHour } from '@vigilia/liturgy-engine';
-import type { OfficeHour } from '@vigilia/liturgy-engine';
+import {
+  formatCivilDate,
+  OFFICE_HOURS,
+  type CivilDate,
+  type ComposedHour,
+  type HourOffice,
+  type LittleOffice,
+  type OfficeHour,
+} from '@vigilia/liturgy-engine';
 import {
   createReadingCounters,
   selectSlowestDays,
@@ -20,9 +27,14 @@ import {
   type Summary,
 } from './measure-engine.ts';
 
+/** Ce que la mesure lit d'une heure composée : ses parties, et si ses mémoires sont calculées. */
+export type MeasuredHour = Pick<ComposedHour, 'parts'> & {
+  readonly office: Pick<HourOffice, 'kind' | 'commemorations'> | Pick<LittleOffice, 'kind'>;
+};
+
 /** Moteur qui calcule une heure. */
 export type MeasuredHoursEngine = {
-  readonly computeHour: (date: CivilDate, hour: OfficeHour) => Pick<ComposedHour, 'parts'>;
+  readonly computeHour: (date: CivilDate, hour: OfficeHour) => MeasuredHour;
 };
 
 /** Mesure des huit heures d'un jour. */
@@ -80,10 +92,11 @@ function mapHours<Value>(compute: (hour: OfficeHour) => Value): Record<OfficeHou
 }
 
 /**
- * Vrai si l'heure est entière : chaque partie composée, aucun texte absent de la base.
+ * Vrai si l'heure est entière : chaque partie composée, mémoires calculées, aucun texte absent de la base.
  * @param hour Heure composée.
  */
-export function isWholeHour({ parts }: Pick<ComposedHour, 'parts'>): boolean {
+export function isWholeHour({ office, parts }: MeasuredHour): boolean {
+  if (office.kind === 'day' && office.commemorations === null) return false;
   const hasAbsence = parts.some(({ blocks }) =>
     blocks.some(({ items }) => items.some(({ kind }) => kind === 'absence')),
   );
@@ -133,7 +146,7 @@ export function summarizeHoursSeries(measurements: readonly HoursDayMeasurement[
   return {
     days: measurements.length,
     totalMilliseconds: summarize((day) => day.totalMilliseconds),
-    textLookups: summarize((day) => day.sqlQueries),
+    textLookups: summarize((day) => day.textLookups),
     sqlQueries: summarize((day) => day.sqlQueries),
     sqlMilliseconds: summarize((day) => day.sqlMilliseconds),
     slowestDays: selectSlowestDays(measurements),

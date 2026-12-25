@@ -1,8 +1,9 @@
 /**
  * Processus mesuré (`measure-liturgy.ts` le lance, une fois par mode de Node) : ouvre la base, mesure le
- * moteur (jour et messe, ou les huit heures) sous les réglages par défaut (politique `current`), écrit le résultat en JSON sur la sortie
- * standard, avec ce qui montre son mode (`hasWebAssembly`, que contrôle `readWorkerMeasurement`). Il ne
- * charge que le moteur et le lecteur, comme l'app. En échec : le message sur la sortie d'erreur, code 1.
+ * moteur (jour et messe, ou les huit heures) sous les réglages par défaut (politique `current`), écrit le
+ * résultat en JSON sur la sortie standard, avec ce qui montre son mode (`hasWebAssembly`, que contrôle
+ * `readWorkerMeasurement`). Il ne charge que le moteur et le lecteur, comme l'app. En échec : le message
+ * sur la sortie d'erreur, code 1.
  *
  * Arguments : base, première année, dernière année, ce qui est mesuré (`day` ou `hours`).
  */

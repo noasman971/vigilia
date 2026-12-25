@@ -4,10 +4,12 @@
 //
 // npm run liturgie:mesurer                             → 2020-2050, base publique
 // npm run liturgie:mesurer -- --from 2026 --to 2026    → une plage plus courte
-// npm run liturgie:mesurer -- --hours --from 2026 --to 2026 → les huit heures de chaque jour (ADR 0010, lot L17)
+// npm run liturgie:mesurer -- --hours --from 2026 --to 2026
+//                                                      → les huit heures de chaque jour (ADR 0010, lot L17)
 //
 // Rapport : performance.json (performance-hours.json avec --hours) dans --output (par défaut
-// .cache/reference/liturgy, ignoré par Git), sans texte. La charge du processeur est écrite à côté des durées. Rapport seulement : aucun temps ne fait échouer. Codes de sortie (src/liturgy/measure-command.ts) :
+// .cache/reference/liturgy, ignoré par Git), sans texte. La charge du processeur est écrite à côté des durées.
+// Rapport seulement : aucun temps ne fait échouer. Codes de sortie (src/liturgy/measure-command.ts) :
 // 0 mesure faite ; 2 mesure impossible (option, base, calcul, mode de Node non appliqué).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
