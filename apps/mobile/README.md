@@ -22,7 +22,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
 | Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
-| Rappels | 6 | Rien ne les annonce |
+| Rappels | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.

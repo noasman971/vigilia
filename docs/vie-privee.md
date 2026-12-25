@@ -46,7 +46,8 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 | Rappels | Prière, heure, heures silencieuses, libellé | Si le rappel a été touché | À la main |
 
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
-la vide, avec la copie temporaire d'une sauvegarde. Au lot D9, elle ôtera aussi les rappels confiés au téléphone.
+la vide, avec la copie temporaire d'une sauvegarde. Désinstaller l'app l'ôte aussi. Au lot D9, « Effacer mes données » ôtera
+aussi les rappels confiés au téléphone.
 
 **Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
@@ -58,12 +59,12 @@ texte d'une prière ; pas de pastille.
 - Il n'est **pas chiffré**. L'app le dit avant de le créer. L'envoyer dans un nuage ou par courriel, c'est le confier à ce
   service.
 - L'app garde une copie du fichier dans son cache, le temps que l'app choisie le lise. Elle l'ôte à son ouverture suivante, à
-  la sauvegarde suivante, et par « Effacer mes données ». Un fichier déjà envoyé ailleurs, elle ne peut pas l'effacer : elle le
-  dit.
+  la sauvegarde suivante, et par « Effacer mes données ». Si la création échoue, elle l'ôte aussitôt. Un fichier déjà envoyé
+  ailleurs, elle ne peut pas l'effacer : elle le dit.
 - Restaurer remplace les données, après confirmation. Un fichier refusé ne change rien.
 - L'app ne lit que le fichier que la personne choisit. iOS en fait une copie pour l'app : elle s'efface après lecture. Android
-  laisse à l'app le droit de relire ce fichier-là : elle ne s'en sert pas (vérifié dans le code, **pas essayé sur un
-  téléphone**).
+  laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des
+  deux (vérifié dans le code, **pas essayé sur un téléphone**).
 
 **Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
 `RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins
@@ -90,16 +91,15 @@ modèle), avant que la variable soit posée. Cela concerne la machine de dévelo
 
 ## Prévu
 
-Rien de ce tableau n'existe encore. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
+Rien de ce tableau n'existe encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
+des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
-| Neuvaines, place dans le chapelet | Base des préférences, avec les réglages | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 6 |
-| Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Les mêmes | Réglages, ou désinstallation | 8 |
+| Notes, surlignages | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
 | Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
 | Carnet de confession | Base chiffrée séparée (SQLCipher), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
 | Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
-| Sauvegarde | Fichier local exporté par l'utilisateur | Pas chiffrée, et l'app le dit ; sans le carnet de confession par défaut | Fichier supprimé par l'utilisateur | 6 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 
 **À vérifier** dans leur phase : exclusion réelle des sauvegardes cloud sur Android et iOS, masquage dans
