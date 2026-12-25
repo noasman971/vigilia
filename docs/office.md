@@ -5,11 +5,12 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L5, L8 et L9) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
-(section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5),
-assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9). **Complies se composent en entier**, pour un
-office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
-qu'il a vérifié.
+État au 25 décembre 2026 (lots L0 à L6, L8 et L9) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+(section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
+de chaque heure (section 3, lot L6), assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9).
+**Complies se composent en entier**, de la date à l'heure (`computeHour`). Les mémoires de Laudes et de Vêpres viennent
+avec le lot L7, comme la preuve de la semaine et de la couleur, que le moteur rend déjà sans clé active. Chaque lot relit
+sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
 

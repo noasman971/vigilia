@@ -384,7 +384,7 @@ Fichiers que plusieurs lots complètent :
 |---|---|
 | `rule-catalogue-office-….ts` | tableau de 3.5 : un seul lot à la fois |
 | `src/office/office-types.ts` | L3, puis L6 et L8, chacun pour son type (`OfficeRule` ; `HourOffice` ; `HourContext`, `ComposedHour`). Un autre lot **demande** : un type partagé se change seul, dans un commit à part, fusionné avant les lots en cours |
-| `docs/office.md` | chaque lot, dans la section de ses règles seulement (L6, L7 : 3 ; L9 : 4.1, 6.3 ; L10 : 4.2, 6.2, 7 ; L11 : 8 ; L12, L13 : 5 ; L14 : 9 ; L15 : 10 ; L3 : 11 ; L16 : 12). Sections 1, 2, 13 et 14 : à la fusion |
+| `docs/office.md` | chaque lot, dans la section de ses règles seulement (L6, L7 : 3 ; L9 : 4.1, 6.3 ; L10 : 4.2, 6.2, 7 ; L11 : 8 ; L12, L13 : 5 ; L14 : 9 ; L15 : 10 ; L3 : 11 ; L16 : 12). Sections 1, 2, 13 et 14, et l'état en tête : à la fusion. `office-documents-files.test.ts` exige que cet état suive 5.1, et la section 7 les clés actives |
 | `docs/fidelite.md` | une ligne par règle propre à DO, avec la règle ; le nombre total se recompte à la fusion (`do-only-rules-files.test.ts`) |
 | `tools/reference/hours-expected-counts.json` | chaque lot n'ajoute à `comparedKeys` que ses clés (section 6). Les nombres ne se fusionnent **jamais** à la main : après la fusion, relancer `--update-expected-counts` et relire le diff |
 | `tools/reference/src/liturgy/hours-engine-side.ts` | créé par L6, le premier à activer une clé ; ensuite une fonction de lecture par lot |
@@ -458,7 +458,8 @@ Pour le répartiteur (L8) :
 - Trois parties viennent de `specials`, pas du gabarit : prélude, litanies, conclusion propre. L'oracle des heures les
   donne à part (`prelude`, `litany`, `ownConclusion`) et compte toute ligne qu'aucune clé ne lit.
 
-Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues, **inactives**.
+Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues. `script` et
+`text` actives à Complies (réunion de L6, L8 et L9), inactives ailleurs ; `preces` inactive.
 
 Deux points d'affichage nés des gabarits, au propriétaire : fin de Matines (section 10, point 10 ; la règle est claire,
 n. 179a, 246 et rubrique de DO) ; examen ou « Pater » à Complies (section 10, point 17).
