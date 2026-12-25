@@ -538,8 +538,11 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   ne met pas : seul écart, compté « aux lignes vides près ».
 - Preuve (lot L9) : hymne, psaumes et antiennes, capitule, répons et verset de Tierce, Sexte, None et Complies, hymne et
   psaumes de Prime, leçon, cantique et antienne de la Vierge à Complies, égaux à DO sur 2026 (1 825 heures) et de
-  janvier 2020 à octobre 2023 (7 000 heures) : 0 écart, office de l'heure pris dans l'oracle. `npm run test:oracle` le
+  janvier 2020 à mars 2032 (22 370 heures) : 0 écart, office de l'heure pris dans l'oracle. `npm run test:oracle` le
   refait sur les jours à part (`office-minor-hours.test.ts`).
+- Complies entières, assemblées par `composeHour` (lot L8) : lignes et texte affiché égaux à DO chaque jour de 2026 et sur
+  157 mois de 2020 à février 2033 (4 777 jours), mesuré le 25 décembre 2026 dans une copie jetable des deux pistes
+  réunies ; à refaire après la fusion, avec l'office calculé par le moteur (lot L6).
 
 ### 6.4 Omissions
 

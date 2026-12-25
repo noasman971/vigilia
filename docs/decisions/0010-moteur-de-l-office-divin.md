@@ -279,7 +279,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies. Fait : une fonction par
   partie (`selectMinorHourPsalmody`, `readMinorHourHymn`, `readMinorHourChapter`, `readMinorHourResponsory`,
   `readCompline…`, `selectComplineCanticle`, `readMarianAntiphon`), contexte `MinorHourContext`, une part de
-  `HourContext`. Prouvé partie par partie, l'office pris dans l'oracle ; l'heure entière attend L6 et L8.
+  `HourContext`. Prouvé partie par partie, et Complies entières avec l'assembleur de L8, l'office pris dans l'oracle ;
+  reste à le refaire avec l'office que calcule L6.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre
