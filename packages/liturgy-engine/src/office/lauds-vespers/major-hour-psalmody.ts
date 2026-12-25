@@ -14,11 +14,12 @@
  * « Psalmi Feria », qu'aucune [Rule] de l'office romain n'a.
  */
 import { readTableLine } from '../minor-hours/psalm-table.ts';
+import type { FileId } from '@vigilia/content-schema';
 import type { HourAbsence, PsalmAntiphon, PsalmAssignment } from '../office-types.ts';
 import { parsePsalmList } from '../psalms/psalm-reference.ts';
 import { completeAntiphon } from '../texts/alleluia-endings.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
-import { readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
+import { isCommonOfSaints, readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
 import {
   findMajorHourAntiphons,
   hasSingleAlleluia,
@@ -45,8 +46,8 @@ function hasSundayPsalms({ rules }: MajorHourContext, antiphons: MajorHourAntiph
   return antiphons.lines[0]?.psalms === null;
 }
 
-/** Psaume que la règle met à la fin des Vêpres, avec la [Rule] qui le dit. */
-type FifthPsalm = { readonly number: number; readonly isFromCommon: boolean };
+/** Psaume que la règle met à la fin des Vêpres, et le commun dont la [Rule] le dit ; `null` : celle de l'office. */
+type FifthPsalm = { readonly number: number; readonly commonFile: FileId | null };
 
 /** Part des psaumes que l'office, ou son commun, écrit avec ses antiennes. */
 type OwnPsalmShare = 'all' | 'some' | 'none';
@@ -89,7 +90,7 @@ function nameTableSection({ office }: MajorHourContext, hour: MajorHour, isSunda
  * ne compte que si les antiennes viennent de lui ; « no Psalm5 » se lit dans celle de l'office seule.
  */
 function findFifthPsalm(
-  { office, rules }: MajorHourContext,
+  { office, rules, texts }: MajorHourContext,
   hour: MajorHour,
   antiphons: MajorHourAntiphons | null,
 ): FifthPsalm | null {
@@ -98,17 +99,26 @@ function findFifthPsalm(
   const common = antiphons.origin === 'common' ? rules.commune?.fifthVespersPsalm : undefined;
   const readNumber = (key: 'psalm' | 'secondVespersPsalm'): FifthPsalm | null => {
     const number = own[key] ?? common?.[key] ?? null;
-    return number === null ? null : { number, isFromCommon: own[key] === null };
+    if (number === null) return null;
+    return { number, commonFile: own[key] === null ? (texts.commune?.file ?? null) : null };
   };
   return (office.side === 3 ? readNumber('secondVespersPsalm') : null) ?? readNumber('psalm');
 }
 
-/** Cinquième psaume, sous la forme d'une liste de psaumes ; la règle notée dit de quelle [Rule] il vient. */
-function readFifthPsalm(context: MajorHourContext, { number, isFromCommon }: FifthPsalm): OfficeText {
+/** Note de quelle [Rule] vient le cinquième psaume : de l'office, de son commun, ou de la fête qu'il reprend. */
+function noteFifthPsalmRule(context: MajorHourContext, { number, commonFile: file }: FifthPsalm): void {
+  if (file === null) noteMajorHourRule(context, 'vespers.fifth-psalm', { number });
+  else if (isCommonOfSaints(file)) noteMajorHourRule(context, 'vespers.common-fifth-psalm', { number, file });
+  else noteMajorHourRule(context, 'vespers.cited-office-fifth-psalm', { number, file });
+}
+
+/** Cinquième psaume, sous la forme d'une liste de psaumes. */
+function readFifthPsalm(context: MajorHourContext, fifth: FifthPsalm): OfficeText {
   const { texts } = context;
-  noteMajorHourRule(context, isFromCommon ? 'vespers.common-fifth-psalm' : 'vespers.fifth-psalm', { number });
+  noteFifthPsalmRule(context, fifth);
+  const isFromCommon = fifth.commonFile !== null;
   const rule = isFromCommon ? readCommuneText(texts, 'Rule') : readOfficeText(texts, texts.winner, 'Rule');
-  return { text: String(number), sources: rule?.sources ?? [] };
+  return { text: String(fifth.number), sources: rule?.sources ?? [] };
 }
 
 /** Lignes du tableau, les antiennes et les psaumes de l'office mis à leur place. */
@@ -149,8 +159,12 @@ function noteAntiphonRule(
 ): void {
   if (isSingle) noteSharedRule(context, hour, 'paschal-antiphon');
   else if (antiphons === null) noteSharedRule(context, hour, 'psalter-antiphons');
-  else if (antiphons.origin === 'late-advent') noteMajorHourRule(context, 'lauds.late-advent-antiphons');
-  else noteSharedRule(context, hour, `${antiphons.origin}-antiphons`);
+  else if (antiphons.origin === 'common') {
+    const { file } = antiphons;
+    const name = isCommonOfSaints(file) ? 'common-antiphons' : 'cited-office-antiphons';
+    noteSharedRule(context, hour, name, { file });
+  } else if (antiphons.origin === 'proper') noteSharedRule(context, hour, 'proper-antiphons');
+  else noteMajorHourRule(context, 'lauds.late-advent-antiphons');
 }
 
 /**

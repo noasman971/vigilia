@@ -209,9 +209,9 @@ describe('plage', () => {
   });
   afterAll(() => rmSync(directory, { recursive: true, force: true }));
 
-  test('Complies de chaque jour ; les heures pas encore écrites sont passées', () => {
+  test('Complies de chaque jour ; les heures qu’on ne demande pas sont passées', () => {
     const oracle = openHoursOracle(directory, { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS }, RANGE);
-    const comparison = runWholeHoursComparison(oracle, RANGE, FROM_ORACLE);
+    const comparison = runWholeHoursComparison(oracle, RANGE, FROM_ORACLE, ['Completorium']);
     expect(listWholeHoursProblems(comparison, RANGE)).toEqual([]);
     expect(describeWholeHours(comparison)).toEqual([
       "Completorium : 28 heures égales sur 28 (étiquettes, lignes, texte affiché), dont 0 écrites en entier par l'office.",
@@ -221,7 +221,7 @@ describe('plage', () => {
   });
 
   test('jours absents et différences : autant de problèmes', () => {
-    const comparison = createWholeHoursComparison(FROM_ORACLE);
+    const comparison = createWholeHoursComparison(FROM_ORACLE, ['Completorium']);
     comparison.add(createCompline());
     comparison.add(createCompline({ date: '2026-02-04', sections: [] }));
     const result = comparison.finish();

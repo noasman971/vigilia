@@ -9,8 +9,12 @@
  * Tout vient du calendrier et de l'occurrence de la phase 2, avec leur moment (`OfficeMoment`).
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
-import { computeCalendarCandidates, type CalendarCandidates } from '../calendar/calendar-candidates.ts';
-import { readCivilDate, type OfficeMoment } from '../calendar/office-string.ts';
+import {
+  computeCalendarCandidates,
+  type CalendarCandidates,
+  type HourReading,
+} from '../calendar/calendar-candidates.ts';
+import { readCivilDate } from '../calendar/office-string.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
 import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
 import { isEveningMoment } from '../precedence/commemoration-limit.ts';
@@ -79,12 +83,10 @@ function findScripture(view: Omit<OfficeView, 'scriptureFile'>, isMatins: boolea
   return readSideTitle(temporal) === '' ? null : temporal.file;
 }
 
-/** Ce qu'il faut pour voir un office. */
-export type OfficeViewInput = {
+/** Ce qu'il faut pour voir un office. Moment absent : Laudes. */
+export type OfficeViewInput = HourReading & {
   readonly data: CalendarData;
   readonly decisions: DecisionContext;
-  /** Moment ; absent : Laudes. */
-  readonly moment?: OfficeMoment | undefined;
   /** Vrai à Matines, où l'Écriture courante se lit toujours. */
   readonly isMatins?: boolean;
 };
@@ -97,8 +99,8 @@ export type OfficeViewInput = {
  * @throws RangeError si la date n'est pas acceptée.
  */
 export function viewOffice(date: CivilDate, context: OfficeViewInput): OfficeView {
-  const { data, decisions, moment, isMatins = false } = context;
-  const candidates = computeCalendarCandidates(date, 'horas', data, decisions, moment);
+  const { data, decisions, moment, monthWeekReading, isMatins = false } = context;
+  const candidates = computeCalendarCandidates(date, 'horas', data, decisions, { moment, monthWeekReading });
   const input = createOccurrenceInput(candidates, data, decisions);
   const occurrence = computeOccurrence(candidates, input);
   const memory = computeCommemorationEntries(occurrence, input);

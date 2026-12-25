@@ -1,9 +1,13 @@
 /**
- * Office d'une heure pris dans l'état de l'oracle des heures (lot L8) : pour comparer une heure entière sans attendre le
- * choix de l'office (lots L6 et L7). Aucun champ n'est calculé : ce que l'oracle ne dit pas a une valeur quelconque.
+ * Office d'une heure pris dans l'état de l'oracle des heures (lot L8) : pour juger la composition d'une heure à part du
+ * choix de l'office (lots L6 et L7). Ce que l'oracle ne dit pas a une valeur quelconque.
+ *
+ * Un seul champ est calculé : les mémoires de Laudes et de Vêpres. L'oracle n'en donne ni le côté, ni la sorte, ni la
+ * [Rule] ; la liste est donc celle du moteur, telle quelle (lot L7). Elle se compare à part (clé `commemorations`).
  */
 import type { CalendarData, TextLookup } from '@vigilia/content-schema';
 import {
+  computeHourOffice,
   computeLiturgicalSeason,
   createExplanationRecorder,
   createHourContext,
@@ -123,5 +127,10 @@ export function createOracleHourContext(
   const decisions = { settings, recorder: createExplanationRecorder() };
   const texts = createOfficeTexts(day, { ...base, decisions });
   const ruleLines = { ...office.ruleLines, ...readOtherRules(texts, oracle.state.rankLine) };
-  return createHourContext({ office: { ...office, ruleLines }, texts });
+  const { date, hour } = office;
+  const hasMemories = hour === 'lauds' || hour === 'vespers';
+  const commemorations = hasMemories
+    ? computeHourOffice(date, hour, base.data, settings).commemorations
+    : office.commemorations;
+  return createHourContext({ office: { ...office, ruleLines, commemorations }, texts });
 }

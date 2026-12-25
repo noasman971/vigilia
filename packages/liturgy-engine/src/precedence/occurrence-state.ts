@@ -61,7 +61,7 @@ export function createOccurrenceInput(
   data: CalendarData,
   decisions: DecisionContext,
 ): OccurrenceInput {
-  const { date, domain, moment } = candidates;
+  const { date, domain, moment, monthWeekReading } = candidates;
   return {
     data,
     domain,
@@ -69,6 +69,7 @@ export function createOccurrenceInput(
     conditions: createHeaderConditionContext(date, domain),
     decisions,
     moment,
+    monthWeekReading,
     week: moment?.kind === 'eve' ? computeLiturgicalWeek(moment.civilDate, domain) : candidates.temporal.week,
     dayOfWeek: computeDayOfWeek(date),
   };

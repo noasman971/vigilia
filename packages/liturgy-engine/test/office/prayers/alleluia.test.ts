@@ -13,7 +13,8 @@ import {
 import { isAlleluiaAdded, type PrayerContext } from '../../../src/office/prayers/prayer-context.ts';
 import { finishShortResponsory, settleAlleluias } from '../../../src/office/prayers/seasonal-alleluia.ts';
 import { addPaschalAlleluia } from '../../../src/office/texts/alleluia-endings.ts';
-import { createPrayerContext, listNotedRules } from '../../support/office-prayers.ts';
+import { createDecisionContext } from '../../support/calendar-data.ts';
+import { createPrayerContext, listNotedRules, TEST_PRAYERS } from '../../support/office-prayers.ts';
 
 const WORD = 'Allelúja';
 
@@ -160,15 +161,22 @@ describe('selon le jour, règle notée', () => {
     expect(settleAlleluias(PASCHAL, 'Antiphona. (Allelúja.)')).toBe('Antiphona.  Allelúja. ');
   });
 
-  // Écart avec DO, qui n'ôte rien pendant la Semaine sainte : CR n. 195, explicite pour les antiennes.
-  it('Semaine sainte : ôté des antiennes seules ; Samedi saint : rien', () => {
+  // Une question du registre (`holyWeekAntiphonAlleluia`) : DO n'ôte rien, CR n. 195 l'ôte des antiennes.
+  it('Semaine sainte, réglage courant : ôté des antiennes seules ; Samedi saint : rien', () => {
+    const createCurrentContext = (dayOfWeek: 1 | 6) =>
+      createPrayerContext(
+        { week: 'Quad6', dayOfWeek },
+        TEST_PRAYERS,
+        false,
+        createDecisionContext('current'),
+      );
     const text = 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.';
-    const holyWeek = createPrayerContext({ week: 'Quad6', dayOfWeek: 1 });
+    const holyWeek = createCurrentContext(1);
     expect(settleAlleluias(holyWeek, 'R. Responsum, allelúja.')).toBe('R. Responsum, allelúja.');
     expect(listNotedRules(holyWeek)).toEqual([]);
     expect(settleAlleluias(holyWeek, text)).toBe('Ant. Antiphona.\nR. Responsum, allelúja.');
-    expect(listNotedRules(holyWeek)).toEqual(['psalmody.alleluia-omitted']);
-    const holySaturday = createPrayerContext({ week: 'Quad6', dayOfWeek: 6 });
+    expect(listNotedRules(holyWeek)).toEqual(['psalmody.holy-week-alleluia-omitted']);
+    const holySaturday = createCurrentContext(6);
     expect(settleAlleluias(holySaturday, text)).toBe(text);
   });
 

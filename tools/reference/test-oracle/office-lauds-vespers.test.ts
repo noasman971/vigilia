@@ -1,11 +1,12 @@
 // Laudes et Vêpres face à Divinum Officium (DO) (npm run test:oracle ; phase 5, lot L10) : psaumes et antiennes, capitule,
-// hymne, verset, cantique évangélique et son antienne, preces. Puis l'heure entière, l'oraison et les litanies prises
-// dans l'oracle (lot L11).
+// hymne, verset, cantique évangélique et son antienne, preces. Puis l'heure entière, oraison, mémoires et litanies
+// comprises (lot L11).
 //
 // Les jours où une règle change quelque chose : ceux que l'ADR 0010 nomme (2 et 10 octobre, 16 et 21 décembre 2026,
 // 16 août 2027), Cendres, Semaine sainte et octave de Pâques, vendredi d'avant la Pentecôte, Trinité, fidèles défunts,
 // fin de l'Avent et Noël ; hors de 2020-2050, S. Joseph artisan le jour de l'Ascension (2008) et une Septuagésime le
-// 18 janvier (2285). L'office de l'heure est pris dans la sortie de DO.
+// 18 janvier (2285). Partie par partie, l'office de l'heure est pris dans la sortie de DO ; pour l'heure entière, le moteur
+// choisit l'office et ses mémoires.
 // Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici : des numéros de psaumes, des comparaisons
 // entre deux jours.
 import { existsSync } from 'node:fs';
@@ -13,8 +14,6 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
-import { HOUR_PROVIDERS, type HourProviders } from '@vigilia/liturgy-engine';
-import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import { compareWholeHour, createHourOpener, type WholeHourComparison } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle } from './support/hours-process.ts';
@@ -24,7 +23,6 @@ import {
   type LaudsVespersHour,
   type LaudsVespersPart,
 } from './support/lauds-vespers-comparison.ts';
-import { createOracleProviders } from './support/oracle-providers.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();
@@ -59,25 +57,17 @@ let database: OpenedContentDatabase | undefined;
 const comparisons: LaudsVespersComparison[] = [];
 const wholeHours: (WholeHourComparison & { readonly id: string })[] = [];
 
-/** Fournisseurs du moteur, sauf l'oraison et les litanies, prises dans l'oracle. */
-function createProviders(oracle: OracleHour): HourProviders {
-  const hour = oracle.hour === 'Laudes' ? 'lauds' : 'vespers';
-  const lines = createOracleProviders(oracle)[hour]!;
-  return { [hour]: { ...HOUR_PROVIDERS[hour], Oratio: lines.Oratio!, Litaniæ: lines['Litaniæ']! } };
-}
-
 beforeAll(async () => {
   if (!existsSync(PUBLIC_DATABASE_PATH)) {
     throw new Error(`Base publique absente : ${PUBLIC_DATABASE_PATH}. Lance « npm run contenu ».`);
   }
   database = openContentDatabase(PUBLIC_DATABASE_PATH);
   const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
-  const open = createHourOpener(base, 'oracle');
+  const open = createHourOpener(base, 'engine');
   await runWithLimit(PERIODS, 2, async ([from, to]) => {
     for (const hour of await runHours({ from, to, hours: ['Laudes', 'Vespera'] })) {
       comparisons.push(...compareLaudsVespers(hour, base));
-      const whole = compareWholeHour(hour, open, createProviders(hour));
-      wholeHours.push({ id: `${hour.date} ${hour.hour}`, ...whole });
+      wholeHours.push({ id: `${hour.date} ${hour.hour}`, ...compareWholeHour(hour, open) });
     }
   });
 });

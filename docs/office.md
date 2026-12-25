@@ -5,14 +5,18 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L6, L8 à L10 et L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 25 décembre 2026 (lots L0 à L11 et L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
-de chaque heure (section 3, lot L6), assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et
-Vêpres sans leur oraison (4.2, 6.2, 7, lot L10), Prime (9, lot L14). **Complies se composent en entier**, de la date à
-l'heure (`computeHour`). Il manque à Laudes et à Vêpres leur oraison et leurs mémoires, à Prime l'oraison du triduum (lot
-L11). Les mémoires de Laudes et de Vêpres viennent avec le lot L7, comme la preuve de la semaine et de la couleur, que le
-moteur rend déjà sans clé active.
+de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage
+(11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
+mémoires et litanies (8, lot L11), Prime (9, lot L14). **Sept heures se composent en entier**, de Laudes à Complies, de la
+date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages
+courants, 21 heures ont un autre texte, chacune par une décision du registre. Les Matines viennent avec les lots L12 et L13.
 Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+
+Ces 21 heures sur 79 261 [exécuté, 2020-2050] : Laudes, Prime, Tierce, Sexte et None des samedis 12 janvier 2030, 2036,
+2041 et 2047, samedi de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux
+Sang au lieu du Sacré-Cœur (`sameClassConcurrence`). Test avec la base : `compute-hour.test.ts` (`liturgy-cli`).
 
 ## 1. Sources et preuves
 
@@ -61,7 +65,7 @@ section 2. `/196/` prend 1960 et 1963 ; `/1955|196/` prend aussi 1960. Lire chaq
   l'Avent. Le samedi soir, celle du dimanche qui commence. L'antienne du Magnificat aux Ires Vêpres de **chaque**
   dimanche de ces mois en dépend : c'est l'`[Ant 1]` de `Tempora/081-0` à `115-0`, que ces vingt fichiers ont tous
   (CR n. 193) [exécuté, 2026-08-29, cinquième dimanche ; 2026-10-10, deuxième]. Le choix des semaines d'octobre et de
-  novembre est la question `monthWeeksOctoberNovember`.
+  novembre est l'entrée `monthWeeksOctoberNovember` du registre ; la semaine du soir, `eveningMonthWeek` (3.6).
 - **Écriture courante** : le temporal du jour, même sous une fête (CR n. 212). Jamais celle d'un office commémoré
   (CR n. 214).
 - **Schéma de Laudes** (CR n. 197 ; `hc` l. 1973-1987). Le second se dit : à l'office du temps, les féries de
@@ -151,7 +155,8 @@ DO compare des **nombres** de rang, pas des classes. Le moteur porte ses nombres
    la date de la veille dans une dizaine de tests, avec la férie du lendemain. Le 31 décembre au soir, la semaine du
    lendemain s'appelle `Nat32`, qu'aucun fichier ne porte : pas d'office du temps ce soir-là.
    L'office des défunts n'a pas de premières Vêpres : VAR n. 58 l'écrit (leurs Vêpres passent du 1er novembre au jour
-   même), à vérifier. DO marque pourtant sa ligne d'un doute (« ??? ») : question `allSoulsFirstVespers` du registre.
+   même), à vérifier. DO marque pourtant sa ligne d'un doute (« ??? ») : entrée `allSoulsFirstVespers` du registre, à
+   valider.
 2. Aujourd'hui, vu à Vêpres (`same-day` ; l. 958-960, 321-359). DO ôte du sanctoral :
    - les vigiles, sauf celle du 9 août (`vigil-ends-before-vespers` ; question `laurenceVigilSecondVespers`) ;
    - un office de rang inférieur à 2, s'il y a un office du temps (`low-rank-ends-before-vespers`) ;
@@ -185,7 +190,21 @@ DO compare des **nombres** de rang, pas des classes. Le moteur porte ses nombres
 | C7 | 1400-1411 | lendemain plus fort : Vêpres du suivant, mémoire du jour (`next-day-with-memory`) | 65 |
 
 6. Filtres des mémoires (l. 1444-1581 ; CR n. 111, 112), avec un seuil de rang propre aux Vêpres pour les saints
-   (`climit1960`, l. 1993-2018). Lot L7 ; le seuil est fait.
+   (`climit1960`, l. 1993-2018). Lot L7, `memory-filters.ts`. DO relit chaque office empêché et ne garde que ceux qui
+   ont ces Vêpres :
+   - du **jour** : pas une férie de rang inférieur à 2 (sauf 1,15), ni les Rogations, ni les Quatre-Temps de septembre
+     (question `septemberEmberUnderMatthew`) ; pas un office sans IIes Vêpres ; pas un office sous le seuil, sauf un rang
+     de férie privilégiée ou de dimanche (1,15, 2,1, 2,99, 3,9). Seuil : 2, ou 4,2 sous un office de rang 6, ou 2,1 et
+     2,99 sous un office de rang 5 (IIes et Ires Vêpres). Étape `day-memory-without-vespers` : 1 179 soirs. Les
+     Quatre-Temps de septembre ont la leur, celle de leur question, 9 soirs : le Code leur donne une mémoire
+     privilégiée (n. 108d), la phrase commune ne vaut pas pour eux ;
+   - du **lendemain** : un dimanche seulement, aux Ires Vêpres.
+7. Mémoires dites (`or` l. 248-601 ; `src/commemorations/vespers-commemorations.ts`) : celles qu'inclut l'office dit ;
+   l'autre office de la concurrence, clé 1000 ; les offices empêchés que les filtres laissent. Tri par la clé, en chaînes.
+   Une seule un jour de IIe classe ou plus ; aucune un jour du rang le plus haut (7). Étape `vespers-memories`, 642 soirs,
+   avec l'ordre retenu. L'étape 5 peut annoncer la mémoire de l'autre office, et DO ne pas la dire : une étape le note.
+   Aux IIes Vêpres d'un jour de rang 7, c'est `no-memory-under-highest-rank` (24 juin 2038, une question) ; dans tout
+   autre cas, `announced-memory-not-said` (aucun soir de 2020-2050 ; 31 mai 2051).
 
 L'ordre compte : C1 avant C3, C2 avant C3, C3 avant C5. Soirs : 2020-2050, politique de fidélité, 11 323 en tout.
 
@@ -224,38 +243,77 @@ phase 2. Le 31 décembre 4099 au soir est refusé : pas de lendemain.
 | `commemorated` | office commémoré (`$commemoratio`), même sans mémoire dite. Son côté est celui dont DO **ouvre** le fichier : 3 à Vêpres, même pour l'office du lendemain (l. 1804-1806) |
 | `commemorationTitle` | `$dayname[2]`, à l'octet de DO, espaces doubles compris ; vide à Complies. Il peut rester sans office commémoré : ne pas l'afficher |
 | `concurrent` | l'autre office de la concurrence, s'il est commémoré ; `isCommemoratedAtVespers` est faux si la règle de l'office dit ôte cette mémoire |
+| `monthWeek` | d'août à novembre. De Matines à None : celle du jour. Le soir : celle du **dernier fichier que DO a lu** (`$monthday`), qui peut être l'autre office, ou une mémoire. Elle diffère de celle de l'office dit 322 soirs de 2020-2050 : question `eveningMonthWeek` |
 | `season` | temps du jour de l'**office** : le samedi soir, celui du dimanche (276 soirs de 2020-2050 où le temps, ou sa période, change) |
 | `scriptureFile` | Écriture du jour **civil**. Le soir, le samedi seulement, sous un dimanche (381 soirs) ; `null` ailleurs, comme DO |
-| `commemorations` | `null` à Laudes et à Vêpres jusqu'au lot L7 : « pas encore calculées », et non « aucune » |
+| `commemorations` | mémoires **dites**, dans l'ordre, à Laudes et à Vêpres ; vide ailleurs. Chacune a son `origin` (`embedded`, `concurrent`, `next-day`, `day`…), son côté, sa clé et sa [Rule]. Déjà filtrées : ne pas relire « no commemoratio » dans la règle de l'office dit |
 | `ruleLines` | les cinq [Rule] (section 11). Le 28 décembre un dimanche, « no Te Deum » en est ôté (l. 1780-1782) |
 | `laudsScheme` | à toute heure (4.2) ; un office du temps se reconnaît à son dossier `Tempora/` |
 
-Explication du soir, dans l'ordre : `next-day` et les étapes du lendemain ; `same-day` et celles du jour ; la règle qui
-choisit, avec les deux offices. Les décisions sont celles des deux jours. Chaque phrase est confrontée aux classes des deux
-jours, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est dit que si
-le lendemain n'en a pas, et aucune étape ne nomme un office sans [Rank].
+Explication du soir, dans l'ordre : semaine omise en octobre ou en novembre, s'il y en a une ; `next-day` et les étapes
+du lendemain ; `same-day` et celles du jour ; la règle qui choisit, avec les deux offices ; puis la semaine du mois et
+les mémoires. Les décisions sont celles des deux jours. Chaque phrase est confrontée aux classes des deux jours et aux
+mémoires dites, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est
+dit que si le lendemain n'en a pas ; aucune étape ne nomme un office sans [Rank] ; une mémoire annoncée est dite, ou une
+étape dit qu'elle ne l'est pas (15 soirs, dont un en 2020-2050).
 
 ### 3.5 Le tableau par classes, en test
 
 `liturgy-cli/test-content/hour-office.test.ts` refait le choix d'après les classes (CR n. 13, 27, 34, 37, 103-105, 112 ;
 VAR n. 58), sans lire un nombre de rang : même office et même mémoire de l'autre office, 11 322 soirs sur 11 323 en
 2020-2050. L'exception est le 1er juillet 2038 (`sameClassConcurrence`). Le 24 juin 2038 n'y paraît pas : DO retient la
-mémoire de S. Jean, puis la perd en la disant (`concurrentUnderHighestRank`, lot L7).
+mémoire de S. Jean, puis la perd en la disant (`concurrentUnderHighestRank`).
 
 Une année de chaque type (Pâques, bissextile ou non ; 69 types) montre d'autres soirs, tous hors de 2020-2050. Les mêmes
 soirs reviennent les années du même type, avant 2020 aussi :
 
-- **fête de IIe classe, puis fête de Ire classe** : CONC dit 3, « rien du jour » ; DO en fait mémoire, parce que son rang
-  passe 4,2 (l. 1276-1280). 31 mai, la Vierge Reine, avant la Fête-Dieu ou l'Ascension : 1961, 1972 et 2000 [exécuté dans
+- **fête de IIe classe, puis fête de Ire classe** : CONC dit 3, « rien du jour » ; DO en **annonce** la mémoire, parce que
+  son rang passe 4,2 (l. 1276-1280), mais ne la dit pas : aucune mémoire sous un rang 7, et une fête de Ire classe refuse
+  une mémoire non privilégiée (`or` l. 259, 670-677) [exécuté, 31 mai 2051]. 31 mai, la Vierge Reine, avant la Fête-Dieu ou l'Ascension : 1961, 1972 et 2000 [exécuté dans
   DO], puis 2051, 2056, 2079, 2152. 11 mai, SS. Philippe et Jacques, avant l'Ascension : 1983, 1988, 1994 (moteur seul),
   puis 2067, 2140.
-  **Question ouverte**, sans entrée au registre (ADR 0010, section 10, point 23) ;
+  Entrée `secondClassFeastBeforeFirstClass` du registre, à valider ;
 - **deux fêtes de Ire classe** : 1er mai 2391 (S. Joseph artisan, puis l'Ascension) et 1er juillet 3784. DO dit la seconde ;
-  CR n. 105 dit la première. Même question que le 1er juillet 2038.
+  CR n. 105 dit la première. Même entrée que le 1er juillet 2038 (`sameClassConcurrence`).
 
-Le moteur suit DO ces soirs-là aussi [exécuté, le 25 décembre 2026, par un script jetable : l'état de DO à chaque
-Vêpres de 45 années prises hors de 2020-2050, une pour chaque type qui y manque, 16 451 soirs ; seul `monthWeek`
-diffère, 481 soirs].
+Sous la politique « divinum-officium », le moteur suit DO ces soirs-là aussi, mémoires et semaine du mois comprises
+[exécuté, le 25 décembre 2026, par un script jetable : les Vêpres de DO de 45 années prises hors de 2020-2050, une pour
+chaque type qui y manque, 16 451 soirs, 0 différence].
+
+### 3.6 Points de décision (lot L7)
+
+Treize entrées du registre jouent dans les heures seulement (`DECISION_POINTS_OF_THE_HOURS`). Sous « divinum-officium »,
+chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée, puis ceux où ses options divergent ;
+`liturgy-cli/test-content/hour-decision-days.test.ts` les vérifie, avec un exemple par option.
+
+| Entrée | Réglage | Jours | Où |
+|---|---|---|---|
+| `sameClassConcurrence` : deux jours de même classe | `preceding-day`, à valider | 153 ; 1 (1er juillet 2038) | `concurrence-decisions.ts` |
+| `firstClassOctaveDaysConcurrence` : samedi in Albis | DO, question | 62 ; 31 | `concurrence-decisions.ts` |
+| `newYearsEveConcurrence` : 31 décembre | DO, question | 31 ; 31 | `concurrence-decisions.ts` |
+| `secondClassFeastBeforeFirstClass` | `nothing-of-day`, à valider | 0 ; 0 | `concurrence-decisions.ts` |
+| `lordsFeastReplacingSundayConcurrence` | DO, à valider | 58 ; une option | `concurrence-decisions.ts` |
+| `immaculateConceptionVespers` | DO, à valider | 12 ; une option | `concurrence-decisions.ts` |
+| `allSoulsFirstVespers` | DO, à valider | 31 ; une option | `src/precedence/evening-restrictions.ts` |
+| `laurenceVigilSecondVespers` | DO, question | 22 ; une option | `src/precedence/evening-restrictions.ts` |
+| `septemberEmberUnderMatthew` : mémoire aux Vêpres | DO, question | 9 ; 9 | `memory-filters.ts` |
+| `concurrentUnderHighestRank` : 24 juin 2038 | DO, question | 1 ; 1 | `src/commemorations/vespers-commemorations.ts` |
+| `monthWeeksOctoberNovember` : toute la journée | DO, à valider | 889 ; 889 (à Laudes ; 937 soirs) | `month-week-decisions.ts` |
+| `eveningMonthWeek` | DO, question | 322 ; 322 | `month-week-decisions.ts` |
+| `holyWeekAntiphonAlleluia` (4.3) | `omitted`, à valider | aucun texte n'a le mot | `src/office/prayers/holy-week-alleluia.ts` |
+
+- **L'office et la mémoire.** Une décision de la concurrence choisit l'office **et** la mémoire de l'autre. `preceding-day`
+  dit le jour qui précède, avec la mémoire du suivant, sauf entre deux fêtes du Seigneur ou de la même Personne (n. 112).
+- **31 décembre.** La [Rule] du 1er janvier dit « no commemoratio ». Avec `commemorate-day`, la mémoire se dit quand même
+  (`isMemoryImposed`) ; sinon l'heure l'annoncerait sans la dire.
+- **Semaine du mois.** L'option de `monthWeeksOctoberNovember` change `monthWeek`, le titre de l'heure et ses textes, lus
+  avec la même semaine (`HourOffice.monthWeekReading`, réunion des sept heures). Sous `last-weeks-omitted`, 2020-2050 :
+  l'antienne de Magnificat de 102 samedis soir, dont quatre dans la mémoire du dimanche (18 octobre, S. Luc) ; rien de Laudes à
+  None, ni à Complies ; Matines pas encore mesurées. Les titres du calendrier et de la messe gardent `do`. `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322
+  soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
+- **Preuves.** Oracle des heures, 2020-2050, politique de fidélité : les 77 clés de l'office, 0 différence ; depuis la
+  réunion, les textes de Laudes à Complies aussi (8.4). Passe des réglages : chaque écart est attribué à une décision
+  (`tools/reference/README.md`, « Mesures »).
 
 ## 4. Psalmodie
 
@@ -331,17 +389,33 @@ Ce que DO précise [lu dans le Perl ; exécuté, 2020-2050] :
 Dans le moteur (lot L10) : `src/office/lauds-vespers/`. `selectMajorHourPsalmody` rend cinq affectations, une par ligne ; une
 ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO. L'explication dit d'où
 vient chaque psaume : le tableau, l'office pour tous ou pour certains, la règle de l'office ou celle de son commun pour le
-cinquième des Vêpres (441 soirs de 2020 à 2050 pour le commun, dont 182 où ce « commun » est la Pentecôte ou l'Épiphanie).
+cinquième des Vêpres.
+
+**« Commun », chez DO, est parfois une fête** : « ex Sancti/12-25 » se lit comme « ex C1 ». L'explication les distingue
+(`isCommonOfSaints`, `office-texts.ts`) : elle ne dit « du commun » que d'un fichier de `Commune/`, et nomme l'autre office
+(« celles de Tempora/Pasc0-0, que l'office de ce jour reprend »). De 2020 à 2050, réglages courants [exécuté] :
+
+| Règle | Vrai commun | Autre office (`cited-office-…`) |
+|---|---|---|
+| Antiennes de Laudes | 390 | 564 |
+| Antiennes des Vêpres | 374 | 456 |
+| Cinquième psaume des Vêpres | 259 | 182 (Pentecôte, Épiphanie) |
+| Oraison, Laudes et Vêpres (section 8) | 1 584 | 657 |
+| Parties d'une mémoire (section 8) | 6 918 | 246 |
+
+Cet autre office est parfois la même fête à un autre jour (25 janvier). Les phrases « de l'office, ou de son commun »
+(capitule, hymne, verset, cantique, psaumes) gardent le sens de DO, et ne disent pas lequel des deux.
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
-l'oracle, oraison et litanies aussi :
+l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4) :
 
 - Partie par partie, chaque jour de 2020 à 2050 (11 323 Laudes, 11 323 Vêpres) : 0 écart. Psaumes et antiennes, et le
   cantique, ont un texte chaque jour. Vides des deux côtés, donc sans preuve : capitule, hymne et verset à Laudes 341 jours
   (triduum, octave de Pâques, 2 novembre), à Vêpres 306 ; preces 10 688 et 10 788 jours, dites 635 et 535.
 - Depuis la réunion des lots, les mêmes parties se comparent avec l'office que le **moteur** choisit : 0 différente, mêmes
   nombres (`npm run liturgie:comparer -- --hours` ; `tools/reference/README.md`, « Comparaison des heures »).
-- Heure entière : étiquettes et texte affiché égaux les 22 646 fois.
+- Heure entière : étiquettes et texte affiché égaux les 22 646 fois. De même avec l'office, les mémoires et l'oraison du
+  moteur (`npm run liturgie:heures`).
 - Égaux aux lignes vides près : la psalmodie (DO met deux lignes vides entre deux psaumes, que l'oracle ne garde pas dans
   cette clé), et le verset au temps pascal (une ligne vide après « allelúja »).
 - Hors de cette plage, trois années entières calculées par le Perl : 2008 (Pâques le 23 mars), 2285 (le 22 mars) et 2095
@@ -358,11 +432,11 @@ l'oracle, oraison et litanies aussi :
   Saturday »). Exception de DO : Vêpres du samedi avant la Septuagésime ; Complies disent déjà « Laus tibi » (`ho`
   l. 216) [exécuté, 2026-01-31]. Trois cas (`findAlleluiaOmission`) :
   - jusqu'au samedi de la Passion : ôté de tout texte, comme DO ;
-  - Semaine sainte, des Ires Vêpres des Rameaux au Vendredi saint : ôté des antiennes seules, lignes « Ant. … ».
-    C'est un **écart avec DO**, qui n'ôte rien ces jours-là : son motif `Quad6-[0-5]` se compare à un nom de semaine
-    sans jour, « Quad6 » (`webdia.pl` l. 683-684) [exécuté]. N. 195 est explicite pour les antiennes ; il ne dit rien
-    des autres textes, laissés comme chez DO. Écart sans effet, à soumettre au propriétaire :
-    [fidelite.md](fidelite.md), « Écarts voulus avec DO à l'office » ;
+  - Semaine sainte, des Ires Vêpres des Rameaux au Vendredi saint : ôté des antiennes seules, lignes « Ant. … »
+    (entrée `holyWeekAntiphonAlleluia`, option `omitted`, à valider). C'est un **écart avec DO**, qui n'ôte rien ces
+    jours-là : son motif `Quad6-[0-5]` se compare à un nom de semaine sans jour, « Quad6 » (`webdia.pl` l. 683-684)
+    [exécuté]. N. 195 est explicite pour les antiennes ; il ne dit rien des autres textes, laissés comme chez DO. Écart
+    sans effet : [fidelite.md](fidelite.md), « Écarts voulus avec DO à l'office ». Sous « divinum-officium », gardé ;
   - Samedi saint : rien n'est ôté, comme DO. N. 195 ne dit pas si ce jour est compris ; aucun texte n'en dépend.
 - Ordre de DO, suivi (`src/office/prayers/seasonal-alleluia.ts`) : l'ajout, quand le texte est choisi ; puis la
   comparaison de l'antienne au début du psaume (4.4) ; le retrait en dernier, à l'affichage. « (Allelúja.) », écrit au
@@ -606,8 +680,8 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
   `Quadp2`, l'antienne `[Ant 3]` d'une autre férie, omise avant, que nomme la table `Stransfer` (`seantMM-JJ`). **Pas
-  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300, refait par
-  `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25] ; et une antienne empêchée est omise, jamais reportée
+  porté** : la table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088 [exécuté, refait
+  par `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25 ; avant 1960 aussi, par exemple 1925] ; et une antienne empêchée est omise, jamais reportée
   (n. 192). ADR 0010, sections 2 et 10.
 - `gettempora` (`hc` l. 2404-2459) : nom du temps dans les tableaux du psautier. `Asc` vaut
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas
@@ -673,11 +747,9 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   `npm run liturgie:heures` (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc
   sans preuve : l'hymne omise de l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la
   leçon brève, toujours ; le répons bref, au temps pascal ; les heures écrites en entier.
-- Tierce, Sexte et None entières aussi, si leur oraison est prise dans l'oracle (lot L11) : 11 323 jours sur 11 323 pour
-  chacune, dont 31 heures écrites en entier (2 novembre) ; relevé d'un script jetable, sans commande du dépôt.
-- Mesures du 25 décembre 2026, sous la politique de fidélité. Celles de la preuve du lot L9 et de Tierce, Sexte et None
-  entières prennent l'office dans l'oracle. Avec l'office du moteur : Complies, plus haut, et les parties de Prime à None,
-  clé par clé (`liturgie:comparer -- --hours` ; nombres dans `tools/reference/README.md`).
+- Tierce, Sexte et None entières aussi, avec l'oraison du lot L11 : 11 323 jours sur 11 323 pour chacune, dont 31 heures
+  écrites en entier (2 novembre) ; même commande. Vides des deux côtés : début, capitule et conclusion du triduum (93
+  jours), hymne du Jeudi saint au samedi de Pâques (310).
 
 ### 6.4 Omissions
 
@@ -727,8 +799,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   secondes Vêpres seulement.
 - `readFerialPreces` : `null` si elles ne se disent pas ; l'heure porte alors une omission avec le n. 260. Dites, elles
   préviennent l'oraison (`HourProgress.hasPreces`).
-- DO juge « office double » sur le **titre** : un titre vide compte pour double (`hc` l. 1738-1746). Le titre que donneront
-  L6 et L7 doit donc garder ces mots.
+- DO juge « office double » sur le **titre** : un titre vide compte pour double (`hc` l. 1738-1746). `HourOffice.title`
+  (lot L6) garde donc ces mots.
 - Pas portés, sans effet en 1960 : antiennes « a capitulo », hymnes déplacées, antienne « Dum esset » des saints Papes.
 - Preuve : 4.2.
 
@@ -739,12 +811,19 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - À la fin de chaque heure (n. 246). Celle de Laudes sert aux autres heures, sauf Prime et Complies, toujours les
   mêmes (n. 248) ; exceptions : 2 novembre ; Prime du triduum ; Vêpres des féries de Carême et de la Passion, oraison
   propre.
-- Recherche : oraison du dimanche qui précède (règle `Oratio Dominica`) ; après l'Épiphanie, celle du dimanche dans
-  l'octave (`Infra octavam Epiphaniæ Domini`) ; `[OratioW]` des féries qui suivent la Pentecôte ; `[Oratio]`, puis
-  `[Oratio <côté>]` ; le commun ; le dimanche.
+- Recherche, dans l'ordre de DO : l'office, ou le dimanche que nomme sa règle (`Oratio Dominica` ; après l'Épiphanie,
+  `Infra octavam Epiphaniæ Domini` dans la semaine `Epi1`), dont `[Oratio Matutinum]` à Matines, `[OratioW]` des féries
+  qui suivent la Trinité, `[Oratio <côté>]` avant `[Oratio]` ; puis le commun (son côté, l'autre, `[Oratio]`) ; puis les
+  autres côtés de l'office ; puis, pour une férie, le dimanche qui précède (n. 171). Le côté est celui de l'office à
+  Vêpres, 2 à toute autre heure, Complies comprise.
+- « N. » devient le nom du saint si le fichier de l'office a une section `[Name]` ; sinon « N. » reste, comme chez DO.
 - « Dómine, exáudi » pour qui dit seul l'office, au lieu de « Dóminus vobíscum » (n. 247) : réglage, défaut
-  « Dómine, exáudi » (ADR 0010, section 10).
-- Triduum (règle `Limit … Oratio`) : sans salut ni conclusion chantée.
+  « Dómine, exáudi » (ADR 0010, section 10). Après les preces, qui viennent de le dire, DO écrit son avis à la place ;
+  un prêtre salue toujours (`or` l. 192-205).
+- Triduum et défunts (règle `Limit … Oratio`) : l'office écrit l'oraison avec ce qui l'entoure, sans salut ni « Orémus »
+  ajoutés ; à Prime et à Complies aussi.
+- Non portés, sans aucun texte de la base : les oraisons des papes (`OPapa`, `CPapa`), `[Oratio Vigilia]`, les mémoires
+  « precedenti » et « sequenti ».
 
 ### 8.2 Mémoires (`or` l. 250-829 ; CR n. 250-259)
 
@@ -753,26 +832,78 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Sources : texte écrit dans l'office (`or` l. 269-338) ; office concurrent, en tête (l. 353-395) ; autres offices,
   clé `10000 − 1000 × rang + position`, comparée **en chaîne**. Une seule mémoire si le rang vaut 5 ou plus, ou 4 pour
   une férie (l. 591-601).
-- Texte d'une mémoire (`or` l. 651-829) : antienne et verset du côté demandé, puis de l'autre, puis du commun, puis du
-  psautier. Antiennes « O » du 17 au 23 décembre. Sous `Tempora/Epi1-0a` et `Sancti/01-12t`, le verset vient d'une
-  autre section du commun (`or` l. 800-803).
-- DO écrit « versus missing » si aucun verset n'est trouvé (l. 810) : le moteur rend une **absence**.
-- Une même antienne ne se redit pas dans une heure ; un texte du même commun change de place (n. 253-258). DO n'a pas
-  cette règle. Aucun cas vu en 2026 : à mesurer au lot L11.
+- Texte d'une mémoire (`or` l. 651-829) : titre ; antienne et verset du côté demandé, puis de l'autre, puis du commun,
+  puis du commun de ce commun ; le verset, enfin, du psautier ; oraison (`[Oratio]`, le dimanche si la règle de l'office
+  commémoré le dit, ses côtés, ses communs). Sans l'astérisque de l'intonation.
+- Antiennes du temps, à la place de celle de l'office : « O » d'une férie de l'Avent, à Vêpres du 17 au 23 décembre ; les
+  21 et 23 décembre à Laudes, leur antienne propre (`or` l. 781-795). Un dimanche d'après l'Épiphanie sans antienne de ce
+  côté (premières Vêpres) prend celle de la férie (l. 766-774).
+- Mémoire écrite dans un office (`[Commemoratio 2]` ; `or` l. 269-338, 508-577) : ses renvois sont développés
+  (`getrefs`), puis le texte est coupé à chaque titre « ! ». En 2020-2050, une seule : les Sept Douleurs, à Laudes du
+  vendredi de la Passion (`Tempora/Quad5-5Feria`, 29 jours).
+- Vigile (`or` l. 833-889 ; n. 252) : antienne et verset du psautier, oraison propre. Aucun cas en 2020-2050 ; égale à DO
+  sur les quatre vigiles que cette fonction garde en 1960, appelée seule.
+- DO tait une mémoire sans oraison, et écrit « versus missing » si aucun verset n'est trouvé (l. 750, 810) : le moteur
+  rend une **absence**. Un titre qui manque aussi, après « Commemorátio ». Aucun cas en 2020-2050.
+- Un dimanche d'août à novembre dit dans son titre sa semaine du mois (« III. Augusti ») : les mots viennent de
+  `Psalterium/Comment` `[Hebdomadae]` et `[Menses]`, qui entrent aux sources du titre.
+- Une même antienne ne se redit pas dans une heure ; un texte du même commun change de place ; une même oraison aussi
+  (n. 253-258). DO n'a pas cette règle, et le moteur non plus. **Aucun cas en 2020-2050** [exécuté] : dans les 4 062 heures
+  à mémoire, ni antienne, ni verset, ni oraison dits deux fois.
+- Non portés, jamais atteints en 1960 : versets de l'octave de l'Épiphanie (`Tempora/Epi1-0a`, `Sancti/01-12t` gagnants ;
+  l. 765, 800-803), du samedi de la Vierge (l. 703, 720), « Comex= » (l. 698), papes (l. 741-749).
 - S. Pierre et S. Paul : l'autre apôtre est joint à l'oraison sous une seule conclusion, sans antienne ni verset
-  (n. 110a ; règle `Sub unica conc`, `or` l. 220-227). Quand une autre mémoire suit, chaque texte garde la
-  sienne : le 22 février 2027, « Per Dóminum » se dit deux fois [exécuté].
+  (n. 110a ; règle `Sub unica conc`, `or` l. 220-227). Aux autres heures, la première oraison seule. Quand une autre
+  mémoire suit, chaque texte garde la sienne (n. 249) : « Per Dóminum » se dit deux fois à Laudes de neuf 22 février de
+  2020-2050 (2027), et à Vêpres de dix [exécuté].
+- La mémoire de l'un appelle aussitôt celle de l'autre (n. 110c). Rien à coder : l'oraison de la Chaire de S. Pierre
+  (`Sancti/02-22 [Oratio]`) contient déjà S. Paul. Cette mémoire se dit à Laudes seulement, un 22 février qui tombe le
+  dimanche de la Sexagésime ou de la Quinquagésime : **aucun cas en 2020-2050** ; avant, 1976, 1981, 1987, 1998, 2004 et
+  2009 ; après, 2060, 2071, 2082, 2088, 2093 et 2099 [exécuté, liste de Laudes du moteur, 1960-2100]. Sa conclusion :
+  8.3.
 
 ### 8.3 Conclusions et litanies
 
+- Mémoires : chacune perd sa conclusion, et celle de la dernière se dit une seule fois, à la fin (n. 249 ; `or`
+  l. 603-625, 628-649). L'oraison du jour garde la sienne.
+- **Une exception : deux conclusions de suite**, à la mémoire de la Chaire de S. Pierre (8.2, mêmes jours). En 1960, DO
+  n'ôte d'une mémoire que sa première conclusion (`or` l. 644), ici « Qui vivis », de S. Pierre. S. Paul garde « Per
+  Dóminum », puis « Qui vivis » se dit à la fin [exécuté, 2060-02-22 et 2088-02-22]. C'est contre les n. 110 (deux
+  oraisons qui n'en font qu'une) et 249. Pour ses autres versions, DO n'en garde qu'une, la dernière (l. 634-643) [lu]. Le
+  moteur suit DO, et l'explication le dit (`oration.two-conclusions`, règle propre à DO). **Question au propriétaire** :
+  (a) comme DO ; (b) une seule conclusion, celle de la dernière oraison (n. 110, 249), recommandé.
 - Début et fin des heures (n. 178, 179) : Matines « Dómine, lábia mea » ; Laudes, petites heures et Vêpres « Deus, in
   adjutórium » ; Complies « Jube, domne » ; fin « Fidélium ánimæ », sauf Prime et Complies, qui ont une bénédiction.
   Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : 2.1.
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
   (n. 80, 84 ; `sp` l. 343-377). Elles remplacent l'antienne finale, et la conclusion est plus courte : « Dómine,
-  exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 366),
+  exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 370),
   qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire. Rogations : question
-  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8).
+  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8). Texte : `[Litania]` de
+  `Psalterium/Special/Preces`, en trois paragraphes, sans son titre « #Litaniæ », que l'assemblage écrit déjà.
+
+### 8.4 Code et preuve (lot L11)
+
+- Code : `src/office/orations/` ; table `ORATION_PROVIDERS` (`Oratio` de toute heure, `Litaniæ` à Laudes). Règles
+  `oration.…` (`rule-catalogue-office-orations.ts`).
+- La **liste** des mémoires et leur ordre sont lus dans `HourOffice.commemorations` : ce lot n'en choisit et n'en ôte
+  aucune. Laudes : `computeLaudesCommemorations` (lot P11). Vêpres : lot L7.
+- Preuve, 25 décembre 2026, politique de fidélité, chaque jour de 2020-2050, office et liste des mémoires pris dans
+  l'oracle : **0 écart** sur 67 938 oraisons, 4 196 mémoires (Laudes 3 554, Vêpres 642), 4 062 conclusions et
+  33 litanies [exécuté ; script jetable, lecture par `orations-reading.ts`]. 248 mémoires égales aux lignes vides près :
+  verset du temps pascal (DO laisse une ligne vide entre « V. » et « R. ») et mémoire des Sept Douleurs.
+- **Refaite à la réunion des lots L7, L10, L11 et L14**, rien n'étant pris dans l'oracle : le moteur choisit l'office, la
+  liste des mémoires et les textes. Laudes, Prime, Tierce, Sexte, None, Vêpres et Complies entières, chaque jour de
+  2020-2050 : 11 323 sur 11 323 pour chacune (`npm run liturgie:heures` ; nombres : `tools/reference/README.md`, « Heures
+  entières »).
+- Vides des deux côtés, donc sans preuve : l'oraison de Prime (11 230 jours) et de Complies (toujours), qui est dans le
+  gabarit ou l'heure écrite en entier ; Tierce, Sexte et None du 2 novembre (31 jours).
+- Liste de Laudes : fichier, sorte et clé de `computeLaudesCommemorations` égaux à la liste prise dans l'oracle, 11 323
+  jours, dont 3 420 avec mémoire [exécuté ; script jetable].
+- Sources (ADR 0010, 3.2, point 6) : dans les 155 812 morceaux que rend le lot en 2020-2050 (petites heures : Tierce
+  seule), chaque mot de plus de trois lettres se trouve dans une source déclarée [exécuté ; script jetable].
+- Jours à part, avec Perl : `npm run test:oracle` (`office-orations.test.ts`). Sans base : `test/office/orations/` du moteur
+  et `test/liturgy/orations-reading.test.ts` de `tools/reference`.
 
 ## 9. Prime, Complies, antienne finale
 
@@ -847,9 +978,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   un verset changé. Le martyrologe est identique, lignes vides comprises : comparé aussi **sans** réduire les suites de
   lignes vides, ce que fait `normalizeHourText` et qui avait caché une ligne en moins 620 jours, après une annonce.
   Depuis la réunion des lots : 0 différente aussi avec l'office que le moteur choisit.
-- **Prime entière**, composée par `composeHour` : étiquettes, lignes et texte affiché égaux à DO **11 230 jours sur
-  11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
-  dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
+- **Prime entière**, de la date à l'heure, avec l'oraison du triduum (lot L11) : étiquettes, lignes et texte affiché égaux à
+  DO **11 323 jours sur 11 323**, dont 31 écrits en entier (défunts) ; `npm run liturgie:heures`, politique de fidélité.
 - `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune, son nom et
   l'année au Perl de DO **chaque jour de 1583 à 4099** (919 316 jours, 0 écart). Limite : c'est le même algorithme ;
   aucun martyrologe imprimé n'a été ouvert.
@@ -979,7 +1109,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `Infra octavam Epiphaniæ Domini` | après le dimanche, vaut `Oratio Dominica` ; clé de la mémoire de l'office concurrent | `or` 49, 386 |
 | `Sub unica conc` | mémoire jointe sous une seule conclusion | `or` 220 |
 | `Omit … Commemoratio` | aucune mémoire : l'heure s'arrête après l'oraison. Il faut un autre mot entre les deux (`or`). Dans la règle du temporal, à l'occurrence : aucune mémoire du sanctoral, sans qu'il faille un autre mot (`hc`, porté dans `src/precedence/`) | `or` 248 ; `hc` 686, 724 |
-| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, **pas porté**, lot L7) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
+| `no commemoratio` | aucune mémoire d'un autre office, sauf aux IIes Vêpres celle du lendemain (`or`, règle de l'office). Lu aussi dans deux autres règles : celle du temporal, à l'occurrence, comme la ligne précédente (`hc` 687, 725) ; celle de l'office du **lendemain**, quand ses Ires Vêpres suivent un autre jour du temporal : la mémoire du jour tombe (`hc` 1149, porté dans `src/concurrence/`) | `or` 399, 510, 661-666 ; `hc` 687, 725, 1149 |
 | `nocomm1960` | la mémoire écrite dans le fichier qui porte ce mot ne se dit pas, qu'il gagne ou soit commémoré (1er juin) | `or` 273, 400, 511 |
 | `No Sunday commemoratio` | pas de mémoire du dimanche | `hc` 1799 |
 | `Tempora none`, `Festum Domini`, `No prima vespera`, `No secunda Vespera` | occurrence et concurrence : lus par `src/precedence/` et `src/concurrence/`, pas par `OfficeRule` | `hc` 1790, 1241-1342, 1044, 1143 |
@@ -1069,7 +1199,8 @@ calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien so
 `empty-text`, sous leur étiquette ; le script, lui, reste celui de DO. Aucun cas en 2020-2026 parmi les textes que
 l'assembleur lit seul.
 
-**Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé) :
+**Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé alors ;
+sept heures entières, office du moteur, 2020-2050 : 8.4) :
 
 - ordre et étiquettes : 20 456 heures sur 20 456 ;
 - lignes fixes, omissions, conclusions : aucun écart. Une section vide des deux côtés se compte à part. Les parties
@@ -1097,18 +1228,15 @@ Aucune rubrique du Petit Office dans les copies du Code ni des *Variationes* : t
 
 ## 13. Questions ouvertes
 
-Aucune n'est tranchée. Tant que le propriétaire n'a pas répondu, le moteur suit DO.
+Aucune n'est tranchée. Tant que le propriétaire n'a pas répondu, le moteur suit le Code là où il est explicite, DO
+ailleurs.
 
-**Au registre** (19 entrées de la phase 5 ; détail et recommandation dans
-[decisions-rubriques.md](decisions-rubriques.md), « Office (phase 5) »).
-Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurenceVigilSecondVespers`,
-`lordsFeastReplacingSundayConcurrence`, `firstClassOctaveDaysConcurrence`, `allSoulsFirstVespers`,
-`immaculateConceptionVespers`, `monthWeeksOctoberNovember`. Ajoutées au lot L1 :
+**Au registre** (22 entrées de la phase 5 ; détail et recommandation dans
+[decisions-rubriques.md](decisions-rubriques.md), « Office (phase 5) »). Treize ont leur point de décision depuis le lot
+L7 : tableau du 3.6. Sept sont à valider, six sont des questions. Les neuf autres, ajoutées au lot L1, sont des questions :
 
 | Entrée | En une ligne | Lot |
 |---|---|---|
-| `newYearsEveConcurrence` | mémoire du 31 décembre au soir | L7 |
-| `concurrentUnderHighestRank` | mémoire perdue le 24 juin 2038 | L7, L11 |
 | `january12Scripture` | leçons du 12 janvier avant un dimanche 13 | L13 |
 | `saintJamesEpistleBeginning` | début de l'épître de S. Jacques, 2 mai 2021 | L13 |
 | `conversionOfSaintPaulLesson` | IIIe leçon du 25 janvier | L13 |
@@ -1128,10 +1256,10 @@ bréviaire de référence, relecture de CONC, affichage du triduum, présentatio
 diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies.
 Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
 
-**Relevées par les lots L2 à L6 et L14**, sans entrée encore (ADR 0010, section 10, points 17 à 24) : examen ou « Pater » ;
-mémoire du dimanche le 29 juin ; « Allelúja » des antiennes en Semaine sainte (4.3) ; reprise de l'antienne (4.4) ; répons
-au temps de la Passion (5.6) ; trois usages de DO sans numéro du Code trouvé ; fête de IIe classe, puis fête de Ire classe
-(section 3) ; martyrologe et *Variationes* de 1960 (section 9).
+**Relevées par les lots L2 à L6, L11 et L14**, sans entrée encore (ADR 0010, section 10, points 17, 18, 20 à 22, 24 et 25) :
+examen ou « Pater » ; mémoire du dimanche le 29 juin ; reprise de l'antienne (4.4) ; répons au temps de la Passion (5.6) ;
+trois usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* de 1960 (section 9) ; deux conclusions de suite
+à la mémoire de la Chaire de S. Pierre (8.3). Et, notée en 8.3 seulement : « Dómine, exáudi » d'un prêtre aux litanies.
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 
@@ -1142,8 +1270,8 @@ au temps de la Passion (5.6) ; trois usages de DO sans numéro du Code trouvé ;
 - Les parties hors du gabarit : relevées par l'oracle sur 2026 et les dates d'essai ; litanies, sur toutes les
   Laudes de 2020-2050 (lot L0). Une partie ajoutée une autre année serait comptée par l'oracle (`uncovered-lines`).
 - Propres locaux, votifs autres que le Petit Office : aucune heure essayée.
-- Les nombres de soirs et de jours viennent des études, non remesurés par une commande du dépôt : L2 et L7 les
-  refont.
+- Les nombres de soirs de la section 3 viennent du moteur (scripts jetables des lots L6 et L7 ; jours des décisions :
+  test avec la base). Les autres nombres de jours viennent des études, non remesurés par une commande du dépôt.
 - Les lignes de DO citées viennent des études ; relues au lot L1 : `hc` l. 958-1083, 1213-1316, 1340-1411, 1636-1650,
   1879-1922, 1967-1989, 2404-2459 ; `ho` l. 515-577 ; `sp` l. 58-122, 314-378 ; `sm` l. 91-141, 262-312, 418-455,
   900-912, 1505-1574, 1886-1945 ; `or` l. 60-80, 252-262, 780-829 ; `hy` l. 95-121 ; `pc` entier. Relues ou lues à la

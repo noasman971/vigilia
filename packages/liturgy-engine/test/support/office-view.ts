@@ -64,7 +64,7 @@ export function createTestView(
 ): OfficeView {
   const data = createTestCalendarData({ headers });
   const date = parseCivilDate(office.date);
-  const candidates = computeCalendarCandidates(date, 'horas', data, decisions, moment);
+  const candidates = computeCalendarCandidates(date, 'horas', data, decisions, { moment });
   const input = createOccurrenceInput(candidates, data, decisions);
   const origin = office.origin ?? (/^(?:Tempora|Commune)/.test(office.file) ? 'temporal' : 'sanctoral');
   const winning = createTestSide(office.file, office.rank, office.rule);

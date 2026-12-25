@@ -8,8 +8,8 @@
  * - **Demain vu de la veille** (moment `eve`, l. 307-320) : l'office des défunts n'a pas de premières Vêpres
  *   (1er novembre au soir) ; la vigile de Noël cède au IVe dimanche de l'Avent (23 décembre au soir).
  * - **Aujourd'hui, à Vêpres** (moment `second-vespers`, l. 324-355) : une vigile n'a pas de secondes Vêpres,
- *   sauf celle du 9 août ; un office de rang inférieur à 2 non plus, s'il y a un office du temps, **sauf du 7 au
- *   12 janvier** ; l'office des défunts finit après None quand le 2 novembre est un samedi.
+ *   sauf celle du 9 août (confirmation `laurenceVigilSecondVespers`) ; un office de rang inférieur à 2 non plus, s'il
+ *   y a un office du temps, **sauf du 7 au 12 janvier** ; l'office des défunts finit après None quand le 2 novembre est un samedi.
  *
  * Le saint ôté laisse ses mémoires (`@commemoentries`). Non porté : les branches des autres rubriques, et
  * `$caller` (heures appelées par une autre).
@@ -20,8 +20,10 @@
  */
 import type { CivilDate } from '../dates/civil-date.ts';
 import { readCivilDate } from '../calendar/office-string.ts';
+import { confirmWithTrace } from '../calendar/calendar-decisions.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { RuleId } from '../explanation/rule-catalogue.ts';
+import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import {
   describeSide,
   EMPTY_SIDE,
@@ -38,11 +40,28 @@ const SECOND_VESPERS_RANK = 2;
 const ALL_SOULS_EVENING_RANK = 1;
 
 /** Restriction : règle à noter, ou `null` s'il n'y a pas d'office à nommer, et ce qui reste du sanctoral. */
-type EveningRestriction = { readonly ruleId: RuleId | null; readonly sanctoral: OccurrenceSide };
+type EveningRestriction = {
+  readonly ruleId: RuleId | null;
+  readonly sanctoral: OccurrenceSide;
+  readonly decision?: AppliedDecision;
+};
 
-/** Vrai pour l'office des défunts (l. 348-350). */
-function isAllSouls(side: OccurrenceSide): boolean {
+/**
+ * Vrai pour l'office des défunts (l. 348-350).
+ * @param side Office lu.
+ */
+export function isAllSouls(side: OccurrenceSide): boolean {
   return /Omnium Fidelium defunctorum/i.test(readSideLine(side));
+}
+
+/**
+ * Les défunts n'ont pas de premières Vêpres (l. 307-311 ; confirmation `allSoulsFirstVespers`, VAR n. 58) : trace à
+ * noter avec la règle.
+ * @param decisions Réglages et carnet.
+ */
+export function confirmAllSoulsWithoutFirstVespers(decisions: OccurrenceInput['decisions']): AppliedDecision {
+  const outcome = 'sans premières Vêpres : l’office commence à Matines';
+  return confirmWithTrace('allSoulsFirstVespers', outcome, decisions, (value) => value).decision;
 }
 
 /** Office des défunts hors de ses heures : rang 1, ligne vide (`$srank = ''`) ; fichier et titre restent. */
@@ -55,10 +74,13 @@ function lowerAllSouls(side: OccurrenceSide): OccurrenceSide {
  * Demain vu de la veille (l. 294-320). Règles : VAR n. 58 ; CR n. 13, 30a, 34 (à vérifier). Le 1er novembre, DO abaisse le
  * sanctoral du 2 sans regarder lequel : quand le 2 est un dimanche, les défunts sont au 3 (T9), et rien n'est noté.
  */
-function restrictNextDay(sanctoral: OccurrenceSide, eve: CivilDate): EveningRestriction | null {
+function restrictNextDay(sanctoral: OccurrenceSide, input: OccurrenceInput): EveningRestriction | null {
+  const eve = readCivilDate(input);
   if (eve.month === 11 && eve.day === 1) {
-    const ruleId = isAllSouls(sanctoral) ? 'concurrence.eve-of-all-souls' : null;
-    return { ruleId, sanctoral: lowerAllSouls(sanctoral) };
+    const lowered = lowerAllSouls(sanctoral);
+    if (!isAllSouls(sanctoral)) return { ruleId: null, sanctoral: lowered };
+    const decision = confirmAllSoulsWithoutFirstVespers(input.decisions);
+    return { ruleId: 'concurrence.eve-of-all-souls', sanctoral: lowered, decision };
   }
   if (eve.month === 12 && eve.day === 23) {
     return { ruleId: 'concurrence.eve-of-christmas-vigil', sanctoral: EMPTY_SIDE };
@@ -71,12 +93,33 @@ function isEpiphanyWeek({ month, day }: CivilDate): boolean {
   return month === 1 && day > 6 && day < 13;
 }
 
+/** Vigile de S. Laurent, 9 août (l. 329). */
+const isLaurenceVigil = ({ file }: OccurrenceSide): boolean => /08-09/.test(file ?? '');
+
+/**
+ * La vigile de S. Laurent garde ses IIes Vêpres (l. 328-330 ; confirmation `laurenceVigilSecondVespers`). Le samedi n'est
+ * pas une question (Vêpres du dimanche), ni le dimanche (vigile omise).
+ */
+function noteLaurenceVigil(sanctoral: OccurrenceSide, { decisions, dayOfWeek }: OccurrenceInput): void {
+  if (dayOfWeek === 0 || dayOfWeek === 6) return;
+  const { decision } = confirmWithTrace(
+    'laurenceVigilSecondVespers',
+    'secondes Vêpres gardées',
+    decisions,
+    (value) => value,
+  );
+  const parameters = { file: describeSide(sanctoral) };
+  recordStep(decisions.recorder, 'concurrence.laurence-vigil-keeps-vespers', parameters, decision);
+}
+
 /** Aujourd'hui, vu à Vêpres (l. 324-355). Règles : CR n. 27, 34, 108 ; VAR n. 58 (à vérifier). */
 function restrictSameDay(state: OccurrenceState, input: OccurrenceInput): EveningRestriction | null {
   const { sanctoral, temporal } = state;
-  const line = readSideLine(sanctoral);
-  if (/vigilia/i.test(line) && !/08-09/.test(sanctoral.file ?? '')) {
-    return { ruleId: 'concurrence.vigil-ends-before-vespers', sanctoral: EMPTY_SIDE };
+  if (/vigilia/i.test(readSideLine(sanctoral))) {
+    if (!isLaurenceVigil(sanctoral)) {
+      return { ruleId: 'concurrence.vigil-ends-before-vespers', sanctoral: EMPTY_SIDE };
+    }
+    noteLaurenceVigil(sanctoral, input);
   }
   const isLow = sanctoral.value < SECOND_VESPERS_RANK && readSideLine(temporal) !== '';
   if (isLow && !isEpiphanyWeek(input.date)) {
@@ -98,9 +141,10 @@ export function restrictEveningSanctoral(state: OccurrenceState, input: Occurren
   const kind = input.moment?.kind;
   if (state.sanctoral.file === null || (kind !== 'eve' && kind !== 'second-vespers')) return state;
   const restriction =
-    kind === 'eve' ? restrictNextDay(state.sanctoral, readCivilDate(input)) : restrictSameDay(state, input);
+    kind === 'eve' ? restrictNextDay(state.sanctoral, input) : restrictSameDay(state, input);
   if (restriction === null) return state;
-  const { ruleId, sanctoral } = restriction;
-  if (ruleId !== null) recordStep(input.decisions.recorder, ruleId, { file: describeSide(state.sanctoral) });
+  const { ruleId, sanctoral, decision = null } = restriction;
+  const parameters = { file: describeSide(state.sanctoral) };
+  if (ruleId !== null) recordStep(input.decisions.recorder, ruleId, parameters, decision);
   return { ...state, sanctoral };
 }

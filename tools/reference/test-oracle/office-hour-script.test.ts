@@ -1,8 +1,8 @@
 // Assemblage d'une heure, face à Divinum Officium (DO) sur quelques dates (npm run test:oracle ; phase 5, lot L8) : ordre
 // des sections, étiquettes, lignes fixes, omissions, conclusions, heures écrites en entier.
 //
-// Deux tables de fournisseurs (`support/oracle-providers.ts`) : celle du moteur, où une partie que personne n'écrit
-// encore est « pas assemblée », comptée à part et jamais égale ; et une table de test qui rend les lignes de l'oracle, pour
+// Deux tables de fournisseurs : celle du moteur, où une partie que personne n'écrit encore est « pas assemblée », comptée
+// à part et jamais égale ; et une table de test (`support/oracle-providers.ts`), qui rend les lignes de l'oracle, pour
 // juger tout ce qui les entoure. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

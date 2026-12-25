@@ -1,7 +1,8 @@
-// Avancement de l'office divin, tel que trois documents le disent (réunion des lots L6, L8 et L9 : chacun avait gardé
+// Avancement de l'office divin, tel que les documents le disent (réunion des lots L6, L8 et L9 : chacun avait gardé
 // une phrase d'avant). Ces contrôles lisent le texte des fichiers, sans rien calculer :
 // - docs/office.md : les lots faits sont ceux de l'ADR 0010 (5.1), et aucun n'y est annoncé pour plus tard ;
 // - docs/fidelite.md : nombre de soirs particuliers de `hour-office.test.ts` (liturgy-cli) ;
+// - cinq documents disent les sept heures égales à DO : sous quelle politique, et ce que les réglages courants changent ;
 // - ADR 0010, section 7 : heures où les clés `script`, `text` et `preces` sont actives.
 // Chaque phrase périmée a ici sa copie, qui doit être refusée.
 import { readFileSync } from 'node:fs';
@@ -133,6 +134,47 @@ describe('docs/fidelite.md : soirs particuliers de hour-office.test.ts', () => {
       /`hour-office\.test\.ts`\) : (\d+ soirs particuliers[^;]*?2020-2050)/u,
     );
     expect(written).toBe(`${years.length} soirs particuliers, dont ${outside} hors de 2020-2050`);
+  });
+});
+
+describe('sept heures égales à DO : sous la politique de fidélité, pas sous les réglages courants', () => {
+  // Le nombre vient de `compute-hour.test.ts` (liturgy-cli, avec la base), qui recalcule ces heures.
+  const HOURS = readRepositoryFile('packages', 'liturgy-cli', 'test-content', 'compute-hour.test.ts');
+  const count = readGroup(HOURS, /const HOURS_CHANGED_BY_SETTINGS = (\d+);/u);
+  const documents: readonly (readonly [name: string, text: string])[] = [
+    ['docs/office.md', OFFICE],
+    ['docs/fidelite.md', FIDELITY],
+    ['docs/decisions/0010', DECISION],
+    ['CHANGELOG.md', readRepositoryFile('CHANGELOG.md')],
+    ['CLAUDE.md', readRepositoryFile('CLAUDE.md')],
+  ];
+
+  /** Paragraphe, ou point d'une liste, qui dit les sept heures égales ; le reste du document n'y change rien. */
+  function listClaims(text: string): readonly string[] {
+    return text
+      .split(/\n{2,}|\n(?=- )/u)
+      .map((block) => block.replace(/\s+/gu, ' '))
+      .filter((block) => /sept heures .* ég(?:ales|aux) à (?:DO|Divinum Officium)/iu.test(block));
+  }
+
+  /** Vrai si le passage dit la politique, et combien d'heures changent sous les réglages courants. */
+  const isExact = (claim: string): boolean =>
+    claim.includes('politique de fidélité') &&
+    claim.includes(`${count} heures ont un autre texte, chacune par une décision du registre`);
+
+  it.each(documents)('%s', (_name, text) => {
+    const claims = listClaims(text);
+    expect(claims.length).toBeGreaterThan(0);
+    expect(claims.filter((claim) => !isExact(claim))).toEqual([]);
+  });
+
+  it('refuse la phrase d’avant, sans politique', () => {
+    const before = damage(
+      OFFICE,
+      / sous la politique de fidélité ; sous les réglages\s+courants, [^.]*\./u,
+      '.',
+    );
+    expect(listClaims(before).every(isExact)).toBe(false);
   });
 });
 
