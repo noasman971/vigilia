@@ -1,6 +1,6 @@
 // Prières « $… » et « &… » de l'office (lot L5), sans base. Prières de remplissage.
 import { describe, expect, it } from 'vitest';
-import { expandPrayer, splitHourText } from '../../../src/office/prayers/expand-prayer.ts';
+import { expandPrayer, splitHourText, splitHourTexts } from '../../../src/office/prayers/expand-prayer.ts';
 import {
   PRAYER_FUNCTION_NAMES,
   readPrayerCall,
@@ -249,6 +249,58 @@ describe('autres appels', () => {
         prayer('Cum antiphona', 'Ant. Primus.\n&psalm(8,1)'),
       ]);
       expect(split('$Cum antiphona', nested)).toEqual(['Ant. Primus. /:‡:/', MARKED]);
+    });
+  });
+
+  describe('textes de sources différentes (`splitHourTexts`)', () => {
+    const originOf = (file: string) =>
+      ({
+        token: null,
+        parentheses: 'rubric',
+        sources: [
+          {
+            domain: 'horas',
+            file,
+            section: 'Ficta',
+            variantCondition: '',
+            lines: null,
+            provenance: 'proper-of-saints',
+          },
+        ],
+      }) as const;
+    const [proper, psalter] = [originOf('Sancti/07-07'), originOf('Psalterium/Ficta')];
+    const split = (...given: readonly (readonly [string, typeof proper])[]) =>
+      splitHourTexts(
+        context,
+        given.map(([text, origin]) => ({ text, origin })),
+      ).map((item) =>
+        item.kind === 'text'
+          ? [item.text, item.sources[0]?.file]
+          : 'text' in item
+            ? [item.text]
+            : [item.kind],
+      );
+
+    it('l’antienne d’un texte passe au psaume que le suivant appelle, et garde sa source', () => {
+      expect(split(['Ant. Primus.', proper], ['&psalm(8,1)\n\nVersus.', psalter])).toEqual([
+        ['Ant. Primus. /:‡:/', 'Sancti/07-07'],
+        ['8:1 Primus * /:‡:/ versus.'],
+        ['Versus.', 'Psalterium/Ficta'],
+      ]);
+    });
+
+    it('un texte qui finit par un saut de ligne laisse une ligne vide : pas de marque, comme DO', () => {
+      expect(split(['Ant. Primus.\n', proper], ['&psalm(8,1)', psalter])).toEqual([
+        ['Ant. Primus.', 'Sancti/07-07'],
+        ['8:1 Primus * versus.'],
+      ]);
+    });
+
+    it('un morceau par texte, même sans appel entre eux', () => {
+      expect(split(['Primus.', proper], ['Secundus.', psalter], ['Tertius.', psalter])).toEqual([
+        ['Primus.', 'Sancti/07-07'],
+        ['Secundus.\nTertius.', 'Psalterium/Ficta'],
+      ]);
     });
   });
 

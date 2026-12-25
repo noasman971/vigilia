@@ -3,6 +3,7 @@
 import { parseCivilDate } from '../../src/dates/civil-date.ts';
 import type { OfficeTextDay } from '../../src/office/texts/office-day.ts';
 import { createOfficeTexts, type OfficeTexts } from '../../src/office/texts/office-texts.ts';
+import type { DecisionContext } from '../../src/rubric-decisions/apply-decision.ts';
 import { createDecisionContext, createTestCalendarData, type TestHeader } from './calendar-data.ts';
 import { createTestTextLookup } from './mass-texts.ts';
 
@@ -49,17 +50,19 @@ export function officeSections(file: string, sections: Readonly<Record<string, s
  * Textes d'une heure.
  * @param headers Sections de l'office.
  * @param day Ce qui change du jour par défaut.
+ * @param decisions Réglages et carnet ; politique de fidélité par défaut.
  */
 export function createTestOfficeTexts(
   headers: readonly TestHeader[],
   day: Partial<OfficeTextDay> = {},
+  decisions: DecisionContext = createDecisionContext(),
 ): OfficeTexts {
   return createOfficeTexts(
     { ...TEST_OFFICE_DAY, ...day },
     {
       data: createTestCalendarData({ headers }),
       texts: createTestTextLookup(headers),
-      decisions: createDecisionContext(),
+      decisions,
     },
   );
 }
