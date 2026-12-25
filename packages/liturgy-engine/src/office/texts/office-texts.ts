@@ -48,7 +48,7 @@ export type OfficeText = { readonly text: string; readonly sources: readonly Hou
  */
 export function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
   if (side !== 1) return openOfficeFile(reader, file);
-  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date));
+  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date, reader.monthWeekReading));
 }
 
 /**
@@ -64,6 +64,7 @@ export function createOfficeTexts(
     ...input,
     domain: 'horas',
     date: day.date,
+    monthWeekReading: day.monthWeekReading,
     conditions: createOfficeConditionContext(day),
     sources: [],
     office: { isPaschaltide: day.week.includes('Pasc') },

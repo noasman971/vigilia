@@ -283,8 +283,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     commemoratio ». Chaque mémoire porte son côté : `Ant 1` ou `Ant 3`, et sa [Rule] (`ruleLines`). Quatre-Temps de
     septembre sous S. Matthieu, option `laudes-and-vespers` : leur antienne du soir est `[Ant 3]` de `Tempora/093-3` et
     `093-5` (VAR n. 37).
-  - **Pour L10 et L13.** La semaine du mois est `HourOffice.monthWeek`. La lecture des textes (`src/office/texts/`)
-    recalcule encore celle de DO : sous `last-weeks-omitted`, titre et textes ne s'accordent pas.
+  - **Pour L13.** La semaine du mois est `HourOffice.monthWeek`. Les textes s'ouvrent avec la même lecture des semaines
+    omises (`monthWeekReading`, passée au lecteur) : ne pas recalculer la semaine sans elle.
   - **Pour L16.** Le Petit Office n'a pas de mémoires : ne pas lire `commemorations`. L'Avent et le Carême
     de son formulaire suivent l'office de l'heure (`week` : le samedi soir, celle du dimanche) ; Noël, la date civile
     (`hc` l. 1885-1893).

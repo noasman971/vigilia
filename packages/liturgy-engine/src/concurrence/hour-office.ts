@@ -352,6 +352,15 @@ function computeHourMonthWeek(settled: SettledOffice, chosen: ChosenOffice): str
   return decideEveningMonthWeek({ date, reading, readings }, decisions);
 }
 
+/** Semaine du mois de l'heure, et la lecture dont elle vient : ses textes s'ouvrent avec la même. */
+function describeMonthWeek(
+  settled: SettledOffice,
+  chosen: ChosenOffice,
+): Pick<HourOffice, 'monthWeek' | 'monthWeekReading'> {
+  const { monthWeekReading } = chosen.civilInput;
+  return { monthWeek: computeHourMonthWeek(settled, chosen), monthWeekReading };
+}
+
 /** Schéma de Laudes de l'office choisi. */
 function chooseLaudsScheme(settled: SettledOffice, chosen: ChosenOffice): HourOffice['laudsScheme'] {
   const { civilInput, view } = chosen;
@@ -409,7 +418,7 @@ export function computeHourOffice(
     title: describeTitle(view),
     commune,
     week: view.week,
-    monthWeek: computeHourMonthWeek(settled, chosen),
+    ...describeMonthWeek(settled, chosen),
     season: computeLiturgicalSeason(view.date),
     color,
     laudsScheme: chooseLaudsScheme(settled, chosen),

@@ -21,6 +21,7 @@ import type { RuleLines } from '../data/rule-lines.ts';
 import type { CivilDate, DayOfWeek } from '../dates/civil-date.ts';
 import type { LiturgicalSeason } from '../dates/liturgical-season.ts';
 import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
+import type { MonthWeekReading } from '../dates/month-week.ts';
 import type { ExplanationStep } from '../explanation/explanation-step.ts';
 import type { CommuneReference } from '../precedence/precedence.ts';
 import type { WinnerOrigin } from '../precedence/winner.ts';
@@ -168,6 +169,11 @@ export type HourOffice = HourOfficeBase & {
    * l'office : le samedi soir, celle du dimanche qui commence (CR n. 193, à vérifier).
    */
   readonly monthWeek: string | null;
+  /**
+   * Semaines omises en octobre et en novembre, telles que l'heure les lit (décision `monthWeeksOctoberNovember`) : ses
+   * textes s'ouvrent avec la même lecture. Absent : lecture de DO.
+   */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
   /** Temps du jour de l'office (`officeDate`). */
   readonly season: LiturgicalSeason;
   /** Couleur, ou `null` si aucune règle ne s'applique (aucun cas au calendrier de 1960). */

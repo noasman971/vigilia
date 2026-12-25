@@ -34,6 +34,7 @@ import type { CalendarData, FileId, TextDomain, TextLookup } from '@vigilia/cont
 import { computeOfficeMonthWeek, usesMonthWeek } from '../calendar/office-string.ts';
 import { processConditionalLines, type ConditionContext } from '../conditions.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
+import type { MonthWeekReading } from '../dates/month-week.ts';
 import { normalizeFileId } from '../data/domain-fallback.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import { expandKeptReferences, type ReferenceTarget } from './kept-references.ts';
@@ -75,6 +76,8 @@ export type TextReader = {
   readonly sources: TextSource[];
   /** Lecture de l'office ; absente à la messe. */
   readonly office?: OfficeReading;
+  /** Semaines omises en octobre et en novembre (heures de l'office) ; absent : lecture de DO. */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
 };
 
 /**
@@ -165,7 +168,7 @@ export type OfficeFile = {
 export function openOfficeFile(
   reader: TextReader,
   file: FileId,
-  monthWeek: string | null = computeOfficeMonthWeek(reader.date),
+  monthWeek: string | null = computeOfficeMonthWeek(reader.date, reader.monthWeekReading),
 ): OfficeFile {
   const normalized = normalizeFileId(file);
   if (!usesMonthWeek(normalized)) return { file: normalized, overlay: null };
