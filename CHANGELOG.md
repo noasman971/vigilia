@@ -136,6 +136,16 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   Divinum Officium, même sous l'autre option. Rien ne change sous le réglage courant.
 - `liturgie:comparer -- --hours` : 145 clés actives. Un écart des réglages s'explique aussi par les décisions que l'heure
   comparée consulte seule (`listHourDecisions`).
+- **Matines, donc les huit heures entières**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050 (90 584
+  heures) : invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons, répons, *Te Deum*, oraison. L'app n'en montre
+  encore aucune.
+- Matines : aucune bénédiction de saint à la dédicace d'une basilique, antienne manquante visible, plus de paragraphe vide.
+  L'explication de chaque leçon nomme le livre lu.
+- `liturgie:comparer -- --hours` : 156 clés actives, onze de plus pour Matines.
+- Sept décisions que consultent les textes d'une heure sont mesurées : jours, options et impact au registre et au dossier du
+  propriétaire (`january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`,
+  `singleNocturnSundayVersicle`, `fridayBeforePentecostMagnificat`, `easterOctaveNuncDimittis`, `aprilRogationLitanies`).
+- `liturgy-cli hour` : le cas des mémoires « pas encore calculées » n'existe plus, ni `areCommemorationsComputed` dans `--json`.
 
 ## [phase-2] — 2026-12-23
 

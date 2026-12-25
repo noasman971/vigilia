@@ -343,42 +343,32 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     `commonConclusion` et `litany`, rendues par `readOrationContent` (`tools/reference`), actives.
   - **La liste n'est jamais refiltrée** : `HourOffice.commemorations` est ce qui se dit. `concurrent` peut être non nul
     sans mémoire dite. Un texte de mémoire introuvable (titre, antienne, verset, oraison) est **une** absence.
-  - **Pour L12 et L13.** L'oraison de Matines est écrite (`ORATION_PROVIDERS`) ; aucune clé ne la compare encore.
-- **L12.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
+  - **Matines.** Leur oraison a sa clé, `hours.matins.collect`, active depuis la réunion des huit heures.
+- **L12.** **Fait, relu, corrigé et réuni le 25 décembre 2026.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
   Preuve : clés `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions` ; 21 janvier, 12 avril, 14 et 15 mai,
   1er, 6 et 25 décembre 2026, 5 avril 2027. Fait : `MatinsPlan` (type de 1960, invitatoire, hymne, nocturnes avec leurs
   bénédictions et le rang de leurs leçons) ; une fonction par partie, contexte `MatinsContext`, le même que celui des
-  petites heures. Les cinq clés, et le script des trois sections, à 0 écart de 2020 à 2050, l'office pris dans l'oracle
-  (`readMatinsContent`, `tools/reference/src/liturgy/matins-reading.ts`). Reste à le refaire avec l'office que calculent
-  L6 et L7.
+  petites heures. Les cinq clés, et le script des trois sections, à 0 écart de 2020 à 2050, l'office pris dans l'oracle, puis,
+  à la réunion des huit heures, choisi par le moteur (`readMatinsContent`,
+  `tools/reference/src/liturgy/matins-reading.ts`).
   - **Type partagé.** `HourScriptCall` : un appel que le fournisseur développe lui-même. Le script garde son jeton
     (« &lectio(1) ») ; l'heure composée met ses paragraphes à sa place, ou dit qu'elle n'est pas assemblée
     (`HourPart.isAssembled`). Un paragraphe sans titre où il ne reste que des lignes vides n'est pas rendu. `NocturnPsalmody.versicle` : le verset d'un nocturne, texte ou absence.
-  - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Verset du nocturne après
-    l'Ascension (Code : psautier du temps pascal ; DO : fête de l'Ascension ; 262 jours) : 63 féries, VAR n. 29a ; 31
-    vigiles de la Pentecôte, VAR n. 32 et CR n. 171a ; 130 fêtes de IIIe classe et 7 samedis de la Vierge, CR n. 169a ;
-    31 dimanches, CR n. 166c (VAR n. 30 ne dit rien du verset). Verset du 2 au 12 janvier (Code : psautier ; DO : Noël ou
-    Épiphanie ; 252 jours) : 211 féries, VAR n. 22a et 23a ; 41 samedis de la Vierge, CR n. 169a. Sans numéro du Code
-    trouvé : une seule antienne par nocturne aux fêtes du temps pascal à antiennes propres (96 jours) ; « Divínum
-    auxílium » gardé à la dédicace d'une basilique (58 jours).
-- **L13.** Remplit `src/office/matins/lessons.ts` (`buildLessonCall`). Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
-  rend pas). `Special Lectio` se lit dans `rules.commune`. Une leçon ne se cherche pas par `findProperText` : DO ne
+  - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO : section 10, points 26, 27 et 29.
+- **L13.** **Fait, relu, corrigé et réuni le 25 décembre 2026.** Remplit `src/office/matins/lessons.ts` (`buildLessonCall`).
+  Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne rend pas). `Special Lectio` se lit dans `rules.commune`. Une leçon ne se cherche pas par `findProperText` : DO ne
   passe pas par `getproprium` ([office.md](../office.md), 6.1). Répons au temps de la Passion : section 10, point 21.
   Preuve : `lessons`, `responsories`, `teDeum` ; 12 janvier 2030, 2 mai 2021, 25 janvier. `scripture` est un choix de
   l'office : L6. Fait : `computeMatinsLesson` rend une leçon, son répons ou le *Te Deum* ; un « livre » (`LessonBook`) dit d'où
   se lit chaque section ; décisions `january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`. Les
-  trois clés et les Matines entières (oraison prise dans l'oracle) à 0 écart de 2020 à 2050, l'office pris dans l'oracle.
-  Reste à le refaire avec l'office de L6 et L7 et l'oraison de L11.
+  trois clés et les Matines entières à 0 écart de 2020 à 2050, l'office, puis l'oraison, pris d'abord dans l'oracle ; depuis la
+  réunion des huit heures, tout vient du moteur.
   - **Types partagés.** `MatinsContext.rules` a aussi la règle du commun ; `MatinsRule.apostleBooks` (« StJamesRule= »).
     Depuis la relecture, `LessonSource.ruleId` et `FirstNocturnBook.ruleId` : la règle qui dit d'où vient la leçon ; `null`,
     la leçon ne s'y lit pas, ou la règle d'une décision le dit déjà. Elle n'est notée que pour la leçon lue
     (`noteLessonSource`). L'explication ne passe pas par la comparaison avec DO : `listExplanationProblems`
     (`liturgy-engine/test/support/matins-explanation.ts`) la confronte au texte lu, avec et sans base.
-  - **Question au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Le 11 mai (Ss. Philippe et Jacques), DO
-    lit l'Écriture du jour quand elle est de l'épître de S. Jacques, à la place des leçons que la fête écrit (`sm` l. 905-913,
-    1916-1921 ; 6 jours). Code : l'Écriture courante, « unless there are proper or specially assigned lessons » (CR n. 221a,
-    traduction de l'aide de DO, à vérifier ; n. 217a pour neuf leçons). (a) Comme DO ; (b) les leçons de la fête, recommandé.
-    Sans numéro trouvé : la leçon du mois du samedi de la Vierge (364 jours).
+  - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO : section 10, points 28 à 30.
 - **L14.** Capitule, verset du répons bref ([office.md](../office.md), section 9), leçon brève, martyrologe du lendemain et
   lune, années bissextiles. Lit `Doxology=` dans `rules.office` et `rules.commemoration`. Preuve : `chapter`,
   `shortResponsory`, `shortLesson`, `martyrology` de Prime ; 4 juin, 1er juillet, 2 novembre et 31 décembre 2026, 28 et
@@ -581,12 +571,14 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
 - Huit ouvertes avant la phase, établies au lot L7, avec leurs jours. À valider : `sameClassConcurrence`
   (`preceding-day`, n. 105 ; 1er juillet 2038), et quatre où DO suit la règle : `lordsFeastReplacingSundayConcurrence`,
   `allSoulsFirstVespers` (VAR n. 58), `immaculateConceptionVespers`, `monthWeeksOctoberNovember` (VAR n. 38 et 39 ; les textes
-  suivent son option, [office.md](../office.md), 3.6 ; leçons de Matines : L13). Questions :
+  suivent son option, leçons de Matines comprises : [office.md](../office.md), 3.6). Questions :
   `septemberEmberUnderMatthew`, `laurenceVigilSecondVespers`, `firstClassOctaveDaysConcurrence`.
 - Trois ouvertes au lot L7 : `secondClassFeastBeforeFirstClass` (point 23) et `holyWeekAntiphonAlleluia` (point 19), à
   valider, sans aucun jour de 2020-2050 ; `eveningMonthWeek`, question.
 - Onze ouvertes au lot L1, toutes `pending` ; `newYearsEveConcurrence` et `concurrentUnderHighestRank` ont leur point de
-  décision depuis L7 ; lot de chacune : [office.md](../office.md), section 13.
+  décision depuis L7 ; sept autres, que consultent les textes d'une heure, ont le leur depuis leur lot, leurs jours et leur
+  impact depuis la réunion des huit heures ; les deux du Petit Office attendent L16. Détail :
+  [office.md](../office.md), section 13.
 - `concurrentUnderHighestRank`, `january12Scripture`, `saintJamesEpistleBeginning` et `aprilRogationLitanies` ont une
   recommandation autre que `do`. Aucune n'est appliquée : la question reste ouverte jusqu'à la réponse du
   propriétaire.
@@ -638,7 +630,7 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
     vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
     jour de 2020-2050.
 
-**Rubriques relevées par les lots L2 à L6, L11 et L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
+**Rubriques relevées par les lots L2 à L6 et L11 à L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
 depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
@@ -678,6 +670,28 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
     2020-2050). DO dit deux conclusions de suite : celle de S. Paul, puis celle de S. Pierre ([office.md](../office.md), 8.3).
     N. 249 : une seule conclusion, à la fin de la dernière oraison ; n. 110 : ces deux oraisons n'en font qu'une. (a) Deux
     conclusions, comme DO ; (b) une seule, celle de la dernière oraison, recommandé.
+26. **Matines, verset du nocturne après l'Ascension** (relevé par L12 ; 262 jours de 2020-2050). DO dit ceux de la fête de
+    l'Ascension jusqu'à la vigile de la Pentecôte ; le Code et les *Variationes* renvoient au psautier du temps pascal : 63
+    féries, VAR n. 29a ; 31 vigiles de la Pentecôte, VAR n. 32 et CR n. 171a ; 130 fêtes de IIIe classe et 7 samedis de la
+    Vierge, CR n. 169a ; 31 dimanches, CR n. 166c (VAR n. 30 ne dit rien du verset). (a) Comme DO ; (b) le psautier du temps
+    pascal, recommandé, numéros à vérifier.
+27. **Matines, verset du 2 au 12 janvier** (relevé par L12 ; 252 jours). DO dit celui de Noël ou de l'Épiphanie ; les textes
+    écrits renvoient au psautier : 211 féries, VAR n. 22a et 23a ; 41 samedis de la Vierge, CR n. 169a. (a) Comme DO ; (b) le
+    psautier, recommandé, numéros à vérifier.
+28. **Matines du 11 mai, SS. Philippe et Jacques** (relevé par L13 ; 6 jours : 2020, 2023, 2034, 2039, 2045, 2050). DO lit
+    l'Écriture du jour quand elle est de l'épître de S. Jacques, à la place des leçons que la fête écrit (`sm` l. 905-913,
+    1916-1921). Code : l'Écriture courante, « unless there are proper or specially assigned lessons » (CR n. 221a, traduction
+    de l'aide de DO ; n. 217a pour neuf leçons). (a) Comme DO ; (b) les leçons de la fête, recommandé.
+29. **Matines, trois usages de DO sans numéro du Code trouvé** (L12, L13) : une seule antienne par nocturne aux fêtes du temps
+    pascal qui ont les leurs, en semaine (96 jours) ; « Divínum auxílium » gardé à la dédicace d'une basilique (58 jours ; n. 208
+    renvoie à l'Ordinaire) ; 3e leçon du samedi de la Vierge prise à la série des mois (364 jours). (a) Comme DO, recommandé ;
+    (b) attendre le bréviaire de référence (point 2).
+30. **Lettres hébraïques des Lamentations, 15 septembre** (relevé à la réunion des huit heures ; leçons 1 à 3 de
+    `Sancti/09-15`, 27 jours). La base les écrit entre parenthèses, « (Beth) » ; au triduum, sans parenthèses, « Beth. ».
+    L'app dit les parenthèses d'une leçon comme du texte ([office.md](../office.md), 11.7) : les lettres se lisent donc aux deux
+    endroits. (a) Dites, recommandé, comme DO les montre ; (b) en petite rubrique, non dites.
+31. **Litanies du 25 avril, prêtre ou diacre** (relevé par L11). DO écrit « Dómine, exáudi » avant les litanies, même pour un
+    prêtre (`sp` l. 370) ; n. 247 lui donne « Dóminus vobíscum ». (a) Comme DO ; (b) n. 247, recommandé.
 
 Déjà au registre : les reports de l'Écriture (`january12Scripture`, `saintJamesEpistleBeginning` ;
 [office.md](../office.md), 5.5). Le mot `Initia cum Responsory` (`sm` l. 1878) est reconnu, pas porté : aucun report ne le
@@ -695,10 +709,10 @@ demande en 1960.
   nouvelle signalée (L4) ; psaumes et prières de 2026 égaux à DO (L5). Détail : [office.md](../office.md) et
   [fidelite.md](../fidelite.md).
 - **Supposé** : la durée et la taille de l'oracle entier.
-- **Vérifié à la réunion des lots L6 à L11 et L14** : sept heures entières, de Laudes à Complies, chaque jour de 2020-2050,
-  avec l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
-- **Pas testé** : Matines (lots L12 et L13) ; propres locaux ; votifs autres que `C12` ; performance ; oracle sous Linux ;
-  heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
+- **Vérifié à la réunion des lots L6 à L14** : les huit heures entières, chaque jour de 2020-2050, avec l'office et les
+  mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
+- **Pas testé** : propres locaux ; votifs autres que `C12` ; durée sur un téléphone, ou sur un poste au repos ; oracle des
+  heures sous Linux ; heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
 
 ## 12. Conséquences
 

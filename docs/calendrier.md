@@ -262,8 +262,8 @@ d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches 
 l'office **et à la messe** (clés `horas.title` et `missa.title` ; 276 jours chacune en
 2020-2050, ceux dont le titre porte la semaine). `officestring` ajoute en effet la semaine et le mois
 (« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
-commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
-leçons de Matines. Les textes de la messe ne sont pas
+commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). À l'office : les
+leçons de Matines et l'antienne du *Magníficat* ([office.md](office.md), 3.6). Les textes de la messe ne sont pas
 touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). La question couvre les leçons et les
 deux titres. Son point de décision est écrit depuis le lot L7 pour les heures de l'office (semaine du mois et titre de
 l'heure ; un écart des réglages lui est attribué), et leurs textes suivent son option : l'antienne de Magnificat du samedi

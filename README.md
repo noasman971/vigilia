@@ -48,7 +48,7 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
   [docs/validation-des-rubriques.md](docs/validation-des-rubriques.md).
 - Ligne de commande (`@vigilia/liturgy-cli`, lot P16) : `day <AAAA-MM-JJ> [--explain]` et
   `mass <AAAA-MM-JJ>`, avec les décisions de rubriques encore ouvertes que le jour consulte. Depuis la phase 5,
-  `hour <AAAA-MM-JJ> <heure>` : une heure de l'office, et ce qui lui manque encore.
+  `hour <AAAA-MM-JJ> <heure>` : une heure de l'office, entière, avec ses sources.
 - Performance (`npm run liturgie:mesurer`, lot P17) : un jour (office, plan et propres de la messe)
   prend environ 0,5 ms de médiane sur le poste de développement, environ 2,5 ms sans compilation à la
   volée. Sur un téléphone : pas encore mesuré. Voir [docs/calendrier.md](docs/calendrier.md),
@@ -107,7 +107,7 @@ npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/RE
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : clés de l'Ordo, propres et leurs sources (base exigée) |
-| `npm start -w @vigilia/liturgy-cli -- hour <AAAA-MM-JJ> <heure>` | Heure de l'office (`matins` à `compline`) : office, parties, sources, ce qui manque encore (base exigée) |
+| `npm start -w @vigilia/liturgy-cli -- hour <AAAA-MM-JJ> <heure>` | Heure de l'office (`matins` à `compline`) : office, parties, sources (base exigée) |
 | `npm run start -w @vigilia/mobile` | Lance l'app et affiche un QR code pour Expo Go (base exigée) |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android, dans Expo Go (base exigée) |
 

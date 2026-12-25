@@ -166,7 +166,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la comparaison la dit « non mesurée »
   (27 des 43 au lot P08 ; les 16 autres, confirmations et entrées à une option, n'apparaissent pas au
   rapport). Le même fichier nomme les points écrits hors de la phase 2 : l'ordinaire de la messe
-  (`DECISION_POINTS_OUTSIDE_PHASE_2`) et les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, lot L7).
+  (`DECISION_POINTS_OUTSIDE_PHASE_2`) et les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, vingt entrées).
 - Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et

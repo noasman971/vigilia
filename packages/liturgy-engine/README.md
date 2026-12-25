@@ -179,13 +179,12 @@ dossier. `computeMatinsLesson` rend une leçon, puis son répons ou le *Te Deum*
 l'heure. Un « livre » (`lesson-book.ts`) dit d'où se lit chaque section, et l'explication nomme celui de la leçon lue ;
 `first-nocturn.ts` choisit l'Écriture que la [Rule] demande (décisions `january12Scripture`,
 `saintJamesEpistleBeginning`), `lesson-source.ts` la source de chaque leçon, `lesson-text.ts` son texte (décision
-`conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te Deum*. Matines ne manquent plus que
-de leur oraison (lot L11).
+`conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te Deum*. L'oraison vient du lot L11.
 
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
-`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. De Laudes à Complies, les
-sept heures sont entières ; Matines montrent ce qui leur manque (`isAssembled`). L'app ne s'en sert pas encore.
+`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Les huit heures de l'office du jour sont
+entières, égales à Divinum Officium de 2020 à 2050 (`npm run liturgie:heures`). L'app ne s'en sert pas encore.
 
 Code de Vigilia, rien de porté :
 
@@ -288,7 +287,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (85 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `DECISION_POINTS_OF_THE_HOURS`, `hasDecisionPoint(id)`, `isDecisionOfTheHours(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré : l'ordinaire (`lowMassIncensation`) et les heures de l'office (treize, lot L7) ; vrai si le point est écrit et mesuré ; vrai si seules les heures la consultent. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (`aprilRogationLitanies`, `easterOctaveNuncDimittis`, `fridayBeforePentecostMagnificat`, `singleNocturnSundayVersicle`, `january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`). |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `DECISION_POINTS_OF_THE_HOURS`, `hasDecisionPoint(id)`, `isDecisionOfTheHours(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré : l'ordinaire (`lowMassIncensation`) et les heures de l'office (vingt : treize du lot L7, sept que consultent les textes d'une heure) ; vrai si le point est écrit et mesuré ; vrai si seules les heures la consultent. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (aucune au 25 décembre 2026). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |
