@@ -157,6 +157,14 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Explication des heures : chaque phrase nomme l'office, le commun ou la fête d'où vient le texte, à Matines et aux petites
   heures aussi ; la rubrique de tête (Pâques, Jeudi et Vendredi saints) a sa règle ; dans l'octave de Pâques, c'est une
   antienne, et non un verset, qui tient lieu de capitule.
+- Relecture des huit heures. Aucun texte ne change de 2020 à 2050 ; ce qui change :
+  - un texte qui manquerait à la base se voit, là où il se taisait : seconde moitié d'une leçon réunie, éloges du martyrologe,
+    répons bref propre, verset de Prime, antienne que la règle remplace ;
+  - l'explication dit propres à Divinum Officium trois usages que le Code contredit : bénédictions de Matines un samedi 16
+    juillet, celle du lundi des Rogations, verset de Laudes et de Vêpres le dimanche après l'Ascension. Elle ne parle plus de
+    leçons réunies les deux jours où il n'y en a pas, nomme les deux lieux du répons bref et du verset le 14 septembre, et le
+    fichier où se lit l'oraison des Quatre-Temps de septembre ;
+  - trois questions de plus au propriétaire (ADR 0010, section 10, points 33 à 35).
 
 ## [phase-2] — 2026-12-23
 

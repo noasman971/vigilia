@@ -643,8 +643,9 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
     d'entrée au registre : aucun jour de 2020-2050. Mesuré au lot L15, sur une année de chaque type : sept soirs, en 2004, 2009
     et 2011, seuls écarts de ces 45 années ([office.md](../office.md), 10.3).
 
-**Rubriques relevées par les lots L2 à L6 et L11 à L15** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
-depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
+**Rubriques relevées par les lots L2 à L6 et L11 à L15, puis par la relecture des huit heures** (points 33 à 35 ; rien n'est
+tranché ; les points 19 et 23 ont leur entrée au registre depuis le lot L7 ; ailleurs, le moteur suit DO sous toute politique, même
+où le Code est explicite ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
     (`Ordinarium/Completorium`). N. 147 : le « Pater », et l'examen à sa place quand Complies finissent la journée. (a)
@@ -711,6 +712,20 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
     Ascensionis sicut in feriis huius temporis » ; seuls sont propres les capitules, les antiennes du *Benedíctus* et du
     *Magníficat*, et l'oraison. Les féries qui l'entourent gardent les versets de la fête, chez DO aussi. (a) Comme DO ; (b) ceux
     de l'Ascension, à leur heure, recommandé, si le bréviaire de référence (point 2) compte bien le verset parmi ces parties.
+    Règles à part, propres à DO : `lauds.sunday-after-ascension-versicle` et `vespers.…`. Les deux mémoires n'en ont pas.
+33. **Matines du samedi 16 juillet** (`Sancti/07-16sab` ; 5 jours : 2022, 2033, 2039, 2044, 2050). Cet office est celui de la Vierge
+    le samedi. DO ne le reconnaît qu'au nom du fichier : il dit l'absolution et les bénédictions du jour de la semaine (`sm`
+    l. 567, 652-657). CR n. 209 : celles de cet office lui sont propres. (a) Comme DO ; (b) l'absolution et les bénédictions de
+    `Commune/C10 [Benedictio]`, recommandé (n. 209). Liée à `carmelOnSaturday` (registre), qui demande si cet office se dit bien ce
+    jour-là : à répondre ensemble.
+34. **Matines du lundi des Rogations, première bénédiction** (`Tempora/Pasc5-1r` ; 8 jours : 23 mai 2022, 6 mai 2024, 3 mai
+    2027, 22 mai 2028, 3 mai 2032, 23 mai 2033, 23 mai 2044, 24 mai 2049). DO y lit la Ire épître de S. Pierre, sans homélie, et garde
+    « Evangélica léctio » (`sm` l. 618-623), la bénédiction d'une homélie sur l'évangile. (a) Comme DO ; (b) la série du jour de la
+    semaine, comme les autres féries sans homélie, recommandé (n. 208 et 222b).
+35. **S. Jeanne de Chantal, invitatoire** (21 août ; 26 jours). La base donne deux cas du nom : l'accusatif, pour l'oraison, et une
+    ligne `Invit=` au génitif, « Joánnæ Francíscæ ». DO ne prend jamais cette ligne : son motif attend « N.. » (`sp` l. 808), et
+    l'invitatoire finit par « beátæ N. ». Il dit donc « beátæ Joánnam Francíscam ». (a) Comme DO ; (b) la ligne `Invit=` de la base,
+    recommandé : elle est écrite pour ce texte, et rien n'est décliné. Dans les deux cas, signaler le motif à DO.
 
 Déjà au registre : les reports de l'Écriture (`january12Scripture`, `saintJamesEpistleBeginning` ;
 [office.md](../office.md), 5.5). Le mot `Initia cum Responsory` (`sm` l. 1878) est reconnu, pas porté : aucun report ne le

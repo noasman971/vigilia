@@ -25,13 +25,14 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   politique de fidélité, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; sous les réglages
   courants, 25 heures ont un autre texte, chacune par une décision du registre. 156 clés actives, 0 écart. Vingt décisions
   des heures, toutes mesurées.
-- L15 (jours à part) fait sur la même branche (même jour), **à relire** : `docs/office.md`, section 10, refaite ; un exemple par
-  genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; aucun texte changé, des phrases de
-  l'explication corrigées ; comparé à DO hors de 2020-2050 aussi (section 10.3).
+- L15 (jours à part) fait sur la même branche (même jour) : `docs/office.md`, section 10, refaite ; un exemple par
+  genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; comparé à DO hors de 2020-2050 aussi
+  (section 10.3). Huit heures et L15 relus sous deux angles et corrigés (même jour), aucun texte changé : textes manquants dits
+  absents (10.1), usages de DO contre le Code sous leur règle (`isDoOnly`), points 33 à 35.
 - Ensuite : L16 (Petit Office), L18 (écran), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
-- Attend le propriétaire : ADR 0010, section 10 (points 17 à 32 : rubriques relevées par L2 à L6 et L11 à L15 ; seuls 19 et 23 ont leur
-  entrée au registre).
+- Attend le propriétaire : ADR 0010, section 10 (points 17 à 35 : rubriques relevées par L2 à L6, L11 à L15 et la relecture des huit
+  heures ; seuls 19 et 23 ont leur entrée au registre ; les autres suivent DO, même contre un Code explicite).
 - Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
 **Phase 4, première partie mergée** (24 décembre 2026 ; PR `noasman971/vigilia#19` pour Expo, `#20` pour la phase) : temps liturgique d'un jour
@@ -698,6 +699,11 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Conditions de l'office** : sans sujet écrit, une condition lit `tempore` ; `KNOWN_CONDITIONS` (`office-texts.test.ts`) la
   relève aussi. Condition nouvelle sur `tempore`, `die` ou `ad` : compléter cette liste et la table du soir. `$dayname[1]`
   contient aussi la ligne du commun (« vide Commune … »).
+- **Un `null` qui se tait** : dans l'office, une section que la règle ou un autre texte appelle et que la base n'a pas se rend
+  `HourAbsence`, jamais `null` ni un repli muet ; les offices qui ne l'ont vraiment pas sont nommés dans le code. L'égalité avec DO
+  ne le voit pas (rien ne manque). Contrôle : `hideSection`, `special-days.test.ts`.
+- **Décision qui ne change que le texte d'une heure** : l'office reste le même, `computeHourOffice` ne la voit pas. Lire
+  `explanation.decisions` de l'heure **et** de son office (`listChangedHours`, `compute-hour.test.ts`).
 - **`findProperText`** : `null`, la section n'existe pas, prendre le défaut ; texte vide, ne rien dire. Ne pas y chercher une
   leçon de Matines.
 - **Fournisseur d'une partie de l'office** (`hour-provider.ts`) : ni `parts: []`, ni ligne de titre « #… » (le calcul s'arrête). Il
