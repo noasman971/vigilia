@@ -4,7 +4,8 @@ Règles et adresses des textes : chapelet, Angélus, litanies, prières courante
 le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-rappels.md). Écrans :
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
-État au 25 décembre 2026 : textes relevés, **rien n'est codé**.
+État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
+(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1). Aucun écran ne les montre encore.
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
@@ -31,7 +32,8 @@ cette branche ou `main` (36 661 textes, autre empreinte). Aucune prière ci-dess
 **Vérifié le 25 décembre 2026**, par des scripts jetables, puis par une relecture à part : les 67 adresses écrites avec leur
 section existent, avec une seule variante, et disent ce qui est annoncé. Sauf les deux gabarits cités (section 5), elles ont
 le même texte dans la base de la phase 2 (`public-p04`). `rawOf` rend chaque prière prête entière après `parseMarkup`
-(`@vigilia/text-markup`). Le lot D1 en fait un test durable. **Pas testé** : leur rendu à l'écran.
+(`@vigilia/text-markup`). Un test le refait à chaque fois sur la vraie base, pour chaque prière du catalogue
+(`apps/mobile/test-content/devotions/prayers.test.ts`). **Pas testé** : leur rendu à l'écran.
 
 Abréviations : `CP` = `horas` `Psalterium/Common/Prayers` ; `MA` = `horas` `Psalterium/Mariaant` ; `MS` = `horas`
 `Psalterium/Special/Minor Special` ; `FD` = `horas` `Tempora/Pent01-4`. « l. 4-56 » : lignes de la section, comptées
@@ -55,8 +57,8 @@ depuis 1.
 - Une dévotion n'a pas d'heure ni d'office : son contexte est neutre. Aucun *Glória Patri* n'y tombe à cause du jour, même
   aux trois jours saints. C'est l'état d'ici la réponse, pas une règle trouvée (question 20).
 - **« * » en tête d'une doxologie** (`jam-lucis` l. 21, `te-lucis` l. 11, `veni-creator` l. 32) : marque de Divinum Officium,
-  pour la strophe qu'un autre jour remplace. DO l'ôte à l'affichage (`specials/hymni.pl`, l. 55). Le lot D1 aussi, dans une
-  hymne et en tête de ligne seulement : l'astérisque d'un verset, lui, se dit et reste.
+  pour la strophe qu'un autre jour remplace. DO l'ôte à l'affichage (`specials/hymni.pl`, l. 55). L'app aussi (`read-prayer.ts`),
+  dans une hymne et en tête de ligne seulement : l'astérisque d'un verset, lui, se dit et reste.
 
 ### États d'une prière
 
@@ -141,7 +143,9 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 ## 5. Prières courantes
 
 État « prête », sauf mention. La clé sert aux liens, aux rappels et à la sauvegarde : elle ne change plus une fois
-publiée.
+publiée. Une adresse qui change ici change aussi dans `prayer-catalogue.ts`. Les noms de la liste s'écrivent sans accents de
+lecture ; l'app dit « Prière à saint Michel », « Oraison des anges gardiens », « Action de grâces », « Prière de saint
+Thomas » et « Prière de saint Bonaventure » (règle 7 : à valider).
 
 | Groupe | Prière | Clé | Adresse |
 |---|---|---|---|

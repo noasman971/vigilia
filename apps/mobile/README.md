@@ -83,6 +83,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
+| `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes ([devotions.md](../../docs/devotions.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |

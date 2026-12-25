@@ -135,11 +135,11 @@ Une couche n'importe que la sienne et celles du dessous (dossiers de `apps/mobil
 sont purs.
 
 ```
-app/                                                routes : adresse, écran, fournisseurs
-screens/  sheets/                                   écrans et feuilles : ce qui se montre, ce qu'un geste fait
-reading/  prayer-text/  light/  navigation/  ui/    dessin commun : page de lecture, texte, lampe, barres, pièces
-liturgy/  search/  content/  preferences/           données : jour et messe, recherche, base, réglages
-liturgy-engine  content-reader  text-markup         paquets @vigilia/*, partagés avec la CLI et le site
+app/                                                    routes : adresse, écran, fournisseurs
+screens/  sheets/                                       écrans et feuilles : ce qui se montre, ce qu'un geste fait
+reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de lecture, texte, lampe, barres, pièces
+liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
+liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
 `theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine.
@@ -169,6 +169,7 @@ Native ni Expo. Node le teste sans téléphone.
 | Décrire | `liturgy/day-view.ts` | Ce qu'un écran dit du jour : fête, classe, couleur, mémoires, messes |
 | Lire les marques | `screens/mass/mass-passages.ts`, sur `parseMarkup` et `resolveTokens` | Blocs, et place de ce qui est omis. Un appel sans texte devient un bloc « absent » |
 | Préparer | `prayer-text/display-blocks.ts` | Blocs à dessiner : lettrine, verset, strophe, rubrique ; phrase du lecteur d'écran |
+| Une prière du catalogue | `devotions/read-prayer.ts`, sur `devotions/prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
 | Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |

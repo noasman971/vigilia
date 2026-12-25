@@ -91,8 +91,9 @@ type Prayer = {
 };
 ```
 
-- `readPrayer(prayer, texts, settings)` rend des parties prêtes pour `buildDisplayBlocks`. Une adresse vide rend un bloc
-  « absent », jamais un trou.
+- `readPrayer(prayer, texts)` rend des parties prêtes pour `buildDisplayBlocks`. Une adresse vide rend un bloc « absent »,
+  jamais un trou. Les réglages d'affichage (croix, *Allelúja*) s'appliquent ensuite, dans `buildDisplayBlocks`, comme à la
+  messe ; le lot D11 ajoutera ici ceux que les psaumes et le nom du pape demandent.
 - Un appel (`$Oremus`, `&Gloria`) se lit dans le domaine de l'adresse, car les deux fichiers de prières diffèrent
   ([devotions.md](../devotions.md), « Appels dans un texte »). L'ordre de plusieurs `parts` cite toujours sa source.
 - Une prière en attente de l'office, à relire ou à fournir **n'est pas au catalogue**. La liste ne grise rien et ne promet
@@ -553,6 +554,7 @@ signale à la phase 5.
 | Lot | État | Ce qui diffère du contrat, et pourquoi |
 |---|---|---|
 | D0 | Codé le 25 décembre 2026, pas relu | Le facteur de taille (`sizeRatio`) multiplie la taille choisie **avant** le plafond de 12 % de la largeur : une page courte grossit sans couper un mot long. À la place des captures : l'arbre de rendu de cinq adresses de l'app, dans trois fenêtres, est le même au caractère près avant et après (script jetable). Pas essayé à l'écran |
+| D1 | Codé le 25 décembre 2026, pas relu | Quarante-deux prières. `readPrayer` ne reçoit pas de réglages (4.1). Une section aux variantes multiples, sous condition ou qui dépend du jour est dite absente, car une dévotion n'a pas de jour. Seule exception : un morceau d'une section qui dépend du jour se lit (`sancte-michael`), et un test prouve qu'il ne porte aucune condition. Titres français à valider |
 
 ## 10. Hors de la phase
 
