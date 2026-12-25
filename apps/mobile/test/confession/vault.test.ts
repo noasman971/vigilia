@@ -315,9 +315,12 @@ describe('panne à chaque étape', () => {
     ['clé écrite autrement', 'KEY_UNKEPT', () => (phone.state.writesWrong = true)],
     ['clé oubliée', 'KEY_UNKEPT', () => (phone.state.forgetsWrites = true)],
   ];
-  const baseDefects = ['auto_vacuum', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'].map(
-    (sql): Defect => [`base, ${sql}`, 'BASE_UNWRITTEN', () => (phone.failing.sql = sql)],
-  );
+  const failSql = (sql: string): Defect => [
+    `base, ${sql}`,
+    'BASE_UNWRITTEN',
+    () => (phone.failing.sql = sql),
+  ];
+  const baseDefects = ['secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'].map(failSql);
   const repair = () => {
     vi.restoreAllMocks();
     Object.assign(cipher, nodeCipher);
@@ -341,6 +344,7 @@ describe('panne à chaque étape', () => {
     ...cipherDefects,
     ...keyDefects,
     ['ouvrir la base', 'BASE_UNREAD', () => (phone.failing.sql = 'open')],
+    failSql('auto_vacuum'),
     ...baseDefects,
   ])(
     'première note, %s : elle n’est pas gardée, rien ne reste de lisible, et la suivante passe',

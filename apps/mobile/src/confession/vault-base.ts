@@ -33,7 +33,7 @@ const HAS_TABLE = "SELECT name FROM sqlite_master WHERE type = 'table' AND name 
 
 /**
  * `SQLITE_CORRUPT` et `SQLITE_NOTADB`, dans les mots d'`expo-sqlite` : le fichier ne se lira plus. `execSync` ne donne pas de
- * numéro : une écriture sur un tel fichier est dite « pas écrite », ce qui est vrai aussi.
+ * numéro ; une lecture, si, et tout travail sur la base commence par en faire une.
  */
 const BROKEN_FILE = /\bError code (?:11|26):/u;
 
@@ -60,10 +60,12 @@ type StoredRow = {
   readonly box: Uint8Array;
 };
 
+const hasTable = (connection: VaultConnection): boolean => connection.getAllSync(HAS_TABLE).length > 0;
+
 const readRow = (file: VaultFile): VaultRow | null =>
   withConnection(file, 'BASE_UNREAD', (connection) => {
     // Première écriture coupée : le fichier existe, sans table ou sans ligne.
-    if (connection.getAllSync(HAS_TABLE).length === 0) return null;
+    if (!hasTable(connection)) return null;
     const [row] = connection.getAllSync<StoredRow>('SELECT format, wrapped_key, box FROM vault WHERE id = 1');
     return row === undefined ? null : { format: row.format, wrappedKey: row.wrapped_key, box: row.box };
   });
@@ -75,8 +77,8 @@ export const createVaultBase = (file: VaultFile): VaultBase => ({
   write({ format, wrappedKey, box }) {
     withConnection(file, 'BASE_UNWRITTEN', (connection) => {
       // Le fichier rend la place d'une page raccourcie : sinon sa taille dirait la plus longue jamais écrite. SQLite ne
-      // l'accepte qu'avant la première table ; ensuite, cette ligne ne change rien.
-      connection.execSync('PRAGMA auto_vacuum = FULL');
+      // l'accepte qu'avant la première table, et le garde. Le redire ajouterait une écriture à chaque note.
+      if (!hasTable(connection)) connection.execSync('PRAGMA auto_vacuum = FULL');
       // Sans lui, SQLite laisse l'ancien bloc dans le fichier. Un réglage de la connexion : à reposer à chaque fois.
       connection.execSync('PRAGMA secure_delete = ON');
       connection.execSync('BEGIN IMMEDIATE');

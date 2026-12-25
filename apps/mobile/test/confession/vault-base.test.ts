@@ -65,6 +65,16 @@ test('une page raccourcie rend sa place : la taille du fichier ne garde pas cell
   expect(writePages(1)).toBe(short);
 });
 
+test('une note n’écrit qu’une fois sur le disque : le compteur de SQLite, en tête du fichier, avance d’un pas', () => {
+  const base = createVaultBase(phone.file);
+  const countWrites = () => {
+    base.write(makeRow());
+    return phone.bytes()?.readUInt32BE(24) ?? 0;
+  };
+  const first = countWrites();
+  expect([countWrites(), countWrites()]).toEqual([first + 1, first + 2]);
+});
+
 describe('« une ligne est-elle là ? », avant de tirer une clé', () => {
   test('le fichier se lit pour de bon, même si le téléphone dit qu’il n’existe pas', () => {
     const base = createVaultBase(phone.file);
@@ -100,7 +110,7 @@ describe('pannes', () => {
     expect(() => base.read()).toThrow(fault('BASE_BROKEN'));
   });
 
-  test.each(['open', 'auto_vacuum', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
+  test.each(['open', 'sqlite_master', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
     'à l’écriture, sur « %s » : l’ancienne ligne reste, et la suivante passe',
     (step) => {
       const base = createVaultBase(phone.file);
@@ -117,7 +127,7 @@ describe('pannes', () => {
     },
   );
 
-  test.each(['BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
+  test.each(['auto_vacuum', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
     'à la toute première écriture, sur « %s » : rien n’est gardé, et cela se lit comme rien',
     (step) => {
       const base = createVaultBase(phone.file);
@@ -161,7 +171,7 @@ describe('pannes', () => {
     const base = createVaultBase(phone.file);
     expect(() => base.read()).toThrow(fault('BASE_BROKEN'));
     expect(() => base.hasRow()).toThrow(fault('BASE_BROKEN'));
-    expect(() => base.write(makeRow())).toThrow(fault('BASE_UNWRITTEN'));
+    expect(() => base.write(makeRow())).toThrow(fault('BASE_BROKEN'));
     expect(phone.bytes()).toEqual(Buffer.alloc(8_192, 7));
   });
 
