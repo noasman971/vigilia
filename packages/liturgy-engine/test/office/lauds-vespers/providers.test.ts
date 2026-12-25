@@ -70,10 +70,10 @@ describe('table de Laudes et de Vêpres', () => {
   const headers = [
     ...officeSections('Psalterium/Special/Major Special', {
       'Feria Laudes': '!Fict 1:1\nCapitulum.',
-      'Hymnus Day2 Laudes': 'Hymnus ficta.\n',
+      'Hymnus Day2 Laudes': 'Hymnus ficta.',
       'Feria Versum 2': 'V. Ficta.\nR. Ficta.',
       'Feria Ant 2': 'Una * ficta.',
-      'Preces feriales Laudes': '$Kyrie\n',
+      'Preces feriales Laudes': '$Kyrie',
     }),
     ...officeSections('Psalterium/Common/Translate', { Hymnus: 'Hymnus fictus' }),
   ];
@@ -94,7 +94,7 @@ describe('table de Laudes et de Vêpres', () => {
     const content = LAUDS_VESPERS_PROVIDERS.lauds['Capitulum Hymnus Versus'](context);
     expect(readSection(content)).toEqual([
       ['chapter', '!Fict 1:1\nv. Capitulum.\n$Deo gratias'],
-      ['hymn', '_', '!Hymnus fictus', 'v. Hymnus ficta.'],
+      ['hymn', '_', '!Hymnus fictus', 'v. Hymnus ficta.\n'],
       ['versicle', '_\nV. Ficta.\nR. Ficta.\n'],
     ]);
   });
@@ -110,7 +110,7 @@ describe('table de Laudes et de Vêpres', () => {
     const provide = LAUDS_VESPERS_PROVIDERS.lauds['Preces Feriales'];
     const day = { file: 'Tempora/Adv1-3', week: 'Adv1', title: 'Feria ficta', dayOfWeek: 3 } as const;
     const said = provide(createTestMajorHour({ headers, day }));
-    expect(readSection(said)).toEqual([['preces', '$Kyrie']]);
+    expect(readSection(said)).toEqual([['preces', '$Kyrie\n']]);
     expect(said.progress).toEqual({ hasPreces: true });
     const omitted = provide(createTestMajorHour({ headers }));
     expect(omitted.parts[0]?.omission).toMatchObject({

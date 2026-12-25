@@ -104,13 +104,13 @@ describe('offices sans preces', () => {
 
 describe('texte et règles', () => {
   const headers = officeSections('Psalterium/Special/Major Special', {
-    'Preces feriales Laudes': '$Kyrie\n$Preces feriales Laudes\n',
-    'Preces feriales Vespera': '$Kyrie\n$Preces feriales Vespera\n',
+    'Preces feriales Laudes': '$Kyrie\n$Preces feriales Laudes',
+    'Preces feriales Vespera': '$Kyrie\n$Preces feriales Vespera',
   });
 
   test.each([
-    ['lauds', '$Kyrie\n$Preces feriales Laudes'],
-    ['vespers', '$Kyrie\n$Preces feriales Vespera'],
+    ['lauds', '$Kyrie\n$Preces feriales Laudes\n'],
+    ['vespers', '$Kyrie\n$Preces feriales Vespera\n'],
   ] as const)('%s : le texte de l’heure', (hour, text) => {
     const context = createTestMajorHour(temporal('Adv1', { hour, headers, day: { dayOfWeek: 3 } }));
     expect(readFerialPreces(context, hour)).toMatchObject({ text });

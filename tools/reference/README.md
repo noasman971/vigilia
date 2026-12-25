@@ -498,8 +498,10 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 `office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes et heures écrites en entier, onze jours de 2026
 et huit Laudes de litanies ; l'office vient de l'oracle, par `src/liturgy/hours-oracle-office.ts`),
 `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues par `minor-hours-reading.ts`, jours à
-part et 2 février 2042 et 2048) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures
-entières ») ; ces quatre derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
+part et 2 février 2042 et 2048), `office-lauds-vespers.test.ts` (lot L10 : Laudes et Vêpres du moteur, lues par
+`lauds-vespers-reading.ts`, 43 jours dont cinq de 2008 et 2285 ; puis l'heure entière, l'oraison et les litanies prises
+dans l'oracle) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
+derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
 dont ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
@@ -974,7 +976,7 @@ npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--
 ```
 
 - **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Complies seules au 25 décembre 2026. Un lot qui finit une
-  heure l'y ajoute.
+  heure l'y ajoute. Laudes et Vêpres attendent leur oraison (lot L11).
 - **Office** : pris dans l'oracle (`hours-oracle-office.ts`). La commande juge la composition, pas le choix de l'office, que
   jugent les clés de `liturgie:comparer -- --hours` (lots L6 et L7). Politique : `divinum-officium`.
 - **Sans preuve** : une section vide des deux côtés se compte à part ; une heure sans aucun texte est une différence ; une

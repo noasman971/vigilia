@@ -31,14 +31,13 @@ import {
   type MajorHourContext,
 } from './major-hour-context.ts';
 
-/** Section des grandes heures au psautier (`Major Special`), sans saut de ligne final, ou son absence. */
+/** Section des grandes heures au psautier (`Major Special`), telle que la base la donne, ou son absence. */
 export function readMajorSpecialText(
   { texts }: Pick<MajorHourContext, 'texts'>,
   section: string,
 ): OfficeText | HourAbsence {
   const read = readFileText(texts, MAJOR_SPECIAL_FILE, section);
-  if (read === null) return { kind: 'absence', file: MAJOR_SPECIAL_FILE, section };
-  return { ...read, text: read.text.trimEnd() };
+  return read ?? { kind: 'absence', file: MAJOR_SPECIAL_FILE, section };
 }
 
 /**
@@ -133,7 +132,7 @@ export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): O
   const own = findOwnHymn(context, hour);
   if (own !== null) noteSharedRule(context, hour, 'proper-hymn');
   const hymn = own ?? readSeasonHymn(context, hour);
-  return 'kind' in hymn ? hymn : { text: markHymnStanzas(hymn.text.trimEnd()), sources: hymn.sources };
+  return 'kind' in hymn ? hymn : { text: markHymnStanzas(hymn.text), sources: hymn.sources };
 }
 
 /**

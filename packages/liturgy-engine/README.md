@@ -142,6 +142,12 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
+Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres**, sauf
+l'oraison et les mémoires (lot L11). `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
+capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat* (`selectGospelCanticle`, décision
+`fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
+`HourContext`.
+
 L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
 (`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
 
