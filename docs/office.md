@@ -428,8 +428,9 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   rubriques, quand la personne les masque.
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
-- **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, au caractère près, le texte
-  que rend le moteur (`apps/mobile/test-content/screens/office/hour-page.test.ts`). **Pas essayé à l'écran.**
+- **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, mot à mot, le texte que rend le
+  moteur, signes du tableau traduits ; seule la longueur des blancs n'est pas comparée
+  (`apps/mobile/test-content/screens/office/hour-page.test.ts`). **Pas essayé à l'écran.**
 
 ## 5. Matines
 

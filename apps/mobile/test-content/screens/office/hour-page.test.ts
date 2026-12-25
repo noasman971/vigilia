@@ -68,15 +68,18 @@ const YEAR: readonly Entry[] = AVAILABLE_HOURS.flatMap((hour) =>
   })),
 );
 
+/** Une ligne et le signe qui l'ouvre, s'il y en a un. */
+const writeSigned = (sign: string | null, text: string): string => (sign === null ? text : `${sign} ${text}`);
+
 /** Texte montré d'un bloc, signe et numéro compris ; vide pour ce qui est de l'app : titres français, omissions. */
 function readShownText(block: HourPageBlock): string {
   switch (block.kind) {
     case 'signed':
-      return `${block.sign}${joinRuns(block.runs)}`;
+      return writeSigned(block.sign, joinRuns(block.runs));
     case 'psalmVerse':
-      return `${block.number ?? ''} ${joinRuns(block.runs)}`;
+      return writeSigned(block.number, joinRuns(block.runs));
     case 'stanza':
-      return block.lines.map(({ sign, runs }) => `${sign ?? ''}${joinRuns(runs)}`).join('\n');
+      return block.lines.map(({ sign, runs }) => writeSigned(sign, joinRuns(runs))).join('\n');
     case 'reference':
       return block.text;
     case 'heading':
@@ -97,8 +100,8 @@ const translateMarks = (line: string): string =>
     .replace(/^(\d+)[a-z]\b/, '$1')
     .replace(/\((\d+)[a-z]?\)/g, '$1')
     .replace(/^(?:!!? ?|[vr]\. |_$)/, '')
-    .replace(/^R\.(?:br\.)? /, '℟')
-    .replace(/^V\. /, '℣')
+    .replace(/^R\.(?:br\.)? /, '℟ ')
+    .replace(/^V\. /, '℣ ')
     .replace(/\+{1,3}/g, '✠')
     .replace(/‡/g, '†')
     .replace(/\/:|:\//g, '');
@@ -106,13 +109,14 @@ const translateMarks = (line: string): string =>
 function readComposedItem(item: HourItem): string {
   if (item.kind !== 'text' && item.kind !== 'psalm') return '';
   const heading = item.kind === 'psalm' && item.heading !== null ? item.heading : { title: '', place: '' };
-  return `${heading.title}${heading.place}${item.text.split('\n').map(translateMarks).join('')}`;
+  return [heading.title, heading.place, ...item.text.split('\n').map(translateMarks)].join('\n');
 }
 
 const readComposedPart = ({ blocks }: HourPart): string =>
-  blocks.map(({ title, items }) => `${title ?? ''}${items.map(readComposedItem).join('')}`).join('');
+  blocks.flatMap(({ title, items }) => [title ?? '', ...items.map(readComposedItem)]).join('\n');
 
-const squeeze = (text: string) => text.replace(/\s+/gu, '');
+/** Les mots, dans l'ordre : seule la longueur d'un blanc ne compte pas. Deux mots collés sont un écart. */
+const listWords = (text: string) => text.split(/\s+/u).filter(Boolean).join(' ');
 
 /** Premier écart entre deux textes, en court ; vide s'ils sont égaux. */
 function describeDifference(shown: string, composed: string): string {
@@ -170,13 +174,22 @@ describe('AVAILABLE_HOURS', () => {
 });
 
 describe('toute l’année 2026', () => {
-  test('chaque bloc montre ce que rend le moteur, au caractère près', { timeout: 120_000 }, () => {
+  test('chaque bloc montre ce que rend le moteur, mot à mot', { timeout: 120_000 }, () => {
     const losses = YEAR.flatMap(({ name, composed, ready: { page } }) => {
-      const shown = squeeze(page.blocks.map(readShownText).join(''));
-      const difference = describeDifference(shown, squeeze(composed.parts.map(readComposedPart).join('')));
+      const shown = listWords(page.blocks.map(readShownText).join('\n'));
+      const difference = describeDifference(
+        shown,
+        listWords(composed.parts.map(readComposedPart).join('\n')),
+      );
       return difference === '' ? [] : [`${name} : ${difference}`];
     });
     expect(losses).toEqual([]);
+  });
+
+  test('la comparaison voit deux mots collés ; un blanc plus long ne compte pas', () => {
+    const composed = listWords('Lorem ipsum: * dolor');
+    expect(describeDifference(listWords('Loremipsum: * dolor'), composed)).not.toBe('');
+    expect(describeDifference(listWords(' Lorem  ipsum:\n* dolor'), composed)).toBe('');
   });
 
   test('aucun jeton, aucun manque, aucune marque de la base', { timeout: 60_000 }, () => {
