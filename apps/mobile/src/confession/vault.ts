@@ -122,8 +122,6 @@ export function createVault(parts: VaultParts): Vault {
   const { protection, cipher, keeper, base } = parts;
   /** `null` : fermé. `key` à `null` : ouvert, et rien n'est encore gardé. */
   let session: { key: HeldKey | null } | null = null;
-  /** Rang de la dernière ouverture : une lecture en retard ne garde pas la clé en mémoire. */
-  let opening = 0;
   let queue: Promise<unknown> = Promise.resolve();
 
   const inTurn = <T>(task: () => Promise<T>): Promise<T> => {
@@ -231,12 +229,12 @@ export function createVault(parts: VaultParts): Vault {
     protection,
     readLock: () => withinLimit(inTurn(readLock), () => 'unreadable'),
     open() {
-      opening += 1;
-      const rank = opening;
+      let isLate = false;
       const reading = inTurn(async (): Promise<VaultReading> => {
         forget();
         const { reading: found, held } = await readVault(parts);
-        if (rank !== opening) {
+        // En retard : l'app a déjà dit que le carnet ne s'ouvre pas, et la clé ne reste pas en mémoire.
+        if (isLate) {
           held?.key.fill(0);
         } else if (held !== null) {
           session = { key: held };
@@ -247,14 +245,13 @@ export function createVault(parts: VaultParts): Vault {
         return found;
       });
       return withinLimit(reading, () => {
-        if (rank === opening) opening += 1;
+        isLate = true;
         return { state: 'unavailable', code: 'SLOW' };
       });
     },
     seal: (notebook) => answerWrite(() => sealNotebook(notebook)),
     setLock: (isOn) => answerWrite(() => changeLock(isOn)),
     close() {
-      opening += 1;
       // Pas tout de suite : une écriture en cours scellerait avec une clé déjà mise à zéro.
       return inTurn(async () => forget());
     },

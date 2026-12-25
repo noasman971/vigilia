@@ -46,9 +46,7 @@ function padToPages(json: string): Uint8Array {
 async function sealBytes(cipher: VaultCipher, key: Uint8Array, clear: Uint8Array): Promise<Uint8Array> {
   const boundData = bindFormat(BOX_FORMAT);
   const box = await cipher.seal(clear, key, boundData);
-  const isWhole = box.length === NONCE_BYTES + clear.length + TAG_BYTES;
-  if (!isWhole || !areSameBytes(await cipher.open(box, key, boundData), clear))
-    throw new VaultFault('CIPHER');
+  if (!areSameBytes(await cipher.open(box, key, boundData), clear)) throw new VaultFault('CIPHER');
   return box;
 }
 
@@ -66,16 +64,12 @@ const isCipherWorking = (cipher: VaultCipher, key: Uint8Array): Promise<boolean>
     () => false,
   );
 
-function hasBoxSize({ length }: Uint8Array): boolean {
-  const clear = length - NONCE_BYTES - TAG_BYTES;
-  return clear >= PAGE_BYTES && clear <= MAX_NOTEBOOK_BYTES && clear % PAGE_BYTES === 0;
-}
-
 /**
  * Ouvre un bloc, et rend son texte, espaces de fin compris.
  *
  * Le téléphone dit d'une même voix « la marque ne convient pas » et « je n'ai pas pu ». Or seul le premier propose
- * d'effacer. En cas d'échec, on lui fait donc sceller et rouvrir une page vide : s'il y arrive, c'est le bloc.
+ * d'effacer. En cas d'échec, on lui fait donc sceller et rouvrir une page vide. S'il y arrive, et refuse encore ce bloc, c'est
+ * le bloc.
  * @throws {VaultFault} `BOX_FORMAT` ou `BOX_REFUSED` : ce bloc ne s'ouvrira pas. `CIPHER` : panne du téléphone.
  */
 export async function openBox(
@@ -85,12 +79,13 @@ export async function openBox(
   box: Uint8Array,
 ): Promise<string> {
   if (format !== BOX_FORMAT) throw new VaultFault('BOX_FORMAT');
-  if (!hasBoxSize(box)) throw new VaultFault('BOX_REFUSED');
+  const open = () => cipher.open(box, key, bindFormat(format));
   let clear: Uint8Array;
   try {
-    clear = await cipher.open(box, key, bindFormat(format));
+    clear = await open();
   } catch {
-    throw new VaultFault((await isCipherWorking(cipher, key)) ? 'BOX_REFUSED' : 'CIPHER');
+    if (!(await isCipherWorking(cipher, key))) throw new VaultFault('CIPHER');
+    clear = await orFault('BOX_REFUSED', open);
   }
   return new TextDecoder().decode(clear);
 }

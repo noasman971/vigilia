@@ -22,6 +22,12 @@ const NEUTRAL = '{"une":"phrase neutre"}';
 const seal = (json: string, cipher = nodeCipher) => sealText(cipher, key, json);
 const open = (box: Uint8Array, format = BOX_FORMAT, cipher = nodeCipher, withKey = key) =>
   openBox(cipher, withKey, format, box);
+/** Le code seul : un bloc de 64 Ko imprimé dans un échec prend des minutes. */
+const findCode = (task: Promise<unknown>) =>
+  task.then(
+    () => 'aucune erreur',
+    (error: unknown) => (error as { code?: string }).code,
+  );
 const change = (box: Uint8Array, index: number) =>
   new Uint8Array(box).map((byte, at) => (at === index ? byte ^ 1 : byte));
 
@@ -45,13 +51,13 @@ describe('aller et retour', () => {
   });
 
   test.each([LIMIT + 1, 10 * LIMIT])('%i octets : refusé', async (bytes) => {
-    await expect(seal('a'.repeat(bytes))).rejects.toMatchObject({ code: 'TOO_LARGE' });
+    expect(await findCode(seal('a'.repeat(bytes)))).toBe('TOO_LARGE');
   });
 
   test('la taille se compte en octets, pas en lettres', async () => {
     expect(await seal('é'.repeat(PAGE / 2))).toHaveLength(PAGE + AROUND);
     expect(await seal('é'.repeat(PAGE / 2 + 1))).toHaveLength(2 * PAGE + AROUND);
-    await expect(seal('é'.repeat(LIMIT / 2 + 1))).rejects.toMatchObject({ code: 'TOO_LARGE' });
+    expect(await findCode(seal('é'.repeat(LIMIT / 2 + 1)))).toBe('TOO_LARGE');
   });
 
   // « 🕯 » pèse quatre octets, « ✠ » trois, « é » deux : chacun à cheval sur la borne, de toutes les façons.
@@ -62,7 +68,7 @@ describe('aller et retour', () => {
       for (const border of [PAGE, LIMIT]) {
         for (let before = 1; before < width; before += 1) {
           const text = `${'a'.repeat(border - before)}${character}`;
-          if (border === LIMIT) await expect(seal(text)).rejects.toMatchObject({ code: 'TOO_LARGE' });
+          if (border === LIMIT) expect(await findCode(seal(text))).toBe('TOO_LARGE');
           else expect((await open(await seal(text))).trimEnd()).toBe(text);
         }
         const whole = `${'a'.repeat(border - width)}${character}`;
@@ -154,6 +160,12 @@ describe('le chiffre du téléphone', () => {
     await expect(open(box, BOX_FORMAT, wrong)).rejects.toMatchObject({ code: 'CIPHER' });
   });
 
+  test('une panne d’un instant : le bloc s’ouvre au second essai', async () => {
+    const box = await seal(NEUTRAL);
+    const flaky = { ...nodeCipher, open: vi.fn(nodeCipher.open).mockRejectedValueOnce(phoneError()) };
+    expect((await open(box, BOX_FORMAT, flaky)).trimEnd()).toBe(NEUTRAL);
+  });
+
   test.each<[string, Partial<VaultCipher>]>([
     ['lève une erreur', { seal: () => Promise.reject(phoneError()) }],
     ['rend un bloc sans marque', { seal: async (...args) => (await nodeCipher.seal(...args)).slice(0, -16) }],
@@ -161,6 +173,7 @@ describe('le chiffre du téléphone', () => {
       'rend un bloc qui ne se rouvre pas',
       { seal: async (...args) => change(await nodeCipher.seal(...args), 40) },
     ],
+    ['rouvre moins que le texte', { open: async (...args) => (await nodeCipher.open(...args)).slice(0, -1) }],
     ['rend le texte en clair', { seal: async (clear) => new Uint8Array(clear.length + AROUND).fill(0x20) }],
   ])('un chiffre qui %s : rien n’est rendu', async (_, defect) => {
     const failure = await seal(NEUTRAL, { ...nodeCipher, ...defect }).catch((error: unknown) => error);

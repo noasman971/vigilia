@@ -198,6 +198,15 @@ describe('tableau de la section 6', () => {
     expect(await reopen()).toEqual(readable(SECOND));
   });
 
+  test('le téléphone perd la clé, carnet encore ouvert : rouvrir ne garde pas l’ancienne en mémoire', async () => {
+    await writeOnce(FIRST);
+    const vault = phone.start();
+    await vault.open();
+    phone.kept.clear();
+    expect(await vault.open()).toMatchObject({ state: 'keyLost' });
+    expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
+  });
+
   test('une panne passe : « Réessayer » rend les notes', async () => {
     await arrange('failed', 'present');
     const vault = phone.start();
@@ -343,6 +352,17 @@ describe('panne à chaque étape', () => {
     expect(await reopen()).toEqual(readable(SECOND));
     expect(await phone.start().readLock()).toBe('on');
   });
+});
+
+test('verrou, une autre clé écrite à la place : elle ne passe pas pour la bonne, et la note suivante remet celle-ci', async () => {
+  await writeOnce(FIRST);
+  const vault = phone.start();
+  await vault.open();
+  phone.state.replacesWrites = JSON.stringify({ ...readEntry(), key: randomBytes(32).toString('base64') });
+  expect(await vault.setLock(false)).toEqual({ isKept: false, code: 'KEY_UNKEPT' });
+  phone.state.replacesWrites = null;
+  expect(await vault.seal(SECOND)).toEqual(KEPT);
+  expect(await reopen()).toEqual(readable(SECOND));
 });
 
 describe('verrou', () => {
@@ -568,7 +588,15 @@ describe('gardien qui ne répond pas', () => {
     const { gate, release } = createGate();
     phone.state.gate = gate;
     vi.useFakeTimers();
-    const vault = phone.start();
+    const seenKeys: Uint8Array[] = [];
+    const spied: VaultCipher = {
+      ...nodeCipher,
+      open: (box, key, bound) => {
+        seenKeys.push(key);
+        return nodeCipher.open(box, key, bound);
+      },
+    };
+    const vault = phone.start({ cipher: spied });
     const seen = vi.fn();
     void vault.open().then(seen);
     await vi.advanceTimersByTimeAsync(READ_LIMIT_MS - 1);
@@ -578,6 +606,8 @@ describe('gardien qui ne répond pas', () => {
     vi.useRealTimers();
     release();
     expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
+    expect(seenKeys).toHaveLength(1);
+    expect(seenKeys[0]?.every((byte) => byte === 0)).toBe(true);
     // « Réessayer », une fois le téléphone revenu.
     expect(await vault.open()).toEqual(readable(FIRST));
   });
