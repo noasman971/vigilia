@@ -2,6 +2,7 @@
 // remplissage, sauf le mot « allelúja » et les mots latins qui aiguillent le choix du nom.
 import { describe, expect, it } from 'vitest';
 import { parseCivilDate } from '../../../src/dates/civil-date.ts';
+import { listRecordedSteps } from '../../../src/explanation/explanation-step.ts';
 import {
   completeAntiphon,
   completeVersicle,
@@ -226,6 +227,17 @@ describe('alléluia du temps pascal', () => {
     expect(completeAntiphon(createTestOfficeTexts([], { week: 'Pasc2' }), text('Textus.\n')).text).toBe(
       'Textus.\n',
     );
+  });
+
+  it('règle notée une fois par heure, seulement quand un mot est ajouté', () => {
+    const texts = at('Pasc2');
+    const listRules = () => listRecordedSteps(texts.reader.decisions.recorder).map(({ ruleId }) => ruleId);
+    completeAntiphon(texts, text('Allelúja.\n'));
+    expect(listRules()).toEqual([]);
+    completeAntiphon(texts, text('Textus.\n'));
+    completeAntiphon(texts, text('Alius.\n'));
+    completeVersicle(texts, text('V. Textus.\nR. Alius.\n'));
+    expect(listRules()).toEqual(['psalmody.paschal-antiphon-alleluia', 'psalmody.paschal-verse-alleluia']);
   });
 });
 

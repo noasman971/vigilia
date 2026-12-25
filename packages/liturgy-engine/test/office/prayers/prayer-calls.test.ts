@@ -155,6 +155,10 @@ describe('autres appels', () => {
     expect(textOf(context, '$Pater fictum')).toBe('v. Oratio ficta.\nR. Fiat fictum.');
     expect(textOf(context, '$rubrica Pater ficta')).toBe('/:secreto ficto:/');
     expect(textOf(context, '$Preces feriales fictae')).toBe('V. Prex ficta.\nR. Vox ficta.');
+    // Même accès que les propres (`readFileText`) : même provenance, celle du psautier.
+    expect(expandPrayer(context, '$Preces feriales fictae')).toMatchObject([
+      { sources: [{ file: 'Psalterium/Special/Preces', provenance: 'psalter' }] },
+    ]);
   });
 
   it('fonctions qui rendent une section, et Divinum auxilium', () => {
