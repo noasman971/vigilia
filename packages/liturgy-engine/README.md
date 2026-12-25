@@ -142,7 +142,8 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
-Psaumes, prières, [Rule] et textes de l'office sont exportés par `src/index.ts` ; l'app ne s'en sert pas encore.
+L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
+(`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
 
 Code de Vigilia, rien de porté :
 
@@ -245,7 +246,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (82 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit (`lowMassIncensation`) ; vrai si le point est écrit. |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit (`lowMassIncensation` ; pour l'office, `easterOctaveNuncDimittis` et `aprilRogationLitanies`) ; vrai si le point est écrit. |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |

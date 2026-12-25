@@ -64,6 +64,7 @@ describe('textes de chaque jour', () => {
   });
 });
 
+// Octave de Pâques, et ses deux options : `test/rubric-decisions/easterOctaveNuncDimittis.test.ts`.
 describe('Nunc dimíttis', () => {
   const readCanticle = (input: TestMinorHour) => {
     const context = createCompline(input);
@@ -74,7 +75,6 @@ describe('Nunc dimíttis', () => {
       antiphons: [describeAntiphon(antiphon), describeAntiphon(closingAntiphon)],
       psalms,
       rules: listRules(context),
-      steps: listRecordedSteps(context.texts.reader.decisions.recorder),
     };
   };
 
@@ -87,51 +87,6 @@ describe('Nunc dimíttis', () => {
       'Ordinaria * ficta, allelúja.',
       null,
     ]);
-  });
-
-  describe('octave de Pâques', () => {
-    const headers = officeSections('Tempora/Pasc0-0', { 'Ant 43': 'Paschalis * ficta.\nHæc * ficta.\n' });
-    const day = { file: 'Tempora/Pasc0-0', week: 'Pasc0', side: 3, dayOfWeek: 0 } as const;
-    const readWith = (option: string) =>
-      readCanticle({
-        headers,
-        day,
-        settings: { policy: 'divinum-officium', overrides: { easterOctaveNuncDimittis: option } },
-      });
-
-    test('option « do » : une antienne avant, une autre après, sans « Allelúja » ajouté à celle-ci', () => {
-      const { antiphons, rules, steps } = readWith('do');
-      expect(antiphons).toEqual(['Paschalis * ficta, allelúja.', 'Hæc * ficta.']);
-      expect(rules).toContain('compline.easter-canticle-antiphons');
-      const step = steps.find(({ ruleId }) => ruleId === 'compline.easter-canticle-antiphons');
-      expect(step?.decision).toMatchObject({
-        decisionId: 'easterOctaveNuncDimittis',
-        option: 'do',
-        optionsDisagree: true,
-      });
-    });
-
-    test('option « no-antiphon » : aucune', () => {
-      const { antiphons, rules, steps } = readWith('no-antiphon');
-      expect(antiphons).toEqual(['<none>', null]);
-      expect(rules).toEqual(['compline.easter-canticle-without-antiphon']);
-      expect(steps[0]?.decision).toMatchObject({ option: 'no-antiphon', isDoOption: false });
-    });
-
-    test('un autre côté, ou un autre jour, ne lit pas `[Ant 43]` et ne pose pas la question', () => {
-      expect(readCanticle({ headers, day: { ...day, side: 1 } }).rules).not.toContain(
-        'compline.easter-canticle-antiphons',
-      );
-      expect(readCanticle({ headers }).antiphons).toEqual(['Ordinaria * ficta.', null]);
-    });
-
-    test('une seule ligne sert avant et après', () => {
-      const single = officeSections('Tempora/Pasc0-0', { 'Ant 43': 'Una * ficta, allelúja.' });
-      expect(readCanticle({ headers: single, day }).antiphons).toEqual([
-        'Una * ficta, allelúja.',
-        'Una * ficta, allelúja.',
-      ]);
-    });
   });
 });
 

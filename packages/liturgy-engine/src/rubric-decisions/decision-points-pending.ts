@@ -27,8 +27,17 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
   // pentecostVigilOfficeColor, sacredHeartColor, dedicationFeasts, trinityAndCorpusChristiColor).
 ];
 
-/** Décisions hors de la phase 2 dont le point est écrit : l'ordinaire de la messe (phase 3). */
-export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = ['lowMassIncensation'];
+/**
+ * Décisions hors de la phase 2 dont le point est écrit : l'ordinaire de la messe (phase 3), puis les heures de
+ * l'office (phase 5). Une heure n'est pas encore comparée avec l'office que le moteur choisit (lot L6) : d'ici là,
+ * les jours de désaccord de la phase 5 ne sont pas mesurés, et `disagreesOn` y reste nul.
+ */
+export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = [
+  'lowMassIncensation',
+  // Phase 5 : Complies (lot L9), litanies à la fin de Laudes (lot L8).
+  'easterOctaveNuncDimittis',
+  'aprilRogationLitanies',
+];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
 

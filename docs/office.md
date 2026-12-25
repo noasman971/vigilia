@@ -888,7 +888,7 @@ Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurence
 | `easterOctaveNuncDimittis` | antienne de Complies dans l'octave de Pâques | L9 |
 | `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême | L16 |
 | `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | L16 |
-| `aprilRogationLitanies` | litanies des Rogations en avril | L11 |
+| `aprilRogationLitanies` | litanies des Rogations en avril | L8 |
 
 **Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,
 bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et des versets, prêtre ou
