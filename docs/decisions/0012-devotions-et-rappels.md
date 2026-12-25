@@ -13,8 +13,8 @@
 
 Marques : **vérifié**, lu pour cette note dans le code, la base ou une documentation officielle ; **lu**, repris d'une étude
 sans nouvelle lecture ; **mesuré** ; **supposé** ; **pas testé**.
-Aucune ligne de code n'est écrite, et rien n'a été essayé sur un téléphone. Note relue et corrigée le même jour : adresses
-relues dans la base, faits techniques relus à leur source, lots redécoupés.
+Rien n'a été essayé sur un téléphone. Note relue et corrigée le même jour : adresses relues dans la base, faits techniques
+relus à leur source, lots redécoupés. Code écrit depuis : lot D8 (section 9.2).
 
 ## 1. Contexte
 
@@ -179,10 +179,14 @@ type ReminderTarget =
   /** Clé du catalogue. Une clé inconnue ouvre la liste des prières (lot D9). */
   | { readonly kind: 'prayer'; readonly prayer: string };
 
-type Reminder = { readonly id: string; readonly target: ReminderTarget; readonly time: WallTime; readonly isOn: boolean };
+/** Un rappel de chaque jour ne vise jamais une neuvaine : il sonnerait après elle. */
+type DailyTarget = Exclude<ReminderTarget, { readonly kind: 'novena' }>;
+
+type Reminder = { readonly id: string; readonly target: DailyTarget; readonly time: WallTime; readonly isOn: boolean };
 
 /** Rappel d'un seul jour : « 2026-11-29 ». */
 type DatedReminder = {
+  /** Identifiant donné tel quel au téléphone : « novena:<id>:<date> ». */
   readonly id: string;
   readonly target: ReminderTarget;
   readonly date: string;
@@ -199,6 +203,7 @@ type ReminderSettings = {
 ```
 
 - Ces types sont dans `reminders.ts` et n'importent rien de `devotions/` : le lot D8 se code seul.
+- Une clé gardée (rappel, prière, neuvaine) a 1 à 64 signes : lettres sans accent, chiffres, tirets (`isStoredId`).
 - Le rappel d'une neuvaine est dans la neuvaine : il finit avec elle.
 - 24 rappels de chaque jour au plus. Il reste au moins 36 places pour les rappels datés ; trois neuvaines en demandent 27.
   **La file ne peut donc pas être pleine avec ces bornes** (51 au plus, sur 60). Le cas reste codé et testé avec une limite
@@ -242,6 +247,7 @@ niveau des données, avec `liturgy/` et `preferences/`.
 | `screens/prayers/` | `prayer-list.ts` | liste, page d'une prière, Angélus, neuvaine |
 | `reminders/` | `reminders.ts`, `stored-reminders.ts`, `plan-reminders.ts`, `wall-time.ts` | `notification-port.ts`, seul à importer `expo-notifications` ; `reminder-session.ts` |
 | `screens/reminders/` | `reminder-words.ts` | écran « Rappels » |
+| `preferences/` | `stored-json.ts` : lecture d'une liste, élément par élément | — |
 | `backup/` | `backup-file.ts` | `backup-port.ts` |
 | `device/` | — | `haptics.ts` |
 
@@ -268,6 +274,11 @@ Règles qui valent pour tous les lots :
 3. Les rappels datés à venir se rangent du plus proche au plus lointain, jusqu'à **60** places en tout.
 4. Rendre les rappels à poser, ceux qui sont ôtés et pourquoi, et le dernier jour couvert si la file est pleine.
 
+Précisions du lot D8 :
+- Un rappel daté à la minute présente est passé.
+- Heures silencieuses de même début et de même fin : aucune, plutôt que toute la journée.
+- « Dernier jour couvert » : la veille du premier rappel daté laissé faute de place. Un jour servi à moitié n'est pas couvert.
+
 Pourquoi 60 et pas 64 : iOS ne garde que 64 rappels par app, sans rien dire de plus. **Mesuré** par l'étude du
 collaborateur sur iOS 27.3 : il garde les **derniers ajoutés**, pas les plus proches. On ne compte donc pas sur lui.
 
@@ -281,6 +292,9 @@ collaborateur sur iOS 27.3 : il garde les **derniers ajoutés**, pas les plus pr
 - `toInstant` est `new Date(année, mois, jour, heure, minute)` : JavaScript applique les règles du fuseau. **Vérifié**
   sous Node : 2 h 30 le 28 mars 2027 à Paris, heure qui n'existe pas, donne 3 h 30 ; 2 h 30 le 31 octobre 2027, qui
   existe deux fois, donne la première. Sous Hermes : **supposé**.
+- **Pour le lot D9.** La nuit où l'on recule, la montre annonce une seconde fois 2 h 30 : le plan dit « à venir », alors que
+  l'instant est passé. Ne pas confier au téléphone un rappel daté dont l'instant est passé. *Limite acceptée* : la nuit où
+  l'on avance, un rappel daté à 2 h 30 est ôté si l'app s'ouvre entre 3 h et 3 h 30, car la montre a sauté son heure.
 - Tests du « changement d'heure simulé » : `process.env.TZ`, comme `test/liturgy/day-clock.test.ts`. Fuseaux : Paris,
   New York, Lord Howe (décalage de 30 minutes), et un fuseau sans changement d'heure.
 
@@ -291,6 +305,12 @@ un vol peut sonner à l'ancienne heure, puis se corrige.
 
 `reminders-posted.v1` garde le fuseau du dernier plan. S'il a changé à l'ouverture ou au retour au premier plan, tout est
 reposé. Pas de récepteur natif : il demanderait de quitter Expo Go.
+
+**À prouver au lot D9.** Hermes garde le décalage du fuseau en mémoire et ne voit pas seul qu'il a changé : l'app doit
+appeler `resetTimezoneCache()` (vérifié, `hermes-interfaces.h`). Rien dans les sources de React Native 0.88.2 ne l'appelle
+(vérifié par recherche). Une app restée ouverte pendant un vol poserait donc les rappels datés d'une neuvaine à l'ancienne
+heure, et `useToday` pourrait garder l'ancien jour, jusqu'au prochain démarrage (**supposé**, pas testé). Les rappels de
+chaque jour n'y sont pas exposés : le système calcule leur instant.
 
 ### 6.4 Temps pascal
 
@@ -486,6 +506,9 @@ dans les phrases (liste fermée).
 4.5, 6.1, 6.2 ; aucun import de `devotions/`. *Preuves* : tri, plafond de 60, 24 au plus, heures silencieuses qui passent
 minuit, heure passée aujourd'hui, file pleine et son dernier jour (limite abaissée) ; changement d'heure dans quatre fuseaux ;
 lecture tolérante d'un enregistrement abîmé.
+*Fait le 25 décembre 2026*, avec ses tests. Le temps pascal n'y tient qu'en une règle : la destination `angelus` ne dit pas
+quelle prière est du jour, et le plan est le même avant, pendant et après (tests avec Pâques le 22 mars 2285, le 25 mars
+2035, le 28 mars 2027 et le 25 avril 2038). `chooseAngelus` reste au lot D6, les mots d'un rappel au lot D9.
 
 **D9, rappels sur le téléphone.** `notification-port.ts`, `reminder-session.ts`, `src/screens/reminders/`,
 `src/app/rappels.tsx`, `app.json`, icône (dessinée par `build-images.mjs`, déclarée dans `assets.json`), greffon de

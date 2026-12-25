@@ -4,6 +4,7 @@
  * Tout reste sur le téléphone. Un champ inconnu ou faux reprend sa valeur de départ, sans perdre les
  * autres. Valeurs de départ : maquette C ; latin seul au départ, tant qu'aucune traduction n'est publiée.
  */
+import { isRecord } from './stored-json.ts';
 
 /** Tailles du texte prié, en dp à 100 %. */
 export const PRAYER_SIZES = [16, 18, 20, 22, 25, 28, 32, 36, 40] as const;
@@ -66,9 +67,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   popeName: { accusative: '', ablative: '' },
   bishopName: { accusative: '', ablative: '' },
 };
-
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const readNameForms = (value: unknown): NameForms => {
   const forms = isRecord(value) ? value : {};

@@ -84,7 +84,8 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
-| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`) |
+| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). |
+| `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
 | `prayer-text/` | Un texte prié à l'écran : blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : défilement, repères, sauts, barres qui s'effacent |
 | `light/` | La lampe, sa lueur et le fil |

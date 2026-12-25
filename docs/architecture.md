@@ -139,6 +139,7 @@ app/                                                routes : adresse, écran, fo
 screens/  sheets/                                   écrans et feuilles : ce qui se montre, ce qu'un geste fait
 reading/  prayer-text/  light/  navigation/  ui/    dessin commun : page de lecture, texte, lampe, barres, pièces
 liturgy/  search/  content/  preferences/           données : jour et messe, recherche, base, réglages
+reminders/                                          données : plan des rappels (pas encore d'écran)
 liturgy-engine  content-reader  text-markup         paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
