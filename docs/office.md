@@ -1173,13 +1173,13 @@ encore :
 | Complies | aucune | chaque jour |
 
 **Durée** (`npm run liturgie:mesurer -- --hours`), les huit heures d'un jour, textes relus chaque jour, 2026, Intel Core
-i5-12400, Node 22.14.0, le même jour. **Mesure à refaire au repos** : processeur à 100 %, dont environ 92 % pris par d'autres
-programmes. **Total partiel** : seules Complies sont entières chaque jour.
+i5-12400, Node 22.14.0, deux mesures le même jour. **À refaire au repos** : processeur à 100 %, puis à 97 %, dont environ
+90 % pris par d'autres programmes. **Total partiel** : seules Complies sont entières chaque jour.
 
-| Millisecondes par jour | Médiane | 95ᵉ centile | Maximum |
-|---|---|---|---|
-| Node | 12,1 | 60,2 | 112,1 |
-| `node --jitless` | 29,9 | 72,6 | 216,1 |
+| Millisecondes par jour (médiane ; 95ᵉ centile ; maximum) | Première mesure | Seconde |
+|---|---|---|
+| Node | 12,1 ; 60,2 ; 112,1 | 11,8 ; 24,3 ; 52,8 |
+| `node --jitless` | 29,9 ; 72,6 ; 216,1 | 24,0 ; 41,7 ; 75,9 |
 
-L'objectif de la spécification est de moins de 50 ms par jour **sur un téléphone**. La médiane est en dessous, le 95ᵉ centile
-au-dessus ; ni l'un ni l'autre ne permet de conclure sous cette charge. Sur un téléphone : **pas testé**.
+L'objectif de la spécification est de moins de 50 ms par jour **sur un téléphone**. La médiane est en dessous les deux fois ; le
+95ᵉ centile passe d'un côté à l'autre avec la charge du poste : rien n'est conclu. Sur un téléphone : **pas testé**.
