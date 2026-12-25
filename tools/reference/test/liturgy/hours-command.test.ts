@@ -68,10 +68,11 @@ describe('readHoursCompareOptions', () => {
       hoursOracle: DEFAULT_HOURS_OUTPUT_DIRECTORY,
       oracle: null,
       output: DEFAULT_HOURS_REPORT_DIRECTORY,
+      base: resolveRepositoryPath('content/build/public.sqlite'),
     });
   });
 
-  test('--check, --update-expected-counts, plage et dossiers', () => {
+  test('--check, --update-expected-counts, plage, dossiers et base', () => {
     expect(readHoursCompareOptions(['--hours', '--check']).mode).toBe('check');
     const args = [
       '--hours',
@@ -82,12 +83,15 @@ describe('readHoursCompareOptions', () => {
       'a',
       '--oracle',
       'b',
+      '--base',
+      'c.sqlite',
     ];
     expect(readHoursCompareOptions(args)).toMatchObject({
       mode: 'update-expected-counts',
       range: { first: '2026-02', last: '2026-02' },
       hoursOracle: resolveRepositoryPath('a'),
       oracle: resolveRepositoryPath('b'),
+      base: resolveRepositoryPath('c.sqlite'),
     });
   });
 

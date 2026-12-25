@@ -3,6 +3,7 @@
  * des options et des mois, sans effet de bord. Les options sans `--hours` restent celles d'avant
  * (`oracle-command.ts`, `liturgy-command.ts`).
  */
+import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { resolveRepositoryPath } from '../paths.ts';
 import { DEFAULT_HOURS_OUTPUT_DIRECTORY, DEFAULT_HOURS_REPORT_DIRECTORY } from './hours-paths.ts';
 
@@ -20,7 +21,8 @@ export const HOURS_ORACLE_USAGE =
 /** Rappel de l'usage de la comparaison des heures. */
 export const HOURS_COMPARE_USAGE =
   'Usage : npm run liturgie:comparer -- --hours [--check | --update-expected-counts] ' +
-  '[--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--oracle <dossier>] [--output <dossier>]';
+  '[--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--oracle <dossier>] ' +
+  '[--output <dossier>] [--base <base>]';
 
 /** Plage de mois civils « AAAA-MM », bornes comprises. */
 export type MonthRange = { readonly first: string; readonly last: string };
@@ -46,6 +48,8 @@ export type HoursCompareOptions = {
   /** Dossier de l'oracle du calendrier (contrôle croisé), ou `null` : celui par défaut. */
   readonly oracle: string | null;
   readonly output: string;
+  /** Base de contenu que lit le moteur. */
+  readonly base: string;
 };
 
 /** Années acceptées, comme `oracle-command.ts`. */
@@ -131,7 +135,7 @@ export function readHoursCompareOptions(args: readonly string[]): HoursCompareOp
   const usage = HOURS_COMPARE_USAGE;
   const { flags, values } = readRawOptions(args, {
     flags: [HOURS_FLAG, '--check', '--update-expected-counts'],
-    values: ['--from', '--to', '--hours-oracle', '--oracle', '--output'],
+    values: ['--from', '--to', '--hours-oracle', '--oracle', '--output', '--base'],
     usage,
   });
   if (flags.has('--check') && flags.has('--update-expected-counts')) {
@@ -155,6 +159,7 @@ export function readHoursCompareOptions(args: readonly string[]): HoursCompareOp
     hoursOracle: resolve('--hours-oracle') ?? DEFAULT_HOURS_OUTPUT_DIRECTORY,
     oracle: resolve('--oracle'),
     output: resolve('--output') ?? DEFAULT_HOURS_REPORT_DIRECTORY,
+    base: resolve('--base') ?? resolveRepositoryPath(DEFAULT_CONTENT_PATHS.publicDatabase),
   };
 }
 

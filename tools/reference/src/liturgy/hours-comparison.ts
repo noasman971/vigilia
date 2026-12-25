@@ -44,7 +44,7 @@ export type HourKeyCounts = Record<HourUnitStatus, number>;
 /** Valeurs d'une heure selon Vigilia ; une clé absente vaut `null`. Clé : nom court (« winner »). */
 export type VigiliaHourValues = Readonly<Record<string, ComparableValue>>;
 
-/** Côté Vigilia des heures. Le moteur n'en a pas encore (`null` dans la commande) : lots L3 à L18. */
+/** Côté Vigilia des heures (`hours-engine-side.ts`). */
 export type HoursVigiliaSide = {
   readonly label: string;
   /**
