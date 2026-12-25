@@ -15,7 +15,7 @@ sauvegarde iCloud (tableau).
 |---|---|
 | Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
 | Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
-| Effacement | « Effacer mes réglages, mes neuvaines et ma place dans la messe et le chapelet » vide la base des préférences ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
+| Effacement | « Effacer mes données » vide la base des préférences, et ôte la copie d'une sauvegarde restée dans l'app ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
@@ -30,9 +30,9 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 
 ## Phase 6 : décidé, codé en partie
 
-Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), et, sans
-écran, la logique des rappels et de la sauvegarde (lots D8 et D10) : l'app ne garde encore aucun rappel et n'écrit aucun
-fichier. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou
+Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), la
+sauvegarde (lot D10). Pas codé : les rappels (lot D9). Aucun écran n'en propose ; ceux d'une sauvegarde restaurée seraient
+gardés sans sonner, et l'app le dit. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou
 après trois heures : à l'ouverture de l'app, ou en rouvrant le chapelet. La place dans la messe s'efface maintenant aux
 mêmes moments (lot D5). Le journal technique ne dit jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une
 prière.
@@ -46,7 +46,7 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 | Rappels | Prière, heure, heures silencieuses, libellé | Si le rappel a été touché | À la main |
 
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
-la vide, ôte aussi les rappels confiés au téléphone, et la copie temporaire d'une sauvegarde.
+la vide, avec la copie temporaire d'une sauvegarde. Au lot D9, elle ôtera aussi les rappels confiés au téléphone.
 
 **Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
@@ -57,7 +57,13 @@ texte d'une prière ; pas de pastille.
   Le carnet de confession (phase 8) n'y sera pas par défaut.
 - Il n'est **pas chiffré**. L'app le dit avant de le créer. L'envoyer dans un nuage ou par courriel, c'est le confier à ce
   service.
+- L'app garde une copie du fichier dans son cache, le temps que l'app choisie le lise. Elle l'ôte à son ouverture suivante, à
+  la sauvegarde suivante, et par « Effacer mes données ». Un fichier déjà envoyé ailleurs, elle ne peut pas l'effacer : elle le
+  dit.
 - Restaurer remplace les données, après confirmation. Un fichier refusé ne change rien.
+- L'app ne lit que le fichier que la personne choisit. iOS en fait une copie pour l'app : elle s'efface après lecture. Android
+  laisse à l'app le droit de relire ce fichier-là : elle ne s'en sert pas (vérifié dans le code, **pas essayé sur un
+  téléphone**).
 
 **Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
 `RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins

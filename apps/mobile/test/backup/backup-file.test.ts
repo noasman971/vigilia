@@ -9,11 +9,13 @@ import {
   readBackup,
   type BackupContent,
 } from '../../src/backup/backup-file.ts';
+import type { Novena } from '../../src/devotions/novena.ts';
+import { readNovenas } from '../../src/devotions/stored-novenas.ts';
 import { DEFAULT_SETTINGS, MAX_NAME_LENGTH, parseSettings } from '../../src/preferences/settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
-import { CONTENT, readTestNovenas, type TestNovena } from './backup-content.ts';
+import { CONTENT } from './backup-content.ts';
 
-const EMPTY: BackupContent<TestNovena> = {
+const EMPTY: BackupContent<Novena> = {
   settings: DEFAULT_SETTINGS,
   reminders: DEFAULT_REMINDER_SETTINGS,
   novenas: [],
@@ -21,7 +23,7 @@ const EMPTY: BackupContent<TestNovena> = {
 const NOTHING_LEFT_ASIDE = { reminders: 0, novenas: 0, names: 0 };
 const TEXT = formatBackup(CONTENT, '2026-12-25');
 
-const read = (text: string) => readBackup(text, readTestNovenas);
+const read = (text: string) => readBackup(text, readNovenas);
 const refused = (reason: string) => ({ kind: 'refused', reason });
 
 /** Fichier juste, dont on remplace des champs. */

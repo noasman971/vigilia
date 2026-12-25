@@ -139,7 +139,7 @@ app/                                                    routes : adresse, écran
 screens/  sheets/                                       écrans et feuilles : ce qui se montre, ce qu'un geste fait
 reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de lecture, texte, lampe, barres, pièces
 liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
-reminders/  backup/                                     données : plan des rappels, fichier de sauvegarde (pas encore d'écran)
+reminders/  backup/                                     données : plan des rappels (pas encore d'écran), fichier de sauvegarde
 liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
@@ -185,12 +185,13 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 |---|---|---|
 | Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
-| Réglages, dernière place de lecture | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie la place |
+| Réglages, neuvaines, dernière place dans la messe et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, et par « Effacer mes données » |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
 (`screens/mass/mass-place.ts`). Les avertissements du journal ne nomment ni le jour ni la messe.
 
-L'app n'envoie rien. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
+L'app n'envoie rien ; une sauvegarde part par la feuille de partage du téléphone, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
 
 ## Comparaison et non-régression (`tools/reference`)
 

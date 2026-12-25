@@ -15,6 +15,9 @@ jest.mock('../../src/preferences/store', () => {
   const { loadSettings } = jest.requireActual('../../src/preferences/stored-settings');
   return { preferences, readStoredSettings: () => loadSettings(preferences) };
 });
+jest.mock('../../src/backup/backup-port', () => ({
+  backupPort: jest.requireActual('./phone').backupPort,
+}));
 jest.mock('../../src/search/expo-search-folder', () => ({
   createExpoSearchFolder: () => jest.requireActual('../../test/search/fake-folder').createFakeFolder(),
 }));

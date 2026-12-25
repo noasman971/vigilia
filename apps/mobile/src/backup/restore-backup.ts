@@ -1,23 +1,19 @@
 /** Restauration d'une sauvegarde, tout ou rien (ADR 0012, section 7). Module pur, l'écriture en argument. */
+import { NOVENAS_KEY } from '../devotions/stored-novenas.ts';
 import type { SetAll } from '../preferences/set-all.ts';
+import { SETTINGS_KEY } from '../preferences/stored-settings.ts';
 import { REMINDERS_KEY } from '../reminders/stored-reminders.ts';
 import type { BackupContent } from './backup-file.ts';
 
 /**
- * Clés remplacées. Celle des réglages est écrite aussi dans `stored-settings.ts`, celle des neuvaines le sera avec
- * elles : les tests relisent ce qui est restauré avec les vrais lecteurs.
- */
-const RESTORED_KEYS = { settings: 'settings.v1', reminders: REMINDERS_KEY, novenas: 'novenas.v1' } as const;
-
-/**
- * Remplace réglages, rappels et neuvaines par ceux de la sauvegarde. Rien n'est fusionné. Le reste (place de lecture)
- * n'est pas touché.
+ * Remplace réglages, rappels et neuvaines par ceux de la sauvegarde. Rien n'est fusionné. Les places dans la
+ * messe et le chapelet ne sont pas touchées : la session des réglages les oublie s'il le faut (`reload`).
  * @throws Si l'écriture échoue : rien n'a changé.
  */
 export function restoreBackup<Novena>(content: BackupContent<Novena>, setAll: SetAll): void {
   setAll([
-    [RESTORED_KEYS.settings, JSON.stringify(content.settings)],
-    [RESTORED_KEYS.reminders, JSON.stringify(content.reminders)],
-    [RESTORED_KEYS.novenas, JSON.stringify(content.novenas)],
+    [SETTINGS_KEY, JSON.stringify(content.settings)],
+    [REMINDERS_KEY, JSON.stringify(content.reminders)],
+    [NOVENAS_KEY, JSON.stringify(content.novenas)],
   ]);
 }

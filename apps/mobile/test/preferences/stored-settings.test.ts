@@ -1,7 +1,7 @@
 // Réglages gardés : lecture d'un enregistrement abîmé, écriture immédiate, effacement.
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { DEFAULT_SETTINGS } from '../../src/preferences/settings.ts';
-import { createSettingsSession, loadSettings } from '../../src/preferences/stored-settings.ts';
+import { createSettingsSession, loadSettings, SETTINGS_KEY } from '../../src/preferences/stored-settings.ts';
 import { readStoredJson, writeStoredJson } from '../../src/preferences/stored-json.ts';
 import { createMemoryStore } from './memory-store.ts';
 
@@ -75,6 +75,30 @@ describe('createSettingsSession', () => {
     expect(values.size).toBe(3);
     session.update({ resumeReading: false });
     expect([...values.keys()]).toEqual(['settings.v1']);
+  });
+
+  test('après une restauration, les réglages relus remplacent ceux d’avant, et se disent', () => {
+    const { store, values } = createMemoryStore({ 'reading-position.v1': '{}', 'rosary-place.v1': '{}' });
+    const session = createSettingsSession(store);
+    session.update({ theme: 'dark', hand: 'left' });
+    const listener = vi.fn();
+    session.subscribe(listener);
+    store.set(SETTINGS_KEY, JSON.stringify({ theme: 'church' }));
+    session.reload();
+    expect(session.getSettings()).toEqual({ ...DEFAULT_SETTINGS, theme: 'church' });
+    expect(listener).toHaveBeenCalledOnce();
+    expect(values.size).toBe(3);
+    // Le changement suivant part des réglages restaurés, pas de ceux d'avant.
+    session.update({ prayerSize: 28 });
+    expect(loadSettings(store)).toEqual({ ...DEFAULT_SETTINGS, theme: 'church', prayerSize: 28 });
+  });
+
+  test('une restauration où « Reprendre » vaut « Non » oublie les deux places', () => {
+    const { store, values } = createMemoryStore({ 'reading-position.v1': '{}', 'rosary-place.v1': '{}' });
+    const session = createSettingsSession(store);
+    store.set(SETTINGS_KEY, JSON.stringify({ resumeReading: false }));
+    session.reload();
+    expect([...values.keys()]).toEqual([SETTINGS_KEY]);
   });
 
   test('le journal ne nomme jamais ce qui était gardé', () => {

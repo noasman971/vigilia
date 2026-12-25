@@ -14,7 +14,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Chapelet | Cinq dizaines, grain par grain : toucher la page avance, glisser recule. La prière en latin, montrée ou masquée ; la place reprise pendant trois heures. Rien ne compte les chapelets |
 | Angélus et *Regina cæli* | Celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : l'écran le dit |
 | Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
-| Réglages | Lecture, lumière, main, noms du pape et de l'évêque, données gardées sur le téléphone, sources et licences |
+| Réglages | Lecture, lumière, main, vibration du chapelet, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer |
 
 ## Ce qu'elle ne fait pas encore
 
@@ -22,7 +22,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
 | Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
-| Rappels, sauvegarde | 6 | Rien ne les annonce |
+| Rappels | 6 | Rien ne les annonce |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
@@ -93,7 +93,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
-| `backup/` | Sauvegarde : écrire le fichier, le contrôler, le restaurer. Logique seule : aucun écran, aucun fichier encore créé |
+| `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers et la feuille de partage |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |

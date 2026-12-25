@@ -2,11 +2,12 @@
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { restoreBackup } from '../../src/backup/restore-backup.ts';
+import { readNovenas } from '../../src/devotions/stored-novenas.ts';
 import { createSetAll, type RunInTransaction } from '../../src/preferences/set-all.ts';
 import type { PreferencesStore } from '../../src/preferences/store.ts';
 import { loadSettings } from '../../src/preferences/stored-settings.ts';
 import { loadReminders } from '../../src/reminders/stored-reminders.ts';
-import { CONTENT, readTestNovenas } from './backup-content.ts';
+import { CONTENT } from './backup-content.ts';
 
 const BEFORE = {
   'novenas.v1': '[{"id":"old","firstDay":"2026-01-01"}]',
@@ -37,6 +38,7 @@ beforeEach(() => {
     },
     remove: (key) => void database.prepare('DELETE FROM storage WHERE key = ?').run(key),
     clear: () => database.exec('DELETE FROM storage'),
+    setAll: createSetAll(runInTransaction, (key, value) => store.set(key, value)),
   };
   for (const [key, value] of Object.entries(BEFORE)) store.set(key, value);
 });
@@ -63,17 +65,17 @@ const readAll = () =>
 
 describe('restoreBackup', () => {
   test('remplace les trois parties, relues par les vrais lecteurs, sans toucher à la place de lecture', () => {
-    restoreBackup(CONTENT, createSetAll(runInTransaction, store.set));
+    restoreBackup(CONTENT, store.setAll);
     expect(loadSettings(store)).toEqual(CONTENT.settings);
     expect(loadReminders(store)).toEqual({ settings: CONTENT.reminders, leftAside: 0 });
-    expect(readTestNovenas(JSON.parse(store.get('novenas.v1') ?? 'null')).kept).toEqual(CONTENT.novenas);
+    expect(readNovenas(JSON.parse(store.get('novenas.v1') ?? 'null')).kept).toEqual(CONTENT.novenas);
     expect(Object.keys(readAll()).sort()).toEqual(Object.keys(BEFORE));
     expect(store.get('reading-position.v1')).toBe(BEFORE['reading-position.v1']);
   });
 
   test.each([0, 1, 2])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
     writesBeforeFailure = count;
-    expect(() => restoreBackup(CONTENT, createSetAll(runInTransaction, store.set))).toThrow('disk is full');
+    expect(() => restoreBackup(CONTENT, store.setAll)).toThrow('disk is full');
     expect(readAll()).toEqual(BEFORE);
   });
 

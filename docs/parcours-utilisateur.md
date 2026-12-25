@@ -135,7 +135,7 @@ avant qu'il soit prêt.
 ## Dévotions et rappels (phase 6, en cours)
 
 Codé : la liste des prières, la page d'une prière, le chapelet, l'écran de l'Angélus et du *Regina cæli*,
-les neuvaines sans rappel. Le reste est décidé, pas encore codé.
+les neuvaines sans rappel, la sauvegarde. Les rappels sont décidés, pas encore codés : aucun écran n'en parle.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes : [devotions.md](devotions.md). Le chapelet suit la
 maquette acceptée. Les autres écrans n'ont pas de maquette : ils seront montrés en captures. Les phrases entre guillemets
@@ -154,6 +154,8 @@ sont à valider.
 | Dire la prière de la neuvaine en cours | Onglet Prières, première ligne | 2 |
 | Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
 | Garder ses réglages dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis la feuille de partage du téléphone |
+| Reprendre ses réglages sur un autre téléphone | Réglages, « Restaurer une sauvegarde », le fichier, « Oui, restaurer » | 4 |
+| Tout effacer | Réglages, « Effacer mes données », « Oui, tout effacer » | 3 |
 
 Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un rappel l'évite aux heures choisies.
 
@@ -199,9 +201,15 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
 | Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
 | File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
-| Avant l'envoi d'une sauvegarde | « Ce fichier n'est pas protégé par un mot de passe. » |
-| Sauvegarde illisible | « Ce fichier n'est pas une sauvegarde de Vigilia. » Rien n'est changé |
-| Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. » Rien n'est changé |
+| Avant l'envoi d'une sauvegarde | Ce que le fichier contient, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
+| Après l'envoi | Rien : le téléphone ne dit pas à l'app si le fichier a été gardé |
+| Sauvegarde que le téléphone n'a pas pu écrire | « La sauvegarde n'a pas pu être créée. Libérez un peu de place, puis réessayez. » |
+| Avant de restaurer | Le jour du fichier, ce qu'il remplace et qui sera perdu, ce que l'app n'a pas su y lire |
+| Fichier qui n'est pas une sauvegarde, ou trop grand | « Ce fichier n'est pas une sauvegarde de Vigilia. Rien n'a changé. » |
+| Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. Rien n'a changé. » |
+| Fichier que le téléphone n'ouvre pas (dans un nuage, hors ligne) | « Votre téléphone n'a pas pu ouvrir ce fichier. Rien n'a changé. » |
+| Restauration interrompue | « La restauration n'a pas abouti : rien n'a changé. Libérez un peu de place, puis réessayez. » |
+| Sauvegarde avec des rappels | « Ce fichier contient des rappels. Cette version de l'app ne les fait pas sonner : elle les garde seulement. » |
 
 ## Ce que l'app ne fait pas
 
