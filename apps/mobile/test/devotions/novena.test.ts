@@ -104,15 +104,12 @@ describe('rappels d’une neuvaine', () => {
   });
 
   test('trois neuvaines et tous les rappels de chaque jour tiennent dans la file', () => {
-    const reminders = Array.from(
-      { length: MAX_DAILY_REMINDERS },
-      (_, index): Reminder => ({
-        id: `reminder-${index}`,
-        target: { kind: 'rosary' },
-        time: { hour: index, minute: 0 },
-        isOn: true,
-      }),
-    );
+    const reminders = Array.from({ length: MAX_DAILY_REMINDERS }, (_, index): Reminder => ({
+      id: `reminder-${index}`,
+      target: { kind: 'rosary' },
+      time: { hour: index, minute: 0 },
+      isOn: true,
+    }));
     const novenas = Array.from({ length: MAX_NOVENAS }, (_, index) => ({ ...withReminder, id: `n${index}` }));
     const plan = planReminders({
       now: { date: '2026-12-27', time: { hour: 12, minute: 0 } },

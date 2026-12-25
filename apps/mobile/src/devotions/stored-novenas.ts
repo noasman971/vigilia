@@ -51,7 +51,13 @@ function readNovena(stored: unknown): Novena | null {
   const { id, firstDay } = stored;
   const feast = readFeast(stored.feast);
   if (!isStoredId(id) || !isUsableDay(firstDay) || feast === undefined) return null;
-  return { id, feast, firstDay, prayers: readPrayers(stored.prayers), reminder: parseWallTime(stored.reminder) };
+  return {
+    id,
+    feast,
+    firstDay,
+    prayers: readPrayers(stored.prayers),
+    reminder: parseWallTime(stored.reminder),
+  };
 }
 
 /** Neuvaines d'une liste de forme inconnue : une neuvaine abîmée ne fait pas perdre les autres. */
