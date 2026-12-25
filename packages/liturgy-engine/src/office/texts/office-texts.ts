@@ -40,8 +40,13 @@ export type OfficeTexts = {
 /** Texte lu, et d'où il vient. `text` finit par « \n » s'il est rendu tel que la base le donne. */
 export type OfficeText = { readonly text: string; readonly sources: readonly HourTextSource[] };
 
-/** Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une). */
-function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
+/**
+ * Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une).
+ * @param reader Lecteur de l'heure.
+ * @param file Fichier de l'office, ou d'une mémoire (lot L11).
+ * @param side Côté dont il est lu ; `1` : l'office du lendemain.
+ */
+export function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
   if (side !== 1) return openOfficeFile(reader, file);
   return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date));
 }
