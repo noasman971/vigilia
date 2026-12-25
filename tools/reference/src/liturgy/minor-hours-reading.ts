@@ -1,15 +1,15 @@
 /**
- * Petites heures et Complies telles que l'oracle des heures les donne (`content`), lues par le moteur (phase 5, lot L9).
- * Clés : `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson` et `finalAntiphon` de Tierce, Sexte,
- * None et Complies ; `hymn` et `psalmody` de Prime.
+ * Petites heures et Complies telles que l'oracle des heures les donne (`content`), lues par le moteur (phase 5, lots L9
+ * et L14). Clés : `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson` et `finalAntiphon` ; à
+ * Prime aussi `martyrology`.
  *
  * Les parties d'un gabarit sont lues par la table que lit `composeHour` (`HOUR_PROVIDERS`) : un mauvais branchement se
  * voit. Seules la leçon brève et le texte de l'antienne de la Sainte Vierge, que la table appelle par son nom, sont lus
  * par leur fonction.
  *
  * Ce que le répartiteur décide avant d'appeler une partie est refait ici, en trois lignes : une heure écrite en entier
- * (« Special ») n'appelle rien ; la [Rule] omet une partie, ou remplace le capitule par un verset. L'heure entière est
- * jugée par `whole-hours.ts` ; cette lecture-ci ne sert qu'aux textes de chaque partie.
+ * (« Special ») n'appelle rien, sauf le martyrologe à Prime ; la [Rule] omet une partie, ou remplace le capitule par un
+ * verset. L'heure entière est jugée par `whole-hours.ts` ; cette lecture-ci ne sert qu'aux textes de chaque partie.
  */
 import {
   HOUR_PROVIDERS,
@@ -27,18 +27,19 @@ import {
 } from '@vigilia/liturgy-engine';
 import type { HourTextPart } from './hours-line.ts';
 
-/** Clés de `content` que ce lot rend. */
+/** Clés de `content` que cette lecture rend. */
 export const MINOR_HOUR_PARTS = [
   'hymn',
   'psalmody',
   'chapter',
   'shortResponsory',
   'canticle',
+  'martyrology',
   'shortLesson',
   'finalAntiphon',
 ] as const satisfies readonly HourTextPart[];
 
-/** Clé que ce lot rend. */
+/** Clé que cette lecture rend. */
 export type MinorHourPart = (typeof MINOR_HOUR_PARTS)[number];
 
 /** Textes d'une heure, sous leur clé ; `null` si la partie ne se dit pas. */
@@ -50,6 +51,7 @@ const NOTHING: MinorHourContent = {
   chapter: null,
   shortResponsory: null,
   canticle: null,
+  martyrology: null,
   shortLesson: null,
   finalAntiphon: null,
 };
@@ -63,8 +65,11 @@ const describeText = (found: OfficeText | HourAbsence): string =>
 /** Une omission aussi s'écrit : une ligne qu'un fournisseur ne dit pas ne disparaît pas sans trace. */
 function describeItem(item: HourScriptItem): string {
   if (item.kind === 'absence') return describeAbsence(item);
-  return item.kind === 'omission' ? `<omission : ${item.part}>` : item.text.trimEnd();
+  return item.kind === 'omission' ? `<omission : ${item.part}>` : item.text;
 }
+
+/** Le même, sans la ligne vide que DO laisse après un psaume : l'oracle ne la garde pas dans la psalmodie. */
+const describeTrimmedItem = (item: HourScriptItem): string => describeItem(item).trimEnd();
 
 /**
  * Texte de quelques parties que rend un fournisseur, dans leur ordre. Il en faut au moins une : une partie qui manque
@@ -75,13 +80,14 @@ function readParts(
   hour: PsalterHour,
   title: ProvidedSectionTitle,
   keys: readonly HourPartKey[],
+  describe = describeTrimmedItem,
 ): string {
   const provide = HOUR_PROVIDERS[hour]?.[title];
   if (provide === undefined) throw new Error(`Titre sans fournisseur : « ${title} » (${hour}).`);
   const request = { title, progress: { hasPreces: false, hasLitany: false } };
   const parts = provide(context, request).parts.filter(({ key }) => keys.includes(key));
   if (parts.length === 0) throw new Error(`Partie absente de la table : ${keys.join(', ')}.`);
-  return parts.flatMap(({ blocks }) => blocks.flatMap(({ items }) => items.map(describeItem))).join('\n');
+  return parts.flatMap(({ blocks }) => blocks.flatMap(({ items }) => items.map(describe))).join('\n');
 }
 
 /** Ligne « _ » qui sépare le capitule du répons : le script la met en tête du répons, l'oracle ne la garde pas. */
@@ -110,6 +116,16 @@ const readComplineParts = (
   finalAntiphon: describeText(readMarianAntiphon(context)),
 });
 
+/** Martyrologe et leçon brève de Prime ; rien si la règle les omet (triduum). */
+const readPrimeParts = (context: HourContext): Pick<MinorHourContent, 'martyrology' | 'shortLesson'> => ({
+  martyrology: omitsSection(context.rules.office, 'Martyrologium', 'prime')
+    ? null
+    : readParts(context, 'prime', 'Martyrologium', ['martyrology'], describeItem),
+  shortLesson: omitsSection(context.rules.office, 'Lectio', 'prime')
+    ? null
+    : readParts(context, 'prime', 'Lectio brevis', ['short-lesson']),
+});
+
 /** Section du gagnant qui remplace l'heure entière (`sp` l. 37-38) : « Special Completorium ». */
 const SPECIAL_SECTIONS: Readonly<Record<PsalterHour, string>> = {
   prime: 'Special Prima',
@@ -125,13 +141,17 @@ const SPECIAL_SECTIONS: Readonly<Record<PsalterHour, string>> = {
  * @param hour Heure.
  */
 export function readMinorHourContent(context: HourContext, hour: PsalterHour): MinorHourContent {
-  if (readOfficeText(context.texts, context.texts.winner, SPECIAL_SECTIONS[hour]) !== null) return NOTHING;
+  const isPrime = hour === 'prime';
+  if (readOfficeText(context.texts, context.texts.winner, SPECIAL_SECTIONS[hour]) !== null) {
+    return isPrime ? { ...NOTHING, martyrology: readPrimeParts(context).martyrology } : NOTHING;
+  }
   const { office: rule } = context.rules;
   return {
     ...NOTHING,
     hymn: omitsSection(rule, 'Hymnus', hour) ? null : readParts(context, hour, 'Hymnus', ['hymn']),
     psalmody: readParts(context, hour, 'Psalmi', ['psalmody']),
-    ...(hour === 'prime' ? {} : readChapterParts(context, hour)),
+    ...readChapterParts(context, hour),
+    ...(isPrime ? readPrimeParts(context) : {}),
     ...(hour === 'compline' ? readComplineParts(context) : {}),
   };
 }
