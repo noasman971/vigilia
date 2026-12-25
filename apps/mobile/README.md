@@ -157,7 +157,9 @@ dans `screens/office/` :
 - `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme dans Aujourd'hui (`readOfficeTitle`) : le moteur
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
   23 décembre) prend le titre du fichier de cet office. « Premières » et « Secondes Vêpres » se lisent dans l'office que rend le
-  moteur pour ce soir et pour la veille (`AppEngine.hourOffice`, sans texte).
+  moteur pour ce soir et pour la veille, mémoires comprises (`AppEngine.hourOffice`, sans texte).
+- `use-hour-place.ts`, `hour-place.ts` : la place dans l'heure. La page de lecture dit si la dernière ligne du texte est à
+  l'écran (`RestPlace.isEndInView`) : la place s'oublie alors, l'heure est dite. La messe reçoit la même chose et ne s'en sert pas.
 - `hour-page-parts.ts` : les parties de la page, celles du moteur. Deux changements : chaque nocturne en est une, et un titre
   que la base met en tête du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux blocs à montrer. Aucun caractère du moteur ne se perd.

@@ -135,7 +135,11 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
   « Heure suivante : Laudes ». Une simple commodité, à valider.
 - App : à Matines, la feuille des parties range les psaumes et les leçons sous leur nocturne ; les flèches la suivent. Chaque
   partie a un nom français, à valider, et son étiquette latine quand nos textes en ont une.
-- App : le soir, la tête dit « Premières Vêpres du vendredi 25 décembre » ou « Secondes Vêpres ».
+- App : le soir, la tête dit « Premières Vêpres du vendredi 25 décembre » ou « Secondes Vêpres », même si les premières n'ont
+  été que rappelées en mémoire la veille.
+- App : une heure de l'office lue jusqu'au bout ne se reprend plus ; l'onglet et Aujourd'hui mènent à l'heure du moment. La nuit,
+  les Complies d'hier proposent « Matines d'aujourd'hui ».
+- App : à Matines, la flèche ne saute plus le verset, le « Pater » et l'absolution avant la première leçon d'un nocturne.
 - App : « Cantique de Siméon » ne paraît plus deux fois ; Benedictus et Magnificat de même.
 - App : passé minuit, les Complies commencées la veille se reprennent ; de minuit à 3 h, l'onglet propose celles d'hier. La
   date est toujours écrite.
