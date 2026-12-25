@@ -4,15 +4,17 @@
 // Deux tables de fournisseurs (`support/hour-comparison.ts`) : celle du moteur, où une partie que personne n'écrit
 // encore est « pas assemblée », comptée à part et jamais égale ; et une table de test qui rend les lignes de l'oracle, pour
 // juger tout ce qui les entoure. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
+import { DEFAULT_CONTENT_PATHS, REPOSITORY_ROOT } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
 // Import par le chemin, le temps de la piste : ces fonctions passent dans l'index du moteur à la fusion.
 import { composeHour } from '../../../packages/liturgy-engine/src/office/compose-hour.ts';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
+import { createExampleProviders } from './support/example-provider.ts';
 import {
   compareHourScript,
   compareHourText,
@@ -161,6 +163,34 @@ describe('heures écrites en entier', () => {
       const { reference, engine } = compareHourText(hour, createOracleHourContext(hour, base));
       expect(engine, describeHour(hour)).toBe(reference);
     }
+  });
+});
+
+describe('exemple du contrat des fournisseurs (`hour-provider.ts`)', () => {
+  const normalize = (code: string): string => code.replace(/^ \* ?/gmu, '').replace(/\s+/gu, ' ');
+
+  test('le code essayé ici est celui du contrat', () => {
+    const read = (...path: string[]) => readFileSync(join(REPOSITORY_ROOT, ...path), 'utf8');
+    const contract = read('packages', 'liturgy-engine', 'src', 'office', 'hour-provider.ts');
+    const tested = read('tools', 'reference', 'test-oracle', 'support', 'example-provider.ts');
+    const provider = /const readPreces[\s\S]*?^ \* \};/mu.exec(contract)?.[0] ?? 'exemple absent du contrat';
+    expect(normalize(tested)).toContain(normalize(provider));
+  });
+
+  test('il rend le script de DO, les jours de preces ; une omission les autres jours', () => {
+    const lauds = wholeDays.filter(({ hour }) => hour === 'Laudes');
+    const statuses = lauds.map((hour) => {
+      const context = createOracleHourContext(hour, base);
+      const { sections } = compareHourScript(hour, context, createExampleProviders(hour));
+      return [hour.date, sections.find(({ label }) => label === 'Preces Feriales')?.status];
+    });
+    const said = statuses.filter(([, status]) => status !== 'bothEmpty');
+    // Mercredi des Quatre-Temps de carême, et mercredi saint.
+    expect(said).toEqual([
+      ['2026-02-25', 'identical'],
+      ['2026-04-01', 'identical'],
+    ]);
+    expect(statuses).toHaveLength(11);
   });
 });
 
