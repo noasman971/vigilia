@@ -186,7 +186,9 @@ describe('office du temporal en mémoire : le titre que le moteur a complété, 
       const titles = listTitles(date);
       if (titles.some((memories) => memories.some((title) => /Quattuor Temporum Septembris$/.test(title))))
         counts.emberDays += 1;
-      const sundays = titles.flat().filter((title) => /^Dominica .*Post (?:Pentecosten|Epiphaniam)/.test(title));
+      const sundays = titles
+        .flat()
+        .filter((title) => /^Dominica .*Post (?:Pentecosten|Epiphaniam)/.test(title));
       if (sundays.length > 0) counts.sundays += 1;
       const isBare = (title: string) => !/ [IV]+\. (?:Augusti|Septembris|Octobris|Novembris)$/.test(title);
       bare.push(...sundays.filter(isBare).map((title) => `${date} : ${title}`));
