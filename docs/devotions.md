@@ -146,9 +146,10 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 ## 5. Prières courantes
 
 État « prête », sauf mention. La clé sert aux liens, aux rappels et à la sauvegarde : elle ne change plus une fois
-publiée. Une adresse qui change ici change aussi dans `prayer-catalogue.ts`. Les noms de la liste s'écrivent sans accents de
-lecture ; l'app dit « Prière à saint Michel », « Oraison des anges gardiens », « Action de grâces », « Prière de saint
-Thomas » et « Prière de saint Bonaventure » (règle 7 : à valider).
+publiée. Une adresse qui change ici change aussi dans `prayer-catalogue.ts` : un test compare chaque clé des tableaux des
+sections 5 à 7 à ses adresses dans l'app (`prayer-catalogue.test.ts`). Chaque ligne écrit donc la sienne en entier. Les noms
+de la liste s'écrivent sans accents de lecture ; l'app dit « Prière à saint Michel », « Oraison des anges gardiens »,
+« Action de grâces », « Prière de saint Thomas » et « Prière de saint Bonaventure » (règle 7 : à valider).
 
 | Groupe | Prière | Clé | Adresse |
 |---|---|---|---|
@@ -194,8 +195,11 @@ Thomas » et « Prière de saint Bonaventure » (règle 7 : à valider).
 - **Trois prières en plusieurs sections.** `CP` donne *Vísita* et *Dómine Deus omnípotens* sans leur conclusion, *Dirígere*
   sans « Amen ». L'ordre vient des gabarits de l'office : `horas` `Ordinarium/Completorium [__preamble]`, l. 58-60, et
   `Ordinarium/Prima [__preamble]`, l. 48-50 et 76-77. Rien n'est ajouté de mémoire.
-- Une ligne qui répète le titre de la page (« # Asperges me », « !Ad Spiritum Sanctum » de `deus-qui-corda`) reste dans le
-  texte lu ; l'écran peut la montrer comme titre, pas deux fois.
+- Une ligne qui répète le titre de la page (« # Asperges me », « # Vidi aquam ») reste dans le texte lu ; l'écran, qui montre
+  déjà ce titre, ne la dessine pas une seconde fois (`prayer-blocks.ts`). « !Ad Spiritum Sanctum », de `deus-qui-corda`, dit
+  autre chose que le nom de la prière : elle se montre.
+- Une lettrine ouvre la prière, ou manque. Le premier vers du *Te Deum* est trop court pour elle : il n'en a pas, et aucun autre
+  vers ne la prend à sa place.
 - Les titres « Avent » et « Noël » de l'*Alma* sont ceux des sections de la base. Quand l'office sera là, sa règle de
   l'antienne finale dira laquelle est celle du jour. D'ici là, l'app les range sans rien proposer.
 - Les prières de Léon XIII restent à la fin de la messe (`leoninePrayers`, au registre). S. Michel est repris seul, à la
@@ -212,9 +216,10 @@ aucune de ces prières. « Angele Dei » se lit seulement dans des antiennes et 
 | Prière | Clé | Adresse | État |
 |---|---|---|---|
 | Grâces : *Trium puerórum*, cantique, psaume 150, versets, oraisons | `gratiarum-actio` | `missa` `Ordo/Post [__preamble]`, l. 4-56 | Prête ; coquilles notées |
-| Prière de S. Thomas | `gratias-tibi-ago` | même section, l. 60 | Prête |
-| Prière de S. Bonaventure | `transfige` | même section, l. 63 | Prête |
-| *Asperges me*, *Vidi aquam* | `asperges`, `vidi-aquam` | `missa` `Ordo/Prayers`, sections du même nom | Prêtes |
+| Prière de S. Thomas | `gratias-tibi-ago` | `missa` `Ordo/Post [__preamble]`, l. 60 | Prête |
+| Prière de S. Bonaventure | `transfige` | `missa` `Ordo/Post [__preamble]`, l. 63 | Prête |
+| *Asperges me* | `asperges` | `missa` `Ordo/Prayers [Asperges me]` | Prête |
+| *Vidi aquam* | `vidi-aquam` | `missa` `Ordo/Prayers [Vidi aquam]` | Prête |
 | Ornements | — | `missa` `Ordo/Ante [__preamble]` | Hors de la liste : prières du prêtre |
 | *Ánima Christi* | — | `missa` `Tempora/Quad6-6r [Prelude]`, l. 730 | **À relire** : entre accolades, sans accents, au milieu d'une rubrique de la Vigile pascale |
 | Préparation du missel | — | — | À fournir. Ne pas l'assembler avec les psaumes de la base |

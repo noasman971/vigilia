@@ -29,6 +29,20 @@ it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste
   expect(screen).toHavePathname('/prieres');
 });
 
+it.each([
+  ['/priere/asperges', /Aspérges me,/, ['Asperges me']],
+  ['/priere/vidi-aquam', /Vidi aquam egred/, ['Vidi aquam']],
+  ['/neuvaine/n1', /Aspérges me,/, ['Neuvaine', 'Quatrième jour', 'Asperges me', 'Vidi aquam']],
+])('%s : le nom de la prière se montre et se dit une seule fois', async (address, antiphon, headers) => {
+  const novena = { id: 'n1', feast: null, firstDay: '2026-12-20', prayers: ['asperges', 'vidi-aquam'] };
+  preferences.set('novenas.v1', JSON.stringify([novena]));
+  await openApp(address);
+  for (const name of headers) expect(screen.getAllByRole('header', { name })).toHaveLength(1);
+  expect(screen.getAllByRole('header')).toHaveLength(headers.length);
+  // L'antienne, elle, est là : seul le titre redit a disparu.
+  expect(screen.getAllByLabelText(antiphon).length).toBeGreaterThan(0);
+});
+
 it('« Source » dit d’où vient le texte, « Aa » ouvre les réglages de lecture', async () => {
   const user = userEvent.setup();
   await openApp('/priere/salve-regina');

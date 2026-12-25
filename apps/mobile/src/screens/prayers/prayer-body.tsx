@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { useContentState } from '../../content/content-context';
+import { buildPrayerBlocks } from '../../devotions/prayer-blocks';
 import type { Prayer } from '../../devotions/prayer-catalogue';
-import { readPrayer } from '../../devotions/read-prayer';
-import { buildDisplayBlocks, type DisplayBlock } from '../../prayer-text/display-blocks';
+import type { DisplayBlock } from '../../prayer-text/display-blocks';
 import { LegendText } from '../../prayer-text/legend-text';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
 import { writeSignLegend } from '../../prayer-text/sign-legend';
@@ -47,10 +47,7 @@ function usePrayerBlocks(prayers: readonly Prayer[]): readonly PrayerBlocks[] {
   const { settings } = useSettings();
   if (state.status !== 'ready') throw new Error('Prière : la base de contenu n’est pas prête.');
   const { texts } = state.content;
-  return prayers.map((prayer) => ({
-    prayer,
-    blocks: readPrayer(prayer, texts).flatMap((part) => buildDisplayBlocks(part, settings)),
-  }));
+  return prayers.map((prayer) => ({ prayer, blocks: buildPrayerBlocks(prayer, texts, settings) }));
 }
 
 const styles = StyleSheet.create({

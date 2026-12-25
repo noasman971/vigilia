@@ -22,7 +22,7 @@ export type PrayerReading = {
   readonly isCanon: false;
   /**
    * Un passage par adresse. `isProper` est toujours vrai : une page d'une seule origine n'a pas de nature à dire, et
-   * reçoit alors une seule lettrine, sur son premier texte.
+   * reçoit alors une seule lettrine. `buildPrayerBlocks` ne la garde qu'en tête de la prière.
    */
   readonly passages: readonly { readonly blocks: readonly Block[]; readonly isProper: true }[];
 };

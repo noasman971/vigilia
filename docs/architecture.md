@@ -169,7 +169,7 @@ Native ni Expo. Node le teste sans téléphone.
 | Décrire | `liturgy/day-view.ts` | Ce qu'un écran dit du jour : fête, classe, couleur, mémoires, messes |
 | Lire les marques | `screens/mass/mass-passages.ts`, sur `parseMarkup` et `resolveTokens` | Blocs, et place de ce qui est omis. Un appel sans texte devient un bloc « absent » |
 | Préparer | `prayer-text/display-blocks.ts` | Blocs à dessiner : lettrine, verset, strophe, rubrique ; phrase du lecteur d'écran |
-| Une prière du catalogue | `devotions/read-prayer.ts`, sur `devotions/prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
+| Une prière du catalogue | `devotions/prayer-blocks.ts`, sur `read-prayer.ts` et `prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
 | Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |

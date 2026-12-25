@@ -9,6 +9,7 @@ import { isAlteredByConditions } from '@vigilia/liturgy-engine';
 import { rawOf, textOf, type Block } from '@vigilia/text-markup';
 import { afterAll, describe, expect, test } from 'vitest';
 import { createOpenContent } from '../../src/content/open-content.ts';
+import { buildPrayerBlocks } from '../../src/devotions/prayer-blocks.ts';
 import { getPrayer, PRAYERS, type Prayer, type PrayerId } from '../../src/devotions/prayer-catalogue.ts';
 import { readPrayer } from '../../src/devotions/read-prayer.ts';
 import { readTextAt, type TextAddress } from '../../src/devotions/text-address.ts';
@@ -131,6 +132,34 @@ const showPrayer = (id: PrayerId): string[] =>
   listBlocks(getPrayer(id))
     .map((block) => textOf(block).trim())
     .filter((text) => text !== '');
+
+const drawPrayer = (prayer: Prayer) => buildPrayerBlocks(prayer, content.texts, DEFAULT_SETTINGS);
+
+describe('à l’écran', () => {
+  test('le nom de la prière, déjà montré, ne se dessine pas une seconde fois ; rien d’autre ne manque', () => {
+    const shortened = PRAYERS.filter((prayer) => {
+      const all = readPrayer(prayer, content.texts).flatMap((part) =>
+        buildDisplayBlocks(part, DEFAULT_SETTINGS),
+      );
+      const [first, ...others] = all.map(({ spoken }) => spoken);
+      const drawn = drawPrayer(prayer).map(({ spoken }) => spoken);
+      expect(drawn).toEqual(drawn.length === all.length ? [first, ...others] : others);
+      if (drawn.length < all.length) expect(first).toBe(prayer.title);
+      return drawn.length < all.length;
+    });
+    expect(shortened.map(({ id }) => id)).toEqual(['asperges', 'vidi-aquam']);
+  });
+
+  test('une lettrine ouvre la prière, ou manque : jamais au milieu du Te Deum', () => {
+    const hasCap = ({ kind }: { readonly kind: string }) => kind === 'dropCap';
+    expect(drawPrayer(getPrayer('te-deum')).filter(hasCap)).toEqual([]);
+    expect(drawPrayer(getPrayer('pater')).map(({ kind }) => kind)).toEqual(['dropCap']);
+    for (const prayer of PRAYERS) {
+      const said = drawPrayer(prayer).filter(({ kind }) => kind !== 'rubric' && kind !== 'heading');
+      expect(said.slice(1).filter(hasCap), prayer.id).toEqual([]);
+    }
+  });
+});
 
 describe('marques et appels', () => {
   test.each(['jam-lucis', 'te-lucis', 'veni-creator'] as const)(
