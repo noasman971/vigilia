@@ -24,8 +24,15 @@ export function createScriptText(found: OfficeText | HourAbsence, before = ''): 
   return { kind: 'script', text: `${before}${found.text}`, sources: found.sources };
 }
 
-/** Antienne : « Ant. … » ; rien si elle ne se dit pas. */
-function listAntiphonItems(antiphon: PsalmAntiphon, format: (text: string) => string): readonly ScriptItem[] {
+/**
+ * Antienne : « Ant. … » ; rien si elle ne se dit pas.
+ * @param antiphon Antienne.
+ * @param format Texte de la ligne, d'après celui de l'antienne.
+ */
+export function listAntiphonItems(
+  antiphon: PsalmAntiphon,
+  format: (text: string) => string,
+): readonly ScriptItem[] {
   if (antiphon.kind === 'none') return [];
   if (antiphon.kind === 'absence') return [antiphon];
   return [{ kind: 'script', text: `Ant. ${format(antiphon.text)}`, sources: antiphon.sources }];

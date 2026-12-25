@@ -1,0 +1,148 @@
+// Capitule et hymne de Laudes et de Vêpres, d'après horas/specials/capitulis.pl (`capitulum_major` l. 5-37) et
+// horas/specials/hymni.pl (`gethymn` l. 5-65, `hymnusmajor` l. 67-123) de Divinum Officium (licence MIT, Copyright (c)
+// 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+/**
+ * Capitule, hymne et verset de Laudes et de Vêpres (`docs/office.md`, section 6.2). Chaque fonction rend le texte de la
+ * base, ou une absence. Si la partie se dit ce jour-là (« Omit », « Capitulum Versum 2 ») : l'affaire de l'assembleur
+ * (lot L8).
+ *
+ * - **Capitule** : `[Capitulum Laudes]` de l'office ou de son commun, « vide » compris, aux deux heures ; aux premières
+ *   Vêpres de Noël, `[Capitulum Vespera 1]`. Sinon celui du temps.
+ * - **Hymne** : de l'office ou de son commun ; aux secondes Vêpres, `[Hymnus Vespera 3]` d'abord. Sinon celle du temps ;
+ *   le dimanche à Laudes, elle a une forme d'hiver.
+ * - **Verset** : `findAntiphonOrVersicle` (lot L4).
+ *
+ * Pas portés, sans effet en 1960 : les hymnes déplacées (`hymnshift`, `hymnshiftmerge`), qui ne valent que pour
+ * d'anciens calendriers et des diocèses.
+ */
+import { completeChapter, markHymnStanzas } from '../minor-hours/line-initials.ts';
+import type { HourAbsence } from '../office-types.ts';
+import { findAntiphonOrVersicle, MAJOR_SPECIAL_FILE } from '../texts/antiphon-and-versicle.ts';
+import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
+import { readFileText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
+import { findProperText } from '../texts/proper-text.ts';
+import { selectSeasonName } from '../texts/season-name.ts';
+import {
+  isOfficeOfTime,
+  noteMajorHourRule,
+  noteSharedRule,
+  selectTextSide,
+  type MajorHour,
+  type MajorHourContext,
+} from './major-hour-context.ts';
+
+/** Section des grandes heures au psautier (`Major Special`), sans saut de ligne final, ou son absence. */
+export function readMajorSpecialText(
+  { texts }: Pick<MajorHourContext, 'texts'>,
+  section: string,
+): OfficeText | HourAbsence {
+  const read = readFileText(texts, MAJOR_SPECIAL_FILE, section);
+  if (read === null) return { kind: 'absence', file: MAJOR_SPECIAL_FILE, section };
+  return { ...read, text: read.text.trimEnd() };
+}
+
+/**
+ * Vrai si un texte vient du psautier, et non de l'office ou de son commun.
+ * @param found Texte de `findAntiphonOrVersicle`, qui ne dit pas où il l'a trouvé.
+ */
+export const isFromPsalter = (found: OfficeText | HourAbsence): boolean =>
+  'kind' in found || found.sources[0]?.file === MAJOR_SPECIAL_FILE;
+
+/** Section du capitule. Vêpres disent celui de Laudes ; Noël en a un pour ses premières Vêpres. */
+function nameChapter({ office }: MajorHourContext): string {
+  return office.file.includes('12-25') && office.side === 1 ? 'Capitulum Vespera 1' : 'Capitulum Laudes';
+}
+
+/**
+ * Capitule de Laudes ou de Vêpres.
+ * @param context Contexte de l'heure.
+ * @param hour Heure.
+ */
+export function readMajorHourChapter(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
+  const { texts } = context;
+  const own = findProperText(texts, nameChapter(context), { followsVide: true });
+  noteSharedRule(context, hour, own === null ? 'season-chapter' : 'proper-chapter');
+  const season = `${selectSeasonName('major-chapter', texts.day)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;
+  const chapter = own ?? readMajorSpecialText(context, season);
+  return 'kind' in chapter ? chapter : { text: completeChapter(chapter.text), sources: chapter.sources };
+}
+
+/** Vrai si l'office lui-même a la section, vide ou non. */
+const hasOwnSection = ({ texts }: MajorHourContext, section: string): boolean =>
+  readOfficeText(texts, texts.winner, section) !== null;
+
+/** Autre forme de l'hymne des confesseurs, « Méruit suprémos », dite toute l'année depuis 1955 (VAR n. 59). */
+const CONFESSOR_HYMN = 'Hymnus1';
+
+/**
+ * Nom de l'hymne : celui des confesseurs, à Vêpres (`checkmtv`), sauf si l'office a la sienne sous le nom ordinaire
+ * (`hy` l. 71-78).
+ */
+function nameHymn(context: MajorHourContext, hour: MajorHour): string {
+  const { rules, office } = context;
+  if (hour !== 'vespers' || !rules.office.usesConfessorHymn) return 'Hymnus';
+  const isSecondVespers = office.side === 3;
+  const hasNoConfessorHymn =
+    isSecondVespers &&
+    !hasOwnSection(context, `${CONFESSOR_HYMN} Vespera`) &&
+    !hasOwnSection(context, `${CONFESSOR_HYMN} Vespera 3`);
+  const hasOrdinaryHymn =
+    (isSecondVespers && hasOwnSection(context, 'Hymnus Vespera 3')) ||
+    hasOwnSection(context, 'Hymnus Vespera');
+  return hasNoConfessorHymn && hasOrdinaryHymn ? 'Hymnus' : CONFESSOR_HYMN;
+}
+
+/** Hymne de l'office ou de son commun, « vide » compris, ou `null`. */
+function findOwnHymn(context: MajorHourContext, hour: MajorHour): OfficeText | null {
+  const section = `${nameHymn(context, hour)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;
+  const find = (name: string) => findProperText(context.texts, name, { followsVide: true });
+  const isSecondVespers = hour === 'vespers' && context.office.side === 3;
+  return (isSecondVespers ? find(`${section} 3`) : null) ?? find(section);
+}
+
+/** Semaines du mois d'octobre et de novembre (« 101-0 » : le premier dimanche d'octobre). */
+const WINTER_MONTH_WEEK = /^1[01]/;
+
+/**
+ * Vrai si le dimanche dit à Laudes l'hymne d'hiver (`hy` l. 108-119) : du deuxième dimanche après l'Épiphanie à la
+ * Quinquagésime, et du premier dimanche d'octobre à l'Avent. DO le lit au titre de l'office, où `officestring` a mis le
+ * mois (« I. Octobris ») ; ce mois vient de la semaine du mois, que l'office du temps seul a.
+ */
+function isWinterSunday(context: MajorHourContext): boolean {
+  if (/Epi[2-6]|Quadp/i.test(context.office.week)) return true;
+  return isOfficeOfTime(context) && WINTER_MONTH_WEEK.test(context.texts.day.monthWeek ?? '');
+}
+
+/** Hymne du temps, ou de la férie, au psautier. */
+function readSeasonHymn(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
+  const section = `Hymnus ${selectSeasonName('major-hymn', context.texts.day)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;
+  if (hour === 'lauds' && section.includes('Day0') && isWinterSunday(context)) {
+    noteMajorHourRule(context, 'lauds.winter-hymn');
+    return readMajorSpecialText(context, `${section} hiemalis`);
+  }
+  noteSharedRule(context, hour, 'season-hymn');
+  return readMajorSpecialText(context, section);
+}
+
+/**
+ * Hymne de Laudes ou de Vêpres.
+ * @param context Contexte de l'heure.
+ * @param hour Heure.
+ */
+export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
+  const own = findOwnHymn(context, hour);
+  if (own !== null) noteSharedRule(context, hour, 'proper-hymn');
+  const hymn = own ?? readSeasonHymn(context, hour);
+  return 'kind' in hymn ? hymn : { text: markHymnStanzas(hymn.text.trimEnd()), sources: hymn.sources };
+}
+
+/**
+ * Verset qui suit l'hymne.
+ * @param context Contexte de l'heure.
+ * @param hour Heure.
+ */
+export function readMajorHourVersicle(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
+  const versicle = findAntiphonOrVersicle(context.texts, 'Versum', selectTextSide(context, hour));
+  noteSharedRule(context, hour, isFromPsalter(versicle) ? 'psalter-versicle' : 'proper-versicle');
+  return versicle;
+}

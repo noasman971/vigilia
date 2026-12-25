@@ -194,12 +194,13 @@ describe('points de décision en attente', () => {
     for (const id of DECISION_POINTS_PENDING) expect(getRubricDecision(id).phase, id).toBe(2);
   });
 
-  it('DECISION_POINTS_OUTSIDE_PHASE_2 : un point de l’ordinaire de la messe, deux de l’office', () => {
+  it('DECISION_POINTS_OUTSIDE_PHASE_2 : un point de l’ordinaire de la messe, trois de l’office', () => {
     const phases = DECISION_POINTS_OUTSIDE_PHASE_2.map((id) => [id, getRubricDecision(id).phase]);
     expect(phases).toEqual([
       ['lowMassIncensation', 3],
       ['easterOctaveNuncDimittis', 5],
       ['aprilRogationLitanies', 5],
+      ['fridayBeforePentecostMagnificat', 5],
     ]);
   });
 
