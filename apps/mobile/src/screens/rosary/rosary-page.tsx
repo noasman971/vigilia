@@ -80,9 +80,14 @@ export function RosaryPage({ progress, onMove, onChangeSeries, onRestart, onFini
     if (direction === 1) setTouches((count) => count + 1);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
+  const isTooSoon = () => isBounce(movedAt.current, Date.now());
+  // Depuis la barre : un doigt qui rebondit ne passe pas deux grains. Le lecteur d'écran, lui, appelle `move`.
+  const press = (direction: 1 | -1) => {
+    if (!isTooSoon()) move(direction);
+  };
   // « Terminer » arrive sous le doigt qui touchait « Suivant » : un appui double ne ferme pas l'écran.
   const finish = () => {
-    if (!isBounce(movedAt.current, Date.now())) onFinish();
+    if (!isTooSoon()) onFinish();
   };
   const gestures = usePageGestures(move);
   const act = ({ nativeEvent }: AccessibilityActionEvent) => {
@@ -111,7 +116,13 @@ export function RosaryPage({ progress, onMove, onChangeSeries, onRestart, onFini
             />
           )}
           {/* Les marges se touchent aussi, à côté du défilement et non autour de lui. */}
-          <View {...gestures} accessible={false} importantForAccessibility="no" style={styles.margins} />
+          <View
+            {...gestures}
+            testID="rosary-margins"
+            accessible={false}
+            importantForAccessibility="no"
+            style={styles.margins}
+          />
           <ScrollView
             ref={scrollRef}
             style={[styles.scroll, { left: inset.x, right: inset.x, top: inset.y, bottom: inset.y }]}
@@ -145,8 +156,8 @@ export function RosaryPage({ progress, onMove, onChangeSeries, onRestart, onFini
       </BelowStatusBar>
       <RosaryBar
         layout={layout}
-        onPrevious={progress.isFirst ? null : () => move(-1)}
-        onNext={progress.isLast ? null : () => move(1)}
+        onPrevious={progress.isFirst ? null : () => press(-1)}
+        onNext={progress.isLast ? null : () => press(1)}
         onFinish={finish}
         onOpenMysteries={() => setSheet('mysteries')}
         onOpenTextSettings={() => setSheet('text')}

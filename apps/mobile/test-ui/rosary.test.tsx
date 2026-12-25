@@ -1,7 +1,7 @@
 // Chapelet, avec la vraie base : la série, le pas, la place gardée, la fin, et ce que dit le lecteur d'écran.
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, ScrollView } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -41,11 +41,11 @@ const savePlace = (place: object) =>
 
 let clock = 0;
 /** Pose le doigt sur la page, le déplace, le lève ; `after` : temps depuis le geste d'avant. */
-async function touchPage(move = { x: 0, y: 0 }, after = 1000) {
+async function touchPage(move = { x: 0, y: 0 }, after = 1000, getZone = getPage) {
   clock += after;
-  await fireEvent(getPage(), 'responderGrant', { nativeEvent: { pageX: 200, pageY: 400, timestamp: clock } });
+  await fireEvent(getZone(), 'responderGrant', { nativeEvent: { pageX: 200, pageY: 400, timestamp: clock } });
   const [pageX, pageY] = [200 + move.x, 400 + move.y];
-  await fireEvent(getPage(), 'responderRelease', { nativeEvent: { pageX, pageY, timestamp: clock } });
+  await fireEvent(getZone(), 'responderRelease', { nativeEvent: { pageX, pageY, timestamp: clock } });
 }
 
 const openAtStep = async (step: number) => {
@@ -90,6 +90,57 @@ it('« Précédent », glisser et le lecteur d’écran reculent ; deux touches 
   expect(readPlace().step).toBe(2);
   await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'activate' } });
   expect(readPlace().step).toBe(3);
+});
+
+it.each([
+  ['Suivant', 1],
+  ['Précédent', -1],
+])('« %s » : deux appuis trop proches n’en font qu’un', async (name, direction) => {
+  await openAtStep(4);
+  const pressAfter = async (elapsed: number) => {
+    await act(async () => void jest.advanceTimersByTime(elapsed));
+    await fireEvent.press(screen.getByRole('button', { name }));
+  };
+  await pressAfter(0);
+  await pressAfter(80);
+  expect(readPlace().step).toBe(4 + direction);
+  await pressAfter(400);
+  expect(readPlace().step).toBe(4 + 2 * direction);
+});
+
+it('les actions du lecteur d’écran, elles, se suivent aussi vite qu’on veut', async () => {
+  await openAtStep(4);
+  for (const actionName of ['activate', 'activate']) {
+    await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName } });
+  }
+  expect(readPlace().step).toBe(6);
+});
+
+it('les marges, à côté du texte, avancent et reculent aussi', async () => {
+  await openAtStep(4);
+  const getMargins = () => screen.getByTestId('rosary-margins', { includeHiddenElements: true });
+  await touchPage({ x: 0, y: 0 }, 1000, getMargins);
+  expect(readPlace().step).toBe(5);
+  await touchPage({ x: 90, y: 5 }, 1000, getMargins);
+  expect(readPlace().step).toBe(4);
+});
+
+it('chaque grain ramène en haut du texte', async () => {
+  await openAtStep(4);
+  // Le simulacre de React Native : une seule fonction pour tous les défilements de l'app.
+  const { scrollTo } = ScrollView.prototype as unknown as { readonly scrollTo: jest.Mock };
+  scrollTo.mockClear();
+  await touchPage();
+  expect(scrollTo.mock.calls).toEqual([[{ y: 0, animated: false }]]);
+});
+
+it('à l’ouverture, le lecteur d’écran se pose sur la page', async () => {
+  const focusSpy = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent');
+  await openAtStep(4);
+  const [[target, event] = [], ...others] = focusSpy.mock.calls;
+  expect([event, others]).toEqual(['focus', []]);
+  // Le simulacre de `View` : une référence donne accès à ses propriétés.
+  expect(target).toHaveProperty('props.accessibilityLabel', 'Ave, 4 sur 10, première dizaine');
 });
 
 it('le lecteur d’écran peut demander le texte de la prière, sans avancer', async () => {
