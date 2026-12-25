@@ -319,6 +319,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   trois clés et les Matines entières (oraison prise dans l'oracle) à 0 écart de 2020 à 2050, l'office pris dans l'oracle.
   Reste à le refaire avec l'office de L6 et L7 et l'oraison de L11.
   - **Types partagés.** `MatinsContext.rules` a aussi la règle du commun ; `MatinsRule.apostleBooks` (« StJamesRule= »).
+    Depuis la relecture, `LessonSource.ruleId` et `FirstNocturnBook.ruleId` : la règle qui dit d'où vient la leçon ; `null`,
+    la leçon ne s'y lit pas, ou la règle d'une décision le dit déjà. Elle n'est notée que pour la leçon lue
+    (`noteLessonSource`). L'explication ne passe pas par la comparaison avec DO : `listExplanationProblems`
+    (`liturgy-engine/test/support/matins-explanation.ts`) la confronte au texte lu, avec et sans base.
   - **Question au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Le 11 mai (Ss. Philippe et Jacques), DO
     lit l'Écriture du jour quand elle est de l'épître de S. Jacques, à la place des leçons que la fête écrit (`sm` l. 905-913,
     1916-1921 ; 6 jours). Code : l'Écriture courante, « unless there are proper or specially assigned lessons » (CR n. 221a,

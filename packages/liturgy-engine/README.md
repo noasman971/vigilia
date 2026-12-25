@@ -150,10 +150,11 @@ psaumes sous leurs antiennes, verset (décision `singleNocturnSundayVersicle`), 
 
 Porté pour l'office (phase 5, lot L13 ; règles dans `docs/office.md`, sections 5.5 et 5.6) : les **leçons de Matines**, même
 dossier. `computeMatinsLesson` rend une leçon, puis son répons ou le *Te Deum* ; `buildLessonCall` en fait les paragraphes de
-l'heure. Un « livre » (`lesson-book.ts`) dit d'où se lit chaque section ; `first-nocturn.ts` choisit l'Écriture que la [Rule]
-demande (décisions `january12Scripture`, `saintJamesEpistleBeginning`), `lesson-source.ts` la source de chaque leçon,
-`lesson-text.ts` son texte (décision `conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te
-Deum*. Matines ne manquent plus que de leur oraison (lot L11).
+l'heure. Un « livre » (`lesson-book.ts`) dit d'où se lit chaque section, et l'explication nomme celui de la leçon lue ;
+`first-nocturn.ts` choisit l'Écriture que la [Rule] demande (décisions `january12Scripture`,
+`saintJamesEpistleBeginning`), `lesson-source.ts` la source de chaque leçon, `lesson-text.ts` son texte (décision
+`conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te Deum*. Matines ne manquent plus que
+de leur oraison (lot L11).
 
 L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
 (`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).

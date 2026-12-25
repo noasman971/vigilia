@@ -493,7 +493,8 @@ neuf psaumes 9 373.
     sans effet le 24 mai 2027. La question ne se pose pas le samedi de la Vierge, dont la 3e leçon est celle du mois :
     elle est sans effet tant que `saturdayJanuary12Office` vaut `saturday-office`, réglage courant.
   - `StJamesRule`, un dimanche : si le fichier de la veille civile ouvrait déjà le livre, DO prend les 1re et 2e leçons
-    du lundi, la 2e suivie de la 3e du dimanche ; question `saintJamesEpistleBeginning` (2 mai 2021 seulement ; pour S. Jean, un 7 mai, aucun cas de 1990 à 2061).
+    du lundi, la 2e suivie de la 3e du dimanche ; question `saintJamesEpistleBeginning` (2 mai 2021
+    seulement ; pour S. Jean, un 7 mai, aucun cas de 1990 à 2061).
   - `StJamesRule`, à la fête de l'apôtre : l'Écriture du jour, si elle est de lui, passe avant ses leçons. **Écart avec le
     Code**, qui garde des leçons « proper or specially assigned » (n. 217a, 221a) : le 11 mai, Ss. Philippe et Jacques, 6
     jours en 2020-2050 (2020, 2023, 2034, 2039, 2045, 2050). Sans entrée au registre : question au propriétaire (ADR 0010,
@@ -503,7 +504,6 @@ neuf psaumes 9 373.
   leçon de l'office commémoré si une fête de IIIe classe n'en avait pas : aucune au calendrier. Non portés.
 - « Tu autem » finit chaque leçon, sauf au triduum et aux défunts (n. 216). DO met une majuscule au premier mot de chaque
   verset numéroté : c'est de l'affichage, le moteur rend le texte de la base (`displayLesson`, dans `tools/reference`).
-
 - L'explication dit d'où vient chaque leçon : une source et une seule, celle où elle se lit. À un seul nocturne, elle nomme
   la troisième leçon, jamais un nocturne II ou III. La leçon abrégée du saint, celle du mois et celle d'une décision ont
   leur propre règle, qui la dit seule.

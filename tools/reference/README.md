@@ -501,10 +501,13 @@ fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de 
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
 `office-matins.test.ts` (lots L12 et L13 : Matines, leçons comprises, lues par `matins-reading.ts` et jugées par
 `test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections et tout le texte affiché,
-l'oraison prise dans l'oracle en attendant le lot L11 ; jours à part de 2020 à 2030, 1989, 2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
-derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts` (lot L9 : lignes de Perl que citent leurs
-règles) n'exige que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses défauts probables
-(2 mai 2021) : ce n'est pas une validation des rubriques.
+l'oraison prise dans l'oracle en attendant le lot L11, et l'explication de chaque leçon, égale au livre lu ; jours à
+part de 2020 à 2030, 1989, 2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section
+« Heures entières ») ; ces cinq derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts` (lot L9 :
+lignes de Perl que citent leurs règles) et `matins-rule-citations.test.ts` (lot L13 : celles des leçons, des répons et
+du *Te Deum*) n'exigent que la copie ; tous deux passent par `test-oracle/support/rule-citations.ts`. Les dates
+limites gardent les réponses de Divinum Officium, dont ses défauts probables (2 mai 2021) :
+ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
