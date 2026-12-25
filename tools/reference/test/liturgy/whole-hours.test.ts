@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
+import { createPart, type HourProviders } from '@vigilia/liturgy-engine';
 import { readWholeHoursOptions } from '../../src/liturgy/hours-command.ts';
 import type { OracleHour, OracleHourSection } from '../../src/liturgy/hours-line.ts';
 import { openHoursOracle } from '../../src/liturgy/hours-outputs.ts';
@@ -122,6 +123,19 @@ describe('compareWholeHour', () => {
     );
     expect(sections).toEqual([{ label: 'Preces Feriales', status: 'not-assembled' }]);
     expect(differences[0]).toMatchObject({ what: 'section Preces Feriales', engine: null });
+  });
+
+  test('fournisseurs donnés : la même partie, écrite par eux, est assemblée et égale', () => {
+    const base = createBase(['', '#Preces Feriales', '']);
+    const hour = createCompline({ sections: [createSection('Preces Feriales', 'V. Preces fictæ.')] });
+    const items = [{ kind: 'script', text: 'V. Preces fictæ.', sources: [] }] as const;
+    const providers: HourProviders = {
+      compline: { 'Preces Feriales': () => ({ parts: [createPart('preces', items)] }) },
+    };
+    expect(compareWholeHour(hour, base, providers)).toEqual({
+      sections: [{ label: 'Preces Feriales', status: 'identical' }],
+      differences: [],
+    });
   });
 
   test('heure vide des deux côtés : une différence, pas une preuve', () => {

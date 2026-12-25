@@ -14,10 +14,9 @@ import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
 import { HOUR_PROVIDERS, type HourProviders } from '@vigilia/liturgy-engine';
-import { createOracleHourContext, type OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
-import { compareHourScript, compareHourText } from '../src/liturgy/whole-hours.ts';
+import { compareWholeHour, type WholeHourComparison } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle } from './support/hours-process.ts';
 import {
   compareLaudsVespers,
@@ -56,29 +55,15 @@ const DAY_COUNT = 44;
  */
 const KNOWN_DIFFERENCE = '2095-02-25 Vespera';
 
-/** Une heure entière : ses étiquettes et son texte, pour DO puis pour le moteur. */
-type WholeHour = { readonly id: string; readonly reference: string; readonly engine: string };
-
 let database: OpenedContentDatabase | undefined;
 const comparisons: LaudsVespersComparison[] = [];
-const wholeHours: WholeHour[] = [];
+const wholeHours: (WholeHourComparison & { readonly id: string })[] = [];
 
 /** Fournisseurs du moteur, sauf l'oraison et les litanies, prises dans l'oracle. */
 function createProviders(oracle: OracleHour): HourProviders {
   const hour = oracle.hour === 'Laudes' ? 'lauds' : 'vespers';
   const lines = createOracleProviders(oracle)[hour]!;
   return { [hour]: { ...HOUR_PROVIDERS[hour], Oratio: lines.Oratio!, Litaniæ: lines['Litaniæ']! } };
-}
-
-function compareWhole(oracle: OracleHour, base: OfficeBase): WholeHour {
-  const providers = createProviders(oracle);
-  const { labels } = compareHourScript(oracle, createOracleHourContext(oracle, base), providers);
-  const text = compareHourText(oracle, createOracleHourContext(oracle, base), providers);
-  return {
-    id: `${oracle.date} ${oracle.hour}`,
-    reference: [...labels.reference, text.reference].join('\n'),
-    engine: [...labels.engine, text.engine].join('\n'),
-  };
 }
 
 beforeAll(async () => {
@@ -90,7 +75,8 @@ beforeAll(async () => {
   await runWithLimit(PERIODS, 2, async ([from, to]) => {
     for (const hour of await runHours({ from, to, hours: ['Laudes', 'Vespera'] })) {
       comparisons.push(...compareLaudsVespers(hour, base));
-      wholeHours.push(compareWhole(hour, base));
+      const whole = compareWholeHour(hour, base, createProviders(hour));
+      wholeHours.push({ id: `${hour.date} ${hour.hour}`, ...whole });
     }
   });
 });
@@ -129,10 +115,14 @@ describe('Laudes et Vêpres égales à Divinum Officium', () => {
     expect(wholeHours).toHaveLength(2 * DAY_COUNT);
   });
 
-  test('heure entière : étiquettes et texte affiché', () => {
-    const different = wholeHours.filter(({ reference, engine }) => reference !== engine);
+  // Un texte affiché vide des deux côtés est une différence (`compareWholeHour`, `test/liturgy/whole-hours.test.ts`).
+  test('heure entière : étiquettes, sections et texte affiché, qui n’est jamais vide', () => {
+    const different = wholeHours.filter(({ differences }) => differences.length > 0);
     expect(different.map(({ id }) => id)).toEqual([KNOWN_DIFFERENCE]);
-    expect(wholeHours.filter(({ engine }) => engine === '')).toEqual([]);
+    expect(different[0]?.differences.map(({ what }) => what)).toEqual([
+      expect.stringMatching(/^section Canticum: Magnificat/u),
+      'texte affiché',
+    ]);
   });
 
   test('lignes vides : entre les psaumes, et après le verset du temps pascal', () => {
