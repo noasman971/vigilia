@@ -39,6 +39,8 @@ const RULES_WITHOUT_CODE_CITATION: Readonly<Record<string, string>> = {
     'CAL (février) et TAB (année bissextile) seuls, comme la décision leapYearFeasts du registre',
   'concurrence.all-souls-on-saturday':
     'VAR n. 58 seul (2 novembre un samedi), comme docs/office.md, section 3.2',
+  'concurrence.eve-of-all-souls':
+    'VAR n. 58 seul (Vêpres des défunts passées au jour même), comme docs/office.md, section 3.2',
   'mass.ordinary-prayer-for-peace':
     'OM seul : une rubrique de l’Ordo l’omet aux défunts, le Code n’en parle pas',
 };

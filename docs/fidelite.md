@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 28 règles sur 169 ; 8 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 27 règles sur 171 ; 8 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -904,7 +904,6 @@ Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de scri
 | `commemorations.christmas-octave-mass` | Messe, du 25 au 31 décembre : mémoires non limitées à une (option `do`). Aucun de ces jours n'a deux mémoires en 2020-2050 | `pr` l. 391-400, `hc` l. 2295-2297 | `massCommemorationLimitChoice` | 0 |
 | `commemorations.epiphany-at-lauds` | Laudes : mémoire de l'Épiphanie en tête | `hc` l. 534-537, 772-778 | — | 0 |
 | `concurrence.epiphany-at-second-vespers` | Dimanche `Epi1-0a`, sauf le 12 janvier : mémoire de l'Épiphanie en tête, à ses secondes Vêpres | `hc` l. 772-778 | — | 0 |
-| `concurrence.eve-of-all-souls` | 1er novembre au soir : les défunts n'ont pas de premières Vêpres. DO marque sa ligne d'un doute (« ??? ») ; question `allSoulsFirstVespers` | `hc` l. 307-311 | — | 31 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
 | `mass.full-text` | « Full text » : la seule section `[Prelude]` est rendue, à la place de l'Ordo (vendredi et samedi saints) | `ordo` l. 35-53 | — | 62 |
 | `mass.ordinary-dominus-vobiscum` | Règle « LectioL » (leçons avant la collecte) : Dominus vobiscum de l'Ordo omis, le propre a le sien | `pr` l. 1229-1235 | — | 291 |

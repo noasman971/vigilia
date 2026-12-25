@@ -64,9 +64,9 @@ function readTemporalFile(candidates: CalendarCandidates): FileId | null {
 }
 
 /**
- * Écriture courante (`$scriptura`). Samedi de la Vierge : la férie qu'il remplace, à toute heure (l. 430), mais
+ * Écriture courante (`$scriptura`). Samedi de la Vierge : la férie qu'il remplace, à toute heure (l. 431), mais
  * jamais pour l'office du lendemain. Fête de rang inférieur à 7 : le temporal, à Matines, ou à une heure du jour
- * sans mémoire annoncée (l. 636-644).
+ * sans mémoire annoncée (l. 622-628).
  */
 function findScripture(view: Omit<OfficeView, 'scriptureFile'>, isMatins: boolean): FileId | null {
   const { candidates, input, occurrence, origin, winning, memoryTitle } = view;

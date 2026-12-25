@@ -13,6 +13,10 @@
  *
  * Le saint ôté laisse ses mémoires (`@commemoentries`). Non porté : les branches des autres rubriques, et
  * `$caller` (heures appelées par une autre).
+ *
+ * Une règle de transfert a pu ôter déjà l'office du jour : elle met à sa place un fichier qui n'existe pas
+ * (`Sancti/X-X`, `Sancti/X/X` : `calendar/special-files.ts`) ou sans [Rank] (`Commune/Propaganda`). L'effet reste
+ * celui de DO, mais aucune étape n'est notée : sa phrase serait fausse.
  */
 import type { CivilDate } from '../dates/civil-date.ts';
 import { readCivilDate } from '../calendar/office-string.ts';
@@ -33,8 +37,13 @@ const SECOND_VESPERS_RANK = 2;
 /** Rang que DO donne à l'office des défunts hors de ses heures (l. 310, 354) : le temporal l'emporte. */
 const ALL_SOULS_EVENING_RANK = 1;
 
-/** Restriction : règle notée, et ce qui reste du sanctoral. */
-type EveningRestriction = { readonly ruleId: RuleId; readonly sanctoral: OccurrenceSide };
+/** Restriction : règle à noter, ou `null` s'il n'y a pas d'office à nommer, et ce qui reste du sanctoral. */
+type EveningRestriction = { readonly ruleId: RuleId | null; readonly sanctoral: OccurrenceSide };
+
+/** Vrai pour l'office des défunts (l. 348-350). */
+function isAllSouls(side: OccurrenceSide): boolean {
+  return /Omnium Fidelium defunctorum/i.test(readSideLine(side));
+}
 
 /** Office des défunts hors de ses heures : rang 1, ligne vide (`$srank = ''`) ; fichier et titre restent. */
 function lowerAllSouls(side: OccurrenceSide): OccurrenceSide {
@@ -42,10 +51,14 @@ function lowerAllSouls(side: OccurrenceSide): OccurrenceSide {
   return { ...side, rank, value: ALL_SOULS_EVENING_RANK };
 }
 
-/** Demain vu de la veille (l. 294-320). Règles : VAR n. 58 ; CR n. 30a (à vérifier). */
+/**
+ * Demain vu de la veille (l. 294-320). Règles : VAR n. 58 ; CR n. 13, 30a, 34 (à vérifier). Le 1er novembre, DO abaisse le
+ * sanctoral du 2 sans regarder lequel : quand le 2 est un dimanche, les défunts sont au 3 (T9), et rien n'est noté.
+ */
 function restrictNextDay(sanctoral: OccurrenceSide, eve: CivilDate): EveningRestriction | null {
   if (eve.month === 11 && eve.day === 1) {
-    return { ruleId: 'concurrence.eve-of-all-souls', sanctoral: lowerAllSouls(sanctoral) };
+    const ruleId = isAllSouls(sanctoral) ? 'concurrence.eve-of-all-souls' : null;
+    return { ruleId, sanctoral: lowerAllSouls(sanctoral) };
   }
   if (eve.month === 12 && eve.day === 23) {
     return { ruleId: 'concurrence.eve-of-christmas-vigil', sanctoral: EMPTY_SIDE };
@@ -67,17 +80,17 @@ function restrictSameDay(state: OccurrenceState, input: OccurrenceInput): Evenin
   }
   const isLow = sanctoral.value < SECOND_VESPERS_RANK && readSideLine(temporal) !== '';
   if (isLow && !isEpiphanyWeek(input.date)) {
-    return { ruleId: 'concurrence.low-rank-ends-before-vespers', sanctoral: EMPTY_SIDE };
+    const ruleId = sanctoral.rank === null ? null : 'concurrence.low-rank-ends-before-vespers';
+    return { ruleId, sanctoral: EMPTY_SIDE };
   }
-  const isAllSouls = input.date.month === 11 && /Omnium Fidelium defunctorum/i.test(line);
-  if (isAllSouls && input.dayOfWeek === 6) {
+  if (input.date.month === 11 && isAllSouls(sanctoral) && input.dayOfWeek === 6) {
     return { ruleId: 'concurrence.all-souls-on-saturday', sanctoral: lowerAllSouls(sanctoral) };
   }
   return null;
 }
 
 /**
- * Sanctoral du soir (l. 294-359). Rien n'est noté s'il n'y a pas de saint.
+ * Sanctoral du soir (l. 294-359). Rien n'est noté s'il n'y a pas d'office des saints.
  * @param state État de départ de l'occurrence.
  * @param input Contexte de l'occurrence, avec son moment.
  */
@@ -87,7 +100,7 @@ export function restrictEveningSanctoral(state: OccurrenceState, input: Occurren
   const restriction =
     kind === 'eve' ? restrictNextDay(state.sanctoral, readCivilDate(input)) : restrictSameDay(state, input);
   if (restriction === null) return state;
-  const parameters = { file: describeSide(state.sanctoral) };
-  recordStep(input.decisions.recorder, restriction.ruleId, parameters);
-  return { ...state, sanctoral: restriction.sanctoral };
+  const { ruleId, sanctoral } = restriction;
+  if (ruleId !== null) recordStep(input.decisions.recorder, ruleId, { file: describeSide(state.sanctoral) });
+  return { ...state, sanctoral };
 }

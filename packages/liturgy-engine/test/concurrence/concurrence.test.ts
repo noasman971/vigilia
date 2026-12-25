@@ -69,10 +69,10 @@ describe('le lendemain n’a pas d’Ires Vêpres (l. 1042-1083)', () => {
       { file: 'Tempora/Pasc0-4', rank: 'Die V infra octavam Paschæ;;Duplex;;7' },
     ],
     [
-      'lendemain du 1er janvier',
+      '1er janvier en semaine, lendemain sans Ires Vêpres : la règle ordinaire',
       ['2026-01-01', '2026-01-02'],
       feast(6, '', 'Sancti/01-01'),
-      feast(6, '', 'Sancti/01-02'),
+      feria(1.2, 'Tempora/Nat02'),
     ],
     [
       'office de la Vierge après un office de la Vierge',
@@ -112,7 +112,7 @@ describe('le lendemain n’a pas d’Ires Vêpres (l. 1042-1083)', () => {
     expect(resolve(dates, sameDay, next).ruleId).not.toBe(NO_FIRST_VESPERS);
   });
 
-  it('le texte de la mémoire ne reste que pour un temps privilégié, ou une mémoire de rang 2.1 (l. 1118-1120)', () => {
+  it('le texte de la mémoire ne reste que pour un temps privilégié, ou une mémoire de rang 2.1 (l. 1121-1124)', () => {
     const titleOf = (memoryTitle: string, rank: number | null) =>
       resolve(
         WEDNESDAY,
@@ -125,6 +125,32 @@ describe('le lendemain n’a pas d’Ires Vêpres (l. 1042-1083)', () => {
     expect(titleOf('Commemoratio: S. Ficti', null)).toBe('');
     expect(titleOf('Commemoratio ad Laudes tantum: S. Ficti', 3)).toBe('');
     expect(titleOf('Commemoratio: Feria II in Rogationibus', 3)).toBe('');
+  });
+});
+
+describe('1er janvier : le jour l’emporte, même devant un office qui a des Ires Vêpres (l. 1072)', () => {
+  const NEW_YEAR_EVENING = ['2022-01-01', '2022-01-02'] as const;
+  const newYear = feast(6, '', 'Sancti/01-01');
+  const holyName: Office = { ...sunday(5), file: 'Tempora/Nat2-0' };
+
+  it.each<[string, Office]>([
+    ['un dimanche', holyName],
+    ['une fête de Ire classe', feast(6.9, '', 'Sancti/01-02')],
+  ])('%s : règle à part, sans mémoire de lui', (_name, next) => {
+    const result = resolve(NEW_YEAR_EVENING, newYear, next);
+    expect(result).toMatchObject({
+      ruleId: 'concurrence.new-year-day-kept',
+      said: 'same-day',
+      commemorated: null,
+      nextDayMemories: [],
+    });
+  });
+
+  it('le texte de la mémoire suit la même règle que sans Ires Vêpres (l. 1121-1124)', () => {
+    const titleOf = (memoryTitle: string) =>
+      resolve(NEW_YEAR_EVENING, { ...newYear, memoryTitle }, holyName).memoryTitle;
+    expect(titleOf('Commemoratio: Dominica ficta')).toBe('Commemoratio: Dominica ficta');
+    expect(titleOf('Commemoratio: S. Ficti')).toBe('');
   });
 });
 
@@ -141,7 +167,7 @@ describe('samedi, avant un dimanche : le temporal du jour disparaît (l. 1014-10
     const memories = ['Tempora/Pent06-6', MEMORY];
     const saint = { ...feast(3), memories, retained: { file: 'Tempora/Pent06-6', rank: 5 } };
     const result = resolve(SATURDAY, saint, sunday(5), HEADERS);
-    // Rang 2.99 : mémoire privilégiée, gardée sous « rien du jour » (l. 1298).
+    // Rang 2.99 : mémoire privilégiée, gardée sous « rien du jour » (l. 1297).
     expect(result).toMatchObject({
       ruleId: 'concurrence.sunday-or-lords-feast-next',
       retained: { file: MEMORY, rank: 2.99 },
@@ -245,6 +271,20 @@ describe('avec un saint : quel office, et quelle mémoire (l. 1213-1440)', () =>
       dayMemories: [],
       nextDayMemories: ['Sancti/07-12cc'],
     });
+  });
+
+  it('« rien du suivant » : Noël un samedi exclut le dimanche ; ailleurs, le lendemain est trop faible (l. 1231-1233)', () => {
+    const christmasEvening = ['2021-12-25', '2021-12-26'] as const;
+    const christmas = feast(7, '', 'Sancti/12-25');
+    const result = resolve(christmasEvening, christmas, sunday(5.4));
+    expect(result).toMatchObject({
+      ruleId: 'concurrence.christmas-before-sunday',
+      said: 'same-day',
+      commemorated: null,
+    });
+    const tooLow = 'concurrence.next-day-too-low';
+    expect(resolve(christmasEvening, christmas, nextFeast(5, LORDS_FEAST)).ruleId).toBe(tooLow);
+    expect(resolve(SATURDAY, feast(7), sunday(5.4)).ruleId).toBe(tooLow);
   });
 
   it('cette branche passe avant « rien du jour », même entre deux fêtes du Seigneur', () => {
@@ -376,7 +416,7 @@ describe('avec un saint : quel office, et quelle mémoire (l. 1213-1440)', () =>
     for (const rank of [1, 2, 3, 5]) expect(keep(rank)).toMatchObject({ retained: null, dayMemories: [] });
   });
 
-  it('1er juillet : pas de mémoire d’un jour de l’octave du Corpus Christi ou du Sacré-Cœur (l. 1300)', () => {
+  it('1er juillet : pas de mémoire d’un jour de l’octave du Corpus Christi ou du Sacré-Cœur (l. 1299)', () => {
     const retained = { file: 'Tempora/Pent02-6', rank: 2.1 };
     const keep = (title: string, next: string) =>
       resolve(

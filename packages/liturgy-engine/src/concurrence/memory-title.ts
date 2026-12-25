@@ -1,4 +1,4 @@
-// Texte de la mémoire du jour, d'après horascommon.pl de Divinum Officium (`occurrence`, l. 534-634 et 670-770 :
+// Texte de la mémoire du jour, d'après horascommon.pl de Divinum Officium (`occurrence`, l. 534-620 et 664-770 :
 // `$officename[2]`, plus tard `$dayname[2]`) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
 // licence : THIRD_PARTY_LICENSES.md.
 /**
@@ -28,7 +28,7 @@ function readSetupTitle(file: FileId, input: OccurrenceInput): string {
   return readSetupRank(file, input).line.split(';;')[0] ?? '';
 }
 
-/** Office transféré ailleurs (`$transfered`, l. 602-615, 756-768) : seulement hors de Vêpres et de Complies. */
+/** Office transféré ailleurs (`$transfered`, l. 580-593, 753-766) : seulement hors de Vêpres et de Complies. */
 function describeTransfer(candidates: CalendarCandidates, input: OccurrenceInput): string {
   if (isEveningMoment(input)) return '';
   const { temporal, sanctoral } = candidates;
@@ -38,7 +38,7 @@ function describeTransfer(candidates: CalendarCandidates, input: OccurrenceInput
   return `Transfer: ${readOfficeString(moved, input)?.rank?.title ?? ''}`;
 }
 
-/** Mémoire écrite dans l'office du saint (`[Commemoratio 2]`, `[Commemoratio]` ; l. 624-634). */
+/** Mémoire écrite dans l'office du saint (`[Commemoratio 2]`, `[Commemoratio]` ; l. 611-620). */
 function describeEmbeddedMemory(saint: OccurrenceSide, input: OccurrenceInput): string {
   if (saint.file === null) return '';
   const { data, domain, conditions } = input;
@@ -52,7 +52,7 @@ function describeEmbeddedMemory(saint: OccurrenceSide, input: OccurrenceInput): 
   return `Commemoratio${LAUDS_ONLY}: ${line.slice('!Commemoratio '.length)}`;
 }
 
-/** Le saint gagne (l. 538-634). */
+/** Le saint gagne (l. 534-620). */
 function describeUnderSaint(
   candidates: CalendarCandidates,
   result: OccurrenceResult,
@@ -78,7 +78,7 @@ function describeUnderSaint(
   return title === '' ? describeEmbeddedMemory(sanctoral, input) : title;
 }
 
-/** Limite dite dans le titre d'un saint sous le temporal (l. 671-682). */
+/** Limite dite dans le titre d'un saint sous le temporal (l. 672-682). */
 function describeVigilLimit(result: OccurrenceResult, input: OccurrenceInput, limit: number): string {
   const { sanctoral, temporal } = result.state;
   const title = readSideTitle(sanctoral);
@@ -95,7 +95,7 @@ function insertLimit(title: string, limit: string): string {
   return title.replace(':', () => ` ${limit}:`);
 }
 
-/** Le temporal gagne (l. 670-768). */
+/** Le temporal gagne (l. 664-770). */
 function describeUnderTemporal(
   candidates: CalendarCandidates,
   result: OccurrenceResult,
@@ -139,7 +139,7 @@ export function describeMemoryTitle(
 }
 
 /**
- * Titre d'un office pour une mémoire de la concurrence (« Commemoratio: … », l. 1227, 1351, 1406).
+ * Titre d'un office pour une mémoire de la concurrence (« Commemoratio: … », l. 1228, 1351, 1404).
  * @param side Office commémoré.
  */
 export function describeConcurrentTitle(side: OccurrenceSide): string {

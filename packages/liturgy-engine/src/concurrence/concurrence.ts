@@ -9,9 +9,11 @@
  * Non porté, faute de cas possible sous les rubriques de 1960 (une fois passé `hasNoFirstVespers`, le lendemain vaut
  * toujours 5 ou plus) :
  * - `$weekname =~ /Pasc[07]/` (l. 1069) : variable jamais posée ;
- * - lendemain sous 2.1 (l. 1255-1258) : rang toujours supérieur ;
+ * - jour d'octave ramené au rang 4.99 (« In Octava », l. 979-984) : aucun office vu à ses IIes Vêpres n'a ce titre, sur les
+ *   69 types d'année (test avec la base) ;
+ * - lendemain sous 2.1 (l. 1249-1252) : rang toujours supérieur ;
  * - Ires Vêpres d'un lendemain de rang 5 (l. 1288-1291) : la règle du dimanche ou de la fête du Seigneur les a déjà ;
- * - « a capitulo » (l. 1354-1399) : égalité de rang prise avant (l. 1343).
+ * - « a capitulo » (l. 1354-1399) et jour plus fort (l. 1412-1438) : pris avant, avec l'égalité de rang (l. 1345-1346).
  *
  * Laissé au lot L7 : les filtres des mémoires (l. 1444-1581). Ce module rend les listes telles que les branches les
  * laissent (`dayMemories`, `nextDayMemories`).
@@ -33,9 +35,11 @@ import type { OfficeView } from './office-view.ts';
 /** Règles qui choisissent l'office du soir. */
 export type ConcurrenceRuleId =
   | 'concurrence.no-first-vespers'
+  | 'concurrence.new-year-day-kept'
   | 'concurrence.temporal-next-day'
   | 'concurrence.temporal-same-day'
   | 'concurrence.first-class-feast-before-sunday'
+  | 'concurrence.christmas-before-sunday'
   | 'concurrence.next-day-too-low'
   | 'concurrence.lords-feasts-first-kept'
   | 'concurrence.lords-feast-before-sunday'
@@ -101,7 +105,7 @@ const DOMINICA = /Dominica/i;
 const LORDS_FEAST = /Festum Domini/i;
 /** Titre du lendemain sous lequel les règles des fêtes de Ire classe ne jouent pas (l. 1280). */
 const SUNDAY_FERIA_OR_OCTAVE = /Dominica|feria|in.*octava/i;
-/** Rangs des féries privilégiées et du dimanche, dont une mémoire du jour reste aux Ires Vêpres (l. 1298). */
+/** Rangs des féries privilégiées et du dimanche, dont une mémoire du jour reste aux Ires Vêpres (l. 1297). */
 const PRIVILEGED_RANKS: readonly number[] = [1.15, 2.1, 2.99, 3.9];
 
 /**
@@ -151,7 +155,10 @@ function prepareSameDay({ next, sameDay }: ConcurrenceInput): ComparedDay {
   return { ...kept, temporal: EMPTY_SIDE };
 }
 
-/** Le lendemain n'a pas d'Ires Vêpres (l. 1042-1083). Règles : CR n. 13, 27, 34, 37 (à vérifier). */
+/**
+ * Le lendemain n'a pas d'Ires Vêpres (l. 1042-1083, sauf l. 1072 : `findNoFirstVespers`). Règles : CR n. 13, 27, 34, 37
+ * (à vérifier).
+ */
 function hasNoFirstVespers({ next, today, dayOfWeek }: Comparison): boolean {
   const { winning } = next;
   const line = readSideLine(winning);
@@ -167,14 +174,23 @@ function hasNoFirstVespers({ next, today, dayOfWeek }: Comparison): boolean {
       !DOMINICA.test(line) &&
       today.view.origin === next.origin &&
       /infra octavam|post Octavam Asc|Quat.*Pent|Dominica (Resurrectionis|Pentecostes)/i.test(todayLine)) ||
-    /01-01/.test(today.winning.file ?? '') ||
     (/C10/i.test(line) && /C1[01]/i.test(todayLine)) ||
     /Dominica Resurrectionis|Patrocinii S. Joseph/i.test(line) ||
     (/octav/i.test(line) && !/dominica|cum Octava/i.test(line) && winning.value < 6)
   );
 }
 
-/** Texte de la mémoire gardé quand le lendemain n'a pas d'Ires Vêpres (l. 1118-1120). */
+/**
+ * Vêpres du jour, sans regarder les rangs (l. 1042-1139) : la règle qui le dit, ou `null`. Le 1er janvier est à part
+ * (l. 1072) : devant le dimanche 2 janvier, l'office du saint Nom a des Ires Vêpres (CR n. 37c), et c'est le jour qui
+ * l'emporte (n. 104), sans mémoire de lui (n. 112a, à vérifier).
+ */
+function findNoFirstVespers(comparison: Comparison): ConcurrenceRuleId | null {
+  if (hasNoFirstVespers(comparison)) return 'concurrence.no-first-vespers';
+  return /01-01/.test(comparison.today.winning.file ?? '') ? 'concurrence.new-year-day-kept' : null;
+}
+
+/** Texte de la mémoire gardé alors (l. 1121-1124). */
 function keepMemoryTitle(title: string, retained: RetainedMemory | null): string {
   const isKept =
     /Dominica|Advent|Quadr|Pass|Asc/i.test(title) ||
@@ -187,7 +203,12 @@ function findNothingOfNext({ next, today, dayOfWeek }: Comparison): ConcurrenceR
   const { value: rank, rule, file } = today.winning;
   const { value: nextRank, rule: nextRule, file: nextFile } = next.winning;
   const isLordsFeast = matchesRule(rule, LORDS_FEAST);
-  if (rank >= (dayOfWeek < 6 ? 6 : 7) && nextRank < 6) return 'concurrence.next-day-too-low';
+  if (rank >= (dayOfWeek < 6 ? 6 : 7) && nextRank < 6) {
+    // Le seul cas de 1583 à 4099 est Noël un samedi : un dimanche n'est pas trop faible, sa mémoire est privilégiée (CR n.
+    // 108a) ; c'est Noël qui l'exclut (n. 112b, à vérifier).
+    const isChristmas = /12-25/.test(file ?? '') && DOMINICA.test(readSideTitle(next.winning));
+    return isChristmas ? 'concurrence.christmas-before-sunday' : 'concurrence.next-day-too-low';
+  }
   if (rank >= 6 && nextRank < rank && isLordsFeast && matchesRule(nextRule, LORDS_FEAST)) {
     return 'concurrence.lords-feasts-first-kept';
   }
@@ -219,7 +240,7 @@ function findNothingOfSameDay({ next, today }: Comparison): ConcurrenceRuleId | 
   return /12-25|01-01/.test(nextFile ?? '') ? 'concurrence.christmas-or-new-year-eve' : null;
 }
 
-/** Aux Ires Vêpres « rien du jour », la mémoire d'une férie privilégiée ou d'un dimanche reste (l. 1298-1300). */
+/** Aux Ires Vêpres « rien du jour », la mémoire d'une férie privilégiée ou d'un dimanche reste (l. 1297-1299). */
 function keepsPrivilegedMemory({ next, today }: Comparison): boolean {
   const nextFile = next.winning.file ?? '';
   return (
@@ -230,7 +251,7 @@ function keepsPrivilegedMemory({ next, today }: Comparison): boolean {
   );
 }
 
-/** Entre deux jours du temporal, une mémoire du jour reste (l. 1147-1158). */
+/** Entre deux jours du temporal, une mémoire du jour reste (l. 1149-1158). */
 function keepsMemoryBetweenTemporals({ next, today }: Comparison): boolean {
   const { value, rule } = next.winning;
   return (
@@ -280,7 +301,7 @@ function resolveTwoTemporals(comparison: Comparison): ConcurrenceResult {
   };
 }
 
-/** Un des deux offices l'emporte, et fait mémoire de l'autre (l. 1213-1230, 1343-1353, 1400-1411). */
+/** Un des deux offices l'emporte, et fait mémoire de l'autre (l. 1213-1230, 1345-1353, 1400-1411). */
 function sayWithMemory(
   ruleId: ConcurrenceRuleId,
   said: ConcurrenceResult['said'],
@@ -334,9 +355,10 @@ function resolveWithSaint(comparison: Comparison): ConcurrenceResult {
 
 function compareOffices(comparison: Comparison): ConcurrenceResult {
   const { next, today } = comparison;
-  if (hasNoFirstVespers(comparison)) {
+  const noFirstVespers = findNoFirstVespers(comparison);
+  if (noFirstVespers !== null) {
     const title = keepMemoryTitle(today.view.memoryTitle, today.retained);
-    return sayOnlySameDay('concurrence.no-first-vespers', comparison, title);
+    return sayOnlySameDay(noFirstVespers, comparison, title);
   }
   const areBothTemporal = today.view.origin === 'temporal' && next.origin === 'temporal';
   if (areBothTemporal && !/C10/.test(next.winning.file ?? '')) return resolveTwoTemporals(comparison);

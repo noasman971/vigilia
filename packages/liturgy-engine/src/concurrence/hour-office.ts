@@ -130,7 +130,7 @@ function readFileRule(file: FileId | null, input: OccurrenceInput): RuleLines | 
   return readOfficeString(file, input)?.rule ?? parseRuleLines(null);
 }
 
-/** Retraits de la préséance (l. 1788-1820), notés. « Tempora none » ôte aussi l'Écriture courante. */
+/** Retraits de la préséance (l. 1789-1820), notés. « Tempora none » ôte aussi l'Écriture courante. */
 function applyRemovals(chosen: ChosenOffice, subject: PrecedenceSubject, rule: RuleLines): KeptMemory {
   const { retained, memoryTitle, scriptureFile, civilInput } = chosen;
   const removal = findCommemorationRemoval(subject, rule, civilInput);
@@ -155,7 +155,7 @@ type SettledOffice = {
   readonly kept: KeptMemory;
 };
 
-/** Le 28 décembre un dimanche, « no Te Deum » ne vaut pas (l. 1761-1763). */
+/** Le 28 décembre un dimanche, « no Te Deum » ne vaut pas (l. 1780-1782). */
 function readOfficeRuleLines(subject: PrecedenceSubject, chosen: ChosenOffice): RuleLines {
   const rule = readWinnerRule(subject, chosen.view.input);
   const isSunday = chosen.civilInput.dayOfWeek === 0;

@@ -3,12 +3,17 @@
 import { describe, expect, it } from 'vitest';
 import { computeCalendarCandidates } from '../../src/calendar/calendar-candidates.ts';
 import { computeNextDay, computeNextDayWeek } from '../../src/calendar/next-day-week.ts';
+import type { OfficeMoment } from '../../src/calendar/office-string.ts';
 import { computeDayOfWeek, formatCivilDate, parseCivilDate } from '../../src/dates/civil-date.ts';
 import { computeLiturgicalWeek } from '../../src/dates/liturgical-week.ts';
+import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
 import { OFFICE_HOURS } from '../../src/office/office-types.ts';
+import { restrictEveningSanctoral } from '../../src/precedence/evening-restrictions.ts';
+import { createOccurrenceInput, EMPTY_SIDE } from '../../src/precedence/occurrence-state.ts';
 import { createDecisionContext, createTestCalendarData } from '../support/calendar-data.ts';
 import { computeTestHour, listOfficeRules, saintsOf } from '../support/hour-office.ts';
 import { officeHeaders } from '../support/liturgical-day.ts';
+import { createTestSide } from '../support/office-view.ts';
 
 // Mercredi 8 juillet 2026 (Pent06-3) et jeudi 9.
 const WEEK = [
@@ -280,6 +285,7 @@ describe('restrictions du soir', () => {
       ...officeHeaders('Sancti/11-02', 'Omnium Fidelium Defunctorum;;Duplex I classis;;6.5'),
       ...officeHeaders('Tempora/Pent23-0', 'Dominica;;Semiduplex;;5'),
       ...officeHeaders('Tempora/Epi4-0', 'Dominica;;Semiduplex;;5'),
+      ...officeHeaders('Tempora/Pent21-0', 'Dominica;;Semiduplex;;5'),
       ...['Pent24-6', 'Pent24-1', 'Epi4-1', 'Pent23-6', 'Pent23-1'].flatMap((week) =>
         officeHeaders(`Tempora/${week}`, 'Feria;;Feria;;1'),
       ),
@@ -293,6 +299,41 @@ describe('restrictions du soir', () => {
     expect(restrictionsOf('2022-11-01', allSouls)).toEqual([
       ['concurrence.eve-of-all-souls', 'Sancti/11-02'],
     ]);
+  });
+
+  it('office ôté par un transfert, ou sans [Rank] : aucune étape, elle nommerait un fichier vide', () => {
+    // Samedi 1er novembre 2025 : les défunts sont au lundi 3, le 2 n'a plus de saint (T9, `Sancti/X-X`).
+    expect(computeTestHour('2025-11-01', 'vespers', allSouls)).toMatchObject({
+      file: 'Sancti/11-01',
+      side: 3,
+      concurrent: { file: 'Tempora/Pent21-0' },
+    });
+    expect(restrictionsOf('2025-11-01', allSouls)).toEqual([]);
+    // Dimanche 2 novembre 2025, au soir : même fichier, vu du jour.
+    expect(restrictionsOf('2025-11-02', allSouls)).toEqual([]);
+    // Mercredi : un saint sans [Rank], comme `Commune/Propaganda` à l'office.
+    expect(restrictionsOf('2026-07-08', { headers: WEEK, fixedEntries: saintsOf('Sancti/07-08') })).toEqual(
+      [],
+    );
+  });
+
+  it('sans étape notée, l’effet reste celui de DO : rang 1 la veille du 2 novembre, sanctoral vide le soir même', () => {
+    const data = createTestCalendarData({ headers: allSouls.headers });
+    const removed = { ...EMPTY_SIDE, file: 'Sancti/X-X' };
+    const temporal = createTestSide('Tempora/Pent21-0', 'Dominica;;Semiduplex;;5');
+    const restrict = (date: string, moment: OfficeMoment) => {
+      const decisions = createDecisionContext();
+      const candidates = computeCalendarCandidates(parseCivilDate(date), 'horas', data, decisions, moment);
+      const input = createOccurrenceInput(candidates, data, decisions);
+      const state = { temporal, sanctoral: removed, commemorations: ['Sancti/11-02cc'] };
+      const { sanctoral, commemorations } = restrictEveningSanctoral(state, input);
+      const steps = listRecordedSteps(decisions.recorder).filter(({ ruleId }) => /^concurrence/.test(ruleId));
+      return [sanctoral.file, sanctoral.value, commemorations, steps];
+    };
+    const civilDate = parseCivilDate('2025-11-01');
+    const memories = ['Sancti/11-02cc'];
+    expect(restrict('2025-11-02', { kind: 'eve', civilDate })).toEqual(['Sancti/X-X', 1, memories, []]);
+    expect(restrict('2025-11-02', { kind: 'second-vespers' })).toEqual([null, 0, memories, []]);
   });
 
   it('2 novembre un samedi : le dimanche ; un autre jour, l’office des défunts jusqu’à Complies', () => {
@@ -422,7 +463,7 @@ describe('le lendemain, vu de la veille', () => {
 });
 
 describe('préséance, avec le jour civil', () => {
-  it('28 décembre un dimanche : « no Te Deum » ne vaut pas (l. 1761-1763)', () => {
+  it('28 décembre un dimanche : « no Te Deum » ne vaut pas (l. 1780-1782)', () => {
     const input = {
       headers: officeHeaders('Sancti/12-28', 'Ss. Innocentium;;Duplex;;5.9', 'no Te Deum;\nAlia regula'),
       fixedEntries: saintsOf('Sancti/12-28'),

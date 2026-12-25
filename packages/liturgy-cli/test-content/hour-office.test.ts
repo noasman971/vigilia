@@ -5,7 +5,8 @@
 // (npm run test:contenu).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { afterAll, describe, expect, test } from 'vitest';
+import { isDeepStrictEqual } from 'node:util';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
@@ -15,14 +16,18 @@ import {
   convertDayOfYearToDate,
   countDaysInYear,
   createExplanationRecorder,
+  createHeaderConditionContext,
   FIRST_SUPPORTED_YEAR,
   formatCivilDate,
+  getRuleCatalogueEntry,
   isLeapYear,
   LAST_SUPPORTED_YEAR,
   parseCivilDate,
+  readOfficeHeaders,
   type CivilDate,
   type EngineSettings,
   type HourOffice,
+  type OfficeHour,
 } from '@vigilia/liturgy-engine';
 // Lot L6 : exportés par l'index du moteur à la fusion.
 import { computeNextDay } from '../../liturgy-engine/src/calendar/next-day-week.ts';
@@ -72,9 +77,14 @@ function listYearTypes(): number[] {
 describe('soirs particuliers (valeurs de Divinum Officium, relevées le 25 décembre 2026)', () => {
   // Date, office, côté, office commémoré par la concurrence, règle.
   test.each([
+    // Trois soirs rares, sans cas en 2020-2050 (docs/office.md, 3.2 et 3.5).
+    ['1961-05-31', 'Tempora/Pent01-4', 1, 'Sancti/05-31', 'next-day-with-memory'],
+    ['2000-05-31', 'Tempora/Pasc5-4', 1, 'Sancti/05-31', 'next-day-with-memory'],
+    ['2000-06-30', 'Tempora/Pent02-5', 3, null, 'sacred-heart-before-precious-blood'],
     ['2020-12-07', 'Sancti/12-08', 1, null, 'first-class-next'],
     ['2021-06-10', 'Tempora/Pent02-5', 1, null, 'sunday-or-lords-feast-next'],
-    ['2021-12-25', 'Sancti/12-25', 3, null, 'next-day-too-low'],
+    ['2021-12-25', 'Sancti/12-25', 3, null, 'christmas-before-sunday'],
+    ['2022-01-01', 'Sancti/01-01', 3, null, 'new-year-day-kept'],
     ['2022-03-19', 'Sancti/03-19', 3, 'Tempora/Quad3-0', 'first-class-feast-before-sunday'],
     ['2022-08-06', 'Sancti/08-06', 3, null, 'lords-feast-before-sunday'],
     ['2023-08-05', 'Sancti/08-06', 1, null, 'sunday-or-lords-feast-next'],
@@ -108,6 +118,85 @@ describe('soirs particuliers (valeurs de Divinum Officium, relevées le 25 déce
   test('semaine de l’office : « Nat5 » le 5 janvier au soir, « Nat32 » le 31 décembre', () => {
     expect(vespersOf(parseCivilDate('2026-01-05')).week).toBe('Nat5');
     expect(vespersOf(parseCivilDate('2026-12-31')).week).toBe('Nat32');
+  });
+});
+
+describe('ce que le soir garde du jour civil, et ce qu’il prend au jour de l’office', () => {
+  const YEARS = Array.from({ length: 31 }, (_, index) => 2020 + index);
+  let evenings: readonly HourOffice[] = [];
+  beforeAll(() => {
+    evenings = YEARS.flatMap(listDays).map(vespersOf);
+  }, 300_000);
+
+  // État de DO à Vêpres, relevé le 25 décembre 2026 : `$dayname[2]` à l'octet, `$scriptura`.
+  test.each([
+    ['2020-01-04', 'Tempora/Nat2-0', '', 'Tempora/Nat04'],
+    ['2020-03-10', 'Tempora/Quad2-2', 'Commemoratio  ad Laudes tantum: Ss. Quadraginta Martyrum', null],
+    [
+      '2020-03-27',
+      'Tempora/Quad4-5',
+      'Commemoratio  ad Laudes tantum: S. Joannis Damasceni Confessoris et Ecclesiæ Doctoris',
+      null,
+    ],
+    ['2020-04-25', 'Sancti/04-25', 'Commemoratio: Dominica II Post Pascha', null],
+    ['2021-02-24', 'Sancti/02-24', 'Commemoratio: Feria Quarta Quattuor Temporum Quadragesimæ', null],
+    ['2021-07-24', 'Tempora/Pent09-0', '', 'Tempora/Pent08-6'],
+    ['2021-08-21', 'Tempora/Pent13-0', '', null],
+    ['2023-12-30', 'Tempora/Nat1-0', '', null],
+    ['2024-09-07', 'Tempora/Pent16-0', '', 'Tempora/Pent15-6'],
+    ['2024-11-09', 'Sancti/11-09', 'Commemoratio ad Laudes tantum: S. Theodori Martyris', null],
+    ['2025-12-07', 'Tempora/Adv2-0', 'Commemoratio: In Conceptione Immaculata Beatæ Mariæ Virginis', null],
+  ])('%s : %s, texte de la mémoire et Écriture', (iso, file, memoryTitle, scripture) => {
+    const office = vespersOf(parseCivilDate(iso));
+    expect([office.file, office.commemorationTitle, office.scriptureFile]).toEqual([
+      file,
+      memoryTitle,
+      scripture,
+    ]);
+    const compline = computeHourOffice(parseCivilDate(iso), 'compline', data, FIDELITY);
+    expect([compline.commemorationTitle, compline.scriptureFile]).toEqual(['', scripture]);
+  });
+
+  test('temps : celui du jour de l’office, comme à ses Laudes', { timeout: 300_000 }, () => {
+    const seasonsAtLauds = new Map<string, HourOffice['season']>();
+    const seasonAtLauds = (day: CivilDate): HourOffice['season'] => {
+      const key = formatCivilDate(day);
+      const season = seasonsAtLauds.get(key) ?? computeHourOffice(day, 'lauds', data, FIDELITY).season;
+      seasonsAtLauds.set(key, season);
+      return season;
+    };
+    const wrong: string[] = [];
+    let changes = 0;
+    for (const { date, officeDate, season } of evenings) {
+      if (!isDeepStrictEqual(season, seasonAtLauds(officeDate))) wrong.push(formatCivilDate(date));
+      if (!isDeepStrictEqual(season, seasonAtLauds(date))) changes += 1;
+    }
+    expect(wrong).toEqual([]);
+    // Premières Vêpres d'un autre temps que celui du jour civil : une date civile s'y verrait.
+    expect(changes).toBe(276);
+  });
+
+  test('Écriture : la férie du jour civil, le samedi soir seulement', () => {
+    const withScripture = evenings.filter(({ scriptureFile }) => scriptureFile !== null);
+    expect(withScripture).toHaveLength(381);
+    const isSaturdayScripture = ({ date, dayOfWeek, side, scriptureFile }: HourOffice): boolean =>
+      dayOfWeek === 6 &&
+      side === 1 &&
+      (/-6(?:Feria)?$/.test(scriptureFile ?? '') ||
+        scriptureFile === `Tempora/Nat${String(date.day).padStart(2, '0')}`);
+    const others = withScripture.filter((office) => !isSaturdayScripture(office));
+    expect(others.map(({ date, scriptureFile }) => `${formatCivilDate(date)} ${scriptureFile}`)).toEqual([]);
+  });
+
+  test('règle du commun : celle de la forme pascale au temps pascal, à toute heure', () => {
+    // S. Marc, 25 avril 2020 (`$commune` : `C1ap`) ; S. Jacques, 25 juillet 2020 (`C1`).
+    const communeRuleOf = (iso: string, hour: OfficeHour) =>
+      computeHourOffice(parseCivilDate(iso), hour, data, FIDELITY).ruleLines.commune?.lines;
+    const ordinary = ['Psalmi Dominica', 'Antiphonas horas', 'Psalm5 Vespera=116', 'Psalm5 Vespera3=138'];
+    for (const hour of ['matins', 'terce', 'vespers', 'compline'] as const) {
+      expect(communeRuleOf('2020-04-25', hour)).toEqual([...ordinary, 'Una Antiphona']);
+      expect(communeRuleOf('2020-07-25', hour)).toEqual(ordinary);
+    }
   });
 });
 
@@ -244,6 +333,8 @@ const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, hasMemory: boolean
   'no-first-vespers': [3, false],
   'temporal-next-day': [1, false],
   'first-class-feast-before-sunday': [3, true],
+  'new-year-day-kept': [3, false],
+  'christmas-before-sunday': [3, false],
   'next-day-too-low': [3, false],
   'lords-feasts-first-kept': [3, false],
   'lords-feast-before-sunday': [3, false],
@@ -256,10 +347,62 @@ const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, hasMemory: boolean
   'next-day-with-memory': [1, true],
 };
 
+const isChristmasOrNewYear = ({ file }: ClassedDay): boolean => /^Sancti\/(?:12-25|01-01)$/.test(file);
+const isSundayOrLordsFeast = (day: ClassedDay): boolean => day.kind === 'sunday' || day.isLordsFeast;
+
+/**
+ * Ce que dit la phrase de chaque règle des deux jours, d'après leurs classes (a : le jour ; b : le lendemain). Toutes, sauf
+ * la première, supposent que b a des premières Vêpres.
+ */
+const PHRASE_FACTS: Readonly<Record<string, (a: ClassedDay, b: ClassedDay) => boolean>> = {
+  'no-first-vespers': (_a, b) => !hasFirstVespers(b),
+  'new-year-day-kept': (a) => a.file === 'Sancti/01-01',
+  'temporal-next-day': () => true,
+  'first-class-feast-before-sunday': (a, b) =>
+    a.kind === 'feast' && b.kind === 'sunday' && a.classNumber === b.classNumber,
+  'christmas-before-sunday': (a, b) => a.file === 'Sancti/12-25' && b.kind === 'sunday',
+  'next-day-too-low': (a, b) => b.kind !== 'sunday' && b.classNumber > a.classNumber,
+  'lords-feasts-first-kept': (a, b) => a.isLordsFeast && b.isLordsFeast,
+  'lords-feast-before-sunday': (a, b) => a.isLordsFeast && b.kind === 'sunday',
+  'sacred-heart-before-precious-blood': (a, b) => a.file === 'Tempora/Pent02-5' && b.file === 'Sancti/07-01',
+  'same-day-too-low': (a) => a.classNumber === 4 || a.kind === 'vigil',
+  'sunday-or-lords-feast-next': (_a, b) => isSundayOrLordsFeast(b),
+  'first-class-next': (_a, b) => b.kind === 'feast' && b.classNumber === 1,
+  'christmas-or-new-year-eve': (_a, b) => isChristmasOrNewYear(b),
+  'same-day-with-memory': () => true,
+  'next-day-with-memory': () => true,
+};
+
+/** Vrai si la phrase de la règle qui choisit dit faux des deux jours. */
+function contradictsClasses(choice: string, a: ClassedDay, b: ClassedDay): boolean {
+  if (choice !== 'no-first-vespers' && !hasFirstVespers(b)) return true;
+  return !(PHRASE_FACTS[choice]?.(a, b) ?? false);
+}
+
+/** Vrai si une phrase range parmi les « offices du temps » un office de la Vierge ou d'un saint. */
+function misnamesTemporal({ explanation }: HourOffice): boolean {
+  return explanation.steps.some(
+    ({ ruleId, parameters }) =>
+      /offices du temps/.test(getRuleCatalogueEntry(ruleId).summary) &&
+      [parameters.sameDay, parameters.next].some((file) => !String(file).startsWith('Tempora/')),
+  );
+}
+
+/** Fichiers sans [Rank] à l'office que nomment les étapes de la concurrence (`Sancti/X-X`…). */
+function listNamedWithoutRank({ date, explanation }: HourOffice): string[] {
+  const conditions = createHeaderConditionContext(date, 'horas');
+  return explanation.steps
+    .filter(({ ruleId }) => ruleId.startsWith('concurrence.'))
+    .flatMap(({ parameters }) => [parameters.file, parameters.sameDay, parameters.next])
+    .filter((file) => typeof file === 'string')
+    .filter((file) => (readOfficeHeaders(data, 'horas', file, conditions)?.rank ?? null) === null);
+}
+
 /** Vrai si une phrase de l'explication contredit l'office : règle qui choisit, office dit sans Vêpres. */
 function contradictsPhrase(office: HourOffice): boolean {
   const [side, hasMemory] = PHRASES[choiceOf(office)] ?? [null, null];
   if (office.side !== side || (office.concurrent !== null) !== hasMemory) return true;
+  if (misnamesTemporal(office)) return true;
   return office.explanation.steps.some(
     ({ ruleId, parameters }) =>
       /^concurrence\.(?:eve-of|vigil-ends|low-rank|all-souls)/.test(ruleId) &&
@@ -268,15 +411,25 @@ function contradictsPhrase(office: HourOffice): boolean {
 }
 
 describe('chaque type d’année', () => {
-  // `temporal-same-day` n'y est pas : aucun soir de 1583 à 4099. Test sans base dans le moteur.
+  // `temporal-same-day` et `next-day-too-low` n'y sont pas : aucun soir de 1583 à 4099. Tests sans base dans le moteur.
   test('règles employées ; phrases vraies ; aucun soir sans office', { timeout: 300_000 }, () => {
     const evenings: Record<string, number> = {};
     const withoutOffice: string[] = [];
     const contradictions: string[] = [];
     const rare: string[] = [];
+    const withoutRank: string[] = [];
     for (const year of listYearTypes()) {
+      let today = classifyDay({ year, month: 1, day: 1 });
       for (const date of listDays(year)) {
         const office = vespersOf(date);
+        const nextDay = classifyDay(computeNextDay(date));
+        if (contradictsClasses(choiceOf(office), today, nextDay)) {
+          contradictions.push(
+            `${formatCivilDate(date)} ${choiceOf(office)} : ${today.file} / ${nextDay.file}`,
+          );
+        }
+        today = nextDay;
+        withoutRank.push(...listNamedWithoutRank(office).map((file) => `${formatCivilDate(date)} ${file}`));
         const choice = choiceOf(office);
         evenings[choice] = (evenings[choice] ?? 0) + 1;
         if (/temporal-same-day|precious-blood/.test(choice)) rare.push(`${formatCivilDate(date)} ${choice}`);
@@ -294,24 +447,61 @@ describe('chaque type d’année', () => {
     }
     expect(withoutOffice).toEqual([]);
     expect(contradictions).toEqual([]);
+    expect(withoutRank).toEqual([]);
     expect(rare).toEqual([
       '2079-06-30 sacred-heart-before-precious-blood',
       '2152-06-30 sacred-heart-before-precious-blood',
     ]);
     expect(evenings).toEqual({
+      'christmas-before-sunday': 10,
       'christmas-or-new-year-eve': 138,
       'first-class-feast-before-sunday': 9,
       'first-class-next': 209,
       'lords-feast-before-sunday': 59,
       'lords-feasts-first-kept': 10,
-      'next-day-too-low': 10,
+      'new-year-day-kept': 10,
       'next-day-with-memory': 133,
-      'no-first-vespers': 20_698,
+      'no-first-vespers': 20_688,
       'sacred-heart-before-precious-blood': 2,
       'same-day-too-low': 364,
       'same-day-with-memory': 373,
       'sunday-or-lords-feast-next': 1566,
       'temporal-next-day': 1648,
     });
+  });
+
+  test(
+    'jour d’octave ramené au rang 4.99 (`hc` l. 979-984) : branche non portée, sans cas',
+    { timeout: 300_000 },
+    () => {
+      const cases: string[] = [];
+      for (const date of listYearTypes().flatMap(listDays)) {
+        const decisions = { settings: FIDELITY, recorder: createExplanationRecorder() };
+        const { winning } = viewOffice(date, { data, decisions, moment: { kind: 'second-vespers' } });
+        if (/(?<!Albis )In Octava/i.test(winning.rank?.title ?? '')) cases.push(formatCivilDate(date));
+      }
+      expect(cases).toEqual([]);
+    },
+  );
+
+  test('étapes du soir : aucune ne nomme un office ôté par un transfert (`Sancti/X-X`), ou sans [Rank]', () => {
+    // Le 2 novembre 2025 est un dimanche ; la vigile du 14 août 2022 aussi ; le 20 octobre 2024, dimanche des Missions.
+    const evenings = ['2025-11-01', '2025-11-02', '2022-08-14', '2022-06-23', '2024-10-20'].map(
+      parseCivilDate,
+    );
+    const endings = evenings.map((date) =>
+      vespersOf(date).explanation.steps.filter(({ ruleId }) =>
+        /^concurrence\.(?:eve-of|vigil-ends|low-rank|all-souls)/.test(ruleId),
+      ),
+    );
+    expect(endings).toEqual([[], [], [], [], []]);
+    // Contrôle : quand l'office existe, l'étape est notée.
+    const ending = vespersOf(parseCivilDate('2026-11-01')).explanation.steps;
+    expect(ending).toContainEqual(
+      expect.objectContaining({
+        ruleId: 'concurrence.eve-of-all-souls',
+        parameters: { file: 'Sancti/11-02' },
+      }),
+    );
   });
 });
