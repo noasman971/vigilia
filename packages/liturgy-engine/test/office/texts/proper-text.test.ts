@@ -2,7 +2,7 @@
 // (`getproprium`), puis psautier pour l'antienne et le verset (`getantvers`). Textes de remplissage.
 import { describe, expect, it } from 'vitest';
 import { findAntiphonOrVersicle } from '../../../src/office/texts/antiphon-and-versicle.ts';
-import { findProperText } from '../../../src/office/texts/proper-text.ts';
+import { describeProperPlace, findProperText } from '../../../src/office/texts/proper-text.ts';
 import type { TestHeader } from '../../support/calendar-data.ts';
 import { createTestOfficeTexts, officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
 
@@ -166,6 +166,18 @@ describe('findProperText (getproprium)', () => {
   });
 });
 
+describe('describeProperPlace : d’où vient un texte, dit dans l’explication', () => {
+  it.each([
+    [{ origin: 'proper', file: 'Tempora/Pasc0-1' }, 'de l’office'],
+    [{ origin: 'common', file: 'Commune/C4a' }, 'du commun (Commune/C4a)'],
+    // DO nomme « commun » tout office cité ; une fête n'en est pas un (CR n. 177).
+    [{ origin: 'common', file: 'Tempora/Pasc0-0' }, 'de Tempora/Pasc0-0, que l’office de ce jour reprend'],
+    [{ origin: 'common', file: 'Sancti/12-25' }, 'de Sancti/12-25, que l’office de ce jour reprend'],
+  ] as const)('%o → « %s »', (place, expected) => {
+    expect(describeProperPlace(place)).toBe(expected);
+  });
+});
+
 describe('findAntiphonOrVersicle (getantvers)', () => {
   const psalter = officeSections('Psalterium/Special/Major Special', {
     'Feria Ant 1': 'Textus psalterii primus',
@@ -192,6 +204,18 @@ describe('findAntiphonOrVersicle (getantvers)', () => {
     const texts = openWithCommon([...common, ...psalter], 'vide');
     expect(text(findAntiphonOrVersicle(texts, 'Ant', 2))).toBe('Textus communis\n');
     expect(text(findAntiphonOrVersicle(texts, 'Versum', 2))).toBe('V. Textus\nR. Alius\n');
+  });
+
+  it('dit où il l’a trouvé : propre, commun, ou nulle part ailleurs qu’au psautier', () => {
+    const place = (headers: readonly TestHeader[]) => {
+      const found = findAntiphonOrVersicle(openWithCommon([...headers, ...psalter]), 'Ant', 2);
+      return 'text' in found ? found.place : 'absence';
+    };
+    const common = officeSections('Commune/C4', { 'Ant 2': 'Textus communis' });
+    const own = officeSections(TEST_OFFICE_FILE, { 'Ant 2': 'Textus proprius' });
+    expect(place([...common, ...own])).toMatchObject({ origin: 'proper', file: TEST_OFFICE_FILE });
+    expect(place(common)).toMatchObject({ origin: 'common', file: 'Commune/C4' });
+    expect(place([])).toBeNull();
   });
 
   it('psautier : le côté 1 avant le 3, le 3 avant le 2', () => {

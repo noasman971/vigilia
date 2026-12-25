@@ -5,18 +5,19 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L11 et L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
-(section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
-de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage
-(11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
-mémoires et litanies (8, lot L11), Prime (9, lot L14). **Sept heures se composent en entier**, de Laudes à Complies, de la
-date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages
-courants, 21 heures ont un autre texte, chacune par une décision du registre. Les Matines viennent avec les lots L12 et L13.
-Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+État au 25 décembre 2026 (lots L0 à L15, et L17) : règles relevées, gabarits lus. Codés : lecture de la [Rule] (section
+11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office de chaque
+heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage (11.7,
+lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison, mémoires et
+litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), jours à part (10, lot L15), commande
+`hour` et mesure des heures (14.1, lot L17). **Les huit heures se composent en entier**, de la date à l'heure
+(`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25
+heures ont un autre texte, chacune par une décision du registre. Chaque lot relit sa section dans le Perl avant
+d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
-Ces 21 heures sur 79 261 [exécuté, 2020-2050] : Laudes, Prime, Tierce, Sexte et None des samedis 12 janvier 2030, 2036,
-2041 et 2047, samedi de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux
-Sang au lieu du Sacré-Cœur (`sameClassConcurrence`). Test avec la base : `compute-hour.test.ts` (`liturgy-cli`).
+Ces 25 heures sur 90 584 [exécuté, 2020-2050] : de Matines à None, les samedis 12 janvier 2030, 2036, 2041 et 2047, samedi
+de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux Sang au lieu du
+Sacré-Cœur (`sameClassConcurrence`). Test avec la base : `compute-hour.test.ts` (`liturgy-cli`).
 
 ## 1. Sources et preuves
 
@@ -282,8 +283,9 @@ chaque type qui y manque, 16 451 soirs, 0 différence].
 
 ### 3.6 Points de décision (lot L7)
 
-Treize entrées du registre jouent dans les heures seulement (`DECISION_POINTS_OF_THE_HOURS`). Sous « divinum-officium »,
-chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée, puis ceux où ses options divergent ;
+Vingt entrées du registre jouent dans les heures seulement (`DECISION_POINTS_OF_THE_HOURS`) : treize pour le choix de
+l'office, sa semaine et ses mémoires, ci-dessous ; sept que consultent les textes d'une heure (section 13). Sous
+« divinum-officium », chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée, puis ceux où ses options divergent ;
 `liturgy-cli/test-content/hour-decision-days.test.ts` les vérifie, avec un exemple par option.
 
 | Entrée | Réglage | Jours | Où |
@@ -307,12 +309,12 @@ chacune fait comme DO. Les jours sont ceux de 2020-2050 où elle est consultée,
 - **31 décembre.** La [Rule] du 1er janvier dit « no commemoratio ». Avec `commemorate-day`, la mémoire se dit quand même
   (`isMemoryImposed`) ; sinon l'heure l'annoncerait sans la dire.
 - **Semaine du mois.** L'option de `monthWeeksOctoberNovember` change `monthWeek`, le titre de l'heure et ses textes, lus
-  avec la même semaine (`HourOffice.monthWeekReading`, réunion des sept heures). Sous `last-weeks-omitted`, 2020-2050 :
-  l'antienne de Magnificat de 102 samedis soir, dont quatre dans la mémoire du dimanche (18 octobre, S. Luc) ; rien de Laudes à
-  None, ni à Complies ; Matines pas encore mesurées. Les titres du calendrier et de la messe gardent `do`. `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322
-  soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
+  avec la même semaine (`HourOffice.monthWeekReading`). Sous `last-weeks-omitted`, 2020-2050 :
+  les leçons de 742 Matines ; l'antienne de Magnificat de 102 samedis soir, dont quatre dans la mémoire du dimanche
+  (18 octobre, S. Luc) ; rien de Laudes à None, ni à Complies. Les titres du calendrier et de la messe gardent `do`.
+  `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322 soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
 - **Preuves.** Oracle des heures, 2020-2050, politique de fidélité : les 77 clés de l'office, 0 différence ; depuis la
-  réunion, les textes de Laudes à Complies aussi (8.4). Passe des réglages : chaque écart est attribué à une décision
+  réunion, les textes des huit heures aussi (8.4). Passe des réglages : chaque écart est attribué à une décision
   (`tools/reference/README.md`, « Mesures »).
 
 ## 4. Psalmodie
@@ -403,8 +405,10 @@ cinquième des Vêpres.
 | Oraison, Laudes et Vêpres (section 8) | 1 584 | 657 |
 | Parties d'une mémoire (section 8) | 6 918 | 246 |
 
-Cet autre office est parfois la même fête à un autre jour (25 janvier). Les phrases « de l'office, ou de son commun »
-(capitule, hymne, verset, cantique, psaumes) gardent le sens de DO, et ne disent pas lequel des deux.
+Cet autre office est parfois la même fête à un autre jour (25 janvier). Depuis le lot L15, toutes les phrases des huit
+heures nomment la source de la même façon : « de l'office », « du commun (Commune/C2) », ou « de Sancti/01-06, que l'office de
+ce jour reprend » (`describeProperPlace`). Garde : aucune phrase de 2026 ne dit « commun » sans un fichier `Commune/…`
+(`compute-hour.test.ts`).
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
 l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4) :
@@ -494,8 +498,8 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
 | « &Gloria », « &Alleluia »… | une fonction (`hs`) : douze portées, liste dans `PRAYER_FUNCTION_NAMES` |
 | « &psalm(144,'13b',21) » | un psaume (4.4) ; « &psalm(129,1) » : sans *Glória Patri* |
 
-- « &special(…) » se lit dans une heure écrite en entier (11.6). « &lectio(n) » appartient aux Matines : à développer au
-  lot L13, comme « &psalm(…) ». Un appel inconnu rend une absence.
+- « &special(…) » se lit dans une heure écrite en entier (11.6). « &lectio(n) » appartient aux Matines : ses paragraphes
+  viennent du fournisseur (`HourScriptCall`, 11.7 ; règles : 5.5 et 5.6). Un appel inconnu rend une absence.
 - *Dóminus vobíscum* : prêtre ou diacre. Sinon *Dómine, exáudi* ; après les preces ou les litanies, qui l'ont déjà
   dit, l'avis de DO « secunda « Domine, exaudi » omittitur » (n. 247 ; `hs` l. 112-140).
 - *Divínum auxílium* : la base donne une réponse longue ; en 1960, DO n'en garde que « Amen » (`hs` l. 709-717).
@@ -504,7 +508,7 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
   et l'appel viennent de deux textes). Une ligne vide entre les deux les sépare. Forme des `[Special …]` du Petit
   Office, du dimanche de Pâques et de l'Itinéraire, dont aucune antienne n'est reprise [vérifié avec la base].
 - *Te Deum* : la fonction `teDeum` de DO met avant l'hymne une ligne de titre, « !Te Deum » (`hs` l. 21-24), qui n'est
-  pas dans la base. Le moteur rend l'hymne seule ; le titre revient au bloc des Matines (`HourBlock.title`, lot L13).
+  pas dans la base. Le moteur rend l'hymne seule ; le titre est celui du paragraphe des Matines (`HourBlock.title`, 5.6).
 - Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 139). Le moteur rend le texte de la base.
 
 **Vérifié** le 24 décembre 2026, face à l'oracle des heures de toute l'année 2026 : 13 423 psaumes (799 repris),
@@ -516,6 +520,21 @@ sur les 5 127 antiennes, 1 054 versets et 447 répons brefs de la base, par un s
 
 ## 5. Matines
 
+Dans le moteur (lots L12 et L13) : `src/office/matins/`, une fonction par partie. `computeMatinsPlan` réunit la partie
+chantée ; `computeMatinsLesson` rend une leçon avec son répons, ou le *Te Deum*. Les fournisseurs en font le script des trois
+sections (`Invitatorium`, `Hymnus`, `Psalmi cum lectionibus`). L'oraison de Matines (5.7) vient du lot L11.
+
+Preuve, 25 décembre 2026, l'office choisi par le moteur (réunion des huit heures) : invitatoire, hymne, psaumes, antiennes
+et versets, absolutions, bénédictions, leçons, répons, *Te Deum*, oraison, et Matines entières (étiquettes, lignes, texte
+affiché), égaux à DO **chaque jour de 2020 à 2050** (11 323 Matines), sans un écart. Vides des deux côtés, donc sans preuve :
+l'invitatoire 124 jours (triduum, Épiphanie), l'hymne 372, les absolutions et les bénédictions 124 (triduum, défunts) ; leçons
+et répons, aucun. Fautes mises exprès, et ce que la comparaison en voit : `tools/reference/README.md`. `npm run test:oracle`
+refait les jours à part (`office-matins.test.ts`, l'office pris dans l'oracle ; `office-whole-hours.test.ts`, choisi par le
+moteur).
+
+Hors de cette période, avec le Perl de DO : 1818 (Pâques le 22 mars), 1943 (25 avril), 1989 et 2100, 1 460 Matines, les huit
+clés et le script à 0 écart. Le 7 mai 1989 joue la règle « StJamesRule= » pour S. Jean (5.5).
+
 ### 5.1 Nombre de nocturnes
 
 Type de l'office : `gettype1960`, `sm` l. 1546-1574.
@@ -526,19 +545,31 @@ Type de l'office : `gettype1960`, `sm` l. 1546-1574.
 | Un nocturne, neuf psaumes, trois leçons | dimanches, féries, vigiles, IIIe classe, octave de Noël, samedi de la Vierge | n. 162 |
 | Un nocturne, trois psaumes, trois leçons | Pâques, Pentecôte et leurs octaves | n. 163 |
 
+DO ne lit jamais la classe : il lit la règle, le titre et le rang, premier cas qui convient. Règle `9 lectiones 1960`
+(triduum, 1er janvier) : l'office comme il est écrit ; « post Nativitatem » au titre : octave de Noël ; rang sous 2, ou
+« Feria », « Vigilia », « die » au titre : férie ; « Dominica … Semiduplex », ou dimanche *in albis* : dimanche ; rang sous
+5 : IIIe classe ou samedi de la Vierge ; sinon, l'office comme il est écrit.
+
 Le mot de règle `9 lectiones` ne donne trois nocturnes que si le type le permet. Le mot `1 nocturn` n'écrit qu'une
 étiquette : le nombre de psaumes vient de la longueur de la liste d'antiennes (`sm` l. 334-398). (Une note
-d'étude disait « trois psaumes ».)
+d'étude disait « trois psaumes ».) Compté sur 2020-2050 : trois nocturnes 1 516 jours, trois psaumes 434, un nocturne de
+neuf psaumes 9 373.
 
 ### 5.2 Invitatoire et hymne
 
 - Invitatoire avec le psaume 94, sauf au triduum et à l'Épiphanie (n. 182) ; « Allelúja » ajouté au temps pascal
   (n. 183). `sm` l. 26-148.
-- Formes du psaume 94 dans DO : `Invit2` (dimanches de la Septuagésime à la Quinquagésime) ; office du temps de la
-  Passion (première strophe coupée, sans *Glória*) ; lundi du psautier, hors Carême. Les signes de coupe
-  « + », « ^ », « = », « * » servent à ces formes puis s'ôtent (`sm` l. 141) : jamais montrés.
-- Hymne : propre, commun, ou psautier. Omise au triduum, à l'Épiphanie, dans l'octave de Pâques, aux défunts
-  (n. 185). « Méruit suprémos » se dit toujours à C4 et C5 (`sp` l. 535-539 ; VAR n. 59).
+- Antienne, premier cas qui convient : celle de l'office ou de son commun ; celle du temps ; celle du jour de la semaine
+  (`sm` l. 26-78). Le dimanche, de janvier à mars et depuis la semaine d'octobre, une autre : l'hymne aussi change.
+- Le psaume est un seul texte, avec la place de chaque reprise : l'antienne entière, ou depuis l'astérisque. Trois formes
+  plus courtes, premier cas qui convient (l. 101-124) : règle `Invit2` (dimanches de la Septuagésime à la Quinquagésime),
+  première strophe jusqu'à l'astérisque ; office du temps de la Passion, quatrième strophe depuis « sicut in
+  exacerbatióne », *Glória Patri* omis, et une seule reprise de l'antienne après lui ; lundi du psautier, hors Carême et
+  temps pascal, première strophe depuis « jubilémus ». Les signes de coupe « + », « ^ », « = », « * », « _ » servent à ces
+  formes puis s'ôtent (l. 141) : jamais montrés.
+- Hymne : propre, commun, temps, ou jour de la semaine. Omise au triduum, à l'Épiphanie, dans l'octave de Pâques, aux
+  défunts (n. 185). « Méruit suprémos » se dit toujours à C4 et C5 (`sp` l. 535-539 ; VAR n. 59). DO sait reporter une
+  hymne empêchée (`hymnshift`, `hymnmerge`) : aucune ligne de 1960 ne le demande, et le Code l'exclut (n. 187). Non porté.
 
 ### 5.3 Psaumes et versets (`sm` l. 236-465)
 
@@ -554,7 +585,9 @@ d'étude disait « trois psaumes ».)
 - Temps pascal (`sm` l. 1653-1698) :
   - **dimanches** après l'octave jusqu'au Ve : la première antienne du psautier pascal, sur l'ange et la pierre
     (`[Pasch0]`), pour les neuf psaumes [exécuté, 2026-04-12] ;
-  - fêtes à antiennes propres : la première de chaque nocturne seulement ;
+  - fêtes à antiennes propres, en semaine : la première de chaque nocturne seulement (l. 1667-1680). Aucun numéro du Code
+    trouvé : 96 jours en 2020-2050 (1er, 3, 11 et 31 mai, Annonciation remise…). Une fête qui l'emporte un dimanche garde
+    toutes les siennes ;
   - **Ascension** : ses antiennes propres, toutes [exécuté, 2026-05-14] ;
   - féries, et fêtes sans antiennes propres : un seul « Allelúja » par nocturne ; de même le samedi de la Vierge.
 - Verset après chaque nocturne (n. 204). Nocturne unique, premier cas qui convient ; « de la férie » veut dire : 1 le
@@ -562,24 +595,62 @@ d'étude disait « trois psaumes ».)
   1. octaves de Pâques et de la Pentecôte : celui de leur nocturne (lignes 3 et 4) ;
   2. 24 décembre : `[Nat24 Versum]` ;
   3. de l'Ascension à la vigile de la Pentecôte : `[Nocturn <n> Versum]` de **`Tempora/Pasc5-4`**, n de la férie
-     (l. 377-380) [exécuté, 2026-05-15 : « Ascéndens Christus »] ;
+     (l. 377-380) [exécuté, 2026-05-15 : « Ascéndens Christus »]. **Écart avec le Code**, qui demande le cas 4 ; 262 jours en
+     2020-2050, chacun avec sa règle :
+     - 63 féries : VAR n. 29a, « ut in Psalterio pro tempore paschali ». Ce numéro ne vaut que pour l'office férial, vigile
+       de la Pentecôte exclue ;
+     - 31 vigiles de la Pentecôte : VAR n. 32 et CR n. 171a ;
+     - 130 fêtes de IIIe classe et 7 samedis de la Vierge : CR n. 169a ;
+     - 31 dimanches : CR n. 166c. VAR n. 30, qui règle ce dimanche, ne dit rien du verset ;
   4. le reste du temps pascal : `[Pasch <n> Versum]`, n de la férie ;
   5. antiennes propres ou du commun : le troisième verset de leur liste ;
   6. Avent, Carême, Passion, à l'office du temps ; Noël et Épiphanie, à tout office : le verset du temps, `[<temps> <n>
      Versum]` (l. 262-282). En semaine, n de la férie [exécuté, 2026-12-01 : « Emítte Agnum », de `[Adv 2 Versum]`]. Le
-     dimanche, le premier ;
+     dimanche, le premier. **Écart avec le Code**, du 2 au 5 et du 7 au 12 janvier (252 jours) : le verset est au psautier pour
+     les 211 féries (VAR n. 22a et 23a) et les 41 samedis de la Vierge (CR n. 169a). Aucune fête de IIIe classe ces
+     jours-là en 2020-2050 ;
   7. sinon, le troisième du psautier. La Septuagésime est ici : elle n'a pas de verset à elle.
 - Dimanche : DO montre le premier verset là où le temps a les siens, le troisième ailleurs : question
-  `singleNocturnSundayVersicle`.
+  `singleNocturnSundayVersicle`. Consultée chaque dimanche au psautier, hors du temps pascal et du 24 décembre : 1 167
+  jours en 2020-2050 ; l'option `first-nocturn` change le verset 865 fois.
+- Non porté, faute d'office en 1960 [relevé dans la base] : les versets du temps à trois nocturnes sans antiennes propres
+  (`sm` l. 342-360). Le Petit Office (« votive nocturn ») est au lot L16.
+- Une antienne que la base n'a pas est une absence à sa place : ses psaumes se disent, et l'heure ne dit pas « aucune
+  antienne ». Cas possibles : le mot « Allelúja », l'antienne des dimanches du temps pascal.
+- Les deux écarts avec le Code n'ont pas d'entrée au registre : questions au propriétaire (ADR 0010, section 10, points 26
+  et 27). Le moteur fait comme DO sous toute politique, et ses règles sont marquées propres à DO.
 
 ### 5.4 Absolutions et bénédictions (`sm` l. 497-706)
 
 - Avant les leçons de chaque nocturne (n. 208). Propres au samedi de la Vierge et au IIIe nocturne de Noël (n. 209).
   Omises au triduum et aux défunts, avec « Tu autem » (n. 208, 216 ; règle `Limit Benedictio`).
-- Dimanche : absolution « Exáudi », bénédictions « Ille nos », « Divínum auxílium », « Per evangélica dicta »
-  (n. 166c).
-- La bénédiction qui nomme le saint dépend de son titre latin. Le test n'est pas le même pour trois
+- Trois nocturnes : la série de chacun ; au IIIe, « Evangélica léctio » d'abord, puis la bénédiction du saint. Un seul
+  nocturne, premier cas qui convient (l. 607-657) :
+  1. homélie sur l'Évangile (vigile, Quatre-Temps, Cendres, féries de Carême, octaves de Pâques et de la Pentecôte) :
+     « Evangélica léctio », puis la série du IIIe ;
+  2. dimanche : bénédictions « Ille nos », « Divínum auxílium », « Per evangélica dicta » (n. 166c) ;
+  3. fête d'un saint : la série du IIIe, la sienne en deuxième ;
+  4. sinon, la série du nocturne qui revient au jour de la semaine (5.3).
+- Absolution d'un nocturne unique : celle du nocturne qui revient au jour, à tout office. Le dimanche, « Exáudi ».
+- **Deux écarts avec le Code**, où le moteur fait comme DO sous toute politique (questions au propriétaire : ADR 0010, section
+  10, points 33 et 34 ; règles marquées propres à DO) :
+  - **16 juillet, un samedi** (`Sancti/07-16sab`, 5 jours : 2022, 2033, 2039, 2044, 2050) : l'office est celui de la Vierge, mais
+    DO ne le reconnaît qu'au nom de son fichier (« C10 »). Il dit donc l'absolution et les bénédictions du samedi au
+    psautier (cas 4), et non celles de `Commune/C10 [Benedictio]`, que n. 209 donne à cet office
+    (`matins.weekday-blessings-on-carmel-saturday`) ;
+  - **lundi des Rogations** (`Tempora/Pasc5-1r`, 8 jours en 2020-2050) : « Evangélica léctio » (cas 1) avant trois leçons de la
+    Ire épître de S. Pierre. DO ôte l'homélie de ce jour, et garde la bénédiction que sa [Rule] appelle. Seule férie sans homélie
+    à la dire ; les autres prennent la série du jour (cas 4) : n. 208 et 222b
+    (`matins.gospel-blessing-on-rogation-monday`).
+- La bénédiction qui nomme le saint dépend de son titre latin et de son commun (`cujus_q`, l. 478-495) : au masculin ou
+  au féminin, au singulier ou au pluriel ; une à part pour la Vierge. Le test n'est pas le même pour trois
   nocturnes (`\bss?\.|\bbb?\.|sanctorum`) et pour un (`\bss?\.|b\.`).
+- Dédicace d'une basilique (9 et 18 novembre, 58 jours en 2020-2050) : « Divínum auxílium » reste, aucun saint n'est
+  nommé (l. 486). Aucun numéro du Code trouvé (le n. 208 renvoie à l'Ordinaire) ; l'explication a sa règle,
+  `matins.blessing-of-basilica`.
+- DO lit aussi la 9e leçon, pour dire « Per evangélica dicta » avant un évangile : aucun office de 1960 n'en a, hors Noël,
+  dont les bénédictions sont écrites. Non porté.
+- « Pater noster » : en silence jusqu'à « Et ne nos indúcas » avant l'absolution ; tout entier s'il n'y en a pas.
 
 ### 5.5 Leçons (`sm` l. 748-1318)
 
@@ -591,36 +662,80 @@ d'étude disait « trois psaumes ».)
 | Férie avec homélie, vigile, octaves de Pâques et de la Pentecôte | 1 | 2 | 3 | n. 222, 224 |
 | Férie | 1 | 2 | 3, Écriture courante | n. 222b |
 
-- Réunir les leçons 2 et 3 : ôter le répons attaché à la 2e, et coller la 3e **de la même source** (`sm` l. 1946).
+- Réunir les leçons 2 et 3 : coller la 3e **de la même source** (`sm` l. 1946). DO ôte aussi le répons attaché à la 2e,
+  derrière « _ » : aucune leçon de la base n'en a, non porté. Deux saints n'ont pas d'ancienne 3e leçon, en 1960 : le 25
+  janvier (`Sancti/01-25r`) et le 24 octobre (`Sancti/10-24`), 53 jours en 2020-2050 ; la 2e se dit seule, et l'explication ne
+  parle pas de leçons réunies (`matins.second-lesson-alone`).
+- Une seconde moitié que la base n'a pas (3e leçon ; 5e ou 6e d'un saint) est une absence à la suite de la première, avant
+  « Tu autem ». Les seuls offices qui n'en ont pas sont nommés dans le code (`lesson-text.ts`) : ceux-là, et `Sancti/11-18r`,
+  dont la vie du saint n'a qu'une leçon.
 - Leçon de la fête : la leçon abrégée du fichier (`[Lectio94]`), sinon les anciennes leçons 4, 5 et 6 réunies, sinon
-  la 4e du commun (n. 221b). Le 25 janvier : question `conversionOfSaintPaulLesson`.
-- Source de l'Écriture, dans l'ordre : octave de Noël et 1er janvier (n. 176) ; temporal du 7 au 13 janvier ;
-  `scriptura1960`, l'Écriture courante malgré des leçons propres ; leçons propres ; commun « ex » ; série d'un commun
-  nommé par la règle ; Écriture courante.
+  la 4e du commun (n. 221b). Une 5e ou une 6e leçon qui s'ouvre par une référence (« !Sermo… ») n'en est pas la suite.
+  Le 25 janvier : question `conversionOfSaintPaulLesson`.
+- Samedi de la Vierge : la 3e est la leçon du mois, `Commune/C10 [Lectio M<mm>]` (`sm` l. 722-727). Aucun numéro du Code
+  trouvé ; l'explication a sa règle, `matins.lesson-of-month`.
+- Leçons 1 à 3, source, premier cas qui convient (`sm` l. 816-1076) :
+  1. « Lectio1 TempNat », « Lectio1 OctNat » : l'Écriture de Noël, `Sancti/12-25` jusqu'au 28 décembre, `Tempora/Nat<jj>`
+     ensuite (n. 176) ;
+  2. « Lectio1 tempora » : celle du jour, malgré des leçons propres ; de même « scriptura1960 », mais avec les répons de
+     l'office s'il en a ;
+  3. celles de l'office. « Lectio1 Quad » et « Lectio1 QT » les ôtent hors du temps qu'ils nomment ;
+  4. un office qui dépend d'un office du temps (« ex Tempora/… ») : les siennes ;
+  5. férie commémorée qui n'a qu'une homélie : le commun, l'Écriture manquant ce jour-là ;
+  6. commun nommé par la règle (« in 1 Nocturno Lectiones ex … »), ou commun « ex » d'une fête au-dessus de la IIIe
+     classe ;
+  7. l'Écriture du jour ; à défaut, le commun quel qu'il soit.
+- Leçons 4 à 9 : l'office, puis le commun nommé ou « ex », puis le commun quel qu'il soit. Chaque leçon se cherche à
+  part : une fête peut avoir sa 4e, et prendre sa 5e au commun.
 - L'Écriture empêchée est omise, jamais reportée, même un début de livre (n. 213, 225). Seule exception du Code : le
   début de la Ire épître aux Corinthiens, lu le samedi 12 janvier quand le dimanche tombe le 13 (n. 213 ; question
   `january12Scripture`).
-- DO a trois mécanismes de report (`Stransfer`, `StJamesRule`, `tferifile`). Les seules lignes qui jouent en
-  2020-2050 donnent un résultat contraire au Code : questions `january12Scripture`, `saintJamesEpistleBeginning`.
-  Le mot `Initia cum Responsory` n'est lu que par `tferifile` (`sm` l. 1878) : sans effet le 24 mai 2027.
-- Une mémoire n'a jamais de leçon (n. 214). DO garde un calcul de leçon commémorée, écrasé ensuite : ne pas le
-  porter.
+- DO a trois mécanismes de report.
+  - `Stransfer` et `tferifile` : une seule ligne joue en 1960, celle du 12 janvier avant un dimanche 13 (4 jours en
+    2020-2050). DO y met le début de l'épître à la 3e leçon, alors que l'office du jour l'a déjà à la 1re. Le moteur ne
+    porte que cet effet, comme option `do`. Le mot `Initia cum Responsory` n'est lu que par `tferifile` (`sm` l. 1878) :
+    sans effet le 24 mai 2027. La question ne se pose pas le samedi de la Vierge, dont la 3e leçon est celle du mois :
+    elle est sans effet tant que `saturdayJanuary12Office` vaut `saturday-office`, réglage courant.
+  - `StJamesRule`, un dimanche : si le fichier de la veille civile ouvrait déjà le livre, DO prend les 1re et 2e leçons
+    du lundi, la 2e suivie de la 3e du dimanche ; question `saintJamesEpistleBeginning` (2 mai 2021
+    seulement ; pour S. Jean, un 7 mai, aucun cas de 1990 à 2061).
+  - `StJamesRule`, à la fête de l'apôtre : l'Écriture du jour, si elle est de lui, passe avant ses leçons. **Écart avec le
+    Code**, qui garde des leçons « proper or specially assigned » (n. 217a, 221a) : le 11 mai, Ss. Philippe et Jacques, 6
+    jours en 2020-2050 (2020, 2023, 2034, 2039, 2045, 2050). Sans entrée au registre : question au propriétaire (ADR 0010,
+    section 10, point 28). Le moteur fait comme DO sous toute politique ; sa règle, `matins.scripture-of-apostle`, est marquée
+    propre à DO.
+- Une mémoire n'a jamais de leçon (n. 214). DO garde un calcul de leçon commémorée, écrasé ensuite, et prendrait la 4e
+  leçon de l'office commémoré si une fête de IIIe classe n'en avait pas : aucune au calendrier. Non portés.
+- « Tu autem » finit chaque leçon, sauf au triduum et aux défunts (n. 216). DO met une majuscule au premier mot de chaque
+  verset numéroté : c'est de l'affichage, le moteur rend le texte de la base (`displayLesson`, dans `tools/reference`).
+- L'explication dit d'où vient chaque leçon : une source et une seule, celle où elle se lit. À un seul nocturne, elle nomme
+  la troisième leçon, jamais un nocturne II ou III. La leçon abrégée du saint, celle du mois et celle d'une décision ont
+  leur propre règle, qui la dit seule.
 
 ### 5.6 Répons et *Te Deum*
 
 - Un répons après chaque leçon, sauf la dernière quand le *Te Deum* suit (n. 226 ; `sm` l. 1320-1398, 1580-1649).
-- Nocturne unique à leçons réunies : 1er, puis 3e ; un troisième s'il en faut un : le 9e, ancien 3e de l'homélie
-  (n. 233, 234). Férie, vigile : 1, 2, 3 (n. 236). La source suit celle des leçons (n. 227).
+- Rang : nocturne unique à leçons réunies, le 1er, puis le 3e (n. 233b, 234b) ; à la 3e leçon d'un dimanche de l'Avent, ou
+  de la Septuagésime à la Passion, le 9e, ancien dernier de l'homélie (n. 233c). Ailleurs, celui de la leçon : 1, 2, 3 aux
+  féries et aux vigiles (n. 236).
+- Source, premier texte qui se dit : la variante de 1960 du livre de la leçon (`[Responsory<n> 1960]`) ; les répons du jour,
+  si la règle le veut (« Responsory Feria », ou « scriptura1960 » à une fête sans répons) ; ceux de l'office (n. 232, 235) ;
+  sinon ceux du livre de la leçon (n. 227) ; enfin ceux du commun. L'explication ne les dit « pris avec les leçons » que
+  s'ils se lisent au même livre qu'elles.
 - Temps pascal : « Allelúja » ajouté à la fin du répons, avant le verset, s'il manque ; jamais après le verset (n. 229).
   DO l'ajoute aux lignes 2 (fin du répons), 4 (reprise) et dernière (`sm` l. 708-716, appelé l. 1396). Sauf aux votifs C9
   et C12 (`ho` l. 739-743).
-- *Glória Patri* et reprise au dernier répons du nocturne (jamais au premier répons du Ier dimanche de l'Avent ni de
-  Pâques, laissés tels quels), sauf au temps de la Passion, où tout le répons est repris
-  (n. 230). *Réquiem* aux défunts.
+- *Glória Patri* et reprise au dernier répons du nocturne : le 3e, le 6e, le 9e ; le 2e ou le 8e quand le *Te Deum* suit.
+  Ôté aux autres, sauf au premier répons du Ier dimanche de l'Avent et de Pâques, laissés tels quels. *Réquiem* aux
+  défunts.
+- Temps de la Passion : pas de *Glória Patri*, tout le répons est repris (n. 230). C'est écrit dans les fichiers de DO : les
+  609 répons des Ve et VIe semaines qui ont un *Glória* sont tous repris en entier [relevé dans l'oracle, 2020-2050]. Les
+  fêtes de ces semaines (19 et 25 mars) gardent la reprise ordinaire : ce n'est pas l'office du temps.
 - *Te Deum* (n. 237, 238 ; `sm` l. 1496-1527) : fêtes, dimanches hors Avent et Septuagésime à la Passion, octaves de
   Noël, de Pâques et de la Pentecôte, féries de Noël et du temps pascal, vigiles de l'Ascension et de la
   Pentecôte, samedi de la Vierge. Omis : office du temps en Avent et de la Septuagésime au Samedi saint, vigiles de
-  IIe et IIIe classe, féries « per annum », défunts.
+  IIe et IIIe classe, féries « per annum », défunts. Compté sur 2020-2050 : dit 7 788 jours, omis 3 535. Son titre, que
+  l'appel `&teDeum` n'a pas, est celui de son paragraphe.
 
 ### 5.7 Fin de Matines
 
@@ -671,8 +786,12 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   dans la base (`Sancti/10-24 [Lectio3]`) ; DO s'y arrête, le moteur passe au commun.
   `getproprium` ne cherche aucune de ces sections ; ne pas lire une leçon de Matines par `findProperText`.
 - « N. » (`replaceNdot`, `sp` l. 788-825) : le [Name] de l'office, sinon celui de l'office commémoré. La ligne `Ant=`
-  sert à un texte qui commence par « O », la ligne `Invit=` à l'invitatoire, `Oratio=` ailleurs. Sans nom, « N. » reste.
+  sert à un texte qui commence par « O » ; ailleurs, `Oratio=`, ou la première ligne. Sans nom, « N. » reste.
   Le [Name] lu entre aux sources du texte ; de même l'[Officium] mis en titre d'une mémoire.
+  La ligne `Invit=`, écrite pour l'invitatoire, **ne sert jamais** en 1960 : DO ne la prend qu'à un texte qui porte « N.. » (l. 808,
+  `/^L..*N\.\./`), et l'invitatoire des saintes femmes finit par « beátæ N. ». Un seul office l'a, S. Jeanne de Chantal (21 août, 26
+  jours en 2020-2050) : son invitatoire dit « beátæ Joánnam Francíscam », l'accusatif de l'oraison. Comme DO ; question au
+  propriétaire (ADR 0010, section 10, point 35), et motif à signaler à DO.
 - **Alléluia** (`ho` l. 668-701, 739-743) : de `Pasc0` à `Pasc7`, sauf au Petit Office, une antienne et chaque part
   d'un verset finissent par « allelúja ». Le mot vient de `Psalterium/Common/Prayers [Alleluia]`. La marque d'un texte
   absent (`⟦manquant …⟧`) reste entière.
@@ -732,8 +851,10 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   propre des petites heures n'est jamais cherchée : il n'y en a pas dans la base, hors du Petit Office.
 - Capitule, répons bref et verset : de la même source (n. 244). `ca` l. 161-257. DO les cherche chacun à part, propre
   puis commun, et le temps seulement si ni le répons ni le verset n'ont été trouvés : un propre peut donc avoir son
-  verset et le répons de son commun. Aucun fichier du calendrier général n'a de verset sans répons [lu dans la base ; un
-  test le garde]. Capitule de Tierce : celui de Laudes.
+  verset et le répons de son commun. Un seul jour les prend en deux lieux, le 14 septembre : le répons de l'office, le verset du
+  3 mai ; la phrase de l'explication nomme alors les deux. Aucun fichier du calendrier général n'a l'un sans l'autre [lu dans la
+  base ; un test le garde] : si un seul se trouvait, DO tairait l'autre, le moteur le dit absent. Capitule de Tierce : celui de
+  Laudes.
 - Temps pascal : deux « Allelúja » au répons bref (n. 245 ; `ho` l. 705-734). DO laisse là une ligne vide, que le moteur
   ne met pas : seul écart, compté « aux lignes vides près ».
 - Preuve (lot L9) : hymne, psaumes et antiennes, capitule, répons et verset de Tierce, Sexte, None et Complies, hymne et
@@ -878,7 +999,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
   (n. 80, 84 ; `sp` l. 343-377). Elles remplacent l'antienne finale, et la conclusion est plus courte : « Dómine,
   exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 370),
-  qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire. Rogations : question
+  qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire (ADR 0010, section 10, point 31). Rogations : question
   `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8). Texte : `[Litania]` de
   `Psalterium/Special/Preces`, en trois paragraphes, sans son titre « #Litaniæ », que l'assemblage écrit déjà.
 
@@ -892,9 +1013,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   l'oracle : **0 écart** sur 67 938 oraisons, 4 196 mémoires (Laudes 3 554, Vêpres 642), 4 062 conclusions et
   33 litanies [exécuté ; script jetable, lecture par `orations-reading.ts`]. 248 mémoires égales aux lignes vides près :
   verset du temps pascal (DO laisse une ligne vide entre « V. » et « R. ») et mémoire des Sept Douleurs.
-- **Refaite à la réunion des lots L7, L10, L11 et L14**, rien n'étant pris dans l'oracle : le moteur choisit l'office, la
-  liste des mémoires et les textes. Laudes, Prime, Tierce, Sexte, None, Vêpres et Complies entières, chaque jour de
-  2020-2050 : 11 323 sur 11 323 pour chacune (`npm run liturgie:heures` ; nombres : `tools/reference/README.md`, « Heures
+- **Refaite à la réunion des lots L6 à L14**, rien n'étant pris dans l'oracle : le moteur choisit l'office, la liste des
+  mémoires et les textes. Les huit heures entières, chaque jour de 2020-2050 : 11 323 sur 11 323 pour chacune (`npm run liturgie:heures` ; nombres : `tools/reference/README.md`, « Heures
   entières »).
 - Vides des deux côtés, donc sans preuve : l'oraison de Prime (11 230 jours) et de Complies (toujours), qui est dans le
   gabarit ou l'heure écrite en entier ; Tierce, Sexte et None du 2 novembre (31 jours).
@@ -925,7 +1045,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   **Mais** aux cas 2 à 4, DO rend « Qui sedes » si le résultat est `Corp` ou `Heart`, ou `Nat` un dimanche après la
   Pentecôte (l. 130-134 ; VAR n. 33 pour la Fête-Dieu) : `Doxology=Corp` et `Doxology=Heart` ne changent donc rien
   en 1960 [exécuté, 2026-06-04 et 2026-06-12]. Aux fêtes du 2 au 12 janvier et après l'Ascension, le verset du
-  temps reste, sauf verset propre (VAR n. 22b, 23b, 29b).
+  temps reste, sauf verset propre (VAR n. 22b, 23b, 29b). Un verset nommé que la base n'aurait pas est une absence, jamais
+  « Qui sedes ». Aucun cas en 2020-2050.
 
   Le Code dit : jamais pour une fête commémorée (n. 244). DO lit pourtant sa règle (cas 3), sans
   effet de 1900 à 2100 : quand l'office ne nomme pas de verset, la mémoire n'en nomme un qu'un dimanche après la Pentecôte
@@ -944,6 +1065,10 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
      nom du lundi ; la veille, le triduum n'a pas de martyrologe) et à l'office des défunts, la Commémoration ;
   3. **les éloges** du lendemain, « r. » en tête de chacun ;
   4. « Et álibi… », puis « Pretiósa », que l'assembleur ajoute ; pas aux défunts.
+
+  Des éloges que la base n'aurait pas sont une absence, sauf le 23 février bissextile, seul jour qui n'en a pas ; de même les
+  trois annonces que DO nomme dans son code (Pâques, le Christ Roi, les défunts). D'une autre fête mobile, rien ne dit
+  qu'elle devrait en avoir une : son annonce manquerait sans trace.
 
   Ses parenthèses se prient (« (ut sanctus Gregórius Papa scribit) »), comme celles de tout texte de l'office (11.7).
 - **Lune** (l. 701-788) : du nombre d'or et de l'épacte grégorienne, une lettre ; de la lettre et du jour de l'année, le
@@ -990,27 +1115,90 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   Complies ; *Ave Regína* de Complies du 2 février au Mercredi saint ; *Regína cæli* au temps pascal ; *Salve*
   ensuite. Aucune au triduum ni aux défunts. Le gabarit la place à Complies seulement (2.1).
 
-## 10. Jours à part (CR n. 172, 173, 175, 180)
+## 10. Jours à part (CR n. 163, 172 à 176, 180 à 182)
 
-Les lignes de janvier résument les *Variationes* ; ce que fait DO est à confronter au lot L15.
+Relu ligne à ligne au lot L15 (25 décembre 2026) contre le Perl, le Code, les *Variationes* et ce que rend le moteur. DO
+n'a pas de liste de ces jours : les mots de la [Rule] (11) et trois sections (`[Special <Heure>]`, `[Prelude <Heure>]`,
+`[Conclusio]` ; 11.6) font tout. Un exemple de chaque genre, aux huit heures : `special-days.test.ts` (`liturgy-cli`).
+
+### 10.1 Ce qui s'omet, se remplace ou s'écrit à part
+
+| Partie | Triduum | Pâques et son octave, jusqu'à None du samedi | Défunts |
+|---|---|---|---|
+| Rubrique de tête (`[Prelude …]`) | Vêpres des Jeudi et Vendredi saints | Matines et Laudes de Pâques | aucune |
+| Début | omis (n. 180) | dit | omis à Matines, Laudes, Vêpres (n. 180) |
+| Invitatoire | omis (n. 182) | dit | dit |
+| Hymne | omise (n. 185) | omise (n. 185) | omise (n. 185) |
+| Nocturnes | trois | un, de trois psaumes et trois leçons (n. 163) | trois |
+| Bénédictions | omises (n. 208) | dites | omises (n. 208) |
+| *Te Deum* | omis (n. 238a) | dit (n. 237a, d) | omis (n. 238d) |
+| Antiennes des petites heures et de Complies | omises (n. 190) | omises (n. 190) | omises (n. 190) |
+| Capitule et répons bref | omis (n. 240, 243) ; à Laudes, un **verset** tient lieu de capitule et d'hymne (n. 205) | une **antienne** (`Pasc0-0 [Versum 2]`) en tient lieu, sauf à Complies où ils sont omis (n. 240, 243) | un **verset** en tient lieu à Laudes et à Vêpres (n. 205) |
+| Fin des psaumes | rien (n. 201) | *Glória Patri* | *Réquiem* (n. 201) |
+| Oraison de Prime | celle du jour (n. 248) | celle de toujours | celle du jour (n. 248) |
+| Conclusion | omise (n. 180) | dite | propre à Matines, Laudes, Vêpres (n. 180) |
+| Martyrologe, *De Officio Capituli*, leçon brève de Prime | omis (n. 173) | dits | le martyrologe seulement, que la Prime écrite en entier demande |
+| Antienne de la Vierge | omise (n. 181) | dite | omise (n. 181) |
+| Heures écrites en entier (`[Special …]`) | **Complies seulement** | aucune | Prime, Tierce, Sexte, None, Complies |
+
+- Aux Complies de Pâques, l'antienne « Hæc dies » suit le *Nunc dimíttis* (4.1).
+- La rubrique de tête dit qui doit dire l'heure, et qui ne la dit pas (n. 173, 237a). Aucune le Samedi saint : à Complies,
+  c'est le texte de l'heure, écrite en entier, qui le dit.
+- L'explication nomme chaque partie omise avec son numéro, et dit « un verset » ou « une antienne » d'après le texte trouvé.
+  Une partie qui manquerait à la base est dite absente, et une part de texte aussi : seconde moitié d'une leçon réunie (5.5),
+  éloges du martyrologe et verset de Prime (section 9), répons bref propre (6.3), antienne que la règle remplace (25 mars, 28
+  décembre). **Exceptions**, où rien ne dit que le texte manque : sans `[Prelude …]` ou sans `[Special …]`, DO compose l'heure
+  ordinaire, le moteur aussi ; un texte propre que le commun, l'autre côté de l'office ou le temps peut remplacer est
+  remplacé ; l'annonce d'une fête mobile (section 9).
+
+### 10.2 Jour par jour
 
 | Jours | Fichier | Particularités |
 |---|---|---|
-| Triduum | `Tempora/Quad6-4r` à `Quad6-6r` | trois nocturnes ; ni début, ni invitatoire, ni hymne, ni *Glória* ; heures écrites en entier (`[Special …]`) |
+| Triduum | `Tempora/Quad6-4r` à `Quad6-6r` | 10.1. Prime : psaumes 53 et 118 ; petites heures : 118, comme le dimanche ; Vêpres : 115, 119, 139, 140, 141 les trois jours |
 | Samedi saint | `Quad6-6r` | Vêpres : IIes du jour. La section `[Special Vespera 1]` de Pâques n'est jamais atteinte : à ne pas rendre [exécuté, 2026-04-04] |
-| Pâques et octave | `Pasc0-…` | trois psaumes, verset à la place du capitule et de l'hymne, petites heures sans antienne |
-| Pentecôte et octave | `Pasc7-…` | trois psaumes ; « Veni Creátor » à Tierce |
-| Noël, 26 au 31 décembre | `Sancti/12-25` à `Tempora/Nat31` | psaumes de Noël aux grandes heures, de la férie aux petites (n. 175) ; VAR n. 19 à 24 |
-| 24 décembre, dimanche | `Sancti/12-24s` | rien du IVe dimanche, sauf ce que garde VAR n. 19 |
-| 2 au 5 janvier | `Tempora/Nat02` à `Nat05` | féries de Noël, commun `Sancti/01-01`. De la férie : antiennes et psaumes de toutes les heures, verset du nocturne. Leçons de l'Écriture courante avec leurs répons, *Te Deum*. Le reste, verset de Prime compris, comme le 1er janvier. Une fête garde ce verset, sans mémoire de la férie (VAR n. 22) |
-| 6 janvier | `Sancti/01-06` | Matines sans invitatoire ni hymne ; psaume 94 au IIIe nocturne |
+| Pâques et octave | `Pasc0-…` | 10.1. Psaumes du dimanche aux petites heures, 53 et 118 à Prime (n. 172). Vêpres et Complies du samedi : du dimanche *in Albis*, sans rien d'omis |
+| Pentecôte et octave | `Pasc7-…` | un nocturne de trois psaumes (47, 67, 103 ; n. 163) ; petites heures comme à Pâques (n. 172), avec leurs antiennes ; « Veni Creátor » à Tierce. Rien n'est omis, même aux Quatre-Temps : ni second schéma, ni preces |
+| Trinité | `Pent01-0r` | symbole de S. Athanase à Prime |
+| Vigile de Noël | `Sancti/12-24` | un nocturne, psaumes de la férie, sans *Te Deum* ; Laudes : psaumes du dimanche, premier schéma ; Prime 53 et 118, petites heures 118. Vêpres de Noël |
+| Vigile de Noël, un dimanche | `Sancti/12-24s` | tient lieu du IVe dimanche, sans mémoire (n. 30a). De ce dimanche, à Matines : hymne, antiennes, psaumes. De la vigile : invitatoire, verset, leçons, répons. Laudes et petites heures comme en semaine (VAR n. 19) [exécuté, 2023] |
+| Noël | `Sancti/12-25` | trois nocturnes, bénédictions propres au IIIe (n. 209) ; le psaume 88 s'arrête au verset 37 (VAR n. 20) |
+| 26 au 28 décembre | `12-26`, `12-27`, `12-28r` | IIe classe : Matines et Laudes de la fête, psaumes de la férie aux petites heures (n. 168), psaumes de Noël à Vêpres. *Te Deum* le 28 (VAR n. 21) |
+| 29 au 31 décembre, jours libres | `Tempora/Nat29` à `Nat31` | un nocturne : invitatoire, hymne, antiennes et psaumes de Noël, verset du IIIe nocturne, leçons du jour. Laudes, Vêpres et Complies de Noël ; petites heures : psaumes et antiennes de la férie, le reste de Noël (n. 175). Vêpres du 31 : du 1er janvier |
+| Dimanche dans l'octave | `Tempora/Nat1-0` | même ordre, ses parties propres gardées ; psaumes du dimanche aux petites heures (n. 176) |
+| 2 au 5 janvier | `Tempora/Nat02` à `Nat05` | féries de Noël, commun `Sancti/01-01`. De la férie : antiennes et psaumes de toutes les heures, verset du nocturne (DO dit celui de Noël : 5.3). Leçons de l'Écriture courante avec leurs répons, *Te Deum*. Le reste, verset de Prime compris, comme le 1er janvier. Une fête garde ce verset, sans mémoire de la férie (VAR n. 22). Vêpres du 5 : de l'Épiphanie |
+| 6 janvier | `Sancti/01-06` | Matines sans début, invitatoire ni hymne (n. 180, 182, 185) ; psaume 94 au IIIe nocturne |
 | 7 au 12 janvier | `Sancti/01-07` à `01-12` | féries de l'Épiphanie, même partage que du 2 au 5, avec les **répons** et le reste de l'Épiphanie ; antiennes propres au *Benedíctus* et au *Magníficat* ; le 12, au *Magníficat*, celle des IIes Vêpres de l'Épiphanie. Oraison de l'Épiphanie, puis, après le Ier dimanche, de ce dimanche (VAR n. 23). IIes Vêpres gardées : 3.2 |
-| 13 janvier | `Sancti/01-13` | Baptême du Seigneur, IIe classe : trois nocturnes. Matines, Laudes, Vêpres et Complies comme à l'Épiphanie ; mais Matines commencent comme d'ordinaire, et le psaume **86** remplace le 94 au IIIe nocturne ; leçons, répons et oraison du 13. Petites heures : antiennes et psaumes de la férie (VAR n. 24) [exécuté, 2026-01-13, Matines]. Un dimanche : Sainte Famille, sans mémoire (2030, 2036, 2041, 2047) ; question `january12Scripture` |
-| Ascension à la Pentecôte | `Pasc5-4` à `Pasc6-6` | *Te Deum* ; VAR n. 29, 32 |
-| 2 novembre | `Sancti/11-02` | commun C9 ; heures écrites en entier ; *Réquiem* ; `[Conclusio]` propre (n. 180, 201, 238d). Un **samedi**, l'office finit après None : Vêpres et Complies du dimanche (VAR n. 58 ; 3.2) |
-| 3 novembre, si le 2 est un dimanche | `Sancti/11-03sec` | mêmes règles [exécuté, 2025] |
-| Samedi de la Vierge | `Commune/C10…` | IVe classe seulement ; leçon du mois ; *Te Deum* (n. 78, 169, 209, 237g ; VAR n. 50) ; règle `Oratio Dominica` ôtée (`hc` l. 1866-1870) |
-| Quatre-Temps | `hc` l. 1636-1656 | second schéma hors du temps pascal, preces |
+| 13 janvier | `Sancti/01-13` | Baptême du Seigneur, IIe classe : trois nocturnes. Matines, Laudes, Vêpres et Complies comme à l'Épiphanie ; mais Matines commencent comme d'ordinaire, et le psaume **86** remplace le 94 au IIIe nocturne ; leçons, répons et oraison du 13. Petites heures : antiennes et psaumes de la férie (VAR n. 24). Un dimanche : Sainte Famille, sans mémoire (2030, 2036, 2041, 2047) ; question `january12Scripture` |
+| Vigile de l'Ascension | `Pasc5-3` | un nocturne de la férie, *Te Deum* (n. 237f), premier schéma à Laudes, oraison du dimanche. Vêpres de l'Ascension |
+| Féries après l'Ascension | `Pasc5-5` à `Pasc6-5` | psaumes et antiennes de la férie, le reste comme à l'Ascension, *Te Deum* (VAR n. 29). Dimanche : capitules, antiennes du *Benedíctus* et du *Magníficat* et oraison propres, le reste comme à l'Ascension (VAR n. 30). DO s'en écarte deux fois : verset du nocturne (5.3), verset de Laudes et de Vêpres (13) |
+| Vigile de la Pentecôte | `Pasc6-6r` | comme la veille ; oraison du dimanche après l'Ascension ; *Te Deum* (VAR n. 32) |
+| Autres vigiles | `Sancti/06-23`, `06-28r`, `08-09t`, `08-14` | un nocturne de la férie, trois leçons d'homélie avec les répons de la férie, sans *Te Deum* (n. 238b) ; second schéma à Laudes ; pas de preces (n. 260). Vêpres de la fête (n. 34), si elle a des Ires Vêpres |
+| Quatre-Temps, hors du temps pascal | `Pent17-…`, `Adv3-…`, `Quad1-…` (`hc` l. 1636-1656) | second schéma à Laudes ; preces à Laudes et à Vêpres le mercredi et le vendredi, à Laudes le samedi (n. 260) ; pas de *Te Deum*. Septembre, mercredi et vendredi : au *Magníficat*, l'antienne du *Benedíctus* (VAR n. 37) |
+| Litanies majeures | `Sancti/04-25` | psaume 69 et prières à la fin de Laudes ; autres jours : 8.3 |
+| Dédicaces | `11-09`, `11-18r` | comme une fête de leur classe (n. 168, 169), commun C8. Le 9 novembre, IIe classe : cinquième psaume des Vêpres, 147 ; petites heures de la férie |
+| 2 novembre | `Sancti/11-02` | 10.1, commun C9. Un **samedi**, l'office finit après None : Vêpres et Complies du dimanche (VAR n. 58 ; 3.2) |
+| 3 novembre, si le 2 est un dimanche | `Sancti/11-03sec` | comme le 2, aux huit heures [exécuté, 2025] |
+| Samedi de la Vierge | `Commune/C10…` | IVe classe seulement (n. 78) ; un nocturne de la férie, bénédictions propres (n. 209), leçon du mois, *Te Deum* (n. 237g) ; psaumes de la férie à toutes les heures (n. 169). Finit après None (n. 79). Règle `Oratio Dominica` ôtée (`hc` l. 1866-1870). Le 16 juillet (`07-16sab`) : antienne du *Benedíctus* et oraison de Notre-Dame du Mont-Carmel (VAR n. 50) ; mais, comme DO, bénédictions du jour de la semaine (5.4) |
+
+### 10.3 Preuve
+
+- Matines à Complies, chaque jour de 2020 à 2050 : 0 écart sous la politique de fidélité (`npm run liturgie:heures`).
+- **Hors de ces années**, où tombent les cas qu'elles n'ont pas : oracle calculé à part, le même jour, dossier hors Git.
+  - Une année est d'un type par la date de Pâques et le 29 février : 69 types de 1583 à 4099, dont 24 de 2020 à 2050. Une année
+    entière de chacun des 45 autres : 131 608 heures, 131 601 égales. Les sept autres sont des Vêpres d'avant le Carême
+    (13, 19 et 20 février 2004 et 2009, 25 février 2011) : l'antienne du *Magníficat* empêchée, question posée (6.1).
+  - 1 625 jours de plus, d'années diverses, choisis parce qu'une combinaison d'offices ou un texte y paraît que 2020-2050 n'a
+    pas : 13 000 heures, toutes égales.
+  - Ces 45 années ont : Pâques un 22 mars (1818, 2972) et un 25 avril bissextile (3784) ; l'Annonciation déplacée 19 fois,
+    S. Joseph 13 fois, parfois les deux (1799, 1940, 2062) ; le 24 décembre un dimanche 8 fois ; les défunts un samedi 7 fois,
+    le 3 novembre 6 fois ; à la place de la vigile de S. Jean, un dimanche, la Fête-Dieu (2011) ou le Sacré-Cœur (2017), et la
+    Fête-Dieu un 24 juin (3784) ; un 13 janvier dimanche 7 fois ; 26 années bissextiles.
+  - Une fois, à la main : aucune commande du dépôt ne le refait ; l'oracle d'une année se calcule par
+    `npm run liturgie:oracle -- --hours --from <année> --to <année> --output <dossier>`, puis se compare par
+    `npm run liturgie:heures -- --from <année> --to <année> --hours-oracle <dossier> --output <autre dossier>`.
+- Ces nombres disent que le moteur fait comme DO, jamais que DO a raison. Ce que ces jours prennent à un autre jour est
+  contrôlé à part, texte contre texte, d'après les *Variationes* (`special-days.test.ts`, seconde partie).
 
 ## 11. Mots de la [Rule]
 
@@ -1070,7 +1258,8 @@ se perd sans bruit. Type : `HourRuleSet`.
 | `scriptura1960` | Écriture courante et ses répons, malgré des leçons propres ; trois lectures à part | `sm` 869, 1353, 1954 |
 | `Responsory Feria` | répons de la férie | `sm` 1352 |
 | `Feria Te Deum`, `no Te Deum` | dit, ou omis ; « no Te Deum » l'emporte | `sm` 1515, 1521 |
-| `StJamesRule=`, `Initia cum Responsory` | reports de l'Écriture : **pas portés** (5.5) | `sm` 905, 1878 |
+| `StJamesRule=` | livres d'un apôtre, « Jas », « 1 Joannes », « Joannes\|Apo » : un dimanche, leur début ne se lit pas deux jours de suite ; à la fête de l'apôtre, l'Écriture du jour passe avant ses leçons (5.5) | `sm` 905-913, 1892-1942 |
+| `Initia cum Responsory` | report du début d'un livre, avec ses répons : **pas porté** (5.5) | `sm` 1878 |
 
 ### 11.2 Psaumes et antiennes
 
@@ -1090,7 +1279,7 @@ se perd sans bruit. Type : `HourRuleSet`.
 | Mot | Effet | Lignes |
 |---|---|---|
 | `Omit …`, `Omit ad Matutinum …` | saute les parties nommées, partout ou à Matines (Épiphanie). DO compare le premier mot du titre, sans la casse et par le début : « Conclusion » omet `#Conclusio` (`omitsSection`) | `sp` 89, 95 |
-| `Capitulum Versum 2` (seul, « ad Laudes tantum », « ad Laudes et Vesperas ») | verset à la place du capitule et de l'hymne | `sp` 62, 92 |
+| `Capitulum Versum 2` (seul, « ad Laudes tantum », « ad Laudes et Vesperas ») | verset à la place du capitule et de l'hymne (à Pâques, une antienne : 10.1) | `sp` 62, 92 |
 | `Special Conclusio` | `[Conclusio]`, plus d'antienne finale | `sp` 380 |
 | `Requiem gloria` | « Réquiem » au lieu de « Glória Patri » | `ho` 306, `hs` 92, 106, `sm` 1587 |
 | `Limit … Oratio` | oraison sans salut ni conclusion chantée ; à Prime, celle de l'office au lieu de celle du gabarit (n. 248). `sp` 260 (Prime et Complies) et `or` 229 (grégorien) le cherchent avec sa casse, `or` 159 sans ; une autre casse se signale comme ligne inconnue | `sp` 260, `or` 159, 229 |
@@ -1125,7 +1314,7 @@ Liste entière, égale à celle du code (`RULE_WORDS`, champ `use`), relevée su
 |---|---|
 | nom du commun, pris dans [Rank] (`readCommuneReference`) ; deux effets gardés (11.3 : `ex C9`, `C4…` et `C5…`) | `ex …`, `vide …`, avec `;mtv` ou `;-1` ; `m.t.v.` |
 | lu par l'occurrence et la concurrence | `Festum Domini`, `Tempora none`, `No prima vespera`, `No secunda vespera` |
-| lu par DO, **pas porté**, en attente du propriétaire (5.5) | `StJamesRule=`, `Initia cum Responsory` |
+| lu par DO, **pas porté** : aucun report ne le demande en 1960 (5.5) | `Initia cum Responsory` |
 | autres versions, ou sans effet en 1960 | `1 nocturn`, `1 et 2 lectiones`, `3 lectiones`, `Matins simplex`, `Contract8`, `no93`, `no suffragium`, `Feria` |
 | messe seule | `Gloria`, `no Gloria`, `Credo`, `CredoDA`, `no Credo`, `Prefatio=`, `Suffr=`, `Suffragium=`, `Comkey=`, `Sequentia`, `Evangelium non appropriatum` |
 | lu par aucun code de DO | `Quarum festum` (6 mars : la forme féminine de la bénédiction vient du titre et du commun, `sm` 480-499), `Una Antiphona`, `Versum Feria`, `Special Benedictio`, `Symbolum Athanasium`, `Ipsa Virgo Virginum`, `BMV`, `proper`, `proprium`, `Duplex`, `Domini`, `Commemoratio3`, `Responsory9`, `Divinum auxilium` |
@@ -1153,7 +1342,7 @@ moteur non ; aucun office du jour ne les porte :
 | Section | Où | Effet |
 |---|---|---|
 | `[Special <Heure>]` | Petit Office, triduum, 2 et 3 novembre, Pâques (jamais atteinte) | l'heure écrite en entier : ni gabarit, ni omission, ni litanie |
-| `[Prelude <Heure>]` | `Quad6-4`, `Quad6-5`, `Pasc0-0` | texte avant l'heure |
+| `[Prelude <Heure>]` | `Quad6-4r`, `Quad6-5r`, `Pasc0-0` | rubrique avant l'heure, notée par la règle `specialday.prelude` |
 | `[Conclusio]` | C9, 2 et 3 novembre | fin propre |
 | `[Oratio Matutinum]` | triduum, 2 et 3 novembre | oraison de Matines (5.7) |
 | `[Versum Prima]` | cinq offices (section 9) | verset du répons bref de Prime, avant toute règle |
@@ -1186,8 +1375,12 @@ martyrologe), elles se disent : chaque morceau a `parentheses: 'said'` (`createS
 rubriques s'écrivent « /:…:/ », seule forme que DO met en petit (`ho` l. 190). Ailleurs, « (…) » reste une rubrique : prières
 communes, lignes du gabarit, textes que l'assembleur lit seul (leçon de Complies, heure écrite en entier). La comparaison
 avec DO ne voit pas ce champ : 0 écart n'y prouve rien. Gardé par les tests `providers.test.ts` et, sur la base, par
-`compute-hour.test.ts`. Relevé sur la base, 2020-2050, de Laudes à Complies, hors des psaumes (numéros de verset, « (20) ») :
+`compute-hour.test.ts`. Relevé sur la base, 2020-2050, hors des psaumes (numéros de verset, « (20) ») :
 
+- à Matines, 1 942 parenthèses en 31 ans, dans 1 584 leçons, soit 67 incises distinctes (« (sicut scriptum est : …) »), toutes
+  dites, aucune hors d'une leçon ; les seules
+  rubriques sont celles de l'invitatoire et du *Te Deum*, « /:(…):/ ». Un doute, au propriétaire : le 15 septembre, les lettres
+  hébraïques des Lamentations y sont écrites, « (Beth) » (ADR 0010, section 10, point 30) ;
 - à Laudes et à Vêpres, aucune parenthèse ;
 - à Prime, celles du martyrologe, dites ;
 - à Sexte, le capitule de l'Ascension et des féries qui le reprennent, « quam audístis (inquit) per os meum », 125 fois :
@@ -1200,7 +1393,7 @@ calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien so
 l'assembleur lit seul.
 
 **Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé alors ;
-sept heures entières, office du moteur, 2020-2050 : 8.4) :
+les huit heures entières, office du moteur, 2020-2050 : 8.4) :
 
 - ordre et étiquettes : 20 456 heures sur 20 456 ;
 - lignes fixes, omissions, conclusions : aucun écart. Une section vide des deux côtés se compte à part. Les parties
@@ -1228,38 +1421,52 @@ Aucune rubrique du Petit Office dans les copies du Code ni des *Variationes* : t
 
 ## 13. Questions ouvertes
 
-Aucune n'est tranchée. Tant que le propriétaire n'a pas répondu, le moteur suit le Code là où il est explicite, DO
-ailleurs.
+Aucune n'est tranchée. Tant que le propriétaire n'a pas répondu :
+
+- **une question du registre** suit le réglage de son entrée, écrit là-bas : tantôt le Code, tantôt DO ;
+- **une question sans entrée** suit DO sous toute politique, **même là où le Code est explicite contre lui** : points 24 à 28,
+  31 à 34 de l'ADR 0010 (section 10). L'explication le dit au lecteur : ces usages ont leur règle, « propre à Divinum
+  Officium » (tableau des règles `isDoOnly` : [fidelite.md](fidelite.md)). N'en ont pas, l'explication n'en dit donc rien :
+  l'annonce de la Sainte Famille et celle des litanies majeures au martyrologe (24), « Dómine, exáudi » d'un prêtre aux
+  litanies (31), le verset des deux mémoires du dimanche après l'Ascension (32).
 
 **Au registre** (22 entrées de la phase 5 ; détail et recommandation dans
 [decisions-rubriques.md](decisions-rubriques.md), « Office (phase 5) »). Treize ont leur point de décision depuis le lot
-L7 : tableau du 3.6. Sept sont à valider, six sont des questions. Les neuf autres, ajoutées au lot L1, sont des questions :
+L7 : tableau du 3.6. Sept sont à valider, six sont des questions. Les neuf autres, ajoutées au lot L1, sont des questions que
+consultent les textes d'une heure ; DO est suivi. Jours de 2020-2050 : ceux où la question se pose, puis ceux où les options
+divergent, sous la politique de fidélité :
 
-| Entrée | En une ligne | Lot |
-|---|---|---|
-| `january12Scripture` | leçons du 12 janvier avant un dimanche 13 | L13 |
-| `saintJamesEpistleBeginning` | début de l'épître de S. Jacques, 2 mai 2021 | L13 |
-| `conversionOfSaintPaulLesson` | IIIe leçon du 25 janvier | L13 |
-| `singleNocturnSundayVersicle` | verset du nocturne unique du dimanche | L12 |
-| `fridayBeforePentecostMagnificat` | antienne des vendredis entre l'Ascension et la Pentecôte | L10 |
-| `easterOctaveNuncDimittis` | antienne de Complies dans l'octave de Pâques | L9 |
-| `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême | L16 |
-| `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | L16 |
-| `aprilRogationLitanies` | litanies des Rogations en avril | L8 (le jour) ; L11 (le texte) |
+| Entrée | En une ligne | Jours | Où |
+|---|---|---|---|
+| `january12Scripture` | leçons du 12 janvier avant un dimanche 13 | 4 ; 4 (aucun sous le réglage courant de `saturdayJanuary12Office`) | `matins/first-nocturn.ts` |
+| `saintJamesEpistleBeginning` | début de l'épître de S. Jacques | 1 ; 1 (2 mai 2021) | `matins/first-nocturn.ts` |
+| `conversionOfSaintPaulLesson` | IIIe leçon du 25 janvier | 27 ; 27 | `matins/lesson-text.ts` |
+| `singleNocturnSundayVersicle` | verset du nocturne unique du dimanche | 1 167 ; 865 | `matins/nocturns.ts` |
+| `fridayBeforePentecostMagnificat` | antienne des vendredis entre l'Ascension et la Pentecôte | 22 ; 22 | `gospel-canticle.ts` |
+| `easterOctaveNuncDimittis` | antienne de Complies dans l'octave de Pâques | 186 ; 186 | `compline-texts.ts` |
+| `aprilRogationLitanies` | litanies des Rogations en avril | 2 ; 2 (30 avril 2035 et 2046) | `litany-days.ts` |
+| `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême | — | lot L16 |
+| `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | — | lot L16 |
 
-Points de décision écrits : `aprilRogationLitanies` (`litany-days.ts`), `easterOctaveNuncDimittis`
-(`compline-texts.ts`) et `fridayBeforePentecostMagnificat` (`gospel-canticle.ts`). Leur impact n'est pas mesuré : la
-comparaison des heures n'essaie pas une option (`DECISION_POINTS_NOT_MEASURED`).
+Jours et exemples gardés par `liturgy-cli/test-content/hour-decision-days.test.ts`. Impact de chaque option, clé par clé : au
+registre, tableau d'impact, lignes `hours.…`, mesurées par un script jetable, car la comparaison des heures n'essaie pas une
+option.
 
 **Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,
 bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et des versets, prêtre ou
 diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies.
 Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
 
-**Relevées par les lots L2 à L6, L11 et L14**, sans entrée encore (ADR 0010, section 10, points 17, 18, 20 à 22, 24 et 25) :
+**Relevées par les lots L2 à L6 et L11 à L15, et par la relecture des huit heures**, sans entrée encore (ADR 0010, section 10,
+points 17, 18, 20 à 22, 24 à 35). Une entrée `pending` pour chacune demanderait ses options dans le code, ses jours, un exemple par
+option et une section du dossier : à faire quand le propriétaire en choisira une autre que DO.
 examen ou « Pater » ; mémoire du dimanche le 29 juin ; reprise de l'antienne (4.4) ; répons au temps de la Passion (5.6) ;
 trois usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* de 1960 (section 9) ; deux conclusions de suite
-à la mémoire de la Chaire de S. Pierre (8.3). Et, notée en 8.3 seulement : « Dómine, exáudi » d'un prêtre aux litanies.
+à la mémoire de la Chaire de S. Pierre (8.3) ; à Matines, verset du nocturne après l'Ascension et du 2 au 12 janvier (5.3),
+leçons du 11 mai (5.5), trois usages de DO sans numéro (5.3 à 5.5), lettres hébraïques du 15 septembre (11.7) ; « Dómine,
+exáudi » d'un prêtre aux litanies (8.3) ; versets de Laudes et de Vêpres le dimanche après l'Ascension, que DO échange (VAR
+n. 30a) ; bénédictions de Matines du samedi 16 juillet et du lundi des Rogations (5.4) ; nom de S. Jeanne de Chantal à
+l'invitatoire (6.1).
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 
@@ -1278,3 +1485,32 @@ trois usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* d
   correction du lot L1 : `hc` l. 303-360, 895-912, 1850-1990, 2404-2459 ; `ho` l. 479-510, 739-743 ; `sp` l. 343-377,
   440-519, 544-660 ; `ps` l. 92-137, 225-262, 395-412, 495-500, 575-590 ; `sm` l. 236-465, 700-716, 1062-1080,
   1396-1398, 1580-1649 ; `pp` l. 60-140 ; `hy` l. 20-60, 124-170. Les autres sont à relire avant chaque port.
+
+### 14.1 Voir une heure, et la mesurer (lot L17)
+
+`liturgy-cli hour <date> <heure>` montre une heure telle que `computeHour` la rend : office, côté, office concurrent,
+semaine, couleur, mémoires, puis chaque partie avec ses sources et ses textes ; règles suivies avec `--explain`, blocs des
+décisions encore ouvertes. **Elle ne sait pas quelles heures sont entières : elle le lit.** Une partie pas encore composée
+(`HourPart.isAssembled`) ou un texte absent de la base donnent « HEURE INCOMPLÈTE » en tête, et une ligne à leur place.
+Options et preuves : `packages/liturgy-cli/README.md`.
+
+Le soir, l'office concurrent est dit « en mémoire à Vêpres » ou « sans mémoire à Vêpres », selon ce que disent vraiment les
+Vêpres (24 juin 2038 : sans, 3.5). La semaine du mois du soir est celle du réglage de `eveningMonthWeek` : par défaut, celle
+de DO ; les 322 soirs où elle n'est pas celle de l'office dit, un bloc « Décision en attente » le dit.
+
+Relevé le 25 décembre 2026 sur les 2 920 heures de 2026, réglages par défaut : les huit heures sont entières chaque jour,
+sans aucun texte absent de la base. Sur 2020-2050, les 90 584 heures n'en ont aucun non plus, sous la politique de fidélité comme
+sous les réglages courants [script jetable, 25 décembre 2026]. Qu'un texte manquant se voie : une sonde a caché tour à tour chaque
+section lue par les huit heures de 33 jours. Une perte reste sans trace là où DO a un autre texte à dire (10.1, « Exceptions »).
+
+**Durée** (`npm run liturgie:mesurer -- --hours`), les huit heures d'un jour, toutes entières, textes relus chaque jour,
+2026, Intel Core i5-12400, Node 22.14.0. **À refaire au repos** : processeur à 100 %, dont environ 92 % pris par d'autres
+programmes.
+
+| Millisecondes par jour | Médiane | 95ᵉ centile | Maximum |
+|---|---|---|---|
+| Node | 12,9 | 47,2 | 83,6 |
+| `node --jitless` | 33,8 | 79,0 | 176,5 |
+
+L'objectif de la spécification est de moins de 50 ms par jour **sur un téléphone**. La médiane est en dessous
+sous les deux modes, le 95ᵉ centile sous Node seulement ; la charge du poste compte dans ces nombres : rien n'est conclu. Sur un téléphone : **pas testé**.

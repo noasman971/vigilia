@@ -145,6 +145,16 @@ describe('buildHourScript : prélude', () => {
     expect(script.sections[0]?.parts[0]?.key).toBe('prelude');
     expect(labelsOf(build({ sections }))[0]).toBe('Incipit');
   });
+
+  it('noté dans l’explication, là où il se dit seulement', () => {
+    const listRules = (hour: 'lauds' | 'vespers') => {
+      const context = createTestHourContext({ office: { hour }, sections });
+      buildHourScript(context, createTestProviders().providers);
+      return rulesOf(context);
+    };
+    expect(listRules('vespers')).toEqual(['specialday.prelude']);
+    expect(listRules('lauds')).toEqual([]);
+  });
 });
 
 describe('buildHourScript : « Omit »', () => {
@@ -211,6 +221,19 @@ describe('buildHourScript : verset à la place du capitule', () => {
     const script = build({ rule: ['Capitulum Versum 2'], sections });
     expect(textOf(script, replaced)).toBe('V. Versus fictus.\nR. Responsum fictum.\n');
     expect(omissionsOf(script)).toEqual(['chapter replaced 240', 'hymn replaced 185']);
+  });
+
+  it.each([
+    ['V. Versus fictus.\nR. Responsum fictum.', 'un verset'],
+    ['Ant. Antiphona ficta.', 'une antienne'],
+  ])('l’explication dit ce que c’est : %j, %s', (text, said) => {
+    // Pâques et son octave : DO garde l'étiquette « Versus », et la section donne une antienne.
+    const context = createTestHourContext({ rule: ['Capitulum Versum 2'], sections: { 'Versum 2': text } });
+    buildHourScript(context, createTestProviders().providers);
+    const steps = listRecordedSteps(context.reader.decisions.recorder);
+    expect(steps.map(({ ruleId, parameters }) => [ruleId, parameters])).toEqual([
+      ['hour.versicle-instead-of-chapter', { said }],
+    ]);
   });
 
   it('passe avant « Omit », qui nomme aussi le capitule', () => {

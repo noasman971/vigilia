@@ -26,5 +26,6 @@ describe('numéros du Code', () => {
   test('répons bref : d’où il vient (n. 244), pas comment il se dit (n. 245)', () => {
     expect(readNumbers('minorhour.season-responsory')).toEqual(['244']);
     expect(readNumbers('minorhour.proper-responsory')).toEqual(['244']);
+    expect(readNumbers('minorhour.proper-responsory-and-versicle')).toEqual(['244']);
   });
 });

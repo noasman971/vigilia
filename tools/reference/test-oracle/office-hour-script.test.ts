@@ -127,7 +127,7 @@ describe('ordre, étiquettes et lignes fixes', () => {
   });
 
   test('une fois développée, elle se lit comme DO l’affiche', () => {
-    // Matines : les leçons (« &lectio(1) ») viennent avec les lots L12 et L13.
+    // Matines : leurs leçons ne sont pas dans les lignes de l'oracle (« &lectio(1) ») ; `office-matins.test.ts` les juge.
     const hours = [...wholeDays, ...litanyDays].filter(({ hour }) => hour !== 'Matutinum');
     for (const hour of hours) {
       const providers = createOracleProviders(hour);

@@ -53,23 +53,28 @@ export const DECISION_POINTS_OF_THE_HOURS: readonly RubricDecisionId[] = [
   'eveningMonthWeek',
   // Psaumes et prières : `src/office/prayers/holy-week-alleluia.ts` (lots L5 et L7).
   'holyWeekAntiphonAlleluia',
+  // Textes d'une heure, mesurés à la réunion des huit heures. Écriture du 12 janvier, début de l'épître de S. Jacques :
+  // `office/matins/first-nocturn.ts` ; leçon du 25 janvier : `office/matins/lesson-text.ts` (lot L13).
+  'january12Scripture',
+  'saintJamesEpistleBeginning',
+  'conversionOfSaintPaulLesson',
+  // Verset du dimanche à un nocturne : `office/matins/nocturns.ts` (lot L12).
+  'singleNocturnSundayVersicle',
+  // Antienne du Magníficat : `office/lauds-vespers/gospel-canticle.ts` (lot L10).
+  'fridayBeforePentecostMagnificat',
+  // Antiennes du Nunc dimíttis : `office/compline/compline-texts.ts` (lot L9).
+  'easterOctaveNuncDimittis',
+  // Litanies à la fin de Laudes : `office/litany-days.ts` (lot L8).
+  'aprilRogationLitanies',
 ];
 
 /**
- * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré. La comparaison du
- * calendrier et de la messe (`liturgie:comparer`) ne compose aucune heure ; celle des heures (`--hours`) voit leurs textes
- * sous les réglages courants, mais n'essaie pas une option (`--decision`). Une entrée passe dans
- * `DECISION_POINTS_OF_THE_HOURS` avec sa ligne d'impact et ses jours de désaccord au registre, jamais avant : les
- * méta-tests du registre et du dossier les exigent.
+ * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré : aucune depuis la réunion
+ * des huit heures. La comparaison des heures (`--hours`) n'essaie pas une option (`--decision`) : un lot qui écrit un point
+ * le met ici. L'entrée passe dans `DECISION_POINTS_OF_THE_HOURS` avec sa ligne d'impact et ses jours de désaccord au
+ * registre, jamais avant : les méta-tests du registre et du dossier les exigent.
  */
-export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
-  // Litanies à la fin de Laudes : `office/litany-days.ts` (lot L8).
-  'aprilRogationLitanies',
-  // Antiennes du Nunc dimíttis : `office/compline/compline-texts.ts` (lot L9).
-  'easterOctaveNuncDimittis',
-  // Antienne du Magníficat : `office/lauds-vespers/gospel-canticle.ts` (lot L10).
-  'fridayBeforePentecostMagnificat',
-];
+export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
 

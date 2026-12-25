@@ -28,7 +28,7 @@ export const HOUR_STRUCTURE_RULES = {
     decisionIds: [],
   },
   'hour.versicle-instead-of-chapter': {
-    summary: 'Ni capitule, ni hymne, ni répons bref : un verset en tient lieu.',
+    summary: 'Ni capitule, ni hymne, ni répons bref : {said} en tient lieu.',
     citations: cr('185', '205', '240', '243'),
     doSource: [lines('sp', 'l. 58-82')],
     isDoOnly: false,

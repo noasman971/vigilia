@@ -19,6 +19,7 @@ import {
   type HourListPart,
   type HourTextPart,
   type OracleHour,
+  type OracleHourContent,
   type OracleHourName,
 } from './hours-line.ts';
 import { mapDivinumOfficiumColor, normalizeFileName, normalizeLiturgyText } from './normalize-liturgy.ts';
@@ -48,12 +49,14 @@ const LAUDS_AND_VESPERS = ['lauds', 'vespers'] as const;
 const EVENING_HOURS = ['vespers', 'compline'] as const;
 
 /**
- * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête d'un appel de psaume ôtées. Le tableau du
- * psautier en a (« 26(1-6), 26(7-14), 27 »), et DO les garde : « &psalm(- 26,7,14) », « &psalm( 27) ». Le psaume est le
- * même.
+ * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête et en fin d'un appel de psaume ôtées. Le tableau
+ * du psautier en a (« 26(1-6), 26(7-14), 27 » ; « 9(2-11 ) » à Matines), et DO les garde : « &psalm(- 26,7,14) »,
+ * « &psalm( 27) », « &psalm(9,2,11 ) ». Le psaume est le même.
  */
 function normalizeScriptLines(text: string): string {
-  return normalizeLiturgyText(text).replace(/^&psalm\((-?) +/gmu, '&psalm($1');
+  return normalizeLiturgyText(text)
+    .replace(/^&psalm\((-?) +/gmu, '&psalm($1')
+    .replace(/^(&psalm\([^)\n]*?) +\)$/gmu, '$1)');
 }
 
 /**
@@ -88,30 +91,33 @@ function defineList(part: HourListPart, hours: readonly HourId[]): HourKeyDefini
   return { key: part, source: 'content', hours, parts: [part], read };
 }
 
-/** Clés de Matines tirées des leçons ; une leçon ou un répons absents valent la chaîne vide. */
-function defineLessons(
-  key: string,
-  read: (lesson: OracleHour['content']['lessons'][number]) => string | null,
-): HourKeyDefinition {
+/**
+ * Nocturnes et leçons de Matines sous leurs clés, dans la forme comparée : la même lecture pour l'oracle et pour le
+ * moteur. Un nocturne : ses antiennes et ses psaumes, puis son verset. Une leçon ou un répons absents valent la chaîne
+ * vide.
+ * @param content Parties de Matines, avant l'affichage.
+ */
+export function readMatinsLists({
+  nocturns,
+  lessons,
+}: Pick<OracleHourContent, 'nocturns' | 'lessons'>): Readonly<
+  Record<'nocturns' | 'lessons' | 'responsories' | 'teDeum', ComparableValue>
+> {
+  const normalize = (text: string | null) => normalizeHourText(text) ?? '';
   return {
-    key,
-    source: 'content',
-    hours: ['matins'],
-    parts: ['lessons'],
-    read: (hour) => hour.content.lessons.map((lesson) => normalizeHourText(read(lesson)) ?? ''),
+    nocturns: nocturns.flatMap(({ psalmody, versicle }) => [normalize(psalmody), normalize(versicle)]),
+    lessons: lessons.map(({ lesson }) => normalize(lesson)),
+    responsories: lessons.map(({ responsory }) => normalize(responsory)),
+    teDeum: lessons.length === 0 ? null : lessons.some(({ hasTeDeum }) => hasTeDeum),
   };
 }
 
-function readTeDeum({ content }: OracleHour): ComparableValue {
-  return content.lessons.length === 0 ? null : content.lessons.some((lesson) => lesson.hasTeDeum);
-}
-
-/** Antiennes et psaumes, puis verset, nocturne après nocturne. */
-function readNocturns({ content }: OracleHour): ComparableValue {
-  return content.nocturns.flatMap(({ psalmody, versicle }) => [
-    normalizeHourText(psalmody) ?? '',
-    normalizeHourText(versicle) ?? '',
-  ]);
+function defineMatinsList(
+  key: keyof ReturnType<typeof readMatinsLists>,
+  part: 'nocturns' | 'lessons',
+): HourKeyDefinition {
+  const read = ({ content }: OracleHour): ComparableValue => readMatinsLists(content)[key];
+  return { key, source: 'content', hours: ['matins'], parts: [part], read };
 }
 
 /** Identifiants des mémoires dites, dans l'ordre : les mêmes que `horas.laudesCommemorations`. */
@@ -150,12 +156,12 @@ export const HOUR_KEY_DEFINITIONS: readonly HourKeyDefinition[] = [
   defineText('prelude', ['matins', 'lauds', 'vespers']),
   defineText('invitatory', ['matins']),
   defineText('hymn', HOUR_IDS),
-  { key: 'nocturns', source: 'content', hours: ['matins'], parts: ['nocturns'], read: readNocturns },
+  defineMatinsList('nocturns', 'nocturns'),
   defineList('absolutions', ['matins']),
   defineList('benedictions', ['matins']),
-  defineLessons('lessons', ({ lesson }) => lesson),
-  defineLessons('responsories', ({ responsory }) => responsory),
-  { key: 'teDeum', source: 'content', hours: ['matins'], parts: ['lessons'], read: readTeDeum },
+  defineMatinsList('lessons', 'lessons'),
+  defineMatinsList('responsories', 'lessons'),
+  defineMatinsList('teDeum', 'lessons'),
   defineText(
     'psalmody',
     HOUR_IDS.filter((hour) => hour !== 'matins'),

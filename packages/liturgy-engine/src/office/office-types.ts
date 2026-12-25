@@ -305,6 +305,12 @@ export type MatinsRule = {
   readonly usesOccurringScripture: boolean;
   readonly lessonsFromCommune: readonly NocturnLessonsSource[];
   /**
+   * « StJamesRule=Jas » : livres d'un apôtre, tels que la règle les écrit ; vide : aucun. À la fête de l'apôtre, l'Écriture
+   * du jour se lit si elle est d'un de ces livres. Un dimanche, DO saute le début du premier s'il est au fichier de la
+   * veille (`sm` l. 905-913, 1892-1942 ; `docs/office.md`, 5.5).
+   */
+  readonly apostleBooks: readonly string[];
+  /**
    * « Special Lectio 3 » : leçon du mois, à la place de la leçon de ce numéro (samedi de la Vierge) ; `null` :
    * aucune. DO ne lit ce mot que dans la règle du commun (`HourRules.commune` ; `sm` l. 1078).
    */
@@ -469,10 +475,11 @@ export type PsalmAssignment = {
   readonly psalmSources: readonly HourTextSource[];
 };
 
-/** Un nocturne de Matines : ses psaumes, puis son verset. */
+/** Un nocturne de Matines : ses psaumes, puis son verset (« V. … », « R. … »). */
 export type NocturnPsalmody = {
   readonly nocturn: 1 | 2 | 3;
   readonly assignments: readonly PsalmAssignment[];
+  readonly versicle: { readonly text: string; readonly sources: readonly HourTextSource[] } | HourAbsence;
 };
 
 /**
@@ -592,13 +599,14 @@ export type HourPart = {
    * premier.
    */
   readonly title: string | null;
-  /** Vide si la partie est omise, ou pas assemblée. */
+  /** Vide si la partie est omise, ou si aucun fournisseur ne la compose. */
   readonly blocks: readonly HourBlock[];
   /** Partie entière omise, ou `null` si elle est dite. */
   readonly omission: HourOmission | null;
   /**
-   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14). Ni un texte, ni une omission, ni une
-   * lacune de la base : l'app dit qu'elle manque. À ôter quand toute heure est assemblée.
+   * Faux : aucun fournisseur ne compose cette partie, ou un de ses morceaux (`HourScriptCall` : une leçon de Matines). Ni
+   * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout dans l'office du jour
+   * depuis la réunion des huit heures ; à ôter quand le Petit Office le sera aussi (L16).
    */
   readonly isAssembled: boolean;
 };

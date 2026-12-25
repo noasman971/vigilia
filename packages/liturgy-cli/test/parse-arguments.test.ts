@@ -1,6 +1,6 @@
-// Lecture des arguments (lot P16 ; syntaxe de l'ADR 0008, section 9).
+// Lecture des arguments (lot P16 ; syntaxe de l'ADR 0008, section 9 ; `hour` : ADR 0010, lot L17).
 import { describe, expect, test } from 'vitest';
-import { formatCivilDate } from '@vigilia/liturgy-engine';
+import { formatCivilDate, OFFICE_HOURS } from '@vigilia/liturgy-engine';
 import { parseCommandLine, type ParsedCommand } from '../src/index.ts';
 
 /** Commande lue, ou échec du test. */
@@ -54,6 +54,48 @@ describe('parseCommandLine', () => {
       explain: false,
     });
     expect(parse('mass', '2026-12-25')).toMatchObject({ massNumber: null, structure: false });
+  });
+
+  test('hour : date puis heure, valeurs par défaut ; récitant ni prêtre ni diacre', () => {
+    const command = parse('hour', '2026-10-07', 'compline');
+    if (command.name !== 'hour') throw new Error('hour attendu');
+    const { date, ...others } = command;
+    expect(formatCivilDate(date)).toBe('2026-10-07');
+    expect(others).toEqual({
+      name: 'hour',
+      hour: 'compline',
+      explain: false,
+      json: false,
+      structure: false,
+      isPriest: false,
+      databasePath: null,
+      settings: { policy: 'current', overrides: {} },
+    });
+  });
+
+  test('hour : mêmes options que day et mass, --structure et --priest', () => {
+    const shared = ['--explain', '--json', '--db=x.sqlite', '--rubric', 'roseVestments=do'];
+    const options = [...shared, '--policy', 'written-rubrics'];
+    const read = {
+      explain: true,
+      json: true,
+      databasePath: 'x.sqlite',
+      settings: { policy: 'written-rubrics', overrides: { roseVestments: 'do' } },
+    };
+    const command = parse('hour', '--structure', '2026-10-07', '--priest', 'lauds', ...options);
+    expect(command).toMatchObject({ ...read, name: 'hour', hour: 'lauds', structure: true, isPriest: true });
+    for (const name of ['day', 'mass']) expect(parse(name, '2026-10-07', ...options)).toMatchObject(read);
+  });
+
+  test('hour : chaque nom du moteur, et lui seul', () => {
+    for (const hour of OFFICE_HOURS) expect(parse('hour', '2026-10-07', hour)).toMatchObject({ hour });
+    const names = OFFICE_HOURS.join(', ');
+    for (const hour of ['Compline', 'complies', 'terce,sext', 'toString']) {
+      expect(parseCommandLine(['hour', '2026-10-07', hour])).toEqual({
+        ok: false,
+        problems: [`Heure inconnue : « ${hour} » (heures : ${names}).`],
+      });
+    }
   });
 
   test('aide', () => {

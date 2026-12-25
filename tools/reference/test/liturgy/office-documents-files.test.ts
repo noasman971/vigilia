@@ -2,7 +2,7 @@
 // une phrase d'avant). Ces contrôles lisent le texte des fichiers, sans rien calculer :
 // - docs/office.md : les lots faits sont ceux de l'ADR 0010 (5.1), et aucun n'y est annoncé pour plus tard ;
 // - docs/fidelite.md : nombre de soirs particuliers de `hour-office.test.ts` (liturgy-cli) ;
-// - cinq documents disent les sept heures égales à DO : sous quelle politique, et ce que les réglages courants changent ;
+// - cinq documents disent les huit heures égales à DO : sous quelle politique, et ce que les réglages courants changent ;
 // - ADR 0010, section 7 : heures où les clés `script`, `text` et `preces` sont actives.
 // Chaque phrase périmée a ici sa copie, qui doit être refusée.
 import { readFileSync } from 'node:fs';
@@ -137,7 +137,7 @@ describe('docs/fidelite.md : soirs particuliers de hour-office.test.ts', () => {
   });
 });
 
-describe('sept heures égales à DO : sous la politique de fidélité, pas sous les réglages courants', () => {
+describe('huit heures égales à DO : sous la politique de fidélité, pas sous les réglages courants', () => {
   // Le nombre vient de `compute-hour.test.ts` (liturgy-cli, avec la base), qui recalcule ces heures.
   const HOURS = readRepositoryFile('packages', 'liturgy-cli', 'test-content', 'compute-hour.test.ts');
   const count = readGroup(HOURS, /const HOURS_CHANGED_BY_SETTINGS = (\d+);/u);
@@ -149,12 +149,12 @@ describe('sept heures égales à DO : sous la politique de fidélité, pas sous 
     ['CLAUDE.md', readRepositoryFile('CLAUDE.md')],
   ];
 
-  /** Paragraphe, ou point d'une liste, qui dit les sept heures égales ; le reste du document n'y change rien. */
+  /** Paragraphe, ou point d'une liste, qui dit les huit heures égales ; le reste du document n'y change rien. */
   function listClaims(text: string): readonly string[] {
     return text
       .split(/\n{2,}|\n(?=- )/u)
       .map((block) => block.replace(/\s+/gu, ' '))
-      .filter((block) => /sept heures .* ég(?:ales|aux) à (?:DO|Divinum Officium)/iu.test(block));
+      .filter((block) => /huit heures .* ég(?:ales|aux) à (?:DO|Divinum Officium)/iu.test(block));
   }
 
   /** Vrai si le passage dit la politique, et combien d'heures changent sous les réglages courants. */

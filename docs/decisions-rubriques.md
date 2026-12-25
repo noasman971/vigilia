@@ -166,7 +166,7 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la comparaison la dit « non mesurée »
   (27 des 43 au lot P08 ; les 16 autres, confirmations et entrées à une option, n'apparaissent pas au
   rapport). Le même fichier nomme les points écrits hors de la phase 2 : l'ordinaire de la messe
-  (`DECISION_POINTS_OUTSIDE_PHASE_2`) et les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, lot L7).
+  (`DECISION_POINTS_OUTSIDE_PHASE_2`) et les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, vingt entrées).
 - Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
@@ -221,6 +221,10 @@ commémoraisons) ne figent ni l'état ni le réglage courant d'une entrée : rie
    Reporter au dossier (ligne des écarts attribués et colonne « Écarts ») chaque nombre qui bouge,
    **pour toute entrée** : un écart compte pour chacune de celles qui divergent ce jour-là.
 8. `npm test`, puis `npm run test:contenu`.
+9. Si l'option change et qu'une heure de l'office la consulte : le nombre d'heures que les réglages courants éloignent de
+   DO (25 le 25 décembre 2026) a pu changer. `compute-hour.test.ts` (`packages/liturgy-cli/test-content/`) le mesure sur des
+   options écrites dans le test : il n'échoue pas. Y mettre la nouvelle option, puis reporter le nombre
+   (`HOURS_CHANGED_BY_SETTINGS`) ; `npm test` nomme alors chaque document à changer.
 
 Essayé au second tour de la relecture de P15 (22 décembre 2026), sans rien garder : une lecture validée,
 option inchangée (`massPrecedenceRanks` : aucun nombre de la comparaison ne bouge) ; une question
@@ -261,8 +265,8 @@ nouveau le 23 décembre 2026, les clés `horas.rank`, `horas.title`, `missa.rank
 `missa.propers.Prelude` et `missa.propers.PostMissam` étant actives (trois lignes ont changé), par
 `npm run liturgie:comparer -- --decision <id>=<option>` : réglages courants, cette option imposée,
 face au réglage courant. Une ligne par option autre que le réglage courant, pour chaque entrée à
-point de décision et à deux options ou plus (44 entrées, 45 options : `lowMassIncensation` ajoutée avec
-l’ordinaire de la messe, neuf entrées des heures au lot L7). Refait le même jour quand les clés `missa.ordinary.*` sont devenues actives :
+point de décision et à deux options ou plus (51 entrées, 52 options : `lowMassIncensation` ajoutée avec
+l’ordinaire de la messe, neuf entrées des heures au lot L7, sept à la réunion des huit heures). Refait le même jour quand les clés `missa.ordinary.*` sont devenues actives :
 19 lignes changent, par ces trois clés seulement, aucun nombre de jours ; calcul par un script jetable qui
 retrouve les nombres précédents, et à l’octet le rapport de la commande pour `lowMassIncensation` et
 `palmSundayLastGospel`. « Unités » : jour × lieu × clé comparée (une messe compte une fois par messe du jour) ; « Clés » : unités par clé. Rapports,
@@ -271,10 +275,10 @@ hors Git : `.cache/reference/liturgy/impact/impact-<id>-<option>.json`. Détail,
 
 Politique `written-rubrics` : 0 jour changé face à `current` (elles se confondent tant
 qu’aucune entrée n’est décidée : les lectures écrites sont déjà les réglages courants, `do` ailleurs).
-13 des 45 options ne changent aucun jour de 2020-2050 : six ne sont jamais en cause
+14 des 52 options ne changent aucun jour de 2020-2050 : sept ne sont jamais en cause
 (`ascensionVigilMassRank`, `coronationOnMissionSunday`, `secondClassFeastBeforeFirstClass`,
 `holyWeekAntiphonAlleluia`, latentes ; `commemorationCountLowerClasses`,
-`lordsFeastsList`, jamais consultées), trois ont des options aux mêmes issues les jours consultés
+`lordsFeastsList`, jamais consultées ; `january12Scripture`, tant que ces samedis sont à la Vierge), trois ont des options aux mêmes issues les jours consultés
 (`seasonCommemoration`, `commemorationOrder`, `massCommemorationLimitChoice`), quatre changent
 ce que la comparaison ne voit pas (règle citée : `sacredHeartColor`, `dedicationFeasts`,
 `trinityAndCorpusChristiColor` ; messe montrée d’abord : `massNumbersShown`) ; remarque de chaque
@@ -288,13 +292,14 @@ quatre paires d’entrées partagent des écarts le même jour (`adventPreface` 
 `triduumOfficeColor`, `prefaceFromCommemoration` et `rogationsGreaterLitanies` ; vérifié sur
 `differences.json`, relecture de P15).
 
-Les neuf entrées des heures (lignes `hours.…`) sont remesurées le 25 décembre 2026, après la réunion des sept
-heures. Mêmes règles : réglages courants, cette option imposée, 2020-2050, les huit heures, les 145 clés actives
-(`hours.<heure>.<clé>`), textes de Laudes à Complies compris. Pas encore des clés comparées : le titre de l’office et
-les textes de Matines. La commande ne sait pas imposer une option avec `--hours` ;
-`hour-decision-impact.test.ts` (`npm run test:oracle`) refait la mesure et échoue si une de ces neuf lignes n’est
-plus juste. À refaire quand des clés s’ajoutent. Les autres entrées ne sont pas mesurées sur les heures : une au moins
-y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours).
+Les seize entrées des heures (lignes `hours.…`) sont mesurées le 25 décembre 2026, à la réunion des huit heures. Mêmes
+règles : réglages courants, cette option imposée, 2020-2050, les huit heures, les 156 clés actives
+(`hours.<heure>.<clé>`), textes compris. Le titre de l’office n’est pas une clé comparée. Une option n’est essayée qu’à une
+heure qui consulte sa décision. La commande ne sait pas imposer une option avec `--hours` ;
+`hour-decision-impact.test.ts` (`npm run test:oracle`) refait la mesure et échoue si une de ces seize lignes n’est
+plus juste. À refaire quand des clés s’ajoutent. `holyWeekAntiphonAlleluia` et `secondClassFeastBeforeFirstClass` ne sont
+consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures : une au moins y change des textes
+(`saturdayJanuary12Office`, de Matines à None, quatre jours).
 
 | Entrée | Réglage courant | Option essayée | Jours | Unités | Clés |
 |---|---|---|---|---|---|
@@ -337,12 +342,19 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 | `septemberEmberUnderMatthew` | `do` | `laudes-and-vespers` | 9 | 45 | `hours.vespers.commemorationTexts` 9, `hours.vespers.commemorations` 9, `hours.vespers.commonConclusion` 9, `hours.vespers.script` 9, `hours.vespers.text` 9 |
 | `sameClassConcurrence` | `preceding-day` | `do` | 1 | 14 | `hours.compline.color` 1, `hours.compline.side` 1, `hours.compline.winner` 1, `hours.vespers.canticle` 1, `hours.vespers.chapter` 1, `hours.vespers.collect` 1, `hours.vespers.color` 1, `hours.vespers.hymn` 1, `hours.vespers.psalmody` 1, `hours.vespers.script` 1, `hours.vespers.side` 1, `hours.vespers.text` 1, `hours.vespers.versicle` 1, `hours.vespers.winner` 1 |
 | `firstClassOctaveDaysConcurrence` | `do` | `preceding-day` | 31 | 961 | `hours.compline.canticle` 31, `hours.compline.chapter` 31, `hours.compline.commune` 31, `hours.compline.concurrent` 31, `hours.compline.hymn` 31, `hours.compline.psalmody` 31, `hours.compline.rank` 31, `hours.compline.script` 31, `hours.compline.shortResponsory` 31, `hours.compline.side` 31, `hours.compline.text` 31, `hours.compline.week` 31, `hours.compline.winner` 31, `hours.vespers.canticle` 31, `hours.vespers.chapter` 31, `hours.vespers.collect` 31, `hours.vespers.commemorationTexts` 31, `hours.vespers.commemorations` 31, `hours.vespers.commonConclusion` 31, `hours.vespers.commune` 31, `hours.vespers.concurrent` 31, `hours.vespers.hymn` 31, `hours.vespers.psalmody` 31, `hours.vespers.rank` 31, `hours.vespers.script` 31, `hours.vespers.side` 31, `hours.vespers.text` 31, `hours.vespers.versicle` 31, `hours.vespers.versicleInPlaceOfChapter` 31, `hours.vespers.week` 31, `hours.vespers.winner` 31 |
-| `monthWeeksOctoberNovember` | `do` | `last-weeks-omitted` | 929 | 7460 | `hours.compline.monthWeek` 910, `hours.vespers.monthWeek` 910, `hours.lauds.monthWeek` 889, `hours.matins.monthWeek` 889, `hours.none.monthWeek` 889, `hours.prime.monthWeek` 889, `hours.sext.monthWeek` 889, `hours.terce.monthWeek` 889, `hours.vespers.script` 102, `hours.vespers.text` 102, `hours.vespers.canticle` 98, `hours.vespers.commemorationTexts` 4 |
+| `monthWeeksOctoberNovember` | `do` | `last-weeks-omitted` | 929 | 8944 | `hours.compline.monthWeek` 910, `hours.vespers.monthWeek` 910, `hours.lauds.monthWeek` 889, `hours.matins.monthWeek` 889, `hours.none.monthWeek` 889, `hours.prime.monthWeek` 889, `hours.sext.monthWeek` 889, `hours.terce.monthWeek` 889, `hours.matins.lessons` 742, `hours.matins.text` 742, `hours.vespers.script` 102, `hours.vespers.text` 102, `hours.vespers.canticle` 98, `hours.vespers.commemorationTexts` 4 |
 | `newYearsEveConcurrence` | `do` | `commemorate-day` | 31 | 217 | `hours.compline.concurrent` 31, `hours.vespers.commemorationTexts` 31, `hours.vespers.commemorations` 31, `hours.vespers.commonConclusion` 31, `hours.vespers.concurrent` 31, `hours.vespers.script` 31, `hours.vespers.text` 31 |
 | `concurrentUnderHighestRank` | `do` | `commemorate-following-day` | 1 | 5 | `hours.vespers.commemorationTexts` 1, `hours.vespers.commemorations` 1, `hours.vespers.commonConclusion` 1, `hours.vespers.script` 1, `hours.vespers.text` 1 |
 | `secondClassFeastBeforeFirstClass` | `nothing-of-day` | `do` | 0 | 0 | — |
 | `holyWeekAntiphonAlleluia` | `omitted` | `do` | 0 | 0 | — |
 | `eveningMonthWeek` | `do` | `office-week` | 322 | 644 | `hours.compline.monthWeek` 322, `hours.vespers.monthWeek` 322 |
+| `january12Scripture` | `do` | `each-verse-once` | 0 | 0 | — |
+| `saintJamesEpistleBeginning` | `do` | `epistle-beginning` | 1 | 2 | `hours.matins.lessons` 1, `hours.matins.text` 1 |
+| `conversionOfSaintPaulLesson` | `do` | `former-second-nocturn` | 27 | 54 | `hours.matins.lessons` 27, `hours.matins.text` 27 |
+| `singleNocturnSundayVersicle` | `do` | `first-nocturn` | 865 | 2595 | `hours.matins.nocturns` 865, `hours.matins.script` 865, `hours.matins.text` 865 |
+| `fridayBeforePentecostMagnificat` | `do` | `preceding-sunday` | 22 | 66 | `hours.vespers.canticle` 22, `hours.vespers.script` 22, `hours.vespers.text` 22 |
+| `easterOctaveNuncDimittis` | `do` | `no-antiphon` | 186 | 558 | `hours.compline.canticle` 186, `hours.compline.script` 186, `hours.compline.text` 186 |
+| `aprilRogationLitanies` | `do` | `none-in-office` | 2 | 6 | `hours.lauds.litany` 2, `hours.lauds.script` 2, `hours.lauds.text` 2 |
 
 ## Vue d'ensemble
 
@@ -410,15 +422,15 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 | [`secondClassFeastBeforeFirstClass`](#secondclassfeastbeforefirstclass) | `latent` | `5` | `nothing-of-day` | `provisional` | 0 |
 | [`holyWeekAntiphonAlleluia`](#holyweekantiphonalleluia) | `latent` | `5` | `omitted` | `provisional` | 0 |
 | [`eveningMonthWeek`](#eveningmonthweek) | `disagreement` | `5` | `do` | `pending` | 322 |
-| [`january12Scripture`](#january12scripture) | `disagreement` | `5` | `do` | `pending` | — |
-| [`saintJamesEpistleBeginning`](#saintjamesepistlebeginning) | `disagreement` | `5` | `do` | `pending` | — |
-| [`conversionOfSaintPaulLesson`](#conversionofsaintpaullesson) | `disagreement` | `5` | `do` | `pending` | — |
-| [`singleNocturnSundayVersicle`](#singlenocturnsundayversicle) | `disagreement` | `5` | `do` | `pending` | — |
-| [`fridayBeforePentecostMagnificat`](#fridaybeforepentecostmagnificat) | `disagreement` | `5` | `do` | `pending` | — |
-| [`easterOctaveNuncDimittis`](#easteroctavenuncdimittis) | `disagreement` | `5` | `do` | `pending` | — |
+| [`january12Scripture`](#january12scripture) | `disagreement` | `5` | `do` | `pending` | 4 |
+| [`saintJamesEpistleBeginning`](#saintjamesepistlebeginning) | `disagreement` | `5` | `do` | `pending` | 1 |
+| [`conversionOfSaintPaulLesson`](#conversionofsaintpaullesson) | `disagreement` | `5` | `do` | `pending` | 27 |
+| [`singleNocturnSundayVersicle`](#singlenocturnsundayversicle) | `disagreement` | `5` | `do` | `pending` | 865 |
+| [`fridayBeforePentecostMagnificat`](#fridaybeforepentecostmagnificat) | `disagreement` | `5` | `do` | `pending` | 22 |
+| [`easterOctaveNuncDimittis`](#easteroctavenuncdimittis) | `disagreement` | `5` | `do` | `pending` | 186 |
 | [`littleOfficeTeDeum`](#littleofficetedeum) | `disagreement` | `5` | `do` | `pending` | — |
 | [`littleOfficeChristmasVespersPrayer`](#littleofficechristmasvespersprayer) | `disagreement` | `5` | `do` | `pending` | — |
-| [`aprilRogationLitanies`](#aprilrogationlitanies) | `disagreement` | `5` | `do` | `pending` | — |
+| [`aprilRogationLitanies`](#aprilrogationlitanies) | `disagreement` | `5` | `do` | `pending` | 2 |
 | [`laudesOnlyCommemorationsDisplay`](#laudesonlycommemorationsdisplay) | `display` | `3` | `do` | `pending` | — |
 | [`footOfTheAltarAfterProcession`](#footofthealtarafterprocession) | `disagreement` | `3` | `do` | `pending` | — |
 | [`lowMassIncensation`](#lowmassincensation) | `disagreement` | `3` | `do` | `pending` | 93 |
@@ -776,7 +788,7 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - `appliesOn` : `dates` (5)
   - Dates : 2022-07-16, 2033-07-16, 2039-07-16, 2044-07-16, 2050-07-16
 - `disagreesOn` : `null`
-- Notes : Transfert T8. Réponses possibles : confirmer DO (option do : 07-16sab, office de la Vierge le samedi avec l'oraison du 16 juillet, messe par repli) ; ou l'office de la Vierge le samedi sans l'oraison du 16 juillet, que n. 112d semble exclure (même Vierge implorée), avec la messe de la Vierge le samedi. Recommandation : confirmer DO jusqu'à la lecture du bréviaire et du missel de référence : aucune règle du Code n'est trouvée pour ce cas, et la politique A garde DO là où le Code n'est pas explicite. La messe par repli devait être relue à la composition des propres (P13) : ces 5 jours, ses dix sections sont celles de l'oracle sous les deux politiques (0 écart ; mesuré à la relecture de la fusion des pistes P13 et P14, 11 décembre 2026). La question de rubriques reste ouverte.
+- Notes : Transfert T8. Réponses possibles : confirmer DO (option do : 07-16sab, office de la Vierge le samedi avec l'oraison du 16 juillet, messe par repli) ; ou l'office de la Vierge le samedi sans l'oraison du 16 juillet, que n. 112d semble exclure (même Vierge implorée), avec la messe de la Vierge le samedi. Recommandation : confirmer DO jusqu'à la lecture du bréviaire et du missel de référence : aucune règle du Code n'est trouvée pour ce cas, et la politique A garde DO là où le Code n'est pas explicite. La messe par repli devait être relue à la composition des propres (P13) : ces 5 jours, ses dix sections sont celles de l'oracle sous les deux politiques (0 écart ; mesuré à la relecture de la fusion des pistes P13 et P14, 11 décembre 2026). À Matines de ces 5 jours, DO dit l'absolution et les bénédictions du jour de la semaine, et non celles de la Vierge (CR n. 209) : question liée, à répondre ensemble (ADR 0010, section 10, point 33). La question de rubriques reste ouverte.
 
 ### purificationOnPreLentSunday
 
@@ -1807,7 +1819,7 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
   - Note : Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d’octobre, 651 de novembre). Aux Vêpres, la semaine du lendemain compte aussi.
 - `disagreesOn` : `measured` (889)
   - Note : Les mêmes jours.
-- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et, depuis la réunion des sept heures (25 décembre 2026), textes. `last-weeks-omitted` change ainsi l’antienne du Magníficat de 102 samedis soir de 2020-2050 : 98 aux premières Vêpres du dimanche, quatre dans la mémoire du dimanche (18 octobre 2025, 2031, 2036 et 2042). Restent les leçons de Matines (lot L13), dont l’impact n’est pas mesuré. Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
+- Notes : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et textes. `last-weeks-omitted` change les leçons de Matines de 742 jours de 2020-2050, et l’antienne du Magníficat de 102 samedis soir : 98 aux premières Vêpres du dimanche, quatre dans la mémoire du dimanche (18 octobre 2025, 2031, 2036 et 2042). Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
 
 ### newYearsEveConcurrence
 
@@ -1912,7 +1924,7 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - Sorte : `disagreement`
 - Phase : `5`
 - Groupe : `office-phase-5`
-- Question : D’août à novembre, au soir : la semaine du mois est-elle celle de l’office dit, ou celle que laisse la dernière lecture de DO ?
+- Question : Du mois d’août au samedi avant l’Avent, au soir : la semaine du mois est-elle celle de l’office dit, ou celle que laisse la dernière lecture de DO ?
 - Règles citées : —
 - Comportement de DO : Il n’a pas de semaine propre à l’heure : il garde celle du dernier fichier lu, qui peut être l’autre office du soir, ou une mémoire.
 - Lignes de DO : `SS` l. 885 ; `hc` l. 1660-1678, 1804-1875
@@ -1950,8 +1962,9 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `dates` (4)
   - Dates : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12
-- `disagreesOn` : `null`
-- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO en 2030 et 2036 ; 2041 et 2047 ont le même calendrier (non lancés). Le texte dit sous l'autre option est celui du fichier `Tempora/Nat12`, inchangé. VAR n. 24 dit la même règle que n. 213, à propos de la Sainte Famille célébrée ce dimanche 13 (relecture du lot L1). Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
+- `disagreesOn` : `dates` (4)
+  - Dates : 2030-01-12, 2036-01-12, 2041-01-12, 2047-01-12
+- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO en 2030 et 2036 ; 2041 et 2047 aussi, à la réunion des huit heures (25 décembre 2026). Sans effet tant que `saturdayJanuary12Office` vaut `saturday-office` : la 3e leçon est alors celle du mois. Le texte dit sous l'autre option est celui du fichier `Tempora/Nat12`, inchangé. VAR n. 24 dit la même règle que n. 213, à propos de la Sainte Famille célébrée ce dimanche 13 (relecture du lot L1). Recommandation : `each-verse-once` ; l'écart serait classé comme un défaut de DO.
 
 ### saintJamesEpistleBeginning
 
@@ -1960,12 +1973,12 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - Groupe : `office-phase-5`
 - Question : IVe dimanche après Pâques tombant un 2 mai : le début de l'épître de S. Jacques se lit-il ce dimanche ?
 - Règles citées : CR n. 212 ; CR n. 220
-- Comportement de DO : Le dimanche prend les leçons du lundi si la veille a déjà lu ce début. DO regarde le 1er mai d'avant 1955 (Ss. Philippe et Jacques), pas S. Joseph artisan : le début de l'épître n'est jamais lu, et le lundi répète des versets du dimanche.
+- Comportement de DO : Si la veille a déjà lu ce début, le dimanche prend les 1re et 2e leçons du lundi ; la 2e est suivie de la 3e du dimanche. L'ordre de l'épître est rompu. DO regarde le 1er mai d'avant 1955 (Ss. Philippe et Jacques), pas S. Joseph artisan : le début de l'épître n'est jamais lu, et le lundi répète des versets du dimanche.
 - Lignes de DO : `web/www/horas/Latin/Tempora/Pasc4-0.txt` l. 10 ; `web/cgi-bin/horas/specmatins.pl` l. 905, 1892-1942
 - Lecture des rubriques : Le dimanche lit l'Écriture du jour, distribuée dans un ordre établi (n. 212, 220a) : le début de l'épître, comme les autres années.
 - `readingIsExplicit` : `false`
 - Options :
-  - `do` : Leçons du lundi
+  - `do` : 1re et 2e leçons du lundi, la 2e suivie de la 3e du dimanche
   - `epistle-beginning` : Début de l'épître, comme les autres années
     - Règles : CR n. 212 ; CR n. 220a
 - `writtenRubricsOption` : `null`
@@ -1973,7 +1986,8 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `dates` (1)
   - Dates : 2021-05-02
-- `disagreesOn` : `null`
+- `disagreesOn` : `dates` (1)
+  - Dates : 2021-05-02
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Seul cas en 2020-2050 : Pâques le 4 avril. La même règle vise le dimanche après l'Ascension un 7 mai : aucun cas dans la plage. Recommandation : `epistle-beginning` ; l'écart serait classé comme un défaut de DO.
 
 ### conversionOfSaintPaulLesson
@@ -1996,7 +2010,8 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `measured` (27)
   - Note : Chaque 25 janvier hors dimanche.
-- `disagreesOn` : `null`
+- `disagreesOn` : `measured` (27)
+  - Note : Les mêmes jours.
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du bréviaire de référence.
 
 ### singleNocturnSundayVersicle
@@ -2017,9 +2032,10 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : À mesurer en phase 5.
-- `disagreesOn` : `null`
+- `appliesOn` : `measured` (1167)
+  - Note : Dimanches dont le verset vient du psautier, hors du temps pascal et du 24 décembre.
+- `disagreesOn` : `measured` (865)
+  - Note : Dimanches hors des temps qui ont leurs versets.
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Vu dans DO le 18 janvier 2026 (IIIe nocturne). Les deux options ne divergent que les dimanches sans verset du temps. Recommandation : `do`, jusqu'à la lecture du psautier d'un bréviaire de 1961 ou 1962.
 
 ### fridayBeforePentecostMagnificat
@@ -2040,9 +2056,10 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `examples` (2)
-  - Dates : 2025-05-30, 2026-05-22
-- `disagreesOn` : `null`
+- `appliesOn` : `measured` (22)
+  - Note : Soirs des deux vendredis, quand aucune fête ne les occupe.
+- `disagreesOn` : `measured` (22)
+  - Note : Les mêmes soirs.
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Deux vendredis par an au plus, quand aucune fête ne les occupe : le lendemain de l'Ascension et celui d'avant la Pentecôte (vus dans DO en 2025 et 2026 ; l'identifiant ne nomme que le second). VAR n. 26 et 29a ajoutées à la relecture du lot L1 : la seconde est le seul texte écrit qui appuie DO. Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
 
 ### easterOctaveNuncDimittis
@@ -2063,9 +2080,10 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `measured` (à mesurer)
-  - Note : À mesurer en phase 5 ; Complies du dimanche de Pâques au vendredi.
-- `disagreesOn` : `null`
+- `appliesOn` : `measured` (186)
+  - Note : Complies du dimanche de Pâques au vendredi.
+- `disagreesOn` : `measured` (186)
+  - Note : Les mêmes soirs.
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Recommandation : `do`, jusqu'à la lecture du propre du temps dans le bréviaire de référence.
 
 ### littleOfficeTeDeum
@@ -2130,7 +2148,8 @@ y change des textes (`saturdayJanuary12Office`, de Laudes à None, quatre jours)
 - État : `pending` (question ouverte au propriétaire)
 - `appliesOn` : `dates` (2)
   - Dates : 2035-04-30, 2046-04-30
-- `disagreesOn` : `null`
+- `disagreesOn` : `dates` (2)
+  - Dates : 2035-04-30, 2046-04-30
 - Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Pâques le 25 mars. Le 25 avril (litanies majeures) est un autre cas : le Code les demande à qui est tenu à l'office (n. 84). VAR n. 27, ajoutée à la relecture du lot L1, dit la même chose dans la rubrique même du bréviaire. Recommandation : `none-in-office`.
 
 ## Affichage (phase 3)

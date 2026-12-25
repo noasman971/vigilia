@@ -108,6 +108,17 @@ describe('où se cherche l’oraison', () => {
     ...officeSections('Tempora/Epi1-0', { Oratio: 'v. Sacra Familia.' }),
   ];
 
+  test('Quatre-Temps de septembre : la phrase nomme la semaine du mois, où l’oraison se lit', () => {
+    const context = createOrationContext({
+      date: '2026-09-23',
+      office: { file: 'Tempora/Pent17-3', week: 'Pent17', monthWeek: '093-3', dayOfWeek: 3, rank: 4.9 },
+      sections: { Oratio: 'v. Numquam.' },
+      texts: officeSections('Tempora/093-3', { Oratio: 'v. Mensis.' }),
+    });
+    expect(readParts(context).oration?.[0]).toContain('v. Mensis.');
+    expect(listOrationRules(context)).toEqual([['own-collect', 'Tempora/093-3']]);
+  });
+
   test('« Oratio Dominica » : l’oraison du dimanche, même si l’office en a une', () => {
     const context = createOrationContext({
       rule: ['Oratio Dominica'],

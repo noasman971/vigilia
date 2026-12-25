@@ -27,7 +27,7 @@ des heures » et « Comparaison des heures »).
 | `npm run liturgie:oracle -- --hours` | Oracle des heures de l'office, l'année courante par défaut (section « Oracle des heures »). Sorties dans `.cache/reference/liturgy/hours`. |
 | `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Exige la base. |
 | `npm run liturgie:heures -- --hours-oracle <dossier>` | Heures que le moteur compose en entier, face à cet oracle (section « Heures entières »). Rapport `.cache/reference/liturgy/hours/whole-hours.json`. |
-| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
+| `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur, ou de ses huit heures avec `-- --hours` (section « Mesure de performance »). Rapports `performance.json` et `performance-hours.json` dans `.cache/reference/liturgy/`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
 
 Codes de sortie : 0 succès ; 1 échec (avec `--check` : écart non classé ou périmé, nombre ou texte
@@ -500,16 +500,19 @@ fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de 
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
 `office-lauds-vespers.test.ts` (lot L10 : Laudes et Vêpres du moteur, lues par `lauds-vespers-reading.ts`, 44 jours dont six
-de 2008, 2095 et 2285 ; puis l'heure entière), `office-prime.test.ts` (lot L14 : ce que Prime a en propre, 60 jours, l'heure
+de 2008, 2095 et 2285 ; puis l'heure entière), `office-matins.test.ts` (lots L12 et L13 : Matines, leçons comprises, lues par
+`matins-reading.ts` et jugées par `test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections
+et tout le texte affiché, oraison comprise, l'office pris dans l'oracle, et l'explication de chaque leçon, égale au livre lu ; jours à
+part de 2020 à 2030, 1989, 2008 et 2011), `office-prime.test.ts` (lot L14 : ce que Prime a en propre, 60 jours, l'heure
 entière, et la lune du martyrologe, son nom et l'année confrontés au Perl de Divinum Officium, chaque jour de 1583 à 4099),
 `office-orations.test.ts` (lot L11 : oraison, mémoires, conclusion et litanies, jours à part ; mémoire d'une vigile face à
 `vigilia_commemoratio` appelée seule) et `office-whole-hours.test.ts` (heures entières, 34 jours : section « Heures
-entières ») ; ces sept derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
-`prime-rule-citations.test.ts` et `oration-rule-citations.test.ts` (lots L9, L14 et L11, par `support/rule-citations.ts`)
-et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs règles ;
-`omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et documents
-qui les disent. Ces cinq-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses
-défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
+entières ») ; ces huit derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
+`prime-rule-citations.test.ts`, `oration-rule-citations.test.ts` et `matins-rule-citations.test.ts` (lots L9, L14, L11 et L13,
+par `support/rule-citations.ts`) et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs
+règles ; `omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et
+documents qui les disent. Ces six-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont
+ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
@@ -899,16 +902,14 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (réunion des lots L6 à L11 et L14)** : 145 clés actives sur 167. Des 22 autres, la commande ne mesure que ce que
+**État (réunion des lots L6 à L14)** : 156 clés actives sur 167. Des 11 autres, la commande ne mesure que ce que
 l'oracle en dit (liste confrontée à `comparedKeys` par `test/liturgy/hours-keys.test.ts`) :
 
-- inactives à Matines (13) : `prelude`, `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions`, `lessons`,
-  `responsories`, `teDeum`, `collect`, `ownConclusion`, `script`, `text`. Lots L12 et L13 ;
 - inactives à Prime, à Tierce, à Sexte, à None, à Complies (5) : `preces`. Toujours vides en 1960 ;
-- inactives à Laudes, à Vêpres (4) : `prelude`, `ownConclusion`. Pas vides : rubrique de tête (Laudes de Pâques, Vêpres des
-  Jeudi et Vendredi saints), conclusion du jour des défunts. Le moteur les compose, sans les rendre à part. `script` et
-  `text`, actives, les comparent : dans l'oracle 2020-2050, `script` contient chacune, mot pour mot, les 151 fois où elle
-  existe (31 et 31 à Laudes, 62 et 27 à Vêpres).
+- inactives à Matines, à Laudes, à Vêpres (6) : `prelude`, `ownConclusion`. Pas vides : rubrique de tête (Matines et Laudes
+  de Pâques, Vêpres des Jeudi et Vendredi saints), conclusion du jour des défunts. Le moteur les compose, sans les rendre à
+  part. `script` et `text`, actives, les comparent : dans l'oracle 2020-2050, `script` contient chacune, mot pour mot, les
+  213 fois où elle existe (31 et 31 à Matines comme à Laudes, 62 et 27 à Vêpres).
 
 Clés actives :
 
@@ -922,7 +923,9 @@ Clés actives :
 - Laudes et Vêpres (14) : `psalmody`, `chapter`, `versicleInPlaceOfChapter`, `hymn`, `versicle`, `canticle`, `preces`.
 - Oraison (11, `readOrationContent`) : `collect` à toute heure de Laudes à Vêpres ; `commemorationTexts` et
   `commonConclusion` à Laudes et à Vêpres ; `litany` à Laudes.
-- Heure entière, `script` et `text`, de Laudes à Vêpres (12) : avec celles de Complies, les sept heures.
+- Matines, chaque partie (9) : `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions`, `lessons`, `responsories`,
+  `teDeum`, `collect`.
+- Heure entière, `script` et `text`, de Matines à Vêpres (14) : avec celles de Complies, les huit heures.
 
 Le moteur choisit l'office, puis compose : rien n'est pris dans l'oracle.
 
@@ -974,7 +977,7 @@ Laudes (`listDayDecisions`). S'y joignent celles que l'heure comparée consulte 
 `isDecisionOfTheHours` ; lot L7), pour son office ou pour ses textes : elles n'expliquent ni une autre heure de ce jour, ni le soir de la veille. Ainsi,
 `sameClassConcurrence` peut expliquer les Vêpres et les Complies du 1er juillet 2038, pas ses Matines. La commande
 ne force pas une option avec `--hours` : `test-oracle/hour-decision-impact.test.ts` mesure l'effet de chaque option des
-heures sur les clés actives (2020-2050, environ 90 s, sans Perl) et le confronte au registre (tableau d'impact, lignes
+heures sur les clés actives (2020-2050, sans Perl) et le confronte au registre (tableau d'impact, lignes
 `hours.…`). Une clé activée le fait échouer tant que ces lignes ne sont pas refaites.
 
 ### Contrôle croisé
@@ -1074,18 +1077,44 @@ Laudes complet, mémoires comprises. Poste chargé.
   se compte une fois par clé : `saturdayJanuary12Office`, ce sont quatre samedis ; `sameClassConcurrence`, le seul
   1er juillet 2038. Les quatre autres ne touchent que la couleur.
 
+Mesure du 25 décembre 2026, 156 clés (réunion des huit heures), rien n'étant pris dans l'oracle. Contrôle croisé de Laudes
+complet. Poste partagé.
+
+| Plage | Clés | Identiques | Aux lignes vides près | Différentes | Vides des deux côtés | « Special » | Écarts des réglages | Durée |
+|---|---|---|---|---|---|---|---|---|
+| 2026 (`--check`, code 0) | 156 | 44 227 | 2 800 | 0 | 9 860 | 53 | 42, tous attribués | 18 s |
+| 2020-2050 (code 0) | 156 | 1 371 996 | 86 631 | 0 | 306 146 | 1 615 | 1 638, tous attribués | 9 min |
+| 2020-2050 | les 11 de Matines | 123 809 | 0 | 0 | 744 | 0 | — | — |
+
+- **Vides des deux côtés** : invitatoire 124 jours (triduum, Épiphanie), absolutions et bénédictions 124 (triduum,
+  2 novembre), hymne 372 (ces jours et l'octave de Pâques). Nocturnes, leçons, répons, oraison, `script` et `text` ont une valeur chaque jour.
+- **Écarts des réglages** : 36 de plus, tous à Matines des quatre samedis 12 janvier (`saturdayJanuary12Office`, 208). Les
+  options des sept décisions que consultent les textes ne s'y voient pas : leur réglage courant est `do`.
+- **La comparaison voit un défaut de Matines.** Une faute mise au chargement du moteur, 2026, script jetable ; Matines
+  différentes, sur 365 :
+
+| Faute | Clés qui la voient | Matines entières |
+|---|---|---|
+| Dernière leçon de chaque nocturne ôtée | `lessons`, `responsories`, `script`, `text` 365 ; `teDeum` 251 | 365 |
+| Dernier mot de chaque leçon ôté, là où « Tu autem » suit (361 jours) | `lessons`, `text` 361 | 361 |
+| Répons de la première leçon ôté | `responsories`, `text` 365 | 365 |
+| Dernière bénédiction de chaque nocturne ôtée (361 jours en ont) | `benedictions`, `script`, `text` 361 | 361 |
+| *Te Deum* remplacé par un répons (251 jours l'ont) | `teDeum`, `responsories`, `text` 251 | 251 |
+| Plan juste, deuxième leçon oubliée par le fournisseur | `script`, `text` 365 ; `lessons` ne la voit pas | 365 |
+| Parenthèses d'une leçon marquées rubrique | **aucune** : tests seuls (`lessons.test.ts`, `compute-hour.test.ts`) | 0 |
+
 ## Heures entières (`liturgie:heures`)
 
 Une heure peut avoir chaque partie juste et rester fausse : une partie oubliée, déplacée, un appel non développé. Cette
 commande compose l'heure **entière** (`composeHour`) et la compare à Divinum Officium : étiquettes dans l'ordre, lignes de
-chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`).
+chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`). DO met une majuscule à
+chaque verset numéroté d'une leçon de Matines : `displayLesson` la refait, le moteur garde le texte de la base.
 
 ```
 npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
 ```
 
-- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Laudes, Prime, Tierce, Sexte, None, Vêpres et Complies au
-  25 décembre 2026. Le lot qui finit Matines l'y ajoute.
+- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), les huit depuis le 25 décembre 2026.
 - **Office** (`--office`) : `engine`, par défaut, le moteur le choisit et l'oracle ne lui donne que la date et l'heure ;
   `oracle`, il est pris dans l'état de Divinum Officium (`hours-oracle-office.ts`), et seule la composition est jugée. Une
   différence qui disparaît sous `oracle` vient du choix de l'office. Exception : les mémoires de Laudes et de Vêpres viennent
@@ -1098,31 +1127,38 @@ npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [-
 - **Rapport** `whole-hours.json` : nombres, et 200 différences au plus **avec leurs textes** ; jamais versionné ni publié. La
   console n'écrit que des nombres, des dates et des noms de sections.
 
-Mesure du 25 décembre 2026 (Windows, 2020-2050, 6 min 21 s, poste chargé), office `engine` : office, mémoires et textes du
+Mesure du 25 décembre 2026 (Windows, 2020-2050, 2 min 55 s, poste partagé), office `engine` : office, mémoires et textes du
 moteur. Code 0, aucune partie pas assemblée. Une section vide des deux côtés ne prouve rien :
 
 | Heure | Égales, sur 11 323 | Écrites en entier par l'office | Sections vides des deux côtés |
 |---|---|---|---|
+| Matines | 11 323 | 0 | début 155, invitatoire 124, hymne 372, conclusion 93 |
 | Laudes | 11 323 | 0 | début 124, conclusion 93 ; preces 10 688 (dites 635) |
 | Prime | 11 323 | 31 | début, capitule, martyrologe, *De Officio Capituli*, leçon et conclusion 93 ; hymne 310 |
 | Tierce, Sexte, None | 11 323 chacune | 31 chacune | début, capitule et conclusion 93 ; hymne 310 |
 | Vêpres | 11 323 | 0 | début 120, capitule 93, conclusion 93 ; preces 10 788 (dites 535) |
 | Complies | 11 323 | 120 | hymne 186 (octave de Pâques) |
 
-93 jours : le triduum. Oraison et cantique ont un texte à chaque heure qui les a, psaumes aussi. Aux lignes vides près :
+Soit 90 584 heures sur 90 584. 93 jours : le triduum. Oraison, cantique et leçons ont un texte à chaque heure qui les a,
+psaumes aussi. Aux lignes vides près :
 leçon brève de Prime et de Complies, capitule et répons, oraison des jours de mémoire au temps pascal, heures écrites en
 entier. Avec une faute mise dans l'office de 2026 (script jetable) : la dernière mémoire ôtée, vue 110 fois sur 110 à Laudes
-et 22 sur 22 à Vêpres ; deux mémoires échangées, 6 sur 6. Hors de la CI, comme l'oracle des heures. Échantillon de 34 jours :
+et 22 sur 22 à Vêpres ; deux mémoires échangées, 6 sur 6 ; à Matines, tableau plus haut. Hors de la CI, comme l'oracle des heures. Échantillon de 34 jours :
 `npm run test:oracle` (`office-whole-hours.test.ts`). Sans la base ni Perl : `test/liturgy/whole-hours.test.ts`.
+
+Hors de ces années, une fois, à la main (lot L15) : une année entière de chacun des 45 types d'année qu'elles n'ont pas,
+131 601 heures égales sur 131 608 (`docs/office.md`, 10.3, avec les commandes ; environ une minute et 35 Mo par année).
 
 ## Mesure de performance (`liturgie:mesurer`)
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe
 (`planMass`), propres de la première messe (`composeMass`), sous les réglages par défaut. ADR 0008,
-section 11 (lot P17). Ni Perl ni oracle : la base suffit.
+section 11 (lot P17). Ni Perl ni oracle : la base suffit. Avec `--hours` : les huit heures de l'office de chaque jour
+(`computeHour` ; ADR 0010, lot L17).
 
 | Option | Effet |
 |---|---|
+| `--hours` | Les huit heures de l'office, au lieu du jour et de sa messe |
 | `--from <année>`, `--to <année>` | Années mesurées (2020 et 2050 par défaut) |
 | `--base <base>` | Base de contenu (`content/build/public.sqlite` par défaut) |
 | `--output <dossier>` | Dossier du rapport (`.cache/reference/liturgy` par défaut) |
@@ -1146,12 +1182,23 @@ Node ordinaire sous le nom de l'autre mode.
 - **Deux modes** : Node, budget de 5 ms par jour au chaud ; `node --jitless`, budget de 20 ms. Le second
   n'a pas de compilation à la volée : il approche un téléphone (**supposé**).
 
+- **Charge du processeur** pendant chaque mode (`os.cpus()`, avant et après), écrite à côté des durées et au rapport
+  (`processorLoad`). Une fois ôté le processeur logique de la mesure, au-delà d'un quart pris par d'autres programmes,
+  la ligne dit « POSTE CHARGÉ : mesure à refaire au repos ». Ce seuil est un choix, pas une mesure.
+
+Avec `--hours` : à froid, puis au chaud, textes relus chaque jour et gardés d'une heure à l'autre du même jour, comme une
+app qui prépare une journée. Durée du jour et de chaque heure, et **nombre de jours où l'heure est entière**, lu dans l'heure
+rendue : une heure que le moteur ne compose pas encore en entier va plus vite qu'elle n'ira, et le total est dit partiel.
+Repère affiché : 50 ms par jour, l'objectif de la spécification pour un téléphone. Aucun des deux modes n'est un téléphone.
+
 ### Code
 
 | Fichier | Rôle |
 |---|---|
 | `src/measure-liturgy.ts` | Commande : lance un processus par mode, écrit le rapport |
 | `src/liturgy/measure-engine.ts` | Mesure pure : horloge injectée, compteurs de lectures, résumés |
+| `src/liturgy/measure-hours.ts` | La même chose pour les huit heures d'un jour (`--hours`) |
+| `src/liturgy/processor-load.ts` | Charge du processeur entre deux relevés, et ce qu'elle dit de la mesure |
 | `src/liturgy/measure-command.ts` | Options, modes et budgets, arguments et résultat du processus mesuré, lignes affichées |
 | `src/liturgy/measure-worker.ts` | Processus mesuré : base, moteur, résultat en JSON |
 | `src/liturgy/stripped-sources.ts`, `stripped-sources-loader.mjs` | Sources sans types, et le chargeur qui les sert |
@@ -1163,13 +1210,14 @@ fichier des sources est temporaire, et ôté à la fin.
 
 ### Résultats
 
-Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026). Une mesure complète
+Chiffres et réserves : `docs/calendrier.md`, « Performance » (23 décembre 2026) ; heures : `docs/office.md`, 14.1. Une mesure complète
 prend 1 à 2 min ; la lancer sur un poste au repos. Avant de conclure d'un temps élevé, regarder le
 départ à froid : plus de 180 ms, le processeur est sans doute saturé (80 à 160 ms d'ordinaire).
 
 Tests (`npm test`) : `test/liturgy/measure-command.test.ts` (chaque ligne du rapport, arguments du
-processus, refus) ; `measure-liturgy.test.ts` lance la vraie commande, sous les deux modes, sur une base
-sans aucun texte écrite dans un dossier temporaire.
+processus, refus) ; `measure-hours.test.ts` et `processor-load.test.ts` (horloge et relevés factices) ;
+`measure-liturgy.test.ts` lance la vraie commande, sous les deux modes, sur une base sans aucun texte écrite dans un
+dossier temporaire, et sur une base d'une fête fictive par jour pour les heures.
 
 En CI, dernière étape du job « Liturgie » : quatre années (2024-2027), pour ménager les minutes. Pas
 encore passée sous Linux.

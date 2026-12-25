@@ -1925,7 +1925,7 @@ complet (options, lectures, réglage courant, état, jours) :
 
 État des lectures (25 décembre 2026) : `writtenRubricsOption` non nulle et différente de `do` pour 22
 entrées ; égale à `do` pour 14 (13 confirmations et `monthWeeksOctoberNovember`) ; `null` pour 49 (lecture non
-explicite, ou entrée hors de la phase 2). `disagreesOn` : liste exacte pour 19 entrées, mesurée pour 25, `null` pour 41. (Au lot
+explicite, ou entrée hors de la phase 2). `disagreesOn` : liste exacte pour 22 entrées, mesurée pour 29, `null` pour 34. (Au lot
 P00 : 17, 11 et 26 ; `disagreesOn` 12, 15 et 27. `monthWeeksOctoberNovember`, lot P07, ajoute un
 `null` à chacun ; les deux entrées de la relecture de P13 portent `null` à 29 et la liste exacte à
 14 : vide pour `coronationOnMissionSunday`, quatre jours pour `secretPostcommunionCommemorations` ;
@@ -1933,7 +1933,7 @@ la relecture de P14 ajoute deux lectures autres que `do`, trois `null`, quatre m
 `disagreesOn` nul ; sa seconde relecture fait de `sacredHeartColor`, confirmation à `do`, un
 désaccord à `null`, mesuré ; l'ordinaire de la messe ajoute neuf `null` et une mesure,
 `lowMassIncensation` ; l'office divin ajoute onze `null` à chacun ; le lot L7 établit la lecture de cinq entrées et donne
-les jours de désaccord de neuf, dont trois nouvelles.)
+les jours de désaccord de neuf, dont trois nouvelles ; la réunion des huit heures, ceux de sept.)
 
 Réglages courants (politique A) : 36 entrées `provisional`, 49 `pending`, aucune `decided`. Les 22
 entrées réglées sur une autre option que `do` :

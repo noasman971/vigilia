@@ -79,7 +79,7 @@ const sortKeys = (keys: readonly string[]): readonly string[] => [...keys].sort(
 test('le registre dit ce que change aujourd’hui chaque option des décisions des heures', () => {
   // Deux options essayées pour une même entrée demanderaient une autre clé que `id`.
   expect(new Set(WRITTEN.map(({ id }) => id)).size).toBe(WRITTEN.length);
-  expect(WRITTEN).toHaveLength(9);
+  expect(WRITTEN).toHaveLength(16);
   const impacts = measureImpacts();
   const measured = WRITTEN.map(({ id, option }) => {
     const { days, keys } = impacts.get(id)!;

@@ -1,4 +1,4 @@
-// Côté Vigilia des heures (lots L6 à L11 et L14) : clés rendues, noms et formes de l'oracle, décisions du jour et de
+// Côté Vigilia des heures (lots L6 à L14) : clés rendues, noms et formes de l'oracle, décisions du jour et de
 // l'heure. Instantané en mémoire, textes de remplissage : ni base, ni texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
@@ -95,6 +95,25 @@ const TEXTS = [
       '',
     ),
   ),
+  template(
+    'Matutinum',
+    ...['#Invitatorium', '', '#Hymnus', '', '#Psalmi cum lectionibus', '', '#Oratio', ''],
+  ),
+  // Mercredi : douze psaumes d'un psautier de remplissage ; ils ne sont pas dans la base.
+  text(
+    'Psalterium/Psalmi/Psalmi matutinum',
+    'Day3',
+    [1, 2, 3]
+      .flatMap((nocturn) => [
+        ...[1, 2, 3].map((psalm) => `Antiphona ${nocturn}${psalm}.;;3${nocturn}${psalm}`),
+        'V. Versus fictus.',
+        'R. Responsum fictum.',
+      ])
+      .join('\n'),
+  ),
+  text('Psalterium/Special/Matutinum Special', 'Day3 Hymnus', 'Hymnus fictus.'),
+  text('Tempora/Pent06-3', 'Lectio1', 'Lectio prima ficta.'),
+  text('Tempora/Pent06-3', 'Responsory1', 'R. Responsorium fictum.'),
   template('Prima', '#Incipit', 'V. Initium fictum.'),
   template('Minor', '#Incipit', 'V. Initium fictum.', '', '#Capitulum Responsorium Versus', ''),
   template('Completorium', '#Canticum: Nunc dimittis', '', '#Conclusio', 'V. Finis fictus.', ''),
@@ -124,8 +143,7 @@ const OFFICE_KEYS = ['winner', 'rank', 'side', 'commune', 'dayOfWeek', 'laudsSch
 
 describe('createEngineHoursSide', () => {
   it('lots L6 et L7 : quel office, couleur et semaines, dans la forme de l’oracle', () => {
-    // Matines : la seule heure dont aucun texte ne se compare encore.
-    expect(SIDE.computeHour('2026-07-08', 'matins', DIVINUM_OFFICIUM)).toEqual({
+    expect(SIDE.computeHour('2026-07-08', 'matins', DIVINUM_OFFICIUM)).toMatchObject({
       winner: 'Tempora/Pent06-3',
       rank: 1,
       side: 2,
@@ -218,6 +236,36 @@ describe('createEngineHoursSide', () => {
       shortResponsory: null,
       versicleInPlaceOfChapter: 'V. Versus fictus.\n',
     });
+  });
+
+  it('lots L12 et L13 : Matines ; un texte absent s’écrit, il ne passe pas pour une partie qui ne se dit pas', () => {
+    const values = SIDE.computeHour('2026-07-08', 'matins', DIVINUM_OFFICIUM);
+    expect(values).toMatchObject({
+      invitatory: expect.stringContaining('<absence : ') as string,
+      hymn: 'v. Hymnus fictus.\n',
+      teDeum: false,
+    });
+    const listTexts = (key: string) => values[key] as readonly string[];
+    // Un nocturne : ses psaumes, puis son verset.
+    const [psalmody, versicle, ...others] = listTexts('nocturns');
+    expect(others).toEqual([]);
+    expect(psalmody?.match(/&psalm\(/gu)).toHaveLength(9);
+    expect(versicle).toBe('V. Versus fictus.\nR. Responsum fictum.\n');
+    expect(listTexts('lessons')).toEqual([
+      'Lectio prima ficta.\n$Tu autem\n',
+      expect.stringContaining('<absence : '),
+      expect.stringContaining('<absence : '),
+    ]);
+    expect(listTexts('responsories')[0]).toBe('R. Responsorium fictum.\n');
+    for (const key of ['absolutions', 'benedictions', 'responsories'] as const) {
+      expect(listTexts(key).join('\n'), key).toContain('<absence : ');
+    }
+    // L'heure entière dit les leçons à leur place, dans les nocturnes, et l'oraison du jour.
+    expect(values.text).toContain('Lectioprimaficta.');
+    const script = values.script as readonly string[];
+    expect(script.map((section) => section.split('\n')[0])).toEqual([
+      ...['#Invitatorium', '#Hymnus', '#Psalmi cum lectionibus', '#Oratio'],
+    ]);
   });
 
   it('lots L10 et L14 : Laudes, Vêpres et Prime ; une partie qui ne se dit pas est vide, une absence s’écrit', () => {

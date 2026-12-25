@@ -11,6 +11,7 @@ import {
   createPart,
   type HourProviders,
   type HourScriptBlock,
+  type HourScriptCall,
   type HourScriptItem,
   type HourScriptText,
   type HourSectionTitle,
@@ -44,7 +45,7 @@ function settleItem(context: HourContext, item: HourItem): HourItem {
 /** Morceaux d'un paragraphe : les textes qui se suivent sont développés ensemble. */
 function composeItems(
   context: HourContext,
-  items: readonly HourScriptItem[],
+  items: readonly Exclude<HourScriptItem, HourScriptCall>[],
   circumstances: PrayerCircumstances,
 ): readonly HourItem[] {
   const composed: HourItem[] = [];
@@ -66,13 +67,34 @@ function composeItems(
   return composed;
 }
 
+/**
+ * Paragraphe rendu ; il est coupé à chaque appel qui a ses propres paragraphes. Sans titre ni morceau (il ne restait que des
+ * lignes vides, après une leçon de Matines par exemple), il n'est pas rendu.
+ */
 function composeBlock(
   context: HourContext,
   { title, items }: HourScriptBlock,
   circumstances: PrayerCircumstances,
-): HourBlock {
-  return { title, items: composeItems(context, items, circumstances) };
+): readonly HourBlock[] {
+  const at = items.findIndex(({ kind }) => kind === 'call');
+  const call = items[at];
+  if (call?.kind !== 'call') {
+    const texts = items.filter((item) => item.kind !== 'call');
+    const composed = composeItems(context, texts, circumstances);
+    return title === null && composed.length === 0 ? [] : [{ title, items: composed }];
+  }
+  const compose = (block: HourScriptBlock): readonly HourBlock[] =>
+    composeBlock(context, block, circumstances);
+  return [
+    ...compose({ title, items: items.slice(0, at) }),
+    ...(call.blocks ?? []).flatMap(compose),
+    ...compose({ title: null, items: items.slice(at + 1) }),
+  ];
 }
+
+/** Vrai si un appel du paragraphe attend encore le lot qui le compose. */
+const hasPendingCall = ({ items }: HourScriptBlock): boolean =>
+  items.some((item) => item.kind === 'call' && (item.blocks === null || item.blocks.some(hasPendingCall)));
 
 /** Vrai si un paragraphe composé ne dit rien : sans titre, et au plus des lignes vides (« _ » seul compris). */
 const isMuteBlock = ({ title, items }: HourBlock): boolean =>
@@ -83,16 +105,18 @@ const isMuteBlock = ({ title, items }: HourBlock): boolean =>
 
 /**
  * Partie composée, sans son étiquette. Une partie assemblée qui ne dit rien (texte que ses conditions vident) devient une
- * omission `empty-text` : jamais une partie muette.
+ * omission `empty-text` : jamais une partie muette. Un appel que son lot ne compose pas encore la laisse « pas
+ * assemblée ».
  */
 function composePart(
   context: HourContext,
   { key, blocks: scriptBlocks, omission, isAssembled }: AssembledScriptPart,
   circumstances: PrayerCircumstances,
 ): Omit<HourPart, 'title'> {
-  const blocks = scriptBlocks.map((block) => composeBlock(context, block, circumstances));
-  if (!isAssembled || omission !== null || !blocks.every(isMuteBlock)) {
-    return { key, blocks, omission, isAssembled };
+  const blocks = scriptBlocks.flatMap((block) => composeBlock(context, block, circumstances));
+  const isComplete = isAssembled && !scriptBlocks.some(hasPendingCall);
+  if (!isComplete || omission !== null || !blocks.every(isMuteBlock)) {
+    return { key, blocks, omission, isAssembled: isComplete };
   }
   return { key, blocks: [], omission: createOmittedPart(key, 'empty-text').omission, isAssembled };
 }

@@ -328,7 +328,7 @@ describe('registre du moteur vu par la comparaison', () => {
     expect(measurement.unmeasured).toEqual([]);
   });
 
-  it('décisions des heures (lot L7) : point écrit, mais jamais consulté par le calendrier ni par la messe', () => {
+  it('décisions des heures : point écrit, mais jamais consulté par le calendrier ni par la messe', () => {
     for (const id of DECISION_POINTS_OF_THE_HOURS) {
       expect(ENGINE_DECISION_REGISTER.get(id)?.hasDecisionPoint, id).toBe(false);
     }
@@ -336,8 +336,8 @@ describe('registre du moteur vu par la comparaison', () => {
 
   it('--decision : refusé tant que le point de décision n’est pas écrit, ou s’il ne joue que dans les heures', () => {
     // Entrée de la phase 5 : pas de point de décision avant son lot.
-    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'january12Scripture', 'do')).toBe(
-      "january12Scripture n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'littleOfficeTeDeum', 'do')).toBe(
+      "littleOfficeTeDeum n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
     );
     expect(
       describeDecisionOptionProblem(

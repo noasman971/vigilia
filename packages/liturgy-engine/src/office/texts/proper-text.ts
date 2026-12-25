@@ -18,16 +18,37 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import { insertOfficeName } from './office-name.ts';
-import { readCommuneText, readOfficeText, type OfficeText, type OfficeTexts } from './office-texts.ts';
+import {
+  isCommonOfSaints,
+  readCommuneText,
+  readOfficeText,
+  type OfficeText,
+  type OfficeTexts,
+} from './office-texts.ts';
 
-/** Texte trouvé dans le propre ou dans le commun. */
-export type ProperText = OfficeText & {
+/** Où un texte a été trouvé. */
+export type ProperPlace = {
   readonly origin: 'proper' | 'common';
-  /** Section lue, celle de repli comprise (`Nocturn 2 Versum` pour `Versum Tertia`). */
-  readonly section: string;
   /** Office où la section a été trouvée : celui de l'heure, son commun, ou celui que ce commun cite. */
   readonly file: FileId;
 };
+
+/** Texte trouvé dans le propre ou dans le commun. */
+export type ProperText = OfficeText &
+  ProperPlace & {
+    /** Section lue, celle de repli comprise (`Nocturn 2 Versum` pour `Versum Tertia`). */
+    readonly section: string;
+  };
+
+/**
+ * D'où vient un texte, en mots, pour la phrase d'une règle (« Hymne : celle {source}. »). DO nomme « commun » tout office
+ * cité par le rang ou la [Rule] ; une fête reprise est nommée, jamais dite « commun » (`isCommonOfSaints`).
+ * @param place Où le texte a été trouvé.
+ */
+export function describeProperPlace({ origin, file }: ProperPlace): string {
+  if (origin === 'proper') return 'de l’office';
+  return isCommonOfSaints(file) ? `du commun (${file})` : `de ${file}, que l’office de ce jour reprend`;
+}
 
 /** Ce que cherche une partie. */
 export type ProperTextOptions = {

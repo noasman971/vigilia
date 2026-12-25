@@ -33,6 +33,7 @@ function describeBlocks({ blocks }: HourScriptPart): readonly string[] {
     items
       .map((item) => {
         if (item.kind === 'script') return item.text.replace(/\n+$/u, '');
+        if (item.kind === 'call') return item.token;
         return item.kind === 'absence' ? `<${item.file} [${item.section}]>` : `<${item.reason}>`;
       })
       .join('\n'),

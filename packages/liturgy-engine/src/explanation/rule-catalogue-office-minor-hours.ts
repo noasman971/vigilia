@@ -51,7 +51,7 @@ export const MINOR_HOUR_RULES = {
     decisionIds: [],
   },
   'minorhour.proper-antiphon': {
-    summary: 'Antienne des psaumes : celle que l’office écrit pour cette heure.',
+    summary: 'Antienne des psaumes : celle {source}, écrite pour cette heure.',
     citations: cr('166', '174'),
     doSource: [lines('ps', 'l. 215-216, 227-230')],
     isDoOnly: false,
@@ -107,7 +107,7 @@ export const MINOR_HOUR_RULES = {
     decisionIds: [],
   },
   'minorhour.proper-chapter': {
-    summary: 'Capitule : celui de l’office, ou de son commun.',
+    summary: 'Capitule : celui {source}.',
     citations: cr('241'),
     doSource: [lines(CHAPTERS, 'l. 228-257')],
     isDoOnly: false,
@@ -121,7 +121,14 @@ export const MINOR_HOUR_RULES = {
     decisionIds: [],
   },
   'minorhour.proper-responsory': {
-    summary: 'Répons bref et verset : ceux de l’office, ou de son commun.',
+    summary: 'Répons bref et verset : ceux {source}.',
+    citations: cr('244'),
+    doSource: [lines(CHAPTERS, 'l. 161-226')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'minorhour.proper-responsory-and-versicle': {
+    summary: 'Répons bref : celui {responsorySource}. Verset : celui {versicleSource}.',
     citations: cr('244'),
     doSource: [lines(CHAPTERS, 'l. 161-226')],
     isDoOnly: false,

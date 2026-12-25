@@ -20,7 +20,12 @@ import type { HourAbsence } from '../office-types.ts';
 import { findAntiphonOrVersicle, MAJOR_SPECIAL_FILE } from '../texts/antiphon-and-versicle.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { readFileText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import {
+  describeProperPlace,
+  findProperText,
+  type ProperPlace,
+  type ProperText,
+} from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import {
   isOfficeOfTime,
@@ -41,11 +46,21 @@ export function readMajorSpecialText(
 }
 
 /**
- * Vrai si un texte vient du psautier, et non de l'office ou de son commun.
- * @param found Texte de `findAntiphonOrVersicle`, qui ne dit pas où il l'a trouvé.
+ * Note d'où vient une partie que l'office ou son commun peut donner : de là, ou du psautier.
+ * @param context Contexte de l'heure.
+ * @param hour Heure.
+ * @param part Partie, dans le nom de sa règle.
+ * @param place Où le texte a été trouvé, ou `null` : au psautier.
  */
-export const isFromPsalter = (found: OfficeText | HourAbsence): boolean =>
-  'kind' in found || found.sources[0]?.file === MAJOR_SPECIAL_FILE;
+export function noteTextSource(
+  context: MajorHourContext,
+  hour: MajorHour,
+  part: 'versicle' | 'canticle-antiphon',
+  place: ProperPlace | null,
+): void {
+  if (place === null) noteSharedRule(context, hour, `psalter-${part}`);
+  else noteSharedRule(context, hour, `proper-${part}`, { source: describeProperPlace(place) });
+}
 
 /** Section du capitule. Vêpres disent celui de Laudes ; Noël en a un pour ses premières Vêpres. */
 function nameChapter({ office }: MajorHourContext): string {
@@ -60,7 +75,8 @@ function nameChapter({ office }: MajorHourContext): string {
 export function readMajorHourChapter(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
   const { texts } = context;
   const own = findProperText(texts, nameChapter(context), { followsVide: true });
-  noteSharedRule(context, hour, own === null ? 'season-chapter' : 'proper-chapter');
+  if (own === null) noteSharedRule(context, hour, 'season-chapter');
+  else noteSharedRule(context, hour, 'proper-chapter', { source: describeProperPlace(own) });
   const season = `${selectSeasonName('major-chapter', texts.day)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;
   const chapter = own ?? readMajorSpecialText(context, season);
   return 'kind' in chapter ? chapter : { text: completeChapter(chapter.text), sources: chapter.sources };
@@ -92,7 +108,7 @@ function nameHymn(context: MajorHourContext, hour: MajorHour): string {
 }
 
 /** Hymne de l'office ou de son commun, « vide » compris, ou `null`. */
-function findOwnHymn(context: MajorHourContext, hour: MajorHour): OfficeText | null {
+function findOwnHymn(context: MajorHourContext, hour: MajorHour): ProperText | null {
   const section = `${nameHymn(context, hour)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;
   const find = (name: string) => findProperText(context.texts, name, { followsVide: true });
   const isSecondVespers = hour === 'vespers' && context.office.side === 3;
@@ -130,9 +146,22 @@ function readSeasonHymn(context: MajorHourContext, hour: MajorHour): OfficeText 
  */
 export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
   const own = findOwnHymn(context, hour);
-  if (own !== null) noteSharedRule(context, hour, 'proper-hymn');
+  if (own !== null) noteSharedRule(context, hour, 'proper-hymn', { source: describeProperPlace(own) });
   const hymn = own ?? readSeasonHymn(context, hour);
   return 'kind' in hymn ? hymn : { text: markHymnStanzas(hymn.text), sources: hymn.sources };
+}
+
+/** Dimanche après l'Ascension : seul office du temps dont DO échange les versets de Laudes et de Vêpres. */
+const SUNDAY_AFTER_ASCENSION = 'Tempora/Pasc6-0';
+
+/**
+ * Note d'où vient le verset. Le dimanche après l'Ascension, c'est un usage de DO, que VAR n. 30a contredit : question au
+ * propriétaire (ADR 0010, section 10, point 32).
+ */
+function noteVersicleSource(context: MajorHourContext, hour: MajorHour, place: ProperPlace | null): void {
+  if (place?.origin === 'proper' && context.office.file === SUNDAY_AFTER_ASCENSION) {
+    noteSharedRule(context, hour, 'sunday-after-ascension-versicle');
+  } else noteTextSource(context, hour, 'versicle', place);
 }
 
 /**
@@ -142,6 +171,6 @@ export function readMajorHourHymn(context: MajorHourContext, hour: MajorHour): O
  */
 export function readMajorHourVersicle(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
   const versicle = findAntiphonOrVersicle(context.texts, 'Versum', selectTextSide(context, hour));
-  noteSharedRule(context, hour, isFromPsalter(versicle) ? 'psalter-versicle' : 'proper-versicle');
-  return versicle;
+  noteVersicleSource(context, hour, 'kind' in versicle ? null : versicle.place);
+  return 'kind' in versicle ? versicle : { text: versicle.text, sources: versicle.sources };
 }

@@ -284,7 +284,7 @@ describe('prières appelées', () => {
     }
   });
 
-  test('&teDeum : l’hymne de la base, sans la ligne de titre de DO (lot L13)', () => {
+  test('&teDeum : l’hymne de la base, sans la ligne de titre de DO', () => {
     const [hymn, ...others] = expandPrayer(createFeria(), '&teDeum');
     expect(others).toEqual([]);
     expect(hymn).toMatchObject({

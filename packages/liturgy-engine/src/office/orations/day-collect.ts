@@ -75,6 +75,12 @@ function readFirst(
   return null;
 }
 
+/**
+ * Fichier où l'oraison se lit, pour la phrase de sa règle : celui de la semaine du mois aux Quatre-Temps de septembre
+ * (`Tempora/093-3`), et non celui de l'office.
+ */
+const describePlace = ({ sources }: OfficeText) => ({ file: sources[0]!.file });
+
 /** Oraison du jour, dans l'ordre de DO : l'office, le commun, les autres côtés de l'office, le dimanche. */
 function findCollect(context: HourContext): FoundCollect | null {
   const { office, texts } = context;
@@ -84,9 +90,8 @@ function findCollect(context: HourContext): FoundCollect | null {
 
   const own = findOwnCollect(context, chosen);
   if (own !== null) {
-    noteOrationRule(texts, sunday === null ? 'oration.own-collect' : 'oration.sunday-collect', {
-      file: chosen.file,
-    });
+    const rule = sunday === null ? 'oration.own-collect' : 'oration.sunday-collect';
+    noteOrationRule(texts, rule, describePlace(own));
     return { text: own, office: chosen };
   }
 
@@ -103,7 +108,7 @@ function findCollect(context: HourContext): FoundCollect | null {
   const otherSides = side === 2 ? ['Oratio 3', 'Oratio 1'] : ['Oratio 2', `Oratio ${4 - side}`];
   const other = readFirst(otherSides, (section) => readOfficeText(texts, chosen, section));
   if (other !== null) {
-    noteOrationRule(texts, 'oration.own-collect', { file: chosen.file });
+    noteOrationRule(texts, 'oration.own-collect', describePlace(other));
     return { text: other, office: chosen };
   }
 
@@ -111,7 +116,7 @@ function findCollect(context: HourContext): FoundCollect | null {
   const preceding = openOfficeFile(texts.reader, `Tempora/${texts.day.week}-0`);
   const found = readFirst(['Oratio', 'Oratio 2'], (section) => readOfficeText(texts, preceding, section));
   if (found === null) return null;
-  noteOrationRule(texts, 'oration.sunday-collect', { file: preceding.file });
+  noteOrationRule(texts, 'oration.sunday-collect', describePlace(found));
   return { text: found, office: preceding };
 }
 

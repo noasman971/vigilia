@@ -58,13 +58,9 @@ export function buildChapterParts(
   chapter: OfficeText | HourAbsence,
   { responsory, versicle }: ResponsoryAndVersicle,
 ): readonly HourScriptPart[] {
-  const own =
-    responsory === null
-      ? []
-      : [createPart('short-responsory', [createScriptText(responsory, SEPARATOR_LINE)])];
   return [
     createPart('chapter', [createScriptText(chapter)]),
-    ...own,
+    createPart('short-responsory', [createScriptText(responsory, SEPARATOR_LINE)]),
     createPart('versicle', [createScriptText(versicle, SEPARATOR_LINE)]),
   ];
 }

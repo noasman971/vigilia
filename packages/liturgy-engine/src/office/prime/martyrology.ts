@@ -26,6 +26,7 @@ import { computeDayOfWeek, type CivilDate } from '../../dates/civil-date.ts';
 import { computeSanctoralKey, LEAP_DAY_SANCTORAL_KEY } from '../../dates/sanctoral-day.ts';
 import { readMinorHourSection } from '../minor-hours/minor-hour-texts.ts';
 import { createScriptText, type ScriptItem } from '../minor-hours/script-parts.ts';
+import type { HourAbsence } from '../office-types.ts';
 import { OFFICE_PRAYERS_FILE } from '../prayers/prayer-texts.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
 import { computeMoonDay } from './moon.ts';
@@ -33,6 +34,7 @@ import { notePrimeRule, type PrimeContext, type PrimeRuleId } from './prime-cont
 
 /** Annonces des fêtes mobiles : une section par jour de la semaine liturgique, « Pasc5-4 ». */
 const MOVABLE_FILE: FileId = 'Martyrologium/Mobile';
+const CHRIST_THE_KING = '10-DU';
 
 /** Jours de la lune, de 1 à 30 (`@ordinals`, l. 806-815). */
 const MOON_DAY_NAMES: readonly string[] = [
@@ -65,7 +67,7 @@ const isOfficeOfTheDead = ({ texts }: PrimeContext): boolean => {
 function nameMovableAnnouncement(context: PrimeContext): string {
   const { date, dayOfWeek } = context.office;
   if (isOfficeOfTheDead(context)) return 'Defuncti';
-  if (isEveOfChristTheKing(date, dayOfWeek)) return '10-DU';
+  if (isEveOfChristTheKing(date, dayOfWeek)) return CHRIST_THE_KING;
   return `${computeNextDayWeek(date, 'horas')}-${computeDayOfWeek(computeNextDay(date))}`;
 }
 
@@ -78,11 +80,18 @@ const SAME_DAY_RULES: Readonly<Record<string, PrimeRuleId>> = {
   'Pasc0-1': 'prime.martyrology-easter',
 };
 
-/** Annonce d'une fête mobile, ou `null`. Deux lignes vides la séparent des éloges, comme chez DO. */
-function readMovableAnnouncement(context: PrimeContext): OfficeText | null {
+/**
+ * Annonce d'une fête mobile, ou `null`. Deux lignes vides la séparent des éloges, comme chez DO. Celle que DO nomme dans
+ * son code (Pâques, le Christ Roi, les défunts) est dite absente si la base ne l'a pas ; pour un autre jour, rien ne dit
+ * qu'il devrait en avoir une.
+ */
+function readMovableAnnouncement(context: PrimeContext): OfficeText | HourAbsence | null {
   const name = nameMovableAnnouncement(context);
   const found = readFileText(context.texts, MOVABLE_FILE, name);
-  if (found === null) return null;
+  if (found === null) {
+    const isExpected = name === CHRIST_THE_KING || Object.hasOwn(SAME_DAY_RULES, name);
+    return isExpected ? { kind: 'absence', file: MOVABLE_FILE, section: name } : null;
+  }
   notePrimeRule(context, SAME_DAY_RULES[name] ?? 'prime.martyrology-movable-announcement');
   return { ...found, text: `r. ${found.text}\n` };
 }
@@ -96,11 +105,19 @@ function markEntries(text: string): string {
   return lines.map((line) => (line.length > 4 && !line.startsWith('/:') ? `r. ${line}` : line)).join('\n');
 }
 
-/** Éloges du jour annoncé, ou `null` : ce jour n'a que son titre (24 février d'une année bissextile). */
-function readEntries({ texts }: PrimeContext, file: FileId): OfficeText | null {
-  const found = readFileText(texts, file, 'Martyrologium');
-  const text = markEntries(found?.text ?? '');
-  return found === null || text === '' ? null : { ...found, text };
+/** Section des éloges. */
+const ENTRIES = 'Martyrologium';
+
+/**
+ * Éloges du jour annoncé. `null` : ce jour n'a que son titre (24 février d'une année bissextile, seul fichier de DO sans
+ * cette section), ou ses conditions les ôtent tous. Ailleurs, une section qui manque est une absence.
+ */
+function readEntries({ texts }: PrimeContext, file: FileId, key: string): OfficeText | HourAbsence | null {
+  const found = readFileText(texts, file, ENTRIES);
+  if (found === null)
+    return key === LEAP_DAY_SANCTORAL_KEY ? null : { kind: 'absence', file, section: ENTRIES };
+  const text = markEntries(found.text);
+  return text === '' ? null : { ...found, text };
 }
 
 /** Date du jour annoncé, sa lune et l'année. DO laisse une ligne vide après elles (l. 187, 817). */
@@ -124,7 +141,7 @@ export function readMartyrology(context: PrimeContext): readonly ScriptItem[] {
   const key = computeSanctoralKey(announcedDay);
   if (key === LEAP_DAY_SANCTORAL_KEY) notePrimeRule(context, 'prime.martyrology-leap-day');
   const file: FileId = `Martyrologium/${key}`;
-  const entries = readEntries(context, file);
+  const entries = readEntries(context, file, key);
   const announcement = entries === null ? null : readMovableAnnouncement(context);
   return [
     readHeading(context, file, announcedDay),

@@ -300,15 +300,12 @@ const MATINS_EXAMPLES: readonly Example[] = [
     (r) => r.matins.teDeum,
     'omitted',
   ),
-  // Reports de l'Écriture : reconnus, pas portés. Aucun champ ne les donne.
+  example('`StJamesRule=`', ['2026-05-11', 'office', 'StJamesRule=Jas'], (r) => r.matins.apostleBooks, [
+    'Jas',
+  ]),
+  // Report d'un début de livre : reconnu, pas porté. Aucun champ ne le donne.
   example(
-    '`StJamesRule=`, `Initia cum Responsory`',
-    ['2026-05-11', 'office', 'StJamesRule=Jas'],
-    (r) => r.unknownWords,
-    [],
-  ),
-  example(
-    '`StJamesRule=`, `Initia cum Responsory`',
+    '`Initia cum Responsory`',
     ['2026-06-01', 'temporal', 'Initia cum responsory'],
     (r) => r.unknownWords,
     [],

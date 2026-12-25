@@ -6,10 +6,11 @@
  * Rapport seulement : un temps, même au-dessus du budget, ne donne jamais un code d'échec.
  */
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
-import { FIRST_SUPPORTED_YEAR, LAST_SUPPORTED_YEAR } from '@vigilia/liturgy-engine';
+import { FIRST_SUPPORTED_YEAR, LAST_SUPPORTED_YEAR, OFFICE_HOURS } from '@vigilia/liturgy-engine';
 import { formatCount } from '../fidelity-report.ts';
 import { resolveRepositoryPath } from '../paths.ts';
 import type { EngineMeasurement, SeriesSummary, Summary } from './measure-engine.ts';
+import type { HoursMeasurement, HoursSeriesSummary } from './measure-hours.ts';
 import { DEFAULT_ORACLE_YEARS } from './oracle-command.ts';
 import { DEFAULT_LITURGY_REPORT_DIRECTORY } from './oracle-paths.ts';
 
@@ -22,10 +23,20 @@ export const MEASURE_EXIT_CODES = {
 
 /** Rappel de l'usage, ajouté aux erreurs d'options. */
 export const MEASURE_USAGE =
-  'Usage : npm run liturgie:mesurer [-- --from <année> --to <année> --base <base> --output <dossier>]';
+  'Usage : npm run liturgie:mesurer [-- --hours --from <année> --to <année> --base <base> --output <dossier>]';
+
+/**
+ * Objectif de la spécification pour une journée, sur un téléphone de milieu de gamme (`PROMPT_CLAUDE_CODE.md`). Aucun mode
+ * de Node n'est un téléphone : les durées des heures s'y comparent à titre indicatif.
+ */
+export const PHONE_DAY_OBJECTIVE_MILLISECONDS = 50;
+
+/** Ce qui est mesuré : le jour et sa messe, ou les huit heures de l'office. */
+export type MeasureSubject = 'day' | 'hours';
 
 /** Options de la ligne de commande (chemins absolus). */
 export type MeasureCommandOptions = {
+  subject: MeasureSubject;
   firstYear: number;
   lastYear: number;
   base: string;
@@ -80,15 +91,18 @@ function applyOption(options: MeasureCommandOptions, name: string, value: string
  */
 export function readMeasureCommandOptions(args: readonly string[]): MeasureCommandOptions {
   const options: MeasureCommandOptions = {
+    subject: 'day',
     firstYear: DEFAULT_ORACLE_YEARS.first,
     lastYear: DEFAULT_ORACLE_YEARS.last,
     base: resolveRepositoryPath(DEFAULT_CONTENT_PATHS.publicDatabase),
     output: DEFAULT_LITURGY_REPORT_DIRECTORY,
   };
-  for (let index = 0; index < args.length; index += 2) {
-    const value = args[index + 1];
-    if (value === undefined || !applyOption(options, args[index]!, value)) {
-      throw new Error(`Argument inconnu ou sans valeur : ${args.slice(index).join(' ')}\n${MEASURE_USAGE}`);
+  const valued = args.filter((argument) => argument !== '--hours');
+  if (valued.length < args.length) options.subject = 'hours';
+  for (let index = 0; index < valued.length; index += 2) {
+    const value = valued[index + 1];
+    if (value === undefined || !applyOption(options, valued[index]!, value)) {
+      throw new Error(`Argument inconnu ou sans valeur : ${valued.slice(index).join(' ')}\n${MEASURE_USAGE}`);
     }
   }
   if (options.firstYear > options.lastYear) {
@@ -109,7 +123,7 @@ export type WorkerFiles = {
  * Arguments de Node pour le processus mesuré : options du mode d'abord, puis le script et ses arguments.
  * @param mode Mode mesuré.
  * @param files Chargeur et script.
- * @param options Base et plage.
+ * @param options Base, plage, et ce qui est mesuré.
  */
 export function buildWorkerArguments(
   mode: MeasureMode,
@@ -126,14 +140,21 @@ export function buildWorkerArguments(
     options.base,
     String(options.firstYear),
     String(options.lastYear),
+    options.subject,
   ];
 }
 
-/** Ce qu'écrit le processus mesuré : la mesure, et ce qui montre son mode. */
-export type WorkerMeasurement = EngineMeasurement & {
+/** Ce qui montre le mode du processus mesuré. */
+type WorkerMode = {
   /** Vrai si WebAssembly existe dans le processus mesuré. */
   readonly hasWebAssembly: boolean;
 };
+
+/** Ce qu'écrit le processus mesuré : la mesure, et ce qui montre son mode. */
+export type WorkerMeasurement = EngineMeasurement & WorkerMode;
+
+/** La même chose pour les heures (`--hours`). */
+export type WorkerHoursMeasurement = HoursMeasurement & WorkerMode;
 
 /** Fin du processus mesuré, telle que la rend `spawnSync`. */
 export type WorkerOutcome = {
@@ -150,12 +171,15 @@ export type WorkerOutcome = {
  * @throws Error si le processus n'a pas démarré, a échoué, ou n'a pas tourné dans le mode demandé : sans ce
  *   contrôle, un `--jitless` perdu donnerait les durées de Node ordinaire sous le nom de l'autre mode.
  */
-export function readWorkerMeasurement(mode: MeasureMode, outcome: WorkerOutcome): WorkerMeasurement {
+export function readWorkerMeasurement<Measurement extends WorkerMode = WorkerMeasurement>(
+  mode: MeasureMode,
+  outcome: WorkerOutcome,
+): Measurement {
   if (outcome.error !== undefined) throw outcome.error;
   if (outcome.status !== 0) {
     throw new Error(`${mode.label}, code ${outcome.status} : ${outcome.stderr.trim()}`);
   }
-  const measurement = JSON.parse(outcome.stdout) as WorkerMeasurement;
+  const measurement = JSON.parse(outcome.stdout) as Measurement;
   if (measurement.hasWebAssembly !== mode.hasWebAssembly) {
     const found = measurement.hasWebAssembly ? 'WebAssembly présent' : 'WebAssembly absent';
     throw new Error(`${mode.label} : mode non appliqué au processus mesuré (${found}).`);
@@ -180,20 +204,38 @@ function describeBudget(total: Summary, budget: number): string {
   return `budget de ${budget} ms au chaud : médiane ${describe(total.median)}, 95e centile ${describe(total.p95)}`;
 }
 
-/** Lignes d'une série au chaud. */
-function describeSeries(label: string, series: SeriesSummary, budget: number): string[] {
+/** Lectures et jours les plus lents d'une série. */
+function describeReadings(
+  series: Pick<SeriesSummary, 'textLookups' | 'sqlQueries' | 'slowestDays'>,
+): string[] {
   const slowest = series.slowestDays.map(
     ({ date, totalMilliseconds }) => `${date} (${formatMilliseconds(totalMilliseconds)})`,
   );
   return [
+    `  lectures par jour : ${formatCounts(series.textLookups)} appels à TextLookup, ${formatCounts(series.sqlQueries)} requêtes SQL ;`,
+    `  jours les plus lents : ${slowest.join(', ')} ;`,
+  ];
+}
+
+/** Lignes d'une série au chaud. */
+function describeSeries(label: string, series: SeriesSummary, budget: number): string[] {
+  return [
     `- au chaud, ${label}, ms par jour (médiane / 95e centile / maximum) : ${formatDurations(series.totalMilliseconds)} ;`,
     `  jour ${formatDurations(series.computeDayMilliseconds)} ; plan de la messe ${formatDurations(series.planMassMilliseconds)} ; ` +
       `propres ${formatDurations(series.composeMassMilliseconds)} ; dont SQL ${formatDurations(series.sqlMilliseconds)} ;`,
-    `  lectures par jour : ${formatCounts(series.textLookups)} appels à TextLookup, ${formatCounts(series.sqlQueries)} requêtes SQL ;`,
-    `  jours les plus lents : ${slowest.join(', ')} ;`,
+    ...describeReadings(series),
     `  ${describeBudget(series.totalMilliseconds, budget)} ;`,
   ];
 }
+
+/** Ligne du départ à froid. */
+const describeCold = ({ cold }: EngineMeasurement | HoursMeasurement) =>
+  `- à froid : ${formatMilliseconds(cold.totalMilliseconds)} ms (ouverture ${formatMilliseconds(cold.openMilliseconds)}, ` +
+  `instantané du calendrier ${formatMilliseconds(cold.readCalendarDataMilliseconds)}, premier jour ${formatMilliseconds(cold.firstDay.totalMilliseconds)}) ;`;
+
+/** Ligne du tas. */
+const describeHeap = ({ heapBytes }: EngineMeasurement | HoursMeasurement) =>
+  `- tas en fin de série : ${(heapBytes / 1_000_000).toFixed(0)} Mo.`;
 
 /**
  * Lignes affichées pour un mode de Node.
@@ -201,14 +243,52 @@ function describeSeries(label: string, series: SeriesSummary, budget: number): s
  * @param measurement Sa mesure.
  */
 export function describeMeasurement(mode: MeasureMode, measurement: EngineMeasurement): string[] {
-  const { cold, warm, warmFreshTexts, heapBytes } = measurement;
+  const { warm, warmFreshTexts } = measurement;
   const budget = mode.warmDayBudgetMilliseconds;
   return [
     `${mode.label} :`,
-    `- à froid : ${formatMilliseconds(cold.totalMilliseconds)} ms (ouverture ${formatMilliseconds(cold.openMilliseconds)}, ` +
-      `instantané du calendrier ${formatMilliseconds(cold.readCalendarDataMilliseconds)}, premier jour ${formatMilliseconds(cold.firstDay.totalMilliseconds)}) ;`,
+    describeCold(measurement),
     ...describeSeries('textes gardés', warm, budget),
     ...describeSeries('textes relus chaque jour', warmFreshTexts, budget),
-    `- tas en fin de série : ${(heapBytes / 1_000_000).toFixed(0)} Mo.`,
+    describeHeap(measurement),
+  ];
+}
+
+/** Une heure : ses durées, et les jours où elle n'est pas entière. */
+function describeHour(hour: (typeof OFFICE_HOURS)[number], { hours, days }: HoursSeriesSummary): string {
+  const { milliseconds, wholeDays } = hours[hour];
+  const state =
+    wholeDays === days
+      ? 'entière chaque jour'
+      : `ENTIÈRE : ${formatCount(wholeDays)} SUR ${formatCount(days)} JOURS`;
+  return `  ${hour} : ${formatDurations(milliseconds)} (${state}) ;`;
+}
+
+/** Ce que vaut le total : rien de définitif tant qu'une heure n'est pas entière. */
+function describeWholeness({ hours, days }: HoursSeriesSummary): string {
+  const partial = OFFICE_HOURS.filter((hour) => hours[hour].wholeDays < days);
+  if (partial.length === 0) return '  les huit heures sont entières chaque jour ;';
+  const names = partial.join(', ');
+  return `  TOTAL PARTIEL : heures que le moteur ne compose pas encore en entier chaque jour : ${names} ; le jour complet sera plus long ;`;
+}
+
+/**
+ * Lignes affichées pour un mode de Node, mesure des heures (`--hours`).
+ * @param mode Mode mesuré.
+ * @param measurement Sa mesure.
+ */
+export function describeHoursMeasurement(mode: MeasureMode, measurement: HoursMeasurement): string[] {
+  const { warmFreshTexts: series } = measurement;
+  const { median, p95 } = series.totalMilliseconds;
+  const compare = (value: number) => (value <= PHONE_DAY_OBJECTIVE_MILLISECONDS ? 'en dessous' : 'au-dessus');
+  return [
+    `${mode.label} :`,
+    describeCold(measurement),
+    `- au chaud, textes relus chaque jour, ms pour les huit heures d'un jour (médiane / 95e centile / maximum) : ${formatDurations(series.totalMilliseconds)} ; dont SQL ${formatDurations(series.sqlMilliseconds)} ;`,
+    ...OFFICE_HOURS.map((hour) => describeHour(hour, series)),
+    describeWholeness(series),
+    ...describeReadings(series),
+    `  objectif de ${PHONE_DAY_OBJECTIVE_MILLISECONDS} ms par jour sur un téléphone (indicatif ici) : médiane ${compare(median)}, 95e centile ${compare(p95)} ;`,
+    describeHeap(measurement),
   ];
 }

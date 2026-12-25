@@ -8,7 +8,12 @@ import {
 import type { HourAbsence } from '../../../src/office/office-types.ts';
 import type { OfficeText } from '../../../src/office/texts/office-texts.ts';
 import { officeSections } from '../../support/office-texts.ts';
-import { createTestMajorHour, listMajorRules, type TestMajorHour } from '../../support/major-hours.ts';
+import {
+  createTestMajorHour,
+  listMajorRules,
+  listMajorSteps,
+  type TestMajorHour,
+} from '../../support/major-hours.ts';
 
 const MAJOR_SPECIAL = 'Psalterium/Special/Major Special';
 
@@ -41,6 +46,30 @@ function read(
   const text = describeFound(part(context, input.hour ?? 'lauds'));
   return { text, rules: listMajorRules(context) };
 }
+
+describe('l’explication dit d’où vient le texte', () => {
+  const PARTS = [
+    ['Capitulum Laudes', readMajorHourChapter, '!Fict 2:2\nFictum.', 'lauds.proper-chapter'],
+    ['Hymnus Laudes', readMajorHourHymn, 'Fictus.', 'lauds.proper-hymn'],
+    ['Versum 2', readMajorHourVersicle, 'V. Fictus.\nR. Fictum.', 'lauds.proper-versicle'],
+  ] as const;
+
+  test.each(PARTS)('[%s] : office, commun, fête reprise', (section, readPart, text, ruleId) => {
+    const listSteps = (input: TestMajorHour) => {
+      const context = createTestMajorHour({ ...input, headers: PSALTER });
+      readPart(context, 'lauds');
+      return listMajorSteps(context);
+    };
+    const sections = { [section]: text };
+    expect(listSteps({ own: sections })).toEqual([[ruleId, { source: 'de l’office' }]]);
+    expect(listSteps({ common: { type: 'ex', sections } })).toEqual([
+      [ruleId, { source: 'du commun (Commune/C4a)' }],
+    ]);
+    expect(listSteps({ common: { type: 'ex', file: 'Sancti/12-25', sections } })).toEqual([
+      [ruleId, { source: 'de Sancti/12-25, que l’office de ce jour reprend' }],
+    ]);
+  });
+});
 
 describe('capitule', () => {
   const readChapter = (input: TestMajorHour) => read(readMajorHourChapter, input);
@@ -210,6 +239,18 @@ describe('verset', () => {
     expect(readVersicle({ own, hour: 'vespers' }).text).toBe('V. Tertium.');
     expect(readVersicle({ own, hour: 'vespers', day: { side: 1 } }).text).toBe('V. Primum.');
     expect(readVersicle({ own }).rules).toEqual(['lauds.proper-versicle']);
+  });
+
+  test('dimanche après l’Ascension : celui de DO, dit propre à DO ; les autres offices, non', () => {
+    const own = { 'Versum 2': 'V. Secundum.', 'Versum 3': 'V. Tertium.' };
+    const readRules = (input: TestMajorHour) =>
+      readVersicle({ own, ...input }).rules.filter((id) => id.endsWith('versicle'));
+    const day = { file: 'Tempora/Pasc6-0', week: 'Pasc6', dayOfWeek: 0 } as const;
+    expect(readRules({ day })).toEqual(['lauds.sunday-after-ascension-versicle']);
+    expect(readRules({ day, hour: 'vespers' })).toEqual(['vespers.sunday-after-ascension-versicle']);
+    expect(readRules({ day: { ...day, file: 'Tempora/Pasc6-1' } })).toEqual(['lauds.proper-versicle']);
+    // Sans verset à lui, il dirait celui du psautier : la règle ordinaire.
+    expect(readRules({ day, own: {} })).toEqual(['lauds.psalter-versicle']);
   });
 
   test('du psautier, sinon', () => {
