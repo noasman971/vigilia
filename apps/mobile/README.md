@@ -89,7 +89,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
-| `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`). Logique seule : ni stockage, ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
+| `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`) ; coffre chiffré et sa clé (`vault.ts`, `device-vault.ts`). Employé nulle part : ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |

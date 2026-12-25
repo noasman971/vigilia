@@ -92,8 +92,8 @@ modèle), avant que la variable soit posée. Cela concerne la machine de dévelo
 
 ## Prévu
 
-Rien de ce tableau n'existe encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
-des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
+Rien de ce tableau ne sert encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
+des préférences, sans sonner. Le coffre du carnet de confession est codé, mais aucun écran n'y mène : l'app n'y écrit rien. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
