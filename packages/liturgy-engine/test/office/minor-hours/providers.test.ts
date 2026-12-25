@@ -14,6 +14,7 @@ import { officeSections } from '../../support/office-texts.ts';
 const readItems = (items: readonly HourScriptItem[]) =>
   items.map((item) => {
     if (item.kind === 'script') return item.text;
+    if (item.kind === 'call') return item.token;
     return item.kind === 'absence' ? `<${item.section}>` : `<${item.reason}>`;
   });
 

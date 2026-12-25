@@ -3,7 +3,7 @@
 // du triduum et du 2 novembre est confronté à Divinum Officium par `test:oracle`.
 import { describe, expect, it } from 'vitest';
 import { composeHour } from '../../src/office/compose-hour.ts';
-import { createPart } from '../../src/office/hour-provider.ts';
+import { createPart, type HourScriptCall, type HourScriptItem } from '../../src/office/hour-provider.ts';
 import { listScriptSections } from '../../src/office/hour-script-section.ts';
 import { buildHourScript } from '../../src/office/hour-script.ts';
 import type { ComposedHour, HourBlock, HourPart } from '../../src/office/office-types.ts';
@@ -100,6 +100,54 @@ describe('composeHour : une heure du gabarit', () => {
     expect(listTexts(partOf(compose(given('Pent06')), 'conclusion')!.blocks)).toEqual([
       'V. Finis fictus, allelúja.',
     ]);
+  });
+
+  describe('appel que son lot développe lui-même (« &lectio(1) »)', () => {
+    const script = (text: string): HourScriptItem => ({ kind: 'script', text, sources: [] });
+    const callLesson = (blocks: HourScriptCall['blocks']): HourScriptCall => ({
+      kind: 'call',
+      token: '&lectio(1)',
+      blocks,
+    });
+    const readPsalmody = (items: readonly HourScriptItem[], title: string | null = 'Nocturnus') => {
+      const part = { key: 'psalmody', omission: null, blocks: [{ title, items }] } as const;
+      const providers = { lauds: { Psalmi: () => ({ parts: [part] }) } };
+      const { isAssembled, blocks } = partOf(compose({}, providers), 'psalmody')!;
+      const section = buildHourScript(createTestHourContext({}), providers).sections[1]!;
+      return {
+        isAssembled,
+        blocks: blocks.map((block) => [block.title, ...listTexts([block])]),
+        script: listScriptSections([section])[0]!.text,
+      };
+    };
+
+    it('le script garde l’appel ; l’heure dit ses paragraphes à sa place, sous leurs titres', () => {
+      const lesson = [
+        { title: 'Lectio 1', items: [script('Lectio ficta.')] },
+        { title: null, items: [script('R. Fictus.')] },
+      ];
+      const found = readPsalmody([script('V. Ante.'), callLesson(lesson), script('V. Post.')]);
+      expect(found.isAssembled).toBe(true);
+      expect(found.blocks).toEqual([
+        ['Nocturnus', 'V. Ante.'],
+        ['Lectio 1', 'Lectio ficta.'],
+        [null, 'R. Fictus.'],
+        [null, 'V. Post.'],
+      ]);
+      expect(found.script).toBe('!Nocturnus\nV. Ante.\n&lectio(1)\nV. Post.');
+    });
+
+    it('pas encore développé, ou un appel dans l’appel : la partie n’est pas assemblée, et le reste se dit', () => {
+      const pending = readPsalmody([script('V. Ante.'), callLesson(null)]);
+      expect(pending).toMatchObject({ isAssembled: false, blocks: [['Nocturnus', 'V. Ante.']] });
+      const nested = readPsalmody([callLesson([{ title: 'Lectio 1', items: [callLesson(null)] }])]);
+      expect(nested).toMatchObject({ isAssembled: false, blocks: [['Nocturnus'], ['Lectio 1']] });
+    });
+
+    it('premier d’un paragraphe sans titre : aucun paragraphe vide', () => {
+      const lesson = [{ title: 'Lectio 1', items: [script('Lectio ficta.')] }];
+      expect(readPsalmody([callLesson(lesson)], null).blocks).toEqual([['Lectio 1', 'Lectio ficta.']]);
+    });
   });
 
   it('sans fournisseur, une partie « pas assemblée », vide et sans raison d’omission', () => {

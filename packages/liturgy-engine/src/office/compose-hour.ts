@@ -8,6 +8,7 @@ import { HOUR_PROVIDERS } from './hour-parts.ts';
 import type {
   HourProviders,
   HourScriptBlock,
+  HourScriptCall,
   HourScriptItem,
   HourScriptText,
   HourSectionTitle,
@@ -36,7 +37,7 @@ function settleItem(context: HourContext, item: HourItem): HourItem {
 /** Morceaux d'un paragraphe : les textes qui se suivent sont développés ensemble. */
 function composeItems(
   context: HourContext,
-  items: readonly HourScriptItem[],
+  items: readonly Exclude<HourScriptItem, HourScriptCall>[],
   circumstances: PrayerCircumstances,
 ): readonly HourItem[] {
   const composed: HourItem[] = [];
@@ -58,13 +59,31 @@ function composeItems(
   return composed;
 }
 
+/** Paragraphe rendu ; il est coupé à chaque appel qui a ses propres paragraphes. */
 function composeBlock(
   context: HourContext,
   { title, items }: HourScriptBlock,
   circumstances: PrayerCircumstances,
-): HourBlock {
-  return { title, items: composeItems(context, items, circumstances) };
+): readonly HourBlock[] {
+  const at = items.findIndex(({ kind }) => kind === 'call');
+  const call = items[at];
+  if (call?.kind !== 'call') {
+    const texts = items.filter((item) => item.kind !== 'call');
+    return [{ title, items: composeItems(context, texts, circumstances) }];
+  }
+  const compose = (block: HourScriptBlock): readonly HourBlock[] =>
+    composeBlock(context, block, circumstances);
+  const after = items.slice(at + 1);
+  return [
+    ...(at === 0 && title === null ? [] : compose({ title, items: items.slice(0, at) })),
+    ...(call.blocks ?? []).flatMap(compose),
+    ...(after.length === 0 ? [] : compose({ title: null, items: after })),
+  ];
 }
+
+/** Vrai si un appel du paragraphe attend encore le lot qui le compose. */
+const hasPendingCall = ({ items }: HourScriptBlock): boolean =>
+  items.some((item) => item.kind === 'call' && (item.blocks === null || item.blocks.some(hasPendingCall)));
 
 /** Parties d'une section ; son étiquette va à la première. */
 function composeSection(
@@ -75,9 +94,9 @@ function composeSection(
   return parts.map(({ key, blocks, omission, isAssembled }, index) => ({
     key,
     title: index === 0 ? label : null,
-    blocks: blocks.map((block) => composeBlock(context, block, circumstances)),
+    blocks: blocks.flatMap((block) => composeBlock(context, block, circumstances)),
     omission,
-    isAssembled,
+    isAssembled: isAssembled && !blocks.some(hasPendingCall),
   }));
 }
 

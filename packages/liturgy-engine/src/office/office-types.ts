@@ -440,10 +440,11 @@ export type PsalmAssignment = {
   readonly psalmSources: readonly HourTextSource[];
 };
 
-/** Un nocturne de Matines : ses psaumes, puis son verset. */
+/** Un nocturne de Matines : ses psaumes, puis son verset (« V. … », « R. … »). */
 export type NocturnPsalmody = {
   readonly nocturn: 1 | 2 | 3;
   readonly assignments: readonly PsalmAssignment[];
+  readonly versicle: { readonly text: string; readonly sources: readonly HourTextSource[] } | HourAbsence;
 };
 
 /**
@@ -560,13 +561,14 @@ export type HourPart = {
    * heure écrite en entier).
    */
   readonly title: string | null;
-  /** Vide si la partie est omise, ou pas assemblée. */
+  /** Vide si la partie est omise, ou si aucun fournisseur ne la compose. */
   readonly blocks: readonly HourBlock[];
   /** Partie entière omise, ou `null` si elle est dite. */
   readonly omission: HourOmission | null;
   /**
-   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14). Ni un texte, ni une omission, ni une
-   * lacune de la base : l'app dit qu'elle manque. À ôter quand toute heure est assemblée.
+   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14), ou un de ses morceaux (`HourScriptCall` :
+   * une leçon de Matines). Ni un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. À ôter
+   * quand toute heure est assemblée.
    */
   readonly isAssembled: boolean;
 };
