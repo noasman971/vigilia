@@ -213,8 +213,9 @@ est dans la mémoire **dite**, donc au lot L7.
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. Aucune heure n'est
-composée, aucune clé `hours.*` n'est active. Lots ouverts maintenant : L6 et L8.
+**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6 codé, à relire :
+l'office de chaque heure de 2020-2050 est celui de DO (48 clés `hours.*` actives, 0 écart). Aucune heure n'est encore
+composée. Après L6 : L7.
 
 ### 5.2 Contrat de chaque lot
 

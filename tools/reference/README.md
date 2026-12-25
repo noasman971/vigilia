@@ -958,7 +958,8 @@ champs et les mémoires ; aucune partie sans clé.
 
 Mesure du 25 décembre 2026, lot L6, 48 clés : `--check`, code 0, sur 2026. 16 114 unités identiques, 0 différente, 1 406
 vides des deux côtés (heures sans commun), 0 écart des réglages. Environ 45 s, poste chargé.
-Sur 2020-2032 (années complètes de l'oracle de la plage entière, encore en calcul) : 4 749 jours, 37 992 heures, 0 écart.
+Même jour, 2020-2050 (oracle de la plage entière) : code 0, 11 323 jours, 90 584 heures, 0 différente ; contrôle croisé de
+Laudes, 11 323 jours sur 11 323. 2 min 23 s. Les nombres attendus suivis par Git restent ceux de 2026.
 ## Mesure de performance (`liturgie:mesurer`)
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe
