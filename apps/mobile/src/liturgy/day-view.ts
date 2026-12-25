@@ -3,10 +3,11 @@
  * et l'instantané du calendrier arrivent en arguments ; aucun `Date` à heure, sauf pour lire le jour du
  * téléphone.
  *
- * Aucun titre n'est écrit ici. Celui d'un office ou d'une messe est dans sa ligne de rang ; celui d'une
- * mémoire, dans l'en-tête de son fichier, comme `liturgy-cli` ; celui d'une mémoire incluse dans un office
- * (sainte Anastasie à la seconde messe de Noël), dans la première ligne « ! » de sa section
- * `[Commemoratio…]`. Une mémoire que la base ne nomme pas est comptée, jamais nommée à sa place.
+ * Aucun titre n'est écrit ici. Celui d'un office ou d'une messe est dans sa ligne de rang, complétée par le
+ * moteur ; celui d'une mémoire, au même endroit si c'est l'office du temporal de ce jour, sinon dans l'en-tête
+ * de son fichier ; celui d'une mémoire incluse dans un office (sainte Anastasie à la seconde messe de Noël),
+ * dans la première ligne « ! » de sa section `[Commemoratio…]`. Une mémoire que la base ne nomme pas est
+ * comptée, jamais nommée à sa place.
  */
 import type { CalendarData } from '@vigilia/content-schema';
 import {
@@ -29,6 +30,7 @@ import {
   type LiturgicalColor,
   type LiturgicalDay,
   type LiturgicalPeriodId,
+  type MassPlan,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
 import type { AppEngine } from './engine.ts';
@@ -94,6 +96,9 @@ export type DayView = {
 /** Domaine d'un lecteur : l'office ou la messe. */
 type Domain = 'horas' | 'missa';
 
+/** Office du temporal d'un jour, tel que le moteur l'a lu et complété ; `null` si ce jour n'en a pas. */
+type TemporalOffice = LiturgicalDay['office']['candidates']['temporal']['office'];
+
 /** Sections d'une mémoire incluse dans un office ou un formulaire, dans l'ordre où on y cherche son titre. */
 const EMBEDDED_SECTIONS: Readonly<Record<Domain, readonly string[]>> = {
   horas: ['Commemoratio 2', 'Commemoratio'],
@@ -141,13 +146,20 @@ function readEmbeddedTitle(data: CalendarData, domain: Domain, file: string, dat
 /**
  * Titre latin d'une mémoire, ou `null` si la base ne la nomme pas. Un jour de l'octave de Noël dit à la
  * messe d'un saint (`Tempora/Nat26`, lu dans `Sancti/12-26`) prend le titre de son propre fichier.
+ * @param temporal Office du temporal de ce jour, dans ce domaine. Mis en mémoire, il garde le titre que le moteur lui a
+ *   donné, comme `readOfficeTitle` : semaine du mois, Quatre-Temps de septembre. Son fichier seul ne les dit pas.
  */
 export function readCommemorationTitle(
   data: CalendarData,
   domain: Domain,
   item: Commemoration,
   date: CivilDate,
+  temporal: TemporalOffice = null,
 ): string | null {
+  if (item.origin === 'commemorated-office' && item.file === temporal?.file) {
+    const title = temporal.rank?.title.trim() ?? '';
+    if (title !== '') return title;
+  }
   if (FILE_IDENTIFIER_PATTERN.test(item.id)) return readFileTitle(data, domain, item.id, date);
   // Une vigile n'a pas de titre à elle dans le fichier de sa fête : on ne lui prête pas celui de la fête.
   return item.origin === 'vigil' ? null : readEmbeddedTitle(data, domain, item.file, date);
@@ -158,8 +170,9 @@ function describeCommemorations(
   domain: Domain,
   items: readonly Commemoration[],
   date: CivilDate,
+  temporal: TemporalOffice,
 ) {
-  const titles = items.map((item) => readCommemorationTitle(data, domain, item, date));
+  const titles = items.map((item) => readCommemorationTitle(data, domain, item, date, temporal));
   const commemorationTitles = titles.filter((title) => title !== null);
   return { commemorationTitles, untitledCommemorationCount: titles.length - commemorationTitles.length };
 }
@@ -171,20 +184,15 @@ export function describeColor(assignment: ColorAssignment | null): ColorView | n
   return { color: assignment.color, allowedColor: assignment.permittedColor, parts };
 }
 
-function describeMass(
-  mass: PlannedMass,
-  classNumber: LiturgicalClassNumber | null,
-  data: CalendarData,
-  date: CivilDate,
-): MassSummary {
+function describeMass(mass: PlannedMass, { day, date }: MassPlan, data: CalendarData): MassSummary {
   return {
     massNumber: mass.massNumber,
     title: mass.rankLine?.title.trim() ?? '',
     choice: mass.choice,
-    classNumber,
+    classNumber: day.liturgicalClass.classNumber,
     color: describeColor(mass.color),
     isFullText: mass.isFullText,
-    ...describeCommemorations(data, 'missa', mass.commemorations, date),
+    ...describeCommemorations(data, 'missa', mass.commemorations, date, day.candidates.temporal.office),
   };
 }
 
@@ -230,10 +238,14 @@ export function describeDay(
     period: day.season.period,
     isPeriodStart: isFirstDayOfPeriod(day.date),
     color: describeColor(day.color),
-    ...describeCommemorations(data, 'horas', day.laudesCommemorations, day.date),
-    masses: plan.masses.map((mass) =>
-      describeMass(mass, plan.day.liturgicalClass.classNumber, data, day.date),
+    ...describeCommemorations(
+      data,
+      'horas',
+      day.laudesCommemorations,
+      day.date,
+      day.office.candidates.temporal.office,
     ),
+    masses: plan.masses.map((mass) => describeMass(mass, plan, data)),
     shownMassNumber: plan.shownMassNumber,
     isFeast: isFeastDay(heading),
     isVerifiedYear: isVerifiedYear(day.date.year),

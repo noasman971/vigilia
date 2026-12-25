@@ -158,6 +158,44 @@ describe('jours de 2026, comme liturgy-cli', () => {
   });
 });
 
+describe('office du temporal en mémoire : le titre que le moteur a complété, comme celui d’un office', () => {
+  /** Mémoires d'un jour, à Laudes et à chaque messe. */
+  const listTitles = (date: string) => {
+    const view = describeDate(date);
+    return [view.commemorationTitles, ...view.masses.map((mass) => mass.commemorationTitles)];
+  };
+
+  test.each([
+    ['2022-09-21', 'Feria Quarta Quattuor Temporum Septembris'],
+    ['2021-08-15', 'Dominica XII Post Pentecosten III. Augusti'],
+  ])('%s : %s', (date, title) => {
+    expect(listTitles(date)).toEqual([[title], [title]]);
+  });
+
+  test('un dimanche repris de l’Épiphanie : à la messe, le titre du formulaire lu', () => {
+    const [mass] = describeDate('2043-11-01').masses;
+    expect(mass?.commemorationTitles).toEqual(['Dominica IV quæ superfuit Post Epiphaniam I. Novembris']);
+  });
+
+  test('2020-2050 : ni dimanche sans sa semaine du mois, ni Quatre-Temps donnés pour une férie', () => {
+    const counts = { sundays: 0, emberDays: 0 };
+    const bare: string[] = [];
+    for (let date = '2020-01-01'; date <= '2050-12-31'; date = addDays(date, 1)) {
+      // Semaines du mois : d'août à novembre. Quatre-Temps d'automne : en septembre.
+      if (!/-(?:08|09|10|11)-/.test(date)) continue;
+      const titles = listTitles(date);
+      if (titles.some((memories) => memories.some((title) => /Quattuor Temporum Septembris$/.test(title))))
+        counts.emberDays += 1;
+      const sundays = titles.flat().filter((title) => /^Dominica .*Post (?:Pentecosten|Epiphaniam)/.test(title));
+      if (sundays.length > 0) counts.sundays += 1;
+      const isBare = (title: string) => !/ [IV]+\. (?:Augusti|Septembris|Octobris|Novembris)$/.test(title);
+      bare.push(...sundays.filter(isBare).map((title) => `${date} : ${title}`));
+    }
+    expect(bare).toEqual([]);
+    expect(counts).toEqual({ sundays: 14, emberDays: 13 });
+  }, 120_000);
+});
+
 test('chaque jour de 2026 et de 2027 a son titre, sa classe, sa couleur et toutes ses mémoires nommées', () => {
   for (let date = '2026-01-01'; date <= '2027-12-31'; date = addDays(date, 1)) {
     const view = describeDate(date);
