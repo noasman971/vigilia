@@ -1,10 +1,11 @@
-// Reprise au lancement : la messe ou le chapelet, le dernier quitté ; ce qui ne sert plus s'efface.
+// Reprise au lancement : la messe, l'office ou le chapelet, le dernier quitté ; ce qui ne sert plus s'efface.
 import { describe, expect, test } from 'vitest';
 import { takeLatestPlace } from '../../src/navigation/latest-place.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
 const NOW = new Date(2026, 11, 23, 12);
 const MASS_KEY = 'reading-position.v1';
+const HOUR_KEY = 'hour-place.v1';
 const ROSARY_KEY = 'rosary-place.v1';
 const MASS = { kind: 'mass', date: '2026-12-23', massNumber: 1 };
 const minutesAgo = (minutes: number) => NOW.getTime() - minutes * 60_000;
@@ -13,15 +14,20 @@ const massPlace = (minutes: number, patch: object = {}) => ({
   ...{ date: '2026-12-23', massNumber: 1, blockId: 'introitus-1', part: 0, savedAt: minutesAgo(minutes) },
   ...patch,
 });
+const hourPlace = (minutes: number, patch: object = {}) => ({
+  ...{ date: '2026-12-23', hour: 'compline', blockId: 'psalmody-3', part: 0 },
+  ...{ savedAt: minutesAgo(minutes), ...patch },
+});
 const rosaryPlace = (minutes: number, patch: object = {}) => ({
   ...{ form: 'decades-only', series: 'glorious', step: 30, savedAt: minutesAgo(minutes) },
   ...patch,
 });
 
 /** Lancement avec ces enregistrements : ce qui se rouvre, et les clés encore gardées. */
-function launch(kept: { mass?: unknown; rosary?: unknown; settings?: object }, now = NOW) {
+function launch(kept: { mass?: unknown; hour?: unknown; rosary?: unknown; settings?: object }, now = NOW) {
   const entries = Object.entries({
     [MASS_KEY]: kept.mass,
+    [HOUR_KEY]: kept.hour,
     [ROSARY_KEY]: kept.rosary,
     'settings.v1': kept.settings,
   }).filter(([, value]) => value !== undefined);
@@ -48,6 +54,21 @@ describe('takeLatestPlace', () => {
   test('une seule place : elle se reprend', () => {
     expect(launch({ rosary: rosaryPlace(10) }).resumed).toEqual({ kind: 'rosary' });
     expect(launch({ mass: massPlace(10) }).resumed).toEqual(MASS);
+  });
+
+  test('des trois, la dernière quittée l’emporte ; aucune autre ne se perd', () => {
+    const keys = [MASS_KEY, HOUR_KEY, ROSARY_KEY];
+    const kept = { mass: massPlace(20), hour: hourPlace(20), rosary: rosaryPlace(20) };
+    expect(launch({ ...kept, hour: hourPlace(5) })).toEqual({ resumed: { kind: 'office' }, keys });
+    expect(launch({ ...kept, mass: massPlace(5) })).toEqual({ resumed: MASS, keys });
+    expect(launch({ ...kept, rosary: rosaryPlace(5) })).toEqual({ resumed: { kind: 'rosary' }, keys });
+  });
+
+  test('les Complies de la veille se rouvrent passé minuit, pendant trois heures', () => {
+    const midnight = new Date(2026, 11, 24, 0, 30);
+    const at = (minutes: number) => hourPlace(0, { savedAt: midnight.getTime() - minutes * 60_000 });
+    expect(launch({ hour: at(40) }, midnight)).toEqual({ resumed: { kind: 'office' }, keys: [HOUR_KEY] });
+    expect(launch({ hour: at(181) }, midnight)).toEqual({ resumed: null, keys: [] });
   });
 
   test('après trois heures, aucune ne se reprend, et les deux s’effacent', () => {
@@ -95,9 +116,9 @@ describe('takeLatestPlace', () => {
     expect(launch({ mass: massPlace(20), rosary }).resumed).toEqual(MASS);
   });
 
-  test('« Reprendre là où j’étais » sur « Non » : rien ne se reprend, les deux s’oublient', () => {
+  test('« Reprendre là où j’étais » sur « Non » : rien ne se reprend, tout s’oublie', () => {
     const settings = { resumeReading: false };
-    expect(launch({ mass: massPlace(10), rosary: rosaryPlace(10), settings })).toEqual({
+    expect(launch({ mass: massPlace(10), hour: hourPlace(10), rosary: rosaryPlace(10), settings })).toEqual({
       resumed: null,
       keys: ['settings.v1'],
     });

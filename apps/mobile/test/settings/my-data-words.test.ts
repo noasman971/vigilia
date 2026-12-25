@@ -29,9 +29,10 @@ describe('phrases de « Mes données »', () => {
     );
   });
 
-  test('l’effacement nomme les deux places', () => {
+  test('l’effacement nomme les trois places', () => {
     for (const describeWith of [describeErasure, describeErased]) {
       expect(describeWith(false)).toMatch(/place dans la messe/);
+      expect(describeWith(false)).toMatch(/l’office/);
       expect(describeWith(false)).toMatch(/chapelet/);
     }
   });

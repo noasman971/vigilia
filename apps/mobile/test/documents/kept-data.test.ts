@@ -15,6 +15,7 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'settings.v1': 'Réglages',
   'theme-before-church.v1': 'Réglages',
   'reading-position.v1': 'Position de lecture',
+  'hour-place.v1': "Place dans l'office",
   'rosary-place.v1': 'Chapelet',
   'novenas.v1': 'Neuvaines',
   'reminders.v1': 'Rappels',

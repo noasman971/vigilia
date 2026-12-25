@@ -193,7 +193,8 @@ describe('« Restaurer une sauvegarde »', () => {
 });
 
 describe('« Effacer mes données »', () => {
-  const DONE = 'Vos réglages, vos neuvaines et votre place dans la messe et le chapelet sont effacés.';
+  const DONE =
+    'Vos réglages, vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
     keep({ ...PLACES, 'novenas.v1': JSON.stringify([NOVENA]) });
@@ -207,7 +208,7 @@ describe('« Effacer mes données »', () => {
       /noms/,
       /vos neuvaines/,
       /votre place dans la messe/,
-      /votre place dans le chapelet/,
+      /dans l’office et dans le chapelet/,
     ]) {
       expect(question).toHaveTextContent(name);
     }

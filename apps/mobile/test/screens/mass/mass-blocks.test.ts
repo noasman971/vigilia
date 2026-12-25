@@ -1,9 +1,8 @@
 // La page à plat : ce qui précède le texte, les sources, les prières repliées, et des repères qui ont tous un bloc.
 import { describe, expect, test } from 'vitest';
-import { findMarkBlocks } from '../../../src/reading/reading-marks.ts';
+import { findMarkAt, findMarkBlocks } from '../../../src/reading/reading-marks.ts';
 import {
   buildMassBlocks,
-  findMarkAt,
   isInsideFold,
   type MassBlocksOptions,
 } from '../../../src/screens/mass/mass-blocks.ts';

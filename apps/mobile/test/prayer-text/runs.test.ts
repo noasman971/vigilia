@@ -33,6 +33,12 @@ describe('buildRuns', () => {
     ]);
   });
 
+  test('un numéro de verset au milieu d’une ligne ne touche pas le mot qu’il annonce', () => {
+    const verse = parseMarkup('4:2 Lorem: * (4a) ipsum.', { domain: 'horas', parentheses: 'said' });
+    const runs = buildRuns(verse.flatMap(({ pieces }) => pieces.slice(1)));
+    expect(joinRuns(runs)).toBe(`Lorem:${NO_BREAK_SPACE}* 4a${NO_BREAK_SPACE}ipsum.`);
+  });
+
   test('écrit les noms saisis, à l’ablatif donné', () => {
     const runs = buildRuns(piecesOf('Lorem N.p et N.b.'), { pope: 'Ipso', bishop: '' });
     expect(joinRuns(runs)).toBe('Lorem Ipso et N..');

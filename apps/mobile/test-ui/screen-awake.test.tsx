@@ -1,4 +1,4 @@
-// Écran allumé pendant la messe, le chapelet et une prière : tant que la page est devant, si le réglage le demande.
+// Écran allumé pendant la messe, l'office, le chapelet et une prière : tant que la page est devant, si le réglage le demande.
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { createSettingsSession } from '../src/preferences/stored-settings';
@@ -13,16 +13,19 @@ jest.mock('expo-keep-awake', () => ({
 
 beforeEach(() => void takeReadyPhone());
 
-it('la messe garde l’écran allumé, et le rend en changeant d’onglet', async () => {
-  const user = userEvent.setup();
-  await openApp('/messe');
-  expect(mockActivate.mock.calls).toEqual([['lecture']]);
-  expect(mockDeactivate).not.toHaveBeenCalled();
-  // La page reste montée derrière l'autre onglet : c'est l'écran affiché qui compte.
-  await user.press(screen.getByRole('tab', { name: 'Prières' }));
-  expect(mockDeactivate.mock.calls).toEqual([['lecture']]);
-  expect(mockActivate).toHaveBeenCalledTimes(1);
-});
+it.each(['/messe', '/office'])(
+  '%s garde l’écran allumé, et le rend en changeant d’onglet',
+  async (address) => {
+    const user = userEvent.setup();
+    await openApp(address);
+    expect(mockActivate.mock.calls).toEqual([['lecture']]);
+    expect(mockDeactivate).not.toHaveBeenCalled();
+    // La page reste montée derrière l'autre onglet : c'est l'écran affiché qui compte.
+    await user.press(screen.getByRole('tab', { name: 'Prières' }));
+    expect(mockDeactivate.mock.calls).toEqual([['lecture']]);
+    expect(mockActivate).toHaveBeenCalledTimes(1);
+  },
+);
 
 it.each(['/chapelet', '/priere/salve-regina'])('%s aussi, et le rend en revenant', async (address) => {
   const user = userEvent.setup();
@@ -39,7 +42,7 @@ it.each(['/chapelet', '/priere/salve-regina'])('%s aussi, et le rend en revenant
   expect(mockDeactivate.mock.calls).toEqual(mockActivate.mock.calls);
 });
 
-it.each(['/messe', '/chapelet', '/priere/salve-regina'])(
+it.each(['/messe', '/office', '/chapelet', '/priere/salve-regina'])(
   'réglage éteint, %s : l’écran s’éteint comme d’habitude',
   async (address) => {
     createSettingsSession(preferences).update({ keepAwake: false });

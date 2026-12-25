@@ -1,4 +1,4 @@
-// Lancement par l'icône : la messe ou le chapelet, le dernier quitté, se rouvre ; un lien garde son écran.
+// Lancement par l'icône : la messe, l'office ou le chapelet, le dernier quitté, se rouvre ; un lien garde son écran.
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -40,13 +40,19 @@ describe('dans l’app installée', () => {
     return redirect;
   }
 
-  it('la plus récente des deux places se reprend, une seule fois', () => {
+  it('la plus récente des places se reprend, une seule fois', () => {
     const redirect = launch({ rosary: 5, mass: 60 });
     expect(redirect({ path: 'vigilia:///', initial: true })).toBe('/chapelet');
     expect(redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
     expect(launch({ rosary: 60, mass: 5 })({ path: '', initial: true })).toBe(
       '/messe?date=2026-12-23&messe=1',
     );
+  });
+
+  it('l’office, quitté en dernier, se rouvre à son onglet', () => {
+    const place = { date: '2026-12-23', hour: 'compline', blockId: 'hymn-1', part: 0 };
+    preferences.set('hour-place.v1', JSON.stringify({ ...place, savedAt: minutesAgo(2) }));
+    expect(launch({ rosary: 5, mass: 60 })({ path: 'vigilia:///', initial: true })).toBe('/office');
   });
 
   it('un lien garde son écran, et les places périmées s’effacent quand même', () => {

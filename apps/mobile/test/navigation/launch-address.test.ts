@@ -20,8 +20,9 @@ test.each([
   'https://exemple.org/',
 ])('un lien : « %s »', (address) => expect(isAppRoot(address)).toBe(false));
 
-test('l’adresse d’une messe porte son jour et son numéro ; celle du chapelet, rien', () => {
+test('l’adresse d’une messe porte son jour et son numéro ; celles de l’office et du chapelet, rien', () => {
   const mass = { kind: 'mass', date: '2026-12-25', massNumber: 2 } as const;
   expect(formatResumeAddress(mass)).toBe('/messe?date=2026-12-25&messe=2');
+  expect(formatResumeAddress({ kind: 'office' })).toBe('/office');
   expect(formatResumeAddress({ kind: 'rosary' })).toBe('/chapelet');
 });

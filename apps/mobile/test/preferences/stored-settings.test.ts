@@ -68,11 +68,12 @@ describe('createSettingsSession', () => {
     expect(session.getSettings()).toEqual(DEFAULT_SETTINGS);
   });
 
-  test('couper « Reprendre » oublie la page lue et la place du chapelet', () => {
-    const { store, values } = createMemoryStore({ 'reading-position.v1': '{}', 'rosary-place.v1': '{}' });
+  test('couper « Reprendre » oublie la place dans la messe, l’office et le chapelet', () => {
+    const places = { 'reading-position.v1': '{}', 'hour-place.v1': '{}', 'rosary-place.v1': '{}' };
+    const { store, values } = createMemoryStore(places);
     const session = createSettingsSession(store);
     session.update({ theme: 'dark' });
-    expect(values.size).toBe(3);
+    expect(values.size).toBe(4);
     session.update({ resumeReading: false });
     expect([...values.keys()]).toEqual(['settings.v1']);
   });

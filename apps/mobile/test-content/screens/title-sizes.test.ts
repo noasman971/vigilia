@@ -13,7 +13,7 @@ import { addDays, describeDay, VERIFIED_YEARS } from '../../src/liturgy/day-view
 import { createAppEngine } from '../../src/liturgy/engine.ts';
 import { DEFAULT_SETTINGS, SETTING_CHOICES } from '../../src/preferences/settings.ts';
 import { describeReadingColumn } from '../../src/reading/reading-column.ts';
-import { resolveHeaderTitle, resolvePageTitle } from '../../src/screens/mass/mass-sizes.ts';
+import { resolveHeaderTitle } from '../../src/screens/mass/mass-sizes.ts';
 import {
   resolveFeastColumn,
   resolveFeastTitle,
@@ -21,7 +21,12 @@ import {
   resolveOrdinaryTitle,
 } from '../../src/screens/today/today-sizes.ts';
 import { TITLE_FACES } from '../../src/ui/title-metrics.generated.ts';
-import { measureTitleWord, type TitleStyle, type TitleType } from '../../src/ui/title-size.ts';
+import {
+  measureTitleWord,
+  resolvePageTitle,
+  type TitleStyle,
+  type TitleType,
+} from '../../src/ui/title-size.ts';
 
 const DATABASE_PATH = fileURLToPath(new URL('../../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(DATABASE_PATH)) {
