@@ -6,7 +6,7 @@
  * DO compare des **nombres** de rang, dans un ordre qui compte ; ses branches sont portées une à une, dans le même
  * ordre. Chacune a sa règle au catalogue (`concurrence.…`), et dit pourquoi.
  *
- * Non porté, faute de cas possible sous les rubriques de 1960 (une fois passé `findNoFirstVespers`, le lendemain vaut
+ * Non porté, faute de cas possible sous les rubriques de 1960 (une fois passé `hasNoFirstVespers`, le lendemain vaut
  * toujours 5 ou plus) :
  * - `$weekname =~ /Pasc[07]/` (l. 1069) : variable jamais posée ;
  * - lendemain sous 2.1 (l. 1255-1258) : rang toujours supérieur ;
@@ -348,7 +348,8 @@ function compareOffices(comparison: Comparison): ConcurrenceResult {
  * deux offices comparés.
  *
  * Un cas que DO laisse sans office n'en laisse pas ici : si le dimanche du lendemain a ôté le jour, et que ce
- * dimanche n'a pas d'Ires Vêpres, l'office du jour est dit. Aucun soir de 1583 à 4099 (test avec la base).
+ * dimanche n'a pas d'Ires Vêpres, l'office du jour est dit. Aucun soir de 1583 à 4099 (test avec la base, une année
+ * de chaque type).
  * @param input Les deux offices, et la férie du jour civil.
  */
 export function resolveConcurrence(input: ConcurrenceInput): ConcurrenceResult {

@@ -164,8 +164,9 @@ la messe.
 
 Le rang de DO est un nombre (de 1 à 7), pas une classe. Le Code compare des classes ; DO des nombres, et ne corrige
 que « saint de Ire classe devant un dimanche » (`hc` l. 1213-1230). Le moteur garde le nombre (`HourOffice.rank`). Un
-test confronte chaque soir de 2020-2050 au tableau CONC par classes : 11 320 sur 11 322 dans l'étude ; les deux autres
-(24 juin et 1er juillet 2038) sont attribués à une décision. Un troisième écart fait échouer.
+test confronte chaque soir de 2020-2050 au tableau CONC par classes (office, et mémoire de l'autre office). Un seul écart,
+le 1er juillet 2038, attribué à une décision ; un autre fait échouer. L'étude en comptait un second, le 24 juin 2038 : il
+est dans la mémoire **dite**, donc au lot L7.
 
 ### 4.3 Conditions du soir
 
@@ -246,8 +247,8 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   l'antienne de la ligne juste avant un psaume lui est passée. `seasonal-alleluia.ts` : « Allelúja » ajouté ou ôté.
   Contexte : `PrayerContext`, une part de `HourContext`. Preuve : psaumes d'un mois entier égaux à DO ; 31 janvier 2026,
   Vêpres et Complies.
-- **L6.** `computeHourOffice(date, hour, data, settings): HourOffice` : demain vu de la veille, aujourd'hui vu à
-  Vêpres, branches C1 à C7, explication. Remplit `ruleLines` depuis `CalendarData` : `exCommune` d'après la ligne de
+- **L6.** **Fait le 25 décembre 2026**, reste à relire. `computeHourOffice(date, hour, data, settings): HourOffice` :
+  demain vu de la veille, aujourd'hui vu à Vêpres, branches C1 à C7, explication. Remplit `ruleLines` depuis `CalendarData` : `exCommune` d'après la ligne de
   [Rank], `commune` dans les deux cas, `commemoration` et `scripture` s'il y en a. Preuve : `winner`, `side`, `rank`,
   `commune`, `dayOfWeek` et `laudsScheme` de toute heure à 0 écart non classé sur 2020-2050 ; 8 janvier 2026 et 2
   novembre 2024 ; test par classes (4.2). Demandé par L4, pour ses textes (`OfficeTextDay`) : le titre entier de l'office
@@ -255,6 +256,17 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   côté, à toute heure, même sans mémoire dite (`hc` l. 1804-1806) ; son titre (`$dayname[2]`), qui peut rester sans lui.
   Relevé par L3 : DO réécrit parfois `$rule` avant de la lire, `readOfficeRule` non. Le samedi de la Vierge est déjà
   fait (`precedence.ts`) ; `sp` l. 351 n'a aucun cas en 2020-2050 ; reste le Petit Office (L16).
+  Ce que L6 laisse, et ce qu'il a établi :
+  - **Types.** `HourOffice` gagne `title`, `commemorated` et `commemorationTitle` ; `commemorations` peut valoir `null`
+    (Laudes et Vêpres, jusqu'à L7) et `color` aussi. `title` n'a pas la ligne du commun : les mots cherchés y sont les
+    mêmes, 11 323 soirs. `describeOfficeTextDay` (L4) peut donc recevoir l'office lui-même pour ses « détails ».
+  - **Moment.** Le calendrier et l'occurrence reçoivent un `OfficeMoment` facultatif (`day-hour`, `second-vespers`,
+    `eve`) ; absent, le calcul de Laudes et de la messe est celui de la phase 2.
+  - **Place de L7.** `resolveConcurrence` rend les mémoires des deux jours avant tout filtre (`dayMemories`,
+    `nextDayMemories`). `week`, `season`, `color`, `concurrent` et `scriptureFile` sont remplis ; leurs clés ne sont pas
+    actives. `monthWeek` diffère de DO 322 soirs sur 11 323 : son `$monthday` est ce que laisse le dernier appel
+    d'`officestring`, parfois celui d'une mémoire. Une décision consultée seulement par la concurrence devra entrer dans
+    `listDayDecisions` (`hours-engine-side.ts`), qui ne lit que Laudes.
 - **L7.** Filtres et mémoires du soir, semaine, couleur, temps ; points de décision des neuf entrées de la concurrence
   (section 9). Entre deux jours du temporal, « no commemoratio » se lit dans la règle du **lendemain** (`hc` l. 1149 ;
   `docs/office.md`, 11.4). Entrée à créer, demandée par L5 : `holyWeekAntiphonAlleluia` (section 10, point 19). Tant
@@ -389,8 +401,8 @@ autre lot **demande** une entrée. `src/index.ts`, `package-lock.json`, `CLAUDE.
 | Laudes à Vêpres | `versicleInPlaceOfChapter` |
 | Structure, toute heure | `script`, `text` ; `preces` aussi à Prime et à Complies, où elle est toujours vide |
 
-- **Activer une clé**, dans le lot qui la calcule : (1) rendre sa valeur du côté du moteur (`HoursVigiliaSide`, donné à
-  `ENGINE_HOURS_SIDE` de `compare-hours.ts`) ; (2) l'écrire dans `comparedKeys`
+- **Activer une clé**, dans le lot qui la calcule : (1) rendre sa valeur du côté du moteur
+  (`tools/reference/src/liturgy/hours-engine-side.ts`, une fonction de lecture par lot) ; (2) l'écrire dans `comparedKeys`
   (`"hours.lauds.winner": "active"`) ; (3) `npm run liturgie:comparer -- --hours --update-expected-counts`, puis relire
   le diff. La mise à jour garde `comparedKeys` et refait les nombres. Mode d'emploi : `tools/reference/README.md`.
 - `null` des deux côtés n'est pas « identique » : les heures `[Special …]` n'ont qu'une clé utile, `script`. Les
@@ -559,6 +571,10 @@ sauf au point 19 ; numéros du Code à vérifier)
     l. 64-85) ; *Benedicámus Dómino* avec deux « allelúja » dans l'octave de Pâques et la veille de la Septuagésime
     (l. 160-179) ; invitatoire sans *Glória Patri* au temps de la Passion (l. 103-108). (a) Comme DO, recommandé ; (b)
     attendre le bréviaire de référence (point 2).
+23. **Fête de IIe classe, puis fête de Ire classe** (relevé par L6 ; aucun soir de 2020-2050, le premier est le 31 mai
+    2051, la Vierge Reine avant la Fête-Dieu). Le tableau de la concurrence dit « Vêpres du suivant, rien du jour » (code
+    3) ; DO fait mémoire du jour, dont le rang passe 4,2 (`hc` l. 1276-1280). (a) Comme DO ; (b) comme le tableau,
+    recommandé, puisqu'il est explicite. Entrée à demander à L7.
 
 Déjà au registre, rappelés par le lot L3 : les reports de l'Écriture (`StJamesRule=`, `sm` l. 905 ; `Initia cum
 Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJamesEpistleBeginning` ;
