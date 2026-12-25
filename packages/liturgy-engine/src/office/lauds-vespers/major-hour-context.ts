@@ -55,13 +55,15 @@ export function noteMajorHourRule(
  * @param context Contexte de l'heure.
  * @param hour Heure.
  * @param name Fin du nom de la règle.
+ * @param parameters Paramètres de sa phrase.
  */
 export function noteSharedRule(
   context: Pick<MajorHourContext, 'texts'>,
   hour: MajorHour,
   name: SharedRuleName,
+  parameters: ExplanationParameters = {},
 ): void {
-  noteMajorHourRule(context, `${hour}.${name}`);
+  noteMajorHourRule(context, `${hour}.${name}`, parameters);
 }
 
 /**

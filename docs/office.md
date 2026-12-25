@@ -384,7 +384,22 @@ Ce que DO précise [lu dans le Perl ; exécuté, 2020-2050] :
 Dans le moteur (lot L10) : `src/office/lauds-vespers/`. `selectMajorHourPsalmody` rend cinq affectations, une par ligne ; une
 ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO. L'explication dit d'où
 vient chaque psaume : le tableau, l'office pour tous ou pour certains, la règle de l'office ou celle de son commun pour le
-cinquième des Vêpres (441 soirs de 2020 à 2050 pour le commun, dont 182 où ce « commun » est la Pentecôte ou l'Épiphanie).
+cinquième des Vêpres.
+
+**« Commun », chez DO, est parfois une fête** : « ex Sancti/12-25 » se lit comme « ex C1 ». L'explication les distingue
+(`isCommonOfSaints`, `office-texts.ts`) : elle ne dit « du commun » que d'un fichier de `Commune/`, et nomme l'autre office
+(« celles de Tempora/Pasc0-0, que l'office de ce jour reprend »). De 2020 à 2050, réglages courants [exécuté] :
+
+| Règle | Vrai commun | Autre office (`cited-office-…`) |
+|---|---|---|
+| Antiennes de Laudes | 390 | 564 |
+| Antiennes des Vêpres | 374 | 456 |
+| Cinquième psaume des Vêpres | 259 | 182 (Pentecôte, Épiphanie) |
+| Oraison, Laudes et Vêpres (section 8) | 1 584 | 657 |
+| Parties d'une mémoire (section 8) | 6 918 | 246 |
+
+Cet autre office est parfois la même fête à un autre jour (25 janvier). Les phrases « de l'office, ou de son commun »
+(capitule, hymne, verset, cantique, psaumes) gardent le sens de DO, et ne disent pas lequel des deux.
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
 l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4) :

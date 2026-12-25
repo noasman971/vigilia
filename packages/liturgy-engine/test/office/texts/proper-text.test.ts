@@ -20,7 +20,12 @@ describe('findProperText (getproprium)', () => {
   it('le propre passe avant le commun', () => {
     const own = officeSections(TEST_OFFICE_FILE, { 'Capitulum Sexta': 'Textus proprius' });
     const found = findProperText(openWithCommon([...own, ...common]), 'Capitulum Sexta', ALL);
-    expect(found).toMatchObject({ text: 'Textus proprius\n', origin: 'proper', section: 'Capitulum Sexta' });
+    expect(found).toMatchObject({
+      text: 'Textus proprius\n',
+      origin: 'proper',
+      section: 'Capitulum Sexta',
+      file: TEST_OFFICE_FILE,
+    });
     expect(found?.sources).toMatchObject([{ file: TEST_OFFICE_FILE, provenance: 'proper-of-saints' }]);
   });
 
@@ -77,6 +82,7 @@ describe('findProperText (getproprium)', () => {
     expect(findProperText(texts, section, ALL)).toMatchObject({
       text: 'Textus alius\n',
       section: substitute,
+      file: 'Commune/C4',
     });
   });
 
@@ -154,7 +160,7 @@ describe('findProperText (getproprium)', () => {
     it('puis un autre encore, cinq fois au plus', () => {
       const next = officeSections('Sancti/01-07', { Oratio: 'Textus tertius' });
       const found = findProperText(chain('Titulus;;Duplex;;3;;ex Sancti/01-07', next), 'Oratio', ALL);
-      expect(found?.text).toBe('Textus tertius\n');
+      expect(found).toMatchObject({ text: 'Textus tertius\n', origin: 'common', file: 'Sancti/01-07' });
       expect(findProperText(chain('Titulus;;Duplex;;3;;ex Sancti/01-06'), 'Oratio', ALL)).toBeNull();
     });
   });

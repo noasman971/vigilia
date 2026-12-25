@@ -9,6 +9,7 @@ import {
   buildAntiphons,
   createTestMajorHour,
   listMajorRules,
+  listMajorSteps,
   TEST_COMMON_FILE,
   type TestMajorHour,
 } from '../../support/major-hours.ts';
@@ -32,6 +33,7 @@ function readPsalmody(input: TestMajorHour) {
       ({ psalmSources }) => psalmSources.map(({ file, section }) => `${file}:${section}`)[0],
     ),
     rules: listMajorRules(context),
+    steps: listMajorSteps(context),
   };
 }
 
@@ -368,6 +370,43 @@ describe('cinquième psaume des Vêpres', () => {
       'vespers.common-fifth-psalm',
       'vespers.common-antiphons',
     ]);
+  });
+});
+
+describe('le « commun » de Divinum Officium est parfois une fête : l’explication ne la dit pas « commun »', () => {
+  const read = (hour: MajorHour, file: string) => {
+    const antiphons = hour === 'lauds' ? 'Ant Laudes' : 'Ant Vespera';
+    const sections = { [antiphons]: COMMON, Rule: 'Psalm5 Vespera=115' };
+    return readPsalmody({ hour, common: { type: 'ex', file, sections } }).steps.slice(1);
+  };
+
+  test('un commun : la phrase le nomme', () => {
+    const file = 'Commune/C2p';
+    expect(read('lauds', file)).toEqual([['lauds.common-antiphons', { file }]]);
+    expect(read('vespers', file)).toEqual([
+      ['vespers.common-fifth-psalm', { number: 115, file }],
+      ['vespers.common-antiphons', { file }],
+    ]);
+  });
+
+  test.each(['Tempora/Pasc0-0', 'Sancti/01-06'])(
+    'une fête (%s) : « que l’office de ce jour reprend »',
+    (file) => {
+      expect(read('lauds', file)).toEqual([['lauds.cited-office-antiphons', { file }]]);
+      expect(read('vespers', file)).toEqual([
+        ['vespers.cited-office-fifth-psalm', { number: 115, file }],
+        ['vespers.cited-office-antiphons', { file }],
+      ]);
+    },
+  );
+
+  test('antiennes trouvées plus loin, dans le commun de cette fête : c’est lui que la phrase nomme', () => {
+    const context = createTestMajorHour({
+      common: { type: 'ex', file: 'Sancti/01-06', sections: { Rank: 'Festum;;Duplex;;6;;ex C4' } },
+      headers: officeSections('Commune/C4', { 'Ant Laudes': COMMON }),
+    });
+    selectMajorHourPsalmody(context, 'lauds');
+    expect(listMajorSteps(context).at(-1)).toEqual(['lauds.common-antiphons', { file: 'Commune/C4' }]);
   });
 });
 

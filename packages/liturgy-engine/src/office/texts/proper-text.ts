@@ -25,6 +25,8 @@ export type ProperText = OfficeText & {
   readonly origin: 'proper' | 'common';
   /** Section lue, celle de repli comprise (`Nocturn 2 Versum` pour `Versum Tertia`). */
   readonly section: string;
+  /** Office où la section a été trouvée : celui de l'heure, son commun, ou celui que ce commun cite. */
+  readonly file: FileId;
 };
 
 /** Ce que cherche une partie. */
@@ -54,20 +56,25 @@ function findNextCommon(texts: OfficeTexts, file: FileId, options: ProperTextOpt
 }
 
 /** Texte d'un commun, le nom du saint mis. */
-function describeCommonText(texts: OfficeTexts, found: OfficeText, section: string): ProperText {
-  return { ...insertOfficeName(texts, found), origin: 'common', section };
+function describeCommonText(
+  texts: OfficeTexts,
+  found: OfficeText,
+  place: Pick<ProperText, 'section' | 'file'>,
+): ProperText {
+  return { ...insertOfficeName(texts, found), origin: 'common', ...place };
 }
 
 function findCommonText(texts: OfficeTexts, section: string, options: ProperTextOptions): ProperText | null {
   const substitute = COMMON_SUBSTITUTES[section];
   let office = texts.commune;
   for (let step = 0; step < MAX_COMMON_STEPS && office !== null; step++) {
+    const { file } = office;
     const found = step === 0 ? readCommuneText(texts, section) : readOfficeText(texts, office, section);
-    if (found !== null) return describeCommonText(texts, found, section);
-    const isCommon = /^C/i.test(office.file);
+    if (found !== null) return describeCommonText(texts, found, { section, file });
+    const isCommon = /^C/i.test(file);
     const replaced = isCommon && substitute !== undefined ? readOfficeText(texts, office, substitute) : null;
-    if (replaced !== null) return describeCommonText(texts, replaced, substitute!);
-    const next: FileId | null = isCommon ? null : findNextCommon(texts, office.file, options);
+    if (replaced !== null) return describeCommonText(texts, replaced, { section: substitute!, file });
+    const next: FileId | null = isCommon ? null : findNextCommon(texts, file, options);
     office = next === null ? null : { file: next, overlay: null };
   }
   return null;
@@ -86,7 +93,7 @@ export function findProperText(
   options: ProperTextOptions,
 ): ProperText | null {
   const proper = readOfficeText(texts, texts.winner, section);
-  if (proper !== null) return { ...proper, origin: 'proper', section };
+  if (proper !== null) return { ...proper, origin: 'proper', section, file: texts.winner.file };
   const type = texts.day.commune?.type ?? '';
   if (type === '' || !(/^ex/i.test(type) || options.followsVide)) return null;
   return findCommonText(texts, section, options);

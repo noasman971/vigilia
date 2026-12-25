@@ -12,6 +12,7 @@ import {
   computeHour,
   convertDayOfYearToDate,
   formatCivilDate,
+  getRuleCatalogueEntry,
   OFFICE_HOURS,
   parseCivilDate,
   parseEngineSettings,
@@ -116,6 +117,26 @@ describe('computeHour', () => {
       (['lauds', 'vespers'] as const).flatMap((hour) => listParentheses(computeHour(date, hour, INPUT))),
     );
     expect(found).toEqual([]);
+  }, 300_000);
+
+  test('l’explication ne dit « commun » que d’un commun : une fête reprise est nommée', () => {
+    // Chez Divinum Officium, « ex Sancti/12-25 » se lit comme « ex C1 » : la phrase, elle, doit les distinguer.
+    const steps = DAYS_OF_2026.flatMap((date) =>
+      WHOLE_HOURS.flatMap((hour) => computeHour(date, hour, INPUT).explanation.steps),
+    );
+    const listFiles = (says: (summary: string) => boolean): readonly string[] => [
+      ...new Set(
+        steps
+          .filter(({ ruleId }) => says(getRuleCatalogueEntry(ruleId).summary))
+          .map(({ parameters }) => String(parameters['file'])),
+      ),
+    ];
+    const commons = listFiles((summary) => / du commun\b/u.test(summary));
+    const citedOffices = listFiles((summary) => summary.includes('{file}, qu'));
+    expect(commons.filter((file) => !file.startsWith('Commune/'))).toEqual([]);
+    expect(citedOffices.filter((file) => !/^(?:Sancti|Tempora)\//u.test(file))).toEqual([]);
+    expect(commons).toContain('Commune/C2');
+    expect(citedOffices).toEqual(expect.arrayContaining(['Tempora/Pasc0-0', 'Sancti/12-25', 'Sancti/01-06']));
   }, 300_000);
 
   test('Matines : une partie que personne n’a écrite se voit, sans texte inventé', () => {

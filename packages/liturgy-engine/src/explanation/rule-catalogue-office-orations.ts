@@ -35,6 +35,13 @@ export const OFFICE_ORATION_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'oration.cited-office-collect': {
+    summary: 'L’office n’a pas d’oraison propre : celle de {file}, qu’il reprend.',
+    citations: cr('167', '168', '169'),
+    doSource: [lines('or', 'l. 79-86, 106-116')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
   'oration.greeting-already-said': {
     summary: 'Après les prières, « Dómine, exáudi » vient d’être dit : il ne se redit pas avant l’oraison.',
     citations: cr('247'),
@@ -74,6 +81,13 @@ export const OFFICE_ORATION_RULES = {
   },
   'oration.commemoration-from-common': {
     summary: 'Mémoire : {items} du commun ({file}).',
+    citations: cr('252'),
+    doSource: [lines('or', 'l. 696-722, 739, 776, 805-808')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'oration.commemoration-from-cited-office': {
+    summary: 'Mémoire : {items} de {file}, que l’office commémoré reprend.',
     citations: cr('252'),
     doSource: [lines('or', 'l. 696-722, 739, 776, 805-808')],
     isDoOnly: false,

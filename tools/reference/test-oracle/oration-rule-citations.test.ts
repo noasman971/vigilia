@@ -33,6 +33,10 @@ const EXTRACTS: Readonly<Record<RuleId, readonly Extracts[]>> = {
     ['if (!$w) {    # if none yet, look in commune.', '}'],
     ['if (!$w && $commune) {', '}'],
   ],
+  'oration.cited-office-collect': [
+    ['if (!$w) {    # if none yet, look in commune.', '}'],
+    ['if (!$w && $commune) {', '}'],
+  ],
   'oration.greeting-already-said': [['} elsif (!$precesferiales) {', '}']],
   'oration.written-with-its-prayers': [['#* limit oratio', 'if ($rule !~ /Limit.*?Oratio/i) {']],
   'oration.joined-apostle': [['if ($horamajor && $winner{Rule} =~ /Sub unica conc/i) {', '}']],
@@ -41,6 +45,12 @@ const EXTRACTS: Readonly<Record<RuleId, readonly Extracts[]>> = {
   ],
   'oration.commemoration': [['sub getcommemoratio {', '}']],
   'oration.commemoration-from-common': [
+    ['if ($rank[3] =~ /(ex|vide)\\s+(.*)\\s*$/i) {', '} else {'],
+    ['|| $c{Oratio};'],
+    ['if (!$a) { $a = $c{"Ant $ind"}; }'],
+    ['$v ||=', "|| $c{'Versum ' . (4 - $ind)}"],
+  ],
+  'oration.commemoration-from-cited-office': [
     ['if ($rank[3] =~ /(ex|vide)\\s+(.*)\\s*$/i) {', '} else {'],
     ['|| $c{Oratio};'],
     ['if (!$a) { $a = $c{"Ant $ind"}; }'],

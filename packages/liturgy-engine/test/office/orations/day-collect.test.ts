@@ -155,13 +155,16 @@ describe('où se cherche l’oraison', () => {
     expect(read(3, { Hymnus: 'v. Hymnus.' })).toBe('v. Laudes.');
   });
 
-  test('commun : la règle le dit, avec son fichier', () => {
-    const context = createOrationContext({
-      commune: 'Commune/C9',
-      texts: officeSections('Commune/C9', { Oratio: 'v. Communis.' }),
-    });
-    readParts(context);
-    expect(listOrationRules(context)).toEqual([['common-collect', 'Commune/C9']]);
+  test('commun, ou fête que l’office reprend : la règle le dit, avec son fichier', () => {
+    const listRules = (file: string) => {
+      const texts = officeSections(file, { Oratio: 'v. Communis.' });
+      const context = createOrationContext({ commune: file, texts });
+      readParts(context);
+      return listOrationRules(context);
+    };
+    expect(listRules('Commune/C9')).toEqual([['common-collect', 'Commune/C9']]);
+    expect(listRules('Sancti/12-25')).toEqual([['cited-office-collect', 'Sancti/12-25']]);
+    expect(listRules('Tempora/Pasc7-0')).toEqual([['cited-office-collect', 'Tempora/Pasc7-0']]);
   });
 
   test('sans oraison de son côté ni commun : les autres côtés de l’office', () => {

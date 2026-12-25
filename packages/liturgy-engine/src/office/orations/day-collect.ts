@@ -13,7 +13,7 @@ import type { HourAbsence, HourContext } from '../office-types.ts';
 import { createScriptItem, type HourScriptItem } from '../hour-provider.ts';
 import { readPrayerLines } from '../prayers/prayer-texts.ts';
 import { hasOfficeSection, openOfficeFile, type OfficeFile } from '../../text/text-resolution.ts';
-import { readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
+import { isCommonOfSaints, readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
 import {
   getCollectSide,
   insertOwnName,
@@ -94,7 +94,9 @@ function findCollect(context: HourContext): FoundCollect | null {
     readCommuneText(texts, section),
   );
   if (common !== null) {
-    noteOrationRule(texts, 'oration.common-collect', { file: texts.commune!.file });
+    const { file } = texts.commune!;
+    const rule = isCommonOfSaints(file) ? 'oration.common-collect' : 'oration.cited-office-collect';
+    noteOrationRule(texts, rule, { file });
     return { text: common, office: chosen };
   }
 

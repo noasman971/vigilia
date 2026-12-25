@@ -129,6 +129,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Office : sources du titre d'une mémoire, titre absent signalé.
 - Office : les textes suivent la semaine du mois que retient la décision `monthWeeksOctoberNovember` ; ils gardaient celle de
   Divinum Officium, même sous l'autre option. Rien ne change sous le réglage courant.
+- Explication des heures : une fête que l'office reprend (Pâques, Noël, l'Épiphanie…) n'est plus dite « commun » ; la phrase
+  la nomme, pour les antiennes, le cinquième psaume, l'oraison et les mémoires. Aucun texte de l'office ne change.
 - `liturgie:comparer -- --hours` : 145 clés actives. Un écart des réglages s'explique aussi par les décisions que l'heure
   comparée consulte seule (`listHourDecisions`).
 
