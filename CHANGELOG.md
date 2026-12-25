@@ -75,6 +75,22 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Phase 6 : prières, chapelet, neuvaines (en cours)
+
+Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
+
+- **Prières** : quarante-deux prières en latin, par groupe, chacune avec sa source. Une prière que nos textes n'ont pas n'est pas dans la liste.
+- **Chapelet** : on touche la page pour avancer, on glisse pour reculer. Le téléphone vibre à chaque grain, autrement pour le *Pater* et le *Glória
+  Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères attendent un livre.
+- **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe ou le chapelet. Passé ce temps, la place s'efface.
+- **Angélus et *Regina cæli*** : celui du jour, l'autre à une touche. Le texte de l'Angélus manque encore : l'app le dit.
+- **Neuvaines** : une fête, un premier jour, des prières au choix. L'app dit quel jour on est, et ne dit jamais qu'un jour manque.
+- **Sauvegarde** : garder ses réglages et ses neuvaines dans un fichier, et les restaurer sur un autre téléphone. Le fichier n'est pas protégé par un
+  mot de passe : l'app le dit avant.
+- **« Effacer mes données »** : tout part d'un coup, après confirmation.
+- **Pas de rappel pour l'instant** : l'app n'en propose aucun, car aucun ne sonnerait encore.
+- Android : la permission de vibrer est rétablie, pour le chapelet. Deux paquets de plus, `expo-haptics` et `expo-sharing` (licence MIT).
+
 ### Phase 4 : premier vrai usage (en cours)
 
 - Temps liturgique d'un jour (Avent, temps de Noël, Carême, Semaine sainte, temps pascal…), d'après le Code des

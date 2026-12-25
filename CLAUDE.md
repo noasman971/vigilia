@@ -8,6 +8,15 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
+**Phase 6 en cours, dévotions et rappels** (25 décembre 2026), branche `feature/phase-6-devotions`. Conception, lots D0 à D12, état de chacun
+(section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
+- Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
+  rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). D5 et l'écran de D10 : pas encore relus.
+- Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
+  règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
+- Jamais essayés : écrans des dévotions sur un émulateur, force des vibrations, feuille de partage, choix d'un fichier.
+- Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
+
 **Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
 `feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de
 l'ordinaire dans la recherche (`src/search/ordinary.ts`, messes témoins dans `witness-dates.ts`). Attend le propriétaire : essai d'une messe
@@ -652,6 +661,20 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `adb -P 5047 start-server`, puis `adb -P 5047 connect 127.0.0.1:<port de l'émulateur + 1>`.
 - **Autre date sur l'émulateur** : `adb shell "settings put global auto_time 0; cmd alarm set-time <ms>"`, puis remettre `auto_time 1`.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
+
+- **Ce qu'efface `clearAll`** : tout le contenu des préférences, quelle que soit la clé. Une donnée nouvelle se nomme dans `describeErasure` et
+  `describeErased` (`screens/settings/my-data-words.ts`, montrées par `erase-data.tsx`), et dans `docs/vie-privee.md`.
+- **Sauvegarde** : `readBackup` exige chaque partie et chaque liste, même vide ; une partie nouvelle doit être facultative, ou changer
+  `BACKUP_VERSION` avec sa migration. Tout nom du pape ou de l'évêque passe par `cleanName` avant d'être gardé : un nom fait de blancs ôterait « N. »
+  du canon.
+- **`writeStoredJson` rend faux si le téléphone refuse** : un écran dont le travail se perdrait doit le dire. `setAll` lève une erreur, et n'écrit rien.
+- **Adresse d'une prière** : la changer aux deux endroits, `prayer-catalogue.ts` et les tableaux de `docs/devotions.md` ; un test les compare. Sa clé,
+  elle, ne change plus : elle est dans les neuvaines et les sauvegardes.
+- **Fuseau changé, app ouverte** : Hermes garde l'ancien décalage (**supposé** ; à prouver au lot D9, ADR 0012, 6.3).
+- **Port d'un module natif** : le remplacer dans `test-ui/support/setup.ts` par un faux. Le vrai s'essaie à part, sur un module simulé
+  (`test-ui/backup-port.test.ts`, `haptics.test.ts`).
+- **Fichier choisi par la personne** (`File.pickFileAsync`) : iOS donne une copie, Android le fichier lui-même. Ne jamais l'effacer sur Android.
+- **`npx expo install`** reformate `app.json`, y ajoute parfois un greffon, et récrit d'autres entrées de `package-lock.json` : relire les deux diffs.
 
 ## Dette connue
 
