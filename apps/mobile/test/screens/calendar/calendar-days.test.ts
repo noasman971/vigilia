@@ -19,6 +19,8 @@ const DATA: CalendarData = {
   commentSections: new Map(),
 };
 
+const NO_TEMPORAL = { temporal: { office: null } };
+
 /** Moteur d'essai : un jour sans titre, sauf ceux qui échouent. */
 function createEngine(failingDate?: string) {
   const day = (date: string) => {
@@ -27,7 +29,11 @@ function createEngine(failingDate?: string) {
       date: { year: Number(date.slice(0, 4)), month: Number(date.slice(5, 7)), day: Number(date.slice(8)) },
       dayOfWeek: 3,
       season: { season: 'per-annum', period: 'after-pentecost' },
-      office: { precedence: { rankLine: null }, liturgicalClass: { classNumber: 4 } },
+      office: {
+        precedence: { rankLine: null },
+        liturgicalClass: { classNumber: 4 },
+        candidates: NO_TEMPORAL,
+      },
       laudesCommemorations: [],
       color: null,
     } as unknown as LiturgicalDay;
@@ -36,7 +42,7 @@ function createEngine(failingDate?: string) {
     ({
       masses: [],
       shownMassNumber: null,
-      day: { liturgicalClass: { classNumber: 4 } },
+      day: { liturgicalClass: { classNumber: 4 }, candidates: NO_TEMPORAL },
     }) as unknown as MassPlan;
   return { day: vi.fn(day), plan };
 }
