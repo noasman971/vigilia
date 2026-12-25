@@ -5,9 +5,11 @@ import type { ReadingPosition } from '../preferences/reading-position';
 import { openContentRuler, type ContentRuler } from './content-ruler';
 import { focusBlock } from './focus-block';
 import { planJump, type Jump } from './jump-history';
+import type { RestPlace } from './line-place';
 import { isAtPlace, judgeRest } from './page-rest';
 import { anchorAtBlock, locateAnchor, readAnchor, resolveAnchor, type ReadingAnchor } from './reading-anchor';
 import {
+  findLastTextBlock,
   findMarkBlocks,
   findNeighbourStep,
   findPartRanges,
@@ -26,7 +28,7 @@ type ReadingPageOptions = {
   readonly initialPosition: Pick<ReadingPosition, 'blockId' | 'part'> | null;
   readonly openingBlockId: string | null;
   readonly controllerRef: Ref<ReadingController>;
-  readonly onPositionChange?: (position: { blockId: string; part: number }) => void;
+  readonly onPositionChange?: (place: RestPlace) => void;
   readonly onMarkChange?: (markId: string) => void;
   readonly onReturnTargetChange?: (target: ReadingMark | null) => void;
 };
@@ -110,6 +112,14 @@ export function useReadingPage(options: ReadingPageOptions) {
     return place === null ? null : resolveScroll(ruler, place.anchor, place.index);
   };
 
+  /** Vrai si la dernière ligne du texte se voit. Le début d'une longue page, seul, n'a pas de repères : jamais vrai. */
+  const isEndInView = (ruler: ContentRuler): boolean => {
+    const last = findLastTextBlock(marks, blocks);
+    if (last < 0) return false;
+    const { top, height } = ruler.frame(last);
+    return top + height <= ruler.scrollY + viewportHeight.current - bottomBarHeight;
+  };
+
   const scroll = useReadingScroll({
     onMark: (index) => {
       setMarkIndex(index);
@@ -147,7 +157,8 @@ export function useReadingPage(options: ReadingPageOptions) {
         heldPlace.current = { anchor: readAnchor(blocks, ruler, ruler.scrollY), arrivalIndex };
       }
       const place = heldPlace.current?.anchor;
-      if (place !== undefined) onPositionChange?.({ blockId: place.blockId, part: place.part });
+      if (place === undefined) return;
+      onPositionChange?.({ blockId: place.blockId, part: place.part, isEndInView: isEndInView(ruler) });
     },
     onReturnRange: (isNear) => (isNear ? announceReturn() : onReturnTargetChange?.(null)),
   });

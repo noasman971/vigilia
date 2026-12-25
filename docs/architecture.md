@@ -190,7 +190,8 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à la sauvegarde suivante, et par « Effacer mes données » ; aussitôt si la création échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
-(`screens/mass/mass-place.ts`). À l'office : celle d'aujourd'hui ou de la veille (`screens/office/hour-place.ts`). Les
+(`screens/mass/mass-place.ts`). À l'office : celle d'aujourd'hui ou de la veille, oubliée quand l'heure est lue jusqu'au bout
+(`screens/office/hour-place.ts`, `use-hour-place.ts`). Les
 avertissements du journal ne nomment ni le jour, ni la messe, ni l'heure.
 
 L'app n'envoie rien ; une sauvegarde part par la feuille de partage du téléphone, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).

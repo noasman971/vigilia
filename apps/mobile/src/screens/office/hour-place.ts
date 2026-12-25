@@ -2,6 +2,7 @@
 import type { OfficeHour } from '@vigilia/liturgy-engine';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view.ts';
 import {
+  forgetHourPosition,
   isResumableDay,
   loadResumableHour,
   saveHourPosition,
@@ -35,6 +36,14 @@ export function findPlaceInHour(
 /** Vrai si la place dans cette heure vaut d'être gardée : une autre, plus ancienne ou à venir, ne se reprend pas. */
 export const isWorthKeeping = ({ date }: HourAddress, now: Date): boolean =>
   isResumableDay(date, todayInPhoneTimeZone(now));
+
+/**
+ * Oublie la place gardée dans cette heure : elle est dite, il n'y a rien à y reprendre. Celle d'une autre heure reste. Rien
+ * ne dit ensuite que l'heure a été dite.
+ */
+export function forgetPlaceInHour(store: PreferencesStore, address: HourAddress, now: Date): void {
+  if (findPlaceInHour(store, address, now) !== null) forgetHourPosition(store);
+}
 
 /**
  * Note l'heure où l'on quitte cette page : les trois heures partent de là, pas du dernier défilement. Sans place gardée

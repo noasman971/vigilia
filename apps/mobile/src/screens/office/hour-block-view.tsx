@@ -44,11 +44,11 @@ function HourSourceLink({ partId, title }: { readonly partId: string; readonly t
 
 /** « Heure suivante : Laudes », même jour. */
 function NextHourButton({ address }: { readonly address: HourAddress }) {
-  const { choose } = useHourChoice();
+  const { goOn } = useHourChoice();
   return (
     <Button
       label={`Heure suivante : ${nameHour(address.hour)}`}
-      onPress={() => choose(address)}
+      onPress={() => goOn(address)}
       style={styles.nextHour}
     />
   );

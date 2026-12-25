@@ -10,6 +10,7 @@ import { useSettings } from '../preferences/settings-context';
 import { useAppTheme } from '../theme/app-theme';
 import { SPACE } from '../theme/tokens';
 import { useReadingBars } from './bars-context';
+import type { RestPlace } from './line-place';
 import { PartBand } from './part-band';
 import { describeReadingColumn, widenColumn } from './reading-column';
 import type { ReadingBlock, ReadingController, ReadingMark } from './reading-types';
@@ -30,7 +31,7 @@ export type ReadingPageProps<B extends ReadingBlock> = {
   /** Bloc demandé, où la page s'ouvre : il passe avant la place à reprendre, quel que soit le réglage. */
   readonly openingBlockId?: string | null;
   /** Place lue, 400 ms après l'arrêt du défilement, si le réglage « Reprendre » le permet. */
-  onPositionChange?(position: { blockId: string; part: number }): void;
+  onPositionChange?(place: RestPlace): void;
   readonly controllerRef: Ref<ReadingController>;
   onMarkChange?(markId: string): void;
   /** Partie quittée par le premier saut, tant que « Revenir à : … » se propose ; `null` sinon. */

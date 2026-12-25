@@ -29,11 +29,11 @@ Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Pri
 | Besoin | Chemin | Gestes |
 |---|---|---|
 | Suivre la messe du jour | Onglet Messe | 1 |
-| Dire l'heure de l'office du moment | Onglet Office ; ou Aujourd'hui, où elle est nommée | 1 |
+| Dire l'heure de l'office du moment | Onglet Office, sauf si une autre heure attend d'être reprise ; ou Aujourd'hui, où elle est nommée | 1 |
 | Dire une autre heure du jour | Onglet Office, puis l'heure dans la grille | 2 |
 | Passer à l'heure suivante | Au bout de la page, « Heure suivante : Laudes » | 1 |
 | Dire Complies passé minuit, quand on ne les a pas commencées | Onglet Office, puis « Complies d'hier » sous la date (jusqu'à 3 h) | 2 |
-| Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, ou l'heure de l'office, à la même ligne, si on l'a quittée depuis moins de trois heures | 0 |
+| Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, ou l'heure de l'office, à la même ligne, si on l'a quittée depuis moins de trois heures ; une heure lue jusqu'au bout ne se rouvre pas | 0 |
 | Savoir la fête, la classe, la couleur, les mémoires | Aujourd'hui | 0 |
 | Passer en thème Église | Bouton en haut d'Aujourd'hui | 1 |
 | Le même, en priant | « Aa », « Église » | 2 |
@@ -91,8 +91,11 @@ lecteur d'écran. Les phrases entre guillemets sont à valider.
 - **« Maintenant »** : l'heure du téléphone désigne une heure de l'office. C'est elle qui s'ouvre d'elle-même, qu'Aujourd'hui
   nomme, et que la grille dit « maintenant ». La table est plus bas.
 - **Reprendre** : une seule place, celle d'aujourd'hui ou de la veille, pendant trois heures. Elle passe devant l'heure du
-  moment. L'office d'un autre jour, seulement consulté, ne la prend pas. L'app rouvre ce qu'on a quitté en dernier : la messe,
-  l'office ou le chapelet.
+  moment. L'office d'un autre jour, seulement consulté, ne la prend pas ; une heure ouverte par la grille sans être lue non
+  plus : une touche à côté ne fait rien perdre. L'app rouvre ce qu'on a lu en dernier : la messe, l'office ou le chapelet.
+- **Une heure finie ne se reprend pas** : dès que sa dernière ligne est à l'écran, au-dessus de la barre, ou qu'on touche
+  « Heure suivante », sa place s'oublie. L'app rouverte propose alors l'heure du moment. Rien ne garde que l'heure a été dite.
+  Remonter dans la page redonne une place. Tant que l'app reste ouverte, la page ne change pas d'elle-même.
 - La date ouvre le calendrier, comme à la messe. Le calendrier ne mène encore qu'à la messe d'un jour.
 
 **L'heure du moment**, à l'horloge du téléphone. Une commodité d'affichage, pas une règle liturgique : chaque heure
@@ -117,7 +120,7 @@ liturgique : l'app ne dit pas jusqu'à quand Complies se disent.
 
 - Minuit ne change rien sous les yeux. La page reste celle de la veille tant qu'on y est, ou qu'on y revient avant trois
   heures.
-- Rouverte à 0 h 30, l'app reprend les Complies commencées la veille, à la même ligne. Aujourd'hui, « Complies », y ramène
+- Rouverte à 0 h 30, l'app reprend les Complies commencées la veille et pas finies, à la même ligne. Aujourd'hui, « Complies », y ramène
   aussi.
 - Sans rien à reprendre, l'onglet s'ouvre au jour du téléphone, donc à Matines. De minuit à 3 h, une ligne sous la date
   propose la veille : la même heure, ou, depuis Matines, « Complies d'hier, mercredi 23 décembre ». Sur un autre jour que

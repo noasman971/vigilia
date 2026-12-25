@@ -2,11 +2,13 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { useNoteChosenPage } from '../../accessibility/chosen-page';
 import { preferences } from '../../preferences/store';
-import { findPlaceInHour, formatHourKey, type HourAddress } from './hour-place';
+import { findPlaceInHour, forgetPlaceInHour, formatHourKey, type HourAddress } from './hour-place';
 
 export type HourChoice = {
-  /** Va à une heure. */
+  /** Va à une heure. Celle qu'on quitte garde sa place tant qu'on n'a pas lu l'autre : une touche à côté ne la perd pas. */
   choose(address: HourAddress): void;
+  /** Va à l'heure suivante, depuis le bout de la page : celle qu'on quitte est dite, sa place s'oublie. */
+  goOn(address: HourAddress): void;
 };
 
 const HourChoiceContext = createContext<HourChoice | null>(null);
@@ -32,5 +34,10 @@ export function HourChoiceProvider({ shown, onShow, children }: HourChoiceProvid
     if (findPlaceInHour(preferences, address, new Date()) === null) notePage(formatHourKey(address));
     onShow(address);
   };
-  return <HourChoiceContext.Provider value={{ choose }}>{children}</HourChoiceContext.Provider>;
+  const goOn = (address: HourAddress) => {
+    // La page l'oublie aussi à l'arrêt ; mais on peut toucher avant qu'elle ne s'arrête.
+    forgetPlaceInHour(preferences, shown, new Date());
+    choose(address);
+  };
+  return <HourChoiceContext.Provider value={{ choose, goOn }}>{children}</HourChoiceContext.Provider>;
 }

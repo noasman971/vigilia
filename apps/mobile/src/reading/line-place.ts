@@ -7,6 +7,12 @@ export type LinePlace = {
   readonly part: number;
 };
 
+/** Ligne où la page s'est arrêtée. */
+export type RestPlace = LinePlace & {
+  /** Vrai : la dernière ligne du texte est à l'écran, au-dessus de la barre. Il n'y a plus rien à y reprendre. */
+  readonly isEndInView: boolean;
+};
+
 /** Écart de part qu'une remise en page peut causer sans que personne ait défilé. */
 const PART_TOLERANCE = 0.02;
 

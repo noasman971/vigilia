@@ -20,6 +20,8 @@ export const page = {
   /** Faux : la page est cachée, et rien ne s'y mesure (Android). */
   isLaidOut: true,
   blockHeight: 40,
+  /** Nombre de blocs de la dernière page mesurée. */
+  blockCount: 0,
   /** Défilement vu à l'écran ; un `goTo` de la page le change. */
   scrollY: 0,
   events: NOTHING,
@@ -30,15 +32,16 @@ export function resetPage() {
 }
 
 export const rulerModule = {
-  openContentRuler: (_content: unknown, blockCount: number): ContentRuler | null =>
-    page.isLaidOut
-      ? {
-          contentHeight: blockCount * page.blockHeight,
-          scrollY: page.scrollY,
-          blockCount,
-          frame: (index) => ({ top: index * page.blockHeight, height: page.blockHeight }),
-        }
-      : null,
+  openContentRuler: (_content: unknown, blockCount: number): ContentRuler | null => {
+    if (!page.isLaidOut) return null;
+    page.blockCount = blockCount;
+    return {
+      contentHeight: blockCount * page.blockHeight,
+      scrollY: page.scrollY,
+      blockCount,
+      frame: (index) => ({ top: index * page.blockHeight, height: page.blockHeight }),
+    };
+  },
 };
 
 /** Le vrai défilement, dont le test voit les `goTo` et donne lui-même les gestes et les arrêts. */
@@ -69,6 +72,9 @@ export async function restAt(y: number) {
   page.scrollY = y;
   await act(async () => page.events.onRest(null));
 }
+
+/** Le lecteur va au bout de la page : le bas du dernier bloc passe au-dessus de la barre, comme avec le blanc du bas. */
+export const readToEnd = () => readTo(page.blockCount * page.blockHeight - VIEWPORT_HEIGHT / 2);
 
 /** Le lecteur fait défiler la page au doigt jusqu'à cette hauteur. */
 export async function readTo(y: number) {

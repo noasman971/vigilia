@@ -1,7 +1,8 @@
 /**
  * Place gardée dans une heure de l'office, pour reprendre après une interruption. Pur, le stockage en argument.
  *
- * Une seule place, et rien d'autre : ni heure finie, ni compte des heures dites. L'heure de la veille se reprend passé
+ * Une seule place, et rien d'autre : ni heure finie, ni compte des heures dites. Lue jusqu'au bout, une heure oublie la
+ * sienne (`screens/office/use-hour-place.ts`) : le téléphone ne garde pas qu'elle a été dite. L'heure de la veille se reprend passé
  * minuit : des Complies commencées à 23 h 50 ne se perdent pas (`docs/parcours-utilisateur.md`).
  */
 import { OFFICE_HOURS, type OfficeHour } from '@vigilia/liturgy-engine';

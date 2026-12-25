@@ -15,7 +15,7 @@ sauvegarde iCloud (tableau).
 |---|---|
 | Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
 | Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
-| Place dans l'office | Une seule, la dernière : date, heure de l'office, ligne, heure du téléphone. Celle d'aujourd'hui ou de la veille, pendant trois heures : des Complies commencées avant minuit se reprennent. Ni compte des heures dites, ni heure finie. S'oublie comme la position de lecture |
+| Place dans l'office | Une seule, la dernière : date, heure de l'office, ligne, heure du téléphone. Celle d'aujourd'hui ou de la veille, pendant trois heures : des Complies commencées avant minuit se reprennent. Ni compte des heures dites, ni heure finie : lue jusqu'au bout, une heure oublie sa place. S'oublie aussi comme la position de lecture |
 | Effacement | « Effacer mes données » vide la base des préférences, et ôte la copie d'une sauvegarde restée dans l'app ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |

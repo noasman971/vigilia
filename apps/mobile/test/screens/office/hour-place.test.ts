@@ -11,6 +11,7 @@ import {
 import {
   findPlaceInHour,
   findResumableHour,
+  forgetPlaceInHour,
   isWorthKeeping,
   noteDeparture,
 } from '../../../src/screens/office/hour-place.ts';
@@ -108,6 +109,19 @@ describe('page d’une heure', () => {
     noteDeparture(store, LAST_NIGHT, NIGHT);
     const later = new Date(2026, 11, 24, 3, 20);
     expect(findPlaceInHour(store, LAST_NIGHT, later)).toEqual(place({ savedAt: NIGHT.getTime() }));
+  });
+
+  test('dite, elle oublie sa place, sans rien écrire d’autre ; la place d’une autre heure reste', () => {
+    const { store, values } = keep(place());
+    for (const other of [
+      { ...LAST_NIGHT, date: '2026-12-24' },
+      { ...LAST_NIGHT, hour: 'vespers' },
+    ] as const) {
+      forgetPlaceInHour(store, other, NIGHT);
+      expect(findResumableHour(store, NIGHT)).toEqual(place());
+    }
+    forgetPlaceInHour(store, LAST_NIGHT, NIGHT);
+    expect([...values.keys()]).toEqual(['settings.v1']);
   });
 
   test('sans place gardée, quitter la page n’écrit rien', () => {

@@ -46,6 +46,10 @@ export function findPartRanges(
   return ranges;
 }
 
+/** Rang du dernier bloc du texte : ce qui suit la dernière partie (une touche) n'en est pas. -1 sans repère. */
+export const findLastTextBlock = (marks: readonly ReadingMark[], blocks: readonly ReadingBlock[]): number =>
+  Math.max(-1, ...[...findPartRanges(marks, blocks).values()].map(({ last }) => last));
+
 /** Partie d'un repère : lui-même, ou son parent. */
 export function findPartOf(
   marks: readonly ReadingMark[],
