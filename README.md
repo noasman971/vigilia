@@ -22,12 +22,12 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
   les réglages. Hors ligne : les textes sont livrés avec elle. Les prières, le chapelet, les neuvaines et une sauvegarde y entrent
   (phase 6, en cours). Pas encore : l'office (phase 5), les rappels (phase 6), les traductions françaises (phase 7). Voir [apps/mobile](apps/mobile/README.md) et
   l'[ADR 0009](docs/decisions/0009-architecture-de-l-app.md).
-- La base latine se reconstruit en une commande (`npm run contenu`) : 36 661 textes, 336 fêtes fixes
+- La base latine se reconstruit en une commande (`npm run contenu`) : 36 667 textes, 336 fêtes fixes
   de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
   Schéma version 2 (ADR 0008), chaque texte avec sa source.
 - Le contenu qui n'est pas du latin de 1962 (notes en anglais, ordinaire de la messe de 1970, autres
   rites) est écarté par des règles nommées, et un contrôle de langue le surveille.
-- Fidélité à Divinum Officium mesurée en une commande : 36 036 sections identiques sur 36 039
+- Fidélité à Divinum Officium mesurée en une commande : 36 042 sections identiques sur 36 045
   comparables, 3 écarts classés. Les 466 sections qui dépendent du jour n'entrent pas dans cette
   mesure ; celles que lisent les propres de la messe sont comparées jour par jour (ligne suivante).
   Voir [docs/fidelite.md](docs/fidelite.md).
@@ -101,6 +101,7 @@ npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/RE
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
 | `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
+| `npm run liturgie:heures` | Compare les heures de l'office composées en entier (Complies) à l'oracle des heures |
 | `npm run liturgie:mesurer` | Mesure la durée du calcul d'un jour, sous Node et sans compilation à la volée |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |

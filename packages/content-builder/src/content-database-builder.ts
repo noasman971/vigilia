@@ -28,9 +28,14 @@ import {
   type DivinumOfficiumConfig,
   type DivinumOfficiumCorpusConfig,
   type DivinumOfficiumScope,
+  listLanguageIndependentFolders,
   readDivinumOfficiumConfig,
 } from './divinum-officium.ts';
-import { DivinumOfficiumCorpus, type CorpusSection } from './divinum-officium-corpus.ts';
+import {
+  DivinumOfficiumCorpus,
+  type CorpusSection,
+  type ResolvedSection,
+} from './divinum-officium-corpus.ts';
 import { describeError } from './errors.ts';
 import {
   checkTextLanguage,
@@ -175,7 +180,18 @@ function isIncludedPath(contentPath: string, includedPath: string): boolean {
   return contentPath === includedPath || contentPath.startsWith(`${includedPath}/`);
 }
 
-type CorpusFile = { domain: TextDomain; file: string };
+/** Un fichier lu. `isLanguageIndependent` : hors du dossier de langue, gardé brut. */
+type CorpusFile = { domain: TextDomain; file: string; isLanguageIndependent: boolean };
+
+/** Fichiers `.txt` d'un dossier, récursivement, sans « .txt », chemins avec « / » triés. */
+function listTextFiles(folderPath: string): string[] {
+  if (!existsSync(folderPath)) return [];
+  return readdirSync(folderPath, { recursive: true, encoding: 'utf8' })
+    .map((entry) => entry.replace(/\\/g, '/'))
+    .filter((entry) => entry.endsWith('.txt'))
+    .sort()
+    .map((entry) => entry.replace(/\.txt$/, ''));
+}
 
 /** Fichiers `.txt` de `includedFolders`, dans l'ordre : domaines, dossiers, chemins avec « / » triés. */
 function listIncludedFolderFiles(
@@ -187,34 +203,34 @@ function listIncludedFolderFiles(
   for (const domain of TEXT_DOMAINS) {
     const languageRoot = join(webRoot, domain, languageFolder);
     for (const folder of config.includedFolders[domain]) {
-      const folderPath = join(languageRoot, folder);
-      if (!existsSync(folderPath)) continue;
-      const folderFiles = readdirSync(folderPath, { recursive: true, encoding: 'utf8' })
-        .map((entry) => entry.replace(/\\/g, '/'))
-        .filter((entry) => entry.endsWith('.txt'))
-        .sort()
-        .map((entry) => `${folder}/${entry.replace(/\.txt$/, '')}`);
-      for (const file of folderFiles) files.push({ domain, file });
+      for (const file of listTextFiles(join(languageRoot, folder))) {
+        files.push({ domain, file: `${folder}/${file}`, isLanguageIndependent: false });
+      }
     }
   }
   return files;
 }
 
 /**
- * Fichiers lus pour un corpus, dans l'ordre de construction : domaines de `TEXT_DOMAINS`, dossiers
- * de `includedFolders`, puis chemins avec « / » triés par le tri JavaScript par défaut.
- * @param config divinum-officium.json validé : dossiers lus.
- * @param webRoot Dossier web/www de la copie de Divinum Officium.
- * @param corpus Corpus lu : dossier de langue et, s'il y en a, `includedPaths`.
- * @returns Les fichiers, chacun avec son domaine.
- * @throws Error si un chemin de `includedPaths` ne retient aucun fichier.
+ * Fichiers des dossiers hors langue d'un corpus (`languageIndependentFolders`), dans l'ordre de la
+ * configuration, puis chemins triés.
+ * @throws Error si un dossier manque ou n'a aucun fichier `.txt`.
  */
-export function listCorpusFiles(
-  config: DivinumOfficiumConfig,
-  webRoot: string,
-  corpus: DivinumOfficiumCorpusConfig,
-): CorpusFile[] {
-  const files = listIncludedFolderFiles(config, webRoot, corpus.languageFolder);
+function listLanguageIndependentFiles(webRoot: string, corpus: DivinumOfficiumCorpusConfig): CorpusFile[] {
+  return listLanguageIndependentFolders(corpus).flatMap(({ domain, folder }) => {
+    const files = listTextFiles(join(webRoot, domain, folder));
+    if (files.length === 0) {
+      throw new Error(
+        `Corpus « ${corpus.sourceId} » : languageIndependentFolders sans fichier : web/www/${domain}/${folder} ` +
+          '(faute de frappe, copie de Divinum Officium incomplète, ou commit changé ?).',
+      );
+    }
+    return files.map((file) => ({ domain, file: `${folder}/${file}`, isLanguageIndependent: true }));
+  });
+}
+
+/** Fichiers de `includedFolders` que retient `includedPaths` : tous, si le corpus n'en a pas. */
+function selectIncludedFiles(files: CorpusFile[], corpus: DivinumOfficiumCorpusConfig): CorpusFile[] {
   const includedPaths = corpus.includedPaths;
   if (!includedPaths) return files;
   const unusedPaths = includedPaths.filter(
@@ -229,6 +245,30 @@ export function listCorpusFiles(
   return files.filter((entry) =>
     includedPaths.some((includedPath) => isIncludedPath(`${entry.domain}/${entry.file}`, includedPath)),
   );
+}
+
+/**
+ * Fichiers lus pour un corpus, dans l'ordre de construction : domaines de `TEXT_DOMAINS` ; dans chaque
+ * domaine, dossiers de `includedFolders`, puis dossiers hors langue du corpus
+ * (`languageIndependentFolders`) ; dans chaque dossier, chemins avec « / » triés par le tri JavaScript
+ * par défaut.
+ * @param config divinum-officium.json validé : dossiers lus.
+ * @param webRoot Dossier web/www de la copie de Divinum Officium.
+ * @param corpus Corpus lu : dossier de langue et, s'il y en a, `includedPaths` et
+ * `languageIndependentFolders`.
+ * @returns Les fichiers, chacun avec son domaine.
+ * @throws Error si un chemin de `includedPaths` ou un dossier hors langue ne donne aucun fichier.
+ */
+export function listCorpusFiles(
+  config: DivinumOfficiumConfig,
+  webRoot: string,
+  corpus: DivinumOfficiumCorpusConfig,
+): CorpusFile[] {
+  const files = [
+    ...selectIncludedFiles(listIncludedFolderFiles(config, webRoot, corpus.languageFolder), corpus),
+    ...listLanguageIndependentFiles(webRoot, corpus),
+  ];
+  return TEXT_DOMAINS.flatMap((domain) => files.filter((entry) => entry.domain === domain));
 }
 
 /**
@@ -272,7 +312,7 @@ type BuildInputs = {
 /**
  * Sélectionne les fiches, les corpus et les fichiers d'une construction, et contrôle la configuration.
  * @throws Error si une fiche manque, si la fiche du calendrier n'est pas retenue, ou si un chemin de
- * `includedPaths` ne retient aucun fichier.
+ * `includedPaths` ou un dossier hors langue ne donne aucun fichier.
  */
 function selectBuildInputs(options: ContentBuildOptions): BuildInputs {
   const { config, sources, scope } = options;
@@ -334,14 +374,14 @@ type TextInsertion = {
   checkedTextCount: number;
 };
 
-/** Une section à écrire, avec son corpus et son rapport. */
+/** Une section à écrire, son texte résolu, son corpus et son rapport. */
 type SectionToStore = {
-  corpus: DivinumOfficiumCorpus;
   corpusConfig: DivinumOfficiumCorpusConfig;
   report: CorpusBuildReport;
   domain: TextDomain;
   file: string;
-  section: CorpusSection;
+  section: Pick<CorpusSection, 'name' | 'variantCondition'>;
+  resolved: ResolvedSection;
   position: number;
 };
 
@@ -421,10 +461,9 @@ function checkStoredTextLanguage(insertion: TextInsertion, entry: SectionToStore
   });
 }
 
-/** Résout une section, puis l'écarte (vide ou exclue) ou l'écrit. */
+/** Écarte une section résolue (vide ou exclue), ou l'écrit. */
 function storeSection(insertion: TextInsertion, entry: SectionToStore): void {
-  const { corpus, report, domain, file, section } = entry;
-  const resolved = corpus.resolveSection(domain, file, section);
+  const { report, domain, file, section, resolved } = entry;
   if (!resolved.text.trim()) return;
   const exclusion = matchExclusionRule(insertion.config.exclusions, { domain, file, section: section.name });
   if (exclusion) {
@@ -467,10 +506,18 @@ function insertCorpusTexts(
 ): CorpusBuildReport {
   const corpus = new DivinumOfficiumCorpus(webRoot, corpusConfig.languageFolder, storedFiles);
   const report = createCorpusReport(corpusConfig);
-  for (const { domain, file } of files) {
-    listSectionsToStore(corpus, domain, file).forEach((section, position) =>
-      storeSection(insertion, { corpus, corpusConfig, report, domain, file, section, position }),
-    );
+  for (const { domain, file, isLanguageIndependent } of files) {
+    const origin = { corpusConfig, report, domain, file };
+    if (isLanguageIndependent) {
+      const section = { name: PREAMBLE_SECTION_NAME, variantCondition: '' };
+      const resolved = corpus.readLanguageIndependentFile(domain, file);
+      storeSection(insertion, { ...origin, section, resolved, position: 0 });
+      continue;
+    }
+    listSectionsToStore(corpus, domain, file).forEach((section, position) => {
+      const resolved = corpus.resolveSection(domain, file, section);
+      storeSection(insertion, { ...origin, section, resolved, position });
+    });
   }
   report.missingReferenceCount = corpus.missingReferences.size;
   report.missingReferenceExamples = [...corpus.missingReferences].slice(0, MAX_MISSING_REFERENCE_EXAMPLES);
@@ -619,7 +666,8 @@ function writeContent(
  * Construit une base de contenu au schéma courant (`CONTENT_DATABASE_SCHEMA_VERSION`).
  *
  * Ordre d'insertion, donc des `id` : corpus dans l'ordre de `corpora`, domaines de `TEXT_DOMAINS`,
- * dossiers de `includedFolders`, fichiers triés avec « / », sections dans l'ordre de `listSections`.
+ * dossiers de `includedFolders` puis dossiers hors langue, fichiers triés avec « / », sections dans
+ * l'ordre de `listSections`.
  * @param options Configuration, copie de Divinum Officium, fiches, usage, base à écrire, date, commit.
  * @returns Le rapport de la construction (non écrit sur le disque).
  * @throws Error en français : fiche absente, calendrier non retenu, clé en double, exclusion sans effet,

@@ -1,6 +1,7 @@
 // Lecture d'une section, d'après SetupString.pl de Divinum Officium (`setupstring_parse_file` l. 318-371 ;
-// `setupstring_layers` l. 551-576 ; `officestring` l. 860-917) (licence MIT, Copyright (c) 2026 Divinum
-// Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// `get_loadtime_inclusion`, commun pascal, l. 519-527 ; `setupstring_layers` l. 551-576 ; `setupstring`,
+// sections laissées à `getrefs`, l. 812-820 ; `officestring` l. 860-917) (licence MIT, Copyright (c) 2026
+// Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Résolution d'un texte de la base (lot P13 ; ADR 0008, section 6.4 ; `docs/modele-de-donnees.md`,
  * « Algorithme de la phase 2 » ; `docs/messe.md`, « Composition des propres », règle 1) :
@@ -12,7 +13,19 @@
  * 3. si le texte dépend du jour : conditions (`processConditionalLines`, qui ôte aussi le « ~ » de
  *    tête), puis renvois gardés (`expandKeptReferences`), lus depuis le domaine du lecteur ;
  * 4. `officestring` : pour un fichier `Pent…` ou `Epi…` du temporal (sauf `Pent01` à `Pent05`), une
- *    section de `Tempora/<semaine du mois>` remplace celle du fichier.
+ *    section de `Tempora/<semaine du mois>` remplace celle du fichier. Le soir, l'office du lendemain lit la
+ *    semaine du lendemain (`openOfficeFile`, paramètre `monthWeek`).
+ *
+ * Dans l'office (`TextReader.office`, phase 5, lot L4 ; `docs/office.md`, section 6.1), deux règles de plus,
+ * que DO n'applique pas à la messe (`!$missa`) :
+ *
+ * 5. commun pascal (`get_loadtime_inclusion`) : au temps pascal, un renvoi vers `C1`, `C2` ou `C3` lit
+ *    `C1p`, `C2p` ou `C3p`, sauf pour les sections `PASCHAL_COMMON_EXCEPTIONS`. C'est le fichier
+ *    **demandé** (le plus externe) qui en décide, pas celui où le renvoi est écrit : s'il est lui-même un
+ *    commun `C1`, `C2`, `C3` (`C10` et `C12` comptent, même motif), rien ne change ;
+ * 6. une section `[Commemoratio…]` garde ses renvois : `getrefs` les lit selon l'heure
+ *    (`src/office/texts/inserted-references.ts`). `[LectioE…]` et `[Evangelium…]` aussi, sauf si leur texte cite un
+ *    commun. DO n'en juge qu'une fois, sur le texte de la section demandée : tous les renvois qui suivent sont lus.
  *
  * Jetons `$…` et `&…`, marques `⟦manquant …⟧` : gardés. Un `__preamble` n'est jamais lu ici.
  * Forme rendue : celle de `setupstring`, lignes jointes par « \n » et terminées par « \n ».
@@ -43,6 +56,12 @@ export type TextSource = {
   readonly variantCondition: string;
 };
 
+/** Ce que l'office change à la lecture d'un texte (`!$missa` dans DO). */
+export type OfficeReading = {
+  /** Temps pascal, pour le commun des renvois (`$dayname[0]` contient « Pasc »). */
+  readonly isPaschaltide: boolean;
+};
+
 /** Ce que lit une résolution : base, domaine du lecteur, jour, réglages ; sources notées dans l'ordre. */
 export type TextReader = {
   readonly data: CalendarData;
@@ -54,6 +73,8 @@ export type TextReader = {
   readonly decisions: DecisionContext;
   /** Sources lues, dans l'ordre (rempli par la lecture). */
   readonly sources: TextSource[];
+  /** Lecture de l'office ; absente à la messe. */
+  readonly office?: OfficeReading;
 };
 
 /**
@@ -68,7 +89,35 @@ export function findTextReadingDomain(reader: TextReader, file: FileId): TextDom
   return isInOffice ? 'horas' : null;
 }
 
-function readSectionAtDepth(reader: TextReader, target: ReferenceTarget, depth: number): string | null {
+/** Sections qui gardent le commun écrit au temps pascal (`SS` l. 519-524 : reprises d'un commun à l'autre). */
+const PASCHAL_COMMON_EXCEPTIONS = /Hymnus|Oratio|Lectio|Secreta|Postcommunio|Versum/i;
+
+/** Cible d'un renvoi, commun pascal mis (`get_loadtime_inclusion`, `SS` l. 519-527). */
+function applyPaschalCommon(
+  reader: TextReader,
+  requested: ReferenceTarget,
+  target: ReferenceTarget,
+): ReferenceTarget {
+  const isPaschaltide = reader.office?.isPaschaltide ?? false;
+  if (!isPaschaltide || /C[123]/.test(requested.file)) return target;
+  if (PASCHAL_COMMON_EXCEPTIONS.test(target.section)) return target;
+  return { ...target, file: target.file.replace(/(C[123][abcd]*)(?![p\d])/g, '$1p') };
+}
+
+/** Vrai si `setupstring` laisse à `getrefs` les renvois de la section demandée, d'après son texte (`SS` l. 813-820). */
+function keepsReferences(reader: TextReader, section: string, text: string): boolean {
+  if (reader.office === undefined) return false;
+  if (section.includes('Commemoratio')) return true;
+  return /LectioE|Evangelium/.test(section) && !text.includes('Commune');
+}
+
+/** Lit une cible ; `requested` : fichier et section demandés (`$fname`, `$key`), d'où part la lecture. */
+function readSectionAtDepth(
+  reader: TextReader,
+  target: ReferenceTarget,
+  requested: ReferenceTarget,
+  depth: number,
+): string | null {
   const file = normalizeFileId(target.file);
   const domain = findTextReadingDomain(reader, file);
   if (domain === null) return null;
@@ -79,9 +128,11 @@ function readSectionAtDepth(reader: TextReader, target: ReferenceTarget, depth: 
   if (!variant.isDayDependent) return `${variant.text}\n`;
   const lines = processConditionalLines(variant.text.split('\n'), reader.conditions).lines;
   const text = lines.length === 0 ? '' : `${lines.join('\n')}\n`;
+  if (depth === 0 && keepsReferences(reader, requested.section, text)) return text;
   if (depth >= MAX_REFERENCE_DEPTH) return text;
-  const where = { file, section: target.section };
-  return expandKeptReferences(text, where, (next) => readSectionAtDepth(reader, next, depth + 1));
+  return expandKeptReferences(text, { file, section: target.section }, (next) =>
+    readSectionAtDepth(reader, applyPaschalCommon(reader, requested, next), requested, depth + 1),
+  );
 }
 
 /**
@@ -92,7 +143,8 @@ function readSectionAtDepth(reader: TextReader, target: ReferenceTarget, depth: 
  * @param section Section (`Introitus`).
  */
 export function readSection(reader: TextReader, file: FileId, section: string): string | null {
-  return readSectionAtDepth(reader, { file, section }, 0);
+  const requested = { file, section };
+  return readSectionAtDepth(reader, requested, requested, 0);
 }
 
 /** Fichier lu comme `officestring` le lit : fichier, et semaine du mois versée par-dessus. */
@@ -103,15 +155,20 @@ export type OfficeFile = {
 };
 
 /**
- * Fichier lu par `officestring` (`SS` l. 860-917, jour même) : un fichier `Pent…` ou `Epi…` du
- * temporal (sauf `Pent01` à `Pent05`) reçoit les sections de `Tempora/<semaine du mois>`.
+ * Fichier lu par `officestring` (`SS` l. 860-917) : un fichier `Pent…` ou `Epi…` du temporal (sauf
+ * `Pent01` à `Pent05`) reçoit les sections de `Tempora/<semaine du mois>`.
  * @param reader Lecteur (jour).
  * @param file Fichier.
+ * @param monthWeek Semaine du mois (par défaut : celle du jour). Pour l'office du lendemain, dit aux premières
+ *   Vêpres (`$flag`), celle du lendemain : `computeNextDayMonthWeek`.
  */
-export function openOfficeFile(reader: TextReader, file: FileId): OfficeFile {
+export function openOfficeFile(
+  reader: TextReader,
+  file: FileId,
+  monthWeek: string | null = computeOfficeMonthWeek(reader.date),
+): OfficeFile {
   const normalized = normalizeFileId(file);
   if (!usesMonthWeek(normalized)) return { file: normalized, overlay: null };
-  const monthWeek = computeOfficeMonthWeek(reader.date);
   return { file: normalized, overlay: monthWeek === null ? null : `Tempora/${monthWeek}` };
 }
 

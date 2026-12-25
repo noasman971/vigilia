@@ -16,7 +16,12 @@
  * - cible absente ce jour-là : marque `⟦manquant Fichier:Section⟧` (DO écrit « … is missing! » ; un
  *   texte absent s'affiche absent, jamais remplacé).
  *
- * Le commun pascal (`get_loadtime_inclusion`, l. 521-527) ne vaut pas à la messe (`!$missa`).
+ * Le commun pascal (`get_loadtime_inclusion`, l. 519-527) ne vaut pas à la messe (`!$missa`). Dans l'office,
+ * la lecture d'une cible l'applique (`text-resolution.ts`, règle 5), d'après le fichier le plus externe.
+ *
+ * Un renvoi sans fichier d'un texte lui-même inclus : DO le cherche dans le fichier le plus externe, ce module
+ * dans celui du texte. Aucun cas : les douze renvois sans fichier de la base sont dans `Psalterium/Special/Major
+ * Special [Feria Ant 2]` et `[Feria Ant 3]`, que rien ne cite (relevé le 24 décembre 2026).
  */
 import { applyInclusionSubstitutions, parseInclusion } from './perl-substitution.ts';
 
@@ -32,6 +37,17 @@ export type ReferenceReader = (target: ReferenceTarget) => string | null;
  */
 export function describeMissingTarget(target: ReferenceTarget): string {
   return `⟦manquant ${target.file}:${target.section}⟧`;
+}
+
+/** Marque d'une cible absente (`describeMissingTarget`), à la fin d'un texte. */
+const FINAL_MISSING_MARK = /⟦manquant [^⟧]*⟧\s*$/u;
+
+/**
+ * Vrai si le texte finit par la marque d'une cible absente : rien ne doit s'y ajouter, la marque deviendrait illisible.
+ * @param text Texte lu.
+ */
+export function endsWithMissingMark(text: string): boolean {
+  return FINAL_MISSING_MARK.test(text);
 }
 
 /** Texte de la cible tel que `get_loadtime_inclusion` le rend, substitutions faites. */

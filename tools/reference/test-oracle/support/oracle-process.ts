@@ -19,7 +19,8 @@ import { locatePerl, PERL_NOT_FOUND_MESSAGE } from '../../src/perl-runtime.ts';
 /** Copie de Divinum Officium. */
 export const COPY = DEFAULT_CONTENT_PATHS.divinumOfficiumCache;
 
-function requirePerl(): string {
+/** Exécutable de Perl. Sans lui, ou sans la copie de Divinum Officium : une erreur qui dit quoi faire. */
+export function requirePerl(): string {
   const perl = locatePerl();
   if (!existsSync(join(COPY, 'web', 'cgi-bin', 'missa', 'propers.pl'))) {
     throw new Error(`Copie de Divinum Officium absente (${COPY}) : lance « npm run contenu:sources ».`);
@@ -44,7 +45,7 @@ function buildArguments({ kind, from, to, showsFinalText = false }: OracleReques
 }
 
 /** Délai d'un test et d'une préparation : Perl met 2 à 10 s à partir sur un poste chargé (5 s par défaut). */
-const ORACLE_TIMEOUT_MS = 120_000;
+export const ORACLE_TIMEOUT_MS = 120_000;
 
 /**
  * Prépare l'oracle pour un fichier de test (dossier temporaire ôté à la fin, délais allongés).

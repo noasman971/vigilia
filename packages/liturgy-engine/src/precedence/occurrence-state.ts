@@ -10,7 +10,7 @@ import type { CalendarData, FileId } from '@vigilia/content-schema';
 import type { CalendarCandidates } from '../calendar/calendar-candidates.ts';
 import type { OfficeHeaders, OfficeStringInput } from '../calendar/office-string.ts';
 import { computeDayOfWeek, type DayOfWeek } from '../dates/civil-date.ts';
-import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
+import { computeLiturgicalWeek, type LiturgicalWeek } from '../dates/liturgical-week.ts';
 import { createHeaderConditionContext } from '../data/office-header.ts';
 import type { RankLine } from '../data/rank-line.ts';
 import { parseRuleLines, type RuleLines } from '../data/rule-lines.ts';
@@ -41,8 +41,12 @@ export type OccurrenceState = {
 
 /** Ce que lit l'occurrence d'un jour, dans un domaine. */
 export type OccurrenceInput = OfficeStringInput & {
-  /** Nom de la semaine pendant l'occurrence (`$dayname[0]`, `getweek` avec `$missa`). */
+  /**
+   * Nom de la semaine pendant l'occurrence (`$dayname[0]`, `getweek` avec `$missa`) : celle du jour où l'on
+   * est, donc de la veille quand l'office est celui du lendemain (moment `eve`).
+   */
   readonly week: LiturgicalWeek;
+  /** Férie du jour de l'office (`$dayofweek` d'`occurrence`) : du lendemain au moment `eve`. */
   readonly dayOfWeek: DayOfWeek;
 };
 
@@ -57,14 +61,16 @@ export function createOccurrenceInput(
   data: CalendarData,
   decisions: DecisionContext,
 ): OccurrenceInput {
+  const { date, domain, moment } = candidates;
   return {
     data,
-    domain: candidates.domain,
-    date: candidates.date,
-    conditions: createHeaderConditionContext(candidates.date, candidates.domain),
+    domain,
+    date,
+    conditions: createHeaderConditionContext(date, domain),
     decisions,
-    week: candidates.temporal.week,
-    dayOfWeek: computeDayOfWeek(candidates.date),
+    moment,
+    week: moment?.kind === 'eve' ? computeLiturgicalWeek(moment.civilDate, domain) : candidates.temporal.week,
+    dayOfWeek: computeDayOfWeek(date),
   };
 }
 

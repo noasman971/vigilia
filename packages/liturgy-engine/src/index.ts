@@ -6,7 +6,9 @@
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
- * P13. Temps liturgique (phase 4).
+ * P13. Temps liturgique (phase 4). Office divin (phase 5) : types (lot L1), [Rule] (L3), textes (L4),
+ * psaumes et prières (L5), assemblage d'une heure (L8), petites heures et Complies (L9). Seules Complies se
+ * composent en entier ; quel office se dit à chaque heure n'est pas encore calculé (L6, L7).
  */
 export {
   BLANK_LINE_PATTERN,
@@ -172,7 +174,7 @@ export {
   readOfficeHeaders,
   readOfficeString,
 } from './calendar/office-string.ts';
-export type { OfficeHeaders, OfficeStringInput } from './calendar/office-string.ts';
+export type { OfficeHeaders, OfficeMoment, OfficeStringInput } from './calendar/office-string.ts';
 export { computeTemporalCandidate } from './calendar/temporal.ts';
 export type { TemporalCandidate } from './calendar/temporal.ts';
 export { computeSanctoralCandidate } from './calendar/sanctoral.ts';
@@ -283,6 +285,152 @@ export type {
   OmittedItem,
   PieceSource,
 } from './mass/ordinary/ordinary-types.ts';
+// Office divin (phase 5, lot L1) : types.
+export { OFFICE_HOURS } from './office/office-types.ts';
+export type {
+  ChapterReplacement,
+  ComposedHour,
+  ConcurrentOffice,
+  FifthVespersPsalm,
+  FirstLessonRule,
+  HourAbsence,
+  HourBlock,
+  HourCommemoration,
+  HourCommemorationOrigin,
+  HourContext,
+  HourExplanation,
+  HourItem,
+  HourOffice,
+  HourOfficeBase,
+  HourOmission,
+  HourOmissionReason,
+  HourPart,
+  HourPartKey,
+  HourPsalmPiece,
+  HourRules,
+  HourRuleSet,
+  HourTextPiece,
+  HourTextProvenance,
+  HourTextSource,
+  LaudsScheme,
+  LittleOffice,
+  MajorHourPsalms,
+  MatinsRule,
+  MinorHour,
+  MinorHourAntiphons,
+  MinorHourPsalms,
+  NocturnLessonsSource,
+  NocturnPsalmody,
+  OfficeHour,
+  OfficeRule,
+  OfficeSide,
+  OrationRule,
+  PsalmAntiphon,
+  PsalmAssignment,
+  PsalmReference,
+  PsalmVerseReference,
+  RuleOmission,
+} from './office/office-types.ts';
+// Office d'une heure (lot L6) : lendemain, office vu à une heure, concurrence.
+export { computeNextDay } from './calendar/next-day-week.ts';
+export { computeHourOffice } from './concurrence/hour-office.ts';
+export { viewOffice } from './concurrence/office-view.ts';
+export type { OfficeView } from './concurrence/office-view.ts';
+export type { ConcurrenceRuleId } from './concurrence/concurrence.ts';
+// [Rule] d'un office, en lecture fermée (lot L3).
+export { findRuleWord, omitsSection, readOfficeRule, RULE_WORDS } from './office/office-rule.ts';
+export type { RuleWord, RuleWordUse } from './office/office-rule.ts';
+export { readHourRules } from './office/hour-rules.ts';
+// Textes de l'office (lot L4).
+export {
+  createOfficeTexts,
+  readCommuneText,
+  readFileText,
+  readOfficeText,
+} from './office/texts/office-texts.ts';
+export type { OfficeText, OfficeTexts } from './office/texts/office-texts.ts';
+export { describeOfficeTextDay, resolveCommuneFile } from './office/texts/office-day.ts';
+export type {
+  CommemoratedOffice,
+  OfficeCommune,
+  OfficeTextDay,
+  OfficeTextDetails,
+} from './office/texts/office-day.ts';
+export { findProperText } from './office/texts/proper-text.ts';
+export { expandInsertedReferences } from './office/texts/inserted-references.ts';
+// Psaumes et prières (lot L5).
+export { listPsalmItems, readPsalm } from './office/psalms/read-psalm.ts';
+export type { PsalmOptions, PsalmPiece, PsalmReading } from './office/psalms/read-psalm.ts';
+export { cutPsalm, readPsalmFile } from './office/psalms/psalm-lines.ts';
+export type { CanticleHeading } from './office/psalms/psalm-lines.ts';
+export { parsePsalmCall, parsePsalmList, parsePsalmReference } from './office/psalms/psalm-reference.ts';
+export type { PsalmCall } from './office/psalms/psalm-reference.ts';
+export { ANTIPHON_RESUMPTION_MARK } from './office/psalms/antiphon-resumption.ts';
+export { expandPrayer, splitHourText, splitHourTexts } from './office/prayers/expand-prayer.ts';
+export type { HourTextOrigin, HourTextToExpand } from './office/prayers/expand-prayer.ts';
+export { readPrayerCall } from './office/prayers/prayer-calls.ts';
+export type { PrayerCircumstances, PrayerValue } from './office/prayers/prayer-calls.ts';
+export type { PrayerContext, PrayerOffice } from './office/prayers/prayer-context.ts';
+export type { PrayerItem, PrayerOmission } from './office/prayers/prayer-texts.ts';
+export { finishShortResponsory, settleAlleluias } from './office/prayers/seasonal-alleluia.ts';
+// Une heure de bout en bout : d'une date à l'heure composée.
+export { computeHour, openHourContext } from './office/compute-hour.ts';
+export type { HourInput } from './office/compute-hour.ts';
+// Assemblage d'une heure (lot L8) : contexte, script, heure composée, fournisseurs de chaque partie.
+export { createHourContext } from './office/hour-context.ts';
+export type { HourContextInput } from './office/hour-context.ts';
+export { composeHour } from './office/compose-hour.ts';
+export { buildHourScript } from './office/hour-script.ts';
+export type { HourScript } from './office/hour-script.ts';
+export { listScriptSections, listSectionPartKeys } from './office/hour-script-section.ts';
+export type {
+  AssembledScriptPart,
+  HourScriptSection,
+  ScriptSectionText,
+} from './office/hour-script-section.ts';
+export {
+  createOmittedPart,
+  createPart,
+  createScriptItem,
+  HOUR_SECTION_TITLES,
+} from './office/hour-provider.ts';
+export type {
+  HourProgress,
+  HourProviders,
+  HourScriptBlock,
+  HourScriptItem,
+  HourScriptPart,
+  HourScriptText,
+  HourSectionContent,
+  HourSectionProvider,
+  HourSectionRequest,
+  HourSectionTitle,
+  ProvidedSectionTitle,
+} from './office/hour-provider.ts';
+export { HOUR_PROVIDERS, mergeHourProviders } from './office/hour-parts.ts';
+// Petites heures et Complies (lot L9) : textes de chaque partie.
+export type { MinorHourContext, PsalterHour } from './office/minor-hours/minor-hour-context.ts';
+export { selectMinorHourPsalmody } from './office/minor-hours/minor-hour-psalmody.ts';
+export { selectMinorHourPsalms, selectPsalterDay } from './office/minor-hours/minor-hour-psalms.ts';
+export type { MinorHourPsalmList } from './office/minor-hours/minor-hour-psalms.ts';
+export { selectMinorHourAntiphon } from './office/minor-hours/minor-hour-antiphon.ts';
+export { readPsalmLine, readPsalterAntiphon, readTableLine } from './office/minor-hours/psalm-table.ts';
+export {
+  readMinorHourChapter,
+  readMinorHourHymn,
+  readMinorHourResponsory,
+} from './office/minor-hours/minor-hour-texts.ts';
+export type { ResponsoryAndVersicle } from './office/minor-hours/minor-hour-texts.ts';
+export { buildPsalmodyScript, formatPsalmCall } from './office/minor-hours/script-parts.ts';
+export {
+  readComplineChapter,
+  readComplineLesson,
+  readComplineResponsory,
+  selectComplineCanticle,
+} from './office/compline/compline-texts.ts';
+export type { ComplineCanticle } from './office/compline/compline-texts.ts';
+export { readMarianAntiphon, selectMarianAntiphon } from './office/compline/marian-antiphon.ts';
+export type { MarianAntiphon } from './office/compline/marian-antiphon.ts';
 export {
   findTextReadingDomain,
   openOfficeFile,

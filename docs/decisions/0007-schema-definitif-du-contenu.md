@@ -968,6 +968,9 @@ L'ordinaire de l'office au sens strict (gabarits des heures, `web/www/horas/Ordi
 n'est ni dans la copie ni dans la base. Il viendra en phase 5, après accord pour le télécharger. En
 phase 1, « ordinaire de l'office » désigne `Psalterium/Common/` (Pater, Ave, Credo, Confiteor…).
 
+> Note du 24 décembre 2026 : les six gabarits sont dans la copie et dans la base. Voir « Gabarits des heures »,
+> après « Application ».
+
 ### 6.5 Classement des écarts
 
 `tools/reference/classifications.json`, objet strict :
@@ -1175,6 +1178,27 @@ et la mesure 6.7 (point 1) sont retrouvés exactement. Le code fait foi ; écart
 Pas testé à cette date : une exécution de la CI de la phase 1 (Perl sur `ubuntu-latest`, et les
 nombres de `expected-counts.json` sous Linux), `npm ci`, un téléchargement réel depuis GitHub.
 
+## Gabarits des heures (note du 24 décembre 2026)
+
+Le propriétaire a accepté le téléchargement de `web/www/horas/Ordinarium/` : `Completorium`, `Laudes`,
+`Matutinum`, `Minor`, `Prima`, `Vespera` (six fichiers, 8 874 octets, commit épinglé). L'accord ne couvre que
+ces six fichiers. Décisions techniques, déléguées :
+
+- **Configuration, pas de nom dans le code.** Nouveau champ facultatif d'un corpus,
+  `languageIndependentFolders` (« domaine/dossier », par exemple `horas/Ordinarium`). Il désigne un dossier de
+  `web/www/<domaine>`, hors des dossiers de langue. zod refuse un dossier déclaré deux fois, même par deux corpus,
+  ou déjà lu par `includedFolders`. Seul le corpus latin le porte : une base privée n'a pas ces textes en double.
+- **Forme en base**, sans changer le schéma : `(horas, Ordinarium/<Heure>, __preamble, '', la)`, position 0,
+  texte brut, `is_day_dependent = 1`. Raison : Divinum Officium garde les conditions jusqu'à l'affichage
+  (`horas.pl`, l. 587-610) ; les trancher à la construction cacherait la règle au moteur.
+- **Conditions.** La règle de la section 2.8, « jamais `processConditionalLines` sur un `__preamble` », a cette
+  seule exception : Divinum Officium passe les gabarits à `process_conditional_lines`.
+- **Comparaison** : périmètre à part, `hour-templates`, texte brut face à `do_read`. Dans « Prières communes de
+  l'office », le nombre aurait mêlé deux façons de lire.
+- Non-régression face à la base d'avant (`836bc43e…`) : 6 `added`, 0 `missing`, 0 `changed`, 36 661 identiques.
+  Nouvelle empreinte : `d29ade9c…`. Mesures : `docs/fidelite.md`.
+- Effet sur les caches : `divinum-officium.json` change, donc la CI retélécharge la copie une fois.
+
 ## Conséquences
 
 - Les noms du code et des données sont en anglais ; la dette de la phase 0 est soldée.
@@ -1197,7 +1221,8 @@ nombres de `expected-counts.json` sous Linux), `npm ci`, un téléchargement ré
 - Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : à traiter en phase 7.
 - Fichiers techniques gardés dans la base (`Psalterium/tts`, `Psalterium/Revtrans`,
   `Psalterium/Common/Translate`, `Psalterium/Comment`) : leur usage sera vu en phases 3 et 5.
-- Gabarits des heures `web/www/horas/Ordinarium/` : téléchargement à demander en phase 5.
+- Gabarits des heures `web/www/horas/Ordinarium/` : téléchargement à demander en phase 5. (Accordé et fait le
+  24 décembre 2026.)
 - Questions de rubriques relevées par la comparaison, non tranchées : « non rubrica 1960 », que notre
   moteur garde comme dépendant du jour et que Divinum Officium lit toujours fausse (10 clés) ; le sens
   voulu de la condition « (196) », sans sujet, de `horas/Sancti/Brasilia/07-09-ReginaPacis [Rank]`.

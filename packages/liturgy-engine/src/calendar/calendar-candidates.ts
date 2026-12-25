@@ -10,7 +10,7 @@ import { recordStep, type ExplanationRecorder } from '../explanation/explanation
 import type { RuleId } from '../explanation/rule-catalogue.ts';
 import type { DecisionContext } from '../rubric-decisions/apply-decision.ts';
 import { computeDayTransfer, type DayTransfer } from './day-transfers.ts';
-import type { OfficeStringInput } from './office-string.ts';
+import type { OfficeMoment, OfficeStringInput } from './office-string.ts';
 import { computeSanctoralCandidate, type SanctoralCandidate } from './sanctoral.ts';
 import { computeTemporalCandidate, type TemporalCandidate } from './temporal.ts';
 
@@ -18,6 +18,8 @@ import { computeTemporalCandidate, type TemporalCandidate } from './temporal.ts'
 export type CalendarCandidates = {
   readonly date: CivilDate;
   readonly domain: TextDomain;
+  /** Moment d'où ce jour est vu ; absent : Laudes, ou la messe. */
+  readonly moment?: OfficeMoment | undefined;
   readonly transfer: DayTransfer;
   readonly temporal: TemporalCandidate;
   readonly sanctoral: SanctoralCandidate;
@@ -98,11 +100,12 @@ function recordSanctoralSteps(recorder: ExplanationRecorder, sanctoral: Sanctora
 }
 
 /**
- * Candidats du calendrier d'un jour, dans un domaine (`occurrence`, `hc` l. 101-266, jour même).
+ * Candidats du calendrier d'un jour, dans un domaine (`occurrence`, `hc` l. 101-266).
  * @param date Date acceptée (1583 à 4099).
  * @param domain `horas` (office, Laudes) ou `missa` (messe 1).
  * @param data Instantané du calendrier.
  * @param decisions Réglages et carnet du calcul.
+ * @param moment Moment d'où ce jour est vu (heures de l'office, lot L6) ; absent : Laudes, ou la messe.
  * @throws RangeError si la date n'est pas acceptée.
  */
 export function computeCalendarCandidates(
@@ -110,6 +113,7 @@ export function computeCalendarCandidates(
   domain: TextDomain,
   data: CalendarData,
   decisions: DecisionContext,
+  moment?: OfficeMoment,
 ): CalendarCandidates {
   const input: OfficeStringInput = {
     data,
@@ -117,6 +121,7 @@ export function computeCalendarCandidates(
     date,
     conditions: createHeaderConditionContext(date, domain),
     decisions,
+    moment,
   };
   const transfer = computeDayTransfer(date, decisions);
   const temporal = computeTemporalCandidate(transfer, input);
@@ -124,5 +129,5 @@ export function computeCalendarCandidates(
   recordTransferSteps(decisions.recorder, transfer);
   recordTemporalSteps(decisions.recorder, temporal, date);
   recordSanctoralSteps(decisions.recorder, sanctoral);
-  return { date, domain, transfer, temporal, sanctoral };
+  return { date, domain, moment, transfer, temporal, sanctoral };
 }
