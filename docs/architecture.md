@@ -55,7 +55,7 @@ vigilia/
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError` ; une transaction de lecture gardée jusqu'à la fermeture, lot P17). Depuis la phase 3 : contrôle du schéma commun aux deux adaptateurs (`checkContentSchema`) ; celui d'`expo-sqlite` est dans l'app. Interface asynchrone `ContentReader` toujours sans implémentation : l'app lit de façon synchrone |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17) |
-| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : Aujourd'hui, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Office en phase 5, français en phase 7. Section « L'app » |
+| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : Aujourd'hui, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Phase 5 : Complies. Autres heures à venir, français en phase 7. Section « L'app » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
@@ -105,7 +105,7 @@ en place depuis le lot P05 de la phase 2.
 | 9. Comparer | `npm run contenu:comparer` (`tools/reference`) | Chaque section face au moteur Perl de Divinum Officium ; écarts classés (voir [fidelite.md](fidelite.md)) | Fait |
 | 10. Calculer le jour | `liturgy-engine` | Fête, classe, couleur, propre de la messe | Moteur : fait (lots P07 à P14 : dates, calendrier, préséance, commémoraisons, plan et propres de la messe, couleur ; ordinaire de la messe au fil, phase 3) ; CLI (`liturgy-cli day`, `mass`) : fait (lot P16) ; office : phase 5 |
 | 11. Lire la base | `content-reader` : `node:sqlite` (CLI, `@vigilia/content-reader/node`), `expo-sqlite` (app) | Instantané du calendrier et textes de la composition, synchrones ; source de chaque texte | Fait : Node (lot P05), app (phase 3) |
-| 12. Mettre en forme | `text-markup` : `parseMarkup`, `resolveTokens` | Blocs : texte, rubrique, verset, répons, titre… Chaque pièce garde le texte reçu | Fait pour la messe (phase 3) ; office : phase 5 |
+| 12. Mettre en forme | `text-markup` : `parseMarkup`, `resolveTokens` | Blocs : texte, rubrique, verset, répons, titre… Chaque pièce garde le texte reçu | Fait pour la messe (phase 3) et pour l'office (phase 5, `showOfficeSigns`) |
 | 13. Afficher | `apps/mobile` | Texte, langue déclarée, source de chaque partie en un geste | En cours (phase 3) ; détail dans « L'app » |
 
 `npm run contenu` enchaîne les étapes 2 à 7 en un seul processus, avec les mêmes fonctions que
@@ -186,11 +186,12 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 |---|---|---|
 | Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
-| Réglages, neuvaines, dernière place dans la messe et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à la sauvegarde suivante, et par « Effacer mes données » ; aussitôt si la création échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
-(`screens/mass/mass-place.ts`). Les avertissements du journal ne nomment ni le jour ni la messe.
+(`screens/mass/mass-place.ts`). À l'office : celle d'aujourd'hui ou de la veille (`screens/office/hour-place.ts`). Les
+avertissements du journal ne nomment ni le jour, ni la messe, ni l'heure.
 
 L'app n'envoie rien ; une sauvegarde part par la feuille de partage du téléphone, sur un geste de la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
 

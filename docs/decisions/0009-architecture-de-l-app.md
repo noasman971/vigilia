@@ -54,7 +54,8 @@
   Contrôle de sélection n'envoie pas ce signal : le réglage qui garde les barres y répond.
 - **Traductions.** La base publique n'a que le latin. L'app part donc en latin seul, et dit une fois que les
   traductions viendront.
-- **Office.** Il vient en phase 5 ; l'onglet le dit et propose la messe.
+- **Office.** Seules les heures composées en entier s'ouvrent : Complies depuis le lot L18 de la phase 5. L'onglet montre
+  les autres, et dit qu'elles ne sont pas encore disponibles.
 
 ## Dépendance corrigée
 

@@ -82,7 +82,7 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - **Prières** : quarante-deux prières en latin, par groupe, chacune avec sa source. Une prière que nos textes n'ont pas n'est pas dans la liste.
 - **Chapelet** : on touche la page pour avancer, on glisse pour reculer. Le téléphone vibre à chaque grain, autrement pour le *Pater* et le *Glória
   Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères attendent un livre.
-- **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe ou le chapelet. Passé ce temps, la place s'efface.
+- **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe, l'office ou le chapelet. Passé ce temps, la place s'efface.
 - **Angélus et *Regina cæli*** : celui du jour, l'autre à une touche. Le texte de l'Angélus manque encore : l'app le dit.
 - **Neuvaines** : une fête, un premier jour, des prières au choix. L'app dit quel jour on est, et ne dit jamais qu'un jour manque.
 - **Sauvegarde** : garder ses réglages et ses neuvaines dans un fichier, et les restaurer sur un autre téléphone. Le fichier n'est pas protégé par un
@@ -104,6 +104,13 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 ### Phase 5 : office divin (en cours)
 
+- **App : Complies dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du texte,
+  reprise pendant trois heures. Les sept autres heures se voient et se disent pas encore disponibles. « Complies » est aussi
+  dans Aujourd'hui, et se dit « maintenant » le soir. Pas essayé à l'écran.
+- App : passé minuit, les Complies commencées la veille se reprennent ; de minuit à 3 h, l'onglet propose celles d'hier. La
+  date est toujours écrite.
+- App : un numéro de verset au milieu d'une ligne ne se colle plus au mot qui le suit.
+- `@vigilia/text-markup` : signes de l'office à l'affichage (`showOfficeSigns`), marque de reprise d'une antienne.
 - Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures
   (ADR 0010). Types de l'office dans le moteur. Onze questions de rubriques de plus, toutes ouvertes (82 entrées).
 - Outil de comparaison : `liturgie:oracle -- --hours` calcule les huit heures de chaque jour avec le Perl de Divinum
@@ -120,7 +127,7 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - Office : assemblage d'une heure (`composeHour`), partie par partie. Ce qui manque se voit : une partie pas encore écrite, une
   section absente ou une omission n'est jamais un texte inventé, et une omission dit sa raison.
 - Office : petites heures (psaumes, antiennes, hymnes ; capitule et répons, sauf ceux de Prime) et Complies. **Complies sont la
-  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323). L'app ne les montre pas.
+  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323).
 - Office de chaque heure (`computeHourOffice`) : premières et secondes Vêpres, concurrence, et l'explication du choix.
   Office, rang, côté et commun égaux à Divinum Officium à chaque heure de 2020 à 2050 (90 584). Les mémoires de Laudes et de
   Vêpres n'y sont pas encore.

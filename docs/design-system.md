@@ -66,6 +66,22 @@ thème et chaque couleur.
 - Rubriques : en rouge **et** en italique. Elles se masquent.
 - Un texte absent se dit. Il ne s'invente pas.
 
+## Office
+
+Réalisé d'après la maquette acceptée ; **pas essayé à l'écran**. Page de lecture, fil, lampe et feuilles sont ceux de la
+messe : rien n'est redessiné.
+
+- **Tête** : la date (elle ouvre le calendrier), le nom de l'heure en grand titre, l'office en latin, sa couleur, entre
+  deux filets doubles.
+- **Heures du jour** : quatre par ligne, comme la maquette ; deux, puis une, quand le nom le plus large n'y tient plus. La
+  largeur est calculée dans la police (`src/screens/office/hour-sizes.ts`). Noms en `small`, et non en `ui` : à cette
+  taille, « Complies » dépassait sa case sur les téléphones courants. L'heure montrée est en gras ; une heure pas encore
+  disponible, à l'encre secondaire, **et** dite par une phrase sous la grille et au lecteur d'écran.
+- **« maintenant »** : un mot en italique sous le nom, jamais une couleur seule.
+- **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
+  « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
+- **Aujourd'hui** : « Complies » et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
+
 ## Accessibilité
 
 | Règle | Comment |

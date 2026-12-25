@@ -15,6 +15,7 @@ sauvegarde iCloud (tableau).
 |---|---|
 | Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
 | Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
+| Place dans l'office | Une seule, la dernière : date, heure de l'office, ligne, heure du téléphone. Celle d'aujourd'hui ou de la veille, pendant trois heures : des Complies commencées avant minuit se reprennent. Ni compte des heures dites, ni heure finie. S'oublie comme la position de lecture |
 | Effacement | « Effacer mes données » vide la base des préférences, et ôte la copie d'une sauvegarde restée dans l'app ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
@@ -22,7 +23,7 @@ sauvegarde iCloud (tableau).
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
-| Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
+| Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et places de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
 
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
@@ -54,7 +55,7 @@ téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affic
 texte d'une prière ; pas de pastille.
 
 **Sauvegarde.** Un fichier JSON créé par la personne, et envoyé où elle veut par la feuille de partage du téléphone.
-- Dedans : réglages, noms du pape et de l'évêque, rappels, neuvaines. Dehors : la place dans la messe et dans le chapelet.
+- Dedans : réglages, noms du pape et de l'évêque, rappels, neuvaines. Dehors : la place dans la messe, dans l'office et dans le chapelet.
   Le carnet de confession (phase 8) n'y sera pas par défaut.
 - Il n'est **pas chiffré**. L'app le dit avant de le créer. L'envoyer dans un nuage ou par courriel, c'est le confier à ce
   service.

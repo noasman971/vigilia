@@ -12,7 +12,8 @@ le code est écrit pour Vigilia.
   caractère près. Une marque ôtée reste une pièce (`kind: 'mark'`), que le rendu saute.
 - **Aucun mot n'est changé** : ni coquille corrigée, ni orthographe, ni ponctuation. Seules
   substitutions : une entité (`&#509;` donne « ǽ »), un saut de ligne joint par « ~ » (une espace), « § »
-  (« † »), les parenthèses d'un numéro de verset, les crochets d'une voyelle muette.
+  (« † »), les parenthèses d'un numéro de verset, les crochets d'une voyelle muette. À l'office, `showOfficeSigns` y
+  ajoute les signes que Divinum Officium change à l'affichage (« Signes de l'office ») ; `raw` garde la base.
 - **Une forme inconnue reste visible**, en texte.
 
 ## Emploi
@@ -22,6 +23,7 @@ le code est écrit pour Vigilia.
 | `parseMarkup(source, context)` | Texte vers blocs. Une ligne donne un bloc ; « ~ » en joint plusieurs |
 | `resolveTokens(blocks, resolve, context)` | Remplace les jetons par leur texte. `resolve(token)` rend une chaîne (lue comme l'Ordo), `{ source, context }` (un propre), une chaîne vide (rien ce jour-là) ou `null` (texte absent : bloc `missing`). Profondeur : 5 |
 | `groupBlocks(blocks)` | Groupes pour l'écran : une rubrique avec ce qu'elle commande, les lignes d'une strophe ensemble |
+| `showOfficeSigns(blocks)` | Blocs de l'office tels qu'ils se montrent (« Signes de l'office ») |
 | `spokenTextOf(block, names)` | Phrase pour le lecteur d'écran (« Prêtre : Dóminus vobíscum. ») |
 | `textOf(block, names)`, `readPieceText(piece, names)` | Texte montré, « N. » remplacé par le nom donné |
 | `rawOf(blocks)` | Texte reçu |
@@ -40,10 +42,22 @@ Contexte, que seul l'appelant connaît :
 | Dix sections de `composeMass` | `missa` | `said` |
 | `prelude`, `postMissam`, Ordo, préfaces | `missa` | `rubric` |
 | Psaumes | `horas` | `rubric` |
-| Reste de l'office | `horas` | `said` |
+| Reste de l'office | `horas` | celui que le moteur donne avec chaque texte (`HourTextPiece.parentheses`) |
 
 Se tromper de sens cache du texte prié : « (quod interpretátur Missus) », dit dans un Évangile, deviendrait
 une rubrique. `section` (« Prefatio », « Oratio »…) nomme les titres de préface et les mémoires.
+
+## Signes de l'office
+
+`showOfficeSigns`, à appeler après `resolveTokens`, suit Divinum Officium (`horas.pl` l. 139, `horasscripts.pl`
+l. 398-424). Seul le `text` d'une pièce change.
+
+| Dans la base | Montré |
+|---|---|
+| « 4:3a », « (8b) » | « 4:3 », « 8 » : la lettre d'un demi-verset tombe |
+| « ‡ » dans un verset | « † » |
+| « /:‡:/ », marque de reprise du moteur | « ‡ » (pièce `resumption`) ; jamais dite par le lecteur d'écran |
+| Antienne qui finit par une lettre | Un point final, avant la marque de reprise |
 
 ## Exemple
 
@@ -63,7 +77,8 @@ blocks.map((block) => [block.kind, textOf(block), spokenTextOf(block)]);
 // ['missing', '', 'Texte absent']
 ```
 
-Dans l'app : `apps/mobile/src/screens/mass/mass-passages.ts` (une partie de la messe) et
+Dans l'app : `apps/mobile/src/screens/mass/mass-passages.ts` (une partie de la messe),
+`apps/mobile/src/screens/office/hour-passages.ts` (une partie d'une heure) et
 `apps/mobile/src/liturgy/preface-title.ts` (le titre d'une préface).
 
 ## Lecteur d'écran

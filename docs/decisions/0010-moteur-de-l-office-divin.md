@@ -221,7 +221,8 @@ est dans la mémoire **dite**, donc au lot L7.
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8 et L9 faits,
 relus, corrigés, réunis sur `feature/phase-5-heures` : l'office de chaque heure de 2020-2050 est celui de DO, et Complies
-se composent en entier. L7, L10, L11, L12 et L14 en cours, une copie de travail chacun.
+se composent en entier. L18 fait sur `feature/phase-5-piste-ecran`, pas encore relu ni essayé à l'écran : l'onglet Office
+ouvre Complies. L7, L10, L11, L12 et L14 en cours, une copie de travail chacun.
 
 ### 5.2 Contrat de chaque lot
 
@@ -344,6 +345,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
 - **L18.** Écran d'une heure sur la page de lecture existante, reprise, passage à l'heure suivante, jour civil passé
   minuit. À l'affichage, comme DO : lettres des demi-versets ôtées, « ‡ » d'un verset changé en « † » (sauf la marque
   de reprise, « /:‡:/ »), point final d'une antienne (`hs` l. 398-424 ; `ho` l. 139). Après la fusion de la phase 4.
+  **Codé le 25 décembre 2026.** Ouvrir une heure de plus : l'ajouter à `AVAILABLE_HOURS`
+  (`apps/mobile/src/screens/office/hours.ts`). Un test avec la base échoue alors si une de ses parties n'est pas
+  assemblée ; compléter aussi les noms français des parties (`hour-part-names.ts`). Affichage : [office.md](../office.md),
+  4.6. Jour passé minuit : [parcours-utilisateur.md](../parcours-utilisateur.md), « Office ». Pas fait : passer à l'heure
+  suivante depuis la fin de la page, sans objet tant qu'une seule heure s'ouvre.
 - **L19.** Plage entière, écarts classés, dossier du propriétaire, pages du bréviaire à relire à la main, CI sous
   Linux, documents, `CHANGELOG.md`.
 
@@ -376,7 +382,7 @@ PR : (1) L0 à L5 ; (2) L6, L7 ; (3) L8 à L11, L14 ; (4) L12, L13, L15 ; (5) L1
 | L12, L13 | `src/office/matins/` |
 | L15, L16 | `src/office/special-days/`, `src/office/little-office/` |
 | L17 | `packages/liturgy-cli/src/render-hour.ts`, `parse-arguments.ts` |
-| L18 | `apps/mobile/src/screens/office/`, `packages/text-markup` |
+| L18 | `apps/mobile/src/screens/office/`, `packages/text-markup` ; `src/preferences/hour-position.ts`, `src/navigation/` (place à reprendre) |
 
 Fichiers que plusieurs lots complètent :
 
@@ -541,13 +547,14 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
 **Affichage** (aucun calcul n'en dépend)
 
 5. Numéros de versets, flexe, signe « ‡ » (n. 198) : (a) montrés selon un réglage, « ‡ » montré, recommandé ; (b)
-   toujours comme DO.
+   toujours comme DO. En attendant (L18) : numéros selon le réglage de l'app, « † » et « ‡ » toujours montrés ; DO, au
+   départ, met « * » pour la flexe et ôte un numéro placé au milieu d'un verset.
 6. Triduum : « omittitur » et « Glória omíttitur » : (a) dits en petite rubrique, recommandé ; (b) rien.
 7. Triduum : « heure omise par ceux qui assistent à l'office » au-dessus de l'heure : (a) montré, recommandé ; (b)
    non.
 8. Martyrologe à Prime : (a) replié, ouvert d'une touche, recommandé ; (b) toujours montré.
 9. « Dóminus vobíscum » (n. 247) : (a) réglage « prêtre ou diacre », « Dómine, exáudi » par défaut, recommandé ; (b)
-   pas de réglage.
+   pas de réglage. En attendant (L18) : pas de réglage, « Dómine, exáudi » pour tous.
 10. Oraison à la fin de Matines (n. 179a, 246) : (a) montrée, avec la mention « si Laudes ne suivent pas »,
     recommandé ; (b) toujours, comme DO.
 11. Litanies du 25 avril à la fin de Laudes (n. 84) : (a) repliées, recommandé ; (b) entières.
@@ -619,6 +626,6 @@ Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJa
 ## 12. Conséquences
 
 - Aucun changement du schéma de la base. Les gabarits entrent comme des fichiers du domaine `horas`.
-- L'onglet « Office » de l'app garde sa page d'attente jusqu'à L18.
+- L'onglet « Office » de l'app ouvre les heures que le moteur compose en entier, et elles seules (L18).
 - La phase finit quand chaque heure de 2020-2050 est à 0 écart non classé en passe de fidélité, chaque écart des
   réglages attribué, et une journée entière priée dans l'app sans blocage (spécification, phase 5).

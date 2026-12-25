@@ -8,6 +8,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 |---|---|
 | Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
 | Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
+| Office | Complies, au fil, en latin : celles du jour ou d'un autre jour ; la reprise à la même ligne, même passé minuit. Les sept autres heures se voient, et se disent pas encore disponibles |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
@@ -20,7 +21,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
-| Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
+| Autres heures de l'office | 5 | La grille des heures les montre plus pâles ; une feuille dit qu'elles ne sont pas encore disponibles |
 | Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
 | Rappels | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
@@ -97,7 +98,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
@@ -119,12 +120,25 @@ La page de la messe a trois particularités :
 
 - `screens/mass/mass-place.ts` décide quelle place se garde : celle de la messe du jour, ou de demain (messe de minuit) si
   aucune place du jour n'attend. Couper « Reprendre » l'oublie.
-- `screens/mass/use-staged-page.ts` monte une longue messe en deux temps : 30 blocs, puis la page entière. Un saut demandé
+- `reading/use-staged-page.ts` monte une longue messe en deux temps : 30 blocs, puis la page entière. Un saut demandé
   entre les deux attend la page entière. Une place à reprendre fait tout monter d'un coup.
 - `screens/mass/requested-place.ts` lit l'endroit que l'adresse demande : `/messe?date=2026-12-23&messe=1&partie=canon&ligne=35`.
   `partie` est une clé de `MASS_PART_KEYS`, `ligne` le rang d'un bloc dans la partie. Il passe avant la place à reprendre,
   que « Revenir à » garde ; il sert une fois, puis sort de l'adresse. Une partie inconnue, ou que cette messe omet, est
   ignorée.
+
+La page d'une heure de l'office réemploie celle de la messe (`reading/`, `prayer-text/`, `sheets/`). Ce qui lui est propre,
+dans `screens/office/` :
+
+- `hours.ts` : les heures qui s'ouvrent, en une constante (`AVAILABLE_HOURS`). `test-content/screens/office/` échoue si une
+  heure annoncée rend une part non assemblée.
+- `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, et le passage de minuit.
+- `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux parties à montrer. Aucun caractère du moteur ne se perd.
+- `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image.
+- Mesuré sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms
+  par jour en 2026, 95e centile de 37 à 77 ms selon le lancement ; le premier jour après l'ouverture, 80 à 200 ms, lecture de
+  la base comprise. L'objectif de la spécification (moins de 50 ms) est donc tenu en médiane, pas au premier jour. Pas mesuré
+  sous `--jitless`, ni sur un téléphone.
 
 L'ordinaire se cherche à part de l'index, car la base le garde en une seule section pleine de conditions :
 

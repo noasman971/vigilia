@@ -29,7 +29,9 @@ Quatre onglets, avec icône **et** nom : **Aujourd'hui · Messe · Office · Pri
 | Besoin | Chemin | Gestes |
 |---|---|---|
 | Suivre la messe du jour | Onglet Messe | 1 |
-| Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour à la même ligne, si on l'a quittée depuis moins de trois heures | 0 |
+| Dire Complies | Onglet Office ; ou Aujourd'hui, « Complies » | 1 |
+| Dire Complies passé minuit, quand on ne les a pas commencées | Onglet Office, puis « Complies d'hier » sous la date (jusqu'à 3 h) | 2 |
+| Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, ou l'heure de l'office, à la même ligne, si on l'a quittée depuis moins de trois heures | 0 |
 | Savoir la fête, la classe, la couleur, les mémoires | Aujourd'hui | 0 |
 | Passer en thème Église | Bouton en haut d'Aujourd'hui | 1 |
 | Le même, en priant | « Aa », « Église » | 2 |
@@ -60,6 +62,43 @@ La page explique ce qui change ce jour-là, en français, à sa place. Elle ne l
 - Mettre « Reprendre là où j'étais » sur « Non » oublie la place tout de suite.
 - Sans place à reprendre, une longue messe montre d'abord son début ; le reste suit tout seul.
 
+## Office : une heure du jour
+
+L'onglet Office ouvre une heure, pas une liste : le premier mot de la prière est à une touche. Sous le titre, les huit
+heures du jour. **Codé, pas essayé à l'écran** (ni émulateur, ni téléphone, ni lecteur d'écran). Les phrases entre
+guillemets sont à valider.
+
+- **Celles qui s'ouvrent** : Complies seulement, la seule heure que le moteur compose en entier. Les sept autres se voient,
+  plus pâles. Une touche ouvre une feuille : « Les Laudes ne sont pas encore disponibles dans l'app. » Aucune date
+  n'est promise. Une adresse qui demande une de ces heures ouvre Complies.
+- **Ce que dit la tête** : la date, toujours ; le nom de l'heure ; l'office qu'elle dit, avec sa couleur. Quand l'heure est
+  déjà du lendemain (24 décembre au soir), la tête l'écrit : « Office du vendredi 25 décembre ».
+- **Ce que l'heure dit d'elle-même** : une partie omise se dit à sa place (« Pas d'hymne ce jour-là. », « Pas de Gloria
+  Patri ici. »), et la feuille des parties la garde, sans y mener. Un texte absent se dit comme à la messe.
+- **« Maintenant »** : de 19 h à minuit, Complies se disent « maintenant », dans Aujourd'hui et dans la grille. C'est une
+  commodité ; elles s'ouvrent à tout moment. À valider.
+- **Reprendre** : une seule place, celle d'aujourd'hui ou de la veille, pendant trois heures. L'office d'un autre jour,
+  seulement consulté, ne la prend pas. L'app rouvre ce qu'on a quitté en dernier : la messe, l'office ou le chapelet.
+- La date ouvre le calendrier, comme à la messe. Le calendrier ne mène encore qu'à la messe d'un jour.
+
+**Passé minuit.** Règle : *une heure ouverte garde son jour, et la date est toujours écrite.* Ce n'est pas une règle
+liturgique : l'app ne dit pas jusqu'à quand Complies se disent.
+
+- Minuit ne change rien sous les yeux. La page reste celle de la veille tant qu'on y est, ou qu'on y revient avant trois
+  heures.
+- Rouverte à 0 h 30, l'app reprend les Complies commencées la veille, à la même ligne. Aujourd'hui, « Complies », y ramène
+  aussi.
+- Sans rien à reprendre, l'onglet s'ouvre au jour du téléphone. De minuit à 3 h, une ligne sous la date propose l'autre :
+  « Complies d'hier, mercredi 23 décembre ». Sur un autre jour que celui du téléphone, une ligne ramène à aujourd'hui.
+
+Écartés :
+
+| Quoi | Pourquoi |
+|---|---|
+| Le jour du téléphone, sans exception | Qui a commencé Complies à 23 h 50 les perdrait à minuit |
+| Un jour qui change à 3 h ou 4 h pour tous | L'app semblerait dire à quel jour appartient une heure. Et des Matines dites à minuit seraient de la veille |
+| Demander le jour à l'ouverture | Une question avant chaque prière, pour un cas rare |
+
 ## Premier lancement : installer les textes
 
 Les textes sont livrés avec l'app (environ 19 Mo). Le téléphone doit les copier une fois, sans réseau, avant le premier
@@ -75,8 +114,8 @@ Il faut environ 30 Mo libres. S'il en manque, l'écran dit combien en libérer. 
 autre panne, « Voir le détail » ouvre un texte technique, à copier ou à partager soi-même. Il ne dit rien de la prière,
 et rien ne part seul.
 
-Si de **nouveaux** textes ne s'installent pas, les anciens restent en service. Aujourd'hui et la page de la messe le
-disent en haut, avec « Réessayer » et « Voir le détail ».
+Si de **nouveaux** textes ne s'installent pas, les anciens restent en service. Aujourd'hui, la page de la messe et celle de
+l'office le disent en haut, avec « Réessayer » et « Voir le détail ».
 
 ## Rechercher
 
@@ -109,8 +148,8 @@ avant qu'il soit prêt.
 
 ## Deux visages d'Aujourd'hui
 
-- **Jour ordinaire** : la date et la fête sous la lampe, puis la messe et demain.
-- **Dimanche ou fête** : la page de titre du missel, avec les premiers mots de l'introït.
+- **Jour ordinaire** : la date et la fête sous la lampe, puis la messe, Complies et le chapelet, et demain.
+- **Dimanche ou fête** : la page de titre du missel, avec les premiers mots de l'introït ; Complies et le chapelet au-dessous.
 
 ## États
 
@@ -128,7 +167,8 @@ avant qu'il soit prêt.
 | Texte absent | « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » |
 | Erreur du calcul | « Nous n'avons pas pu préparer cette messe. », avec un détail technique à copier, sans donnée de prière |
 | Année hors de 2020-2050 | « Non vérifié pour cette année. » |
-| Office | « L'office arrive dans une prochaine version. » |
+| Heure de l'office pas encore disponible | « Les Laudes ne sont pas encore disponibles dans l'app. », dans une feuille ; sous la grille : « Les autres heures ne sont pas encore disponibles. » |
+| Heure qui ne se prépare pas | La date et le nom de l'heure, puis « Nous n'avons pas pu préparer cette heure. », avec un détail technique à copier, sans donnée de prière |
 | Lien vers une adresse inconnue | Aujourd'hui |
 | Mode avion | Rien : c'est le cas normal |
 
@@ -173,7 +213,7 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 - Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et
   dit le grain suivant, une fois. Deux autres actions : « Grain précédent » et « Lire la prière ».
 - Un téléphone qui économise sa batterie peut ne pas vibrer (un iPhone ne vibre pas) : le réglage le dit.
-- L'app rouvre ce qu'on a quitté en dernier, la messe ou le chapelet. Un chapelet peut passer minuit. Resté au premier
+- L'app rouvre ce qu'on a quitté en dernier, la messe, l'office ou le chapelet. Un chapelet peut passer minuit. Resté au premier
   grain, il ne se rouvre pas seul : rien n'a encore été dit.
 - Au dernier pas, « Suivant » devient « Terminer ». Toucher la page n'y fait plus rien : on ne sort pas sans le vouloir.
 - À la fin, rien ne félicite, rien ne compte. La place s'efface.

@@ -136,8 +136,8 @@ type RosaryPlace = { readonly form: string; readonly series: MysterySeries; read
   l'app si elle a plus de trois heures. Elle ne se reprend pas si `form` a changé.
 - Le jour n'est pas exigé : un chapelet passe minuit. La messe, elle, l'exige.
 - Ni total, ni date de chapelet fini, ni série de jours. Rien ne permet de les reconstruire.
-- `takeLaunchResume` rend une messe ou un chapelet, la plus récente des deux places, sous un type à `kind` : l'écran d'une
-  heure (phase 5, lot L18) y ajoutera l'office sans rien récrire. Les deux entrées suivent : `+native-intent.ts`, et
+- `takeLaunchResume` rend une messe, une heure de l'office (phase 5, lot L18) ou un chapelet, la plus récente des trois
+  places, sous un type à `kind`. Les deux entrées suivent : `+native-intent.ts`, et
   `(tabs)/index.tsx` pour Expo Go.
 
 ### 4.4 Neuvaine
@@ -176,7 +176,7 @@ type ReminderTarget =
   | { readonly kind: 'angelus' }
   | { readonly kind: 'mass' }
   | { readonly kind: 'novena'; readonly novena: string }
-  // Plus tard : 'office', avec son heure, quand l'écran d'une heure existera (phase 5, lot L18).
+  // Plus tard : 'office', avec son heure. L'écran d'une heure existe (phase 5, lot L18).
   /** Clé du catalogue. Une clé inconnue ouvre la liste des prières (lot D9). */
   | { readonly kind: 'prayer'; readonly prayer: string };
 
