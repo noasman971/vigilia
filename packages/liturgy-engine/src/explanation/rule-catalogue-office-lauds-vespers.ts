@@ -4,8 +4,10 @@
  * sections 4.2, 6.2 et 7). Préfixes : `lauds.`, `vespers.`.
  *
  * La plupart valent aux deux heures : écrites une fois (`SHARED_RULES`), elles portent le préfixe de chacune.
- * « Commun » : l'office que nomme le rang ou la [Rule]. C'est un commun, ou l'office dont le jour prend les textes (octave
- * de la Pentecôte : le dimanche ; 13 janvier : l'Épiphanie).
+ * « Commun » chez DO : tout office que nomme le rang ou la [Rule], une fête comprise (octave de la Pentecôte : le dimanche ;
+ * 13 janvier : l'Épiphanie ; Conversion de S. Paul, au jour empêché : la même fête). Une phrase ne dit « du commun » que d'un
+ * fichier de `Commune/` (`isCommonOfSaints`) ; l'autre cas a sa règle, `cited-office-…`, qui nomme le fichier. Restent les
+ * phrases « de l'office, ou de son commun », où « commun » a le sens de DO.
  *
  * Une règle s'ajoute avec le code qui la suit, jamais avant, après son texte et sa référence dans
  * `docs/office.md`. Chacune est notée une seule fois par heure (`noteMajorHourRule`).
@@ -59,7 +61,14 @@ const SHARED_RULES = {
     decisionIds: [],
   },
   'common-antiphons': {
-    summary: 'Antiennes des psaumes : celles du commun.',
+    summary: 'Antiennes des psaumes : celles du commun ({file}).',
+    citations: cr('167', '168', '177'),
+    doSource: [lines('ps', 'l. 450-455, 470-478')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'cited-office-antiphons': {
+    summary: 'Antiennes des psaumes : celles de {file}, que l’office de ce jour reprend.',
     citations: cr('167', '168', '177'),
     doSource: [lines('ps', 'l. 450-455, 470-478')],
     isDoOnly: false,
@@ -199,7 +208,15 @@ export const LAUDS_AND_VESPERS_RULES = {
     decisionIds: [],
   },
   'vespers.common-fifth-psalm': {
-    summary: 'Cinquième psaume des Vêpres : le psaume {number}, que la règle du commun donne.',
+    summary: 'Cinquième psaume des Vêpres : le psaume {number}, que la règle du commun ({file}) donne.',
+    citations: cr('167', '177'),
+    doSource: [lines('ps', 'l. 565-594')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'vespers.cited-office-fifth-psalm': {
+    summary:
+      'Cinquième psaume des Vêpres : le psaume {number}, donné par la règle de {file}, que l’office de ce jour reprend.',
     citations: cr('167', '177'),
     doSource: [lines('ps', 'l. 565-594')],
     isDoOnly: false,

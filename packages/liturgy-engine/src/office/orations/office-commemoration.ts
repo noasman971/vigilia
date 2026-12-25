@@ -13,13 +13,20 @@
  * `Sancti/01-12t` ; l. 765 et 800-803) et du samedi de la Vierge avant une fête du commun des vierges (l. 703, 720).
  * Aucun de ces offices n'est dit en 1960 un jour où la branche joue (2020-2050, oracle des heures).
  */
+import type { FileId } from '@vigilia/content-schema';
 import { readOfficeRule } from '../office-rule.ts';
 import type { HourAbsence, HourCommemoration, HourContext } from '../office-types.ts';
 import { openOfficeFile } from '../../text/text-resolution.ts';
 import { completeAntiphon, completeVersicle } from '../texts/alleluia-endings.ts';
 import { findPsalterAntiphonOrVersicle, MAJOR_SPECIAL_FILE } from '../texts/antiphon-and-versicle.ts';
 import { insertOfficeName } from '../texts/office-name.ts';
-import { readFileText, readOfficeText, type OfficeText, type OfficeTexts } from '../texts/office-texts.ts';
+import {
+  isCommonOfSaints,
+  readFileText,
+  readOfficeText,
+  type OfficeText,
+  type OfficeTexts,
+} from '../texts/office-texts.ts';
 import { openCommemoration, readCommonSection, type OpenedCommemoration } from './commemorated-office.ts';
 import {
   buildCommemorationItems,
@@ -48,6 +55,12 @@ function describeSundayFile(file: string): string {
   return file.replace(/-[0-9]/, '-0').replace('Epi1-0', 'Epi1-0a');
 }
 
+/** Note qu'une partie vient du commun de l'office commémoré, ou de la fête qu'il reprend. */
+function noteFoundInCommon(texts: OfficeTexts, items: string, file: FileId): void {
+  const source = isCommonOfSaints(file) ? 'common' : 'cited-office';
+  noteOrationRule(texts, `oration.commemoration-from-${source}`, { items, file });
+}
+
 /** Oraison : de l'office, du dimanche que sa règle demande, de l'un de ses côtés, du commun. */
 function findCollect(
   texts: OfficeTexts,
@@ -68,7 +81,7 @@ function findCollect(
   if (found !== null) return { text: insertOwnName(texts, found, opened.office), namedFile };
   const common = readCommonSection(texts, opened, 'Oratio');
   if (common === null) return { text: null, namedFile };
-  noteOrationRule(texts, 'oration.commemoration-from-common', { items: 'oraison', file: common.file });
+  noteFoundInCommon(texts, 'oraison', common.file);
   return { text: insertOwnName(texts, common, opened.office), namedFile };
 }
 
@@ -106,7 +119,7 @@ function findAntiphon(reading: CommemorationReading): OfficeText | HourAbsence {
   if (other !== null) return other;
   const common = readCommonSection(texts, opened, `Ant ${side}`);
   if (common === null) return { kind: 'absence', file, section: `Ant ${side}` };
-  noteOrationRule(texts, 'oration.commemoration-from-common', { items: 'antienne', file: common.file });
+  noteFoundInCommon(texts, 'antienne', common.file);
   return common;
 }
 
@@ -131,7 +144,7 @@ function readVersicle({ texts, commemoration, opened }: CommemorationReading): O
   for (const section of sections) {
     const common = readCommonSection(texts, opened, section);
     if (common === null) continue;
-    noteOrationRule(texts, 'oration.commemoration-from-common', { items: 'verset', file: common.file });
+    noteFoundInCommon(texts, 'verset', common.file);
     return completeVersicle(texts, common);
   }
   const seasonal = findPsalterAntiphonOrVersicle(texts, 'Versum', side);

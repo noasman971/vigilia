@@ -154,8 +154,8 @@ dernier Évangile changé change aussi le texte de la messe, compté une fois de
 - `sameClassConcurrence`, `concurrentUnderHighestRank`, `firstClassOctaveDaysConcurrence`, `newYearsEveConcurrence` :
   Vêpres entre deux jours de Ire classe, ou avant le 1er janvier ; quel office, et quelle mémoire. Les trois premières
   tiennent au même numéro (n. 105).
-- `monthWeeksOctoberNovember` et `eveningMonthWeek` : semaine du mois ; la première dit laquelle, la seconde de quel
-  office, le soir.
+- `monthWeeksOctoberNovember` et `eveningMonthWeek` : semaine du mois ; la première dit laquelle, et avec elle
+  l'antienne du *Magníficat* du samedi soir ; la seconde, de quel office, le soir.
 - `january12Scripture`, `saintJamesEpistleBeginning`, `monthWeeksOctoberNovember` : ordre des leçons de l'Écriture à
   Matines (n. 212, 213, 220, 225).
 - `littleOfficeTeDeum`, `littleOfficeChristmasVespersPrayer` : un même livre du Petit Office répond aux deux.
@@ -1323,8 +1323,9 @@ réponse avant d'avoir une seconde option. Les deux questions du Petit Office se
 ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 9).
 
 Mesures des heures (refaites à la réunion des huit heures, 25 décembre 2026) : 2020-2050, huit heures par jour, toutes les
-clés actives `hours.<heure>.<clé>`, textes compris. Leurs écarts avec DO ne sont pas dans la colonne « Écarts », qui vient de la comparaison du calendrier et de la messe :
-voir [office.md](office.md), « Preuves ».
+clés actives `hours.<heure>.<clé>`, textes compris. `script` et `text` disent l'heure entière : ils changent avec chacune de
+ses parties. Leurs écarts avec DO ne sont pas dans la colonne « Écarts », qui vient de la comparaison du calendrier et de la
+messe : voir [office.md](office.md), « Preuves ».
 
 ## 4.1 Office (phase 5)
 
@@ -1472,9 +1473,9 @@ voir [office.md](office.md), « Preuves ».
   - jours où la règle joue (`appliesOn`) : 889 jours (mesuré). Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d’octobre, 651 de novembre). Aux Vêpres, la semaine du lendemain compte aussi.
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 889 jours (mesuré). Les mêmes jours.
   - si `last-weeks-omitted` remplaçait le réglage courant : 929 jours (du 2020-10-17 au 2050-11-26), 8944 unités : hours.compline.monthWeek 910, hours.vespers.monthWeek 910, hours.lauds.monthWeek 889, hours.matins.monthWeek 889, hours.none.monthWeek 889, hours.prime.monthWeek 889, hours.sext.monthWeek 889, hours.terce.monthWeek 889, hours.matins.lessons 742, hours.matins.text 742, hours.vespers.script 102, hours.vespers.text 102, hours.vespers.canticle 98, hours.vespers.commemorationTexts 4.
-  - remarque sur la mesure : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère ; le titre de l’office n’est pas une clé comparée.
+  - remarque sur la mesure (réunion des huit heures, 25 décembre 2026) : les jours de l’impact comptent aussi les soirs où la semaine du lendemain diffère, et quinze samedis où seule l’antienne du Magníficat change ; le titre de l’office n’est pas une clé comparée.
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/monthWeeksOctoberNovember.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
-- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et textes. Avec `last-weeks-omitted`, les leçons de Matines changent 742 jours, et l’antienne du Magnificat 102 soirs, dont quatre dans la mémoire du dimanche (mesuré à la réunion des huit heures). Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
+- Notes du registre (recopiées) : Relevée à la relecture adverse du lot P07 (10 décembre 2026) ; `pending` jusqu’au lot L7 (25 décembre 2026), qui a lu VAR n. 38 et 39 dans la copie de l’aide de DO. Les deux options sont calculées par `computeMonthWeek` (`packages/liturgy-engine/src/dates/month-week.ts`). Le point de décision est écrit pour les heures de l’office : semaine du mois, titre de l’office et textes. `last-weeks-omitted` change les leçons de Matines de 742 jours de 2020-2050, et l’antienne du Magníficat de 102 samedis soir : 98 aux premières Vêpres du dimanche, quatre dans la mémoire du dimanche (18 octobre 2025, 2031, 2036 et 2042). Le titre du calendrier et celui de la messe gardent l’option `do` (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine) : avec `last-weeks-omitted`, ils différeraient de celui de l’heure. Les textes de la messe ne sont pas touchés (`missa/Latin/Tempora` n’a que `093-3`, `093-5` et `093-6`). Novembre n’a que trois dimanches avant l’Avent en 2021, 2022, 2027, 2032, 2033, 2038, 2039, 2044, 2049 et 2050. Recommandation : `do`.
 - Recommandation : `do`.
 - Réponse du propriétaire : à venir.
 
@@ -1554,7 +1555,7 @@ voir [office.md](office.md), « Preuves ».
   - jours où la règle joue (`appliesOn`) : 0 jour (mesuré). Aucun texte de la Semaine sainte n’a ce mot : la question ne se pose jamais (relevé sur les textes de la base).
   - jours où les options divergent (`disagreesOn`, passe de fidélité) : 0 jour. Latente : aucun jour en 2020-2050.
   - si `do` remplaçait le réglage courant : aucun jour changé.
-  - remarque sur la mesure (lot L7) : aucun texte de la Semaine sainte n’a ce mot (relevé sur les textes de la base) ; l’impact n’a donc pas été calculé jour par jour.
+  - remarque sur la mesure (lot L7) : aucun texte de la Semaine sainte n’a ce mot (relevé sur les textes de la base) ; de Laudes à Complies, aucune heure ne consulte la décision (mesuré à la réunion des sept heures).
 - Tests : sans base, `packages/liturgy-engine/test/rubric-decisions/holyWeekAntiphonAlleluia.test.ts` ; avec la base, `packages/liturgy-cli/test-content/hour-decision-days.test.ts`.
 - Notes du registre (recopiées) : Demandée par le lot L5 (point 19 de l’ADR 0010), écrite au lot L7 (25 décembre 2026). Deux précisions à donner : le Samedi saint est-il compris ? Et les textes qui ne sont pas des antiennes ? DO suivi dans les deux cas. Recommandation : `omitted`.
 - Recommandation : `omitted`.

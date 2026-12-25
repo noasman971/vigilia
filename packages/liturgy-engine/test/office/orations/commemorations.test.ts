@@ -229,6 +229,20 @@ describe('où se cherche chaque texte (n. 252)', () => {
     ]);
   });
 
+  test('« commun » qui est une fête : la règle nomme la fête, sans la dire « commun »', () => {
+    const memory = memorySections(FILE, {
+      Rank: 'S. Ficti;;Simplex;;1.1;;ex Sancti/01-06',
+      'Ant 2': null,
+      Oratio: null,
+    });
+    const feast = officeSections('Sancti/01-06', { 'Ant 2': 'Festiva.', Oratio: 'Festiva.' });
+    const { rules } = read(createCommemoration(FILE), [...memory, ...feast]);
+    expect(rules.filter(([rule]) => /common|cited/u.test(String(rule)))).toEqual([
+      ['commemoration-from-cited-office', 'oraison', 'Sancti/01-06'],
+      ['commemoration-from-cited-office', 'antienne', 'Sancti/01-06'],
+    ]);
+  });
+
   test('[Name] absent, ou vidé par ses conditions : l’antienne prend le nom de l’office, l’oraison garde « N. »', () => {
     // `replaceNdot` de DO se rabat sur le nom du gagnant ; l'oraison ne l'appelle qu'avec un nom.
     const given = { sections: { Name: 'Festivi' } };

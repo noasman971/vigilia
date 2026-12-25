@@ -888,7 +888,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 46 règles sur 346 ; 12 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 46 règles sur 351 ; 12 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -1018,7 +1018,9 @@ point de départ. L'outil les remplace.
 - Rubriques : réponses du propriétaire, point par point. Chacune déplace des écarts attribués ;
   procédure au registre, « Modifier ce registre ».
 - Office (phase 5) : l'office de chaque heure, ses mémoires, et les huit heures entières sont égaux à DO chaque jour de
-  2020-2050 (`tools/reference/README.md`, « Heures entières »). Restent le Petit Office, les votifs et les propres locaux.
+  2020-2050, sous la politique de fidélité (`tools/reference/README.md`, « Heures entières ») ; sous les réglages courants,
+  25 heures ont un autre texte, chacune par une décision du registre ([office.md](office.md), début). Restent le Petit
+  Office, les votifs et les propres locaux.
 - Renvois gardés (variante, conditions, commun pascal, repli entre domaines, renvois de domaine,
   lignes échappées « ~ », renvois relatifs après une condition) : appliqués pour la messe et comparés
   avec un jour donné (lot P13, propres) ; pour l'office, avec `getrefs` selon l'heure (phase 5) : comparés dans les huit

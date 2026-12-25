@@ -1,13 +1,18 @@
 // Clés des heures : noms, valeurs lues, et aucune partie de l'oracle sans clé.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { REPOSITORY_ROOT } from '@vigilia/content-builder';
 import { OFFICE_HOURS } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
 import type { ComparableValue } from '../../src/liturgy/comparable-day.ts';
+import { readHoursExpectedCounts } from '../../src/liturgy/hours-expected-counts.ts';
 import {
   HOUR_IDS,
   HOUR_KEYS,
   describeHourId,
   findHourKey,
   listUncoveredParts,
+  type HourId,
 } from '../../src/liturgy/hours-keys.ts';
 import {
   HOUR_LIST_PARTS,
@@ -15,6 +20,7 @@ import {
   ORACLE_HOUR_NAMES,
   type OracleHour,
 } from '../../src/liturgy/hours-line.ts';
+import { HOURS_EXPECTED_COUNTS_PATH } from '../../src/liturgy/hours-paths.ts';
 import { createHour, createHourContent, createHourState } from './hours-fixtures.ts';
 
 function read(family: string, hour: OracleHour): ComparableValue {
@@ -48,6 +54,55 @@ describe('familles', () => {
 
   test('prières : une clé partout, sauf à Matines, pour voir aussi celles que Vigilia dirait de trop', () => {
     expect(HOUR_IDS.filter((hour) => findHourKey(`hours.${hour}.preces`) === null)).toEqual(['matins']);
+  });
+});
+
+describe('README : clés inactives', () => {
+  const HOUR_NAMES: Readonly<Record<string, HourId>> = {
+    Matines: 'matins',
+    Laudes: 'lauds',
+    Prime: 'prime',
+    Tierce: 'terce',
+    Sexte: 'sext',
+    None: 'none',
+    Vêpres: 'vespers',
+    Complies: 'compline',
+  };
+  const README = readFileSync(join(REPOSITORY_ROOT, 'tools', 'reference', 'README.md'), 'utf8').replace(
+    /\s+/gu,
+    ' ',
+  );
+  const { comparedKeys } = readHoursExpectedCounts(HOURS_EXPECTED_COUNTS_PATH);
+  const families = HOUR_KEYS.map(({ family }) => family);
+  const inactive = families.filter((family) => comparedKeys[family] !== 'active');
+
+  /** Lignes « inactives à Laudes, à Vêpres (4) : `prelude`, `ownConclusion`. » : nombre écrit, et clés nommées. */
+  const lines = [
+    ...README.matchAll(/- inactives ((?:à \p{L}+(?:, )?)+) \((\d+)\) : ((?:`\w+`(?:, )?)+)\./gu),
+  ].map(([, hours, count, keys]) => ({
+    count: Number(count),
+    families: [...hours!.matchAll(/à (\p{L}+)/gu)].flatMap(([, hour]) =>
+      [...keys!.matchAll(/`(\w+)`/gu)].map(([, key]) => `hours.${HOUR_NAMES[hour!]}.${key}`),
+    ),
+  }));
+
+  test('chacune est nommée, une fois, et le compte est juste', () => {
+    expect(lines.flatMap((line) => line.families).sort()).toEqual([...inactive].sort());
+    expect(lines.map((line) => line.count)).toEqual(lines.map((line) => line.families.length));
+    expect(README).toContain(
+      `${families.length - inactive.length} clés actives sur ${families.length}. Des ${inactive.length} autres,`,
+    );
+  });
+
+  test('prélude et conclusion propre inactives : l’heure entière, qui les contient, est comparée', () => {
+    const hours = HOUR_IDS.filter(
+      (hour) =>
+        inactive.includes(`hours.${hour}.prelude`) || inactive.includes(`hours.${hour}.ownConclusion`),
+    );
+    for (const hour of hours) {
+      expect(inactive).not.toContain(`hours.${hour}.script`);
+      expect(inactive).not.toContain(`hours.${hour}.text`);
+    }
   });
 });
 

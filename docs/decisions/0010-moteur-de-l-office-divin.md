@@ -66,8 +66,8 @@ les vrais gabarits, et une heure entière peut maintenant se comparer.
   joue en 1960, le 12 janvier, et son effet est l'option `do` de `january12Scripture`. `StJamesRule` est porté (lot L13) ;
   le dimanche, option `do` de `saintJamesEpistleBeginning` (section 9).
 - **Antienne reprise avant le Carême** : `getseant` (`sp` l. 602-609, 631-642), que `getantvers` appelle à Vêpres. La
-  table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300] : aucun jour de
-  2020-2050. L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
+  table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088 [exécuté] : aucun jour
+  de 2020-2050. L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
 - **Hors de la phase** : propres locaux, votifs autres que le Petit Office, psautier de Pie XII, traductions (phase
   7), Angélus et prières hors de l'office (phase 6), anticipation de Matines la veille (affaire d'écran ; CR n. 144).
 
@@ -223,7 +223,9 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
 faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents ; L12,
 L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5-huit-heures` : **les huit heures se composent en
-entier**, office, mémoires et textes choisis par le moteur, égales à DO chaque jour de 2020 à 2050.
+entier**, office, mémoires et textes choisis par le moteur, égales à DO chaque jour de 2020 à 2050 sous la politique de
+fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une décision du registre
+([office.md](../office.md), début).
 
 ### 5.2 Contrat de chaque lot
 
@@ -477,7 +479,9 @@ autre lot **demande** une entrée. `src/index.ts`, `package-lock.json`, `CLAUDE.
 - **Activer une clé**, dans le lot qui la calcule : (1) rendre sa valeur du côté du moteur
   (`tools/reference/src/liturgy/hours-engine-side.ts`, une fonction de lecture par lot) ; (2) l'écrire dans `comparedKeys`
   (`"hours.lauds.winner": "active"`) ; (3) `npm run liturgie:comparer -- --hours --update-expected-counts`, puis relire
-  le diff. La mise à jour garde `comparedKeys` et refait les nombres. Mode d'emploi : `tools/reference/README.md`.
+  le diff ; (4) mettre à jour la liste des clés encore inactives (`tools/reference/README.md`, contrôlé par `npm test`) et
+  remesurer les lignes `hours.…` du registre (`npm run test:oracle`, `hour-decision-impact.test.ts`). La mise à jour garde
+  `comparedKeys` et refait les nombres. Mode d'emploi : `tools/reference/README.md`.
 - `null` des deux côtés n'est pas « identique » : les heures `[Special …]` n'ont qu'une clé utile, `script`. Les
   unités vides se comptent à part et s'affichent.
 - Coût estimé par les études : 90 584 heures, 2 à 4 h de calcul cumulé, 60 Mo de textes (**supposé**, règle de trois).
@@ -624,11 +628,11 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
     au soir, 2 février) viennent de DO seul.
 15. Office votif des défunts (VAR n. 61) et Vêpres des morts du 1er novembre (VAR n. 58) : (a) hors de la phase,
     recommandé ; (b) dans la phase.
-16. Antiennes du *Magníficat* d'avant le Carême qu'une fête a empêchées : DO les reprend un autre soir (`getseant`,
-    en 2004, 2009 et 2011, puis à partir de 2088 : 2088, 2093, 2095…). Exemple : le 25 février 2095, DO dit celle du
-    jeudi de la Septuagésime (« Non licet mihi »), le moteur celle du psautier. (a) Pas portées, recommandé : n. 192, à
-    vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
-    jour de 2020-2050.
+16. Antiennes du *Magníficat* d'avant le Carême qu'une fête a empêchées : DO les reprend un autre soir (`getseant` ;
+    de 1960 à 2300, en 1998, 2004, 2009 et 2011, puis à partir de 2088 : 2088, 2093, 2095…). Exemple : le
+    25 février 2095, DO dit celle du jeudi de la Septuagésime (« Non licet mihi »), le moteur celle du psautier. (a) Pas
+    portées, recommandé : n. 192, à vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas
+    d'entrée au registre : aucun jour de 2020-2050.
 
 **Rubriques relevées par les lots L2 à L6 et L11 à L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
 depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
@@ -709,8 +713,8 @@ demande en 1960.
   nouvelle signalée (L4) ; psaumes et prières de 2026 égaux à DO (L5). Détail : [office.md](../office.md) et
   [fidelite.md](../fidelite.md).
 - **Supposé** : la durée et la taille de l'oracle entier.
-- **Vérifié à la réunion des lots L6 à L14** : les huit heures entières, chaque jour de 2020-2050, avec l'office et les
-  mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
+- **Vérifié à la réunion des lots L6 à L14** : les huit heures entières, chaque jour de 2020-2050, politique de fidélité, avec
+  l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
 - **Pas testé** : propres locaux ; votifs autres que `C12` ; durée sur un téléphone, ou sur un poste au repos ; oracle des
   heures sous Linux ; heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
 

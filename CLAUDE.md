@@ -21,9 +21,10 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   semaine, couleur, treize décisions de la concurrence ; registre à 85 entrées), L11 (oraison, mémoires dites, conclusions,
   litanies, `office/orations/`).
 - L12, L13 (Matines, `office/matins/`) et L17 (commande `hour`, mesure des heures) réunis aux précédents sur
-  `feature/phase-5-huit-heures` (même jour), à relire. **Les huit heures entières, égales à DO** : 90 584 sur 90 584 en
-  2020-2050, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; 156 clés actives, 0 écart. Vingt
-  décisions des heures, toutes mesurées.
+  `feature/phase-5-huit-heures` (même jour). **Les huit heures entières, égales à DO** : 90 584 sur 90 584 en 2020-2050,
+  politique de fidélité, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; sous les réglages
+  courants, 25 heures ont un autre texte, chacune par une décision du registre. 156 clés actives, 0 écart. Vingt décisions
+  des heures, toutes mesurées.
 - Ensuite : L15 (jours à part), L16 (Petit Office), L18 (écran), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 31 : rubriques relevées par L2 à L6 et L11 à L14 ; seuls 19 et 23 ont leur
@@ -685,6 +686,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   L'écarter (le déplacer hors du dossier) et relancer ; Expo le refait.
 - **Oracle des heures périmé** : changer `tools/reference/perl/hours-oracle.pl` change sa clé. `liturgie:comparer -- --hours`
   le refuse (code 2) jusqu'à `npm run liturgie:oracle -- --hours`.
+- **Clé des heures activée** : elle périme les lignes `hours.…` du registre et du dossier. `npm test` ne le voit pas ;
+  `npm run test:oracle` (`hour-decision-impact.test.ts`) échoue et donne les nombres.
 - **Mot nouveau dans une [Rule]** : l'ajouter à `RULE_WORDS` avec sa raison et la ligne de Perl. Une ligne nouvelle des tableaux
   11.1 à 11.4 de `docs/office.md` demande un exemple dans `office-rules.test.ts`.
 - **Fichier porté de DO** : si son avis renvoie à `THIRD_PARTY_LICENSES.md`, il lui faut sa ligne là-bas, chemin et nom, sinon

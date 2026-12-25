@@ -902,9 +902,16 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (réunion des lots L6 à L14)** : 156 clés actives sur 167. Pour les onze autres, la commande mesure ce que l'oracle en
-dit : `preces` de Prime, Tierce, Sexte, None et Complies, toujours vides ; `prelude` et `ownConclusion` de Matines, Laudes et
-Vêpres, ajouts hors du gabarit, que `script` et `text` comparent.
+**État (réunion des lots L6 à L14)** : 156 clés actives sur 167. Des 11 autres, la commande ne mesure que ce que
+l'oracle en dit (liste confrontée à `comparedKeys` par `test/liturgy/hours-keys.test.ts`) :
+
+- inactives à Prime, à Tierce, à Sexte, à None, à Complies (5) : `preces`. Toujours vides en 1960 ;
+- inactives à Matines, à Laudes, à Vêpres (6) : `prelude`, `ownConclusion`. Pas vides : rubrique de tête (Matines et Laudes
+  de Pâques, Vêpres des Jeudi et Vendredi saints), conclusion du jour des défunts. Le moteur les compose, sans les rendre à
+  part. `script` et `text`, actives, les comparent : dans l'oracle 2020-2050, `script` contient chacune, mot pour mot, les
+  213 fois où elle existe (31 et 31 à Matines comme à Laudes, 62 et 27 à Vêpres).
+
+Clés actives :
 
 - Choix de l'office à chaque heure (48) : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`.
 - Couleur, `week` et `monthWeek` à chaque heure ; `scripture` à Matines ; `concurrent` à Vêpres et à Complies ;
@@ -969,8 +976,9 @@ réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisi
 Laudes (`listDayDecisions`). S'y joignent celles que l'heure comparée consulte d'elle-même (`listHourDecisions`,
 `isDecisionOfTheHours` ; lot L7), pour son office ou pour ses textes : elles n'expliquent ni une autre heure de ce jour, ni le soir de la veille. Ainsi,
 `sameClassConcurrence` peut expliquer les Vêpres et les Complies du 1er juillet 2038, pas ses Matines. La commande
-ne force pas une option avec `--hours` : l'effet des options des vingt décisions des heures vient de scripts jetables (registre, tableau
-d'impact, lignes `hours.…`).
+ne force pas une option avec `--hours` : `test-oracle/hour-decision-impact.test.ts` mesure l'effet de chaque option des
+heures sur les clés actives (2020-2050, sans Perl) et le confronte au registre (tableau d'impact, lignes
+`hours.…`). Une clé activée le fait échouer tant que ces lignes ne sont pas refaites.
 
 ### Contrôle croisé
 

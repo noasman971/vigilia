@@ -14,8 +14,8 @@
  *
  * `getseant` n'est **pas** porté (l. 602-609 et 631-642) : à Vêpres, sous `Tempora/Quadp1` et `Quadp2`, il dit
  * avant le psautier l'antienne `[Ant 3]` d'une autre férie, omise auparavant, que nomme la table `Stransfer`
- * (`seantMM-JJ`). La table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088, et une antienne
- * empêchée est omise, jamais reportée (CR n. 192, à vérifier ; ADR 0010, sections 2 et 10, point 16).
+ * (`seantMM-JJ`). La table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088,
+ * et une antienne empêchée est omise, jamais reportée (CR n. 192, à vérifier ; ADR 0010, sections 2 et 10, point 16).
  */
 import type { HourAbsence, OfficeSide } from '../office-types.ts';
 import { completeAntiphon, completeVersicle } from './alleluia-endings.ts';

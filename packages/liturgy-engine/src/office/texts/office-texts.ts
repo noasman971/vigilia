@@ -93,6 +93,15 @@ export function describeTextProvenance(file: FileId): HourTextProvenance {
   return /^Psalterium\/(?!Common\/)/.test(file) ? 'psalter' : 'ordinary';
 }
 
+/**
+ * Vrai si le « commun » d'un office en est un. DO nomme ainsi tout office que le rang ou la [Rule] cite (« ex … »), une
+ * fête comprise : le jour de Pâques pour son octave, l'Épiphanie pour le 13 janvier.
+ * @param file Fichier cité.
+ */
+export function isCommonOfSaints(file: FileId): boolean {
+  return describeTextProvenance(file) === 'common';
+}
+
 /** Source d'une section entière. */
 function describeSource(source: TextSource): HourTextSource {
   return { ...source, lines: null, provenance: describeTextProvenance(source.file) };

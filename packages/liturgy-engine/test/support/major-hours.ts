@@ -1,7 +1,8 @@
 // Laudes et Vêpres sans base (phase 5, lot L10) : un psautier de remplissage, et l'heure d'un jour simple, à compléter.
 // Les numéros de psaumes sont des nombres ; aucun texte liturgique.
+import type { FileId } from '@vigilia/content-schema';
 import { parseRuleLines } from '../../src/data/rule-lines.ts';
-import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
+import { listRecordedSteps, type ExplanationParameters } from '../../src/explanation/explanation-step.ts';
 import type { MajorHour, MajorHourContext } from '../../src/office/lauds-vespers/major-hour-context.ts';
 import { readOfficeRule } from '../../src/office/office-rule.ts';
 import type { OfficeTextDay } from '../../src/office/texts/office-day.ts';
@@ -43,7 +44,7 @@ const TEST_PSALTER: readonly TestHeader[] = [
   ...officeSections('Psalterium/Psalmi/Psalmi minor', { Pasch: 'Allelúja, * ficta, allelúja.' }),
 ];
 
-/** Commun de test. */
+/** Commun de test, sauf si `common.file` en nomme un autre. */
 export const TEST_COMMON_FILE = 'Commune/C4a';
 
 /** Heure d'un jour de test. */
@@ -57,7 +58,12 @@ export type TestMajorHour = {
   /** Sections de l'office. */
   readonly own?: Readonly<Record<string, string>>;
   /** Commun de l'office, avec ses sections et sa [Rule] ; aucun par défaut. */
-  readonly common?: { readonly type: 'ex' | 'vide'; readonly sections?: Readonly<Record<string, string>> };
+  readonly common?: {
+    readonly type: 'ex' | 'vide';
+    /** `TEST_COMMON_FILE` par défaut. */
+    readonly file?: FileId;
+    readonly sections?: Readonly<Record<string, string>>;
+  };
   /** Autres textes. */
   readonly headers?: readonly TestHeader[];
   readonly settings?: EngineSettings;
@@ -69,10 +75,11 @@ export type TestMajorHour = {
  */
 export function createTestMajorHour(input: TestMajorHour = {}): MajorHourContext {
   const { hour = 'lauds', laudsScheme = 1, rule = '', own = {}, common, settings } = input;
+  const commonFile = common?.file ?? TEST_COMMON_FILE;
   const day: OfficeTextDay = {
     ...TEST_OFFICE_DAY,
     side: hour === 'lauds' ? 2 : 3,
-    commune: common === undefined ? null : { type: common.type, file: TEST_COMMON_FILE },
+    commune: common === undefined ? null : { type: common.type, file: commonFile },
     ...input.day,
     hour,
     rule,
@@ -81,7 +88,7 @@ export function createTestMajorHour(input: TestMajorHour = {}): MajorHourContext
     ...TEST_PSALTER,
     ...TEST_ALLELUIA,
     ...officeSections(input.day?.file ?? TEST_OFFICE_FILE, { Rule: rule, ...own }),
-    ...officeSections(TEST_COMMON_FILE, common?.sections ?? {}),
+    ...officeSections(commonFile, common?.sections ?? {}),
     ...(input.headers ?? []),
   ];
   const texts = createOfficeTexts(day, {
@@ -102,5 +109,11 @@ export function createTestMajorHour(input: TestMajorHour = {}): MajorHourContext
 }
 
 /** Règles notées, dans l'ordre. */
-export const listMajorRules = ({ texts }: MajorHourContext): readonly string[] =>
-  listRecordedSteps(texts.reader.decisions.recorder).map(({ ruleId }) => ruleId);
+export const listMajorRules = (context: MajorHourContext): readonly string[] =>
+  listMajorSteps(context).map(([ruleId]) => ruleId);
+
+/** Règles notées, chacune avec les paramètres de sa phrase. */
+export const listMajorSteps = ({
+  texts,
+}: MajorHourContext): readonly (readonly [string, ExplanationParameters])[] =>
+  listRecordedSteps(texts.reader.decisions.recorder).map(({ ruleId, parameters }) => [ruleId, parameters]);

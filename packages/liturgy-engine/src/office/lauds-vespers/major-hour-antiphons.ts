@@ -12,6 +12,7 @@
  * Au temps pascal, un office sans antiennes à lui n'en a qu'une, « Allelúja », pour les cinq psaumes
  * (`hasSingleAlleluia`).
  */
+import type { FileId } from '@vigilia/content-schema';
 import { requiresAlleluia } from '../texts/alleluia-endings.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { readOfficeText, type OfficeText } from '../texts/office-texts.ts';
@@ -19,12 +20,13 @@ import { findProperText } from '../texts/proper-text.ts';
 import { isLateAdvent, type MajorHour, type MajorHourContext } from './major-hour-context.ts';
 import { readPsalterLines, splitPsalmodyLines, type PsalmodyLine } from './psalmody-lines.ts';
 
-/** Antiennes trouvées hors du psautier. */
-export type MajorHourAntiphons = {
-  readonly lines: readonly PsalmodyLine[];
-  /** `common` : du commun, dont la règle donne alors aussi le cinquième psaume. `late-advent` : 17 au 23 décembre. */
-  readonly origin: 'proper' | 'common' | 'late-advent';
-};
+/**
+ * Antiennes trouvées hors du psautier, et d'où : `common`, du commun, dont la règle donne alors aussi le cinquième
+ * psaume ; `file` dit lequel, car ce « commun » est parfois une autre fête. `late-advent` : 17 au 23 décembre.
+ */
+export type MajorHourAntiphons = { readonly lines: readonly PsalmodyLine[] } & (
+  { readonly origin: 'proper' | 'late-advent' } | { readonly origin: 'common'; readonly file: FileId }
+);
 
 /** Sections cherchées, dans l'ordre. */
 function listAntiphonSections({ office }: MajorHourContext, hour: MajorHour): readonly string[] {
@@ -33,10 +35,10 @@ function listAntiphonSections({ office }: MajorHourContext, hour: MajorHour): re
 }
 
 /** Première section qu'une lecture trouve, ou `null`. */
-function findFirst(
+function findFirst<Found extends OfficeText>(
   sections: readonly string[],
-  read: (section: string) => OfficeText | null,
-): OfficeText | null {
+  read: (section: string) => Found | null,
+): Found | null {
   for (const section of sections) {
     const found = read(section);
     if (found !== null) return found;
@@ -49,10 +51,13 @@ function findOwnAntiphons(context: MajorHourContext, hour: MajorHour): MajorHour
   const { texts } = context;
   const sections = listAntiphonSections(context, hour);
   const proper = findFirst(sections, (section) => readOfficeText(texts, texts.winner, section));
-  const found =
-    proper ?? findFirst(sections, (section) => findProperText(texts, section, { followsVide: false }));
-  const lines = found === null ? [] : splitPsalmodyLines(found);
-  return lines.length === 0 ? null : { lines, origin: proper === null ? 'common' : 'proper' };
+  if (proper !== null) {
+    const lines = splitPsalmodyLines(proper);
+    return lines.length === 0 ? null : { lines, origin: 'proper' };
+  }
+  const common = findFirst(sections, (section) => findProperText(texts, section, { followsVide: false }));
+  const lines = common === null ? [] : splitPsalmodyLines(common);
+  return common === null || lines.length === 0 ? null : { lines, origin: 'common', file: common.file };
 }
 
 /** Laudes des grandes féries de l'Avent (l. 402-409). */

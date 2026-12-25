@@ -11,8 +11,13 @@ de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et se
 (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
 mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), commande `hour` et mesure des
 heures (14.1, lot L17). **Les huit heures se composent en entier**, de la date à l'heure (`computeHour`), égales à DO chaque
-jour de 2020 à 2050.
+jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une
+décision du registre.
 Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+
+Ces 25 heures sur 90 584 [exécuté, 2020-2050] : de Matines à None, les samedis 12 janvier 2030, 2036, 2041 et 2047, samedi
+de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux Sang au lieu du
+Sacré-Cœur (`sameClassConcurrence`). Test avec la base : `compute-hour.test.ts` (`liturgy-cli`).
 
 ## 1. Sources et preuves
 
@@ -304,7 +309,7 @@ l'office, sa semaine et ses mémoires, ci-dessous ; sept que consultent les text
 - **31 décembre.** La [Rule] du 1er janvier dit « no commemoratio ». Avec `commemorate-day`, la mémoire se dit quand même
   (`isMemoryImposed`) ; sinon l'heure l'annoncerait sans la dire.
 - **Semaine du mois.** L'option de `monthWeeksOctoberNovember` change `monthWeek`, le titre de l'heure et ses textes, lus
-  avec la même semaine (`HourOffice.monthWeekReading`, réunion des sept heures). Sous `last-weeks-omitted`, 2020-2050 :
+  avec la même semaine (`HourOffice.monthWeekReading`). Sous `last-weeks-omitted`, 2020-2050 :
   les leçons de 742 Matines ; l'antienne de Magnificat de 102 samedis soir, dont quatre dans la mémoire du dimanche
   (18 octobre, S. Luc) ; rien de Laudes à None, ni à Complies. Les titres du calendrier et de la messe gardent `do`.
   `eveningMonthWeek` ne change aucun texte des Vêpres ni de Complies (322 soirs) : chaque fichier s'ouvre déjà avec la semaine de son propre jour, celle du lendemain pour l'office du lendemain.
@@ -386,7 +391,22 @@ Ce que DO précise [lu dans le Perl ; exécuté, 2020-2050] :
 Dans le moteur (lot L10) : `src/office/lauds-vespers/`. `selectMajorHourPsalmody` rend cinq affectations, une par ligne ; une
 ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO. L'explication dit d'où
 vient chaque psaume : le tableau, l'office pour tous ou pour certains, la règle de l'office ou celle de son commun pour le
-cinquième des Vêpres (441 soirs de 2020 à 2050 pour le commun, dont 182 où ce « commun » est la Pentecôte ou l'Épiphanie).
+cinquième des Vêpres.
+
+**« Commun », chez DO, est parfois une fête** : « ex Sancti/12-25 » se lit comme « ex C1 ». L'explication les distingue
+(`isCommonOfSaints`, `office-texts.ts`) : elle ne dit « du commun » que d'un fichier de `Commune/`, et nomme l'autre office
+(« celles de Tempora/Pasc0-0, que l'office de ce jour reprend »). De 2020 à 2050, réglages courants [exécuté] :
+
+| Règle | Vrai commun | Autre office (`cited-office-…`) |
+|---|---|---|
+| Antiennes de Laudes | 390 | 564 |
+| Antiennes des Vêpres | 374 | 456 |
+| Cinquième psaume des Vêpres | 259 | 182 (Pentecôte, Épiphanie) |
+| Oraison, Laudes et Vêpres (section 8) | 1 584 | 657 |
+| Parties d'une mémoire (section 8) | 6 918 | 246 |
+
+Cet autre office est parfois la même fête à un autre jour (25 janvier). Les phrases « de l'office, ou de son commun »
+(capitule, hymne, verset, cantique, psaumes) gardent le sens de DO, et ne disent pas lequel des deux.
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
 l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4) :
@@ -758,8 +778,8 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
   `Quadp2`, l'antienne `[Ant 3]` d'une autre férie, omise avant, que nomme la table `Stransfer` (`seantMM-JJ`). **Pas
-  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300, refait par
-  `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25] ; et une antienne empêchée est omise, jamais reportée
+  porté** : la table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088 [exécuté, refait
+  par `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25 ; avant 1960 aussi, par exemple 1925] ; et une antienne empêchée est omise, jamais reportée
   (n. 192). ADR 0010, sections 2 et 10.
 - `gettempora` (`hc` l. 2404-2459) : nom du temps dans les tableaux du psautier. `Asc` vaut
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas

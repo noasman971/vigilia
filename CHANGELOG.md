@@ -129,15 +129,18 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   la concurrence, chacune testée sous chaque option (registre : 85 entrées). Oraison de chaque heure, texte des mémoires,
   conclusion unique, litanies du 25 avril.
 - **Sept heures entières, de Laudes à Complies**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050
-  (11 323 pour chacune) : le moteur choisit l'office, les mémoires et les textes. Matines manquent ; l'app n'en montre
-  encore aucune.
+  (11 323 pour chacune) sous la politique de fidélité : le moteur choisit l'office, les mémoires et les textes. Matines
+  manquent ; l'app n'en montre encore aucune.
 - Office : sources du titre d'une mémoire, titre absent signalé.
 - Office : les textes suivent la semaine du mois que retient la décision `monthWeeksOctoberNovember` ; ils gardaient celle de
   Divinum Officium, même sous l'autre option. Rien ne change sous le réglage courant.
+- Explication des heures : une fête que l'office reprend (Pâques, Noël, l'Épiphanie…) n'est plus dite « commun » ; la phrase
+  la nomme, pour les antiennes, le cinquième psaume, l'oraison et les mémoires. Aucun texte de l'office ne change.
 - `liturgie:comparer -- --hours` : 145 clés actives. Un écart des réglages s'explique aussi par les décisions que l'heure
   comparée consulte seule (`listHourDecisions`).
 - **Matines, donc les huit heures entières**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050 (90 584
-  heures) : invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons, répons, *Te Deum*, oraison. L'app n'en montre
+  heures) sous la politique de fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une décision du
+  registre. Invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons, répons, *Te Deum*, oraison. L'app n'en montre
   encore aucune.
 - Matines : aucune bénédiction de saint à la dédicace d'une basilique, antienne manquante visible, plus de paragraphe vide.
   L'explication de chaque leçon nomme le livre lu.
@@ -145,6 +148,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Sept décisions que consultent les textes d'une heure sont mesurées : jours, options et impact au registre et au dossier du
   propriétaire (`january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`,
   `singleNocturnSundayVersicle`, `fridayBeforePentecostMagnificat`, `easterOctaveNuncDimittis`, `aprilRogationLitanies`).
+- Registre des rubriques : impact des décisions sur les heures remesuré après la réunion ; six entrées corrigées. Celle des
+  semaines d'octobre et de novembre dit les 102 samedis soir où le texte change sous la même date.
 - `liturgy-cli hour` : le cas des mémoires « pas encore calculées » n'existe plus, ni `areCommemorationsComputed` dans `--json`.
 
 ## [phase-2] — 2026-12-23
