@@ -458,18 +458,27 @@ export function computeColor(subject: ColorSubject, context: DecisionContext): C
   return assignment;
 }
 
+/** Ce que la couleur lit de l'office d'un jour (`DayInDomain`), ou de celui d'une heure (lot L6). */
+export type OfficeColorInput = {
+  readonly candidates: DayInDomain['candidates'];
+  readonly precedence: Pick<DayInDomain['precedence'], 'winnerFile' | 'commune' | 'rule'>;
+};
+
 /** Semaine du mois du temporal, si le fichier est ce temporal. */
-function readTemporalMonthWeek(day: DayInDomain, file: FileId | null): string | null {
+function readTemporalMonthWeek(
+  day: Pick<OfficeColorInput, 'candidates'>,
+  file: FileId | null,
+): string | null {
   const office = day.candidates.temporal.office;
   return office !== null && file !== null && office.file === file ? office.monthWeek : null;
 }
 
 /**
- * Couleur de l'office (gagnant de Laudes).
- * @param day Jour calculé dans le domaine de l'office.
+ * Couleur de l'office : gagnant de Laudes, ou de l'heure.
+ * @param day Office calculé dans son domaine.
  * @param context Réglages et carnet du jour.
  */
-export function computeOfficeColor(day: DayInDomain, context: DecisionContext): ColorAssignment | null {
+export function computeOfficeColor(day: OfficeColorInput, context: DecisionContext): ColorAssignment | null {
   const { precedence } = day;
   const subject: ColorSubject = {
     massNumber: null,

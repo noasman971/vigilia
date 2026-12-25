@@ -25,7 +25,7 @@ export type HoursCompareInput = {
   /** Scripts de l'oracle aujourd'hui : nom affiché → empreinte. */
   readonly scripts: Readonly<Record<string, string>>;
   readonly expected: HoursExpectedCounts;
-  /** Côté Vigilia, ou `null` : le moteur n'a pas encore d'heures. */
+  /** Côté Vigilia, ou `null` : l'oracle seul (couverture et contrôle croisé). */
   readonly side: HoursVigiliaSide | null;
 };
 
@@ -106,9 +106,7 @@ function listProblems(outcome: Omit<HoursCompareOutcome, 'problems' | 'mismatche
     problems.push(`${name} : partie rendue ${count} fois par l'oracle, lue par aucune clé.`);
   }
   if (comparison === null && comparedKeys.length > 0) {
-    problems.push(
-      `${comparedKeys.length} clé(s) active(s), mais le moteur ne calcule pas encore les heures.`,
-    );
+    problems.push(`${comparedKeys.length} clé(s) active(s), sans côté Vigilia pour les calculer.`);
   }
   for (const { unit } of comparison?.fidelity.differences ?? []) {
     problems.push(`${unit} : écart de fidélité (aucun classement n'existe encore pour les heures).`);

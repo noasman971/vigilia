@@ -8,6 +8,7 @@
  */
 import { SPECIAL_FILES } from '../calendar/special-files.ts';
 import { confirmWithTrace, decideWithTrace } from '../calendar/calendar-decisions.ts';
+import { readCivilDate } from '../calendar/office-string.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { RuleId } from '../explanation/rule-catalogue.ts';
@@ -27,23 +28,25 @@ type SanctoralRemovalRule =
   | 'occurrence.c4-octave-day-outside-christmas'
   | 'occurrence.c5-sanctoral-on-sunday';
 
-/** Hors du 25 au 31 décembre (`nooctnat`, `hc` l. 2295). */
+/** Hors du 25 au 31 décembre (`nooctnat`, `hc` l. 2295), d'après le jour où l'on est. */
 function isOutsideChristmasOctave(date: CivilDate): boolean {
   return date.month < 12 || date.day < 25;
 }
 
 /**
  * Branche qui ôte le saint (l. 364-381), ou `null`. Règles (à vérifier) : c1, CR n. 15, 23, 30, 95, 108,
- * 111a ; c3, CR n. 33 ; c4, CR n. 64 ; c5, CR n. 15, 16, 33, 111b.
+ * 111a ; c3, CR n. 33 ; c4, CR n. 64 ; c5, CR n. 15, 16, 33, 111b. Vu de la veille, DO garde le mois et le
+ * jour de la veille (c3, c4), avec la férie du lendemain (c3, c5).
  */
 function findSanctoralRemoval(state: OccurrenceState, input: OccurrenceInput): SanctoralRemovalRule | null {
   const temporal = state.temporal.value;
   const sanctoral = state.sanctoral.value;
   const line = readSideLine(state.sanctoral);
   const isSunday = input.dayOfWeek === 0;
+  const today = readCivilDate(input);
   if (temporal >= 6 && sanctoral < 6) return 'occurrence.c1-sanctoral-under-major-temporal';
-  if (/vigil/i.test(line) && isSunday && input.date.month < 12) return 'occurrence.c3-vigil-on-sunday';
-  if (/(infra octavam|in octava)/i.test(line) && isOutsideChristmasOctave(input.date)) {
+  if (/vigil/i.test(line) && isSunday && today.month < 12) return 'occurrence.c3-vigil-on-sunday';
+  if (/(infra octavam|in octava)/i.test(line) && isOutsideChristmasOctave(today)) {
     return 'occurrence.c4-octave-day-outside-christmas';
   }
   if (isSunday && ((temporal >= 6 && sanctoral < 6) || (temporal >= 5 && sanctoral < 5))) {

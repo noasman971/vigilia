@@ -4,8 +4,9 @@
  * Candidat du temporal d'un jour (ADR 0008, section 5.3 ; `docs/calendrier.md`, « Temporal »). Lignes
  * relues le 10 décembre 2026 : `$tday` (l. 141), remplacement de 1960 (l. 146-148), transfert d'un
  * fichier du temporal (l. 162-166), office transféré ailleurs (l. 167-172), existence du fichier
- * (l. 174), `officestring` (l. 182). Non porté : le paramètre « lendemain » (Vêpres, phase 5),
- * `$initia` (Matines, phase 5), les transferts permanents (`$permTransfer`, propres locaux).
+ * (l. 174), `officestring` (l. 182). Le lendemain vu de la veille (`$tomorrow`) est au lot L6 : seul le nom
+ * de la semaine y change (`next-day-week.ts`). Non porté : `$initia` (Matines, lot L12), les transferts
+ * permanents (`$permTransfer`, propres locaux).
  */
 import type { FileId, TextDomain } from '@vigilia/content-schema';
 import { computeDayOfWeek, computeDayOfYear, type CivilDate } from '../dates/civil-date.ts';
@@ -15,6 +16,7 @@ import { isLatinFile } from '../data/domain-fallback.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { confirmWithTrace } from './calendar-decisions.ts';
 import { findDayTransferDestination, type DayTransfer } from './day-transfers.ts';
+import { computeNextDayWeek } from './next-day-week.ts';
 import { readOfficeString, type OfficeHeaders, type OfficeStringInput } from './office-string.ts';
 import { findTemporalSubstitution } from './temporal-substitutions.ts';
 
@@ -41,7 +43,10 @@ export type TemporalCandidate = {
  * 23 dimanches, CR n. 18) consulte `twentyThreeSundaysAfterPentecost` (`Date` l. 69-71).
  */
 function computeWeek(date: CivilDate, domain: TextDomain, input: OfficeStringInput) {
-  const week = computeLiturgicalWeek(date, domain);
+  const week =
+    input.moment?.kind === 'eve'
+      ? computeNextDayWeek(input.moment.civilDate, domain)
+      : computeLiturgicalWeek(date, domain);
   if (week !== 'Pent24') return { week, weekDecision: null };
   const pentecost = computeDayOfYear(computeEasterDate(date.year)) + 49;
   if (Math.floor((computeDayOfYear(date) - pentecost) / 7) !== 23) return { week, weekDecision: null };

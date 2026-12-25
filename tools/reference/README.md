@@ -25,7 +25,7 @@ des heures » et « Comparaison des heures »).
 | `npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary` | Oracle du calendrier et de la messe, propres et ordinaire compris, jour par jour (section plus bas) : les deux options sont exigées par `liturgie:comparer`. Sorties dans `.cache/reference/liturgy/oracle`. |
 | `npm run liturgie:comparer -- --check` | Vigilia face à l'oracle, jour par jour, clé par clé (section « Comparaison liturgique »). Rapports dans `.cache/reference/liturgy`. |
 | `npm run liturgie:oracle -- --hours` | Oracle des heures de l'office, l'année courante par défaut (section « Oracle des heures »). Sorties dans `.cache/reference/liturgy/hours`. |
-| `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Aucune clé active au lot L2. |
+| `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Exige la base. |
 | `npm run liturgie:heures -- --hours-oracle <dossier>` | Heures que le moteur compose en entier, face à cet oracle (section « Heures entières »). Rapport `.cache/reference/liturgy/hours/whole-hours.json`. |
 | `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
@@ -892,8 +892,8 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (lot L2)** : le moteur ne calcule pas encore les heures, donc aucune clé n'est active. La commande fait déjà
-le contrôle croisé, contrôle les empreintes et mesure ce que l'oracle dit de chaque clé.
+**État (lot L6)** : 48 clés actives, le choix de l'office à chaque heure (`winner`, `rank`, `side`, `commune`,
+`dayOfWeek`, `laudsScheme`). Pour les autres, la commande mesure ce que l'oracle en dit.
 
 | Option | Effet |
 |---|---|
@@ -902,6 +902,7 @@ le contrôle croisé, contrôle les empreintes et mesure ce que l'oracle dit de 
 | `--update-expected-counts` | Réécrit les nombres mesurés, garde `comparedKeys`. Relire le diff. |
 | `--from`, `--to` | Autre plage (année ou `AAAA-MM`) ; ses nombres ne sont pas jugés. Refusé avec `--check`. |
 | `--hours-oracle`, `--oracle`, `--output` | Dossiers de l'oracle des heures, de celui du calendrier, des rapports. |
+| `--base` | Base de contenu que lit le moteur (`content/build/public.sqlite` par défaut), du même commit de Divinum Officium. Sinon, code 2. |
 
 ### Clés
 
@@ -937,7 +938,8 @@ office concurrent : 8). Une partie que l'oracle rend et qu'aucune clé ne lit es
 Comme pour la messe : passe de fidélité (`divinum-officium`), puis passe des réglages (`current`) ; un écart qui
 n'est que dans la seconde doit être attribué à une décision du registre. Différence : les Vêpres et les Complies
 peuvent être celles du lendemain. Un écart du soir est donc attribué aux décisions du jour **et du lendemain**
-réunies ; un écart d'une autre heure, à celles du jour seulement.
+réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisions d'un jour sont celles de son office à
+Laudes (`listDayDecisions`) : une décision que la concurrence seule consulterait devra s'y ajouter (lot L7).
 
 ### Contrôle croisé
 
@@ -947,8 +949,9 @@ semaine, clé du temporal, jour, règles). Les Vêpres n'ont pas ce contrôle : 
 
 ### Activer une clé (lots L3 et suivants)
 
-1. Écrire le côté Vigilia (`HoursVigiliaSide`, `src/liturgy/hours-comparison.ts`) et le donner à
-   `ENGINE_HOURS_SIDE` (`src/compare-hours.ts`). Les textes passent par `normalizeHourText`.
+1. Rendre sa valeur dans `src/liturgy/hours-engine-side.ts`, par une fonction de lecture propre au lot, sous le nom
+   court de `hours-keys.ts` et dans la forme que son `read` donne à l'oracle. Les textes passent par
+   `normalizeHourText`.
 2. Déclarer la clé dans `comparedKeys` de `hours-expected-counts.json` (`"hours.lauds.winner": "active"`).
 3. `npm run liturgie:comparer -- --hours --update-expected-counts`, puis relire le diff.
 
@@ -964,6 +967,11 @@ CI ne lance pas cette commande : l'y ajouter demande un job ou une étape, avec 
 
 `--check` : code 0 ; 365 jours, 2 920 heures, 4,5 s ; contrôle croisé 365 sur 365 pour le gagnant, les autres
 champs et les mémoires ; aucune partie sans clé.
+
+Mesure du 25 décembre 2026, lot L6, 48 clés : `--check`, code 0, sur 2026. 16 114 unités identiques, 0 différente, 1 406
+vides des deux côtés (heures sans commun), 0 écart des réglages. Environ 45 s, poste chargé.
+Même jour, 2020-2050 (oracle de la plage entière) : code 0, 11 323 jours, 90 584 heures, 0 différente ; contrôle croisé de
+Laudes, 11 323 jours sur 11 323. 2 min 23 s. Les nombres attendus suivis par Git restent ceux de 2026.
 
 ## Heures entières (`liturgie:heures`)
 

@@ -91,7 +91,15 @@ function run(
   options: Partial<HoursCompareOptions> = {},
 ) {
   return runHoursComparison(
-    { mode: 'report', range: null, hoursOracle, oracle: join(root, 'calendar'), output: root, ...options },
+    {
+      mode: 'report',
+      range: null,
+      hoursOracle,
+      oracle: join(root, 'calendar'),
+      output: root,
+      base: join(root, 'aucune-base.sqlite'),
+      ...options,
+    },
     { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS, expected: createExpected(), side: null, ...input },
   );
 }
@@ -148,7 +156,7 @@ describe('runHoursComparison', () => {
 
   test('clé active sans moteur : un problème, pas un silence', () => {
     const expected = createExpected({ 'hours.lauds.winner': 'active' });
-    expect(run(oracle, { expected }).problems).toEqual([expect.stringMatching(/ne calcule pas encore/u)]);
+    expect(run(oracle, { expected }).problems).toEqual([expect.stringMatching(/sans côté Vigilia/u)]);
   });
 
   test('écart de fidélité, et écart des réglages sans décision : deux problèmes par unité, au plus', () => {

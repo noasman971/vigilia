@@ -139,39 +139,65 @@ des heures] :
 
 ### 3.2 Comment DO calcule
 
-DO compare des **nombres** de rang, pas des classes. Le moteur porte ses nombres et ses branches, dans leur ordre ;
-le tableau par classes sert de test seulement : il retrouve 11 320 soirs sur 11 322, sauf les 24 juin et
-1er juillet 2038 [exécuté].
+DO compare des **nombres** de rang, pas des classes. Le moteur porte ses nombres et ses branches, dans leur ordre
+(lot L6, `packages/liturgy-engine/src/concurrence/`) ; le tableau par classes sert de test seulement (3.5). Chaque
+étape nomme sa règle dans l'explication, préfixe `concurrence.`.
 
-1. Demain, vu de la veille (`hc` l. 941-956) ; deux corrections de date : 1er novembre (l. 307-311) et 23 décembre
-   (l. 314-320).
-2. Aujourd'hui, vu à Vêpres (l. 958-960, 321-359). DO ôte du sanctoral :
-   - les vigiles, sauf celle du 9 août (`laurenceVigilSecondVespers`) ;
-   - un office de rang inférieur à 2, s'il y a un office du temps ; **sauf du 7 au 12 janvier** (l. 338) : ces féries
-     sont au sanctoral (`Sancti/01-07` à `01-12`, rangs 1.2 et 1.8) et gardent leurs IIes Vêpres [exécuté,
-     2026-01-07 à 09] ;
-   - le 2 novembre **un samedi**, l'office des défunts, qui finit après None (l. 348-355 ; VAR n. 58) : Vêpres et Complies
-     sont celles du dimanche [exécuté, 2024-11-02 : `Tempora/Epi4-0`, côté 1]. De même en 2030, 2041 et 2047.
+1. Demain, vu de la veille (`next-day` ; `hc` l. 941-956) ; deux corrections de date : 1er novembre
+   (`eve-of-all-souls`, l. 307-311) et 23 décembre (`eve-of-christmas-vigil`, l. 314-320 ; CR n. 13, 30a, 34). DO garde
+   la date de la veille dans une dizaine de tests, avec la férie du lendemain. Le 31 décembre au soir, la semaine du
+   lendemain s'appelle `Nat32`, qu'aucun fichier ne porte : pas d'office du temps ce soir-là.
+   L'office des défunts n'a pas de premières Vêpres : VAR n. 58 l'écrit (leurs Vêpres passent du 1er novembre au jour
+   même), à vérifier. DO marque pourtant sa ligne d'un doute (« ??? ») : question `allSoulsFirstVespers` du registre.
+2. Aujourd'hui, vu à Vêpres (`same-day` ; l. 958-960, 321-359). DO ôte du sanctoral :
+   - les vigiles, sauf celle du 9 août (`vigil-ends-before-vespers` ; question `laurenceVigilSecondVespers`) ;
+   - un office de rang inférieur à 2, s'il y a un office du temps (`low-rank-ends-before-vespers`) ;
+     **sauf du 7 au 12 janvier** (l. 338) : ces féries sont au sanctoral (`Sancti/01-07` à `01-12`, rangs 1.2
+     et 1.8) et gardent leurs IIes Vêpres [exécuté, 2026-01-07 à 09]. Ces offices ne sont que des mémoires ordinaires
+     (CR n. 108, fin). Où elles se disent est au n. 109, **absent** de la traduction de l'aide de DO : à lire dans
+     l'édition latine (Q-E1), donc pas cité par la règle ;
+   - le 2 novembre **un samedi**, l'office des défunts, qui finit après None (`all-souls-on-saturday` ;
+     l. 348-355 ; VAR n. 58) : Vêpres et Complies sont celles du dimanche [exécuté, 2024-11-02 :
+     `Tempora/Epi4-0`, côté 1]. De même en 2030, 2041 et 2047.
+
+   Une règle de transfert a pu ôter déjà l'office du jour, et laisser à sa place `Sancti/X-X`, `Sancti/X/X` ou
+   `Commune/Propaganda`, sans [Rank] à l'office : 22 soirs de 2020-2050 (les 1er et 2 novembre quand le 2 est un dimanche,
+   les 23 juin et 14 août ôtés, le 20 octobre des Missions). L'effet est celui de DO, mais aucune étape n'est notée.
 3. Samedi, si demain est un dimanche : le temporal du jour disparaît (l. 1014-1041 ; CR n. 27).
 4. Demain n'a pas d'Ires Vêpres (l. 1042-1083) : règle `No prima vespera`, rang inférieur à 6 (5 pour un dimanche, ou
-   une fête du Seigneur un samedi), férie, vigile, Quatre-Temps, jour d'octave après un jour d'octave, lendemain du
-   1er janvier, office du samedi de la Vierge après un office de la Vierge, Pâques. Vêpres du jour : 9 294 soirs.
-5. Sinon, deux jours du temporal (l. 1140-1176 ; 746 soirs), puis dans l'ordre :
+   une fête du Seigneur un samedi), férie, vigile, Quatre-Temps, jour d'octave après un jour d'octave, office du samedi de
+   la Vierge après un office de la Vierge, Pâques. Vêpres du jour (`no-first-vespers`) : 9 289 soirs. DO y range aussi le
+   lendemain du 1er janvier (l. 1072). Quand c'est le dimanche du saint Nom, il a pourtant des Ires Vêpres (n. 13, 37c) :
+   le jour l'emporte (n. 104), sans mémoire de lui (n. 112a, à vérifier). Règle à part (`new-year-day-kept`, 5 soirs).
+5. Sinon, deux jours du temporal (l. 1140-1176) : le lendemain, à rang égal ou plus fort (`temporal-next-day`, 746 soirs).
+   DO range ici l'office de la Vierge le samedi avec le temporal (329 de ces soirs).
+   L'autre issue (`temporal-same-day`) n'a aucun soir de 1583 à 4099. Puis, avec un saint, dans l'ordre :
 
-| Branche | Lignes | Issue | Soirs |
+| Branche | Lignes | Issue, règle et soirs | Soirs |
 |---|---|---|---|
-| C1 | 1213-1230 | saint de Ire classe devant un dimanche de Ire classe : Vêpres du saint, mémoire du dimanche (CR n. 105) | 6 |
-| C2 | 1231-1262 | Vêpres du jour, rien du suivant : lendemain trop faible ; fêtes du Seigneur (n. 104, 112a) ; fête du Seigneur devant un dimanche de IIe classe ; Sacré-Cœur devant le Précieux Sang | 34 |
-| C3 | 1264-1316 | Vêpres du suivant, rien du jour : jour trop faible ; fête du Seigneur ou dimanche ; 24 et 31 décembre (l. 1283) ; samedi. Mémoire gardée d'une férie privilégiée | 1 025 |
-| C5 | 1346-1353 | rangs égaux ou jour plus fort : Vêpres du jour, mémoire du suivant | 153 |
-| C7 | 1400-1411 | lendemain plus fort : Vêpres du suivant, mémoire du jour | 65 |
+| C1 | 1213-1230 | saint de Ire classe devant un dimanche de Ire classe : Vêpres du saint, mémoire du dimanche (CR n. 105 ; `first-class-feast-before-sunday`) | 6 |
+| C2 | 1231-1262 | Vêpres du jour, rien du suivant : Noël un samedi, qui exclut le dimanche (n. 104, 112b ; `christmas-before-sunday`, 5) ; ailleurs, lendemain trop faible (même ligne de DO ; `next-day-too-low`, aucun soir de 1583 à 4099) ; deux fêtes du Seigneur (n. 104, 112a ; `lords-feasts-first-kept`, 4) ; fête du Seigneur devant un dimanche de IIe classe (`lords-feast-before-sunday`, 25) ; Sacré-Cœur devant le Précieux Sang (`sacred-heart-before-precious-blood`, 0 ; les plus proches : 30 juin 1916, 2000 et 2079) | 34 |
+| C3 | 1264-1316 | Vêpres du suivant, rien du jour : jour trop faible (`same-day-too-low`, 158) ; dimanche ou fête du Seigneur (`sunday-or-lords-feast-next`, 712) ; fête de Ire classe (`first-class-next`, 93) ; 24 et 31 décembre (l. 1283 ; `christmas-or-new-year-eve`, 62). Mémoire gardée d'une férie privilégiée | 1 025 |
+| C5 | 1345-1353 | rangs égaux ou jour plus fort : Vêpres du jour, mémoire du suivant (`same-day-with-memory`) | 153 |
+| C7 | 1400-1411 | lendemain plus fort : Vêpres du suivant, mémoire du jour (`next-day-with-memory`) | 65 |
 
 6. Filtres des mémoires (l. 1444-1581 ; CR n. 111, 112), avec un seuil de rang propre aux Vêpres pour les saints
-   (`climit1960`, l. 1993-2018).
+   (`climit1960`, l. 1993-2018). Lot L7 ; le seuil est fait.
 
-L'ordre compte : C2 avant C3, C3 avant C5. La branche « a capitulo » (l. 1354-1399) est inatteignable en 1960.
-Une variable que lit l'étape 4 (`$weekname`, l. 1069) n'est jamais posée : ce test ne sert jamais (vérifié par
-recherche dans tout le Perl). Elle ne se porte pas.
+L'ordre compte : C1 avant C3, C2 avant C3, C3 avant C5. Soirs : 2020-2050, politique de fidélité, 11 323 en tout.
+
+**Branches mortes en 1960**, non portées : « a capitulo » (l. 1354-1399) ; `$weekname`, que lit l'étape 4 (l. 1069) et
+que rien ne pose (vérifié par recherche dans tout le Perl) ; un jour d'octave ramené au rang 4,99 (« In Octava »,
+l. 979-984), car aucun office vu à ses IIes Vêpres n'a ce titre (69 types d'année, test avec la base) ; un lendemain sous 2,1
+(l. 1249-1252), que l'étape 4 a déjà écarté ; un lendemain de rang 5 (l. 1288-1291), que prend déjà la règle du dimanche
+ou de la fête du Seigneur.
+
+**Une mémoire qui reste d'un calcul à l'autre.** Hors de Laudes, une mémoire « à Laudes seulement » n'est pas posée :
+`$commemoratio` garde alors sa valeur d'avant (l. 690-695). Le soir, c'est celle de l'office du lendemain, calculé le
+premier. Le moteur la passe en paramètre (`CommemorationEntries.isRetainedSet`), sans état partagé.
+
+**Dimanche dans l'octave de l'Épiphanie** (`Epi1-0a`) : l'Épiphanie y est commémorée à ses secondes Vêpres, sauf le 12
+janvier (l. 772-778 ; `epiphany-at-second-vespers`). Aucun soir de 2020-2050 : la Sainte-Famille prend sa place.
 
 ### 3.3 Résultat mesuré, 2020-2050 [exécuté]
 
@@ -181,6 +207,52 @@ recherche dans tout le Perl). Elle ne se porte pas.
   samedi) et le 22 février. Pas le 30 juin : ce soir-là, ce sont les Ires Vêpres du 1er juillet.
 - Couleur et temps liturgique du soir : ceux de l'office de l'heure ; le moteur de la phase 2 ne les donne qu'à
   Laudes. Les bornes des temps sont dans [calendrier.md](calendrier.md), « Temps liturgique ».
+
+### 3.4 Ce que rend `computeHourOffice`
+
+`computeHourOffice(date, hour, data, settings)` rend un `HourOffice`, à toute heure. À Laudes, le calcul est celui de la
+phase 2. Le 31 décembre 4099 au soir est refusé : pas de lendemain.
+
+| Champ | À savoir |
+|---|---|
+| `date`, `dayOfWeek` | jour et férie **civils** ; `officeDate` : jour de l'office |
+| `week` | celle de l'office ; avant le 14 janvier, `Nat<jour civil>` : le 5 janvier au soir, l'Épiphanie est dite `Nat5` |
+| `title` | titre et rang ancien (`$dayname[1]`), sans la ligne du commun que DO y ajoute. Les conditions y cherchent « Duplex », « Dominica », « Vigilia », « Doctor » : même réponse avec ou sans cette ligne [exécuté, soirs de 2020-2050] |
+| `commemorated` | office commémoré (`$commemoratio`), même sans mémoire dite. Son côté est celui dont DO **ouvre** le fichier : 3 à Vêpres, même pour l'office du lendemain (l. 1804-1806) |
+| `commemorationTitle` | `$dayname[2]`, à l'octet de DO, espaces doubles compris ; vide à Complies. Il peut rester sans office commémoré : ne pas l'afficher |
+| `concurrent` | l'autre office de la concurrence, s'il est commémoré ; `isCommemoratedAtVespers` est faux si la règle de l'office dit ôte cette mémoire |
+| `season` | temps du jour de l'**office** : le samedi soir, celui du dimanche (276 soirs de 2020-2050 où le temps, ou sa période, change) |
+| `scriptureFile` | Écriture du jour **civil**. Le soir, le samedi seulement, sous un dimanche (381 soirs) ; `null` ailleurs, comme DO |
+| `commemorations` | `null` à Laudes et à Vêpres jusqu'au lot L7 : « pas encore calculées », et non « aucune » |
+| `ruleLines` | les cinq [Rule] (section 11). Le 28 décembre un dimanche, « no Te Deum » en est ôté (l. 1780-1782) |
+| `laudsScheme` | à toute heure (4.2) ; un office du temps se reconnaît à son dossier `Tempora/` |
+
+Explication du soir, dans l'ordre : `next-day` et les étapes du lendemain ; `same-day` et celles du jour ; la règle qui
+choisit, avec les deux offices. Les décisions sont celles des deux jours. Chaque phrase est confrontée aux classes des deux
+jours, sur les 69 types d'année (`hour-office.test.ts` de `liturgy-cli`) : « pas de premières Vêpres » n'est dit que si
+le lendemain n'en a pas, et aucune étape ne nomme un office sans [Rank].
+
+### 3.5 Le tableau par classes, en test
+
+`liturgy-cli/test-content/hour-office.test.ts` refait le choix d'après les classes (CR n. 13, 27, 34, 37, 103-105, 112 ;
+VAR n. 58), sans lire un nombre de rang : même office et même mémoire de l'autre office, 11 322 soirs sur 11 323 en
+2020-2050. L'exception est le 1er juillet 2038 (`sameClassConcurrence`). Le 24 juin 2038 n'y paraît pas : DO retient la
+mémoire de S. Jean, puis la perd en la disant (`concurrentUnderHighestRank`, lot L7).
+
+Une année de chaque type (Pâques, bissextile ou non ; 69 types) montre d'autres soirs, tous hors de 2020-2050. Les mêmes
+soirs reviennent les années du même type, avant 2020 aussi :
+
+- **fête de IIe classe, puis fête de Ire classe** : CONC dit 3, « rien du jour » ; DO en fait mémoire, parce que son rang
+  passe 4,2 (l. 1276-1280). 31 mai, la Vierge Reine, avant la Fête-Dieu ou l'Ascension : 1961, 1972 et 2000 [exécuté dans
+  DO], puis 2051, 2056, 2079, 2152. 11 mai, SS. Philippe et Jacques, avant l'Ascension : 1983, 1988, 1994 (moteur seul),
+  puis 2067, 2140.
+  **Question ouverte**, sans entrée au registre (ADR 0010, section 10, point 23) ;
+- **deux fêtes de Ire classe** : 1er mai 2391 (S. Joseph artisan, puis l'Ascension) et 1er juillet 3784. DO dit la seconde ;
+  CR n. 105 dit la première. Même question que le 1er juillet 2038.
+
+Le moteur suit DO ces soirs-là aussi [exécuté, le 25 décembre 2026, par un script jetable : l'état de DO à chaque
+Vêpres de 45 années prises hors de 2020-2050, une pour chaque type qui y manque, 16 451 soirs ; seul `monthWeek`
+diffère, 481 soirs].
 
 ## 4. Psalmodie
 

@@ -9,6 +9,7 @@
  */
 import type { CivilDate } from '../dates/civil-date.ts';
 import { confirmWithTrace, decideWithTrace } from '../calendar/calendar-decisions.ts';
+import { readCivilDate } from '../calendar/office-string.ts';
 import { parseRankLine } from '../data/rank-line.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
@@ -24,8 +25,8 @@ export const SATURDAY_OFFICE_TITLE = 'Sanctæ Mariæ Sabbato';
  * Commun de l'office du samedi (`$C10`, l. 1722-1729) : `C10a` en Avent, `C10b` en janvier et le
  * 1er février, `C10c` après l'Épiphanie et de la Septuagésime à la Passion, `C10Pasc` au temps pascal,
  * `C10` sinon.
- * @param week Nom de la semaine (`$dayname[0]` de `precedence`).
- * @param date Jour.
+ * @param week Nom de la semaine (`$dayname[0]` de `precedence`) du jour où l'on est.
+ * @param date Jour où l'on est : la veille, pour l'office du lendemain.
  */
 export function describeSaturdayCommune(week: LiturgicalWeek, date: CivilDate): string {
   if (/Adv/i.test(week)) return 'C10a';
@@ -97,7 +98,7 @@ export function applySaturdayOfOurLady(state: OccurrenceState, input: Occurrence
     }
     return state;
   }
-  const commune = describeSaturdayCommune(input.week, input.date);
+  const commune = describeSaturdayCommune(input.week, readCivilDate(input));
   const demoted = state.temporal.value === 1.15 ? state.temporal.file : null;
   const commemorations = demoted === null ? state.commemorations : [demoted, ...state.commemorations];
   const rank = parseRankLine(`${SATURDAY_OFFICE_TITLE};;Simplex;;1.3;;vide ${commune}`);

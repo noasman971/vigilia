@@ -9,8 +9,394 @@
     "fidelity": "divinum-officium",
     "settings": "current"
   },
-  "comparedKeys": {},
-  "keys": {},
+  "comparedKeys": {
+    "hours.matins.winner": "active",
+    "hours.matins.rank": "active",
+    "hours.matins.side": "active",
+    "hours.matins.commune": "active",
+    "hours.matins.dayOfWeek": "active",
+    "hours.matins.laudsScheme": "active",
+    "hours.lauds.winner": "active",
+    "hours.lauds.rank": "active",
+    "hours.lauds.side": "active",
+    "hours.lauds.commune": "active",
+    "hours.lauds.dayOfWeek": "active",
+    "hours.lauds.laudsScheme": "active",
+    "hours.prime.winner": "active",
+    "hours.prime.rank": "active",
+    "hours.prime.side": "active",
+    "hours.prime.commune": "active",
+    "hours.prime.dayOfWeek": "active",
+    "hours.prime.laudsScheme": "active",
+    "hours.terce.winner": "active",
+    "hours.terce.rank": "active",
+    "hours.terce.side": "active",
+    "hours.terce.commune": "active",
+    "hours.terce.dayOfWeek": "active",
+    "hours.terce.laudsScheme": "active",
+    "hours.sext.winner": "active",
+    "hours.sext.rank": "active",
+    "hours.sext.side": "active",
+    "hours.sext.commune": "active",
+    "hours.sext.dayOfWeek": "active",
+    "hours.sext.laudsScheme": "active",
+    "hours.none.winner": "active",
+    "hours.none.rank": "active",
+    "hours.none.side": "active",
+    "hours.none.commune": "active",
+    "hours.none.dayOfWeek": "active",
+    "hours.none.laudsScheme": "active",
+    "hours.vespers.winner": "active",
+    "hours.vespers.rank": "active",
+    "hours.vespers.side": "active",
+    "hours.vespers.commune": "active",
+    "hours.vespers.dayOfWeek": "active",
+    "hours.vespers.laudsScheme": "active",
+    "hours.compline.winner": "active",
+    "hours.compline.rank": "active",
+    "hours.compline.side": "active",
+    "hours.compline.commune": "active",
+    "hours.compline.dayOfWeek": "active",
+    "hours.compline.laudsScheme": "active"
+  },
+  "keys": {
+    "hours.matins.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.matins.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.matins.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.lauds.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.lauds.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.prime.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.prime.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.terce.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.terce.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.sext.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.sext.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.commune": {
+      "identical": 198,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 167,
+      "special": 0
+    },
+    "hours.none.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.none.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.commune": {
+      "identical": 163,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 202,
+      "special": 0
+    },
+    "hours.vespers.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.vespers.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.winner": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.rank": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.side": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.commune": {
+      "identical": 163,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 202,
+      "special": 0
+    },
+    "hours.compline.dayOfWeek": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    },
+    "hours.compline.laudsScheme": {
+      "identical": 365,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "bothEmpty": 0,
+      "special": 0
+    }
+  },
   "attributedDifferences": {},
   "crossCheck": {
     "days": 365,

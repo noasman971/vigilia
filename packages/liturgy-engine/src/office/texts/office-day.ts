@@ -87,7 +87,7 @@ export type OfficeTextDay = {
   readonly votive: 'Hodie' | 'C12';
 };
 
-/** Ce qu'un `HourOffice` ne dit pas, et que ses textes lisent. */
+/** Titres et office commémoré, que les textes lisent. Un `HourOffice` les donne ; un `LittleOffice` n'en a pas. */
 export type OfficeTextDetails = Pick<OfficeTextDay, 'title' | 'commemorated' | 'commemorationTitle'>;
 
 /**
@@ -133,7 +133,9 @@ export function resolveCommuneFile(
  * Jour d'une heure calculée. Le Petit Office lit ses textes sous `C12` : DO met l'Écriture courante à la place
  * de la mémoire (`hc` l. 1896-1898), et n'a pas de semaine du mois propre.
  * @param office Office de l'heure.
- * @param details Titres et office commémoré, que `HourOffice` ne donne pas encore.
+ * @param details Titres et office commémoré : l'office lui-même (`HourOffice`), ou ce que lit le Petit Office. Seuls ces
+ *   trois champs y sont pris. Le titre d'un `HourOffice` n'a pas la ligne du commun : ceux qui la cherchent (« Doctor »,
+ *   « Vigilia ») y trouvent les mêmes mots (lot L6).
  * @param texts Existence d'un fichier (commun pascal).
  */
 export function describeOfficeTextDay(
@@ -142,6 +144,7 @@ export function describeOfficeTextDay(
   texts: Pick<TextLookup, 'hasFile'>,
 ): OfficeTextDay {
   const { date, dayOfWeek, hour, side, week, file, commune } = office;
+  const { title, commemorated, commemorationTitle } = details;
   const isPaschaltide = /Pasc/.test(week);
   return {
     date,
@@ -155,7 +158,9 @@ export function describeOfficeTextDay(
     commune: commune === null ? null : resolveCommuneFile(commune, isPaschaltide, texts),
     scriptureFile: office.kind === 'day' ? office.scriptureFile : null,
     votive: office.kind === 'day' ? 'Hodie' : 'C12',
-    ...details,
+    title,
+    commemorated,
+    commemorationTitle,
   };
 }
 

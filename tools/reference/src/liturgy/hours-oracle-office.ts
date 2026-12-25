@@ -44,8 +44,23 @@ function describeConcurrent({ concurrent, concurrentSide }: OracleHour['state'])
   return { file, side: concurrentSide === 1 ? 1 : 3, rank: 0, isCommemoratedAtVespers: false };
 }
 
+/**
+ * Titre et rang ancien (`$dayname[1]`), et office commémoré, du côté dont DO ouvre son fichier (`$tvesp`). Le texte de la
+ * mémoire (`$dayname[2]`) n'est pas dans l'oracle.
+ */
+function describeDetails({ state }: OracleHour): OfficeTextDetails {
+  const [title = '', oldRank = ''] = (state.rankLine ?? '').split(';;');
+  const commemorated = removeOptionalExtension(state.commemorated);
+  return {
+    title: `${title} ${oldRank}`,
+    commemorated: commemorated === null ? null : { file: commemorated, side: state.side === 2 ? 2 : 3 },
+    commemorationTitle: '',
+  };
+}
+
 /** Champs que l'oracle donne ; les autres ne sont lus par aucune partie de l'heure. */
-function describeOffice({ date, hour, state }: OracleHour): HourOffice {
+function describeOffice(oracle: OracleHour): HourOffice {
+  const { date, hour, state } = oracle;
   const commune = removeOptionalExtension(state.commune);
   const id: OfficeHour = describeHourId(hour);
   return {
@@ -71,21 +86,11 @@ function describeOffice({ date, hour, state }: OracleHour): HourOffice {
       commemoration: null,
       scripture: null,
     },
+    ...describeDetails(oracle),
     concurrent: describeConcurrent(state),
     commemorations: [],
     scriptureFile: removeOptionalExtension(state.scripture),
     explanation: { steps: [], decisions: [] },
-  };
-}
-
-/** Titre entier (`$dayname[1]`) et office commémoré. Son côté n'est pas dans l'oracle : celui de l'heure (supposé). */
-function describeDetails({ state }: OracleHour): OfficeTextDetails {
-  const [title = '', oldRank = ''] = (state.rankLine ?? '').split(';;');
-  const commemorated = removeOptionalExtension(state.commemorated);
-  return {
-    title: `${title} ${oldRank}`,
-    commemorated: commemorated === null ? null : { file: commemorated, side: state.side as OfficeSide },
-    commemorationTitle: '',
   };
 }
 
@@ -114,7 +119,7 @@ export function createOracleHourContext(
   settings: EngineSettings = FIDELITY,
 ): HourContext {
   const office = describeOffice(oracle);
-  const day = describeOfficeTextDay(office, describeDetails(oracle), base.texts);
+  const day = describeOfficeTextDay(office, office, base.texts);
   const decisions = { settings, recorder: createExplanationRecorder() };
   const texts = createOfficeTexts(day, { ...base, decisions });
   const ruleLines = { ...office.ruleLines, ...readOtherRules(texts, oracle.state.rankLine) };
