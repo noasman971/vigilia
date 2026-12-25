@@ -151,6 +151,12 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - Registre des rubriques : impact des décisions sur les heures remesuré après la réunion ; six entrées corrigées. Celle des
   semaines d'octobre et de novembre dit les 102 samedis soir où le texte change sous la même date.
 - `liturgy-cli hour` : le cas des mémoires « pas encore calculées » n'existe plus, ni `areCommemorationsComputed` dans `--json`.
+- Jours à part de l'office (triduum, octaves, Noël, Épiphanie, défunts, vigiles, dédicaces) : règles relues dans `docs/office.md`,
+  section 10, un exemple de chacun aux huit heures, comparaison avec Divinum Officium aussi hors de 2020-2050. Aucun texte ne
+  change.
+- Explication des heures : chaque phrase nomme l'office, le commun ou la fête d'où vient le texte, à Matines et aux petites
+  heures aussi ; la rubrique de tête (Pâques, Jeudi et Vendredi saints) a sa règle ; dans l'octave de Pâques, c'est une
+  antienne, et non un verset, qui tient lieu de capitule.
 
 ## [phase-2] — 2026-12-23
 

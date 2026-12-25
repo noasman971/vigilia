@@ -220,12 +220,12 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
-faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents ; L12,
-L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5-huit-heures` : **les huit heures se composent en
-entier**, office, mémoires et textes choisis par le moteur, égales à DO chaque jour de 2020 à 2050 sous la politique de
-fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une décision du registre
-([office.md](../office.md), début).
+**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et
+L14 faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents ;
+L12, L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5-huit-heures` ; L15 fait sur cette
+branche, à relire : **les huit heures se composent en entier**, office, mémoires et textes choisis par le moteur, égales
+à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un autre
+texte, chacune par une décision du registre ([office.md](../office.md), début).
 
 ### 5.2 Contrat de chaque lot
 
@@ -379,9 +379,16 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   réunion, l'office choisi par le moteur ; la lune chaque jour de 1583 à 4099. L'oraison du triduum vient de L11 : Prime est
   entière. Au propriétaire : trois écarts entre DO et les *Variationes* du Martyrologe de 1960 (section 10,
   point 24 ; [office.md](../office.md), section 9).
-- **L15.** Triduum, octaves, Noël, Épiphanie, défunts, samedi de la Vierge, Quatre-Temps, vigiles : relit chaque ligne
-  de la section 10 d'[office.md](../office.md). Preuve : chaque heure de ces jours sur 2020-2050, à 0 écart non
-  classé.
+- **L15.** **Fait le 25 décembre 2026, à relire.** Triduum, octaves, Noël, Épiphanie, défunts, samedi de la Vierge,
+  Quatre-Temps, vigiles : relit chaque ligne de la section 10 d'[office.md](../office.md). Preuve : chaque heure de ces jours
+  sur 2020-2050, à 0 écart non classé. Ce que L15 laisse, et ce qu'il a établi :
+  - **Aucun texte n'a changé** : les lots L8 à L14 composaient déjà ces jours comme DO. Pas de dossier
+    `src/office/special-days/` : les mots de la [Rule] et trois sections font tout. Ont changé les phrases : la rubrique de
+    tête a sa règle (`specialday.prelude`) ; à la place du capitule, « un verset » ou « une antienne », selon le texte ;
+    chaque texte pris à un commun ou à un autre office le nomme.
+  - **Garde** : `liturgy-cli/test-content/special-days.test.ts`, un exemple par genre de jour, aux huit heures.
+  - **Pour L16.** `isAssembled` n'attend plus que le Petit Office. Une [Rule] sans sa section `[Special <Heure>]` donne
+    l'heure ordinaire, sans rien dire : DO aussi.
 - **L16.** `computeLittleOffice(day: HourOffice, data: CalendarData, settings): LittleOffice`, puis `composeHour`, avec
   le même `HourContext` (réglages, lecteur de textes) que toute heure. Du jour, il ne lit que ce que DO lit (`hc`
   l. 1879-1960) : date et férie, heure, côté du soir, semaine (Avent ; Septuagésime et Carême), gagnant (25 mars :
@@ -430,7 +437,8 @@ PR : (1) L0 à L5 ; (2) L6, L7 ; (3) L8 à L11, L14 ; (4) L12, L13, L15 ; (5) L1
 | L9, L10, L14 | `src/office/minor-hours/`, `compline/`, `lauds-vespers/`, `prime/` ; dans chaque dossier, `providers.ts` est la table que `hour-parts.ts` réunit |
 | L11 | `src/office/orations/` ; lit `src/commemorations/` sans l'écrire |
 | L12, L13 | `src/office/matins/` |
-| L15, L16 | `src/office/special-days/`, `src/office/little-office/` |
+| L15 | aucun dossier : catalogue `-special-days.ts`, phrases des autres lots |
+| L16 | `src/office/little-office/` |
 | L17 | `packages/liturgy-cli/src/render-hour*.ts`, `hour-completeness.ts`, `parse-arguments.ts` ; `tools/reference/src/liturgy/measure-*.ts`, `processor-load.ts` |
 | L18 | `apps/mobile/src/screens/office/`, `packages/text-markup` |
 
@@ -632,9 +640,10 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
     de 1960 à 2300, en 1998, 2004, 2009 et 2011, puis à partir de 2088 : 2088, 2093, 2095…). Exemple : le
     25 février 2095, DO dit celle du jeudi de la Septuagésime (« Non licet mihi »), le moteur celle du psautier. (a) Pas
     portées, recommandé : n. 192, à vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas
-    d'entrée au registre : aucun jour de 2020-2050.
+    d'entrée au registre : aucun jour de 2020-2050. Mesuré au lot L15, sur une année de chaque type : sept soirs, en 2004, 2009
+    et 2011, seuls écarts de ces 45 années ([office.md](../office.md), 10.3).
 
-**Rubriques relevées par les lots L2 à L6 et L11 à L14** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
+**Rubriques relevées par les lots L2 à L6 et L11 à L15** (rien n'est tranché ; les points 19 et 23 ont leur entrée au registre
 depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
@@ -696,6 +705,12 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
     endroits. (a) Dites, recommandé, comme DO les montre ; (b) en petite rubrique, non dites.
 31. **Litanies du 25 avril, prêtre ou diacre** (relevé par L11). DO écrit « Dómine, exáudi » avant les litanies, même pour un
     prêtre (`sp` l. 370) ; n. 247 lui donne « Dóminus vobíscum ». (a) Comme DO ; (b) n. 247, recommandé.
+32. **Dimanche après l'Ascension, verset de Laudes et de Vêpres** (relevé par L15 ; de 2020 à 2050, 31 Laudes, 31 IIes Vêpres,
+    29 Ires Vêpres, et deux mémoires de ce dimanche). DO dit à Laudes le verset des Vêpres de l'Ascension, et à Vêpres celui de
+    ses Laudes (`Tempora/Pasc6-0`, `[Versum 1]` à `[Versum 3]`). VAR n. 30a : les parties de l'Ordinaire « sumuntur e festo
+    Ascensionis sicut in feriis huius temporis » ; seuls sont propres les capitules, les antiennes du *Benedíctus* et du
+    *Magníficat*, et l'oraison. Les féries qui l'entourent gardent les versets de la fête, chez DO aussi. (a) Comme DO ; (b) ceux
+    de l'Ascension, à leur heure, recommandé, si le bréviaire de référence (point 2) compte bien le verset parmi ces parties.
 
 Déjà au registre : les reports de l'Écriture (`january12Scripture`, `saintJamesEpistleBeginning` ;
 [office.md](../office.md), 5.5). Le mot `Initia cum Responsory` (`sm` l. 1878) est reconnu, pas porté : aucun report ne le
@@ -715,6 +730,8 @@ demande en 1960.
 - **Supposé** : la durée et la taille de l'oracle entier.
 - **Vérifié à la réunion des lots L6 à L14** : les huit heures entières, chaque jour de 2020-2050, politique de fidélité, avec
   l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
+- **Vérifié au lot L15**, une fois, à la main : les mêmes huit heures sur une année entière de chacun des 45 types d'année que
+  2020-2050 n'a pas ; sept Vêpres diffèrent, celles du point 16 ([office.md](../office.md), 10.3).
 - **Pas testé** : propres locaux ; votifs autres que `C12` ; durée sur un téléphone, ou sur un poste au repos ; oracle des
   heures sous Linux ; heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
 

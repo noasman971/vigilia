@@ -1146,6 +1146,9 @@ entier. Avec une faute mise dans l'office de 2026 (script jetable) : la dernièr
 et 22 sur 22 à Vêpres ; deux mémoires échangées, 6 sur 6 ; à Matines, tableau plus haut. Hors de la CI, comme l'oracle des heures. Échantillon de 34 jours :
 `npm run test:oracle` (`office-whole-hours.test.ts`). Sans la base ni Perl : `test/liturgy/whole-hours.test.ts`.
 
+Hors de ces années, une fois, à la main (lot L15) : une année entière de chacun des 45 types d'année qu'elles n'ont pas,
+131 601 heures égales sur 131 608 (`docs/office.md`, 10.3, avec les commandes ; environ une minute et 35 Mo par année).
+
 ## Mesure de performance (`liturgie:mesurer`)
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe

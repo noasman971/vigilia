@@ -25,9 +25,12 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   politique de fidélité, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; sous les réglages
   courants, 25 heures ont un autre texte, chacune par une décision du registre. 156 clés actives, 0 écart. Vingt décisions
   des heures, toutes mesurées.
-- Ensuite : L15 (jours à part), L16 (Petit Office), L18 (écran), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
+- L15 (jours à part) fait sur la même branche (même jour), **à relire** : `docs/office.md`, section 10, refaite ; un exemple par
+  genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; aucun texte changé, des phrases de
+  l'explication corrigées ; comparé à DO hors de 2020-2050 aussi (section 10.3).
+- Ensuite : L16 (Petit Office), L18 (écran), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
-- Attend le propriétaire : ADR 0010, section 10 (points 17 à 31 : rubriques relevées par L2 à L6 et L11 à L14 ; seuls 19 et 23 ont leur
+- Attend le propriétaire : ADR 0010, section 10 (points 17 à 32 : rubriques relevées par L2 à L6 et L11 à L15 ; seuls 19 et 23 ont leur
   entrée au registre).
 - Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
