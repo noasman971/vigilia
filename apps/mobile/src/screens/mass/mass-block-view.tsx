@@ -1,20 +1,22 @@
 import type { JSX } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import type { TranslationChoice } from '../../preferences/settings';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
-import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
-import { useReadingColumn } from '../../reading/use-reading-column';
+import {
+  OmissionLine,
+  PageNote,
+  PreviousVersionRow,
+  SourceLink,
+  TranslationNote,
+} from '../../reading/page-lines';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { LinkButton } from '../../ui/button';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
-import { PreviousVersionNotice } from '../installation/previous-version-notice';
 import { useMassActions } from './mass-actions';
-import type { MassScreenBlock, TranslationChoice } from './mass-blocks';
+import type { MassScreenBlock } from './mass-blocks';
 import { MassHeadingView } from './mass-heading-view';
-import type { OmissionBlock } from './mass-page';
 
 /** Rend un bloc de la page. Fonction du module : la même à chaque rendu, sinon 300 blocs se redessinent. */
 export function renderMassBlock(block: MassScreenBlock): JSX.Element {
@@ -24,13 +26,13 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     case 'massHeading':
       return <MassHeadingView heading={block.heading} />;
     case 'translationNote':
-      return <TranslationNote language={block.language} />;
+      return <MassTranslationNote language={block.language} />;
     case 'liturgicalActionNote':
-      return <Note text="Ce jour-là, l’action liturgique tient lieu de l’ordinaire de la messe." />;
+      return <PageNote text="Ce jour-là, l’action liturgique tient lieu de l’ordinaire de la messe." />;
     case 'omission':
       return <OmissionLine block={block} />;
     case 'source':
-      return <SourceLink partId={block.partId} title={block.title} />;
+      return <MassSourceLink partId={block.partId} title={block.title} />;
     case 'fold':
       return <FoldButton isOpen={block.isOpen} />;
     default:
@@ -38,77 +40,15 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
   }
 }
 
-/** L'encart garde les marges d'un écran : il sort de la colonne du texte. */
-function PreviousVersionRow() {
-  const { paddingLeft, paddingRight } = useReadingColumn();
-  return (
-    <View style={[styles.previousVersion, { marginLeft: -paddingLeft, marginRight: -paddingRight }]}>
-      <PreviousVersionNotice />
-    </View>
-  );
-}
-
-function Note({ text }: { readonly text: string }) {
-  return (
-    <AppText type="ui" family={FONT.text} numerals="oldstyle" style={styles.note}>
-      {text}
-    </AppText>
-  );
-}
-
-const TRANSLATION_TEXTS: Readonly<Record<TranslationChoice, string>> = {
-  french: 'Ce texte n’est pas encore traduit : voici le latin.',
-  both: 'Les traductions françaises arrivent plus tard. Le latin est complet.',
-};
-
-/** Traduction demandée mais absente : dit une fois, en tête, et jamais à chaque paragraphe. */
-function TranslationNote({ language }: { readonly language: TranslationChoice }) {
+/** Traduction demandée, mais absente. */
+function MassTranslationNote({ language }: { readonly language: TranslationChoice }) {
   const { showLatinOnly } = useMassActions();
-  return (
-    <View>
-      <Note text={TRANSLATION_TEXTS[language]} />
-      {language === 'both' && (
-        <LinkButton label="Afficher le latin seul" onPress={showLatinOnly} style={styles.latinOnly} />
-      )}
-    </View>
-  );
+  return <TranslationNote language={language} onShowLatinOnly={showLatinOnly} />;
 }
 
-/** Ce qui ne se dit pas, à sa place : au milieu, en italique, pour ne pas se lire comme le texte. */
-function OmissionLine({ block }: { readonly block: OmissionBlock }) {
-  const { size } = usePrayerMetrics();
-  return (
-    <AppText
-      type="ui"
-      family={FONT.textItalic}
-      tone="inkSoft"
-      accessibilityLabel={block.spoken}
-      style={[styles.omission, { marginTop: block.spaceBefore * size }]}
-    >
-      {block.text}
-    </AppText>
-  );
-}
-
-type SourceLinkProps = { readonly partId: string; readonly title: string };
-
-/** Lien « Source », au bout d'une partie. */
-function SourceLink({ partId, title }: SourceLinkProps) {
-  const { colors } = useAppTheme();
+function MassSourceLink({ partId, title }: { readonly partId: string; readonly title: string }) {
   const { openSource } = useMassActions();
-  return (
-    <Touchable
-      accessibilityLabel={`Source : ${title}`}
-      onPress={() => openSource(partId)}
-      style={styles.source}
-    >
-      <View style={[styles.sourceWord, { borderColor: colors.contour }]}>
-        <AppText type="small" family={FONT.textItalic} tone="inkSoft">
-          Source
-        </AppText>
-      </View>
-    </Touchable>
-  );
+  return <SourceLink title={title} onPress={() => openSource(partId)} />;
 }
 
 /** Prières après la messe basse, repliées au départ. */
@@ -128,18 +68,6 @@ function FoldButton({ isOpen }: { readonly isOpen: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  previousVersion: { marginBottom: SPACE[3] },
-  note: { marginTop: SPACE[5] },
-  latinOnly: { alignSelf: 'flex-start' },
-  omission: { textAlign: 'center' },
-  source: {
-    alignSelf: 'flex-end',
-    alignItems: 'flex-end',
-    marginTop: SPACE[1],
-    marginRight: -SPACE[2],
-    paddingHorizontal: SPACE[2],
-  },
-  sourceWord: { borderBottomWidth: STROKE.hair },
   fold: {
     flexDirection: 'row',
     alignItems: 'center',

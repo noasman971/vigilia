@@ -23,6 +23,15 @@ export const findReachedMark = (
   place: number,
 ): number => findMarkBlocks(marks, blocks).findLastIndex((index) => index >= 0 && index <= place);
 
+/** Repère du bloc où la page s'ouvre : le dernier qui commence avant lui, ou le premier de la page. */
+export function findMarkAt(
+  { blocks, marks }: { readonly blocks: readonly ReadingBlock[]; readonly marks: readonly ReadingMark[] },
+  blockId: string | undefined,
+): string | null {
+  const place = blocks.findIndex((block) => block.id === blockId);
+  return (marks[findReachedMark(marks, blocks, place)] ?? marks[0])?.id ?? null;
+}
+
 /** Blocs de chaque partie qui a un repère. */
 export function findPartRanges(
   marks: readonly ReadingMark[],

@@ -78,9 +78,9 @@ export function describeLeftAside({ reminders, novenas, names }: LeftAsideCount)
  */
 export const describeErasure = (hasReminders: boolean): string =>
   'Les réglages reviennent à ceux du départ. Les noms saisis au canon, ' +
-  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines, votre place dans la messe et votre place dans le ` +
+  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
   'chapelet sont oubliés. Les textes restent. Une sauvegarde gardée hors de l’app n’est pas effacée.';
 
 export const describeErased = (hasReminders: boolean): string =>
-  `Vos réglages, ${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe et le ` +
+  `Vos réglages, ${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe, l’office et le ` +
   'chapelet sont effacés.';

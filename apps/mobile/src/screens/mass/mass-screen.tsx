@@ -1,12 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
+import { ChosenPageProvider } from '../../accessibility/chosen-page';
 import { useContentState, type ContentState } from '../../content/content-context';
 import { useEngine } from '../../liturgy/engine-context';
 import { useSettings } from '../../preferences/settings-context';
 import { Screen } from '../../ui/screen';
-import { ChosenMassProvider } from './chosen-mass';
 import { readMassContent, type MassContent } from './mass-content';
 import { MassFailure } from './mass-failure';
+import { formatMassKey } from './mass-place';
 import { MassReading } from './mass-reading';
 import { readMassRequest, type FollowedMass } from './mass-request';
 import { readPlaceRequest } from './requested-place';
@@ -23,9 +24,9 @@ export function MassScreen() {
   return (
     <Screen>
       {state.status === 'ready' && (
-        <ChosenMassProvider>
+        <ChosenPageProvider>
           <FollowedMassPage state={state} />
-        </ChosenMassProvider>
+        </ChosenPageProvider>
       )}
     </Screen>
   );
@@ -38,11 +39,10 @@ function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
   const placeRequest = useMemo(() => readPlaceRequest({ partie, ligne }), [partie, ligne]);
   const mass = usePreparedMass(state, followed);
   if (mass.status === 'failed') return <MassFailure mass={mass} />;
-  const { date, massNumber } = mass.heading;
   // Une autre messe est une autre page : elle s'ouvre en haut, avec ses propres sauts.
   return (
     <MassReading
-      key={`${date}|${massNumber}`}
+      key={formatMassKey(mass.heading)}
       mass={mass}
       keepsPreviousVersion={state.keptPreviousVersion}
       placeRequest={placeRequest}

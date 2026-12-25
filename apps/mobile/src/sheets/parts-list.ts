@@ -1,4 +1,5 @@
 /** Lignes de la feuille « Parties » : ce qu'on y voit, ce que le lecteur d'écran en dit. Pur. */
+import type { TextSource } from '@vigilia/liturgy-engine';
 import type { PartNature } from '../prayer-text/display-blocks.ts';
 import type { ReadingMark } from '../reading/reading-types.ts';
 
@@ -8,6 +9,14 @@ export type ListedPart = {
   readonly title: string;
   readonly nature: PartNature;
   readonly isOmitted: boolean;
+};
+
+/** Partie d'une page de prière : ce que la feuille des parties et celle de la source en montrent. */
+export type ReadingPart = ListedPart & {
+  /** Ce que la feuille des parties dit d'une partie omise (« pas aujourd'hui ») ; `null` si elle est dite. */
+  readonly omittedWords: string | null;
+  /** Textes lus, sans doublon, dans l'ordre ; vide si la partie est omise. */
+  readonly sources: readonly TextSource[];
 };
 
 export type PartsRow = {

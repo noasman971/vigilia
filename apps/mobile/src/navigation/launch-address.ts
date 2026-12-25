@@ -1,8 +1,9 @@
 /** Adresses du lancement. Pur. */
 import type { MassAddress } from '../screens/mass/mass-place.ts';
 
-/** Ce qui se rouvre au lancement. L'heure de l'office s'y ajoutera, avec son écran (phase 5, lot L18). */
-export type LaunchResume = ({ readonly kind: 'mass' } & MassAddress) | { readonly kind: 'rosary' };
+/** Ce qui se rouvre au lancement. L'écran de l'office retrouve lui-même son jour et son heure, comme sa ligne. */
+export type LaunchResume =
+  ({ readonly kind: 'mass' } & MassAddress) | { readonly kind: 'office' } | { readonly kind: 'rosary' };
 
 /** Adresses d'une app ouverte par son icône : l'app installée (`vigilia:`), Expo Go (`exp:`), ou rien. */
 const ROOT_PATTERNS: readonly RegExp[] = [/^\/?$/, /^vigilia:\/*$/, /^exps?:\/\/[^/]+(?:\/(?:--\/?)?)?$/];
@@ -14,5 +15,13 @@ export function isAppRoot(address: string): boolean {
 }
 
 /** Adresse dans l'app de ce qui se rouvre. L'écran retrouve lui-même la ligne, ou le grain. */
-export const formatResumeAddress = (resume: LaunchResume): string =>
-  resume.kind === 'rosary' ? '/chapelet' : `/messe?date=${resume.date}&messe=${resume.massNumber}`;
+export function formatResumeAddress(resume: LaunchResume): string {
+  switch (resume.kind) {
+    case 'mass':
+      return `/messe?date=${resume.date}&messe=${resume.massNumber}`;
+    case 'office':
+      return '/office';
+    case 'rosary':
+      return '/chapelet';
+  }
+}

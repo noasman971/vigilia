@@ -116,6 +116,13 @@ export function describeColorLines(
   return [...office, ...describeMassLines(day)];
 }
 
+/** Ligne de couleur d'une heure de l'office : « Blanc » ; `null` sans couleur calculée. */
+export function describeOfficeColorLine(view: ColorView | null): ColorLine | null {
+  if (view === null) return null;
+  const text = capitalize(describeColors(view, 'Office'));
+  return { color: startColor(view), allowedColor: view.allowedColor, text };
+}
+
 /** Ligne de couleur d'une messe seule : « Noir, puis violet à la communion » ; `null` sans couleur calculée. */
 export function describeMassColorLine(
   mass: Pick<MassSummary, 'color' | 'isFullText'>,

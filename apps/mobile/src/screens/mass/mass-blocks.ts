@@ -2,14 +2,11 @@
  * Page de lecture de la messe, à plat : la tête, les encarts, le texte, les liens « Source », les prières
  * repliées. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
  */
-import type { AppSettings } from '../../preferences/settings.ts';
-import { findMarkBlocks, findReachedMark } from '../../reading/reading-marks.ts';
+import type { AppSettings, TranslationChoice } from '../../preferences/settings.ts';
+import { findMarkBlocks } from '../../reading/reading-marks.ts';
 import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
 import type { MassHeading } from './mass-heading.ts';
 import type { MassPage, MassPageBlock, MassPagePart } from './mass-page.ts';
-
-/** Texte demandé en français, seul ou à côté du latin. */
-export type TranslationChoice = Exclude<AppSettings['language'], 'latin'>;
 
 type ScreenBlock =
   /** Encart : les nouveaux textes n'ont pas pu être installés. */
@@ -106,10 +103,4 @@ export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
   ];
   const places = findMarkBlocks(page.marks, blocks);
   return { blocks, marks: page.marks.filter((_mark, index) => places[index] !== -1) };
-}
-
-/** Repère du bloc où la page s'ouvre : le dernier qui commence avant lui, ou le premier de la page. */
-export function findMarkAt({ blocks, marks }: MassBlocks, blockId: string | undefined): string | null {
-  const place = blocks.findIndex((block) => block.id === blockId);
-  return (marks[findReachedMark(marks, blocks, place)] ?? marks[0])?.id ?? null;
 }

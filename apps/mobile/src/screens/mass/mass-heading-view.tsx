@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useFocusIfChosen, useNoteChosenPage } from '../../accessibility/chosen-page';
 import { useSettings } from '../../preferences/settings-context';
-import { useReadingColumn } from '../../reading/use-reading-column';
+import { preferences } from '../../preferences/store';
+import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -10,12 +12,12 @@ import { ThreadDate, TitlePageDate } from '../../ui/date-button';
 import { ColorLineRow, LabelledTitle, MemoryLines } from '../../ui/day-lines';
 import { DoubleRule } from '../../ui/double-rule';
 import { Touchable } from '../../ui/touchable';
-import type { TitleFit } from '../../ui/title-size';
+import { resolvePageTitle } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
-import { useFocusIfChosen, useNoteChosenMass } from './chosen-mass';
 import { useMassActions } from './mass-actions';
 import type { MassChoice, MassHeading } from './mass-heading';
-import { resolveHeaderTitle, resolvePageTitle } from './mass-sizes';
+import { findPlaceInMass, formatMassKey } from './mass-place';
+import { resolveHeaderTitle } from './mass-sizes';
 
 /** Largeur du titre sur tablette, en corps. */
 const TABLET_TITLE_EM = 13;
@@ -25,13 +27,6 @@ type HeadingProps = { readonly heading: MassHeading };
 /** Tête de la page : une page de titre, ou, s'il y a plusieurs messes, un en-tête et le choix. */
 export function MassHeadingView({ heading }: HeadingProps) {
   return heading.choices.length > 0 ? <ChoiceHeader heading={heading} /> : <TitlePage heading={heading} />;
-}
-
-/** Titre à poser dans la colonne de lecture. */
-function useTitleFit(title: string): TitleFit {
-  const { columnWidth } = useReadingColumn();
-  const { scale: density } = useWindowDimensions();
-  return { title, columnWidth, density };
 }
 
 function TitlePage({ heading }: HeadingProps) {
@@ -55,7 +50,7 @@ function TitlePage({ heading }: HeadingProps) {
 function ChoiceHeader({ heading }: HeadingProps) {
   const { shape } = useAppTheme();
   const titleSize = resolveHeaderTitle(shape, useTitleFit(heading.title));
-  const titleRef = useFocusIfChosen(heading);
+  const titleRef = useFocusIfChosen(formatMassKey(heading));
   return (
     <View style={styles.header}>
       <ThreadDate date={heading.date} type="ui" />
@@ -147,7 +142,7 @@ function ChoiceButton({ date, choice, place }: ChoiceButtonProps) {
   const { colors, margins, shape } = useAppTheme();
   const { settings } = useSettings();
   const { chooseMass } = useMassActions();
-  const noteChosenMass = useNoteChosenMass();
+  const noteChosenPage = useNoteChosenPage();
   const { paddingLeft, paddingRight } = useReadingColumn();
   const { massNumber, title, form, isShown } = choice;
   const family = isShown ? FONT.textSemiBold : FONT.textMedium;
@@ -157,7 +152,8 @@ function ChoiceButton({ date, choice, place }: ChoiceButtonProps) {
     : { paddingLeft: margins.margin, paddingRight };
   const choose = () => {
     // La messe déjà montrée ne change rien : le lecteur d'écran reste sur son bouton.
-    if (!isShown) noteChosenMass({ date, massNumber });
+    const opensAtTop = findPlaceInMass(preferences, { date, massNumber }, new Date()) === null;
+    if (!isShown && opensAtTop) noteChosenPage(formatMassKey({ date, massNumber }));
     chooseMass(massNumber);
   };
   return (

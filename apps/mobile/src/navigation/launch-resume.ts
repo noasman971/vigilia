@@ -1,5 +1,5 @@
 /**
- * Lancement de l'app : la messe ou le chapelet quitté il y a peu se rouvre au même endroit, avant même la première
+ * Lancement de l'app : la messe, l'office ou le chapelet quitté il y a peu se rouvre au même endroit, avant même la première
  * image. L'app ouverte par un lien suit le lien.
  */
 import { preferences } from '../preferences/store';

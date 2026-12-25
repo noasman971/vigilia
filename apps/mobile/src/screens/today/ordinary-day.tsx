@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { formatCelebrationLink } from '../../liturgy/celebration-name';
 import { describeColorLines, FACT_SEPARATOR } from '../../liturgy/color-lines';
 import type { DayView } from '../../liturgy/day-view';
@@ -14,12 +14,13 @@ import { ThreadDate } from '../../ui/date-button';
 import { ColorLineRow, formatColorLine, MemoryLines } from '../../ui/day-lines';
 import { Touchable } from '../../ui/touchable';
 import { MASS_FAILED_TEXT, YearNotice } from '../../ui/year-notice';
+import { COMPLINE_ADDRESS, COMPLINE_NAME, useIsComplineNow } from './compline-link';
 import { describeMassCount, type TodayContent } from './today-content';
 import { isLowScreen, resolveActionHeights, resolveDateGap, resolveOrdinaryTitle } from './today-sizes';
 import { TomorrowSheet } from './tomorrow-sheet';
 
-/** Part de la messe et du chapelet, côte à côte sur tablette. */
-const TABLET_SHARES = { mass: 1.5, rosary: 1 } as const;
+/** Part de la messe, puis de Complies et du chapelet chacun, côte à côte sur tablette. */
+const TABLET_SHARES = { mass: 1.5, other: 1 } as const;
 /** Largeur du titre sur tablette, en corps : trois ou quatre mots par ligne. */
 const TABLET_TITLE_EM = 9;
 
@@ -84,28 +85,18 @@ function DayHeading({ content }: { readonly content: TodayContent }) {
   );
 }
 
+/** La messe d'abord ; dessous, ou à côté sur tablette, l'office et le chapelet. */
 function DayActions({ content }: { readonly content: TodayContent }) {
   const { shape, margins } = useAppTheme();
   const { settings } = useSettings();
   const router = useRouter();
   const massShape = useBlockShape('blockLit');
-  const rosaryShape = useBlockShape('block');
   const heights = resolveActionHeights(shape);
-  const isLeftHand = settings.hand === 'left';
-  const padding = { paddingHorizontal: margins.margin };
+  const row = settings.hand === 'left' ? styles.rowReverse : styles.row;
   const isSideBySide = shape.isTablet && !shape.hasSmallMargins;
-  // Un seul grand coin rond par groupe : celui de la messe.
-  const smallCorner: ViewStyle = isLeftHand
-    ? { borderTopRightRadius: RADIUS.small }
-    : { borderTopLeftRadius: RADIUS.small };
-  const beside: ViewStyle = {
-    flex: TABLET_SHARES.rosary,
-    marginLeft: 0,
-    marginRight: 0,
-    borderRadius: RADIUS.small,
-  };
+  const padding = { paddingHorizontal: margins.margin };
   return (
-    <View style={[styles.blocks, isSideBySide && (isLeftHand ? styles.rowReverse : styles.row)]}>
+    <View style={[styles.blocks, isSideBySide && row]}>
       <Touchable
         onPress={() => router.navigate({ pathname: '/messe', params: { date: content.day.date } })}
         style={[
@@ -119,20 +110,83 @@ function DayActions({ content }: { readonly content: TodayContent }) {
         <AppText type="part">{formatCelebrationLink(content.celebration)}</AppText>
         <MassDetailLine content={content} />
       </Touchable>
-      <Touchable
-        onPress={() => router.navigate('/chapelet')}
-        style={[
-          rosaryShape,
-          smallCorner,
-          styles.block,
-          padding,
-          { minHeight: heights.other },
-          isSideBySide && beside,
-        ]}
-      >
-        <AppText type="block">Chapelet</AppText>
-      </Touchable>
+      <OtherActions isBesideMass={isSideBySide} />
     </View>
+  );
+}
+
+/** Complies, puis le chapelet : une seule rangée, ou l'un sous l'autre en gros texte. */
+function OtherActions({ isBesideMass }: { readonly isBesideMass: boolean }) {
+  const { shape, margins } = useAppTheme();
+  const { settings } = useSettings();
+  const router = useRouter();
+  const isComplineNow = useIsComplineNow();
+  const isLeftHand = settings.hand === 'left';
+  const isStacked = shape.isNarrow;
+  const rail = isLeftHand ? { marginRight: margins.rail } : { marginLeft: margins.rail };
+  return (
+    <View
+      style={[
+        styles.blocks,
+        !isStacked && (isLeftHand ? styles.rowReverse : styles.row),
+        isBesideMass ? { flex: 2 * TABLET_SHARES.other } : rail,
+      ]}
+    >
+      <OtherAction
+        label={COMPLINE_NAME}
+        moment={isComplineNow ? 'Maintenant' : null}
+        isStacked={isStacked}
+        isAtEdge={isStacked}
+        onPress={() => router.navigate(COMPLINE_ADDRESS)}
+      />
+      <OtherAction
+        label="Chapelet"
+        moment={null}
+        isStacked={isStacked}
+        isAtEdge
+        onPress={() => router.navigate('/chapelet')}
+      />
+    </View>
+  );
+}
+
+type OtherActionProps = {
+  readonly label: string;
+  /** « Maintenant », au-dessus du nom ; `null` : rien. */
+  readonly moment: string | null;
+  readonly isStacked: boolean;
+  /** Vrai : le bloc touche le bord de l'écran, et n'y a pas de coin rond. */
+  readonly isAtEdge: boolean;
+  readonly onPress: () => void;
+};
+
+/** Un bloc sans grand coin rond : il n'y en a qu'un par groupe, celui de la messe. */
+function OtherAction({ label, moment, isStacked, isAtEdge, onPress }: OtherActionProps) {
+  const { colors, shape, margins } = useAppTheme();
+  const { settings } = useSettings();
+  const edgeCorners = settings.hand === 'left' ? styles.roundRight : styles.roundLeft;
+  return (
+    <Touchable
+      accessibilityLabel={moment === null ? label : `${label}, ${moment.toLowerCase()}`}
+      onPress={onPress}
+      style={[
+        styles.block,
+        isAtEdge ? edgeCorners : styles.roundAll,
+        {
+          minHeight: resolveActionHeights(shape).other,
+          paddingHorizontal: margins.margin,
+          backgroundColor: colors.block,
+        },
+        !isStacked && styles.fill,
+      ]}
+    >
+      {moment !== null && (
+        <AppText type="small" tone="inkSoft">
+          {moment}
+        </AppText>
+      )}
+      <AppText type="block">{label}</AppText>
+    </Touchable>
   );
 }
 
@@ -204,6 +258,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row' },
   rowReverse: { flexDirection: 'row-reverse' },
   block: { justifyContent: 'flex-end', paddingVertical: SPACE[3] },
+  roundAll: { borderRadius: RADIUS.small },
+  roundLeft: { borderTopLeftRadius: RADIUS.small, borderBottomLeftRadius: RADIUS.small },
+  roundRight: { borderTopRightRadius: RADIUS.small, borderBottomRightRadius: RADIUS.small },
   tomorrow: {
     flexDirection: 'row',
     alignItems: 'flex-start',

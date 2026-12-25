@@ -3,24 +3,20 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useSettings } from '../../preferences/settings-context';
 import { ReadingPage } from '../../reading/reading-page';
+import { findMarkAt } from '../../reading/reading-marks';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
+import { useActiveTabPress } from '../../reading/use-active-tab-press';
 import { useReadingColumn } from '../../reading/use-reading-column';
+import { FIRST_BLOCKS, SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
+import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
-import { buildMassBlocks, findMarkAt, isInsideFold, type MassBlocks } from './mass-blocks';
+import { buildMassBlocks, isInsideFold, type MassBlocks } from './mass-blocks';
 import type { ReadyMass } from './mass-content';
-import { MassControls, type OpenSheet } from './mass-controls';
 import { findRequestedBlock, type PlaceRequest } from './requested-place';
-import { useActiveTabPress } from './use-active-tab-press';
 import { useMassPlace } from './use-mass-place';
 import { useRequestedPlace } from './use-requested-place';
-import { useStagedPage } from './use-staged-page';
-
-/** Blocs montés d'abord : un écran et demi au moins, même en petit texte. */
-const FIRST_BLOCKS = 30;
-/** Page montée d'un coup jusqu'à cette longueur. */
-const SHORT_PAGE_BLOCKS = 60;
 
 type MassReadingProps = {
   readonly mass: ReadyMass;
@@ -79,8 +75,10 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
           onReturnTargetChange={setReturnTarget}
         />
       </PrayerMetricsProvider>
-      <MassControls
-        heading={heading}
+      <ReadingControls
+        tab="mass"
+        title="Parties de la messe"
+        color={heading.lampColor}
         parts={page.parts}
         marks={whole.marks}
         markId={markId}

@@ -103,7 +103,12 @@ const EMBEDDED_SECTIONS: Readonly<Record<Domain, readonly string[]>> = {
 const FILE_IDENTIFIER_PATTERN = /^[^\s#]+\/[^\s#]+$/u;
 
 /** Titre d'un fichier, lu dans son [Rank] (ou son [Officium]) pour ce jour, ou `null`. */
-function readFileTitle(data: CalendarData, domain: Domain, file: string, date: CivilDate): string | null {
+export function readFileTitle(
+  data: CalendarData,
+  domain: Domain,
+  file: string,
+  date: CivilDate,
+): string | null {
   const readingDomain = findHeaderReadingDomain(data, domain, file);
   if (readingDomain === null) return null;
   const line = readRankLine(data, readingDomain, file, createHeaderConditionContext(date, domain));
@@ -148,7 +153,8 @@ function describeCommemorations(
   return { commemorationTitles, untitledCommemorationCount: titles.length - commemorationTitles.length };
 }
 
-function describeColor(assignment: ColorAssignment | null): ColorView | null {
+/** Couleur d'un office ou d'une messe, sans ses règles ; `null` si le moteur n'en a trouvé aucune. */
+export function describeColor(assignment: ColorAssignment | null): ColorView | null {
   if (assignment === null) return null;
   const parts = assignment.parts.map(({ part, color }) => ({ part, color }));
   return { color: assignment.color, allowedColor: assignment.permittedColor, parts };

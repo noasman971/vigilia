@@ -7,16 +7,19 @@ import type { CalendarData, TextLookup } from '@vigilia/content-reader';
 import {
   composeMass,
   composeOrdinary,
+  computeHour,
   computeLiturgicalDay,
   listEngineSettingsProblems,
   parseCivilDate,
   parseEngineSettings,
   planMass,
+  type ComposedHour,
   type ComposedMass,
   type ComposedOrdinary,
   type EngineSettings,
   type LiturgicalDay,
   type MassPlan,
+  type OfficeHour,
 } from '@vigilia/liturgy-engine';
 import type { AppSettings } from '../preferences/settings.ts';
 
@@ -28,11 +31,17 @@ export type AppEngine = {
   mass(date: string, massNumber: number): ComposedMass;
   /** La messe entière, au fil. */
   ordinary(date: string, massNumber: number): ComposedOrdinary;
+  /**
+   * Une heure de l'office, entière. Le récitant n'est ni prêtre ni diacre : c'est la valeur du moteur (CR n. 247), et
+   * aucun réglage de l'app n'en dit plus.
+   */
+  hour(date: string, hour: OfficeHour): ComposedHour;
 };
 
 /** Une année affichée, et de quoi en regarder une autre. Un jour ou un plan pèse quelques Ko. */
 const KEPT_DAYS = 400;
 const KEPT_MASSES = 20;
+const KEPT_HOURS = 20;
 
 /** Garde les `limit` derniers résultats demandés. */
 function createMemo<T>(limit: number): (key: string, compute: () => T) => T {
@@ -56,6 +65,7 @@ export function createAppEngine(data: CalendarData, texts: TextLookup, settings:
   const plans = createMemo<MassPlan>(KEPT_DAYS);
   const masses = createMemo<ComposedMass>(KEPT_MASSES);
   const ordinaries = createMemo<ComposedOrdinary>(KEPT_MASSES);
+  const hours = createMemo<ComposedHour>(KEPT_HOURS);
   const plan = (date: string) => plans(date, () => planMass(parseCivilDate(date), data, settings));
   return {
     day: (date) => days(date, () => computeLiturgicalDay(parseCivilDate(date), data, settings)),
@@ -66,6 +76,8 @@ export function createAppEngine(data: CalendarData, texts: TextLookup, settings:
       ordinaries(`${date}|${massNumber}`, () =>
         composeOrdinary(plan(date), massNumber, data, texts, settings),
       ),
+    hour: (date, hour) =>
+      hours(`${date}|${hour}`, () => computeHour(parseCivilDate(date), hour, { data, texts, settings })),
   };
 }
 

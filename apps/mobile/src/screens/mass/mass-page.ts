@@ -18,10 +18,12 @@ import {
   describeMissingPassage,
   type DisplayBlock,
   type DisplaySettings,
-  type PartNature,
 } from '../../prayer-text/display-blocks.ts';
+import { findPlace, insertLine, LINE_SPACE_EM, type OmissionBlock } from '../../prayer-text/placed-lines.ts';
 import { writeSignLegend } from '../../prayer-text/sign-legend.ts';
-import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
+import type { ReadingMark } from '../../reading/reading-types.ts';
+import { listDistinctSources } from '../../sheets/part-sources.ts';
+import type { ReadingPart } from '../../sheets/parts-list.ts';
 import { lacksGradual } from './lone-tracts.ts';
 import { listPlacedMarks, type PlacedMark } from './mass-marks.ts';
 import { createTokenResolver, readMassPart, type PlacedOmission } from './mass-passages.ts';
@@ -33,32 +35,13 @@ import {
 } from './omission-lines.ts';
 import { nameFullText, nameMassPart, type PartNames } from './part-names.ts';
 
-/** Ligne courte à la place de ce qui ne se dit pas. */
-export type OmissionBlock = ReadingBlock & {
-  readonly kind: 'omission';
-  /** Blanc avant la ligne, en corps du texte prié. */
-  readonly spaceBefore: number;
-  readonly text: string;
-  readonly spoken: string;
-};
-
 /** Bloc de la page. */
 export type MassPageBlock = DisplayBlock | OmissionBlock;
 
-/** Partie, telle que la feuille des parties et celle de la source la montrent. */
-export type MassPagePart = {
-  /** `partId` de ses blocs, et `id` de son repère. */
-  readonly id: string;
+/** Partie de la messe. Son `id` est le `partId` de ses blocs, et l'`id` de son repère si elle est dite. */
+export type MassPagePart = ReadingPart & {
   readonly key: MassPartKey;
-  readonly title: string;
   readonly latinTitle: string | null;
-  readonly nature: PartNature;
-  /** Vrai : la partie entière est omise. Elle a une ligne dans la page, et pas de repère. */
-  readonly isOmitted: boolean;
-  /** Ce que la feuille des parties en dit alors (« pas aujourd'hui ») ; `null` si la partie est dite. */
-  readonly omittedWords: string | null;
-  /** Textes lus, sans doublon, dans l'ordre ; vide si la partie est omise. */
-  readonly sources: readonly TextSource[];
 };
 
 /** Page entière. Un Gloria dit plus loin n'a que sa ligne : ses blocs n'ont pas de partie dans `parts`. */
@@ -82,9 +65,6 @@ type PageContext = {
   readonly settings: DisplaySettings;
 };
 
-/** Blancs avant une omission, en corps du texte : la ligne qui remplace une partie, celle qui est dedans. */
-const SPACE_EM = { omittedPart: 2, line: 0.7 } as const;
-
 const COMMUNION_OF_THE_FAITHFUL = 'Communion des fidèles';
 
 function createOmissionBlock(
@@ -92,7 +72,7 @@ function createOmissionBlock(
   { item }: Pick<MassOmission, 'item'>,
   text: string,
 ): OmissionBlock {
-  const spaceBefore = item === 'part' ? SPACE_EM.omittedPart : SPACE_EM.line;
+  const spaceBefore = item === 'part' ? LINE_SPACE_EM.omittedPart : LINE_SPACE_EM.line;
   const place = { id: `${key}-omission-${item}`, partId: key, isPartTitle: false };
   return { ...place, kind: 'omission', spaceBefore, text, spoken: text };
 }
@@ -100,27 +80,8 @@ function createOmissionBlock(
 /** Un trait sans son graduel : le manque se dit au-dessus, le trait reste tel quel. */
 function createMissingGradualBlock({ key, title }: MassPart): MassPageBlock {
   const { title: name } = nameMassPart({ key, title });
-  const place = { id: `${key}-missing`, partId: key, isPartTitle: false, spaceBefore: SPACE_EM.line };
+  const place = { id: `${key}-missing`, partId: key, isPartTitle: false, spaceBefore: LINE_SPACE_EM.line };
   return { ...place, kind: 'missing', name, spoken: describeMissingPassage(name) };
-}
-
-/** Rang du texte d'où vient un bloc (`canon-12`, `canon-12-nature`) ; -1 pour un titre ou une omission. */
-export const readRank = ({ id, partId }: ReadingBlock): number =>
-  Number(/^-(\d+)(?:-(?:nature|voices))?$/.exec(id.slice(partId.length))?.[1] ?? -1);
-
-/** Place, parmi les blocs montrés, du texte de rang `rank`, ou de ce qui le suit s'il est masqué. */
-function findPlace(blocks: readonly ReadingBlock[], rank: number): number {
-  const place = blocks.findIndex((block) => readRank(block) >= rank);
-  return place < 0 ? blocks.length : place;
-}
-
-/** Pose une ligne de l'app entre deux blocs. Le premier bloc d'une partie n'a pas de blanc avant lui. */
-function insertLine(blocks: MassPageBlock[], place: number, line: MassPageBlock): void {
-  const next = blocks[place];
-  const isFirst = blocks[place - 1]?.isPartTitle ?? true;
-  if (next !== undefined)
-    blocks.splice(place, 1, { ...next, spaceBefore: Math.max(next.spaceBefore, SPACE_EM.line) });
-  blocks.splice(place, 0, isFirst ? { ...line, spaceBefore: 0 } : line);
 }
 
 /** Pose à leur place les lignes d'omission, et le graduel que la base n'a pas. */
@@ -157,18 +118,11 @@ function createSubMarks(
   return [...marks].sort(([left], [right]) => left - right).map(([, mark]) => mark);
 }
 
-/** Textes lus par une partie, sans doublon. Les lignes de l'Ordo ne se montrent pas. */
-function listSources({ blocks }: MassPart): TextSource[] {
-  const sources = new Map<string, TextSource>();
-  for (const item of blocks.flatMap(({ items }) => items)) {
-    if (item.kind === 'omission') continue;
-    for (const { domain, file, section, variantCondition } of item.sources) {
-      const key = [domain, file, section, variantCondition].join('|');
-      if (!sources.has(key)) sources.set(key, { domain, file, section, variantCondition });
-    }
-  }
-  return [...sources.values()];
-}
+/** Textes lus par une partie. */
+const listSources = ({ blocks }: MassPart): TextSource[] =>
+  listDistinctSources(
+    blocks.flatMap(({ items }) => items).flatMap((item) => (item.kind === 'omission' ? [] : item.sources)),
+  );
 
 function buildOmittedPart(
   part: MassPart,

@@ -1,5 +1,10 @@
 import { useDeferredValue, useEffect, useRef } from 'react';
 
+/** Blocs montés d'abord : un écran et demi au moins, même en petit texte. */
+export const FIRST_BLOCKS = 30;
+/** Page montée d'un coup jusqu'à cette longueur. */
+export const SHORT_PAGE_BLOCKS = 60;
+
 type StagedPage = {
   /** Faux : seul le début de la page est monté. */
   readonly isWhole: boolean;

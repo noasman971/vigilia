@@ -58,6 +58,9 @@ export type AppSettings = {
   readonly bishopName: NameForms;
 };
 
+/** Texte demandé en français, seul ou à côté du latin. */
+export type TranslationChoice = Exclude<AppSettings['language'], 'latin'>;
+
 /** Réglages au premier lancement. */
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',

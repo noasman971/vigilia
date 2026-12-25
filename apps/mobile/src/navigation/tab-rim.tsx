@@ -5,7 +5,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSettings } from '../preferences/settings-context';
 import { useBars } from '../reading/bars-context';
-import { useHasReadingRow } from '../reading/reading-row-presence';
+import { useHasReadingRow, type ReadingTab } from '../reading/reading-row-presence';
 import { useAppTheme } from '../theme/app-theme';
 import { STROKE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -49,12 +49,19 @@ export function TabRim() {
   );
 }
 
-/** Vrai si la rangée de lecture est à l'écran et partage la ligne des onglets. Seule la messe en a une. */
+/** Vrai si la page de cet onglet est à l'écran, avec sa rangée de lecture. */
+function useShownReadingRow(tab: ReadingTab): boolean {
+  const hasReadingRow = useHasReadingRow(tab);
+  const { isFocused } = useTabTrigger({ name: tab }).triggerProps;
+  return hasReadingRow && isFocused;
+}
+
+/** Vrai si une rangée de lecture partage la ligne des onglets : celle de la messe, ou de l'office. */
 function useSharedLine(): boolean {
   const { isOneLine } = useBottomSpace();
-  const hasReadingRow = useHasReadingRow();
-  const { isFocused } = useTabTrigger({ name: 'mass' }).triggerProps;
-  return isOneLine && hasReadingRow && isFocused;
+  const isReadingMass = useShownReadingRow('mass');
+  const isReadingOffice = useShownReadingRow('office');
+  return isOneLine && (isReadingMass || isReadingOffice);
 }
 
 /** Place de la barre et de sa liste, du côté du pouce si elles ne prennent pas toute la largeur. */

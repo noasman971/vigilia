@@ -54,6 +54,7 @@ function selectStyle(piece: Piece, base: RunStyle): RunStyle {
     case 'sign':
     case 'flexa':
     case 'mediant':
+    case 'resumption':
       return SIGN;
     case 'asterisk':
       return ASTERISK;
@@ -68,10 +69,11 @@ function selectStyle(piece: Piece, base: RunStyle): RunStyle {
   }
 }
 
-/** Texte d'une pièce ; un signe au milieu d'une ligne reste avec le mot qu'il annonce. */
+/** Texte d'une pièce ; un signe, ou un numéro, au milieu d'une ligne reste avec le mot qu'il annonce. */
 function readRunText(piece: Piece, names: PrayerNames): string {
   if (piece.kind === 'sign') return `${piece.sign === 'versicle' ? '℣' : '℟'}${NO_BREAK_SPACE}`;
   if (piece.kind === 'speaker') return `${piece.raw.trim()}${NO_BREAK_SPACE}`;
+  if (piece.kind === 'verseNumber') return `${readPieceText(piece, names)}${NO_BREAK_SPACE}`;
   return readPieceText(piece, names);
 }
 

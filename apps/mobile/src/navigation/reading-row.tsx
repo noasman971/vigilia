@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSideBleed } from '../layout/use-side-bleed';
 import { useSettings } from '../preferences/settings-context';
 import type { ReadPlace } from '../reading/reading-marks';
-import { useReadingRowPresence } from '../reading/reading-row-presence';
+import { useReadingRowPresence, type ReadingTab } from '../reading/reading-row-presence';
 import { useAppTheme } from '../theme/app-theme';
 import { SPACE, STROKE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -16,6 +16,8 @@ import { SlidingBar } from './sliding-bar';
 import { useBottomSpace } from './use-bottom-space';
 
 export type ReadingRowProps = {
+  /** Onglet de la page qu'on lit. */
+  readonly tab: ReadingTab;
   /** Lieu lu : « Introït », ou « Consécration » dans « Canon ». `null` : pas encore connu. */
   readonly place: ReadPlace | null;
   /** `null` : pas de partie de ce côté, la flèche s'éteint. */
@@ -32,12 +34,12 @@ export type ReadingRowProps = {
  * ou à côté d'elle sur un téléphone couché ; les onglets sont alors dessinés par-dessus leur moitié de la barre.
  * En miroir de la main gauche.
  */
-export function ReadingRow({ comeBack, ...commands }: ReadingRowProps) {
+export function ReadingRow({ tab, comeBack, ...commands }: ReadingRowProps) {
   const { settings } = useSettings();
   const bleed = useSideBleed();
   const { isOneLine, tabsWidth, tabSpace, readingSpace, readingRimHeight, readingRow, inset } =
     useBottomSpace();
-  useReadingRowPresence();
+  useReadingRowPresence(tab);
   const isLeftHand = settings.hand === 'left';
   const besideTabs = {
     height: readingRimHeight - STROKE.hair,
@@ -57,7 +59,7 @@ export function ReadingRow({ comeBack, ...commands }: ReadingRowProps) {
   );
 }
 
-type CommandsProps = Omit<ReadingRowProps, 'comeBack'> & { readonly isLeftHand: boolean };
+type CommandsProps = Omit<ReadingRowProps, 'comeBack' | 'tab'> & { readonly isLeftHand: boolean };
 
 function Commands(props: CommandsProps) {
   const { place, onPrevious, onNext, onOpenParts, onOpenTextSettings, isLeftHand } = props;

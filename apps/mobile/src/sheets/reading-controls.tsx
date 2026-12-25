@@ -1,11 +1,12 @@
-import { ReadingRow } from '../../navigation/reading-row';
-import { findNeighbourPart, findReadPlace } from '../../reading/reading-marks';
-import type { ReadingController, ReadingMark } from '../../reading/reading-types';
-import { PartsSheet } from '../../sheets/parts-sheet';
-import { SourceSheet } from '../../sheets/source-sheet';
-import { TextSettingsSheet } from '../../sheets/text-settings-sheet';
-import type { MassHeading } from './mass-heading';
-import type { MassPagePart } from './mass-page';
+import type { LiturgicalColor } from '@vigilia/liturgy-engine';
+import { ReadingRow } from '../navigation/reading-row';
+import { findNeighbourPart, findReadPlace } from '../reading/reading-marks';
+import type { ReadingTab } from '../reading/reading-row-presence';
+import type { ReadingController, ReadingMark } from '../reading/reading-types';
+import type { ReadingPart } from './parts-list';
+import { PartsSheet } from './parts-sheet';
+import { SourceSheet } from './source-sheet';
+import { TextSettingsSheet } from './text-settings-sheet';
 
 /** Feuille ouverte. La partie dont on lit la source reste notée pendant que la feuille se ferme. */
 export type OpenSheet = {
@@ -13,9 +14,14 @@ export type OpenSheet = {
   readonly sourcePartId: string | null;
 };
 
-type MassControlsProps = {
-  readonly heading: MassHeading;
-  readonly parts: readonly MassPagePart[];
+type ReadingControlsProps = {
+  /** Onglet de la page : sa rangée partage la ligne de la barre, téléphone couché. */
+  readonly tab: ReadingTab;
+  /** Titre de la feuille des parties : « Parties de la messe ». */
+  readonly title: string;
+  /** Couleur de la lampe, sur la ligne en cours. */
+  readonly color: LiturgicalColor;
+  readonly parts: readonly ReadingPart[];
   /** Repères de la page entière. */
   readonly marks: readonly ReadingMark[];
   /** Repère de la ligne lue. */
@@ -27,9 +33,9 @@ type MassControlsProps = {
   readonly command: (run: (page: ReadingController) => void) => void;
 };
 
-/** Rangée de lecture et feuilles de la messe. */
-export function MassControls(props: MassControlsProps) {
-  const { heading, parts, marks, markId, returnTarget, sheet, onOpenSheet, command } = props;
+/** Rangée de lecture et feuilles d'une page de prière. */
+export function ReadingControls(props: ReadingControlsProps) {
+  const { tab, title, color, parts, marks, markId, returnTarget, sheet, onOpenSheet, command } = props;
   const close = () => onOpenSheet({ ...sheet, name: null });
   const open = (name: OpenSheet['name']) => onOpenSheet({ name, sourcePartId: null });
   const comeBack =
@@ -41,6 +47,7 @@ export function MassControls(props: MassControlsProps) {
   return (
     <>
       <ReadingRow
+        tab={tab}
         place={findReadPlace(marks, markId)}
         onPrevious={hasPart(-1) ? () => command((page) => page.step(-1)) : null}
         onNext={hasPart(1) ? () => command((page) => page.step(1)) : null}
@@ -55,12 +62,12 @@ export function MassControls(props: MassControlsProps) {
       <PartsSheet
         visible={sheet.name === 'parts'}
         onClose={close}
-        title="Parties de la messe"
+        title={title}
         parts={parts}
         marks={marks}
         currentMarkId={markId}
         omittedWords={parts.find(({ isOmitted }) => isOmitted)?.omittedWords ?? ''}
-        color={heading.lampColor}
+        color={color}
         onJump={(id) => command((page) => page.jumpTo(id))}
         comeBack={comeBack}
       />

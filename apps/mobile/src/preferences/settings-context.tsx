@@ -11,7 +11,7 @@ type SettingsContextValue = {
   /** Relit les réglages gardés, après une restauration. */
   reloadSettings(): void;
   /**
-   * Efface tout ce que l'app garde : réglages, neuvaines, places dans la messe et le chapelet.
+   * Efface tout ce que l'app garde : réglages, neuvaines, places dans la messe, l'office et le chapelet.
    * @throws Si l'effacement échoue : l'écran doit le dire.
    */
   clearAll(): void;

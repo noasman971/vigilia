@@ -2,7 +2,7 @@
  * Fichier de sauvegarde : format, écriture, contrôle (ADR 0012, sections 4.6 et 7). Module pur : aucun accès aux
  * fichiers ni aux préférences.
  *
- * Dedans : réglages, rappels, neuvaines. Jamais dedans : place dans la messe et dans le chapelet, et le carnet de
+ * Dedans : réglages, rappels, neuvaines. Jamais dedans : places dans la messe, l'office et le chapelet, et le carnet de
  * confession à venir, que `excluded` nomme déjà. Le fichier n'est pas chiffré ; l'écran le dit avant l'envoi.
  *
  * Lire un fichier ne change rien : `readBackup` refuse, ou rend un contenu prêt pour `restoreBackup`.

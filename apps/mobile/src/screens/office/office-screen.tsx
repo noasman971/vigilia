@@ -1,36 +1,96 @@
-import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { StillThread } from '../../light/still-thread';
-import { formatCelebrationLink, nameCelebrationOf } from '../../liturgy/celebration-name';
-import { useTodayView } from '../../liturgy/use-today-view';
-import { useBottomSpace } from '../../navigation/use-bottom-space';
-import { SPACE } from '../../theme/tokens';
-import { AppText } from '../../ui/app-text';
-import { Button } from '../../ui/button';
-import { BelowStatusBar, Screen, ScreenTitle, useThreadMargins } from '../../ui/screen';
+import { useLocalSearchParams } from 'expo-router';
+import { useDeferredValue, useMemo } from 'react';
+import { ChosenPageProvider } from '../../accessibility/chosen-page';
+import { useContentState, type ContentState } from '../../content/content-context';
+import { useEngine } from '../../liturgy/engine-context';
+import { useSettings } from '../../preferences/settings-context';
+import { Screen } from '../../ui/screen';
+import { FailureNote } from '../installation/failure-note';
+import { HourChoiceProvider } from './hour-choice';
+import { readHourContent, type HourContent } from './hour-content';
+import { HourHeadPage } from './hour-head-page';
+import { announceHour } from './hour-heading';
+import { formatHourKey, type HourAddress } from './hour-place';
+import { HourReading } from './hour-reading';
+import { readHourRequest } from './hour-request';
+import { useFollowedHour } from './use-followed-hour';
 
-/** Écran Office : les heures ne sont pas encore là ; la messe du jour, si. */
+/** Phrase de `docs/parcours-utilisateur.md`, « États ». */
+const HOUR_FAILED_TEXT = 'Nous n’avons pas pu préparer cette heure.';
+
+type ReadyContent = Extract<ContentState, { status: 'ready' }>;
+
+type HourParams = { date?: string; heure?: string };
+
+/** Office : une heure du jour, `/office?heure=complies`, et les huit heures sous son titre. */
 export function OfficeScreen() {
-  const { date, day } = useTodayView();
-  const { tabSpace } = useBottomSpace();
-  const sides = useThreadMargins();
-  const router = useRouter();
-  // Le jour est écrit dans le lien : l'onglet Messe peut être resté sur un autre.
-  const openMass = () => router.navigate({ pathname: '/messe', params: { date } });
+  const { state } = useContentState();
+  // Le temps de l'installation, l'app montre son écran d'installation ; ici, seulement le fond.
   return (
     <Screen>
-      <StillThread color={day?.color?.color ?? null} />
-      <BelowStatusBar>
-        <ScrollView contentContainerStyle={{ paddingBottom: tabSpace + SPACE[6] }}>
-          <ScreenTitle>Office</ScreenTitle>
-          <View style={[sides, styles.content]}>
-            <AppText type="ui">L’office arrive dans une prochaine version.</AppText>
-            <Button label={formatCelebrationLink(nameCelebrationOf(day))} onPress={openMass} />
-          </View>
-        </ScrollView>
-      </BelowStatusBar>
+      {state.status === 'ready' && (
+        <ChosenPageProvider>
+          <FollowedHourPage state={state} />
+        </ChosenPageProvider>
+      )}
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({ content: { alignItems: 'flex-start', gap: SPACE[4] } });
+function FollowedHourPage({ state }: { readonly state: ReadyContent }) {
+  const { date, heure } = useLocalSearchParams<HourParams>();
+  const { shown, show } = useFollowedHour(readHourRequest({ date, heure }));
+  const hour = usePreparedHour(state, shown);
+  return (
+    <HourChoiceProvider shown={shown} onShow={show}>
+      <HourView address={shown} hour={hour} keepsPreviousVersion={state.keptPreviousVersion} />
+    </HourChoiceProvider>
+  );
+}
+
+type HourViewProps = {
+  readonly address: HourAddress;
+  /** `null` : pas encore composée. */
+  readonly hour: HourContent | null;
+  readonly keepsPreviousVersion: boolean;
+};
+
+function HourView({ address, hour, keepsPreviousVersion }: HourViewProps) {
+  if (hour?.status === 'ready') {
+    // Une autre heure est une autre page : elle s'ouvre en haut, avec ses propres sauts.
+    return (
+      <HourReading key={formatHourKey(address)} hour={hour} keepsPreviousVersion={keepsPreviousVersion} />
+    );
+  }
+  return (
+    <HourHeadPage
+      heading={hour?.heading ?? announceHour(address)}
+      keepsPreviousVersion={keepsPreviousVersion}
+    >
+      {hour !== null && <FailureNote sentence={HOUR_FAILED_TEXT} detail={hour.detail} />}
+    </HourHeadPage>
+  );
+}
+
+/**
+ * Heure composée une fois ; seuls les réglages qui changent les blocs la font refaire. À l'ouverture de l'onglet, la
+ * tête paraît d'abord : la composition ne retarde pas la première image.
+ */
+function usePreparedHour({ content }: ReadyContent, { date, hour }: HourAddress): HourContent | null {
+  const engine = useEngine();
+  const { showRubrics, showVerseNumbers, popeName, bishopName } = useSettings().settings;
+  const isHeadShown = useDeferredValue(true, false);
+  return useMemo(
+    () =>
+      isHeadShown
+        ? readHourContent(
+            { engine, data: content.data, texts: content.texts },
+            { date, hour },
+            {
+              ...{ showRubrics, showVerseNumbers, popeName, bishopName },
+            },
+          )
+        : null,
+    [isHeadShown, engine, content, date, hour, showRubrics, showVerseNumbers, popeName, bishopName],
+  );
+}

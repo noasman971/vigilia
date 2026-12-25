@@ -1,6 +1,7 @@
 /** Contenu de l'écran de la messe, prêt à afficher, ou ce qui a empêché de le préparer. Pur. */
 import type { TextLookup } from '@vigilia/content-reader';
 import type { CalendarData } from '@vigilia/content-schema';
+import { describeTaskFailure } from '../../content/failure-detail.ts';
 import { describeDay } from '../../liturgy/day-view.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
 import { readPrefaceTitle } from '../../liturgy/preface-title.ts';
@@ -32,19 +33,6 @@ export type MassSources = {
   readonly texts: TextLookup;
 };
 
-const SHOWN_FRAMES = 6;
-
-/**
- * Détail d'une panne : son genre et les fonctions en cours. Le message de l'erreur n'y est pas : il peut citer
- * une date ou un fichier du jour, et la feuille « Détail technique » promet de ne rien dire des prières.
- */
-export function describeFailure(error: unknown): string {
-  if (!(error instanceof Error)) return 'Préparation de la messe : erreur sans nom.';
-  const frames = (error.stack ?? '').split('\n').filter((line) => /^\s*at\s/.test(line));
-  const calls = frames.slice(0, SHOWN_FRAMES).map((line) => line.trim());
-  return [`Préparation de la messe : ${error.name}`, ...calls].join('\n');
-}
-
 function readHeading({ engine, data }: MassSources, { date, massNumber }: FollowedMass): MassHeading {
   const day = describeDay(engine, data, date);
   const mass = selectMass(day, massNumber);
@@ -65,6 +53,6 @@ export function readMassContent(
     return { status: 'ready', heading, page: buildMassPage(mass, sources.texts, settings, followed.isToday) };
   } catch (error) {
     console.warn('Messe non préparée.', error);
-    return { status: 'failed', heading, detail: describeFailure(error) };
+    return { status: 'failed', heading, detail: describeTaskFailure('Préparation de la messe', error) };
   }
 }

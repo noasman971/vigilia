@@ -15,6 +15,9 @@ import { HangingText } from './zoned-text';
 /** Blocs dont la phrase dite est française ; les autres se disent en latin. */
 const FRENCH_KINDS: ReadonlySet<DisplayBlock['kind']> = new Set(['nature', 'voiceLegend', 'missing']);
 
+const selectSpokenLanguage = (block: DisplayBlock): 'fr' | 'la' =>
+  FRENCH_KINDS.has(block.kind) || (block.kind === 'heading' && block.language === 'fr') ? 'fr' : 'la';
+
 /**
  * Un bloc de texte prié. Sans marge ni fond : la page pose les marges, et la lueur de la partie lue passe
  * derrière. Les signes débordent à gauche, dans `marginIn` : aucun parent ne doit couper ce qui dépasse.
@@ -25,7 +28,7 @@ export function PrayerBlockView({ block }: { readonly block: DisplayBlock }) {
   return (
     <PrayerBlock
       spoken={block.spoken}
-      language={FRENCH_KINDS.has(block.kind) ? 'fr' : 'la'}
+      language={selectSpokenLanguage(block)}
       isHeading={block.kind === 'heading'}
       style={{ marginTop: block.spaceBefore * size, width }}
     >

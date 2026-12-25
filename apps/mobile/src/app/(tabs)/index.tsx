@@ -1,8 +1,22 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
+import type { LaunchResume } from '../../navigation/launch-address';
 import { takeLaunchResume } from '../../navigation/launch-resume';
 import { TodayScreen } from '../../screens/today/today-screen';
 import { Screen } from '../../ui/screen';
+
+function openResumed(router: ReturnType<typeof useRouter>, resumed: LaunchResume): void {
+  switch (resumed.kind) {
+    case 'mass': {
+      const { date, massNumber } = resumed;
+      return router.navigate({ pathname: '/messe', params: { date, messe: String(massNumber) } });
+    }
+    case 'office':
+      return router.navigate('/office');
+    case 'rosary':
+      return router.navigate('/chapelet');
+  }
+}
 
 /**
  * Aujourd'hui. Dans Expo Go, le routeur ne consulte pas `+native-intent` : la reprise du lancement passe alors
@@ -14,13 +28,8 @@ export default function TodayRoute() {
   useFocusEffect(
     useCallback(() => {
       if (resumed === null) return undefined;
-      if (resumed.kind === 'rosary') {
-        router.navigate('/chapelet');
-      } else {
-        const { date, massNumber } = resumed;
-        router.navigate({ pathname: '/messe', params: { date, messe: String(massNumber) } });
-      }
-      // Quitté pour la messe ou le chapelet, l'écran redevient Aujourd'hui.
+      openResumed(router, resumed);
+      // Quitté pour ce qui se rouvre, l'écran redevient Aujourd'hui.
       return () => setResumed(null);
     }, [resumed, router]),
   );

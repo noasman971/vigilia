@@ -90,3 +90,14 @@ export function resolveTitleSize(
     ...(letterSpacing === 0 ? {} : { letterSpacing }),
   };
 }
+
+const PAGE_TITLE = {
+  phone: { size: 36, widthShare: 0.125, leading: 1.1 },
+  tablet: { size: 48, widthShare: 0.125, leading: 1.1 },
+} as const satisfies Record<string, TypeSize>;
+
+/** Titre au milieu d'une page de titre : la messe, une heure de l'office (maquette C). */
+export const resolvePageTitle = (
+  shape: Pick<ScreenShape, 'width' | 'fontScale' | 'isTablet'>,
+  fit: TitleFit,
+): TitleStyle => resolveTitleSize('part', shape, fit, shape.isTablet ? PAGE_TITLE.tablet : PAGE_TITLE.phone);
