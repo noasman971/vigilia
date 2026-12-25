@@ -138,6 +138,15 @@ describe('valeurs', () => {
     expect(read('hours.lauds.script', hour)).toEqual([`#Pars ficta\n${expected}`]);
   });
 
+  test('appel de psaume : l’espace avant la parenthèse, à Matines, non plus', () => {
+    const nocturns = [{ psalmody: '&psalm(9,2,11 )\n&psalm(-9,12,21  )\n&psalm(10) ', versicle: null }];
+    const hour = createHour({ hour: 'Matutinum', content: createHourContent({ nocturns }) });
+    expect(read('hours.matins.nocturns', hour)).toEqual([
+      '&psalm(9,2,11)\n&psalm(-9,12,21)\n&psalm(10)\n',
+      '',
+    ]);
+  });
+
   test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché', () => {
     const [section] = createHour().sections;
     const hour = createHour({
