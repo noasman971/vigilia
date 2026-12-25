@@ -83,7 +83,7 @@ function readShownText(block: HourPageBlock): string {
     case 'reference':
       return block.text;
     case 'heading':
-      return block.language === 'fr' ? '' : block.text;
+      return block.language === 'fr' ? (block.latinTitle ?? '') : block.text;
     default:
       return 'runs' in block ? joinRuns(block.runs) : '';
   }
@@ -350,7 +350,7 @@ describe('jours témoins', () => {
     expect(listParts(hour)).toEqual(['Complies']);
     expect(listOmissions(hour)).toEqual(Array.from({ length: 4 }, () => 'Pas de Gloria Patri ici.'));
     expect(hour.page.marks.map(({ title }) => title)).toEqual([
-      ...['Complies', 'Psaume 4', 'Psaume 90', 'Psaume 133', 'Canticum Simeonis'],
+      ...['Complies', 'Psaume 4', 'Psaume 90', 'Psaume 133', 'Cantique de Siméon'],
     ]);
   });
 

@@ -64,7 +64,7 @@ function PrayerContent({ block }: PrayerContentProps) {
     case 'caption':
       return <CaptionLine runs={block.runs} />;
     case 'heading':
-      return <SectionHeading text={block.text} />;
+      return <SectionHeading text={block.text} latinTitle={block.latinTitle} />;
     case 'consecration':
       return <ConsecrationText runs={block.runs} />;
     case 'nature':

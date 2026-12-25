@@ -9,10 +9,10 @@ import { isAtPlace, judgeRest } from './page-rest';
 import { anchorAtBlock, locateAnchor, readAnchor, resolveAnchor, type ReadingAnchor } from './reading-anchor';
 import {
   findMarkBlocks,
-  findNeighbourPart,
-  findPartOf,
+  findNeighbourStep,
   findPartRanges,
   findReachedMark,
+  findStepOf,
   type BlockRange,
 } from './reading-marks';
 import type { ReadingBlock, ReadingController, ReadingMark, StepDirection } from './reading-types';
@@ -97,8 +97,8 @@ export function useReadingPage(options: ReadingPageOptions) {
     bottomBar: bottomBarHeight,
   });
   const announceReturn = () => {
-    const partId = jumps.current[0]?.fromPartId;
-    onReturnTargetChange?.(marks.find((mark) => mark.id === partId) ?? null);
+    const stepId = jumps.current[0]?.fromStepId;
+    onReturnTargetChange?.(marks.find((mark) => mark.id === stepId) ?? null);
   };
 
   /** Défilement où un bloc est à sa place, dans les bornes de la page. */
@@ -202,7 +202,7 @@ export function useReadingPage(options: ReadingPageOptions) {
     if (from === null) return;
     leftPlace.current = null;
     const markLeft = marks[findReachedMark(marks, blocks, findBlock(blocks, from.blockId))];
-    jumps.current = [{ from, fromPartId: findPartOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
+    jumps.current = [{ from, fromStepId: findStepOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
     proposeReturn();
   };
 
@@ -239,9 +239,9 @@ export function useReadingPage(options: ReadingPageOptions) {
       return;
     }
     const from = left ?? readAnchor(blocks, ruler, y);
-    const fromPartId = findPartOf(marks, marks[markIndex])?.id ?? '';
+    const fromStepId = findStepOf(marks, marks[markIndex])?.id ?? '';
     const landed = goToAnchor(ruler, anchorAtBlock(target.id), arrivalIndex);
-    if (landed !== null) jumps.current = [...plan.kept, { from, fromPartId, arrow, arrival: landed.y }];
+    if (landed !== null) jumps.current = [...plan.kept, { from, fromStepId, arrow, arrival: landed.y }];
     settle(landed);
   };
 
@@ -265,7 +265,7 @@ export function useReadingPage(options: ReadingPageOptions) {
     },
     goToBlock: (blockId) => goToBlock(blockId),
     step: (direction) => {
-      const next = findNeighbourPart(marks, marks[markIndex]?.id ?? '', direction);
+      const next = findNeighbourStep(marks, marks[markIndex]?.id ?? '', direction);
       if (next !== null) jumpToMark(marks.indexOf(next), direction);
     },
     goBack: () => {

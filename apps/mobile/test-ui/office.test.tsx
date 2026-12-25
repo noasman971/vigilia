@@ -154,6 +154,12 @@ describe('jours', () => {
 
 it.each<[string, WindowSize]>([
   ['à 200 %', { width: 360, height: 740, fontScale: 2 }],
+
+  it('le cantique porte le nom français de sa partie, et dessous le titre latin de nos textes', async () => {
+    await openApp('/office');
+    const heading = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
+    expect(within(heading).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
   ['à 200 % sur un petit écran', { width: 320, height: 640, fontScale: 2 }],
   ['couché', { width: 844, height: 390, fontScale: 1 }],
   ['sur une tablette', { width: 820, height: 1180, fontScale: 1 }],

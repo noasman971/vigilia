@@ -1,6 +1,6 @@
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import { ReadingRow } from '../navigation/reading-row';
-import { findNeighbourPart, findReadPlace } from '../reading/reading-marks';
+import { findNeighbourStep, findReadPlace } from '../reading/reading-marks';
 import type { ReadingTab } from '../reading/reading-row-presence';
 import type { ReadingController, ReadingMark } from '../reading/reading-types';
 import type { ReadingPart } from './parts-list';
@@ -43,14 +43,14 @@ export function ReadingControls(props: ReadingControlsProps) {
       ? null
       : { title: returnTarget.title, onPress: () => command((page) => page.goBack()) };
   const sourcePart = parts.find(({ id }) => id === sheet.sourcePartId);
-  const hasPart = (direction: -1 | 1) => findNeighbourPart(marks, markId ?? '', direction) !== null;
+  const hasStep = (direction: -1 | 1) => findNeighbourStep(marks, markId ?? '', direction) !== null;
   return (
     <>
       <ReadingRow
         tab={tab}
         place={findReadPlace(marks, markId)}
-        onPrevious={hasPart(-1) ? () => command((page) => page.step(-1)) : null}
-        onNext={hasPart(1) ? () => command((page) => page.step(1)) : null}
+        onPrevious={hasStep(-1) ? () => command((page) => page.step(-1)) : null}
+        onNext={hasStep(1) ? () => command((page) => page.step(1)) : null}
         onOpenParts={() => open('parts')}
         onOpenTextSettings={() => {
           // La ligne lue se note avant le premier réglage : la feuille ouverte, la page ne défile plus.

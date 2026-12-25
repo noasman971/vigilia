@@ -65,17 +65,26 @@ export function findReadPlace(marks: readonly ReadingMark[], markId: string | nu
   return { mark, part: part === mark ? null : part };
 }
 
-/** Partie voisine de celle du repère `markId`, ou `null` au bout de la page (la flèche se grise). */
-export function findNeighbourPart(
+/** Étape d'un repère : lui-même si les flèches s'y arrêtent (un psaume), sinon sa partie. */
+export const findStepOf = (
+  marks: readonly ReadingMark[],
+  mark: ReadingMark | undefined,
+): ReadingMark | undefined => (mark?.isStep === true ? mark : findPartOf(marks, mark));
+
+/**
+ * Étape voisine de celle du repère `markId`, ou `null` au bout de la page (la flèche se grise). Même ordre que la feuille
+ * des parties : de partie en partie, et de psaume en psaume dans celle qui en a plusieurs.
+ */
+export function findNeighbourStep(
   marks: readonly ReadingMark[],
   markId: string,
   direction: StepDirection,
 ): ReadingMark | null {
-  const parts = marks.filter((mark) => mark.parentId === null);
-  const current = findPartOf(
+  const steps = marks.filter(({ parentId, isStep }) => parentId === null || isStep === true);
+  const current = findStepOf(
     marks,
     marks.find((mark) => mark.id === markId),
   );
-  const index = parts.findIndex((part) => part.id === current?.id);
-  return index < 0 ? null : (parts[index + direction] ?? null);
+  const index = steps.findIndex((step) => step.id === current?.id);
+  return index < 0 ? null : (steps[index + direction] ?? null);
 }

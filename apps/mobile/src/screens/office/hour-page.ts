@@ -87,17 +87,20 @@ function insertLines(
   return blocks;
 }
 
-/** Le titre français d'un psaume ne se lit pas comme du latin. */
+/** Titre français d'un psaume ou d'un cantique : il ne se lit pas comme du latin. Le titre latin de la base reste dessous. */
 function translateHeadings(blocks: readonly DisplayBlock[], psalms: readonly PlacedPsalm[]): DisplayBlock[] {
   const titles = new Map(psalms.map((psalm) => [psalm.rank, psalm]));
   return blocks.map((block) => {
     const psalm = block.kind === 'heading' ? titles.get(readRank(block)) : undefined;
     if (block.kind !== 'heading' || psalm === undefined) return block;
-    return { ...block, language: psalm.titleLanguage, spoken: psalm.spoken };
+    const { title, titleLanguage: language, latinTitle, spoken } = psalm;
+    return latinTitle === null
+      ? { ...block, language, spoken }
+      : { ...block, text: title, latinTitle, language, spoken };
   });
 }
 
-/** Sous-repères : un par psaume, dans une partie qui en a plusieurs. */
+/** Sous-repères : un par psaume, dans une partie qui en a plusieurs. Les flèches s'y arrêtent. */
 function createPsalmMarks(
   partId: string,
   psalms: readonly PlacedPsalm[],
@@ -106,7 +109,9 @@ function createPsalmMarks(
   if (psalms.length < 2) return [];
   return psalms.flatMap(({ rank, title, titleLanguage }) => {
     const block = blocks[findPlace(blocks, rank)];
-    return block === undefined ? [] : [{ id: block.id, title, titleLanguage, parentId: partId }];
+    return block === undefined
+      ? []
+      : [{ id: block.id, title, titleLanguage, parentId: partId, isStep: true }];
   });
 }
 

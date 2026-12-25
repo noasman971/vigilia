@@ -21,6 +21,7 @@ import {
 } from '@vigilia/text-markup';
 import type { PrayerPassage } from '../../prayer-text/display-blocks.ts';
 import { createCommonPrayerResolver } from '../../prayer-text/token-resolver.ts';
+import { nameGospelCanticle } from './hour-part-names.ts';
 
 /** Ligne de l'app, à placer avant le bloc de rang `rank` (compté dans toute la partie, depuis 0). */
 export type PlacedLine = { readonly rank: number; readonly item: HourOmission | HourAbsence };
@@ -29,8 +30,10 @@ export type PlacedLine = { readonly rank: number; readonly item: HourOmission | 
 export type PlacedPsalm = {
   readonly rank: number;
   readonly title: string;
-  /** Titre français de l'app (« Psaume 4 »), ou titre latin de la base (« Canticum Simeonis »). */
+  /** Titre français de l'app (« Psaume 4 »), ou titre latin de la base, faute de nom français (« Canticum Annæ »). */
   readonly titleLanguage: 'fr' | 'la';
+  /** Titre latin de la base, à garder sous un nom français (« Canticum Simeonis »). */
+  readonly latinTitle: string | null;
   /** Ce que dit le lecteur d'écran. */
   readonly spoken: string;
 };
@@ -81,13 +84,17 @@ function readPsalmHeading({ psalm, heading }: HourPsalmPiece): {
     const name = namePsalm(psalm);
     return {
       blocks: parseMarkup(`!! ${name.title}`, HEADING_CONTEXT),
-      placed: { ...name, titleLanguage: 'fr' },
+      placed: { ...name, titleLanguage: 'fr', latinTitle: null },
     };
   }
   const { title, place } = heading;
+  const frenchTitle = nameGospelCanticle(psalm.number);
   return {
     blocks: [...parseMarkup(`!! ${title}`, HEADING_CONTEXT), ...parseMarkup(`!${place}`, HEADING_CONTEXT)],
-    placed: { title, titleLanguage: 'la', spoken: title },
+    placed:
+      frenchTitle === null
+        ? { title, titleLanguage: 'la', latinTitle: null, spoken: title }
+        : { title: frenchTitle, titleLanguage: 'fr', latinTitle: title, spoken: `${frenchTitle}, ${title}` },
   };
 }
 

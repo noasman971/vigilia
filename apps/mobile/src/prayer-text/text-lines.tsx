@@ -1,6 +1,8 @@
 /** Blocs d'un seul paragraphe : rubrique, référence, titre de mémoire, consécration, titre de section. */
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
+import { FONT } from '../theme/typography';
+import { AppText } from '../ui/app-text';
 import { NatureWord } from './nature-word';
 import { usePrayerMetrics } from './prayer-metrics';
 import { toStyleSize } from './prayer-size';
@@ -65,27 +67,36 @@ export function ConsecrationText({ runs }: RunsProps) {
   );
 }
 
-/** Titre à l'intérieur d'une partie (« Sequentia »). */
-export function SectionHeading({ text }: { readonly text: string }) {
+type SectionHeadingProps = { readonly text: string; readonly latinTitle?: string | undefined };
+
+/** Titre à l'intérieur d'une partie (« Sequentia », « Psaume 4 »). Le titre latin se lit dessous, comme sous une partie. */
+export function SectionHeading({ text, latinTitle }: SectionHeadingProps) {
   const metrics = usePrayerMetrics();
   const { colors } = useAppTheme();
   const size = metrics.size * HEADING_RATIO;
   return (
-    <Text
-      allowFontScaling={false}
-      textBreakStrategy="balanced"
-      style={[
-        styles.heading,
-        {
-          color: colors.ink,
-          fontFamily: selectTitleFamily(text),
-          fontSize: toStyleSize(size, metrics),
-          lineHeight: toStyleSize(size * LEADING.heading, metrics),
-        },
-      ]}
-    >
-      {text}
-    </Text>
+    <>
+      <Text
+        allowFontScaling={false}
+        textBreakStrategy="balanced"
+        style={[
+          styles.heading,
+          {
+            color: colors.ink,
+            fontFamily: selectTitleFamily(text),
+            fontSize: toStyleSize(size, metrics),
+            lineHeight: toStyleSize(size * LEADING.heading, metrics),
+          },
+        ]}
+      >
+        {text}
+      </Text>
+      {latinTitle !== undefined && (
+        <AppText type="small" family={FONT.textItalic} tone="inkSoft" language="la" style={styles.centered}>
+          {latinTitle}
+        </AppText>
+      )}
+    </>
   );
 }
 

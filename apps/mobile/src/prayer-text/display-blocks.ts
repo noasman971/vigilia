@@ -59,8 +59,16 @@ type DisplayContent =
   /** `nature` : le mot « propre » ou « ordinaire » se lit sur la même ligne. */
   | { readonly kind: 'reference'; readonly text: string; readonly nature: 'proper' | 'ordinary' | null }
   | { readonly kind: 'caption'; readonly runs: readonly PrayerRun[] }
-  /** `language` : « fr » pour un titre que l'app écrit (« Psaume 4 ») ; sinon, le latin de la base. */
-  | { readonly kind: 'heading'; readonly text: string; readonly language?: 'fr' | 'la' }
+  /**
+   * `language` : « fr » pour un titre que l'app écrit (« Psaume 4 ») ; sinon, le latin de la base. `latinTitle` : celui de
+   * la base, à garder sous un titre français (« Canticum Simeonis »).
+   */
+  | {
+      readonly kind: 'heading';
+      readonly text: string;
+      readonly language?: 'fr' | 'la';
+      readonly latinTitle?: string;
+    }
   | { readonly kind: 'consecration'; readonly runs: readonly PrayerRun[] }
   /** Dans une partie mêlée : où commence le propre, où l'ordinaire reprend. */
   | { readonly kind: 'nature'; readonly nature: 'proper' | 'ordinary' }

@@ -13,11 +13,26 @@ type PartWords = {
   readonly absence: string;
 };
 
-const GOSPEL_CANTICLES: Partial<Readonly<Record<OfficeHour, string>>> = {
-  lauds: 'Cantique de Zacharie',
-  vespers: 'Cantique de la Vierge',
-  compline: 'Cantique de Siméon',
+/** Cantiques de l'Évangile, par leur numéro dans la base (`PsalmReference.number`). */
+const GOSPEL_CANTICLES: Readonly<Record<number, string>> = {
+  231: 'Cantique de Zacharie',
+  232: 'Cantique de la Vierge',
+  233: 'Cantique de Siméon',
 };
+const GOSPEL_CANTICLE_OF_HOUR: Partial<Readonly<Record<OfficeHour, number>>> = {
+  lauds: 231,
+  vespers: 232,
+  compline: 233,
+};
+
+/** Nom français d'un cantique de l'Évangile. `null` pour tout autre : l'app n'en a pas, son titre reste latin. */
+export const nameGospelCanticle = (number: number): string | null => GOSPEL_CANTICLES[number] ?? null;
+
+/** Nom français du cantique de l'Évangile d'une heure, ou `null` si elle n'en a pas. */
+function nameCanticleOfHour(hour: OfficeHour): string | null {
+  const number = GOSPEL_CANTICLE_OF_HOUR[hour];
+  return number === undefined ? null : nameGospelCanticle(number);
+}
 
 const PART_WORDS: Readonly<Record<Exclude<HourPartKey, 'special'>, PartWords>> = {
   opening: { title: 'Début', absence: 'Pas de prières du début' },
@@ -65,7 +80,7 @@ export function nameHourPart(
     const title = nameSpecialPart(latinTitle, hour);
     return { title, titleLanguage: title === latinTitle ? 'la' : 'fr', latinTitle };
   }
-  const words = key === 'gospel-canticle' ? GOSPEL_CANTICLES[hour] : undefined;
+  const words = key === 'gospel-canticle' ? nameCanticleOfHour(hour) : null;
   const title = key === 'opening' && hasConfiteor(part) ? 'Examen et Confiteor' : PART_WORDS[key].title;
   return { title: words ?? title, titleLanguage: 'fr', latinTitle };
 }

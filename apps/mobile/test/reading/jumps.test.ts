@@ -3,16 +3,17 @@ import { planJump, type Jump } from '../../src/reading/jump-history.ts';
 import { anchorAtBlock } from '../../src/reading/reading-anchor.ts';
 import {
   findMarkBlocks,
-  findNeighbourPart,
+  findNeighbourStep,
   findPartOf,
   findPartRanges,
+  findStepOf,
 } from '../../src/reading/reading-marks.ts';
 import type { ReadingBlock, ReadingMark } from '../../src/reading/reading-types.ts';
 
 const VIEWPORT = 700;
 const jump = (arrow: Jump['arrow'], arrival: number, from = 'canon-12'): Jump => ({
   from: anchorAtBlock(from),
-  fromPartId: 'canon',
+  fromStepId: 'canon',
   arrow,
   arrival,
 });
@@ -77,12 +78,27 @@ describe('les repères', () => {
   });
 
   it('mènent les flèches de partie en partie', () => {
-    expect(findNeighbourPart(marks, 'canon-2', 1)?.id).toBe('pater');
-    expect(findNeighbourPart(marks, 'canon-2', -1)?.id).toBe('kyrie');
-    expect(findNeighbourPart(marks, 'kyrie', -1)).toBeNull();
-    expect(findNeighbourPart(marks, 'pater', 1)).toBeNull();
-    expect(findNeighbourPart(marks, 'inconnu', 1)).toBeNull();
+    expect(findNeighbourStep(marks, 'canon-2', 1)?.id).toBe('pater');
+    expect(findNeighbourStep(marks, 'canon-2', -1)?.id).toBe('kyrie');
+    expect(findNeighbourStep(marks, 'kyrie', -1)).toBeNull();
+    expect(findNeighbourStep(marks, 'pater', 1)).toBeNull();
+    expect(findNeighbourStep(marks, 'inconnu', 1)).toBeNull();
     expect(findPartOf(marks, marks[2])?.id).toBe('canon');
+    expect(findStepOf(marks, marks[2])?.id).toBe('canon');
     expect(findPartOf(marks, undefined)).toBeUndefined();
+  });
+
+  it('mènent les flèches de psaume en psaume, dans l’ordre de la feuille des parties', () => {
+    const step = (id: string): ReadingMark => ({ ...mark(id, 'psalmody'), isStep: true });
+    const office = [mark('opening'), mark('psalmody'), step('psalmody-2'), step('psalmody-9'), mark('hymn')];
+    const walk = (from: string, direction: -1 | 1): string[] => {
+      const next = findNeighbourStep(office, from, direction)?.id;
+      return next === undefined ? [] : [next, ...walk(next, direction)];
+    };
+    const order = office.map(({ id }) => id);
+    expect(walk('opening', 1)).toEqual(order.slice(1));
+    expect(walk('hymn', -1)).toEqual(order.slice(0, -1).reverse());
+    expect(findStepOf(office, office[3])?.id).toBe('psalmody-9');
+    expect(findPartOf(office, office[3])?.id).toBe('psalmody');
   });
 });

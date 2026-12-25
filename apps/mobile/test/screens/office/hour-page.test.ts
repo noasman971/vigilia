@@ -84,7 +84,26 @@ describe('parties et repères', () => {
 });
 
 describe('psaumes', () => {
-  test('le titre français dit ses versets en toutes lettres ; un cantique garde son titre latin', () => {
+  test('un cantique de l’Évangile : le nom français de sa partie, et le titre latin de la base dessous', () => {
+    const canticle = { title: 'Canticum Lorem', place: 'Lor. 1:2-3' };
+    const number = { number: 233, from: null, to: null };
+    const simeon = psalm(VERSES, { psalm: number, heading: canticle });
+    const [heading] = buildPage([hourPart('gospel-canticle', [simeon])]).blocks.filter(
+      ({ kind }) => kind === 'heading',
+    );
+    expect(heading).toMatchObject({
+      ...{ text: 'Cantique de Siméon', latinTitle: 'Canticum Lorem', language: 'fr' },
+      spoken: 'Cantique de Siméon, Canticum Lorem',
+    });
+    // Parmi des psaumes (Vendredi saint), son repère prend le même nom.
+    const { marks } = buildPage([hourPart('special', [psalm(VERSES), simeon])]);
+    expect(marks.slice(1)).toMatchObject([
+      { title: 'Psaume 4', titleLanguage: 'fr', isStep: true },
+      { title: 'Cantique de Siméon', titleLanguage: 'fr', isStep: true },
+    ]);
+  });
+
+  test('le titre français dit ses versets en toutes lettres ; un autre cantique garde son titre latin', () => {
     const part = { number: 33, from: { verse: 2, letter: null }, to: { verse: 11, letter: null } };
     const canticle = { title: 'Canticum Lorem', place: 'Lor. 1:2-3' };
     const { blocks } = buildPage([

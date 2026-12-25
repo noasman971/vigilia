@@ -8,8 +8,8 @@ import type { StepDirection } from './reading-types.ts';
 /** Saut fait : d'où il partait, et où il est arrivé. */
 export type Jump = {
   readonly from: ReadingAnchor;
-  /** Partie quittée, pour « Revenir à : … ». */
-  readonly fromPartId: string;
+  /** Étape quittée (partie ou psaume), pour « Revenir à : … ». */
+  readonly fromStepId: string;
   /** Flèche qui l'a fait, ou `null` (liste des parties). */
   readonly arrow: StepDirection | null;
   /** Défilement à l'arrivée. */
