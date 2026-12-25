@@ -8,8 +8,8 @@ La pratique religieuse est une donnée sensible (RGPD, article 9). D'où les pri
 
 ## État en phase 3
 
-Tout reste sur le téléphone. L'app n'appelle aucun serveur. Deux exceptions, à régler avant de diffuser un build : la
-sauvegarde iCloud, et le transfert direct entre téléphones Android (tableau).
+Tout reste sur le téléphone. L'app n'appelle aucun serveur. Une exception, à régler avant tout build iOS : la
+sauvegarde iCloud. Et un essai à faire avant de diffuser un build Android : le transfert direct entre téléphones (tableau).
 
 | Point | État |
 |---|---|
@@ -21,9 +21,10 @@ sauvegarde iCloud, et le transfert direct entre téléphones Android (tableau).
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
-| Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive. **Limite** : sous Android 12 et suivants, ce réglage n'empêche pas le transfert direct vers un nouveau téléphone (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants » ; pas testé). Règles à écrire : [ADR 0013](decisions/0013-carnet-de-confession.md), lot T |
+| Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
+| Transfert direct entre téléphones Android | Sous Android 12 et suivants, `allowBackup` ne l'empêche pas (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants »). L'app pose donc ses propres règles, qui excluent toutes ses données, en ligne et vers un autre téléphone (`apps/mobile/plugins/with-no-data-transfer.ts`). **Codé, pas essayé sur un téléphone** ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9) |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
-| Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
+| Vérification du manifeste final | Relu le 25 décembre 2026 après `expo prebuild`, dans une copie : `allowBackup` à `false`, règles de transfert posées, `INTERNET` et `VIBRATE` seules, les trois permissions bloquées marquées à retirer. **Reste à relire** : celui du build, où Gradle ajoute les manifestes des bibliothèques |
 
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.

@@ -75,6 +75,14 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Phase 8 : carnet de confession (proposé, rien à voir dans l'app)
+
+Décision : ADR 0013, dont les points attendent le propriétaire. Rien n'est essayé sur un téléphone.
+
+- **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
+  l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.
+- **Carnet, logique seule** : une page de notes, ouverte et fermée comme l'ADR le dit, et ses phrases, à valider. Ni stockage, ni verrou, ni écran.
+
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 
 Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.

@@ -2,6 +2,7 @@
  * Points du carnet qui attendent le propriétaire : la valeur recommandée de chacun (ADR 0013, section 13).
  *
  * Une réponse se porte ici, et les phrases suivent (`notebook-words.ts`). Les tests essaient les deux options.
+ * Aucune de ces valeurs n'est décidée : d'ici là, rien n'est diffusé.
  *
  * Trois recommandations sont dans la forme du code, pas dans une valeur : le verrou est celui du téléphone (point 2,
  * `judgePhoneAnswer`), rien ne s'efface sans que la personne le demande (point 4), et les notes sont une page, pas une

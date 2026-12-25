@@ -1,7 +1,8 @@
 # 0013. Carnet de confession
 
 - Date : 2026-12-25, relu et corrigé le même jour
-- Statut : **proposé**. Aucun code n'est écrit. Les points de la section 13 attendent le propriétaire.
+- Statut : **proposé**. Les points de la section 13 attendent le propriétaire. Codés, sans rien d'eux : les lots T (règles de
+  transfert) et C1 (logique pure). Ni stockage, ni verrou, ni écran, ni entrée dans l'app (section 12, « État des lots »).
 - Phase : 8, « Bible, confession et bibliothèque » (spécification, sections 1, 3, 6 et 7)
 - Liens : ADR [0002](0002-sans-backend-ni-compte.md), [0004](0004-licence-mpl-2-0.md),
   [0009](0009-architecture-de-l-app.md), [0012](0012-devotions-et-rappels.md) ; [vie-privee.md](../vie-privee.md),
@@ -9,7 +10,7 @@
   [publication.md](../publication.md)
 
 Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une documentation officielle (section 15) ;
-**supposé** ; **pas testé**. Rien n'a été essayé, ni à l'émulateur ni sur un téléphone.
+**supposé** ; **pas testé**. Rien n'a été essayé, ni à l'émulateur ni sur un téléphone, lots T et C1 compris.
 
 ## 1. En bref
 
@@ -81,7 +82,7 @@ peut rien, et le dit à la personne.
 | 8 | Aperçu des apps récentes | Android : `FLAG_SECURE`. iOS : un cache opaque, posé avant l'image que prend le système | Protégé (**pas testé**) |
 | 9 | Quelqu'un qui regarde, ou photographie l'écran | Rien | **Pas protégé** |
 | 10 | Sauvegarde Android en ligne | `allowBackup` à `false`, déjà posé | Protégé |
-| 11 | Transfert direct vers un autre téléphone Android | Android 12 et suivants ignorent `allowBackup="false"` pour ce transfert (vérifié dans le code d'Android 14 ; la documentation dit « certains fabricants »). Il faut nos règles `dataExtractionRules`, chaque domaine exclu (lot T). Et la clé ne suit pas | Protégé, à prouver (essai E9) |
+| 11 | Transfert direct vers un autre téléphone Android | Android 12 et suivants ignorent `allowBackup="false"` pour ce transfert (vérifié dans le code d'Android 14 ; la documentation dit « certains fabricants »). Nos règles `dataExtractionRules` excluent chaque domaine (lot T, codé). Et la clé ne suit pas | Protégé, à prouver (essai E9) |
 | 12 | Sauvegarde iCloud, ou sur un ordinateur | Dossier `vault/` marqué « à exclure » : cette marque guide le système et ne garantit rien (vérifié). La clé, elle, **part** dans la sauvegarde, chiffrée pour ce seul iPhone (vérifié) | Protégé sur tout autre appareil. **Sur le même iPhone, une sauvegarde restaurée peut rendre des notes effacées** ; le point 14 l'évite |
 | 13 | Restauration sur un autre appareil | La clé n'y sert pas. Le carnet s'annonce illisible (section 6) | Protégé ; les notes sont perdues |
 | 14 | Clavier qui apprend ou envoie les mots, dictée | Correction, suggestions et remplissage automatique coupés. Android : `IME_FLAG_NO_PERSONALIZED_LEARNING`, une **demande** au clavier, pas une garantie (vérifié). iOS : une app peut refuser les claviers ajoutés (vérifié ; point 17) | **Pas protégé** d'un clavier ajouté ni de la dictée ; réduit pour l'apprentissage |
@@ -492,6 +493,31 @@ après l'accord C0   : C0, puis C6, C7, C8, C9
 après la source     : C10
 ```
 
+### État des lots (25 décembre 2026)
+
+**T, codé, pas essayé sur un téléphone.** Le greffon `apps/mobile/plugins/with-no-data-transfer.ts` écrit deux fichiers de règles et pose
+leurs deux attributs dans le manifeste.
+- `data_extraction_rules.xml` (Android 12 et suivants) : sauvegarde en ligne et transfert direct. `full_backup_content.xml` : Android 11 et
+  avant. Les neuf domaines d'Android y sont exclus **un par un** : exclure `root` n'exclut pas les autres (vérifié dans le code du SDK 36).
+- Pas de section `cross-platform-transfer` (transfert vers un iPhone, depuis Android 16 QPR2) : ce transfert demande
+  `allowBackup` à `true` et des réglages que l'app n'a pas. L'écrire serait commencer à s'y inscrire (lu dans le code d'Android ; **pas testé**).
+- Vérifié sans compiler : manifeste et fichiers relus après `expo prebuild`, dans une copie ; `aapt2` accepte les règles. Pas
+  vérifié : le manifeste que Gradle fusionne avec ceux des bibliothèques (C0), et le transfert entre deux téléphones (E9).
+- Le greffon est le premier de la liste d'`app.json` : Expo l'applique donc en dernier, et aucun autre ne défait ses règles. Un test le garde.
+
+**C1, codé, montré nulle part.** `src/confession/` : `notebook.ts`, `vault-session.ts`, `notebook-words.ts`, et `owner-choices.ts`, qui réunit
+les valeurs recommandées des points 3, 5, 6, 7, 14, 15 et 17. Une réponse du propriétaire s'y porte d'une ligne ; les
+tests essaient les deux options. Ces valeurs ne tranchent rien : la colonne « D'ici là » de la section 13 vaut pour tout ce qui serait diffusé.
+
+Ce que ce lot a trouvé, à régler plus loin :
+
+| Trou | Ce que fait C1 | À régler |
+|---|---|---|
+| Où garder la demande « garder le jour de ma confession », avant la première confession ? Aucune section ne le dit | Il la reçoit en argument, et ne la garde pas | C5 |
+| Bloc abîmé, ou contenu qui n'a pas la forme attendue : la section 6 n'a pas de phrase | « L'app n'arrive pas à lire ce carnet. Rien n'est effacé. » « Réessayer », « Plus tard ». Mots à valider | C5 |
+| Réponse du téléphone reçue, mais l'app ne revient pas au premier plan (écran éteint au même instant) | Le carnet se ferme après cinq secondes : durée **supposée** | À mesurer en C4 |
+| Dernière écriture refusée à la fermeture : l'app le dit au retour, carnet ouvert (fermé, ce serait montrer qu'il a servi) | Elle ne le sait plus si le téléphone l'a arrêtée entre-temps | Accepté : le noter ailleurs laisserait une trace |
+
 - `package.json` et `app.json` servent à T, C2 et C4 : ces lots ne se font jamais en même temps.
 - Relecture : **deux angles** pour C2, C3, C4 et C6 (cryptographie et vie privée) ; un tour ailleurs.
 - Une dépendance de plus par paquet : `expo-crypto`, `expo-secure-store`, `expo-local-authentication`, toutes sous MIT, toutes
@@ -527,7 +553,8 @@ après la source     : C10
 ## 14. Ce qui n'est pas prouvé, et conséquences
 
 **Pas prouvé**
-- Tout le comportement sur un appareil : aucun essai n'a été fait.
+- Tout le comportement sur un appareil : aucun essai n'a été fait. Le lot T n'est prouvé que sur ses fichiers, le lot C1 que par
+  des fonctions pures.
 - Le module Android de la clé : il n'est pas écrit, et la fréquence des pannes du Keystore n'est pas connue.
 - Le cache d'iOS posé avant l'image que prend le système.
 - Le respect, par chaque clavier, de la demande de ne pas apprendre.
@@ -542,8 +569,8 @@ après la source     : C10
 - L'app quitte Expo Go **pour être diffusée et prouvée**, et pour garder la clé sur Android. Le collaborateur devra compiler sur
   son Mac.
 - Un module natif à nous : du Kotlin et du Swift à tenir, cent à deux cents lignes (estimation).
-- Le transfert direct entre téléphones Android emporte déjà les préférences. La limite est écrite dans
-  [vie-privee.md](../vie-privee.md) ; la correction est le lot T, sans attendre la phase 8.
+- Le transfert direct entre téléphones Android emportait déjà les préférences. Le lot T le corrige sans attendre la suite de la
+  phase 8 ; [vie-privee.md](../vie-privee.md) dit ce qui reste à essayer.
 - « Tout reste sur ce téléphone. » reste vrai pour le carnet, aux limites près de la menace 12.
 - Une phrase de plus à la page de confidentialité : ce que le carnet ne protège pas.
 
@@ -570,3 +597,6 @@ après la source     : C10
 - **Droit** : décret n. 2007-663 du 2 mai 2007 (Journal officiel du 4 mai 2007) ; 15 CFR 742.15(b) ; aide de Google Play sur
   l'exportation.
 - **Sur le poste** : image de l'AVD, outils Android installés, manifeste de l'APK d'Expo Go 58.0.6.
+- **Pour le lot T** : `FullBackup.java` et `BackupAgent.java` des sources du SDK 36, sur le poste ; `BackupEligibilityRules.java` et
+  `FullBackup.java` de la branche `android16-qpr2-release` ; `@expo/config-plugins` 58.0.15 ; documentation d'Android, « Back up user
+  data with Auto Backup ».
