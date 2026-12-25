@@ -14,10 +14,10 @@ import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
 import { HOUR_PROVIDERS, parseRuleLines, type HourContext } from '@vigilia/liturgy-engine';
 import type { OracleHour, OracleHourName } from '../src/liturgy/hours-line.ts';
-import { createOracleHourContext, type OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import { HOURS_ORACLE_SCRIPT_PATH } from '../src/liturgy/hours-paths.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import { buildPerlEnvironment } from '../src/liturgy/run-oracle.ts';
+import { createHourOpener, type HourOpener } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle } from './support/hours-process.ts';
 import { compareOrations, type OrationComparison } from './support/orations-comparison.ts';
 import { COPY, ORACLE_TIMEOUT_MS, requirePerl } from './support/oracle-process.ts';
@@ -57,7 +57,7 @@ const PERIODS: readonly (readonly [from: string, to: string, hours?: readonly Or
 ];
 
 let database: OpenedContentDatabase | undefined;
-let base: OfficeBase;
+let open: HourOpener;
 const comparisons: OrationComparison[] = [];
 
 beforeAll(async () => {
@@ -65,10 +65,11 @@ beforeAll(async () => {
     throw new Error(`Base publique absente : ${PUBLIC_DATABASE_PATH}. Lance « npm run contenu ».`);
   }
   database = openContentDatabase(PUBLIC_DATABASE_PATH);
-  base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
+  const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
+  open = createHourOpener(base, 'engine');
   await runWithLimit(PERIODS, 2, async ([from, to, hours]) => {
     const said = await runHours({ from, to, ...(hours === undefined ? {} : { hours }) });
-    comparisons.push(...said.flatMap((hour) => compareOrations(hour, base)));
+    comparisons.push(...said.flatMap((hour) => compareOrations(hour, open)));
   });
 });
 afterAll(() => database?.close());
@@ -210,7 +211,7 @@ describe('mémoire d’une vigile, face à `vigilia_commemoratio` de DO', () => 
 
   /** Mémoire seule d'une vigile, lue par la table des fournisseurs, avec sa conclusion. */
   const readEngine = (lauds: OracleHour, file: string): string => {
-    const context = createOracleHourContext(lauds, base);
+    const context = open(lauds);
     const vigil = {
       id: file,
       file,

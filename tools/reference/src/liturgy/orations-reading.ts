@@ -5,11 +5,12 @@
  *
  * Tout est lu par la table que lit `composeHour` (`HOUR_PROVIDERS`). Ce que l'assemblage décide avant d'appeler une partie
  * est refait ici : une heure écrite en entier (« Special ») n'appelle rien ; à Prime et à Complies, l'oraison du gabarit
- * ne demande aucun fournisseur, sauf si la [Rule] limite l'oraison. Le jour des litanies vient de l'appelant : il est
- * calculé et prouvé avec l'assemblage (lot L8).
+ * ne demande aucun fournisseur, sauf si la [Rule] limite l'oraison ; les litanies ne se disent que leur jour
+ * (`isLitanySaid`, lot L8).
  */
 import {
   HOUR_PROVIDERS,
+  isLitanySaid,
   type HourContext,
   type HourPartKey,
   type HourScriptItem,
@@ -76,8 +77,6 @@ export type OrationCircumstances = {
   readonly isSpecial: boolean;
   /** Prières fériales dites juste avant l'oraison. */
   readonly hasPreces: boolean;
-  /** Litanies des saints à la fin de Laudes. */
-  readonly hasLitany: boolean;
 };
 
 /**
@@ -87,7 +86,7 @@ export type OrationCircumstances = {
  */
 export function readOrationContent(
   context: HourContext,
-  { isSpecial, hasPreces, hasLitany }: OrationCircumstances,
+  { isSpecial, hasPreces }: OrationCircumstances,
 ): OrationContent {
   if (isSpecial) return NOTHING;
   const { office, rules } = context;
@@ -96,6 +95,7 @@ export function readOrationContent(
   const parts = readParts(context, 'Oratio', hasPreces);
   const isMajorHour = office.hour === 'lauds' || office.hour === 'vespers';
   const count = office.kind === 'day' ? office.commemorations.length : 0;
+  const hasLitany = isLitanySaid(context);
   return {
     ...NOTHING,
     collect: parts.get('oration')?.join('\n') ?? null,

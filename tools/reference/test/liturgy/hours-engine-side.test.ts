@@ -1,4 +1,4 @@
-// Côté Vigilia des heures (lots L6 à L10 et L14) : clés rendues, noms et formes de l'oracle, décisions du jour et de
+// Côté Vigilia des heures (lots L6 à L11 et L14) : clés rendues, noms et formes de l'oracle, décisions du jour et de
 // l'heure. Instantané en mémoire, textes de remplissage : ni base, ni texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
@@ -37,10 +37,6 @@ const psalter = (name: string) =>
 const template = (name: string, ...lines: readonly string[]) =>
   text(`Ordinarium/${name}`, '__preamble', lines.join('\n'));
 
-const memory = (file: string) =>
-  (['Oratio', 'Ant 2', 'Ant 3'] as const).map(
-    (section) => ({ domain: 'horas', file, section, text: 'Ficta' }) as const,
-  );
 const COMMENT = {
   domain: 'horas',
   file: 'Psalterium/Comment',
@@ -63,7 +59,10 @@ const TEXTS = [
   rank('Tempora/Pasc0-0', 'Dominica;;Duplex I classis;;7'),
   rank('Tempora/Pasc0-1', 'Feria;;Duplex I classis;;6.9'),
   rank('Tempora/Adv1-5', 'Feria sexta;;Feria major;;2.1'),
-  ...memory('Tempora/Adv1-5'),
+  text('Tempora/Adv1-5', 'Ant 2', 'Antiphona Laudum.'),
+  text('Tempora/Adv1-5', 'Ant 3', 'Antiphona Vesperarum.'),
+  text('Tempora/Adv1-5', 'Oratio', 'Memoria ficta.\n$Per Dominum'),
+  text('Sancti/12-04', 'Oratio', 'Collecta ficta.\n$Qui vivis'),
   rank('Tempora/Adv2-0', 'Dominica II Adventus;;Duplex I classis;;6.5'),
   rank('Tempora/Adv2-1', 'Feria secunda;;Feria major;;2.1'),
   rank('Sancti/12-04', 'S. Ficti;;Duplex;;3'),
@@ -84,7 +83,17 @@ const TEXTS = [
     ['Laudes', 'Benedictus'],
     ['Vespera', 'Magnificat'],
   ].map(([hour = '', canticle]) =>
-    template(hour, '#Capitulum Hymnus Versus', '', `#Canticum: ${canticle}`, '', '#Preces Feriales', ''),
+    template(
+      hour,
+      '#Capitulum Hymnus Versus',
+      '',
+      `#Canticum: ${canticle}`,
+      '',
+      '#Preces Feriales',
+      '',
+      '#Oratio',
+      '',
+    ),
   ),
   template('Prima', '#Incipit', 'V. Initium fictum.'),
   template('Minor', '#Incipit', 'V. Initium fictum.', '', '#Capitulum Responsorium Versus', ''),
@@ -235,6 +244,34 @@ describe('createEngineHoursSide', () => {
       martyrology: expect.stringContaining('<absence : Martyrologium/07-09') as string,
       shortLesson: expect.stringContaining('<absence : ') as string,
     });
+  });
+
+  it('lot L11 : oraison et mémoires que le moteur choisit ; une liste vide sans mémoire ; les heures entières', () => {
+    const read = (date: string, hour: HourId) => SIDE.computeHour(date, hour, DIVINUM_OFFICIUM);
+    for (const [hour, antiphon] of [
+      ['lauds', 'Antiphona Laudum.'],
+      ['vespers', 'Antiphona Vesperarum.'],
+    ] as const) {
+      const values = read('2026-12-04', hour);
+      expect(values.collect, hour).toContain('Collecta ficta.');
+      expect(values.commemorationTexts, hour).toEqual([expect.stringContaining(`Ant. ${antiphon}\n`)]);
+      expect(values.commonConclusion, hour).toBe('$Per Dominum\n');
+      // Ce que la section « Oratio » du gabarit réunit : l'oraison, la mémoire, la conclusion.
+      const script = values.script as readonly string[];
+      expect(
+        script.find((section) => section.startsWith('#Oratio')),
+        hour,
+      ).toMatch(/Collecta ficta\.\n[\s\S]*Memoria ficta\.\n[\s\S]*\$Per Dominum\n$/u);
+      expect(values.text, hour).toContain('Collectaficta.');
+    }
+    expect(read('2026-07-08', 'lauds')).toMatchObject({
+      commemorationTexts: [],
+      commonConclusion: null,
+      litany: null,
+    });
+    expect(read('2026-12-04', 'terce').collect).toContain('Collecta ficta.');
+    // Prime : l'oraison du gabarit n'est demandée à aucun fournisseur.
+    expect(read('2026-12-04', 'prime').collect).toBeNull();
   });
 
   it('décisions d’un jour : celles de Laudes ; d’une heure : celles que les heures seules y consultent', () => {

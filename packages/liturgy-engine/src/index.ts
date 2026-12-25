@@ -410,6 +410,7 @@ export type {
   ProvidedSectionTitle,
 } from './office/hour-provider.ts';
 export { HOUR_PROVIDERS, mergeHourProviders } from './office/hour-parts.ts';
+export { isLitanySaid } from './office/litany-days.ts';
 // Laudes et Vêpres (lot L10) : textes de chaque partie, sauf l'oraison et les mémoires (lot L11).
 export type { MajorHour, MajorHourContext } from './office/lauds-vespers/major-hour-context.ts';
 export { selectMajorHourPsalmody } from './office/lauds-vespers/major-hour-psalmody.ts';

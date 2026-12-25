@@ -7,10 +7,13 @@
  * - Lot L6 : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`, à toute heure.
  * - Lot L7 : `color`, `week` et `monthWeek`, à toute heure ; `scripture`, à Matines ; `concurrent`, à Vêpres et à
  *   Complies ; `commemorations`, à Laudes et à Vêpres.
- * - Lot L8 : `versicleInPlaceOfChapter` de Prime aux petites heures ; `script` et `text` des heures assemblées en entier.
+ * - Lot L8 : `versicleInPlaceOfChapter` de Prime aux petites heures ; `script` et `text` des heures assemblées en entier,
+ *   de Laudes à Complies.
  * - Lot L9 : hymne et psaumes de Prime ; hymne, psaumes, capitule et répons de Tierce, Sexte, None et Complies ;
  *   cantique, leçon brève et antienne de la Sainte Vierge à Complies.
  * - Lot L10 : à Laudes et à Vêpres, psaumes, capitule ou verset à sa place, hymne, verset, cantique et preces.
+ * - Lot L11 : `collect` de Laudes à Vêpres ; `commemorationTexts` et `commonConclusion` à Laudes et à Vêpres ; `litany` à
+ *   Laudes.
  * - Lot L14 : capitule, répons bref, martyrologe et leçon brève de Prime.
  *
  * L'office de chaque heure est celui que le moteur choisit : rien n'est pris dans l'oracle.
@@ -40,6 +43,7 @@ import { readHourScriptValue, readVersicleInPlaceOfChapter } from './hours-scrip
 import { readLaudsVespersContent } from './lauds-vespers-reading.ts';
 import { readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
 import { normalizeFileName, normalizeLiturgyText } from './normalize-liturgy.ts';
+import { readOrationContent, type OrationContent } from './orations-reading.ts';
 import type { AppliedDecisionTrace, VigiliaSettings } from './vigilia-side.ts';
 
 /** Ouvre l'heure ; un contexte neuf à chaque appel, car il sert à une seule composition. */
@@ -92,6 +96,19 @@ function readMinorHour(hour: PsalterHour, parts: readonly MinorHourPart[]): Text
   };
 }
 
+/** Lot L11 : l'oraison, les mémoires, leur conclusion et les litanies, après ce que l'assemblage a décidé de l'heure. */
+function readOrations(keys: readonly (keyof OrationContent)[]): TextReader {
+  const normalize = (value: OrationContent[keyof OrationContent]) =>
+    value === null || typeof value === 'string'
+      ? normalizeHourText(value)
+      : value.map((text) => normalizeHourText(text) ?? '');
+  return (open) => {
+    const { isWholeHour, progress } = buildHourScript(open());
+    const content = readOrationContent(open(), { isSpecial: isWholeHour, hasPreces: progress.hasPreces });
+    return Object.fromEntries(keys.map((key) => [key, normalize(content[key])]));
+  };
+}
+
 /** Lot L10 : Laudes ou Vêpres, sauf l'oraison et ses mémoires (lot L11). */
 const readLaudsVespers: TextReader = (open) => {
   const { preces, ...content } = readLaudsVespersContent(open());
@@ -113,15 +130,17 @@ const readWholeHour: TextReader = (open) => {
 const LITTLE_HOUR_PARTS = ['hymn', 'psalmody', 'chapter', 'shortResponsory'] as const;
 const PRIME_PARTS = [...LITTLE_HOUR_PARTS, 'martyrology', 'shortLesson'] as const;
 const COMPLINE_PARTS = [...LITTLE_HOUR_PARTS, 'canticle', 'shortLesson', 'finalAntiphon'] as const;
+const VESPERS_ORATIONS = ['collect', 'commemorationTexts', 'commonConclusion'] as const;
+const readCollect = readOrations(['collect']);
 
 /** Lectures des textes, heure par heure. Une heure absente n'a encore aucun texte à comparer. */
 const TEXT_READERS: Readonly<Partial<Record<HourId, readonly TextReader[]>>> = {
-  lauds: [readLaudsVespers],
-  prime: [readMinorHour('prime', PRIME_PARTS), readReplacedChapter],
-  terce: [readMinorHour('terce', LITTLE_HOUR_PARTS), readReplacedChapter],
-  sext: [readMinorHour('sext', LITTLE_HOUR_PARTS), readReplacedChapter],
-  none: [readMinorHour('none', LITTLE_HOUR_PARTS), readReplacedChapter],
-  vespers: [readLaudsVespers],
+  lauds: [readLaudsVespers, readOrations([...VESPERS_ORATIONS, 'litany']), readWholeHour],
+  prime: [readMinorHour('prime', PRIME_PARTS), readReplacedChapter, readCollect, readWholeHour],
+  terce: [readMinorHour('terce', LITTLE_HOUR_PARTS), readReplacedChapter, readCollect, readWholeHour],
+  sext: [readMinorHour('sext', LITTLE_HOUR_PARTS), readReplacedChapter, readCollect, readWholeHour],
+  none: [readMinorHour('none', LITTLE_HOUR_PARTS), readReplacedChapter, readCollect, readWholeHour],
+  vespers: [readLaudsVespers, readOrations(VESPERS_ORATIONS), readWholeHour],
   compline: [readMinorHour('compline', COMPLINE_PARTS), readWholeHour],
 };
 

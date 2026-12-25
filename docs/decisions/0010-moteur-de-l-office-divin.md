@@ -483,7 +483,8 @@ Pour le répartiteur (L8) :
   donne à part (`prelude`, `litany`, `ownConclusion`) et compte toute ligne qu'aucune clé ne lit.
 
 Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues. `script` et
-`text` actives à Complies (réunion de L6, L8 et L9), inactives ailleurs ; `preces` active à Laudes, à Vêpres.
+`text` actives à Laudes, à Prime, à Tierce, à Sexte, à None, à Vêpres, à Complies (réunion des lots L6 à L11 et L14),
+inactives à Matines ; `preces` active à Laudes, à Vêpres.
 
 Deux points d'affichage nés des gabarits, au propriétaire : fin de Matines (section 10, point 10 ; la règle est claire,
 n. 179a, 246 et rubrique de DO) ; examen ou « Pater » à Complies (section 10, point 17).

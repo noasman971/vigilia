@@ -1,14 +1,13 @@
 // Prime face à Divinum Officium (DO) (npm run test:oracle ; phase 5, lot L14) : capitule, répons bref et son verset, leçon
-// brève, martyrologe ; puis l'heure entière, telle que DO l'affiche. L'office est pris dans la sortie de DO.
-//
-// L'oraison du triduum est au lot L11 : tant que la table du moteur ne l'a pas, elle vient de l'oracle.
+// brève, martyrologe ; puis l'heure entière, telle que DO l'affiche. L'office est pris dans la sortie de DO ; pour l'heure
+// entière, le moteur le choisit.
 // Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
-import { composeHour, HOUR_PROVIDERS, listRecordedSteps } from '@vigilia/liturgy-engine';
+import { composeHour, listRecordedSteps } from '@vigilia/liturgy-engine';
 import {
   convertDayOfYearToDate,
   countDaysInYear,
@@ -18,11 +17,10 @@ import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { createOracleHourContext, type OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import { readMinorHourContent } from '../src/liturgy/minor-hours-reading.ts';
-import { compareHourScript, compareHourText } from '../src/liturgy/whole-hours.ts';
+import { compareHourScript, compareHourText, createHourOpener } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle } from './support/hours-process.ts';
 import { readMoonTexts } from './support/martyrology-moon.ts';
 import { compareMinorHour, type MinorHourComparison } from './support/minor-hours-comparison.ts';
-import { createOracleProviders } from './support/oracle-providers.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();
@@ -214,18 +212,16 @@ describe('martyrologe', () => {
 
 describe('Prime entière', () => {
   test('mêmes sections, mêmes lignes, même texte affiché', () => {
+    const open = createHourOpener(base, 'engine');
     const failures: string[] = [];
     let sectionCount = 0;
     for (const [date, hour] of hours) {
-      // La partie du moteur l'emporte dès qu'elle existe.
-      const oration = createOracleProviders(hour).prime!.Oratio!;
-      const providers = { ...HOUR_PROVIDERS, prime: { Oratio: oration, ...HOUR_PROVIDERS.prime } };
-      const { labels, sections } = compareHourScript(hour, createOracleHourContext(hour, base), providers);
+      const { labels, sections } = compareHourScript(hour, open(hour));
       expect(labels.engine, date).toEqual(labels.reference);
       sectionCount += sections.filter(({ status }) => status !== 'bothEmpty').length;
       const failed = sections.filter(({ status }) => status === 'different' || status === 'not-assembled');
       failures.push(...failed.map(({ label }) => `${date} ${label}`));
-      const text = compareHourText(hour, createOracleHourContext(hour, base), providers);
+      const text = compareHourText(hour, open(hour));
       if (text.engine !== text.reference || text.engine === '') failures.push(`${date} texte affiché`);
     }
     expect(failures).toEqual([]);

@@ -1,8 +1,8 @@
 /**
  * Heures entières du moteur face à l'oracle des heures (phase 5, lots L8 et L9) : ordre et étiquettes, lignes d'avant
- * l'affichage (clé `script`), puis tout ce que Divinum Officium (DO) affiche. L'office est celui que choisit le moteur :
- * rien n'est pris dans l'oracle. Il peut aussi venir de l'oracle (`hours-oracle-office.ts`) : seule la composition est
- * alors jugée, ce qui dit de quel côté chercher une différence.
+ * l'affichage (clé `script`), puis tout ce que Divinum Officium (DO) affiche. L'office et ses mémoires sont ceux que
+ * choisit le moteur : rien n'est pris dans l'oracle. L'office peut aussi venir de l'oracle (`hours-oracle-office.ts`) :
+ * seule la composition est alors jugée, ce qui dit de quel côté chercher une différence.
  *
  * Une partie que personne n'a encore écrite est « pas assemblée », comptée comme telle, jamais comme égale.
  */
@@ -28,7 +28,15 @@ import type { HoursOracle } from './hours-outputs.ts';
 import { formatHourSection } from './hours-script.ts';
 
 /** Heures dont chaque partie est écrite. Un lot qui finit une heure l'ajoute ici. */
-export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Tertia', 'Sexta', 'Nona', 'Completorium'];
+export const ASSEMBLED_HOURS: readonly OracleHourName[] = [
+  'Laudes',
+  'Prima',
+  'Tertia',
+  'Sexta',
+  'Nona',
+  'Vespera',
+  'Completorium',
+];
 
 /** Ouvre une heure de l'oracle dans le moteur, un contexte neuf à chaque appel : son carnet sert à une composition. */
 export type HourOpener = (oracle: OracleHour) => HourContext;

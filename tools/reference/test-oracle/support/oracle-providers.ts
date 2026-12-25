@@ -4,7 +4,6 @@
 import {
   createOmittedPart,
   createPart,
-  HOUR_PROVIDERS,
   HOUR_SECTION_TITLES,
   listSectionPartKeys,
   type HourProviders,
@@ -34,15 +33,4 @@ export function createOracleProviders(oracle: OracleHour): HourProviders {
   };
   const titles: readonly ProvidedSectionTitle[] = [...HOUR_SECTION_TITLES, 'Litaniæ'];
   return { [describeHourId(oracle.hour)]: Object.fromEntries(titles.map((title) => [title, provide])) };
-}
-
-/**
- * Fournisseurs du moteur, avec les preces de l'oracle tant que leur lot (L10) n'est pas là : l'oraison qui les suit ne redit
- * pas « Dómine, exáudi ». Sans objet une fois `Preces Feriales` dans la table du moteur, qui passe alors la première.
- * @param oracle Heure de l'oracle.
- */
-export function createEngineProvidersWithPreces(oracle: OracleHour): HourProviders {
-  const hour = describeHourId(oracle.hour);
-  const preces = createOracleProviders(oracle)[hour]?.['Preces Feriales'];
-  return { ...HOUR_PROVIDERS, [hour]: { 'Preces Feriales': preces, ...HOUR_PROVIDERS[hour] } };
 }
