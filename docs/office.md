@@ -554,8 +554,9 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   `npm run liturgie:heures` (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc
   sans preuve : l'hymne omise de l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la
   leçon brève, toujours ; le répons bref, au temps pascal ; les heures écrites en entier.
-- Tierce, Sexte et None entières aussi, si leur oraison est prise dans l'oracle (lot L11) : 11 323 jours sur 11 323 pour
-  chacune, dont 31 heures écrites en entier (2 novembre) ; relevé d'un script jetable, sans commande du dépôt.
+- Tierce, Sexte et None entières aussi, avec l'oraison du lot L11 : 11 323 jours sur 11 323 pour chacune, dont 31 heures
+  écrites en entier (2 novembre) ; même commande. Vides des deux côtés : début et conclusion du triduum (93 jours), hymne
+  du Jeudi saint au samedi de Pâques (310).
 - Mesures refaites le 25 décembre 2026 après la réunion des lots L8 et L9 corrigés, sous la politique de fidélité, l'office
   pris dans l'oracle : à refaire avec l'office calculé par le moteur (lots L6 et L7).
 
@@ -607,12 +608,19 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - À la fin de chaque heure (n. 246). Celle de Laudes sert aux autres heures, sauf Prime et Complies, toujours les
   mêmes (n. 248) ; exceptions : 2 novembre ; Prime du triduum ; Vêpres des féries de Carême et de la Passion, oraison
   propre.
-- Recherche : oraison du dimanche qui précède (règle `Oratio Dominica`) ; après l'Épiphanie, celle du dimanche dans
-  l'octave (`Infra octavam Epiphaniæ Domini`) ; `[OratioW]` des féries qui suivent la Pentecôte ; `[Oratio]`, puis
-  `[Oratio <côté>]` ; le commun ; le dimanche.
+- Recherche, dans l'ordre de DO : l'office, ou le dimanche que nomme sa règle (`Oratio Dominica` ; après l'Épiphanie,
+  `Infra octavam Epiphaniæ Domini` dans la semaine `Epi1`), dont `[Oratio Matutinum]` à Matines, `[OratioW]` des féries
+  qui suivent la Trinité, `[Oratio <côté>]` avant `[Oratio]` ; puis le commun (son côté, l'autre, `[Oratio]`) ; puis les
+  autres côtés de l'office ; puis, pour une férie, le dimanche qui précède (n. 171). Le côté est celui de l'office à
+  Vêpres, 2 à toute autre heure, Complies comprise.
+- « N. » devient le nom du saint si le fichier de l'office a une section `[Name]` ; sinon « N. » reste, comme chez DO.
 - « Dómine, exáudi » pour qui dit seul l'office, au lieu de « Dóminus vobíscum » (n. 247) : réglage, défaut
-  « Dómine, exáudi » (ADR 0010, section 10).
-- Triduum (règle `Limit … Oratio`) : sans salut ni conclusion chantée.
+  « Dómine, exáudi » (ADR 0010, section 10). Après les preces, qui viennent de le dire, DO écrit son avis à la place ;
+  un prêtre salue toujours (`or` l. 192-205).
+- Triduum et défunts (règle `Limit … Oratio`) : l'office écrit l'oraison avec ce qui l'entoure, sans salut ni « Orémus »
+  ajoutés ; à Prime et à Complies aussi.
+- Non portés, sans aucun texte de la base : les oraisons des papes (`OPapa`, `CPapa`), `[Oratio Vigilia]`, les mémoires
+  « precedenti » et « sequenti ».
 
 ### 8.2 Mémoires (`or` l. 250-829 ; CR n. 250-259)
 
@@ -621,26 +629,60 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Sources : texte écrit dans l'office (`or` l. 269-338) ; office concurrent, en tête (l. 353-395) ; autres offices,
   clé `10000 − 1000 × rang + position`, comparée **en chaîne**. Une seule mémoire si le rang vaut 5 ou plus, ou 4 pour
   une férie (l. 591-601).
-- Texte d'une mémoire (`or` l. 651-829) : antienne et verset du côté demandé, puis de l'autre, puis du commun, puis du
-  psautier. Antiennes « O » du 17 au 23 décembre. Sous `Tempora/Epi1-0a` et `Sancti/01-12t`, le verset vient d'une
-  autre section du commun (`or` l. 800-803).
-- DO écrit « versus missing » si aucun verset n'est trouvé (l. 810) : le moteur rend une **absence**.
-- Une même antienne ne se redit pas dans une heure ; un texte du même commun change de place (n. 253-258). DO n'a pas
-  cette règle. Aucun cas vu en 2026 : à mesurer au lot L11.
+- Texte d'une mémoire (`or` l. 651-829) : titre ; antienne et verset du côté demandé, puis de l'autre, puis du commun,
+  puis du commun de ce commun ; le verset, enfin, du psautier ; oraison (`[Oratio]`, le dimanche si la règle de l'office
+  commémoré le dit, ses côtés, ses communs). Sans l'astérisque de l'intonation.
+- Antiennes du temps, à la place de celle de l'office : « O » d'une férie de l'Avent, à Vêpres du 17 au 23 décembre ; les
+  21 et 23 décembre à Laudes, leur antienne propre (`or` l. 781-795). Un dimanche d'après l'Épiphanie sans antienne de ce
+  côté (premières Vêpres) prend celle de la férie (l. 766-774).
+- Mémoire écrite dans un office (`[Commemoratio 2]` ; `or` l. 269-338, 508-577) : ses renvois sont développés
+  (`getrefs`), puis le texte est coupé à chaque titre « ! ». En 2020-2050, une seule : les Sept Douleurs, à Laudes du
+  vendredi de la Passion (`Tempora/Quad5-5Feria`, 29 jours).
+- Vigile (`or` l. 833-889 ; n. 252) : antienne et verset du psautier, oraison propre. Aucun cas en 2020-2050 ; égale à DO
+  sur les quatre vigiles que cette fonction garde en 1960, appelée seule.
+- DO tait une mémoire sans oraison, et écrit « versus missing » si aucun verset n'est trouvé (l. 750, 810) : le moteur
+  rend une **absence**. Aucun cas en 2020-2050.
+- Une même antienne ne se redit pas dans une heure ; un texte du même commun change de place ; une même oraison aussi
+  (n. 253-258). DO n'a pas cette règle, et le moteur non plus. **Aucun cas en 2020-2050** [exécuté] : dans les 4 062 heures
+  à mémoire, ni antienne, ni verset, ni oraison dits deux fois.
+- Non portés, jamais atteints en 1960 : versets de l'octave de l'Épiphanie (`Tempora/Epi1-0a`, `Sancti/01-12t` gagnants ;
+  l. 765, 800-803), du samedi de la Vierge (l. 703, 720), « Comex= » (l. 698), papes (l. 741-749).
 - S. Pierre et S. Paul : l'autre apôtre est joint à l'oraison sous une seule conclusion, sans antienne ni verset
-  (n. 110a ; règle `Sub unica conc`, `or` l. 220-227). Quand une autre mémoire suit, chaque texte garde la
-  sienne : le 22 février 2027, « Per Dóminum » se dit deux fois [exécuté].
+  (n. 110a ; règle `Sub unica conc`, `or` l. 220-227). Aux autres heures, la première oraison seule. Quand une autre
+  mémoire suit, chaque texte garde la sienne (n. 249) : « Per Dóminum » se dit deux fois à Laudes de neuf 22 février de
+  2020-2050 (2027), et à Vêpres de dix [exécuté].
+- n. 110c, la mémoire de l'un appelle aussitôt celle de l'autre : aucun cas en 2020-2050 [exécuté], non codé.
 
 ### 8.3 Conclusions et litanies
 
+- Mémoires : chacune perd sa conclusion, et celle de la dernière se dit une seule fois, à la fin (n. 249 ; `or`
+  l. 603-625, 628-649). L'oraison du jour garde la sienne.
 - Début et fin des heures (n. 178, 179) : Matines « Dómine, lábia mea » ; Laudes, petites heures et Vêpres « Deus, in
   adjutórium » ; Complies « Jube, domne » ; fin « Fidélium ánimæ », sauf Prime et Complies, qui ont une bénédiction.
   Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : 2.1.
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
   (n. 80, 84 ; `sp` l. 343-377). Elles remplacent l'antienne finale, et la conclusion est plus courte : « Dómine,
-  exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 366),
+  exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 370),
   qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire. Rogations : question
-  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8).
+  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8). Texte : `[Litania]` de
+  `Psalterium/Special/Preces`, en trois paragraphes, sans son titre « #Litaniæ », que l'assemblage écrit déjà.
+
+### 8.4 Code et preuve (lot L11)
+
+- Code : `src/office/orations/` ; table `ORATION_PROVIDERS` (`Oratio` de toute heure, `Litaniæ` à Laudes). Règles
+  `oration.…` (`rule-catalogue-office-orations.ts`).
+- La **liste** des mémoires et leur ordre sont lus dans `HourOffice.commemorations` : ce lot n'en choisit et n'en ôte
+  aucune. Laudes : `computeLaudesCommemorations` (lot P11). Vêpres : lot L7.
+- Preuve, 25 décembre 2026, politique de fidélité, chaque jour de 2020-2050, office et liste des mémoires pris dans
+  l'oracle : **0 écart** sur 67 938 oraisons, 4 196 mémoires (Laudes 3 554, Vêpres 642), 4 062 conclusions et
+  33 litanies [exécuté ; script jetable, lecture par `orations-reading.ts`]. 248 mémoires égales aux lignes vides près :
+  verset du temps pascal (DO laisse une ligne vide entre « V. » et « R. ») et mémoire des Sept Douleurs.
+- Vides des deux côtés, donc sans preuve : l'oraison de Prime (11 230 jours) et de Complies (toujours), qui est dans le
+  gabarit ou l'heure écrite en entier ; Tierce, Sexte et None du 2 novembre (31 jours).
+- Liste de Laudes : fichier, sorte et clé de `computeLaudesCommemorations` égaux à la liste prise dans l'oracle, 11 323
+  jours, dont 3 420 avec mémoire [exécuté ; script jetable].
+- Jours à part, avec Perl : `npm run test:oracle` (`office-orations.test.ts`). Sans base : `test/office/orations/` du moteur
+  et `test/liturgy/orations-reading.test.ts` de `tools/reference`.
 
 ## 9. Prime, Complies, antienne finale
 

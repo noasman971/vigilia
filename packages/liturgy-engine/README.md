@@ -144,8 +144,13 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
-L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
-(`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
+Porté pour l'office (phase 5, lot L11 ; règles dans `docs/office.md`, section 8) : l'**oraison** de toute heure, le texte des
+**mémoires** de Laudes et de Vêpres, leur conclusion unique et les **litanies**, dans `src/office/orations/`. La liste des
+mémoires est lue dans `HourOffice.commemorations` ; ce dossier n'en choisit aucune. Un texte que la base n'a pas est une
+absence. Tests sans base : `test/office/orations/`, par la table des fournisseurs.
+
+L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Tierce, Sexte, None et Complies se composent en
+entier (`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
 
 Code de Vigilia, rien de porté :
 

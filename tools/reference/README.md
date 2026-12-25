@@ -498,11 +498,13 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 `office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes, heures écrites en entier et exemple du contrat des
 fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de l'oracle, par
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
-dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048) et
-`office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces quatre derniers exigent aussi
-la base publique. `minor-hour-rule-citations.test.ts` (lot L9 : lignes de Perl que citent leurs règles) n'exige que la
-copie. Les dates limites gardent les réponses de Divinum Officium, dont ses défauts probables (2 mai 2021) : ce n'est pas
-une validation des rubriques.
+dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
+`office-orations.test.ts` (lot L11 : oraison, mémoires, conclusion et litanies, jours à part ; mémoire d'une vigile face à
+`vigilia_commemoratio` appelée seule ; la liste des mémoires vient de l'oracle, par `hours-oracle-commemorations.ts`) et
+`office-whole-hours.test.ts` (heures entières, 34 jours : section « Heures entières ») ; ces cinq derniers exigent aussi la
+base publique. `minor-hour-rule-citations.test.ts` (lot L9) et `oration-rule-citations.test.ts` (lot L11), lignes de Perl
+que citent leurs règles, n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses
+défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
@@ -975,8 +977,8 @@ chaque section avant l'affichage, puis tout le texte affiché, mise en page ôt�
 npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
 ```
 
-- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Complies seules au 25 décembre 2026. Un lot qui finit une
-  heure l'y ajoute.
+- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`) : Tierce, Sexte, None et Complies au 25 décembre 2026. Un
+  lot qui finit une heure l'y ajoute.
 - **Office** : pris dans l'oracle (`hours-oracle-office.ts`). La commande juge la composition, pas le choix de l'office, que
   jugent les clés de `liturgie:comparer -- --hours` (lots L6 et L7). Politique : `divinum-officium`.
 - **Sans preuve** : une section vide des deux côtés se compte à part ; une heure sans aucun texte est une différence ; une
@@ -987,8 +989,10 @@ npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--
 - **Rapport** `whole-hours.json` : nombres, et 200 différences au plus **avec leurs textes** ; jamais versionné ni publié. La
   console n'écrit que des nombres, des dates et des noms de sections.
 
-Mesure du 25 décembre 2026 (Windows, 2020-2050) : code 0, 11 323 Complies égales sur 11 323, dont 120 écrites en entier par
-l'office ; aucune partie pas assemblée. L'hymne est vide des deux côtés 186 jours (octave de Pâques). Aux lignes vides
+Mesure du 25 décembre 2026 (Windows, 2020-2050, 5 min 35 s) : code 0. Tierce, Sexte et None : 11 323 égales sur 11 323
+chacune, dont 31 écrites en entier par l'office ; début et conclusion vides des deux côtés 93 jours (triduum), hymne 310.
+Complies : 11 323 égales sur 11 323, dont 120 écrites en entier par l'office ; aucune partie pas assemblée. L'hymne est
+vide des deux côtés 186 jours (octave de Pâques). Aux lignes vides
 près : leçon brève (11 203), répons bref (1 519, temps pascal), heures écrites en entier (120). Hors de la CI, comme
 l'oracle des heures. Échantillon de 34 jours : `npm run test:oracle` (`office-whole-hours.test.ts`). Sans la base ni Perl :
 `test/liturgy/whole-hours.test.ts`.
