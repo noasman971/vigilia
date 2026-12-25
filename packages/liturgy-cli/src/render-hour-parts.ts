@@ -1,7 +1,8 @@
 /**
  * Rendu des parties d'une heure (`liturgy-cli hour` ; ADR 0010, lot L17) : pour chacune, son titre, ses sources, ses
- * textes. Les textes sont ceux que le moteur rend, jamais réécrits. Une ligne qui n'est pas un texte (psaume annoncé,
- * omission, texte absent, partie pas encore composée) commence par « > », comme aucune ligne de la base.
+ * textes. Les textes sont ceux que le moteur rend, jamais réécrits. Viennent de l'outil la ligne « [clé] titre », la ligne
+ * « Sources : … », et toute ligne qui commence par « > », comme aucune ligne de la base : psaume annoncé, omission, texte
+ * absent, partie pas encore composée.
  */
 import type {
   HourBlock,

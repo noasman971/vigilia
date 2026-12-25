@@ -82,9 +82,15 @@ Heure de l'office (`hour`) :
   sorte de manque : parties que le moteur ne compose pas encore, mémoires qu'il n'a pas calculées, textes absents de la
   base. Et à sa place : « PAS ENCORE COMPOSÉE » sous la partie, « ABSENT DE LA BASE » là où le texte devait venir. Le code
   de sortie reste 0 : le calcul a réussi. Pour un script : `isComplete` avec `--json`.
-- Une ligne qui commence par « > » vient de l'outil, jamais de la base : psaume annoncé, omission et sa raison, titre d'un
-  paragraphe, manque. Tout le reste d'une partie est le texte du moteur, tel quel.
+- Dans une partie, la ligne « [clé] titre », la ligne « Sources : … » et les lignes qui commencent par « > » (psaume annoncé,
+  omission et sa raison, titre d'un paragraphe, manque) viennent de l'outil. Tout le reste est le texte du moteur, tel quel.
 - Aux premières Vêpres, « Jour de l'office » est le lendemain. Le côté (1, 2, 3) est celui du moteur, avec son sens.
+- « Office concurrent … en mémoire à Vêpres » n'est dit que par des Vêpres dont les mémoires sont calculées. Ailleurs, la
+  ligne dit « mémoire retenue par la concurrence », et renvoie aux Vêpres : elles peuvent encore la perdre (24 juin 2038).
+  Avec `--json`, `concurrent.isCommemoratedAtVespers` est la valeur brute du moteur : jusqu'au lot L7, la mémoire retenue.
+- Le soir, d'août au samedi avant l'Avent, « semaine du mois » est celle de l'office dit. Jusqu'au lot L7, elle diffère de
+  celle de Divinum Officium 322 soirs de 2020-2050, et la commande ne le signale pas, même sous « heure entière »
+  (`docs/office.md`, 14.1).
 
 Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »
 
@@ -217,8 +223,9 @@ npm run test:contenu -w @vigilia/liturgy-cli
   10 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
   décision née de la composition (`command-line.test.ts`, lot P16, complété à la relecture de la fusion
   de P15 et P16) ;
-- `hour` : Complies de dix soirs, les textes de `composeHour`, dans l'ordre, chacun dans sa partie ; les huit heures des
-  mêmes jours, et ce qui leur manque, lu dans l'heure rendue ; `--json` relu ; `--priest` ; `--rubric` qui change les
+- `hour` : Complies de onze soirs, les textes de `composeHour`, dans l'ordre, chacun dans sa partie ; les huit heures des
+  mêmes jours, et ce qui leur manque, lu dans l'heure rendue ; office concurrent annoncé « en mémoire » seulement si les
+  Vêpres disent cette mémoire, jamais le 24 juin 2038 ; `--json` relu ; `--priest` ; `--rubric` qui change les
   Complies de l'octave de Pâques ; les 2 920 heures de 2026 avec `--explain --structure`, sans paramètre de phrase laissé tel
   quel ni partie vide (`hour-command.test.ts`, phase 5, lot L17) ;
 - textes de l'office : chaque renvoi gardé d'un fichier du calendrier général se résout, à quatre heures et aux sept

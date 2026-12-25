@@ -1160,6 +1160,15 @@ décisions encore ouvertes. **Elle ne sait pas quelles heures sont entières : e
 (`HourPart.isAssembled`), des mémoires pas encore calculées (`HourOffice.commemorations` nul) ou un texte absent de la base
 donnent « HEURE INCOMPLÈTE » en tête, et une ligne à leur place. Options et preuves : `packages/liturgy-cli/README.md`.
 
+Deux valeurs du soir ne sont pas encore celles de DO, jusqu'au lot L7, même quand l'heure est entière (Complies) :
+
+- **mémoire de l'office concurrent** : `isCommemoratedAtVespers` ne dit encore que la mémoire retenue par la concurrence. Des
+  224 soirs de 2020-2050 qui en ont une, DO la perd le 24 juin 2038 (3.5). La commande écrit donc « mémoire retenue par la
+  concurrence » ; seules des Vêpres dont les mémoires sont calculées écrivent « en mémoire à Vêpres » ;
+- **semaine du mois** : le soir, d'août au samedi avant l'Avent, c'est celle de l'office dit. Elle diffère de DO 322 soirs de
+  2020-2050 (le 15 août 2026 : `082-6`, DO `083-0`). La commande la montre sans le signaler. Laquelle est juste n'est pas
+  tranché : question au propriétaire, avec le lot L7.
+
 Relevé le 25 décembre 2026 sur les 2 920 heures de 2026, réglages par défaut. Aucun texte absent de la base. Ce qui manque
 encore :
 
