@@ -16,6 +16,8 @@ export const TEST_PRIME_TEXTS: readonly TestHeader[] = officeSections('Psalteriu
   Feria: '!Fict 8:19\nv. Numquam.',
   Responsory: 'R.br. Ficta, * Pars.\nR. Ficta, * Pars.\nV. Ordinarius.\nR. Pars.\n&Gloria\nR. Ficta, * Pars.',
   Versum: 'V. Unus.\nR. Alter.',
+  // Aucun fichier de DO n'a ce nom : hors des temps, « Qui sedes ».
+  'Responsory Per Annum': 'Numquam.',
   ...Object.fromEntries(
     ['Adv', 'Nat', 'Epi', 'Pasch', 'Asc', 'Pent', 'Corp', 'Heart'].map((name) => [
       `Responsory ${name}`,

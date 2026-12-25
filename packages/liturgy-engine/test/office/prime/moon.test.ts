@@ -56,6 +56,15 @@ describe('lettre de l’année', () => {
   });
 });
 
+describe('« F » noir', () => {
+  test('épacte 25 et nombre d’or 12 ou plus ; « F » jusqu’à 11', () => {
+    // Nombre d'or 17 et 6 dans les tables imprimées ; 12, de 3100 à 3199.
+    const read = (from: number, golden: number) =>
+      computeMartyrologyLetter(listYears(from, from + 18).find((year) => goldenNumber(year) === golden)!);
+    expect([read(1900, 17), read(1700, 6), read(3100, 12)]).toEqual(['R', 'F', 'R']);
+  });
+});
+
 describe('table des jours', () => {
   /** Une année commune qui a cette lettre ; pas de nombre d'or 1, dont janvier est à part. */
   const findYear = (letter: string) =>

@@ -209,8 +209,8 @@ describe('Prime entière', () => {
 });
 
 describe('lune du martyrologe', () => {
-  /** De la première année entière du calendrier grégorien jusqu'après la dernière table imprimée (2299). */
-  const [FROM, TO] = [1583, 2499];
+  /** Années que le moteur accepte ; DO a les lettres imprimées jusqu'en 2299, et les calcule ensuite. */
+  const [FROM, TO] = [1583, 4099];
 
   test(`chaque jour de ${FROM} à ${TO}, comme DO`, () => {
     const reference = readMoonDays(FROM, TO);
@@ -231,6 +231,6 @@ describe('lune du martyrologe', () => {
       }
     }
     expect(differences).toEqual([]);
-    expect(dayCount).toBe(334_928);
+    expect(dayCount).toBe(919_316);
   });
 });

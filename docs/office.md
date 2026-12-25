@@ -770,7 +770,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
   dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
 - `npm run test:oracle` refait ces deux preuves sur 60 jours (`office-prime.test.ts`), et confronte la lune à celle du Perl
-  de DO **chaque jour de 1583 à 2499** (334 928 jours, 0 écart). Limite : c'est le même algorithme ; aucun martyrologe
+  de DO **chaque jour de 1583 à 4099** (919 316 jours, 0 écart). Limite : c'est le même algorithme ; aucun martyrologe
   imprimé n'a été ouvert.
 
 - **Complies** : hymne, capitule, répons bref, oraison et bénédiction de la leçon ne changent jamais (n. 186, 210,

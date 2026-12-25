@@ -29,12 +29,16 @@ const heading = (key: string, year: number, month: number, dayOfMonth: number) =
 describe('lune et année', () => {
   test('« Luna … Anno Dómini … » : le nom du jour de la lune, l’année du jour annoncé', () => {
     expect(describeMoon({ year: 2026, month: 1, day: 6 })).toBe('Luna décima séptima. Anno Dómini 2026');
-    // Un nom pour chaque jour de la lune, sans doublon.
-    const names = Array.from({ length: 31 }, (_, index) =>
-      describeMoon({ year: 2026, month: 1, day: index + 1 }),
-    );
+    // Lunaison de 30 jours, du 18 février au 19 mars 2026 : un nom pour chacun.
+    const names = Array.from({ length: 30 }, (_, index) => {
+      const date = index < 11 ? { month: 2, day: index + 18 } : { month: 3, day: index - 10 };
+      return /^Luna (.*)\. Anno/u.exec(describeMoon({ year: 2026, ...date }))![1];
+    });
+    expect([1, 2, 10, 17, 18, 19, 20, 28, 29, 30].map((moonDay) => names[moonDay - 1])).toEqual([
+      ...['prima', 'secúnda', 'décima', 'décima séptima', 'duodevicésima', 'undevicésima'],
+      ...['vicésima', 'vicésima octáva', 'vicésima nona', 'tricésima'],
+    ]);
     expect(new Set(names).size).toBe(30);
-    expect(names.join()).not.toContain('undefined');
   });
 });
 
@@ -121,6 +125,12 @@ describe('février d’une année bissextile', () => {
     expect(readLines({ date: '2027-02-22', headers: both })[1]).toBe('r. Semper.');
   });
 
+  test('un éloge que ses conditions vident vaut un éloge absent : ni annonce, ni ligne vide', () => {
+    const empty = [...day('02-23', 'Solus.\n(anno communi omittitur)\n'), ...CONCLUSION];
+    expect(readLines({ date: '2027-02-22', headers: empty })).toHaveLength(2);
+    expect(readLines({ date: '2028-02-22', headers: empty })).toHaveLength(3);
+  });
+
   test('règle notée, le 23 février bissextile seulement', () => {
     const listLeapRules = (date: string) => {
       const context = createTestPrime({ date, headers });
@@ -148,7 +158,7 @@ describe('annonces mobiles', () => {
       ...input,
       date,
       headers: [
-        ...['05-14', '10-24', '10-25', '10-26', '10-31', '11-01', '11-03', '12-25'].flatMap((key) =>
+        ...['05-14', '07-26', '10-24', '10-25', '10-26', '10-31', '11-01', '11-03', '12-25'].flatMap((key) =>
           day(key, 'Elogium.'),
         ),
         ...CONCLUSION,
@@ -176,8 +186,9 @@ describe('annonces mobiles', () => {
     const king = ['r. Rex fictus.', ['prime.martyrology-movable-announcement']];
     expect(announce('2026-10-24')).toEqual(king);
     expect(announce('2027-10-30')).toEqual(king);
-    // Un samedi 23 ou 31 octobre, un dimanche 25.
-    for (const date of ['2027-10-23', '2026-10-31', '2026-10-25']) expect(announce(date)).toEqual([null, []]);
+    // Un samedi 23 ou 31 octobre, un dimanche 25, un samedi 25 juillet.
+    for (const date of ['2027-10-23', '2026-10-31', '2026-10-25', '2026-07-25'])
+      expect(announce(date)).toEqual([null, []]);
   });
 
   test('aux défunts : leur annonce, avec les éloges du lendemain', () => {
