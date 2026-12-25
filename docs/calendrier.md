@@ -264,10 +264,10 @@ l'office **et à la messe** (clés `horas.title` et `missa.title` ; 276 jours ch
 (« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
 commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
 leçons de Matines. Les textes de la messe ne sont pas
-touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). Le point de décision (phase 5)
-couvre les leçons et les deux titres : le titre de la messe suit la même option que celui de
-l'office, et un écart de la passe des réglages est attribué à la décision. D'ici là, les deux titres
-suivent l'option `do`. Le propre du temps du bréviaire de référence peut porter une rubrique
+touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). La question couvre les leçons et les
+deux titres. Son point de décision est écrit depuis le lot L7 pour les heures de l'office (semaine du mois et titre de
+l'heure ; un écart des réglages lui est attribué). `computeLiturgicalDay` et la messe gardent l'option `do`, et les
+leçons aussi, jusqu'au lot qui les compose. Le propre du temps du bréviaire de référence peut porter une rubrique
 particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
 
 `officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
