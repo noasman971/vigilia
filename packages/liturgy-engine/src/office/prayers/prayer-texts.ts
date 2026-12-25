@@ -23,11 +23,8 @@ export type PrayerText = {
   readonly sources: readonly HourTextSource[];
 };
 
-/**
- * Appel qui ne se dit pas ce jour-là, et c'est voulu. `HourOmission`, avec ce qu'il faut pour le dire : l'appel
- * omis, et l'avis que DO affiche à sa place (« Gloria omittitur »), tel que la base l'écrit, ou `null`.
- */
-export type PrayerOmission = HourOmission & { readonly token: string; readonly notice: string | null };
+/** Appel qui ne se dit pas ce jour-là, et c'est voulu : une `HourOmission` dont l'appel est connu. */
+export type PrayerOmission = HourOmission & { readonly token: string };
 
 /** Morceau rendu pour un appel. */
 export type PrayerItem = HourTextPiece | PrayerOmission | HourAbsence;

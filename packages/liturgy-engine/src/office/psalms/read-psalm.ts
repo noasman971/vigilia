@@ -15,13 +15,7 @@ import type { PrayerContext } from '../prayers/prayer-context.ts';
 import { notePsalmodyRule } from '../prayers/prayer-rules.ts';
 import type { PrayerItem } from '../prayers/prayer-texts.ts';
 import { markAntiphonResumption } from './antiphon-resumption.ts';
-import {
-  cutPsalm,
-  describePsalmFile,
-  readPsalmFile,
-  restrictHeading,
-  type CanticleHeading,
-} from './psalm-lines.ts';
+import { cutPsalm, describePsalmFile, readPsalmFile, restrictHeading } from './psalm-lines.ts';
 
 /** Cantique des trois enfants (*Benedícite*) : jamais de Glória Patri (CR n. 201, à vérifier). */
 const BENEDICITE = 210;
@@ -30,16 +24,8 @@ const MAGNIFICAT = 232;
 /** Psaume de l'invitatoire, dit au IIIe nocturne de l'Épiphanie avec son antienne entre les versets. */
 const INVITATORY_PSALM = 94;
 
-/** Psaume lu, avec ce que `HourPsalmPiece` ne dit pas encore. */
-export type PsalmPiece = HourPsalmPiece & {
-  /** Titre et lieu d'un cantique (« Canticum Zachariæ », « Luc. 1:68-79 ») ; `null` pour un psaume. */
-  readonly heading: CanticleHeading | null;
-  /**
-   * Vrai si le psaume commence par les mots de son antienne : la marque est dans son texte, et DO la met aussi à
-   * la fin de l'antienne dite avant lui (`ANTIPHON_RESUMPTION_MARK`), pas à celle d'après.
-   */
-  readonly resumesAntiphon: boolean;
-};
+/** Psaume lu : `HourPsalmPiece`, qui a son titre et sa reprise depuis le lot L8. */
+export type PsalmPiece = HourPsalmPiece;
 
 /** Psaume, puis ce qui le finit. */
 export type PsalmReading = {
