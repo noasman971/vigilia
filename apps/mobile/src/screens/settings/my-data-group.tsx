@@ -12,9 +12,12 @@ import { SettingsBlock } from './settings-block';
 type Outcome = 'erased' | 'failed';
 
 const OUTCOME_TEXTS: Readonly<Record<Outcome, string>> = {
-  erased: 'Vos réglages et votre place sont effacés.',
+  erased: 'Vos réglages, vos neuvaines et votre place dans la messe et le chapelet sont effacés.',
   failed: 'L’effacement n’a pas abouti : rien n’a changé. Réessayez.',
 };
+
+/** Nomme tout ce que `clearAll` vide : une donnée de plus dans les préférences s'ajoute ici et dans la question. */
+const ERASE_LABEL = 'Effacer mes réglages, mes neuvaines et ma place dans la messe et le chapelet';
 
 /** « Mes données » : tout reste ici, et tout s'efface d'ici, après confirmation. */
 export function MyDataGroup({ onErased }: { readonly onErased: () => void }) {
@@ -45,7 +48,7 @@ export function MyDataGroup({ onErased }: { readonly onErased: () => void }) {
       <SettingsBlock title="Mes données">
         <View style={styles.data}>
           <AppText type="ui">Tout reste sur ce téléphone.</AppText>
-          <Button label="Effacer mes réglages et ma place" onPress={ask} style={styles.button} />
+          <Button label={ERASE_LABEL} onPress={ask} style={styles.button} />
           <SpokenStatus sentence={sentence}>
             {sentence !== null && <AppText type="ui">{sentence}</AppText>}
           </SpokenStatus>
@@ -53,15 +56,15 @@ export function MyDataGroup({ onErased }: { readonly onErased: () => void }) {
       </SettingsBlock>
       <BottomSheet
         visible={isAsking}
-        title="Effacer mes réglages et ma place ?"
+        title={`${ERASE_LABEL} ?`}
         variant="tall"
         onClose={() => setAsking(false)}
         onClosed={() => setOutcome(result.current)}
       >
         <View style={styles.data}>
           <AppText type="ui">
-            Les réglages reviennent à ceux du départ. Les noms saisis au canon et votre place dans la messe
-            sont oubliés. Les textes restent.
+            Les réglages reviennent à ceux du départ. Les noms saisis au canon, vos neuvaines, votre place
+            dans la messe et votre place dans le chapelet sont oubliés. Les textes restent.
           </AppText>
           <Button label="Oui, tout effacer" onPress={erase} style={styles.button} />
         </View>

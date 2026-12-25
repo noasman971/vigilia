@@ -9,7 +9,7 @@ type SettingsContextValue = {
   /** Change des réglages et les écrit tout de suite. */
   updateSettings(patch: Partial<AppSettings>): void;
   /**
-   * Efface les réglages et la position de lecture.
+   * Efface tout ce que l'app garde : réglages, neuvaines, places dans la messe et le chapelet.
    * @throws Si l'effacement échoue : l'écran doit le dire.
    */
   clearAll(): void;

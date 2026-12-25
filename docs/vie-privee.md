@@ -15,7 +15,7 @@ sauvegarde iCloud (tableau).
 |---|---|
 | Réglages | Sur le téléphone (`expo-sqlite/kv-store`) : thème, taille, langue d'affichage, noms du pape et de l'évêque… |
 | Position de lecture | Une seule, la dernière : date, messe, ligne, heure. Sert à reprendre pendant trois heures. Seule la messe du jour en garde une, ou celle de demain (messe de minuit) si aucune place du jour n'attend. Mettre « Reprendre là où j'étais » sur « Non » l'oublie aussitôt |
-| Effacement | « Effacer mes réglages et ma place » vide la base des préférences. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
+| Effacement | « Effacer mes réglages, mes neuvaines et ma place dans la messe et le chapelet » vide la base des préférences ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |

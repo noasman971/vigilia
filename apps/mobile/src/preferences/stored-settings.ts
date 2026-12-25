@@ -19,7 +19,8 @@ export type SettingsSession = {
   /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi les places gardées. */
   update(patch: Partial<AppSettings>): void;
   /**
-   * Efface tout ce que l'app garde, position de lecture comprise, et revient aux réglages de départ.
+   * Efface tout ce que l'app garde, neuvaines et places comprises, et revient aux réglages de départ. L'écran nomme
+   * chaque donnée avant de le faire (`my-data-group.tsx`).
    * @throws Si l'effacement échoue : l'app ne doit pas faire croire qu'il a eu lieu.
    */
   clearAll(): void;
