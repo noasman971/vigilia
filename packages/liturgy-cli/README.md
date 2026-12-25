@@ -187,7 +187,15 @@ npm run test:contenu -w @vigilia/liturgy-cli
   paramètre de phrase laissé tel quel ; sorties que le plan de P16 donne à vérifier ; en-tête entier de
   10 messes et de 5 offices qui séparent leurs champs (valeurs confrontées à l'oracle), bloc d'une
   décision née de la composition (`command-line.test.ts`, lot P16, complété à la relecture de la fusion
-  de P15 et P16).
+  de P15 et P16) ;
+- textes de l'office : chaque renvoi gardé d'un fichier du calendrier général se résout, à quatre heures et aux sept
+  féries de sa saison ; liste des 38 conditions qui lisent le temps, le jour ou l'heure, sujet écrit ou non : une
+  nouvelle fait échouer ; antienne d'un commun de martyrs, pascale au temps pascal ; nom du saint noté aux sources
+  (`office-texts.test.ts`, phase 5, lot L4) ;
+- mots de la [Rule] : aucune ligne inconnue en 2020-2050, un exemple pour chaque ligne des tableaux 11.1 à 11.4 de
+  `docs/office.md`, lus par le test (`office-rules.test.ts`, phase 5, lot L3) ;
+- psaumes et prières de l'office : aucun caractère perdu, chaque référence et chaque appel lus, 31 janvier 2026
+  (`office-psalms.test.ts`, phase 5, lot L5).
 
 Aucun test de ce paquet ne fige l'état d'une entrée du registre ni son réglage courant : politique
 `written-rubrics` ou `divinum-officium`, option imposée, état donné par le test. Une réponse du

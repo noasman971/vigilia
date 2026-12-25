@@ -28,6 +28,13 @@ import type { Commemoration } from '../commemorations/commemoration.ts';
 import type { MassOration } from '../commemorations/commemoration-sources.ts';
 import { describeMissingTarget } from '../text/kept-references.ts';
 import {
+  composePapalPrayer,
+  readPapalRule,
+  replaceNameDot,
+  replacePopeName,
+  selectNameLine,
+} from '../text/oration-names.ts';
+import {
   hasOfficeSection,
   openOfficeFile,
   readOfficeSection,
@@ -36,13 +43,6 @@ import {
 } from '../text/text-resolution.ts';
 import { composeEmberLessons } from './ember-lessons.ts';
 import { OREMUS_PRAYER, isPaschalWeek, readPrayer, type MassTexts } from './mass-texts.ts';
-import {
-  composePapalPrayer,
-  readPapalRule,
-  replaceNameDot,
-  replacePopeName,
-  selectNameLine,
-} from './oration-names.ts';
 import { appendSectionBlankLine } from './proper-items.ts';
 
 /** Oraison de la messe. */

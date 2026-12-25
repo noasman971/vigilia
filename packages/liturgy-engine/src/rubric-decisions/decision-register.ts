@@ -1,5 +1,5 @@
 /**
- * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 71 entrées de
+ * Registre des décisions de rubriques (ADR 0008, sections 7.1 et 7.6) : les 82 entrées de
  * `docs/decisions-rubriques.md`, qui seul fait foi. Transcrit au lot P08 (10 décembre 2026), puis tenu à
  * la main, en même temps que le registre : le méta-test de fichiers
  * (`tools/reference/test/liturgy/decision-register-files.test.ts`) vérifie que les deux disent la même
@@ -2193,6 +2193,351 @@ export const RUBRIC_DECISIONS = [
       expectedCount: 889,
       note: "Jours de 2020-2050 où les deux options donnent une autre semaine, chaque année (238 du mois liturgique d'octobre, 651 de novembre). Effet en phase 2 : le titre de l'office et celui de la messe (clés horas.title et missa.title ; 276 jours chacune, ceux dont le titre porte la semaine).",
     },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'newYearsEveConcurrence',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question:
+      '31 décembre au soir : les Ires Vêpres du 1er janvier font-elles mémoire du jour qui finit (octave de Noël, ou dimanche) ?',
+    rules: [
+      { source: 'CR', number: '104' },
+      { source: 'CR', number: '108c' },
+      { source: 'CR', number: '112a' },
+      { source: 'CR', number: '175d' },
+      { source: 'CONC', number: '2' },
+    ],
+    options: {
+      do: { label: 'Rien du jour qui finit', rules: [] },
+      'commemorate-day': {
+        label: 'Mémoire du jour qui finit',
+        rules: [
+          { source: 'CR', number: '108c' },
+          { source: 'CONC', number: '2' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "La case du tableau de concurrence (jour d'octave de IIe classe, puis fête de Ire classe) porte le code 2 : Vêpres du suivant, mémoire de celui qui précède. Le n. 112a (même Personne divine) pourrait ôter cette mémoire. Aucune règle lue ne nomme ce soir-là. À relire.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'hc', lines: 'l. 1283' }],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 31,
+      note: 'Chaque 31 décembre ; un dimanche en 2023, 2028, 2034 et 2045.',
+    },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'concurrentUnderHighestRank',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question:
+      "IIes Vêpres d'un jour du rang le plus haut (Fête-Dieu), suivi d'une fête de Ire classe : la mémoire de cette fête est-elle dite ?",
+    rules: [
+      { source: 'CR', number: '105' },
+      { source: 'CR', number: '108b' },
+      { source: 'CR', number: '111a' },
+    ],
+    options: {
+      do: { label: 'Aucune mémoire', rules: [] },
+      'commemorate-following-day': {
+        label: 'Mémoire du jour qui suit',
+        rules: [
+          { source: 'CR', number: '105' },
+          { source: 'CR', number: '108b' },
+          { source: 'CR', number: '111a' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "À classe égale, le jour qui précède a ses Vêpres et le suivant sa mémoire (n. 105). Celle d'un jour de Ire classe est privilégiée (n. 108b), donc admise un jour de Ire classe (n. 111a). À confirmer.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'hc', lines: 'l. 1346-1353' },
+      { file: 'or', lines: 'l. 259' },
+    ],
+    appliesOn: { kind: 'dates', dates: ['2038-06-24'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'january12Scripture',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: "12 janvier, quand le 13 est un dimanche : quelles leçons de l'Écriture à Matines ?",
+    rules: [
+      { source: 'CR', number: '213' },
+      { source: 'VAR', number: '24' },
+    ],
+    options: {
+      do: { label: 'Leçons de DO, avec la répétition', rules: [] },
+      'each-verse-once': {
+        label: "Début de l'épître dit une fois, dans l'ordre",
+        rules: [
+          { source: 'CR', number: '213' },
+          { source: 'VAR', number: '24' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Le début de la Ire épître aux Corinthiens se lit le samedi quand le Ier dimanche après l'Épiphanie tombe le 13 janvier (n. 213 ; VAR n. 24) : une fois, dans l'ordre.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'web/www/Tabulae/Stransfer/f.txt', lines: 'l. 2' },
+      { file: 'web/cgi-bin/horas/specmatins.pl', lines: 'l. 1745-1888' },
+    ],
+    appliesOn: { kind: 'dates', dates: ['2030-01-12', '2036-01-12', '2041-01-12', '2047-01-12'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'saintJamesEpistleBeginning',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question:
+      "IVe dimanche après Pâques tombant un 2 mai : le début de l'épître de S. Jacques se lit-il ce dimanche ?",
+    rules: [
+      { source: 'CR', number: '212' },
+      { source: 'CR', number: '220' },
+    ],
+    options: {
+      do: { label: 'Leçons du lundi', rules: [] },
+      'epistle-beginning': {
+        label: "Début de l'épître, comme les autres années",
+        rules: [
+          { source: 'CR', number: '212' },
+          { source: 'CR', number: '220a' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Le dimanche lit l'Écriture du jour, distribuée dans un ordre établi (n. 212, 220a) : le début de l'épître, comme les autres années.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'web/www/horas/Latin/Tempora/Pasc4-0.txt', lines: 'l. 10' },
+      { file: 'web/cgi-bin/horas/specmatins.pl', lines: 'l. 905, 1892-1942' },
+    ],
+    appliesOn: { kind: 'dates', dates: ['2021-05-02'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'conversionOfSaintPaulLesson',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: '25 janvier (Conversion de S. Paul) : quelle est la IIIe leçon de Matines ?',
+    rules: [{ source: 'CR', number: '221b' }],
+    options: {
+      do: { label: 'Suite du récit des Actes', rules: [] },
+      'former-second-nocturn': {
+        label: "Leçons de l'ancien second nocturne, réunies",
+        rules: [{ source: 'CR', number: '221b' }],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Sans leçon abrégée, les leçons propres de l'ancien second nocturne se réunissent en une (n. 221b) : ici un sermon de S. Augustin. À relire : le bréviaire peut porter la leçon que donne DO.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'web/www/horas/Latin/Sancti/01-25r.txt', lines: '[Lectio4]' },
+      { file: 'web/cgi-bin/horas/specmatins.pl', lines: 'l. 1152-1306' },
+    ],
+    appliesOn: { kind: 'measured', expectedCount: 27, note: 'Chaque 25 janvier hors dimanche.' },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'singleNocturnSundayVersicle',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: 'Dimanche à un seul nocturne : quel verset suit les neuf psaumes ?',
+    rules: [
+      { source: 'CR', number: '166c' },
+      { source: 'CR', number: '204' },
+    ],
+    options: {
+      do: { label: 'Ier nocturne aux temps qui ont leurs versets, IIIe ailleurs', rules: [] },
+      'first-nocturn': {
+        label: 'Ier nocturne, tous les dimanches',
+        rules: [{ source: 'CR', number: '166c' }],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Le verset du nocturne unique est celui du psautier pour le dimanche (n. 166c), après l'antienne du dernier psaume (n. 204). Le Code ne dit pas lequel des trois anciens versets.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'web/cgi-bin/horas/specmatins.pl', lines: 'l. 266-283, 372-452' }],
+    appliesOn: { kind: 'measured', expectedCount: null, note: 'À mesurer en phase 5.' },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'fridayBeforePentecostMagnificat',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: "Vendredis entre l'Ascension et la Pentecôte : quelle antienne au Magnificat ?",
+    rules: [
+      { source: 'CR', number: '194' },
+      { source: 'CR', number: '76a' },
+      { source: 'VAR', number: '26' },
+      { source: 'VAR', number: '29a' },
+    ],
+    options: {
+      do: { label: "Antienne de l'Ascension", rules: [] },
+      'preceding-sunday': {
+        label: 'Antienne des IIes Vêpres du dimanche qui précède',
+        rules: [
+          { source: 'CR', number: '194' },
+          { source: 'VAR', number: '26' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Les vendredis du temps pascal, l'antienne du Magnificat des IIes Vêpres du dimanche qui précède est reprise (n. 194), et le temps pascal va jusqu'à la Pentecôte (n. 76). Mais VAR n. 26 donne cette règle au temps de Pâques : au sens strict, il finit avant l'Ascension (n. 76a). Et VAR n. 29a donne aux féries d'après l'Ascension, hors psaumes, antiennes des psaumes, verset du nocturne et leçons, tout ce que dit la fête. Sens des mots à relire sur le latin.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'web/www/horas/Latin/Tempora/Pasc5-5.txt', lines: '[Rank]' },
+      { file: 'web/www/horas/Latin/Tempora/Pasc6-5.txt', lines: '[Rank]' },
+    ],
+    appliesOn: { kind: 'examples', dates: ['2025-05-30', '2026-05-22'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'easterOctaveNuncDimittis',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: 'Octave de Pâques, Complies : le Nunc dimittis a-t-il une antienne ?',
+    rules: [{ source: 'CR', number: '190' }],
+    options: {
+      do: { label: 'Alléluias avant, « Hæc dies » après', rules: [] },
+      'no-antiphon': { label: 'Aucune antienne', rules: [{ source: 'CR', number: '190' }] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Les antiennes sont omises aux petites heures et à Complies le jour de Pâques et toute l'octave (n. 190). À relire : la rubrique peut viser les psaumes seuls, et « Hæc dies » tenir une autre place au bréviaire.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'web/cgi-bin/horas/horas.pl', lines: 'l. 532-536, 576' },
+      { file: 'web/www/horas/Latin/Tempora/Pasc0-0.txt', lines: '[Ant 43]' },
+    ],
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: null,
+      note: 'À mesurer en phase 5 ; Complies du dimanche de Pâques au vendredi.',
+    },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'littleOfficeTeDeum',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question:
+      "Petit Office de la Sainte Vierge, de la Septuagésime à Pâques : le Te Deum se dit-il les jours d'une fête de la Vierge ?",
+    rules: [],
+    options: {
+      do: { label: "Dit si l'office du jour prend le commun de la Vierge", rules: [] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Aucune règle écrite lue sur le Petit Office. Le choix de DO dépend de l'office du jour, que le Petit Office ne célèbre pas.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'hc', lines: 'l. 1922' }],
+    appliesOn: { kind: 'examples', dates: ['2026-02-11', '2026-03-25'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'littleOfficeChristmasVespersPrayer',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: 'Petit Office de la Sainte Vierge, Vêpres au temps de Noël : quelle oraison ?',
+    rules: [],
+    options: {
+      do: { label: "Oraison selon les Vêpres de l'office du jour", rules: [] },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Aucune règle écrite lue sur le Petit Office. Un même formulaire change donc d'oraison selon la fête du jour, ce qui paraît une suite du code plus qu'une règle.",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [
+      { file: 'hc', lines: 'l. 1879-1935' },
+      { file: 'or', lines: 'l. 74-77' },
+    ],
+    appliesOn: { kind: 'examples', dates: ['2026-12-24', '2026-12-25'] },
+    disagreesOn: null,
+    examples: [],
+    status: { state: 'pending' },
+  },
+  {
+    id: 'aprilRogationLitanies',
+    kind: 'disagreement',
+    phase: 5,
+    group: 'office-phase-5',
+    question: 'Lundi des Rogations tombant en avril : les litanies des saints à la fin de Laudes ?',
+    rules: [
+      { source: 'CR', number: '88' },
+      { source: 'CR', number: '90' },
+      { source: 'VAR', number: '27' },
+    ],
+    options: {
+      do: { label: 'Litanies à la fin de Laudes en avril', rules: [] },
+      'none-in-office': {
+        label: "Rien dans l'office, avril ou mai",
+        rules: [
+          { source: 'CR', number: '88' },
+          { source: 'CR', number: '90' },
+          { source: 'VAR', number: '27' },
+        ],
+      },
+    },
+    doOption: 'do',
+    readingOfRubrics:
+      "Les litanies mineures n'ont rien dans l'office (n. 88 ; VAR n. 27) ; qui ne prend pas part à la procession n'est pas tenu de les dire (n. 90 ; VAR n. 27).",
+    readingIsExplicit: false,
+    writtenRubricsOption: null,
+    doSource: [{ file: 'web/cgi-bin/horas/specials.pl', lines: 'l. 351, 361-365' }],
+    appliesOn: { kind: 'dates', dates: ['2035-04-30', '2046-04-30'] },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },

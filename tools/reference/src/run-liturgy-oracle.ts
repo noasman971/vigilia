@@ -3,6 +3,9 @@
 //
 // npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary
 //
+// Avec --hours, un autre oracle, celui des heures de l'office : src/run-hours-oracle.ts (sorties, manifeste et
+// options à part ; rien de ce qui suit n'est lancé).
+//
 // Sorties dans .cache/reference/liturgy/oracle/ (elles contiennent des textes : jamais versionnées) :
 // horas-<année>.jsonl, missa-<année>.jsonl, propers-<année>.jsonl, ordinary-<année>.jsonl,
 // transfer-tables.json, temporal-substitutions-1960.json, oracle-manifest.json,
@@ -29,6 +32,7 @@ import {
   readOracleCommandOptions,
   type OracleCommandOptions,
 } from './liturgy/oracle-command.ts';
+import { HOURS_FLAG } from './liturgy/hours-command.ts';
 import {
   buildLineFingerprints,
   readLineFingerprints,
@@ -67,6 +71,7 @@ import {
 } from './liturgy/run-oracle.ts';
 import { describeRepositoryPath } from './paths.ts';
 import { locatePerl, PERL_NOT_FOUND_MESSAGE } from './perl-runtime.ts';
+import { runHoursOracleCommand } from './run-hours-oracle.ts';
 
 type Options = OracleCommandOptions;
 
@@ -253,25 +258,32 @@ function compareFingerprints(options: Options, referencePath: string): number {
   return verdict.problemCount;
 }
 
-let options: Options;
-try {
-  options = readOracleCommandOptions(process.argv.slice(2), {
-    jobs: availableParallelism(),
-    output: DEFAULT_ORACLE_OUTPUT_DIRECTORY,
-  });
-} catch (error) {
-  console.error(describeError(error));
-  process.exit(ORACLE_EXIT_CODES.impossible);
+/** Oracle du calendrier et de la messe : options, exécution, code de sortie. */
+async function runCalendarOracleCommand(args: readonly string[]): Promise<number> {
+  let options: Options;
+  try {
+    options = readOracleCommandOptions(args, {
+      jobs: availableParallelism(),
+      output: DEFAULT_ORACLE_OUTPUT_DIRECTORY,
+    });
+  } catch (error) {
+    console.error(describeError(error));
+    return ORACLE_EXIT_CODES.impossible;
+  }
+  try {
+    const problemCount = options.isRunRequested ? await runOracle(options) : 0;
+    const comparisonProblemCount =
+      options.compareFingerprintsPath === null
+        ? 0
+        : compareFingerprints(options, options.compareFingerprintsPath);
+    return chooseOracleExitCode(problemCount + comparisonProblemCount);
+  } catch (error) {
+    console.error(`Oracle impossible : ${describeError(error)}`);
+    return ORACLE_EXIT_CODES.impossible;
+  }
 }
 
-try {
-  const problemCount = options.isRunRequested ? await runOracle(options) : 0;
-  const comparisonProblemCount =
-    options.compareFingerprintsPath === null
-      ? 0
-      : compareFingerprints(options, options.compareFingerprintsPath);
-  process.exitCode = chooseOracleExitCode(problemCount + comparisonProblemCount);
-} catch (error) {
-  console.error(`Oracle impossible : ${describeError(error)}`);
-  process.exitCode = ORACLE_EXIT_CODES.impossible;
-}
+const args = process.argv.slice(2);
+process.exitCode = args.includes(HOURS_FLAG)
+  ? await runHoursOracleCommand(args)
+  : await runCalendarOracleCommand(args);

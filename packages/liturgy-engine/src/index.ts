@@ -6,7 +6,8 @@
  * Échappement « ~ » des lignes déjà traitées (lot P04). Registre des décisions de rubriques, politiques,
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
- * P13. Temps liturgique (phase 4).
+ * P13. Temps liturgique (phase 4). Office divin (phase 5) : types (lot L1), [Rule] (L3), textes (L4),
+ * psaumes et prières (L5) ; aucune heure n'est encore composée.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -283,6 +284,82 @@ export type {
   OmittedItem,
   PieceSource,
 } from './mass/ordinary/ordinary-types.ts';
+// Office divin (phase 5, lot L1) : types.
+export { OFFICE_HOURS } from './office/office-types.ts';
+export type {
+  ChapterReplacement,
+  ComposedHour,
+  ConcurrentOffice,
+  FifthVespersPsalm,
+  FirstLessonRule,
+  HourAbsence,
+  HourBlock,
+  HourCommemoration,
+  HourCommemorationOrigin,
+  HourContext,
+  HourExplanation,
+  HourItem,
+  HourOffice,
+  HourOfficeBase,
+  HourOmission,
+  HourOmissionReason,
+  HourPart,
+  HourPartKey,
+  HourPsalmPiece,
+  HourRules,
+  HourRuleSet,
+  HourTextPiece,
+  HourTextProvenance,
+  HourTextSource,
+  LaudsScheme,
+  LittleOffice,
+  MajorHourPsalms,
+  MatinsRule,
+  MinorHour,
+  MinorHourAntiphons,
+  MinorHourPsalms,
+  NocturnLessonsSource,
+  NocturnPsalmody,
+  OfficeHour,
+  OfficeRule,
+  OfficeSide,
+  OrationRule,
+  PsalmAntiphon,
+  PsalmAssignment,
+  PsalmReference,
+  PsalmVerseReference,
+  RuleOmission,
+} from './office/office-types.ts';
+// [Rule] d'un office, en lecture fermée (lot L3).
+export { findRuleWord, omitsSection, readOfficeRule, RULE_WORDS } from './office/office-rule.ts';
+export type { RuleWord, RuleWordUse } from './office/office-rule.ts';
+export { readHourRules } from './office/hour-rules.ts';
+// Textes de l'office (lot L4).
+export { createOfficeTexts, readFileText, readOfficeText } from './office/texts/office-texts.ts';
+export type { OfficeText, OfficeTexts } from './office/texts/office-texts.ts';
+export type { OfficeTextDay } from './office/texts/office-day.ts';
+export { findProperText } from './office/texts/proper-text.ts';
+export { expandInsertedReferences } from './office/texts/inserted-references.ts';
+// Psaumes et prières (lot L5).
+export { listPsalmItems, readPsalm } from './office/psalms/read-psalm.ts';
+export type { PsalmOptions, PsalmPiece, PsalmReading } from './office/psalms/read-psalm.ts';
+export { cutPsalm, readPsalmFile } from './office/psalms/psalm-lines.ts';
+export type { CanticleHeading } from './office/psalms/psalm-lines.ts';
+export { parsePsalmCall, parsePsalmList, parsePsalmReference } from './office/psalms/psalm-reference.ts';
+export type { PsalmCall } from './office/psalms/psalm-reference.ts';
+export { ANTIPHON_RESUMPTION_MARK } from './office/psalms/antiphon-resumption.ts';
+export { expandPrayer, splitHourText } from './office/prayers/expand-prayer.ts';
+export type { HourTextOrigin } from './office/prayers/expand-prayer.ts';
+export { readPrayerCall } from './office/prayers/prayer-calls.ts';
+export type { PrayerCircumstances, PrayerValue } from './office/prayers/prayer-calls.ts';
+export type { PrayerContext, PrayerOffice } from './office/prayers/prayer-context.ts';
+export type { PrayerItem, PrayerOmission } from './office/prayers/prayer-texts.ts';
+export {
+  addPaschalAlleluiaToAntiphon,
+  addPaschalAlleluiaToVersicle,
+  finishShortResponsory,
+  settleAlleluias,
+} from './office/prayers/seasonal-alleluia.ts';
 export {
   findTextReadingDomain,
   openOfficeFile,

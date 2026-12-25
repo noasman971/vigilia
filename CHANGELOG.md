@@ -102,6 +102,22 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
   désormais une messe. Une prière que la messe du jour ne dit pas (le Gloria en Carême) ouvre le jour le plus proche
   qui la dit. À Noël, on reste dans la messe qu'on suivait.
 
+### Phase 5 : office divin (en cours)
+
+- Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures
+  (ADR 0010). Types de l'office dans le moteur. Onze questions de rubriques de plus, toutes ouvertes (82 entrées).
+- Outil de comparaison : `liturgie:oracle -- --hours` calcule les huit heures de chaque jour avec le Perl de Divinum
+  Officium, `liturgie:comparer -- --hours` les comparera à celles de Vigilia. Aucune heure n'est encore calculée.
+- Oracle des heures : vrais gabarits, parties hors du gabarit comparées, oracle d'un autre script refusé.
+- Office : lecture fermée de la [Rule] (`readOfficeRule`, `readHourRules`, `omitsSection`) ; un mot inconnu fait échouer
+  le test avec la base.
+- Lecteur des textes de l'office : conditions du soir, commun pascal, propre puis commun, psautier, mémoires écrites dans
+  un office. Sources du nom et du titre notées, sections vidées comme dans Divinum Officium, conditions sans sujet
+  signalées.
+- Office : psaumes et prières appelées, égaux à Divinum Officium sur 2026. Un seul écart voulu, sans effet constaté :
+  « Allelúja » ôté des antiennes en Semaine sainte (question ouverte, ADR 0010, section 10).
+- Un test vérifie que chaque fichier porté de Divinum Officium a sa ligne dans `THIRD_PARTY_LICENSES.md`.
+
 ## [phase-2] — 2026-12-23
 
 Phase 2 : calendrier de 1960 et messe en ligne de commande (lots P00 à P17, du 4 au 23 décembre 2026). Décision :

@@ -137,8 +137,8 @@ Mise en œuvre :
   (`Sancti/05-26o`, « S. Eleutherius pope and martyr »), en anglais dans `Tabulae/Kalendaria` ; il
   reste tel quel, et rien ne le montre ([modele-de-donnees.md](modele-de-donnees.md),
   « calendar_entries »).
-- Mesuré le 4 décembre 2026 : 36 661 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
-  contrôlés, 1 déclenché, 1 exception. Avant les
+- Mesuré le 24 décembre 2026 : 36 667 textes contrôlés, 0 déclenché, 0 exception ; 336 titres
+  contrôlés, 1 déclenché, 1 exception (36 661 textes le 4 décembre, mêmes résultats). Avant les
   exclusions, sur la base de la phase 0, le même contrôle déclenchait 49 textes, tous en anglais.
 
 ## Tri du contenu « latin »
@@ -156,7 +156,8 @@ La langue d'un texte vient de son dossier (`Latin` → `la`), pas du texte. L'AD
 - trois sections en anglais : `horas/Sancti/04-23 [Lectio94]`, sa copie bavaroise, et la section `[ ]`
   de `horas/Psalterium/Special/Matutinum Special`.
 
-Résultat : 321 textes de moins dans la base publique (36 982 → 36 661), chacun expliqué par une règle.
+Résultat : 321 textes de moins dans la base publique (36 982 → 36 661), chacun expliqué par une règle. Les six
+gabarits des heures, entrés le 24 décembre 2026, la portent à 36 667 ; aucune règle ne les vise.
 Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## Fiches actuelles
@@ -167,7 +168,7 @@ Détail et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 |---|---|
 | Statut | **`licence_ouverte`, provisoire**, pendant le développement (ADR 0006, option A). Cette décision supposait un dépôt privé ; il est public depuis le 18 décembre 2026 : « État réel », plus bas |
 | Auteurs | Équipe du projet Divinum Officium (saisie et adaptation des textes) |
-| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
+| Édition | Dépôt `DivinumOfficium/divinum-officium`, commit `12159e7156102b5c1aad29c612beab281ea96ec5` : `web/www/missa/Latin`, `web/www/horas/Latin`, `web/www/horas/Ordinarium` (six gabarits des heures, 8 874 octets ; accord du propriétaire le 24 décembre 2026, champ étendu le même jour), `web/www/Tabulae/Kalendaria`, et le fichier `web/www/Tabulae/Tempora/Generale.txt` (réponse du propriétaire à R1, 4 décembre 2026 ; champ étendu au lot P06 de la phase 2, table `temporal_substitutions`) |
 | Lien | <https://github.com/DivinumOfficium/divinum-officium> |
 | Licence | MIT, Copyright (c) 2026 Divinum Officium |
 | Preuve | Fichier `LICENSE` à la racine du dépôt, au commit épinglé |
@@ -231,19 +232,25 @@ Chaque actif déclare `path`, `origin`, `license`, `rightsStatus`, `proof` et `s
 
 Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 
-## Traductions françaises : situation au 1er décembre 2026
+## Traductions françaises : situation au 25 décembre 2026
+
+Bibles : étudiées le 25 décembre 2026, choix proposé dans l'ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
 
 Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. Aucune de ces
 traductions n'est intégrée. **Chaque source se décide avec le propriétaire avant tout téléchargement.**
 
 | Texte | Sert à | Situation | Verdict |
 |---|---|---|---|
-| Fillion (m. 1927) | Bible | Retouche de Sacy (m. 1684), selon sa préface | Libre a priori |
+| Fillion (m. 1927) | Bible | Retouche de Sacy (m. 1684), selon sa préface. Les copies numériques ont toutes les mêmes défauts : à corriger sur l'imprimé | Libre ; fichier à corriger |
 | Fillion, *Nouveau psautier*, 1917 | Psaumes de l'office | Très proche de Sacy, modifiée | Libre a priori |
-| Glaire (m. 1879) | Bible | Notes de Vigouroux à exclure | Libre a priori |
+| Glaire (m. 1879), édition Vigouroux de 1905 | Bible, par défaut | C'est la « Bible de Vigouroux » : Vigouroux (m. 1915) n'a fait que les notes. Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
+| Grande Bible de Tours, 1866 (Bourassé, m. 1872 ; Janvier, m. 1888) | Bible | Texte balisé chez Scriptura, d'après La Porte Latine : aucune licence vue | Libre ; accord écrit à demander pour le fichier |
+| Sacy (m. 1684), éditions de 1855 et 1841 | Bible | Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
 | Guéranger (m. 1875) et Fromage (m. 1916) | Propres, hymnes | Date de Fromage : une seule source, un blog ; autres continuateurs non vérifiés | Libre a priori, à contrôler |
 | Van Caloen (m. 1932), *Missel des fidèles*, 1882 | Propres | Compile aussi Guéranger et Carrières ; ordinaire non littéral | Libre a priori, à contrôler |
-| Crampon (m. 1894) | Nouveau Testament | Révisions 1904, 1923, 1939 et passage au « vous » à attribuer | À clarifier |
+| Crampon 1923 (m. 1894) | Bible | Traduite de l'hébreu et du grec. Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
+| Crampon 1939, 1952, 1960 | Bible | Réviseurs nommés (Bonsirven, Tricot) : protégées, au plus tard jusqu'en 2042 | Non |
+| Crampon modifié (français de DO) | Nouveau Testament | Passage au « vous » à attribuer | À clarifier |
 | Labergerie 1934 | Office | Hugueny (m. 1942), collaborateur principal l'abbé Obert, décès inconnu ; psaumes selon l'hébreu | En attente |
 | Labergerie 1956 | Office | Libre le 1er janvier 2027 **si** œuvre collective ; aucune numérisation trouvée | En attente |
 | Sancta Missa | Ordinaire | Conditions non vérifiées | À remplacer |
@@ -263,8 +270,9 @@ avant de passer une fiche en `libre`.
 1. Demander l'accord du propriétaire : source, taille, licence. Rien n'est téléchargé avant.
 2. Écrire `content/sources/<id>.json` avec tous les champs. Mettre `a_clarifier` tant que la preuve manque.
    Pour des textes au format de Divinum Officium, déclarer le corpus dans `corpora` de
-   `packages/content-builder/divinum-officium.json` (`languageFolder`, `language`, `sourceId`, et
-   `includedPaths` si une autre source couvre déjà cette langue).
+   `packages/content-builder/divinum-officium.json` (`languageFolder`, `language`, `sourceId`,
+   `includedPaths` si une autre source couvre déjà cette langue, et `languageIndependentFolders` pour un
+   dossier hors des dossiers de langue, déclaré dans un seul corpus).
 3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
 4. Lancer `npm run verifier-droits`.

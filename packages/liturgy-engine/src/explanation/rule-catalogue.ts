@@ -19,12 +19,24 @@
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12, `MASS_RULES`…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
  *
+ * Office divin (phase 5) : un fichier par domaine (`rule-catalogue-office-….ts`), pour que des lots
+ * parallèles ne se croisent pas ; vides au lot L1. Règles écrites d'abord dans `docs/office.md`.
+ *
  * `decisionIds` : décisions du registre que la règle consulte par `applyDecision`. Une étape ne porte
  * une décision que si sa règle la déclare ici (`recordStep` le vérifie). Vide tant que le lot de la
  * règle n'a pas écrit ses points de décision.
  */
 import type { RubricDecisionId } from '../rubric-decisions/decision-register.ts';
 import type { DoSourceCitation, RubricCitation } from './citations.ts';
+import { CONCURRENCE_RULES } from './rule-catalogue-office-concurrence.ts';
+import { LAUDS_AND_VESPERS_RULES } from './rule-catalogue-office-lauds-vespers.ts';
+import { MATINS_RULES } from './rule-catalogue-office-matins.ts';
+import { MINOR_HOUR_RULES } from './rule-catalogue-office-minor-hours.ts';
+import { OFFICE_ORATION_RULES } from './rule-catalogue-office-orations.ts';
+import { PRIME_RULES } from './rule-catalogue-office-prime.ts';
+import { PSALMODY_RULES } from './rule-catalogue-office-psalmody.ts';
+import { SPECIAL_DAY_RULES } from './rule-catalogue-office-special-days.ts';
+import { HOUR_STRUCTURE_RULES } from './rule-catalogue-office-structure.ts';
 
 /** Une règle du catalogue. */
 export type RuleCatalogueEntry = {
@@ -982,6 +994,15 @@ export const RULE_CATALOGUE = {
   ...MASS_RULES,
   ...TEXT_RULES,
   ...COLOR_RULES,
+  ...CONCURRENCE_RULES,
+  ...HOUR_STRUCTURE_RULES,
+  ...PSALMODY_RULES,
+  ...MINOR_HOUR_RULES,
+  ...PRIME_RULES,
+  ...LAUDS_AND_VESPERS_RULES,
+  ...OFFICE_ORATION_RULES,
+  ...MATINS_RULES,
+  ...SPECIAL_DAY_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

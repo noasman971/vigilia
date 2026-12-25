@@ -92,6 +92,18 @@ export function readSparseCheckoutPatterns(copyDirectory: string): string[] | nu
 }
 
 /**
+ * Empreintes des scripts d'un oracle, triées par nom.
+ * @param scripts Nom affiché → chemin lu.
+ */
+export function computeScriptFingerprints(scripts: Readonly<Record<string, string>>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(scripts)
+      .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+      .map(([label, path]) => [label, computeFileSha256Label(path)]),
+  );
+}
+
+/**
  * Clé de cache d'une exécution.
  * @param input Commit et motifs du sparse-checkout de la copie, version de Perl, plateforme, scripts
  *   (chemin affiché → chemin lu).
@@ -101,17 +113,12 @@ export function computeOracleCacheKey(input: {
   sparseCheckoutPatterns: string[] | null;
   perlVersion: string;
   platform: string;
-  scripts: Record<string, string>;
+  scripts: Readonly<Record<string, string>>;
 }): OracleCacheKey {
-  const scripts = Object.fromEntries(
-    Object.entries(input.scripts)
-      .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
-      .map(([label, path]) => [label, computeFileSha256Label(path)]),
-  );
   return {
     divinumOfficiumCommit: input.divinumOfficiumCommit,
     sparseCheckoutPatterns: input.sparseCheckoutPatterns,
-    scripts,
+    scripts: computeScriptFingerprints(input.scripts),
     perlVersion: input.perlVersion,
     platform: input.platform,
   };

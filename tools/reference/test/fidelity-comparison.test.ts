@@ -100,6 +100,48 @@ describe('compareWithReference', () => {
   });
 });
 
+describe('compareWithReference, dossiers hors langue', () => {
+  const template = '#Pars exempli\n(sed rubrica 196 omittitur)\n$linea';
+  const createTemplate = (file: string, content: string) =>
+    createText({ domain: 'horas', file, section: '__preamble', content, isDayDependent: true });
+
+  test('fichier brut des deux côtés : comparé, bien qu’il dépende du jour', () => {
+    const entries = compareWithReference({
+      referenceSections: [
+        createReference('Ordinarium/Laudes', '__preamble', template, 'horas'),
+        createReference('Ordinarium/Prima', '__preamble', template, 'horas'),
+        createReference('Ordinarium/Vespera', '__preamble', template, 'horas'),
+        createReference('Psalterium/Psalmi/Psalm1', '__preamble', template, 'horas'),
+      ],
+      vigiliaTexts: [
+        createTemplate('Ordinarium/Laudes', template),
+        // Conditions déjà tranchées : l'écart se voit.
+        createTemplate('Ordinarium/Prima', '$linea'),
+        createTemplate('Psalterium/Psalmi/Psalm1', template),
+      ],
+      exclusions: NO_EXCLUSIONS,
+      languageIndependentFolders: [{ domain: 'horas', folder: 'Ordinarium' }],
+    });
+    expect(entries.map((entry) => [entry.file, entry.scope, entry.status, entry.isIdenticalExactly])).toEqual(
+      [
+        ['Ordinarium/Laudes', 'hour-templates', 'identical', true],
+        ['Ordinarium/Prima', 'hour-templates', 'different', false],
+        ['Ordinarium/Vespera', 'hour-templates', 'missing-from-vigilia', false],
+        ['Psalterium/Psalmi/Psalm1', 'psalter', 'day-dependent', false],
+      ],
+    );
+  });
+
+  test('sans dossier hors langue déclaré : un texte qui dépend du jour n’est pas comparé', () => {
+    const entries = compareWithReference({
+      referenceSections: [createReference('Ordinarium/Laudes', '__preamble', template, 'horas')],
+      vigiliaTexts: [createTemplate('Ordinarium/Laudes', template)],
+      exclusions: NO_EXCLUSIONS,
+    });
+    expect(statusOf(entries, 'Ordinarium/Laudes', '__preamble')).toBe('day-dependent');
+  });
+});
+
 describe('isUnresolvedReferenceText et isReportedMissingText', () => {
   test('renvoi laissé tel quel : une ligne qui commence par « @ »', () => {
     expect(isUnresolvedReferenceText('@Commune/C1')).toBe(true);
@@ -123,7 +165,8 @@ describe('selectFidelityScope', () => {
     expect(selectFidelityScope('missa', 'Commune/C1')).toBe('propers-and-commons');
     expect(selectFidelityScope('horas', 'Tempora/Adv1-0')).toBe('propers-and-commons');
     expect(selectFidelityScope('horas', 'Appendix/Index')).toBe('appendix');
-    expect(selectFidelityScope('horas', 'Ordinarium/Laudes')).toBe('other');
+    expect(selectFidelityScope('horas', 'Ordinarium/Laudes')).toBe('hour-templates');
+    expect(selectFidelityScope('missa', 'Ordinarium/Laudes')).toBe('other');
   });
 });
 
