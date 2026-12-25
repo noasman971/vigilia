@@ -64,6 +64,20 @@ describe('Invitatorium et Hymnus', () => {
   });
 });
 
+test('parenthèses d’une antienne, d’un verset, de l’hymne : dites, jamais une rubrique', () => {
+  const mark = (text: string) =>
+    text.replaceAll('* ficta', '* (inquit) ficta').replaceAll('Versus', 'V (inquit)');
+  const psalter = TEST_MATINS_PSALTER.map((header) => ({ ...header, text: mark(header.text) }));
+  const { parts } = provide('Psalmi cum lectionibus', { day: FERIA, psalter });
+  const said = parts[0]!.blocks.flatMap(({ items }) =>
+    items.flatMap((item) =>
+      item.kind === 'script' && item.text.includes('(inquit)') ? [item.parentheses] : [],
+    ),
+  );
+  // Neuf antiennes, chacune avec sa reprise, et un verset.
+  expect(said).toEqual(Array.from({ length: 19 }, () => 'said'));
+});
+
 describe('Psalmi cum lectionibus', () => {
   test('un nocturne : psaumes, verset, absolution, et trois leçons à leur place', () => {
     const content = provide('Psalmi cum lectionibus', { day: FERIA });

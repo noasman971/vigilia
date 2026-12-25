@@ -54,12 +54,12 @@ function frameText(
   return item.kind === 'script' ? { ...item, text: `${item.text.trimEnd()}${after}` } : item;
 }
 
-/** Antienne : « Ant. … », ou sa reprise, sans l'astérisque de l'intonation. */
+/** Antienne : « Ant. … », ou sa reprise, sans l'astérisque de l'intonation. Ses parenthèses se disent. */
 function buildAntiphon(antiphon: PsalmAntiphon, isRepeated: boolean): readonly HourScriptItem[] {
   if (antiphon.kind === 'none') return [];
   if (antiphon.kind === 'absence') return [antiphon];
   const text = isRepeated ? `${antiphon.text.replace('* ', '')}${GAP}` : antiphon.text;
-  return [{ kind: 'script', text: `Ant. ${text}`, sources: antiphon.sources }];
+  return [{ kind: 'script', text: `Ant. ${text}`, parentheses: 'said', sources: antiphon.sources }];
 }
 
 /** Psaumes entre leur antienne et sa reprise. */
