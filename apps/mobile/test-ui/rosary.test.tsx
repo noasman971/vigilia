@@ -1,7 +1,7 @@
 // Chapelet, avec la vraie base : la série, le pas, la place gardée, la fin, et ce que dit le lecteur d'écran.
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { AccessibilityInfo, ScrollView } from 'react-native';
+import { AccessibilityInfo, ScrollView, Vibration } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -21,6 +21,8 @@ const LAST_STEP = 59;
 const announceSpy = jest
   .spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions')
   .mockImplementation(() => undefined);
+
+const vibrateSpy = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => undefined);
 
 beforeEach(() => {
   takeReadyPhone();
@@ -90,6 +92,41 @@ it('« Précédent », glisser et le lecteur d’écran reculent ; deux touches 
   expect(readPlace().step).toBe(2);
   await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'activate' } });
   expect(readPlace().step).toBe(3);
+});
+
+it('en avançant, le téléphone vibre selon la prière qui commence ; en reculant, jamais', async () => {
+  await openAtStep(9);
+  await press('Suivant');
+  await act(async () => void jest.advanceTimersByTime(1000));
+  await touchPage();
+  await fireEvent(getPage(), 'accessibilityAction', { nativeEvent: { actionName: 'activate' } });
+  // Dixième *Ave*, *Glória Patri*, puis le *Pater* de la dizaine suivante.
+  expect(vibrateSpy.mock.calls).toEqual([[30], [220], [[0, 40, 90, 40]]]);
+  vibrateSpy.mockClear();
+  await touchPage({ x: 90, y: 5 });
+  await act(async () => void jest.advanceTimersByTime(1000));
+  await press('Précédent');
+  expect(readPlace().step).toBe(10);
+  expect(vibrateSpy).not.toHaveBeenCalled();
+});
+
+it('au dernier grain, rien ne bouge et rien ne vibre', async () => {
+  await openAtStep(LAST_STEP);
+  await touchPage();
+  expect(vibrateSpy).not.toHaveBeenCalled();
+});
+
+it('la vibration se coupe depuis la feuille « Mystères »', async () => {
+  await openAtStep(4);
+  await press('Mystères et réglages du chapelet');
+  const user = userEvent.setup();
+  expect(screen.getByRole('switch', { name: 'Vibration à chaque grain' })).toBeChecked();
+  await user.press(screen.getByRole('switch', { name: 'Vibration à chaque grain' }));
+  await press('Fermer');
+  await act(async () => void jest.advanceTimersByTime(1000));
+  await touchPage();
+  expect(readPlace().step).toBe(5);
+  expect(vibrateSpy).not.toHaveBeenCalled();
 });
 
 it.each([

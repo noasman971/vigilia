@@ -131,7 +131,7 @@ Choix, raisons et limites : [ADR 0009](decisions/0009-architecture-de-l-app.md).
 
 Une couche n'importe que la sienne et celles du dessous (dossiers de `apps/mobile/src/`). Deux exceptions, relevées le
 23 décembre 2026 : `liturgy/color-lines.ts` prend ses mots dans `ui/liturgical-words.ts`, et
-`navigation/launch-resume.ts` demande la place à reprendre à `screens/mass/mass-place.ts`. Les deux modules importés
+`navigation/latest-place.ts` demande la place à reprendre à `screens/mass/mass-place.ts`. Les deux modules importés
 sont purs.
 
 ```
@@ -143,7 +143,7 @@ reminders/  backup/                                     données : plan des rapp
 liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
-`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine.
+`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine. `device/` fait vibrer le téléphone.
 
 La logique est à part du dessin : un module pur reçoit fichiers, base et horloge en argument, et n'importe ni React
 Native ni Expo. Node le teste sans téléphone.
@@ -151,9 +151,10 @@ Native ni Expo. Node le teste sans téléphone.
 ### Au lancement
 
 1. Avant tout rendu, la fenêtre prend le fond du thème choisi. Les réglages se lisent de façon synchrone.
-2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe
-   quittée depuis moins de trois heures (`navigation/launch-resume.ts`, une seule fois par lancement). Un lien garde son
-   écran ; une adresse inconnue ouvre Aujourd'hui (`app/+not-found.tsx`).
+2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe ou
+   au chapelet quitté depuis moins de trois heures, le plus récent des deux (`navigation/launch-resume.ts`, une seule fois
+   par lancement). Une place périmée s'efface alors. Un lien garde son écran ; une adresse inconnue ouvre Aujourd'hui
+   (`app/+not-found.tsx`).
 3. La base installée porte son empreinte dans son nom, `contenu-<MD5>.db`. Si c'est celle de l'app, elle s'ouvre au
    premier rendu.
 4. Sinon, l'écran d'installation : copie depuis l'app vers un fichier « .partiel », contrôle du MD5, renommage,

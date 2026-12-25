@@ -19,13 +19,16 @@ export function SettingLine({ field, note }: SettingLineProps) {
   switch (field.kind) {
     case 'switch':
       return (
-        <SwitchRow
-          label={field.label}
-          value={settings[field.key]}
-          onChange={(value) => updateSettings({ [field.key]: value })}
-          onText={field.onText}
-          offText={field.offText}
-        />
+        <View style={styles.control}>
+          <SwitchRow
+            label={field.label}
+            value={settings[field.key]}
+            onChange={(value) => updateSettings({ [field.key]: value })}
+            onText={field.onText}
+            offText={field.offText}
+          />
+          <Note text={field.note} />
+        </View>
       );
     case 'size':
       return (
@@ -50,12 +53,18 @@ function NamedControl({ label, note, children }: NamedControlProps) {
     <View style={styles.control}>
       <ControlName type="ui">{label}</ControlName>
       {children}
-      {note !== undefined && (
-        <AppText type="small" tone="inkSoft">
-          {note}
-        </AppText>
-      )}
+      <Note text={note} />
     </View>
+  );
+}
+
+/** Phrase discrète sous une commande ; rien si elle manque. */
+function Note({ text }: { readonly text: string | undefined }) {
+  if (text === undefined) return null;
+  return (
+    <AppText type="small" tone="inkSoft">
+      {text}
+    </AppText>
   );
 }
 

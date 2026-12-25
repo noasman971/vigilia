@@ -54,6 +54,18 @@ export function forgetReadingPosition(store: PreferencesStore): void {
 }
 
 /**
+ * Efface une position qui ne se reprendra plus : trop ancienne, d'un jour passé, illisible, ou dans le futur (horloge
+ * changée). Celle de la messe de demain reste : la messe de minuit se reprend passé minuit.
+ * @param today Jour courant : « 2026-12-23 ».
+ * @param now Heure courante, en millisecondes.
+ */
+export function forgetStalePosition(store: PreferencesStore, today: string, now: number): void {
+  const position = parseReadingPosition(readStoredJson(store, READING_POSITION_KEY));
+  if (position !== null && position.date >= today && isStillResumable(position.savedAt, now)) return;
+  forgetReadingPosition(store);
+}
+
+/**
  * Position à reprendre : une messe d'aujourd'hui, quittée depuis moins de trois heures.
  * @param today Jour courant : « 2026-12-23 ».
  * @param now Heure courante, en millisecondes.

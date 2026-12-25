@@ -2,20 +2,19 @@ import { useState } from 'react';
 import { announce } from '../../accessibility/announce';
 import { forgetRosaryPlace, saveRosaryPlace, takeResumableRosaryPlace } from '../../devotions/rosary-place';
 import {
-  DECADES_ONLY,
   isLastRosaryStep,
   listRosarySteps,
   moveRosaryStep,
+  ROSARY_FORM,
   type MysterySeries,
   type RosaryStep,
 } from '../../devotions/rosary-steps';
+import { vibrateForPrayer } from '../../device/haptics';
 import { useSettings } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
 import { describeRosaryStep } from './rosary-words';
 
-/** Forme du chapelet de l'app : cinq dizaines seules, en attendant une édition (ADR 0012, point 5, à valider). */
-const FORM = DECADES_ONLY;
-const STEPS = listRosarySteps(FORM);
+const STEPS = listRosarySteps(ROSARY_FORM);
 
 type Progress = { readonly series: MysterySeries; readonly step: number };
 
@@ -34,7 +33,7 @@ export type RosaryProgress = {
 export function useRosary() {
   const { settings } = useSettings();
   const [progress, setProgress] = useState<Progress | null>(() =>
-    settings.resumeReading ? takeResumableRosaryPlace(preferences, FORM, Date.now()) : null,
+    settings.resumeReading ? takeResumableRosaryPlace(preferences, ROSARY_FORM, Date.now()) : null,
   );
   const step = progress === null ? undefined : STEPS[progress.step];
 
@@ -43,7 +42,7 @@ export function useRosary() {
     setProgress(next);
     if (!settings.resumeReading) return;
     const { series, step: rank } = next;
-    saveRosaryPlace(preferences, { form: FORM.id, series, step: rank, savedAt: Date.now() });
+    saveRosaryPlace(preferences, { form: ROSARY_FORM.id, series, step: rank, savedAt: Date.now() });
   };
 
   return {
@@ -61,7 +60,8 @@ export function useRosary() {
       if (progress !== null) keep({ ...progress, series });
     },
     /**
-     * Passe au grain suivant (`1`) ou au précédent (`-1`), et le dit une seule fois au lecteur d'écran.
+     * Passe au grain suivant (`1`) ou au précédent (`-1`), et le dit une seule fois au lecteur d'écran. En avançant, le
+     * téléphone vibre selon la prière qui commence ; en reculant, jamais.
      * @returns Faux au bout du chapelet : rien ne bouge, rien ne se dit.
      */
     move(direction: 1 | -1): boolean {
@@ -70,6 +70,7 @@ export function useRosary() {
       const reached = STEPS[rank];
       if (rank === progress.step || reached === undefined) return false;
       keep({ ...progress, step: rank });
+      if (direction === 1 && settings.rosaryVibration) vibrateForPrayer(reached.prayer);
       announce(describeRosaryStep(reached, progress.series).spoken);
       return true;
     },

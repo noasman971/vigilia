@@ -35,7 +35,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] Avis de licence complets des dépendances embarquées dans l'app (MIT et autres), par exemple dans un
       écran « Licences ».
 - [ ] Contenu de la base publique trié : ni anglais, ni ordinaire de 1970 (voir l'ADR 0006).
-- [ ] Permissions Android relues : `VIBRATE` rétablie si le chapelet vibre (phase 6), `allowBackup` à `false`.
+- [ ] Permissions Android relues : `VIBRATE` pour le chapelet (rétablie en phase 6), `allowBackup` à `false`.
 - [ ] Accord pour l'app et accord pour le dépôt public notés séparément, quand il y a un accord.
 
 ### Vie privée et dons

@@ -20,7 +20,7 @@ type MysteriesSheetProps = {
 
 const SERIES_CHOICES = MYSTERY_SERIES.map((value) => ({ value, label: SERIES_LABELS[value] }));
 
-/** Feuille « Mystères » : la série, le texte montré ou masqué, et recommencer, après confirmation. */
+/** Feuille « Mystères » : la série, le texte montré ou masqué, la vibration, et recommencer, après confirmation. */
 export function MysteriesSheet(props: MysteriesSheetProps) {
   const { visible, series, onClose, onChangeSeries, onRestart } = props;
   const { settings, updateSettings } = useSettings();
@@ -46,6 +46,11 @@ export function MysteriesSheet(props: MysteriesSheetProps) {
           onChange={(showRosaryText) => updateSettings({ showRosaryText })}
           onText="Montré"
           offText="Masqué"
+        />
+        <SwitchRow
+          label="Vibration à chaque grain"
+          value={settings.rosaryVibration}
+          onChange={(rosaryVibration) => updateSettings({ rosaryVibration })}
         />
         {isAsking ? (
           <View style={styles.question}>

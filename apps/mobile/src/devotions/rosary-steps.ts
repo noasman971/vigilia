@@ -32,6 +32,9 @@ export type RosaryForm = {
  */
 export const DECADES_ONLY: RosaryForm = { id: 'decades-only', opening: [], closing: [] };
 
+/** Forme que l'app propose : la même pour l'écran et pour la reprise au lancement. */
+export const ROSARY_FORM = DECADES_ONLY;
+
 /** Pas d'une dizaine. */
 export type DecadeStep = {
   readonly kind: 'decade';

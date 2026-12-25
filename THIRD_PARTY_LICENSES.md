@@ -167,9 +167,11 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
 | `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
+| `expo-haptics` | `~58.0.8` | 58.0.8 | MIT |
 | `expo-keep-awake` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-linking` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
+| `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |
 | `expo-status-bar` | `~58.0.6` | 58.0.6 | MIT |

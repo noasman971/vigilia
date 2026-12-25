@@ -22,7 +22,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 |---|---|---|
 | Office | 5 | L'onglet Office dit qu'il arrive, et propose la messe |
 | Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
-| Vibration du chapelet, reprise au lancement, rappels, sauvegarde | 6 | Rien ne les annonce |
+| Rappels, sauvegarde | 6 | Rien ne les annonce |
 | Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
@@ -90,13 +90,14 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
+| `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Logique seule : rien n'est encore confié au téléphone, aucun écran |
 | `backup/` | Sauvegarde : écrire le fichier, le contrôler, le restaurer. Logique seule : aucun écran, aucun fichier encore créé |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe à reprendre au lancement (`launch-resume.ts`) |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
@@ -173,9 +174,8 @@ Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
   changent plus après la première publication : **à confirmer avant** (phase 12), avec le nom définitif et le
   domaine de l'association.
 - **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
-  `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut. Reste `INTERNET`, utile à
-  Metro en développement, puis au fond de carte, à l'audio et aux mises à jour. **À rétablir en phase 6** :
-  `VIBRATE`, pour le chapelet.
+  et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut. Restent `VIBRATE`, pour le chapelet, et
+  `INTERNET`, utile à Metro en développement, puis au fond de carte, à l'audio et aux mises à jour.
 - **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`, et
   Android peut copier les données de l'app vers Google Drive ([vie-privee.md](../../docs/vie-privee.md)).
 - **Sauvegarde iOS pas coupée** : à régler avant tout build iOS ([vie-privee.md](../../docs/vie-privee.md)).
@@ -194,7 +194,8 @@ Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
 - `react-dom`, `react-native-gesture-handler`, `react-native-reanimated` et `react-native-worklets` sont fixés aux
   versions du SDK 58 : `expo-router` et ses modules les attendent. Sans eux, npm en installe d'autres, dont un
   second React. `react-dom` n'entre pas dans le bundle Android.
-- `expo-haptics` n'est pas installé : son manifeste demande `VIBRATE`. Il reviendra avec la vibration du chapelet (phase 6, lot D5).
+- `npx expo install` reformate `app.json`, y ajoute parfois un greffon (celui d'`expo-sharing` ne fait rien sans option :
+  ôté), et peut récrire d'autres entrées de `package-lock.json`. Relire les deux diffs, et n'y garder que le nouveau paquet.
 - Un module absent d'Expo Go demanderait un **build de développement** (`expo-dev-client`). Rien n'en a besoin
   avant la base chiffrée de la phase 8.
 

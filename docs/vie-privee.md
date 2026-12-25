@@ -20,7 +20,7 @@ sauvegarde iCloud (tableau).
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
-| Permissions Android | `INTERNET` seulement. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, `SYSTEM_ALERT_WINDOW` et `VIBRATE`, que le modèle natif d'Expo ajoute par défaut |
+| Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms et position de lecture partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
@@ -28,16 +28,14 @@ sauvegarde iCloud (tableau).
 `INTERNET` reste nécessaire : Metro en développement, puis fond de carte, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.
 
-**À rétablir en phase 6** : `VIBRATE`, pour la vibration légère du chapelet (spécification, section 6), avec
-`expo-haptics`, qui n'est pas installé d'ici là.
-
 ## Phase 6 : décidé, codé en partie
 
 Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), et, sans
 écran, la logique des rappels et de la sauvegarde (lots D8 et D10) : l'app ne garde encore aucun rappel et n'écrit aucun
-fichier. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou en
-rouvrant le chapelet après trois heures ; à l'ouverture de l'app, au lot D5. Le journal technique ne dit jamais quelle donnée
-n'a pas pu être lue ou gardée : sa clé nommerait une prière.
+fichier. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou
+après trois heures : à l'ouverture de l'app, ou en rouvrant le chapelet. La place dans la messe s'efface maintenant aux
+mêmes moments (lot D5). Le journal technique ne dit jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une
+prière.
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier sur un vrai téléphone à la fin de la phase.
 
@@ -50,9 +48,6 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
 la vide, ôte aussi les rappels confiés au téléphone, et la copie temporaire d'une sauvegarde.
 
-Aujourd'hui, la place dans la messe reste écrite après trois heures, sans être reprise. La phase 6 l'effacera à l'ouverture,
-comme celle du chapelet.
-
 **Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
 texte d'une prière ; pas de pastille.
@@ -64,7 +59,7 @@ texte d'une prière ; pas de pastille.
   service.
 - Restaurer remplace les données, après confirmation. Un fichier refusé ne change rien.
 
-**Permissions Android de plus** : `VIBRATE` (chapelet), `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
+**Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
 `RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins
 ajoutent seront bloquées ; le manifeste final est à relire.
 
