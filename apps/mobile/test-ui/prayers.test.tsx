@@ -16,6 +16,11 @@ it('la liste montre chaque prière du catalogue, sous le nom de son groupe', asy
   expect(screen.queryByText(/plus tard|prochainement/)).toBeNull();
 });
 
+it('le bloc « Chapelet » n’a pas la hauteur de celui d’Aujourd’hui : il ne porte qu’un titre', async () => {
+  await openApp('/prieres');
+  expect(screen.getByRole('button', { name: 'Chapelet' })).toHaveStyle({ minHeight: 104 });
+});
+
 it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste', async () => {
   const user = userEvent.setup();
   await openApp('/prieres');

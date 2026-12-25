@@ -2,7 +2,6 @@ import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { findNovenaDay } from '../../devotions/novena';
 import type { Prayer } from '../../devotions/prayer-catalogue';
-import type { ScreenShape } from '../../layout/screen-shape';
 import { StillThread } from '../../light/still-thread';
 import { useToday } from '../../liturgy/use-today';
 import { useTodayView } from '../../liturgy/use-today-view';
@@ -18,18 +17,11 @@ import { describeNovenaProgress, NOVENA_TEXTS } from './novena-words';
 import { DEVOTION_LINKS, listPrayerSections, type DevotionLink } from './prayer-list';
 import { useFeastTitles, useNovenas } from './use-novenas';
 
-/** Hauteur du bloc principal, comme sur Aujourd'hui : un cinquième de l'écran, sous le pouce. */
-const MAIN_ACTION = { share: 0.21, atLeast: 132, onSmallScreen: 104, onTablet: 176 } as const;
-/** Hauteur des autres blocs, au moins. */
-const OTHER_ACTION_HEIGHT = 76;
-/** En dessous, l'écran est petit : le bloc laisse sa place au reste. */
-const SMALL_SCREEN_HEIGHT = 700;
-
-function selectActionHeight({ isTablet, height }: ScreenShape): number {
-  if (isTablet) return MAIN_ACTION.onTablet;
-  if (height <= SMALL_SCREEN_HEIGHT) return MAIN_ACTION.onSmallScreen;
-  return Math.max(MAIN_ACTION.atLeast, height * MAIN_ACTION.share);
-}
+/**
+ * Hauteur d'un bloc, au moins ; celles de la maquette sur un petit écran. Le bloc principal n'y prend pas, comme sur
+ * Aujourd'hui, un cinquième de l'écran : il ne porte qu'un titre, et la liste des prières le suit.
+ */
+const ACTION_HEIGHT = { main: 104, other: 76 } as const;
 
 /** Écran Prières : les dévotions qui ont leur écran, puis chaque prière que l'app possède, par groupe. */
 export function PrayersScreen() {
@@ -90,7 +82,7 @@ function Devotions() {
 
 type DevotionBlockProps = Pick<DevotionLink, 'title' | 'detail'> & {
   readonly language?: 'fr' | 'la';
-  /** Grand bloc éclairé, sous le pouce. */
+  /** Bloc éclairé, plus haut que les autres. */
   readonly isMain: boolean;
   readonly isFirst: boolean;
   readonly onPress: () => void;
@@ -98,12 +90,12 @@ type DevotionBlockProps = Pick<DevotionLink, 'title' | 'detail'> & {
 
 /** Bloc d'une dévotion. Un seul grand coin rond pour tout le groupe : celui du premier bloc. */
 function DevotionBlock({ title, language = 'fr', detail, isMain, isFirst, onPress }: DevotionBlockProps) {
-  const { shape, margins } = useAppTheme();
+  const { margins } = useAppTheme();
   const { settings } = useSettings();
   const blockShape = useBlockShape(isMain ? 'blockLit' : 'block');
   const smallCorner =
     settings.hand === 'left' ? { borderTopRightRadius: RADIUS.small } : { borderTopLeftRadius: RADIUS.small };
-  const minHeight = isMain ? selectActionHeight(shape) : OTHER_ACTION_HEIGHT;
+  const minHeight = ACTION_HEIGHT[isMain ? 'main' : 'other'];
   return (
     <Touchable
       onPress={onPress}
