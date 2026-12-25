@@ -77,7 +77,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Corrigé
 
-Quatre défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
+Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
 
 - **Tourner le téléphone garde la ligne lue**, à la messe comme à Complies. Chaque tour en faisait perdre un peu, jusqu'à
   plusieurs parties. Vérifié : 25 allers-retours à la messe et 45 à Complies, sans un écart.
@@ -87,6 +87,18 @@ Quatre défauts vus à l'écran le 25 décembre 2026, revus après correction su
   jeudi, la date pouvait même perdre son année. À 200 %, un texte long passe toujours à la ligne.
 - **Tourner le téléphone ne fait plus qu'une mise en page**, au lieu de deux presque à chaque fois. Un court instant reste
   visible sur l'émulateur, le temps de recouper le texte.
+- **Prières d'une neuvaine** : la feuille montait au premier choix, et le toucher suivant cochait une autre ligne. Elle ne bouge
+  plus. Le réglage du premier jour porte son nom.
+- **Flèches de l'office** : elles s'arrêtent à chaque psaume, comme la feuille des parties. Le cantique porte son nom français,
+  avec le titre latin dessous.
+- **Changer de thème pendant la lecture** ne coupe plus le bas des titres, ni un premier choix celui d'une feuille.
+- **Chapelet** : l'aide des trois premières touches s'en va sans rien déplacer. Plus de disque autour de la croix.
+- **Prières** : la carte « Chapelet » n'a plus de grand vide au-dessus de son titre.
+- **Titre d'une mémoire** : celui que le moteur complète (Quatre-Temps de septembre, semaine du mois). Il manquait une partie du
+  titre 27 jours de 2020 à 2050, à l'office et à la messe ; plus aucun.
+- **Messe** : une partie sans texte se dit manquante, au lieu de disparaître sans un mot. Aucune des 374 messes de 2026 n'en a.
+- « 1ᵉʳ janvier » avec un vrai exposant ; « Mémoire : » ne se coupe plus au milieu du mot ; à 200 %, le lien vers les Complies
+  du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 

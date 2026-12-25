@@ -212,6 +212,7 @@ Les prières de l'onglet demandent deux gestes, un de plus que l'objectif. Un ra
 - Une touche avance, quelle que soit sa durée ; un pouce qui bouge un peu compte pour une touche. Glisser vers la droite
   recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer), sur la page comme
   sur « Suivant » et « Précédent ».
+- « Touchez la page pour avancer. » se lit aux trois premières touches. En partant, cette ligne ne déplace rien.
 - Feuille « Mystères » : la série, le texte de la prière montré ou masqué, la vibration, et « Recommencer », après confirmation. Texte
   masqué, le rang de l'*Ave* se lit de loin.
 - Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et

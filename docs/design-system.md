@@ -63,6 +63,7 @@ thème et chaque couleur.
 - Taille du texte prié : neuf crans, de 16 à 40 dp. Le réglage du téléphone s'y ajoute, jusqu'à 200 %.
 - Lettrine : la plus grande au canon ; deux ou trois lignes au propre, en rouge ; deux à l'ordinaire, à l'encre.
   Elle disparaît quand la colonne devient trop étroite.
+- Exposants : « 1ʳᵉ », « 2ᵉ », « 1ᵉʳ », en vrais caractères d'EB Garamond ; Cormorant ne les a pas. Le lecteur d'écran lit « 1er ».
 - Rubriques : en rouge **et** en italique. Elles se masquent.
 - Un texte absent se dit. Il ne s'invente pas.
 
@@ -80,7 +81,17 @@ messe : rien n'est redessiné.
 - **« maintenant »** : un mot en italique sous le nom, jamais une couleur seule.
 - **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
   « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
+- **Cantique de l'Évangile** : son nom français (« Cantique de Siméon »), et dessous, en italique, le titre latin de nos textes.
+  Un autre cantique garde son seul titre latin : l'app n'a pas de nom français pour lui.
+- **Flèches** : de partie en partie, et de psaume en psaume, dans l'ordre de la feuille des parties.
 - **Aujourd'hui** : « Complies » et « Chapelet » côte à côte sous la messe ; l'un sous l'autre sur un écran étroit.
+
+## Prières et chapelet
+
+- **Liste des prières** : le bloc « Chapelet » a 104 dp, les autres 76, au moins : les hauteurs de la maquette sur un petit écran.
+  Il n'y prend pas un cinquième de l'écran, comme sur Aujourd'hui : il ne porte qu'un titre, et la liste suit.
+- **Chapelet** : le fil s'ouvre autour de la croix, sans disque de fond ; la lueur passe derrière. L'aide des trois premières
+  touches garde sa place quand elle s'en va.
 
 ## Accessibilité
 

@@ -127,7 +127,7 @@ La page de la messe a trois particularités :
   que « Revenir à » garde ; il sert une fois, puis sort de l'adresse. Une partie inconnue, ou que cette messe omet, est
   ignorée.
 
-Trois règles de mise en page, chacune née d'un défaut vu à l'écran (25 décembre 2026, émulateur Android, Expo Go) :
+Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décembre 2026, émulateur Android, Expo Go) :
 
 - **La largeur utile vient de `layout/use-safe-window.ts`**, qui part de la taille mesurée de l'app (`useSafeAreaFrame`). Dans
   Expo Go sous Android, `useWindowDimensions` a déjà ôté l'encoche et les barres ; ailleurs, non : l'encoche s'y ôtait deux
@@ -138,6 +138,14 @@ Trois règles de mise en page, chacune née d'un défaut vu à l'écran (25 déc
 - **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
   d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
   (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
+- **La hauteur d'une feuille est en dp, jamais en « % »** (`ui/bottom-sheet.tsx`). Android ouvre la fenêtre sans la place des
+  barres, puis l'agrandit ; un pourcentage ne se recalcule qu'au premier changement du contenu, sous le doigt.
+- **Un titre serré est une vue neuve à chaque thème** (`key`, dans `ui/app-text.tsx` et `prayer-text/`). Repeint à sa place, un
+  texte se coupe à sa boîte malgré `overflow: 'visible'`. Le titre d'une feuille, réécrit quand son contenu change, a une marge
+  intérieure reprise à l'extérieur (`ui/bottom-sheet.tsx`) : le remède à donner à un autre titre qui se couperait. Vu dans
+  l'Expo Go 58.0.6 ; React Native 0.88.2 le corrige (lu dans son code ; **supposé** pour un vrai build).
+- **Pas de `top: '50%'` dans une ligne qui a une marge intérieure** : Yoga compte sans elle. Centrer dans une vue qui prend
+  toute la hauteur (`sheets/parts-sheet.tsx`).
 
 La page d'une heure de l'office réemploie celle de la messe (`reading/`, `prayer-text/`, `sheets/`). Ce qui lui est propre,
 dans `screens/office/` :
@@ -149,6 +157,8 @@ dans `screens/office/` :
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
   23 décembre) prend le titre du fichier de cet office.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux parties à montrer. Aucun caractère du moteur ne se perd.
+- Les psaumes d'une partie qui en a plusieurs sont des étapes (`isStep`) : les flèches s'y arrêtent, comme la feuille des
+  parties les liste (`reading/reading-marks.ts`, `findNeighbourStep`).
 - `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image.
 - Mesuré sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms
   par jour en 2026, 95e centile de 37 à 77 ms selon le lancement ; le premier jour après l'ouverture, 80 à 200 ms, lecture de

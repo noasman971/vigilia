@@ -426,6 +426,8 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
 - **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Une partie dite que le moteur rendrait
   vide se dit manquante, sous son titre (aucun cas aux Complies de 2020-2050). Une seule se tait : celle qui n'a que des
   rubriques, quand la personne les masque.
+- **Cantique de l'Évangile** : l'app écrit son nom français, le même que celui de la partie, et garde dessous le titre latin de la
+  base (« Canticum Simeonis »). Rien n'en est ôté. Un autre cantique garde son seul titre latin.
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
 - **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, mot à mot, le texte que rend le
