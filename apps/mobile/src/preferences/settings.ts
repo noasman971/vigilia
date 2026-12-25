@@ -28,6 +28,11 @@ export type NameForms = { readonly accusative: string; readonly ablative: string
 /** Longueur d'une forme de nom, au plus : à la saisie comme dans une sauvegarde. */
 export const MAX_NAME_LENGTH = 80;
 
+/** Nom tel qu'il sera gardé : une seule ligne, sans espace au bord. Rien d'autre n'est changé. */
+export function cleanName(typed: string): string {
+  return typed.replace(/\s+/gu, ' ').trim();
+}
+
 /** Réglages de l'app. */
 export type AppSettings = {
   readonly theme: (typeof SETTING_CHOICES.theme)[number];

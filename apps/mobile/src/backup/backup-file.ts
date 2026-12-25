@@ -8,7 +8,13 @@
  * Lire un fichier ne change rien : `readBackup` refuse, ou rend un contenu prêt pour `restoreBackup`.
  */
 import { formatCivilDate, parseCivilDate } from '@vigilia/liturgy-engine';
-import { MAX_NAME_LENGTH, parseSettings, type AppSettings, type NameForms } from '../preferences/settings.ts';
+import {
+  cleanName,
+  MAX_NAME_LENGTH,
+  parseSettings,
+  type AppSettings,
+  type NameForms,
+} from '../preferences/settings.ts';
 import { isRecord, type StoredList } from '../preferences/stored-json.ts';
 import type { ReminderSettings } from '../reminders/reminders.ts';
 import { parseReminderSettings } from '../reminders/stored-reminders.ts';
@@ -104,9 +110,12 @@ function readDate(stored: unknown): string | null {
   }
 }
 
-/** Ce que le champ de saisie accepte : une ligne, d'une longueur bornée. */
+/**
+ * Vrai si la saisie a pu garder ce nom : longueur bornée, et `cleanName` n'y change rien. Un nom fait de blancs
+ * ôterait « N. » du canon sans rien mettre à la place.
+ */
 const isTypableName = ({ accusative, ablative }: NameForms): boolean =>
-  [accusative, ablative].every((form) => form.length <= MAX_NAME_LENGTH && !/[\r\n]/.test(form));
+  [accusative, ablative].every((form) => form.length <= MAX_NAME_LENGTH && form === cleanName(form));
 
 const NO_NAME: NameForms = { accusative: '', ablative: '' };
 
@@ -123,7 +132,8 @@ const refuse = (reason: BackupRefusal) => ({ kind: 'refused', reason }) as const
 
 /**
  * Contrôle un fichier choisi par la personne, et en lit le contenu. Le format d'abord, puis la version, puis les trois
- * parties : s'il en manque une, le fichier est abîmé et refusé, car la restaurer viderait ce que le téléphone garde.
+ * parties et la liste des rappels, que `formatBackup` écrit toujours : s'il en manque une, le fichier est abîmé et
+ * refusé, car la restaurer viderait ce que le téléphone garde.
  * Dans une partie, un réglage faux reprend sa valeur de départ ; un rappel ou une neuvaine de forme inconnue est laissé
  * de côté et compté.
  * @param text Texte du fichier.
@@ -144,6 +154,7 @@ export function readBackup<Novena>(
     !isRecord(data) ||
     !isRecord(data.settings) ||
     !isRecord(data.reminders) ||
+    !Array.isArray(data.reminders.reminders) ||
     !Array.isArray(data.novenas)
   ) {
     return refuse('not-a-backup');

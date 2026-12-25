@@ -218,7 +218,7 @@ type ReminderSettings = {
   "version": 1,
   "createdOn": "2026-12-25",
   "excluded": ["confession"],
-  "data": { "settings": {}, "reminders": {}, "novenas": [] }
+  "data": { "settings": {}, "reminders": { "reminders": [] }, "novenas": [] }
 }
 ```
 
@@ -379,8 +379,8 @@ demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, av
 | Champ inconnu | Ignoré |
 | Réglage faux | Valeur de départ (`parseSettings`, déjà écrit) |
 | Rappel ou neuvaine de forme inconnue | Laissé de côté, et compté dans le résumé |
-| Partie absente ou d'un autre type (`settings`, `reminders`, `novenas`) | Fichier abîmé, refusé comme illisible : le restaurer viderait ce que le téléphone garde |
-| Nom du pape ou de l'évêque de plus de 80 caractères, ou sur deux lignes | Laissé de côté sous ses deux formes, et compté. 80 est la longueur que la saisie permet (`MAX_NAME_LENGTH`) |
+| Partie absente ou d'un autre type (`settings`, `reminders`, sa liste `reminders.reminders`, `novenas`) | Fichier abîmé, refusé comme illisible : le restaurer viderait ce que le téléphone garde. L'app écrit toujours ces listes, même vides |
+| Nom du pape ou de l'évêque que la saisie n'aurait pas pu garder : plus de 80 caractères, deux lignes, espaces au bord ou doublés, blancs seuls | Laissé de côté sous ses deux formes, et compté. 80 est la longueur que la saisie permet (`MAX_NAME_LENGTH`) ; les espaces sont ceux que `cleanName` ôte. Un nom fait de blancs effacerait « N. » du canon |
 | Jour de création absent ou impossible | Fichier lu ; l'app ne dit pas de quand il date |
 
 3. Montrer ce qui sera remplacé, demander, puis écrire les trois clés **en une transaction** : `PreferencesStore` gagne

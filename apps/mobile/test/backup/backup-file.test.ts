@@ -101,6 +101,12 @@ describe('readBackup : fichiers refusés', () => {
     }
   });
 
+  test('liste des rappels absente ou fausse : l’accepter effacerait ceux du téléphone', () => {
+    for (const reminders of [undefined, null, 'x', 3, {}]) {
+      expect(changeData({ reminders: { ...CONTENT.reminders, reminders } })).toEqual(refused('not-a-backup'));
+    }
+  });
+
   test('version future, même si ses données ont une forme inconnue', () => {
     expect(change({ version: BACKUP_VERSION + 1 })).toEqual(refused('newer-version'));
     expect(change({ version: 99, data: 'chiffré' })).toEqual(refused('newer-version'));
@@ -186,6 +192,31 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
     });
   });
 
+  test('un nom que la saisie aurait nettoyé est laissé : fait de blancs, il ôterait « N. » du canon', () => {
+    const none = { accusative: '', ablative: '' };
+    const good = { accusative: 'Leonem', ablative: 'Leone' };
+    const nonBreakingSpace = String.fromCharCode(0xa0);
+    for (const form of [' ', nonBreakingSpace, '\t', ' Leone', 'Leone ', 'Ioanne  Paulo']) {
+      for (const popeName of [
+        { ...good, accusative: form },
+        { ...good, ablative: form },
+      ]) {
+        expect(changeData({ settings: { ...CONTENT.settings, popeName, bishopName: good } })).toMatchObject({
+          content: { settings: { popeName: none, bishopName: good } },
+          leftAside: { names: 1 },
+        });
+      }
+    }
+  });
+
+  test('un nom dont une seule forme est saisie revient : la saisie le permet', () => {
+    const popeName = { accusative: 'Leonem', ablative: '' };
+    expect(changeData({ settings: { ...CONTENT.settings, popeName } })).toMatchObject({
+      content: { settings: { popeName } },
+      leftAside: { names: 0 },
+    });
+  });
+
   test('un jour de création absent ou impossible ne fait pas refuser le fichier', () => {
     for (const createdOn of [undefined, 3, 'hier', '2027-02-29']) {
       expect(change({ createdOn })).toMatchObject({ kind: 'ready', createdOn: null });
@@ -194,7 +225,7 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
   });
 
   test('des parties vides donnent les valeurs de départ', () => {
-    expect(changeData({ settings: {}, reminders: {}, novenas: [] })).toMatchObject({
+    expect(changeData({ settings: {}, reminders: { reminders: [] }, novenas: [] })).toMatchObject({
       content: { ...EMPTY, settings: parseSettings({}) },
       leftAside: NOTHING_LEFT_ASIDE,
     });
