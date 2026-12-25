@@ -155,7 +155,8 @@ Native ni Expo. Node le teste sans téléphone.
 2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe ou
    au chapelet quitté depuis moins de trois heures, le plus récent des deux (`navigation/launch-resume.ts`, une seule fois
    par lancement). Une place périmée s'efface alors. Un lien garde son écran ; une adresse inconnue ouvre Aujourd'hui
-   (`app/+not-found.tsx`).
+   (`app/+not-found.tsx`). Un lien touché pendant le démarrage est gardé (`navigation/early-address.ts`, premier module
+   de l'app, chargé par `index.ts`), puis redit au routeur une fois les écrans posés : avant, le routeur le jetait.
 3. La base installée porte son empreinte dans son nom, `contenu-<MD5>.db`. Si c'est celle de l'app, elle s'ouvre au
    premier rendu.
 4. Sinon, l'écran d'installation : copie depuis l'app vers un fichier « .partiel », contrôle du MD5, renommage,

@@ -733,7 +733,9 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
   build iOS (`docs/publication.md`).
 - Langue latine non déclarée à TalkBack (ADR 0009).
-- App : adresse reçue au démarrage perdue une fois (émulateur, 25 décembre 2026) ; non reproduit, cause inconnue, elle arrive sous Jest.
+- App : un lien touché dans la première seconde du démarrage se perd encore, React Native le jette avant que l'app n'existe
+  (« onNewIntent while context is not ready », émulateur, Expo Go). Ensuite, `navigation/early-address.ts` le garde. App
+  installée : pas essayée.
 - « N. » reste dans quelques oraisons du commun (mémoire de S. Marc le 7 octobre, secrète du 18 août ; 27 jours chacune en
   2020-2050) : le fichier de messe de DO n'a pas de `[Name]`, et DO rend « N. » aussi. L'office a le nom, à d'autres cas.
 - Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés

@@ -98,7 +98,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
 | `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`) |
+| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`), lien touché pendant le démarrage (`early-address.ts`) |
 | `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
