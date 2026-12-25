@@ -112,7 +112,10 @@ function removeBlankLinesOf(value: ComparableValue): ComparableValue {
  * @param reference Valeur de Divinum Officium.
  * @param vigilia Valeur de Vigilia.
  */
-export function compareHourValues(reference: ComparableValue, vigilia: ComparableValue): HourUnitStatus {
+export function compareHourValues(
+  reference: ComparableValue,
+  vigilia: ComparableValue,
+): Exclude<HourUnitStatus, 'special'> {
   if (isEmptyValue(reference) && isEmptyValue(vigilia)) return 'bothEmpty';
   if (areComparableValuesEqual(reference, vigilia)) return 'identical';
   return areComparableValuesEqual(removeBlankLinesOf(reference), removeBlankLinesOf(vigilia))

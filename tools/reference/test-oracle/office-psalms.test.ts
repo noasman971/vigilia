@@ -11,14 +11,10 @@ import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
 import type { OracleHour, OracleHourName } from '../src/liturgy/hours-line.ts';
+import type { OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import { useHoursOracle, type HoursRequest } from './support/hours-process.ts';
-import {
-  compareCalls,
-  compareSection,
-  type CallComparison,
-  type OfficeBase,
-} from './support/psalm-comparison.ts';
+import { compareCalls, compareSection, type CallComparison } from './support/psalm-comparison.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();

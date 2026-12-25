@@ -1,5 +1,8 @@
-// Office d'une heure pris dans l'état de l'oracle des heures (lot L8), pour les tests d'un lot qui n'attend pas le choix
-// de l'office (lots L6 et L7). Aucun champ n'est calculé : ce que l'oracle ne dit pas a une valeur quelconque.
+/**
+ * Office d'une heure pris dans l'état de l'oracle des heures (lot L8) : pour comparer une heure entière sans attendre le
+ * choix de l'office (lots L6 et L7). Aucun champ n'est calculé : ce que l'oracle ne dit pas a une valeur quelconque.
+ */
+import type { CalendarData, TextLookup } from '@vigilia/content-schema';
 import {
   computeLiturgicalSeason,
   createExplanationRecorder,
@@ -21,9 +24,11 @@ import {
   type OfficeTexts,
   type RuleLines,
 } from '@vigilia/liturgy-engine';
-import { describeHourId } from '../../src/liturgy/hours-keys.ts';
-import type { OracleHour } from '../../src/liturgy/hours-line.ts';
-import type { OfficeBase } from './psalm-comparison.ts';
+import { describeHourId } from './hours-keys.ts';
+import type { OracleHour } from './hours-line.ts';
+
+/** Base publique ouverte. */
+export type OfficeBase = { readonly data: CalendarData; readonly texts: TextLookup };
 
 /** Politique de fidélité : le moteur fait comme DO. */
 const FIDELITY = parseEngineSettings({ policy: 'divinum-officium' });
@@ -32,10 +37,16 @@ const removeExtension = (file: string): string => file.replace(/\.txt$/u, '');
 const removeOptionalExtension = (file: string | null): string | null =>
   file === null ? null : removeExtension(file);
 
+/** Office en concurrence, avec son côté ; l'oracle ne dit pas son rang. */
+function describeConcurrent({ concurrent, concurrentSide }: OracleHour['state']): HourOffice['concurrent'] {
+  const file = removeOptionalExtension(concurrent);
+  if (file === null) return null;
+  return { file, side: concurrentSide === 1 ? 1 : 3, rank: 0, isCommemoratedAtVespers: false };
+}
+
 /** Champs que l'oracle donne ; les autres ne sont lus par aucune partie de l'heure. */
 function describeOffice({ date, hour, state }: OracleHour): HourOffice {
   const commune = removeOptionalExtension(state.commune);
-  const concurrent = removeOptionalExtension(state.concurrent);
   const id: OfficeHour = describeHourId(hour);
   return {
     kind: 'day',
@@ -60,15 +71,7 @@ function describeOffice({ date, hour, state }: OracleHour): HourOffice {
       commemoration: null,
       scripture: null,
     },
-    concurrent:
-      concurrent === null
-        ? null
-        : {
-            file: concurrent,
-            side: state.concurrentSide === 1 ? 1 : 3,
-            rank: 0,
-            isCommemoratedAtVespers: false,
-          },
+    concurrent: describeConcurrent(state),
     commemorations: [],
     scriptureFile: removeOptionalExtension(state.scripture),
     explanation: { steps: [], decisions: [] },

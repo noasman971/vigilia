@@ -16,6 +16,7 @@
     "contenu:non-regression": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/check-non-regression.ts",
     "liturgie:oracle": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/run-liturgy-oracle.ts",
     "liturgie:comparer": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/compare-liturgy.ts",
+    "liturgie:heures": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/compare-whole-hours.ts",
     "liturgie:mesurer": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/measure-liturgy.ts"
   },
   "dependencies": {

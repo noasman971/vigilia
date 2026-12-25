@@ -1,7 +1,7 @@
 // Assemblage d'une heure, face à Divinum Officium (DO) sur quelques dates (npm run test:oracle ; phase 5, lot L8) : ordre
 // des sections, étiquettes, lignes fixes, omissions, conclusions, heures écrites en entier.
 //
-// Deux tables de fournisseurs (`support/hour-comparison.ts`) : celle du moteur, où une partie que personne n'écrit
+// Deux tables de fournisseurs (`support/oracle-providers.ts`) : celle du moteur, où une partie que personne n'écrit
 // encore est « pas assemblée », comptée à part et jamais égale ; et une table de test qui rend les lignes de l'oracle, pour
 // juger tout ce qui les entoure. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync } from 'node:fs';
@@ -11,16 +11,11 @@ import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
 import { composeHour } from '@vigilia/liturgy-engine';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
+import { createOracleHourContext, type OfficeBase } from '../src/liturgy/hours-oracle-office.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
-import {
-  compareHourScript,
-  compareHourText,
-  createOracleProviders,
-  type HourScriptComparison,
-} from './support/hour-comparison.ts';
-import { createOracleHourContext } from './support/hour-office.ts';
+import { compareHourScript, compareHourText, type HourScriptComparison } from '../src/liturgy/whole-hours.ts';
 import { useHoursOracle, type HoursRequest } from './support/hours-process.ts';
-import type { OfficeBase } from './support/psalm-comparison.ts';
+import { createOracleProviders } from './support/oracle-providers.ts';
 
 const PUBLIC_DATABASE_PATH = DEFAULT_CONTENT_PATHS.publicDatabase;
 const runHours = useHoursOracle();

@@ -22,6 +22,11 @@ export const HOURS_COMPARE_USAGE =
   'Usage : npm run liturgie:comparer -- --hours [--check | --update-expected-counts] ' +
   '[--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--oracle <dossier>] [--output <dossier>]';
 
+/** Rappel de l'usage de la comparaison des heures entières. */
+export const WHOLE_HOURS_USAGE =
+  'Usage : npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] ' +
+  '[--hours-oracle <dossier>] [--base <base>] [--output <dossier>]';
+
 /** Plage de mois civils « AAAA-MM », bornes comprises. */
 export type MonthRange = { readonly first: string; readonly last: string };
 
@@ -45,6 +50,16 @@ export type HoursCompareOptions = {
   readonly hoursOracle: string;
   /** Dossier de l'oracle du calendrier (contrôle croisé), ou `null` : celui par défaut. */
   readonly oracle: string | null;
+  readonly output: string;
+};
+
+/** Options de la comparaison des heures entières (chemins absolus). */
+export type WholeHoursOptions = {
+  /** Plage demandée, ou `null` : celle de `hours-expected-counts.json`. */
+  readonly range: MonthRange | null;
+  readonly hoursOracle: string;
+  /** Base de contenu, ou `null` : la base publique. */
+  readonly base: string | null;
   readonly output: string;
 };
 
@@ -155,6 +170,27 @@ export function readHoursCompareOptions(args: readonly string[]): HoursCompareOp
     hoursOracle: resolve('--hours-oracle') ?? DEFAULT_HOURS_OUTPUT_DIRECTORY,
     oracle: resolve('--oracle'),
     output: resolve('--output') ?? DEFAULT_HOURS_REPORT_DIRECTORY,
+  };
+}
+
+/**
+ * Lit les options de la comparaison des heures entières.
+ * @param args Arguments.
+ * @throws Error en français, avec l'usage.
+ */
+export function readWholeHoursOptions(args: readonly string[]): WholeHoursOptions {
+  const usage = WHOLE_HOURS_USAGE;
+  const { values } = readRawOptions(args, {
+    flags: [],
+    values: ['--from', '--to', '--hours-oracle', '--base', '--output'],
+    usage,
+  });
+  const base = values.get('--base');
+  return {
+    range: readRange(values, usage),
+    hoursOracle: resolveRepositoryPath(values.get('--hours-oracle') ?? DEFAULT_HOURS_OUTPUT_DIRECTORY),
+    base: base === undefined ? null : resolveRepositoryPath(base),
+    output: resolveRepositoryPath(values.get('--output') ?? DEFAULT_HOURS_REPORT_DIRECTORY),
   };
 }
 

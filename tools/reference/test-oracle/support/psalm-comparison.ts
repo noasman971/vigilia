@@ -1,10 +1,7 @@
 // Psaumes et prières de l'office face à Divinum Officium (lot L5) : le script d'une section de l'oracle des heures
-// (« &psalm(…) », « $… », « &… »), développé par le moteur, puis mis sous la forme de DO. `displayVerse` suit
-// horasscripts.pl (`handleverses` l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
-// Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// (« &psalm(…) », « $… », « &… »), développé par le moteur, puis mis sous la forme de DO (`hours-display.ts`).
 //
 // L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle.
-import type { CalendarData, TextLookup } from '@vigilia/content-schema';
 import {
   createExplanationRecorder,
   createTextConditionContext,
@@ -16,18 +13,14 @@ import {
   settleAlleluias,
   splitHourText,
   type DayOfWeek,
-  type HourItem,
   type OfficeHour,
   type OfficeSide,
   type PrayerCircumstances,
   type PrayerContext,
-  type PsalmPiece,
-  type PsalmReading,
 } from '@vigilia/liturgy-engine';
+import { describePsalm, displayItem, removeLayout } from '../../src/liturgy/hours-display.ts';
 import type { OracleHour, OracleHourName, OracleHourSection } from '../../src/liturgy/hours-line.ts';
-
-/** Base publique ouverte. */
-export type OfficeBase = { readonly data: CalendarData; readonly texts: TextLookup };
+import type { OfficeBase } from '../../src/liturgy/hours-oracle-office.ts';
 
 const HOURS: Readonly<Record<OracleHourName, OfficeHour>> = {
   Matutinum: 'matins',
@@ -82,35 +75,6 @@ export function createOracleContext({ date, hour, state }: OracleHour, base: Off
       sources: [],
     },
   };
-}
-
-/** Verset tel que DO le montre : lettre et flexe ôtées, numéro et parenthèse en rubrique. */
-export function displayVerse(line: string): string {
-  return line
-    .replace(/(?<=\d)[a-z]/u, '')
-    .replace(/\(\d+[a-z]?\)/u, '')
-    .replace(/^(?:\d+:)?\d+[a-z]?/u, (number) => `/:${number}:/`)
-    .replace(/\(\d+[a-z]?\)/u, (number) => `/:${number}:/`)
-    .replace(/\(.*?\)/u, (rubric) => `/:${rubric}:/`)
-    .replace(/‡\s+(.*?)\*\s*/gu, (_match, half: string) => `* ${half}`)
-    .replace(/†\s*/gu, '');
-}
-
-const joinVerse = ({ verse, letter }: { verse: number; letter: string | null }) => `${verse}${letter ?? ''}`;
-
-/** Titre de DO : « Psalmus 144(13b-21) », ou celui du cantique et son lieu. */
-function describeHeading({ psalm: { number, from, to }, heading }: PsalmPiece): string[] {
-  const bounds = from === null || to === null ? '' : `(${joinVerse(from)}-${joinVerse(to)})`;
-  if (heading === null) return [`!Psalmus ${number}${bounds}`];
-  return [`!${heading.title}`, ...(heading.place === '' ? [] : [`!${heading.place}`])];
-}
-
-/** Sortie de `psalm` de DO, sans le rang du psaume dans l'heure (« [3] »). */
-export function describePsalm({ psalm, doxology }: PsalmReading): string {
-  const verses = psalm.text.split('\n').map(displayVerse);
-  // `$psnum == 234` : le symbole n'a pas de numéros, DO met une initiale au premier.
-  if (psalm.psalm.number === 234) verses[0] = `v. ${verses[0]}`;
-  return [...describeHeading(psalm), ...verses, ...(doxology === null ? [] : ['&Gloria'])].join('\n');
 }
 
 /** Antienne dite à la ligne juste avant un psaume, ou `null` (`resolve_refs`, `ho` l. 89-140). */
@@ -188,33 +152,6 @@ export function compareCalls(hour: OracleHour, section: OracleHourSection, base:
       return { token: call, reference, ...described, engine: collapse(described.engine) };
     });
 }
-
-/** Morceau rendu, sous la forme que DO affiche. */
-export function displayItem(item: HourItem): string {
-  if (item.kind === 'psalm') return describePsalm({ psalm: item as PsalmPiece, doxology: null });
-  if (item.kind === 'text') return addFinalDots(item.text);
-  if (item.kind === 'omission') return (item as { notice?: string | null }).notice ?? '';
-  return `<absence ${item.file}>`;
-}
-
-/** Point final que DO ajoute, à l'affichage, à une antienne qui n'en a pas (`ho` l. 139), avant ou sans la marque. */
-const addFinalDots = (text: string): string =>
-  text.replace(
-    /^(\s*Ant\..*[\p{L}\p{N}_])( \/:‡:\/)?$/gmu,
-    (_line, ant: string, mark = '') => `${ant}.${mark}`,
-  );
-
-/** Marques de mise en page, blancs, rang des psaumes : ce que l'affichage de DO change sans toucher au texte. */
-export const removeLayout = (text: string): string =>
-  text
-    .replace(/\{:.*?:\}/gu, '')
-    .replace(/<br\/>|<\/?span[^>]*>|<<|>>|[«»]|\/:|:\//gu, ' ')
-    .replace(/\[\d+\]/gu, '')
-    // Voyelles muettes des hymnes : « Ill[e] amor » ; DO les met en italique.
-    .replace(/\[([æaeiou]m?)\]/gu, '$1')
-    .replace(/^\s*(?:!+x?!*|#)/gmu, '')
-    .replace(/^\s*[vr]\.\s/gmu, '')
-    .replace(/[\s_~{}]+/gu, '');
 
 /**
  * Section entière : ce que DO affiche, et le script développé par `splitHourText`, sans mise en page. La première ligne

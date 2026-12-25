@@ -1,0 +1,80 @@
+/**
+ * Heure du moteur sous la forme que Divinum Officium (DO) affiche, et ce que cette mise en page ajoute, ôté des deux
+ * côtés : pour comparer un texte entier (phase 5, lots L5 et L8). `displayVerse` suit horasscripts.pl (`handleverses`
+ * l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+ * THIRD_PARTY_LICENSES.md.
+ */
+import type { ComposedHour, HourItem, PsalmPiece, PsalmReading } from '@vigilia/liturgy-engine';
+
+/** Verset tel que DO le montre : lettre et flexe ôtées, numéro et parenthèse en rubrique. */
+export function displayVerse(line: string): string {
+  return line
+    .replace(/(?<=\d)[a-z]/u, '')
+    .replace(/\(\d+[a-z]?\)/u, '')
+    .replace(/^(?:\d+:)?\d+[a-z]?/u, (number) => `/:${number}:/`)
+    .replace(/\(\d+[a-z]?\)/u, (number) => `/:${number}:/`)
+    .replace(/\(.*?\)/u, (rubric) => `/:${rubric}:/`)
+    .replace(/‡\s+(.*?)\*\s*/gu, (_match, half: string) => `* ${half}`)
+    .replace(/†\s*/gu, '');
+}
+
+const joinVerse = ({ verse, letter }: { verse: number; letter: string | null }) => `${verse}${letter ?? ''}`;
+
+/** Titre de DO : « Psalmus 144(13b-21) », ou celui du cantique et son lieu. */
+function describeHeading({ psalm: { number, from, to }, heading }: PsalmPiece): string[] {
+  const bounds = from === null || to === null ? '' : `(${joinVerse(from)}-${joinVerse(to)})`;
+  if (heading === null) return [`!Psalmus ${number}${bounds}`];
+  return [`!${heading.title}`, ...(heading.place === '' ? [] : [`!${heading.place}`])];
+}
+
+/** Sortie de `psalm` de DO, sans le rang du psaume dans l'heure (« [3] »). */
+export function describePsalm({ psalm, doxology }: PsalmReading): string {
+  const verses = psalm.text.split('\n').map(displayVerse);
+  // `$psnum == 234` : le symbole n'a pas de numéros, DO met une initiale au premier.
+  if (psalm.psalm.number === 234) verses[0] = `v. ${verses[0]}`;
+  return [...describeHeading(psalm), ...verses, ...(doxology === null ? [] : ['&Gloria'])].join('\n');
+}
+
+/** Morceau rendu, sous la forme que DO affiche. */
+export function displayItem(item: HourItem): string {
+  if (item.kind === 'psalm') return describePsalm({ psalm: item as PsalmPiece, doxology: null });
+  if (item.kind === 'text') return addFinalDots(item.text);
+  if (item.kind === 'omission') return (item as { notice?: string | null }).notice ?? '';
+  return `<absence ${item.file}>`;
+}
+
+/** Point final que DO ajoute, à l'affichage, à une antienne qui n'en a pas (`ho` l. 139), avant ou sans la marque. */
+const addFinalDots = (text: string): string =>
+  text.replace(
+    /^(\s*Ant\..*[\p{L}\p{N}_])( \/:‡:\/)?$/gmu,
+    (_line, ant: string, mark = '') => `${ant}.${mark}`,
+  );
+
+/** Marques de mise en page, blancs, rang des psaumes : ce que l'affichage de DO change sans toucher au texte. */
+export const removeLayout = (text: string): string =>
+  text
+    .replace(/\{:.*?:\}/gu, '')
+    .replace(/<br\/>|<\/?span[^>]*>|<<|>>|[«»]|\/:|:\//gu, ' ')
+    .replace(/\[\d+\]/gu, '')
+    // Voyelles muettes des hymnes : « Ill[e] amor » ; DO les met en italique.
+    .replace(/\[([æaeiou]m?)\]/gu, '$1')
+    .replace(/^\s*(?:!+x?!*|#)/gmu, '')
+    .replace(/^\s*[vr]\.\s/gmu, '')
+    .replace(/[\s_~{}]+/gu, '');
+
+/**
+ * Heure composée, telle que DO l'affiche, sans mise en page.
+ * @param hour Heure composée.
+ * @param hasOwnTitles Vrai pour une heure écrite en entier, qui a ses propres titres ; les étiquettes du gabarit se
+ *   comparent à part.
+ */
+export function displayHour({ parts }: ComposedHour, hasOwnTitles: boolean): string {
+  const lines = parts.flatMap(({ title, blocks }) => [
+    ...(hasOwnTitles && title !== null ? [title] : []),
+    ...blocks.flatMap((block) => [
+      ...(block.title === null ? [] : [block.title]),
+      ...block.items.map(displayItem),
+    ]),
+  ]);
+  return removeLayout(lines.join('\n'));
+}

@@ -120,11 +120,17 @@ function listYears(expected: LiturgyExpectedCounts): number[] {
   return Array.from({ length: last - first + 1 }, (_, index) => first + index);
 }
 
-function readComparedDatabase(options: LiturgyCommandOptions, pinnedCommit: string): DatabaseSchemaState {
-  const state = readDatabaseSchemaStateFile(options.base);
+/**
+ * Lit l'état de la base comparée, et contrôle son commit de Divinum Officium.
+ * @param base Chemin de la base.
+ * @param pinnedCommit Commit épinglé.
+ * @throws Error en français si la base vient d'un autre commit.
+ */
+export function readComparedDatabase(base: string, pinnedCommit: string): DatabaseSchemaState {
+  const state = readDatabaseSchemaStateFile(base);
   if (state.divinumOfficiumCommit !== pinnedCommit) {
     throw new Error(
-      `Base ${describeRepositoryPath(options.base)} construite depuis le commit ${state.divinumOfficiumCommit ?? 'inconnu'} ` +
+      `Base ${describeRepositoryPath(base)} construite depuis le commit ${state.divinumOfficiumCommit ?? 'inconnu'} ` +
         `de Divinum Officium (épinglé : ${pinnedCommit}). Lance « npm run contenu:construire ».`,
     );
   }
@@ -184,7 +190,7 @@ function prepareRun(options: LiturgyCommandOptions, environment: LiturgyRunEnvir
   }
   return {
     expected,
-    database: readComparedDatabase(options, environment.pinnedCommit),
+    database: readComparedDatabase(options.base, environment.pinnedCommit),
     platform,
     excludedDates,
   };

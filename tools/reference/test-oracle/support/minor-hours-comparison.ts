@@ -1,17 +1,17 @@
 // Petites heures et Complies du moteur face à l'oracle des heures (lot L9).
 //
-// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle (`hour-office.ts`).
+// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle
+// (`hours-oracle-office.ts`).
 import type { EngineSettings, PsalterHour } from '@vigilia/liturgy-engine';
 import { normalizeHourText } from '../../src/liturgy/hours-keys.ts';
 import { removeBlankLines } from '../../src/liturgy/normalize-liturgy.ts';
 import type { OracleHour, OracleHourName } from '../../src/liturgy/hours-line.ts';
+import { createOracleHourContext, type OfficeBase } from '../../src/liturgy/hours-oracle-office.ts';
 import {
   MINOR_HOUR_PARTS,
   readMinorHourContent,
   type MinorHourPart,
 } from '../../src/liturgy/minor-hours-reading.ts';
-import { createOracleHourContext } from './hour-office.ts';
-import type { OfficeBase } from './psalm-comparison.ts';
 
 /** Heures de ce lot, sous leur nom dans DO. */
 const HOURS: Readonly<Partial<Record<OracleHourName, PsalterHour>>> = {
