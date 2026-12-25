@@ -9,9 +9,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
+import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
+import { openContentDatabase } from '@vigilia/content-reader/node';
 import { readHoursCompareOptions, type HoursCompareOptions } from './liturgy/hours-command.ts';
 import { runHoursComparison, type HoursCompareOutcome } from './liturgy/hours-compare-run.ts';
-import type { HoursVigiliaSide } from './liturgy/hours-comparison.ts';
+import { createEngineHoursSide } from './liturgy/hours-engine-side.ts';
 import {
   HOURS_EXPECTED_COUNTS_UPDATE_HINT,
   readHoursExpectedCounts,
@@ -20,14 +22,9 @@ import {
 import { HOUR_KEYS } from './liturgy/hours-keys.ts';
 import { HOURS_EXPECTED_COUNTS_PATH, HOURS_ORACLE_SCRIPTS } from './liturgy/hours-paths.ts';
 import { LITURGY_EXIT_CODES } from './liturgy/liturgy-command.ts';
+import { readComparedDatabase } from './liturgy/liturgy-run.ts';
 import { computeScriptFingerprints } from './liturgy/oracle-manifest.ts';
 import { describeRepositoryPath } from './paths.ts';
-
-/**
- * Côté Vigilia des heures : le moteur n'en calcule pas encore (lots L3 à L18). Le premier lot qui active une
- * clé le crée ici.
- */
-const ENGINE_HOURS_SIDE: HoursVigiliaSide | null = null;
 
 /** Problèmes affichés au plus ; tous sont dans `summary.json`. */
 const MAX_PRINTED_PROBLEMS = 20;
@@ -52,7 +49,6 @@ function writeReports(outcome: HoursCompareOutcome, directory: string): void {
 function printKeys(outcome: HoursCompareOutcome): void {
   const { comparedKeys, comparison } = outcome;
   console.log(`Clés : ${HOUR_KEYS.length} définies, ${comparedKeys.length} comparée(s).`);
-  if (comparison === null) console.log('Côté Vigilia : le moteur ne calcule pas encore les heures.');
   for (const [family, counts] of comparison?.fidelity.countsByFamily ?? []) {
     console.log(
       `- ${family} : ${counts.identical} identiques, ${counts.identicalModuloBlankLines} aux lignes vides près, ` +
@@ -98,13 +94,18 @@ function printOutcome(outcome: HoursCompareOutcome, options: HoursCompareOptions
  * @returns Code de sortie (`LITURGY_EXIT_CODES`).
  */
 export function runHoursCompareCommand(args: readonly string[]): number {
+  let database: ReturnType<typeof openContentDatabase> | null = null;
   try {
     const options = readHoursCompareOptions(args);
+    const pinnedCommit = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig).commit;
+    readComparedDatabase(options.base, pinnedCommit);
+    database = openContentDatabase(options.base);
+    const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
     const outcome = runHoursComparison(options, {
-      pinnedCommit: readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig).commit,
+      pinnedCommit,
       scripts: computeScriptFingerprints(HOURS_ORACLE_SCRIPTS),
       expected: readHoursExpectedCounts(HOURS_EXPECTED_COUNTS_PATH),
-      side: ENGINE_HOURS_SIDE,
+      side: createEngineHoursSide(base),
     });
     writeReports(outcome, options.output);
     printOutcome(outcome, options);
@@ -120,5 +121,7 @@ export function runHoursCompareCommand(args: readonly string[]): number {
   } catch (error) {
     console.error(`Comparaison des heures impossible : ${describeError(error)}`);
     return LITURGY_EXIT_CODES.impossible;
+  } finally {
+    database?.close();
   }
 }

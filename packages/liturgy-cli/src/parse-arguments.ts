@@ -1,11 +1,15 @@
 /**
- * Lecture des arguments de la ligne de commande (ADR 0008, section 9), sans rien exécuter :
+ * Lecture des arguments de la ligne de commande (ADR 0008, section 9 ; `hour` : ADR 0010, lot L17), sans rien exécuter :
  *
  * ```
  * liturgy-cli day <AAAA-MM-JJ> [--explain] [--json] [--policy …] [--rubric <id>=<option>]... [--db <chemin>]
  * liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--json] [--policy …]
  *                  [--rubric …]... [--db <chemin>]
+ * liturgy-cli hour <AAAA-MM-JJ> <heure> [--priest] [--structure] [--explain] [--json] [--policy …]
+ *                  [--rubric …]... [--db <chemin>]
  * ```
+ *
+ * Les noms d'heure sont ceux du moteur (`OFFICE_HOURS`).
  *
  * Une option à valeur s'écrit `--policy current` ou `--policy=current`. Les réglages sont contrôlés
  * par le moteur (`listEngineSettingsProblems`) : politique, décision et option connues. Chaque problème
@@ -14,18 +18,20 @@
 import {
   listEngineSettingsProblems,
   parseCivilDate,
+  OFFICE_HOURS,
   parseEngineSettings,
   type CivilDate,
   type EngineSettings,
+  type OfficeHour,
 } from '@vigilia/liturgy-engine';
 
 /** Commandes qui calculent. */
-export const ENGINE_COMMAND_NAMES = ['day', 'mass'] as const;
+export const ENGINE_COMMAND_NAMES = ['day', 'mass', 'hour'] as const;
 
 /** Commande qui calcule. */
 export type EngineCommandName = (typeof ENGINE_COMMAND_NAMES)[number];
 
-/** Options communes à `day` et `mass`. */
+/** Options communes à `day`, `mass` et `hour`. */
 export type CommandOptions = {
   readonly date: CivilDate;
   readonly explain: boolean;
@@ -47,8 +53,21 @@ export type MassCommand = CommandOptions & {
   readonly structure: boolean;
 };
 
+/** `liturgy-cli hour`. */
+export type HourCommand = CommandOptions & {
+  readonly name: 'hour';
+  readonly hour: OfficeHour;
+  /** `--structure` : en-tête, psaumes et sources, sans les textes. */
+  readonly structure: boolean;
+  /** `--priest` : récitant prêtre ou diacre ; faux par défaut, comme dans le moteur (`HourInput.isPriest`). */
+  readonly isPriest: boolean;
+};
+
+/** Commande qui calcule, lue. */
+export type EngineCommand = DayCommand | MassCommand | HourCommand;
+
 /** Commande lue. */
-export type ParsedCommand = { readonly name: 'help' } | DayCommand | MassCommand;
+export type ParsedCommand = { readonly name: 'help' } | EngineCommand;
 
 /** Issue de la lecture : la commande, ou les problèmes d'usage. */
 export type ParseResult =
@@ -57,16 +76,17 @@ export type ParseResult =
 
 /** Option sans valeur, et les commandes qui l'acceptent. */
 const FLAG_OPTIONS: Readonly<Record<string, readonly EngineCommandName[]>> = {
-  '--explain': ['day', 'mass'],
-  '--json': ['day', 'mass'],
-  '--structure': ['mass'],
+  '--explain': ENGINE_COMMAND_NAMES,
+  '--json': ENGINE_COMMAND_NAMES,
+  '--structure': ['mass', 'hour'],
+  '--priest': ['hour'],
 };
 
 /** Option à valeur, et les commandes qui l'acceptent. Seule `--rubric` se répète. */
 const VALUE_OPTIONS: Readonly<Record<string, readonly EngineCommandName[]>> = {
-  '--policy': ['day', 'mass'],
-  '--rubric': ['day', 'mass'],
-  '--db': ['day', 'mass'],
+  '--policy': ENGINE_COMMAND_NAMES,
+  '--rubric': ENGINE_COMMAND_NAMES,
+  '--db': ENGINE_COMMAND_NAMES,
   '--mass-number': ['mass'],
 };
 
@@ -145,10 +165,14 @@ function splitInlineValue(argument: string): [string, string | undefined] {
   return equals < 0 ? [argument, undefined] : [argument.slice(0, equals), argument.slice(equals + 1)];
 }
 
-/** Date libre unique, lue ; ou le problème. */
-function readDate(positionals: readonly string[]): CivilDate | string {
+/** Arguments libres de chaque commande : la date, puis l'heure pour `hour`. */
+const POSITIONAL_COUNTS: Readonly<Record<EngineCommandName, number>> = { day: 1, mass: 1, hour: 2 };
+
+/** Date, premier argument libre ; ou le problème. */
+function readDate(positionals: readonly string[], command: EngineCommandName): CivilDate | string {
+  const extra = positionals[POSITIONAL_COUNTS[command]];
   if (positionals.length === 0) return 'Date attendue (AAAA-MM-JJ).';
-  if (positionals.length > 1) return `Argument en trop : « ${positionals[1]} ».`;
+  if (extra !== undefined) return `Argument en trop : « ${extra} ».`;
   try {
     return parseCivilDate(positionals[0] ?? '');
   } catch (error) {
@@ -189,28 +213,61 @@ function readMassNumber(sorted: SortedArguments): number | null | string {
   return Number(value);
 }
 
-/** Commande `day` ou `mass`, ou ses problèmes. */
+/** Vrai si l'argument est un nom d'heure du moteur. */
+function isOfficeHour(value: string): value is OfficeHour {
+  return (OFFICE_HOURS as readonly string[]).includes(value);
+}
+
+/** Heure de `hour`, second argument libre ; `null` pour une autre commande ; ou le problème, avec la liste des noms. */
+function readHour(
+  positionals: readonly string[],
+  command: EngineCommandName,
+): OfficeHour | { readonly problem: string } | null {
+  if (command !== 'hour') return null;
+  const value = positionals[1];
+  const names = OFFICE_HOURS.join(', ');
+  if (value === undefined) return { problem: `Heure attendue après la date (${names}).` };
+  return isOfficeHour(value) ? value : { problem: `Heure inconnue : « ${value} » (heures : ${names}).` };
+}
+
+/** Commande complète, une fois ses arguments acceptés. */
+function completeCommand(
+  name: EngineCommandName,
+  options: CommandOptions,
+  own: { massNumber: number | null; hour: OfficeHour | null; flags: ReadonlySet<string> },
+): EngineCommand {
+  const structure = own.flags.has('--structure');
+  if (own.hour !== null) {
+    return { name: 'hour', ...options, hour: own.hour, structure, isPriest: own.flags.has('--priest') };
+  }
+  if (name === 'mass') return { name, ...options, massNumber: own.massNumber, structure };
+  return { name: 'day', ...options };
+}
+
+/** Commande qui calcule, ou ses problèmes. */
 function buildEngineCommand(command: EngineCommandName, sorted: SortedArguments): ParseResult {
-  const date = readDate(sorted.positionals);
+  const { flags, positionals, values } = sorted;
+  const date = readDate(positionals, command);
+  const hour = readHour(positionals, command);
   const settings = readSettings(sorted);
   const massNumber = readMassNumber(sorted);
   const problems = [
     ...sorted.problems,
     ...(typeof date === 'string' ? [date] : []),
+    ...(typeof hour === 'object' && hour !== null ? [hour.problem] : []),
     ...(Array.isArray(settings) ? settings : []),
     ...(typeof massNumber === 'string' ? [massNumber] : []),
   ];
   if (problems.length > 0) return { ok: false, problems };
   const options: CommandOptions = {
     date: date as CivilDate,
-    explain: sorted.flags.has('--explain'),
-    json: sorted.flags.has('--json'),
+    explain: flags.has('--explain'),
+    json: flags.has('--json'),
     settings: settings as EngineSettings,
-    databasePath: sorted.values.get('--db')?.[0] ?? null,
+    databasePath: values.get('--db')?.[0] ?? null,
   };
-  if (command === 'day') return { ok: true, command: { name: 'day', ...options } };
-  const mass = { massNumber: massNumber as number | null, structure: sorted.flags.has('--structure') };
-  return { ok: true, command: { name: 'mass', ...options, ...mass } };
+  const own = { massNumber: massNumber as number | null, hour: hour as OfficeHour | null, flags };
+  return { ok: true, command: completeCommand(command, options, own) };
 }
 
 /**

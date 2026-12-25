@@ -12,6 +12,7 @@
  * dernier, à l'affichage. Une antienne à « Allelúja » n'est donc jamais « reprise » par son psaume, même au temps
  * qui ôte cet « Allelúja ».
  */
+import { endsWithMissingMark } from '../../text/kept-references.ts';
 
 /** Une forme du mot, comme `$alleluia_regexp` (`allelúja`, `alleluia`…). */
 const ALLELUIA = 'allel[uú][ij]a';
@@ -29,12 +30,12 @@ const FINAL_PUNCTUATION = /\p{P}?\s*$/u;
 
 /**
  * Texte qui finit par « allelúja » : ajouté s'il n'y en a pas (« …verbis suis, allelúja. »). Un texte vide le
- * reste.
+ * reste ; un texte qui finit par la marque d'une cible absente la garde entière.
  * @param text Antienne, verset ou réponse.
  * @param word « Allelúja », tel que la base l'écrit (`readAlleluiaWord`).
  */
 export function ensureSingleAlleluia(text: string, word: string): string {
-  if (text === '' || ENDS_WITH_ALLELUIA.test(text)) return text;
+  if (text === '' || ENDS_WITH_ALLELUIA.test(text) || endsWithMissingMark(text)) return text;
   return text.replace(FINAL_PUNCTUATION, () => `, ${word.toLowerCase()}.`);
 }
 
@@ -61,15 +62,15 @@ export function buildAlleluiaAntiphon(word: string): string {
 }
 
 /**
- * Verset et réponse du temps pascal : « allelúja » à la fin de chacun (`postprocess_vr`).
+ * Verset et réponse du temps pascal : « allelúja » à la fin de chacun (`postprocess_vr`). DO ne garde que les deux
+ * premières parts, et met toujours un saut de ligne entre elles, même sans réponse. Une ligne chacune ici : DO laisse
+ * une ligne vide entre elles quand le verset avait déjà le sien.
  * @param text « V. … », puis « R. … ».
  * @param word « Allelúja », tel que la base l'écrit.
  */
 export function addAlleluiaToVersicle(text: string, word: string): string {
-  const response = text.search(/^\s*R\/?\./mu);
-  if (response === -1) return ensureSingleAlleluia(text, word);
-  const parts = [text.slice(0, response).trimEnd(), text.slice(response)];
-  return parts.map((part) => ensureSingleAlleluia(part, word)).join('\n');
+  const [versicle = '', response = ''] = text.split(/(?=^\s*R\/?\.)/mu);
+  return `${ensureSingleAlleluia(versicle, word).trimEnd()}\n${ensureSingleAlleluia(response, word)}`;
 }
 
 /** Où en est la lecture d'un répons bref : réponses « R. » passées, verset ouvert, répons fini. */

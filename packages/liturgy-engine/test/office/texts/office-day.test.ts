@@ -170,6 +170,26 @@ describe('describeOfficeTextDay', () => {
     });
   });
 
+  it("l'office pour ses propres détails : titre et mémoire seulement, jamais son commun ni ses règles brutes", () => {
+    const memory = {
+      title: 'Titulus Duplex II classis',
+      commemorated: { file: 'Tempora/Pent19-3', side: 2 },
+      commemorationTitle: 'Commemoratio ficta',
+    };
+    const office = { ...base, kind: 'day', monthWeek: null, scriptureFile: null, ...memory };
+    const day = describeOfficeTextDay(
+      office as unknown as HourOffice,
+      office as unknown as HourOffice,
+      withFiles(),
+    );
+    const { date, dayOfWeek, side, week, file } = base;
+    expect(day).toEqual({
+      ...{ date, dayOfWeek, hour: 'lauds', side, week, file, monthWeek: null, votive: 'Hodie' },
+      ...{ rule: 'ex C11;', commune: { type: 'ex', file: 'Commune/C11' }, scriptureFile: null },
+      ...memory,
+    });
+  });
+
   it('commun : sa forme pascale au temps pascal seulement', () => {
     const describeCommon = (week: string) => {
       const office = { ...base, week, kind: 'day', commune: { type: 'ex', name: 'C2' } };

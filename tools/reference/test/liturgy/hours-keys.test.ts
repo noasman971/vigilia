@@ -1,13 +1,18 @@
 // Clés des heures : noms, valeurs lues, et aucune partie de l'oracle sans clé.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { REPOSITORY_ROOT } from '@vigilia/content-builder';
 import { OFFICE_HOURS } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
 import type { ComparableValue } from '../../src/liturgy/comparable-day.ts';
+import { readHoursExpectedCounts } from '../../src/liturgy/hours-expected-counts.ts';
 import {
   HOUR_IDS,
   HOUR_KEYS,
   describeHourId,
   findHourKey,
   listUncoveredParts,
+  type HourId,
 } from '../../src/liturgy/hours-keys.ts';
 import {
   HOUR_LIST_PARTS,
@@ -15,6 +20,7 @@ import {
   ORACLE_HOUR_NAMES,
   type OracleHour,
 } from '../../src/liturgy/hours-line.ts';
+import { HOURS_EXPECTED_COUNTS_PATH } from '../../src/liturgy/hours-paths.ts';
 import { createHour, createHourContent, createHourState } from './hours-fixtures.ts';
 
 function read(family: string, hour: OracleHour): ComparableValue {
@@ -48,6 +54,55 @@ describe('familles', () => {
 
   test('prières : une clé partout, sauf à Matines, pour voir aussi celles que Vigilia dirait de trop', () => {
     expect(HOUR_IDS.filter((hour) => findHourKey(`hours.${hour}.preces`) === null)).toEqual(['matins']);
+  });
+});
+
+describe('README : clés inactives', () => {
+  const HOUR_NAMES: Readonly<Record<string, HourId>> = {
+    Matines: 'matins',
+    Laudes: 'lauds',
+    Prime: 'prime',
+    Tierce: 'terce',
+    Sexte: 'sext',
+    None: 'none',
+    Vêpres: 'vespers',
+    Complies: 'compline',
+  };
+  const README = readFileSync(join(REPOSITORY_ROOT, 'tools', 'reference', 'README.md'), 'utf8').replace(
+    /\s+/gu,
+    ' ',
+  );
+  const { comparedKeys } = readHoursExpectedCounts(HOURS_EXPECTED_COUNTS_PATH);
+  const families = HOUR_KEYS.map(({ family }) => family);
+  const inactive = families.filter((family) => comparedKeys[family] !== 'active');
+
+  /** Lignes « inactives à Laudes, à Vêpres (4) : `prelude`, `ownConclusion`. » : nombre écrit, et clés nommées. */
+  const lines = [
+    ...README.matchAll(/- inactives ((?:à \p{L}+(?:, )?)+) \((\d+)\) : ((?:`\w+`(?:, )?)+)\./gu),
+  ].map(([, hours, count, keys]) => ({
+    count: Number(count),
+    families: [...hours!.matchAll(/à (\p{L}+)/gu)].flatMap(([, hour]) =>
+      [...keys!.matchAll(/`(\w+)`/gu)].map(([, key]) => `hours.${HOUR_NAMES[hour!]}.${key}`),
+    ),
+  }));
+
+  test('chacune est nommée, une fois, et le compte est juste', () => {
+    expect(lines.flatMap((line) => line.families).sort()).toEqual([...inactive].sort());
+    expect(lines.map((line) => line.count)).toEqual(lines.map((line) => line.families.length));
+    expect(README).toContain(
+      `${families.length - inactive.length} clés actives sur ${families.length}. Des ${inactive.length} autres,`,
+    );
+  });
+
+  test('prélude et conclusion propre inactives : l’heure entière, qui les contient, est comparée', () => {
+    const hours = HOUR_IDS.filter(
+      (hour) =>
+        inactive.includes(`hours.${hour}.prelude`) || inactive.includes(`hours.${hour}.ownConclusion`),
+    );
+    for (const hour of hours) {
+      expect(inactive).not.toContain(`hours.${hour}.script`);
+      expect(inactive).not.toContain(`hours.${hour}.text`);
+    }
   });
 });
 
@@ -128,12 +183,40 @@ describe('valeurs', () => {
     expect(read('hours.matins.teDeum', createHour({ hour: 'Matutinum' }))).toBeNull();
   });
 
-  test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché', () => {
+  test('appel de psaume : les espaces que le tableau du psautier y laisse ne comptent pas', () => {
+    const lines = 'Ant. Ficta.\n&psalm(- 26,7,14)\n&psalm( 27)\n&psalm(28) &psalm( 29)';
+    const expected = 'Ant. Ficta.\n&psalm(-26,7,14)\n&psalm(27)\n&psalm(28) &psalm( 29)\n';
+    const [section] = createHour().sections;
+    const content = createHourContent({ psalmody: lines });
+    const hour = createHour({ content, sections: [{ ...section!, script: lines }] });
+    expect(read('hours.lauds.psalmody', hour)).toBe(expected);
+    expect(read('hours.lauds.script', hour)).toEqual([`#Pars ficta\n${expected}`]);
+  });
+
+  test('appel de psaume : l’espace avant la parenthèse, à Matines, non plus', () => {
+    const nocturns = [{ psalmody: '&psalm(9,2,11 )\n&psalm(-9,12,21  )\n&psalm(10) ', versicle: null }];
+    const hour = createHour({ hour: 'Matutinum', content: createHourContent({ nocturns }) });
+    expect(read('hours.matins.nocturns', hour)).toEqual([
+      '&psalm(9,2,11)\n&psalm(-9,12,21)\n&psalm(10)\n',
+      '',
+    ]);
+  });
+
+  test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché sans sa mise en page', () => {
     const [section] = createHour().sections;
     const hour = createHour({
       sections: [section!, { ...section!, label: 'Vacua', script: null, display: null }],
     });
     expect(read('hours.lauds.script', hour)).toEqual(['#Pars ficta\nLinea ficta.\n&voca\n', '#Vacua\n']);
-    expect(read('hours.lauds.text', hour)).toBe('Linea ficta.\nTextus.\n');
+    // L'étiquette et les blancs ne comptent pas ; une heure sans aucun texte vaut `null`.
+    const display = 'Pars ficta <<{anticipatur}>>\n/:1:/ Linea ficta.<br/>\nTextus.';
+    const shown = createHour({
+      sections: [
+        { ...section!, display },
+        { ...section!, display: null },
+      ],
+    });
+    expect(read('hours.lauds.text', shown)).toBe('1Lineaficta.Textus.');
+    expect(read('hours.lauds.text', createHour({ sections: [] }))).toBeNull();
   });
 });

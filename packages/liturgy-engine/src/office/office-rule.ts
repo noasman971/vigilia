@@ -92,6 +92,7 @@ export const RULE_WORDS: readonly RuleWord[] = [
     /^Responsory Feria$/i,
     /^Feria Te Deum$/i,
     /^no Te Deum$/,
+    /^StJamesRule=(?:1 )?[a-z,|á]+$/i,
   ),
   // Psaumes et antiennes (11.2).
   ...words(
@@ -138,8 +139,9 @@ export const RULE_WORDS: readonly RuleWord[] = [
     /^No prima vespera$/i,
     /^No secunda vesperas?$/i,
   ),
-  // `sm` l. 905-913, 1878-1879 : seuls les jours contraires au Code en changent (`docs/office.md`, 5.5).
-  ...words('not-ported', /^StJamesRule=(?:1 )?[a-z,|á]+$/i, /^Initia cum Responsory$/i),
+  // `sm` l. 1878-1879 : reports de l'Écriture. Un seul joue en 1960, le 12 janvier avant un dimanche 13, et le moteur
+  // le connaît sans ce mot (`january12Scripture` ; `docs/office.md`, 5.5).
+  ...words('not-ported', /^Initia cum Responsory$/i),
   ...words(
     'other-versions',
     // `sm` l. 398 (script affiché), 408 (trident).
@@ -302,6 +304,11 @@ function readLessonsFromCommune(rule: RuleLines): readonly NocturnLessonsSource[
   });
 }
 
+/** Livres d'un apôtre (`sm` l. 905). DO finit le nom à une espace ou à la fin de la ligne. */
+function readApostleBooks(rule: RuleLines): readonly string[] {
+  return /StJamesRule=((?:1 )?[a-z,|á]+)(?=\s|$)/i.exec(rule.text)?.[1]!.split(/[,|]/) ?? [];
+}
+
 /** *Te Deum* : « no Te Deum », avec cette casse, l'emporte (`sm` l. 1515, 1521). */
 function readTeDeum(rule: RuleLines): MatinsRule['teDeum'] {
   if (matchesRule(rule, /no Te Deum/)) return 'omitted';
@@ -322,6 +329,7 @@ function readMatinsRule(rule: RuleLines): MatinsRule {
     firstNocturnOnlyIn: readFirstNocturnRestriction(rule),
     usesOccurringScripture: matchesRule(rule, /scriptura1960/i), // sm 869, 1353, 1954
     lessonsFromCommune: readLessonsFromCommune(rule),
+    apostleBooks: readApostleBooks(rule),
     specialLesson: readNumber(rule, /Special Lectio ([0-9]+)/), // sm 1078, avec cette casse
     hasFerialResponsories: matchesRule(rule, /Responsory Feria/i), // sm 1352
     teDeum: readTeDeum(rule),

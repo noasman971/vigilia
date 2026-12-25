@@ -57,6 +57,7 @@ export function createPrayerContext(
   { concurrentFile, kind = 'day', ...given }: TestPrayerOffice = {},
   texts: readonly TestHeader[] = TEST_PRAYERS,
   hasRequiemInsteadOfGloria = false,
+  decisions = createDecisionContext(),
 ): PrayerContext {
   const base = {
     hour: 'vespers',
@@ -88,7 +89,7 @@ export function createPrayerContext(
       domain: 'horas',
       date: parseCivilDate('2026-08-05'),
       conditions,
-      decisions: createDecisionContext(),
+      decisions,
       sources: [],
     },
   };

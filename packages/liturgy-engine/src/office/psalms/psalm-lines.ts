@@ -10,20 +10,15 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import type { TextReader, TextSource } from '../../text/text-resolution.ts';
-import type { PsalmReference, PsalmVerseReference } from '../office-types.ts';
+import type { CanticleHeading, PsalmReference, PsalmVerseReference } from '../office-types.ts';
+
+export type { CanticleHeading } from '../office-types.ts';
 
 /** Dernier psaume. Au-delà, les numéros de DO sont des cantiques. */
 const LAST_PSALM = 150;
 
 /** Au-delà, plus aucun titre dans le fichier (`psalm` l. 595). */
 const LAST_TITLED_CANTICLE = 299;
-
-/** Titre d'un cantique et son lieu dans l'Écriture : « Canticum Zachariæ », « Luc. 1:68-79 ». */
-export type CanticleHeading = {
-  readonly title: string;
-  /** Lieu tel que la base l'écrit ; pour un cantique coupé, les versets dits (`psalm` l. 611). */
-  readonly place: string;
-};
 
 /** Fichier lu : titre, lignes, et rang de la première (comptée depuis 1). */
 export type PsalmFile = {

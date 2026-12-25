@@ -10,15 +10,19 @@ import {
   removeAntiphonAlleluias,
   resolveInlineAlleluias,
 } from '../../../src/office/prayers/alleluia.ts';
-import {
-  addPaschalAlleluiaToAntiphon,
-  addPaschalAlleluiaToVersicle,
-  finishShortResponsory,
-  settleAlleluias,
-} from '../../../src/office/prayers/seasonal-alleluia.ts';
-import { createPrayerContext, listNotedRules } from '../../support/office-prayers.ts';
+import { isAlleluiaAdded, type PrayerContext } from '../../../src/office/prayers/prayer-context.ts';
+import { finishShortResponsory, settleAlleluias } from '../../../src/office/prayers/seasonal-alleluia.ts';
+import { addPaschalAlleluia } from '../../../src/office/texts/alleluia-endings.ts';
+import { createDecisionContext } from '../../support/calendar-data.ts';
+import { createPrayerContext, listNotedRules, TEST_PRAYERS } from '../../support/office-prayers.ts';
 
 const WORD = 'Allelúja';
+
+/** Antienne ou verset tel qu'il se dit ce jour-là (`completeAntiphon`, `completeVersicle`). */
+const complete = ({ reader, office }: PrayerContext, text: string, kind: 'antiphon' | 'versicle') =>
+  addPaschalAlleluia(reader, isAlleluiaAdded(office), { text, sources: [] }, kind).text;
+const completeAntiphon = (context: PrayerContext, text: string) => complete(context, text, 'antiphon');
+const completeVersicle = (context: PrayerContext, text: string) => complete(context, text, 'versicle');
 
 describe('un seul « Allelúja »', () => {
   it.each([
@@ -30,6 +34,8 @@ describe('un seul « Allelúja »', () => {
     ['Antiphona ficta. (Allelúja.)', 'Antiphona ficta. (Allelúja.)'],
     ['Allelúja ficta.', 'Allelúja ficta, allelúja.'],
     ['', ''],
+    // Marque d'une cible absente : gardée entière.
+    ['⟦manquant Ficta:Ant 1⟧', '⟦manquant Ficta:Ant 1⟧'],
   ])('« %s »', (text, expected) => {
     expect(ensureSingleAlleluia(text, WORD)).toBe(expected);
   });
@@ -53,7 +59,8 @@ describe('verset, répons bref, antienne', () => {
     expect(addAlleluiaToVersicle('V. Versus fictus, allelúja.\nR. Responsum fictum.', WORD)).toBe(
       'V. Versus fictus, allelúja.\nR. Responsum fictum, allelúja.',
     );
-    expect(addAlleluiaToVersicle('V. Versus solus.', WORD)).toBe('V. Versus solus, allelúja.');
+    // Un verset sans réponse finit par un saut de ligne, comme chez DO, qui les réunit toujours ainsi.
+    expect(addAlleluiaToVersicle('V. Versus solus.', WORD)).toBe('V. Versus solus, allelúja.\n');
   });
 
   it('répons bref entier : deux au répons et à la réponse du verset, un seul au verset suivant', () => {
@@ -114,9 +121,9 @@ describe('selon le jour, règle notée', () => {
   const PASCHAL = createPrayerContext({ week: 'Pasc2' });
 
   it('temps pascal : antienne, verset, répons bref', () => {
-    expect(addPaschalAlleluiaToAntiphon(PASCHAL, 'Antiphona ficta.')).toBe('Antiphona ficta, allelúja.');
+    expect(completeAntiphon(PASCHAL, 'Antiphona ficta.')).toBe('Antiphona ficta, allelúja.');
     expect(listNotedRules(PASCHAL)).toEqual(['psalmody.paschal-antiphon-alleluia']);
-    expect(addPaschalAlleluiaToVersicle(PASCHAL, 'V. Versus.\nR. Responsum.')).toBe(
+    expect(completeVersicle(PASCHAL, 'V. Versus.\nR. Responsum.')).toBe(
       'V. Versus, allelúja.\nR. Responsum, allelúja.',
     );
     expect(finishShortResponsory(PASCHAL, ['R.br. Primum: * Alterum.', '&Gloria'])).toEqual([
@@ -131,11 +138,11 @@ describe('selon le jour, règle notée', () => {
 
   it('un texte qui ne change pas ne note rien', () => {
     const paschal = createPrayerContext({ week: 'Pasc2' });
-    expect(addPaschalAlleluiaToAntiphon(paschal, 'Antiphona, allelúja.')).toBe('Antiphona, allelúja.');
-    expect(addPaschalAlleluiaToVersicle(paschal, '')).toBe('');
+    expect(completeAntiphon(paschal, 'Antiphona, allelúja.')).toBe('Antiphona, allelúja.');
+    expect(completeVersicle(paschal, '')).toBe('');
     const ordinary = createPrayerContext();
-    expect(addPaschalAlleluiaToAntiphon(ordinary, 'Antiphona.')).toBe('Antiphona.');
-    expect(addPaschalAlleluiaToVersicle(ordinary, 'V. Versus.')).toBe('V. Versus.');
+    expect(completeAntiphon(ordinary, 'Antiphona.')).toBe('Antiphona.');
+    expect(completeVersicle(ordinary, 'V. Versus.')).toBe('V. Versus.');
     expect(finishShortResponsory(ordinary, ['R.br. Primum.', '&Gloria', '&Gloria1'])).toEqual([
       'R.br. Primum.',
       '&Gloria1',
@@ -154,20 +161,27 @@ describe('selon le jour, règle notée', () => {
     expect(settleAlleluias(PASCHAL, 'Antiphona. (Allelúja.)')).toBe('Antiphona.  Allelúja. ');
   });
 
-  // Écart avec DO, qui n'ôte rien pendant la Semaine sainte : CR n. 195, explicite pour les antiennes.
-  it('Semaine sainte : ôté des antiennes seules ; Samedi saint : rien', () => {
+  // Une question du registre (`holyWeekAntiphonAlleluia`) : DO n'ôte rien, CR n. 195 l'ôte des antiennes.
+  it('Semaine sainte, réglage courant : ôté des antiennes seules ; Samedi saint : rien', () => {
+    const createCurrentContext = (dayOfWeek: 1 | 6) =>
+      createPrayerContext(
+        { week: 'Quad6', dayOfWeek },
+        TEST_PRAYERS,
+        false,
+        createDecisionContext('current'),
+      );
     const text = 'Ant. Antiphona, allelúja.\nR. Responsum, allelúja.';
-    const holyWeek = createPrayerContext({ week: 'Quad6', dayOfWeek: 1 });
+    const holyWeek = createCurrentContext(1);
     expect(settleAlleluias(holyWeek, 'R. Responsum, allelúja.')).toBe('R. Responsum, allelúja.');
     expect(listNotedRules(holyWeek)).toEqual([]);
     expect(settleAlleluias(holyWeek, text)).toBe('Ant. Antiphona.\nR. Responsum, allelúja.');
-    expect(listNotedRules(holyWeek)).toEqual(['psalmody.alleluia-omitted']);
-    const holySaturday = createPrayerContext({ week: 'Quad6', dayOfWeek: 6 });
+    expect(listNotedRules(holyWeek)).toEqual(['psalmody.holy-week-alleluia-omitted']);
+    const holySaturday = createCurrentContext(6);
     expect(settleAlleluias(holySaturday, text)).toBe(text);
   });
 
   it('mot absent de la base : rien n’est ajouté', () => {
     const empty = createPrayerContext({ week: 'Pasc2' }, []);
-    expect(addPaschalAlleluiaToAntiphon(empty, 'Antiphona.')).toBe('Antiphona.');
+    expect(completeAntiphon(empty, 'Antiphona.')).toBe('Antiphona.');
   });
 });

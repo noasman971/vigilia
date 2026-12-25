@@ -7,7 +7,7 @@
  * - une clé `content` que l'oracle laisse vide dans une heure « Special » est comptée `special`, sans
  *   comparaison : la fonction n'y est pas appelée ;
  * - une décision consultée pour demain change les Vêpres et les Complies d'aujourd'hui : un écart du soir est
- *   attribué aux décisions des deux jours réunies ;
+ *   attribué aux décisions des deux jours réunies ; une décision propre à une heure n'explique que cette heure ;
  * - une partie que l'oracle rend sans clé pour la lire est un problème, pas un silence.
  */
 import type { ComparableValue } from './comparable-day.ts';
@@ -44,7 +44,7 @@ export type HourKeyCounts = Record<HourUnitStatus, number>;
 /** Valeurs d'une heure selon Vigilia ; une clé absente vaut `null`. Clé : nom court (« winner »). */
 export type VigiliaHourValues = Readonly<Record<string, ComparableValue>>;
 
-/** Côté Vigilia des heures. Le moteur n'en a pas encore (`null` dans la commande) : lots L3 à L18. */
+/** Côté Vigilia des heures (`hours-engine-side.ts`). */
 export type HoursVigiliaSide = {
   readonly label: string;
   /**
@@ -52,8 +52,10 @@ export type HoursVigiliaSide = {
    * `normalizeHourText` (dans une liste, un élément absent est la chaîne vide), fichiers sans extension.
    */
   computeHour(date: string, hour: HourId, settings: VigiliaSettings): VigiliaHourValues;
-  /** Décisions consultées pour une date, toutes heures réunies. */
+  /** Décisions de l'office d'un jour : elles valent à chaque heure de ce jour, et le soir de la veille. */
   listDayDecisions(date: string, settings: VigiliaSettings): readonly AppliedDecisionTrace[];
+  /** Décisions que cette heure consulte d'elle-même : elles n'expliquent rien à une autre heure, ni la veille. */
+  listHourDecisions(date: string, hour: HourId, settings: VigiliaSettings): readonly AppliedDecisionTrace[];
 };
 
 /** Une unité qui diffère. */
@@ -112,7 +114,10 @@ function removeBlankLinesOf(value: ComparableValue): ComparableValue {
  * @param reference Valeur de Divinum Officium.
  * @param vigilia Valeur de Vigilia.
  */
-export function compareHourValues(reference: ComparableValue, vigilia: ComparableValue): HourUnitStatus {
+export function compareHourValues(
+  reference: ComparableValue,
+  vigilia: ComparableValue,
+): Exclude<HourUnitStatus, 'special'> {
   if (isEmptyValue(reference) && isEmptyValue(vigilia)) return 'bothEmpty';
   if (areComparableValuesEqual(reference, vigilia)) return 'identical';
   return areComparableValuesEqual(removeBlankLinesOf(reference), removeBlankLinesOf(vigilia))
@@ -131,7 +136,7 @@ export function isComparableForHour({ read, source }: HourKeyDefinition, hour: O
 }
 
 /**
- * Dates dont les décisions expliquent un écart d'une heure : le jour, et le lendemain pour le soir.
+ * Jours dont l'office explique un écart d'une heure : le jour, et le lendemain pour le soir.
  * @param date Date de l'heure.
  * @param hour Heure.
  */
@@ -174,11 +179,25 @@ function createPass(
   return { add, finish: () => ({ settings, countsByFamily, differences }) };
 }
 
+/** Décisions qui peuvent expliquer un écart d'une heure : celles des offices que lit l'heure, puis les siennes. */
+function createDecisionReader(side: HoursVigiliaSide, settings: VigiliaSettings) {
+  const idsByHour = new Map<string, readonly string[]>();
+  return (date: string, hour: HourId): readonly string[] => {
+    const key = `${date}|${hour}`;
+    const known = idsByHour.get(key);
+    if (known !== undefined) return known;
+    const ofDays = listAttributionDates(date, hour).flatMap((day) => side.listDayDecisions(day, settings));
+    const ids = listAttributableDecisions([...ofDays, ...side.listHourDecisions(date, hour, settings)]);
+    idsByHour.set(key, ids);
+    return ids;
+  };
+}
+
 /**
  * Attribue les écarts de la passe des réglages absents de la passe de fidélité, ou d'une autre valeur.
  * @param settingsPass Passe des réglages.
  * @param fidelityPass Passe de fidélité.
- * @param side Côté Vigilia, pour les décisions de chaque date.
+ * @param side Côté Vigilia, pour les décisions de chaque jour et de chaque heure.
  */
 export function attributeHourDifferences(
   settingsPass: HoursPass,
@@ -186,12 +205,7 @@ export function attributeHourDifferences(
   side: HoursVigiliaSide,
 ): AttributedHourDifference[] {
   const known = new Map(fidelityPass.differences.map((difference) => [difference.unit, difference]));
-  const tracesByDate = new Map<string, readonly AppliedDecisionTrace[]>();
-  const readTraces = (date: string): readonly AppliedDecisionTrace[] => {
-    const traces = tracesByDate.get(date) ?? side.listDayDecisions(date, settingsPass.settings);
-    tracesByDate.set(date, traces);
-    return traces;
-  };
+  const readDecisions = createDecisionReader(side, settingsPass.settings);
   return settingsPass.differences
     .filter(({ unit, vigiliaValue }) => {
       const same = known.get(unit);
@@ -199,8 +213,7 @@ export function attributeHourDifferences(
     })
     .map((difference) => {
       const [date, hour] = difference.unit.split('|') as [string, HourId];
-      const traces = listAttributionDates(date, hour).flatMap(readTraces);
-      return { difference, decisionIds: listAttributableDecisions(traces) };
+      return { difference, decisionIds: readDecisions(date, hour) };
     });
 }
 

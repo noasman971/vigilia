@@ -13,11 +13,13 @@
  */
 import type { ComparableValue } from './comparable-day.ts';
 import { identifyOfficeCommemoration } from './commemoration-key.ts';
+import { displayOracleHour } from './hours-display.ts';
 import {
   ORACLE_HOUR_NAMES,
   type HourListPart,
   type HourTextPart,
   type OracleHour,
+  type OracleHourContent,
   type OracleHourName,
 } from './hours-line.ts';
 import { mapDivinumOfficiumColor, normalizeFileName, normalizeLiturgyText } from './normalize-liturgy.ts';
@@ -47,12 +49,23 @@ const LAUDS_AND_VESPERS = ['lauds', 'vespers'] as const;
 const EVENING_HOURS = ['vespers', 'compline'] as const;
 
 /**
- * Texte d'une clé dans la forme comparée, pour les deux côtés : `normalizeLiturgyText` ; un texte vide ou fait de
+ * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête et en fin d'un appel de psaume ôtées. Le tableau
+ * du psautier en a (« 26(1-6), 26(7-14), 27 » ; « 9(2-11 ) » à Matines), et DO les garde : « &psalm(- 26,7,14) »,
+ * « &psalm( 27) », « &psalm(9,2,11 ) ». Le psaume est le même.
+ */
+function normalizeScriptLines(text: string): string {
+  return normalizeLiturgyText(text)
+    .replace(/^&psalm\((-?) +/gmu, '&psalm($1')
+    .replace(/^(&psalm\([^)\n]*?) +\)$/gmu, '$1)');
+}
+
+/**
+ * Texte d'une clé dans la forme comparée, pour les deux côtés : `normalizeScriptLines` ; un texte vide ou fait de
  * lignes vides vaut `null`.
  * @param text Texte d'avant l'affichage, ou `null`.
  */
 export function normalizeHourText(text: string | null): string | null {
-  const normalized = text === null ? '' : normalizeLiturgyText(text);
+  const normalized = text === null ? '' : normalizeScriptLines(text);
   return normalized === '' ? null : normalized;
 }
 
@@ -78,30 +91,33 @@ function defineList(part: HourListPart, hours: readonly HourId[]): HourKeyDefini
   return { key: part, source: 'content', hours, parts: [part], read };
 }
 
-/** Clés de Matines tirées des leçons ; une leçon ou un répons absents valent la chaîne vide. */
-function defineLessons(
-  key: string,
-  read: (lesson: OracleHour['content']['lessons'][number]) => string | null,
-): HourKeyDefinition {
+/**
+ * Nocturnes et leçons de Matines sous leurs clés, dans la forme comparée : la même lecture pour l'oracle et pour le
+ * moteur. Un nocturne : ses antiennes et ses psaumes, puis son verset. Une leçon ou un répons absents valent la chaîne
+ * vide.
+ * @param content Parties de Matines, avant l'affichage.
+ */
+export function readMatinsLists({
+  nocturns,
+  lessons,
+}: Pick<OracleHourContent, 'nocturns' | 'lessons'>): Readonly<
+  Record<'nocturns' | 'lessons' | 'responsories' | 'teDeum', ComparableValue>
+> {
+  const normalize = (text: string | null) => normalizeHourText(text) ?? '';
   return {
-    key,
-    source: 'content',
-    hours: ['matins'],
-    parts: ['lessons'],
-    read: (hour) => hour.content.lessons.map((lesson) => normalizeHourText(read(lesson)) ?? ''),
+    nocturns: nocturns.flatMap(({ psalmody, versicle }) => [normalize(psalmody), normalize(versicle)]),
+    lessons: lessons.map(({ lesson }) => normalize(lesson)),
+    responsories: lessons.map(({ responsory }) => normalize(responsory)),
+    teDeum: lessons.length === 0 ? null : lessons.some(({ hasTeDeum }) => hasTeDeum),
   };
 }
 
-function readTeDeum({ content }: OracleHour): ComparableValue {
-  return content.lessons.length === 0 ? null : content.lessons.some((lesson) => lesson.hasTeDeum);
-}
-
-/** Antiennes et psaumes, puis verset, nocturne après nocturne. */
-function readNocturns({ content }: OracleHour): ComparableValue {
-  return content.nocturns.flatMap(({ psalmody, versicle }) => [
-    normalizeHourText(psalmody) ?? '',
-    normalizeHourText(versicle) ?? '',
-  ]);
+function defineMatinsList(
+  key: keyof ReturnType<typeof readMatinsLists>,
+  part: 'nocturns' | 'lessons',
+): HourKeyDefinition {
+  const read = ({ content }: OracleHour): ComparableValue => readMatinsLists(content)[key];
+  return { key, source: 'content', hours: ['matins'], parts: [part], read };
 }
 
 /** Identifiants des mémoires dites, dans l'ordre : les mêmes que `horas.laudesCommemorations`. */
@@ -111,12 +127,16 @@ function readCommemorationIds({ commemorations, state }: OracleHour): Comparable
 
 /** Heure entière avant l'affichage : étiquette, puis lignes, section après section. */
 function readScript({ sections }: OracleHour): ComparableValue {
-  return sections.map(({ label, script }) => normalizeLiturgyText(`#${label}\n${script ?? ''}`));
+  return sections.map(({ label, script }) => normalizeScriptLines(`#${label}\n${script ?? ''}`));
 }
 
-/** Heure entière telle que Divinum Officium l'affiche, balises HTML ôtées. */
-function readDisplay({ sections }: OracleHour): ComparableValue {
-  return normalizeHourText(sections.flatMap(({ display }) => display ?? []).join('\n\n'));
+/**
+ * Heure entière telle que Divinum Officium l'affiche, mise en page ôtée : balises, blancs, étiquettes. Ces dernières sont
+ * dans `script`.
+ */
+function readDisplay(hour: OracleHour): ComparableValue {
+  const text = displayOracleHour(hour);
+  return text === '' ? null : text;
 }
 
 /** Clés, dans l'ordre des rapports. */
@@ -136,12 +156,12 @@ export const HOUR_KEY_DEFINITIONS: readonly HourKeyDefinition[] = [
   defineText('prelude', ['matins', 'lauds', 'vespers']),
   defineText('invitatory', ['matins']),
   defineText('hymn', HOUR_IDS),
-  { key: 'nocturns', source: 'content', hours: ['matins'], parts: ['nocturns'], read: readNocturns },
+  defineMatinsList('nocturns', 'nocturns'),
   defineList('absolutions', ['matins']),
   defineList('benedictions', ['matins']),
-  defineLessons('lessons', ({ lesson }) => lesson),
-  defineLessons('responsories', ({ responsory }) => responsory),
-  { key: 'teDeum', source: 'content', hours: ['matins'], parts: ['lessons'], read: readTeDeum },
+  defineMatinsList('lessons', 'lessons'),
+  defineMatinsList('responsories', 'lessons'),
+  defineMatinsList('teDeum', 'lessons'),
   defineText(
     'psalmody',
     HOUR_IDS.filter((hour) => hour !== 'matins'),

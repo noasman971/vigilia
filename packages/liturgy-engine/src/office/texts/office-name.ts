@@ -6,6 +6,12 @@
  * sa forme (`src/text/oration-names.ts`, `replaceNameDot`) : elle choisit la ligne de [Name] d'après l'oraison ;
  * l'office, d'après le texte à remplir. [Name] peut donner plusieurs cas du même nom : `Ant=` (vocatif, « O
  * Doctor óptime »), `Invit=` (génitif, invitatoire), `Oratio=`. Aucune déclinaison : sans nom, « N. » reste.
+ *
+ * `Invit=` ne sert jamais en 1960 : DO ne la prend qu'à un texte qui commence par « L » et porte « N.. » (nom et point
+ * final), et l'invitatoire des saintes femmes (`Commune/C7`, `C7a`) finit par « N. ». Le 21 août, seul jour qui a cette
+ * ligne, l'invitatoire dit donc l'accusatif de l'oraison. Suivi comme DO ; question au propriétaire : ADR 0010, section 10,
+ * point 35.
+ *
  * La section [Name] entre aux sources du texte dès que son nom y est mis, comme à la messe.
  */
 import { readOfficeText, type OfficeText, type OfficeTexts } from './office-texts.ts';

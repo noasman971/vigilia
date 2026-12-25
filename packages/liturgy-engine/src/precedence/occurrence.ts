@@ -3,8 +3,8 @@
 // THIRD_PARTY_LICENSES.md.
 /**
  * Occurrence d'un jour, dans un domaine (lot P10 ; ADR 0008, sections 3.4 et 5.4 ; `docs/calendrier.md`,
- * « Occurrence »). Part des candidats du calendrier (lot P09) ; ordre de DO : retraits du sanctoral, sinon
- * du temporal ; office de la Vierge le samedi ; dimanche dans l'octave de Noël ou abaissement en Avent et
+ * « Occurrence »). Part des candidats du calendrier (lot P09) ; ordre de DO : le soir, restrictions du
+ * sanctoral (lot L6, `evening-restrictions.ts`) ; retraits du sanctoral, sinon du temporal ; office de la Vierge le samedi ; dimanche dans l'octave de Noël ou abaissement en Avent et
  * en Carême ; jour dans l'octave de l'Épiphanie ; gagnant. Chaque domaine garde ses rangs ; la messe peut
  * recevoir le côté gagnant de l'office (décision `massPrecedenceRanks`, lot P12 : `forcedWinner`).
  */
@@ -12,6 +12,7 @@ import type { CalendarCandidates } from '../calendar/calendar-candidates.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import { lowerAdventLentFeast, lowerEpiphanyOctaveDay } from './advent-lent-lowering.ts';
 import { isChristmasOctaveSundayBranch, replaceChristmasOctaveSanctoral } from './christmas-octave-sunday.ts';
+import { restrictEveningSanctoral } from './evening-restrictions.ts';
 import { createLordsFeastReader } from './lords-feast.ts';
 import {
   createOccurrenceSide,
@@ -73,9 +74,10 @@ function applyRemovals(
   const hasLatinSanctoral = sanctoral.office !== null || sanctoral.lentOctaveRemoved !== null;
   const isBlockEntered = hasLatinSanctoral || temporal.substitution === null;
   if (!isBlockEntered) return { ...state, sanctoral: EMPTY_SIDE };
-  const removal = removeSanctoral(state, input);
+  const restricted = restrictEveningSanctoral(state, input);
+  const removal = removeSanctoral(restricted, input);
   if (removal.ruleId !== null) return removal.state;
-  return removeTemporal(state, input, readLordsFeast);
+  return removeTemporal(restricted, input, readLordsFeast);
 }
 
 /**
@@ -90,8 +92,8 @@ function applyAdjustments(state: OccurrenceState, input: OccurrenceInput): Occur
 }
 
 /**
- * Occurrence d'un jour, dans un domaine (jour même : Laudes pour l'office, messe). Règles de chaque
- * étape : catalogue (`RULE_CATALOGUE`) ; tableau des préséances : CR n. 91 (à vérifier).
+ * Occurrence d'un jour, dans un domaine, au moment de ses candidats (Laudes ou messe s'ils n'en ont pas).
+ * Règles de chaque étape : catalogue (`RULE_CATALOGUE`) ; tableau des préséances : CR n. 91 (à vérifier).
  * @param candidates Candidats du calendrier (`computeCalendarCandidates`).
  * @param input Contexte de l'occurrence (domaine des candidats).
  * @param forcedWinner Côté gagnant imposé (messe, `massPrecedenceRanks`), ou `null`.

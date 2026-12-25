@@ -91,7 +91,15 @@ function run(
   options: Partial<HoursCompareOptions> = {},
 ) {
   return runHoursComparison(
-    { mode: 'report', range: null, hoursOracle, oracle: join(root, 'calendar'), output: root, ...options },
+    {
+      mode: 'report',
+      range: null,
+      hoursOracle,
+      oracle: join(root, 'calendar'),
+      output: root,
+      base: join(root, 'aucune-base.sqlite'),
+      ...options,
+    },
     { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS, expected: createExpected(), side: null, ...input },
   );
 }
@@ -101,6 +109,7 @@ const AGREEING_SIDE: HoursVigiliaSide = {
   label: 'factice',
   computeHour: () => ({ winner: 'Sancti/99-01', script: ['#Pars ficta\nLinea ficta.\n&voca\n'] }),
   listDayDecisions: () => [],
+  listHourDecisions: () => [],
 };
 
 let oracle = '';
@@ -148,7 +157,7 @@ describe('runHoursComparison', () => {
 
   test('clé active sans moteur : un problème, pas un silence', () => {
     const expected = createExpected({ 'hours.lauds.winner': 'active' });
-    expect(run(oracle, { expected }).problems).toEqual([expect.stringMatching(/ne calcule pas encore/u)]);
+    expect(run(oracle, { expected }).problems).toEqual([expect.stringMatching(/sans côté Vigilia/u)]);
   });
 
   test('écart de fidélité, et écart des réglages sans décision : deux problèmes par unité, au plus', () => {
@@ -179,6 +188,7 @@ describe('runHoursComparison', () => {
         winner: policy === 'current' && date === '2026-02-28' ? 'Sancti/99-09' : 'Sancti/99-01',
       }),
       listDayDecisions: (date) => (date === '2026-03-01' ? [trace] : []),
+      listHourDecisions: () => [],
     };
     const outcome = run(oracle, { expected: createExpected({ 'hours.vespers.winner': 'active' }), side });
     expect(outcome.problems).toEqual([]);

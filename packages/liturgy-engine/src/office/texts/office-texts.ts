@@ -40,10 +40,15 @@ export type OfficeTexts = {
 /** Texte lu, et d'où il vient. `text` finit par « \n » s'il est rendu tel que la base le donne. */
 export type OfficeText = { readonly text: string; readonly sources: readonly HourTextSource[] };
 
-/** Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une). */
-function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
+/**
+ * Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une).
+ * @param reader Lecteur de l'heure.
+ * @param file Fichier de l'office, ou d'une mémoire (lot L11).
+ * @param side Côté dont il est lu ; `1` : l'office du lendemain.
+ */
+export function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
   if (side !== 1) return openOfficeFile(reader, file);
-  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date));
+  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date, reader.monthWeekReading));
 }
 
 /**
@@ -59,6 +64,7 @@ export function createOfficeTexts(
     ...input,
     domain: 'horas',
     date: day.date,
+    monthWeekReading: day.monthWeekReading,
     conditions: createOfficeConditionContext(day),
     sources: [],
     office: { isPaschaltide: day.week.includes('Pasc') },
@@ -87,26 +93,38 @@ export function describeTextProvenance(file: FileId): HourTextProvenance {
   return /^Psalterium\/(?!Common\/)/.test(file) ? 'psalter' : 'ordinary';
 }
 
+/**
+ * Vrai si le « commun » d'un office en est un. DO nomme ainsi tout office que le rang ou la [Rule] cite (« ex … »), une
+ * fête comprise : le jour de Pâques pour son octave, l'Épiphanie pour le 13 janvier.
+ * @param file Fichier cité.
+ */
+export function isCommonOfSaints(file: FileId): boolean {
+  return describeTextProvenance(file) === 'common';
+}
+
 /** Source d'une section entière. */
 function describeSource(source: TextSource): HourTextSource {
   return { ...source, lines: null, provenance: describeTextProvenance(source.file) };
 }
 
+/** Ce qu'il faut pour lire une section : le lecteur seul. Un `OfficeTexts` et un `PrayerContext` conviennent. */
+export type TextAccess = Pick<OfficeTexts, 'reader'>;
+
 /**
  * Section d'un fichier ouvert, ou `null` si elle n'existe pas ce jour-là (`exists` de Perl). Une section dont les
  * conditions ôtent toutes les lignes existe : son texte est vide.
- * @param texts Textes de l'heure.
+ * @param access Textes de l'heure.
  * @param office Fichier ouvert, ou `null`.
  * @param section Section.
  */
 export function readOfficeText(
-  texts: OfficeTexts,
+  { reader }: TextAccess,
   office: OfficeFile | null,
   section: string,
 ): OfficeText | null {
   if (office === null) return null;
   const sources: TextSource[] = [];
-  const text = readOfficeSection({ ...texts.reader, sources }, office, section);
+  const text = readOfficeSection({ ...reader, sources }, office, section);
   return text === null ? null : { text, sources: sources.map(describeSource) };
 }
 
@@ -132,10 +150,10 @@ export function readCommuneText(texts: OfficeTexts, section: string): OfficeText
 
 /**
  * Section d'un fichier lu par `setupstring`, sans semaine du mois : psautier, prières, commun cité.
- * @param texts Textes de l'heure.
+ * @param access Textes de l'heure.
  * @param file Fichier.
  * @param section Section.
  */
-export function readFileText(texts: OfficeTexts, file: FileId, section: string): OfficeText | null {
-  return readOfficeText(texts, { file, overlay: null }, section);
+export function readFileText(access: TextAccess, file: FileId, section: string): OfficeText | null {
+  return readOfficeText(access, { file, overlay: null }, section);
 }

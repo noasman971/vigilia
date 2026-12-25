@@ -21,6 +21,7 @@ import {
   type CivilDate,
   type DayOfWeek,
 } from '../../dates/civil-date.ts';
+import type { MonthWeekReading } from '../../dates/month-week.ts';
 import type { CommuneReference } from '../../precedence/precedence.ts';
 import { computeDayNameForCondition, computeTempusId } from '../../text/text-conditions.ts';
 import type { HourOffice, LittleOffice, OfficeHour, OfficeSide } from '../office-types.ts';
@@ -62,8 +63,10 @@ export type OfficeTextDay = {
   readonly side: OfficeSide;
   /** Semaine de l'office (`$dayname[0]`). */
   readonly week: string;
-  /** Semaine du mois de l'office (`$monthday`), ou `null`. */
+  /** Semaine du mois de l'office (`$monthday`), ou `null`. Elle ne sert qu'aux conditions. */
   readonly monthWeek: string | null;
+  /** Semaines omises en octobre et en novembre : de là vient la semaine dont chaque fichier reçoit les sections. */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
   /** Fichier de l'office (`$winner`). */
   readonly file: FileId;
   /**
@@ -87,7 +90,7 @@ export type OfficeTextDay = {
   readonly votive: 'Hodie' | 'C12';
 };
 
-/** Ce qu'un `HourOffice` ne dit pas, et que ses textes lisent. */
+/** Titres et office commémoré, que les textes lisent. Un `HourOffice` les donne ; un `LittleOffice` n'en a pas. */
 export type OfficeTextDetails = Pick<OfficeTextDay, 'title' | 'commemorated' | 'commemorationTitle'>;
 
 /**
@@ -103,11 +106,12 @@ export function isEveningHour(hour: OfficeHour): boolean {
  * l'office des premières Vêpres. DO ajoute 1 au jour de l'année sans changer d'année ni de mois ; le
  * résultat est celui du lendemain, 31 décembre compris (l'Avent a fermé les semaines du mois).
  * @param date Jour civil.
+ * @param reading Lecture des semaines omises en octobre et en novembre ; absente : celle de DO.
  */
-export function computeNextDayMonthWeek(date: CivilDate): string | null {
+export function computeNextDayMonthWeek(date: CivilDate, reading?: MonthWeekReading): string | null {
   const dayOfYear = computeDayOfYear(date);
   if (dayOfYear === countDaysInYear(date.year)) return null;
-  return computeOfficeMonthWeek(convertDayOfYearToDate(date.year, dayOfYear + 1));
+  return computeOfficeMonthWeek(convertDayOfYearToDate(date.year, dayOfYear + 1), reading);
 }
 
 /**
@@ -133,7 +137,9 @@ export function resolveCommuneFile(
  * Jour d'une heure calculée. Le Petit Office lit ses textes sous `C12` : DO met l'Écriture courante à la place
  * de la mémoire (`hc` l. 1896-1898), et n'a pas de semaine du mois propre.
  * @param office Office de l'heure.
- * @param details Titres et office commémoré, que `HourOffice` ne donne pas encore.
+ * @param details Titres et office commémoré : l'office lui-même (`HourOffice`), ou ce que lit le Petit Office. Seuls ces
+ *   trois champs y sont pris. Le titre d'un `HourOffice` n'a pas la ligne du commun : ceux qui la cherchent (« Doctor »,
+ *   « Vigilia ») y trouvent les mêmes mots (lot L6).
  * @param texts Existence d'un fichier (commun pascal).
  */
 export function describeOfficeTextDay(
@@ -142,6 +148,7 @@ export function describeOfficeTextDay(
   texts: Pick<TextLookup, 'hasFile'>,
 ): OfficeTextDay {
   const { date, dayOfWeek, hour, side, week, file, commune } = office;
+  const { title, commemorated, commemorationTitle } = details;
   const isPaschaltide = /Pasc/.test(week);
   return {
     date,
@@ -151,11 +158,14 @@ export function describeOfficeTextDay(
     week,
     file,
     monthWeek: office.kind === 'day' ? office.monthWeek : computeOfficeMonthWeek(date),
+    monthWeekReading: office.kind === 'day' ? office.monthWeekReading : undefined,
     rule: office.ruleLines.office.text,
     commune: commune === null ? null : resolveCommuneFile(commune, isPaschaltide, texts),
     scriptureFile: office.kind === 'day' ? office.scriptureFile : null,
     votive: office.kind === 'day' ? 'Hodie' : 'C12',
-    ...details,
+    title,
+    commemorated,
+    commemorationTitle,
   };
 }
 

@@ -37,6 +37,10 @@ const RULES_WITHOUT_CODE_CITATION: Readonly<Record<string, string>> = {
     'VAR n. 23 seul (féries du 7 au 12 janvier), comme le tableau de l’ADR 0008, section 5.4',
   'calendar.leap-year-sanctoral-key':
     'CAL (février) et TAB (année bissextile) seuls, comme la décision leapYearFeasts du registre',
+  'concurrence.all-souls-on-saturday':
+    'VAR n. 58 seul (2 novembre un samedi), comme docs/office.md, section 3.2',
+  'concurrence.eve-of-all-souls':
+    'VAR n. 58 seul (Vêpres des défunts passées au jour même), comme docs/office.md, section 3.2',
   'mass.ordinary-prayer-for-peace':
     'OM seul : une rubrique de l’Ordo l’omet aux défunts, le Code n’en parle pas',
 };
@@ -82,6 +86,14 @@ describe('catalogue des règles', () => {
     const declared = new Set(ENTRIES.flatMap(([, entry]) => entry.decisionIds));
     const missing = RUBRIC_DECISION_IDS.filter((id) => hasDecisionPoint(id) && !declared.has(id));
     expect(missing).toEqual([]);
+  });
+
+  it('mémoire ordinaire écartée des Vêpres : la fin du n. 108 seule, jamais les n. 111a ou 111b, qui comptent les mémoires', () => {
+    // 1 179 soirs de 2020-2050, chacun d'un saint en mémoire ordinaire (relecture du lot L7).
+    for (const ruleId of ['day-memory-without-vespers', 'low-rank-ends-before-vespers'] as const) {
+      const { citations } = getRuleCatalogueEntry(`concurrence.${ruleId}`);
+      expect(citations.map(formatRubricCitation), ruleId).toEqual(['CR n. 108']);
+    }
   });
 
   it('citations rendues comme dans le registre', () => {
