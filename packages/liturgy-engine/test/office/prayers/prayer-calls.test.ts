@@ -164,7 +164,7 @@ describe('autres appels', () => {
   it('fonctions qui rendent une section, et Divinum auxilium', () => {
     expect(textOf(context, '&Domine_labia')).toBe('V. Labia ficta.');
     expect(textOf(context, '&Deus_in_adjutorium')).toBe('V. Adjutorium fictum.');
-    // Sans la ligne « !Te Deum » que DO ajoute : le titre revient au bloc des Matines (lot L13).
+    // Sans la ligne « !Te Deum » que DO ajoute : le titre est celui du paragraphe des Matines.
     expect(textOf(context, '&teDeum')).toBe('v. Laus longa ficta.');
     expect(textOf(context, '&Divinum_auxilium')).toBe('V. Auxilium fictum.\nR. Fiat.');
   });

@@ -48,12 +48,14 @@ const LAUDS_AND_VESPERS = ['lauds', 'vespers'] as const;
 const EVENING_HOURS = ['vespers', 'compline'] as const;
 
 /**
- * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête d'un appel de psaume ôtées. Le tableau du
- * psautier en a (« 26(1-6), 26(7-14), 27 »), et DO les garde : « &psalm(- 26,7,14) », « &psalm( 27) ». Le psaume est le
- * même.
+ * Lignes d'une heure : `normalizeLiturgyText`, puis les espaces en tête et en fin d'un appel de psaume ôtées. Le tableau
+ * du psautier en a (« 26(1-6), 26(7-14), 27 » ; « 9(2-11 ) » à Matines), et DO les garde : « &psalm(- 26,7,14) »,
+ * « &psalm( 27) », « &psalm(9,2,11 ) ». Le psaume est le même.
  */
 function normalizeScriptLines(text: string): string {
-  return normalizeLiturgyText(text).replace(/^&psalm\((-?) +/gmu, '&psalm($1');
+  return normalizeLiturgyText(text)
+    .replace(/^&psalm\((-?) +/gmu, '&psalm($1')
+    .replace(/^(&psalm\([^)\n]*?) +\)$/gmu, '$1)');
 }
 
 /**

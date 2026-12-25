@@ -10,6 +10,7 @@ import { createTestMajorHour, type TestMajorHour } from '../../support/major-hou
 
 const readItem = (item: HourScriptItem): string => {
   if (item.kind === 'script') return item.text;
+  if (item.kind === 'call') return item.token;
   return item.kind === 'absence' ? `<${item.section}>` : `<${item.reason}>`;
 };
 

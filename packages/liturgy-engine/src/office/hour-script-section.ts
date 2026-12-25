@@ -119,9 +119,10 @@ export function createFixedBlock(
   return { title: null, items: [{ kind: 'script', text: lines.join('\n'), sources }] };
 }
 
-/** Lignes d'un morceau : une absence se voit, comme dans la base ; une omission n'a pas de ligne. */
+/** Lignes d'un morceau : une absence se voit, comme dans la base ; une omission n'a pas de ligne ; un appel reste. */
 function listItemTexts(item: HourScriptItem): readonly string[] {
   if (item.kind === 'script') return [item.text];
+  if (item.kind === 'call') return [item.token];
   return item.kind === 'absence' ? [describeMissingTarget(item)] : [];
 }
 

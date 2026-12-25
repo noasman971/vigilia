@@ -90,7 +90,7 @@ function readDivinumAuxilium(context: PrayerContext): PrayerValue {
  * Fonctions de l'office, par leur nom dans DO.
  *
  * Écart de forme : `teDeum` de DO rend d'abord une ligne de titre, « !Te Deum » (`hs` l. 21-24). Elle n'est pas dans la
- * base ; le moteur rend l'hymne seule. Le titre revient au bloc des Matines (`HourBlock.title`, lot L13).
+ * base ; le moteur rend l'hymne seule. Le titre est celui du paragraphe des Matines (`HourBlock.title`).
  */
 const PRAYER_FUNCTIONS: ReadonlyMap<string, PrayerFunction> = new Map<string, PrayerFunction>([
   ['&Gloria', (context) => readGloriaPatri(context, 'psalm')],

@@ -170,6 +170,18 @@ Porté pour l'office (phase 5, lot L11 ; règles dans `docs/office.md`, section 
 mémoires est lue dans `HourOffice.commemorations` ; ce dossier n'en choisit aucune. Un texte que la base n'a pas est une
 absence. Tests sans base : `test/office/orations/`, par la table des fournisseurs.
 
+Porté pour l'office (phase 5, lot L12 ; règles dans `docs/office.md`, sections 5.1 à 5.4) : la **partie chantée des
+Matines** (`src/office/matins/`). `computeMatinsPlan` rend le type de l'office, l'invitatoire, l'hymne et les nocturnes :
+psaumes sous leurs antiennes, verset (décision `singleNocturnSundayVersicle`), absolution, bénédictions, rang des leçons.
+
+Porté pour l'office (phase 5, lot L13 ; règles dans `docs/office.md`, sections 5.5 et 5.6) : les **leçons de Matines**, même
+dossier. `computeMatinsLesson` rend une leçon, puis son répons ou le *Te Deum* ; `buildLessonCall` en fait les paragraphes de
+l'heure. Un « livre » (`lesson-book.ts`) dit d'où se lit chaque section, et l'explication nomme celui de la leçon lue ;
+`first-nocturn.ts` choisit l'Écriture que la [Rule] demande (décisions `january12Scripture`,
+`saintJamesEpistleBeginning`), `lesson-source.ts` la source de chaque leçon, `lesson-text.ts` son texte (décision
+`conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te Deum*. Matines ne manquent plus que
+de leur oraison (lot L11).
+
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
 `openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. De Laudes à Complies, les
@@ -276,7 +288,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (85 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `DECISION_POINTS_OF_THE_HOURS`, `hasDecisionPoint(id)`, `isDecisionOfTheHours(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré : l'ordinaire (`lowMassIncensation`) et les heures de l'office (treize, lot L7) ; vrai si le point est écrit et mesuré ; vrai si seules les heures la consultent. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (`aprilRogationLitanies`, `easterOctaveNuncDimittis`, `fridayBeforePentecostMagnificat`). |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `DECISION_POINTS_OF_THE_HOURS`, `hasDecisionPoint(id)`, `isDecisionOfTheHours(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré : l'ordinaire (`lowMassIncensation`) et les heures de l'office (treize, lot L7) ; vrai si le point est écrit et mesuré ; vrai si seules les heures la consultent. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (`aprilRogationLitanies`, `easterOctaveNuncDimittis`, `fridayBeforePentecostMagnificat`, `singleNocturnSundayVersicle`, `january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |

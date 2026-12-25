@@ -69,6 +69,13 @@ export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
   'easterOctaveNuncDimittis',
   // Antienne du Magníficat : `office/lauds-vespers/gospel-canticle.ts` (lot L10).
   'fridayBeforePentecostMagnificat',
+  // Verset du dimanche à un nocturne : `office/matins/nocturns.ts` (lot L12).
+  'singleNocturnSundayVersicle',
+  // Écriture du 12 janvier, début de l'épître de S. Jacques : `office/matins/first-nocturn.ts` (lot L13).
+  'january12Scripture',
+  'saintJamesEpistleBeginning',
+  // Leçon du 25 janvier : `office/matins/lesson-text.ts` (lot L13).
+  'conversionOfSaintPaulLesson',
 ];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);

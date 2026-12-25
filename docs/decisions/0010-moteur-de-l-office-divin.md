@@ -62,8 +62,9 @@ les vrais gabarits, et une heure entière peut maintenant se comparer.
   `versiculum_ante_laudes`, `necrologium`.
 - **Papes** : `papal_rule`, `papal_prayer`, `papal_antiphon_dum_esset` à l'office. Leurs mots de règle n'existent que
   dans les dossiers monastiques.
-- **Reports d'Écriture** : `Stransfer`, `StJamesRule`, `tferifile`, `resolveitable`. Rien n'est porté avant la réponse
-  du propriétaire (section 9) : les seuls jours touchés sont contraires au Code.
+- **Reports d'Écriture** : `Stransfer`, `tferifile`, `resolveitable`. Le mécanisme n'est pas porté : une seule de ses lignes
+  joue en 1960, le 12 janvier, et son effet est l'option `do` de `january12Scripture`. `StJamesRule` est porté (lot L13) ;
+  le dimanche, option `do` de `saintJamesEpistleBeginning` (section 9).
 - **Antienne reprise avant le Carême** : `getseant` (`sp` l. 602-609, 631-642), que `getantvers` appelle à Vêpres. La
   table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300] : aucun jour de
   2020-2050. L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
@@ -160,7 +161,7 @@ la messe.
 | Sujet | Choix |
 |---|---|
 | Concurrence : branches de DO, ou Code ? | Branches et nombres de DO dans le moteur ; tableau par classes en test seulement |
-| `Stransfer`, `StJamesRule`, `tferifile`, `resolveitable` | Pas portés avant les réponses ; les écarts sont classés dans les deux cas |
+| `Stransfer`, `StJamesRule`, `tferifile`, `resolveitable` | Leur effet en 1960 est l'option `do` de deux entrées du registre (lot L13) ; le mécanisme général, non : une seule ligne joue |
 | `[Special Vespera 1]` de Pâques | Pas rendu : DO ne l'atteint jamais. Un test garde les IIes Vêpres du 4 avril 2026 |
 | `processConditionalLines` sur un `__preamble` | Interdit sur un psaume, l'invitatoire et l'Ordo de la messe ; **permis** sur les gabarits, dont les lignes se conditionnent à chaque appel (`ho` l. 597) |
 | Clés de comparaison | Une famille : `hours.<h>.*` |
@@ -222,7 +223,8 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
 faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents :
 **sept heures se composent en entier**, de Laudes à Complies, office, mémoires et textes choisis par le moteur, égales à DO
-chaque jour de 2020 à 2050. L12 et L13 en cours, une copie de travail chacun : il ne manque que Matines.
+chaque jour de 2020 à 2050. L12 et L13 faits, relus, corrigés, réunis aux précédents sur `feature/phase-5-huit-heures` :
+Matines se composent ; leurs clés restent à activer.
 
 ### 5.2 Contrat de chaque lot
 
@@ -345,11 +347,39 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   - **Pour L12 et L13.** L'oraison de Matines est écrite (`ORATION_PROVIDERS`) ; aucune clé ne la compare encore.
 - **L12.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
   Preuve : clés `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions` ; 21 janvier, 12 avril, 14 et 15 mai,
-  1er, 6 et 25 décembre 2026, 5 avril 2027.
-- **L13.** Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
+  1er, 6 et 25 décembre 2026, 5 avril 2027. Fait : `MatinsPlan` (type de 1960, invitatoire, hymne, nocturnes avec leurs
+  bénédictions et le rang de leurs leçons) ; une fonction par partie, contexte `MatinsContext`, le même que celui des
+  petites heures. Les cinq clés, et le script des trois sections, à 0 écart de 2020 à 2050, l'office pris dans l'oracle
+  (`readMatinsContent`, `tools/reference/src/liturgy/matins-reading.ts`). Reste à le refaire avec l'office que calculent
+  L6 et L7.
+  - **Type partagé.** `HourScriptCall` : un appel que le fournisseur développe lui-même. Le script garde son jeton
+    (« &lectio(1) ») ; l'heure composée met ses paragraphes à sa place, ou dit qu'elle n'est pas assemblée
+    (`HourPart.isAssembled`). Un paragraphe sans titre où il ne reste que des lignes vides n'est pas rendu. `NocturnPsalmody.versicle` : le verset d'un nocturne, texte ou absence.
+  - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Verset du nocturne après
+    l'Ascension (Code : psautier du temps pascal ; DO : fête de l'Ascension ; 262 jours) : 63 féries, VAR n. 29a ; 31
+    vigiles de la Pentecôte, VAR n. 32 et CR n. 171a ; 130 fêtes de IIIe classe et 7 samedis de la Vierge, CR n. 169a ;
+    31 dimanches, CR n. 166c (VAR n. 30 ne dit rien du verset). Verset du 2 au 12 janvier (Code : psautier ; DO : Noël ou
+    Épiphanie ; 252 jours) : 211 féries, VAR n. 22a et 23a ; 41 samedis de la Vierge, CR n. 169a. Sans numéro du Code
+    trouvé : une seule antienne par nocturne aux fêtes du temps pascal à antiennes propres (96 jours) ; « Divínum
+    auxílium » gardé à la dédicace d'une basilique (58 jours).
+- **L13.** Remplit `src/office/matins/lessons.ts` (`buildLessonCall`). Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
   rend pas). `Special Lectio` se lit dans `rules.commune`. Une leçon ne se cherche pas par `findProperText` : DO ne
   passe pas par `getproprium` ([office.md](../office.md), 6.1). Répons au temps de la Passion : section 10, point 21.
-  Preuve : `lessons`, `responsories`, `teDeum`, `scripture` ; 12 janvier 2030, 2 mai 2021, 25 janvier.
+  Preuve : `lessons`, `responsories`, `teDeum` ; 12 janvier 2030, 2 mai 2021, 25 janvier. `scripture` est un choix de
+  l'office : L6. Fait : `computeMatinsLesson` rend une leçon, son répons ou le *Te Deum* ; un « livre » (`LessonBook`) dit d'où
+  se lit chaque section ; décisions `january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`. Les
+  trois clés et les Matines entières (oraison prise dans l'oracle) à 0 écart de 2020 à 2050, l'office pris dans l'oracle.
+  Reste à le refaire avec l'office de L6 et L7 et l'oraison de L11.
+  - **Types partagés.** `MatinsContext.rules` a aussi la règle du commun ; `MatinsRule.apostleBooks` (« StJamesRule= »).
+    Depuis la relecture, `LessonSource.ruleId` et `FirstNocturnBook.ruleId` : la règle qui dit d'où vient la leçon ; `null`,
+    la leçon ne s'y lit pas, ou la règle d'une décision le dit déjà. Elle n'est notée que pour la leçon lue
+    (`noteLessonSource`). L'explication ne passe pas par la comparaison avec DO : `listExplanationProblems`
+    (`liturgy-engine/test/support/matins-explanation.ts`) la confronte au texte lu, avec et sans base.
+  - **Question au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Le 11 mai (Ss. Philippe et Jacques), DO
+    lit l'Écriture du jour quand elle est de l'épître de S. Jacques, à la place des leçons que la fête écrit (`sm` l. 905-913,
+    1916-1921 ; 6 jours). Code : l'Écriture courante, « unless there are proper or specially assigned lessons » (CR n. 221a,
+    traduction de l'aide de DO, à vérifier ; n. 217a pour neuf leçons). (a) Comme DO ; (b) les leçons de la fête, recommandé.
+    Sans numéro trouvé : la leçon du mois du samedi de la Vierge (364 jours).
 - **L14.** Capitule, verset du répons bref ([office.md](../office.md), section 9), leçon brève, martyrologe du lendemain et
   lune, années bissextiles. Lit `Doxology=` dans `rules.office` et `rules.commemoration`. Preuve : `chapter`,
   `shortResponsory`, `shortLesson`, `martyrology` de Prime ; 4 juin, 1er juillet, 2 novembre et 31 décembre 2026, 28 et
@@ -622,8 +652,8 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
 20. **Antienne qui ouvre son psaume** (n. 198 : ses mots ne se redisent pas). DO ne la reprend jamais au *Magníficat*
     (`hs` l. 652), ni si une croix « + » ou une parenthèse coupe le verset, ni si le temps lui ôte son « Allelúja ».
     Sans effet en 2026. (a) Comme DO, recommandé tant que l'édition latine n'est pas lue ; (b) n. 198 partout.
-21. **Dernier répons au temps de la Passion.** Sans *Glória Patri*, il se reprend depuis le début (n. 230). Ce que fait DO
-    est à relever au lot L13. (a) Suivre n. 230, recommandé ; (b) suivre DO, s'il diffère.
+21. **Dernier répons au temps de la Passion.** Sans *Glória Patri*, il se reprend depuis le début (n. 230). Relevé au lot L13 :
+    DO fait de même, ses 609 répons des Ve et VIe semaines sont repris en entier. Plus de question : (a) et (b) sont égaux.
 22. **Trois usages de DO sans numéro du Code trouvé** : « Laus tibi, Dómine » de la Septuagésime au Mercredi saint (`hs`
     l. 64-85) ; *Benedicámus Dómino* avec deux « allelúja » dans l'octave de Pâques et la veille de la Septuagésime
     (l. 160-179) ; invitatoire sans *Glória Patri* au temps de la Passion (l. 103-108). (a) Comme DO, recommandé ; (b)
@@ -645,9 +675,9 @@ depuis le lot L7 ; ailleurs, le moteur suit DO ; numéros du Code à vérifier)
     N. 249 : une seule conclusion, à la fin de la dernière oraison ; n. 110 : ces deux oraisons n'en font qu'une. (a) Deux
     conclusions, comme DO ; (b) une seule, celle de la dernière oraison, recommandé.
 
-Déjà au registre, rappelés par le lot L3 : les reports de l'Écriture (`StJamesRule=`, `sm` l. 905 ; `Initia cum
-Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJamesEpistleBeginning` ;
-[office.md](../office.md), 5.5).
+Déjà au registre : les reports de l'Écriture (`january12Scripture`, `saintJamesEpistleBeginning` ;
+[office.md](../office.md), 5.5). Le mot `Initia cum Responsory` (`sm` l. 1878) est reconnu, pas porté : aucun report ne le
+demande en 1960.
 
 ## 11. Vérifié, supposé, pas testé
 

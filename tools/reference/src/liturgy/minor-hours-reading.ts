@@ -60,9 +60,10 @@ const describeAbsence = ({ file, section }: HourAbsence): string => `<absence : 
 const describeText = (found: OfficeText | HourAbsence): string =>
   'kind' in found ? describeAbsence(found) : found.text;
 
-/** Une omission aussi s'écrit : une ligne qu'un fournisseur ne dit pas ne disparaît pas sans trace. */
+/** Une omission aussi s'écrit : une ligne qu'un fournisseur ne dit pas ne disparaît pas sans trace ; un appel reste. */
 function describeItem(item: HourScriptItem): string {
   if (item.kind === 'absence') return describeAbsence(item);
+  if (item.kind === 'call') return item.token;
   return item.kind === 'omission' ? `<omission : ${item.part}>` : item.text;
 }
 

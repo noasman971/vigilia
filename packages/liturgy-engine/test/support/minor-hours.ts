@@ -4,6 +4,7 @@ import { parseRuleLines } from '../../src/data/rule-lines.ts';
 import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
 import type { MinorHourContext, PsalterHour } from '../../src/office/minor-hours/minor-hour-context.ts';
 import { readOfficeRule } from '../../src/office/office-rule.ts';
+import type { OfficeHour } from '../../src/office/office-types.ts';
 import { DIVINUM_OFFICIUM_HOURS, type OfficeTextDay } from '../../src/office/texts/office-day.ts';
 import { createOfficeTexts } from '../../src/office/texts/office-texts.ts';
 import type { EngineSettings } from '../../src/settings.ts';
@@ -43,7 +44,7 @@ export const TEST_ALLELUIA: readonly TestHeader[] = officeSections('Psalterium/C
 
 /** Heure d'un jour de test. */
 export type TestMinorHour = {
-  readonly hour?: PsalterHour;
+  readonly hour?: OfficeHour;
   /** Ce qui change du mardi 7 juillet 2026. */
   readonly day?: Partial<OfficeTextDay>;
   readonly rank?: number;
@@ -55,6 +56,8 @@ export type TestMinorHour = {
   readonly psalter?: readonly TestHeader[];
   /** Sections en plus du psautier. */
   readonly headers?: readonly TestHeader[];
+  /** Faux : la base n'a pas le mot « Allelúja » (`TEST_ALLELUIA`). */
+  readonly hasAlleluiaWord?: boolean;
   readonly settings?: EngineSettings;
 };
 
@@ -65,7 +68,8 @@ export type TestMinorHour = {
 export function createTestMinorHour(input: TestMinorHour = {}): MinorHourContext {
   const { hour = 'terce', rank = 3, laudsScheme = 1, rule = '', exCommuneRule, settings } = input;
   const day: OfficeTextDay = { ...TEST_OFFICE_DAY, side: 2, ...input.day, hour, rule };
-  const headers = [...(input.psalter ?? TEST_PSALTER), ...TEST_ALLELUIA, ...(input.headers ?? [])];
+  const alleluia = input.hasAlleluiaWord === false ? [] : TEST_ALLELUIA;
+  const headers = [...(input.psalter ?? TEST_PSALTER), ...alleluia, ...(input.headers ?? [])];
   const decisions = createDecisionContext(settings?.policy, settings?.overrides);
   const texts = createOfficeTexts(day, {
     data: createTestCalendarData({ headers }),

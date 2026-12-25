@@ -115,8 +115,19 @@ export type HourScriptText = {
   readonly sources: readonly HourTextSource[];
 };
 
+/**
+ * Appel que son lot développe lui-même, parce qu'il a ses titres et lit plus que le nom de l'appel : « &lectio(1) », une
+ * leçon de Matines et son répons. Le script garde l'appel, comme DO ; l'heure composée dit les paragraphes à sa place.
+ */
+export type HourScriptCall = {
+  readonly kind: 'call';
+  readonly token: string;
+  /** `null` : aucun lot ne les compose encore ; la partie n'est alors pas assemblée (`HourPart.isAssembled`). */
+  readonly blocks: readonly HourScriptBlock[] | null;
+};
+
 /** Contenu d'un paragraphe du script. */
-export type HourScriptItem = HourScriptText | HourOmission | HourAbsence;
+export type HourScriptItem = HourScriptText | HourScriptCall | HourOmission | HourAbsence;
 
 /** Paragraphe du script. */
 export type HourScriptBlock = {

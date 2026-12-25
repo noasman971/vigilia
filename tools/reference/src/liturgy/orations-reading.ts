@@ -37,6 +37,7 @@ const NOTHING: OrationContent = {
 /** Une absence s'écrit dans le texte comparé : elle ne peut pas passer pour une partie qui ne se dit pas. */
 function describeItem(item: HourScriptItem): string {
   if (item.kind === 'absence') return `<absence : ${item.file} [${item.section}]>`;
+  if (item.kind === 'call') return item.token;
   return item.kind === 'omission' ? `<omission : ${item.part}>` : item.text;
 }
 

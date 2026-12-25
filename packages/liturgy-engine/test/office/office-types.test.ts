@@ -26,6 +26,7 @@ const EMPTY_MATINS: MatinsRule = {
   firstNocturnOnlyIn: null,
   usesOccurringScripture: false,
   lessonsFromCommune: [],
+  apostleBooks: [],
   specialLesson: null,
   hasFerialResponsories: false,
   teDeum: 'season',

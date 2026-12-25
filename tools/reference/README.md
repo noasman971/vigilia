@@ -500,16 +500,19 @@ fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de 
 `src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
 dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
 `office-lauds-vespers.test.ts` (lot L10 : Laudes et Vêpres du moteur, lues par `lauds-vespers-reading.ts`, 44 jours dont six
-de 2008, 2095 et 2285 ; puis l'heure entière), `office-prime.test.ts` (lot L14 : ce que Prime a en propre, 60 jours, l'heure
+de 2008, 2095 et 2285 ; puis l'heure entière), `office-matins.test.ts` (lots L12 et L13 : Matines, leçons comprises, lues par
+`matins-reading.ts` et jugées par `test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections
+et tout le texte affiché, l'oraison prise dans l'oracle, et l'explication de chaque leçon, égale au livre lu ; jours à
+part de 2020 à 2030, 1989, 2008 et 2011), `office-prime.test.ts` (lot L14 : ce que Prime a en propre, 60 jours, l'heure
 entière, et la lune du martyrologe, son nom et l'année confrontés au Perl de Divinum Officium, chaque jour de 1583 à 4099),
 `office-orations.test.ts` (lot L11 : oraison, mémoires, conclusion et litanies, jours à part ; mémoire d'une vigile face à
 `vigilia_commemoratio` appelée seule) et `office-whole-hours.test.ts` (heures entières, 34 jours : section « Heures
-entières ») ; ces sept derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
-`prime-rule-citations.test.ts` et `oration-rule-citations.test.ts` (lots L9, L14 et L11, par `support/rule-citations.ts`)
-et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs règles ;
-`omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et documents
-qui les disent. Ces cinq-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses
-défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
+entières ») ; ces huit derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
+`prime-rule-citations.test.ts`, `oration-rule-citations.test.ts` et `matins-rule-citations.test.ts` (lots L9, L14, L11 et L13,
+par `support/rule-citations.ts`) et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs
+règles ; `omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et
+documents qui les disent. Ces six-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont
+ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
@@ -1067,7 +1070,8 @@ Laudes complet, mémoires comprises. Poste chargé.
 
 Une heure peut avoir chaque partie juste et rester fausse : une partie oubliée, déplacée, un appel non développé. Cette
 commande compose l'heure **entière** (`composeHour`) et la compare à Divinum Officium : étiquettes dans l'ordre, lignes de
-chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`).
+chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`). DO met une majuscule à
+chaque verset numéroté d'une leçon de Matines : `displayLesson` la refait, le moteur garde le texte de la base.
 
 ```
 npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
