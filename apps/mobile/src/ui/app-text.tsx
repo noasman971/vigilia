@@ -20,6 +20,8 @@ const DEFAULT_FAMILY: Readonly<Record<TypeName, FontFamily>> = {
 };
 
 const TITLES: ReadonlySet<TypeName> = new Set(['block', 'part', 'mass', 'day']);
+/** Interligne trop serré pour leurs lettres : les titres, et le grand compte du chapelet. */
+const TIGHT_TYPES: ReadonlySet<TypeName> = new Set([...TITLES, 'count']);
 
 export type AppTextProps = Omit<
   TextProps,
@@ -45,6 +47,9 @@ export type AppTextProps = Omit<
  * largeur). Dans une case faite à sa mesure, Android 15 peut le couper : React Native mesure la chasse des lettres,
  * Android coupe d'après leur encre, qui dépasse d'une fraction de point (« Répons / bref »). React Native le corrige,
  * mais pas dans l'Expo Go 58.0.6.
+ *
+ * Un titre est une vue neuve à chaque thème (`key`). Repeint à sa place, sans changer de taille, un texte se coupe à sa
+ * boîte malgré `overflow` : le bas des « g » et des « ç » manquait. Même cause, et même remède, dans `prayer-text/`.
  */
 export function AppText({
   type,
@@ -57,13 +62,14 @@ export function AppText({
   children,
   ...rest
 }: AppTextProps) {
-  const { colors, shape } = useAppTheme();
+  const { name: themeName, colors, shape } = useAppTheme();
   const { fontSize, lineHeight } = resolveTypeSize(type, shape.fontScale, shape.width);
   const tracking = TITLE_TRACKING[type];
   return (
     <Text
       textBreakStrategy={TITLES.has(type) ? 'balanced' : 'highQuality'}
       {...(heading ? { accessible: true, accessibilityRole: 'header' } : {})}
+      key={TIGHT_TYPES.has(type) ? themeName : undefined}
       {...rest}
       allowFontScaling={false}
       accessibilityLanguage={language}

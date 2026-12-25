@@ -22,7 +22,7 @@ type PartHeadingProps = { readonly block: DisplayBlockOf<'partTitle'> };
 
 /** Titre d'une partie : filet, titre au milieu, nom latin et origine dessous. */
 export function PartHeading({ block }: PartHeadingProps) {
-  const { colors, shape } = useAppTheme();
+  const { name: themeName, colors, shape } = useAppTheme();
   const { title, titleLanguage, latinTitle, nature, isCanon, signLegend, spoken } = block;
   const size = (shape.isTablet ? TITLE.tabletSize : TITLE.size) * shape.fontScale;
   const fontSize = shape.isTablet ? size : Math.min(size, shape.width * TITLE.widthShare);
@@ -35,6 +35,8 @@ export function PartHeading({ block }: PartHeadingProps) {
     >
       <HeadingRule isDouble={isCanon || nature === 'proper'} isWide={isCanon} />
       <Text
+        // Une vue neuve à chaque thème : voir `AppText`.
+        key={themeName}
         allowFontScaling={false}
         textBreakStrategy="balanced"
         style={[

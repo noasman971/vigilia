@@ -1,12 +1,14 @@
 // Écran d'une heure de l'office, avec la vraie base : la tête, les huit heures, les feuilles, la reprise, minuit.
 import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { saveHourPosition } from '../src/preferences/hour-position';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import * as hourHeading from '../src/screens/office/hour-heading';
 import * as hourPage from '../src/screens/office/hour-page';
+import { COLORS } from '../src/theme/tokens';
+import { FONT } from '../src/theme/typography';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
@@ -175,6 +177,33 @@ it.each<[string, WindowSize]>([
 
 it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
   createSettingsSession(preferences).update({ language: 'both' });
+it('changer de thème pendant la lecture refait les titres : repeints à leur place, ils perdaient leurs jambages', async () => {
+  await openApp('/office');
+  const readTitles = () =>
+    ['Complies', 'Psaumes', 'Psaume 33 (2–11)'].map((title) =>
+      screen.getAllByText(title, { includeHiddenElements: true }).at(0),
+    );
+  const before = readTitles();
+  await press('Aa, réglages de lecture');
+  await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
+  for (const title of before) expect(title).not.toBeOnTheScreen();
+  for (const title of readTitles()) expect(title).toHaveStyle({ color: COLORS.dark.ink });
+});
+
+it('changer de thème pendant la lecture refait les lettrines : repeintes à leur place, elles se coupaient', async () => {
+  // À la messe : Complies n’en a pas. À 200 %, taille des autres tests, la lettrine n’est qu’une initiale en gras.
+  await openApp('/messe');
+  const readCapital = () =>
+    screen
+      .getAllByText(/^\p{Lu}$/u, { includeHiddenElements: true })
+      .find(({ props }) => StyleSheet.flatten(props.style).fontFamily === FONT.titleMedium)!;
+  const before = readCapital();
+  await press('Aa, réglages de lecture');
+  await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
+  expect(before).not.toBeOnTheScreen();
+  expect(readCapital()).toHaveStyle({ color: COLORS.dark.ink });
+});
+
   await openApp('/office');
   expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
   await press('Afficher le latin seul');

@@ -18,7 +18,7 @@ type DropCapParagraphProps = { readonly runs: readonly PrayerRun[]; readonly cap
  */
 export function DropCapParagraph({ runs, cap }: DropCapParagraphProps) {
   const metrics = usePrayerMetrics();
-  const { colors } = useAppTheme();
+  const { name: themeName, colors } = useAppTheme();
   const { fit, hasGivenUp, checkHeadLine } = useHeadFit();
   if (metrics.scale === 'huge') return <RunText runs={styleBoldInitial(runs, cap.tone)} />;
   const layout = hasGivenUp ? null : layoutDropCap(runs, selectCapLines(cap.lines, metrics), metrics, fit);
@@ -27,7 +27,12 @@ export function DropCapParagraph({ runs, cap }: DropCapParagraphProps) {
   const place = { left: capLeft, top: capTop, fontSize: toStyleSize(capSize, metrics) };
   return (
     <View style={{ minHeight: layout.lines * metrics.lineHeight }}>
-      <Text allowFontScaling={false} style={[styles.cap, place, { color: colors[cap.tone] }]}>
+      <Text
+        // Une vue neuve à chaque thème : voir `AppText`.
+        key={themeName}
+        allowFontScaling={false}
+        style={[styles.cap, place, { color: colors[cap.tone] }]}
+      >
         {layout.initial}
       </Text>
       <ZonedText layout={layout} onHeadLineLayout={checkHeadLine} />

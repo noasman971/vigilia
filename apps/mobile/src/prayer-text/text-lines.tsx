@@ -72,11 +72,13 @@ type SectionHeadingProps = { readonly text: string; readonly latinTitle?: string
 /** Titre à l'intérieur d'une partie (« Sequentia », « Psaume 4 »). Le titre latin se lit dessous, comme sous une partie. */
 export function SectionHeading({ text, latinTitle }: SectionHeadingProps) {
   const metrics = usePrayerMetrics();
-  const { colors } = useAppTheme();
+  const { name: themeName, colors } = useAppTheme();
   const size = metrics.size * HEADING_RATIO;
   return (
     <>
       <Text
+        // Une vue neuve à chaque thème : voir `AppText`.
+        key={themeName}
         allowFontScaling={false}
         textBreakStrategy="balanced"
         style={[
