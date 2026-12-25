@@ -57,7 +57,7 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
   return (
     <LinkButton
       label={`${other.label}, ${formatDay(other.date)}`}
-      onPress={() => choose({ date: other.date, hour: shown.hour })}
+      onPress={() => choose({ date: other.date, hour: other.hour })}
       isCentered
     />
   );

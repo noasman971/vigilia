@@ -15,6 +15,8 @@ const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
 let mockWindow = PHONE;
 jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
 
+/** Complies du jour du téléphone, quelle que soit son heure. */
+const COMPLINE = '/office?heure=complies';
 /** 0 h 30, dans la nuit du 23 au 24 décembre 2026. */
 const NIGHT = new Date(2026, 11, 24, 0, 30);
 const LAST_NIGHT = /^Mercredi 23 décembre 2026/;
@@ -53,8 +55,8 @@ it('à 0 h 30, l’app rouvre les Complies de la veille à leur psaume, et leur 
   expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
 });
 
-it('/office montre Complies du jour : sa tête, ses parties, leurs sources', async () => {
-  await openApp('/office');
+it('une heure du jour : sa tête, ses parties, leurs sources', async () => {
+  await openApp(COMPLINE);
   expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
   expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
   expect(screen.getByText('Feria IV infra Hebdomadam IV Adventus')).toBeOnTheScreen();
@@ -70,7 +72,7 @@ it('/office montre Complies du jour : sa tête, ses parties, leurs sources', asy
 it('la tête se dessine avant que l’heure ne se compose', async () => {
   const announce = jest.spyOn(hourHeading, 'announceHour');
   const build = jest.spyOn(hourPage, 'buildHourPage');
-  await openApp('/office');
+  await openApp(COMPLINE);
   const [first = 0] = announce.mock.invocationCallOrder;
   const [composed = 0] = build.mock.invocationCallOrder;
   expect(first).toBeGreaterThan(0);
@@ -82,35 +84,29 @@ it('la tête se dessine avant que l’heure ne se compose', async () => {
 });
 
 describe('les huit heures', () => {
-  it('elles sont toutes montrées ; celles qui manquent se disent', async () => {
+  it('l’onglet s’ouvre sur celle du moment ; à midi, Sexte', async () => {
     await openApp('/office');
+    expect(screen.getByRole('header', { name: 'Sexte' })).toBeOnTheScreen();
     expect(getHours().map(({ props }) => props.accessibilityLabel)).toEqual([
-      ...['Matines', 'Laudes', 'Prime', 'Tierce', 'Sexte', 'None', 'Vêpres'].map(
-        (name) => `${name}, pas encore disponible`,
-      ),
-      'Complies',
+      ...['Matines', 'Laudes', 'Prime', 'Tierce', 'Sexte, maintenant', 'None', 'Vêpres', 'Complies'],
     ]);
-    expect(getHours().at(-1)).toBeSelected();
-    expect(screen.getByText('Les autres heures ne sont pas encore disponibles.')).toBeOnTheScreen();
+    expect(getHours().at(4)).toBeSelected();
   });
 
-  it('en toucher une à venir le dit, sans quitter Complies', async () => {
-    await openApp('/office');
-    await press('Vêpres, pas encore disponible');
-    expect(screen.getByRole('header', { name: 'Vêpres' })).toBeOnTheScreen();
-    expect(screen.getByText('Les Vêpres ne sont pas encore disponibles dans l’app.')).toBeOnTheScreen();
-    await press('Fermer');
-    expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
-  });
-
-  it('une adresse vers une heure à venir ouvre Complies', async () => {
-    await openApp('/office?heure=laudes');
-    expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
-  });
+  it.each(['Matines', 'Laudes', 'Prime', 'Tierce', 'None', 'Vêpres', 'Complies'])(
+    '%s s’ouvre d’une touche',
+    async (name) => {
+      await openApp('/office');
+      await press(name);
+      expect(screen.getByRole('header', { name })).toBeOnTheScreen();
+      expect(screen.queryByRole('header', { name: 'Sexte' })).toBeNull();
+      expect(screen.getByRole('button', { name: 'Source : Oraison' })).toBeOnTheScreen();
+    },
+  );
 
   it('le soir, Complies se dit « maintenant », seulement au jour du téléphone', async () => {
     jest.setSystemTime(new Date(2026, 11, 23, 21));
-    await openApp('/office');
+    await openApp(COMPLINE);
     expect(getHours().at(-1)).toHaveAccessibleName('Complies, maintenant');
     await act(() => testRouter.setParams({ date: '2026-12-25' }));
     expect(getHours().at(-1)).toHaveAccessibleName('Complies');
@@ -127,8 +123,23 @@ describe('feuilles', () => {
     expect(screen.getByRole('button', { name: /^Cantique de Siméon/ })).toBeOnTheScreen();
   });
 
+  it('à Matines, les psaumes et les leçons se rangent sous leur nocturne', async () => {
+    // Les saints Innocents : trois nocturnes.
+    await openApp('/office?date=2026-12-28&heure=matines');
+    await pressTab('Office');
+    for (const name of [
+      /^Premier nocturne/,
+      /^Deuxième nocturne/,
+      /^Troisième nocturne/,
+      /^Leçon 9/,
+      /^Te Deum/,
+    ]) {
+      expect(screen.getByRole('button', { name })).toBeOnTheScreen();
+    }
+  });
+
   it('« Source » nomme les textes de sa partie', async () => {
-    await openApp('/office');
+    await openApp(COMPLINE);
     await press('Source : Hymne');
     expect(screen.getByText(/Minor Special/)).toBeOnTheScreen();
   });
@@ -136,13 +147,13 @@ describe('feuilles', () => {
 
 describe('jours', () => {
   it('le 24 décembre au soir : l’office du lendemain, dit en toutes lettres', async () => {
-    await openApp('/office?date=2026-12-24');
+    await openApp('/office?date=2026-12-24&heure=complies');
     expect(queryDate(TONIGHT)).toBeOnTheScreen();
     expect(screen.getByText('Office du vendredi 25 décembre')).toBeOnTheScreen();
   });
 
   it('le Vendredi saint : ce qui ne se dit pas est écrit', async () => {
-    await openApp('/office?date=2026-04-03');
+    await openApp('/office?date=2026-04-03&heure=complies');
     expect(screen.getAllByText('Pas de Gloria Patri ici.')).toHaveLength(4);
     const link = screen.getByRole('button', { name: /^Complies d’aujourd’hui, / });
     // Sur plusieurs lignes, à 200 %, il reste centré comme la page de titre.
@@ -150,15 +161,17 @@ describe('jours', () => {
   });
 
   it('un psaume se dit en français avec ses versets, son texte en latin', async () => {
-    await openApp('/office');
+    await openApp(COMPLINE);
     const heading = screen.getByRole('header', { name: 'Psaume 33, versets 2 à 11' });
     expect(heading.props.accessibilityLanguage).toBe('fr');
   });
 
-  it('le cantique porte le nom français de sa partie, et dessous le titre latin de nos textes', async () => {
-    await openApp('/office');
-    const heading = screen.getByRole('header', { name: 'Cantique de Siméon, Canticum Simeonis' });
-    expect(within(heading).getByText('Canticum Simeonis', { includeHiddenElements: true })).toBeOnTheScreen();
+  it('le cantique porte son nom français une seule fois, et les deux titres latins de nos textes', async () => {
+    await openApp(COMPLINE);
+    expect(screen.getAllByText('Cantique de Siméon', { includeHiddenElements: true })).toHaveLength(1);
+    const part = screen.getByRole('header', { name: /^Cantique de Siméon, Canticum/ });
+    expect(within(part).getByText(/Nunc dimittis/, { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Canticum Simeonis' })).toBeOnTheScreen();
   });
 });
 
@@ -170,7 +183,7 @@ it.each<[string, WindowSize]>([
 ])('%s, toute l’heure et ses commandes sont là', async (_, size) => {
   mockWindow = size;
   createSettingsSession(preferences).update({ prayerSize: 40 });
-  await openApp('/office');
+  await openApp(COMPLINE);
   expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
   expect(getHours()).toHaveLength(8);
   expect(screen.getByRole('button', { name: 'Source : Antienne à la Vierge' })).toBeOnTheScreen();
@@ -178,7 +191,7 @@ it.each<[string, WindowSize]>([
 });
 
 it('changer de thème pendant la lecture refait les titres : repeints à leur place, ils perdaient leurs jambages', async () => {
-  await openApp('/office');
+  await openApp(COMPLINE);
   const readTitles = () =>
     ['Complies', 'Psaumes', 'Psaume 33 (2–11)'].map((title) =>
       screen.getAllByText(title, { includeHiddenElements: true }).at(0),
@@ -206,7 +219,7 @@ it('changer de thème pendant la lecture refait les lettrines : repeintes à leu
 
 it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
   createSettingsSession(preferences).update({ language: 'both' });
-  await openApp('/office');
+  await openApp(COMPLINE);
   expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
   await press('Afficher le latin seul');
   expect(screen.queryByText(/^Les traductions françaises/)).toBeNull();
@@ -227,18 +240,29 @@ describe('minuit', () => {
       screen.getByRole('button', { name: 'Complies d’aujourd’hui, jeudi 24 décembre' }),
     ).toBeOnTheScreen();
     await pressTab('Aujourd’hui');
-    await press('Complies');
+    await pressTab('Office');
     expect(screen).toHavePathname('/office');
     expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
   });
 
-  it('après trois heures ailleurs, l’onglet revient au jour du téléphone', async () => {
+  it('après trois heures ailleurs, l’onglet revient à l’heure du moment, au jour du téléphone', async () => {
     jest.setSystemTime(new Date(2026, 11, 23, 22));
-    await openApp('/office');
+    await openApp(COMPLINE);
     await pressTab('Prières');
     jest.setSystemTime(new Date(2026, 11, 24, 1, 1));
     await pressTab('Office');
     expect(queryDate(TONIGHT)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Matines' })).toBeOnTheScreen();
+  });
+
+  it('sans rien à reprendre, l’onglet ouvre Matines du jour nouveau, et propose les Complies d’avant', async () => {
+    jest.setSystemTime(NIGHT);
+    await openApp('/office');
+    expect(screen.getByRole('header', { name: 'Matines' })).toBeOnTheScreen();
+    expect(queryDate(TONIGHT)).toBeOnTheScreen();
+    await press('Complies d’hier, mercredi 23 décembre');
+    expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
+    expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
   });
 
   it('une place trop ancienne ne retient pas la veille', async () => {
@@ -265,11 +289,34 @@ describe('minuit', () => {
 });
 
 describe('Aujourd’hui', () => {
-  it('ouvre Complies d’une touche ; le soir, elles se disent « maintenant »', async () => {
+  it('ouvre l’heure du moment d’une touche, à midi comme le soir', async () => {
     await openApp('/');
-    await press('Complies');
+    await press('Sexte, maintenant');
     expect(screen).toHavePathname('/office');
-    expect(screen).toHaveSearchParams({ heure: 'complies' });
+    expect(screen.getByRole('header', { name: 'Sexte' })).toBeOnTheScreen();
+  });
+
+  it('y ramène après une autre heure choisie dans la grille', async () => {
+    await openApp('/');
+    await press('Sexte, maintenant');
+    await press('Laudes');
+    expect(screen.getByRole('header', { name: 'Laudes' })).toBeOnTheScreen();
+    await pressTab('Aujourd’hui');
+    await press('Sexte, maintenant');
+    expect(screen.getByRole('header', { name: 'Sexte' })).toBeOnTheScreen();
+  });
+
+  it('passé minuit, les Complies commencées la veille y ont encore leur place', async () => {
+    jest.setSystemTime(NIGHT);
+    await openApp('/');
+    expect(screen.getByRole('button', { name: 'Matines, maintenant' })).toBeOnTheScreen();
+    // Écrite pendant qu'Aujourd'hui n'est pas à l'écran, comme en lisant l'office.
+    await pressTab('Prières');
+    keepLastNight(40);
+    await pressTab('Aujourd’hui');
+    await press('Complies');
+    expect(queryDate(LAST_NIGHT)).toBeOnTheScreen();
+    expect(getParts()).toHaveAccessibleName(/Psaume 33/);
   });
 
   it('le soir d’un jour ordinaire', async () => {
@@ -289,7 +336,7 @@ describe('Aujourd’hui', () => {
   it('« maintenant » vient de lui-même à dix-neuf heures', async () => {
     jest.setSystemTime(new Date(2026, 11, 23, 18, 59));
     await openApp('/');
-    expect(screen.getByRole('button', { name: 'Complies' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Vêpres, maintenant' })).toBeOnTheScreen();
     await act(async () => void jest.advanceTimersByTime(61_000));
     expect(screen.getByRole('button', { name: 'Complies, maintenant' })).toBeOnTheScreen();
   });
@@ -300,7 +347,7 @@ it('une heure qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
   const build = jest.spyOn(hourPage, 'buildHourPage').mockImplementation(() => {
     throw new RangeError('Texte secret du 2026-12-23');
   });
-  await openApp('/office');
+  await openApp(COMPLINE);
   expect(screen.getByText('Nous n’avons pas pu préparer cette heure.')).toBeOnTheScreen();
   expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
   await press('Voir le détail');
@@ -313,7 +360,7 @@ it('une heure qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
 });
 
 it('ouvrir l’heure n’écrit aucune place : il faut avoir lu', async () => {
-  await openApp('/office');
+  await openApp(COMPLINE);
   await fireEvent(getParts(), 'layout', { nativeEvent: { layout: { height: 48 } } });
   expect(preferences.get('hour-place.v1')).toBeNull();
 });

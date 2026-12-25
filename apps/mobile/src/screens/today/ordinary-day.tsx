@@ -14,12 +14,12 @@ import { ThreadDate } from '../../ui/date-button';
 import { ColorLineRow, formatColorLine, MemoryLines } from '../../ui/day-lines';
 import { Touchable } from '../../ui/touchable';
 import { MASS_FAILED_TEXT, YearNotice } from '../../ui/year-notice';
-import { COMPLINE_ADDRESS, COMPLINE_NAME, useIsComplineNow } from './compline-link';
+import { useHourLink } from './hour-link';
 import { describeMassCount, type TodayContent } from './today-content';
 import { isLowScreen, resolveActionHeights, resolveDateGap, resolveOrdinaryTitle } from './today-sizes';
 import { TomorrowSheet } from './tomorrow-sheet';
 
-/** Part de la messe, puis de Complies et du chapelet chacun, côte à côte sur tablette. */
+/** Part de la messe, puis de l'office et du chapelet chacun, côte à côte sur tablette. */
 const TABLET_SHARES = { mass: 1.5, other: 1 } as const;
 /** Largeur du titre sur tablette, en corps : trois ou quatre mots par ligne. */
 const TABLET_TITLE_EM = 9;
@@ -115,12 +115,12 @@ function DayActions({ content }: { readonly content: TodayContent }) {
   );
 }
 
-/** Complies, puis le chapelet : une seule rangée, ou l'un sous l'autre en gros texte. */
+/** L'heure de l'office du moment, puis le chapelet : une seule rangée, ou l'un sous l'autre en gros texte. */
 function OtherActions({ isBesideMass }: { readonly isBesideMass: boolean }) {
   const { shape, margins } = useAppTheme();
   const { settings } = useSettings();
   const router = useRouter();
-  const isComplineNow = useIsComplineNow();
+  const { name, isNow, address } = useHourLink();
   const isLeftHand = settings.hand === 'left';
   const isStacked = shape.isNarrow;
   const rail = isLeftHand ? { marginRight: margins.rail } : { marginLeft: margins.rail };
@@ -133,11 +133,11 @@ function OtherActions({ isBesideMass }: { readonly isBesideMass: boolean }) {
       ]}
     >
       <OtherAction
-        label={COMPLINE_NAME}
-        moment={isComplineNow ? 'Maintenant' : null}
+        label={name}
+        moment={isNow ? 'Maintenant' : null}
         isStacked={isStacked}
         isAtEdge={isStacked}
-        onPress={() => router.navigate(COMPLINE_ADDRESS)}
+        onPress={() => router.navigate(address)}
       />
       <OtherAction
         label="Chapelet"

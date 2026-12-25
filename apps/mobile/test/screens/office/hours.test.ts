@@ -1,14 +1,11 @@
-// Heures de l'office : leurs noms, celles qui s'ouvrent, et celle du moment d'après le téléphone.
+// Heures de l'office : leurs noms, leurs adresses, celle du moment d'après le téléphone, et celle qui suit.
 import { OFFICE_HOURS } from '@vigilia/liturgy-engine';
-import { describe, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import {
-  AVAILABLE_HOURS,
-  DEFAULT_HOUR,
-  describeUnavailableHour,
-  findAvailableHour,
+  findHour,
+  findHourOfMoment,
+  findNextHour,
   formatHourAddress,
-  isAvailableHour,
-  isHourNow,
   nameHour,
 } from '../../../src/screens/office/hours.ts';
 
@@ -18,35 +15,31 @@ test('les huit heures ont leur nom français, dans l’ordre du jour', () => {
   ]);
 });
 
-test('l’onglet s’ouvre sur une heure disponible, et la liste suit l’ordre du jour', () => {
-  expect(isAvailableHour(DEFAULT_HOUR)).toBe(true);
-  expect(OFFICE_HOURS.filter(isAvailableHour)).toEqual(AVAILABLE_HOURS);
+test('chaque heure s’ouvre par son adresse ; un autre mot n’en ouvre aucune', () => {
+  expect(OFFICE_HOURS.map((hour) => findHour(formatHourAddress(hour)))).toEqual(OFFICE_HOURS);
+  expect(['compline', 'Laudes', ''].map(findHour)).toEqual([null, null, null]);
 });
 
-test('une adresse ne mène qu’à une heure qui s’ouvre', () => {
-  for (const hour of OFFICE_HOURS) {
-    expect(findAvailableHour(formatHourAddress(hour))).toBe(isAvailableHour(hour) ? hour : null);
-  }
-  expect(findAvailableHour('compline')).toBeNull();
-  expect(findAvailableHour('')).toBeNull();
+// La table de docs/parcours-utilisateur.md, « Office ».
+test.each([
+  ['matins', 0, 5],
+  ['lauds', 6, 6],
+  ['prime', 7, 8],
+  ['terce', 9, 11],
+  ['sext', 12, 14],
+  ['none', 15, 16],
+  ['vespers', 17, 18],
+  ['compline', 19, 23],
+])('heure du moment : %s, de %i h à la fin de %i h', (hour, first, last) => {
+  expect([first, last].map(findHourOfMoment)).toEqual([hour, hour]);
 });
 
-test('une heure à venir se dit sans date promise, accordée à son nom', () => {
-  expect(describeUnavailableHour('vespers')).toBe('Les Vêpres ne sont pas encore disponibles dans l’app.');
-  expect(describeUnavailableHour('prime')).toBe('Prime n’est pas encore disponible dans l’app.');
+test('à toute heure du téléphone, une heure de l’office, et une seule', () => {
+  const day = Array.from({ length: 24 }, (_, phoneHour) => findHourOfMoment(phoneHour));
+  expect(new Set(day)).toEqual(new Set(OFFICE_HOURS));
+  expect(day.toSorted((one, other) => OFFICE_HOURS.indexOf(one) - OFFICE_HOURS.indexOf(other))).toEqual(day);
 });
 
-describe('« maintenant »', () => {
-  test('Complies, de dix-neuf heures à minuit', () => {
-    expect([18, 19, 23].map((phoneHour) => isHourNow('compline', phoneHour))).toEqual([false, true, true]);
-  });
-
-  test('passé minuit, celles du nouveau jour sont à venir', () => {
-    expect([0, 2, 6].some((phoneHour) => isHourNow('compline', phoneHour))).toBe(false);
-  });
-
-  test('aucune autre heure ne se dit encore « maintenant »', () => {
-    const others = OFFICE_HOURS.filter((hour) => hour !== 'compline');
-    expect(others.some((hour) => isHourNow(hour, 20))).toBe(false);
-  });
+test('chaque heure mène à la suivante ; après Complies, plus rien ce jour-là', () => {
+  expect(OFFICE_HOURS.map(findNextHour)).toEqual([...OFFICE_HOURS.slice(1), null]);
 });

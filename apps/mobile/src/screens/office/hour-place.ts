@@ -9,7 +9,6 @@ import {
 } from '../../preferences/hour-position.ts';
 import type { PreferencesStore } from '../../preferences/store.ts';
 import { loadSettings } from '../../preferences/stored-settings.ts';
-import { isAvailableHour } from './hours.ts';
 
 /** Une heure de l'office : son jour, son nom. */
 export type HourAddress = { readonly date: string; readonly hour: OfficeHour };
@@ -17,11 +16,10 @@ export type HourAddress = { readonly date: string; readonly hour: OfficeHour };
 /** Clé de la page d'une heure : une autre heure, ou un autre jour, est une autre page. */
 export const formatHourKey = ({ date, hour }: HourAddress): string => `${date}|${hour}`;
 
-/** Place à reprendre, si le réglage le veut, dans une heure que l'app ouvre. */
+/** Place à reprendre, si le réglage le veut. */
 export function findResumableHour(store: PreferencesStore, now: Date): HourPosition | null {
   if (!loadSettings(store).resumeReading) return null;
-  const position = loadResumableHour(store, todayInPhoneTimeZone(now), now.getTime());
-  return position !== null && isAvailableHour(position.hour) ? position : null;
+  return loadResumableHour(store, todayInPhoneTimeZone(now), now.getTime());
 }
 
 /** Place à reprendre dans cette heure. */

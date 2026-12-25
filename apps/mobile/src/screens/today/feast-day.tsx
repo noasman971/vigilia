@@ -15,7 +15,7 @@ import { ColorLineRow, formatColorLine, MemoryLines } from '../../ui/day-lines';
 import { DoubleRule } from '../../ui/double-rule';
 import { Touchable } from '../../ui/touchable';
 import { MASS_FAILED_TEXT, YearNotice } from '../../ui/year-notice';
-import { COMPLINE_ADDRESS, COMPLINE_NAME, useIsComplineNow } from './compline-link';
+import { useHourLink } from './hour-link';
 import { OpeningSection } from './opening-section';
 import { describeMassCount, type TodayContent } from './today-content';
 import {
@@ -64,7 +64,7 @@ export function FeastDay({ content }: { readonly content: TodayContent }) {
           onPress={openMass}
         />
         <View style={{ marginTop: SPACE[isLowScreen(shape) ? 2 : 4] }}>
-          <ComplineRow />
+          <HourRow />
           <ContentsRow name="Chapelet" onPress={() => router.navigate('/chapelet')} />
           {content.tomorrow !== null && <TomorrowRow day={content.tomorrow} />}
         </View>
@@ -158,16 +158,17 @@ function ContentsRow({ name, onPress, spoken = name, isInline = false, children 
   );
 }
 
-function ComplineRow() {
+/** L'heure de l'office du moment. */
+function HourRow() {
   const { shape } = useAppTheme();
   const router = useRouter();
-  const isNow = useIsComplineNow();
+  const { name, isNow, address } = useHourLink();
   return (
     <ContentsRow
-      name={COMPLINE_NAME}
-      spoken={isNow ? `${COMPLINE_NAME}, maintenant` : COMPLINE_NAME}
+      name={name}
+      spoken={isNow ? `${name}, maintenant` : name}
       isInline={!shape.isNarrow}
-      onPress={() => router.navigate(COMPLINE_ADDRESS)}
+      onPress={() => router.navigate(address)}
     >
       {isNow && (
         <AppText type="ui" family={FONT.textItalic} tone="inkSoft">

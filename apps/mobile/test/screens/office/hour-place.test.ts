@@ -65,9 +65,8 @@ describe('place gardée', () => {
     expect(findResumableHour(saved(-5), NIGHT)).toBeNull();
   });
 
-  test('« Reprendre » sur « Non », ou une heure que l’app n’ouvre pas : rien', () => {
+  test('« Reprendre » sur « Non » : rien', () => {
     expect(findResumableHour(keep(place(), { resumeReading: false }).store, NIGHT)).toBeNull();
-    expect(findResumableHour(keep(place({ hour: 'lauds' })).store, NIGHT)).toBeNull();
   });
 
   test('au lancement, une place périmée s’efface ; une bonne reste', () => {

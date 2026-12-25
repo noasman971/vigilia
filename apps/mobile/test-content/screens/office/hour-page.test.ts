@@ -1,5 +1,5 @@
-// Page d'une heure sur la base publique, toute l'année 2026 : rien de perdu, aucune marque montrée, et une heure annoncée
-// est entière. Exige content/build/public.sqlite.
+// Page d'une heure sur la base publique : les huit heures, toute l'année 2026 et les jours à part des autres années. Rien de
+// perdu, aucune marque montrée, chaque partie nommée, et une heure annoncée est entière. Exige content/build/public.sqlite.
 import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +30,6 @@ import {
 } from '../../../src/screens/office/hour-content.ts';
 import { describeHourHeading } from '../../../src/screens/office/hour-heading.ts';
 import type { HourPageBlock } from '../../../src/screens/office/hour-page.ts';
-import { AVAILABLE_HOURS } from '../../../src/screens/office/hours.ts';
 import { createNodeConnection } from '../../../test/node-connection.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(
@@ -59,14 +58,40 @@ const DATES = Array.from({ length: 365 }, (_, index) =>
   formatCivilDate(convertDayOfYearToDate(2026, index + 1)),
 );
 
+/** Jours dont l'office est d'un fichier que 2026 a déjà, mais dit autrement (docs/office.md, section 10). */
+const SPECIAL_DATES = [
+  ...['2023-12-24', '2024-02-29', '2024-11-02', '2025-11-03', '2029-12-31', '2030-01-12', '2030-01-13'],
+  ...['2027-03-29', '2035-04-02', '2038-07-01'],
+];
+
+/** De 2020 à 2050, le premier jour de chaque office que 2026 n'a pas. */
+function listOtherOffices(): string[] {
+  const readFile = (date: string) => engine.day(date).office.precedence.winnerFile;
+  const files = new Set([...DATES, ...SPECIAL_DATES].map(readFile));
+  const found: string[] = [];
+  const last = `${VERIFIED_YEARS.last}-12-31`;
+  for (let date = `${VERIFIED_YEARS.first}-01-01`; date <= last; date = addDays(date, 1)) {
+    const file = readFile(date);
+    if (files.has(file)) continue;
+    files.add(file);
+    found.push(date);
+  }
+  return found;
+}
+
 type Entry = { readonly name: string; readonly composed: ComposedHour; readonly ready: ReadyHour };
 
-/** Chaque heure que l'app annonce, chaque jour de 2026. */
-const YEAR: readonly Entry[] = AVAILABLE_HOURS.flatMap((hour) =>
-  DATES.map((date) => ({
-    ...{ name: `${date}, ${hour}`, composed: engine.hour(date, hour), ready: read(date, hour) },
-  })),
-);
+const readEntries = (dates: readonly string[]): Entry[] =>
+  OFFICE_HOURS.flatMap((hour) =>
+    dates.map((date) => ({
+      ...{ name: `${date}, ${hour}`, composed: engine.hour(date, hour), ready: read(date, hour) },
+    })),
+  );
+
+/** Les huit heures de chaque jour de 2026, puis des jours à part des autres années. */
+const YEAR: readonly Entry[] = readEntries(DATES);
+const OTHER_DATES = [...SPECIAL_DATES, ...listOtherOffices()];
+const HOURS: readonly Entry[] = [...YEAR, ...readEntries(OTHER_DATES)];
 
 /** Une ligne et le signe qui l'ouvre, s'il y en a un. */
 const writeSigned = (sign: string | null, text: string): string => (sign === null ? text : `${sign} ${text}`);
@@ -74,6 +99,8 @@ const writeSigned = (sign: string | null, text: string): string => (sign === nul
 /** Texte montré d'un bloc, signe et numéro compris ; vide pour ce qui est de l'app : titres français, omissions. */
 function readShownText(block: HourPageBlock): string {
   switch (block.kind) {
+    case 'partTitle':
+      return block.latinTitle ?? (block.titleLanguage === 'la' ? block.title : '');
     case 'signed':
       return writeSigned(block.sign, joinRuns(block.runs));
     case 'psalmVerse':
@@ -89,31 +116,51 @@ function readShownText(block: HourPageBlock): string {
   }
 }
 
+/** Parenthèses d'une rubrique : elles s'en vont, sauf d'un numéro (plus bas), et entre « /: » et « :/ ». */
+const dropRubricParentheses = (line: string): string =>
+  line.replace(
+    /(\/:.*?:\/|\(\d+[a-z]?\))|\(([^()]*)\)/g,
+    (_, kept?: string, inner?: string) => kept ?? inner ?? '',
+  );
+
 /**
  * Une ligne du moteur, ses marques traduites comme l'app les montre. Écrit ici sans l'analyseur de l'app : lui seul est
- * ainsi à l'épreuve. Numéros de versets sans leur psaume ni leur lettre ; « ‡ » d'un verset en « † ».
+ * ainsi à l'épreuve. Numéros de versets sans leur psaume ni leur lettre ; « ‡ » d'un verset en « † », mais la marque de
+ * reprise « /:‡:/ » reste « ‡ » ; voyelle élidée « Imbr[e] » entière ; ni « ~ » (la ligne continue) ni « % » (lien) ;
+ * un point au bout d'une antienne qui n'en a pas, comme Divinum Officium.
  */
 const translateMarks = (line: string): string =>
   line
     .replace(/\{:[^}]*:\}/g, '')
+    .replace(/[~%[\]]/g, '')
     .replace(/^\d+:(?=\d)/, '')
     .replace(/^(\d+)[a-z]\b/, '$1')
     .replace(/\((\d+)[a-z]?\)/g, '$1')
+    .replace(/^(Ant\. .*[\p{L}\p{N}])\s*$/u, '$1.')
     .replace(/^(?:!!? ?|[vr]\. |_$)/, '')
     .replace(/^R\.(?:br\.)? /, '℟ ')
     .replace(/^V\. /, '℣ ')
     .replace(/\+{1,3}/g, '✠')
-    .replace(/‡/g, '†')
+    .replace(/(\/:‡:\/)|‡/g, (_, resumption?: string) => (resumption === undefined ? '†' : '‡'))
     .replace(/\/:|:\//g, '');
 
-function readComposedItem(item: HourItem): string {
+function readComposedItem(item: HourItem, key: HourPart['key']): string {
   if (item.kind !== 'text' && item.kind !== 'psalm') return '';
   const heading = item.kind === 'psalm' && item.heading !== null ? item.heading : { title: '', place: '' };
-  return [heading.title, heading.place, ...item.text.split('\n').map(translateMarks)].join('\n');
+  const isRubric = item.kind === 'psalm' || key === 'invitatory' || item.parentheses === 'rubric';
+  const lines = item.text.split('\n').map((line) => (isRubric ? dropRubricParentheses(line) : line));
+  return [heading.title, heading.place, ...lines.map(translateMarks)].join('\n');
 }
 
-const readComposedPart = ({ blocks }: HourPart): string =>
-  blocks.flatMap(({ title, items }) => [title ?? '', ...items.map(readComposedItem)]).join('\n');
+/** Une partie dite, avec l'étiquette de la base. Celle du premier nocturne suit celle de l'ensemble, après une virgule. */
+function readComposedPart({ key, title: label, blocks, omission }: HourPart): string {
+  if (omission !== null) return '';
+  const text = blocks.flatMap(({ title, items }) => [
+    title ?? '',
+    ...items.map((item) => readComposedItem(item, key)),
+  ]);
+  return [key === 'nocturns' ? `${label},` : (label ?? ''), ...text].join('\n');
+}
 
 /** Les mots, dans l'ordre : seule la longueur d'un blanc ne compte pas. Deux mots collés sont un écart. */
 const listWords = (text: string) => text.split(/\s+/u).filter(Boolean).join(' ');
@@ -127,7 +174,7 @@ function describeDifference(shown: string, composed: string): string {
 }
 
 /**
- * Ce qui empêche d'annoncer une heure : un texte absent, une partie vide, ou pas assemblée. Un titre sans fournisseur rend
+ * Ce qui empêche d'ouvrir une heure : un texte absent, une partie vide, ou pas assemblée. Un titre sans fournisseur rend
  * une partie « pas assemblée » (`hour-parts.ts` du moteur).
  */
 function listGaps({ parts }: Pick<ComposedHour, 'parts'>): string[] {
@@ -144,19 +191,11 @@ function listGaps({ parts }: Pick<ComposedHour, 'parts'>): string[] {
 
 const countProviders = (hour: OfficeHour): number => Object.keys(HOUR_PROVIDERS[hour] ?? {}).length;
 
-describe('AVAILABLE_HOURS', () => {
-  test('chaque heure annoncée est composée en entier, chaque jour de 2026', () => {
-    expect(YEAR).toHaveLength(365 * AVAILABLE_HOURS.length);
-    for (const hour of AVAILABLE_HOURS) expect(countProviders(hour), hour).toBeGreaterThan(0);
-    const gaps = YEAR.flatMap(({ name, composed }) => listGaps(composed).map((gap) => `${name}, ${gap}`));
+describe('les huit heures', () => {
+  test('chacune est composée en entier, chaque jour de 2026 et les jours à part', () => {
+    for (const hour of OFFICE_HOURS) expect(countProviders(hour), hour).toBeGreaterThan(0);
+    const gaps = HOURS.flatMap(({ name, composed }) => listGaps(composed).map((gap) => `${name}, ${gap}`));
     expect(gaps).toEqual([]);
-  });
-
-  test('la garde voit une heure dont le moteur n’a pas les fournisseurs', () => {
-    for (const hour of OFFICE_HOURS.filter((name) => countProviders(name) === 0)) {
-      expect(AVAILABLE_HOURS).not.toContain(hour);
-      expect(listGaps(engine.hour('2026-12-23', hour)), hour).not.toEqual([]);
-    }
   });
 
   test('la garde voit une partie pas assemblée, un texte absent, une partie vide', () => {
@@ -173,9 +212,16 @@ describe('AVAILABLE_HOURS', () => {
   });
 });
 
-describe('toute l’année 2026', () => {
+describe('toute l’année 2026, et les jours à part des autres années', () => {
+  test('les jours à part : ceux que 2026 n’a pas, chacun une fois', () => {
+    expect(new Set(OTHER_DATES).size).toBe(OTHER_DATES.length);
+    expect(OTHER_DATES.filter((date) => date.startsWith('2026'))).toEqual([]);
+    expect(HOURS).toHaveLength((365 + OTHER_DATES.length) * OFFICE_HOURS.length);
+    console.info(`${HOURS.length} heures, dont ${OTHER_DATES.length} jours hors de 2026.`);
+  });
+
   test('chaque bloc montre ce que rend le moteur, mot à mot', { timeout: 120_000 }, () => {
-    const losses = YEAR.flatMap(({ name, composed, ready: { page } }) => {
+    const losses = HOURS.flatMap(({ name, composed, ready: { page } }) => {
       const shown = listWords(page.blocks.map(readShownText).join('\n'));
       const difference = describeDifference(
         shown,
@@ -192,19 +238,72 @@ describe('toute l’année 2026', () => {
     expect(describeDifference(listWords(' Lorem  ipsum:\n* dolor'), composed)).toBe('');
   });
 
+  /** « 16b » se lit dans un titre (« Psaume 17 (2–16b) »), jamais dans un texte. */
+  const isRaw = (text: string, isHeading = false) =>
+    /[$&@#_~`+{}%=^<>[\]⟦⟧]|\/:|:\/|::|!!|^\s*!|wait\d/u.test(text) ||
+    /^(?:[VRvr]|R\.br)\. /.test(text) ||
+    (!isHeading && /\d\p{L}/u.test(text));
+
   test('aucun jeton, aucun manque, aucune marque de la base', { timeout: 60_000 }, () => {
-    const isRaw = (text: string) =>
-      /[$&@#_~`+{}⟦⟧‡]|\/:|:\/|::|\d\p{L}|!!|^\s*!/u.test(text) || /^(?:[VRvr]|R\.br)\. /.test(text);
-    const raw = YEAR.flatMap(({ name, ready: { page } }) =>
+    const raw = HOURS.flatMap(({ name, ready: { page } }) =>
       page.blocks
-        .filter((block) => block.kind === 'missing' || isRaw(readShownText(block)) || isRaw(block.spoken))
+        .filter((block) => {
+          const texts = [readShownText(block), block.spoken];
+          return block.kind === 'missing' || texts.some((text) => isRaw(text, block.kind === 'heading'));
+        })
         .map(({ id, kind }) => `${name}, ${id} (${kind})`),
     );
     expect(raw).toEqual([]);
   });
 
+  test('la garde voit un jeton, une marque, une ligne « _ »', () => {
+    const marks = [
+      '$Oremus',
+      '&Gloria',
+      '_',
+      'wait16',
+      '/:Lorem:/',
+      'nisi %Laudes%',
+      '= Lorem',
+      '<br/>',
+      'Imbr[e]',
+      '⟦manquant x⟧',
+    ];
+    expect(marks.filter((text) => !isRaw(text))).toEqual([]);
+    expect(isRaw('Dómine, * lábia mea ‡ apéries.')).toBe(false);
+  });
+
+  test('chaque partie a un nom français, et l’étiquette latine de la base quand elle en a une', () => {
+    const titles = HOURS.flatMap(({ name, ready: { page } }) =>
+      page.blocks.flatMap((block) => (block.kind === 'partTitle' ? [{ name, ...block }] : [])),
+    );
+    expect(titles.filter(({ titleLanguage }) => titleLanguage !== 'fr').map(({ name }) => name)).toEqual([]);
+    // Sans étiquette dans la base : une heure écrite en entier, la rubrique de tête, le début de Complies, et ce que l'étiquette
+    // d'avant nomme déjà (le verset après « Capitulum Hymnus Versus », les mémoires après « Oratio »).
+    const unlabelled = titles.filter(({ latinTitle }) => latinTitle === null);
+    expect(new Set(unlabelled.map(({ partId }) => partId.replace(/\.\d$/, '')))).toEqual(
+      new Set(['special', 'prelude', 'opening', 'short-responsory', 'versicle', 'commemorations']),
+    );
+    const names = HOURS.flatMap(({ ready: { page } }) => page.parts.map(({ title }) => title));
+    expect(names.filter((name) => name.trim() === '')).toEqual([]);
+    console.info(`${titles.length} parties dites, ${unlabelled.length} sans étiquette latine.`);
+  });
+
+  test('le même titre français ne paraît pas deux fois de suite', () => {
+    const twice = HOURS.flatMap(({ name, ready: { page } }) => {
+      const titles = page.blocks.flatMap((block) => {
+        if (block.kind === 'partTitle') return [block.title];
+        return block.kind === 'heading' && block.language === 'fr' ? [block.text] : [];
+      });
+      return titles
+        .filter((title, index) => title === titles[index - 1])
+        .map((title) => `${name} : ${title}`);
+    });
+    expect(twice).toEqual([]);
+  });
+
   test('identifiants uniques, et chaque repère mène à un bloc', { timeout: 60_000 }, () => {
-    for (const { name, ready } of YEAR) {
+    for (const { name, ready } of HOURS) {
       const { blocks, marks, parts } = ready.page;
       const ids = blocks.map(({ id }) => id);
       expect(new Set(ids).size, name).toBe(ids.length);
@@ -218,10 +317,16 @@ describe('toute l’année 2026', () => {
 
   test('sans rubriques, seules des rubriques partent', { timeout: 120_000 }, () => {
     const isRubric = ({ kind }: HourPageBlock) => kind === 'rubric';
-    for (const { name, ready } of YEAR) {
+    for (const { name, ready } of HOURS) {
       const { date, hour } = ready.heading;
       const kept = new Set(read(date, hour, WITHOUT_RUBRICS).page.blocks.map(({ id }) => id));
-      const lost = ready.page.blocks.filter((block) => !kept.has(block.id) && !isRubric(block));
+      const { blocks } = ready.page;
+      // Une partie faite de rubriques seules s'en va avec son titre (rubrique de tête des Vêpres du Vendredi saint).
+      const hasText = (partId: string) =>
+        blocks.some((block) => block.partId === partId && !block.isPartTitle && !isRubric(block));
+      const lost = blocks.filter(
+        (block) => !kept.has(block.id) && !isRubric(block) && !(block.isPartTitle && !hasText(block.partId)),
+      );
       expect(
         lost.map(({ id }) => id),
         name,
@@ -230,7 +335,7 @@ describe('toute l’année 2026', () => {
   });
 
   test('chaque jour a le titre et la couleur de son office', () => {
-    const unnamed = YEAR.filter(({ ready }) => {
+    const unnamed = HOURS.filter(({ ready }) => {
       const { office } = ready.heading;
       return office === null || office.title === null || office.colorLine === null;
     });
@@ -385,7 +490,9 @@ describe('jours témoins', () => {
     expect(
       part?.sources.map(({ section }) => section).filter((section) => section.startsWith('ant ')),
     ).toEqual([expect.stringContaining(name)]);
-    const shown = page.blocks.filter(({ partId }) => partId === 'marian-antiphon').map(readShownText);
+    const shown = page.blocks
+      .filter((block) => block.partId === 'marian-antiphon' && block.kind !== 'partTitle')
+      .map(readShownText);
     const plain = shown
       .join('')
       .normalize('NFD')

@@ -30,7 +30,8 @@ beforeEach(() => void takeReadyPhone());
 
 it.each([
   ['/', TODAY_TITLE],
-  ['/office', 'Complies'],
+  // Il est midi.
+  ['/office', 'Sexte'],
   ['/prieres', 'Prières'],
   ['/calendrier', 'Décembre 2026'],
   ['/recherche', 'Recherche'],

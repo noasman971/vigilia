@@ -47,7 +47,7 @@ const readPlace = (key: string) => {
 
 describe.each([
   ['la messe', '/messe', 'reading-position.v1'],
-  ['Complies', '/office', 'hour-place.v1'],
+  ['une heure de l’office', '/office', 'hour-place.v1'],
 ])('%s', (_, url, key) => {
   it('quatre allers-retours laissent la même ligne à sa place', async () => {
     await openApp(url);
