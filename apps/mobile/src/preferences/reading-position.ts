@@ -21,6 +21,15 @@ const READING_POSITION_KEY = 'reading-position.v1';
 /** Au-delà, l'app s'ouvre sur Aujourd'hui (durée à valider par le propriétaire). */
 const RESUME_LIMIT_MS = 3 * 60 * 60 * 1000;
 
+/**
+ * Dit si une place gardée à cette heure se reprend encore. Une heure future (horloge changée) ne se reprend pas.
+ * Même durée pour la messe et pour le chapelet (ADR 0012, point 17, à valider).
+ */
+export function isStillResumable(savedAt: number, now: number): boolean {
+  const elapsed = now - savedAt;
+  return elapsed >= 0 && elapsed < RESUME_LIMIT_MS;
+}
+
 /** Position lue depuis un enregistrement de forme inconnue, ou `null` si un champ ne convient pas. */
 export function parseReadingPosition(stored: unknown): ReadingPosition | null {
   if (typeof stored !== 'object' || stored === null) return null;
@@ -48,7 +57,7 @@ export function forgetReadingPosition(store: PreferencesStore): void {
  * Position à reprendre : une messe d'aujourd'hui, quittée depuis moins de trois heures.
  * @param today Jour courant : « 2026-12-23 ».
  * @param now Heure courante, en millisecondes.
- * @returns `null` s'il n'y a rien à reprendre. Une heure future (horloge changée) ne se reprend pas.
+ * @returns `null` s'il n'y a rien à reprendre.
  */
 export function loadResumablePosition(
   store: PreferencesStore,
@@ -57,6 +66,5 @@ export function loadResumablePosition(
 ): ReadingPosition | null {
   const position = parseReadingPosition(readStoredJson(store, READING_POSITION_KEY));
   if (position === null || position.date !== today) return null;
-  const elapsed = now - position.savedAt;
-  return elapsed >= 0 && elapsed < RESUME_LIMIT_MS ? position : null;
+  return isStillResumable(position.savedAt, now) ? position : null;
 }

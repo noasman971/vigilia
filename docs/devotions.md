@@ -92,7 +92,8 @@ rien du *Glória Patri*, du début, de la fin, ni des jours. La maquette accept�
 dizaine et le *Salve Regína* à la fin : ce second point y était marqué sans source.
 
 **En attendant une source** : cinq dizaines, chacune faite d'un *Pater*, de dix *Ave* et d'un *Glória Patri*. Rien avant,
-rien après.
+rien après. C'est la forme `decades-only` de l'app (`src/devotions/rosary-steps.ts`) : soixante pas. Une autre forme sera une
+donnée de plus.
 
 ### Les mystères
 
