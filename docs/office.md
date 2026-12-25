@@ -242,12 +242,16 @@ Ce que DO précise [lu dans le Perl ; exécuté, 2020-2050] :
   Aux secondes Vêpres, `[Ant Vespera 3]` avant `[Ant Vespera]`.
 - **Psaumes du dimanche** : le mot `Psalmi Dominica` ne suffit pas. Il faut aussi des antiennes de l'office ou du commun,
   la première sans psaume écrit (`ps` l. 493-509). Le mot se lit aussi dans la règle d'un commun « vide ».
-- **Psaumes écrits après une antienne** (`Ant…;;109`) : ils remplacent ceux du tableau, ligne par ligne.
+- **Psaumes écrits après une antienne** (`Ant…;;109`) : ils remplacent ceux du tableau, ligne par ligne (`ps` l. 611-614).
+  Une partie seulement des lignes : à Laudes du Samedi saint, un cantique à la quatrième, le reste du second schéma
+  (n. 173 : le triduum suit ses rubriques) ; aucune autre heure de 2020 à 2050.
 - **Cinquième psaume des Vêpres** : il l'emporte sur les deux. La règle du commun ne compte que si les antiennes viennent de
   lui ; `no Psalm5`, dans la règle de l'office seule, l'annule. Sans antiennes à l'office, la règle est sans effet.
 
 Dans le moteur (lot L10) : `src/office/lauds-vespers/`. `selectMajorHourPsalmody` rend cinq affectations, une par ligne ; une
-ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO.
+ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO. L'explication dit d'où
+vient chaque psaume : le tableau, l'office pour tous ou pour certains, la règle de l'office ou celle de son commun pour le
+cinquième des Vêpres (441 soirs de 2020 à 2050 pour le commun, dont 182 où ce « commun » est la Pentecôte ou l'Épiphanie).
 
 **Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
 l'oracle, oraison et litanies aussi :
@@ -261,7 +265,8 @@ l'oracle, oraison et litanies aussi :
 - Hors de cette plage, trois années entières calculées par le Perl : 2008 (Pâques le 23 mars), 2285 (le 22 mars) et 2095
   (le 24 avril), 2 192 heures. **Un écart** : *Magníficat* du 25 février 2095, une antienne empêchée que DO reprend ce
   soir-là (`getseant`, 6.1), question ouverte (ADR 0010, section 10, point 16).
-- `npm run test:oracle` le refait sur 44 jours, cet écart compris (`office-lauds-vespers.test.ts`).
+- `npm run test:oracle` le refait sur 44 jours, cet écart compris (`office-lauds-vespers.test.ts`), et contrôle les lignes
+  de Perl que citent les règles de Laudes et de Vêpres (`lauds-vespers-rule-citations.test.ts`).
 
 ### 4.3 Antiennes
 
@@ -519,9 +524,9 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
   `Quadp2`, l'antienne `[Ant 3]` d'une autre férie, omise avant, que nomme la table `Stransfer` (`seantMM-JJ`). **Pas
-  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009, 2011, puis à partir de 2088 [exécuté, 2000-2300 ; heure
-  entière, 2095-02-25] ; et une antienne
-  empêchée est omise, jamais reportée (n. 192). ADR 0010, sections 2 et 10.
+  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300, refait par
+  `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25] ; et une antienne empêchée est omise, jamais reportée
+  (n. 192). ADR 0010, sections 2 et 10.
 - `gettempora` (`hc` l. 2404-2459) : nom du temps dans les tableaux du psautier. `Asc` vaut
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas
   par « Dominica » (l. 2412). Cette réserve vise le samedi soir **avant** la semaine `Pasc5` : férie 6, office du

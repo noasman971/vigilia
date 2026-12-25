@@ -501,7 +501,9 @@ et huit Laudes de litanies ; l'office vient de l'oracle, par `src/liturgy/hours-
 part et 2 février 2042 et 2048), `office-lauds-vespers.test.ts` (lot L10 : Laudes et Vêpres du moteur, lues par
 `lauds-vespers-reading.ts`, 44 jours dont six de 2008, 2095 et 2285 ; puis l'heure entière, l'oraison et les litanies prises
 dans l'oracle) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
-derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
+derniers exigent aussi la base publique. Pour Laudes et Vêpres encore : `lauds-vespers-rule-citations.test.ts` (lignes de
+Perl que citent leurs règles) et `omitted-antiphon-years.test.ts` (années où DO reprend une antienne d'avant le Carême,
+`getseant`, et documents qui les disent). Les dates limites gardent les réponses de Divinum Officium,
 dont ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)

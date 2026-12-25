@@ -65,8 +65,8 @@ les vrais gabarits, et une heure entière peut maintenant se comparer.
 - **Reports d'Écriture** : `Stransfer`, `StJamesRule`, `tferifile`, `resolveitable`. Rien n'est porté avant la réponse
   du propriétaire (section 9) : les seuls jours touchés sont contraires au Code.
 - **Antienne reprise avant le Carême** : `getseant` (`sp` l. 602-609, 631-642), que `getantvers` appelle à Vêpres. La
-  table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis en 2088 [exécuté, 2000-2300] : aucun jour de 2020-2050.
-  L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
+  table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300] : aucun jour de
+  2020-2050. L4 porte `getantvers` **sans** cette branche, et l'écrit en commentaire. Raison : section 10, point 16.
 - **Hors de la phase** : propres locaux, votifs autres que le Petit Office, psautier de Pie XII, traductions (phase
   7), Angélus et prières hors de l'office (phase 6), anticipation de Matines la veille (affaire d'écran ; CR n. 144).
 
@@ -542,8 +542,10 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
 15. Office votif des défunts (VAR n. 61) et Vêpres des morts du 1er novembre (VAR n. 58) : (a) hors de la phase,
     recommandé ; (b) dans la phase.
 16. Antiennes du *Magníficat* d'avant le Carême qu'une fête a empêchées : DO les reprend un autre soir (`getseant`,
-    en 2004, 2009, 2011, puis 2088). (a) Pas portées, recommandé : n. 192, à vérifier, veut qu'une antienne empêchée soit
-    omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun jour de 2020-2050.
+    en 2004, 2009 et 2011, puis à partir de 2088 : 2088, 2093, 2095…). Exemple : le 25 février 2095, DO dit celle du
+    jeudi de la Septuagésime (« Non licet mihi »), le moteur celle du psautier. (a) Pas portées, recommandé : n. 192, à
+    vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
+    jour de 2020-2050.
 
 **Rubriques relevées par les lots L2 à L5** (rien n'est tranché ; aucune n'a d'entrée au registre ; le moteur suit DO,
 sauf au point 19 ; numéros du Code à vérifier)
