@@ -14,3 +14,13 @@ it('la liste dit où un temps commence ; un jour ouvert dit dans quel temps il t
   await user.press(screen.getByRole('button', { name: /^Jeudi 24 décembre, / }));
   expect(screen.getByText('Avent')).toBeOnTheScreen();
 });
+
+it('le titre du mois est refait quand le mois change : repeint à sa place, « Janvier » perdait le bas de son « J »', async () => {
+  const user = userEvent.setup();
+  await openApp('/calendrier');
+  await user.press(screen.getByRole('radio', { name: 'Vue du calendrier : Mois' }));
+  const december = screen.getByRole('header', { name: 'Décembre 2026' });
+  await user.press(screen.getByRole('button', { name: /^Janvier 2027/ }));
+  expect(december).not.toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: 'Janvier 2027' })).toBeOnTheScreen();
+});

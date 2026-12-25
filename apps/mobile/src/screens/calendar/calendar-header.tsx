@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
   // Texte agrandi : le nom du mois prend toute la largeur, les commandes passent dessous.
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
-  names: { flexShrink: 1 },
+  names: { flexGrow: 1, flexShrink: 1 },
   // Deux rangées de 48 dp débordent dans les marges : l'en-tête garde la hauteur de la maquette.
   commandColumn: { alignItems: 'flex-end', marginVertical: -SPACE[4] },
   commandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

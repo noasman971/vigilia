@@ -109,6 +109,8 @@ messe : rien n'est redessiné.
 | Écran couché | Même app, dans la largeur que laissent l'encoche et les boutons. Pendant la messe, la rangée de lecture et les onglets partagent une ligne ; sur deux lignes si un nom ne tient plus |
 | Téléphone tourné | La ligne lue reste à sa place, sans glisser d'un tour à l'autre |
 | Texte court | Dans une rangée, il prend la place libre, jamais une case à sa mesure : Android 15 peut y couper « Répons / bref » (`src/ui/app-text.tsx`) |
+| Chiffres | Elzéviriens dans une phrase, alignés dans un compte, et toujours autour de « 1ᵉʳ » et de « 1ʳᵉ », qui se liraient « Iᵉʳ » |
+| Lien | Un trait sous le mot : celui de sa case, qu'un changement de thème ne fait pas perdre |
 | Grand titre | Il rapetisse si son mot le plus long dépasse la colonne ; un mot n'est jamais coupé |
 | Langue | `la` déclaré sur le latin. Sans effet avec TalkBack : React Native ne le transmet pas à Android |
 

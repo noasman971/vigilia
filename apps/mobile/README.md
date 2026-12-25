@@ -141,8 +141,10 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
   (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
 - **La hauteur d'une feuille est en dp, jamais en « % »** (`ui/bottom-sheet.tsx`). Android ouvre la fenêtre sans la place des
   barres, puis l'agrandit ; un pourcentage ne se recalcule qu'au premier changement du contenu, sous le doigt.
-- **Un titre serré est une vue neuve à chaque thème** (`key`, dans `ui/app-text.tsx` et `prayer-text/`). Repeint à sa place, un
-  texte se coupe à sa boîte malgré `overflow: 'visible'`. Le titre d'une feuille, réécrit quand son contenu change, a une marge
+- **Un texte serré est une vue neuve quand le thème ou ses mots changent** (`key`, dans `ui/app-text.tsx` ; dans `prayer-text/`,
+  le thème seul, car la page est refaite avec l'heure ou la messe). Serré : un titre, ou un texte dont l'appelant donne
+  l'interligne. Repeint à sa place, un texte se coupe à sa boîte malgré `overflow: 'visible'`, et perd son soulignement : le
+  trait d'un lien est donc celui de sa case (`ui/button.tsx`). Le titre d'une feuille, réécrit quand son contenu change, a une marge
   intérieure reprise à l'extérieur (`ui/bottom-sheet.tsx`) : le remède à donner à un autre titre qui se couperait. Vu dans
   l'Expo Go 58.0.6 ; React Native 0.88.2 le corrige (lu dans son code ; **supposé** pour un vrai build).
 - **Pas de `top: '50%'` dans une ligne qui a une marge intérieure** : Yoga compte sans elle. Centrer dans une vue qui prend

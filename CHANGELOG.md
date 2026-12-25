@@ -92,15 +92,19 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   visible sur l'émulateur, le temps de recouper le texte.
 - **Prières d'une neuvaine** : la feuille montait au premier choix, et le toucher suivant cochait une autre ligne. Elle ne bouge
   plus. Le réglage du premier jour porte son nom.
-- **Flèches de l'office** : elles s'arrêtent à chaque psaume, comme la feuille des parties. Le cantique porte son nom français,
-  avec le titre latin dessous.
-- **Changer de thème pendant la lecture** ne coupe plus le bas des titres, ni un premier choix celui d'une feuille.
+- **Flèches de l'office** : elles s'arrêtent à chaque psaume, comme la feuille des parties, et se nomment « Passage précédent » et
+  « Passage suivant ». Le cantique de Siméon ne se dit qu'une fois en français, dans le titre de sa partie ; le titre latin suit.
+- **Changer de thème pendant la lecture** ne coupe plus le bas des titres, ni un premier choix celui d'une feuille. Il ne se coupe
+  pas non plus quand les mots changent : « Janvier » après « Décembre », « Leçon brève » dans la rangée de lecture.
+- **Liens** : leur trait reste quand le téléphone tourne ou change de thème.
+- **Chapelet à 200 %** : après un tour, « Précédent » s'annonçait « Mystères ». Chaque commande garde son nom.
 - **Chapelet** : l'aide des trois premières touches s'en va sans rien déplacer. Plus de disque autour de la croix.
 - **Prières** : la carte « Chapelet » n'a plus de grand vide au-dessus de son titre.
 - **Titre d'une mémoire** : celui que le moteur complète (Quatre-Temps de septembre, semaine du mois). Il manquait une partie du
   titre 27 jours de 2020 à 2050, à l'office et à la messe ; plus aucun.
 - **Messe** : une partie sans texte se dit manquante, au lieu de disparaître sans un mot. Aucune des 374 messes de 2026 n'en a.
-- « 1ᵉʳ janvier » avec un vrai exposant ; « Mémoire : » ne se coupe plus au milieu du mot ; à 200 %, le lien vers les Complies
+- « 1ᵉʳ janvier » avec un vrai exposant, en chiffres alignés : il se lisait « Iᵉʳ ». « Mémoire : » ne se coupe plus au milieu du
+  mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
 ### Phase 6 : prières, chapelet, neuvaines (en cours)

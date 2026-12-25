@@ -58,6 +58,8 @@ async function searchFromToday(typed: string, name: RegExp, whileHidden: () => v
 it('va à la prière, et propose de revenir à la partie quittée', async () => {
   await searchFromToday('unde et memores', /^Canon, /, () => undefined);
   expect(screen.getByRole('button', { name: /^Revenir à : Prières au bas de l’autel/ })).toBeOnTheScreen();
+  // Dans une case faite à sa mesure, Android 15 le couperait en deux (`src/ui/app-text.tsx`).
+  expect(screen.getByText(/^Revenir à\s: /)).toHaveStyle({ flexGrow: 1, flexShrink: 1 });
   expect(focusBlock).toHaveBeenCalledTimes(1);
   await layOutAgain();
   expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);

@@ -20,7 +20,7 @@ export type ReadingRowProps = {
   readonly tab: ReadingTab;
   /** Lieu lu : « Introït », ou « Consécration » dans « Canon ». `null` : pas encore connu. */
   readonly place: ReadPlace | null;
-  /** `null` : pas de partie de ce côté, la flèche s'éteint. */
+  /** `null` : rien de ce côté, la flèche s'éteint. */
   readonly onPrevious: (() => void) | null;
   readonly onNext: (() => void) | null;
   readonly onOpenParts: () => void;
@@ -30,7 +30,7 @@ export type ReadingRowProps = {
 };
 
 /**
- * Commandes de la lecture : le lieu lu, la partie précédente, la suivante, « Aa ». Posées sur la barre d'onglets,
+ * Commandes de la lecture : le lieu lu, le passage précédent, le suivant (partie ou psaume), « Aa ». Posées sur la barre d'onglets,
  * ou à côté d'elle sur un téléphone couché ; les onglets sont alors dessinés par-dessus leur moitié de la barre.
  * En miroir de la main gauche.
  */
@@ -71,8 +71,8 @@ function Commands(props: CommandsProps) {
   return (
     <>
       <PartsButton place={place} isLeftHand={isLeftHand} onPress={onOpenParts} />
-      <ArrowButton name="up" label="Partie précédente" onPress={onPrevious} />
-      <ArrowButton name="down" label="Partie suivante" onPress={onNext} />
+      <ArrowButton name="up" label="Passage précédent" onPress={onPrevious} />
+      <ArrowButton name="down" label="Passage suivant" onPress={onNext} />
       <Touchable
         accessibilityLabel="Aa, réglages de lecture"
         onPress={onOpenTextSettings}
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     gap: PARTS_ICON_GAP,
   },
-  names: { flexShrink: 1 },
+  names: { flexGrow: 1, flexShrink: 1 },
   arrow: { alignItems: 'center' },
   textSettings: { alignItems: 'center' },
   comeBack: {
@@ -211,5 +211,5 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE[1],
     paddingHorizontal: SPACE[4],
   },
-  comeBackText: { flexShrink: 1 },
+  comeBackText: { flexGrow: 1, flexShrink: 1 },
 });

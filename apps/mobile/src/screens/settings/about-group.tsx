@@ -101,5 +101,5 @@ function SourceCodeRow() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACE[3] },
-  label: { flexShrink: 1 },
+  label: { flexGrow: 1, flexShrink: 1 },
 });

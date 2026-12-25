@@ -68,7 +68,8 @@ type LabelledTitleProps = LineStyle & {
 
 /**
  * Mots français, puis un titre latin : deux textes, pour que le lecteur d'écran change de voix entre les
- * deux. Seul le titre rétrécit : un peu moins de place, et « Mémoire : » se coupait au milieu du mot.
+ * deux. Seul le titre rétrécit : un peu moins de place, et « Mémoire : » se coupait au milieu du mot. Sur une page de
+ * titre, un titre trop long passe sous « Mémoire : » : à côté, il laissait ces mots seuls au bord de l'écran.
  */
 export function LabelledTitle(props: LabelledTitleProps) {
   const { label, title, type = 'ui', tone = 'ink', isCentered = false } = props;
@@ -84,7 +85,7 @@ export function LabelledTitle(props: LabelledTitleProps) {
         tone={tone}
         family={family}
         language="la"
-        style={[styles.words, isCentered && styles.centeredText]}
+        style={isCentered ? [styles.shrink, styles.centeredText] : styles.words}
       >
         {title}
       </AppText>
@@ -117,7 +118,7 @@ export function MemoryLines({
           type={type}
           tone={tone}
           family={isCentered ? FONT.text : FONT.textMedium}
-          style={[styles.words, isCentered && styles.centeredText]}
+          style={isCentered && styles.centeredText}
         >
           {untitledCount === 1
             ? 'Une mémoire, sans titre dans nos textes.'
@@ -130,10 +131,11 @@ export function MemoryLines({
 
 const styles = StyleSheet.create({
   colorLine: { flexDirection: 'row', gap: SPACE[2] },
-  centered: { justifyContent: 'center' },
+  centered: { flexWrap: 'wrap', justifyContent: 'center' },
   centeredText: { textAlign: 'center' },
   dot: { justifyContent: 'center' },
-  words: { flexShrink: 1 },
+  words: { flexGrow: 1, flexShrink: 1 },
+  shrink: { flexShrink: 1 },
   memory: { flexDirection: 'row', columnGap: SPACE[1] },
   stacked: { flexDirection: 'column' },
 });

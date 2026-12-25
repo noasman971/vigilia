@@ -188,7 +188,8 @@ it('changer de thème pendant la lecture refait les titres : repeints à leur pl
     ['Complies', 'Psaumes', 'Psaume 33 (2–11)'].map((title) =>
       screen.getAllByText(title, { includeHiddenElements: true }).at(0),
     );
-  const before = readTitles();
+  // « Parties », dans la rangée de lecture, a un interligne serré lui aussi.
+  const before = [...readTitles(), within(getParts()).getByText('Parties')];
   await press('Aa, réglages de lecture');
   await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
   for (const title of before) expect(title).not.toBeOnTheScreen();

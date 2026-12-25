@@ -44,7 +44,7 @@ export function SwitchRow({ label, value, onChange, onText = 'Oui', offText = 'N
         {label}
       </AppText>
       <View style={styles.state}>
-        <AppText type="ui" family={FONT.textSemiBold} style={styles.label}>
+        <AppText type="ui" family={FONT.textSemiBold} style={styles.stateText}>
           {stateText}
         </AppText>
         <View
@@ -72,7 +72,8 @@ const styles = StyleSheet.create({
     columnGap: SPACE[3],
     rowGap: SPACE[1],
   },
-  label: { flexShrink: 1 },
+  label: { flexGrow: 1, flexShrink: 1 },
+  stateText: { flexShrink: 1 },
   // L'état et l'interrupteur vont à la ligne ensemble, jamais l'un sans l'autre.
   state: {
     flexDirection: 'row',
