@@ -111,6 +111,11 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - `computeHour` : d'une date et d'une heure à l'heure composée, sans autre donnée que la base et les réglages.
 - `npm run liturgie:heures` : compare chaque heure composée en entier à l'oracle des heures, étiquettes, lignes et texte affiché.
   Le moteur choisit l'office ; `--office oracle` le prend dans l'oracle.
+- `liturgy-cli hour <date> <heure>` : une heure de l'office, son office, ses parties avec leurs sources et leurs textes, les
+  décisions de rubriques encore ouvertes. Une heure que le moteur ne compose pas encore en entier est dite incomplète dès la
+  deuxième ligne, et chaque manque à sa place. `--priest` pour un prêtre ou un diacre.
+- `liturgie:mesurer -- --hours` : durée des huit heures de chaque jour, avec le nombre de jours où chaque heure est entière.
+  Toute mesure dit maintenant la charge du processeur, et si elle est à refaire sur un poste au repos.
 - Laudes et Vêpres : antiennes, psaumes, capitule, hymne, verset, cantique et preces, égaux à Divinum Officium chaque jour de
   2020 à 2050. L'oraison et les mémoires manquent encore. L'explication de Laudes et de Vêpres dit si le cinquième psaume vient
   du commun, et si l'office ne remplace qu'une partie des psaumes.

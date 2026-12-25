@@ -221,10 +221,9 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
-faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents :
-**sept heures se composent en entier**, de Laudes à Complies, office, mémoires et textes choisis par le moteur, égales à DO
-chaque jour de 2020 à 2050. L12 et L13 faits, relus, corrigés, réunis aux précédents sur `feature/phase-5-huit-heures` :
-Matines se composent ; leurs clés restent à activer.
+faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents ; L12,
+L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5-huit-heures` : **les huit heures se composent en
+entier**, office, mémoires et textes choisis par le moteur, égales à DO chaque jour de 2020 à 2050.
 
 ### 5.2 Contrat de chaque lot
 
@@ -400,7 +399,12 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `--votive=C12` de l'oracle sur trois années (Pâques tôt, Pâques tard, bissextile).
 - **L17.** `liturgy-cli hour <date> <heure>` : mêmes options que `day` et `mass`, étapes, « Décision à valider ».
   Mesure : les huit heures d'un jour, sous Node et `--jitless` ; objectif de la spécification : moins de 50 ms par
-  jour sur téléphone.
+  jour sur téléphone. Fait : la commande, avec `--priest` (récitant ; faux par défaut, comme `HourInput.isPriest`), et
+  `liturgie:mesurer -- --hours`. Ni l'une ni l'autre n'a de liste d'heures : ce qui manque se lit dans l'heure rendue
+  (`isAssembled`, `HourAbsence`) ; un lot qui complète une heure n'a rien à changer au rendu ni à la mesure. Le cas des
+  mémoires pas encore calculées, impossible depuis L7, est ôté à la réunion. L'explication par heure est celle du moteur
+  (`office.explanation`, puis `explanation`). Relevé et durées : [office.md](../office.md), 14.1 ; la mesure est à refaire sur
+  un poste au repos.
 - **L18.** Écran d'une heure sur la page de lecture existante, reprise, passage à l'heure suivante, jour civil passé
   minuit. À l'affichage, comme DO : lettres des demi-versets ôtées, « ‡ » d'un verset changé en « † » (sauf la marque
   de reprise, « /:‡:/ »), point final d'une antienne (`hs` l. 398-424 ; `ho` l. 139). Après la fusion de la phase 4.
@@ -435,7 +439,7 @@ PR : (1) L0 à L5 ; (2) L6, L7 ; (3) L8 à L11, L14 ; (4) L12, L13, L15 ; (5) L1
 | L11 | `src/office/orations/` ; lit `src/commemorations/` sans l'écrire |
 | L12, L13 | `src/office/matins/` |
 | L15, L16 | `src/office/special-days/`, `src/office/little-office/` |
-| L17 | `packages/liturgy-cli/src/render-hour.ts`, `parse-arguments.ts` |
+| L17 | `packages/liturgy-cli/src/render-hour*.ts`, `hour-completeness.ts`, `parse-arguments.ts` ; `tools/reference/src/liturgy/measure-*.ts`, `processor-load.ts` |
 | L18 | `apps/mobile/src/screens/office/`, `packages/text-markup` |
 
 Fichiers que plusieurs lots complètent :
@@ -519,8 +523,8 @@ Pour le répartiteur (L8) :
   donne à part (`prelude`, `litany`, `ownConclusion`) et compte toute ligne qu'aucune clé ne lit.
 
 Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues. `script` et
-`text` actives à Laudes, à Prime, à Tierce, à Sexte, à None, à Vêpres, à Complies (réunion des lots L6 à L11 et L14),
-inactives à Matines ; `preces` active à Laudes, à Vêpres.
+`text` actives à Matines, à Laudes, à Prime, à Tierce, à Sexte, à None, à Vêpres, à Complies (réunion des lots L6 à L14) ;
+`preces` active à Laudes, à Vêpres.
 
 Deux points d'affichage nés des gabarits, au propriétaire : fin de Matines (section 10, point 10 ; la règle est claire,
 n. 179a, 246 et rubrique de DO) ; examen ou « Pater » à Complies (section 10, point 17).

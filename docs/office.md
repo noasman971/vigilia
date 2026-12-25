@@ -5,13 +5,13 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L14) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 25 décembre 2026 (lots L0 à L14, et L17) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
 de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage
 (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
-mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14). **Sept heures se composent en
-entier**, de Laudes à Complies, de la date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050 ; Matines sont
-réunies, à brancher.
+mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), commande `hour` et mesure des
+heures (14.1, lot L17). **Les huit heures se composent en entier**, de la date à l'heure (`computeHour`), égales à DO chaque
+jour de 2020 à 2050.
 Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
@@ -1356,3 +1356,30 @@ trois usages de DO sans numéro du Code trouvé ; martyrologe et *Variationes* d
   correction du lot L1 : `hc` l. 303-360, 895-912, 1850-1990, 2404-2459 ; `ho` l. 479-510, 739-743 ; `sp` l. 343-377,
   440-519, 544-660 ; `ps` l. 92-137, 225-262, 395-412, 495-500, 575-590 ; `sm` l. 236-465, 700-716, 1062-1080,
   1396-1398, 1580-1649 ; `pp` l. 60-140 ; `hy` l. 20-60, 124-170. Les autres sont à relire avant chaque port.
+
+### 14.1 Voir une heure, et la mesurer (lot L17)
+
+`liturgy-cli hour <date> <heure>` montre une heure telle que `computeHour` la rend : office, côté, office concurrent,
+semaine, couleur, mémoires, puis chaque partie avec ses sources et ses textes ; règles suivies avec `--explain`, blocs des
+décisions encore ouvertes. **Elle ne sait pas quelles heures sont entières : elle le lit.** Une partie pas encore composée
+(`HourPart.isAssembled`) ou un texte absent de la base donnent « HEURE INCOMPLÈTE » en tête, et une ligne à leur place.
+Options et preuves : `packages/liturgy-cli/README.md`.
+
+Le soir, l'office concurrent est dit « en mémoire à Vêpres » ou « sans mémoire à Vêpres », selon ce que disent vraiment les
+Vêpres (24 juin 2038 : sans, 3.5). La semaine du mois du soir est celle du réglage de `eveningMonthWeek` : par défaut, celle
+de DO ; les 322 soirs où elle n'est pas celle de l'office dit, un bloc « Décision en attente » le dit.
+
+Relevé le 25 décembre 2026 sur les 2 920 heures de 2026, réglages par défaut : les huit heures sont entières chaque jour,
+sans aucun texte absent de la base.
+
+**Durée** (`npm run liturgie:mesurer -- --hours`), les huit heures d'un jour, toutes entières, textes relus chaque jour,
+2026, Intel Core i5-12400, Node 22.14.0. **À refaire au repos** : processeur à 100 %, dont environ 92 % pris par d'autres
+programmes.
+
+| Millisecondes par jour | Médiane | 95ᵉ centile | Maximum |
+|---|---|---|---|
+| Node | 12,9 | 47,2 | 83,6 |
+| `node --jitless` | 33,8 | 79,0 | 176,5 |
+
+L'objectif de la spécification est de moins de 50 ms par jour **sur un téléphone**. La médiane est en dessous
+sous les deux modes, le 95ᵉ centile sous Node seulement ; la charge du poste compte dans ces nombres : rien n'est conclu. Sur un téléphone : **pas testé**.

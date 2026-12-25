@@ -1344,7 +1344,7 @@ Faite en phase 2, sauf ce qui est dit d'une autre phase. Résultats : [fidelite.
 
 But de la spécification : une journée en moins de 50 ms sur un téléphone milieu de gamme (indicatif,
 chiffres réels à rapporter). La phase 2 mesure sous Node (ADR 0008, section 11) ; le téléphone vient
-en phase 3. Aucun temps ne fait échouer un test ni la CI.
+en phase 3. Aucun temps ne fait échouer un test ni la CI. Les huit heures de l'office : [office.md](office.md), 14.1.
 
 `npm run liturgie:mesurer`, 23 décembre 2026 : Intel Core i5-12400, Windows (`win32-x64`), Node 22.14.0,
 base publique, réglages par défaut (`current`), 2020-2050 (11 323 jours), poste chargé de 20 à 40 %
