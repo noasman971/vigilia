@@ -29,8 +29,7 @@ qu'il a vérifié.
 | `pc` | `web/cgi-bin/horas/specials/preces.pl` (le registre garde `pr` pour la messe) |
 | `SS` | `web/cgi-bin/DivinumOfficium/SetupString.pl` |
 
-Marques : **[lu]** dans le code ou les textes ; **[exécuté]** vu en lançant le Perl de DO ; **[après L0]** :
-attendait les six gabarits `web/www/horas/Ordinarium/`, réponse en 2.1. Sans marque : [lu].
+Marques : **[lu]** dans le code ou les textes ; **[exécuté]** vu en lançant le Perl de DO. Sans marque : [lu].
 
 Les gabarits sont dans la copie et dans la base depuis le 24 décembre 2026 (lot L0). Les [exécuté] du lot L1 datent
 d'avant : un échafaudage, liste d'étiquettes supposée, tenait leur place. Il faussait une partie, l'oraison de Tierce,
@@ -197,7 +196,9 @@ recherche dans tout le Perl). Elle ne se porte pas.
 - Octaves de Pâques et de la Pentecôte : psaumes du dimanche, 53 à Prime (n. 172).
 - Complies du samedi, avant un dimanche : du samedi, psaumes 87, 102 (deux parts) (n. 166b). Avant une fête de Ire
   classe : du dimanche (n. 167b).
-- Sans antienne (n. 190) : triduum, Pâques et son octave, 2 novembre (règle `Minores sine Antiphona`).
+- Sans antienne (n. 190) : triduum, Pâques et son octave (règle `Minores sine Antiphona`). Le 2 novembre aussi, mais
+  sans ce mot : ses petites heures et ses Complies sont écrites en entier (`Sancti/11-02 [Special …]`) [lu dans la base ;
+  exécuté, 2026-11-02, Tierce].
 - Prime de la Trinité : symbole de S. Athanase après les psaumes, avant la reprise de l'antienne (n. 203).
 - Fête du Seigneur de IIe classe un dimanche de la Septuagésime à la Quinquagésime : antiennes de Laudes, psaumes du
   dimanche gardés à Prime (n. 174). À éprouver en 2042 et 2048.
@@ -485,7 +486,8 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   l'antienne et le verset (`chompd`, l. 1055-1072) : vidés dans l'office cité, ils se prennent au commun ; vidés dans ce
   commun, ils cachent le commun suivant (`||=`, l. 1046-1049), et le psautier suit pour un office du temps, sinon la
   marque d'absence [exécuté sur des fichiers de remplissage, 2026-12-25 : 18 lectures sur 18 égales]. Aucun cas au
-  calendrier général.
+  calendrier général. Écart latent [lu, non exécuté] : au commun du commun, DO ne prend que l'antienne, le verset et
+  `Oratio` ; le moteur y lit toute section citée (« Oratio 2 »). Aucun cas : la base ne cite que `Oratio` et `Octava`.
 
 Différences voulues avec DO, aucune sur les mots : une section absente rend une absence ou la marque `⟦manquant …⟧`, pas
 « missing » ; un séparateur « _ » est toujours seul sur sa ligne (DO le colle au verset fini par « allelúja. ») ; pas de
@@ -543,8 +545,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   et vendredi suivant) ; mercredi, vendredi ou Quatre-Temps ; ni office double, ni dimanche, ni samedi soir, ni temps
   de l'Ascension et de la Pentecôte. En 2026 : 21 jours à Laudes, 17 à Vêpres [exécuté], conformes au n. 260. La règle
   `Preces feriales` des vigiles de saints ne sert plus.
-- Les preces dominicales de Prime et de Complies existent dans le code ; le Code des rubriques ne les garde pas. C'est
-  donc le gabarit qui doit les ôter [après L0].
+- Les preces dominicales de Prime et de Complies existent dans le code ; le Code des rubriques ne les garde pas. Aucun
+  gabarit de 1960 ne les a (2.1).
 - Après des preces, l'oraison se dit sans redire « Dómine, exáudi » (`or` l. 192-206) [exécuté, 2026-12-16].
 
 ## 8. Oraison, mémoires, conclusions
@@ -582,7 +584,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 
 - Début et fin des heures (n. 178, 179) : Matines « Dómine, lábia mea » ; Laudes, petites heures et Vêpres « Deus, in
   adjutórium » ; Complies « Jube, domne » ; fin « Fidélium ánimæ », sauf Prime et Complies, qui ont une bénédiction.
-  Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : [après L0].
+  Triduum, défunts et Matines de l'Épiphanie : autrement (n. 180). Ordre et lignes : 2.1.
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
   (n. 80, 84 ; `sp` l. 343-377). Elles remplacent la conclusion et l'antienne finale. Rogations : question
   `aprilRogationLitanies`.
@@ -609,7 +611,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   241, 244, 248), sauf le 2 novembre et au triduum. Le capitule suit l'hymne (n. 240). Psaumes : 4.1.
 - **Antienne de la Vierge** après Complies (n. 181 ; `sp` l. 314-341) : *Alma* de l'Avent au 2 février avant
   Complies ; *Ave Regína* de Complies du 2 février au Mercredi saint ; *Regína cæli* au temps pascal ; *Salve*
-  ensuite. Aucune au triduum ni aux défunts. Les heures où le gabarit la place : [après L0].
+  ensuite. Aucune au triduum ni aux défunts. Le gabarit la place à Complies seulement (2.1).
 
 ## 10. Jours à part (CR n. 172, 173, 175, 180)
 
@@ -820,9 +822,12 @@ Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurence
 
 **Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,
 bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et des versets, prêtre ou
-diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies
-(ADR 0010, section 7). Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée
-avant le Carême (6.1).
+diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies.
+Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
+
+**Relevées par les lots L2 à L5**, sans entrée encore (ADR 0010, section 10, points 17 à 22) : examen ou « Pater » ;
+mémoire du dimanche le 29 juin ; « Allelúja » des antiennes en Semaine sainte (4.3) ; reprise de l'antienne (4.4) ; répons
+au temps de la Passion (5.6) ; trois usages de DO sans numéro du Code trouvé.
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 

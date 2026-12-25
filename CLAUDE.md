@@ -10,14 +10,13 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
 (L0 à L19), contrats et fichiers de chacun : ADR 0010. Première heure visée : Complies ; Matines en dernier.
-- L0 (gabarits des heures dans la base ; accord du propriétaire pour ces six fichiers seulement) : piste `feature/phase-5-piste-gabarits`,
-  codée et relue ; oracle de la messe recalculé et `liturgie:comparer -- --check` à 0 sur 2020-2050. Reste : finir les sept remarques de la
-  relecture (deux importantes, dans la note `gabarits.md` : CR n. 147 à Complies, CR n. 179 à Matines), puis fusion ici ; ensuite, compléter les points « après L0 » de `docs/office.md` et de l'ADR, et ôter la suspension des clés `script`, `text` et `preces`.
-- L1 (règles, types, onze questions) : fait, relu, corrigé. L2 (`liturgie:oracle -- --hours`, `liturgie:comparer -- --hours`, 160 clés
-  inactives) : codé et relu ; six remarques à corriger, dont deux importantes (`cache/phase-5/bilans/` de `vigilia-reprise`). La marche à suivre pour activer une clé est dans `tools/reference/README.md`.
-- Ensuite, en parallèle, une copie de travail par lot : L3 (`OfficeRule`), L4 (textes de l'office), L5 (psaumes et prières) ; puis L6 et L7
-  (Vêpres et Complies : quel office), L8 (assemblage d'une heure), L9 (Complies).
-- Notes d'étude : `.cache/phase-5/understand/` (hors Git ; copie dans le dépôt privé `vigilia-reprise`).
+- Faits, relus, corrigés et fusionnés ici (25 décembre 2026) : L0 (gabarits), L1 (règles, types), L2 (oracle des heures, 167 clés
+  inactives ; activer une clé : `tools/reference/README.md`), L3 (mots de la [Rule], `office-rule.ts`), L4 (textes, `office/texts/`),
+  L5 (psaumes et prières, `office/psalms/`, `office/prayers/`). **Aucune heure n'est composée.**
+- Ensuite : L6 et L7 (Vêpres et Complies : quel office), L8 (assemblage d'une heure ; réunit d'abord les deux accès aux textes
+  de L4 et L5), puis L9 (Complies). Une copie de travail par lot. Ce que chacun reçoit des précédents : ADR 0010, 5.2.
+- Attend le propriétaire : ADR 0010, section 10 (points 17 à 22 : rubriques relevées par L2 à L5, sans entrée au registre).
+- Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
 **Phase 4 commencée** (24 décembre 2026), branche `feature/phase-4-temps`, partie de `chore/expo-correctifs`, elle-même partie de
 `feature/phase-3-socle` : temps liturgique d'un jour (`computeLiturgicalSeason`, CR n. 71-77 ; `docs/calendrier.md`) ; prières de
@@ -305,7 +304,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; parties ajoutées avant et après la messe (`src/mass/added-parts.ts`) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; parties ajoutées avant et après la messe (`src/mass/added-parts.ts`) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) ; office divin (`src/office/`, phase 5) : [Rule] (L3), textes (L4), psaumes et prières (L5), aucune heure composée |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05 ; transaction de lecture jusqu'à la fermeture, lot P17) ; `ContentReader` (app) sans implémentation |
@@ -664,6 +663,21 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **`adb` qui ne répond plus** : le serveur du port 5037 sert aussi aux autres appareils, ne pas le tuer. En lancer un à soi :
   `adb -P 5047 start-server`, puis `adb -P 5047 connect 127.0.0.1:<port de l'émulateur + 1>`.
 - **Autre date sur l'émulateur** : `adb shell "settings put global auto_time 0; cmd alarm set-time <ms>"`, puis remettre `auto_time 1`.
+- **`typecheck` qui échoue sur `apps/mobile/.expo/types/router.d.ts`** : fichier généré par Expo, périmé, ignoré par Git.
+  L'écarter (le déplacer hors du dossier) et relancer ; Expo le refait.
+- **Oracle des heures périmé** : changer `tools/reference/perl/hours-oracle.pl` change sa clé. `liturgie:comparer -- --hours`
+  le refuse (code 2) jusqu'à `npm run liturgie:oracle -- --hours`.
+- **Mot nouveau dans une [Rule]** : l'ajouter à `RULE_WORDS` avec sa raison et la ligne de Perl. Une ligne nouvelle des tableaux
+  11.1 à 11.4 de `docs/office.md` demande un exemple dans `office-rules.test.ts`.
+- **Fichier porté de DO** : si son avis renvoie à `THIRD_PARTY_LICENSES.md`, il lui faut sa ligne là-bas, chemin et nom, sinon
+  `npm test` échoue.
+- **Conditions de l'office** : sans sujet écrit, une condition lit `tempore` ; `KNOWN_CONDITIONS` (`office-texts.test.ts`) la
+  relève aussi. Condition nouvelle sur `tempore`, `die` ou `ad` : compléter cette liste et la table du soir. `$dayname[1]`
+  contient aussi la ligne du commun (« vide Commune … »).
+- **`findProperText`** : `null`, la section n'existe pas, prendre le défaut ; texte vide, ne rien dire. Ne pas y chercher une
+  leçon de Matines.
+- **`settleAlleluias`** (office) s'applique en dernier, après la marque « ‡ », et reconnaît une antienne à son « Ant. » : ne pas
+  l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
 ## Dette connue
@@ -686,8 +700,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   (`V4 [Versum Tertia]`), 1 classée (`Bavaria/06-05 [Officium]`). Seuls les écarts `different` se
   classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
   des lignes à la base).
-- Renvois gardés (351 textes, 473 lignes) : résolus pour la messe par le moteur (lot P13, `src/text/`),
-  reste l'office (phase 5) ; cas (variante,
+- Renvois gardés (351 textes, 473 lignes) : résolus pour la messe par le moteur (lot P13, `src/text/`) et pour
+  l'office (lot L4 de la phase 5, `src/office/texts/`, jamais encore dans une heure composée) ; cas (variante,
   conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition, renvoi de
   domaine résolu dans le domaine du lecteur : 24 textes depuis P04, dont 4 en-têtes `[Rule]` ou
   `[Name]` de propres locaux ; héritage de domaine, « @Parent:Section » : 138 textes depuis la
@@ -697,7 +711,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `processConditionalLines` les ôte, sans autre étape. 12 visent
   `SanctiM/01-07`, hors des dossiers lus (`Tempora/Nat07` à `Nat12 [Responsory2]`) : `(sed rubrica
   1960)` les ôte toujours en 1960 (testé). 22 se résolvent à l'affichage, selon l'heure (`getrefs`) :
-  la messe n'en lit aucune (mesuré, 2020-2050), reste l'office (phase 5) ; 10 vers `Octava` (Passau)
+  la messe n'en lit aucune (mesuré, 2020-2050), l'office les lit par `expandInsertedReferences` (L4) ; 10 vers `Octava` (Passau)
   et 12 `@Fichier:…Oratio…` des sections `[Commemoratio…]`
   (antienne « Ant $ind », verset « Versum $ind », `$Oremus`, oraison ; `orationes.pl`, l. 1026-1135).
   Le repli messe ↔ office (26 textes que DO dit « is missing! ») n'est pas comparé fichier par fichier ;
@@ -757,7 +771,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   (`docs/modele-de-donnees.md`) ; l'app non plus ne doit pas les montrer (phase 4).
 - Lignes conditionnelles des psaumes et de l'ordinaire : comment DO les affiche (`do_read`) reste à
   établir : phase 3 pour l'ordinaire de la messe, phase 5 pour les psaumes. D'ici là, jamais
-  `processConditionalLines` sur un `__preamble`.
+  `processConditionalLines` sur un `__preamble`, sauf les six gabarits des heures (`horas/Ordinarium` ; ADR 0010, 4.1).
 - Base privée : la règle `sections` de `horas/Sancti/04-23 [Lectio94]` retire aussi la leçon française
   (perte écrite dans l'ADR 0007, section 4.3). Champ `language` par règle : phase 7.
 - Schéma version 2 : de `Tabulae`, seuls `Kalendaria` et `Tempora/Generale.txt` (1960) entrent dans la
