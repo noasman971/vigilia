@@ -887,7 +887,7 @@ gagnant.
 Le moteur porte aussi des comportements de DO qu'aucun numéro du Code n'appuie. Le catalogue des règles
 (`packages/liturgy-engine/src/explanation/rule-catalogue.ts`) les marque `isDoOnly`, et l'explication le
 dit : « Règle propre à Divinum Officium. ». Ce n'est pas une erreur prouvée de DO, ni une rubrique
-tranchée : seulement une règle sans source écrite relevée ici. 26 règles sur 147 ; 7 ne jouent aucun
+tranchée : seulement une règle sans source écrite relevée ici. 28 règles sur 169 ; 8 ne jouent aucun
 jour de 2020-2050 : branches portées avec celles de DO, sans cas dans ces années (`c2` est couverte par
 `c1`).
 
@@ -896,12 +896,15 @@ composition ou ordinaire au fil), mesurés le 23 décembre 2026 sur la base publ
 quand ils diffèrent : politique de fidélité (`divinum-officium`), puis réglages courants (`current`). Règles `psalmody.`
 (lot L5 de la phase 5, 24 décembre 2026) : jours comptés sur l'oracle des heures de 2026, 61 et 8, les mêmes chaque
 année puisqu'ils suivent Pâques ; ceux de l'invitatoire, 10 en 2026, comptés sur 2020-2050 d'après le gagnant du jour.
+Règles `concurrence.` (lot L6) : soirs de 2020-2050, par le même genre de script.
 
 | Règle | Ce qu'elle fait | Lignes de DO | Décisions du registre | Jours |
 |---|---|---|---|---|
 | `color.divinum-officium-title` | Couleur tirée du titre du gagnant, quand l'option retenue est celle de DO | `Main` l. 26-58, `web/cgi-bin/horas/kalendar/ordo.pl` l. 22-31 | `dayColorSource`, `triduumOfficeColor`, `easterVigilMassColor`, `pentecostVigilOfficeColor`, `sacredHeartColor`, `dedicationFeasts`, `trinityAndCorpusChristiColor` | 290 ; 124 |
 | `commemorations.christmas-octave-mass` | Messe, du 25 au 31 décembre : mémoires non limitées à une (option `do`). Aucun de ces jours n'a deux mémoires en 2020-2050 | `pr` l. 391-400, `hc` l. 2295-2297 | `massCommemorationLimitChoice` | 0 |
 | `commemorations.epiphany-at-lauds` | Laudes : mémoire de l'Épiphanie en tête | `hc` l. 534-537, 772-778 | — | 0 |
+| `concurrence.epiphany-at-second-vespers` | Dimanche `Epi1-0a`, sauf le 12 janvier : mémoire de l'Épiphanie en tête, à ses secondes Vêpres | `hc` l. 772-778 | — | 0 |
+| `concurrence.eve-of-all-souls` | 1er novembre au soir : les défunts n'ont pas de premières Vêpres. DO marque sa ligne d'un doute (« ??? ») ; question `allSoulsFirstVespers` | `hc` l. 307-311 | — | 31 |
 | `mass.choices` | Jour à plusieurs messes : celle que DO montre d'abord | `Mi` l. 474-499, `hc` l. 1757-1760 | `massNumbersShown` | 207 |
 | `mass.full-text` | « Full text » : la seule section `[Prelude]` est rendue, à la place de l'Ordo (vendredi et samedi saints) | `ordo` l. 35-53 | — | 62 |
 | `mass.ordinary-dominus-vobiscum` | Règle « LectioL » (leçons avant la collecte) : Dominus vobiscum de l'Ordo omis, le propre a le sien | `pr` l. 1229-1235 | — | 291 |

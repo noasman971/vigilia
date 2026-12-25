@@ -8,14 +8,16 @@
  * dimanche (l. 1804-1820). Restent au lot P12 : messes multiples, commun `Epi1-0a`, rangs de la messe.
  */
 import type { FileId } from '@vigilia/content-schema';
-import { readOfficeString } from '../calendar/office-string.ts';
+import { readCivilDate, readOfficeString } from '../calendar/office-string.ts';
 import { confirmWithTrace } from '../calendar/calendar-decisions.ts';
+import type { DayOfWeek } from '../dates/civil-date.ts';
 import { parseRankLine, type RankLine } from '../data/rank-line.ts';
 import { matchesRule, parseRuleLines, type RuleLines } from '../data/rule-lines.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import type { OccurrenceResult } from './occurrence.ts';
-import { describeSide, type OccurrenceInput } from './occurrence-state.ts';
+import { describeSide, type OccurrenceInput, type OccurrenceSide } from './occurrence-state.ts';
+import type { WinnerOrigin } from './winner.ts';
 import { describeSaturdayCommune, SATURDAY_OFFICE_TITLE } from './saturday-of-our-lady.ts';
 import { computeCommemorationEntries } from './temporal-commemoration.ts';
 
@@ -70,38 +72,59 @@ export function readCommuneReference(field: string | null): CommuneReference | n
   return { type: other[1]!, name: /Sancti|Commune/i.test(name) ? name : `Tempora/${name}` };
 }
 
-/** Règle du jour : [Rule] du gagnant lu par `officestring` (l. 1757-1781). */
-function readWinnerRule(
-  result: OccurrenceResult,
-  isSaturdayOffice: boolean,
-  input: OccurrenceInput,
-): RuleLines {
-  if (!isSaturdayOffice || result.winning.file === null) return result.winning.rule;
-  return readOfficeString(result.winning.file, input)?.rule ?? parseRuleLines(null);
+/**
+ * Gagnant tel que la préséance le lit : celui de l'occurrence, ou, à Vêpres, celui de la concurrence (lot L6).
+ */
+export type PrecedenceSubject = {
+  readonly origin: WinnerOrigin;
+  readonly winning: OccurrenceSide;
+  /** Vrai si une mémoire pourrait tomber (décision `holyFamilyJanuary13Sunday`). */
+  readonly hasMemory: boolean;
+};
+
+/**
+ * Vrai si le gagnant est l'office de la Vierge le samedi (`Commune/C10x`).
+ * @param subject Gagnant.
+ */
+export function isSaturdayOfficeWinner(subject: Pick<PrecedenceSubject, 'origin' | 'winning'>): boolean {
+  return subject.origin === 'temporal' && /^Commune\/C10/.test(subject.winning.file ?? '');
+}
+
+/**
+ * Règle du jour : [Rule] du gagnant lu par `officestring` (l. 1757-1781).
+ * @param subject Gagnant.
+ * @param input Contexte de l'occurrence.
+ */
+export function readWinnerRule(subject: PrecedenceSubject, input: OccurrenceInput): RuleLines {
+  const { winning } = subject;
+  if (!isSaturdayOfficeWinner(subject) || winning.file === null) return winning.rule;
+  return readOfficeString(winning.file, input)?.rule ?? parseRuleLines(null);
 }
 
 /**
  * Retrait de toutes les mémoires (l. 1788-1802), avec `holyFamilyJanuary13Sunday` (confirmation).
  * Règles : CR n. 17b, 30a ; VAR n. 24 (à vérifier).
+ * @param subject Gagnant.
+ * @param rule Sa règle (`readWinnerRule`).
+ * @param input Contexte de l'occurrence du jour où l'on est (férie comprise).
  */
-function findCommemorationRemoval(
-  result: OccurrenceResult,
+export function findCommemorationRemoval(
+  subject: PrecedenceSubject,
   rule: RuleLines,
   input: OccurrenceInput,
 ): {
   readonly ruleId: CommemorationRemovalRule | null;
   readonly decision: AppliedDecision | null;
 } {
-  if (result.winner.origin === 'sanctoral' && matchesRule(rule, /Tempora none/i)) {
+  if (subject.origin === 'sanctoral' && matchesRule(rule, /Tempora none/i)) {
     return { ruleId: 'precedence.tempora-none', decision: null };
   }
   if (input.dayOfWeek !== 0 || !matchesRule(rule, /No Sunday commemoratio/i))
     return { ruleId: null, decision: null };
-  const hasMemory = result.state.commemorations.length > 0 || result.losing.value > 0;
   const describe = (file: string) => `${file} sans mémoire`;
-  const decision = hasMemory
-    ? confirmWithTrace('holyFamilyJanuary13Sunday', describeSide(result.winning), input.decisions, describe)
-        .decision
+  const file = describeSide(subject.winning);
+  const decision = subject.hasMemory
+    ? confirmWithTrace('holyFamilyJanuary13Sunday', file, input.decisions, describe).decision
     : null;
   return { ruleId: 'precedence.no-sunday-commemoratio', decision };
 }
@@ -110,23 +133,39 @@ function findCommemorationRemoval(
  * Retraits qui suivent, si une mémoire est retenue (l. 1804-1820) : fête du Seigneur contre fête du
  * Seigneur (règle du gagnant « Festum Domini », casse comprise ; celle de la mémoire lue par
  * `officestring`, casse ignorée) ; 28 juin un dimanche. Règles : CR n. 33, 112a (à vérifier).
+ * @param retained Mémoire retenue, ou `null`.
+ * @param retainedRule Sa règle.
+ * @param winnerRule Règle du gagnant.
+ * @param dayOfWeek Férie du jour où l'on est.
  */
-function findRetainedRemoval(
+export function findRetainedRemoval(
+  retained: FileId | null,
+  retainedRule: RuleLines,
+  winnerRule: RuleLines,
+  dayOfWeek: DayOfWeek,
+): CommemorationRemovalRule | null {
+  if (retained === null) return null;
+  if (matchesRule(winnerRule, /Festum Domini/) && matchesRule(retainedRule, /Festum Domini/i)) {
+    return 'precedence.lords-feast-pair';
+  }
+  return /06-28r?/i.test(retained) && dayOfWeek === 0 ? 'precedence.june-28-on-sunday' : null;
+}
+
+/** `findRetainedRemoval`, avec la règle de la mémoire retenue, lue par `officestring`. */
+function findRemovalByRetained(
   retained: FileId | null,
   winnerRule: RuleLines,
   input: OccurrenceInput,
 ): CommemorationRemovalRule | null {
   if (retained === null) return null;
   const retainedRule = readOfficeString(retained, input)?.rule ?? parseRuleLines(null);
-  if (matchesRule(winnerRule, /Festum Domini/) && matchesRule(retainedRule, /Festum Domini/i)) {
-    return 'precedence.lords-feast-pair';
-  }
-  return /06-28r?/i.test(retained) && input.dayOfWeek === 0 ? 'precedence.june-28-on-sunday' : null;
+  return findRetainedRemoval(retained, retainedRule, winnerRule, input.dayOfWeek);
 }
 
 /** Mémoires après l'occurrence, puis retraits de la préséance (l. 1790-1820), notés. */
 function applyCommemorationRemovals(
   result: OccurrenceResult,
+  subject: PrecedenceSubject,
   winnerRule: RuleLines,
   input: OccurrenceInput,
 ): Pick<
@@ -134,8 +173,8 @@ function applyCommemorationRemovals(
   'commemorations' | 'retainedCommemoration' | 'temporalCommemoration' | 'commemorationsRemovedBy'
 > {
   const listed = computeCommemorationEntries(result, input);
-  const removal = findCommemorationRemoval(result, winnerRule, input);
-  const ruleId = removal.ruleId ?? findRetainedRemoval(listed.retained, winnerRule, input);
+  const removal = findCommemorationRemoval(subject, winnerRule, input);
+  const ruleId = removal.ruleId ?? findRemovalByRetained(listed.retained, winnerRule, input);
   if (ruleId === null) {
     return {
       commemorations: listed.entries,
@@ -157,12 +196,14 @@ function applyCommemorationRemovals(
 /**
  * Office du samedi (commun `C10`) : rang et règle que pose `precedence` (l. 1866-1870). Règles : CR n. 78
  * (à vérifier).
+ * @param rule Règle de l'office.
+ * @param input Contexte de l'occurrence.
  */
-function applySaturdayCommune(
+export function applySaturdayCommune(
   rule: RuleLines,
   input: OccurrenceInput,
 ): { rankLine: RankLine; rule: RuleLines } {
-  const commune = describeSaturdayCommune(input.week, input.date);
+  const commune = describeSaturdayCommune(input.week, readCivilDate(input));
   // La section lue par DO finit par un saut de ligne : « ex C10… » fait une ligne à part (oracle, lot P12).
   const separator = rule.text === '' || rule.text.endsWith('\n') ? '' : '\n';
   const text = `${rule.text}${separator}ex ${commune}`.replace(/Oratio Dominica/gi, '');
@@ -180,10 +221,11 @@ function applySaturdayCommune(
  */
 export function computePrecedence(result: OccurrenceResult, input: OccurrenceInput): PrecedenceResult {
   const { winning } = result;
-  const isSaturdayOffice = result.winner.origin === 'temporal' && /^Commune\/C10/.test(winning.file ?? '');
+  const hasMemory = result.state.commemorations.length > 0 || result.losing.value > 0;
+  const subject: PrecedenceSubject = { origin: result.winner.origin, winning, hasMemory };
   const commune = readCommuneReference(winning.rank?.commune ?? null);
-  const winnerRule = readWinnerRule(result, isSaturdayOffice, input);
-  const memories = applyCommemorationRemovals(result, winnerRule, input);
+  const winnerRule = readWinnerRule(subject, input);
+  const memories = applyCommemorationRemovals(result, subject, winnerRule, input);
   const saturday =
     commune !== null && /C10/.test(commune.name) ? applySaturdayCommune(winnerRule, input) : null;
   return {
@@ -192,7 +234,7 @@ export function computePrecedence(result: OccurrenceResult, input: OccurrenceInp
     rankLine: saturday?.rankLine ?? winning.rank,
     rule: saturday?.rule ?? winnerRule,
     commune,
-    isSaturdayOffice,
+    isSaturdayOffice: isSaturdayOfficeWinner(subject),
     ...memories,
   };
 }

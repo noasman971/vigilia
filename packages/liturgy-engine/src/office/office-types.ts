@@ -26,6 +26,7 @@ import type { WinnerOrigin } from '../precedence/winner.ts';
 import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import type { EngineSettings } from '../settings.ts';
 import type { TextReader, TextSource } from '../text/text-resolution.ts';
+import type { CommemoratedOffice } from './texts/office-day.ts';
 
 /**
  * Heures de l'office, dans l'ordre du jour (CR n. 138, à vérifier). Dans DO (`$hora`) : `Matutinum`,
@@ -161,12 +162,33 @@ export type HourOffice = HourOfficeBase & {
    * l'office : le samedi soir, celle du dimanche qui commence (CR n. 193, à vérifier).
    */
   readonly monthWeek: string | null;
+  /** Temps du jour de l'office (`officeDate`). */
   readonly season: LiturgicalSeason;
-  readonly color: ColorAssignment;
+  /** Couleur, ou `null` si aucune règle ne s'applique (aucun cas au calendrier de 1960). */
+  readonly color: ColorAssignment | null;
+  /**
+   * Titre et rang ancien (`$dayname[1]` : « In Epiphania Domini Duplex I classis »), sans la ligne qui y nomme le
+   * commun (« vide Commune … »), que l'app écrit d'après `commune`. Les conditions des textes le lisent.
+   */
+  readonly title: string;
+  /**
+   * Office commémoré (`$commemoratio`), que les textes lisent à toute heure, même si aucune mémoire ne s'y dit. Son
+   * côté est celui dont DO **ouvre** le fichier (`$tvesp`), pas celui de ses Vêpres : `3` à Vêpres et à Complies,
+   * même pour l'office du lendemain. `concurrent.side` dit l'autre.
+   */
+  readonly commemorated: CommemoratedOffice | null;
+  /**
+   * Texte de la mémoire chez DO (`$dayname[2]`), lu par des conditions ; vide à Complies. Il peut rester sans office
+   * commémoré (« Commemoratio ad Laudes tantum : … », à Tierce) : ne pas l'afficher.
+   */
+  readonly commemorationTitle: string;
   /** Autre office de la concurrence, ou `null` : une autre heure, ou aucune concurrence. */
   readonly concurrent: ConcurrentOffice | null;
-  /** Mémoires, dans l'ordre ; vide hors de Laudes et de Vêpres. */
-  readonly commemorations: readonly HourCommemoration[];
+  /**
+   * Mémoires, dans l'ordre ; vide hors de Laudes et de Vêpres. `null` : pas encore calculées à cette heure (Laudes
+   * et Vêpres, jusqu'au lot L7). Ce n'est pas « aucune mémoire ».
+   */
+  readonly commemorations: readonly HourCommemoration[] | null;
   /** Fichier du temporal qui donne l'Écriture courante (`$scriptura`), ou `null`. */
   readonly scriptureFile: FileId | null;
 };
