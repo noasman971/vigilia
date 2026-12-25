@@ -353,7 +353,9 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   Mesure : les huit heures d'un jour, sous Node et `--jitless` ; objectif de la spécification : moins de 50 ms par
   jour sur téléphone. Fait : la commande, avec `--priest` (récitant ; faux par défaut, comme `HourInput.isPriest`), et
   `liturgie:mesurer -- --hours`. Ni l'une ni l'autre n'a de liste d'heures : ce qui manque se lit dans l'heure rendue
-  (`isAssembled`, `commemorations` nul, `HourAbsence`) ; un lot qui complète une heure n'a rien à y changer. L'explication
+  (`isAssembled`, `commemorations` nul, `HourAbsence`) ; un lot qui complète une heure n'a rien à changer au rendu ni à la
+  mesure. L7 change pourtant un type : `HourOffice.commemorations` y perd `null`. Les tests de L17 fabriquent ce cas par une
+  conversion explicite, qui compile avant et après L7 ; une fois L7 réuni, le cas est impossible et peut s'ôter. L'explication
   par heure est celle du moteur (`office.explanation`, puis `explanation`). Relevé et durées : [office.md](../office.md),
   14.1 ; la mesure est à refaire sur un poste au repos.
 - **L18.** Écran d'une heure sur la page de lecture existante, reprise, passage à l'heure suivante, jour civil passé

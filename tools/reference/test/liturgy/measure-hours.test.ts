@@ -15,6 +15,7 @@ import {
   measureHoursDay,
   summarizeHoursSeries,
   type HoursDayMeasurement,
+  type MeasuredHour,
   type MeasuredHoursEngine,
 } from '../../src/liturgy/measure-hours.ts';
 
@@ -65,7 +66,9 @@ describe('isWholeHour', () => {
 
   it('mémoires pas encore calculées : pas entière ; le Petit Office n’en a jamais', () => {
     const parts = [part(true)];
-    expect(isWholeHour({ office: { kind: 'day', commemorations: null }, parts })).toBe(false);
+    // Le lot L7 ôte `null` du type : la conversion compile avant et après lui.
+    const uncomputed = { kind: 'day', commemorations: null } as unknown as MeasuredHour['office'];
+    expect(isWholeHour({ office: uncomputed, parts })).toBe(false);
     expect(isWholeHour({ office: { kind: 'little-office' }, parts })).toBe(true);
   });
 });

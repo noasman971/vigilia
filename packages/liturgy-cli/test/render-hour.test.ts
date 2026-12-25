@@ -99,6 +99,12 @@ function renderHeader(changes: Partial<HourOffice>, isPriest = false, calendar =
   return lines.slice(0, lines.indexOf(''));
 }
 
+/**
+ * Mémoires que le moteur n'a pas calculées. Le lot L7 ôte `null` du type `HourOffice.commemorations` : la conversion
+ * compile avant et après lui.
+ */
+const UNCOMPUTED = { commemorations: null } as unknown as Pick<HourOffice, 'commemorations'>;
+
 /** Mémoire fictive d'une heure. */
 const commemorate = (id: string, side: 1 | 2 | 3, file = id) =>
   ({ id, file, side, origin: 'day', key: null, ruleLines: { text: '', lines: [] } }) as const;
@@ -295,13 +301,13 @@ describe('ce qui manque à une heure', () => {
   });
 
   test('mémoires pas encore calculées : dit en tête, même si chaque partie est composée', () => {
-    const lines = renderHeader({ commemorations: null });
+    const lines = renderHeader(UNCOMPUTED);
     expect(lines[1]).toBe(
       "HEURE INCOMPLÈTE : mémoires que le moteur n'a pas encore calculées ; s'il y en a, aucune n'est dite.",
     );
     expect(lines).toContain('Mémoires : pas encore calculées par le moteur à cette heure');
     expect(lines.join('\n')).not.toContain('entière');
-    const hour = { ...base, office: { ...base.office, commemorations: null }, parts: [SAID] };
+    const hour = { ...base, office: { ...base.office, ...UNCOMPUTED }, parts: [SAID] };
     expect(describeHourJson(hour, false)).toMatchObject({
       isComplete: false,
       unassembledParts: [],
