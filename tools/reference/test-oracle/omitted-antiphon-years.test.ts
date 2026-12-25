@@ -8,8 +8,8 @@ import { expect, test } from 'vitest';
 import { REPOSITORY_ROOT } from '@vigilia/content-builder';
 import { COPY, ORACLE_TIMEOUT_MS, requirePerl } from './support/oracle-process.ts';
 
-/** Années lues, bornes comprises. */
-const YEARS = ['2000', '2300'] as const;
+/** Années lues, bornes comprises : celles que disent les documents. Avant 1960, la table en a aussi (1914, 1925…). */
+const YEARS = ['1960', '2300'] as const;
 
 /** Rend une ligne « année TAB clés » par année où `get_from_directorium` a une antienne, de janvier à mars. */
 const QUERY_SCRIPT = [
@@ -30,8 +30,11 @@ const QUERY_SCRIPT = [
   '}',
 ].join('\n');
 
-/** Phrase des documents, la même partout. */
-const YEARS_SENTENCE = '2004, 2009 et 2011, puis à partir de 2088';
+/** Phrase des documents, la même partout, avec ses bornes. */
+const YEARS_SENTENCE = new RegExp(
+  `de ${YEARS[0]} à ${YEARS[1]}, (?:qu'en|en) 1998, 2004, 2009 et 2011, puis à partir de 2088`,
+  'gu',
+);
 
 /** Où elle est écrite, et combien de fois. */
 const DOCUMENTS: readonly (readonly [path: string, count: number])[] = [
@@ -41,7 +44,7 @@ const DOCUMENTS: readonly (readonly [path: string, count: number])[] = [
 ];
 
 test(
-  'table de DO : 2004, 2009 et 2011, puis à partir de 2088 ; aucun jour de 2020-2050',
+  'table de DO, de 1960 à 2300 : 1998, 2004, 2009 et 2011, puis à partir de 2088 ; aucun jour de 2020-2050',
   () => {
     const run = spawnSync(requirePerl(), ['-I', join(COPY, 'web', 'cgi-bin'), '-e', QUERY_SCRIPT, ...YEARS], {
       env: { ...process.env, DIRECTORIUM_DATA_PATH: join(COPY, 'web', 'www', 'Tabulae') },
@@ -54,9 +57,10 @@ test(
       .split('\n')
       .map((line) => line.split('\t') as [year: string, keys: string]);
     expect(rows.map(([year]) => Number(year))).toEqual([
-      2004, 2009, 2011, 2088, 2093, 2095, 2099, 2150, 2156, 2161, 2163, 2218, 2224, 2229, 2231,
+      1998, 2004, 2009, 2011, 2088, 2093, 2095, 2099, 2150, 2156, 2161, 2163, 2218, 2224, 2229, 2231,
     ]);
     expect(Object.fromEntries(rows)).toMatchObject({
+      1998: 'seant02-13=Quadp1-1 seant02-19=Quadp2-0 seant02-20=Quadp2-0',
       2004: 'seant02-13=Quadp1-1 seant02-19=Quadp2-0 seant02-20=Quadp2-0',
       2095: 'seant02-25=Quadp1-4',
     });
@@ -67,5 +71,5 @@ test(
 test.each(DOCUMENTS)('%s dit ces années', (path, count) => {
   // Une ligne coupée, dans un paragraphe ou un commentaire, se lit d'une traite.
   const text = readFileSync(join(REPOSITORY_ROOT, path), 'utf8').replace(/\s*\n[\s*]*/gu, ' ');
-  expect(text.split(YEARS_SENTENCE)).toHaveLength(count + 1);
+  expect(text.match(YEARS_SENTENCE) ?? []).toHaveLength(count);
 });

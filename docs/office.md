@@ -680,8 +680,8 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
   `Quadp2`, l'antienne `[Ant 3]` d'une autre férie, omise avant, que nomme la table `Stransfer` (`seantMM-JJ`). **Pas
-  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis à partir de 2088 [exécuté, 2000-2300, refait par
-  `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25] ; et une antienne empêchée est omise, jamais reportée
+  porté** : la table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088 [exécuté, refait
+  par `omitted-antiphon-years.test.ts` ; heure entière, 2095-02-25 ; avant 1960 aussi, par exemple 1925] ; et une antienne empêchée est omise, jamais reportée
   (n. 192). ADR 0010, sections 2 et 10.
 - `gettempora` (`hc` l. 2404-2459) : nom du temps dans les tableaux du psautier. `Asc` vaut
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas
