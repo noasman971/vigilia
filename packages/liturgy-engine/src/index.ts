@@ -174,7 +174,7 @@ export {
   readOfficeHeaders,
   readOfficeString,
 } from './calendar/office-string.ts';
-export type { OfficeHeaders, OfficeStringInput } from './calendar/office-string.ts';
+export type { OfficeHeaders, OfficeMoment, OfficeStringInput } from './calendar/office-string.ts';
 export { computeTemporalCandidate } from './calendar/temporal.ts';
 export type { TemporalCandidate } from './calendar/temporal.ts';
 export { computeSanctoralCandidate } from './calendar/sanctoral.ts';
@@ -331,6 +331,12 @@ export type {
   PsalmVerseReference,
   RuleOmission,
 } from './office/office-types.ts';
+// Office d'une heure (lot L6) : lendemain, office vu à une heure, concurrence.
+export { computeNextDay } from './calendar/next-day-week.ts';
+export { computeHourOffice } from './concurrence/hour-office.ts';
+export { viewOffice } from './concurrence/office-view.ts';
+export type { OfficeView } from './concurrence/office-view.ts';
+export type { ConcurrenceRuleId } from './concurrence/concurrence.ts';
 // [Rule] d'un office, en lecture fermée (lot L3).
 export { findRuleWord, omitsSection, readOfficeRule, RULE_WORDS } from './office/office-rule.ts';
 export type { RuleWord, RuleWordUse } from './office/office-rule.ts';
@@ -343,8 +349,13 @@ export {
   readOfficeText,
 } from './office/texts/office-texts.ts';
 export type { OfficeText, OfficeTexts } from './office/texts/office-texts.ts';
-export { describeOfficeTextDay } from './office/texts/office-day.ts';
-export type { OfficeTextDay, OfficeTextDetails } from './office/texts/office-day.ts';
+export { describeOfficeTextDay, resolveCommuneFile } from './office/texts/office-day.ts';
+export type {
+  CommemoratedOffice,
+  OfficeCommune,
+  OfficeTextDay,
+  OfficeTextDetails,
+} from './office/texts/office-day.ts';
 export { findProperText } from './office/texts/proper-text.ts';
 export { expandInsertedReferences } from './office/texts/inserted-references.ts';
 // Psaumes et prières (lot L5).
@@ -362,6 +373,9 @@ export type { PrayerCircumstances, PrayerValue } from './office/prayers/prayer-c
 export type { PrayerContext, PrayerOffice } from './office/prayers/prayer-context.ts';
 export type { PrayerItem, PrayerOmission } from './office/prayers/prayer-texts.ts';
 export { finishShortResponsory, settleAlleluias } from './office/prayers/seasonal-alleluia.ts';
+// Une heure de bout en bout : d'une date à l'heure composée.
+export { computeHour, openHourContext } from './office/compute-hour.ts';
+export type { HourInput } from './office/compute-hour.ts';
 // Assemblage d'une heure (lot L8) : contexte, script, heure composée, fournisseurs de chaque partie.
 export { createHourContext } from './office/hour-context.ts';
 export type { HourContextInput } from './office/hour-context.ts';

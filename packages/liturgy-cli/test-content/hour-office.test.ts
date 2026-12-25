@@ -13,6 +13,8 @@ import {
   computeDayInDomain,
   computeDayOfWeek,
   computeEasterDate,
+  computeHourOffice,
+  computeNextDay,
   convertDayOfYearToDate,
   countDaysInYear,
   createExplanationRecorder,
@@ -24,15 +26,12 @@ import {
   LAST_SUPPORTED_YEAR,
   parseCivilDate,
   readOfficeHeaders,
+  viewOffice,
   type CivilDate,
   type EngineSettings,
   type HourOffice,
   type OfficeHour,
 } from '@vigilia/liturgy-engine';
-// Lot L6 : exportés par l'index du moteur à la fusion.
-import { computeNextDay } from '../../liturgy-engine/src/calendar/next-day-week.ts';
-import { computeHourOffice } from '../../liturgy-engine/src/concurrence/hour-office.ts';
-import { viewOffice } from '../../liturgy-engine/src/concurrence/office-view.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {
