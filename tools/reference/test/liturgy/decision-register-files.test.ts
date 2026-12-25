@@ -6,7 +6,7 @@
 // `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision à jours de désaccord,
 // au nombre du registre. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
 // exerce, sans l'exécuter. Dossier de validation : `validation-dossier-files.test.ts`.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPOSITORY_ROOT } from '@vigilia/content-builder';
@@ -21,6 +21,8 @@ import {
   type RubricDecision,
   type RubricDecisionId,
 } from '@vigilia/liturgy-engine';
+// Par le chemin : cette liste d'attente n'est pas dans l'index du moteur.
+import { DECISION_POINTS_NOT_MEASURED } from '../../../../packages/liturgy-engine/src/rubric-decisions/decision-points-pending.ts';
 import {
   DECISION_MARKDOWN_FIELDS,
   readDecisionRegisterMarkdown,
@@ -33,6 +35,7 @@ import { LITURGY_EXPECTED_COUNTS_PATH } from '../../src/liturgy/oracle-paths.ts'
 const MARKDOWN = readDecisionRegisterMarkdown(join(REPOSITORY_ROOT, 'docs', 'decisions-rubriques.md'));
 const DECISIONS: readonly RubricDecision[] = RUBRIC_DECISIONS;
 const ENGINE_TESTS = join(REPOSITORY_ROOT, 'packages', 'liturgy-engine', 'test', 'rubric-decisions');
+const ENGINE_SOURCES = join(REPOSITORY_ROOT, 'packages', 'liturgy-engine', 'src');
 const CLI_EXAMPLES = join(
   REPOSITORY_ROOT,
   'packages',
@@ -189,6 +192,35 @@ describe('registre : docs/decisions-rubriques.md et decision-register.ts', () =>
         disagreeingDays: describeDisagreeingDays(decision.disagreesOn),
       })),
     );
+  });
+});
+
+/** Décision nommée par un appel : « applyDecision('id', … », « decideWithTrace('id', … », « confirmWithTrace(… ». */
+const DECISION_CALL = /\b(?:applyDecision|decideWithTrace|confirmWithTrace)\(\s*'(\w+)'/gu;
+
+/** Décisions que le code du moteur consulte, d'après son texte. */
+function listConsultedDecisions(): readonly string[] {
+  const files = readdirSync(ENGINE_SOURCES, { recursive: true, encoding: 'utf8' });
+  const ids = files
+    .filter((file) => file.endsWith('.ts'))
+    .flatMap((file) => [...readFileSync(join(ENGINE_SOURCES, file), 'utf8').matchAll(DECISION_CALL)])
+    .map((match) => match[1]!);
+  return [...new Set(ids)].sort();
+}
+
+describe('décisions que le moteur consulte', () => {
+  const consulted = listConsultedDecisions();
+  const isDeclared = (id: string) => hasDecisionPoint(id as RubricDecisionId);
+  const notMeasured: readonly string[] = DECISION_POINTS_NOT_MEASURED;
+
+  it('chacune est dite « point écrit », ou « écrit, pas encore mesuré »', () => {
+    expect(consulted.length).toBeGreaterThan(30);
+    expect(consulted.filter((id) => !isDeclared(id) && !notMeasured.includes(id))).toEqual([]);
+  });
+
+  it('« pas encore mesuré » : consultée, pas déjà dite écrite, et son test sans base est là', () => {
+    expect(notMeasured.filter((id) => !consulted.includes(id) || isDeclared(id))).toEqual([]);
+    expect(notMeasured.filter((id) => !existsSync(join(ENGINE_TESTS, `${id}.test.ts`)))).toEqual([]);
   });
 });
 
