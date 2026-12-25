@@ -1,4 +1,4 @@
-// Côté Vigilia des heures (lots L6, L8 et L9) : clés rendues, noms et formes de l'oracle, décisions du jour. Instantané
+// Côté Vigilia des heures (lots L6, L8 à L10 et L14) : clés rendues, noms et formes de l'oracle, décisions du jour. Instantané
 // en mémoire, textes de remplissage : ni base, ni texte liturgique.
 import { describe, expect, it } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
@@ -48,10 +48,19 @@ const TEXTS = [
   text('Tempora/Pasc0-0', 'Rule', 'Capitulum Versum 2;\nOmit Hymnus'),
   text('Tempora/Pasc0-0', 'Versum 2', 'V. Versus fictus.'),
   text('Tempora/Pasc0-0', 'Ant 43', 'Antiphona paschalis.\nAntiphona altera.'),
+  ...[
+    ['Laudes', 'Benedictus'],
+    ['Vespera', 'Magnificat'],
+  ].map(([hour = '', canticle]) =>
+    template(hour, '#Capitulum Hymnus Versus', '', `#Canticum: ${canticle}`, '', '#Preces Feriales', ''),
+  ),
   template('Prima', '#Incipit', 'V. Initium fictum.'),
   template('Minor', '#Incipit', 'V. Initium fictum.', '', '#Capitulum Responsorium Versus', ''),
   template('Completorium', '#Canticum: Nunc dimittis', '', '#Conclusio', 'V. Finis fictus.', ''),
   text('Psalterium/Special/Minor Special', 'Ant 4', 'Antiphona cantici.'),
+  text('Psalterium/Special/Prima Special', 'Dominica', '!Fict 1:1\nCapitulum fictum.'),
+  text('Tempora/Pent06-3', 'Ant 2', 'Antiphona Laudum.'),
+  text('Sancti/07-09', 'Ant 1', 'Antiphona Vesperarum.'),
   ...['Prima', 'Tertia', 'Sexta', 'Nona', 'Completorium'].map(psalter),
 ];
 const SIDE = createEngineHoursSide({
@@ -71,7 +80,8 @@ const OFFICE_KEYS = ['winner', 'rank', 'side', 'commune', 'dayOfWeek', 'laudsSch
 
 describe('createEngineHoursSide', () => {
   it('lot L6 : six clés, dans la forme de l’oracle', () => {
-    expect(SIDE.computeHour('2026-07-08', 'lauds', DIVINUM_OFFICIUM)).toEqual({
+    // Matines : la seule heure dont aucun texte ne se compare encore.
+    expect(SIDE.computeHour('2026-07-08', 'matins', DIVINUM_OFFICIUM)).toEqual({
       winner: 'Tempora/Pent06-3',
       rank: 1,
       side: 2,
@@ -139,6 +149,32 @@ describe('createEngineHoursSide', () => {
       chapter: null,
       shortResponsory: null,
       versicleInPlaceOfChapter: 'V. Versus fictus.\n',
+    });
+  });
+
+  it('lots L10 et L14 : Laudes, Vêpres et Prime ; une partie qui ne se dit pas est vide, une absence s’écrit', () => {
+    const read = (date: string, hour: HourId) => SIDE.computeHour(date, hour, DIVINUM_OFFICIUM);
+    expect(read('2026-07-08', 'lauds')).toMatchObject({
+      canticle: 'Ant. Antiphona Laudum.\n&psalm(231)\nAnt. Antiphona Laudum.\n',
+      hymn: expect.stringContaining('<absence : ') as string,
+      versicleInPlaceOfChapter: null,
+      preces: [],
+    });
+    // L'office du soir est celui du lendemain : son antienne, pas celle du mercredi.
+    expect(read('2026-07-08', 'vespers')).toMatchObject({
+      canticle: 'Ant. Antiphona Vesperarum.\n&psalm(232)\nAnt. Antiphona Vesperarum.\n',
+      preces: [],
+    });
+    expect(read('2026-04-05', 'lauds')).toMatchObject({
+      hymn: null,
+      chapter: null,
+      versicle: null,
+      versicleInPlaceOfChapter: 'V. Versus fictus.\n',
+    });
+    expect(read('2026-07-08', 'prime')).toMatchObject({
+      chapter: '!Fict 1:1\nv. Capitulum fictum.\n$Deo gratias\n',
+      martyrology: expect.stringContaining('<absence : Martyrologium/07-09') as string,
+      shortLesson: expect.stringContaining('<absence : ') as string,
     });
   });
 

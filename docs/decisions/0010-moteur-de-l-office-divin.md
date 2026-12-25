@@ -314,8 +314,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   2026, 16 août 2027. Fait : `selectMajorHourPsalmody`, `selectGospelCanticle`, `readMajorHourChapter`,
   `readMajorHourHymn`, `readMajorHourVersicle`, `readFerialPreces`, contexte `MajorHourContext`, une part de
   `HourContext`. Chaque partie égale à DO de 2020 à 2050, et l'heure entière avec l'oraison de l'oracle
-  ([office.md](../office.md), 4.2). Il lui faut de L6 et L7 : `monthWeek` (hymne d'hiver) et le titre de l'office, rang
-  ancien compris (preces). L11 ajoute l'oraison et les mémoires, puis « Laudes » et « Vespera » à `ASSEMBLED_HOURS`.
+  ([office.md](../office.md), 4.2). Il lit de L6 `monthWeek` (hymne d'hiver) et le titre de l'office, rang ancien compris
+  (preces). La valeur du soir de `monthWeek`, encore fausse 322 soirs (L6), ne change aucun texte de Vêpres de 2020 à 2050. Clés
+  actives depuis la réunion : les sept de chaque heure, `versicleInPlaceOfChapter` comprise, l'office choisi par le moteur, 0
+  différente sur ces années. L11 ajoute l'oraison et les mémoires, puis « Laudes » et « Vespera » à `ASSEMBLED_HOURS`.
 - **L11.** Oraison de toute heure, `[Oratio Matutinum]`, texte des mémoires, conclusion unique, litanies. La règle de
   chaque mémoire se lit par `readOfficeRule(commemoration.ruleLines)` ; `Laudes Litania` aussi dans
   `rules.commemoration` et `rules.scripture`. Preuve : `collect` de toute heure, `commemorationTexts` et
@@ -332,10 +334,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   lune, années bissextiles. Lit `Doxology=` dans `rules.office` et `rules.commemoration`. Preuve : `chapter`,
   `shortResponsory`, `shortLesson`, `martyrology` de Prime ; 4 juin, 1er juillet, 2 novembre et 31 décembre 2026, 28 et
   29 février 2028. Fait : `readPrimeChapter`, `readPrimeResponsory`, `readPrimeLesson`, `readMartyrology`,
-  `computeMoonDay`, contexte `PrimeContext` ; ces quatre clés égales à DO chaque jour de 2020-2050, l'office pris dans
-  l'oracle, et la lune chaque jour de 1583 à 4099. Reste à L11 : l'oraison du triduum ; Prime s'ajoute alors à
-  `ASSEMBLED_HOURS`. Au propriétaire : trois écarts entre DO et les *Variationes* du Martyrologe de 1960 (n. 1, 5 et 20 ;
-  [office.md](../office.md), section 9).
+  `computeMoonDay`, contexte `PrimeContext` ; ces quatre clés égales à DO chaque jour de 2020-2050, actives depuis la
+  réunion, l'office choisi par le moteur ; la lune chaque jour de 1583 à 4099. Reste à L11 : l'oraison du triduum ; Prime s'ajoute alors à
+  `ASSEMBLED_HOURS`. Au propriétaire : trois écarts entre DO et les *Variationes* du Martyrologe de 1960 (section 10,
+  point 24 ; [office.md](../office.md), section 9).
 - **L15.** Triduum, octaves, Noël, Épiphanie, défunts, samedi de la Vierge, Quatre-Temps, vigiles : relit chaque ligne
   de la section 10 d'[office.md](../office.md). Preuve : chaque heure de ces jours sur 2020-2050, à 0 écart non
   classé.
@@ -467,7 +469,7 @@ Pour le répartiteur (L8) :
   donne à part (`prelude`, `litany`, `ownConclusion`) et compte toute ligne qu'aucune clé ne lit.
 
 Clés `script`, `text` et `preces` : disponibles à chaque heure (`preces` : sauf Matines), plus suspendues. `script` et
-`text` actives à Complies (réunion de L6, L8 et L9), inactives ailleurs ; `preces` inactive.
+`text` actives à Complies (réunion de L6, L8 et L9), inactives ailleurs ; `preces` active à Laudes, à Vêpres.
 
 Deux points d'affichage nés des gabarits, au propriétaire : fin de Matines (section 10, point 10 ; la règle est claire,
 n. 179a, 246 et rubrique de DO) ; examen ou « Pater » à Complies (section 10, point 17).
@@ -576,7 +578,7 @@ Le registre a 19 entrées de la phase 5, toutes `pending`, réglées sur `do`.
     vérifier, veut qu'une antienne empêchée soit omise ; (b) portées, avec leur table. Pas d'entrée au registre : aucun
     jour de 2020-2050.
 
-**Rubriques relevées par les lots L2 à L5** (rien n'est tranché ; aucune n'a d'entrée au registre ; le moteur suit DO,
+**Rubriques relevées par les lots L2 à L6 et L14** (rien n'est tranché ; aucune n'a d'entrée au registre ; le moteur suit DO,
 sauf au point 19 ; numéros du Code à vérifier)
 
 17. **Complies : examen ou « Pater » ?** DO dit chaque soir `$rubrica examen`, puis `$Pater noster`
@@ -606,6 +608,12 @@ sauf au point 19 ; numéros du Code à vérifier)
     1994, SS. Philippe et Jacques avant l'Ascension (moteur seul). Le premier après 2050 : 31 mai 2051. Le tableau de la concurrence dit « Vêpres du suivant, rien du jour » (code
     3) ; DO fait mémoire du jour, dont le rang passe 4,2 (`hc` l. 1276-1280). (a) Comme DO ; (b) comme le tableau,
     recommandé, puisqu'il est explicite. Entrée à demander à L7.
+24. **Martyrologe : *Variationes* de 1960, n. 1, 5, 20** (relevé par L14 ; détail et exemples : [office.md](../office.md),
+    section 9). DO n'annonce pas la Sainte Famille le samedi qui la précède (n. 1, une fois par an) ; ni les litanies
+    majeures au mardi de Pâques quand Pâques ou son lundi tombe le 25 avril (n. 5, 2038 seulement) ; et le 23 février d'une
+    année bissextile, il ne dit que la date, sans la commémoraison prescrite pour le 24 (n. 20, huit fois). Nombres de
+    2020 à 2050. (a) Comme DO ; (b) les suivre, recommandé, DO gardé sous la politique de fidélité. Avant de coder (b) :
+    confirmer le jour du n. 5 et le texte du n. 20, que la base n'a que dans une rubrique.
 
 Déjà au registre, rappelés par le lot L3 : les reports de l'Écriture (`StJamesRule=`, `sm` l. 905 ; `Initia cum
 Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJamesEpistleBeginning` ;
@@ -623,8 +631,10 @@ Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJa
   nouvelle signalée (L4) ; psaumes et prières de 2026 égaux à DO (L5). Détail : [office.md](../office.md) et
   [fidelite.md](../fidelite.md).
 - **Supposé** : la durée et la taille de l'oracle entier.
-- **Pas testé** : une heure entière, aucune n'étant composée ; textes, psaumes et prières avec un office calculé par le
-  moteur (il vient encore de l'oracle) ; propres locaux ; votifs autres que `C12` ; performance ; oracle sous Linux.
+- **Vérifié à la réunion des lots L6, L8 à L10 et L14** : Complies entières, et les parties écrites de Laudes à Vêpres, sur
+  2020-2050, avec l'office que le moteur choisit.
+- **Pas testé** : une autre heure entière avec cet office (il y manque l'oraison, lot L11) ; propres locaux ; votifs autres
+  que `C12` ; performance ; oracle sous Linux.
 
 ## 12. Conséquences
 

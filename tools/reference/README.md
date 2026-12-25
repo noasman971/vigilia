@@ -898,13 +898,14 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (réunion des lots L6, L8 et L9)** : 75 clés actives. Pour les autres, la commande mesure ce que l'oracle en dit.
+**État (réunion des lots L6, L8 à L10 et L14)** : 93 clés actives. Pour les autres, la commande mesure ce que l'oracle en dit.
 
 - Choix de l'office à chaque heure (48) : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`.
 - Complies, toutes leurs parties (9) : `hymn`, `psalmody`, `chapter`, `shortResponsory`, `canticle`, `shortLesson`,
   `finalAntiphon`, et l'heure entière, `script` et `text`. Sauf `preces`, toujours vide.
-- Tierce, Sexte, None (15) : `hymn`, `psalmody`, `chapter`, `versicleInPlaceOfChapter`, `shortResponsory`. Prime (3) :
-  `hymn`, `psalmody`, `versicleInPlaceOfChapter`.
+- Tierce, Sexte, None (15) : `hymn`, `psalmody`, `chapter`, `versicleInPlaceOfChapter`, `shortResponsory`. Prime (7) : les
+  mêmes, `martyrology` et `shortLesson`.
+- Laudes et Vêpres (14) : `psalmody`, `chapter`, `versicleInPlaceOfChapter`, `hymn`, `versicle`, `canticle`, `preces`.
 
 Le moteur choisit l'office, puis compose : rien n'est pris dans l'oracle.
 
@@ -952,7 +953,7 @@ Comme pour la messe : passe de fidélité (`divinum-officium`), puis passe des r
 n'est que dans la seconde doit être attribué à une décision du registre. Différence : les Vêpres et les Complies
 peuvent être celles du lendemain. Un écart du soir est donc attribué aux décisions du jour **et du lendemain**
 réunies ; un écart d'une autre heure, à celles du jour seulement. Les décisions d'un jour sont celles de son office à
-Laudes, et celles que ses textes consultent, de Prime à Complies (`listDayDecisions`) : une décision que la concurrence
+Laudes, et celles que ses textes consultent, de Laudes à Complies (`listDayDecisions`) : une décision que la concurrence
 seule consulterait devra s'y ajouter (lot L7).
 
 ### Contrôle croisé
@@ -1004,6 +1005,22 @@ Mesure du 25 décembre 2026, 75 clés (réunion des lots L6, L8 et L9), poste ch
   Complies, les six premiers jours de Pâques).
 - **Écarts des réglages** : quatre samedis 12 janvier (2030, 2036, 2041, 2047), de Matines à None, décision
   `saturdayJanuary12Office` : 72 sur le choix de l'office, 24 sur les textes. Aucun à Complies.
+
+Mesure du 25 décembre 2026, 93 clés (réunion des lots L10 et L14), l'office choisi par le moteur. Les 18 clés nouvelles
+seulement, Laudes, Vêpres et Prime ; les 75 autres n'ont pas bougé :
+
+| Plage | Identiques | Aux lignes vides près | Différentes | Vides des deux côtés | « Special » | Écarts des réglages | Durée |
+|---|---|---|---|---|---|---|---|
+| 2026 (`--check`) | 3 433 | 1 641 | 0 | 1 493 | 3 | 0 | 22 s |
+| 2020-2050 | 106 707 | 50 699 | 0 | 46 315 | 93 | 20, tous attribués | 7 min |
+
+- **Aux lignes vides près** : la psalmodie de Laudes et de Vêpres, chaque jour (deux lignes vides entre deux psaumes, que
+  l'oracle ne garde pas dans cette clé) ; capitule et leçon brève de Prime, chaque jour ; verset au temps pascal ; répons
+  bref de Prime quand son verset change. Une ligne vide en trop ou en moins ne s'y voit pas.
+- **Vides des deux côtés**, donc sans preuve : 22 092 unités du verset à la place du capitule et 21 476 des preces, qui ne
+  se disent que quelques jours (554 et 1 170 heures en ont) ; à Laudes, capitule, hymne et verset, 341 jours (triduum, octave
+  de Pâques, 2 novembre), à Vêpres 306 ; à Prime, capitule et répons 310, leçon et martyrologe 93.
+- **Écarts des réglages** : les mêmes quatre samedis, même décision.
 
 ## Heures entières (`liturgie:heures`)
 

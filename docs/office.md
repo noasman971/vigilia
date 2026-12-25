@@ -339,6 +339,8 @@ l'oracle, oraison et litanies aussi :
 - Partie par partie, chaque jour de 2020 à 2050 (11 323 Laudes, 11 323 Vêpres) : 0 écart. Psaumes et antiennes, et le
   cantique, ont un texte chaque jour. Vides des deux côtés, donc sans preuve : capitule, hymne et verset à Laudes 341 jours
   (triduum, octave de Pâques, 2 novembre), à Vêpres 306 ; preces 10 688 et 10 788 jours, dites 635 et 535.
+- Depuis la réunion des lots, les mêmes parties se comparent avec l'office que le **moteur** choisit : 0 différente, mêmes
+  nombres (`npm run liturgie:comparer -- --hours` ; `tools/reference/README.md`, « Comparaison des heures »).
 - Heure entière : étiquettes et texte affiché égaux les 22 646 fois.
 - Égaux aux lignes vides près : la psalmodie (DO met deux lignes vides entre deux psaumes, que l'oracle ne garde pas dans
   cette clé), et le verset au temps pascal (une ligne vide après « allelúja »).
@@ -817,8 +819,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   jour de la table imprimée. DO a les lettres de 1582 à 2299 et les calcule ensuite ; le moteur les calcule toujours.
 - **Année bissextile** : le 24 février est redoublé. Le 23, le fichier `02-29`, que 1960 vide, ne donne que la date ; du 24
   au 28, les éloges du 24 au 28 sont dits sous la lune du 25 au 29. Le 24 et le 25 ont la même lune.
-- **Trois écarts entre DO et les *Variationes* du Martyrologe** (question au propriétaire ; rien n'est tranché, sans entrée
-  au registre ; le moteur fait comme DO sous toute politique) :
+- **Trois écarts entre DO et les *Variationes* du Martyrologe** (question au propriétaire : ADR 0010, section 10,
+  point 24 ; rien n'est tranché, sans entrée au registre ; le moteur fait comme DO sous toute politique) :
   - **n. 20, 24 février d'une année bissextile** : « legitur tantum : Commemoratio plurimorum… ». La base le dit aussi, dans
     une rubrique de 1960 (`Martyrologium/02-23 [Matthiae-Item]`) : la date, la lune, puis cette commémoraison. DO montre la
     rubrique le 22, et ne rend le 23 que la date et la conclusion [exécuté, 2028-02-22 et 2028-02-23]. 8 jours de 2020
@@ -844,6 +846,7 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   octave de Pâques, défunts). DO laisse une ligne vide à la fin d'une section de sa base : après le capitule, la leçon et
   un verset changé. Le martyrologe est identique, lignes vides comprises : comparé aussi **sans** réduire les suites de
   lignes vides, ce que fait `normalizeHourText` et qui avait caché une ligne en moins 620 jours, après une annonce.
+  Depuis la réunion des lots : 0 différente aussi avec l'office que le moteur choisit.
 - **Prime entière**, composée par `composeHour` : étiquettes, lignes et texte affiché égaux à DO **11 230 jours sur
   11 323**, dont 31 écrits en entier (défunts). Les 93 autres sont ceux du triduum, dont l'oraison est au lot L11 ; prise
   dans l'oracle, elle les rend égaux aussi. Relevé d'un script jetable, office pris dans l'oracle, politique de fidélité.
@@ -1121,9 +1124,10 @@ bréviaire de référence, relecture de CONC, affichage du triduum, présentatio
 diacre, bornes et usage du Petit Office, votif des défunts, oraison à la fin de Matines, examen ou « Pater » à Complies.
 Et une question de calcul, sans aucun jour de 2020-2050 : l'antienne du *Magníficat* empêchée avant le Carême (6.1).
 
-**Relevées par les lots L2 à L5**, sans entrée encore (ADR 0010, section 10, points 17 à 22) : examen ou « Pater » ;
+**Relevées par les lots L2 à L6 et L14**, sans entrée encore (ADR 0010, section 10, points 17 à 24) : examen ou « Pater » ;
 mémoire du dimanche le 29 juin ; « Allelúja » des antiennes en Semaine sainte (4.3) ; reprise de l'antienne (4.4) ; répons
-au temps de la Passion (5.6) ; trois usages de DO sans numéro du Code trouvé.
+au temps de la Passion (5.6) ; trois usages de DO sans numéro du Code trouvé ; fête de IIe classe, puis fête de Ire classe
+(section 3) ; martyrologe et *Variationes* de 1960 (section 9).
 
 **Numéros du Code** : tous à vérifier sur l'édition latine (Q-E1).
 
