@@ -37,6 +37,7 @@ const EXTRACTS: Readonly<Record<RuleId, readonly Extracts[]>> = {
   'minorhour.proper-chapter': CHAPTER,
   'minorhour.season-responsory': RESPONSORY,
   'minorhour.proper-responsory': RESPONSORY,
+  'minorhour.proper-responsory-and-versicle': RESPONSORY,
   'compline.sunday-psalms': [
     ['if ( ', '}'],
     ['#psalmi dominica rule for completorium', '}'],

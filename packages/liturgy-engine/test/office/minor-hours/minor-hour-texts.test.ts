@@ -11,14 +11,15 @@ import {
   type ResponsoryAndVersicle,
 } from '../../../src/office/minor-hours/minor-hour-texts.ts';
 import type { MinorHour } from '../../../src/office/office-types.ts';
+import { renderPhrase } from '../../support/matins-explanation.ts';
 import { createTestMinorHour, listRules, type TestMinorHour } from '../../support/minor-hours.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
 
 const SPECIAL = 'Psalterium/Special/Minor Special';
 
 /** Texte, ou nom de la section absente. */
-const readText = (found: { readonly text: string } | { readonly section: string } | null) =>
-  found === null ? null : 'text' in found ? found.text : `<${found.section}>`;
+const readText = (found: { readonly text: string } | { readonly section: string }) =>
+  'text' in found ? found.text : `<${found.section}>`;
 
 const readResponsory = ({ responsory, versicle }: ResponsoryAndVersicle) => [
   readText(responsory),
@@ -147,6 +148,7 @@ describe('l’explication dit d’où vient le texte', () => {
     const headers = officeSections(file, {
       // Tierce dit le capitule de Laudes.
       'Capitulum Laudes': '!Fict 1:1\nFictum.',
+      'Responsory Breve Tertia': 'R.br. Fictus * Pars.',
       'Versum Tertia': 'V. Fictus.\nR. Fictum.',
     });
     const commune = file === TEST_OFFICE_FILE ? null : { type: 'ex', file };
@@ -157,6 +159,19 @@ describe('l’explication dit d’où vient le texte', () => {
     expect(steps.map(({ ruleId, parameters }) => [ruleId, parameters])).toEqual([
       ['minorhour.proper-chapter', { source }],
       ['minorhour.proper-responsory', { source }],
+    ]);
+  });
+
+  test('répons bref et verset pris en deux lieux : la phrase nomme chacun', () => {
+    const headers = [
+      ...officeSections(TEST_OFFICE_FILE, { 'Responsory Breve Tertia': 'R.br. Fictus * Pars.' }),
+      ...officeSections('Sancti/05-03', { 'Versum Tertia': 'V. Fictus.\nR. Fictum.' }),
+    ];
+    const context = createTestMinorHour({ headers, day: { commune: { type: 'ex', file: 'Sancti/05-03' } } });
+    readMinorHourResponsory(context, 'terce');
+    const steps = listRecordedSteps(context.texts.reader.decisions.recorder);
+    expect(steps.map(renderPhrase)).toEqual([
+      'Répons bref : celui de l’office. Verset : celui de Sancti/05-03, que l’office de ce jour reprend.',
     ]);
   });
 });
@@ -189,9 +204,12 @@ describe('répons bref et verset', () => {
     ]);
   });
 
-  test('le verset seul, comme DO ; le répons seul laisse voir l’absence du verset', () => {
+  test('un seul des deux : l’autre est dit absent, là où le premier se lit', () => {
     const versicle = officeSections(TEST_OFFICE_FILE, { 'Versum Tertia': 'V. Proprius.\nR. Responsum.' });
-    expect(read({ headers: [...season, ...versicle] })).toEqual([null, 'V. Proprius.\nR. Responsum.']);
+    expect(read({ headers: [...season, ...versicle] })).toEqual([
+      '<Responsory Breve Tertia>',
+      'V. Proprius.\nR. Responsum.',
+    ]);
     const responsory = officeSections(TEST_OFFICE_FILE, {
       'Responsory Breve Tertia': 'R.br. Proprius * Pars.',
     });
@@ -199,6 +217,16 @@ describe('répons bref et verset', () => {
       'R.br. Proprius * Pars.',
       '<Versum Tertia>',
     ]);
+    const common = officeSections('Commune/C99', { 'Versum Tertia': 'V. Communis.\nR. Responsum.' });
+    const context = createTestMinorHour({
+      headers: common,
+      day: { ...day, commune: { type: 'ex', file: 'Commune/C99' } },
+    });
+    expect(readMinorHourResponsory(context, 'terce').responsory).toEqual({
+      kind: 'absence',
+      file: 'Commune/C99',
+      section: 'Responsory Breve Tertia',
+    });
   });
 
   test('temps pascal : « Allelúja » au répons et au verset', () => {
@@ -227,7 +255,7 @@ describe('répons bref et verset', () => {
       const context = createTestMinorHour({ day: { ...day, week }, headers });
       const found = readMinorHourResponsory(context, 'terce');
       return [found.responsory, found.versicle].map((part) =>
-        part === null || 'kind' in part ? null : part.sources.map(({ section }) => section),
+        'kind' in part ? null : part.sources.map(({ section }) => section),
       );
     };
     const OWN = ['Responsory breve Pasch Tertia', 'Versum Pasch Tertia'] as const;
@@ -264,7 +292,8 @@ describe('répons bref et verset', () => {
     test('un propre finit par un saut de ligne : l’ôter n’est pas recevoir le mot', () => {
       const versicle = { text: 'V. Unus, allelúja.\nR. Alter, allelúja.\n', sources: [] };
       const context = createTestMinorHour({ day: { week: 'Pasc3' } });
-      const finished = finishResponsory(context, { responsory: null, versicle });
+      const responsory = { kind: 'absence', file: SPECIAL, section: 'Ficta' } as const;
+      const finished = finishResponsory(context, { responsory, versicle });
       expect(finished.versicle).toEqual({ text: versicle.text.trimEnd(), sources: [] });
     });
 

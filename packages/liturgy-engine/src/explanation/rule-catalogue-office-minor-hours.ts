@@ -127,6 +127,13 @@ export const MINOR_HOUR_RULES = {
     isDoOnly: false,
     decisionIds: [],
   },
+  'minorhour.proper-responsory-and-versicle': {
+    summary: 'Répons bref : celui {responsorySource}. Verset : celui {versicleSource}.',
+    citations: cr('244'),
+    doSource: [lines(CHAPTERS, 'l. 161-226')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
   'compline.sunday-psalms': {
     summary: 'Psaumes de Complies : ceux du dimanche.',
     citations: cr('166', '167', '168', '172', '175'),

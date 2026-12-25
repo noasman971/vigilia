@@ -1,6 +1,7 @@
 // Capitule, répons bref et leçon brève de Prime (docs/office.md, section 9), sans base.
 import { describe, expect, test } from 'vitest';
 import {
+  PRIME_FILE,
   readPrimeChapter,
   readPrimeLesson,
   readPrimeResponsory,
@@ -9,15 +10,15 @@ import { createTestPrime, listRules, type TestPrime } from '../../support/prime.
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
 
 /** Texte, ou nom de la section absente. */
-const readText = (found: { readonly text: string } | { readonly section: string } | null) =>
-  found === null ? null : 'text' in found ? found.text : `<${found.section}>`;
+const readText = (found: { readonly text: string } | { readonly section: string }) =>
+  'text' in found ? found.text : `<${found.section}>`;
 
 const own = (section: string, text: string) => officeSections(TEST_OFFICE_FILE, { [section]: text });
 
 /** Verset du répons bref, sans « V. », et la règle notée. */
 function readVerse(input: TestPrime): readonly [verse: string | undefined, rules: readonly string[]] {
   const context = createTestPrime(input);
-  const lines = readText(readPrimeResponsory(context).responsory)!.split('\n');
+  const lines = readText(readPrimeResponsory(context).responsory).split('\n');
   return [/^V\. (.*)$/u.exec(lines[2]!)?.[1], listRules(context).filter((id) => id.startsWith('prime.'))];
 }
 
@@ -119,7 +120,7 @@ describe('verset du répons bref (n. 244)', () => {
   test('sources : celles du répons, puis celle du verset', () => {
     const sections = (input: TestPrime) => {
       const { responsory } = readPrimeResponsory(createTestPrime(input));
-      return responsory !== null && 'sources' in responsory
+      return 'sources' in responsory
         ? responsory.sources.map(({ file, section }) => `${file} [${section}]`)
         : [];
     };
@@ -176,5 +177,14 @@ describe('textes absents de la base', () => {
     const { responsory, versicle } = readPrimeResponsory(context);
     const found = [readPrimeChapter(context), responsory, versicle, readPrimeLesson(context)];
     expect(found.map(readText)).toEqual(['<Dominica>', '<Responsory>', '<Versum>', '<Per Annum>']);
+  });
+
+  test('le verset du temps ou du mystère : une absence, jamais « Qui sedes » à sa place', () => {
+    const primeTexts = officeSections(PRIME_FILE, { Responsory: 'R.br. Ficta.\nR. Ficta.\nV. Ordinarius.' });
+    const read = (input: TestPrime) =>
+      readText(readPrimeResponsory(createTestPrime({ ...input, primeTexts })).responsory);
+    expect(read({ day: { week: 'Adv2' } })).toBe('<Responsory Adv>');
+    expect(read({ rule: 'Doxology=Nat' })).toBe('<Responsory Nat>');
+    expect(read({})).toContain('V. Ordinarius.');
   });
 });
