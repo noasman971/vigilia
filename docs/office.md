@@ -189,6 +189,7 @@ recherche dans tout le Perl). Elle ne se porte pas.
 - CR n. 166-175 ; `ps` l. 29-329 ; tableau `Psalterium/Psalmi/Psalmi minor`.
 - Fête de Ire classe : psaumes du dimanche, 53 à Prime au lieu du 117 (n. 167e-f) ; antiennes de Laudes : la première
   à Prime, la 2e à Tierce, la 3e à Sexte, la **5e** à None (`getanthoras`, `sp` l. 544-576, rang 6 ou plus).
+- Férie et vigile : antiennes et psaumes de la férie, Complies comprises (n. 171c-e), sauf l'antienne propre ou du temps.
 - IIe classe : antiennes et psaumes de la férie (n. 168b-c), Complies du dimanche (n. 168d). IIIe classe : tout de la
   férie (n. 169), sauf psaumes propres aux grandes heures. Les 2 et 24 octobre ont les deux mots dans leur règle :
   `Psalmi Dominica` donne le dimanche à Laudes et à Vêpres, `Horas1960 feria` la férie aux petites heures. L'un n'ôte
@@ -196,7 +197,7 @@ recherche dans tout le Perl). Elle ne se porte pas.
 - Une antienne du temps prend la place de celle du psautier : en Avent, en Carême, à la Passion, à l'office du temps
   seulement ; au temps pascal, à tout office, Complies comprises. Du 17 au 23 décembre, sauf le dimanche, celle de la
   férie (`[Adv42]` à `[Adv47]`, `ps` l. 156-167).
-- Antienne d'une petite heure, premier cas qui convient (`ps` l. 145-264) :
+- Antienne d'une petite heure, premier cas qui convient (`ps` l. 120, 146-266) :
   1. `Minores sine Antiphona` dans la règle de l'office : aucune ;
   2. la section `[Ant Prima]`, `[Ant Tertia]`… de l'office, à tout rang : dimanches de la Septuagésime aux Rameaux,
      et `Sancti/02-02-quadp` ;
@@ -217,8 +218,13 @@ recherche dans tout le Perl). Elle ne se porte pas.
 
 Dans le moteur (lot L9) : `src/office/minor-hours/` (`selectMinorHourPsalmody`) et `src/office/compline/`. Une fonction
 par partie, chacune rend son texte et ses sources, ou l'absence ; les tables `MINOR_HOURS_PROVIDERS` et
-`COMPLINE_PROVIDERS` les donnent au répartiteur. Limite : au rang 6 ou plus, `Horas1960 feria` cache `Psalmi Dominica` au
-moteur, pas à DO ; aucun office n'a ces deux mots à ce rang.
+`COMPLINE_PROVIDERS` les donnent au répartiteur (`HOUR_PROVIDERS`, que lit aussi la comparaison avec l'oracle). Une
+antienne, un répons ou un verset qui reçoit un « Allelúja » a aussi pour source la prière qui donne le mot. Limites :
+
+- au rang 6 ou plus, `Horas1960 feria` cache `Psalmi Dominica` au moteur, pas à DO ; aucun office n'a ces deux mots à ce
+  rang ;
+- antienne du *Nunc dimíttis* écrite par l'office (`[Ant 43]`) : si elle n'avait qu'une ligne, elle se redirait après le
+  cantique, comme chez DO (`ho` l. 576) ; aucun cas dans la base.
 
 ### 4.2 Laudes et Vêpres
 
@@ -539,16 +545,19 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Temps pascal : deux « Allelúja » au répons bref (n. 245 ; `ho` l. 705-734). DO laisse là une ligne vide, que le moteur
   ne met pas : seul écart, compté « aux lignes vides près ».
 - Preuve (lot L9) : hymne, psaumes et antiennes, capitule, répons et verset de Tierce, Sexte, None et Complies, hymne et
-  psaumes de Prime, leçon, cantique et antienne de la Vierge à Complies, égaux à DO sur 2026 (1 825 heures) et de
-  janvier 2020 à mars 2032 (22 370 heures) : 0 écart, office de l'heure pris dans l'oracle. `npm run test:oracle` le
-  refait sur les jours à part (`office-minor-hours.test.ts`).
+  psaumes de Prime, leçon, cantique et antienne de la Vierge à Complies, égaux à DO chaque jour de 2020-2050 (56 615
+  heures) : 0 écart sur 232 851 textes, dont 6 076 répons brefs du temps pascal aux lignes vides près ; 4 932 unités vides
+  des deux côtés, comptées à part. Office de l'heure pris dans l'oracle, textes lus par la table de fournisseurs
+  (`HOUR_PROVIDERS`). `npm run test:oracle` le refait sur les jours à part (`office-minor-hours.test.ts`).
 - Complies entières, composées par `composeHour` (lot L8) : étiquettes, lignes et texte affiché égaux à DO chaque jour de
-  2020 à 2050, **11 323 heures sur 11 323**, dont 120 que l'office écrit en entier (triduum, 2 novembre). Mesuré le
-  25 décembre 2026 après la réunion des lots L8 et L9, sous la politique de fidélité, l'office pris dans l'oracle : à
-  refaire avec l'office calculé par le moteur (lots L6 et L7). Commande : `npm run liturgie:heures`
-  (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc sans preuve : l'hymne omise de
-  l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la leçon brève, toujours ; le
-  répons bref, au temps pascal ; les heures écrites en entier.
+  2020 à 2050, **11 323 heures sur 11 323**, dont 120 que l'office écrit en entier (triduum, 2 novembre). Commande :
+  `npm run liturgie:heures` (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc
+  sans preuve : l'hymne omise de l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la
+  leçon brève, toujours ; le répons bref, au temps pascal ; les heures écrites en entier.
+- Tierce, Sexte et None entières aussi, si leur oraison est prise dans l'oracle (lot L11) : 11 323 jours sur 11 323 pour
+  chacune, dont 31 heures écrites en entier (2 novembre) ; relevé d'un script jetable, sans commande du dépôt.
+- Mesures refaites le 25 décembre 2026 après la réunion des lots L8 et L9 corrigés, sous la politique de fidélité, l'office
+  pris dans l'oracle : à refaire avec l'office calculé par le moteur (lots L6 et L7).
 
 ### 6.4 Omissions
 

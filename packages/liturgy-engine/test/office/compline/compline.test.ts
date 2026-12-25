@@ -10,6 +10,7 @@ import {
 } from '../../../src/office/compline/compline-texts.ts';
 import { readMarianAntiphon, selectMarianAntiphon } from '../../../src/office/compline/marian-antiphon.ts';
 import { COMPLINE_PROVIDERS } from '../../../src/office/compline/providers.ts';
+import type { HourOmission } from '../../../src/office/office-types.ts';
 import { createTestMinorHour, listRules, type TestMinorHour } from '../../support/minor-hours.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
 
@@ -19,6 +20,7 @@ const HEADERS = officeSections('Psalterium/Special/Minor Special', {
   'Responsory Completorium': 'R.br. Ficta.\nR. Ficta.\nV. Versus.\nR. Pars.\n&Gloria\nR. Ficta.\n',
   'Versum 4': 'V. Unus.\nR. Alter.\n',
   'Ant 4': 'Ordinaria * ficta.\n',
+  'Hymnus Completorium': 'Hymnus fictus.\n',
 });
 
 /** Ce que l'office écrirait, et que Complies ne lit pas (n. 186, 241, 244). */
@@ -37,8 +39,26 @@ const createCompline = (input: TestMinorHour = {}) =>
     headers: [...HEADERS, ...OWN, ...(input.headers ?? [])],
   });
 
-const readText = (found: { readonly text: string } | { readonly section: string } | null) =>
-  found === null ? null : 'text' in found ? found.text : `<${found.section}>`;
+type Found = { readonly text: string } | { readonly section: string } | HourOmission | null;
+
+/** Texte lu ; une absence donne sa section, une omission sa partie, entre chevrons. */
+function readText(found: Found): string | null {
+  if (found === null) return null;
+  if ('text' in found) return found.text;
+  return `<${'section' in found ? found.section : found.part}>`;
+}
+
+/** Ce que rend chaque fournisseur : ses parties, et leurs lignes. */
+const readTable = (input: TestMinorHour) =>
+  Object.fromEntries(
+    Object.entries(COMPLINE_PROVIDERS.compline).map(([title, provide]) => [
+      title,
+      provide(createCompline(input)).parts.map(({ key, blocks }) => [
+        key,
+        ...blocks.flatMap(({ items }) => items.map(readText)),
+      ]),
+    ]),
+  );
 
 describe('textes de chaque jour', () => {
   test('leçon brève, capitule, répons et verset : ceux du psautier, jamais un propre', () => {
@@ -53,6 +73,14 @@ describe('textes de chaque jour', () => {
   test('le répons a ses « Allelúja » au temps pascal', () => {
     const { versicle } = readComplineResponsory(createCompline({ day: { week: 'Pasc3' } }));
     expect(readText(versicle)).toBe('V. Unus, allelúja.\nR. Alter, allelúja.');
+  });
+
+  test('… et la source du mot ajouté, au répons comme au verset', () => {
+    const { responsory, versicle } = readComplineResponsory(createCompline({ day: { week: 'Pasc3' } }));
+    const listSections = (found: typeof versicle | null) =>
+      found === null || 'kind' in found ? null : found.sources.map(({ section }) => section);
+    expect(listSections(responsory)).toEqual(['Responsory Completorium', 'Alleluia']);
+    expect(listSections(versicle)).toEqual(['Versum 4', 'Alleluia']);
   });
 
   test('sections absentes : des absences', () => {
@@ -138,6 +166,41 @@ describe('table de Complies', () => {
       ['Capitulum Responsorium Versus', 'chapter', 'short-responsory', 'versicle'],
       ['Canticum: Nunc dimittis', 'gospel-canticle'],
       ['Antiphona finalis', 'marian-antiphon'],
+    ]);
+  });
+
+  test('contenu de chaque titre : celui de Complies, pas d’une autre heure', () => {
+    expect(readTable({})).toEqual({
+      Psalmi: [
+        [
+          'psalmody',
+          'Ant. Antiphona Completorium 2 * ficta.',
+          '&psalm(-21)\n',
+          '&psalm(22)',
+          'Ant. Antiphona Completorium 2 ficta.',
+        ],
+      ],
+      Hymnus: [['hymn', 'v. Hymnus fictus.']],
+      'Capitulum Responsorium Versus': [
+        ['chapter', '!Fict 14:9\nv. Capitulum fictum.\n$Deo gratias'],
+        ['short-responsory', '_\nR.br. Ficta.\nR. Ficta.\nV. Versus.\nR. Pars.\n&Gloria1\nR. Ficta.'],
+        ['versicle', '_\nV. Unus.\nR. Alter.'],
+      ],
+      'Canticum: Nunc dimittis': [
+        ['gospel-canticle', 'Ant. Ordinaria * ficta.', '&psalm(233)', 'Ant. Ordinaria ficta.'],
+      ],
+      'Antiphona finalis': [['marian-antiphon', '$ant Salve Regina', '&Divinum_auxilium']],
+    });
+  });
+
+  test('octave de Pâques : le cantique a une antienne avant, une autre après', () => {
+    const table = readTable({
+      headers: officeSections('Tempora/Pasc0-0', { 'Ant 43': 'Paschalis * ficta.\nHæc * ficta.\n' }),
+      day: { file: 'Tempora/Pasc0-0', week: 'Pasc0', side: 3, dayOfWeek: 0 },
+      settings: { policy: 'divinum-officium', overrides: {} },
+    });
+    expect(table['Canticum: Nunc dimittis']).toEqual([
+      ['gospel-canticle', 'Ant. Paschalis * ficta, allelúja.', '&psalm(233)', 'Ant. Hæc * ficta.'],
     ]);
   });
 

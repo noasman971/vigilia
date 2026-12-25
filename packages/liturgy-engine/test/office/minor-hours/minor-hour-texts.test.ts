@@ -75,6 +75,14 @@ describe('hymne', () => {
     expect(listRules(context)).toEqual(['minorhour.pentecost-hymn']);
   });
 
+  test('règle notée : l’hymne de l’ordinaire, à Prime, à Sexte et à Complies', () => {
+    for (const hour of ['prime', 'sext', 'compline'] as const) {
+      const context = createTestMinorHour({ hour, day: { week: 'Pasc7' }, headers });
+      readMinorHourHymn(context, hour);
+      expect(listRules(context), hour).toEqual(['minorhour.ordinary-hymn']);
+    }
+  });
+
   test('section absente : une absence', () => {
     expect(readHymn('none')).toBe('<Hymnus Nona>');
   });
@@ -181,6 +189,67 @@ describe('répons bref et verset', () => {
     expect(responsory).toContain('R. Allelúja, allelúja.\n&Gloria1');
     expect(responsory).toMatch(/^R\.br\. Ficta pars, \* Allelúja, allelúja\./u);
     expect(versicle).toBe('V. Tempus, allelúja.\nR. Responsum, allelúja.');
+  });
+
+  describe('sources (ADR 0010, 3.2, point 6)', () => {
+    /** Sections d'où viennent le répons, puis le verset. */
+    const listSources = (week: string, responsory: string, versicle: string) => {
+      const headers = officeSections(SPECIAL, {
+        'Responsory breve Pasch Tertia': responsory,
+        'Versum Pasch Tertia': versicle,
+        'Responsory breve Feria Tertia': responsory,
+        'Versum Feria Tertia': versicle,
+      });
+      const context = createTestMinorHour({ day: { ...day, week }, headers });
+      const found = readMinorHourResponsory(context, 'terce');
+      return [found.responsory, found.versicle].map((part) =>
+        part === null || 'kind' in part ? null : part.sources.map(({ section }) => section),
+      );
+    };
+    const OWN = ['Responsory breve Pasch Tertia', 'Versum Pasch Tertia'] as const;
+
+    test('« Allelúja » ajouté : la prière qui donne le mot suit le texte, au répons et au verset', () => {
+      expect(listSources('Pasc3', BREVE, 'V. Tempus.\nR. Responsum.')).toEqual([
+        [OWN[0], 'Alleluia'],
+        [OWN[1], 'Alleluia'],
+      ]);
+    });
+
+    test('seule la partie qui a reçu le mot en a la source', () => {
+      const line = 'Ficta, * Allelúja, allelúja.';
+      const full = `R.br. ${line}\nR. ${line}\nV. Versus.\nR. Allelúja, allelúja.\n&Gloria\nR. ${line}`;
+      expect(listSources('Pasc3', full, 'V. Tempus.\nR. Responsum.')).toEqual([
+        [OWN[0]],
+        [OWN[1], 'Alleluia'],
+      ]);
+      expect(listSources('Pasc3', BREVE, 'V. Tempus, allelúja.\nR. Responsum, allelúja.')).toEqual([
+        [OWN[0], 'Alleluia'],
+        [OWN[1]],
+      ]);
+    });
+
+    test('réponse au verset remplacée par le mot : sa source, même si le texte en avait déjà autant', () => {
+      const [first, answer] = ['Ficta, * Allelúja, allelúja.', 'R. Pars, allelúja, allelúja.'];
+      const replaced = `R.br. ${first}\nR. ${first}\nV. Versus.\n${answer}\n&Gloria\nR. ${first}`;
+      expect(listSources('Pasc3', replaced, 'V. Tempus, allelúja.\nR. Responsum, allelúja.\n')).toEqual([
+        [OWN[0], 'Alleluia'],
+        [OWN[1]],
+      ]);
+    });
+
+    test('un propre finit par un saut de ligne : l’ôter n’est pas recevoir le mot', () => {
+      const versicle = { text: 'V. Unus, allelúja.\nR. Alter, allelúja.\n', sources: [] };
+      const context = createTestMinorHour({ day: { week: 'Pasc3' } });
+      const finished = finishResponsory(context, { responsory: null, versicle });
+      expect(finished.versicle).toEqual({ text: versicle.text.trimEnd(), sources: [] });
+    });
+
+    test('hors du temps pascal : le texte seul, même si « &Gloria » y devient « &Gloria1 »', () => {
+      expect(listSources('Pent06', BREVE, 'V. Tempus.\nR. Responsum.')).toEqual([
+        ['Responsory breve Feria Tertia'],
+        ['Versum Feria Tertia'],
+      ]);
+    });
   });
 
   test('absences gardées, sources inchangées', () => {

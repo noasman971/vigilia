@@ -1,5 +1,5 @@
 // Psaumes des petites heures et de Complies, d'après horas/specials/psalmi.pl de Divinum Officium (`psalmi_minor`
-// l. 92-124, 126-141, 232-247, 271-302) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
+// l. 92-122, 127-140, 232-239, 276-319) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
 // licence : THIRD_PARTY_LICENSES.md.
 /**
  * Quels psaumes disent Prime, Tierce, Sexte, None et Complies (`docs/office.md`, section 4.1 ; CR n. 166-175, à
@@ -33,7 +33,7 @@ const REPLACING_PSALM = 53;
 /** Symbole de S. Athanase (*Quicúmque*), numéroté comme un psaume. */
 const ATHANASIAN_CREED = 234;
 
-/** Psaume entre crochets (« ,[46] ») : dit à Prime avec le second schéma de Laudes, avant 1960 seulement (l. 271). */
+/** Psaume entre crochets (« ,[46] ») : dit à Prime avec le second schéma de Laudes, avant 1960 seulement (l. 276-282). */
 const BRACKETED_PSALM = /,?\[\d+\]/g;
 
 const wholePsalm = (number: number): PsalmReference => ({ number, from: null, to: null });
@@ -50,17 +50,17 @@ function asksForSundayPsalms({ rules }: MinorHourContext): boolean {
 /** Trois derniers jours de l'octave de Noël (`$winner =~ /Nat[23]/i`). */
 const isInChristmasOctave = ({ office }: MinorHourContext): boolean => /Nat[23]/.test(office.file);
 
-/** Prime à None (l. 98-119). */
+/** Prime à None (l. 98-115). */
 function hasSundayPsalmsAtDay(context: MinorHourContext): boolean {
   if (!asksForSundayPsalms(context)) return false;
   return isFirstClassRank(context) || !(isOfficeOfSaint(context) || isInChristmasOctave(context));
 }
 
-/** Samedi soir, office du dimanche : Complies restent celles du samedi (l. 116 ; n. 166b), hors du temps de Noël. */
+/** Samedi soir, office du dimanche : Complies restent celles du samedi (l. 117-119 ; n. 166b), hors du temps de Noël. */
 const isSaturdayBeforeSunday = (context: MinorHourContext): boolean =>
   context.office.dayOfWeek === 6 && isSundayOffice(context) && !context.office.week.startsWith('Nat');
 
-/** Complies (l. 98-119, puis 132-138, qui l'emporte au rang d'une Ire classe : n. 167b et h). */
+/** Complies (l. 98-119, puis 132-140, qui l'emporte au rang d'une Ire classe : n. 167b et h). */
 function hasSundayPsalmsAtCompline(context: MinorHourContext): boolean {
   if (!asksForSundayPsalms(context)) return false;
   if (isFirstClassRank(context)) return true;
@@ -80,7 +80,7 @@ export function selectPsalterDay(context: MinorHourContext, hour: PsalterHour): 
 }
 
 /**
- * Prime d'une fête de Ire classe : le psaume 53 d'abord (l. 232-247, 286 ; n. 167e, 172). Un dimanche de Ire classe
+ * Prime d'une fête de Ire classe : le psaume 53 d'abord (l. 232-239, 290-294 ; n. 167e, 172). Un dimanche de Ire classe
  * garde le 117, sauf au temps de Noël, le dimanche après l'Ascension, et si sa règle dit « Prima=53 ».
  */
 function hasFestivePrime(context: MinorHourContext): boolean {

@@ -1,6 +1,6 @@
-// Antienne des petites heures et de Complies, d'après horas/specials/psalmi.pl (`psalmi_minor` l. 121, 145-264) et
-// horas/specials.pl (`getanthoras` l. 544-576) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
-// Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
+// Antienne des petites heures et de Complies, d'après horas/specials/psalmi.pl (`psalmi_minor` l. 120, 146-230,
+// 261-274) et horas/specials.pl (`getanthoras` l. 544-576) de Divinum Officium (licence MIT, Copyright (c) 2026
+// Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Quelle antienne porte les psaumes de Prime, Tierce, Sexte, None et Complies (`docs/office.md`, section 4.1). La
  * première qui convient :
@@ -12,7 +12,7 @@
  * 5. celle du psautier.
  *
  * Complies ne prend que la première, celle du temps pascal, et celle du psautier. `[Ant Completorium]`, que DO cherche
- * aussi (l. 142), n'existe que dans le Petit Office, dont les heures sont écrites en entier (lot L16).
+ * aussi (l. 143), n'existe que dans le Petit Office, dont les heures sont écrites en entier (lot L16).
  */
 import type { HourAbsence, PsalmAntiphon } from '../office-types.ts';
 import { notePsalmodyRule } from '../prayers/prayer-rules.ts';
@@ -91,7 +91,7 @@ function nameAdventSection({ office }: MinorHourContext): string {
   return hasOwnFeria ? `Adv4${dayOfWeek + 1}` : week;
 }
 
-/** Antienne du temps : office du temps, ou tout office de Pâques à la Pentecôte (l. 154-219). */
+/** Antienne du temps : office du temps, ou tout office de Pâques à la Pentecôte (l. 146-208). */
 function findSeasonAntiphon(context: MinorHourContext, hour: PsalterHour): OfficeText | HourAbsence | null {
   const { texts, office } = context;
   if (!isOfficeOfTime(context) && !/Pasc/.test(office.week)) return null;

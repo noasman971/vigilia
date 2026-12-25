@@ -1,5 +1,5 @@
-// Lettrines d'une hymne et d'un capitule, d'après horas/specials/hymni.pl (`gethymn` l. 65-68) et
-// horas/specials/capitulis.pl (`_format_capitulum` l. 259-271) de Divinum Officium (licence MIT, Copyright (c) 2026
+// Lettrines d'une hymne et d'un capitule, d'après horas/specials/hymni.pl (`gethymn` l. 54-56) et
+// horas/specials/capitulis.pl (`_format_capitulum` l. 261-269) de Divinum Officium (licence MIT, Copyright (c) 2026
 // Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Marques de mise en page que Divinum Officium met avant l'affichage, et que la base n'a pas partout : « v. » et « r. »,
