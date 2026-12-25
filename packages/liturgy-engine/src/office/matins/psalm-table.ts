@@ -39,9 +39,9 @@ const PSALM_SEPARATOR = ';;';
 /** Ligne d'un verset ou de sa réponse. */
 const VERSICLE_LINE = /^[VR]\./;
 
-/** Ligne d'un tableau : l'antienne (`null` : celle d'avant continue) et son psaume. */
+/** Ligne d'un tableau : l'antienne, ou son absence (`null` : celle d'avant continue), et son psaume. */
 export type PsalmLine = {
-  readonly antiphon: OfficeText | null;
+  readonly antiphon: OfficeText | HourAbsence | null;
   /** Psaume et ses versets, tels que la base les écrit (« 9(2-11) »). */
   readonly psalms: OfficeText;
 };

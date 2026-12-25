@@ -1,6 +1,7 @@
 // Invitatoire et hymne de Matines (docs/office.md, 5.2), sans base : source de l'antienne, formes du psaume 94, hymne.
 import { describe, expect, test } from 'vitest';
 import { parseCivilDate } from '../../../src/dates/civil-date.ts';
+import { getRuleCatalogueEntry } from '../../../src/explanation/rule-catalogue.ts';
 import { selectInvitatory } from '../../../src/office/matins/invitatory.ts';
 import { selectMatinsHymn } from '../../../src/office/matins/matins-hymn.ts';
 import { createTestMatins, showText, type TestMatins } from '../../support/matins.ts';
@@ -79,6 +80,24 @@ describe('antienne de l’invitatoire (n. 184)', () => {
     expect(readAntiphon({ headers, day: { week, commune, file: 'Sancti/07-08' } })).toBe(
       'Ant. Communis, * ficta.',
     );
+  });
+
+  test('sources : le psaume, puis l’antienne, ligne à ligne ; au temps pascal, le mot ajouté aussi', () => {
+    const readSources = (input: TestMatins) => {
+      const found = selectInvitatory(createTestMatins(input));
+      if ('kind' in found) throw new Error('Invitatoire absent.');
+      return found.sources.map(({ file, section, lines }) => [file, section, lines]);
+    };
+    const psalm = ['Psalterium/Invitatorium', '__preamble', null];
+    const special = 'Psalterium/Special/Matutinum Special';
+    expect(readSources({ day: FERIA })).toEqual([psalm, [special, 'Invit', [3, 3]]]);
+    expect(readSources({ day: { file: 'Tempora/Pasc2-2', week: 'Pasc2' } })).toEqual([
+      psalm,
+      [special, 'Invit Pasch', [1, 1]],
+      ['Psalterium/Common/Prayers', 'Alleluia', null],
+    ]);
+    const headers = officeSections(TEST_OFFICE_FILE, { Invit: 'Propria, * ficta.' });
+    expect(readSources({ headers })).toEqual([psalm, [TEST_OFFICE_FILE, 'Invit', null]]);
   });
 
   test('une ligne ou un psaume qui manque : une absence, jamais un texte', () => {
@@ -170,6 +189,11 @@ describe('hymne de Matines (n. 185-189)', () => {
       text: 'v. Hymnus proprius.',
       rules: ['matins.hymn-of-office'],
     });
+  });
+
+  test('la règle des confesseurs parle d’un vers, pas d’une strophe : « tertius versus » (VAR n. 59)', () => {
+    const { summary } = getRuleCatalogueEntry('matins.confessor-hymn');
+    expect(summary).toContain('le troisième vers est toujours « Méruit suprémos laudis honóres »');
   });
 
   test('une hymne qui manque : une absence', () => {

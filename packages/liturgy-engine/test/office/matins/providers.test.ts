@@ -5,7 +5,12 @@ import type { HourSectionContent } from '../../../src/office/hour-provider.ts';
 import { formatScriptPart } from '../../../src/office/hour-script-section.ts';
 import { computeMatinsPlan } from '../../../src/office/matins/matins-plan.ts';
 import { MATINS_PROVIDERS } from '../../../src/office/matins/providers.ts';
-import { buildTestList, createTestMatins, type TestMatins } from '../../support/matins.ts';
+import {
+  buildTestList,
+  createTestMatins,
+  TEST_MATINS_PSALTER,
+  type TestMatins,
+} from '../../support/matins.ts';
 import { listRules } from '../../support/minor-hours.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
 
@@ -114,6 +119,23 @@ describe('Psalmi cum lectionibus', () => {
       ...['V. Versus Dies2 3.', 'R. Responsum.', '', '', '$Pater totum secreto', '', ''].slice(1),
       ...['&lectio(1)', '', '', '&lectio(2)', '', '', '&lectio(3)', '', ''],
     ]);
+  });
+
+  test('une antienne ou un « Jube, domne » que la base n’a pas se voit, et le reste se dit', () => {
+    const day = { file: 'Tempora/Pasc2-2', week: 'Pasc2' };
+    const lines = readScript(provide('Psalmi cum lectionibus', { day, hasAlleluiaWord: false })).split('\n');
+    const missing = '⟦manquant Psalterium/Common/Prayers:Alleluia⟧';
+    expect(lines.slice(1, 4)).toEqual([missing, '&psalm(211)', '']);
+    const last = lines.indexOf('&psalm(233)');
+    expect(lines.slice(last, last + 2)).toEqual(['&psalm(233)', missing]);
+
+    const psalter = TEST_MATINS_PSALTER.filter(({ section }) => section !== 'Jube domne');
+    const [part] = provide('Psalmi cum lectionibus', { day: FERIA, psalter }).parts;
+    const absences = part!.blocks[0]!.items.filter(({ kind }) => kind === 'absence');
+    expect(absences).toEqual(
+      Array(3).fill({ kind: 'absence', file: 'Psalterium/Common/Prayers', section: 'Jube domne' }),
+    );
+    expect(readScript({ parts: [part!] })).toContain('Benedictio. Secunda 3.');
   });
 
   test('les leçons attendent leur lot ; un tableau absent se voit', () => {

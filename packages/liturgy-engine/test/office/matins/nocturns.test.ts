@@ -3,11 +3,13 @@
 import { describe, expect, test } from 'vitest';
 import { parseCivilDate } from '../../../src/dates/civil-date.ts';
 import { selectMatinsPsalmody } from '../../../src/office/matins/nocturns.ts';
+import type { PsalmAssignment } from '../../../src/office/office-types.ts';
 import {
   buildTestList,
   buildTestVersicle,
   createTestMatins,
   showNocturns,
+  TEST_MATINS_PSALTER,
   type TestMatins,
 } from '../../support/matins.ts';
 import { listRules } from '../../support/minor-hours.ts';
@@ -116,6 +118,14 @@ describe('psaumes (n. 196, 197)', () => {
       { versicle: 'V. Versus proprius 2.' },
       { versicle: '<Nocturn 3 Versum>' },
     ]);
+    // Un seul verset dans la liste : il est au Ier nocturne, jamais redit aux autres.
+    const single = [bare.split('\n').slice(0, 3), buildTestVersicle('unicus'), bare.split('\n').slice(3)];
+    const listed = officeSections(TEST_OFFICE_FILE, { 'Ant Matutinum': single.flat().join('\n') });
+    expect(read({ rank: 5, rule: NINE, headers: listed }).nocturns).toMatchObject([
+      { versicle: 'V. Versus unicus.' },
+      { versicle: '<Nocturn 2 Versum>' },
+      { versicle: '<Nocturn 3 Versum>' },
+    ]);
     // Le verset peut venir d'un commun que la liste ne suit pas (« vide »).
     const common = officeSections('Commune/C99', { 'Nocturn 3 Versum': buildTestVersicle('communis 3') });
     const day = { commune: { type: 'vide', file: 'Commune/C99' } };
@@ -147,9 +157,6 @@ describe('psaumes (n. 196, 197)', () => {
 
   test('un tableau absent, ou un psaume illisible : une absence, jamais un psaume en moins', () => {
     expect(read({ day: FERIA, psalter: [] }).nocturns).toBe('<Day2>');
-    const sunday = { file: 'Tempora/Pasc2-0', week: 'Pasc2', dayOfWeek: 0, title: 'Dominica' } as const;
-    const list = officeSections(sunday.file, { 'Ant Matutinum': buildTestList('Propria', 9) });
-    expect(read({ day: sunday, psalter: [], headers: list }).nocturns).toBe('<Pasch0>');
     const headers = officeSections(TEST_OFFICE_FILE, { 'Ant Matutinum': 'Antiphona ficta.;;fictum' });
     expect(read({ headers }).nocturns).toBe('<Ant Matutinum>');
     const bare = officeSections(TEST_OFFICE_FILE, { 'Ant Matutinum': 'Antiphona sine psalmo.' });
@@ -162,6 +169,22 @@ describe('psaumes (n. 196, 197)', () => {
     const second = found.nocturns[0]!.assignments[1]!;
     const source = { section: 'Day2', lines: [2, 2] };
     expect(second).toMatchObject({ antiphon: { sources: [source] }, psalmSources: [source] });
+  });
+
+  test('source d’une antienne à plusieurs psaumes : la ligne de chacun, pas la première seule', () => {
+    const day = { file: 'Tempora/Pasc2-2', week: 'Pasc2' };
+    const found = selectMatinsPsalmody(createTestMatins({ day }));
+    if ('kind' in found) throw new Error('Tableau absent.');
+    const [{ antiphon, psalms, psalmSources }, ...others] = found.nocturns[0]!.assignments as [
+      PsalmAssignment,
+    ];
+    expect(others).toEqual([]);
+    expect(psalms).toHaveLength(9);
+    // Les lignes 4 et 5, 9 et 10, sont celles des versets.
+    expect(psalmSources.map(({ section, lines }) => [section, lines?.[0]])).toEqual(
+      [1, 2, 3, 6, 7, 8, 11, 12, 13].map((line) => ['Day2', line]),
+    );
+    expect(antiphon).toMatchObject({ kind: 'said', sources: [{ section: 'Alleluia' }] });
   });
 });
 
@@ -261,6 +284,36 @@ describe('antiennes du temps pascal', () => {
     // Dimanche après l'Ascension : comme en semaine.
     const afterAscension = { ...sunday, file: 'Tempora/Pasc6-0', week: 'Pasc6' };
     expect(paschal(afterAscension).antiphons).toEqual([[[ALLELUIA, 9]]]);
+  });
+
+  test('une antienne que la base n’a pas : une absence à sa place, au-dessus de ses psaumes', () => {
+    const without = (section: string) => TEST_MATINS_PSALTER.filter((header) => header.section !== section);
+    const sunday = { file: 'Tempora/Pasc2-0', dayOfWeek: 0, title: 'Dominica II post Pascha' } as const;
+    expect(paschal(sunday, { psalter: without('Pasch0') })).toEqual({
+      antiphons: [[['<Pasch0>', 9]]],
+      rule: 'matins.paschal-sunday-antiphon',
+    });
+    // Sans le mot « Allelúja », rien ne peut être dit : pas « aucune antienne », que la règle voudrait.
+    const wordless = { hasAlleluiaWord: false };
+    expect(paschal({ file: 'Tempora/Pasc2-2' }, wordless)).toEqual({
+      antiphons: [[['<Alleluia>', 9]]],
+      rule: 'matins.paschal-alleluia-antiphon',
+    });
+    expect(paschal({}, { ...wordless, rank: 6, rule: NINE }).antiphons).toEqual(
+      Array(3).fill([['<Alleluia>', 3]]),
+    );
+    const found = selectMatinsPsalmody(
+      createTestMatins({ ...wordless, day: { file: 'Tempora/Pasc2-2', week: 'Pasc2' } }),
+    );
+    expect(found).toMatchObject({
+      nocturns: [
+        {
+          assignments: [
+            { antiphon: { kind: 'absence', file: 'Psalterium/Common/Prayers', section: 'Alleluia' } },
+          ],
+        },
+      ],
+    });
   });
 });
 

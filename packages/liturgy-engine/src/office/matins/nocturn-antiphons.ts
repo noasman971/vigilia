@@ -8,26 +8,36 @@
  * 2. office sans antiennes propres, et samedi de la Vierge : « Allelúja », une fois par nocturne ;
  * 3. fête à antiennes propres, en semaine : la première de chaque nocturne ;
  * 4. antiennes propres du temps (Ascension), et fête qui tombe un dimanche : telles quelles.
+ *
+ * Une antienne que la base n'a pas est une absence à sa place, au-dessus de ses psaumes : jamais « aucune antienne ».
  */
 import { isOfficeOfTime } from '../minor-hours/minor-hour-context.ts';
 import type { HourAbsence } from '../office-types.ts';
 import { buildAlleluiaAntiphon } from '../prayers/alleluia.ts';
-import { readAlleluiaWord } from '../prayers/prayer-texts.ts';
+import { OFFICE_PRAYERS_FILE, readAlleluiaWord } from '../prayers/prayer-texts.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
 import { isPaschaltideAfterOctave, noteMatinsRule, type MatinsContext } from './matins-context.ts';
 import { hasThreeNocturns } from './matins-type.ts';
-import { MATINS_PSALTER_FILE, type MatinsPsalmTable, type NocturnLines } from './psalm-table.ts';
+import {
+  MATINS_PSALTER_FILE,
+  type MatinsPsalmTable,
+  type NocturnLines,
+  type PsalmLine,
+} from './psalm-table.ts';
 import { readFileLine } from './text-lines.ts';
 
 /** Antiennes du dimanche au temps pascal ; seule la première se dit en 1960. */
 const SUNDAY_SECTION = 'Pasch0';
 
+/** Section du mot « Allelúja ». */
+const ALLELUIA_SECTION = 'Alleluia';
+
 /** Antienne d'un psaume, ou `null` : celle d'avant continue. Rangs du psaume et du nocturne, depuis 0. */
 type AntiphonChoice = (
-  antiphon: OfficeText | null,
+  antiphon: PsalmLine['antiphon'],
   psalmIndex: number,
   nocturnIndex: number,
-) => OfficeText | null;
+) => PsalmLine['antiphon'];
 
 /** Même tableau, sous d'autres antiennes. */
 function changeAntiphons(table: MatinsPsalmTable, choose: AntiphonChoice): MatinsPsalmTable {
@@ -48,20 +58,17 @@ function readSundayAntiphon({ texts }: MatinsContext): OfficeText | HourAbsence 
 }
 
 /** « Allelúja, * allelúja, allelúja. », le mot lu dans la base. */
-function readAlleluiaAntiphon({ texts }: MatinsContext): OfficeText | null {
+function readAlleluiaAntiphon({ texts }: MatinsContext): OfficeText | HourAbsence {
   const word = readAlleluiaWord(texts.reader);
-  return word === null ? null : { ...word, text: buildAlleluiaAntiphon(word.text) };
+  if (word === null) return { kind: 'absence', file: OFFICE_PRAYERS_FILE, section: ALLELUIA_SECTION };
+  return { ...word, text: buildAlleluiaAntiphon(word.text) };
 }
 
 /** Dimanche : une antienne pour tous les psaumes. Une fête qui l'emporte garde les siennes. */
-function applySundayAntiphon(
-  context: MatinsContext,
-  table: MatinsPsalmTable,
-): MatinsPsalmTable | HourAbsence {
+function applySundayAntiphon(context: MatinsContext, table: MatinsPsalmTable): MatinsPsalmTable {
   if (!context.texts.day.title.includes('Dominica')) return table;
   noteMatinsRule(context, 'matins.paschal-sunday-antiphon');
   const antiphon = readSundayAntiphon(context);
-  if ('kind' in antiphon) return antiphon;
   return changeAntiphons(table, (_, psalm, nocturn) => (psalm + nocturn === 0 ? antiphon : null));
 }
 
@@ -80,10 +87,7 @@ function applyAlleluia(context: MatinsContext, table: MatinsPsalmTable): MatinsP
  * @param context Contexte de l'heure.
  * @param table Tableau de l'office ou du psautier.
  */
-export function applyPaschalAntiphons(
-  context: MatinsContext,
-  table: MatinsPsalmTable,
-): MatinsPsalmTable | HourAbsence {
+export function applyPaschalAntiphons(context: MatinsContext, table: MatinsPsalmTable): MatinsPsalmTable {
   const { dayOfWeek, week, file } = context.office;
   if (!isPaschaltideAfterOctave(context)) return table;
   if (dayOfWeek === 0 && week !== 'Pasc6') return applySundayAntiphon(context, table);

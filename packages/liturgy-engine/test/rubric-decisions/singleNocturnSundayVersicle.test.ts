@@ -4,7 +4,7 @@
 // Textes de remplissage.
 import { describe, expect, it } from 'vitest';
 import { parseCivilDate } from '../../src/dates/civil-date.ts';
-import { listAppliedDecisions } from '../../src/explanation/explanation-step.ts';
+import { listAppliedDecisions, listRecordedSteps } from '../../src/explanation/explanation-step.ts';
 import { selectMatinsPsalmody } from '../../src/office/matins/nocturns.ts';
 import type { EngineSettings } from '../../src/settings.ts';
 import {
@@ -76,6 +76,18 @@ describe('singleNocturnSundayVersicle', () => {
       expect(versicle).toBe(expected);
       expect(traces).toMatchObject([{ optionsDisagree: false }]);
     }
+  });
+
+  it('l’étape du verset porte la décision qui l’a choisi', () => {
+    const context = createTestMatins({ day: sunday('Pent06'), settings: FIRST_NOCTURN });
+    selectMatinsPsalmody(context);
+    const steps = listRecordedSteps(context.texts.reader.decisions.recorder);
+    expect(steps.filter(({ decision }) => decision !== null)).toMatchObject([
+      {
+        ruleId: 'matins.versicle-of-sunday',
+        decision: { decisionId: 'singleNocturnSundayVersicle', option: 'first-nocturn' },
+      },
+    ]);
   });
 
   it('un verset que la base n’a pas se lit comme une absence, sous les deux options', () => {

@@ -64,7 +64,7 @@ export const TEST_MATINS_PSALTER: readonly TestHeader[] = [
       '$ant',
       'v. Primum initium + venite fictum: * finis primi.',
       '$ant',
-      'v. Quartum initium ^ hodie = fictum.',
+      'v. Quartum = initium ^ hodie * fictum.',
       '$ant2',
       '&Gloria',
       '$ant2',

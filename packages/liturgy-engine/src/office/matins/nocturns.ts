@@ -47,8 +47,10 @@ export type MatinsPsalmody = {
 };
 
 /** Antienne d'une ligne. Aucune ne précède : le psaume se dit sans. */
-const sayLineAntiphon = (context: MatinsContext, { antiphon }: PsalmLine): PsalmAntiphon =>
-  antiphon === null ? { kind: 'none', reason: 'rule' } : sayAntiphon(context, antiphon);
+function sayLineAntiphon(context: MatinsContext, { antiphon }: PsalmLine): PsalmAntiphon {
+  if (antiphon === null) return { kind: 'none', reason: 'rule' };
+  return 'kind' in antiphon ? antiphon : sayAntiphon(context, antiphon);
+}
 
 /** Psaumes groupés sous leur antienne : une ligne sans antienne continue la précédente. */
 function assignPsalms(
@@ -145,8 +147,7 @@ function buildNocturn(
 function readTable(context: MatinsContext): MatinsPsalmTable | HourAbsence {
   const table = readMatinsPsalmTable(context);
   if ('kind' in table) return table;
-  const sung = applyPaschalAntiphons(context, table);
-  return 'kind' in sung ? sung : replaceSpecialAntiphon(context, sung);
+  return replaceSpecialAntiphon(context, applyPaschalAntiphons(context, table));
 }
 
 /** Le nocturne unique : tous les psaumes du tableau, et un verset. */
