@@ -25,6 +25,7 @@ const DECISION: AppliedDecisionTrace = {
 type SideInput = {
   /** Valeurs selon la politique. */
   readonly values: (date: string, hour: HourId, policy: string) => VigiliaHourValues;
+  /** Décisions d'un jour, par date ; d'une heure, par « date|heure ». */
   readonly traces?: Readonly<Record<string, readonly AppliedDecisionTrace[]>>;
 };
 
@@ -33,6 +34,7 @@ function createSide({ values, traces = {} }: SideInput): HoursVigiliaSide {
     label: 'factice',
     computeHour: (date, hour, settings) => values(date, hour, settings.policy),
     listDayDecisions: (date) => traces[date] ?? [],
+    listHourDecisions: (date, hour) => traces[`${date}|${hour}`] ?? [],
   };
 }
 
@@ -122,7 +124,7 @@ describe('createHoursComparison', () => {
 
   test('sans clé active pour une heure, le moteur n’est pas appelé', () => {
     const computeHour = vi.fn(() => ({}));
-    const side: HoursVigiliaSide = { label: 'factice', computeHour, listDayDecisions: () => [] };
+    const side: HoursVigiliaSide = { ...createSide({ values: () => ({}) }), computeHour };
     compare(['hours.prime.hymn'], [createHour()], side);
     expect(computeHour).not.toHaveBeenCalled();
   });
@@ -156,6 +158,21 @@ describe('attribution des écarts des réglages', () => {
       createSide({ values: bySettings, traces: tomorrow }),
     );
     expect(attributed).toMatchObject([{ difference: { unit: '2026-02-03|lauds|winner' }, decisionIds: [] }]);
+  });
+
+  test('décision propre à une heure : elle n’explique ni une autre heure de ce jour, ni la veille au soir', () => {
+    const side = createSide({ values: bySettings, traces: { '2026-02-04|vespers': [DECISION] } });
+    const families = ['matins', 'lauds', 'vespers', 'compline'].map((hour) => `hours.${hour}.winner`);
+    const evenBefore = (['Vespera', 'Completorium'] as const).map((hour) => createHour({ hour }));
+    const sameDay = (['Matutinum', 'Laudes', 'Vespera', 'Completorium'] as const).map((hour) =>
+      createHour({ hour, date: '2026-02-04' }),
+    );
+    const { attributed } = compare(families, [...evenBefore, ...sameDay], side);
+    expect(attributed).toHaveLength(6);
+    const explained = attributed.filter(({ decisionIds }) => decisionIds.length > 0);
+    expect(explained).toMatchObject([
+      { difference: { unit: '2026-02-04|vespers|winner' }, decisionIds: ['fictaDecisio'] },
+    ]);
   });
 
   test('une décision dont l’option prise rend l’issue de « do » n’explique rien', () => {

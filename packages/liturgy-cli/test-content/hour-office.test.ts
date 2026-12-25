@@ -48,10 +48,10 @@ const FIDELITY: EngineSettings = { policy: 'divinum-officium', overrides: {} };
 
 const vespersOf = (date: CivilDate): HourOffice => computeHourOffice(date, 'vespers', data, FIDELITY);
 
-/** Règle qui choisit l'office, sans son préfixe. */
+/** Règle qui choisit l'office, sans son préfixe. Les étapes du lot L7 (mémoires, semaine du mois) n'en sont pas. */
 const choiceOf = (office: HourOffice): string => {
-  const rules = office.explanation.steps.map((step) => step.ruleId as string);
-  return (rules.filter((rule) => rule.startsWith('concurrence.')).at(-1) ?? '').replace('concurrence.', '');
+  const rules = office.explanation.steps.map((step) => step.ruleId.replace('concurrence.', ''));
+  return rules.filter((rule) => Object.hasOwn(PHRASES, rule)).at(-1) ?? '';
 };
 
 /** Chaque jour d'une année. */
@@ -302,7 +302,7 @@ describe('modèle par classes (ADR 0010, 4.2)', () => {
     expect(evenings).toBe(11_323);
     expect(exceptions).toEqual([
       // Deux fêtes de Ire classe : `sameClassConcurrence`. Le 24 juin 2038 (`concurrentUnderHighestRank`) ne se
-      // voit pas ici : DO retient la mémoire de S. Jean, puis la perd en la disant (lot L7).
+      // voit pas ici : DO retient la mémoire de S. Jean, puis la perd en la disant (`hour-decision-days.test.ts`).
       '2038-07-01 Sancti/07-01 / Tempora/Pent02-5 : 1, rien',
     ]);
   });
@@ -312,7 +312,8 @@ describe('modèle par classes (ADR 0010, 4.2)', () => {
     // dans DO même, année par année, le 25 décembre 2026 (docs/office.md, 3.5).
     expect(listClassExceptions(listYearTypes()).exceptions).toEqual([
       '2038-07-01 Sancti/07-01 / Tempora/Pent02-5 : 1, rien',
-      // Fête de IIe classe avant une fête de Ire classe : le tableau dit « rien du jour », DO en fait mémoire.
+      // Fête de IIe classe avant une fête de Ire classe (`secondClassFeastBeforeFirstClass`) : le tableau dit « rien du
+      // jour », DO en annonce la mémoire.
       '2051-05-31 Sancti/05-31 / Tempora/Pent01-4 : 1, Sancti/05-31',
       '2056-05-31 Sancti/05-31 / Tempora/Pent01-4 : 1, Sancti/05-31',
       '2067-05-11 Sancti/05-11r / Tempora/Pasc5-4 : 1, Sancti/05-11r',
@@ -328,7 +329,7 @@ describe('modèle par classes (ADR 0010, 4.2)', () => {
 });
 
 /** Ce que dit la phrase de chaque règle : côté de l'office, et mémoire de l'autre. */
-const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, hasMemory: boolean]>> = {
+const PHRASES: Readonly<Record<string, readonly [side: 1 | 3, isAnnounced: boolean]>> = {
   'no-first-vespers': [3, false],
   'temporal-next-day': [1, false],
   'first-class-feast-before-sunday': [3, true],
@@ -397,11 +398,43 @@ function listNamedWithoutRank({ date, explanation }: HourOffice): string[] {
     .filter((file) => (readOfficeHeaders(data, 'horas', file, conditions)?.rank ?? null) === null);
 }
 
-/** Vrai si une phrase de l'explication contredit l'office : règle qui choisit, office dit sans Vêpres. */
+/** Offices dont une étape dit que la mémoire, annoncée par la règle qui choisit, ne se dit pas. */
+function listLostMemories({ explanation }: HourOffice): string[] {
+  const rules = /^concurrence\.(?:announced-memory-not-said|no-memory-under-highest-rank)$/;
+  return explanation.steps
+    .filter(({ ruleId }) => rules.test(ruleId))
+    .map(({ ruleId, parameters }) => `${ruleId.replace('concurrence.', '')} ${String(parameters.file)}`);
+}
+
+/**
+ * Vrai si l'explication se trompe sur la mémoire de l'autre office : annoncée par la règle qui choisit, elle se dit, ou
+ * une étape, une seule, dit qu'elle ne se dit pas ; non annoncée, ni l'une ni l'autre.
+ */
+function contradictsAnnouncedMemory(office: HourOffice, isAnnounced: boolean): boolean {
+  const said = office.commemorations.filter(({ origin }) => origin === 'concurrent').map(({ file }) => file);
+  const lost = listLostMemories(office).map((line) => line.split(' ')[1]);
+  if (office.concurrent === null) return isAnnounced || said.length + lost.length > 0;
+  return !isAnnounced || !isDeepStrictEqual([...said, ...lost], [office.concurrent.file]);
+}
+
+/** Vrai si une phrase des mémoires contredit celles que l'heure dit (lot L7). */
+function contradictsMemories({ commemorations, explanation }: HourOffice): boolean {
+  const said = commemorations.map(({ id }) => id).join(', ');
+  const listed = explanation.steps.filter(({ ruleId }) => ruleId === 'concurrence.vespers-memories');
+  if (listed.map(({ parameters }) => parameters.list).join() !== said) return true;
+  return explanation.steps.some(
+    ({ ruleId, parameters }) =>
+      /^concurrence\.(?:day-memory-without|september-ember-without|no-memory-under|announced-memory-not)/.test(
+        ruleId,
+      ) && commemorations.some(({ file, origin }) => file === parameters.file && origin !== 'embedded'),
+  );
+}
+
+/** Vrai si une phrase de l'explication contredit l'office : règle qui choisit, mémoires, office dit sans Vêpres. */
 function contradictsPhrase(office: HourOffice): boolean {
-  const [side, hasMemory] = PHRASES[choiceOf(office)] ?? [null, null];
-  if (office.side !== side || (office.concurrent !== null) !== hasMemory) return true;
-  if (misnamesTemporal(office)) return true;
+  const [side, isAnnounced] = PHRASES[choiceOf(office)] ?? [null, false];
+  if (office.side !== side || contradictsAnnouncedMemory(office, isAnnounced)) return true;
+  if (misnamesTemporal(office) || contradictsMemories(office)) return true;
   return office.explanation.steps.some(
     ({ ruleId, parameters }) =>
       /^concurrence\.(?:eve-of|vigil-ends|low-rank|all-souls)/.test(ruleId) &&
@@ -411,11 +444,13 @@ function contradictsPhrase(office: HourOffice): boolean {
 
 describe('chaque type d’année', () => {
   // `temporal-same-day` et `next-day-too-low` n'y sont pas : aucun soir de 1583 à 4099. Tests sans base dans le moteur.
+  // Le premier n'est pas dans PHRASES : un soir où il choisirait paraîtrait dans les contradictions.
   test('règles employées ; phrases vraies ; aucun soir sans office', { timeout: 300_000 }, () => {
     const evenings: Record<string, number> = {};
     const withoutOffice: string[] = [];
     const contradictions: string[] = [];
     const rare: string[] = [];
+    const lostMemories: string[] = [];
     const withoutRank: string[] = [];
     for (const year of listYearTypes()) {
       let today = classifyDay({ year, month: 1, day: 1 });
@@ -431,8 +466,9 @@ describe('chaque type d’année', () => {
         withoutRank.push(...listNamedWithoutRank(office).map((file) => `${formatCivilDate(date)} ${file}`));
         const choice = choiceOf(office);
         evenings[choice] = (evenings[choice] ?? 0) + 1;
-        if (/temporal-same-day|precious-blood/.test(choice)) rare.push(`${formatCivilDate(date)} ${choice}`);
+        if (/precious-blood/.test(choice)) rare.push(`${formatCivilDate(date)} ${choice}`);
         if (contradictsPhrase(office)) contradictions.push(`${formatCivilDate(date)} ${choice}`);
+        lostMemories.push(...listLostMemories(office).map((line) => `${formatCivilDate(date)} ${line}`));
         // Le dimanche du lendemain ôte le temporal du jour : il doit avoir ses premières Vêpres.
         if (choice !== 'no-first-vespers' || office.origin !== 'temporal') continue;
         const decisions = { settings: FIDELITY, recorder: createExplanationRecorder() };
@@ -450,6 +486,25 @@ describe('chaque type d’année', () => {
     expect(rare).toEqual([
       '2079-06-30 sacred-heart-before-precious-blood',
       '2152-06-30 sacred-heart-before-precious-blood',
+    ]);
+    // Annoncées, puis perdues sous le rang le plus haut (`or` l. 259) : Ires Vêpres d'un côté, IIes Vêpres de l'autre.
+    // Relevé : DO nomme l'autre office en tête de ces Vêpres, et n'en compose pas la mémoire.
+    expect(lostMemories.sort()).toEqual([
+      '1940-05-01 announced-memory-not-said Sancti/05-01r',
+      '2038-06-24 no-memory-under-highest-rank Sancti/06-24',
+      '2051-05-31 announced-memory-not-said Sancti/05-31',
+      '2056-05-31 announced-memory-not-said Sancti/05-31',
+      '2067-05-11 announced-memory-not-said Sancti/05-11r',
+      '2079-05-31 announced-memory-not-said Sancti/05-31',
+      '2095-06-23 no-memory-under-highest-rank Sancti/06-24',
+      '2140-05-11 announced-memory-not-said Sancti/05-11r',
+      '2152-05-31 announced-memory-not-said Sancti/05-31',
+      '2160-05-01 no-memory-under-highest-rank Sancti/05-01r',
+      '2285-04-30 no-memory-under-highest-rank Sancti/05-01r',
+      '2391-05-01 announced-memory-not-said Sancti/05-01r',
+      '2600-05-01 no-memory-under-highest-rank Sancti/05-01r',
+      '2972-04-30 no-memory-under-highest-rank Sancti/05-01r',
+      '3784-06-24 no-memory-under-highest-rank Sancti/06-24',
     ]);
     expect(evenings).toEqual({
       'christmas-before-sunday': 10,
@@ -493,7 +548,12 @@ describe('chaque type d’année', () => {
         /^concurrence\.(?:eve-of|vigil-ends|low-rank|all-souls)/.test(ruleId),
       ),
     );
-    expect(endings).toEqual([[], [], [], [], []]);
+    // Le 2 novembre 2025 au soir, les défunts sont au 3 (T9) : l'office nommé existe, avec son [Rank] (lot L7).
+    const allSoulsOnMonday = expect.objectContaining({
+      ruleId: 'concurrence.eve-of-all-souls',
+      parameters: { file: 'Sancti/11-03sec' },
+    });
+    expect(endings).toEqual([[], [allSoulsOnMonday], [], [], []]);
     // Contrôle : quand l'office existe, l'étape est notée.
     const ending = vespersOf(parseCivilDate('2026-11-01')).explanation.steps;
     expect(ending).toContainEqual(

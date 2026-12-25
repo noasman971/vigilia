@@ -18,7 +18,6 @@ import {
   type EngineSettings,
   type MassPlan,
   type PlannedMass,
-  type TextSource,
 } from '@vigilia/liturgy-engine';
 import {
   describeCodeNumbers,
@@ -27,6 +26,7 @@ import {
   describeOffice,
   describeSettings,
   formatFrenchDate,
+  formatTextSource,
 } from './render-common.ts';
 import { renderDecisionBlocks, renderExplanation } from './render-explanation.ts';
 
@@ -101,15 +101,9 @@ function describePlannedMass(mass: PlannedMass, data: CalendarData, plan: MassPl
   return [...lines, ...describeOrdoKeys(mass, data, plan)];
 }
 
-/** Source d'un texte : « missa/Sancti/10-07 [Introitus] », avec sa condition s'il en a une. */
-function formatSource(source: TextSource): string {
-  const condition = source.variantCondition === '' ? '' : ` (${source.variantCondition})`;
-  return `${source.domain}/${source.file} [${source.section}]${condition}`;
-}
-
 /** Une section, ou une partie ajoutée : titre, sources, puis le texte (sauf `--structure`). */
 function renderSection(section: ComposedSection | ComposedPart, structure: boolean): string[] {
-  const sources = section.sources.length === 0 ? 'aucune' : section.sources.map(formatSource).join(' ; ');
+  const sources = section.sources.length === 0 ? 'aucune' : section.sources.map(formatTextSource).join(' ; ');
   const lines = ['', `[${section.section}]`, `Sources : ${sources}`];
   if (!structure) lines.push(section.text);
   return lines;

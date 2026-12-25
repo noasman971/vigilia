@@ -21,6 +21,7 @@ import {
   type CivilDate,
   type DayOfWeek,
 } from '../../dates/civil-date.ts';
+import type { MonthWeekReading } from '../../dates/month-week.ts';
 import type { CommuneReference } from '../../precedence/precedence.ts';
 import { computeDayNameForCondition, computeTempusId } from '../../text/text-conditions.ts';
 import type { HourOffice, LittleOffice, OfficeHour, OfficeSide } from '../office-types.ts';
@@ -62,8 +63,10 @@ export type OfficeTextDay = {
   readonly side: OfficeSide;
   /** Semaine de l'office (`$dayname[0]`). */
   readonly week: string;
-  /** Semaine du mois de l'office (`$monthday`), ou `null`. */
+  /** Semaine du mois de l'office (`$monthday`), ou `null`. Elle ne sert qu'aux conditions. */
   readonly monthWeek: string | null;
+  /** Semaines omises en octobre et en novembre : de là vient la semaine dont chaque fichier reçoit les sections. */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
   /** Fichier de l'office (`$winner`). */
   readonly file: FileId;
   /**
@@ -103,11 +106,12 @@ export function isEveningHour(hour: OfficeHour): boolean {
  * l'office des premières Vêpres. DO ajoute 1 au jour de l'année sans changer d'année ni de mois ; le
  * résultat est celui du lendemain, 31 décembre compris (l'Avent a fermé les semaines du mois).
  * @param date Jour civil.
+ * @param reading Lecture des semaines omises en octobre et en novembre ; absente : celle de DO.
  */
-export function computeNextDayMonthWeek(date: CivilDate): string | null {
+export function computeNextDayMonthWeek(date: CivilDate, reading?: MonthWeekReading): string | null {
   const dayOfYear = computeDayOfYear(date);
   if (dayOfYear === countDaysInYear(date.year)) return null;
-  return computeOfficeMonthWeek(convertDayOfYearToDate(date.year, dayOfYear + 1));
+  return computeOfficeMonthWeek(convertDayOfYearToDate(date.year, dayOfYear + 1), reading);
 }
 
 /**
@@ -154,6 +158,7 @@ export function describeOfficeTextDay(
     week,
     file,
     monthWeek: office.kind === 'day' ? office.monthWeek : computeOfficeMonthWeek(date),
+    monthWeekReading: office.kind === 'day' ? office.monthWeekReading : undefined,
     rule: office.ruleLines.office.text,
     commune: commune === null ? null : resolveCommuneFile(commune, isPaschaltide, texts),
     scriptureFile: office.kind === 'day' ? office.scriptureFile : null,

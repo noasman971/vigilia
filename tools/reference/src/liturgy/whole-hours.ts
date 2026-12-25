@@ -1,8 +1,8 @@
 /**
  * Heures entières du moteur face à l'oracle des heures (phase 5, lots L8 et L9) : ordre et étiquettes, lignes d'avant
- * l'affichage (clé `script`), puis tout ce que Divinum Officium (DO) affiche. L'office est celui que choisit le moteur :
- * rien n'est pris dans l'oracle. Il peut aussi venir de l'oracle (`hours-oracle-office.ts`) : seule la composition est
- * alors jugée, ce qui dit de quel côté chercher une différence.
+ * l'affichage (clé `script`), puis tout ce que Divinum Officium (DO) affiche. L'office et ses mémoires sont ceux que
+ * choisit le moteur : rien n'est pris dans l'oracle. L'office peut aussi venir de l'oracle (`hours-oracle-office.ts`) :
+ * seule la composition est alors jugée, ce qui dit de quel côté chercher une différence.
  *
  * Une partie que personne n'a encore écrite est « pas assemblée », comptée comme telle, jamais comme égale.
  */
@@ -27,8 +27,17 @@ import { createOracleHourContext, type OfficeBase } from './hours-oracle-office.
 import type { HoursOracle } from './hours-outputs.ts';
 import { formatHourSection } from './hours-script.ts';
 
-/** Heures dont chaque partie est écrite. Un lot qui finit une heure l'ajoute ici. */
-export const ASSEMBLED_HOURS: readonly OracleHourName[] = ['Completorium'];
+/** Heures dont chaque partie est écrite : les huit, depuis la réunion des lots L12 et L13. */
+export const ASSEMBLED_HOURS: readonly OracleHourName[] = [
+  'Matutinum',
+  'Laudes',
+  'Prima',
+  'Tertia',
+  'Sexta',
+  'Nona',
+  'Vespera',
+  'Completorium',
+];
 
 /** Ouvre une heure de l'oracle dans le moteur, un contexte neuf à chaque appel : son carnet sert à une composition. */
 export type HourOpener = (oracle: OracleHour) => HourContext;
@@ -134,11 +143,16 @@ const FAILED_STATUSES: readonly SectionStatus[] = ['different', 'not-assembled']
  * côtés est une différence : il ne prouverait rien.
  * @param oracle Heure de l'oracle.
  * @param open Contexte de l'heure (`createHourOpener`).
+ * @param providers Fournisseurs ; ceux du registre par défaut.
  */
-export function compareWholeHour(oracle: OracleHour, open: HourOpener): WholeHourComparison {
+export function compareWholeHour(
+  oracle: OracleHour,
+  open: HourOpener,
+  providers?: HourProviders,
+): WholeHourComparison {
   const { date, hour } = oracle;
-  const { labels, sections } = compareHourScript(oracle, open(oracle));
-  const text = compareHourText(oracle, open(oracle));
+  const { labels, sections } = compareHourScript(oracle, open(oracle), providers);
+  const text = compareHourText(oracle, open(oracle), providers);
   const list = (values: readonly string[]) => values.join(' | ');
   const differences: WholeHourDifference[] = sections
     .filter(({ status }) => FAILED_STATUSES.includes(status))
@@ -206,14 +220,16 @@ export function createWholeHoursComparison(
  * @param oracle Oracle des heures, déjà contrôlé.
  * @param range Plage de mois.
  * @param open Contexte d'une heure (`createHourOpener`).
+ * @param names Heures à comparer ; les autres sont passées.
  * @throws Error en français si un mois manque ou a changé.
  */
 export function runWholeHoursComparison(
   oracle: HoursOracle,
   range: MonthRange,
   open: HourOpener,
+  names: readonly OracleHourName[] = ASSEMBLED_HOURS,
 ): WholeHoursComparison {
-  const comparison = createWholeHoursComparison(open);
+  const comparison = createWholeHoursComparison(open, names);
   for (const month of listMonths(range)) {
     for (const hour of oracle.readMonth(month)) comparison.add(hour);
   }

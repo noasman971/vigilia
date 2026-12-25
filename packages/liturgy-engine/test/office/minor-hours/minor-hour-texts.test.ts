@@ -1,5 +1,6 @@
 // Hymne, capitule, répons bref et verset des petites heures (docs/office.md, 6.3 et 9), sans base.
 import { describe, expect, test } from 'vitest';
+import { listRecordedSteps } from '../../../src/explanation/explanation-step.ts';
 import { completeChapter, markHymnStanzas } from '../../../src/office/minor-hours/line-initials.ts';
 import type { PsalterHour } from '../../../src/office/minor-hours/minor-hour-context.ts';
 import {
@@ -134,6 +135,29 @@ describe('capitule', () => {
       return listRules(context);
     });
     expect(noted).toEqual([['minorhour.season-chapter'], ['minorhour.proper-chapter']]);
+  });
+});
+
+describe('l’explication dit d’où vient le texte', () => {
+  test.each([
+    ['office', TEST_OFFICE_FILE, 'de l’office'],
+    ['commun', 'Commune/C4a', 'du commun (Commune/C4a)'],
+    ['fête reprise', 'Sancti/12-25', 'de Sancti/12-25, que l’office de ce jour reprend'],
+  ])('%s', (_, file, source) => {
+    const headers = officeSections(file, {
+      // Tierce dit le capitule de Laudes.
+      'Capitulum Laudes': '!Fict 1:1\nFictum.',
+      'Versum Tertia': 'V. Fictus.\nR. Fictum.',
+    });
+    const commune = file === TEST_OFFICE_FILE ? null : { type: 'ex', file };
+    const context = createTestMinorHour({ headers, day: { commune } });
+    readMinorHourChapter(context, 'terce');
+    readMinorHourResponsory(context, 'terce');
+    const steps = listRecordedSteps(context.texts.reader.decisions.recorder);
+    expect(steps.map(({ ruleId, parameters }) => [ruleId, parameters])).toEqual([
+      ['minorhour.proper-chapter', { source }],
+      ['minorhour.proper-responsory', { source }],
+    ]);
   });
 });
 

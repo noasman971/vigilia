@@ -21,6 +21,7 @@ import type { RuleLines } from '../data/rule-lines.ts';
 import type { CivilDate, DayOfWeek } from '../dates/civil-date.ts';
 import type { LiturgicalSeason } from '../dates/liturgical-season.ts';
 import type { LiturgicalWeek } from '../dates/liturgical-week.ts';
+import type { MonthWeekReading } from '../dates/month-week.ts';
 import type { ExplanationStep } from '../explanation/explanation-step.ts';
 import type { CommuneReference } from '../precedence/precedence.ts';
 import type { WinnerOrigin } from '../precedence/winner.ts';
@@ -101,10 +102,11 @@ export type ConcurrentOffice = {
 
 /**
  * D'où vient une mémoire. `day` : office empêché du jour. `next-day` : office empêché du lendemain, aux
- * premières Vêpres. `concurrent` : l'autre office de la concurrence. `embedded` : texte écrit dans l'office
- * qui gagne (`[Commemoratio 2]` ; saint Paul le jour de saint Pierre).
+ * premières Vêpres. `concurrent` : l'autre office de la concurrence. `embedded` : texte écrit dans un office, celui
+ * qui gagne ou celui d'une mémoire (`[Commemoratio 2]` ; saint Paul le jour de saint Pierre). `vigil` : vigile d'un
+ * office empêché, à Laudes seulement (`vigilia_commemoratio`, `or` l. 833-889).
  */
-export type HourCommemorationOrigin = 'day' | 'next-day' | 'concurrent' | 'embedded';
+export type HourCommemorationOrigin = 'day' | 'next-day' | 'concurrent' | 'embedded' | 'vigil';
 
 /** Mémoire dite à Laudes ou à Vêpres, dans l'ordre. Son texte est composé avec l'oraison. */
 export type HourCommemoration = {
@@ -116,7 +118,10 @@ export type HourCommemoration = {
   readonly side: OfficeSide;
   /** Clé de tri de DO, en chaîne, ou `null`. */
   readonly key: string | null;
-  /** [Rule] de cet office : « Oratio Dominica » y change l'oraison de la mémoire (`or` l. 730). */
+  /**
+   * [Rule] de cet office (`embedded` : de l'office qui contient le texte). « Oratio Dominica » y change l'oraison de la
+   * mémoire (`or` l. 730).
+   */
   readonly ruleLines: RuleLines;
 };
 
@@ -164,6 +169,11 @@ export type HourOffice = HourOfficeBase & {
    * l'office : le samedi soir, celle du dimanche qui commence (CR n. 193, à vérifier).
    */
   readonly monthWeek: string | null;
+  /**
+   * Semaines omises en octobre et en novembre, telles que l'heure les lit (décision `monthWeeksOctoberNovember`) : ses
+   * textes s'ouvrent avec la même lecture. Absent : lecture de DO.
+   */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
   /** Temps du jour de l'office (`officeDate`). */
   readonly season: LiturgicalSeason;
   /** Couleur, ou `null` si aucune règle ne s'applique (aucun cas au calendrier de 1960). */
@@ -186,11 +196,8 @@ export type HourOffice = HourOfficeBase & {
   readonly commemorationTitle: string;
   /** Autre office de la concurrence, ou `null` : une autre heure, ou aucune concurrence. */
   readonly concurrent: ConcurrentOffice | null;
-  /**
-   * Mémoires, dans l'ordre ; vide hors de Laudes et de Vêpres. `null` : pas encore calculées à cette heure (Laudes
-   * et Vêpres, jusqu'au lot L7). Ce n'est pas « aucune mémoire ».
-   */
-  readonly commemorations: readonly HourCommemoration[] | null;
+  /** Mémoires dites, dans l'ordre ; vide hors de Laudes et de Vêpres. */
+  readonly commemorations: readonly HourCommemoration[];
   /** Fichier du temporal qui donne l'Écriture courante (`$scriptura`), ou `null`. */
   readonly scriptureFile: FileId | null;
 };
@@ -297,6 +304,12 @@ export type MatinsRule = {
    */
   readonly usesOccurringScripture: boolean;
   readonly lessonsFromCommune: readonly NocturnLessonsSource[];
+  /**
+   * « StJamesRule=Jas » : livres d'un apôtre, tels que la règle les écrit ; vide : aucun. À la fête de l'apôtre, l'Écriture
+   * du jour se lit si elle est d'un de ces livres. Un dimanche, DO saute le début du premier s'il est au fichier de la
+   * veille (`sm` l. 905-913, 1892-1942 ; `docs/office.md`, 5.5).
+   */
+  readonly apostleBooks: readonly string[];
   /**
    * « Special Lectio 3 » : leçon du mois, à la place de la leçon de ce numéro (samedi de la Vierge) ; `null` :
    * aucune. DO ne lit ce mot que dans la règle du commun (`HourRules.commune` ; `sm` l. 1078).
@@ -462,10 +475,11 @@ export type PsalmAssignment = {
   readonly psalmSources: readonly HourTextSource[];
 };
 
-/** Un nocturne de Matines : ses psaumes, puis son verset. */
+/** Un nocturne de Matines : ses psaumes, puis son verset (« V. … », « R. … »). */
 export type NocturnPsalmody = {
   readonly nocturn: 1 | 2 | 3;
   readonly assignments: readonly PsalmAssignment[];
+  readonly versicle: { readonly text: string; readonly sources: readonly HourTextSource[] } | HourAbsence;
 };
 
 /**
@@ -585,13 +599,14 @@ export type HourPart = {
    * premier.
    */
   readonly title: string | null;
-  /** Vide si la partie est omise, ou pas assemblée. */
+  /** Vide si la partie est omise, ou si aucun fournisseur ne la compose. */
   readonly blocks: readonly HourBlock[];
   /** Partie entière omise, ou `null` si elle est dite. */
   readonly omission: HourOmission | null;
   /**
-   * Faux : aucun fournisseur ne compose encore cette partie (lots L9 à L14). Ni un texte, ni une omission, ni une
-   * lacune de la base : l'app dit qu'elle manque. À ôter quand toute heure est assemblée.
+   * Faux : aucun fournisseur ne compose cette partie, ou un de ses morceaux (`HourScriptCall` : une leçon de Matines). Ni
+   * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout dans l'office du jour
+   * depuis la réunion des huit heures ; à ôter quand le Petit Office le sera aussi (L16).
    */
   readonly isAssembled: boolean;
 };

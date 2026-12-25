@@ -142,10 +142,11 @@ const buildFixedSection: SectionBuilder = (request) => {
 };
 
 /** `[Prelude <Heure>]` de l'office, sans étiquette ; rien s'il n'en a pas (l. 124-129). */
-const buildPrelude: SectionBuilder = ({ context: { texts, office } }) => {
+const buildPrelude: SectionBuilder = ({ context: { texts, office, reader } }) => {
   const section = `Prelude ${DIVINUM_OFFICIUM_HOURS[office.hour]}`;
   const found = readOfficeText(texts, texts.winner, section);
   if (found === null) return { sections: [] };
+  noteRuleOnce(reader.decisions.recorder, 'specialday.prelude');
   const part = markAssembled(createPart('prelude', [createScriptItem(found, office.file, section)]));
   return { sections: [{ title: 'Prelude', label: null, parts: [part] }] };
 };
@@ -244,18 +245,22 @@ function isChapterReplaced(replacement: ChapterReplacement, hour: HourContext['o
 }
 
 /**
- * Verset à la place du capitule et de ce qui le suit (l. 58-82) : `[Versum 2]` de l'office, sinon du commun. À Complies,
- * rien, pas même une étiquette : DO dit le verset plus loin.
+ * À la place du capitule et de ce qui le suit (l. 58-82) : `[Versum 2]` de l'office, sinon du commun. DO l'appelle
+ * « Versus » ; à Pâques et dans son octave, c'est une antienne (« Ant. »). À Complies, rien, pas même une étiquette : DO dit
+ * cette antienne après le cantique.
  */
 const replaceChapter: SectionBuilder = ({ context, template: { title } }) => {
   const { texts, office, reader } = context;
-  const isCompline = office.hour === 'compline';
-  const ruleId = isCompline ? 'hour.compline-without-chapter' : 'hour.versicle-instead-of-chapter';
-  noteRuleOnce(reader.decisions.recorder, ruleId);
+  const { recorder } = reader.decisions;
   const keys = listSectionPartKeys(title);
-  if (isCompline) return { sections: [{ title, label: null, parts: omitParts(keys, 'rule') }] };
+  if (office.hour === 'compline') {
+    noteRuleOnce(recorder, 'hour.compline-without-chapter');
+    return { sections: [{ title, label: null, parts: omitParts(keys, 'rule') }] };
+  }
   const found =
     readOfficeText(texts, texts.winner, 'Versum 2') ?? readOfficeText(texts, texts.commune, 'Versum 2');
+  const said = found?.text.startsWith('Ant.') === true ? 'une antienne' : 'un verset';
+  noteRuleOnce(recorder, 'hour.versicle-instead-of-chapter', { said });
   const versicle = createPart('versicle', [createScriptItem(found, office.file, 'Versum 2')]);
   const omitted = omitParts(
     keys.filter((key) => key !== 'versicle'),

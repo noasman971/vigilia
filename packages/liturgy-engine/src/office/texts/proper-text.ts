@@ -18,14 +18,37 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import { insertOfficeName } from './office-name.ts';
-import { readCommuneText, readOfficeText, type OfficeText, type OfficeTexts } from './office-texts.ts';
+import {
+  isCommonOfSaints,
+  readCommuneText,
+  readOfficeText,
+  type OfficeText,
+  type OfficeTexts,
+} from './office-texts.ts';
+
+/** Où un texte a été trouvé. */
+export type ProperPlace = {
+  readonly origin: 'proper' | 'common';
+  /** Office où la section a été trouvée : celui de l'heure, son commun, ou celui que ce commun cite. */
+  readonly file: FileId;
+};
 
 /** Texte trouvé dans le propre ou dans le commun. */
-export type ProperText = OfficeText & {
-  readonly origin: 'proper' | 'common';
-  /** Section lue, celle de repli comprise (`Nocturn 2 Versum` pour `Versum Tertia`). */
-  readonly section: string;
-};
+export type ProperText = OfficeText &
+  ProperPlace & {
+    /** Section lue, celle de repli comprise (`Nocturn 2 Versum` pour `Versum Tertia`). */
+    readonly section: string;
+  };
+
+/**
+ * D'où vient un texte, en mots, pour la phrase d'une règle (« Hymne : celle {source}. »). DO nomme « commun » tout office
+ * cité par le rang ou la [Rule] ; une fête reprise est nommée, jamais dite « commun » (`isCommonOfSaints`).
+ * @param place Où le texte a été trouvé.
+ */
+export function describeProperPlace({ origin, file }: ProperPlace): string {
+  if (origin === 'proper') return 'de l’office';
+  return isCommonOfSaints(file) ? `du commun (${file})` : `de ${file}, que l’office de ce jour reprend`;
+}
 
 /** Ce que cherche une partie. */
 export type ProperTextOptions = {
@@ -54,20 +77,25 @@ function findNextCommon(texts: OfficeTexts, file: FileId, options: ProperTextOpt
 }
 
 /** Texte d'un commun, le nom du saint mis. */
-function describeCommonText(texts: OfficeTexts, found: OfficeText, section: string): ProperText {
-  return { ...insertOfficeName(texts, found), origin: 'common', section };
+function describeCommonText(
+  texts: OfficeTexts,
+  found: OfficeText,
+  place: Pick<ProperText, 'section' | 'file'>,
+): ProperText {
+  return { ...insertOfficeName(texts, found), origin: 'common', ...place };
 }
 
 function findCommonText(texts: OfficeTexts, section: string, options: ProperTextOptions): ProperText | null {
   const substitute = COMMON_SUBSTITUTES[section];
   let office = texts.commune;
   for (let step = 0; step < MAX_COMMON_STEPS && office !== null; step++) {
+    const { file } = office;
     const found = step === 0 ? readCommuneText(texts, section) : readOfficeText(texts, office, section);
-    if (found !== null) return describeCommonText(texts, found, section);
-    const isCommon = /^C/i.test(office.file);
+    if (found !== null) return describeCommonText(texts, found, { section, file });
+    const isCommon = /^C/i.test(file);
     const replaced = isCommon && substitute !== undefined ? readOfficeText(texts, office, substitute) : null;
-    if (replaced !== null) return describeCommonText(texts, replaced, substitute!);
-    const next: FileId | null = isCommon ? null : findNextCommon(texts, office.file, options);
+    if (replaced !== null) return describeCommonText(texts, replaced, { section: substitute!, file });
+    const next: FileId | null = isCommon ? null : findNextCommon(texts, file, options);
     office = next === null ? null : { file: next, overlay: null };
   }
   return null;
@@ -86,7 +114,7 @@ export function findProperText(
   options: ProperTextOptions,
 ): ProperText | null {
   const proper = readOfficeText(texts, texts.winner, section);
-  if (proper !== null) return { ...proper, origin: 'proper', section };
+  if (proper !== null) return { ...proper, origin: 'proper', section, file: texts.winner.file };
   const type = texts.day.commune?.type ?? '';
   if (type === '' || !(/^ex/i.test(type) || options.followsVide)) return null;
   return findCommonText(texts, section, options);

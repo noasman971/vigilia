@@ -23,16 +23,28 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   activer une clé : `tools/reference/README.md`), L3 (mots de la [Rule], `office-rule.ts`), L4 (textes, `office/texts/`),
   L5 (psaumes et prières, `office/psalms/`, `office/prayers/`).
 - Réunis, relus et corrigés sur `feature/phase-5-heures` (25 décembre 2026) : L6 (office de chaque heure, `computeHourOffice`,
-  `src/concurrence/`), L8 (assemblage, `composeHour` ; une partie vient d'un fournisseur, `office/hour-provider.ts`) et L9
-  (petites heures et Complies, `office/minor-hours/`, `office/compline/`). De la date à l'heure : `computeHour`.
-  **Complies entières égales à DO**, 11 323 jours sur 11 323 en 2020-2050, l'office choisi par le moteur
-  (`npm run liturgie:heures`). 75 clés des heures actives, 0 écart. Aucune autre heure n'est entière.
-- L18, écran d'une heure (`feature/phase-5-piste-ecran`, 25 décembre 2026), pas relu, pas essayé à l'écran : l'onglet Office ouvre
-  Complies. Ouvrir une heure de plus : `AVAILABLE_HOURS` (`apps/mobile/src/screens/office/hours.ts`). Passage de minuit :
-  `docs/parcours-utilisateur.md`, « Office » ; signes affichés : `docs/office.md`, 4.6.
-- Ensuite : L7 (mémoires du soir, semaine, couleur), L10 à L14 (les autres parties ; qui fournit quoi : `office/hour-parts.ts`).
+  `src/concurrence/`), L8 (assemblage, `composeHour` ; une partie vient d'un fournisseur, `office/hour-provider.ts`), L9
+  (petites heures et Complies, `office/minor-hours/`, `office/compline/`), L10 (Laudes et Vêpres,
+  `office/lauds-vespers/`) et L14 (Prime, martyrologe, `office/prime/`). De la date à l'heure : `computeHour`.
+- L7 et L11 faits, relus, corrigés, réunis aux précédents sur `feature/phase-5-reunion-sept-heures` (même jour) : L7 (mémoires,
+  semaine, couleur, treize décisions de la concurrence ; registre à 85 entrées), L11 (oraison, mémoires dites, conclusions,
+  litanies, `office/orations/`).
+- L12, L13 (Matines, `office/matins/`) et L17 (commande `hour`, mesure des heures) réunis aux précédents sur
+  `feature/phase-5-huit-heures` (même jour). **Les huit heures entières, égales à DO** : 90 584 sur 90 584 en 2020-2050,
+  politique de fidélité, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; sous les réglages
+  courants, 25 heures ont un autre texte, chacune par une décision du registre. 156 clés actives, 0 écart. Vingt décisions
+  des heures, toutes mesurées.
+- L15 (jours à part) fait sur la même branche (même jour), **à relire** : `docs/office.md`, section 10, refaite ; un exemple par
+  genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; aucun texte changé, des phrases de
+  l'explication corrigées ; comparé à DO hors de 2020-2050 aussi (section 10.3).
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu et corrigé, essayé sur l'émulateur Android
+  seulement : l'onglet Office ouvre Complies. Ouvrir une heure de plus : `AVAILABLE_HOURS`
+  (`apps/mobile/src/screens/office/hours.ts`). Passage de minuit : `docs/parcours-utilisateur.md`, « Office » ; signes
+  affichés : `docs/office.md`, 4.6.
+- Ensuite : L16 (Petit Office), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
-- Attend le propriétaire : ADR 0010, section 10 (points 17 à 22 : rubriques relevées par L2 à L5, sans entrée au registre).
+- Attend le propriétaire : ADR 0010, section 10 (points 17 à 32 : rubriques relevées par L2 à L6 et L11 à L15 ; seuls 19 et 23 ont leur
+  entrée au registre).
 - Notes d'étude : `.cache/phase-5/understand/` ; rapports : `.cache/phase-5/bilans/` (hors Git ; copie à tenir dans `vigilia-reprise`).
 
 **Phase 4, première partie mergée** (24 décembre 2026 ; PR `noasman971/vigilia#19` pour Expo, `#20` pour la phase) : temps liturgique d'un jour
@@ -324,11 +336,11 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 
 | Paquet | Rôle | État |
 |---|---|---|
-| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; parties ajoutées avant et après la messe (`src/mass/added-parts.ts`) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) ; office divin (`src/office/`, phase 5) : [Rule] (L3), textes (L4), psaumes et prières (L5), assemblage d'une heure (L8), petites heures et Complies (L9) ; seules Complies sont entières |
+| `@vigilia/liturgy-engine` | Moteur, TypeScript pur, zéro I/O, sans types Node | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) ; renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`, lot P03) ; échappement « ~ » appliqué par le constructeur (`src/text/escapes.ts`, lot P04) ; dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`, lot P07) ; registre des décisions de rubriques, politiques, point de décision `applyDecision`, explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`, lot P08) ; en-têtes d'un fichier (`[Rank]`, `[Rule]`, domaine lu, `src/data/`), transferts par règles, temporal, sanctoral, `officestring` : candidats du calendrier d'un jour (`src/calendar/`, lot P09) ; occurrence, préséance, classe, n. 91, inversions latentes (`src/precedence/`, `computeDayInDomain`, `computeLiturgicalDay`, lot P10) ; commémoraisons de Laudes et de la messe (`src/commemorations/`, `computeLaudesCommemorations`, `computeMassCommemorations`, lot P11) ; plan de la messe (`src/mass/`, `planMass`, lot P12) ; composition des propres (`composeMass`) et lecture des textes du jour (`src/text/`, lot P13) ; parties ajoutées avant et après la messe (`src/mass/added-parts.ts`) ; couleur de l'office et de chaque messe, avec ses parties (`src/color/`, lot P14) ; office divin (`src/office/`, phase 5) : [Rule] (L3), textes (L4), psaumes et prières (L5), office et mémoires de chaque heure (`src/concurrence/`, L6 et L7), assemblage d'une heure (L8), petites heures et Complies (L9), Laudes et Vêpres (L10), oraison et mémoires dites (L11), Matines (L12, L13), Prime (L14) ; les huit heures entières |
 | `@vigilia/content-schema` | Statuts, fiches (zod), manifeste des actifs, schéma SQL version 2 (`temporal_substitutions`, P06), contrat du moteur (`engine-data.ts`, types) | Fait |
 | `@vigilia/content-builder` | Copie de Divinum Officium, construction des bases, tri, contrôle de langue, droits, comparaison de deux bases (Node) | Fait |
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05 ; transaction de lecture jusqu'à la fermeture, lot P17) ; `ContentReader` (app) sans implémentation |
-| `@vigilia/liturgy-cli` | Commandes `day` et `mass` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
+| `@vigilia/liturgy-cli` | Commandes `day`, `mass` et `hour` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `hour` (phase 5, lot L17) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation ; depuis le 23 décembre 2026 : `missa.propers.Prelude`, `missa.propers.PostMissam`, `rank` et `title` de l'office et de la messe, 39 clés, toutes bloquantes). Mesure de performance (`liturgie:mesurer`, P17) |
 | `@vigilia/text-markup` | D'un texte de la base aux blocs à afficher (rubrique, verset, croix, titre), sans perdre un caractère ; pur, sans dépendance | Fait pour la messe (phase 3) et pour l'office (`showOfficeSigns`, phase 5) |
 | `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Office, chapelet, français : phases 5, 6, 7 |
@@ -359,11 +371,13 @@ npm run liturgie:comparer -- --check     # Vigilia face à l'oracle, deux passes
 npm run liturgie:comparer -- --update-expected-counts   # réécrit tools/reference/liturgy-expected-counts.json ; relire le diff
 npm run liturgie:comparer -- --decision <id>=<option>   # impact d'une option (.cache/reference/liturgy/impact/) ; relancer --check après
 npm run liturgie:oracle -- --hours       # les huit heures de chaque jour, avec le Perl de DO (année courante par défaut ; reprise par mois)
-npm run liturgie:comparer -- --hours     # heures de Vigilia face à l'oracle, clés actives seulement (75 sur 167) ; --check, --from, --to
-npm run liturgie:heures                  # heures entières (Complies) face à l'oracle ; --office oracle : juge la composition seule
+npm run liturgie:comparer -- --hours     # heures de Vigilia face à l'oracle, clés actives seulement (156 sur 167) ; --check, --from, --to
+npm run liturgie:heures                  # heures entières (Laudes à Complies) face à l'oracle ; --office oracle : juge la composition seule
 npm run liturgie:mesurer                 # durée d'un jour, Node et --jitless (2 min, poste au repos) ; --from, --to ; jamais d'échec sur un temps
+npm run liturgie:mesurer -- --hours --from 2026 --to 2026   # les huit heures de chaque jour ; dit la charge du poste et les jours où chaque heure est entière
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
+npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'office (matins … compline), et ce qui lui manque ; mêmes options, --priest
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
@@ -688,6 +702,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   L'écarter (le déplacer hors du dossier) et relancer ; Expo le refait.
 - **Oracle des heures périmé** : changer `tools/reference/perl/hours-oracle.pl` change sa clé. `liturgie:comparer -- --hours`
   le refuse (code 2) jusqu'à `npm run liturgie:oracle -- --hours`.
+- **Clé des heures activée** : elle périme les lignes `hours.…` du registre et du dossier. `npm test` ne le voit pas ;
+  `npm run test:oracle` (`hour-decision-impact.test.ts`) échoue et donne les nombres.
 - **Mot nouveau dans une [Rule]** : l'ajouter à `RULE_WORDS` avec sa raison et la ligne de Perl. Une ligne nouvelle des tableaux
   11.1 à 11.4 de `docs/office.md` demande un exemple dans `office-rules.test.ts`.
 - **Fichier porté de DO** : si son avis renvoie à `THIRD_PARTY_LICENSES.md`, il lui faut sa ligne là-bas, chemin et nom, sinon
@@ -706,7 +722,16 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   `minor-hour-rule-citations.test.ts` (`test:oracle`) relit celles des petites heures et de Complies dans la copie ; faire de
   même pour un autre catalogue.
 - **Point de décision de l'office** : l'écrire dans `DECISION_POINTS_NOT_MEASURED` (`decision-points-pending.ts`), avec son test
-  sans base ; ne pas élargir les méta-tests. Il passe dans `DECISION_POINTS_OUTSIDE_PHASE_2` avec son impact mesuré.
+  sans base ; ne pas élargir les méta-tests. Il passe dans `DECISION_POINTS_OF_THE_HOURS` avec son impact mesuré, et ses exemples
+  dans `hour-decision-days.test.ts` (liturgy-cli), qui compose les heures de chaque jour pour garder ses nombres.
+- **Règle ajoutée ou ligne de DO changée au catalogue de Laudes et Vêpres** : compléter `EXPECTED` de
+  `lauds-vespers-rule-citations.test.ts`, et le nombre de règles de `docs/fidelite.md`.
+- **`liturgie:comparer -- --hours`** lit deux oracles : celui des heures (`--hours-oracle`) et celui du calendrier (`--oracle`),
+  pour le contrôle de Laudes. Dans une copie de travail sans oracle, donner les deux chemins, sinon code 2.
+- **Ce que la comparaison des heures ne voit pas** : `normalizeHourText` réduit les lignes vides, et aucune clé ne voit
+  `parentheses` : 0 écart ne prouve rien là. Un texte de l'office passe par `createScriptText`, qui dit ses parenthèses.
+- **`applyDecision`** : écrire l'identifiant en toutes lettres dans l'appel. `decision-register-files.test.ts` lit le texte des
+  sources, sans les exécuter : une constante lui cache le point de décision.
 - **`settleAlleluias`** (office) s'applique en dernier, après la marque « ‡ », et reconnaît une antienne à son « Ant. » : ne pas
   l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
@@ -747,7 +772,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   classent : les 25 autres restent hors de `classifications.json`. Correction : PR à part (elle ajoute
   des lignes à la base).
 - Renvois gardés (351 textes, 473 lignes) : résolus pour la messe par le moteur (lot P13, `src/text/`) et pour
-  l'office (lot L4 de la phase 5, `src/office/texts/` ; seules Complies sont composées en entier) ; cas (variante,
+  l'office (lot L4 de la phase 5, `src/office/texts/` ; les huit heures entières) ; cas (variante,
   conditions, commun pascal, repli messe ↔ office, renvoi relatif après une condition, renvoi de
   domaine résolu dans le domaine du lecteur : 24 textes depuis P04, dont 4 en-têtes `[Rule]` ou
   `[Name]` de propres locaux ; héritage de domaine, « @Parent:Section » : 138 textes depuis la

@@ -113,7 +113,12 @@ Porté pour l'office (phase 5, lot L6 ; règles dans `docs/office.md`, section 3
 (`src/concurrence/`). `computeHourOffice(date, hour, data, settings)` rend un `HourOffice` : de Matines à None, l'office
 du jour ; à Vêpres et à Complies, le lendemain vu de la veille, le jour à ses secondes Vêpres, puis la concurrence,
 branche par branche, dans l'ordre de DO. Le calendrier et l'occurrence reçoivent un `OfficeMoment` facultatif ; absent,
-c'est Laudes ou la messe. Mémoires de Laudes et de Vêpres : `null` jusqu'au lot L7.
+c'est Laudes ou la messe.
+
+Le lot L7 y ajoute les **mémoires dites** de Laudes et de Vêpres (`HourOffice.commemorations`, filtres du soir compris :
+`memory-filters.ts`, `src/commemorations/vespers-commemorations.ts`), la semaine du mois et ses questions, l'Écriture de
+Matines, et treize points de décision (`concurrence-decisions.ts`, `month-week-decisions.ts`,
+`src/office/prayers/holy-week-alleluia.ts`). Règles et liste : `docs/office.md`, section 3.6.
 
 Porté pour l'office (phase 5, lot L5 ; règles dans `docs/office.md`, sections 4.3 à 4.5) : les **psaumes** et les
 **prières appelées** :
@@ -150,10 +155,36 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
+Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres** ;
+l'oraison et les mémoires sont au lot L11, plus bas. `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
+capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat* (`selectGospelCanticle`, décision
+`fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
+`HourContext`.
+
+Porté pour l'office (phase 5, lot L14 ; règles dans `docs/office.md`, section 9) : ce que **Prime** a en propre
+(`src/office/prime/`, contexte `PrimeContext`) : capitule, répons bref et son verset, leçon brève (`prime-texts.ts`),
+martyrologe du lendemain (`martyrology.ts`) et sa lune (`moon.ts`). L'oraison du triduum vient du lot L11.
+
+Porté pour l'office (phase 5, lot L11 ; règles dans `docs/office.md`, section 8) : l'**oraison** de toute heure, le texte des
+**mémoires** de Laudes et de Vêpres, leur conclusion unique et les **litanies**, dans `src/office/orations/`. La liste des
+mémoires est lue dans `HourOffice.commemorations` ; ce dossier n'en choisit aucune. Un texte que la base n'a pas est une
+absence. Tests sans base : `test/office/orations/`, par la table des fournisseurs.
+
+Porté pour l'office (phase 5, lot L12 ; règles dans `docs/office.md`, sections 5.1 à 5.4) : la **partie chantée des
+Matines** (`src/office/matins/`). `computeMatinsPlan` rend le type de l'office, l'invitatoire, l'hymne et les nocturnes :
+psaumes sous leurs antiennes, verset (décision `singleNocturnSundayVersicle`), absolution, bénédictions, rang des leçons.
+
+Porté pour l'office (phase 5, lot L13 ; règles dans `docs/office.md`, sections 5.5 et 5.6) : les **leçons de Matines**, même
+dossier. `computeMatinsLesson` rend une leçon, puis son répons ou le *Te Deum* ; `buildLessonCall` en fait les paragraphes de
+l'heure. Un « livre » (`lesson-book.ts`) dit d'où se lit chaque section, et l'explication nomme celui de la leçon lue ;
+`first-nocturn.ts` choisit l'Écriture que la [Rule] demande (décisions `january12Scripture`,
+`saintJamesEpistleBeginning`), `lesson-source.ts` la source de chaque leçon, `lesson-text.ts` son texte (décision
+`conversionOfSaintPaulLesson`), `lesson-responsory.ts` le répons, `te-deum.ts` le *Te Deum*. L'oraison vient du lot L11.
+
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
-`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Complies sont entières ; les autres heures
-montrent ce qui leur manque (`isAssembled`). L'app ne s'en sert pas encore.
+`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Les huit heures de l'office du jour sont
+entières, égales à Divinum Officium de 2020 à 2050 (`npm run liturgie:heures`). L'app ne s'en sert pas encore.
 
 Code de Vigilia, rien de porté :
 
@@ -165,7 +196,7 @@ Code de Vigilia, rien de porté :
 
 - le **registre des décisions de rubriques**, les **politiques**, le **point de décision** et
   l'**explication** (lot P08, ADR 0008, sections 3.5, 3.6 et 7) :
-  - `src/rubric-decisions/decision-register.ts` transcrit les 82 entrées de
+  - `src/rubric-decisions/decision-register.ts` transcrit les 85 entrées de
     `docs/decisions-rubriques.md`, qui seul fait foi ; un méta-test de `tools/reference` vérifie que
     les deux disent la même chose, champ par champ ;
   - `src/settings.ts` : politiques `current` (par défaut), `divinum-officium`, `written-rubrics`, et
@@ -251,12 +282,12 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `computeLiturgicalWeek(date, domain)`, `LiturgicalWeek` | Nom de la semaine (`getweek`) : `Adv1`, `Nat02`, `Epi3`, `Quadp2`, `Quad6`, `Pasc0`, `Pent19`, `Pent24` ; à la messe, `PentEpi4` pour un dimanche après l'Épiphanie reporté. |
 | `computeWeekNameAfterOccurrence(date, domain)` | Nom du jour après `occurrence` : `Nat<jour>` sans zéro en janvier avant le 14 (hors `Epi…`). |
 | `describeWeekDay(week, dayOfWeek)`, `computeTemporalKey(date, domain)` | Clé du temporal : `Pent17-3`, `Nat2`, `PentEpi4-0`. |
-| `computeMonthWeek(date, reading)`, `MonthWeekReading` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. `reading` : option de la décision `monthWeeksOctoberNovember` (semaines omises en octobre et en novembre) : `do` ou `last-weeks-omitted` ; `do` jusqu'au point de décision (phase 5). |
+| `computeMonthWeek(date, reading)`, `MonthWeekReading` | Semaine du mois d'août à novembre (`monthday`, 1960) : `093-3` (mercredi des Quatre-Temps de septembre), ou `null`. `reading` : option de la décision `monthWeeksOctoberNovember` (semaines omises en octobre et en novembre) : `do` ou `last-weeks-omitted`. Les heures de l'office la lisent au point de décision (lot L7 ; lecture `provisional`, à valider par le propriétaire) ; le calendrier et la messe gardent `do`. |
 | `computeSanctoralKey(date)`, `LEAP_DAY_SANCTORAL_KEY` | Clé `MM-JJ` du sanctoral (`get_sday`) : en année bissextile, le 24 février est `02-29`, les 25 à 29 février sont `02-24` à `02-28`. |
-| `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (82 entrées, ordre du registre) ; identifiants. |
+| `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (85 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré (`lowMassIncensation`) ; vrai si le point est écrit et vu par la comparaison. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (pour l'office : `aprilRogationLitanies`, `easterOctaveNuncDimittis`). |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `DECISION_POINTS_OF_THE_HOURS`, `hasDecisionPoint(id)`, `isDecisionOfTheHours(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré : l'ordinaire (`lowMassIncensation`) et les heures de l'office (vingt : treize du lot L7, sept que consultent les textes d'une heure) ; vrai si le point est écrit et mesuré ; vrai si seules les heures la consultent. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (aucune au 25 décembre 2026). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |
@@ -265,6 +296,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `createExplanationRecorder()`, `recordStep(recorder, ruleId, parameters?, decision?)`, `listRecordedSteps(recorder)`, `listAppliedDecisions(recorder)`, `findLastAppliedDecision(recorder, id)` | Carnet d'un calcul, **opaque** : son contenu est dans une table interne du module. Un littéral n'est pas un carnet (refusé à la compilation : marque non exportée) ; une copie (`{ ...carnet }`) ou un objet converti (`as`) compilent, mais chaque fonction les refuse à l'exécution (« Carnet inconnu »). Les listes se lisent par copie, étapes et traces sont gelées. `recordStep` note une étape (la règle doit déclarer la décision dans `decisionIds`, et la décision doit être la trace notée par `applyDecision` dans ce calcul) ; `listAppliedDecisions` rend les traces que lit la comparaison ; `findLastAppliedDecision` rend la dernière application d'une décision. Les fonctions qui notent une trace, comptent les entrées ou contrôlent une étape (`recordAppliedDecision`, `countRecordedEntries`, `describeStepDecisionProblem`) restent internes, et le champ `exports` du paquet n'expose pas leur fichier : une trace ne vient que d'`applyDecision`. |
 | `HourOffice`, `LittleOffice`, `OfficeRule`, `HourRuleSet`, `HourRules`, `HourContext`, `PsalmAssignment`, `ComposedHour`, `OFFICE_HOURS`… | Office divin (phase 5, lot L1) : **types** (`src/office/office-types.ts` ; `HourOffice` est rempli par `computeHourOffice`, lot L6 ; ADR 0010, section 3). Les règles de l'office auront leurs fichiers dans le catalogue (`src/explanation/rule-catalogue-office-*.ts` ; premier rempli : `-psalmody.ts`, lot L5). Règles et références : `docs/office.md`. |
 | `computeHour(date, hour, input)`, `openHourContext(office, input)`, `HourInput` | Une heure de bout en bout : de la date à `ComposedHour` ; contexte neuf d'un office calculé, pour `composeHour` ou `buildHourScript`. `input` : `data`, `texts`, `settings`, `isPriest` (faux par défaut). |
+| `selectMajorHourPsalmody`, `buildMajorPsalmodyScript`, `readMajorHourChapter`, `readMajorHourHymn`, `readMajorHourVersicle`, `selectGospelCanticle`, `hasFerialPreces`, `readFerialPreces`, `MajorHour`, `MajorHourContext` | Parties de Laudes et de Vêpres (lot L10), chacune lisible seule, avec un `HourContext`. |
 | `computeHourOffice(date, hour, data, settings)`, `viewOffice`, `computeNextDay`, `resolveCommuneFile`, `ConcurrenceRuleId`, `OfficeMoment`, `CommemoratedOffice` | Office d'une heure (lot L6) : l'office dit, son côté, ses règles ; un jour vu à une heure ; lendemain ; fichier du commun, forme pascale comprise. |
 | `RULE_CATALOGUE`, `RULE_IDS`, `RuleId`, `getRuleCatalogueEntry(ruleId)`, `isRuleId(value)` | Catalogue des règles : modèle de phrase, citations, lignes de DO, `isDoOnly`, décisions consultées. Une règle qui n'est pas propre à DO cite le Code (CR), sauf les exceptions listées par le test avec leur raison (`precedence.epiphany-week-commune` : VAR n. 23 seul ; `calendar.leap-year-sanctoral-key` : CAL et TAB seuls ; `concurrence.all-souls-on-saturday` : VAR n. 58 seul ; `mass.ordinary-prayer-for-peace` : OM, rubrique de l'Ordo). Les paramètres d'un modèle (« {key} ») sont ceux de l'étape notée ; un test avec base de `liturgy-cli` vérifie, sur 2020-2050, que chaque étape les fournit. |
 | `makeCalendarHeadersKey`, `findFileHeaders`, `findHeaderReadingDomain`, `selectVariant`, `readHeaderSection`, `readRankLine`, `createHeaderConditionContext` | En-têtes d'un fichier (lot P09) : clé de `CalendarData.headers`, domaine lu (`setupstring_layers`), variante gardée, section un jour donné, ligne de [Rank] avec le titre de [Officium], contexte des conditions sans l'occurrence. |

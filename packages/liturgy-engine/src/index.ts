@@ -7,8 +7,9 @@
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
  * P13. Temps liturgique (phase 4). Office divin (phase 5) : types (lot L1), [Rule] (L3), textes (L4),
- * psaumes et prières (L5), assemblage d'une heure (L8), petites heures et Complies (L9). Seules Complies se
- * composent en entier ; quel office se dit à chaque heure n'est pas encore calculé (L6, L7).
+ * psaumes et prières (L5), office et mémoires de chaque heure (L6, L7), assemblage d'une heure (L8), petites
+ * heures et Complies (L9), Laudes et Vêpres (L10), oraison et mémoires dites (L11), Prime (L14). Sept heures se
+ * composent en entier ; Matines, pas encore.
  */
 export {
   BLANK_LINE_PATTERN,
@@ -92,9 +93,11 @@ export type {
   RubricDecisionStatus,
 } from './rubric-decisions/decision-types.ts';
 export {
+  DECISION_POINTS_OF_THE_HOURS,
   DECISION_POINTS_OUTSIDE_PHASE_2,
   DECISION_POINTS_PENDING,
   hasDecisionPoint,
+  isDecisionOfTheHours,
 } from './rubric-decisions/decision-points-pending.ts';
 export {
   describeCurrentOption,
@@ -331,12 +334,12 @@ export type {
   PsalmVerseReference,
   RuleOmission,
 } from './office/office-types.ts';
-// Office d'une heure (lot L6) : lendemain, office vu à une heure, concurrence.
+// Office d'une heure (lots L6 et L7) : lendemain, office vu à une heure, concurrence, mémoires, semaine du mois.
 export { computeNextDay } from './calendar/next-day-week.ts';
 export { computeHourOffice } from './concurrence/hour-office.ts';
 export { viewOffice } from './concurrence/office-view.ts';
 export type { OfficeView } from './concurrence/office-view.ts';
-export type { ConcurrenceRuleId } from './concurrence/concurrence.ts';
+export type { ConcurrenceRuleId } from './concurrence/comparison.ts';
 // [Rule] d'un office, en lecture fermée (lot L3).
 export { findRuleWord, omitsSection, readOfficeRule, RULE_WORDS } from './office/office-rule.ts';
 export type { RuleWord, RuleWordUse } from './office/office-rule.ts';
@@ -398,6 +401,7 @@ export type {
   HourProgress,
   HourProviders,
   HourScriptBlock,
+  HourScriptCall,
   HourScriptItem,
   HourScriptPart,
   HourScriptText,
@@ -408,6 +412,26 @@ export type {
   ProvidedSectionTitle,
 } from './office/hour-provider.ts';
 export { HOUR_PROVIDERS, mergeHourProviders } from './office/hour-parts.ts';
+export { isLitanySaid } from './office/litany-days.ts';
+// Matines (lots L12 et L13) : plan (invitatoire, hymne, nocturnes, bénédictions), puis chaque leçon et son répons.
+export type { MatinsContext } from './office/matins/matins-context.ts';
+export { computeMatinsPlan, selectMatinsNocturns } from './office/matins/matins-plan.ts';
+export type { MatinsNocturn, MatinsNocturns, MatinsPlan } from './office/matins/matins-plan.ts';
+export { buildNocturnPsalmody } from './office/matins/providers.ts';
+export { computeMatinsLesson } from './office/matins/lessons.ts';
+export type { MatinsLesson } from './office/matins/lessons.ts';
+export { getLastLesson } from './office/matins/te-deum.ts';
+// Laudes et Vêpres (lot L10) : textes de chaque partie, sauf l'oraison et les mémoires (lot L11).
+export type { MajorHour, MajorHourContext } from './office/lauds-vespers/major-hour-context.ts';
+export { selectMajorHourPsalmody } from './office/lauds-vespers/major-hour-psalmody.ts';
+export { buildMajorPsalmodyScript } from './office/lauds-vespers/psalmody-script.ts';
+export { selectGospelCanticle } from './office/lauds-vespers/gospel-canticle.ts';
+export { hasFerialPreces, readFerialPreces } from './office/lauds-vespers/ferial-preces.ts';
+export {
+  readMajorHourChapter,
+  readMajorHourHymn,
+  readMajorHourVersicle,
+} from './office/lauds-vespers/major-hour-texts.ts';
 // Petites heures et Complies (lot L9) : textes de chaque partie.
 export type { MinorHourContext, PsalterHour } from './office/minor-hours/minor-hour-context.ts';
 export { selectMinorHourPsalmody } from './office/minor-hours/minor-hour-psalmody.ts';

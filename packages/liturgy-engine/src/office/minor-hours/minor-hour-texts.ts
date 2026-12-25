@@ -17,7 +17,7 @@ import { OFFICE_PRAYERS_FILE } from '../prayers/prayer-texts.ts';
 import { finishShortResponsory } from '../prayers/seasonal-alleluia.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import { describeProperPlace, findProperText, type ProperPlace } from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import { completeChapter, markHymnStanzas } from './line-initials.ts';
 import {
@@ -68,7 +68,8 @@ const nameSeasonText = ({ texts }: MinorHourContext, hour: MinorHour): string =>
 export function readMinorHourChapter(context: MinorHourContext, hour: MinorHour): OfficeText | HourAbsence {
   const name = hour === 'terce' ? 'Laudes' : DIVINUM_OFFICIUM_HOURS[hour];
   const own = findProperText(context.texts, `Capitulum ${name}`, { followsVide: true });
-  noteMinorHourRule(context, own === null ? 'minorhour.season-chapter' : 'minorhour.proper-chapter');
+  if (own === null) noteMinorHourRule(context, 'minorhour.season-chapter');
+  else noteMinorHourRule(context, 'minorhour.proper-chapter', { source: describeProperPlace(own) });
   const chapter = own ?? readMinorHourSection(context, nameSeasonText(context, hour));
   return 'kind' in chapter ? chapter : { ...chapter, text: completeChapter(chapter.text) };
 }
@@ -125,14 +126,18 @@ export function finishResponsory(
   };
 }
 
-/** Répons bref et verset du propre ou du commun, ou `null`. */
-function findOwnResponsory({ texts }: MinorHourContext, hour: MinorHour): ResponsoryAndVersicle | null {
+/** Répons bref et verset du propre ou du commun, et d'où vient le verset ; ou `null`. */
+function findOwnResponsory(
+  { texts }: MinorHourContext,
+  hour: MinorHour,
+): (ResponsoryAndVersicle & { readonly place: ProperPlace }) | null {
   const name = DIVINUM_OFFICIUM_HOURS[hour];
   const responsory = findProperText(texts, `Responsory Breve ${name}`, { followsVide: true });
   const versicle = findProperText(texts, `Versum ${name}`, { followsVide: true });
-  if (versicle !== null) return { responsory, versicle };
+  if (versicle !== null) return { responsory, versicle, place: versicle };
   if (responsory === null) return null;
-  return { responsory, versicle: { kind: 'absence', file: texts.winner.file, section: `Versum ${name}` } };
+  const absence: HourAbsence = { kind: 'absence', file: texts.winner.file, section: `Versum ${name}` };
+  return { responsory, versicle: absence, place: responsory };
 }
 
 /** Répons bref et verset du temps. */
@@ -151,6 +156,7 @@ function readSeasonResponsory(context: MinorHourContext, hour: MinorHour): Respo
  */
 export function readMinorHourResponsory(context: MinorHourContext, hour: MinorHour): ResponsoryAndVersicle {
   const own = findOwnResponsory(context, hour);
-  noteMinorHourRule(context, own === null ? 'minorhour.season-responsory' : 'minorhour.proper-responsory');
+  if (own === null) noteMinorHourRule(context, 'minorhour.season-responsory');
+  else noteMinorHourRule(context, 'minorhour.proper-responsory', { source: describeProperPlace(own.place) });
   return finishResponsory(context, own ?? readSeasonResponsory(context, hour));
 }

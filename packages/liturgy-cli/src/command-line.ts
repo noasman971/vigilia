@@ -1,20 +1,29 @@
 /**
- * Ligne de commande (ADR 0008, section 9) : `day` et `mass`, sans rien écrire ni lire elle-même.
+ * Ligne de commande (ADR 0008, section 9) : `day`, `mass` et `hour` (ADR 0010, lot L17), sans rien écrire ni lire elle-même.
  * `runCommandLine` reste pure : l'ouverture de la base lui est donnée (`CommandEnvironment`) ; dans
  * Node, `open-engine.ts` la fournit (`cli.ts`).
  */
 import { ContentDatabaseError, type CalendarData, type TextLookup } from '@vigilia/content-reader';
 import {
   composeMass,
+  computeHour,
   computeLiturgicalDay,
   formatCivilDate,
+  OFFICE_HOURS,
   planMass,
   RUBRIC_POLICY_IDS,
   type MassPlan,
 } from '@vigilia/liturgy-engine';
-import { describeMassJson, formatJson } from './json-output.ts';
-import { parseCommandLine, type DayCommand, type MassCommand } from './parse-arguments.ts';
+import { describeHourJson, describeMassJson, formatJson } from './json-output.ts';
+import {
+  parseCommandLine,
+  type DayCommand,
+  type EngineCommand,
+  type HourCommand,
+  type MassCommand,
+} from './parse-arguments.ts';
 import { renderDay } from './render-day.ts';
+import { renderHour } from './render-hour.ts';
 import { renderMass } from './render-mass.ts';
 
 /** Nom de la commande, tel que la spécification l'écrit : « liturgy-cli day 2026-10-07 ». */
@@ -70,9 +79,12 @@ export function renderHelp(): string {
     'Commandes :',
     '  day <AAAA-MM-JJ>          office du jour : temps liturgique, temporal, fête, classe, couleur, mémoires de Laudes',
     '  mass <AAAA-MM-JJ>         messe du jour : clés de l’Ordo et propres, textes de la base',
+    '  hour <AAAA-MM-JJ> <heure> heure de l’office : office choisi, puis chaque partie, ses sources et ses textes',
+    `                            heures : ${OFFICE_HOURS.join(', ')}`,
+    '                            ce que le moteur ne compose pas encore est dit en tête et à sa place',
     '  help                      affiche cette aide',
     '',
-    'Options de day et de mass :',
+    'Options de day, de mass et de hour :',
     '  --explain                 étapes du calcul, règles citées, lignes de Divinum Officium',
     '  --json                    sortie JSON (dates en AAAA-MM-JJ)',
     `  --policy <politique>      ${RUBRIC_POLICY_IDS.join(', ')} (par défaut : current)`,
@@ -82,6 +94,10 @@ export function renderHelp(): string {
     'Options de mass :',
     '  --mass-number <n>         messe n du jour (par défaut : celle que montre le plan, toutes si au choix)',
     '  --structure               en-tête et sources, sans les textes',
+    '',
+    'Options de hour :',
+    '  --structure               en-tête, psaumes et sources, sans les textes',
+    '  --priest                  récitant prêtre ou diacre (par défaut : ni l’un ni l’autre)',
     '',
     'Codes de sortie : 0 succès, 1 erreur du calcul, 2 erreur d’usage, 3 base absente, occupée, illisible ou d’une autre version de schéma.',
     '',
@@ -137,8 +153,23 @@ function runMass(command: MassCommand, opened: OpenedEngineData): string {
   return joinLines(renderMass({ plan, composed, data, settings, explain, structure }));
 }
 
+/** `hour` : une heure de l'office, en texte ou en JSON. */
+function runHour(command: HourCommand, opened: OpenedEngineData): string {
+  const { data, texts } = opened;
+  const { settings, isPriest, explain, structure } = command;
+  const hour = computeHour(command.date, command.hour, { data, texts, settings, isPriest });
+  if (command.json) return formatJson(describeHourJson(hour, structure));
+  return joinLines(renderHour({ hour, data, settings, isPriest, explain, structure }));
+}
+
+/** Calcule et rend une commande. */
+function runOpenedCommand(command: EngineCommand, opened: OpenedEngineData): string {
+  if (command.name === 'day') return runDay(command, opened);
+  return command.name === 'mass' ? runMass(command, opened) : runHour(command, opened);
+}
+
 /** Ouvre la base, calcule, rend ; ferme la base dans tous les cas. */
-function runEngineCommand(command: DayCommand | MassCommand, environment: CommandEnvironment): CommandResult {
+function runEngineCommand(command: EngineCommand, environment: CommandEnvironment): CommandResult {
   let opened: OpenedEngineData;
   try {
     opened = environment.openEngineData(command.databasePath);
@@ -146,8 +177,7 @@ function runEngineCommand(command: DayCommand | MassCommand, environment: Comman
     return reportFailure(error);
   }
   try {
-    const stdout = command.name === 'day' ? runDay(command, opened) : runMass(command, opened);
-    return { exitCode: EXIT_CODES.success, stdout, stderr: '' };
+    return { exitCode: EXIT_CODES.success, stdout: runOpenedCommand(command, opened), stderr: '' };
   } catch (error) {
     return reportFailure(error);
   } finally {

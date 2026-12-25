@@ -159,7 +159,52 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - `computeHour` : d'une date et d'une heure à l'heure composée, sans autre donnée que la base et les réglages.
 - `npm run liturgie:heures` : compare chaque heure composée en entier à l'oracle des heures, étiquettes, lignes et texte affiché.
   Le moteur choisit l'office ; `--office oracle` le prend dans l'oracle.
-- `liturgie:comparer -- --hours` : 75 clés actives, office de chaque heure, Complies, et parties déjà écrites de Prime à None.
+- `liturgy-cli hour <date> <heure>` : une heure de l'office, son office, ses parties avec leurs sources et leurs textes, les
+  décisions de rubriques encore ouvertes. Une heure que le moteur ne compose pas encore en entier est dite incomplète dès la
+  deuxième ligne, et chaque manque à sa place. `--priest` pour un prêtre ou un diacre.
+- `liturgie:mesurer -- --hours` : durée des huit heures de chaque jour, avec le nombre de jours où chaque heure est entière.
+  Toute mesure dit maintenant la charge du processeur, et si elle est à refaire sur un poste au repos.
+- Laudes et Vêpres : antiennes, psaumes, capitule, hymne, verset, cantique et preces, égaux à Divinum Officium chaque jour de
+  2020 à 2050. L'oraison et les mémoires manquent encore. L'explication de Laudes et de Vêpres dit si le cinquième psaume vient
+  du commun, et si l'office ne remplace qu'une partie des psaumes.
+- Prime : capitule, répons bref, leçon brève, martyrologe et lune, égaux à Divinum Officium sur les mêmes années. Manque
+  l'oraison du triduum.
+- Les parenthèses d'un texte de l'office se disent : « quam audístis (inquit) per os meum », à Sexte de l'Ascension, sortait
+  comme une rubrique.
+- `liturgie:comparer -- --hours` : 93 clés actives, office de chaque heure, Complies, et parties déjà écrites de Laudes à
+  Vêpres.
+- L7 et L11 faits. Mémoires de Laudes et de Vêpres, semaine du mois, couleur et temps de chaque heure ; treize décisions de
+  la concurrence, chacune testée sous chaque option (registre : 85 entrées). Oraison de chaque heure, texte des mémoires,
+  conclusion unique, litanies du 25 avril.
+- **Sept heures entières, de Laudes à Complies**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050
+  (11 323 pour chacune) sous la politique de fidélité : le moteur choisit l'office, les mémoires et les textes. Matines
+  manquent ; l'app n'en montre encore aucune.
+- Office : sources du titre d'une mémoire, titre absent signalé.
+- Office : les textes suivent la semaine du mois que retient la décision `monthWeeksOctoberNovember` ; ils gardaient celle de
+  Divinum Officium, même sous l'autre option. Rien ne change sous le réglage courant.
+- Explication des heures : une fête que l'office reprend (Pâques, Noël, l'Épiphanie…) n'est plus dite « commun » ; la phrase
+  la nomme, pour les antiennes, le cinquième psaume, l'oraison et les mémoires. Aucun texte de l'office ne change.
+- `liturgie:comparer -- --hours` : 145 clés actives. Un écart des réglages s'explique aussi par les décisions que l'heure
+  comparée consulte seule (`listHourDecisions`).
+- **Matines, donc les huit heures entières**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050 (90 584
+  heures) sous la politique de fidélité ; sous les réglages courants, 25 heures ont un autre texte, chacune par une décision du
+  registre. Invitatoire, hymne, nocturnes, absolutions, bénédictions, leçons, répons, *Te Deum*, oraison. L'app n'en montre
+  encore aucune.
+- Matines : aucune bénédiction de saint à la dédicace d'une basilique, antienne manquante visible, plus de paragraphe vide.
+  L'explication de chaque leçon nomme le livre lu.
+- `liturgie:comparer -- --hours` : 156 clés actives, onze de plus pour Matines.
+- Sept décisions que consultent les textes d'une heure sont mesurées : jours, options et impact au registre et au dossier du
+  propriétaire (`january12Scripture`, `saintJamesEpistleBeginning`, `conversionOfSaintPaulLesson`,
+  `singleNocturnSundayVersicle`, `fridayBeforePentecostMagnificat`, `easterOctaveNuncDimittis`, `aprilRogationLitanies`).
+- Registre des rubriques : impact des décisions sur les heures remesuré après la réunion ; six entrées corrigées. Celle des
+  semaines d'octobre et de novembre dit les 102 samedis soir où le texte change sous la même date.
+- `liturgy-cli hour` : le cas des mémoires « pas encore calculées » n'existe plus, ni `areCommemorationsComputed` dans `--json`.
+- Jours à part de l'office (triduum, octaves, Noël, Épiphanie, défunts, vigiles, dédicaces) : règles relues dans `docs/office.md`,
+  section 10, un exemple de chacun aux huit heures, comparaison avec Divinum Officium aussi hors de 2020-2050. Aucun texte ne
+  change.
+- Explication des heures : chaque phrase nomme l'office, le commun ou la fête d'où vient le texte, à Matines et aux petites
+  heures aussi ; la rubrique de tête (Pâques, Jeudi et Vendredi saints) a sa règle ; dans l'octave de Pâques, c'est une
+  antienne, et non un verset, qui tient lieu de capitule.
 
 ## [phase-2] — 2026-12-23
 

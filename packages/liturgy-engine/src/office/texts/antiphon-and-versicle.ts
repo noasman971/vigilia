@@ -14,17 +14,20 @@
  *
  * `getseant` n'est **pas** porté (l. 602-609 et 631-642) : à Vêpres, sous `Tempora/Quadp1` et `Quadp2`, il dit
  * avant le psautier l'antienne `[Ant 3]` d'une autre férie, omise auparavant, que nomme la table `Stransfer`
- * (`seantMM-JJ`). La table de 1960 n'a de ligne qu'en 2004, 2009 et 2011, puis en 2088, et une antienne empêchée
- * est omise, jamais reportée (CR n. 192, à vérifier ; ADR 0010, sections 2 et 10, point 16).
+ * (`seantMM-JJ`). La table de 1960 n'a de ligne, de 1960 à 2300, qu'en 1998, 2004, 2009 et 2011, puis à partir de 2088,
+ * et une antienne empêchée est omise, jamais reportée (CR n. 192, à vérifier ; ADR 0010, sections 2 et 10, point 16).
  */
 import type { HourAbsence, OfficeSide } from '../office-types.ts';
 import { completeAntiphon, completeVersicle } from './alleluia-endings.ts';
 import { readFileText, type OfficeText, type OfficeTexts } from './office-texts.ts';
-import { findProperText } from './proper-text.ts';
+import { findProperText, type ProperPlace } from './proper-text.ts';
 import { selectSeasonName } from './season-name.ts';
 
 /** Antienne ou verset, au nom de DO. */
 export type AntiphonOrVersicle = 'Ant' | 'Versum';
+
+/** Antienne ou verset trouvé ; `place` : dans l'office ou son commun, ou `null`, au psautier. */
+export type FoundAntiphonOrVersicle = OfficeText & { readonly place: ProperPlace | null };
 
 /** Tableau du psautier des grandes heures. */
 export const MAJOR_SPECIAL_FILE = 'Psalterium/Special/Major Special';
@@ -65,19 +68,17 @@ export function findAntiphonOrVersicle(
   texts: OfficeTexts,
   item: AntiphonOrVersicle,
   side: OfficeSide,
-): OfficeText | HourAbsence {
+): FoundAntiphonOrVersicle | HourAbsence {
   const findSide = (candidate: number) =>
     findProperText(texts, `${item} ${candidate}`, { followsVide: true });
-  const found =
-    findSide(side) ??
-    (side > 1 ? findSide(4 - side) : null) ??
-    findPsalterAntiphonOrVersicle(texts, item, side);
+  const own = findSide(side) ?? (side > 1 ? findSide(4 - side) : null);
+  const found = own ?? findPsalterAntiphonOrVersicle(texts, item, side);
   if (found === null) {
     const section = describePsalterSection(texts, item, side);
     return { kind: 'absence', file: MAJOR_SPECIAL_FILE, section };
   }
   const { text, sources } = found;
-  return item === 'Ant'
-    ? completeAntiphon(texts, { text, sources })
-    : completeVersicle(texts, { text, sources });
+  const complete = item === 'Ant' ? completeAntiphon : completeVersicle;
+  const place = own === null ? null : { origin: own.origin, file: own.file };
+  return { ...complete(texts, { text, sources }), place };
 }

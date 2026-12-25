@@ -3,8 +3,8 @@
 // chose ; chaque point de décision écrit a son test sans base, qui exerce chacune de ses options (deux
 // sens ; la seule, `do`, pour une confirmation) ; tous les points sont écrits (lot P15) et chaque entrée
 // de la phase 2 à deux options ou plus a son exemple dans les tests avec la base de la CLI ;
-// `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision à jours de désaccord,
-// au nombre du registre. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
+// `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision du calendrier et de la
+// messe à jours de désaccord, au nombre du registre ; celles des heures (phase 5) ont leur test avec la base. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
 // exerce, sans l'exécuter. Dossier de validation : `validation-dossier-files.test.ts`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +17,7 @@ import {
   formatDoSourceCitation,
   formatRubricCitation,
   hasDecisionPoint,
+  isDecisionOfTheHours,
   type DaySet,
   type RubricDecision,
   type RubricDecisionId,
@@ -296,10 +297,15 @@ describe('tests des points de décision', () => {
 describe('jours de désaccord mesurés (liturgy-expected-counts.json)', () => {
   const measured = readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).decisionDisagreements;
 
-  it('decisionDisagreements compte chaque décision à point écrit et à jours de désaccord, et elles seules', () => {
-    const expected = DECISIONS.filter(
-      (decision) => hasDecisionPoint(decision.id as RubricDecisionId) && decision.disagreesOn !== null,
-    ).map((decision) => decision.id);
+  // Les décisions des heures de l'office n'y sont pas : le calendrier et la messe ne les consultent jamais. Leurs jours
+  // sont vérifiés avec la base (packages/liturgy-cli/test-content/hour-decision-days.test.ts).
+  it('decisionDisagreements compte chaque décision du calendrier ou de la messe à jours de désaccord, et elles seules', () => {
+    const expected = DECISIONS.filter(({ id }) => {
+      const decisionId = id as RubricDecisionId;
+      return hasDecisionPoint(decisionId) && !isDecisionOfTheHours(decisionId);
+    })
+      .filter((decision) => decision.disagreesOn !== null)
+      .map((decision) => decision.id);
     expect(Object.keys(measured).sort()).toEqual([...expected].sort());
   });
 

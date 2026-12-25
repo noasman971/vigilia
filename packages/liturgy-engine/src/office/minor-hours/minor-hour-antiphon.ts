@@ -19,7 +19,7 @@ import { notePsalmodyRule } from '../prayers/prayer-rules.ts';
 import { completeAntiphon } from '../texts/alleluia-endings.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { readCommuneText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
-import { findProperText } from '../texts/proper-text.ts';
+import { describeProperPlace, findProperText } from '../texts/proper-text.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import {
   isFirstClassRank,
@@ -52,7 +52,7 @@ const removePsalms = (found: OfficeText): OfficeText => ({
 function findOwnAntiphon(context: MinorHourContext, hour: PsalterHour): OfficeText | null {
   const own = findProperText(context.texts, `Ant ${DIVINUM_OFFICIUM_HOURS[hour]}`, { followsVide: false });
   if (own === null) return null;
-  noteMinorHourRule(context, 'minorhour.proper-antiphon');
+  noteMinorHourRule(context, 'minorhour.proper-antiphon', { source: describeProperPlace(own) });
   return removePsalms(own);
 }
 

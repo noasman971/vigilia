@@ -244,9 +244,9 @@ Semaines des mois d'août à novembre, port de `monthday` (`Date` l. 192-250), p
 - août et septembre : semaines comptées depuis ce premier dimanche ; une Ve semaine n'existe que si
   le mois a cinq dimanches.
 
-Semaines omises en octobre et en novembre : **question ouverte** (décision
-`monthWeeksOctoberNovember`, [registre](decisions-rubriques.md#monthweeksoctobernovember), phase 5,
-réglage `do`). Deux lectures, calculées toutes deux par `computeMonthWeek` :
+Semaines omises en octobre et en novembre : décision `monthWeeksOctoberNovember`
+([registre](decisions-rubriques.md#monthweeksoctobernovember), phase 5), réglage `do`, **à valider par le
+propriétaire** : au lot L7, VAR n. 38 et 39 ont donné raison à DO. Deux lectures, calculées toutes deux par `computeMonthWeek` :
 
 - `do`, comme DO en 1960 : octobre perd sa IIIe semaine quand son premier dimanche tombe du 4 au 7
   (`Date` l. 230-237 : le IIIe dimanche d'octobre s'intitule alors « IV. Octobris ») ; novembre se
@@ -262,13 +262,13 @@ d'octobre, 651 de celui de novembre). Effet en phase 2 : le titre des dimanches 
 l'office **et à la messe** (clés `horas.title` et `missa.title` ; 276 jours chacune en
 2020-2050, ceux dont le titre porte la semaine). `officestring` ajoute en effet la semaine et le mois
 (« IV. Octobris ») à la ligne de rang (`SS` l. 909) du gagnant que lit `precedence` (`hc` l. 1763),
-commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). En phase 5 : les
-leçons de Matines. Les textes de la messe ne sont pas
-touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). Le point de décision (phase 5)
-couvre les leçons et les deux titres : le titre de la messe suit la même option que celui de
-l'office, et un écart de la passe des réglages est attribué à la décision. D'ici là, les deux titres
-suivent l'option `do`. Le propre du temps du bréviaire de référence peut porter une rubrique
-particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
+commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 150). À l'office : les
+leçons de Matines et l'antienne du *Magníficat* ([office.md](office.md), 3.6). Les textes de la messe ne sont pas
+touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). La question couvre les leçons et les
+deux titres. Son point de décision est écrit depuis le lot L7 pour les heures de l'office (semaine du mois et titre de
+l'heure ; un écart des réglages lui est attribué), et leurs textes suivent son option : l'antienne de Magnificat du samedi
+soir en change ([office.md](office.md), 3.6). `computeLiturgicalDay` et la messe gardent l'option `do`. Le propre du
+temps du bréviaire de référence peut porter une rubrique particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
 
 `officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
 Septembris », sections de `Tempora/<mois><semaine>-<jour>`). Les Quatre-Temps de septembre en
@@ -583,8 +583,8 @@ pour le temporal :
   par-dessus (l. 910-915) ; 3654 jours en 2020-2050 (règle `officestring.month-week`).
 
 La semaine du mois vient de `computeMonthWeek(date, 'do')`, en un seul endroit
-(`computeOfficeMonthWeek`), partagé avec la messe (lot P13) : le point de décision de
-`monthWeeksOctoberNovember` (phase 5) couvrira les deux titres. Seuls `093-3`, `093-5` et `093-6`
+(`computeOfficeMonthWeek`), partagé avec la messe (lot P13). Le point de décision de
+`monthWeeksOctoberNovember` est écrit pour les heures de l'office (lot L7) ; ces deux titres-ci gardent `do`. Seuls `093-3`, `093-5` et `093-6`
 (Quatre-Temps de septembre) ont des en-têtes : la décision `septemberEmberDays` est notée ces jours-là
 (93 jours en 2020-2050).
 
@@ -1135,20 +1135,20 @@ touchés par chaque option : [validation-des-rubriques.md](validation-des-rubriq
 Politique décidée par le propriétaire le 4 décembre 2026 : **A**. Le Code des rubriques prime là où il
 est explicite, DO ailleurs. (L'autre option, B, était : DO partout, écarts listés.) Donc :
 
-- **lecture explicite** (29 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
-  valider par le propriétaire**, point par point, jamais en bloc. 19 entrées sont réglées sur une autre
-  option que `do` ; cinq d'entre elles ne changent aucun jour de 2020-2050 (impact mesuré au lot
-  P15) : `ascensionVigilMassRank` (latente), `commemorationCountLowerClasses` (jamais consultée),
+- **lecture explicite** (36 entrées) : le réglage courant est la lecture écrite. État : **provisoire, à
+  valider par le propriétaire**, point par point, jamais en bloc. 22 entrées sont réglées sur une autre
+  option que `do` ; sept d'entre elles ne changent aucun jour de 2020-2050 (impact mesuré aux lots
+  P15 et L7) : `ascensionVigilMassRank`, `secondClassFeastBeforeFirstClass`, `holyWeekAntiphonAlleluia` (latentes), `commemorationCountLowerClasses` (jamais consultée),
   `sungMassCommemorations` (hors phase), `commemorationOrder` et `massCommemorationLimitChoice`
   (options aux mêmes issues) ; `dedicationFeasts` ne change que la règle citée (blanc sous les deux
-  options ; lot P14). Pour 10 entrées, la lecture écrite
+  options ; lot P14). Pour 14 entrées, la lecture écrite
   dit la même chose que DO ;
-- **lecture non explicite** (53 entrées) : le réglage courant est le comportement de DO. La question
+- **lecture non explicite** (49 entrées) : le réglage courant est le comportement de DO. La question
   reste **ouverte**. Les 21 de la phase 2 ont une recommandation dans le registre (notes de l'entrée) :
   16 ont deux options ; les 5 à une seule option (confirmations, affichage) décrivent les deux réponses
-  possibles, confirmer DO ou l'autre lecture. Les 32 hors de la phase 2 reçoivent options et
-  recommandation dans leur phase ; `monthWeeksOctoberNovember` (phase 5, ajoutée au lot P07) a déjà
-  les siennes, comme les neuf de l'ordinaire de la messe (phase 3) et les onze du lot L1 (phase 5).
+  possibles, confirmer DO ou l'autre lecture. Les 28 hors de la phase 2 reçoivent options et
+  recommandation dans leur phase ; les six que le lot L7 laisse ouvertes (phase 5) ont déjà
+  les leurs, comme les neuf de l'ordinaire de la messe (phase 3) et les onze du lot L1 (phase 5).
 
 Trois politiques existent : `current` (ces réglages, par défaut), `divinum-officium` (DO partout) et
 `written-rubrics` (la lecture écrite partout où il y en a une), les deux dernières pour comparer.
@@ -1233,22 +1233,25 @@ ouverte » pour une lecture non explicite.
 
 | Id | Sorte | Question | Règle citée | Comportement de DO | Réglage courant |
 |---|---|---|---|---|---|
-| `septemberEmberUnderMatthew` | D, phase 5 | Quatre-Temps sous S. Matthieu : Laudes seulement ? | CR n. 108d ; OCC (code 3) ; VAR n. 37 | « ad Laudes tantum » (`hc` l. 547-548) ; 13 jours | DO, question ouverte |
-| `sameClassConcurrence` | D, phase 5 | Concurrence de deux jours de même classe ? | CR n. 105 | Le jour qui précède (`hc` l. 1345-1346) | DO, question ouverte |
-| `laurenceVigilSecondVespers` | C, phase 5 | Vigile de S. Laurent : IIes Vêpres gardées ? | — (numéros du bréviaire à relever en phase 5) | Gardées (`hc` l. 328-330) | DO, question ouverte |
-| `lordsFeastReplacingSundayConcurrence` | D, phase 5 | Fête du Seigneur qui remplace un dimanche, en concurrence ? | CR n. 16a, 17, 37c ; TAB note 3 | Non étudié | DO, question ouverte |
-| `firstClassOctaveDaysConcurrence` | D, phase 5 | Jours des octaves de Ire classe en concurrence ? | CR n. 13, 76c, 77, 105 | Non étudié | DO, question ouverte |
-| `allSoulsFirstVespers` | D, phase 5 | Défunts : début à Matines ? | — (numéros du bréviaire à relever en phase 5) | Oui, avec un doute dans le code (`hc` l. 307-311) | DO, question ouverte |
-| `immaculateConceptionVespers` | D, phase 5 | Immaculée et IIe dimanche de l'Avent : Vêpres ? | CR n. 15, 104, 105, 112a | Branches propres (`hc` l. 495, 1213-1214, 1234-1235) ; ex. 2025-12-07 | DO, question ouverte |
-| `monthWeeksOctoberNovember` | D, phase 5 | Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises ? | CR n. 19, 225 | Octobre sans IIIe semaine (premier dimanche du 4 au 7), novembre compté depuis l'Avent (`Date.pm` l. 230-244) ; 889 jours ; en phase 2, titres de l'office et de la messe (276 jours chacun) | DO, question ouverte |
+| `septemberEmberUnderMatthew` | D, phase 5 | Quatre-Temps sous S. Matthieu : Laudes seulement ? | CR n. 106, 108d ; OCC (code 3) ; VAR n. 37 | « ad Laudes tantum » (`hc` l. 547-548) ; 9 jours | DO, question ouverte |
+| `sameClassConcurrence` | D, phase 5 | Concurrence de deux jours de même classe ? | CR n. 105, 112a, 112b | Le rang le plus haut, le jour qui précède à égalité (`hc` l. 1213-1254, 1345-1353) ; 2038-07-01 | `preceding-day`, à valider |
+| `laurenceVigilSecondVespers` | C, phase 5 | Vigile de S. Laurent : IIes Vêpres gardées ? | CR n. 34, 37b | Gardées (`hc` l. 328-330) ; 22 jours | DO, question ouverte |
+| `lordsFeastReplacingSundayConcurrence` | C, phase 5 | Fête du Seigneur qui remplace un dimanche, en concurrence ? | CR n. 16a, 17, 37c, 112b ; TAB note 3 | Comme le dimanche (`hc` l. 1050-1053, 1270-1274) ; 58 jours | DO, à valider |
+| `firstClassOctaveDaysConcurrence` | D, phase 5 | Jours des octaves de Ire classe en concurrence ? | CR n. 13, 27, 76c, 77, 105 | Samedi in Albis et samedi de Pentecôte : Ires Vêpres du dimanche (`hc` l. 1140-1164) ; 31 jours | DO, question ouverte |
+| `allSoulsFirstVespers` | C, phase 5 | Défunts : début à Matines ? | VAR n. 58 | Oui, avec un doute dans le code (`hc` l. 307-311, 1043) ; 31 jours | DO, à valider |
+| `immaculateConceptionVespers` | C, phase 5 | Immaculée et IIe dimanche de l'Avent : Vêpres ? | CR n. 15, 104, 105, 108a, 108b | Le jour qui précède, avec la mémoire du suivant (`hc` l. 495, 1213-1230, 1345-1353) ; 12 jours | DO, à valider |
+| `monthWeeksOctoberNovember` | D, phase 5 | Octobre et novembre : quelles semaines de l'Écriture occurrente sont omises ? | CR n. 19, 225 ; VAR n. 38, 39 | Octobre sans IIIe semaine (premier dimanche du 4 au 7), novembre compté depuis l'Avent (`Date.pm` l. 230-244) ; 889 jours ; en phase 2, titres de l'office et de la messe (276 jours chacun) | DO, à valider |
 | `newYearsEveConcurrence` | D, phase 5 | 31 décembre au soir : mémoire du jour qui finit ? | CR n. 104, 108c, 112a, 175d ; CONC (code 2) | Rien (`hc` l. 1283) ; 31 jours | DO, question ouverte |
 | `concurrentUnderHighestRank` | D, phase 5 | Fête-Dieu, puis fête de Ire classe : mémoire ? | CR n. 105, 108b, 111a | Retenue, puis perdue (`hc` l. 1346-1353, `or` l. 259) ; 2038-06-24 | DO, question ouverte |
+| `secondClassFeastBeforeFirstClass` | L, phase 5 | Fête de IIe classe, puis de Ire classe : mémoire du jour ? | CR n. 106, 108, 111a ; CONC (code 3) | Annoncée, jamais dite (`hc` l. 1400-1411, `or` l. 259) ; aucun jour | `nothing-of-day`, à valider |
+| `holyWeekAntiphonAlleluia` | L, phase 5 | Semaine sainte : « Allelúja » d'une antienne ? | CR n. 195 | Gardé (`horas/webdia.pl` l. 683-684) ; aucun texte ne l'a | `omitted`, à valider |
+| `eveningMonthWeek` | D, phase 5 | Le soir, du mois d'août au samedi avant l'Avent : semaine du mois de quel office ? | — (repère de calcul) | Celle du dernier fichier lu (`SS` l. 885) ; 322 jours | DO, question ouverte |
 | `january12Scripture` | D, phase 5 | 12 janvier avant un dimanche 13 : Écriture ? | CR n. 213 ; VAR n. 24 | Versets 1 à 3 répétés, 10 à 13 perdus (`Stransfer/f.txt` l. 2) ; 4 jours | DO, question ouverte |
 | `saintJamesEpistleBeginning` | D, phase 5 | IVe dimanche après Pâques un 2 mai : Écriture ? | CR n. 212, 220 | Leçons du lundi (`specmatins.pl` l. 905, 1892-1942) ; 2021-05-02 | DO, question ouverte |
 | `conversionOfSaintPaulLesson` | D, phase 5 | 25 janvier : IIIe leçon ? | CR n. 221b | Suite des Actes (`Sancti/01-25r` `[Lectio4]`) ; 27 jours | DO, question ouverte |
-| `singleNocturnSundayVersicle` | D, phase 5 | Dimanche à un nocturne : quel verset ? | CR n. 166c, 204 | Ier nocturne aux temps à versets propres, IIIe ailleurs (`specmatins.pl` l. 266-283) | DO, question ouverte |
-| `fridayBeforePentecostMagnificat` | D, phase 5 | Vendredis entre l'Ascension et la Pentecôte : antienne du Magnificat ? | CR n. 194, 76a ; VAR n. 26, 29a | Celle de l'Ascension (`Tempora/Pasc5-5`, `Pasc6-5`) ; ex. 2025-05-30, 2026-05-22 | DO, question ouverte |
-| `easterOctaveNuncDimittis` | D, phase 5 | Octave de Pâques, Complies : antienne du Nunc dimittis ? | CR n. 190 | Alléluias, puis « Hæc dies » (`Pasc0-0` `[Ant 43]`) | DO, question ouverte |
+| `singleNocturnSundayVersicle` | D, phase 5 | Dimanche à un nocturne : quel verset ? | CR n. 166c, 204 | Ier nocturne aux temps à versets propres, IIIe ailleurs (`specmatins.pl` l. 266-283) ; 865 jours | DO, question ouverte |
+| `fridayBeforePentecostMagnificat` | D, phase 5 | Vendredis entre l'Ascension et la Pentecôte : antienne du Magnificat ? | CR n. 194, 76a ; VAR n. 26, 29a | Celle de l'Ascension (`Tempora/Pasc5-5`, `Pasc6-5`) ; 22 jours | DO, question ouverte |
+| `easterOctaveNuncDimittis` | D, phase 5 | Octave de Pâques, Complies : antienne du Nunc dimittis ? | CR n. 190 | Alléluias, puis « Hæc dies » (`Pasc0-0` `[Ant 43]`) ; 186 jours | DO, question ouverte |
 | `littleOfficeTeDeum` | D, phase 5 | Petit Office en Carême : Te Deum aux fêtes de la Vierge ? | — (aucune règle lue) | Dit (`hc` l. 1922) ; ex. 2026-02-11 | DO, question ouverte |
 | `littleOfficeChristmasVespersPrayer` | D, phase 5 | Petit Office, Vêpres au temps de Noël : oraison ? | — (aucune règle lue) | Selon les Vêpres du jour (`or` l. 74-77) ; ex. 2026-12-24 | DO, question ouverte |
 | `aprilRogationLitanies` | D, phase 5 | Rogations en avril : litanies à Laudes ? | CR n. 88, 90 ; VAR n. 27 | Dites en avril, rien en mai (`specials.pl` l. 361-365) ; 2 jours | DO, question ouverte |
@@ -1284,9 +1287,9 @@ En phase 2 : `holyNameSundayJanuary5Commemoration`, `christmasOctaveSundayCommem
 `coronationOnMissionSunday`, `secretPostcommunionCommemorations` (relecture de P13),
 `easterVigilMassColor`, `trinityAndCorpusChristiColor` (relecture de P14), `sacredHeartColor` (seconde
 relecture de P14).
-Hors de la phase 2 (32 entrées : phases 3 et 5, hors phase, propres locaux), options et
-recommandation viennent dans la phase de l'entrée ; `monthWeeksOctoberNovember` (lot P07) a déjà
-les siennes, comme les neuf de l'ordinaire de la messe (phase 3 ; `docs/messe.md`, « Ordinaire de la
+Hors de la phase 2 (28 entrées : phases 3 et 5, hors phase, propres locaux), options et
+recommandation viennent dans la phase de l'entrée ; les six que le lot L7 laisse ouvertes ont déjà
+les leurs, comme les neuf de l'ordinaire de la messe (phase 3 ; `docs/messe.md`, « Ordinaire de la
 messe ») et les onze de la conception de l'office (phase 5, lot L1 ; [office.md](office.md),
 « Questions ouvertes ») ; `litaniesProcession` (hors phase) les recevra quand processions et messes de plus seront
 modélisées.
@@ -1294,13 +1297,14 @@ modélisées.
 Les jours touchés sont de deux sortes : ceux où la règle joue (`appliesOn`) et ceux où les options
 divergent (`disagreesOn`, contrôlés par la comparaison). Un nombre de jours de la colonne
 « Comportement de DO » est celui de `disagreesOn` quand l'entrée en a une liste exacte. Sinon, c'est
-celui d'`appliesOn` : confirmation, affichage ou entrée hors de la phase 2, où `disagreesOn` est nul
-(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364,
-`septemberEmberUnderMatthew` 13, `monthWeeksOctoberNovember` 889, `newYearsEveConcurrence` 31,
-`conversionOfSaintPaulLesson` 27) ; désaccord mesuré sans liste
+celui d'`appliesOn` : confirmation, affichage ou entrée sans point de décision, où `disagreesOn` est nul
+(`holyFamilyJanuary13Sunday` 4, `vigilsOmitted` 19, `saturdayOfficeClass` 364 ; lot L7 : `laurenceVigilSecondVespers` 22,
+`lordsFeastReplacingSundayConcurrence` 58, `allSoulsFirstVespers` 31, `immaculateConceptionVespers` 12) ; désaccord mesuré sans liste
 de dates (`dayColorSource` 108 ; `triduumOfficeColor` 62, `easterVigilMassColor` 31,
 `pentecostVigilOfficeColor` 31, `trinityAndCorpusChristiColor` 62, `sacredHeartColor` 31 ; lot P14 et sa
-relecture). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
+relecture ; `firstClassOctaveDaysConcurrence` 31, `monthWeeksOctoberNovember` 889, `newYearsEveConcurrence` 31,
+`eveningMonthWeek` 322 ; lot L7 ; `conversionOfSaintPaulLesson` 27, `singleNocturnSundayVersicle` 865,
+`fridayBeforePentecostMagnificat` 22, `easterOctaveNuncDimittis` 186 ; réunion des huit heures). Une entrée à `disagreesOn` nul ne signale jamais de désaccord (ADR 0008,
 section 8.7).
 
 Le registre détaillé (options, lecture des rubriques, réglage courant, état, jours exacts) est
@@ -1340,7 +1344,7 @@ Faite en phase 2, sauf ce qui est dit d'une autre phase. Résultats : [fidelite.
 
 But de la spécification : une journée en moins de 50 ms sur un téléphone milieu de gamme (indicatif,
 chiffres réels à rapporter). La phase 2 mesure sous Node (ADR 0008, section 11) ; le téléphone vient
-en phase 3. Aucun temps ne fait échouer un test ni la CI.
+en phase 3. Aucun temps ne fait échouer un test ni la CI. Les huit heures de l'office : [office.md](office.md), 14.1.
 
 `npm run liturgie:mesurer`, 23 décembre 2026 : Intel Core i5-12400, Windows (`win32-x64`), Node 22.14.0,
 base publique, réglages par défaut (`current`), 2020-2050 (11 323 jours), poste chargé de 20 à 40 %
@@ -1403,10 +1407,9 @@ l'édition latine (ADR 0008, « Décisions du propriétaire »).
 
 Reste :
 
-- Valider, point par point, les 29 lectures écrites appliquées à titre provisoire (dont deux de la
-  couleur, `triduumOfficeColor` et `pentecostVigilOfficeColor`, relecture de P14) ; répondre aux
-  53 questions ouvertes du registre (dont neuf de l'ordinaire de la messe, phase 3 ; onze de l'office, phase 5, lot L1 ; `monthWeeksOctoberNovember`, ajoutée au lot P07 : semaines
-  omises en octobre et en novembre ; `coronationOnMissionSunday`, latente, et
+- Valider, point par point, les 36 lectures écrites appliquées à titre provisoire (dont deux de la
+  couleur, `triduumOfficeColor` et `pentecostVigilOfficeColor`, relecture de P14, et sept de l'office, lot L7) ; répondre aux
+  49 questions ouvertes du registre (dont neuf de l'ordinaire de la messe, phase 3 ; quinze de l'office, phase 5, lots L1 et L7 ; `coronationOnMissionSunday`, latente, et
   `secretPostcommunionCommemorations`, ajoutées à la relecture de P13 ; trois de la couleur, ajoutées à
   la relecture de P14 : `easterVigilMassColor`, `trinityAndCorpusChristiColor`, `litaniesProcession` ;
   une à sa seconde relecture : `sacredHeartColor` ; ADR 0008, « Points laissés au propriétaire »).

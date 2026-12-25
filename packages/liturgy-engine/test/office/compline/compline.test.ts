@@ -10,6 +10,7 @@ import {
 } from '../../../src/office/compline/compline-texts.ts';
 import { readMarianAntiphon, selectMarianAntiphon } from '../../../src/office/compline/marian-antiphon.ts';
 import { COMPLINE_PROVIDERS } from '../../../src/office/compline/providers.ts';
+import type { HourScriptItem } from '../../../src/office/hour-provider.ts';
 import type { HourOmission } from '../../../src/office/office-types.ts';
 import { createTestMinorHour, listRules, type TestMinorHour } from '../../support/minor-hours.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../../support/office-texts.ts';
@@ -48,6 +49,10 @@ function readText(found: Found): string | null {
   return `<${'section' in found ? found.section : found.part}>`;
 }
 
+/** Ligne d'un script ; un appel que son lot développe reste tel quel. */
+const readItem = (item: HourScriptItem): string | null =>
+  item.kind === 'call' ? item.token : readText(item);
+
 /** Ce que rend chaque fournisseur : ses parties, et leurs lignes. */
 const readTable = (input: TestMinorHour) =>
   Object.fromEntries(
@@ -55,7 +60,7 @@ const readTable = (input: TestMinorHour) =>
       title,
       provide(createCompline(input)).parts.map(({ key, blocks }) => [
         key,
-        ...blocks.flatMap(({ items }) => items.map(readText)),
+        ...blocks.flatMap(({ items }) => items.map(readItem)),
       ]),
     ]),
   );

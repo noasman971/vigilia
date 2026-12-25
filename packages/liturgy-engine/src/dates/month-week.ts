@@ -8,8 +8,9 @@
  *
  * `officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre ; les
  * Quatre-Temps de septembre en viennent (`093-3`, `093-5`, `093-6` ; décision `septemberEmberDays`).
- * Les semaines omises en octobre et en novembre sont une question ouverte (décision
- * `monthWeeksOctoberNovember`, phase 5) : les deux lectures sont calculées ici.
+ * Les semaines omises en octobre et en novembre ont deux lectures, calculées ici toutes deux ; la décision
+ * `monthWeeksOctoberNovember` (provisoire sur `do`, à valider par le propriétaire) choisit pour les heures de
+ * l'office (`concurrence/month-week-decisions.ts`, lot L7). Le calendrier et la messe gardent `do`.
  */
 import {
   assertSupportedCivilDate,
@@ -96,7 +97,7 @@ function countWeek(
  * l'Avent (`monthday`, `Date` l. 192-250, rubriques de 1960).
  * @param date Date acceptée (1583 à 4099).
  * @param reading Lecture des semaines omises en octobre et en novembre (décision
- *   `monthWeeksOctoberNovember`) : `do` tant que son point de décision n'est pas écrit (phase 5).
+ *   `monthWeeksOctoberNovember`) : l'option retenue pour les heures de l'office, `do` ailleurs.
  * @throws RangeError si la date n'est pas acceptée.
  */
 export function computeMonthWeek(date: CivilDate, reading: MonthWeekReading): string | null {

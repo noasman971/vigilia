@@ -109,6 +109,7 @@ const AGREEING_SIDE: HoursVigiliaSide = {
   label: 'factice',
   computeHour: () => ({ winner: 'Sancti/99-01', script: ['#Pars ficta\nLinea ficta.\n&voca\n'] }),
   listDayDecisions: () => [],
+  listHourDecisions: () => [],
 };
 
 let oracle = '';
@@ -187,6 +188,7 @@ describe('runHoursComparison', () => {
         winner: policy === 'current' && date === '2026-02-28' ? 'Sancti/99-09' : 'Sancti/99-01',
       }),
       listDayDecisions: (date) => (date === '2026-03-01' ? [trace] : []),
+      listHourDecisions: () => [],
     };
     const outcome = run(oracle, { expected: createExpected({ 'hours.vespers.winner': 'active' }), side });
     expect(outcome.problems).toEqual([]);

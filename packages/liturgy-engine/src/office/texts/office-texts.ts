@@ -40,10 +40,15 @@ export type OfficeTexts = {
 /** Texte lu, et d'où il vient. `text` finit par « \n » s'il est rendu tel que la base le donne. */
 export type OfficeText = { readonly text: string; readonly sources: readonly HourTextSource[] };
 
-/** Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une). */
-function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
+/**
+ * Fichier d'un office : dit la veille au soir, il lit la semaine du mois du lendemain (le temporal seul en a une).
+ * @param reader Lecteur de l'heure.
+ * @param file Fichier de l'office, ou d'une mémoire (lot L11).
+ * @param side Côté dont il est lu ; `1` : l'office du lendemain.
+ */
+export function openCelebratedOffice(reader: TextReader, file: FileId, side: OfficeSide): OfficeFile {
   if (side !== 1) return openOfficeFile(reader, file);
-  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date));
+  return openOfficeFile(reader, file, computeNextDayMonthWeek(reader.date, reader.monthWeekReading));
 }
 
 /**
@@ -59,6 +64,7 @@ export function createOfficeTexts(
     ...input,
     domain: 'horas',
     date: day.date,
+    monthWeekReading: day.monthWeekReading,
     conditions: createOfficeConditionContext(day),
     sources: [],
     office: { isPaschaltide: day.week.includes('Pasc') },
@@ -85,6 +91,15 @@ export function describeTextProvenance(file: FileId): HourTextProvenance {
   if (/^Sancti/.test(file)) return 'proper-of-saints';
   if (/^Commune/.test(file)) return 'common';
   return /^Psalterium\/(?!Common\/)/.test(file) ? 'psalter' : 'ordinary';
+}
+
+/**
+ * Vrai si le « commun » d'un office en est un. DO nomme ainsi tout office que le rang ou la [Rule] cite (« ex … »), une
+ * fête comprise : le jour de Pâques pour son octave, l'Épiphanie pour le 13 janvier.
+ * @param file Fichier cité.
+ */
+export function isCommonOfSaints(file: FileId): boolean {
+  return describeTextProvenance(file) === 'common';
 }
 
 /** Source d'une section entière. */

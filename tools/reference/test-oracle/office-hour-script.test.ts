@@ -1,8 +1,8 @@
 // Assemblage d'une heure, face à Divinum Officium (DO) sur quelques dates (npm run test:oracle ; phase 5, lot L8) : ordre
 // des sections, étiquettes, lignes fixes, omissions, conclusions, heures écrites en entier.
 //
-// Deux tables de fournisseurs (`support/oracle-providers.ts`) : celle du moteur, où une partie que personne n'écrit
-// encore est « pas assemblée », comptée à part et jamais égale ; et une table de test qui rend les lignes de l'oracle, pour
+// Deux tables de fournisseurs : celle du moteur, où une partie que personne n'écrit encore est « pas assemblée », comptée
+// à part et jamais égale ; et une table de test (`support/oracle-providers.ts`), qui rend les lignes de l'oracle, pour
 // juger tout ce qui les entoure. Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -127,7 +127,7 @@ describe('ordre, étiquettes et lignes fixes', () => {
   });
 
   test('une fois développée, elle se lit comme DO l’affiche', () => {
-    // Matines : les leçons (« &lectio(1) ») viennent avec les lots L12 et L13.
+    // Matines : leurs leçons ne sont pas dans les lignes de l'oracle (« &lectio(1) ») ; `office-matins.test.ts` les juge.
     const hours = [...wholeDays, ...litanyDays].filter(({ hour }) => hour !== 'Matutinum');
     for (const hour of hours) {
       const providers = createOracleProviders(hour);
@@ -149,11 +149,7 @@ describe('heures écrites en entier', () => {
     for (const hour of listWhole()) {
       const context = createOracleHourContext(hour, base);
       const missing = composeHour(context).parts.filter(({ isAssembled }) => !isAssembled);
-      // Prime du 2 novembre dit le martyrologe : le lot L14 l'apporte.
-      const isPrimeOfTheDead = describeHour(hour) === '2026-11-02 Prima';
-      expect(missing.map(({ key }) => key).filter((key) => key !== 'martyrology')).toEqual([]);
-      if (!isPrimeOfTheDead) expect(missing).toEqual([]);
-      if (missing.length > 0) continue;
+      expect(missing, describeHour(hour)).toEqual([]);
       const { reference, engine } = compareHourText(hour, createOracleHourContext(hour, base));
       expect(engine, describeHour(hour)).toBe(reference);
     }

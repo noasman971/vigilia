@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
+import { createPart, type HourProviders } from '@vigilia/liturgy-engine';
 import { readWholeHoursOptions } from '../../src/liturgy/hours-command.ts';
 import type { OracleHour, OracleHourSection } from '../../src/liturgy/hours-line.ts';
 import { openHoursOracle } from '../../src/liturgy/hours-outputs.ts';
@@ -135,6 +136,19 @@ describe('compareWholeHour', () => {
     expect(differences[0]).toMatchObject({ what: 'section Preces Feriales', engine: null });
   });
 
+  test('fournisseurs donnés : la même partie, écrite par eux, est assemblée et égale', () => {
+    const base = createBase(['', '#Preces Feriales', '']);
+    const hour = createCompline({ sections: [createSection('Preces Feriales', 'V. Preces fictæ.')] });
+    const items = [{ kind: 'script', text: 'V. Preces fictæ.', sources: [] }] as const;
+    const providers: HourProviders = {
+      compline: { 'Preces Feriales': () => ({ parts: [createPart('preces', items)] }) },
+    };
+    expect(compareWholeHour(hour, base, providers)).toEqual({
+      sections: [{ label: 'Preces Feriales', status: 'identical' }],
+      differences: [],
+    });
+  });
+
   test('heure vide des deux côtés : une différence, pas une preuve', () => {
     const empty = { ...createSection('Incipit', ''), script: null, display: null };
     expect(listDifferences(createCompline({ sections: [empty] }), createBase(['', '#Incipit', '']))).toEqual([
@@ -195,9 +209,9 @@ describe('plage', () => {
   });
   afterAll(() => rmSync(directory, { recursive: true, force: true }));
 
-  test('Complies de chaque jour ; les heures pas encore écrites sont passées', () => {
+  test('Complies de chaque jour ; les heures qu’on ne demande pas sont passées', () => {
     const oracle = openHoursOracle(directory, { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS }, RANGE);
-    const comparison = runWholeHoursComparison(oracle, RANGE, FROM_ORACLE);
+    const comparison = runWholeHoursComparison(oracle, RANGE, FROM_ORACLE, ['Completorium']);
     expect(listWholeHoursProblems(comparison, RANGE)).toEqual([]);
     expect(describeWholeHours(comparison)).toEqual([
       "Completorium : 28 heures égales sur 28 (étiquettes, lignes, texte affiché), dont 0 écrites en entier par l'office.",
@@ -207,7 +221,7 @@ describe('plage', () => {
   });
 
   test('jours absents et différences : autant de problèmes', () => {
-    const comparison = createWholeHoursComparison(FROM_ORACLE);
+    const comparison = createWholeHoursComparison(FROM_ORACLE, ['Completorium']);
     comparison.add(createCompline());
     comparison.add(createCompline({ date: '2026-02-04', sections: [] }));
     const result = comparison.finish();
