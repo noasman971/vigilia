@@ -26,6 +26,7 @@
       ]
     },
     "plugins": [
+      "./plugins/with-no-data-transfer.ts",
       ["expo-router", { "sitemap": false }],
       [
         "expo-splash-screen",
