@@ -12,25 +12,46 @@ import { createVaultBase, type VaultFile } from './vault-base';
 import { findVaultProtection, type Vault } from './vault-port';
 import type { PhoneSystem } from './vault-session';
 
-/** AES-GCM de `javax.crypto` ou de CryptoKit. La clé native vit le temps d'un appel. */
+/** `release()` vient du socle d'Expo (`SharedObject`) : le type d'`expo-crypto` l'oublie. */
+type NativeKey = AESEncryptionKey & { release(): void };
+
+/**
+ * Se sert d'une clé native, puis la lâche : sinon Expo la garde jusqu'au passage du ramasse-miettes, carnet fermé compris.
+ * Lâcher laisse le système reprendre cette mémoire. Rien ne dit qu'il la remet à zéro.
+ */
+async function withNativeKey<T>(
+  asked: Promise<AESEncryptionKey>,
+  work: (key: AESEncryptionKey) => Promise<T>,
+): Promise<T> {
+  const key = (await asked) as NativeKey;
+  try {
+    return await work(key);
+  } finally {
+    key.release();
+  }
+}
+
+/** AES-GCM de `javax.crypto` ou de CryptoKit. */
 export const deviceCipher: VaultCipher = {
-  async createKey() {
-    const key = await AESEncryptionKey.generate(AESKeySize.AES256);
-    return key.bytes();
-  },
-  async seal(clear, key, additionalData) {
-    const sealed = await aesEncryptAsync(clear, await AESEncryptionKey.import(key), {
-      // Une longueur, jamais un nonce : le système le tire.
-      nonce: { length: NONCE_BYTES },
-      tagLength: TAG_BYTES,
-      additionalData,
-    });
-    return sealed.combined();
-  },
-  async open(box, key, additionalData) {
-    const sealed = AESSealedData.fromCombined(box, { ivLength: NONCE_BYTES, tagLength: TAG_BYTES });
-    return aesDecryptAsync(sealed, await AESEncryptionKey.import(key), { additionalData });
-  },
+  createKey: () => withNativeKey(AESEncryptionKey.generate(AESKeySize.AES256), (key) => key.bytes()),
+  seal: (clear, key, additionalData) =>
+    withNativeKey(AESEncryptionKey.import(key), async (nativeKey) => {
+      const sealed = await aesEncryptAsync(clear, nativeKey, {
+        // Une longueur, jamais un nonce : le système le tire.
+        nonce: { length: NONCE_BYTES },
+        tagLength: TAG_BYTES,
+        additionalData,
+      });
+      return sealed.combined();
+    }),
+  open: (box, key, additionalData) =>
+    withNativeKey(AESEncryptionKey.import(key), (nativeKey) =>
+      aesDecryptAsync(
+        AESSealedData.fromCombined(box, { ivLength: NONCE_BYTES, tagLength: TAG_BYTES }),
+        nativeKey,
+        { additionalData },
+      ),
+    ),
 };
 
 /** À part des préférences : `vault/` s'efface en entier, et iOS pourra l'exclure de la sauvegarde (lot C6). */
