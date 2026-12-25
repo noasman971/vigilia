@@ -70,7 +70,8 @@ export function formatColorName(color: LiturgicalColor, allowed: LiturgicalColor
 }
 
 /**
- * Date en toutes lettres : « Mercredi 23 décembre 2026 », « Vendredi 1er janvier 2027 ».
+ * Date en toutes lettres : « Mercredi 23 décembre 2026 », « Vendredi 1er janvier 2027 ». À l'écran, `AppText` met
+ * « er » en exposant.
  * @param date Date « AAAA-MM-JJ ».
  * @param withYear Faux : sans l'année, pour une case du calendrier.
  * @throws RangeError si la date n'existe pas.

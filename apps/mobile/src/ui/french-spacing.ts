@@ -1,3 +1,9 @@
+/** « 1er » d'une date (`formatLongDate`). */
+const FIRST_OF_MONTH = /\b1er\b/g;
+
+/** Vrai exposant, comme « 1ʳᵉ classe ». EB Garamond a ces lettres ; Cormorant, la police des titres, ne les a pas. */
+export const raiseOrdinals = (text: string): string => text.replace(FIRST_OF_MONTH, () => '1ᵉʳ');
+
 /** Espace insécable, écrite par son code : à l'œil, rien ne la distingue d'une espace ordinaire. */
 const NO_BREAK_SPACE = String.fromCharCode(0xa0);
 

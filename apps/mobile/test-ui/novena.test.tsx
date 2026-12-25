@@ -85,7 +85,9 @@ it('minuit passe pendant le choix : la neuvaine sans fête part du nouveau jour'
   await press('Sans fête');
   expect(screen.getByText('Du mercredi 23 décembre au jeudi 31 décembre.')).toBeOnTheScreen();
   await act(async () => void jest.advanceTimersByTime(60_000));
-  expect(screen.getByText('Du jeudi 24 décembre au vendredi 1er janvier 2027.')).toBeOnTheScreen();
+  // Vrai exposant à l'écran ; le lecteur d'écran, lui, garde « 1er ».
+  const dates = screen.getByText('Du jeudi 24 décembre au vendredi 1ᵉʳ janvier 2027.');
+  expect(dates).toHaveAccessibleName('Du jeudi 24 décembre au vendredi 1er janvier 2027.');
   expect(screen.getByRole('button', { name: 'Un jour plus tôt' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Un jour plus tard' })).toBeEnabled();
   await press('Commencer');

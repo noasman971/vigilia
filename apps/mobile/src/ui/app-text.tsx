@@ -2,7 +2,7 @@ import { Children, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, type HostInstance, type TextProps } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { FONT, resolveTypeSize, TITLE_TRACKING, type FontFamily, type TypeName } from '../theme/typography';
-import { protectFrenchSpacing } from './french-spacing';
+import { protectFrenchSpacing, raiseOrdinals } from './french-spacing';
 
 /** Encre d'un texte ; jamais la seule marque d'un sens. */
 export type TextTone = 'ink' | 'inkSoft' | 'rubric';
@@ -65,11 +65,15 @@ export function AppText({
   const { name: themeName, colors, shape } = useAppTheme();
   const { fontSize, lineHeight } = resolveTypeSize(type, shape.fontScale, shape.width);
   const tracking = TITLE_TRACKING[type];
+  const hasOrdinals = language === 'fr' && family.startsWith('EBGaramond') && typeof children === 'string';
+  const words = hasOrdinals ? raiseOrdinals(children) : children;
   return (
     <Text
+      key={TIGHT_TYPES.has(type) ? themeName : undefined}
       textBreakStrategy={TITLES.has(type) ? 'balanced' : 'highQuality'}
       {...(heading ? { accessible: true, accessibilityRole: 'header' } : {})}
-      key={TIGHT_TYPES.has(type) ? themeName : undefined}
+      // Un lecteur d'écran lit mal l'exposant : il garde « 1er ».
+      {...(words === children ? {} : { accessibilityLabel: String(children) })}
       {...rest}
       allowFontScaling={false}
       accessibilityLanguage={language}
@@ -81,7 +85,7 @@ export function AppText({
         style,
       ]}
     >
-      {language === 'fr' ? protectChildren(children) : children}
+      {language === 'fr' ? protectChildren(words) : words}
     </Text>
   );
 }
