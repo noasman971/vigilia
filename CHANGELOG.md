@@ -124,8 +124,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   la concurrence, chacune testée sous chaque option (registre : 85 entrées). Oraison de chaque heure, texte des mémoires,
   conclusion unique, litanies du 25 avril.
 - **Sept heures entières, de Laudes à Complies**, de la date au texte, égales à Divinum Officium chaque jour de 2020 à 2050
-  (11 323 pour chacune) : le moteur choisit l'office, les mémoires et les textes. Matines manquent ; l'app n'en montre
-  encore aucune.
+  (11 323 pour chacune) sous la politique de fidélité : le moteur choisit l'office, les mémoires et les textes. Sous les
+  réglages courants, 21 heures ont un autre texte, chacune par une décision du registre. Matines manquent ; l'app n'en
+  montre encore aucune.
 - Office : sources du titre d'une mémoire, titre absent signalé.
 - Office : les textes suivent la semaine du mois que retient la décision `monthWeeksOctoberNovember` ; ils gardaient celle de
   Divinum Officium, même sous l'autre option. Rien ne change sous le réglage courant.

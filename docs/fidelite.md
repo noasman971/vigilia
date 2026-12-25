@@ -1009,7 +1009,9 @@ point de départ. L'outil les remplace.
 - Rubriques : réponses du propriétaire, point par point. Chacune déplace des écarts attribués ;
   procédure au registre, « Modifier ce registre ».
 - Office (phase 5) : l'office de chaque heure, ses mémoires, et sept heures entières, de Laudes à Complies, sont égaux à DO
-  chaque jour de 2020-2050 (`tools/reference/README.md`, « Heures entières »). Reste Matines.
+  chaque jour de 2020-2050, sous la politique de fidélité (`tools/reference/README.md`, « Heures entières ») ; sous les
+  réglages courants, 21 heures ont un autre texte, chacune par une décision du registre ([office.md](office.md), début).
+  Reste Matines.
 - Renvois gardés (variante, conditions, commun pascal, repli entre domaines, renvois de domaine,
   lignes échappées « ~ », renvois relatifs après une condition) : appliqués pour la messe et comparés
   avec un jour donné (lot P13, propres) ; pour l'office, avec `getrefs` selon l'heure (phase 5) : comparés à Complies, et

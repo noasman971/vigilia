@@ -10,8 +10,13 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage
 (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison,
 mémoires et litanies (8, lot L11), Prime (9, lot L14). **Sept heures se composent en entier**, de Laudes à Complies, de la
-date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050. Les Matines viennent avec les lots L12 et L13.
+date à l'heure (`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages
+courants, 21 heures ont un autre texte, chacune par une décision du registre. Les Matines viennent avec les lots L12 et L13.
 Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+
+Ces 21 heures sur 79 261 [exécuté, 2020-2050] : Laudes, Prime, Tierce, Sexte et None des samedis 12 janvier 2030, 2036,
+2041 et 2047, samedi de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux
+Sang au lieu du Sacré-Cœur (`sameClassConcurrence`). Test avec la base : `compute-hour.test.ts` (`liturgy-cli`).
 
 ## 1. Sources et preuves
 

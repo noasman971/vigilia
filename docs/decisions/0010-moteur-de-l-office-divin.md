@@ -222,7 +222,9 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et L14
 faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents :
 **sept heures se composent en entier**, de Laudes à Complies, office, mémoires et textes choisis par le moteur, égales à DO
-chaque jour de 2020 à 2050. L12 et L13 en cours, une copie de travail chacun : il ne manque que Matines.
+chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 21 heures ont un autre texte, chacune
+par une décision du registre ([office.md](../office.md), début). L12 et L13 en cours, une copie de travail chacun : il ne
+manque que Matines.
 
 ### 5.2 Contrat de chaque lot
 
@@ -662,7 +664,7 @@ Responsory`, l. 1878) sont reconnus, pas portés (`january12Scripture`, `saintJa
   [fidelite.md](../fidelite.md).
 - **Supposé** : la durée et la taille de l'oracle entier.
 - **Vérifié à la réunion des lots L6 à L11 et L14** : sept heures entières, de Laudes à Complies, chaque jour de 2020-2050,
-  avec l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
+  politique de fidélité, avec l'office et les mémoires que le moteur choisit (`tools/reference/README.md`, « Heures entières »).
 - **Pas testé** : Matines (lots L12 et L13) ; propres locaux ; votifs autres que `C12` ; performance ; oracle sous Linux ;
   heures entières sous une option autre que celle de DO, sauf les exemples des décisions.
 

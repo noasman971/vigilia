@@ -20,7 +20,8 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - L7 et L11 faits, relus, corrigés, réunis aux précédents sur `feature/phase-5-reunion-sept-heures` (même jour) : L7 (mémoires,
   semaine, couleur, treize décisions de la concurrence ; registre à 85 entrées), L11 (oraison, mémoires dites, conclusions,
   litanies, `office/orations/`). **Sept heures entières, de Laudes à Complies, égales à DO** : 11 323 jours sur 11 323 chacune
-  en 2020-2050, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`). 145 clés des heures actives, 0 écart.
+  en 2020-2050, politique de fidélité, office, mémoires et textes choisis par le moteur (`npm run liturgie:heures`) ; sous les
+  réglages courants, 21 heures ont un autre texte, chacune par une décision du registre. 145 clés des heures actives, 0 écart.
 - Ensuite : L12 et L13 (Matines ; qui fournit quoi : `office/hour-parts.ts`), L15 (jours à part), L17 (commande `hour`), L18 (écran).
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 25 : rubriques relevées par L2 à L6, L11 et L14 ; seuls 19 et 23 ont leur

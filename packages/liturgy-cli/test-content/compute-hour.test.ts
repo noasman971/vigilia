@@ -10,13 +10,17 @@ import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
   computeHour,
+  computeHourOffice,
   convertDayOfYearToDate,
+  countDaysInYear,
   formatCivilDate,
   getRuleCatalogueEntry,
   OFFICE_HOURS,
   parseCivilDate,
   parseEngineSettings,
+  type CivilDate,
   type ComposedHour,
+  type EngineSettings,
   type HourInput,
   type OfficeHour,
 } from '@vigilia/liturgy-engine';
@@ -63,6 +67,12 @@ function listGaps(hour: ComposedHour): string[] {
     ...unsourced.map(() => `${date} : texte sans source`),
   ];
 }
+
+/**
+ * Heures de 2020-2050, de Laudes à Complies, dont le texte change des réglages courants à la politique de fidélité. Les
+ * documents qui disent les sept heures égales à Divinum Officium donnent ce nombre (`office-documents-files.test.ts`).
+ */
+const HOURS_CHANGED_BY_SETTINGS = 21;
 
 describe('computeHour', () => {
   test.each(WHOLE_HOURS)(
@@ -138,6 +148,44 @@ describe('computeHour', () => {
     expect(commons).toContain('Commune/C2');
     expect(citedOffices).toEqual(expect.arrayContaining(['Tempora/Pasc0-0', 'Sancti/12-25', 'Sancti/01-06']));
   }, 300_000);
+
+  test('réglages courants : 21 heures de 2020-2050 s’écartent de la politique de fidélité, chacune par sa décision', () => {
+    const FIDELITY = parseEngineSettings({ policy: 'divinum-officium' });
+    const DAY_HOURS = WHOLE_HOURS.filter((hour) => !EVENING_HOURS.has(hour));
+    const readText = (date: CivilDate, hour: OfficeHour, settings: EngineSettings) =>
+      JSON.stringify(computeHour(date, hour, { ...INPUT, settings }).parts);
+    const describeOffice = (date: CivilDate, hour: OfficeHour, settings: EngineSettings) =>
+      JSON.stringify({ ...computeHourOffice(date, hour, INPUT.data, settings), explanation: null });
+    /** Heures à relire : de Laudes à None, l'office est celui de Laudes ; à Complies, celui de Vêpres. */
+    const listHoursToRead = (date: CivilDate): readonly OfficeHour[] => {
+      const isChanged = (hour: OfficeHour) =>
+        describeOffice(date, hour, INPUT.settings) !== describeOffice(date, hour, FIDELITY);
+      return [...(isChanged('lauds') ? DAY_HOURS : []), ...(isChanged('vespers') ? EVENING_HOURS : [])];
+    };
+    const changed = new Map<string, number>();
+    for (let year = 2020; year <= 2050; year += 1) {
+      for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
+        const date = convertDayOfYearToDate(year, dayOfYear);
+        for (const hour of listHoursToRead(date)) {
+          const fidelity = readText(date, hour, FIDELITY);
+          if (readText(date, hour, INPUT.settings) === fidelity) continue;
+          // La décision du jour, remise seule à l'option de Divinum Officium, rend son texte.
+          const decisionId = hour === 'vespers' ? 'sameClassConcurrence' : 'saturdayJanuary12Office';
+          const restored = parseEngineSettings({ overrides: { [decisionId]: 'do' } });
+          expect(readText(date, hour, restored), `${formatCivilDate(date)} ${hour}`).toBe(fidelity);
+          changed.set(formatCivilDate(date), (changed.get(formatCivilDate(date)) ?? 0) + 1);
+        }
+      }
+    }
+    expect(Object.fromEntries(changed)).toEqual({
+      '2030-01-12': 5,
+      '2036-01-12': 5,
+      '2038-07-01': 1,
+      '2041-01-12': 5,
+      '2047-01-12': 5,
+    });
+    expect([...changed.values()].reduce((sum, count) => sum + count, 0)).toBe(HOURS_CHANGED_BY_SETTINGS);
+  }, 600_000);
 
   test('Matines : une partie que personne n’a écrite se voit, sans texte inventé', () => {
     const { office, parts } = computeHour(parseCivilDate('2026-10-07'), 'matins', INPUT);
