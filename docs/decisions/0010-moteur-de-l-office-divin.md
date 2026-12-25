@@ -93,8 +93,8 @@ concurrence, sans Écriture du jour. Le champ `kind` les distingue ; une partie 
    perdrait le choix des sections `[Ant 2]`, `[Oratio 3]`.
 2. **Férie du jour civil** pour les psaumes et pour les conditions : le samedi soir vaut 7 chez DO (`SS` l. 28), même
    quand l'office est du dimanche. `officeDate` dit le jour de l'office.
-3. **Un seul calcul pour Vêpres et Complies** : Complies reprend l'office des Vêpres. Seuls `hour` et `commemorations`
-   (vide à Complies) diffèrent. `concurrent.isCommemoratedAtVespers` parle des Vêpres : même valeur aux deux heures.
+3. **Un seul calcul pour Vêpres et Complies** : Complies reprend l'office des Vêpres. Seuls `hour`,
+   `commemorations` et `commemorationTitle` (vides à Complies ; DO vide `$dayname[2]`, `hc` l. 1441) diffèrent. `concurrent.isCommemoratedAtVespers` parle des Vêpres : même valeur aux deux heures.
 4. **Une absence n'est jamais un texte** : là où DO écrit « missing » ou « versus missing », le moteur rend
    `HourAbsence` (fichier et section cherchés). L'app l'affiche absente.
 5. **Une omission voulue porte sa raison** (`HourOmission`) : règle, temps, nature de l'office, classe, remplacée,
@@ -572,8 +572,9 @@ sauf au point 19 ; numéros du Code à vérifier)
     l. 64-85) ; *Benedicámus Dómino* avec deux « allelúja » dans l'octave de Pâques et la veille de la Septuagésime
     (l. 160-179) ; invitatoire sans *Glória Patri* au temps de la Passion (l. 103-108). (a) Comme DO, recommandé ; (b)
     attendre le bréviaire de référence (point 2).
-23. **Fête de IIe classe, puis fête de Ire classe** (relevé par L6 ; aucun soir de 2020-2050, le premier est le 31 mai
-    2051, la Vierge Reine avant la Fête-Dieu). Le tableau de la concurrence dit « Vêpres du suivant, rien du jour » (code
+23. **Fête de IIe classe, puis fête de Ire classe** (relevé par L6). Aucun soir de 2020-2050. Avant : 31 mai 1961 et
+    1972, la Vierge Reine avant la Fête-Dieu, et 31 mai 2000, avant l'Ascension [exécuté dans DO] ; 11 mai 1983, 1988 et
+    1994, SS. Philippe et Jacques avant l'Ascension (moteur seul). Le premier après 2050 : 31 mai 2051. Le tableau de la concurrence dit « Vêpres du suivant, rien du jour » (code
     3) ; DO fait mémoire du jour, dont le rang passe 4,2 (`hc` l. 1276-1280). (a) Comme DO ; (b) comme le tableau,
     recommandé, puisqu'il est explicite. Entrée à demander à L7.
 
