@@ -3,7 +3,7 @@
 // Les jours où une règle change quelque chose : apôtre joint, triduum, défunts, dimanches d'après l'Épiphanie dits en
 // novembre, antiennes « O » d'une mémoire, mémoire écrite dans un office, litanies majeures et des Rogations. La plage
 // 2020-2050 se compare à la demande (`docs/office.md`, 8.4). La mémoire d'une vigile n'a aucun cas en 2020-2050 : la
-// fonction de DO est appelée seule, sur les quatre vigiles de 1960.
+// fonction de DO est appelée seule, sur les quatre vigiles qu'elle garde en 1960.
 // Exige aussi la base publique (npm run contenu). Aucun texte n'est écrit ici.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -33,7 +33,7 @@ const PERIODS: readonly (readonly [from: string, to: string, hours?: readonly Or
   ['2020-02-22', '2020-02-22', MAJOR_HOURS],
   ['2027-02-22', '2027-02-22'],
   ['2026-06-29', '2026-06-30'],
-  // Vendredi de la Passion : mémoire écrite dans l'office, puis dans celui d'une mémoire (S. Joseph).
+  // Vendredi de la Passion : mémoire écrite dans l'office ; puis S. Joseph ce vendredi-là, la férie en mémoire.
   ['2026-03-27', '2026-03-27', MAJOR_HOURS],
   ['2027-03-19', '2027-03-19', MAJOR_HOURS],
   // Mercredi saint au lundi de Pâques.
@@ -89,7 +89,7 @@ describe('oraison, mémoires, conclusion et litanies égales à Divinum Officium
     const units = comparisons.filter(({ status }) => status === 'blank-lines');
     expect(new Set(units.map(({ part }) => part))).toEqual(new Set(['memory']));
     const isExpected = ({ date, engine }: OrationComparison) =>
-      date === '2026-03-27' || date === '2027-03-19' || /allelúja/iu.test(engine ?? '');
+      date === '2026-03-27' || /allelúja/iu.test(engine ?? '');
     expect(units.filter((unit) => !isExpected(unit)).map(describeUnit)).toEqual([]);
   });
 

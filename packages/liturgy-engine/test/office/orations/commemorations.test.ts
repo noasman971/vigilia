@@ -178,6 +178,21 @@ describe('où se cherche chaque texte (n. 252)', () => {
     ]);
   });
 
+  test('[Name] absent, ou vidé par ses conditions : l’antienne prend le nom de l’office, l’oraison garde « N. »', () => {
+    // `replaceNdot` de DO se rabat sur le nom du gagnant ; l'oraison ne l'appelle qu'avec un nom.
+    const given = { sections: { Name: 'Festivi' } };
+    const emptied = '(rubrica 1570)\nFicti';
+    const readWith = (Name: string | null) => {
+      const memory = fromCommon.filter(({ section }) => section !== 'Name');
+      const name = Name === null ? [] : officeSections(FILE, { Name });
+      return read(createCommemoration(FILE), [...COMMONS, ...memory, ...name], given).lines;
+    };
+    for (const lines of [readWith(null), readWith(emptied)]) {
+      expect(lines).toContain('Ant. Antiphona Festivi communis.');
+      expect(lines).toContain('v. Oratio N. communis.');
+    }
+  });
+
   test('temps pascal : la forme pascale de chaque commun, et l’alléluia', () => {
     const { lines } = read(createCommemoration(FILE), [...COMMONS, ...fromCommon], {
       office: { week: 'Pasc2' },
@@ -285,16 +300,16 @@ describe('où se cherche chaque texte (n. 252)', () => {
     // Samedi 29 août 2026 : quatrième semaine d'août ; dimanche 30, la cinquième.
     const texts = [
       ...memorySections(file, { 'Ant 1': 'Antiphona Dominicæ.', 'Versum 1': 'V. V.\nR. R.' }),
-      ...officeSections('Tempora/084-6', { 'Ant 1': 'Antiphona sabbati.' }),
-      ...officeSections('Tempora/085-0', { 'Ant 1': 'Antiphona sequentis.' }),
+      ...officeSections('Tempora/084-6', { 'Ant 1': 'Antiphona sabbati.', Rank: 'Sabbatum;;Feria;;1' }),
+      ...officeSections('Tempora/085-0', { 'Ant 1': 'Antiphona sequentis.', Rank: 'Sequens;;Duplex;;5' }),
     ];
     const readAt = (side: 1 | 3, origin: 'next-day' | 'day') =>
       read(createCommemoration(file, { side, origin }), texts, {
         date: '2026-08-29',
         office: { hour: 'vespers', side, dayOfWeek: 6 },
-      }).lines[2];
-    expect(readAt(1, 'next-day')).toBe('Ant. Antiphona sequentis.');
-    expect(readAt(3, 'day')).toBe('Ant. Antiphona sabbati.');
+      }).lines.slice(1, 3);
+    expect(readAt(1, 'next-day')).toEqual(['!Memoria ficta Sequens', 'Ant. Antiphona sequentis.']);
+    expect(readAt(3, 'day')).toEqual(['!Memoria ficta Sabbatum', 'Ant. Antiphona sabbati.']);
   });
 });
 
