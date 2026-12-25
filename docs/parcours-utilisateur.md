@@ -61,12 +61,13 @@ La page explique ce qui change ce jour-là, en français, à sa place. Elle ne l
   demain peut aussi en garder une, si aucune place du jour n'attend : c'est la messe de minuit.
 - Mettre « Reprendre là où j'étais » sur « Non » oublie la place tout de suite.
 - Sans place à reprendre, une longue messe montre d'abord son début ; le reste suit tout seul.
+- Tourner le téléphone garde la ligne sous les yeux, à la messe comme à l'office, même au fil de plusieurs tours.
 
 ## Office : une heure du jour
 
 L'onglet Office ouvre une heure, pas une liste : le premier mot de la prière est à une touche. Sous le titre, les huit
-heures du jour. **Codé, pas essayé à l'écran** (ni émulateur, ni téléphone, ni lecteur d'écran). Les phrases entre
-guillemets sont à valider.
+heures du jour. **Essayé sur l'émulateur Android** (Expo Go, 25 décembre 2026) ; ni sur un vrai téléphone, ni
+avec un lecteur d'écran. Les phrases entre guillemets sont à valider.
 
 - **Celles qui s'ouvrent** : Complies seulement, la seule heure que le moteur compose en entier. Les sept autres se voient,
   plus pâles. Une touche ouvre une feuille : « Les Laudes ne sont pas encore disponibles dans l'app. » Aucune date

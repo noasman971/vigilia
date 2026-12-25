@@ -75,6 +75,19 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Corrigé
+
+Quatre défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
+
+- **Tourner le téléphone garde la ligne lue**, à la messe comme à Complies. Chaque tour en faisait perdre un peu, jusqu'à
+  plusieurs parties. Vérifié : 25 allers-retours à la messe et 45 à Complies, sans un écart.
+- **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
+  avancer. » était coupé. Texte masqué, le compte tient sur une ligne.
+- **Textes courts coupés en deux** (« Répons / bref », « Lectio / brevis », « Veni / Creator ») : ils tiennent sur leur ligne. Un
+  jeudi, la date pouvait même perdre son année. À 200 %, un texte long passe toujours à la ligne.
+- **Tourner le téléphone ne fait plus qu'une mise en page**, au lieu de deux presque à chaque fois. Un court instant reste
+  visible sur l'émulateur, le temps de recouper le texte.
+
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 
 Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
@@ -106,7 +119,7 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 - **App : Complies dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du texte,
   reprise pendant trois heures. Les sept autres heures se voient et se disent pas encore disponibles. « Complies » est aussi
-  dans Aujourd'hui, et se dit « maintenant » le soir. Pas essayé à l'écran.
+  dans Aujourd'hui, et se dit « maintenant » le soir. Essayé sur l'émulateur Android seulement.
 - App : passé minuit, les Complies commencées la veille se reprennent ; de minuit à 3 h, l'onglet propose celles d'hier. La
   date est toujours écrite.
 - App : un numéro de verset au milieu d'une ligne ne se colle plus au mot qui le suit.

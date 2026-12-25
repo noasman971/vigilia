@@ -127,6 +127,18 @@ La page de la messe a trois particularités :
   que « Revenir à » garde ; il sert une fois, puis sort de l'adresse. Une partie inconnue, ou que cette messe omet, est
   ignorée.
 
+Trois règles de mise en page, chacune née d'un défaut vu à l'écran (25 décembre 2026, émulateur Android, Expo Go) :
+
+- **La largeur utile vient de `layout/use-safe-window.ts`**, qui part de la taille mesurée de l'app (`useSafeAreaFrame`). Dans
+  Expo Go sous Android, `useWindowDimensions` a déjà ôté l'encoche et les barres ; ailleurs, non : l'encoche s'y ôtait deux
+  fois. Un dessin qui suit un cadre prend sa place par `onLayout` (tour du chapelet).
+- **Un arrêt de la page ne vient pas toujours du lecteur** (`reading/page-rest.ts`). Téléphone tourné, la page est recoupée et
+  bouge toute seule. La ligne tenue ne se relève que si le lecteur a bougé ; sinon elle se remet à sa place. Le défilement se
+  mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement.
+- **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
+  d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
+  (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
+
 La page d'une heure de l'office réemploie celle de la messe (`reading/`, `prayer-text/`, `sheets/`). Ce qui lui est propre,
 dans `screens/office/` :
 
@@ -165,6 +177,9 @@ L'ordinaire se cherche à part de l'index, car la base le garde en une seule sec
 | `test-ui/` | Jest (`jest-expo`) et React Native Testing Library | Les écrans : ce qui s'affiche, ce qu'une touche ouvre |
 
 Pourquoi deux outils : un écran demande Babel et les simulacres d'Expo, que Jest a et que Vitest n'a pas.
+
+Page de lecture dans Jest : `test-ui/support/reading-page.ts` simule la hauteur des blocs et le défilement ; le test y donne
+lui-même les gestes, les arrêts et le téléphone tourné.
 
 Jest ne voit ni la mise en page, ni les polices, ni la fluidité, ni la voix du lecteur d'écran. Un rendu se juge
 sur un appareil : captures dans les trois thèmes, à 100 et 200 %.

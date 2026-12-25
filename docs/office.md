@@ -430,7 +430,7 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   diacre » : ADR 0010, section 10, point 9.
 - **Vérifié** le 25 décembre 2026 : sur les 365 Complies de 2026, les blocs affichés redonnent, mot à mot, le texte que rend le
   moteur, signes du tableau traduits ; seule la longueur des blancs n'est pas comparée
-  (`apps/mobile/test-content/screens/office/hour-page.test.ts`). **Pas essayé à l'écran.**
+  (`apps/mobile/test-content/screens/office/hour-page.test.ts`). À l'écran, vu sur l'émulateur Android seulement.
 
 ## 5. Matines
 

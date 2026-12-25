@@ -68,7 +68,7 @@ thème et chaque couleur.
 
 ## Office
 
-Réalisé d'après la maquette acceptée ; **pas essayé à l'écran**. Page de lecture, fil, lampe et feuilles sont ceux de la
+Réalisé d'après la maquette acceptée ; essayé sur l'émulateur Android seulement (25 décembre 2026). Page de lecture, fil, lampe et feuilles sont ceux de la
 messe : rien n'est redessiné.
 
 - **Tête** : la date (elle ouvre le calendrier), le nom de l'heure en grand titre, l'office en latin, sa couleur, entre
@@ -94,6 +94,8 @@ messe : rien n'est redessiné.
 | Main gauche | Le fil et les barres changent de côté |
 | Lecteur d'écran | Titres navigables, signes remplacés par un mot (« Verset », « Répons »), rubriques annoncées (« Rubrique : … Texte : … »), barres jamais masquées, décor ignoré |
 | Écran couché | Même app, dans la largeur que laissent l'encoche et les boutons. Pendant la messe, la rangée de lecture et les onglets partagent une ligne ; sur deux lignes si un nom ne tient plus |
+| Téléphone tourné | La ligne lue reste à sa place, sans glisser d'un tour à l'autre |
+| Texte court | Dans une rangée, il prend la place libre, jamais une case à sa mesure : Android 15 peut y couper « Répons / bref » (`src/ui/app-text.tsx`) |
 | Grand titre | Il rapetisse si son mot le plus long dépasse la colonne ; un mot n'est jamais coupé |
 | Langue | `la` déclaré sur le latin. Sans effet avec TalkBack : React Native ne le transmet pas à Android |
 
