@@ -1,5 +1,5 @@
 // Hymne, capitule, répons bref et verset des petites heures et de Complies, d'après horas/specials/hymni.pl (`gethymn`
-// l. 26-48) et horas/specials/capitulis.pl (`minor_reponsory` l. 161-226, `capitulum_minor` l. 228-257) de Divinum
+// l. 23-45) et horas/specials/capitulis.pl (`minor_reponsory` l. 161-226, `capitulum_minor` l. 228-257) de Divinum
 // Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 /**
  * Hymne, capitule, répons bref et verset (`docs/office.md`, sections 6.3 et 9). Chaque fonction rend le texte de la
@@ -13,6 +13,7 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import type { HourAbsence, MinorHour } from '../office-types.ts';
+import { OFFICE_PRAYERS_FILE } from '../prayers/prayer-texts.ts';
 import { finishShortResponsory } from '../prayers/seasonal-alleluia.ts';
 import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
 import { readFileText, type OfficeText } from '../texts/office-texts.ts';
@@ -86,11 +87,24 @@ const SEPARATOR = '_';
 const splitLines = (found: OfficeText | HourAbsence | null): readonly string[] =>
   found === null || 'kind' in found ? [] : found.text.trimEnd().split('\n');
 
-/** Texte, ses lignes remplacées ; une absence reste telle. */
-const replaceLines = <Found extends OfficeText | HourAbsence | null>(
+/** Texte où le *Glória Patri* des répons s'écrit comme un autre : `finishShortResponsory` le marque à tout répons. */
+const ignoreGloriaMark = (text: string): string => text.trimEnd().replaceAll('&Gloria1', '&Gloria');
+
+/**
+ * Texte, ses lignes remplacées. Si « Allelúja » l'a changé, la prière qui donne le mot s'ajoute à ses sources, comme
+ * pour une antienne (`completeAntiphon`). Une absence reste telle.
+ */
+function replaceLines<Found extends OfficeText | HourAbsence | null>(
+  { texts }: MinorHourContext,
   found: Found,
   lines: readonly string[],
-) => (found === null || 'kind' in found ? found : { ...found, text: lines.join('\n') });
+): Found | OfficeText {
+  if (found === null || 'kind' in found) return found;
+  const text = lines.join('\n');
+  if (ignoreGloriaMark(text) === ignoreGloriaMark(found.text)) return { ...found, text };
+  const word = readFileText(texts, OFFICE_PRAYERS_FILE, 'Alleluia');
+  return { text, sources: [...found.sources, ...(word?.sources ?? [])] };
+}
 
 /**
  * Répons bref et verset tels qu'ils se disent : le *Glória Patri* des répons, et les « Allelúja » du temps pascal
@@ -106,8 +120,8 @@ export function finishResponsory(
   const separated = first.length === 0 ? second : [...first, SEPARATOR, ...second];
   const lines = finishShortResponsory(getPrayerContext(context), separated);
   return {
-    responsory: replaceLines(responsory, lines.slice(0, first.length)),
-    versicle: replaceLines(versicle, lines.slice(lines.length - second.length)),
+    responsory: replaceLines(context, responsory, lines.slice(0, first.length)),
+    versicle: replaceLines(context, versicle, lines.slice(lines.length - second.length)),
   };
 }
 
