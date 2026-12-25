@@ -69,11 +69,15 @@ function countEmptySections(hour: OracleHourName): Readonly<Record<string, numbe
 }
 
 describe('heures entières', () => {
-  // Triduum et fidèles défunts : l'office écrit Complies en entier ; les petites heures, le 2 novembre seulement.
+  // Triduum et fidèles défunts : l'office écrit Complies en entier ; Prime et les petites heures, le 2 novembre seulement ;
+  // Laudes et Vêpres, jamais.
   test.each([
+    ['Laudes', 0],
+    ['Prima', 1],
     ['Tertia', 1],
     ['Sexta', 1],
     ['Nona', 1],
+    ['Vespera', 0],
     ['Completorium', 4],
   ] as const)('%s égale à DO, étiquettes, lignes et texte affiché', (hour, specialHours) => {
     expect(comparison.differences.filter((difference) => difference.hour === hour)).toEqual([]);
@@ -85,7 +89,15 @@ describe('heures entières', () => {
   });
 
   test('chaque heure que le moteur dit entière est jugée ici', () => {
-    expect([...comparison.countsByHour.keys()]).toEqual(['Tertia', 'Sexta', 'Nona', 'Completorium']);
+    expect([...comparison.countsByHour.keys()]).toEqual([
+      'Laudes',
+      'Prima',
+      'Tertia',
+      'Sexta',
+      'Nona',
+      'Vespera',
+      'Completorium',
+    ]);
   });
 
   test('rien n’est égal faute de texte, sauf ce que le triduum et l’octave de Pâques omettent', () => {
@@ -100,5 +112,24 @@ describe('heures entières', () => {
         Conclusio: 3,
       });
     }
+    // Prime : de même, et ce qu'elle a en propre, au triduum.
+    expect(countEmptySections('Prima')).toEqual({
+      Incipit: 3,
+      Hymnus: 10,
+      'Capitulum Responsorium Versus': 3,
+      Martyrologium: 3,
+      'De Officio Capituli': 3,
+      'Lectio brevis': 3,
+      Conclusio: 3,
+    });
+    // Laudes et Vêpres : pas de début au triduum ni aux défunts. Preces dites aux Cendres et le mercredi saint ; à Laudes
+    // aussi, le samedi des Quatre-Temps de Carême (24 février 2024), dont les Vêpres sont déjà du dimanche.
+    const omitted = { Incipit: 4, Conclusio: 3 };
+    expect(countEmptySections('Laudes')).toEqual({ ...omitted, 'Preces Feriales': DAY_COUNT - 3 });
+    expect(countEmptySections('Vespera')).toEqual({
+      ...omitted,
+      'Capitulum Hymnus Versus': 3,
+      'Preces Feriales': DAY_COUNT - 2,
+    });
   });
 });
