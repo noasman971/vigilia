@@ -67,7 +67,10 @@ function composeItems(
   return composed;
 }
 
-/** Paragraphe rendu ; il est coupé à chaque appel qui a ses propres paragraphes. */
+/**
+ * Paragraphe rendu ; il est coupé à chaque appel qui a ses propres paragraphes. Sans titre ni morceau (il ne restait que des
+ * lignes vides, après une leçon de Matines par exemple), il n'est pas rendu.
+ */
 function composeBlock(
   context: HourContext,
   { title, items }: HourScriptBlock,
@@ -77,15 +80,15 @@ function composeBlock(
   const call = items[at];
   if (call?.kind !== 'call') {
     const texts = items.filter((item) => item.kind !== 'call');
-    return [{ title, items: composeItems(context, texts, circumstances) }];
+    const composed = composeItems(context, texts, circumstances);
+    return title === null && composed.length === 0 ? [] : [{ title, items: composed }];
   }
   const compose = (block: HourScriptBlock): readonly HourBlock[] =>
     composeBlock(context, block, circumstances);
-  const after = items.slice(at + 1);
   return [
-    ...(at === 0 && title === null ? [] : compose({ title, items: items.slice(0, at) })),
+    ...compose({ title, items: items.slice(0, at) }),
     ...(call.blocks ?? []).flatMap(compose),
-    ...(after.length === 0 ? [] : compose({ title: null, items: after })),
+    ...compose({ title: null, items: items.slice(at + 1) }),
   ];
 }
 

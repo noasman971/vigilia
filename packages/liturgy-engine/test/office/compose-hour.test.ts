@@ -9,6 +9,7 @@ import {
   type HourProviders,
   type HourScriptCall,
   type HourScriptItem,
+  type HourScriptPart,
   type HourSectionContent,
   type ProvidedSectionTitle,
 } from '../../src/office/hour-provider.ts';
@@ -169,9 +170,25 @@ describe('composeHour : une heure du gabarit', () => {
       expect(nested).toMatchObject({ isAssembled: false, blocks: [['Nocturnus'], ['Lectio 1']] });
     });
 
-    it('premier d’un paragraphe sans titre : aucun paragraphe vide', () => {
+    it('premier d’un paragraphe sans titre, ou suivi de lignes vides : aucun paragraphe vide', () => {
       const lesson = [{ title: 'Lectio 1', items: [script('Lectio ficta.')] }];
-      expect(readPsalmody([callLesson(lesson)], null).blocks).toEqual([['Lectio 1', 'Lectio ficta.']]);
+      const said = ['Lectio 1', 'Lectio ficta.'];
+      expect(readPsalmody([callLesson(lesson)], null).blocks).toEqual([said]);
+      const gap = script('\n');
+      expect(readPsalmody([callLesson(lesson), gap, callLesson(lesson), gap], null).blocks).toEqual([
+        said,
+        said,
+      ]);
+      const pending = readPsalmody([script('V. Ante.'), callLesson(null), gap]);
+      expect(pending).toMatchObject({ isAssembled: false, blocks: [['Nocturnus', 'V. Ante.']] });
+      // Le script, lui, garde les lignes vides de DO.
+      expect(pending.script).toBe('!Nocturnus\nV. Ante.\n&lectio(1)\n\n');
+    });
+
+    it('rien que des appels qui attendent : la partie n’est pas assemblée, et n’est pas une omission', () => {
+      const part = { key: 'psalmody', omission: null, blocks: [{ title: null, items: [callLesson(null)] }] };
+      const hour = compose({}, laudsWith('Psalmi', { parts: [part as HourScriptPart] }));
+      expect(partOf(hour, 'psalmody')).toMatchObject({ blocks: [], omission: null, isAssembled: false });
     });
   });
 
@@ -343,7 +360,7 @@ describe('composeHour : rien ne manque sans trace', () => {
       [{ title: null, items: [scriptOf('_'), scriptOf('Verbum.')] }],
       [{ title: null, items: [absence] }],
       [{ title: 'Titulus fictus', items: [] }],
-      // Un paragraphe vide à côté d'un paragraphe dit : la partie se dit.
+      // Un paragraphe vide à côté d'un paragraphe dit : la partie se dit, sans lui.
       [
         { title: null, items: [scriptOf('')] },
         { title: null, items: [scriptOf('Verbum.')] },
@@ -353,7 +370,7 @@ describe('composeHour : rien ne manque sans trace', () => {
       const part = { key: 'oration', blocks: given, omission: null } as const;
       const oration = partOf(compose({}, laudsWith('Oratio', { parts: [part] })), 'oration');
       expect(oration?.omission).toBeNull();
-      expect(oration?.blocks).toHaveLength(given.length);
+      expect(oration?.blocks).toHaveLength(1);
     }
   });
 });
