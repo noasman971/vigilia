@@ -3,16 +3,17 @@
 //
 // npm run liturgie:heures                                                  → la plage de hours-expected-counts.json
 // npm run liturgie:heures -- --from 2020 --to 2050 --hours-oracle <dossier> → une autre plage, un autre dossier
+// npm run liturgie:heures -- --office oracle                               → l'office pris dans l'oracle
 //
-// L'office de chaque heure est pris dans l'oracle : c'est la composition qui est jugée. Rapport avec textes, jamais
-// versionné : whole-hours.json dans --output. Codes de sortie : 0 tout est égal ; 1 une différence, ou une heure absente ;
-// 2 comparaison impossible (option, oracle, base).
+// Par défaut, le moteur choisit lui-même l'office de chaque heure. Pris dans l'oracle, seule la composition est jugée.
+// Rapport avec textes, jamais versionné : whole-hours.json dans --output. Codes de sortie : 0 tout est égal ;
+// 1 une différence, ou une heure absente ; 2 comparaison impossible (option, oracle, base).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
-import { readWholeHoursOptions, type MonthRange } from './liturgy/hours-command.ts';
+import { readWholeHoursOptions, type MonthRange, type OfficeOrigin } from './liturgy/hours-command.ts';
 import { readHoursExpectedCounts } from './liturgy/hours-expected-counts.ts';
 import { openHoursOracle } from './liturgy/hours-outputs.ts';
 import { HOURS_EXPECTED_COUNTS_PATH, HOURS_ORACLE_SCRIPTS } from './liturgy/hours-paths.ts';
@@ -20,6 +21,7 @@ import { LITURGY_EXIT_CODES } from './liturgy/liturgy-command.ts';
 import { readComparedDatabase } from './liturgy/liturgy-run.ts';
 import { computeScriptFingerprints } from './liturgy/oracle-manifest.ts';
 import {
+  createHourOpener,
   describeWholeHours,
   listWholeHoursProblems,
   runWholeHoursComparison,
@@ -35,10 +37,20 @@ const MAX_WRITTEN_DIFFERENCES = 200;
 /** Problèmes affichés au plus. */
 const MAX_PRINTED_PROBLEMS = 20;
 
-function writeReport(directory: string, range: MonthRange, comparison: WholeHoursComparison): void {
+/** D'où vient l'office, avec les mots de la console. */
+const OFFICE_ORIGIN_LABELS: Readonly<Record<OfficeOrigin, string>> = {
+  engine: 'office choisi par le moteur',
+  oracle: "office pris dans l'oracle",
+};
+
+function writeReport(
+  directory: string,
+  measured: { readonly range: MonthRange; readonly office: OfficeOrigin },
+  comparison: WholeHoursComparison,
+): void {
   mkdirSync(directory, { recursive: true });
   const report = {
-    range,
+    ...measured,
     counts: Object.fromEntries(comparison.countsByHour),
     differenceCount: comparison.differences.length,
     differences: comparison.differences.slice(0, MAX_WRITTEN_DIFFERENCES),
@@ -63,9 +75,11 @@ function runCommand(args: readonly string[]): number {
     readComparedDatabase(basePath, pinnedCommit);
     database = openContentDatabase(basePath);
     const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
-    const comparison = runWholeHoursComparison(oracle, range, base);
-    writeReport(options.output, range, comparison);
-    console.log(`Heures entières, ${range.first} à ${range.last}, politique divinum-officium.`);
+    const { office } = options;
+    const comparison = runWholeHoursComparison(oracle, range, createHourOpener(base, office));
+    writeReport(options.output, { range, office }, comparison);
+    const origin = OFFICE_ORIGIN_LABELS[office];
+    console.log(`Heures entières, ${range.first} à ${range.last}, ${origin}, politique divinum-officium.`);
     for (const line of describeWholeHours(comparison)) console.log(line);
     const problems = listWholeHoursProblems(comparison, range);
     for (const problem of problems.slice(0, MAX_PRINTED_PROBLEMS)) console.log(`Échec : ${problem}`);

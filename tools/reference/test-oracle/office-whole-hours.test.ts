@@ -1,5 +1,6 @@
 // Complies entières, composées par le moteur seul, face à Divinum Officium (DO) (npm run test:oracle ; phase 5, réunion
-// des lots L8 et L9) : étiquettes, lignes d'avant l'affichage, et tout le texte affiché. L'office est pris dans l'oracle.
+// des lots L6, L8 et L9) : étiquettes, lignes d'avant l'affichage, et tout le texte affiché. Le moteur choisit l'office ;
+// de DO, il ne reçoit que la date et l'heure.
 //
 // Échantillon court : chaque temps, le triduum, l'octave de Pâques, la Trinité, les fidèles défunts, Noël, un samedi soir et
 // une année bissextile. La plage entière se compare à la demande : npm run liturgie:heures.
@@ -12,6 +13,7 @@ import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/conten
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import {
   ASSEMBLED_HOURS,
+  createHourOpener,
   createWholeHoursComparison,
   type WholeHoursComparison,
 } from '../src/liturgy/whole-hours.ts';
@@ -47,7 +49,7 @@ beforeAll(async () => {
   }
   database = openContentDatabase(PUBLIC_DATABASE_PATH);
   const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
-  const accumulator = createWholeHoursComparison(base);
+  const accumulator = createWholeHoursComparison(createHourOpener(base, 'engine'));
   await runWithLimit(PERIODS, 2, async ([from, to]) => {
     for (const hour of await runHours({ from, to, hours: ASSEMBLED_HOURS })) accumulator.add(hour);
   });

@@ -1,6 +1,6 @@
 /**
- * Clé `script` d'une heure, côté Vigilia (phase 5, lot L8) : le script du moteur, dans la forme que `hours-keys.ts` donne
- * à l'oracle. Pas encore branchée : `hours-engine-side.ts` (lot L6) l'appellera quand toute heure sera assemblée.
+ * Clés d'une heure lues dans son script, côté Vigilia (phase 5, lot L8), dans la forme que `hours-keys.ts` donne à
+ * l'oracle : `script`, et `versicleInPlaceOfChapter`. Appelées par `hours-engine-side.ts`.
  */
 import { listScriptSections, type HourScript } from '@vigilia/liturgy-engine';
 import type { ComparableValue } from './comparable-day.ts';
@@ -26,4 +26,18 @@ export function readHourScriptValue(script: HourScript): ComparableValue {
     text === null ? [] : [formatHourSection(label, text)],
   );
   return values.length === sections.length ? values : null;
+}
+
+/**
+ * Valeur de la clé `versicleInPlaceOfChapter` : le verset dit à la place du capitule (règle `Capitulum Versum 2`).
+ * @param script Script de l'heure (`buildHourScript`).
+ * @returns Le verset, ou `null` si l'heure a son capitule, ou ni l'un ni l'autre.
+ */
+export function readVersicleInPlaceOfChapter({ sections }: HourScript): ComparableValue {
+  const isReplaced = ({ title, parts }: HourScript['sections'][number]): boolean =>
+    title !== null &&
+    title.startsWith('Capitulum') &&
+    parts.some(({ omission }) => omission?.reason === 'replaced');
+  const texts = listScriptSections(sections.filter(isReplaced));
+  return normalizeHourText(texts[0]?.text ?? null);
 }

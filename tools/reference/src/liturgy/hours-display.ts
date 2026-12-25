@@ -1,10 +1,11 @@
 /**
  * Heure du moteur sous la forme que Divinum Officium (DO) affiche, et ce que cette mise en page ajoute, ôté des deux
- * côtés : pour comparer un texte entier (phase 5, lots L5 et L8). `displayVerse` suit horasscripts.pl (`handleverses`
- * l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
- * THIRD_PARTY_LICENSES.md.
+ * côtés : pour comparer un texte entier, clé `text` (phase 5, lots L5 et L8). `displayVerse` suit horasscripts.pl
+ * (`handleverses` l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
+ * licence : THIRD_PARTY_LICENSES.md.
  */
 import type { ComposedHour, HourItem, PsalmPiece, PsalmReading } from '@vigilia/liturgy-engine';
+import type { OracleHour } from './hours-line.ts';
 
 /** Verset tel que DO le montre : lettre et flexe ôtées, numéro et parenthèse en rubrique. */
 export function displayVerse(line: string): string {
@@ -62,13 +63,28 @@ export const removeLayout = (text: string): string =>
     .replace(/^\s*[vr]\.\s/gmu, '')
     .replace(/[\s_~{}]+/gu, '');
 
+/** Renseignement de DO au bout d'une étiquette (« {anticipatur} »), que le moteur ne rend pas. */
+const LABEL_COMMENT = /<<\{[^{}]*\}>>/gu;
+
 /**
- * Heure composée, telle que DO l'affiche, sans mise en page.
- * @param hour Heure composée.
- * @param hasOwnTitles Vrai pour une heure écrite en entier, qui a ses propres titres ; les étiquettes du gabarit se
- *   comparent à part.
+ * Heure de l'oracle, telle que DO l'affiche, sans mise en page. Les étiquettes du gabarit sont ôtées : elles se comparent
+ * à part (clé `script`).
+ * @param hour Heure de l'oracle.
  */
-export function displayHour({ parts }: ComposedHour, hasOwnTitles: boolean): string {
+export function displayOracleHour({ sections }: Pick<OracleHour, 'sections'>): string {
+  const displays = sections.map(({ label, display }) =>
+    label === '' ? (display ?? '') : (display ?? '').replace(/^.*\n?/u, ''),
+  );
+  return removeLayout(displays.join('\n').replace(LABEL_COMMENT, ''));
+}
+
+/**
+ * Heure composée, telle que DO l'affiche, sans mise en page ni étiquette du gabarit. Une heure que l'office écrit en
+ * entier (partie `special`) a ses propres titres : ils restent.
+ * @param hour Heure composée.
+ */
+export function displayHour({ parts }: Pick<ComposedHour, 'parts'>): string {
+  const hasOwnTitles = parts.some(({ key }) => key === 'special');
   const lines = parts.flatMap(({ title, blocks }) => [
     ...(hasOwnTitles && title !== null ? [title] : []),
     ...blocks.flatMap((block) => [

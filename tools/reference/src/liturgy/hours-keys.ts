@@ -13,6 +13,7 @@
  */
 import type { ComparableValue } from './comparable-day.ts';
 import { identifyOfficeCommemoration } from './commemoration-key.ts';
+import { displayOracleHour } from './hours-display.ts';
 import {
   ORACLE_HOUR_NAMES,
   type HourListPart,
@@ -123,9 +124,13 @@ function readScript({ sections }: OracleHour): ComparableValue {
   return sections.map(({ label, script }) => normalizeScriptLines(`#${label}\n${script ?? ''}`));
 }
 
-/** Heure entière telle que Divinum Officium l'affiche, balises HTML ôtées. */
-function readDisplay({ sections }: OracleHour): ComparableValue {
-  return normalizeHourText(sections.flatMap(({ display }) => display ?? []).join('\n\n'));
+/**
+ * Heure entière telle que Divinum Officium l'affiche, mise en page ôtée : balises, blancs, étiquettes. Ces dernières sont
+ * dans `script`.
+ */
+function readDisplay(hour: OracleHour): ComparableValue {
+  const text = displayOracleHour(hour);
+  return text === '' ? null : text;
 }
 
 /** Clés, dans l'ordre des rapports. */

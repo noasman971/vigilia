@@ -26,7 +26,7 @@ export const HOURS_COMPARE_USAGE =
 
 /** Rappel de l'usage de la comparaison des heures entières. */
 export const WHOLE_HOURS_USAGE =
-  'Usage : npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] ' +
+  'Usage : npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] ' +
   '[--hours-oracle <dossier>] [--base <base>] [--output <dossier>]';
 
 /** Plage de mois civils « AAAA-MM », bornes comprises. */
@@ -57,8 +57,15 @@ export type HoursCompareOptions = {
   readonly base: string;
 };
 
+/** D'où vient l'office d'une heure entière : `engine`, le moteur le choisit ; `oracle`, il est lu dans l'oracle. */
+export const OFFICE_ORIGINS = ['engine', 'oracle'] as const;
+
+/** Origine de l'office. */
+export type OfficeOrigin = (typeof OFFICE_ORIGINS)[number];
+
 /** Options de la comparaison des heures entières (chemins absolus). */
 export type WholeHoursOptions = {
+  readonly office: OfficeOrigin;
   /** Plage demandée, ou `null` : celle de `hours-expected-counts.json`. */
   readonly range: MonthRange | null;
   readonly hoursOracle: string;
@@ -178,6 +185,15 @@ export function readHoursCompareOptions(args: readonly string[]): HoursCompareOp
   };
 }
 
+/** Origine de l'office demandée ; le moteur sans rien dire. */
+function readOfficeOrigin(value: string | undefined, usage: string): OfficeOrigin {
+  if (value === undefined) return 'engine';
+  const origin = OFFICE_ORIGINS.find((candidate) => candidate === value);
+  if (origin === undefined)
+    throw new Error(`--office : engine ou oracle attendu, reçu « ${value} ».\n${usage}`);
+  return origin;
+}
+
 /**
  * Lit les options de la comparaison des heures entières.
  * @param args Arguments.
@@ -187,11 +203,12 @@ export function readWholeHoursOptions(args: readonly string[]): WholeHoursOption
   const usage = WHOLE_HOURS_USAGE;
   const { values } = readRawOptions(args, {
     flags: [],
-    values: ['--from', '--to', '--hours-oracle', '--base', '--output'],
+    values: ['--office', '--from', '--to', '--hours-oracle', '--base', '--output'],
     usage,
   });
   const base = values.get('--base');
   return {
+    office: readOfficeOrigin(values.get('--office'), usage),
     range: readRange(values, usage),
     hoursOracle: resolveRepositoryPath(values.get('--hours-oracle') ?? DEFAULT_HOURS_OUTPUT_DIRECTORY),
     base: base === undefined ? null : resolveRepositoryPath(base),

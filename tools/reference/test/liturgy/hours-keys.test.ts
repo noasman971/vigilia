@@ -138,12 +138,21 @@ describe('valeurs', () => {
     expect(read('hours.lauds.script', hour)).toEqual([`#Pars ficta\n${expected}`]);
   });
 
-  test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché', () => {
+  test('heure entière : étiquettes et lignes d’avant l’affichage, ou texte affiché sans sa mise en page', () => {
     const [section] = createHour().sections;
     const hour = createHour({
       sections: [section!, { ...section!, label: 'Vacua', script: null, display: null }],
     });
     expect(read('hours.lauds.script', hour)).toEqual(['#Pars ficta\nLinea ficta.\n&voca\n', '#Vacua\n']);
-    expect(read('hours.lauds.text', hour)).toBe('Linea ficta.\nTextus.\n');
+    // L'étiquette et les blancs ne comptent pas ; une heure sans aucun texte vaut `null`.
+    const display = 'Pars ficta <<{anticipatur}>>\n/:1:/ Linea ficta.<br/>\nTextus.';
+    const shown = createHour({
+      sections: [
+        { ...section!, display },
+        { ...section!, display: null },
+      ],
+    });
+    expect(read('hours.lauds.text', shown)).toBe('1Lineaficta.Textus.');
+    expect(read('hours.lauds.text', createHour({ sections: [] }))).toBeNull();
   });
 });

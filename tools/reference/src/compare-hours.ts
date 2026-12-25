@@ -9,7 +9,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DEFAULT_CONTENT_PATHS, describeError, readDivinumOfficiumConfig } from '@vigilia/content-builder';
-import { readCalendarData } from '@vigilia/content-reader';
+import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import { readHoursCompareOptions, type HoursCompareOptions } from './liturgy/hours-command.ts';
 import { runHoursComparison, type HoursCompareOutcome } from './liturgy/hours-compare-run.ts';
@@ -100,11 +100,12 @@ export function runHoursCompareCommand(args: readonly string[]): number {
     const pinnedCommit = readDivinumOfficiumConfig(DEFAULT_CONTENT_PATHS.divinumOfficiumConfig).commit;
     readComparedDatabase(options.base, pinnedCommit);
     database = openContentDatabase(options.base);
+    const base = { data: readCalendarData(database.rows), texts: createTextLookup(database.rows) };
     const outcome = runHoursComparison(options, {
       pinnedCommit,
       scripts: computeScriptFingerprints(HOURS_ORACLE_SCRIPTS),
       expected: readHoursExpectedCounts(HOURS_EXPECTED_COUNTS_PATH),
-      side: createEngineHoursSide(readCalendarData(database.rows)),
+      side: createEngineHoursSide(base),
     });
     writeReports(outcome, options.output);
     printOutcome(outcome, options);

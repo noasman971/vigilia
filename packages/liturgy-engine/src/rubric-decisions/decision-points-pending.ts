@@ -33,9 +33,9 @@ export const DECISION_POINTS_PENDING: readonly RubricDecisionId[] = [
 export const DECISION_POINTS_OUTSIDE_PHASE_2: readonly RubricDecisionId[] = ['lowMassIncensation'];
 
 /**
- * Décisions de l'office (phase 5) dont le point est écrit, mais que la comparaison (`liturgie:comparer`) ne voit pas
- * encore : elle ne compose aucune heure, et `liturgie:heures` ne suit que la politique de fidélité. Leur réglage a un
- * effet ; leur impact n'est pas mesuré. Une entrée passe dans `DECISION_POINTS_OUTSIDE_PHASE_2` avec sa ligne d'impact et
+ * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré. La comparaison du
+ * calendrier et de la messe (`liturgie:comparer`) ne compose aucune heure ; celle des heures (`--hours`) voit les textes
+ * de Complies sous les réglages courants, mais n'essaie pas une option (`--decision`). Une entrée passe dans `DECISION_POINTS_OUTSIDE_PHASE_2` avec sa ligne d'impact et
  * ses jours de désaccord au registre, jamais avant : les méta-tests du registre et du dossier les exigent.
  */
 export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
