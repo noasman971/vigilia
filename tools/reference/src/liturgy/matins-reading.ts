@@ -2,21 +2,23 @@
  * Matines telles que l'oracle des heures les donne (`content`), lues par le moteur (phase 5, lot L12) : clés `invitatory`,
  * `hymn`, `nocturns`, `absolutions` et `benedictions`. Leçons, répons et *Te Deum* : lot L13.
  *
- * L'invitatoire et l'hymne sont lus par la table que lit `composeHour` (`MATINS_PROVIDERS`) : un mauvais branchement se
+ * L'invitatoire et l'hymne sont lus par la table que lit `composeHour` (`HOUR_PROVIDERS`) : un mauvais branchement se
  * voit. Les nocturnes viennent du plan (`selectMatinsNocturns`) ; leur script est jugé à part, par `compareHourScript`.
  */
 import {
   selectMatinsNocturns,
   type MatinsNocturns,
 } from '../../../../packages/liturgy-engine/src/office/matins/matins-plan.ts';
+import { buildNocturnPsalmody } from '../../../../packages/liturgy-engine/src/office/matins/providers.ts';
 import {
-  buildNocturnPsalmody,
-  MATINS_PROVIDERS,
-  type MatinsProvider,
-} from '../../../../packages/liturgy-engine/src/office/matins/providers.ts';
-import type { MatinsContext } from '../../../../packages/liturgy-engine/src/office/matins/matins-context.ts';
-import type { HourScriptItem } from '../../../../packages/liturgy-engine/src/office/hour-provider.ts';
-import { omitsSection, readOfficeText, type HourAbsence, type OfficeText } from '@vigilia/liturgy-engine';
+  HOUR_PROVIDERS,
+  omitsSection,
+  readOfficeText,
+  type HourAbsence,
+  type HourContext,
+  type HourScriptItem,
+  type OfficeText,
+} from '@vigilia/liturgy-engine';
 import type { OracleHourContent } from './hours-line.ts';
 
 /** Clés de `content` que ce lot rend. */
@@ -51,9 +53,11 @@ function describeItem(item: HourScriptItem): string {
 const describeItems = (items: readonly HourScriptItem[]): string => items.map(describeItem).join('\n');
 
 /** Texte d'une partie seule sous son titre, ou `null` si la [Rule] l'omet : `composeHour` ne l'appelle pas. */
-function readPart(context: MatinsContext, title: string, provide: MatinsProvider): string | null {
+function readPart(context: HourContext, title: 'Invitatorium' | 'Hymnus'): string | null {
   if (omitsSection(context.rules.office, title, 'matins')) return null;
-  return provide(context)
+  const provide = HOUR_PROVIDERS.matins?.[title];
+  if (provide === undefined) throw new Error(`Titre sans fournisseur : « ${title} » (matins).`);
+  return provide(context, { title, progress: { hasPreces: false, hasLitany: false } })
     .parts.flatMap(({ blocks }) => blocks.map(({ items }) => describeItems(items)))
     .join('\n');
 }
@@ -77,14 +81,13 @@ function readNocturns(found: MatinsNocturns | HourAbsence): Omit<MatinsContent, 
 
 /**
  * Textes de Matines, avant `normalizeHourText`.
- * @param context Contexte de l'heure (un `HourContext` convient).
+ * @param context Contexte de l'heure.
  */
-export function readMatinsContent(context: MatinsContext): MatinsContent {
+export function readMatinsContent(context: HourContext): MatinsContent {
   if (readOfficeText(context.texts, context.texts.winner, 'Special Matutinum') !== null) return NOTHING;
-  const { Invitatorium: provideInvitatory, Hymnus: provideHymn } = MATINS_PROVIDERS.matins;
   return {
-    invitatory: readPart(context, 'Invitatorium', provideInvitatory),
-    hymn: readPart(context, 'Hymnus', provideHymn),
+    invitatory: readPart(context, 'Invitatorium'),
+    hymn: readPart(context, 'Hymnus'),
     ...readNocturns(selectMatinsNocturns(context)),
   };
 }
