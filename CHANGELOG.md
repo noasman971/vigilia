@@ -87,6 +87,10 @@ vrai téléphone.
   erreur n'efface rien. iPhone : la clé va dans le trousseau. Android : dans Expo Go, pour essayer ; un build n'écrit rien tant que
   le module qui gardera la clé n'existe pas. Deux paquets de plus : `expo-crypto` et `expo-secure-store` (MIT). Essayé à l'émulateur Android,
   dans Expo Go : écrire, arrêter l'app, relire. Ni verrou, ni écran.
+- **Coffre du carnet, corrigé après relecture** : une note n'est plus dite gardée si le téléphone a perdu la clé ; un téléphone muet ne
+  bloque plus le coffre, sauf pendant qu'il garde la clé ; un carnet écrit par une version plus récente n'est plus dit abîmé ; la
+  taille du fichier ne trahit plus la plus longue page jamais écrite ; clé et texte en clair mis à zéro dès qu'ils ne servent plus.
+  `docs/vie-privee.md` dit ce que voit quand même qui lit les fichiers du téléphone, et la limite de l'iPhone.
 
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 

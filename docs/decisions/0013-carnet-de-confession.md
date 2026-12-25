@@ -43,7 +43,7 @@ Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une doc
 | Donnée | Gardée ? | Où | Disparaît |
 |---|---|---|---|
 | Une page de notes, en texte libre (point 16) | Oui | Base chiffrée | Quand la personne l'efface |
-| Jour de la dernière écriture | Oui : il sert à demander si de vieilles notes sont encore utiles | Base chiffrée | Avec les notes |
+| Jour de la dernière écriture | Oui : il sert à demander si de vieilles notes sont encore utiles | Base chiffrée ; la date du fichier le dit aussi, en clair | Avec les notes |
 | Jour de la dernière confession | Non au départ ; seulement si elle le demande (point 5) | Base chiffrée | À la main, ou avec le carnet |
 | Verrou allumé ou éteint | Oui | Avec la clé, dans la même entrée | Avec la clé |
 | Effacement commencé, pas fini | Le temps de finir | Base des préférences | À la fin de l'effacement |
@@ -51,8 +51,16 @@ Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une doc
 **Jamais gardé, ni en clair ni chiffré** : nombre de notes ou de confessions, historique, statistiques, nom du confesseur, lieu,
 questions de l'examen lues ou touchées, avancement, recherche, brouillon effacé.
 
-**Ce qui se voit quand même.** Un fichier existe dès la première note. Qui lit les fichiers du téléphone sait donc que le
-carnet a servi, pas ce qu'il dit. Rien n'est créé avant la première note, et rien ne doit rester après l'effacement (essai E7).
+**Ce qui se voit quand même.** Un fichier existe dès la première note. Qui lit les fichiers du téléphone (accès root, menace 21)
+sait donc :
+- que le carnet a servi ;
+- le jour et l'heure de la dernière écriture, par la date du fichier ;
+- combien d'écritures il y a eu environ : SQLite les compte au début de tout fichier (octets 24 à 27, vérifié). Une écriture suit
+  chaque pause : ce n'est ni un nombre de notes, ni un nombre de confessions ;
+- la longueur du texte présent, à 4 Ko près. Pas celle d'un texte plus long, ôté depuis (section 5.4).
+
+Il ne sait pas ce que disent les notes. L'app ne montre rien de cela. Chiffrer ne le cache pas ; effacer l'ôte, avec le fichier.
+Rien n'est créé avant la première note, et rien ne doit rester après l'effacement (essai E7).
 
 ### Après la confession
 
@@ -92,7 +100,7 @@ peut rien, et le dit à la personne.
 | 16 | Notifications | Aucune, jamais. La confession n'est pas une destination de rappel | Protégé |
 | 17 | Journaux et rapports d'erreur | Aucun texte, aucun nom parlant : l'entrée de la clé s'appelle `vault`. « Voir le détail » ne montre qu'un code d'erreur | Protégé |
 | 18 | Fichiers temporaires, état de l'écran | Aucun fichier en clair. SQLite garde ses calculs en mémoire (`SQLITE_TEMP_STORE=2`, vérifié) et ne reçoit que du chiffré. Android met le texte d'un champ dans l'état qu'il garde de l'écran (vérifié dans `TextView` et `EditText`) : le module l'en retire | Protégé, à prouver (essai E11) |
-| 19 | Mémoire de l'app | À la fermeture du carnet, l'app oublie le texte et la clé. JavaScript ne permet pas d'écraser une chaîne : une trace peut rester jusqu'à l'arrêt | Réduit |
+| 19 | Mémoire de l'app | À la fermeture du carnet, l'app oublie le texte et la clé. Les octets de la clé et du texte en clair sont mis à zéro dès qu'ils ne servent plus, et la clé native est lâchée après chaque emploi. JavaScript ne permet pas d'écraser une chaîne, et rien ne dit que le système efface la clé native : une trace peut rester jusqu'à l'arrêt | Réduit |
 | 20 | App qui se sert de l'accessibilité pour lire l'écran | Android 14 et suivants : les vues du carnet se réservent aux services déclarés outils d'accessibilité (`setAccessibilityDataSensitive`, vérifié). Un service peut mentir. Un vrai outil mal déclaré ne lirait plus le carnet : à essayer | Réduit ; avant Android 14 : **pas protégé** |
 | 21 | Accès root, logiciel espion | Rien d'efficace : il lit l'écran ou se sert de la clé à la place de l'app. La clé du système ne s'extrait pas du téléphone (vérifié), mais elle s'y emploie | **Pas protégé** |
 | 22 | Lecteur d'écran | Il lit les notes à voix haute, si on le lui demande. L'app conseille des écouteurs | Réduit |
@@ -215,13 +223,19 @@ Base `vault.db`, seule dans le dossier `vault/`. Une table, une ligne :
 | `box` | Nonce (12 octets), texte chiffré, marque d'authenticité (16 octets) |
 
 - **Clair** : JSON en UTF-8, complété jusqu'à un multiple de 4 096 octets. La taille du fichier ne dit donc ce qu'on a écrit
-  qu'à 4 Ko près.
+  qu'à 4 Ko près. `auto_vacuum = FULL`, posé avant la première table : le fichier rend la place d'un texte raccourci. Sans lui,
+  il garderait la taille du plus long jamais écrit.
 - **Chiffre** : AES-256-GCM. Nonce tiré au hasard à chaque écriture, par `expo-crypto`, jamais fourni par l'app.
 - **Donnée liée** (`additionalData`) : nom et version du format, `vigilia-vault/1`. Un bloc d'un autre format est refusé.
 - **Relu avant d'être écrit** : l'app rouvre le bloc qu'elle vient de sceller, et compare. Il va remplacer le seul qui existe.
+- **Octets mis à zéro** : le clair, scellé ou rouvert, et chaque copie de la clé, dès qu'ils ne servent plus. Les chaînes, non :
+  JavaScript ne le permet pas.
 - **Écriture** : SQLite remplace la ligne en une transaction ; une coupure laisse l'ancienne. `secure_delete` allumé.
 - **Limite** : 64 Ko de clair. Au-delà, l'app refuse la suite et le dit, sans rien perdre.
 - **Bloc abîmé** : AES-GCM le refuse. L'app dit que le carnet ne s'ouvre pas ; elle ne montre jamais un texte partiel.
+- **Format plus récent** : une version suivante de l'app l'a écrit. Il n'est pas abîmé, et l'app ne propose jamais de l'effacer
+  (section 6). Règle pour tout format suivant : garder la table `vault` et sa colonne `format`, et le `format` de l'entrée de la
+  clé. C'est à eux que l'ancienne version le reconnaît.
 - **Abîmé, ou panne ?** Le téléphone répond la même chose dans les deux cas (vérifié dans `expo-crypto`), et seul le premier propose
   d'effacer. L'app lui fait donc sceller et rouvrir une page vide, puis essaie le bloc une seconde fois.
 - Une ancienne copie du fichier remise à sa place s'ouvrirait, si la clé vit encore : le format ne le voit pas. Sans gravité ici.
@@ -231,12 +245,14 @@ Base `vault.db`, seule dans le dossier `vault/`. Une table, une ligne :
 256 bits, tirés par `AESEncryptionKey.generate()` à la première note, écrits en base64. Le verrou, allumé ou éteint, est dans la
 même entrée : les deux se lisent ensemble, ou pas du tout. L'entrée retient aussi si une sauvegarde de l'iPhone a pu l'emporter :
 le trousseau ne sait pas le redire. La clé ne sert, et ne reste en mémoire, qu'après l'accord de la
-personne. **Aucune récupération** : ni question secrète, ni copie, ni code maître, ni envoi.
+personne. Savoir si le verrou est allumé demande pourtant de lire cette entrée avant l'accord : les octets de la clé sont mis à
+zéro aussitôt, mais le texte base64 qui les portait est passé en mémoire. **Aucune récupération** : ni question secrète, ni copie,
+ni code maître, ni envoi.
 
 | | Android | iOS |
 |---|---|---|
 | Lieu | Emballée par une clé AES du Keystore, qui n'en sort pas ; rangée dans `vault.db` | Trousseau, par `expo-secure-store` ~58.0.4 |
-| Écriture | Dans la **même transaction** que les notes : la clé et les notes existent ensemble, ou pas du tout | La clé d'abord ; la relire, comparer ; ensuite la base. Un échec lève une erreur (vérifié) |
+| Écriture | Dans la **même transaction** que les notes : la clé et les notes existent ensemble, ou pas du tout | La clé d'abord ; la relire, comparer ; ensuite la base. Un échec lève une erreur (vérifié). Avant chaque note suivante, regarder si le trousseau a encore cette clé, et la lui rendre sinon |
 | Accès | Notre module : `KeyStore.getKey`, jamais `containsAlias` | Classe d'accès du point 14, à passer **à chaque écriture** |
 | Essai dans Expo Go | `expo-secure-store`, pour essayer seulement : jamais dans un build | Le même code que dans le build |
 
@@ -248,6 +264,10 @@ personne. **Aucune récupération** : ni question secrète, ni copie, ni code ma
 - **Un échec d'écriture se tait** : elle ne regarde pas la réponse de `commit()`, et la relecture vient de la mémoire, pas du
   disque.
 - À l'effacement, elle laisse la clé du Keystore, et un fichier `SecureStore.xml` vide qui dit que le carnet a servi.
+
+**Avant de tirer une clé**, l'app ouvre la base pour de bon, et constate qu'elle est vide. Demander si le fichier existe ne suffit
+pas : `expo-file-system` répond « non » aussi quand il n'a pas pu regarder (vérifié), et une clé neuve rendrait les notes
+illisibles.
 
 Règles du module Android :
 - Lire n'efface jamais rien.
@@ -262,6 +282,7 @@ Règles du module Android :
 | Lue | Absente | iOS, après une réinstallation : le trousseau survit | Page vide ; une nouvelle clé remplace l'ancienne à la première note |
 | Absente | Présente | Clé perdue ; ou panne, sur Android 11 et avant | « Votre téléphone ne retrouve pas la clé de ces notes. Sans elle, personne ne peut les lire. » « Réessayer », « Effacer et recommencer », « Plus tard » |
 | Lue | Ne s'ouvre pas, ou son contenu n'a pas la forme attendue | Bloc abîmé, pour de bon | « L'app n'arrive pas à lire ce carnet. Rien n'est effacé. » « Réessayer », « Effacer et recommencer », « Plus tard » |
+| Lue ou absente | D'une version plus récente de l'app | L'app a été remise à une version plus ancienne | La même phrase que pour une erreur, en attendant mieux : la bonne dirait de mettre l'app à jour (lot C5, mots à valider). Jamais « Effacer et recommencer » |
 | Erreur | Présente ou non | Passager | « Votre téléphone n'a pas pu ouvrir le carnet. Rien n'est effacé. Réessayez. » « Réessayer », « Plus tard » |
 
 Seul « Effacer et recommencer » efface, après confirmation. Une erreur du téléphone n'y mène **jamais**.
@@ -271,7 +292,7 @@ Seul « Effacer et recommencer » efface, après confirmation. Une erreur du té
 | Empreinte ou visage ajouté, ôté | Reste : elle n'y est pas liée | Restent |
 | Code du téléphone changé | Reste (**supposé**) | Restent |
 | Code posé après la première note, iOS | Récrite hors des sauvegardes à l'ouverture suivante ; une ancienne sauvegarde la garde | Restent |
-| Code du téléphone ôté | Android : reste (**supposé**). iOS : perdue avec le choix (b) du point 14 (vérifié) | Android : restent. iOS : perdues avec (b) |
+| Code du téléphone ôté | Android : reste (**supposé**). iOS : perdue avec le choix (b) du point 14 (vérifié) | Android : restent. iOS : perdues avec (b), sauf si le carnet est resté ouvert et qu'une note s'écrit encore : l'app rend alors la clé au trousseau |
 | Désinstallation, Android | Perdue (vérifié) | Perdues |
 | Désinstallation, iOS | Peut rester, seule (vérifié) | Perdues |
 | « Effacer les données » de l'app, dans les réglages d'Android | Perdue | Perdues |
@@ -387,7 +408,7 @@ préférences.
 | Ordre | Étape | Pourquoi à cette place |
 |---|---|---|
 | 0 | Poser la marque « effacement commencé » dans les préférences (`vault-erasure.v1`). Tant qu'elle existe, **toute écriture du carnet est refusée** | Une coupure se répare au lancement suivant, et ne passe pas pour une clé perdue |
-| 1 | Annuler l'écriture prévue, attendre la fin de celle qui court ; fermer la base | Sinon une écriture en retard recréerait un carnet. `expo-sqlite` refuse d'effacer une base ouverte (vérifié). Le texte ouvert reste en mémoire jusqu'à l'étape 2 : si elle échoue, rien n'est perdu. Effacer ne passe donc **jamais** par la fermeture ordinaire, qui scelle d'abord |
+| 1 | Annuler l'écriture prévue, attendre la fin de celle qui court, avec un délai (section 12, lot C2) ; fermer la base | Sinon une écriture en retard recréerait un carnet. `expo-sqlite` refuse d'effacer une base ouverte (vérifié). Le texte ouvert reste en mémoire jusqu'à l'étape 2 : si elle échoue, rien n'est perdu. Effacer ne passe donc **jamais** par la fermeture ordinaire, qui scelle d'abord |
 | 2 | Android : détruire la clé du Keystore. iOS : ôter l'entrée du trousseau, puis la relire. Ensuite, oublier le texte et la clé | **Dès ici, les notes sont illisibles**, vieilles copies comprises. Sur Android, la réussite est l'absence d'erreur de `deleteEntry` ; `containsAlias` ne prouve rien (section 6). Limite d'iOS : menace 12 |
 | 3 | Effacer `vault.db` et ses fichiers voisins (`-journal`, `-wal`, `-shm`), puis le dossier `vault/` | `deleteDatabaseAsync` ôte les quatre (vérifié). Sur Android, il se tait si un fichier voisin résiste, et refuse d'agir si la base n'est déjà plus là (vérifié) : à la reprise, ôter les voisins un à un avec `expo-file-system`, déjà installé |
 | 4 | Constater que le dossier n'existe plus | Ne rien dire sans l'avoir constaté |
@@ -542,7 +563,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | Où garder la demande « garder le jour de ma confession », avant la première confession ? Aucune section ne le dit | Il la reçoit en argument, et ne la garde pas | C5 |
 | Bloc abîmé, ou contenu qui n'a pas la forme attendue : la section 6 n'avait ni phrase ni sortie | Phrase et ligne ajoutées à la section 6. Il propose d'effacer, comme une clé perdue. Mots à valider | C5 |
 | Réponse du téléphone reçue, mais l'app ne revient pas au premier plan (écran éteint au même instant) | Rien ne se lit avant le retour ; après cinq secondes, sommeil compris, il faut une nouvelle demande. Durée **supposée** | À mesurer en C4 |
-| Coffre qui ne répond plus à la fermeture | Le carnet se ferme au bout de cinq secondes, durée **supposée**. Si l'écriture aboutit quand même après, l'app ne parle pas de perte | À mesurer en C4. **C2, codé** : une lecture attend la fin de l'écriture en cours |
+| Coffre qui ne répond plus à la fermeture | Le carnet se ferme au bout de cinq secondes, durée **supposée**. Si l'écriture aboutit quand même après, l'app ne parle pas de perte | À mesurer en C4. **C2, codé** : une lecture attend la fin de l'écriture en cours, et le coffre abandonne un téléphone muet, sauf pendant qu'il garde la clé |
 | Dernière écriture refusée à la fermeture : l'app le dit au retour, carnet ouvert (fermé, ce serait montrer qu'il a servi) | Elle ne le sait plus si le téléphone l'a arrêtée entre-temps | Proposé, à confirmer par le propriétaire : point 18 |
 | iPhone sans code à la première note, code posé ensuite : la clé reste dans la sauvegarde, et une ancienne sauvegarde la garde | L'app ne regarde que le code du jour : la promesse « Personne ne pourra les retrouver » serait alors trop forte. La même phrase, au-dessus de la page vide, l'est aussi sur un iPhone sans code | **C2, codé** : la clé se récrit dès qu'un code existe, et retient qu'une ancienne sauvegarde a pu l'emporter ; les phrases en tiennent compte. C5 : la phrase de la page vide |
 
@@ -563,11 +584,16 @@ Ce que ce lot a trouvé, à régler plus loin :
   Vérifié avec `expo-modules-autolinking` ; pas encore dans un build (C0).
 - **Permissions inchangées** : le projet Android que fait `expo prebuild` est le même, octet pour octet, avec et sans les deux paquets.
   Pas vérifié : le manifeste que Gradle fusionne ensuite (C0).
-- **Ordre d'une première note** : rien dans la base, clé tirée, bloc scellé et relu, clé gardée et relue, puis la ligne. Une coupure
-  laisse au pire une clé seule, que la note suivante remplace.
-- **Une lecture a dix secondes** (**supposé**, à mesurer en C4), une écriture n'a pas de délai : la session ferme sans elle. Après un
-  délai dépassé, la réponse en retard n'ouvre rien.
+- **Ordre d'une première note** : base ouverte pour de bon et trouvée vide, clé tirée, bloc scellé et relu, clé gardée et relue,
+  puis la ligne. Une coupure laisse au pire une base vide, et une clé seule, que la note suivante remplace.
+- **Clé disparue du trousseau, carnet ouvert** : avant chaque note, le coffre la relit. Si elle manque, il la rend au téléphone, et ne
+  dit la note gardée qu'ensuite. Ne pas pouvoir la relire n'empêche pas d'écrire.
+- **Tout ce qui n'écrit rien a un délai** (**supposé**, à mesurer en C4) : dix secondes pour lire, pour tirer une clé et pour sceller ;
+  deux pour les questions dont on peut se passer. Après un délai dépassé, la réponse en retard n'ouvre rien, n'écrit rien, et le
+  coffre passe à la suite. **Seule exception : le téléphone qui garde la clé.** En retard, il l'écrirait encore, peut-être par-dessus
+  la suivante. S'il ne répond jamais, tout attend, fermeture comprise, jusqu'à ce que l'app soit relancée.
 - **Verrou qui ne change pas** : si le téléphone refuse la nouvelle entrée, l'ancienne vaut encore, et les notes se gardent toujours.
+  S'il l'a écrite malgré une erreur, l'app le dit changé : ce que le téléphone garde fait foi.
 
 **Essai que demandait la spécification : fait**, le 25 décembre 2026, dans Expo Go 58.0.6, sur l'émulateur `Pixel_9` (Android 16), par une
 route d'essai jamais committée. Vu :
@@ -584,7 +610,25 @@ route d'essai jamais committée. Vu :
 | Sceller et écrire, médiane et maximum | 11 et 48 ms | 22 et 42 ms |
 | Ouvrir, médiane et maximum | 8 et 28 ms | 11 et 24 ms |
 
-Première note, clé tirée et base créée : 189 ms. Ce sont des mesures d'émulateur, en mode développement : elles ne disent rien d'un
+Première note, clé tirée et base créée : 189 ms.
+
+**Refait après la relecture**, le même jour, sur le même émulateur, car elle a changé l'écriture. Tout ce qui précède tient encore,
+avec dix arrêts forcés, dont quatre au milieu d'une transaction. Vu en plus :
+- une page, puis seize, puis une : le fichier fait 16, 76 puis 16 Ko. SQLite compte deux pas par écriture au début du fichier ;
+- une clé native lâchée ne sert plus, et le téléphone le dit ; 200 allers et retours de suite, chacun avec sa clé lâchée ;
+- clé ôtée du trousseau, carnet ouvert : la note suivante la remet, et tout se relit après une relance ;
+- format plus récent : « indisponible », rien n'est effacé ; le format remis, les notes reviennent ;
+- journal du téléphone, 19 806 lignes : ni la phrase, ni « vault », ni « carnet », ni « confession ».
+
+| Durée après la relecture, 20 fois | Une page | Seize pages |
+|---|---|---|
+| Sceller et écrire, médiane et maximum | 24 et 45 ms | 36 et 62 ms |
+| Ouvrir, médiane et maximum | 15 et 43 ms | 11 et 33 ms |
+
+Écrire est plus long d'une dizaine de millisecondes : la clé se relit avant chaque note, et le fichier rend sa place. Le poste était
+partagé : une part de l'écart peut venir de lui. Les délais du coffre (deux et dix secondes) restent très au-dessus.
+
+Ce sont des mesures d'émulateur, en mode développement : elles ne disent rien d'un
 vrai téléphone. **Pas essayé** : un téléphone, un iPhone, un build, le module qui gardera la clé d'Android. La clé était ici dans
 `expo-secure-store`, ce qu'un build ne fera pas.
 
@@ -595,6 +639,9 @@ Ce que ce lot a trouvé, à régler plus loin :
 | Carnet fermé, sur iPhone : l'app ne sait pas si une ancienne sauvegarde a la clé. Le dire seulement quand c'est vrai montrerait que le carnet a servi | Phrase prudente, pour tout iPhone | C5 ; mots à valider |
 | Régler le verrou avant la première note : il n'y a rien pour garder la réponse | Refusé, avec un code | C5 : cacher ce réglage tant que la page est vide |
 | Effacer demande d'arrêter toute écriture et de détruire la clé | Rien : le coffre n'a pas de geste pour effacer | C3 |
+| Téléphone muet pendant qu'il garde la clé : `close` ne finit pas | Le contrat le dit | C3 : attendre avec un délai, puis demander de relancer l'app ; la marque de l'étape 0 fait le reste au lancement |
+| Le téléphone dit à tort que le fichier n'existe pas : `readLock` répond « pas encore réglé », et `open`, un instant après, pourrait montrer des notes | Rien ne se perd et aucune clé ne se crée. Le verrou allumé au départ (point 3, a) demande quand même l'accord ; éteint au départ (b), non | C4 : après la lecture, comparer au verrou de l'entrée |
+| Carnet écrit par une version plus récente de l'app | « Indisponible », code `NEWER_FORMAT`, sans jamais proposer d'effacer | C5 : une phrase qui dise de mettre l'app à jour ; mots à valider |
 | Un build d'iPhone sans le module du lot C6 aurait un coffre, sans cache d'écran ni exclusion des sauvegardes | Le contrat le dit ; le coffre ne le refuse pas | C5 : refuser d'ouvrir |
 
 - `package.json` et `app.json` servent à T, C2 et C4 : ces lots ne se font jamais en même temps.
@@ -637,6 +684,7 @@ téléchargés (lot C0, section 12).
 - Tout le comportement sur un vrai téléphone. Le lot T n'est prouvé que sur ses fichiers, le lot C1 que par des fonctions pures. Le
   lot C2 a passé son aller et retour à l'émulateur, dans Expo Go ; rien sur iPhone, où la clé ne tient qu'à des tests simulés.
 - Le module Android de la clé : il n'est pas écrit, et la fréquence des pannes du Keystore n'est pas connue.
+- Que lâcher la clé native efface sa mémoire : le système la reprend, rien ne dit qu'il la remet à zéro.
 - Le cache d'iOS posé avant l'image que prend le système.
 - Le respect, par chaque clavier, de la demande de ne pas apprendre.
 - Le transfert direct sur chaque marque de téléphone.
