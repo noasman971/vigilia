@@ -136,7 +136,7 @@ export function createTestHourContext(given: TestHour = {}): HourContext {
       scripture: readRule(given.scriptureRule),
     },
   } as unknown as HourOffice;
-  const { hour, side, week, file, dayOfWeek } = office;
+  const { hour, side, week, monthWeek, file, dayOfWeek } = office;
   const headers = [
     ...TEST_TEMPLATES,
     ...TEST_LABELS,
@@ -145,7 +145,7 @@ export function createTestHourContext(given: TestHour = {}): HourContext {
     ...(given.texts ?? []),
   ];
   const communeFile = commune === null ? null : { type: commune.type, file: commune.name };
-  const day = { date, hour, side, week, file, dayOfWeek, commune: communeFile };
+  const day = { date, hour, side, week, monthWeek, file, dayOfWeek, commune: communeFile };
   const decisions = createDecisionContext('divinum-officium', given.overrides);
   const texts = createTestOfficeTexts(headers, day, decisions);
   return createHourContext({ office, texts, isPriest: given.isPriest ?? false });
