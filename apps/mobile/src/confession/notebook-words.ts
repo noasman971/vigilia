@@ -141,7 +141,7 @@ export function listSessionNotices(session: VaultSession): readonly string[] {
     ...(session.isPhoneUnprotected
       ? ['Votre téléphone n’a pas de code : qui l’ouvre peut lire ce carnet.']
       : []),
-    ...(session.hasLostWords ? ['La dernière fois, vos derniers mots n’ont pas pu être gardés.'] : []),
+    ...(session.hasLostChange ? ['La dernière fois, vos derniers mots n’ont pas pu être gardés.'] : []),
     ...(isLastSealRefused(session)
       ? [
           'Votre téléphone n’a pas gardé vos derniers mots. L’app réessaiera quand vous écrirez, et à la fermeture du carnet.',

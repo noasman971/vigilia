@@ -3,8 +3,10 @@
  * téléphone, départs, délai sans activité, dernière écriture.
  *
  * Pur : ni téléphone, ni stockage, ni minuteur. L'appelant (lots C2, C4 et C5) fait ce que dit l'état, puis raconte ce
- * qui s'est passé. L'état ne porte jamais le texte ni la clé : l'appelant les oublie dès qu'il lit « closed ».
+ * qui s'est passé. L'état ne porte jamais le texte ni la clé : l'appelant les oublie dès qu'il lit « closed », même si le
+ * coffre n'a pas encore répondu. Le coffre fait une chose à la fois : une lecture attend la fin de l'écriture en cours.
  */
+import { countElapsed, hasClockGoneBack, type Instant } from './instant.ts';
 import {
   CAN_ERASE_WHILE_CLOSED,
   IDLE_LIMIT_MS,
@@ -17,6 +19,13 @@ import {
  * **Supposé** : à mesurer sur un téléphone au lot C4.
  */
 export const RETURN_LIMIT_MS = 5_000;
+
+/**
+ * Temps laissé au coffre pour garder la dernière écriture. Passé ce délai, le carnet se ferme sans elle : sinon un coffre
+ * qui ne répond plus garderait le texte et la clé en mémoire, et le carnet ne pourrait ni se rouvrir ni s'effacer.
+ * **Supposé** : à mesurer au lot C4.
+ */
+export const SEAL_LIMIT_MS = 5_000;
 
 // Clé et base
 
@@ -51,6 +60,9 @@ export const mustAskPhone = (lock: LockSetting): boolean =>
 
 export type PhoneSystem = 'android' | 'ios';
 
+/** `hasCode` : faux si `getEnrolledLevelAsync()` rend `NONE`. */
+export type Phone = { readonly system: PhoneSystem; readonly hasCode: boolean };
+
 /** Réponse d'`expo-local-authentication`, telle quelle. */
 export type PhoneAnswer = { readonly success: true } | { readonly success: false; readonly error: string };
 
@@ -65,15 +77,10 @@ const NO_CODE_ERRORS: Readonly<Record<PhoneSystem, string>> = {
 /**
  * Tableau de la section 7 (point 2 : le verrou du téléphone). Sans code, il faut les deux signes : le niveau de
  * protection et la réponse. Toute autre réponse, même inconnue, laisse le carnet fermé.
- * @param hasPhoneCode Faux si `getEnrolledLevelAsync()` rend `NONE`.
  */
-export function judgePhoneAnswer(
-  system: PhoneSystem,
-  hasPhoneCode: boolean,
-  answer: PhoneAnswer,
-): UnlockVerdict {
+export function judgePhoneAnswer({ system, hasCode }: Phone, answer: PhoneAnswer): UnlockVerdict {
   if (answer.success) return 'open';
-  return !hasPhoneCode && answer.error === NO_CODE_ERRORS[system] ? 'openWithoutCode' : 'stayClosed';
+  return !hasCode && answer.error === NO_CODE_ERRORS[system] ? 'openWithoutCode' : 'stayClosed';
 }
 
 // Session
@@ -84,18 +91,20 @@ export type SessionStep =
   | { readonly kind: 'closed' }
   /** Le téléphone demande l'empreinte, le visage ou le code. `isAway` : sa demande a mis l'app en retrait. */
   | { readonly kind: 'asking'; readonly isAway: boolean }
-  /** Accord donné, ou verrou éteint : l'appelant lit la clé et la base. */
-  | { readonly kind: 'loading' }
-  | { readonly kind: 'stuck'; readonly failure: VaultFailure }
+  /** Accord donné, mais l'app est encore en retrait : rien ne se lit avant son retour, ni la clé ni la base. */
+  | { readonly kind: 'returning'; readonly agreedAt: Instant }
+  /** App revenue, ou verrou éteint : l'appelant lit la clé et la base. */
+  | { readonly kind: 'loading'; readonly lastActivityAt: Instant }
+  | { readonly kind: 'stuck'; readonly failure: VaultFailure; readonly lastActivityAt: Instant }
   | {
       readonly kind: 'open';
       readonly mode: NotebookMode;
-      readonly lastActivityAt: number;
+      readonly lastActivityAt: Instant;
       /** « Le carnet va se fermer. » */
       readonly isClosingSoon: boolean;
     }
-  /** Déjà caché : l'appelant scelle la dernière écriture, puis tout s'oublie. */
-  | { readonly kind: 'closing' };
+  /** Déjà caché : l'appelant scelle la dernière écriture, et dit toujours si elle est gardée, même après une exception. */
+  | { readonly kind: 'closing'; readonly since: Instant };
 
 export type VaultSession = {
   readonly step: SessionStep;
@@ -103,25 +112,25 @@ export type VaultSession = {
   readonly attempt: number;
   /** Vrai si le téléphone n'a pas de code : l'app le dit à l'ouverture. */
   readonly isPhoneUnprotected: boolean;
-  /** L'app est encore en retrait après l'accord : instant où elle doit être revenue. */
-  readonly returnsBefore: number | null;
   /** Rang du dernier changement, du dernier scellé, du dernier refusé par le téléphone. Il ne repart jamais de zéro. */
   readonly changed: number;
   readonly sealed: number;
   readonly refused: number;
-  /** Les derniers mots de la fois d'avant n'ont pas été gardés. À dire carnet ouvert : fermé, ce serait dire qu'il a servi. */
-  readonly hasLostWords: boolean;
+  /**
+   * La dernière modification de la fois d'avant n'a pas été gardée : des mots ajoutés, ou ôtés. À dire carnet ouvert :
+   * fermé, ce serait dire qu'il a servi.
+   */
+  readonly hasLostChange: boolean;
 };
 
 export const CLOSED_SESSION: VaultSession = {
   step: { kind: 'closed' },
   attempt: 0,
   isPhoneUnprotected: false,
-  returnsBefore: null,
   changed: 0,
   sealed: 0,
   refused: 0,
-  hasLostWords: false,
+  hasLostChange: false,
 };
 
 export type SessionEvent =
@@ -143,7 +152,12 @@ export type SessionEvent =
   /** `AppState` de React Native. Un écran éteint met aussi l'app à l'arrière-plan. */
   | { readonly kind: 'appMoved'; readonly to: 'active' | 'inactive' | 'background' }
   /** « Fermer », « Retour », ou tout autre départ des écrans du carnet. */
-  | { readonly kind: 'left' };
+  | { readonly kind: 'left' }
+  /**
+   * La clé est détruite (section 9, étape 2) : il n'y a plus rien à sceller, à rouvrir ni à dire de l'ancien carnet.
+   * Jamais avant : si cette étape échoue, rien n'a changé et le texte ouvert reste. L'écran dit alors « Carnet effacé ».
+   */
+  | { readonly kind: 'erased' };
 
 /** Vrai si un changement n'est pas encore dans le coffre. */
 export const isUnsealed = ({ changed, sealed }: VaultSession): boolean => sealed < changed;
@@ -155,45 +169,46 @@ export const isLastSealRefused = ({ sealed, refused }: VaultSession): boolean =>
 export const keepsScreenAwake = ({ step }: VaultSession): boolean =>
   step.kind === 'open' && step.mode === 'reading';
 
-/** Vrai si l'écran propose « Effacer ». Une panne n'y mène jamais ; une clé perdue, si : « Effacer et recommencer ». */
+/**
+ * Vrai si l'écran propose « Effacer ». Une panne n'y mène jamais. Une clé perdue ou un carnet abîmé, si : « Effacer et
+ * recommencer ». Ils ne s'ouvriront plus, et ce serait la seule sortie si le point 7 demande d'ouvrir avant d'effacer.
+ */
 export function canErase({ step }: VaultSession): boolean {
   if (step.kind === 'closed') return CAN_ERASE_WHILE_CLOSED;
-  return step.kind === 'open' || (step.kind === 'stuck' && step.failure === 'keyLost');
+  return step.kind === 'open' || (step.kind === 'stuck' && step.failure !== 'unavailable');
 }
 
 /** Ferme, ou scelle d'abord ce qui ne l'est pas. Ce qui devait se dire carnet ouvert l'a été. */
-function close(session: VaultSession): VaultSession {
+function close(session: VaultSession, now: Instant): VaultSession {
   const { step } = session;
   if (step.kind === 'closed' || step.kind === 'closing') return session;
   const wasOpen = step.kind === 'open';
   return {
     ...session,
-    step: { kind: wasOpen && isUnsealed(session) ? 'closing' : 'closed' },
+    step: wasOpen && isUnsealed(session) ? { kind: 'closing', since: now } : { kind: 'closed' },
     isPhoneUnprotected: false,
-    returnsBefore: null,
-    hasLostWords: session.hasLostWords && !wasOpen,
+    hasLostChange: session.hasLostChange && !wasOpen,
   };
 }
 
-const startLoading = (session: VaultSession): VaultSession => ({
+const startLoading = (session: VaultSession, now: Instant): VaultSession => ({
   ...session,
-  step: { kind: 'loading' },
+  step: { kind: 'loading', lastActivityAt: now },
   attempt: session.attempt + 1,
 });
 
 /** Accord du téléphone. Sa demande a pu laisser l'app en retrait : elle a un court moment pour revenir. */
-function followVerdict(session: VaultSession, verdict: UnlockVerdict, isAway: boolean, now: number) {
-  if (verdict === 'stayClosed') return close(session);
-  return {
-    ...startLoading(session),
-    isPhoneUnprotected: verdict === 'openWithoutCode',
-    returnsBefore: isAway ? now + RETURN_LIMIT_MS : null,
-  };
+function followVerdict(session: VaultSession, verdict: UnlockVerdict, isAway: boolean, now: Instant) {
+  if (verdict === 'stayClosed') return close(session, now);
+  const agreed = { ...session, isPhoneUnprotected: verdict === 'openWithoutCode' };
+  return isAway
+    ? { ...agreed, step: { kind: 'returning', agreedAt: now } as const }
+    : startLoading(agreed, now);
 }
 
-function followReading(session: VaultSession, state: VaultState, now: number): VaultSession {
+function followReading(session: VaultSession, state: VaultState, now: Instant): VaultSession {
   if (state !== 'readable' && state !== 'empty') {
-    return { ...session, step: { kind: 'stuck', failure: state } };
+    return { ...session, step: { kind: 'stuck', failure: state, lastActivityAt: now } };
   }
   return {
     ...session,
@@ -203,22 +218,42 @@ function followReading(session: VaultSession, state: VaultState, now: number): V
   };
 }
 
-/** Activité, passé le délai comprise : un minuteur en retard ne doit pas garder le carnet ouvert. */
-function touch(session: VaultSession, now: number): VaultSession {
+/** Activité : les dix minutes repartent, avertissement ôté. */
+function touch(session: VaultSession, now: Instant): VaultSession {
   const { step } = session;
-  if (step.kind !== 'open') return session;
-  if (now - step.lastActivityAt >= IDLE_LIMIT_MS) return close(session);
-  return { ...session, step: { ...step, lastActivityAt: now, isClosingSoon: false } };
+  if (step.kind === 'open')
+    return { ...session, step: { ...step, lastActivityAt: now, isClosingSoon: false } };
+  return step.kind === 'stuck' ? { ...session, step: { ...step, lastActivityAt: now } } : session;
 }
 
-function followTime(session: VaultSession, now: number): VaultSession {
-  const { step, returnsBefore } = session;
-  if (returnsBefore !== null && now >= returnsBefore) return close(session);
-  if (step.kind !== 'open') return session;
-  const idle = now - step.lastActivityAt;
-  if (idle >= IDLE_LIMIT_MS) return close(session);
-  const isClosingSoon = idle >= IDLE_LIMIT_MS - IDLE_WARNING_MS;
-  return isClosingSoon === step.isClosingSoon ? session : { ...session, step: { ...step, isClosingSoon } };
+/**
+ * Ferme si un délai est passé : retour de l'app, dernière écriture, ou inactivité. Celui-ci vaut depuis l'accord, carnet lu
+ * ou non : sinon une lecture qui traîne, ou « Réessayer », ouvrirait les notes des heures après.
+ */
+function followTime(session: VaultSession, now: Instant): VaultSession {
+  const { step } = session;
+  switch (step.kind) {
+    case 'closed':
+    case 'asking':
+      return session;
+    case 'returning': {
+      const isLate = countElapsed(step.agreedAt, now) >= RETURN_LIMIT_MS;
+      return isLate || hasClockGoneBack(step.agreedAt, now) ? close(session, now) : session;
+    }
+    case 'closing':
+      return countElapsed(step.since, now) >= SEAL_LIMIT_MS
+        ? { ...session, step: { kind: 'closed' }, hasLostChange: true }
+        : session;
+    case 'loading':
+    case 'stuck':
+    case 'open': {
+      const idle = countElapsed(step.lastActivityAt, now);
+      if (idle >= IDLE_LIMIT_MS) return close(session, now);
+      const isClosingSoon = idle >= IDLE_LIMIT_MS - IDLE_WARNING_MS;
+      if (step.kind !== 'open' || isClosingSoon === step.isClosingSoon) return session;
+      return { ...session, step: { ...step, isClosingSoon } };
+    }
+  }
 }
 
 /**
@@ -226,38 +261,53 @@ function followTime(session: VaultSession, now: number): VaultSession {
  * Après l'accord, passer à l'arrière-plan en est un, et ne pas revenir à temps aussi. « inactive » seul (appel, centre de
  * contrôle) ne ferme pas : c'est au cache du lot C6 de cacher l'écran.
  */
-function followApp(session: VaultSession, to: 'active' | 'inactive' | 'background', now: number) {
-  const { step, returnsBefore } = session;
+function followApp(session: VaultSession, to: 'active' | 'inactive' | 'background', now: Instant) {
+  const { step } = session;
   if (step.kind === 'asking') return { ...session, step: { ...step, isAway: to !== 'active' } };
-  if (to === 'background') return close(session);
-  if (to === 'inactive') return session;
-  // Le retour vaut un « ticked » : le téléphone a pu retenir le minuteur.
-  const followed = followTime(session, now);
-  return returnsBefore === null ? followed : { ...followed, returnsBefore: null };
+  if (to === 'background') return close(session, now);
+  return to === 'active' && step.kind === 'returning' ? startLoading(session, now) : session;
 }
 
 /** Réponse du coffre. À la fermeture, seule celle du dernier changement compte : les autres arrivent avant elle. */
 function followSeal(session: VaultSession, isKept: boolean, change: number): VaultSession {
+  const { step } = session;
   const next = isKept
     ? { ...session, sealed: Math.max(session.sealed, change) }
     : { ...session, refused: Math.max(session.refused, change) };
-  if (session.step.kind !== 'closing' || change < session.changed) return next;
-  return { ...next, step: { kind: 'closed' }, hasLostWords: !isKept };
+  if (change < session.changed) return next;
+  if (step.kind === 'closing') return { ...next, step: { kind: 'closed' }, hasLostChange: !isKept };
+  // Réponse venue après le délai de fermeture : le changement est gardé, il n'y a plus de perte à dire.
+  return isKept && step.kind !== 'open' ? { ...next, hasLostChange: false } : next;
 }
 
+/** Carnet effacé. Les rangs restent : une réponse en retard, d'avant l'effacement, ne compte pas. */
+const forget = ({ attempt, changed }: VaultSession): VaultSession => ({
+  ...CLOSED_SESSION,
+  attempt,
+  changed,
+  sealed: changed,
+  refused: changed,
+});
+
+/** Un changement compte avant le délai : s'il arrive trop tard, le carnet se ferme, mais il se scelle encore. */
+const countChange = (session: VaultSession, event: SessionEvent): VaultSession =>
+  event.kind === 'changed' && session.step.kind === 'open'
+    ? { ...session, changed: session.changed + 1 }
+    : session;
+
 /**
- * État suivant. Un événement qui n'a pas de sens à cette étape ne change rien.
- * @param now Millisecondes d'une horloge qui ne recule pas (`performance.now()`), et non l'heure du téléphone : la régler
- * garderait le carnet ouvert, ou le fermerait d'un coup.
+ * État suivant. Un événement qui n'a pas de sens à cette étape ne change rien. Le délai passe avant tout événement : le
+ * téléphone arrête les minuteurs d'une app en retrait, et « ticked » peut donc venir trop tard, ou jamais.
  */
-export function advanceSession(session: VaultSession, event: SessionEvent, now: number): VaultSession {
+export function advanceSession(before: VaultSession, event: SessionEvent, now: Instant): VaultSession {
+  const session = followTime(countChange(before, event), now);
   const { step } = session;
   switch (event.kind) {
     case 'openAsked':
       if (step.kind !== 'closed') return session;
       return mustAskPhone(event.lock)
         ? { ...session, step: { kind: 'asking', isAway: false }, attempt: session.attempt + 1 }
-        : { ...startLoading(session), isPhoneUnprotected: !event.hasPhoneCode };
+        : { ...startLoading(session, now), isPhoneUnprotected: !event.hasPhoneCode };
     case 'phoneAnswered':
       if (step.kind !== 'asking' || event.attempt !== session.attempt) return session;
       return followVerdict(session, event.verdict, step.isAway, now);
@@ -265,35 +315,46 @@ export function advanceSession(session: VaultSession, event: SessionEvent, now: 
       if (step.kind !== 'loading' || event.attempt !== session.attempt) return session;
       return followReading(session, event.state, now);
     case 'retried':
-      return step.kind === 'stuck' ? startLoading(session) : session;
+      return step.kind === 'stuck' ? startLoading(session, now) : session;
     case 'modeChosen': {
       const touched = touch(session, now);
       return touched.step.kind === 'open'
         ? { ...touched, step: { ...touched.step, mode: event.mode } }
-        : touched;
+        : session;
     }
     case 'touched':
       return touch(session, now);
     case 'changed':
-      return step.kind === 'open' ? touch({ ...session, changed: session.changed + 1 }, now) : session;
+      return step.kind === 'open' ? touch(session, now) : session;
     case 'sealed':
     case 'sealFailed':
       return followSeal(session, event.kind === 'sealed', event.change);
     case 'ticked':
-      return followTime(session, now);
+      return session;
     case 'appMoved':
       return followApp(session, event.to, now);
     case 'left':
-      return close(session);
+      return close(session, now);
+    case 'erased':
+      return forget(session);
   }
 }
 
 /** Durée jusqu'au prochain « ticked » utile, ou `null` s'il n'y a rien à attendre. Un minuteur en avance se repose. */
-export function countMillisecondsToNextTick(session: VaultSession, now: number): number | null {
-  const { step, returnsBefore } = session;
-  const instants = returnsBefore === null ? [] : [returnsBefore];
-  if (step.kind === 'open') {
-    instants.push(step.lastActivityAt + IDLE_LIMIT_MS - (step.isClosingSoon ? 0 : IDLE_WARNING_MS));
+export function countMillisecondsToNextTick({ step }: VaultSession, now: Instant): number | null {
+  const countLeft = (since: Instant, limit: number) => Math.max(0, limit - countElapsed(since, now));
+  switch (step.kind) {
+    case 'closed':
+    case 'asking':
+      return null;
+    case 'returning':
+      return countLeft(step.agreedAt, RETURN_LIMIT_MS);
+    case 'closing':
+      return countLeft(step.since, SEAL_LIMIT_MS);
+    case 'loading':
+    case 'stuck':
+      return countLeft(step.lastActivityAt, IDLE_LIMIT_MS);
+    case 'open':
+      return countLeft(step.lastActivityAt, IDLE_LIMIT_MS - (step.isClosingSoon ? 0 : IDLE_WARNING_MS));
   }
-  return instants.length === 0 ? null : Math.max(0, Math.min(...instants) - now);
 }

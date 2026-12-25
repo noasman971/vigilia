@@ -74,8 +74,10 @@ describe('l’autre option de chaque point', () => {
 
   test('15, deux minutes sans activité', async () => {
     const { advanceSession, CLOSED_SESSION } = await loadWith({ IDLE_LIMIT_MS: 120_000 });
-    const step = { kind: 'open', mode: 'reading', lastActivityAt: 0, isClosingSoon: false } as const;
-    const tick = (now: number) => advanceSession({ ...CLOSED_SESSION, step }, { kind: 'ticked' }, now).step;
+    const lastActivityAt = { awake: 0, clock: 0 };
+    const step = { kind: 'open', mode: 'reading', lastActivityAt, isClosingSoon: false } as const;
+    const tick = (now: number) =>
+      advanceSession({ ...CLOSED_SESSION, step }, { kind: 'ticked' }, { awake: now, clock: now }).step;
     expect(tick(59_999)).toBe(step);
     expect(tick(60_000)).toMatchObject({ isClosingSoon: true });
     expect(tick(120_000)).toEqual({ kind: 'closed' });

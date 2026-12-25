@@ -1,5 +1,5 @@
 // Carnet de confession : une page, un jour, et rien de plus. Les textes d'essai sont neutres, jamais un exemple.
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import {
   areNotesOld,
   EMPTY_NOTEBOOK,
@@ -13,6 +13,11 @@ import {
   writeNotes,
   type Notebook,
 } from '../../src/confession/notebook.ts';
+
+vi.mock(
+  '../../src/confession/owner-choices.ts',
+  async () => (await import('./tested-choices.ts')).TESTED_CHOICES,
+);
 
 const TODAY = '2026-12-25';
 const TEXT = 'Une phrase neutre.\nUne seconde ligne, « accentuée ».';
@@ -110,9 +115,11 @@ describe('notes de plus de trente jours', () => {
     expect(areNotesOld(WRITTEN, '2026-11-01')).toBe(false);
   });
 
-  test('« Garder » repart d’aujourd’hui, sans toucher au texte', () => {
-    const kept = keepOldNotes({ ...WRITTEN, lastConfession: '2026-11-03' }, '2027-01-15');
-    expect(kept).toEqual({ notes: { text: TEXT, writtenOn: '2027-01-15' }, lastConfession: '2026-11-03' });
+  test('« Garder » repart d’aujourd’hui, sans toucher au texte, blancs compris', () => {
+    const text = `  ${TEXT}\n\n`;
+    const old = { notes: { text, writtenOn: '2026-12-01' }, lastConfession: '2026-11-03' };
+    const kept = keepOldNotes(old, '2027-01-15');
+    expect(kept).toEqual({ notes: { text, writtenOn: '2027-01-15' }, lastConfession: '2026-11-03' });
     expect(areNotesOld(kept, '2027-01-15')).toBe(false);
     expect(keepOldNotes(EMPTY_NOTEBOOK, TODAY)).toEqual(EMPTY_NOTEBOOK);
   });

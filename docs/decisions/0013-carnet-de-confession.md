@@ -83,7 +83,7 @@ peut rien, et le dit à la personne.
 | 9 | Quelqu'un qui regarde, ou photographie l'écran | Rien | **Pas protégé** |
 | 10 | Sauvegarde Android en ligne | `allowBackup` à `false`, déjà posé | Protégé |
 | 11 | Transfert direct vers un autre téléphone Android | Android 12 et suivants ignorent `allowBackup="false"` pour ce transfert (vérifié dans le code d'Android 14 ; la documentation dit « certains fabricants »). Nos règles `dataExtractionRules` excluent chaque domaine (lot T, codé). Et la clé ne suit pas | Protégé, à prouver (essai E9) |
-| 12 | Sauvegarde iCloud, ou sur un ordinateur | Dossier `vault/` marqué « à exclure » : cette marque guide le système et ne garantit rien (vérifié). La clé, elle, **part** dans la sauvegarde, chiffrée pour ce seul iPhone (vérifié) | Protégé sur tout autre appareil. **Sur le même iPhone, une sauvegarde restaurée peut rendre des notes effacées** ; le point 14 l'évite |
+| 12 | Sauvegarde iCloud, ou sur un ordinateur | Dossier `vault/` marqué « à exclure » : cette marque guide le système et ne garantit rien (vérifié). La clé, elle, **part** dans la sauvegarde, chiffrée pour ce seul iPhone (vérifié) | Protégé sur tout autre appareil. **Sur le même iPhone, une sauvegarde restaurée peut rendre des notes effacées** ; le point 14 l'évite, sauf si l'iPhone n'a pas de code |
 | 13 | Restauration sur un autre appareil | La clé n'y sert pas. Le carnet s'annonce illisible (section 6) | Protégé ; les notes sont perdues |
 | 14 | Clavier qui apprend ou envoie les mots, dictée | Correction, suggestions et remplissage automatique coupés. Android : `IME_FLAG_NO_PERSONALIZED_LEARNING`, une **demande** au clavier, pas une garantie (vérifié). iOS : une app peut refuser les claviers ajoutés (vérifié ; point 17) | **Pas protégé** d'un clavier ajouté ni de la dictée ; réduit pour l'apprentissage |
 | 15 | Presse-papiers | Aucun bouton « Copier » ; menu de copie caché (`contextMenuHidden`, présent sur Android, vérifié). On ne colle donc pas non plus | Réduit : un clavier physique peut encore copier |
@@ -109,16 +109,19 @@ Sous « Ce qui protège ce carnet » :
 > Vigilia demande au téléphone de ne pas sauvegarder ces notes. Une copie ne s'ouvrirait pas sur un autre téléphone.
 >
 > Ce carnet ne protège pas de tout :
+> - *(verrou éteint)* Le verrou est éteint : qui tient votre téléphone déverrouillé peut lire ce carnet.
 > - Qui peut déverrouiller votre téléphone, par son code, son empreinte ou son visage, peut ouvrir ce carnet.
 > - Un téléphone sans code laisse lire le carnet à qui l'ouvre.
 > - Votre clavier, surtout si vous l'avez ajouté, et la dictée peuvent lire ce que vous écrivez.
 > - Une personne près de vous peut lire l'écran, ou entendre le lecteur d'écran. Prenez des écouteurs.
 > - *(iPhone)* Une copie d'écran reste possible ; avec iOS 16, un enregistrement de l'écran aussi.
+> - *(iPhone sans code)* Restaurer une sauvegarde de cet iPhone peut rendre des notes effacées.
 > - Un téléphone piraté, ou une app à qui vous avez ouvert l'accessibilité, peut tout lire.
 > - Si l'on vous force à ouvrir votre téléphone, vous pouvez tout effacer sans ouvrir le carnet.
 
-Chaque menace « pas protégé » a sa phrase : un test du lot C1 le garde. Le téléphone piraté reste hors du premier écran : il
-inquiète sans aider.
+Chaque menace « pas protégé » a sa phrase. Un test du lot C1 garde qu'elle existe, et que l'app dit ces phrases mot pour mot.
+Il ne juge pas si elles sont vraies : cela se relit à la main, ici. Sur iPhone, avec l'option (a) du point 17, celle du clavier
+perd « , surtout si vous l'avez ajouté, ». Le téléphone piraté reste hors du premier écran : il inquiète sans aider.
 
 ### Un petit module natif à nous
 
@@ -249,9 +252,10 @@ Règles du module Android :
 | Absente | Absente | Jamais servi, ou effacé | Page vide |
 | Lue | Absente | iOS, après une réinstallation : le trousseau survit | Page vide ; une nouvelle clé remplace l'ancienne à la première note |
 | Absente | Présente | Clé perdue ; ou panne, sur Android 11 et avant | « Votre téléphone ne retrouve pas la clé de ces notes. Sans elle, personne ne peut les lire. » « Réessayer », « Effacer et recommencer », « Plus tard » |
-| Erreur | Présente ou non | Passager | « Votre téléphone n'a pas pu ouvrir le carnet. Rien n'est effacé. Réessayez. » |
+| Lue | Ne s'ouvre pas, ou son contenu n'a pas la forme attendue | Bloc abîmé, pour de bon | « L'app n'arrive pas à lire ce carnet. Rien n'est effacé. » « Réessayer », « Effacer et recommencer », « Plus tard » |
+| Erreur | Présente ou non | Passager | « Votre téléphone n'a pas pu ouvrir le carnet. Rien n'est effacé. Réessayez. » « Réessayer », « Plus tard » |
 
-Seul « Effacer et recommencer » efface, après confirmation. Une erreur n'y mène **jamais**.
+Seul « Effacer et recommencer » efface, après confirmation. Une erreur du téléphone n'y mène **jamais**.
 
 | Événement | La clé | Les notes |
 |---|---|---|
@@ -291,6 +295,8 @@ changer le format. L'option c est écartée.
 
 - **La demande d'empreinte rend elle-même l'app inactive** : ne pas la prendre pour un départ, sinon le carnet se referme
   aussitôt ouvert. Le cas a son test.
+- **Après l'accord, rien ne se lit tant que l'app n'est pas revenue au premier plan** : ni la clé, ni la base. Si elle ne
+  revient pas en cinq secondes, sommeil du téléphone compris (écran éteint au même instant), le carnet se ferme.
 - **Éteindre le verrou demande de l'ouvrir d'abord.** Le réglage est avec la clé, pas dans les préférences : restaurer une
   sauvegarde ne peut donc pas l'éteindre. Réglage illisible : fermé. Avant la première note, ce choix n'est pas gardé.
 - Android : `USE_BIOMETRIC` et `USE_FINGERPRINT` s'ajoutent, accordées sans question. iOS : une phrase pour Face ID, à écrire en
@@ -305,13 +311,19 @@ Le carnet se ferme :
 - dès que l'app passe à l'arrière-plan, ou que l'écran s'éteint ;
 - après dix minutes sans activité (point 15). Compte comme activité : toucher, écrire, dicter, faire défiler, agir par le lecteur
   d'écran. Le clavier ne passe pas par l'app : elle suit donc les changements du texte. Une minute avant, à l'écran et au
-  lecteur d'écran : « Le carnet va se fermer. » « Garder ouvert ».
+  lecteur d'écran : « Le carnet va se fermer. » « Garder ouvert ». Le délai court depuis l'accord : une panne laissée à l'écran
+  se ferme aussi, sans prévenir, car il n'y a rien à perdre.
 
 En lecture, l'écran reste allumé : au confessionnal, on parle et on écoute sans toucher. En écriture, non : le téléphone s'éteint
 selon son propre réglage, et le carnet se ferme avec lui.
 
 **Écrire avant de fermer** : le texte se scelle après une courte pause, et avant toute fermeture, délai compris. Si l'écriture
-échoue, l'app le dit au retour.
+échoue, ou ne répond pas en cinq secondes, le carnet se ferme quand même et l'app le dit au retour. Une exception : si le téléphone
+l'a arrêtée entre-temps, elle ne le sait plus (point 18).
+
+**Mesurer un délai** : l'horloge de l'app (`performance.now()`) s'arrête quand le téléphone dort, et React Native arrête les
+minuteurs d'une app en retrait sur Android (vérifié, section 15). Chaque délai se mesure donc aussi à l'heure du téléphone, la plus
+longue des deux durées compte, et il se vérifie à chaque événement, retour compris.
 
 ## 8. Écrans et parcours
 
@@ -357,13 +369,14 @@ confession sur Aujourd'hui (point 10). Une fois les textes venus, il faudra un g
 ## 9. Effacement total
 
 Depuis le carnet, fermé ou ouvert. Confirmation (mots à valider) : « Toutes les notes de ce carnet seront effacées, s'il y en a.
-Personne ne pourra les retrouver. » Puis « Oui, tout effacer ». « Effacer mes données » fait la même chose, puis vide les
+Personne ne pourra les retrouver. » Sur un iPhone sans code, la fin devient : « Restaurer une sauvegarde de cet iPhone pourrait les
+rendre. » (menace 12). Puis « Oui, tout effacer ». « Effacer mes données » fait la même chose, puis vide les
 préférences.
 
 | Ordre | Étape | Pourquoi à cette place |
 |---|---|---|
 | 0 | Poser la marque « effacement commencé » dans les préférences (`vault-erasure.v1`). Tant qu'elle existe, **toute écriture du carnet est refusée** | Une coupure se répare au lancement suivant, et ne passe pas pour une clé perdue |
-| 1 | Annuler l'écriture prévue, attendre la fin de celle qui court ; fermer la base | Sinon une écriture en retard recréerait un carnet. `expo-sqlite` refuse d'effacer une base ouverte (vérifié). Le texte ouvert reste en mémoire jusqu'à l'étape 2 : si elle échoue, rien n'est perdu |
+| 1 | Annuler l'écriture prévue, attendre la fin de celle qui court ; fermer la base | Sinon une écriture en retard recréerait un carnet. `expo-sqlite` refuse d'effacer une base ouverte (vérifié). Le texte ouvert reste en mémoire jusqu'à l'étape 2 : si elle échoue, rien n'est perdu. Effacer ne passe donc **jamais** par la fermeture ordinaire, qui scelle d'abord |
 | 2 | Android : détruire la clé du Keystore. iOS : ôter l'entrée du trousseau, puis la relire. Ensuite, oublier le texte et la clé | **Dès ici, les notes sont illisibles**, vieilles copies comprises. Sur Android, la réussite est l'absence d'erreur de `deleteEntry` ; `containsAlias` ne prouve rien (section 6). Limite d'iOS : menace 12 |
 | 3 | Effacer `vault.db` et ses fichiers voisins (`-journal`, `-wal`, `-shm`), puis le dossier `vault/` | `deleteDatabaseAsync` ôte les quatre (vérifié). Sur Android, il se tait si un fichier voisin résiste, et refuse d'agir si la base n'est déjà plus là (vérifié) : à la reprise, ôter les voisins un à un avec `expo-file-system`, déjà installé |
 | 4 | Constater que le dossier n'existe plus | Ne rien dire sans l'avoir constaté |
@@ -410,7 +423,7 @@ Conditions :
 | E3 | La base seule ne sert à rien | Désinstaller, réinstaller, remettre l'ancien `vault.db`, ouvrir le carnet | « … ne retrouve pas la clé de ces notes ». Si elles s'ouvrent, la clé est dans le code ou dans le fichier |
 | E4 | Journaux | `adb logcat -d > journal.txt` après avoir écrit, fermé, rouvert, perdu la clé, effacé | Ni témoin, ni « confession », ni « carnet » |
 | E5 | Écran | `adb exec-out screencap -p > ecran.png`, carnet ouvert, puis une de ses feuilles ; les apps récentes ; la page de la messe | Carnet et feuille : noirs. Apps récentes : vide. Messe : visible (le contrôle) |
-| E6 | Verrou et fermeture | `adb emu finger touch 1` ; refus ; « Fermer » ; « Retour » puis la messe ; quitter et revenir ; dix minutes sans rien faire, puis en écrivant et en faisant défiler ; téléphone sans code | Une seule demande par ouverture ; jamais de note derrière la demande ; prévenu avant de fermer ; rien de perdu |
+| E6 | Verrou et fermeture | `adb emu finger touch 1` ; refus ; « Fermer » ; « Retour » puis la messe ; quitter et revenir ; dix minutes sans rien faire, puis en écrivant et en faisant défiler ; téléphone sans code ; écran éteint dès l'empreinte acceptée, rallumé une minute après | Une seule demande par ouverture, et une nouvelle après l'écran éteint ; jamais de note derrière la demande ; prévenu avant de fermer ; rien de perdu |
 | E7 | **Effacement total** | Effacer, copier les fichiers dans `apres.tar`, comparer à `vide.tar` | Aucun fichier de plus ; témoin absent |
 | E8a | **Contrôle de la remise** | Sans effacer dans l'app : arrêter l'app, ôter `vault.db` à la main, le remettre avec son propriétaire et ses droits, rouvrir | Les notes **s'ouvrent**. Sinon, E8b ne compte pas |
 | E8b | **L'effacement tient face à une vieille copie** | Le même, après l'effacement total dans l'app | « … ne retrouve pas la clé de ces notes ». Si elles s'ouvrent, l'étape 2 ne marche pas |
@@ -430,7 +443,7 @@ Conditions :
 | I4 | Face ID refusé, accepté, permission ôtée ; aucune biométrie enregistrée ; pas de code | Fermé, ou code du téléphone proposé ; ouvert seulement dans les cas de la section 7 |
 | I5 | Sauvegarde, puis restauration sur un autre iPhone | Page vide ou carnet illisible, jamais lisible |
 | I6 | **Effacer** ; lire l'état de la clé et de la base (« Voir le détail ») ; désinstaller, réinstaller, relire | Clé absente, base absente, les deux fois |
-| I7 | **Sauvegarder, effacer, restaurer le même iPhone** | Les notes ne reviennent pas. Avec le choix (a) du point 14, elles le pourraient |
+| I7 | **Sauvegarder, effacer, restaurer le même iPhone** | Les notes ne reviennent pas. Avec le choix (a) du point 14, ou sans code, elles le pourraient |
 | I8 | VoiceOver, 200 %, clavier ajouté | Comme E12 ; clavier selon le point 17 |
 
 Chaque essai se note avec le téléphone, la version du système, la date, et le résultat brut. Les fichiers tirés du téléphone
@@ -505,18 +518,22 @@ leurs deux attributs dans le manifeste.
   vérifié : le manifeste que Gradle fusionne avec ceux des bibliothèques (C0), et le transfert entre deux téléphones (E9).
 - Le greffon est le premier de la liste d'`app.json` : Expo l'applique donc en dernier, et aucun autre ne défait ses règles. Un test le garde.
 
-**C1, codé, montré nulle part.** `src/confession/` : `notebook.ts`, `vault-session.ts`, `notebook-words.ts`, et `owner-choices.ts`, qui réunit
-les valeurs recommandées des points 3, 5, 6, 7, 14, 15 et 17. Une réponse du propriétaire s'y porte d'une ligne ; les
-tests essaient les deux options. Ces valeurs ne tranchent rien : la colonne « D'ici là » de la section 13 vaut pour tout ce qui serait diffusé.
+**C1, codé, montré nulle part.** `src/confession/` : `notebook.ts`, `vault-session.ts`, `instant.ts` (durées, sommeil compris),
+`notebook-words.ts`, et `owner-choices.ts`, qui réunit les valeurs recommandées des points 3, 5, 6, 7, 14, 15 et 17. Une réponse
+du propriétaire s'y porte d'une ligne, et remplace l'option de la colonne « Recommandé » (section 13) : un test garde les deux
+d'accord. Les autres essaient les deux options, et n'échouent pas pour une réponse. Ces valeurs ne tranchent rien : la colonne
+« D'ici là » vaut pour tout ce qui serait diffusé.
 
 Ce que ce lot a trouvé, à régler plus loin :
 
 | Trou | Ce que fait C1 | À régler |
 |---|---|---|
 | Où garder la demande « garder le jour de ma confession », avant la première confession ? Aucune section ne le dit | Il la reçoit en argument, et ne la garde pas | C5 |
-| Bloc abîmé, ou contenu qui n'a pas la forme attendue : la section 6 n'a pas de phrase | « L'app n'arrive pas à lire ce carnet. Rien n'est effacé. » « Réessayer », « Plus tard ». Mots à valider | C5 |
-| Réponse du téléphone reçue, mais l'app ne revient pas au premier plan (écran éteint au même instant) | Le carnet se ferme après cinq secondes : durée **supposée** | À mesurer en C4 |
-| Dernière écriture refusée à la fermeture : l'app le dit au retour, carnet ouvert (fermé, ce serait montrer qu'il a servi) | Elle ne le sait plus si le téléphone l'a arrêtée entre-temps | Accepté : le noter ailleurs laisserait une trace |
+| Bloc abîmé, ou contenu qui n'a pas la forme attendue : la section 6 n'avait ni phrase ni sortie | Phrase et ligne ajoutées à la section 6. Il propose d'effacer, comme une clé perdue. Mots à valider | C5 |
+| Réponse du téléphone reçue, mais l'app ne revient pas au premier plan (écran éteint au même instant) | Rien ne se lit avant le retour ; après cinq secondes, sommeil compris, il faut une nouvelle demande. Durée **supposée** | À mesurer en C4 |
+| Coffre qui ne répond plus à la fermeture | Le carnet se ferme au bout de cinq secondes, durée **supposée**. Si la réponse vient après, l'app ne parle pas de perte | À mesurer en C4 ; en C2, une lecture attend la fin de l'écriture en cours |
+| Dernière écriture refusée à la fermeture : l'app le dit au retour, carnet ouvert (fermé, ce serait montrer qu'il a servi) | Elle ne le sait plus si le téléphone l'a arrêtée entre-temps | Proposé, à confirmer par le propriétaire : point 18 |
+| iPhone sans code à la première note, code posé ensuite : la clé reste dans la sauvegarde, et une ancienne sauvegarde la garde | L'app ne regarde que le code du jour : la promesse « Personne ne pourra les retrouver » serait alors trop forte. La même phrase, au-dessus de la page vide, l'est aussi sur un iPhone sans code | C2 : récrire la clé dès qu'un code existe, et savoir comment elle a été écrite. C5 : la phrase de la page vide |
 
 - `package.json` et `app.json` servent à T, C2 et C4 : ces lots ne se font jamais en même temps.
 - Relecture : **deux angles** pour C2, C3, C4 et C6 (cryptographie et vie privée) ; un tour ailleurs.
@@ -547,6 +564,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | 15 | Fermeture sans activité | Dix minutes, avec un avertissement | Deux minutes : mieux si l'on pose son téléphone, gênant au confessionnal | (a) | (a) |
 | 16 | Forme des notes | Une page de texte libre | Une liste de lignes à ranger | (a) : ni rang ni nombre. À faire relire par le prêtre | (a) |
 | 17 | Claviers ajoutés, sur iPhone | Refusés dans toute l'app : seul celui d'Apple y écrit | Permis, et l'app prévient | (a) : l'app a très peu de champs. À revoir si une personne handicapée a besoin du sien, ou si le refus peut ne valoir que pour le carnet (**pas testé**) | (b) |
+| 18 | Dernière modification perdue, puis app arrêtée par le téléphone | L'app ne le sait plus, et ne le dit pas | Une marque sur le téléphone, hors du coffre : l'app le dit à l'ouverture suivante | (a) : il faut deux pannes de suite, et la marque dirait à qui lit les fichiers qu'une écriture a échoué. En face : des mots manquent sans que l'app l'ait dit | (a) |
 
 **Le plus utile** : répondre au point 1, et désigner les textes avec leur relecteur (point 8).
 
@@ -579,7 +597,8 @@ Ce que ce lot a trouvé, à régler plus loin :
 - **Dans `node_modules`** : `expo-sqlite` 58.0.20 (`android/build.gradle`, `shouldUsePublication.groovy`, `ios/ExpoSQLite.podspec`,
   `SQLiteModule.kt`, `SQLiteHelpers.kt`, `DatabaseFileUtils.swift`, `plugin/build/withSQLite.js`, `vendor/sqlcipher/sqlite3.c`) ;
   `expo-modules-core` (`ModuleRegistry.kt`) ; `expo/bundledNativeModules.json` ; React Native 0.88.2 (`ReactTextInputManager.kt`,
-  `ReactEditText.kt`, `ReactModalHostView.kt`).
+  `ReactEditText.kt`, `ReactModalHostView.kt` ; pour les délais, `primitives.h` de `react/timing` et `JavaTimerManager.kt`, avec
+  `SystemClock.java` des sources du SDK 36, sur le poste).
 - **Paquets publiés, pas installés**, lus en ligne aux versions que demande le SDK 58 : `expo-secure-store` 58.0.4, `expo-crypto`
   58.0.9, `expo-local-authentication` 58.0.3, `expo-screen-capture` 58.0.6. Licences et versions : `npm view`.
 - **Code d'Android** (AOSP, branches `android11-release`, `android14-release` et `main`) : `AndroidKeyStoreSpi.java`,

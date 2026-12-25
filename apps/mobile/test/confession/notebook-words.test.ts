@@ -13,13 +13,14 @@ import {
 
 const SYSTEMS = ['android', 'ios'] as const;
 
-const OPEN: SessionStep = { kind: 'open', mode: 'reading', lastActivityAt: 0, isClosingSoon: false };
+const NOW = { awake: 0, clock: 0 };
+const OPEN = { kind: 'open', mode: 'reading', lastActivityAt: NOW, isClosingSoon: false } as const;
 /** Tout ce qui peut se dire, à la fois. */
 const TROUBLED: VaultSession = {
   ...CLOSED_SESSION,
   step: { ...OPEN, isClosingSoon: true },
   isPhoneUnprotected: true,
-  hasLostWords: true,
+  hasLostChange: true,
   changed: 2,
   sealed: 1,
   refused: 2,
@@ -106,9 +107,9 @@ describe('carnet fermé, rien ne laisse voir qu’il a servi', () => {
   const steps: readonly SessionStep[] = [
     { kind: 'closed' },
     { kind: 'asking', isAway: false },
-    { kind: 'loading' },
-    { kind: 'stuck', failure: 'keyLost' },
-    { kind: 'closing' },
+    { kind: 'loading', lastActivityAt: NOW },
+    { kind: 'stuck', failure: 'keyLost', lastActivityAt: NOW },
+    { kind: 'closing', since: NOW },
   ];
 
   test.each(steps)('étape « $kind » : aucun avis, même s’il y en a à dire', (step) => {
@@ -121,7 +122,7 @@ describe('carnet fermé, rien ne laisse voir qu’il a servi', () => {
     expect(words.listSessionNotices(quiet)).toEqual([]);
     const alone = [
       [{ ...quiet, isPhoneUnprotected: true }, /pas de code/],
-      [{ ...quiet, hasLostWords: true }, /^La dernière fois/],
+      [{ ...quiet, hasLostChange: true }, /^La dernière fois/],
       [{ ...quiet, changed: 1, refused: 1 }, /L’app réessaiera/],
       [{ ...quiet, step: { ...OPEN, isClosingSoon: true } }, /^Le carnet va se fermer\.$/],
     ] as const;
@@ -135,10 +136,10 @@ describe('carnet fermé, rien ne laisse voir qu’il a servi', () => {
   });
 
   test('le lecteur d’écran dit l’ouverture et la fermeture, une fois', () => {
-    expect(words.announceStep({ kind: 'loading' }, OPEN)).toBe('Carnet ouvert');
+    expect(words.announceStep({ kind: 'loading', lastActivityAt: NOW }, OPEN)).toBe('Carnet ouvert');
     expect(words.announceStep(OPEN, { kind: 'closed' })).toBe('Carnet fermé');
-    expect(words.announceStep(OPEN, { kind: 'closing' })).toBe('Carnet fermé');
-    expect(words.announceStep({ kind: 'closing' }, { kind: 'closed' })).toBeNull();
+    expect(words.announceStep(OPEN, { kind: 'closing', since: NOW })).toBe('Carnet fermé');
+    expect(words.announceStep({ kind: 'closing', since: NOW }, { kind: 'closed' })).toBeNull();
     // Le système a déjà dit le refus.
     expect(words.announceStep({ kind: 'asking', isAway: true }, { kind: 'closed' })).toBeNull();
     expect(words.announceStep(OPEN, { ...OPEN, isClosingSoon: true })).toBeNull();

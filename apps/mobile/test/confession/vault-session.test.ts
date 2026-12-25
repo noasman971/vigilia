@@ -1,5 +1,6 @@
 // Ouverture et fermeture du carnet : chaque état, chaque réponse du téléphone, et tout ce qui doit le fermer.
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
+import type { Instant } from '../../src/confession/instant.ts';
 import {
   advanceSession,
   canErase,
@@ -12,15 +13,28 @@ import {
   keepsScreenAwake,
   mustAskPhone,
   RETURN_LIMIT_MS,
+  SEAL_LIMIT_MS,
   type SessionEvent,
   type VaultSession,
   type VaultState,
 } from '../../src/confession/vault-session.ts';
-import { IDLE_LIMIT_MS, IDLE_WARNING_MS } from '../../src/confession/owner-choices.ts';
+import { TESTED_CHOICES } from './tested-choices.ts';
 
-/** Instant quelconque : l'horloge du téléphone ne part pas de zéro. */
-const START = 5_000_000;
+vi.mock(
+  '../../src/confession/owner-choices.ts',
+  async () => (await import('./tested-choices.ts')).TESTED_CHOICES,
+);
+
 const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+/** Instants quelconques : ni l'une ni l'autre horloge ne part de zéro. */
+const START: Instant = { awake: 5_000_000, clock: 1_798_200_000_000 };
+
+/** Plus tard, téléphone éveillé, et s'il le faut endormi un moment : seule son heure compte ce sommeil. */
+const later = (awake: number, asleep = 0): Instant => ({
+  awake: START.awake + awake,
+  clock: START.clock + awake + asleep,
+});
 
 const ASK: SessionEvent = { kind: 'openAsked', lock: 'on', hasPhoneCode: true };
 const agree = (attempt: number): SessionEvent => ({ kind: 'phoneAnswered', attempt, verdict: 'open' });
@@ -36,6 +50,7 @@ const follow = (session: VaultSession, events: readonly SessionEvent[], now = ST
   events.reduce((current, event) => advanceSession(current, event, now), session);
 
 const ASKING = follow(CLOSED_SESSION, [ASK]);
+const RETURNING = follow(ASKING, [move('background'), agree(1)]);
 const LOADING = follow(ASKING, [agree(1)]);
 const OPEN = follow(LOADING, [read(2)]);
 const STUCK = follow(LOADING, [read(2, 'keyLost')]);
@@ -45,6 +60,7 @@ const CLOSING = follow(WRITTEN, [{ kind: 'left' }]);
 const EVERY_STEP = {
   closed: CLOSED_SESSION,
   asking: ASKING,
+  returning: RETURNING,
   loading: LOADING,
   stuck: STUCK,
   open: OPEN,
@@ -75,11 +91,11 @@ describe('clé et base (section 6)', () => {
 
   test.each([
     ['keyLost', true],
+    ['damaged', true],
     ['unavailable', false],
-    ['damaged', false],
   ] as const)('%s : effacer proposé, %s', (failure, isOffered) => {
     const stuck = follow(LOADING, [read(2, failure)]);
-    expect(stuck.step).toEqual({ kind: 'stuck', failure });
+    expect(stuck.step).toEqual({ kind: 'stuck', failure, lastActivityAt: START });
     expect(canErase(stuck)).toBe(isOffered);
   });
 
@@ -119,7 +135,7 @@ describe('verrou (section 7)', () => {
     ['ios', true, 'réponse inconnue', 'stayClosed'],
   ] as const)('%s, code %s, réponse « %s » : %s', (system, hasPhoneCode, error, verdict) => {
     const answer = error === null ? { success: true as const } : { success: false as const, error };
-    expect(judgePhoneAnswer(system, hasPhoneCode, answer)).toBe(verdict);
+    expect(judgePhoneAnswer({ system, hasCode: hasPhoneCode }, answer)).toBe(verdict);
   });
 
   test('un refus laisse le carnet fermé ; un accord l’ouvre, en lecture', () => {
@@ -146,7 +162,7 @@ describe('verrou (section 7)', () => {
   });
 
   test('une seule demande par ouverture : toucher encore ne change rien', () => {
-    for (const session of [ASKING, LOADING, STUCK, OPEN, CLOSING])
+    for (const session of [ASKING, RETURNING, LOADING, STUCK, OPEN, CLOSING])
       expect(follow(session, [ASK])).toBe(session);
   });
 
@@ -164,56 +180,71 @@ describe('verrou (section 7)', () => {
 
 describe('la demande d’empreinte met l’app en retrait : ce n’est pas un départ', () => {
   test.each(['inactive', 'background'] as const)('« %s » pendant la demande, puis retour', (away) => {
-    const back = follow(ASKING, [move(away), agree(1), read(2), move('active')]);
+    const agreed = follow(ASKING, [move(away), agree(1)]);
+    expect(agreed.step).toEqual({ kind: 'returning', agreedAt: START });
+    // Rien ne se lit avant le retour : une lecture que personne n'a demandée ne compte pas.
+    expect(follow(agreed, [read(1), read(2)])).toBe(agreed);
+    const back = follow(agreed, [move('active'), read(2)]);
     expect(back.step.kind).toBe('open');
     // Revenue : un vrai départ ferme.
     expect(follow(back, [move('background')]).step.kind).toBe('closed');
   });
 
-  test('retour avant la réponse du téléphone', () => {
-    const open = follow(ASKING, [move('inactive'), move('active'), agree(1), read(2)]);
-    expect(open.returnsBefore).toBeNull();
-    expect(countMillisecondsToNextTick(LOADING, START)).toBeNull();
+  test('retour avant la réponse du téléphone : la lecture commence dès l’accord', () => {
+    expect(follow(ASKING, [move('inactive'), move('active'), agree(1)]).step.kind).toBe('loading');
   });
 
-  test('l’écran éteint juste après l’accord : l’app ne revient pas à temps, le carnet se ferme', () => {
-    const away = follow(ASKING, [move('background'), agree(1), read(2)]);
-    expect(away.step.kind).toBe('open');
-    expect(countMillisecondsToNextTick(away, START)).toBe(RETURN_LIMIT_MS);
-    const [inTime, late] = [START + RETURN_LIMIT_MS - 1, START + RETURN_LIMIT_MS];
-    expect(follow(away, [{ kind: 'ticked' }], inTime)).toBe(away);
-    expect(follow(away, [move('active')], inTime)).toMatchObject({
-      step: { kind: 'open' },
-      returnsBefore: null,
-    });
+  test('l’app ne revient pas à temps : le carnet se ferme, sans avoir rien lu', () => {
+    expect(RETURN_LIMIT_MS).toBe(5_000);
+    expect(countMillisecondsToNextTick(RETURNING, START)).toBe(RETURN_LIMIT_MS);
+    const [inTime, late] = [later(RETURN_LIMIT_MS - 1), later(RETURN_LIMIT_MS)];
     // Encore en retrait : le délai court toujours.
-    expect(follow(away, [move('inactive')], inTime)).toBe(away);
-    // Le minuteur a pu dormir avec le téléphone : le retour ferme aussi.
+    expect(follow(RETURNING, [{ kind: 'ticked' }, move('inactive')], inTime)).toBe(RETURNING);
+    expect(follow(RETURNING, [move('active')], inTime).step.kind).toBe('loading');
     for (const event of [{ kind: 'ticked' }, move('active')] as const) {
-      expect(follow(away, [event], late).step.kind).toBe('closed');
+      expect(follow(RETURNING, [event], late).step.kind).toBe('closed');
     }
+  });
+
+  test('écran éteint juste après l’accord : le sommeil du téléphone compte dans le délai', () => {
+    // Deux secondes d'éveil, trois heures en tout : l'horloge de l'app seule laisserait ouvrir sans nouvelle demande.
+    const hoursLater = later(2_000, 3 * HOUR);
+    expect(follow(RETURNING, [move('active')], hoursLater).step.kind).toBe('closed');
+    expect(countMillisecondsToNextTick(RETURNING, hoursLater)).toBe(0);
+    // L'heure a reculé : elle ne dit plus combien de temps il a dormi.
+    expect(follow(RETURNING, [move('active')], later(2_000, -MINUTE)).step.kind).toBe('closed');
+    // Et l'horloge de l'app compte aussi, si l'heure a peu bougé.
+    expect(follow(RETURNING, [move('active')], later(MINUTE, 1_000 - MINUTE)).step.kind).toBe('closed');
   });
 
   test('l’accueil touché juste après l’accord est un départ', () => {
     const away = follow(ASKING, [move('inactive'), agree(1), move('inactive')]);
-    expect(away.step.kind).toBe('loading');
+    expect(away.step.kind).toBe('returning');
     expect(follow(away, [move('background')]).step.kind).toBe('closed');
   });
 });
 
 describe('fermer', () => {
-  test.each(['asking', 'loading', 'stuck', 'open'] as const)(
+  test.each(['asking', 'returning', 'loading', 'stuck', 'open'] as const)(
     '« Fermer » ou « Retour », étape « %s »',
     (kind) => {
       expect(follow(EVERY_STEP[kind], [{ kind: 'left' }]).step.kind).toBe('closed');
     },
   );
 
-  test.each(['loading', 'stuck', 'open'] as const)('arrière-plan ou écran éteint, étape « %s »', (kind) => {
-    expect(follow(EVERY_STEP[kind], [move('background')]).step.kind).toBe('closed');
-    // Un appel, le centre de contrôle : le cache suffit.
-    expect(follow(EVERY_STEP[kind], [move('inactive'), move('active')])).toEqual(EVERY_STEP[kind]);
-  });
+  test.each(['returning', 'loading', 'stuck', 'open'] as const)(
+    'arrière-plan ou écran éteint, étape « %s »',
+    (kind) => {
+      expect(follow(EVERY_STEP[kind], [move('background')]).step.kind).toBe('closed');
+    },
+  );
+
+  test.each(['loading', 'stuck', 'open'] as const)(
+    'un appel, le centre de contrôle, étape « %s » : le cache suffit',
+    (kind) => {
+      expect(follow(EVERY_STEP[kind], [move('inactive'), move('active')])).toEqual(EVERY_STEP[kind]);
+    },
+  );
 
   test('fermé, plus rien ne l’ouvre sans demande', () => {
     const events: readonly SessionEvent[] = [
@@ -233,8 +264,9 @@ describe('fermer', () => {
 });
 
 describe('sans activité (point 15)', () => {
+  const { IDLE_LIMIT_MS, IDLE_WARNING_MS } = TESTED_CHOICES;
   const at = (elapsed: number, session = OPEN, event: SessionEvent = { kind: 'ticked' }) =>
-    follow(session, [event], START + elapsed);
+    follow(session, [event], later(elapsed));
 
   test('prévient une minute avant, ferme à dix minutes', () => {
     expect([IDLE_LIMIT_MS, IDLE_WARNING_MS]).toEqual([10 * MINUTE, MINUTE]);
@@ -259,16 +291,40 @@ describe('sans activité (point 15)', () => {
     expect(at(10 * MINUTE, OPEN, { kind: 'touched' }).step.kind).toBe('closed');
     expect(at(10 * MINUTE, OPEN, { kind: 'modeChosen', mode: 'writing' }).step.kind).toBe('closed');
     expect(at(10 * MINUTE, OPEN, move('active')).step.kind).toBe('closed');
+    expect(follow(OPEN, [{ kind: 'touched' }], later(2_000, HOUR)).step.kind).toBe('closed');
     // Le dernier mot, lui, se scelle.
     const late = at(10 * MINUTE, OPEN, { kind: 'changed' });
     expect([late.step.kind, isUnsealed(late)]).toEqual(['closing', true]);
   });
 
+  test('une panne laissée à l’écran se ferme aussi : « Réessayer » ne rouvre rien des heures après', () => {
+    for (const failure of ['keyLost', 'damaged', 'unavailable'] as const) {
+      const stuck = follow(LOADING, [read(2, failure)]);
+      expect(at(10 * MINUTE - 1, stuck)).toBe(stuck);
+      for (const event of [{ kind: 'ticked' }, { kind: 'touched' }, { kind: 'retried' }] as const) {
+        expect(at(10 * MINUTE, stuck, event).step.kind).toBe('closed');
+      }
+      // Une personne encore là garde l'écran.
+      const touched = at(9 * MINUTE, stuck, { kind: 'touched' });
+      expect(at(18 * MINUTE, touched).step.kind).toBe('stuck');
+      expect(at(19 * MINUTE, touched).step.kind).toBe('closed');
+    }
+  });
+
+  test('une lecture qui traîne n’ouvre rien : passé le délai, il faut une nouvelle demande', () => {
+    expect(at(10 * MINUTE - 1, LOADING, read(2)).step.kind).toBe('open');
+    expect(at(10 * MINUTE, LOADING, read(2)).step.kind).toBe('closed');
+    expect(at(10 * MINUTE, LOADING).step.kind).toBe('closed');
+  });
+
   test('donne la durée du prochain minuteur', () => {
     expect(countMillisecondsToNextTick(OPEN, START)).toBe(9 * MINUTE);
-    expect(countMillisecondsToNextTick(at(9 * MINUTE), START + 9 * MINUTE)).toBe(MINUTE);
-    expect(countMillisecondsToNextTick(OPEN, START + 20 * MINUTE)).toBe(0);
-    for (const session of [CLOSED_SESSION, ASKING, STUCK, CLOSING]) {
+    expect(countMillisecondsToNextTick(at(9 * MINUTE), later(9 * MINUTE))).toBe(MINUTE);
+    expect(countMillisecondsToNextTick(OPEN, later(20 * MINUTE))).toBe(0);
+    for (const session of [LOADING, STUCK]) {
+      expect(countMillisecondsToNextTick(session, later(MINUTE))).toBe(9 * MINUTE);
+    }
+    for (const session of [CLOSED_SESSION, ASKING]) {
       expect(countMillisecondsToNextTick(session, START)).toBeNull();
     }
   });
@@ -276,7 +332,7 @@ describe('sans activité (point 15)', () => {
   test('l’écran reste allumé en lecture seulement', () => {
     expect(keepsScreenAwake(OPEN)).toBe(true);
     expect(keepsScreenAwake(follow(OPEN, [{ kind: 'modeChosen', mode: 'writing' }]))).toBe(false);
-    for (const session of [CLOSED_SESSION, ASKING, LOADING, STUCK, CLOSING]) {
+    for (const session of [CLOSED_SESSION, ASKING, RETURNING, LOADING, STUCK, CLOSING]) {
       expect(keepsScreenAwake(session)).toBe(false);
     }
   });
@@ -289,12 +345,37 @@ describe('écrire avant de fermer', () => {
   test.each([
     ['« Fermer »', { kind: 'left' }, START],
     ['l’arrière-plan', move('background'), START],
-    ['le délai', { kind: 'ticked' }, START + IDLE_LIMIT_MS],
+    ['le délai', { kind: 'ticked' }, later(TESTED_CHOICES.IDLE_LIMIT_MS)],
   ] as const)('%s attend la dernière écriture', (_, event, now) => {
     const closing = follow(WRITTEN, [event], now);
-    expect(closing.step.kind).toBe('closing');
-    expect(follow(closing, [move('background'), { kind: 'left' }, { kind: 'ticked' }])).toBe(closing);
-    expect(follow(closing, [sealed(1)])).toMatchObject({ step: { kind: 'closed' }, hasLostWords: false });
+    expect(closing.step).toEqual({ kind: 'closing', since: now });
+    // Un changement venu trop tard ne compte pas : le carnet est déjà caché, et la fermeture n'attend rien d'autre.
+    const events: readonly SessionEvent[] = [
+      move('background'),
+      { kind: 'left' },
+      { kind: 'ticked' },
+      { kind: 'changed' },
+    ];
+    expect(follow(closing, events, now)).toBe(closing);
+    expect(follow(closing, [sealed(1)], now)).toMatchObject({
+      step: { kind: 'closed' },
+      hasLostChange: false,
+    });
+  });
+
+  test('un coffre qui ne répond plus ne retient pas le carnet : fermé, et la perte se dira', () => {
+    expect(SEAL_LIMIT_MS).toBe(5_000);
+    expect(countMillisecondsToNextTick(CLOSING, later(1_000))).toBe(SEAL_LIMIT_MS - 1_000);
+    expect(follow(CLOSING, [{ kind: 'ticked' }], later(SEAL_LIMIT_MS - 1))).toBe(CLOSING);
+    const forced = follow(CLOSING, [{ kind: 'ticked' }], later(SEAL_LIMIT_MS));
+    expect(forced).toMatchObject({ step: { kind: 'closed' }, hasLostChange: true });
+    expect(canErase(forced)).toBe(true);
+    // Une app en retrait n'a plus de minuteur : le geste suivant suffit.
+    expect(follow(CLOSING, [ASK], later(1_000, HOUR)).step.kind).toBe('asking');
+    // La réponse arrive enfin. Gardé : plus rien à dire. Refusé : la perte reste à dire.
+    expect(follow(forced, [sealed(1)])).toMatchObject({ step: { kind: 'closed' }, hasLostChange: false });
+    expect(follow(forced, [refused(1)])).toMatchObject({ step: { kind: 'closed' }, hasLostChange: true });
+    expect(follow(forced, [sealed(0)]).hasLostChange).toBe(true);
   });
 
   test('rien à sceller : fermé tout de suite', () => {
@@ -322,14 +403,49 @@ describe('écrire avant de fermer', () => {
 
   test('refusée à la fermeture : l’app le retient, jusqu’à une ouverture entière', () => {
     const lost = follow(CLOSING, [refused(1)]);
-    expect(lost).toMatchObject({ step: { kind: 'closed' }, hasLostWords: true });
+    expect(lost).toMatchObject({ step: { kind: 'closed' }, hasLostChange: true });
     // Une ouverture refusée ne l'a pas dit : il reste à dire.
     const stillLost = follow(lost, [ASK, { kind: 'phoneAnswered', attempt: 3, verdict: 'stayClosed' }]);
-    expect(stillLost.hasLostWords).toBe(true);
+    expect(stillLost.hasLostChange).toBe(true);
     const reopened = follow(stillLost, [ASK, agree(4), read(5)]);
-    expect(reopened).toMatchObject({ step: { kind: 'open' }, hasLostWords: true });
+    expect(reopened).toMatchObject({ step: { kind: 'open' }, hasLostChange: true });
     expect([isUnsealed(reopened), isLastSealRefused(reopened)]).toEqual([false, false]);
-    expect(follow(reopened, [{ kind: 'left' }]).hasLostWords).toBe(false);
+    // Dite une fois, elle reste à l'écran jusqu'à la fermeture : la prochaine écriture ne la cache pas.
+    expect(follow(reopened, [{ kind: 'changed' }, sealed(2)]).hasLostChange).toBe(true);
+    expect(follow(reopened, [{ kind: 'left' }]).hasLostChange).toBe(false);
+  });
+});
+
+describe('effacer (section 9)', () => {
+  const ERASED: SessionEvent = { kind: 'erased' };
+  const sealFailed: SessionEvent = { kind: 'sealFailed', change: 1 };
+
+  test('carnet ouvert, avec un changement pas encore scellé : fermé tout droit, sans rien récrire', () => {
+    const erased = follow(WRITTEN, [ERASED]);
+    expect(erased.step.kind).toBe('closed');
+    expect([isUnsealed(erased), isLastSealRefused(erased), erased.hasLostChange]).toEqual([
+      false,
+      false,
+      false,
+    ]);
+    // Le carnet neuf ne parle pas d'une perte de l'ancien, même si l'écriture en route finit par échouer.
+    const reopened = follow(erased, [sealFailed, ASK, agree(3), read(4, 'empty')]);
+    expect(reopened).toMatchObject({ step: { kind: 'open' }, hasLostChange: false });
+    expect(isLastSealRefused(reopened)).toBe(false);
+  });
+
+  test('une perte pas encore dite s’efface avec le carnet', () => {
+    const lost = follow(CLOSING, [sealFailed]);
+    expect(lost.hasLostChange).toBe(true);
+    expect(follow(lost, [ERASED]).hasLostChange).toBe(false);
+  });
+
+  test.each(Object.keys(EVERY_STEP) as (keyof typeof EVERY_STEP)[])('étape « %s » : fermé', (kind) => {
+    const erased = follow({ ...EVERY_STEP[kind], isPhoneUnprotected: true }, [ERASED]);
+    // Les rangs restent : une réponse d'avant l'effacement ne rouvre rien.
+    const { attempt, changed } = EVERY_STEP[kind];
+    expect(erased).toEqual({ ...CLOSED_SESSION, attempt, changed, sealed: changed, refused: changed });
+    expect(follow(erased, [agree(attempt), read(attempt)])).toBe(erased);
   });
 });
 
