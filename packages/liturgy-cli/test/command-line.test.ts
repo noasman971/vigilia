@@ -471,7 +471,12 @@ describe('hour', () => {
     const read = (...args: string[]) =>
       JSON.parse(runHour('2026-10-07', 'compline', '--json', ...args).stdout) as HourJson;
     const { hour, ...completeness } = read();
-    expect(completeness).toEqual({ isComplete: true, unassembledParts: [], absentTexts: [] });
+    expect(completeness).toEqual({
+      isComplete: true,
+      unassembledParts: [],
+      areCommemorationsComputed: true,
+      absentTexts: [],
+    });
     expect(hour.office).toMatchObject({
       date: '2026-10-07',
       officeDate: '2026-10-07',

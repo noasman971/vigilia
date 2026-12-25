@@ -105,6 +105,21 @@ const describeExpectedParts = ({ parts }: ComposedHour) =>
     text: listTexts([part]).join('\n'),
   }));
 
+/** Vrai si le moteur a calculé les mémoires de l'heure. */
+const areCommemorationsComputed = ({ office }: ComposedHour) =>
+  office.kind === 'little-office' || office.commemorations !== null;
+
+/** Ce que chaque ligne « HEURE INCOMPLÈTE » doit dire, lu dans l'heure rendue ; rien si elle est entière. */
+function describeExpectedGaps(hour: ComposedHour): readonly string[] {
+  const unassembled = hour.parts.filter(({ isAssembled }) => !isAssembled);
+  const absences = listItems(hour.parts).filter(({ kind }) => kind === 'absence');
+  return [
+    ...(unassembled.length > 0 ? [`(${unassembled.length} sur ${hour.parts.length}) : `] : []),
+    ...(areCommemorationsComputed(hour) ? [] : ["mémoires que le moteur n'a pas encore calculées"]),
+    ...(absences.length > 0 ? [`textes absents de la base (${absences.length}) : `] : []),
+  ];
+}
+
 /** Dix soirs qui diffèrent : dimanche qui commence, Carême, Passion, triduum, Pâques, fêtes de Ire classe, défunts. */
 const DAYS = [
   '2026-01-03',
@@ -135,11 +150,11 @@ describe('textes', () => {
         const composed = compose(date, hour);
         const stdout = runHour(date, hour);
         expect(readRenderedParts(stdout)).toEqual(describeExpectedParts(composed));
-        const isWhole =
-          composed.parts.every(({ isAssembled }) => isAssembled) &&
-          listItems(composed.parts).every(({ kind }) => kind !== 'absence');
-        const second = stdout.split('\n')[1];
-        expect(second).toMatch(isWhole ? /^Composition : heure entière \(/u : /^HEURE INCOMPLÈTE : /u);
+        const missing = describeExpectedGaps(composed);
+        const head = stdout.split('\n').slice(1, 2 + missing.length);
+        if (missing.length === 0) expect(head[0]).toMatch(/^Composition : heure entière \(/u);
+        for (const [index, gap] of missing.entries()) expect(head[index]).toContain(gap);
+        expect(head.filter((line) => line.startsWith('HEURE INCOMPLÈTE : '))).toHaveLength(missing.length);
       }
     }
   }, 120_000);
@@ -165,7 +180,8 @@ test('--json relu : l’heure de composeHour, et ce qui lui manque', () => {
   type HourJson = HourCompleteness & { hour: { office: { date: string }; parts: readonly HourPart[] } };
   for (const date of DAYS) {
     for (const hour of OFFICE_HOURS) {
-      const { parts } = compose(date, hour);
+      const composed = compose(date, hour);
+      const { parts } = composed;
       const json = JSON.parse(runHour(date, hour, '--json')) as HourJson;
       expect(json.hour.office.date).toBe(date);
       expect(json.hour.parts).toEqual(parts);
@@ -173,7 +189,8 @@ test('--json relu : l’heure de composeHour, et ce qui lui manque', () => {
       expect(json.unassembledParts).toEqual(unassembled.map(({ key, title }) => ({ key, title })));
       const absences = listItems(parts).filter(({ kind }) => kind === 'absence');
       expect(json.absentTexts).toHaveLength(absences.length);
-      expect(json.isComplete).toBe(unassembled.length + absences.length === 0);
+      expect(json.areCommemorationsComputed).toBe(areCommemorationsComputed(composed));
+      expect(json.isComplete).toBe(describeExpectedGaps(composed).length === 0);
     }
   }
 }, 120_000);

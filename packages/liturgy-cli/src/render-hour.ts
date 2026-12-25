@@ -69,9 +69,14 @@ const SIDE_LABELS: Readonly<Record<OfficeSide, string>> = {
 /** « 1 partie », « 3 parties ». */
 const count = (total: number, noun: string) => `${total} ${noun}${total > 1 ? 's' : ''}`;
 
+/** Ligne d'une heure dont le moteur n'a pas calculé les mémoires. */
+const UNKNOWN_COMMEMORATIONS_LINE =
+  "HEURE INCOMPLÈTE : mémoires que le moteur n'a pas encore calculées ; s'il y en a, aucune n'est dite.";
+
 /** Lignes de ce qui manque à l'heure, ou la ligne qui la dit entière. */
 function describeCompleteness(hour: ComposedHour): string[] {
-  const { isComplete, unassembledParts, absentTexts } = assessHourCompleteness(hour);
+  const { isComplete, unassembledParts, areCommemorationsComputed, absentTexts } =
+    assessHourCompleteness(hour);
   const total = count(hour.parts.length, 'partie');
   if (isComplete) return [`Composition : heure entière (${total}).`];
   if (hour.parts.length === 0) return ["HEURE INCOMPLÈTE : le moteur n'a rendu aucune partie."];
@@ -81,6 +86,7 @@ function describeCompleteness(hour: ComposedHour): string[] {
     const missing = `${unassembledParts.length} sur ${hour.parts.length}`;
     lines.push(`HEURE INCOMPLÈTE : parties que le moteur ne compose pas encore (${missing}) : ${names}.`);
   }
+  if (!areCommemorationsComputed) lines.push(UNKNOWN_COMMEMORATIONS_LINE);
   if (absentTexts.length > 0) {
     const names = absentTexts.map(({ file, section }) => `${file} [${section}]`).join(' ; ');
     lines.push(`HEURE INCOMPLÈTE : textes absents de la base (${absentTexts.length}) : ${names}.`);

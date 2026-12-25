@@ -291,7 +291,23 @@ describe('ce qui manque à une heure', () => {
 
   test('aucune partie : jamais « entière »', () => {
     expect(render([])[1]).toBe("HEURE INCOMPLÈTE : le moteur n'a rendu aucune partie.");
-    expect(assessHourCompleteness({ parts: [] }).isComplete).toBe(false);
+    expect(assessHourCompleteness({ ...base, parts: [] }).isComplete).toBe(false);
+  });
+
+  test('mémoires pas encore calculées : dit en tête, même si chaque partie est composée', () => {
+    const lines = renderHeader({ commemorations: null });
+    expect(lines[1]).toBe(
+      "HEURE INCOMPLÈTE : mémoires que le moteur n'a pas encore calculées ; s'il y en a, aucune n'est dite.",
+    );
+    expect(lines).toContain('Mémoires : pas encore calculées par le moteur à cette heure');
+    expect(lines.join('\n')).not.toContain('entière');
+    const hour = { ...base, office: { ...base.office, commemorations: null }, parts: [SAID] };
+    expect(describeHourJson(hour, false)).toMatchObject({
+      isComplete: false,
+      unassembledParts: [],
+      areCommemorationsComputed: false,
+      absentTexts: [],
+    });
   });
 
   test('--json : les mêmes manques, avant l’heure', () => {
@@ -300,10 +316,12 @@ describe('ce qui manque à une heure', () => {
     expect(json).toEqual({
       isComplete: false,
       unassembledParts: [{ key: 'psalmody', title: 'Titulus psalmorum' }],
+      areCommemorationsComputed: true,
       absentTexts: [{ file: 'Sancti/Fictum', section: 'Lectio ficta' }],
       hour: { ...base, parts },
     });
-    expect(Object.keys(json)).toEqual(['isComplete', 'unassembledParts', 'absentTexts', 'hour']);
+    const missing = ['unassembledParts', 'areCommemorationsComputed', 'absentTexts'];
+    expect(Object.keys(json)).toEqual(['isComplete', ...missing, 'hour']);
     expect(describeHourJson({ ...base, parts: [SAID] }, false).isComplete).toBe(true);
   });
 });
