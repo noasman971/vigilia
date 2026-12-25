@@ -71,8 +71,9 @@ guillemets sont à valider.
 - **Celles qui s'ouvrent** : Complies seulement, la seule heure que le moteur compose en entier. Les sept autres se voient,
   plus pâles. Une touche ouvre une feuille : « Les Laudes ne sont pas encore disponibles dans l'app. » Aucune date
   n'est promise. Une adresse qui demande une de ces heures ouvre Complies.
-- **Ce que dit la tête** : la date, toujours ; le nom de l'heure ; l'office qu'elle dit, avec sa couleur. Quand l'heure est
-  déjà du lendemain (24 décembre au soir), la tête l'écrit : « Office du vendredi 25 décembre ».
+- **Ce que dit la tête** : la date, toujours ; le nom de l'heure ; l'office qu'elle dit, avec sa couleur. Son titre est celui
+  qu'Aujourd'hui montre à ce jour. Quand l'heure est déjà du lendemain (24 décembre au soir), la tête l'écrit : « Office du
+  vendredi 25 décembre ».
 - **Ce que l'heure dit d'elle-même** : une partie omise se dit à sa place (« Pas d'hymne ce jour-là. », « Pas de Gloria
   Patri ici. »), et la feuille des parties la garde, sans y mener. Un texte absent se dit comme à la messe.
 - **« Maintenant »** : de 19 h à minuit, Complies se disent « maintenant », dans Aujourd'hui et dans la grille. C'est une

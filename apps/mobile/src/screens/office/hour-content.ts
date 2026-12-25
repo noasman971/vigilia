@@ -25,7 +25,7 @@ export type HourContent = ReadyHour | FailedHour;
 
 /** De quoi préparer une heure : le moteur et ce qu'il lit. */
 export type HourSources = {
-  readonly engine: Pick<AppEngine, 'hour'>;
+  readonly engine: Pick<AppEngine, 'day' | 'hour'>;
   readonly data: CalendarData;
   readonly texts: TextLookup;
 };
@@ -40,7 +40,7 @@ export function readHourContent(
     const composed = engine.hour(address.date, address.hour);
     return {
       status: 'ready',
-      heading: describeHourHeading(data, address, composed),
+      heading: describeHourHeading({ engine, data }, address, composed),
       page: buildHourPage(composed, address.hour, texts, settings),
     };
   } catch (error) {

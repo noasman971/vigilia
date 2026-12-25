@@ -133,6 +133,9 @@ dans `screens/office/` :
 - `hours.ts` : les heures qui s'ouvrent, en une constante (`AVAILABLE_HOURS`). `test-content/screens/office/` échoue si une
   heure annoncée rend une part non assemblée.
 - `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, et le passage de minuit.
+- `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme dans Aujourd'hui (`readOfficeTitle`) : le moteur
+  y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
+  23 décembre) prend le titre du fichier de cet office.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux parties à montrer. Aucun caractère du moteur ne se perd.
 - `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image.
 - Mesuré sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble : médiane de 5 à 6 ms

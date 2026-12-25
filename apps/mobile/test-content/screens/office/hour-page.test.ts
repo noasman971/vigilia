@@ -5,17 +5,20 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
 import {
+  computeHourOffice,
   convertDayOfYearToDate,
   DEFAULT_ENGINE_SETTINGS,
   formatCivilDate,
   HOUR_PROVIDERS,
   OFFICE_HOURS,
+  parseCivilDate,
   type ComposedHour,
   type HourItem,
   type HourPart,
   type OfficeHour,
 } from '@vigilia/liturgy-engine';
 import { createOpenContent } from '../../../src/content/open-content.ts';
+import { addDays, describeDay, VERIFIED_YEARS } from '../../../src/liturgy/day-view.ts';
 import { createAppEngine } from '../../../src/liturgy/engine.ts';
 import { joinRuns } from '../../../src/prayer-text/line-breaker.ts';
 import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
@@ -25,6 +28,7 @@ import {
   type HourContent,
   type ReadyHour,
 } from '../../../src/screens/office/hour-content.ts';
+import { describeHourHeading } from '../../../src/screens/office/hour-heading.ts';
 import type { HourPageBlock } from '../../../src/screens/office/hour-page.ts';
 import { AVAILABLE_HOURS } from '../../../src/screens/office/hours.ts';
 import { createNodeConnection } from '../../../test/node-connection.ts';
@@ -218,6 +222,54 @@ describe('toute l’année 2026', () => {
       return office === null || office.title === null || office.colorLine === null;
     });
     expect(unnamed.map(({ name }) => name)).toEqual([]);
+  });
+});
+
+describe('titre de l’office dans la tête', () => {
+  /** Tête de Complies, sans composer leurs textes : la même que celle de l'écran. */
+  function readHeading(date: string) {
+    const office = computeHourOffice(parseCivilDate(date), 'compline', content.data, DEFAULT_ENGINE_SETTINGS);
+    const heading = describeHourHeading(
+      { engine, data: content.data },
+      { date, hour: 'compline' },
+      { office },
+    );
+    return { office, title: heading.office?.title };
+  }
+
+  test.each([
+    ['2026-08-02', 'Dominica X Post Pentecosten I. Augusti'],
+    ['2026-09-23', 'Feria Quarta Quattuor Temporum Septembris'],
+    ['2026-09-25', 'Feria Sexta Quattuor Temporum Septembris'],
+  ])('le %s : la semaine du mois et les Quatre-Temps, comme Aujourd’hui', (date, title) => {
+    expect(describeDay(engine, content.data, date).title).toBe(title);
+    expect(read(date).heading.office?.title).toBe(title);
+  });
+
+  test('de 2020 à 2050 : le titre d’Aujourd’hui, le jour de l’office', { timeout: 300_000 }, () => {
+    const wrong: string[] = [];
+    const otherOffices: string[] = [];
+    let count = 0;
+    for (
+      let date = `${VERIFIED_YEARS.first}-01-01`;
+      date <= `${VERIFIED_YEARS.last}-12-31`;
+      date = addDays(date, 1)
+    ) {
+      count += 1;
+      const { office, title } = readHeading(date);
+      const officeDay = formatCivilDate(office.officeDate);
+      if (engine.day(officeDay).office.precedence.winnerFile !== office.file) {
+        otherOffices.push(`${date} : ${title}`);
+      } else if (title !== describeDay(engine, content.data, officeDay).title) {
+        wrong.push(`${date} : ${title}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(count).toBe(11_323);
+    // Un samedi 23 décembre au soir, l'heure est du IVe dimanche de l'Avent ; le 24, à Laudes, la vigile l'emporte.
+    expect(otherOffices).toEqual(
+      ['2023', '2028', '2034', '2045'].map((year) => `${year}-12-23 : Dominica IV Adventus`),
+    );
   });
 });
 

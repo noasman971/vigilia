@@ -27,6 +27,7 @@ import {
   type DayOfWeek,
   type LiturgicalClassNumber,
   type LiturgicalColor,
+  type LiturgicalDay,
   type LiturgicalPeriodId,
   type PlannedMass,
 } from '@vigilia/liturgy-engine';
@@ -102,7 +103,17 @@ const EMBEDDED_SECTIONS: Readonly<Record<Domain, readonly string[]>> = {
 /** Identifiant qui est un fichier (« Sancti/09-01 »), sans « #Commemoratio » ni « #Vigilia ». */
 const FILE_IDENTIFIER_PATTERN = /^[^\s#]+\/[^\s#]+$/u;
 
-/** Titre d'un fichier, lu dans son [Rank] (ou son [Officium]) pour ce jour, ou `null`. */
+/**
+ * Titre latin de l'office d'un jour, tel que le moteur le complète : semaine du mois (« … I. Augusti »), Quatre-Temps de
+ * septembre. Vide si la base n'en a pas.
+ */
+export const readOfficeTitle = ({ office }: Pick<LiturgicalDay, 'office'>): string =>
+  office.precedence.rankLine?.title.trim() ?? '';
+
+/**
+ * Titre d'un fichier, lu dans son [Rank] (ou son [Officium]) pour ce jour, ou `null`. Sans ce que le moteur ajoute au
+ * titre de l'office du jour : pour celui-ci, `readOfficeTitle`.
+ */
 export function readFileTitle(
   data: CalendarData,
   domain: Domain,
@@ -211,7 +222,7 @@ export function describeDay(
   const heading = {
     date,
     dayOfWeek: day.dayOfWeek,
-    title: day.office.precedence.rankLine?.title.trim() ?? '',
+    title: readOfficeTitle(day),
     classNumber: day.office.liturgicalClass.classNumber,
   };
   return {
