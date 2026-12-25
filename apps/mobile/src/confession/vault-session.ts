@@ -21,8 +21,9 @@ import {
 export const RETURN_LIMIT_MS = 5_000;
 
 /**
- * Temps laissé au coffre pour garder la dernière écriture. Passé ce délai, le carnet se ferme sans elle : sinon un coffre
- * qui ne répond plus garderait le texte et la clé en mémoire, et le carnet ne pourrait ni se rouvrir ni s'effacer.
+ * Temps laissé au coffre pour garder la dernière écriture. Passé ce délai, le carnet se ferme sans elle, et l'app oublie le
+ * texte : sinon un téléphone muet le garderait ouvert. Le coffre abandonne de son côté, un peu plus tard (`vault.ts`), et se
+ * rouvre alors. Un seul cas l'en empêche : le téléphone ne répond plus pendant qu'il garde la clé. Il faut relancer l'app.
  * **Supposé** : à mesurer au lot C4.
  */
 export const SEAL_LIMIT_MS = 5_000;

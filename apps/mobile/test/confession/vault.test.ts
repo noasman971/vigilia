@@ -11,7 +11,7 @@ import {
   SEAL_LIMIT_MS,
   type SessionEvent,
 } from '../../src/confession/vault-session.ts';
-import { createMissingVault, READ_LIMIT_MS } from '../../src/confession/vault.ts';
+import { CHECK_LIMIT_MS, createMissingVault, READ_LIMIT_MS } from '../../src/confession/vault.ts';
 import { createFakePhone, LEAK, phoneError, type FakePhone } from './fake-phone.ts';
 import { nodeCipher } from './node-cipher.ts';
 
@@ -48,10 +48,31 @@ async function writeOnce(notebook: Notebook, vault = phone.start()): Promise<Vau
   await vault.close();
   return vault;
 }
-const reopen = () => phone.start().open();
+/** L'app relancée : elle ouvre, et ferme sans attendre. */
+async function reopen() {
+  const vault = phone.start();
+  const reading = vault.open();
+  await vault.close();
+  return reading;
+}
 const readEntry = () => JSON.parse(phone.kept.get('vault')?.value ?? 'null') as Record<string, unknown>;
 const editEntry = (changes: Record<string, unknown>) =>
   phone.kept.set('vault', { value: JSON.stringify({ ...readEntry(), ...changes }), keychainAccessible: 3 });
+
+/** Un chiffre qui montre chaque clé qu'il reçoit. */
+function spyOnKeys() {
+  const keys: Uint8Array[] = [];
+  const cipher: VaultCipher = {
+    ...nodeCipher,
+    open: (box, key, bound) => {
+      keys.push(key);
+      return nodeCipher.open(box, key, bound);
+    },
+  };
+  return { keys, cipher };
+}
+const isWiped = (key: Uint8Array | undefined) => key?.every((byte) => byte === 0) ?? false;
+const NEVER = new Promise<never>(() => {});
 
 /** Attente à la main : la réponse ne part qu'à `release`. */
 function createGate() {
@@ -91,6 +112,21 @@ describe('aller et retour', () => {
     expect(await reopen()).toEqual(readable(full));
   });
 
+  test('le jour de la confession seul, sans une note : gardé pour de bon, première écriture comprise', async () => {
+    const day: Notebook = { notes: null, lastConfession: '2026-12-25' };
+    await writeOnce(day);
+    expect(await reopen()).toEqual(readable(day));
+  });
+
+  test('une page vidée : la taille du fichier ne dit plus ce qu’elle a tenu', async () => {
+    await writeOnce(FIRST);
+    const size = phone.bytes()?.length;
+    await writeOnce(write('a'.repeat(60_000)));
+    expect(phone.bytes()?.length).toBeGreaterThan(60_000);
+    await writeOnce(EMPTY_NOTEBOOK);
+    expect(phone.bytes()?.length).toBe(size);
+  });
+
   test('le fichier ne contient ni le texte ni la clé', async () => {
     await writeOnce(FIRST);
     const file = phone.bytes() ?? Buffer.alloc(0);
@@ -125,8 +161,8 @@ describe('aucune trace avant la première note', () => {
 
 describe('tableau de la section 6', () => {
   /** Ligne de la base : présente, absente, d'un autre format, abîmée, ou bien scellée avec un contenu inattendu. */
-  type Base = 'present' | 'absent' | 'cut' | 'format' | 'content' | 'failed' | 'notADatabase';
-  type Key = 'read' | 'absent' | 'failed' | 'malformed' | 'other';
+  type Base = 'present' | 'absent' | 'cut' | 'format' | 'newer' | 'content' | 'failed' | 'notADatabase';
+  type Key = 'read' | 'absent' | 'failed' | 'malformed' | 'newer' | 'other';
 
   async function arrange(key: Key, base: Base): Promise<void> {
     await writeOnce(FIRST);
@@ -137,7 +173,8 @@ describe('tableau de la section 6', () => {
     };
     if (base === 'absent') change('DELETE FROM vault');
     if (base === 'cut') change('UPDATE vault SET box = zeroblob(length(box))');
-    if (base === 'format') change('UPDATE vault SET format = 2');
+    if (base === 'format') change('UPDATE vault SET format = 0');
+    if (base === 'newer') change('UPDATE vault SET format = 2');
     if (base === 'content') {
       const bytes = new Uint8Array(Buffer.from(String(readEntry().key), 'base64'));
       change('UPDATE vault SET box = ?', await sealText(nodeCipher, bytes, '{"notes":7}'));
@@ -147,6 +184,7 @@ describe('tableau de la section 6', () => {
     if (key === 'absent') phone.kept.clear();
     if (key === 'failed') phone.state.readFails = true;
     if (key === 'malformed') phone.kept.set('vault', { value: '{}', keychainAccessible: 3 });
+    if (key === 'newer') editEntry({ format: 2 });
     if (key === 'other') editEntry({ key: randomBytes(32).toString('base64') });
   }
 
@@ -160,6 +198,12 @@ describe('tableau de la section 6', () => {
     ['read', 'cut', 'damaged', 'BOX_REFUSED'],
     ['other', 'present', 'damaged', 'BOX_REFUSED'],
     ['read', 'format', 'damaged', 'BOX_FORMAT'],
+    ['absent', 'format', 'damaged', 'BOX_FORMAT'],
+    // Écrit par une version plus récente de l'app : jamais « effacer », même si la clé semble manquer.
+    ['read', 'newer', 'unavailable', 'NEWER_FORMAT'],
+    ['absent', 'newer', 'unavailable', 'NEWER_FORMAT'],
+    ['newer', 'present', 'unavailable', 'NEWER_FORMAT'],
+    ['newer', 'newer', 'unavailable', 'NEWER_FORMAT'],
     ['read', 'content', 'damaged', 'BOX_CONTENT'],
     ['read', 'notADatabase', 'damaged', 'BASE_BROKEN'],
     ['absent', 'notADatabase', 'damaged', 'BASE_BROKEN'],
@@ -185,6 +229,19 @@ describe('tableau de la section 6', () => {
     expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
     expect(await vault.setLock(false)).toEqual({ isKept: false, code: 'NOT_OPEN' });
     expect(phone.snapshot()).toEqual(before);
+  });
+
+  test('le téléphone dit que le fichier n’existe pas, à tort : aucune clé neuve, et les notes reviennent', async () => {
+    await writeOnce(FIRST);
+    const before = phone.snapshot();
+    phone.failing.hidesFile = true;
+    const vault = phone.start();
+    expect(await vault.open()).toEqual({ state: 'empty' });
+    expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'BASE_NOT_EMPTY' });
+    await vault.close();
+    phone.failing.hidesFile = false;
+    expect(phone.snapshot()).toEqual(before);
+    expect(await reopen()).toEqual(readable(FIRST));
   });
 
   test('clé seule, après une réinstallation : la première note la remplace par une neuve', async () => {
@@ -258,11 +315,9 @@ describe('panne à chaque étape', () => {
     ['clé écrite autrement', 'KEY_UNKEPT', () => (phone.state.writesWrong = true)],
     ['clé oubliée', 'KEY_UNKEPT', () => (phone.state.forgetsWrites = true)],
   ];
-  const baseDefects = ['secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'].map((sql): Defect => [
-    `base, ${sql}`,
-    'BASE_UNWRITTEN',
-    () => (phone.failing.sql = sql),
-  ]);
+  const baseDefects = ['auto_vacuum', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'].map(
+    (sql): Defect => [`base, ${sql}`, 'BASE_UNWRITTEN', () => (phone.failing.sql = sql)],
+  );
   const repair = () => {
     vi.restoreAllMocks();
     Object.assign(cipher, nodeCipher);
@@ -285,7 +340,7 @@ describe('panne à chaque étape', () => {
     ],
     ...cipherDefects,
     ...keyDefects,
-    ['ouvrir la base', 'BASE_UNWRITTEN', () => (phone.failing.sql = 'open')],
+    ['ouvrir la base', 'BASE_UNREAD', () => (phone.failing.sql = 'open')],
     ...baseDefects,
   ])(
     'première note, %s : elle n’est pas gardée, rien ne reste de lisible, et la suivante passe',
@@ -339,6 +394,23 @@ describe('panne à chaque étape', () => {
       expect(await phone.start().readLock()).toBe('off');
     },
   );
+
+  test('verrou écrit, mais relu en panne un instant : l’app dit ce que le téléphone garde', async () => {
+    const vault = await writeOnce(FIRST);
+    for (const [isOn, lock] of [
+      [false, 'off'],
+      [true, 'on'],
+    ] as const) {
+      await vault.open();
+      const read = vi.spyOn(phone.store, 'getItemAsync').mockRejectedValueOnce(phoneError());
+      expect(await vault.setLock(isOn)).toEqual(KEPT);
+      expect(read).toHaveBeenCalledTimes(2);
+      await vault.close();
+      read.mockRestore();
+      expect(await phone.start().readLock()).toBe(lock);
+    }
+    expect(await reopen()).toEqual(readable(FIRST));
+  });
 
   test('verrou, clé écrite autrement : la note suivante la remet, avec le réglage d’avant', async () => {
     await writeOnce(FIRST);
@@ -406,7 +478,76 @@ describe('verrou', () => {
   });
 });
 
+describe('la clé disparaît du téléphone, carnet ouvert (code de l’iPhone ôté)', () => {
+  test.each<[string, () => void]>([
+    ['ôtée', () => phone.kept.clear()],
+    ['abîmée', () => void phone.kept.set('vault', { value: '{}', keychainAccessible: 3 })],
+    ['remplacée par une autre', () => void editEntry({ key: randomBytes(32).toString('base64') })],
+  ])('%s : la note suivante la remet, avec son verrou, et tout se relit', async (_, lose) => {
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    await vault.setLock(false);
+    const { key } = readEntry();
+    lose();
+    phone.state.hasPhoneCode = false;
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    await vault.close();
+    expect(readEntry()).toMatchObject({ key, isLockOn: false, inBackups: 'now' });
+    expect(phone.kept.get('vault')?.keychainAccessible).toBe(6);
+    expect(await reopen()).toEqual(readable(SECOND, true));
+  });
+
+  test('le téléphone ne peut pas la remettre : la note n’est pas dite gardée', async () => {
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    phone.kept.clear();
+    phone.state.writeFails = true;
+    expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'KEY_UNKEPT' });
+    phone.state.writeFails = false;
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    expect(await reopen()).toEqual(readable(SECOND));
+  });
+
+  test('ne pas pouvoir la regarder n’empêche pas d’écrire, et ne la récrit pas', async () => {
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    phone.state.readFails = true;
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    phone.state.readFails = false;
+    expect(phone.state.accesses).toEqual([3]);
+    expect(await reopen()).toEqual(readable(SECOND));
+  });
+});
+
 describe('iPhone sans code à la première note, code posé ensuite', () => {
+  test('ouvrir puis fermer sans attendre : la clé, déjà oubliée, ne se récrit pas à zéro', async () => {
+    phone.state.hasPhoneCode = false;
+    await writeOnce(FIRST);
+    phone.state.hasPhoneCode = true;
+    const before = phone.snapshot();
+    expect(await reopen()).toEqual(readable(FIRST, true));
+    expect(phone.snapshot()).toEqual(before);
+    expect(await reopen()).toEqual(readable(FIRST, true));
+  });
+
+  test.each([
+    [true, 'on'],
+    [false, 'off'],
+  ] as const)('la récriture garde le verrou de la personne (allumé : %s)', async (isOn, lock) => {
+    phone.state.hasPhoneCode = false;
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    await vault.setLock(isOn);
+    await vault.close();
+    phone.state.hasPhoneCode = true;
+    await vault.open();
+    // Laisse passer la récriture, puis ferme.
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    await vault.close();
+    expect(readEntry().inBackups).toBe('before');
+    expect(await phone.start().readLock()).toBe(lock);
+  });
+
   test('la même clé se récrit hors des sauvegardes, et l’app retient qu’une ancienne a pu l’emporter', async () => {
     phone.state.hasPhoneCode = false;
     await writeOnce(FIRST);
@@ -467,6 +608,29 @@ describe('iPhone sans code à la première note, code posé ensuite', () => {
     expect(readEntry().inBackups).toBe('before');
   });
 
+  test('le téléphone ne dit pas s’il a un code : les notes se gardent quand même, et la prochaine ouverture recommence', async () => {
+    phone.state.hasPhoneCode = false;
+    await writeOnce(FIRST);
+    phone.state.hasPhoneCode = true;
+    vi.useFakeTimers();
+    const vault = phone.start({ keeper: { ...phone.keeper, staysOutOfBackups: () => NEVER } });
+    expect(await vault.open()).toEqual(readable(FIRST, true));
+    await vi.advanceTimersByTimeAsync(0);
+    const answered = vi.fn();
+    void vault.seal(SECOND).then(answered);
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    expect(answered).toHaveBeenCalledWith(KEPT);
+    // Avant que la session ne ferme sans elle.
+    expect(CHECK_LIMIT_MS).toBeLessThan(SEAL_LIMIT_MS);
+    await vault.close();
+    expect(readEntry().inBackups).toBe('now');
+    vi.useRealTimers();
+    await writeOnce(SECOND);
+    await writeOnce(SECOND);
+    expect(readEntry().inBackups).toBe('before');
+    expect(await reopen()).toEqual(readable(SECOND, true));
+  });
+
   test('code ôté puis reposé pendant que le verrou change : la trace ne se perd jamais', async () => {
     phone.state.hasPhoneCode = false;
     const vault = await writeOnce(FIRST);
@@ -499,6 +663,18 @@ describe('clé emballée, rendue par le gardien (Android, lot C6)', () => {
     };
     return { keeper, state };
   };
+
+  test('app relancée, puis Keystore en panne : la note s’écrit avec la clé emballée qu’elle avait', async () => {
+    const { keeper, state } = createWrappingKeeper();
+    const start = () => phone.start({ keeper });
+    await writeOnce(FIRST, start());
+    const vault = start();
+    await vault.open();
+    state.isBroken = true;
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    state.isBroken = false;
+    expect(await start().open()).toEqual(readable(SECOND));
+  });
 
   test('elle suit chaque écriture, le verrou compris, et une panne ne la change pas', async () => {
     const { keeper, state } = createWrappingKeeper();
@@ -557,46 +733,78 @@ describe('une chose à la fois', () => {
   });
 
   test('fermer met la clé à zéro, celle que le chiffre a reçue comprise', async () => {
-    const seen: Uint8Array[] = [];
-    const spied: VaultCipher = {
-      ...nodeCipher,
-      open: (box, key, bound) => {
-        seen.push(key);
-        return nodeCipher.open(box, key, bound);
-      },
-    };
+    const { keys: seen, cipher } = spyOnKeys();
     await writeOnce(FIRST);
-    const vault = phone.start({ cipher: spied });
+    const vault = phone.start({ cipher });
     await vault.open();
-    expect(seen[0]?.some((byte) => byte !== 0)).toBe(true);
+    expect(isWiped(seen[0])).toBe(false);
     await vault.close();
-    expect(seen[0]?.every((byte) => byte === 0)).toBe(true);
+    expect(isWiped(seen[0])).toBe(true);
 
     // Lecture finie après la fermeture : sa clé ne reste pas non plus.
     const late = vault.open();
     const closed = vault.close();
     await Promise.all([late, closed]);
     expect(seen).toHaveLength(2);
-    expect(seen[1]?.every((byte) => byte === 0)).toBe(true);
+    expect(isWiped(seen[1])).toBe(true);
     expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
+  });
+
+  /** Chaque clé que le coffre décode pendant `work`, vue après coup. */
+  async function listDecodedKeys(work: () => Promise<unknown>): Promise<readonly Uint8Array[]> {
+    const decode = vi.spyOn(Uint8Array, 'from');
+    await work();
+    const keys = decode.mock.results.map(({ value }) => value as Uint8Array);
+    decode.mockRestore();
+    return keys.filter(({ length }) => length === 32);
+  }
+
+  test.each<[string, number, (vault: Vault) => Promise<unknown>]>([
+    ['lire le verrou, avant l’accord', 1, (vault) => vault.readLock()],
+    [
+      'ouvrir, et n’y pas arriver',
+      1,
+      (vault) => {
+        phone.damageBox();
+        return vault.open();
+      },
+    ],
+    [
+      'écrire : l’entrée relue avant chaque note',
+      3,
+      async (vault) => {
+        await vault.open();
+        await vault.seal(SECOND);
+        await vault.seal(FIRST);
+        await vault.close();
+      },
+    ],
+    [
+      'ne pas arriver à changer le verrou',
+      2,
+      async (vault) => {
+        await vault.open();
+        phone.state.writeFails = true;
+        await vault.setLock(false);
+        await vault.close();
+      },
+    ],
+  ])('aucune clé décodée ne reste en mémoire : %s', async (_, count, work) => {
+    const vault = await writeOnce(FIRST);
+    const keys = await listDecodedKeys(() => work(vault));
+    expect(keys).toHaveLength(count);
+    expect(keys.filter((key) => !isWiped(key))).toEqual([]);
   });
 });
 
-describe('gardien qui ne répond pas', () => {
+describe('téléphone qui ne répond pas', () => {
   test('la lecture se rend au bout du délai ; sa réponse en retard n’ouvre rien', async () => {
     await writeOnce(FIRST);
     const { gate, release } = createGate();
     phone.state.gate = gate;
     vi.useFakeTimers();
-    const seenKeys: Uint8Array[] = [];
-    const spied: VaultCipher = {
-      ...nodeCipher,
-      open: (box, key, bound) => {
-        seenKeys.push(key);
-        return nodeCipher.open(box, key, bound);
-      },
-    };
-    const vault = phone.start({ cipher: spied });
+    const { keys: seenKeys, cipher } = spyOnKeys();
+    const vault = phone.start({ cipher });
     const seen = vi.fn();
     void vault.open().then(seen);
     await vi.advanceTimersByTimeAsync(READ_LIMIT_MS - 1);
@@ -605,11 +813,170 @@ describe('gardien qui ne répond pas', () => {
     expect(seen).toHaveBeenCalledWith({ state: 'unavailable', code: 'SLOW' });
     vi.useRealTimers();
     release();
+    await vi.waitFor(() => expect(seenKeys).toHaveLength(1));
+    await vi.waitFor(() => expect(isWiped(seenKeys[0])).toBe(true));
     expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
-    expect(seenKeys).toHaveLength(1);
-    expect(seenKeys[0]?.every((byte) => byte === 0)).toBe(true);
     // « Réessayer », une fois le téléphone revenu.
     expect(await vault.open()).toEqual(readable(FIRST));
+  });
+
+  test('« Réessayer » interroge le téléphone de nouveau, même si la première demande n’a jamais de réponse', async () => {
+    await writeOnce(FIRST);
+    phone.state.gate = NEVER;
+    vi.useFakeTimers();
+    const vault = phone.start();
+    const first = vault.open();
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await first).toEqual({ state: 'unavailable', code: 'SLOW' });
+    phone.state.gate = Promise.resolve();
+    expect(await vault.open()).toEqual(readable(FIRST));
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    await vault.close();
+    expect(await reopen()).toEqual(readable(SECOND));
+  });
+
+  test.each<[string, keyof VaultCipher, Notebook | null]>([
+    ['tirer la clé', 'createKey', null],
+    ['sceller', 'seal', FIRST],
+    ['rouvrir ce qui vient d’être scellé', 'open', FIRST],
+  ])(
+    '« %s » sans réponse : la note n’est pas gardée, et le coffre se ferme puis se rouvre',
+    async (...row) => {
+      const [, method, kept] = row;
+      if (kept !== null) await writeOnce(kept);
+      const cipher = { ...nodeCipher };
+      const vault = phone.start({ cipher });
+      await vault.open();
+      const before = phone.snapshot();
+      const seal = vi.spyOn(cipher, 'seal');
+      vi.spyOn(cipher, method).mockReturnValue(NEVER);
+      vi.useFakeTimers();
+      const written = vault.seal(SECOND);
+      const closed = vi.fn();
+      void vault.close().then(closed);
+      await vi.advanceTimersByTimeAsync(READ_LIMIT_MS - 1);
+      expect(closed).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await written).toEqual({ isKept: false, code: 'SLOW' });
+      expect(closed).toHaveBeenCalled();
+      if (kept !== null) expect(isWiped(seal.mock.calls[0]?.[1])).toBe(true);
+      vi.useRealTimers();
+      Object.assign(cipher, nodeCipher);
+      expect(phone.snapshot().key).toBe(before.key);
+      expect(await vault.open()).toEqual(kept === null ? { state: 'empty' } : readable(kept));
+      expect(await vault.seal(SECOND)).toEqual(KEPT);
+      expect(await reopen()).toEqual(readable(SECOND));
+    },
+  );
+
+  test('un sceau en retard, venu après l’abandon, n’écrase pas la note suivante', async () => {
+    const { gate, release } = createGate();
+    const cipher = { ...nodeCipher };
+    const vault = await writeOnce(FIRST, phone.start({ cipher }));
+    await vault.open();
+    const late = vi.spyOn(cipher, 'seal').mockImplementationOnce(async (...args) => {
+      await gate;
+      return nodeCipher.seal(...args);
+    });
+    vi.useFakeTimers();
+    const lost = vault.seal(write('Une phrase en retard.'));
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await lost).toEqual({ isKept: false, code: 'SLOW' });
+    vi.useRealTimers();
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    release();
+    await late.mock.results[0]?.value;
+    await vault.close();
+    expect(await reopen()).toEqual(readable(SECOND));
+  });
+
+  test('une clé tirée en retard ne reste pas en mémoire', async () => {
+    const { gate, release } = createGate();
+    const key = new Uint8Array(randomBytes(32));
+    const cipher = { ...nodeCipher, createKey: () => gate.then(() => key) };
+    const vault = phone.start({ cipher });
+    await vault.open();
+    vi.useFakeTimers();
+    const written = vault.seal(FIRST);
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await written).toEqual({ isKept: false, code: 'SLOW' });
+    vi.useRealTimers();
+    release();
+    await vi.waitFor(() => expect(isWiped(key)).toBe(true));
+    expect(phone.kept.size).toBe(0);
+  });
+
+  test('l’entrée ne se relit pas avant une note : elle se garde après un court délai', async () => {
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    phone.state.gate = NEVER;
+    vi.useFakeTimers();
+    const written = vault.seal(SECOND);
+    await vi.advanceTimersByTimeAsync(CHECK_LIMIT_MS);
+    expect(await written).toEqual(KEPT);
+    await vault.close();
+    phone.state.gate = Promise.resolve();
+    expect(await reopen()).toEqual(readable(SECOND));
+  });
+
+  test('première note, le téléphone ne dit pas s’il a un code : elle n’est pas gardée, et le coffre reste libre', async () => {
+    let answer: Promise<boolean> = NEVER;
+    const vault = phone.start({ keeper: { ...phone.keeper, staysOutOfBackups: () => answer } });
+    await vault.open();
+    vi.useFakeTimers();
+    const written = vault.seal(FIRST);
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await written).toEqual({ isKept: false, code: 'SLOW' });
+    expect(phone.kept.size).toBe(0);
+    answer = Promise.resolve(true);
+    expect(await vault.seal(FIRST)).toEqual(KEPT);
+    answer = NEVER;
+    const changed = vault.setLock(false);
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await changed).toEqual({ isKept: false, code: 'SLOW' });
+    expect(await vault.seal(SECOND)).toEqual(KEPT);
+    expect(await reopen()).toEqual(readable(SECOND));
+    expect(await phone.start().readLock()).toBe('on');
+  });
+
+  test('une clé en train de s’écrire n’a pas de délai : tout attend, et rien ne passe devant elle', async () => {
+    const { gate, release } = createGate();
+    const vault = await writeOnce(FIRST);
+    await vault.open();
+    phone.state.writeGate = gate;
+    vi.useFakeTimers();
+    const [changed, closed] = [vi.fn(), vi.fn()];
+    void vault.setLock(false).then(changed);
+    void vault.close().then(closed);
+    const reading = vault.open();
+    await vi.advanceTimersByTimeAsync(10 * READ_LIMIT_MS);
+    expect(await reading).toEqual({ state: 'unavailable', code: 'SLOW' });
+    expect(changed).not.toHaveBeenCalled();
+    expect(closed).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    const { reads } = phone.state;
+    release();
+    await vi.waitFor(() => expect(closed).toHaveBeenCalled());
+    expect(changed).toHaveBeenCalledWith(KEPT);
+    expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
+    // La clé écrite se relit, une fois ; la lecture abandonnée dans la file, elle, ne se fait plus.
+    expect(phone.state.reads).toBe(reads + 1);
+    expect(await vault.open()).toEqual(readable(FIRST));
+  });
+
+  test('rouvrir sans fermer, et sans réponse : la clé d’avant s’oublie quand même', async () => {
+    const { keys, cipher } = spyOnKeys();
+    const vault = await writeOnce(FIRST, phone.start({ cipher }));
+    await vault.open();
+    const held = keys.at(-1);
+    expect(isWiped(held)).toBe(false);
+    phone.state.gate = NEVER;
+    vi.useFakeTimers();
+    const reading = vault.open();
+    await vi.advanceTimersByTimeAsync(READ_LIMIT_MS);
+    expect(await reading).toMatchObject({ code: 'SLOW' });
+    expect(isWiped(held)).toBe(true);
+    expect(await vault.seal(SECOND)).toEqual({ isKept: false, code: 'NOT_OPEN' });
   });
 
   test('le verrou ne se lit pas : l’app demandera donc au téléphone', async () => {
@@ -625,6 +992,12 @@ describe('gardien qui ne répond pas', () => {
     vi.useFakeTimers();
     const vault = phone.start();
     await vault.readLock();
+    await vault.open();
+    await vault.seal(FIRST);
+    await vault.seal(SECOND);
+    await vault.setLock(false);
+    phone.state.readFails = true;
+    await vault.seal(FIRST);
     await vault.open();
     expect(vi.getTimerCount()).toBe(0);
   });
@@ -652,6 +1025,7 @@ describe('rien ne sort', () => {
       answers.filter((answer) => !(answer as { state?: string }).state?.startsWith('readable')),
     );
     expect(failures).toContain('BASE_BROKEN');
+    expect(failures).toContain('KEY_UNREAD');
     for (const secret of ['phrase', key, LEAK, 'vault.db', 'Error code'])
       expect(failures).not.toContain(secret);
     for (const log of logs) expect(log).not.toHaveBeenCalled();
