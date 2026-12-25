@@ -9,22 +9,20 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
+  CONDITIONAL_PATTERN,
   createExplanationRecorder,
+  createOfficeTexts,
+  evaluateCondition,
+  expandInsertedReferences,
+  findProperText,
   parseCivilDate,
   parseEngineSettings,
-  type DayOfWeek,
-} from '@vigilia/liturgy-engine';
-// Lecteur interne du moteur : les parties de l'heure (lots L6 et suivants) s'en servent, pas l'app.
-import { CONDITIONAL_PATTERN, evaluateCondition } from '../../liturgy-engine/src/conditions.ts';
-import type { OfficeTextDay } from '../../liturgy-engine/src/office/texts/office-day.ts';
-import {
-  createOfficeTexts,
   readFileText,
   readOfficeText,
+  type DayOfWeek,
   type OfficeText,
-} from '../../liturgy-engine/src/office/texts/office-texts.ts';
-import { expandInsertedReferences } from '../../liturgy-engine/src/office/texts/inserted-references.ts';
-import { findProperText } from '../../liturgy-engine/src/office/texts/proper-text.ts';
+  type OfficeTextDay,
+} from '@vigilia/liturgy-engine';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {

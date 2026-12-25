@@ -5,8 +5,6 @@
 // 31 janvier 2026, Vêpres et Complies, veille de la Septuagésime. Valeurs de DO relevées le 24 décembre 2026 dans
 // l'oracle des heures (numéros et places, aucun texte liturgique). L'égalité avec DO sur un mois entier est dans
 // `tools/reference/test-oracle/office-psalms.test.ts`.
-//
-// Le moteur est importé par chemin relatif : ces fonctions ne sont pas encore exportées par `src/index.ts`.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -15,21 +13,22 @@ import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
   createExplanationRecorder,
   createTextConditionContext,
+  cutPsalm,
+  expandPrayer,
   listRecordedSteps,
   parseCivilDate,
+  parsePsalmList,
   processConditionalLines,
-  type HourItem,
-} from '@vigilia/liturgy-engine';
-import { readCallToken } from '../../liturgy-engine/src/mass/ordinary/ordinary-script.ts';
-import { expandPrayer, splitHourText } from '../../liturgy-engine/src/office/prayers/expand-prayer.ts';
-import type { PrayerContext, PrayerOffice } from '../../liturgy-engine/src/office/prayers/prayer-context.ts';
-import { cutPsalm, readPsalmFile } from '../../liturgy-engine/src/office/psalms/psalm-lines.ts';
-import { parsePsalmList } from '../../liturgy-engine/src/office/psalms/psalm-reference.ts';
-import {
+  readCallToken,
   readPsalm,
+  readPsalmFile,
+  splitHourText,
+  type HourItem,
+  type PrayerContext,
+  type PrayerOffice,
   type PsalmPiece,
   type PsalmReading,
-} from '../../liturgy-engine/src/office/psalms/read-psalm.ts';
+} from '@vigilia/liturgy-engine';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {

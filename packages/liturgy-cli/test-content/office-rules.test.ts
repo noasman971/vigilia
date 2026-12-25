@@ -14,17 +14,18 @@ import {
   createExplanationRecorder,
   createOccurrenceInput,
   formatCivilDate,
+  omitsSection,
   parseCivilDate,
   parseRuleLines,
+  readHourRules,
+  readOfficeRule,
   readOfficeString,
+  RULE_WORDS,
   type CivilDate,
   type EngineSettings,
+  type OfficeRule,
   type RuleLines,
 } from '@vigilia/liturgy-engine';
-// Pas encore dans l'index du moteur, fichier commun aux lots : à y prendre après la fusion.
-import { readHourRules } from '../../liturgy-engine/src/office/hour-rules.ts';
-import { omitsSection, readOfficeRule, RULE_WORDS } from '../../liturgy-engine/src/office/office-rule.ts';
-import type { OfficeRule } from '../../liturgy-engine/src/office/office-types.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {

@@ -3,32 +3,27 @@
 // horasscripts.pl (`handleverses` l. 398-424) de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum
 // Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
 //
-// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle. Le moteur est
-// importé par chemin relatif : ces fonctions ne sont pas encore exportées par `src/index.ts`.
+// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle.
 import type { CalendarData, TextLookup } from '@vigilia/content-schema';
 import {
   createExplanationRecorder,
   createTextConditionContext,
   parseCivilDate,
+  parsePsalmCall,
+  readCallToken,
+  readPrayerCall,
+  readPsalm,
+  settleAlleluias,
+  splitHourText,
   type DayOfWeek,
   type HourItem,
   type OfficeHour,
   type OfficeSide,
-} from '@vigilia/liturgy-engine';
-import { readCallToken } from '../../../../packages/liturgy-engine/src/mass/ordinary/ordinary-script.ts';
-import { splitHourText } from '../../../../packages/liturgy-engine/src/office/prayers/expand-prayer.ts';
-import {
-  readPrayerCall,
   type PrayerCircumstances,
-} from '../../../../packages/liturgy-engine/src/office/prayers/prayer-calls.ts';
-import type { PrayerContext } from '../../../../packages/liturgy-engine/src/office/prayers/prayer-context.ts';
-import { settleAlleluias } from '../../../../packages/liturgy-engine/src/office/prayers/seasonal-alleluia.ts';
-import { parsePsalmCall } from '../../../../packages/liturgy-engine/src/office/psalms/psalm-reference.ts';
-import {
-  readPsalm,
+  type PrayerContext,
   type PsalmPiece,
   type PsalmReading,
-} from '../../../../packages/liturgy-engine/src/office/psalms/read-psalm.ts';
+} from '@vigilia/liturgy-engine';
 import type { OracleHour, OracleHourName, OracleHourSection } from '../../src/liturgy/hours-line.ts';
 
 /** Base publique ouverte. */

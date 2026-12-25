@@ -438,7 +438,7 @@ export type NocturnPsalmody = {
 
 /**
  * Parties d'une heure. L'ordre de cette liste n'est **pas** celui de la prière : il vient des gabarits
- * (« après L0 »). `special` : heure écrite en entier par l'office (`[Special …]` : triduum, défunts).
+ * (`docs/office.md`, 2.1). `special` : heure écrite en entier par l'office (`[Special …]` : triduum, défunts).
  */
 export type HourPartKey =
   | 'opening'
@@ -533,7 +533,7 @@ export type HourPart = {
 /** Heure composée, dans l'ordre où elle se dit. */
 export type ComposedHour = {
   readonly office: HourOffice | LittleOffice;
-  /** Parties, dans l'ordre du gabarit (après L0). */
+  /** Parties, dans l'ordre du gabarit (`docs/office.md`, 2.1). */
   readonly parts: readonly HourPart[];
   /** Explication des textes, à la suite de celle du choix de l'office (`office.explanation`). */
   readonly explanation: HourExplanation;

@@ -119,7 +119,12 @@ Porté pour l'office (phase 5, lot L5 ; règles dans `docs/office.md`, sections 
   et « &… » développés à leur place (`expandPrayer` ; `splitHourText` pour un texte entier, antiennes comprises).
   Contexte : `PrayerContext`, une part de `HourContext`.
 
-Pas encore exportés par `src/index.ts` : les lots de l'office les importent par chemin relatif.
+Porté pour l'office (phase 5, lot L3 ; règles dans `docs/office.md`, section 11) : les **mots de la [Rule]**, en lecture
+fermée (`src/office/office-rule.ts`, `hour-rules.ts`). `readOfficeRule` lit une [Rule], `readHourRules` les cinq d'une
+heure, `omitsSection` dit si une partie est omise. Une ligne inconnue va dans `unknownWords`, et un test avec la base
+échoue. Motifs de DO, licence MIT.
+
+Psaumes, prières, [Rule] et textes de l'office sont exportés par `src/index.ts` ; l'app ne s'en sert pas encore.
 
 Code de Vigilia, rien de porté :
 
@@ -162,8 +167,7 @@ Textes de l'office (phase 5, lot L4 ; règles dans `docs/office.md`, section 6.1
 fichiers d'une heure (`createOfficeTexts`) et y cherche un texte : propre puis commun (`findProperText`), antienne et
 verset (`findAntiphonOrVersicle`), nom du temps dans le psautier (`selectSeasonName`), alléluia du temps pascal, « N. »,
 renvois d'une mémoire (`expandInsertedReferences`). Chaque texte rend ses sources avec leur provenance. Port de
-`horascommon.pl`, `specials.pl`, `orationes.pl` et `horas.pl` (licence MIT, avis en tête de chaque fichier). Rien n'est
-exporté encore : l'app ne s'en sert pas.
+`horascommon.pl`, `specials.pl`, `orationes.pl` et `horas.pl` (licence MIT, avis en tête de chaque fichier).
 
 Parties ajoutées avant et après la messe (23 décembre 2026 ; port de `missa/ordo.pl`, l. 35-66) :
 `src/mass/added-parts.ts` lit la règle du formulaire (« Prelude », « Post Missam », « Full text »). Le
