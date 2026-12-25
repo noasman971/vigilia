@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { createVaultBase } from '../../src/confession/vault-base.ts';
 import type { VaultRow } from '../../src/confession/vault-port.ts';
-import { createTemporaryFile, LEAK } from './fake-phone.ts';
+import { createTemporaryFile, LEAK, sqliteError } from './fake-phone.ts';
 
 let phone: ReturnType<typeof createTemporaryFile>;
 beforeEach(() => void (phone = createTemporaryFile()));
@@ -52,8 +52,55 @@ test('l’ancien bloc et l’ancienne clé emballée ne restent pas dans le fich
   expect(countFound()).toBe(0);
 });
 
+test('une page raccourcie rend sa place : la taille du fichier ne garde pas celle de la plus longue', () => {
+  const base = createVaultBase(phone.file);
+  const writePages = (count: number) => {
+    base.write({ format: 1, wrappedKey: null, box: new Uint8Array(randomBytes(count * 4_096 + 28)) });
+    return phone.bytes()?.length ?? 0;
+  };
+  const [short, long, shortAgain] = [writePages(1), writePages(16), writePages(1)];
+  // Témoin : la taille suit bien ce qu'on écrit.
+  expect(long).toBeGreaterThan(short + 14 * 4_096);
+  expect(shortAgain).toBe(short);
+  expect(writePages(1)).toBe(short);
+});
+
+describe('« une ligne est-elle là ? », avant de tirer une clé', () => {
+  test('le fichier se lit pour de bon, même si le téléphone dit qu’il n’existe pas', () => {
+    const base = createVaultBase(phone.file);
+    expect(base.hasRow()).toBe(false);
+    base.write(makeRow());
+    phone.failing.hidesFile = true;
+    expect(base.read()).toBeNull();
+    expect(base.hasRow()).toBe(true);
+  });
+
+  test('une panne n’est pas une absence', () => {
+    phone.failing.sql = 'open';
+    expect(() => createVaultBase(phone.file).hasRow()).toThrow(fault('BASE_UNREAD'));
+  });
+});
+
 describe('pannes', () => {
-  test.each(['open', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
+  // Occupé, disque en erreur, disque plein, ne s'ouvre pas ; et des numéros qui ressemblent à ceux d'un fichier abîmé.
+  test.each([5, 10, 13, 14, 1, 111, 126, 260])(
+    'à la lecture, « Error code %i » : passager, et n’amène jamais à effacer',
+    (code) => {
+      const base = createVaultBase(phone.file);
+      base.write(makeRow());
+      Object.assign(phone.failing, { sql: 'FROM vault', error: () => sqliteError(code) });
+      expect(() => base.read()).toThrow(fault('BASE_UNREAD'));
+    },
+  );
+
+  test.each([11, 26])('à la lecture, « Error code %i » : le fichier est abîmé', (code) => {
+    const base = createVaultBase(phone.file);
+    base.write(makeRow());
+    Object.assign(phone.failing, { sql: 'FROM vault', error: () => sqliteError(code) });
+    expect(() => base.read()).toThrow(fault('BASE_BROKEN'));
+  });
+
+  test.each(['open', 'auto_vacuum', 'secure_delete', 'BEGIN', 'CREATE TABLE', 'INSERT', 'COMMIT'])(
     'à l’écriture, sur « %s » : l’ancienne ligne reste, et la suivante passe',
     (step) => {
       const base = createVaultBase(phone.file);
@@ -113,7 +160,8 @@ describe('pannes', () => {
     writeFileSync(phone.path, Buffer.alloc(8_192, 7));
     const base = createVaultBase(phone.file);
     expect(() => base.read()).toThrow(fault('BASE_BROKEN'));
-    expect(() => base.write(makeRow())).toThrow(fault('BASE_BROKEN'));
+    expect(() => base.hasRow()).toThrow(fault('BASE_BROKEN'));
+    expect(() => base.write(makeRow())).toThrow(fault('BASE_UNWRITTEN'));
     expect(phone.bytes()).toEqual(Buffer.alloc(8_192, 7));
   });
 

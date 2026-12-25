@@ -22,6 +22,8 @@ export type VaultCode =
   | 'BASE_UNWRITTEN'
   /** Une ligne est là, et le carnet s'est ouvert vide : aucune clé neuve tant qu'elle y est. */
   | 'BASE_NOT_EMPTY'
+  /** Écrit par une version plus récente de l'app : la mettre à jour suffirait. Rien n'est abîmé. */
+  | 'NEWER_FORMAT'
   | 'BOX_FORMAT'
   | 'BOX_REFUSED'
   | 'BOX_CONTENT'
@@ -98,11 +100,18 @@ export function findVaultProtection(
 
 export interface Vault {
   readonly protection: VaultProtection;
-  /** Réglage du verrou, à lire avant de demander au téléphone. La clé lue avec lui s'oublie aussitôt. */
+  /**
+   * Réglage du verrou, à lire avant de demander au téléphone. La clé est dans la même entrée : ses octets sont mis à zéro
+   * aussitôt, mais le texte base64 qui les portait est passé en mémoire avant l'accord, et ne peut pas s'écraser.
+   */
   readLock(): Promise<LockSetting>;
   /** Lit la clé et la base, une fois l'accord donné. Attend la fin de l'écriture en cours. */
   open(): Promise<VaultReading>;
-  /** Garde le carnet à la place de l'ancien, ou ne change rien. */
+  /**
+   * Garde le carnet à la place de l'ancien, ou ne change rien. Un téléphone muet la fait abandonner, sauf pendant qu'il
+   * garde la clé : il pourrait encore l'écrire, et tout ce qui suit attend alors, `close` compris, jusqu'à ce que l'app soit
+   * relancée. L'effacement (lot C3) ne doit donc pas attendre sans fin.
+   */
   seal(notebook: Notebook): Promise<WriteAnswer>;
   /** Allume ou éteint le verrou. Refusé avant la première note : il n'y a encore rien pour le garder. */
   setLock(isOn: boolean): Promise<WriteAnswer>;
@@ -139,6 +148,8 @@ export type VaultRow = {
 export type VaultBase = {
   /** `null` : rien n'est écrit. Ne crée aucun fichier. */
   read(): VaultRow | null;
+  /** Vrai si une ligne est là. Ouvre la base pour de bon, quitte à la créer : à demander avant de tirer une clé. */
+  hasRow(): boolean;
   /** Remplace la ligne en une transaction. */
   write(row: VaultRow): void;
 };

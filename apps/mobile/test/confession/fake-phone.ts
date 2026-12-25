@@ -22,18 +22,17 @@ import { nodeCipher } from './node-cipher.ts';
 export const LEAK = 'FUITE-DU-TELEPHONE';
 export const phoneError = () => new Error(LEAK);
 
-/** Les mots d'`expo-sqlite` : « Error code 26: file is not a database ». */
-function likeExpo<T>(work: () => T): T {
+/** Les mots d'`expo-sqlite` : « Error code 26: file is not a database », ou sans numéro si `execSync` échoue. */
+export const sqliteError = (code: number | null, cause?: unknown) =>
+  new Error(
+    `Call to function 'NativeDatabase' has been rejected.\n→ Caused by: ${code === null ? '' : `Error code ${code}: `}${LEAK}`,
+    { cause },
+  );
+function likeExpo<T>(work: () => T, isCodeKnown: boolean): T {
   try {
     return work();
   } catch (error) {
-    const code = (error as { errcode?: number }).errcode;
-    throw new Error(
-      `Call to function 'NativeDatabase' has been rejected.\n→ Caused by: Error code ${code}: ${LEAK}`,
-      {
-        cause: error,
-      },
-    );
+    throw sqliteError(isCodeKnown ? ((error as { errcode?: number }).errcode ?? 0) : null, error);
   }
 }
 
@@ -50,22 +49,27 @@ export function createTemporaryFile() {
   const root = mkdtempSync(join(tmpdir(), 'vigilia-coffre-'));
   const directory = join(root, 'vault');
   const path = join(directory, 'vault.db');
-  /** Requête qui échoue : la première qui contient ces mots. */
-  const failing: { sql: string | null } = { sql: null };
+  const failing = {
+    /** Requête qui échoue : la première qui contient ces mots. */
+    sql: null as string | null,
+    error: phoneError,
+    /** Le téléphone ne peut pas regarder le fichier : il répond alors qu'il n'existe pas. */
+    hidesFile: false,
+  };
   let openCount = 0;
-  const run = <T>(sql: string, work: () => T): T => {
-    if (failing.sql !== null && sql.includes(failing.sql)) throw phoneError();
-    return likeExpo(work);
+  const run = <T>(sql: string, work: () => T, isCodeKnown = true): T => {
+    if (failing.sql !== null && sql.includes(failing.sql)) throw failing.error();
+    return likeExpo(work, isCodeKnown);
   };
   const file: VaultFile = {
-    exists: () => existsSync(path),
+    exists: () => !failing.hidesFile && existsSync(path),
     open(): VaultConnection {
       if (failing.sql === 'open') throw phoneError();
       mkdirSync(directory, { recursive: true });
       const database = new DatabaseSync(path);
       openCount += 1;
       return {
-        execSync: (sql) => run(sql, () => database.exec(sql)),
+        execSync: (sql) => run(sql, () => database.exec(sql), false),
         runSync: (sql, parameters) => run(sql, () => database.prepare(sql).run(...parameters)),
         getAllSync: <T>(sql: string) => run(sql, () => database.prepare(sql).all().map(toRow) as T[]),
         closeSync() {
@@ -85,6 +89,12 @@ export function createTemporaryFile() {
     /** Fichiers du coffre, ou `null` si son dossier n'existe pas. */
     list: () => (existsSync(directory) ? readdirSync(directory).sort() : null),
     bytes: () => (existsSync(path) ? readFileSync(path) : null),
+    /** Le bloc ne s'ouvre plus. */
+    damageBox() {
+      const database = new DatabaseSync(path);
+      database.exec('UPDATE vault SET box = zeroblob(length(box))');
+      database.close();
+    },
     /** Le fichier n'est plus une base. */
     damageFile: () => writeFileSync(path, Buffer.alloc(8_192, 7)),
     remove: () => rmSync(root, { recursive: true, force: true }),
@@ -105,12 +115,16 @@ export function createFakeSecureStore() {
     hasPhoneCode: true,
     /** Une réponse attend cette promesse. */
     gate: Promise.resolve() as Promise<unknown>,
+    /** La réponse à une écriture attend celle-ci : l'entrée est déjà écrite. */
+    writeGate: Promise.resolve() as Promise<unknown>,
+    reads: 0,
     accesses: [] as number[],
   };
   const store: SecureStore = {
     WHEN_PASSCODE_SET_THIS_DEVICE_ONLY: 3,
     WHEN_UNLOCKED_THIS_DEVICE_ONLY: 6,
     async getItemAsync(name) {
+      state.reads += 1;
       await state.gate;
       if (state.readFails) throw phoneError();
       return kept.get(name)?.value ?? null;
@@ -125,6 +139,7 @@ export function createFakeSecureStore() {
           value: state.replacesWrites ?? (state.writesWrong ? `${value} ` : value),
           keychainAccessible,
         });
+      await state.writeGate;
     },
   };
   return { store, kept, state };

@@ -15,7 +15,10 @@ export type VaultConnection = {
 };
 
 export type VaultFile = {
-  /** Vrai si `vault.db` existe. Ouvrir la base la créerait : or rien ne doit exister avant la première note. */
+  /**
+   * Vrai si `vault.db` existe. Ouvrir la base la créerait : or rien ne doit exister avant la première note.
+   * Le téléphone répond « non » aussi quand il n'a pas pu regarder : ce « non » ne suffit jamais pour créer une clé.
+   */
   exists(): boolean;
   open(): VaultConnection;
 };
@@ -28,7 +31,10 @@ const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS vault (
 ) STRICT`;
 const HAS_TABLE = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'vault'";
 
-/** `SQLITE_CORRUPT` et `SQLITE_NOTADB`, dans les mots d'`expo-sqlite` : le fichier ne se lira plus. */
+/**
+ * `SQLITE_CORRUPT` et `SQLITE_NOTADB`, dans les mots d'`expo-sqlite` : le fichier ne se lira plus. `execSync` ne donne pas de
+ * numéro : une écriture sur un tel fichier est dite « pas écrite », ce qui est vrai aussi.
+ */
 const BROKEN_FILE = /\bError code (?:11|26):/u;
 
 /** Fait un travail sur la base, et la ferme toujours. L'erreur d'origine s'oublie. */
@@ -54,20 +60,23 @@ type StoredRow = {
   readonly box: Uint8Array;
 };
 
+const readRow = (file: VaultFile): VaultRow | null =>
+  withConnection(file, 'BASE_UNREAD', (connection) => {
+    // Première écriture coupée : le fichier existe, sans table ou sans ligne.
+    if (connection.getAllSync(HAS_TABLE).length === 0) return null;
+    const [row] = connection.getAllSync<StoredRow>('SELECT format, wrapped_key, box FROM vault WHERE id = 1');
+    return row === undefined ? null : { format: row.format, wrappedKey: row.wrapped_key, box: row.box };
+  });
+
+/** Un format suivant garde cette table et sa colonne `format` : c'est à elles que cette version le reconnaît. */
 export const createVaultBase = (file: VaultFile): VaultBase => ({
-  read() {
-    if (!file.exists()) return null;
-    return withConnection(file, 'BASE_UNREAD', (connection): VaultRow | null => {
-      // Première écriture coupée : le fichier existe, sans table ou sans ligne.
-      if (connection.getAllSync(HAS_TABLE).length === 0) return null;
-      const [row] = connection.getAllSync<StoredRow>(
-        'SELECT format, wrapped_key, box FROM vault WHERE id = 1',
-      );
-      return row === undefined ? null : { format: row.format, wrappedKey: row.wrapped_key, box: row.box };
-    });
-  },
+  read: () => (file.exists() ? readRow(file) : null),
+  hasRow: () => readRow(file) !== null,
   write({ format, wrappedKey, box }) {
     withConnection(file, 'BASE_UNWRITTEN', (connection) => {
+      // Le fichier rend la place d'une page raccourcie : sinon sa taille dirait la plus longue jamais écrite. SQLite ne
+      // l'accepte qu'avant la première table ; ensuite, cette ligne ne change rien.
+      connection.execSync('PRAGMA auto_vacuum = FULL');
       // Sans lui, SQLite laisse l'ancien bloc dans le fichier. Un réglage de la connexion : à reposer à chaque fois.
       connection.execSync('PRAGMA secure_delete = ON');
       connection.execSync('BEGIN IMMEDIATE');
