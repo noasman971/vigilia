@@ -9,8 +9,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
-// Import par le chemin, le temps de la piste : ces fonctions passent dans l'index du moteur à la fusion.
-import { composeHour } from '../../../packages/liturgy-engine/src/office/compose-hour.ts';
+import { composeHour } from '@vigilia/liturgy-engine';
 import type { OracleHour } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import {

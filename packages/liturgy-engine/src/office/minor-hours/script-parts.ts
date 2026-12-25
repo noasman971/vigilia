@@ -1,14 +1,9 @@
 // Lignes d'une psalmodie, d'après horas/specials/psalmi.pl (`antetpsalm` l. 664-707) de Divinum Officium (licence MIT,
 // Copyright (c) 2026 Divinum Officium). Avis complet de la licence : THIRD_PARTY_LICENSES.md.
-/**
- * Script d'une partie de l'heure : les lignes que Divinum Officium aurait avant de les développer, avec leurs appels
- * (« &psalm(4) », « $Deo gratias », « &Gloria1 »). C'est ce que `composeHour` (lot L8) demande à un fournisseur ; ces
- * types ont la forme de `HourScriptPart` et `HourSectionContent` (`hour-provider.ts`), et s'y assignent.
- */
+/** Script des psaumes, dans la forme que `composeHour` demande à un fournisseur (`hour-provider.ts`). */
+import type { HourScriptText } from '../hour-provider.ts';
 import type {
   HourAbsence,
-  HourPartKey,
-  HourTextSource,
   PsalmAntiphon,
   PsalmAssignment,
   PsalmReference,
@@ -16,32 +11,8 @@ import type {
 } from '../office-types.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
 
-/** Lignes du script, et d'où elles viennent. */
-export type ScriptText = {
-  readonly kind: 'script';
-  readonly text: string;
-  readonly sources: readonly HourTextSource[];
-};
-
-/** Morceau du script, ou une section qui manque à la base. */
-export type ScriptItem = ScriptText | HourAbsence;
-
-/** Partie dite, en un paragraphe sans titre. */
-export type ScriptPart = {
-  readonly key: HourPartKey;
-  readonly blocks: readonly [{ readonly title: null; readonly items: readonly ScriptItem[] }];
-  readonly omission: null;
-};
-
-/** Parties d'une section du gabarit, dans l'ordre. */
-export type ScriptSection = { readonly parts: readonly ScriptPart[] };
-
-/** Partie dite. */
-export const createScriptPart = (key: HourPartKey, items: readonly ScriptItem[]): ScriptPart => ({
-  key,
-  blocks: [{ title: null, items }],
-  omission: null,
-});
+/** Morceau du script, ou une section qui manque à la base : un `HourScriptItem` sans omission. */
+export type ScriptItem = HourScriptText | HourAbsence;
 
 /**
  * Morceau du script : un texte, précédé au besoin d'une ligne, ou son absence.

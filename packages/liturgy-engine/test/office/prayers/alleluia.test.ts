@@ -10,15 +10,18 @@ import {
   removeAntiphonAlleluias,
   resolveInlineAlleluias,
 } from '../../../src/office/prayers/alleluia.ts';
-import {
-  addPaschalAlleluiaToAntiphon,
-  addPaschalAlleluiaToVersicle,
-  finishShortResponsory,
-  settleAlleluias,
-} from '../../../src/office/prayers/seasonal-alleluia.ts';
+import { isAlleluiaAdded, type PrayerContext } from '../../../src/office/prayers/prayer-context.ts';
+import { finishShortResponsory, settleAlleluias } from '../../../src/office/prayers/seasonal-alleluia.ts';
+import { addPaschalAlleluia } from '../../../src/office/texts/alleluia-endings.ts';
 import { createPrayerContext, listNotedRules } from '../../support/office-prayers.ts';
 
 const WORD = 'Allelúja';
+
+/** Antienne ou verset tel qu'il se dit ce jour-là (`completeAntiphon`, `completeVersicle`). */
+const complete = ({ reader, office }: PrayerContext, text: string, kind: 'antiphon' | 'versicle') =>
+  addPaschalAlleluia(reader, isAlleluiaAdded(office), { text, sources: [] }, kind).text;
+const completeAntiphon = (context: PrayerContext, text: string) => complete(context, text, 'antiphon');
+const completeVersicle = (context: PrayerContext, text: string) => complete(context, text, 'versicle');
 
 describe('un seul « Allelúja »', () => {
   it.each([
@@ -117,9 +120,9 @@ describe('selon le jour, règle notée', () => {
   const PASCHAL = createPrayerContext({ week: 'Pasc2' });
 
   it('temps pascal : antienne, verset, répons bref', () => {
-    expect(addPaschalAlleluiaToAntiphon(PASCHAL, 'Antiphona ficta.')).toBe('Antiphona ficta, allelúja.');
+    expect(completeAntiphon(PASCHAL, 'Antiphona ficta.')).toBe('Antiphona ficta, allelúja.');
     expect(listNotedRules(PASCHAL)).toEqual(['psalmody.paschal-antiphon-alleluia']);
-    expect(addPaschalAlleluiaToVersicle(PASCHAL, 'V. Versus.\nR. Responsum.')).toBe(
+    expect(completeVersicle(PASCHAL, 'V. Versus.\nR. Responsum.')).toBe(
       'V. Versus, allelúja.\nR. Responsum, allelúja.',
     );
     expect(finishShortResponsory(PASCHAL, ['R.br. Primum: * Alterum.', '&Gloria'])).toEqual([
@@ -134,11 +137,11 @@ describe('selon le jour, règle notée', () => {
 
   it('un texte qui ne change pas ne note rien', () => {
     const paschal = createPrayerContext({ week: 'Pasc2' });
-    expect(addPaschalAlleluiaToAntiphon(paschal, 'Antiphona, allelúja.')).toBe('Antiphona, allelúja.');
-    expect(addPaschalAlleluiaToVersicle(paschal, '')).toBe('');
+    expect(completeAntiphon(paschal, 'Antiphona, allelúja.')).toBe('Antiphona, allelúja.');
+    expect(completeVersicle(paschal, '')).toBe('');
     const ordinary = createPrayerContext();
-    expect(addPaschalAlleluiaToAntiphon(ordinary, 'Antiphona.')).toBe('Antiphona.');
-    expect(addPaschalAlleluiaToVersicle(ordinary, 'V. Versus.')).toBe('V. Versus.');
+    expect(completeAntiphon(ordinary, 'Antiphona.')).toBe('Antiphona.');
+    expect(completeVersicle(ordinary, 'V. Versus.')).toBe('V. Versus.');
     expect(finishShortResponsory(ordinary, ['R.br. Primum.', '&Gloria', '&Gloria1'])).toEqual([
       'R.br. Primum.',
       '&Gloria1',
@@ -171,6 +174,6 @@ describe('selon le jour, règle notée', () => {
 
   it('mot absent de la base : rien n’est ajouté', () => {
     const empty = createPrayerContext({ week: 'Pasc2' }, []);
-    expect(addPaschalAlleluiaToAntiphon(empty, 'Antiphona.')).toBe('Antiphona.');
+    expect(completeAntiphon(empty, 'Antiphona.')).toBe('Antiphona.');
   });
 });

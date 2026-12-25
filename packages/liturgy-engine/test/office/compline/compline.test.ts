@@ -188,7 +188,7 @@ describe('table de Complies', () => {
 
   test('antienne finale : l’appel par son nom, puis la bénédiction', () => {
     const [part] = COMPLINE_PROVIDERS.compline['Antiphona finalis'](createCompline()).parts;
-    expect(part?.blocks[0].items).toMatchObject([
+    expect(part?.blocks[0]?.items).toMatchObject([
       { text: '$ant Salve Regina' },
       { text: '&Divinum_auxilium' },
     ]);

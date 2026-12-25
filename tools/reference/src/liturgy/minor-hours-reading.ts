@@ -8,28 +8,25 @@
  * assemble ces heures, lire ses parties, et garder cette lecture pour ses seuls textes.
  */
 import {
+  buildPsalmodyScript,
+  omitsSection,
   readComplineChapter,
   readComplineLesson,
   readComplineResponsory,
-  selectComplineCanticle,
-} from '../../../../packages/liturgy-engine/src/office/compline/compline-texts.ts';
-import { readMarianAntiphon } from '../../../../packages/liturgy-engine/src/office/compline/marian-antiphon.ts';
-import type {
-  MinorHourContext,
-  PsalterHour,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-context.ts';
-import { selectMinorHourPsalmody } from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-psalmody.ts';
-import {
+  readMarianAntiphon,
   readMinorHourChapter,
   readMinorHourHymn,
   readMinorHourResponsory,
+  readOfficeText,
+  selectComplineCanticle,
+  selectMinorHourPsalmody,
+  type HourAbsence,
+  type HourScriptText,
+  type MinorHourContext,
+  type OfficeText,
+  type PsalterHour,
   type ResponsoryAndVersicle,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-texts.ts';
-import {
-  buildPsalmodyScript,
-  type ScriptItem,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/script-parts.ts';
-import { omitsSection, readOfficeText, type HourAbsence, type OfficeText } from '@vigilia/liturgy-engine';
+} from '@vigilia/liturgy-engine';
 import type { HourTextPart } from './hours-line.ts';
 
 /** Clés de `content` que ce lot rend. */
@@ -65,7 +62,7 @@ const describeAbsence = ({ file, section }: HourAbsence): string => `<absence : 
 const describeText = (found: OfficeText | HourAbsence): string =>
   'kind' in found ? describeAbsence(found) : found.text;
 
-const describeItems = (items: readonly ScriptItem[]): string =>
+const describeItems = (items: readonly (HourScriptText | HourAbsence)[]): string =>
   items.map((item) => (item.kind === 'absence' ? describeAbsence(item) : item.text.trimEnd())).join('\n');
 
 const describeResponsory = ({ responsory, versicle }: ResponsoryAndVersicle): string =>

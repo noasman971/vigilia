@@ -1,28 +1,26 @@
 // Office d'une heure pris dans l'état de l'oracle des heures (lot L8), pour les tests d'un lot qui n'attend pas le choix
 // de l'office (lots L6 et L7). Aucun champ n'est calculé : ce que l'oracle ne dit pas a une valeur quelconque.
 import {
-  createExplanationRecorder,
   computeLiturgicalSeason,
+  createExplanationRecorder,
+  createHourContext,
   createOfficeTexts,
+  describeOfficeTextDay,
   parseCivilDate,
   parseEngineSettings,
+  parseRuleLines,
+  readCommuneText,
   readOfficeText,
   type DayOfWeek,
   type EngineSettings,
+  type HourContext,
   type HourOffice,
   type OfficeHour,
   type OfficeSide,
-  type OfficeTexts,
-} from '@vigilia/liturgy-engine';
-// Import par le chemin, le temps de la piste : ces fonctions passent dans l'index du moteur à la fusion.
-import { parseRuleLines, type RuleLines } from '../../../../packages/liturgy-engine/src/data/rule-lines.ts';
-import { createHourContext } from '../../../../packages/liturgy-engine/src/office/hour-context.ts';
-import {
-  describeOfficeTextDay,
   type OfficeTextDetails,
-} from '../../../../packages/liturgy-engine/src/office/texts/office-day.ts';
-import { readCommuneText } from '../../../../packages/liturgy-engine/src/office/texts/office-texts.ts';
-import type { HourContext } from '../../../../packages/liturgy-engine/src/office/office-types.ts';
+  type OfficeTexts,
+  type RuleLines,
+} from '@vigilia/liturgy-engine';
 import { describeHourId } from '../../src/liturgy/hours-keys.ts';
 import type { OracleHour } from '../../src/liturgy/hours-line.ts';
 import type { OfficeBase } from './psalm-comparison.ts';

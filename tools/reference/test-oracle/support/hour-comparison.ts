@@ -5,25 +5,20 @@
 // - avec les fournisseurs du registre : elles sont « pas assemblées », et comptées comme telles, jamais comme égales ;
 // - avec `createOracleProviders` : leurs lignes sont celles de l'oracle. Cela ne prouve rien de ces lignes, mais tout
 //   le reste : ordre, étiquettes, lignes fixes, omissions, développement des appels, « Allelúja ».
-// Import par le chemin, le temps de la piste : ces fonctions passent dans l'index du moteur à la fusion.
-import { composeHour } from '../../../../packages/liturgy-engine/src/office/compose-hour.ts';
 import {
+  buildHourScript,
+  composeHour,
   createOmittedPart,
   createPart,
   HOUR_SECTION_TITLES,
+  listScriptSections,
+  listSectionPartKeys,
+  type ComposedHour,
+  type HourContext,
   type HourProviders,
   type HourSectionProvider,
   type ProvidedSectionTitle,
-} from '../../../../packages/liturgy-engine/src/office/hour-provider.ts';
-import {
-  listScriptSections,
-  listSectionPartKeys,
-} from '../../../../packages/liturgy-engine/src/office/hour-script-section.ts';
-import { buildHourScript } from '../../../../packages/liturgy-engine/src/office/hour-script.ts';
-import type {
-  ComposedHour,
-  HourContext,
-} from '../../../../packages/liturgy-engine/src/office/office-types.ts';
+} from '@vigilia/liturgy-engine';
 import { compareHourValues } from '../../src/liturgy/hours-comparison.ts';
 import { describeHourId } from '../../src/liturgy/hours-keys.ts';
 import type { OracleHour } from '../../src/liturgy/hours-line.ts';

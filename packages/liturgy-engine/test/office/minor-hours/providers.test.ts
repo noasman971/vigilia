@@ -1,22 +1,24 @@
 // Script des petites heures : les lignes que DO aurait avant de les développer, par heure et par titre du gabarit.
 import { describe, expect, test } from 'vitest';
+import type { HourScriptItem, HourSectionContent } from '../../../src/office/hour-provider.ts';
 import { MINOR_HOURS_PROVIDERS, buildChapterParts } from '../../../src/office/minor-hours/providers.ts';
 import {
   buildPsalmodyScript,
   createScriptText,
   formatPsalmCall,
-  type ScriptItem,
-  type ScriptSection,
 } from '../../../src/office/minor-hours/script-parts.ts';
 import type { PsalmAntiphon } from '../../../src/office/office-types.ts';
 import { createTestMinorHour } from '../../support/minor-hours.ts';
 import { officeSections } from '../../support/office-texts.ts';
 
-const readItems = (items: readonly ScriptItem[]) =>
-  items.map((item) => (item.kind === 'absence' ? `<${item.section}>` : item.text));
+const readItems = (items: readonly HourScriptItem[]) =>
+  items.map((item) => {
+    if (item.kind === 'script') return item.text;
+    return item.kind === 'absence' ? `<${item.section}>` : `<${item.reason}>`;
+  });
 
 /** Parties d'une section, et leurs lignes. */
-const readSection = ({ parts }: ScriptSection) =>
+const readSection = ({ parts }: HourSectionContent) =>
   parts.map(({ key, blocks }) => [key, ...blocks.flatMap(({ items }) => readItems(items))]);
 
 const wholePsalm = (number: number) => ({ number, from: null, to: null });

@@ -3,9 +3,9 @@
  * Vendredi saint. Chaque changement est noté dans l'explication ; un texte que rien ne change ne note rien.
  *
  * Deux temps, dans l'ordre de DO : `completeAntiphon` et `completeVersicle` (`texts/alleluia-endings.ts`) et
- * `finishShortResponsory` quand l'antienne, le verset ou le répons est choisi ; `settleAlleluias` à la fin, sur tout texte rendu, après la marque de reprise du psaume.
+ * `finishShortResponsory` quand l'antienne, le verset ou le répons est choisi ; `settleAlleluias` à la fin, sur tout
+ * texte rendu, après la marque de reprise du psaume.
  */
-import { addPaschalAlleluia } from '../texts/alleluia-endings.ts';
 import {
   addAlleluiaToShortResponsory,
   removeAlleluias,
@@ -25,28 +25,6 @@ function noteChange(context: PrayerContext, before: string, after: string, ruleI
 /** Le mot à ajouter, ou `null` : rien à ajouter ce jour-là, ou mot absent de la base. */
 const findAddedWord = (context: PrayerContext): string | null =>
   isAlleluiaAdded(context.office) ? (readAlleluiaWord(context.reader)?.text ?? null) : null;
-
-/**
- * Antienne telle qu'elle se dit au temps pascal, sans ses sources.
- * @deprecated Un second nom de `completeAntiphon`, qui rend aussi les sources ; à ôter de l'index à la fusion.
- * @param context Contexte de l'heure.
- * @param antiphon Antienne, sans « Ant. ».
- */
-export function addPaschalAlleluiaToAntiphon(context: PrayerContext, antiphon: string): string {
-  const found = { text: antiphon, sources: [] };
-  return addPaschalAlleluia(context.reader, isAlleluiaAdded(context.office), found, 'antiphon').text;
-}
-
-/**
- * Verset et sa réponse tels qu'ils se disent au temps pascal, sans leurs sources.
- * @deprecated Un second nom de `completeVersicle`, qui rend aussi les sources ; à ôter de l'index à la fusion.
- * @param context Contexte de l'heure.
- * @param versicle « V. … », puis « R. … ».
- */
-export function addPaschalAlleluiaToVersicle(context: PrayerContext, versicle: string): string {
-  const found = { text: versicle, sources: [] };
-  return addPaschalAlleluia(context.reader, isAlleluiaAdded(context.office), found, 'versicle').text;
-}
 
 /**
  * Répons bref et le verset qui le suit, tels qu'ils se disent (`postprocess_short_resp`) : son *Glória Patri* est

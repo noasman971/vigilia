@@ -1,23 +1,7 @@
 // Petites heures et Complies du moteur face à l'oracle des heures (lot L9).
 //
-// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle.
-import { readCommuneText } from '../../../../packages/liturgy-engine/src/office/texts/office-texts.ts';
-import type {
-  MinorHourContext,
-  PsalterHour,
-} from '../../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-context.ts';
-import {
-  createExplanationRecorder,
-  createOfficeTexts,
-  parseCivilDate,
-  parseEngineSettings,
-  readOfficeRule,
-  type DayOfWeek,
-  type EngineSettings,
-  type OfficeSide,
-  type OfficeTextDay,
-} from '@vigilia/liturgy-engine';
-import { parseRuleLines } from '../../../../packages/liturgy-engine/src/data/rule-lines.ts';
+// L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle (`hour-office.ts`).
+import type { EngineSettings, PsalterHour } from '@vigilia/liturgy-engine';
 import { normalizeHourText } from '../../src/liturgy/hours-keys.ts';
 import { removeBlankLines } from '../../src/liturgy/normalize-liturgy.ts';
 import type { OracleHour, OracleHourName } from '../../src/liturgy/hours-line.ts';
@@ -26,6 +10,7 @@ import {
   readMinorHourContent,
   type MinorHourPart,
 } from '../../src/liturgy/minor-hours-reading.ts';
+import { createOracleHourContext } from './hour-office.ts';
 import type { OfficeBase } from './psalm-comparison.ts';
 
 /** Heures de ce lot, sous leur nom dans DO. */
@@ -36,76 +21,6 @@ const HOURS: Readonly<Partial<Record<OracleHourName, PsalterHour>>> = {
   Nona: 'none',
   Completorium: 'compline',
 };
-
-const removeExtension = (file: string): string => file.replace(/\.txt$/u, '');
-
-/** Politique de fidélité : le moteur fait comme DO. */
-const FIDELITY = parseEngineSettings({ policy: 'divinum-officium' });
-
-/** Jour de l'heure, d'après l'état de l'oracle. Le titre est « $dayname[1] », sans la ligne du commun. */
-function describeDay({ date, state }: OracleHour, hour: PsalterHour): OfficeTextDay {
-  const [title = '', oldRank = ''] = (state.rankLine ?? '').split(';;');
-  const commune =
-    state.commune === null ? null : { type: state.communeType ?? '', file: removeExtension(state.commune) };
-  return {
-    date: parseCivilDate(date),
-    dayOfWeek: state.dayOfWeek as DayOfWeek,
-    hour,
-    side: state.side as OfficeSide,
-    week: state.week,
-    monthWeek: state.monthWeek,
-    file: removeExtension(state.winner),
-    title: `${title} ${oldRank}`,
-    rule: state.rule.join('\n'),
-    commune,
-    commemorated: null,
-    commemorationTitle: '',
-    scriptureFile: null,
-    votive: 'Hodie',
-  };
-}
-
-/**
- * Contexte d'une petite heure ou de Complies, d'après l'état de l'oracle ; `null` pour une autre heure.
- * @param oracle Heure de l'oracle.
- * @param base Base publique.
- * @param settings Réglages ; la politique de fidélité par défaut.
- */
-export function createMinorHourContext(
-  oracle: OracleHour,
-  base: OfficeBase,
-  settings: EngineSettings = FIDELITY,
-): { readonly context: MinorHourContext; readonly hour: PsalterHour } | null {
-  const hour = HOURS[oracle.hour];
-  if (hour === undefined) return null;
-  const { state } = oracle;
-  const day = describeDay(oracle, hour);
-  const decisions = { settings, recorder: createExplanationRecorder() };
-  const texts = createOfficeTexts(day, { ...base, decisions });
-  // `$communerule` : la règle du commun, si la ligne de [Rank] dit « ex » (`hc` l. 1872).
-  const isExCommune = /^ex\s/iu.test((state.rankLine ?? '').split(';;')[3] ?? '');
-  const exCommune = isExCommune ? readCommuneText(texts, 'Rule') : null;
-  const context: MinorHourContext = {
-    office: {
-      kind: 'day',
-      hour,
-      side: day.side,
-      dayOfWeek: day.dayOfWeek,
-      week: day.week,
-      file: day.file,
-      concurrent: state.concurrent === null ? null : { file: removeExtension(state.concurrent) },
-      date: day.date,
-      rank: Number(state.rank),
-      laudsScheme: state.laudesScheme === 2 ? 2 : 1,
-    },
-    rules: {
-      office: readOfficeRule(parseRuleLines(day.rule)),
-      exCommune: exCommune === null ? null : readOfficeRule(parseRuleLines(exCommune.text)),
-    },
-    texts,
-  };
-  return { context, hour };
-}
 
 /**
  * Résultat d'une clé, comme `liturgie:comparer` les compte. `empty` : aucun des deux côtés n'a de texte ; ce n'est pas
@@ -146,10 +61,9 @@ export function compareMinorHour(
   base: OfficeBase,
   settings?: EngineSettings,
 ): readonly MinorHourComparison[] {
-  const created = createMinorHourContext(oracle, base, settings);
-  if (created === null) return [];
-  const { context, hour } = created;
-  const content = readMinorHourContent(context, hour);
+  const hour = HOURS[oracle.hour];
+  if (hour === undefined) return [];
+  const content = readMinorHourContent(createOracleHourContext(oracle, base, settings), hour);
   return listParts(hour).map((part) => {
     const [reference, engine] = [normalizeHourText(oracle.content[part]), normalizeHourText(content[part])];
     return { date: oracle.date, hour, part, status: findStatus(reference, engine), reference, engine };

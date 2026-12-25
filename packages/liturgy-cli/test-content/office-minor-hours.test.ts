@@ -2,8 +2,6 @@
 // sections qu'il ne lit pas n'existent que dans le Petit Office ; le psautier a une antienne et des psaumes pour chaque
 // heure, chaque jour, et chaque temps. L'égalité avec DO : `tools/reference/test-oracle/office-minor-hours.test.ts`.
 // Exige content/build/public.sqlite (npm run test:contenu).
-//
-// Le moteur est importé par chemin relatif : ces fonctions ne sont pas encore exportées par `src/index.ts`.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -15,13 +13,11 @@ import {
   parseCivilDate,
   parseEngineSettings,
   parsePsalmList,
-  type DayOfWeek,
-} from '@vigilia/liturgy-engine';
-import {
   readPsalmLine,
   readPsalterAntiphon,
   readTableLine,
-} from '../../liturgy-engine/src/office/minor-hours/psalm-table.ts';
+  type DayOfWeek,
+} from '@vigilia/liturgy-engine';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(new URL('../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(PUBLIC_DATABASE_PATH)) {

@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase, type OpenedContentDatabase } from '@vigilia/content-reader/node';
-import type { PsalterHour } from '../../../packages/liturgy-engine/src/office/minor-hours/minor-hour-context.ts';
+import type { PsalterHour } from '@vigilia/liturgy-engine';
 import type { OracleHour, OracleHourName } from '../src/liturgy/hours-line.ts';
 import { runWithLimit } from '../src/liturgy/hours-run.ts';
 import type { MinorHourPart } from '../src/liturgy/minor-hours-reading.ts';

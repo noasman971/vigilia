@@ -2,9 +2,7 @@
  * Clé `script` d'une heure, côté Vigilia (phase 5, lot L8) : le script du moteur, dans la forme que `hours-keys.ts` donne
  * à l'oracle. Pas encore branchée : `hours-engine-side.ts` (lot L6) l'appellera quand toute heure sera assemblée.
  */
-// Import par le chemin, le temps de la piste : ces fonctions passent dans l'index du moteur à la fusion.
-import { listScriptSections } from '../../../../packages/liturgy-engine/src/office/hour-script-section.ts';
-import type { HourScript } from '../../../../packages/liturgy-engine/src/office/hour-script.ts';
+import { listScriptSections, type HourScript } from '@vigilia/liturgy-engine';
 import type { ComparableValue } from './comparable-day.ts';
 import { normalizeHourText } from './hours-keys.ts';
 

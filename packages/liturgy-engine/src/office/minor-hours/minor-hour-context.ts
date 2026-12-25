@@ -3,11 +3,8 @@
  * 6.3 et 9) : une part de `HourContext`, la seule dont ces parties dépendent. Chaque partie est une fonction pure de
  * ce contexte, sans lien avec les autres.
  */
-import {
-  listRecordedSteps,
-  recordStep,
-  type ExplanationParameters,
-} from '../../explanation/explanation-step.ts';
+import type { ExplanationParameters } from '../../explanation/explanation-step.ts';
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import type { MINOR_HOUR_RULES } from '../../explanation/rule-catalogue-office-minor-hours.ts';
 import type { HourOfficeBase, HourRules, MinorHour, OfficeHour } from '../office-types.ts';
 import type { PrayerContext, PrayerOffice } from '../prayers/prayer-context.ts';
@@ -72,10 +69,5 @@ export function noteMinorHourRule(
   ruleId: MinorHourRuleId,
   parameters: ExplanationParameters = {},
 ): void {
-  const { recorder } = texts.reader.decisions;
-  const described = JSON.stringify(parameters);
-  const isNoted = listRecordedSteps(recorder).some(
-    (step) => step.ruleId === ruleId && JSON.stringify(step.parameters) === described,
-  );
-  if (!isNoted) recordStep(recorder, ruleId, parameters);
+  noteRuleOnce(texts.reader.decisions.recorder, ruleId, parameters);
 }

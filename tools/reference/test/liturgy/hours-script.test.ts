@@ -1,13 +1,7 @@
 // Clé `script` d'une heure, côté Vigilia (lot L8) : même forme que l'oracle, et rien à comparer tant qu'une partie
 // manque. Textes de remplissage.
 import { describe, expect, test } from 'vitest';
-// Import par le chemin, le temps de la piste : ces types passent dans l'index du moteur à la fusion.
-import { createPart } from '../../../../packages/liturgy-engine/src/office/hour-provider.ts';
-import {
-  markAssembled,
-  type HourScriptSection,
-} from '../../../../packages/liturgy-engine/src/office/hour-script-section.ts';
-import type { HourScript } from '../../../../packages/liturgy-engine/src/office/hour-script.ts';
+import { createPart, type HourScript, type HourScriptSection } from '@vigilia/liturgy-engine';
 import { findHourKey } from '../../src/liturgy/hours-keys.ts';
 import { readHourScriptValue } from '../../src/liturgy/hours-script.ts';
 import { createHour } from './hours-fixtures.ts';
@@ -19,7 +13,7 @@ const createScript = (...sections: readonly HourScriptSection[]): HourScript => 
 });
 
 const said = createPart('hymn', [{ kind: 'script', text: 'Linea ficta.\n&voca\n\n', sources: [] }]);
-const hymn: HourScriptSection = { title: 'Hymnus', label: 'Hymnus', parts: [markAssembled(said)] };
+const hymn: HourScriptSection = { title: 'Hymnus', label: 'Hymnus', parts: [{ ...said, isAssembled: true }] };
 const empty: HourScriptSection = { title: 'Oratio', label: 'Oratio', parts: [] };
 
 describe('readHourScriptValue', () => {
