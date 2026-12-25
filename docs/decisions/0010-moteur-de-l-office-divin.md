@@ -294,8 +294,19 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   commun : mesuré.
 - **L12.** `computeMatinsPlan(context)` : nocturnes, invitatoire, hymne, psaumes, versets, absolutions, bénédictions.
   Preuve : clés `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions` ; 21 janvier, 12 avril, 14 et 15 mai,
-  1er, 6 et 25 décembre 2026, 5 avril 2027.
-- **L13.** Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
+  1er, 6 et 25 décembre 2026, 5 avril 2027. Fait : `MatinsPlan` (type de 1960, invitatoire, hymne, nocturnes avec leurs
+  bénédictions et le rang de leurs leçons) ; une fonction par partie, contexte `MatinsContext`, le même que celui des
+  petites heures. Les cinq clés, et le script des trois sections, à 0 écart de 2020 à 2050, l'office pris dans l'oracle
+  (`readMatinsContent`, `tools/reference/src/liturgy/matins-reading.ts`). Reste à le refaire avec l'office que calculent
+  L6 et L7.
+  - **Type partagé.** `HourScriptCall` : un appel que le fournisseur développe lui-même. Le script garde son jeton
+    (« &lectio(1) ») ; l'heure composée met ses paragraphes à sa place, ou dit qu'elle n'est pas assemblée
+    (`HourPart.isAssembled`). `NocturnPsalmody.versicle` : le verset d'un nocturne, texte ou absence.
+  - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Verset du nocturne après
+    l'Ascension (VAR n. 29a : psautier du temps pascal ; DO : fête de l'Ascension ; 262 jours). Verset du 2 au 12 janvier
+    (VAR n. 22a, 23a, et CR n. 169a : psautier ; DO : Noël ou Épiphanie ; 252 jours). Une seule antienne par nocturne aux
+    fêtes du temps pascal à antiennes propres : aucun numéro du Code trouvé (96 jours).
+- **L13.** Remplit `src/office/matins/lessons.ts` (`buildLessonCall`). Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
   rend pas). `Special Lectio` se lit dans `rules.commune`. Une leçon ne se cherche pas par `findProperText` : DO ne
   passe pas par `getproprium` ([office.md](../office.md), 6.1). Répons au temps de la Passion : section 10, point 21.
   Preuve : `lessons`, `responsories`, `teDeum`, `scripture` ; 12 janvier 2030, 2 mai 2021, 25 janvier.

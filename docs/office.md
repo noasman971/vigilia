@@ -5,10 +5,10 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L5, L8 et L9) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 25 décembre 2026 (lots L0 à L5, L8, L9 et L12) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5),
-assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9). **Complies se composent en entier**, pour un
-office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
+assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), partie chantée des Matines (5.1 à 5.4,
+lot L12). **Complies se composent en entier**, pour un office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
 qu'il a vérifié.
 
 ## 1. Sources et preuves

@@ -142,6 +142,12 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
+Porté pour l'office (phase 5, lot L12 ; règles dans `docs/office.md`, sections 5.1 à 5.4) : la **partie chantée des
+Matines** (`src/office/matins/`). `computeMatinsPlan` rend le type de l'office, l'invitatoire, l'hymne et les nocturnes :
+psaumes sous leurs antiennes, verset (décision `singleNocturnSundayVersicle`), absolution, bénédictions, rang des leçons.
+Les leçons, les répons et le *Te Deum* sont au lot L13 : leur place est dans `lessons.ts`, et l'heure composée dit qu'elle
+n'est pas assemblée.
+
 L'office est exporté par `src/index.ts` ; l'app ne s'en sert pas encore. Complies se composent en entier
 (`composeHour`), pour un office donné : le moteur ne sait pas encore lequel se dit (lots L6 et L7).
 
