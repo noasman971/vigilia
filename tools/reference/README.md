@@ -899,8 +899,18 @@ Vigilia face à l'oracle des heures, clé par clé. À part de la comparaison du
 fichier de nombres attendus, autres rapports, et l'une ne lance pas l'autre. Elle exige l'oracle des heures
 **et** celui du calendrier (`horas-<année>.jsonl`, contrôle croisé), sur les mêmes années.
 
-**État (réunion des lots L6 à L11 et L14)** : 145 clés actives sur 167. Pour les autres (textes de Matines, et `preces`
-toujours vides), la commande mesure ce que l'oracle en dit.
+**État (réunion des lots L6 à L11 et L14)** : 145 clés actives sur 167. Des 22 autres, la commande ne mesure que ce que
+l'oracle en dit (liste confrontée à `comparedKeys` par `test/liturgy/hours-keys.test.ts`) :
+
+- inactives à Matines (13) : `prelude`, `invitatory`, `hymn`, `nocturns`, `absolutions`, `benedictions`, `lessons`,
+  `responsories`, `teDeum`, `collect`, `ownConclusion`, `script`, `text`. Lots L12 et L13 ;
+- inactives à Prime, à Tierce, à Sexte, à None, à Complies (5) : `preces`. Toujours vides en 1960 ;
+- inactives à Laudes, à Vêpres (4) : `prelude`, `ownConclusion`. Pas vides : rubrique de tête (Laudes de Pâques, Vêpres des
+  Jeudi et Vendredi saints), conclusion du jour des défunts. Le moteur les compose, sans les rendre à part. `script` et
+  `text`, actives, les comparent : dans l'oracle 2020-2050, `script` contient chacune, mot pour mot, les 151 fois où elle
+  existe (31 et 31 à Laudes, 62 et 27 à Vêpres).
+
+Clés actives :
 
 - Choix de l'office à chaque heure (48) : `winner`, `rank`, `side`, `commune`, `dayOfWeek`, `laudsScheme`.
 - Couleur, `week` et `monthWeek` à chaque heure ; `scripture` à Matines ; `concurrent` à Vêpres et à Complies ;
