@@ -8,8 +8,8 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 État au 25 décembre 2026 (lots L0 à L5, L8, L9 et L12) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5),
 assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), partie chantée des Matines (5.1 à 5.4,
-lot L12). **Complies se composent en entier**, pour un office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
-qu'il a vérifié.
+lot L12). **Complies se composent en entier**, pour un office donné ; le choix de l'office vient avec les lots L6 et L7.
+Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
 
@@ -402,22 +402,29 @@ neuf psaumes 9 373.
   1. octaves de Pâques et de la Pentecôte : celui de leur nocturne (lignes 3 et 4) ;
   2. 24 décembre : `[Nat24 Versum]` ;
   3. de l'Ascension à la vigile de la Pentecôte : `[Nocturn <n> Versum]` de **`Tempora/Pasc5-4`**, n de la férie
-     (l. 377-380) [exécuté, 2026-05-15 : « Ascéndens Christus »]. **Écart avec le Code** : VAR n. 29a prend le verset « ut in
-     Psalterio pro tempore paschali », donc le cas 4 (262 jours en 2020-2050) ;
+     (l. 377-380) [exécuté, 2026-05-15 : « Ascéndens Christus »]. **Écart avec le Code**, qui demande le cas 4 ; 262 jours en
+     2020-2050, chacun avec sa règle :
+     - 63 féries : VAR n. 29a, « ut in Psalterio pro tempore paschali ». Ce numéro ne vaut que pour l'office férial, vigile
+       de la Pentecôte exclue ;
+     - 31 vigiles de la Pentecôte : VAR n. 32 et CR n. 171a ;
+     - 130 fêtes de IIIe classe et 7 samedis de la Vierge : CR n. 169a ;
+     - 31 dimanches : CR n. 166c. VAR n. 30, qui règle ce dimanche, ne dit rien du verset ;
   4. le reste du temps pascal : `[Pasch <n> Versum]`, n de la férie ;
   5. antiennes propres ou du commun : le troisième verset de leur liste ;
   6. Avent, Carême, Passion, à l'office du temps ; Noël et Épiphanie, à tout office : le verset du temps, `[<temps> <n>
      Versum]` (l. 262-282). En semaine, n de la férie [exécuté, 2026-12-01 : « Emítte Agnum », de `[Adv 2 Versum]`]. Le
-     dimanche, le premier. **Écart avec le Code**, du 2 au 5 et du 7 au 12 janvier : VAR n. 22a et 23a prennent le verset au
-     psautier, et CR n. 169a aussi pour une fête de IIIe classe (252 jours) ;
+     dimanche, le premier. **Écart avec le Code**, du 2 au 5 et du 7 au 12 janvier (252 jours) : le verset est au psautier pour
+     les 211 féries (VAR n. 22a et 23a) et les 41 samedis de la Vierge (CR n. 169a). Aucune fête de IIIe classe ces
+     jours-là en 2020-2050 ;
   7. sinon, le troisième du psautier. La Septuagésime est ici : elle n'a pas de verset à elle.
 - Dimanche : DO montre le premier verset là où le temps a les siens, le troisième ailleurs : question
   `singleNocturnSundayVersicle`. Consultée chaque dimanche au psautier, hors du temps pascal et du 24 décembre : 1 167
   jours en 2020-2050 ; l'option `first-nocturn` change le verset 865 fois.
 - Non porté, faute d'office en 1960 [relevé dans la base] : les versets du temps à trois nocturnes sans antiennes propres
   (`sm` l. 342-360). Le Petit Office (« votive nocturn ») est au lot L16.
-- Les deux écarts avec les *Variationes* n'ont pas d'entrée au registre : questions au propriétaire (ADR 0010, contrat
-  de L12). Le moteur fait comme DO sous toute politique, et ses règles sont marquées propres à DO.
+- Une antienne que la base n'a pas est une absence à sa place : ses psaumes se disent, et l'heure ne dit pas « aucune
+  antienne ». Cas possibles : le mot « Allelúja », l'antienne des dimanches du temps pascal.
+- Les deux écarts avec le Code n'ont pas d'entrée au registre : questions au propriétaire (ADR 0010, contrat de L12). Le moteur fait comme DO sous toute politique, et ses règles sont marquées propres à DO.
 
 ### 5.4 Absolutions et bénédictions (`sm` l. 497-706)
 
@@ -434,6 +441,9 @@ neuf psaumes 9 373.
 - La bénédiction qui nomme le saint dépend de son titre latin et de son commun (`cujus_q`, l. 478-495) : au masculin ou
   au féminin, au singulier ou au pluriel ; une à part pour la Vierge. Le test n'est pas le même pour trois
   nocturnes (`\bss?\.|\bbb?\.|sanctorum`) et pour un (`\bss?\.|b\.`).
+- Dédicace d'une basilique (9 et 18 novembre, 58 jours en 2020-2050) : « Divínum auxílium » reste, aucun saint n'est
+  nommé (l. 486). Aucun numéro du Code trouvé (le n. 208 renvoie à l'Ordinaire) ; l'explication a sa règle,
+  `matins.blessing-of-basilica`.
 - DO lit aussi la 9e leçon, pour dire « Per evangélica dicta » avant un évangile : aucun office de 1960 n'en a, hors Noël,
   dont les bénédictions sont écrites. Non porté.
 - « Pater noster » : en silence jusqu'à « Et ne nos indúcas » avant l'absolution ; tout entier s'il n'y en a pas.

@@ -301,11 +301,14 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   L6 et L7.
   - **Type partagé.** `HourScriptCall` : un appel que le fournisseur développe lui-même. Le script garde son jeton
     (« &lectio(1) ») ; l'heure composée met ses paragraphes à sa place, ou dit qu'elle n'est pas assemblée
-    (`HourPart.isAssembled`). `NocturnPsalmody.versicle` : le verset d'un nocturne, texte ou absence.
+    (`HourPart.isAssembled`). Un paragraphe sans titre où il ne reste que des lignes vides n'est pas rendu. `NocturnPsalmody.versicle` : le verset d'un nocturne, texte ou absence.
   - **Questions au propriétaire**, sans entrée au registre ; le moteur fait comme DO. Verset du nocturne après
-    l'Ascension (VAR n. 29a : psautier du temps pascal ; DO : fête de l'Ascension ; 262 jours). Verset du 2 au 12 janvier
-    (VAR n. 22a, 23a, et CR n. 169a : psautier ; DO : Noël ou Épiphanie ; 252 jours). Une seule antienne par nocturne aux
-    fêtes du temps pascal à antiennes propres : aucun numéro du Code trouvé (96 jours).
+    l'Ascension (Code : psautier du temps pascal ; DO : fête de l'Ascension ; 262 jours) : 63 féries, VAR n. 29a ; 31
+    vigiles de la Pentecôte, VAR n. 32 et CR n. 171a ; 130 fêtes de IIIe classe et 7 samedis de la Vierge, CR n. 169a ;
+    31 dimanches, CR n. 166c (VAR n. 30 ne dit rien du verset). Verset du 2 au 12 janvier (Code : psautier ; DO : Noël ou
+    Épiphanie ; 252 jours) : 211 féries, VAR n. 22a et 23a ; 41 samedis de la Vierge, CR n. 169a. Sans numéro du Code
+    trouvé : une seule antienne par nocturne aux fêtes du temps pascal à antiennes propres (96 jours) ; « Divínum
+    auxílium » gardé à la dédicace d'une basilique (58 jours).
 - **L13.** Remplit `src/office/matins/lessons.ts` (`buildLessonCall`). Source et numéro des leçons, réunion, légende, homélie, répons, *Te Deum* (avec son titre, que `&teDeum` ne
   rend pas). `Special Lectio` se lit dans `rules.commune`. Une leçon ne se cherche pas par `findProperText` : DO ne
   passe pas par `getproprium` ([office.md](../office.md), 6.1). Répons au temps de la Passion : section 10, point 21.
