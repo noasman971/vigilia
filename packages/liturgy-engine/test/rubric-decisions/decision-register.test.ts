@@ -127,12 +127,11 @@ describe('registre : lectures et états (politique A)', () => {
     }
   });
 
-  it('disagreesOn nul si et seulement si confirmation, une seule option, office (phase 5, jours pas encore mesurés), ou point hors de la phase 2 pas écrit', () => {
+  it('disagreesOn nul si et seulement si confirmation, une seule option, ou point hors de la phase 2 pas écrit', () => {
     for (const decision of DECISIONS) {
       const hasNoChoice =
         decision.kind === 'confirmation' ||
         listRubricDecisionOptions(decision).length === 1 ||
-        decision.phase === 5 ||
         (decision.phase !== 2 && !hasDecisionPoint(decision.id as RubricDecisionId));
       expect(decision.disagreesOn === null, decision.id).toBe(hasNoChoice);
     }
@@ -194,14 +193,9 @@ describe('points de décision en attente', () => {
     for (const id of DECISION_POINTS_PENDING) expect(getRubricDecision(id).phase, id).toBe(2);
   });
 
-  it('DECISION_POINTS_OUTSIDE_PHASE_2 : un point de l’ordinaire de la messe, trois de l’office', () => {
-    const phases = DECISION_POINTS_OUTSIDE_PHASE_2.map((id) => [id, getRubricDecision(id).phase]);
-    expect(phases).toEqual([
-      ['lowMassIncensation', 3],
-      ['easterOctaveNuncDimittis', 5],
-      ['aprilRogationLitanies', 5],
-      ['singleNocturnSundayVersicle', 5],
-    ]);
+  it('DECISION_POINTS_OUTSIDE_PHASE_2 : l’encensement de l’ordinaire, seul', () => {
+    expect(DECISION_POINTS_OUTSIDE_PHASE_2).toEqual(['lowMassIncensation']);
+    for (const id of DECISION_POINTS_OUTSIDE_PHASE_2) expect(getRubricDecision(id).phase, id).toBe(3);
   });
 
   it('hasDecisionPoint : phase 2 et hors de la liste, ou point écrit hors de la phase 2', () => {

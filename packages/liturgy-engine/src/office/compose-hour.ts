@@ -3,17 +3,25 @@
  * (`splitHourTexts`), et les « Allelúja » du temps ajoutés ou ôtés en dernier (`settleAlleluias`), comme Divinum
  * Officium à l'affichage. Aucun texte n'est écrit ici.
  */
+import { BLANK_LINE_PATTERN } from '../conditions.ts';
 import { listAppliedDecisions, listRecordedSteps } from '../explanation/explanation-step.ts';
 import { HOUR_PROVIDERS } from './hour-parts.ts';
-import type {
-  HourProviders,
-  HourScriptBlock,
-  HourScriptCall,
-  HourScriptItem,
-  HourScriptText,
-  HourSectionTitle,
+import {
+  createOmittedPart,
+  createPart,
+  type HourProviders,
+  type HourScriptBlock,
+  type HourScriptCall,
+  type HourScriptItem,
+  type HourScriptText,
+  type HourSectionTitle,
 } from './hour-provider.ts';
-import type { HourScriptSection } from './hour-script-section.ts';
+import {
+  listSectionPartKeys,
+  markAssembled,
+  type AssembledScriptPart,
+  type HourScriptSection,
+} from './hour-script-section.ts';
 import { buildHourScript, type HourScript } from './hour-script.ts';
 import { buildTemplateSection, INITIAL_PROGRESS } from './hour-sections.ts';
 import type { ComposedHour, HourBlock, HourContext, HourItem, HourPart } from './office-types.ts';
@@ -85,19 +93,45 @@ function composeBlock(
 const hasPendingCall = ({ items }: HourScriptBlock): boolean =>
   items.some((item) => item.kind === 'call' && (item.blocks === null || item.blocks.some(hasPendingCall)));
 
-/** Parties d'une section ; son étiquette va à la première. */
+/** Vrai si un paragraphe composé ne dit rien : sans titre, et au plus des lignes vides (« _ » seul compris). */
+const isMuteBlock = ({ title, items }: HourBlock): boolean =>
+  title === null &&
+  items.every(
+    (item) => item.kind === 'text' && item.text.split('\n').every((line) => BLANK_LINE_PATTERN.test(line)),
+  );
+
+/**
+ * Partie composée, sans son étiquette. Une partie assemblée qui ne dit rien (texte que ses conditions vident) devient une
+ * omission `empty-text` : jamais une partie muette. Un appel que son lot ne compose pas encore la laisse « pas
+ * assemblée ».
+ */
+function composePart(
+  context: HourContext,
+  { key, blocks: scriptBlocks, omission, isAssembled }: AssembledScriptPart,
+  circumstances: PrayerCircumstances,
+): Omit<HourPart, 'title'> {
+  const blocks = scriptBlocks.flatMap((block) => composeBlock(context, block, circumstances));
+  const isComplete = isAssembled && !scriptBlocks.some(hasPendingCall);
+  if (!isComplete || omission !== null || !blocks.every(isMuteBlock)) {
+    return { key, blocks, omission, isAssembled: isComplete };
+  }
+  return { key, blocks: [], omission: createOmittedPart(key, 'empty-text').omission, isAssembled };
+}
+
+/** Parties d'une section ; son étiquette va à la première, et une section étiquetée en a toujours une. */
 function composeSection(
   context: HourContext,
-  { label, parts }: HourScriptSection,
+  { title, label, parts }: HourScriptSection,
   circumstances: PrayerCircumstances,
 ): readonly HourPart[] {
-  return parts.map(({ key, blocks, omission, isAssembled }, index) => ({
-    key,
-    title: index === 0 ? label : null,
-    blocks: blocks.flatMap((block) => composeBlock(context, block, circumstances)),
-    omission,
-    isAssembled: isAssembled && !blocks.some(hasPendingCall),
-  }));
+  const key = title === null ? 'special' : listSectionPartKeys(title)[0];
+  const isBare = parts.length === 0 && label !== null;
+  const said = isBare ? [markAssembled(createPart(key, []))] : parts;
+  const composed = said
+    .map((part) => composePart(context, part, circumstances))
+    // Heure écrite en entier : des lignes vides entre deux appels, sans étiquette, ne sont pas une partie.
+    .filter(({ omission }) => title !== null || label !== null || omission?.reason !== 'empty-text');
+  return composed.map((part, index) => ({ ...part, title: index === 0 ? label : null }));
 }
 
 /** Sections à lire : celles d'une heure écrite en entier ont encore leurs appels « &special(…) ». */

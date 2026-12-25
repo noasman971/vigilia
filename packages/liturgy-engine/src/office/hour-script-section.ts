@@ -10,6 +10,7 @@ import type {
   HourSectionTitle,
   ProvidedSectionTitle,
 } from './hour-provider.ts';
+import { readTitleLine } from './hour-template.ts';
 import type { HourPartKey, HourTextSource } from './office-types.ts';
 import { readFileText, type TextAccess } from './texts/office-texts.ts';
 
@@ -22,7 +23,7 @@ export type HourScriptSection = {
   readonly title: ProvidedSectionTitle | null;
   /** Étiquette, telle que la base l'écrit, sans « # ». `null` : aucune (prélude, partie que DO saute sans la nommer). */
   readonly label: string | null;
-  /** Vide : rien à dire sous cette étiquette. */
+  /** Vide : rien à dire sous cette étiquette ; `composeHour` en fait une partie omise, qui garde l'étiquette. */
   readonly parts: readonly AssembledScriptPart[];
 };
 
@@ -136,6 +137,24 @@ export function formatScriptPart(part: Pick<HourScriptPart, 'blocks'>): string {
       ...items.flatMap(listItemTexts),
     ])
     .join('\n');
+}
+
+/**
+ * Contrôle ce qu'un fournisseur rend (`hour-provider.ts`, règles 2 et 3) : une section sans aucune partie serait un trou
+ * que rien ne montre, et une ligne de titre se lirait dans le texte, sous l'étiquette que l'assembleur écrit déjà.
+ * @param parts Parties rendues.
+ * @param where Titre et heure, pour l'erreur.
+ * @throws Error si une des deux règles n'est pas suivie.
+ */
+export function checkProvidedParts(parts: readonly HourScriptPart[], where: string): void {
+  if (parts.length === 0) {
+    throw new Error(`Aucune partie rendue pour ${where} : rendre une omission (createOmittedPart).`);
+  }
+  const lines = parts.flatMap((part) => formatScriptPart(part).split('\n'));
+  const title = lines.find((line) => readTitleLine(line) !== null);
+  if (title !== undefined) {
+    throw new Error(`Ligne de titre « ${title} » rendue pour ${where} : l’assembleur écrit l’étiquette.`);
+  }
 }
 
 /** Vrai si chaque partie de la section est assemblée. */

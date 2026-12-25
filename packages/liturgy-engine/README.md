@@ -129,8 +129,10 @@ d'une heure**. `createHourContext` réunit l'office, ses règles et ses textes ;
 l'ordre du gabarit, avant que leurs appels soient développés ; `composeHour` en fait l'heure à lire (`ComposedHour`).
 Une partie qui change avec le jour vient d'un **fournisseur** (`src/office/hour-provider.ts` : contrat et exemple), que
 chaque lot met dans la table `providers.ts` de son dossier. Sans fournisseur, la partie est « pas assemblée »
-(`isAssembled`), jamais inventée. Un contexte sert à une seule composition : son carnet donne l'explication. Tests sans
-base : `test/office/hour-template.test.ts`, `hour-script.test.ts`, `compose-hour.test.ts`.
+(`isAssembled`), jamais inventée ; un texte que ses conditions vident est une omission (`empty-text`), jamais une partie
+muette. Un contexte sert à une seule composition : son carnet donne l'explication. Tests sans base :
+`test/office/hour-template.test.ts`, `hour-script.test.ts`, `compose-hour.test.ts`, et
+`test/rubric-decisions/aprilRogationLitanies.test.ts`.
 
 Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 4.1, 6.3 et 9) : les **petites heures** et
 **Complies**, une fonction par partie, chacune testable seule (contexte : `MinorHourContext`, une part de `HourContext`) :
@@ -252,7 +254,7 @@ test avec base de `@vigilia/liturgy-cli` vérifie que les deux clés sont égale
 | `RUBRIC_DECISIONS`, `RUBRIC_DECISION_IDS` | Registre des décisions de rubriques (82 entrées, ordre du registre) ; identifiants. |
 | `getRubricDecision(id)`, `findRubricDecision(id)`, `isRubricDecisionId(value)`, `listRubricDecisionOptions(decision)` | Entrée d'un identifiant connu ; entrée ou `null` ; test d'un identifiant ; identifiants des options (`do` d'abord). |
 | `RubricDecision`, `RubricDecisionId`, `RubricDecisionOptionId<Id>`, `RubricDecisionStatus`, `DaySet`… | Types du registre (ADR 0008, section 7.1). `RubricDecisionOptionId<Id>` : options d'une entrée, vérifiées à la compilation. |
-| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit (`lowMassIncensation` ; pour l'office, `easterOctaveNuncDimittis` et `aprilRogationLitanies`) ; vrai si le point est écrit. |
+| `DECISION_POINTS_PENDING`, `DECISION_POINTS_OUTSIDE_PHASE_2`, `hasDecisionPoint(id)` | Décisions de la phase 2 sans point de décision écrit ; décisions des autres phases dont le point est écrit et mesuré (`lowMassIncensation`) ; vrai si le point est écrit et vu par la comparaison. Écrit, pas encore mesuré : `DECISION_POINTS_NOT_MEASURED`, hors de l'index (pour l'office : `aprilRogationLitanies`, `easterOctaveNuncDimittis`, `singleNocturnSundayVersicle`). |
 | `RUBRIC_POLICY_IDS`, `EngineSettings`, `DEFAULT_ENGINE_SETTINGS` | Politiques ; réglages d'un calcul `{ policy, overrides }`, et, s'ils sont donnés, jour du couronnement (`papalCoronation` : mois, jour) et noms du pape et de l'évêque (`popeName`, `bishopName`, relecture de P13) ; réglages par défaut (`current`, aucune option imposée). |
 | `LatinNameForms`, `PopeNameForms` | Nom sous les deux formes des textes (`accusative`, `ablative`), saisies telles quelles, jamais déclinées (`docs/messe.md`, « Noms du pape et de l'évêque »). |
 | `parseEngineSettings(input)`, `listEngineSettingsProblems(input)`, `isRubricPolicyId(value)` | Contrôle des réglages reçus (politique, décision et option connues) ; erreur en français. |

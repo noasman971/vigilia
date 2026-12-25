@@ -597,10 +597,13 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   `Capitulum Versum 2` : `[Versum 2]` de l'office, sinon du commun, remplace le capitule et ce qui suit, sous l'étiquette
   « Versus (In loco Capituli) » ; à Complies, rien, pas même l'étiquette (`sp` l. 61-82).
 - Défunts : ni hymne, ni capitule, ni répons bref.
+- Verset (n. 205) : au triduum, aux nocturnes et à Laudes seulement ; dans l'octave de Pâques, au nocturne unique
+  seulement ; aux défunts, aux nocturnes, à Laudes et à Vêpres.
 - Une partie omise par `Omit` garde son étiquette, vide ; ses lignes fixes tombent avec elle (`sp` l. 84-122). Vigilia
   rend la partie avec sa raison (`HourOmission`) et les numéros du Code qui la nomment : 180 (début, fin), 182
-  (invitatoire), 185 (hymne), 240 (capitule), 243 (répons bref), 260 (preces), 181 (antienne de la Vierge), 173 pour le
-  reste. À vérifier (Q-E1).
+  (invitatoire), 185 (hymne), 240 (capitule), 243 (répons bref), 205 (verset), 260 (preces), 181 (antienne de la
+  Vierge) ; 173 pour le martyrologe, *De Officio Capituli* et la leçon brève de Prime, omis au triduum seulement. À
+  vérifier (Q-E1).
 
 ## 7. Cantiques évangéliques et preces
 
@@ -886,6 +889,11 @@ Complies, la leçon de Complies, « Pretiósa », la conclusion. Le reste vient 
 et par titre (`hour-provider.ts` : contrat et exemple ; `hour-parts.ts` : qui fournit quoi). Une section sans
 fournisseur rend ses parties « pas assemblées » (`HourPart.isAssembled`) : ni un texte, ni une omission.
 
+**Rien ne manque sans trace.** Un fournisseur qui ne rend aucune partie, ou qui rend une ligne de titre (« #… »), arrête le
+calcul. Un texte que ses conditions vident ce jour-là, et un titre sans rien sous lui, sont des omissions de raison
+`empty-text`, sous leur étiquette ; le script, lui, reste celui de DO. Aucun cas en 2020-2026 parmi les textes que
+l'assembleur lit seul.
+
 **Vérifié** le 25 décembre 2026 contre l'oracle des heures, 2020-2026, l'office pris dans l'oracle (pas encore calculé) :
 
 - ordre et étiquettes : 20 456 heures sur 20 456 ;
@@ -895,7 +903,7 @@ fournisseur rend ses parties « pas assemblées » (`HourPart.isAssembled`) : ni
 - les 55 heures écrites en entier, texte compris ; seul le martyrologe de Prime du jour des défunts reste au lot L14.
 
 `npm run test:oracle` le refait sur onze jours de 2026 et sur huit Laudes de litanies, dont 2011, 2035 et 2038
-(`office-hour-script.test.ts`).
+(`office-hour-script.test.ts`). Il y confronte aussi l'exemple du contrat (preces de Laudes, 25 février et 1er avril 2026).
 
 ## 12. Petit Office de la Sainte Vierge
 
@@ -934,7 +942,11 @@ Avant la phase : `septemberEmberUnderMatthew`, `sameClassConcurrence`, `laurence
 | `easterOctaveNuncDimittis` | antienne de Complies dans l'octave de Pâques | L9 |
 | `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême | L16 |
 | `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | L16 |
-| `aprilRogationLitanies` | litanies des Rogations en avril | L8 |
+| `aprilRogationLitanies` | litanies des Rogations en avril | L8 (le jour) ; L11 (le texte) |
+
+Points de décision écrits : `aprilRogationLitanies` (`litany-days.ts`), `easterOctaveNuncDimittis`
+(`compline-texts.ts`) et `singleNocturnSundayVersicle` (`matins/nocturns.ts`). Leur impact n'est pas mesuré :
+`liturgie:comparer` ne compose encore aucune heure (`DECISION_POINTS_NOT_MEASURED`).
 
 **Sans entrée**, parce qu'aucun calcul n'en dépend (détail : ADR 0010, section 10) : psautier de Pie XII,
 bréviaire de référence, relecture de CONC, affichage du triduum, présentation du martyrologe et des versets, prêtre ou
