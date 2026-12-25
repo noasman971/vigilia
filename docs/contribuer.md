@@ -21,6 +21,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-windows.ps1
 
 Détails du script : `scripts/README.md`.
 
+Sur Mac : [installer-sur-mac.md](installer-sur-mac.md).
+
 ## Installation
 
 ```powershell
