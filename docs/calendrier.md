@@ -266,9 +266,9 @@ commun aux deux domaines (la messe l'appelle : `web/cgi-bin/missa/missa.pl` l. 1
 leçons de Matines. Les textes de la messe ne sont pas
 touchés (`missa/Latin/Tempora` n'a que `093-3`, `093-5`, `093-6`). La question couvre les leçons et les
 deux titres. Son point de décision est écrit depuis le lot L7 pour les heures de l'office (semaine du mois et titre de
-l'heure ; un écart des réglages lui est attribué). `computeLiturgicalDay` et la messe gardent l'option `do`, et les
-leçons aussi, jusqu'au lot qui les compose. Le propre du temps du bréviaire de référence peut porter une rubrique
-particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
+l'heure ; un écart des réglages lui est attribué), et leurs textes suivent son option : l'antienne de Magnificat du samedi
+soir en change ([office.md](office.md), 3.6). `computeLiturgicalDay` et la messe gardent l'option `do`. Le propre du
+temps du bréviaire de référence peut porter une rubrique particulière : d'où la lecture non explicite, le réglage `do` et la question au propriétaire.
 
 `officestring` (`SS` l. 860-917, lot P09) s'en sert pour les féries d'août à novembre (titre « III.
 Septembris », sections de `Tempora/<mois><semaine>-<jour>`). Les Quatre-Temps de septembre en

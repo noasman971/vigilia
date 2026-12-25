@@ -155,8 +155,8 @@ Porté pour l'office (phase 5, lot L9 ; règles dans `docs/office.md`, sections 
   antienne de la Sainte Vierge ;
 - `providers.ts` de chaque dossier : la table que lit le répartiteur (lot L8).
 
-Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres**, sauf
-l'oraison et les mémoires (lot L11, plus bas). `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
+Porté pour l'office (phase 5, lot L10 ; règles dans `docs/office.md`, sections 4.2, 6.2 et 7) : **Laudes et Vêpres** ;
+l'oraison et les mémoires sont au lot L11, plus bas. `src/office/lauds-vespers/` : antiennes et psaumes (`selectMajorHourPsalmody`),
 capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat* (`selectGospelCanticle`, décision
 `fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
 `HourContext`.
@@ -172,8 +172,8 @@ absence. Tests sans base : `test/office/orations/`, par la table des fournisseur
 
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
-`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Complies sont entières ; les autres heures
-montrent ce qui leur manque (`isAssembled`). L'app ne s'en sert pas encore.
+`openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. De Laudes à Complies, les
+sept heures sont entières ; Matines montrent ce qui leur manque (`isAssembled`). L'app ne s'en sert pas encore.
 
 Code de Vigilia, rien de porté :
 

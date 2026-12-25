@@ -101,7 +101,7 @@ npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/RE
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
 | `npm run liturgie:comparer` | Compare Vigilia à cet oracle, jour par jour, clé par clé |
-| `npm run liturgie:heures` | Compare les heures de l'office composées en entier (Tierce, Sexte, None, Complies) à l'oracle des heures |
+| `npm run liturgie:heures` | Compare les heures de l'office composées en entier (de Laudes à Complies) à l'oracle des heures |
 | `npm run liturgie:mesurer` | Mesure la durée du calcul d'un jour, sous Node et sans compilation à la volée |
 | `npm run test:oracle` | Tests de l'oracle (Perl et copie de Divinum Officium) |
 | `npm start -w @vigilia/liturgy-cli -- day <AAAA-MM-JJ> [--explain]` | Jour calculé par le moteur, avec les décisions de rubriques encore ouvertes (base exigée) |

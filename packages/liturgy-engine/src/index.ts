@@ -7,8 +7,9 @@
  * point de décision et explication (lot P08). Calendrier : candidats (lot P09), occurrence, préséance et
  * classe (lot P10). Commémoraisons (lot P11). Plan de la messe (lot P12). Couleur (lot P14). Textes : lot
  * P13. Temps liturgique (phase 4). Office divin (phase 5) : types (lot L1), [Rule] (L3), textes (L4),
- * psaumes et prières (L5), assemblage d'une heure (L8), petites heures et Complies (L9). Seules Complies se
- * composent en entier ; quel office se dit à chaque heure n'est pas encore calculé (L6, L7).
+ * psaumes et prières (L5), office et mémoires de chaque heure (L6, L7), assemblage d'une heure (L8), petites
+ * heures et Complies (L9), Laudes et Vêpres (L10), oraison et mémoires dites (L11), Prime (L14). Sept heures se
+ * composent en entier ; Matines, pas encore.
  */
 export {
   BLANK_LINE_PATTERN,
