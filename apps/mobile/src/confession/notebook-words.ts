@@ -15,7 +15,7 @@ import {
 } from './owner-choices.ts';
 import {
   isLastSealRefused,
-  type PhoneSystem,
+  type Phone,
   type SessionStep,
   type VaultFailure,
   type VaultSession,
@@ -55,22 +55,20 @@ export const NOTEBOOK_TEXTS = {
 /** Une limite dite à la personne, et les menaces du tableau de l'ADR 0013, section 4, qu'elle couvre. */
 export type ProtectionLimit = { readonly threats: readonly number[]; readonly words: string };
 
-const IPHONE_LIMITS: readonly ProtectionLimit[] = [
-  {
-    threats: [6, 7],
-    words: 'Une copie d’écran reste possible ; avec iOS 16, un enregistrement de l’écran aussi.',
-  },
-  ...(IS_IPHONE_KEY_OUT_OF_BACKUPS
-    ? []
-    : [{ threats: [12], words: 'Restaurer une sauvegarde de cet iPhone peut rendre des notes effacées.' }]),
-];
+/**
+ * Vrai si restaurer cet iPhone peut rendre des notes effacées (menace 12). La clé ne reste hors des sauvegardes que sur un
+ * iPhone qui a un code (point 14). Un code posé **après** la première note ne l'en ôte pas : à régler au lot C2.
+ */
+const canBackupReturnNotes = ({ system, hasCode }: Phone): boolean =>
+  system === 'ios' && !(IS_IPHONE_KEY_OUT_OF_BACKUPS && hasCode);
 
 /**
  * Ce que le carnet ne protège pas. Une menace « pas protégé » de plus dans l'ADR demande sa phrase ici : un test le garde.
  * @param isLockOn Faux si la personne a éteint le verrou.
  */
-export function listProtectionLimits(system: PhoneSystem, isLockOn: boolean): readonly ProtectionLimit[] {
-  const hidesAddedKeyboards = system === 'ios' && ARE_ADDED_IPHONE_KEYBOARDS_REFUSED;
+export function listProtectionLimits(phone: Phone, isLockOn: boolean): readonly ProtectionLimit[] {
+  const isIphone = phone.system === 'ios';
+  const hidesAddedKeyboards = isIphone && ARE_ADDED_IPHONE_KEYBOARDS_REFUSED;
   return [
     ...(isLockOn
       ? []
@@ -95,7 +93,17 @@ export function listProtectionLimits(system: PhoneSystem, isLockOn: boolean): re
       words:
         'Une personne près de vous peut lire l’écran, ou entendre le lecteur d’écran. Prenez des écouteurs.',
     },
-    ...(system === 'ios' ? IPHONE_LIMITS : []),
+    ...(isIphone
+      ? [
+          {
+            threats: [6, 7],
+            words: 'Une copie d’écran reste possible ; avec iOS 16, un enregistrement de l’écran aussi.',
+          },
+        ]
+      : []),
+    ...(canBackupReturnNotes(phone)
+      ? [{ threats: [12], words: 'Restaurer une sauvegarde de cet iPhone peut rendre des notes effacées.' }]
+      : []),
     {
       threats: [20, 21],
       words: 'Un téléphone piraté, ou une app à qui vous avez ouvert l’accessibilité, peut tout lire.',
@@ -110,9 +118,9 @@ export function listProtectionLimits(system: PhoneSystem, isLockOn: boolean): re
 }
 
 /** Avant d'effacer. La même phrase, que le carnet ait servi ou non. */
-export const describeNotebookErasure = (system: PhoneSystem): string =>
+export const describeNotebookErasure = (phone: Phone): string =>
   'Toutes les notes de ce carnet seront effacées, s’il y en a. ' +
-  (system === 'ios' && !IS_IPHONE_KEY_OUT_OF_BACKUPS
+  (canBackupReturnNotes(phone)
     ? 'Restaurer une sauvegarde de cet iPhone pourrait les rendre.'
     : 'Personne ne pourra les retrouver.');
 
@@ -126,7 +134,7 @@ export const FAILURE_WORDS: Readonly<
   },
   damaged: {
     text: 'L’app n’arrive pas à lire ce carnet. Rien n’est effacé.',
-    choices: ['Réessayer', 'Plus tard'],
+    choices: ['Réessayer', 'Effacer et recommencer', 'Plus tard'],
   },
   unavailable: {
     text: 'Votre téléphone n’a pas pu ouvrir le carnet. Rien n’est effacé. Réessayez.',
@@ -141,10 +149,12 @@ export function listSessionNotices(session: VaultSession): readonly string[] {
     ...(session.isPhoneUnprotected
       ? ['Votre téléphone n’a pas de code : qui l’ouvre peut lire ce carnet.']
       : []),
-    ...(session.hasLostChange ? ['La dernière fois, vos derniers mots n’ont pas pu être gardés.'] : []),
+    ...(session.hasLostChange
+      ? ['La dernière fois, votre dernière modification n’a pas pu être gardée.']
+      : []),
     ...(isLastSealRefused(session)
       ? [
-          'Votre téléphone n’a pas gardé vos derniers mots. L’app réessaiera quand vous écrirez, et à la fermeture du carnet.',
+          'Votre téléphone n’a pas gardé votre dernière modification. L’app réessaiera quand vous écrirez, et à la fermeture du carnet.',
         ]
       : []),
     ...(session.step.isClosingSoon ? ['Le carnet va se fermer.'] : []),

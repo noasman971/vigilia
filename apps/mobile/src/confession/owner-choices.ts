@@ -1,7 +1,8 @@
 /**
  * Points du carnet qui attendent le propriétaire : la valeur recommandée de chacun (ADR 0013, section 13).
  *
- * Une réponse se porte ici, et les phrases suivent (`notebook-words.ts`). Les tests essaient les deux options.
+ * Une réponse se porte ici et dans la colonne « Recommandé » de l'ADR : un test garde les deux d'accord. Les phrases
+ * suivent (`notebook-words.ts`), et les tests essaient déjà les deux options.
  * Aucune de ces valeurs n'est décidée : d'ici là, rien n'est diffusé.
  *
  * Trois recommandations sont dans la forme du code, pas dans une valeur : le verrou est celui du téléphone (point 2,
@@ -21,7 +22,10 @@ export const OLD_NOTES_AFTER_DAYS: number | null = 30;
 /** Point 7 : effacer sans ouvrir le verrou, après confirmation. Un proche pourrait effacer, pas lire. */
 export const CAN_ERASE_WHILE_CLOSED: boolean = true;
 
-/** Point 14 : sur iPhone, la clé n'entre dans aucune sauvegarde. Faux : restaurer cet iPhone peut rendre des notes effacées. */
+/**
+ * Point 14 : la clé d'un iPhone **qui a un code** n'entre dans aucune sauvegarde. Sans code, elle y entre toujours. Faux :
+ * dans les deux cas. Restaurer cet iPhone peut alors rendre des notes effacées, et l'app le dit.
+ */
 export const IS_IPHONE_KEY_OUT_OF_BACKUPS: boolean = true;
 
 /** Point 15 : le carnet se ferme après dix minutes sans activité, et prévient une minute avant. */
