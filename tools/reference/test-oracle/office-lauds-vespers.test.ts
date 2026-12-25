@@ -45,9 +45,16 @@ const PERIODS: readonly (readonly [from: string, to: string])[] = [
   ['2026-11-01', '2026-11-02'],
   ['2026-12-16', '2026-12-26'],
   ['2027-08-16', '2027-08-16'],
+  ['2095-02-25', '2095-02-25'],
   ['2285-01-18', '2285-01-19'],
 ];
-const DAY_COUNT = 43;
+const DAY_COUNT = 44;
+
+/**
+ * Seul écart connu : DO reprend ce soir-là l'antienne du *Magníficat* d'une férie empêchée avant le Carême
+ * (`getseant`). Pas porté : question au propriétaire (ADR 0010, section 10, point 16) ; aucun jour de 2020-2050.
+ */
+const KNOWN_DIFFERENCE = '2095-02-25 Vespera';
 
 /** Une heure entière : ses étiquettes et son texte, pour DO puis pour le moteur. */
 type WholeHour = { readonly id: string; readonly reference: string; readonly engine: string };
@@ -89,7 +96,7 @@ beforeAll(async () => {
 });
 afterAll(() => database?.close());
 
-/** Texte du moteur, égal à celui de DO : le premier test le prouve. */
+/** Texte du moteur, égal à celui de DO hors de l'écart connu : le premier test le prouve. */
 function findText(date: string, hour: LaudsVespersHour, part: LaudsVespersPart): string | null {
   const found = comparisons.find((unit) => unit.date === date && unit.hour === hour && unit.part === part);
   if (found === undefined) throw new Error(`Heure non demandée : ${date} ${hour}.`);
@@ -114,16 +121,17 @@ const listDates = (hour: LaudsVespersHour, part: LaudsVespersPart, isEmpty: bool
     .sort();
 
 describe('Laudes et Vêpres égales à Divinum Officium', () => {
-  test('aucun écart', () => {
+  test('un seul écart, connu', () => {
     const different = comparisons.filter(({ status }) => status === 'different');
-    expect(different.map(({ date, hour, part }) => `${date} ${hour}.${part}`)).toEqual([]);
+    expect(different.map(({ date, hour, part }) => `${date} ${hour}.${part}`)).toEqual([
+      `${KNOWN_DIFFERENCE}.canticle`,
+    ]);
     expect(wholeHours).toHaveLength(2 * DAY_COUNT);
   });
 
   test('heure entière : étiquettes et texte affiché', () => {
-    expect(wholeHours.filter(({ reference, engine }) => reference !== engine).map(({ id }) => id)).toEqual(
-      [],
-    );
+    const different = wholeHours.filter(({ reference, engine }) => reference !== engine);
+    expect(different.map(({ id }) => id)).toEqual([KNOWN_DIFFERENCE]);
     expect(wholeHours.filter(({ engine }) => engine === '')).toEqual([]);
   });
 
@@ -179,9 +187,12 @@ describe('jours que la règle change : la comparaison les voit', () => {
     expect(listPsalms('2026-10-10', 'Laudes')).toEqual([149, 91, 63, 216, 150]);
   });
 
-  test('samedi 10 octobre 2026 : Vêpres du dimanche, psaumes du samedi', () => {
+  test('samedi 10 octobre 2026 : Vêpres du dimanche, psaumes du samedi, capitule à elles', () => {
     expect(listPsalms('2026-10-10', 'Vespera')).toEqual([143, 143, 144, 144, 144]);
-    expect(findText('2026-10-10', 'Vespera', 'chapter')).toBe(findText('2026-10-11', 'Vespera', 'chapter'));
+    const readChapter = (date: string) => findText(date, 'Vespera', 'chapter');
+    expect(readChapter('2026-10-10')).not.toBe(readChapter('2026-10-11'));
+    // Trinité : un capitule propre, le même à toutes ses heures.
+    expect(readChapter('2026-05-30')).toBe(readChapter('2026-05-31'));
   });
 
   test('temps pascal : une antienne pour tous les psaumes, sauf les offices qui ont les leurs', () => {

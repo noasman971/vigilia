@@ -214,7 +214,8 @@ test confronte chaque soir de 2020-2050 au tableau CONC par classes : 11 320 sur
 
 **État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L8 et L9 réunis sur
 `feature/phase-5-heures` : Complies se composent en entier, égales à DO de 2020 à 2050 pour l'office que donne l'oracle.
-Aucune clé `hours.*` n'y est active : elles attendent le choix de l'office (L6, L7).
+Aucune clé `hours.*` n'y est active : elles attendent le choix de l'office (L6, L7). L10 fait sur
+`feature/phase-5-piste-laudes-vepres`, à relire.
 
 ### 5.2 Contrat de chaque lot
 
@@ -286,7 +287,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre
-  2026, 16 août 2027.
+  2026, 16 août 2027. Fait : `selectMajorHourPsalmody`, `selectGospelCanticle`, `readMajorHourChapter`,
+  `readMajorHourHymn`, `readMajorHourVersicle`, `readFerialPreces`, contexte `MajorHourContext`, une part de
+  `HourContext`. Chaque partie égale à DO de 2020 à 2050, et l'heure entière avec l'oraison de l'oracle
+  ([office.md](../office.md), 4.2). Il lui faut de L6 et L7 : `monthWeek` (hymne d'hiver) et le titre de l'office, rang
+  ancien compris (preces). L11 ajoute l'oraison et les mémoires, puis « Laudes » et « Vespera » à `ASSEMBLED_HOURS`.
 - **L11.** Oraison de toute heure, `[Oratio Matutinum]`, texte des mémoires, conclusion unique, litanies. La règle de
   chaque mémoire se lit par `readOfficeRule(commemoration.ruleLines)` ; `Laudes Litania` aussi dans
   `rules.commemoration` et `rules.scripture`. Preuve : `collect` de toute heure, `commemorationTexts` et

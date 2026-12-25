@@ -5,11 +5,12 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L5, L8 et L9) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 25 décembre 2026 (lots L0 à L5, L8, L9 et L10) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5),
-assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9). **Complies se composent en entier**, pour un
-office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
-qu'il a vérifié.
+assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres sans leur oraison (4.2, 6.2,
+7, lot L10). **Complies se composent en entier**, pour un office donné ; Laudes et Vêpres attendent l'oraison et les
+mémoires (lot L11) ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant
+d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
 
 ## 1. Sources et preuves
 
@@ -231,8 +232,36 @@ moteur, pas à DO ; aucun office n'a ces deux mots à ce rang.
 - Du 17 au 23 décembre, hors dimanche : antiennes propres à chaque férie, **à Laudes seulement** (`ps` l. 402-407 ; aux
   Vêpres aussi, mais en 1963 seulement). Les Vêpres gardent le psautier [exécuté, 2026-12-18 et 22]. Une fête à
   antiennes propres ou du commun garde les siennes [exécuté, 2026-12-21].
-- Temps pascal, psautier : une seule antienne, « Allelúja », pour tous les psaumes.
+- Temps pascal : une seule antienne, « Allelúja », pour tous les psaumes, si l'office n'a pas d'antiennes à lui ni de commun
+  « ex ». L'office de la Vierge le samedi n'a jamais qu'elle (`ps` l. 632-650).
 - Samedi soir : psaumes du samedi, même aux Ires Vêpres du dimanche (n. 166a).
+
+Ce que DO précise [lu dans le Perl ; exécuté, 2020-2050] :
+
+- **Antiennes** : l'office passe en entier avant son commun ; un commun « vide » n'en donne jamais (`ps` l. 443-478).
+  Aux secondes Vêpres, `[Ant Vespera 3]` avant `[Ant Vespera]`.
+- **Psaumes du dimanche** : le mot `Psalmi Dominica` ne suffit pas. Il faut aussi des antiennes de l'office ou du commun,
+  la première sans psaume écrit (`ps` l. 493-509). Le mot se lit aussi dans la règle d'un commun « vide ».
+- **Psaumes écrits après une antienne** (`Ant…;;109`) : ils remplacent ceux du tableau, ligne par ligne.
+- **Cinquième psaume des Vêpres** : il l'emporte sur les deux. La règle du commun ne compte que si les antiennes viennent de
+  lui ; `no Psalm5`, dans la règle de l'office seule, l'annule. Sans antiennes à l'office, la règle est sans effet.
+
+Dans le moteur (lot L10) : `src/office/lauds-vespers/`. `selectMajorHourPsalmody` rend cinq affectations, une par ligne ; une
+ligne sans antienne continue sous celle d'avant. `buildMajorPsalmodyScript` en fait les lignes de DO.
+
+**Preuve (lot L10)**, pour les sections 4.2, 6.2 et 7, mesurée le 25 décembre 2026, politique de fidélité, office pris dans
+l'oracle, oraison et litanies aussi :
+
+- Partie par partie, chaque jour de 2020 à 2050 (11 323 Laudes, 11 323 Vêpres) : 0 écart. Psaumes et antiennes, et le
+  cantique, ont un texte chaque jour. Vides des deux côtés, donc sans preuve : capitule, hymne et verset à Laudes 341 jours
+  (triduum, octave de Pâques, 2 novembre), à Vêpres 306 ; preces 10 688 et 10 788 jours, dites 635 et 535.
+- Heure entière : étiquettes et texte affiché égaux les 22 646 fois.
+- Égaux aux lignes vides près : la psalmodie (DO met deux lignes vides entre deux psaumes, que l'oracle ne garde pas dans
+  cette clé), et le verset au temps pascal (une ligne vide après « allelúja »).
+- Hors de cette plage, trois années entières calculées par le Perl : 2008 (Pâques le 23 mars), 2285 (le 22 mars) et 2095
+  (le 24 avril), 2 192 heures. **Un écart** : *Magníficat* du 25 février 2095, une antienne empêchée que DO reprend ce
+  soir-là (`getseant`, 6.1), question ouverte (ADR 0010, section 10, point 16).
+- `npm run test:oracle` le refait sur 44 jours, cet écart compris (`office-lauds-vespers.test.ts`).
 
 ### 4.3 Antiennes
 
@@ -490,7 +519,8 @@ Code : `src/office/texts/` (lot L4), sur le lecteur de `src/text/`, commun avec 
   puis le psautier.
 - `getseant` (`sp` l. 602-609, 631-642), un cas de plus **avant** le psautier : à Vêpres, sous `Tempora/Quadp1` et
   `Quadp2`, l'antienne `[Ant 3]` d'une autre férie, omise avant, que nomme la table `Stransfer` (`seantMM-JJ`). **Pas
-  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009, 2011, puis en 2088 [exécuté, 2000-2300] ; et une antienne
+  porté** : la table de 1960 n'a de ligne qu'en 2004, 2009, 2011, puis à partir de 2088 [exécuté, 2000-2300 ; heure
+  entière, 2095-02-25] ; et une antienne
   empêchée est omise, jamais reportée (n. 192). ADR 0010, sections 2 et 10.
 - `gettempora` (`hc` l. 2404-2459) : nom du temps dans les tableaux du psautier. `Asc` vaut
   la semaine `Pasc6`, et la semaine `Pasc5` dès le jeudi (férie supérieure à 3) si le titre de l'office ne commence pas
@@ -525,7 +555,14 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 
 - Capitule après les psaumes, puis hymne, verset (n. 204, 240). `ca` l. 5-37 ; `hy` l. 97-121.
 - Hymne du dimanche à Laudes, forme d'hiver : IIe à VIe dimanches après l'Épiphanie, Septuagésime à Quinquagésime,
-  octobre et novembre (`hy` l. 107-119). Elle suit donc `monthWeeksOctoberNovember`.
+  octobre et novembre (`hy` l. 107-119). Elle suit donc `monthWeeksOctoberNovember`. DO cherche le mois dans le titre
+  de l'office, où `officestring` l'a mis ; le moteur le lit à la semaine du mois (`monthWeek`), pour un office du temps.
+- Capitule **propre** : `[Capitulum Laudes]` sert aussi à Vêpres ; seules les Ires Vêpres de Noël ont le leur (`ca`
+  l. 5-37). Celui du temps, au psautier, change avec l'heure ; le samedi soir a le sien (`[Feria Vespera]`,
+  « feria 7 »), même aux Ires Vêpres d'un dimanche ordinaire [exécuté, 2026-10-10 et 11].
+- Hymne des secondes Vêpres : `[Hymnus Vespera 3]` d'abord, même du commun. Confesseurs (commun C4 ou C5) : `[Hymnus1
+  Vespera]`, « Méruit suprémos » (VAR n. 59), sauf si l'office a la sienne ; DO ne fait cette exception qu'aux secondes
+  Vêpres (`hy` l. 71-78).
 - Une hymne garde sa conclusion propre : ni le temps ni la fête ne la changent, ni un office commémoré (n. 188, 189).
 
 ### 6.3 Petites heures
@@ -587,6 +624,18 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Les preces dominicales de Prime et de Complies existent dans le code ; le Code des rubriques ne les garde pas. Aucun
   gabarit de 1960 ne les a (2.1).
 - Après des preces, l'oraison se dit sans redire « Dómine, exáudi » (`or` l. 192-206) [exécuté, 2026-12-16].
+
+### 7.3 Dans le moteur (lot L10)
+
+- `selectGospelCanticle` : cantique et antienne. Les vendredis `Pasc5-5` et `Pasc6-5` passent par la décision
+  `fridayBeforePentecostMagnificat` : DO par défaut ; l'autre option lit `[Ant 3]` du dimanche qui précède. Consultée aux
+  secondes Vêpres seulement.
+- `readFerialPreces` : `null` si elles ne se disent pas ; l'heure porte alors une omission avec le n. 260. Dites, elles
+  préviennent l'oraison (`HourProgress.hasPreces`).
+- DO juge « office double » sur le **titre** : un titre vide compte pour double (`hc` l. 1738-1746). Le titre que donneront
+  L6 et L7 doit donc garder ces mots.
+- Pas portés, sans effet en 1960 : antiennes « a capitulo », hymnes déplacées, antienne « Dum esset » des saints Papes.
+- Preuve : 4.2.
 
 ## 8. Oraison, mémoires, conclusions
 
