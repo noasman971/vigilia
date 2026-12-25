@@ -8,6 +8,8 @@
  * - Lot L8 : `versicleInPlaceOfChapter` de Prime aux petites heures ; `script` et `text` des heures assemblées en entier.
  * - Lot L9 : hymne et psaumes de Prime ; hymne, psaumes, capitule et répons de Tierce, Sexte, None et Complies ;
  *   cantique, leçon brève et antienne de la Sainte Vierge à Complies.
+ * - Lot L10 : à Laudes et à Vêpres, psaumes, capitule ou verset à sa place, hymne, verset, cantique et preces.
+ * - Lot L14 : capitule, répons bref, martyrologe et leçon brève de Prime.
  *
  * L'office de chaque heure est celui que le moteur choisit : rien n'est pris dans l'oracle.
  *
@@ -35,8 +37,9 @@ import { displayHour } from './hours-display.ts';
 import { HOUR_IDS, normalizeHourText, type HourId } from './hours-keys.ts';
 import type { OfficeBase } from './hours-oracle-office.ts';
 import { readHourScriptValue, readVersicleInPlaceOfChapter } from './hours-script.ts';
-import { MINOR_HOUR_PARTS, readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
-import { normalizeFileName } from './normalize-liturgy.ts';
+import { readLaudsVespersContent } from './lauds-vespers-reading.ts';
+import { readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
+import { normalizeFileName, normalizeLiturgyText } from './normalize-liturgy.ts';
 import type { AppliedDecisionTrace, VigiliaSettings } from './vigilia-side.ts';
 
 /** Ouvre l'heure ; un contexte neuf à chaque appel, car il sert à une seule composition. */
@@ -64,13 +67,20 @@ function readOfficeChoice(office: HourOffice, data: CalendarData): VigiliaHourVa
   };
 }
 
-/** Lot L9 : les parties écrites d'une petite heure ou de Complies. */
+/** Lots L9 et L14 : les parties écrites de Prime, d'une petite heure ou de Complies. */
 function readMinorHour(hour: PsalterHour, parts: readonly MinorHourPart[]): TextReader {
   return (open) => {
     const content = readMinorHourContent(open(), hour);
     return Object.fromEntries(parts.map((part) => [part, normalizeHourText(content[part])]));
   };
 }
+
+/** Lot L10 : Laudes ou Vêpres, sauf l'oraison et ses mémoires (lot L11). */
+const readLaudsVespers: TextReader = (open) => {
+  const { preces, ...content } = readLaudsVespersContent(open());
+  const texts = Object.entries(content).map(([part, text]) => [part, normalizeHourText(text)]);
+  return { ...Object.fromEntries(texts), preces: preces.map(normalizeLiturgyText) } as VigiliaHourValues;
+};
 
 /** Lot L8 : le verset dit à la place du capitule. */
 const readReplacedChapter: TextReader = (open) => ({
@@ -84,14 +94,18 @@ const readWholeHour: TextReader = (open) => {
 };
 
 const LITTLE_HOUR_PARTS = ['hymn', 'psalmody', 'chapter', 'shortResponsory'] as const;
+const PRIME_PARTS = [...LITTLE_HOUR_PARTS, 'martyrology', 'shortLesson'] as const;
+const COMPLINE_PARTS = [...LITTLE_HOUR_PARTS, 'canticle', 'shortLesson', 'finalAntiphon'] as const;
 
 /** Lectures des textes, heure par heure. Une heure absente n'a encore aucun texte à comparer. */
 const TEXT_READERS: Readonly<Partial<Record<HourId, readonly TextReader[]>>> = {
-  prime: [readMinorHour('prime', ['hymn', 'psalmody']), readReplacedChapter],
+  lauds: [readLaudsVespers],
+  prime: [readMinorHour('prime', PRIME_PARTS), readReplacedChapter],
   terce: [readMinorHour('terce', LITTLE_HOUR_PARTS), readReplacedChapter],
   sext: [readMinorHour('sext', LITTLE_HOUR_PARTS), readReplacedChapter],
   none: [readMinorHour('none', LITTLE_HOUR_PARTS), readReplacedChapter],
-  compline: [readMinorHour('compline', MINOR_HOUR_PARTS), readWholeHour],
+  vespers: [readLaudsVespers],
+  compline: [readMinorHour('compline', COMPLINE_PARTS), readWholeHour],
 };
 
 /** Heures dont un texte au moins se compare. */

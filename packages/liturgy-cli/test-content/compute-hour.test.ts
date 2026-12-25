@@ -67,6 +67,20 @@ describe('computeHour', () => {
     expect(computeHour(date, 'compline', INPUT).office).toMatchObject({ file: 'Sancti/12-25', side: 1 });
   });
 
+  test('parenthèse dite dans le capitule de Sexte de l’Ascension ; aucune à Laudes ni à Vêpres de 2026', () => {
+    const listParentheses = (hour: ComposedHour) =>
+      listItems(hour).flatMap((item) =>
+        item.kind === 'text' && item.text.includes('(') ? [item.parentheses] : [],
+      );
+    expect(listParentheses(computeHour(parseCivilDate('2026-05-14'), 'sext', INPUT))).toEqual(['said']);
+    // Un texte qui entrerait ici se relit : sa parenthèse se dit, ou c'est une rubrique (docs/office.md, 11.7).
+    const days = Array.from({ length: 365 }, (_, index) => convertDayOfYearToDate(2026, index + 1));
+    const found = days.flatMap((date) =>
+      (['lauds', 'vespers'] as const).flatMap((hour) => listParentheses(computeHour(date, hour, INPUT))),
+    );
+    expect(found).toEqual([]);
+  }, 300_000);
+
   test('les autres heures : une partie que personne n’a écrite se voit, sans texte inventé', () => {
     const date = parseCivilDate('2026-10-07');
     for (const hour of OFFICE_HOURS) {

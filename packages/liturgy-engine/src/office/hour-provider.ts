@@ -110,7 +110,7 @@ export type HourScriptText = {
    * comme chez DO : `readOfficeText` rend un texte qui finit ainsi.
    */
   readonly text: string;
-  /** Sens de « (…) » ; `rubric` par défaut. */
+  /** Sens de « (…) » ; `rubric` par défaut. Un texte de l'office se dit, parenthèses comprises (`createScriptText`). */
   readonly parentheses?: 'said' | 'rubric';
   readonly sources: readonly HourTextSource[];
 };

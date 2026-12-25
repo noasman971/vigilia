@@ -134,11 +134,16 @@ const FAILED_STATUSES: readonly SectionStatus[] = ['different', 'not-assembled']
  * côtés est une différence : il ne prouverait rien.
  * @param oracle Heure de l'oracle.
  * @param open Contexte de l'heure (`createHourOpener`).
+ * @param providers Fournisseurs ; ceux du registre par défaut.
  */
-export function compareWholeHour(oracle: OracleHour, open: HourOpener): WholeHourComparison {
+export function compareWholeHour(
+  oracle: OracleHour,
+  open: HourOpener,
+  providers?: HourProviders,
+): WholeHourComparison {
   const { date, hour } = oracle;
-  const { labels, sections } = compareHourScript(oracle, open(oracle));
-  const text = compareHourText(oracle, open(oracle));
+  const { labels, sections } = compareHourScript(oracle, open(oracle), providers);
+  const text = compareHourText(oracle, open(oracle), providers);
   const list = (values: readonly string[]) => values.join(' | ');
   const differences: WholeHourDifference[] = sections
     .filter(({ status }) => FAILED_STATUSES.includes(status))
