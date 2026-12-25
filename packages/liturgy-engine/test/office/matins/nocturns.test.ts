@@ -116,6 +116,11 @@ describe('psaumes (n. 196, 197)', () => {
       { versicle: 'V. Versus proprius 2.' },
       { versicle: '<Nocturn 3 Versum>' },
     ]);
+    // Le verset peut venir d'un commun que la liste ne suit pas (« vide »).
+    const common = officeSections('Commune/C99', { 'Nocturn 3 Versum': buildTestVersicle('communis 3') });
+    const day = { commune: { type: 'vide', file: 'Commune/C99' } };
+    const withCommon = read({ rank: 5, rule: NINE, day, headers: [...headers, ...common] });
+    expect(withCommon.nocturns).toMatchObject([{}, {}, { versicle: 'V. Versus communis 3.' }]);
   });
 
   test('octave de Pâques : trois psaumes, et leur verset (n. 163, 205)', () => {
@@ -133,7 +138,11 @@ describe('psaumes (n. 196, 197)', () => {
         versicle: 'V. Versus Pascha, allelúja.',
       },
     ]);
-    expect(rules).toContain('matins.three-psalms');
+    expect(rules.filter((id) => id.startsWith('matins.'))).toEqual([
+      'matins.psalms-of-office',
+      'matins.three-psalms',
+      'matins.last-versicle',
+    ]);
   });
 
   test('un tableau absent, ou un psaume illisible : une absence, jamais un psaume en moins', () => {
@@ -302,5 +311,15 @@ describe('verset d’un nocturne unique, premier cas qui convient (n. 204)', () 
       'V. Versus Propria 3.',
       'matins.last-versicle',
     ]);
+  });
+
+  test('trois nocturnes au psautier, de Noël à l’Épiphanie : le dernier en semaine, les trois le dimanche', () => {
+    const readAll = (dayOfWeek: 0 | 2) => {
+      const day = { week: 'Nat05', date: parseCivilDate('2026-01-05'), dayOfWeek } as const;
+      const { nocturns } = read({ rank: 5, rule: NINE, day });
+      return typeof nocturns === 'string' ? nocturns : nocturns.map(({ versicle }) => versicle);
+    };
+    expect(readAll(2)).toEqual(['V. Versus Dies2 1.', 'V. Versus Dies2 2.', 'V. Versus Nat 2.']);
+    expect(readAll(0)).toEqual(['V. Versus Nat 1.', 'V. Versus Nat 2.', 'V. Versus Nat 3.']);
   });
 });

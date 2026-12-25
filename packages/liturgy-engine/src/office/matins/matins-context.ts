@@ -36,6 +36,3 @@ export function noteMatinsRule(
 /** Temps pascal après l'octave de Pâques, jusqu'à la vigile de la Pentecôte. */
 export const isPaschaltideAfterOctave = ({ office }: MatinsContext): boolean =>
   /^Pasc[1-6]/.test(office.week);
-
-/** Pâques, la Pentecôte et leurs octaves. */
-export const isEasterOrPentecostWeek = ({ office }: MatinsContext): boolean => /^Pasc[07]/.test(office.week);

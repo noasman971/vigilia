@@ -119,6 +119,9 @@ describe('un nocturne, premier cas qui convient', () => {
       texts: ['Absolutio 2.', 'Tertia 1.', 'Sanctus.', 'Tertia 3.'],
       rules: ['matins.blessing-of-saint'],
     });
+    // « b. » n'y est pas un mot entier : le sigle « Bb. » en a un aussi.
+    expect(readSaint('B. Ficti;;Duplex;;3')).toBe('Sanctus.');
+    expect(readSaint('Bb. Fictorum;;Duplex;;3')).toBe('Sancti.');
     const commune = { type: 'ex', file: 'Commune/C11' };
     expect(readSaint('In Festo ficto;;Duplex;;3', { day: { commune } })).toBe('Virgo.');
     // Le test d'un nocturne n'est pas celui de trois : une fête prise pour commun ne suffit pas.

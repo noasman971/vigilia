@@ -145,7 +145,11 @@ function findVersicleSeason(context: MatinsContext): string | null {
   return season !== '' && (isForEveryOffice || isOfficeOfTime(context)) ? season : null;
 }
 
-/** Tableau du psautier, avec les versets du temps : les trois le dimanche, le dernier en semaine. */
+/**
+ * Tableau du psautier, avec les versets du temps : les trois le dimanche, le dernier en semaine. En 1960, DO redit alors le
+ * Ier à la place du IIIe (l. 272-275) : c'est la question `singleNocturnSundayVersicle`, posée au nocturne unique seulement.
+ * Trois nocturnes un de ces dimanches, sans antiennes propres : aucun jour de 2020-2050.
+ */
 function readPsalterTable(context: MatinsContext): MatinsPsalmTable | HourAbsence {
   const { texts, office } = context;
   const section = selectPsalterSection(context);

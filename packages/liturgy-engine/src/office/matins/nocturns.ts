@@ -19,7 +19,6 @@ import { completeVersicle } from '../texts/alleluia-endings.ts';
 import type { OfficeText } from '../texts/office-texts.ts';
 import { selectSeasonName } from '../texts/season-name.ts';
 import {
-  isEasterOrPentecostWeek,
   isPaschaltideAfterOctave,
   noteMatinsRule,
   type MatinsContext,
@@ -114,10 +113,12 @@ function selectLastVersicleRule({ versicleSeason }: MatinsPsalmTable): MatinsRul
   return isForEveryOffice ? 'matins.versicle-of-christmastide' : 'matins.versicle-of-season';
 }
 
-/** Verset d'un nocturne unique, premier cas qui convient (l. 372-449). */
+/**
+ * Verset d'un nocturne unique, premier cas qui convient (l. 372-449). Pâques, la Pentecôte et leurs octaves n'en ont
+ * qu'un dans leur liste : c'est aussi le dernier.
+ */
 function selectSingleVersicle(context: MatinsContext, table: MatinsPsalmTable): OfficeText | HourAbsence {
   const { date, dayOfWeek } = context.office;
-  if (isEasterOrPentecostWeek(context)) return table.nocturns[0]!.versicle;
   if (date.month === 12 && date.day === 24) {
     noteMatinsRule(context, 'matins.versicle-of-christmas-eve');
     return readVersicle(context.texts, 'Nat24 Versum');
