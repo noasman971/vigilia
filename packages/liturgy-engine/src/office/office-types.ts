@@ -100,10 +100,11 @@ export type ConcurrentOffice = {
 
 /**
  * D'où vient une mémoire. `day` : office empêché du jour. `next-day` : office empêché du lendemain, aux
- * premières Vêpres. `concurrent` : l'autre office de la concurrence. `embedded` : texte écrit dans l'office
- * qui gagne (`[Commemoratio 2]` ; saint Paul le jour de saint Pierre).
+ * premières Vêpres. `concurrent` : l'autre office de la concurrence. `embedded` : texte écrit dans un office, celui
+ * qui gagne ou celui d'une mémoire (`[Commemoratio 2]` ; saint Paul le jour de saint Pierre). `vigil` : vigile d'un
+ * office empêché, à Laudes seulement (`vigilia_commemoratio`, `or` l. 833-889).
  */
-export type HourCommemorationOrigin = 'day' | 'next-day' | 'concurrent' | 'embedded';
+export type HourCommemorationOrigin = 'day' | 'next-day' | 'concurrent' | 'embedded' | 'vigil';
 
 /** Mémoire dite à Laudes ou à Vêpres, dans l'ordre. Son texte est composé avec l'oraison. */
 export type HourCommemoration = {
@@ -115,7 +116,10 @@ export type HourCommemoration = {
   readonly side: OfficeSide;
   /** Clé de tri de DO, en chaîne, ou `null`. */
   readonly key: string | null;
-  /** [Rule] de cet office : « Oratio Dominica » y change l'oraison de la mémoire (`or` l. 730). */
+  /**
+   * [Rule] de cet office (`embedded` : de l'office qui contient le texte). « Oratio Dominica » y change l'oraison de la
+   * mémoire (`or` l. 730).
+   */
   readonly ruleLines: RuleLines;
 };
 
