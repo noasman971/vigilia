@@ -5,12 +5,21 @@ import {
   findLastDay,
   findNovenaDay,
   listFirstDays,
+  listNovenaReminders,
+  MAX_NOVENAS,
   moveNovenaToDay,
   NOVENA_END,
   type Novena,
 } from '../../src/devotions/novena.ts';
 import { readNovenas, saveNovenas, takeCurrentNovenas } from '../../src/devotions/stored-novenas.ts';
 import { addDays } from '../../src/liturgy/day-view.ts';
+import { planReminders } from '../../src/reminders/plan-reminders.ts';
+import {
+  DEFAULT_REMINDER_SETTINGS,
+  MAX_DAILY_REMINDERS,
+  MAX_POSTED_REMINDERS,
+  type Reminder,
+} from '../../src/reminders/reminders.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
 const KEY = 'novenas.v1';
@@ -19,7 +28,9 @@ const NOVENA: Novena = {
   feast: { file: 'Sancti/12-08', date: '2026-12-08' },
   firstDay: '2026-11-29',
   prayers: ['salve-regina', 'ave'],
+  reminder: null,
 };
+const HALF_PAST_SEVEN = { hour: 19, minute: 30 };
 
 describe('dates', () => {
   test('pour le 8 décembre 2026 : du 29 novembre au 7 décembre, la veille', () => {
@@ -60,13 +71,66 @@ describe('dates', () => {
   });
 });
 
+describe('rappels d’une neuvaine', () => {
+  const withReminder: Novena = { ...NOVENA, firstDay: '2026-12-28', reminder: HALF_PAST_SEVEN };
+
+  test('sans heure, aucun rappel', () => {
+    expect(listNovenaReminders(NOVENA)).toEqual([]);
+  });
+
+  test('neuf rappels datés, d’une année à l’autre, chacun sous son identifiant', () => {
+    const reminders = listNovenaReminders(withReminder);
+    expect(reminders).toHaveLength(9);
+    expect(reminders[0]).toEqual({
+      id: 'novena:n1:2026-12-28',
+      target: { kind: 'novena', novena: 'n1' },
+      date: '2026-12-28',
+      time: HALF_PAST_SEVEN,
+    });
+    expect(reminders.at(-1)).toMatchObject({ id: 'novena:n1:2027-01-05', date: '2027-01-05' });
+  });
+
+  test('le plan ôte les jours passés : la neuvaine n’a pas à savoir l’heure', () => {
+    const { toPost } = planReminders({
+      now: { date: '2027-01-03', time: { hour: 19, minute: 30 } },
+      settings: DEFAULT_REMINDER_SETTINGS,
+      dated: listNovenaReminders(withReminder),
+      limit: MAX_POSTED_REMINDERS,
+    });
+    expect(toPost.map((reminder) => reminder.systemId)).toEqual([
+      'novena:n1:2027-01-04',
+      'novena:n1:2027-01-05',
+    ]);
+  });
+
+  test('trois neuvaines et tous les rappels de chaque jour tiennent dans la file', () => {
+    const reminders = Array.from(
+      { length: MAX_DAILY_REMINDERS },
+      (_, index): Reminder => ({
+        id: `reminder-${index}`,
+        target: { kind: 'rosary' },
+        time: { hour: index, minute: 0 },
+        isOn: true,
+      }),
+    );
+    const novenas = Array.from({ length: MAX_NOVENAS }, (_, index) => ({ ...withReminder, id: `n${index}` }));
+    const plan = planReminders({
+      now: { date: '2026-12-27', time: { hour: 12, minute: 0 } },
+      settings: { ...DEFAULT_REMINDER_SETTINGS, reminders },
+      dated: novenas.flatMap(listNovenaReminders),
+      limit: MAX_POSTED_REMINDERS,
+    });
+    expect([plan.toPost.length, plan.leftOut, plan.coveredUntil]).toEqual([51, [], null]);
+  });
+});
+
 describe('neuvaines gardées', () => {
   test('se relisent telles quelles, sans dire quel jour a été prié', () => {
     const { store, values } = createMemoryStore();
     saveNovenas(store, [NOVENA]);
     expect(takeCurrentNovenas(store, '2026-12-01')).toEqual([NOVENA]);
     expect(Object.keys(JSON.parse(values.get(KEY) ?? '[]')[0])).toEqual([
-      ...['id', 'feast', 'firstDay', 'prayers'],
+      ...['id', 'feast', 'firstDay', 'prayers', 'reminder'],
     ]);
   });
 
@@ -111,6 +175,17 @@ describe('neuvaines gardées', () => {
     expect(JSON.parse(values.get(KEY) ?? '')).toEqual([NOVENA]);
     expect([saveNovenas(store, [NOVENA]), saveNovenas(store, [])]).toEqual([true, true]);
     expect(values.has(KEY)).toBe(false);
+  });
+
+  test('une heure de rappel se garde ; absente ou fausse, la neuvaine reste, sans rappel', () => {
+    const kept = { ...NOVENA, reminder: HALF_PAST_SEVEN };
+    expect(readNovenas([kept]).kept).toEqual([kept]);
+    // Une neuvaine gardée avant ce champ.
+    const { reminder: _, ...older } = NOVENA;
+    expect(readNovenas([older]).kept).toEqual([NOVENA]);
+    for (const reminder of ['19:30', { hour: 24, minute: 0 }, { hour: 7 }]) {
+      expect(readNovenas([{ ...NOVENA, reminder }])).toEqual({ kept: [NOVENA], leftAside: 0 });
+    }
   });
 
   test('une prière que cette version n’a pas s’oublie, la neuvaine reste', () => {

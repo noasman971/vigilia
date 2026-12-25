@@ -36,6 +36,7 @@ it('une fête, « Commencer », les prières choisies, et la neuvaine vient en t
       feast: { file: 'Sancti/01-06', date: '2027-01-06' },
       firstDay: '2026-12-28',
       prayers: ['salve-regina'],
+      reminder: null,
     },
   ]);
   await press('Retour');

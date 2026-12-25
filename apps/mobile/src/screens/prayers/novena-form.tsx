@@ -148,7 +148,7 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
       </View>
       <Button
         label={NOVENA_TEXTS.begin}
-        onPress={() => failures.report(onBegin({ feast, firstDay, prayers }))}
+        onPress={() => failures.report(onBegin({ feast, firstDay, prayers, reminder: null }))}
       />
       <SaveFailure count={failures.count} />
       <BottomSheet

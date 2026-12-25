@@ -9,11 +9,12 @@ import {
   type StoredList,
 } from '../preferences/stored-json.ts';
 import { addDays } from '../liturgy/day-view.ts';
+import { parseWallTime } from '../reminders/wall-time.ts';
 import { findLastDay, findNovenaDay, MAX_NOVENAS, type Novena, type NovenaFeast } from './novena.ts';
 import { findPrayer, type PrayerId } from './prayer-catalogue.ts';
 
-/** Une liste JSON, telle quelle : la sauvegarde la relit par `readNovenas`. */
-const NOVENAS_KEY = 'novenas.v1';
+/** Clé des neuvaines dans la base des préférences : une liste JSON, que la sauvegarde relit par `readNovenas`. */
+export const NOVENAS_KEY = 'novenas.v1';
 
 /** Vrai pour un jour qui existe et dont la neuvaine tient dans les années que le moteur calcule. */
 function isUsableDay(value: unknown): value is string {
@@ -44,12 +45,13 @@ function readPrayers(stored: unknown): readonly PrayerId[] {
   return [...new Set(known)];
 }
 
+/** Une heure de rappel absente ou fausse se lit « sans rappel » ; la neuvaine reste. */
 function readNovena(stored: unknown): Novena | null {
   if (!isRecord(stored)) return null;
   const { id, firstDay } = stored;
   const feast = readFeast(stored.feast);
   if (!isStoredId(id) || !isUsableDay(firstDay) || feast === undefined) return null;
-  return { id, feast, firstDay, prayers: readPrayers(stored.prayers) };
+  return { id, feast, firstDay, prayers: readPrayers(stored.prayers), reminder: parseWallTime(stored.reminder) };
 }
 
 /** Neuvaines d'une liste de forme inconnue : une neuvaine abîmée ne fait pas perdre les autres. */
