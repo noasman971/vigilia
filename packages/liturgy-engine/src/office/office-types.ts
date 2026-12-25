@@ -513,9 +513,11 @@ export type HourPsalmPiece = {
 /**
  * Raison d'une omission. `rule` : [Rule] de l'office. `season` : temps liturgique. `office` : nature de
  * l'office (défunts, triduum, samedi de la Vierge). `class` : classe du jour. `replaced` : une autre partie en
- * tient lieu. `follows` : la partie est dite par l'heure ou la prière qui suit.
+ * tient lieu. `follows` : la partie est dite par l'heure ou la prière qui suit. `empty-text` : la base a ce texte, mais
+ * ses conditions n'en laissent rien ce jour-là, ou un titre n'a rien sous lui.
  */
-export type HourOmissionReason = 'rule' | 'season' | 'office' | 'class' | 'replaced' | 'follows';
+export type HourOmissionReason =
+  'rule' | 'season' | 'office' | 'class' | 'replaced' | 'follows' | 'empty-text';
 
 /** Partie ou appel qui ne se dit pas, et c'est voulu. Noté à sa place. */
 export type HourOmission = {
@@ -555,9 +557,10 @@ export type HourBlock = {
 export type HourPart = {
   readonly key: HourPartKey;
   /**
-   * Titre de la section du gabarit, tel que la base l'écrit (« Capitulum Hymnus Versus »), sur la première partie de
-   * cette section ; `null` pour les suivantes (l'hymne, après le capitule) et pour ce qui n'a pas de titre (prélude,
-   * heure écrite en entier).
+   * Titre de la section, tel que la base l'écrit (« Capitulum Hymnus Versus »), sur la première partie de cette section ;
+   * `null` pour les suivantes (l'hymne, après le capitule) et pour ce qui n'a pas de titre (prélude). Dans une heure
+   * écrite en entier, pas de gabarit : le titre est celui que le texte ouvre par « #… » (« Oratio »), et `null` avant le
+   * premier.
    */
   readonly title: string | null;
   /** Vide si la partie est omise, ou pas assemblée. */

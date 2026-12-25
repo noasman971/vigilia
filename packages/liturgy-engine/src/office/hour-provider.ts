@@ -11,25 +11,31 @@
  * Ce qu'un fournisseur respecte :
  *
  * 1. Il ne rend que des textes lus dans la base. Une section qui manque est une `HourAbsence`, jamais un texte.
- * 2. Une partie qui ne se dit pas a sa raison (`createOmittedPart`). `Omit` de la [Rule], capitule remplacé par un
- *    verset, heure écrite en entier : déjà faits par `composeHour`, qui n'appelle pas le fournisseur.
- * 3. Il ne rend ni le titre de la section (« #Hymnus »), ni les lignes fixes que le gabarit met après lui.
+ * 2. Une partie qui ne se dit pas a sa raison (`createOmittedPart`), jamais une liste vide : `parts: []` arrête le
+ *    calcul. Un texte que ses conditions vident ce jour-là se rend tel quel, vide : `composeHour` en fait une omission
+ *    `empty-text`. `Omit` de la [Rule], capitule remplacé par un verset, heure écrite en entier : déjà faits par
+ *    `composeHour`, qui n'appelle pas le fournisseur.
+ * 3. Il ne rend ni le titre de la section (« #Hymnus »), ni les lignes fixes que le gabarit met après lui. Une ligne de
+ *    titre arrête le calcul, même si la base l'a (« #Litaniæ », en tête de `Psalterium/Special/Preces [Litania]`).
  * 4. Les lignes vides comptent dans le script : « deux » entre deux antiennes, comme DO.
  * 5. Il note ses règles et ses décisions dans `context.reader.decisions.recorder`.
  * 6. Il ne garde aucun état : ce qu'une autre partie doit savoir se rend (`progress`).
+ * 7. Il fait ce que DO fait au texte **avant** de le mettre au script. Une hymne, par exemple (`specials/hymni.pl`
+ *    l. 54-56) : « v. » en tête, « * » ôté, « r. » au début de chaque strophe. Lire la fonction de DO avant de rendre
+ *    une section telle quelle.
  *
- * Exemple, à mettre dans `src/office/compline/providers.ts` :
+ * Exemple : les preces fériales de Laudes, que DO met au script telles quelles (`specials/preces.pl` l. 101-102). Il est
+ * confronté à DO par `test:oracle` (`office-hour-script.test.ts`). `areFerialPrecesSaid` (n. 260) est au lot L10.
  *
  * ```ts
- * const HYMNS = 'Psalterium/Special/Minor Special';
- *
- * const readHymn: HourSectionProvider = ({ texts }) => {
- *   const section = 'Hymnus Completorium';
- *   const hymn = createScriptItem(readFileText(texts, HYMNS, section), HYMNS, section);
- *   return { parts: [createPart('hymn', [hymn])] };
+ * const readPreces: HourSectionProvider = (context) => {
+ *   if (!areFerialPrecesSaid(context)) return { parts: [createOmittedPart('preces', 'season', ['260'])] };
+ *   const [file, section] = ['Psalterium/Special/Major Special', 'Preces feriales Laudes'];
+ *   const preces = createScriptItem(readFileText(context.texts, file, section), file, section);
+ *   return { parts: [createPart('preces', [preces])], progress: { hasPreces: true } };
  * };
  *
- * export const COMPLINE_PROVIDERS: HourProviders = { compline: { Hymnus: readHymn } };
+ * export const LAUDS_VESPERS_PROVIDERS: HourProviders = { lauds: { 'Preces Feriales': readPreces } };
  * ```
  *
  * Un titre à plusieurs parties (« Capitulum Responsorium Versus ») en rend plusieurs, dans l'ordre : `chapter`,
@@ -132,7 +138,7 @@ export type HourScriptPart = {
 
 /** Ce qu'un fournisseur rend. */
 export type HourSectionContent = {
-  /** Parties, dans l'ordre où elles se disent. Vide : rien à dire sous ce titre. */
+  /** Parties, dans l'ordre où elles se disent. Jamais vide : une partie qui ne se dit pas est une omission. */
   readonly parts: readonly HourScriptPart[];
   /** Ce que la suite de l'heure doit savoir ; absent : rien ne change. */
   readonly progress?: Partial<HourProgress>;

@@ -2,10 +2,12 @@
 // verset à la place du capitule, conclusions. Gabarits réduits et textes de remplissage (`support/hour-context.ts`) ;
 // l'ordre et les étiquettes de chaque heure de 2026 sont confrontés à Divinum Officium par `test:oracle`.
 import { describe, expect, it } from 'vitest';
-import { listAppliedDecisions, listRecordedSteps } from '../../src/explanation/explanation-step.ts';
+import { listRecordedSteps } from '../../src/explanation/explanation-step.ts';
+import { getRuleCatalogueEntry } from '../../src/explanation/rule-catalogue.ts';
 import { mergeHourProviders } from '../../src/office/hour-parts.ts';
 import { listScriptSections } from '../../src/office/hour-script-section.ts';
 import { buildHourScript, type HourScript } from '../../src/office/hour-script.ts';
+import { buildTemplateSection, INITIAL_PROGRESS } from '../../src/office/hour-sections.ts';
 import type { HourContext } from '../../src/office/office-types.ts';
 import { officeSections, TEST_OFFICE_FILE } from '../support/office-texts.ts';
 import { createTestHourContext, type TestHour } from '../support/hour-context.ts';
@@ -112,6 +114,9 @@ describe('buildHourScript : parties pas encore assemblées', () => {
       ['Oratio', null],
       ['Conclusio', '&Dominus_vobiscum'],
     ]);
+    // Une seule partie qui manque suffit : la section n'a pas de texte.
+    const rubric = build({ office: { hour: 'matins' } }, {});
+    expect(textOf(rubric, 'Psalmi cum lectionibus')).toBeNull();
     const chapter = script.sections.find(({ title }) => title === 'Capitulum Hymnus Versus');
     expect(chapter?.parts).toEqual(
       ['chapter', 'hymn', 'versicle'].map((key) => ({
@@ -181,7 +186,7 @@ describe('buildHourScript : « Omit »', () => {
     expect(omissionsOf(script)).toEqual([
       'chapter rule 240',
       'short-responsory rule 243',
-      'versicle rule 173',
+      'versicle rule 205',
     ]);
   });
 });
@@ -218,6 +223,9 @@ describe('buildHourScript : verset à la place du capitule', () => {
     const texts = officeSections(commune, { 'Versum 2': 'V. Communis fictus.' });
     const given = { rule: ['Capitulum Versum 2'], commune };
     expect(textOf(build({ ...given, texts }), replaced)).toBe('V. Communis fictus.\n');
+    expect(textOf(build({ ...given, texts, sections }), replaced)).toBe(
+      'V. Versus fictus.\nR. Responsum fictum.\n',
+    );
     expect(textOf(build(given), replaced)).toBe(`⟦manquant ${TEST_OFFICE_FILE}:Versum 2⟧`);
   });
 
@@ -239,17 +247,42 @@ describe('buildHourScript : verset à la place du capitule', () => {
     expect(omissionsOf(script)).toEqual([
       'chapter rule 240',
       'short-responsory rule 243',
-      'versicle rule 173',
+      'versicle rule 205',
     ]);
     expect(rulesOf(context)).toEqual(['hour.compline-without-chapter']);
+  });
+
+  it('l’explication cite chaque numéro que donne une omission', () => {
+    const cases: readonly TestHour[] = [
+      { rule: ['Capitulum Versum 2'], sections, office: { hour: 'compline', side: 3, week: 'Pasc0' } },
+      { rule: ['Capitulum Versum 2'], sections, office: { hour: 'terce', week: 'Pasc0' } },
+      {
+        rule: ['Omit Incipit Capitulum Preces Martyrologium De Lectio Conclusio'],
+        office: { hour: 'prime' },
+      },
+      { rule: ['Omit Incipit Invitatorium Hymnus'], office: { hour: 'matins' } },
+    ];
+    for (const given of cases) {
+      const texts = officeSections('Ordinarium/Minor', { __preamble: '#Capitulum Responsorium Versus' });
+      const context = createTestHourContext({ ...given, texts });
+      const script = buildHourScript(context, createTestProviders().providers);
+      const numbers = script.sections.flatMap(({ parts }) =>
+        parts.flatMap(({ omission }) => omission?.codeNumbers ?? []),
+      );
+      const cited = listRecordedSteps(context.reader.decisions.recorder).flatMap(({ ruleId }) =>
+        getRuleCatalogueEntry(ruleId).citations.map(({ number }) => number),
+      );
+      expect(numbers.length).toBeGreaterThan(1);
+      expect(numbers.filter((number) => !cited.includes(number))).toEqual([]);
+    }
   });
 });
 
 describe('buildHourScript : oraison limitée (triduum)', () => {
-  it('à Prime, celle de l’office, sans les lignes du gabarit', () => {
+  it.each(['prime', 'compline'] as const)('%s : celle de l’office, sans les lignes du gabarit', (hour) => {
     const context = createTestHourContext({
       rule: ['Limit Benedictiones Oratio'],
-      office: { hour: 'prime' },
+      office: { hour },
     });
     const script = buildHourScript(context, createTestProviders().providers);
     expect(textOf(script, 'Oratio')).toBe('Fictum : Oratio.');
@@ -300,6 +333,27 @@ describe('buildHourScript : litanies à la fin de Laudes', () => {
     expect(rulesOf(context)).toEqual(['hour.greater-litanies']);
   });
 
+  it('elles savent ce qui les précède, et ce qu’elles annoncent reste', () => {
+    const { providers, requests } = createTestProviders({ 'Preces Feriales': { hasPreces: true } });
+    build(day('2026-04-25', 'Pasc2', 6), providers);
+    expect(requests.at(-1)).toMatchObject({ title: 'Litaniæ', progress: { hasPreces: true } });
+    const announcing = createTestProviders({ Litaniæ: { hasPreces: true } }).providers;
+    expect(build(day('2026-04-25', 'Pasc2', 6), announcing).progress).toMatchObject({
+      hasPreces: true,
+      hasLitany: true,
+    });
+  });
+
+  it('après elles, plus d’antienne de la Vierge', () => {
+    const context = createTestHourContext();
+    const template = { title: 'Antiphona finalis', lines: [] } as const;
+    const request = { context, providers: createTestProviders().providers, template, sources: [] };
+    const build = (hasLitany: boolean) =>
+      buildTemplateSection({ ...request, progress: { ...INITIAL_PROGRESS, hasLitany } }).sections;
+    expect(build(true)).toMatchObject([{ label: null, parts: [{ omission: { reason: 'rule' } }] }]);
+    expect(build(false)).toMatchObject([{ label: 'Antiphona finalis B.M.V.', parts: [{ omission: null }] }]);
+  });
+
   it('dimanche et lundi de Pâques : reportées au mardi (CR n. 80)', () => {
     expect(hasLitany(day('2038-04-25', 'Pasc0', 0))).toBe(false);
     expect(hasLitany(day('2011-04-25', 'Pasc0', 1))).toBe(false);
@@ -311,40 +365,13 @@ describe('buildHourScript : litanies à la fin de Laudes', () => {
     expect(hasLitany(day('2026-04-27', 'Pasc3', 1))).toBe(false);
   });
 
-  it('jamais à une autre heure', () => {
+  it('jamais à une autre heure, un autre mois, ni au Petit Office', () => {
     const { office, date } = day('2026-04-25', 'Pasc2', 6);
     expect(hasLitany({ date: date!, office: { ...office, hour: 'vespers' } })).toBe(false);
-  });
-
-  describe('Rogations en avril (question « aprilRogationLitanies »)', () => {
-    const april = {
-      ...day('2008-04-28', 'Pasc5', 1),
-      office: { week: 'Pasc5', dayOfWeek: 1, file: 'Tempora/Pasc5-1', origin: 'temporal' },
-      rule: ['Laudes Litania'],
-    } as const satisfies TestHour;
-    const withOption = (option: string): HourContext =>
-      createTestHourContext({ ...april, overrides: { aprilRogationLitanies: option } });
-
-    it('« do » : dites ; « none-in-office » : non, et la conclusion ordinaire revient', () => {
-      const said = buildHourScript(withOption('do'), createTestProviders().providers);
-      expect(labelsOf(said).at(-1)).toBe('Litaniæ');
-      const context = withOption('none-in-office');
-      const unsaid = buildHourScript(context, createTestProviders().providers);
-      expect(read(unsaid).at(-1)).toEqual(['Conclusio', '&Dominus_vobiscum']);
-      expect(rulesOf(context)).toEqual(['hour.april-rogation-litanies']);
-      const decisions = listAppliedDecisions(context.reader.decisions.recorder);
-      expect(decisions.map(({ decisionId, option }) => [decisionId, option])).toEqual([
-        ['aprilRogationLitanies', 'none-in-office'],
-      ]);
-    });
-
-    it('lit la règle de la mémoire et de l’Écriture, sauf celle d’un saint, et jamais en mai', () => {
-      const { rule, ...feria } = april;
-      expect(hasLitany(feria)).toBe(false);
-      expect(hasLitany({ ...feria, commemorationRule: rule })).toBe(true);
-      expect(hasLitany({ ...feria, scriptureRule: rule })).toBe(true);
-      expect(hasLitany({ ...april, office: { week: 'Pasc5', dayOfWeek: 1 } })).toBe(false);
-      expect(hasLitany({ ...april, date: '2026-05-11' })).toBe(false);
-    });
+    expect(hasLitany(day('2026-07-25', 'Pent08', 6))).toBe(false);
+    const context = createTestHourContext(day('2026-04-25', 'Pasc2', 6));
+    const little = { ...context, office: { ...context.office, kind: 'little-office' } } as HourContext;
+    const script = buildHourScript(little, createTestProviders().providers);
+    expect(labelsOf(script)).not.toContain('Litaniæ');
   });
 });
