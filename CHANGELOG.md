@@ -111,7 +111,15 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - `computeHour` : d'une date et d'une heure à l'heure composée, sans autre donnée que la base et les réglages.
 - `npm run liturgie:heures` : compare chaque heure composée en entier à l'oracle des heures, étiquettes, lignes et texte affiché.
   Le moteur choisit l'office ; `--office oracle` le prend dans l'oracle.
-- `liturgie:comparer -- --hours` : 75 clés actives, office de chaque heure, Complies, et parties déjà écrites de Prime à None.
+- Laudes et Vêpres : antiennes, psaumes, capitule, hymne, verset, cantique et preces, égaux à Divinum Officium chaque jour de
+  2020 à 2050. L'oraison et les mémoires manquent encore. L'explication de Laudes et de Vêpres dit si le cinquième psaume vient
+  du commun, et si l'office ne remplace qu'une partie des psaumes.
+- Prime : capitule, répons bref, leçon brève, martyrologe et lune, égaux à Divinum Officium sur les mêmes années. Manque
+  l'oraison du triduum.
+- Les parenthèses d'un texte de l'office se disent : « quam audístis (inquit) per os meum », à Sexte de l'Ascension, sortait
+  comme une rubrique.
+- `liturgie:comparer -- --hours` : 93 clés actives, office de chaque heure, Complies, et parties déjà écrites de Laudes à
+  Vêpres.
 
 ## [phase-2] — 2026-12-23
 
