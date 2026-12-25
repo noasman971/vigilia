@@ -1,0 +1,19 @@
+{
+  "name": "@vigilia/chant-engraver",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Convertit une partition GABC en SVG, à la construction.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli.ts",
+    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning"
+  },
+  "dependencies": {
+    "exsurge-ts": "2.8.7"
+  }
+}

@@ -130,6 +130,17 @@ Les paquets internes `@vigilia/*` sont sous MPL-2.0.
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `zod` | `^4.6.7` | 4.6.7 | MIT |
 
+### `@vigilia/chant-engraver`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `exsurge-ts` | `2.8.7` | 2.8.7 | MIT AND OFL-1.1 |
+
+- Sert à la construction seulement. Avis : « Copyright (c) 2016 Fr. Matthew Spencer, OSJ » (MIT).
+- Les SVG produits contiennent ses tracés de notes : citer cet avis dans les crédits de l'app et du site dès
+  qu'une partition est livrée.
+- La partie OFL-1.1 (neumes anciens, `nabc-*`) n'est pas utilisée.
+
 ### `@vigilia/liturgy-engine`
 
 Import de types seulement (`import type`, ADR 0008, section 3.7).
