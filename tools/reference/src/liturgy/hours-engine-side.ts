@@ -35,7 +35,7 @@ import { displayHour } from './hours-display.ts';
 import { HOUR_IDS, normalizeHourText, type HourId } from './hours-keys.ts';
 import type { OfficeBase } from './hours-oracle-office.ts';
 import { readHourScriptValue, readVersicleInPlaceOfChapter } from './hours-script.ts';
-import { MINOR_HOUR_PARTS, readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
+import { readMinorHourContent, type MinorHourPart } from './minor-hours-reading.ts';
 import { normalizeFileName } from './normalize-liturgy.ts';
 import type { AppliedDecisionTrace, VigiliaSettings } from './vigilia-side.ts';
 
@@ -84,6 +84,7 @@ const readWholeHour: TextReader = (open) => {
 };
 
 const LITTLE_HOUR_PARTS = ['hymn', 'psalmody', 'chapter', 'shortResponsory'] as const;
+const COMPLINE_PARTS = [...LITTLE_HOUR_PARTS, 'canticle', 'shortLesson', 'finalAntiphon'] as const;
 
 /** Lectures des textes, heure par heure. Une heure absente n'a encore aucun texte à comparer. */
 const TEXT_READERS: Readonly<Partial<Record<HourId, readonly TextReader[]>>> = {
@@ -91,7 +92,7 @@ const TEXT_READERS: Readonly<Partial<Record<HourId, readonly TextReader[]>>> = {
   terce: [readMinorHour('terce', LITTLE_HOUR_PARTS), readReplacedChapter],
   sext: [readMinorHour('sext', LITTLE_HOUR_PARTS), readReplacedChapter],
   none: [readMinorHour('none', LITTLE_HOUR_PARTS), readReplacedChapter],
-  compline: [readMinorHour('compline', MINOR_HOUR_PARTS), readWholeHour],
+  compline: [readMinorHour('compline', COMPLINE_PARTS), readWholeHour],
 };
 
 /** Heures dont un texte au moins se compare. */

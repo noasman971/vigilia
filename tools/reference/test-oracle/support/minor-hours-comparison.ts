@@ -1,4 +1,4 @@
-// Petites heures et Complies du moteur face à l'oracle des heures (lot L9).
+// Petites heures et Complies du moteur face à l'oracle des heures (lots L9 et L14).
 //
 // L'office de l'heure n'est pas calculé ici (lots L6 et L7) : il est pris dans l'état de l'oracle
 // (`hours-oracle-office.ts`).
@@ -7,13 +7,9 @@ import { normalizeHourText } from '../../src/liturgy/hours-keys.ts';
 import { removeBlankLines } from '../../src/liturgy/normalize-liturgy.ts';
 import type { OracleHour, OracleHourName } from '../../src/liturgy/hours-line.ts';
 import { createOracleHourContext, type OfficeBase } from '../../src/liturgy/hours-oracle-office.ts';
-import {
-  MINOR_HOUR_PARTS,
-  readMinorHourContent,
-  type MinorHourPart,
-} from '../../src/liturgy/minor-hours-reading.ts';
+import { readMinorHourContent, type MinorHourPart } from '../../src/liturgy/minor-hours-reading.ts';
 
-/** Heures de ce lot, sous leur nom dans DO. */
+/** Heures comparées ici, sous leur nom dans DO. */
 const HOURS: Readonly<Partial<Record<OracleHourName, PsalterHour>>> = {
   Prima: 'prime',
   Tertia: 'terce',
@@ -24,7 +20,9 @@ const HOURS: Readonly<Partial<Record<OracleHourName, PsalterHour>>> = {
 
 /**
  * Résultat d'une clé, comme `liturgie:comparer` les compte. `empty` : aucun des deux côtés n'a de texte ; ce n'est pas
- * une égalité prouvée. `blank-lines` : au temps pascal, DO a une ligne vide après « R. Allelúja, allelúja. ».
+ * une égalité prouvée. `blank-lines` : égal, à des lignes vides que DO a en plus. Au répons bref du temps pascal, après
+ * « R. Allelúja, allelúja. » ; à Prime, après une section de sa base, qui finit par une ligne vide : au capitule, à la
+ * leçon brève, et au répons dont le verset change.
  */
 export type MinorHourStatus = 'empty' | 'identical' | 'blank-lines' | 'different';
 
@@ -45,11 +43,24 @@ export function findStatus(reference: string | null, engine: string | null): Min
   return removeBlankLines(reference) === removeBlankLines(engine) ? 'blank-lines' : 'different';
 }
 
-/** Clés que l'oracle peut rendre à cette heure. */
-const listParts = (hour: PsalterHour): readonly MinorHourPart[] => {
-  if (hour === 'prime') return ['hymn', 'psalmody'];
-  return hour === 'compline' ? MINOR_HOUR_PARTS : ['hymn', 'psalmody', 'chapter', 'shortResponsory'];
+/** Clés que l'oracle peut rendre à chaque petite heure. */
+const COMMON_PARTS = [
+  'hymn',
+  'psalmody',
+  'chapter',
+  'shortResponsory',
+] as const satisfies readonly MinorHourPart[];
+
+/** Celles que Prime ou Complies y ajoutent. */
+const OWN_PARTS: Readonly<Partial<Record<PsalterHour, readonly MinorHourPart[]>>> = {
+  prime: ['martyrology', 'shortLesson'],
+  compline: ['canticle', 'shortLesson', 'finalAntiphon'],
 };
+
+const listParts = (hour: PsalterHour): readonly MinorHourPart[] => [
+  ...COMMON_PARTS,
+  ...(OWN_PARTS[hour] ?? []),
+];
 
 /**
  * Compare chaque partie d'une heure. Vide pour une heure d'un autre lot.

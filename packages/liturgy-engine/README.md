@@ -156,6 +156,10 @@ capitule, hymne et verset (`major-hour-texts.ts`), *Benedíctus* et *Magníficat
 `fridayBeforePentecostMagnificat`), preces (`readFerialPreces`). Contexte : `MajorHourContext`, une part de
 `HourContext`.
 
+Porté pour l'office (phase 5, lot L14 ; règles dans `docs/office.md`, section 9) : ce que **Prime** a en propre
+(`src/office/prime/`, contexte `PrimeContext`) : capitule, répons bref et son verset, leçon brève (`prime-texts.ts`),
+martyrologe du lendemain (`martyrology.ts`) et sa lune (`moon.ts`). Il ne lui manque que l'oraison du triduum (lot L11).
+
 Une heure **de bout en bout** : `computeHour(date, hour, { data, texts, settings, isPriest })`
 (`src/office/compute-hour.ts`) choisit l'office, ouvre ses textes et compose. Pour un office déjà calculé :
 `openHourContext(office, …)`, puis `composeHour` ; un contexte par composition. Complies sont entières ; les autres heures
