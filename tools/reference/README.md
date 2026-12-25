@@ -26,6 +26,7 @@ des heures » et « Comparaison des heures »).
 | `npm run liturgie:comparer -- --check` | Vigilia face à l'oracle, jour par jour, clé par clé (section « Comparaison liturgique »). Rapports dans `.cache/reference/liturgy`. |
 | `npm run liturgie:oracle -- --hours` | Oracle des heures de l'office, l'année courante par défaut (section « Oracle des heures »). Sorties dans `.cache/reference/liturgy/hours`. |
 | `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Aucune clé active au lot L2. |
+| `npm run liturgie:heures -- --hours-oracle <dossier>` | Heures que le moteur compose en entier, face à cet oracle (section « Heures entières »). Rapport `.cache/reference/liturgy/hours/whole-hours.json`. |
 | `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur (section « Mesure de performance »). Rapport `.cache/reference/liturgy/performance.json`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
 
@@ -495,9 +496,10 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 `commemoration-rule-citations.test.ts` (lot L3 : lignes de Perl citées pour « commemoratio » dans `docs/office.md`,
 11.4), `office-psalms.test.ts` (lot L5 : psaumes et prières du moteur, un mois entier et les jours à part),
 `office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes et heures écrites en entier, onze jours de 2026
-et huit Laudes de litanies ; l'office vient de l'oracle, par `support/hour-office.ts`) et `office-minor-hours.test.ts`
-(lot L9 : petites heures et Complies du moteur, lues par `minor-hours-reading.ts`, jours à part et 2 février 2042 et
-2048) ; ces trois derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
+et huit Laudes de litanies ; l'office vient de l'oracle, par `src/liturgy/hours-oracle-office.ts`),
+`office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues par `minor-hours-reading.ts`, jours à
+part et 2 février 2042 et 2048) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures
+entières ») ; ces quatre derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
 dont ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
@@ -960,6 +962,34 @@ CI ne lance pas cette commande : l'y ajouter demande un job ou une étape, avec 
 
 `--check` : code 0 ; 365 jours, 2 920 heures, 4,5 s ; contrôle croisé 365 sur 365 pour le gagnant, les autres
 champs et les mémoires ; aucune partie sans clé.
+
+## Heures entières (`liturgie:heures`)
+
+Une heure peut avoir chaque partie juste et rester fausse : une partie oubliée, déplacée, un appel non développé. Cette
+commande compose l'heure **entière** (`composeHour`) et la compare à Divinum Officium : étiquettes dans l'ordre, lignes de
+chaque section avant l'affichage, puis tout le texte affiché, mise en page ôtée des deux côtés (`hours-display.ts`).
+
+```
+npm run liturgie:heures -- [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]
+```
+
+- **Heures comparées** : `ASSEMBLED_HOURS` (`whole-hours.ts`), Complies seules au 25 décembre 2026. Un lot qui finit une
+  heure l'y ajoute.
+- **Office** : pris dans l'oracle (`hours-oracle-office.ts`). La commande juge la composition, pas le choix de l'office, que
+  jugent les clés de `liturgie:comparer -- --hours` (lots L6 et L7). Politique : `divinum-officium`.
+- **Sans preuve** : une section vide des deux côtés se compte à part ; une heure sans aucun texte est une différence ; une
+  partie que personne n'écrit est « pas assemblée », donc une différence ; un jour sans son heure aussi.
+- **Oracle** : exigé, jamais calculé ici (`liturgie:oracle -- --hours`) ; plage par défaut, celle de
+  `hours-expected-counts.json`. Le commit de la base et celui de l'oracle sont contrôlés.
+- **Codes** : 0 tout est égal ; 1 une différence ou une heure absente ; 2 comparaison impossible.
+- **Rapport** `whole-hours.json` : nombres, et 200 différences au plus **avec leurs textes** ; jamais versionné ni publié. La
+  console n'écrit que des nombres, des dates et des noms de sections.
+
+Mesure du 25 décembre 2026 (Windows, 2020-2050) : code 0, 11 323 Complies égales sur 11 323, dont 120 écrites en entier par
+l'office ; aucune partie pas assemblée. L'hymne est vide des deux côtés 186 jours (octave de Pâques). Aux lignes vides
+près : leçon brève (11 203), répons bref (1 519, temps pascal), heures écrites en entier (120). Hors de la CI, comme
+l'oracle des heures. Échantillon de 34 jours : `npm run test:oracle` (`office-whole-hours.test.ts`). Sans la base ni Perl :
+`test/liturgy/whole-hours.test.ts`.
 
 ## Mesure de performance (`liturgie:mesurer`)
 

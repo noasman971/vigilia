@@ -212,8 +212,9 @@ test confronte chaque soir de 2020-2050 au tableau CONC par classes : 11 320 sur
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. Aucune heure n'est
-composée, aucune clé `hours.*` n'est active. Lots ouverts maintenant : L6 et L8.
+**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L8 et L9 réunis sur
+`feature/phase-5-heures` : Complies se composent en entier, égales à DO de 2020 à 2050 pour l'office que donne l'oracle.
+Aucune clé `hours.*` n'y est active : elles attendent le choix de l'office (L6, L7).
 
 ### 5.2 Contrat de chaque lot
 
@@ -278,8 +279,10 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   première heure entière, à 0 écart non classé sur 2020-2050 ; 2 février, Vêpres et Complies. Fait : une fonction par
   partie (`selectMinorHourPsalmody`, `readMinorHourHymn`, `readMinorHourChapter`, `readMinorHourResponsory`,
   `readCompline…`, `selectComplineCanticle`, `readMarianAntiphon`), contexte `MinorHourContext`, une part de
-  `HourContext`. Prouvé partie par partie, et Complies entières avec l'assembleur de L8, l'office pris dans l'oracle ;
-  reste à le refaire avec l'office que calcule L6.
+  `HourContext`. Prouvé partie par partie ; et Complies entières avec l'assembleur de L8, 11 323 jours sur 11 323, l'office
+  pris dans l'oracle (`npm run liturgie:heures`). Reste à le refaire avec l'office que calculent L6 et L7 : clés
+  `hours.compline.script` et `hours.compline.text`. Un lot qui finit une heure l'ajoute à `ASSEMBLED_HOURS`
+  (`tools/reference/src/liturgy/whole-hours.ts`), et la même commande la compare.
 - **L10.** Antiennes, psaumes, capitule, hymne, verset, cantique, preces. Lit `rules.office` et `rules.commune` (« ex »
   ou « vide »), et `chapterReplacement` avant `omitsSection(…, 'Capitulum', …)` (`sp` l. 58-94). Preuve : `psalmody`,
   `chapter`, `hymn`, `versicle`, `canticle`, `preces` de Laudes et de Vêpres ; 2 et 10 octobre, 16 et 21 décembre

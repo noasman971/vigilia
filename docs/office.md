@@ -5,9 +5,10 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L5) : règles relevées, gabarits lus. Codés : lecture de la [Rule] (section 11,
-lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5). **Aucune heure
-n'est encore composée.** Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
+État au 25 décembre 2026 (lots L0 à L5, L8 et L9) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+(section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5),
+assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9). **Complies se composent en entier**, pour un
+office donné ; le choix de l'office vient avec les lots L6 et L7. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige s'il y a lieu, et note ce
 qu'il a vérifié.
 
 ## 1. Sources et preuves
@@ -541,9 +542,13 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
   psaumes de Prime, leçon, cantique et antienne de la Vierge à Complies, égaux à DO sur 2026 (1 825 heures) et de
   janvier 2020 à mars 2032 (22 370 heures) : 0 écart, office de l'heure pris dans l'oracle. `npm run test:oracle` le
   refait sur les jours à part (`office-minor-hours.test.ts`).
-- Complies entières, assemblées par `composeHour` (lot L8) : lignes et texte affiché égaux à DO chaque jour de 2026 et sur
-  157 mois de 2020 à février 2033 (4 777 jours), mesuré le 25 décembre 2026 dans une copie jetable des deux pistes
-  réunies ; à refaire après la fusion, avec l'office calculé par le moteur (lot L6).
+- Complies entières, composées par `composeHour` (lot L8) : étiquettes, lignes et texte affiché égaux à DO chaque jour de
+  2020 à 2050, **11 323 heures sur 11 323**, dont 120 que l'office écrit en entier (triduum, 2 novembre). Mesuré le
+  25 décembre 2026 après la réunion des lots L8 et L9, sous la politique de fidélité, l'office pris dans l'oracle : à
+  refaire avec l'office calculé par le moteur (lots L6 et L7). Commande : `npm run liturgie:heures`
+  (`tools/reference/README.md`, « Heures entières »). Seule section vide des deux côtés, donc sans preuve : l'hymne omise de
+  l'octave de Pâques (186 jours ; du dimanche au vendredi). Égales aux lignes vides près : la leçon brève, toujours ; le
+  répons bref, au temps pascal ; les heures écrites en entier.
 
 ### 6.4 Omissions
 
