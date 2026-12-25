@@ -1,5 +1,5 @@
-// Textes propres à Complies, d'après horas/specials.pl (l. 233-245) et horas/horas.pl (`canticum` l. 515-577) de
-// Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
+// Textes propres à Complies, d'après horas/specials.pl (l. 196-206, 249-252) et horas/horas.pl (`canticum` l. 515-577)
+// de Divinum Officium (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la licence :
 // THIRD_PARTY_LICENSES.md.
 /**
  * Leçon brève, capitule, répons bref et cantique de Complies (lot L9 ; `docs/office.md`, section 9). Les psaumes et
@@ -58,18 +58,21 @@ export function readComplineResponsory(context: MinorHourContext): ResponsoryAnd
   });
 }
 
-/** Antiennes du cantique, avant l'« Allelúja » du temps pascal. */
-type CanticleAntiphons = { readonly before: OfficeText; readonly after: OfficeText };
+/** Antiennes du cantique, avant l'« Allelúja » du temps pascal ; `after` nul : celle d'avant se redit. */
+type CanticleAntiphons = { readonly before: OfficeText; readonly after: OfficeText | null };
 
-/** Première ligne avant le cantique, seconde après ; une seule ligne sert aux deux. */
+/** Première ligne avant le cantique, seconde après, s'il y en a une (`$ant2`, `ho` l. 536 et 576). */
 function splitAntiphons({ text, sources }: OfficeText): CanticleAntiphons {
   const lines = text.trimEnd().split('\n');
   const takeLine = (index: number): OfficeText => ({
     text: lines[index]!,
     sources: sources.map((source) => ({ ...source, lines: [index + 1, index + 1] })),
   });
-  return { before: takeLine(0), after: takeLine(lines.length > 1 ? 1 : 0) };
+  return { before: takeLine(0), after: lines[1] ? takeLine(1) : null };
 }
+
+const describeAntiphons = ({ before, after }: CanticleAntiphons): string =>
+  after === null ? before.text : `${before.text} / ${after.text}`;
 
 /**
  * Antiennes que l'office écrit pour Complies (`[Ant 43]`, de Pâques au vendredi de son octave). Le Code omet les
@@ -82,8 +85,7 @@ function decideOwnAntiphons(context: MinorHourContext, own: OfficeText): Canticl
     'easterOctaveNuncDimittis',
     { do: () => written, 'no-antiphon': () => null },
     decisions,
-    (antiphons) =>
-      antiphons === null ? 'aucune antienne' : `${antiphons.before.text} / ${antiphons.after.text}`,
+    (antiphons) => (antiphons === null ? 'aucune antienne' : describeAntiphons(antiphons)),
   );
   const decision = findLastAppliedDecision(decisions.recorder, 'easterOctaveNuncDimittis');
   const rule =
@@ -108,7 +110,7 @@ function selectCanticleAntiphons(
   // DO n'ajoute pas d'« Allelúja » à celle d'après, « Hæc dies » (`ho` l. 576).
   return {
     antiphon: sayAntiphon(context, antiphons.before),
-    closingAntiphon: { kind: 'said', ...antiphons.after },
+    closingAntiphon: antiphons.after === null ? null : { kind: 'said', ...antiphons.after },
   };
 }
 

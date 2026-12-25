@@ -1,6 +1,7 @@
 // Antienne des petites heures et de Complies (docs/office.md, 4.1) : chaque source, dans l'ordre, sans base.
 import { describe, expect, test } from 'vitest';
 import { parseCivilDate } from '../../../src/dates/civil-date.ts';
+import { listRecordedSteps } from '../../../src/explanation/explanation-step.ts';
 import { selectMinorHourAntiphon } from '../../../src/office/minor-hours/minor-hour-antiphon.ts';
 import type { PsalterHour } from '../../../src/office/minor-hours/minor-hour-context.ts';
 import { createTestMinorHour, listRules, type TestMinorHour } from '../../support/minor-hours.ts';
@@ -101,6 +102,15 @@ describe('antiennes de Laudes (n. 167)', () => {
     });
     expect(listRules(context)).toEqual(['minorhour.lauds-antiphon']);
   });
+
+  test('l’explication nomme l’antienne par son rang, depuis 1 (n. 167e-f)', () => {
+    const numbers = (['prime', 'terce', 'sext', 'none'] as const).map((hour) => {
+      const context = createTestMinorHour({ hour, rank: 6, rule, headers });
+      selectMinorHourAntiphon(context, hour);
+      return listRecordedSteps(context.texts.reader.decisions.recorder).map(({ parameters }) => parameters);
+    });
+    expect(numbers).toEqual([[{ number: 1 }], [{ number: 2 }], [{ number: 3 }], [{ number: 5 }]]);
+  });
 });
 
 describe('antienne que l’office écrit pour l’heure', () => {
@@ -164,6 +174,35 @@ describe('antienne du temps', () => {
 
   test('section du temps absente : une absence, pas l’antienne du psautier', () => {
     expect(readAntiphon('terce', { day: { week: 'Adv1', file: 'Tempora/Adv1-2' } })).toBe('<absence>');
+  });
+});
+
+describe('règle notée, selon la source', () => {
+  const listAntiphonRules = (hour: PsalterHour, input: TestMinorHour) => {
+    const context = createTestMinorHour({ ...input, hour });
+    selectMinorHourAntiphon(context, hour);
+    return listRules(context);
+  };
+  const lent = { file: 'Tempora/Quad1-2', week: 'Quad1' };
+
+  test('férie ordinaire, et office d’un saint : le psautier', () => {
+    const feria = { file: 'Tempora/Pent07-2', week: 'Pent07' };
+    expect(listAntiphonRules('terce', { day: feria })).toEqual(['minorhour.psalter-antiphon']);
+    expect(listAntiphonRules('compline', {})).toEqual(['minorhour.psalter-antiphon']);
+  });
+
+  test('férie de Carême : le temps, sauf à Complies', () => {
+    expect(listAntiphonRules('sext', { day: lent })).toEqual(['minorhour.season-antiphon']);
+    expect(listAntiphonRules('compline', { day: lent })).toEqual(['minorhour.psalter-antiphon']);
+  });
+
+  test('temps pascal : son antienne, Complies comprises, puis son « Allelúja »', () => {
+    for (const hour of HOURS) {
+      expect(listAntiphonRules(hour, { day: { week: 'Pasc3' } }), hour).toEqual([
+        'minorhour.paschal-antiphon',
+        'psalmody.paschal-antiphon-alleluia',
+      ]);
+    }
   });
 });
 

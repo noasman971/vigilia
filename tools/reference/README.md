@@ -495,14 +495,16 @@ heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates lim
 `hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent),
 `commemoration-rule-citations.test.ts` (lot L3 : lignes de Perl citées pour « commemoratio » dans `docs/office.md`,
 11.4), `office-psalms.test.ts` (lot L5 : psaumes et prières du moteur, un mois entier et les jours à part),
-`office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes et heures écrites en entier, onze jours de 2026
-et huit Laudes de litanies ; l'office vient de l'oracle, par `src/liturgy/hours-oracle-office.ts`),
-`office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues par `minor-hours-reading.ts`, jours à
-part et 2 février 2042 et 2048), `office-matins.test.ts` (lot L12 : Matines sans leurs leçons, lues par
-`matins-reading.ts` et jugées par `test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois
-sections ; jours à part de 2026 à 2028, 2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours :
-section « Heures entières ») ; ces cinq derniers exigent aussi la base publique. Les dates limites gardent les réponses de Divinum Officium,
-dont ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
+`office-hour-script.test.ts` (lot L8 : ordre, étiquettes, lignes fixes, heures écrites en entier et exemple du contrat des
+fournisseurs, onze jours de 2026 et huit Laudes de litanies ; l'office vient de l'oracle, par
+`src/liturgy/hours-oracle-office.ts`), `office-minor-hours.test.ts` (lot L9 : petites heures et Complies du moteur, lues
+dans sa table de fournisseurs par `minor-hours-reading.ts`, jours à part et 2 février 2042 et 2048),
+`office-matins.test.ts` (lot L12 : Matines sans leurs leçons, lues par `matins-reading.ts` et jugées par
+`test-oracle/support/matins-comparison.ts`, qui compare aussi le script des trois sections ; jours à part de 2026 à 2028,
+2008 et 2011) et `office-whole-hours.test.ts` (Complies entières, 34 jours : section « Heures entières ») ; ces cinq
+derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts` (lot L9 : lignes de Perl que citent leurs
+règles) n'exige que la copie. Les dates limites gardent les réponses de Divinum Officium, dont ses défauts probables
+(2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)
 
