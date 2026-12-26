@@ -18,7 +18,7 @@ import { useTodayView } from '../../liturgy/use-today-view';
 import { useSettings } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
 import type { RosaryRequest } from './rosary-request';
-import { describeMystery, describeRosaryStep } from './rosary-words';
+import { describeMystery, describeRosaryStep, nameMystery } from './rosary-words';
 
 const STEPS = listRosarySteps(ROSARY_FORM);
 
@@ -43,7 +43,7 @@ const getStep = (rank: number): RosaryStep => {
 /** Phrase du lecteur d'écran à une place. */
 export const speakRosaryPlace = ({ step, isMystery, series }: Omit<RosaryProgress, 'isFirst' | 'isLast'>) =>
   isMystery && step.kind === 'decade'
-    ? describeMystery(series, step.decade)
+    ? `${describeMystery(series, step.decade)} : ${nameMystery(series, step.decade)}`
     : describeRosaryStep(step, series).spoken;
 
 /** Où s'ouvre le chapelet : la place gardée si l'adresse ne demande pas autre chose, sinon le mystère demandé. */

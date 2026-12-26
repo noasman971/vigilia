@@ -9,7 +9,7 @@ import { AppText } from '../../ui/app-text';
 import { Fade } from '../../ui/fade';
 import { selectMysteryPicture, SERIES_INKS } from './mystery-pictures';
 import type { RosaryLayout } from './rosary-layout';
-import { nameMystery, SERIES_NAMES } from './rosary-words';
+import { describeMystery, nameMystery } from './rosary-words';
 
 /** Part de la gravure où elle commence à se fondre dans la page. */
 const FADE_START = 0.6;
@@ -37,10 +37,10 @@ export function MysteryView({ series, decade, layout }: MysteryViewProps) {
       )}
       <View style={[styles.words, isLandscape && styles.wordsBeside]}>
         <AppText type="part" style={styles.centered}>
-          {nameMystery(decade)}
+          {nameMystery(series, decade)}
         </AppText>
         <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.centered}>
-          {SERIES_NAMES[series]}
+          {describeMystery(series, decade)}
         </AppText>
       </View>
     </View>

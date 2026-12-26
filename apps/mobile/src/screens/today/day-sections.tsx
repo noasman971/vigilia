@@ -67,7 +67,7 @@ export function TodaySection({ today }: { readonly today: TodayContent }) {
           title={nameDayCard(day)}
           text={day.title}
           textLanguage="la"
-          onPress={() => router.navigate('/saints')}
+          onPress={() => router.navigate({ pathname: '/messe', params })}
         />
       </PicturePair>
     </>

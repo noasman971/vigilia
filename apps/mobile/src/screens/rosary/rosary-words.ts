@@ -1,7 +1,7 @@
 /**
  * Mots du chapelet : ce que la page montre et ce que le lecteur d'écran dit, à chaque pas. Pur.
  *
- * Les noms des mystères attendent une édition (ADR 0012, point 3) : d'ici là, l'app dit la série et le rang.
+ * Les noms des mystères sont ceux de la maquette acceptée le 26 décembre 2026 (ADR 0012, point 3).
  */
 import { getPrayer } from '../../devotions/prayer-catalogue.ts';
 import {
@@ -48,10 +48,34 @@ const MYSTERY_RANKS: Readonly<Record<Decade, string>> = {
 
 const lowerFirst = (words: string): string => words.charAt(0).toLowerCase() + words.slice(1);
 
-/** Nom d'un mystère, sans sa série : « Premier mystère ». */
-export const nameMystery = (decade: Decade): string => MYSTERY_RANKS[decade];
+const MYSTERY_NAMES: Readonly<Record<MysterySeries, Readonly<Record<Decade, string>>>> = {
+  joyful: {
+    1: 'L’Annonciation',
+    2: 'La Visitation',
+    3: 'La Nativité',
+    4: 'La Présentation au Temple',
+    5: 'Le Recouvrement de Jésus au Temple',
+  },
+  sorrowful: {
+    1: 'L’Agonie au jardin des Oliviers',
+    2: 'La Flagellation',
+    3: 'Le Couronnement d’épines',
+    4: 'Le Portement de la Croix',
+    5: 'Le Crucifiement et la mort de Jésus',
+  },
+  glorious: {
+    1: 'La Résurrection',
+    2: 'L’Ascension',
+    3: 'La Pentecôte',
+    4: 'L’Assomption de la Vierge Marie',
+    5: 'Le Couronnement de la Vierge Marie',
+  },
+};
 
-/** Le même avec sa série, pour qui n'a pas la page sous les yeux : « Premier mystère joyeux ». */
+/** Nom d'un mystère : « La Visitation ». */
+export const nameMystery = (series: MysterySeries, decade: Decade): string => MYSTERY_NAMES[series][decade];
+
+/** Son rang, avec sa série : « Deuxième mystère joyeux ». */
 export const describeMystery = (series: MysterySeries, decade: Decade): string =>
   `${MYSTERY_RANKS[decade]} ${lowerFirst(SERIES_LABELS[series])}`;
 

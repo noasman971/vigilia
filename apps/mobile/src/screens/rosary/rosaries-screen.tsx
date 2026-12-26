@@ -12,7 +12,7 @@ import { PicturePair, PictureTile } from '../../ui/picture-cards';
 import { Chips } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
 import { selectMysteryPicture, SERIES_INKS } from './mystery-pictures';
-import { nameMystery, SERIES_CHOICES, SERIES_NAMES } from './rosary-words';
+import { describeMystery, nameMystery, SERIES_CHOICES, SERIES_NAMES } from './rosary-words';
 import { useSeriesOfDay } from './use-rosary';
 
 /** Écran « Chapelets » : celui d'aujourd'hui, puis chaque mystère du Rosaire. */
@@ -35,7 +35,8 @@ export function RosariesScreen() {
             key={decade}
             gravure={selectMysteryPicture(series, decade)}
             ground={ground}
-            title={nameMystery(decade)}
+            title={nameMystery(series, decade)}
+            text={describeMystery(series, decade)}
             isWide={decade === 1}
             onPress={() => router.navigate(`/chapelet?serie=${series}&mystere=${decade}`)}
           />
