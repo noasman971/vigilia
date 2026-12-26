@@ -15,7 +15,7 @@ import { PictureBand, PictureCard, PicturePair, PictureRow } from '../../ui/pict
 import { Touchable } from '../../ui/touchable';
 import { describeMassCount, MISSING_TITLE_TEXT } from '../calendar/day-words';
 import { DayLines } from './day-lines';
-import { isEvening, selectNightHour, writeHourAddress } from './day-moment';
+import { hasAngelusText, isEvening, selectNightHour, writeHourAddress } from './day-moment';
 import { chooseDayGravure, nameDayCard } from './day-picture';
 import { nameHour } from '../office/hours';
 import type { TodayContent } from './today-content';
@@ -99,7 +99,7 @@ function MorningRows({ date }: { readonly date: string }) {
         ground={azure}
         title="Prière du matin"
         text="Pour offrir sa journée"
-        onPress={() => router.navigate('/prieres')}
+        onPress={() => router.navigate('/priere/matin')}
       />
       <PictureRow
         gravure="choeur"
@@ -108,13 +108,23 @@ function MorningRows({ date }: { readonly date: string }) {
         text="La louange de l’aurore"
         onPress={() => router.navigate(writeHourAddress(date, 'lauds'))}
       />
-      <PictureRow
-        gravure="cloche"
-        ground={green}
-        title="Angélus"
-        text="Matin, midi et soir"
-        onPress={() => router.navigate('/angelus')}
-      />
+      {hasAngelusText(date) ? (
+        <PictureRow
+          gravure="cloche"
+          ground={green}
+          title="Regina cæli"
+          text="Matin, midi et soir"
+          onPress={() => router.navigate('/angelus')}
+        />
+      ) : (
+        <PictureRow
+          gravure="chapelet"
+          ground={green}
+          title="Chapelet"
+          text="Les mystères du jour"
+          onPress={() => router.navigate('/chapelet')}
+        />
+      )}
     </>
   );
 }
@@ -135,7 +145,7 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
         ground={azure}
         title="Prière du soir"
         text="Pour finir la journée avec Dieu"
-        onPress={() => router.navigate('/prieres')}
+        onPress={() => router.navigate('/priere/soir')}
       />
       <PictureRow
         gravure="choeur"

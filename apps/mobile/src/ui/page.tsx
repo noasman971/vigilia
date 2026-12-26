@@ -14,6 +14,9 @@ import { AppText } from './app-text';
 import { RoundButton } from './pills';
 import { Screen } from './screen';
 
+/** Voile à 82 %. */
+const VEIL_ALPHA = 'd1';
+
 /** Marge de côté des écrans, en dp. */
 export const PAGE_MARGIN = SPACE[4];
 
@@ -50,8 +53,20 @@ export function ScrollPage(props: ScrollPageProps) {
           {children}
         </ScrollView>
         {footer}
+        {isFullBleed && <StatusBarVeil height={top} />}
       </View>
     </Screen>
+  );
+}
+
+/** Voile du fond sous l'heure du téléphone : elle se lit sur une gravure comme sur le texte qui passe dessous. */
+function StatusBarVeil({ height }: { readonly height: number }) {
+  const { colors } = useAppTheme();
+  return (
+    <View
+      pointerEvents="none"
+      style={[styles.veil, { height, backgroundColor: colors.background + VEIL_ALPHA }]}
+    />
   );
 }
 
@@ -157,6 +172,7 @@ export function PageText({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  veil: { position: 'absolute', left: 0, right: 0, top: 0 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -6,9 +6,10 @@ import { AppText } from '../../ui/app-text';
 import { Icon, type IconName } from '../../ui/icon';
 import { PAGE_MARGIN } from '../../ui/page';
 import { Touchable } from '../../ui/touchable';
+import { hasAngelusText } from './day-moment';
 import { useHourLink } from './hour-link';
 
-/** Quatre tuiles : la messe, le chapelet, l'heure du moment, l'angélus. Deux par rangée si le texte est grand. */
+/** Quatre tuiles : la messe, le chapelet, l'heure du moment, les prières. Deux par rangée si le texte est grand. */
 export function QuickTiles({ date }: { readonly date: string }) {
   const router = useRouter();
   const { name, isNow, address } = useHourLink();
@@ -26,7 +27,11 @@ export function QuickTiles({ date }: { readonly date: string }) {
         spoken={isNow ? `${name}, maintenant` : name}
         onPress={() => router.navigate(address)}
       />
-      <Tile icon="bell" label="Angélus" onPress={() => router.navigate('/angelus')} />
+      {hasAngelusText(date) ? (
+        <Tile icon="bell" label="Regina cæli" onPress={() => router.navigate('/angelus')} />
+      ) : (
+        <Tile icon="heart" label="Prières" onPress={() => router.navigate('/prieres')} />
+      )}
     </View>
   );
 }

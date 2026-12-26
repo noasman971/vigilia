@@ -21,7 +21,7 @@ const RING_HEIGHT = { least: 170, phone: 317, tablet: 440, hiddenTextRatio: 1.45
 /** Part de la zone que le dessin prend au plus : le nom de la prière et ses premières lignes se voient sans défiler. */
 const RING_SHARE = { text: 0.52, hiddenText: 0.74 } as const;
 const LARGEST_COLUMN = 560;
-const PICTURE = { ratio: 390 / 260, heightShare: 0.62, landscapeShare: 0.45 } as const;
+const PICTURE = { ratio: 390 / 360, heightShare: 0.72, landscapeShare: 0.45 } as const;
 
 /** Largeur du dessin, pour sa hauteur. */
 export const measureRingWidth = (ringHeight: number): number =>

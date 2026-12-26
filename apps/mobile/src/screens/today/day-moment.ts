@@ -1,5 +1,6 @@
 /** Ce que l'accueil propose selon l'heure du téléphone. Pur. */
 import type { OfficeHour } from '@vigilia/liturgy-engine';
+import { chooseAngelus, findAngelusPrayer } from '../../devotions/angelus.ts';
 import { findDayMoment } from '../../gravures/choose-gravure.ts';
 import { formatHourAddress, nameHour } from '../office/hours.ts';
 
@@ -17,11 +18,20 @@ export const writeHourAddress = (date: string, hour: OfficeHour) =>
 export const selectNightHour = (phoneHour: number): OfficeHour =>
   isEvening(phoneHour) && phoneHour < 12 ? 'matins' : 'compline';
 
-/** Premier bouton de l'accueil : la prière du matin, l'angélus à midi, Complies le soir. */
-export function selectFirstPrayer(phoneHour: number, date: string) {
+/** Le texte à dire à l'heure de l'angélus est dans l'app : au temps pascal seulement, le Regina cæli. */
+export const hasAngelusText = (date: string): boolean => findAngelusPrayer(chooseAngelus(date)) !== null;
+
+/** L'heure de l'office du moment, telle que la rend `useHourLink`. */
+type HourLink = {
+  readonly name: string;
+  readonly address: ReturnType<typeof writeHourAddress>;
+};
+
+/** Premier bouton de l'accueil : la prière du matin, l'heure du moment à midi, Complies le soir. */
+export function selectFirstPrayer(phoneHour: number, date: string, now: HourLink) {
   const moment = findDayMoment(phoneHour);
-  if (moment === 'matin') return { label: 'Prière du matin', address: '/prieres' } as const;
-  if (moment === 'midi') return { label: 'L’angélus', address: '/angelus' } as const;
+  if (moment === 'matin') return { label: 'Prière du matin', address: '/priere/matin' } as const;
+  if (moment === 'midi') return { label: now.name, address: now.address } as const;
   const hour = selectNightHour(phoneHour);
   return { label: nameHour(hour), address: writeHourAddress(date, hour) } as const;
 }

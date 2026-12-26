@@ -35,11 +35,13 @@ const startsWith = (block: MassPageBlock, opening: RegExp): boolean =>
 const underTitle = (blocks: readonly MassPageBlock[]): number =>
   blocks.findIndex(({ isPartTitle }) => !isPartTitle);
 
+const ANNOUNCING_KINDS: ReadonlySet<string | undefined> = new Set(['rubric', 'nature']);
+
 /** Devant une prière, et devant ce qui l'annonce : une rubrique, le mot « propre ». */
 const beforePrayer = (opening: RegExp) => (blocks: readonly MassPageBlock[]) => {
-  const place = blocks.findIndex((block) => startsWith(block, opening));
-  const kind = blocks[place - 1]?.kind;
-  return kind === 'rubric' || kind === 'nature' ? place - 1 : place;
+  let place = blocks.findIndex((block) => startsWith(block, opening));
+  while (ANNOUNCING_KINDS.has(blocks[place - 1]?.kind)) place -= 1;
+  return place;
 };
 
 /** Sous la ligne qui nomme la communion des fidèles. */

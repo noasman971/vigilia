@@ -23,6 +23,7 @@ import { PillButton, RoundButton } from '../../ui/pills';
 import { resolveTitleSize } from '../../ui/title-size';
 import { toggleChurchTheme } from './church-theme';
 import { isEvening, selectFirstPrayer } from './day-moment';
+import { useHourLink } from './hour-link';
 import type { TodayContent } from './today-content';
 
 /** Le titre remonte sur le pied de la gravure, déjà à la couleur du jour. */
@@ -142,7 +143,7 @@ function DayTitle({ title, color }: { readonly title: string; readonly color: st
 /** La prière du moment, et la messe du jour. */
 function FirstButtons({ today: { day, celebration }, ground }: OnGroundProps) {
   const router = useRouter();
-  const { label, address } = selectFirstPrayer(usePhoneHour(), day.date);
+  const { label, address } = selectFirstPrayer(usePhoneHour(), day.date, useHourLink());
   const plain = {
     ground: 'transparent',
     ink: ground.onGround,

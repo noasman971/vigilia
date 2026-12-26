@@ -76,7 +76,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showEngravings: true,
   showLowMassPrayers: true,
   showExplanations: false,
-  lightCurrentPart: true,
+  lightCurrentPart: false,
   keepAwake: true,
   reduceMotion: false,
   hand: 'right',

@@ -147,7 +147,11 @@ export function PictureFigure({
   readonly ink: string;
   readonly ratio?: number;
 }) {
-  return <Engraving name={gravure} ink={ink} ratio={ratio} focus={focus} style={styles.figure} />;
+  return (
+    <View style={styles.figureFrame}>
+      <Engraving name={gravure} ink={ink} ratio={ratio} focus={focus} style={styles.figure} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -185,5 +189,7 @@ const styles = StyleSheet.create({
   },
   rowPicture: { width: 62, height: 62, borderRadius: RADIUS.medium },
   rowWords: { flex: 1, gap: 2 },
-  figure: { marginHorizontal: SPACE[4], marginBottom: SPACE[4], borderRadius: RADIUS.card },
+  // Les marges sont au cadre : sur la gravure, son rapport les compterait dans sa largeur.
+  figureFrame: { paddingHorizontal: SPACE[4], paddingBottom: SPACE[4] },
+  figure: { borderRadius: RADIUS.card },
 });
