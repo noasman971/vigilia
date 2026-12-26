@@ -11,11 +11,12 @@ import { useAppTheme } from '../theme/app-theme';
 import type { Ground } from '../theme/day-palette';
 import { SPACE } from '../theme/tokens';
 import { AppText } from './app-text';
+import { Fade } from './fade';
 import { RoundButton } from './pills';
 import { Screen } from './screen';
 
-/** Voile à 82 %. */
-const VEIL_ALPHA = 'd1';
+/** Le voile dépasse la barre d'état, et se fond dans la page : aucun bord ne se voit. */
+const VEIL = { heightRatio: 1.6, fullFrom: 0.6 } as const;
 
 /** Marge de côté des écrans, en dp. */
 export const PAGE_MARGIN = SPACE[4];
@@ -63,10 +64,9 @@ export function ScrollPage(props: ScrollPageProps) {
 function StatusBarVeil({ height }: { readonly height: number }) {
   const { colors } = useAppTheme();
   return (
-    <View
-      pointerEvents="none"
-      style={[styles.veil, { height, backgroundColor: colors.background + VEIL_ALPHA }]}
-    />
+    <View pointerEvents="none" style={[styles.veil, { height: height * VEIL.heightRatio }]}>
+      <Fade color={colors.background} to={VEIL.fullFrom} style={styles.upsideDown} />
+    </View>
   );
 }
 
@@ -173,6 +173,7 @@ export function PageText({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   veil: { position: 'absolute', left: 0, right: 0, top: 0 },
+  upsideDown: { transform: [{ scaleY: -1 }] },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
