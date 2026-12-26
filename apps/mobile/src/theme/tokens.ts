@@ -4,6 +4,9 @@
  *
  * Valeurs de la maquette C, acceptée par le propriétaire le 23 décembre 2026 : la lumière de la direction B
  * (une lampe qui descend le long d'un fil), la page de missel de la direction A.
+ *
+ * Fond du thème clair : RGB(244, 239, 228), choisi par le propriétaire le 26 décembre 2026 ; ses blocs, ses barres et ses
+ * filets suivent, dans les mêmes tons chauds.
  */
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 
@@ -80,17 +83,17 @@ export type ThemeColors = {
 /** Couleurs des trois thèmes. */
 export const COLORS: Readonly<Record<ThemeName, ThemeColors>> = {
   light: {
-    background: '#d6dedb',
-    block: '#e9eeec',
-    blockLit: '#fcfdfc',
-    rim: '#c9d3cf',
+    background: '#f4efe4',
+    block: '#faf7f0',
+    blockLit: '#fffefb',
+    rim: '#e9e2d3',
     ink: '#121a19',
     inkSoft: '#43504c',
     rubric: '#9c1220',
     dropCap: '#9c1220',
-    hairline: '#aebab6',
+    hairline: '#cbc2b0',
     contour: '#5f6f6a',
-    selected: '#b7c4bf',
+    selected: '#dad0bc',
     focus: '#0a5a86',
     liturgical: {
       violet: '#6a3d9e',

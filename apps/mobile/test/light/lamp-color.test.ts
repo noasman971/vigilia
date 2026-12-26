@@ -112,8 +112,9 @@ describe('la lampe en lecture', () => {
       ['church', 'rose', 'blockLit', 0.18],
       ['church', 'green', 'blockLit', 0.2],
       ['light', 'white', 'blockLit', 0.78],
-      ['light', 'violet', 'background', 0.32],
-      ['light', 'red', 'background', 0.3],
+      // L'étude avait 0,32 et 0,3 sur l'ancien fond, plus foncé : le fond crème laisse la force de la maquette.
+      ['light', 'violet', 'background', 0.34],
+      ['light', 'red', 'background', 0.34],
     ] as const;
     for (const [theme, color, base, strength] of expected) {
       const difference = Math.abs(strengthOf(theme, color, base) - strength);
@@ -168,16 +169,16 @@ describe('le halo', () => {
   });
 
   it('fond la couleur avec le fond : en clair elle l’assombrit, dans le noir elle l’éclaire', () => {
-    // #d6dedb × #6a3d9e, puis #060301 et #94607a en « screen ».
+    // #f4efe4 × #6a3d9e, puis #060301 et #94607a en « screen ».
     expect(describeHalo({ theme: 'light', color: 'violet', ...far })).toBe(
-      'radial-gradient(circle closest-side, rgba(89,53,136,0.34) 0%, rgba(89,53,136,0.1428) 34%, ' +
-        'rgba(89,53,136,0.0408) 66%, rgba(89,53,136,0) 100%)',
+      'radial-gradient(circle closest-side, rgba(101,57,141,0.34) 0%, rgba(101,57,141,0.1428) 34%, ' +
+        'rgba(101,57,141,0.0408) 66%, rgba(101,57,141,0) 100%)',
     );
     expect(describeHalo({ theme: 'church', color: 'violet', ...far })).toContain('rgba(151,98,123,0.26) 0%');
   });
 
   it('finit dans sa propre couleur, pas dans du noir transparent', () => {
-    expect(fadeColor('#fcfdfc', 0)).toBe('rgba(252,253,252,0)');
+    expect(fadeColor('#fffefb', 0)).toBe('rgba(255,254,251,0)');
   });
 });
 
