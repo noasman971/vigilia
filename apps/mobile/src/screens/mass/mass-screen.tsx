@@ -53,12 +53,12 @@ function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
 /** Messe préparée une fois ; seuls les réglages qui changent les blocs la font refaire. */
 function usePreparedMass({ content }: ReadyContent, followed: FollowedMass): MassContent {
   const engine = useEngine();
-  const { showRubrics, showVerseNumbers, popeName, bishopName } = useSettings().settings;
+  const { showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName } = useSettings().settings;
   return useMemo(
     () =>
       readMassContent({ engine, data: content.data, texts: content.texts }, followed, {
-        ...{ showRubrics, showVerseNumbers, popeName, bishopName },
+        ...{ showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName },
       }),
-    [engine, content, followed, showRubrics, showVerseNumbers, popeName, bishopName],
+    [engine, content, followed, showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName],
   );
 }

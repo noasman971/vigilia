@@ -5,9 +5,8 @@ import { describeTaskFailure } from '../../content/failure-detail.ts';
 import { describeDay } from '../../liturgy/day-view.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
 import { readPrefaceTitle } from '../../liturgy/preface-title.ts';
-import type { DisplaySettings } from '../../prayer-text/display-blocks.ts';
-import { describeMassHeading, type MassHeading } from './mass-heading.ts';
-import { buildMassPage, type MassPage } from './mass-page.ts';
+import { describeChants, describeMassHeading, type MassHeading } from './mass-heading.ts';
+import { buildMassPage, type MassPage, type MassPageSettings } from './mass-page.ts';
 import { selectMass, type FollowedMass } from './mass-request.ts';
 
 export type ReadyMass = {
@@ -44,13 +43,17 @@ function readHeading({ engine, data }: MassSources, { date, massNumber }: Follow
 export function readMassContent(
   sources: MassSources,
   followed: FollowedMass,
-  settings: DisplaySettings,
+  settings: MassPageSettings,
 ): MassContent {
   let heading: MassHeading | null = null;
   try {
     heading = readHeading(sources, followed);
     const mass = sources.engine.ordinary(heading.date, heading.massNumber);
-    return { status: 'ready', heading, page: buildMassPage(mass, sources.texts, settings, followed.isToday) };
+    return {
+      status: 'ready',
+      heading: { ...heading, chants: describeChants(mass) },
+      page: buildMassPage(mass, sources.texts, settings, followed.isToday),
+    };
   } catch (error) {
     console.warn('Messe non préparée.', error);
     return { status: 'failed', heading, detail: describeTaskFailure('Préparation de la messe', error) };

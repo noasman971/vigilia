@@ -1,13 +1,14 @@
 import { useGoBack } from '../../navigation/use-go-back';
+import { useLightCandle } from '../../personal/use-personal';
 import { RosaryPage } from './rosary-page';
-import { SeriesChoice } from './series-choice';
+import type { RosaryRequest } from './rosary-request';
 import { useRosary } from './use-rosary';
 
-/** Écran du chapelet : la série à choisir, ou le chapelet en cours. */
-export function RosaryScreen() {
-  const rosary = useRosary();
+/** Écran du chapelet : celui du jour, celui que l'adresse demande, ou celui qu'on a quitté il y a peu. */
+export function RosaryScreen({ request }: { readonly request: RosaryRequest }) {
+  const rosary = useRosary(request);
   const goBack = useGoBack();
-  if (rosary.progress === null) return <SeriesChoice onChoose={rosary.begin} />;
+  useLightCandle();
   const finish = () => {
     rosary.finish();
     goBack();

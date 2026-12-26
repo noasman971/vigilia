@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import {
   computeNovenaStart,
   findLastDay,
@@ -12,17 +12,15 @@ import {
   type NovenaFeast,
 } from '../../devotions/novena';
 import { getPrayer, type PrayerId } from '../../devotions/prayer-catalogue';
-import { StillThread } from '../../light/still-thread';
 import { useEngine } from '../../liturgy/engine-context';
-import { useTodayView } from '../../liturgy/use-today-view';
-import { BackRim } from '../../navigation/back-rim';
+import { useToday } from '../../liturgy/use-today';
 import { SPACE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
-import { Button, LinkButton } from '../../ui/button';
+import { LinkButton } from '../../ui/button';
 import { capitalize, formatLongDate } from '../../ui/liturgical-words';
-import { BelowStatusBar, Screen, ScreenTitle, useThreadMargins } from '../../ui/screen';
+import { PageHeader, PageText, ScrollPage } from '../../ui/page';
+import { PillButton } from '../../ui/pills';
 import { Stepper } from '../../ui/stepper';
 import { findNovenaFeast } from './novena-feasts';
 import { FeastList } from './feast-list';
@@ -38,11 +36,10 @@ type NovenaFormProps = {
 
 /** Nouvelle neuvaine : la fête, puis le premier jour et les prières. */
 export function NovenaForm({ feastDate }: NovenaFormProps) {
-  const { date: today, day } = useTodayView();
+  const today = useToday();
   const { novenas, save } = useNovenas();
   const engine = useEngine();
   const router = useRouter();
-  const sides = useThreadMargins();
   // `undefined` : rien n'est choisi ; `null` : une neuvaine sans fête.
   const [feast, setFeast] = useState<NovenaFeast | null | undefined>(() =>
     feastDate === null ? undefined : (findNovenaFeast(engine, feastDate, today) ?? undefined),
@@ -57,35 +54,26 @@ export function NovenaForm({ feastDate }: NovenaFormProps) {
   };
   const isFull = novenas.length >= MAX_NOVENAS;
   return (
-    <Screen>
-      <StillThread color={day?.color?.color ?? null} />
-      <BelowStatusBar>
-        <ScrollView contentContainerStyle={styles.content}>
-          <ScreenTitle>{NOVENA_TEXTS.newTitle}</ScreenTitle>
-          <View style={[sides, styles.rows]}>
-            {isFull && <AppText type="ui">{NOVENA_TEXTS.full}</AppText>}
-            {!isFull && feast === undefined && (
-              <FeastList
-                today={today}
-                onChoose={(date) =>
-                  setFeast(date === null ? null : (findNovenaFeast(engine, date, today) ?? undefined))
-                }
-              />
-            )}
-            {!isFull && feast !== undefined && (
-              <NovenaDraft
-                key={feast?.date}
-                feast={feast}
-                today={today}
-                onBegin={begin}
-                onChangeFeast={() => setFeast(undefined)}
-              />
-            )}
-          </View>
-        </ScrollView>
-      </BelowStatusBar>
-      <BackRim />
-    </Screen>
+    <ScrollPage bottom="alone" header={<PageHeader title={NOVENA_TEXTS.newTitle} />}>
+      {isFull && <PageText>{NOVENA_TEXTS.full}</PageText>}
+      {!isFull && feast === undefined && (
+        <FeastList
+          today={today}
+          onChoose={(date) =>
+            setFeast(date === null ? null : (findNovenaFeast(engine, date, today) ?? undefined))
+          }
+        />
+      )}
+      {!isFull && feast !== undefined && (
+        <NovenaDraft
+          key={feast?.date}
+          feast={feast}
+          today={today}
+          onBegin={begin}
+          onChangeFeast={() => setFeast(undefined)}
+        />
+      )}
+    </ScrollPage>
   );
 }
 
@@ -111,7 +99,7 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
   const progress = findNovenaDay({ firstDay }, today);
   const isNear = progress.kind === 'day' && progress.day > 1;
   return (
-    <>
+    <View style={styles.draft}>
       <View>
         <AppText type="block" heading language={title === null ? 'fr' : 'la'}>
           {title ?? NOVENA_TEXTS.withoutFeast}
@@ -122,9 +110,7 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
       <AppText type="ui">{writeNovenaDates(firstDay, findLastDay(firstDay), today)}</AppText>
       {isNear && <AppText type="ui">{describeNearFeast(progress.day)}</AppText>}
       <View style={styles.setting}>
-        <AppText type="ui" family={FONT.textSemiBold}>
-          {NOVENA_TEXTS.firstDay}
-        </AppText>
+        <AppText type="label">{NOVENA_TEXTS.firstDay}</AppText>
         <Stepper
           label={NOVENA_TEXTS.firstDay}
           value={firstDay}
@@ -147,12 +133,14 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
         <AppText type="ui">
           {prayers.length === 0 ? NOVENA_TEXTS.noPrayer : prayers.map((id) => getPrayer(id).title).join(', ')}
         </AppText>
-        <Button label={NOVENA_TEXTS.choosePrayers} onPress={() => setChoosing(true)} style={styles.start} />
-        <AppText type="small" tone="inkSoft">
-          {NOVENA_TEXTS.noText}
-        </AppText>
+        <PillButton
+          label={NOVENA_TEXTS.choosePrayers}
+          onPress={() => setChoosing(true)}
+          style={styles.start}
+        />
       </View>
-      <Button
+      <PillButton
+        isMain
         label={NOVENA_TEXTS.begin}
         onPress={() => failures.report(onBegin({ feast, firstDay, prayers, reminder: null }))}
       />
@@ -165,13 +153,12 @@ function NovenaDraft({ feast, today, onBegin, onChangeFeast }: NovenaDraftProps)
       >
         <PrayerChecklist chosen={prayers} onChange={setPrayers} />
       </BottomSheet>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingBottom: SPACE[8] },
-  rows: { gap: SPACE[4] },
+  draft: { gap: SPACE[4], paddingHorizontal: SPACE[5] },
   setting: { gap: SPACE[2] },
   prayers: { gap: SPACE[2] },
   start: { alignSelf: 'flex-start' },

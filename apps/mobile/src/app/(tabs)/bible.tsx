@@ -1,9 +1,5 @@
-import { PageTitle, ScrollPage } from '../../ui/page';
+import { BibleScreen } from '../../screens/bible/bible-screen';
 
 export default function BibleRoute() {
-  return (
-    <ScrollPage bottom="tabs">
-      <PageTitle>Bible</PageTitle>
-    </ScrollPage>
-  );
+  return <BibleScreen />;
 }

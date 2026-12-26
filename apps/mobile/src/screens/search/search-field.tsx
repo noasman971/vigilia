@@ -3,13 +3,12 @@ import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-nativ
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
-import { AppText } from '../../ui/app-text';
-import { Touchable } from '../../ui/touchable';
+import { Icon } from '../../ui/icon';
+import { PAGE_MARGIN } from '../../ui/page';
+import { RoundButton } from '../../ui/pills';
 
 /** Une recherche tient largement dedans ; un paragraphe collé, non. */
 const MAX_LENGTH = 120;
-/** Largeur en dessous de laquelle le champ passe sous « Retour », en dp à 100 %. */
-const SMALLEST_WIDTH = 190;
 
 type SearchFieldProps = {
   readonly ref?: Ref<TextInputInstance>;
@@ -18,25 +17,22 @@ type SearchFieldProps = {
   readonly onClear: () => void;
 };
 
-/** Champ de recherche, dans la barre du bas. Ni correction ni remplissage : on y écrit du latin. */
+/** Champ de recherche, en pastille. Ni correction ni remplissage : on y écrit du latin. */
 export function SearchField({ ref, value, onChange, onClear }: SearchFieldProps) {
   const { colors, name, shape } = useAppTheme();
   const [isFocused, setFocused] = useState(false);
   const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
-  const frame = {
-    flexBasis: SMALLEST_WIDTH * shape.fontScale,
-    backgroundColor: colors.blockLit,
-    borderColor: isFocused ? colors.focus : colors.contour,
-  };
+  const frame = { backgroundColor: colors.block, borderColor: isFocused ? colors.rubric : colors.block };
   return (
     <View style={[styles.frame, frame]}>
+      <Icon name="search" color={colors.inkSoft} />
       <TextInput
         ref={ref}
         autoFocus
         accessibilityLabel="Chercher dans les textes de la messe"
         value={value}
         onChangeText={onChange}
-        placeholder="Chercher un texte"
+        placeholder="Un mot, une fête, une prière"
         placeholderTextColor={colors.inkSoft}
         allowFontScaling={false}
         autoCapitalize="none"
@@ -55,11 +51,7 @@ export function SearchField({ ref, value, onChange, onClear }: SearchFieldProps)
         style={[styles.input, { fontSize, color: colors.ink }]}
       />
       {value !== '' && (
-        <Touchable accessibilityLabel="Effacer la recherche" onPress={onClear} style={styles.clear}>
-          <AppText type="small" tone="inkSoft">
-            Effacer
-          </AppText>
-        </Touchable>
+        <RoundButton icon="close" label="Effacer la recherche" color={colors.inkSoft} onPress={onClear} />
       )}
     </View>
   );
@@ -68,13 +60,12 @@ export function SearchField({ ref, value, onChange, onClear }: SearchFieldProps)
 const styles = StyleSheet.create({
   frame: {
     flexDirection: 'row',
-    flexGrow: 1,
-    flexShrink: 1,
     alignItems: 'center',
-    marginHorizontal: SPACE[3],
-    marginVertical: SPACE[2],
-    borderWidth: STROKE.contour,
-    borderRadius: RADIUS.medium,
+    marginHorizontal: PAGE_MARGIN,
+    marginBottom: SPACE[2],
+    paddingLeft: SPACE[4],
+    borderWidth: STROKE.medium,
+    borderRadius: RADIUS.round,
     overflow: 'hidden',
   },
   input: {
@@ -82,7 +73,6 @@ const styles = StyleSheet.create({
     minHeight: TARGET.normal,
     paddingHorizontal: SPACE[3],
     paddingVertical: SPACE[2],
-    fontFamily: FONT.textMedium,
+    fontFamily: FONT.text,
   },
-  clear: { alignItems: 'center', paddingHorizontal: SPACE[3] },
 });

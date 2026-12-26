@@ -46,5 +46,22 @@ export type SwitchWords = { readonly onText: string; readonly offText: string };
 /** Mots des rubriques, les mêmes dans l'écran et dans « Aa ». */
 export const RUBRIC_WORDS: SwitchWords = { onText: 'Montrées', offText: 'Masquées' };
 
+/** Les mêmes, au masculin : dessins, numéros des versets. */
+export const NUMBER_WORDS: SwitchWords = { onText: 'Montrés', offText: 'Masqués' };
+
+/** Tailles de la feuille « Aa », parmi `PRAYER_SIZES` ; l'écran Réglages les a toutes. */
+export const LETTER_SIZES = [
+  { value: 18, label: 'Petite' },
+  { value: 20, label: 'Moyenne' },
+  { value: 25, label: 'Grande' },
+  { value: 28, label: 'Très grande' },
+] as const satisfies readonly SettingChoice<AppSettings['prayerSize']>[];
+
+/** Taille de la feuille « Aa » la plus proche d'une taille réglée ailleurs. */
+export function findNearestSize(size: AppSettings['prayerSize']): (typeof LETTER_SIZES)[number]['value'] {
+  const distance = ({ value }: { readonly value: number }) => Math.abs(value - size);
+  return LETTER_SIZES.reduce((near, choice) => (distance(choice) < distance(near) ? choice : near)).value;
+}
+
 /** Taille du texte prié, comme l'écrit la maquette : « 20 pt ». */
 export const describePrayerSize = (size: AppSettings['prayerSize']): string => `${size} pt`;

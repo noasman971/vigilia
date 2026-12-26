@@ -1,10 +1,11 @@
 /**
- * Page de lecture de la messe, à plat : la tête, les encarts, le texte, les liens « Source », les prières
- * repliées. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
+ * Page de lecture de la messe, à plat : la tête, les encarts, le texte et ses gravures, les liens « Source », les
+ * prières repliées. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
  */
 import type { AppSettings, TranslationChoice } from '../../preferences/settings.ts';
 import { findMarkBlocks } from '../../reading/reading-marks.ts';
 import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
+import { insertEngravings, type EngravingBlock } from './mass-engravings.ts';
 import type { MassHeading } from './mass-heading.ts';
 import type { MassPage, MassPageBlock, MassPagePart } from './mass-page.ts';
 
@@ -20,7 +21,7 @@ type ScreenBlock =
   | { readonly kind: 'fold'; readonly isOpen: boolean };
 
 /** Bloc de l'écran de la messe. */
-export type MassScreenBlock = MassPageBlock | (ReadingBlock & ScreenBlock);
+export type MassScreenBlock = MassPageBlock | EngravingBlock | (ReadingBlock & ScreenBlock);
 
 export type MassBlocks = {
   readonly blocks: readonly MassScreenBlock[];
@@ -64,16 +65,17 @@ function listHeadBlocks(options: MassBlocksOptions): MassScreenBlock[] {
 function listPartBlocks(
   part: MassPagePart | undefined,
   texts: readonly MassPageBlock[],
-  isFoldOpen: boolean,
+  { heading, isFoldOpen, showEngravings = false }: MassBlocksOptions,
 ): MassScreenBlock[] {
   // Omise, ou dite plus loin (Gloria des Quatre-Temps de la Pentecôte) : une ligne, sans titre ni source.
   if (part === undefined || part.isOmitted) return [...texts];
-  const { id, title, sources } = part;
+  const { id, key, title, sources } = part;
   const isFolding = id === FOLDED_PART;
+  const shown = showEngravings ? insertEngravings(key, texts, heading.lampColor) : texts;
   return [
-    ...texts.filter((block) => block.isPartTitle),
+    ...shown.filter((block) => block.isPartTitle),
     ...(isFolding ? [createPartBlock(id, { kind: 'fold', isOpen: isFoldOpen })] : []),
-    ...(isFolding && !isFoldOpen ? [] : texts.filter((block) => !block.isPartTitle)),
+    ...(isFolding && !isFoldOpen ? [] : shown.filter((block) => !block.isPartTitle)),
     ...(sources.length > 0 ? [createPartBlock(id, { kind: 'source', title })] : []),
   ];
 }
@@ -84,11 +86,13 @@ export type MassBlocksOptions = {
   readonly language: AppSettings['language'];
   readonly keepsPreviousVersion: boolean;
   readonly isFoldOpen: boolean;
+  /** Vrai : les gravures se posent dans le texte. */
+  readonly showEngravings?: boolean;
 };
 
 /** Blocs et repères de l'écran. Un repère dont le texte est replié est ôté : il n'aurait pas de place. */
 export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
-  const { page, isFoldOpen } = options;
+  const { page } = options;
   const partIds = [...new Set(page.blocks.map(({ partId }) => partId))];
   const blocks = [
     ...listHeadBlocks(options),
@@ -97,7 +101,7 @@ export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
       return listPartBlocks(
         page.parts.find(({ id }) => id === partId),
         texts,
-        isFoldOpen,
+        options,
       );
     }),
   ];

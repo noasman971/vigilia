@@ -30,6 +30,10 @@ export function Credits({ facts }: { readonly facts: ContentFacts }) {
           <TextSpan family={FONT.signs}>✠</TextSpan>
           {' et les icônes sont dessinés pour Vigilia.'}
         </AppText>
+        <AppText type="ui">
+          Gravures anciennes, du domaine public ou sous CC0. Leurs sujets, leurs auteurs et leurs sources sont
+          listés avec le code source.
+        </AppText>
       </View>
       <View style={styles.lines}>
         <AppText type="ui">

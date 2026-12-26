@@ -82,3 +82,40 @@ export const moveRosaryStep = (steps: readonly RosaryStep[], step: number, direc
 /** Vrai au dernier pas : « Suivant » y devient « Terminer ». */
 export const isLastRosaryStep = (steps: readonly RosaryStep[], step: number): boolean =>
   step === steps.length - 1;
+
+/** Place dans le chapelet : un pas, ou, avant le *Pater* d'une dizaine, la page de son mystère. */
+export type RosaryPosition = { readonly step: number; readonly isMystery: boolean };
+
+const opensDecade = (step: RosaryStep | undefined): boolean =>
+  step?.kind === 'decade' && step.prayer === 'pater';
+
+/** Place où l'on arrive à un pas : devant le mystère, si ce pas ouvre une dizaine. */
+export const arriveAtRosaryStep = (steps: readonly RosaryStep[], step: number): RosaryPosition => ({
+  step,
+  isMystery: opensDecade(steps[step]),
+});
+
+/**
+ * Place suivante ou précédente. Le mystère d'une dizaine se médite avant son *Pater* ; il n'est pas un pas : la place
+ * gardée ne change pas de forme.
+ * @returns La même place au bout du chapelet.
+ */
+export function moveRosaryPosition(
+  steps: readonly RosaryStep[],
+  position: RosaryPosition,
+  direction: 1 | -1,
+): RosaryPosition {
+  const { step, isMystery } = position;
+  if (isMystery && direction === 1) return { step, isMystery: false };
+  if (!isMystery && direction === -1 && opensDecade(steps[step])) return { step, isMystery: true };
+  const reached = moveRosaryStep(steps, step, direction);
+  if (reached === step) return position;
+  return direction === 1 ? arriveAtRosaryStep(steps, reached) : { step: reached, isMystery: false };
+}
+
+/** Rang du premier pas d'une dizaine. */
+export const findDecadeStep = (steps: readonly RosaryStep[], decade: Decade): number =>
+  Math.max(
+    0,
+    steps.findIndex((step) => step.kind === 'decade' && step.decade === decade),
+  );

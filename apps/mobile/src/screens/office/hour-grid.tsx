@@ -1,38 +1,48 @@
 import { OFFICE_HOURS, type OfficeHour } from '@vigilia/liturgy-engine';
 import { PixelRatio, StyleSheet, View } from 'react-native';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
-import { useReadingColumn } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE } from '../../theme/tokens';
+import { RADIUS, SPACE, TARGET } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { Touchable } from '../../ui/touchable';
 import { useHourChoice } from './hour-choice';
 import type { HourAddress } from './hour-place';
-import { countHourColumns, HOUR_NAME_TYPE, NOW_OVERHANG, NOW_WORD } from './hour-sizes';
+import {
+  computeCellWidth,
+  countHourColumns,
+  GRID_GAP,
+  HOUR_NAME_TYPE,
+  NOW_TYPE,
+  NOW_WORD,
+} from './hour-sizes';
 import { findHourOfMoment, nameHour } from './hours';
 
-const COLUMN_WIDTHS = { 4: '25%', 2: '50%', 1: '100%' } as const;
+type HourGridProps = {
+  readonly shown: HourAddress;
+  /** Largeur de la grille, en dp. */
+  readonly width: number;
+};
 
-/** Les huit heures du jour. */
-export function HourGrid({ shown }: { readonly shown: HourAddress }) {
+/** Les huit heures du jour, chacune sur son panneau ; l'heure montrée est pleine. */
+export function HourGrid({ shown, width }: HourGridProps) {
   const { shape } = useAppTheme();
-  const { columnWidth } = useReadingColumn();
   const today = useToday();
   const hourOfMoment = findHourOfMoment(usePhoneHour());
-  const width = COLUMN_WIDTHS[countHourColumns(shape, columnWidth, PixelRatio.get())];
+  const cellWidth = computeCellWidth(width, countHourColumns(shape, width, PixelRatio.get()));
   return (
     <View
       collapsable={false}
       accessibilityRole="list"
       accessibilityLabel="Heures du jour"
-      style={styles.grid}
+      style={[styles.grid, { width }]}
     >
       {OFFICE_HOURS.map((hour) => (
         <HourButton
           key={hour}
           address={{ date: shown.date, hour }}
-          width={width}
+          // Un cheveu de moins : la somme des arrondis ferait passer la dernière case à la ligne.
+          width={Math.floor(cellWidth * 10) / 10}
           isShown={hour === shown.hour}
           isNow={shown.date === today && hour === hourOfMoment}
         />
@@ -43,7 +53,7 @@ export function HourGrid({ shown }: { readonly shown: HourAddress }) {
 
 type HourButtonProps = {
   readonly address: HourAddress;
-  readonly width: `${number}%`;
+  readonly width: number;
   readonly isShown: boolean;
   /** Vrai : l'heure du moment, d'après le téléphone. */
   readonly isNow: boolean;
@@ -53,20 +63,26 @@ const describeHour = (hour: OfficeHour, isNow: boolean): string =>
   isNow ? `${nameHour(hour)}, ${NOW_WORD}` : nameHour(hour);
 
 function HourButton({ address, width, isShown, isNow }: HourButtonProps) {
+  const { colors } = useAppTheme();
   const { choose } = useHourChoice();
   const { hour } = address;
+  const ink = { color: isShown ? colors.background : colors.ink };
   return (
     <Touchable
       accessibilityLabel={describeHour(hour, isNow)}
       accessibilityState={{ selected: isShown }}
       onPress={() => choose(address)}
-      style={[styles.hour, { width }]}
+      style={[styles.hour, { width, backgroundColor: isShown ? colors.ink : colors.block }]}
     >
-      <AppText type={HOUR_NAME_TYPE} family={isShown ? FONT.textSemiBold : FONT.text} style={styles.centered}>
+      <AppText
+        type={HOUR_NAME_TYPE}
+        family={isShown ? FONT.touchStrong : FONT.touch}
+        style={[styles.centered, ink]}
+      >
         {nameHour(hour)}
       </AppText>
       {isNow && (
-        <AppText type={HOUR_NAME_TYPE} family={FONT.textItalic} tone="inkSoft" style={styles.now}>
+        <AppText type={NOW_TYPE} style={[styles.centered, ink]}>
           {NOW_WORD}
         </AppText>
       )}
@@ -75,8 +91,7 @@ function HourButton({ address, width, isShown, isNow }: HourButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: SPACE[2] },
-  hour: { alignItems: 'center', paddingVertical: SPACE[1] },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
+  hour: { minHeight: TARGET.large, paddingVertical: SPACE[2], borderRadius: RADIUS.medium },
   centered: { textAlign: 'center' },
-  now: { textAlign: 'center', marginHorizontal: -NOW_OVERHANG },
 });

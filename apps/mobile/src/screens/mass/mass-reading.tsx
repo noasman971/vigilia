@@ -9,6 +9,7 @@ import { useActiveTabPress } from '../../reading/use-active-tab-press';
 import { useReadingColumn } from '../../reading/use-reading-column';
 import { FIRST_BLOCKS, SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
 import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
+import { useAppTheme } from '../../theme/app-theme';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
@@ -31,6 +32,9 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const { date, massNumber } = heading;
   const { settings } = useSettings();
   const { language } = settings;
+  const { name: themeName } = useAppTheme();
+  // « Église » n'a aucune image : une gravure y laisserait un blanc.
+  const showEngravings = settings.showEngravings && themeName !== 'church';
   const { columnWidth, marginIn } = useReadingColumn();
   const controller = useRef<ReadingController>(null);
   const { start, keepPlace } = useMassPlace(date, massNumber);
@@ -42,8 +46,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   );
   // Les blocs gardent leur identité : un bloc nouveau se redessine, et il y en a 300.
   const whole = useMemo(
-    () => buildMassBlocks({ heading, page, language, keepsPreviousVersion, isFoldOpen }),
-    [heading, page, language, keepsPreviousVersion, isFoldOpen],
+    () => buildMassBlocks({ heading, page, language, keepsPreviousVersion, isFoldOpen, showEngravings }),
+    [heading, page, language, keepsPreviousVersion, isFoldOpen, showEngravings],
   );
   const { isWhole, whenWhole } = useStagedPage(
     startBlockId !== undefined || whole.blocks.length <= SHORT_PAGE_BLOCKS,

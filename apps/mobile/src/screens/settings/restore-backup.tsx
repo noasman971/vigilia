@@ -11,7 +11,8 @@ import { preferences } from '../../preferences/store';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
-import { Button } from '../../ui/button';
+import { PillButton } from '../../ui/pills';
+import { Row } from '../../ui/rows';
 import {
   DATA_TEXTS,
   describeBackupDay,
@@ -64,8 +65,8 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
     hold(DATA_TEXTS.restored);
   };
   return (
-    <View style={styles.line}>
-      <Button label={DATA_TEXTS.restore} onPress={choose} style={styles.button} />
+    <View>
+      <Row title={DATA_TEXTS.restore} onPress={choose} />
       <Outcome sentence={sentence} />
       <BottomSheet
         visible={isAsking}
@@ -77,7 +78,12 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
         {backup !== null && (
           <View style={styles.line}>
             <BackupSummary backup={backup} hasReminders={hasReminders} />
-            <Button label={DATA_TEXTS.restoreAnswer} onPress={() => restore(backup)} style={styles.button} />
+            <PillButton
+              label={DATA_TEXTS.restoreAnswer}
+              isMain
+              onPress={() => restore(backup)}
+              style={styles.button}
+            />
           </View>
         )}
       </BottomSheet>
@@ -108,6 +114,6 @@ function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
 }
 
 const styles = StyleSheet.create({
-  line: { gap: SPACE[3] },
+  line: { gap: SPACE[4], paddingBottom: SPACE[3] },
   button: { alignSelf: 'flex-start' },
 });

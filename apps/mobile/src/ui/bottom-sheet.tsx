@@ -21,20 +21,19 @@ import { useSettings } from '../preferences/settings-context';
 import { useBars } from '../reading/bars-context';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
 import { AppText } from './app-text';
-import { Touchable } from './touchable';
+import { RoundButton } from './pills';
 
-/** `half` : le texte reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. */
+/** `half` : la page reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. */
 export type SheetVariant = 'half' | 'tall';
 
 /** Hauteur au plus, en part de l'écran. Sur un écran bas, une moitié ne montrerait rien. */
-const MAX_HEIGHT = { half: 0.5, tall: 0.82, tallOnTablet: 0.7, short: 0.92 } as const;
-/** Voile de la page : le fond du thème à 72 %, écrit en fin de « #rrggbb ». */
-const VEIL_ALPHA = 'b8';
+const MAX_HEIGHT = { half: 0.6, tall: 0.84, tallOnTablet: 0.7, short: 0.92 } as const;
+/** Voile de la page, et ombre d'une feuille sans voile : la couleur de la barre, suivie de son opacité. */
+const VEIL_ALPHA = '77';
+const SHADOW_ALPHA = '44';
 const ENTRY_TRAVEL = 24;
 const TABLET_WIDTH = 480;
-const CLOSE_HEIGHT = 56;
 /** Toutes : par défaut, une fenêtre `Modal` ne s'ouvre que droite sur iPhone. */
 const SHEET_ORIENTATIONS: NonNullable<ModalProps['supportedOrientations']> = [
   'portrait',
@@ -45,7 +44,7 @@ const SHEET_ORIENTATIONS: NonNullable<ModalProps['supportedOrientations']> = [
 
 export type BottomSheetProps = {
   readonly visible: boolean;
-  /** Dit à l'ouverture. À l'écran pour `tall` ; pour le seul lecteur d'écran sinon, faute de place. */
+  /** En haut de la feuille, à côté de la croix ; dit à l'ouverture. */
   readonly title: string;
   readonly titleLanguage?: 'fr' | 'la';
   readonly variant: SheetVariant;
@@ -64,6 +63,7 @@ export type BottomSheetProps = {
 export function BottomSheet(props: BottomSheetProps) {
   const { visible, title, titleLanguage = 'fr', variant, onClose, onClosed, scrollRef, children } = props;
   const { colors, margins } = useAppTheme();
+  const { bottom } = useSafeAreaInsets();
   const { isMounted, motion, opacity } = useSheetMotion(visible);
   const frame = useSheetFrame(variant);
   const titleRef = useRef<HostInstance>(null);
@@ -88,7 +88,7 @@ export function BottomSheet(props: BottomSheetProps) {
     >
       {variant === 'tall' && (
         <Animated.View
-          style={[StyleSheet.absoluteFill, { backgroundColor: colors.background + VEIL_ALPHA }, opacity]}
+          style={[StyleSheet.absoluteFill, { backgroundColor: colors.rim + VEIL_ALPHA }, opacity]}
         />
       )}
       {/* Muette pour le lecteur d'écran : « Fermer » et le bouton retour lui suffisent. */}
@@ -104,39 +104,25 @@ export function BottomSheet(props: BottomSheetProps) {
         onAccessibilityEscape={onClose}
         style={[frame, motion]}
       >
+        <View style={[styles.header, { paddingLeft: margins.margin }]}>
+          <AppText ref={titleRef} type="block" heading language={titleLanguage} style={styles.title}>
+            {title}
+          </AppText>
+          <RoundButton icon="close" label="Fermer" onPress={onClose} />
+        </View>
         <ScrollView
           ref={scrollRef}
           style={styles.scroll}
-          contentContainerStyle={[styles.content, { paddingHorizontal: margins.margin }]}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[
+            styles.content,
+            { paddingHorizontal: margins.margin, paddingBottom: SPACE[6] + bottom },
+          ]}
         >
-          <AppText
-            ref={titleRef}
-            type="block"
-            heading
-            language={titleLanguage}
-            style={variant === 'tall' ? styles.title : styles.spokenTitle}
-          >
-            {title}
-          </AppText>
           {children}
         </ScrollView>
-        <CloseButton onPress={onClose} />
       </Animated.View>
     </Modal>
-  );
-}
-
-function CloseButton({ onPress }: { readonly onPress: () => void }) {
-  const { colors } = useAppTheme();
-  const { bottom } = useSafeAreaInsets();
-  return (
-    <View style={[styles.closeRow, { borderColor: colors.hairline, paddingBottom: bottom }]}>
-      <Touchable onPress={onPress} style={styles.close}>
-        <AppText type="ui" family={FONT.textSemiBold}>
-          Fermer
-        </AppText>
-      </Touchable>
-    </View>
   );
 }
 
@@ -201,6 +187,7 @@ function useSheetFrame(variant: SheetVariant): ViewStyle {
     maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)),
     backgroundColor: colors.background,
     borderColor: colors.hairline,
+    ...(variant === 'half' && { boxShadow: `0 -10px 34px ${colors.rim}${SHADOW_ALPHA}` }),
   };
 }
 
@@ -225,11 +212,15 @@ const styles = StyleSheet.create({
   columnLeft: { right: 'auto', width: TABLET_WIDTH, borderRightWidth: STROKE.hair },
   // Rétrécit sous la hauteur au plus, mais ne grandit pas : une feuille courte reste basse.
   scroll: { flexGrow: 0, flexShrink: 1 },
-  content: { paddingTop: SPACE[5], paddingBottom: SPACE[3] },
-  // Une marge intérieure, reprise à l'extérieur : le bas des « q » et des « j » a sa place dans la boîte du titre. Au
-  // premier choix dans la feuille, Expo Go 58.0.6 réécrit ce texte et le coupe à sa boîte (voir `AppText`).
-  title: { marginTop: -SPACE[2], paddingVertical: SPACE[2], marginBottom: SPACE[3] - SPACE[2] },
-  spokenTitle: { position: 'absolute', height: 1, overflow: 'hidden', color: 'transparent' },
-  closeRow: { borderTopWidth: STROKE.hair },
-  close: { minHeight: CLOSE_HEIGHT, alignItems: 'center' },
+  content: { paddingTop: SPACE[1] },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACE[2],
+    paddingTop: SPACE[3],
+    paddingBottom: SPACE[1],
+    paddingRight: SPACE[2],
+  },
+  // Sa marge intérieure garde le bas des « g » et des « q », que Expo Go 58.0.6 coupe au premier choix (`AppText`).
+  title: { flexGrow: 1, flexShrink: 1, flexBasis: 0, paddingVertical: SPACE[2] },
 });

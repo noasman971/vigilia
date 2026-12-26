@@ -1,11 +1,12 @@
 /**
  * Mots du chapelet : ce que la page montre et ce que le lecteur d'écran dit, à chaque pas. Pur.
  *
- * Les noms des mystères attendent une édition (ADR 0012, point 3) : d'ici là, l'app dit la série et la dizaine.
+ * Les noms des mystères attendent une édition (ADR 0012, point 3) : d'ici là, l'app dit la série et le rang.
  */
 import { getPrayer } from '../../devotions/prayer-catalogue.ts';
 import {
   AVES_IN_DECADE,
+  MYSTERY_SERIES,
   type Decade,
   type MysterySeries,
   type RosaryStep,
@@ -25,42 +26,59 @@ export const SERIES_LABELS: Readonly<Record<MysterySeries, string>> = {
   glorious: 'Glorieux',
 };
 
-/** Ce qui manque, dit une fois là où on le cherche. */
-export const MYSTERIES_NOTE = 'Les noms des mystères et leurs jours attendent une source relue.';
+/** Choix de la série, dans l'ordre du Rosaire. */
+export const SERIES_CHOICES = MYSTERY_SERIES.map((value) => ({ value, label: SERIES_LABELS[value] }));
 
-/** En toutes lettres : la police des titres n'a pas l'exposant de « 3ᵉ ». */
 const DECADE_NAMES: Readonly<Record<Decade, string>> = {
-  1: 'Première dizaine',
-  2: 'Deuxième dizaine',
-  3: 'Troisième dizaine',
-  4: 'Quatrième dizaine',
-  5: 'Cinquième dizaine',
+  1: 'première dizaine',
+  2: 'deuxième dizaine',
+  3: 'troisième dizaine',
+  4: 'quatrième dizaine',
+  5: 'cinquième dizaine',
 };
 
+/** En toutes lettres : la police des titres n'a pas l'exposant de « 3ᵉ ». */
+const MYSTERY_RANKS: Readonly<Record<Decade, string>> = {
+  1: 'Premier mystère',
+  2: 'Deuxième mystère',
+  3: 'Troisième mystère',
+  4: 'Quatrième mystère',
+  5: 'Cinquième mystère',
+};
+
+const lowerFirst = (words: string): string => words.charAt(0).toLowerCase() + words.slice(1);
+
+/** Nom d'un mystère, sans sa série : « Premier mystère ». */
+export const nameMystery = (decade: Decade): string => MYSTERY_RANKS[decade];
+
+/** Le même avec sa série, pour qui n'a pas la page sous les yeux : « Premier mystère joyeux ». */
+export const describeMystery = (series: MysterySeries, decade: Decade): string =>
+  `${MYSTERY_RANKS[decade]} ${lowerFirst(SERIES_LABELS[series])}`;
+
 export type RosaryStepWords = {
-  /** Lignes du titre : la série puis la dizaine, ou le nom de la prière avant et après les dizaines. */
-  readonly title: readonly string[];
-  /** Nom de la prière, sous le texte ; `null` s'il est déjà le titre. */
-  readonly prayer: string | null;
-  /** « 4 sur 10 », à côté du nom ; `null` hors des *Ave*. */
+  /** Nom de la prière. */
+  readonly prayer: string;
+  /** « 3ᵉ mystère joyeux », sous le nom ; `null` avant et après les dizaines. */
+  readonly mystery: string | null;
+  /** « 4 sur 10 », au centre du chapelet ; `null` hors des *Ave*. */
   readonly count: { readonly rank: number; readonly of: number } | null;
   /** Seule phrase du lecteur d'écran à ce pas. Courte : elle revient soixante fois. */
   readonly spoken: string;
 };
 
-const lowerFirst = (words: string): string => words.charAt(0).toLowerCase() + words.slice(1);
-
 /** Mots d'un pas. La série se redit au début de chaque dizaine, là où un livre nomme le mystère. */
 export function describeRosaryStep(step: RosaryStep, series: MysterySeries): RosaryStepWords {
-  const name = getPrayer(step.prayer).title;
-  if (step.kind === 'frame') return { title: [name], prayer: null, count: null, spoken: name };
-  const decade = DECADE_NAMES[step.decade];
-  const place = lowerFirst(decade);
-  const words = { title: [SERIES_NAMES[series], decade], prayer: name };
+  const prayer = getPrayer(step.prayer).title;
+  if (step.kind === 'frame') return { prayer, mystery: null, count: null, spoken: prayer };
+  const place = DECADE_NAMES[step.decade];
+  // « 1er » : `AppText` en fait un exposant.
+  const rank = step.decade === 1 ? '1er' : `${step.decade}ᵉ`;
+  const words = { prayer, mystery: `${rank} mystère ${lowerFirst(SERIES_LABELS[series])}` };
   if (step.ave !== null) {
     const count = { rank: step.ave, of: AVES_IN_DECADE };
-    return { ...words, count, spoken: `${name}, ${count.rank} sur ${count.of}, ${place}` };
+    return { ...words, count, spoken: `${prayer}, ${count.rank} sur ${count.of}, ${place}` };
   }
-  const spoken = step.prayer === 'pater' ? `${name}. ${SERIES_NAMES[series]}, ${place}` : `${name}, ${place}`;
+  const spoken =
+    step.prayer === 'pater' ? `${prayer}. ${SERIES_NAMES[series]}, ${place}` : `${prayer}, ${place}`;
   return { ...words, count: null, spoken };
 }

@@ -1,81 +1,57 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Fragment, useState } from 'react';
 import { useContentState } from '../../content/content-context';
-import { StillThread } from '../../light/still-thread';
-import { useTodayView } from '../../liturgy/use-today-view';
-import { BackRim } from '../../navigation/back-rim';
+import { usePersonal } from '../../personal/use-personal';
 import { readContentFacts } from '../../sheets/text-provenance';
-import { TextSettingsSheet } from '../../sheets/text-settings-sheet';
-import { SPACE, TARGET } from '../../theme/tokens';
-import { AaMark } from '../../ui/aa-mark';
-import { AppText } from '../../ui/app-text';
 import { KeyboardRoom } from '../../ui/keyboard-room';
-import { BelowStatusBar, Screen, ScreenTitle } from '../../ui/screen';
-import { Touchable } from '../../ui/touchable';
+import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
+import { Row, RowGroup } from '../../ui/rows';
 import { AboutGroup } from './about-group';
-import { CanonNamesGroup } from './canon-names-group';
+import { CanonNamesRow } from './canon-names-row';
 import { MyDataGroup } from './my-data-group';
-import { NO_FRENCH_NOTE, SETTING_GROUPS } from './setting-groups';
-import { SettingLine } from './setting-line';
-import { SettingsBlock } from './settings-block';
+import { ReadingSample } from './reading-sample';
+import { SettingGroupView } from './setting-group-view';
+import { SETTING_GROUPS } from './setting-groups';
 
-/** Écran Réglages : un bloc par groupe, chaque réglage écrit son état en toutes lettres. */
+/** Écran Réglages : ce qui se lit d'abord, puis la messe, le chapelet, le confort, et ce que l'app garde. */
 export function SettingsScreen() {
-  const [isReadingSheetOpen, setReadingSheetOpen] = useState(false);
-  // Effacer ou restaurer remonte le groupe des noms : ses champs repartent des réglages, pas de ce qui était tapé.
+  // Effacer ou restaurer remonte la ligne des noms : ses champs repartent des réglages, pas de ce qui était tapé.
   const [replacedCount, setReplacedCount] = useState(0);
   const { state } = useContentState();
-  const { day } = useTodayView();
   const hasFrench = state.status === 'ready' && readContentFacts(state.content.rows).hasFrench;
   return (
-    <Screen>
-      <KeyboardRoom>
-        <View style={styles.fill}>
-          <StillThread color={day?.color?.color ?? null} />
-          <BelowStatusBar>
-            <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-              <ScreenTitle>Réglages</ScreenTitle>
-              {SETTING_GROUPS.map((group) => (
-                <SettingsBlock key={group.title} title={group.title}>
-                  {group.fields.map((field) => (
-                    <SettingLine
-                      key={field.key}
-                      field={field}
-                      note={field.key === 'language' && !hasFrench ? NO_FRENCH_NOTE : undefined}
-                    />
-                  ))}
-                </SettingsBlock>
-              ))}
-              <CanonNamesGroup key={replacedCount} />
-              <MyDataGroup onReplaced={() => setReplacedCount((count) => count + 1)} />
-              <AboutGroup />
-            </ScrollView>
-          </BelowStatusBar>
-        </View>
-        <BackRim>
-          <Touchable
-            accessibilityLabel="Aa, réglages de lecture"
-            onPress={() => setReadingSheetOpen(true)}
-            style={styles.reading}
-          >
-            <AppText type="ui">Lecture</AppText>
-            <AaMark />
-          </Touchable>
-        </BackRim>
-      </KeyboardRoom>
-      <TextSettingsSheet visible={isReadingSheetOpen} onClose={() => setReadingSheetOpen(false)} />
-    </Screen>
+    <KeyboardRoom>
+      <ScrollPage bottom="alone" header={<PageHeader title="Réglages" />}>
+        {SETTING_GROUPS.map((group) => (
+          <Fragment key={group.id}>
+            <SettingGroupView group={group} hasFrench={hasFrench}>
+              {group.id === 'mass' ? <CanonNamesRow key={replacedCount} /> : undefined}
+            </SettingGroupView>
+            {group.id === 'reading' && <ReadingSample />}
+          </Fragment>
+        ))}
+        <ProfileGroup />
+        <MyDataGroup onReplaced={() => setReplacedCount((count) => count + 1)} />
+        <AboutGroup />
+      </ScrollPage>
+    </KeyboardRoom>
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1 },
-  content: { gap: SPACE[2], paddingBottom: SPACE[6] },
-  reading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACE[2],
-    minHeight: TARGET.large,
-    paddingHorizontal: SPACE[4],
-  },
-});
+/** « Moi » : le chemin vers le prénom et l'image. */
+function ProfileGroup() {
+  const router = useRouter();
+  const { firstName } = usePersonal();
+  return (
+    <>
+      <SectionTitle>Moi</SectionTitle>
+      <RowGroup>
+        <Row
+          title="Mon profil"
+          text={firstName === '' ? 'Prénom et image' : firstName}
+          onPress={() => router.navigate('/profil')}
+        />
+      </RowGroup>
+    </>
+  );
+}

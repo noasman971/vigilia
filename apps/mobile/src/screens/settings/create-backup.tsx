@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { formatBackup, nameBackupFile } from '../../backup/backup-file';
 import { backupPort } from '../../backup/backup-port';
 import { collectBackup } from '../../backup/collect-backup';
@@ -7,10 +7,10 @@ import { todayInPhoneTimeZone } from '../../liturgy/day-view';
 import type { AppSettings } from '../../preferences/settings';
 import { useSettings } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
-import { SPACE } from '../../theme/tokens';
-import { AppText } from '../../ui/app-text';
-import { Button, LinkButton } from '../../ui/button';
-import { DATA_TEXTS, describeBackup } from './my-data-words';
+import { useAppTheme } from '../../theme/app-theme';
+import { STROKE } from '../../theme/tokens';
+import { Row } from '../../ui/rows';
+import { DATA_TEXTS } from './my-data-words';
 import { Outcome, useOutcome } from './outcome';
 
 /** Nom et contenu du fichier. */
@@ -20,11 +20,12 @@ function writeBackup(settings: AppSettings): [name: string, text: string] {
 }
 
 /**
- * « Créer une sauvegarde » : dit d'abord ce que le fichier contient, et qu'il n'est pas protégé. Sur Android, il va dans
- * un dossier choisi, et l'app le dit ; l'envoyer à une autre app vient en second. La feuille de partage, seul chemin sur
- * iOS, ne dit pas si la personne a gardé le fichier : l'app n'affirme alors rien.
+ * « Créer une sauvegarde ». Sur Android, le fichier va dans un dossier choisi, et l'app le dit ; l'envoyer à une autre
+ * app vient en second. La feuille de partage, seul chemin sur iOS, ne dit pas si la personne a gardé le fichier : l'app
+ * n'affirme alors rien. Ce que le fichier contient se lit au-dessus (`MyDataGroup`).
  */
-export function CreateBackup({ hasReminders }: { readonly hasReminders: boolean }) {
+export function CreateBackup() {
+  const { colors } = useAppTheme();
   const { settings } = useSettings();
   const { sentence, show, forget } = useOutcome();
   const [isBusy, setBusy] = useState(false);
@@ -49,16 +50,14 @@ export function CreateBackup({ hasReminders }: { readonly hasReminders: boolean 
       return false;
     }, DATA_TEXTS.notCreated);
   return (
-    <View style={styles.line}>
-      <AppText type="ui">{describeBackup(hasReminders)}</AppText>
-      <Button label={DATA_TEXTS.create} onPress={backupPort.canSave ? save : send} style={styles.button} />
-      {backupPort.canSave && <LinkButton label={DATA_TEXTS.send} onPress={send} style={styles.button} />}
+    <View>
+      <Row title={DATA_TEXTS.create} onPress={backupPort.canSave ? save : send} />
+      {backupPort.canSave && (
+        <View style={{ borderTopWidth: STROKE.hair, borderColor: colors.hairline }}>
+          <Row title={DATA_TEXTS.send} onPress={send} />
+        </View>
+      )}
       <Outcome sentence={sentence} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  line: { gap: SPACE[3] },
-  button: { alignSelf: 'flex-start' },
-});

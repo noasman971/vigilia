@@ -3,23 +3,28 @@ import { OFFICE_HOURS, type OfficeHour } from '@vigilia/liturgy-engine';
 
 type HourName = {
   readonly name: string;
+  /** Titre en tête du texte. */
+  readonly latinTitle: string;
   /** Nom dans l'adresse : `/office?heure=complies`. */
   readonly address: string;
 };
 
 const HOUR_NAMES: Readonly<Record<OfficeHour, HourName>> = {
-  matins: { name: 'Matines', address: 'matines' },
-  lauds: { name: 'Laudes', address: 'laudes' },
-  prime: { name: 'Prime', address: 'prime' },
-  terce: { name: 'Tierce', address: 'tierce' },
-  sext: { name: 'Sexte', address: 'sexte' },
-  none: { name: 'None', address: 'none' },
-  vespers: { name: 'Vêpres', address: 'vepres' },
-  compline: { name: 'Complies', address: 'complies' },
+  matins: { name: 'Matines', latinTitle: 'Ad Matutinum', address: 'matines' },
+  lauds: { name: 'Laudes', latinTitle: 'Ad Laudes', address: 'laudes' },
+  prime: { name: 'Prime', latinTitle: 'Ad Primam', address: 'prime' },
+  terce: { name: 'Tierce', latinTitle: 'Ad Tertiam', address: 'tierce' },
+  sext: { name: 'Sexte', latinTitle: 'Ad Sextam', address: 'sexte' },
+  none: { name: 'None', latinTitle: 'Ad Nonam', address: 'none' },
+  vespers: { name: 'Vêpres', latinTitle: 'Ad Vesperas', address: 'vepres' },
+  compline: { name: 'Complies', latinTitle: 'Ad Completorium', address: 'complies' },
 };
 
 /** « Complies ». */
 export const nameHour = (hour: OfficeHour): string => HOUR_NAMES[hour].name;
+
+/** « Ad Completorium ». */
+export const nameHourInLatin = (hour: OfficeHour): string => HOUR_NAMES[hour].latinTitle;
 
 /** Mot de l'heure dans une adresse. */
 export const formatHourAddress = (hour: OfficeHour): string => HOUR_NAMES[hour].address;

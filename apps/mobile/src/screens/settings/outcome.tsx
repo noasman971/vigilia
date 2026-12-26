@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { SpokenStatus } from '../../accessibility/spoken-status';
+import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 
 /**
@@ -27,7 +28,11 @@ export function useOutcome() {
 export function Outcome({ sentence }: { readonly sentence: string | null }) {
   return (
     <SpokenStatus sentence={sentence}>
-      {sentence !== null && <AppText type="ui">{sentence}</AppText>}
+      {sentence !== null && (
+        <AppText type="small" style={{ paddingBottom: SPACE[4] }}>
+          {sentence}
+        </AppText>
+      )}
     </SpokenStatus>
   );
 }

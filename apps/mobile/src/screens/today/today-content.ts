@@ -1,84 +1,54 @@
 /**
- * Ce que montre l'écran Aujourd'hui, prêt à afficher. Pur : le moteur et l'instantané du calendrier arrivent
- * en arguments.
+ * Ce que montre l'accueil, prêt à afficher. Pur : le moteur et l'instantané du calendrier arrivent en arguments.
  */
 import type { CalendarData } from '@vigilia/content-schema';
 import { nameCelebration, type CelebrationName } from '../../liturgy/celebration-name.ts';
-import { describeColorLines, type ColorLine } from '../../liturgy/color-lines.ts';
-import { addDays, describeDay, type DayView, type MassSummary } from '../../liturgy/day-view.ts';
+import { addDays, describeDay, type DayView } from '../../liturgy/day-view.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
+import { readGospel, readGospelReference } from '../../liturgy/gospel.ts';
 import { findShownMass } from '../../liturgy/shown-mass.ts';
-import { describeMassDetail, type MassDetail } from './mass-detail.ts';
-import { findOpeningWords, type OpeningWords } from './opening-words.ts';
-
-/** Messe montrée d'abord : son texte, ou le fait qu'il n'a pas pu être préparé. */
-export type ShownMass =
-  | { readonly status: 'ready'; readonly words: OpeningWords | null; readonly detail: MassDetail | null }
-  | { readonly status: 'failed' };
 
 export type TodayContent = {
   readonly day: DayView;
-  readonly colorLines: readonly ColorLine[];
   readonly celebration: CelebrationName;
-  readonly shownMass: ShownMass;
-  /** Rang de cette messe parmi celles du jour, à partir de 1 ; `null` s'il n'y en a qu'une. */
-  readonly shownPlace: number | null;
+  /** Référence latine de l'évangile, ou `null` : il se lit dans le texte continu du jour. */
+  readonly gospelReference: string | null;
   /** Lendemain, ou `null` s'il ne se calcule pas. */
   readonly tomorrow: DayView | null;
 };
 
-function readShownMass(engine: AppEngine, date: string, summary: MassSummary | null): ShownMass {
-  if (summary === null) return { status: 'failed' };
+/** Un calcul qui échoue n'emporte pas la page : ce qu'il donnait manque seulement. */
+function tryRead<T>(read: () => T): T | null {
   try {
-    const mass = engine.mass(date, summary.massNumber);
-    const plan = engine.plan(date).masses.find(({ massNumber }) => massNumber === summary.massNumber);
-    const detail = plan === undefined ? null : describeMassDetail(plan, mass);
-    return { status: 'ready', words: findOpeningWords(mass), detail };
-  } catch {
-    // Le jour reste affiché : seule la messe manque, et l'écran le dit.
-    return { status: 'failed' };
+    return read();
+  } catch (error) {
+    // Sans la date : le journal du téléphone n'a pas à dire quel jour on prie.
+    console.warn('Partie de l’accueil non calculée.', error);
+    return null;
   }
 }
 
-function readTomorrow(engine: AppEngine, data: CalendarData, date: string): DayView | null {
-  try {
-    return describeDay(engine, data, addDays(date, 1));
-  } catch {
-    return null;
-  }
+function readReference(engine: AppEngine, { date, ...day }: DayView): string | null {
+  const mass = findShownMass(day);
+  if (mass === null || mass.isFullText) return null;
+  const gospel = readGospel(engine.mass(date, mass.massNumber));
+  return gospel === null ? null : readGospelReference(gospel);
 }
 
 /**
- * Contenu d'Aujourd'hui.
- * @throws si le jour lui-même ne se calcule pas : l'écran montre alors l'erreur.
+ * Contenu de l'accueil.
+ * @throws si le jour lui-même ne se calcule pas.
  */
 export function describeToday(engine: AppEngine, data: CalendarData, date: string): TodayContent {
   const day = describeDay(engine, data, date);
-  const summary = findShownMass(day);
   return {
     day,
-    colorLines: describeColorLines(day),
-    celebration: nameCelebration(summary, day.dayOfWeek),
-    shownMass: readShownMass(engine, date, summary),
-    shownPlace: summary === null || day.masses.length < 2 ? null : day.masses.indexOf(summary) + 1,
-    tomorrow: readTomorrow(engine, data, date),
+    celebration: nameCelebration(findShownMass(day), day.dayOfWeek),
+    gospelReference: tryRead(() => readReference(engine, day)),
+    tomorrow: tryRead(() => describeDay(engine, data, addDays(date, 1))),
   };
 }
 
-/** Contenu d'Aujourd'hui, ou `null` si le jour ne se calcule pas. */
-export function readToday(engine: AppEngine, data: CalendarData, date: string): TodayContent | null {
-  try {
-    return describeToday(engine, data, date);
-  } catch (error) {
-    console.warn('Jour liturgique non calculé.', error);
-    return null;
-  }
-}
-
-const COUNT_WORDS: Readonly<Record<number, string>> = { 2: 'deux', 3: 'trois' };
-
-/** « trois messes », ou `null` pour une seule. */
-export function describeMassCount(day: Pick<DayView, 'masses'>): string | null {
-  const count = day.masses.length;
-  return count < 2 ? null : `${COUNT_WORDS[count] ?? count} messes`;
-}
+/** Contenu de l'accueil, ou `null` si le jour ne se calcule pas. */
+export const readToday = (engine: AppEngine, data: CalendarData, date: string): TodayContent | null =>
+  tryRead(() => describeToday(engine, data, date));

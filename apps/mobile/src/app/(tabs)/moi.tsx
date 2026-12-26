@@ -1,9 +1,5 @@
-import { PageTitle, ScrollPage } from '../../ui/page';
+import { MeScreen } from '../../screens/me/me-screen';
 
 export default function MeRoute() {
-  return (
-    <ScrollPage bottom="tabs">
-      <PageTitle>Moi</PageTitle>
-    </ScrollPage>
-  );
+  return <MeScreen />;
 }

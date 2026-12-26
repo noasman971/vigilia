@@ -1,24 +1,27 @@
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
-import { useTitleFit } from '../../reading/use-reading-column';
+import { useFavourite } from '../../personal/use-personal';
+import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE } from '../../theme/tokens';
+import { SPACE, TARGET } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { LinkButton } from '../../ui/button';
-import { TitlePageDate } from '../../ui/date-button';
-import { ColorLineRow } from '../../ui/day-lines';
-import { DoubleRule } from '../../ui/double-rule';
 import { formatLongDate } from '../../ui/liturgical-words';
+import { PAGE_MARGIN } from '../../ui/page';
+import { RoundButton } from '../../ui/pills';
 import { resolvePageTitle } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
 import { useHourChoice } from './hour-choice';
+import { HourCover } from './hour-cover';
+import { HourGrid } from './hour-grid';
 import type { HourHeading, SaidOffice } from './hour-heading';
 import { formatHourKey, type HourAddress } from './hour-place';
 import { findOtherDay } from './hour-request';
-import { HourGrid } from './hour-grid';
-import { nameHour } from './hours';
+import { nameHour, nameHourInLatin } from './hours';
+import { TitleDot } from './title-dot';
 
 /** « vendredi 25 décembre ». */
 const formatDay = (date: string): string => formatLongDate(date, false).toLowerCase();
@@ -33,26 +36,35 @@ function describeEvening({ nextDay, vespers }: SaidOffice): string | null {
   return `${vespers === 'first' ? 'Premières Vêpres' : 'Office'} du ${formatDay(nextDay)}`;
 }
 
-/** Page de titre d'une heure : son jour, toujours écrit ; son nom ; l'office qu'elle dit ; les heures du jour. */
+/** Haut de la page d'une heure : la gravure et la date, les huit heures, puis le titre de l'heure et son office. */
 export function HourHeadingView({ heading }: { readonly heading: HourHeading }) {
-  const { shape } = useAppTheme();
-  const name = nameHour(heading.hour);
-  const titleSize = resolvePageTitle(shape, useTitleFit(name));
-  const titleRef = useFocusIfChosen(formatHourKey(heading));
+  const { office } = heading;
   return (
     <View>
-      <TitlePageDate date={heading.date} />
-      <OtherDayLink shown={heading} />
-      <DoubleRule />
-      <View style={styles.titlePage}>
-        <AppText ref={titleRef} type="part" heading style={[styles.centered, titleSize]}>
-          {name}
-        </AppText>
-        {heading.office !== null && <OfficeLines office={heading.office} />}
-        <YearNotice isVerified={heading.isVerifiedYear} isCentered />
+      <FullWidthHead heading={heading} />
+      <HourTitle shown={heading} />
+      {office !== null && <OfficeLines office={office} />}
+      <YearNotice isVerified={heading.isVerifiedYear} />
+    </View>
+  );
+}
+
+/** Ce qui sort de la colonne du texte. Son fond est opaque : le fil de la page ne commence qu'au titre de l'heure. */
+function FullWidthHead({ heading }: { readonly heading: HourHeading }) {
+  const { colors, shape } = useAppTheme();
+  const { left, right } = useSafeAreaInsets();
+  const { paddingLeft, paddingRight, columnWidth } = useReadingColumn();
+  const bleed = { marginLeft: -paddingLeft - left, marginRight: -paddingRight - right };
+  const sides = shape.isWide
+    ? { paddingLeft: paddingLeft + left, paddingRight: paddingRight + right }
+    : { paddingLeft: PAGE_MARGIN + left, paddingRight: PAGE_MARGIN + right };
+  return (
+    <View style={[styles.head, bleed, { backgroundColor: colors.background }]}>
+      <HourCover date={heading.date} color={heading.office?.colorLine?.color ?? null} />
+      <View style={[styles.hours, sides]}>
+        <HourGrid shown={heading} width={shape.isWide ? columnWidth : shape.width - 2 * PAGE_MARGIN} />
+        <OtherDayLink shown={heading} />
       </View>
-      <DoubleRule isEnd />
-      <HourGrid shown={heading} />
     </View>
   );
 }
@@ -73,37 +85,57 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
   );
 }
 
+/** « Ad Laudes », et son cœur. Le lecteur d'écran dit le nom français de l'heure. */
+function HourTitle({ shown }: { readonly shown: HourAddress }) {
+  const { shape } = useAppTheme();
+  const titleRef = useFocusIfChosen(formatHourKey(shown));
+  const { isKept, toggle } = useFavourite({ kind: 'hour', id: shown.hour });
+  const title = nameHourInLatin(shown.hour);
+  const fit = useTitleFit(title);
+  const titleSize = resolvePageTitle(shape, { ...fit, columnWidth: fit.columnWidth - TARGET.normal });
+  return (
+    <View style={styles.titleRow}>
+      <TitleDot lineHeight={TARGET.normal} />
+      <AppText
+        ref={titleRef}
+        type="part"
+        heading
+        accessibilityLabel={nameHour(shown.hour)}
+        style={[styles.title, titleSize]}
+      >
+        {title}
+      </AppText>
+      <RoundButton
+        icon="heart"
+        label={isKept ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+        isActive={isKept}
+        onPress={toggle}
+      />
+    </View>
+  );
+}
+
 function OfficeLines({ office }: { readonly office: SaidOffice }) {
-  const { title, colorLine } = office;
+  const { title } = office;
   const evening = describeEvening(office);
   return (
     <>
-      <AppText
-        type="ui"
-        family={FONT.text}
-        language={title === null ? 'fr' : 'la'}
-        textBreakStrategy="balanced"
-        style={styles.centered}
-      >
+      <AppText type="ui" family={FONT.text} tone="inkSoft" language={title === null ? 'fr' : 'la'}>
         {title ?? 'Cet office n’a pas de titre dans nos textes.'}
       </AppText>
       {evening !== null && (
-        <AppText type="ui" family={FONT.text} tone="inkSoft" numerals="oldstyle" style={styles.centered}>
+        <AppText type="ui" family={FONT.text} tone="inkSoft" numerals="oldstyle">
           {evening}
         </AppText>
-      )}
-      {colorLine === null ? (
-        <AppText type="ui" family={FONT.text} style={styles.centered}>
-          Couleur non déterminée.
-        </AppText>
-      ) : (
-        <ColorLineRow line={colorLine} isCentered />
       )}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  centered: { textAlign: 'center' },
-  titlePage: { gap: SPACE[3], paddingVertical: SPACE[4] },
+  // La page de lecture laisse un blanc en haut de son texte : la gravure le reprend.
+  head: { marginTop: -SPACE[3] },
+  hours: { gap: SPACE[2], paddingTop: SPACE[4], paddingBottom: SPACE[4] },
+  titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: TARGET.normal },
+  title: { flexGrow: 1, flexShrink: 1 },
 });

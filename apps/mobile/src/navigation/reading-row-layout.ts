@@ -1,96 +1,106 @@
-/** Mesures de la rangée de lecture (« Parties », flèches, « Aa ») dans une largeur donnée. Pur. */
-import { selectScreenMargins, type ScreenShape } from '../layout/screen-shape.ts';
-import { SPACE, STROKE, TARGET } from '../theme/tokens.ts';
+/** Mesures de la barre de lecture flottante (flèches, nom du lieu, « Aa ») dans une largeur donnée. Pur. */
+import type { ScreenShape } from '../layout/screen-shape.ts';
+import { SPACE, TARGET } from '../theme/tokens.ts';
 import { TYPE } from '../theme/typography.ts';
-import { RIM_ICON_SIZE } from './tabs.ts';
 
-type Spacing = {
-  /** Marge de « Parties », du côté du bord. */
-  readonly start: number;
-  /** Blanc après le nom du lieu. */
-  readonly nameGap: number;
-  readonly arrowWidth: number;
-  /** Blanc avant le filet de « Aa ». */
-  readonly aaGap: number;
-  /** Marge de chaque côté de « Aa ». */
-  readonly aaPadding: number;
-};
-
-export type ReadingRowLayout = Spacing & {
-  /** Hauteur, filet compris, sans la ligne « Revenir à ». */
+export type ReadingRowLayout = {
+  /** Largeur de la pastille, sans ses marges de côté. */
+  readonly width: number;
+  /** Hauteur de la pastille : deux lignes de nom, ou un nom et « puis Kyrie ». */
   readonly height: number;
-  /** Faux : l'icône de « Parties » laisse sa place aux noms. */
-  readonly hasIcon: boolean;
-  /** Lignes que peut prendre le nom du lieu ; 0 : la rangée ne dit que « Parties ». */
-  readonly nameLines: 0 | 1 | 2;
-  readonly labelLineHeight: number;
-  readonly nameLineHeight: number;
+  /** Blanc sous la pastille, au-dessus des onglets. */
+  readonly gapBelow: number;
+  /** Blanc gardé entre la fin du texte et la pastille. */
+  readonly gapAbove: number;
+  readonly arrowWidth: number;
+  readonly aaWidth: number;
+  /** Faux : le petit chevron laisse sa place au nom. */
+  readonly hasChevron: boolean;
+  /** Largeur que peut prendre le nom du lieu. */
+  readonly nameRoom: number;
+  /** Corps du nom, en dp : celui d'un bouton, ou moins si le plus long mot n'y tenait pas entier. */
+  readonly nameSize: number;
+  /** Corps de « puis Kyrie », en dp. */
+  readonly nextSize: number;
 };
 
-const ROOMY = { nameGap: SPACE[2], arrowWidth: 52, aaGap: SPACE[4], aaPadding: SPACE[4] } as const;
-const TIGHT: Spacing = {
-  start: SPACE[3],
-  nameGap: SPACE[1],
-  arrowWidth: TARGET.normal,
-  aaGap: SPACE[3],
-  aaPadding: SPACE[3],
-};
-/** Blanc entre l'icône et les noms. */
-export const PARTS_ICON_GAP = SPACE[3];
+/** Marge de chaque côté de la barre, en dp. */
+export const READING_ROW_SIDE = 10;
+/** Blanc entre les bouts ronds de la pastille et ses boutons. */
+export const READING_ROW_PADDING = SPACE[1];
+/** Blanc entre le nom et son chevron. */
+export const CHEVRON_GAP = SPACE[1];
+/** Côté du chevron, en dp à 100 %. */
+export const CHEVRON_SIZE = 17;
+/** Interligne des deux lignes de la barre. */
+export const NAME_LEADING = 1.25;
 
+const MAX_WIDTH = 600;
+const LEAST_HEIGHT = 50;
 /** Largeur de « Aa » (`ui/aa-mark.tsx`), en dp à 100 %. */
-const AA_WIDTH = 26.1;
+const AA_WIDTH = 25.6;
 
 /**
- * Largeurs mesurées dans EB Garamond 600, en part du corps. `word` : « Postcommunion » et « Communicantes », les
- * mots les plus longs ; tout autre nom de la messe y tient sur deux lignes. `line` : le plus long nom, d'un trait.
+ * Largeurs mesurées dans Noto Sans 600, en part du corps. `word` : « Postcommunion », le mot le plus long.
+ * `line` : « Prières au bas de l'autel », le nom courant le plus long.
  */
-const WIDTH_EM = { label: 2.76, word: 6.75, line: 11.6 } as const;
+const WIDTH_EM = { word: 8, line: 11.6 } as const;
+/** Blanc après le nom (`reading-row.tsx`), en part du corps. */
+const SLACK_EM = 0.26;
 
-/** Interlignes serrés de la maquette C : trois lignes tiennent dans une barre basse. */
-const LEADING = { label: 1.1, name: 1.15 } as const;
-
-/** Largeur sous laquelle un nom de lieu serait coupé au milieu d'un mot. */
+/** Place qu'il faut à la barre, marges comprises, pour ne couper aucun mot. */
 export const measureLeastReadingRow = (shape: ScreenShape): number =>
-  measureCommands(shape, TIGHT) + measureName(WIDTH_EM.word, shape);
+  2 * READING_ROW_SIDE +
+  measureCommands(shape, TARGET.minimum) +
+  (WIDTH_EM.word + SLACK_EM) * TYPE.label.size * shape.fontScale;
 
-/** Rangée de lecture dans `width` dp ; `sharesLine` : les onglets sont à côté d'elle. */
-export function describeReadingRow(shape: ScreenShape, width: number, sharesLine: boolean): ReadingRowLayout {
-  const icon = RIM_ICON_SIZE * shape.fontScale + PARTS_ICON_GAP;
-  const roomBeside = (spacing: Spacing) => width - measureCommands(shape, spacing);
-  // Le nom passe avant l'icône, et l'icône avant les grands blancs.
-  const hasName = !shape.isVeryNarrow && roomBeside(TIGHT) >= measureName(WIDTH_EM.word, shape);
-  const least = hasName
-    ? measureName(WIDTH_EM.word, shape)
-    : WIDTH_EM.label * TYPE.small.size * shape.fontScale;
-  const roomy = { ...ROOMY, start: selectStart(shape, sharesLine) };
-  const spacing = roomBeside(roomy) - icon >= least ? roomy : TIGHT;
-  const hasIcon = roomBeside(spacing) - icon >= least;
-  const nameRoom = roomBeside(spacing) - (hasIcon ? icon : 0);
-  const isNameShort = nameRoom >= measureName(WIDTH_EM.line, shape);
-  const nameLines = !hasName ? 0 : isNameShort ? 1 : 2;
-  const labelLineHeight = TYPE.small.size * shape.fontScale * LEADING.label;
-  const nameLineHeight = TYPE.ui.size * shape.fontScale * LEADING.name;
-  const text = labelLineHeight + nameLines * nameLineHeight + 2 * SPACE[1];
-  const height = Math.max(hasName ? TARGET.large : TARGET.normal, text) + STROKE.hair;
-  return { ...spacing, height, hasIcon, nameLines, labelLineHeight, nameLineHeight };
+/** Barre de lecture dans `room` dp ; `sharesLine` : les onglets sont à côté d'elle. */
+export function describeReadingRow(shape: ScreenShape, room: number, sharesLine: boolean): ReadingRowLayout {
+  const { fontScale } = shape;
+  const width = Math.min(MAX_WIDTH, room - 2 * READING_ROW_SIDE);
+  const size = TYPE.label.size * fontScale;
+  const chevron = CHEVRON_SIZE * fontScale + CHEVRON_GAP;
+  const roomBeside = (arrowWidth: number) => width - measureCommands(shape, arrowWidth);
+  // Un long nom passe avant les grandes flèches, et un mot entier avant le chevron.
+  const isRoomy = roomBeside(TARGET.normal) - chevron >= (WIDTH_EM.line + SLACK_EM) * size;
+  const arrowWidth = isRoomy ? TARGET.normal : TARGET.minimum;
+  const hasChevron = roomBeside(arrowWidth) - chevron >= (WIDTH_EM.word + SLACK_EM) * size;
+  const nameRoom = roomBeside(arrowWidth) - (hasChevron ? chevron : 0);
+  const nameSize = Math.min(size, nameRoom / (WIDTH_EM.word + SLACK_EM));
+  // Couché, en grand texte, la barre et les onglets s'empilent : les blancs se serrent.
+  const isTight = sharesLine || shape.isShort;
+  return {
+    width,
+    height: Math.max(LEAST_HEIGHT, 2 * nameSize * NAME_LEADING + 2 * SPACE[1]),
+    gapBelow: isTight ? SPACE[1] : SPACE[3],
+    gapAbove: isTight ? SPACE[1] : SPACE[2],
+    arrowWidth,
+    aaWidth: measureAa(shape),
+    hasChevron,
+    nameRoom,
+    nameSize,
+    nextSize: (nameSize * TYPE.tab.size) / TYPE.label.size,
+  };
 }
 
-const measureName = (em: number, { fontScale }: ScreenShape): number => em * TYPE.ui.size * fontScale;
+const measureAa = ({ fontScale }: ScreenShape): number =>
+  Math.max(TARGET.normal, AA_WIDTH * fontScale + 2 * SPACE[1]);
 
-/** Place prise par tout ce qui n'est ni les noms ni leur icône. */
-const measureCommands = ({ fontScale }: ScreenShape, spacing: Spacing): number =>
-  spacing.start +
-  spacing.nameGap +
-  2 * spacing.arrowWidth +
-  spacing.aaGap +
-  STROKE.hair +
-  2 * spacing.aaPadding +
-  AA_WIDTH * fontScale;
+/** Place prise par tout ce qui n'est ni le nom ni son chevron. */
+const measureCommands = (shape: ScreenShape, arrowWidth: number): number =>
+  2 * READING_ROW_PADDING + 2 * arrowWidth + measureAa(shape);
 
-function selectStart(shape: ScreenShape, sharesLine: boolean): number {
-  if (sharesLine) return SPACE[6];
-  if (!shape.isTablet) return SPACE[4];
-  const { rail, margin } = selectScreenMargins(shape);
-  return rail + margin;
+/** Largeur d'une lettre dans Noto Sans 600, en part du corps, arrondie au-dessus. */
+function estimateLetter(letter: string): number {
+  if (/[\s.,;:!'’ijlIïî()]/u.test(letter)) return 0.31;
+  if (/[frt-]/u.test(letter)) return 0.43;
+  if (/[mwMWŒœÆæ]/u.test(letter)) return 0.95;
+  if (/[\p{Lu}]/u.test(letter)) return 0.68;
+  return 0.6;
+}
+
+/** Vrai si un nom tient d'un trait dans la barre ; sinon il prend les deux lignes. */
+export function fitsOneLine(name: string, { nameRoom, nameSize }: ReadingRowLayout): boolean {
+  const widthEm = [...name].reduce((total, letter) => total + estimateLetter(letter), SLACK_EM);
+  return widthEm * nameSize <= nameRoom;
 }

@@ -48,7 +48,7 @@ const ITEM_LINES: Readonly<Record<Exclude<OmittedItem, 'part'>, LineWriter>> = {
   // Une messe basse ne l'a jamais : le redire chaque jour n'apprendrait rien.
   'kiss-of-peace': (omission, when) =>
     omission.reason === 'rule' ? writeAbsence('baiser de paix')(omission, when) : null,
-  'communion-of-the-faithful': () => 'Communion des fidèles : ce texte viendra plus tard.',
+  'communion-of-the-faithful': () => 'Communion des fidèles : ce texte manque.',
   blessing: writeAbsence('bénédiction'),
 };
 

@@ -57,7 +57,6 @@ function SourceDetails({ content, sources }: SourceDetailsProps) {
           {line}
         </AppText>
       ))}
-      {!facts.hasFrench && <AppText type="ui">Traduction : à venir.</AppText>}
       <AppText type="small" tone="inkSoft" numerals="oldstyle">
         {describeTextVersion(facts)}
       </AppText>

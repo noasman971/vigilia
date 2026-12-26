@@ -53,6 +53,7 @@ const nameSavedData = (hasReminders: boolean): string =>
 /** Dit avant de créer le fichier : ce qu'il contient, et que rien ne le protège. */
 export const describeBackup = (hasReminders: boolean): string =>
   `Une sauvegarde est un fichier à garder où vous voulez. Il contient ${nameSavedData(hasReminders)}. ` +
+  'Votre prénom, votre image, vos favoris, vos intentions, vos jours de prière et vos versets n’y sont pas. ' +
   'Ce fichier n’est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire.';
 
 /** « Sauvegarde du mercredi 23 décembre 2026. » */
@@ -81,10 +82,11 @@ export function describeLeftAside({ reminders, novenas, names }: LeftAsideCount)
  * dans `describeErased`.
  */
 export const describeErasure = (hasReminders: boolean): string =>
-  'Les réglages reviennent à ceux du départ. Les noms saisis au canon, ' +
+  'Les réglages reviennent à ceux du départ. Votre prénom, votre image, vos favoris, vos intentions, vos jours de ' +
+  'prière, vos versets et leurs notes, les noms saisis au canon, ' +
   `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
   'chapelet sont oubliés. Les textes restent. Une sauvegarde gardée hors de l’app n’est pas effacée.';
 
 export const describeErased = (hasReminders: boolean): string =>
-  `Vos réglages, ${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe, l’office et le ` +
-  'chapelet sont effacés.';
+  'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
+  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.`;

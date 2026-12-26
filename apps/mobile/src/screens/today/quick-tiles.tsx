@@ -1,0 +1,69 @@
+import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { useAppTheme } from '../../theme/app-theme';
+import { RADIUS, SPACE } from '../../theme/tokens';
+import { AppText } from '../../ui/app-text';
+import { Icon, type IconName } from '../../ui/icon';
+import { PAGE_MARGIN } from '../../ui/page';
+import { Touchable } from '../../ui/touchable';
+import { useHourLink } from './hour-link';
+
+/** Quatre tuiles : la messe, le chapelet, l'heure du moment, l'angélus. Deux par rangée si le texte est grand. */
+export function QuickTiles({ date }: { readonly date: string }) {
+  const router = useRouter();
+  const { name, isNow, address } = useHourLink();
+  return (
+    <View style={styles.tiles}>
+      <Tile
+        icon="mass"
+        label="Messe"
+        onPress={() => router.navigate({ pathname: '/messe', params: { date } })}
+      />
+      <Tile icon="prayers" label="Chapelet" onPress={() => router.navigate('/chapelet')} />
+      <Tile
+        icon="office"
+        label={name}
+        spoken={isNow ? `${name}, maintenant` : name}
+        onPress={() => router.navigate(address)}
+      />
+      <Tile icon="bell" label="Angélus" onPress={() => router.navigate('/angelus')} />
+    </View>
+  );
+}
+
+type TileProps = {
+  readonly icon: IconName;
+  readonly label: string;
+  readonly spoken?: string;
+  readonly onPress: () => void;
+};
+
+function Tile({ icon, label, spoken = label, onPress }: TileProps) {
+  const { colors, shape } = useAppTheme();
+  return (
+    <Touchable
+      accessibilityLabel={spoken}
+      onPress={onPress}
+      style={[styles.tile, shape.isNarrow && styles.half, { backgroundColor: colors.block }]}
+    >
+      <Icon name={icon} />
+      <AppText type="tab" style={styles.label}>
+        {label}
+      </AppText>
+    </Touchable>
+  );
+}
+
+const styles = StyleSheet.create({
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE[2], padding: PAGE_MARGIN },
+  tile: {
+    flexBasis: 0,
+    flexGrow: 1,
+    alignItems: 'center',
+    gap: SPACE[2],
+    paddingVertical: SPACE[3],
+    borderRadius: RADIUS.card,
+  },
+  half: { flexBasis: '45%' },
+  label: { textAlign: 'center' },
+});

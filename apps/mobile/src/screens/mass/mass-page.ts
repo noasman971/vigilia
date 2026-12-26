@@ -59,6 +59,12 @@ export type MassPage = {
   readonly marks: readonly ReadingMark[];
 };
 
+/** Réglages qui changent la page de la messe. */
+export type MassPageSettings = DisplaySettings & {
+  /** Faux : ni les prières de Léon XIII, ni la ligne qui les dirait omises. */
+  readonly showLowMassPrayers?: boolean;
+};
+
 /** Partie prête : ses blocs, ses repères. */
 type BuiltPart = {
   /** `null` : une ligne seule, que la feuille des parties ne montre pas. */
@@ -200,7 +206,7 @@ function addSignLegend(blocks: readonly MassPageBlock[]): readonly MassPageBlock
  * Construit la page d'une messe.
  * @param mass Messe composée par le moteur (`AppEngine.ordinary`).
  * @param texts Textes de la base, pour un jeton que le moteur aurait laissé.
- * @param settings Rubriques, numéros de versets, noms du pape et de l'évêque.
+ * @param settings Rubriques, numéros de versets, noms du pape et de l'évêque, prières après la messe basse.
  * @param isToday Vrai si la page suit le jour du téléphone. Sans lui, les lignes parlent de « cette messe ».
  * @returns Parties, blocs et repères. Une partie dont les réglages ne laissent rien n'y est pas ; une partie vide y est,
  *   dite manquante.
@@ -208,13 +214,14 @@ function addSignLegend(blocks: readonly MassPageBlock[]): readonly MassPageBlock
 export function buildMassPage(
   mass: ComposedOrdinary,
   texts: TextLookup,
-  settings: DisplaySettings,
+  settings: MassPageSettings,
   isToday = false,
 ): MassPage {
   const omitting: OmittingMass = { massNumber: mass.massNumber, isToday };
   const context: PageContext = { mass: omitting, resolve: createTokenResolver(texts), settings };
   const isGloriaMoved = hasGloriaInCollectPart(mass);
   const built = mass.parts
+    .filter(({ key }) => key !== 'leonine-prayers' || settings.showLowMassPrayers !== false)
     .map((part) => {
       const names = mass.isFullText ? nameFullText(mass.date) : nameMassPart(part);
       if (part.omission === null) return buildSaidPart(part, names, context);

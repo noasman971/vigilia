@@ -21,12 +21,12 @@ export function BackRim({ children }: { readonly children?: ReactNode }) {
   const bleed = useSideBleed();
   const goBack = useGoBack();
   const side = settings.hand === 'left' && styles.mirrored;
-  const colorsOfRim = { backgroundColor: colors.rim, borderColor: colors.hairline };
+  const colorsOfRim = { backgroundColor: colors.background, borderColor: colors.hairline };
   return (
     <View style={[styles.rim, side, colorsOfRim, bleed, { paddingBottom: bottom }]}>
       <Touchable onPress={goBack} style={styles.back}>
-        <Icon name="left" />
-        <AppText type="ui">Retour</AppText>
+        <Icon name="arrowLeft" />
+        <AppText type="label">Retour</AppText>
       </Touchable>
       {children}
     </View>

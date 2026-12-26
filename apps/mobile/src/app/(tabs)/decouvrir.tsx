@@ -1,9 +1,5 @@
-import { PageTitle, ScrollPage } from '../../ui/page';
+import { DiscoverScreen } from '../../screens/discover/discover-screen';
 
 export default function DiscoverRoute() {
-  return (
-    <ScrollPage bottom="tabs">
-      <PageTitle>Découvrir</PageTitle>
-    </ScrollPage>
-  );
+  return <DiscoverScreen />;
 }

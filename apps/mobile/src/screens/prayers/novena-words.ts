@@ -19,7 +19,6 @@ export const NOVENA_TEXTS = {
   prayers: 'Prières de chaque jour',
   choosePrayers: 'Choisir les prières',
   noPrayer: 'Aucune prière choisie. Priez avec votre livre, ou choisissez-en ici.',
-  noText: 'Nos textes n’ont pas de neuvaine : vous choisissez les prières à dire chaque jour.',
   change: 'Changer de jour ou de prières',
   day: 'Aujourd’hui',
   beginToday: 'Commencer aujourd’hui',

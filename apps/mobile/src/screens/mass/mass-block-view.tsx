@@ -10,13 +10,15 @@ import {
   TranslationNote,
 } from '../../reading/page-lines';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE, STROKE } from '../../theme/tokens';
+import { RADIUS, SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
 import { useMassActions } from './mass-actions';
 import type { MassScreenBlock } from './mass-blocks';
+import { MassEngraving } from './mass-engraving';
 import { MassHeadingView } from './mass-heading-view';
+import { MassPartHeading } from './mass-part-heading';
 
 /** Rend un bloc de la page. Fonction du module : la même à chaque rendu, sinon 300 blocs se redessinent. */
 export function renderMassBlock(block: MassScreenBlock): JSX.Element {
@@ -29,6 +31,10 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
       return <MassTranslationNote language={block.language} />;
     case 'liturgicalActionNote':
       return <PageNote text="Ce jour-là, l’action liturgique tient lieu de l’ordinaire de la messe." />;
+    case 'partTitle':
+      return <MassPartHeading block={block} />;
+    case 'engraving':
+      return <MassEngraving block={block} />;
     case 'omission':
       return <OmissionLine block={block} />;
     case 'source':
@@ -59,10 +65,12 @@ function FoldButton({ isOpen }: { readonly isOpen: boolean }) {
     <Touchable
       accessibilityState={{ expanded: isOpen }}
       onPress={toggleFold}
-      style={[styles.fold, { borderColor: colors.hairline }]}
+      style={[styles.fold, { backgroundColor: colors.block }]}
     >
-      <AppText type="ui">Lire ces prières</AppText>
-      <Icon name={isOpen ? 'up' : 'down'} />
+      <AppText type="label" style={styles.foldWords}>
+        Lire ces prières
+      </AppText>
+      <Icon name={isOpen ? 'up' : 'down'} size={20} color={colors.inkSoft} />
     </Touchable>
   );
 }
@@ -73,9 +81,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     gap: SPACE[2],
-    marginTop: SPACE[2],
+    marginTop: SPACE[1],
     marginBottom: SPACE[4],
-    borderTopWidth: STROKE.hair,
-    borderBottomWidth: STROKE.hair,
+    paddingHorizontal: SPACE[4],
+    borderRadius: RADIUS.card,
   },
+  foldWords: { flexGrow: 1, flexShrink: 1 },
 });

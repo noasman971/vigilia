@@ -19,8 +19,8 @@ type ReadingControlsProps = {
   readonly tab: ReadingTab;
   /** Titre de la feuille des parties : « Parties de la messe ». */
   readonly title: string;
-  /** Couleur de la lampe, sur la ligne en cours. */
-  readonly color: LiturgicalColor;
+  /** Couleur du jour. Sans effet ici : la pastille de la partie en cours est rouge tous les jours. */
+  readonly color?: LiturgicalColor;
   readonly parts: readonly ReadingPart[];
   /** Repères de la page entière. */
   readonly marks: readonly ReadingMark[];
@@ -33,9 +33,9 @@ type ReadingControlsProps = {
   readonly command: (run: (page: ReadingController) => void) => void;
 };
 
-/** Rangée de lecture et feuilles d'une page de prière. */
+/** Barre de lecture et feuilles d'une page de prière. */
 export function ReadingControls(props: ReadingControlsProps) {
-  const { tab, title, color, parts, marks, markId, returnTarget, sheet, onOpenSheet, command } = props;
+  const { tab, title, parts, marks, markId, returnTarget, sheet, onOpenSheet, command } = props;
   const close = () => onOpenSheet({ ...sheet, name: null });
   const open = (name: OpenSheet['name']) => onOpenSheet({ name, sourcePartId: null });
   const comeBack =
@@ -43,14 +43,16 @@ export function ReadingControls(props: ReadingControlsProps) {
       ? null
       : { title: returnTarget.title, onPress: () => command((page) => page.goBack()) };
   const sourcePart = parts.find(({ id }) => id === sheet.sourcePartId);
-  const hasStep = (direction: -1 | 1) => findNeighbourStep(marks, markId ?? '', direction) !== null;
+  const previous = findNeighbourStep(marks, markId ?? '', -1);
+  const next = findNeighbourStep(marks, markId ?? '', 1);
   return (
     <>
       <ReadingRow
         tab={tab}
         place={findReadPlace(marks, markId)}
-        onPrevious={hasStep(-1) ? () => command((page) => page.step(-1)) : null}
-        onNext={hasStep(1) ? () => command((page) => page.step(1)) : null}
+        nextTitle={next?.title}
+        onPrevious={previous !== null ? () => command((page) => page.step(-1)) : null}
+        onNext={next !== null ? () => command((page) => page.step(1)) : null}
         onOpenParts={() => open('parts')}
         onOpenTextSettings={() => {
           // La ligne lue se note avant le premier réglage : la feuille ouverte, la page ne défile plus.
@@ -67,11 +69,10 @@ export function ReadingControls(props: ReadingControlsProps) {
         marks={marks}
         currentMarkId={markId}
         omittedWords={parts.find(({ isOmitted }) => isOmitted)?.omittedWords ?? ''}
-        color={color}
         onJump={(id) => command((page) => page.jumpTo(id))}
         comeBack={comeBack}
       />
-      <TextSettingsSheet visible={sheet.name === 'text'} onClose={close} />
+      <TextSettingsSheet tab={tab} visible={sheet.name === 'text'} onClose={close} />
       <SourceSheet
         visible={sheet.name === 'source'}
         onClose={close}

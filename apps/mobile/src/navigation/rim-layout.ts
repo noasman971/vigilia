@@ -9,7 +9,7 @@ import { describeReadingRow, measureLeastReadingRow, type ReadingRowLayout } fro
 import { fitFlatRow, measureLeastTabs, RIM_ICON_SIZE } from './tabs.ts';
 
 export type RimLayout = {
-  /** Vrai : la rangée de lecture et les onglets se partagent une ligne (téléphone couché). */
+  /** Vrai : la barre de lecture et les onglets se partagent une ligne (téléphone couché). */
   readonly isOneLine: boolean;
   /** Largeur des onglets sur cette ligne ; 0 si chaque barre a la sienne. */
   readonly tabsWidth: number;
@@ -21,7 +21,7 @@ export type RimLayout = {
   /** Barre d'onglets entière, filet compris, sans la marge du système. */
   readonly tabRimHeight: number;
   readonly readingRow: ReadingRowLayout;
-  /** Onglets et rangée de lecture ensemble, côte à côte ou l'un sur l'autre. */
+  /** Onglets et barre de lecture ensemble, blancs compris, côte à côte ou l'une sur l'autre. */
   readonly readingRimHeight: number;
 };
 
@@ -30,16 +30,17 @@ export function describeRimLayout(shape: ScreenShape): RimLayout {
   const tabsWidth = shareLine(shape);
   const isOneLine = tabsWidth > 0;
   const readingRow = describeReadingRow(shape, shape.width - tabsWidth, isOneLine);
+  const readingHeight = readingRow.gapBelow + readingRow.height + readingRow.gapAbove;
   const tabs = describeTabRows(shape, isOneLine);
   const readingRimHeight = isOneLine
-    ? Math.max(tabs.tabRimHeight, readingRow.height)
-    : tabs.tabRimHeight + readingRow.height;
+    ? Math.max(tabs.tabRimHeight, readingHeight)
+    : tabs.tabRimHeight + readingHeight;
   return { isOneLine, tabsWidth, ...tabs, readingRow, readingRimHeight };
 }
 
 /**
  * Largeur des onglets quand les deux barres se partagent la ligne : la moitié, comme la maquette, ou un peu moins
- * si la rangée de lecture l'exige. 0 : un nom serait coupé, chaque barre garde sa ligne.
+ * si la barre de lecture l'exige. 0 : un nom serait coupé, chaque barre garde sa ligne.
  */
 function shareLine(shape: ScreenShape): number {
   if (!shape.isShort) return 0;

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { findNovenaDay, moveNovenaToDay, NOVENA_LENGTH, type Novena } from '../../devotions/novena';
 import { SPACE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
-import { Button } from '../../ui/button';
+import { PillButton } from '../../ui/pills';
 import { Stepper } from '../../ui/stepper';
 import { nameNovenaDay, NOVENA_TEXTS } from './novena-words';
 import { PrayerChecklist } from './prayer-checklist';
@@ -40,9 +39,7 @@ export function NovenaSheet({ visible, novena, today, onChange, onStop, onClose 
       <View style={styles.rows}>
         {progress.kind === 'day' ? (
           <>
-            <AppText type="ui" family={FONT.textSemiBold}>
-              {NOVENA_TEXTS.day}
-            </AppText>
+            <AppText type="label">{NOVENA_TEXTS.day}</AppText>
             <Stepper
               label={NOVENA_TEXTS.day}
               value={progress.day}
@@ -54,19 +51,19 @@ export function NovenaSheet({ visible, novena, today, onChange, onStop, onClose 
             />
           </>
         ) : (
-          <Button label={NOVENA_TEXTS.beginToday} onPress={() => moveTo(1)} style={styles.start} />
+          <PillButton label={NOVENA_TEXTS.beginToday} onPress={() => moveTo(1)} style={styles.start} />
         )}
         {isAsking ? (
           <>
             <AppText type="ui">{NOVENA_TEXTS.stopQuestion}</AppText>
-            <Button
+            <PillButton
               label={NOVENA_TEXTS.stopAnswer}
               onPress={() => failures.report(onStop())}
               style={styles.start}
             />
           </>
         ) : (
-          <Button label={NOVENA_TEXTS.stop} onPress={() => setAsking(true)} style={styles.start} />
+          <PillButton label={NOVENA_TEXTS.stop} onPress={() => setAsking(true)} style={styles.start} />
         )}
         <SaveFailure count={failures.count} />
       </View>
