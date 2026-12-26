@@ -20,6 +20,8 @@ export const SETTING_CHOICES = {
   language: ['latin', 'french', 'both'],
   hand: ['left', 'right'],
   bars: ['hide', 'stay'],
+  rosaryForm: ['simple', 'full'],
+  rosaryLanguage: ['latin', 'french', 'both'],
 } as const;
 
 /** Nom latin saisi sous deux formes ; l'app ne décline rien. Vide : le texte garde « N. ». */
@@ -57,6 +59,10 @@ export type AppSettings = {
   readonly rosaryVibration: boolean;
   /** Texte de la prière montré pendant le chapelet. Masqué, il reste le compte. */
   readonly showRosaryText: boolean;
+  /** Chapelet simplifié ou complet (`rosary-forms.ts`). */
+  readonly rosaryForm: (typeof SETTING_CHOICES.rosaryForm)[number];
+  /** Langue des prières du chapelet. Sans texte français dans l'app, il est en latin. */
+  readonly rosaryLanguage: (typeof SETTING_CHOICES.rosaryLanguage)[number];
   readonly resumeReading: boolean;
   readonly popeName: NameForms;
   readonly bishopName: NameForms;
@@ -83,6 +89,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   bars: 'hide',
   rosaryVibration: true,
   showRosaryText: true,
+  rosaryForm: 'simple',
+  rosaryLanguage: 'both',
   resumeReading: true,
   popeName: { accusative: '', ablative: '' },
   bishopName: { accusative: '', ablative: '' },

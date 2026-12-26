@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
-import type { RosaryStep } from '../../devotions/rosary-steps';
+import type { BeadCount } from '../../devotions/rosary-forms';
 import { useAppTheme } from '../../theme/app-theme';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
@@ -12,9 +12,9 @@ import {
   RING_CROSS,
   RING_MEDAL,
   RING_VIEW,
+  type BeadState,
   type RingBead,
 } from './rosary-ring';
-import type { RosaryStepWords } from './rosary-words';
 
 /** Épaisseurs et corps, dans la grille du dessin. */
 const LINE = { cord: 1.5, bead: 1.3, cross: 5 } as const;
@@ -22,15 +22,17 @@ const LINE = { cord: 1.5, bead: 1.3, cross: 5 } as const;
 const COUNT = { rank: 40, largestRank: 66, of: 17, largestOf: 28 } as const;
 
 type RingViewProps = {
-  readonly step: RosaryStep;
-  readonly count: RosaryStepWords['count'];
+  /** Rang du grain allumé (`PrayerStep.bead`). */
+  readonly bead: number;
+  readonly count: BeadCount | null;
   readonly height: number;
 };
 
 /** Le chapelet, le compte au centre. Un dessin : tout ce qu'il dit, la phrase du lecteur d'écran le dit. */
-export function RingView({ step, count, height }: RingViewProps) {
+export function RingView({ bead: lit, count, height }: RingViewProps) {
   const { colors } = useAppTheme();
-  const { beads, isCrossLit } = describeRing(step);
+  const { beads, cross, medal } = describeRing(lit);
+  const medalPaint = useBeadPaint(medal);
   const width = measureRingWidth(height);
   const { x, y, width: gridWidth, height: gridHeight } = RING_VIEW;
   return (
@@ -40,7 +42,7 @@ export function RingView({ step, count, height }: RingViewProps) {
         <Path
           d={RING_CROSS}
           fill="none"
-          stroke={isCrossLit ? colors.rubric : colors.inkSoft}
+          stroke={cross === 'now' ? colors.rubric : colors.inkSoft}
           strokeWidth={LINE.cross}
           strokeLinecap="round"
         />
@@ -49,8 +51,7 @@ export function RingView({ step, count, height }: RingViewProps) {
           cy={RING_MEDAL.y}
           rx={RING_MEDAL.rx}
           ry={RING_MEDAL.ry}
-          fill={colors.block}
-          stroke={colors.inkSoft}
+          {...medalPaint}
           strokeWidth={LINE.bead}
         />
         {beads.map((bead) => (
@@ -62,16 +63,19 @@ export function RingView({ step, count, height }: RingViewProps) {
   );
 }
 
-/** Un grain : vide, déjà dit, ou celui qu'on prie, plus gros et rouge. */
-function Bead({ bead: { x, y, radius, state } }: { readonly bead: RingBead }) {
+/** Encres d'un grain : vide, déjà dit, ou celui qu'on prie, en rouge. */
+function useBeadPaint(state: BeadState): { readonly fill: string; readonly stroke: string } {
   const { colors } = useAppTheme();
   const fill = { next: colors.block, said: colors.inkSoft, now: colors.rubric }[state];
-  const stroke = state === 'now' ? colors.rubric : colors.inkSoft;
-  return <Circle cx={x} cy={y} r={radius} fill={fill} stroke={stroke} strokeWidth={LINE.bead} />;
+  return { fill, stroke: state === 'now' ? colors.rubric : colors.inkSoft };
+}
+
+function Bead({ bead: { x, y, radius, state } }: { readonly bead: RingBead }) {
+  return <Circle cx={x} cy={y} r={radius} {...useBeadPaint(state)} strokeWidth={LINE.bead} />;
 }
 
 type RingCountProps = {
-  readonly count: NonNullable<RosaryStepWords['count']>;
+  readonly count: BeadCount;
   /** Dp pour une unité du dessin. */
   readonly scale: number;
 };

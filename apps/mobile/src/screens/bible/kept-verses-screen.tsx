@@ -1,17 +1,20 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useContentState } from '../../content/content-context';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { PageHeader, ScrollPage } from '../../ui/page';
+import { PageHeader, PageText } from '../../ui/page';
+import { Screen } from '../../ui/screen';
 import { Segments, type Choice } from '../../ui/segments';
-import { describePsalmLink } from './bible-address';
+import { linkToPassage } from './bible-address';
 import type { BibleMark } from './bible-notes';
-import { formatReference, pickVerses, readPsalm, type PsalmVerse } from './psalter';
+import { formatReference, joinVerses, pickVerses } from './reference';
+import { PSALMS, type Shelf } from './shelf';
 import { useBibleNotes } from './use-bible-notes';
+import { useShelf } from './use-shelf';
 import { VerseEntry } from './verse-entry';
 
 type Filter = 'all' | BibleMark['kind'];
@@ -23,47 +26,79 @@ const FILTERS: readonly Choice<Filter>[] = [
   { value: 'note', label: 'Notes' },
 ];
 
-const listLines = (mark: BibleMark): readonly number[] =>
-  mark.kind === 'highlight' ? [mark.line] : mark.kind === 'note' ? mark.lines : [];
+const listVerses = (mark: BibleMark): readonly number[] =>
+  mark.kind === 'highlight' ? [mark.verse] : mark.kind === 'note' ? mark.verses : [];
+
+/** Vrai si la Bible où la marque a été posée est sur ce téléphone. */
+const isReadable = (shelf: Shelf, { bible, book, chapter }: BibleMark): boolean =>
+  chapter <= (shelf.find(bible)?.countChapters(book) ?? 0);
+
+function describeMissing(count: number): string {
+  return count === 1
+    ? 'Une marque est dans une Bible qui n’est pas ouverte.'
+    : `${count} marques sont dans des Bibles qui ne sont pas ouvertes.`;
+}
 
 /** « Mes versets » : surlignés, signets et notes, du plus récent au plus ancien. */
 export function KeptVersesScreen() {
   const [filter, setFilter] = useState<Filter>('all');
-  const { state } = useContentState();
+  const { top, bottom } = useSafeAreaInsets();
+  const shelf = useShelf();
   const { marks } = useBibleNotes();
-  const texts = state.status === 'ready' ? state.content.texts : null;
-  const shown = marks.filter(({ kind }) => filter === 'all' || kind === filter);
+  const wanted = marks.filter(({ kind }) => filter === 'all' || kind === filter);
+  const shown = shelf === null ? [] : wanted.filter((mark) => isReadable(shelf, mark));
+  const missing = wanted.length - shown.length;
   return (
-    <ScrollPage bottom="alone" header={<PageHeader title="Mes versets" />}>
-      <View style={styles.filters}>
-        <Segments label="Montrer" value={filter} choices={FILTERS} onChange={setFilter} isCompact />
+    <Screen>
+      <View style={[styles.fill, { paddingTop: top }]}>
+        <PageHeader title="Mes versets" />
+        <FlatList
+          data={shown}
+          keyExtractor={({ id }) => id}
+          renderItem={({ item }) => (shelf === null ? null : <KeptMark mark={item} shelf={shelf} />)}
+          ListHeaderComponent={
+            <>
+              <View style={styles.filters}>
+                <Segments label="Montrer" value={filter} choices={FILTERS} onChange={setFilter} isCompact />
+              </View>
+              {wanted.length === 0 && <Empty />}
+            </>
+          }
+          ListFooterComponent={
+            missing === 0 ? undefined : (
+              <View style={styles.missing}>
+                <PageText isSoft>{describeMissing(missing)}</PageText>
+              </View>
+            )
+          }
+          contentContainerStyle={{ paddingBottom: SPACE[7] + bottom }}
+        />
       </View>
-      {shown.length === 0 && <Empty />}
-      {texts !== null &&
-        shown.map((mark) => (
-          <KeptMark
-            key={mark.id}
-            mark={mark}
-            verses={pickVerses(readPsalm(texts, mark.psalm), listLines(mark))}
-          />
-        ))}
-    </ScrollPage>
+    </Screen>
   );
 }
 
-type KeptMarkProps = { readonly mark: BibleMark; readonly verses: readonly PsalmVerse[] };
+type KeptMarkProps = { readonly mark: BibleMark; readonly shelf: Shelf };
 
-function KeptMark({ mark, verses }: KeptMarkProps) {
+/** Marque du lecteur, avec le texte de la Bible où il l'a posée. */
+function KeptMark({ mark, shelf }: KeptMarkProps) {
   const router = useRouter();
-  const numbers = verses.map(({ number }) => number);
-  const open = () => router.dismissTo(describePsalmLink(mark.psalm, numbers[0] ?? null));
-  const reference = formatReference(mark.psalm, numbers);
-  if (mark.kind === 'bookmark')
-    return <VerseEntry reference={reference} text="Psaume entier" onPress={open} />;
+  const reading = shelf.find(mark.bible);
+  const book = reading?.books.find(({ id }) => id === mark.book);
+  if (reading === null || book === undefined) return null;
+  const numbers = listVerses(mark);
+  const reference = formatReference(book, mark.chapter, numbers);
+  const open = () => router.dismissTo(linkToPassage(mark, numbers[0] ?? null));
+  if (mark.kind === 'bookmark') {
+    const text = book.id === PSALMS ? 'Psaume entier' : 'Chapitre entier';
+    return <VerseEntry reference={reference} text={text} onPress={open} />;
+  }
+  const verses = pickVerses(reading.readChapter(mark.book, mark.chapter), numbers);
   return (
     <VerseEntry
       reference={reference}
-      words={[{ text: verses.map(({ text }) => text).join(' '), isMatch: false }]}
+      words={[{ text: joinVerses(verses), isMatch: false }]}
+      language={reading.bible.language}
       color={mark.kind === 'highlight' ? mark.color : undefined}
       note={mark.kind === 'note' ? mark.text : undefined}
       onPress={open}
@@ -83,7 +118,9 @@ function Empty() {
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   filters: { paddingHorizontal: SPACE[4], paddingBottom: SPACE[4] },
+  missing: { paddingTop: SPACE[4] },
   empty: {
     marginHorizontal: SPACE[4],
     paddingHorizontal: SPACE[5],

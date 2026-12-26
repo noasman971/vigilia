@@ -1,0 +1,110 @@
+import { memo } from 'react';
+import { StyleSheet, View, type TextStyle } from 'react-native';
+import type { Bible } from '../../library/library-types';
+import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
+import { RunText } from '../../prayer-text/run-text';
+import { useAppTheme } from '../../theme/app-theme';
+import { RADIUS, SPACE, TARGET, type ThemeColors } from '../../theme/tokens';
+import { Icon } from '../../ui/icon';
+import { Touchable } from '../../ui/touchable';
+import type { HighlightColor } from './bible-notes';
+import { describeWash, HIGHLIGHT_NAMES } from './highlight-paint';
+import type { ReadVerse } from './shelf';
+import type { VersePlaces } from './verse-places';
+import { buildAnswerRuns, buildVerseRuns, SECOND_STYLE } from './verse-runs';
+
+/** Blanc au-dessus et au-dessous d'un verset, en part du corps. */
+const VERSE_GAP = 0.225;
+export const NOTE_ICON_SIZE = 15;
+/** Un doigt qui fait défiler la page ne voile pas le verset sous lui, en ms. */
+const PRESS_DELAY = 120;
+/** Souligné d'un verset choisi. */
+export const describeChosen = (colors: ThemeColors): TextStyle => ({
+  textDecorationLine: 'underline',
+  textDecorationStyle: 'dotted',
+  textDecorationColor: colors.rubric,
+});
+
+type VerseLineProps = {
+  readonly verse: ReadVerse;
+  readonly language: Bible['language'];
+  /** Le même verset dans la seconde Bible. */
+  readonly second?: ReadVerse;
+  readonly secondLanguage?: Bible['language'];
+  readonly isChosen: boolean;
+  readonly color: HighlightColor | null;
+  readonly hasNote: boolean;
+  readonly places: VersePlaces;
+  readonly onToggle: (verse: number) => void;
+};
+
+function describeVerse({ verse, second, isChosen, color, hasNote }: VerseLineProps) {
+  const marks = [color !== null && `surligné en ${HIGHLIGHT_NAMES[color]}`, hasNote && 'avec une note'];
+  const texts = [verse, second].flatMap((read) => (read === undefined ? [] : [read.spoken ?? read.text]));
+  return {
+    accessibilityLabel: `${[`Verset ${verse.number}`, ...marks].filter(Boolean).join(', ')} : ${texts.join(' ')}`,
+    accessibilityState: { selected: isChosen },
+  };
+}
+
+/** Verset sur sa ligne, qui se choisit : son numéro rouge, son texte, la seconde Bible dessous, sa note en marge. */
+export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
+  const {
+    verse,
+    language,
+    second,
+    secondLanguage = 'fr',
+    isChosen,
+    color,
+    hasNote,
+    places,
+    onToggle,
+  } = props;
+  const { name: theme, colors } = useAppTheme();
+  const { size } = usePrayerMetrics();
+  return (
+    <Touchable
+      {...describeVerse(props)}
+      unstable_pressDelay={PRESS_DELAY}
+      onPress={() => onToggle(verse.number)}
+      onLayout={({ nativeEvent }) => {
+        places.placeVerses(verse.number, [[verse.number, 0]]);
+        places.placeBlock(verse.number, nativeEvent.layout.y);
+      }}
+      style={[
+        styles.verse,
+        { paddingVertical: size * VERSE_GAP },
+        color !== null && { backgroundColor: describeWash(color, theme) },
+      ]}
+    >
+      {/* Repeint à sa place, un texte se coupe à sa boîte : une vue neuve (voir `AppText`). */}
+      <RunText
+        key={`${theme} ${isChosen}`}
+        runs={buildVerseRuns(verse, language)}
+        style={isChosen ? describeChosen(colors) : undefined}
+      />
+      {second !== undefined && (
+        <View style={styles.second}>
+          <RunText key={theme} base={SECOND_STYLE} runs={buildAnswerRuns(second, secondLanguage)} />
+        </View>
+      )}
+      {hasNote && (
+        <View style={styles.note}>
+          <Icon name="note" size={NOTE_ICON_SIZE} color={colors.rubric} />
+        </View>
+      )}
+    </Touchable>
+  );
+});
+
+const styles = StyleSheet.create({
+  // Déborde de la colonne : le surlignage dépasse un peu le texte, sans le serrer.
+  verse: {
+    minHeight: TARGET.minimum,
+    marginHorizontal: -SPACE[1],
+    paddingHorizontal: SPACE[1],
+    borderRadius: RADIUS.small,
+  },
+  second: { paddingTop: SPACE[1] },
+  note: { position: 'absolute', top: SPACE[2], right: -(NOTE_ICON_SIZE + 1) },
+});

@@ -1,7 +1,7 @@
 /**
  * Groupes et réglages de l'écran Réglages, dans l'ordre et avec les mots de la maquette du 26 décembre 2026. Pur.
  *
- * Un réglage n'est montré que s'il agit. Ceux qui n'agissent pas encore sont dans `HIDDEN_SETTINGS`, avec la
+ * Un réglage n'est montré que s'il agit. Les autres, et ceux du chapelet en cours, sont dans `HIDDEN_SETTINGS`, avec la
  * raison : un test vérifie que chaque réglage de l'app est montré une fois, ou caché avec sa raison.
  */
 import type { AppSettings, NameForms } from '../../preferences/settings.ts';
@@ -95,9 +95,11 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
   },
 ];
 
-/** Réglages que l'écran ne montre pas : sans effet aujourd'hui. */
+/** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
   showExplanations: 'Aucune explication n’est encore écrite ni relue.',
+  rosaryForm: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
+  rosaryLanguage: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

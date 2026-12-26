@@ -1,0 +1,12 @@
+{
+  "id": "chapelet-documents",
+  "name": "Chapelets et méditations, documents du propriétaire",
+  "authors": ["Auteur inconnu"],
+  "edition": "Cinq documents Word sans nom d'auteur ni édition : mystères joyeux, lumineux, douloureux et glorieux (formes simplifiée et complète), et chapelet de la Miséricorde. Aucune adresse publique connue : l'adresse de cette fiche ne mène nulle part, le champ étant obligatoire.",
+  "url": "https://aucune-adresse.invalid/",
+  "license": "Inconnue",
+  "rightsStatus": "a_clarifier",
+  "proof": "Aucune : les documents ne nomment ni auteur, ni traducteur, ni éditeur.",
+  "digitalFile": "Documents Word remis par le propriétaire du projet, tirés en JSON (content/private/chapelets, ignoré par Git). Le signe de la croix et le Notre Père, que les documents ne font que nommer, viennent d'une page préparée par le propriétaire.",
+  "note": "Bibliothèque privée seulement (« npm run contenu:bibliotheque -- --prive »). Les passages de l'Écriture viennent sans doute d'une traduction moderne protégée, et la prière à l'Esprit Saint et le Credo de Nicée de textes liturgiques récents (supposé, non vérifié). À faire avant toute publication : trouver l'auteur des méditations et leur source, demander les accords, ou les remplacer. Textes gardés mot pour mot, fautes comprises ; seule la typographie change (guillemets, apostrophes, espaces)."
+}

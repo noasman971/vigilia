@@ -1,0 +1,15 @@
+{
+  "id": "bible-crampon",
+  "name": "Sainte Bible néo-Crampon Libre",
+  "authors": [
+    "Augustin Crampon, chanoine (traduction d'origine)",
+    "Fraternité de Tibériade (révision, 2022)"
+  ],
+  "edition": "Sainte Bible néo-Crampon Libre, © 2022 Fraternité de Tibériade, révision de la traduction de Crampon faite sur l'hébreu et le grec, 73 livres. Version du fichier inconnue.",
+  "url": "https://ebible.org/details.php?id=francl",
+  "license": "Creative Commons Attribution - Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0)",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Lu le 26 décembre 2026 sur https://ebible.org/francl/copyright.htm et https://ebible.org/details.php?id=francl : « copyright © 2022 Fraternité de Tibériade », sous « Creative Commons Attribution Share-Alike license 4.0 ». Conditions : garder la mention de l'auteur et de la source, dire les changements, partager sous la même licence.",
+  "digitalFile": "Fichiers JSON d'une page de lecture préparée par le propriétaire du projet, qui cite « Néo-Crampon Libre, © 2022 Fraternité de Tibériade, licence CC BY-SA 4.0 ». Hors du dépôt : content/private/bibles, ignoré par Git. Non comparés au fichier publié par eBible.",
+  "note": "Mention demandée par la licence, gardée dans la colonne « credit » de la bibliothèque et à joindre à tout texte partagé. Changements faits ici : aucun mot ; mise en base, et espaces ôtées au début et à la fin des versets. Base séparée du latin, pour que le partage à l'identique ne touche qu'elle. Restent ouverts : l'accord du propriétaire sur CC BY-SA et la compatibilité avec l'App Store (ADR 0011, section 8, point 2). Révision moderne : elle n'est pas l'édition de 1923."
+}

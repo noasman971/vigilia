@@ -56,13 +56,13 @@ Les images du modèle d'Expo (logo d'Expo) ont été retirées le 23 décembre 2
 
 # Gravures
 
-69 gravures anciennes (`assets/gravures/`, 7,12 Mo), toutes du domaine public ou sous CC0 ; aucune image faite par
+71 gravures anciennes (`assets/gravures/`, 7,32 Mo), toutes du domaine public ou sous CC0 ; aucune image faite par
 IA. `vignette` est un détail d'`etienne`. Page d'origine, licence et SHA-256 de l'original et du fichier de
 l'app : `content/sources/assets.json`.
 
 - **D'où elles viennent** : Rijksmuseum, Metropolitan Museum, Cleveland Museum of Art, Internet Archive et Wikimedia
   Commons. Les seize `f-…` viennent du bréviaire romain de Pustet (Ratisbonne, 1888) ; leurs droits ont été examinés
-  pour l'édition, pas planche par planche. Douze viennent de « Die Bibel in Bildern » de Schnorr von Carolsfeld (1860),
+  pour l'édition, pas planche par planche. Quatorze viennent de « Die Bibel in Bildern » de Schnorr von Carolsfeld (1860),
   dont cinq, et `ange`, `david`, sont des réductions de 960 px données par Wikimedia Commons.
 - **Pochoir** : chaque original a été recadré et passé en gris, hors du dépôt. `scripts/build-gravures.mjs` en fait
   un fichier noir dont l'encre est dans le canal alpha (720 px de large au plus). L'app donne la couleur par
@@ -118,6 +118,7 @@ l'app : `content/sources/assets.json`.
 | `m-annonciation` | The Annunciation (The First Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-ascension` | The Ascension (The Second Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-assomption` | The Assumption of the B. V. Mary into Heaven (The Fourth Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-cana` | Les noces de Cana : le Christ change l’eau en vin, « Die Bibel in Bildern », planche 179 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `m-couronnement` | The Coronation of the Blessed Virgin (The Fifth Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-crucifiement` | The Crucifixion of our Lord Jesus Christ (The Fifth Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-epines` | The Crowning with Thorns (The Third Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
@@ -128,6 +129,7 @@ l'app : `content/sources/assets.json`.
 | `m-presentation` | The Presentation (The Fourth Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-recouvrement` | The Finding of our Lord in the Temple (The Fifth Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `m-resurrection` | The Resurrection (The First Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-royaume` | Le Christ prêche sur la montagne, « Die Bibel in Bildern », planche 186 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `m-visitation` | The Visitation (The Second Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
 | `matin` | Sonntagsmorgen (« Geheiliget werde dein Name »), feuille 3 du Vater Unser | Ludwig Richter (1803-1884) | 1856 |
 | `matinee` | Morgenandacht (La prière du matin) | Ludwig Richter (1803-1884), dessin ; graveur non établi | avant 1884, sans doute vers 1861 |

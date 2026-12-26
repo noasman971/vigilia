@@ -8,7 +8,7 @@ import { PAGE_MARGIN } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 
 type RosaryFooterProps = {
-  /** « Suivant », « Prier la dizaine » ou « Terminer ». */
+  /** « Suivant », « Commencer la dizaine » ou « Terminer ». */
   readonly nextLabel: string;
   /** Vrai : l'action principale est plus large que « Précédent ». */
   readonly isNextWide: boolean;

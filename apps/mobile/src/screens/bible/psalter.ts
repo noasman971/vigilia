@@ -1,52 +1,32 @@
 /**
- * Psautier de la base, celui que l'office lit : un psaume, ses versets, et la façon de les citer. Module pur. Aucun mot
- * n'est changé ; les lignes sans numéro (« $ant », au psaume 94) ne sont pas des versets.
+ * Psautier latin de la base de contenu, celui que l'office lit : un psaume et ses versets. Module pur. Aucun mot n'est
+ * changé ; les lignes sans numéro (« $ant », au psaume 94) ne sont pas des versets.
  */
 import type { TextLookup } from '@vigilia/content-reader';
 import { readPsalmFile } from '@vigilia/liturgy-engine';
 import { parseMarkup, showOfficeSigns, spokenTextOf, type Piece } from '@vigilia/text-markup';
+import type { ReadVerse } from './shelf.ts';
 
 /** Dernier psaume. */
 export const PSALM_COUNT = 150;
 
-/** Verset tel que la base le coupe : un demi-verset (« 109:1b ») a sa ligne. */
-export type PsalmVerse = {
-  /** Rang de la ligne dans le psaume, depuis 0 : deux lignes peuvent avoir le même numéro. */
-  readonly line: number;
-  readonly number: number;
-  /** Son numéro d'abord, puis son texte, avec ses signes. */
-  readonly pieces: readonly Piece[];
-  /** Texte seul, sans numéro, signe ni rubrique : pour le partager ou le citer. */
-  readonly text: string;
-  /** Ce que dit le lecteur d'écran. */
-  readonly spoken: string;
-};
-
 const CONTEXT = { domain: 'horas', parentheses: 'rubric' } as const;
 const SAID_KINDS: ReadonlySet<Piece['kind']> = new Set(['text', 'muteVowel']);
+const SPACE_BETWEEN: Piece = { kind: 'text', text: ' ', raw: ' ' };
+
+const joinSaid = (parts: readonly string[]): string => parts.join(' ').replace(/\s+/gu, ' ').trim();
 
 const readSaidText = (pieces: readonly Piece[]): string =>
-  pieces
-    .map((piece) => (SAID_KINDS.has(piece.kind) && 'text' in piece ? piece.text : ''))
-    .join('')
-    .replace(/\s+/gu, ' ')
-    .trim();
+  pieces.map((piece) => (SAID_KINDS.has(piece.kind) && 'text' in piece ? piece.text : '')).join('');
 
-/** « 109:1 » se montre « 1 » : le psaume est déjà nommé en tête. */
-const dropPsalmNumber = (piece: Piece): Piece =>
-  piece.kind === 'verseNumber' ? { ...piece, text: piece.text.replace(/^\d+:/, '') } : piece;
-
-function readVerse(source: string, line: number): PsalmVerse | null {
-  const number = /^\d+:(\d+)/.exec(source)?.[1];
-  const [block] = showOfficeSigns(parseMarkup(source, CONTEXT));
-  if (number === undefined || block === undefined) return null;
-  const pieces = block.pieces.map(dropPsalmNumber);
-  const spoken = spokenTextOf({ ...block, pieces });
-  return { line, number: Number(number), pieces, text: readSaidText(pieces), spoken };
+/** Numéro du verset d'une ligne, « 109:1b » ; `null` si elle n'en a pas. */
+function readLineNumber(line: string): number | null {
+  const number = /^\d+:(\d+)/.exec(line)?.[1];
+  return number === undefined ? null : Number(number);
 }
 
 /** Lignes d'un psaume, telles que dans la base ; aucune s'il ne se lit pas. */
-export function readPsalmLines(texts: TextLookup, psalm: number): readonly string[] {
+function readPsalmLines(texts: TextLookup, psalm: number): readonly string[] {
   try {
     return readPsalmFile({ texts }, psalm)?.lines ?? [];
   } catch (error) {
@@ -55,47 +35,64 @@ export function readPsalmLines(texts: TextLookup, psalm: number): readonly strin
   }
 }
 
+/** Numéro de verset de chaque ligne d'un psaume : la première réserve des marques comptait en lignes. */
+export const listLineNumbers = (texts: TextLookup, psalm: number): readonly (number | null)[] =>
+  readPsalmLines(texts, psalm).map(readLineNumber);
+
+/** Verset et ses lignes : la base en donne deux à un verset long (« 109:1a », « 109:1b »). */
+type VerseLines = { readonly number: number; readonly lines: string[] };
+
+function groupLines(texts: TextLookup, psalm: number): readonly VerseLines[] {
+  const verses: VerseLines[] = [];
+  for (const line of readPsalmLines(texts, psalm)) {
+    const number = readLineNumber(line);
+    if (number === null) continue;
+    const last = verses.at(-1);
+    if (last?.number === number) last.lines.push(line);
+    else verses.push({ number, lines: [line] });
+  }
+  return verses;
+}
+
+/** « 109:1 » se montre « 1 », une fois par verset : le psaume est déjà nommé en tête. */
+function readLine(line: string, isFirst: boolean) {
+  const [block] = showOfficeSigns(parseMarkup(line, CONTEXT));
+  if (block === undefined) return { pieces: [], spoken: '' };
+  const pieces = block.pieces.flatMap((piece): readonly Piece[] => {
+    if (piece.kind !== 'verseNumber') return [piece];
+    return isFirst ? [{ ...piece, text: piece.text.replace(/^\d+:/, '') }] : [];
+  });
+  return { pieces, spoken: spokenTextOf({ ...block, pieces }) };
+}
+
+function readVerse({ number, lines }: VerseLines): ReadVerse {
+  const read = lines.map((line, index) => readLine(line, index === 0));
+  return {
+    number,
+    text: joinSaid(read.map(({ pieces }) => readSaidText(pieces))),
+    endsParagraph: false,
+    pieces: read.flatMap(({ pieces }, index) => (index === 0 ? pieces : [SPACE_BETWEEN, ...pieces])),
+    spoken: joinSaid(read.map(({ spoken }) => spoken)),
+  };
+}
+
 /** Psaumes déjà lus, par base ouverte. */
-const readPsalms = new WeakMap<TextLookup, Map<number, readonly PsalmVerse[]>>();
+const readPsalms = new WeakMap<TextLookup, Map<number, readonly ReadVerse[]>>();
 
 /** Versets d'un psaume, dans l'ordre ; aucun s'il ne se lit pas. */
-export function readPsalm(texts: TextLookup, psalm: number): readonly PsalmVerse[] {
-  const known = readPsalms.get(texts) ?? new Map<number, readonly PsalmVerse[]>();
+export function readPsalm(texts: TextLookup, psalm: number): readonly ReadVerse[] {
+  const known = readPsalms.get(texts) ?? new Map<number, readonly ReadVerse[]>();
   readPsalms.set(texts, known);
   const kept = known.get(psalm);
   if (kept !== undefined) return kept;
-  const verses = readPsalmLines(texts, psalm).flatMap((source, line) => readVerse(source, line) ?? []);
+  const verses = groupLines(texts, psalm).map(readVerse);
   known.set(psalm, verses);
   return verses;
 }
 
-/** « Psaume 109 ». */
-export const namePsalm = (psalm: number): string => `Psaume ${psalm}`;
-
-/** « Psaume 109, 1-3 et 5 ». Sans numéro, le psaume entier. */
-export function formatReference(psalm: number, numbers: readonly number[]): string {
-  const ranges: { first: number; last: number }[] = [];
-  for (const number of [...new Set(numbers)].sort((one, other) => one - other)) {
-    const range = ranges.at(-1);
-    if (range?.last === number - 1) range.last = number;
-    else ranges.push({ first: number, last: number });
-  }
-  if (ranges.length === 0) return namePsalm(psalm);
-  const words = ranges.map(({ first, last }) => (first === last ? `${first}` : `${first}-${last}`));
-  const last = words.pop();
-  return `${namePsalm(psalm)}, ${words.length === 0 ? last : `${words.join(', ')} et ${last}`}`;
-}
-
-/** Versets choisis, dans l'ordre du psaume. */
-export const pickVerses = (verses: readonly PsalmVerse[], lines: readonly number[]): readonly PsalmVerse[] =>
-  verses.filter(({ line }) => lines.includes(line));
-
-/** Texte et référence de versets, à partager. */
-export function quoteVerses(psalm: number, verses: readonly PsalmVerse[]): string {
-  const text = verses.map((verse) => verse.text).join(' ');
-  const reference = formatReference(
-    psalm,
-    verses.map(({ number }) => number),
-  );
-  return `« ${text} »\n${reference}`;
-}
+/** Versets d'un psaume sans leurs numéros, « 109:1a » et « (8) », pour y chercher des mots : bien plus vite lus. */
+export const readPsalmSources = (texts: TextLookup, psalm: number) =>
+  groupLines(texts, psalm).map(({ number, lines }) => ({
+    number,
+    text: lines.join(' ').replace(/\d+[a-z]?/g, ' '),
+  }));

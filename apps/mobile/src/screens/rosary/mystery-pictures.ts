@@ -25,6 +25,13 @@ const PICTURES: Readonly<Record<MysterySeries, Readonly<Record<Decade, GravureNa
     4: 'm-assomption',
     5: 'm-couronnement',
   },
+  luminous: {
+    1: 'bapteme',
+    2: 'm-cana',
+    3: 'm-royaume',
+    4: 'transfiguration',
+    5: 'cene',
+  },
 };
 
 /** Gravure d'un mystère. */
@@ -36,4 +43,5 @@ export const SERIES_INKS: Readonly<Record<MysterySeries, SectionInk>> = {
   joyful: 'gold',
   sorrowful: 'purple',
   glorious: 'azure',
+  luminous: 'green',
 };

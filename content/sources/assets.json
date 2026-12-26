@@ -425,6 +425,14 @@
       "sha256": "d17a38eb697a9306462bd8ac6ddf95f6734438ea621412a6e23c691106d8aa3b"
     },
     {
+      "path": "apps/mobile/assets/gravures/m-cana.webp",
+      "origin": "Les noces de Cana : le Christ change l’eau en vin, « Die Bibel in Bildern », planche 179. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_179.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Graveur sur bois non établi ; planche publiée en 1860, il y a plus de 160 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 fbc6e6408d812d6c9a465205558b613fdcb661f651b01877856a5d17eafee102.",
+      "sha256": "a5490c52e94be98f81603cde67cd034ae1fab9aeba157e5a940092bdf6c58d6f"
+    },
+    {
       "path": "apps/mobile/assets/gravures/m-couronnement.webp",
       "origin": "The Coronation of the Blessed Virgin (The Fifth Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n39/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
       "license": "Domaine public",
@@ -503,6 +511,14 @@
       "rightsStatus": "libre",
       "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 3dfcc84a50c52ab4569e979a8c5b3523841d964d5004c87eaf23f3d74a839fde.",
       "sha256": "3d6597c93567c9ce31cac12c3cc9cccfcc25f377908ae483a0a7034dfe8a96e3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-royaume.webp",
+      "origin": "Le Christ prêche sur la montagne, « Die Bibel in Bildern », planche 186. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_186.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Graveur sur bois non établi ; planche publiée en 1860, il y a plus de 160 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 9e5259200a0ab4ccac644f589e9500dd57b3bc3b40b54bc380839d35a81e88ae.",
+      "sha256": "eefc1bc3ef989ebab0f7311867af4af2532f8ed6a558c8b38b129fdfaa178673"
     },
     {
       "path": "apps/mobile/assets/gravures/m-visitation.webp",

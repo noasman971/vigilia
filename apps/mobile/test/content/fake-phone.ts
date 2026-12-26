@@ -2,7 +2,11 @@
 // en-tête SQLite (taille d'une page, nombre de pages) et un vrai MD5 ; leur contenu ne veut rien dire.
 import { createHash } from 'node:crypto';
 import type { OpenContent } from '../../src/content/content-state.ts';
-import { makeContentFileName, type InstallPorts } from '../../src/content/install-content.ts';
+import {
+  CONTENT_IDENTITY,
+  makeDatabaseFileName,
+  type InstallPorts,
+} from '../../src/content/install-content.ts';
 
 const PAGE_SIZE = 512;
 export const MEGABYTE = 1_000_000;
@@ -58,7 +62,7 @@ export class FakePhone {
     this.files = new Map(Object.entries(options.files ?? {}));
     this.freeBytes = options.freeBytes ?? 100 * MEGABYTE;
     this.delivered = options.embedded;
-    this.currentName = makeContentFileName(computeMd5(options.embedded));
+    this.currentName = makeDatabaseFileName(CONTENT_IDENTITY, computeMd5(options.embedded));
     this.ports = this.#createPorts();
   }
 
@@ -90,6 +94,7 @@ export class FakePhone {
 
   #createPorts(): InstallPorts {
     return {
+      identity: CONTENT_IDENTITY,
       folder: {
         prepare: () => this.#act('prepare'),
         list: () => [...this.files.keys()],

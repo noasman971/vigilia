@@ -5,7 +5,7 @@ import { findPrayer } from '../../devotions/prayer-catalogue.ts';
 import { MYSTERY_SERIES } from '../../devotions/rosary-steps.ts';
 import type { Favourite } from '../../personal/personal.ts';
 import { findHour, formatHourAddress, nameHour } from '../office/hours.ts';
-import { SERIES_NAMES } from '../rosary/rosary-words.ts';
+import { MERCY_NAME, SERIES_NAMES } from '../rosary/rosary-words.ts';
 
 export type FavouriteRow = {
   readonly key: string;
@@ -31,6 +31,13 @@ function describeHour(id: string): RowWords | null {
 }
 
 function describeRosary(id: string): RowWords {
+  if (id === 'mercy') {
+    return {
+      title: MERCY_NAME,
+      text: 'Chapelet',
+      href: { pathname: '/chapelet', params: { forme: 'mercy' } },
+    };
+  }
   const series = MYSTERY_SERIES.find((known) => known === id);
   if (series === undefined) return { title: 'Le chapelet', text: 'Chapelet', href: '/chapelet' };
   return {

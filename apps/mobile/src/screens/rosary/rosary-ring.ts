@@ -2,10 +2,9 @@
  * Chapelet dessiné : une croix, cinq grains, une médaille, puis le tour des cinq dizaines (maquette du 26 décembre
  * 2026). Pur : la place de chaque grain se calcule une fois, dans la grille du dessin.
  *
- * Le premier *Pater* est le dernier grain avant la médaille. Le *Glória Patri* n'a pas de grain : le dixième *Ave* reste
- * allumé.
+ * Le premier *Pater* est le dernier grain avant la médaille. Le rang du grain allumé vient du pas (`rosary-steps.ts`).
  */
-import { AVES_IN_DECADE, DECADES, type RosaryStep } from '../../devotions/rosary-steps.ts';
+import { BEADS_IN_DECADE, CROSS_BEAD, FIRST_DECADE_BEAD, MEDAL_BEAD } from '../../devotions/rosary-steps.ts';
 
 /** Fenêtre du dessin, et cercle du tour. */
 export const RING_VIEW = { x: 45, y: 0, width: 230, height: 362 } as const;
@@ -17,7 +16,7 @@ export const RING_CORD = 'M160 209A101 101 0 1 1 160.1 209M160 211V312';
 
 /** Rayon d'un grain, et du même quand on le prie. */
 const RADII = { small: { rest: 4.4, now: 7.5 }, large: { rest: 7, now: 9.5 } } as const;
-const PENDANT = { top: 230, gap: 18, count: 5 } as const;
+const PENDANT = { top: 230, gap: 18 } as const;
 /** Blanc de chaque côté de la médaille, en grains. */
 const MEDAL_GAP = 1.1;
 
@@ -31,68 +30,62 @@ export type RingBead = {
   readonly state: BeadState;
 };
 
-/** Grain qui se prie : `order` est son rang dans les cinq dizaines, de 0 à 54. */
+/** Grain à sa place ; `order` : son rang dans l'ordre où le chapelet se prie. */
 type PlacedBead = {
-  readonly order: number | null;
+  readonly order: number;
   readonly x: number;
   readonly y: number;
   readonly isLarge: boolean;
 };
 
-const BEADS_IN_DECADE = AVES_IN_DECADE + 1;
-/** Le premier *Pater* est sur le pendant. */
-const BEADS_ON_CIRCLE = DECADES.length * BEADS_IN_DECADE - 1;
+const FIRST_CIRCLE_BEAD = FIRST_DECADE_BEAD + 1;
+const BEADS_ON_CIRCLE = MEDAL_BEAD - FIRST_CIRCLE_BEAD;
 
-function placeOnCircle(order: number): PlacedBead {
-  const share = (order - 1 + MEDAL_GAP) / (BEADS_ON_CIRCLE - 1 + 2 * MEDAL_GAP);
+/** Pendant, de la croix à la médaille : un grand grain, trois petits, un grand. */
+const PENDANT_BEADS: readonly PlacedBead[] = Array.from({ length: FIRST_DECADE_BEAD }, (_, index) => ({
+  order: index + 1,
+  x: RING_CIRCLE.x,
+  y: PENDANT.top + PENDANT.gap * (FIRST_DECADE_BEAD - 1 - index),
+  isLarge: index === 0 || index === FIRST_DECADE_BEAD - 1,
+}));
+
+function placeOnCircle(index: number): PlacedBead {
+  const share = (index + MEDAL_GAP) / (BEADS_ON_CIRCLE - 1 + 2 * MEDAL_GAP);
   const angle = Math.PI / 2 + share * 2 * Math.PI;
+  const order = FIRST_CIRCLE_BEAD + index;
   return {
     order,
     x: RING_CIRCLE.x + RING_CIRCLE.radius * Math.cos(angle),
     y: RING_CIRCLE.y + RING_CIRCLE.radius * Math.sin(angle),
-    isLarge: order % BEADS_IN_DECADE === 0,
+    isLarge: (order - FIRST_DECADE_BEAD) % BEADS_IN_DECADE === 0,
   };
 }
 
-/** Pendant, de la médaille à la croix : un grand grain, trois petits, un grand. */
-const PENDANT_BEADS: readonly PlacedBead[] = Array.from({ length: PENDANT.count }, (_, index) => ({
-  order: index === 0 ? 0 : null,
-  x: RING_CIRCLE.x,
-  y: PENDANT.top + PENDANT.gap * index,
-  isLarge: index === 0 || index === PENDANT.count - 1,
-}));
-
 const BEADS: readonly PlacedBead[] = [
   ...PENDANT_BEADS,
-  ...Array.from({ length: BEADS_ON_CIRCLE }, (_, index) => placeOnCircle(index + 1)),
+  ...Array.from({ length: BEADS_ON_CIRCLE }, (_, index) => placeOnCircle(index)),
 ];
 
-/** Rang du grain allumé ; `-1` avant les dizaines, un rang de trop après. */
-function findLitOrder(step: RosaryStep): number {
-  if (step.kind === 'frame') return step.moment === 'opening' ? -1 : BEADS_ON_CIRCLE + 1;
-  const ave = step.prayer === 'gloria-patri' ? AVES_IN_DECADE : (step.ave ?? 0);
-  return (step.decade - 1) * BEADS_IN_DECADE + ave;
-}
+const selectState = (order: number, lit: number): BeadState =>
+  order === lit ? 'now' : order < lit ? 'said' : 'next';
 
-function selectState(order: number | null, lit: number): BeadState {
-  if (order === null || order > lit) return 'next';
-  return order === lit ? 'now' : 'said';
-}
-
-/** Grains à un pas ; celui qu'on prie vient en dernier, dessiné par-dessus ses voisins. */
-export function describeRing(step: RosaryStep): {
+/**
+ * Le chapelet quand un grain est allumé ; ce grain vient en dernier, dessiné par-dessus ses voisins.
+ * @param lit Rang du grain : la croix, un grain, ou la médaille.
+ */
+export function describeRing(lit: number): {
   readonly beads: readonly RingBead[];
-  /** Vrai avant et après les dizaines : la croix est allumée. */
-  readonly isCrossLit: boolean;
+  readonly cross: BeadState;
+  readonly medal: BeadState;
 } {
-  const lit = findLitOrder(step);
-  const beads = BEADS.map(({ order, x, y, isLarge }, index): RingBead => {
+  const beads = BEADS.map(({ order, x, y, isLarge }): RingBead => {
     const state = selectState(order, lit);
     const radius = RADII[isLarge ? 'large' : 'small'][state === 'now' ? 'now' : 'rest'];
-    return { key: String(index), x, y, state, radius };
+    return { key: String(order), x, y, state, radius };
   });
   return {
     beads: [...beads.filter(({ state }) => state !== 'now'), ...beads.filter(({ state }) => state === 'now')],
-    isCrossLit: step.kind === 'frame',
+    cross: selectState(CROSS_BEAD, lit),
+    medal: selectState(MEDAL_BEAD, lit),
   };
 }

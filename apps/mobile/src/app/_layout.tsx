@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { backupPort } from '../backup/backup-port';
 import { cleanUpAtLaunch } from '../backup/clean-up-at-launch';
 import { ContentProvider, useContentState } from '../content/content-context';
+import { LibraryProvider } from '../library/library-context';
 import { todayInPhoneTimeZone } from '../liturgy/day-view';
 import { replayEarlyAddress } from '../navigation/early-address';
 import { describeNavigationTheme } from '../navigation/navigation-theme';
@@ -64,7 +65,14 @@ function AppFrame() {
     <ThemeProvider value={describeNavigationTheme(theme)}>
       <StatusBar style={window.statusBarInk} />
       <View style={{ flex: 1, backgroundColor: theme.colors.background }} onLayout={revealApp}>
-        {state.status === 'ready' ? <Screens /> : <InstallationScreen />}
+        {state.status === 'ready' ? (
+          // Ici, et pas plus haut : la bibliothèque ne s'installe qu'une fois les textes de la messe prêts.
+          <LibraryProvider>
+            <Screens />
+          </LibraryProvider>
+        ) : (
+          <InstallationScreen />
+        )}
       </View>
     </ThemeProvider>
   );

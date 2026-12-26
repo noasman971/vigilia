@@ -10,6 +10,8 @@ export type RosaryLayout = {
   readonly ringHeight: number;
   /** Largeur du texte prié. */
   readonly columnWidth: number;
+  /** Largeur de la méditation, sous la gravure ou à côté d'elle. */
+  readonly meditationWidth: number;
   /** Gravure du mystère : sa largeur, et sa largeur sur sa hauteur. */
   readonly pictureWidth: number;
   readonly pictureRatio: number;
@@ -21,7 +23,12 @@ const RING_HEIGHT = { least: 170, phone: 317, tablet: 440, hiddenTextRatio: 1.45
 /** Part de la zone que le dessin prend au plus : le nom de la prière et ses premières lignes se voient sans défiler. */
 const RING_SHARE = { text: 0.52, hiddenText: 0.74 } as const;
 const LARGEST_COLUMN = 560;
-const PICTURE = { ratio: 390 / 360, heightShare: 0.72, landscapeShare: 0.45 } as const;
+/** Gravure : plus basse au-dessus d'une méditation, dont les premières lignes se voient sans défiler. */
+const PICTURE = {
+  alone: { ratio: 390 / 360, heightShare: 0.72 },
+  aboveText: { ratio: 390 / 260, heightShare: 0.5 },
+  landscapeShare: 0.42,
+} as const;
 
 /** Largeur du dessin, pour sa hauteur. */
 export const measureRingWidth = (ringHeight: number): number =>
@@ -35,23 +42,39 @@ function measureRingHeight(shape: ScreenShape, zoneHeight: number, hasText: bool
   return Math.max(RING_HEIGHT.least, Math.min(wanted, room));
 }
 
+/** Ce que la page montre. */
+export type RosaryPageContent = {
+  /** Faux : le texte des prières est masqué. */
+  readonly hasText: boolean;
+  /** Faux dans le thème « Église », sans image. */
+  readonly hasPicture: boolean;
+  readonly hasMeditation: boolean;
+};
+
 /**
  * Mesures pour une forme d'écran.
  * @param zoneHeight Place entre l'en-tête et les boutons, mesurée à l'écran.
- * @param hasText Faux : le texte de la prière est masqué.
  */
-export function describeRosaryLayout(shape: ScreenShape, zoneHeight: number, hasText: boolean): RosaryLayout {
+export function describeRosaryLayout(
+  shape: ScreenShape,
+  zoneHeight: number,
+  { hasText, hasPicture, hasMeditation }: RosaryPageContent,
+): RosaryLayout {
+  const picture = hasMeditation ? PICTURE.aboveText : PICTURE.alone;
   const isLandscape = shape.height < LANDSCAPE_HEIGHT;
   const ringHeight = measureRingHeight(shape, zoneHeight, hasText, isLandscape);
   const beside = isLandscape ? measureRingWidth(ringHeight) + SPACE[5] : 0;
   const pictureWidth = isLandscape ? shape.width * PICTURE.landscapeShare : shape.width;
   const pictureHeight = isLandscape
     ? zoneHeight
-    : Math.min(shape.width / PICTURE.ratio, zoneHeight * PICTURE.heightShare);
+    : Math.min(shape.width / picture.ratio, zoneHeight * picture.heightShare);
+  const besidePicture = isLandscape && hasPicture ? pictureWidth : 0;
+  const measureColumn = (taken: number) => Math.min(LARGEST_COLUMN, shape.width - taken - 2 * SPACE[5]);
   return {
     isLandscape,
     ringHeight,
-    columnWidth: Math.min(LARGEST_COLUMN, shape.width - beside - 2 * SPACE[5]),
+    columnWidth: measureColumn(beside),
+    meditationWidth: measureColumn(besidePicture),
     pictureWidth,
     pictureRatio: pictureWidth / Math.max(1, pictureHeight),
   };

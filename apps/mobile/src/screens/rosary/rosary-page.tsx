@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   ScrollView,
@@ -18,7 +18,6 @@ import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { TextSettingsSheet } from '../../sheets/text-settings-sheet';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE } from '../../theme/tokens';
 import { PageHeader } from '../../ui/page';
 import { Chips, RoundButton } from '../../ui/pills';
 import { BelowStatusBar, Screen } from '../../ui/screen';
@@ -27,14 +26,16 @@ import { MysteryView } from './mystery-view';
 import { isBounce } from './page-gesture';
 import { FooterFade, RosaryFooter } from './rosary-footer';
 import { describeRosaryLayout } from './rosary-layout';
-import { buildStepBlocks } from './rosary-text';
-import { describeRosaryStep, SERIES_CHOICES } from './rosary-words';
+import { buildMeditation, buildStepPassages, findMysteryText } from './rosary-text';
+import { describeRosaryStep, MERCY_NAME, SERIES_CHOICES } from './rosary-words';
 import { StepView } from './step-view';
 import { usePageGestures } from './use-page-gestures';
-import { speakRosaryPlace, type RosaryProgress } from './use-rosary';
+import { speakRosaryPlace, type RosarySession } from './use-rosary';
 
 /** Zone entre l'en-tête et les boutons, en part de l'écran, avant sa mesure. */
 const EXPECTED_ZONE_SHARE = 0.7;
+
+const BEGIN_DECADE = 'Commencer la dizaine';
 
 /** Actions du lecteur d'écran sur la page, qui est pour lui un seul élément. */
 const BEAD_ACTIONS = [
@@ -43,45 +44,48 @@ const BEAD_ACTIONS = [
   { name: 'read', label: 'Lire la prière' },
 ] as const;
 const MYSTERY_ACTIONS = [
-  { name: 'activate', label: 'Prier la dizaine' },
+  { name: 'activate', label: BEGIN_DECADE },
   { name: 'previous', label: 'Grain précédent' },
 ] as const;
+const MEDITATION_ACTIONS = [...MYSTERY_ACTIONS, { name: 'read', label: 'Lire la méditation' }] as const;
 
 type RosaryPageProps = {
-  readonly progress: RosaryProgress;
-  /** Méditation du mystère, sous son nom, quand l'app en aura le texte. */
-  readonly meditation?: ReactNode;
-  /** Rend faux au bout du chapelet, où rien ne bouge. */
-  readonly onMove: (direction: 1 | -1) => boolean;
-  readonly onChangeSeries: (series: MysterySeries) => void;
-  readonly onRestart: () => void;
+  readonly rosary: RosarySession;
   readonly onFinish: () => void;
 };
 
 /**
- * Chapelet en cours : à chaque dizaine, la page du mystère, puis les grains. Toute la page avance ; au dernier grain, seul
- * « Terminer » ferme l'écran, pour ne pas sortir sans le vouloir quand on ne regarde pas. Rien ne compte ni ne félicite.
+ * Chapelet en cours : la croix, puis à chaque dizaine la page du mystère et ses grains. Toute la page avance ; au dernier
+ * pas, seul « Terminer » ferme l'écran, pour ne pas sortir sans le vouloir quand on ne regarde pas. Rien ne compte ni ne
+ * félicite.
  */
-export function RosaryPage(props: RosaryPageProps) {
-  const { progress, meditation, onMove, onChangeSeries, onRestart, onFinish } = props;
-  const { series, step, isMystery, isFirst, isLast } = progress;
-  const { shape } = useAppTheme();
+export function RosaryPage({ rosary, onFinish }: RosaryPageProps) {
+  const { progress, voice } = rosary;
+  const { series, step, hasMysteries, isFirst, isLast } = progress;
+  const { name: themeName, shape } = useAppTheme();
   const { settings } = useSettings();
   const goBack = useGoBack();
   const [zoneHeight, setZoneHeight] = useState<number | null>(null);
   const [sheet, setSheet] = useState<'mysteries' | 'toText' | 'text' | null>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const movedAt = useRef<number | null>(null);
+  const placeAtOpening = useRef('');
   const pageRef = useFocusOnOpen();
-  const hasText = settings.showRosaryText;
-  const layout = describeRosaryLayout(shape, zoneHeight ?? shape.height * EXPECTED_ZONE_SHARE, hasText);
-  const blocks = useStepBlocks(progress);
+  const { meditation, passages } = useStepTexts(rosary);
+  const layout = describeRosaryLayout(shape, zoneHeight ?? shape.height * EXPECTED_ZONE_SHARE, {
+    hasText: settings.showRosaryText,
+    hasPicture: themeName !== 'church',
+    hasMeditation: meditation !== null,
+  });
+  const place = speakRosaryPlace(progress, voice);
+  const isMystery = step.kind === 'mystery';
   useScreenAwake(settings.keepAwake, 'chapelet');
 
+  const goToTop = () => scrollRef.current?.scrollTo({ y: 0, animated: false });
   const move = (direction: 1 | -1) => {
-    if (!onMove(direction)) return;
+    if (!rosary.move(direction)) return;
     movedAt.current = Date.now();
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    goToTop();
   };
   const isTooSoon = () => isBounce(movedAt.current, Date.now());
   // Depuis les boutons : un doigt qui rebondit ne passe pas deux grains. Le lecteur d'écran, lui, appelle `move`.
@@ -92,34 +96,53 @@ export function RosaryPage(props: RosaryPageProps) {
   const finish = () => {
     if (!isTooSoon()) onFinish();
   };
-  const gestures = usePageGestures(move);
+  const { gestures, scrollGuard } = usePageGestures(move);
   const act = ({ nativeEvent }: AccessibilityActionEvent) => {
     if (nativeEvent.actionName === 'activate') move(1);
     if (nativeEvent.actionName === 'previous') move(-1);
-    if (nativeEvent.actionName === 'read') announce(blocks.map(({ spoken }) => spoken).join(' '));
+    if (nativeEvent.actionName === 'read') {
+      announce(meditation?.spoken ?? passages.map(({ spoken }) => spoken).join(' '));
+    }
+  };
+  const openMysteries = () => {
+    placeAtOpening.current = place;
+    setSheet('mysteries');
+  };
+  // Sous la feuille, la phrase se perdrait : la nouvelle place se dit une fois la feuille partie.
+  const noteClosed = () => {
+    setSheet((current) => (current === 'toText' ? 'text' : current));
+    if (place !== placeAtOpening.current) announce(place);
+    placeAtOpening.current = place;
+  };
+  const jump = (action: () => void) => {
+    action();
+    goToTop();
   };
   const measureZone = ({ nativeEvent }: LayoutChangeEvent) => setZoneHeight(nativeEvent.layout.height);
+  const mysteryActions = meditation === null ? MYSTERY_ACTIONS : MEDITATION_ACTIONS;
 
   return (
     <Screen>
       <BelowStatusBar>
-        <PageHeader title="Le chapelet" onBack={goBack}>
-          <FavouriteHeart series={series} />
-          <RoundButton
-            icon="settings"
-            label="Mystères et réglages du chapelet"
-            onPress={() => setSheet('mysteries')}
-          />
+        <PageHeader title={hasMysteries ? 'Le chapelet' : MERCY_NAME} onBack={goBack}>
+          <FavouriteHeart id={hasMysteries ? series : 'mercy'} />
+          <RoundButton icon="settings" label="Mystères et réglages du chapelet" onPress={openMysteries} />
         </PageHeader>
         <View testID="rosary-zone" style={styles.fill} onLayout={measureZone}>
           <ScrollView
             ref={scrollRef}
+            {...scrollGuard}
             style={styles.fill}
             contentContainerStyle={styles.content}
             showsVerticalScrollIndicator={false}
           >
-            {isFirst && (
-              <Chips label="Mystères" choices={SERIES_CHOICES} value={series} onChange={onChangeSeries} />
+            {isFirst && hasMysteries && (
+              <Chips
+                label="Mystères"
+                choices={SERIES_CHOICES}
+                value={series}
+                onChange={rosary.changeSeries}
+              />
             )}
             {/* La même vue pour le mystère et pour les grains : le lecteur d'écran y reste posé. */}
             <View
@@ -127,8 +150,8 @@ export function RosaryPage(props: RosaryPageProps) {
               {...gestures}
               accessible
               accessibilityRole="button"
-              accessibilityLabel={speakRosaryPlace(progress)}
-              accessibilityActions={isMystery ? MYSTERY_ACTIONS : BEAD_ACTIONS}
+              accessibilityLabel={place}
+              accessibilityActions={isMystery ? mysteryActions : BEAD_ACTIONS}
               onAccessibilityAction={act}
               style={styles.content}
             >
@@ -137,25 +160,24 @@ export function RosaryPage(props: RosaryPageProps) {
                 importantForAccessibility="no-hide-descendants"
                 style={styles.content}
               >
-                {isMystery && step.kind === 'decade' ? (
-                  <MysteryView series={series} decade={step.decade} layout={layout} />
+                {isMystery ? (
+                  <MysteryView series={series} decade={step.decade} meditation={meditation} layout={layout} />
                 ) : (
                   <StepView
-                    step={step}
-                    words={describeRosaryStep(step, series)}
-                    blocks={hasText ? blocks : null}
+                    bead={step.bead}
+                    words={describeRosaryStep(step, hasMysteries ? series : null, voice)}
+                    passages={settings.showRosaryText ? passages : null}
                     layout={layout}
                   />
                 )}
               </View>
             </View>
-            {isMystery && meditation !== undefined && <View style={styles.meditation}>{meditation}</View>}
           </ScrollView>
           <FooterFade />
         </View>
       </BelowStatusBar>
       <RosaryFooter
-        nextLabel={isMystery ? 'Prier la dizaine' : isLast ? 'Terminer' : 'Suivant'}
+        nextLabel={isMystery ? BEGIN_DECADE : isLast ? 'Terminer' : 'Suivant'}
         isNextWide={isMystery}
         hasPrevious={!isFirst}
         onPrevious={() => press(-1)}
@@ -163,11 +185,15 @@ export function RosaryPage(props: RosaryPageProps) {
       />
       <MysteriesSheet
         visible={sheet === 'mysteries'}
-        series={series}
+        series={hasMysteries ? series : null}
+        decade={step.decade}
+        hasFrench={voice.rosary !== null}
         onClose={() => setSheet(null)}
-        onClosed={() => setSheet((current) => (current === 'toText' ? 'text' : current))}
-        onChangeSeries={onChangeSeries}
-        onRestart={onRestart}
+        onClosed={noteClosed}
+        onChangeSeries={(changed) => jump(() => rosary.changeSeries(changed))}
+        onChangeForm={(changed) => jump(() => rosary.changeForm(changed))}
+        onGoToDecade={(decade) => jump(() => rosary.goToDecade(decade))}
+        onRestart={() => jump(rosary.restart)}
         onOpenTextSettings={() => setSheet('toText')}
       />
       <TextSettingsSheet visible={sheet === 'text'} onClose={() => setSheet(null)} />
@@ -175,17 +201,23 @@ export function RosaryPage(props: RosaryPageProps) {
   );
 }
 
-/** Le cœur : garde cette série parmi les favoris. */
-function FavouriteHeart({ series }: { readonly series: MysterySeries }) {
-  const { isKept, toggle } = useFavourite({ kind: 'rosary', id: series });
+/** Le cœur : garde ce chapelet parmi les favoris. */
+function FavouriteHeart({ id }: { readonly id: MysterySeries | 'mercy' }) {
+  const { isKept, toggle } = useFavourite({ kind: 'rosary', id });
   return <RoundButton icon="heart" label="Favori" isActive={isKept} onPress={toggle} />;
 }
 
-function useStepBlocks({ step }: RosaryProgress) {
+/** Textes du pas en cours : la méditation d'un mystère, si l'app l'a, ou les prières à dire. */
+function useStepTexts({ progress: { step, series }, voice }: RosarySession) {
   const { state } = useContentState();
   const { settings } = useSettings();
   if (state.status !== 'ready') throw new Error('Chapelet : la base de contenu n’est pas prête.');
-  return buildStepBlocks(step.prayer, state.content.texts, settings);
+  if (step.kind === 'prayer') {
+    const { texts } = state.content;
+    return { meditation: null, passages: buildStepPassages(step, { texts, settings, voice, series }) };
+  }
+  const mystery = findMysteryText({ voice, series }, step.decade);
+  return { meditation: mystery === null ? null : buildMeditation(mystery), passages: [] };
 }
 
 /** À l'ouverture, le lecteur d'écran se pose sur la page : une touche avance alors tout de suite. */
@@ -200,5 +232,4 @@ function useFocusOnOpen() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { flexGrow: 1 },
-  meditation: { paddingHorizontal: SPACE[5], paddingBottom: SPACE[7] },
 });

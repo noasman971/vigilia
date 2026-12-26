@@ -1,6 +1,5 @@
 /** Ce que l'app rouvre au lancement : la messe, l'office ou le chapelet, le dernier quitté. Pur, le stockage en argument. */
 import { forgetRosaryPlace, takeResumableRosaryPlace } from '../devotions/rosary-place.ts';
-import { ROSARY_FORM } from '../devotions/rosary-steps.ts';
 import { todayInPhoneTimeZone } from '../liturgy/day-view.ts';
 import { forgetHourPosition, takeResumableHour } from '../preferences/hour-position.ts';
 import { forgetReadingPosition, forgetStalePosition } from '../preferences/reading-position.ts';
@@ -20,7 +19,8 @@ type Candidate = { readonly savedAt: number; readonly resume: LaunchResume };
  * Un chapelet encore au premier grain ne se rouvre pas de lui-même, comme une messe ouverte sans être lue.
  */
 export function takeLatestPlace(store: PreferencesStore, now: Date): LaunchResume | null {
-  if (!loadSettings(store).resumeReading) {
+  const { resumeReading, rosaryForm } = loadSettings(store);
+  if (!resumeReading) {
     forgetReadingPosition(store);
     forgetHourPosition(store);
     forgetRosaryPlace(store);
@@ -31,7 +31,8 @@ export function takeLatestPlace(store: PreferencesStore, now: Date): LaunchResum
   takeResumableHour(store, today, now.getTime());
   const mass = findResumablePlace(store, now);
   const hour = findResumableHour(store, now);
-  const rosary = takeResumableRosaryPlace(store, ROSARY_FORM, now.getTime());
+  // La bibliothèque ne s'est pas encore ouverte : l'écran, lui, saura s'il a les textes de cette forme.
+  const rosary = takeResumableRosaryPlace(store, [rosaryForm, 'mercy', 'latin'], now.getTime());
   const candidates: (Candidate | null)[] = [
     mass && {
       savedAt: mass.savedAt,

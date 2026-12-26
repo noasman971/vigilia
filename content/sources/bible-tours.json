@@ -1,0 +1,15 @@
+{
+  "id": "bible-tours",
+  "name": "La Sainte Bible, dite Grande Bible de Tours",
+  "authors": [
+    "Jean-Jacques Bourassé, chanoine (mort en 1872)",
+    "Pierre-Désiré Janvier, chanoine (mort en 1888)"
+  ],
+  "edition": "La Sainte Bible, Alfred Mame et fils, Tours, 1866, 73 livres, traduite de la Vulgate.",
+  "url": "https://scriptura.fsspx.org/",
+  "license": "Œuvre du domaine public ; aucune licence vue pour le fichier numérique",
+  "rightsStatus": "a_clarifier",
+  "proof": "Œuvre : les deux traducteurs sont morts au XIXe siècle, elle est libre (ADR 0011, section 2). Fichier : aucune licence vue ; un accord écrit est à demander (ADR 0011, sections 2 et 8).",
+  "digitalFile": "Fichiers JSON d'une page de lecture préparée par le propriétaire du projet, qui cite « Bible de Tours, Bourassé et Janvier, Mame, 1866, édition numérique de La Porte Latine et Scriptura ». Hors du dépôt : content/private/bibles, ignoré par Git.",
+  "note": "Bibliothèque privée seulement (« npm run contenu:bibliotheque -- --prive »). À faire avant toute publication : accord écrit de La Porte Latine et de Scriptura, ou texte refait depuis les images de l'édition de 1866. Texte non comparé à l'imprimé."
+}

@@ -1,200 +1,186 @@
-import type { TextLookup } from '@vigilia/content-reader';
 import { useRouter } from 'expo-router';
-import { useDeferredValue, useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SpokenStatus } from '../../accessibility/spoken-status';
-import { useContentState } from '../../content/content-context';
-import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
-import { FONT, resolveTypeSize } from '../../theme/typography';
+import { SPACE } from '../../theme/tokens';
+import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { Icon } from '../../ui/icon';
 import { KeyboardRoom } from '../../ui/keyboard-room';
-import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
+import { PageHeader, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
-import { describePsalmLink } from './bible-address';
-import { formatReference, namePsalm, readPsalm } from './psalter';
-import {
-  indexPsalter,
-  markWords,
-  parsePsalmRequest,
-  readSearchedWords,
-  searchPsalter,
-  type PsalterIndex,
-  type VerseHit,
-} from './search-psalter';
+import { Screen } from '../../ui/screen';
+import { linkToPassage } from './bible-address';
+import { BibleSearchField } from './bible-search-field';
+import { LibraryNotice } from './library-notice';
+import { placeOf, resolveOpening, type Opening } from './opening';
+import { readReferenceRequest, type FoundPassage } from './reference-request';
+import { formatReference } from './reference';
+import { markWords, readSearchedWords, type VerseHit } from './search-bible';
+import { PSALTER_ID, selectReading, type Reading, type Shelf } from './shelf';
+import { useBibleNotes } from './use-bible-notes';
+import { useBibleSearch, type BibleSearchState } from './use-bible-search';
+import { useShelf } from './use-shelf';
 import { VerseEntry } from './verse-entry';
+import { nameVersion } from './version-name';
 
-const MAX_LENGTH = 120;
-/** Versets montrés au plus ; le compte, lui, est entier. */
-const MAX_SHOWN = 40;
-/** Psaumes proposés avant de chercher. */
-const FIRST_PSALMS = [22, 50, 90, 118, 129] as const;
+/** Passages de la maquette, proposés avant de chercher ; numéros de la Vulgate. */
+const FIRST_PASSAGES = [
+  { title: 'Le Verbe s’est fait chair', language: 'fr', book: 'jn', chapter: 1, verse: 14 },
+  { title: 'Les bergers à la crèche', language: 'fr', book: 'lc', chapter: 2, verse: 15 },
+  { title: 'Le Seigneur est mon berger', language: 'fr', book: 'ps', chapter: 22, verse: null },
+  { title: 'Miserere', language: 'la', book: 'ps', chapter: 50, verse: null },
+  { title: 'Beati immaculati', language: 'la', book: 'ps', chapter: 118, verse: null },
+] as const;
 
-/** Recherche dans la Bible : un numéro de psaume, ou des mots latins. Rien n'est gardé. */
+type OpenPassage = (opening: Pick<Opening, 'reading' | 'book' | 'chapter' | 'verse'>) => void;
+
+const describeOpening = ({ book, chapter, verse }: FoundPassage): string =>
+  formatReference(book, chapter, verse === null ? [] : [verse]);
+
+/** Recherche dans la Bible qu'on lit : une référence, ou des mots. Rien n'est gardé. */
 export function BibleSearchScreen() {
   const router = useRouter();
-  const { state } = useContentState();
-  const texts = state.status === 'ready' ? state.content.texts : null;
+  const { top, bottom } = useSafeAreaInsets();
+  const shelf = useShelf();
+  const notes = useBibleNotes();
   const [typed, setTyped] = useState('');
   const searched = useDeferredValue(typed);
-  // Revient à l'onglet : l'empiler une seconde fois garderait deux psautiers.
-  const open = (psalm: number, verse: number | null) => router.dismissTo(describePsalmLink(psalm, verse));
+  const reading = shelf && selectReading(shelf, notes.bible);
+  const request = useMemo(
+    () => (reading === null ? null : readReferenceRequest(searched, reading)),
+    [reading, searched],
+  );
+  const words = request?.isReference === true ? [] : readSearchedWords(searched);
+  const search = useBibleSearch(reading, words);
+  // Revient à l'onglet : l'empiler une seconde fois garderait deux Bibles.
+  const open: OpenPassage = (opening) =>
+    router.dismissTo(linkToPassage(placeOf({ ...opening, isAsked: true }), opening.verse));
   return (
-    <KeyboardRoom>
-      <ScrollPage
-        bottom="alone"
-        header={
-          <>
-            <PageHeader title="Chercher dans la Bible" />
-            <SearchField value={typed} onChange={setTyped} />
-          </>
-        }
-      >
-        {texts !== null && <Answer texts={texts} typed={searched} onOpen={open} />}
-      </ScrollPage>
-    </KeyboardRoom>
+    <Screen>
+      <KeyboardRoom>
+        <View style={[styles.fill, { paddingTop: top }]}>
+          <PageHeader title="Chercher dans la Bible" />
+          <BibleSearchField value={typed} onChange={setTyped} />
+          {shelf !== null && reading !== null && (
+            <FlatList
+              data={search.hits}
+              keyExtractor={({ book, chapter, verse }) => `${book}-${chapter}-${verse}`}
+              renderItem={({ item }) => <Hit hit={item} reading={reading} words={words} onOpen={open} />}
+              ListHeaderComponent={
+                <View style={styles.answer}>
+                  <Passages passages={request?.passages ?? []} reading={reading} onOpen={open} />
+                  {request?.isReference === true && request.passages.length === 0 && (
+                    <Status sentence={`Ce passage n’est pas dans ${describeBible(reading)}.`} />
+                  )}
+                  {words.length > 0 && <Status sentence={describeSearch(search, reading)} />}
+                  {searched.trim() === '' && <FirstPassages shelf={shelf} onOpen={open} />}
+                </View>
+              }
+              contentContainerStyle={{ paddingBottom: SPACE[7] + bottom }}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            />
+          )}
+        </View>
+      </KeyboardRoom>
+    </Screen>
   );
 }
 
-type SearchFieldProps = { readonly value: string; readonly onChange: (typed: string) => void };
-
-function SearchField({ value, onChange }: SearchFieldProps) {
-  const { colors, name, shape } = useAppTheme();
-  const [isFocused, setFocused] = useState(false);
-  const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
-  const frame = { backgroundColor: colors.block, borderColor: isFocused ? colors.focus : colors.block };
-  return (
-    <View style={[styles.field, frame]}>
-      <Icon name="search" size={21} color={colors.inkSoft} />
-      <TextInput
-        autoFocus
-        accessibilityLabel="Chercher dans la Bible"
-        value={value}
-        onChangeText={onChange}
-        placeholder="Un mot latin, ou psaume 50, 3"
-        placeholderTextColor={colors.inkSoft}
-        allowFontScaling={false}
-        autoCapitalize="none"
-        autoComplete="off"
-        autoCorrect={false}
-        disableFullscreenUI
-        enterKeyHint="search"
-        importantForAutofill="no"
-        keyboardAppearance={name === 'light' ? 'light' : 'dark'}
-        maxLength={MAX_LENGTH}
-        selectionColor={colors.focus}
-        spellCheck={false}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        style={[styles.input, { fontSize, color: colors.ink }]}
-      />
-    </View>
-  );
-}
-
-type AnswerProps = {
-  readonly texts: TextLookup;
-  readonly typed: string;
-  readonly onOpen: (psalm: number, verse: number | null) => void;
-};
-
-/** Ce que la recherche répond : quelques psaumes, un psaume demandé par son numéro, ou des versets. */
-function Answer({ texts, typed, onOpen }: AnswerProps) {
-  const index = usePsalterIndex(texts);
-  const request = parsePsalmRequest(typed);
-  if (request !== null) {
-    const { psalm, verse } = request;
-    return (
-      <RowGroup>
-        <Row
-          title={`Ouvrir ${formatReference(psalm, verse === null ? [] : [verse])}`}
-          onPress={() => onOpen(psalm, verse)}
-        />
-      </RowGroup>
-    );
-  }
-  const words = readSearchedWords(typed);
-  if (words.length === 0) return <FirstPsalms texts={texts} onOpen={onOpen} />;
-  if (index === null) return null;
-  return <Hits texts={texts} words={words} hits={searchPsalter(index, words)} onOpen={onOpen} />;
-}
-
-/** Index du psautier, lu après le premier rendu : le champ et son clavier arrivent d'abord. */
-function usePsalterIndex(texts: TextLookup): PsalterIndex | null {
-  const [index, setIndex] = useState<PsalterIndex | null>(null);
-  useEffect(() => {
-    const timer = setTimeout(() => setIndex(indexPsalter(texts)), 0);
-    return () => clearTimeout(timer);
-  }, [texts]);
-  return index;
-}
-
-function FirstPsalms({ texts, onOpen }: Omit<AnswerProps, 'typed'>) {
-  return (
-    <>
-      <SectionTitle>Passages</SectionTitle>
-      <RowGroup>
-        {FIRST_PSALMS.map((psalm) => (
-          <Row
-            key={psalm}
-            title={namePsalm(psalm)}
-            text={readPsalm(texts, psalm)[0]?.text}
-            textLanguage="la"
-            onPress={() => onOpen(psalm, null)}
-          />
-        ))}
-      </RowGroup>
-    </>
-  );
-}
-
-type HitsProps = Omit<AnswerProps, 'typed'> & {
-  readonly words: readonly string[];
-  readonly hits: readonly VerseHit[];
-};
+/** « la Bible Fillion », « la Vulgate », « le psautier latin ». */
+const describeBible = ({ bible }: Reading): string =>
+  bible.id === PSALTER_ID ? 'le psautier latin' : `la ${bible.name}`;
 
 const countVerses = (count: number): string =>
   count === 0 ? 'Aucun verset' : count === 1 ? '1 verset' : `${count} versets`;
 
-function Hits({ texts, words, hits, onOpen }: HitsProps) {
-  const count = countVerses(hits.length);
+function describeSearch({ status, hits }: BibleSearchState, { bible }: Reading): string {
+  if (status === 'failed') return 'La recherche n’a pas pu finir.';
+  if (status === 'searching')
+    return hits.length === 0 ? 'Recherche…' : `Recherche… ${countVerses(hits.length)}`;
+  return `${countVerses(hits.length)} (${nameVersion(bible)})`;
+}
+
+function Status({ sentence }: { readonly sentence: string }) {
+  return (
+    <SpokenStatus sentence={sentence} style={styles.status}>
+      <AppText type="small" family={FONT.text} tone="inkSoft" numerals="lining">
+        {sentence}
+      </AppText>
+    </SpokenStatus>
+  );
+}
+
+type PassagesProps = {
+  readonly passages: readonly FoundPassage[];
+  readonly reading: Reading;
+  readonly onOpen: OpenPassage;
+};
+
+/** Référence tapée : elle s'ouvre d'un appui. */
+function Passages({ passages, reading, onOpen }: PassagesProps) {
+  if (passages.length === 0) return null;
+  return (
+    <RowGroup>
+      {passages.map((passage) => (
+        <Row
+          key={passage.book.id}
+          title={`Ouvrir ${describeOpening(passage)}`}
+          onPress={() => onOpen({ reading, ...passage })}
+        />
+      ))}
+    </RowGroup>
+  );
+}
+
+function FirstPassages({ shelf, onOpen }: { readonly shelf: Shelf; readonly onOpen: OpenPassage }) {
+  const notes = useBibleNotes();
+  const rows = FIRST_PASSAGES.flatMap(({ title, language, ...passage }) => {
+    const opening = resolveOpening(shelf, notes, { bible: null, ...passage });
+    if (opening === null || !opening.isAsked) return [];
+    return [
+      <Row
+        key={title}
+        title={title}
+        titleLanguage={language}
+        text={describeOpening(opening)}
+        onPress={() => onOpen(opening)}
+      />,
+    ];
+  });
   return (
     <>
-      <View style={styles.count}>
-        <SpokenStatus sentence={count}>
-          <AppText type="small" family={FONT.text} tone="inkSoft">
-            {count}
-          </AppText>
-        </SpokenStatus>
-      </View>
-      {hits.slice(0, MAX_SHOWN).map(({ psalm, line }) => {
-        const verse = readPsalm(texts, psalm).find((other) => other.line === line);
-        if (verse === undefined) return null;
-        return (
-          <VerseEntry
-            key={`${psalm}-${line}`}
-            reference={formatReference(psalm, [verse.number])}
-            words={markWords(verse.text, words)}
-            onPress={() => onOpen(psalm, verse.number)}
-          />
-        );
-      })}
+      <LibraryNotice />
+      <SectionTitle>Passages</SectionTitle>
+      <RowGroup>{rows}</RowGroup>
     </>
   );
 }
 
+type HitProps = {
+  readonly hit: VerseHit;
+  readonly reading: Reading;
+  readonly words: readonly string[];
+  readonly onOpen: OpenPassage;
+};
+
+function Hit({ hit, reading, words, onOpen }: HitProps) {
+  const book = reading.books.find(({ id }) => id === hit.book);
+  const verse = reading.readChapter(hit.book, hit.chapter).find(({ number }) => number === hit.verse);
+  if (book === undefined || verse === undefined) return null;
+  return (
+    <VerseEntry
+      reference={formatReference(book, hit.chapter, [hit.verse])}
+      words={markWords(verse.text, words)}
+      language={reading.bible.language}
+      onPress={() => onOpen({ reading, book, chapter: hit.chapter, verse: hit.verse })}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
-  field: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACE[2],
-    marginHorizontal: SPACE[4],
-    marginBottom: SPACE[3],
-    paddingHorizontal: SPACE[4],
-    borderWidth: STROKE.contour,
-    borderRadius: RADIUS.round,
-  },
-  input: { flex: 1, minHeight: TARGET.normal, paddingVertical: SPACE[2], fontFamily: FONT.text },
-  count: { paddingHorizontal: SPACE[5], paddingBottom: SPACE[2] },
+  fill: { flex: 1 },
+  answer: { paddingBottom: SPACE[2] },
+  status: { paddingHorizontal: SPACE[5], paddingTop: SPACE[2] },
 });
