@@ -56,13 +56,14 @@ Les images du modèle d'Expo (logo d'Expo) ont été retirées le 23 décembre 2
 
 # Gravures
 
-53 gravures anciennes (`assets/gravures/`, 5,48 Mo), toutes du domaine public ou sous CC0 ; aucune image faite par
+69 gravures anciennes (`assets/gravures/`, 7,12 Mo), toutes du domaine public ou sous CC0 ; aucune image faite par
 IA. `vignette` est un détail d'`etienne`. Page d'origine, licence et SHA-256 de l'original et du fichier de
 l'app : `content/sources/assets.json`.
 
 - **D'où elles viennent** : Rijksmuseum, Metropolitan Museum, Cleveland Museum of Art, Internet Archive et Wikimedia
   Commons. Les seize `f-…` viennent du bréviaire romain de Pustet (Ratisbonne, 1888) ; leurs droits ont été examinés
-  pour l'édition, pas planche par planche.
+  pour l'édition, pas planche par planche. Douze viennent de « Die Bibel in Bildern » de Schnorr von Carolsfeld (1860),
+  dont cinq, et `ange`, `david`, sont des réductions de 960 px données par Wikimedia Commons.
 - **Pochoir** : chaque original a été recadré et passé en gris, hors du dépôt. `scripts/build-gravures.mjs` en fait
   un fichier noir dont l'encre est dans le canal alpha (720 px de large au plus). L'app donne la couleur par
   `tintColor`. Il écrit aussi `src/gravures/gravure-names.ts` et `gravure-files.ts`.
@@ -72,14 +73,23 @@ l'app : `content/sources/assets.json`.
 
 | Nom | Sujet | Auteur | Date |
 |---|---|---|---|
+| `ange` | Tobie et l’ange Raphaël | Gustave Doré (1832-1883) | 1866 |
+| `apotres` | Le Christ envoie les douze Apôtres, « Die Bibel in Bildern », planche 192 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `avent` | S. Jean-Baptiste prêche au désert, « Die Bibel in Bildern », planche 174 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `bapteme` | Le baptême du Christ, « Die Bibel in Bildern », planche 175 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `beichte` | Die Beichtenden (Les pénitents) | Ludwig Passini (1832-1903) | 1870-1889 |
 | `cahier` | Moine lisant | David van der Kellen (1804-1879) | entre 1814 et 1859 |
 | `calice` | À l'élévation du calice (planche 22 des Tableaux de la messe) | Sébastien Leclerc I (1637-1714) | 1661 |
+| `careme` | La tentation du Christ au désert, « Die Bibel in Bildern », planche 176 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `cene` | La dernière Cène : le Christ communie un Apôtre, « Die Bibel in Bildern », planche 207 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `chapelet` | Mains au chapelet, détail de la Vieille femme au chapelet | Abraham Bloemaert (1566-1651) | vers 1625-1630 |
 | `choeur` | Moines chantant au chœur | Jean-Jacques de Boissieu (1736-1810) | 1795 |
+| `christ-roi` | Le Christ en gloire entre les sept chandeliers (vision de S. Jean à Patmos), « Die Bibel in Bildern », planche 236 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `cierge` | Bougie allumée dans une chambre vide | Jacques Callot (1592-1635) | entre 1621 et 1635 |
 | `cloche` | Cloche « Maria hilf » (détail de la planche des cloches) | peut-être Jörg Breu l'Ancien (vers 1475-1537) | entre 1490 et 1537 |
 | `confession` | Pénitents autour du confessionnal (« Pardonnez-nous nos offenses », supposé) | Joseph von Führich (1800-1876) | 1840 |
+| `david` | Le roi David à la harpe, « Die Bibel in Bildern » | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `defunts` | La résurrection de Lazare, « Die Bibel in Bildern », planche 202 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `etienne` | Saints Étienne, Sixte et Laurent | Albrecht Dürer (1471-1528) | 1504-1505 |
 | `ev-jn` | St. John, avec l'aigle | Antonio Tempesta (1555-1630), monogramme visible | 1591 (Rome) ; fac-similé de 1873 |
 | `ev-lc` | St. Luke, avec le bœuf ailé | Antonio Tempesta (1555-1630), monogramme visible | 1591 (Rome) ; fac-similé de 1873 |
@@ -101,6 +111,7 @@ l'app : `content/sources/assets.json`.
 | `f-pentecote` | La Vierge et les apôtres sous la colombe | graveur non établi (atelier de Pustet) | 1888 au plus tard |
 | `f-pierre` | « Pais mes brebis » : le Christ confie le troupeau à S. Pierre | très probablement Johann Evangelist Klein (1823-1883) | 1888 au plus tard |
 | `f-toussaint` | L’Agneau adoré par les saints | Fr. Max Schmalzl (1850-1930), monogramme vu | 1888 au plus tard |
+| `jean-baptiste` | La naissance de S. Jean-Baptiste : Zacharie écrit son nom, « Die Bibel in Bildern », planche 164 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `jour` | Femme en prière devant un crucifix (« Ne cherchons plus d'autre manière… ») | Albert Flamen (vers 1620 - après 1669) | milieu du XVIIe siècle |
 | `livres` | Het twede is beter (Le second est meilleur) : femme au livre et à la bougie (titre du livre d’origine non établi) | Jan Luyken (1649-1712) | 1687 |
 | `m-agonie` | The Agony in the Garden (The First Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
@@ -123,5 +134,11 @@ l'app : `content/sources/assets.json`.
 | `midi` | Dankgebet der Schnitter (prière d'action de grâces des moissonneurs) | Ludwig Richter (1803-1884) | 1866 (tirage numérisé : recueil daté 1919) |
 | `nuit` | Friedhof und Kapelle im Schnee (chapelle et cimetière sous la neige), Hymne XII | Ludwig Richter (1803-1884) | 1846 |
 | `office` | Reading the Office (Le bréviaire) | Alphonse Legros (1837-1911) | 1868 |
+| `pieta` | Notre-Dame de Pitié (Pietà) | Hendrick Goltzius (1558-1617) | 1596 |
+| `rameaux` | L’entrée du Christ à Jérusalem, « Die Bibel in Bildern », planche 205 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
 | `soir` | Führe uns nicht in Versuchung, partie droite (trois jeunes filles sur le chemin de l'église) | Ludwig Richter (1803-1884) | 1856 |
+| `tombeau` | La mise au tombeau, « Die Bibel in Bildern », planche 217 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `transfiguration` | La Transfiguration, « Die Bibel in Bildern », planche 195 | Julius Schnorr von Carolsfeld (1794-1872) | 1860 |
+| `trinite` | La Sainte Trinité | Albrecht Dürer (1471-1528) | 1511 |
+| `vierge` | La Vierge à l’Enfant (détail de « La Vierge au singe ») | Albrecht Dürer (1471-1528) | vers 1498 |
 | `vignette` | Saints Étienne, Sixte et Laurent (détail) | Albrecht Dürer (1471-1528) | 1504-1505 |

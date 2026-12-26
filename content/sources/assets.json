@@ -33,12 +33,68 @@
       "sha256": "32638f825bcb55d6940914fa0c3facdc81ce50d7761463efc46f3b7d1baf619d"
     },
     {
+      "path": "apps/mobile/assets/fonts/NotoSans_500Medium.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "8c1dc004996029f804283dd398ca2a05d4d33ebcba5c0d25ea13fd2026572279"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_600SemiBold.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "e691fe27813ec6ed11d0a5be4c6c1f6739996ed682462eaa3244a6185217dd6c"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_700Bold.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "13a813c49624ae3ba3c5c6e72c5ebffc4b9e1e6ea32f421c04069b037c6ad431"
+    },
+    {
       "path": "apps/mobile/assets/fonts/VigiliaSignes-Regular.ttf",
       "origin": "Vigilia Signes : dessin original du projet (la croix ✠), écrit par apps/mobile/scripts/build-signs-font.mjs. Aucune police n'a servi de source. Voir apps/mobile/ASSETS.md.",
       "license": "MPL-2.0, comme le code du projet",
       "rightsStatus": "licence_ouverte",
       "proof": "Le script contient tout le dessin et rend ce fichier octet pour octet (node scripts/build-signs-font.mjs --check).",
       "sha256": "051693bc70691f1f4a874496cc4a20dcd50b90925ba1130b8347d26508019569"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/ange.webp",
+      "origin": "Tobie et l’ange Raphaël. Gustave Doré (1832-1883), 1866. Page d'origine : https://commons.wikimedia.org/wiki/File:110.Tobias_and_the_Angel.jpg ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 8fd4e0e0652bf56666dc834479abb60fff50b9f18f3e0bd443d23b3ad9d76b67.",
+      "sha256": "2f1bb636b0b5ec5f46db442dec2494392fa33b466dc1826e383d92138ac290e2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/apotres.webp",
+      "origin": "Le Christ envoie les douze Apôtres, « Die Bibel in Bildern », planche 192. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_192.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 3b8d12fc72cf5798bac82d304d473e3de5796c4bfec1cfa939c56c2f7900a9ab.",
+      "sha256": "f5b006468c6d175c64983ba0fc2b9ea1838e94b2f9f340c4b7393fe631015039"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/avent.webp",
+      "origin": "S. Jean-Baptiste prêche au désert, « Die Bibel in Bildern », planche 174. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_174.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 d46c6c64eef2ec7b198e05ee6e0f825feef51827fce4422a054a7b657935a40b.",
+      "sha256": "640ec16cefcd32643c73986111bcade02702488889277f3185d964dc7d79f555"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/bapteme.webp",
+      "origin": "Le baptême du Christ, « Die Bibel in Bildern », planche 175. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_175.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 9bb916d73aabb912e34716d4c9dd9c8485b49d0c29a07d7cadb16783a79f9277.",
+      "sha256": "3bb4073b1a6bf30669af103ce9909783114917e49a7f12405bf2faa0d4142aea"
     },
     {
       "path": "apps/mobile/assets/gravures/beichte.webp",
@@ -65,6 +121,22 @@
       "sha256": "ca7a6a407c72eb8f4ba0dda811ce0227622f9fc32151a25e7a000bad8d784d6b"
     },
     {
+      "path": "apps/mobile/assets/gravures/careme.webp",
+      "origin": "La tentation du Christ au désert, « Die Bibel in Bildern », planche 176. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_176.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 666970ee7434754d597797f4dd07203830fe818457b33ba4981d391b2a38718c.",
+      "sha256": "fe5e6533f61d695764f008bdad541058f4e49b9a7bf42838af47eb0ef106fda0"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/cene.webp",
+      "origin": "La dernière Cène : le Christ communie un Apôtre, « Die Bibel in Bildern », planche 207. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_207.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 e295c2e7032f727817cc77461a74ec70efa74d45fcf846522914190eb0fbcae5.",
+      "sha256": "96a6471e941bb1c51114f74fbc860858ee1d1313464f56eac29f24009b938510"
+    },
+    {
       "path": "apps/mobile/assets/gravures/chapelet.webp",
       "origin": "Mains au chapelet, détail de la Vieille femme au chapelet. Abraham Bloemaert (1566-1651), vers 1625-1630. Page d'origine : https://id.rijksmuseum.nl/200159930 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
       "license": "Domaine public",
@@ -79,6 +151,14 @@
       "rightsStatus": "libre",
       "proof": "Auteur mort en 1810, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 70cda53b0a23e206900d544a2e1990bc8cb416628977a50ab12f0622f459db6e.",
       "sha256": "d3c1c78b600a598bfa133a9c8c8fb5ffbc9bfaadf67a6c621649fd37277c07e9"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/christ-roi.webp",
+      "origin": "Le Christ en gloire entre les sept chandeliers (vision de S. Jean à Patmos), « Die Bibel in Bildern », planche 236. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_236.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 b6c09980b81bb4e342b044550b358333ec7612a86009e9aaf31baf7e39adee0b.",
+      "sha256": "1653fdd251562fd636263b5878738e492ea336d722d812632345b37c4780d362"
     },
     {
       "path": "apps/mobile/assets/gravures/cierge.webp",
@@ -103,6 +183,22 @@
       "rightsStatus": "libre",
       "proof": "Auteur mort en 1876, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 1492bb8fc8ac9effb3074c2cfefaeb9271398b989ea8e877c225f4de90cb0042.",
       "sha256": "2ab72b1d1f0582c12430141ee143b799e832d0a08b89b619478d18a30b918ea2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/david.webp",
+      "origin": "Le roi David à la harpe, « Die Bibel in Bildern ». Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Bible_%C5%BDalmista_David.JPG ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 2d791666b7ba3db940cb7ca35f7882c5ee3726e181da5eaa3c5c6b39d618c5eb.",
+      "sha256": "de41756472fb368054004273ece997abfd315cc9d67619d449a900e7cb1aa34c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/defunts.webp",
+      "origin": "La résurrection de Lazare, « Die Bibel in Bildern », planche 202. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_202.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 650fd88fa21ffc254b7855795a691910cea8a7fce09c2a3f55cc5f981a9a7e92.",
+      "sha256": "79e5192237ccb38851587e2ed13e75379f826e58b38c76fcb9816ebc7c6560fa"
     },
     {
       "path": "apps/mobile/assets/gravures/etienne.webp",
@@ -271,6 +367,14 @@
       "rightsStatus": "libre",
       "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 985d56974446069b423779f341d4942722e86bbedbfc221557bb09ae75984d6f.",
       "sha256": "19b2ad5ab0ee356a169f33efbc3793ce50d15331bff13912ecdfbd6a7e3decbb"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/jean-baptiste.webp",
+      "origin": "La naissance de S. Jean-Baptiste : Zacharie écrit son nom, « Die Bibel in Bildern », planche 164. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_164.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Original téléchargé : SHA-256 7aeeabd7242c99be7cc395ecfe267a24ae3dd678aafd56c45df09f13dc50753f.",
+      "sha256": "4889406e5a764db6b9fa3e487c5f19198889ccc00e1195490a33537e5a2ac262"
     },
     {
       "path": "apps/mobile/assets/gravures/jour.webp",
@@ -449,12 +553,60 @@
       "sha256": "c09afee512069b02773978059a41943666aaaf679231ad76a96ce72080d47273"
     },
     {
+      "path": "apps/mobile/assets/gravures/pieta.webp",
+      "origin": "Notre-Dame de Pitié (Pietà). Hendrick Goltzius (1558-1617), 1596. Page d'origine : https://clevelandart.org/art/1926.439 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1617, il y a plus de 70 ans. Fiche de la source : CC0 (Cleveland Open Access). Original téléchargé : SHA-256 8317362b1c411eb5e425f0668a6dad9158e4a2b42a4339ea106b5fa27f12d87a.",
+      "sha256": "cb4b967b0d234b68eb14327f16e1c792b2eaa54de704405fe253d06f18e4f136"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/rameaux.webp",
+      "origin": "L’entrée du Christ à Jérusalem, « Die Bibel in Bildern », planche 205. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_205.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 8e0d90519147eeb2d8ffadec8dff515875e0877ec897886834e8ba2bca4581e0.",
+      "sha256": "d48735cd80d5110e8e157864b69f3b0807bf0e923abf49387b8520df60dd8737"
+    },
+    {
       "path": "apps/mobile/assets/gravures/soir.webp",
       "origin": "Führe uns nicht in Versuchung, partie droite (trois jeunes filles sur le chemin de l'église). Ludwig Richter (1803-1884), 1856. Page d'origine : https://commons.wikimedia.org/wiki/File:Vater_Unser_in_Bildern_Folge_von_L._Richter_Hoff-Budde-Nr._381.jpg ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Auteur mort en 1884, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons ; numérisé par le contributeur dans son propre livre). Original téléchargé : SHA-256 8447cfc75136ee80a11901f8115a3919ad03918b73b80d2768719b9883ba9860.",
       "sha256": "96ac55f4e40967e193f05b871bb97ff37aa563e8a145f284a7e9566b329a00fc"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/tombeau.webp",
+      "origin": "La mise au tombeau, « Die Bibel in Bildern », planche 217. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_217.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 aa99156fa22c26a315416bbbd09d916506b116f74955160c8f2e8099c8b46958.",
+      "sha256": "f64d740fccd649ad9a37c654e2022f1ab16d21751e7063044d182d4d445a0855"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/transfiguration.webp",
+      "origin": "La Transfiguration, « Die Bibel in Bildern », planche 195. Julius Schnorr von Carolsfeld (1794-1872), 1860. Page d'origine : https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_195.png ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1872, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons). Réduction de 960 px téléchargée : SHA-256 da9c32f4ebfaa43445f00b7079ee563c722ff0a73ce726b2a39d81614b06a0e4.",
+      "sha256": "b0cc74d61c1b42c85c1f263948d17a640a18fcbdae880e4b96d10039e5b66894"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/trinite.webp",
+      "origin": "La Sainte Trinité. Albrecht Dürer (1471-1528), 1511. Page d'origine : https://clevelandart.org/art/1926.106 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1528, il y a plus de 70 ans. Fiche de la source : CC0 (Cleveland Open Access). Original téléchargé : SHA-256 8a15b00f983380fad216aae8f618a036116c2921ddab990539824f4bf1af633e.",
+      "sha256": "19e534b97e2f5249957bfbb0e0e92a077191b8451f2edefd10ef4c1a7d8bd248"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/vierge.webp",
+      "origin": "La Vierge à l’Enfant (détail de « La Vierge au singe »). Albrecht Dürer (1471-1528), vers 1498. Page d'origine : https://clevelandart.org/art/1964.29 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1528, il y a plus de 70 ans. Fiche de la source : CC0 (Cleveland Open Access). Original téléchargé : SHA-256 060d41ef68627d1addf6c751168b8670d77b3a0a7869a4ead179fe02db7250c2.",
+      "sha256": "596d672668a1a734969cb7ee9f99e0aaff6852f8c442bcef30974050651a53b5"
     },
     {
       "path": "apps/mobile/assets/gravures/vignette.webp",
@@ -487,30 +639,6 @@
       "rightsStatus": "licence_ouverte",
       "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
       "sha256": "a5566d1fb9630a08dc39efab85423b708c155f5c764ff4469204fc606108882f"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/NotoSans_500Medium.ttf",
-      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
-      "license": "SIL Open Font License 1.1",
-      "rightsStatus": "licence_ouverte",
-      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
-      "sha256": "8c1dc004996029f804283dd398ca2a05d4d33ebcba5c0d25ea13fd2026572279"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/NotoSans_600SemiBold.ttf",
-      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
-      "license": "SIL Open Font License 1.1",
-      "rightsStatus": "licence_ouverte",
-      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
-      "sha256": "e691fe27813ec6ed11d0a5be4c6c1f6739996ed682462eaa3244a6185217dd6c"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/NotoSans_700Bold.ttf",
-      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
-      "license": "SIL Open Font License 1.1",
-      "rightsStatus": "licence_ouverte",
-      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
-      "sha256": "13a813c49624ae3ba3c5c6e72c5ebffc4b9e1e6ea32f421c04069b037c6ad431"
     }
   ]
 }
