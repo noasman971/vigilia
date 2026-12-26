@@ -35,6 +35,8 @@ export {
 } from './database-schema.ts';
 export type { ContentDatabaseKind, ContentMetadataName, TextDomain } from './database-schema.ts';
 
+export { LIBRARY_DATABASE_SCHEMA, LIBRARY_DATABASE_SCHEMA_VERSION } from './library-schema.ts';
+
 export { CALENDAR_SECTION_PATTERN } from './engine-data.ts';
 export type {
   CalendarData,
