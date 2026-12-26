@@ -232,19 +232,25 @@ Chaque actif déclare `path`, `origin`, `license`, `rightsStatus`, `proof` et `s
 
 Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 
-## Traductions françaises : situation au 1er décembre 2026
+## Traductions françaises : situation au 25 décembre 2026
+
+Bibles : étudiées le 25 décembre 2026, choix proposé dans l'ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
 
 Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. Aucune de ces
 traductions n'est intégrée. **Chaque source se décide avec le propriétaire avant tout téléchargement.**
 
 | Texte | Sert à | Situation | Verdict |
 |---|---|---|---|
-| Fillion (m. 1927) | Bible | Retouche de Sacy (m. 1684), selon sa préface | Libre a priori |
+| Fillion (m. 1927) | Bible | Retouche de Sacy (m. 1684), selon sa préface. Les copies numériques ont toutes les mêmes défauts : à corriger sur l'imprimé | Libre ; fichier à corriger |
 | Fillion, *Nouveau psautier*, 1917 | Psaumes de l'office | Très proche de Sacy, modifiée | Libre a priori |
-| Glaire (m. 1879) | Bible | Notes de Vigouroux à exclure | Libre a priori |
+| Glaire (m. 1879), édition Vigouroux de 1905 | Bible, par défaut | C'est la « Bible de Vigouroux » : Vigouroux (m. 1915) n'a fait que les notes. Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
+| Grande Bible de Tours, 1866 (Bourassé, m. 1872 ; Janvier, m. 1888) | Bible | Texte balisé chez Scriptura, d'après La Porte Latine : aucune licence vue | Libre ; accord écrit à demander pour le fichier |
+| Sacy (m. 1684), éditions de 1855 et 1841 | Bible | Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
 | Guéranger (m. 1875) et Fromage (m. 1916) | Propres, hymnes | Date de Fromage : une seule source, un blog ; autres continuateurs non vérifiés | Libre a priori, à contrôler |
 | Van Caloen (m. 1932), *Missel des fidèles*, 1882 | Propres | Compile aussi Guéranger et Carrières ; ordinaire non littéral | Libre a priori, à contrôler |
-| Crampon (m. 1894) | Nouveau Testament | Révisions 1904, 1923, 1939 et passage au « vous » à attribuer | À clarifier |
+| Crampon 1923 (m. 1894) | Bible | Traduite de l'hébreu et du grec. Texte complet sur Wikisource (CC BY-SA 4.0) | Libre ; accord attendu pour la licence du site |
+| Crampon 1939, 1952, 1960 | Bible | Réviseurs nommés (Bonsirven, Tricot) : protégées, au plus tard jusqu'en 2042 | Non |
+| Crampon modifié (français de DO) | Nouveau Testament | Passage au « vous » à attribuer | À clarifier |
 | Labergerie 1934 | Office | Hugueny (m. 1942), collaborateur principal l'abbé Obert, décès inconnu ; psaumes selon l'hébreu | En attente |
 | Labergerie 1956 | Office | Libre le 1er janvier 2027 **si** œuvre collective ; aucune numérisation trouvée | En attente |
 | Sancta Missa | Ordinaire | Conditions non vérifiées | À remplacer |

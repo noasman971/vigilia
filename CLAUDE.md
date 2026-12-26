@@ -8,7 +8,7 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Phase 6 en cours, dévotions et rappels** (25 décembre 2026), branche `feature/phase-6-devotions`. Conception, lots D0 à D12, état de chacun
+**Phase 6 en cours, dévotions et rappels** (25 décembre 2026), première partie mergée (PR `noasman971/vigilia#23`, merge `626c5b4`). Conception, lots D0 à D12, état de chacun
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
   rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
@@ -18,7 +18,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   iOS.
 - Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
 
-**Phase 5 commencée, l'office divin** (24 décembre 2026), branche `feature/phase-5-office`. Règles : `docs/office.md` ; conception, 20 lots
+**Phase 5 commencée, l'office divin** (24 décembre 2026), fondations mergées (PR `noasman971/vigilia#22`, merge `eec1ea0`). Règles : `docs/office.md` ; conception, 20 lots
 (L0 à L19), contrats et fichiers de chacun : ADR 0010. Première heure visée : Complies ; Matines en dernier.
 - Faits, relus, corrigés et fusionnés ici (25 décembre 2026) : L0 (gabarits), L1 (règles, types), L2 (oracle des heures, 167 clés ;
   activer une clé : `tools/reference/README.md`), L3 (mots de la [Rule], `office-rule.ts`), L4 (textes, `office/texts/`),
@@ -39,11 +39,11 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; comparé à DO hors de 2020-2050 aussi
   (section 10.3). Huit heures et L15 relus sous deux angles et corrigés (même jour), aucun texte changé : textes manquants dits
   absents (10.1), usages de DO contre le Code sous leur règle (`isDoOnly`), points 33 à 35.
-- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu, essayé sur l'émulateur Android et corrigé. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), **à relire, pas encore vues à
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu, essayé sur l'émulateur Android et corrigé. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), relues et corrigées, **pas encore vues à
   l'écran** : Matines rangées par nocturne, « Heure suivante », premières ou secondes Vêpres dites à la tête. À valider par le
   propriétaire : noms français des parties (`hour-part-names.ts`), table de l'heure du moment
   (`docs/parcours-utilisateur.md`, « Office »). Signes affichés : `docs/office.md`, 4.6.
-- Ensuite : L16 (Petit Office), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
+- Calcul des huit heures mergé (PR `noasman971/vigilia#24`, merge `71acdb2`, 26 décembre 2026). Ensuite : L16 (Petit Office), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 35 : rubriques relevées par L2 à L6, L11 à L15 et la relecture des huit
   heures ; seuls 19 et 23 ont leur entrée au registre ; les autres suivent DO, même contre un Code explicite).
@@ -54,7 +54,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 messes témoins dans `witness-dates.ts`). Pas de tag `phase-4` : attend le propriétaire (messe entière en mode avion sur un vrai téléphone ; source du
 jeûne et de l'abstinence).
 
-**Bible française au choix de l'utilisateur** (demande du propriétaire, 25 décembre 2026) : proposition, ADR 0011, PR `noasman971/vigilia#21`. Aucun
+**Bible française au choix de l'utilisateur** (demande du propriétaire, 25 décembre 2026) : proposition, ADR 0011, mergée (PR `noasman971/vigilia#21`). Aucun
 téléchargement sans son accord.
 
 **Phase 3 finie (l'app)** : PR `noasman971/vigilia#12` mergée le 24 décembre 2026 (merge `a1f5f8b`), tag `phase-3`. Le propriétaire a
