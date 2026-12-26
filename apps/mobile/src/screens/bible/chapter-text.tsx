@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAccessibilityFlag } from '../../accessibility/use-accessibility-flag';
 import { PrayerMetricsProvider, usePrayerMetrics } from '../../prayer-text/prayer-metrics';
@@ -13,7 +13,7 @@ import type { HighlightColor, VerseLayout } from './bible-notes';
 import type { Opening } from './opening';
 import { nameChapterAlone } from './reference';
 import type { Reading, ReadVerse } from './shelf';
-import { listParagraphs } from './verse-groups';
+import { groupAnswers, listParagraphs } from './verse-groups';
 import { VerseLine } from './verse-line';
 import { VerseParagraph } from './verse-paragraph';
 import type { VersePlaces } from './verse-places';
@@ -110,28 +110,39 @@ type VerseLinesProps = ChapterTextProps & {
   readonly onToggle: (verse: number) => void;
 };
 
+const NO_VERSES: readonly ReadVerse[] = [];
+
 function VerseLines(props: VerseLinesProps) {
   const { opening, verses, aligned, lastShown, chosen, colors, noted, places, onToggle } = props;
   const [chapter] = aligned?.chapters ?? [];
   const others =
-    aligned === null || chapter === undefined ? [] : aligned.reading.readChapter(opening.book.id, chapter);
-  const seconds = new Map(others.map((verse) => [verse.number, verse]));
-  return verses
-    .filter(({ number }) => number <= lastShown)
-    .map((verse) => (
-      <VerseLine
-        key={verse.number}
-        verse={verse}
-        language={opening.reading.bible.language}
-        second={seconds.get(verse.number)}
-        secondLanguage={aligned?.reading.bible.language}
-        isChosen={chosen.has(verse.number)}
-        color={colors.get(verse.number) ?? null}
-        hasNote={noted.has(verse.number)}
-        places={places}
-        onToggle={onToggle}
-      />
-    ));
+    aligned === null || chapter === undefined
+      ? NO_VERSES
+      : aligned.reading.readChapter(opening.book.id, chapter);
+  // Les mêmes tableaux à chaque rendu : un verset choisi ne refait que sa ligne.
+  const { before, under } = useMemo(() => groupAnswers(verses, others), [verses, others]);
+  return (
+    <>
+      {aligned !== null &&
+        before.map((verse) => <SecondVerse key={verse.number} verse={verse} reading={aligned.reading} />)}
+      {verses
+        .filter(({ number }) => number <= lastShown)
+        .map((verse) => (
+          <VerseLine
+            key={verse.number}
+            verse={verse}
+            language={opening.reading.bible.language}
+            seconds={under.get(verse.number)}
+            secondLanguage={aligned?.reading.bible.language}
+            isChosen={chosen.has(verse.number)}
+            color={colors.get(verse.number) ?? null}
+            hasNote={noted.has(verse.number)}
+            places={places}
+            onToggle={onToggle}
+          />
+        ))}
+    </>
+  );
 }
 
 /** Seconde Bible entière, sous la première : leurs versets ne se répondent pas un à un. */
@@ -159,6 +170,7 @@ export function SecondChapters({
   );
 }
 
+/** Verset de la seconde Bible sur sa ligne, avec son numéro. */
 function SecondVerse({ verse, reading }: { readonly verse: ReadVerse; readonly reading: Reading }) {
   const { name: theme } = useAppTheme();
   const { size } = usePrayerMetrics();

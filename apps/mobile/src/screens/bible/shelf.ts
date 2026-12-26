@@ -29,7 +29,7 @@ export type Reading = {
   countChapters(book: BookId): number;
   /** Versets d'un chapitre, dans l'ordre ; vide s'il manque ou s'il ne se lit pas. */
   readChapter(book: BookId, chapter: number): readonly ReadVerse[];
-  /** Premier tri, large : l'appelant contrôle chaque texte. `words` : mots repliés (`listWords`). */
+  /** Premier tri, large : l'appelant contrôle chaque texte. `words` : mots repliés (`readSearchedWords`). */
   listCandidates(range: ChapterRange, words: readonly string[]): readonly Candidate[];
 };
 
@@ -90,26 +90,39 @@ const MAX_FILTERED_WORDS = 6;
 
 /**
  * Motif `LIKE` d'un mot replié. SQLite ne replie que les capitales sans accent : une lettre qui peut en porter un devient
- * « _ », et « e », qui est aussi « æ », « œ », « ae » ou « oe », devient « % ».
+ * « _ » ; « ae » et « oe », qui sont aussi « æ » et « œ », deviennent « _% ».
  */
 export const describeLikePattern = (word: string): string =>
-  `%${word.replace(/e/g, '%').replace(/[aciouy]|[^%a-z0-9]/g, '_')}%`;
+  `%${word.replace(/[ao]e|æ/g, '_%').replace(/[aceiosuy]|[^%a-z0-9]/g, '_')}%`;
 
-/** Lettres qui en valent une fois repliées (`search/fold.ts`) : « j » se cherche par « i », « ae » et « œ » par « e ». */
+/** « ae », « oe », « æ » ou « œ » : en latin, le repli n'en fait qu'un signe (`search-bible.ts`). */
+const LIGATURE = '(?:[aàáâãäoòóôõö]\\p{M}*[eèéêë]|[æǽœ])';
+
+/**
+ * Lettres du texte que le repli confond : « j » se cherche par « i ». « æ » et « œ » commencent par « a » et « o » : un mot
+ * cherché peut s'arrêter là. « ś » et « ī » viennent des sources.
+ */
 const FOLDED_LETTERS: Readonly<Record<string, string>> = {
-  a: '[aàáâãä]',
+  ae: LIGATURE,
+  oe: LIGATURE,
+  æ: LIGATURE,
+  a: '[aàáâãäæǽ]',
   c: '[cç]',
-  e: '[ao]?[eèéêëæǽœ]',
-  i: '[ijìíîï]',
+  e: '[eèéêë]',
+  i: '[ijìíîïī]',
   n: '[nñ]',
-  o: '[oòóôõö]',
+  o: '[oòóôõöœ]',
+  s: '[sś]',
   u: '[uùúûü]',
   y: '[yýÿ]',
 };
 
 /** Motif d'un mot replié dans le texte tel qu'il est : bien moins long que de replier chaque verset. */
 const describeWordPattern = (word: string): RegExp =>
-  new RegExp([...word].map((letter) => `${FOLDED_LETTERS[letter] ?? letter}\\p{M}*`).join(''), 'iu');
+  new RegExp(
+    word.replace(/[ao]e|./gu, (letters) => `${FOLDED_LETTERS[letters] ?? letters}\\p{M}*`),
+    'iu',
+  );
 
 /** Un chapitre illisible n'arrête pas l'app : la page dit qu'il ne s'ouvre pas. */
 function attempt<Value>(read: () => Value, fallback: Value): Value {

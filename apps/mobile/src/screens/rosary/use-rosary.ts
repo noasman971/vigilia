@@ -67,27 +67,30 @@ function selectVibration(step: RosaryStep): PrayerId {
   return prayer === 'gloria-patri' || prayer === 'grace' ? 'gloria-patri' : 'ave';
 }
 
-/** Vrai si la place gardée est bien ce que l'adresse demande. */
+/** Vrai si la place gardée est bien ce que l'adresse demande. La Miséricorde ne se rouvre que si elle est demandée. */
 function answersRequest(kept: RosaryPlace, { series, decade, isMercy }: RosaryRequest): boolean {
-  if (isMercy) return kept.form === 'mercy';
-  if (decade !== null) return false;
-  return series === null || (kept.form !== 'mercy' && kept.series === series);
+  if (isMercy || kept.form === 'mercy') return isMercy && kept.form === 'mercy';
+  return decade === null && (series === null || kept.series === series);
 }
 
-/** Où s'ouvre le chapelet : la place gardée si l'adresse ne demande pas autre chose, sinon le mystère demandé. */
+/**
+ * Où s'ouvre le chapelet : la place gardée si l'adresse ne demande pas autre chose, sinon le mystère demandé. Une place
+ * gardée dans une autre forme se retrouve au même grain : un chapelet commencé en latin pendant que les textes français
+ * s'installaient, ou l'inverse.
+ */
 function openRosary(
   request: RosaryRequest,
   mainForm: Exclude<RosaryFormId, 'mercy'>,
   seriesOfDay: MysterySeries,
   resumes: boolean,
 ): Progress {
-  const offered: readonly RosaryFormId[] = mainForm === 'latin' ? ['latin'] : [mainForm, 'mercy'];
-  const kept = resumes ? takeResumableRosaryPlace(preferences, offered, Date.now()) : null;
-  if (kept !== null && answersRequest(kept, request)) {
-    return { form: kept.form, series: kept.series, step: kept.step };
-  }
   const form = request.isMercy && mainForm !== 'latin' ? 'mercy' : mainForm;
-  const step = request.decade === null ? 0 : findDecadeStep(ROSARY_STEPS[form], request.decade);
+  const steps = ROSARY_STEPS[form];
+  const kept = resumes ? takeResumableRosaryPlace(preferences, Date.now()) : null;
+  if (kept !== null && answersRequest(kept, request)) {
+    return { form, series: kept.series, step: findSamePlace(ROSARY_STEPS[kept.form], steps, kept.step) };
+  }
+  const step = request.decade === null ? 0 : findDecadeStep(steps, request.decade);
   return { form, series: request.series ?? seriesOfDay, step };
 }
 

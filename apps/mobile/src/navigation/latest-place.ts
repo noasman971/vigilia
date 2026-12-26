@@ -19,7 +19,7 @@ type Candidate = { readonly savedAt: number; readonly resume: LaunchResume };
  * Un chapelet encore au premier grain ne se rouvre pas de lui-même, comme une messe ouverte sans être lue.
  */
 export function takeLatestPlace(store: PreferencesStore, now: Date): LaunchResume | null {
-  const { resumeReading, rosaryForm } = loadSettings(store);
+  const { resumeReading } = loadSettings(store);
   if (!resumeReading) {
     forgetReadingPosition(store);
     forgetHourPosition(store);
@@ -31,15 +31,16 @@ export function takeLatestPlace(store: PreferencesStore, now: Date): LaunchResum
   takeResumableHour(store, today, now.getTime());
   const mass = findResumablePlace(store, now);
   const hour = findResumableHour(store, now);
-  // La bibliothèque ne s'est pas encore ouverte : l'écran, lui, saura s'il a les textes de cette forme.
-  const rosary = takeResumableRosaryPlace(store, [rosaryForm, 'mercy', 'latin'], now.getTime());
+  const rosary = takeResumableRosaryPlace(store, now.getTime());
   const candidates: (Candidate | null)[] = [
     mass && {
       savedAt: mass.savedAt,
       resume: { kind: 'mass', date: mass.date, massNumber: mass.massNumber },
     },
     hour && { savedAt: hour.savedAt, resume: { kind: 'office' } },
-    rosary !== null && rosary.step > 0 ? { savedAt: rosary.savedAt, resume: { kind: 'rosary' } } : null,
+    rosary !== null && rosary.step > 0
+      ? { savedAt: rosary.savedAt, resume: { kind: rosary.form === 'mercy' ? 'mercy' : 'rosary' } }
+      : null,
   ];
   // À la même milliseconde, la première de la liste.
   const latest = candidates.reduce(

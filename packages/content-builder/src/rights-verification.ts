@@ -16,7 +16,10 @@
  *    contenu intacte ; aucune ligne visée par une règle d'exclusion ; contrôle de langue sans texte
  *    ni titre du calendrier déclenché, sauf exception notée dans language-check-exceptions.json
  *    (ADR 0007, section 4.4).
- * 6. Si package-lock.json existe : aucune dépendance sous GPL, AGPL ou LGPL sans autre option.
+ * 6. Si content/build/bibliotheque.sqlite existe : genre public ; chaque Bible et chaque document a une
+ *    fiche au statut publiable, le même que dans la base ; chaque verset est d'une de ces Bibles
+ *    (library/library-rights.ts).
+ * 7. Si package-lock.json existe : aucune dépendance sous GPL, AGPL ou LGPL sans autre option.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -43,6 +46,7 @@ import { computeContentFingerprint } from './content-fingerprint.ts';
 import { checkDependencyLicenses } from './dependency-licenses.ts';
 import { readDivinumOfficiumConfig, type ContentExclusions } from './divinum-officium.ts';
 import { describeError } from './errors.ts';
+import { checkPublicLibrary, type LibraryRightsReport } from './library/library-rights.ts';
 import {
   checkTextLanguage,
   countSuspectedLanguageMarkers,
@@ -112,6 +116,8 @@ export type RightsVerificationReport = {
   languageCheckedTitleCount: number | null;
   /** Remplacements du temporal contrôlés, ou `null` sans base publique lisible. */
   temporalSubstitutionCount: number | null;
+  /** Bibliothèque publique, ou `null` si elle n'est pas construite. */
+  publicLibrary: LibraryRightsReport | null;
   /** Nombre de paquets npm contrôlés, ou `null` sans package-lock.json. */
   dependencyCount: number | null;
 };
@@ -808,6 +814,9 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
   const publicDatabase = existsSync(paths.publicDatabase)
     ? checkPublicDatabase(paths.publicDatabase, sourceReading.sources, readPublicDatabaseRules(paths))
     : null;
+  const publicLibrary = existsSync(paths.publicLibrary)
+    ? checkPublicLibrary(paths.publicLibrary, sourceReading.sources)
+    : null;
   const dependencies = checkDependencyLicenses(paths.npmLockfile);
   return {
     problems: [
@@ -816,6 +825,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
       ...checkVersionableFiles(repositoryRoot, files, manifest.assets),
       ...checkDeclaredAssets(repositoryRoot, manifest.assets),
       ...(publicDatabase?.problems ?? []),
+      ...(publicLibrary?.problems ?? []),
       ...dependencies.problems,
     ],
     sourceCount: sourceReading.sources.length,
@@ -825,6 +835,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
     languageCheckedTextCount: publicDatabase?.languageCheckedTextCount ?? null,
     languageCheckedTitleCount: publicDatabase?.languageCheckedTitleCount ?? null,
     temporalSubstitutionCount: publicDatabase?.temporalSubstitutionCount ?? null,
+    publicLibrary,
     dependencyCount: dependencies.checkedPackageCount,
   };
 }

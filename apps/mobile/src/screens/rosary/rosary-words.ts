@@ -136,6 +136,8 @@ export function nameRosaryPrayer(prayer: RosaryPrayer, { language, rosary }: Ros
 export type RosaryStepWords = {
   /** Nom de la première prière du pas. */
   readonly title: PrayerTitle;
+  /** Noms de celles qui la suivent dans le même pas ; vide d'ordinaire. */
+  readonly following: readonly PrayerTitle[];
   /** « 3ᵉ mystère : La Nativité », ou « Troisième dizaine », sous le nom ; `null` avant et après les dizaines. */
   readonly place: string | null;
   /** « 4 sur 10 », au centre du chapelet. */
@@ -153,15 +155,20 @@ export function describeRosaryStep(
   series: MysterySeries | null,
   voice: RosaryVoice,
 ): RosaryStepWords {
-  const title = nameRosaryPrayer(step.prayers[0], voice);
+  const [first, ...others] = step.prayers;
+  const title = nameRosaryPrayer(first, voice);
+  const following = others.map((prayer) => nameRosaryPrayer(prayer, voice));
   const { decade, count } = step;
+  // « puis » devant chacune : ces noms ont eux-mêmes des virgules.
+  const spokenPrayers = [title, ...following].map((prayer) => prayer.title).join(', puis ');
   const spokenCount = count === null ? '' : `, ${count.rank} sur ${count.of}`;
   const spokenDecade = decade === null ? '' : `, ${lowerFirst(DECADE_NAMES[decade])}`;
   return {
     title,
+    following,
     place: describePlace(decade, series),
     count,
-    spoken: title.title + spokenCount + spokenDecade,
+    spoken: spokenPrayers + spokenCount + spokenDecade,
   };
 }
 

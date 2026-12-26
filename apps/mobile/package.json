@@ -7,6 +7,7 @@
   "scripts": {
     "start": "expo start",
     "prestart": "npm run contenu:app",
+    "start:prive": "npm run contenu:app -- --prive && expo start",
     "android": "expo start --android",
     "preandroid": "npm run contenu:app",
     "ios": "expo start --ios",

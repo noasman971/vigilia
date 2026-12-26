@@ -51,7 +51,10 @@ export function BibleSearchScreen() {
     () => (reading === null ? null : readReferenceRequest(searched, reading)),
     [reading, searched],
   );
-  const words = request?.isReference === true ? [] : readSearchedWords(searched);
+  const words =
+    reading === null || request?.isReference === true
+      ? []
+      : readSearchedWords(searched, reading.bible.language);
   const search = useBibleSearch(reading, words);
   // Revient à l'onglet : l'empiler une seconde fois garderait deux Bibles.
   const open: OpenPassage = (opening) =>
@@ -172,7 +175,7 @@ function Hit({ hit, reading, words, onOpen }: HitProps) {
   return (
     <VerseEntry
       reference={formatReference(book, hit.chapter, [hit.verse])}
-      words={markWords(verse.text, words)}
+      words={markWords(verse.text, words, reading.bible.language)}
       language={reading.bible.language}
       onPress={() => onOpen({ reading, book, chapter: hit.chapter, verse: hit.verse })}
     />

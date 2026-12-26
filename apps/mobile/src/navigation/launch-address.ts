@@ -1,9 +1,14 @@
 /** Adresses du lancement. Pur. */
 import type { MassAddress } from '../screens/mass/mass-place.ts';
 
-/** Ce qui se rouvre au lancement. L'écran de l'office retrouve lui-même son jour et son heure, comme sa ligne. */
+/**
+ * Ce qui se rouvre au lancement. L'écran de l'office retrouve lui-même son jour et son heure, comme sa ligne. `mercy` : le
+ * chapelet de la Miséricorde, qui a son adresse, car « Chapelet » mène partout au Rosaire.
+ */
 export type LaunchResume =
-  ({ readonly kind: 'mass' } & MassAddress) | { readonly kind: 'office' } | { readonly kind: 'rosary' };
+  | ({ readonly kind: 'mass' } & MassAddress)
+  | { readonly kind: 'office' }
+  | { readonly kind: 'rosary' | 'mercy' };
 
 /** Adresses d'une app ouverte par son icône : l'app installée (`vigilia:`), Expo Go (`exp:`), ou rien. */
 const ROOT_PATTERNS: readonly RegExp[] = [/^\/?$/, /^vigilia:\/*$/, /^exps?:\/\/[^/]+(?:\/(?:--\/?)?)?$/];
@@ -23,5 +28,7 @@ export function formatResumeAddress(resume: LaunchResume): string {
       return '/office';
     case 'rosary':
       return '/chapelet';
+    case 'mercy':
+      return '/chapelet?forme=mercy';
   }
 }

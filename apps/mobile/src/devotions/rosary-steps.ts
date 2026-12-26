@@ -107,20 +107,21 @@ export const findDecadeStep = (steps: readonly RosaryStep[], decade: Decade): nu
     steps.findIndex((step) => step.decade === decade),
   );
 
+/** Un grain compté se reconnaît à son rang : au pendant, le troisième *Ave* a une prière avant lui dans `full`. */
 const isSameStep = (one: RosaryStep, other: RosaryStep): boolean =>
   one.decade === other.decade &&
   (one.kind === 'mystery' || other.kind === 'mystery'
     ? one.kind === other.kind
     : one.moment === other.moment &&
-      one.prayers[0] === other.prayers[0] &&
-      one.count?.rank === other.count?.rank);
+      one.count?.rank === other.count?.rank &&
+      (one.count !== null || one.prayers[0] === other.prayers[0]));
 
 const isOnSameBead = (one: RosaryStep, other: RosaryStep): boolean =>
   one.kind === 'prayer' && other.kind === 'prayer' && one.moment === other.moment && one.bead === other.bead;
 
 /**
- * Même place dans une autre forme, quand on en change en priant : la même prière, sinon la dernière dite sur le même
- * grain. Une fin que l'autre forme n'a pas mène à son dernier pas.
+ * Même place dans une autre forme, quand on en change en priant : le même grain compté ou la même prière, sinon la
+ * dernière dite sur le même grain. Une fin que l'autre forme n'a pas mène à son dernier pas.
  */
 export function findSamePlace(from: readonly RosaryStep[], to: readonly RosaryStep[], step: number): number {
   const current = from[step];

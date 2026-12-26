@@ -2,7 +2,7 @@
 import type { Book, BookId } from '../../library/library-types.ts';
 import type { Passage } from './bible-address.ts';
 import type { BibleNotes } from './bible-notes.ts';
-import { findAnswer, type ChapterPlace } from './chapter-match.ts';
+import { convertChapter, findAnswer, type ChapterPlace } from './chapter-match.ts';
 import { PSALMS, selectReading, type Reading, type Shelf } from './shelf.ts';
 
 /** Chapitre ouvert, dans une Bible. */
@@ -38,13 +38,22 @@ function findSource(shelf: Shelf, { bible, book }: Passage): Reading | null {
   return shelf.all.find(isSource) ?? null;
 }
 
+/**
+ * Passage aux numéros de la Vulgate, sans aucune Bible qui les suive (bibliothèque publique). Un chapitre qui change de
+ * numéro s'ouvre en haut : ses versets ont pu en changer aussi.
+ */
+function openFromVulgate(reading: Reading, { book, chapter, verse }: Passage) {
+  const answer = convertChapter(book, chapter, 'vulgate', reading.bible.psalmNumbering);
+  return openIn(reading, book, answer, answer === chapter ? verse : null);
+}
+
 function openPassage(shelf: Shelf, notes: BibleNotes, passage: Passage) {
   const { bible, book, chapter, verse } = passage;
   const source = findSource(shelf, passage);
-  if (source === null) return null;
   // Une adresse qui nomme sa version s'ouvre dans cette version.
-  if (bible !== null) return openIn(source, book, chapter, verse);
+  if (bible !== null) return source && openIn(source, book, chapter, verse);
   const reading = selectReading(shelf, notes.bible);
+  if (source === null) return openFromVulgate(reading, passage);
   const answer = findAnswer(source, reading, book, chapter, verse);
   return answer && openIn(reading, book, answer.chapter, answer.verse);
 }

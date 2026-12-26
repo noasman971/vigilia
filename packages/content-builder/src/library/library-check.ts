@@ -1,7 +1,8 @@
 /** Contrôle de la bibliothèque finie : la base relue est comparée aux sources, verset par verset. */
 import type { DatabaseSync } from 'node:sqlite';
 import * as z from 'zod';
-import { PARAGRAPH_MARK } from './bible-sources.ts';
+import { PARAGRAPH_MARK, removeParagraphMark } from './bible-sources.ts';
+import { hasGluedWords } from './glued-words.ts';
 import type { LibraryBible, LibraryBook, LibraryContent } from './library-database.ts';
 
 /** Comptes d'une Bible, égaux dans la source et dans la base. */
@@ -10,20 +11,30 @@ export type BibleCounts = {
   readonly books: number;
   readonly chapters: number;
   readonly verses: number;
-  /** Caractères de la source ; `stored + marks + spaces`. */
+  /** Caractères de la source ; `stored - cuts + marks + spaces`. */
   readonly sourceCharacters: number;
   readonly storedCharacters: number;
   /** Signes d'alinéa ôtés. */
   readonly marks: number;
   /** Espaces ôtées autour d'eux. */
   readonly spaces: number;
+  /** Blancs remis entre deux mots que la source a collés. */
+  readonly cuts: number;
+  /** Versets où deux mots se touchent encore, gardés tels quels : « ac 16,8 ». */
+  readonly glued: readonly string[];
 };
+
+type CharacterCounts = Pick<
+  BibleCounts,
+  'sourceCharacters' | 'storedCharacters' | 'marks' | 'spaces' | 'cuts'
+>;
 
 const verseRowsSchema = z.array(z.object({ verse: z.number(), text: z.string() }));
 const totalsSchema = z.object({ books: z.number(), chapters: z.number(), verses: z.number() });
 
 const countCharacters = (text: string) => [...text].length;
 const countMatches = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+const countSpaces = (text: string) => countMatches(text, /\s/g);
 const removeSpaces = (text: string) => text.replace(/\s/g, '');
 
 function checkChapterNumbers(book: LibraryBook, bible: LibraryBible): number {
@@ -40,11 +51,11 @@ function checkChapter(
   source: Readonly<Record<string, string>>,
   rows: z.infer<typeof verseRowsSchema>,
   where: string,
-): Pick<BibleCounts, 'sourceCharacters' | 'storedCharacters' | 'marks' | 'spaces'> {
+): CharacterCounts {
   if (rows.map(({ verse }) => verse).join() !== Object.keys(source).join()) {
     throw new Error(`${where} : versets différents de la source.`);
   }
-  const counts = { sourceCharacters: 0, storedCharacters: 0, marks: 0, spaces: 0 };
+  const counts = { sourceCharacters: 0, storedCharacters: 0, marks: 0, spaces: 0, cuts: 0 };
   for (const { verse, text } of rows) {
     const original = source[verse] ?? '';
     if (text.trim() === '' || text !== text.trim())
@@ -55,7 +66,9 @@ function checkChapter(
     counts.sourceCharacters += countCharacters(original);
     counts.storedCharacters += countCharacters(text);
     counts.marks += countMatches(original, /¶/g);
-    counts.spaces += countMatches(original, /\s/g) - countMatches(text, /\s/g);
+    const spacesLeft = countSpaces(removeParagraphMark(original));
+    counts.spaces += countSpaces(original) - spacesLeft;
+    counts.cuts += countSpaces(text) - spacesLeft;
   }
   return counts;
 }
@@ -64,7 +77,9 @@ function checkBible(database: DatabaseSync, bible: LibraryBible, books: readonly
   const readChapter = database.prepare(
     'SELECT verse, text FROM verses WHERE bible = ? AND book = ? AND chapter = ? ORDER BY verse',
   );
-  const counts = { chapters: 0, verses: 0, sourceCharacters: 0, storedCharacters: 0, marks: 0, spaces: 0 };
+  const characters = { sourceCharacters: 0, storedCharacters: 0, marks: 0, spaces: 0, cuts: 0 };
+  const counts = { chapters: 0, verses: 0, ...characters };
+  const glued: string[] = [];
   for (const book of books) {
     counts.chapters += checkChapterNumbers(book, bible);
     for (const [chapter, source] of Object.entries(book.texts[bible.sourceKey])) {
@@ -75,12 +90,15 @@ function checkBible(database: DatabaseSync, bible: LibraryBible, books: readonly
       counts.storedCharacters += chapterCounts.storedCharacters;
       counts.marks += chapterCounts.marks;
       counts.spaces += chapterCounts.spaces;
+      counts.cuts += chapterCounts.cuts;
+      const gluedRows = rows.filter(({ text }) => hasGluedWords(text));
+      glued.push(...gluedRows.map(({ verse }) => `${book.id} ${chapter},${verse}`));
     }
   }
-  if (counts.sourceCharacters !== counts.storedCharacters + counts.marks + counts.spaces) {
+  if (counts.sourceCharacters !== counts.storedCharacters - counts.cuts + counts.marks + counts.spaces) {
     throw new Error(`${bible.id} : des caractères de la source manquent.`);
   }
-  return { id: bible.id, books: books.length, ...counts };
+  return { id: bible.id, books: books.length, ...counts, glued };
 }
 
 /**

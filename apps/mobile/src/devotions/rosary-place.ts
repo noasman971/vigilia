@@ -55,25 +55,17 @@ export function forgetRosaryPlace(store: PreferencesStore): void {
 }
 
 /**
- * Place à reprendre : une forme proposée, un pas qu'elle a, quittée depuis moins de trois heures.
+ * Place à reprendre, quittée depuis moins de trois heures, dans la forme où elle a été gardée : l'écran la convertit s'il
+ * en ouvre une autre (`findSamePlace`).
  *
- * Une place gardée qui ne convient pas est effacée au passage, car elle ne servira plus : trop ancienne, d'une autre
- * forme, abîmée, ou dans le futur (horloge changée).
- * @param forms Formes que l'app propose aujourd'hui.
+ * Une place qui ne servira plus est effacée au passage : trop ancienne, abîmée, ou dans le futur (horloge changée).
  * @param now Heure courante, en millisecondes.
  * @returns `null` s'il n'y a rien à reprendre.
  */
-export function takeResumableRosaryPlace(
-  store: PreferencesStore,
-  forms: readonly RosaryFormId[],
-  now: number,
-): RosaryPlace | null {
+export function takeResumableRosaryPlace(store: PreferencesStore, now: number): RosaryPlace | null {
   const place = parseRosaryPlace(readStoredJson(store, ROSARY_PLACE_KEY));
   const isResumable =
-    place !== null &&
-    forms.includes(place.form) &&
-    place.step < ROSARY_STEPS[place.form].length &&
-    isStillResumable(place.savedAt, now);
+    place !== null && place.step < ROSARY_STEPS[place.form].length && isStillResumable(place.savedAt, now);
   if (isResumable) return place;
   forgetRosaryPlace(store);
   return null;

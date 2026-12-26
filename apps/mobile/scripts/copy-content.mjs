@@ -5,12 +5,13 @@
  *   peut entrer dans l'app.
  * - content/build/bibliotheque.sqlite (Bibles, textes de dévotion) vers assets/content/bibliotheque.db. Absente, elle
  *   est remplacée par une bibliothèque vide. Avec « --prive », la version de content/private : pour un essai sur son
- *   propre téléphone, jamais pour une app diffusée. Un lancement sans l'option remet la version publique.
+ *   propre téléphone, jamais pour une app diffusée. Cette version une fois en place, un lancement sans option est
+ *   refusé : il l'effacerait. « --publique » remet la version publique.
  *
  * Lancé avant « expo start » et avant tout « expo export » : sans ces fichiers, Metro échoue sans dire quoi
  * faire.
  *
- * Usage : node scripts/copy-content.mjs [--prive] [source] [destination]
+ * Usage : node scripts/copy-content.mjs [--prive | --publique] [source] [destination]
  * Avec une source, seule la base de contenu est copiée.
  */
 import { createHash } from 'node:crypto';
@@ -25,7 +26,8 @@ const LIBRARY_SCHEMA_FILE = toPath('../../../packages/content-schema/src/library
 const LIBRARY_DESTINATION = toPath('../assets/content/bibliotheque.db');
 
 const isPrivate = process.argv.includes('--prive');
-const paths = process.argv.slice(2).filter((argument) => argument !== '--prive');
+const isPublicForced = process.argv.includes('--publique');
+const paths = process.argv.slice(2).filter((argument) => argument !== '--prive' && argument !== '--publique');
 const [
   source = toPath('../../../content/build/public.sqlite'),
   destination = toPath('../assets/content/contenu.db'),
@@ -115,7 +117,30 @@ function assertLibrary(path, rebuildCommand) {
   }
 }
 
+/** Vrai si l'app a déjà la bibliothèque privée. Un fichier illisible n'est pas à garder. */
+function isPrivateLibraryInstalled() {
+  if (!existsSync(LIBRARY_DESTINATION)) return false;
+  try {
+    return describeDatabase(LIBRARY_DESTINATION, 'kind').kind === 'private';
+  } catch {
+    return false;
+  }
+}
+
+/** Refuse d'effacer les textes de l'essai privé sans qu'on le demande. */
+function assertPrivateLibraryKept() {
+  if (isPrivate || isPublicForced || !isPrivateLibraryInstalled()) return;
+  throw new Error(
+    [
+      "L'app a la bibliothèque privée (toutes les Bibles, les méditations) : ce lancement l'effacerait. Elle reste en place.",
+      "- La garder et lancer l'app : npm run start:prive -w @vigilia/mobile",
+      '- Remettre la version publique : npm run contenu:app -- --publique',
+    ].join('\n'),
+  );
+}
+
 function copyLibrary() {
+  assertPrivateLibraryKept();
   const library = toPath(`../../../content/${isPrivate ? 'private' : 'build'}/bibliotheque.sqlite`);
   const rebuildCommand = `npm run contenu:bibliotheque${isPrivate ? ' -- --prive' : ''}`;
   if (existsSync(library)) {

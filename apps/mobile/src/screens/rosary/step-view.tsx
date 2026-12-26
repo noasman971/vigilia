@@ -25,7 +25,7 @@ type StepViewProps = {
 /** Vue des grains : le chapelet et son compte, le nom de la prière, son texte. Ce qui se voit ; le reste se dit à part. */
 export function StepView({ bead, words, passages, layout }: StepViewProps) {
   const { isLandscape, ringHeight, columnWidth } = layout;
-  const { title, place, count } = words;
+  const { title, following, place, count } = words;
   return (
     <View style={[styles.step, isLandscape && styles.beside]}>
       <RingView bead={bead} count={count} height={ringHeight} />
@@ -33,6 +33,13 @@ export function StepView({ bead, words, passages, layout }: StepViewProps) {
         <AppText type="part" language={title.language} style={styles.centered}>
           {title.title}
         </AppText>
+        {/* Texte montré, chaque prière porte déjà son nom, ou commence par lui. */}
+        {passages === null &&
+          following.map((prayer, index) => (
+            <AppText key={index} type="ui" language={prayer.language} style={styles.centered}>
+              {prayer.title}
+            </AppText>
+          ))}
         {place !== null && (
           <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.centered}>
             {place}

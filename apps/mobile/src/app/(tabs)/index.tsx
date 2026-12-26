@@ -15,6 +15,8 @@ function openResumed(router: ReturnType<typeof useRouter>, resumed: LaunchResume
       return router.navigate('/office');
     case 'rosary':
       return router.navigate('/chapelet');
+    case 'mercy':
+      return router.navigate({ pathname: '/chapelet', params: { forme: 'mercy' } });
   }
 }
 

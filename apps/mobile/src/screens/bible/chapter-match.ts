@@ -19,7 +19,12 @@ const MOVED_CHAPTERS: Readonly<
 };
 
 /** Le même chapitre dans une autre Bible ; le premier, s'il y en a deux. */
-function convertChapter(book: BookId, chapter: number, from: PsalmNumbering, to: PsalmNumbering): number {
+export function convertChapter(
+  book: BookId,
+  chapter: number,
+  from: PsalmNumbering,
+  to: PsalmNumbering,
+): number {
   if (from === to) return chapter;
   if (book === PSALMS) return convertPsalmNumber(chapter, from, to);
   return MOVED_CHAPTERS[book]?.[to][chapter] ?? chapter;
@@ -63,6 +68,10 @@ const UNEVEN_CHAPTERS: ReadonlySet<string> = new Set([
   ],
 ]);
 
+const TOURS_ID: BibleId = 'tours';
+/** Chapitres de même longueur que la Bible de Tours coupe autrement que les autres (comparés de même, 26 décembre 2026). */
+const UNEVEN_TOURS_CHAPTERS: ReadonlySet<string> = new Set(['jos 9', 'ac 8']);
+
 /** Ce qui se répond : à un chapitre entier, ou verset à verset. */
 export type ChapterMatch = {
   readonly chapters: readonly number[];
@@ -77,6 +86,8 @@ function answersVerseByVerse(from: Reading, to: Reading, book: BookId, chapter: 
   const isSameNumbering = from.bible.psalmNumbering === to.bible.psalmNumbering;
   const vulgateChapter = from.bible.psalmNumbering === 'vulgate' ? chapter : other;
   if (!isSameNumbering && UNEVEN_CHAPTERS.has(`${book} ${vulgateChapter}`)) return false;
+  const isTours = from.bible.id === TOURS_ID || to.bible.id === TOURS_ID;
+  if (isTours && UNEVEN_TOURS_CHAPTERS.has(`${book} ${chapter}`)) return false;
   const last = lastNumber(from, book, chapter);
   return last > 0 && last === lastNumber(to, book, other);
 }

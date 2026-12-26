@@ -61,6 +61,12 @@ export const CATALOGUE_BIBLES: readonly CatalogueBible[] = [
   },
 ];
 
+/** Fiche des documents du chapelet. */
+export const ROSARY_SOURCE_ID = 'chapelet-documents';
+
+/** Fiche de chaque document de la table `documents`. */
+export const DOCUMENT_SOURCE_IDS: Readonly<Record<string, string>> = { rosary: ROSARY_SOURCE_ID };
+
 /** Partie de la Bible qui commence à chaque livre, dans l'ordre de la Vulgate. */
 const SECTION_STARTS: Readonly<Record<string, string>> = {
   gn: 'law',

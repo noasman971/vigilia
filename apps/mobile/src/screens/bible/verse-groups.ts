@@ -1,4 +1,4 @@
-/** Mise en page d'un chapitre : un verset par ligne, ou les versets à la suite en alinéas. Pur. */
+/** Mise en page d'un chapitre : un verset par ligne, ou les versets à la suite en alinéas ; deux Bibles ensemble. Pur. */
 import type { BookId } from '../../library/library-types.ts';
 import type { VerseLayout } from './bible-notes.ts';
 import type { ReadVerse } from './shelf.ts';
@@ -19,6 +19,26 @@ function splitParagraphs(verses: readonly ReadVerse[]): readonly (readonly ReadV
     current = [];
   }
   return current.length === 0 ? paragraphs : [...paragraphs, current];
+}
+
+/** Versets d'une seconde Bible, rangés sous ceux de la première. */
+export type VerseAnswers = {
+  /** Ceux qui viennent avant le premier verset : le titre d'un psaume, que le psautier latin ne garde pas. */
+  readonly before: readonly ReadVerse[];
+  /** Par numéro : le même verset, puis ceux que la première Bible n'a pas. */
+  readonly under: ReadonlyMap<number, readonly ReadVerse[]>;
+};
+
+/** Range chaque verset de la seconde Bible sous le même, ou à défaut sous celui qui le précède : aucun ne se perd. */
+export function groupAnswers(verses: readonly ReadVerse[], others: readonly ReadVerse[]): VerseAnswers {
+  const before: ReadVerse[] = [];
+  const under = new Map<number, ReadVerse[]>();
+  for (const other of others) {
+    const above = verses.findLast(({ number }) => number <= other.number);
+    if (above === undefined) before.push(other);
+    else under.set(above.number, [...(under.get(above.number) ?? []), other]);
+  }
+  return { before, under };
 }
 
 const known = new WeakMap<readonly ReadVerse[], readonly (readonly ReadVerse[])[]>();

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as z from 'zod';
+import { separateGluedWords } from './glued-words.ts';
 import type { BibleSourceKey, CatalogueBible } from './library-catalogue.ts';
 
 const BOOK_LIST_FILE = 'livres.json';
@@ -108,7 +109,11 @@ export function listVerses(book: SourceBook, bible: CatalogueBible): LibraryVers
     return Object.entries(verses).map(([verse, source]) => ({
       chapter: Number(chapter),
       verse: Number(verse),
-      text: removeParagraphMark(source),
+      text: separateGluedWords(
+        removeParagraphMark(source),
+        bible.sourceKey,
+        `${book.id} ${chapter},${verse}`,
+      ),
       endsParagraph: paragraphEnds.has(verse),
     }));
   });

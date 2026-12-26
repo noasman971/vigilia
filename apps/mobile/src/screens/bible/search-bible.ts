@@ -2,9 +2,7 @@
  * Recherche de mots dans une Bible, sans accents ni capitales. Un premier tri par la base (`listCandidates`), puis le tri
  * exact ici, par paquets de chapitres : l'écran rend la main au téléphone entre deux paquets. Pur ; rien n'est gardé.
  */
-import type { BookId } from '../../library/library-types.ts';
-import { normalizeForMatch } from '../../search/fold.ts';
-import { listWords } from '../../search/query.ts';
+import type { Bible, BookId } from '../../library/library-types.ts';
 import type { ChapterRange, Reading } from './shelf.ts';
 
 /** Verset trouvé ; son texte se lit au moment de le montrer. */
@@ -17,15 +15,36 @@ const MAXIMUM_WORDS = 12;
 /** Chapitres lus d'un coup : quelques centaines de versets. */
 const CHAPTERS_PER_PACKET = 10;
 
+const UNFOLDED: Readonly<Record<string, string>> = { æ: 'ae', œ: 'oe', j: 'i' };
+
+/**
+ * Texte sans accents ni capitales, « j » en « i ». « œ » y vaut « oe » : le repli de la messe (`search/fold.ts`), qui en
+ * fait « e », prendrait « Noé » pour « ne ». En latin, la Vulgate écrit « cæli » et la messe « cœli » : « ae » et « oe » n'y
+ * font qu'un signe.
+ */
+function foldText(text: string, language: Bible['language']): string {
+  const folded = text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[æœj]/g, (letter) => UNFOLDED[letter] ?? letter);
+  return language === 'la' ? folded.replace(/[ao]e/g, 'æ') : folded;
+}
+
+const listWords = (text: string, language: Bible['language']): readonly string[] =>
+  foldText(text, language)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word !== '');
+
 /** Mots cherchés, repliés ; aucun s'il n'y a pas assez de lettres. */
-export function readSearchedWords(typed: string): readonly string[] {
-  const words = listWords(typed).slice(0, MAXIMUM_WORDS);
+export function readSearchedWords(typed: string, language: Bible['language']): readonly string[] {
+  const words = listWords(typed, language).slice(0, MAXIMUM_WORDS);
   return words.join('').length < MINIMUM_LETTERS ? [] : words;
 }
 
 /** Vrai si chaque mot cherché commence un mot du texte. */
-function answers(text: string, words: readonly string[]): boolean {
-  const folded = ` ${listWords(text).join(' ')}`;
+function answers(text: string, words: readonly string[], language: Bible['language']): boolean {
+  const folded = ` ${listWords(text, language).join(' ')}`;
   return words.every((word) => folded.includes(` ${word}`));
 }
 
@@ -42,7 +61,7 @@ export function* searchBible(reading: Reading, words: readonly string[]): Genera
     for (const range of listPackets(book, reading.countChapters(book))) {
       yield reading
         .listCandidates(range, words)
-        .filter(({ text }) => answers(text, words))
+        .filter(({ text }) => answers(text, words, reading.bible.language))
         .map(({ chapter, verse }) => ({ book, chapter, verse }));
     }
   }
@@ -52,11 +71,15 @@ export function* searchBible(reading: Reading, words: readonly string[]): Genera
 export type MarkedWords = { readonly text: string; readonly isMatch: boolean };
 
 /** Texte coupé aux mots qui répondent à la recherche. */
-export function markWords(text: string, words: readonly string[]): readonly MarkedWords[] {
+export function markWords(
+  text: string,
+  words: readonly string[],
+  language: Bible['language'],
+): readonly MarkedWords[] {
   const marked: { text: string; isMatch: boolean }[] = [];
   for (const part of text.split(/([\p{L}\p{M}\p{N}]+)/u)) {
     if (part === '') continue;
-    const folded = normalizeForMatch(part);
+    const folded = foldText(part, language);
     const isMatch = words.some((word) => folded.startsWith(word));
     const last = marked.at(-1);
     if (last?.isMatch === isMatch) last.text += part;

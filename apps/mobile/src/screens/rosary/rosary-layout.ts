@@ -28,6 +28,8 @@ const PICTURE = {
   alone: { ratio: 390 / 360, heightShare: 0.72 },
   aboveText: { ratio: 390 / 260, heightShare: 0.5 },
   landscapeShare: 0.42,
+  /** Largeur sur hauteur, au plus : une tablette couchée ne garderait qu'une bande de la gravure. */
+  flattest: 1.75,
 } as const;
 
 /** Largeur du dessin, pour sa hauteur. */
@@ -64,10 +66,14 @@ export function describeRosaryLayout(
   const isLandscape = shape.height < LANDSCAPE_HEIGHT;
   const ringHeight = measureRingHeight(shape, zoneHeight, hasText, isLandscape);
   const beside = isLandscape ? measureRingWidth(ringHeight) + SPACE[5] : 0;
-  const pictureWidth = isLandscape ? shape.width * PICTURE.landscapeShare : shape.width;
-  const pictureHeight = isLandscape
-    ? zoneHeight
-    : Math.min(shape.width / picture.ratio, zoneHeight * picture.heightShare);
+  const pictureHeight = Math.max(
+    1,
+    isLandscape ? zoneHeight : Math.min(shape.width / picture.ratio, zoneHeight * picture.heightShare),
+  );
+  const pictureWidth = Math.min(
+    isLandscape ? shape.width * PICTURE.landscapeShare : shape.width,
+    pictureHeight * PICTURE.flattest,
+  );
   const besidePicture = isLandscape && hasPicture ? pictureWidth : 0;
   const measureColumn = (taken: number) => Math.min(LARGEST_COLUMN, shape.width - taken - 2 * SPACE[5]);
   return {
@@ -76,6 +82,6 @@ export function describeRosaryLayout(
     columnWidth: measureColumn(beside),
     meditationWidth: measureColumn(besidePicture),
     pictureWidth,
-    pictureRatio: pictureWidth / Math.max(1, pictureHeight),
+    pictureRatio: pictureWidth / pictureHeight,
   };
 }

@@ -11,7 +11,7 @@ import { readScopeArgument, runOrExit } from '../command-line.ts';
 import { DEFAULT_CONTENT_PATHS, describeRepositoryPath } from '../paths.ts';
 import { loadTextSources } from '../text-sources.ts';
 import { readSourceBooks } from './bible-sources.ts';
-import { CATALOGUE_BIBLES, assignSections, orderLikeVulgate } from './library-catalogue.ts';
+import { CATALOGUE_BIBLES, ROSARY_SOURCE_ID, assignSections, orderLikeVulgate } from './library-catalogue.ts';
 import { checkLibrary, type BibleCounts } from './library-check.ts';
 import { writeLibrary, type LibraryBible, type LibraryContent } from './library-database.ts';
 import { checkRosary } from './rosary-check.ts';
@@ -19,10 +19,6 @@ import { composeRosary } from './rosary-texts.ts';
 import { readRosarySources } from './word-documents.ts';
 
 const USAGE = 'Usage : npm run contenu:bibliotheque [-- --prive]';
-const FILE_NAME = 'bibliotheque.sqlite';
-
-/** Fiche des documents du chapelet. */
-const ROSARY_SOURCE_ID = 'chapelet-documents';
 
 type Kind = LibraryContent['kind'];
 
@@ -65,18 +61,21 @@ function readDocuments(sources: readonly TextSource[], kind: Kind): LibraryConte
   return { rosary: JSON.stringify(rosary) };
 }
 
-function describeCounts({ id, books, chapters, verses, ...characters }: BibleCounts): string {
-  const { sourceCharacters, storedCharacters, marks, spaces } = characters;
+function describeCounts({ id, books, chapters, verses, glued, ...characters }: BibleCounts): string {
+  const { sourceCharacters, storedCharacters, marks, spaces, cuts } = characters;
+  const left = glued.length === 0 ? '' : ` Mots collés laissés tels quels : ${glued.join(' ; ')}.`;
   return (
     `${id} : ${books} livres, ${chapters} chapitres, ${verses} versets ; ${sourceCharacters} caractères lus, ` +
-    `${storedCharacters} écrits, ${marks} signes d'alinéa et ${spaces} espaces ôtés.`
+    `${storedCharacters} écrits, ${marks} signes d'alinéa et ${spaces} espaces ôtés, ` +
+    `${cuts} blancs remis entre deux mots.${left}`
   );
 }
 
 runOrExit(() => {
   const kind = readScopeArgument(process.argv.slice(2), USAGE);
-  const path = join(contentDirectory, kind === 'private' ? 'private' : 'build', FILE_NAME);
-  const sources = loadTextSources(DEFAULT_CONTENT_PATHS.sourcesDirectory);
+  const { privateLibrary, publicLibrary, sourcesDirectory } = DEFAULT_CONTENT_PATHS;
+  const path = kind === 'private' ? privateLibrary : publicLibrary;
+  const sources = loadTextSources(sourcesDirectory);
   const content = { kind, ...readBibles(sources, kind), documents: readDocuments(sources, kind) };
   writeLibrary(path, content, (database) => {
     for (const counts of checkLibrary(database, content)) console.log(describeCounts(counts));

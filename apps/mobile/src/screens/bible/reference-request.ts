@@ -58,14 +58,15 @@ function findBooks(books: readonly Book[], typed: string): readonly Book[] {
   return [...new Set(found.map(({ book }) => book))];
 }
 
-/** Chapitre et verset qui existent dans cette Bible ; `null` si le chapitre n'existe pas. */
+/** Chapitre et verset qui existent dans cette Bible, ou le chapitre seul ; `null` si le chapitre n'existe pas. */
 function placeIn(reading: Reading, book: Book, chapter: number, verse: number | null): FoundPassage | null {
   const count = reading.countChapters(book.id);
   // « Jude 5 » : ce livre n'a qu'un chapitre, le nombre est un verset.
   if (count === 1 && chapter > 1 && verse === null) return placeIn(reading, book, 1, chapter);
   if (chapter < 1 || chapter > count) return null;
-  const last = reading.readChapter(book.id, chapter).at(-1)?.number ?? 0;
-  return { book, chapter, verse: verse !== null && verse >= 1 && verse <= last ? verse : null };
+  // Un verset manque parfois au milieu d'un chapitre : son numéro ne se propose pas.
+  const hasVerse = reading.readChapter(book.id, chapter).some(({ number }) => number === verse);
+  return { book, chapter, verse: hasVerse ? verse : null };
 }
 
 const REFERENCE_PATTERN = /^(\d? ?\p{L}[\p{L} ]*?) (\d{1,3})(?: (\d{1,3}))?(?: \d{1,3})*$/u;

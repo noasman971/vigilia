@@ -28,8 +28,8 @@ export const describeChosen = (colors: ThemeColors): TextStyle => ({
 type VerseLineProps = {
   readonly verse: ReadVerse;
   readonly language: Bible['language'];
-  /** Le même verset dans la seconde Bible. */
-  readonly second?: ReadVerse;
+  /** Dans la seconde Bible : le même verset, puis ceux que la première n'a pas. */
+  readonly seconds?: readonly ReadVerse[];
   readonly secondLanguage?: Bible['language'];
   readonly isChosen: boolean;
   readonly color: HighlightColor | null;
@@ -38,11 +38,15 @@ type VerseLineProps = {
   readonly onToggle: (verse: number) => void;
 };
 
-function describeVerse({ verse, second, isChosen, color, hasNote }: VerseLineProps) {
+const say = ({ spoken, text }: ReadVerse): string => spoken ?? text;
+
+function describeVerse({ verse, seconds = [], isChosen, color, hasNote }: VerseLineProps) {
   const marks = [color !== null && `surligné en ${HIGHLIGHT_NAMES[color]}`, hasNote && 'avec une note'];
-  const texts = [verse, second].flatMap((read) => (read === undefined ? [] : [read.spoken ?? read.text]));
+  const others = seconds.map((second) =>
+    second.number === verse.number ? say(second) : `Verset ${second.number} : ${say(second)}`,
+  );
   return {
-    accessibilityLabel: `${[`Verset ${verse.number}`, ...marks].filter(Boolean).join(', ')} : ${texts.join(' ')}`,
+    accessibilityLabel: `${[`Verset ${verse.number}`, ...marks].filter(Boolean).join(', ')} : ${[say(verse), ...others].join(' ')}`,
     accessibilityState: { selected: isChosen },
   };
 }
@@ -52,7 +56,7 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
   const {
     verse,
     language,
-    second,
+    seconds = [],
     secondLanguage = 'fr',
     isChosen,
     color,
@@ -83,11 +87,19 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
         runs={buildVerseRuns(verse, language)}
         style={isChosen ? describeChosen(colors) : undefined}
       />
-      {second !== undefined && (
-        <View style={styles.second}>
-          <RunText key={theme} base={SECOND_STYLE} runs={buildAnswerRuns(second, secondLanguage)} />
+      {seconds.map((second) => (
+        <View key={second.number} style={styles.second}>
+          <RunText
+            key={theme}
+            base={SECOND_STYLE}
+            runs={
+              second.number === verse.number
+                ? buildAnswerRuns(second, secondLanguage)
+                : buildVerseRuns(second, secondLanguage, SECOND_STYLE)
+            }
+          />
         </View>
-      )}
+      ))}
       {hasNote && (
         <View style={styles.note}>
           <Icon name="note" size={NOTE_ICON_SIZE} color={colors.rubric} />
