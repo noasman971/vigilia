@@ -85,6 +85,8 @@ npm run contenu                # copie de Divinum Officium sans le français (r�
 npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/README.md
 ```
 
+Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone.md](docs/essai-sur-telephone.md).
+
 ## Commandes
 
 | Commande | Rôle |

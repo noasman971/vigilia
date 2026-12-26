@@ -31,6 +31,9 @@ Un texte absent s'affiche absent. L'app n'en invente aucun.
 
 L'app n'emploie que des modules présents dans **Expo Go** (choix du propriétaire, 3 décembre 2026).
 
+Guide pas à pas pour un vrai téléphone, avec le mode avion et la liste d'essai :
+[essai-sur-telephone.md](../../docs/essai-sur-telephone.md).
+
 1. À la racine du dépôt, une seule fois :
 
    ```powershell
