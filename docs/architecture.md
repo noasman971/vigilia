@@ -30,7 +30,7 @@ vigilia/
 │   ├── sources/             fiches de droits (*.json) et manifeste des actifs (assets.json), versionnés
 │   ├── build/               base publique et son rapport, générés : ignorés par Git
 │   └── private/             base privée et son rapport, générés : ignorés par Git
-├── scripts/                 setup-windows.ps1 : vérification de l'environnement
+├── scripts/                 setup-windows.ps1, setup-mac.sh : vérification de l'environnement
 ├── .github/workflows/       CI : jobs « Qualité », « Contenu » et « Liturgie »
 └── docs/
 ```
