@@ -2,10 +2,9 @@
  * Contrôle du document « rosary » : relu dans l'ordre d'un document Word, il doit donner les mêmes mots que lui, une
  * fois les consignes ôtées (« 3 fois », « 1 Gloire au Père »…).
  */
-import type { MysteryText } from './rosary-mysteries.ts';
-import type { DevotionText } from './rosary-prayers.ts';
+import type { DevotionText, MysteryText, RosaryTexts } from '@vigilia/content-schema';
 import { splitForms } from './rosary-prayers.ts';
-import { MERCY_FILE, SERIES_FILES, type RosaryDocument, type SeriesKey } from './rosary-texts.ts';
+import { MERCY_FILE, SERIES_FILES, type SeriesKey } from './rosary-texts.ts';
 import { readLine, type RosarySources, type WordParagraph } from './word-documents.ts';
 
 /** Consignes des documents : elles disent quoi dire, sans être dites. */
@@ -47,7 +46,7 @@ const readMystery = ({ title, passage, reference, offering, meditation }: Myster
 ];
 
 /** Forme simplifiée, dans l'ordre du document. */
-function listSimplifiedTexts({ mysteries, prayers }: RosaryDocument, series: SeriesKey): string[] {
+function listSimplifiedTexts({ mysteries, prayers }: RosaryTexts, series: SeriesKey): string[] {
   return [
     ...readTitledPrayer(prayers.credo),
     ...readPrayer(prayers.ave),
@@ -61,7 +60,7 @@ function listSimplifiedTexts({ mysteries, prayers }: RosaryDocument, series: Ser
 }
 
 /** Forme complète, dans l'ordre du document. */
-function listCompleteTexts({ mysteries, prayers }: RosaryDocument, series: SeriesKey): string[] {
+function listCompleteTexts({ mysteries, prayers }: RosaryTexts, series: SeriesKey): string[] {
   return [
     ...readTitledPrayer(prayers['holy-spirit']),
     ...readTitledPrayer(prayers.contrition),
@@ -85,7 +84,7 @@ function listCompleteTexts({ mysteries, prayers }: RosaryDocument, series: Serie
   ];
 }
 
-function listMercyTexts({ prayers }: RosaryDocument): string[] {
+function listMercyTexts({ prayers }: RosaryTexts): string[] {
   const decade = [
     ...readTitledPrayer(prayers['eternal-father']),
     ...readTitledPrayer(prayers['sorrowful-passion']),
@@ -139,7 +138,7 @@ function findDifference(source: readonly string[], written: readonly string[]): 
  * Compare le document « rosary » aux cinq documents Word.
  * @throws Un mot d'une forme simplifiée n'est pas à sa place.
  */
-export function checkRosary({ find }: RosarySources, rosary: RosaryDocument): RosaryReport {
+export function checkRosary({ find }: RosarySources, rosary: RosaryTexts): RosaryReport {
   const instructions = new Map<string, number>();
   const differences: string[] = [];
   let simplifiedWords = 0;

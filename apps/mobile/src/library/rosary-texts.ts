@@ -1,7 +1,7 @@
 /**
  * Document « rosary » de la bibliothèque : les mystères, leurs méditations et les prières, contrôlés champ par
- * champ. Aucun texte n'est changé ; un document incomplet est refusé en entier plutôt que montré avec un trou.
- * Pur.
+ * champ. Aucun texte n'est changé ; un document incomplet, ou dont un texte est vide, est refusé en entier plutôt que
+ * montré avec un trou. Pur.
  */
 import type {
   DevotionRun,
@@ -10,39 +10,39 @@ import type {
   RosaryPrayerKey,
   RosaryTexts,
 } from './library-types.ts';
-import { asBoolean, asFields, asList, asText, FieldError } from './read-fields.ts';
+import { asBoolean, asFields, asFilledList, asFilledText, FieldError } from './read-fields.ts';
 
 const MYSTERIES_PER_SERIES = 5;
 
 function readRun(value: unknown, where: string): DevotionRun {
   const run = asFields(value, where);
-  return { text: asText(run.text, `${where}.text`), strong: asBoolean(run.strong, `${where}.strong`) };
+  return { text: asFilledText(run.text, `${where}.text`), strong: asBoolean(run.strong, `${where}.strong`) };
 }
 
-const readParagraph = (value: unknown, where: string) => asList(value, readRun, where);
+const readParagraph = (value: unknown, where: string) => asFilledList(value, readRun, where);
 
 function readPrayer(value: unknown, where: string): DevotionText {
   const prayer = asFields(value, where);
   return {
-    title: asText(prayer.title, `${where}.title`),
-    paragraphs: asList(prayer.paragraphs, readParagraph, `${where}.paragraphs`),
+    title: asFilledText(prayer.title, `${where}.title`),
+    paragraphs: asFilledList(prayer.paragraphs, readParagraph, `${where}.paragraphs`),
   };
 }
 
 function readMystery(value: unknown, where: string): MysteryText {
   const mystery = asFields(value, where);
   return {
-    title: asText(mystery.title, `${where}.title`),
-    passage: asList(mystery.passage, asText, `${where}.passage`),
-    reference: asText(mystery.reference, `${where}.reference`),
-    offering: asText(mystery.offering, `${where}.offering`),
-    meditation: asList(mystery.meditation, asText, `${where}.meditation`),
-    grace: asText(mystery.grace, `${where}.grace`),
+    title: asFilledText(mystery.title, `${where}.title`),
+    passage: asFilledList(mystery.passage, asFilledText, `${where}.passage`),
+    reference: asFilledText(mystery.reference, `${where}.reference`),
+    offering: asFilledText(mystery.offering, `${where}.offering`),
+    meditation: asFilledList(mystery.meditation, asFilledText, `${where}.meditation`),
+    grace: asFilledText(mystery.grace, `${where}.grace`),
   };
 }
 
 function readSeries(value: unknown, where: string): readonly MysteryText[] {
-  const series = asList(value, readMystery, where);
+  const series = asFilledList(value, readMystery, where);
   if (series.length !== MYSTERIES_PER_SERIES) throw new FieldError(where, 'cinq mystères');
   return series;
 }
@@ -50,7 +50,7 @@ function readSeries(value: unknown, where: string): readonly MysteryText[] {
 /**
  * Lit le document « rosary ».
  * @param json Contenu de `documents`, tel que dans la base.
- * @throws {FieldError} Champ absent ou d'une autre forme ; {SyntaxError} JSON abîmé.
+ * @throws {FieldError} Champ absent, vide ou d'une autre forme ; {SyntaxError} JSON abîmé.
  */
 export function parseRosaryTexts(json: string): RosaryTexts {
   const root = asFields(JSON.parse(json), 'rosary');

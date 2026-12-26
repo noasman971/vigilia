@@ -50,10 +50,12 @@ export function MysteriesSheet(props: MysteriesSheetProps) {
   const { visible, series, decade, hasFrench, onClose, onClosed, onOpenTextSettings } = props;
   const { settings, updateSettings } = useSettings();
   const [isAsking, setAsking] = useState(false);
-  const close = () => {
+  /** Quitter la feuille renonce à recommencer : elle ne se rouvre pas sur la question. */
+  const leaveBy = (leave: () => void) => () => {
     setAsking(false);
-    onClose();
+    leave();
   };
+  const close = leaveBy(onClose);
   /** Change de place, et rend la page. */
   const leaveWith = (action: () => void) => {
     action();
@@ -112,7 +114,7 @@ export function MysteriesSheet(props: MysteriesSheetProps) {
           value={settings.rosaryVibration}
           onChange={(rosaryVibration) => updateSettings({ rosaryVibration })}
         />
-        <Button label="Réglages de lecture" onPress={onOpenTextSettings} style={styles.start} />
+        <Button label="Réglages de lecture" onPress={leaveBy(onOpenTextSettings)} style={styles.start} />
         {isAsking ? (
           <View style={styles.field}>
             <AppText type="ui">Votre place dans ce chapelet sera oubliée.</AppText>

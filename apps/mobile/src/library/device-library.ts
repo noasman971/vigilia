@@ -1,11 +1,8 @@
 /** Bibliothèque livrée avec l'app, pour l'installation sur ce téléphone. */
 import { createDatabasePorts } from '../content/device-database';
-import type { DatabaseIdentity, InstallPorts } from '../content/install-content';
+import type { InstallPorts } from '../content/install-content';
 import type { Library } from './library-types';
-import { createOpenLibrary } from './open-library';
-
-/** 23 Mo, et de la marge. */
-const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 35_000_000 };
+import { createOpenLibrary, LIBRARY_IDENTITY } from './open-library';
 
 /**
  * Copie faite par `npm run contenu:app`. Dans un `try`, Metro admet que le fichier manque : une app sans

@@ -1,16 +1,7 @@
 /** Les cinq mystères d'un document du chapelet : titre, passage, référence, offrande, méditation et grâce. */
+import type { MysteryText } from '@vigilia/content-schema';
 import { applyFrenchTypography } from './typography.ts';
 import { readLine, type WordParagraph } from './word-documents.ts';
-
-/** Mystère et sa méditation, mot pour mot (type `MysteryText` de l'app). */
-export type MysteryText = {
-  readonly title: string;
-  readonly passage: readonly string[];
-  readonly reference: string;
-  readonly offering: string;
-  readonly meditation: readonly string[];
-  readonly grace: string;
-};
 
 /** Mystère en cours de lecture, avant la typographie. */
 type MysteryDraft = {

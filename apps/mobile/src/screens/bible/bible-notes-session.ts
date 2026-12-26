@@ -10,7 +10,10 @@ export type BibleNotesSession = {
   subscribe(listener: () => void): () => void;
   /** @returns Faux si le changement n'a pas pu être gardé : il ne vaut alors que cette fois. */
   change(edit: (notes: BibleNotes) => BibleNotes): boolean;
-  /** Reprend le premier enregistrement, s'il y en a un, puis l'ôte. Sans effet ensuite. */
+  /**
+   * Reprend le premier enregistrement, s'il y en a un, puis l'ôte. Sans effet ensuite. Un psaume marqué qui ne se lit
+   * pas : tout attend le prochain lancement, car ses marques n'auraient pas de verset.
+   */
   takeFormerNotes(listNumbers: LineNumbers): void;
   /** Relit l'enregistrement, après un effacement ou une restauration. */
   reload(): void;
@@ -41,8 +44,15 @@ export function createBibleNotesSession(store: PreferencesStore): BibleNotesSess
     takeFormerNotes(listNumbers) {
       const former = readStoredJson(store, FORMER_NOTES_KEY);
       if (former === null) return;
+      let isWhole = true;
+      const listReadNumbers: LineNumbers = (psalm) => {
+        const numbers = listNumbers(psalm);
+        isWhole &&= numbers.length > 0;
+        return numbers;
+      };
+      const next = addFormerNotes(notes, former, listReadNumbers);
       // Ôté seulement une fois le nouveau gardé : un téléphone plein ne fait rien perdre.
-      if (!change((current) => addFormerNotes(current, former, listNumbers))) return;
+      if (!isWhole || !change(() => next)) return;
       try {
         store.remove(FORMER_NOTES_KEY);
       } catch (error) {

@@ -98,20 +98,20 @@ export const describeLikePattern = (word: string): string =>
 /** « ae », « oe », « æ » ou « œ » : en latin, le repli n'en fait qu'un signe (`search-bible.ts`). */
 const LIGATURE = '(?:[aàáâãäoòóôõö]\\p{M}*[eèéêë]|[æǽœ])';
 
-/**
- * Lettres du texte que le repli confond : « j » se cherche par « i ». « æ » et « œ » commencent par « a » et « o » : un mot
- * cherché peut s'arrêter là. « ś » et « ī » viennent des sources.
- */
+/** Début de ce signe : un mot cherché peut s'arrêter à son « a » ou à son « o ». */
+const LIGATURE_START = '[æǽœ]|[aàáâãäoòóôõö](?=\\p{M}*[eèéêë])';
+
+/** Lettres du texte que le repli confond : « j » se cherche par « i ». « ś » et « ī » viennent des sources. */
 const FOLDED_LETTERS: Readonly<Record<string, string>> = {
   ae: LIGATURE,
   oe: LIGATURE,
   æ: LIGATURE,
-  a: '[aàáâãäæǽ]',
+  a: `(?:[aàáâãä]|${LIGATURE_START})`,
   c: '[cç]',
   e: '[eèéêë]',
   i: '[ijìíîïī]',
   n: '[nñ]',
-  o: '[oòóôõöœ]',
+  o: `(?:[oòóôõö]|${LIGATURE_START})`,
   s: '[sś]',
   u: '[uùúûü]',
   y: '[yýÿ]',

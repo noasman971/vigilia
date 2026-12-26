@@ -1,18 +1,12 @@
 /** Prières des documents du chapelet, mot pour mot. */
+import type { DevotionText } from '@vigilia/content-schema';
 import {
   readLine,
   sliceParagraphs,
   toDevotionRuns,
-  type DevotionRun,
   type NamedPrayers,
   type WordParagraph,
 } from './word-documents.ts';
-
-/** Prière prête à afficher (type `DevotionText` de l'app). */
-export type DevotionText = {
-  readonly title: string;
-  readonly paragraphs: readonly (readonly DevotionRun[])[];
-};
 
 type WordDocument = readonly WordParagraph[];
 

@@ -19,7 +19,7 @@ const hourPlace = (minutes: number, patch: object = {}) => ({
   ...{ savedAt: minutesAgo(minutes), ...patch },
 });
 const rosaryPlace = (minutes: number, patch: object = {}) => ({
-  ...{ form: 'decades-only', series: 'glorious', step: 30, savedAt: minutesAgo(minutes) },
+  ...{ form: 'simple', series: 'glorious', step: 30, savedAt: minutesAgo(minutes) },
   ...patch,
 });
 
@@ -90,7 +90,7 @@ describe('takeLatestPlace', () => {
     for (const rosary of [
       rosaryPlace(-5),
       rosaryPlace(10, { form: 'autre' }),
-      rosaryPlace(10, { step: 60 }),
+      rosaryPlace(10, { step: 72 }),
     ]) {
       expect(launch({ rosary })).toEqual({ resumed: null, keys: [] });
     }
@@ -110,7 +110,21 @@ describe('takeLatestPlace', () => {
     expect(launch({ rosary }, midnight).resumed).toEqual({ kind: 'rosary' });
   });
 
-  test('encore au premier grain, le chapelet ne se rouvre pas seul, et cède la place à la messe', () => {
+  test.each(['simple', 'full', 'latin'])('forme « %s » : c’est le Rosaire qui se rouvre', (form) => {
+    expect(launch({ rosary: rosaryPlace(10, { form }) }).resumed).toEqual({ kind: 'rosary' });
+  });
+
+  test('un chapelet de la Miséricorde interrompu se rouvre, lui, et non le Rosaire', () => {
+    expect(launch({ rosary: rosaryPlace(10, { form: 'mercy' }) }).resumed).toEqual({ kind: 'mercy' });
+  });
+
+  test('dès le premier geste, le chapelet se rouvre, prières d’ouverture comprises', () => {
+    expect(launch({ rosary: rosaryPlace(10, { form: 'full', step: 1 }) }).resumed).toEqual({
+      kind: 'rosary',
+    });
+  });
+
+  test('encore à la croix, le chapelet ne se rouvre pas seul, et cède la place à la messe', () => {
     const rosary = rosaryPlace(10, { step: 0 });
     expect(launch({ rosary })).toEqual({ resumed: null, keys: [ROSARY_KEY] });
     expect(launch({ mass: massPlace(20), rosary }).resumed).toEqual(MASS);

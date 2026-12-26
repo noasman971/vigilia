@@ -1,5 +1,6 @@
 /** Références et citations : « Psaume 22 », « Saint Jean 3, 16-18 ». Pur. */
-import type { Bible, Book } from '../../library/library-types.ts';
+import type { Book } from '../../library/library-types.ts';
+import type { Opening } from './opening.ts';
 import { PSALMS, type ReadVerse } from './shelf.ts';
 
 /** Nom d'un livre sans son autre nom entre parenthèses : « 1 Samuel (1 Rois) » se dit « 1 Samuel ». */
@@ -39,22 +40,30 @@ export function formatReference(book: Book, chapter: number, verses: readonly nu
 export const pickVerses = (verses: readonly ReadVerse[], numbers: readonly number[]): readonly ReadVerse[] =>
   verses.filter(({ number }) => numbers.includes(number));
 
-/** Versets à la suite ; « […] » là où le lecteur en a passé. */
-export function joinVerses(verses: readonly ReadVerse[]): string {
+/**
+ * Versets à la suite ; « […] » là où le lecteur en a passé.
+ * @param chapter Tous les versets du chapitre : un numéro que cette Bible n'a pas (Ps 8, 7 au psautier latin) n'est pas un
+ * verset passé.
+ */
+export function joinVerses(verses: readonly ReadVerse[], chapter: readonly ReadVerse[]): string {
   return verses.reduce((text, verse, index) => {
     const previous = verses[index - 1];
     if (previous === undefined) return verse.text;
-    return `${text}${verse.number === previous.number + 1 ? ' ' : ' […] '}${verse.text}`;
+    const isPassed = ({ number }: ReadVerse) => number > previous.number && number < verse.number;
+    return `${text}${chapter.some(isPassed) ? ' […] ' : ' '}${verse.text}`;
   }, '');
 }
 
 /** Texte à partager : les versets, leur référence, le nom de la Bible, et la mention que sa licence demande. */
-export function quoteVerses(bible: Bible, book: Book, chapter: number, verses: readonly ReadVerse[]): string {
+export function quoteVerses(
+  { reading, book, chapter }: Pick<Opening, 'reading' | 'book' | 'chapter'>,
+  verses: readonly ReadVerse[],
+): string {
   const numbers = verses.map(({ number }) => number);
   const lines = [
-    `« ${joinVerses(verses)} »`,
-    `${formatReference(book, chapter, numbers)} (${bible.name})`,
-    bible.credit,
+    `« ${joinVerses(verses, reading.readChapter(book.id, chapter))} »`,
+    `${formatReference(book, chapter, numbers)} (${reading.bible.name})`,
+    reading.bible.credit,
   ];
   return lines.filter((line) => line !== '').join('\n');
 }

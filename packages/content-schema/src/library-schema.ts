@@ -60,9 +60,70 @@ CREATE TABLE verses (
   PRIMARY KEY (bible, book, chapter, verse)
 ) WITHOUT ROWID;
 
--- Textes de dévotion, en JSON : « rosary » (type RosaryTexts de l'app).
+-- Textes de dévotion, en JSON : « rosary » (type RosaryTexts, plus bas).
 CREATE TABLE documents (
   name TEXT PRIMARY KEY,
   content TEXT NOT NULL
 ) WITHOUT ROWID;
 `;
+
+/** Morceau de texte ; `strong` : ce que tous répondent, en gras dans le document. */
+export type DevotionRun = { readonly text: string; readonly strong: boolean };
+
+/** Prière en français, telle que dans les documents du propriétaire. */
+export type DevotionText = {
+  readonly title: string;
+  readonly paragraphs: readonly (readonly DevotionRun[])[];
+};
+
+/** Mystère et sa méditation, mot pour mot. */
+export type MysteryText = {
+  /** « L’Annonciation de l’Ange Gabriel à la Vierge Marie ». */
+  readonly title: string;
+  /** Passage de l'Écriture, en alinéas, sans ses guillemets. */
+  readonly passage: readonly string[];
+  /** « Lc 1, 26-27 ». */
+  readonly reference: string;
+  /** Première phrase de la méditation : « Je vous offre, ô Vierge Bienheureuse, … ». */
+  readonly offering: string;
+  readonly meditation: readonly string[];
+  /** « Grâces du mystère de … », de la forme complète. */
+  readonly grace: string;
+};
+
+/** Prières des documents du propriétaire, par clé. */
+export type RosaryPrayerKey =
+  | 'sign-of-the-cross'
+  | 'credo'
+  | 'pater'
+  | 'ave'
+  | 'gloria-patri'
+  | 'o-my-jesus'
+  | 'o-mary-conceived'
+  // Forme complète.
+  | 'holy-spirit'
+  | 'contrition'
+  | 'offering'
+  | 'nicene-creed'
+  | 'first-small-bead'
+  | 'second-small-bead'
+  | 'third-small-bead'
+  | 'jesus-mary'
+  | 'final-prayer'
+  | 'final-versicles'
+  | 'litany'
+  | 'we-fly-to-you'
+  // Chapelet de la Miséricorde.
+  | 'mercy-opening'
+  | 'blood-and-water'
+  | 'eternal-father'
+  | 'sorrowful-passion';
+
+/** Document « rosary » de la bibliothèque. */
+export type RosaryTexts = {
+  /** Cinq mystères par série, dans l'ordre. */
+  readonly mysteries: Readonly<
+    Record<'joyful' | 'sorrowful' | 'glorious' | 'luminous', readonly MysteryText[]>
+  >;
+  readonly prayers: Readonly<Record<RosaryPrayerKey, DevotionText>>;
+};

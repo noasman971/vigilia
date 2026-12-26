@@ -1,8 +1,8 @@
-// Vibrations du chapelet : le bon motif pour chaque pas, sur les deux systèmes.
+// Vibrations du chapelet : le bon motif pour chaque prière, sur les deux systèmes. Quel pas fait sentir quelle prière :
+// `rosary.test.tsx`.
 import { impactAsync, notificationAsync } from 'expo-haptics';
 import { Platform, Vibration } from 'react-native';
 import { vibrateForPrayer } from '../src/device/haptics';
-import { DECADES_ONLY, listRosarySteps } from '../src/devotions/rosary-steps';
 
 jest.mock('expo-haptics', () => ({
   ...jest.requireActual('expo-haptics'),
@@ -11,15 +11,14 @@ jest.mock('expo-haptics', () => ({
 }));
 const vibrate = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => undefined);
 
-/** Pas d'une dizaine : un *Pater*, dix *Ave*, un *Glória Patri*. */
-const DECADE = listRosarySteps(DECADES_ONLY).slice(0, 12);
-const AVES = Array.from({ length: 10 });
+/** Une dizaine, en court. */
+const DECADE = ['pater', 'ave', 'ave', 'ave', 'gloria-patri'] as const;
 
 afterEach(() => jest.restoreAllMocks());
 
-it('Android : deux coups, dix coups brefs, un coup long', () => {
-  for (const { prayer } of DECADE) vibrateForPrayer(prayer);
-  expect(vibrate.mock.calls).toEqual([[[0, 40, 90, 40]], ...AVES.map(() => [30]), [220]]);
+it('Android : deux coups, des coups brefs, un coup long', () => {
+  for (const prayer of DECADE) vibrateForPrayer(prayer);
+  expect(vibrate.mock.calls).toEqual([[[0, 40, 90, 40]], [30], [30], [30], [220]]);
   expect(impactAsync).not.toHaveBeenCalled();
   expect(notificationAsync).not.toHaveBeenCalled();
 });
@@ -29,9 +28,9 @@ describe('iOS', () => {
 
   it('trois effets différents, et jamais les durées d’Android', () => {
     const android = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => undefined);
-    for (const { prayer } of DECADE) vibrateForPrayer(prayer);
+    for (const prayer of DECADE) vibrateForPrayer(prayer);
     expect(jest.mocked(notificationAsync).mock.calls).toEqual([['success'], ['error']]);
-    expect(jest.mocked(impactAsync).mock.calls).toEqual(AVES.map(() => ['medium']));
+    expect(jest.mocked(impactAsync).mock.calls).toEqual([['medium'], ['medium'], ['medium']]);
     expect(android).not.toHaveBeenCalled();
   });
 

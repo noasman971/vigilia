@@ -1,5 +1,6 @@
 /** Document « rosary » : les quatre séries de mystères et les prières, tirés des documents du propriétaire. */
-import { readMysteries, type MysteryText } from './rosary-mysteries.ts';
+import type { MysteryText, RosaryTexts } from '@vigilia/content-schema';
+import { readMysteries } from './rosary-mysteries.ts';
 import {
   readCompletePrayers,
   readMercyPrayers,
@@ -30,8 +31,8 @@ function readSeries(document: readonly WordParagraph[], key: SeriesKey): Mystery
   return readMysteries(simplified, complete, key);
 }
 
-/** Compose le document « rosary » (type `RosaryTexts` de l'app). */
-export function composeRosary({ find, named }: RosarySources) {
+/** Compose le document « rosary ». */
+export function composeRosary({ find, named }: RosarySources): RosaryTexts {
   const { simplified, complete } = splitForms(find(SERIES_FILES[PRAYERS_SERIES]));
   return {
     mysteries: {
@@ -48,5 +49,3 @@ export function composeRosary({ find, named }: RosarySources) {
     },
   };
 }
-
-export type RosaryDocument = ReturnType<typeof composeRosary>;

@@ -39,13 +39,23 @@ const listWords = (text: string, language: Bible['language']): readonly string[]
 /** Mots cherchés, repliés ; aucun s'il n'y a pas assez de lettres. */
 export function readSearchedWords(typed: string, language: Bible['language']): readonly string[] {
   const words = listWords(typed, language).slice(0, MAXIMUM_WORDS);
-  return words.join('').length < MINIMUM_LETTERS ? [] : words;
+  // « ae » s'est tapé en deux lettres, même si le latin n'en fait qu'un signe.
+  return words.join('').replaceAll('æ', 'ae').length < MINIMUM_LETTERS ? [] : words;
 }
+
+/**
+ * Débuts d'un mot du texte auxquels un mot cherché répond. En latin, « mensa » commence aussi « mensæ » : taper la lettre
+ * suivante ne doit jamais faire paraître un verset nouveau.
+ */
+const listBeginnings = (word: string, language: Bible['language']): readonly string[] =>
+  language === 'la' && /[ao]$/.test(word) ? [word, `${word.slice(0, -1)}æ`] : [word];
 
 /** Vrai si chaque mot cherché commence un mot du texte. */
 function answers(text: string, words: readonly string[], language: Bible['language']): boolean {
   const folded = ` ${listWords(text, language).join(' ')}`;
-  return words.every((word) => folded.includes(` ${word}`));
+  return words.every((word) =>
+    listBeginnings(word, language).some((beginning) => folded.includes(` ${beginning}`)),
+  );
 }
 
 const listPackets = (book: BookId, count: number): readonly ChapterRange[] =>
@@ -77,10 +87,11 @@ export function markWords(
   language: Bible['language'],
 ): readonly MarkedWords[] {
   const marked: { text: string; isMatch: boolean }[] = [];
+  const beginnings = words.flatMap((word) => listBeginnings(word, language));
   for (const part of text.split(/([\p{L}\p{M}\p{N}]+)/u)) {
     if (part === '') continue;
     const folded = foldText(part, language);
-    const isMatch = words.some((word) => folded.startsWith(word));
+    const isMatch = beginnings.some((beginning) => folded.startsWith(beginning));
     const last = marked.at(-1);
     if (last?.isMatch === isMatch) last.text += part;
     else marked.push({ text: part, isMatch });

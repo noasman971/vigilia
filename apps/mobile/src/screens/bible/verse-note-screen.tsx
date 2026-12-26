@@ -74,7 +74,7 @@ function NoteEditor({ shelf, opening, verses }: NoteEditorProps) {
     <KeyboardRoom>
       <ScrollPage bottom="alone" header={<PageHeader title={formatReference(book, chapter, numbers)} />}>
         <AppText type="ui" family={FONT.text} tone="inkSoft" language={language} style={styles.verse}>
-          {showText(joinVerses(verses), language)}
+          {showText(joinVerses(verses, reading.readChapter(book.id, chapter)), language)}
         </AppText>
         <NoteField value={text} maxLength={Math.max(MAX_NOTE, former?.text.length ?? 0)} onChange={setText} />
         {hasFailed && (

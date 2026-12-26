@@ -3,6 +3,16 @@
  * Elle peut manquer, ou n'avoir que les textes publiables : chaque écran dit alors ce qui n'est pas là.
  */
 import type { SqlRows } from '@vigilia/content-reader';
+import type { RosaryTexts } from '@vigilia/content-schema';
+
+// Le document « rosary », tel que l'écrit le constructeur : un seul contrat, dans content-schema.
+export type {
+  DevotionRun,
+  DevotionText,
+  MysteryText,
+  RosaryPrayerKey,
+  RosaryTexts,
+} from '@vigilia/content-schema';
 
 /** Bible : « vulgate », « fillion », « tours », « crampon ». */
 export type BibleId = string;
@@ -42,67 +52,6 @@ export type BibleVerse = {
   readonly text: string;
   /** Vrai : un alinéa finit après ce verset. */
   readonly endsParagraph: boolean;
-};
-
-/** Morceau de texte ; `strong` : ce que tous répondent, en gras dans le document. */
-export type DevotionRun = { readonly text: string; readonly strong: boolean };
-
-/** Prière en français, telle que dans les documents du propriétaire. */
-export type DevotionText = {
-  readonly title: string;
-  readonly paragraphs: readonly (readonly DevotionRun[])[];
-};
-
-/** Mystère et sa méditation, mot pour mot. */
-export type MysteryText = {
-  /** « L’Annonciation de l’Ange Gabriel à la Vierge Marie ». */
-  readonly title: string;
-  /** Passage de l'Écriture, en alinéas, sans ses guillemets. */
-  readonly passage: readonly string[];
-  /** « Lc 1, 26-27 ». */
-  readonly reference: string;
-  /** Première phrase de la méditation : « Je vous offre, ô Vierge Bienheureuse, … ». */
-  readonly offering: string;
-  readonly meditation: readonly string[];
-  /** « Grâces du mystère de … », de la forme complète. */
-  readonly grace: string;
-};
-
-/** Prières des documents du propriétaire, par clé. */
-export type RosaryPrayerKey =
-  | 'sign-of-the-cross'
-  | 'credo'
-  | 'pater'
-  | 'ave'
-  | 'gloria-patri'
-  | 'o-my-jesus'
-  | 'o-mary-conceived'
-  // Forme complète.
-  | 'holy-spirit'
-  | 'contrition'
-  | 'offering'
-  | 'nicene-creed'
-  | 'first-small-bead'
-  | 'second-small-bead'
-  | 'third-small-bead'
-  | 'jesus-mary'
-  | 'final-prayer'
-  | 'final-versicles'
-  | 'litany'
-  | 'we-fly-to-you'
-  // Chapelet de la Miséricorde.
-  | 'mercy-opening'
-  | 'blood-and-water'
-  | 'eternal-father'
-  | 'sorrowful-passion';
-
-/** Document « rosary » de la bibliothèque. */
-export type RosaryTexts = {
-  /** Cinq mystères par série, dans l'ordre. */
-  readonly mysteries: Readonly<
-    Record<'joyful' | 'sorrowful' | 'glorious' | 'luminous', readonly MysteryText[]>
-  >;
-  readonly prayers: Readonly<Record<RosaryPrayerKey, DevotionText>>;
 };
 
 /** Bibliothèque ouverte. */

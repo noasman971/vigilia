@@ -93,11 +93,11 @@ function KeptMark({ mark, shelf }: KeptMarkProps) {
     const text = book.id === PSALMS ? 'Psaume entier' : 'Chapitre entier';
     return <VerseEntry reference={reference} text={text} onPress={open} />;
   }
-  const verses = pickVerses(reading.readChapter(mark.book, mark.chapter), numbers);
+  const chapter = reading.readChapter(mark.book, mark.chapter);
   return (
     <VerseEntry
       reference={reference}
-      words={[{ text: joinVerses(verses), isMatch: false }]}
+      words={[{ text: joinVerses(pickVerses(chapter, numbers), chapter), isMatch: false }]}
       language={reading.bible.language}
       color={mark.kind === 'highlight' ? mark.color : undefined}
       note={mark.kind === 'note' ? mark.text : undefined}

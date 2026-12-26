@@ -90,9 +90,12 @@ export function readPsalm(texts: TextLookup, psalm: number): readonly ReadVerse[
   return verses;
 }
 
-/** Versets d'un psaume sans leurs numéros, « 109:1a » et « (8) », pour y chercher des mots : bien plus vite lus. */
+/**
+ * Versets d'un psaume pour y chercher des mots, bien plus vite lus : sans leurs numéros, « 109:1a », ni les rubriques entre
+ * parenthèses, « (8) », « (Teth) », « (fit reverentia) », qui ne sont pas du texte.
+ */
 export const readPsalmSources = (texts: TextLookup, psalm: number) =>
   groupLines(texts, psalm).map(({ number, lines }) => ({
     number,
-    text: lines.join(' ').replace(/\d+[a-z]?/g, ' '),
+    text: lines.join(' ').replace(/\([^)]*\)|\d+[a-z]?/g, ' '),
   }));

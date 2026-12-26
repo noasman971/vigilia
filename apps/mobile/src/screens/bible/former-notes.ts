@@ -50,7 +50,7 @@ function readFormerMark(stored: unknown, listNumbers: LineNumbers): BibleMark | 
 }
 
 const describeTarget = (mark: BibleMark): string =>
-  mark.kind === 'note' ? `n-${mark.chapter}-${mark.verses.join()}` : mark.id;
+  mark.kind === 'note' ? `n-${mark.bible}-${mark.book}-${mark.chapter}-${mark.verses.join()}` : mark.id;
 
 /** Deux lignes d'un même verset : deux notes n'en font qu'une, l'une après l'autre, sans rien perdre. */
 const joinNotes = (one: VerseNote, other: VerseNote): VerseNote => ({

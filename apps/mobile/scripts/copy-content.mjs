@@ -25,13 +25,25 @@ const SCHEMA_FILE = toPath('../../../packages/content-schema/src/database-schema
 const LIBRARY_SCHEMA_FILE = toPath('../../../packages/content-schema/src/library-schema.ts');
 const LIBRARY_DESTINATION = toPath('../assets/content/bibliotheque.db');
 
-const isPrivate = process.argv.includes('--prive');
-const isPublicForced = process.argv.includes('--publique');
-const paths = process.argv.slice(2).filter((argument) => argument !== '--prive' && argument !== '--publique');
+const OPTIONS = ['--prive', '--publique'];
+const options = process.argv.slice(2).filter((argument) => argument.startsWith('--'));
+const paths = process.argv.slice(2).filter((argument) => !argument.startsWith('--'));
+const isPrivate = options.includes('--prive');
+const isPublicForced = options.includes('--publique');
 const [
   source = toPath('../../../content/build/public.sqlite'),
   destination = toPath('../assets/content/contenu.db'),
 ] = paths;
+
+/** Refuse une option mal écrite, et les deux à la fois : dans le doute, les textes privés n'entrent pas dans l'app. */
+function assertOptions() {
+  const unknown = options.filter((option) => !OPTIONS.includes(option));
+  if (unknown.length > 0) {
+    throw new Error(`Option inconnue : ${unknown.join(' ')}. Options : ${OPTIONS.join(' ou ')}.`);
+  }
+  if (isPrivate && isPublicForced)
+    throw new Error("« --prive » et « --publique » se contredisent : garder l'une.");
+}
 
 /** Valeur lue dans le texte d'un schéma : Node 22.14 ne charge pas un .ts sans option. */
 function readSchemaText(file, pattern) {
@@ -159,6 +171,7 @@ function copyLibrary() {
 }
 
 try {
+  assertOptions();
   assertPublishable(source);
   copyDatabase(source, destination, "Base de l'app");
   if (paths.length === 0) copyLibrary();

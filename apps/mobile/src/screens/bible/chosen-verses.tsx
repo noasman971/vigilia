@@ -33,7 +33,7 @@ type ChosenVersesProps = {
 export function ChosenVerses({ opening, places, verses, onClose }: ChosenVersesProps) {
   const router = useRouter();
   const notes = useBibleNotes();
-  const { reading, book, chapter } = opening;
+  const { book, chapter } = opening;
   const numbers = verses.map(({ number }) => number);
   const openNote = () => {
     // Un seul verset d'une note déjà écrite suffit pour la rouvrir.
@@ -44,8 +44,7 @@ export function ChosenVerses({ opening, places, verses, onClose }: ChosenVersesP
     router.navigate(linkToNote(places[0], noted));
   };
   // Le partage du téléphone propose aussi de copier.
-  const share = () =>
-    void Share.share({ message: quoteVerses(reading.bible, book, chapter, verses) }).catch(() => undefined);
+  const share = () => void Share.share({ message: quoteVerses(opening, verses) }).catch(() => undefined);
   return (
     <VerseActions
       reference={formatReference(book, chapter, numbers)}

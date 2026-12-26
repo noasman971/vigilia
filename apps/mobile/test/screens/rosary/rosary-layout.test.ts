@@ -1,103 +1,127 @@
-// Place du chapelet : le texte ne touche pas les grains, et aucun mot de la barre n'est coupé.
+// Mesures du chapelet : le dessin, la gravure et le texte tiennent à l'écran, et la prière se voit sans défiler.
 import { describe, expect, test } from 'vitest';
 import { describeScreenShape } from '../../../src/layout/screen-shape.ts';
-import { computeLampStrength } from '../../../src/light/lamp-color.ts';
-import { describeRosaryLayout } from '../../../src/screens/rosary/rosary-layout.ts';
-import { describeRosaryRing } from '../../../src/screens/rosary/rosary-ring.ts';
-import { THEME_NAMES } from '../../../src/theme/tokens.ts';
-import { resolveTypeSize } from '../../../src/theme/typography.ts';
+import {
+  describeRosaryLayout,
+  measureRingWidth,
+  type RosaryPageContent,
+} from '../../../src/screens/rosary/rosary-layout.ts';
 
-const WINDOWS = [
+const PRAYER: RosaryPageContent = { hasText: true, hasPicture: true, hasMeditation: false };
+const MEDITATION = { ...PRAYER, hasMeditation: true };
+
+const PORTRAIT = [
   ...[320, 360, 390, 430].map((width) => ({ width, height: width * 2 })),
-  { width: 320, height: 480 },
+  { width: 320, height: 568 },
+  { width: 768, height: 1024 },
+];
+const LANDSCAPE = [
   { width: 640, height: 320 },
   { width: 844, height: 390 },
-  { width: 768, height: 1024 },
-  { width: 1024, height: 768 },
+  { width: 915, height: 412 },
 ];
-const SHAPES = WINDOWS.flatMap((window) =>
-  [1, 1.08, 1.15, 1.3, 1.5, 2].map((fontScale) => describeScreenShape({ ...window, fontScale }, 20)),
-);
-const layoutOf = (width: number, height: number, fontScale = 1) =>
-  describeRosaryLayout(describeScreenShape({ width, height, fontScale }, 20));
+/** Place entre l'en-tête et les boutons : environ 170 dp de moins que l'écran. */
+const zoneOf = (height: number) => height - 170;
 
-test('le texte reste en dehors des grains et de l’anneau de la lampe, à toute taille', () => {
-  for (const shape of SHAPES) {
-    const { inset } = describeRosaryLayout(shape);
-    const { beads, sizes } = describeRosaryRing({
-      width: shape.width,
-      height: 400,
-      isTablet: shape.isTablet,
-    });
-    const left = Math.min(...beads.map(({ x }) => x));
-    const top = Math.min(...beads.map(({ y }) => y));
-    expect(inset.x).toBeGreaterThanOrEqual(left + sizes.lampRing);
-    expect(inset.y).toBeGreaterThanOrEqual(top + sizes.lampRing);
+const layoutOf = (
+  { width, height }: { readonly width: number; readonly height: number },
+  content: RosaryPageContent = PRAYER,
+  zoneHeight = zoneOf(height),
+) => describeRosaryLayout(describeScreenShape({ width, height, fontScale: 1 }, 20), zoneHeight, content);
+
+describe('le chapelet dessiné', () => {
+  test('sur un téléphone courant, la taille de la maquette', () => {
+    expect(layoutOf({ width: 390, height: 844 }).ringHeight).toBe(317);
+  });
+
+  test('le texte montré, il laisse à la prière près de la moitié de la place', () => {
+    for (const size of PORTRAIT) {
+      const zone = zoneOf(size.height);
+      expect(layoutOf(size).ringHeight / zone).toBeLessThanOrEqual(0.52);
+    }
+  });
+
+  test('le texte masqué, il grandit : le compte se lit de loin ; mais il tient dans la page', () => {
+    for (const size of PORTRAIT) {
+      const { ringHeight } = layoutOf(size, { ...PRAYER, hasText: false });
+      expect(ringHeight).toBeGreaterThan(layoutOf(size).ringHeight);
+      expect(ringHeight).toBeLessThanOrEqual(0.75 * zoneOf(size.height));
+      expect(measureRingWidth(ringHeight)).toBeLessThan(size.width);
+    }
+  });
+
+  test('couché, il prend la hauteur, et le texte se tient à côté', () => {
+    for (const size of LANDSCAPE) {
+      const zone = Math.max(190, zoneOf(size.height));
+      const { isLandscape, ringHeight, columnWidth } = layoutOf(size, PRAYER, zone);
+      expect(isLandscape).toBe(true);
+      expect(ringHeight).toBeLessThan(zone);
+      expect(measureRingWidth(ringHeight) + columnWidth).toBeLessThan(size.width);
+      expect(columnWidth).toBeGreaterThan(size.width / 3);
+    }
+  });
+
+  test('plus grand sur une tablette', () => {
+    const phone = layoutOf({ width: 390, height: 844 }).ringHeight;
+    expect(layoutOf({ width: 768, height: 1024 }).ringHeight).toBeGreaterThan(1.3 * phone);
+  });
+
+  test('une zone minuscule, ou pas encore mesurée, le garde lisible', () => {
+    for (const zone of [0, 1, 120]) {
+      for (const size of [...PORTRAIT, ...LANDSCAPE]) {
+        const layout = layoutOf(size, MEDITATION, zone);
+        expect(layout.ringHeight).toBe(170);
+        expect(Object.values(layout).every((value) => !Number.isNaN(value))).toBe(true);
+        expect(layout.pictureRatio).toBeGreaterThan(0);
+        expect(Number.isFinite(layout.pictureRatio)).toBe(true);
+      }
+    }
+  });
+});
+
+test('la colonne du texte garde ses marges, et ne s’étale pas sur une tablette', () => {
+  for (const size of [...PORTRAIT, ...LANDSCAPE, { width: 1280, height: 800 }]) {
+    const { columnWidth, meditationWidth } = layoutOf(size, MEDITATION);
+    for (const width of [columnWidth, meditationWidth]) {
+      expect(width).toBeGreaterThan(200);
+      expect(width).toBeLessThanOrEqual(Math.min(560, size.width - 40));
+    }
   }
 });
 
-describe('disposition', () => {
-  test('debout, le compte est sous la prière ; en grand texte il passe devant ; couché, sur la ligne du titre', () => {
-    expect(layoutOf(390, 844).arrangement).toBe('portrait');
-    expect(layoutOf(390, 844, 2).arrangement).toBe('largeText');
-    expect(layoutOf(844, 390).arrangement).toBe('landscape');
-    expect(layoutOf(844, 390, 2).arrangement).toBe('landscape');
+describe('la gravure d’un mystère', () => {
+  test('seule, elle a la largeur de l’écran et la forme de la maquette', () => {
+    const { pictureWidth, pictureRatio } = layoutOf({ width: 390, height: 844 });
+    expect(pictureWidth).toBe(390);
+    expect(pictureRatio).toBeCloseTo(390 / 360, 6);
   });
 
-  test('couché, un *Ave* en trois lignes et « Touchez la page… » tiennent dans le cadre, au large', () => {
-    // Pixel 9 couché : 411 dp de haut ; barre d'état 52, « Retour » 52, geste du bas 24. Dix points de marge, car
-    // d'autres téléphones ont un peu moins de hauteur.
-    const layout = layoutOf(869, 411);
-    const field = 411 - 52 - 52 - 24 - layout.barHeight - 2 * layout.inset.y;
-    const line = 20 * layout.sizeRatio * 1.5;
-    const { lineHeight: titleLine } = resolveTypeSize('lead', 1, 869);
-    const { lineHeight: hintLine } = resolveTypeSize('small', 1, 869);
-    const content = titleLine + 3 * line + 2 * layout.prayerPadding + layout.hintGap + hintLine;
-    expect(field - content).toBeGreaterThanOrEqual(10);
-  });
-
-  test('la prière grandit quand la place le permet', () => {
-    const ratios = [layoutOf(844, 390), layoutOf(360, 640), layoutOf(390, 844), layoutOf(768, 1024)];
-    expect(ratios.map(({ sizeRatio }) => sizeRatio)).toEqual([1, 1.05, 1.2, 1.45]);
-  });
-
-  test('texte masqué, le rang est plus grand, et tient dans l’écran', () => {
-    for (const shape of SHAPES) {
-      const { countSize, hiddenTextCountSize } = describeRosaryLayout(shape);
-      expect(hiddenTextCountSize).toBeLessThan(shape.width / 2);
-      if (shape.height >= 480) expect(hiddenTextCountSize).toBeGreaterThan(countSize);
-    }
-  });
-});
-
-describe('barre du bas', () => {
-  test('une rangée tant que ses mots tiennent, deux au-delà ; toujours 48 dp au moins', () => {
-    expect(layoutOf(390, 844)).toMatchObject({ hasTwoBarRows: false, hasArrow: true, barHeight: 72 });
-    expect(layoutOf(320, 640)).toMatchObject({ hasTwoBarRows: false, hasArrow: false, barHeight: 60 });
-    // Largeur mesurée : à 108 %, « Terminer » ne tient plus à côté des trois autres.
-    expect(layoutOf(320, 640, 1.08).hasTwoBarRows).toBe(true);
-    expect(layoutOf(390, 844, 2)).toMatchObject({ hasTwoBarRows: true, hasArrow: false });
-    for (const shape of SHAPES) {
-      expect(describeRosaryLayout(shape).barHeight).toBeGreaterThanOrEqual(48);
+  test('au-dessus d’une méditation, elle est plus basse : les premières lignes se voient sans défiler', () => {
+    for (const size of PORTRAIT) {
+      const measureHeight = (content: RosaryPageContent) => {
+        const { pictureWidth, pictureRatio } = layoutOf(size, content);
+        expect(pictureWidth).toBeLessThanOrEqual(size.width);
+        return pictureWidth / pictureRatio;
+      };
+      expect(measureHeight(MEDITATION)).toBeLessThan(measureHeight(PRAYER));
+      expect(measureHeight(MEDITATION) / zoneOf(size.height)).toBeLessThanOrEqual(0.5);
     }
   });
 
-  test('sur deux rangées, « Précédent » et « Terminer » ont chacun leur moitié', () => {
-    for (const shape of SHAPES) {
-      const { hasTwoBarRows, barPadding } = describeRosaryLayout(shape);
-      if (!hasTwoBarRows) continue;
-      expect(3.94 * 18 * shape.fontScale + 2 * barPadding).toBeLessThanOrEqual(shape.width / 2);
+  test('couchée, elle laisse la place de la méditation à côté d’elle ; sans gravure, le texte la prend', () => {
+    for (const size of LANDSCAPE) {
+      const { pictureWidth, meditationWidth } = layoutOf(size, MEDITATION);
+      expect(pictureWidth + meditationWidth).toBeLessThan(size.width);
+      const alone = layoutOf(size, { ...MEDITATION, hasPicture: false }).meditationWidth;
+      expect(alone).toBeGreaterThan(meditationWidth);
     }
   });
-});
 
-test('la lampe reste allumée au bord du texte, dans chaque thème', () => {
-  for (const shape of SHAPES) {
-    const { inkDistance } = describeRosaryLayout(shape);
-    for (const theme of THEME_NAMES) {
-      const ink = { inkSoft: inkDistance, rubric: inkDistance };
-      const setting = { theme, color: 'violet', base: 'background', radius: 104, ink } as const;
-      expect(computeLampStrength(setting)).toBeGreaterThan(0);
+  test('jamais une simple bande, même sur une tablette couchée', () => {
+    for (const size of [...PORTRAIT, ...LANDSCAPE, { width: 1280, height: 600 }]) {
+      for (const content of [PRAYER, MEDITATION]) {
+        expect(layoutOf(size, content).pictureRatio).toBeLessThanOrEqual(1.75);
+      }
     }
-  }
+  });
 });

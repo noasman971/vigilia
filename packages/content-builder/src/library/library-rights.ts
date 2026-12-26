@@ -1,16 +1,20 @@
 /** Contrôle des droits de la bibliothèque publique, pour « npm run verifier-droits ». */
 import { DatabaseSync } from 'node:sqlite';
 import {
+  LIBRARY_DATABASE_SCHEMA,
   LIBRARY_DATABASE_SCHEMA_VERSION,
   isPublishableRightsStatus,
   type TextSource,
 } from '@vigilia/content-schema';
 import * as z from 'zod';
+import { checkSchemaObjects, checkStorageLayout, readPragmaNumber } from '../database-layout.ts';
 import { describeError } from '../errors.ts';
 import { DOCUMENT_SOURCE_IDS } from './library-catalogue.ts';
 
 const LABEL = 'content/build/bibliotheque.sqlite';
 const REMEDY = 'Reconstruis-la : npm run contenu:bibliotheque.';
+
+const describeProblem = (problem: string): string => `${LABEL} : ${problem}. ${REMEDY}`;
 
 /** Problèmes trouvés, et ce que la bibliothèque contient. */
 export type LibraryRightsReport = {
@@ -19,7 +23,6 @@ export type LibraryRightsReport = {
   readonly documentCount: number;
 };
 
-const versionSchema = z.object({ user_version: z.number() });
 const metadataSchema = z.object({ value: z.string() }).optional();
 const bibleRowsSchema = z.array(
   z.object({ id: z.string(), source_id: z.string(), rights_status: z.string() }),
@@ -55,12 +58,27 @@ function checkDocuments(names: readonly string[], sources: readonly TextSource[]
   });
 }
 
-function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]): LibraryRightsReport {
-  const { user_version: version } = versionSchema.parse(database.prepare('PRAGMA user_version').get());
+/** Contrôle arrêté avant de lire les textes : les problèmes seulement. */
+const stopCheck = (problems: readonly string[]): LibraryRightsReport => ({
+  problems,
+  verseCount: 0,
+  documentCount: 0,
+});
+
+/** Version du schéma, puis ses tables et aucun octet de plus : un texte effacé reste dans les pages libres. */
+function listLayoutProblems(database: DatabaseSync, path: string): string[] {
+  const version = readPragmaNumber(database, 'user_version');
   if (version !== LIBRARY_DATABASE_SCHEMA_VERSION) {
-    const problem = `schéma version ${version}, attendu ${LIBRARY_DATABASE_SCHEMA_VERSION}`;
-    return { problems: [problem], verseCount: 0, documentCount: 0 };
+    return [describeProblem(`schéma version ${version}, attendu ${LIBRARY_DATABASE_SCHEMA_VERSION}`)];
   }
+  const checked = { database, path, label: LABEL, remedy: REMEDY };
+  return [
+    ...checkSchemaObjects(checked, { sql: LIBRARY_DATABASE_SCHEMA, version }),
+    ...checkStorageLayout(checked),
+  ];
+}
+
+function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]): LibraryRightsReport {
   const kind = metadataSchema.parse(database.prepare("SELECT value FROM metadata WHERE name = 'kind'").get());
   const verses = verseRowsSchema.parse(
     database
@@ -83,14 +101,14 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
           ({ bible, verses: count }) => `${count} verset(s) de « ${bible} », absente de la table des Bibles`,
         ),
       ...checkDocuments(names, sources),
-    ],
+    ].map(describeProblem),
     verseCount: verses.reduce((total, { verses: count }) => total + count, 0),
     documentCount: names.length,
   };
 }
 
 /**
- * Contrôle content/build/bibliotheque.sqlite : genre public, et rien sans fiche au statut publiable.
+ * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut publiable, rien hors des tables.
  * @param path Fichier de la bibliothèque.
  * @param sources Fiches valides de content/sources.
  */
@@ -98,11 +116,10 @@ export function checkPublicLibrary(path: string, sources: readonly TextSource[])
   let database: DatabaseSync | undefined;
   try {
     database = new DatabaseSync(path, { readOnly: true });
-    const report = checkOpenLibrary(database, sources);
-    return { ...report, problems: report.problems.map((problem) => `${LABEL} : ${problem}. ${REMEDY}`) };
+    const layoutProblems = listLayoutProblems(database, path);
+    return layoutProblems.length > 0 ? stopCheck(layoutProblems) : checkOpenLibrary(database, sources);
   } catch (error) {
-    const problem = `${LABEL} : bibliothèque illisible (${describeError(error)}). ${REMEDY}`;
-    return { problems: [problem], verseCount: 0, documentCount: 0 };
+    return stopCheck([describeProblem(`bibliothèque illisible (${describeError(error)})`)]);
   } finally {
     database?.close();
   }

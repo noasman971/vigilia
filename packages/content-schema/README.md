@@ -1,7 +1,7 @@
 # @vigilia/content-schema
 
 Ce que le contenu doit respecter : statuts de droits, fiches de sources, manifeste des actifs,
-schéma SQLite de la base ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
+schémas SQLite de la base et de la bibliothèque ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
 dans Node, l'app et le site.
 
 ## Statuts de droits
@@ -53,7 +53,7 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 `DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois
 (« path déclaré deux fois » sinon).
 
-## Schéma SQLite, version 2
+## Schéma SQLite de la base de contenu, version 2
 
 `CONTENT_DATABASE_SCHEMA_SQL` crée, pour la base publique comme pour la base privée :
 
@@ -73,6 +73,24 @@ depuis le lot P06 de la phase 2, ADR 0008, section 4.4). Les contraintes `CHECK`
 (`MISSING_REFERENCE_MARKER_PREFIX`). `PUBLIC_DATABASE_LANGUAGES` vaut `['la']` : la base publique est
 latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 
+## Schéma SQLite de la bibliothèque, version 1
+
+`src/library-schema.ts` : `LIBRARY_DATABASE_SCHEMA` crée les cinq tables, `LIBRARY_DATABASE_SCHEMA_VERSION` va dans
+`PRAGMA user_version`. Le même schéma sert à la version publique et à la version privée.
+
+| Table | Contenu |
+|---|---|
+| `metadata` | `kind` : « public » ou « private » |
+| `bibles` | Une ligne par Bible : nom, langue, numéros des psaumes, mention de la licence, fiche, statut |
+| `books` | Les livres, dans l'ordre de la Vulgate, avec leur nombre de chapitres |
+| `verses` | Les versets, avec les numéros de leur source ; `ends_paragraph` pour un alinéa |
+| `documents` | Textes de dévotion en JSON : `rosary` |
+
+Trois lecteurs : le constructeur (`@vigilia/content-builder`, `src/library/`) importe le schéma ; l'app
+(`apps/mobile/src/library/open-library.ts`) recopie la version, avec un type qui refuse la compilation si elle diffère ;
+`apps/mobile/scripts/copy-content.mjs` les lit dans le texte du fichier. **Garder donc la forme des deux `export const`** : le nombre
+sur une ligne, le SQL entre deux accents graves, sans accent grave dedans. Colonnes : `docs/modele-de-donnees.md`, « La bibliothèque ».
+
 ## API
 
 | Export | Rôle |
@@ -82,6 +100,7 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME`, `isRepositoryRelativePath` | Manifeste des actifs |
 | `validateTextSource`, `validateAssetManifest`, `validateWithSchema` | Validation, problèmes en français (« champ : message ») |
 | `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
+| `LIBRARY_DATABASE_SCHEMA`, `LIBRARY_DATABASE_SCHEMA_VERSION` | Bibliothèque : tables et version |
 | `CalendarData`, `TextLookup`, `FileHeaders`, `StoredVariant`, `FixedCalendarEntry`, `FileId`, `CALENDAR_SECTION_PATTERN` | Contrat entre le moteur et les données (`src/engine-data.ts`, plus bas) |
 
 ### Sous-chemins

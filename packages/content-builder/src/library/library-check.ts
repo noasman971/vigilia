@@ -2,7 +2,7 @@
 import type { DatabaseSync } from 'node:sqlite';
 import * as z from 'zod';
 import { PARAGRAPH_MARK, removeParagraphMark } from './bible-sources.ts';
-import { hasGluedWords } from './glued-words.ts';
+import { hasGluedWords, separateGluedWords } from './glued-words.ts';
 import type { LibraryBible, LibraryBook, LibraryContent } from './library-database.ts';
 
 /** Comptes d'une Bible, égaux dans la source et dans la base. */
@@ -46,12 +46,16 @@ function checkChapterNumbers(book: LibraryBook, bible: LibraryBible): number {
   return chapters.length;
 }
 
+/** Chapitre à contrôler : « gn 1 », dans une Bible. */
+type CheckedChapter = { readonly bible: LibraryBible; readonly place: string };
+
 /** Compare un chapitre de la base à sa source, et rend ses caractères. */
 function checkChapter(
   source: Readonly<Record<string, string>>,
   rows: z.infer<typeof verseRowsSchema>,
-  where: string,
+  { bible, place }: CheckedChapter,
 ): CharacterCounts {
+  const where = `${bible.id}, ${place}`;
   if (rows.map(({ verse }) => verse).join() !== Object.keys(source).join()) {
     throw new Error(`${where} : versets différents de la source.`);
   }
@@ -63,10 +67,14 @@ function checkChapter(
     if (removeSpaces(text) !== removeSpaces(original).replaceAll(PARAGRAPH_MARK, '')) {
       throw new Error(`${where}, ${verse} : texte différent de la source.`);
     }
+    const unmarked = removeParagraphMark(original);
+    if (text !== separateGluedWords(unmarked, bible.sourceKey, `${place},${verse}`)) {
+      throw new Error(`${where}, ${verse} : blancs différents de ceux de la source.`);
+    }
     counts.sourceCharacters += countCharacters(original);
     counts.storedCharacters += countCharacters(text);
     counts.marks += countMatches(original, /¶/g);
-    const spacesLeft = countSpaces(removeParagraphMark(original));
+    const spacesLeft = countSpaces(unmarked);
     counts.spaces += countSpaces(original) - spacesLeft;
     counts.cuts += countSpaces(text) - spacesLeft;
   }
@@ -84,7 +92,7 @@ function checkBible(database: DatabaseSync, bible: LibraryBible, books: readonly
     counts.chapters += checkChapterNumbers(book, bible);
     for (const [chapter, source] of Object.entries(book.texts[bible.sourceKey])) {
       const rows = verseRowsSchema.parse(readChapter.all(bible.id, book.id, Number(chapter)));
-      const chapterCounts = checkChapter(source, rows, `${bible.id}, ${book.id} ${chapter}`);
+      const chapterCounts = checkChapter(source, rows, { bible, place: `${book.id} ${chapter}` });
       counts.verses += rows.length;
       counts.sourceCharacters += chapterCounts.sourceCharacters;
       counts.storedCharacters += chapterCounts.storedCharacters;

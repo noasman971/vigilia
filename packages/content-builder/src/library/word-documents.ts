@@ -1,11 +1,9 @@
 /** Documents Word du chapelet, déjà tirés en JSON (content/private/chapelets) : paragraphes et passages en gras. */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { DevotionRun } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { applyFrenchTypography } from './typography.ts';
-
-/** Morceau de texte ; `strong` : en gras dans le document, ce que tous répondent dans les litanies. */
-export type DevotionRun = { readonly text: string; readonly strong: boolean };
 
 /** Paragraphe d'un document. */
 export type WordParagraph = readonly DevotionRun[];

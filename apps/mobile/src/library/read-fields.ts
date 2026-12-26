@@ -26,6 +26,13 @@ export function asText(value: unknown, where: string): string {
   return value;
 }
 
+/** Texte où il y a quelque chose à lire. @throws {FieldError} */
+export function asFilledText(value: unknown, where: string): string {
+  const text = asText(value, where);
+  if (text.trim() === '') throw new FieldError(where, 'texte non vide');
+  return text;
+}
+
 /** @throws {FieldError} */
 export function asInteger(value: unknown, where: string): number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value)) throw new FieldError(where, 'entier');
@@ -49,12 +56,12 @@ export function asChoice<Choice extends string>(
   return found;
 }
 
-/** Liste dont chaque élément est lu par `readItem`. @throws {FieldError} */
-export function asList<Item>(
+/** Liste non vide, dont chaque élément est lu par `readItem`. @throws {FieldError} */
+export function asFilledList<Item>(
   value: unknown,
   readItem: (item: unknown, where: string) => Item,
   where: string,
 ): readonly Item[] {
-  if (!Array.isArray(value)) throw new FieldError(where, 'liste');
+  if (!Array.isArray(value) || value.length === 0) throw new FieldError(where, 'liste non vide');
   return value.map((item: unknown, rank) => readItem(item, `${where}[${rank}]`));
 }

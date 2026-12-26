@@ -5,10 +5,14 @@
  */
 import { readSchemaVersion, type SqlRow, type SqlRows } from '@vigilia/content-reader';
 import type { LIBRARY_DATABASE_SCHEMA_VERSION } from '@vigilia/content-schema';
+import type { DatabaseIdentity } from '../content/install-content.ts';
 import { openReadOnlyRows, type ContentConnection } from '../content/read-only-rows.ts';
 import type { Bible, BibleVerse, Book, BookSection, Library, RosaryTexts } from './library-types.ts';
 import { asChoice, asInteger, asText } from './read-fields.ts';
 import { parseRosaryTexts } from './rosary-texts.ts';
+
+/** Installée à côté de la base de contenu, sous son propre nom. 23 Mo avec toutes les Bibles, et de la marge. */
+export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 35_000_000 };
 
 /**
  * Version lue par ce code. Recopiée, car l'index de content-schema charge zod, inutile et lourd dans l'app ;
