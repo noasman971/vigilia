@@ -1,6 +1,7 @@
 # @vigilia/content-builder
 
-Construit la base de contenu à partir de Divinum Officium et contrôle les droits. Node seulement.
+Construit la base de contenu à partir de Divinum Officium, la bibliothèque (Bibles, textes du chapelet), et contrôle les
+droits. Node seulement.
 Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-definitif-du-contenu.md`.
 
 ## Commandes (à la racine du dépôt)
@@ -13,8 +14,10 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les textes aux droits publiables. Ne télécharge jamais. Sans les fichiers sources, une bibliothèque valide et vide. |
+| `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : tous les textes. **Jamais diffusée ni versionnée.** |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
-| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue) et les licences des dépendances. |
+| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue), la bibliothèque publique (droits, schéma) et les licences des dépendances. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |
 | `npm run contenu:comparer` | Compare les textes latins de la base au moteur Perl de Divinum Officium. Outil dans `tools/reference`. |
 | `npm test` | Tests unitaires : sans base ni réseau. |
@@ -151,6 +154,39 @@ de domaine est gardé aussi, et une section héritée que la messe hérite d'un 
 contexte »). Dans un tel texte, les lignes déjà traitées qui commencent par une parenthèse ou par « ~ »
 sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `docs/modele-de-donnees.md`.
 
+## La bibliothèque : `src/library/`
+
+Seconde base, à part du latin : Bibles et textes du chapelet. Conception : `docs/architecture.md`, « La bibliothèque » ;
+schéma : `docs/modele-de-donnees.md` ; droits : ADR 0011 et 0012.
+
+Sources, toutes dans `content/private/`, ignoré par Git :
+
+| Dossier | Fichiers |
+|---|---|
+| `bibles/` | `livres.json` (livres et chapitres), `b0.json` à `b10.json` (versets) |
+| `chapelets/` | `documents.json` (les cinq documents du propriétaire), `prieres.json` (signe de croix, Notre Père) |
+
+| Module | Rôle |
+|---|---|
+| `build-library.ts`, `library-build.ts` | La commande, et la construction : choisir les sources selon leur statut, écrire, relire, dire les comptes, la taille et le SHA-256 |
+| `library-catalogue.ts` | Les quatre Bibles, leur ordre, leur mention ; ordre et sections des livres ; fiche de chaque document |
+| `bible-sources.ts` | Lecture des fichiers des Bibles, validée par zod |
+| `glued-words.ts` | Les seuls endroits où un blanc est remis entre deux mots collés, et la liste de ceux qui restent |
+| `word-documents.ts`, `typography.ts`, `rosary-*.ts` | Des documents au JSON du chapelet : seule la typographie change |
+| `library-database.ts` | Écriture dans un fichier provisoire, en une transaction, puis renommage |
+| `library-check.ts`, `rosary-check.ts` | Relecture de ce qui est écrit, face aux sources |
+| `library-rights.ts` | `checkPublicLibrary`, pour `verifier-droits` |
+
+- **Publique** : une source n'y entre que si sa fiche est `libre` ou `licence_ouverte`. La commande nomme celles qu'elle écarte.
+  Aujourd'hui, la néo-Crampon seule. Une fiche absente arrête tout.
+- **Rien n'est perdu ni changé** : chaque verset écrit est relu et comparé à sa source. À la première différence, la
+  commande échoue et l'ancien fichier reste en place.
+- Mêmes sources, mêmes octets.
+- **Ajouter une Bible** : sa fiche dans `content/sources/`, ses fichiers dans `content/private/bibles`, une entrée dans
+  `library-catalogue.ts`. Aucun code de l'app ne change. Accord du propriétaire d'abord, comme pour toute source.
+
+Mesuré le 26 décembre 2026 : publique 35 530 versets, 5 955 584 octets ; privée 142 953 versets et le chapelet, 23 044 096 octets.
+
 ## Contrôle des droits : `src/verify-rights.ts`
 
 Échoue (code 1, problèmes listés en français) si :
@@ -181,6 +217,10 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
     exceptions de `language-check-exceptions.json` (`exceptions` pour les textes, `calendarTitles` pour
     les titres ; une exception qui ne vise rien est aussi un problème) ;
+- `content/build/bibliotheque.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
+  (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible ou un
+  document sans fiche publiable, une Bible à un autre statut que sa fiche, ou des versets d'une Bible inconnue. La copie de
+  l'app (`apps/mobile/assets/content/bibliotheque.db`) n'est **pas** contrôlée ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).
 

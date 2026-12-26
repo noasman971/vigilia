@@ -35,4 +35,40 @@ export const CONTENT: BackupContent<Novena> = {
     },
     { id: 'novena-2', feast: null, firstDay: '2027-01-02', prayers: [], reminder: null },
   ],
+  personal: {
+    firstName: 'Anne',
+    portrait: 'f-joseph',
+    favourites: [
+      { kind: 'prayer', id: 'salve-regina' },
+      { kind: 'hour', id: 'compline' },
+    ],
+    intentions: [
+      { id: 'intention-2', text: 'Pour la paix', isGranted: false },
+      { id: 'intention-1', text: 'Pour un ami', isGranted: true },
+    ],
+    prayedDays: ['2026-12-24', '2026-12-25'],
+  },
+  bibleNotes: {
+    bible: 'essai',
+    second: 'latin',
+    layout: 'lines',
+    place: { bible: 'essai', book: 'genese', chapter: 3 },
+    marks: [
+      {
+        ...{ id: 'n-1', kind: 'note', bible: 'essai', book: 'genese', chapter: 1, at: 3 },
+        ...{ verses: [1, 2], text: 'Une note.\nSur deux lignes.' },
+      },
+      {
+        id: 'h-1',
+        kind: 'highlight',
+        bible: 'essai',
+        book: 'genese',
+        chapter: 1,
+        at: 2,
+        verse: 1,
+        color: 'gold',
+      },
+      { id: 'b-1', kind: 'bookmark', bible: 'latin', book: 'psaumes', chapter: 50, at: 1 },
+    ],
+  },
 };

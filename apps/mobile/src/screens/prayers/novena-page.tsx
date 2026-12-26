@@ -39,7 +39,7 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
   const prayers = novena.prayers.map(getPrayer);
   const gravure = (title === null ? null : findFeastGravure(title)) ?? 'cierge';
   return (
-    <PrayerFrame title={NOVENA_TEXTS.title} picture={{ gravure, section: 'gold' }}>
+    <PrayerFrame title={NOVENA_TEXTS.title} picture={{ gravure, section: 'gold' }} prayers={prayers}>
       <View style={styles.head}>
         {title !== null && (
           <AppText type="block" language="la">

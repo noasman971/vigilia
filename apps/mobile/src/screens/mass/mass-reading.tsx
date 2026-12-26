@@ -82,7 +82,6 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       <ReadingControls
         tab="mass"
         title="Parties de la messe"
-        color={heading.lampColor}
         parts={page.parts}
         marks={whole.marks}
         markId={markId}

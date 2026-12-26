@@ -31,9 +31,13 @@ it('une prière à cocher prend toute la ligne', async () => {
   expect(row.getByText('Salve Regina')).toHaveStyle(ROOMY);
 });
 
-it('sous un titre, le nom latin et la nature font une seule phrase', async () => {
+it('sous un titre, le nom latin et la nature font une seule phrase, sur toute la largeur', async () => {
   await openApp('/messe');
-  expect(screen.getByText(/^Introitus\s+propre$/, HIDDEN)).toHaveStyle({ textAlign: 'center' });
+  const words = screen.getByText('Introitus, propre', HIDDEN);
+  // Ni dans une rangée, ni dans une case à sa mesure : la colonne lui laisse sa largeur.
+  expect(words).not.toHaveStyle({ alignSelf: 'flex-start' });
+  expect(words.parent).not.toHaveStyle({ flexDirection: 'row' });
+  expect(words.parent).not.toHaveStyle({ alignItems: 'flex-start' });
 });
 
 it('une référence écrite à côté de « propre » prend le reste de la ligne', async () => {
@@ -48,15 +52,20 @@ it('devant un long titre, « Mémoire : » garde sa largeur : seul le titre va �
   await openApp('/messe?date=2022-09-21');
   const [label] = screen.getAllByText(/^Mémoire\s:$/);
   expect(label).not.toHaveStyle({ flexShrink: 1 });
-  expect(screen.getByText('Feria Quarta Quattuor Temporum Septembris')).toHaveStyle({ flexShrink: 1 });
-  // Sur la page de titre, il passe dessous, au milieu : « Mémoire : » ne reste pas seul au bord de l'écran.
-  expect(label!.parent).toHaveStyle({ flexWrap: 'wrap', justifyContent: 'center' });
+  expect(screen.getByText('Feria Quarta Quattuor Temporum Septembris')).toHaveStyle(ROOMY);
+  // Aligné à gauche, le titre garde sa colonne à côté de « Mémoire : », et n'y passe pas dessous.
+  expect(label!.parent).toHaveStyle({ flexDirection: 'row' });
+  expect(label!.parent).not.toHaveStyle({ flexWrap: 'wrap' });
 });
 
 it('le lieu lu prend toute la place que les flèches lui laissent', async () => {
   await openApp('/messe');
-  const place = within(screen.getByRole('button', { name: /^Parties/ })).getByText('Parties');
-  expect(place.parent).toHaveStyle(ROOMY);
+  const place = screen.getByRole('button', { name: /^Parties/ });
+  expect(place).toHaveStyle(ROOMY);
+  // Dans la case, chaque nom est à sa mesure : une espace insécable, à la fin, lui garde sa dernière lettre.
+  const names = within(place).getAllByText(/./);
+  expect(names).toHaveLength(2);
+  for (const name of names) expect(name.children.join('')).toMatch(/\S\u00a0$/);
 });
 
 it('un lien garde son trait : celui de sa case, et non du texte, qu’Android perdait en le repeignant', async () => {
@@ -67,18 +76,21 @@ it('un lien garde son trait : celui de sa case, et non du texte, qu’Android pe
 });
 
 it('un jeudi, dont le « J » dépasse, la case de la date est plus large que la date', async () => {
-  await openApp('/messe?date=2026-12-24');
-  const [titlePage] = screen.getAllByText('Jeudi 24 décembre 2026');
-  expect(titlePage!.children.join('')).toBe(' Jeudi 24 décembre 2026 ');
+  await openApp('/office?date=2026-12-24&heure=complies');
+  expect(screen.getByText(/^Jeudi\s24 décembre$/).children.join('')).toBe('Jeudi\n24 décembre ');
   expect(screen.getByRole('button', { name: 'Jeudi 24 décembre 2026, ouvrir le calendrier' })).toBeVisible();
 });
 
 it('le premier du mois s’écrit en chiffres alignés : en chiffres elzéviriens, « 1ᵉʳ » se lisait « Iᵉʳ »', async () => {
-  await openApp('/messe?date=2027-01-01');
-  const readFigures = (date: string) =>
+  const readFigures = (date: RegExp) =>
     StyleSheet.flatten(screen.getAllByText(date)[0]!.props.style).fontVariant;
-  expect(readFigures('Vendredi 1ᵉʳ janvier 2027')).toEqual(['lining-nums']);
+  await openApp('/messe?date=2027-01-01');
+  expect(readFigures(/^Vendredi 1ᵉʳ janvier 2027$/)).toEqual(['lining-nums']);
   await cleanup();
-  await openApp('/messe?date=2027-01-02');
-  expect(readFigures('Samedi 2 janvier 2027')).toEqual(['oldstyle-nums']);
+  await openApp('/office?date=2027-01-01&heure=complies');
+  expect(readFigures(/^Vendredi\s1ᵉʳ janvier 2027$/)).toEqual(['lining-nums']);
+  await cleanup();
+  // Ailleurs dans une phrase, les chiffres elzéviriens restent : c'est bien « 1ᵉʳ » qui les change.
+  await openApp('/office?date=2027-01-02&heure=complies');
+  expect(readFigures(/^Samedi\s2 janvier 2027$/)).toEqual(['oldstyle-nums']);
 });

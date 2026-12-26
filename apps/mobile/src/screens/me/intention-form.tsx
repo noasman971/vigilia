@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { Modal, ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { addIntention, MAX_INTENTION } from '../../personal/personal';
+import { SpokenStatus } from '../../accessibility/spoken-status';
+import { addIntention, MAX_INTENTION, removeIntention } from '../../personal/personal';
 import { changePersonal } from '../../personal/use-personal';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
@@ -10,6 +11,7 @@ import { PillButton, RoundButton } from '../../ui/pills';
 import { InputField } from './input-field';
 
 export const INTENTION_QUESTION = 'Pour qui, ou pour quoi, voulez-vous prier ?';
+const NOT_KEPT = 'L’intention n’a pas pu être gardée.';
 
 type IntentionFormProps = { readonly visible: boolean; readonly onClose: () => void };
 
@@ -22,8 +24,13 @@ export function IntentionForm({ visible, onClose }: IntentionFormProps) {
   const { top, bottom } = useSafeAreaInsets();
   const field = useRef<TextInputInstance>(null);
   const [text, setText] = useState('');
+  /** Clé d'un essai que le téléphone n'a pas gardé : le suivant le remplace, au lieu de le doubler. */
+  const [failedId, setFailedId] = useState<string | null>(null);
   const confide = () => {
-    changePersonal((personal) => addIntention(personal, `i${Date.now()}`, text));
+    const id = failedId ?? `i${Date.now()}`;
+    const isKept = changePersonal((personal) => addIntention(removeIntention(personal, id), id, text));
+    setFailedId(isKept ? null : id);
+    if (!isKept) return;
     setText('');
     onClose();
   };
@@ -61,6 +68,11 @@ export function IntentionForm({ visible, onClose }: IntentionFormProps) {
             maxLength={MAX_INTENTION}
             isMultiline
           />
+          {failedId !== null && (
+            <SpokenStatus isNews sentence={NOT_KEPT}>
+              <AppText type="ui">{NOT_KEPT}</AppText>
+            </SpokenStatus>
+          )}
           <PillButton label="Confier" isMain isDisabled={text.trim() === ''} onPress={confide} />
         </ScrollView>
       </View>

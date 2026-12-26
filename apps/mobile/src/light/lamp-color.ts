@@ -23,21 +23,6 @@ export type LampSetting = {
   readonly ink?: NearbyInk;
 };
 
-/** Lampe du milieu, en grand texte : le bouton « Église » a besoin du milieu, elle se range à cette place. */
-export const NARROW_LAMP_X = 36;
-
-/** Le petit texte le plus proche de la lampe du milieu compte au plus à cette distance. */
-const FARTHEST_CENTER_INK = 80;
-
-/**
- * Encre secondaire autour de la lampe du milieu. `distance` : bout du petit texte le plus proche, en dp. Le
- * plafond donne la même lampe à tous les téléphones où le texte est assez loin.
- */
-export const describeCenterInk = (distance: number): NearbyInk => ({
-  inkSoft: Math.min(FARTHEST_CENTER_INK, distance),
-  rubric: null,
-});
-
 type Rgb = readonly [number, number, number];
 
 /** Contraste gardé sous la lampe (WCAG 1.4.3, niveau AA). */
@@ -161,26 +146,6 @@ export function describeHalo(setting: LampSetting): string | null {
   const glow = blendGlow(setting.theme, setting.color, setting.base);
   const stops = FALLOFF.map(([place, share]) => `${writeRgba(glow, strength * share)} ${place * 100}%`);
   return `radial-gradient(circle closest-side, ${stops.join(', ')})`;
-}
-
-/**
- * Part de la couleur du jour dans l'anneau du grain éclairé ; le reste est l'encre. La maquette en mettait 55 % :
- * un jour blanc, sur le fond clair, l'anneau n'avait que 2,1:1.
- */
-const RING_SHARE = 0.4;
-
-/**
- * Grain éclairé du chapelet : son fond, et l'anneau autour de lui. Un jour noir, ou sans couleur, le grain est rouge
- * comme une rubrique : il doit toujours se voir.
- */
-export function describeLitBead(
-  theme: ThemeName,
-  color: LiturgicalColor | null,
-): { fill: string; ring: string } {
-  const colors = COLORS[theme];
-  if (color === null || color === 'black') return { fill: colors.rubric, ring: colors.rubric };
-  const fill = colors.liturgical[color];
-  return { fill, ring: writeRgba(mix(readHex(colors.ink), readHex(fill), RING_SHARE), 1) };
 }
 
 /** Pastille de la lampe. Éteinte : le fond de l'écran, cerné. */

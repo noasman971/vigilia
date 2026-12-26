@@ -3,6 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { formatBackup } from '../../src/backup/backup-file.ts';
+import { collectBackup } from '../../src/backup/collect-backup.ts';
+import { DEFAULT_SETTINGS } from '../../src/preferences/settings.ts';
+import { createMemoryStore } from '../preferences/memory-store.ts';
 
 const findPath = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const readDocument = (name: string) => readFileSync(findPath(`../../../../docs/${name}`), 'utf8');
@@ -19,6 +23,9 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'rosary-place.v1': 'Chapelet',
   'novenas.v1': 'Neuvaines',
   'reminders.v1': 'Rappels',
+  'personal.v1': 'Moi',
+  'bible-notes.v1': 'Bible',
+  'bible-notes.v2': 'Bible',
 };
 
 /** Clés écrites dans le code : « 'novenas.v1' ». */
@@ -42,13 +49,32 @@ describe('docs/vie-privee.md', () => {
 
   it('« Prévu » n’annonce pas ce qui existe déjà, et dit la part des rappels qui existe', () => {
     const names = listRowNames(planned);
-    expect(names).toContain('Notes, surlignages');
-    const coded = /réglages|position de lecture|chapelet|neuvaine|sauvegarde/iu;
+    expect(names).toContain("Notes sur la messe et l'office");
+    const coded =
+      /réglages|position de lecture|chapelet|neuvaine|sauvegarde|bible|surlignage|intention|favori/iu;
     expect(names.filter((name) => coded.test(name))).toEqual([]);
     expect(names).toContain('Rappels');
     const exception =
       "sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base des préférences";
     expect(joinWords(planned).includes(exception), exception).toBe(true);
+  });
+});
+
+describe('la sauvegarde', () => {
+  it('le fichier porte ce que la page dit « Dedans », et rien de ce qu’elle dit « Dehors »', () => {
+    const { store } = createMemoryStore();
+    const text = formatBackup(collectBackup(store, DEFAULT_SETTINGS), '2026-12-26');
+    expect(Object.keys(JSON.parse(text).data)).toEqual([
+      ...['settings', 'reminders', 'novenas'],
+      ...['personal', 'bibleNotes'],
+    ]);
+    const page = joinWords(readDocument('vie-privee.md'));
+    const [, inside = ''] = page.split('- Dedans : ');
+    const [kept = '', left = ''] = inside.split('Dehors : ');
+    for (const words of ['réglages', 'rappels', 'neuvaines', '« Moi »', 'Bible', 'notes']) {
+      expect(kept, words).toContain(words);
+    }
+    expect(left).toMatch(/^la place dans la messe, dans l'office et dans le chapelet\./u);
   });
 });
 

@@ -1,6 +1,7 @@
 // Adresse de lancement : la reprise ne prend la place que d'une ouverture par l'icône, jamais d'un lien.
 import { expect, test } from 'vitest';
 import { formatResumeAddress, isAppRoot } from '../../src/navigation/launch-address.ts';
+import { readRosaryRequest } from '../../src/screens/rosary/rosary-request.ts';
 
 test.each([
   '',
@@ -25,4 +26,15 @@ test('l’adresse d’une messe porte son jour et son numéro ; celles de l’of
   expect(formatResumeAddress(mass)).toBe('/messe?date=2026-12-25&messe=2');
   expect(formatResumeAddress({ kind: 'office' })).toBe('/office');
   expect(formatResumeAddress({ kind: 'rosary' })).toBe('/chapelet');
+});
+
+test('le chapelet de la Miséricorde a son adresse, que l’écran sait relire', () => {
+  const address = formatResumeAddress({ kind: 'mercy' });
+  expect(address).toBe('/chapelet?forme=mercy');
+  const { forme } = Object.fromEntries(new URLSearchParams(address.split('?')[1]));
+  expect(readRosaryRequest(undefined, undefined, forme)).toEqual({
+    series: null,
+    decade: null,
+    isMercy: true,
+  });
 });

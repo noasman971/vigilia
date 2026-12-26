@@ -7,6 +7,9 @@ const LOADING_TIMEOUT_MS = 20 * 60_000;
 // Seuls les modules qui touchent le téléphone sont remplacés (`phone.ts`). Tout le reste est le vrai code :
 // routes, écrans, moteur, vie de la base.
 jest.mock('../../src/content/device-ports', () => ({ createDevicePorts: () => null }));
+jest.mock('../../src/library/device-library', () => ({
+  createLibraryPorts: jest.requireActual('./library').createLibraryPorts,
+}));
 jest.mock('../../src/content/content-session', () => ({
   createContentSession: () => jest.requireActual('./phone').contentSession,
 }));

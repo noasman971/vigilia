@@ -9,7 +9,9 @@ import { createPersonalSession } from './personal-session';
 const session = createPersonalSession(preferences);
 
 export const reloadPersonal = (): void => session.reload();
-export const changePersonal = (edit: (personal: Personal) => Personal): void => session.change(edit);
+
+/** @returns Faux si le changement n'a pas pu être gardé : un écran dont le travail se perdrait le dit. */
+export const changePersonal = (edit: (personal: Personal) => Personal): boolean => session.change(edit);
 
 /** Prénom, favoris, intentions et jours de prière ; `changePersonal` les change. */
 export const usePersonal = (): Personal => useSyncExternalStore(session.subscribe, session.get);

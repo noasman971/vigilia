@@ -12,6 +12,7 @@ import { STROKE } from '../../theme/tokens';
 import { Row } from '../../ui/rows';
 import { DATA_TEXTS } from './my-data-words';
 import { Outcome, useOutcome } from './outcome';
+import { useTakeFormerNotes } from './use-take-former-notes';
 
 /** Nom et contenu du fichier. */
 function writeBackup(settings: AppSettings): [name: string, text: string] {
@@ -27,6 +28,7 @@ function writeBackup(settings: AppSettings): [name: string, text: string] {
 export function CreateBackup() {
   const { colors } = useAppTheme();
   const { settings } = useSettings();
+  const takeFormerNotes = useTakeFormerNotes();
   const { sentence, show, forget } = useOutcome();
   const [isBusy, setBusy] = useState(false);
   /** `run` rend vrai si le fichier est gardé à coup sûr. */
@@ -43,10 +45,14 @@ export function CreateBackup() {
     }
     setBusy(false);
   };
-  const save = () => attempt(() => backupPort.save(...writeBackup(settings)), DATA_TEXTS.notSaved);
+  const write = () => {
+    takeFormerNotes();
+    return writeBackup(settings);
+  };
+  const save = () => attempt(async () => backupPort.save(...write()), DATA_TEXTS.notSaved);
   const send = () =>
     attempt(async () => {
-      await backupPort.share(...writeBackup(settings));
+      await backupPort.share(...write());
       return false;
     }, DATA_TEXTS.notCreated);
   return (

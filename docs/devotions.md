@@ -4,16 +4,18 @@ Règles et adresses des textes : chapelet, Angélus, litanies, prières courante
 le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-rappels.md). Écrans :
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
-État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
-(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2). Le chapelet se dit
-(lot D4), avec ce que la section 2 atteste. L'écran Angélus dit que son texte manque, et donne le *Regina cæli* (lot D6).
-Les neuvaines suivent la section 8, sans rappel (lot D7).
+État au 26 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
+(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et la liste des prières les montre (lot D2). Le chapelet se dit
+en entier, sous deux formes, avec ses méditations, et celui de la Miséricorde aussi : ces textes français viennent de
+documents du propriétaire, dont **les droits ne sont pas réglés** (section 2). L'écran Angélus dit que son texte manque, et
+donne le *Regina cæli* (lot D6). Les neuvaines suivent la section 8, sans rappel (lot D7).
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
 ## 1. Règles
 
-1. **Un texte vient de la base, par son adresse** : domaine, fichier, section. Aucun mot latin n'est écrit dans le code.
+1. **Un texte vient de la base, par son adresse** : domaine, fichier, section. Aucun mot latin n'est écrit dans le code. Le
+   français du chapelet vient de la bibliothèque, par sa clé ([modele-de-donnees.md](modele-de-donnees.md)).
 2. **Un texte absent est dit absent.** Il ne se complète pas de mémoire, même très connu.
 3. **On n'assemble pas une prière.** Des morceaux justes, mis dans un ordre que rien n'atteste, font un texte inventé.
 4. **Un morceau de section** se désigne par sa première ligne et son nombre de lignes. Un test garde l'empreinte
@@ -69,39 +71,70 @@ depuis 1.
 | Prête | La prière |
 | En attente de l'office | Rien : elle n'est pas dans la liste avant le lot D11 |
 | À relire | Rien : texte abîmé ou de provenance douteuse (section 10) |
-| À fournir | Rien, sauf pour l'Angélus et les noms des mystères : l'app dit que le texte manque, car on l'y cherche |
+| À fournir | Rien, sauf pour l'Angélus et le chapelet de la Miséricorde ouvert par un lien : l'app dit que le texte manque |
 
 ## 2. Chapelet
 
+Refait le 26 décembre 2026. Décision : [ADR 0012](decisions/0012-devotions-et-rappels.md), section 1.1. Code :
+`apps/mobile/src/devotions/rosary-forms.ts` (formes), `rosary-steps.ts` (pas et grains), `rosary-days.ts` (série du jour).
+
+### D'où viennent les textes
+
+| Textes | Source | État |
+|---|---|---|
+| Latin : signe de croix, *Credo*, *Pater*, *Ave*, *Glória Patri* | Base de contenu, adresses ci-dessous | Prêts |
+| Français : ces cinq prières, celles des documents, les méditations | Document `rosary` de la bibliothèque, tiré de cinq documents du propriétaire | **Droits non réglés** : bibliothèque privée seulement |
+
+- **Rien n'est changé** dans les mots, fautes comprises. Seule la typographie l'est : guillemets, apostrophes, espaces, sauts de
+  ligne du *Credo*. Les consignes (« 3 fois », « 1 Gloire au Père ») sont ôtées, car elles ne se disent pas.
+- Le signe de croix et le Notre Père ne sont que nommés dans les documents : leur texte vient d'une page préparée par le
+  propriétaire.
+- La construction retrouve chaque mot des quatre formes simplifiées, dans l'ordre, ou s'arrête. Les différences des formes
+  complètes et de la Miséricorde sont affichées, sans arrêter (`packages/content-builder/src/library/rosary-check.ts`).
+- **Sans ces textes**, donc dans toute version publique d'aujourd'hui : forme `latin`, sans méditation, et pas de
+  Miséricorde. L'app ne propose alors ni la forme ni la langue.
+
+Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória Patri* `CP [Gloria]`, Symbole des Apôtres
+`CP [Credo]`, signe de croix `missa` `Ordo/Ordo` `[__preamble]`, l. 5 (la section dépend du jour, pas cette ligne).
+
 ### Ce qui se récite
 
-| Pièce | Adresse | État |
-|---|---|---|
-| *Pater* | `CP [Pater noster]` | Prête |
-| *Ave* | `CP [Ave Maria]` | Prête |
-| *Glória Patri* | `CP [Gloria]` | Prête |
-| Symbole des Apôtres | `CP [Credo]` | Prête ; place dans le chapelet : question 5 |
-| *Salve Regína*, verset, oraison | `MA [Postpentecost]` | Prête ; place : question 5 |
-| Signe de croix | `missa` `Ordo/Ordo` `[__preamble]`, l. 5 | Prête ; place : question 5. La section dépend du jour, pas cette ligne |
-| Verset du Rosaire | `horas` `Sancti/10-07 [Versum 1]` | Prête ; place : question 5 |
-| Oraison du Rosaire | `horas` `Sancti/10-07 [Oratio]` | Prête ; place : question 5 |
-| « O mi Jesu » | — | À fournir, si l'édition choisie l'a |
+| Forme | Avant les dizaines | Chaque dizaine | Après |
+|---|---|---|---|
+| Simplifiée (`simple`), 72 pas | Signe de croix, *Credo*, *Pater*, trois *Ave*, *Glória Patri* | Page du mystère, *Pater*, dix *Ave* ; puis d'un trait *Glória Patri*, « O mon Jésus », « O Marie, conçue sans péché » | Rien |
+| Complète (`full`), 84 pas | Signe de croix, prière à l'Esprit Saint, contrition, offrande, Credo de Nicée, *Pater*, trois petits grains avec chacun sa prière et un *Ave*, *Glória Patri* | Comme la simplifiée, avec les grâces du mystère avant le *Glória Patri*, et « Jésus, Marie » en plus | Prière finale, versets, litanies de la Sainte Vierge, « Nous nous réfugions » |
+| Miséricorde (`mercy`), 60 pas | Signe de croix, prières d'ouverture, *Pater*, *Ave*, *Credo* | « Père Éternel » au gros grain, « Par sa douloureuse Passion » aux dix petits ; pas de mystère | Rien |
+| Latine (`latin`), 72 pas | Comme la simplifiée | Page du mystère, *Pater*, dix *Ave*, *Glória Patri* | Rien |
+
+- La page d'un mystère montre son nom, son image, le passage de l'Écriture et la méditation. En forme `latin` : le nom et
+  l'image. Le thème « Église » n'a pas d'image.
+- **Langue des prières** : latin, français ou les deux. Une prière qui n'existe qu'en français se montre en français.
+- Au départ : forme simplifiée, les deux langues, texte montré, vibration.
+- Le *Salve Regína*, le verset et l'oraison du Rosaire (`MA [Postpentecost]`, `horas` `Sancti/10-07 [Versum 1]` et
+  `[Oratio]`) sont prêts dans la base, mais les documents ne les mettent pas dans le chapelet : l'app non plus.
+
+### Les mystères
+
+- **Noms** : ceux de la maquette acceptée le 26 décembre 2026, écrits dans `apps/mobile/src/screens/rosary/rosary-words.ts`. Les cinq
+  lumineux suivent le même style ; les documents ont des titres plus longs. À relire par le propriétaire.
+- **Quatre séries au choix** : joyeux, douloureux, glorieux, lumineux. Les lumineux ne sont pas dans les livres de 1962 : ils
+  sont là à la demande du propriétaire, et l'app ne les propose jamais d'elle-même.
+- **Série du jour**, inchangée, celle des quinze mystères (**à valider**, question 4) :
+
+| Jour | Série |
+|---|---|
+| Lundi, jeudi | Joyeux |
+| Mardi, vendredi | Douloureux |
+| Mercredi, samedi | Glorieux |
+| Dimanche | Joyeux de l'Avent au Carême, douloureux en Carême, glorieux de Pâques à l'Avent |
+
+C'est l'usage courant (**supposé**) : ni la base ni les documents du propriétaire ne disent un jour. Le temps liturgique du
+dimanche vient du moteur.
 
 ### Ce qu'atteste la base
 
 `horas` `Sancti/10-07 [Lectio4]` dit quinze dizaines d'*Ave*, un *Pater* entre elles, un mystère par dizaine. Elle ne dit
-rien du *Glória Patri*, du début, de la fin, ni des jours. La maquette acceptée met un *Glória Patri* à la fin de chaque
-dizaine et le *Salve Regína* à la fin : ce second point y était marqué sans source.
-
-**En attendant une source** : cinq dizaines, chacune faite d'un *Pater*, de dix *Ave* et d'un *Glória Patri*. Rien avant,
-rien après. C'est la forme `decades-only` de l'app (`src/devotions/rosary-steps.ts`) : soixante pas. Une autre forme sera une
-donnée de plus.
-
-### Les mystères
-
-- **Noms : à fournir.** Le 7 octobre les chante sans les nommer. D'ici là, l'app dit « Mystères joyeux, première dizaine ».
-- **Répartition par jour : à fournir.** D'ici là, la personne choisit sa série.
-- Les quinze mystères seulement : les livres de 1962 n'en connaissent pas d'autres (**supposé** ; question 4).
+rien du *Glória Patri*, du début, de la fin, ni des jours. Le 7 octobre chante les mystères sans les nommer :
 
 | Série | Strophes (une par mystère, puis une doxologie) | Antiennes |
 |---|---|---|
@@ -109,8 +142,9 @@ donnée de plus.
 | Douloureux | `Sancti/10-07 [Hymnus Matutinum_]` | `[Ant Matutinum]`, l. 6-9 : quatre. **La crucifixion n'en a pas** |
 | Glorieux | `Sancti/10-07 [Hymnus Laudes]` | `[Ant Laudes]`, l. 1-5 |
 
-Le lien entre une strophe ou une antienne et un mystère est notre lecture : **supposé**, question 3. Les lignes de
-`[Ant Matutinum]` finissent par un numéro de psaume (« ;;8 »), qui ne se dit pas.
+Ces strophes ne sont pas dans l'app. Les lier à un mystère est notre lecture (**supposé**). Elles donneraient une méditation
+latine aux droits connus, pour quinze mystères, si les documents devaient être ôtés. Les lignes de `[Ant Matutinum]` finissent
+par un numéro de psaume (« ;;8 »), qui ne se dit pas.
 
 ## 3. Angélus et *Regina cæli*
 
@@ -137,7 +171,7 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 | Des saints (`litaniae-sanctorum`), avec psaume 69, versets et oraisons | `horas` `Appendix/Litaniae [Litaniae]` | En attente de l'office : `&psalm(69)`, `&Dominus_vobiscum1` |
 | De la Vigile pascale | `missa` `Tempora/Quad6-6r [Prelude]` | Reste à la messe |
 | Des agonisants | `horas` `Appendix/Ordo Commendationis Animae` | Hors de la phase : formes au masculin et au féminin mêlées, usage délicat |
-| De Lorette, du Saint Nom, du Sacré-Cœur, de S. Joseph, du Précieux Sang | — | À fournir (question 6) |
+| De Lorette, du Saint Nom, du Sacré-Cœur, de S. Joseph, du Précieux Sang | — | À fournir en latin (question 6). Des litanies de la Sainte Vierge, en français, sont dans la forme complète du chapelet (section 2) |
 
 **Nom du pape aux litanies des saints.** Deux places « N. » : l. 146, à l'ablatif (« pro Pontífice nostro ») ; l. 169, au
 **datif** (« Pontífici nostro »). L'app ne demande que l'accusatif et l'ablatif, et ne décline rien. D'ici la réponse
@@ -276,7 +310,7 @@ collective, 70 ans après la publication) : ce n'est pas un avis juridique. Une 
 
 | Édition | Donnerait | Droits (calcul) |
 |---|---|---|
-| Le livre de prières ou le missel du propriétaire, ancien | Angélus, noms et répartition des mystères | selon sa date |
+| Le livre de prières ou le missel du propriétaire, ancien | Angélus, répartition des mystères, un chapelet aux droits connus | selon sa date |
 | *Enchiridion Indulgentiarum. Preces et pia opera*, 2e éd., Typis Polyglottis Vaticanis, 1952 | Angélus, Rosaire, litanies sauf celles du Précieux Sang, *Memoráre*, *Ángele Dei*, actes | fin 2022, à confirmer |
 | *Rituale Romanum*, édition typique de 1952 | Litanies, contrôle de l'*Itinerarium* et de la table | fin 2022, à confirmer |
 | *Missale Romanum*, 1962 | Préparation à la messe | fin 2032 |
@@ -306,9 +340,9 @@ Options et recommandations : [ADR 0012](decisions/0012-devotions-et-rappels.md),
 
 1. Texte de l'Angélus.
 2. Bornes du *Regina cæli*, les deux soirs qui les touchent.
-3. Noms des mystères.
+3. Noms des mystères : **tranché** le 26 décembre 2026 ; les noms des cinq lumineux restent à relire.
 4. Mystères du jour.
-5. Début et fin du chapelet.
+5. Début et fin du chapelet : **tranché** le 26 décembre 2026, par les documents du propriétaire.
 6. Litanies à ajouter.
 7. Textes des neuvaines.
 8. Dernier jour d'une neuvaine.

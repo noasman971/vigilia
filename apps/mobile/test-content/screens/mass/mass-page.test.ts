@@ -9,15 +9,14 @@ import {
   DEFAULT_ENGINE_SETTINGS,
   formatCivilDate,
   type ComposedOrdinary,
-  type MassPart,
 } from '@vigilia/liturgy-engine';
 import { createOpenContent } from '../../../src/content/open-content.ts';
 import { createAppEngine } from '../../../src/liturgy/engine.ts';
-import { joinRuns } from '../../../src/prayer-text/line-breaker.ts';
 import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
 import { findMarkBlocks } from '../../../src/reading/reading-marks.ts';
 import { buildMassPage, type MassPage, type MassPageBlock } from '../../../src/screens/mass/mass-page.ts';
 import { createNodeConnection } from '../../../test/node-connection.ts';
+import { describeWordDifference, listWords, readShownText } from '../../../test/screens/mass/mass-words.ts';
 
 const PUBLIC_DATABASE_PATH = fileURLToPath(
   new URL('../../../../../content/build/public.sqlite', import.meta.url),
@@ -47,65 +46,15 @@ const YEAR: readonly Entry[] = Array.from({ length: 365 }, (_, index) =>
   }),
 );
 
-/** Texte montré d'un bloc, signe compris ; vide pour un titre de partie, un mot d'origine, une omission. */
-function readShownText(block: MassPageBlock): string {
-  if (block.kind === 'signed') return `${block.sign} ${joinRuns(block.runs)}`;
-  if ('runs' in block) return joinRuns(block.runs);
-  if (block.kind === 'stanza')
-    return block.lines.map(({ sign, runs }) => `${sign ?? ''} ${joinRuns(runs)}`).join(' ');
-  return block.kind === 'reference' || block.kind === 'heading' ? block.text : '';
-}
-
-/** Mots d'un texte. « V » et « R » seuls sont des signes (℣, ℟), où qu'ils soient dans la ligne. */
-const listWords = (text: string) => (text.match(/\p{L}+/gu) ?? []).filter((word) => !/^[VR]$/.test(word));
-
-const NAMED_ENTITIES: Readonly<Record<string, string>> = { Alpha: 'Α', Omega: 'Ω', Psi: 'Ψ' };
-
-/** Entités HTML de la base : « &Alpha; », « &#509; ». */
-const readEntities = (text: string) =>
-  text.replace(/&(?:#(\d+)|(\w+));/g, (entity: string, code?: string, name?: string) =>
-    code === undefined ? (NAMED_ENTITIES[name ?? ''] ?? entity) : String.fromCodePoint(Number(code)),
-  );
-
-/** Mots d'une partie telle que le moteur la rend. Les marques se lisent ici sans l'analyseur de l'app. */
-const listComposedWords = ({ blocks }: MassPart): string[] =>
-  blocks.flatMap(({ title, items }) => [
-    ...listWords(title ?? ''),
-    ...items.flatMap((item) => {
-      if (item.kind === 'omission') return [];
-      const text = readEntities(item.text).replace(/wait\d+/g, ' ');
-      // « v. » et « r. » en tête de ligne : une lettrine, une première lettre.
-      return listWords(text.replace(/^\s*[vr]\.(?=[\s\p{L}~(]|$)/gmu, ' '));
-    }),
-  ]);
-
 const listShownWords = ({ blocks }: MassPage, partId: string): string[] =>
   blocks.filter((block) => block.partId === partId).flatMap((block) => listWords(readShownText(block)));
-
-/** Premier écart entre deux suites de mots, en court ; vide si elles sont égales. */
-function describeDifference(shown: readonly string[], composed: readonly string[]): string {
-  const index = Array.from({ length: Math.max(shown.length, composed.length) }).findIndex(
-    (_, place) => shown[place] !== composed[place],
-  );
-  if (index < 0) return '';
-  const cut = (words: readonly string[]) => words.slice(index, index + 5).join(' ');
-  return `montré « ${cut(shown)} », composé « ${cut(composed)} »`;
-}
 
 describe('toutes les messes de 2026', () => {
   test('chaque mot du moteur est montré, dans l’ordre', { timeout: 120_000 }, () => {
     expect(YEAR.length).toBe(374);
     const losses = YEAR.flatMap(({ name, mass, page }) =>
       mass.parts.flatMap((part) => {
-        const shown = listShownWords(page, part.key);
-        const composed = listComposedWords(part);
-        // La rubrique du Hanc igitur de Pâques passe avant sa phrase : le canon garde ses mots, pas l'ordre.
-        const isMoved = part.blocks.some(({ items }) =>
-          items.some((item) => item.kind === 'text' && item.isJoined && item.text.startsWith('!')),
-        );
-        const difference = isMoved
-          ? describeDifference([...shown].sort(), [...composed].sort())
-          : describeDifference(shown, composed);
+        const difference = describeWordDifference(part, listShownWords(page, part.key));
         return difference === '' ? [] : [`${name}, ${part.key} : ${difference}`];
       }),
     );
@@ -225,7 +174,7 @@ const listOmissions = ({ blocks }: MassPage) =>
   blocks.flatMap((block) => (block.kind === 'omission' ? [block.text] : []));
 const listTitles = ({ parts }: MassPage) => parts.map(({ title }) => title);
 const findNature = ({ parts }: MassPage, partId: string) => parts.find(({ id }) => id === partId)?.nature;
-const COMMUNION = 'Communion des fidèles : ce texte viendra plus tard.';
+const COMMUNION = 'Communion des fidèles : ce texte manque.';
 
 describe('jours types', () => {
   test('23 décembre : la messe entière, dans l’ordre de la maquette', () => {

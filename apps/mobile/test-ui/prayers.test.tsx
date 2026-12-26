@@ -3,7 +3,9 @@ import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { PRAYERS } from '../src/devotions/prayer-catalogue';
 import * as textAddress from '../src/devotions/text-address';
+import { PERSONAL_KEY } from '../src/personal/personal';
 import { MISSING_PASSAGE_TEXT } from '../src/prayer-text/display-blocks';
+import { PRAYER_MOMENTS } from '../src/screens/prayers/prayer-moments';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
@@ -16,10 +18,52 @@ it('la liste montre chaque prière du catalogue, sous le nom de son groupe', asy
   expect(screen.queryByText(/plus tard|prochainement/)).toBeNull();
 });
 
-it('le bloc « Chapelet » n’a pas la hauteur de celui d’Aujourd’hui : il ne porte qu’un titre', async () => {
+it.each([
+  ['Chapelet', '/chapelet'],
+  ['Angélus et Regina cæli', '/angelus'],
+  ['Nouvelle neuvaine', '/neuvaine/nouvelle'],
+])('« %s », sous « Dévotions », ouvre son écran d’une touche', async (name, path) => {
   await openApp('/prieres');
-  expect(screen.getByRole('button', { name: 'Chapelet' })).toHaveStyle({ minHeight: 104 });
+  expect(screen.getByRole('header', { name: 'Dévotions' })).toBeOnTheScreen();
+  await userEvent.setup().press(screen.getByRole('button', { name }));
+  expect(screen).toHavePathname(path);
 });
+
+it('l’écran n’a pas d’onglet : on l’atteint par sa carte de Découvrir, et par l’accueil', async () => {
+  const user = userEvent.setup();
+  await openApp('/');
+  await user.press(screen.getByRole('button', { name: 'Prières' }));
+  expect(screen).toHavePathname('/prieres');
+  await user.press(screen.getByRole('tab', { name: 'Découvrir' }));
+  expect(screen).toHavePathname('/decouvrir');
+  await user.press(screen.getByRole('button', { name: 'Prières' }));
+  expect(screen).toHavePathname('/prieres');
+});
+
+it.each([
+  ['Prière du matin', 'matin', 'soir', 'Soir'],
+  ['Prière du soir', 'soir', 'matin', 'Matin'],
+] as const)(
+  '« %s » lit à la suite les prières de son moment ; l’autre est à une touche',
+  async (...words) => {
+    const [title, moment, other, otherWord] = words;
+    const user = userEvent.setup();
+    await openApp('/prieres');
+    await user.press(screen.getByRole('button', { name: new RegExp(`^${title}`) }));
+    expect(screen).toHavePathname(`/priere/${moment}`);
+    for (const id of [moment, other] as const) {
+      const { title: name, prayers } = PRAYER_MOMENTS[id];
+      expect(prayers.length).toBeGreaterThan(0);
+      expect(screen.getByRole('header', { name })).toBeOnTheScreen();
+      for (const prayer of prayers) {
+        expect(screen.getByRole('header', { name: prayer.title })).toBeOnTheScreen();
+      }
+      expect(screen.queryByLabelText(MISSING_PASSAGE_TEXT)).toBeNull();
+      expect(screen.getByRole('button', { name: `Source : ${name}` })).toBeOnTheScreen();
+      if (id === moment) await user.press(screen.getByRole('radio', { name: `Prière : ${otherWord}` }));
+    }
+  },
+);
 
 it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste', async () => {
   const user = userEvent.setup();
@@ -48,6 +92,18 @@ it.each([
   expect(screen.getAllByLabelText(antiphon).length).toBeGreaterThan(0);
 });
 
+it('le cœur garde la prière, et l’ôte d’une seconde touche', async () => {
+  const user = userEvent.setup();
+  const readFavourites = () => JSON.parse(preferences.get(PERSONAL_KEY) ?? '{}').favourites;
+  await openApp('/priere/salve-regina');
+  await user.press(screen.getByRole('button', { name: 'Favori' }));
+  expect(screen.getByRole('button', { name: 'Favori' })).toBeSelected();
+  expect(readFavourites()).toEqual([{ kind: 'prayer', id: 'salve-regina' }]);
+  await user.press(screen.getByRole('button', { name: 'Favori' }));
+  expect(screen.getByRole('button', { name: 'Favori' })).not.toBeSelected();
+  expect(readFavourites()).toEqual([]);
+});
+
 it('« Source » dit d’où vient le texte, « Aa » ouvre les réglages de lecture', async () => {
   const user = userEvent.setup();
   await openApp('/priere/salve-regina');
@@ -55,7 +111,7 @@ it('« Source » dit d’où vient le texte, « Aa » ouvre les réglages de lec
   expect(screen.getByText(/Psalterium\/Mariaant \[Postpentecost\]/)).toBeOnTheScreen();
   await user.press(screen.getByRole('button', { name: 'Fermer' }));
   await user.press(screen.getByRole('button', { name: 'Aa, réglages de lecture' }));
-  expect(screen.getByRole('header', { name: 'Réglages de lecture' })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: 'Réglages' })).toBeOnTheScreen();
 });
 
 it.each([
@@ -71,7 +127,7 @@ it.each([
 it('une clé inconnue ramène à la liste', async () => {
   await openApp('/priere/priere-d-une-autre-version');
   expect(screen).toHavePathname('/prieres');
-  expect(screen.getByRole('tab', { name: 'Prières' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Découvrir' })).toBeSelected();
 });
 
 it('un texte absent de la base est dit absent, sous le nom de la prière', async () => {

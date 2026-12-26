@@ -11,8 +11,8 @@ export const RIM_ICON_SIZE = 24;
 const TINY_ICON = 0.6;
 
 /**
- * Onglets de la barre. `labelEm` : largeur du nom dans Noto Sans 600, en part du corps
- * (`test-content/navigation/` la mesure).
+ * Onglets de la barre. `labelEm` : largeur du nom dans Noto Sans 600, en part du corps, avec un peu de réserve
+ * (`test/navigation/bottom-bars.test.ts` la confronte à la police).
  */
 export const TABS = [
   { name: 'today', path: '/', label: 'Accueil', labelEm: 3.86, icon: 'home' },
@@ -97,7 +97,7 @@ export function hasRoomForIcon(cell: TabCell, row: readonly TabCell[], shape: Sc
 export const fitFlatRow = (shape: ScreenShape): boolean =>
   ONE_ROW.every((cell) => measureRoomBeside(cell, ONE_ROW, shape) >= 0);
 
-/** Largeur sous laquelle un nom serait coupé, les quatre onglets sur une rangée, icônes au-dessus. */
+/** Largeur sous laquelle un nom serait coupé, les cinq onglets sur une rangée, icônes au-dessus. */
 export const measureLeastTabs = (shape: ScreenShape): number =>
   Math.max(
     ...ONE_ROW.map(

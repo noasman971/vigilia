@@ -16,7 +16,7 @@ const press = async (name: string | RegExp) =>
 const readNovenas = () => JSON.parse(preferences.get(KEY) ?? '[]');
 const save = (...novenas: object[]) => preferences.set(KEY, JSON.stringify(novenas));
 
-it('une fête, « Commencer », les prières choisies, et la neuvaine vient en tête de la liste', async () => {
+it('une fête, « Commencer », les prières choisies, et la neuvaine vient en tête des dévotions', async () => {
   await openApp('/prieres');
   await press('Nouvelle neuvaine');
   await press(/^In Epiphania Domini, Mercredi 6 janvier/);
@@ -41,8 +41,11 @@ it('une fête, « Commencer », les prières choisies, et la neuvaine vient en t
   ]);
   await press('Retour');
   expect(screen).toHavePathname('/prieres');
-  const [first] = screen.getAllByRole('button');
-  expect(first).toHaveAccessibleName(/In Epiphania Domini.*Commence le lundi 28 décembre/);
+  // Le chapelet est la première dévotion de l'écran ; la neuvaine passe juste avant lui.
+  const buttons = screen.getAllByRole('button');
+  const novena = buttons[buttons.indexOf(screen.getByRole('button', { name: 'Chapelet' })) - 1];
+  expect(novena).toHaveAccessibleName(/In Epiphania Domini.*Commence le lundi 28 décembre/);
+  expect(screen.getAllByRole('header')[1]).toHaveAccessibleName('Dévotions');
 });
 
 it('fête à moins de neuf jours : la neuvaine s’ouvre à son jour du moment, et l’écran le dit', async () => {

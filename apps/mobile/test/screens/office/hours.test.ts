@@ -7,11 +7,19 @@ import {
   findNextHour,
   formatHourAddress,
   nameHour,
+  nameHourInLatin,
 } from '../../../src/screens/office/hours.ts';
 
 test('les huit heures ont leur nom français, dans l’ordre du jour', () => {
   expect(OFFICE_HOURS.map(nameHour)).toEqual([
     ...['Matines', 'Laudes', 'Prime', 'Tierce', 'Sexte', 'None', 'Vêpres', 'Complies'],
+  ]);
+});
+
+test('leur titre latin est celui du bréviaire, dans le même ordre', () => {
+  expect(OFFICE_HOURS.map(nameHourInLatin)).toEqual([
+    ...['Ad Matutinum', 'Ad Laudes', 'Ad Primam', 'Ad Tertiam', 'Ad Sextam', 'Ad Nonam', 'Ad Vesperas'],
+    'Ad Completorium',
   ]);
 });
 

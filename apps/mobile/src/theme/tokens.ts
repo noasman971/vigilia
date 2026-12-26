@@ -64,7 +64,7 @@ export type ThemeColors = {
   /** La même, pour un onglet au repos : au moins 4,5:1. */
   readonly onRimSoft: string;
   readonly ink: string;
-  /** Encre secondaire : au moins 4,5:1 sur chaque fond. */
+  /** Encre secondaire : au moins 4,5:1 sur la page et les blocs. Sur `selected`, écrire à l'encre pleine. */
   readonly inkSoft: string;
   /** Rubriques et signes. */
   readonly rubric: string;

@@ -35,12 +35,17 @@ const startsWith = (block: MassPageBlock, opening: RegExp): boolean =>
 const underTitle = (blocks: readonly MassPageBlock[]): number =>
   blocks.findIndex(({ isPartTitle }) => !isPartTitle);
 
-const ANNOUNCING_KINDS: ReadonlySet<string | undefined> = new Set(['rubric', 'nature']);
+/**
+ * Vrai si un bloc annonce la prière qui le suit : le mot « propre », ou une rubrique finie par deux points (« Tunc, detecto
+ * Calice, dicit: »). Une autre rubrique est de la prière d'avant : l'adoration de l'Hostie, après ses paroles.
+ */
+const isAnnouncement = (block: MassPageBlock | undefined): boolean =>
+  block?.kind === 'nature' || (block?.kind === 'rubric' && /:\s*$/.test(joinRuns(block.runs)));
 
-/** Devant une prière, et devant ce qui l'annonce : une rubrique, le mot « propre ». */
+/** Devant une prière, et devant ce qui l'annonce. */
 const beforePrayer = (opening: RegExp) => (blocks: readonly MassPageBlock[]) => {
   let place = blocks.findIndex((block) => startsWith(block, opening));
-  while (ANNOUNCING_KINDS.has(blocks[place - 1]?.kind)) place -= 1;
+  while (isAnnouncement(blocks[place - 1])) place -= 1;
   return place;
 };
 

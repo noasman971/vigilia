@@ -21,7 +21,7 @@ const keepPlace = (minutesAgo: number) =>
   });
 
 // En premier : l'app ne reprend qu'une fois par lancement, et ce fichier n'en fait qu'un.
-it('sans adresse de lancement (Expo Go), la reprise passe par Aujourd’hui sans le montrer', async () => {
+it('sans adresse de lancement (Expo Go), la reprise passe par l’accueil sans le montrer', async () => {
   keepPlace(10);
   await openApp('/');
   expect(screen).toHavePathname('/messe');
@@ -29,13 +29,13 @@ it('sans adresse de lancement (Expo Go), la reprise passe par Aujourd’hui sans
   expect(screen.getByRole('button', { name: /^Parties, Canon/ })).toBeOnTheScreen();
   await act(() => testRouter.back());
   expect(screen).toHavePathname('/');
-  expect(screen.getByRole('tab', { name: 'Aujourd’hui' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
   expect(screen.getByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toBeOnTheScreen();
 });
 
 it('montre la page entière, sa tête et une source par partie', async () => {
   await openApp('/messe');
-  expect(screen.getByLabelText('Violet, deuxième classe')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Violet, deuxième classe. Sans Gloria ni Credo.')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'Source : Introït' })).toBeOnTheScreen();
   // La dernière partie : le second temps du montage est donc passé.
   expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeOnTheScreen();
@@ -132,7 +132,7 @@ describe('au lancement', () => {
     expect(redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
   });
 
-  it('après trois heures, l’app s’ouvre sur Aujourd’hui', () => {
+  it('après trois heures, l’app s’ouvre sur l’accueil', () => {
     expect(launch(181)({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
   });
 
@@ -154,7 +154,8 @@ it('une messe qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
   });
   await openApp('/messe');
   expect(screen.getByText('Nous n’avons pas pu préparer cette messe.')).toBeOnTheScreen();
-  expect(screen.getByLabelText('Violet, deuxième classe')).toBeOnTheScreen();
+  // Sans la messe, la tête ne dit rien du Gloria ni du Credo.
+  expect(screen.getByLabelText('Violet, deuxième classe.')).toBeOnTheScreen();
 
   await press('Voir le détail');
   expect(screen.getByText(/RangeError/)).toBeOnTheScreen();

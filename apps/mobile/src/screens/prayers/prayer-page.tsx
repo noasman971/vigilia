@@ -17,6 +17,7 @@ export function PrayerPage({ prayerId }: { readonly prayerId: string }) {
     <PrayerFrame
       title={prayer.title}
       picture={findPrayerPicture(prayer)}
+      prayers={[prayer]}
       favourite={{ kind: 'prayer', id: prayer.id }}
     >
       <PrayerBody prayers={[prayer]} hasTitles={false} />
@@ -41,7 +42,7 @@ function MomentPage({ moment }: { readonly moment: PrayerMoment }) {
     />
   );
   return (
-    <PrayerFrame title={moment.title} picture={moment} choice={choice}>
+    <PrayerFrame title={moment.title} picture={moment} prayers={moment.prayers} choice={choice}>
       <PrayerBody prayers={moment.prayers} hasTitles />
     </PrayerFrame>
   );

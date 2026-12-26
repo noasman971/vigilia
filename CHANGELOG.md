@@ -110,13 +110,33 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
+### Maquette D, quatre Bibles, chapelet entier (26 décembre 2026)
+
+Décisions : ADR 0014 (maquette), 0011 et 0012 (mises à jour). Essayé par le propriétaire sur son téléphone Android (Expo Go).
+
+- **Cinq onglets** : Accueil, Bible, Découvrir, Messe, Moi. L'office et les prières s'ouvrent depuis Accueil et Découvrir.
+  Titres et boutons en Noto Sans, textes en EB Garamond ; Cormorant est retirée. 71 gravures anciennes, du domaine public ou
+  CC0, aucune faite par IA.
+- **Bible entière** : quatre versions au choix (Fillion, Vulgate, Tours, néo-Crampon), une seule ou deux l'une sous l'autre.
+  Livres, chapitres, référence tapée, recherche de mots, surlignages, signets et notes gardés sur le téléphone, partage.
+- **Chapelet entier** : forme simplifiée ou complète, en latin, en français ou les deux, avec une page de méditation avant
+  chaque dizaine. Mystères lumineux et chapelet de la Miséricorde, au choix : l'app ne les propose pas d'elle-même.
+- **Bibliothèque** : ces textes sont dans une base à part, schéma version 1 (`library-schema.ts`), construite par
+  `npm run contenu:bibliotheque`. Aucun n'est dans le dépôt. Elle s'installe après la messe, qui ne l'attend pas.
+- **Droits** : la version publique n'a que la néo-Crampon (CC BY-SA 4.0). Fillion, Tours, la Vulgate et les méditations restent
+  dans la version privée tant que leurs droits ne sont pas établis. Cinq fiches de plus. `verifier-droits` contrôle la
+  bibliothèque publique.
+- `npm run contenu:app` copie aussi la bibliothèque ; `-- --prive` prend la version privée, `-- --publique` remet la publique. Un
+  lancement ordinaire refuse d'effacer la version privée ; `npm run start:prive -w @vigilia/mobile` la garde.
+- **À régler avant toute publication** : `docs/publication.md`, « Droits ». La sauvegarde ne porte pas encore les notes de la Bible.
+
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 
 Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 - **Prières** : quarante-deux prières en latin, par groupe, chacune avec sa source. Une prière que nos textes n'ont pas n'est pas dans la liste.
 - **Chapelet** : on touche la page pour avancer, on glisse pour reculer. Le téléphone vibre à chaque grain, autrement pour le *Pater* et le *Glória
-  Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères attendent un livre.
+  Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères sont venus avec la maquette D, plus haut.
 - **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe, l'office ou le chapelet. Passé ce temps, la place s'efface.
 - **Angélus et *Regina cæli*** : celui du jour, l'autre à une touche. Le texte de l'Angélus manque encore : l'app le dit.
 - **Neuvaines** : une fête, un premier jour, des prières au choix. L'app dit quel jour on est, et ne dit jamais qu'un jour manque.

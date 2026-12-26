@@ -1,4 +1,3 @@
-import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import { ReadingRow } from '../navigation/reading-row';
 import { findNeighbourStep, findReadPlace } from '../reading/reading-marks';
 import type { ReadingTab } from '../reading/reading-row-presence';
@@ -19,8 +18,6 @@ type ReadingControlsProps = {
   readonly tab: ReadingTab;
   /** Titre de la feuille des parties : « Parties de la messe ». */
   readonly title: string;
-  /** Couleur du jour. Sans effet ici : la pastille de la partie en cours est rouge tous les jours. */
-  readonly color?: LiturgicalColor;
   readonly parts: readonly ReadingPart[];
   /** Repères de la page entière. */
   readonly marks: readonly ReadingMark[];

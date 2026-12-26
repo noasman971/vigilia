@@ -49,7 +49,7 @@ it('la place se garde, et se reprend passé minuit au même jour, à la même li
 });
 
 describe('une heure lue jusqu’au bout ne se reprend pas', () => {
-  it('Complies dites à 23 h 50 : à 0 h 20, l’onglet et Aujourd’hui ouvrent Matines du jour nouveau', async () => {
+  it('Complies dites à 23 h 50 : à 0 h 20, l’office et l’accueil ouvrent Matines du jour nouveau', async () => {
     await readPsalms();
     expect(readPlace()).not.toBeNull();
     await readToEnd();
@@ -59,7 +59,7 @@ describe('une heure lue jusqu’au bout ne se reprend pas', () => {
     await openApp('/office');
     expect(screen.getByRole('header', { name: 'Matines' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: /^Jeudi 24 décembre 2026/ })).toBeOnTheScreen();
-    await userEvent.setup().press(screen.getByRole('tab', { name: 'Aujourd’hui' }));
+    await userEvent.setup().press(screen.getByRole('tab', { name: 'Accueil' }));
     expect(screen.getByRole('button', { name: 'Matines, maintenant' })).toBeOnTheScreen();
   });
 

@@ -28,6 +28,7 @@ export function AngelusPage() {
   const [asked, setAsked] = useState<AngelusChoice | null>(null);
   const choice = asked ?? chooseAngelus(date);
   const prayer = findAngelusPrayer(choice);
+  const prayers = prayer === null ? [] : [prayer];
   const segments = (
     <View style={styles.choice}>
       <Segments<AngelusChoice> label="Prière" value={choice} choices={CHOICES} onChange={setAsked} />
@@ -38,10 +39,11 @@ export function AngelusPage() {
     <PrayerFrame
       title={TITLES[choice]}
       picture={{ gravure: 'cloche', section: 'gold' }}
+      prayers={prayers}
       favourite={{ kind: 'angelus', id: 'angelus' }}
       choice={segments}
     >
-      {prayer !== null && <PrayerBody prayers={[prayer]} hasTitles={false} />}
+      {prayer !== null && <PrayerBody prayers={prayers} hasTitles={false} />}
     </PrayerFrame>
   );
 }

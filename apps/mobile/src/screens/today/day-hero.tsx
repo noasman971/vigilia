@@ -21,8 +21,10 @@ import { Fade } from '../../ui/fade';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PillButton, RoundButton } from '../../ui/pills';
 import { resolveTitleSize } from '../../ui/title-size';
+import { MISSING_TITLE_TEXT } from '../calendar/day-words';
 import { toggleChurchTheme } from './church-theme';
 import { isEvening, selectFirstPrayer } from './day-moment';
+import { HERO_PADDING, resolveHeroColumn } from './hero-sizes';
 import { useHourLink } from './hour-link';
 import type { TodayContent } from './today-content';
 
@@ -129,13 +131,17 @@ function DayPill({ today: { day }, ground }: OnGroundProps) {
   );
 }
 
+/** Titre latin du jour ; un titre absent s'affiche absent. */
 function DayTitle({ title, color }: { readonly title: string; readonly color: string }) {
   const { shape } = useAppTheme();
   const { scale: density } = useWindowDimensions();
-  const size = resolveTitleSize('day', shape, { title, density, columnWidth: shape.width - 2 * SPACE[5] });
+  const isMissing = title === '';
+  const shown = isMissing ? MISSING_TITLE_TEXT : title;
+  const columnWidth = resolveHeroColumn(shape);
+  const size = resolveTitleSize('day', shape, { title: shown, density, columnWidth });
   return (
-    <AppText type="day" heading language="la" style={[size, { color }]}>
-      {title}
+    <AppText type="day" heading language={isMissing ? 'fr' : 'la'} style={[size, { color }]}>
+      {shown}
     </AppText>
   );
 }
@@ -177,7 +183,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACE[4],
     borderRadius: RADIUS.round,
   },
-  words: { gap: SPACE[3], paddingHorizontal: SPACE[5], paddingBottom: SPACE[6] },
+  words: { gap: SPACE[3], paddingHorizontal: HERO_PADDING, paddingBottom: SPACE[6] },
   risen: { marginTop: -TITLE_RISE },
   pill: {
     flexDirection: 'row',

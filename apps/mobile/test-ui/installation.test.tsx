@@ -25,7 +25,7 @@ it('montre la vraie progression, puis ouvre l’app dès que les textes sont là
   });
 
   await act(() => finishDelivery());
-  expect(screen.getByRole('tab', { name: 'Aujourd’hui' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
 });
 
 it('dit la place qui manque ; « Réessayer » ouvre l’app une fois la place faite', async () => {
@@ -37,7 +37,7 @@ it('dit la place qui manque ; « Réessayer » ouvre l’app une fois la place f
 
   phone.freeBytes = 100 * MEGABYTE;
   await user.press(screen.getByRole('button', { name: 'Réessayer' }));
-  expect(screen.getByRole('tab', { name: 'Aujourd’hui' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
 });
 
 it('garde la version précédente et le dit ; « Réessayer » installe la nouvelle', async () => {
@@ -48,7 +48,7 @@ it('garde la version précédente et le dit ; « Réessayer » installe la nouve
   await openApp();
   const notice = () =>
     screen.queryByRole('header', { name: 'Les nouveaux textes n’ont pas pu être installés.' });
-  expect(screen.getByRole('tab', { name: 'Aujourd’hui' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
   expect(notice()).toBeOnTheScreen();
 
   phone.delivered = DELIVERED;

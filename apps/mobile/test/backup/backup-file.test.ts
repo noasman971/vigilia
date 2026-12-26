@@ -11,16 +11,23 @@ import {
 } from '../../src/backup/backup-file.ts';
 import type { Novena } from '../../src/devotions/novena.ts';
 import { readNovenas } from '../../src/devotions/stored-novenas.ts';
+import { EMPTY_PERSONAL, MAX_INTENTION } from '../../src/personal/personal.ts';
 import { DEFAULT_SETTINGS, MAX_NAME_LENGTH, parseSettings } from '../../src/preferences/settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
+import { EMPTY_NOTES, MAX_MARKS, MAX_NOTE } from '../../src/screens/bible/bible-notes.ts';
 import { CONTENT } from './backup-content.ts';
 
 const EMPTY: BackupContent<Novena> = {
   settings: DEFAULT_SETTINGS,
   reminders: DEFAULT_REMINDER_SETTINGS,
   novenas: [],
+  personal: EMPTY_PERSONAL,
+  bibleNotes: EMPTY_NOTES,
 };
-const NOTHING_LEFT_ASIDE = { reminders: 0, novenas: 0, names: 0 };
+const NOTHING_LEFT_ASIDE = {
+  ...{ reminders: 0, novenas: 0, names: 0 },
+  ...{ favourites: 0, intentions: 0, prayedDays: 0, marks: 0 },
+};
 const TEXT = formatBackup(CONTENT, '2026-12-25');
 
 const read = (text: string) => readBackup(text, readNovenas);
@@ -44,7 +51,13 @@ describe('formatBackup', () => {
       version: 1,
       createdOn: '2026-12-25',
       excluded: ['confession'],
-      data: { settings: CONTENT.settings, reminders: CONTENT.reminders, novenas: CONTENT.novenas },
+      data: {
+        settings: CONTENT.settings,
+        reminders: CONTENT.reminders,
+        novenas: CONTENT.novenas,
+        personal: CONTENT.personal,
+        bibleNotes: CONTENT.bibleNotes,
+      },
     });
     expect(nameBackupFile('2026-12-25')).toBe('vigilia-sauvegarde-2026-12-25.json');
   });
@@ -109,6 +122,25 @@ describe('readBackup : fichiers refusés', () => {
     }
   });
 
+  test('« Moi » ou la Bible abîmés, ou sans leurs listes : les accepter viderait ceux du téléphone', () => {
+    const lists = [
+      ['personal', 'favourites'],
+      ['personal', 'intentions'],
+      ['personal', 'prayedDays'],
+      ['bibleNotes', 'marks'],
+    ] as const;
+    for (const [part, list] of lists) {
+      for (const value of [null, 'x', 3, []]) {
+        expect(changeData({ [part]: value }), part).toEqual(refused('not-a-backup'));
+      }
+      for (const value of [undefined, null, 'x', {}]) {
+        expect(changeData({ [part]: { ...CONTENT[part], [list]: value } }), list).toEqual(
+          refused('not-a-backup'),
+        );
+      }
+    }
+  });
+
   test('version future, même si ses données ont une forme inconnue', () => {
     expect(change({ version: BACKUP_VERSION + 1 })).toEqual(refused('newer-version'));
     expect(change({ version: 99, data: 'chiffré' })).toEqual(refused('newer-version'));
@@ -123,19 +155,45 @@ describe('readBackup : fichiers refusés', () => {
     expect(read(TEXT.padEnd(MAX_BACKUP_BYTES + 1))).toEqual(refused('too-large'));
   });
 
-  test('la plus grosse sauvegarde possible reste loin de la borne', () => {
+  test('la plus grosse sauvegarde possible se relit : elle tient sous la borne', () => {
     const reminders = Array.from({ length: 24 }, (_, index) => ({
       id: `${index}`.padStart(64, 'r'),
       target: { kind: 'prayer', prayer: 'p'.repeat(64) } as const,
       time: { hour: 23, minute: 59 },
       isOn: false,
     }));
-    const text = formatBackup({ ...CONTENT, reminders: { ...CONTENT.reminders, reminders } }, '2026-12-25');
-    expect(new TextEncoder().encode(text).length).toBeLessThan(MAX_BACKUP_BYTES / 50);
+    const place = { bible: 'b'.repeat(20), book: 'l'.repeat(20), chapter: 150 };
+    const marks = Array.from({ length: MAX_MARKS }, (_, index) => ({
+      ...{ ...place, id: `${index}`.padStart(64, 'm'), kind: 'note' as const, at: Number.MAX_SAFE_INTEGER },
+      ...{ verses: [100, 101, 102], text: 'é'.repeat(MAX_NOTE) },
+    }));
+    const intentions = Array.from({ length: 200 }, (_, index) => ({
+      ...{ id: `${index}`.padStart(64, 'i'), text: 'é'.repeat(MAX_INTENTION), isGranted: false },
+    }));
+    const content: BackupContent<Novena> = {
+      ...CONTENT,
+      reminders: { ...CONTENT.reminders, reminders },
+      personal: { ...EMPTY_PERSONAL, intentions },
+      bibleNotes: { ...EMPTY_NOTES, marks },
+    };
+    const text = formatBackup(content, '2026-12-25');
+    const byteCount = new TextEncoder().encode(text).length;
+    // Plus que la borne d'avant les notes de la Bible (1 Mo) : l'app aurait refusé son propre fichier.
+    expect(byteCount).toBeGreaterThan(10_000_000);
+    expect(isBackupTooLarge(byteCount)).toBe(false);
+    expect(read(text)).toMatchObject({ kind: 'ready', content, leftAside: NOTHING_LEFT_ASIDE });
   });
 });
 
 describe('readBackup : fichiers acceptés avec des restes', () => {
+  test('un fichier d’avant « Moi » et la Bible se lit, et dit qu’il ne les a pas', () => {
+    const { settings, reminders, novenas } = JSON.parse(TEXT).data;
+    expect(change({ data: { settings, reminders, novenas } })).toEqual({
+      ...{ kind: 'ready', createdOn: '2026-12-25', leftAside: NOTHING_LEFT_ASIDE },
+      content: { ...CONTENT, personal: null, bibleNotes: null },
+    });
+  });
+
   test('une marque d’ordre des octets en tête ne gêne pas', () => {
     expect(read(`${String.fromCharCode(0xfeff)}${TEXT}`)).toEqual(read(TEXT));
   });
@@ -170,6 +228,24 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
     expect(reading).toMatchObject({
       content: { reminders: { reminders: others }, novenas: CONTENT.novenas },
       leftAside: { reminders: 2, novenas: 1, names: 0 },
+    });
+  });
+
+  test('favoris, intentions, jours et marques illisibles : laissés de côté et comptés', () => {
+    const { personal, bibleNotes } = CONTENT;
+    const reading = changeData({
+      personal: {
+        ...personal,
+        portrait: 'image-inconnue',
+        favourites: [...personal!.favourites, { kind: 'autre', id: 'x' }],
+        intentions: [{ id: 'intention-3', text: '' }, ...personal!.intentions, 3],
+        prayedDays: [...personal!.prayedDays, 'hier'],
+      },
+      bibleNotes: { ...bibleNotes, marks: [{ ...bibleNotes!.marks[0], verses: [] }, ...bibleNotes!.marks] },
+    });
+    expect(reading).toMatchObject({
+      content: { personal: { ...personal, portrait: EMPTY_PERSONAL.portrait }, bibleNotes },
+      leftAside: { ...NOTHING_LEFT_ASIDE, favourites: 1, intentions: 2, prayedDays: 1, marks: 1 },
     });
   });
 
@@ -227,7 +303,15 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
   });
 
   test('des parties vides donnent les valeurs de départ', () => {
-    expect(changeData({ settings: {}, reminders: { reminders: [] }, novenas: [] })).toMatchObject({
+    const personal = { favourites: [], intentions: [], prayedDays: [] };
+    const empty = {
+      settings: {},
+      reminders: { reminders: [] },
+      novenas: [],
+      personal,
+      bibleNotes: { marks: [] },
+    };
+    expect(changeData(empty)).toMatchObject({
       content: { ...EMPTY, settings: parseSettings({}) },
       leftAside: NOTHING_LEFT_ASIDE,
     });

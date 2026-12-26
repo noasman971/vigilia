@@ -21,6 +21,11 @@ const COVER_HEIGHT = { tall: 250, short: 168, bare: 104 } as const;
 const FADE = { from: 0.74, to: 0.96 } as const;
 /** Place libre à gauche du clerc de la gravure : la date y tient sur deux lignes. */
 const WORDS_WIDTH = 124;
+/**
+ * La case épouse la date, soulignée par son bord : Android 15 peut en rejeter le dernier mot hors de la case (`AppText` dit
+ * pourquoi). Cette espace de la fin élargit la case ; elle ne compte pas dans la ligne.
+ */
+const INK_ROOM = ' ';
 
 type HourCoverProps = {
   readonly date: string;
@@ -71,7 +76,7 @@ function CoverWords({ date, ink }: { readonly date: string; readonly ink: string
       >
         <View style={[styles.underline, { borderColor: ink }]}>
           <AppText type="ui" family={FONT.text} numerals="oldstyle" style={{ color: ink }}>
-            {written.replace(' ', '\n')}
+            {`${written.replace(' ', '\n')}${INK_ROOM}`}
           </AppText>
         </View>
       </Touchable>

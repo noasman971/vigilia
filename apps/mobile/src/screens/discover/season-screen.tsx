@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { findFeastGravure } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
 import { nameCelebrationOf } from '../../liturgy/celebration-name';
+import type { GreatFeast } from '../../liturgy/great-feasts';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS } from '../../theme/tokens';
@@ -10,7 +11,7 @@ import { useDayGround } from '../../theme/use-ground';
 import { ColorDot } from '../../ui/color-dot';
 import { CoverHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowDate, RowGroup } from '../../ui/rows';
-import { describeFeastDelay, type ComingFeast } from './coming-feasts';
+import { describeFeastDelay } from './coming-feasts';
 import { describeSeason } from './season-page';
 import { useComingFeasts } from './use-coming-feasts';
 
@@ -52,7 +53,7 @@ export function SeasonScreen() {
   );
 }
 
-function FeastRow({ feast, today }: { readonly feast: ComingFeast; readonly today: string }) {
+function FeastRow({ feast, today }: { readonly feast: GreatFeast; readonly today: string }) {
   const router = useRouter();
   const { name } = useAppTheme();
   const { date, title, color } = feast;

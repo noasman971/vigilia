@@ -15,13 +15,20 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**Phase 3, l'app : codée, pas encore mergée. Phase 4, premier vrai usage : commencée.** Terminées : phase 0, fondations (tag `phase-0`) ; phase 1, contenu latin et droits
-(tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande (tag `phase-2`, 23 décembre 2026).
+**L'app se lit et se prie en latin ; elle n'est pas publiée** (26 décembre 2026). Terminées : phase 0, fondations (tag
+`phase-0`) ; phase 1, contenu latin et droits (tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande
+(tag `phase-2`) ; phase 3, l'app (tag `phase-3`). En cours : phases 4, 5 et 6.
 
-- **L'app** (Android, dans Expo Go ; iOS pas testé) : Aujourd'hui, la messe en latin, le calendrier, la recherche et
-  les réglages. Hors ligne : les textes sont livrés avec elle. Les prières, le chapelet, les neuvaines et une sauvegarde y entrent
-  (phase 6, en cours), et les huit heures de l'office, en latin (phase 5, en cours). Pas encore : les rappels (phase 6), les traductions françaises (phase 7). Voir [apps/mobile](apps/mobile/README.md) et
-  l'[ADR 0009](docs/decisions/0009-architecture-de-l-app.md).
+- **L'app** (Android, dans Expo Go ; iOS pas testé) : la messe et les huit heures de l'office en latin, le calendrier, la
+  recherche, les prières, le chapelet, les neuvaines, la Bible, les réglages et une sauvegarde. Hors ligne : les textes sont
+  livrés avec elle. Cinq onglets : Accueil, Bible, Découvrir, Messe, Moi. Pas encore : les rappels (phase 6), le français
+  de la messe et de l'office (phase 7), le carnet (phase 8). Voir [apps/mobile](apps/mobile/README.md) et
+  l'[ADR 0014](docs/decisions/0014-design-de-la-maquette-d.md).
+- **La Bible et le chapelet entier** viennent d'une seconde base, la bibliothèque, dont aucun texte n'est dans ce dépôt. L'app
+  construite d'ici montre donc le psautier latin et le chapelet en latin. Une seule Bible pourrait être livrée aujourd'hui, la
+  néo-Crampon Libre (CC BY-SA 4.0) ; trois autres et les méditations du chapelet attendent leurs droits. Voir
+  l'[ADR 0011](docs/decisions/0011-choix-de-la-bible-francaise.md) et
+  l'[ADR 0012](docs/decisions/0012-devotions-et-rappels.md).
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 667 textes, 336 fêtes fixes
   de 1960 (279 jours, plus une fête sans date fixe), et les 25 remplacements du temporal de 1960.
   Schéma version 2 (ADR 0008), chaque texte avec sa source.
@@ -63,8 +70,9 @@ Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
 
 Le latin vient de [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT).
 L'origine de certaines numérisations reste à clarifier : l'app n'est pas publiée d'ici là.
-Les traductions françaises de ce dépôt ont des ayants droit distincts : elles ne sont **ni publiées ni
-versionnées ici**. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md).
+Les traductions françaises de Divinum Officium ont des ayants droit distincts : elles ne sont **ni publiées ni
+versionnées ici**. Aucun texte de Bible n'est dans ce dépôt non plus : seules leurs fiches de droits y sont. Voir
+[docs/sources-et-droits.md](docs/sources-et-droits.md).
 
 ## Prérequis (Windows)
 
@@ -99,7 +107,8 @@ Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone
 | `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
 | `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
-| `npm run contenu:app` | Copie la base publique dans l'app ; `start` et `android` de l'app le font déjà |
+| `npm run contenu:bibliotheque` | Construit la bibliothèque (Bibles, textes du chapelet) ; vide sans leurs fichiers, qui ne sont pas dans le dépôt |
+| `npm run contenu:app` | Copie la base et la bibliothèque publiques dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |
@@ -120,8 +129,8 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | Dossier | Contenu |
 |---|---|
 | `packages/liturgy-engine` | Moteur liturgique, TypeScript pur |
-| `packages/content-schema` | Statuts de droits, fiches de sources, schéma SQLite |
-| `packages/content-builder` | Construction de la base, tri du contenu et contrôle des droits |
+| `packages/content-schema` | Statuts de droits, fiches de sources, schémas SQLite de la base et de la bibliothèque |
+| `packages/content-builder` | Construction de la base et de la bibliothèque, tri du contenu et contrôle des droits |
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
 | `packages/text-markup` | Mise en forme : d'un texte de la base aux blocs à afficher |
 | `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`, `hour`) ; tests du moteur avec la base |

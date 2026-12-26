@@ -6,24 +6,32 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 
 | Écran | Ce qu'on y trouve |
 |---|---|
-| Aujourd'hui | La fête, la classe, la couleur et les mémoires du jour ; la messe du jour et l'heure de l'office du moment ; demain. Un dimanche ou une fête, les premiers mots de l'introït |
-| Messe | La messe entière, au fil, en latin : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
-| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'onglet s'ouvre à l'heure du moment ; une touche, au bout, mène à la suivante. La reprise à la même ligne, même passé minuit |
-| Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre en touchant la date |
+| Accueil (onglet) | La gravure du moment à la couleur du jour, la fête, la classe ; la prière du moment et la messe à une touche ; le calendrier de la semaine ou du mois ; l'évangile, les prières du matin ou du soir, le lendemain |
+| Bible (onglet) | Les Bibles que l'app contient, une ou deux à la fois : chapitres, recherche, surlignage, notes, signets. Sans elles, le psautier latin de l'office |
+| Découvrir (onglet) | La recherche, le temps liturgique et ses trois fêtes à venir, les prières, les chapelets, les heures, les grandes fêtes de l'année |
+| Messe (onglet) | La messe entière, au fil, en latin, avec ses gravures : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
+| Moi (onglet) | Un prénom et une image, les favoris, les intentions, les versets gardés, « Votre cierge ». Tout reste sur le téléphone |
+| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment ; une touche, au bout, mène à la suivante. La reprise à la même ligne, même passé minuit |
+| Évangile du jour | Le texte latin seul, et la messe à une touche |
+| Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre par « Voir le mois », sur l'accueil, et par la date de la messe ou de l'office |
 | Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
-| Chapelet | Cinq dizaines, grain par grain : toucher la page avance, glisser recule. La prière en latin, montrée ou masquée ; la place reprise pendant trois heures. Rien ne compte les chapelets |
+| Chapelet | Une page par mystère, puis grain par grain : toucher la page avance, glisser recule. En latin ; avec les textes français de la bibliothèque, aussi en français, avec les méditations et le chapelet de la Miséricorde. La place reprise pendant trois heures |
 | Angélus et *Regina cæli* | Celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : l'écran le dit |
 | Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
-| Réglages | Lecture, lumière, main, vibration du chapelet, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer |
+| Réglages | Lecture, lumière, dessins, main, vibration du chapelet, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer |
+
+Le design : [design-system.md](../../docs/design-system.md) et [ADR 0014](../../docs/decisions/0014-design-de-la-maquette-d.md). Les
+chemins : [parcours-utilisateur.md](../../docs/parcours-utilisateur.md).
 
 ## Ce qu'elle ne fait pas encore
 
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
-| Noms des mystères et leurs jours, début et fin du chapelet | 6 | Le chapelet dit que les noms et les jours attendent une source relue |
 | Rappels | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas |
-| Traductions françaises | 7 | La base publique n'a que le latin ; l'app aussi |
+| Texte de l'Angélus | 6 | « Le texte de l'Angélus n'est pas dans l'app. Prenez votre livre. » |
+| Français de la messe et des heures | 7 | Rien : la langue ne se choisit que si la base a du français |
+| Gestes, notes, examen de conscience, vies de saints, églises | 7 à 10 | Rien : [ADR 0014](../../docs/decisions/0014-design-de-la-maquette-d.md), « Ce qui n'entre pas dans l'app » |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
 
@@ -50,7 +58,8 @@ Guide pas à pas pour un vrai téléphone, avec le mode avion et la liste d'essa
 
 Avant ces commandes, couper les statistiques d'usage de l'outil d'Expo : `$env:EXPO_NO_TELEMETRY = "1"`.
 
-Au premier lancement, l'app copie ses textes dans le téléphone et les contrôle. Il faut environ 30 Mo libres.
+Au premier lancement, l'app copie ses textes dans le téléphone et les contrôle. Il faut environ 30 Mo libres. Si elle est livrée
+avec la bibliothèque (Bibles et textes du chapelet), elle la copie ensuite : 35 Mo de plus.
 
 ### « Base absente »
 
@@ -63,6 +72,16 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 - La base publique a changé : relancer `npm run contenu:app`. L'app voit une autre empreinte et installe les
   nouveaux textes.
 
+### Essai privé, avec toutes les Bibles et les méditations
+
+Pour son propre téléphone seulement, jamais pour une app diffusée. Les textes sont dans `content/private/`, hors de Git.
+
+1. `npm run contenu:bibliotheque -- --prive`, une fois, puis après chaque changement de ces textes.
+2. `npm run start:prive -w @vigilia/mobile`.
+
+Ensuite, `start`, `android`, `ios` et `contenu:app` s'arrêtent avec un message plutôt que d'effacer ces textes de l'app.
+`npm run contenu:app -- --publique` remet la version publique.
+
 ## Commandes
 
 À lancer depuis la racine du dépôt.
@@ -70,6 +89,7 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 | Commande | Rôle | Base publique ? |
 |---|---|---|
 | `npm run start -w @vigilia/mobile` | Lance Metro et affiche un QR code | oui |
+| `npm run start:prive -w @vigilia/mobile` | Même chose, avec la bibliothèque privée | oui |
 | `npm run android -w @vigilia/mobile` | Lance Metro et ouvre l'app sur l'appareil Android ou l'émulateur | oui |
 | `npm run ios -w @vigilia/mobile` | Même chose sur iOS : demande un Mac | oui |
 | `npm run contenu:app` | Copie la base publique dans les actifs de l'app | oui |
@@ -86,10 +106,13 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 
 | Dossier | Rôle |
 |---|---|
-| `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à Aujourd'hui |
-| `screens/` | Un dossier par écran : `today`, `mass`, `calendar`, `search`, `settings`, `office`, `prayers`, `rosary` (grains, gestes et mesures dans des `.ts` purs), `installation` |
-| `sheets/` | Feuilles du bas communes à plusieurs écrans : source d'un texte, réglages de lecture (« Aa »), signaler une erreur |
+| `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à l'accueil |
+| `screens/` | Un dossier par écran : `today` (l'accueil), `bible`, `discover` (Découvrir et le temps liturgique), `mass`, `me` (Moi et le profil), `office`, `gospel`, `feasts`, `calendar`, `search`, `settings`, `prayers`, `rosary` (grains, gestes et mesures dans des `.ts` purs), `installation` |
+| `sheets/` | Feuilles du bas communes à plusieurs écrans : liste des parties, source d'un texte, réglages de lecture (« Aa »), signaler une erreur. `reading-controls.tsx` : la barre de lecture et sa liste |
+| `gravures/` | Quelle gravure pour un jour, une heure, un évangile ; la dessiner à l'encre voulue. `gravure-names.ts` et `gravure-files.ts` sont écrits par un script |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
+| `library/` | La bibliothèque, seconde base : Bibles et textes français du chapelet ([architecture.md](../../docs/architecture.md), « La bibliothèque ») |
+| `personal/` | Prénom, image, favoris, intentions, jours de prière : gardés avec les réglages, et dans la sauvegarde |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
@@ -99,12 +122,12 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers, le dossier choisi et la feuille de partage |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
-| `light/` | La lampe, sa lueur et le fil |
-| `navigation/` | Barre des onglets, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`), lien touché pendant le démarrage (`early-address.ts`) |
-| `theme/` | Couleurs, mesures, polices, durées ; thème de la fenêtre et démarrage |
+| `light/` | Le fil et ses pastilles ; la lampe et sa lueur, si « Éclairer la partie en cours » est allumé |
+| `navigation/` | Les cinq onglets et leur barre, « Retour », barre de lecture, messe, office ou chapelet à reprendre au lancement (`launch-resume.ts`, `latest-place.ts`), lien touché pendant le démarrage (`early-address.ts`) |
+| `theme/` | Couleurs, mesures, polices, durées ; encres et bandeaux du jour (`day-palette.ts`) ; thème de la fenêtre et démarrage |
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
-| `ui/` | Pièces communes : texte, bouton, feuille, icône, mots liturgiques |
+| `ui/` | Pièces communes : charpente d'un écran (`page.tsx`), texte, boutons, cartes à gravure, lignes, feuille, icône, mots liturgiques |
 
 Trois règles :
 
@@ -115,8 +138,9 @@ Trois règles :
   ([design-system.md](../../docs/design-system.md)).
 - **Le journal ne dit pas la prière** : un `console.warn` ne nomme ni le jour, ni la messe, ni une prière.
 
-Une prière hors de la messe : `screens/prayers/prayer-list.ts` donne la liste, `prayer-frame.tsx` la page (colonne de la
-messe, « Retour », « Source », « Aa »), `prayer-body.tsx` le texte lu dans la base. Une clé inconnue ramène à la liste.
+Une prière hors de la messe : `screens/prayers/prayer-list.ts` donne la liste, `prayer-frame.tsx` la page (« Retour », « Aa » et le
+cœur en haut, la colonne de la messe, « Source » après le texte), `prayer-body.tsx` le texte lu dans la base. Une clé inconnue
+ramène à la liste.
 
 La page de la messe a trois particularités :
 
@@ -133,14 +157,15 @@ Six règles de mise en page, chacune née d'un défaut vu à l'écran (25 décem
 
 - **La largeur utile vient de `layout/use-safe-window.ts`**, qui part de la taille mesurée de l'app (`useSafeAreaFrame`). Dans
   Expo Go sous Android, `useWindowDimensions` a déjà ôté l'encoche et les barres ; ailleurs, non : l'encoche s'y ôtait deux
-  fois. Un dessin qui suit un cadre prend sa place par `onLayout` (tour du chapelet).
+  fois. Un dessin qui suit un cadre prend sa place par `onLayout`.
 - **Un arrêt de la page ne vient pas toujours du lecteur** (`reading/page-rest.ts`). Téléphone tourné, la page est recoupée et
   bouge toute seule. La ligne tenue ne se relève que si le lecteur a bougé ; sinon elle se remet à sa place. Le défilement se
   mesure (`ContentRuler.scrollY`) : Android perd parfois le dernier événement. Un geste au bout de la page ne la fait pas
   défiler : son début demande déjà un arrêt.
 - **Un texte de plusieurs mots n'a pas de case à sa mesure.** React Native mesure la chasse des lettres, Android 15 coupe
   d'après leur encre, et une fraction de point suffit. Dans une rangée : `flexGrow: 1`. Si le cadre doit épouser le texte
-  (date soulignée) : une espace à la fin (`ui/date-button.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
+  (nom d'un livre, date soulignée) : une espace insécable à la fin (`screens/bible/bible-header.tsx`,
+  `screens/office/hour-cover.tsx`). React Native 0.88 le corrige ; Expo Go 58.0.6, non.
   Un paragraphe qui remplit sa ligne au point près peut donc chevaucher le suivant dans Expo Go : trop rare pour un
   contournement (dette connue de `CLAUDE.md`).
 - **La hauteur d'une feuille est en dp, jamais en « % »** (`ui/bottom-sheet.tsx`). Android ouvre la fenêtre sans la place des
@@ -160,9 +185,9 @@ dans `screens/office/` :
 - `hours.ts` : noms des heures, et la table de l'heure du moment. `test-content/screens/office/` échoue si une heure rend une
   part non assemblée.
 - `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, l'heure que nomme
-  Aujourd'hui, et le passage de minuit. Une demande servie quitte l'adresse : sans cela, la même, faite deux fois, ne
+  l'accueil, et le passage de minuit. Une demande servie quitte l'adresse : sans cela, la même, faite deux fois, ne
   mènerait nulle part.
-- `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme dans Aujourd'hui (`readOfficeTitle`) : le moteur
+- `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme sur l'accueil (`readOfficeTitle`) : le moteur
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
   23 décembre) prend le titre du fichier de cet office. « Premières » et « Secondes Vêpres » se lisent dans l'office que rend le
   moteur pour ce soir et pour la veille, mémoires comprises (`AppEngine.hourOffice`, sans texte).
@@ -172,6 +197,8 @@ dans `screens/office/` :
   que la base met en tête du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux blocs à montrer. Aucun caractère du moteur ne se perd.
 - `hour-part-names.ts` : noms français des parties et des leçons, à valider par le propriétaire.
+- `hour-engravings.ts` : où une gravure se pose dans le texte. Elle est un bloc de plus : aucun texte ne change de place. La messe
+  a le même fichier, `screens/mass/mass-engravings.ts`.
 - Les psaumes d'une partie qui en a plusieurs, et les leçons, sont des étapes (`isStep`) : les flèches s'y arrêtent, comme la
   feuille des parties les liste (`reading/reading-marks.ts`, `findNeighbourStep`).
 - `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image. Seule l'heure ouverte se
@@ -223,8 +250,10 @@ Depuis `apps/mobile`. Les deux premiers acceptent `--check`, qui compare sans é
 | `node scripts/build-signs-font.mjs` | La police Vigilia Signes (la croix ✠) |
 | `node scripts/build-font-metrics.mjs` | `src/prayer-text/font-metrics.generated.ts` (texte prié) et `src/ui/title-metrics.generated.ts` (grands titres) : largeur de chaque lettre, lue dans les polices |
 | `node scripts/build-images.mjs` | Icône et image de démarrage |
+| `node scripts/build-gravures.mjs <dossier des gravures> <dossier de sharp>` | Les gravures (`assets/gravures/`), `src/gravures/gravure-names.ts` et `gravure-files.ts`. Les images de départ ne sont pas dans le dépôt, et `sharp` ne s'installe pas dans l'app |
 
-Origine et licence de chaque police et image : [ASSETS.md](ASSETS.md).
+Après chaque fichier refait : son SHA-256 dans `content/sources/assets.json`. Origine et licence de chaque police, image et
+gravure : [ASSETS.md](ASSETS.md).
 
 `node scripts/measure-export.mjs dist` donne la taille de chaque partie d'un export Android (`npx expo export
 --platform android --output-dir dist`) : code, base, polices, reste. Avec `--check`, il échoue au-dessus d'un plafond de

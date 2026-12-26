@@ -1,9 +1,11 @@
 import type { JSX } from 'react';
 import { StyleSheet } from 'react-native';
+import type { TranslationChoice } from '../../preferences/settings';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
-import { OmissionLine, PreviousVersionRow } from '../../reading/page-lines';
+import { OmissionLine, PreviousVersionRow, SourceLink, TranslationNote } from '../../reading/page-lines';
 import { SPACE } from '../../theme/tokens';
 import { PillButton } from '../../ui/pills';
+import { useHourActions } from './hour-actions';
 import type { HourScreenBlock } from './hour-blocks';
 import { useHourChoice } from './hour-choice';
 import { HourEngraving } from './hour-engraving';
@@ -19,6 +21,8 @@ export function renderHourBlock(block: HourScreenBlock): JSX.Element {
       return <PreviousVersionRow />;
     case 'hourHeading':
       return <HourHeadingView heading={block.heading} />;
+    case 'translationNote':
+      return <HourTranslationNote language={block.language} />;
     case 'partTitle':
       return <HourPartTitle block={block} />;
     case 'heading':
@@ -27,11 +31,24 @@ export function renderHourBlock(block: HourScreenBlock): JSX.Element {
       return <HourEngraving block={block} />;
     case 'omission':
       return <OmissionLine block={block} />;
+    case 'source':
+      return <HourSourceLink partId={block.partId} title={block.title} />;
     case 'nextHour':
       return <NextHourButton address={block.address} />;
     default:
       return <PrayerBlockView block={block} />;
   }
+}
+
+/** Traduction demandée, mais absente. */
+function HourTranslationNote({ language }: { readonly language: TranslationChoice }) {
+  const { showLatinOnly } = useHourActions();
+  return <TranslationNote language={language} onShowLatinOnly={showLatinOnly} />;
+}
+
+function HourSourceLink({ partId, title }: { readonly partId: string; readonly title: string }) {
+  const { openSource } = useHourActions();
+  return <SourceLink title={title} onPress={() => openSource(partId)} />;
 }
 
 /** « Heure suivante : Laudes », même jour. */

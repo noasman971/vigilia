@@ -10,7 +10,9 @@ import { loadReminders } from '../../src/reminders/stored-reminders.ts';
 import { CONTENT } from './backup-content.ts';
 
 const BEFORE = {
+  'bible-notes.v2': '{"bible":"essai","marks":[]}',
   'novenas.v1': '[{"id":"old","firstDay":"2026-01-01"}]',
+  'personal.v1': '{"firstName":"Luc"}',
   'reading-position.v1': '{"date":"2026-12-25"}',
   'reminders.v1': '{"reminders":[],"quietHours":null,"wording":"discreet"}',
   'settings.v1': '{"theme":"dark"}',
@@ -64,16 +66,25 @@ const readAll = () =>
   );
 
 describe('restoreBackup', () => {
-  test('remplace les trois parties, relues par les vrais lecteurs, sans toucher à la place de lecture', () => {
+  test('remplace chaque partie, relue par les vrais lecteurs, sans toucher à la place de lecture', () => {
     restoreBackup(CONTENT, store.setAll);
     expect(loadSettings(store)).toEqual(CONTENT.settings);
     expect(loadReminders(store)).toEqual({ settings: CONTENT.reminders, leftAside: 0 });
     expect(readNovenas(JSON.parse(store.get('novenas.v1') ?? 'null')).kept).toEqual(CONTENT.novenas);
+    expect(JSON.parse(store.get('personal.v1') ?? 'null')).toEqual(CONTENT.personal);
+    expect(JSON.parse(store.get('bible-notes.v2') ?? 'null')).toEqual(CONTENT.bibleNotes);
     expect(Object.keys(readAll()).sort()).toEqual(Object.keys(BEFORE));
     expect(store.get('reading-position.v1')).toBe(BEFORE['reading-position.v1']);
   });
 
-  test.each([0, 1, 2])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
+  test('une partie que le fichier n’a pas garde celle du téléphone', () => {
+    restoreBackup({ ...CONTENT, personal: null, bibleNotes: null }, store.setAll);
+    expect(store.get('personal.v1')).toBe(BEFORE['personal.v1']);
+    expect(store.get('bible-notes.v2')).toBe(BEFORE['bible-notes.v2']);
+    expect(loadSettings(store)).toEqual(CONTENT.settings);
+  });
+
+  test.each([0, 1, 2, 3, 4])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
     writesBeforeFailure = count;
     expect(() => restoreBackup(CONTENT, store.setAll)).toThrow('disk is full');
     expect(readAll()).toEqual(BEFORE);

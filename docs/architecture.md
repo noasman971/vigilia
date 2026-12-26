@@ -1,7 +1,7 @@
 # Architecture
 
-État : phase 3 en cours, « Design et socle de l'app » (décembre 2026). Phase 2, « Calendrier et messe » :
-finie le 23 décembre 2026 (tag `phase-2`). Ce qui est prévu est marqué **À venir**.
+État au 26 décembre 2026 : contenu, calendrier, messe et huit heures calculés ; l'app les montre en latin, avec les
+prières, le chapelet et la Bible. Rappels, carnet et français de la messe : pas faits. Ce qui est prévu est marqué **À venir**.
 
 ## Vue d'ensemble
 
@@ -16,8 +16,8 @@ vigilia/
 ├── eslint.config.js         ESLint « flat » des paquets et des outils (apps/mobile a la sienne)
 ├── packages/
 │   ├── liturgy-engine/      moteur : TypeScript pur, zéro I/O
-│   ├── content-schema/      statuts de droits, fiches de sources, schéma SQLite v2, contrat du moteur (sans I/O)
-│   ├── content-builder/     copie de Divinum Officium, construction des bases, tri, droits (Node)
+│   ├── content-schema/      statuts de droits, fiches, schémas des deux bases, contrat du moteur (sans I/O)
+│   ├── content-builder/     copie de Divinum Officium, construction des bases et de la bibliothèque, tri, droits (Node)
 │   ├── content-reader/      lecture de la base : instantané du calendrier, textes (sans Node ; ./node à part)
 │   ├── text-markup/         d'un texte de la base aux blocs à afficher : pur, sans dépendance
 │   └── liturgy-cli/         ligne de commande de test (day, mass, hour) ; tests du moteur avec la base
@@ -28,8 +28,8 @@ vigilia/
 │   └── website/             emplacement réservé du site Astro (phase 11)
 ├── content/
 │   ├── sources/             fiches de droits (*.json) et manifeste des actifs (assets.json), versionnés
-│   ├── build/               base publique et son rapport, générés : ignorés par Git
-│   └── private/             base privée et son rapport, générés : ignorés par Git
+│   ├── build/               base et bibliothèque publiques, rapport, générés : ignorés par Git
+│   └── private/             fichiers remis par le propriétaire, base et bibliothèque privées : ignorés par Git
 ├── scripts/                 setup-windows.ps1 : vérification de l'environnement
 ├── .github/workflows/       CI : jobs « Qualité », « Contenu » et « Liturgie »
 └── docs/
@@ -50,12 +50,12 @@ vigilia/
 |---|---|---|---|---|
 | `@vigilia/liturgy-engine` | `packages/liturgy-engine` | Node, app, site | `content-schema` (`import type` seulement, depuis le lot P05) | Conditions de rubriques (`evaluateCondition`, `processConditionalLines`) portées de Divinum Officium ; en phase 2 (lot P03), lecture des renvois et substitutions à la façon de Perl (`src/text/perl-substitution.ts`), déplacées de `content-builder` ; (lot P04) échappement « ~ » des lignes déjà traitées, appliqué par le constructeur (`src/text/escapes.ts`) ; (lot P07) dates : Pâques, Avent, lettres dominicales, semaines, clés du temporal et du sanctoral (`src/dates/`) ; (lot P08) registre des décisions de rubriques, politiques, point de décision `applyDecision` et explication (`src/rubric-decisions/`, `src/explanation/`, `src/settings.ts`) ; (lot P09) en-têtes des fichiers, transferts T1 à T17 par règles, candidats du temporal et du sanctoral d'un jour, douze points de décision branchés (`src/data/`, `src/calendar/`) ; (lot P10) occurrence, préséance, classe, tableau n. 91 en étiquettes, inversions latentes, neuf points de décision de plus (`src/precedence/`, `src/compute-day.ts`) ; (lot P11) commémoraisons de Laudes et de la messe, cinq points de décision de plus (`src/commemorations/`) ; (lot P12) plan de la messe `planMass` : jour de la messe, messes du jour, formulaire, Gloria, Credo, préface, Communicantes, Hanc igitur, renvoi, dernier Évangile, couronnement, douze points de décision de plus (`src/mass/`, règles dans `docs/messe.md`) ; (lot P13) composition des propres `composeMass` : lecture des textes du jour (variantes, conditions, renvois gardés, `src/text/`), dix sections de la messe, oraisons et mémoires, Quatre-Temps, Mandatum (`src/mass/`), et parties que la règle ajoute avant et après la messe, « Full text » compris (`src/mass/added-parts.ts`, 23 décembre 2026) ; (lot P14) couleur de l'office et de chaque messe, avec ses parties, huit points de décision de plus (`src/color/`, règles dans `docs/calendrier.md`) ; (phase 4) temps liturgique d'un jour (`src/dates/liturgical-season.ts`) ; (phase 5) office divin, huit heures composées en entier (`computeHour` ; `src/concurrence/`, `src/office/`, ADR 0010, règles dans `docs/office.md`) : types (lot L1), office, mémoires et décisions de chaque heure (`src/concurrence/`, `src/commemorations/`, lots L6 et L7), mots de la [Rule] en lecture fermée (`office-rule.ts`, `hour-rules.ts`, lot L3), recherche des textes (`texts/`, lot L4), psaumes et prières appelées (`psalms/`, `prayers/`, lot L5), assemblage d'une heure (`composeHour`, `hour-*.ts`, lot L8), petites heures et Complies (`minor-hours/`, `compline/`, lot L9), Laudes et Vêpres (`lauds-vespers/`, lot L10), oraison, mémoires et litanies (`orations/`, lot L11), Matines (`matins/`, lots L12 et L13), Prime (`prime/`, lot L14) |
 | `@vigilia/text-markup` | `packages/text-markup` | Node, app, site | rien | Depuis la phase 3 : lit les marques d'un texte de la base (« v. », « ~ », « $Per Dominum »…) et rend des blocs, sans perdre un caractère ; remplace les appels par leur texte ; donne la phrase du lecteur d'écran |
-| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` (index seulement) | Statuts, fiches, manifeste des actifs, schéma SQL version 2 (table `temporal_substitutions`, lot P06) ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05. Sous-chemins sans zod depuis la phase 3 : `./database-schema`, `./engine-data` |
-| `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases ; remplacements du temporal de 1960 (`Generale.txt`, lot P06) |
+| `@vigilia/content-schema` | `packages/content-schema` | Node, app, site | `zod` (index seulement) | Statuts, fiches, manifeste des actifs, schéma SQL version 2 (table `temporal_substitutions`, lot P06) ; contrat entre le moteur et les données (`src/engine-data.ts` : `CalendarData`, `TextLookup`, `FixedCalendarEntry`…, types seulement), depuis le lot P05. Sous-chemins sans zod depuis la phase 3 : `./database-schema`, `./engine-data`. Schéma de la bibliothèque, version 1 (`src/library-schema.ts`, 26 décembre 2026) |
+| `@vigilia/content-builder` | `packages/content-builder` | Node seulement | `content-schema`, `liturgy-engine`, `zod` | Scripts `contenu`, `contenu:sources`, `contenu:construire`, `verifier-droits`, `test:contenu` ; tri du contenu, contrôle de langue, empreinte, comparaison de deux bases ; remplacements du temporal de 1960 (`Generale.txt`, lot P06). `contenu:bibliotheque` : Bibles et textes du chapelet (`src/library/`, 26 décembre 2026) |
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError` ; une transaction de lecture gardée jusqu'à la fermeture, lot P17). Depuis la phase 3 : contrôle du schéma commun aux deux adaptateurs (`checkContentSchema`) ; celui d'`expo-sqlite` est dans l'app. Interface asynchrone `ContentReader` toujours sans implémentation : l'app lit de façon synchrone |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`) ; `hour`, une heure de l'office et ce qui lui manque (phase 5, lot L17). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17), et de ses huit heures (`--hours`, phase 5, lot L17) |
-| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : Aujourd'hui, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Phase 5 : les huit heures de l'office, en latin. Français en phase 7. Section « L'app » |
+| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : accueil, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Phase 5 : les huit heures de l'office, en latin. Bible entière et chapelet complet par la bibliothèque (26 décembre 2026). Français de la messe en phase 7. Section « L'app » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
@@ -121,6 +121,54 @@ propres ») ; pour l'office depuis le lot L4 de la phase 5 (`src/office/texts/` 
 les conditions de 1960 rendent pareils chaque jour ([fidelite.md](fidelite.md), « Gabarits des heures »).
 Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
+## La bibliothèque
+
+Une **seconde base SQLite**, à côté de celle du contenu : les Bibles et les textes du chapelet. Décisions :
+[ADR 0011](decisions/0011-choix-de-la-bible-francaise.md) et [0012](decisions/0012-devotions-et-rappels.md), 1.1. Tables :
+[modele-de-donnees.md](modele-de-donnees.md), « La bibliothèque ».
+
+**Pourquoi à part.** Ces textes ont d'autres droits, d'autres sources et un autre rythme que le latin du missel. On en ajoute
+ou on en retire un sans reconstruire la base de contenu, sans toucher à son empreinte ni à la comparaison avec Divinum Officium.
+
+```
+content/private/bibles, chapelets       fichiers du propriétaire, ignorés par Git
+content/sources/bible-*.json, chapelet-documents.json    droits de chacun, versionnés
+   │  npm run contenu:bibliotheque [-- --prive]
+   ▼
+content/build/bibliotheque.sqlite       publique : fiches « libre » et « licence_ouverte » seulement
+content/private/bibliotheque.sqlite     privée : tout, pour l'essai du propriétaire
+   │  npm run contenu:app [-- --prive | --publique]
+   ▼
+apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'app
+   │  installation sur le téléphone, contrôlée par MD5
+   ▼
+src/library/ : useLibrary()             onglet Bible, chapelet
+```
+
+- **Contrat** : `packages/content-schema/src/library-schema.ts`, version 1. Le constructeur s'en sert. L'app recopie le numéro
+  de version, avec un type qui refuse la compilation s'il diffère : l'index du paquet chargerait zod.
+  `copy-content.mjs` lit version et tables dans le texte du fichier.
+- **Construction** (`packages/content-builder/src/library/`) : lit, écrit dans un fichier provisoire, relit la base et la compare à
+  ses sources verset par verset, puis renomme. À la première différence, l'ancien fichier reste. Rien n'est téléchargé.
+- **Sans les fichiers du propriétaire** (clone public, CI) : une bibliothèque vide, valide. L'app se construit et prie quand même.
+- **Droits** : `verifier-droits` contrôle `content/build/bibliotheque.sqlite`. **Pas** la copie déjà dans l'app : voir
+  [publication.md](publication.md).
+
+Dans l'app (`apps/mobile/src/library/`) :
+
+| Fichier | Rôle |
+|---|---|
+| `device-library.ts` | L'actif livré, son nom (`bibliotheque-<MD5>.db`) et la place demandée (35 Mo). Un actif absent n'arrête pas Metro |
+| `library-context.tsx` | `useLibrary()` rend la bibliothèque, ou `null` ; `useLibraryState()` dit où en est l'installation, et `retry` la relance |
+| `open-library.ts` | Ouverture en lecture seule, version contrôlée ; garde 40 chapitres en mémoire |
+| `rosary-texts.ts`, `read-fields.ts` | Textes du chapelet, contrôlés champ par champ : un document incomplet est refusé en entier |
+| `psalm-numbers.ts` | Numéros des psaumes, de la Vulgate à l'hébreu et retour |
+
+- L'installation est celle de la base de contenu (`content/install-content.ts`), avec un autre préfixe. Un préfixe ne touche jamais
+  les fichiers de l'autre.
+- Elle commence **après** celle du contenu : la messe n'attend pas les Bibles. Un échec n'arrête que ce qui a besoin d'elle :
+  l'onglet Bible montre le psautier latin, le chapelet se dit en latin.
+
 ## L'app
 
 Choix, raisons et limites : [ADR 0009](decisions/0009-architecture-de-l-app.md). Rôle de chaque dossier :
@@ -130,21 +178,26 @@ Choix, raisons et limites : [ADR 0009](decisions/0009-architecture-de-l-app.md).
 
 ### Couches
 
-Une couche n'importe que la sienne et celles du dessous (dossiers de `apps/mobile/src/`). Deux exceptions, relevées le
-23 décembre 2026 : `liturgy/color-lines.ts` prend ses mots dans `ui/liturgical-words.ts`, et
-`navigation/latest-place.ts` demande la place à reprendre à `screens/mass/mass-place.ts`. Les deux modules importés
-sont purs.
+Une couche n'importe que la sienne et celles du dessous (dossiers de `apps/mobile/src/`). Exceptions, relevées par un script
+le 26 décembre 2026 :
+
+- vers un module pur : `liturgy/color-lines.ts` et `day-line.ts` prennent leurs mots dans `ui/liturgical-words.ts` ;
+  `devotions/prayer-blocks.ts` ses blocs dans `prayer-text/display-blocks.ts` ; `navigation/latest-place.ts` et
+  `launch-address.ts` demandent la place à reprendre à `screens/mass/mass-place.ts` et `screens/office/hour-place.ts` ;
+- vers un composant : `reading/page-lines.tsx` montre l'avis de `screens/installation/previous-version-notice`.
 
 ```
 app/                                                    routes : adresse, écran, fournisseurs
 screens/  sheets/                                       écrans et feuilles : ce qui se montre, ce qu'un geste fait
 reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de lecture, texte, lampe, barres, pièces
 liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
+library/  personal/                                     données : Bibles et textes du chapelet, écran « Moi »
 reminders/  backup/                                     données : plan des rappels (pas encore d'écran), fichier de sauvegarde
 liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
-`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine. `device/` fait vibrer le téléphone.
+`theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine. `gravures/` : les images, et le choix de celle d'un jour
+ou d'une heure. `device/` fait vibrer le téléphone.
 
 La logique est à part du dessin : un module pur reçoit fichiers, base et horloge en argument, et n'importe ni React
 Native ni Expo. Node le teste sans téléphone.
@@ -154,7 +207,7 @@ Native ni Expo. Node le teste sans téléphone.
 1. Avant tout rendu, la fenêtre prend le fond du thème choisi. Les réglages se lisent de façon synchrone.
 2. Le routeur demande où ouvrir l'app (`app/+native-intent.ts`). Ouverte par son icône, elle va droit à la messe ou
    au chapelet quitté depuis moins de trois heures, le plus récent des deux (`navigation/launch-resume.ts`, une seule fois
-   par lancement). Une place périmée s'efface alors. Un lien garde son écran ; une adresse inconnue ouvre Aujourd'hui
+   par lancement). Une place périmée s'efface alors. Un lien garde son écran ; une adresse inconnue ouvre l'accueil
    (`app/+not-found.tsx`). Un lien touché pendant le démarrage est gardé (`navigation/early-address.ts`, premier module
    de l'app, chargé par `index.ts`), puis redit au routeur une fois les écrans posés : avant, le routeur le jetait.
 3. La base installée porte son empreinte dans son nom, `contenu-<MD5>.db`. Si c'est celle de l'app, elle s'ouvre au
@@ -163,6 +216,8 @@ Native ni Expo. Node le teste sans téléphone.
    ouverture. La version précédente n'est effacée qu'ensuite.
 5. Une fois la base ouverte et le premier écran montré, l'index de recherche se construit par tranches, dans une base
    à part. Il ne se refait que si les textes changent.
+6. La bibliothèque s'ouvre au même moment si elle est installée ; sinon elle s'installe, de la même façon, sous les
+   écrans déjà ouverts. L'onglet Bible montre où elle en est.
 
 ### Un texte, de la base à l'écran
 
@@ -174,6 +229,7 @@ Native ni Expo. Node le teste sans téléphone.
 | Lire les marques | `screens/mass/mass-passages.ts`, sur `parseMarkup` et `resolveTokens` | Blocs, et place de ce qui est omis. Un appel sans texte devient un bloc « absent » |
 | Préparer | `prayer-text/display-blocks.ts` | Blocs à dessiner : lettrine, verset, strophe, rubrique ; phrase du lecteur d'écran |
 | Une prière du catalogue | `devotions/prayer-blocks.ts`, sur `read-prayer.ts` et `prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
+| Un chapitre de la Bible | `library/open-library.ts`, puis `screens/bible/shelf.ts`, `chapter-match.ts` et `verse-groups.ts` | Les versets d'une Bible, ou de deux qui se répondent. Pas de marques à lire : le texte est montré tel quel |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
 | Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |
@@ -185,9 +241,10 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 
 | Quoi | Où | S'efface |
 |---|---|---|
-| Textes | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte |
+| Textes, et bibliothèque | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte, chacune la sienne |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
 | Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | À l'ouverture suivante, à l'envoi suivant, et par « Effacer mes données » ; aussitôt si l'envoi échoue |
 
 Seule la messe du jour garde une place, ou celle de demain si aucune place du jour n'attend
@@ -279,7 +336,8 @@ sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-me
   d'une base privée, `test:contenu`, `test:ui` (écrans de l'app, avec cette base), droits, puis
   `npm run contenu:comparer -- --check` (version de Perl affichée d'abord) : écarts classés, nombres et textes
   marqués de `tools/reference/expected-counts.json`, sortie de Perl complète. Enfin l'app :
-  `npm run contenu:app`, `expo export --platform android` (code compilé pour Hermes, base et polices comprises),
+  `npm run contenu:app`, `expo export --platform android` (code compilé pour Hermes, base et polices comprises ; la
+  bibliothèque y est vide, la CI n'ayant pas les fichiers du propriétaire),
   puis `apps/mobile/scripts/measure-export.mjs --check` : échec au-dessus d'un plafond de
   `apps/mobile/export-budget.json`. Ni les types ni les tests ne voient une erreur de Metro. L'export contient des
   textes : jamais en artefact. Étapes de l'app ajoutées en phase 3 ; **pas encore passées sur GitHub** au 23 décembre
@@ -319,5 +377,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - `content/original/` : textes de l'association, relus (phase 7).
 - Durée d'un jour et d'une messe sur un vrai téléphone : pas encore mesurée. `createLiturgicalEngine` (ADR 0008,
   section 3.5) n'est pas écrit : l'app garde elle-même ses derniers résultats (`liturgy/engine.ts`).
-- Petit Office et écran d'une heure (phase 5), français (phase 7).
+- Petit Office (phase 5), rappels (phase 6), français de la messe (phase 7), carnet (phase 8).
 - Site Astro dans `apps/website` (phase 11).

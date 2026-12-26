@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
 import { computeRange } from '../../liturgy/compute-range';
 import { useEngine } from '../../liturgy/engine-context';
-import { listDaysAhead, readGreatFeast, type ComingFeast } from './coming-feasts';
+import type { GreatFeast } from '../../liturgy/great-feasts';
+import { findGreatFeast, listDaysAhead } from './coming-feasts';
 
 /** Prochaines grandes fêtes, `count` au plus ; vide tant qu'elles se calculent, sans bloquer l'écran. */
-export function useComingFeasts(today: string, count: number): readonly ComingFeast[] {
+export function useComingFeasts(today: string, count: number): readonly GreatFeast[] {
   const engine = useEngine();
-  const [feasts, setFeasts] = useState<readonly ComingFeast[]>([]);
+  const [feasts, setFeasts] = useState<readonly GreatFeast[]>([]);
   useEffect(() => {
     let isLeft = false;
-    const found: ComingFeast[] = [];
+    const found: GreatFeast[] = [];
     const signal = { aborted: false };
     const onDay = (date: string) => {
-      const feast = readGreatFeast(engine, date);
+      const feast = findGreatFeast(engine, date);
       if (feast !== null) found.push(feast);
       if (found.length === count) signal.aborted = true;
     };

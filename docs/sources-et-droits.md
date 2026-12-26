@@ -9,7 +9,8 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
   statut, preuve, fichier numérique, note, relecture (format plus bas).
 - **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` entrent dans la base publique.
   Tout autre statut, même ajouté plus tard, reste dehors.
-- Deux bases : publique (publiable) et privée (travail local, jamais diffusée ni versionnée).
+- Deux bases : publique (publiable) et privée (travail local, jamais diffusée ni versionnée). De même pour la
+  bibliothèque, qui porte les Bibles et les textes du chapelet ([architecture.md](architecture.md), « La bibliothèque »).
 - Une numérisation peut avoir ses propres conditions, même si l'œuvre est libre.
 - Un accord pour l'app ne vaut pas accord pour le dépôt public : les deux se notent à part.
 - En France, la durée des droits est de 70 ans après la mort de l'auteur (CPI, L123-1), ou 70 ans après
@@ -92,6 +93,13 @@ Il échoue (code 1) si :
     sans exception notée ;
   - `divinum-officium.json` ou `language-check-exceptions.json` est illisible, ou une exception ne
     vise aucun texte ni aucun titre de la base ;
+- `content/build/bibliotheque.sqlite` existe et :
+  - est illisible, ou n'est pas au schéma courant, version 1 ;
+  - a une table en plus, en moins ou différente, des pages libres, ou des octets de trop, comme la base publique ;
+  - n'a pas le genre `public` dans `metadata` ;
+  - contient une Bible ou un document sans fiche valide, ou dont la fiche n'est pas publiable ;
+  - porte pour une Bible un autre statut que sa fiche ;
+  - contient des versets d'une Bible absente de sa table `bibles` ;
 - une dépendance npm de `package-lock.json` n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option.
 
@@ -100,6 +108,10 @@ Il tourne en local et dans les deux jobs de la CI.
 
 Ce qu'il **ne voit pas** :
 
+- la bibliothèque **déjà copiée dans l'app** (`apps/mobile/assets/content/bibliotheque.db`). La version privée y est permise,
+  pour l'essai du propriétaire : un export fait à ce moment l'embarquerait ([publication.md](publication.md), « Droits ») ;
+- la mention d'une licence : il lit le statut de la fiche, pas si l'app montre le nom que la licence demande ;
+- le texte de la bibliothèque : ni langue ni empreinte. Sa construction l'a comparé à la source, verset par verset ;
 - dans `metadata`, les valeurs de `built_at`, `vigilia_commit` et `divinum_officium_repository` (le nom
   est exigé, la valeur n'est pas contrôlée) ;
 - un texte liturgique copié dans un fichier texte ordinaire hors de `content/` (`docs/`, code) ;
@@ -219,25 +231,53 @@ Seule la base privée `content/private/prive.sqlite` contient ce français, pour
 Il n'est récupéré que sur demande (`npm run contenu:sources -- --prive`), jamais en CI : il n'entre donc
 pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en phase 0.
 
+### `bible-…` : les quatre Bibles de la bibliothèque
+
+Fichiers remis par le propriétaire, dans `content/private/bibles`, ignoré par Git. Fiches du 26 décembre 2026. Aucune Bible
+n'a été téléchargée. Raisons et choix : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
+
+| Fiche | Œuvre | Statut | Ce qui manque |
+|---|---|---|---|
+| `bible-crampon` | Néo-Crampon Libre, révision de 2022, © Fraternité de Tibériade | **`licence_ouverte`** (CC BY-SA 4.0) : **la seule dans la version publique** | L'accord du propriétaire sur cette licence, sa compatibilité avec l'App Store, et le nom de qui a préparé le fichier |
+| `bible-fillion` | Fillion (m. 1927), Letouzey et Ané, 1922-1925 | **`a_clarifier`** | Œuvre libre. Aucune licence vue pour le fichier de Scriptura : accord, ou texte refait depuis l'imprimé |
+| `bible-tours` | Bourassé (m. 1872) et Janvier (m. 1888), Mame, 1866 | **`a_clarifier`** | Œuvre libre. Accord écrit de La Porte Latine et de Scriptura, ou texte refait depuis les images |
+| `bible-vulgate` | Vulgate clémentine, saisie du Clementine Vulgate Project | **`a_clarifier`** | Œuvre libre. Le fichier est dit du domaine public, mais par un autre projet : retrouver la phrase de son auteur |
+
+### `chapelet-documents` : méditations et prières du chapelet
+
+| Champ | Valeur |
+|---|---|
+| Statut | **`a_clarifier`** : jamais dans la bibliothèque publique, ni dans le dépôt |
+| Fichier numérique | Cinq documents remis par le propriétaire, dans `content/private/chapelets`, ignoré par Git |
+| Auteur, édition | Inconnus : les documents ne nomment personne |
+| Doutes | Passages de l'Écriture et prières pris sans doute dans des traductions protégées (**supposé**). Petit Journal cité sans édition ni traducteur |
+| À faire | Trouver l'auteur et les sources, demander les accords, ou remplacer ces textes |
+
+Sans ce document, l'app publique dit le chapelet en latin, d'après la base de contenu, sans méditation
+([devotions.md](devotions.md), section 2).
+
 ### `assets.json` : polices et images de l'app
 
 Chaque actif déclare `path`, `origin`, `license`, `rightsStatus`, `proof` et `sha256`.
 
 | Fichiers | Licence | Statut | Remarque |
 |---|---|---|---|
-| `Cormorant_*.ttf` (3 graisses) | SIL OFL 1.1 | `licence_ouverte` | Paquet npm `@expo-google-fonts/cormorant` 0.4.2, sans modification ; texte de la licence joint |
+| `NotoSans_*.ttf` (3 graisses) | SIL OFL 1.1 | `licence_ouverte` | Titres et ce qui se touche, depuis la maquette D. Origine et preuve : le manifeste |
 | `EBGaramond_*.ttf` (4 fichiers) | SIL OFL 1.1 | `licence_ouverte` | Paquet npm `@expo-google-fonts/eb-garamond` 0.4.3, sans modification ; texte de la licence joint |
 | `VigiliaSignes-Regular.ttf` | MPL-2.0 | `licence_ouverte` | La croix ✠, dessin original du projet |
+| `gravures/*.webp` (71) | Domaine public (65) ou CC0 1.0 (6) | `libre` | Gravures anciennes, page d'origine de chacune au manifeste. Aucune image faite par IA |
 | `icon.png`, `android-icon-foreground.png`, `splash-icon.png` | MPL-2.0 | `licence_ouverte` | La lampe sur son fil, dessin original du projet |
 
 Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 
-## Traductions françaises : situation au 25 décembre 2026
+## Traductions françaises : situation au 26 décembre 2026
 
-Bibles : étudiées le 25 décembre 2026, choix proposé dans l'ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
+Bibles : étudiées le 25 décembre 2026, ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
 
-Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. Aucune de ces
-traductions n'est intégrée. **Chaque source se décide avec le propriétaire avant tout téléchargement.**
+Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. De ce tableau, deux textes sont dans la
+bibliothèque **privée** : Fillion et Tours. Aucun n'est dans la version publique : la seule Bible qui y est, la néo-Crampon
+Libre de 2022, est une autre révision (« Fiches actuelles », plus haut). **Chaque source se décide avec le propriétaire
+avant tout téléchargement.**
 
 | Texte | Sert à | Situation | Verdict |
 |---|---|---|---|
@@ -275,12 +315,19 @@ avant de passer une fiche en `libre`.
    dossier hors des dossiers de langue, déclaré dans un seul corpus).
 3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
+   Pour une Bible ou un texte de dévotion : déclarer la source dans `packages/content-builder/src/library/library-catalogue.ts`,
+   et ses fichiers dans `content/private/`, jamais versionnés. Puis `npm run contenu:bibliotheque`.
 4. Lancer `npm run verifier-droits`.
 5. Mettre à jour ce document et `THIRD_PARTY_LICENSES.md`.
 
 Voir aussi [contribuer.md](contribuer.md), « Proposer ou relire un texte ».
 
 ## Mentions
+
+**Bible, version publique** : « Néo-Crampon Libre, © 2022 Fraternité de Tibériade, CC BY-SA 4.0 ». La licence demande de garder
+cette mention, de dire les changements, et de partager sous la même licence. La mention est dans la colonne `credit` de la
+bibliothèque ; l'app la joint à un verset partagé. **À faire avant toute publication** : la montrer aussi dans « Sources et
+licences » de l'app et dans `THIRD_PARTY_LICENSES.md`. Elle n'y est pas au 26 décembre 2026.
 
 Textes latins, calendriers et une partie du code du moteur (liste : `THIRD_PARTY_LICENSES.md`) : Divinum Officium,
 licence MIT.

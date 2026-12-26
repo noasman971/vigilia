@@ -130,7 +130,8 @@ describe('buildHourBlocks', () => {
   const page = buildPage([hourPart('oration', [piece(LOREM)]), omittedPart('hymn')]);
   const list = (options: Partial<HourBlocksOptions> = {}) =>
     buildHourBlocks({
-      ...{ heading: announceHour(ADDRESS), page, language: 'latin', keepsPreviousVersion: false },
+      ...{ heading: announceHour(ADDRESS), page, language: 'latin' },
+      ...{ showEngravings: false, keepsPreviousVersion: false },
       ...options,
     });
   const kinds = (options?: Partial<HourBlocksOptions>) => list(options).blocks.map(({ kind }) => kind);
@@ -140,10 +141,22 @@ describe('buildHourBlocks', () => {
     expect(list().marks).toBe(page.marks);
   });
 
-  test('textes d’avant gardés, traduction demandée : chacun son encart, une fois', () => {
-    expect(kinds({ keepsPreviousVersion: true, language: 'both' }).slice(0, 4)).toEqual([
-      ...['previousVersion', 'hourHeading', 'translationNote', 'partTitle'],
+  test('textes d’avant gardés, traduction demandée : chacun son encart, une fois, sous la tête', () => {
+    expect(kinds({ keepsPreviousVersion: true, language: 'both' })).toEqual([
+      ...['hourHeading', 'previousVersion', 'translationNote'],
+      ...kinds().slice(1),
     ]);
+  });
+
+  test('les dessins s’ajoutent au texte : ni un bloc ni un repère de moins', () => {
+    const drawn = buildPage([hourPart('hymn', [piece(LOREM)]), hourPart('oration', [piece(LOREM)])]);
+    const plain = list({ page: drawn });
+    const illustrated = list({ page: drawn, showEngravings: true });
+    expect(illustrated.blocks.map(({ kind }) => kind)).toEqual([
+      ...['hourHeading', 'partTitle', 'engraving', 'text', 'source', 'partTitle', 'text', 'source'],
+    ]);
+    expect(illustrated.blocks.filter(({ kind }) => kind !== 'engraving')).toEqual(plain.blocks);
+    expect(illustrated.marks).toBe(plain.marks);
   });
 
   test('au bout, l’heure suivante du même jour ; après Complies, rien', () => {
@@ -155,9 +168,10 @@ describe('buildHourBlocks', () => {
   });
 
   test('chaque bloc a son identifiant, et la tête n’est d’aucune partie', () => {
-    const { blocks, marks } = list({ keepsPreviousVersion: true, language: 'both' });
+    const { blocks, marks } = list({ keepsPreviousVersion: true, language: 'both', showEngravings: true });
     expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
     const parts = new Set(marks.map(({ id }) => id));
+    expect(blocks.slice(0, 3).map(({ kind }) => kind)).not.toContain('partTitle');
     expect(blocks.slice(0, 3).some(({ partId }) => parts.has(partId))).toBe(false);
   });
 });

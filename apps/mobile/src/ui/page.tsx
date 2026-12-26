@@ -1,5 +1,4 @@
 /** Charpente d'un écran de la maquette : page qui défile, en-têtes, titres de section. */
-import { useRouter } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +6,7 @@ import { Engraving } from '../gravures/engraving';
 import type { GravureName } from '../gravures/gravure-names';
 import type { FramePoint } from '../gravures/place-in-frame';
 import { useBottomSpace } from '../navigation/use-bottom-space';
+import { useGoBack } from '../navigation/use-go-back';
 import { useAppTheme } from '../theme/app-theme';
 import type { Ground } from '../theme/day-palette';
 import { SPACE } from '../theme/tokens';
@@ -14,6 +14,8 @@ import { AppText } from './app-text';
 import { Fade } from './fade';
 import { RoundButton } from './pills';
 import { Screen } from './screen';
+
+export { useGoBack };
 
 /** Le voile dépasse la barre d'état, et se fond dans la page : aucun bord ne se voit. */
 const VEIL = { heightRatio: 1.6, fullFrom: 0.6 } as const;
@@ -68,12 +70,6 @@ function StatusBarVeil({ height }: { readonly height: number }) {
       <Fade color={colors.background} to={VEIL.fullFrom} style={styles.upsideDown} />
     </View>
   );
-}
-
-/** « Retour » : l'écran d'avant, ou l'accueil s'il n'y en a pas. */
-export function useGoBack(): () => void {
-  const router = useRouter();
-  return () => (router.canGoBack() ? router.back() : router.navigate('/'));
 }
 
 type PageHeaderProps = {

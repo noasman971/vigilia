@@ -1,6 +1,5 @@
 /**
- * Écran Aujourd'hui sur la base publique : couleurs, premiers mots, ligne de la messe. Aucun texte prié
- * n'est écrit ici : seulement ses deux premiers mots, assez pour reconnaître le passage. Exige
+ * Accueil sur la base publique : couleurs, titres, évangile, lendemain, gravures. Aucun texte prié n'est écrit ici. Exige
  * content/build/public.sqlite (`npm run contenu`).
  */
 import { existsSync } from 'node:fs';
@@ -8,16 +7,18 @@ import { fileURLToPath } from 'node:url';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
-import { textOf } from '@vigilia/text-markup';
 import { afterAll, describe, expect, test } from 'vitest';
+import { findGospelGravure } from '../../src/gravures/choose-gravure.ts';
+import { formatCelebrationLink } from '../../src/liturgy/celebration-name.ts';
+import { describeColorLines } from '../../src/liturgy/color-lines.ts';
+import { describeDayLines } from '../../src/liturgy/day-line.ts';
 import { addDays } from '../../src/liturgy/day-view.ts';
 import { createAppEngine } from '../../src/liturgy/engine.ts';
-import { selectLampColor } from '../../src/liturgy/color-lines.ts';
-import {
-  describeMassCount,
-  describeToday,
-  type TodayContent,
-} from '../../src/screens/today/today-content.ts';
+import { findShownMass } from '../../src/liturgy/shown-mass.ts';
+import { describeMassColors, describeMassCount } from '../../src/screens/calendar/day-words.ts';
+import { describeChants } from '../../src/screens/mass/mass-heading.ts';
+import { chooseDayGravure, nameDayCard } from '../../src/screens/today/day-picture.ts';
+import { describeToday, type TodayContent } from '../../src/screens/today/today-content.ts';
 
 const DATABASE_PATH = fileURLToPath(new URL('../../../../content/build/public.sqlite', import.meta.url));
 if (!existsSync(DATABASE_PATH)) {
@@ -30,110 +31,98 @@ const engine = createAppEngine(data, createTextLookup(database.rows), DEFAULT_EN
 afterAll(() => database.close());
 
 const read = (date: string) => describeToday(engine, data, date);
-
-function readWords({ shownMass }: TodayContent) {
-  const words = shownMass.status === 'ready' ? shownMass.words : null;
-  if (words === null) return null;
-  const [first, second] = textOf(words.block).split(' ');
-  return [words.origin, `${first} ${second}`, words.isCut];
-}
-
-const readDetail = ({ shownMass }: TodayContent) => (shownMass.status === 'ready' ? shownMass.detail : null);
+const readLines = ({ day }: TodayContent) => describeDayLines(day).map(({ written }) => written);
 
 describe('jours de la maquette', () => {
   test('mercredi 23 décembre 2026 : un jour ordinaire', () => {
     const today = read('2026-12-23');
-    expect(today.day.isFeast).toBe(false);
-    expect(today.celebration).toBe('Messe');
-    expect(today.colorLines.map(({ text }) => text)).toEqual(['Violet']);
-    expect(readDetail(today)).toEqual({
-      chants: 'Sans Gloria ni Credo',
-      preface: { text: 'préface commune', language: 'fr' },
-    });
+    expect(formatCelebrationLink(today.celebration)).toBe('Messe du jour');
+    expect(readLines(today)).toEqual(['Violet, 2ᵉ classe']);
+    expect(nameDayCard(today.day)).toBe('Le jour liturgique');
+    expect(chooseDayGravure(today.day)).toBe('avent');
+    expect(today.gospelReference).toMatch(/^Luc/);
     expect(today.tomorrow?.title).toBe('In Vigilia Nativitatis Domini');
     expect(today.tomorrow?.classNumber).toBe(1);
   });
 
-  test('dimanche 27 décembre 2026 : la page de titre et l’introït entier', () => {
+  test('dimanche 27 décembre 2026 : le dimanche dans l’octave, et la mémoire de S. Jean', () => {
     const today = read('2026-12-27');
-    expect(today.day.isFeast).toBe(true);
-    expect(today.day.commemorationTitles).toHaveLength(1);
-    expect(readWords(today)).toEqual(['introit', 'Dum médium', false]);
-    expect(today.shownPlace).toBeNull();
+    expect(today.day.commemorationTitles).toEqual(['S. Joannis Apostoli et Evangelistæ']);
+    expect(readLines(today)).toEqual(['Blanc, 2ᵉ classe']);
+    expect(chooseDayGravure(today.day)).toBe('f-noel');
+    expect(describeMassCount(today.day)).toBeNull();
   });
 
-  test('Noël : trois messes, l’introït de la première', () => {
+  test('Noël : trois messes, l’évangile de celle qui s’ouvre', () => {
     const today = read('2026-12-25');
     expect(describeMassCount(today.day)).toBe('trois messes');
-    expect(today.shownPlace).toBe(1);
-    expect(readWords(today)).toEqual(['introit', 'Dóminus dixit', false]);
+    expect(findShownMass(today.day)?.massNumber).toBe(1);
+    expect(today.gospelReference).toMatch(/^Luc/);
   });
 
-  test('samedi des Quatre-Temps : deux messes, un jour ordinaire', () => {
-    const today = read('2026-12-19');
-    expect(today.day.isFeast).toBe(false);
-    expect(describeMassCount(today.day)).toBe('deux messes');
+  test('samedi des Quatre-Temps : deux messes', () => {
+    expect(describeMassCount(read('2026-12-19').day)).toBe('deux messes');
   });
 
-  test('Quatre-Temps de la Pentecôte : le Gloria se dit, dans la collecte', () => {
-    // Le plan du moteur dit « pas de Gloria » : il ne parle que de la place ordinaire.
-    for (const date of ['2026-05-27', '2026-05-30', '2027-05-19', '2027-05-22'])
-      expect(readDetail(read(date))?.chants, date).toBe('Gloria et Credo');
-    expect(readDetail(read('2026-09-23'))?.chants).toBe('Sans Gloria ni Credo');
-  });
-
-  test('Vendredi saint : l’action liturgique et ses deux couleurs', () => {
+  test('Vendredi saint : l’action liturgique, l’office violet et ses deux couleurs', () => {
     const today = read('2026-04-03');
-    expect(today.celebration).toBe('Action liturgique');
-    expect(today.colorLines).toEqual([
+    expect(formatCelebrationLink(today.celebration)).toBe('Action liturgique');
+    expect(describeColorLines(today.day)).toEqual([
       { color: 'violet', allowedColor: null, text: 'Office : violet' },
       { color: 'black', allowedColor: null, text: 'Action liturgique : noir, puis violet à la communion' },
     ]);
-    expect(readWords(today)).toEqual(['full-text', 'Deus, qui', true]);
-    expect(readDetail(today)).toBeNull();
-    // Maquette C : la lueur violette de l'office, demandée par le propriétaire.
-    expect(selectLampColor(today.day)).toBe('violet');
+    expect(describeMassColors(today.day)).toBe('Action liturgique : noir puis violet');
+    // Texte continu : la Passion s'y lit, sans évangile à part.
+    expect(today.gospelReference).toBeNull();
+    // Maquettes C et D : la couleur de la page est le violet de l'office, demandé par le propriétaire.
+    expect(today.day.color?.color).toBe('violet');
   });
 
-  test('Samedi saint : la vigile pascale, sans « Orémus » en tête', () => {
-    const today = read('2026-04-04');
-    expect(today.celebration).toBe('Vigile pascale');
-    expect(readWords(today)).toEqual(['full-text', 'Deus, qui', true]);
+  test('Samedi saint : la vigile pascale', () => {
+    expect(formatCelebrationLink(read('2026-04-04').celebration)).toBe('Vigile pascale');
   });
 
   test('troisième dimanche de l’Avent : violet ou rose', () => {
-    expect(read('2026-12-13').colorLines.map(({ text }) => text)).toEqual(['Violet ou rose']);
+    expect(readLines(read('2026-12-13'))).toEqual(['Violet ou rose, 1ʳᵉ classe']);
   });
 });
 
-test('chaque jour de deux années a ses couleurs, ses premiers mots et son lendemain', () => {
+test('Quatre-Temps de la Pentecôte : le Gloria se dit, dans la collecte', () => {
+  // Le plan du moteur dit « pas de Gloria » : il ne parle que de la place ordinaire.
+  const readChants = (date: string) =>
+    describeChants(engine.ordinary(date, findShownMass(read(date).day)?.massNumber ?? 0));
+  for (const date of ['2026-05-27', '2026-05-30', '2027-05-19', '2027-05-22'])
+    expect(readChants(date), date).toBe('Gloria, Credo.');
+  expect(readChants('2026-09-23')).toBe('Sans Gloria ni Credo.');
+});
+
+test('chaque jour de deux années a son titre, ses couleurs, son évangile et son lendemain', () => {
   const problems: string[] = [];
+  let fullTextCount = 0;
   for (let date = '2026-01-01'; date < '2028-01-01'; date = addDays(date, 1)) {
     const today = read(date);
-    const words = today.shownMass.status === 'ready' ? today.shownMass.words : null;
-    const text = words === null ? '' : textOf(words.block);
-    if (today.colorLines.length === 0) problems.push(`${date} : sans couleur`);
-    if (words === null || words.block.kind === 'missing') problems.push(`${date} : sans premiers mots`);
-    // Ni marque de la base, ni psaume, ni jeton : l'antienne seule.
-    if (/[!$&@_⟦<>]|^[vV]\. /.test(text)) problems.push(`${date} : marque dans « ${text} »`);
-    if (today.tomorrow === null) problems.push(`${date} : sans lendemain`);
+    const { day, gospelReference, tomorrow } = today;
+    const lines = describeDayLines(day);
+    if (day.title === '') problems.push(`${date} : sans titre`);
+    if (lines.length === 0) problems.push(`${date} : sans couleur`);
+    // Le fond de la page et la première pastille disent la même couleur.
+    if (lines[0]?.color !== day.color?.color) problems.push(`${date} : fond et pastille différents`);
+    if (tomorrow?.date !== addDays(date, 1)) problems.push(`${date} : sans lendemain`);
+    const isFullText = findShownMass(day)?.isFullText === true;
+    if (isFullText) fullTextCount += 1;
+    // La référence se reconnaît : la carte de l'évangile a l'image de son évangéliste.
+    const gravure = gospelReference === null ? null : findGospelGravure(gospelReference);
+    if ((gravure === null) !== isFullText) problems.push(`${date} : évangile « ${gospelReference} »`);
   }
   expect(problems).toEqual([]);
+  // Les Vendredi et Samedi saints des deux années.
+  expect(fullTextCount).toBe(4);
 }, 120_000);
 
-test('un jour ordinaire dit toujours le Gloria, le Credo et la préface de sa messe', () => {
-  const problems: string[] = [];
+test('l’accueil n’est noir que le 2 novembre', () => {
+  const black: string[] = [];
   for (let date = '2026-01-01'; date < '2027-01-01'; date = addDays(date, 1)) {
-    const today = read(date);
-    if (!today.day.isFeast && readDetail(today)?.preface == null) problems.push(date);
+    if (read(date).day.color?.color === 'black') black.push(date);
   }
-  expect(problems).toEqual([]);
-}, 120_000);
-
-test('la lampe n’est éteinte que le 2 novembre', () => {
-  const unlit: string[] = [];
-  for (let date = '2026-01-01'; date < '2027-01-01'; date = addDays(date, 1)) {
-    if (selectLampColor(read(date).day) === 'black') unlit.push(date);
-  }
-  expect(unlit).toEqual(['2026-11-02']);
+  expect(black).toEqual(['2026-11-02']);
 }, 120_000);

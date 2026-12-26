@@ -1,5 +1,5 @@
 /**
- * Grands titres de 2020 à 2050, sur la base publique : aucun mot plus large que sa colonne, et aucun titre changé
+ * Grands titres latins de 2020 à 2050, sur la base publique : aucun mot plus large que sa colonne, et aucun titre changé
  * là où il tenait. Exige content/build/public.sqlite (`npm run contenu`).
  */
 import { existsSync } from 'node:fs';
@@ -13,17 +13,12 @@ import { addDays, describeDay, VERIFIED_YEARS } from '../../src/liturgy/day-view
 import { createAppEngine } from '../../src/liturgy/engine.ts';
 import { DEFAULT_SETTINGS, SETTING_CHOICES } from '../../src/preferences/settings.ts';
 import { describeReadingColumn } from '../../src/reading/reading-column.ts';
-import { resolveHeaderTitle } from '../../src/screens/mass/mass-sizes.ts';
-import {
-  resolveFeastColumn,
-  resolveFeastTitle,
-  resolveOrdinaryColumn,
-  resolveOrdinaryTitle,
-} from '../../src/screens/today/today-sizes.ts';
+import { resolveHeroColumn } from '../../src/screens/today/hero-sizes.ts';
+import { SPACE, STROKE } from '../../src/theme/tokens.ts';
 import { TITLE_FACES } from '../../src/ui/title-metrics.generated.ts';
 import {
   measureTitleWord,
-  resolvePageTitle,
+  resolveTitleSize,
   type TitleStyle,
   type TitleType,
 } from '../../src/ui/title-size.ts';
@@ -38,68 +33,48 @@ function collectTitles() {
   const database = openContentDatabase(DATABASE_PATH);
   const data = readCalendarData(database.rows);
   const engine = createAppEngine(data, createTextLookup(database.rows), DEFAULT_ENGINE_SETTINGS);
-  const titles = { ordinary: new Set<string>(), feast: new Set<string>() };
-  const masses = { alone: new Set<string>(), chosen: new Set<string>() };
+  const titles = { hero: new Set<string>(), sheet: new Set<string>() };
   const end = `${VERIFIED_YEARS.last + 1}-01-01`;
   for (let date = `${VERIFIED_YEARS.first}-01-01`; date < end; date = addDays(date, 1)) {
     const day = describeDay(engine, data, date);
-    titles[day.isFeast ? 'feast' : 'ordinary'].add(day.title);
-    for (const { title } of day.masses) masses[day.masses.length > 1 ? 'chosen' : 'alone'].add(title);
+    titles.hero.add(day.title);
+    for (const { title } of day.masses) titles.sheet.add(title);
   }
   database.close();
-  return { ...titles, ...masses };
+  return titles;
 }
 
-/** Écrans du contrôle : petits et courants, en deux hauteurs, puis une tablette. */
-const SCREENS = [320, 360, 393, 412, 700, 800].flatMap((width) =>
-  [width < 700 ? 640 : 1000, width < 700 ? 860 : 1280].flatMap((height) =>
-    [1, 1.15, 1.3, 2].map((fontScale) => ({ width, height, fontScale })),
-  ),
-);
+/** Écrans du contrôle : petits et courants, droits puis couchés, et une tablette. */
+const SCREENS = [
+  ...[320, 360, 393, 412].flatMap((width) => [640, 860].map((height) => ({ width, height }))),
+  ...[640, 800, 915].map((width) => ({ width, height: 360 })),
+  ...[700, 800].flatMap((width) => [1000, 1280].map((height) => ({ width, height }))),
+].flatMap((size) => [1, 1.15, 1.3, 2].map((fontScale) => ({ ...size, fontScale })));
 const DENSITIES = [2, 2.625, 3] as const;
 
-const readingColumns = (shape: ScreenShape) =>
-  SETTING_CHOICES.hand.map((hand) => describeReadingColumn(shape, { ...DEFAULT_SETTINGS, hand }).columnWidth);
+/** Double filet, blanc entre les deux, marge du dedans (`mass-heading-view.tsx`). */
+const SHEET_FRAME = 2 * (2 * STROKE.hair + STROKE.medium + SPACE[3]);
+const LARGEST_SHEET = 440;
+
+/** Largeurs du titre dans le feuillet de la messe : l'écran moins ses marges, ou la colonne du texte s'il est large. */
+function listSheetColumns(shape: ScreenShape): readonly number[] {
+  if (!shape.isWide) return [shape.width - 2 * SPACE[4] - SHEET_FRAME];
+  return SETTING_CHOICES.hand.map((hand) => {
+    const { columnWidth } = describeReadingColumn(shape, { ...DEFAULT_SETTINGS, hand });
+    return Math.min(columnWidth, LARGEST_SHEET) - SHEET_FRAME;
+  });
+}
 
 type Place = {
   readonly type: TitleType;
-  /** Taille de la maquette, en dp à 100 %, et son plafond en part de la largeur de l'écran. */
-  readonly wanted: (shape: ScreenShape) => readonly [size: number, widthShare: number];
+  /** Taille de la maquette D, en dp à 100 %, et son plafond en part de la largeur de l'écran ; écrits ici une seconde fois. */
+  readonly wanted: readonly [size: number, widthShare: number];
   readonly columns: (shape: ScreenShape) => readonly number[];
-  readonly resolve: (
-    shape: ScreenShape,
-    fit: { readonly title: string; readonly columnWidth: number; readonly density: number },
-  ) => TitleStyle;
 };
 
-const isLow = (shape: ScreenShape) => shape.height <= 700;
-
-/** Tailles écrites ici une seconde fois : celles que ces titres avaient avant de suivre leur mot le plus long. */
 const PLACES: Readonly<Record<keyof ReturnType<typeof collectTitles>, Place>> = {
-  ordinary: {
-    type: 'day',
-    wanted: (shape) => (shape.isTablet ? [82, 0.12] : isLow(shape) ? [38, 0.14] : [46, 0.145]),
-    columns: (shape) => [resolveOrdinaryColumn(shape)],
-    resolve: resolveOrdinaryTitle,
-  },
-  feast: {
-    type: 'part',
-    wanted: (shape) => (isLow(shape) ? [30, 0.11] : [36, 0.125]),
-    columns: (shape) => [resolveFeastColumn(shape)],
-    resolve: resolveFeastTitle,
-  },
-  alone: {
-    type: 'part',
-    wanted: (shape) => [shape.isTablet ? 48 : 36, 0.125],
-    columns: readingColumns,
-    resolve: resolvePageTitle,
-  },
-  chosen: {
-    type: 'mass',
-    wanted: (shape) => (shape.isTablet ? [60, 0.11] : [38, 0.135]),
-    columns: readingColumns,
-    resolve: resolveHeaderTitle,
-  },
+  hero: { type: 'day', wanted: [29, 0.115], columns: (shape) => [resolveHeroColumn(shape)] },
+  sheet: { type: 'part', wanted: [22, 0.1], columns: listSheetColumns },
 };
 
 const splitWords = (title: string) => title.split(' ').filter((word) => word !== '');
@@ -131,18 +106,18 @@ test('la table des chasses connaît chaque lettre des titres', () => {
 test.each(places)(
   '« %s » : chaque mot tient dans sa colonne, et rien ne change là où il tenait',
   (name) => {
-    const { type, wanted, columns, resolve } = PLACES[name];
+    const { type, wanted, columns } = PLACES[name];
+    const [size, widthShare] = wanted;
     const cut: string[] = [];
     const changed: string[] = [];
     let shrunkCount = 0;
     for (const screen of SCREENS) {
       const shape = describeScreenShape(screen, DEFAULT_SETTINGS.prayerSize);
-      const [size, widthShare] = wanted(shape);
       const before = Math.min(size * screen.fontScale, widthShare * screen.width);
       for (const columnWidth of columns(shape)) {
         for (const density of DENSITIES) {
           for (const title of titles[name]) {
-            const style = resolve(shape, { title, columnWidth, density });
+            const style = resolveTitleSize(type, shape, { title, columnWidth, density });
             const label = `${title}, ${JSON.stringify(screen)}, densité ${density}`;
             // La mise en page peut ôter un pixel à la colonne.
             const room = columnWidth - 1 / density;

@@ -33,7 +33,7 @@ const FEASTS: readonly (readonly [title: RegExp, gravure: GravureName])[] = [
   ],
   [/^Sabbato Sancto/u, 'tombeau'],
   [/Resurrectionis|octavam Paschæ|Octava Paschæ|in Albis/u, 'f-paques'],
-  [/^In Ascensione/u, 'f-ascension'],
+  [/^In (?:Vigilia Ascensionis|Ascensione)/u, 'f-ascension'],
   [/(?:Vigilia|Dominica|infra octavam|Quattuor Temporum) Pentecostes$/u, 'f-pentecote'],
   [/Trinitatis/u, 'trinite'],
   [/Corporis Christi/u, 'f-dieu'],
@@ -73,7 +73,8 @@ const GOSPELS: readonly (readonly [book: RegExp, gravure: GravureName])[] = [
   [/^\W*(?:Matt|Mt)/iu, 'ev-mt'],
   [/^\W*(?:Marc|Mc)/iu, 'ev-mc'],
   [/^\W*(?:Luc|Lc)/iu, 'ev-lc'],
-  [/^\W*(?:Joan|Io|Jn)/iu, 'ev-jn'],
+  // « Joh » : une seule référence de la base, le lundi de la deuxième semaine de Carême.
+  [/^\W*(?:Joan|Joh|Io|Jn)/iu, 'ev-jn'],
 ];
 
 /** Gravure d'un évangéliste, ou `null` si la référence n'en nomme aucun. */

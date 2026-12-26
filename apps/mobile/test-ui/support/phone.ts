@@ -58,6 +58,21 @@ export const contentSession: ContentSession = {
   retry: () => getSession().retry(),
 };
 
+/**
+ * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible. Sans cela, un
+ * test verrait ceux du test d'avant.
+ */
+function forgetSessions(): void {
+  jest
+    .requireActual<typeof import('../../src/personal/use-personal')>('../../src/personal/use-personal')
+    .reloadPersonal();
+  jest
+    .requireActual<typeof import('../../src/screens/bible/use-bible-notes')>(
+      '../../src/screens/bible/use-bible-notes',
+    )
+    .reloadBibleNotes();
+}
+
 /** Prend un téléphone neuf : il est midi, aucun réglage n'est gardé, et la base n'est pas installée. */
 export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
   const phone = new FakePhone({ embedded: DELIVERED, ...options });
@@ -67,6 +82,7 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
   };
   jest.useFakeTimers({ now: NOON });
   preferences.clear();
+  forgetSessions();
   backupPort.reset();
   session = createContentSession({ ...phone.ports, open });
   return phone;

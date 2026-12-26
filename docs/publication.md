@@ -26,6 +26,22 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Droits
 
 - [ ] `npm run verifier-droits` vert, en local et en CI.
+- [ ] **L'app exportée porte la bibliothèque publique.** Lancer `npm run contenu:app -- --publique` juste avant l'export ou le
+      build. `verifier-droits` contrôle `content/build/bibliotheque.sqlite`, pas la copie de l'app
+      (`apps/mobile/assets/content/bibliotheque.db`) : avec la version privée en place, elle partirait dans l'app.
+- [ ] **Néo-Crampon (CC BY-SA 4.0)**, seule Bible de la version publique :
+  - accord du propriétaire sur cette licence, et compatibilité avec les conditions de l'App Store
+    ([ADR 0011](decisions/0011-choix-de-la-bible-francaise.md), section 8) ;
+  - mention montrée dans « Sources et licences » de l'app et dans `THIRD_PARTY_LICENSES.md` (absente des deux au
+    26 décembre 2026 : elle ne se lit que dans un verset partagé) ;
+  - nom de qui a préparé le fichier, inconnu à ce jour ; quatre versets fautifs de l'édition en ligne à lui soumettre.
+- [ ] **Fillion, Tours, Vulgate** : privées tant que leur fichier n'a ni licence ni accord écrit. Chacune entre dans la version
+      publique dès que sa fiche passe à `libre` ou `licence_ouverte`, preuve à l'appui, pas avant.
+- [ ] **Méditations et prières françaises du chapelet** : privées tant que l'auteur, la traduction de l'Écriture et l'édition du
+      Petit Journal sont inconnus ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11, point 22). Sinon, l'app publiée dit
+      le chapelet en latin, sans méditation.
+- [ ] L'app essayée **avec la bibliothèque publique**, puis avec une bibliothèque vide : l'essai du propriétaire s'est fait avec la
+      privée.
 - [ ] Conditions des numérisations du latin clarifiées (voir [sources-et-droits.md](sources-et-droits.md)).
 - [ ] Statut du latin dans un dépôt public décidé par le propriétaire
       ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md), « Note du 23 décembre 2026 »).
@@ -53,7 +69,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Qualité
 
 - [ ] Ouverture à froid en moins de 2 s sur un Android modeste (mesure rapportée).
-- [ ] Taille de l'app relevée.
+- [ ] Taille de l'app relevée. `apps/mobile/export-budget.json` compte ensemble la base et la bibliothèque : son plafond (21 Mo)
+      est fixé sans Bible. Avec la bibliothèque publique, 24,9 Mo : le relever, avec sa raison.
 - [ ] Mode avion, très grand texte, lecteur d'écran, thèmes clair, sombre et « église ».
 - [ ] Manifeste Android final relu : permissions bloquées bien retirées.
 - [ ] Bêta fermée : TestFlight et test interne Google, sur des appareils réels Android **et** iPhone.

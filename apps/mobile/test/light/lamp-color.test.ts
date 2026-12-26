@@ -3,17 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { describeScreenShape, selectScreenMargins } from '../../src/layout/screen-shape.ts';
 import {
   computeLampStrength,
-  describeCenterInk,
   describeHalo,
   describeLampDot,
-  describeLitBead,
   fadeColor,
   type LampBase,
   type LampSetting,
 } from '../../src/light/lamp-color.ts';
 import { PRAYER_SIZES, SETTING_CHOICES } from '../../src/preferences/settings.ts';
 import { describeReadingColumn } from '../../src/reading/reading-column.ts';
-import { measureSearchDistance } from '../../src/screens/today/today-sizes.ts';
 import { COLORS, THEME_NAMES } from '../../src/theme/tokens.ts';
 
 const LIT_COLORS = ['violet', 'white', 'red', 'green', 'rose'] as const satisfies readonly LiturgicalColor[];
@@ -99,27 +96,35 @@ describe('la lampe en lecture', () => {
 
   // Distances de l'étude (section 1.3) : signes à 27 dp, encre secondaire à 47 dp, rayon de 114 dp.
   const study = { radius: 114, ink: { rubric: 27, inkSoft: 47 } };
-  const strengthOf = (theme: LampSetting['theme'], color: LiturgicalColor, base: LampBase) =>
-    computeLampStrength({ theme, color, base, ...study });
+  /** Force de la maquette pour une page qu'on lit ; un jour blanc, en clair, demande plus. */
+  const readWanted = (theme: LampSetting['theme'], color: LiturgicalColor) =>
+    theme === 'light' ? (color === 'white' ? 0.78 : 0.34) : theme === 'dark' ? 0.3 : 0.21;
 
-  // La marge d'arrondi les baisse un peu ; dans le thème « Église », le contraste a le moins de réserve.
-  it("retrouve, à deux centièmes près, les forces calculées par l'étude", () => {
-    const expected = [
-      ['dark', 'violet', 'blockLit', 0.3],
-      ['dark', 'white', 'blockLit', 0.25],
-      ['church', 'red', 'blockLit', 0.21],
-      ['church', 'white', 'blockLit', 0.13],
-      ['church', 'rose', 'blockLit', 0.18],
-      ['church', 'green', 'blockLit', 0.2],
-      ['light', 'white', 'blockLit', 0.78],
-      // L'étude avait 0,32 et 0,3 sur l'ancien fond, plus foncé : le fond crème laisse la force de la maquette.
-      ['light', 'violet', 'background', 0.34],
-      ['light', 'red', 'background', 0.34],
-    ] as const;
-    for (const [theme, color, base, strength] of expected) {
-      const difference = Math.abs(strengthOf(theme, color, base) - strength);
-      expect(difference, `${theme} ${color}`).toBeLessThanOrEqual(0.0201);
+  it('a la force de la maquette, et ne la baisse que d’autant que le contraste le demande', () => {
+    const lowered: string[] = [];
+    for (const theme of THEME_NAMES) {
+      for (const color of LIT_COLORS) {
+        for (const base of BASES) {
+          const setting = { theme, color, base, ...study };
+          const strength = computeLampStrength(setting);
+          const name = `${theme} ${color} ${base}`;
+          expect(strength, name).toBeLessThanOrEqual(readWanted(theme, color));
+          if (strength === readWanted(theme, color)) continue;
+          lowered.push(name);
+          const least = Math.min(
+            ...BASES.filter((surface) => surface === base || base === 'blockLit').flatMap((surface) => [
+              measureOnScreen(setting, surface, 'rubric', 27),
+              measureOnScreen(setting, surface, 'inkSoft', 47),
+            ]),
+          );
+          // 4,5:1, plus la marge d'arrondi et un pas de la recherche : pas plus sombre qu'il ne faut.
+          expect(least, name).toBeLessThan(4.62);
+        }
+      }
     }
+    // En clair, le fond crème laisse la force de la maquette ; « Église » a le moins de réserve.
+    expect(lowered.filter((name) => name.startsWith('light'))).toEqual([]);
+    expect(lowered.filter((name) => name.startsWith('church')).length).toBeGreaterThan(0);
   });
 });
 
@@ -133,48 +138,27 @@ describe('le halo', () => {
     expect(describeHalo({ theme: 'light', color: 'black', ...far })).toBeNull();
   });
 
-  it.each(THEME_NAMES)('sur Aujourd’hui, garde 4,5:1 à l’encre secondaire, thème %s', (theme) => {
-    // 108 % : la plus grande taille où un écran de 320 dp garde la lampe d'une fête au milieu.
-    const small = [1.05, 1.08].map((fontScale) => ({ width: 320, height: 640, fontScale }));
-    for (const { width, height, fontScale } of [...WINDOWS, ...small]) {
-      const shape = describeScreenShape({ width, height, fontScale }, 20);
-      const { rail, margin, threadX } = selectScreenMargins(shape);
-      const besideThread = rail + margin - threadX;
-      const besideCenter = measureSearchDistance(shape);
-      const lamps = [
-        {
-          radius: Math.min(width * 0.58, height * 0.34),
-          ink: { inkSoft: besideThread, rubric: null },
-          distance: besideThread,
-        },
-        // Le petit texte est là où l'écran le met, pas là où la lampe le compte.
-        {
-          radius: Math.min(width * 0.74, height * 0.44),
-          ink: describeCenterInk(besideCenter),
-          distance: besideCenter,
-        },
-      ];
-      for (const { radius, ink, distance } of lamps) {
-        for (const color of LIT_COLORS) {
-          const setting = { theme, color, base: 'background', radius, ink } as const;
-          expect(measureOnScreen(setting, 'background', 'inkSoft', distance)).toBeGreaterThanOrEqual(4.5);
-        }
+  it.each(THEME_NAMES)('à l’installation, garde 4,5:1 à l’encre secondaire, thème %s', (theme) => {
+    for (const { width, height, fontScale } of WINDOWS) {
+      const { rail, margin, threadX } = selectScreenMargins(
+        describeScreenShape({ width, height, fontScale }, 20),
+      );
+      const inkSoft = rail + margin - threadX;
+      const radius = Math.min(width * 0.58, height * 0.34);
+      for (const color of LIT_COLORS) {
+        const setting = { theme, color, base: 'background', radius, ink: { inkSoft, rubric: null } } as const;
+        expect(measureOnScreen(setting, 'background', 'inkSoft', inkSoft)).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
 
-  it('au milieu, un texte lointain ne change pas la lampe', () => {
-    expect(describeCenterInk(84)).toEqual({ inkSoft: 80, rubric: null });
-    expect(describeCenterInk(58)).toEqual({ inkSoft: 58, rubric: null });
-  });
-
   it('fond la couleur avec le fond : en clair elle l’assombrit, dans le noir elle l’éclaire', () => {
-    // #f4efe4 × #6a3d9e, puis #060301 et #94607a en « screen ».
+    // #f4efe4 × #4d2569, puis #0a0705 et #94607a en « screen ».
     expect(describeHalo({ theme: 'light', color: 'violet', ...far })).toBe(
-      'radial-gradient(circle closest-side, rgba(101,57,141,0.34) 0%, rgba(101,57,141,0.1428) 34%, ' +
-        'rgba(101,57,141,0.0408) 66%, rgba(101,57,141,0) 100%)',
+      'radial-gradient(circle closest-side, rgba(74,35,94,0.34) 0%, rgba(74,35,94,0.1428) 34%, ' +
+        'rgba(74,35,94,0.0408) 66%, rgba(74,35,94,0) 100%)',
     );
-    expect(describeHalo({ theme: 'church', color: 'violet', ...far })).toContain('rgba(151,98,123,0.26) 0%');
+    expect(describeHalo({ theme: 'church', color: 'violet', ...far })).toContain('rgba(152,100,125,0.26) 0%');
   });
 
   it('finit dans sa propre couleur, pas dans du noir transparent', () => {
@@ -184,39 +168,13 @@ describe('le halo', () => {
 
 describe('la pastille', () => {
   it('porte la couleur du jour, cernée', () => {
-    expect(describeLampDot('light', 'white')).toEqual({ fill: '#ffffff', border: COLORS.light.contour });
-    // 55 % de #a78be0 et 45 % de #e2e7e3.
-    expect(describeLampDot('dark', 'violet')).toEqual({ fill: '#a78be0', border: 'rgba(194,180,225,1)' });
+    expect(describeLampDot('light', 'white')).toEqual({ fill: '#fffdf7', border: COLORS.light.contour });
+    // 55 % de #a78be0 et 45 % de #ece3d0.
+    expect(describeLampDot('dark', 'violet')).toEqual({ fill: '#a78be0', border: 'rgba(198,179,217,1)' });
   });
 
   it('est éteinte en noir : le fond, cerné', () => {
     const { background, contour } = COLORS.church;
     expect(describeLampDot('church', 'black')).toEqual({ fill: background, border: contour });
-  });
-});
-
-describe('le grain du chapelet', () => {
-  it('prend la couleur du jour, et le rouge des rubriques un jour noir ou sans couleur', () => {
-    for (const theme of THEME_NAMES) {
-      const { rubric, liturgical } = COLORS[theme];
-      expect(describeLitBead(theme, 'violet').fill).toBe(liturgical.violet);
-      expect(describeLitBead(theme, 'black')).toEqual({ fill: rubric, ring: rubric });
-      expect(describeLitBead(theme, null)).toEqual({ fill: rubric, ring: rubric });
-    }
-  });
-
-  it.each(THEME_NAMES)('son anneau se voit sur le fond, 3:1 au moins, thème %s', (theme) => {
-    const background = measureLuminance(readChannels(COLORS[theme].background));
-    for (const color of [...LIT_COLORS, 'black'] as const) {
-      const { ring } = describeLitBead(theme, color);
-      const channels = ring.startsWith('#')
-        ? readChannels(ring)
-        : ring
-            .match(/[\d.]+/g)!
-            .slice(0, 3)
-            .map(Number);
-      const [low, high] = [measureLuminance(channels), background].sort((x, y) => x - y) as [number, number];
-      expect((high + 0.05) / (low + 0.05), color).toBeGreaterThanOrEqual(3);
-    }
   });
 });

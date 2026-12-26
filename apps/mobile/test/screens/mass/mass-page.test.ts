@@ -2,9 +2,13 @@
 // paraissent que les premiers mots cherchés par les repères.
 import type { ComposedOrdinary, MassPart } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
-import type { DisplaySettings } from '../../../src/prayer-text/display-blocks.ts';
 import { findMarkBlocks } from '../../../src/reading/reading-marks.ts';
-import { buildMassPage, type MassPage, type MassPageBlock } from '../../../src/screens/mass/mass-page.ts';
+import {
+  buildMassPage,
+  type MassPage,
+  type MassPageBlock,
+  type MassPageSettings,
+} from '../../../src/screens/mass/mass-page.ts';
 import {
   LOREM,
   mass,
@@ -21,7 +25,7 @@ import {
 const build = (
   parts: readonly MassPart[],
   options: Partial<ComposedOrdinary> = {},
-  settings: Partial<DisplaySettings> = {},
+  settings: Partial<MassPageSettings> = {},
   isToday = true,
 ): MassPage => buildMassPage(mass(parts, options), NO_TEXTS, { ...SETTINGS, ...settings }, isToday);
 
@@ -81,6 +85,18 @@ describe('parties', () => {
     expect(page.marks.map(({ id }) => id)).toEqual(['kyrie']);
     expect(outline(page)).toEqual(['kyrie-title partTitle', 'kyrie-1 signed']);
     expect(readLegends(page)).toEqual(['S. : prêtre.']);
+  });
+
+  test('sans les prières après la messe basse, rien d’autre ne change, et aucune ligne ne les dit omises', () => {
+    const leonine = part('leonine-prayers', [paragraph(piece(LOREM))]);
+    const others = build([KYRIE, COLLECT]);
+    for (const prayers of [leonine, omittedPart('leonine-prayers')]) {
+      expect(build([KYRIE, COLLECT, prayers], {}, { showLowMassPrayers: false })).toEqual(others);
+      const { parts, blocks } = build([KYRIE, COLLECT, prayers], {}, { showLowMassPrayers: true });
+      expect(parts.map(({ id }) => id)).toEqual(['kyrie', 'collect', 'leonine-prayers']);
+      expect(blocks.slice(0, others.blocks.length)).toEqual(others.blocks);
+      expect(blocks.length).toBeGreaterThan(others.blocks.length);
+    }
   });
 
   test('le texte continu porte le nom de son jour, sans légende', () => {

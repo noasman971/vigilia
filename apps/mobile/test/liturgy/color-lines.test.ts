@@ -1,7 +1,7 @@
 import type { ColorPartId, LiturgicalColor } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
 import { nameCelebration } from '../../src/liturgy/celebration-name.ts';
-import { describeColorLines, describeColors, selectLampColor } from '../../src/liturgy/color-lines.ts';
+import { describeColorLines, describeColors } from '../../src/liturgy/color-lines.ts';
 import type { ColorView, DayView, MassSummary } from '../../src/liturgy/day-view.ts';
 
 type PartList = readonly (readonly [ColorPartId, LiturgicalColor])[];
@@ -129,22 +129,4 @@ test('nameCelebration ne change de nom que pour les deux textes continus', () =>
   expect(nameCelebration({ isFullText: false }, 5)).toBe('Messe');
   expect(nameCelebration({ isFullText: true }, 5)).toBe('Action liturgique');
   expect(nameCelebration({ isFullText: true }, 6)).toBe('Vigile pascale');
-});
-
-describe('selectLampColor', () => {
-  test('la couleur du jour', () => {
-    expect(selectLampColor(day(view('violet', [], 'rose'), [mass(view('violet', [], 'rose'))]))).toBe(
-      'violet',
-    );
-    expect(selectLampColor(day(view('violet'), [mass(view('white'))]))).toBe('violet');
-  });
-
-  test('noire pour les défunts ; violette le Vendredi saint, comme son office', () => {
-    expect(selectLampColor(day(view('black'), [mass(view('black'))]))).toBe('black');
-    expect(selectLampColor(day(view('violet'), [mass(GOOD_FRIDAY, true)], 5))).toBe('violet');
-  });
-
-  test('aucune couleur sans calcul', () => {
-    expect(selectLampColor(day(null, [mass(null)]))).toBeNull();
-  });
 });

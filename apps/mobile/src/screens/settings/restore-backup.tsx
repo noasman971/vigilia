@@ -19,8 +19,10 @@ import {
   describeLeftAside,
   describeRefusal,
   describeReplacement,
+  describeUntouched,
 } from './my-data-words';
 import { Outcome, useOutcome } from './outcome';
+import { useTakeFormerNotes } from './use-take-former-notes';
 
 type ReadyBackup = Extract<BackupReading<Novena>, { readonly kind: 'ready' }>;
 
@@ -33,6 +35,7 @@ type RestoreBackupProps = {
 /** « Restaurer une sauvegarde » : choisir un fichier, lire ce qu'il remplace, confirmer. Refusé, il ne change rien. */
 export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) {
   const { reloadSettings } = useSettings();
+  const takeFormerNotes = useTakeFormerNotes();
   const { sentence, show, forget, hold, showHeld } = useOutcome();
   const [backup, setBackup] = useState<ReadyBackup | null>(null);
   const [isAsking, setAsking] = useState(false);
@@ -54,6 +57,8 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
   const restore = ({ content }: ReadyBackup) => {
     setAsking(false);
     try {
+      // D'abord : reprises après, d'anciennes marques se mêleraient à celles du fichier.
+      takeFormerNotes();
       restoreBackup(content, preferences.setAll);
     } catch (error) {
       console.warn('Restauration impossible.', error);
@@ -97,9 +102,11 @@ type BackupSummaryProps = { readonly backup: ReadyBackup; readonly hasReminders:
 function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
   const { createdOn, content, leftAside } = backup;
   const bringsReminders = content.reminders.reminders.length > 0;
+  const parts = { hasPersonal: content.personal !== null, hasBibleNotes: content.bibleNotes !== null };
   const sentences = [
     createdOn === null ? null : describeBackupDay(createdOn),
-    describeReplacement(hasReminders),
+    describeReplacement(hasReminders, parts),
+    describeUntouched(parts),
     bringsReminders ? DATA_TEXTS.silentReminders : null,
     describeLeftAside(leftAside),
   ];

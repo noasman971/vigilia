@@ -35,9 +35,10 @@ const findPartsButton = () => screen.getByRole('button', { name: /^Parties, / })
 
 const findReturnButton = () => screen.queryByRole('button', { name: /^Revenir à : / });
 
-/** Cherche depuis Aujourd'hui, et ouvre le premier résultat qui porte ce nom. */
+/** Cherche depuis Découvrir, et ouvre le premier résultat qui porte ce nom. */
 async function openResult(typed: string, name: RegExp) {
   const user = userEvent.setup();
+  await user.press(screen.getByRole('tab', { name: 'Découvrir' }));
   await user.press(screen.getByRole('button', { name: 'Rechercher' }));
   await user.type(screen.getByLabelText('Chercher dans les textes de la messe'), typed);
   await user.press(await screen.findByRole('button', { name }, { timeout: 30_000 }));
@@ -45,18 +46,18 @@ async function openResult(typed: string, name: RegExp) {
 }
 
 /** Ouvre la messe, la laisse sous un autre onglet, et cherche. */
-async function searchFromToday(typed: string, name: RegExp, whileHidden: () => void | Promise<void>) {
+async function searchFromHome(typed: string, name: RegExp, whileHidden: () => void | Promise<void>) {
   const user = userEvent.setup();
   await openApp('/messe');
   await layOut(VIEWPORT_HEIGHT);
   expect(findPartsButton()).toHaveAccessibleName(/Prières au bas de l’autel/);
-  await user.press(screen.getByRole('tab', { name: 'Aujourd’hui' }));
+  await user.press(screen.getByRole('tab', { name: 'Accueil' }));
   await whileHidden();
   await openResult(typed, name);
 }
 
 it('va à la prière, et propose de revenir à la partie quittée', async () => {
-  await searchFromToday('unde et memores', /^Canon, /, () => undefined);
+  await searchFromHome('unde et memores', /^Canon, /, () => undefined);
   expect(screen.getByRole('button', { name: /^Revenir à : Prières au bas de l’autel/ })).toBeOnTheScreen();
   // Dans une case faite à sa mesure, Android 15 le couperait en deux (`src/ui/app-text.tsx`).
   expect(screen.getByText(/^Revenir à\s: /)).toHaveStyle({ flexGrow: 1, flexShrink: 1 });
@@ -66,7 +67,7 @@ it('va à la prière, et propose de revenir à la partie quittée', async () => 
 });
 
 it('cachée quand on la demande, elle y va dès qu’elle se remet en page', async () => {
-  await searchFromToday('unde et memores', /^Canon, /, async () => {
+  await searchFromHome('unde et memores', /^Canon, /, async () => {
     page.isLaidOut = false;
     await layOut(0);
   });
@@ -77,7 +78,7 @@ it('cachée quand on la demande, elle y va dès qu’elle se remet en page', asy
 });
 
 it('les prières repliées s’ouvrent, puis la page y va', async () => {
-  await searchFromToday('salve regina', /^Prières après la messe basse, /, () => undefined);
+  await searchFromHome('salve regina', /^Prières après la messe basse, /, () => undefined);
   expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeExpanded();
   await layOutAgain();
   expect(findPartsButton()).toHaveAccessibleName(/Prières après la messe basse/);

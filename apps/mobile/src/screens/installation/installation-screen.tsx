@@ -43,7 +43,7 @@ function InstallationPage({ state, onRetry }: InstallationPageProps) {
   const lampShare = useGlidingValue(view.lampShare, duration.slow);
   return (
     <Screen>
-      <DayLamp color="white" placement="thread" top={lampShare * shape.height} />
+      <DayLamp color="white" top={lampShare * shape.height} />
       <InstallationText view={view}>
         {view.progress !== null && <Progress progress={view.progress} />}
         {view.canRetry && (

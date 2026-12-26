@@ -26,7 +26,7 @@ describe('writeOmissionLine', () => {
     ['gospel-dialogue', 'Pas de Dominus vobiscum avant la Passion.'],
     ['prayer-for-peace', 'Pas de prière pour la paix aujourd’hui.'],
     ['kiss-of-peace', 'Pas de baiser de paix aujourd’hui.'],
-    ['communion-of-the-faithful', 'Communion des fidèles : ce texte viendra plus tard.'],
+    ['communion-of-the-faithful', 'Communion des fidèles : ce texte manque.'],
     ['blessing', 'Pas de bénédiction aujourd’hui.'],
   ])('dans une partie : %s', (item, line) => {
     expect(writeOmissionLine('collect', omission(item), TODAY)).toBe(line);
