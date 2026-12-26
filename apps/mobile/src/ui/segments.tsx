@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
-import { RADIUS, SPACE, STROKE } from '../theme/tokens';
+import { RADIUS, SPACE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
 import { AppText } from './app-text';
 import { Touchable } from './touchable';
@@ -20,14 +20,14 @@ export type SegmentsProps<T> = {
   readonly isCompact?: boolean;
 };
 
-/** Choix fermé, tous les choix visibles. Le choix en cours se voit au fond, à la graisse et au trait. */
+/** Choix fermé, tous les choix visibles, dans une pastille. Le choix en cours est plein, et dit au lecteur d'écran. */
 export function Segments<T extends string | number>(props: SegmentsProps<T>) {
   const { label, value, choices, onChange, isCompact = false } = props;
   const { colors, shape } = useAppTheme();
   return (
     <View
       accessibilityRole="radiogroup"
-      style={[styles.group, shape.isVeryNarrow && styles.column, { borderColor: colors.contour }]}
+      style={[styles.group, shape.isVeryNarrow && styles.column, { backgroundColor: colors.block }]}
     >
       {choices.map((choice) => {
         const isChosen = choice.value === value;
@@ -38,21 +38,15 @@ export function Segments<T extends string | number>(props: SegmentsProps<T>) {
             accessibilityLabel={`${label} : ${choice.label}`}
             accessibilityState={{ checked: isChosen }}
             onPress={() => onChange(choice.value)}
-            style={[
-              styles.choice,
-              isCompact && styles.compact,
-              { borderColor: colors.hairline },
-              isChosen && { backgroundColor: colors.selected },
-            ]}
+            style={[styles.choice, isCompact && styles.compact, isChosen && { backgroundColor: colors.ink }]}
           >
             <AppText
-              type={isCompact ? 'small' : 'ui'}
-              family={isChosen ? FONT.textSemiBold : FONT.textMedium}
-              style={styles.label}
+              type="label"
+              family={isChosen ? FONT.touchStrong : FONT.touch}
+              style={[styles.label, { color: isChosen ? colors.background : colors.inkSoft }]}
             >
               {choice.label}
             </AppText>
-            {isChosen && <View style={[styles.mark, { backgroundColor: colors.ink }]} />}
           </Touchable>
         );
       })}
@@ -61,24 +55,9 @@ export function Segments<T extends string | number>(props: SegmentsProps<T>) {
 }
 
 const styles = StyleSheet.create({
-  group: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    overflow: 'hidden',
-    borderWidth: STROKE.contour,
-    borderRadius: RADIUS.medium,
-  },
+  group: { flexDirection: 'row', flexWrap: 'wrap', padding: 3, borderRadius: RADIUS.large },
   column: { flexDirection: 'column', flexWrap: 'nowrap' },
-  // Filets en haut et à gauche, décalés d'un trait : le cadre cache ceux du bord, même sur deux lignes.
-  choice: {
-    flexGrow: 1,
-    paddingHorizontal: SPACE[2],
-    borderTopWidth: STROKE.hair,
-    borderLeftWidth: STROKE.hair,
-    marginTop: -STROKE.hair,
-    marginLeft: -STROKE.hair,
-  },
+  choice: { flexGrow: 1, paddingHorizontal: SPACE[2], borderRadius: RADIUS.round },
   compact: { paddingHorizontal: SPACE[1] },
   label: { textAlign: 'center' },
-  mark: { position: 'absolute', left: 0, right: 0, bottom: 0, height: STROKE.strong },
 });

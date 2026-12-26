@@ -45,7 +45,7 @@ const FACES = {
 
 /** Lettres des titres latins (test-content/screens/title-sizes.test.ts échoue s'il en manque une). */
 const TITLE_CHARACTERS = [...range('A', 'Z'), ...range('a', 'z'), ...'ÆŒæœéëñ.,'];
-const TITLE_FACES = ['Cormorant_500Medium', 'Cormorant_600SemiBold'];
+const TITLE_FACES = ['NotoSans_600SemiBold'];
 
 /** Police ouverte : début de chaque table, et lecture d'entiers gros-boutistes. */
 function openFont(name) {
@@ -280,7 +280,7 @@ function describePrayerMetrics() {
   const faces = Object.fromEntries(Object.entries(FACES).map(([name, face]) => [name, measureFace(face)]));
   const heights = {
     text: measureHeights('EBGaramond_400Regular'),
-    title: measureHeights('Cormorant_500Medium'),
+    title: measureHeights('EBGaramond_500Medium'),
   };
   return `
     /**
@@ -297,16 +297,16 @@ function describePrayerMetrics() {
     /** Chasses et crénage. Les chiffres sont les elzéviriens ; « smallCaps » n'a que les lettres qui en ont une. */
     export const FACES = ${writeJson(faces)} as Readonly<Record<FaceName, FaceMetrics>>;
 
-    /** Boîte d'une capitale de Cormorant 500. */
+    /** Boîte d'une capitale d’EB Garamond 500. */
     export type CapitalBox = { readonly xMin: number; readonly xMax: number; readonly yMin: number };
 
     /** Capitales qui peuvent servir de lettrine. */
-    export const CAPITAL_BOXES: Readonly<Record<string, CapitalBox>> = ${JSON.stringify(measureCapitals('Cormorant_500Medium'))};
+    export const CAPITAL_BOXES: Readonly<Record<string, CapitalBox>> = ${JSON.stringify(measureCapitals('EBGaramond_500Medium'))};
 
     /** Hauteurs d'une police, en part du corps. */
     export type FontHeights = { readonly ascent: number; readonly descent: number; readonly capHeight: number };
 
-    /** EB Garamond (texte) et Cormorant (titres et lettrines). */
+    /** EB Garamond, texte et lettrines. */
     export const FONT_HEIGHTS: Readonly<Record<'text' | 'title', FontHeights>> = ${JSON.stringify(heights)};
   `;
 }

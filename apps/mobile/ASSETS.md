@@ -53,3 +53,75 @@ Trois images, les seules exigées par `app.json` : la lampe sur son fil, motif d
 - Fond de l'icône Android et de l'écran de démarrage : `#060301`, le noir chaud du thème Église.
 
 Les images du modèle d'Expo (logo d'Expo) ont été retirées le 23 décembre 2026.
+
+# Gravures
+
+53 gravures anciennes (`assets/gravures/`, 5,48 Mo), toutes du domaine public ou sous CC0 ; aucune image faite par
+IA. `vignette` est un détail d'`etienne`. Page d'origine, licence et SHA-256 de l'original et du fichier de
+l'app : `content/sources/assets.json`.
+
+- **D'où elles viennent** : Rijksmuseum, Metropolitan Museum, Cleveland Museum of Art, Internet Archive et Wikimedia
+  Commons. Les seize `f-…` viennent du bréviaire romain de Pustet (Ratisbonne, 1888) ; leurs droits ont été examinés
+  pour l'édition, pas planche par planche.
+- **Pochoir** : chaque original a été recadré et passé en gris, hors du dépôt. `scripts/build-gravures.mjs` en fait
+  un fichier noir dont l'encre est dans le canal alpha (720 px de large au plus). L'app donne la couleur par
+  `tintColor`. Il écrit aussi `src/gravures/gravure-names.ts` et `gravure-files.ts`.
+- Refaire, depuis `apps/mobile` : `node scripts/build-gravures.mjs <dossier des gravures> <dossier de sharp>`, puis
+  mettre à jour les SHA-256 de `content/sources/assets.json`. `sharp` s'installe hors du dépôt. Une autre version de
+  `sharp` peut compresser autrement.
+
+| Nom | Sujet | Auteur | Date |
+|---|---|---|---|
+| `beichte` | Die Beichtenden (Les pénitents) | Ludwig Passini (1832-1903) | 1870-1889 |
+| `cahier` | Moine lisant | David van der Kellen (1804-1879) | entre 1814 et 1859 |
+| `calice` | À l'élévation du calice (planche 22 des Tableaux de la messe) | Sébastien Leclerc I (1637-1714) | 1661 |
+| `chapelet` | Mains au chapelet, détail de la Vieille femme au chapelet | Abraham Bloemaert (1566-1651) | vers 1625-1630 |
+| `choeur` | Moines chantant au chœur | Jean-Jacques de Boissieu (1736-1810) | 1795 |
+| `cierge` | Bougie allumée dans une chambre vide | Jacques Callot (1592-1635) | entre 1621 et 1635 |
+| `cloche` | Cloche « Maria hilf » (détail de la planche des cloches) | peut-être Jörg Breu l'Ancien (vers 1475-1537) | entre 1490 et 1537 |
+| `confession` | Pénitents autour du confessionnal (« Pardonnez-nous nos offenses », supposé) | Joseph von Führich (1800-1876) | 1840 |
+| `etienne` | Saints Étienne, Sixte et Laurent | Albrecht Dürer (1471-1528) | 1504-1505 |
+| `ev-jn` | St. John, avec l'aigle | Antonio Tempesta (1555-1630), monogramme visible | 1591 (Rome) ; fac-similé de 1873 |
+| `ev-lc` | St. Luke, avec le bœuf ailé | Antonio Tempesta (1555-1630), monogramme visible | 1591 (Rome) ; fac-similé de 1873 |
+| `ev-mc` | St. Mark, avec le lion ailé | Antonio Tempesta (1555-1630) | 1591 (Rome) ; fac-similé de 1873 |
+| `ev-mt` | St. Matthew, avec l'ange | Antonio Tempesta (1555-1630) | 1591 (Rome) ; fac-similé de 1873 |
+| `f-annonciation` | L’Annonciation : l’ange Gabriel et la Vierge | très probablement Johann Evangelist Klein (1823-1883), monogramme vu | 1874 (date lue sur la planche) |
+| `f-ascension` | Le Christ s’élève devant la Vierge et les apôtres | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-assomption` | Le Christ accueille sa Mère au ciel | Fr. Max Schmalzl (1850-1930) | 1885 |
+| `f-coeur` | Le Christ en gloire montrant son Cœur | Fr. Max Schmalzl (1850-1930) | 1885 |
+| `f-dieu` | « Ecce panis angelorum » : le Saint-Sacrement adoré par les anges | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-epiphanie` | L’adoration des mages | probablement Johann Evangelist Klein (1823-1883) | 1888 au plus tard |
+| `f-immaculee` | La Vierge en gloire, le serpent sous ses pieds, entre quatre anges | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-innocents` | L’Enfant Jésus en gloire entre les Innocents | très probablement Johann Evangelist Klein (1823-1883) | 1881 (lue sur la planche) |
+| `f-jean` | S. Jean et l’aigle | Fr. Max Schmalzl (1850-1930) | 1888 au plus tard |
+| `f-joseph` | S. Joseph, patron de l’Église universelle, au-dessus de Saint-Pierre de Rome | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-michel` | S. Michel entre les chœurs des anges | Fr. Max Schmalzl (1850-1930), signé F.M.S. | 1888 au plus tard |
+| `f-noel` | L’Enfant entre Marie et Joseph | graveur non établi (atelier de Pustet, peut-être Johann Klein, 1823-1883) | 1888 au plus tard |
+| `f-paques` | Le Christ sort du tombeau devant les gardes | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-pentecote` | La Vierge et les apôtres sous la colombe | graveur non établi (atelier de Pustet) | 1888 au plus tard |
+| `f-pierre` | « Pais mes brebis » : le Christ confie le troupeau à S. Pierre | très probablement Johann Evangelist Klein (1823-1883) | 1888 au plus tard |
+| `f-toussaint` | L’Agneau adoré par les saints | Fr. Max Schmalzl (1850-1930), monogramme vu | 1888 au plus tard |
+| `jour` | Femme en prière devant un crucifix (« Ne cherchons plus d'autre manière… ») | Albert Flamen (vers 1620 - après 1669) | milieu du XVIIe siècle |
+| `livres` | Het twede is beter (Le second est meilleur) : femme au livre et à la bougie (titre du livre d’origine non établi) | Jan Luyken (1649-1712) | 1687 |
+| `m-agonie` | The Agony in the Garden (The First Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-annonciation` | The Annunciation (The First Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-ascension` | The Ascension (The Second Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-assomption` | The Assumption of the B. V. Mary into Heaven (The Fourth Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-couronnement` | The Coronation of the Blessed Virgin (The Fifth Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-crucifiement` | The Crucifixion of our Lord Jesus Christ (The Fifth Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-epines` | The Crowning with Thorns (The Third Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-flagellation` | The Scourging at the Pillar (The Second Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-nativite` | The Nativity (The Third Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-pentecote` | The Descent of the Holy Ghost (The Third Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-portement` | The Carriage of the Cross (The Fourth Sorrowful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-presentation` | The Presentation (The Fourth Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-recouvrement` | The Finding of our Lord in the Temple (The Fifth Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-resurrection` | The Resurrection (The First Glorious Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `m-visitation` | The Visitation (The Second Joyful Mystery) | graveur non établi (bloc publié dès 1854) | 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date |
+| `matin` | Sonntagsmorgen (« Geheiliget werde dein Name »), feuille 3 du Vater Unser | Ludwig Richter (1803-1884) | 1856 |
+| `matinee` | Morgenandacht (La prière du matin) | Ludwig Richter (1803-1884), dessin ; graveur non établi | avant 1884, sans doute vers 1861 |
+| `midi` | Dankgebet der Schnitter (prière d'action de grâces des moissonneurs) | Ludwig Richter (1803-1884) | 1866 (tirage numérisé : recueil daté 1919) |
+| `nuit` | Friedhof und Kapelle im Schnee (chapelle et cimetière sous la neige), Hymne XII | Ludwig Richter (1803-1884) | 1846 |
+| `office` | Reading the Office (Le bréviaire) | Alphonse Legros (1837-1911) | 1868 |
+| `soir` | Führe uns nicht in Versuchung, partie droite (trois jeunes filles sur le chemin de l'église) | Ludwig Richter (1803-1884) | 1856 |
+| `vignette` | Saints Étienne, Sixte et Laurent (détail) | Albrecht Dürer (1471-1528) | 1504-1505 |

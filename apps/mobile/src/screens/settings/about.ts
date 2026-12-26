@@ -12,10 +12,10 @@ export type FontCredit = {
 /** Avis repris des fichiers de licence des paquets `@expo-google-fonts`. */
 export const FONT_CREDITS: readonly FontCredit[] = [
   {
-    name: 'Cormorant',
-    filePrefix: 'Cormorant_',
-    copyright: 'Copyright 2015 the Cormorant Project Authors',
-    url: 'https://github.com/CatharsisFonts/Cormorant',
+    name: 'Noto Sans',
+    filePrefix: 'NotoSans_',
+    copyright: 'Copyright 2022 The Noto Project Authors',
+    url: 'https://github.com/notofonts/latin-greek-cyrillic',
   },
   {
     name: 'EB Garamond',

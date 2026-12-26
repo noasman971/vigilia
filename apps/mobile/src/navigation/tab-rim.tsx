@@ -13,15 +13,15 @@ import { AppText } from '../ui/app-text';
 import { Icon } from '../ui/icon';
 import { Touchable } from '../ui/touchable';
 import { SlidingBar } from './sliding-bar';
-import { arrangeTabs, describeTabIcon, hasRoomForIcon, type TabCell } from './tabs';
+import { arrangeTabs, describeTabIcon, HIDDEN_TABS, hasRoomForIcon, type Tab, type TabCell } from './tabs';
 import { useBottomSpace } from './use-bottom-space';
 
 /** Largeur de la barre sur tablette, en dp : les onglets restent sous le pouce. */
 const TABLET_WIDTH = 620;
 /** Le trait de l'onglet actif laisse cette part de chaque côté. */
-const MARK_INSET = '22%';
+const MARK_INSET = '20%';
 
-/** Barre des quatre onglets : icône et nom, sur deux rangées si le texte est grand. */
+/** Barre des cinq onglets : icône et nom, sur deux rangées si le texte est grand. */
 export function TabRim() {
   const { settings } = useSettings();
   const { hasTwoTabRows, tabRowHeight, readingRimHeight, readingSpace, inset } = useBottomSpace();
@@ -95,8 +95,10 @@ function TabButton({ cell, row, height }: TabButtonProps) {
   const { colors, shape } = useAppTheme();
   const { hasIconsBeside } = useBottomSpace();
   const { tab, share } = cell;
-  const { isFocused, onPress, onLongPress } = useTabTrigger({ name: tab.name }).triggerProps;
-  const tone = isFocused ? 'ink' : 'inkSoft';
+  const { isFocused: isOnTab, onPress, onLongPress } = useTabTrigger({ name: tab.name }).triggerProps;
+  const isUnderTab = useIsUnderTab(tab.name);
+  const isFocused = isOnTab || isUnderTab;
+  const ink = isFocused ? colors.onRim : colors.onRimSoft;
   const { size, start, gap } = describeTabIcon(shape);
   const beside = [styles.besideIcon, { paddingLeft: start, gap }];
   return (
@@ -109,28 +111,32 @@ function TabButton({ cell, row, height }: TabButtonProps) {
       style={[{ flex: share, height }, hasIconsBeside ? beside : styles.underIcon]}
     >
       {(!hasIconsBeside || hasRoomForIcon(cell, row, shape)) && (
-        <Icon name={tab.icon} size={size} color={colors[tone]} />
+        <Icon name={tab.icon} size={size} color={ink} />
       )}
       <AppText
-        type="small"
-        tone={tone}
-        family={isFocused ? FONT.textSemiBold : FONT.textMedium}
+        type="tab"
+        family={isFocused ? FONT.touchStrong : FONT.touch}
         numberOfLines={1}
+        style={{ color: ink }}
       >
         {tab.label}
       </AppText>
-      {isFocused && (
-        <View
-          style={[hasIconsBeside ? styles.markBeside : styles.markAbove, { backgroundColor: colors.ink }]}
-        />
-      )}
+      {isFocused && <View style={[hasIconsBeside ? styles.markBeside : styles.markAbove, styles.mark]} />}
     </Touchable>
   );
 }
 
+/** Vrai si l'écran ouvert est rangé sous cet onglet : l'office et les prières, sous Découvrir. */
+function useIsUnderTab(name: Tab['name']): boolean {
+  const pathname = usePathname();
+  return HIDDEN_TABS.some(({ path, parent }) => parent === name && path === pathname);
+}
+
 const styles = StyleSheet.create({
+  // Le trait rouge de la maquette, sur la barre brune des trois thèmes.
+  mark: { backgroundColor: '#c8372f' },
   row: { flexDirection: 'row' },
-  underIcon: { alignItems: 'center' },
+  underIcon: { alignItems: 'center', gap: 2 },
   besideIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
   markAbove: {
     position: 'absolute',

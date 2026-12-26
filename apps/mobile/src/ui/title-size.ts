@@ -92,8 +92,8 @@ export function resolveTitleSize(
 }
 
 const PAGE_TITLE = {
-  phone: { size: 36, widthShare: 0.125, leading: 1.1 },
-  tablet: { size: 48, widthShare: 0.125, leading: 1.1 },
+  phone: { size: 25, widthShare: 0.105, leading: 1.2 },
+  tablet: { size: 34, widthShare: 0.105, leading: 1.2 },
 } as const satisfies Record<string, TypeSize>;
 
 /** Titre au milieu d'une page de titre : la messe, une heure de l'office (maquette C). */

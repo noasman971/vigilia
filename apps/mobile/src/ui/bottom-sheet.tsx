@@ -183,7 +183,7 @@ function useSteadyBars(visible: boolean) {
 }
 
 /**
- * Cadre : un seul grand coin rond, du côté du fil ; sur tablette, une colonne sous le pouce. Le contenu s'écarte
+ * Cadre aux coins ronds ; sur tablette, une colonne sous le pouce. Le contenu s'écarte
  * de l'encoche des bords que le cadre touche.
  */
 function useSheetFrame(variant: SheetVariant): ViewStyle {
@@ -195,13 +195,12 @@ function useSheetFrame(variant: SheetVariant): ViewStyle {
     ...styles.sheet,
     paddingLeft: shape.isWide && !isLeftHand ? 0 : left,
     paddingRight: shape.isWide && isLeftHand ? 0 : right,
-    ...(isLeftHand ? styles.roundRight : styles.roundLeft),
     ...(shape.isWide && (isLeftHand ? styles.columnLeft : styles.columnRight)),
     // En dp, jamais en « % » : Android ouvre la fenêtre sans la place des barres, puis l'agrandit, et la feuille ne
     // reprendrait sa part qu'au premier changement de son contenu. Elle montait alors sous le doigt.
     maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)),
-    backgroundColor: colors.blockLit,
-    borderColor: colors.contour,
+    backgroundColor: colors.background,
+    borderColor: colors.hairline,
   };
 }
 
@@ -219,9 +218,9 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'hidden',
     borderTopWidth: STROKE.hair,
+    borderTopLeftRadius: RADIUS.large,
+    borderTopRightRadius: RADIUS.large,
   },
-  roundLeft: { borderTopLeftRadius: RADIUS.large },
-  roundRight: { borderTopRightRadius: RADIUS.large },
   columnRight: { left: 'auto', width: TABLET_WIDTH, borderLeftWidth: STROKE.hair },
   columnLeft: { right: 'auto', width: TABLET_WIDTH, borderRightWidth: STROKE.hair },
   // Rétrécit sous la hauteur au plus, mais ne grandit pas : une feuille courte reste basse.

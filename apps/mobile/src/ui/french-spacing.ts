@@ -1,7 +1,7 @@
 /** « 1er » d'une date (`formatLongDate`). */
 const FIRST_OF_MONTH = /\b1er\b/g;
 
-/** Vrai exposant, comme « 1ʳᵉ classe ». EB Garamond a ces lettres ; Cormorant, la police des titres, ne les a pas. */
+/** Vrai exposant, comme « 1ʳᵉ classe ». Dans le texte, en EB Garamond ; un titre garde « 1er ». */
 export const raiseOrdinals = (text: string): string => text.replace(FIRST_OF_MONTH, () => '1ᵉʳ');
 
 /** Vrai si un texte écrit « 1ᵉʳ » ou « 1ʳᵉ » : en chiffres elzéviriens, ils se lisent « Iᵉʳ » et « Iʳᵉ ». */

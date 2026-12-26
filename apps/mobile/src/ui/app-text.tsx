@@ -7,8 +7,10 @@ import { protectFrenchSpacing, raiseOrdinals, writesFirst } from './french-spaci
 /** Encre d'un texte ; jamais la seule marque d'un sens. */
 export type TextTone = 'ink' | 'inkSoft' | 'rubric';
 
-/** Titres en Cormorant, texte et commandes en EB Garamond, comme la maquette. */
+/** Titres et commandes en Noto Sans, texte en EB Garamond, comme la maquette. */
 const DEFAULT_FAMILY: Readonly<Record<TypeName, FontFamily>> = {
+  tab: FONT.touch,
+  label: FONT.touchStrong,
   small: FONT.textMedium,
   ui: FONT.textMedium,
   lead: FONT.textMedium,

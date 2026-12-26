@@ -13,7 +13,7 @@ export type RimLayout = {
   readonly isOneLine: boolean;
   /** Largeur des onglets sur cette ligne ; 0 si chaque barre a la sienne. */
   readonly tabsWidth: number;
-  /** Vrai : deux rangées de deux onglets. */
+  /** Vrai : les onglets sur deux rangées. */
   readonly hasTwoTabRows: boolean;
   /** Vrai : l'icône d'un onglet est à côté de son nom si elle y tient, et non au-dessus. */
   readonly hasIconsBeside: boolean;
@@ -48,7 +48,7 @@ function shareLine(shape: ScreenShape): number {
 }
 
 function describeTabRows(shape: ScreenShape, isOneLine: boolean) {
-  const text = TYPE.small.size * TYPE.small.leading * shape.fontScale + 2 * SPACE[1];
+  const text = TYPE.tab.size * TYPE.tab.leading * shape.fontScale + 2 * SPACE[1];
   const withIconAbove = Math.max(TARGET.large, RIM_ICON_SIZE * shape.fontScale + text);
   const hasTwoTabRows = shape.isNarrow;
   // Couché, en grand texte, deux barres aux icônes hautes prendraient plus de la moitié de l'écran.

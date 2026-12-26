@@ -2,13 +2,18 @@
  * Typographie : familles et tailles. Une famille par fichier de police, sans `fontWeight` ni `fontStyle`
  * (Android fabriquerait un faux gras ou une fausse italique).
  *
- * Cormorant : titres. EB Garamond : texte et commandes. Vigilia Signes : ✠, absent des deux autres.
- * ℣ et ℟ sont dans EB Garamond, pas dans Cormorant.
+ * Noto Sans : titres et tout ce qui se touche. EB Garamond : tout ce qui se lit, lettrines comprises (choix du
+ * propriétaire, 26 décembre 2026). Vigilia Signes : ✠, absent des deux autres. ℣ et ℟ sont dans EB Garamond.
  */
 export const FONT = {
-  titleMedium: 'Cormorant_500Medium',
-  titleSemiBold: 'Cormorant_600SemiBold',
-  titleBold: 'Cormorant_700Bold',
+  titleMedium: 'NotoSans_600SemiBold',
+  titleSemiBold: 'NotoSans_600SemiBold',
+  titleBold: 'NotoSans_700Bold',
+  /** Nom d'un bouton, d'un onglet, d'une ligne qui se touche. */
+  touch: 'NotoSans_500Medium',
+  touchStrong: 'NotoSans_600SemiBold',
+  /** Lettrine. */
+  capital: 'EBGaramond_500Medium',
   text: 'EBGaramond_400Regular',
   textItalic: 'EBGaramond_400Regular_Italic',
   textMedium: 'EBGaramond_500Medium',
@@ -24,14 +29,18 @@ export type TypeSize = { readonly size: number; readonly widthShare?: number; re
 
 /** Tailles de l'interface ; le texte prié suit le réglage « Aa » (`prayer-text/`). */
 export const TYPE = {
+  /** Nom d'un onglet. */
+  tab: { size: 12, leading: 1.25 },
+  /** Bouton, ligne qui se touche. */
+  label: { size: 15, leading: 1.3 },
   small: { size: 16, leading: 1.25 },
   ui: { size: 18, leading: 1.3 },
   lead: { size: 21, leading: 1.25 },
-  block: { size: 26, widthShare: 0.12, leading: 1.1 },
-  part: { size: 33, widthShare: 0.135, leading: 1.08 },
-  mass: { size: 38, widthShare: 0.135, leading: 1.06 },
-  day: { size: 46, widthShare: 0.145, leading: 1.02 },
-  count: { size: 76, widthShare: 0.24, leading: 1 },
+  block: { size: 20, widthShare: 0.095, leading: 1.25 },
+  part: { size: 22, widthShare: 0.1, leading: 1.22 },
+  mass: { size: 25, widthShare: 0.105, leading: 1.2 },
+  day: { size: 29, widthShare: 0.115, leading: 1.18 },
+  count: { size: 40, widthShare: 0.16, leading: 1.1 },
 } as const satisfies Readonly<Record<string, TypeSize>>;
 
 /** Nom d'une taille de l'interface. */

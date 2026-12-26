@@ -41,6 +41,10 @@ export type AppSettings = {
   readonly language: (typeof SETTING_CHOICES.language)[number];
   readonly showRubrics: boolean;
   readonly showVerseNumbers: boolean;
+  /** Gravures dans la messe et dans les heures. */
+  readonly showEngravings: boolean;
+  /** Prières de Léon XIII, après la messe basse. */
+  readonly showLowMassPrayers: boolean;
   /** Explications courtes, facultatives. Aucune n'est encore écrite ni relue. */
   readonly showExplanations: boolean;
   /** Éclairer la partie qu'on lit. */
@@ -69,6 +73,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   language: 'latin',
   showRubrics: true,
   showVerseNumbers: true,
+  showEngravings: true,
+  showLowMassPrayers: true,
   showExplanations: false,
   lightCurrentPart: true,
   keepAwake: true,

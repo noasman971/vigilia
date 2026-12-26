@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
 import { AppText } from './app-text';
 import { Icon, type IconName } from './icon';
 import { Touchable, type TouchableProps } from './touchable';
@@ -18,12 +17,7 @@ export function Button({ label, icon, style, ...rest }: ButtonProps) {
   return (
     <Touchable {...rest} style={[styles.button, { borderColor: colors.contour }, style]}>
       {icon !== undefined && <Icon name={icon} color={colors[ink]} />}
-      <AppText
-        type="ui"
-        family={FONT.textSemiBold}
-        tone={ink}
-        style={icon === undefined ? styles.label : styles.besideIcon}
-      >
+      <AppText type="label" tone={ink} style={icon === undefined ? styles.label : styles.besideIcon}>
         {label}
       </AppText>
     </Touchable>
@@ -61,8 +55,8 @@ const styles = StyleSheet.create({
     gap: SPACE[2],
     paddingVertical: SPACE[2],
     paddingHorizontal: SPACE[4],
-    borderWidth: STROKE.medium,
-    borderRadius: RADIUS.medium,
+    borderWidth: STROKE.hair,
+    borderRadius: RADIUS.round,
   },
   label: { flexShrink: 1, textAlign: 'center' },
   // « Revenir à : Psaume 4 » : dans une case à sa mesure, le nom pourrait se couper avant son chiffre (`AppText`).

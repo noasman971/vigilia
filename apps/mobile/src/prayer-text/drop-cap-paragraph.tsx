@@ -41,6 +41,6 @@ export function DropCapParagraph({ runs, cap }: DropCapParagraphProps) {
 }
 
 const styles = StyleSheet.create({
-  // Sans interligne : la place calculée compte depuis la hauteur propre de Cormorant.
-  cap: { position: 'absolute', fontFamily: FONT.titleMedium, includeFontPadding: false, overflow: 'visible' },
+  // Sans interligne : la place calculée compte depuis la hauteur propre de la police.
+  cap: { position: 'absolute', fontFamily: FONT.capital, includeFontPadding: false, overflow: 'visible' },
 });

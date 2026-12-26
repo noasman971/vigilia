@@ -1,30 +1,6 @@
 {
   "assets": [
     {
-      "path": "apps/mobile/assets/fonts/Cormorant_500Medium.ttf",
-      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
-      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-      "rightsStatus": "licence_ouverte",
-      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
-      "sha256": "a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/Cormorant_600SemiBold.ttf",
-      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
-      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-      "rightsStatus": "licence_ouverte",
-      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
-      "sha256": "dbcded15dd9192ae6af1040f644ea969856540f43d58a15e0e7a6cfcdb16bb99"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/Cormorant_700Bold.ttf",
-      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
-      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-      "rightsStatus": "licence_ouverte",
-      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
-      "sha256": "28c03542210bb543d301320b49ce3d75436db9dab08f72c3e0b7c6dbce66045a"
-    },
-    {
       "path": "apps/mobile/assets/fonts/EBGaramond_400Regular.ttf",
       "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
       "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
@@ -65,6 +41,430 @@
       "sha256": "051693bc70691f1f4a874496cc4a20dcd50b90925ba1130b8347d26508019569"
     },
     {
+      "path": "apps/mobile/assets/gravures/beichte.webp",
+      "origin": "Die Beichtenden (Les pénitents). Ludwig Passini (1832-1903), 1870-1889. Page d'origine : https://id.rijksmuseum.nl/200265745 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1903, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 d9ab722bb1cb1ed756be6f03e39325160aad24f2d21e2dabd34d3969da79b378.",
+      "sha256": "79d9ac7b27320adcd7cc2fa4ed8118f4d3aca579f46a6ad09820e3b9d44449e0"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/cahier.webp",
+      "origin": "Moine lisant. David van der Kellen (1804-1879), entre 1814 et 1859. Page d'origine : https://id.rijksmuseum.nl/200210667 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1879, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 d59a04933c724ede9f9d32d34190ea246ad3ebfca7f5ffe70d95a86ab669c9e3.",
+      "sha256": "3b4243ef2f155b153a20b6776757f0614b5c46ebb42ca1e1f590febb26bccb50"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/calice.webp",
+      "origin": "À l'élévation du calice (planche 22 des Tableaux de la messe). Sébastien Leclerc I (1637-1714), 1661. Page d'origine : https://id.rijksmuseum.nl/200217634 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1714, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 9819b75abe15ec0b993056c4d9cd7269087b9083b5e658adba9c388bf3053d29.",
+      "sha256": "ca7a6a407c72eb8f4ba0dda811ce0227622f9fc32151a25e7a000bad8d784d6b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/chapelet.webp",
+      "origin": "Mains au chapelet, détail de la Vieille femme au chapelet. Abraham Bloemaert (1566-1651), vers 1625-1630. Page d'origine : https://id.rijksmuseum.nl/200159930 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1651, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 1afc581a7ef8445b37b21b1dc4692055e8458a635424f45d3c3e6278d2f6c3cb.",
+      "sha256": "b9bc9e52872acb2a8865bed94d421305227142abe7a1f555ae4316b5242a5245"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/choeur.webp",
+      "origin": "Moines chantant au chœur. Jean-Jacques de Boissieu (1736-1810), 1795. Page d'origine : https://id.rijksmuseum.nl/200161829 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1810, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 70cda53b0a23e206900d544a2e1990bc8cb416628977a50ab12f0622f459db6e.",
+      "sha256": "d3c1c78b600a598bfa133a9c8c8fb5ffbc9bfaadf67a6c621649fd37277c07e9"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/cierge.webp",
+      "origin": "Bougie allumée dans une chambre vide. Jacques Callot (1592-1635), entre 1621 et 1635. Page d'origine : https://id.rijksmuseum.nl/200129286 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1635, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 d77324d923f8a1e013b850ffd27e30db5a78520cccd4536082800583db620c80.",
+      "sha256": "25f33209c0eae87143999ff93e0a44567c8c2aa0c870b919c1dec7e0b3b2b9a3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/cloche.webp",
+      "origin": "Cloche « Maria hilf » (détail de la planche des cloches). Peut-être Jörg Breu l'Ancien (vers 1475-1537), entre 1490 et 1537. Page d'origine : https://id.rijksmuseum.nl/200742559 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur supposé : mort en 1537, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 e3aef10e46e1d746f13b7a03fb9c8845f44599c9387a3656ebe93a14bb2d6376.",
+      "sha256": "c34a5753d15a9a9a54c09a9b9b1ee41a065198b04e32f8c557cc2a859549761f"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/confession.webp",
+      "origin": "Pénitents autour du confessionnal (« Pardonnez-nous nos offenses », supposé). Joseph von Führich (1800-1876), 1840. Page d'origine : https://id.rijksmuseum.nl/200193581 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1876, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 1492bb8fc8ac9effb3074c2cfefaeb9271398b989ea8e877c225f4de90cb0042.",
+      "sha256": "2ab72b1d1f0582c12430141ee143b799e832d0a08b89b619478d18a30b918ea2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/etienne.webp",
+      "origin": "Saints Étienne, Sixte et Laurent. Albrecht Dürer (1471-1528), 1504-1505. Page d'origine : https://www.metmuseum.org/art/collection/search/388153 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1528, il y a plus de 70 ans. Fiche de la source : CC0 (Met Open Access). Original téléchargé : SHA-256 3333d40561db0d4c9990a20ba39fffa2a6d4c7c0c47bc60f33934420388cc564.",
+      "sha256": "d9f12dea9c808b4786fb3eec08a598b9d0889468fc6de2e1896cd129fc5b7b64"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/ev-jn.webp",
+      "origin": "St. John, avec l'aigle. Antonio Tempesta (1555-1630), monogramme visible, 1591 (Rome) ; fac-similé de 1873. Page d'origine : https://archive.org/details/fourevangelistsa00temp/page/n141/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1630, il y a plus de 70 ans. Fiche de la source : Domaine public (1591 et 1873 ; livre numérisé sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 7c2c336551a9955acda9b966a0546ebea768ec8eaac24c84f9137913b393b6a9.",
+      "sha256": "b9b38906838343bc418abd0e79dfe8c738b99b9e7a8911faaf4861e256dd15f3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/ev-lc.webp",
+      "origin": "St. Luke, avec le bœuf ailé. Antonio Tempesta (1555-1630), monogramme visible, 1591 (Rome) ; fac-similé de 1873. Page d'origine : https://archive.org/details/fourevangelistsa00temp/page/n131/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1630, il y a plus de 70 ans. Fiche de la source : Domaine public (1591 et 1873 ; livre numérisé sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 47075cc3a7268a78b9e4f2287daae7969f3d67b8f74d50575cd135b144525585.",
+      "sha256": "b8648d477ca1f06d8488567a0efd9f331c74c1addd5b4088327e381a67068e19"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/ev-mc.webp",
+      "origin": "St. Mark, avec le lion ailé. Antonio Tempesta (1555-1630), 1591 (Rome) ; fac-similé de 1873. Page d'origine : https://archive.org/details/fourevangelistsa00temp/page/n126/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1630, il y a plus de 70 ans. Fiche de la source : Domaine public (1591 et 1873 ; livre numérisé sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 113bac8a2f0fb336bf311cfb7748433633b43527fced4ad3b3be7c745e85a5d7.",
+      "sha256": "d6684019cd520c7a771bc84542c8d22d0c7ecf7ea2dac4672ee1a96450a936dd"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/ev-mt.webp",
+      "origin": "St. Matthew, avec l'ange. Antonio Tempesta (1555-1630), 1591 (Rome) ; fac-similé de 1873. Page d'origine : https://archive.org/details/fourevangelistsa00temp/page/n82/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1630, il y a plus de 70 ans. Fiche de la source : Domaine public (1591 et 1873 ; livre numérisé sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 5eab406efdfd3a3e9077306ad780bc3a4dac835a66e16ad91e3bc50476a5f7d2.",
+      "sha256": "c2d4ada6a9d6a4b2926f982caa1c20bd1d8f0bcfb6aaa5116205fa5522a08019"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-annonciation.webp",
+      "origin": "L’Annonciation : l’ange Gabriel et la Vierge. Très probablement Johann Evangelist Klein (1823-1883), monogramme vu, 1874 (date lue sur la planche). Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p2breviariumroma00cathuoft/page/n445/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur supposé : mort en 1883, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 af7855539a9e5c459fc3420538b1080956165be65cab272e5d81cd11c9fc320a.",
+      "sha256": "57902dc0b695161c967a6dc00dae8a31153ffc4db65b953eee7a45fbe0e4d7ec"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-ascension.webp",
+      "origin": "Le Christ s’élève devant la Vierge et les apôtres. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p2breviariumroma00cathuoft/page/n344/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 05e4c45e2aba663fc006114801a5f1e59ffb274f1e49b3a5e4a80fb6fefcf5e7.",
+      "sha256": "ae119a412ecbe26c3206e58318c1fdb6364475469c937bd95e9a48d5083fef60"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-assomption.webp",
+      "origin": "Le Christ accueille sa Mère au ciel. Fr. Max Schmalzl (1850-1930), 1885. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p3breviariumroma00cathuoft/page/n536/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 6705bdad1ffe8eb7d1ece4747722bd0b7e4a1640bd63ca75807a42f3e268396d.",
+      "sha256": "34d63bea911fb6c7e7e7539adca1efae1689dec87be3690c42ec7108073ab419"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-coeur.webp",
+      "origin": "Le Christ en gloire montrant son Cœur. Fr. Max Schmalzl (1850-1930), 1885. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p3breviariumroma00cathuoft/page/n830/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 19f05a3854b4799b04dfb38c87edf88ad75bd64c1e0a5520e492389c50213845.",
+      "sha256": "f3b4941e06c17edd316946a83dab514b37ece3d2bbf2be1f4abca2d4080cc144"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-dieu.webp",
+      "origin": "« Ecce panis angelorum » : le Saint-Sacrement adoré par les anges. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p3breviariumroma00cathuoft/page/n173/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 74873fc2479501fa970a2b9927742ebb24950a705cbcb69e09d62e5e32d9d256.",
+      "sha256": "0cb23f33b0fa41d11eb22482a0c239447a39874ebf26ff119442f78681e79ef0"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-epiphanie.webp",
+      "origin": "L’adoration des mages. Probablement Johann Evangelist Klein (1823-1883), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p1breviariumroma00cathuoft/page/n302/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur supposé : mort en 1883, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 78ef824d4122c4ccd8ed06db888f0c7d5842dae04226f761296cf645cbc85ed5.",
+      "sha256": "19decc74aa28a9ff3122bb1d0c583c8cca2c22f36da0d9947e57c3cc5377c2f8"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-immaculee.webp",
+      "origin": "La Vierge en gloire, le serpent sous ses pieds, entre quatre anges. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p1breviariumroma00cathuoft/page/n429/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 e71b8b0bb0d10e3e4bcf2097d2622293f0b83f6dffe40c84dc68a1b0754bfbc2.",
+      "sha256": "b36827c0665e5c96e018bf101deb886791939f3cd39f307776e64027e57be3e3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-innocents.webp",
+      "origin": "L’Enfant Jésus en gloire entre les Innocents. Très probablement Johann Evangelist Klein (1823-1883), 1881 (lue sur la planche). Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p1breviariumroma00cathuoft/page/n257/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur supposé : mort en 1883, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 68f1e4511d38c4ffe5880bf7c228152ead835fbe7a1b027570cf05d3f3bbe80d.",
+      "sha256": "309d96976efe3d04d4e67baa2bc3cea1bf735ef9abccbfb7226954bcdb8fbd88"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-jean.webp",
+      "origin": "S. Jean et l’aigle. Fr. Max Schmalzl (1850-1930), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p1breviariumroma00cathuoft/page/n252/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 66ccbff3c4ca6ea7b7e729c87d94219d7534e4e1cc8053464432c600f6564bd4.",
+      "sha256": "10edc72f61e2d78f60cdfe31c5f589d3b695304d899ae3cf9e1d10565e9bbfcc"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-joseph.webp",
+      "origin": "S. Joseph, patron de l’Église universelle, au-dessus de Saint-Pierre de Rome. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p2breviariumroma00cathuoft/page/n493/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 ac83b5ea66d53c538d875c57dceb0317ff9368b8907399145f5d37334b9d4eb3.",
+      "sha256": "c4b183bd332aa786379d163bc76f2e6e32642f1d5e00dd4ad8901ff62ada1fdc"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-michel.webp",
+      "origin": "S. Michel entre les chœurs des anges. Fr. Max Schmalzl (1850-1930), signé F.M.S., 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p4breviariumroma00cathuoft/page/n358/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 aa60c265ccdd13e2a7112daafda1ef12e710e5bf3fb25ba495c9f46d3adce00c.",
+      "sha256": "267bfc923875b458eef197f7c305eea84783ed895099276b2d7947ee99d1820d"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-noel.webp",
+      "origin": "L’Enfant entre Marie et Joseph. Graveur non établi (atelier de Pustet, peut-être Johann Klein, 1823-1883), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p1breviariumroma00cathuoft/page/n230/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 eab6d775c6a55bdb964fac5519828a7c087369c49c0e89c6d9f0a689c88baf0f.",
+      "sha256": "d4dae89b361b0b89a36511b8ff08f51047a50c7b87835b9e414db6d7e99ccf4a"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-paques.webp",
+      "origin": "Le Christ sort du tombeau devant les gardes. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p2breviariumroma00cathuoft/page/n283/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 48cc2830fee2587ffa4e817030deefc0f0a717be37f5d66944bce15dc7c231da.",
+      "sha256": "6c9773e973279c76fb424a2c68ebc9aded651d962a1e9e6ae344c1d4ddfeff60"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-pentecote.webp",
+      "origin": "La Vierge et les apôtres sous la colombe. Graveur non établi (atelier de Pustet), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p2breviariumroma00cathuoft/page/n381/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 d34b38709a5f85363d0b1131cd5cad6ed63d92880574a21625e2ffb640ff4886.",
+      "sha256": "a6320440955131cc30ab2946c0b565dd2676cb269778b2d76114f538c4716e4f"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-pierre.webp",
+      "origin": "« Pais mes brebis » : le Christ confie le troupeau à S. Pierre. Très probablement Johann Evangelist Klein (1823-1883), 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p3breviariumroma00cathuoft/page/n397/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur supposé : mort en 1883, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 ce06761add7d8201c5f2fb4262ef17a8327b0af64a3f158f3f05df03a39292a4.",
+      "sha256": "6ff40d45054b63df633ede2bb55f9c376407a6a85466d7cf87c4426111272c43"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/f-toussaint.webp",
+      "origin": "L’Agneau adoré par les saints. Fr. Max Schmalzl (1850-1930), monogramme vu, 1888 au plus tard. Bréviaire romain, Pustet, Ratisbonne, 1888 (page de titre lue). Page d'origine : https://archive.org/details/p4breviariumroma00cathuoft/page/n417/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 985d56974446069b423779f341d4942722e86bbedbfc221557bb09ae75984d6f.",
+      "sha256": "19b2ad5ab0ee356a169f33efbc3793ce50d15331bff13912ecdfbd6a7e3decbb"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/jour.webp",
+      "origin": "Femme en prière devant un crucifix (« Ne cherchons plus d'autre manière… »). Albert Flamen (vers 1620 - après 1669), milieu du XVIIe siècle. Page d'origine : https://id.rijksmuseum.nl/200190198 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort après 1669, il y a plus de 70 ans (gravure du XVIIe siècle). Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 2db2c92b2bd0bf7a42c2fa857cabc00d4c5c20fbb10e480fb27cd219de12aea5.",
+      "sha256": "2fa703718084342d63adf4bbb3d58b146111074fd2671b0b1942be6de483e2da"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/livres.webp",
+      "origin": "Het twede is beter (Le second est meilleur) : femme au livre et à la bougie (titre du livre d’origine non établi). Jan Luyken (1649-1712), 1687. Page d'origine : https://id.rijksmuseum.nl/200222997 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1712, il y a plus de 70 ans. Fiche de la source : Marque du domaine public 1.0 (fiche du Rijksmuseum). Original téléchargé : SHA-256 2a826ccd121ee81aa0119341296d0b94a6be8a54f3f7d20cee5b2220175f985d.",
+      "sha256": "9131c36eb82a3c00b108eeb1affa8134afe8c0fc4fa3892f3c1b02fb284f989a"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-agonie.webp",
+      "origin": "The Agony in the Garden (The First Sorrowful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n21/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 f63b079e394f96d87c13a8890f97ef056bdc8bc7335730ee36574d1b332d65d0.",
+      "sha256": "a810a0b6e515b51846ff685d1325d4b345bbc96b5f5e5385dcdfd9397f65cb5c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-annonciation.webp",
+      "origin": "The Annunciation (The First Joyful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n11/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 d9890b402bf34070875263d19025b6ecf382f9733cdd637b855bfedd500696a7.",
+      "sha256": "a993dc45c9d9c245681ae11f8c503948a95c08cc796c8079e4ff23cd8abde770"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-ascension.webp",
+      "origin": "The Ascension (The Second Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n33/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 2ef1baefc9e10a5aa848c224f4aac97e053a1ed1f13777fbbcbb8fe11a641cbc.",
+      "sha256": "47ab657d64b7eda27985a61080ea94d76f89697e23a64e0da0e37912bc9b43ab"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-assomption.webp",
+      "origin": "The Assumption of the B. V. Mary into Heaven (The Fourth Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n37/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 26fac86d25bbee254295cefefcc1942afcaa35d5d6b73add1530b70920bfb19b.",
+      "sha256": "d17a38eb697a9306462bd8ac6ddf95f6734438ea621412a6e23c691106d8aa3b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-couronnement.webp",
+      "origin": "The Coronation of the Blessed Virgin (The Fifth Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n39/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 036519937741c71bc1d5becd8b7f6cda9f67cb64a95ef932a2901b32d6b59794.",
+      "sha256": "da75ce8d004a8fe4fb2b4b3ba28a64d182aa53bd67c2ea7ce2ea2901efd56218"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-crucifiement.webp",
+      "origin": "The Crucifixion of our Lord Jesus Christ (The Fifth Sorrowful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n29/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 eeee661c27800e42759d76591376d3bcadabeafcc632b489f139bda4575b0867.",
+      "sha256": "e4dbd527be2f0b41264c2aed49b17ad0f15d18e662c2c4b6f232b5bbdf12e574"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-epines.webp",
+      "origin": "The Crowning with Thorns (The Third Sorrowful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n25/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 1aaa6ae3f1b0e76cc9477dafc17a64718fded9370196a0f1188b4228ef14efe6.",
+      "sha256": "0bb038f089c738a6057b50eee580ece4f84e2579a089fbca2208d1e7b6a0afaf"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-flagellation.webp",
+      "origin": "The Scourging at the Pillar (The Second Sorrowful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n23/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 8325d9229160c1e02ea0685d8209bce5485714a0305a7e7dd64def2f9d38e9b3.",
+      "sha256": "7cda1ea89e30bec6448bd87405c35c4fe501b80b753f55b1889137ce24a6dfef"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-nativite.webp",
+      "origin": "The Nativity (The Third Joyful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n15/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 3a3e0e789149657b1bb710d34187b8898fa1a183494012790d5ec8608e17316d.",
+      "sha256": "4d09dcd69cd5c3c055422e6bca881cb8dc6b38b0cf658d169249058282243a6a"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-pentecote.webp",
+      "origin": "The Descent of the Holy Ghost (The Third Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n35/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 7b3864f0305b69816bef935c231d66b52b1407593c52766d4cf3d8ce96c15659.",
+      "sha256": "8a528ca1ab07806c64302d0df6fc3ca97cbec691fa5c4a1894b36ca9e4f39d06"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-portement.webp",
+      "origin": "The Carriage of the Cross (The Fourth Sorrowful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n27/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 0538ff5e01aa5b10d79145d67a25174f08f8995bf29abc920f7fccffa1739b9b.",
+      "sha256": "b3bf8b60521b9123bd98bc4245e724b9163311932afb76364b7343f4025d46ae"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-presentation.webp",
+      "origin": "The Presentation (The Fourth Joyful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n17/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 f5bbaf2ab11d9e6ed0af9975ca5727937f2bf48bc22091aa5f26f3939cc64960.",
+      "sha256": "11db486eb02a7360aa62a93b47651a5c53c90d89a59f4d7e170919594d82d426"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-recouvrement.webp",
+      "origin": "The Finding of our Lord in the Temple (The Fifth Joyful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n19/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 34f66e5ab557e74c64e5f36acc67f2b64bce5176a1714add5d67a11efbca6465.",
+      "sha256": "ed55c484c8c6826de38291d5042962d4e9a65669f200c598c078a3e846d0aa16"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-resurrection.webp",
+      "origin": "The Resurrection (The First Glorious Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n31/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 3dfcc84a50c52ab4569e979a8c5b3523841d964d5004c87eaf23f3d74a839fde.",
+      "sha256": "3d6597c93567c9ce31cac12c3cc9cccfcc25f377908ae483a0a7034dfe8a96e3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/m-visitation.webp",
+      "origin": "The Visitation (The Second Joyful Mystery). Graveur non établi (bloc publié dès 1854), 1854 (copyright J. B. Kirker) ; page numérisée : réimpression P. J. Kenedy, sans date. Page d'origine : https://archive.org/details/rosaryofblessedv00newy/page/n13/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Graveur non établi. Fiche de la source : Domaine public (publié avant 1890 ; livre numérisé par l'Université de Toronto sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 38bcdd040503fc802367c2e7825c2404aac539e2e226b7648871fdc1bb0e7938.",
+      "sha256": "b39611f6bffd75cc82bef4aeb4dc9bbac01dcb894171058eac55eda17e27e6d6"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/matin.webp",
+      "origin": "Sonntagsmorgen (« Geheiliget werde dein Name »), feuille 3 du Vater Unser. Ludwig Richter (1803-1884), 1856. Page d'origine : https://commons.wikimedia.org/wiki/File:Vater_Unser_in_Bildern_Folge_von_L._Richter_Hoff-Budde-Nr._376.jpg ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1884, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons ; numérisé par le contributeur dans son propre livre). Original téléchargé : SHA-256 51572b60691d7b557c1edfa701f0541cf0caf540444270346a08696ff201c0df.",
+      "sha256": "abc50dc46af6ebac0a73f893a3165bb416c0e636ed5c1f5c65b3836df3ef2fa1"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/matinee.webp",
+      "origin": "Morgenandacht (La prière du matin). Ludwig Richter (1803-1884), dessin ; graveur non établi, avant 1884, sans doute vers 1861. Page d'origine : https://archive.org/details/bilder00rich/page/n88 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1884, il y a plus de 70 ans. Graveur non établi. Fiche de la source : Livre numérisé sans restriction affichée (Internet Archive, exemplaire du Getty Research Institute) ; œuvre du domaine public. Original téléchargé : SHA-256 22c3f1383cb0f9829046be2827d751df0e74c82b9bdf3943e88e281d98350dfd.",
+      "sha256": "7144fe3994b8d46447872f5d66cd395f822b20ed89617a5c3edffb826eda392e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/midi.webp",
+      "origin": "Dankgebet der Schnitter (prière d'action de grâces des moissonneurs). Ludwig Richter (1803-1884), 1866 (tirage numérisé : recueil daté 1919). Page d'origine : https://archive.org/details/bilder00rich/page/n18/mode/1up ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1884, il y a plus de 70 ans. Fiche de la source : Domaine public par l'âge (gravure publiée en 1866). Internet Archive, exemplaire du Getty Research Institute, sans mention de droits ni restriction sur la fiche. Original téléchargé : SHA-256 3c02f2f871cc41ef38eeb520d1d4f149c1ee1ff16bf5d2fd1c1c802de30f71c4.",
+      "sha256": "251d43831d28a7e45527eea7b6148e01932d83da1b947a21b0d44b10c60d537b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/nuit.webp",
+      "origin": "Friedhof und Kapelle im Schnee (chapelle et cimetière sous la neige), Hymne XII. Ludwig Richter (1803-1884), 1846. Page d'origine : https://commons.wikimedia.org/wiki/File:Hymnen_f%C3%BCr_Kinder_Illustrationen_von_L._Richter_Hoff-Budde-Nr._1190.jpg ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1884, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons ; numérisé par le contributeur dans son propre livre). Original téléchargé : SHA-256 2533c7ecb4e4444e4604678dfe061f8d2121e17b135f4b8b62944cf5cf7dd0df.",
+      "sha256": "aee3d8ecad1d6a58ea53109ef52bab5417ce436f0e8d39515d2c9eedb80b855c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/office.webp",
+      "origin": "Reading the Office (Le bréviaire). Alphonse Legros (1837-1911), 1868. Page d'origine : https://clevelandart.org/art/1944.392 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1911, il y a plus de 70 ans. Fiche de la source : CC0 (Cleveland Open Access). Original téléchargé : SHA-256 4ed29dc4ab84c9c6db050bfd45bf9358e77210effd4b5feb4498d0b3abeb8613.",
+      "sha256": "c09afee512069b02773978059a41943666aaaf679231ad76a96ce72080d47273"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/soir.webp",
+      "origin": "Führe uns nicht in Versuchung, partie droite (trois jeunes filles sur le chemin de l'église). Ludwig Richter (1803-1884), 1856. Page d'origine : https://commons.wikimedia.org/wiki/File:Vater_Unser_in_Bildern_Folge_von_L._Richter_Hoff-Budde-Nr._381.jpg ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1884, il y a plus de 70 ans. Fiche de la source : Domaine public (Wikimedia Commons ; numérisé par le contributeur dans son propre livre). Original téléchargé : SHA-256 8447cfc75136ee80a11901f8115a3919ad03918b73b80d2768719b9883ba9860.",
+      "sha256": "96ac55f4e40967e193f05b871bb97ff37aa563e8a145f284a7e9566b329a00fc"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/vignette.webp",
+      "origin": "Saints Étienne, Sixte et Laurent (détail). Albrecht Dürer (1471-1528), 1504-1505. Page d'origine : https://www.metmuseum.org/art/collection/search/388153 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "CC0 1.0",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1528, il y a plus de 70 ans. Fiche de la source : CC0 (Met Open Access). Original téléchargé : SHA-256 3333d40561db0d4c9990a20ba39fffa2a6d4c7c0c47bc60f33934420388cc564.",
+      "sha256": "3b713b7fd0323bfd66af1d7747b5ab01dd983380d9e3043fcc50f0b790fca57a"
+    },
+    {
       "path": "apps/mobile/assets/images/android-icon-foreground.png",
       "origin": "Dessin original du projet (la lampe sur son fil), écrit par apps/mobile/scripts/build-images.mjs. Aucune image n'a servi de source. Voir apps/mobile/ASSETS.md.",
       "license": "MPL-2.0, comme le code du projet",
@@ -87,6 +487,30 @@
       "rightsStatus": "licence_ouverte",
       "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
       "sha256": "a5566d1fb9630a08dc39efab85423b708c155f5c764ff4469204fc606108882f"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_500Medium.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "8c1dc004996029f804283dd398ca2a05d4d33ebcba5c0d25ea13fd2026572279"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_600SemiBold.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "e691fe27813ec6ed11d0a5be4c6c1f6739996ed682462eaa3244a6185217dd6c"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_700Bold.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "13a813c49624ae3ba3c5c6e72c5ebffc4b9e1e6ea32f421c04069b037c6ad431"
     }
   ]
 }

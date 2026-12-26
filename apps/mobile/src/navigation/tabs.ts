@@ -1,4 +1,4 @@
-/** Les quatre onglets (parcours, « Navigation proposée »), leur ordre selon la main, et la place de leurs noms. */
+/** Les cinq onglets de la barre, leur ordre selon la main, et la place de leurs noms. */
 import type { ScreenShape } from '../layout/screen-shape.ts';
 import type { AppSettings } from '../preferences/settings.ts';
 import { SPACE } from '../theme/tokens.ts';
@@ -11,14 +11,15 @@ export const RIM_ICON_SIZE = 24;
 const TINY_ICON = 0.6;
 
 /**
- * Onglet : `name` le nomme pour le routeur, `path` est sa route, `labelEm` est la largeur de son nom choisi
- * (EB Garamond 600), en part du corps.
+ * Onglets de la barre. `labelEm` : largeur du nom dans Noto Sans 600, en part du corps
+ * (`test-content/navigation/` la mesure).
  */
 export const TABS = [
-  { name: 'today', path: '/', label: 'Aujourd’hui', labelEm: 5.06, icon: 'day' },
-  { name: 'mass', path: '/messe', label: 'Messe', labelEm: 2.41, icon: 'mass' },
-  { name: 'office', path: '/office', label: 'Office', labelEm: 2.62, icon: 'office' },
-  { name: 'prayers', path: '/prieres', label: 'Prières', labelEm: 2.81, icon: 'prayers' },
+  { name: 'today', path: '/', label: 'Accueil', labelEm: 3.86, icon: 'home' },
+  { name: 'bible', path: '/bible', label: 'Bible', labelEm: 2.62, icon: 'bible' },
+  { name: 'discover', path: '/decouvrir', label: 'Découvrir', labelEm: 5.12, icon: 'search' },
+  { name: 'mass', path: '/messe', label: 'Messe', labelEm: 3.44, icon: 'mass' },
+  { name: 'me', path: '/moi', label: 'Moi', labelEm: 1.95, icon: 'person' },
 ] as const satisfies readonly {
   readonly name: string;
   readonly path: string;
@@ -29,28 +30,38 @@ export const TABS = [
 
 export type Tab = (typeof TABS)[number];
 
+/**
+ * Écrans sous la barre d'onglets sans y avoir leur case : ils s'ouvrent d'une carte. `parent` : l'onglet allumé
+ * pendant qu'on y est.
+ */
+export const HIDDEN_TABS = [
+  { name: 'office', path: '/office', parent: 'discover' },
+  { name: 'prayers', path: '/prieres', parent: 'discover' },
+] as const satisfies readonly {
+  readonly name: string;
+  readonly path: string;
+  readonly parent: Tab['name'];
+}[];
+
 /** Case d'une rangée : `share` est sa part de la largeur. */
 export type TabCell = { readonly tab: Tab; readonly share: number };
 
-const [TODAY, MASS, OFFICE, PRAYERS] = TABS;
+const [TODAY, BIBLE, DISCOVER, MASS, ME] = TABS;
 
-/** « Aujourd'hui » est le nom le plus long : sa colonne est plus large. */
-const ONE_ROW: readonly TabCell[] = TABS.map((tab) => ({ tab, share: tab === TODAY ? 1.3 : 1 }));
+const ONE_ROW: readonly TabCell[] = TABS.map((tab) => ({ tab, share: 1 }));
 const TWO_ROWS: readonly (readonly TabCell[])[] = [
   [
-    { tab: TODAY, share: 1.5 },
-    { tab: MASS, share: 1 },
+    { tab: TODAY, share: 1 },
+    { tab: BIBLE, share: 1 },
+    { tab: ME, share: 1 },
   ],
   [
-    { tab: OFFICE, share: 1.5 },
-    { tab: PRAYERS, share: 1 },
+    { tab: DISCOVER, share: 1.3 },
+    { tab: MASS, share: 1 },
   ],
 ];
 
-/**
- * Rangées d'onglets, de gauche à droite. De la main gauche, chaque rangée est en miroir : « Aujourd'hui »
- * et « Messe » gardent leur distance au pouce.
- */
+/** Rangées d'onglets, de gauche à droite ; en miroir de la main gauche. */
 export function arrangeTabs(hand: AppSettings['hand'], isTwoRows: boolean): readonly (readonly TabCell[])[] {
   const rows = isTwoRows ? TWO_ROWS : [ONE_ROW];
   return hand === 'left' ? rows.map((row) => [...row].reverse()) : rows;
@@ -68,7 +79,7 @@ export function describeTabIcon({ fontScale, isVeryNarrow }: ScreenShape) {
 const sumShares = (row: readonly TabCell[]): number => row.reduce((total, { share }) => total + share, 0);
 
 const measureLabel = ({ labelEm }: Tab, { fontScale }: ScreenShape): number =>
-  labelEm * TYPE.small.size * fontScale;
+  labelEm * TYPE.tab.size * fontScale;
 
 /** Place laissée par le nom d'un onglet posé à `start` du bord de sa case. */
 function measureRoomBeside({ tab, share }: TabCell, row: readonly TabCell[], shape: ScreenShape): number {
