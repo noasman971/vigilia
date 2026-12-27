@@ -679,6 +679,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Une touche autour d'un défilement (Android)** : jamais de `Pressable` autour d'un `ScrollView`. La vue qui
   tient le geste l'intercepte avant ses enfants (`JSResponderHandler`), et la page ne défile plus une fois sur
   deux. Donner la touche aux blocs, dans le défilement (`apps/mobile/src/reading/use-text-press.ts`).
+- **`flexWrap: 'wrap'` et `aspectRatio`** : une rangée qui passe à la ligne et étire ses enfants (le défaut) leur ôte leur proportion ; ils
+  prennent la hauteur de leur contenu. Écrire `alignItems: 'flex-start'` (`src/screens/books/books-screen.tsx`).
 - **`flexWrap: 'wrap'` et hauteur minimale** : la ligne se range en haut de sa case ; ajouter
   `alignContent: 'center'` (`src/sheets/parts-sheet.tsx`).
 - **Metro sur un poste chargé** : « Failed to start watch mode » (surveillance des fichiers trop lente) ; il gèle

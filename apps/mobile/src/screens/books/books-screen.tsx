@@ -1,8 +1,9 @@
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { PixelRatio, StyleSheet, View } from 'react-native';
 import type { ShelfBook } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
+import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
@@ -12,6 +13,7 @@ import { WIDE_BUTTON } from '../../ui/button-line';
 import { CoverHeader, PageText, ScrollPage } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
+import { BINDING, describeShelf, LINE, SHELF_GAP, SHELF_MARGIN, type Shelf } from './shelf-sizes';
 
 /** Livres que l'app a déjà : le bouton les ouvre. */
 const ADDRESSES: Readonly<Record<string, Href>> = {
@@ -38,18 +40,13 @@ export function BooksScreen() {
         {devotions === null ? (
           <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>
         ) : (
-          <View style={styles.shelf}>
-            {devotions.shelf.map((book) => (
-              <Binding
-                key={book.id}
-                book={book}
-                onPress={() => {
-                  setChosen(book);
-                  setOpen(true);
-                }}
-              />
-            ))}
-          </View>
+          <BookShelf
+            books={devotions.shelf}
+            onChoose={(book) => {
+              setChosen(book);
+              setOpen(true);
+            }}
+          />
         )}
       </ScrollPage>
       <BottomSheet
@@ -88,16 +85,39 @@ export function BooksScreen() {
   );
 }
 
-function Binding({ book, onPress }: { readonly book: ShelfBook; readonly onPress: () => void }) {
+type BookShelfProps = {
+  readonly books: readonly ShelfBook[];
+  readonly onChoose: (book: ShelfBook) => void;
+};
+
+function BookShelf({ books, onChoose }: BookShelfProps) {
+  const { shape } = useAppTheme();
+  const shelf = describeShelf(
+    shape,
+    books.map(({ title }) => title),
+    PixelRatio.get(),
+  );
+  return (
+    <View style={styles.shelf}>
+      {books.map((book) => (
+        <Binding key={book.id} book={book} shelf={shelf} onPress={() => onChoose(book)} />
+      ))}
+    </View>
+  );
+}
+
+type BindingProps = { readonly book: ShelfBook; readonly shelf: Shelf; readonly onPress: () => void };
+
+function Binding({ book, shelf, onPress }: BindingProps) {
   return (
     <Touchable
       accessibilityLabel={`${book.title}, ${book.detail}`}
       onPress={onPress}
-      style={[styles.binding, { backgroundColor: book.color }]}
+      style={[styles.binding, { width: shelf.bookWidth, backgroundColor: book.color }]}
     >
       <View style={styles.spine} />
       <View style={styles.line}>
-        <AppText type="tab" family={FONT.touchStrong} style={styles.gilt}>
+        <AppText type="tab" family={FONT.touchStrong} style={[styles.gilt, shelf.title]}>
           {book.title}
         </AppText>
         <AppText type="lead" family={FONT.signs} style={styles.gilt}>
@@ -115,15 +135,14 @@ const styles = StyleSheet.create({
   shelf: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    columnGap: SPACE[4],
-    rowGap: SPACE[4],
-    paddingHorizontal: SPACE[4],
+    // Étirés, les livres d'une rangée qui passe à la ligne perdent leur proportion : React Native les mesure à nouveau sans elle.
+    alignItems: 'flex-start',
+    gap: SHELF_GAP,
+    paddingHorizontal: SHELF_MARGIN,
     paddingTop: SPACE[5],
   },
   binding: {
-    flexBasis: '28%',
-    flexGrow: 1,
-    aspectRatio: 3 / 4.3,
+    aspectRatio: BINDING.ratio,
     borderTopLeftRadius: RADIUS.small,
     borderBottomLeftRadius: RADIUS.small,
     borderTopRightRadius: 9,
@@ -135,9 +154,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'space-between',
-    margin: 7,
-    paddingHorizontal: SPACE[1],
-    paddingVertical: SPACE[2],
+    margin: LINE.margin,
+    paddingHorizontal: LINE.side,
+    paddingVertical: LINE.end,
     borderWidth: STROKE.hair,
     borderColor: GILT_LINE,
     borderRadius: 3,

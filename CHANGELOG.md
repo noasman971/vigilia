@@ -89,6 +89,9 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   toute première seconde, il se perd encore : React Native le jette avant que l'app n'existe.
 - **Messe ou office rouverts au lancement, sur Android** : « Retour » mène à l'accueil. Il n'y avait rien derrière eux. Vérifié par
   les tests seulement, pas encore sur un téléphone.
+- **Livres** : les reliures de l'étagère gardent leur proportion. Elles étaient écrasées à 48 points de haut, et leur sous-titre
+  tombait dessous. Deux livres par rangée, et non trois, quand un mot d'un titre n'y tient pas (« Commentaire », grandes
+  lettres ou écran étroit).
 - **Carte des églises** : elle ne relit plus la place du geste à chaque rendu, ce qui pouvait la faire sauter sous le doigt. Le
   lint refuse maintenant un `useMemo` qui ne rend rien.
 - **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour

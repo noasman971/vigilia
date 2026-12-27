@@ -1,5 +1,6 @@
 // Les écrans de la maquette, avec une bibliothèque qui a ses textes. Tous sont inventés : le dépôt est public.
 import { act, userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { screen } from 'expo-router/testing-library';
 import { createFantasyLibrary } from '../test/screens/bible/fantasy-bibles';
 import { listPosted, phoneAnswers, touchReminder } from './support/companion-ports';
@@ -59,6 +60,16 @@ it('le chapelet avance, recule et se termine', async () => {
   jest.advanceTimersByTime(2000);
   await press('Précédent');
   expect(screen.getByText('Mystère inventé')).toBeOnTheScreen();
+});
+
+it('l’étagère n’étire pas ses livres : une rangée qui passe à la ligne et étire leur ôte leur proportion', async () => {
+  await openApp('/livres');
+  const book = screen.getByRole('button', { name: 'Livre, inventé' });
+  expect(StyleSheet.flatten(book.props.style)).toMatchObject({ aspectRatio: 3 / 4.3 });
+  expect(StyleSheet.flatten(book.parent?.props.style)).toMatchObject({
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+  });
 });
 
 it('chercher : un mot tapé donne ce qui le porte, et la Bible reste à un appui', async () => {
