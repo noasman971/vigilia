@@ -17,8 +17,6 @@ import { buildAnswerRuns, buildVerseRuns, SECOND_STYLE } from './verse-runs';
 const VERSE_GAP = 0.225;
 export const NOTE_ICON_SIZE = 15;
 const COMMENT_ICON_SIZE = 17;
-/** Un doigt qui fait défiler la page ne voile pas le verset sous lui, en ms. */
-const PRESS_DELAY = 120;
 /** Souligné d'un verset choisi. */
 export const describeChosen = (colors: ThemeColors): TextStyle => ({
   textDecorationLine: 'underline',
@@ -73,7 +71,6 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
   return (
     <Touchable
       {...describeVerse(props)}
-      unstable_pressDelay={PRESS_DELAY}
       onPress={() => onToggle(verse.number)}
       onLayout={({ nativeEvent }) => {
         places.placeVerses(verse.number, [[verse.number, 0]]);

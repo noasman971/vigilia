@@ -89,6 +89,8 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   toute première seconde, il se perd encore : React Native le jette avant que l'app n'existe.
 - **Messe ou office rouverts au lancement, sur Android** : « Retour » mène à l'accueil. Il n'y avait rien derrière eux. Vérifié par
   les tests seulement, pas encore sur un téléphone.
+- **Sous le doigt** : plus rien ne change de couleur. Une touche pâlit un peu, et seulement si le doigt s'arrête : faire défiler la
+  page ne marque plus les tuiles, la barre du bas, les versets ni les titres de la messe.
 - **Livres** : les reliures de l'étagère gardent leur proportion. Elles étaient écrasées à 48 points de haut, et leur sous-titre
   tombait dessous. Deux livres par rangée, et non trois, quand un mot d'un titre n'y tient pas (« Commentaire », grandes
   lettres). À la taille normale, un petit téléphone garde trois livres : ses titres sont à peine plus petits.

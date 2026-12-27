@@ -137,7 +137,10 @@ type FlowTextProps = ChapterFlowProps & {
   readonly style?: TextStyle;
 };
 
-/** Lignes d'un bloc : chaque morceau garde son verset, pour le toucher et pour sa couleur. */
+/**
+ * Lignes d'un bloc : chaque morceau garde son verset, pour le toucher et pour sa couleur. `suppressHighlighting` : sans lui,
+ * iOS couvre de gris le texte sous le doigt.
+ */
 function FlowText({ runs, chosen, colors: washes, onToggle, onComment, onTextLayout, style }: FlowTextProps) {
   const { name: theme, colors } = useAppTheme();
   const metrics = usePrayerMetrics();
@@ -170,6 +173,7 @@ function FlowText({ runs, chosen, colors: washes, onToggle, onComment, onTextLay
           <Text
             key={index}
             allowFontScaling={false}
+            suppressHighlighting
             onPress={() => onToggle(verse)}
             style={[
               { color: colors[tone] },
@@ -201,6 +205,7 @@ function Bubble({
     <Text
       accessibilityRole="button"
       accessibilityLabel={`Commentaire du verset ${verse}`}
+      suppressHighlighting
       onPress={() => onComment(verse)}
     >
       <View style={styles.bubble}>

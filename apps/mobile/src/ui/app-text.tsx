@@ -79,6 +79,8 @@ export function AppText({
       {...(heading ? { accessible: true, accessibilityRole: 'header' } : {})}
       // Un lecteur d'écran lit mal l'exposant : il garde « 1er ».
       {...(words === children ? {} : { accessibilityLabel: String(children) })}
+      // Sans lui, iOS couvre de gris un texte qui se touche.
+      suppressHighlighting
       {...rest}
       allowFontScaling={false}
       accessibilityLanguage={language}
