@@ -1,7 +1,7 @@
 // Écran de la messe, avec la vraie base : la tête, les feuilles, le choix d'une messe, la reprise au lancement.
 import { act, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Platform } from 'react-native';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { loadResumablePosition, saveReadingPosition } from '../src/preferences/reading-position';
 import * as massPage from '../src/screens/mass/mass-page';
@@ -21,7 +21,7 @@ const keepPlace = (minutesAgo: number) =>
   });
 
 // En premier : l'app ne reprend qu'une fois par lancement, et ce fichier n'en fait qu'un.
-it('sans adresse de lancement (Expo Go), la reprise passe par l’accueil sans le montrer', async () => {
+it('sur Android, la reprise passe par l’accueil sans le montrer : « Retour » y mène', async () => {
   keepPlace(10);
   await openApp('/');
   expect(screen).toHavePathname('/messe');
@@ -30,7 +30,8 @@ it('sans adresse de lancement (Expo Go), la reprise passe par l’accueil sans l
   await act(() => testRouter.back());
   expect(screen).toHavePathname('/');
   expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
-  expect(screen.getByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toBeOnTheScreen();
+  // Le jour, en haut et dans la carte du calendrier.
+  expect(screen.getAllByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toHaveLength(2);
 });
 
 it('montre la page entière, sa tête et une source par partie', async () => {
@@ -111,7 +112,10 @@ it('« Source » ouvre la fiche de sa partie', async () => {
   expect(screen.getByRole('button', { name: 'Fermer' })).toBeOnTheScreen();
 });
 
-describe('au lancement', () => {
+describe('au lancement, sur iPhone', () => {
+  beforeEach(() => void jest.replaceProperty(Platform, 'OS', 'ios'));
+  afterEach(() => jest.restoreAllMocks());
+
   /**
    * Un lancement neuf : la reprise ne se prend qu'une fois par lancement, donc chaque test recharge ses modules.
    * Les préférences, elles, restent celles du téléphone.

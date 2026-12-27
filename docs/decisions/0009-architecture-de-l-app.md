@@ -28,7 +28,7 @@
 |---|---|---|
 | Réglages, position de lecture | `expo-sqlite/kv-store`, lecture synchrone au premier rendu | MMKV (spécification) : module natif absent d'Expo Go |
 | Effacement des préférences | `PRAGMA secure_delete` dès l'ouverture : SQLite écrase ce qu'il efface | `VACUUM` après l'effacement : s'il échouait, l'app dirait que rien n'a changé alors que tout est effacé |
-| Reprise au lancement | `+native-intent.ts` donne au routeur la messe quittée depuis moins de trois heures, avant tout rendu. Un lien garde son écran | Rediriger depuis Aujourd'hui : cet écran paraîtrait un instant |
+| Reprise au lancement | `+native-intent.ts` donne au routeur la messe quittée depuis moins de trois heures, avant tout rendu. Un lien garde son écran. Sur Android, la messe et l'office passent par Aujourd'hui, qui les rouvre derrière une page vide : le « Retour » du téléphone y mène (27 décembre 2026) | Rediriger depuis Aujourd'hui : cet écran paraîtrait un instant |
 | Livraison de la base | Actif du paquet (`assets/content/contenu.db`, copié par `npm run contenu:app`), jamais versionné | Téléchargement au lancement : l'app doit marcher sans réseau |
 | Installation de la base | Copie vers un fichier « .partiel », MD5 comparé à celui de l'actif, puis renommage. Le nom porte l'empreinte : le fichier final n'existe que vérifié. L'ancienne version reste jusqu'à l'ouverture de la nouvelle | `importDatabaseFromAssetAsync` : ni atomique, ni contrôlé. `quick_check` seul : ne voit pas un octet changé (mesuré) |
 | Lecture | `expo-sqlite` synchrone, `query_only`, dans une transaction ouverte jusqu'à la fermeture | API asynchrone : le moteur est synchrone (ADR 0008) |

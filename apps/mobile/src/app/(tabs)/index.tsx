@@ -21,8 +21,8 @@ function openResumed(router: ReturnType<typeof useRouter>, resumed: LaunchResume
 }
 
 /**
- * Aujourd'hui. Dans Expo Go, le routeur ne consulte pas `+native-intent` : la reprise du lancement passe alors
- * par ici, sans montrer Aujourd'hui. Dans l'app installée, elle est déjà prise.
+ * Aujourd'hui. Sur Android, la messe ou l'office à reprendre passe par ici, sans montrer Aujourd'hui, pour garder l'accueil
+ * derrière lui (`+native-intent.ts`). Sinon, la reprise est déjà prise.
  */
 export default function TodayRoute() {
   const router = useRouter();

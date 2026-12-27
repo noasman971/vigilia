@@ -1,6 +1,7 @@
 // Lancement par l'icône : la messe, l'office ou le chapelet, le dernier quitté, se rouvre ; un lien garde son écran.
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import { Platform } from 'react-native';
 import { ROSARY_STEPS } from '../src/devotions/rosary-steps';
 import { SAMPLE_ROSARY } from '../test/devotions/rosary-sample';
 import { deliverLibrary } from './support/library';
@@ -34,7 +35,7 @@ function keepPlaces(minutes: Minutes, patch: object = {}) {
 }
 
 // En premier : la reprise ne se prend qu'une fois par lancement, et ce fichier n'en fait qu'un pour ses écrans.
-it('dans Expo Go, le chapelet se rouvre à son grain ; « Retour » mène à l’accueil', async () => {
+it('le chapelet se rouvre à son grain ; « Retour » mène à l’accueil', async () => {
   keepPlaces({ rosary: 5, mass: 60 });
   await openApp('/');
   expect(screen).toHavePathname('/chapelet');
@@ -45,19 +46,30 @@ it('dans Expo Go, le chapelet se rouvre à son grain ; « Retour » mène à l�
   expect(screen.getAllByRole('header', { name: /^Feria IV/ })).toHaveLength(2);
 });
 
-describe('dans l’app installée', () => {
+describe('l’adresse donnée au routeur', () => {
   type Redirect = (event: { readonly path: string; readonly initial: boolean }) => unknown;
 
+  afterEach(() => jest.restoreAllMocks());
+
+  type Launch = { readonly redirect: Redirect; readonly takeAtHome: () => unknown };
+
   /** Un lancement neuf : ses modules sont rechargés, les préférences restent celles du téléphone. */
-  function launch(minutes: Minutes, patch: object = {}): Redirect {
+  function launchOn(os: 'ios' | 'android', minutes: Minutes, patch: object = {}): Launch {
     keepPlaces(minutes, patch);
-    let redirect: Redirect = () => null;
+    // Hors du bloc isolé : React Native ne charge `Platform` qu'à sa première lecture, une fois ce bloc fini.
+    jest.replaceProperty(Platform, 'OS', os);
+    let launched: Launch = { redirect: () => null, takeAtHome: () => null };
     jest.isolateModules(() => {
       jest.doMock('../src/preferences/store', () => ({ preferences }));
-      redirect = jest.requireActual('../src/app/+native-intent').redirectSystemPath;
+      launched = {
+        redirect: jest.requireActual('../src/app/+native-intent').redirectSystemPath,
+        takeAtHome: jest.requireActual('../src/navigation/launch-resume').takeLaunchResume,
+      };
     });
-    return redirect;
+    return launched;
   }
+
+  const launch = (minutes: Minutes, patch: object = {}) => launchOn('ios', minutes, patch).redirect;
 
   it('la plus récente des places se reprend, une seule fois', () => {
     const redirect = launch({ rosary: 5, mass: 60 });
@@ -77,6 +89,29 @@ describe('dans l’app installée', () => {
     const place = { date: '2026-12-23', hour: 'compline', blockId: 'hymn-1', part: 0 };
     preferences.set('hour-place.v1', JSON.stringify({ ...place, savedAt: minutesAgo(2) }));
     expect(launch({ rosary: 5, mass: 60 })({ path: 'vigilia:///', initial: true })).toBe('/office');
+  });
+
+  it('sur Android, la messe et l’office passent par l’accueil, une seule fois ; le chapelet l’a déjà derrière lui', () => {
+    const mass = launchOn('android', { rosary: 60, mass: 5 });
+    expect(mass.redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
+    expect(mass.takeAtHome()).toEqual({ kind: 'mass', date: '2026-12-23', massNumber: 1 });
+    expect(mass.takeAtHome()).toBeNull();
+
+    const rosary = launchOn('android', { rosary: 5, mass: 60 });
+    expect(rosary.redirect({ path: 'vigilia:///', initial: true })).toBe('/chapelet');
+    expect(rosary.takeAtHome()).toBeNull();
+
+    const place = { date: '2026-12-23', hour: 'compline', blockId: 'hymn-1', part: 0 };
+    preferences.set('hour-place.v1', JSON.stringify({ ...place, savedAt: minutesAgo(2) }));
+    const office = launchOn('android', { rosary: 5, mass: 60 });
+    expect(office.redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
+    expect(office.takeAtHome()).toEqual({ kind: 'office' });
+  });
+
+  it('sur Android, un lien garde son écran : rien ne se reprend ensuite à l’accueil', () => {
+    const { redirect, takeAtHome } = launchOn('android', { rosary: 60, mass: 5 });
+    expect(redirect({ path: '/calendrier', initial: true })).toBe('/calendrier');
+    expect(takeAtHome()).toBeNull();
   });
 
   it('un lien garde son écran, et les places périmées s’effacent quand même', () => {
