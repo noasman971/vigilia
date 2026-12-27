@@ -15,7 +15,7 @@ import { parseRosaryTexts } from './rosary-texts.ts';
  * Installée à côté de la base de contenu, sous son propre nom. 127 Mo avec les Bibles, les commentaires, la messe
  * et la carte des églises, et de la marge.
  */
-export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 140_000_000 };
+export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 160_000_000 };
 
 /**
  * Version lue par ce code. Recopiée, car l'index de content-schema charge zod, inutile et lourd dans l'app ;

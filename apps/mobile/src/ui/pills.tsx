@@ -1,6 +1,13 @@
 /** Boutons ronds de la maquette : bouton en pastille, bouton d'icône, choix en ligne. */
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { useRef } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  type LayoutChangeEvent,
+  type ScrollViewInstance,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -114,8 +121,25 @@ const CHIP = { size: 13.5, height: 42, slop: 3 } as const;
 /** Choix en pastilles, sur une ligne qui défile. */
 export function Chips<T extends string | number>({ label, choices, value, onChange }: ChipsProps<T>) {
   const { colors, shape } = useAppTheme();
+  const line = useRef<ScrollViewInstance>(null);
+  const isPlaced = useRef(false);
+  /** À l'ouverture, le choix en cours est sous les yeux, même loin dans la ligne. */
+  const place = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+    if (isPlaced.current) return;
+    isPlaced.current = true;
+    if (layout.x + layout.width > shape.width) {
+      line.current?.scrollTo({ x: layout.x - SPACE[6], animated: false });
+    }
+  };
   return (
-    <ChipLine>
+    <ScrollView
+      ref={line}
+      horizontal
+      accessibilityRole="radiogroup"
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.chips}
+      style={styles.chipScroll}
+    >
       {choices.map((choice) => {
         const isChosen = choice.value === value;
         const paint = isChosen
@@ -128,6 +152,7 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
             accessibilityLabel={`${label} : ${choice.label}`}
             accessibilityState={{ checked: isChosen }}
             hitSlop={CHIP.slop}
+            onLayout={isChosen ? place : undefined}
             onPress={() => onChange(choice.value)}
             style={[styles.chip, paint]}
           >
@@ -141,20 +166,6 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
           </Touchable>
         );
       })}
-    </ChipLine>
-  );
-}
-
-function ChipLine({ children }: { readonly children: ReactNode }) {
-  return (
-    <ScrollView
-      horizontal
-      accessibilityRole="radiogroup"
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.chips}
-      style={styles.chipScroll}
-    >
-      {children}
     </ScrollView>
   );
 }

@@ -38,3 +38,9 @@ en vit ne se propose pas.
 - **Poids** : les gravures de Doré ajoutent environ 11,5 Mo, les polices 1,5 Mo.
 - **Dépendances à autoriser** pour finir la maquette : `expo-clipboard` (« Copier »), `expo-location` (« Autour de moi »),
   `expo-notifications` (« Rappel de confession »). Aucune n'est installée ; ces boutons ne se montrent pas.
+
+## Bibles
+
+La bibliothèque privée a cinq Bibles : Fillion, Vulgate, Tours (1866), Crampon (1894) et Glaire (1905). Cette Bible Crampon n'est pas
+la Néo-Crampon Libre de l'ADR 0011 : elle suit les numéros de la Vulgate, et porte l'identifiant `crampon-1894`. Celle de Glaire
+vient de Wikisource, sous CC BY-SA 4.0 : la mention part avec chaque verset copié ou envoyé, en texte et en image.

@@ -3,6 +3,7 @@ import Svg, { Image, Rect, Text } from 'react-native-svg';
 import { FONT } from '../../theme/typography';
 import {
   CARD_BIBLE_SIZE,
+  CARD_CREDIT_SIZE,
   CARD_CROSS_SIZE,
   CARD_LOOKS,
   CARD_SIZE,
@@ -83,6 +84,19 @@ export function VerseCardView({ ref, layout, look, name, bible, height }: VerseC
       >
         {bible}
       </Text>
+      {layout.credit.map((line) => (
+        <Text
+          key={line.y}
+          x={middle}
+          y={line.y}
+          textAnchor="middle"
+          fill={soft}
+          fontFamily={FONT.text}
+          fontSize={CARD_CREDIT_SIZE}
+        >
+          {line.text}
+        </Text>
+      ))}
     </Svg>
   );
 }

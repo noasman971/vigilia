@@ -46,7 +46,7 @@ export function ShareSheet({ visible, opening, verses, onClose }: ShareSheetProp
     chapter,
     verses.map(({ number }) => number),
   );
-  const layout = layoutVerseCard(text, name, look);
+  const layout = layoutVerseCard(text, name, look, reading.bible.credit);
   const height = Math.min(shape.height * CARD_HEIGHT.share, CARD_HEIGHT.most);
 
   const sendImage = () => {

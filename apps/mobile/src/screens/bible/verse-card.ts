@@ -18,6 +18,8 @@ const SIZE = { largest: 92, smallest: 27 } as const;
 const NAME_SIZE = { largest: 50, smallest: 30 } as const;
 export const CARD_CROSS_SIZE = 62;
 export const CARD_BIBLE_SIZE = 34;
+export const CARD_CREDIT_SIZE = 26;
+const CREDIT_LINE = 34;
 const LEADING = 1.14;
 /** Hauteur d'une capitale, en part du corps. */
 const CAPITAL = 0.66;
@@ -34,6 +36,8 @@ export type CardLayout = {
   readonly nameSize: number;
   readonly nameY: number;
   readonly bibleY: number;
+  /** Mention que la licence de cette Bible demande ; vide pour les autres. */
+  readonly credit: readonly { readonly text: string; readonly y: number }[];
 };
 
 const measure = (text: string, size: number): number =>
@@ -66,11 +70,13 @@ function balance(text: string, size: number, width: number): readonly string[] {
  * Place chaque ligne, le bloc entier au milieu du cadre.
  * @returns `null` si le passage est trop long pour une image : il part alors en texte.
  */
-export function layoutVerseCard(text: string, name: string, look: CardLook): CardLayout | null {
+export function layoutVerseCard(text: string, name: string, look: CardLook, credit = ''): CardLayout | null {
   const { width, height } = CARD_LOOKS[look];
   let nameSize: number = NAME_SIZE.largest;
   while (nameSize > NAME_SIZE.smallest && measure(name, nameSize) > width) nameSize -= 2;
-  const room = height - ROOM_AROUND_TEXT;
+  const creditLines = credit === '' ? [] : breakLines(credit, CARD_CREDIT_SIZE, width);
+  const creditHeight = creditLines.length * CREDIT_LINE;
+  const room = height - ROOM_AROUND_TEXT - creditHeight;
   for (let size: number = SIZE.largest; size >= SIZE.smallest; size -= 1) {
     const broken = breakLines(text, size, width);
     const fits =
@@ -78,17 +84,19 @@ export function layoutVerseCard(text: string, name: string, look: CardLook): Car
     if (!fits) continue;
     const lines = balance(text, size, width);
     const textHeight = size * CAPITAL + (lines.length - 1) * size * LEADING;
-    const block = GAPS.cross + GAPS.underCross + textHeight + GAPS.reference + GAPS.bible;
+    const block = GAPS.cross + GAPS.underCross + textHeight + GAPS.reference + GAPS.bible + creditHeight;
     const top = (CARD_SIZE.height - block) / 2;
     const first = top + GAPS.cross + GAPS.underCross + size * CAPITAL;
     const nameY = first + (lines.length - 1) * size * LEADING + GAPS.reference;
+    const bibleY = nameY + GAPS.bible;
     return {
       textSize: size,
       lines: lines.map((line, index) => ({ text: line, y: first + index * size * LEADING })),
       crossY: top + GAPS.cross - 2,
       nameSize,
       nameY,
-      bibleY: nameY + GAPS.bible,
+      bibleY,
+      credit: creditLines.map((line, index) => ({ text: line, y: bibleY + (index + 1) * CREDIT_LINE })),
     };
   }
   return null;
