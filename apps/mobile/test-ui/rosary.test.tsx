@@ -17,7 +17,7 @@ let mockWindow = PHONE;
 jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
 
 deliverLibrary({
-  ...{ bibles: [], books: [], readChapter: () => [], rosary: SAMPLE_ROSARY },
+  ...{ bibles: [], books: [], readChapter: () => [], readDocument: () => null, rosary: SAMPLE_ROSARY },
   ...{ rows: { all: () => [] }, close: () => undefined },
 });
 

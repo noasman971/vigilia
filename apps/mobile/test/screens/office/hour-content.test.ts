@@ -141,9 +141,9 @@ describe('buildHourBlocks', () => {
     expect(list().marks).toBe(page.marks);
   });
 
-  test('textes d’avant gardés, traduction demandée : chacun son encart, une fois, sous la tête', () => {
-    expect(kinds({ keepsPreviousVersion: true, language: 'both' })).toEqual([
-      ...['hourHeading', 'previousVersion', 'translationNote'],
+  test('textes d’avant gardés : un encart, une fois, sous la tête', () => {
+    expect(kinds({ keepsPreviousVersion: true })).toEqual([
+      ...['hourHeading', 'previousVersion'],
       ...kinds().slice(1),
     ]);
   });
@@ -159,6 +159,11 @@ describe('buildHourBlocks', () => {
     expect(illustrated.marks).toBe(plain.marks);
   });
 
+  test('avec les textes de la maquette, ni source ni heure suivante', () => {
+    const vespers = { heading: announceHour({ ...ADDRESS, hour: 'vespers' }), isBare: true } as const;
+    expect(kinds(vespers)).toEqual(['hourHeading', 'partTitle', 'text', 'omission']);
+  });
+
   test('au bout, l’heure suivante du même jour ; après Complies, rien', () => {
     const vespers = list({ heading: announceHour({ ...ADDRESS, hour: 'vespers' }) });
     expect(vespers.blocks.at(-1)).toMatchObject({ kind: 'nextHour', address: ADDRESS });
@@ -168,10 +173,10 @@ describe('buildHourBlocks', () => {
   });
 
   test('chaque bloc a son identifiant, et la tête n’est d’aucune partie', () => {
-    const { blocks, marks } = list({ keepsPreviousVersion: true, language: 'both', showEngravings: true });
+    const { blocks, marks } = list({ keepsPreviousVersion: true, showEngravings: true });
     expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
     const parts = new Set(marks.map(({ id }) => id));
-    expect(blocks.slice(0, 3).map(({ kind }) => kind)).not.toContain('partTitle');
-    expect(blocks.slice(0, 3).some(({ partId }) => parts.has(partId))).toBe(false);
+    expect(blocks.slice(0, 2).map(({ kind }) => kind)).not.toContain('partTitle');
+    expect(blocks.slice(0, 2).some(({ partId }) => parts.has(partId))).toBe(false);
   });
 });

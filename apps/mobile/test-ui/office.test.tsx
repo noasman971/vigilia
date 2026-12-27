@@ -280,14 +280,6 @@ it('changer de thème pendant la lecture refait les lettrines : repeintes à leu
   expect(readCapital()).toHaveStyle({ color: COLORS.dark.ink });
 });
 
-it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
-  createSettingsSession(preferences).update({ language: 'both' });
-  await openApp(COMPLINE);
-  expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
-  await press('Afficher le latin seul');
-  expect(screen.queryByText(/^Les traductions françaises/)).toBeNull();
-});
-
 describe('minuit', () => {
   const passTime = async (now: Date) => {
     jest.setSystemTime(now);

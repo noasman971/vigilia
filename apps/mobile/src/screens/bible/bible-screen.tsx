@@ -18,7 +18,7 @@ import {
 import { BibleSheet, type BibleSheetKind } from './bible-sheet';
 import { BooksSheet } from './books-sheet';
 import { findAnswer, listSamePlaces, matchChapter } from './chapter-match';
-import { ChapterPage, type ChapterPageHandle } from './chapter-page';
+import { ChapterPage, type ChapterArrival, type ChapterPageHandle } from './chapter-page';
 import type { SecondText } from './chapter-text';
 import { placeOf, resolveOpening, type Opening } from './opening';
 import { nameChapter } from './reference';
@@ -66,6 +66,17 @@ function useKeptPlace(opening: Opening) {
   }, [isAsked, bible, book, chapter]);
 }
 
+/** Mouvement du chapitre ouvert, d'après celui d'avant. Le premier de la visite est déjà là. */
+function useArrival({ all }: Shelf, { book, chapter }: Opening): ChapterArrival | null {
+  const [seen, setSeen] = useState({ book: book.id, chapter, arrival: null as ChapterArrival | null });
+  if (seen.book === book.id && seen.chapter === chapter) return seen.arrival;
+  const books = all[0]?.books ?? [];
+  const isKnown = books.some(({ id }) => id === seen.book);
+  const arrival = seen.book !== book.id && isKnown ? 'book' : chapter > seen.chapter ? 'next' : 'previous';
+  setSeen({ book: book.id, chapter, arrival });
+  return arrival;
+}
+
 type OpenBibleProps = {
   readonly shelf: Shelf;
   readonly opening: Opening;
@@ -85,6 +96,7 @@ function OpenBible({ shelf, opening, call }: OpenBibleProps) {
   const samePlaces = listSamePlaces(shelf, reading, book.id, chapter, listMarkedBibles(notes, book.id));
   const chapterName = nameChapter(book, chapter);
   useKeptPlace(opening);
+  const arrival = useArrival(shelf, opening);
 
   const openSheet = (kind: SheetState['kind']) => setSheet({ kind, isOpen: true });
   // Le contenu reste le même pendant que la feuille s'en va.
@@ -125,16 +137,17 @@ function OpenBible({ shelf, opening, call }: OpenBibleProps) {
         second={second}
         layout={notes.layout}
         samePlaces={samePlaces}
+        arrival={arrival}
+        versionName={nameVersions(reading.bible, second?.reading.bible ?? null)}
+        onChooseVersion={() => openSheet('versions')}
         onOpen={openChapter}
         header={
           <BibleHeader
             chapterName={chapterName}
-            versionName={nameVersions(reading.bible, second?.reading.bible ?? null)}
             isBookmarked={hasBookmark(notes, samePlaces.chapter)}
             onSearch={() => router.navigate('/bible/recherche')}
             onOptions={() => openSheet('options')}
             onChooseChapter={() => openSheet('books')}
-            onChooseVersion={() => openSheet('versions')}
             onBookmark={() =>
               changeBibleNotes((current) => toggleBookmark(current, samePlaces.chapter, Date.now()))
             }

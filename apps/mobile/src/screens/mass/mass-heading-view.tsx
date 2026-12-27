@@ -44,12 +44,18 @@ function useSheetPlace() {
 }
 
 /** Tête de la page : le feuillet de la messe, puis ce qu'elle a de particulier, sa date et les messes du jour. */
-export function MassHeadingView({ heading }: HeadingProps) {
+export function MassHeadingView({
+  heading,
+  isBare = false,
+}: HeadingProps & {
+  /** Vrai : ni mémoires, ni préface, ni date à changer sous le feuillet. */
+  readonly isBare?: boolean;
+}) {
   const { width, style } = useSheetPlace();
   return (
     <View style={style}>
       <Sheet heading={heading} width={width - 2 * (2 * STROKE.hair + FRAME.gap + FRAME.padding)} />
-      <HeadingDetails heading={heading} />
+      {isBare ? <YearNotice isVerified={heading.isVerifiedYear} /> : <HeadingDetails heading={heading} />}
       {heading.choices.length > 0 && <MassChoiceList date={heading.date} choices={heading.choices} />}
     </View>
   );

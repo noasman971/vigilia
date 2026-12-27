@@ -16,7 +16,8 @@ it('la carte ouvre un autre jour, dit sa fête, et mène à sa messe', async () 
 
   await userEvent.setup().press(noel());
   expect(noel()).toBeSelected();
-  expect(screen.getByRole('header', { name: 'In Nativitate Domini' })).toBeOnTheScreen();
+  // Le jour choisi est celui de tout l'accueil : le haut de la page, et la carte.
+  expect(screen.getAllByRole('header', { name: 'In Nativitate Domini' })).toHaveLength(2);
   expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
   expect(screen.getByText('Trois messes')).toBeOnTheScreen();
   await press('Lire la messe');

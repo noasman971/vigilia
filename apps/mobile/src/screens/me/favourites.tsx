@@ -1,13 +1,15 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { findPrayer } from '../../companion/texts';
+import { useDevotions, useRosaries } from '../../companion/use-texts';
 import { usePersonal } from '../../personal/use-personal';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { Row, RowGroup } from '../../ui/rows';
-import { listFavouriteRows } from './favourite-rows';
+import { listFavouriteRows, nameMoment } from './favourite-rows';
 
 const SHORT_LENGTH = 5;
 
@@ -15,7 +17,14 @@ const SHORT_LENGTH = 5;
 export function Favourites() {
   const router = useRouter();
   const [isWhole, setWhole] = useState(false);
-  const rows = listFavouriteRows(usePersonal().favourites);
+  const devotions = useDevotions();
+  const rosaries = useRosaries();
+  const nameCompanion = (id: string) =>
+    nameMoment(id) ??
+    rosaries?.rosaries.find((rosary) => id === `chapelet/${rosary.id}`)?.title ??
+    findPrayer(devotions, id)?.title ??
+    null;
+  const rows = listFavouriteRows(usePersonal().favourites, nameCompanion);
   if (rows.length === 0) {
     return <EmptyNote>Touchez le cœur en haut d’une prière pour la retrouver ici.</EmptyNote>;
   }

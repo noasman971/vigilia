@@ -1,6 +1,22 @@
 {
   "assets": [
     {
+      "path": "apps/mobile/assets/fonts/Cormorant_500Medium.ttf",
+      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
+      "sha256": "a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/Cormorant_500Medium_Italic.ttf",
+      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
+      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+      "rightsStatus": "licence_ouverte",
+      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
+      "sha256": "ac076af0b2e090f6767e021caa43af6a527f547a1f8a3b54c415e7214e480dfe"
+    },
+    {
       "path": "apps/mobile/assets/fonts/EBGaramond_400Regular.ttf",
       "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
       "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
@@ -31,6 +47,22 @@
       "rightsStatus": "licence_ouverte",
       "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
       "sha256": "32638f825bcb55d6940914fa0c3facdc81ce50d7761463efc46f3b7d1baf619d"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_400Regular.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614"
+    },
+    {
+      "path": "apps/mobile/assets/fonts/NotoSans_400Regular_Italic.ttf",
+      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
+      "license": "SIL Open Font License 1.1",
+      "rightsStatus": "licence_ouverte",
+      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
+      "sha256": "feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b"
     },
     {
       "path": "apps/mobile/assets/fonts/NotoSans_500Medium.ttf",
@@ -201,6 +233,686 @@
       "sha256": "79e5192237ccb38851587e2ed13e75379f826e58b38c76fcb9816ebc7c6560fa"
     },
     {
+      "path": "apps/mobile/assets/gravures/dore-100.webp",
+      "origin": "La Mort sur le cheval pâle. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 100. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "88513d8ac4981902aa7d7c9315aaa310ee358d5412397bfe7fd2ff5fd2526cb2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-11.webp",
+      "origin": "Abraham et Isaac montent au sacrifice. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 11. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "09ba2aad42427960d2b25a6d5f89f15321c84d30bacff2cdab3e91b7fe864f76"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-12.webp",
+      "origin": "La sépulture de Sara. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 12. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "5fa2514c8d6c67d64c8748c2d34ec5dd15bc2fd12ee15db14a8c04fce8c17244"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-13.webp",
+      "origin": "Éliézer et Rébecca. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 13. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "45ad7ba7f2d1c27625cfe313b76c7be9c29af10038e544b24d357f9a14b590d4"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-14.webp",
+      "origin": "Isaac bénit Jacob. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 14. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "dc9f92d6b2acdda1c411d0e8b3e0d5490f4e3d551f46b70f58a9574d361ec43b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-15.webp",
+      "origin": "Jacob garde les troupeaux de Laban. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 15. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "d2bf88746e4284095b24a9c85b8539f37b056b67138cbba5262a0b14a8fed8aa"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-16.webp",
+      "origin": "Joseph vendu par ses frères. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 16. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "373ce0ef6c400810035bd9082729aee25a6a50f31c2900cb471e6541fb31a2f1"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-17.webp",
+      "origin": "Joseph explique le songe de Pharaon. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 17. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "85c8a1e0e2ac25e756db653efe9ca262533343c1d283498846958ee212499572"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-18.webp",
+      "origin": "Joseph se fait reconnaître de ses frères. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 18. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "e4cc4a760e780be4f44a69c2f7adf0bd1d074cd949ba423494a48164f648c526"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-19.webp",
+      "origin": "Moïse sauvé des eaux. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 19. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "121b879c1d0738ce86c77b5a75a87fe8050a5fb1e99172ccbb149e8c868a4002"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-2.webp",
+      "origin": "Adam et Ève chassés du paradis. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 2. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "80dc440de6d3d09bdc73473687803b99c109f792c8cb2ba56050eba0f8dad807"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-20.webp",
+      "origin": "Le soleil arrêté à Gabaon. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 20. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6cb16d8db169f84adb3a1e5c834c92afa39f2b2898570e3bf84b265411b274e3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-22.webp",
+      "origin": "Le cantique de Débora. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 22. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f9c50f48e06bb3ba64685195af30c9191535bdf524746ea43f458a3d9728e1ee"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-23.webp",
+      "origin": "La fille de Jephté. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 23. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "5642a70470e6529c8bb0c4410193757251f28c8fe820fb299e43389d3f17a2c1"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-25.webp",
+      "origin": "Samson et le lion. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 25. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "0003f2602797a0dc1a8056671d3a52bdfde770244ebb8176331f6a8755a30095"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-26.webp",
+      "origin": "Samson et Dalila. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 26. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f00ed68f374adc12760f147a12a94160b8518574f3a41c81af40301fb2e1898b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-28.webp",
+      "origin": "Noémi et ses belles-filles. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 28. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "13af02a16ebd85a17982bccdc896867f95683fc3c62496eadf6792ea5afc8d8d"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-29.webp",
+      "origin": "Ruth dans le champ de Booz. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 29. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "2d4f86a5dade4657c39e58a682845d84465820d56853b765f130c406b24adb71"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-3.webp",
+      "origin": "La mort d’Abel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 3. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "ecb0bb0519c0b762d22a8f1cbef5976b360f0434fb5ae3dc99019c844c1cc9ec"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-30.webp",
+      "origin": "Le retour de l’arche. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 30. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "872952913851b2aeabc8bdf3130408307dff82da681f8643dd2305cf3656a21e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-31.webp",
+      "origin": "Saül et David. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 31. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8656c96ac473d9700b09ed755ec9d0c195aab79880db0fa1f694347c2c219c78"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-32.webp",
+      "origin": "David épargne Saül. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 32. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "1b09aa83ccef151e666f9f022304585a4f7425424b2aa7700af700a4f8220563"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-34.webp",
+      "origin": "La mort d’Absalom. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 34. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "705d366bb41efe40a0ff6e72b88b6b668c5759928fac217c051e6f6b779f2c7e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-35.webp",
+      "origin": "David pleure Absalom. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 35. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "e2778b8bd2f97da5dfa62d456067a180194fe9520e10b8d54c65123160488123"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-36.webp",
+      "origin": "Salomon. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 36. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "4eefbfce2b7e0e5075e429dfa61d436610ac2cc83c20a879d99857ce8766c1b9"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-37.webp",
+      "origin": "Le jugement de Salomon. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 37. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "d62bc47a0587d38045264776e362c0a8b52d45611de341b1444d23192a186aba"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-38.webp",
+      "origin": "Les cèdres du Liban pour le Temple. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 38. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "9030f8c0ec83de3eaefa1756188e750c3e7b34e724d3dee26138507de6709b59"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-39.webp",
+      "origin": "Le prophète et le lion. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 39. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "9cf26a52e6073672f852f6ffc6234853e69b47989f85d3ecee2a44bd4041c193"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-40.webp",
+      "origin": "Élie et le feu du ciel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 40. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "c27c13cf30ab6870eac6d097e4b4e72da246558eff13945ce8d1852e37a1a14a"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-41.webp",
+      "origin": "Élie enlevé au ciel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 41. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8a4a649ed64422ed08c7b17f52093066572b64f5aa3c9a4a4e9513ba100cfc22"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-43.webp",
+      "origin": "Esther accuse Aman. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 43. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "9a406a5ca0d6da27a6784cf1cf58978933a0d00f3a481cea3b3a330e543dff1b"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-44.webp",
+      "origin": "Isaïe. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 44. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8833e95de728b503feea5c52f8c71d9d362b550f4b3ec506c371121d52895ce6"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-45.webp",
+      "origin": "L’ange du Seigneur frappe l’armée de Sennachérib. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 45. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "4426136f974c4023b916d19ca1ea360f19be45be9085b566f35b85d371f64ebf"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-46.webp",
+      "origin": "Baruch. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 46. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6695d970b4b0bd8cd413a90a49b833ec0811edd124e28ab32d54a882723fed63"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-47.webp",
+      "origin": "Ézéchiel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 47. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6459ee797c9568035c977c6e3f4549263e24f08084dc45f823eac50c09e6d8ad"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-48.webp",
+      "origin": "La vision des ossements. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 48. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "4b1d2dce136b5a631f7dc5ef646f969f60cc12f91db2a82c29a8b96e4595d4df"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-49.webp",
+      "origin": "Daniel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 49. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8cd3985f35cc2da473b1f161d0d6ee178174a386d28964fb90bfeace6c51ec6f"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-5.webp",
+      "origin": "Noé maudit Chanaan. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 5. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "75e07c673faf7533c478fbdbaf1abda4fd3b162309235d4fd2cfc99c321778a9"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-50.webp",
+      "origin": "Les trois jeunes gens dans la fournaise. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 50. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "cb11b06eeb7c7afd6ab78ccf7c4d875d6e5886ebba19a2a14839e2f1e60034f1"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-51.webp",
+      "origin": "Le festin de Baltassar. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 51. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "15a60eaa4c2fde3afc5ea8c90ed95fad77200ca6bc645029140d66dc61a73e59"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-52.webp",
+      "origin": "Daniel dans la fosse aux lions. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 52. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8b85818bd3ed8574c418ee780d75dae8284882075f0ef50571b1855b01200924"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-53.webp",
+      "origin": "Amos. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 53. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "155ecf4977be73061556400d9e1bb13c8211ae0a1583fd0b5921da9b893e7fc6"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-54.webp",
+      "origin": "Jonas prêche à Ninive. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 54. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "0527a2f760a39b2d71a5d66f7e4c74917237138a583f182384d1394f8a23e670"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-55.webp",
+      "origin": "Daniel et les prêtres de Bel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 55. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "2c4cd38a7332d454784446ef37ea396c2370230d7a6d312fc68eb47e23f3b61c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-56.webp",
+      "origin": "Héliodore chassé du Temple. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 56. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "486001bfa5bdef6f99821ff7b42c006117243053ac2d13ab6c48592b04538fa1"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-57.webp",
+      "origin": "La Nativité. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 57. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8550a69be84d4ff921f6b434a03de740e90df25ad7d42ce6cc7f2ac4516d93a3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-58.webp",
+      "origin": "Les mages suivent l’étoile. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 58. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6f2f7d84bf8ad3ef657fea76a98e13089710163a83d8650c71071d2936d2fedd"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-6.webp",
+      "origin": "La tour de Babel. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 6. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "ce8c79eaedd06951b4623b85f3e773af41d194b7544a6585af956ad5fb2b4e9e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-62.webp",
+      "origin": "Jésus guérit les malades. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 62. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "3889c744500e31a866823bff2e3a25fb3ce61ff962ff36a508932424cd759c0e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-63.webp",
+      "origin": "Le sermon sur la montagne. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 63. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "b39d48e83c42397617bd2d169d703d71ec9d6a2bbd9ca8ea8082e17dbe20cf17"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-64.webp",
+      "origin": "La tempête apaisée. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 64. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f6c7c0b4634b2db8bcaa1994f2bc64ee2abb5a8bbce9e3eb058b2fbbddba1548"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-65.webp",
+      "origin": "Le possédé muet. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 65. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f5b4e7bb01528fb1f521f4372b74309999268a42e00c6b4f4802510e98c93e92"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-66.webp",
+      "origin": "Jésus dans la synagogue. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 66. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "8318003940f1d55c1e3270fc0d48a2a591985bf7dd3470bd7f9d3188fbf2bdc8"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-67.webp",
+      "origin": "Les épis arrachés le jour du sabbat. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 67. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "14dd50d5c5c06516475f62424cdabf9784cb515c17365312a64cbdc2df8d7988"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-68.webp",
+      "origin": "Jésus marche sur les eaux. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 68. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "a0785bfd89b09f47a19e0e1e5e72dd8a8e2e0dd72af87fcca6c6178ad67575ab"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-69.webp",
+      "origin": "L’entrée à Jérusalem. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 69. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "c19d9e409dda0cd6977adfd6364e3a1b483fff9e42fbd37f38f485e692960468"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-7.webp",
+      "origin": "Abraham reçoit les trois visiteurs. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 7. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "4193792a178240d53c5ff3a3afe83b0d88e6301b978a5cab7199e542eefefd6d"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-70.webp",
+      "origin": "Le denier de César. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 70. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f1d0ae883cffc4125c6bb27a56fd30acfb726d1dedd66d872c7fb46f20867232"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-71.webp",
+      "origin": "L’obole de la veuve. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 71. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "076137b907498058f5bfb39b088adf32634ce96367d8dfd1af7446725d8b54bd"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-72.webp",
+      "origin": "La fille de Jaïre. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 72. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "77b32063b2dd8c3007dacb6d0d060a7d531bf9111d7376ee2b2122c3204fc08e"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-73.webp",
+      "origin": "Le bon Samaritain. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 73. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "d83cc1feab077aa3c4f0971c93adc1a74859774e36b9ab285d294bc3a8a67a54"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-75.webp",
+      "origin": "L’enfant prodigue. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 75. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "016ab6ea26b19c90489403bb7bdaebaa0ca2b6caa64dd2d9a41a905f17641f52"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-76.webp",
+      "origin": "Lazare et le mauvais riche. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 76. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "ca73708b5a8e9a91389e95d5b9291bd09fe5b09d787419bced4c8a79e040e2c2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-77.webp",
+      "origin": "Le pharisien et le publicain. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 77. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "d297145d5dd59882e73036b4b89cdd9bbc6a5455907871ac4b64fd0e2e2c9f2a"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-78.webp",
+      "origin": "La Samaritaine. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 78. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "3ccfa442db74592dc7f2debaae184026bb78fe27bd9c972f740a217f810cd8c0"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-79.webp",
+      "origin": "La femme adultère. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 79. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f2b9d52e539e3fa795083681fc9c4178bc324142565681f1407fdbf5793b9e51"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-8.webp",
+      "origin": "La ruine de Sodome. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 8. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "ba61b56a6171d7dc58ce1275769f5f986c1d08f6debbfb91dbd85ad0d3de74bd"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-80.webp",
+      "origin": "La résurrection de Lazare. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 80. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "c1d3c120062c4e1887a69c114c170e53e2fbd0ab78f68b8c206e14cb7d21e43d"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-82.webp",
+      "origin": "La dernière Cène. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 82. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "4a347af386ba50c6c400b699046c3ba3c900924d6dbd40cda1a26a81000c082c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-83.webp",
+      "origin": "L’agonie au jardin. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 83. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "ab69436c3a4c32a4c667e09ff334b1ae532ead9d73faf86b5b6a2b929c0d2a4c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-85.webp",
+      "origin": "Le baiser de Judas. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 85. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "be71519bc4943e0de7df7556f21ec4ccea92007491fca39bdd384ce69aa50afa"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-86.webp",
+      "origin": "Jésus tombe sous la croix. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 86. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "af690207074ca641db645cb05de3646fdce92412c052253e177adc971d079b6f"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-87.webp",
+      "origin": "La flagellation. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 87. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "16934e2b8a87295d5b27c8d37f6b79ab0b69cde1daa00209b9789d3afaabc399"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-88.webp",
+      "origin": "Le crucifiement. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 88. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "7b7eeaa09b61c71aa6fa83843dfca108292b124220ada5f9bed3f1f1b4c99965"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-89.webp",
+      "origin": "La nuit sur le Calvaire. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 89. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "69b9261a69d24427aae8f1bdbbcc48d02dea4b607fd0e3d5fb541554fcc949c8"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-9.webp",
+      "origin": "Abraham renvoie Agar. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 9. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6f9e1f143a69c7a6f1407f2da3d93d3d9fb43d156efc81a2bc6bb109b417bda4"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-91.webp",
+      "origin": "L’ange au sépulcre. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 91. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "6cf6adae22e501e9f4b9ec11bc27851e45b6e44a1661ca2afd757e18672a3db2"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-92.webp",
+      "origin": "Les disciples d’Emmaüs. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 92. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "fa64876d6997de0f9928ac9ae352316bce59c92ce9777027f159310a5700ac7c"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-93.webp",
+      "origin": "L’Ascension. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 93. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "59d73ec2d70037f55eb5e38ab2f30ecd134a4f8637458f9387cf6203e41ad6f3"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-94.webp",
+      "origin": "Le martyre de saint Étienne. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 94. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "d72afd9b6ef32777b5b4a74f541b7ca15ae2007619d128fc1f9c57fd16222312"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-95.webp",
+      "origin": "La conversion de saint Paul. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 95. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "858a7faf36914e74878a0d424999e8fdf424d73310e973a88874cfddc1c621fe"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-96.webp",
+      "origin": "Saint Pierre délivré de prison. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 96. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "aeadf664ead3836f62a3ccd0197f4a4dc7263efd3848e52ec39c3c5f137cc9aa"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-97.webp",
+      "origin": "Saint Paul à Éphèse. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 97. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "33f31bbdcb98ff17d4f89e12765f426e3cb6617e94caba97bc81bbcc2d27eab8"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-98.webp",
+      "origin": "Saint Paul menacé par la foule. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 98. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "c38d74ec21d1609ecf73fa764aab33026e53252e33ba43962e10cd2c8dc14328"
+    },
+    {
+      "path": "apps/mobile/assets/gravures/dore-99.webp",
+      "origin": "Le naufrage de saint Paul. Gustave Doré (1832-1883), « The Doré Bible Gallery », planche 99. Page d'origine : https://www.gutenberg.org/ebooks/8710 ; passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1883, il y a plus de 70 ans. Livre numérique 8710 du Projet Gutenberg, domaine public aux États-Unis.",
+      "sha256": "f8cd865b07f9cffbb2dcdb777dd55ff7e792af735690d34ceab1a1614069bd93"
+    },
+    {
       "path": "apps/mobile/assets/gravures/etienne.webp",
       "origin": "Saints Étienne, Sixte et Laurent. Albrecht Dürer (1471-1528), 1504-1505. Page d'origine : https://www.metmuseum.org/art/collection/search/388153 ; recadrée, passée en gris, puis en pochoir par le projet. Voir apps/mobile/ASSETS.md.",
       "license": "CC0 1.0",
@@ -214,7 +926,7 @@
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Auteur mort en 1630, il y a plus de 70 ans. Fiche de la source : Domaine public (1591 et 1873 ; livre numérisé sur Internet Archive, aucune restriction indiquée). Original téléchargé : SHA-256 7c2c336551a9955acda9b966a0546ebea768ec8eaac24c84f9137913b393b6a9.",
-      "sha256": "b9b38906838343bc418abd0e79dfe8c738b99b9e7a8911faaf4861e256dd15f3"
+      "sha256": "1f46f381cf013f5005f31dbedc58cc3e3cb05eccfec44fd669b29ec940440b2a"
     },
     {
       "path": "apps/mobile/assets/gravures/ev-lc.webp",
@@ -278,7 +990,7 @@
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 74873fc2479501fa970a2b9927742ebb24950a705cbcb69e09d62e5e32d9d256.",
-      "sha256": "0cb23f33b0fa41d11eb22482a0c239447a39874ebf26ff119442f78681e79ef0"
+      "sha256": "7caf23bd394c133ee1801386db4f74277166fcb5d511534cf92dde6c0ab31b26"
     },
     {
       "path": "apps/mobile/assets/gravures/f-epiphanie.webp",
@@ -326,7 +1038,7 @@
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 aa60c265ccdd13e2a7112daafda1ef12e710e5bf3fb25ba495c9f46d3adce00c.",
-      "sha256": "267bfc923875b458eef197f7c305eea84783ed895099276b2d7947ee99d1820d"
+      "sha256": "4270a09231ee4df85dc420f8cc59280bab7b9642c79885a5ba8708165482f290"
     },
     {
       "path": "apps/mobile/assets/gravures/f-noel.webp",
@@ -334,7 +1046,7 @@
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Graveur non établi. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 eab6d775c6a55bdb964fac5519828a7c087369c49c0e89c6d9f0a689c88baf0f.",
-      "sha256": "d4dae89b361b0b89a36511b8ff08f51047a50c7b87835b9e414db6d7e99ccf4a"
+      "sha256": "db08d520336be52ca33746d58d4860e575d7791ca06ee689242001eb7916d099"
     },
     {
       "path": "apps/mobile/assets/gravures/f-paques.webp",
@@ -366,7 +1078,7 @@
       "license": "Domaine public",
       "rightsStatus": "libre",
       "proof": "Édition de 1888 : œuvre publiée il y a plus de 130 ans ; droits examinés pour l'édition, pas planche par planche. Auteur mort en 1930, il y a plus de 70 ans. Fiche de la source : Domaine public (Internet Archive, Université de Toronto, « NOT_IN_COPYRIGHT »). Original téléchargé : SHA-256 985d56974446069b423779f341d4942722e86bbedbfc221557bb09ae75984d6f.",
-      "sha256": "19b2ad5ab0ee356a169f33efbc3793ce50d15331bff13912ecdfbd6a7e3decbb"
+      "sha256": "e147cead049fb662b6362c00cad32728172dc815143a35bbda64f22cec7a642a"
     },
     {
       "path": "apps/mobile/assets/gravures/jean-baptiste.webp",
@@ -655,6 +1367,22 @@
       "rightsStatus": "licence_ouverte",
       "proof": "Le script contient tout le dessin (node scripts/build-images.mjs).",
       "sha256": "a5566d1fb9630a08dc39efab85423b708c155f5c764ff4469204fc606108882f"
+    },
+    {
+      "path": "apps/mobile/assets/images/verset-jour.png",
+      "origin": "Bordure de vigne. William Morris (1834-1896), « News from Nowhere, 1892 », Kelmscott Press. Page d'origine : https://archive.org/details/Newsfromnowhere00MorrA ; le quart haut gauche de la bordure, répété en miroir, aux couleurs de la carte, avec un double filet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1896, il y a plus de 70 ans. Fiche de la source : « Public domain » (Smithsonian Libraries).",
+      "sha256": "6afe4da64238a4700764ffd360a869ad378f243500f673fd185874959c6a7a34"
+    },
+    {
+      "path": "apps/mobile/assets/images/verset-nuit.png",
+      "origin": "Bordure de vigne. William Morris (1834-1896), « The Water of the Wondrous Isles, 1897 », Kelmscott Press. Page d'origine : https://archive.org/details/MorrisWaterWondrousIsles ; le quart haut gauche de la bordure, répété en miroir, aux couleurs de la carte, avec un double filet. Voir apps/mobile/ASSETS.md.",
+      "license": "Domaine public",
+      "rightsStatus": "libre",
+      "proof": "Auteur mort en 1896, il y a plus de 70 ans. Fiche de la source : Public Domain Mark 1.0.",
+      "sha256": "0225ae806c57fb2e649e23a25021878233aa3b3f240b24a783f7573c90a1f7a2"
     }
   ]
 }

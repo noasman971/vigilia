@@ -23,6 +23,12 @@ export const FONT_CREDITS: readonly FontCredit[] = [
     copyright: 'Copyright 2017 The EB Garamond Project Authors',
     url: 'https://github.com/octaviopardo/EBGaramond12',
   },
+  {
+    name: 'Cormorant',
+    filePrefix: 'Cormorant_',
+    copyright: 'Copyright 2015 the Cormorant Project Authors',
+    url: 'https://github.com/CatharsisFonts/Cormorant',
+  },
 ];
 
 /** Dépôt public du code. */

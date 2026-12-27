@@ -6,6 +6,7 @@ import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { RingView } from './ring-view';
+import { describeRing } from './rosary-ring';
 import type { RosaryLayout } from './rosary-layout';
 import type { StepPassage } from './rosary-text';
 import type { RosaryStepWords } from './rosary-words';
@@ -28,7 +29,7 @@ export function StepView({ bead, words, passages, layout }: StepViewProps) {
   const { title, following, place, count } = words;
   return (
     <View style={[styles.step, isLandscape && styles.beside]}>
-      <RingView bead={bead} count={count} height={ringHeight} />
+      <RingView drawing={describeRing(bead)} count={count} height={ringHeight} />
       <View style={{ width: columnWidth }}>
         <AppText type="part" language={title.language} style={styles.centered}>
           {title.title}

@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import { Fragment, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { nameDay } from '../../companion/texts';
+import { useDayWords } from '../../companion/use-texts';
 import { useContentState } from '../../content/content-context';
-import { findFeastGravure } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
 import { useEngine } from '../../liturgy/engine-context';
 import { useToday } from '../../liturgy/use-today';
@@ -14,6 +15,8 @@ import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { RoundButton } from '../../ui/pills';
 import { Row, RowDate, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
+import { useFeastPicture } from './use-feast-picture';
+import { useOpenFeast } from './use-open-feast';
 import { formatMonth } from '../calendar/calendar-months';
 import { groupByMonth, loadComingFeasts, writeDistance, type ComingFeast } from './feast-months';
 
@@ -28,17 +31,20 @@ export function FeastsScreen() {
 
 function FeastsPage({ today }: { readonly today: string }) {
   const router = useRouter();
+  const hasFrench = useDayWords() !== null;
   const months = groupByMonth(useComingFeasts(today));
   return (
     <ScrollPage
       bottom="alone"
       header={
         <PageHeader title="Grandes fêtes">
-          <RoundButton
-            icon="calendar"
-            label="Ouvrir le calendrier"
-            onPress={() => router.navigate('/calendrier')}
-          />
+          {!hasFrench && (
+            <RoundButton
+              icon="calendar"
+              label="Ouvrir le calendrier"
+              onPress={() => router.navigate('/calendrier')}
+            />
+          )}
         </PageHeader>
       }
     >
@@ -47,7 +53,7 @@ function FeastsPage({ today }: { readonly today: string }) {
           <SectionTitle>{formatMonth(month)}</SectionTitle>
           <RowGroup>
             {feasts.map((feast) => (
-              <FeastRow key={feast.date} feast={feast} />
+              <FeastRow key={feast.date} feast={feast} today={today} />
             ))}
           </RowGroup>
         </Fragment>
@@ -70,16 +76,18 @@ function useComingFeasts(today: string): readonly ComingFeast[] {
   return feasts;
 }
 
-function FeastRow({ feast }: { readonly feast: ComingFeast }) {
-  const router = useRouter();
+function FeastRow({ feast, today }: { readonly feast: ComingFeast; readonly today: string }) {
+  const openFeast = useOpenFeast(today);
   const { ink } = useDayGround(feast.color);
-  const { date, title, color } = feast;
-  const gravure = findFeastGravure(title);
+  const { date, color } = feast;
+  const frenchTitle = nameDay(useDayWords(), date);
+  const title = frenchTitle ?? feast.title;
+  const gravure = useFeastPicture(feast.title);
   const distance = writeDistance(feast);
   return (
     <Row
       title={title}
-      titleLanguage="la"
+      titleLanguage={frenchTitle === null ? 'la' : 'fr'}
       text={distance}
       accessibilityLabel={`${title}, ${formatLongDate(date)}, ${distance}`}
       before={
@@ -92,7 +100,7 @@ function FeastRow({ feast }: { readonly feast: ComingFeast }) {
           <Engraving name={gravure === 'etienne' ? 'vignette' : gravure} ink={ink} style={styles.picture} />
         )
       }
-      onPress={() => router.navigate({ pathname: '/messe', params: { date } })}
+      onPress={() => openFeast(date)}
     />
   );
 }

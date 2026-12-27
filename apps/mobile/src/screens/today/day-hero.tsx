@@ -1,6 +1,8 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { nameDay } from '../../companion/texts';
+import { useDayWords, useDevotions } from '../../companion/use-texts';
 import { findDayMoment } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
 import type { ScreenShape } from '../../layout/screen-shape';
@@ -44,13 +46,13 @@ function selectRatio({ isShort, isWide }: ScreenShape): number {
 
 /** Haut de l'accueil : la gravure du moment à l'encre du jour, la date, la fête, et de quoi prier tout de suite. */
 export function DayHero({ today }: { readonly today: TodayContent }) {
-  const { name, shape } = useAppTheme();
+  const { name, colors, shape } = useAppTheme();
   const { top } = useSafeAreaInsets();
   const ground = useDayGround(today.day.color?.color ?? null);
   const moment = findDayMoment(usePhoneHour());
   const isChurch = name === 'church';
   return (
-    <View style={{ backgroundColor: ground.ground }}>
+    <View style={{ backgroundColor: isChurch ? colors.background : ground.ground }}>
       {!isChurch && (
         <View>
           <Engraving name={moment} ink={ground.ink} ratio={selectRatio(shape)} />
@@ -60,7 +62,10 @@ export function DayHero({ today }: { readonly today: TodayContent }) {
       <TopLine ground={ground} />
       <View style={[styles.words, isChurch ? { paddingTop: top + SPACE[18] } : styles.risen]}>
         <DayPill today={today} ground={ground} />
-        <DayTitle title={today.day.title} color={ground.onGround} />
+        <View>
+          <DayTitle title={today.day.title} color={ground.onGround} />
+          <FrenchTitle date={today.day.date} color={ground.onGround} />
+        </View>
         <FirstButtons today={today} ground={ground} />
       </View>
     </View>
@@ -146,10 +151,26 @@ function DayTitle({ title, color }: { readonly title: string; readonly color: st
   );
 }
 
+/** Nom français du jour, si la bibliothèque le donne. */
+function FrenchTitle({ date, color }: { readonly date: string; readonly color: string }) {
+  const title = nameDay(useDayWords(), date);
+  if (title === null) return null;
+  return (
+    <AppText type="ui" family={FONT.text} style={{ color }}>
+      {title}
+    </AppText>
+  );
+}
+
 /** La prière du moment, et la messe du jour. */
 function FirstButtons({ today: { day, celebration }, ground }: OnGroundProps) {
   const router = useRouter();
-  const { label, address } = selectFirstPrayer(usePhoneHour(), day.date, useHourLink());
+  const { label, address } = selectFirstPrayer(
+    usePhoneHour(),
+    day.date,
+    useHourLink(),
+    useDevotions() !== null,
+  );
   const plain = {
     ground: 'transparent',
     ink: ground.onGround,

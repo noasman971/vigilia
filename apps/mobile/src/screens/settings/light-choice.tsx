@@ -7,7 +7,7 @@ import { RowGroup } from '../../ui/rows';
 import { SwitchRow } from '../../ui/switch-row';
 
 /** Lumière de l'écran : les trois thèmes, ou celui que le téléphone demande. */
-export function LightChoice() {
+export function LightChoice({ hasFrench }: { readonly hasFrench: boolean }) {
   const { name } = useAppTheme();
   const { settings, updateSettings } = useSettings();
   return (
@@ -15,13 +15,15 @@ export function LightChoice() {
       <View style={styles.cards}>
         <LightCards />
       </View>
-      <RowGroup>
-        <SwitchRow
-          label="Clair ou sombre, comme le téléphone"
-          value={settings.theme === 'system'}
-          onChange={(isSystem) => updateSettings({ theme: isSystem ? 'system' : name })}
-        />
-      </RowGroup>
+      {!hasFrench && (
+        <RowGroup>
+          <SwitchRow
+            label="Clair ou sombre, comme le téléphone"
+            value={settings.theme === 'system'}
+            onChange={(isSystem) => updateSettings({ theme: isSystem ? 'system' : name })}
+          />
+        </RowGroup>
+      )}
     </View>
   );
 }

@@ -2,8 +2,8 @@
  * Typographie : familles et tailles. Une famille par fichier de police, sans `fontWeight` ni `fontStyle`
  * (Android fabriquerait un faux gras ou une fausse italique).
  *
- * Noto Sans : titres et tout ce qui se touche. EB Garamond : tout ce qui se lit, lettrines comprises (choix du
- * propriétaire, 26 décembre 2026). Vigilia Signes : ✠, absent des deux autres. ℣ et ℟ sont dans EB Garamond.
+ * Noto Sans : titres et tout ce qui se touche. EB Garamond : tout ce qui se lit. Cormorant : les lettrines, comme dans la
+ * maquette finale (le propriétaire avait choisi EB Garamond le 26 décembre 2026 : à lui de confirmer). Vigilia Signes : ✠, absent des deux autres. ℣ et ℟ sont dans EB Garamond.
  */
 export const FONT = {
   titleMedium: 'NotoSans_600SemiBold',
@@ -13,11 +13,17 @@ export const FONT = {
   touch: 'NotoSans_500Medium',
   touchStrong: 'NotoSans_600SemiBold',
   /** Lettrine. */
-  capital: 'EBGaramond_500Medium',
+  capital: 'Cormorant_500Medium',
   text: 'EBGaramond_400Regular',
   textItalic: 'EBGaramond_400Regular_Italic',
   textMedium: 'EBGaramond_500Medium',
   textSemiBold: 'EBGaramond_600SemiBold',
+  /** Image d'un verset, et compte du silence (maquette). */
+  display: 'Cormorant_500Medium',
+  /** Les deux autres lettres du texte prié (réglage « Lettre »). */
+  cormorantItalic: 'Cormorant_500Medium_Italic',
+  simple: 'NotoSans_400Regular',
+  simpleItalic: 'NotoSans_400Regular_Italic',
   signs: 'VigiliaSignes-Regular',
 } as const;
 

@@ -7,6 +7,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { useMassActions } from './mass-actions';
 
 /** Pastille rouge d'un titre, sur le fil. */
 const DOT_SIZE = 11;
@@ -15,6 +16,7 @@ const DOT_SIZE = 11;
 export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'partTitle'> }) {
   const { colors, shape } = useAppTheme();
   const { paddingLeft, threadX } = useReadingColumn();
+  const { openSource } = useMassActions();
   const { title, titleLanguage, latinTitle, nature, signLegend, spoken } = block;
   const { lineHeight } = resolveTypeSize('part', shape.fontScale, shape.width);
   const dot = {
@@ -26,7 +28,8 @@ export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'par
   return (
     <PrayerBlock spoken={spoken} language={titleLanguage} isHeading style={styles.part}>
       <View style={[styles.dot, dot]} />
-      <AppText type="part" language={titleLanguage}>
+      {/* Un appui long ouvre la source de la partie, que la page n'écrive ou non le lien. */}
+      <AppText type="part" language={titleLanguage} onLongPress={() => openSource(block.partId)}>
         {title}
       </AppText>
       <AppText type="small" family={FONT.text} tone="inkSoft">

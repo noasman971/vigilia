@@ -108,9 +108,12 @@ type ChipsProps<T> = {
   readonly onChange: (value: T) => void;
 };
 
+/** Pastille de la maquette ; la touche dépasse le dessin et garde 48 dp. */
+const CHIP = { size: 13.5, height: 42, slop: 3 } as const;
+
 /** Choix en pastilles, sur une ligne qui défile. */
 export function Chips<T extends string | number>({ label, choices, value, onChange }: ChipsProps<T>) {
-  const { colors } = useAppTheme();
+  const { colors, shape } = useAppTheme();
   return (
     <ChipLine>
       {choices.map((choice) => {
@@ -124,10 +127,15 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
             accessibilityRole="radio"
             accessibilityLabel={`${label} : ${choice.label}`}
             accessibilityState={{ checked: isChosen }}
+            hitSlop={CHIP.slop}
             onPress={() => onChange(choice.value)}
             style={[styles.chip, paint]}
           >
-            <AppText type="label" family={FONT.touch} style={isChosen && { color: colors.background }}>
+            <AppText
+              type="label"
+              family={FONT.touch}
+              style={[{ fontSize: CHIP.size * shape.fontScale }, isChosen && { color: colors.background }]}
+            >
               {choice.label}
             </AppText>
           </Touchable>
@@ -167,5 +175,10 @@ const styles = StyleSheet.create({
   round: { width: 48, height: 48, alignItems: 'center', borderRadius: RADIUS.round },
   chipScroll: { flexGrow: 0 },
   chips: { gap: SPACE[2], paddingHorizontal: SPACE[4], paddingTop: SPACE[1], paddingBottom: SPACE[3] },
-  chip: { paddingHorizontal: SPACE[4], borderWidth: STROKE.hair, borderRadius: RADIUS.round },
+  chip: {
+    minHeight: CHIP.height,
+    paddingHorizontal: SPACE[4],
+    borderWidth: STROKE.hair,
+    borderRadius: RADIUS.round,
+  },
 });

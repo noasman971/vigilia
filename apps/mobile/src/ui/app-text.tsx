@@ -1,5 +1,5 @@
 import { Children, type ReactNode, type Ref } from 'react';
-import { StyleSheet, Text, type HostInstance, type TextProps } from 'react-native';
+import { StyleSheet, Text, type HostInstance, type TextProps, type TextStyle } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { FONT, resolveTypeSize, TITLE_TRACKING, type FontFamily, type TypeName } from '../theme/typography';
 import { protectFrenchSpacing, raiseOrdinals, writesFirst } from './french-spacing';
@@ -103,19 +103,35 @@ function protectChildren(children: ReactNode): ReactNode {
 type TextSpanProps = {
   readonly family?: FontFamily;
   readonly tone?: TextTone;
+  /** Corps ou couleur à part, dans une barre d'une seule ligne. */
+  readonly style?: Pick<TextStyle, 'color' | 'fontSize'>;
+  /** Le morceau se touche ; `accessibilityLabel` le nomme alors. */
+  readonly onPress?: (() => void) | undefined;
+  readonly accessibilityLabel?: string | undefined;
   readonly children: ReactNode;
 };
 
 /**
- * Morceau stylé à l'intérieur d'un `AppText`. Sans taille ni interligne : sur Android, l'interligne d'un
+ * Morceau stylé à l'intérieur d'un `AppText`. Sans interligne : sur Android, l'interligne d'un
  * morceau s'applique à toutes les lignes du paragraphe.
  */
-export function TextSpan({ family, tone, children }: TextSpanProps) {
+export function TextSpan(props: TextSpanProps) {
+  const { family, tone, style, onPress, accessibilityLabel, children } = props;
   const { colors } = useAppTheme();
   return (
     <Text
       allowFontScaling={false}
-      style={[family !== undefined && { fontFamily: family }, tone !== undefined && { color: colors[tone] }]}
+      {...(onPress !== undefined && {
+        onPress,
+        accessibilityLabel,
+        accessibilityRole: 'link' as const,
+        suppressHighlighting: true,
+      })}
+      style={[
+        family !== undefined && { fontFamily: family },
+        tone !== undefined && { color: colors[tone] },
+        style,
+      ]}
     >
       {children}
     </Text>

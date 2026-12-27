@@ -91,7 +91,7 @@ function describeExpected(block: MassScreenBlock): string | null {
     case 'nature':
       return NATURE_WORDS[block.nature];
     case 'reference':
-      return `${block.nature === null ? '' : NATURE_WORDS[block.nature]} ${block.text}`;
+      return `${block.text} ${block.nature === null ? '' : NATURE_WORDS[block.nature]}`;
     case 'psalmVerse':
       return `${block.number ?? ''} ${readShownText(block)}`;
     case 'heading':
@@ -111,10 +111,17 @@ function describeExpected(block: MassScreenBlock): string | null {
     case 'missing':
     case 'previousVersion':
     case 'massHeading':
-    case 'translationNote':
     case 'liturgicalActionNote':
     case 'source':
     case 'fold':
+      return null;
+    case 'french':
+    case 'posture':
+    case 'gesture':
+    case 'explanation':
+    case 'frenchRubric':
+    case 'serverCue':
+    case 'addedPrayer':
       return null;
     default:
       return readShownText(block);
@@ -175,5 +182,5 @@ const isPrayed = ({ kind }: MassScreenBlock) => PRAYED_KINDS.has(kind);
 /** Mots d'un bloc dessiné, sans « propre » devant une référence : ce mot est de l'app. */
 function listDrawnWords(block: MassScreenBlock, text: string): string[] {
   const isMarked = block.kind === 'reference' && block.nature !== null;
-  return listWords(isMarked ? text.slice(NATURE_WORDS[block.nature].length) : text);
+  return listWords(isMarked ? text.slice(0, -NATURE_WORDS[block.nature].length) : text);
 }

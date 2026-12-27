@@ -9,42 +9,40 @@ import { describeReadingColumn, widenColumn } from '../../src/reading/reading-co
 
 const describeColumn = (
   width: number,
-  { prayerSize = 20, hand = 'right', language = 'latin', fontScale = 1 }: Partial<Options> = {},
+  { prayerSize = 20, hand = 'right', fontScale = 1 }: Partial<Options> = {},
 ) =>
   describeReadingColumn(describeScreenShape({ width, height: 844, fontScale }, prayerSize), {
     prayerSize,
     hand,
-    language,
   });
 
 type Options = {
   prayerSize: 20 | 28 | 40;
   hand: 'left' | 'right';
-  language: 'latin' | 'both';
   fontScale: number;
 };
 
 describe('la colonne de lecture', () => {
   it('suit la maquette sur un téléphone courant', () => {
     expect(describeColumn(390)).toEqual({
-      paddingLeft: 60,
-      paddingRight: 24,
-      columnWidth: 306,
-      marginIn: 60,
-      threadX: 13,
+      paddingLeft: 38,
+      paddingRight: 20,
+      columnWidth: 332,
+      marginIn: 38,
+      threadX: 16,
       haloRadius: 114,
       lampSize: 12,
-      nearbyInk: { rubric: expect.closeTo(10.8), inkSoft: 47 },
+      nearbyInk: { rubric: 22, inkSoft: 22 },
     });
   });
 
   it('de la main gauche, passe le fil à droite et garde la largeur du texte', () => {
     expect(describeColumn(390, { hand: 'left' })).toMatchObject({
-      paddingLeft: 46,
+      paddingLeft: 20,
       paddingRight: 38,
-      columnWidth: 306,
-      threadX: 377,
-      nearbyInk: { rubric: 25, inkSoft: 25 },
+      columnWidth: 332,
+      threadX: 374,
+      nearbyInk: { rubric: 22, inkSoft: 22 },
     });
   });
 
@@ -58,10 +56,6 @@ describe('la colonne de lecture', () => {
     });
   });
 
-  it('serre les marges sous 375 dp', () => {
-    expect(describeColumn(360)).toMatchObject({ paddingLeft: 52, paddingRight: 18, columnWidth: 290 });
-  });
-
   it('ne croit jamais un signe rouge plus loin de la lampe que sa largeur ne le met', () => {
     const signs = ['℣', '℟', 'S.', 'M.', 'D.', 'Ps.', 'Ant.'];
     const widest = Math.max(
@@ -71,7 +65,7 @@ describe('la colonne de lecture', () => {
       for (const fontScale of [1, 1.15, 1.5, 2]) {
         for (const prayerSize of PRAYER_SIZES) {
           const shape = describeScreenShape({ width, height: 2 * width, fontScale }, prayerSize);
-          const column = describeReadingColumn(shape, { hand: 'right', language: 'latin', prayerSize });
+          const column = describeReadingColumn(shape, { hand: 'right', prayerSize });
           const { size, signGap, hasMarginSigns } = computePrayerMetrics({
             ...{ shape, columnWidth: column.columnWidth, marginIn: column.marginIn },
             ...{ settings: { prayerSize, leading: 'normal' }, density: 160, roundsSizesUp: false },
@@ -84,12 +78,11 @@ describe('la colonne de lecture', () => {
     }
   });
 
-  it('centre sur tablette une ligne de 30 lettres au plus, sauf deux langues côte à côte', () => {
+  it('centre sur tablette une ligne de 30 lettres au plus', () => {
     const column = describeColumn(1024);
     expect(column.columnWidth).toBeCloseTo(690);
     expect(column.paddingLeft + column.columnWidth + column.paddingRight).toBeCloseTo(1024);
     expect(column.paddingLeft - 104).toBeCloseTo(column.paddingRight - 88);
-    expect(describeColumn(1024, { language: 'both' })).toMatchObject({ paddingLeft: 88, columnWidth: 872 });
   });
 
   it.each([
@@ -100,8 +93,8 @@ describe('la colonne de lecture', () => {
     'téléphone couché de %d × %d : marges de tablette, une seule colonne',
     (width, height, paddingLeft, columnWidth) => {
       const shape = describeScreenShape({ width, height, fontScale: 1 }, 20);
-      for (const language of ['latin', 'both'] as const) {
-        const column = describeReadingColumn(shape, { hand: 'right', language, prayerSize: 20 });
+      {
+        const column = describeReadingColumn(shape, { hand: 'right', prayerSize: 20 });
         expect(column).toMatchObject({
           paddingLeft,
           columnWidth,

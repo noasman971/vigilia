@@ -8,8 +8,14 @@ import { isRecord, isStoredId, readStoredList } from '../preferences/stored-json
 /** Clé de l'enregistrement dans la base des préférences. */
 export const PERSONAL_KEY = 'personal.v1';
 
-/** Un favori : une prière (`prayer`, sa clé au catalogue), un chapelet, l'angélus, une heure. */
-export type Favourite = { readonly kind: 'prayer' | 'rosary' | 'angelus' | 'hour'; readonly id: string };
+/**
+ * Un favori : une prière (`prayer`, sa clé au catalogue), un chapelet, l'angélus, une heure, ou une prière de la
+ * bibliothèque (`companion`).
+ */
+export type Favourite = {
+  readonly kind: 'prayer' | 'rosary' | 'angelus' | 'hour' | 'companion';
+  readonly id: string;
+};
 
 export type Intention = { readonly id: string; readonly text: string; readonly isGranted: boolean };
 
@@ -25,7 +31,7 @@ export type Personal = {
 
 export const EMPTY_PERSONAL: Personal = {
   firstName: '',
-  portrait: 'f-immaculee',
+  portrait: 'f-toussaint',
   favourites: [],
   intentions: [],
   prayedDays: [],
@@ -37,7 +43,7 @@ const MAX_INTENTIONS = 200;
 const MAX_FAVOURITES = 100;
 const MAX_DAYS = 400;
 const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const KINDS: ReadonlySet<unknown> = new Set(['prayer', 'rosary', 'angelus', 'hour']);
+const KINDS: ReadonlySet<unknown> = new Set(['prayer', 'rosary', 'angelus', 'hour', 'companion']);
 
 const isSame = (a: Favourite, b: Favourite) => a.kind === b.kind && a.id === b.id;
 

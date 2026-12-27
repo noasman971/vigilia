@@ -23,6 +23,8 @@ type ReadingControlsProps = {
   readonly marks: readonly ReadingMark[];
   /** Repère de la ligne lue. */
   readonly markId: string | null;
+  /** Attitude des fidèles à chaque repère, si la page la connaît. */
+  readonly postures?: ReadonlyMap<string, string>;
   readonly returnTarget: ReadingMark | null;
   readonly sheet: OpenSheet;
   readonly onOpenSheet: (sheet: OpenSheet) => void;
@@ -32,7 +34,7 @@ type ReadingControlsProps = {
 
 /** Barre de lecture et feuilles d'une page de prière. */
 export function ReadingControls(props: ReadingControlsProps) {
-  const { tab, title, parts, marks, markId, returnTarget, sheet, onOpenSheet, command } = props;
+  const { tab, title, parts, marks, markId, postures, returnTarget, sheet, onOpenSheet, command } = props;
   const close = () => onOpenSheet({ ...sheet, name: null });
   const open = (name: OpenSheet['name']) => onOpenSheet({ name, sourcePartId: null });
   const comeBack =
@@ -47,6 +49,7 @@ export function ReadingControls(props: ReadingControlsProps) {
       <ReadingRow
         tab={tab}
         place={findReadPlace(marks, markId)}
+        posture={markId === null ? null : (postures?.get(markId) ?? null)}
         nextTitle={next?.title}
         onPrevious={previous !== null ? () => command((page) => page.step(-1)) : null}
         onNext={next !== null ? () => command((page) => page.step(1)) : null}

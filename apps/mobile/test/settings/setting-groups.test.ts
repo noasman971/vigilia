@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, SETTING_CHOICES, type AppSettings } from '../../src/preferences/settings.ts';
 import {
   CANON_NAME_FIELDS,
+  COMPANION_GROUPS,
   HIDDEN_SETTINGS,
+  OTHER_GROUPS,
   SETTING_GROUPS,
 } from '../../src/screens/settings/setting-groups.ts';
 import { CHOICES, describePrayerSize, type ChoiceKey } from '../../src/sheets/setting-choices.ts';
@@ -16,13 +18,20 @@ describe('réglages de l’écran', () => {
     expect(all).toEqual(Object.keys(DEFAULT_SETTINGS).sort());
   });
 
+  it('gardent chacun leur place, une seule fois, dans l’ordre de la maquette', () => {
+    const keys = [...COMPANION_GROUPS, ...OTHER_GROUPS].flatMap((group) =>
+      group.fields.map(({ key }) => key),
+    );
+    expect([...keys].sort()).toEqual(fields.map(({ key }) => key).sort());
+  });
+
   it('donnent une raison à chaque réglage caché', () => {
     for (const reason of Object.values(HIDDEN_SETTINGS)) expect(reason.length).toBeGreaterThan(20);
   });
 
   it('écrivent les deux états de chaque interrupteur, par deux mots différents', () => {
     const switches = fields.filter((field) => field.kind === 'switch');
-    expect(switches).toHaveLength(10);
+    expect(switches).toHaveLength(13);
     for (const { key, onText, offText } of switches) {
       expect(typeof DEFAULT_SETTINGS[key], key).toBe('boolean');
       expect(onText, key).not.toBe('');

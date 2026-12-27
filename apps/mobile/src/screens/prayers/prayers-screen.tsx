@@ -1,10 +1,14 @@
 import { useRouter } from 'expo-router';
+import { Fragment } from 'react';
+import { findPrayer } from '../../companion/texts';
+import { useDevotions } from '../../companion/use-texts';
 import { findNovenaDay } from '../../devotions/novena';
-import { useToday } from '../../liturgy/use-today';
+import { usePhoneHour, useToday } from '../../liturgy/use-today';
 import { useSectionGround } from '../../theme/use-ground';
 import { CoverHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { PictureCard, PicturePair } from '../../ui/picture-cards';
 import { Row, RowGroup } from '../../ui/rows';
+import { isEvening } from '../today/day-moment';
 import { describeNovenaProgress, NOVENA_TEXTS } from './novena-words';
 import { DEVOTION_LINKS, listPrayerSections, type PrayerSection } from './prayer-list';
 import { PRAYER_MOMENTS, type PrayerMoment } from './prayer-moments';
@@ -19,6 +23,7 @@ export function PrayersScreen() {
         <MomentCard moment={PRAYER_MOMENTS.matin} />
         <MomentCard moment={PRAYER_MOMENTS.soir} />
       </PicturePair>
+      <CompanionGroups />
       <SectionTitle>Dévotions</SectionTitle>
       <Devotions />
       {listPrayerSections().map((section) => (
@@ -28,6 +33,40 @@ export function PrayersScreen() {
   );
 }
 
+/** Ouvre la prière du matin ou du soir : en français si la bibliothèque l'a, sinon celle du bréviaire. */
+function useOpenMoment() {
+  const router = useRouter();
+  const hasFrench = useDevotions() !== null;
+  return (id: string) =>
+    hasFrench
+      ? router.navigate({ pathname: '/moment/[id]', params: { id } })
+      : router.navigate({ pathname: '/priere/[id]', params: { id } });
+}
+
+/** Prières de la bibliothèque, en français, par occasion. */
+function CompanionGroups() {
+  const router = useRouter();
+  const devotions = useDevotions();
+  return devotions?.groups.map(({ title, ids }) => (
+    <Fragment key={title}>
+      <SectionTitle>{title}</SectionTitle>
+      <RowGroup>
+        {ids.map((id) => {
+          const prayer = findPrayer(devotions, id);
+          return prayer === null ? null : (
+            <Row
+              key={id}
+              title={prayer.title}
+              text={prayer.note}
+              onPress={() => router.navigate({ pathname: '/oraison/[id]', params: { id } })}
+            />
+          );
+        })}
+      </RowGroup>
+    </Fragment>
+  ));
+}
+
 /** Ouvre la page d'une prière, ou d'un moment du jour. */
 function useOpenPrayer() {
   const router = useRouter();
@@ -35,7 +74,8 @@ function useOpenPrayer() {
 }
 
 function MomentCard({ moment }: { readonly moment: PrayerMoment }) {
-  const open = useOpenPrayer();
+  const openMoment = useOpenMoment();
+  const isNow = isEvening(usePhoneHour()) === (moment.id === 'soir');
   const { id, title, detail, gravure, section } = moment;
   return (
     <PictureCard
@@ -43,7 +83,8 @@ function MomentCard({ moment }: { readonly moment: PrayerMoment }) {
       ground={useSectionGround(section)}
       title={title}
       text={detail}
-      onPress={() => open(id)}
+      isNow={isNow}
+      onPress={() => openMoment(id)}
     />
   );
 }

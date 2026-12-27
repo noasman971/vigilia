@@ -2,13 +2,15 @@
  * Choix des réglages, avec les mots que l'app affiche : écran Réglages et panneau « Aa ». Une seule liste
  * pour les deux, donc les mêmes mots partout. Pur : ni React, ni appareil.
  */
+import { FONT } from '../theme/typography.ts';
+import type { Choice } from '../ui/segments';
 import type { AppSettings } from '../preferences/settings.ts';
 
 /** Un choix : la valeur gardée, et le mot affiché. */
-export type SettingChoice<Value> = { readonly value: Value; readonly label: string };
+export type SettingChoice<Value> = Choice<Value>;
 
 /** Réglages à choix nommés. */
-export type ChoiceKey = 'theme' | 'leading' | 'language' | 'hand' | 'bars';
+export type ChoiceKey = 'theme' | 'letter' | 'leading' | 'language' | 'massForm' | 'hand' | 'bars';
 
 type ChoiceTable = { readonly [Key in ChoiceKey]: readonly SettingChoice<AppSettings[Key]>[] };
 
@@ -20,15 +22,24 @@ export const CHOICES: ChoiceTable = {
     { value: 'church', label: 'Église' },
     { value: 'system', label: 'Système' },
   ],
+  letter: [
+    { value: 'garamond', label: 'Garamond', look: { family: FONT.textSemiBold, size: 16 } },
+    { value: 'cormorant', label: 'Cormorant', look: { family: FONT.display, size: 16 } },
+    { value: 'simple', label: 'Simple', look: { family: FONT.simple, size: 13.5 } },
+  ],
   leading: [
     { value: 'tight', label: 'Serré' },
     { value: 'normal', label: 'Normal' },
     { value: 'wide', label: 'Large' },
   ],
   language: [
+    { value: 'both', label: 'Les deux' },
     { value: 'latin', label: 'Latin' },
     { value: 'french', label: 'Français' },
-    { value: 'both', label: 'Les deux' },
+  ],
+  massForm: [
+    { value: 'low', label: 'Basse' },
+    { value: 'sung', label: 'Chantée' },
   ],
   hand: [
     { value: 'left', label: 'Gauche' },

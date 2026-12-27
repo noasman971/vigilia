@@ -109,8 +109,8 @@ describe('la barre du bas', () => {
     for (let step = 0; step < 3; step += 1) {
       const announced = getNext()
         .children.join('')
-        .replace(/^puis /, '')
-        .trim();
+        .trim()
+        .replace(/^puis /, '');
       await press('button', 'Passage suivant');
       await layOutAgain();
       visited.push(announced);

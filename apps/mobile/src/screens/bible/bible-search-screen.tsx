@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,9 +28,9 @@ import { nameVersion } from './version-name';
 const FIRST_PASSAGES = [
   { title: 'Le Verbe s’est fait chair', language: 'fr', book: 'jn', chapter: 1, verse: 14 },
   { title: 'Les bergers à la crèche', language: 'fr', book: 'lc', chapter: 2, verse: 15 },
-  { title: 'Le Seigneur est mon berger', language: 'fr', book: 'ps', chapter: 22, verse: null },
-  { title: 'Miserere', language: 'la', book: 'ps', chapter: 50, verse: null },
-  { title: 'Beati immaculati', language: 'la', book: 'ps', chapter: 118, verse: null },
+  { title: 'Le Seigneur est mon berger', language: 'fr', book: 'ps', chapter: 22, verse: 1 },
+  { title: 'Miserere', language: 'la', book: 'ps', chapter: 50, verse: 1 },
+  { title: 'Beati immaculati', language: 'la', book: 'ps', chapter: 118, verse: 1 },
 ] as const;
 
 type OpenPassage = (opening: Pick<Opening, 'reading' | 'book' | 'chapter' | 'verse'>) => void;
@@ -44,7 +44,8 @@ export function BibleSearchScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const shelf = useShelf();
   const notes = useBibleNotes();
-  const [typed, setTyped] = useState('');
+  const { mots } = useLocalSearchParams<{ mots?: string }>();
+  const [typed, setTyped] = useState(mots ?? '');
   const searched = useDeferredValue(typed);
   const reading = shelf && selectReading(shelf, notes.bible);
   const request = useMemo(
@@ -147,7 +148,8 @@ function FirstPassages({ shelf, onOpen }: { readonly shelf: Shelf; readonly onOp
         key={title}
         title={title}
         titleLanguage={language}
-        text={describeOpening(opening)}
+        // Le premier verset d'un psaume peut être son titre : la référence reste celle qu'on cherche.
+        text={describeOpening({ ...opening, verse: opening.verse ?? passage.verse })}
         onPress={() => onOpen(opening)}
       />,
     ];

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Engraving } from '../../gravures/engraving';
+import { useDevotions } from '../../companion/use-texts';
 import { useToday } from '../../liturgy/use-today';
 import { useAppTheme } from '../../theme/app-theme';
 import { COLORS, SPACE, STROKE } from '../../theme/tokens';
@@ -62,6 +63,7 @@ function CoverWords({ date, ink }: { readonly date: string; readonly ink: string
   const { shape } = useAppTheme();
   const router = useRouter();
   const today = useToday();
+  const isBare = useDevotions() !== null;
   // L'année ne s'écrit que si ce n'est pas celle du téléphone ; le lecteur d'écran, lui, la dit toujours.
   const written = formatLongDate(date, date.slice(0, 4) !== today.slice(0, 4));
   return (
@@ -74,7 +76,7 @@ function CoverWords({ date, ink }: { readonly date: string; readonly ink: string
         onPress={() => router.navigate('/calendrier')}
         style={styles.date}
       >
-        <View style={[styles.underline, { borderColor: ink }]}>
+        <View style={!isBare && [styles.underline, { borderColor: ink }]}>
           <AppText type="ui" family={FONT.text} numerals="oldstyle" style={{ color: ink }}>
             {`${written.replace(' ', '\n')}${INK_ROOM}`}
           </AppText>

@@ -6,14 +6,12 @@ import { useReadingRowPresence, type ReadingTab } from '../reading/reading-row-p
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
-import { AaMark } from '../ui/aa-mark';
 import { AppText, TextSpan } from '../ui/app-text';
 import { Icon } from '../ui/icon';
 import { Touchable } from '../ui/touchable';
 import {
   CHEVRON_GAP,
   CHEVRON_SIZE,
-  fitsOneLine,
   NAME_LEADING,
   READING_ROW_PADDING,
   READING_ROW_SIDE,
@@ -26,7 +24,9 @@ export type ReadingRowProps = {
   readonly tab: ReadingTab;
   /** Lieu lu : « Introït », ou « Consécration » dans « Canon ». `null` : pas encore connu. */
   readonly place: ReadPlace | null;
-  /** Nom du passage suivant, écrit sous le lieu : « puis Kyrie ». */
+  /** Attitude du moment : « Debout ». */
+  readonly posture?: string | null;
+  /** Nom du passage suivant, écrit après le lieu : « puis Kyrie ». */
   readonly nextTitle?: string | null;
   /** `null` : rien de ce côté, la flèche s'éteint. */
   readonly onPrevious: (() => void) | null;
@@ -68,6 +68,7 @@ export function ReadingRow({ tab, comeBack, ...commands }: ReadingRowProps) {
             <ArrowButton name="left" label="Passage précédent" onPress={commands.onPrevious} />
             <PlaceButton
               place={commands.place}
+              posture={commands.posture ?? null}
               nextTitle={commands.nextTitle ?? null}
               onPress={commands.onOpenParts}
             />
@@ -105,12 +106,13 @@ const speakPlace = ({ mark, part }: ReadPlace): string =>
 
 type PlaceButtonProps = {
   readonly place: ReadPlace | null;
+  readonly posture: string | null;
   readonly nextTitle: string | null;
   readonly onPress: () => void;
 };
 
 /** Dit où l'on en est, et ce qui suit ; ouvre la liste des parties. */
-function PlaceButton({ place, nextTitle, onPress }: PlaceButtonProps) {
+function PlaceButton({ place, posture, nextTitle, onPress }: PlaceButtonProps) {
   const { colors, shape } = useAppTheme();
   const { hasChevron } = useBottomSpace().readingRow;
   return (
@@ -119,43 +121,35 @@ function PlaceButton({ place, nextTitle, onPress }: PlaceButtonProps) {
       onPress={onPress}
       style={styles.place}
     >
-      <PlaceNames place={place} nextTitle={nextTitle} />
+      <PlaceNames place={place} posture={posture} nextTitle={nextTitle} />
       {hasChevron && <Icon name="up" size={CHEVRON_SIZE * shape.fontScale} color={colors.onRimSoft} />}
     </Touchable>
   );
 }
 
-/** Le lieu en gras, et dessous « puis Kyrie ». Un long nom prend les deux lignes. */
-function PlaceNames({ place, nextTitle }: Omit<PlaceButtonProps, 'onPress'>) {
+/** Sur une ligne : le lieu en gras, l'attitude du moment, et ce qui suit. La fin s'efface si la place manque. */
+function PlaceNames({ place, posture, nextTitle }: Omit<PlaceButtonProps, 'onPress'>) {
   const { colors } = useAppTheme();
-  const { readingRow } = useBottomSpace();
-  const { nameSize, nextSize } = readingRow;
-  const name = place?.mark.title ?? 'Parties';
-  const hasNext = nextTitle !== null && fitsOneLine(name, readingRow);
+  const { nameSize, nextSize } = useBottomSpace().readingRow;
+  const next = nextTitle === null ? null : `puis ${nextTitle}`;
+  const rest = [posture, next].filter((words) => words != null).join(', ');
   return (
-    <View style={styles.names}>
-      <AppText
-        type="label"
-        language={place?.mark.titleLanguage}
-        numberOfLines={hasNext ? 1 : 2}
-        style={[styles.name, sizeText(nameSize), { color: colors.onRim }]}
-      >
-        {name + SLACK}
-      </AppText>
-      {hasNext && (
-        <AppText
-          type="tab"
-          numberOfLines={1}
-          style={[styles.name, sizeText(nextSize), { color: colors.onRimSoft }]}
-        >
-          {`puis ${nextTitle}${SLACK}`}
-        </AppText>
+    <AppText
+      type="label"
+      language={place?.mark.titleLanguage}
+      numberOfLines={1}
+      style={[styles.names, { fontSize: nameSize, lineHeight: nameSize * NAME_LEADING, color: colors.onRim }]}
+    >
+      {place?.mark.title ?? 'Parties'}
+      {rest !== '' && (
+        <TextSpan family={FONT.touch} style={{ fontSize: nextSize, color: colors.onRimSoft }}>
+          {`${SLACK}${SLACK}${rest}`}
+        </TextSpan>
       )}
-    </View>
+      {SLACK}
+    </AppText>
   );
 }
-
-const sizeText = (fontSize: number) => ({ fontSize, lineHeight: fontSize * NAME_LEADING });
 
 type ArrowButtonProps = {
   readonly name: 'left' | 'right';
@@ -187,7 +181,7 @@ function TextSettingsButton({ onPress }: { readonly onPress: () => void }) {
       onPress={onPress}
       style={[styles.button, { width: aaWidth }]}
     >
-      <AaMark color={colors.onRim} />
+      <Icon name="settings" color={colors.onRim} />
     </Touchable>
   );
 }
@@ -223,8 +217,16 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'stretch', paddingHorizontal: READING_ROW_PADDING - STROKE.hair },
   // Seul « Aa » change de côté : la flèche gauche mène toujours au passage d'avant.
   mirrored: { flexDirection: 'row-reverse' },
-  commands: { flexGrow: 1, flexShrink: 1, flexBasis: 0, flexDirection: 'row', alignItems: 'stretch' },
+  commands: {
+    minWidth: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+  },
   place: {
+    minWidth: 0,
     flexGrow: 1,
     flexShrink: 1,
     flexBasis: 0,
@@ -234,8 +236,7 @@ const styles = StyleSheet.create({
     gap: CHEVRON_GAP,
     borderRadius: RADIUS.medium,
   },
-  names: { flexShrink: 1 },
-  name: { textAlign: 'center' },
+  names: { flexShrink: 1, minWidth: 0, overflow: 'hidden' },
   button: { alignItems: 'center', borderRadius: RADIUS.round },
   faint: { opacity: FAINT },
   comeBack: {

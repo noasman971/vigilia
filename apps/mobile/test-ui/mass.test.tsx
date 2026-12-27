@@ -2,7 +2,6 @@
 import { act, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
 import { AccessibilityInfo } from 'react-native';
-import { createSettingsSession } from '../src/preferences/stored-settings';
 import { loadResumablePosition, saveReadingPosition } from '../src/preferences/reading-position';
 import * as massPage from '../src/screens/mass/mass-page';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -87,14 +86,6 @@ it('après le choix d’une messe, et alors seulement, le lecteur d’écran va 
 it('Vendredi saint : l’action liturgique est dite', async () => {
   await openApp('/messe?date=2026-04-03');
   expect(screen.getByText(/l’action liturgique tient lieu/)).toBeOnTheScreen();
-});
-
-it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
-  createSettingsSession(preferences).update({ language: 'both' });
-  await openApp('/messe');
-  expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
-  await press('Afficher le latin seul');
-  expect(screen.queryByText(/^Les traductions françaises/)).toBeNull();
 });
 
 it('les prières après la messe basse se déplient', async () => {

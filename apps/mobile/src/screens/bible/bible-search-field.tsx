@@ -27,7 +27,7 @@ export function BibleSearchField({ value, onChange }: BibleSearchFieldProps) {
         accessibilityLabel="Chercher dans la Bible"
         value={value}
         onChangeText={onChange}
-        placeholder="Un mot, ou Jn 3, 16"
+        placeholder="Un mot, ou Jean 1, 14"
         placeholderTextColor={colors.inkSoft}
         allowFontScaling={false}
         autoCapitalize="none"

@@ -22,7 +22,7 @@ test('chaque police venue d’ailleurs est livrée avec sa licence, qui dit le m
       files.some((file) => file.startsWith(filePrefix)),
       filePrefix,
     ).toBe(true);
-    const own = texts.filter((text) => text.includes(url));
+    const own = texts.filter((text) => text.includes(url.replace('https://', '')));
     expect(own, filePrefix).toHaveLength(1);
     expect(own[0], filePrefix).toContain(copyright);
   }

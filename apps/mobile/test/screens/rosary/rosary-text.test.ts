@@ -112,7 +112,7 @@ describe('plusieurs prières au même pas', () => {
     expect(readStep(step, speakIn('latin'))).toEqual([
       {
         title: null,
-        latin: ['℣ Gloria, * minim.', '℟ Quis.'],
+        latin: ['℣  Gloria, * minim.', '℟  Quis.'],
         french: [],
         spoken: 'Verset : Gloria, minim. Répons : Quis.',
       },
@@ -226,7 +226,7 @@ describe('le français, prêt à dessiner', () => {
 test('sans lettrine ni signe en marge : l’œil ne saute pas soixante fois, et aucun mot ne se perd', () => {
   const read = (prayer: PrayerId) => readBlocks(buildStepBlocks(prayer, lookup, DEFAULT_SETTINGS));
   expect(read('pater')).toEqual(['Pater ipsum dolor.']);
-  expect(read('gloria-patri')).toEqual(['℣ Gloria, * minim.', '℟ Quis.']);
+  expect(read('gloria-patri')).toEqual(['℣  Gloria, * minim.', '℟  Quis.']);
 });
 
 describe('la méditation d’un mystère', () => {

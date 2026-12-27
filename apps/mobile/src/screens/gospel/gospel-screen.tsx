@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useId, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useMassWords } from '../../companion/use-texts';
 import { useContentState } from '../../content/content-context';
 import { useEngine } from '../../liturgy/engine-context';
 import { useToday } from '../../liturgy/use-today';
@@ -22,6 +23,7 @@ import { PageHeader, PageText, ScrollPage } from '../../ui/page';
 import { PictureFigure } from '../../ui/picture-cards';
 import { Chips, PillButton } from '../../ui/pills';
 import { Screen } from '../../ui/screen';
+import { CompanionGospel } from './companion-gospel';
 import { describeGospel, type GospelContent, type GospelSources } from './gospel-content';
 
 /** L'évangile d'un jour, en latin, comme dans la messe. */
@@ -56,18 +58,27 @@ function tryDescribe(
 function GospelPage({ askedDate, content: { data, texts } }: GospelPageProps) {
   const engine = useEngine();
   const { settings } = useSettings();
+  const router = useRouter();
+  const words = useMassWords();
   const today = useToday();
   const date = askedDate ?? today;
   const [askedMass, setAskedMass] = useState<number | null>(null);
   const gospel = tryDescribe({ engine, data, texts }, { date, askedMass }, settings);
+  const isCompanion = words !== null && gospel !== null && gospel.blocks.length > 0;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="L’évangile du jour" />}>
       {gospel === null ? (
         <PageText>Nous n’avons pas pu préparer cet évangile.</PageText>
+      ) : isCompanion ? (
+        <CompanionGospel
+          gospel={gospel}
+          words={words}
+          onMass={() => router.navigate({ pathname: '/messe', params: { date } })}
+        />
       ) : (
         <GospelView gospel={gospel} onChooseMass={setAskedMass} />
       )}
-      <MassButton date={date} gospel={gospel} />
+      {!isCompanion && <MassButton date={date} gospel={gospel} />}
     </ScrollPage>
   );
 }

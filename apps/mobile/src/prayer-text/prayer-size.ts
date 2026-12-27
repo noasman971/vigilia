@@ -7,6 +7,8 @@ import { SPACE } from '../theme/tokens.ts';
 export type CanonCapLines = 3 | 4 | 5;
 
 export type PrayerMetrics = {
+  /** Lettre du texte. */
+  readonly letter: AppSettings['letter'];
   /** Corps du texte, en dp, posé sur un nombre entier de pixels. */
   readonly size: number;
   /** Interligne du texte, en dp, de même. */
@@ -56,7 +58,7 @@ export function selectCapLines(lines: 'canon' | 3 | 2, metrics: PrayerMetrics): 
 
 export type PrayerMetricsInput = {
   readonly shape: ScreenShape;
-  readonly settings: Pick<AppSettings, 'prayerSize' | 'leading'>;
+  readonly settings: Pick<AppSettings, 'prayerSize' | 'leading'> & Partial<Pick<AppSettings, 'letter'>>;
   /** Facteur de la page sur le corps réglé ; le plafond de largeur reste le même. `1` s'il manque. */
   readonly sizeRatio?: number;
   readonly columnWidth: number;
@@ -71,13 +73,14 @@ export function computePrayerMetrics(input: PrayerMetricsInput): PrayerMetrics {
   const { shape, settings, sizeRatio = 1, columnWidth, marginIn, density, roundsSizesUp } = input;
   const size = resolvePrayerSize(shape, settings.prayerSize * sizeRatio);
   return {
+    letter: settings.letter ?? 'garamond',
     size: Math.round(size * density) / density,
     lineHeight: Math.round(size * LEADINGS[settings.leading] * density) / density,
     width: Math.floor(columnWidth * density) / density,
     marginIn,
     signGap: shape.width < SMALL_PHONE.width ? SMALL_PHONE.signGap : SPACE[2],
     scale: shape.prayerScale,
-    hasMarginSigns: shape.isTablet || shape.prayerScale === 'normal',
+    hasMarginSigns: shape.isTablet,
     canonCapLines: selectCanonCapLines(shape),
     density,
     styleOffset: roundsSizesUp ? 0.25 / density : 0,

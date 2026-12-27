@@ -8,8 +8,6 @@ export type MassActions = {
   openSource(partId: string): void;
   /** Déplie ou replie les prières après la messe basse. */
   toggleFold(): void;
-  /** Cesse de demander le français. */
-  showLatinOnly(): void;
 };
 
 const MassActionsContext = createContext<MassActions | null>(null);

@@ -1,19 +1,13 @@
 import type { JSX } from 'react';
 import { StyleSheet } from 'react-native';
-import type { TranslationChoice } from '../../preferences/settings';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
-import {
-  OmissionLine,
-  PageNote,
-  PreviousVersionRow,
-  SourceLink,
-  TranslationNote,
-} from '../../reading/page-lines';
+import { OmissionLine, PageNote, PreviousVersionRow, SourceLink } from '../../reading/page-lines';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
+import { CompanionBlockView } from './companion-block-view';
 import { useMassActions } from './mass-actions';
 import type { MassScreenBlock } from './mass-blocks';
 import { MassEngraving } from './mass-engraving';
@@ -26,9 +20,7 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     case 'previousVersion':
       return <PreviousVersionRow />;
     case 'massHeading':
-      return <MassHeadingView heading={block.heading} />;
-    case 'translationNote':
-      return <MassTranslationNote language={block.language} />;
+      return <MassHeadingView heading={block.heading} isBare={block.isBare} />;
     case 'liturgicalActionNote':
       return <PageNote text="Ce jour-là, l’action liturgique tient lieu de l’ordinaire de la messe." />;
     case 'partTitle':
@@ -37,6 +29,14 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
       return <MassEngraving block={block} />;
     case 'omission':
       return <OmissionLine block={block} />;
+    case 'french':
+    case 'posture':
+    case 'gesture':
+    case 'explanation':
+    case 'frenchRubric':
+    case 'serverCue':
+    case 'addedPrayer':
+      return <CompanionBlockView block={block} />;
     case 'source':
       return <MassSourceLink partId={block.partId} title={block.title} />;
     case 'fold':
@@ -44,12 +44,6 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     default:
       return <PrayerBlockView block={block} />;
   }
-}
-
-/** Traduction demandée, mais absente. */
-function MassTranslationNote({ language }: { readonly language: TranslationChoice }) {
-  const { showLatinOnly } = useMassActions();
-  return <TranslationNote language={language} onShowLatinOnly={showLatinOnly} />;
 }
 
 function MassSourceLink({ partId, title }: { readonly partId: string; readonly title: string }) {

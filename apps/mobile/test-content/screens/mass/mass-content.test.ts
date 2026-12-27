@@ -34,7 +34,7 @@ function read(date: string, massNumber: number | null = null): ReadyMass {
 }
 
 const buildBlocks = ({ heading, page }: ReadyMass, isFoldOpen: boolean) =>
-  buildMassBlocks({ heading, page, language: 'latin', keepsPreviousVersion: false, isFoldOpen });
+  buildMassBlocks({ heading, page, keepsPreviousVersion: false, isFoldOpen });
 
 test('« aujourd’hui » ne se dit que du jour du téléphone', () => {
   const readWords = (date: string) => {

@@ -1,17 +1,22 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import type { CompanionRosary, Rosaries } from '../../companion/texts';
+import { useRosaries } from '../../companion/use-texts';
 import { DECADES, type MysterySeries } from '../../devotions/rosary-steps';
+import type { GravureName } from '../../gravures/gravure-names';
 import { useLibrary } from '../../library/library-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
+import type { SectionInk } from '../../theme/day-palette';
 import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { CoverHeader, PAGE_MARGIN, ScrollPage, SectionTitle } from '../../ui/page';
-import { PictureBand, PicturePair, PictureTile } from '../../ui/picture-cards';
+import { PictureBand, PicturePair, PictureRow, PictureTile } from '../../ui/picture-cards';
 import { Chips } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
+import { COMPANION_SERIES, MARIAN } from './companion-steps';
 import { selectMysteryPicture, SERIES_INKS } from './mystery-pictures';
 import { describeMystery, MERCY_NAME, nameMystery, SERIES_CHOICES, SERIES_NAMES } from './rosary-words';
 import { useSeriesOfDay } from './use-rosary';
@@ -25,7 +30,8 @@ export function RosariesScreen() {
   const ground = useSectionGround(SERIES_INKS[series]);
   const cover = useSectionGround('azure');
   const mercyGround = useSectionGround('gold');
-  const hasMercy = (useLibrary()?.rosary ?? null) !== null;
+  const rosaries = useRosaries();
+  const hasMercy = (useLibrary()?.rosary ?? null) !== null && rosaries === null;
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Chapelets" gravure="chapelet" ground={cover} />
@@ -42,7 +48,12 @@ export function RosariesScreen() {
         </View>
       )}
       <SectionTitle>Prier un mystère</SectionTitle>
-      <Chips label="Mystères" choices={SERIES_CHOICES} value={series} onChange={setChosen} />
+      <Chips
+        label="Mystères"
+        choices={rosaries === null ? SERIES_CHOICES : MOCK_CHOICES}
+        value={series}
+        onChange={setChosen}
+      />
       <PicturePair>
         {DECADES.map((decade) => (
           <PictureTile
@@ -50,13 +61,51 @@ export function RosariesScreen() {
             gravure={selectMysteryPicture(series, decade)}
             ground={ground}
             title={nameMystery(series, decade)}
-            text={describeMystery(series, decade)}
+            text={rosaries === null ? describeMystery(series, decade) : undefined}
             isWide={decade === 1}
+            isCaption={rosaries !== null}
             onPress={() => router.navigate(`/chapelet?serie=${series}&mystere=${decade}`)}
           />
         ))}
       </PicturePair>
+      {rosaries !== null && <OtherRosaries rosaries={rosaries} />}
     </ScrollPage>
+  );
+}
+
+const MOCK_CHOICES = SERIES_CHOICES.filter(({ value }) => COMPANION_SERIES.some((known) => known === value));
+
+const OTHER_PICTURES: Readonly<Record<string, readonly [GravureName, SectionInk]>> = {
+  douleurs: ['m-crucifiement', 'purple'],
+  michel: ['f-michel', 'red'],
+  misericorde: ['m-resurrection', 'gold'],
+};
+
+/** Les chapelets sans mystères. */
+function OtherRosaries({ rosaries: { rosaries } }: { readonly rosaries: Rosaries }) {
+  return (
+    <>
+      <SectionTitle>Autres chapelets</SectionTitle>
+      {rosaries
+        .filter(({ id }) => id !== MARIAN)
+        .map((rosary) => (
+          <OtherRosary key={rosary.id} rosary={rosary} />
+        ))}
+    </>
+  );
+}
+
+function OtherRosary({ rosary: { id, title, detail } }: { readonly rosary: CompanionRosary }) {
+  const router = useRouter();
+  const [gravure, section] = OTHER_PICTURES[id] ?? ['chapelet', 'azure'];
+  return (
+    <PictureRow
+      gravure={gravure}
+      ground={useSectionGround(section)}
+      title={title}
+      text={detail}
+      onPress={() => router.navigate({ pathname: '/chapelet', params: { chapelet: id } })}
+    />
   );
 }
 

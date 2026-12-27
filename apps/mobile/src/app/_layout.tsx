@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { backupPort } from '../backup/backup-port';
 import { cleanUpAtLaunch } from '../backup/clean-up-at-launch';
 import { ContentProvider, useContentState } from '../content/content-context';
@@ -86,7 +86,8 @@ function Screens() {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: duration.medium === 0 ? 'none' : 'fade',
+        // iOS a déjà son glissement, avec le geste pour revenir.
+        animation: duration.page === 0 ? 'none' : Platform.OS === 'ios' ? 'default' : 'slide_from_right',
         contentStyle: { backgroundColor: colors.background },
       }}
     />

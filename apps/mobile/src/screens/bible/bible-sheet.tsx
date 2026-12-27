@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { COMMENTATORS } from '../../companion/diary';
+import { changeDiary, useDiary } from '../../companion/use-diary';
+import { useLibrary } from '../../library/library-context';
 import type { Bible, BibleId } from '../../library/library-types';
 import { ControlName, PrayerSizeStepper, SettingSegments } from '../../sheets/setting-controls';
 import { useAppTheme } from '../../theme/app-theme';
@@ -10,9 +13,11 @@ import { BottomSheet } from '../../ui/bottom-sheet';
 import { Icon, type IconName } from '../../ui/icon';
 import { Segments, type Choice } from '../../ui/segments';
 import { Touchable } from '../../ui/touchable';
+import { SizeSlider } from '../settings/size-slider';
 import type { VerseLayout } from './bible-notes';
+import { COMMENTATOR_WORDS, hasCommentaries } from './commentators';
 import type { Opening } from './opening';
-import type { Reading, Shelf } from './shelf';
+import { PSALMS, type Reading, type Shelf } from './shelf';
 import { nameVersion, nameVersions } from './version-name';
 
 export type BibleSheetKind = 'options' | 'versions';
@@ -43,10 +48,78 @@ type BibleSheetProps = {
 /** Feuille de lecture : la version, la mise en page, la taille, la lumière. Une seule fenêtre pour les deux listes. */
 export function BibleSheet(props: BibleSheetProps) {
   const { visible, kind, onClose } = props;
+  const hasComments = hasCommentaries(useLibrary());
   return (
-    <BottomSheet visible={visible} title={TITLES[kind]} variant="tall" onClose={onClose}>
-      {kind === 'options' ? <Options {...props} /> : <Versions {...props} />}
+    <BottomSheet
+      visible={visible}
+      title={hasComments ? TITLES.options : TITLES[kind]}
+      variant="tall"
+      onClose={onClose}
+    >
+      {hasComments ? (
+        <ReadingOptions {...props} />
+      ) : kind === 'options' ? (
+        <Options {...props} />
+      ) : (
+        <Versions {...props} />
+      )}
     </BottomSheet>
+  );
+}
+
+/** Avec des commentaires, une seule feuille : la version, le commentaire, la taille, la mise en page. */
+function ReadingOptions(props: BibleSheetProps) {
+  const { shelf, opening, layout, onChooseVersion, onChooseLayout } = props;
+  const { reading, book } = opening;
+  const { commentator: chosen } = useDiary();
+  const isPsalter = book.id === PSALMS;
+  return (
+    <View style={styles.rows}>
+      <Setting label="Version" isQuiet>
+        <Choices>
+          {shelf.offered
+            .filter((other) => other.countChapters(book.id) > 0)
+            .map((other, index) => (
+              <ChoiceRow
+                key={other.bible.id}
+                name={other.bible.name}
+                detail={other.bible.detail}
+                isChosen={other === reading}
+                isFirst={index === 0}
+                onPress={() => onChooseVersion(other)}
+              />
+            ))}
+        </Choices>
+      </Setting>
+      <Setting label="Commentaire" isQuiet>
+        <Choices>
+          {COMMENTATORS.map((commentator, index) => (
+            <ChoiceRow
+              key={commentator}
+              name={COMMENTATOR_WORDS[commentator].name}
+              detail={COMMENTATOR_WORDS[commentator].detail}
+              isChosen={commentator === chosen}
+              isFirst={index === 0}
+              // Retoucher le commentaire choisi l'enlève : le texte se lit alors seul.
+              onPress={() =>
+                changeDiary((diary) => ({
+                  ...diary,
+                  commentator: commentator === chosen ? null : commentator,
+                }))
+              }
+            />
+          ))}
+        </Choices>
+      </Setting>
+      <Setting label="Taille du texte" isQuiet>
+        <SizeSlider />
+      </Setting>
+      {!isPsalter && (
+        <Setting label="Versets" isQuiet>
+          <Segments label="Versets" value={layout} choices={LAYOUTS} onChange={onChooseLayout} />
+        </Setting>
+      )}
+    </View>
   );
 }
 
@@ -80,7 +153,6 @@ function Options(props: BibleSheetProps) {
 /** Bibles à lire, puis celle qui se lit dessous. */
 function Versions(props: BibleSheetProps) {
   const { shelf, opening, second, onChooseVersion, onChooseSecond } = props;
-  const { colors } = useAppTheme();
   const { reading, book } = opening;
   const readable = shelf.all.filter((other) => other.countChapters(book.id) > 0);
   const others = shelf.offered.filter((other) => other !== reading);
@@ -90,20 +162,18 @@ function Versions(props: BibleSheetProps) {
   ];
   return (
     <View style={styles.rows}>
-      <View
-        accessibilityRole="radiogroup"
-        style={[styles.group, { backgroundColor: colors.block, borderColor: colors.hairline }]}
-      >
+      <Choices>
         {readable.map((other, index) => (
-          <VersionRow
+          <ChoiceRow
             key={other.bible.id}
-            bible={other.bible}
+            name={other.bible.name}
+            detail={other.bible.detail}
             isChosen={other === reading}
             isFirst={index === 0}
             onPress={() => onChooseVersion(other)}
           />
         ))}
-      </View>
+      </Choices>
       {others.length > 0 && (
         <Setting label="Lire deux versions côte à côte">
           <Segments
@@ -119,27 +189,40 @@ function Versions(props: BibleSheetProps) {
   );
 }
 
-type VersionRowProps = {
-  readonly bible: Bible;
+function Choices({ children }: { readonly children: ReactNode }) {
+  const { colors } = useAppTheme();
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      style={[styles.group, { backgroundColor: colors.block, borderColor: colors.hairline }]}
+    >
+      {children}
+    </View>
+  );
+}
+
+type ChoiceRowProps = {
+  readonly name: string;
+  readonly detail: string;
   readonly isChosen: boolean;
   readonly isFirst: boolean;
   readonly onPress: () => void;
 };
 
-function VersionRow({ bible, isChosen, isFirst, onPress }: VersionRowProps) {
+function ChoiceRow({ name, detail, isChosen, isFirst, onPress }: ChoiceRowProps) {
   const { colors } = useAppTheme();
   return (
     <Touchable
       accessibilityRole="radio"
-      accessibilityLabel={`${bible.name}. ${bible.detail}`}
+      accessibilityLabel={`${name}. ${detail}`}
       accessibilityState={{ checked: isChosen }}
       onPress={onPress}
       style={[styles.version, !isFirst && { borderTopWidth: STROKE.hair, borderColor: colors.hairline }]}
     >
       <View style={styles.words}>
-        <AppText type="label">{bible.name}</AppText>
+        <AppText type="label">{name}</AppText>
         <AppText type="small" family={FONT.text} tone="inkSoft">
-          {bible.detail}
+          {detail}
         </AppText>
       </View>
       {isChosen && <Icon name="check" color={colors.rubric} />}
@@ -147,10 +230,22 @@ function VersionRow({ bible, isChosen, isFirst, onPress }: VersionRowProps) {
   );
 }
 
-function Setting({ label, children }: { readonly label: string; readonly children: ReactNode }) {
+type SettingProps = {
+  readonly label: string;
+  /** Vrai : un petit nom, au-dessus d'une liste. */
+  readonly isQuiet?: boolean;
+  readonly children: ReactNode;
+};
+
+function Setting({ label, isQuiet = false, children }: SettingProps) {
   return (
     <View style={styles.setting}>
-      <ControlName type="label">{label}</ControlName>
+      <ControlName
+        type={isQuiet ? 'small' : 'label'}
+        {...(isQuiet ? { family: FONT.text, tone: 'inkSoft' } : {})}
+      >
+        {label}
+      </ControlName>
       {children}
     </View>
   );

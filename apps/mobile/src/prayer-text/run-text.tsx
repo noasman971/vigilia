@@ -1,28 +1,17 @@
 import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import type { ThemeColors } from '../theme/tokens';
-import { FONT, type FontFamily } from '../theme/typography';
-import type { FaceName } from './font-metrics.generated';
+import { LETTER_FAMILIES } from './letter-faces';
 import { usePrayerMetrics } from './prayer-metrics';
 import { toStyleSize, type PrayerMetrics } from './prayer-size';
 import { hasSameStyle, RUN_STYLES, type PrayerRun, type RunStyle } from './runs';
-
-/** Fichier de police de chaque morceau, celui que `font-metrics.generated.ts` a mesuré. */
-const FAMILIES: Readonly<Record<FaceName, FontFamily>> = {
-  regular: FONT.text,
-  italic: FONT.textItalic,
-  medium: FONT.textMedium,
-  semiBold: FONT.textSemiBold,
-  smallCaps: FONT.text,
-  signs: FONT.signs,
-};
 
 /** Style d'un morceau. Jamais d'interligne : sur Android, il s'imposerait à tout le paragraphe. */
 function createRunStyle(run: RunStyle, metrics: PrayerMetrics, colors: ThemeColors): TextStyle {
   const size = metrics.size * (run.sizeRatio ?? 1);
   return {
     color: colors[run.tone],
-    fontFamily: FAMILIES[run.face],
+    fontFamily: LETTER_FAMILIES[metrics.letter][run.face],
     fontSize: toStyleSize(size, metrics),
     letterSpacing: size * (run.letterSpacingEm ?? 0),
     // Un `fontVariant` imbriqué remplace celui du parent : les chiffres se redisent.

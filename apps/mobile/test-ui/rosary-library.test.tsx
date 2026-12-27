@@ -34,7 +34,7 @@ const INSTALLING: LibraryState = { status: 'installing', receivedBytes: 0, total
 const FAILED: LibraryState = { status: 'failed', reason: 'damaged', detail: 'MD5' };
 const deliver = (rosary: RosaryTexts | null): LibraryState => {
   const library: Library = {
-    ...{ bibles: [], books: [], readChapter: () => [], rosary },
+    ...{ bibles: [], books: [], readChapter: () => [], readDocument: () => null, rosary },
     ...{ rows: { all: () => [] }, close: () => undefined },
   };
   return { status: 'ready', library };

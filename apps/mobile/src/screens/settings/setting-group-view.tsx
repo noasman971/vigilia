@@ -9,7 +9,7 @@ import { SectionTitle } from '../../ui/page';
 import { RowGroup } from '../../ui/rows';
 import { SwitchRow } from '../../ui/switch-row';
 import { LightChoice } from './light-choice';
-import type { SettingField, SettingGroup } from './setting-groups';
+import { COMPANION_SETTINGS, type SettingField, type SettingGroup } from './setting-groups';
 import { SizeSlider } from './size-slider';
 
 type SwitchField = Extract<SettingField, { readonly kind: 'switch' }>;
@@ -17,7 +17,7 @@ type ShownField = Exclude<SettingField, SwitchField>;
 
 type SettingGroupViewProps = {
   readonly group: SettingGroup;
-  /** Vrai : la base a du français, la langue se choisit. */
+  /** Vrai : la bibliothèque a la messe en français, la langue et les notes se choisissent. */
   readonly hasFrench: boolean;
   /** Lignes de plus, au bas de la carte. */
   readonly children?: ReactNode;
@@ -26,15 +26,16 @@ type SettingGroupViewProps = {
 /** Un groupe : son titre, ses choix posés sur la page, puis ses interrupteurs dans une carte. */
 export function SettingGroupView({ group, hasFrench, children }: SettingGroupViewProps) {
   const { settings, updateSettings } = useSettings();
-  const controls = group.fields.filter((field): field is ShownField => field.kind !== 'switch');
-  const switches = group.fields.filter((field): field is SwitchField => field.kind === 'switch');
+  const fields = group.fields.filter(({ key }) => hasFrench || !COMPANION_SETTINGS.has(key));
+  const controls = fields.filter((field): field is ShownField => field.kind !== 'switch');
+  const switches = fields.filter((field): field is SwitchField => field.kind === 'switch');
   return (
     <View>
-      <SectionTitle>{group.title}</SectionTitle>
-      <View style={styles.controls}>
-        {controls.map(
-          (field) => (field.key !== 'language' || hasFrench) && <Control key={field.key} field={field} />,
-        )}
+      {group.title === '' ? <View style={styles.untitled} /> : <SectionTitle>{group.title}</SectionTitle>}
+      <View style={[styles.controls, hasFrench && styles.tight]}>
+        {controls.map((field) => (
+          <Control key={field.key} field={field} hasFrench={hasFrench} />
+        ))}
         {(switches.length > 0 || children !== undefined) && (
           <RowGroup>
             {switches.map(({ key, label, onText, offText }) => (
@@ -55,31 +56,35 @@ export function SettingGroupView({ group, hasFrench, children }: SettingGroupVie
   );
 }
 
-function Control({ field }: { readonly field: ShownField }) {
+function Control({ field, hasFrench }: { readonly field: ShownField; readonly hasFrench: boolean }) {
   if (field.kind === 'size') return <SizeSlider />;
-  if (field.key === 'theme') return <LightChoice />;
-  return <NamedChoice settingKey={field.key} label={field.label} />;
+  if (field.key === 'theme') return <LightChoice hasFrench={hasFrench} />;
+  return <NamedChoice settingKey={field.key} label={field.label} isNamed={field.key !== 'massForm'} />;
 }
 
 type NamedChoiceProps = {
   readonly settingKey: Extract<ShownField, { readonly kind: 'choice' }>['key'];
   readonly label: string;
+  /** Faux : le titre du groupe le nomme déjà. */
+  readonly isNamed: boolean;
 };
 
 /** Un choix et son nom : à côté pour l'interligne, au-dessus pour un nom plus long. */
-function NamedChoice({ settingKey, label }: NamedChoiceProps) {
+function NamedChoice({ settingKey, label, isNamed }: NamedChoiceProps) {
   const { shape } = useAppTheme();
-  const isBeside = settingKey === 'leading' && !shape.isNarrow;
+  const isBeside = (settingKey === 'leading' || settingKey === 'letter') && !shape.isNarrow;
   return (
     <View style={[styles.choice, isBeside && styles.beside]}>
-      <ControlName
-        type={isBeside ? 'label' : 'small'}
-        family={isBeside ? FONT.touch : FONT.text}
-        tone={isBeside ? 'ink' : 'inkSoft'}
-        style={styles.name}
-      >
-        {label}
-      </ControlName>
+      {isNamed && (
+        <ControlName
+          type={isBeside ? 'label' : 'small'}
+          family={isBeside ? FONT.touch : FONT.text}
+          tone={isBeside ? 'ink' : 'inkSoft'}
+          style={styles.name}
+        >
+          {label}
+        </ControlName>
+      )}
       <View style={isBeside && styles.fill}>
         <SettingSegments settingKey={settingKey} label={label} isCompact={isBeside} />
       </View>
@@ -88,6 +93,8 @@ function NamedChoice({ settingKey, label }: NamedChoiceProps) {
 }
 
 const styles = StyleSheet.create({
+  untitled: { height: SPACE[3] },
+  tight: { gap: SPACE[2] },
   controls: { gap: SPACE[4] },
   choice: { gap: SPACE[2], paddingHorizontal: SPACE[4] },
   beside: { flexDirection: 'row', alignItems: 'center' },

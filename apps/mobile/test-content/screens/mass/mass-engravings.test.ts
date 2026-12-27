@@ -59,7 +59,6 @@ const listEntries = (settings = DEFAULT_SETTINGS): readonly Entry[] =>
       const options: MassBlocksOptions = {
         heading: mass.heading,
         page: mass.page,
-        language: 'latin',
         keepsPreviousVersion: false,
         isFoldOpen: true,
       };

@@ -20,6 +20,17 @@ const PENDANT = { top: 230, gap: 18 } as const;
 /** Blanc de chaque côté de la médaille, en grains. */
 const MEDAL_GAP = 1.1;
 
+/** Chapelet à dessiner : ses grains, sa croix et son fil. */
+export type RingDrawing = {
+  readonly beads: readonly RingBead[];
+  readonly cross: BeadState;
+  readonly medal: BeadState;
+  readonly crossPath: string;
+  readonly cordPath: string;
+  /** Hauteur dans la grille du dessin. */
+  readonly height: number;
+};
+
 export type BeadState = 'said' | 'now' | 'next';
 
 export type RingBead = {
@@ -73,11 +84,7 @@ const selectState = (order: number, lit: number): BeadState =>
  * Le chapelet quand un grain est allumé ; ce grain vient en dernier, dessiné par-dessus ses voisins.
  * @param lit Rang du grain : la croix, un grain, ou la médaille.
  */
-export function describeRing(lit: number): {
-  readonly beads: readonly RingBead[];
-  readonly cross: BeadState;
-  readonly medal: BeadState;
-} {
+export function describeRing(lit: number): RingDrawing {
   const beads = BEADS.map(({ order, x, y, isLarge }): RingBead => {
     const state = selectState(order, lit);
     const radius = RADII[isLarge ? 'large' : 'small'][state === 'now' ? 'now' : 'rest'];
@@ -87,5 +94,6 @@ export function describeRing(lit: number): {
     beads: [...beads.filter(({ state }) => state !== 'now'), ...beads.filter(({ state }) => state === 'now')],
     cross: selectState(CROSS_BEAD, lit),
     medal: selectState(MEDAL_BEAD, lit),
+    ...{ crossPath: RING_CROSS, cordPath: RING_CORD, height: RING_VIEW.height },
   };
 }

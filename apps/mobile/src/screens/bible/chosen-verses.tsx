@@ -1,5 +1,7 @@
 import { useRouter } from 'expo-router';
-import { Share } from 'react-native';
+import { useState } from 'react';
+import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
+import { useAppTheme } from '../../theme/app-theme';
 import {
   findNote,
   listHighlights,
@@ -10,7 +12,8 @@ import {
 } from './bible-notes';
 import { linkToNote } from './bible-address';
 import type { Opening } from './opening';
-import { formatReference, quoteVerses } from './reference';
+import { formatReference } from './reference';
+import { ShareSheet } from './share-sheet';
 import type { ReadVerse } from './shelf';
 import { changeBibleNotes, useBibleNotes } from './use-bible-notes';
 import { VerseActions } from './verse-actions';
@@ -26,13 +29,19 @@ type ChosenVersesProps = {
   /** Chapitres où une marque vaut verset à verset (`listSamePlaces`). */
   readonly places: Places;
   readonly verses: readonly ReadVerse[];
+  readonly onComment?: (verse: number) => void;
   readonly onClose: () => void;
 };
 
+/** Le panneau monte du bas de l'écran, et y retourne plus vite. */
+const PANEL = { arrives: 340, leaves: 220 } as const;
+
 /** Versets choisis dans la page : les surligner, y écrire, les partager. */
-export function ChosenVerses({ opening, places, verses, onClose }: ChosenVersesProps) {
+export function ChosenVerses({ opening, places, verses, onComment, onClose }: ChosenVersesProps) {
   const router = useRouter();
+  const { duration } = useAppTheme();
   const notes = useBibleNotes();
+  const [isSharing, setSharing] = useState(false);
   const { book, chapter } = opening;
   const numbers = verses.map(({ number }) => number);
   const openNote = () => {
@@ -43,18 +52,26 @@ export function ChosenVerses({ opening, places, verses, onClose }: ChosenVersesP
     const { verses: noted } = findNote(notes, places, numbers) ?? covering ?? { verses: numbers };
     router.navigate(linkToNote(places[0], noted));
   };
-  // Le partage du téléphone propose aussi de copier.
-  const share = () => void Share.share({ message: quoteVerses(opening, verses) }).catch(() => undefined);
+  const [first] = numbers;
   return (
-    <VerseActions
-      reference={formatReference(book, chapter, numbers)}
-      color={findSharedColor(listHighlights(notes, places), numbers)}
-      onPaint={(color) =>
-        changeBibleNotes((current) => toggleHighlight(current, places, numbers, color, Date.now()))
-      }
-      onNote={openNote}
-      onShare={share}
-      onClose={onClose}
-    />
+    <>
+      <Animated.View
+        entering={duration.page === 0 ? undefined : SlideInDown.duration(PANEL.arrives)}
+        exiting={duration.page === 0 ? undefined : SlideOutDown.duration(PANEL.leaves)}
+      >
+        <VerseActions
+          reference={formatReference(book, chapter, numbers)}
+          color={findSharedColor(listHighlights(notes, places), numbers)}
+          onPaint={(color) =>
+            changeBibleNotes((current) => toggleHighlight(current, places, numbers, color, Date.now()))
+          }
+          onNote={openNote}
+          onShare={() => setSharing(true)}
+          onComment={onComment === undefined || first === undefined ? undefined : () => onComment(first)}
+          onClose={onClose}
+        />
+      </Animated.View>
+      <ShareSheet visible={isSharing} opening={opening} verses={verses} onClose={() => setSharing(false)} />
+    </>
   );
 }

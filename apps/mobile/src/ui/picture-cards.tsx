@@ -25,13 +25,20 @@ type PictureProps = {
 
 type CardWordsProps = Pick<PictureProps, 'title' | 'titleLanguage' | 'text' | 'textLanguage'> & {
   readonly color?: string;
+  /** Vrai : le titre d'un grand bandeau. */
+  readonly isLarge?: boolean;
 };
 
-function CardWords({ title, titleLanguage, text, textLanguage, color }: CardWordsProps) {
+function CardWords({ title, titleLanguage, text, textLanguage, color, isLarge = false }: CardWordsProps) {
   const { colors } = useAppTheme();
   return (
     <>
-      <AppText type="label" language={titleLanguage} style={{ color: color ?? colors.ink }}>
+      <AppText
+        type={isLarge ? 'ui' : 'label'}
+        family={FONT.touchStrong}
+        language={titleLanguage}
+        style={{ color: color ?? colors.ink }}
+      >
         {title}
       </AppText>
       {text !== undefined && text !== '' && (
@@ -62,7 +69,7 @@ export function PictureBand({ gravure, focus, ground, onPress, ...words }: Pictu
         style={styles.bandPicture}
       />
       <View style={styles.bandWords}>
-        <CardWords {...words} color={ground.onGround} />
+        <CardWords {...words} color={ground.onGround} isLarge />
       </View>
     </Touchable>
   );
@@ -77,12 +84,27 @@ export function PicturePair({ children }: { readonly children: ReactNode }) {
 const CARD_RATIO = 173 / 126;
 
 /** Carte d'une paire : la gravure, et les mots dessous. */
-export function PictureCard({ gravure, focus, ground, onPress, ...words }: PictureProps) {
+export function PictureCard({
+  gravure,
+  focus,
+  ground,
+  onPress,
+  isNow = false,
+  ...words
+}: PictureProps & {
+  /** Vrai : un cadre rouge, c'est le moment de cette prière. */
+  readonly isNow?: boolean;
+}) {
   const { colors, shape } = useAppTheme();
   return (
     <Touchable
       onPress={onPress}
-      style={[styles.card, !shape.isNarrow && styles.half, { backgroundColor: colors.block }]}
+      style={[
+        styles.card,
+        !shape.isNarrow && styles.half,
+        { backgroundColor: colors.block },
+        isNow && { boxShadow: `0 0 0 2px ${colors.rubric}` },
+      ]}
     >
       <Engraving name={gravure} ink={ground.ink} ratio={CARD_RATIO} focus={focus} />
       <View style={styles.cardWords}>
@@ -92,7 +114,8 @@ export function PictureCard({ gravure, focus, ground, onPress, ...words }: Pictu
   );
 }
 
-const TILE_RATIO = { half: 173 / 130, wide: 358 / 186 } as const;
+const CAPTION_RATIO = { half: 173 / 112, wide: 358 / 200 } as const;
+const TILE_RATIO = { half: 173 / 150, wide: 358 / 186 } as const;
 
 /** Tuile de Découvrir : la gravure, et le nom sur la couleur. `isWide` : toute la largeur. */
 export function PictureTile({
@@ -101,9 +124,14 @@ export function PictureTile({
   ground,
   onPress,
   isWide = false,
+  isCaption = false,
   ...words
-}: PictureProps & { readonly isWide?: boolean }) {
-  const { shape } = useAppTheme();
+}: PictureProps & {
+  readonly isWide?: boolean;
+  /** Vrai : le nom en petit, à gauche, sous une gravure plus basse. */
+  readonly isCaption?: boolean;
+}) {
+  const { name, shape } = useAppTheme();
   const isHalf = !isWide && !shape.isNarrow;
   return (
     <Touchable
@@ -113,11 +141,34 @@ export function PictureTile({
       <Engraving
         name={gravure}
         ink={ground.ink}
-        ratio={isHalf ? TILE_RATIO.half : TILE_RATIO.wide}
+        ratio={(isCaption ? CAPTION_RATIO : TILE_RATIO)[isHalf ? 'half' : 'wide']}
         focus={focus}
       />
-      <View style={styles.tileWords}>
-        <CardWords {...words} color={ground.onGround} />
+      <View
+        style={[
+          isCaption ? styles.caption : styles.tileWords,
+          // Sans gravure, les mots gardent de l'air.
+          name === 'church' && !isCaption && styles.bareWords,
+        ]}
+      >
+        {words.text !== undefined && words.text !== '' && (
+          <AppText
+            type="small"
+            family={FONT.text}
+            language={words.textLanguage}
+            style={[styles.centered, { color: ground.onGround }]}
+          >
+            {words.text}
+          </AppText>
+        )}
+        <AppText
+          type={isCaption ? 'tab' : isWide ? 'block' : 'ui'}
+          family={FONT.touchStrong}
+          language={words.titleLanguage}
+          style={[!isCaption && styles.centered, { color: ground.onGround }]}
+        >
+          {words.title}
+        </AppText>
       </View>
     </Touchable>
   );
@@ -160,6 +211,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     justifyContent: 'flex-start',
     marginHorizontal: SPACE[4],
+    minHeight: 138,
     borderRadius: RADIUS.card,
     overflow: 'hidden',
   },
@@ -174,9 +226,13 @@ const styles = StyleSheet.create({
   },
   stacked: { flexDirection: 'column' },
   card: { justifyContent: 'flex-start', borderRadius: RADIUS.card, overflow: 'hidden' },
-  half: { flexBasis: '45%', flexGrow: 1 },
+  // Une carte seule sur sa rangée garde la largeur des autres.
+  half: { flexBasis: '45%', flexGrow: 1, maxWidth: '48.5%' },
   whole: { flexBasis: '100%' },
   cardWords: { paddingHorizontal: SPACE[3], paddingVertical: SPACE[3], gap: 2 },
+  centered: { textAlign: 'center' },
+  bareWords: { paddingHorizontal: 14, paddingVertical: 20 },
+  caption: { paddingHorizontal: SPACE[3], paddingTop: 9, paddingBottom: 11 },
   tileWords: { paddingHorizontal: SPACE[4], paddingVertical: SPACE[3], gap: 2 },
   row: {
     flexDirection: 'row',

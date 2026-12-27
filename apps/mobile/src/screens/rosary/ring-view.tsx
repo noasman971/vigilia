@@ -6,14 +6,12 @@ import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { measureRingWidth } from './rosary-layout';
 import {
-  describeRing,
   RING_CIRCLE,
-  RING_CORD,
-  RING_CROSS,
   RING_MEDAL,
   RING_VIEW,
   type BeadState,
   type RingBead,
+  type RingDrawing,
 } from './rosary-ring';
 
 /** Épaisseurs et corps, dans la grille du dessin. */
@@ -22,25 +20,28 @@ const LINE = { cord: 1.5, bead: 1.3, cross: 5 } as const;
 const COUNT = { rank: 40, largestRank: 66, of: 17, largestOf: 28 } as const;
 
 type RingViewProps = {
-  /** Rang du grain allumé (`PrayerStep.bead`). */
-  readonly bead: number;
+  readonly drawing: RingDrawing;
   readonly count: BeadCount | null;
+  /** Hauteur du chapelet de cinq dizaines ; un autre suit la même échelle. */
   readonly height: number;
 };
 
 /** Le chapelet, le compte au centre. Un dessin : tout ce qu'il dit, la phrase du lecteur d'écran le dit. */
-export function RingView({ bead: lit, count, height }: RingViewProps) {
+export function RingView({ drawing, count, height: fullHeight }: RingViewProps) {
   const { colors } = useAppTheme();
-  const { beads, cross, medal } = describeRing(lit);
+  const { beads, cross, medal, crossPath, cordPath, height: gridHeight } = drawing;
   const medalPaint = useBeadPaint(medal);
-  const width = measureRingWidth(height);
-  const { x, y, width: gridWidth, height: gridHeight } = RING_VIEW;
+  const width = measureRingWidth(fullHeight);
+  const { x, y, width: gridWidth } = RING_VIEW;
+  // Un pendant plus court raccourcit le dessin, sans changer la taille des grains.
+  const scale = fullHeight / RING_VIEW.height;
+  const height = gridHeight * scale;
   return (
     <View style={{ width, height }}>
       <Svg width={width} height={height} viewBox={`${x} ${y} ${gridWidth} ${gridHeight}`}>
-        <Path d={RING_CORD} fill="none" stroke={colors.hairline} strokeWidth={LINE.cord} />
+        <Path d={cordPath} fill="none" stroke={colors.hairline} strokeWidth={LINE.cord} />
         <Path
-          d={RING_CROSS}
+          d={crossPath}
           fill="none"
           stroke={cross === 'now' ? colors.rubric : colors.inkSoft}
           strokeWidth={LINE.cross}
@@ -58,7 +59,7 @@ export function RingView({ bead: lit, count, height }: RingViewProps) {
           <Bead key={bead.key} bead={bead} />
         ))}
       </Svg>
-      {count !== null && <RingCount count={count} scale={height / gridHeight} />}
+      {count !== null && <RingCount count={count} scale={scale} />}
     </View>
   );
 }

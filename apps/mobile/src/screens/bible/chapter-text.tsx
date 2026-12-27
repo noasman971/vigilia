@@ -9,13 +9,14 @@ import { FIRST_BLOCKS } from '../../reading/use-staged-page';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
+import { Entrance, type EntranceFrom } from '../../ui/entrance';
 import type { HighlightColor, VerseLayout } from './bible-notes';
+import { ChapterFlow } from './chapter-flow';
 import type { Opening } from './opening';
 import { nameChapterAlone } from './reference';
 import type { Reading, ReadVerse } from './shelf';
 import { groupAnswers, listParagraphs } from './verse-groups';
 import { VerseLine } from './verse-line';
-import { VerseParagraph } from './verse-paragraph';
 import type { VersePlaces } from './verse-places';
 import { buildVerseRuns, SECOND_STYLE } from './verse-runs';
 
@@ -31,22 +32,27 @@ export type SecondText = {
   readonly isVerseByVerse: boolean;
 };
 
-type TextColumnProps = { readonly onPlace?: (top: number) => void; readonly children: ReactNode };
+type TextColumnProps = {
+  readonly onPlace?: (top: number) => void;
+  readonly entrance?: EntranceFrom | null;
+  readonly children: ReactNode;
+};
 
 /** Colonne du texte : la taille du réglage, et des lignes jamais trop longues. */
-function TextColumn({ onPlace, children }: TextColumnProps) {
+function TextColumn({ onPlace, entrance = null, children }: TextColumnProps) {
   const { settings } = useSettings();
   const { shape } = useAppTheme();
   const longest = resolvePrayerSize(shape, settings.prayerSize) * LONGEST_LINE;
   const width = Math.min(shape.width - 2 * SIDE, longest);
   return (
     <PrayerMetricsProvider columnWidth={width} marginIn={SIDE}>
-      <View
+      <Entrance
+        from={entrance}
         onLayout={({ nativeEvent }) => onPlace?.(nativeEvent.layout.y)}
         style={[styles.column, { width }]}
       >
         {children}
-      </View>
+      </Entrance>
     </PrayerMetricsProvider>
   );
 }
@@ -62,7 +68,11 @@ type ChapterTextProps = {
   readonly colors: ReadonlyMap<number, HighlightColor>;
   readonly noted: ReadonlySet<number>;
   readonly places: VersePlaces;
+  /** Versets commentés : une bulle les suit. */
+  readonly commented: ReadonlySet<number>;
+  readonly onComment: (verse: number) => void;
   readonly onChoose: (edit: (chosen: ReadonlySet<number>) => ReadonlySet<number>) => void;
+  readonly entrance?: EntranceFrom | null;
 };
 
 function toggleVerse(chosen: ReadonlySet<number>, verse: number): ReadonlySet<number> {
@@ -81,16 +91,19 @@ export function ChapterText(props: ChapterTextProps) {
   const toggle = useCallback((verse: number) => onChoose((chosen) => toggleVerse(chosen, verse)), [onChoose]);
   const lastShown = isWhole ? Infinity : (verses[FIRST_BLOCKS - 1]?.number ?? Infinity);
   return (
-    <TextColumn onPlace={places.placeList}>
+    <TextColumn onPlace={places.placeList} entrance={props.entrance}>
       {paragraphs === null ? (
         <VerseLines {...props} aligned={aligned} lastShown={lastShown} onToggle={toggle} />
       ) : (
         paragraphs
           .filter(([first]) => first !== undefined && first.number <= lastShown)
-          .map((paragraph) => (
-            <VerseParagraph
+          .map((paragraph, index) => (
+            <ChapterFlow
               key={paragraph[0]?.number}
               verses={paragraph}
+              isFirst={index === 0}
+              commented={props.commented}
+              onComment={props.onComment}
               language={opening.reading.bible.language}
               chosen={props.chosen}
               colors={props.colors}
@@ -139,6 +152,7 @@ function VerseLines(props: VerseLinesProps) {
             hasNote={noted.has(verse.number)}
             places={places}
             onToggle={onToggle}
+            onComment={props.commented.has(verse.number) ? props.onComment : undefined}
           />
         ))}
     </>

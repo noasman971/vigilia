@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useContentState, type ContentState } from '../../content/content-context';
 import { useEngine } from '../../liturgy/engine-context';
+import { chooseDay, useChosenDay } from '../../liturgy/chosen-day';
 import { useToday } from '../../liturgy/use-today';
 import { SPACE } from '../../theme/tokens';
 import { PAGE_MARGIN, PageText, PageTitle, ScrollPage } from '../../ui/page';
@@ -9,7 +10,10 @@ import { PillButton } from '../../ui/pills';
 import { Screen } from '../../ui/screen';
 import { PreviousVersionNotice } from '../installation/previous-version-notice';
 import { CalendarCard } from './calendar-card';
+import { useCalendarRequest } from './use-calendar-request';
+import { DayChange } from './day-change';
 import { DayHero } from './day-hero';
+import { DayVerse } from './day-verse';
 import { MomentSection, TodaySection, TomorrowSection } from './day-sections';
 import { QuickTiles } from './quick-tiles';
 import { readToday, type TodayContent } from './today-content';
@@ -24,22 +28,37 @@ export function TodayScreen() {
 function TodayPage({ state }: { readonly state: Extract<ContentState, { status: 'ready' }> }) {
   const engine = useEngine();
   const date = useToday();
-  const today = readToday(engine, state.content.data, date);
-  // Un nouveau jour repart du haut de la page.
-  return today === null ? <TodayFailure key={date} /> : <DayPage key={date} today={today} />;
+  const chosen = useChosenDay();
+  const day = readToday(engine, state.content.data, chosen);
+  // Un nouveau jour repart du haut de la page ; un jour choisi dans le calendrier la laisse où elle est.
+  return day === null ? <TodayFailure key={date} /> : <DayPage key={date} today={date} day={day} />;
 }
 
-function DayPage({ today }: { readonly today: TodayContent }) {
-  const { date } = today.day;
+type DayPageProps = {
+  readonly today: string;
+  /** Le jour choisi : aujourd'hui, le plus souvent. */
+  readonly day: TodayContent;
+};
+
+function DayPage({ today, day }: DayPageProps) {
+  const { date } = day.day;
+  const { scrollRef, calendarRef } = useCalendarRequest();
   return (
-    <ScrollPage bottom="tabs" isFullBleed>
-      <DayHero today={today} />
+    <ScrollPage bottom="tabs" isFullBleed scrollRef={scrollRef}>
+      <DayChange date={date}>
+        <DayHero today={day} />
+      </DayChange>
       <Notice />
       <QuickTiles date={date} />
-      <CalendarCard today={date} />
-      <TodaySection today={today} />
-      <MomentSection date={date} />
-      {today.tomorrow !== null && <TomorrowSection day={today.tomorrow} />}
+      <View ref={calendarRef} collapsable={false}>
+        <CalendarCard today={today} chosenDate={date} onChoose={(next) => chooseDay(next, today)} />
+      </View>
+      <DayChange date={date}>
+        <DayVerse date={date} />
+        <TodaySection today={day} />
+        <MomentSection date={date} />
+        {day.tomorrow !== null && <TomorrowSection day={day.tomorrow} />}
+      </DayChange>
     </ScrollPage>
   );
 }

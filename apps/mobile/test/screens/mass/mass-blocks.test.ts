@@ -58,12 +58,8 @@ describe('buildMassBlocks', () => {
     expect(inFold.at(-1)).toBe('leonine-prayers source');
   });
 
-  test('la traduction absente se dit une fois, et seulement si on la demande', () => {
-    expect(listKinds({ language: 'both' }).filter((kind) => kind.endsWith('translationNote'))).toHaveLength(
-      1,
-    );
-    expect(listKinds({ language: 'french' })[1]).toBe('head translationNote');
-    expect(listKinds()).not.toContain('head translationNote');
+  test('sans traduction dans la bibliothèque, la page ne la promet pas', () => {
+    expect(listKinds().filter((kind) => kind.startsWith('head'))).toEqual(['head massHeading']);
   });
 
   test('l’encart d’installation passe avant la tête ; l’action liturgique a sa phrase', () => {

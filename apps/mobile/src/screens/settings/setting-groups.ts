@@ -25,12 +25,21 @@ export type SettingField =
 
 /** Un groupe : un titre, ses choix, puis une carte pour ses interrupteurs. */
 export type SettingGroup = {
-  readonly id: 'reading' | 'texts' | 'mass' | 'rosary' | 'comfort';
+  readonly id: 'reading' | 'language' | 'texts' | 'mass' | 'rosary' | 'comfort';
   readonly title: string;
   readonly fields: readonly SettingField[];
 };
 
 const YES_NO: SwitchWords = { onText: 'Oui', offText: 'Non' };
+
+/** Réglages qui n'agissent qu'avec les textes de la messe en français. */
+export const COMPANION_SETTINGS: ReadonlySet<SettingField['key']> = new Set([
+  'language',
+  'massForm',
+  'showGestures',
+  'showExplanations',
+  'showServerCues',
+]);
 
 /** Groupes de réglages, avant le profil, les données et « À propos ». */
 export const SETTING_GROUPS: readonly SettingGroup[] = [
@@ -40,6 +49,7 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
     fields: [
       { kind: 'size', key: 'prayerSize', label: 'Taille du texte' },
       { kind: 'choice', key: 'theme', label: 'Lumière' },
+      { kind: 'choice', key: 'letter', label: 'Lettre' },
       { kind: 'choice', key: 'leading', label: 'Interligne' },
     ],
   },
@@ -47,7 +57,6 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
     id: 'texts',
     title: 'Messe et heures',
     fields: [
-      // Montrée quand la base a du français (`settings-screen.tsx`) : sans lui, il n'y a rien à choisir.
       { kind: 'choice', key: 'language', label: 'Langue' },
       { kind: 'switch', key: 'showEngravings', label: 'Dessins', ...NUMBER_WORDS },
       { kind: 'switch', key: 'showRubrics', label: 'Rubriques', ...RUBRIC_WORDS },
@@ -59,6 +68,10 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
     id: 'mass',
     title: 'Messe',
     fields: [
+      { kind: 'choice', key: 'massForm', label: 'Messe' },
+      { kind: 'switch', key: 'showGestures', label: 'Gestes et attitudes', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showExplanations', label: 'Notes explicatives', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showServerCues', label: 'Consignes du servant', ...RUBRIC_WORDS },
       { kind: 'switch', key: 'showLowMassPrayers', label: 'Prières après la messe basse', ...RUBRIC_WORDS },
     ],
   },
@@ -95,9 +108,35 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
   },
 ];
 
+const readKey = (key: string): SettingField => {
+  const field = SETTING_GROUPS.flatMap(({ fields }) => fields).find((known) => known.key === key);
+  if (field === undefined) throw new Error(`Réglage ${key} inconnu.`);
+  return field;
+};
+
+/** Avec les textes français, l'ordre de la maquette : la lecture, la langue et la messe, puis « Moi ». */
+export const COMPANION_GROUPS: readonly SettingGroup[] = [
+  { id: 'reading', title: '', fields: ['prayerSize', 'theme', 'letter', 'leading'].map(readKey) },
+  { id: 'language', title: '', fields: ['language'].map(readKey) },
+  {
+    ...{ id: 'mass', title: 'Messe' },
+    fields: [
+      ...['massForm', 'showGestures', 'showExplanations', 'showServerCues', 'showEngravings'],
+      'showLowMassPrayers',
+    ].map(readKey),
+  },
+];
+
+/** Les autres réglages de l'app, que la maquette n'a pas : après « Moi ». */
+export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) => ({
+  ...group,
+  fields: group.fields.filter((field) =>
+    COMPANION_GROUPS.every(({ fields }) => fields.every(({ key }) => key !== field.key)),
+  ),
+})).filter(({ fields }) => fields.length > 0);
+
 /** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
-  showExplanations: 'Aucune explication n’est encore écrite ni relue.',
   rosaryForm: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
   rosaryLanguage: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;

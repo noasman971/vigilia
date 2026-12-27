@@ -10,13 +10,11 @@ import { useReadingColumn } from '../../reading/use-reading-column';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { SourceSheet } from '../../sheets/source-sheet';
 import { TextSettingsSheet } from '../../sheets/text-settings-sheet';
-import { RADIUS, SPACE, TARGET } from '../../theme/tokens';
+import { SPACE } from '../../theme/tokens';
 import { useSectionGround } from '../../theme/use-ground';
-import { AaMark } from '../../ui/aa-mark';
 import { PageHeader, ScrollPage } from '../../ui/page';
 import { PictureFigure } from '../../ui/picture-cards';
 import { RoundButton } from '../../ui/pills';
-import { Touchable } from '../../ui/touchable';
 import type { PrayerPicture } from './prayer-gravures';
 import { listTextSources } from './prayer-list';
 
@@ -32,7 +30,7 @@ type PrayerFrameProps = {
   readonly children: ReactNode;
 };
 
-/** Page d'une prière : « Aa » et le cœur en haut, une gravure, puis la colonne de lecture de la messe. */
+/** Page d'une prière : les réglages et le cœur en haut, une gravure, puis la colonne de lecture de la messe. */
 export function PrayerFrame(props: PrayerFrameProps) {
   const { title, picture, prayers, favourite, choice, children } = props;
   const { settings } = useSettings();
@@ -44,13 +42,7 @@ export function PrayerFrame(props: PrayerFrameProps) {
   useLightCandle();
   const header = (
     <PageHeader title={title}>
-      <Touchable
-        accessibilityLabel="Aa, réglages de lecture"
-        onPress={() => setSheet('text')}
-        style={styles.textSettings}
-      >
-        <AaMark />
-      </Touchable>
+      <RoundButton icon="settings" label="Aa, réglages de lecture" onPress={() => setSheet('text')} />
       {favourite !== undefined && <HeartButton favourite={favourite} />}
     </PageHeader>
   );
@@ -84,5 +76,4 @@ function HeartButton({ favourite }: { readonly favourite: Favourite }) {
 
 const styles = StyleSheet.create({
   column: { paddingTop: SPACE[2] },
-  textSettings: { alignItems: 'center', minWidth: TARGET.normal, borderRadius: RADIUS.round },
 });

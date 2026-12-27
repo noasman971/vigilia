@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useRosaries } from '../../companion/use-texts';
 import { useLibraryState } from '../../library/library-context';
 import type { LibraryState, RosaryTexts } from '../../library/library-types';
 import { useGoBack } from '../../navigation/use-go-back';
@@ -11,6 +12,7 @@ import { AppText } from '../../ui/app-text';
 import { PageHeader } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { BelowStatusBar, Screen } from '../../ui/screen';
+import { CompanionRosaryScreen } from './companion-rosary-screen';
 import { RosaryPage } from './rosary-page';
 import type { RosaryRequest } from './rosary-request';
 import { MERCY_NAME } from './rosary-words';
@@ -24,6 +26,7 @@ type RosaryScreenProps = { readonly request: RosaryRequest };
  */
 export function RosaryScreen({ request }: RosaryScreenProps) {
   const { state, retry } = useLibraryState();
+  const rosaries = useRosaries();
   const [isLatinChosen, setLatinChosen] = useState(false);
   useLightCandle();
   if (state.status !== 'ready' && !isLatinChosen) {
@@ -34,6 +37,7 @@ export function RosaryScreen({ request }: RosaryScreenProps) {
       </RosaryMessage>
     );
   }
+  if (rosaries !== null) return <CompanionRosaryScreen request={request} rosaries={rosaries} />;
   const rosary = state.status === 'ready' ? state.library.rosary : null;
   if (request.isMercy && rosary === null) return <MissingMercy />;
   return <OpenRosary request={request} found={rosary} />;

@@ -2,7 +2,8 @@
  * Réglages de l'app : forme, valeurs de départ, lecture d'un enregistrement.
  *
  * Tout reste sur le téléphone. Un champ inconnu ou faux reprend sa valeur de départ, sans perdre les
- * autres. Valeurs de départ : maquette C ; latin seul au départ, tant qu'aucune traduction n'est publiée.
+ * autres. Valeurs de départ : maquette C ; latin et français, là où la
+ * bibliothèque a du français, et latin seul ailleurs.
  */
 import { isRecord } from './stored-json.ts';
 
@@ -18,6 +19,8 @@ export const SETTING_CHOICES = {
   prayerSize: PRAYER_SIZES,
   leading: ['tight', 'normal', 'wide'],
   language: ['latin', 'french', 'both'],
+  letter: ['garamond', 'cormorant', 'simple'],
+  massForm: ['low', 'sung'],
   hand: ['left', 'right'],
   bars: ['hide', 'stay'],
   rosaryForm: ['simple', 'full'],
@@ -41,14 +44,22 @@ export type AppSettings = {
   readonly prayerSize: (typeof PRAYER_SIZES)[number];
   readonly leading: keyof typeof LEADINGS;
   readonly language: (typeof SETTING_CHOICES.language)[number];
+  /** Lettre du texte prié. */
+  readonly letter: (typeof SETTING_CHOICES.letter)[number];
+  /** Messe basse, ou chantée : les attitudes et quelques gestes changent. */
+  readonly massForm: (typeof SETTING_CHOICES.massForm)[number];
   readonly showRubrics: boolean;
   readonly showVerseNumbers: boolean;
   /** Gravures dans la messe et dans les heures. */
   readonly showEngravings: boolean;
   /** Prières de Léon XIII, après la messe basse. */
   readonly showLowMassPrayers: boolean;
-  /** Explications courtes, facultatives. Aucune n'est encore écrite ni relue. */
+  /** Attitudes et gestes des fidèles, si la bibliothèque les a. */
+  readonly showGestures: boolean;
+  /** Notes de la messe, si la bibliothèque les a. */
   readonly showExplanations: boolean;
+  /** Consignes du servant, si la bibliothèque les a. */
+  readonly showServerCues: boolean;
   /** Éclairer la partie qu'on lit. */
   readonly lightCurrentPart: boolean;
   readonly keepAwake: boolean;
@@ -68,20 +79,21 @@ export type AppSettings = {
   readonly bishopName: NameForms;
 };
 
-/** Texte demandé en français, seul ou à côté du latin. */
-export type TranslationChoice = Exclude<AppSettings['language'], 'latin'>;
-
 /** Réglages au premier lancement. */
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   prayerSize: 20,
   leading: 'normal',
-  language: 'latin',
+  language: 'both',
+  letter: 'garamond',
+  massForm: 'low',
   showRubrics: true,
   showVerseNumbers: true,
   showEngravings: true,
   showLowMassPrayers: true,
-  showExplanations: false,
+  showGestures: true,
+  showExplanations: true,
+  showServerCues: false,
   lightCurrentPart: false,
   keepAwake: true,
   reduceMotion: false,

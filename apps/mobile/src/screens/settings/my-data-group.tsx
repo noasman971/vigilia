@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { reloadDiary } from '../../companion/use-diary';
 import { reloadPersonal } from '../../personal/use-personal';
 import { preferences } from '../../preferences/store';
 import { loadReminders } from '../../reminders/stored-reminders';
@@ -26,6 +27,7 @@ export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void })
     setHasReminders(hasKeptReminders());
     reloadPersonal();
     reloadBibleNotes();
+    reloadDiary();
     onReplaced();
   };
   return (

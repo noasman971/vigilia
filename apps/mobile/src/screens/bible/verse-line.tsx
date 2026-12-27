@@ -16,6 +16,7 @@ import { buildAnswerRuns, buildVerseRuns, SECOND_STYLE } from './verse-runs';
 /** Blanc au-dessus et au-dessous d'un verset, en part du corps. */
 const VERSE_GAP = 0.225;
 export const NOTE_ICON_SIZE = 15;
+const COMMENT_ICON_SIZE = 17;
 /** Un doigt qui fait défiler la page ne voile pas le verset sous lui, en ms. */
 const PRESS_DELAY = 120;
 /** Souligné d'un verset choisi. */
@@ -36,6 +37,8 @@ type VerseLineProps = {
   readonly hasNote: boolean;
   readonly places: VersePlaces;
   readonly onToggle: (verse: number) => void;
+  /** Ouvre le commentaire de ce verset, s'il en a un. */
+  readonly onComment?: (verse: number) => void;
 };
 
 const say = ({ spoken, text }: ReadVerse): string => spoken ?? text;
@@ -63,6 +66,7 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
     hasNote,
     places,
     onToggle,
+    onComment,
   } = props;
   const { name: theme, colors } = useAppTheme();
   const { size } = usePrayerMetrics();
@@ -100,6 +104,15 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
           />
         </View>
       ))}
+      {onComment !== undefined && (
+        <Touchable
+          accessibilityLabel={`Commentaire du verset ${verse.number}`}
+          onPress={() => onComment(verse.number)}
+          style={styles.comment}
+        >
+          <Icon name="note" size={COMMENT_ICON_SIZE} color={colors.rubric} />
+        </Touchable>
+      )}
       {hasNote && (
         <View style={styles.note}>
           <Icon name="note" size={NOTE_ICON_SIZE} color={colors.rubric} />
@@ -118,5 +131,6 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.small,
   },
   second: { paddingTop: SPACE[1] },
+  comment: { position: 'absolute', top: 0, right: -SPACE[4], alignItems: 'center' },
   note: { position: 'absolute', top: SPACE[2], right: -(NOTE_ICON_SIZE + 1) },
 });

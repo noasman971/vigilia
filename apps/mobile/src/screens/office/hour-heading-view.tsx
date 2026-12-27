@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
+import { useDevotions } from '../../companion/use-texts';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
 import { useFavourite } from '../../personal/use-personal';
 import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
@@ -90,6 +91,7 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
   const { shape } = useAppTheme();
   const titleRef = useFocusIfChosen(formatHourKey(shown));
   const { isKept, toggle } = useFavourite({ kind: 'hour', id: shown.hour });
+  const isBare = useDevotions() !== null;
   const title = nameHourInLatin(shown.hour);
   const fit = useTitleFit(title);
   const titleSize = resolvePageTitle(shape, { ...fit, columnWidth: fit.columnWidth - TARGET.normal });
@@ -105,12 +107,14 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
       >
         {title}
       </AppText>
-      <RoundButton
-        icon="heart"
-        label={isKept ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-        isActive={isKept}
-        onPress={toggle}
-      />
+      {!isBare && (
+        <RoundButton
+          icon="heart"
+          label={isKept ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+          isActive={isKept}
+          onPress={toggle}
+        />
+      )}
     </View>
   );
 }

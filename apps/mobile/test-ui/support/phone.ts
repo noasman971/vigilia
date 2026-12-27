@@ -1,4 +1,5 @@
 // Le téléphone d'un test : fichiers et pannes simulés, mais la vraie base publique dès qu'elle s'ouvre.
+import { chooseDay } from '../../src/liturgy/chosen-day';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -91,6 +92,8 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
 /** Prend un téléphone où la base est déjà installée : l'app s'ouvre tout de suite. */
 export function takeReadyPhone(): FakePhone {
   const { currentName } = new FakePhone({ embedded: DELIVERED });
+  // Le jour choisi à l'accueil vit en mémoire : chaque test repart d'aujourd'hui.
+  chooseDay('', '');
   return takePhone({ files: { [currentName]: DELIVERED } });
 }
 

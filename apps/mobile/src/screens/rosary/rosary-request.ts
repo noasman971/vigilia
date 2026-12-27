@@ -8,11 +8,19 @@ export type RosaryRequest = {
   readonly decade: Decade | null;
   /** Vrai : le chapelet de la Miséricorde. */
   readonly isMercy: boolean;
+  /** Autre chapelet de la bibliothèque : `douleurs`, `michel`… */
+  readonly rosaryId?: string;
 };
 
 /** Lit les paramètres ; une valeur inconnue ne demande rien. */
-export const readRosaryRequest = (series: Param, mystery: Param, form: Param): RosaryRequest => ({
+export const readRosaryRequest = (
+  series: Param,
+  mystery: Param,
+  form: Param,
+  rosary?: Param,
+): RosaryRequest => ({
   series: MYSTERY_SERIES.find((known) => known === series) ?? null,
   decade: DECADES.find((known) => String(known) === mystery) ?? null,
   isMercy: form === 'mercy',
+  ...(typeof rosary === 'string' && { rosaryId: rosary }),
 });

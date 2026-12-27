@@ -16,6 +16,10 @@ export type FavouriteRow = {
 
 type RowWords = Omit<FavouriteRow, 'key'>;
 
+/** Nom d'une prière de la bibliothèque, ou `null` si elle n'y est pas. */
+export type NameCompanion = (id: string) => string | null;
+const NO_COMPANION: NameCompanion = () => null;
+
 function describePrayer(id: string): RowWords | null {
   const prayer = findPrayer(id);
   return (
@@ -47,8 +51,28 @@ function describeRosary(id: string): RowWords {
   };
 }
 
-function describe({ kind, id }: Favourite): RowWords | null {
+/** Nom d'une prière du matin ou du soir gardée en favori. */
+export const nameMoment = (id: string): string | null =>
+  ({ 'moment/matin': 'Prière du matin', 'moment/soir': 'Prière du soir' })[id] ?? null;
+
+/** Un favori de la bibliothèque : une prière, `moment/matin` ou `chapelet/douleurs`. */
+function describeCompanion(id: string, title: string): RowWords {
+  const [kind, key] = id.split('/');
+  if (kind === 'chapelet' && key !== undefined) {
+    return { title, text: 'Chapelet', href: { pathname: '/chapelet', params: { chapelet: key } } };
+  }
+  if (kind === 'moment' && key !== undefined) {
+    return { title, text: 'Prière', href: { pathname: '/moment/[id]', params: { id: key } } };
+  }
+  return { title, text: 'Prière', href: { pathname: '/oraison/[id]', params: { id } } };
+}
+
+function describe({ kind, id }: Favourite, nameCompanion: NameCompanion): RowWords | null {
   switch (kind) {
+    case 'companion': {
+      const title = nameCompanion(id);
+      return title === null ? null : describeCompanion(id, title);
+    }
     case 'prayer':
       return describePrayer(id);
     case 'hour':
@@ -61,8 +85,11 @@ function describe({ kind, id }: Favourite): RowWords | null {
 }
 
 /** Lignes des favoris, le plus récent en tête. Une prière que cette version n'a pas se saute. */
-export const listFavouriteRows = (favourites: readonly Favourite[]): readonly FavouriteRow[] =>
+export const listFavouriteRows = (
+  favourites: readonly Favourite[],
+  nameCompanion: NameCompanion = NO_COMPANION,
+): readonly FavouriteRow[] =>
   [...favourites].reverse().flatMap((favourite) => {
-    const words = describe(favourite);
+    const words = describe(favourite, nameCompanion);
     return words === null ? [] : [{ key: `${favourite.kind} ${favourite.id}`, ...words }];
   });

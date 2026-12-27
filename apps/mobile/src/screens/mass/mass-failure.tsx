@@ -19,7 +19,7 @@ export function MassFailure({ mass }: { readonly mass: FailedMass }) {
   const ignore = () => undefined;
   const actions = {
     chooseMass: (massNumber: number) => router.setParams({ messe: String(massNumber) }),
-    ...{ openSource: ignore, toggleFold: ignore, showLatinOnly: ignore },
+    ...{ openSource: ignore, toggleFold: ignore },
   };
   return (
     <MassActionsProvider value={actions}>

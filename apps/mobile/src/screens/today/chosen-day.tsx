@@ -1,5 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { nameDay } from '../../companion/texts';
+import { useDayWords } from '../../companion/use-texts';
 import { findFeastGravure } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
 import { nameCelebrationOf, type CelebrationName } from '../../liturgy/celebration-name';
@@ -32,6 +34,7 @@ type ChosenDayProps = {
 export function ChosenDay({ date, day }: ChosenDayProps) {
   const { shape } = useAppTheme();
   const router = useRouter();
+  const frenchTitle = nameDay(useDayWords(), date);
   const ground = useDayGround(day?.color?.color ?? null);
   const gravure = day === null ? null : findFeastGravure(day.title);
   return (
@@ -47,9 +50,13 @@ export function ChosenDay({ date, day }: ChosenDayProps) {
         )}
         <View style={styles.words}>
           <AppText type="small" family={FONT.text} tone="inkSoft">
-            {formatLongDate(date)}
+            {frenchTitle === null ? formatLongDate(date) : formatLongDate(date).replace(/ \d{4}$/, '')}
           </AppText>
-          {day === null ? <AppText type="ui">{FAILED_DAY_TEXT}</AppText> : <DayFacts day={day} />}
+          {day === null ? (
+            <AppText type="ui">{FAILED_DAY_TEXT}</AppText>
+          ) : (
+            <DayFacts day={day} frenchTitle={frenchTitle} />
+          )}
         </View>
       </View>
       <PillButton
@@ -61,13 +68,18 @@ export function ChosenDay({ date, day }: ChosenDayProps) {
   );
 }
 
-function DayFacts({ day }: { readonly day: DayView }) {
+function DayFacts({ day, frenchTitle }: { readonly day: DayView; readonly frenchTitle: string | null }) {
   const massCount = describeMassCount(day);
   return (
     <>
       <AppText type="ui" family={FONT.touchStrong} heading language={day.title === '' ? 'fr' : 'la'}>
         {day.title === '' ? MISSING_TITLE_TEXT : day.title}
       </AppText>
+      {frenchTitle !== null && (
+        <AppText type="small" family={FONT.text} tone="inkSoft">
+          {frenchTitle}
+        </AppText>
+      )}
       <DayLines day={day} />
       {massCount !== null && (
         <AppText type="small" family={FONT.text} tone="inkSoft">
@@ -88,6 +100,6 @@ function DayFacts({ day }: { readonly day: DayView }) {
 const styles = StyleSheet.create({
   day: { flexDirection: 'row', alignItems: 'center', gap: SPACE[4] },
   picture: { width: 96, height: 112, borderRadius: RADIUS.medium },
-  words: { flex: 1, gap: SPACE[1] },
+  words: { flex: 1, gap: 2 },
   mass: { marginTop: SPACE[4] },
 });

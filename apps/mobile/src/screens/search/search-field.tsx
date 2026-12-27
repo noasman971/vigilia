@@ -13,12 +13,23 @@ const MAX_LENGTH = 120;
 type SearchFieldProps = {
   readonly ref?: Ref<TextInputInstance>;
   readonly value: string;
+  /** Dit par le lecteur d'écran. */
+  readonly label?: string;
+  readonly placeholder?: string;
   readonly onChange: (typed: string) => void;
   readonly onClear: () => void;
 };
 
 /** Champ de recherche, en pastille. Ni correction ni remplissage : on y écrit du latin. */
-export function SearchField({ ref, value, onChange, onClear }: SearchFieldProps) {
+export function SearchField(props: SearchFieldProps) {
+  const {
+    ref,
+    value,
+    label = 'Chercher dans les textes de la messe',
+    placeholder = 'Un mot, une fête, une prière',
+    onChange,
+    onClear,
+  } = props;
   const { colors, name, shape } = useAppTheme();
   const [isFocused, setFocused] = useState(false);
   const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
@@ -29,10 +40,10 @@ export function SearchField({ ref, value, onChange, onClear }: SearchFieldProps)
       <TextInput
         ref={ref}
         autoFocus
-        accessibilityLabel="Chercher dans les textes de la messe"
+        accessibilityLabel={label}
         value={value}
         onChangeText={onChange}
-        placeholder="Un mot, une fête, une prière"
+        placeholder={placeholder}
         placeholderTextColor={colors.inkSoft}
         allowFontScaling={false}
         autoCapitalize="none"

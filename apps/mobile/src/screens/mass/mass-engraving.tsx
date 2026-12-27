@@ -3,7 +3,6 @@ import { Engraving } from '../../gravures/engraving';
 import type { GravureName } from '../../gravures/gravure-names';
 import type { FramePoint } from '../../gravures/place-in-frame';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
-import { RADIUS, SPACE } from '../../theme/tokens';
 import { useDayGround } from '../../theme/use-ground';
 import type { EngravingBlock } from './mass-engravings';
 
@@ -16,9 +15,10 @@ const FRAMES: Partial<
   Readonly<Record<GravureName, { readonly ratio?: number; readonly focus?: FramePoint }>>
 > = {
   calice: { focus: [50, 30] },
-  'f-michel': { ratio: 1.95 },
-  'f-dieu': { ratio: 1.53 },
-  'f-toussaint': { ratio: 1.53 },
+  'f-michel': { ratio: 1.3 },
+  'f-dieu': { ratio: 1.3 },
+  'f-toussaint': { ratio: 1.3 },
+  nuit: { focus: [50, 60] },
 };
 
 /** Gravure posée dans le texte de la messe, à l'encre du jour. */
@@ -32,5 +32,5 @@ export function MassEngraving({ block }: { readonly block: EngravingBlock }) {
 }
 
 const styles = StyleSheet.create({
-  frame: { marginBottom: SPACE[4], borderRadius: RADIUS.medium },
+  frame: { borderRadius: 14 },
 });

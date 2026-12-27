@@ -7,7 +7,7 @@ import { deliverLibrary } from './support/library';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 deliverLibrary({
-  ...{ bibles: [], books: [], readChapter: () => [], rosary: SAMPLE_ROSARY },
+  ...{ bibles: [], books: [], readChapter: () => [], readDocument: () => null, rosary: SAMPLE_ROSARY },
   ...{ rows: { all: () => [] }, close: () => undefined },
 });
 

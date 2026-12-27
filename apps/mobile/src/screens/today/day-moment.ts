@@ -27,9 +27,25 @@ type HourLink = {
   readonly address: ReturnType<typeof writeHourAddress>;
 };
 
-/** Premier bouton de l'accueil : la prière du matin, l'heure du moment à midi, Complies le soir. */
-export function selectFirstPrayer(phoneHour: number, date: string, now: HourLink) {
+/**
+ * Premier bouton de l'accueil : la prière du matin, l'heure du moment à midi, Complies le soir.
+ * @param hasFrench Vrai : la bibliothèque a les prières en français, angélus compris.
+ */
+export function selectFirstPrayer(phoneHour: number, date: string, now: HourLink, hasFrench = false) {
   const moment = findDayMoment(phoneHour);
+  if (hasFrench) {
+    if (moment === 'midi')
+      return {
+        label: 'L’angélus',
+        address: { pathname: '/oraison/[id]', params: { id: 'angelus' } },
+      } as const;
+    return moment === 'matin'
+      ? ({
+          label: 'Prière du matin',
+          address: { pathname: '/moment/[id]', params: { id: 'matin' } },
+        } as const)
+      : ({ label: 'Prière du soir', address: { pathname: '/moment/[id]', params: { id: 'soir' } } } as const);
+  }
   if (moment === 'matin') return { label: 'Prière du matin', address: '/priere/matin' } as const;
   if (moment === 'midi') return { label: now.name, address: now.address } as const;
   const hour = selectNightHour(phoneHour);
