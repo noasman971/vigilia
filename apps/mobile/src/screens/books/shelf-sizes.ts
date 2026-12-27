@@ -1,7 +1,7 @@
 /** Mesures de l'étagère des livres : combien par rangée, et le corps de leurs titres. Pur. */
 import type { ScreenShape } from '../../layout/screen-shape.ts';
 import { SPACE, STROKE } from '../../theme/tokens.ts';
-import { TYPE } from '../../theme/typography.ts';
+import { MIN_FONT_SCALE, TYPE } from '../../theme/typography.ts';
 import { resolveTitleSize, type TitleStyle } from '../../ui/title-size.ts';
 
 /** Marge de la page, et blanc entre deux livres. */
@@ -19,6 +19,8 @@ export const BINDING = {
 
 /** Livres par rangée : trois, comme la maquette, ou deux. */
 const COLUMN_COUNTS = [3, 2] as const;
+/** Plus petit corps d'un titre, en dp, pour garder trois livres sur un petit téléphone. */
+const LEAST_TITLE_SIZE = 10.5;
 
 /** Étagère à dessiner. */
 export type Shelf = {
@@ -30,8 +32,9 @@ export type Shelf = {
 };
 
 /**
- * Trois livres par rangée ; deux si un mot d'un titre n'y tient pas à la taille voulue. À deux, le titre rapetisse au
- * besoin : aucun mot n'est coupé.
+ * Trois livres par rangée ; deux si un mot d'un titre n'y tient pas à la taille voulue. Aux lettres normales, un petit
+ * téléphone (iPhone SE, mini) garde les trois livres de la maquette, avec des titres à peine plus petits. À deux, le titre
+ * rapetisse au besoin : aucun mot n'est coupé.
  * @param density Pixels par dp.
  */
 export function describeShelf(
@@ -46,8 +49,8 @@ export function describeShelf(
     const fit = { title: titles.join(' '), columnWidth: bookWidth - 2 * BINDING.side, density };
     return { columns, bookWidth, title: resolveTitleSize('part', shape, fit, TYPE.tab) };
   };
-  const wanted = TYPE.tab.size * shape.fontScale;
+  const least = shape.fontScale === MIN_FONT_SCALE ? LEAST_TITLE_SIZE : TYPE.tab.size * shape.fontScale;
   const [three, two] = COLUMN_COUNTS;
   const shelf = describe(three);
-  return shelf.title.fontSize >= wanted ? shelf : describe(two);
+  return shelf.title.fontSize >= least ? shelf : describe(two);
 }

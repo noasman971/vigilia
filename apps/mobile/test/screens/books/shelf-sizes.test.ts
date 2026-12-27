@@ -25,6 +25,20 @@ describe('describeShelf', () => {
     }
   });
 
+  test('lettres normales sur un petit téléphone : trois livres encore, et des titres à peine plus petits', () => {
+    for (const [width, least] of [
+      [375, 11.4],
+      [360, 10.5],
+    ] as const) {
+      const { columns, title } = describeAt(width, 1);
+      expect(columns, `${width} dp`).toBe(3);
+      expect(title.fontSize, `${width} dp`).toBeGreaterThanOrEqual(least);
+      expect(title.fontSize).toBeLessThan(TYPE.tab.size);
+    }
+    // Plus étroit, le titre serait trop petit pour se lire.
+    expect(describeAt(320, 1)).toMatchObject({ columns: 2, title: { fontSize: TYPE.tab.size } });
+  });
+
   test('grandes lettres sur un téléphone : deux livres par rangée', () => {
     for (const fontScale of [1.35, 1.6, 2]) expect(describeAt(393, fontScale).columns).toBe(2);
   });

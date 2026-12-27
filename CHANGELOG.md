@@ -91,7 +91,7 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   les tests seulement, pas encore sur un téléphone.
 - **Livres** : les reliures de l'étagère gardent leur proportion. Elles étaient écrasées à 48 points de haut, et leur sous-titre
   tombait dessous. Deux livres par rangée, et non trois, quand un mot d'un titre n'y tient pas (« Commentaire », grandes
-  lettres ou écran étroit).
+  lettres). À la taille normale, un petit téléphone garde trois livres : ses titres sont à peine plus petits.
 - **Carte des églises** : elle ne relit plus la place du geste à chaque rendu, ce qui pouvait la faire sauter sous le doigt. Le
   lint refuse maintenant un `useMemo` qui ne rend rien.
 - **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
