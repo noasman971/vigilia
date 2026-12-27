@@ -87,6 +87,8 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   fait pas défiler, ne la perd plus.
 - **Un lien touché pendant que l'app démarre** ouvre son écran. L'app s'ouvrait sur Aujourd'hui, et le lien se perdait. Dans la
   toute première seconde, il se perd encore : React Native le jette avant que l'app n'existe.
+- **Carte des églises** : elle ne relit plus la place du geste à chaque rendu, ce qui pouvait la faire sauter sous le doigt. Le
+  lint refuse maintenant un `useMemo` qui ne rend rien.
 - **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
   avancer. » était coupé. Texte masqué, le compte tient sur une ligne.
 - **Textes courts coupés en deux** (« Répons / bref », « Lectio / brevis », « Veni / Creator ») : ils tiennent sur leur ligne. Un

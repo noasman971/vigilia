@@ -197,12 +197,10 @@ type MovingDrawingProps = ChurchMapProps & {
 /** Le dessin suit le doigt sans se refaire ; le cadre suivant repart de zéro. */
 function MovingDrawing({ dx, dy, zoom, clusters, ...props }: MovingDrawingProps) {
   const { width, camera, visits, silent, place, chosenId, library } = props;
-  const [startX, startY, startZoom] = [useSharedValue(0), useSharedValue(0), useSharedValue(1)];
-  useMemo(() => {
-    startX.set(dx.get());
-    startY.set(dy.get());
-    startZoom.set(zoom.get());
-  }, [dx, dy, zoom, startX, startY, startZoom]);
+  // Lus une seule fois, quand cette vue apparaît : un nouveau rendu ne déplace pas la carte sous le doigt.
+  const startX = useSharedValue(() => dx.get());
+  const startY = useSharedValue(() => dy.get());
+  const startZoom = useSharedValue(() => zoom.get());
   const motion = useAnimatedStyle(() => ({
     transform: [
       { translateX: dx.get() - startX.get() },
