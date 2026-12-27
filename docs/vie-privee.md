@@ -18,13 +18,15 @@ sauvegarde iCloud (tableau).
 | Place dans l'office | Une seule, la dernière : date, heure de l'office, ligne, heure du téléphone. Celle d'aujourd'hui ou de la veille, pendant trois heures : des Complies commencées avant minuit se reprennent. Ni compte des heures dites, ni heure finie : lue jusqu'au bout, une heure oublie sa place. S'oublie aussi comme la position de lecture |
 | Moi | Prénom, image choisie, favoris, intentions écrites (200 au plus), et les jours où une prière a été ouverte (les 400 derniers), pour « Votre cierge ». Ni quelle prière, ni l'heure, ni combien. Rien n'est écrit tant que la personne n'ouvre pas une prière et ne change rien |
 | Bible | Version choisie, dernier chapitre ouvert, surlignages, signets et notes écrites, avec leur jour et leur heure (3 000 au plus). Une marque s'ôte à la main. Celles posées quand l'app n'avait que le psautier latin sont reprises, puis leur ancien enregistrement est ôté |
-| Examen et cahier | Points cochés à l'examen, date de la dernière confession, cahier (500 notes au plus), avancée de la lectio divina, commentateur choisi, lieu d'où l'on cherche une église. Rien n'est écrit tant que la personne ne coche ni n'écrit rien. **Pas chiffré** : dans la base des préférences, en attendant le carnet de l'ADR 0013. Hors de la sauvegarde |
+| Examen et cahier | Points cochés à l'examen, date de la dernière confession, cahier (500 notes au plus), avancée de la lectio divina, commentateur choisi, rythme et heure du rappel de confession, lieu d'où l'on cherche une église : une ville, ou la position du téléphone à une centaine de mètres si la personne touche « Autour de moi ». Rien n'est écrit tant que la personne ne coche ni n'écrit rien. **Pas chiffré** : dans la base des préférences, en attendant le carnet de l'ADR 0013. Hors de la sauvegarde |
 | Effacement | « Effacer mes données » vide la base des préférences, et ôte la copie d'une sauvegarde restée dans l'app ; la confirmation nomme tout ce qui part. SQLite y écrase ce qu'il efface (`PRAGMA secure_delete`, `apps/mobile/src/preferences/store.ts`) : sans ce réglage, le texte effacé resterait lisible dans le fichier. Essayé avec le SQLite de Node, **pas vérifié sur un téléphone** |
 | Recherche | Ce que la personne cherche n'est ni gardé ni noté |
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
+| Position | Demandée seulement par « Autour de moi » (ADR 0015), jamais au lancement ni en arrière-plan. Elle ne quitte pas le téléphone : les églises et la carte sont dans la bibliothèque. Android et iOS peuvent la calculer par leurs propres services |
+| Presse-papiers | L'app y écrit le verset que la personne copie, et ne le lit jamais |
 | Services externes | Aucun : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
-| Permissions Android | `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
+| Permissions Android | `ACCESS_COARSE_LOCATION` et `ACCESS_FINE_LOCATION` pour « Autour de moi », `POST_NOTIFICATIONS` pour le rappel de confession : la question ne vient qu'à ce moment-là. `RECEIVE_BOOT_COMPLETED` repose les rappels après un redémarrage. `app.json` bloque celles de Firebase et des pastilles (ADR 0012, section 8). `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms, places de lecture, intentions, jours de prière et notes de la Bible partiraient donc dans iCloud. **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | **À faire** : `npx expo prebuild -p android --no-install` sur une copie, puis lire `AndroidManifest.xml` |
@@ -35,7 +37,8 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 ## Phase 6 : décidé, codé en partie
 
 Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), la
-sauvegarde (lot D10). Pas codé : les rappels (lot D9). Aucun écran n'en propose ; ceux d'une sauvegarde restaurée seraient
+sauvegarde (lot D10), et le rappel de confession, avec la bibliothèque privée seulement (ADR 0015). Pas codé : les rappels des
+prières et des neuvaines (lot D9). Aucun écran n'en propose ; ceux d'une sauvegarde restaurée seraient
 gardés sans sonner, et l'app le dit. La place du chapelet s'efface à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe à « Non », ou
 après trois heures : à l'ouverture de l'app, ou en rouvrant le chapelet. La place dans la messe s'efface maintenant aux
 mêmes moments (lot D5). Le journal technique ne dit jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une
@@ -52,6 +55,9 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
 la vide, avec la copie temporaire d'une sauvegarde. Désinstaller l'app l'ôte aussi. Au lot D9, « Effacer mes données » ôtera
 aussi les rappels confiés au téléphone.
+
+**Rappel de confession.** Il écrit « Le moment de se confesser », et l'église la plus proche. La personne l'allume elle-même, et voit
+avant ce qu'il dira. Sur Android, un écran verrouillé peut le cacher (réglage du téléphone). « Effacer mes données » l'ôte aussi.
 
 **Écran verrouillé.** Un rappel se voit sans déverrouiller, et peut paraître sur une montre ou un ordinateur relié au
 téléphone. Donc : libellé discret au départ, sans nom de prière ; nom affiché seulement si la personne le choisit ; jamais le
@@ -110,7 +116,6 @@ des préférences, sans sonner. Chaque ligne sera vérifiée sur un vrai télép
 | Notes sur la messe et l'office | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
 | Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
 | Carnet de confession | Base chiffrée séparée (SQLCipher), clé dans `expo-secure-store` | Verrou biométrique facultatif, contenu masqué dans l'aperçu des apps, exclu des sauvegardes cloud | Effacement total en un geste | 8 |
-| Localisation (carte des messes) | Jamais stockée ni envoyée par l'app à un service | Demandée au moment utile, facultative | — | 10 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 
 **À vérifier** dans leur phase : exclusion réelle des sauvegardes cloud sur Android et iOS, masquage dans

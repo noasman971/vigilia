@@ -26,6 +26,7 @@ import { ChurchMap, describeMapSize, isCrowded } from './church-map';
 import { countInView, listVisits, selectInView, type Visit } from './map-visits';
 import { PlaceField } from './place-field';
 import { useChurchDirectory, useChurchPlace, useMinute } from './use-churches';
+import { locateMe } from './locate-me';
 
 const PAGE = 20;
 const FEW_INDICATIONS = 6;
@@ -60,7 +61,7 @@ function Churches({ library, directory, place }: ChurchesProps) {
   const scrollRef = useRef<ScrollViewInstance>(null);
   return (
     <ScrollPage bottom="alone" scrollRef={scrollRef} header={<PageHeader title="Où se confesser" />}>
-      <PlaceField placeName={place.name} value={typed} onChange={setTyped} />
+      <PlaceField placeName={place.name} value={typed} onChange={setTyped} onLocate={() => void locateMe()} />
       {answers === null ? <MapAndList {...{ library, directory, place }} /> : <Answers {...answers} />}
     </ScrollPage>
   );

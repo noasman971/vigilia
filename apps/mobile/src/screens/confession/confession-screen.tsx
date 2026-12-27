@@ -10,6 +10,7 @@ import { Row, RowGroup } from '../../ui/rows';
 import { NextConfessionCard } from '../churches/next-confession-card';
 import { countWords } from './fault-words';
 import { LastConfession } from './last-confession';
+import { useReminderWords } from './use-reminder-words';
 
 /** Confession : l'examen, le déroulement, le cahier, et depuis quand. */
 export function ConfessionScreen() {
@@ -18,6 +19,7 @@ export function ConfessionScreen() {
   const diary = useDiary();
   const count = countFaults(diary);
   const { notebook } = diary;
+  const reminderWords = useReminderWords();
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Confession" gravure="confession" focus={[50, 42]} ground={ground} />
@@ -39,6 +41,7 @@ export function ConfessionScreen() {
           text="Ce que l’on dit, et l’acte de contrition"
           onPress={() => router.navigate('/examen/guide')}
         />
+        <Row title="Rappel" text={reminderWords} onPress={() => router.navigate('/rappel')} />
         <Row
           title="Mon cahier"
           text={

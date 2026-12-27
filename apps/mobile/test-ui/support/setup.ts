@@ -21,6 +21,15 @@ jest.mock('../../src/preferences/store', () => {
 jest.mock('../../src/backup/backup-port', () => ({
   backupPort: jest.requireActual('./phone').backupPort,
 }));
+jest.mock('../../src/reminders/notification-port', () => ({
+  notificationPort: jest.requireActual('./companion-ports').notificationPort,
+}));
+jest.mock('../../src/device/position-port', () => ({
+  findPosition: () => jest.requireActual('./companion-ports').phoneAnswers.position(),
+}));
+jest.mock('../../src/device/clipboard-port', () => ({
+  copyText: (text: string) => jest.requireActual('./companion-ports').copyText(text),
+}));
 jest.mock('../../src/search/expo-search-folder', () => ({
   createExpoSearchFolder: () => jest.requireActual('../../test/search/fake-folder').createFakeFolder(),
 }));

@@ -112,12 +112,16 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
  * Tout ce que `clearAll` vide, avec la copie d'une sauvegarde : une donnée de plus dans les préférences se nomme ici et
  * dans `describeErased`.
  */
-export const describeErasure = (hasReminders: boolean): string =>
+/** Confession et lectio divina : nommées s'il y a de quoi les écrire dans cette app. */
+const DIARY_WORDS =
+  'votre examen, la date de votre dernière confession, votre rappel, votre cahier, votre lectio divina, ';
+
+export const describeErasure = (hasReminders: boolean, hasDiary = false): string =>
   'Les réglages reviennent à ceux du départ. Votre prénom, votre image, vos favoris, vos intentions, vos jours de ' +
   'prière, vos versets et leurs notes, les noms saisis au canon, ' +
-  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
+  `${hasReminders ? 'vos rappels, ' : ''}${hasDiary ? DIARY_WORDS : ''}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
   'chapelet sont oubliés. Les textes restent. Une sauvegarde gardée hors de l’app n’est pas effacée.';
 
-export const describeErased = (hasReminders: boolean): string =>
+export const describeErased = (hasReminders: boolean, hasDiary = false): string =>
   'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
-  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.`;
+  `${hasReminders ? 'vos rappels, ' : ''}${hasDiary ? DIARY_WORDS : ''}vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.`;

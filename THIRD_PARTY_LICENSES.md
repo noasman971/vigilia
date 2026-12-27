@@ -177,6 +177,7 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/text-markup` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `expo` | `~58.1.5` | 58.1.5 | MIT |
 | `expo-asset` | `~58.0.21` | 58.0.21 | MIT |
+| `expo-clipboard` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
@@ -184,6 +185,8 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `expo-haptics` | `~58.0.8` | 58.0.8 | MIT |
 | `expo-keep-awake` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-linking` | `~58.0.18` | 58.0.18 | MIT |
+| `expo-location` | `~58.0.24` | 58.0.24 | MIT |
+| `expo-notifications` | `~58.1.12` | 58.1.12 | MIT |
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
 | `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |

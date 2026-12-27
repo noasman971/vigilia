@@ -65,6 +65,13 @@ describe('phrases de « Mes données »', () => {
     }
   });
 
+  test('avec l’examen et le cahier, l’effacement les nomme ; sans eux, il n’en dit rien', () => {
+    for (const describeWith of [describeErasure, describeErased]) {
+      expect(describeWith(false, true)).toMatch(/votre examen, .*votre rappel, votre cahier/);
+      expect(describeWith(false)).not.toMatch(/examen|cahier/);
+    }
+  });
+
   test('le jour du fichier s’écrit en toutes lettres', () => {
     expect(describeBackupDay('2027-01-01')).toBe('Sauvegarde du vendredi 1er janvier 2027.');
   });

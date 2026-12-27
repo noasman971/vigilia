@@ -19,15 +19,16 @@ type VerseActionsProps = {
   readonly color: HighlightColor | null;
   readonly onPaint: (color: HighlightColor) => void;
   readonly onNote: () => void;
+  readonly onCopy: () => void;
   readonly onShare: () => void;
   /** Sans lui, pas de commentaire dans cette app. */
   readonly onComment?: () => void;
   readonly onClose: () => void;
 };
 
-/** Panneau des versets choisis, posé sur la barre d'onglets et de la même couleur : surligner, noter, partager. */
+/** Panneau des versets choisis, posé sur la barre d'onglets et de la même couleur : surligner, noter, copier, partager. */
 export function VerseActions(props: VerseActionsProps) {
-  const { reference, color, onPaint, onNote, onShare, onComment, onClose } = props;
+  const { reference, color, onPaint, onNote, onCopy, onShare, onComment, onClose } = props;
   const { colors } = useAppTheme();
   const { tabSpace } = useBottomSpace();
   return (
@@ -49,6 +50,7 @@ export function VerseActions(props: VerseActionsProps) {
       </View>
       <View style={styles.actions}>
         <Action icon="pen" label="Note" onPress={onNote} />
+        <Action icon="copy" label="Copier" onPress={onCopy} />
         <Action icon="share" label="Partager" onPress={onShare} />
         {onComment !== undefined && <Action icon="note" label="Commentaire" onPress={onComment} />}
       </View>

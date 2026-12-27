@@ -1,7 +1,8 @@
 // Les écrans de la maquette, avec une bibliothèque qui a ses textes. Tous sont inventés : le dépôt est public.
-import { userEvent } from '@testing-library/react-native';
+import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { createFantasyLibrary } from '../test/screens/bible/fantasy-bibles';
+import { listPosted, phoneAnswers, touchReminder } from './support/companion-ports';
 import { COMPANION_DOCUMENTS } from './support/companion-documents';
 import { deliverLibrary } from './support/library';
 import { openApp, takeReadyPhone } from './support/phone';
@@ -36,6 +37,7 @@ it.each([
   ['/examen', 'Partie inventée'],
   ['/examen/guide', 'Se confesser pas à pas'],
   ['/cahier', 'Mon cahier'],
+  ['/rappel', 'Arrêté'],
   ['/reglages', 'Gestes et attitudes'],
   ['/messe', 'Introït'],
   ['/office', 'Office'],
@@ -78,4 +80,53 @@ it('la date de la dernière confession se choisit et se dit', async () => {
   await press('Ma dernière confession : choisir une date');
   await press('Mardi 22 décembre 2026');
   expect(screen.getByText('Ma dernière confession, hier')).toBeOnTheScreen();
+});
+
+describe('rappel de confession', () => {
+  const settle = () => act(async () => void (await jest.advanceTimersByTimeAsync(100)));
+  beforeEach(() => void (phoneAnswers.isAllowed = true));
+
+  it('s’allume, change de rythme et d’heure, puis s’éteint : le téléphone suit', async () => {
+    await openApp('/rappel');
+    expect(screen.getByText(/^Un rappel discret/)).toBeOnTheScreen();
+    await userEvent.setup().press(screen.getByRole('radio', { name: 'Rappel de confession : Activé' }));
+    await settle();
+    expect(listPosted()[0]).toMatchObject({ title: 'Le moment de se confesser', time: { hour: 10 } });
+    await userEvent.setup().press(screen.getByRole('radio', { name: 'Rythme : Premier vendredi' }));
+    await settle();
+    expect(listPosted().map(({ date }) => date)).toEqual(
+      expect.arrayContaining(['2027-01-01', '2027-02-05', '2027-03-05']),
+    );
+    expect(screen.queryByText('Quel jour')).toBeNull();
+    await press(/^À quelle heure/);
+    await press('Une heure plus tard');
+    await settle();
+    expect(listPosted().every(({ time }) => time.hour === 11)).toBe(true);
+    await userEvent.setup().press(screen.getByRole('radio', { name: 'Rappel de confession : Arrêté' }));
+    await settle();
+    expect(listPosted()).toEqual([]);
+  });
+
+  it('sans autorisation, le dit et mène aux réglages du téléphone', async () => {
+    phoneAnswers.isAllowed = false;
+    await openApp('/rappel');
+    await userEvent.setup().press(screen.getByRole('radio', { name: 'Rappel de confession : Activé' }));
+    await settle();
+    expect(screen.getByText('Votre téléphone n’autorise pas les rappels de l’app.')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Ouvrir les réglages du téléphone' })).toBeOnTheScreen();
+    expect(listPosted()).toEqual([]);
+  });
+
+  it('touché, il ouvre « Confession »', async () => {
+    await openApp('/');
+    await act(async () => touchReminder('confession:2027-01-02'));
+    expect(screen).toHavePathname('/confession');
+  });
+
+  it('touché app fermée, il l’ouvre sur « Confession », l’accueil derrière', async () => {
+    touchReminder('confession:2027-01-02');
+    await openApp('/');
+    await settle();
+    expect(screen).toHavePathname('/confession');
+  });
 });

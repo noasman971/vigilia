@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { backupPort } from '../../backup/backup-port';
+import { useExamination } from '../../companion/use-texts';
 import { useSettings } from '../../preferences/settings-context';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -20,6 +21,7 @@ type EraseDataProps = {
 export function EraseData({ hasReminders, onErased }: EraseDataProps) {
   const { clearAll } = useSettings();
   const { sentence, forget, hold, showHeld } = useOutcome();
+  const hasDiary = useExamination() !== null;
   const [isAsking, setAsking] = useState(false);
   const ask = () => {
     forget();
@@ -37,7 +39,7 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
     onErased();
     try {
       backupPort.removeCopies();
-      hold(describeErased(hasReminders));
+      hold(describeErased(hasReminders, hasDiary));
     } catch (error) {
       console.warn('Copie de sauvegarde non ôtée.', error);
       hold(DATA_TEXTS.copyLeft);
@@ -55,7 +57,7 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
         onClosed={showHeld}
       >
         <View style={styles.line}>
-          <AppText type="ui">{describeErasure(hasReminders)}</AppText>
+          <AppText type="ui">{describeErasure(hasReminders, hasDiary)}</AppText>
           <PillButton label={DATA_TEXTS.eraseAnswer} isMain onPress={erase} style={styles.button} />
         </View>
       </BottomSheet>

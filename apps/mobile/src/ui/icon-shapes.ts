@@ -81,6 +81,11 @@ export const ICON_SHAPES = {
     },
   ],
   banner: [{ d: 'M6 4v16M6 5h11l-2 3.500 2 3.500H6' }],
+  target: [
+    { center: [12, 12], radius: 6.5 },
+    { center: [12, 12], radius: 1.6, fill: 'always' },
+    { d: 'M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22' },
+  ],
   minus: [{ d: 'M5 12h14' }],
   plus: [{ d: 'M5 12h14M12 5v14' }],
 } as const satisfies Readonly<Record<string, readonly IconShape[]>>;

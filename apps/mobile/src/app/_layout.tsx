@@ -13,11 +13,13 @@ import { describeNavigationTheme } from '../navigation/navigation-theme';
 import { SettingsProvider, useSettings } from '../preferences/settings-context';
 import { preferences } from '../preferences/store';
 import { BarsProvider } from '../reading/bars-context';
+import { ReminderKeeper } from '../screens/confession/reminder-keeper';
 import { InstallationScreen } from '../screens/installation/installation-screen';
 import { SearchProvider } from '../search/search-context';
 import { AppThemeProvider, useAppTheme } from '../theme/app-theme';
 import { describeWindowTheme, prepareStartup } from '../theme/startup';
 import { applyWindowTheme, revealApp, startupDevice } from '../theme/window-theme';
+import { BriefNotice } from '../ui/brief-notice';
 import { FONT_FILES } from '../ui/font-files';
 
 // Au chargement du module, avant tout rendu : la fenêtre a déjà le fond du thème choisi.
@@ -69,6 +71,8 @@ function AppFrame() {
           // Ici, et pas plus haut : la bibliothèque ne s'installe qu'une fois les textes de la messe prêts.
           <LibraryProvider>
             <Screens />
+            <ReminderKeeper />
+            <BriefNotice />
           </LibraryProvider>
         ) : (
           <InstallationScreen />

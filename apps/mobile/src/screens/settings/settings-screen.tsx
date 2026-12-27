@@ -8,6 +8,7 @@ import { usePersonal } from '../../personal/use-personal';
 import { KeyboardRoom } from '../../ui/keyboard-room';
 import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
+import { useReminderWords } from '../confession/use-reminder-words';
 import { AboutGroup } from './about-group';
 import { CanonNamesRow } from './canon-names-row';
 import { MyDataGroup } from './my-data-group';
@@ -55,6 +56,7 @@ function ProfileGroup() {
   const router = useRouter();
   const { firstName } = usePersonal();
   const hasFrench = useMassWords() !== null;
+  const reminderWords = useReminderWords('Arrêté');
   return (
     <>
       <SectionTitle>Moi</SectionTitle>
@@ -64,6 +66,9 @@ function ProfileGroup() {
           text={firstName === '' ? 'Prénom et image' : firstName}
           onPress={() => router.navigate('/profil')}
         />
+        {hasFrench && (
+          <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
+        )}
         {hasFrench && <Row title="Mes versets" onPress={() => router.navigate('/bible/versets')} />}
       </RowGroup>
     </>

@@ -36,8 +36,24 @@ en vit ne se propose pas.
 - **Mystères lumineux** : absents de la maquette. Ils restent dans l'app sans bibliothèque privée.
 - **Cahier et examen** : gardés sans chiffrement dans la base des préférences, en attendant le carnet de l'ADR 0013.
 - **Poids** : les gravures de Doré ajoutent environ 11,5 Mo, les polices 1,5 Mo.
-- **Dépendances à autoriser** pour finir la maquette : `expo-clipboard` (« Copier »), `expo-location` (« Autour de moi »),
-  `expo-notifications` (« Rappel de confession »). Aucune n'est installée ; ces boutons ne se montrent pas.
+- **Trois dépendances**, voulues par Nadleycode pour finir la maquette, dans un commit à part : `expo-clipboard` (« Copier »),
+  `expo-location` (« Autour de moi »), `expo-notifications` (« Rappel de confession »). Toutes sous licence MIT. Pour les
+  refuser, laisser ce commit.
+- **Firebase** (ADR 0012, point 12) : `expo-notifications` le met dans l'app Android, dont une part sous une licence qui n'est pas
+  libre. À trancher avant toute diffusion. En attendant, `app.json` bloque ses permissions, `plugins/with-firebase-off.js`
+  l'empêche de démarrer seul, et `reminders/notification-port.ts` ne charge pas l'écoute des notifications à distance. **Pas
+  mesuré** : aucun build Android n'a été fait, ni aucune capture du réseau.
+
+## Rappel de confession
+
+- Rythmes : une, deux ou quatre semaines, premier vendredi, premier samedi. « Chaque mois » vaut quatre semaines, pour garder le
+  jour choisi.
+- L'app confie 26 rappels datés au téléphone, et les refait à chaque ouverture. Restée fermée plus longtemps (six mois au
+  rythme d'une semaine), elle se tait.
+- L'église nommée est celle qui confesse le plus près **à l'heure du rappel**, d'après la bibliothèque. Un horaire peut avoir changé.
+- Écart avec l'ADR 0012, qui voulait un libellé sans nom de prière : le rappel dit « Le moment de se confesser ». La personne le
+  lit avant, dans l'écran.
+- `ReminderKeeper` est monté dans toute l'app : sans rappel allumé, il ne fait que contrôler qu'il n'en reste aucun.
 
 ## Bibles
 

@@ -4,6 +4,7 @@
  */
 import type { Place } from '../churches/church-types.ts';
 import { isRecord } from '../preferences/stored-json.ts';
+import { NO_REMINDER, parseConfessionReminder, type ConfessionReminder } from './confession-reminder.ts';
 
 /** Clé de l'enregistrement dans la base des préférences. */
 export const DIARY_KEY = 'diary.v1';
@@ -56,6 +57,7 @@ export type Diary = {
   readonly place: Place | null;
   /** Seulement les églises de la messe traditionnelle. */
   readonly onlyTraditional: boolean;
+  readonly reminder: ConfessionReminder;
 };
 
 export const LECTIO_DAYS = 260;
@@ -69,6 +71,7 @@ export const EMPTY_DIARY: Diary = {
   isCardDark: false,
   place: null,
   onlyTraditional: false,
+  reminder: NO_REMINDER,
 };
 
 export const MAX_NOTE = 2000;
@@ -127,6 +130,7 @@ export function parseDiary(stored: unknown): Diary {
     isCardDark: source.isCardDark === true,
     place: isPlace(source.place) ? source.place : null,
     onlyTraditional: source.onlyTraditional === true,
+    reminder: parseConfessionReminder(source.reminder),
   };
 }
 

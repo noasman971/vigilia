@@ -38,6 +38,7 @@ const PLACES: readonly AppEntry[] = [
   { title: 'Se confesser pas à pas', kind: 'Confession', href: '/examen/guide', words: 'prêtre absolution' },
   { title: 'Où se confesser', kind: 'Confession', href: '/eglises', words: 'église prêtre horaires' },
   { title: 'Mon cahier', kind: 'Confession', href: '/cahier', words: 'résolution pénitence' },
+  { title: 'Rappel de confession', kind: 'Confession', href: '/rappel', words: '' },
   { title: 'Grandes fêtes', kind: 'Calendrier', href: '/fetes', words: 'année' },
   { title: 'Mes intentions', kind: 'Moi', href: '/moi', isTab: true, words: 'prier pour' },
   { title: 'Mes versets', kind: 'Moi', href: '/bible/versets', words: 'signets notes' },

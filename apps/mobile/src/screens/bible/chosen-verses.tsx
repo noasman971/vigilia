@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
+import { copyText } from '../../device/clipboard-port';
 import { useAppTheme } from '../../theme/app-theme';
+import { say } from '../../ui/brief-notice';
 import {
   findNote,
   listHighlights,
@@ -12,7 +14,7 @@ import {
 } from './bible-notes';
 import { linkToNote } from './bible-address';
 import type { Opening } from './opening';
-import { formatReference } from './reference';
+import { formatReference, quoteVerses } from './reference';
 import { ShareSheet } from './share-sheet';
 import type { ReadVerse } from './shelf';
 import { changeBibleNotes, useBibleNotes } from './use-bible-notes';
@@ -36,7 +38,7 @@ type ChosenVersesProps = {
 /** Le panneau monte du bas de l'écran, et y retourne plus vite. */
 const PANEL = { arrives: 340, leaves: 220 } as const;
 
-/** Versets choisis dans la page : les surligner, y écrire, les partager. */
+/** Versets choisis dans la page : les surligner, y écrire, les copier, les partager. */
 export function ChosenVerses({ opening, places, verses, onComment, onClose }: ChosenVersesProps) {
   const router = useRouter();
   const { duration } = useAppTheme();
@@ -52,6 +54,10 @@ export function ChosenVerses({ opening, places, verses, onComment, onClose }: Ch
     const { verses: noted } = findNote(notes, places, numbers) ?? covering ?? { verses: numbers };
     router.navigate(linkToNote(places[0], noted));
   };
+  const copy = async () => {
+    const isCopied = await copyText(quoteVerses(opening, verses));
+    say(isCopied ? 'Verset copié.' : 'La copie n’est pas permise ici.');
+  };
   const [first] = numbers;
   return (
     <>
@@ -66,6 +72,7 @@ export function ChosenVerses({ opening, places, verses, onComment, onClose }: Ch
             changeBibleNotes((current) => toggleHighlight(current, places, numbers, color, Date.now()))
           }
           onNote={openNote}
+          onCopy={() => void copy()}
           onShare={() => setSharing(true)}
           onComment={onComment === undefined || first === undefined ? undefined : () => onComment(first)}
           onClose={onClose}

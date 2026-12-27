@@ -13,6 +13,7 @@ import { RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { countWords } from '../confession/fault-words';
+import { useReminderWords } from '../confession/use-reminder-words';
 import { CandleCard } from './candle-card';
 import { Favourites } from './favourites';
 import { Intentions } from './intentions';
@@ -21,6 +22,8 @@ import { PortraitView } from './portrait-view';
 /** Onglet « Moi » : le profil, le cierge, les favoris, les intentions et les versets gardés. */
 export function MeScreen() {
   const router = useRouter();
+  const hasConfession = useExamination() !== null;
+  const reminderWords = useReminderWords();
   return (
     <ScrollPage bottom="tabs">
       <Identity />
@@ -37,6 +40,9 @@ export function MeScreen() {
           text="Surlignés, signets et notes"
           onPress={() => router.navigate('/bible/versets')}
         />
+        {hasConfession && (
+          <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
+        )}
       </RowGroup>
     </ScrollPage>
   );
