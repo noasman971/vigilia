@@ -4,6 +4,7 @@
  *
  * Aucun de ces textes n'est dans le dépôt : leurs droits ne sont pas réglés (docs/sources-et-droits.md).
  */
+import type { MysterySeries } from '../devotions/rosary-steps.ts';
 import type { GravureName } from '../gravures/gravure-names.ts';
 import type { BookId, Library } from '../library/library-types.ts';
 import { isRecord } from '../preferences/stored-json.ts';
@@ -95,7 +96,7 @@ export type RosaryBeadStep = {
 /** Grains (`x` la croix, `g` un gros, `p` un petit, `m` la médaille), et les pas. */
 export type BeadChain = { readonly beads: string; readonly steps: readonly RosaryBeadStep[] };
 
-export type RosarySeries = 'joyful' | 'sorrowful' | 'glorious';
+export type RosarySeries = MysterySeries;
 
 export type CompanionRosary = {
   readonly id: string;
@@ -116,7 +117,8 @@ export type CompanionMystery = {
 };
 
 export type Rosaries = {
-  readonly mysteries: Readonly<Record<RosarySeries, readonly CompanionMystery[]>>;
+  /** Cinq mystères par série. Un mystère sans passage ni méditation n'a que son nom. */
+  readonly mysteries: Readonly<Partial<Record<RosarySeries, readonly CompanionMystery[]>>>;
   readonly rosaries: readonly CompanionRosary[];
 };
 
@@ -175,6 +177,10 @@ export function nameDay(words: DayWords | null, date: string): string | null {
   const index = Math.round((Date.parse(`${date}T00:00Z`) - Date.parse(`${words.first}T00:00Z`)) / DAY_LENGTH);
   return words.names[index] ?? null;
 }
+
+/** Vrai : le latin et le français sont là, on choisit lequel montrer. */
+export const hasTwoTongues = ({ latin, french }: Pick<CompanionPrayer, 'latin' | 'french'>): boolean =>
+  latin !== '' && french !== '';
 
 export const findPrayer = (devotions: Devotions | null, id: string): CompanionPrayer | null =>
   devotions?.prayers.find((prayer) => prayer.id === id) ?? null;

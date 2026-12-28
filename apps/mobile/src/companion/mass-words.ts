@@ -1,4 +1,4 @@
-/** Français, gestes et notes de la messe, dans la bibliothèque. Une bibliothèque sans eux rend `null` : la messe est en latin. */
+/** Français, gestes et notes de la messe, dans la bibliothèque. Ce qui manque est vide : la messe reste alors en latin. */
 import type { Library } from '../library/library-types.ts';
 import { isRecord } from '../preferences/stored-json.ts';
 
@@ -37,9 +37,21 @@ export type MassWords = {
   readonly notes: readonly MassNote[];
 };
 
-export function readMassWords(library: Library | null): MassWords | null {
+export const NO_MASS_WORDS: MassWords = { french: {}, aids: {}, notes: [] };
+
+/** Les propres en français peuvent venir sans les notes : chaque document se lit à part. */
+export function readMassWords(library: Library | null): MassWords {
   const words = library?.readDocument('mass/words') ?? null;
   const notes = library?.readDocument('mass/notes') ?? null;
-  if (!isRecord(words) || !isRecord(notes)) return null;
-  return { ...(words as Omit<MassWords, 'notes'>), notes: notes.notes as MassWords['notes'] };
+  if (!isRecord(words)) return NO_MASS_WORDS;
+  return {
+    ...(words as Omit<MassWords, 'notes'>),
+    ...(isRecord(notes) ? { notes: notes.notes as MassWords['notes'] } : { aids: {}, notes: [] }),
+  };
 }
+
+/** Vrai : la messe a du français, la langue se choisit. */
+export const hasFrenchMass = ({ french }: MassWords): boolean => Object.keys(french).length > 0;
+
+/** Vrai : les gestes, les notes et les rubriques en français sont là. */
+export const hasMassNotes = ({ notes }: MassWords): boolean => notes.length > 0;

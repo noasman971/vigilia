@@ -1,12 +1,43 @@
+/**
+ * Textes que les écrans montrent. Les prières et les chapelets sont toujours là : ceux de la bibliothèque, sinon ceux de la
+ * base de contenu, en latin. Les autres valent `null` quand la bibliothèque ne les a pas, et ce qui en vit se masque.
+ */
+import type { TextLookup } from '@vigilia/content-reader';
 import { useMemo } from 'react';
+import { useContentState } from '../content/content-context';
 import { useLibrary } from '../library/library-context';
+import { useSettings } from '../preferences/settings-context';
 import { readMassWords } from './mass-words';
-import { readDayWords, readDevotions, readExamination, readLectioPlan, readRosaries } from './texts';
+import { completeDevotions, NO_DEVOTIONS, readPublicDevotions } from './public-devotions';
+import { completeRosaries, readPublicRosaries } from './public-rosaries';
+import {
+  readDayWords,
+  readDevotions,
+  readExamination,
+  readLectioPlan,
+  readRosaries,
+  type Devotions,
+} from './texts';
 
-/** Prières en français, saints et livres ; `null` si la bibliothèque ne les a pas. */
-export function useDevotions() {
+/** Prières publiques de chaque base ouverte : lues une fois, pas à chaque écran. */
+const publicDevotions = new WeakMap<TextLookup, Devotions>();
+
+function getPublicDevotions(texts: TextLookup): Devotions {
+  const known = publicDevotions.get(texts) ?? readPublicDevotions(texts);
+  publicDevotions.set(texts, known);
+  return known;
+}
+
+/** Prières, saints et livres. Sans la bibliothèque : des prières en latin, ni saint ni livre. */
+export function useDevotions(): Devotions {
   const library = useLibrary();
-  return useMemo(() => readDevotions(library), [library]);
+  const { state } = useContentState();
+  const texts = state.status === 'ready' ? state.content.texts : null;
+  return useMemo(
+    () =>
+      completeDevotions(readDevotions(library), texts === null ? NO_DEVOTIONS : getPublicDevotions(texts)),
+    [library, texts],
+  );
 }
 
 export function useExamination() {
@@ -19,10 +50,14 @@ export function useLectioPlan() {
   return useMemo(() => readLectioPlan(library), [library]);
 }
 
-/** Chapelets en latin et en français, pas à pas. */
+/** Chapelets, pas à pas. Sans la bibliothèque : le Rosaire en latin, avec le nom de ses mystères. */
 export function useRosaries() {
   const library = useLibrary();
-  return useMemo(() => readRosaries(library), [library]);
+  const { rosaryForm } = useSettings().settings;
+  return useMemo(
+    () => completeRosaries(readRosaries(library), readPublicRosaries(library?.rosary ?? null, rosaryForm)),
+    [library, rosaryForm],
+  );
 }
 
 /** Noms français des jours, verset et évangile de quelques-uns. */
