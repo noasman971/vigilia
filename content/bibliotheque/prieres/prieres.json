@@ -1,0 +1,300 @@
+{
+ "parts": {
+  "devotions": {
+   "prayers": [
+    {
+     "id": "croix",
+     "title": "Signe de la croix",
+     "latin": "In nómine Patris, ✠ et Fílii, et Spíritus Sancti. Amen.",
+     "french": "Au nom du Père, ✠ et du Fils, et du Saint-Esprit. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "pater",
+     "title": "Notre Père",
+     "latin": "Pater noster, qui es in cælis, sanctificétur nomen tuum. Advéniat regnum tuum. Fiat volúntas tua, sicut in cælo et in terra. Panem nostrum quotidiánum da nobis hódie. Et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen.",
+     "french": "Notre Père, qui êtes aux cieux, que votre nom soit sanctifié, que votre règne arrive, que votre volonté soit faite sur la terre comme au ciel. Donnez-nous aujourd’hui notre pain de chaque jour. Pardonnez-nous nos offenses, comme nous pardonnons à ceux qui nous ont offensés. Et ne nous laissez pas succomber à la tentation, mais délivrez-nous du mal. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "ave",
+     "title": "Je vous salue, Marie",
+     "latin": "Ave María, grátia plena, Dóminus tecum. Benedícta tu in muliéribus, et benedíctus fructus ventris tui, Jesus. Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen.",
+     "french": "Je vous salue, Marie, pleine de grâce, le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "gloria",
+     "title": "Gloire au Père",
+     "latin": "Glória Patri, et Fílio, et Spirítui Sancto. Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+     "french": "Gloire au Père, et au Fils, et au Saint-Esprit. Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "credo",
+     "title": "Symbole des apôtres",
+     "latin": "Credo in Deum, Patrem omnipoténtem, Creatórem cæli et terræ. Et in Jesum Christum, Fílium ejus únicum, Dóminum nostrum: qui concéptus est de Spíritu Sancto, natus ex María Vírgine, passus sub Póntio Piláto, crucifíxus, mórtuus, et sepúltus: descéndit ad ínferos: tértia die resurréxit a mórtuis: ascéndit ad cælos: sedet ad déxteram Dei Patris omnipoténtis: inde ventúrus est judicáre vivos et mórtuos. Credo in Spíritum Sanctum, sanctam Ecclésiam cathólicam, Sanctórum communiónem, remissiónem peccatórum, carnis resurrectiónem, vitam ætérnam. Amen.",
+     "french": "Je crois en Dieu, le Père tout-puissant, Créateur du ciel et de la terre. Et en Jésus-Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort, a été enseveli, est descendu aux enfers, le troisième jour est ressuscité des morts, est monté aux cieux, est assis à la droite de Dieu le Père tout-puissant, d’où il viendra juger les vivants et les morts. Je crois au Saint-Esprit, à la sainte Église catholique, à la communion des saints, à la rémission des péchés, à la résurrection de la chair, à la vie éternelle. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "fatima",
+     "title": "Prière de Fatima",
+     "latin": "O mi Jesu, dimítte nobis débita nostra, líbera nos ab igne inférni, perduc in cælum omnes ánimas, præsértim eas quæ misericórdiæ tuæ máxime índigent.",
+     "french": "Ô mon Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l’enfer, conduisez au ciel toutes les âmes, surtout celles qui ont le plus besoin de votre miséricorde.",
+     "note": ""
+    },
+    {
+     "id": "salve",
+     "title": "Salve Regina",
+     "latin": "Salve, Regína, mater misericórdiæ; vita, dulcédo et spes nostra, salve. Ad te clamámus, éxsules fílii Hevæ. Ad te suspirámus geméntes et flentes in hac lacrimárum valle. Eja ergo, advocáta nostra, illos tuos misericórdes óculos ad nos convérte. Et Jesum, benedíctum fructum ventris tui, nobis post hoc exsílium osténde. O clemens, o pia, o dulcis Virgo María.",
+     "french": "Salut, ô Reine, Mère de miséricorde ; notre vie, notre douceur et notre espérance, salut. Enfants d’Ève exilés, nous crions vers vous ; vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez vers nous vos regards miséricordieux, et, après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles, ô clémente, ô miséricordieuse, ô douce Vierge Marie.",
+     "note": ""
+    },
+    {
+     "id": "matin",
+     "title": "Prière du matin",
+     "latin": "",
+     "french": "Je vous adore, ô mon Dieu, et je vous aime de tout mon cœur. Je vous remercie de m’avoir créé, fait chrétien et conservé pendant cette nuit. Je vous offre mes actions de ce jour : faites qu’elles soient toutes selon votre sainte volonté, pour votre plus grande gloire. Préservez-moi du péché et de tout mal. Que votre grâce soit toujours avec moi et avec tous ceux que j’aime. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "foi",
+     "title": "Acte de foi",
+     "latin": "",
+     "french": "Mon Dieu, je crois fermement toutes les vérités que vous avez révélées et que vous nous enseignez par votre Église, parce que vous ne pouvez ni vous tromper ni nous tromper.",
+     "note": ""
+    },
+    {
+     "id": "esp",
+     "title": "Acte d’espérance",
+     "latin": "",
+     "french": "Mon Dieu, j’espère avec une ferme confiance que vous me donnerez, par les mérites de Jésus-Christ, votre grâce en ce monde et, si j’observe vos commandements, le bonheur éternel dans l’autre, parce que vous l’avez promis et que vous êtes fidèle dans vos promesses.",
+     "note": ""
+    },
+    {
+     "id": "char",
+     "title": "Acte de charité",
+     "latin": "",
+     "french": "Mon Dieu, je vous aime de tout mon cœur et par-dessus toutes choses, parce que vous êtes infiniment bon et infiniment aimable, et j’aime mon prochain comme moi-même pour l’amour de vous.",
+     "note": ""
+    },
+    {
+     "id": "contr",
+     "title": "Acte de contrition",
+     "latin": "",
+     "french": "Mon Dieu, j’ai un très grand regret de vous avoir offensé, parce que vous êtes infiniment bon, infiniment aimable, et que le péché vous déplaît. Je prends la ferme résolution, avec le secours de votre sainte grâce, de ne plus vous offenser et de faire pénitence.",
+     "note": ""
+    },
+    {
+     "id": "ange",
+     "title": "À l’ange gardien",
+     "latin": "Ángele Dei, qui custos es mei, me tibi commíssum pietáte supérna illúmina, custódi, rege et gubérna. Amen.",
+     "french": "Ange de Dieu, qui êtes mon gardien, puisque la bonté du ciel m’a confié à vous, éclairez-moi, gardez-moi, dirigez-moi et gouvernez-moi. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "soir",
+     "title": "Prière du soir",
+     "latin": "",
+     "french": "Je vous adore, ô mon Dieu, et je vous aime de tout mon cœur. Je vous remercie de m’avoir créé, fait chrétien et conservé pendant ce jour. Pardonnez-moi le mal que j’ai commis aujourd’hui, et, si j’ai fait un peu de bien, daignez l’accepter. Gardez-moi pendant le repos et délivrez-moi de tout danger. Que votre grâce soit toujours avec moi et avec tous ceux que j’aime. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "remerc",
+     "title": "Acte de remerciement",
+     "latin": "",
+     "french": "Mon Dieu, je vous remercie très humblement, par Notre-Seigneur Jésus-Christ, de ce que vous m’avez créé et conservé jusqu’à présent ; de ce que vous m’avez fait catholique : de ce que vous m’avez si souvent pardonné mes péchés, et généralement de toutes les grâces qu’il vous a plu de me faire, particulièrement aujourd’hui.",
+     "note": ""
+    },
+    {
+     "id": "visita",
+     "title": "Pour la nuit",
+     "latin": "Vísita, quǽsumus, Dómine, habitatiónem istam, et omnes insídias inimíci ab ea longe repélle: Ángeli tui sancti hábitent in ea, qui nos in pace custódiant; et benedíctio tua sit super nos semper. Per Christum Dóminum nostrum. Amen.",
+     "french": "Visitez, nous vous en prions, Seigneur, cette demeure, et repoussez loin d’elle toutes les embûches de l’ennemi ; que vos saints anges y habitent pour nous garder dans la paix, et que votre bénédiction soit toujours sur nous. Par le Christ notre Seigneur. Ainsi soit-il.",
+     "note": ""
+    },
+    {
+     "id": "etude",
+     "title": "Avant l’étude",
+     "latin": "Creátor ineffábilis, qui de thesáuris sapiéntiæ tuæ tres Angelórum hierarchías designásti, et eas super cælum empýreum miro órdine collocásti, atque univérsi partes elegantíssime distribuísti: tu, inquam, qui verus fons lúminis et sapiéntiæ díceris ac superéminens princípium, infúndere dignéris super intelléctus mei ténebras tuæ rádium claritátis, dúplices, in quibus natus sum, a me rémovens ténebras, peccátum scílicet et ignorántiam. Tu, qui linguas infántium facis disértas, linguam meam erúdias, atque in lábiis meis grátiam tuæ benedictiónis infúndas. Da mihi intelligéndi acúmen, retinéndi capacitátem, addiscéndi modum et facilitátem, interpretándi subtilitátem, loquéndi grátiam copiósam. Ingréssum ínstruas, progréssum dírigas, egréssum cómpleas. Tu, qui es verus Deus et homo, qui vivis et regnas in sǽcula sæculórum. Amen.",
+     "french": "Créateur ineffable, qui, des trésors de votre sagesse, avez formé les trois hiérarchies des anges, les avez établies dans un ordre admirable au-dessus des cieux et avez disposé avec tant de beauté les parties de l’univers ; vous que l’on appelle la vraie source de la lumière et de la sagesse, et le principe suprême, daignez répandre sur les ténèbres de mon intelligence un rayon de votre clarté, et éloignez de moi les deux ténèbres dans lesquelles je suis né : le péché et l’ignorance. Vous qui rendez éloquente la langue des petits enfants, formez ma langue et répandez sur mes lèvres la grâce de votre bénédiction. Donnez-moi la pénétration pour comprendre, la mémoire pour retenir, la méthode et la facilité pour apprendre, la finesse pour interpréter, une grâce abondante pour m’exprimer. Guidez le commencement, dirigez le progrès, achevez la fin. Vous qui êtes vrai Dieu et vrai homme, qui vivez et régnez dans les siècles des siècles. Ainsi soit-il.",
+     "note": "Saint Thomas d’Aquin"
+    },
+    {
+     "id": "veni",
+     "title": "Venez, Esprit-Saint",
+     "latin": "Veni, Sancte Spíritus, reple tuórum corda fidélium, et tui amóris in eis ignem accénde. ℣. Emítte Spíritum tuum, et creabúntur. ℟. Et renovábis fáciem terræ.",
+     "french": "Venez, Esprit-Saint, remplissez le cœur de vos fidèles, et allumez en eux le feu de votre amour. ℣. Envoyez votre Esprit, et tout sera créé. ℟. Et vous renouvellerez la face de la terre.",
+     "note": "Avant un travail, une décision, un examen"
+    },
+    {
+     "id": "adoro",
+     "title": "Avant la communion",
+     "latin": "Omnípotens sempitérne Deus, ecce accédo ad sacraméntum unigéniti Fílii tui, Dómini nostri Jesu Christi; accédo tamquam infírmus ad médicum vitæ, immúndus ad fontem misericórdiæ, cæcus ad lumen claritátis ætérnæ, pauper et egénus ad Dóminum cæli et terræ.",
+     "french": "Dieu éternel et tout-puissant, voici que je m’approche du sacrement de votre Fils unique, notre Seigneur Jésus-Christ. Je viens comme un malade au médecin de la vie, comme un impur à la source de miséricorde, comme un aveugle à la lumière de l’éternelle clarté, comme un pauvre au Seigneur du ciel et de la terre.",
+     "note": "Saint Thomas d’Aquin, début de la prière"
+    },
+    {
+     "id": "anima",
+     "title": "Après la communion",
+     "latin": "Ánima Christi, sanctífica me. Corpus Christi, salva me. Sanguis Christi, inébria me. Aqua láteris Christi, lava me. Pássio Christi, confórta me. O bone Jesu, exáudi me. Intra tua vúlnera abscónde me. Ne permíttas me separári a te. Ab hoste malígno defénde me. In hora mortis meæ voca me, et jube me veníre ad te, ut cum Sanctis tuis laudem te in sǽcula sæculórum. Amen.",
+     "french": "Âme du Christ, sanctifiez-moi. Corps du Christ, sauvez-moi. Sang du Christ, enivrez-moi. Eau du côté du Christ, lavez-moi. Passion du Christ, fortifiez-moi. Ô bon Jésus, exaucez-moi. Dans vos blessures, cachez-moi. Ne permettez pas que je sois séparé de vous. De l’ennemi perfide, défendez-moi. À l’heure de ma mort, appelez-moi, et ordonnez-moi de venir à vous, pour qu’avec vos saints je vous loue dans les siècles des siècles. Ainsi soit-il.",
+     "note": "Anima Christi"
+    },
+    {
+     "id": "memorare",
+     "title": "Souvenez-vous",
+     "latin": "Memoráre, o piíssima Virgo María, non esse audítum a sǽculo, quemquam ad tua curréntem præsídia, tua implorántem auxília, tua peténtem suffrágia, esse derelíctum. Ego tali animátus confidéntia, ad te, Virgo Vírginum, Mater, curro, ad te vénio, coram te gemens peccátor assísto. Noli, Mater Verbi, verba mea despícere; sed áudi propítia et exáudi. Amen.",
+     "french": "Souvenez-vous, ô très miséricordieuse Vierge Marie, qu’on n’a jamais entendu dire qu’aucun de ceux qui ont eu recours à votre protection, imploré votre assistance ou réclamé vos suffrages, ait été abandonné. Animé de cette confiance, ô Vierge des vierges, ô ma Mère, je viens vers vous et, gémissant sous le poids de mes péchés, je me prosterne à vos pieds. Ô Mère du Verbe incarné, ne méprisez pas mes prières, mais écoutez-les favorablement et daignez les exaucer. Ainsi soit-il.",
+     "note": "À la Vierge Marie"
+    },
+    {
+     "id": "subtuum",
+     "title": "Sous votre protection",
+     "latin": "Sub tuum præsídium confúgimus, sancta Dei Génetrix; nostras deprecatiónes ne despícias in necessitátibus, sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta.",
+     "french": "Nous nous réfugions sous votre protection, sainte Mère de Dieu ; ne rejetez pas les prières que nous vous adressons dans nos besoins, mais délivrez-nous toujours de tous les dangers, Vierge glorieuse et bénie.",
+     "note": "La plus ancienne prière à Marie"
+    },
+    {
+     "id": "angelus",
+     "title": "Angélus",
+     "latin": "℣. Ángelus Dómini nuntiávit Maríæ. ℟. Et concépit de Spíritu Sancto. Ave María. ℣. Ecce ancílla Dómini. ℟. Fiat mihi secúndum verbum tuum. Ave María. ℣. Et Verbum caro factum est. ℟. Et habitávit in nobis. Ave María. ℣. Ora pro nobis, sancta Dei Génetrix. ℟. Ut digni efficiámur promissiónibus Christi. Orémus. Grátiam tuam, quǽsumus, Dómine, méntibus nostris infúnde: ut qui, Ángelo nuntiánte, Christi Fílii tui incarnatiónem cognóvimus, per passiónem ejus et crucem ad resurrectiónis glóriam perducámur. Per eúndem Christum Dóminum nostrum. Amen.",
+     "french": "℣. L’ange du Seigneur annonça à Marie. ℟. Et elle conçut du Saint-Esprit. Je vous salue, Marie. ℣. Voici la servante du Seigneur. ℟. Qu’il me soit fait selon votre parole. Je vous salue, Marie. ℣. Et le Verbe s’est fait chair. ℟. Et il a habité parmi nous. Je vous salue, Marie. ℣. Priez pour nous, sainte Mère de Dieu. ℟. Afin que nous devenions dignes des promesses du Christ. Prions. Répandez, Seigneur, votre grâce dans nos âmes, afin qu’ayant connu par le message de l’ange l’incarnation du Christ, votre Fils, nous soyons conduits, par sa passion et par sa croix, à la gloire de la résurrection. Par le même Christ notre Seigneur. Ainsi soit-il.",
+     "note": "Matin, midi et soir"
+    },
+    {
+     "id": "michel",
+     "title": "À saint Michel",
+     "latin": "Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Ímperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
+     "french": "Saint Michel archange, défendez-nous dans le combat ; soyez notre secours contre la malice et les embûches du démon. Que Dieu lui commande, nous vous en supplions ; et vous, prince de la milice céleste, par la puissance divine, repoussez en enfer Satan et les autres esprits mauvais qui parcourent le monde pour la perte des âmes. Ainsi soit-il.",
+     "note": "Dans le combat spirituel"
+    },
+    {
+     "id": "suscipe",
+     "title": "Prenez, Seigneur",
+     "latin": "Súscipe, Dómine, univérsam meam libertátem. Áccipe memóriam, intelléctum atque voluntátem omnem. Quidquid hábeo vel possídeo, mihi largítus es; id tibi totum restítuo, ac tuæ prorsus voluntáti trado gubernándum. Amórem tui solum cum grátia tua mihi dones, et dives sum satis, nec áliud quidquam ultra posco.",
+     "french": "Prenez, Seigneur, toute ma liberté. Recevez ma mémoire, mon intelligence et toute ma volonté. Tout ce que j’ai et tout ce que je possède, vous me l’avez donné ; je vous le rends tout entier, et je le remets à votre volonté pour qu’elle en dispose. Donnez-moi seulement votre amour et votre grâce : je suis assez riche et je ne demande rien d’autre.",
+     "note": "Saint Ignace de Loyola"
+    },
+    {
+     "id": "joseph",
+     "title": "À saint Joseph",
+     "latin": "",
+     "french": "Bienheureux Joseph, gardien du Rédempteur et époux très chaste de la Vierge Marie, prenez-nous sous votre protection. Obtenez-nous de travailler avec courage, d’aimer les nôtres avec fidélité et de mourir, comme vous, entre Jésus et Marie. Ainsi soit-il.",
+     "note": "Pour le travail et la famille"
+    },
+    {
+     "id": "repas",
+     "title": "Avant le repas",
+     "latin": "Bénedic, Dómine, nos et hæc tua dona, quæ de tua largitáte sumus sumptúri. Per Christum Dóminum nostrum. Amen.",
+     "french": "Bénissez-nous, Seigneur, ainsi que ces dons que nous allons recevoir de votre bonté. Par le Christ notre Seigneur. Ainsi soit-il.",
+     "note": "Bénédiction de la table"
+    },
+    {
+     "id": "defunts",
+     "title": "Pour les défunts",
+     "latin": "Réquiem ætérnam dona eis, Dómine, et lux perpétua lúceat eis. Requiéscant in pace. Amen.",
+     "french": "Donnez-leur, Seigneur, le repos éternel, et que la lumière sans fin brille sur eux. Qu’ils reposent en paix. Ainsi soit-il.",
+     "note": "Au cimetière, le soir, en novembre"
+    },
+    {
+     "id": "avantconf",
+     "title": "Avant la confession",
+     "latin": "",
+     "french": "Venez, Esprit-Saint, éclairez mon esprit pour que je connaisse mes péchés, touchez mon cœur pour que je les regrette, et donnez-moi la force de les avouer simplement et de ne plus les commettre. Ainsi soit-il.",
+     "note": "Pour demander la lumière"
+    },
+    {
+     "id": "apresconf",
+     "title": "Après la confession",
+     "latin": "",
+     "french": "Mon Dieu, je vous remercie de m’avoir pardonné. Gardez-moi dans votre grâce, aidez-moi à accomplir ma pénitence et à fuir les occasions du mal. Sainte Marie, refuge des pécheurs, priez pour moi. Ainsi soit-il.",
+     "note": "Action de grâces"
+    }
+   ],
+   "morning": [
+    [
+     "croix",
+     "matin"
+    ],
+    [
+     "pater",
+     "ave",
+     "credo",
+     "foi",
+     "esp",
+     "char",
+     "ange"
+    ]
+   ],
+   "evening": [
+    [
+     "croix",
+     "soir",
+     "remerc",
+     "contr"
+    ],
+    [
+     "pater",
+     "ave",
+     "visita",
+     "salve"
+    ]
+   ],
+   "groups": [
+    {
+     "title": "Pour les études",
+     "ids": [
+      "etude",
+      "veni"
+     ]
+    },
+    {
+     "title": "Avec Marie",
+     "ids": [
+      "ave",
+      "memorare",
+      "subtuum",
+      "angelus",
+      "salve"
+     ]
+    },
+    {
+     "title": "À la messe",
+     "ids": [
+      "adoro",
+      "anima"
+     ]
+    },
+    {
+     "title": "Confession",
+     "ids": [
+      "avantconf",
+      "contr",
+      "apresconf"
+     ]
+    },
+    {
+     "title": "Chaque jour",
+     "ids": [
+      "remerc",
+      "pater",
+      "credo",
+      "ange",
+      "repas",
+      "michel"
+     ]
+    },
+    {
+     "title": "Se donner et confier les siens",
+     "ids": [
+      "suscipe",
+      "joseph",
+      "defunts"
+     ]
+    }
+   ]
+  }
+ }
+}

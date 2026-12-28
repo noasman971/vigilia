@@ -1,0 +1,820 @@
+{
+ "documents": {
+  "commentary/tours/pr": {
+   "introduction": [
+    "Le livre des Proverbes se compose de sentences morales et de sages maximes, qu’on attribue, du moins en grande partie, à Salomon. On y voit d’abord l’éloge de la sagesse et de son excellence. Viennent ensuite, sous le titre de Paraboles, des sentences détachées sur divers sujets, enfin les conseils d’une mère à son fils."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Exhortation à la sagesse.",
+    "2": "Excellents fruits de la sagesse.",
+    "3": "Autres avantages de la sagesse.",
+    "4": "Éviter les méchants, et veiller sur soi-même.",
+    "5": "Avis contre les attraits de la volupté.",
+    "6": "Éviter de se porter pour caution. Fuir la paresse et les autres vices.",
+    "7": "Amour de la sagesse et fuite de la volupté.",
+    "8": "La Sagesse est éternelle, et elle a sa source en Dieu.",
+    "9": "Demeure et festin de la Sagesse. Artifices séducteurs de la volupté.",
+    "10": "Le sage et l’insensé ; le juste et l’impie ; l’homme diligent et le paresseux ; le simple et le pervers ; la charité et la haine ; bien et mal que fait la langue.",
+    "11": "Avantages qu’apporte la vertu ; préjudices que cause le vice.",
+    "12": "De la correction ; de la justice ; de la récompense du bien ; du châtiment du mal.",
+    "13": "Diverses règles de vie.",
+    "14": "Éloge de la prudence dans la direction de sa maison et dans la vie sociale en général.",
+    "15": "Avantages de la prudence et de la droiture. Moyens de se préserver du péché.",
+    "16": "Providence de Dieu et sage gouvernement. Gloire de la sagesse.",
+    "17": "Effets divers et opposés de la sagesse et de la folie, de la piété et de l’impiété.",
+    "18": "Diverses règles de sagesse.",
+    "19": "Éloge de la simplicité, de la droiture, de la véracité, de la douceur et de la patience.",
+    "20": "Éviter l’ivrognerie, la révolte contre l’autorité, l’injustice, la paresse.",
+    "21": "De la providence de Dieu. Instructions diverses.",
+    "22": "De la bonne réputation ; comment on l’acquiert, et comment on la perd. Instructions diverses.",
+    "23": "De la tempérance, de la circonspection et autres vertus.",
+    "24": "Diverses règles de vie.",
+    "25": "Manière d’honorer Dieu et le roi. Humilité, piété et autres vertus.",
+    "26": "Les insensés sont dignes de mépris. Fuir les hommes négligents, indiscrets et faux.",
+    "27": "Ne point se glorifier. Éviter la colère, la flatterie. Recommandation de l’amitié, de la douceur, du soin de ce que l’on possède.",
+    "28": "Diverses maximes de sagesse.",
+    "29": "Autres maximes.",
+    "30": "Autre série de proverbes.",
+    "31": "Avis contre l’impureté et l’ivrognerie. Éloge de la femme vertueuse."
+   }
+  },
+  "commentary/tours/pr/1": {
+   "1": [
+    [
+     "",
+     "Par ce mot ⟦paraboles⟧ ou ⟦proverbes⟧, on entend ici des sentences divines ou morales, où la vérité est voilée sous des images empruntées à ce qui se passe dans la nature. (S. Basile.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "La discipline, c’est-à-dire l’art de se régler soi-même, et de profiter des châtiments de Dieu et des hommes."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La ⟦justice⟧ est la charité qui justifie l’âme, et qui fait qu’elle rend à Dieu et aux hommes ce qui leur est dû ; le ⟦jugement⟧ est le discernement des choses d’après ce qu’elles sont en elles-mêmes ; et l’équité est le règlement dans les actions, les paroles et toute la conduite de la vie."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "De se gouverner lui-même et de conduire les autres."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Toute vertu commence par la crainte de Dieu et de ses jugements, et ensuite la vertu procède de l’amour. (S. Augustin.)"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "C’est-à-dire, vous ne vous laisserez pas séduire, parce que vous avez assez de sagesse et de lumière pour apercevoir les pièges qu’ils vous tendent."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Deux causes très-réelles de la perte des méchants : l’aversion qu’ils ont pour s’instruire de leurs devoirs, et la prospérité dont ils jouissent au sein des richesses et de l’abondance."
+    ]
+   ]
+  },
+  "commentary/tours/pr/2": {
+   "6": [
+    [
+     "",
+     "La bouche de Dieu, c’est son Écriture, qui contient la parole de vie ; ce sont aussi les hommes de Dieu, dont Jésus-Christ a dit : « Qui vous écoute, m’écoute. » (S. Luc, x, 16.)"
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La foi qu’elle avait donnée à son époux en présence de Dieu."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Le cœur est droit quand il se conforme à la volonté de Dieu, qui est sa véritable règle ; et il est simple quand il tend à Dieu seul."
+    ]
+   ]
+  },
+  "commentary/tours/pr/3": {
+   "3": [
+    [
+     "",
+     "La miséricorde, par rapport aux devoirs de charité qu’on doit au prochain ; la vérité, par rapport aux devoirs de justice et d’équité qu’on doit à Dieu et aux hommes."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "La sagesse, en réprimant les désirs des sens, donne au corps et à l’âme plus de vigueur et de liberté."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les richesses et la gloire sont dans la main gauche, pour dire que ce sont des biens indifféremment dispensés aux bons et aux méchants."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Allusion à l’arbre de vie du paradis terrestre, dont le fruit aurait empêché le corps de vieillir et l’aurait rendu immortel."
+    ]
+   ]
+  },
+  "commentary/tours/pr/4": {
+   "7": [
+    [
+     "",
+     "Une des premières maximes de la vraie sagesse, c’est l’étude même des moyens de l’acquérir."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Cette couronne éclatante est la charité, dont l’accroissement fait la plus grande récompense de notre vertu ; elle n’a pas besoin d’être défendue comme les autres couronnes, mais c’est elle, au contraire, qui nous couvre et nous protège."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Après qu’on a marché quelque temps dans la voie de Dieu, elle s’élargit, parce qu’on commence à faire par amour ce qu’on avait fait d’abord par crainte."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La discipline signifie le règlement de toutes les actions, et la vigilance continuelle qu’on a sur soi-même."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Parce qu’ils vivent d’une foi éclairée, animée par la charité, et qu’ils ont soin de croître en charité et en bonnes œuvres jusqu’à la mort."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "C’est-à-dire, au commencement d’une action, considérez bien ce que vous avez à faire ; voyez si l’œil de votre intention est pur et ne regarde que Dieu seul. (S. Grégoire.)"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "On se détourne à droite, dit saint Augustin (⟦Epist.⟧ xlviii, ⟦ad Eudox⟧.), lorsqu’on s’enorgueillit du bien qu’on fait ; on se détourne à gauche, lorsqu’on tombe insensiblement dans la négligence : ainsi, il faut toujours marcher droit devant soi, entre la présomption et la paresse."
+    ]
+   ]
+  },
+  "commentary/tours/pr/5": {
+   "4": [
+    [
+     "",
+     "Elle tue l’âme et le corps."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Au milieu des justes, malgré les bons exemples et les sages avis qu’ils m’ont donnés."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Il s’était persuadé, dans sa folie, ou qu’il pouvait cacher ses crimes à Dieu, ou que Dieu ne les punirait pas avec une juste rigueur ; mais il s’est trompé."
+    ]
+   ]
+  },
+  "commentary/tours/pr/6": {
+   "21": [
+    [
+     "",
+     "Afin qu’étant la règle de vos pensées et de vos actions, ils le soient encore de vos paroles."
+    ]
+   ]
+  },
+  "commentary/tours/pr/7": {
+   "3": [
+    [
+     "",
+     "Afin de vous en souvenir à chaque action."
+    ]
+   ]
+  },
+  "commentary/tours/pr/8": {
+   "4": [
+    [
+     "",
+     "Tout ce passage, d’après l’interprétation des SS. Pères, convient admirablement à Notre-Seigneur Jésus-Christ, en qui la Sagesse divine s’est incarnée pour parler aux hommes."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Je suis là où est le bon conseil, où sont les bonnes pensées ; car elles viennent de moi."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Ces paroles s’appliquent à Jésus-Christ, la Sagesse incarnée. Saint Jean, à la tête de son évangile, en donne l’explication : « Au commencement était le Verbe, et le Verbe était en Dieu, et le Verbe était Dieu. »"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "La Sagesse divine, après avoir dit qu’elle se plaît dans tous ses ouvrages, ajoute qu’elle se plaît d’une manière particulière dans les hommes, qui sont ses ouvrages les plus excellents, ceux qu’elle a formés à son image et à sa ressemblance. (Estius.)"
+    ]
+   ]
+  },
+  "commentary/tours/pr/9": {
+   "2": [
+    [
+     "",
+     "L’Écriture trace ici par avance le tableau de l’Église. C’est la demeure spirituelle où les enfants de Dieu se rassemblent pour recevoir les leçons de la Sagesse et se rassasier de ses biens. Elle s’appuie sur les sept sacrements comme sur autant de colonnes ; dans le sacrifice de la Messe, elle immole la grande victime, elle mêle le vin mystérieux de l’Eucharistie, elle dresse la table de la communion."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ce qui plus haut est appelé une demeure est ici désigné sous le nom de forteresse et de ville environnée de murailles. Les servantes de la Sagesse sont les âmes des Apôtres, des Docteurs de l’Église, de tous ceux que le zèle anime."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "La ⟦science des saints⟧, dit saint Bernard, est cette prudence qui leur apprend à discerner le bonheur véritable d’avec celui qui est faux et imaginaire."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "La folie trompe l’homme en lui persuadant que les joies secrètes et les plaisirs défendus paraissent plus agréables que ceux qui sont permis et autorisés par la loi de Dieu."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Par ⟦géants⟧, entendez les monstres de perversité, ou, selon d’autres, les mauvais esprits, les démons."
+    ],
+    [
+     "",
+     "Affreux festin ! À la table de la folie, du vice et de l’erreur, on ne rencontre pour société que les enfants de l’enfer."
+    ],
+    [
+     "",
+     "Un titre est placé à cet endroit parce que Salomon y change de style. Jusqu’ici, c’était une exhortation à la sagesse, continuée par un discours suivi : dans ce chapitre et les suivants, ce ne sont que de courtes et judicieuses sentences, séparées les unes des autres, renfermées dans chaque verset, composées de deux membres opposés l’un à l’autre ; ce qui s’appelle proprement parabole."
+    ]
+   ]
+  },
+  "commentary/tours/pr/10": {
+   "2": [
+    [
+     "",
+     "C’est-à-dire les trésors acquis injustement."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Par les lèvres de ceux qui l’instruisent, parce qu’il se tient offensé de ce qu’on lui dit."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Par une excuse favorable, quand elles peuvent être excusées, ou par la tendresse de la compassion, quand elles paraissent inexcusables."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "La vraie sagesse, qui vient de Dieu, rend l’homme vraiment prudent."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le paresseux nuit aux affaires dont il est chargé."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Quoiqu’ils y fleurissent pour un temps, ils en seront bientôt arrachés."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "À Dieu et aux hommes."
+    ]
+   ]
+  },
+  "commentary/tours/pr/11": {
+   "11": [
+    [
+     "",
+     "Dieu bénit quelquefois des villes entières à cause des justes qui s’y trouvent ; et il arrive, au contraire, que des villes sont renversées à cause des injustices qui y règnent."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’est-à-dire, qui ne sait point cacher ses défauts, ni les excuser."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le danger d’être caution."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les hommes forts, c’est-à-dire laborieux et vigilants."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Celui qui fait du bien recevra du bien en proportion."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Par le luxe et les folles dépenses."
+    ]
+   ]
+  },
+  "commentary/tours/pr/12": {
+   "14": [
+    [
+     "",
+     "Les discours saints et utiles ne servent pas seulement à la nourriture spirituelle de ceux qui les entendent ; mais celui-là même qui les fait en est nourri et comme rassasié, parce que ce qu’il dit pour instruire les autres fortifie sa piété, et mérite de Dieu une grande récompense."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Lorsque cette dissimulation a pour motif la patience, et non pas le désir de se venger dans une autre occasion."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Les vraies richesses, qui consistent dans la vertu."
+    ]
+   ]
+  },
+  "commentary/tours/pr/13": {
+   "13": [
+    [
+     "",
+     "Celui qui parle avec mépris de quelque chose qui ne lui plaît pas dans un homme, s’engage lui-même à ne rien faire qui mérite d’être repris."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Qui ne peut souffrir la correction."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ceux qu’on a acquis injustement ne causent que de la perte et du dommage."
+    ]
+   ]
+  },
+  "commentary/tours/pr/14": {
+   "8": [
+    [
+     "",
+     "De considérer souvent, par les lumières de la foi, si la voie dans laquelle il marche est la véritable."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Celui qui n’est plus maître de lui-même fait souvent des actions qui tiennent de la folie, et est méprisé des hommes. Celui qui cache sa colère pour prendre le temps de se venger passe pour habile ; mais il est haï de Dieu et des hommes."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Mourra dans son péché."
+    ],
+    [
+     "",
+     "Espère des récompenses après sa mort."
+    ]
+   ]
+  },
+  "commentary/tours/pr/15": {
+   "19": [
+    [
+     "",
+     "Le chemin de la vertu leur paraît plein de difficultés."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Le Sage oppose le sentier de la vie, qui est élevé et qui mène au ciel, à celui des méchants, qui précipite en enfer."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "De même que l’orgueil précède la chute. (S. Grégoire de Nazianze.)"
+    ]
+   ]
+  },
+  "commentary/tours/pr/16": {
+   "1": [
+    [
+     "",
+     "L’homme propose, et Dieu dispose. L’homme peut bien faire divers projets, mais fort inutilement si Dieu ne les bénit pas et ne les conduit pas à leur fin."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le Seigneur a tout fait pour sa gloire, les justes pour faire éclater en eux sa miséricorde, et les méchants, à la malice desquels il n’a nulle part, pour faire admirer en eux sa patience en ce monde et sa justice en l’autre."
+    ]
+   ]
+  },
+  "commentary/tours/pr/17": {
+   "1": [
+    [
+     "",
+     "Pleine de festins après des sacrifices. Après qu’on avait offert des victimes promises par vœux, on célébrait des festins de réjouissance."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Dieu a coutume de se servir des anges pour punir les hommes. Le mot d’ange peut marquer ici simplement la justice et la vengeance divines qui tomberont sur le méchant."
+    ]
+   ]
+  },
+  "commentary/tours/pr/18": {
+   "12": [
+    [
+     "",
+     "L’humiliation est la peine de l’orgueil ; et la gloire, la récompense de la modestie et de l’humilité."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Il lui arrivera du bien ou du mal, selon qu’il aura bien ou mal parlé."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Ceux qui aiment à parler."
+    ]
+   ]
+  },
+  "commentary/tours/pr/19": {
+   "2": [
+    [
+     "",
+     "Les biens ne sont vraiment des biens qu’autant qu’on sait en user."
+    ],
+    [
+     "",
+     "Qui agit avec précipitation et sans conseil."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il rejette sur Dieu les malheurs qu’il s’est attirés par sa folie."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Ou par trop de rigueur, ou par trop de mollesse."
+    ]
+   ]
+  },
+  "commentary/tours/pr/20": {
+   "10": [
+    [
+     "",
+     "Avoir deux poids différents, deux mesures différentes,"
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "De les persécuter, de piller leurs biens."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "L’âme."
+    ]
+   ]
+  },
+  "commentary/tours/pr/21": {
+   "16": [
+    [
+     "",
+     "Des monstres de l’enfer."
+    ]
+   ]
+  },
+  "commentary/tours/pr/22": {
+   "2": [
+    [
+     "",
+     "Il semble que le riche et le pauvre soient entre eux en contradiction ; mais ils ont mutuellement besoin l’un de l’autre. Le riche est fait pour le pauvre, et le pauvre pour le riche. (S. Augustin.)"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "En plusieurs manières."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Tenez-vous-en, en matière de foi et de morale, à ce qu’ont enseigné les Pères et les Docteurs."
+    ]
+   ]
+  },
+  "commentary/tours/pr/23": {
+   "2": [
+    [
+     "",
+     "Mettez des bornes à votre intempérance."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ne mangez point avec celui dont les richesses ont été acquises par des injustices et des mensonges."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Dieu. Allusion au texte de la loi de Moïse, qui, lorsque quelqu’un avait été tué, faisait une obligation à son plus proche parent de le venger."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Travaillez soigneusement à acquérir la vérité, la sagesse ; et quand vous l’aurez acquise, prenez garde de la perdre."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Donnez-le à moi qui suis la Sagesse."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "En perdant l’usage de la raison, qui sert à l’homme pour le conduire."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Peinture saisissante d’un vice qui est comme incorrigible."
+    ]
+   ]
+  },
+  "commentary/tours/pr/24": {
+   "16": [
+    [
+     "",
+     "Les justes tombent et pêchent sept fois, c’est-à-dire plusieurs fois. Les chutes néanmoins sont légères, et ils s’en relèvent."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Ajoutez :⟧ pour la tourner contre vous."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Cet éclat de grandeur et d’autorité qui les environne s’éteindra tout à coup, et ils tomberont dans un abîme de ténèbres."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Dieu et le roi."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "C’est comme un titre qui a rapport aux proverbes qui suivent."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le traite en véritable ami, et gagne son amitié."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Cet avis du Sage se rapporte à celui de Jésus-Christ dans l’Évangile (S. Luc, xiv, 28), que l’homme qui veut bâtir une tour doit supputer auparavant et à loisir la dépense qui y sera nécessaire, pour voir s’il aura de quoi l’achever."
+    ]
+   ]
+  },
+  "commentary/tours/pr/25": {
+   "7": [
+    [
+     "",
+     "Jésus-Christ dit la même chose. (S. Luc, xiv, 10.)"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le Sage nous apprend qu’il faut en tout modérer nos désirs, même dans les choses qui paraissent les meilleures ; car plus les choses nous flattent, plus l’excès nous en sera dangereux."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Non du feu de la colère de Dieu pour le punir, mais de celui d’une sainte colère qu’il concevra contre lui-même par la douleur d’avoir offensé un homme qui ne se venge de lui que par des bienfaits. (S. Augustin.)"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "De Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/pr/26": {
+   "6": [
+    [
+     "",
+     "Fait une fausse démarche, et se rend responsable de toutes les fautes de son envoyé."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "C’est une chose inutile et déraisonnable. Allusion à l’usage des gentils d’amasser des monceaux de pierres aux carrefours des chemins en l’honneur de leur dieu Mercure."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Il faut faire plus de cas d’un fou qui reconnaît sa folie que d’un sage présomptueux."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Et s’expose à en être mordu."
+    ]
+   ]
+  },
+  "commentary/tours/pr/27": {
+   "5": [
+    [
+     "",
+     "Dissimulé et non véritable, tel qu’est l’amour de celui qui n’ose reprendre son ami de ses défauts, de peur de le choquer."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Ajoutez :⟧ Mais allez plutôt voir votre ami, qui vous assistera et vous consolera mieux que votre frère."
+    ]
+   ]
+  },
+  "commentary/tours/pr/28": {},
+  "commentary/tours/pr/29": {
+   "18": [
+    [
+     "",
+     "Lorsque la religion tombe en décadence, que ses enseignements sont méprisés, le peuple n’a plus de frein, il se divise en mille sectes."
+    ]
+   ]
+  },
+  "commentary/tours/pr/30": {
+   "1": [
+    [
+     "",
+     "Il y a ici dans l’hébreu deux noms propres, dont la Vulgate traduit la signification. Selon plusieurs interprètes, ils désignent Salomon, qui fut fils de David, lequel avait fait entendre les oracles de la Sagesse divine."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Par moi-même. Cet humble aveu du Sage devrait être celui de tous ceux qui ne sont sages que selon le monde ; car la raison abandonnée à elle-même est incapable de résoudre les problèmes concernant la nature de Dieu, et ses rapports avec le monde."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ce nom est celui du Verbe, le Fils unique et éternel du Père, qui est descendu du ciel et a parlé aux hommes."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ceux-là ajoutent aux paroles de l’Écriture, qui, par les opinions fausses et humaines qu’ils mêlent à sa doctrine, détruisent la vérité qu’elle enseigne."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’est à Dieu que le Sage s’adresse."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "La cupidité."
+    ],
+    [
+     "",
+     "La vanité de l’esprit et la volupté du corps."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Il n’aurait pas accepté une place pour laquelle il n’était point fait."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Modérez-vous en toutes choses, surtout quand vous avez affaire à un homme bouillant, de peur que les querelles n’éclatent."
+    ]
+   ]
+  },
+  "commentary/tours/pr/31": {
+   "1": [
+    [
+     "",
+     "⟦Lamuel⟧ signifie ⟦consacré à Dieu⟧. C’est vraisemblablement un surnom de Salomon, que sa mère Bethsabée lui avait donné."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "De tous les hommes mortels, qui ne font que passer ; ou bien des étrangers, des orphelins."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ici commence l’éloge de la femme vertueuse, qui termine le livre. Chaque verset suit, dans la langue originale, l’ordre des lettres de l’alphabet hébreu, à l’exemple des psaumes appelés alphabétiques ; ce qui a fait appeler cet éloge l’alphabet d’or des femmes. L’Église l’a inséré dans l’office des saintes femmes."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Elle enrichira sa maison ; en sorte qu’il ne sera pas obligé d’aller dépouiller les autres."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Salomon marque ainsi la sage prévoyance de cette femme."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "C’est-à-dire au marchand. Les Chananéens étaient un peuple commerçant."
+    ]
+   ]
+  }
+ }
+}

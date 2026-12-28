@@ -1,0 +1,414 @@
+{
+ "documents": {
+  "commentary/tours/dt": {
+   "introduction": [
+    "Le Deutéronome, c’est-à-dire ⟦Seconde Loi⟧, est le dernier livre du Pentateuque. À la veille d’entrer dans la terre promise, Moïse y rappelle et y explique la loi aux Israélites nés dans le désert depuis la promulgation solennelle faite sur le mont Sinaï ; il y joint les prescriptions ajoutées par le Seigneur durant le long voyage de quarante ans dans l’Arabie Pétrée. Le Deutéronome contient en outre le récit de ce qui arriva pendant les deux mois qui précédèrent le passage du Jourdain."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Moïse rappelle aux Israélites ce qui leur arriva au départ de la montagne de Sinaï.",
+    "2": "Dieu défend aux Israélites de combattre les Iduméens, les Moabites et les Ammonites. Défaite de Séhon, roi des Amorrhéens.",
+    "3": "Défaite d’Og, roi de Basan ; son pays et celui de Séhon sont donnés en partage aux tribus de Ruben et de Gad, et à la moitié de la tribu de Manassé.",
+    "4": "Moïse exhorte Israël à observer les commandements. Trois villes de refuge établies au delà du Jourdain.",
+    "5": "Moïse expose de nouveau les préceptes du Décalogue devant tout le peuple. Frayeur dont avaient été frappés les Israélites lorsque Dieu leur fit entendre sa loi sur le mont Sinaï, au milieu des feux.",
+    "6": "Moïse exhorte les Israélites à aimer Dieu de tout leur cœur, et à ne servir que lui seul.",
+    "7": "Dieu commande aux Israélites d’exterminer les nations infidèles qu’il devait livrer entre leurs mains, et leur défend de contracter alliance avec ces peuples.",
+    "8": "Dieu rappelle à son peuple les biens et les maux qu’il a éprouvés pendant quarante ans dans le désert.",
+    "9": "Moïse rappelle aux Israélites le souvenir de leurs murmures et de leurs péchés, et particulièrement de l’adoration du veau d’or, pour les empêcher d’attribuer à leur justice la défaite des nations.",
+    "10": "Secondes tables de pierre sur lesquelles Dieu écrit la loi. Arche d’alliance. Lévites séparés des autres tribus. Craindre et aimer le Seigneur, et observer ses préceptes.",
+    "11": "Le peuple d’Israël devait attendre la bénédiction ou la malédiction du Seigneur, selon qu’il observerait ou violerait ses commandements.",
+    "12": "Dieu défend à Israël de lui offrir des victimes autre part que dans le lieu qu’il se choisirait lui-même pour y être adoré.",
+    "13": "Ceux qui détournaient les Israélites du culte du vrai Dieu, pour les engager dans l’idolâtrie, devaient être lapidés ; une ville qui tombait dans l’apostasie méritait d’être détruite.",
+    "14": "Animaux purs et animaux impurs.",
+    "15": "De la septième année ; remise générale des dettes parmi les Juifs ; liberté rendue aux esclaves hébreux. Premiers-nés consacrés au Seigneur.",
+    "16": "Des trois fêtes de Pâque, de la Pentecôte et des Tabernacles. Établissement des juges et des magistrats dans les villes.",
+    "17": "Juifs idolâtres punis de mort. Consulter les prêtres sur les choses douteuses, et obéir à leurs ordonnances. Élection d’un roi parmi les Juifs, et lois qu’il serait obligé d’observer.",
+    "18": "Partage des prêtres et des lévites. Défense de consulter les devins. Le grand Prophète, qui est Jésus-Christ, prédit par Moïse.",
+    "19": "Villes de refuge destinées à ceux qui avaient commis un homicide involontaire. Châtiment des faux témoins.",
+    "20": "Quels étaient les hommes propres au combat. Offrir la paix avant de combattre ses ennemis.",
+    "21": "Règle touchant le meurtre caché ; femmes prises à la guerre ; fils rebelle à son père.",
+    "22": "Charité envers le prochain. Déguisements défendus. Femmes accusées injustement. L’adultère puni de mort.",
+    "23": "Quels étaient ceux que l’on ne devait jamais admettre dans l’assemblée du Seigneur. Pureté que Dieu exigeait de son peuple. L’usure défendue.",
+    "24": "Règles touchant le divorce ; choses reçues en gage ; prix du travail des ouvriers ; charité envers les pauvres.",
+    "25": "Le nombre des coups à donner par sentence des juges est borné à quarante. Le frère de celui qui était mort sans enfants devait épouser sa veuve. Inégalité des poids et mesures abominable devant Dieu.",
+    "26": "Prémices offertes à Dieu en reconnaissance de ce qu’il avait délivré son peuple des mains de ses ennemis. Dîmes de la troisième année destinées aux pauvres.",
+    "27": "Autel qu’on doit dresser après avoir passé le Jourdain. Cérémonies qu’on doit observer en prononçant les bénédictions sur le mont Garizim, et les malédictions sur le mont Hébal.",
+    "28": "Abondance de biens promise à ceux qui observaient la loi.",
+    "29": "Alliance confirmée de nouveau entre Dieu et Israël. Terribles menaces contre les violateurs de cette alliance.",
+    "30": "Le Seigneur promet de se réconcilier avec son peuple, s’il revient à lui par la pénitence.",
+    "31": "Moïse, étant âgé de cent vingt ans, nomme Josué conducteur du peuple. Il écrit la loi et la donne aux prêtres, avec ordre de la lire tous les sept ans au peuple à la fête des Tabernacles, et de déposer le livre de la loi dans l’arche.",
+    "32": "Cantique de Moïse, où il représente toutes les faveurs que les enfants d’Israël ont reçues de Dieu ; leur extrême ingratitude, et les châtiments dont ils ont été punis. Il monte, avant de mourir, au haut de la montagne d’Abarim, d’où il pouvait voir le pays de Chanaan.",
+    "33": "Moïse bénit les douze tribus avant de mourir, et prédit ce qui doit leur arriver.",
+    "34": "Moïse regarde la terre promise et meurt. Sa sépulture ; deuil de tout Israël. Josué prend sa place. Éloge de Moïse."
+   }
+  },
+  "commentary/tours/dt/1": {
+   "1": [
+    [
+     "",
+     "Les Israélites étaient campés au delà du Jourdain par rapport à la terre de Chanaan. Si Moïse dit qu’ils se trouvaient ⟦vis-à-vis de la mer Rouge⟧, c’est pour indiquer le lieu du départ et le point extrême du voyage."
+    ]
+   ]
+  },
+  "commentary/tours/dt/2": {
+   "4": [
+    [
+     "",
+     "Les Iduméens refusèrent d’abord ce passage sur leurs terres ; ils l’accordent ensuite, à condition qu’il s’effectuerait à l’extrémité de leur pays."
+    ]
+   ]
+  },
+  "commentary/tours/dt/3": {
+   "25": [
+    [
+     "",
+     "Moïse avait toujours l’espérance de fléchir la justice de Dieu et d’entrer dans la terre promise. Il désirait ardemment voir la terre donnée aux patriarches, ses pères, et cette montagne sainte où Isaac fut conduit pour être immolé, et où, par l’esprit prophétique, il découvrait, dans un avenir éloigné, la grande victime, Jésus-Christ, s’immolant pour la rédemption des hommes."
+    ]
+   ]
+  },
+  "commentary/tours/dt/4": {
+   "6": [
+    [
+     "",
+     "Toute la sagesse et l’intelligence des hommes consiste à connaître Dieu et à accomplir sa volonté. (S. Ambr. ⟦in Coloss.⟧, cap. i.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ce privilège d’avoir Dieu présent au milieu de son peuple est bien plus sensible chez les chrétiens que chez les Juifs. Nous avons, en effet, Dieu résidant dans nos temples dans l’admirable sacrement de l’Eucharistie."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "De peur que la pente naturelle des Juifs à l’idolâtrie ne les portât à se faire quelque figure semblable, pour l’adorer au lieu de Dieu, qui est un pur esprit."
+    ]
+   ]
+  },
+  "commentary/tours/dt/5": {
+   "3": [
+    [
+     "",
+     "L’alliance contractée avec Dieu concernait moins nos pères, qui sont morts dans le désert, que nous, qui leur survivons et devons prendre possession de la terre promise. Beaucoup d’Israélites, parmi ceux qui entouraient Moïse, avaient été témoins de la promulgation de la loi sur le mont Sinaï. Ils étaient alors âgés de moins de vingt ans."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "On trouve ici dans l’expression quelques variantes propres à expliquer les commandements tels qu’ils sont exposés dans l’Exode, ch. xx, v. 3 et suiv."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le motif indiqué ici pour engager les Israélites à observer le jour du sabbat n’exclut pas les autres, notamment le commandement de Dieu après la création du monde. (Gen., ii, 3. – Exode, xx, 8.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/6": {
+   "13": [
+    [
+     "",
+     "Dieu défend de jurer par le nom des faux dieux. Quand la nécessité l’exige, il faut prendre à témoin le nom du vrai Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/dt/7": {
+   "2": [
+    [
+     "",
+     "Ces peuples sont punis si sévèrement par Dieu à cause de leur idolâtrie et de la dépravation horrible dans laquelle ils étaient tombés."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Dieu défend aux Israélites d’emporter les métaux précieux ou les autres ornements qui faisaient partie des idoles, pour les éloigner des superstitions païennes, et bannir du milieu d’eux jusqu’au souvenir des coutumes impures qui accompagnaient le culte des idoles."
+    ]
+   ]
+  },
+  "commentary/tours/dt/8": {
+   "15": [
+    [
+     "",
+     "Espèce de serpent très-petit, dont la morsure cause une soif mortelle. Le mot grec ⟦dipsa⟧ signifie ⟦soif⟧."
+    ]
+   ]
+  },
+  "commentary/tours/dt/9": {},
+  "commentary/tours/dt/10": {},
+  "commentary/tours/dt/11": {
+   "2": [
+    [
+     "",
+     "Beaucoup d’enfants étaient nés depuis la sortie d’Égypte, pendant les quarante ans que les Israélites furent errants dans le désert. Les enfants âgés de quinze à vingt ans lorsque leurs pères furent condamnés, en punition de leurs murmures, à mourir dans la solitude, avaient été témoins oculaires des prodiges opérés en Égypte et durant la longue pérégrination des bords de la mer Rouge aux rives du Jourdain."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les Égyptiens étaient affaiblis, et les Israélites n’avaient plus rien à redouter de leur part."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "C’est ce qui fut accompli, selon saint Augustin, sous le règne de David et de Salomon, qui rendirent tributaires tous les peuples de ce pays. Saint Jérôme dit que l’infidélité d’Israël empêcha l’entier accomplissement de la promesse de Dieu. (S. Aug. ⟦de Civit. Dei⟧, lib. XVII, cap. ii. – S. Hieron. ⟦Epist.⟧ cxxvi.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/12": {
+   "5": [
+    [
+     "",
+     "L’arche d’alliance était la demeure propre du Seigneur, ainsi que le tabernacle où l’arche devait être déposée. Dieu y manifestait spécialement sa volonté et y faisait éclater la grandeur de son nom par des prodiges et des grâces sans nombre."
+    ]
+   ]
+  },
+  "commentary/tours/dt/13": {
+   "15": [
+    [
+     "",
+     "Chaque Israélite, en pareille occasion, ne devait pas agir de son autorité privée. Le magistrat devait prendre des informations exactes, prononcer la sentence et veiller à l’exécution."
+    ]
+   ]
+  },
+  "commentary/tours/dt/14": {
+   "5": [
+    [
+     "",
+     "Comme nous en avons fait l’observation précédemment, la traduction de ces noms d’animaux sur l’hébreu n’est pas sans quelques incertitudes."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Cette dîme était différente de celle qui se payait aux lévites, et qui faisait leur partage. (S. Aug. ⟦Quœst.⟧ 20. – Joseph. ⟦Antiquit.⟧, lib. IV.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/15": {
+   "1": [
+    [
+     "",
+     "La septième année, ou l’année sabbatique, était celle des remises ordinaires. L’année du jubilé était celle des grandes remises."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Que votre charité fasse en sorte, autant qu’il sera en votre pouvoir, que vos frères ne soient pas accablés par la pauvreté. Bannissez en quelque façon la pauvreté du milieu de vous par l’abondance de votre charité : nonobstant tous vos soins, il se trouvera toujours, comme il est dit au verset 11, des pauvres qui seront un sujet d’exercice continuel à cette même charité. (Tertull. ⟦adv. Marcion.⟧, lib. IV, cap. xvi.)"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Les interprètes pensent communément qu’on ne perçait pas l’oreille des femmes en signe de servitude."
+    ]
+   ]
+  },
+  "commentary/tours/dt/16": {
+   "2": [
+    [
+     "",
+     "Quoique l’immolation de l’agneau fût l’essentiel de la solennité de la Pâque, on ne laissait pas d’immoler encore durant les sept jours de la même solennité beaucoup d’autres animaux. C’est donc de ces sacrifices que l’on doit entendre la pâque dont il est parlé ici, et non de la principale immolation pascale. (S. Aug. ⟦Quœst.⟧ 24.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/17": {
+   "12": [
+    [
+     "",
+     "Ce juge, selon les uns, est le même que le pontife, qui avait dans l’ancienne loi le pouvoir de condamner à la mort ceux qui avaient violé les préceptes de cette loi. D’autres néanmoins entendent par ce juge le magistrat séculier. Il est aisé d’accorder ces différents sentiments. Il y a deux choses : le commandement du pontife, que le juge a consulté, et l’arrêt du juge en conséquence de la consultation du pontife ; c’est en ce sens qu’en méprisant le juge on méprise le pontife."
+    ]
+   ]
+  },
+  "commentary/tours/dt/18": {
+   "15": [
+    [
+     "",
+     "Ce prophète, selon l’Écriture et les saints Pères, est Jésus-Christ même. (S. Jean, i, 45 ; v, 46. – Act. des Ap., iii, 22 ; vii, 37. – S. Ignat. ⟦ad Antioch.⟧ – Clem. Alex. ⟦Pœdag.⟧, lib. IV, cap. vii. – Tertull. ⟦contra Marc.⟧, lib. IV, cap. xxii. – Orig. ⟦in Joan.⟧, sect. VII. – S. Cypr. ⟦adv. Jud.⟧, lib. I, cap. xviii. – S. Ambr. ⟦in Coloss.⟧, cap. I. – S. Chrysost, tom. V, p. 730. – S. Aug. ⟦contra Faust.⟧, lib. XVI, cap. xv, xviii et xix. Jésus-Christ était semblable à Moïse en tant qu’homme, en tant que couvert de la ressemblance du péché, et en tant que médiateur entre Dieu et les hommes, quoique d’une manière sans comparaison plus excellente. (S. Aug. ⟦contra Faust.⟧, lib. XVI.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/19": {
+   "21": [
+    [
+     "",
+     "Il s’agit d’une punition autorisée par les magistrats."
+    ]
+   ]
+  },
+  "commentary/tours/dt/20": {
+   "6": [
+    [
+     "",
+     "Voy. Lévit., v. xix, ch. 25."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "C’était un moyen d’adoucir les habitudes de la guerre, alors très-cruelles."
+    ]
+   ]
+  },
+  "commentary/tours/dt/21": {
+   "3": [
+    [
+     "",
+     "Quoique la proximité de la ville ne fût pas une preuve que le meurtrier fût de cette ville, c’était au moins engager par là les magistrats et les anciens à veiller avec plus de soin pour empêcher tous les désordres qui auraient pu se commettre aux environs."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Pour donner le temps à cette femme de se préparer à embrasser le judaïsme, et à son maître de se refroidir dans son amour, s’il n’était pas bien réglé."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’était par tolérance que les Israélites pouvaient renvoyer une esclave devenue leur femme. Autrement, abusant de leur droit primitif, ils auraient pu la vendre, ou même la faire mourir."
+    ]
+   ]
+  },
+  "commentary/tours/dt/22": {
+   "8": [
+    [
+     "",
+     "En Palestine, les toits des maisons étaient en terrasse. On y montait parfois le jour et on y dormait souvent la nuit, durant la saison des grandes chaleurs. La précaution exigée ici était importante pour éviter tout accident."
+    ]
+   ]
+  },
+  "commentary/tours/dt/23": {},
+  "commentary/tours/dt/24": {
+   "1": [
+    [
+     "",
+     "Jésus-Christ déclare que cette ordonnance de Moïse était plutôt une permission accordée à la dureté du cœur des Juifs, qu’un précepte donné au peuple de Dieu. (S. Marc, x, 5.) Elle tendait à empêcher un plus grand mal, qui était la haine et le meurtre des premières femmes. (S. Chrysost. ⟦Lib. Repud.⟧ – S. Hieron. ⟦in Matth.⟧, cap. xix.) Il n’était permis qu’aux docteurs de la loi d’écrire les caractères hébraïques. Ainsi le mari était renvoyé à ces sages interprètes de la loi pour rédiger l’écrit de divorce, afin de rendre la chose plus difficile, et de lui donner le moyen de ne rien faire avec précipitation. (S. Aug. ⟦contra Faust.⟧, lib. XIX, cap. xxvi. – ⟦De Bon. conjug.⟧, cap. viii.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les anciens, comme nous l’avons indiqué dans une note précédente, faisaient usage d’un moulin à bras pour moudre les grains nécessaires à la subsistance de la famille. Ce moulin était composé de deux pierres ; la première, se terminant en cône obtus, entrait dans la pierre inférieure, taillée en entonnoir, où l’on plaçait les grains destinés à être broyés. La pierre supérieure était mise en mouvement au moyen d’un manche en bois. L’action assez pénible de mouvoir cet instrument grossier était le partage des femmes et des esclaves."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "On ne saurait trop faire remarquer le souci que prend la loi mosaïque des pauvres et des faibles : c’était un prélude à la charité de l’Évangile."
+    ]
+   ]
+  },
+  "commentary/tours/dt/25": {},
+  "commentary/tours/dt/26": {
+   "14": [
+    [
+     "",
+     "Cette protestation publique était propre à éloigner les Israélites des coutumes idolâtriques des peuples du voisinage. Chacun, en faisant son offrande, prenait Dieu à témoin qu’il n’avait rien détourné pour des usages impurs, c’est-à-dire pour le culte des idoles et les cérémonies infâmes qui les accompagnaient. Il affirmait en même temps qu’il n’avait point fait de festins funèbres, suivant la pratique des nations adonnées aux superstitions païennes. (S. Aug. ⟦Quœst.⟧ 47.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/27": {},
+  "commentary/tours/dt/28": {
+   "46": [
+    [
+     "",
+     "Les calamités effroyables qui tombèrent sur le peuple juif, surtout à l’époque du siège qui précéda la ruine de Jérusalem, portent évidemment le signe de la colère céleste. (Voy. Rom., xi.)"
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "Voy. Lament., iv, 10. – Baruch, ii, 3. – IV Rois, vi, 28. – Joseph. ⟦de Bello jud.⟧, lib. VII, cap. viii."
+    ]
+   ],
+   "68": [
+    [
+     "",
+     "Après la prise de Jérusalem par Titus, une foule de malheureux Juifs furent transporté par mer en Égypte, où personne ne voulait les acheter. (Joseph. ⟦de Bello jud.⟧, lib. VI, cap. xliv.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/29": {
+   "4": [
+    [
+     "",
+     "Ils avaient vu tous ces signes des yeux du corps, mais non des yeux de l’intelligence. Telle était la dureté de leur cœur, qu’ils oubliaient bientôt les bienfaits dont le Seigneur les comblait, et murmuraient quand tout n’arrivait pas selon leurs désirs. Ainsi Dieu, par ses prodiges, n’avait pas réussi à leur ouvrir les yeux de l’esprit pour les rendre dociles à sa parole."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Le texte hébreu signifie littéralement ⟦afin d’unir celle qui est ivre à celle qui a soif⟧, c’est-à-dire : ⟦afin que celui qui est ivre mène à sa ruine celui qui est altéré⟧ ; en d’autres termes : le pécheur entraîne l’innocent, et tous deux tombent dans l’idolâtrie."
+    ]
+   ]
+  },
+  "commentary/tours/dt/30": {
+   "3": [
+    [
+     "",
+     "Néhémie reconnaît lui-même, au commencement de son livre, que cette prédiction de Moïse fut accomplie lorsque le peuple revint de la captivité de Babylone. (Néhém., i, 8.)"
+    ]
+   ]
+  },
+  "commentary/tours/dt/31": {
+   "17": [
+    [
+     "",
+     "Expression souvent employée dans la sainte Écriture pour marquer la colère divine ; elle est opposée à cette locution : « Je lui montrerai mon visage, je ferai luire mon visage sur lui, » qui exprime la protection de Dieu."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Le cantique dont parle ici Moïse par anticipation se trouve au ch. xxxii, v.1-43. C’est incontestablement un des plus beaux monuments de la piété envers Dieu et de la poésie religieuse."
+    ]
+   ]
+  },
+  "commentary/tours/dt/32": {},
+  "commentary/tours/dt/33": {
+   "2": [
+    [
+     "",
+     "C’est-à-dire, de saints anges, dont il est dit même que la loi fut donnée par leur ministère. (Galat., iii, 19.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Selon l’imprécation que Jacob son père avait faite contre lui. (Voy. Gen., xlix, 4.)"
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "La tribu de Lévi témoigna ne connaître ni père, ni mère, ni enfants, lorsqu’il s’agit de venger les intérêts du Seigneur. (Exode, xxxii, 27, 28.)"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Moïse, le docteur ou législateur d’Israël, mourut et fut enseveli dans le pays de Gad, c’est-à-dire au delà du Jourdain."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "À cause de la quantité d’oliviers qui seront dans son pays."
+    ]
+   ]
+  },
+  "commentary/tours/dt/34": {
+   "12": [
+    [
+     "",
+     "Saint Jérôme pense qu’Esdras ajouta les détails relatifs à la mort, à la sépulture et au deuil de Moïse. D’autres interprètes de la sainte Écriture croient que ce fut Josué, et regardent même ce chapitre xxxiv du Deutéronome comme le premier du livre de Josué. Quoi qu’il en soit, l’éloge de Moïse fut inspiré par le Saint-Esprit."
+    ]
+   ]
+  }
+ }
+}

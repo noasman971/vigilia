@@ -1,0 +1,496 @@
+{
+ "documents": {
+  "commentary/vigouroux/est": {
+   "introduction": [
+    "L’auteur du livre d’Esther est inconnu. Le Talmud l’attribue à la grande Synagogue ; Clément d’Alexandrie, Aben Esra, etc., à Mardochée. Le ch. ix, 20, semble appuyer cette dernière opinion, mais le v. 31 du même chapitre prouve que la fin, du moins, n’est pas de lui. On peut cependant admettre que la plus grande partie de cette histoire a été rédigée par Mardochée.",
+    "Ce qui est certain, c’est que la forme même du récit suppose que l’empire perse est encore debout, car le narrateur en connaît parfaitement les coutumes, ainsi que les habitudes et la cour ; il en appelle de plus aux annales des Mèdes et des Perses, x, 2. Il écrivait donc en Perse, à Suse même ; ce qui est confirmé, en outre, par l’absence d’allusions à Juda et à Jérusalem ; on ne peut même douter qu’il n’ait vécu à la cour, à cause des détails circonstanciés qu’il donne sur le grand banquet d’Assuérus, de la connaissance qu’il a des noms des grands officiers et des eunuques, de la femme et des enfants d’Aman, etc.",
+    "Le style, dans le texte original, est simple et généralement pur, mélangé seulement de quelques mots perses et de quelques expressions araméennes, comme on en trouve dans Esdras et dans certaines parties des Paralipomènes.",
+    "Le nom de Dieu ne se trouve pas une seule fois dans la partie protocanonique du livre d’Esther, peut-être parce qu’elle fut écrite à Suse, au milieu des païens ; mais s’il n’y est pas nommé, il paraît partout : c’est sa Providence qui dispose tous les événements et qui fait triompher les Juifs des pièges de leurs ennemis.",
+    "À la fin du livre d’Esther, S. Jérôme a placé un certain nombre de fragments dont nous ne possédons plus le texte original ; ils se lisent dans la Bible grecque, et ils avaient été traduits, de cette dernière source, dans l’ancienne Italique. Ces fragments sont rejetés par les protestants comme apocryphes. Ils forment la partie deutérocanonique du livre d’Esther et on y lit plusieurs fois le nom de Dieu. L’Église les range parmi les récits inspirés, de même que les autres parties de la Sainte Écriture.",
+    "La scène se passe à la cour d’Assuérus (hébreu Akhaschvérosch). Assuérus est Xerxès Ier, fils de Darius Ier, fils d’Hystaspe, qui régna de l’an 485 à l’an 465 avant J.-C. La forme hébraïque Akhaschvérosch correspond à la forme perse Kschayarscha, en la faisant précéder de l’aleph prosthétique. Ce qui est dit de l’étendue de l’empire perse, des usages de la cour et enfin de l’humeur capricieuse d’Assuérus, convient parfaitement à Xerxès. Les auteurs grecs et latins, en citant d’autres traits de son caractère, nous le présentent sous le même jour que l’écrivain hébreu : sensuel, vindicatif, cruel, extravagant. Assuérus régnait depuis l’Inde jusqu’à l’Éthiopie, sur 127 provinces, qu’il ne faut pas confondre avec les 20 satrapies que Darius, fils d’Hystaspe, avait établies dans ses États. Les provinces étaient les subdivisions géographiques et ethnographiques de l’empire ; les satrapies étaient une division administrative plus générale, faite en vue du prélèvement des tributs.",
+    "Au moment où commence le récit, Assuérus est à Suse, capitale de la province de Susiane, ville forte, où le roi des Perses passait plusieurs mois de l’année. La troisième année de son règne, 482 avant J.-C., il donna un splendide festin à tous les grands de son royaume, pendant cent quatre-vingt jours, ce qu’il faut entendre en ce sens qu’ils vinrent les uns après les autres et que des premiers aux derniers invités, il s’écoula un espace de cent quatre-vingts jours.",
+    "La reine Vasthi, en ancien perse, ⟦Vahista⟧, ⟦excellente⟧, donna aussi un banquet à ses femmes. La reine prenait d’ordinaire ses repas avec le roi, mais non dans les festins publics. Assuérus lui ordonna de venir montrer sa beauté à ses convives, elle refusa, non sans raison, de paraître devant des gens ivres. Le message lui avait été apporté par les sept eunuques, dont le nombre correspond à celui des sept Anischaspands. Le roi, irrité de sa désobéissance, la répudia.",
+    "Par une permission particulière de la Providence, une Juive, nommée Édissa, ⟦myrte⟧, qui prit le nom perse d’Esther ou Astre, remplaça comme reine la fière Vasthi, en 479 ou 478. C’était la nièce, de Mardochée. Dieu préparait ainsi la délivrance des Juifs, comme on va le voir dans le récit sacré."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Festin donné par Assuérus. La reine Vasthi refuse d’y venir. Assuérus la répudie.",
+    "2": "Esther devient l’épouse d’Assuérus. Mardochée découvre la conspiration de deux eunuques.",
+    "3": "Festin donné par Assuérus. La reine Vasthi refuse d’y venir. Assuérus la répudie.",
+    "4": "Consternation des Juifs. Mardochée instruit Esther de ce qui se passait. Elle se dispose à aller trouver le roi.",
+    "5": "Esther se présente devant Assuérus, et le prie de venir u festin qu’elle lui a préparé. Aman prend la résolution de faire pendre Mardochée.",
+    "6": "Honneurs rendus à Mardochée. Confusion d’Aman.",
+    "7": "Esther découvre au roi l’entreprise d’Aman. Aman est pendu à la potence qu’il avait fait dresser pour Mardochée.",
+    "8": "Élévation de Mardochée. Édit en faveur des Juifs.",
+    "9": "Les Juifs, suivant l’ordre du roi, tuent tous ceux qui avaient conspiré leur perte. Ils établissent une fête en mémoire de leur délivrance.",
+    "10": "Grandeur d’Assuérus. Puissance de Mardochée. Explication d’un songe qu’il avait eu.",
+    "11": "Autre songe de Mardochée.",
+    "12": "Mardochée découvre une conspiration que deux eunuques d’Assuérus avaient formée contre lui.",
+    "13": "Édit contre les Juifs. Prière de Mardochée.",
+    "14": "Pénitence d’Esther ; sa prière avant d’aller trouver le roi Assuérus.",
+    "15": "Avis de Mardochée à Esther après l’édit qu’Aman fit porter contre les Juifs. Ce qui se passa lorsqu’Esther parut devant Assuérus.",
+    "16": "Édit en faveur des Juifs."
+   }
+  },
+  "commentary/vigouroux/est/1": {
+   "1": [
+    [
+     "",
+     "* ⟦Assuérus⟧. Xerxès Ier. Voir l’⟦Introduction⟧, p. 229."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Suse⟧, capitale de la Susiane, sur l’Eulæus, une des résidences des rois de Perse."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le roi voulut que pendant cent quatre-vingts jours, son palais fût ouvert à tous les seigneurs de son vaste empire qui venaient le complimenter sur son avènement au trône et que pendant ce temps ils y fussent magnifiquement traités à mesure qu’ils arrivaient."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Remarquons bien que le texte ne dit pas que tous les habitants de Suse se trouvèrent en même temps réunis dans le vestibule du jardin. On peut donc légitimement supposer que le peuple fut distribué en sept bandes différentes dont chacune avait son jour, pour éviter la confusion, et qu’on partagea ensuite les convives de chaque bande en plusieurs repas, dans le même jour."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Un pavé d’émeraude et de marbre de Paros⟧ en mosaïque. De Paros est un mot ajouté par la Vulgate."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Que chacun prît ce qu’il voudrait⟧. Assuérus voulut bien en cette circonstance déroger à la coutume des Perses en vertu de laquelle les convives devaient boire autant que le roi du festin l’ordonnait."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Vasthi⟧. Voir l’Introduction."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Vasthi refusa⟧ ; fondée sur la loi qui ne permettait pas aux femmes en dignité de se montrer dans les festins."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Qui voyaient⟧, etc. ; qui avaient l’honneur de voir le roi, ou qui étaient toujours près de lui. Comparer à 1 Esdras, 7, 14."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Quelle sentence⟧, etc., est le complément direct de : ⟦Il demanda⟧, qui se trouve au vers. 13."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦De vous⟧ ; littér. et par hébraïsme ⟦de votre face⟧."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Toutes les provinces de votre empire⟧ ; littér. et par hypallage, ⟦tout l’empire de vos provinces⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/2": {
+   "5": [
+    [
+     "",
+     "Voir Esther, 11, 2. – * ⟦Mardochée⟧, à l’époque où commence notre histoire, était déjà très âgé, selon plusieurs interprètes, qui entendent les versets 5 et 6 en ce sens qu’il avait été transporté de Jérusalem du temps de Jéchonias, c’est-à-dire en 599 ; il aurait eu ainsi alors plus de 120 ans. Mais il est plus naturel de rapporter le verset 6, lequel avait été transféré, à Cis, son arrière grand-père. Son nom de Mardochée, qui est babylonien et non palestinien, semble indiquer qu’il était né en Babylonie."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir 4 Rois, 24, 15 ; Judith, 11, 4."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Esther⟧. Sur le nom d’Esther, voir l’Introduction p. 230."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Ses portions⟧ ; c’est-à-dire tout ce qui concernait sa nourriture, sa table, ou bien, selon d’autres interprètes, tout ce qu’il était convenable de lui donner selon son rang."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Le dixième mois⟧ commençait à la nouvelle lune de septembre."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Et la fit régner⟧. On objecte que suivant Hérodote, après la mort du mage Smerdis, il fut arrêté solennellement que le roi ne pourrait prendre de femme que dans la maison des sept prétendants au trône. On objecte encore qu’il n’est nullement probable qu’Assuérus ait voulu choisir pour reine une femme juive. Mais d’abord est-il bien sûr que l’obligation de n’épouser qu’une femme appartenant à la maison des sept prétendants ne regardait pas uniquement le successeur de Smerdis ? Il n’est pas plus sûr que, lors même que la convention eût été générale et sans restriction, les princes qui vinrent après lui la crurent obligatoire pour eux et consentirent à s’y soumettre. Enfin on sait que les souverains d’Asie, entièrement plongés dans la volupté, ne consultaient que leurs passions et que, par conséquent, ils ne pouvaient être qu’indifférents sur leur famille et leur religion. Cette considération explique encore comment Assuérus a pu épouser une Juive, d’autant plus qu’Esther cherchait elle-même à cacher son extraction, ainsi que le lui avait prescrit Mardochée, son oncle (vers. 20)."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/3": {
+   "1": [
+    [
+     "",
+     "* ⟦Aman⟧. Quelques temps après l’élévation d’Esther à la dignité de reine et le service rendu au roi par Mardochée, Assuérus choisit pour premier ministre un Mède nommé Aman, originaire de la province d’Agag. « On a longtemps cru que Haman, fils d’Hamadâtha, dont le nom a reçu une si triste célébrité, était Amalékite, car l’un des rois d’Amalec s’appelait Agag. Et puisque déjà dans l’antiquité les noms d’Ésaü, d’Amalec, étaient pris comme les désignations des païens d’Europe, les Septante traduisent l’hébreu ⟦Agagi⟧ par Μαχεδῶν, le Macédonien. Néanmoins, le nom de Haman, ainsi que celui de son père, trahit une origine médo-perse. Nous savons maintenant, par les inscriptions de Khorsabad, que le pays d’Agag composait réellement une partie de la Médie. Or, voilà donc une nouvelle circonstance qui montre, jusque dans ses moindres détails, la valeur historique du livre d’Esther. » (Oppert.) – On voit par là que l’objection faite contre Esther, 16, 10, et tirée de ce que, dans ce passage, Aman est qualifié de Macédonien, est sans valeur. Ce passage ne contredit pas, comme on le prétendait, Esther, 3, 1, 10 ; 8, 3 ; 9, 6, 24. Le mot de Macédonien, dans le chapitre 16, vient de ce que les traducteurs grecs, d’après lesquels a été faite la version de ce chapitre 16, ont rendu à tort, ici comme à Esther, 9, 23 (24), le mot Agagite par Macédonien."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Le seul Mardochée ne fléchissait point le genou⟧, sans doute parce qu’il considérait cette prostration comme un acte d’idolâtrie. Les Spartiates refusèrent de rendre à Xerxès un hommage semblable."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le mois de ⟦Nisan⟧ commençait à la nouvelle lune de mars, et le mois d’⟦Adar⟧, à la nouvelle lune de février. – ⟦Phur⟧ ; mot persan qui a été adopté par les Hébreux. Comparer à Esther, 9, 24. – On tirait douze sorts, pour les douze mois de l’année."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Je pèserai⟧ ; c’est-à-dire ⟦je donnerai le poids, je payerai⟧. – ⟦Dix mille talents⟧. Si c’étaient les talents d’argent des Hébreux, ils feraient environ 44 145 000 fr. ; mais s’il s’agissait des talents babyloniens, les dix mille donneraient tout au plus 21 000 000 de fr. Quoi qu’il en soit, Aman espérait recueillir de la confiscation des Juifs mis à mort la somme qu’il promettait."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦L’anneau⟧. Il lui donnait ainsi tout pouvoir."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Le treizième jour du douzième mois⟧. Onze mois devaient donc s’écouler entre la date du décret et son exécution. On a trouvé ce délai invraisemblable, mais l’explication nous en est fournie par le texte lui-même. Les Perses consultaient le sort dans les affaires graves ; le sort, en cette circonstance, ayant indiqué le douzième mois, appelé Adar, il était nécessaire d’attendre cette date. – Aman fait porter l’ordre par des courriers dans tout le royaume. Ces courriers avaient été institués par Cyrus."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/4": {
+   "4": [
+    [
+     "",
+     "⟦Les jeunes filles⟧ ; les filles attachées au service."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Le vestibule⟧, etc. ; c’est-à-dire le vestibule qui précédait immédiatement la chambre où était le roi."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Plutôt que tous les autres Juifs⟧ ; c’est-à-dire à l’exclusion de tous les autres Juifs, si tous les Juifs périssent."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Trois jours et trois nuits⟧. Cela doit s’entendre d’une partie de deux nuits et d’un jour entier ; puisqu’Esther mangea avec le roi, avant même que le troisième jour fût passé (voir Esther, 5, 1). Comparer à Matthieu, 12, 40. – ⟦À la mort et au péril⟧ ; hébraïsme, pour ⟦au péril de la mort⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/5": {
+   "4": [
+    [
+     "",
+     "Le vestibule, etc. Voir Esther, 4, 11."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Une croix⟧. Le texte hébreu porte la croix, avec l’article déterminatif, parce que le mot croix est virtuellement renfermé dans le terme générique potence qui précède."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/6": {
+   "8": [
+    [
+     "",
+     "⟦Que le roi monte⟧ ; littér., ⟦qui est de la selle du roi⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/7": {
+   "1": [
+    [
+     "",
+     "⟦Boire⟧, signifie ici, comme souvent ailleurs, ⟦prendre un repas, faire un festin⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦On couvrit⟧, etc. Comme c’était une coutume assez générale dans l’antiquité de couvrir la tête de ceux qu’on menait ou qu’on destinait au supplice, bien des interprètes pensent que le visage d’Aman, ainsi couvert, était un signe du châtiment qui lui était réservé mais d’autres prétendent qu’on voila le visage d’Aman, parce qu’ayant offensé et irrité le roi, il s’était rendu indigne de le voir."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/8": {
+   "3": [
+    [
+     "",
+     "* ⟦Agagite⟧, du pays d’Agag. Voir, la note sur Esther, 3,1."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Le troisième mois, Siban⟧ ou ⟦Sivan⟧, commençait à la nouvelle lune de mai. – ⟦À une province et à une province⟧, hébraïsme, pour ⟦à chaque province⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦De défendre⟧, etc. ; littér. et par hébraïsme, ⟦de se tenir debout pour leurs âmes⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Du douzième mois, Adar⟧. Voir Esther, 3, 7."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/9": {
+   "6": [
+    [
+     "",
+     "⟦L’Agagite⟧. Voir Esther, 8, 3."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Esther pouvait avoir un motif suffisant de faire cette demande : elle pouvait croire en effet que soixante-quinze mille personnes devaient être sacrifiées à la conservation de trois ou quatre millions de Juifs répandus dans tout l’empire, et que cette mesure était nécessaire à la sûreté de son peuple, qui s’était trouvé à la veille d’une extinction totale, et qui pouvait encore y être exposé."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Défendirent leur vie⟧. Voir Esther, 8, 11. – * ⟦Soixante-quinze mille de tués⟧. Ce nombre n’a rien d’incroyable, réparti sur l’étendue de l’empire perse. Mithridate, roi de Pont, fit massacrer, en un seul jour, dans son royaume, 80 000 Romains. On a reproché aux Juifs de s’être laissé entraîner en cette circonstance par la cruauté et la vengeance ; on a, en particulier, blâmé Esther d’avoir demandé pour eux, à son époux, la permission de continuer à Suse le massacre, pendant un autre jour, voir Esther, 9, 13. Mais on oublie que les coreligionnaires de Mardochée, dans la capitale comme ailleurs, ne faisaient que se défendre : la reine sollicite l’autorisation de faire le lendemain ce qui a été fait le même jour, voir Esther, 9, 13 ; c’est-à-dire de défendre leur vie, voir Esther, 8, 11 ; sa prière suppose que les habitants de Suse voulaient le lendemain renouveler leurs attaques contre ceux qu’ils haïssaient, non seulement sans doute à cause de leur nationalité, mais aussi à cause de leur religion."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Phur⟧. Voir 3, 7. – ⟦Phurim⟧ ; plur. hébreu de ⟦Phur⟧. – ⟦Dans le rouleau⟧, etc. Les ⟦lettres⟧ et les ⟦livres⟧ qui sont souvent exprimés en hébreu par le même mot, s’écrivaient sur des feuilles de papyrus, de parchemin, etc. On les roulait autour d’un bâton (de la le mot ⟦rouleau⟧ ou ⟦volume⟧), et quand elles étaient ainsi roulées, on les arrêtait avec un petit cordon ; ce qui faisait qu’on pouvait facilement y apposer un sceau."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Ces jours ont été appelés Phurim⟧, c’est-à-dire la fête des Phurim. La fête des Phurim est encore célébrée dans les synagogues. Le 13 adar, veille de la fête, est un jour de jeûne. Le soir de ce jour, la fête commence, et le livre d’Esther est lu en entier. Le lecteur prononce très rapidement le passage Esther, 9, 7-9, dans lequel on trouve les noms d’Aman et de ses fils, et, autant que possible, sans reprendre haleine, pour signifier qu’ils furent pendus tous à la fois. Pendant ce temps les assistants font du bruit. Cette lecture est répétée de la même manière le matin du 14 adar. La soirée se passe dans de grandes réjouissances. – Les manuscrits hébreux reproduisent les versets 7 à 9 du chapitre 9 sous forme de trois colonnes perpendiculaires, comme pour représenter les dix fils d’Aman, pendus à trois cordes parallèles, au nombre de 3, 3 et 4."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Cet écrit⟧ ; la lettre de Mardochée. – ⟦Et qui demandent⟧, etc. ; c’est-à-dire, que ces jours de fête devront se renouveler tous les ans, sans jamais y manquer, à l’époque fixée, qui est le quatorze et le quinze du mois d’Adar."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Dans le langage ordinaire de l’Écriture, les mots ⟦paix⟧ et ⟦vérité⟧ signifient, l’un toute sorte de prospérité, et l’autre, la fidélité à s’acquitter de ses promesses."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Les cris⟧ vers le Seigneur ; c’est-à-dire les prières faites à haute voix. La fête des sorts se célèbre encore aujourd’hui chez les Juifs avec la plus grande solennité."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/10": {
+   "3": [
+    [
+     "",
+     "J’ai traduit avec une entière fidélité ce qui se trouve dans l’hébreu. Mais ce qui suit, je l’ai trouvé écrit dans l’édition Vulgate, où il est contenu en langue grecque et en caractères grecs. Cependant, à la fin du livre, se trouvait placé ce petit chapitre, que, selon notre coutume, nous avons marqué d’un obèle, c’est-à-dire d’une petite broche."
+    ],
+    [
+     "",
+     "⟦La paix⟧. Voir, sur ce mot, Esther, 9, 30."
+    ],
+    [
+     "",
+     "⟦J’ai traduit⟧, etc. Cette observation ainsi que les autres de même nature qu’on lit dans ce chapitre et les suivants sont de saint Jérôme. Quant à l’édition Vulgate dont il parle, c’est l’ancienne version italique qui était la plus commune de son temps. – ⟦Mais ce qui suit⟧ ; c’est-à-dire depuis le vers. 3 de ce chap. 10 jusqu’à 11, 1. C’est en effet à ce vers. 4 que commence la partie deutérocanonique, qui se compose de sept fragments, et que les protestants rangent à tort parmi les livres apocryphes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/11": {
+   "1": [
+    [
+     "",
+     "Ce commencement aussi était dans l’édition Vulgate ; mais il ne se trouve ni dans l’hébreu ni dans aucun interprête."
+    ],
+    [
+     "",
+     "⟦Ce commencement⟧ aussi était dans l’édition Vulgate ; mais il ne se trouve ni dans l’hébreu ni dans aucun interprète ; c’est-à-dire depuis le vers. 2 de ce chap. 11 jusqu’au chap. 12, 6. – * Ce verset forme le titre du livre d’Esther dans la version grecque, où il est placé en tête. Le Ptolémée mentionné ici est Ptolémée VI Philométor qui régna de 181 à 146 avant Jésus-Christ. C’est sous le règne de ce prince qu’on porta en Égypte la traduction grecque du livre d’Esther, mais le livre lui-même existait en hébreu depuis longtemps."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 4 Rois, 24, 15 ; Esther, 2, 6."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/12": {
+   "1": [
+    [
+     "",
+     "Voir Esther, 2, 21 ; 6, 2."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Artaxerxès très grand⟧. Le nom d’Artaxerxès, qui se lit ici et dans tous les Appendices, vient des Septante ; il est certain qu’il répond là, comme dans les chapitres précédents, à Xerxès. La version grecque a traduit à tort Akhaschvérosch par Artaxerxès, dans tout le cours de ce livre, et comme cette partie de notre traduction latine est faite sur les Septante, elle porte le nom d’Artaxerxès au lieu de celui d’Assuérus que nous lisons dans le chapitres précédents traduits directement par saint Jérôme sur l’original hébreu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Qu’ils eurent été mis… à la question⟧ ; ou simplement ⟦qu’on eut fait, qu’on eut instruit leur procès⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦En lui donnant des présents⟧. Il est dit plus haut (voir Esther, 6, 3) que Mardochée ne reçut pas de récompense. Le roi, sans aucun doute, donna l’ordre de récompenser dignement le service que Mardochée lui avait rendu ; mais il est très vraisemblable qu’Aman, qui en voulait à Mardochée, parce qu’il avait dévoilé la conspiration des deux eunuques, fit en sorte que la bonne volonté du roi fût sans effet. D’autres disent que les présents faits à Mardochée furent si peu de chose, que les historiens ne crurent pas devoir en faire mention dans les annales du roi."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Jusqu’ici est l’avant-propos. Ce qui suit était mis à l’endroit du volume où est écrit : Et ils enlevèrent leurs biens ou leurs richesses. Ce que nous avons trouvé dans la seule édition Vulgate. Or voici quelle était la copie de la lettre."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/13": {
+   "7": [
+    [
+     "",
+     "Jusqu’ici est la copie de la lettre. Ce qui suit, je l’ai trouvé écrit après l’endroit où on lit :"
+    ],
+    [
+     "",
+     "Mais cependant il ne se trouve pas dans l’hébreu, et il n’est entièrement rapporté dans aucun des interprètes ; voir Esther, 4, 17."
+    ],
+    [
+     "",
+     "⟦Et allant⟧, etc. Ces paroles se trouvent dans la Vulgate chap. 4,17"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Votre portion⟧ ; le peuple hébreu que vous avez choisi pour être spécialement votre peuple."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦À votre lot⟧, etc. Même figure qu’au verset précédent. – ⟦Votre partage⟧ ; littér. ⟦votre corde⟧. Comme nous l’avons déjà remarqué, on se servait de cordes pour la division et le partage des terres."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/14": {
+   "4": [
+    [
+     "",
+     "⟦Est en mes mains⟧ ; c’est-à-dire imminent."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Deutéronome, 4, 20, 34 ; 32, 9."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Votre sceptre⟧ ; votre pouvoir, ou votre peuple. Le peuple d’Israël, en effet, est quelquefois désigné sous ce nom. – ⟦Ceux qui ne sont pas⟧, c’est-à-dire ⟦qui ne sont rien :⟧ les méchants, ou plus probablement les idoles, qui sont appelées ailleurs vanités, choses vaines."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Des dieux⟧ ; c’est-à-dire des rois, des grands de la terre."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Du vin des libations⟧ offertes aux faux dieux."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/15": {
+   "3": [
+    [
+     "",
+     "J’y ai trouvé aussi ce qui suit [dans l’édition Vulgate]."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦De sa parure⟧ ; qui était en ce moment une parure de deuil. Comparer à Esther, 14, 2. – ⟦De sa gloire⟧ ; de sa dignité, c’est-à-dire de ses habits de reine."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Cette loi ; la loi qui défendait de paraître devant le roi sans avoir été appelé⟧. Voir Esther, 4, 11."
+    ]
+   ]
+  },
+  "commentary/vigouroux/est/16": {
+   "6": [
+    [
+     "",
+     "En vertu d’une hypallage dont on a déjà vu plusieurs exemples, l’écrivain sacré attribue aux oreilles des princes ce qui appartient aux princes eux-mêmes."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "On dit ici qu’Aman était de Macédonien d’origine, ce qui n’est pas en contradiction avec ce qui est dit à Esther, 3, 1, qu’il était de la race d’Agag, roi des Amalécites, parce que le mot ⟦Macédonien⟧ est un terme générique, employé, comme on le voit en plusieurs endroits des Machabées, pour signifier un étranger. D’ailleurs il peut très bien se faire qu’un homme de la postérité d’Agag se soit établi en Macédoine, et qu’Aman soit descendu de lui, et né dans cette contrée. – * Voir Esther, 3, 1."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Aux Macédoniens⟧. Voir Esther, 3, 1."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Qu’elle devienne inaccessible⟧, etc. Les prophètes emploient souvent cette expression pour marquer une destruction totale, et qui ne laisse aucun espoir de rétablissement. – ⟦Comme un exemple⟧, etc. Pour être un exemple du châtiment réservé à ceux qui désobéissent aux rois et méprisent leurs commandements."
+    ]
+   ]
+  }
+ }
+}

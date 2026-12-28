@@ -1,0 +1,4673 @@
+{
+ "documents": {
+  "lectio": {
+   "days": [
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "mt",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d2",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "mt",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d58",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 9,
+       "last": 13
+      },
+      {
+       "book": "mt",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d5",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 14,
+       "last": 18
+      },
+      {
+       "book": "mt",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d7",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 19,
+       "last": 22
+      },
+      {
+       "book": "mt",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d8",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 23,
+       "last": 25
+      },
+      {
+       "book": "mt",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d12",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 26,
+       "last": 28
+      },
+      {
+       "book": "mt",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d14",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 29,
+       "last": 31
+      },
+      {
+       "book": "mt",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "d15",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 32,
+       "last": 35
+      },
+      {
+       "book": "mt",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d65",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 36,
+       "last": 39
+      },
+      {
+       "book": "mt",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "d16",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 40,
+       "last": 42
+      },
+      {
+       "book": "mt",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d17",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 43,
+       "last": 45
+      },
+      {
+       "book": "mt",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d18",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 46,
+       "last": 48
+      },
+      {
+       "book": "mt",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "d66",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "gn",
+       "first": 49,
+       "last": 50
+      },
+      {
+       "book": "ex",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "mt",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 3,
+       "last": 6
+      },
+      {
+       "book": "mt",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 7,
+       "last": 9
+      },
+      {
+       "book": "mt",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 10,
+       "last": 12
+      },
+      {
+       "book": "mt",
+       "first": 17,
+       "last": 17
+      }
+     ],
+     "gravure": "transfiguration",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "mt",
+       "first": 18,
+       "last": 18
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 16,
+       "last": 19
+      },
+      {
+       "book": "mt",
+       "first": 19,
+       "last": 19
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 20,
+       "last": 23
+      },
+      {
+       "book": "mt",
+       "first": 20,
+       "last": 20
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 24,
+       "last": 26
+      },
+      {
+       "book": "mt",
+       "first": 21,
+       "last": 21
+      }
+     ],
+     "gravure": "rameaux",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 27,
+       "last": 29
+      },
+      {
+       "book": "mt",
+       "first": 22,
+       "last": 22
+      }
+     ],
+     "gravure": "d70",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 30,
+       "last": 33
+      },
+      {
+       "book": "mt",
+       "first": 23,
+       "last": 23
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 34,
+       "last": 36
+      },
+      {
+       "book": "mt",
+       "first": 24,
+       "last": 24
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 37,
+       "last": 39
+      },
+      {
+       "book": "mt",
+       "first": 25,
+       "last": 25
+      }
+     ],
+     "gravure": "d19",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ex",
+       "first": 40,
+       "last": 40
+      },
+      {
+       "book": "lv",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "mt",
+       "first": 26,
+       "last": 26
+      }
+     ],
+     "gravure": "d82",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 4,
+       "last": 6
+      },
+      {
+       "book": "mt",
+       "first": 27,
+       "last": 27
+      }
+     ],
+     "gravure": "d88",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 7,
+       "last": 10
+      },
+      {
+       "book": "mt",
+       "first": 28,
+       "last": 28
+      }
+     ],
+     "gravure": "d91",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 11,
+       "last": 13
+      },
+      {
+       "book": "mc",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 14,
+       "last": 16
+      },
+      {
+       "book": "mc",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d67",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 17,
+       "last": 20
+      },
+      {
+       "book": "mc",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 21,
+       "last": 23
+      },
+      {
+       "book": "mc",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 24,
+       "last": 26
+      },
+      {
+       "book": "mc",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d72",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "lv",
+       "first": 27,
+       "last": 27
+      },
+      {
+       "book": "nb",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "mc",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d68",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 3,
+       "last": 5
+      },
+      {
+       "book": "mc",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 6,
+       "last": 8
+      },
+      {
+       "book": "mc",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 9,
+       "last": 11
+      },
+      {
+       "book": "mc",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 12,
+       "last": 14
+      },
+      {
+       "book": "mc",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 15,
+       "last": 17
+      },
+      {
+       "book": "mc",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d69",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 18,
+       "last": 20
+      },
+      {
+       "book": "mc",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d71",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 21,
+       "last": 23
+      },
+      {
+       "book": "mc",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 24,
+       "last": 26
+      },
+      {
+       "book": "mc",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "d85",
+     "minutes": 21
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 27,
+       "last": 30
+      },
+      {
+       "book": "mc",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "d89",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 31,
+       "last": 33
+      },
+      {
+       "book": "mc",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "ev-mc",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "nb",
+       "first": 34,
+       "last": 36
+      },
+      {
+       "book": "lc",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "jean-baptiste",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "lc",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d57",
+     "minutes": 21
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 4,
+       "last": 6
+      },
+      {
+       "book": "lc",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 7,
+       "last": 9
+      },
+      {
+       "book": "lc",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "careme",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 10,
+       "last": 12
+      },
+      {
+       "book": "lc",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "lc",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 16,
+       "last": 19
+      },
+      {
+       "book": "lc",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 20,
+       "last": 22
+      },
+      {
+       "book": "lc",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 23,
+       "last": 25
+      },
+      {
+       "book": "lc",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 26,
+       "last": 28
+      },
+      {
+       "book": "lc",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "d73",
+     "minutes": 22
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 29,
+       "last": 31
+      },
+      {
+       "book": "lc",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "dt",
+       "first": 32,
+       "last": 34
+      },
+      {
+       "book": "lc",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "lc",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "lc",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 21
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 9,
+       "last": 11
+      },
+      {
+       "book": "lc",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "d20",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 12,
+       "last": 15
+      },
+      {
+       "book": "lc",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "d76",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 16,
+       "last": 19
+      },
+      {
+       "book": "lc",
+       "first": 17,
+       "last": 17
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 20,
+       "last": 22
+      },
+      {
+       "book": "lc",
+       "first": 18,
+       "last": 18
+      }
+     ],
+     "gravure": "d77",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jos",
+       "first": 23,
+       "last": 24
+      },
+      {
+       "book": "jg",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "lc",
+       "first": 19,
+       "last": 19
+      }
+     ],
+     "gravure": "ev-lc",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 2,
+       "last": 4
+      },
+      {
+       "book": "lc",
+       "first": 20,
+       "last": 20
+      }
+     ],
+     "gravure": "d22",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 5,
+       "last": 7
+      },
+      {
+       "book": "lc",
+       "first": 21,
+       "last": 21
+      }
+     ],
+     "gravure": "d22",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 8,
+       "last": 9
+      },
+      {
+       "book": "lc",
+       "first": 22,
+       "last": 22
+      }
+     ],
+     "gravure": "d83",
+     "minutes": 21
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 10,
+       "last": 12
+      },
+      {
+       "book": "lc",
+       "first": 23,
+       "last": 23
+      }
+     ],
+     "gravure": "d23",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "lc",
+       "first": 24,
+       "last": 24
+      }
+     ],
+     "gravure": "d25",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 16,
+       "last": 18
+      },
+      {
+       "book": "jn",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d26",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "jg",
+       "first": 19,
+       "last": 21
+      },
+      {
+       "book": "jn",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "m-cana",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "rt",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "jn",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d28",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "jn",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d78",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 4,
+       "last": 7
+      },
+      {
+       "book": "jn",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d30",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 8,
+       "last": 10
+      },
+      {
+       "book": "jn",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "david",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 11,
+       "last": 13
+      },
+      {
+       "book": "jn",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "david",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 14,
+       "last": 15
+      },
+      {
+       "book": "jn",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "d79",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 16,
+       "last": 18
+      },
+      {
+       "book": "jn",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d31",
+     "minutes": 21
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 19,
+       "last": 21
+      },
+      {
+       "book": "jn",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "david",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 22,
+       "last": 24
+      },
+      {
+       "book": "jn",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d32",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 25,
+       "last": 27
+      },
+      {
+       "book": "jn",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "david",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "1s",
+       "first": 28,
+       "last": 31
+      },
+      {
+       "book": "jn",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "jn",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "david",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 4,
+       "last": 7
+      },
+      {
+       "book": "jn",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 8,
+       "last": 11
+      },
+      {
+       "book": "jn",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "david",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 12,
+       "last": 14
+      },
+      {
+       "book": "jn",
+       "first": 17,
+       "last": 17
+      }
+     ],
+     "gravure": "david",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 15,
+       "last": 17
+      },
+      {
+       "book": "jn",
+       "first": 18,
+       "last": 18
+      }
+     ],
+     "gravure": "david",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 18,
+       "last": 19
+      },
+      {
+       "book": "jn",
+       "first": 19,
+       "last": 19
+      }
+     ],
+     "gravure": "d34",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 20,
+       "last": 22
+      },
+      {
+       "book": "jn",
+       "first": 20,
+       "last": 20
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2s",
+       "first": 23,
+       "last": 24
+      },
+      {
+       "book": "1r",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "jn",
+       "first": 21,
+       "last": 21
+      }
+     ],
+     "gravure": "f-pierre",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 2,
+       "last": 4
+      },
+      {
+       "book": "ac",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d37",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 5,
+       "last": 7
+      },
+      {
+       "book": "ac",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 8,
+       "last": 9
+      },
+      {
+       "book": "ac",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 10,
+       "last": 12
+      },
+      {
+       "book": "ac",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "ac",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d39",
+     "minutes": 20
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 16,
+       "last": 18
+      },
+      {
+       "book": "ac",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 19,
+       "last": 20
+      },
+      {
+       "book": "ac",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d94",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "1r",
+       "first": 21,
+       "last": 22
+      },
+      {
+       "book": "ac",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "ac",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d40",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 4,
+       "last": 5
+      },
+      {
+       "book": "ac",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 6,
+       "last": 8
+      },
+      {
+       "book": "ac",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 9,
+       "last": 11
+      },
+      {
+       "book": "ac",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d96",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 12,
+       "last": 14
+      },
+      {
+       "book": "ac",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 15,
+       "last": 17
+      },
+      {
+       "book": "ac",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 18,
+       "last": 20
+      },
+      {
+       "book": "ac",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 21,
+       "last": 23
+      },
+      {
+       "book": "ac",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "2r",
+       "first": 24,
+       "last": 25
+      },
+      {
+       "book": "1ch",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "ac",
+       "first": 17,
+       "last": 17
+      }
+     ],
+     "gravure": "apotres",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 2,
+       "last": 5
+      },
+      {
+       "book": "ac",
+       "first": 18,
+       "last": 18
+      }
+     ],
+     "gravure": "david",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 6,
+       "last": 8
+      },
+      {
+       "book": "ac",
+       "first": 19,
+       "last": 19
+      }
+     ],
+     "gravure": "d97",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 9,
+       "last": 11
+      },
+      {
+       "book": "ac",
+       "first": 20,
+       "last": 20
+      }
+     ],
+     "gravure": "david",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 12,
+       "last": 14
+      },
+      {
+       "book": "ac",
+       "first": 21,
+       "last": 21
+      }
+     ],
+     "gravure": "d98",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 15,
+       "last": 18
+      },
+      {
+       "book": "ac",
+       "first": 22,
+       "last": 22
+      }
+     ],
+     "gravure": "david",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 19,
+       "last": 22
+      },
+      {
+       "book": "ac",
+       "first": 23,
+       "last": 23
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 23,
+       "last": 26
+      },
+      {
+       "book": "ac",
+       "first": 24,
+       "last": 24
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "1ch",
+       "first": 27,
+       "last": 29
+      },
+      {
+       "book": "ac",
+       "first": 25,
+       "last": 25
+      }
+     ],
+     "gravure": "david",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "ac",
+       "first": 26,
+       "last": 26
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 5,
+       "last": 7
+      },
+      {
+       "book": "ac",
+       "first": 27,
+       "last": 27
+      }
+     ],
+     "gravure": "d99",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 8,
+       "last": 11
+      },
+      {
+       "book": "ac",
+       "first": 28,
+       "last": 28
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 12,
+       "last": 15
+      },
+      {
+       "book": "rm",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 16,
+       "last": 19
+      },
+      {
+       "book": "rm",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 20,
+       "last": 23
+      },
+      {
+       "book": "rm",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 24,
+       "last": 27
+      },
+      {
+       "book": "rm",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 28,
+       "last": 30
+      },
+      {
+       "book": "rm",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 31,
+       "last": 33
+      },
+      {
+       "book": "rm",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2ch",
+       "first": 34,
+       "last": 36
+      },
+      {
+       "book": "rm",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d38",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "esd",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "rm",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "esd",
+       "first": 5,
+       "last": 7
+      },
+      {
+       "book": "rm",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "esd",
+       "first": 8,
+       "last": 10
+      },
+      {
+       "book": "rm",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "ne",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "rm",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ne",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "rm",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ne",
+       "first": 9,
+       "last": 11
+      },
+      {
+       "book": "rm",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ne",
+       "first": 12,
+       "last": 13
+      },
+      {
+       "book": "tb",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "rm",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "tb",
+       "first": 2,
+       "last": 5
+      },
+      {
+       "book": "rm",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "ange",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "tb",
+       "first": 6,
+       "last": 10
+      },
+      {
+       "book": "rm",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "ange",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "tb",
+       "first": 11,
+       "last": 14
+      },
+      {
+       "book": "1co",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "ange",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jdt",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "1co",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jdt",
+       "first": 6,
+       "last": 8
+      },
+      {
+       "book": "1co",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "jdt",
+       "first": 9,
+       "last": 12
+      },
+      {
+       "book": "1co",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jdt",
+       "first": 13,
+       "last": 16
+      },
+      {
+       "book": "1co",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "est",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "1co",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d43",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "est",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "1co",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d43",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "est",
+       "first": 9,
+       "last": 12
+      },
+      {
+       "book": "1co",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "d43",
+     "minutes": 11
+    },
+    {
+     "passages": [
+      {
+       "book": "est",
+       "first": 13,
+       "last": 16
+      },
+      {
+       "book": "1co",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d43",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "1co",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 6,
+       "last": 9
+      },
+      {
+       "book": "1co",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 10,
+       "last": 14
+      },
+      {
+       "book": "1co",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 15,
+       "last": 19
+      },
+      {
+       "book": "1co",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 20,
+       "last": 23
+      },
+      {
+       "book": "1co",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 24,
+       "last": 28
+      },
+      {
+       "book": "1co",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 29,
+       "last": 32
+      },
+      {
+       "book": "1co",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 33,
+       "last": 37
+      },
+      {
+       "book": "2co",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jb",
+       "first": 38,
+       "last": 42
+      },
+      {
+       "book": "2co",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "2co",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 6,
+       "last": 10
+      },
+      {
+       "book": "2co",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 11,
+       "last": 14
+      },
+      {
+       "book": "2co",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 15,
+       "last": 18
+      },
+      {
+       "book": "2co",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 19,
+       "last": 22
+      },
+      {
+       "book": "2co",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 23,
+       "last": 26
+      },
+      {
+       "book": "2co",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 27,
+       "last": 30
+      },
+      {
+       "book": "2co",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "pr",
+       "first": 31,
+       "last": 31
+      },
+      {
+       "book": "qo",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "2co",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "qo",
+       "first": 4,
+       "last": 7
+      },
+      {
+       "book": "2co",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "qo",
+       "first": 8,
+       "last": 12
+      },
+      {
+       "book": "2co",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "ct",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "2co",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 11
+    },
+    {
+     "passages": [
+      {
+       "book": "ct",
+       "first": 6,
+       "last": 8
+      },
+      {
+       "book": "sg",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "ga",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "sg",
+       "first": 3,
+       "last": 6
+      },
+      {
+       "book": "ga",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "sg",
+       "first": 7,
+       "last": 10
+      },
+      {
+       "book": "ga",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "sg",
+       "first": 11,
+       "last": 14
+      },
+      {
+       "book": "ga",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "sg",
+       "first": 15,
+       "last": 18
+      },
+      {
+       "book": "ga",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "sg",
+       "first": 19,
+       "last": 19
+      },
+      {
+       "book": "si",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "ga",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d36",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 4,
+       "last": 7
+      },
+      {
+       "book": "ep",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 8,
+       "last": 11
+      },
+      {
+       "book": "ep",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 12,
+       "last": 15
+      },
+      {
+       "book": "ep",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 16,
+       "last": 19
+      },
+      {
+       "book": "ep",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 20,
+       "last": 23
+      },
+      {
+       "book": "ep",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 24,
+       "last": 27
+      },
+      {
+       "book": "ep",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 28,
+       "last": 31
+      },
+      {
+       "book": "ph",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 32,
+       "last": 35
+      },
+      {
+       "book": "ph",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 36,
+       "last": 39
+      },
+      {
+       "book": "ph",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 40,
+       "last": 43
+      },
+      {
+       "book": "ph",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 44,
+       "last": 47
+      },
+      {
+       "book": "col",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "si",
+       "first": 48,
+       "last": 51
+      },
+      {
+       "book": "col",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "col",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "col",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 9,
+       "last": 13
+      },
+      {
+       "book": "1th",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 14,
+       "last": 18
+      },
+      {
+       "book": "1th",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 19,
+       "last": 23
+      },
+      {
+       "book": "1th",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 24,
+       "last": 28
+      },
+      {
+       "book": "1th",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 29,
+       "last": 32
+      },
+      {
+       "book": "1th",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 33,
+       "last": 36
+      },
+      {
+       "book": "2th",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 37,
+       "last": 40
+      },
+      {
+       "book": "2th",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d45",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 41,
+       "last": 44
+      },
+      {
+       "book": "2th",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 45,
+       "last": 48
+      },
+      {
+       "book": "1tm",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 49,
+       "last": 52
+      },
+      {
+       "book": "1tm",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 53,
+       "last": 57
+      },
+      {
+       "book": "1tm",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 58,
+       "last": 62
+      },
+      {
+       "book": "1tm",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "is",
+       "first": 63,
+       "last": 66
+      },
+      {
+       "book": "1tm",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d44",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "1tm",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 5,
+       "last": 8
+      },
+      {
+       "book": "2tm",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 9,
+       "last": 12
+      },
+      {
+       "book": "2tm",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 13,
+       "last": 16
+      },
+      {
+       "book": "2tm",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 17,
+       "last": 20
+      },
+      {
+       "book": "2tm",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 21,
+       "last": 24
+      },
+      {
+       "book": "tt",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 25,
+       "last": 28
+      },
+      {
+       "book": "tt",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 29,
+       "last": 31
+      },
+      {
+       "book": "tt",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 32,
+       "last": 34
+      },
+      {
+       "book": "phm",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 35,
+       "last": 38
+      },
+      {
+       "book": "he",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 39,
+       "last": 42
+      },
+      {
+       "book": "he",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 43,
+       "last": 46
+      },
+      {
+       "book": "he",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 47,
+       "last": 49
+      },
+      {
+       "book": "he",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 50,
+       "last": 51
+      },
+      {
+       "book": "he",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "jr",
+       "first": 52,
+       "last": 52
+      },
+      {
+       "book": "lm",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "he",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "lm",
+       "first": 3,
+       "last": 5
+      },
+      {
+       "book": "ba",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "he",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ba",
+       "first": 2,
+       "last": 5
+      },
+      {
+       "book": "he",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "d46",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ba",
+       "first": 6,
+       "last": 6
+      },
+      {
+       "book": "ez",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "he",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 3,
+       "last": 6
+      },
+      {
+       "book": "he",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 7,
+       "last": 10
+      },
+      {
+       "book": "he",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 11,
+       "last": 14
+      },
+      {
+       "book": "he",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 15,
+       "last": 17
+      },
+      {
+       "book": "he",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 18,
+       "last": 20
+      },
+      {
+       "book": "jc",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 21,
+       "last": 23
+      },
+      {
+       "book": "jc",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 24,
+       "last": 27
+      },
+      {
+       "book": "jc",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 28,
+       "last": 30
+      },
+      {
+       "book": "jc",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 31,
+       "last": 33
+      },
+      {
+       "book": "jc",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 34,
+       "last": 36
+      },
+      {
+       "book": "1p",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 37,
+       "last": 39
+      },
+      {
+       "book": "1p",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d48",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 40,
+       "last": 42
+      },
+      {
+       "book": "1p",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 43,
+       "last": 45
+      },
+      {
+       "book": "1p",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "ez",
+       "first": 46,
+       "last": 48
+      },
+      {
+       "book": "1p",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "d47",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "2p",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d49",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 3,
+       "last": 3
+      },
+      {
+       "book": "2p",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d50",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 4,
+       "last": 6
+      },
+      {
+       "book": "2p",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d51",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 7,
+       "last": 9
+      },
+      {
+       "book": "1jn",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d49",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 10,
+       "last": 12
+      },
+      {
+       "book": "1jn",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "d49",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "dn",
+       "first": 13,
+       "last": 14
+      },
+      {
+       "book": "os",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "1jn",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "d55",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "os",
+       "first": 2,
+       "last": 6
+      },
+      {
+       "book": "1jn",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "os",
+       "first": 7,
+       "last": 11
+      },
+      {
+       "book": "1jn",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "cahier",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "os",
+       "first": 12,
+       "last": 14
+      },
+      {
+       "book": "jl",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "2jn",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "livres",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "jl",
+       "first": 3,
+       "last": 3
+      },
+      {
+       "book": "am",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "3jn",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d53",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "am",
+       "first": 5,
+       "last": 9
+      },
+      {
+       "book": "jude",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d53",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "ab",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "jon",
+       "first": 1,
+       "last": 4
+      },
+      {
+       "book": "ap",
+       "first": 1,
+       "last": 1
+      }
+     ],
+     "gravure": "d54",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "mi",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "ap",
+       "first": 2,
+       "last": 2
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "mi",
+       "first": 6,
+       "last": 7
+      },
+      {
+       "book": "na",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "ap",
+       "first": 3,
+       "last": 3
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "ha",
+       "first": 1,
+       "last": 3
+      },
+      {
+       "book": "so",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "ap",
+       "first": 4,
+       "last": 4
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "so",
+       "first": 2,
+       "last": 3
+      },
+      {
+       "book": "ag",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "ap",
+       "first": 5,
+       "last": 5
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 13
+    },
+    {
+     "passages": [
+      {
+       "book": "za",
+       "first": 1,
+       "last": 5
+      },
+      {
+       "book": "ap",
+       "first": 6,
+       "last": 6
+      }
+     ],
+     "gravure": "d100",
+     "minutes": 12
+    },
+    {
+     "passages": [
+      {
+       "book": "za",
+       "first": 6,
+       "last": 10
+      },
+      {
+       "book": "ap",
+       "first": 7,
+       "last": 7
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "za",
+       "first": 11,
+       "last": 14
+      },
+      {
+       "book": "ml",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "ap",
+       "first": 8,
+       "last": 8
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "ml",
+       "first": 2,
+       "last": 4
+      },
+      {
+       "book": "1m",
+       "first": 1,
+       "last": 1
+      },
+      {
+       "book": "ap",
+       "first": 9,
+       "last": 9
+      }
+     ],
+     "gravure": "christ-roi",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 2,
+       "last": 3
+      },
+      {
+       "book": "ap",
+       "first": 10,
+       "last": 10
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 4,
+       "last": 5
+      },
+      {
+       "book": "ap",
+       "first": 11,
+       "last": 11
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 18
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 6,
+       "last": 7
+      },
+      {
+       "book": "ap",
+       "first": 12,
+       "last": 12
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 8,
+       "last": 9
+      },
+      {
+       "book": "ap",
+       "first": 13,
+       "last": 13
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 16
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 10,
+       "last": 10
+      },
+      {
+       "book": "ap",
+       "first": 14,
+       "last": 14
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 14
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 11,
+       "last": 12
+      },
+      {
+       "book": "ap",
+       "first": 15,
+       "last": 15
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "ap",
+       "first": 16,
+       "last": 16
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 22
+    },
+    {
+     "passages": [
+      {
+       "book": "1m",
+       "first": 16,
+       "last": 16
+      },
+      {
+       "book": "2m",
+       "first": 1,
+       "last": 2
+      },
+      {
+       "book": "ap",
+       "first": 17,
+       "last": 17
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2m",
+       "first": 3,
+       "last": 4
+      },
+      {
+       "book": "ap",
+       "first": 18,
+       "last": 18
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2m",
+       "first": 5,
+       "last": 7
+      },
+      {
+       "book": "ap",
+       "first": 19,
+       "last": 19
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 19
+    },
+    {
+     "passages": [
+      {
+       "book": "2m",
+       "first": 8,
+       "last": 10
+      },
+      {
+       "book": "ap",
+       "first": 20,
+       "last": 20
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 17
+    },
+    {
+     "passages": [
+      {
+       "book": "2m",
+       "first": 11,
+       "last": 12
+      },
+      {
+       "book": "ap",
+       "first": 21,
+       "last": 21
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 15
+    },
+    {
+     "passages": [
+      {
+       "book": "2m",
+       "first": 13,
+       "last": 15
+      },
+      {
+       "book": "ap",
+       "first": 22,
+       "last": 22
+      }
+     ],
+     "gravure": "d56",
+     "minutes": 18
+    }
+   ],
+   "scenes": {
+    "gn|3": {
+     "gravure": "d2",
+     "title": "Adam et Ève chassés du paradis"
+    },
+    "gn|4": {
+     "gravure": "d3",
+     "title": "La mort d’Abel"
+    },
+    "gn|9": {
+     "gravure": "d5",
+     "title": "Noé maudit Chanaan"
+    },
+    "gn|11": {
+     "gravure": "d6",
+     "title": "La tour de Babel"
+    },
+    "gn|18": {
+     "gravure": "d7",
+     "title": "Abraham reçoit les trois visiteurs"
+    },
+    "gn|19": {
+     "gravure": "d8",
+     "title": "La ruine de Sodome"
+    },
+    "gn|21": {
+     "gravure": "d9",
+     "title": "Abraham renvoie Agar"
+    },
+    "gn|22": {
+     "gravure": "d11",
+     "title": "Abraham et Isaac montent au sacrifice"
+    },
+    "gn|23": {
+     "gravure": "d12",
+     "title": "La sépulture de Sara"
+    },
+    "gn|24": {
+     "gravure": "d13",
+     "title": "Éliézer et Rébecca"
+    },
+    "gn|27": {
+     "gravure": "d14",
+     "title": "Isaac bénit Jacob"
+    },
+    "gn|29": {
+     "gravure": "d15",
+     "title": "Jacob garde les troupeaux de Laban"
+    },
+    "gn|37": {
+     "gravure": "d16",
+     "title": "Joseph vendu par ses frères"
+    },
+    "gn|41": {
+     "gravure": "d17",
+     "title": "Joseph explique le songe de Pharaon"
+    },
+    "gn|45": {
+     "gravure": "d18",
+     "title": "Joseph se fait reconnaître de ses frères"
+    },
+    "ex|2": {
+     "gravure": "d19",
+     "title": "Moïse sauvé des eaux"
+    },
+    "jos|10": {
+     "gravure": "d20",
+     "title": "Le soleil arrêté à Gabaon"
+    },
+    "jg|5": {
+     "gravure": "d22",
+     "title": "Le cantique de Débora"
+    },
+    "jg|11": {
+     "gravure": "d23",
+     "title": "La fille de Jephté"
+    },
+    "jg|14": {
+     "gravure": "d25",
+     "title": "Samson et le lion"
+    },
+    "jg|16": {
+     "gravure": "d26",
+     "title": "Samson et Dalila"
+    },
+    "rt|1": {
+     "gravure": "d28",
+     "title": "Noémi et ses belles-filles"
+    },
+    "rt|2": {
+     "gravure": "d29",
+     "title": "Ruth dans le champ de Booz"
+    },
+    "1s|6": {
+     "gravure": "d30",
+     "title": "Le retour de l’arche"
+    },
+    "1s|18": {
+     "gravure": "d31",
+     "title": "Saül et David"
+    },
+    "1s|24": {
+     "gravure": "d32",
+     "title": "David épargne Saül"
+    },
+    "2s|18": {
+     "gravure": "d34",
+     "title": "La mort d’Absalom"
+    },
+    "2s|19": {
+     "gravure": "d35",
+     "title": "David pleure Absalom"
+    },
+    "1r|3": {
+     "gravure": "d37",
+     "title": "Le jugement de Salomon"
+    },
+    "1r|5": {
+     "gravure": "d38",
+     "title": "Les cèdres du Liban pour le Temple"
+    },
+    "1r|13": {
+     "gravure": "d39",
+     "title": "Le prophète et le lion"
+    },
+    "2r|1": {
+     "gravure": "d40",
+     "title": "Élie et le feu du ciel"
+    },
+    "2r|2": {
+     "gravure": "d41",
+     "title": "Élie enlevé au ciel"
+    },
+    "est|7": {
+     "gravure": "d43",
+     "title": "Esther accuse Aman"
+    },
+    "is|1": {
+     "gravure": "d44",
+     "title": "Isaïe"
+    },
+    "is|37": {
+     "gravure": "d45",
+     "title": "L’ange du Seigneur frappe l’armée de Sennachérib"
+    },
+    "ba|1": {
+     "gravure": "d46",
+     "title": "Baruch"
+    },
+    "ez|2": {
+     "gravure": "d47",
+     "title": "Ézéchiel"
+    },
+    "ez|37": {
+     "gravure": "d48",
+     "title": "La vision des ossements"
+    },
+    "dn|1": {
+     "gravure": "d49",
+     "title": "Daniel"
+    },
+    "dn|3": {
+     "gravure": "d50",
+     "title": "Les trois jeunes gens dans la fournaise"
+    },
+    "dn|5": {
+     "gravure": "d51",
+     "title": "Le festin de Baltassar"
+    },
+    "dn|6": {
+     "gravure": "d52",
+     "title": "Daniel dans la fosse aux lions"
+    },
+    "am|1": {
+     "gravure": "d53",
+     "title": "Amos"
+    },
+    "jon|3": {
+     "gravure": "d54",
+     "title": "Jonas prêche à Ninive"
+    },
+    "dn|14": {
+     "gravure": "d55",
+     "title": "Daniel et les prêtres de Bel"
+    },
+    "2m|3": {
+     "gravure": "d56",
+     "title": "Héliodore chassé du Temple"
+    },
+    "lc|2": {
+     "gravure": "d57",
+     "title": "La Nativité"
+    },
+    "mt|2": {
+     "gravure": "d58",
+     "title": "Les mages suivent l’étoile"
+    },
+    "mt|4": {
+     "gravure": "d62",
+     "title": "Jésus guérit les malades"
+    },
+    "mt|5": {
+     "gravure": "d63",
+     "title": "Le sermon sur la montagne"
+    },
+    "mt|8": {
+     "gravure": "d64",
+     "title": "La tempête apaisée"
+    },
+    "mt|9": {
+     "gravure": "d65",
+     "title": "Le possédé muet"
+    },
+    "mt|13": {
+     "gravure": "d66",
+     "title": "Jésus dans la synagogue"
+    },
+    "mc|2": {
+     "gravure": "d67",
+     "title": "Les épis arrachés le jour du sabbat"
+    },
+    "mc|6": {
+     "gravure": "d68",
+     "title": "Jésus marche sur les eaux"
+    },
+    "mc|11": {
+     "gravure": "d69",
+     "title": "L’entrée à Jérusalem"
+    },
+    "mt|22": {
+     "gravure": "d70",
+     "title": "Le denier de César"
+    },
+    "mc|12": {
+     "gravure": "d71",
+     "title": "L’obole de la veuve"
+    },
+    "mc|5": {
+     "gravure": "d72",
+     "title": "La fille de Jaïre"
+    },
+    "lc|10": {
+     "gravure": "d73",
+     "title": "Le bon Samaritain"
+    },
+    "lc|15": {
+     "gravure": "d75",
+     "title": "L’enfant prodigue"
+    },
+    "lc|16": {
+     "gravure": "d76",
+     "title": "Lazare et le mauvais riche"
+    },
+    "lc|18": {
+     "gravure": "d77",
+     "title": "Le pharisien et le publicain"
+    },
+    "jn|4": {
+     "gravure": "d78",
+     "title": "La Samaritaine"
+    },
+    "jn|8": {
+     "gravure": "d79",
+     "title": "La femme adultère"
+    },
+    "jn|11": {
+     "gravure": "d80",
+     "title": "La résurrection de Lazare"
+    },
+    "mt|26": {
+     "gravure": "d82",
+     "title": "La dernière Cène"
+    },
+    "lc|22": {
+     "gravure": "d83",
+     "title": "L’agonie au jardin"
+    },
+    "mc|14": {
+     "gravure": "d85",
+     "title": "Le baiser de Judas"
+    },
+    "lc|23": {
+     "gravure": "d86",
+     "title": "Jésus tombe sous la croix"
+    },
+    "jn|19": {
+     "gravure": "d87",
+     "title": "La flagellation"
+    },
+    "mt|27": {
+     "gravure": "d88",
+     "title": "Le crucifiement"
+    },
+    "mc|15": {
+     "gravure": "d89",
+     "title": "La nuit sur le Calvaire"
+    },
+    "mt|28": {
+     "gravure": "d91",
+     "title": "L’ange au sépulcre"
+    },
+    "lc|24": {
+     "gravure": "d92",
+     "title": "Les disciples d’Emmaüs"
+    },
+    "ac|1": {
+     "gravure": "d93",
+     "title": "L’Ascension"
+    },
+    "ac|7": {
+     "gravure": "d94",
+     "title": "Le martyre de saint Étienne"
+    },
+    "ac|9": {
+     "gravure": "d95",
+     "title": "La conversion de saint Paul"
+    },
+    "ac|12": {
+     "gravure": "d96",
+     "title": "Saint Pierre délivré de prison"
+    },
+    "ac|19": {
+     "gravure": "d97",
+     "title": "Saint Paul à Éphèse"
+    },
+    "ac|21": {
+     "gravure": "d98",
+     "title": "Saint Paul menacé par la foule"
+    },
+    "ac|27": {
+     "gravure": "d99",
+     "title": "Le naufrage de saint Paul"
+    },
+    "ap|6": {
+     "gravure": "d100",
+     "title": "La Mort sur le cheval pâle"
+    },
+    "pr|1": {
+     "gravure": "d36",
+     "title": "Salomon"
+    },
+    "tb|5": {
+     "gravure": "ange",
+     "title": "Tobie et l’ange Raphaël"
+    },
+    "mt|3": {
+     "gravure": "bapteme",
+     "title": "Le baptême du Christ"
+    },
+    "lc|1": {
+     "gravure": "jean-baptiste",
+     "title": "La naissance de saint Jean-Baptiste"
+    },
+    "lc|4": {
+     "gravure": "careme",
+     "title": "La tentation au désert"
+    },
+    "jn|2": {
+     "gravure": "m-cana",
+     "title": "Les noces de Cana"
+    },
+    "mt|17": {
+     "gravure": "transfiguration",
+     "title": "La Transfiguration"
+    },
+    "mt|21": {
+     "gravure": "rameaux",
+     "title": "L’entrée à Jérusalem"
+    },
+    "mt|10": {
+     "gravure": "apotres",
+     "title": "L’envoi des douze Apôtres"
+    },
+    "ap|1": {
+     "gravure": "christ-roi",
+     "title": "La vision de saint Jean à Patmos"
+    },
+    "jn|21": {
+     "gravure": "f-pierre",
+     "title": "Le Christ confie son troupeau à saint Pierre"
+    },
+    "ac|2": {
+     "gravure": "m-pentecote",
+     "title": "La Pentecôte"
+    },
+    "2s|7": {
+     "gravure": "david",
+     "title": "Le roi David"
+    }
+   }
+  }
+ }
+}

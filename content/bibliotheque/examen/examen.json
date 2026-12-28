@@ -1,0 +1,652 @@
+{
+ "documents": {
+  "examination": {
+   "parts": [
+    {
+     "title": "Les dix commandements",
+     "text": "Ce que Dieu demande à tout homme.",
+     "sections": [
+      {
+       "id": "c1",
+       "mark": "I",
+       "title": "Adorer Dieu seul",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je passé des jours entiers sans prier ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je refusé de croire une vérité enseignée par l’Église ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé de m’instruire de ma foi ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je désespéré du pardon de Dieu ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je péché en comptant d’avance sur son pardon ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je cru à l’horoscope, à des porte-bonheur ou à des superstitions ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je consulté un voyant ou un médium, ou pratiqué le spiritisme ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je communié en me sachant en état de péché mortel ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je caché exprès un péché grave en confession ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je fait passer l’argent, le succès ou le plaisir avant Dieu ?"
+        }
+       ]
+      },
+      {
+       "id": "c2",
+       "mark": "II",
+       "title": "Respecter le nom de Dieu",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je prononcé le nom de Dieu à la légère ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je blasphémé contre Dieu, la Vierge ou les saints ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je juré en sachant que c’était faux ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je juré sans nécessité ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je manqué à un vœu fait à Dieu ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je maudit quelqu’un ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je eu honte de me montrer catholique ?"
+        }
+       ]
+      },
+      {
+       "id": "c3",
+       "mark": "III",
+       "title": "Sanctifier le dimanche",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je manqué la messe un dimanche sans raison sérieuse ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je manqué par ma faute une partie importante de la messe ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je été volontairement distrait ou dissipé à l’église ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je travaillé, ou fait travailler, le dimanche sans nécessité ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je passé le dimanche sans rien donner à Dieu ni aux miens ?"
+        }
+       ]
+      },
+      {
+       "id": "c4",
+       "mark": "IV",
+       "title": "Honorer ses parents",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je manqué de respect à mes parents ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je désobéi à mes parents en chose juste ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je abandonné mes parents dans le besoin ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé de les visiter, de les appeler ou de prier pour eux ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je désobéi à une autorité légitime ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je entretenu des disputes dans ma famille ?"
+        }
+       ]
+      },
+      {
+       "id": "c5",
+       "mark": "V",
+       "title": "Respecter la vie",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je blessé ou frappé quelqu’un gravement ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je pratiqué, conseillé ou aidé un avortement ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je gardé de la haine ou souhaité du mal à quelqu’un ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je refusé de pardonner ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je dit des paroles dures, moqueuses ou humiliantes ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je mis ma vie ou celle des autres en danger ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je entraîné quelqu’un à commettre un péché grave ?"
+        }
+       ]
+      },
+      {
+       "id": "c6",
+       "mark": "VI",
+       "title": "Être pur dans ses actes",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je commis un acte impur seul ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je commis un acte impur avec une autre personne ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je regardé de la pornographie ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je manqué de pudeur dans ma tenue ou mes gestes ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je tenu ou écouté des propos impurs ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je recherché une occasion qui me fait tomber ?"
+        }
+       ]
+      },
+      {
+       "id": "c7",
+       "mark": "VII",
+       "title": "Respecter le bien d’autrui",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je volé ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je gardé ce qui ne m’appartient pas ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je fraudé ou trompé quelqu’un dans une affaire ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je abîmé le bien d’autrui sans réparer ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je négligé de rembourser mes dettes ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je privé un employé de son juste salaire ?"
+        }
+       ]
+      },
+      {
+       "id": "c8",
+       "mark": "VIII",
+       "title": "Dire la vérité",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je menti pour m’excuser ou me faire valoir ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je menti en causant du tort à quelqu’un ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je révélé sans raison les fautes d’autrui ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je calomnié quelqu’un en chose grave ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je jugé mal quelqu’un sans raison suffisante ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je trahi un secret ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je omis de réparer la réputation que j’ai abîmée ?"
+        }
+       ]
+      },
+      {
+       "id": "c9",
+       "mark": "IX",
+       "title": "Être pur dans ses désirs",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je consenti à des désirs impurs ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je entretenu des pensées ou des images impures ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je désiré une personne mariée, ou étant moi-même marié ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je laissé mes yeux ou mon imagination sans garde ?"
+        }
+       ]
+      },
+      {
+       "id": "c10",
+       "mark": "X",
+       "title": "Ne pas convoiter",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je désiré prendre injustement le bien d’autrui ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je été jaloux de ce que les autres possèdent ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je murmuré contre ma condition au lieu de remercier Dieu ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je dépensé sans mesure pour suivre les autres ?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Les préceptes de l’Église",
+     "text": "Le minimum que l’Église demande à ses enfants.",
+     "sections": [
+      {
+       "id": "p",
+       "mark": "℟",
+       "title": "Les préceptes de l’Église",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je manqué la messe un jour de fête d’obligation ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je passé plus d’un an sans confesser un péché grave ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je omis de communier au temps pascal ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je manqué sans raison au jeûne ou à l’abstinence prescrits ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé d’aider l’Église selon mes moyens ?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Les péchés capitaux",
+     "text": "Les penchants d’où naissent les autres péchés. Cherchez celui qui vous domine.",
+     "sections": [
+      {
+       "id": "k1",
+       "mark": "O",
+       "title": "L’orgueil",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je cherché à me faire admirer ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je méprisé quelqu’un que je trouvais inférieur ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je refusé de reconnaître mes torts ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je repoussé un bon conseil par amour-propre ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je oublié de rapporter à Dieu ce que j’ai de bon ?"
+        }
+       ]
+      },
+      {
+       "id": "k2",
+       "mark": "A",
+       "title": "L’avarice",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je refusé d’aider un pauvre alors que je le pouvais ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je été trop attaché à l’argent ou à mes affaires ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je manqué de générosité envers les miens ?"
+        }
+       ]
+      },
+      {
+       "id": "k3",
+       "mark": "L",
+       "title": "La luxure",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je gardé près de moi ce qui m’entraîne à l’impureté ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je entretenu une relation qui me met en danger de pécher ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé la prière et les sacrements dans la tentation ?"
+        }
+       ]
+      },
+      {
+       "id": "k4",
+       "mark": "E",
+       "title": "L’envie",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je été triste du bonheur ou du succès d’un autre ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je été content du malheur d’un autre ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je rabaissé quelqu’un par jalousie ?"
+        }
+       ]
+      },
+      {
+       "id": "k5",
+       "mark": "G",
+       "title": "La gourmandise",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je mangé ou bu avec excès ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je bu jusqu’à perdre la raison ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je pris de la drogue ?"
+        }
+       ]
+      },
+      {
+       "id": "k6",
+       "mark": "C",
+       "title": "La colère",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je cédé à la colère ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je cherché à me venger ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je gardé de la rancune ou boudé ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je été impatient avec ceux qui vivent près de moi ?"
+        }
+       ]
+      },
+      {
+       "id": "k7",
+       "mark": "P",
+       "title": "La paresse",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je abrégé ou bâclé mes prières par paresse ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je perdu beaucoup de temps, en particulier devant les écrans ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je remis sans cesse un devoir ou une bonne résolution ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je omis un bien que je pouvais faire ?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mes devoirs d’état",
+     "text": "Ouvrez seulement ce qui vous concerne.",
+     "sections": [
+      {
+       "id": "e1",
+       "mark": "É",
+       "title": "Époux",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je été infidèle à mon conjoint ?"
+        },
+        {
+         "matter": "grave",
+         "text": "Ai-je rendu volontairement infécond l’acte conjugal ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je été dur, méprisant ou indifférent envers mon conjoint ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé de prier avec lui ou pour lui ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je fait passer mes loisirs ou mon travail avant mon foyer ?"
+        }
+       ]
+      },
+      {
+       "id": "e2",
+       "mark": "P",
+       "title": "Parents",
+       "questions": [
+        {
+         "matter": "grave",
+         "text": "Ai-je tardé longtemps à faire baptiser mon enfant ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je négligé de transmettre la foi à mes enfants ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je négligé de prier avec eux ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je été injuste, violent ou trop sévère ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je manqué de les corriger ou de les surveiller ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je donné un mauvais exemple à mes enfants ?"
+        }
+       ]
+      },
+      {
+       "id": "e3",
+       "mark": "T",
+       "title": "Travail",
+       "questions": [
+        {
+         "matter": "depends",
+         "text": "Ai-je mal fait un travail pour lequel on me paie ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je perdu le temps dû à mon employeur ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je été injuste envers un collègue, un employé ou un client ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je participé à une pratique malhonnête ?"
+        }
+       ]
+      },
+      {
+       "id": "e4",
+       "mark": "É",
+       "title": "Études",
+       "questions": [
+        {
+         "matter": "light",
+         "text": "Ai-je négligé mes études par paresse ?"
+        },
+        {
+         "matter": "depends",
+         "text": "Ai-je triché ou présenté le travail d’un autre comme le mien ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je gaspillé les moyens que l’on me donne ?"
+        },
+        {
+         "matter": "light",
+         "text": "Ai-je refusé d’aider un camarade en difficulté ?"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "counsels": [
+    {
+     "title": "Examiner sa conscience",
+     "text": "Chercher ses péchés depuis la dernière bonne confession, simplement et sans s’affoler."
+    },
+    {
+     "title": "Regretter ses péchés",
+     "text": "C’est le plus important : les regretter parce qu’ils offensent Dieu, qui est infiniment bon."
+    },
+    {
+     "title": "Vouloir ne plus les commettre",
+     "text": "Décider sincèrement de les éviter, ainsi que ce qui y conduit."
+    },
+    {
+     "title": "Les avouer au prêtre",
+     "text": "Tous les péchés mortels dont on se souvient, avec leur nombre et ce qui en change la gravité. Avouer aussi les péchés véniels est vivement conseillé."
+    },
+    {
+     "title": "Accomplir sa pénitence",
+     "text": "Dès que possible, et réparer le tort fait au prochain."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,437 @@
+{
+ "documents": {
+  "commentary/tours/1r": {
+   "introduction": [
+    "Le troisième livre des Rois contient l’histoire de ce qui précéda immédiatement le sacre de Salomon, les quarante années de son règne et la division de son royaume après sa mort ; les actions de quatre rois de Juda ; celles de huit rois d’Israël ; enfin quelques faits relatifs au prophète Élie sous Achab. Le tout comprend l’espace de cent vingt-six ans. L’auteur de ce livre n’est pas connu."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Infirmité de David dans sa vieillesse. Adonias aspire à la royauté. Salomon est établi roi.",
+    "2": "Dernières volontés et mort de David. Salomon lui succède. Fermeté de son gouvernement.",
+    "3": "Salomon épouse la fille de Pharaon et offre des sacrifices à Gabaon. Dieu lui apparaît et lui promet de lui accorder tout ce qu’il lui demandera. Salomon demande à Dieu la sagesse. Jugement de Salomon.",
+    "4": "Principaux officiers de Salomon. Paix sous son règne. Sa magnificence. Sa sagesse célèbre partout. Ouvrages de ce prince.",
+    "5": "Salomon, voulant bâtir un temple au Seigneur, fait alliance avec Hiram, roi de Tyr, qui lui envoie du bois de cèdre et de sapin. Provisions que Salomon fournit à Hiram. Nombre prodigieux d’ouvriers employé à la construction du temple.",
+    "6": "Plan et description du temple. Dieu parle à Salomon. Lambris de bois de cèdre. Description de l’oracle revêtu de lames d’or. Chérubins de bois d’olivier, couverts de lames d’or. Tout le bâtiment est achevé en sept ans.",
+    "7": "Salomon fait bâtir son palais et celui de la fille de Pharaon, son épouse. Il fait venir de Tyr un ouvrier très-habile nommé Hiram, fait les deux colonnes de bronze, la mer de bronze posée sur douze bœufs, et dix socles pour poser dix cuves d’airain. Vases et meubles d’or à l’usage du temple.",
+    "8": "Dédicace du temple. Tout le temple est rempli d’une nuée. Salomon, après une longue prière, bénit le peuple. Nombre des brebis et des bœufs immolés dans cette solennité.",
+    "9": "Seconde apparition du Seigneur à Salomon. Ce roi bâtit plusieurs villes, oblige plusieurs peuples à lui payer tribut, et envoie une flotte à Ophir, d’où elle rapporte une grande quantité d’or.",
+    "10": "La reine de Saba vient trouver Salomon. Salomon fait faire deux cents boucliers d’or et un trône d’ivoire. Jonction de la flotte de Salomon avec celle du roi Hiram.",
+    "11": "Salomon épouse plusieurs femmes étrangères, qui lui pervertissent le cœur et le font tomber dans l’idolâtrie. Le Seigneur, irrité contre lui, lui suscite pour adversaires Adad, Razon et Jéroboam. Le prophète Ahias promet à ce dernier le royaume d’Israël. Mort de Salomon après quarante années de règne. Roboam, son fils, lui succède.",
+    "12": "Roboam préfère le conseil des jeunes gens à celui des vieillards. Dix tribus se soulèvent, et nomment Jéroboam roi d’Israël. Jéroboam établit le culte impie des deux veaux d’or.",
+    "13": "Un prophète envoyé de Dieu prédit à Jéroboam le renversement de son autel et la naissance du roi Josias. Ce prophète est tué par un lion pour avoir désobéi au commandement de Dieu. Jéroboam persiste dans son impiété.",
+    "14": "Le prophète Ahias consulté par la femme de Jéroboam sur la maladie de son fils, lui déclare qu’il mourra, et que toute la maison de Jéroboam sera détruite. Nadab, fils de Jéroboam, lui succède après sa mort. Le roi d’Égypte pille le temple de Jérusalem. Roboam étant mort, Abiam son fils lui succède.",
+    "15": "Abiam imite l’impiété de Roboam son père, et laisse son royaume à Asa son fils, qui imite la piété de David. Il fait la guerre à Baasa, roi d’Israël, et implore à ce sujet le secours de Bénadad, roi de Syrie. Asa a pour successeur Josaphat, son fils. Baasa tue Nadab, fils de Jéroboam, et règne sur Israël. Il extermine toute la maison de Jéroboam.",
+    "16": "Jéhu prédit à Baasa la ruine de sa postérité. Ce roi impie fait tuer ce prophète. Baasa étant mort, Éla, son fils, règne à sa place. Zambri tue Éla, se fait roi d’Israël, et extermine toute la race de Baasa. Amri s’élève contre Zambri, qui, se voyant près d’être pris, entre dans son palais et se brûle avec toute la maison royale. Amri a pour successeur Achab, son fils, qui épouse Jézabel, et surpasse son père en impiété. C’est sous lui que Jéricho est rebâtie.",
+    "17": "Le prophète Élie ferme le ciel par sa parole durant trois ans. Il va à Sarepta, où il récompense la charité d’une femme veuve en multipliant sa farine et son huile, et en ressuscitant son fils.",
+    "18": "Piété d’Abdias au milieu d’une cour impie. Élie va trouver Achab. Il fait descendre le feu du ciel sur le sacrifice qu’il offre à Dieu, et faisant voir par là l’impuissance du dieu Baal, il fait mourir tous les prophètes de ce faux dieu. Il prédit à Achab qu’il doit pleuvoir.",
+    "19": "Élie, craignant la fureur de Jézabel, s’enfuit dans un désert. Il s’y endort, et est éveillé par un ange qui lui commande de manger d’un pain et de boire de l’eau qu’il trouve près de lui. Il marche ensuite quarante jours et quarante nuits, et arrive à la montagne d’Horeb. Dieu lui commande d’aller sacrer Hazaël roi de Syrie, Jéhu roi d’Israël, et Élisée prophète pour lui succéder.",
+    "20": "Les Syriens sont défaits par les serviteurs des princes d’Israël. L’année suivante ils sont encore défaits. Achab, roi d’Israël, au lieu de faire mourir Bénadad, leur roi, fait alliance avec lui. Il en est repris par un prophète.",
+    "21": "Naboth refuse de vendre sa vigne à Achab. Naboth est lapidé. Élie fait de terribles menaces à Achab de la part de Dieu. Ce prince s’humilie, et évite par son humiliation les maux dont il était menacé.",
+    "22": "Josaphat, roi de Juda, fait alliance avec Achab contre les Syriens. Quatre cents prophètes promettent un heureux succès à ces deux rois. Le prophète Michée seul prédit la défaite d’Israël et la mort d’Achab : il est tué en prison. La bataille se donne, et Achab est tué d’une flèche tirée au hasard."
+   }
+  },
+  "commentary/tours/1r/1": {
+   "1": [
+    [
+     "",
+     "David avait alors soixante-dix ans ; les travaux, les peines, les fatigues l’avaient beaucoup affaibli."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Abisag, de Sunam, ville de la tribu d’Issachar, devint épouse légitime, mais de second ordre, du roi David. Ce furent les médecins, d’après l’historien Josèphe, qui donnèrent ce conseil au prince."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le terme d’⟦adoration⟧ est pris ici, et dans tous les autres endroits de l’Écriture où il a rapport à une créature, d’une manière impropre, pour une profonde inclination jointe aux marques d’un grand respect. Nous avons fait cette remarque déjà plusieurs fois."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "Le respect qu’on devait à Dieu avait inspiré aux Juifs de regarder l’autel sur lequel on lui faisait des sacrifices, comme un asile et un lieu de sûreté. Cet autel se tramait à Jérusalem, dans le tabernacle établi par David, et non à Gabaon."
+    ]
+   ]
+  },
+  "commentary/tours/1r/2": {
+   "6": [
+    [
+     "",
+     "David n’avait osé punir les crimes de Joab, parce que son règne était encore peu affermi et que l’autorité de Joab était grande dans l’armée. Il l’avait fait aussi par douceur et par un sentiment de pénitence pour ses propres péchés ; mais comme Joab était un esprit brouillon, il craint qu’il ne trouble le règne de son fils. C’est pourquoi il commande à Salomon de le punir des crimes dont l’impunité était même un sujet à quelques-uns de l’accuser d’avoir contribué à ses crimes, ou d’avoir usé d’une trop grande négligence à l’en punir, et il craignait en cela les jugements de Dieu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le tombeau de David subsistait à Jérusalem, sur le mont Sion, du temps des Apôtres. (Act. des Ap., ii, 29.) Aujourd’hui il est encore en honneur, et beaucoup de voyageurs modernes en parlent. (Voy. ⟦Voyage dans l’Arabie Pétrée, la Judée, etc.⟧, par l’abbé Bourassé. – Tours Marme.)"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Adonias passant les bornes de la modestie, et osant demander celle qui avait tenu lieu de femme à David, cherchait par là à s’ouvrir une voie pour monter sur le trône. C’était donc lui seul, et non pas Salomon, qu’on devait regarder comme la cause de sa mort. (Théodoret. ⟦in⟧ III ⟦Reg., quœst.⟧ 7.)"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Joab, ayant tué Abner et Amasa en trahison, s’était rendu indigne de tout asile, selon la loi de Dieu qui ordonnait que si quelqu’un tuait son prochain volontairement et en trahison, on l’arracherait de l’autel même, afin de le faire mourir. (Exode, xxi, 14.)"
+    ]
+   ]
+  },
+  "commentary/tours/1r/3": {
+   "1": [
+    [
+     "",
+     "Les Israélites ne devaient jamais épouser de Chananéennes. La prohibition à l’égard des autres femmes étrangères était moins absolue, à condition toutefois que ces femmes fissent profession de la religion du vrai Dieu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Salomon, en agissant ainsi, ne peut être excusé de toute faute, car la défense d’immoler sur les hauts lieux était formelle. (Lévit., xvii, 4. – Deutéron., xii, 13.) L’Écriture cependant suggère une circonstance atténuante, c’est que le temple n’était pas encore construit."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Salomon avait alors environ vingt ans."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "L’hébreu et plusieurs versions anciennes permettent de croire que c’étaient des femmes qui tenaient une hôtellerie. La loi défendait expressément la prostitution aux femmes israélites ; et certainement, si ces femmes eussent mené une vie infâme, elles n’auraient pas été admises en présence du roi. La plupart des commentateurs cependant prennent à la lettre le texte de la Vulgate."
+    ]
+   ]
+  },
+  "commentary/tours/1r/4": {
+   "2": [
+    [
+     "",
+     "Cet état de maison n’existait pas dès le commencement du règne de Salomon ; il fut organisé plus tard. L’historien sacré ne suit pas l’ordre chronologique exact."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ce mariage est rapporté ici par anticipation ; Salomon n’avait pas encore de filles nubiles."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "La plupart des ouvrages de Salomon mentionnés ici sont perdus. On lui attribue la plus grande partie du livre des Proverbes, l’Ecclésiaste, le Cantique des cantiques et le psaume cxxvi."
+    ]
+   ]
+  },
+  "commentary/tours/1r/5": {
+   "9": [
+    [
+     "",
+     "Les habitants du pays de Tyr et de Sidon s’adonnaient au commerce. Leur territoire était peu fertile, tandis que celui des Israélites fournissait des récoltes abondantes et variées. Les provisions indiquées au vers. 11 étaient destinées à la nourriture des ouvriers, et non à la maison royale proprement dite."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Gébal, Giblos, est la ville connue des auteurs profanes sous le nom de Biblos."
+    ]
+   ]
+  },
+  "commentary/tours/1r/6": {
+   "4": [
+    [
+     "",
+     "Ces fenêtres étaient plus larges à l’intérieur qu’à l’extérieur. L’ouverture extérieure, suivant saint Jérôme, était garnie de jalousies en bois, selon la coutume de l’Orient. (Voyez Ézéch., xli.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "On apportait à Jérusalem les pierres et les pièces de bois taillées et prêtes à être mises en place."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Ce passage est assez obscur dans la Vulgate. Le sens du texte hébreu est celui-ci : les lames d’or étaient placées sur les sculptures ; et les moulures si artistement, qu’elles ne cachaient pas la délicatesse du travail ; la dorure enrichissait la sculpture sans en détruire la finesse."
+    ]
+   ]
+  },
+  "commentary/tours/1r/7": {
+   "2": [
+    [
+     "",
+     "Cette maison était ainsi appelée à cause de la grande quantité de bois de cèdre employée dans la construction. Quelques auteurs ont pensé que c’était un palais situé dans le Liban, pour y respirer la fraicheur durant les chaleurs de l’été."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "L’once correspond au quart du pied romain. La mesure appelée bat contenait, selon quelques interprètes, environ vingt-huit litres de notre mesure moderne française ; par conséquent la mer de bronze aurait contenu environ cinq cents hectolitres d’eau."
+    ]
+   ],
+   "48": [
+    [
+     "",
+     "Salomon renouvela ainsi tout le mobilier religieux exécuté dans le désert, sous la direction de Moïse, à l’exception de l’arche d’alliance, qui fut conservée. Les objets anciens furent déposés dans le trésor du temple."
+    ]
+   ]
+  },
+  "commentary/tours/1r/8": {
+   "2": [
+    [
+     "",
+     "Les Israélites se réunirent à Jérusalem dans un double but, pour la fête des Tabernacles, qui durait sept jours, et pour célébrer la fête de la Dédicace du temple. Le mois d’éthanim ou de tisri correspondait à nos mois de septembre et d’octobre."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "S. Paul (Hébr., ix, 4) place aussi dans l’arche le vase d’or rempli de manne et la verge d’Aaron. Il en devait être ainsi tant que le tabernacle et l’arche n’eurent pas de lieu fixe. Après la construction du temple, les tables de la loi seules restèrent dans l’arche ; les autres objets furent déposés dans le trésor du temple."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "C’était la coutume des Juifs, en quelque pays qu’ils demeurassent, de se tourner vers Jérusalem et vers le temple pour faire leurs prières. (Voy. Dan., vi, 10.)"
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "Les Israélites priaient toujours debout. Salomon, en cette circonstance solennelle, voulut adresser sa prière les deux genoux en terre ; son exemple fut imité plus d’une fois dans la suite."
+    ]
+   ],
+   "65": [
+    [
+     "",
+     "L’écrivain sacré indique ici les frontières de la Palestine au nord et au midi."
+    ]
+   ]
+  },
+  "commentary/tours/1r/9": {
+   "11": [
+    [
+     "",
+     "Salomon donna ces villes au roi de Tyr pour en jouir jusqu’à ce qu’il eût été entièrement satisfait des avances qu’il avait faites pour la construction du temple et des palais. (Voyez II Paralip., viii, 2.)"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "David avait entrepris de combler la vallée de Mello (II Rois, v, 9), et Salomon acheva ce grand ouvrage. Il paraît que le palais de la fille de Pharaon était, en partie du moins, construit en cet endroit."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Les interprètes ne sont pas d’accord sur la situation du pays d’Ophir. (Voyez la Dissertat. de D. Calmet.)"
+    ]
+   ]
+  },
+  "commentary/tours/1r/10": {
+   "1": [
+    [
+     "",
+     "C’était l’usage de ces temps-là de proposer dans les conversations des paraboles, des problèmes et des énigmes. (Juges, xiv, 12.) Salomon, par sa grande sagesse, s’était acquis la réputation de les expliquer parfaitement.(Voyez ch. iv, v. 32, ci-dessus.)"
+    ]
+   ]
+  },
+  "commentary/tours/1r/11": {
+   "1": [
+    [
+     "",
+     "La fille de Pharaon est nommée ici, sans doute parce que, jouissant d’une grande influence sur l’esprit de Salomon, elle contribua fortement à détourner le roi de son devoir, pour lui faire adorer des idoles."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Salomon était alors âgé d’environ cinquante ans. Il avait régné trente ans d’une manière irréprochable."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Exemple effrayant de la faiblesse humaine ! Aussi tous les hommes doivent-ils être vigilants : peuvent-ils se flatter d’être plus forts que Samson, et plus sages que Salomon ?"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La tribu de Benjamin, avec celle de Juda."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Joab avait présidé à la sépulture des Israélites tués les armes à la main. Voy. II Rois, viii, 13, 14. Il y en a qui pensent qu’il s’agit ici de soldats laissés en garnison et tués en trahison par les Iduméens. Cette trahison aurait motivé la résolution de mettre à mort tous les mâles des Iduméens."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "C’était l’usage des prophètes de prédire l’avenir non-seulement par leurs paroles, mais encore par leurs actions, sous des figures et des symboles, ce qui était plus sensible, surtout à l’égard d’un peuple grossier, comme était le plus grand nombre des Juifs."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Cet écrit, ainsi que d’autres relatifs à Salomon, a péri entièrement."
+    ]
+   ]
+  },
+  "commentary/tours/1r/12": {
+   "11": [
+    [
+     "",
+     "On appelait scorpions des fouets au bout desquels étaient attachées plusieurs pointes de fer en forme de scorpions ; c’est le même mot dans l’hébreu que celui du Deutéronome, ch. viii, v. 15. D’autres expliquent ce mot de bâtons armés d’épines."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Cette ville avait été ruinée par Abimélech cent cinquante-huit ans auparavant. (Voy. Juges, ix, 45.)"
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Pour dédier ces autels aux faux dieux, il prit précisément le temps destiné à célébrer la fête des Tabernacles et l’anniversaire de la dédicace du temple de Jérusalem."
+    ]
+   ]
+  },
+  "commentary/tours/1r/13": {
+   "8": [
+    [
+     "",
+     "Dieu avait fait cette défense à son prophète pour inspirer à Jéroboam une plus grande horreur de son impiété."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Expression usitée pour indiquer la consécration des prêtres de la famille d’Aaron."
+    ]
+   ]
+  },
+  "commentary/tours/1r/14": {
+   "21": [
+    [
+     "",
+     "Elle était idolâtre comme les Ammonites. Elle apprit à son fils son impiété, et son fils au peuple. Roboam était resté trois ans fidèle au culte du vrai Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/1r/15": {
+   "1": [
+    [
+     "",
+     "Abiam est nommé Abia II Paralip., xiii, 1, et Abias S. Matth., i, 7."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "En rétablissant cette ville dans sa première splendeur."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "On peut se faire une idée de la dépravation dans laquelle étaient tombés les habitants de Jérusalem en voyant une reine, de la famille de David, à la tête des femmes consacrées au culte de l’infâme idole de Priape."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Asa brisa les idoles et renversa leurs autels ; mais il ne détruisit pas les hauts lieux où les populations avaient offert des sacrifices avant la construction du temple."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’ordre du roi portait d’aller à Rama, de ramasser tous les matériaux que Baasa avait préparés pour bâtir cette ville, et de les transporter pour bâtir Gabaa et Maspha, ce qui fut exécuté. Il s’agissait d’assurer les frontières du pays : personne ne pouvait être dispensé d’obéir aux ordres du roi."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "L’idolâtrie, avec les désordres qui en sont la suite ordinaire, ne cessa de régner dans le royaume d’Israël, malgré les avertissements des prophètes."
+    ]
+   ]
+  },
+  "commentary/tours/1r/16": {
+   "24": [
+    [
+     "",
+     "Cette montagne était située dans la tribu d’Éphraïm, et commandait tout le pays. Amri choisit ce lieu pour en faire la capitale de son royaume, et punit par là celle de Thersa d’avoir pris le parti de son ennemi, dont le palais avait été brûlé."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Hiel, en rebâtissant cette ville, perdit tous ses enfants, depuis le premier jusqu’au dernier, selon la menace que Josué, ch. vi, v. 26, avait faite cinq cent trente-trois ans auparavant."
+    ]
+   ]
+  },
+  "commentary/tours/1r/17": {
+   "7": [
+    [
+     "",
+     "Six mois ou environ après ; car, selon S. Luc, ch. iv, v. 25, et S. Jacques, ch. v, v. 17, cette famine dura trois ans et demi, et c’est depuis cette époque qu’il faut compter les trois ans de famine dont il est parlé ch. xviii, v. 1, ci-après."
+    ]
+   ]
+  },
+  "commentary/tours/1r/18": {
+   "4": [
+    [
+     "",
+     "Le ⟦pain⟧ et l’⟦eau⟧, selon les Hébreux, comprennent tout ce qui est nécessaire à la nourriture."
+    ]
+   ]
+  },
+  "commentary/tours/1r/19": {
+   "12": [
+    [
+     "",
+     "Dieu nous donne ici un grand enseignement. C’est dans la paix du cœur et de la conscience, et non dans l’agitation et le tumulte, que Dieu se manifeste à l’âme."
+    ]
+   ]
+  },
+  "commentary/tours/1r/20": {
+   "1": [
+    [
+     "",
+     "Bénadad ou Ben-Adad signifie ⟦fils d’Adad⟧. Plusieurs rois portèrent le même nom. Les trente-deux rois qui accompagnaient Bénadad étaient des princes de Syrie ou d’Arabie, que les modernes appellent des ⟦cheiks⟧."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "Le roi de Syrie méritait la mort, comme ennemi juré des Israélites et comme blasphémateur du nom de Dieu. Achab, en lui laissant la vie, exposait son peuple aux malheurs de nouvelles guerres."
+    ]
+   ]
+  },
+  "commentary/tours/1r/21": {},
+  "commentary/tours/1r/22": {
+   "2": [
+    [
+     "",
+     "Josaphat s’était allié avec Achab par le mariage de Joram, son fils, avec Athalie, fille d’Achab et de Jézabel : cette alliance fut pernicieuse à Joram. (II Paralip., xxi, 6.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Michée était resté seul à Samarie ; mais il y avait plusieurs autres prophètes ailleurs. Ce Michée est différent de celui qui est mis au nombre des douze petits prophètes, et qui n’a prophétisé que sous Joathan, plus de trente ans après."
+    ]
+   ]
+  }
+ }
+}

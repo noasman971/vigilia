@@ -1,0 +1,98 @@
+{
+ "parts": {
+  "devotions": {
+   "saints": [
+    {
+     "day": "12-23",
+     "name": "Saint Servule",
+     "detail": "Mendiant de Rome, VIᵉ siècle",
+     "life": "Paralysé dès l’enfance, il vivait d’aumônes sous le portique de l’église Saint-Clément. Avec ce qu’on lui donnait, il accueillait plus pauvre que lui et achetait des livres saints, qu’il se faisait lire faute de savoir les lire. Saint Grégoire le Grand raconte qu’il mourut en écoutant les chants du ciel."
+    },
+    {
+     "day": "12-24",
+     "name": "Sainte Tarsille",
+     "detail": "Vierge romaine, VIᵉ siècle",
+     "life": "Tante de saint Grégoire le Grand, elle se consacra à Dieu dans la maison de son père. Son neveu rapporte qu’elle mourut une veille de Noël, en voyant le Christ venir à elle."
+    },
+    {
+     "day": "12-25",
+     "name": "La Nativité de Notre-Seigneur",
+     "detail": "Première classe",
+     "life": "À Bethléem, le Fils éternel de Dieu naît de la Vierge Marie. L’Église célèbre trois messes : dans la nuit, à l’aurore et le jour. À l’aurore, elle fait aussi mémoire de sainte Anastasie, martyre."
+    },
+    {
+     "day": "12-26",
+     "name": "Saint Étienne",
+     "detail": "Premier martyr, Iᵉʳ siècle",
+     "life": "L’un des sept premiers diacres, « plein de foi et de l’Esprit-Saint ». Lapidé à Jérusalem, il mourut en priant pour ses bourreaux. Saul, le futur saint Paul, gardait leurs vêtements."
+    },
+    {
+     "day": "12-27",
+     "name": "Saint Jean",
+     "detail": "Apôtre et évangéliste, Iᵉʳ siècle",
+     "life": "Le disciple que Jésus aimait. Il reposa sur sa poitrine à la Cène, se tint au pied de la Croix et reçut Marie chez lui. Cette année, sa fête tombe un dimanche : l’Église en fait mémoire à la messe du dimanche."
+    },
+    {
+     "day": "12-28",
+     "name": "Les saints Innocents",
+     "detail": "Martyrs à Bethléem, Iᵉʳ siècle",
+     "life": "Les enfants qu’Hérode fit tuer en cherchant l’Enfant Jésus. Ils n’ont pas pu parler, mais ils ont rendu témoignage par leur mort."
+    },
+    {
+     "day": "12-29",
+     "name": "Saint Thomas Becket",
+     "detail": "Évêque de Cantorbéry et martyr, 1170",
+     "life": "Chancelier et ami du roi Henri II, il devint archevêque et défendit la liberté de l’Église. Quatre chevaliers le tuèrent dans sa cathédrale."
+    },
+    {
+     "day": "12-30",
+     "name": "Saint Sabin",
+     "detail": "Évêque et martyr, vers 303",
+     "life": "Évêque en Italie, il fut arrêté pendant la persécution de Dioclétien avec plusieurs de ses clercs. La tradition le vénère à Spolète."
+    },
+    {
+     "day": "12-31",
+     "name": "Saint Sylvestre",
+     "detail": "Pape et confesseur, mort en 335",
+     "life": "Il gouverna l’Église au sortir des persécutions, sous l’empereur Constantin. C’est sous son pontificat que le concile de Nicée proclama la divinité du Christ."
+    },
+    {
+     "day": "01-01",
+     "name": "L’octave de Noël",
+     "detail": "Première classe",
+     "life": "Huit jours après sa naissance, l’Enfant est circoncis et reçoit le nom de Jésus. Le même jour, on honore saint Fulgence, évêque de Ruspe, disciple de saint Augustin."
+    },
+    {
+     "day": "01-02",
+     "name": "Saint Macaire d’Alexandrie",
+     "detail": "Abbé, IVᵉ siècle",
+     "life": "Marchand devenu moine au désert d’Égypte, il est resté célèbre pour ses jeûnes et son humilité."
+    },
+    {
+     "day": "01-03",
+     "name": "Sainte Geneviève",
+     "detail": "Vierge, patronne de Paris, vers 500",
+     "life": "Consacrée à Dieu très jeune, elle rassura les Parisiens devant les Huns d’Attila et ravitailla la ville assiégée. Ce dimanche est aussi la fête du Saint Nom de Jésus."
+    },
+    {
+     "day": "01-04",
+     "name": "Sainte Angèle de Foligno",
+     "detail": "Tertiaire franciscaine, 1309",
+     "life": "Après une vie mondaine, elle se convertit, distribua ses biens et entra dans le tiers ordre de saint François. Ses écrits parlent de la Croix et de l’amour de Dieu."
+    },
+    {
+     "day": "01-05",
+     "name": "Saint Télesphore",
+     "detail": "Pape et martyr, IIᵉ siècle",
+     "life": "Septième successeur de saint Pierre. Saint Irénée témoigne de son glorieux martyre."
+    },
+    {
+     "day": "01-06",
+     "name": "L’Épiphanie",
+     "detail": "Première classe",
+     "life": "Les mages, guidés par l’étoile, adorent l’Enfant et lui offrent l’or, l’encens et la myrrhe. Le Christ se manifeste à toutes les nations."
+    }
+   ]
+  }
+ }
+}

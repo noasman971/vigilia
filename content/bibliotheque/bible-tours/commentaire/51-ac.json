@@ -1,0 +1,682 @@
+{
+ "documents": {
+  "commentary/tours/ac": {
+   "introduction": [
+    "Depuis les temps les plus anciens, ce livre a été appelé les Actes des Apôtres, quoiqu’il ne renferme pas ce qu’ont fait tous les apôtres, mais seulement un récit abrégé de l’établissement du christianisme. Les douze premiers chapitres rapportent les prédications et les actes de saint Pierre ; le reste du livre est consacré aux travaux apostoliques de saint Paul. Il a été écrit en grec par l’évangéliste saint Luc. Il commence à l’ascension du Sauveur, et finit l’an 63 de l’ère chrétienne."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Les apôtres ne doivent rien faire avant d’avoir reçu le Saint-Esprit. Ascension de Jésus. Les apôtres, avec la sainte Vierge, persévèrent dans la prière. Saint Pierre propose de nommer un autre à la place de Judas. Mathias est élu.",
+    "2": "Le Saint-Esprit descend sur les disciples le jour de la Pentecôte. Ils parlent toutes sortes de langues. Les Juifs les accusent d’être ivres. Saint Pierre les réfute. Il leur prêche l’innocence et la résurrection de Jésus ; il a envoyé le Saint-Esprit ; il est le Messie. Il les excite à la pénitence. Trois mille se convertissent ce jour-là. Ils vendent tous leurs biens, et les mettent en commun.",
+    "3": "Saint Pierre et Saint Jean vont au temple à la neuvième heure. Ils guérissent un boiteux. Saint Pierre déclare que ce miracle a été fait au nom de Jésus. Il exhorte à la pénitence et à la foi en Jésus-Christ.",
+    "4": "Les apôtres sont mis en prison. Cinq mille hommes croient en leur parole. Le grand conseil les interroge. Saint Pierre dit que Jésus-Christ est ressuscité, et que l’on n’est sauvé que par lui. Ils défendent aux apôtres de l’annoncer. Ceux-ci répondent qu’il faut obéir à Dieu plutôt qu’aux hommes. Dieu leur donne des signes de sa présence. Les disciples n’ont rien en particulier. Barnabé vend sa terre, et en met le prix aux pieds des apôtres.",
+    "5": "Ananie et Saphire mentent au Saint-Esprit. Ils meurent subitement. Les apôtres font beaucoup de miracles. L’ombre de saint Pierre guérit les malades. Le grand conseil fait mettre les apôtres en prison. Un ange les délivre et leur commande de prêcher librement la foi. Saint Pierre soutient devant les juges que Jésus-Christ est ressuscité, et qu’il est le Messie. Gamaliel détourne le conseil de les faire mourir. On les fait flageller et on leur défend de prêcher au nom de Jésus. Ils ont de la joie d’avoir souffert pour lui.",
+    "6": "Les Juifs grecs murmurent de ce que l’on méprise leurs veuves. Les apôtres élisent sept diacres pour régler les aumônes. Il se fait beaucoup de conversions, même parmi les prêtres. Plusieurs disputent en vain contre saint Étienne. Ils suscitent de faux témoins contre lui. Il paraît aux juges avec le visage d’un ange.",
+    "7": "Saint Étienne devant les juges. Il montre qu’il n’a parlé ni contre Moïse, ni contre le temple, mais que les Juifs se sont toujours opposés aux prophètes et au Saint-Esprit. Il voit Jésus à la droite de Dieu. Les Juifs le lapident. Saul garde leurs vêtements. Saint Étienne prie à genoux pour eux.",
+    "8": "Persécution contre les fidèles. Tous sont dispersés, excepté les apôtres. Saul tourmente l’Église. Philippe baptise plusieurs personnes à Samarie. Saint Pierre et saint Jean y sont envoyés pour leur donner le Saint-Esprit. Simon veut acheter le pouvoir de le donner. Saint Pierre le reprend fortement. Philippe est envoyé à l’eunuque de la reine Candace. Il l’instruit en chemin, et le baptise. Un ange transporte Philippe à Azot.",
+    "9": "Conversion de saint Paul ; son baptême. Il annonce Jésus-Christ dans les synagogues de Damas. Les Juifs lui dressent des embûches ; on le sauve en le faisant descendre par dessus la muraille. Barnabé le mène aux apôtres, à Jérusalem. Il se retire à Tarse. Pierre guérit un paralytique. Il ressuscite une femme morte.",
+    "10": "Un ange avertit Corneille d’envoyer chercher saint Pierre. Celui-ci voit descendre dans une nappe toutes sortes d’animaux impurs. Comme il refuse d’en manger, Dieu lui dit qu’il les a sanctifiés. Il connaît qu’il doit recevoir les gentils dans l’Église. Il va chez Corneille et lui annonce Jésus-Christ. Le Saint-Esprit descend sur lui et sur tous les siens. Saint Pierre, voyant cela, les baptise.",
+    "11": "Les Juifs fidèles mécontents que saint Pierre accueille les gentils. Il leur raconte ce qui s’est passé. Plusieurs se convertissent à Antioche. Barnabé y est envoyé. Il y mène Saul. Les disciples y sont appelés chrétiens. Les prophètes prédisent une grande famine. L’Église d’Antioche envoie des aumônes aux fidèles de Judée.",
+    "12": "Hérode fait mourir saint Jacques. Il met saint Pierre en prison. L’Église prie pour saint Pierre. Un ange le délivre. Hérode punit les gardes. Sa harangue devant le peuple. Il souffre qu’on lui rende les honneurs divins. Il meurt mangé des vers.",
+    "13": "Le Saint-Esprit sépare saint Paul et saint Barnabé. Ils sont ordonnés et envoyés aux gentils. Saint Paul rend aveugle un magicien qui lui résiste. Ce miracle convertit le proconsul Sergius Paulus. Saint Paul prêche à Antioche de Pisidie. Les Juifs combattent sa doctrine. Il se tourne vers les gentils. Les Juifs excitent une sédition contre lui.",
+    "14": "Saint Paul et saint Barnabé font de grandes conversions à Icone. Les Juifs les traversent ; ils portent l’Évangile ailleurs. Saint Paul guérit à Lystre un homme né boiteux. Le peuple veut leur sacrifier. Ils s’y opposent. On les lapide. Ils établissent des Églises en plusieurs endroits. Ils retournent à Antioche, où ils demeurent longtemps.",
+    "15": "Les Juifs convertis veulent obliger les gentils à observer la loi. Saint Paul et saint Barnabé vont à Jérusalem pour faire décider cette question par les apôtres. Ils déclarent que les gentils n’y sont pas obligés. Saint Paul désire visiter les lieux où il avait prêché. Saint Barnabé et lui se séparent à cause de Marc.",
+    "16": "Saint Paul circoncit Timothée. Il recommande l’obéissance aux décrets des apôtres. Le Saint-Esprit le détourne de prêcher en Asie et en Bithynie. Il est appelé par une vision en Macédoine. À Philippes il convertit Lydie, marchande de pourpre. Il chasse d’une jeune fille un esprit de Python. Le peuple s’émeut contre lui et Silas, les fouette et les met en prison. À minuit la terre tremble et la prison s’ouvre. Saint Paul empêche le geôlier de se tuer, et le convertit. Les magistrats les font mettre en liberté. Saint Paul les oblige de venir le faire eux-mêmes.",
+    "17": "Saint Paul fait de grandes conversions à Thessalonique. Les Juifs y excitent une sédition contre lui. Ils en font de même à Bérée. Il confère à Athènes avec les philosophes. Il est mené devant l’aréopage. Denys l’Aréopagite se convertit avec quelques autres.",
+    "18": "Saint Paul travaille à Corinthe. Il fait des tentes. Il quitte les Juifs pour instruire les gentils. Dieu l’instruit dans une vision. Il demeure un an et demi à Corinthe. Les Juifs le mènent devant le proconsul. Il refuse de les écouter. Ils battent devant lui Sosthène. Saint Paul se retire en Syrie. Il se fait couper les cheveux par suite d’un vœu. Il va à Jérusalem, d’où il retourne en Galatie et en Phrygie. Apollon, n’ayant que le baptême de saint Jean, annonce Jésus. À Éphèse, Priscille et Aquilas l’instruisent, et il fortifie les fidèles.",
+    "19": "Saint Paul trouve à Éphèse des disciples qui n’ont reçu que le baptême de saint Jean. Il les baptise, et les confirme. Il quitte les Juifs, et enseigne les gentils. Les linges qui l’ont touché guérissent les malades. Des Juifs exorcisent au nom de Jésus. Les fidèles confessent leurs péchés. Les gentils brûlent leurs livres de magie. Les orfèvres excitent le peuple contre saint Paul. Un magistrat les apaise.",
+    "20": "Saint Paul prêche à Troade. Fraction du pain. Un jeune homme tombe du troisième étage et se tue. Saint Paul le ressuscite. Il annonce l’Évangile en divers pays. En partant d’Asie il donne des avertissements aux évêques. Ils sont émus de ce qu’ils ne doivent plus le voir.",
+    "21": "Voyage de saint Paul. Il s’arrête lorsqu’il trouve des disciples. Agabus lui prédit ce qu’il doit souffrir à Jérusalem. Il y va néanmoins, étant prêt à mourir pour Dieu. Saint Jacques lui conseille d’accomplir un vœu dans le temple. Pendant qu’il le fait, les Juifs se saisissent de lui. Le tribun le tire de leurs mains. Il le lie de deux chaînes, et le mène dans la forteresse. Il lui permet de parler au peuple avant d’y entrer.",
+    "22": "Saint Paul raconte sa conversion au peuple. Ils crient qu’il faut l’ôter du monde. Le tribun le fait mettre à la question. Il déclare qu’il est citoyen romain. Le tribun lui dit qu’il a acheté chèrement cette qualité. Saint Paul dit qu’il l’a par sa naissance. Il le fait délier et assemble les prêtres.",
+    "23": "Saint Paul déclare son innocence devant les prêtres. Le pontife lui fait donner un soufflet. Paul lui reproche cette injustice. Sachant que c’est le pontife, il s’excuse. Il divise le conseil en se disant pharisien. Jésus-Christ le fortifie, et lui prédit qu’il annoncera la foi à Rome. Il découvre une conjuration des Juifs contre sa vie. Le tribun l’envoie à Césarée, au président Félix.",
+    "24": "Saint Paul est accusé devant Félix. Il nie les faits qu’on lui impute. Il se déclare chrétien. Félix et sa femme l’entendent parler de la foi. Ses discours sur la chasteté, sur la justice et sur le jugement dernier les font trembler. Porcius Festus succède à Félix.",
+    "25": "Festus refuse de renvoyer saint Paul à Jérusalem. Il entend à Césarée ses accusateurs et sa défense. Il lui donne l’option d’être jugé à Jérusalem ; saint Paul appelle à César. Le roi Agrippa désire l’entendre. Festus le fait amener devant lui.",
+    "26": "Saint Paul défend sa cause devant le roi Agrippa. Il rapporte sa conversion. Il dit qu’il a rendu témoignage de Jésus aux Juifs et aux gentils. Festus dit que sa science lui trouble l’esprit. Il le nie, et il invite tous ceux qui l’écoutent à être chrétiens. Agrippa le déclare innocent.",
+    "27": "Saint Paul est envoyé prisonnier à Rome. Les vents contraires l’arrêtent. Le vaisseau est battu d’une furieuse tempête. On jette à la mer la charge du vaisseau. Saint Paul promet la vie à tous. Ils continuent de décharger le navire. Ils font naufrage. Tous se sauvent à la nage ou sur des planches.",
+    "28": "Saint Paul et les siens sont bien reçus dans l’île de Malte. Il est piqué par une vipère, sans qu’il lui en arrive aucun mal. Les barbares le prennent pour un dieu. Il guérit Publius et beaucoup d’autres malades. Après trois mois de séjour ils s’embarquent pour Rome. Saint Paul y assemble les Juifs, et leur dit la cause de son appel. Il leur assigne un jour pour leur annoncer Jésus-Christ. Quelques-uns croient. Il prêche à tous la foi pendant deux ans."
+   }
+  },
+  "commentary/tours/ac/1": {
+   "1": [
+    [
+     "",
+     "Saint Luc avait écrit son Évangile auparavant."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Tous n’avaient pas encore une intelligence complète de la véritable mission de Jésus-Christ, tant les préjugés de leur nation relatifs à une restauration temporelle du royaume d’Israël étaient enracinés dans leurs esprits."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Jésus, par ces mots, donne clairement à entendre que son royaume est spirituel et qu’il embrasse l’univers."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Deux anges sous la figure humaine."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le repos et la sainteté du sabbat interdisaient de longs voyages aux Juifs ; l’espace qu’ils pouvaient parcourir le jour du sabbat était d’environ mille pas."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voy. la note sur le chap. xii, vers. 47, de l’Évangile de saint Matthieu."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Ps. xl, 10."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Ps. lxviii, 26, et cviii, 8."
+    ]
+   ]
+  },
+  "commentary/tours/ac/2": {
+   "1": [
+    [
+     "",
+     "Les Juifs célébraient la Pentecôte cinquante jours après la Pâque. Ces cinquante jours étant écoulés, le lendemain du sabbat, le jour que les chrétiens ont appelé le dimanche, le Saint-Esprit descendit sur les apôtres d’une manière sensible."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les prosélytes étaient des étrangers convertis au judaïsme."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Environ neuf heures du matin. C’était chez les Juifs l’heure de la prière."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Joël, ii, 28-32."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Cette expression signifie les horreurs du tombeau, les suites de la mort."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ps. xv, 10."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Ps. cxxxi, 11."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Le baptême de Jésus-Christ remet les péchés par lui-même ; tandis que le baptême de saint Jean était seulement une préparation, par la pénitence, au royaume du Messie, Jésus-Christ. Le baptême de la loi nouvelle est administré au nom de la Trinité."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "C’est-à-dire la participation à l’Eucharistie."
+    ]
+   ]
+  },
+  "commentary/tours/ac/3": {
+   "6": [
+    [
+     "",
+     "Les apôtres ne se chargeaient pas eux-mêmes de distribuer l’argent qui leur était remis par les fidèles. Dès le principe, ils avaient établi des économes de la communauté chrétienne."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Saint Pierre montre aux Juifs l’accomplissement des prophéties en Jésus-Christ, qui est ce fils promis à Abraham, à Isaac et à Jacob, dans lequel doivent être bénies toutes les nations de la terre."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "C’est en vertu du nom tout-puissant de Jésus-Christ qu’ils viennent d’opérer un miracle si frappant."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Deutéron., xviii, 1.5."
+    ]
+   ]
+  },
+  "commentary/tours/ac/4": {
+   "25": [
+    [
+     "",
+     "Ps. ii, 1."
+    ]
+   ]
+  },
+  "commentary/tours/ac/5": {
+   "10": [
+    [
+     "",
+     "Ananie et Saphire furent frappés de mort par un juste jugement de Dieu. Saint Pierre ne prononça contre eux ni menaces ni imprécations ; il leur dévoila seulement le mensonge et l’hypocrisie dont ils se rendaient coupables. (Voy. Origen. ⟦Tract. VIII sup. Évang. Matt⟧. – S. Hieron. ⟦Epist. ad Demetrium et ad Ripatium.⟧)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "S. Luc emploie ici pour la première fois le mot Église pour désigner la communauté chrétienne."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Les Juifs avaient mis Jésus en croix, puisqu’ils avaient arraché le consentement du gouverneur romain. Ceux auxquels saint Pierre s’adressait étaient les plus coupables ; aussi n’hésite-t-il pas à leur reprocher la mort du Sauveur."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "L’Esprit-Saint rendait témoignage en inspirant le courage aux apôtres et en leur faisant opérer tant de prodiges surprenants."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Environ deux ans après la naissance de Jésus-Christ. Quelques-uns cependant distinguent Theudas de Théodas. Ce dernier aurait vécu peu de temps avant la passion de Jésus-Christ."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Il s’agit de Judas le Gaulonite."
+    ]
+   ]
+  },
+  "commentary/tours/ac/6": {
+   "1": [
+    [
+     "",
+     "Les Juifs grecs étaient nés dans l’Asie Mineure ou dans les provinces voisines de la Syrie, où l’on parlait la langue grecque ; les Juifs hébreux étaient nés en Judée et parlaient la langue syro-chaldaïque. Tous avaient la même origine, et descendaient d’Abraham."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ce nombre sept était en rapport avec celui des quartiers de Jérusalem."
+    ]
+   ]
+  },
+  "commentary/tours/ac/7": {
+   "2": [
+    [
+     "",
+     "Le récit de saint Étienne est emprunté des livres de Moïse, sauf quelques détails que le proto-martyr avait appris, sans doute, par la tradition."
+    ]
+   ],
+   "52": [
+    [
+     "",
+     "Ils avaient conclu avec Judas l’infâme marché de la trahison, et ils avaient poussé Pilate, malgré les reproches de sa conscience, à condamner Jésus-Christ, le Juste, à la mort."
+    ]
+   ]
+  },
+  "commentary/tours/ac/8": {
+   "1": [
+    [
+     "",
+     "Cette première persécution (Euseb. ⟦Hist.,⟧ lib. II, cap. i) s’éleva l’année même de l’ascension du Sauveur, et Saul y eut une part considérable."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voy. ci-dessous, chap. xxii, vers. 19, et chap. xxvi, vers. 9 et suiv."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Il s’agit du diacre Philippe, et non de l’apôtre du même nom."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Sur l’imposteur Simon, confer. S. Iren. ⟦lib. I, cap.⟧ xx, – Tertull. ⟦de Anima,⟧ cap. xvi, et ⟦Apolog.,⟧ cap. xiii, – Euseb. ⟦Hist.,⟧ lib. II, cap. xii, – Origen. ⟦contra Celsum,⟧ lib. I et V."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Ils n’avaient point encore reçu la grâce du sacrement de confirmation, parce que, selon la remarque de saint Épiphane (⟦Hœres.,⟧ xxi), Philippe, n’étant que diacre, ne pouvait pas leur donner le Saint-Esprit par l’imposition des mains."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "L’impiété de Simon, qui estimait les choses saintes à prix d’argent, a fait donner à ce crime le nom de simonie."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ce mot est pris dans un sens général et non littéral ; le nom d’eunuque, chez les Orientaux, était souvent donné au ministre le plus puissant des princes."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Isaïe, liii, 7 et 8."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Ce seul mot, dit saint Augustin, comprend toutes les vérités chrétiennes, au moins les plus importantes."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Le diacre Philippe était natif de Césarée."
+    ]
+   ]
+  },
+  "commentary/tours/ac/9": {
+   "7": [
+    [
+     "",
+     "Saint Paul, racontant lui-même ce fait miraculeux (Act. des Ap., xxvi, 6), dit que ceux qui l’accompagnaient ne comprirent pas le sens des paroles qu’ils entendaient : la voix, sans doute, s’exprimait en syro-chaldaïque, et ces hommes n’entendaient que la langue grecque."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voy. II Cor., xi, 32."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Ce ne fut que trois ans après sa conversion qu’il vint à Jérusalem (Galat., i, 18), l’an 37 de l’ère vulgaire."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Dorcas en grec et Tabitha en syro-chaldaïque signifient gazelle ou chevreuil."
+    ]
+   ]
+  },
+  "commentary/tours/ac/10": {
+   "9": [
+    [
+     "",
+     "Sur la plate-forme ou terrasse qui surmontait la plupart des maisons en Palestine."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "Juifs convertis au christianisme."
+    ]
+   ]
+  },
+  "commentary/tours/ac/11": {},
+  "commentary/tours/ac/12": {
+   "1": [
+    [
+     "",
+     "Hérode Agrippa, fils d’Aristobule et frère d’Hérodiade."
+    ]
+   ]
+  },
+  "commentary/tours/ac/13": {
+   "2": [
+    [
+     "",
+     "Cette séparation marquait proprement l’ordination ecclésiastique, par laquelle le Saint-Esprit voulait qu’en les séparant des autres prophètes et docteurs, on les établit tous deux apôtres, pour porter la parole de Dieu aux nations."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Saul est ici désigné pour la première fois sous le nom de Paul. Saint Jérôme pense que l’apôtre changea son nom à l’occasion de la conversion de Sergius Paulus. D’autres Pères de l’Église, comme saint Augustin et saint Jean Chrysostome, croient qu’il portait ces deux noms auparavant."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "On appelait ainsi ceux des gentils qui servaient le vrai Dieu sans se faire Juifs, ni s’assujettir à la loi ; c’est le même nom que saint Luc a donné à Corneille, (Chap. x, vers. 2, ci-dessus.)"
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Ps. ii, 7."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Isaïe, lv, 3."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Ps. xv, 10."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "III Rois, ii, 10."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Habac., i, 5."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "Isaïe, xlix, 6."
+    ]
+   ]
+  },
+  "commentary/tours/ac/14": {
+   "3": [
+    [
+     "",
+     "Ils restèrent dans cette ville un an environ. On croit que ce fut durant ce séjour qu’eut lieu la conversion de sainte Thècle."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Saint Barnabé avait une figure vénérable, et saint Paul avait un langage plein d’ardeur et d’éloquence."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Exemple frappant de l’inconstance des émotions populaires."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Les apôtres restèrent à Antioche environ deux ans ; mais saint Paul fit plusieurs voyages apostoliques dans les contrées voisines durant cet espace de temps."
+    ]
+   ]
+  },
+  "commentary/tours/ac/15": {
+   "4": [
+    [
+     "",
+     "L’expression du texte grec et de la Vulgate peut s’entendre de prêtres, et même d’évêques."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "L’assemblée marqua par son silence son assentiment au discours de saint Pierre ; il n’y eut pas un seul contradicteur."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voy. Amos, ix, 11."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Ces observances légales devaient être gardées quelque temps encore. Quant à la fornication, elle est défendue par la loi divine ; les apôtres insistent sur ce dernier point, parce que les païens n’avaient pas une idée juste de la gravité de cette faute."
+    ]
+   ]
+  },
+  "commentary/tours/ac/16": {
+   "1": [
+    [
+     "",
+     "Cette femme se nommait Eunice ; elle se convertit, avec Loïde, sa mère, à la première prédication de l’apôtre, et éleva soigneusement son fils Timothée dans les principes de la religion chrétienne. (Voy. II Timoth., i, 5 ; iii, 15.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La circoncision n’était plus nécessaire. Si saint Paul la fait recevoir à Timothée, c’est qu’il veut l’employer an ministère évangélique près des Juifs convertis, qui l’auraient regardé comme impur et profane. Plus tard, il s’opposa à ce que Tite fût obligé à cette loi. (Voy. Galat., ii, 3.)"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Saint Irénée fait la remarque que saint Luc, auteur du livre des Actes des Apôtres, commence ici à se mettre au nombre des compagnons de saint Paul. (S. Iren. ⟦lib. III, cap.⟧ xiv.)"
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "En montrant aux magistrats qu’ils avaient violé en sa personne les droits du citoyen romain, saint Paul voulait assurer une plus grande liberté aux chrétiens de Philippes. C’était pour ces magistrats un reproche et une menace."
+    ]
+   ]
+  },
+  "commentary/tours/ac/17": {
+   "28": [
+    [
+     "",
+     "Le poète Aratus (Voy. Clem Alexandr. ⟦Strom.⟧ lib. I.)"
+    ]
+   ]
+  },
+  "commentary/tours/ac/18": {
+   "3": [
+    [
+     "",
+     "Saint Paul avait appris ce métier, selon la coutume des pharisiens, que leur secte obligeait de savoir quelque art mécanique, et de l’exercer, quand même le travail manuel n’eût pas été nécessaire à leur subsistance."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Il s’appelait Lucius Junius Novatus, et était frère de Sénèque le Philosophe. Ayant été adopté par Gallion, lorsqu’il fut banni sous Tibère, il prit son nom."
+    ]
+   ]
+  },
+  "commentary/tours/ac/19": {
+   "19": [
+    [
+     "",
+     "Les faits dont ils venaient d’être témoins avaient pu les convaincre que la magie n’est qu’une illusion du démon. Ils n’hésitèrent donc pas à faire les sacrifices les plus onéreux. Au lieu de cinquante mille deniers, le grec porte cinq mille pièces d’argent."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Des prêtres gentils de l’Asie, principalement établis pour faire célébrer les jeux publics : c’étaient les plus riches citoyens des villes."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Cet Alexandre n’était pas chrétien ; il voulait défendre seulement les Juifs."
+    ]
+   ]
+  },
+  "commentary/tours/ac/20": {
+   "7": [
+    [
+     "",
+     "C’était le dimanche."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "C’est-à-dire les évêques et les prêtres qui étaient à Éphèse et dans les lieux circonvoisins, explique saint Irénée. (⟦Hœres.,⟧ lib. III cap. xiv.)"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Saint Paul exprime ainsi qu’il est disposé à faire le sacrifice de sa vie."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Saint Paul avait appris par l’Esprit de Dieu qu’il serait livré entre les mains des Juifs ; il croyait qu’il serait mis à mort ; il paraît néanmoins qu’il revint en Orient, au grand contentement de toutes les Églises qu’il avait fondées."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Donner est un acte de vertu et de générosité ; recevoir est un signe d’indigence et de nécessité."
+    ]
+   ]
+  },
+  "commentary/tours/ac/21": {
+   "8": [
+    [
+     "",
+     "C’est-à-dire prédicateur de l’Évangile. Il était fort zélé pour répandre la doctrine chrétienne. Il a été parlé de lui ci-dessus, chap. vi, vers. 5, et chap. viii, vers. 5 et suiv. Saint Paul prend lui-même, dans le même sens, le titre d’évangéliste. (Éphés., iv, 11. – II Timoth., iv, 5.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les prophètes annonçaient l’avenir, soit par leurs discours, soit par des actions symboliques."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Le vœu des Nazaréens, qui consistait à ne pas boire de vin, ni de tout ce qui peut enivrer, à laisser croître sa barbe et ses cheveux, et à fuir toutes sortes d’impuretés légales. (Nombr., vi, et ci-dessus, chap. xviii, vers. 18.)"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Saint Paul continuait d’observer la loi ; mais il ne croyait pas que ces observances fussent nécessaires au salut."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "L’une aux pieds, l’autre aux mains."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Voy. Joseph. ⟦Antiquit.,⟧ lib. XX, cap. vi, et ⟦de Bello jud.,⟧ lib. II, cap. xii."
+    ]
+   ]
+  },
+  "commentary/tours/ac/22": {
+   "28": [
+    [
+     "",
+     "La ville de Tarse, ayant embrassé le parti de César, reçut en récompense les droits attachés au titre de citoyen romain."
+    ]
+   ]
+  },
+  "commentary/tours/ac/23": {
+   "5": [
+    [
+     "",
+     "Saint Paul pouvait ignorer qu’Ananie fût alors grand prêtre, attendu que cette dignité était conférée par les Romains suivant le caprice ou la politique des maîtres du pays. L’historien Josèphe nous apprend qu’il y eut jusqu’à trois grands prêtres la même année. Ananie fut tué quelques années plus tard par une faction à la tête de laquelle se trouvait son propre fils."
+    ]
+   ]
+  },
+  "commentary/tours/ac/24": {
+   "3": [
+    [
+     "",
+     "Ce gouverneur commit tant d’exactions eu Judée, qu’on fut contraint de le rappeler à Rome. Il n’échappa au supplice qu’il avait justement mérité que par le crédit de Pallas, son frère, favori de l’empereur Claude."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "L’expression grecque signifie voie."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Félix reconnut que Paul était innocent ; mais il ne voulait pas mécontenter les Juifs. Saint Paul avait dit qu’il avait apporté de l’argent pour le distribuer aux pauvres ; le gouverneur pensa qu’il pourrait lui en tomber une partie entre les mains."
+    ]
+   ]
+  },
+  "commentary/tours/ac/25": {
+   "13": [
+    [
+     "",
+     "Agrippa et sa sœur Bérénice, ainsi que Drusille, avaient pour père le roi Agrippa qui fit martyriser saint Jacques et jeter saint Pierre en prison."
+    ]
+   ]
+  },
+  "commentary/tours/ac/26": {
+   "24": [
+    [
+     "",
+     "Saint Paul pouvait espérer, en parlant ainsi, de se faire comprendre d’Agrippa, né et instruit dans la religion des Juifs, et qui connaissait les prophéties concernant le Messie. Mais un païen, fier et entêté comme l’étaient les Romains, ne pouvait se rendre compte de mystères si profonds."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "La vie et les miracles de Jésus-Christ avaient eu un grand retentissement. Personne, parmi les Juifs, ne pouvait les ignorer."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "L’innocence de saint Paul ne saurait être plus hautement proclamée."
+    ]
+   ]
+  },
+  "commentary/tours/ac/27": {},
+  "commentary/tours/ac/28": {
+   "10": [
+    [
+     "",
+     "Ce qui montre que la prédication de saint Paul fut bien accueillie des habitants et porta des fruits de salut."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est-à-dire Castor et Pollux."
+    ]
+   ]
+  }
+ }
+}

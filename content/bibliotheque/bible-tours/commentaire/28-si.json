@@ -1,0 +1,922 @@
+{
+ "documents": {
+  "commentary/tours/si": {
+   "introduction": [
+    "Ce livre est appelé l’Ecclésiastique, c’est-à-dire le Prédicateur, parce qu’on en faisait souvent usage dans les assemblées religieuses pour les entretiens sur la morale. L’auteur, comme nous l’apprend le traducteur grec, est Jésus, fils de Sirach, né à Jérusalem, qui vécut environ deux cents ans avant Jésus-Christ. L’Église a toujours considéré ce livre comme inspiré par l’Esprit-Saint, et l’a placé dans le Canon des divines Écritures",
+    "# Prologue sur l’Ecclésiastique de Jésus, fils de Sirach.",
+    "On peut voir dans la Loi, dans les Prophètes, et dans ceux qui les ont suivis, beaucoup de choses très grandes et très sages, qui rendent Israël digne de louange pour sa doctrine et pour sa sagesse, puisque non seulement les auteurs de ces discours out dû être très éclairés, mais que les étrangers mêmes peuvent devenir par leur moyen très habiles à parler et à écrire. Ainsi Jésus, mon aïeul, après s’être appliqué avec grand soin à la lecture de la Loi et des Prophètes, et des autres livres que nos pères nous ont laissés, a voulu lui-même écrire de ce qui regarde la doctrine et la sagesse, afin que ceux qui désirent apprendre, s’étant instruits par ce livre, s’appliquent de plus en plus à la considération de leurs devoirs, et s’affermissent dans une vie conforme à la loi de Dieu. Je vous exhorte donc, vous qui voudrez lire ce livre, à y apporter une disposition favorable et une attention particulière, et à nous pardonner s’il semble qu’en quelques endroits, voulant rendre toute la beauté et toute la force de l’original, nous ne pouvons trouver des paroles qui en expriment tout le sens. Car les mots hébreux n’ont plus la même force lorsqu’ils sont traduits en une langue étrangère : ce qui n’arrive pas seulement pour ce livre, mais la Loi même, les Prophètes, et les autres livres sont fort différents dans leur version de ce qu’ils sont dans leur propre langue. Étant donc venu en Égypte la trente-huitième année du règne de Ptolémée Évergète, et y ayant demeuré longtemps, j’y trouvai ce livre, qui y avait été laissé, et qui contenait une excellente doctrine. C’est pourquoi j’ai cru qu’il était utile, et même nécessaire, de travailler avec soin à le traduire. Ainsi, m’étant appliqué à cette traduction pendant quelque temps, avec beaucoup de veilles et de soin, je l’ai achevée enfin, et j’ai mis ce livre en état d’être publié, pour servir à ceux qui voudront penser à eux-mêmes, et apprendre de quelle manière ils doivent se conduire dans la résolution qu’ils auront formée de régler leur vie selon la loi du Seigneur.",
+    "Plusieurs croient que ce fut un des soixante-dix interprètes.",
+    "Ce Ptolémée Évergète est le deuxième de ce nom ; il fut surnommé Phiscon ; la date marquée ici se rapporte à l’année 131 avant Jésus-Christ."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "La sagesse est incompréhensible, et reluit dans les créatures. Son origine divine. Dieu la donne à ceux qui l’aiment et le craignent.",
+    "2": "Exhortation à la patience et à la confiance en Dieu.",
+    "3": "De la piété envers les parents. Être doux et humble. Réprimer la curiosité. Vraie sagesse. Éviter le péché. De l’aumône.",
+    "4": "Exhortation aux œuvres de miséricorde et à la sagesse. Ne pas rougir de la vérité.",
+    "5": "Ne pas mettre sa confiance dans les richesses. Ne pas différer la conversion. Du semeur de rapports.",
+    "6": "L’amitié doit être ferme. S’acquérir des amis, et les honorer. Écouter les vieillards et les sages.",
+    "7": "S’abstenir du péché. Louanges de l’agriculture, de la femme sensée, du serviteur fidèle. Les pères doivent avoir soin de leurs enfants.",
+    "8": "Comment il faut agir envers le prochain.",
+    "9": "De la femme légitime et de la femme débauchée. Ne point envier la gloire des pécheurs.",
+    "10": "Tel est le roi, tels sont les peuples. Tout est dans la main de Dieu. Pardonner à ses ennemis.",
+    "11": "Ne pas juger témérairement, ni selon les apparences. De ceux qui se mêlent de tout. Ne point désirer de s’enrichir.",
+    "12": "Faire l’aumône aux gens de bien plutôt qu’aux méchants. Se garder des ennemis, même lorsqu’ils paraissent réconciliés.",
+    "13": "Combien sont périlleux les rapports avec les orgueilleux, les riches et les puissants. Aimer Dieu et le prochain.",
+    "14": "Heureux qui ne pèche point par la langue. L’avare est envieux et insensé. Nécessité de mourir. Heureux celui qui s’applique à la recherche de la sagesse et de la justice.",
+    "15": "Heureux qui a la crainte de Dieu. Dieu n’est pas l’auteur du péché. L’homme créé avec le libre arbitre. Dieu n’a pas besoin des pécheurs.",
+    "16": "Ne pas se fier sur le nombre de ses enfants, s’ils sont méchants. De la colère de Dieu contre les méchants. L’auteur prouve la providence de Dieu par ses ouvrages.",
+    "17": "Dieu a pris soin des hommes dès leur création. Vertu de l’aumône. Exhortation à la pénitence. Combien est grande la miséricorde de Dieu.",
+    "18": "L’homme ne peut pénétrer les œuvres de Dieu. Être compatissant envers les autres, afin que Dieu le soit à notre égard. De la manière de prier.",
+    "19": "Maux que causent l’ivrognerie et l’impudicité. Reprendre le prochain avec douceur. De la fausse sagesse.",
+    "20": "Vices et vertus de la langue. Des présents de l’insensé. Du flatteur. De celui qui plaît aux grands. De celui qui cache la sagesse.",
+    "21": "Expier promptement ses péchés. Il faut fuir toute sorte de péchés.",
+    "22": "Paresseux. Enfants mal instruits. Peine perdue d’enseigner l’insensé. Pleurer l’insensé. Éviter la compagnie des insensés. Ce qui rompt l’amitié. Garder sa langue.",
+    "23": "Prière contre l’orgueil, la gourmandise et l’impureté. Dieu connaît toutes choses.",
+    "24": "La Sagesse fait elle-même son éloge, et décrit son origine, qui vient de Dieu. Elle a choisi Israël pour l’instruire. Elle a une abondance inépuisable de tous biens.",
+    "25": "Trois choses désirables, trois détestables. Neuf choses qui paraissent heureuses. Louange de la crainte de Dieu. Détestation de la méchanceté de la femme.",
+    "26": "Comparaison de la femme prudente avec la femme méchante. Trois choses qui attristent le cœur du juste.",
+    "27": "La pauvreté et le désir de l’argent en font tomber plusieurs dans le péché. Tenir cachés les secrets des autres. Le Seigneur hait les hommes dissimulés.",
+    "28": "Ne pas se venger. Fuir les procès. Des périls de la langue. Mettre un frein à sa bouche.",
+    "29": "Prêter à son prochain ; faire l’aumône ; se rendre caution pour son ami. Choses nécessaires à la vie de l’homme.",
+    "30": "De l’éducation des enfants. Santé du corps préférable aux richesses. De la tristesse.",
+    "31": "De l’inquiétude des avares. Louange du riche. Garder la modestie dans les festins. Louange de la sobriété.",
+    "32": "De celui qui est choisi pour gouverner les autres. Dans les festins, laisser parler les vieillards. Musique dans les festins. De quoi il faut s’y abstenir.",
+    "33": "Craindre le Seigneur. Dieu, par son juste jugement, relève les uns, et abaisse les autres. Il a créé des choses contraires pour l’ornement de l’univers.",
+    "34": "Vanité des songes. Utilité de la tentation. Mettre sa confiance en Dieu. De celui qui opprime le pauvre. Du faux pénitent.",
+    "35": "Des sacrifices agréables à Dieu. Dieu ne fait point acception des personnes. Force de la prière.",
+    "36": "L’auteur invoque la miséricorde de Dieu sur son peuple et sur Jérusalem.",
+    "37": "Du vrai et du faux ami. Choisir son conseil avec discernement. Consulter Dieu en toutes choses. Des vrais et des faux savants. User des viandes avec modération.",
+    "38": "Du médecin et de la médecine. Pleurer avec modération la mort de ses amis, et se souvenir qu’on doit aussi mourir. De l’usage des arts. Penser à Dieu et à la loi pendant qu’on travaille.",
+    "39": "De l’étude du sage ; son nom deviendra immortel. Bénir Dieu dans toutes ses œuvres. Dieu récompense les bons, et punit les méchants.",
+    "40": "Joug pesant imposé aux enfants d’Adam. Nécessité de mourir. Inutilité des richesses des impies. Se contenter de ce qu’on gagne. Éloge de la crainte de Dieu. Ne pas mener une vie de mendiant.",
+    "41": "Du souvenir de la mort. Bonne réputation préférable aux richesses. Diverses choses dont il faut rougir.",
+    "42": "Garder le secret. Ne point faire acception des personnes. Ne pas rougir de la piété. Surveiller sa fille. Louange de la science de Dieu ; il voit tout jusqu’au plus secret du cœur.",
+    "43": "La grandeur de Dieu reluit dans ses ouvrages. Personne n’est capable de louer Dieu comme il le mérite.",
+    "44": "Éloge des patriarches.",
+    "45": "Éloge de Moïse, d’Aaron et de Phinéès. Sacerdoce assuré à Aaron et à ses fils. Punition de Coré, de Dathan et d’Abiron.",
+    "46": "Éloge de Josué, de Caleb, de Samuel.",
+    "47": "Éloge de Nathan, de David et de Salomon. Péchés de Roboam et de Jéroboam.",
+    "48": "Du prophète Élie, d’Élisée, d’Ézéchias, d’Isaïe. Force de la prière. Israël délivré de l’armée de Sennachérib.",
+    "49": "Éloge de Josias, de Jérémie, d’Ézéchiel, des douze petits prophètes, de Zorobabel, de Jésus, fils de Josédec, de Néhémie, d’Hénoch, de Joseph, de Seth et de Sem.",
+    "50": "De Simon, fils d’Onias ; sa prière. Exhortation à la prière. Deux peuples haïs ; le troisième ne mérite pas le nom de peuple. De l’auteur de ce livre.",
+    "51": "Jésus, fils de Sirach, rend grâces à Dieu de ce qu’il l’a délivré de très grands périls. Il exhorte tout le monde à la recherche de la sagesse. On l’acquiert avec un peu de travail."
+   }
+  },
+  "commentary/tours/si/1": {
+   "1": [
+    [
+     "",
+     "Nous avons traduit littéralement la Vulgate. Il y a d’assez nombreuses variantes dans la version grecque ; ces différences proviennent, sans doute, de ce que l’auteur de l’ancienne Vulgate, antérieure à saint Jérôme, a traduit d’après le texte hébraïque. Les notes données par beaucoup d’interprètes ont pour but unique de mettre ces variantes en évidence."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "La piété sanctifie la science, et rend l’homme religieux dans la science. (S. Augustin.)"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "L’homme qui souffre avec patience les maux que Dieu lui envoie, est peu après consolé. La joie succède à l’affliction, si ce n’est en cette vie, au moins dans le siècle futur."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "L’auteur sacré parle ici de cette hypocrisie qui est plus dans le cœur que dans l’esprit, lorsqu’on donne à soi-même et au monde tout le dedans et tous les effets réels, et qu’on ne donne à Dieu que le dehors et les apparences."
+    ]
+   ]
+  },
+  "commentary/tours/si/2": {
+   "2": [
+    [
+     "",
+     "Au temps de l’adversité et de la tentation, l’esprit est souvent plein d’obscurité et de nuages."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ayez confiance en lui."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Malheur à ceux qui ont deux cœurs, un pour Dieu, un autre pour le monde."
+    ]
+   ]
+  },
+  "commentary/tours/si/3": {
+   "3": [
+    [
+     "",
+     "En lui donnant l’autorité paternelle, qui est l’image de la sienne."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le respect envers les vieillards est recommandé par la loi, à plus forte raison quand il s’agit de nos parents avancés en âge. On doit leur témoigner des attentions plus délicates encore si leur esprit s’affaiblit en même temps que leur corps."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’humilité de l’esprit n’est pas moins nécessaire que celle du cœur. Quiconque veut sonder des mystères impénétrables à l’esprit humain, sous prétexte de tout soumettre à la science et à la critique, sera aveuglé, et son aveuglement sera la première punition de son orgueil et de sa curiosité."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Celui qui s’obstine dans le mal aura une fin déplorable."
+    ],
+    [
+     "",
+     "Soyez vigilant : Les esprits téméraires sont exposés à des chutes terribles."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "L’aumône nous acquiert des grâces pour obtenir le pardon de nos péchés, elle dispose Dieu à la miséricorde. En accomplissant des œuvres de charité, nous recevons de Dieu la grâce de nous relever de nos chutes."
+    ]
+   ]
+  },
+  "commentary/tours/si/4": {
+   "6": [
+    [
+     "",
+     "Si le pauvre est bon et patient, sa douceur dans son extrême indigence est une imprécation contre le riche qui le méprise ; et s’il est mauvais, Dieu peut exaucer ses imprécations à cause de la dureté impitoyable du riche, quoiqu’il les condamne comme injurieuses dans l’emportement du pauvre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Il vous aimera plus que votre mère."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Que votre prochain ne vous entraîne pas après lui dans sa chute, par un faux sentiment de considération pour lui."
+    ]
+   ]
+  },
+  "commentary/tours/si/5": {
+   "1": [
+    [
+     "",
+     "Souvent les richesses sont acquises injustement ; toujours elles sont trompeuses. C’est pourquoi Jésus-Christ les condamne quand elles nous font oublier les biens véritables."
+    ]
+   ]
+  },
+  "commentary/tours/si/6": {
+   "19": [
+    [
+     "",
+     "Sans redouter le travail, avec patience et persévérance."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Rendez-vous esclave de la sagesse ; son joug est doux et léger."
+    ]
+   ]
+  },
+  "commentary/tours/si/7": {
+   "4": [
+    [
+     "",
+     "Le Sage blâme l’ambition de ceux qui cherchent à s’élever à une dignité dont ils sont incapables de remplir les devoirs."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le mensonge, l’artifice et la duplicité portent malheur. Il faut respecter la vérité même dans les moindres choses."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Un père doit élever ses filles avec une grande prudence. Une excessive familiarité de leur part a toujours des inconvénients. Une certaine gravité de visage est propre à les maintenir dans le respect."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Le don de la libéralité rend l’homme recommandable pendant sa vie, et même après sa mort. Quelques-uns expliquent la dernière partie de ce verset de l’obligation où l’on est de rendre des honneurs aux morts et d’offrir pour eux des sacrifices."
+    ]
+   ]
+  },
+  "commentary/tours/si/8": {
+   "2": [
+    [
+     "",
+     "De peur qu’il ne prévale par ses richesses : l’argent, d’ailleurs, peut servir à prolonger les procès et à ruiner les pauvres."
+    ]
+   ]
+  },
+  "commentary/tours/si/9": {
+   "1": [
+    [
+     "",
+     "De peur que la connaissance qu’elle aura de vos défiances et de votre jalousie ne lui inspire le mal que vous craignez."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Selon l’ordonnance de l’Apôtre, la femme doit être soumise à son mari, parce qu’il en est le chef. (Éphés., v, 22 et 23.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "N’arrêtez pas vos regards sur la femme de votre prochain. Chez les Juifs, les femmes étrangères ou païennes étaient trop souvent une cause de ruine spirituelle pour les serviteurs de Dieu."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "L’habitude des anciens de se mettre à table à moitié couchés sur des lits était une cause de désordres, d’autant plus que les lois de la tempérance étaient souvent violées."
+    ]
+   ]
+  },
+  "commentary/tours/si/10": {},
+  "commentary/tours/si/11": {
+   "4": [
+    [
+     "",
+     "Si Dieu, dont les œuvres seules sont admirables, se tient caché, à plus forte raison l’homme doit-il éviter de se glorifier."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Jésus-Christ (S. Luc, xii, 19) fait une parabole semblable à cette maxime, d’un avare qui avait dessein d’amasser de grandes richesses, et de dire ensuite à son âme : Repose-toi, mange, bois, fais bonne chère."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "L’Ecclésiastique marque que la gloire d’un père est la bonne éducation des enfants, et qu’on ne doit pas le louer avant qu’il ait satisfait à ce devoir indispensable, en procurant à ses enfants comme une seconde vie, par une éducation vraiment sage et conforme à la loi de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/si/12": {
+   "1": [
+    [
+     "",
+     "Faites l’aumône avec discernement. L’Ecclésiastique ne parle pas ici des aumônes ordinaires qu’on donne aux pauvres qui passent ; il parle des assistances plus considérables qu’on donne pour faire subsister ceux qui ont besoin de notre secours. En ces occasions on doit choisir celui qui est humble dans son indigence. Il faut une grande expérience, dit saint Basile, pour discerner ceux qui sont véritablement pauvres d’avec ceux qui font métier de mendier."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Il ne s’agit pas ici de donner assistance à un pauvre dans un extrême besoin. La charité nous fait un devoir de secourir même un pécheur public dans la nécessité. Il est défendu seulement d’aider un méchant qui abuse des bienfaits pour faire le mal."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "La charité prêchée par Jésus-Christ nous oblige à aimer nos ennemis ; mais elle ne défend pas d’user de prudence dans les relations que nous avons avec eux."
+    ]
+   ]
+  },
+  "commentary/tours/si/13": {
+   "11": [
+    [
+     "",
+     "Quand on a conscience d’avoir raison, c’est un crime et une folie d’applaudir aux actions et aux paroles des hommes riches ou puissants, par flatterie ou par pusillanimité."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Chez les Israélites, le chien était un animal immonde, le symbole du pécheur se livrant au mal en public et sans honte."
+    ]
+   ]
+  },
+  "commentary/tours/si/14": {
+   "1": [
+    [
+     "",
+     "Celui qui ne fait point de fautes en parlant, comme dit saint Jacques (iii, 2), est parfait."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "En s’interdisant l’usage de ce qui est nécessaire à la vie."
+    ]
+   ]
+  },
+  "commentary/tours/si/15": {
+   "11": [
+    [
+     "",
+     "L’Ecclésiastique répond ici à l’objection des méchants. S’ils ne possèdent pas la sagesse, c’est que Dieu déteste le péché. Il s’éloigne du pécheur, dont la conduite perverse lui est en horreur. C’est moins Dieu qui se retire que la malice du péché qui le chasse."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Saint Augustin se sert de ce verset et du suivant pour prouver, contre les Manichéens, que Dieu n’est pas l’auteur du péché."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Dieu a créé l’homme avec le libre arbitre. L’homme peut librement choisir le bien ou le mal, l’eau ou le feu, la vie ou la mort, comme dit le Sage dans ce même chapitre."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Allusion à ce qui est dit dans le Deutéronome, ch. xxx, v. 15."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Le temps nous est donné pour un but noble et saint."
+    ]
+   ]
+  },
+  "commentary/tours/si/16": {
+   "11": [
+    [
+     "",
+     "L’Ecclésiastique parle des Hébreux sortis d’Égypte, sous la conduite de Moïse, au nombre de six cent mille hommes de pied, entre lesquels Josué et Caleb seuls entrèrent dans la terre promise ; tous les autres, qui, par une incroyable dureté de cœur, s’étaient tant de fois révoltés contre Dieu et contre Moïse, périrent dans le désert."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Ainsi les vaines objections des incrédules ne sont pas nouvelles ; la réponse n’est pas moins ancienne : Dieu voit tout et peut tout."
+    ]
+   ]
+  },
+  "commentary/tours/si/17": {
+   "25": [
+    [
+     "",
+     "On entend par ce siècle saint la gloire éternelle, où il n’y aura plus aucune tache de pêché."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "C’est-à-dire, n’est point le partage des morts. C’est ce que dit David, que les morts ne loueront point le Seigneur. (Ps. cxiii, 17.)"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Les hommes sont enclins au mal."
+    ]
+   ]
+  },
+  "commentary/tours/si/18": {
+   "6": [
+    [
+     "",
+     "Lorsque l’homme croira être parvenu à une connaissance parfaite, des œuvres de Dieu, il trouvera qu’il ne fait que commencer."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Les affaires du monde, et même souvent celles des hommes en particulier, changent en un clin d’œil. Dieu seul est immuable."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "C’est-à-dire le jouet et la risée de vos ennemis."
+    ]
+   ]
+  },
+  "commentary/tours/si/19": {
+   "1": [
+    [
+     "",
+     "L’auteur ajoute cette sentence, parce que ce n’est que peu à peu qu’on tombe dans l’intempérance et la débauche, et afin qu’on ne s’accoutume point aux fautes légères, lesquelles diminuent de plus en plus l’horreur qui nous garde des plus grandes."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Arrêtera la source de beaucoup de maux et de péchés."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Étouffez cette parole en vous-même, et soyez assuré qu’elle ne vous étouffera pas."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Il est bon quelquefois de faire connaître à son ami le mal qu’on dit de lui. Peut-être est-il innocent, et s’il est coupable, il se corrigera."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Autrement, une simplicité."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "·Le visage est l’interprète silencieux du cœur, dit saint Ambroise."
+    ]
+   ]
+  },
+  "commentary/tours/si/20": {
+   "11": [
+    [
+     "",
+     "Il y a une gloire qui ne sert qu’à humilier, et il y a une humiliation qui conduit à la gloire. C’est ce que dit Jésus-Christ : Quiconque s’élève, sera abaissé, et quiconque s’abaisse, sera élevé. (S. Matth., xxiii, 12.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’est-à-dire qu’il en attend sept fois autant qu’il en a donné."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Il ouvre la bouche comme un crieur public, pour faire connaître à tout le monde ce dont on lui est redevable. Un païen a dit que rien ne s’achète plus cher que ce qui se donne ; ce qui est souvent et malheureusement trop vrai."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Comme un conte débité à contre-temps, ou d’une manière désagréable."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Un juge qui se laisse corrompre par les présents ressemble à un homme dont la bouche embarrassée ne saurait articuler une parole."
+    ]
+   ]
+  },
+  "commentary/tours/si/21": {},
+  "commentary/tours/si/22": {
+   "1": [
+    [
+     "",
+     "Avec des pierres couvertes de boue."
+    ]
+   ]
+  },
+  "commentary/tours/si/23": {
+   "1": [
+    [
+     "",
+     "Ces mots se rapportent à la langue et aux lèvres, dont il a été parlé au chapitre précédent."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "C’est le blasphème, que les Hébreux n’osaient nommer."
+    ]
+   ]
+  },
+  "commentary/tours/si/24": {},
+  "commentary/tours/si/25": {
+   "28": [
+    [
+     "",
+     "Le Sage avertit les hommes sur le point de s’engager dans le mariage de ne pas se laisser séduire par la beauté de la femme, mais de chercher en elle des qualités solides et durables."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Il était permis aux Juifs de répudier une femme méchante, comme celle dont il est parlé dans ce chapitre. (Voy. Deutéron., xxiv, 1.) Jésus-Christ a rappelé les époux à la loi primitive du mariage, et il leur a donné des grâces plus abondantes en élevant le mariage à la dignité de sacrement."
+    ]
+   ]
+  },
+  "commentary/tours/si/26": {
+   "15": [
+    [
+     "",
+     "L’Ecclésiastique montre par toutes ces images qu’une jeune fille immodeste est exposée à tomber dans le désordre."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Comme la lampe qui brûlait dans le tabernacle, sur le chandelier d’or posé devant le saint des saints, était agréable à Dieu et aux hommes, tant à cause de sa lumière que de la magnificence du chandelier ; ainsi une femme dans un âge mûr, prudente et capable de régler sa famille, est agréable à son mari."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Ou par l’avidité du gain, ou par la négligence de son salut."
+    ]
+   ]
+  },
+  "commentary/tours/si/27": {
+   "1": [
+    [
+     "",
+     "La pauvreté, pour les âmes faibles, est une grande tentation. Elle sollicite souvent au mal. Il n’y a que des esprits droits et courageux qui sachent la supporter et y trouvent une occasion de mérites."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "De beaux fruits indiquent que l’arbre qui les porte est bien cultivé ; la parole est la marque de la justesse de l’esprit et de la rectitude de la pensée."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les Juifs se bouchaient les oreilles en entendant blasphémer ; s’ils entendaient les paroles mêmes du blasphémateur, ils déchiraient leurs vêtements."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "La violation du secret d’un ami est la faute la plus grave qu’on puisse commettre contre l’amitié. Un ami pardonne même les injures, il ne pardonne pas l’indiscrétion qui divulgue les confidences intimes."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Le pécheur trouve souvent dans son péché la punition de sa faute."
+    ]
+   ]
+  },
+  "commentary/tours/si/28": {
+   "1": [
+    [
+     "",
+     "Dieu n’oubliera jamais ses péchés ; il s’en souviendra toujours pour les châtier. Car celui qui ne veut pas faire miséricorde à ses frères est indigne de la miséricorde du Créateur."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Pardonnez, dit Jésus-Christ, et il vous sera pardonné. (S. Luc, vi, 37.)"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les disputes et les contestations ne peuvent se faire sans beaucoup de paroles, et, selon la maxime du Sage, ceux qui aiment à parler beaucoup ne sont pas exempts de péché. C’est donc couper la racine à beaucoup de péchés que de retrancher les disputes."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "La langue de celui qui se met en tiers entre deux personnes pour les diviser par de faux rapports. La langue du semeur de rapports est appelée dans quelques exemplaires grecs ⟦la langue double,⟧ parce qu’il y a de la duplicité et de la malignité dans ses paroles."
+    ]
+   ]
+  },
+  "commentary/tours/si/29": {
+   "2": [
+    [
+     "",
+     "Prêter à son prochain dans le besoin est une œuvre de miséricorde ; mais rendre ce qui a été prêté est une œuvre de justice. Il faut rendre ce qu’on a emprunté, et le rendre au temps précis où l’on a promis de le remettre."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "La charité peut engager à se porter caution pour son prochain ; on doit pourtant éviter de le faire inconsidérément."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Si l’on croit pouvoir prêter quelque chose à son prochain, il faut se garder de le faire avec des paroles humiliantes pour lui."
+    ]
+   ]
+  },
+  "commentary/tours/si/30": {},
+  "commentary/tours/si/31": {
+   "7": [
+    [
+     "",
+     "L’avarice est une idolâtrie, selon saint Paul. (Coloss., iii, 5.) L’or est le dieu auquel les avares sacrifient. (Menochius.)"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Parce que les richesses sont l’instrument de toutes les passions, dit saint Augustin, et qu’elles permettent à l’homme de faire tout ce qui lui plaît."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ce texte est obscur, et ne s’explique un peu que par le verset suivant."
+    ]
+   ]
+  },
+  "commentary/tours/si/32": {
+   "3": [
+    [
+     "",
+     "C’était la coutume des Orientaux de se choisir un roi du festin ; on prenait ses ordres et on lui obéissait. C’est de cet homme que le Sage parle ici."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Il ne faut pas quitter la table sans rendre grâces à Dieu des bienfaits reçus, surtout de nous avoir nourris."
+    ]
+   ]
+  },
+  "commentary/tours/si/33": {
+   "18": [
+    [
+     "",
+     "Ici l’auteur de l’Ecclésiastique parle de lui-même. Il nous dit qu’il est le dernier de sa nation qui se soit occupé de recueillir des sentences semblables à celles de Salomon. Il est venu après la vendange, et n’a recueilli que les raisins oubliés par les vendangeurs ; grâce cependant à la bénédiction du Seigneur, il a réussi à remplir la cuve, parce qu’il ne travaillait pas uniquement pour son avantage, mais surtout pour le bien général."
+    ]
+   ]
+  },
+  "commentary/tours/si/34": {
+   "4": [
+    [
+     "",
+     "Comme celui qui est impur ne peut rien rendre pur, ainsi les songes, qui ne sont que des illusions trompeuses, ne sauraient nous instruire de la vérité."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Cette oblation irrite Dieu, au lieu de l’apaiser ; c’est l’insulter, sous prétexte de lui rendre honneur."
+    ]
+   ]
+  },
+  "commentary/tours/si/35": {
+   "14": [
+    [
+     "",
+     "C’est-à-dire, ne donnez pas comme prémices les objets de moindre valeur ; ne retranchez rien de la mesure ordonnée par la loi ; ne présentez pas des objets de rebut."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Dieu juge les actions des hommes selon leurs pensées. La Vulgate a conservé le mot Adam du texte hébreu, et a mis le nom pour la signification ; car Adam en hébreu signifie homme."
+    ]
+   ]
+  },
+  "commentary/tours/si/36": {
+   "12": [
+    [
+     "",
+     "Voyez les blasphèmes d’Antiochus Épiphane. (Dan., vii, 25.)"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Le père de famille qui a perdu sa femme gémit souvent parce qu’il est obligé de se confier à des étrangers. Les affaires de sa maison tombent alors dans le désordre, et ce qu’il possède, dépérit peu à peu."
+    ]
+   ]
+  },
+  "commentary/tours/si/37": {
+   "5": [
+    [
+     "",
+     "Le Sage parle ici d’un homme qui agit seulement par intérêt."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "La voix de Dieu se révèle par la conscience. En outre, tout bon conseil vient de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/si/38": {
+   "9": [
+    [
+     "",
+     "Ne négligez point de vous servir de médicaments ; mais n’y mettez pas toute votre confiance ; priez auparavant le Seigneur, car c’est de lui que la guérison doit venir."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Un excellent moyen de conserver sa santé, c’est la pratique de la sobriété et une vie réglée d’après la loi de Dieu."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voici la règle de conduite du médecin pieux : en même temps qu’il emploie toutes les ressources de son art, il prie Dieu de l’assister de ses conseils et de rendre efficaces les remèdes qu’il administre. Chez les Hébreux, la médecine était exercée par les membres de la tribu de Lévi."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les péchés sont souvent la cause des maladies, même directement, par le désordre qui les accompagne, mais surtout indirectement, en attirant sur le pécheur un juste châtiment dès cette vie."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Les artisans exercent une profession utile, quelquefois très lucrative ; mais ils ne sont pas propres à gouverner les autres hommes."
+    ]
+   ]
+  },
+  "commentary/tours/si/39": {
+   "32": [
+    [
+     "",
+     "Ces choses sont un bien pour les saints, parce qu’ils s’en servent pour gagner l’éternité, et elles se changent en maux pour les méchants, à cause de l’abus qu’ils en font ; car ils s’en servent pour faire injure à Dieu, dit saint Grégoire, et comme pour le combattre avec ses propres armes."
+    ]
+   ]
+  },
+  "commentary/tours/si/40": {
+   "1": [
+    [
+     "",
+     "Littéralement : une occupation continuelle."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Ce qui est donné pour corrompre les juges dans leurs jugements périra avec celui qui a commis cette injustice ; mais celui qui ne se laisse pas corrompre par les présents subsistera éternellement, car il en recevra une récompense éternelle."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le Sage compare ici les richesses aux herbes qui croissent au bord des eaux : elles y croissent aisément, mais elles sont les premières coupées ; il en est de même des richesses des impies, qui s’élèvent et s’enrichissent en peu de temps, mais qui périssent aussi bientôt."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "L’Écriture témoigne partout une grande aversion de l’oisiveté, et, par conséquent, elle hait de même la mendicité lorsqu’elle n’est qu’un effet de l’oisiveté et de la paresse."
+    ]
+   ]
+  },
+  "commentary/tours/si/41": {
+   "7": [
+    [
+     "",
+     "Après la mort, on ne se plaint pas d’avoir vécu peu ou longtemps ; mais on regrette de n’avoir pas bien employé les années que Dieu nous a accordées."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "La bonne réputation, dit saint Augustin, doit être précieuse à un serviteur de Dieu. C’est un bien réel, et, de plus, un moyen d’édification."
+    ]
+   ]
+  },
+  "commentary/tours/si/42": {},
+  "commentary/tours/si/43": {
+   "1": [
+    [
+     "",
+     "Selon le grec, le Sage admire la prodigieuse élévation des cieux, la pureté du firmament, où sont les étoiles, et l’éclat du ciel lorsqu’il paraît à nos yeux dans toute sa beauté."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Chez les Hébreux et chez les Grecs le même nom signifie ⟦lune⟧ et ⟦mois⟧."
+    ]
+   ]
+  },
+  "commentary/tours/si/44": {
+   "16": [
+    [
+     "",
+     "Pour prêcher plus tard la pénitence aux hommes et les convertir à Dieu. (Voy. Hébr., xi, 5.)"
+    ]
+   ]
+  },
+  "commentary/tours/si/45": {},
+  "commentary/tours/si/46": {
+   "1": [
+    [
+     "",
+     "C’est le même que Josué, fils de Nun."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Caleb et Josué, par leur fidélité, méritèrent seuls parmi les hommes âgés de plus de vingt ans d’entrer dans la terre promise ; les autres moururent dans le désert, où ils errèrent durant quarante ans."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dieu s’est manifesté à lui en plusieurs circonstances, et lui a fait connaître sa volonté. Il lui accorda en même temps une lumière prophétique."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ce texte montre que Samuel apparut vraiment à Saül, et non un vain fantôme ; autrement l’Écriture ne rapporterait pas cette apparition au nombre des louanges de ce prophète. On y trouve également une preuve de la croyance des Juifs à l’immortalité de l’âme."
+    ]
+   ]
+  },
+  "commentary/tours/si/47": {},
+  "commentary/tours/si/48": {
+   "14": [
+    [
+     "",
+     "C’est-à-dire, a opéré des œuvres dignes d’un prophète en ressuscitant un mort qu’on avait jeté dans son sépulcre."
+    ]
+   ]
+  },
+  "commentary/tours/si/49": {
+   "5": [
+    [
+     "",
+     "D’un péché contraire au culte de Dieu, soit par l’idolâtrie, soit en offrant de l’encens au vrai Dieu, mais sur des hauts lieux, ce qui était défendu par la loi ; Dieu ne voulait pas qu’on lui offrit de l’encens hors du temple de Jérusalem ; soit même comme Josaphat, en s’alliant trop étroitement avec les idolâtres."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Sous l’allégorie d’une pluie il a prédit les maux qui devaient fondre sur les ennemis de Dieu. (Voy. Ézéch. xiii, 13 ; xxxviii, 22.)"
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Il paraît que les écrits des douze petits prophètes faisaient alors un livre à part et distinct de ceux des grands prophètes. Tous ces prophètes déployèrent constamment un grand zèle pour maintenir dans la droite voie le petit nombre de Juifs restés fidèles à Dieu."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Joseph, en disant à ses frères que Dieu les visiterait un jour, et qu’il les ferait sortir de l’Égypte, ce qui ne devait arriver que fort longtemps après, a fait voir qu’il était un vrai prophète, et que l’avenir lui était présent : ses os mêmes, qu’on transporta, comme il l’avait ordonné, en furent une preuve évidente."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Adam, outre qu’il fut le père du genre humain entier, fut l’ouvrage immédiat des mains de Dieu. De plus, il fut créé dans un état de justice et d’immortalité."
+    ]
+   ]
+  },
+  "commentary/tours/si/50": {
+   "1": [
+    [
+     "",
+     "Ce Simon fut un des grands prêtres des Juifs depuis le retour de la captivité, et vécut du temps de Ptolémée Évergète, roi d’Égypte ; Onias, son père, n’est pas le même que celui dont il est parlé dans II Mach., iii, 1 ; il est plus ancien de plusieurs années. Quoique aucun autre endroit des Écritures canoniques ne parle de ce Simon, fils d’Onias, les louanges que l’auteur sacré lui donne n’en sont pas moins certaines, puisqu’il a vécu de son temps, et a pu être témoin des grandes choses qu’il rapporte de lui."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Il s’agit de restaurations faites au temple. Des fondations furent creusées pour les forteresses, et les murailles construites pour défendre l’enceinte du temple. Ces ouvrages ne sont indiqués nulle part ailleurs dans la sainte Écriture."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Littéralement : le sang du raisin."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ce troisième peuple ne mérite pas le nom de peuple. C’était plutôt un assemblage de peuples différents qui habitaient le pays de Samarie."
+    ]
+   ]
+  },
+  "commentary/tours/si/51": {
+   "14": [
+    [
+     "",
+     "L’auteur exprime son espérance dans le Messie, qu’il appelle son Seigneur, à l’exemple de David, Ps. cix, v. 1. Ne peut-on pas également voir dans ce passage la croyance au dogme de la Trinité ?"
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Saint Paul fait une exhortation presque semblable : « Ne nous lassons point, dit-il, de faire le bien, puisque, si nous ne perdons point courage, nous en recueillerons le fruit en son temps. C’est pourquoi, pendant que nous en avons le temps, faisons du bien à tous. » (Galat., vi, 9 et 10.)"
+    ]
+   ]
+  }
+ }
+}

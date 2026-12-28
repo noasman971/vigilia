@@ -1,0 +1,552 @@
+{
+ "documents": {
+  "commentary/tours/ap": {
+   "introduction": [
+    "L’Apocalypse, ainsi nommée d’un mot grec qui signifie révélation, contient les révélations faites à l’apôtre saint Jean dans son exil de Patmos. C’est une série de visions mystérieuses et prophétiques dont l’explication a exercé les plus habiles exégètes, mais qu’on s’accorde à regarder comme le tableau complet des destinées de l’Église sur la terre, depuis ses premiers combats jusqu’à sa dernière victoire. Saint Jean l’écrivit après son Évangile, vers l’an 96 de Jésus-Christ."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Révélation faite à saint Jean. Il salue les sept Églises auxquelles il écrit. Jésus-Christ lui apparaît. Description de cette vision. Paroles de Jésus-Christ à saint Jean.",
+    "2": "L’ange d’Éphèse loué de sa vertu, blâmé de son relâchement. L’ange de Smyrne, riche dans sa pauvreté, et heureux dans la persécution. L’ange de Pergame, malgré ses divers mérites, accusé de ne pas combattre assez les erreurs. L’ange de Thyatire repris de laisser séduire les fidèles.",
+    "3": "L’ange de Sardes, mort devant Dieu, quoiqu’on le croie vivant. L’ange de Philadelphie, aimé de Dieu pour sa fidélité et sa patience. L’ange de Laodicée menacé d’être rejeté comme tiède.",
+    "4": "Dieu apparaît sur un trône. Vingt-quatre vieillards autour de lui, et sept lampes devant lui. Mer transparente. Quatre animaux pleins d’yeux autour du trône. Leur occupation continuelle. Cantique des vingt-quatre vieillards.",
+    "5": "Livre scellé des sept sceaux. Nul n’est trouvé digne de l’ouvrir. Jésus paraît sous le symbole d’un agneau immolé, mais plein de vie. Il reçoit le livre. Cantique des saints, des anges et de toutes les créatures, à sa louange.",
+    "6": "L’ouverture des six premiers sceaux. Au premier, cheval blanc monté par un triomphateur. Au second, cheval roux ayant un cavalier qui excite de grandes guerres. Au troisième, cheval noir avec un cavalier qui apporte la disette. Au quatrième, cheval pâle monté par la mort. Au cinquième, plaintes des martyrs. Au sixième, signes du jugement.",
+    "7": "Quatre anges retiennent les quatre vents. Nombre de ceux qui sont marqués du signe de Dieu. Ils bénissent Dieu avec tous les saints. Tous sont vêtus de blanc. Tous jouissent de la félicité, sous la protection de l’Agneau.",
+    "8": "Ouverture du septième sceau. Sept anges paraissent avec sept trompettes. Un autre ange offre des sacrifices de parfums. Il répand sur la terre du feu de l’autel. Première trompette, grêle mêlée de feu et de sang ; deuxième trompette, montagnes en feu jetées dans la mer ; troisième trompette, étoiles tombant dans les eaux ; quatrième trompette, obscurcissement de la lumière. Voix d’un aigle annonçant les trois malheurs qui vont suivre.",
+    "9": "Cinquième trompette, chute d’une étoile, qui ouvre le puits de l’abîme. Fumée et sauterelles qui en sortent : premier malheur. Sixième trompette, quatre anges liés sur l’Euphrate sont déliés. Immense multitude de cavaliers armés, portant partout le ravage et la mort. Impénitence de la terre.",
+    "10": "Un ange descend du ciel pour annoncer qu’il n’y aura plus de temps, et que le mystère de Dieu s’accomplira au son de la trompette du septième ange. Il donne un livre à saint Jean, en lui commandant de le manger. Ce livre est à la fois doux et amer.",
+    "11": "Le parvis du temple et la ville sainte abandonnés à la profanation. Prédication de deux témoins. Ils sont mis à mort par la bête qui monte de l’abîme. Ils ressuscitent et montent au ciel. Consommation du second malheur. Approche du troisième malheur. Septième trompette, grand mouvement au ciel et sur la terre, annonçant la justice du souverain Juge.",
+    "12": "Femme revêtue du soleil. Dragon à sept têtes. Il veut dévorer l’enfant de la femme. Cet enfant est élevé au ciel. La femme se retire dans le désert pendant douze cent soixante jours. Combat de saint Michel contre le dragon. Le dragon est vaincu. Joie qu’en ont les saints. Le dragon poursuit la femme dans le désert. Le fleuve qu’il envoie contre elle est englouti par la terre. Il en devient plus animé contre les saints.",
+    "13": "Bête à sept têtes et à dix cornes. Le dragon lui donne sa puissance. Une de ses têtes, qui semblait morte, est guérie d’une blessure. On l’adore. Elle blasphème contre Dieu. Elle fait la guerre aux saints. Grande épreuve des élus. Une autre bête s’élève de la terre, ayant deux cornes semblables à celles de l’Agneau. Elle séduit les hommes par ses prodiges.",
+    "14": "L’Agneau sur la montagne de Sion. Cantique à sa louange. Gloire des vierges à la suite de l’Agneau. Évangile éternel prêché à toutes les nations. Ruine de Babylone annoncée. Supplice de ceux qui auront adoré la bête ou son image. Avènement de Jésus-Christ. Terre moissonnée et vendangée.",
+    "15": "Mer transparente. Les vainqueurs de la bête chantent le cantique de Moïse et le cantique de l’Agneau. Annonce des sept dernières plaies. Sept anges reçoivent sept coupes pleines de la colère de Dieu.",
+    "16": "Les sept coupes sont répandues. La première cause un grand ulcère aux pécheurs. La seconde change la mer en sang. La troisième produit le même effet sur le reste des eaux. La quatrième cause un excès de chaleur. La cinquième frappe le trône de l’Antéchrist. La sixième dessèche l’Euphrate. La septième cause un prodigieux tremblement de terre. Impénitence et blasphèmes des hommes.",
+    "17": "Bête à sept têtes et à dix cornes, sur laquelle est assise une femme nommée la grande Babylone. Explication de ce double mystère.",
+    "18": "Chute de la grande Babylone. Dieu en retire son peuple. Sa peine est mesurée à ses crimes. Son orgueil sera abattu. Étonnement de ceux qui étaient liés avec elle. Ils la maudiront en voyant son supplice. Les saints s’en réjouiront. Le sang de tous les martyrs se trouvera en elle.",
+    "19": "Cantique des saints sur la ruine de Babylone. Noces de l’Agneau. Heureux ceux qui y sont invités. L’ange ne veut pas que saint Jean l’adore. Jésus-Christ apparaît suivi des années du ciel. Il punira les crimes de toutes les nations. C’est le Roi des rois. Combat de la bête contre lui. Défaite de la bête, de son faux prophète et de ses armées.",
+    "20": "Satan est lié pour mille ans. Jésus-Christ règne avec ses martyrs. Satan délié pour un peu de temps. Guerre contre les saints. Satan précipité dans l’enfer. Résurrection des morts. Jugement général. Éternité.",
+    "21": "Ciel nouveau et terre nouvelle. Jérusalem céleste. Bonheur de ses habitants. Supplice des réprouvés. Description de la cité sainte. Elle a douze portes. Ses murailles sont de pierres précieuses. Dieu en est le temple, l’Agneau en est la lumière. Rien d’impur n’y entre.",
+    "22": "Suite de la description de la Jérusalem céleste. Fleuve d’eau vive sortant du trône de Dieu. Arbre de vie qui portera son fruit tous les mois. L’ange défend à saint Jean de se prosterner devant lui. Les paroles de la prophétie ne doivent pas être scellées. Jésus-Christ viendra bientôt. L’épouse désire son avènement. Ne rien changer à ce livre. Salut de l’apôtre."
+   }
+  },
+  "commentary/tours/ap/1": {
+   "1": [
+    [
+     "",
+     "Ce mot est grec, et signifie révélation, prophétie. Jésus-Christ en est l’auteur ; il l’a reçue comme homme, non comme Dieu ; l’ange en est le ministre, et saint Jean, l’écrivain."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Cette prophétie annonce certains événements prochains, et beaucoup d’autres qui ne doivent s’accomplir que dans la suite des siècles, et même à la fin du monde ; mais on peut toujours dire que cette fin est proche, si l’on fait attention à la brièveté du temps, comparé à l’éternité."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Il est venu dans le monde pour rendre témoignage à la vérité, comme il le dit lui-même ; et il est mort pour la sceller de son sang. (S. Jean, xviii, 37.)"
+    ],
+    [
+     "",
+     "Le premier qui soit ressuscité pour ne plus mourir."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Nous sommes le royaume de Dieu, parce qu’il règne en nous par sa grâce. Nous sommes aussi prêtres, en ce sens que nous lui consacrons tout ce que nous avons et tout ce que nous sommes, en union avec Jésus-Christ."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les Juifs, qui l’ont crucifié ; ce qui insinue que les marques des plaies du Sauveur paraîtront alors avec éclat sur son corps glorieux."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "L’Alpha et l’Oméga soit la première et la dernière lettre de l’alphabet grec ; ainsi Dieu est celui par qui tout commence, celui à qui tout se termine, la cause et la fin de toutes choses."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Jeté dans une chaudière d’huile bouillante, sous le règne de Domitien (81-96 ap. J.-C.), il en sortit sain et sauf ; il fut ensuite relégué à Patmos."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Un dimanche."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "C’est la raison pour laquelle saint Jean ne doit pas craindre ; Jésus-Christ ayant vaincu la mort en ressuscitant, a sur elle une pleine et entière puissance."
+    ]
+   ]
+  },
+  "commentary/tours/ap/2": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire à l’évêque ou au pasteur, ange visible, chargé de la part de Dieu d’annoncer ses ordres et de les faire observer."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Je vous ôterai votre Église."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Hérétiques de ce temps-là, très-corrompus et très-dangereux."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Cet arbre de vie, au milieu du paradis, c’est Jésus-Christ présent dans le ciel ; le fruit de cet arbre, c’est la possession de Dieu, la vie éternelle."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Cette seconde mort est la damnation éternelle, comme la première est la mort du corps."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Allusion à la pierre blanche qu’on donnait autrefois à l’homme renvoyé absous, et à celui qui avait été vainqueur dans les combats publics."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "L’apôtre, sous ce nom, cache celui d’une femme puissante et corrompue, qui soutenait les erreurs et les désordres des hérétiques."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Cela veut dire que beaucoup de fidèles restaient étrangers à ces mystères d’iniquité que les adeptes appelaient des profondeurs, et qu’il n’y a point de menace à leur faire, pourvu qu’ils travaillent à y mettre un terme."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "C’est Jésus-Christ lui-même qui se lève dans nos cœurs par le rayon de sa grâce, et qui doit se communiquer pleinement par l’éclat de sa gloire."
+    ]
+   ]
+  },
+  "commentary/tours/ap/3": {
+   "7": [
+    [
+     "",
+     "Pour marquer l’autorité souveraine de Jésus-Christ sur l’Église, qui est appelée la maison de David, et sur le ciel, qui en est le véritable royaume."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le chrétien fidèle méritera de paraître dans l’édifice céleste comme une colonne inébranlable, portant ces trois magnifiques inscriptions : le nom de Dieu, son père ; le nom de l’Église, sa mère ; le nom de Jésus-Christ, son rédempteur et son frère."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Jésus-Christ, par qui tout a été créé dès le commencement, et par qui les âmes sont tirées du péché et passent à une vie surnaturelle qui en fait de nouvelles créatures."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Vous flottez entre la vertu et le vice ; vous voudriez fuir le péché, et vous craignez le travail."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "L’or épuré est le symbole de la charité fervente ; les habits blancs sont le signe de l’innocence et de la pureté ; et le collyre, celui de l’humilité, qui fait connaître à l’homme ses maux et le besoin qu’il a du secours divin."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Jésus-Christ frappe à la porte de l’âme par les avertissements et les lumières qu’il envoie ; il entre en elle par la charité qu’il lui communique ; il soupe avec elle par les joies et les consolations dont il la comble durant cette vie, considérée comme le soir qui précède le grand jour de l’éternité."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Si nous souffrons avec lui, nous régnerons avec lui, comme le dit saint Paul. (II Timoth., ii, 12.)"
+    ]
+   ]
+  },
+  "commentary/tours/ap/4": {
+   "3": [
+    [
+     "",
+     "L’arc-en-ciel apparaît ici comme le gracieux emblème de la miséricorde divine. (Gen., ix, 13. – Ézéch., i, 28.)"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ces vingt-quatre vieillards, qui sont comme les assesseurs du souverain Juge, désignent l’universalité des saints de l’Ancien et du Nouveau Testament ; douze représentent les patriarches, et douze, les apôtres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les saints anges. Le nombre sept, qui est un nombre sacré, exprime la multitude de ces esprits célestes."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Sous ces figures symboliques, la plupart des Pères de l’Église voient les quatre évangélistes. Ézéchiel les décrit à peu près de la même manière. (Ézéch., i, 10.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Louange aux trois Personnes de l’adorable Trinité. (Isaïe, vi, 3.)"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Toute l’Église triomphante se joint aux quatre animaux mystiques, pour louer Dieu par des cantiques d’actions de grâces. Ils lui attribuent les victoires qu’ils ont remportées, et reconnaissent que c’est de lui seul qu’ils tiennent leur félicité et leur gloire."
+    ]
+   ]
+  },
+  "commentary/tours/ap/5": {
+   "1": [
+    [
+     "",
+     "Anciennement, on donnait le nom de livre à de grandes feuilles de parchemin diversement pliées ou roulées. Ces feuilles, souvent écrites d’un seul côté, l’étaient quelquefois des deux, par conséquent ⟦dedans⟧ et ⟦dehors⟧. Réunies en volume, elles pouvaient être fermées par un sceau unique, commun à toutes, ou porter chacune leur sceau particulier, de manière que l’ouverture d’un sceau permit d’en lire une, mais laissât closes celles dont le sceau n’avait pas encore été levé. Le livre dont il est ici question est celui de l’Apocalypse, qui ne peut être ouvert, expliqué, que par Jésus-Christ. Il est dit scellé de sept sceaux, parce qu’il contient sept mystères cachés, qui seront exposés successivement."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Jésus-Christ est ainsi désigné parce qu’il descend de la tribu de Juda (Gen., xlix, 10), et que, semblable au lion dans sa victoire, il a triomphé de tous ses ennemis, le monde, la mort et l’enfer."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Cet agneau est le Fils de Dieu, représenté sous ce symbole, pour exprimer sa douceur et sa patience dans son sacrifice. (Isaïe, liii, 7.)"
+    ],
+    [
+     "",
+     "Jésus-Christ triomphant et ressuscité, mais portant les cicatrices de ses plaies, et continuant à s’offrir pour nous à son Père."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "C’est-à-dire les prières des fidèles qui sont sur la terre ; ce qui prouve clairement que les âmes des bienheureux dans le ciel entendent les prières que nous leur faisons sur la terre, et les offrent à Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/ap/6": {
+   "2": [
+    [
+     "",
+     "Ce guerrier monté sur le cheval blanc représente Jésus-Christ allant subjuguer le monde par l’Évangile. Les autres chevaux qui suivent représentent le jugement et la punition des ennemis de Jésus-Christ et de son Église."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le ciel, montré à saint Jean sous l’image d’un temple, avait un autel, qui est Jésus-Christ lui-même ; et sous cet autel apparaissaient les âmes des martyrs. Ce symbole est sensible dans le temple catholique. La table de l’autel représente Jésus-Christ, et la pierre ne peut servir à l’offrande de l’auguste sacrifice sans qu’on y ait déposé et scellé quelque relique des saints."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ils ne font pas cette demande par haine pour leurs ennemis, mais par zèle pour la gloire de Dieu, et par le désir que le Seigneur veuille accélérer le jugement général, et compléter le bonheur des élus."
+    ]
+   ]
+  },
+  "commentary/tours/ap/7": {
+   "9": [
+    [
+     "",
+     "Les robes blanches sont le symbole de l’innocence et de la pureté ; les palmes, le signe de la victoire : pour être admis dans le ciel avec les saints, il faut la pureté de la conscience, et des victoires."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Par le baptême ou par le martyre."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Il les couvrira, les protégera et leur donnera le repos parfait."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Images du bonheur des élus, empruntées à Isaïe."
+    ]
+   ]
+  },
+  "commentary/tours/ap/8": {
+   "1": [
+    [
+     "",
+     "Ce silence annonce l’attente de quelque grande action, et la parfaite obéissance de ceux qui doivent l’exécuter."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ces charbons ardents expriment la colère de Dieu, qui, touché des maux de son Église par les prières des saints, se prépare à frapper ceux qui la persécutent."
+    ]
+   ]
+  },
+  "commentary/tours/ap/9": {
+   "3": [
+    [
+     "",
+     "Ce passage a beaucoup exercé les interprètes. Sous l’emblème de ces sauterelles, dépeintes ici par l’apôtre, les uns ont vu l’inondation des peuples barbares qui ont détruit l’empire romain ; les autres, le débordement des grandes hérésies qui ont ravagé l’Église. Voir ce que dit Tertullien à ce sujet contre les gnostiques de son temps. (⟦Lib. Scorp.,⟧ cap. i.)"
+    ]
+   ]
+  },
+  "commentary/tours/ap/10": {
+   "7": [
+    [
+     "",
+     "Par ⟦le mystère de Dieu,⟧ on peut entendre l’établissement de l’Église, la conversion des peuples, et le dernier triomphe de Jésus-Christ à la fin des temps."
+    ]
+   ]
+  },
+  "commentary/tours/ap/11": {
+   "1": [
+    [
+     "",
+     "Une canne ou toise à mesurer, longue de six coudées et d’un palme. L’apôtre fait ici allusion à la vision d’Ézéchiel. (Voy. Ézéch., xl.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Par ces deux témoins, on entend communément Hénoch et Élie. L’Écriture dit, en effet, très positivement qu’ils ont été en leur temps transportés du milieu des hommes sans mourir ; et c’est une tradition constante chez les Juifs et chez les chrétiens, qu’à la fin des siècles Dieu les renverra au secours des élus."
+    ]
+   ]
+  },
+  "commentary/tours/ap/12": {
+   "1": [
+    [
+     "",
+     "Cette femme représente l’Église, revêtue du soleil, c’est-à-dire de la lumière de Jésus-Christ ; elle a la lune, c’est-à-dire les choses changeantes de ce monde, sous les pieds. Les douze étoiles dont elle est environnée sont les douze apôtres. Elle est dans le travail et dans les peines de l’enfantement tandis qu’elle met au monde ses enfants spirituels, au milieu des afflictions et des persécutions. Beaucoup d’auteurs savants et pieux font aussi l’application de cette vision à l’auguste mère de Notre-Seigneur Jésus-Christ, la Vierge Marie."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Victorieux de Satan dès le commencement, saint Michel et ses anges sont devenus les protecteurs de l’Église contre le même ennemi."
+    ]
+   ]
+  },
+  "commentary/tours/ap/13": {
+   "1": [
+    [
+     "",
+     "La plupart des commentateurs voient dans cette vision la figure de l’Antéchrist, qui devra s’assimiler une puissance formidable pour faire apostasier les nations."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "L’Agneau ⟦a été immolé dès l’origine du monde,⟧ parce que tous ceux qui ont été sauvés avant la loi de grâce ne l’ont été qu’en vue des mérites anticipés de la passion et de la mort de Jésus-Christ ; son sang a ainsi rejailli sur tous les hommes."
+    ]
+   ]
+  },
+  "commentary/tours/ap/14": {
+   "1": [
+    [
+     "",
+     "Jusqu’ici nous avons vu Satan régner, et les saints gémir dans l’oppression ; maintenant nous voyons la gloire de Jésus-Christ régnant dans son Église, la destruction de l’empire de Satan, la joie des saints, et l’établissement du règne de Dieu sur la terre."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ces deux versets, dans leur sens littéral, s’appliquent à toutes les âmes innocentes, fortes et généreuses, qui se sont préservées des souillures du siècle. Cependant beaucoup de saints Pères y voient aussi une des prérogatives spéciales de la virginité. Les vierges fidèles de l’un et de l’autre sexe forment ici-bas la cour privilégiée de l’Agneau ; il en sera de même dans le ciel. Cette troupe d’élite fut nombreuse aux jours des grandes persécutions, et elle le sera encore à l’approche de la dernière crise."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "L’Évangile est appelé éternel, parce que, différent de la loi cérémonielle et des institutions humaines, il durera jusqu’à la fin du monde."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Rome païenne."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le calice signifie les châtiments réservés aux méchants, et le vin pur et sans eau est mis comme figure de l’inflexibilité de la divine justice."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "En union avec lui, par la pratique des œuvres de la foi et la réception des sacrements de l’Église."
+    ]
+   ]
+  },
+  "commentary/tours/ap/15": {
+   "3": [
+    [
+     "",
+     "Après le passage de la mer Rouge. (Exode. xv.)"
+    ]
+   ]
+  },
+  "commentary/tours/ap/16": {
+   "15": [
+    [
+     "",
+     "C’est-à-dire qui persévère dans la grâce et les bonnes œuvres, qui sont comme les vêtements de l’âme. L’apôtre fait allusion à la coutume de ceux qui s’étant dépouillés de leurs vêtements pour entrer dans les bains, les donnaient en garde à quelqu’un, ou les gardaient soigneusement eux-mêmes, dans la crainte des voleurs."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Armagédon rappelle la montagne de Mageddon, lieu célèbre par de grandes défaites. (Juges, v, 19. – IV Rois, ix, 27 ; xxiii, 29.)"
+    ]
+   ]
+  },
+  "commentary/tours/ap/17": {
+   "5": [
+    [
+     "",
+     "On peut entendre ici soit la puissance de l’enfer en général, soit en particulier la ville de Rome païenne, qui pendant trois cents ans persécuta l’Église, et fut le siège principal de l’empire de Satan et de l’idolâtrie."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Cette Rome païenne, cruelle et enivrée du sang des martyrs, ne sera plus ; elle sera devenue une Rome chrétienne."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Dix royaumes plus petits, ennemis aussi de l’Église de Jésus-Christ. Ils doivent néanmoins être les instruments de la justice de Dieu pour la punition de Babylone. Quelques commentateurs entendent cela des Goths, des Vandales, des Huns et d’autres nations barbares, qui détruisirent l’empire romain."
+    ]
+   ]
+  },
+  "commentary/tours/ap/18": {
+   "2": [
+    [
+     "",
+     "Appliquée à la dévastation de Rome, cette prophétie s’est accomplie à la lettre. Encore aujourd’hui, la cité ancienne, la Rome païenne, est dans les ruines. Car la ville nouvelle, la Rome chrétienne, est en très grande partie bâtie dans le Champ-de-Mars, situé hors de l’enceinte de l’ancienne ville."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Alaric, roi des Goths, prit et incendia Rome, que la peste et la famine avaient déjà réduite au plus triste état. C’est ce qu’attestent trois auteurs contemporains, saint Jérôme, saint Augustin et Orose."
+    ]
+   ]
+  },
+  "commentary/tours/ap/19": {
+   "7": [
+    [
+     "",
+     "Jésus-Christ a été figuré par l’agneau, et c’est le nom que lui donna saint Jean-Baptiste (S. Jean, i, 29 et 36) ; et Jésus-Christ lui-même compare la béatitude éternelle et son royaume à un festin et à des noces. (S. Matth., xxii, 2 ; xxv, 10.)"
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ce ⟦souper des noces de l’Agneau⟧ signifie la gloire éternelle, et il n’y a que les élus qui y soient appelés."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ici, comme dans beaucoup d’endroits de l’Écriture, le mot adorer signifie en général un acte de vénération profonde. Or cet honneur, même réduit à ses proportions les plus légitimes, l’ange refuse de le recevoir par déférence pour l’envoyé de Notre-Seigneur, afin d’égaler ainsi le ministère d’apôtre à l’état angélique. (S. Greg. ⟦Hom. VIII sup. Évang.⟧)"
+    ],
+    [
+     "",
+     "C’est comme s’il disait : Rendre témoignage de Jésus-Christ est un don aussi sublime que celui de prophétie, car l’un et l’autre sont les opérations d’un seul et même Esprit ; d’où il suit que nous sommes sous l’impulsion d’un Esprit unique, que nous sommes égaux."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le nom de la personne divine de Jésus-Christ, qui marque la manière par laquelle, de toute éternité, il procède du Père. (Voy. S. Jean, i, 1.)"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le glaive de la parole de vérité, qui triomphe et qui juge."
+    ]
+   ]
+  },
+  "commentary/tours/ap/20": {
+   "1": [
+    [
+     "",
+     "Par sa mort et par l’établissement de son Église, Jésus-Christ a singulièrement restreint la puissance de Satan, et donné aux hommes de nombreux et admirables moyens d’échapper aux mensonges et à la tyrannie de l’enfer."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "D’après saint Augustin et les meilleurs interprètes, ces mille ans sont un nombre parfait, employé pour désigner, sans le déterminer, tout le temps qui s’écoulera depuis la chute du paganisme jusqu’à la fin du monde. Pendant ce temps, les âmes des martyrs et des saints vivent et règnent avec Jésus-Christ dans le ciel ; c’est là la première résurrection, qui est celle de l’âme à la vie de la gloire, comme la seconde résurrection sera celle du corps, au jour du jugement général."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Sous les noms de Gog et de Magog, célèbres par la prophétie d’Ézéchiel (xxxviii, xxxix), saint Jean désigne ici tous les ennemis de Dieu et de son Église."
+    ]
+   ]
+  },
+  "commentary/tours/ap/21": {
+   "1": [
+    [
+     "",
+     "Après la peinture du jugement dernier, il restait à montrer le bonheur des élus : c’est le sujet des deux derniers chapitres, et la conclusion de toute l’Apocalypse."
+    ]
+   ]
+  },
+  "commentary/tours/ap/22": {
+   "17": [
+    [
+     "",
+     "C’est-à-dire que le Saint-Esprit et l’Église ne cessent point de nous apprendre à désirer et à demander, par des gémissements continuels, l’avènement glorieux de Jésus-Christ."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Saint Jean répond ⟦Amen⟧ à la promesse du Sauveur, et fait lui-même la prière qu’il conseille : ⟦Venez⟧. Que ce soit là le cri permanent du chrétien durant les jours de son pèlerinage ici-bas. Appeler avec foi et amour le Seigneur Jésus, c’est appeler la lumière, la consolation, la force, la paix. C’est mériter qu’il nous apparaisse un jour dans le doux éclat de sa gloire, ne disant plus : ⟦Je viendrai ;⟧ mais : Me voici avec ma récompense éternelle. ⟦Amen. Venez, Seigneur Jésus !⟧"
+    ]
+   ]
+  }
+ }
+}

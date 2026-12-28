@@ -1,0 +1,407 @@
+{
+ "documents": {
+  "commentary/tours/2r": {
+   "introduction": [
+    "Le quatrième livre des Rois contient l’histoire de seize rois de Juda, depuis Josaphat jusqu’à Sédécias ; et de douze rois d’Israël, depuis Ochozias jusqu’à Osée, dernier roi d’Israël, emmené captif par les Assyriens. Il comprend le récit des événements qui se passèrent durant environ trois cent huit ans."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Ochozias envoie consulter Béelzébub. Élie lui fait dire qu’il a tort de consulter d’autre Dieu que celui d’Israël, et qu’il mourra.",
+    "2": "Élisée ne veut pas quitter Élie. Ils passent le Jourdain à pied sec. Élie est enlevé dans un char de feu, et laisse tomber son manteau, qu’Élisée ramasse. Élisée rend saines les eaux de Jéricho en y jetant du sel. Quarante-deux enfants sont déchirés par deux ours pour s’être moqués du prophète.",
+    "3": "Élisée vient au secours de l’armée, pressée par la soif. Victoire sur Moab.",
+    "4": "Élisée multiplie l’huile d’une pauvre veuve. Il obtient un fils à une femme de Sunam, qui l’avait reçu souvent chez elle. Ce fils étant venu à mourir, il le ressuscite.",
+    "5": "Naaman guéri de la lèpre par le prophète Élisée. Punition de Giézi.",
+    "6": "Élisée fait revenir sur l’eau le fer d’une hache. Les soldats de Syrie envoyés pour prendre ce prophète sont frappés d’aveuglement. Le roi de Syrie assiège Samarie. Famine effroyable.",
+    "7": "Élisée prédit qu’il y aura le lendemain abondance de vivres à Samarie. Les Syriens, frappés d’une terreur panique, abandonnent le siège et laissent dans le camp toutes leurs provisions.",
+    "8": "Élisée avertit la Sunamite de la famine qui devait durer sept ans. Ce prophète prédit la mort de Bénadad, roi de Syrie. Joram, roi de Juda, défait les Iduméens. Ochozias succède à Joram.",
+    "9": "Jéhu est sacré roi d’Israël par un des enfants des prophètes. Il tue Joram, roi d’Israël ; et Ochozias, roi de Juda, qui était avec lui, est blessé, et meurt de sa blessure. Jéhu fait jeter Jézabel par une fenêtre. Le corps de cette reine est mangé par les chiens.",
+    "10": "Jéhu fait tuer soixante-dix enfants d’Achab, et quarante-deux frères d’Ochozias, roi de Juda. Il assemble tous les prêtres de Baal et les fait passer au fil de l’épée. Hazaël, roi de Syrie, remporte de grands avantages sur Israël. Jéhu a pour successeur Joachaz, son fils.",
+    "11": "Cruauté d’Athalie. Joas est établi roi.",
+    "12": "Joas, roi de Juda, règne avec équité, tant qu’il suit les conseils du grand prêtre Joïada. Hazaël, roi de Syrie, vient assiéger Jérusalem. Joas lui donne tous les trésors du temple et de son palais, pour le faire retirer. Il est tué par ses serviteurs. Amasias, son fils, règne après lui.",
+    "13": "Joachaz, roi d’Israël, attire sur lui la punition de Dieu. Joas succède à Joachaz, son père. Il va voir Élisée qui se mourait. Il gagne trois batailles contre les Syriens, selon la prédiction de ce prophète. Un corps mort jeté dans le sépulcre d’Élisée ressuscite aussitôt.",
+    "14": "Amasias punit de mort les meurtriers de son père. Il bat les Iduméens ; mais ayant déclaré la guerre à Joas, roi d’Israël, il perd la bataille et est pris. Jéroboam succède à Joas, roi d’Israël, son père, et a pour successeur son fils Zacharias. Amasias est tué par les siens, et Azarias, son fils, règne après lui.",
+    "15": "Azarias est frappé de la lèpre. Joathan, ou Joatham, son fils, gouverne à sa place. Sellum tue Zacharias, et règne après lui. Manahem succède à Sellum, et a pour successeurs Phacéia et Phacée, sous qui Théglathphalasar transporte en Assyrie une grande partie des Israélites. Osée succède à Phacée, comme dans le royaume de Juda. Achaz succède à Joathan, son père.",
+    "16": "Achaz consacre son fils en le faisant passer par le feu. Les rois d’Israël et de Syrie étant venus assiéger Jérusalem, Achaz envoie des présents au roi des Assyriens pour l’engager à le secourir. Il quitte même le culte de Dieu et embrasse celui des idoles des Assyriens. Après sa mort, Ézéchias, son fils, règne à sa place.",
+    "17": "Salmanasar transfère les Israélites en Assyrie, et envoie des colonies de ses sujets dans le pays de Samarie, où ils adorent en même temps le vrai Dieu et leurs idoles.",
+    "18": "Ézéchias donne des preuves de sa piété en détruisant les hauts lieux, brisant les idoles, coupant les bois profanes et mettant en pièces le serpent d’airain que Moïse avait fait faire. Le roi des Assyriens fait irruption dans le royaume de Juda. Rabsacès, un de ses commandants, prononce d’horribles blasphèmes.",
+    "19": "Ézéchias et le prophète Isaïe ont recours au Seigneur. Dieu envoie un ange qui en une seule nuit tue cent quatre-vingt-cinq mille hommes des ennemis. Sennachérib, étant retourné en Assyrie, est tué par ses propres enfants.",
+    "20": "Ézéchias tombe malade. Isaïe lui déclare qu’il n’a qu’à se préparer à la mort. Ce roi ne laisse pas de prier Dieu. Isaïe revient le trouver, et l’assure qu’il guérira, et que Dieu lui a prolongé la vie de quinze années, en signe de quoi il fait reculer l’ombre de son horloge de dix degrés. Il a pour successeur Manassé, son fils.",
+    "21": "Impiété de Manassé. Menaces de Dieu d’en tirer une épouvantable punition. Amon, son fils, lui succède, et imite son impiété. Il ne règne que deux ans, et est tué par ses serviteurs, laissant ainsi le royaume à Josias, son fils.",
+    "22": "Josias répare le temple et le culte de Dieu. Il est effrayé à la lecture du livre de la loi, trouvé dans le temple. Il consulte la prophétesse Holda, qui l’assure que sa piété suspendra la colère de Dieu durant sa vie.",
+    "23": "Josias lit devant le peuple de Juda le livre de la loi, et fait une nouvelle alliance avec le Seigneur. Il purifie le temple et tout le royaume de l’idolâtrie, et ordonne la célébration de la Pâque. Il va attaquer Pharaon-Néchao, roi d’Égypte, et est tué dans le combat à Mageddo. Joachaz, son fils, lui succède, et ne règne que trois mois, ayant été pris par Pharaon-Néchao, qui met à sa place son frère Éliacim, auquel il donne le nom de Joakim.",
+    "24": "Joakim, assujetti au roi de Babylone, se révolte trois ans après. Il laisse par sa mort le royaume à Joachin, son fils, qui ne règne que trois mois. Nabuchodonosor vient assiéger Jérusalem. Joachin se rend, le temple est pillé, et les habitants de Jérusalem sont transportés à Babylone. Mathanias est mis à la place de Joachin, et le nom de Sédécias lui est donné.",
+    "25": "La révolte de Sédécias oblige Nabuchodonosor de revenir en Judée et de mettre le siège devant Jérusalem. Sédécias, voulant s’enfuir, est arrêté et amené devant le roi de Babylone, qui, après avoir fait tuer ses enfants devant lui, lui fait crever les yeux et l’emmène. Nabuzardan, général de l’armée de Nabuchodonosor, achève de piller le temple et la ville de Jérusalem, et y met le feu. Il transporte à Babylone une grande partie du peuple qui était resté. Godolias, qui avait été établi gouverneur du pays, est tué par Ismahel."
+   }
+  },
+  "commentary/tours/2r/1": {
+   "1": [
+    [
+     "",
+     "Les Moabites se révoltèrent contre Ochozias, fils d’Achab, ne pouvant supporter son joug ; ils ne voulurent plus lui payer le tribut qui leur avait été imposé sous le règne de David. (II Rois, viii, 2.)"
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Punition terrible contre les adorateurs de Baal et de Béelzébub, le ⟦dieu-mouche⟧ ou le ⟦dieu des mouches⟧."
+    ]
+   ]
+  },
+  "commentary/tours/2r/2": {
+   "9": [
+    [
+     "",
+     "L’esprit de prophétie et le don des miracles. Cette expression, suivant le génie de la langue hébraïque, signifie aussi « la plénitude de votre esprit. »"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Élie indique ici le signe auquel Élisée reconnaîtra que sa demande a été exaucée."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Saint Augustin pense que ces enfants avaient été excités par leurs parents, adonnés au culte des idoles, à se moquer du prophète de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/2r/3": {
+   "3": [
+    [
+     "",
+     "Il ne détruisit pas les veaux d’or que son père avait élevés à Dan et à Béthel. (Voy. III Rois, xii, 28 et 29.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Celte phrase signifie simplement qu’Élisée était serviteur d’Élie."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Murs bâtis en briques."
+    ]
+   ]
+  },
+  "commentary/tours/2r/4": {},
+  "commentary/tours/2r/5": {
+   "19": [
+    [
+     "",
+     "Cette parole, ⟦Allez en paix⟧, n’était pas une dispense que le prophète lui accordât de feindre d’adorer l’idole, ce qui est toujours défendu : c’était seulement une déclaration faite par Élisée à Naaman, que lorsque sa charge l’obligerait de donner la main au roi, et qu’il serait contraint de se baisser avec lui pour soutenir ce prince adorant son idole, il pourrait le faire sans offenser Dieu. Il ne ferait alors que ce qu’il avait coutume de faire partout ailleurs, lorsque le roi s’appuyait sur lui. Il n’y avait du reste aucun scandale à craindre, puisque Naaman faisait une profession publique de n’adorer que le vrai Dieu."
+    ],
+    [
+     "",
+     "Le texte signifie littéralement que le voyage était commencé d’une manière heureuse. Quelques interprètes ont pensé qu’il s’agissait de la beauté de la saison. Le texte hébreu marque qu’il avait fait environ un mille, un peu plus d’un kilomètre, selon notre mesure moderne."
+    ]
+   ]
+  },
+  "commentary/tours/2r/6": {
+   "25": [
+    [
+     "",
+     "Plusieurs auteurs pensent que ce mot désigne des pois chiches, des lupins, aliment grossier que les anciens regardaient comme vil et le rebut des aliments."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Comme pour dire, il ne reste plus de blé ni de vin."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "C’était un accomplissement de la menace que Dieu avait faite. (Deutéron., xxviii, 56.)"
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Le cilice était un vêtement d’étoffe grossière, de couleur sombre, qu’on portait seulement en signe de deuil et de pénitence."
+    ]
+   ]
+  },
+  "commentary/tours/2r/7": {},
+  "commentary/tours/2r/8": {
+   "13": [
+    [
+     "",
+     "Un homme méprisable et sans pouvoir. Selon quelques auteurs, cet officier ne marque pas par ce mot sa bassesse ; il était, en effet, un des principaux de la cour ; il fait connaître l’horreur qu’il a de commettre des actions si cruelles et si barbares."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Un autre jour étant venu : le mot hébreu ne détermine pas que ce fut le lendemain ; ainsi on peut traduire : quelque temps après ; car on doit supposer qu’il se passa un temps considérable entre la guérison de ce prince et sa mort rapportée ici."
+    ],
+    [
+     "",
+     "Ceci arriva sans doute dans une seconde maladie qu’eut ce prince ; et ce fut cet accident imprévu qui lui causa la mort. Josèphe prétend qu’Hazaël prit cette occasion pour étrangler son maître."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Malgré la victoire remportée dans le pays de Seir, Joram ne réussit pas à rétablir son autorité en Idumée."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Athalie était fille d’Achab et petite-fille d’Amri."
+    ]
+   ]
+  },
+  "commentary/tours/2r/9": {
+   "26": [
+    [
+     "",
+     "Ce passage nous apprend que les enfants de Naboth furent mis à mort en même temps que leur père."
+    ]
+   ]
+  },
+  "commentary/tours/2r/10": {
+   "1": [
+    [
+     "",
+     "Achab avait eu de plusieurs femmes ce grand nombre de fils. Quelques interprètes pensent qu’il est question à la fois de ses fils et de ses petits-fils."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Jéhu voulait ainsi assurer sa cause. Beaucoup des plus puissants personnages d’Israël étaient devenus solidaires de la révolution qu’il venait d’accomplir."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "C’étaient les enfants de ses frères. (Voy. II Paralip., xxii, 8.)"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Jonadab était un descendant de Jéthro et un homme très-recommandable. Jéhu avait intérêt à l’attacher à son parti. C’est pourquoi il tient à le rendre témoin des actes qui vont avoir lieu en accomplissement de la volonté de Dieu manifestée par les prophètes."
+    ]
+   ]
+  },
+  "commentary/tours/2r/11": {
+   "2": [
+    [
+     "",
+     "Josaba ou Josabeth était fille de Joram ; elle avait épousé le grand prêtre Joïada."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Dieu avait ordonné par la bouche de Moïse que le livre du Deutéronome serait présenté au roi par les prêtres, après qu’il aurait été assis sur son trône. (Deutéron., xvii, 18.)"
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "C’étaient comme les gardes du corps, pour la sûreté de la personne du roi. Voyant Athalie morte et Joas proclamé roi, ils n’eurent pas de peine à se déclarer pour lui, et à venir faire les fonctions de leur charge."
+    ]
+   ]
+  },
+  "commentary/tours/2r/12": {
+   "17": [
+    [
+     "",
+     "Après la mort de Joïada, Joas s’abandonna à l’idolâtrie et à tous les désordres qui en sont la suite. Le roi de Syrie fut le ministre des vengeances divines. Un an après avoir levé le siège de Jérusalem, Hazaël revint à la tête d’une armée considérable, défit les troupes de Joas, passa au fil de l’épée les hommes les plus illustres, et ravagea le royaume de Juda. Joas fut alors frappé par ses serviteurs révoltés contre lui. (Voy. II Paralip., xxiv, 25.)"
+    ]
+   ]
+  },
+  "commentary/tours/2r/13": {
+   "6": [
+    [
+     "",
+     "C’était un bois consacré au culte d’Astarthé. (III Rois, xvi, 33.)"
+    ]
+   ]
+  },
+  "commentary/tours/2r/14": {
+   "8": [
+    [
+     "",
+     "Dieu prouva par ce miracle la puissance qu’il accorde à ses saints, même après leur mort. C’est la justification anticipée des honneurs rendus par l’Église catholique aux sépulcres et aux reliques des saints."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Il est aussi appelé Ozias. (Voy. II Paralip., xxvi, 1.)"
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "La ville d’Élath était située sur le golfe oriental de la mer Rouge, en Idumée."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Autrement la mer de Sel ou la mer Morte."
+    ],
+    [
+     "",
+     "Nous avons encore les prophéties de Jonas. Les prophètes Osée et Amos vécurent également sous le règne de Jéroboam II. Dans tous les temps, il y eut des prophètes parmi le peuple de Dieu."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Si Jéroboam fut si heureux contre ses ennemis, ce n’était pas en récompense de ses mérites, puisqu’il était tombé dans l’idolâtrie ; l’Écriture nous apprend que ce fut à cause de l’extrême affliction d’Israël, afin d’abattre l’orgueil des ennemis du peuple de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/2r/15": {
+   "29": [
+    [
+     "",
+     "Ce fut le commencement de la captivité de Babylone, prédite par Isaïe, ch. vii, v.17. Trois tribus et demie furent emmenées captives."
+    ]
+   ]
+  },
+  "commentary/tours/2r/16": {
+   "3": [
+    [
+     "",
+     "L’opinion la plus vraisemblable est qu’Achaz fit passer son fils entre deux bûchers enflammés, sans le faire brûler, comme c’était la coutume barbare des nations adonnées au culte de Moloch."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Nous trouvons ici pour la première fois le nom de Juifs donné aux Hébreux ou Israélites, à cause de la prépondérance du royaume de Juda."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Il s’agit de Cir ou Kir, province de Médie."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Le mot ⟦musach⟧ n’a pas été traduit dans la Vulgate. On croit qu’il signifie une espèce de chaire surmontée d’un baldaquin. C’était la place du roi lorsqu’il assistait aux cérémonies dans le temple."
+    ]
+   ]
+  },
+  "commentary/tours/2r/17": {
+   "29": [
+    [
+     "",
+     "Les Samaritains sont ici nommés dans l’Écriture pour la première fois. C’étaient les Israélites restés dans leur pays, et surtout les étrangers envoyés par Salmanasar."
+    ]
+   ]
+  },
+  "commentary/tours/2r/18": {
+   "4": [
+    [
+     "",
+     "Ce mot signifie littéralement ⟦Dragon de bronze⟧ ; c’était un terme de mépris, propre à détourner les Israélites du culte qu’ils rendaient à un morceau de métal."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ézéchias est mis non pas au-dessus de David, mais au-dessus des princes qui régnèrent depuis la division des tribus."
+    ]
+   ]
+  },
+  "commentary/tours/2r/19": {
+   "4": [
+    [
+     "",
+     "Pour les deux tribus de Juda et de Benjamin : les dix autres tribus avaient été transportées en Assyrie."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Nous lisons dans le livre de Tobie que ce prince se vengea de sa défaite en persécutant cruellement les Israélites captifs ; mais, quarante-cinq jours après son arrivée à Ninive, il fut assassiné par deux de ses enfants."
+    ]
+   ]
+  },
+  "commentary/tours/2r/20": {
+   "1": [
+    [
+     "",
+     "Isaïe lui déclare que la maladie est mortelle, et qu’il n’y a aucun remède humain qui puisse lui conserver la vie."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "S. Jérôme et plusieurs autres interprètes ont pensé que la cause principale des larmes d’Ézéchias était qu’il mourait sans laisser de fils : en lui allait s’éteindre la race de David. Manassé naquit trois ans après sa guérison."
+    ]
+   ]
+  },
+  "commentary/tours/2r/21": {
+   "17": [
+    [
+     "",
+     "Manassé fut emmené prisonnier à Babylone, où il se convertit. Rendu à la liberté, il revint à Jérusalem, où il s’efforça par son zèle et sa piété de réparer les scandales de sa vie précédente. (Voy. II Paralip., xxxiii.)"
+    ]
+   ]
+  },
+  "commentary/tours/2r/22": {
+   "8": [
+    [
+     "",
+     "On trouva dans le trésor du temple ou le livre original de la loi de Moïse, c’est-à-dire le Pentateuque, ou seulement le Deutéronome. Ce dernier livre devait se conserver près du tabernacle d’alliance. (Deutéron., xxxi, 20.) Il paraît certain, d’après le second livre des Paralipomènes, ch. xvii, v. 7, 8 et 9, que beaucoup de pieux personnages se livraient à l’étude de la loi. Ce qui frappa si vivement l’esprit de Josias, ce fut la découverte du livre écrit de la main même de Moïse."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Cette prophétesse est connue uniquement par ce passage. Jérémie vivait alors ; il était sans doute loin de Jérusalem, et Josias ne pouvait le consulter en ce moment."
+    ]
+   ]
+  },
+  "commentary/tours/2r/23": {
+   "9": [
+    [
+     "",
+     "Ces prêtres étaient de la race de Lévi. Il leur fut défendu de s’approcher de l’autel du vrai Dieu. Leur condition fut celle des simples lévites."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le peuple suivit imparfaitement l’exemple et les ordonnances de Josias ; il resta secrètement attaché au culte idolâtrique pratiqué d’abord par Manassé."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Josias ne se fiait pas à la parole du roi d’Égypte, qui lui promettait de passer sur les terres de Juda sans y commettre le moindre désordre. Malgré les remontrances du prophète Jérémie, Josias attaqua les Égyptiens, qui le défirent complètement. La mort de ce prince fut un grand malheur pour la nation. C’était un digne successeur de David, le restaurateur du culte de Dieu et l’ennemi constant des pratiques superstitieuses et infâmes du culte idolâtrique."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "C’est le même que Sellum. (Voy. I Paralip., iii, 15.)"
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Les souverains changeaient le nom de leurs subordonnés, en signe d’assujettissement."
+    ]
+   ]
+  },
+  "commentary/tours/2r/24": {},
+  "commentary/tours/2r/25": {}
+ }
+}

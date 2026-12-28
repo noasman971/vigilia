@@ -1,0 +1,92 @@
+{
+ "parts": {
+  "devotions": {
+   "shelf": [
+    {
+     "id": "missel",
+     "title": "Missel",
+     "detail": "de 1962",
+     "color": "#1c1813",
+     "text": "Toute l’année : l’ordinaire, 406 messes des temps et des saints, en latin et en français."
+    },
+    {
+     "id": "brev",
+     "title": "Bréviaire",
+     "detail": "de 1962",
+     "color": "#5a2a7a",
+     "text": "Les huit heures de l’office divin, en latin, avec les psaumes en français."
+    },
+    {
+     "id": "f",
+     "title": "La Sainte Bible",
+     "detail": "de Fillion",
+     "color": "#a01c1c",
+     "text": "La Bible traduite de la Vulgate par l’abbé Fillion, édition de 1922-1925, avec son commentaire."
+    },
+    {
+     "id": "v",
+     "title": "Biblia Sacra",
+     "detail": "Vulgate",
+     "color": "#7a6428",
+     "text": "La Vulgate clémentine, en latin, avec les notes françaises de Bourassé et Janvier."
+    },
+    {
+     "id": "r",
+     "title": "La Sainte Bible",
+     "detail": "de Tours",
+     "color": "#2c5c3a",
+     "text": "Traduite de la Vulgate par les chanoines Bourassé et Janvier, 1866, avec leurs notes."
+    },
+    {
+     "id": "c",
+     "title": "La Sainte Bible",
+     "detail": "de Crampon",
+     "color": "#22406b",
+     "text": "La traduction du chanoine Crampon, sur l’hébreu et le grec, édition de 1894-1904, avec ses notes."
+    },
+    {
+     "id": "k",
+     "title": "Commentaire",
+     "detail": "de Fillion",
+     "color": "#a04a6c",
+     "text": "L’explication de l’abbé Fillion, verset par verset, sur toute la Bible."
+    },
+    {
+     "id": "a",
+     "title": "Commentaire",
+     "detail": "de Crampon",
+     "color": "#5a2a7a",
+     "text": "Les notes du chanoine Crampon, verset par verset, avec ses introductions à chaque livre."
+    },
+    {
+     "id": "g",
+     "title": "Commentaire",
+     "detail": "de Vigouroux",
+     "color": "#2c5c3a",
+     "text": "Les notes de l’abbé Vigouroux, prêtre de Saint-Sulpice, avec ses introductions."
+    },
+    {
+     "id": "b",
+     "title": "Commentaire",
+     "detail": "de Tours",
+     "color": "#7a6428",
+     "text": "Les notes courtes et simples des chanoines Bourassé et Janvier."
+    },
+    {
+     "id": "p",
+     "title": "La Chaîne d’or",
+     "detail": "des Pères",
+     "color": "#22406b",
+     "text": "Les Pères de l’Église sur les quatre Évangiles, réunis par saint Thomas. Traduction de l’abbé Péronne, 1868."
+    },
+    {
+     "id": "t",
+     "title": "Saint Jean",
+     "detail": "par S. Thomas",
+     "color": "#1c1813",
+     "text": "Le commentaire de saint Thomas d’Aquin sur saint Jean, et en partie sur saint Matthieu."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,846 @@
+{
+ "documents": {
+  "commentary/tours/jb": {
+   "introduction": [
+    "Ce livre est l’histoire de Job, écrite en majeure partie sous la forme d’un poème. Il a pour but de justifier la sagesse de la Providence dans l’inégale répartition des biens et des maux de cette vie. Selon l’opinion la plus commune, Job lui-même l’aurait composé, et Moïse l’aurait traduit de l’arabe ou du chaldéen en hébreu vers le temps de la sortie d’Égypte."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Origine de Job ; sa vertu, ses richesses. Dieu permet au démon de le tenter. Job perd ses biens et ses enfants.",
+    "2": "Job, frappé d’ulcères, devient l’objet des outrages de sa femme. Il est visité par trois de ses amis.",
+    "3": "Job maudit le jour de sa naissance, et déplore sa misère.",
+    "4": "Éliphaz s’offense des plaintes de Job, et lui reproche que sa vertu n’a point de fermeté.",
+    "5": "Suite du discours d’Éliphaz. Il veut prouver que Dieu n’afflige Job que parce qu’il l’a mérité, et qu’il sera heureux s’il reçoit bien ce châtiment.",
+    "6": "Job, reconnaissant que Dieu a toujours droit de l’affliger, se justifie néanmoins d’avoir commis les crimes qui aient mérité cette punition.",
+    "7": "Job, en représentant la misère où il est réduit, trace une image de celle de toute la nature humaine.",
+    "8": "Baldad veut prouver que les malheurs de Job sont la peine de ses péchés, et traite sa vertu d’hypocrisie.",
+    "9": "Job avoue que l’homme n’a point de justice qui lui soit propre ; mais il soutient en même temps que Dieu afflige aussi bien les justes que les méchants, quand il lui plaît.",
+    "10": "Suite du discours de Job. Il se tourne vers Dieu, et, en épanchant sa douleur, il demande un peu de relâche.",
+    "11": "Sophar parle d’une manière outrageante à Job, et veut ensuite lui donner des avis pour le consoler.",
+    "12": "Job témoigne que la puissance et la sagesse de Dieu paraissent assez dans le gouvernement du monde pour n’être ignorées de personne.",
+    "13": "Job reprend ses amis, et s’affermit dans la confiance en Dieu contre le désespoir où leurs reproches semblaient devoir le jeter.",
+    "14": "Job décrit la brièveté de la vie de l’homme et les misères dont elle est remplie.",
+    "15": "Éliphaz accuse Job de blasphème, et soutient que les méchants sont sans cesse tourmentés en cette vie.",
+    "16": "Job est affligé de la dureté de ses amis, et se console de ce qu’il a Dieu pour témoin de son innocence.",
+    "17": "Job représente l’excès de ses souffrances, et témoigne qu’il n’attend plus que la mort.",
+    "18": "Baldad tâche d’effrayer Job et de lui ôter sa confiance.",
+    "19": "Image terrible de l’état où Job était réduit. Espérance de la résurrection.",
+    "20": "Sophar décrit de nouveau les châtiments dont Dieu punit les impies.",
+    "21": "Job avoue que la conduite de Dieu est étonnante, qu’il en tremble lui-même. Il fait une description de la félicité des méchants et de leur effroyable chute.",
+    "22": "Éliphaz, ne trouvant plus de bonnes raisons, s’emporte en injures et en calomnies contre Job.",
+    "23": "Job souhaite d’avoir Dieu même pour juge du différend qu’il a avec ses amis, afin qu’ils connaissent que les crimes qu’ils lui imputent faussement ne sont point les causes de son affliction.",
+    "24": "Job soutient que le crime est souvent impuni en ce monde, parce que Dieu en réserve la vengeance après cette vie.",
+    "25": "Grandeur de Dieu et bassesse de l’homme.",
+    "26": "Job, répondant à Baldad, relève à son tour la grandeur et la puissance de Dieu.",
+    "27": "Job persiste à défendre son innocence. Il fait voir la véritable misère qui suit toujours la fausse félicité des hypocrites et des méchants.",
+    "28": "Job recherche le principe et l’origine de la sagesse.",
+    "29": "Job fait la description de sa félicité passée.",
+    "30": "Job décrit l’état déplorable où il est tombé.",
+    "31": "Job se justifie en exposant le détail de sa conduite.",
+    "32": "Éliu s’irrite contre Job et contre ses amis, et vante sa propre sagesse.",
+    "33": "Éliu prétend prouver que Job est coupable. Il dit que Dieu parle aux hommes en diverses façons, pour les instruire et les châtier.",
+    "34": "Éliu, sous prétexte de défendre l’équité des jugements de Dieu, accuse Job de blasphème et d’impiété.",
+    "35": "Éliu continue de calomnier Job ; il montre que Dieu ne tire aucun avantage de la piété des hommes, mais que c’est aux hommes mêmes que la piété est utile, et l’impiété nuisible.",
+    "36": "Éliu continue de défendre l’équité des jugements de Dieu, et il promet à Job toute sorte de bonheur s’il vient à se repentir.",
+    "37": "Éliu continue de décrire la sagesse et la puissance de Dieu, et il conclut que ses jugements sont impénétrables aux hommes.",
+    "38": "Dieu commence à parler. Il montre à Job quelle distance il y a entre le Créateur et la créature.",
+    "39": "Dieu fait considérer à Job sa conduite admirable à l’égard des créatures. Job confesse qu’il a parlé témérairement.",
+    "40": "Dieu continue d’expliquer à Job les secrets de sa sagesse et de sa puissance.",
+    "41": "Dieu continue la description de Léviathan.",
+    "42": "Job reconnaît sa faute et s’humilie. Dieu condamne ses trois amis. Job prie pour eux, et reçoit le double de ce qu’il avait perdu. Il meurt en paix dans une extrême vieillesse."
+   }
+  },
+  "commentary/tours/jb/1": {
+   "1": [
+    [
+     "",
+     "Située dans l’Idumée, sur les confins de l’Arabie."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Par des cérémonies instituées à cet effet, il les préparait au sacrifice."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ce qu’on raconte ici du conseil tenu devant Dieu ne s’est point passé en réalité de cette manière. Mais, sous une figure prise de ce qui arrive dans les conseils des hommes, l’Écriture a voulu nous faire comprendre comment Dieu se sert des bons anges pour être ses ministres auprès de nous, et comment il permet à Satan de nous tenter pour nous éprouver."
+    ]
+   ]
+  },
+  "commentary/tours/jb/2": {
+   "4": [
+    [
+     "",
+     "C’est-à-dire, il est toujours plus dur de souffrir dans sa propre personne que dans celle des autres, quelque chers qu’ils nous soient, comme l’étaient à Job ses propres enfants."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "On pense que c’était la lèpre, cette lèpre horrible et douloureuse acclimatée particulièrement en Égypte, et qu’on nomme éléphantiasis, parce qu’elle fait enfler les pieds comme ceux d’un éléphant. Les souffrances de cette maladie réagissent tellement sur l’âme, qu’elle est continuellement obsédée par les inquiétudes, la défaillance et le dégoût."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Non pas sans prendre du repos et de la nourriture, mais en passant la plus grande partie du temps auprès de lui."
+    ]
+   ]
+  },
+  "commentary/tours/jb/3": {
+   "1": [
+    [
+     "",
+     "Ces plaintes de Job sont comme le cri involontaire de la nature, accablée par la violence de la tentation et l’excès de la douleur. Comme on le voit par la suite, sa volonté demeura toujours soumise et unie à celle de Dieu."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Les enchanteurs qui se disposent pendant la nuit à consulter le démon."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "De magnifiques tombeaux pour eux seuls."
+    ]
+   ]
+  },
+  "commentary/tours/jb/4": {
+   "7": [
+    [
+     "",
+     "Cette proposition, vraie par rapport au salut et à la vie éternelle, ne l’est pas par rapport à la vie présente, puisque les justes s’y trouvent jusqu’à la mort exposés à la persécution des impies ; mais elle est encore plus fausse par l’application qu’Éliphaz en fait à Job affligé sans l’avoir mérité : car ces maux étaient à son égard une épreuve et non un châtiment."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Qui en recueillent le fruit malheureux par quelque avantage temporel."
+    ]
+   ]
+  },
+  "commentary/tours/jb/5": {},
+  "commentary/tours/jb/6": {
+   "11": [
+    [
+     "",
+     "Si Job demande à mourir, c’est qu’il sent sa faiblesse : sachant que sa force n’est pas capable de le soutenir, il craint de succomber à la tentation et de tomber dans l’impatience."
+    ]
+   ]
+  },
+  "commentary/tours/jb/7": {
+   "11": [
+    [
+     "",
+     "Job veut dire par là qu’il ne taira pas plus longtemps les douleurs qu’il souffre dans son cœur, mais qu’il cherchera quelque consolation en se plaignant, et en exposant la grandeur des maux qui l’accablent."
+    ]
+   ]
+  },
+  "commentary/tours/jb/8": {
+   "8": [
+    [
+     "",
+     "Baldad renvoie Job à la tradition orale de ses pères ; il ne lui cite ni livres, ni écrits."
+    ]
+   ]
+  },
+  "commentary/tours/jb/9": {
+   "13": [
+    [
+     "",
+     "Ou les anges que Dieu a établis pour gouverner et comme pour soutenir le monde ; ou les princes de la terre, entre les mains desquels Dieu semble avoir mis sa puissance. Ce dernier sens est le plus naturel ; mais il est exprimé en style poétique."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Durant la vie présente ; par conséquent on a tort de croire que je suis coupable parce que je suis affligé."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Job, saisi de frayeur à la vue des jugements de Dieu, témoigne qu’il n’oserait lui parler pour justifier son innocence. Mais si Dieu daignait retirer un peu sa verge, il entreprendrait alors de se justifier contre ceux qui veulent le faire passer pour un impie."
+    ]
+   ]
+  },
+  "commentary/tours/jb/10": {
+   "17": [
+    [
+     "",
+     "Il parle de ses amis."
+    ]
+   ]
+  },
+  "commentary/tours/jb/11": {
+   "4": [
+    [
+     "",
+     "Il paraît que Sophar n’avait pas compris la pensée de Job, qui ne prétendait en aucune sorte être juste devant Dieu, mais qui avait seulement dessein de faire connaître à ses amis que, Dieu affligeant également en ce monde l’innocent et l’impie, ils ne devaient pas conclure de ses souffrances qu’il fût nécessairement un impie et un hypocrite."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Quelques savants interprètes ont conclu de ce passage que c’était une croyance ancienne qu’on pouvait invoquer les morts, et qu’ils pouvaient être nos intercesseurs auprès de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/jb/12": {
+   "17": [
+    [
+     "",
+     "Il permet qu’ils tombent, lorsque, par un juste jugement, il s’éloigne de ceux qui méprisent sa lumière, et ne veulent suivre que leur propre sagesse."
+    ]
+   ]
+  },
+  "commentary/tours/jb/13": {},
+  "commentary/tours/jb/14": {
+   "4": [
+    [
+     "",
+     "Job parle ici de l’impureté du péché originel."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Cessez de l’affliger."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le changement de mon état de corruption en un état d’immortalité et de gloire éternelle."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Lorsque vous l’ordonnerez, je sortirai du tombeau par un effet de votre main toute-puissante."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Par la vieillesse et les autres altérations auxquelles l’homme est sujet jusqu’à la mort."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "L’homme meurt sans savoir ce qui adviendra à ceux qu’il laisse après lui."
+    ]
+   ]
+  },
+  "commentary/tours/jb/15": {
+   "3": [
+    [
+     "",
+     "C’est-à-dire Dieu."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "En soutenant que Dieu opprime les justes, parce qu’il n’a égard, dites-vous, ni à leurs bonnes œuvres, ni à leurs prières."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Il conçoit de mauvais desseins, et ⟦il enfante l’iniquité⟧ en les exécutant."
+    ]
+   ]
+  },
+  "commentary/tours/jb/16": {
+   "9": [
+    [
+     "",
+     "C’est d’Éliphaz et de ses autres faux amis qu’il parle ; quelques-uns l’entendent du démon."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Le sang qui coulait de ses plaies ; c’était un témoin de ses douleurs ; et il invitait la terre à ne pas le couvrir et à ne pas le dessécher."
+    ]
+   ]
+  },
+  "commentary/tours/jb/17": {
+   "4": [
+    [
+     "",
+     "Dieu ne les récompensera pas de l’honneur qu’ils s’attribuent d’avoir défendu sa cause."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ceci s’adresse à Éliphaz, le premier des amis de Job."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "De la justice de Dieu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Job exhorte ses amis à rentrer en eux-mêmes et à quitter cette obstination avec laquelle ils le condamnent sans aucune connaissance de cause."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Par les insomnies qu’elles m’ont causées."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les espérances que ses amis voulaient lui donner de son rétablissement. Pour lui, il ne se flatte point de toutes ces vaines idées, il ne peut qu’envisager le tombeau."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Job exprime ici en même temps, et le désir qu’il a du repos, et le doute où il est s’il en sera jugé digne. (S. Grégoire.)"
+    ]
+   ]
+  },
+  "commentary/tours/jb/18": {
+   "4": [
+    [
+     "",
+     "Dieu changera-t-il à cause de vous l’ordre de sa providence ? Cessera-t-il en votre faveur de punir les impies selon sa coutume ?"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Il est certain que tout l’éclat de la félicité temporelle dont jouit l’impie se dissipera à l’heure de sa mort ; mais ici Baldad l’entend du temps de la vie présente, et c’est en quoi il se trompe. (S. Grégoire.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Une mort plus terrible que les autres."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’est-à-dire ses enfants et ses richesses."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Pour la purifier des souillures qu’elle aura contractées par ses crimes."
+    ]
+   ]
+  },
+  "commentary/tours/jb/19": {
+   "9": [
+    [
+     "",
+     "De mes enfants, de mes richesses et de tous mes biens."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Il entend l’espérance du bonheur de la vie présente, mais non celle du bonheur de l’autre vie."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Une foule de maux."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Les enfants de mes enfants ; car Job avait vu périr ses propres enfants."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Ce qu’il veut qu’on écrive n’est pas simplement ce qu’il a dit, mais ce qu’il va dire : l’expression de sa foi au Rédempteur, son espérance de la résurrection."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Nul autre écrivain sacré, même depuis la naissance du Sauveur, n’a parlé plus clairement que Job de la résurrection future de nos corps. « N’attendant plus que la mort dans l’extrémité où il était réduit, il ne pensait plus au rétablissement de sa santé ; mais il se consolait uniquement par la certitude de cette grande espérance. » (S. Jérôme.)"
+    ]
+   ]
+  },
+  "commentary/tours/jb/20": {
+   "2": [
+    [
+     "",
+     "Parce que mon esprit est pénétré de la crainte des jugements de Dieu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "C’est-à-dire, ce sera par ses propres œuvres qu’il se trouvera puni : les malheurs dont il sera accablé seront la juste punition de ses œuvres. (S. Grégoire.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le péché, qu’il goûte d’abord avec plaisir, sera ensuite changé pour lui en un fiel ou venin d’aspic par les suites funestes qu’il produira dans son âme et dans son corps."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Image terrible du double malheur des réprouvés, qui se verront privés des biens du ciel et exposés en même temps à des maux qui ne doivent pas finir."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le feu éternel allumé par la justice divine."
+    ]
+   ]
+  },
+  "commentary/tours/jb/21": {
+   "19": [
+    [
+     "",
+     "Il comprendra et la grandeur de son crime, et la justice de la Providence, qui ne néglige point le soin des choses humaines."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Il faut que ces malheurs arrivent à ses enfants sous ses yeux et pendant sa vie, afin qu’il soit suffisamment puni."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Le mot Cocyte, emprunté aux poètes, veut dire ici le lieu du sépulcre : sa présence y est agréable par la magnificence du tombeau qu’on lui élève et par l’éclat de la pompe funèbre qui l’accompagne."
+    ]
+   ]
+  },
+  "commentary/tours/jb/22": {
+   "6": [
+    [
+     "",
+     "Ces accusations n’étaient que des conjectures fondées sur l’idée fausse qu’Éliphaz avait de la conduite de Dieu, s’imaginant qu’il fût contraire à la justice d’affliger ses serviteurs."
+    ]
+   ]
+  },
+  "commentary/tours/jb/23": {
+   "5": [
+    [
+     "",
+     "Job ne désirait pas disputer avec Dieu comme avec un adversaire, mais seulement connaître sa volonté et les desseins éternels de sa conduite sur lui, afin de les adorer et de les découvrir à ses amis."
+    ]
+   ]
+  },
+  "commentary/tours/jb/24": {
+   "13": [
+    [
+     "",
+     "À la lumière naturelle, qui fait connaître qu’on doit s’éloigner du mal et s’attacher au bien."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Par des routes fréquentées."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Qu’on brise d’abord, afin d’en tirer le grain, et qu’on foule ensuite aux pieds."
+    ]
+   ]
+  },
+  "commentary/tours/jb/25": {},
+  "commentary/tours/jb/26": {
+   "2": [
+    [
+     "",
+     "C’est une ironie, comme s’il disait : Vous voulez sans doute instruire Dieu de la manière dont il pourra se défendre contre moi."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les monstres marins et les autres poissons qui portent le poids de l’eau et y vivent."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le pôle du septentrion, appelé le pôle arctique, lequel se prend ici pour le monde entier."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La constellation du Dragon, placée vers la grande Ourse."
+    ]
+   ]
+  },
+  "commentary/tours/jb/27": {
+   "2": [
+    [
+     "",
+     "Job veut dire qu’il est tombé tout à coup dans de si terribles afflictions, qu’on le regardait comme un criminel hors d’état de se justifier."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Puisqu’il ne m’accuse faussement d’être criminel que parce que je suis affligé."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Et que Dieu ne délivre pas son âme de cette passion."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Au temps de la mort."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "C’est-à-dire une demeure sans consistance et qui périra d’elle-même."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Son corps étant mort, son âme commence à voir et à connaître la vérité de toutes choses, et elle s’aperçoit alors du néant de ce qu’elle possédait, se trouvant dans un vide absolu. (S. Grégoire.)"
+    ]
+   ]
+  },
+  "commentary/tours/jb/28": {
+   "3": [
+    [
+     "",
+     "En faisant pénétrer le jour là où régnait autrefois la nuit. Job parle ici des mines que l’homme creuse pour aller tirer du sein de la terre les métaux et les pierres précieuses."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ce verset est très-obscur. L’auteur semble parler des torrents qu’on rencontre quelquefois en creusant les mines et qui séparent les ouvriers les uns des autres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Par le feu qu’on y allume pour en faire sortir les métaux cachés."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’homme, par son origine, enfant de la perdition et de la mort, avoue que ce qu’il connaît de la sagesse n’est que très peu de chose."
+    ]
+   ]
+  },
+  "commentary/tours/jb/29": {
+   "4": [
+    [
+     "",
+     "Lorsque Dieu agissait avec moi comme avec son ami, me découvrant familièrement les secrets de la sagesse pour la conduite de ma maison."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Ils ne perdaient rien du respect qu’ils me portaient."
+    ]
+   ]
+  },
+  "commentary/tours/jb/30": {
+   "29": [
+    [
+     "",
+     "Par mes cris et mes hurlements affreux."
+    ]
+   ]
+  },
+  "commentary/tours/jb/31": {
+   "12": [
+    [
+     "",
+     "Ce crime est comme une flamme qui dévore les richesses, la réputation, les qualités les plus excellentes du corps et de l’âme, et qui conduit à une perte éternelle."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Plusieurs des gentils adoraient le soleil et la lune, et c’est ce que Job proteste ici n’avoir jamais fait."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "C’est encore ici une autre superstition à laquelle Job dit qu’il a toujours renoncé. Les gentils, en témoignage d’adoration, avaient coutume de toucher leurs idoles de la main, et de porter ensuite leur main à leur bouche pour la baiser. (Min. Felix.)"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Jamais aucun de mes domestiques n’a été inquiet de savoir où il trouverait de quoi se nourrir."
+    ]
+   ]
+  },
+  "commentary/tours/jb/32": {},
+  "commentary/tours/jb/33": {
+   "29": [
+    [
+     "",
+     "C’est-à-dire plusieurs fois. Le nombre de trois se prend souvent dans l’Écriture pour un nombre indéfini."
+    ]
+   ]
+  },
+  "commentary/tours/jb/34": {
+   "2": [
+    [
+     "",
+     "Éliu semble s’adresser aux amis de Job, lorsqu’il invite les sages et les savants à l’écouter."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ces paroles n’étaient point sorties de la bouche de Job, et Éliu interprète mal ce qu’il a dit, ch. ix, v. 22 ; ch. xxvii, v. 7, et ch. xxx, v. 20 et 21."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Lui qui fait dire sans crainte par ses prophètes et par ses ministres à un roi perverti qu’il est un apostat, et qui fait appeler impies les grands lorsqu’ils le sont."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Éliu veut dire que, lorsque Dieu a jugé une cause, comme il semblait avoir jugé celle de Job en le punissant si sévèrement, il n’est plus permis à l’homme d’en demander la révision."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Il s’adresse à Dieu"
+    ]
+   ]
+  },
+  "commentary/tours/jb/35": {
+   "2": [
+    [
+     "",
+     "Job n’avait point dit cela ; mais Éliu tirait cette fausse conséquence des paroles de Job."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Dieu d’abord ne les exauce pas à cause de l’orgueil des méchants auquel ils participent ; mais s’ils ne le prient avec humilité et persévérance, à la fin il les exaucera."
+    ]
+   ]
+  },
+  "commentary/tours/jb/36": {
+   "5": [
+    [
+     "",
+     "C’est-à-dire que la puissance de Dieu ne le porte point à rejeter les hommes puissants, comme s’il était capable de leur porter quelque envie, ou de les craindre."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voici la pensée d’Éliu : Dieu n’a pas coutume de renverser le trône des bons princes ; au contraire, il les affermit et les conserve dans leur puissance. Ainsi, puisque vous êtes déchu de votre pouvoir, c’est une preuve que vous êtes coupable de grands crimes."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "En prolongeant le temps du sommeil."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Cela doit s’entendre de la connaissance naturelle de Dieu par la vue des créatures. (Estius.) Cette connaissance, quoiqu’elle ne soit pas claire, suffit néanmoins pour rendre inexcusables ceux qui, voyant en quelque sorte Dieu par ses ouvrages, négligent de lui rendre l’honneur qui lui est dû."
+    ]
+   ]
+  },
+  "commentary/tours/jb/37": {
+   "2": [
+    [
+     "",
+     "L’Écriture nomme le tonnerre la voix de Dieu ; c’est une manière de parler, et une figure poétique."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le tonnerre est précédé par la lumière des éclairs, qui, comme dit l’Évangile, sortent de l’orient, et paraissent tout d’un coup jusqu’à l’occident. (S. Matth., xxiv, 27.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les nuées se fondant sur la terre, découvrent ensuite la lumière du soleil."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "L’arc-en-ciel."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Ici-bas nous n’avons pas la vraie science : nous voyons tout comme à travers des nuages ; mais un jour Dieu les dissipera."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’⟦or⟧, c’est-à-dire la sérénité du ciel. Le vent du nord dissipe les nuages que le vent du midi a amoncelés. De même, quand les nuages de notre esprit seront dissipés, nous verrons la vraie lumière, et nous chanterons les louanges de Dieu avec un saint tremblement."
+    ]
+   ]
+  },
+  "commentary/tours/jb/38": {
+   "1": [
+    [
+     "",
+     "Dieu apparaît comme juge : de là vient qu’il apparaît au milieu des tonnerres et des éclairs."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Dieu d’abord s’adresse directement à Job."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ce matin dont Dieu parle est le commencement du monde, le premier temps de la création de l’univers."
+    ],
+    [
+     "",
+     "Des anges."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Pour le perdre et le punir, comme il arriva à l’égard des Égyptiens. (Exode, ix, 23.)"
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Pour connaître les heures de la nuit et pour les marquer si exactement par son chant."
+    ]
+   ]
+  },
+  "commentary/tours/jb/39": {
+   "1": [
+    [
+     "",
+     "Dieu veut faire connaître à Job la faiblesse de l’esprit humain : car si l’homme ignore ce que la nature fait dans les différents animaux, il ne doit pas vouloir approfondir les secrets impénétrables de la conduite de Dieu."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Selon d’autres traducteurs, ce serait le buffle."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "C’est-à-dire cet instinct qu’il a donné aux autres animaux pour avoir soin de leurs petits."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Quand on vient pour la prendre."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Dieu se tait quelque temps pour obliger Job à lui répondre ; mais voyant son silence, il le lui reproche."
+    ]
+   ]
+  },
+  "commentary/tours/jb/40": {
+   "10": [
+    [
+     "",
+     "C’est un mot hébreu qui n’a pas été traduit, et qui, selon la plupart des interprètes, signifie l’éléphant, et, selon d’autres, l’hippopotame, animal fort grand qui vit dans l’eau et sur la terre, et dont il y a un grand nombre dans le Nil et dans les fleuves de l’Éthiopie."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Par ce mot les uns entendent la baleine ; les autres, peut-être avec plus de fondement, le crocodile."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "C’est une raillerie de la faiblesse de l’homme par rapport à cette grandeur de Dieu qui éclate dans la création de ces animaux."
+    ]
+   ]
+  },
+  "commentary/tours/jb/41": {
+   "1": [
+    [
+     "",
+     "En continuant de décrire ce monstre marin nommé ⟦Léviathan⟧, il semble que Dieu fasse allusion au démon, à qui il avait permis de s’élever contre Job."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Quoique le Saint-Esprit ait eu en vue de dépeindre quelque grand animal aquatique, cependant, dans un sens plus élevé, il a voulu parler de Satan, le prince de l’enfer. (S. Cyrille, S. Athanase.) Aussi entre les paroles du texte sacré et les attributions du démon, on trouve souvent une analogie frappante."
+    ]
+   ]
+  },
+  "commentary/tours/jb/42": {
+   "7": [
+    [
+     "",
+     "Job avait parlé selon la vérité, en établissant le principe que ses amis combattaient, savoir, qu’on peut être affligé en cette vie étant juste, et que souvent même l’affliction est le partage des justes et des saints."
+    ]
+   ]
+  }
+ }
+}

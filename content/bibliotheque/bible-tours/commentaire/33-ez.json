@@ -1,0 +1,1358 @@
+{
+ "documents": {
+  "commentary/tours/ez": {
+   "introduction": [
+    "Ézéchiel, emmené à Babylone avec le roi Jéchonias, commença à prophétiser la cinquième année de sa captivité. Ses prophéties sont des visions et des figures pleines de mystères, le plus souvent sombres et terribles. Elles ont principalement pour objet la destruction de Jérusalem, la dispersion des Juifs, leur retour dans la Terre-Sainte, la reconstruction de la ville et du temple, le règne du Messie."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Commencement des visions d’Ézéchiel. Le char de Dieu.",
+    "2": "Vocation d’Ézéchiel au ministère prophétique. Dieu lui présente un livre.",
+    "3": "Ézéchiel mange le livre. Dieu le prépare au ministère prophétique et lui commande de se renfermer dans sa maison.",
+    "4": "Prophétie du siège de Jérusalem. Actions symboliques figurant les châtiments réservés à cette ville.",
+    "5": "Dieu ordonne au prophète de se couper la barbe et les cheveux, pour figurer les châtiments réservés à son peuple.",
+    "6": "Prédiction de la destruction des villes et des hauts lieux.",
+    "7": "Prédiction de la ruine totale du royaume de Juda.",
+    "8": "Le prophète est transporté en esprit à Jérusalem, dans le temple, où il voit sous diverses figures les idolâtries et les iniquités des Juifs.",
+    "9": "Suite de la vision. Six hommes exécuteurs de la justice de Dieu. Lettre thau écrite sur le front de ceux qui sont sauvés.",
+    "10": "Dieu ordonne de jeter des charbons ardents sur Jérusalem. Nouvelle apparition du char de Dieu.",
+    "11": "Suite de la vision. Prophétie de la perte des grands et du retour des captifs.",
+    "12": "Le prophète prédit par une action symbolique la fuite nocturne du roi et la captivité du peuple ; par une autre, la détresse qui se fera sentir pendant le siège. Châtiment des moqueurs.",
+    "13": "Contre les faux prophètes.",
+    "14": "Châtiment des hypocrites et des faux prophètes. Dieu, en exerçant ses vengeances sur Jérusalem, n’épargnera pas les coupables ; mais, dans des vues particulières, il sauvera quelques méchants.",
+    "15": "Jérusalem comparée à un sarment détaché du cep, qui n’est bon qu’à brûler.",
+    "16": "Peinture de l’ingratitude du peuple juif envers les bienfaits de Dieu, sous la figure d’une épouse ingrate et adultère. Prédiction du châtiment. Promesse d’une alliance nouvelle et éternelle.",
+    "17": "Paraboles touchant la déportation du roi Sédécias. Royaume universel du Messie.",
+    "18": "Les enfants ne sont point punis pour leurs pères ; mais chacun reçoit ce qu’il mérite. Exhortation à la pénitence.",
+    "19": "Lamentations, en deux paraboles, sur le sort du royaume de Juda et de ses rois.",
+    "20": "Dieu répond aux anciens qui le consultent ; il leur adresse des réprimandes et des menaces au sujet de leur ingratitude. Promesse du retour. Prophétie contre la forêt.",
+    "21": "Prophétie contre Jérusalem. Dieu a tiré son épée du fourreau. Cette épée est Nabuchodonosor prêt à fondre sur la Judée et sur les Ammonites. Lui-même sera châtié à son tour.",
+    "22": "Le prophète prédit la punition des crimes qui règnent parmi les Juifs. Il déclare quels seront les châtiments de Dieu.",
+    "23": "Sous la figure de deux femmes nommées Oolla et Ooliba, le prophète représente les idolâtries de Samarie et de Jérusalem, et les maux qu’elles ont mérités.",
+    "24": "Indication précise du jour où le siège de Jérusalem a commencé. Deux figures prophétiques représentent l’état malheureux de cette ville.",
+    "25": "Prophétie contre les Ammonites, les Moabites, les Iduméens et les Philistins, auxquels la perte des Juifs inspirait une joie maligne.",
+    "26": "Prophétie contre Tyr.",
+    "27": "Lamentations sur la ruine de Tyr.",
+    "28": "Prophétie contre le roi de Tyr et contre Sidon. Prédiction du retour d’Israël.",
+    "29": "Prophétie contre le roi d’Égypte.",
+    "30": "Autre prophétie contre l’Égypte.",
+    "31": "Chute du royaume d’Assyrie représentée comme un exemple de la chute de l’Égypte.",
+    "32": "Lamentations sur la ruine de l’Égypte.",
+    "33": "Le prophète comparé à une sentinelle. Dieu récompense et punit selon qu’on le mérite. Nouvelle de la prise de Jérusalem.",
+    "34": "Prophétie contre les mauvais pasteurs. Le Seigneur jugera les pasteurs et le troupeau. Il suscitera David, le pasteur des pasteurs, et conclura une alliance de paix.",
+    "35": "Prophétie contre les Iduméens, qui ont affligé le peuple de Dieu.",
+    "36": "Les Israélites rentreront dans leur pays. Ce ne sera pas en vertu de leurs mérites, mais pour la gloire de Dieu. Peinture du nouvel état de choses.",
+    "37": "Résurrection des morts. Réunion des royaumes de Juda et d’Israël.",
+    "38": "Prophétie contre Gog et Magog.",
+    "39": "Suite de la prophétie contre Gog et Magog.",
+    "40": "Vision du nouveau temple, figure de la réparation du temple de Jérusalem, et encore plus de l’établissement de l’Église.",
+    "41": "Description du saint, du saint des saints et des bâtiments adhérents au temple.",
+    "42": "Description de quelques autres constructions à côté du temple.",
+    "43": "De la gloire éternelle du nouveau temple. Son autel et sa consécration.",
+    "44": "Dispositions particulières du nouveau temple. Ordre des prêtres et leurs fonctions.",
+    "45": "Partage de la Terre-Sainte. Prémices pour le Seigneur. Mesures et poids. Sacrifices et solennités.",
+    "46": "Sacrifices que le prince doit offrir les jours de fête. Prescriptions relatives aux biens privés.",
+    "47": "Le fleuve sacré qui sort du temple. Fécondité et limites de la Terre-Sainte.",
+    "48": "Partage de la terre entre les douze tribus. Description de la ville."
+   }
+  },
+  "commentary/tours/ez/1": {
+   "1": [
+    [
+     "",
+     "Saint Jérôme pense que ces trente années doivent se compter depuis la dix-huitième du règne de Josias, lorsque le livre de la loi fut retrouvé, et que ce prince, à cette occasion, fit une nouvelle alliance avec Dieu."
+    ],
+    [
+     "",
+     "Du mois appelé par les Hébreux tammuz, qui correspond en partie à notre mois de juin, en partie à notre mois de juillet, et qui était le quatrième de l’année religieuse des Juifs."
+    ],
+    [
+     "",
+     "C’est le nom chaldéen du Chabora, qui prend sa source dans la Mésopotamie et se jette dans l’Euphrate, près de Charchémis (aujourd’hui Circésie)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Surnommé Jéchonias."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ce tourbillon et cette nuée semblent marquer l’arrivée de Nabuchodonosor, qui devait fondre comme la tempête sur Jérusalem. (S. Jérôme.) Cette vision est pleine d’obscurités et de mystères. Les interprètes l’expliquent de bien des manières. Mais tous s’accordent à y voir une représentation de la majesté de Dieu se manifestant aux hommes par l’éclat de ses principaux attributs."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Animaux,⟧ ou, plus proprement, êtres animés, êtres vivants. C’est le sens donné à ce mot dans les langues anciennes. Ces quatre animaux symboliques représentent les esprits célestes, exécuteurs des volontés de Dieu. La plupart des Pères y voient aussi les figures prophétiques des quatre évangélistes."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "La plupart des saints Docteurs voient dans cet homme assis sur le trône l’image du Christ rédempteur, de l’Homme-Dieu, que saint Jean appelle la vraie Lumière"
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voici la liaison des différentes parties de cette vision célèbre, appelée le char de Dieu. Le prophète voit comme la figure d’un homme, assis sur un trône, qui lui-même repose sur une voûte semblable au firmament. Cette voûte est portée par quatre animaux vivants et symboliques à côté desquels se meuvent quatre roues. Le tout apparaît sous la forme d’un nuage sombre et enflammé. D’après les interprètes, c’est la représentation de l’action générale de Dieu dans le gouvernement de ses créatures. Le feu au centre de la vision, est l’image de la majesté de Dieu présent partout. L’arc-en-ciel qui paraît à la fin est l’emblème de Dieu faisant la paix et se réconciliant avec les hommes."
+    ]
+   ]
+  },
+  "commentary/tours/ez/2": {
+   "1": [
+    [
+     "",
+     "Fils de l’homme, hébraïsme pour homme. Suivant saint Jérôme, Dieu adressait la parole en ces termes aux prophètes pour leur rappeler la faiblesse de la nature humaine et les prémunir contre l’orgueil, au milieu des visions angéliques dont ils étaient favorisés."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Un livre en rouleau. Les anciens écrivaient sur de la toile ou sur des peaux, qu’ils roulaient autour d’un morceau de bois de forme cylindrique."
+    ]
+   ]
+  },
+  "commentary/tours/ez/3": {
+   "1": [
+    [
+     "",
+     "Ceci ne se passa qu’en vision. Dieu veut dire : Comprends et conserve fidèlement ce que je vais te révéler."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il devait remplir son cœur des vérités saintes, et s’en nourrir par une profonde méditation."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ces images montrent la persévérance et la fermeté des prophètes dans l’exercice de leurs fonctions."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "À la vue de l’endurcissement de ce peuple et des châtiments dont il était menacé."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Je lui enverrai l’épreuve de quelque adversité. L’adversité est une pierre de touche à l’égard des justes ; Dieu a permis qu’elle fût placée sur la voie de cette vie, afin de les éprouver. Heureux celui qui sait en profiter et pour qui elle n’est pas une occasion de chute !"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Il faut qu’Ézéchiel se renferme dans sa maison, pour y faire d’abord les actions qui devaient être les symboles des châtiments dont Jérusalem était menacée."
+    ]
+   ]
+  },
+  "commentary/tours/ez/4": {
+   "1": [
+    [
+     "",
+     "Les Babyloniens écrivaient sur des briques. De nos jours on a trouvé, en creusant dans la contrée où était Babylone, une multitude de briques portant des inscriptions cunéiformes."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est-à-dire, devait représenter symboliquement aux Israélites le siège futur de Jérusalem. L’action étant plus que la parole capable de frapper des hommes assujettis aux sens, Dieu s’en sert, par l’organe du prophète, pour fixer davantage leur attention."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ces trois cent quatre-vingt-dix jours figurent les trois cent quatre-vingt-dix années pendant lesquelles Dieu avait supporté les iniquités des dix tribus, à compter depuis le schisme de Jéroboam jusqu’à la prise de Jérusalem."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ces quarante jours représentent quarante années, et se comptent depuis le renouvellement de l’alliance que Josias fit avec le Seigneur, jusqu’à l’année de la prise de Jérusalem."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Les commentateurs pensent que cet ordre donné au prophète n’était que pour le temps des nuits."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "C’est une seconde action figurée relative à l’horrible disette qui devait se faire sentir pendant le siège de Jérusalem."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Environ dix à douze onces."
+    ],
+    [
+     "",
+     "D’un jour à l’autre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Un peu moins d’un demi-setier."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’était pour représenter l’état effroyable où les habitants de Jérusalem devaient se trouver réduits. La coutume de se servir de la fiente de bœufs ou de chameaux pour faire cuire les aliments était d’ailleurs générale dans certaines contrées de l’Orient ; les voyageurs modernes racontent la même chose des Arabes."
+    ]
+   ]
+  },
+  "commentary/tours/ez/5": {
+   "5": [
+    [
+     "",
+     "Jérusalem était, en effet, au centre des empires ; bien placée, d’après saint Jérôme, pour devenir la lumière des nations."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Il ne faut attribuer à Dieu aucun mouvement de trouble et de passion. Il s’exprime ainsi, dit saint Jérôme, par un langage qui nous est connu, afin de nous faire mieux comprendre les rigueurs de sa justice."
+    ]
+   ]
+  },
+  "commentary/tours/ez/6": {
+   "2": [
+    [
+     "",
+     "Il est fait mention des montagnes, parce que là principalement étaient érigés des autels aux idoles. (S. Jérôme.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le culte idolâtrique était aussi pratiqué dans les vallées, près des fontaines. (IV Rois, xxiii, 10. – Isaïe, lvii, 5.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "En signe d’étonnement et de douleur à la vue de tant de crimes. (S. Jérôme.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ou Réblatha, dans le nord de la Palestine, où Sédécias fut conduit. (Jérém., xxxix, 5.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/7": {
+   "2": [
+    [
+     "",
+     "Les quatre régions du pays désignent toute la terre d’Israël, le pays des dix tribus. Cette fin arriva quatre à cinq ans après, lorsque Nabuchodonosor vint assiéger Jérusalem, la neuvième année du règne de Sédécias."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ces rejetons de l’orgueil sont les crimes que les Israélites ont commis, et qui leur ont attiré la verge du châtiment. Cette verge a fleuri, c’est-à-dire qu’elle est sur le point de donner ses fruits et de faire sentir ses effets."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "À l’année du jubilé, parce que cette année ne reviendra pas avant la ruine de Jérusalem ; la captivité mettra fin à toutes les possessions dans le pays."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La coutume était de se raser les cheveux en signe de deuil. (Voy. Isaïe, xv, 2. – Jérém., xlviii, 37. – Mich., i, 16.)"
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Dieu a permis que ce qu’il y avait de plus sacré parmi les Juifs fût violé, pour punir la profanation qu’ils en avaient faite eux-mêmes."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "L’intelligence de la loi ; car la loi, méditée et bien comprise, les eût suffisamment éclairés et prémunis."
+    ]
+   ]
+  },
+  "commentary/tours/ez/8": {
+   "1": [
+    [
+     "",
+     "Depuis que le roi Jéchonias avait été emmené captif à Babylone."
+    ],
+    [
+     "",
+     "C’est-à-dire qu’une vertu divine se fit sentir tout à coup au prophète, pour lui faire pénétrer les mystères de la vision qui allait lui être montrée."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La plupart des interprètes croient avec saint Jérôme que cette idole était celle de Baal, que Manassé avait fait placer dans le temple (IV Rois, xxi, 4, 5 et 7. – II Paralip., xxxiii, 7), que Josias avait détruite, et que Joakim et Sédécias avaient rétablie. Elle est appelée idole de jalousie parce qu’elle semblait placée comme à dessein pour irriter Dieu et l’insulter."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les Égyptiens rendaient les honneurs divins à presque tous les animaux, spécialement aux reptiles. Les Israélites étaient alors adonnés de préférence à l’idolâtrie égyptienne, parce qu’ils espéraient le secours de l’Égypte contre la puissance des Chaldéens."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ces soixante-dix hommes étaient sans doute les membres du grand conseil, appelé sanhédrin ; Moïse l’avait établi pour l’aider dans ses fonctions. Jézonias en était le président."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "On pense que cette divinité païenne, désignée dans l’hébreu et dans les Septante sous le nom de Thammuz, est celle dont le culte, originaire d’Égypte, s’était introduit en Orient dès la plus haute antiquité. Les femmes pleuraient sa mort à certaines époques et se déchiraient le visage en son honneur. Moïse semble désigner plusieurs fois le culte de cette fausse divinité. (Lévit., xix, 28. – Deutéron., xiv, 1.)"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "C’était une violation manifeste de la loi, de tourner le dos au temple dans le temple même, puisque l’on était obligé de se tourner vers le temple lors même qu’on en était éloigné. (Dan., iv, 10.) C’en était une autre également criminelle, non seulement de se tourner vers l’orient, contre la défense du Seigneur, mais d’adorer dans son temple le soleil levant, c’est-à-dire la créature à la place du créateur. (Deutéron., xvii, 3.) Enfin c’était le comble de l’impudence de tourner le dos à l’autel, comme pour témoigner par là son mépris à la majesté de Dieu présent dans le sanctuaire."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "On ignore de quel rite idolâtrique le prophète veut ici parler. Il semble que ce qui paraît aux yeux de Dieu plus affreux que toutes les abominations, c’est la violence impie que les mauvais Israélites exerçaient sur leurs concitoyens pour les entraîner à une apostasie publique."
+    ]
+   ]
+  },
+  "commentary/tours/ez/9": {
+   "1": [
+    [
+     "",
+     "Les exécuteurs des châtiments de Dieu."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le thau est la dernière lettre de l’alphabet hébreu ; il avait primitivement la forme d’une croix, qui, suivant l’enseignement secret et mystérieux des Égyptiens et d’autres peuples de l’antiquité, était le symbole de la vie. On a contesté que le thau ait eu réellement la forme d’une croix ; mais c’est un fait que la science archéologique, dans ces derniers temps, a mis hors de doute. Ainsi la croix était déjà, même avant Jésus-Christ, un signe de rédemption."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est-à-dire, j’ai marqué tous les justes. L’ange de grâce adoucit la sévérité de la divine justice en attirant l’attention du prophète sur ceux qui seront sauvés."
+    ]
+   ]
+  },
+  "commentary/tours/ez/10": {
+   "1": [
+    [
+     "",
+     "Cette vision est à peu près semblable à celle du premier chapitre. Dieu marque ici au prophète qu’il va faire exécuter par l’armée des Babyloniens les desseins de sa vengeance sur son temple, qui sera brûlé d’un feu allumé par les iniquités commises dans le sanctuaire."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Signe assuré de la présence de Dieu."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "La gloire du Seigneur se retirait peu à peu du temple, parce qu’il devait être consumé par le feu. (S Jérôme.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’est-à-dire celle d’un bœuf. Les chérubins placés sur l’arche d’alliance présentaient une face de bœuf vis-à-vis de l’entrée qui conduisait dans le saint des saints."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dieu se place de nouveau sur le char de sa gloire, afin d’abandonner tout à fait le temple, après avoir exécuté ses jugements."
+    ]
+   ]
+  },
+  "commentary/tours/ez/11": {
+   "1": [
+    [
+     "",
+     "Il semble que ce furent ces hommes qui donnèrent au roi Sédécias le pernicieux conseil de se révolter contre Nabuchodonosor. (IV Rois, xxiv, 20.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est une raillerie contre la prophétie de Jérémie (i, 13) qui, comparant les Babyloniens à une chaudière bouillante, avait menacé Jérusalem d’une destruction prochaine. Ces princes rassuraient les peuples et disaient : Malgré ces prédictions, notre ville ne subsiste-t-elle pas depuis longtemps ?"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ceci s’accomplit sur la frontière septentrionale de la Palestine, à Réblatha, où le roi de Babylone, après la prise de Jérusalem, fit mourir les enfants de Sédécias, et ensuite tous les principaux du royaume. (IV Rois, xxv, 6, 7 et 21. – Jérém., xxxix, 5 et 6 ; lii, 9 et suiv.)"
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "C’est-à-dire un cœur docile aux divines inspirations. Ce qui s’accomplit par la prédication de l’Évangile et la descente du Saint-Esprit."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Cette montagne est celle des Oliviers. La gloire du Seigneur s’y arrête avant de disparaître tout à fait. De même Jésus-Christ s’éleva de cette montagne pour retourner au ciel."
+    ]
+   ]
+  },
+  "commentary/tours/ez/12": {
+   "10": [
+    [
+     "",
+     "Sédécias."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’est-à-dire qu’on lui crèvera les yeux."
+    ]
+   ]
+  },
+  "commentary/tours/ez/13": {
+   "9": [
+    [
+     "",
+     "Leurs noms ne se trouveront point avec les noms de ceux qui reviendront de la captivité."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Jérusalem et tout son peuple."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "En les flattant dans leurs désordres par une doctrine commode et des promesses séduisantes."
+    ]
+   ]
+  },
+  "commentary/tours/ez/14": {
+   "5": [
+    [
+     "",
+     "C’est-à-dire punie par ses propres péchés."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les prosélytes étaient des gentils qui vivaient au milieu des Juifs avec l’intention d’embrasser la religion et la loi du vrai Dieu."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "En l’abandonnant à ses propres ténèbres, et en faisant arriver le contraire de ce qu’il aura dit."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Daniel vivait à la cour du roi de Babylone. Il fallait que sa vertu fût bien éclatante pour qu’il fût mis dès lors au rang des plus grands patriarches. Ces trois saints personnages sont ici nommés, parce qu’ils ne purent empêcher par leurs prières, Noé, le déluge ; Daniel, la captivité de son peuple ; Job, la mort de ses enfants."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Cette différence de conduite de la part de Dieu fait ressortir ses dispositions miséricordieuses à l’égard du peuple juif. Quand d’autres peuples sont punis à cause de leurs crimes, aucun coupable n’est épargné. Mais dans la ruine de Jérusalem, il y aura un certain nombre de coupables qui seront sauvés avec leurs enfants, et cela en considération des justes et pour leur consolation."
+    ]
+   ]
+  },
+  "commentary/tours/ez/15": {
+   "2": [
+    [
+     "",
+     "L’Écriture compare souvent le peuple juif à une vigne. (Isaïe, v. – Jérém. ii, 21. – Ps. lxxix, 9.) Ici, pour exprimer combien ce peuple deviendra méprisable par son apostasie, elle le compare à un sarment desséché, qui ne produit point de fruits et doit être brûlé. L’Évangile compare également les chrétiens aux branches de sarment. Eux aussi sont destinés au feu, s’ils se séparent du cep et ne portent pas de fruits. (S. Jean, xv, 5.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ils tomberont d’affliction en affliction, et la dernière sera toujours plus grande que celle qui aura précédé."
+    ]
+   ]
+  },
+  "commentary/tours/ez/16": {
+   "3": [
+    [
+     "",
+     "Par vos mœurs vous descendez de ces peuples impurs ; vous êtes déchus de la noblesse d’Abraham."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Souvent dans l’Écriture l’idolâtrie de la nation juive est désignée sous le nom de fornication ou d’adultère, à cause de l’alliance spéciale et solennelle qu’elle avait à plusieurs reprises contractée avec le Seigneur."
+    ]
+   ],
+   "60": [
+    [
+     "",
+     "Cette alliance éternelle et parfaite s’est accomplie sous l’Évangile, par la prédication des apôtres."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Toutes les nations, en se convertissant à l’Église née dans Jérusalem, deviendront un seul peuple de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/ez/17": {
+   "7": [
+    [
+     "",
+     "Le prophète fait allusion aux irrigations du Nil, qui fertilisaient le sol de l’Égypte."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Jéchonias."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Sédécias."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Dieu est méprisé lorsqu’on viole un serment où son saint nom est interposé."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Ceci doit s’entendre du Messie, ainsi que les docteurs juifs les plus célèbres le reconnaissent. Le Messie descendait de Jéchonias et de David, son Église est une montagne élevée, qui se distingue à des caractères mystérieux et divins, et vers laquelle tous les peuples accourent. (Isaïe, ii, 2. – Mich., iv, 1.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/18": {
+   "2": [
+    [
+     "",
+     "Les Juifs voulaient marquer, par cette expression figurée, que Dieu punissait injustement en eux les crimes de leurs prédécesseurs ; c’était une insulte qu’ils faisaient à Dieu au moment où ils commettaient les mêmes crimes que leurs pères, et où ils s’attiraient avec justice les maux dont ils étaient affligés."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "C’est-à-dire, tous les hommes sont en ma puissance ; nul ne peut se soustraire à mes châtiments ; ainsi il n’est pas nécessaire que je punisse les enfants pour les pères ; si un homme est puni, c’est qu’il l’a mérité lui-même."
+    ]
+   ]
+  },
+  "commentary/tours/ez/19": {
+   "9": [
+    [
+     "",
+     "Ces princes sont Joachaz, fils de Josias, et Joachin ou Jéchonias, dont le premier fut emmené captif en Égypte, le second, à Babylone. (IV Rois, xxiii, 34 ; xxiv, 12.) Ils sont représentés sous l’image de lions pris par des chasseurs et renfermés dans des cages."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Nabuzardan, général de l’armée de Nabuchodonosor, brûla le temple et toutes les maisons de Jérusalem. (IV Rois, xxv, 8 et 9.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "C’est-à-dire à Babylone, dans un pays où les Juifs manquaient de tout."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ceci peut s’entendre de Sédécias, qui, à cause de son impiété, fut comme une flamme qui dévora toute la Judée."
+    ],
+    [
+     "",
+     "Ceci ne détruit point la prophétie de Jacob, que le sceptre ne serait point ôté de Juda ; car, quoique depuis la ruine de Jérusalem les princes de la maison de David ne gouvernassent plus le peuple de Dieu en qualité de rois, il y eut cependant après la captivité de Babylone des chefs, comme Zorobabel et les autres, qui, bien que soumis à d’autres princes plus puissants, avaient l’autorité du gouvernement sur les Juifs ; ce qui dura jusqu’au temps d’Hérode, où naquit le Messie."
+    ]
+   ]
+  },
+  "commentary/tours/ez/20": {
+   "1": [
+    [
+     "",
+     "De la captivité du roi Joachin ou Jéchonias."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Parce qu’au fond du cœur vous adorez les idoles."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "En général, tous les jours de repos et de solennité consacrés au Seigneur."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "La loi ancienne, comparativement à la loi nouvelle, était imparfaite. La vérité nous vient de Jésus-Christ. (S. Jean, i, 17.)"
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Du pays des Phéniciens et des Ammonites, où les Juifs s’étaient réfugiés pour éviter les Chaldéens. Cette prédiction s’accomplit lorsque Nabuchodonosor, quelques années après la prise de Jérusalem, s’assujettit également les peuples voisins, et les transporta, ainsi que les Israélites qui étaient parmi eux, à Babylone, appelée ici désert selon le langage des prophètes."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Cette prophétie se rapporte au temps qui suivit immédiatement la captivité de Babylone, alors que, rentrés dans leur pays, les Israélites de toutes tribus montraient un zèle tout nouveau pour la pratique de leur religion."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Du côté de Jérusalem, qui était au midi à l’égard de la Chaldée. Les prophètes se tournaient ainsi du côté du pays contre lequel ils voulaient prophétiser."
+    ],
+    [
+     "",
+     "Contre Juda et Jérusalem, qui fleurissent par la multitude de leurs habitants comme une forêt par ses arbres."
+    ]
+   ]
+  },
+  "commentary/tours/ez/21": {
+   "3": [
+    [
+     "",
+     "Il arrive souvent, dans les afflictions publiques, que les justes sont enveloppés avec les méchants, afin que ce qu’il y a encore d’imparfait en eux soit purifié par ces peines temporelles, et que leur vertu, ainsi éprouvée, se perfectionne et s’affermisse de plus en plus par la patience."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Cette épée est la justice et la puissance de Dieu entre les mains de Nabuchodonosor. Elle est aiguisée, parce qu’elle est prête à exercer des châtiments avec rigueur ; elle est polie, parce que l’exécution qu’elle fera des arrêts de Dieu contre la ville de Jérusalem, doit être accompagnée d’un grand éclat et étonner tout l’univers."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les princes et le peuple de Juda, qu’il avait toujours considérés comme ses enfants."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "En signe de douleur."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "D’après saint Jérôme, ceci marque les trois invasions de Nabuchodonosor en Judée : 1° lorsqu’il s’assujettit Joakim (IV Rois, xxiv, 1.) ; 2° lorsqu’il fit prisonnier Jéchonias, nommé aussi Joachin (xxiv, 15) ; 3° lorsqu’il emmena Sédécias prisonnier à Babylone, après lui avoir crevé les yeux. (xxv, 7.)"
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Dieu se servit de la superstition même de ce prince pour le déterminer à prendre le chemin de Jérusalem, plutôt que celui des Ammonites."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Depuis Sédécias aucun prince de la race de David ne porta la couronne de Juda. Ce passage ne peut donc s’appliquer qu’à Jésus-Christ, dont la royauté s’étend sur tous les peuples, et qui est le juge suprême des vivants et des morts."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Cette prophétie s’accomplit cinq ans après la prise de Jérusalem, lorsque, entre autres contrées voisines de la Judée, Nabuchodonosor ravagea le pays des Ammonites."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Ceci se rapporte moins à Nabuchodonosor qu’à son royaume, qui fut détruit par Cyrus après avoir accompli sa destinée d’être l’instrument de la justice divine."
+    ]
+   ]
+  },
+  "commentary/tours/ez/22": {
+   "30": [
+    [
+     "",
+     "Un homme juste, qui pût détourner par ses prières et sa sainte vie les fléaux de ma colère."
+    ]
+   ]
+  },
+  "commentary/tours/ez/23": {
+   "3": [
+    [
+     "",
+     "Dieu, par ce tableau affreux, a voulu représenter le crime monstrueux de l’idolâtrie où son peuple s’était laissé emporter dès le temps même où il était en Égypte."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les deux royaumes d’Israël et de Juda sont représentés ici sous la figure de deux sœurs. La plus grande, nommée Oolla, qui signifie ⟦tente,⟧ désigne le royaume d’Israël ou de Samarie, comme étant le plus grand et celui où se trouvait le pavillon, non du Seigneur, mais des idoles. La plus petite, nommée Ooliba, qui signifie ⟦Mon tabernacle est en elle,⟧ marque le royaume de Juda, comme le moins étendu, et celui qui avait dans son sein le temple de Dieu."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Salmanasar, roi d’Assyrie, sous Osée, roi d’Israël, prit Samarie, et transféra les Israélites dans les villes des Mèdes. (IV Rois, xvii, 6.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Jérusalem vit l’enlèvement des dix tribus, sans que cette terrible leçon servit à la corriger. Samarie s’était fait des idoles à Dan et à Bersabée ; Jérusalem alla jusqu’à adorer l’idole de Baal dans le temple de Dieu même."
+    ]
+   ]
+  },
+  "commentary/tours/ez/24": {
+   "2": [
+    [
+     "",
+     "Le prophète était alors à Babylone, à plus de 380 lieues de Jérusalem. Dieu fit connaître le jour même où les ennemis commencèrent le siège."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Image de Jérusalem assiégée, au milieu de laquelle les Juifs devaient périr."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ceci marque que les homicides s’y commettaient publiquement. (S. Jérôme.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est-à-dire, après que les habitants de Jérusalem, dont la malice est comparée à la rouille de la chaudière, seront exterminés par l’épée ou emmenés captifs, la ville elle-même sera consumée par le feu."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La mort si subite de la femme du prophète figurait la ruine prochaine de Jérusalem et de son temple."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ceci marque, selon saint Jérôme, que les Juifs seraient tellement frappés de stupeur par l’embrasement de leur temple et la destruction de leur royaume, qu’ils n’auraient pas la liberté de penser à la perte particulière de leurs proches, ni même de témoigner trop ouvertement leur deuil, pour ne pas offenser le vainqueur."
+    ]
+   ]
+  },
+  "commentary/tours/ez/25": {
+   "4": [
+    [
+     "",
+     "Aux Arabes, qui nourrissaient de nombreux troupeaux."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Les Iduméens, par un principe de vengeance contre les Juifs, se joignirent aux Chaldéens pendant le siège de Jérusalem, et les excitèrent à détruire cette ville jusqu’aux fondements. (Ps. cxxxvi, 7. – Isaïe, xxxiv, 6.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Selon l’historien Josèphe, ce fut Nabuchodonosor lui-même qui ravagea l’Idumée, peu après la destruction de Jérusalem."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ceci s’accomplit après la captivité, au temps des Machabées. (i Machab., v, 3.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/26": {
+   "1": [
+    [
+     "",
+     "Le premier jour du premier mois."
+    ],
+    [
+     "",
+     "De la captivité de Jéchonias et du règne de Sédécias."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ceci se réalisa dans le cours des temps, après qu’Alexandre eut détruit la nouvelle Tyr. De nos jours, les voyageurs constatent que les pêcheurs étendent réellement et font sécher leurs filets sur l’emplacement où s’élevait cette ville jadis si florissante."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Dans la Judée, où parurent les premiers chrétiens adorateurs du Dieu vivant."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Alexandre détruisit Tyr 300 ans avant J.-C. Ce qui en restait alla toujours en décadence, de sorte qu’à l’époque du christianisme, lorsque Dieu se manifesta dans sa gloire, toute trace de cette ville avait disparu."
+    ]
+   ]
+  },
+  "commentary/tours/ez/27": {
+   "11": [
+    [
+     "",
+     "Il semble qu’une ville ainsi affermie de toutes parts, dont les sages avaient pris le gouvernement, et que les plus braves défendaient, n’avait rien à craindre ; mais, dit saint Jérôme, c’est cela même qui avance le naufrage de ce grand vaisseau ; car, leur sagesse et leur courage n’étant pas soumis à Dieu, plus ils étaient sages et braves à leurs yeux, plus ils approchaient de leur perte."
+    ]
+   ]
+  },
+  "commentary/tours/ez/28": {
+   "13": [
+    [
+     "",
+     "Cette peinture de la puissance et de la chute du roi de Tyr est considérée par les saints Pères comme une figure de l’ancienne gloire et de la chute de Lucifer et de ses anges."
+    ]
+   ]
+  },
+  "commentary/tours/ez/29": {
+   "3": [
+    [
+     "",
+     "Selon saint Jérôme, cette prophétie se rapporte en général aux Pharaons qui se succédèrent en Égypte pendant la durée de l’empire chaldéen."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le prophète fait allusion au crocodile, chargé d’écailles et très-commun sur les bords du Nil."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’était la partie supérieure de l’Égypte, ou la Thébaïde."
+    ]
+   ]
+  },
+  "commentary/tours/ez/30": {
+   "13": [
+    [
+     "",
+     "En effet, depuis lors l’Égypte ne s’éleva plus au rang de royaume indépendant. Elle a toujours été gouvernée par des étrangers, par les Perses, les Ptolémées, les Romains, les Arabes et les Turcs."
+    ]
+   ]
+  },
+  "commentary/tours/ez/31": {
+   "3": [
+    [
+     "",
+     "Le roi d’Assyrie et son royaume."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Par la chute effroyable de l’Assyrie, tous les rois durent apprendre à ne point s’enfler de leur puissance."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Ceci s’adresse au roi d’Égypte. La catastrophe de l’Assyrie est une vive image du malheur qui lui est réservé."
+    ]
+   ]
+  },
+  "commentary/tours/ez/32": {
+   "1": [
+    [
+     "",
+     "À dater de la déportation de Jéchonias."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Allusion au crocodile, qui trouble les eaux du Nil, et y excite par ses mouvements une grande agitation."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Images de la consternation extrême et des grands malheurs qui suivront la chute de l’Égypte."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les prophètes font voir par ces expressions figurées que la mort égalera tous les hommes."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Le roi d’Assyrie."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Les Élamites, restes de ce premier empire du monde fondé par Élam, l’aîné des enfants de Sem, et dont Chodorlahomor était le prince. (Gen., xiv, 1.) La destruction de leur royaume par Nabuchodonosor avait été prédite par Jérémie (xlix, 34), et Ézéchiel fait connaître ici l’accomplissement de la prophétie."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Tous deux fils de Japheth. (Gen., x, 2.)"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Allusion à la coutume, presque universelle chez les anciens peuples, d’ensevelir les guerriers avec leurs armes, et les morts avec ce qu’ils avaient de plus précieux."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "C’est-à-dire les Babyloniens, les Tyriens, les Sidoniens et les autres peuples qui étaient pour leurs voisins comme des pirates et des tyrans."
+    ]
+   ]
+  },
+  "commentary/tours/ez/33": {
+   "13": [
+    [
+     "",
+     "D’où il faut conclure que, comme il n’y a point de pécheur qui doive désespérer de son salut, s’il fait pénitence, il n’y a point d’homme juste qui doive compter sur sa justice passée, s’il perd par sa négligence le bien qu’il avait acquis. Que l’humilité fasse donc toute l’assurance des plus justes, et que la miséricorde divine soit un sujet d’espérance pour les plus grands pécheurs."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "C’est-à-dire, selon saint Jérôme, qu’au lieu de penser à embrasser la pénitence et satisfaire à la justice de Dieu, ils cherchaient à se tromper par de vaines espérances."
+    ]
+   ]
+  },
+  "commentary/tours/ez/34": {
+   "12": [
+    [
+     "",
+     "C’est-à-dire au jour où Jérusalem fut ruinée par Nabuchodonosor, et son peuple conduit à Babylone."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dieu s’adresse aux riches qui affligent le pauvre au lieu de le secourir, et qui abusent de leur superflu plutôt que d’en soulager l’indigent."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Il est clair que cette prophétie ne peut s’entendre que de Jésus-Christ, issu comme homme de la race de David."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Le Messie."
+    ]
+   ]
+  },
+  "commentary/tours/ez/35": {
+   "2": [
+    [
+     "",
+     "Ainsi s’appelait le pays montagneux habité par les Iduméens."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "C’est-à-dire aux Juifs tes frères, qui t’assujettiront par le bras et la valeur de Judas Machabée. (I Machab., v, 3.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/36": {
+   "1": [
+    [
+     "",
+     "Dieu oblige son prophète à adresser son discours à ce pays désolé et aux habitants que Nabuchodonosor y avait laissés après la ruine de Jérusalem et la dévastation de toute la Judée."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "L’Iduméen."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ceci, littéralement, marque le retour des captifs de Babylone sous Zorobabel, Esdras et Néhémie. Mais en même temps le prophète prédisait le parfait rétablissement du peuple de Dieu sous le règne de Jésus-Christ, et c’est ce qu’il avait principalement en vue."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Ces paroles et celles qui suivent ne peuvent se rapporter, même selon les vues principales du prophète, qu’au grand mystère de la rédemption générale de l’univers, où tout ce qui est dit ici a été parfaitement accompli."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "C’est-à-dire, le peuple élu sera, par le nombre et la sainteté de ses membres, comparable aux Israélites qui se rassemblaient à Jérusalem aux grandes solennités de Pâque, de la Pentecôte et des Tabernacles."
+    ]
+   ]
+  },
+  "commentary/tours/ez/37": {
+   "1": [
+    [
+     "",
+     "Ainsi cette vision se passa toute en esprit, et le corps n’y eut point de part."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Cette prophétie, outre le sens de la lettre, qui s’applique au rétablissement des Juifs après la captivité, en a un autre plus général et plus élevé. Avant Jésus-Christ, le monde, plongé dans les ténèbres et les ombres de la mort, était semblable à cette campagne couverte d’ossements desséchés. Le Sauveur est venu y répandre son esprit, et a donné aux hommes la véritable vie et le véritable repos. On y voit encore, selon Tertullien et beaucoup de saints Docteurs, une image de la résurrection future des morts. (Tertull. ⟦de Resurr.,⟧ cap. xxx.)"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Cette réunion de Juda et d’Israël en un seul peuple figurait la réunion de tous les peuples en Jésus-Christ par l’Église. Jésus-Christ, fils de David selon la chair, est ce roi nouveau dont parle le prophète, ce pasteur unique, ce prince de la paix, auteur de la nouvelle alliance qui doit durer toujours."
+    ]
+   ]
+  },
+  "commentary/tours/ez/38": {
+   "3": [
+    [
+     "",
+     "Gog paraît avoir été le nom commun de tous les princes du royaume que les Hébreux appelaient Magog, et qu’ils se représentaient d’une manière indéterminée comme les contrées du Nord, de même que les Grecs se figuraient la Scythie. Mosoch et Thubal seraient ainsi deux contrées dépendantes du pays de Magog, situées vers le nord, dans le voisinage de la mer Noire."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Cette prophétie, très obscure par elle-même, est diversement expliquée par les interprètes catholiques. Les uns y voient, dans un sens prochain, la prédiction des événements qui s’accomplirent en Palestine après le retour de la captivité, entre autres les persécutions d’Antiochus Épiphane contre les Juifs. Les autres, tout en admettant cette interprétation, y voient de plus, dans le sens éloigné, le tableau prophétique des dernières épreuves des élus, à la fin des temps, lorsque tout Israël sera entré dans l’Église : ce sens paraît confirmé par saint Jean, dans l’Apocalypse (Apoc., xx, 7-9), où il trace le tableau des persécutions et des violences que ce même Gog exercera contre les élus. L’accomplissement de cette prophétie et son intelligence complète se trouvent ainsi cachés dans l’obscurité du plus lointain avenir."
+    ]
+   ]
+  },
+  "commentary/tours/ez/39": {
+   "16": [
+    [
+     "",
+     "C’est-à-dire multitude."
+    ]
+   ]
+  },
+  "commentary/tours/ez/40": {
+   "2": [
+    [
+     "",
+     "Un édifice aussi considérable qu’une ville."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "L’ange exhorte le prophète à être attentif à la description du temple, afin qu’il n’en oublie aucune partie, et que le modèle puisse dans la suite servir aux Juifs pour en rebâtir un semblable."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "C’est-à-dire environ dix pieds et demi (à peu près trois mètres cinquante centimètres), en supposant la coudée de vingt pouces et demi, et le palme de trois pouces."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Il était parti de la porte du mur d’enceinte (plus haut, vers. 3), et, traversant l’espace le plus extérieur, qui devint plus tard le parvis des Gentils, il arrivait en ce moment à la porte pratiquée du côté de l’orient, dans le mur qui séparait le parvis des Gentils du parvis d’Israël. (Voir ce qui a rapport au tabernacle, Exode, ch. xxvi, et au temple de Salomon, III Rois, ch. vi.) Le parvis d’Israël était plus élevé que le parvis des Gentils, de même que le parvis des prêtres s’élevait au-dessus de celui d’Israël, et au-dessus de tous les parvis dominait le sanctuaire. Ainsi, sur le plateau de la montagne où le temple était bâti, il y avait comme trois terrasses qui allaient toujours en s’élevant l’une au-dessus de l’autre."
+    ],
+    [
+     "",
+     "Il avait l’épaisseur du mur."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’étaient des chambres pour les lévites qui faisaient la garde aux portes."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ces portes étaient semblables à celles des villes, qui sont doubles, dont l’une, qu’on peut nommer intérieure, est du côté de la ville, l’autre, qu’on peut appeler extérieure, du côté de la campagne. Entre ces deux portes il y avait un espace, que le texte sacré nomme ici vestibule ou portique. De chaque côté du vestibule étaient placées les chambres."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’étaient des pilastres qui s’élevaient sur les côtés."
+    ],
+    [
+     "",
+     "En carré."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "C’était le parvis d’Israël, appelé extérieur par rapport à celui des prêtres, qu’on appelait le parvis intérieur."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Selon beaucoup de commentateurs, ce temple, tel qu’il est ici décrit par Ézéchiel, est le même qu’il avait vu avant sa captivité, et qui avait été brûlé par Nabuchodonosor quatorze ans avant cette vision. Si la description ne s’en rapporte pas tout à fait à celle du temple de Salomon, c’est que les autres rois, ses successeurs, y avaient ajouté ou changé beaucoup de choses. Le dessein de Dieu, en retraçant ces idées dans la mémoire du prophète, était de conserver le souvenir du plan, des dimensions, des ornements et de toute la structure de cet édifice. Les saints Pères y voient aussi la figure prophétique de l’établissement de l’Église chrétienne, de son état futur sur la terre et de sa transformation glorieuse dans le ciel."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Ces bords formaient les arêtes de la surface des tables, et servaient à retenir les ustensiles et la chair des victimes qu’on y déposait."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Sadoc était grand prêtre sous Salomon, et avait sacré ce prince par l’ordre de David. (III Rois, i, 39.) Son nom et sa postérité étaient en estime chez les Juifs."
+    ]
+   ]
+  },
+  "commentary/tours/ez/41": {
+   "1": [
+    [
+     "",
+     "Ce qu’il nomme ici le temple est la première partie du temple, qui s’appelait le lieu saint, et qui était séparée du sanctuaire ou saint des saints."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est-à-dire dans le saint des saints ou sanctuaire."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "C’est-à-dire qu’il y avait à la suite les uns des autres, sans interruption, trois espaces carrés : le troisième parvis, le temple avec ses appendices, et la cour de derrière, chacun de cent coudées."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Il y avait au-dessus des portes de petits couverts pour garantir de la pluie."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Jusqu’au sanctuaire, où il n’y en avait point."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "C’est-à-dire n’était pas cintrée par-dessus."
+    ],
+    [
+     "",
+     "C’est-à-dire de la partie du temple appelée le saint."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’autel des parfums."
+    ]
+   ]
+  },
+  "commentary/tours/ez/42": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire hors de l’emplacement du temple proprement dit, dans le parvis des prêtres, qui est ici appelé le parvis extérieur par rapport aux édifices du temple, environné d’une enceinte de murs."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Après avoir parlé dans le chapitre précédent des constructions qui se trouvaient du côté de l’orient et du côté de l’occident, le prophète va aussi décrire celles qui se trouvaient du côté du nord."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le parvis du peuple."
+    ]
+   ]
+  },
+  "commentary/tours/ez/43": {
+   "4": [
+    [
+     "",
+     "La gloire du Dieu d’Israël rentre dans Jérusalem par la même porte orientale, par laquelle le prophète l’avait vue sortir lorsque cette ville fut frappée des fléaux de la justice ; ce qui marque la réconciliation du Dieu d’Israël avec son peuple."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’est proprement à l’Évangile de Jésus-Christ que ces paroles s’appliquent. Elle est à jamais le lieu de son trône ; c’est par elle que Dieu habite au milieu de son peuple."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "L’autel des holocaustes."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ariel signifie lion de Dieu. L’autel est ainsi appelé, parce que, comme un lion, il dévore ses victimes."
+    ]
+   ]
+  },
+  "commentary/tours/ez/44": {
+   "1": [
+    [
+     "",
+     "Ce sanctuaire extérieur est le vestibule ; il est ainsi nommé, parce que tout ce qui fait partie de la maison du Seigneur est saint, et mérite le nom de sanctuaire ; mais on l’appelle le sanctuaire extérieur, pour le distinguer du sanctuaire intérieur, c’est-à-dire du temple même, qui comprenait le saint et le saint des saints."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "D’après l’explication de quelques savants interprètes, lorsque le roi assistait aux sacrifices, cette porte lui était ouverte, non pour qu’il y passât, mais afin qu’il pût voir de là les prêtres exercer leurs fonctions, et y manger sa portion des victimes, qu’il n’était permis à personne de manger hors du temple. Il entrait par la porte du vestibule."
+    ]
+   ]
+  },
+  "commentary/tours/ez/45": {
+   "1": [
+    [
+     "",
+     "Il ne paraît pas que le partage de la Terre-Sainte, après le retour de la captivité, ait été fait suivant ces prescriptions, soit que les Juifs en aient été empêchés par leurs ennemis, soit que Dieu ait voulu tracer au prophète le plan de cette division matérielle seulement comme une figure de ce qui devait s’accomplir spirituellement dans l’Église chrétienne."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Pour toutes les tribus, parce qu’il devait demeurer à Jérusalem quelques Israélites de chaque tribu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le prophète entre dans les détails qui suivent, pour conserver parmi les Juifs le souvenir des poids et mesures en usage chez leurs ancêtres."
+    ],
+    [
+     "",
+     "L’éphi est une mesure pour les choses sèches, le bath, pour les liquides, l’un et l’autre d’égale grandeur. L’éphi équivaut à peu près à deux boisseaux, le bath, à vingt-sept pintes, environ vingt-six litres."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Il est incertain s’il s’agit ici de trois mines de différente valeur, une grande, une moyenne et une petite, ou si les trois expressions désignent trois monnaies ou poids distincts qui, tous ensemble, font une mine de soixante sicles."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Comme le peuple était obligé de donner les prémices au prince, de même le prince était obligé envers le peuple de faire offrir pour lui des victimes. (S. Jérôme.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/46": {
+   "1": [
+    [
+     "",
+     "Le parvis des prêtres, où l’autel des holocaustes était placé."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Afin que le peuple eût la consolation de voir de loin les choses saintes."
+    ]
+   ]
+  },
+  "commentary/tours/ez/47": {
+   "1": [
+    [
+     "",
+     "Ces eaux venaient dans le temple par des canaux souterrains, et servaient aux prêtres pour laver les victimes et purifier les parvis. Dans le sens spirituel, d’après l’interprétation unanime des Pères, ces eaux saintes figuraient le fleuve de grâces que Jésus-Christ fait couler dans son Église, l’eau spirituelle du baptême, la doctrine de l’Évangile, l’effusion du Saint-Esprit."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’est ainsi que David dépeint l’homme pieux. Il est semblable à un arbre planté sur un courant d’eau vive, dont les feuilles ne tombent pas, et qui donne des fruits en son temps. Ces feuilles et ces fruits désignent les bonnes paroles et les œuvres saintes. L’eau céleste de la grâce leur donne une vertu salutaire, qui les rend propres à nourrir et à guérir les âmes."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La portion des tribus sera égale pour toutes. Ainsi, dans l’Église, qui est le royaume de Jésus-Christ, tous les vrais chrétiens participent également aux bienfaits de la rédemption."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Il n’y a, dit saint Paul, aucune distinction de Juifs et de Gentils dans le nouveau royaume de Dieu, parce qu’il n’y a qu’un seul Seigneur, qui peut rendre saints tous ceux qui l’honorent. (Rom., x, 12.)"
+    ]
+   ]
+  },
+  "commentary/tours/ez/48": {
+   "35": [
+    [
+     "",
+     "Ce nom, qui ne convient à Jérusalem qu’imparfaitement et pour un temps très borné, se trouve d’une admirable convenance par rapport à l’Église, qui possède dans son sein et qui possédera dans tous les temps et pour l’éternité, selon la promesse qui lui en est faite, le Saint d’Israël, l’Emmanuel, le Dieu avec nous."
+    ]
+   ]
+  }
+ }
+}

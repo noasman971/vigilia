@@ -1,0 +1,11 @@
+{
+ "bible": {
+  "id": "tours",
+  "position": 3,
+  "name": "Bible de Tours",
+  "detail": "Français, 1866",
+  "language": "fr",
+  "psalmNumbering": "vulgate",
+  "credit": ""
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "documents": {
+  "commentary/tours/1ch": {
+   "introduction": [
+    "Les anciens Hébreux, au témoignage de saint Jérôme, réunissent en un seul les deux livres des Paralipomènes, auxquels ils donnent un titre qui signifie littéralement ⟦Paroles des jours⟧, Journal ou Annales. Le titre de Paralipomènes, donné par la version des Septante et conservé par la Vulgate, signifie ⟦Choses omises⟧, c’est-à-dire non écrites dans les livres précédents. L’opinion la plus commune attribue les Paralipomènes à Esdras ; mais on n’a aucune certitude à cet égard."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Généalogie d’Adam jusqu’à Noé, et depuis Noé jusqu’à Abraham. Enfants d’Abraham. Postérité d’Ismaël et d’Ésaü.",
+    "2": "Enfants de Jacob. Postérité de Juda jusqu’à David. Ses frères et ses sœurs. Enfants de Caleb.",
+    "3": "Enfants de David. Salomon, l’un d’eux, roi de Juda ; ses descendants jusqu’à Sédécias.",
+    "4": "Descendants de Juda et de Siméon.",
+    "5": "Droit d’aînesse de Ruben transféré à Joseph. Enfants de Ruben et de Gad. La tribu de Ruben et celle de Gad, et la demi-tribu de Manassé transférées en Assyrie.",
+    "6": "Postérité de Lévi. Descendants d’Aaron. Enfants de Lévi destinés au ministère du tabernacle. Lieux qui leur furent donnés pour leur demeure.",
+    "7": "Postérité d’Issachar, de Benjamin, de Nephthali, de Manassé, d’Éphraïm et d’Aser.",
+    "8": "Descendants de Benjamin, jusqu’à Saül. Enfants de Saül.",
+    "9": "Premiers Israélites qui habitèrent à Jérusalem. Fonctions des lévites. Généalogie de Saül répétée.",
+    "10": "Mort de Saül et de ses enfants. Leurs corps enlevés par les habitants de Jabès, et honorés de la sépulture. Péchés de Saül, cause de sa mort.",
+    "11": "David sacré roi d’Israël. Prise de Jérusalem, qui auparavant se nommait Jébus. Joab, qui était monté le premier sur la brèche, obtient le commandement de l’armée. Noms des plus vaillants hommes qui étaient avec David. Il refuse de boire de l’eau que trois de ces braves lui avaient apportée au péril de leur vie.",
+    "12": "Ceux qui vinrent se joindre à David pendant la persécution de Saül, et ceux qui vinrent l’établir roi après la mort de ce prince.",
+    "13": "David veut faire apporter l’arche à Sion. Mort soudaine d’Oza, pour l’avoir touchée. David met l’arche dans la maison d’Obédédom.",
+    "14": "Hiram, roi de Tyr, envoie à David des bois de cèdre et des ouvriers pour lui bâtir une maison. Il attaque deux fois les Philistins, ayant consulté Dieu auparavant, et il les défait deux fois.",
+    "15": "David fait transporter l’arche de la maison d’Obédédom dans la ville qui portait son nom, avec une très-grande solennité. David donne des marques de joie en dansant et en chantant devant l’arche, de quoi Michol, sa femme, se moque.",
+    "16": "L’arche est mise dans le tabernacle préparé par David. Ce prince, après avoir offert des holocaustes et des sacrifices, bénit le peuple et lui fait distribuer du pain et de la chair de bœuf rôtie. Il établit des lévites pour servir devant l’arche. Il compose un cantique à la louange du Seigneur.",
+    "17": "David ayant dessein de bâtir un temple au Seigneur, Nathan lui déclare de la part de Dieu que cet honneur est réservé à son fils. Action de grâces et prière de David.",
+    "18": "Conquêtes et victoires de David.",
+    "19": "Hanon, roi des Ammonites, ne doutant point que David ne veuille se venger de l’outrage qu’il a fait à ses ambassadeurs, se prépare à la guerre. Il est défait premièrement par Joab. Il assemble d’autres troupes, et donne une seconde bataille, où David se trouve en personne. La victoire demeure à David, et les Ammonites lui deviennent tributaires.",
+    "20": "Prise de la ville de Rabba. Vengeance de David contre le peuple des Ammonites.",
+    "21": "David fait faire le dénombrement de son peuple. Cette action déplaît à Dieu. Un prophète vient de sa part lui proposer trois fléaux. David choisit la peste. Elle tue soixante-dix mille hommes. Ce prince s’humilie devant Dieu et apaise sa colère.",
+    "22": "David prépare toutes les choses nécessaires à la construction du temple du Seigneur.",
+    "23": "David, étant fort âgé, établit roi Salomon son fils. Il désigne et distribue les fonctions des lévites. Les enfants de Moïse sont rangés parmi eux.",
+    "24": "Les prêtres, enfants d’Aaron, distribués en diverses classes.",
+    "25": "Ordre des chantres et des musiciens, dont les chefs sont Asaph, Héman et Idithun.",
+    "26": "Ordre des portiers du temple.",
+    "27": "Division du peuple en douze compagnies chacune de vingt-quatre mille hommes, pour servir le roi successivement. Leurs chefs, les trésoriers et administrateurs des biens du roi.",
+    "28": "Discours de David en présence de tout Israël, où il déclare qu’il a eu dessein de bâtir un temple, mais que Dieu en a réservé l’exécution à Salomon, son fils. Exhortation qu’il fait à ce prince. Il lui donne le plan et la description du temple qu’il avait reçus de Dieu.",
+    "29": "Offrandes de David et des princes pour la construction du temple. Joie de ce saint roi ; action de grâces et prière. Salomon est sacré roi une seconde fois. Mort de David."
+   }
+  },
+  "commentary/tours/1ch/1": {
+   "1": [
+    [
+     "",
+     "Les généalogies décrites dans les neuf premiers chapitres de ce livre présentent plusieurs difficultés de détail. L’obscurité provient de ce que les mêmes personnages portaient parfois plusieurs noms ; en outre, l’orthographe des noms a changé ; on appelle quelquefois ⟦fils⟧ ceux qui sont les ⟦petits-fils⟧, etc. Les commentateurs, auxquels nous renvoyons, ont réussi le plus souvent à expliquer les faits douteux ou embarrassants."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/2": {
+   "42": [
+    [
+     "",
+     "Prince, littér. ⟦père⟧ de Ziph. On donnait fréquemment le titre de père aux fondateurs des villes. Il ne faut pas oublier ce fait pour l’intelligence de plusieurs des passages qui suivent."
+    ]
+   ],
+   "55": [
+    [
+     "",
+     "Ces Cinéens ont été toujours très-célèbres parmi le peuple de Dieu, depuis que Moïse eut engagé Hobab, fils de son beau-père Jéthro, descendu de ces Cinéens, à suivre le peuple d’Israël. La famille de Jéthro s’établit d’abord dans le territoire de Jéricho ; ensuite étant venue s’établir dans le désert de la tribu de Juda, elle y devint célèbre par l’austérité de vie et l’exactitude de la discipline dont firent profession ceux qu’on nomma Réchabites, leurs descendants."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/3": {
+   "9": [
+    [
+     "",
+     "C’était des épouses légitimes, quoique de second rang. Le mot ⟦concubines⟧ ne rend pas en français le sens du texte sacré."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/4": {
+   "1": [
+    [
+     "",
+     "Le mot de fils comprend toute la postérité."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Au lieu de mettre les noms propres des quatre personnages mentionnés au commencement de ce verset, la Vulgate a traduit ces noms, et porte : Celui qui arrêta le soleil, les Menteurs, l’Intrépide, et Celui qui brûle. Il en est de même au verset 23."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/5": {
+   "2": [
+    [
+     "",
+     "Ce droit d’aînesse fut deux portions dans la terre promise, égales chacune à celles des autres enfants de Jacob, données à Joseph en la personne de ses deux fils Éphraïm et Manassé. La principauté, qui était un second droit d’aînesse, fut donnée à Judas, et le sacerdoce, qui avait aussi appartenu anciennement aux aînés, fut donné à Lévi."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ce sont les descendants d’Agar, mère d’Ismaël."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/6": {
+   "5": [
+    [
+     "",
+     "Après Ozi, Héli fut grand prêtre, le sacerdoce ayant été transféré de la maison d’Éléazar à celle d’Ithamar son frère, dans laquelle il demeura jusqu’à Abiathar ; celui-ci étant exclu des fonctions sacerdotales par Salomon, le pontificat retourna par Sador à la maison d’Éléazar, et y demeura jusqu’à la captivité."
+    ]
+   ],
+   "60": [
+    [
+     "",
+     "Cependant il n’y en a ici que onze ; mais on en trouve treize dans Josué, ch. xxi, v. 13 et suiv."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/7": {},
+  "commentary/tours/1ch/8": {},
+  "commentary/tours/1ch/9": {
+   "1": [
+    [
+     "",
+     "Ce passage signifie qu’ici se termine la transcription, d’après les registres publics, des noms des chefs de tribu avant la transmigration de Babylone."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Il s’agit ici de ceux qui s’établirent ou revinrent les premiers dans leurs héritages."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/10": {},
+  "commentary/tours/1ch/11": {},
+  "commentary/tours/1ch/12": {
+   "21": [
+    [
+     "",
+     "Les Amalécites qui avaient brûlé Sicéleg en l’absence de David. (I Rois, xxx.)"
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Sadoc était fils d’Achitob (II Rois, viii, 17), et par conséquent frère d’Achimélech, que Saül fit tuer par Doëg. (I Rois, xxii, 18.) C’est pourquoi il paraît qu’il vint en qualité de prêtre se donner à David. (Voy. ci-après, ch. xv, v. 11.) Il était alors fort jeune, et il vivait encore sous Salomon, qui le fit pontife à la place d’Abiathar, son neveu, déposé ou relégué pour avoir favorisé le parti d’Adonias. (III Rois, i, 25 ; ii, 27.) Ainsi Sadoc fut toujours fidèle à Dieu et à son prince."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/13": {
+   "3": [
+    [
+     "",
+     "Sous le règne de Saül, on n’a pas songé à choisir un lieu plus convenable pour y déposer l’arche."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/14": {},
+  "commentary/tours/1ch/15": {},
+  "commentary/tours/1ch/16": {
+   "8": [
+    [
+     "",
+     "Ce cantique forme le psaume xciv et le commencement du psaume xcv."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Sadoc avait été élevé au souverain pontificat par Saül. En lui conservant sa dignité, David régla qu’Abiathar exercerait les fonctions de son ministère à Jérusalem, et Sadoc à Gabaon."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/17": {},
+  "commentary/tours/1ch/18": {
+   "3": [
+    [
+     "",
+     "Dans la Syrie, dont Hémath, depuis appelé Antioche, était la capitale. C’étaient les bornes promises à la postérité d’Abraham. (Gen., xv, 18 – Deutéron., xi, 24. – Jos., i, 4.) Mais elles n’ont été possédées que par David et par Salomon. (III Rois, iv, 21.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Alors on vit accomplie la prédiction faite à Rébecca (Gen., xxv, 23) : L’aîné servira le plus jeune ; car les Iduméens descendaient d’Ésaü, et David descendait de Jacob par Juda."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/19": {},
+  "commentary/tours/1ch/20": {},
+  "commentary/tours/1ch/21": {},
+  "commentary/tours/1ch/22": {
+   "2": [
+    [
+     "",
+     "Les étrangers qui avaient embrassé la religion des Juifs. Quelques-uns ont cru que c’étaient les mêmes que ceux qui sont appelés ci-dessus, ch. ix, v. 2, Nathinéens, ou que les Gabaonites, parce qu’ils étaient destinés à ces travaux. (Jos., ix, 27.)"
+    ]
+   ]
+  },
+  "commentary/tours/1ch/23": {
+   "1": [
+    [
+     "",
+     "Il avait alors soixante-dix ans, et était dans la quarantième année de son règne, six mois ou environ avant sa mort."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "C’étaient les scribes ou docteurs du peuple."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Le texte porte qu’elles épousèrent leurs frères, c’est-à-dire leurs cousins germains, conformément à la loi. (Nombr., xxvii, 3, 6 ; xxxvi, 7.)"
+    ]
+   ]
+  },
+  "commentary/tours/1ch/24": {},
+  "commentary/tours/1ch/25": {
+   "6": [
+    [
+     "",
+     "Les Hébreux, comme tous les peuples anciens, avaient beaucoup de goût pour la musique. Dans les solennités religieuses, les réjouissances publiques ou privées, les noces, les festins, et même aux sépultures, des chœurs de musiciens chantaient en s’accompagnant de divers instruments. Ces instruments sont difficiles à déterminer. L’orgue était une espèce de flûte de Pan, composée de plusieurs tuyaux de hauteur inégale ; les autres étaient des instruments à cordes, à vent ou de percussion."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/26": {
+   "1": [
+    [
+     "",
+     "Les portes du temple étant si grandes que, selon Josèphe, il fallait vingt hommes pour les ouvrir et pour les fermer, il ne faut pas s’étonner que l’Écriture marque plusieurs fois que ceux qui étaient établis portiers étaient des hommes forts et robustes. La fonction de portier, d’ailleurs, était considérable ; les portiers gardaient les trésors du temple et ceux du roi ; ils avaient le soin des réparations du temple, ce qui leur donnait une grande autorité ; ils exerçaient aussi les fonctions de juges et de docteurs de la loi."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/27": {
+   "16": [
+    [
+     "",
+     "Les aînés étaient les véritables chefs des familles ; les charges de la milice se donnaient selon le mérite, et non suivant l’ordre de la naissance."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/28": {
+   "17": [
+    [
+     "",
+     "C’est le seul endroit de l’Écriture où il soit question de ces lionceaux d’or et d’argent."
+    ]
+   ]
+  },
+  "commentary/tours/1ch/29": {
+   "21": [
+    [
+     "",
+     "Tout Israël prit part au festin qui suivit le sacrifice, et qui fut servi avec une extrême abondance."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "On pourrait conjecturer que ce sont les deux premiers livres des Rois, qui portent encore aujourd’hui chez les Hébreux le nom du prophète Samuel"
+    ],
+    [
+     "",
+     "Nous n’avons plus les livres de ces deux prophètes. On croit que des livres des Rois et des Paralipomènes en sont l’abrégé."
+    ]
+   ]
+  }
+ }
+}

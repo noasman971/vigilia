@@ -1,0 +1,2550 @@
+{
+ "documents": {
+  "commentary/tours/ps": {
+   "introduction": [
+    "Les Psaumes sont au nombre de cent cinquante, composés, du moins pour le plus grand nombre, par David, et recueillis ou mis en ordre par Esdras. Ils contiennent les plus belles formules de prières et de cantiques, et forment comme un abrégé de la Loi et des Prophètes."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Bonheur de l’homme pieux. Perte de l’impie.",
+    "2": "Du règne du Christ, Fils de Dieu, et de ses ennemis.",
+    "3": "Prière de David lorsqu’il fuyait devant Absalon. Dans le sens prophétique elle convient à Jésus-Christ.",
+    "4": "Consolation, repos et joie en Dieu.",
+    "5": "Prière pour obtenir du secours. Confiance dans le triomphe de la bonne cause.",
+    "6": "Prière de pénitence.",
+    "7": "Prière pour obtenir protection contre les ennemis. Leur ruine.",
+    "8": "Louanges rendues à Dieu au sujet de l’homme régénéré et glorifié en Jésus-Christ.",
+    "9": "Action de grâces pour le secours qu’on a reçu ; prière pour demander protection en faveur des pauvres.",
+    "10": "Confiance en Dieu.",
+    "11": "De la corruption du siècle. Espoir d’en être délivré.",
+    "12": "Prière pour obtenir protection. Confiance qu’elle sera exaucée.",
+    "13": "De la corruption du siècle. Espérance d’en être délivré.",
+    "14": "Dispositions qu’il faut avoir pour habiter auprès de Dieu.",
+    "15": "Abandon de Jésus-Christ à son Père, et sa résurrection.",
+    "16": "Prière pour obtenir du secours contre la corruption du siècle. Aspiration à la récompense éternelle.",
+    "17": "Cantique de David en action de grâces après qu’il eut été délivré de tous ses ennemis.",
+    "18": "Louange de Dieu par la nature et la révélation.",
+    "19": "Prière pour demander à Dieu son secours contre les ennemis.",
+    "20": "Cantique d’action de grâces pour des victoires remportées.",
+    "21": "Souffrances du Messie et son règne.",
+    "22": "Le Seigneur est un pasteur, et il prend soin de ceux qui sont à lui.",
+    "23": "Entrée du Dieu de gloire dans son sanctuaire.",
+    "24": "Prière pour obtenir du secours et le pardon de ses péchés.",
+    "25": "Protestation de son innocence. Prière pour obtenir d’être délivré de la corruption du siècle.",
+    "26": "Confiance en Dieu. Désir impatient de paraître devant lui.",
+    "27": "Prière pour obtenir du secours. Confiance qu’elle sera exaucée.",
+    "28": "Invitation à venir louer Dieu dans son temple.",
+    "29": "Action de grâces après la délivrance.",
+    "30": "Prière pour obtenir la délivrance. Action de grâces après l’avoir obtenue.",
+    "31": "Bonheur d’un cœur vraiment pénitent.",
+    "32": "Cantique de louange à la gloire de Dieu, Seigneur des maîtres du monde et roi de son peuple.",
+    "33": "Action de grâces à Dieu, qui aide l’homme pieux, et châtie le méchant.",
+    "34": "Prière contre les ennemis.",
+    "35": "Combien les hommes sont coupables. Bonté de Dieu. Prière pour obtenir du secours.",
+    "36": "Le bonheur des impies ne dure pas. Il n’y a de durable que celui des justes.",
+    "37": "Sentiments de pénitence.",
+    "38": "Prière pour obtenir du secours sur le déclin de la vie.",
+    "39": "Action de grâces et prière de David comme type du Messie.",
+    "40": "Heureux le cœur compatissant.",
+    "41": "Aspiration vers Dieu et son culte.",
+    "42": "Prière pour obtenir justice et être reçu auprès de Dieu.",
+    "43": "Demande de secours en temps de persécution contre la religion.",
+    "44": "Le Messie et son Église.",
+    "45": "Sécurité de l’Église de Dieu.",
+    "46": "Joie après le triomphe du Seigneur.",
+    "47": "La cité de Dieu est en sûreté.",
+    "48": "De l’instabilité du bonheur des impies.",
+    "49": "Dieu, souverain juge, demande de tous un culte intérieur.",
+    "50": "Psaume de pénitence.",
+    "51": "Les méchants périront.",
+    "52": "Folie et aveuglement du siècle. Espoir d’en être délivré.",
+    "53": "Prière pour la délivrance de quelque grand danger.",
+    "54": "Plaintes contre les faux amis.",
+    "55": "Prière d’un persécuté, et confiance qu’il sera secouru.",
+    "56": "Prière pour obtenir la délivrance, et action de grâces après l’avoir obtenue.",
+    "57": "Les hommes injustes périront, et ainsi se manifestera la providence de Dieu.",
+    "58": "Prière pour demander du secours contre les ennemis.",
+    "59": "Le royaume de Dieu est dans les tribulations.",
+    "60": "Prière du roi.",
+    "61": "Confiance en Dieu contre les ennemis.",
+    "62": "Désir de voir Dieu et son sanctuaire.",
+    "63": "Prière pour obtenir secours et protection.",
+    "64": "Dieu mérite d’être loué.",
+    "65": "Prière pour obtenir que la lumière se répande sur tous les peuples.",
+    "66": "Prière pour obtenir que la lumière se répande sur tous les peuples.",
+    "67": "Action de grâces après une grande victoire.",
+    "68": "Le Messie souffrant.",
+    "69": "Prière pour obtenir un prompt secours.",
+    "70": "Prière pour obtenir du secours contre les ennemis.",
+    "71": "Du Roi par excellence.",
+    "72": "La fin de l’impie est la perdition.",
+    "73": "Prière pour le temps de calamité où le sanctuaire fut livré à la désolation.",
+    "74": "Dieu est juge.",
+    "75": "Action de grâces après la victoire.",
+    "76": "Désolation et espérance.",
+    "77": "Manière dont Dieu a conduit Israël jusqu’au règne de David.",
+    "78": "Plaintes et prière au sujet de la profanation du temple.",
+    "79": "Prière pour la conservation de l’Église.",
+    "80": "Exhortation à la célébration des fêtes et à l’obéissance.",
+    "81": "Dieu Juge des juges.",
+    "82": "Prière pour obtenir du secours contre les ennemis du royaume de Dieu.",
+    "83": "Soupirs après l’autel de Dieu.",
+    "84": "Prière pour obtenir la grâce de la sanctification.",
+    "85": "Prière pour obtenir du secours contre les ennemis.",
+    "86": "La nouvelle Jérusalem.",
+    "87": "Prière pour les temps de tribulation et de délaissement.",
+    "88": "Prière pour demander à Dieu l’accomplissement de ses promesses.",
+    "89": "Prière pour obtenir grâce en faveur de l’homme périssable.",
+    "90": "Sous la protection de Dieu nous sommes en sûreté.",
+    "91": "Louange à Dieu au sujet de ses œuvres, particulièrement de sa justice.",
+    "92": "Dieu, roi du monde.",
+    "93": "Prière pour obtenir le châtiment des ennemis du royaume de Dieu.",
+    "94": "Invitation à louer Dieu et à lui obéir.",
+    "95": "Louez Dieu.",
+    "96": "Le royaume de Dieu.",
+    "97": "Louange au Libérateur et au Juge souverain.",
+    "98": "Le Seigneur est saint.",
+    "99": "Rendez gloire à Dieu.",
+    "100": "Résolutions d’un bon roi.",
+    "101": "Plainte d’un infortuné demandant sa délivrance.",
+    "102": "Louange et action de grâces pour les bienfaits de Dieu.",
+    "103": "Louanges à Dieu pour les œuvres de la création.",
+    "104": "Action de grâces pour la conduite de Dieu telle qu’elle paraît dans l’histoire.",
+    "105": "Grâces et bienfaits de Dieu ; ingratitude des hommes.",
+    "106": "Cantique d’action de grâces après la délivrance.",
+    "107": "Louange à Dieu pour la dilatation du royaume du Messie.",
+    "108": "Sort des ennemis du Christ.",
+    "109": "Le prêtre selon l’ordre de Melchisédech.",
+    "110": "Louange à Dieu à cause de ses bienfaits.",
+    "111": "Heureux sont ceux qui craignent Dieu.",
+    "112": "Dieu donne sa grâce aux humbles.",
+    "113": "Cantique d’action de grâces envers Dieu. Gloire à lui seul, et non pas à nous.",
+    "114": "Action de grâces pour la délivrance d’un grand danger.",
+    "115": "Cantique d’action de grâces.",
+    "116": "Louez Dieu.",
+    "117": "Action de grâces pour une grande victoire.",
+    "118": "La parole du Seigneur.",
+    "119": "Prière pour être délivré des mauvaises langues.",
+    "120": "En Dieu se trouvent protection et secours.",
+    "121": "Heureuse la ville de Jérusalem.",
+    "122": "Soupirs après le secours dans une affliction générale.",
+    "123": "Action de grâces après la délivrance.",
+    "124": "Avec l’espérance on n’est pas confondu.",
+    "125": "Prière pour obtenir la délivrance de tous.",
+    "126": "Tout dépend de la bénédiction de Dieu.",
+    "127": "La maison des hommes pieux.",
+    "128": "Nos souffrances se terminent à la confusion de nos ennemis.",
+    "129": "Prière pour obtenir pardon.",
+    "130": "Abandon filial.",
+    "131": "Prière adressée à Dieu pour le conjurer de venir habiter dans son temple.",
+    "132": "Entretenir l’union et la paix.",
+    "133": "Exhortation à louer Dieu durant le jour et durant la nuit.",
+    "134": "Louanges et actions de grâces soient rendues à Dieu.",
+    "135": "Louange à Dieu à cause de sa miséricorde.",
+    "136": "Lamentations des captifs.",
+    "137": "Action de grâces.",
+    "138": "Dieu possède toute science.",
+    "139": "Prière pour obtenir du secours.",
+    "140": "Prière pour obtenir du secours.",
+    "141": "Prière pour obtenir du secours.",
+    "142": "Prière pour demander pardon de ses péchés.",
+    "143": "Prière après avoir remporté la victoire.",
+    "144": "Louanges de Dieu.",
+    "145": "Confiance en Dieu.",
+    "146": "Dieu est loué pour ses bienfaits.",
+    "147": "Jérusalem invitée à louer le Seigneur.",
+    "148": "Toutes les créatures invitées à louer Dieu.",
+    "149": "Action de grâces pour remercier Dieu de ses bienfaits.",
+    "150": "Invitation à louer Dieu."
+   }
+  },
+  "commentary/tours/ps/1": {
+   "5": [
+    [
+     "",
+     "⟦Ajoutez :⟧ de la résurrection glorieuse."
+    ]
+   ]
+  },
+  "commentary/tours/ps/2": {
+   "3": [
+    [
+     "",
+     "Langage impie des premiers persécuteurs du christianisme ; c’est encore aujourd’hui celui des incrédules et des mondains. Ils regardent les préceptes de l’Évangile comme des ⟦chaînes⟧, et le ⟦joug⟧ de Jésus-Christ comme insupportable ; ce joug néanmoins est ⟦doux⟧ et ⟦léger⟧ ; mais il ne paraît tel qu’à ceux qui s’y soumettent de bon cœur."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Dieu s’est moqué de tous ceux qui se sont opposés à l’établissement de son Église, en rendant inutiles les efforts qu’ils ont faits contre elle."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Saint Paul se sert de ce verset pour prouver la divinité de Jésus-Christ et sa résurrection. (Hébr., v, 5.) Voy. Act. des Ap., iii, 26."
+    ]
+   ]
+  },
+  "commentary/tours/ps/3": {
+   "1": [
+    [
+     "",
+     "(II Rois, xv, 14.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est ce que les Juifs disaient de Jésus-Christ attaché à la croix."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Jésus-Christ s’est ⟦endormi⟧ sur la croix du ⟦sommeil⟧ de la mort, et il s’est ⟦levé⟧ glorieux au ⟦jour⟧ de sa résurrection."
+    ]
+   ]
+  },
+  "commentary/tours/ps/4": {
+   "1": [
+    [
+     "",
+     "En général les titres des psaumes sont très-obscurs, et traduits de diverses manières par les différents traducteurs ; très-souvent aussi le texte de la Vulgate ne s’accorde pas avec le texte hébreu. Ici, ces mots ⟦pour la fin⟧, voudraient dire, selon quelques-uns, que le psaume qui suit n’était pas chanté seulement à des temps déterminés, mais chaque jour à la fin des psaumes spéciaux. Selon d’autres, ils signifient que le psaume se rapporte à Jésus-Christ, qui est appelé ⟦la fin, le but⟧, et à son Église. D’après l’hébreu, il faudrait traduire : Au maître de chœur, sur les instruments à cordes, psaume, etc. Du reste, il est bon d’observer que l’Église ne fait nulle part entrer les titres des psaumes dans ses offices."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Lors même que la colère se serait emparée de vous, ne péchez point en vous y obstinant. Que le soleil ne se couche point sur votre colère. (Éphés., iv, 26.)"
+    ],
+    [
+     "",
+     "Effacez par vos larmes, durant la nuit, les péchés que vous avez commis pendant le jour. (S. Jérôme.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/5": {
+   "1": [
+    [
+     "",
+     "Pour l’âme fidèle que Dieu récompensera un jour."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "David avait appris, ainsi que tous les justes, à s’adresser à Dieu dès le matin, par l’exemple de la manne, qui ne pouvait être consumée par le feu, mais qui se fondait au moindre rayon du soleil : ⟦afin,⟧ dit le Sage, ⟦que tout le monde sût qu’il faut prévenir le lever du soleil pour bénir le Seigneur, et qu’on doit l’adorer au point du jour⟧. (Sag., xvi, 28.)"
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Vous habiterez dans les justes comme dans des temples, et ils seront éternellement comblés de gloire et de félicité."
+    ]
+   ]
+  },
+  "commentary/tours/ps/6": {
+   "1": [
+    [
+     "",
+     "Pour être chanté sur un instrument à huit cordes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "David ne demande pas, après avoir péché, que Dieu ne le punisse pas, mais qu’il tempère le châtiment par sa miséricorde."
+    ]
+   ]
+  },
+  "commentary/tours/ps/7": {
+   "1": [
+    [
+     "",
+     "On ne sait point à qui ce nom convient. Quelques-uns prétendent que David a caché Saül sous ce nom ; d’autres que c’est Séméi, parent de Saül, que David appelle Chus, c’est-à-dire noir, méchant, parce qu’il l’avait maudit. (I Rois, xxii, 7. – II Rois, xvi, 5.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ajoutez :⟧ de prendre la défense des innocents opprimés."
+    ]
+   ]
+  },
+  "commentary/tours/ps/8": {
+   "1": [
+    [
+     "",
+     "Le mot hébreu désigne un instrument de musique ; d’autres prétendent que ce psaume était destiné à être chanté au temps des vendanges."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Jésus-Christ s’est appliqué ce verset à lui-même, lorsque les enfants le glorifièrent dans le temple, et couvrirent ainsi ses ennemis de confusion. (S. Matth., xxi, 16.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ceci s’entend du premier homme dans la création ; mais saint Paul l’applique à l’homme nouveau, Jésus-Christ, qui est le réparateur de l’ancien, et auquel tout ceci convient encore plus parfaitement. (Hébr., ii, 7.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/9": {
+   "1": [
+    [
+     "",
+     "D’après l’hébreu, cela marquerait un air ou un chant particulier ; d’autres en font l’application à Jésus-Christ, Fils de Dieu."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Dieu prévient souvent les demandes des humbles, et les exauce avant même qu’ils l’aient prié, ayant plus d’égard à la préparation, c’est-à-dire à la pureté de leur cœur, qu’à leurs prières."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "C’est plutôt une prophétie qu’un souhait."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Psaume 10 selon l’hébreu"
+    ]
+   ]
+  },
+  "commentary/tours/ps/10": {
+   "2": [
+    [
+     "",
+     "Ce psaume est une espèce de dialogue entre David et quelques-uns de ses amis, qui lui conseillaient de fuir la fureur de Saül, et qui lui reprochaient sa trop grande confiance en Dieu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ce sont les paroles de ceux qui conseillaient à David de fuir."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "C’est David qui répond à ses amis, et qui leur rend raison de sa confiance dans le Seigneur."
+    ]
+   ]
+  },
+  "commentary/tours/ps/11": {
+   "9": [
+    [
+     "",
+     "Autour des justes pour les surprendre."
+    ]
+   ]
+  },
+  "commentary/tours/ps/12": {
+   "1": [
+    [
+     "",
+     "Ces sortes de prières, faites sous forme d’interrogation, expriment seulement une instante supplication par laquelle on presse Dieu d’accorder ce qu’on lui demande. (Estius.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/13": {
+   "1": [
+    [
+     "",
+     "Dans son cœur, par suite de sa corruption, et non dans son intelligence."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ce salut d’Israël est celui que Jésus-Christ donne, et cette captivité dont il délivre son peuple est l’esclavage du péché. Tel est le sens fixé par saint Paul. (Rom., iii.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/14": {
+   "1": [
+    [
+     "",
+     "David composa ce psaume lorsqu’il éleva le tabernacle sur la montagne de Sion, et qu’il y plaça l’arche qu’il avait amenée de la maison d’Abinadab. (II Rois, vi, 17 et 18.)"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Quoiqu’il soit exposé dans cette vie à beaucoup de peines et à de continuels changements, il arrivera à la possession d’un bien qu’il ne pourra jamais perdre. (Estius.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/15": {
+   "1": [
+    [
+     "",
+     "Jésus-Christ parle dans ce psaume comme homme et comme fils de David, et non comme Dieu ; mais en même temps il y parle au nom du corps dont il est le chef."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Les saints,⟧ c’est-à-dire les fidèles, qui par la sainteté de leur vie font admirablement ressortir les desseins de Jésus-Christ et la sagesse de ses préceptes."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Parce que je ne formerai plus qu’une assemblée générale de tous les peuples de la terre, qui, renonçant aux sacrifices sanglants, se réuniront tous ensemble pour ne plus offrir que le seul sacrifice de l’Agneau sans tache. Ainsi l’explique saint Paul. (Hébr., ix, 11 et 12.)"
+    ],
+    [
+     "",
+     "⟦Ajoutez :⟧ dans la voie des commandements divins et dans celle de la perfection évangélique."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Allusion à la manière dont on mesurait les terres en les partageant."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Ajoutez :⟧ de la résurrection glorieuse."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Saint Pierre et saint Paul ont appliqué ces paroles à Jésus-Christ. (Act. des Ap., ii, 24, et xiii, 35.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/16": {
+   "2": [
+    [
+     "",
+     "C’est-à-dire, sorte de votre bouche."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Par le feu des afflictions."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les voies d’une vertu austère, de l’abnégation et du sacrifice."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Pour ne point voir mon malheur, de peur d’en être émus de compassion."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "La gloire du ciel, réservée aux vrais enfants de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/ps/17": {
+   "8": [
+    [
+     "",
+     "Description vive et poétique de la puissance de Dieu dans le ciel et sur la terre, ayant rapport à divers événements des premiers siècles du monde."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Selon la justice dont j’ai usé envers les autres."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Vous traiterez chacun selon sa manière d’agir à votre égard."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Les difficultés qui se rencontrent sur la voie du salut."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Les gentils se sont soumis à la loi de l’Évangile, tandis que les Juifs s’y sont montrés rebelles."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "Saint Paul applique ce verset à Jésus-Christ. (Rom., xv, 9.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/18": {
+   "5": [
+    [
+     "",
+     "Saint Paul applique ces paroles à la prédication de l’Évangile par les Apôtres."
+    ]
+   ]
+  },
+  "commentary/tours/ps/19": {
+   "2": [
+    [
+     "",
+     "Ce psaume est une prière que le peuple adresse à Dieu en faveur du roi, probablement avant son départ contre les Ammonites. Le chrétien peut faire la même prière pour ses supérieurs spirituels ou temporels, et pour tous leurs besoins en général."
+    ]
+   ]
+  },
+  "commentary/tours/ps/20": {
+   "2": [
+    [
+     "",
+     "Tous les interprètes entendent ce psaume de Jésus-Christ. Comme chaque chrétien règne avec Jésus-Christ, il peut aussi s’en faire l’application et se réjouir de la puissance que Dieu lui a donnée sur ses ennemis."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ce verset ne convient qu’à Celui dont les Juifs eux-mêmes disaient : Nous avons appris de la loi que le Christ doit demeurer éternellement. (S. Jean, xii, 34.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "En le faisant asseoir à votre droite le jour de son ascension."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "David adresse ici et dans le reste du psaume la parole à Jésus-Christ."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le supplice des réprouvés, qui sont les ennemis du Sauveur, ne peut être marqué plus clairement."
+    ]
+   ]
+  },
+  "commentary/tours/ps/21": {
+   "1": [
+    [
+     "",
+     "Ces mots peuvent marquer la première heure de la prière du matin ; d’autres, dans un sens moral, les appliquent à la résurrection de Jésus-Christ, qui se fit au lever de l’aurore."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ce sont les propres paroles de Jésus-Christ sur la croix. (S. Matth., xxvii, 46.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le prophète ne pouvait marquer plus clairement les insultes faites à Jésus-Christ sur la croix. (Comparez le texte de l’évangile de S. Matth., ch. xxvii, v. 39.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le prophète désigne les bourreaux de Jésus-Christ, et tous ceux qui ont pris part à sa mort."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Saint Matthieu et saint Jean nous font remarquer l’accomplissement de cette prophétie, lorsque les soldats partagèrent entre eux les vêtements de Jésus-Christ et jetèrent sa robe au sort. (S. Matth., xxvii, 35. – S. Jean, xix, 24.)"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Saint Paul applique à Jésus-Christ cette parole (Hébr., ii, 12) ; et Jésus-Christ même, après sa résurrection, parlant de ses disciples, les appelle ses frères. (S. Matth., xxvii, 10.)"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Les Pères appliquent ces paroles au sacrifice du corps et du sang de Jésus-Christ dans l’adorable Eucharistie. (Eusèbe, S. Jérôme, S. Augustin.)"
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Les générations futures seront appelées chrétiennes, du nom du Christ."
+    ]
+   ]
+  },
+  "commentary/tours/ps/22": {
+   "2": [
+    [
+     "",
+     "David compare le Seigneur à un pasteur qui veille sur tous les besoins de son troupeau. C’est bien l’image de la bonté de Jésus-Christ, le souverain Pasteur de nos âmes."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Allusion à la houlette avec laquelle le pasteur ramène les brebis qui s’écarte, et la défend contre les loups."
+    ]
+   ]
+  },
+  "commentary/tours/ps/23": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire pour être chanté le premier jour de la semaine, qui répond à notre dimanche."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Qui ne soupire point après les choses vaines, mais après les vrais biens. (S. Aug.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les Pères de l’Église ont tous vu ici une prophétie de l’ascension de Jésus-Christ."
+    ]
+   ]
+  },
+  "commentary/tours/ps/24": {
+   "1": [
+    [
+     "",
+     "On croit que David composa ce psaume à l’occasion de la révolte et de la persécution de son fils Absalon. C’est le premier d’entre ceux que l’on nomme alphabétiques ou acrostiches, parce que dans la langue originale chaque verset commence par une lettre de l’alphabet. On n’en sait point la véritable raison ; mais ces psaumes sont les plus beaux."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Surtout dans cette confusion éternelle qui sera dans l’autre vie un des plus cruels supplices du pécheur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Durant tout le cours de ma vie j’ai espéré dans l’accomplissement de vos promesses."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Prier pour l’Église, être touché des maux qui l’affligent : excellent moyen pour obtenir la délivrance de ses propres afflictions."
+    ]
+   ]
+  },
+  "commentary/tours/ps/25": {
+   "6": [
+    [
+     "",
+     "Allusion à l’usage où étaient les Juifs de se purifier et de se laver avant d’entrer dans le tabernacle, pour marquer la pureté intérieure que Dieu exige de ses serviteurs."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est-à-dire avec sincérité devant Dieu. David pouvait tenir ce langage, sans pour cela se dire exempt de tout péché."
+    ]
+   ]
+  },
+  "commentary/tours/ps/26": {},
+  "commentary/tours/ps/27": {
+   "2": [
+    [
+     "",
+     "Les Hébreux, en priant, se tournaient vers le temple."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ce n’est point ici l’imprécation d’un homme ému de colère, mais la déclaration de l’avenir à ceux qui étaient moins les ennemis de David que ceux de Dieu même."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ceci peut s’appliquer à Jésus-Christ, renouvelé dans sa chair par la gloire de sa résurrection."
+    ]
+   ]
+  },
+  "commentary/tours/ps/28": {
+   "3": [
+    [
+     "",
+     "C’est-à-dire le tonnerre. Mais, dans un sens plus élevé, selon les SS. Pères, le tonnerre du Seigneur représente la puissante parole de sa grâce."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ces cèdres figurent les grands, les puissants de la terre, qui se confient en leurs propres forces et s’élèvent contre la parole de Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/ps/29": {},
+  "commentary/tours/ps/30": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire contre le découragement. Les SS. Pères trouvent dans ce psaume les sentiments de Jésus-Christ durant sa passion."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "En voyant l’acharnement de mes ennemis."
+    ]
+   ]
+  },
+  "commentary/tours/ps/31": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire, leçon que David se donne à lui-même et aux autres. Ce psaume fut composé après que le prophète Nathan eut fait connaître à David que Dieu lui avait pardonné son crime."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Effet consolant d’une humble et sincère confession. Dieu pardonne les péchés et rend le calme au pécheur qui s’en accuse avec un véritable regret."
+    ]
+   ]
+  },
+  "commentary/tours/ps/32": {
+   "4": [
+    [
+     "",
+     "Il tient tout ce qu’il promet. (S. Jérôme.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les Pères ont vu ici la Trinité. Le ⟦Seigneur⟧ marque le Père ; la ⟦parole du Seigneur⟧ ou le Verbe, le Fils ; et le ⟦souffle de sa bouche,⟧ le Saint-Esprit."
+    ]
+   ]
+  },
+  "commentary/tours/ps/33": {
+   "1": [
+    [
+     "",
+     "Ce fait est rapporté au liv. I des Rois, ch. xxi, v. 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ils ne manquent point des biens spirituels de la grâce, et, dans l’ordre temporel, ce qui leur est nécessaire leur est aussi donné, selon la promesse de Jésus-Christ. (S. Matth., vi, 33.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/34": {
+   "11": [
+    [
+     "",
+     "La prière contenue dans ce psaume convient à Jésus-Christ durant sa passion. Au sujet des faux témoins qui se sont élevés contre lui et de leurs accusations qui n’étaient pas d’accord entre elles, lisez S. Matth., ch. xxvi, v. 60, et S. Marc, ch. xiv, v. 56."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Allusion à la coutume des anciens, qui, quand ils étaient dans le deuil, priaient baissés et la tête courbée sur la poitrine."
+    ]
+   ]
+  },
+  "commentary/tours/ps/35": {},
+  "commentary/tours/ps/36": {
+   "5": [
+    [
+     "",
+     "Recommandez-lui vos affaires, vos inquiétudes, vos peines."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le ciel, cette terre des vivants, où les saints sont nourris de la vérité, qui est Dieu même. C’est ainsi que le mot ⟦terre⟧ doit s’entendre dans tout ce psaume."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Ce n’est pas que nul juste n’ait jamais été réduit à chercher son pain dans tout le temps de l’ancienne loi ; mais David parle de ce qu’on voyait ordinairement ; et, en effet, il arrive rarement qu’un vrai juste, qui vit de la foi, manque tout à fait du nécessaire."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Parce que, ou Dieu ne permettra pas qu’il soit condamné, ou au moins il l’absoudra au jugement dernier, et couronnera sa patience, quand il serait condamné maintenant par le jugement des hommes. (S. Augustin.)"
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "L’accomplissement de la parole de Dieu dans la perte des méchants, c’est-à-dire que vous verrez le néant de leur prospérité par leur chute."
+    ]
+   ]
+  },
+  "commentary/tours/ps/37": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire un des psaumes qui composent les prières du sabbat."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "C’est-à-dire à cause de ⟦mes péchés⟧. Il n’y a pas de plus grande folie que celle du péché."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Des illusions de la passion, qui promet le bonheur, et n’engendre que des maux."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ma vue s’est presque obscurcie à force de verser des larmes."
+    ]
+   ]
+  },
+  "commentary/tours/ps/38": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire que ce psaume avait été composé par David pour être chanté par Idithun lui-même, qui était l’un des douze chefs des chantres."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ce silence augmentait ma douleur ; car c’est un double mal de ne pouvoir se plaindre."
+    ]
+   ]
+  },
+  "commentary/tours/ps/39": {
+   "2": [
+    [
+     "",
+     "Ce psaume, qui regarde David persécuté par Absalon, se rapporte d’une manière prophétique à Jésus-Christ venant en ce monde, ainsi que l’explique saint Paul. (Hébr., x, 5.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Il est parlé de Jésus-Christ dans tous les livres de l’Ancien Testament, et surtout dans la Genèse, où Dieu prédit clairement qu’un jour il brisera la tête du serpent."
+    ],
+    [
+     "",
+     "Ce passage, d’après saint Paul, doit s’entendre de l’incarnation du Fils de Dieu. (Hébr., x, 5.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Jésus-Christ a considéré nos péchés comme ses propres péchés."
+    ]
+   ]
+  },
+  "commentary/tours/ps/40": {
+   "2": [
+    [
+     "",
+     "David, sous l’idée de la persécution de son fils Absalon, de la révolte de ses sujets et de l’abandon de ses amis, dépeint et décrit par un esprit prophétique la trahison de Judas, la révolte des Juifs contre l’Évangile, la fuite et le trouble des Apôtres."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Qui était de m’ôter la vie, quoique je fusse innocent."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Jésus-Christ a fait à la trahison de Judas l’application de ces paroles. (S. Jean, xiii, 18.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/41": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire psaume didactique pour être exécuté sous la direction des lévites descendants de Coré."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "En pensant aux prodiges que vous avez faits autrefois dans ces lieux pour le salut d’Israël."
+    ],
+    [
+     "",
+     "Qui me sert de retraite."
+    ]
+   ]
+  },
+  "commentary/tours/ps/42": {},
+  "commentary/tours/ps/43": {
+   "7": [
+    [
+     "",
+     "Nous devons mettre notre confiance non dans nos armes, c’est-à-dire dans nos forces ou dans notre justice, mais uniquement dans la miséricorde de Dieu."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Saint Paul applique ceci aux fidèles et aux nouveaux chrétiens de son temps, qui souffraient la persécution pour le nom de Jésus-Christ. (Rom., viii, 36.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/44": {
+   "1": [
+    [
+     "",
+     "Pour le Bien-Aimé, le Fils unique du Père éternel. (S. Jérôme.) Celui auquel le Psalmiste s’adresse dans ce psaume est un roi dont il célèbre la gloire et la majesté ; il passe ensuite à la reine, traçant le tableau de la magnificence avec laquelle elle est amenée au roi, et il termine par les descendants du monarque, qui domineront sur toute la terre. Tout cela se rapporte à Jésus-Christ et à son Église. C’est l’interprétation qu’en fait saint Paul. (Voy. Hébr., i, 8.)"
+    ],
+    [
+     "",
+     "C’est-à-dire pour ceux qui deviendront des hommes meilleurs, et qui un jour seront glorieusement transformés."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Au Roi des rois, à Jésus-Christ même."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Sous ces traits le Psalmiste figurait la majesté que la nature divine du Verbe a communiquée à la nature humaine dans la personne de Jésus-Christ."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦L’épée⟧ de Jésus-Christ, c’est sa parole, plus ⟦perçante qu’une épée à deux tranchants⟧ (Hébr., iv, 12), et qui ⟦sort de sa bouche pour frapper les nations⟧. (Apoc., xix, 15.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les flèches de la grâce. C’est une de ces flèches qui perça saint Paul lequel d’ennemi furieux devint l’ami du Roi. (S. Jean Chrysostome.)"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "L’Église de Jésus-Christ, ornée de la charité et des différentes vertus."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La gloire de l’Église est ⟦intérieure⟧, parce qu’elle consiste dans son union avec Jésus-Christ. Les ⟦vierges⟧ qui suivent l’Église, ce sont toutes les âmes saintes animées de son esprit."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Les SS. Pères, dans un sens prophétique, appliquent ceci aux Apôtres et aux prédicateurs de l’Évangile."
+    ]
+   ]
+  },
+  "commentary/tours/ps/45": {
+   "1": [
+    [
+     "",
+     "Sous les mystères que ce psaume contient, les SS. Pères entendent la protection dont Dieu favorise son Église contre l’injure des temps et les persécutions de ses ennemis."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ce ⟦fleuve⟧ est le Saint-Esprit, qui répand ses grâces sur l’Église par les ⟦différents canaux⟧ des sacrements."
+    ]
+   ]
+  },
+  "commentary/tours/ps/46": {
+   "2": [
+    [
+     "",
+     "C’est un hymne de réjouissance au sujet du Libérateur remontant au ciel et régnant à la droite de son Père."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Jésus-Christ a soumis les peuples à son Église par la prédication de ses apôtres."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Expressions figurées pour marquer le triomphe de Jésus-Christ dans son ascension."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "En embrassant la vraie religion, ils se sont élevés à une éminente dignité."
+    ]
+   ]
+  },
+  "commentary/tours/ps/47": {
+   "3": [
+    [
+     "",
+     "La ville haute de Jérusalem était située au nord du mont Sion."
+    ]
+   ]
+  },
+  "commentary/tours/ps/48": {
+   "8": [
+    [
+     "",
+     "Le prophète fait connaître par là que c’est une folie de se confier dans les richesses, parce qu’elles ne peuvent servir à nous délivrer de la mort, ni des peines qui accompagnent la vie."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Le Psalmiste reprend l’étrange aveuglement des impies, qui, tout en voyant chaque jour les justes mourir devant eux, ne croient pas que la mort les regarde, et n’en deviennent pas meilleurs."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Eux qui prétendaient se rendre immortels en donnant leurs noms à leurs terres."
+    ]
+   ]
+  },
+  "commentary/tours/ps/49": {
+   "1": [
+    [
+     "",
+     "Composé par Asaph, ou, selon d’autres, composé par David et adressé à Asaph, un des maîtres de musique, pour être exécuté sous sa direction."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le second avènement de Jésus-Christ sera manifesté à toute la terre par l’embrasement du monde et le renversement général de la nature."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Dieu fait connaître que ce n’est pas seulement le culte extérieur qu’il demande de nous, mais que ce qui lui plaît est l’immolation tout intérieure d’un esprit humilié, d’un cœur brisé et d’une vie sainte propre à faire glorifier notre Père qui est dans le ciel : c’est en cela que consiste la perfection de ce sacrifice de louange qu’il exige de son peuple. (S. Jean Chrysostome.)"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "C’est-à-dire les règles saintes de sa loi, qui tendaient à purifier l’âme, à déraciner le vice et à établir la vertu. (S. Jean Chrysostome.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/50": {
+   "6": [
+    [
+     "",
+     "L’effet de mes péchés a été de faire reconnaître comme vraies les promesses et les menaces que vous faites touchant le pardon et le châtiment du péché, et de confondre ainsi ceux qui osent vous taxer d’injustice."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le péché originel, source de tous les autres."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "David fait allusion à la manière dont on purifiait le peuple, selon la loi de Moïse. (Nombr., xix, 18.)"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le sang d’Urie et de tous ceux qui ont été tués à son occasion. (II Rois, xi.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/51": {
+   "2": [
+    [
+     "",
+     "(I Rois, xxii, 9.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/52": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire instruction de David pour être chantée avec accompagnement de l’instrument appelé mahéleth."
+    ]
+   ]
+  },
+  "commentary/tours/ps/53": {
+   "2": [
+    [
+     "",
+     "(I Rois, xxiii, 19, et xxvi, 1.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/54": {
+   "1": [
+    [
+     "",
+     "David se plaint dans ce psaume de la révolte d’Absalon son fils, et spécialement du rebelle Achitophel. (II Rois, xv, 31.)"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "En m’imputant faussement des fautes."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "David parle ici d’Absalon et d’Achitophel. Les SS. Pères, qui appliquent ce psaume à Jésus-Christ, entendent par cet ami Judas et ceux qui trahissent l’Église."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "David marque l’usage qui se pratiquait alors, et qui s’est encore pratiqué depuis, de prier principalement à ces trois temps : il commence par le soir, parce que les prières solennelles des fêtes des Juifs commençaient la veille au soir."
+    ]
+   ]
+  },
+  "commentary/tours/ps/55": {
+   "1": [
+    [
+     "",
+     "(I Rois, xxi, 14.)"
+    ],
+    [
+     "",
+     "C’est-à-dire en faveur de ceux qui s’étaient éloignés du tabernacle ou du sanctuaire en suivant David dans sa fuite."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "C’est-à-dire la clarté du jour, où il est moins sûr de se produire quand on a des ennemis."
+    ]
+   ]
+  },
+  "commentary/tours/ps/56": {
+   "1": [
+    [
+     "",
+     "David demandait à Dieu de le secourir. Il composa ce psaume lorsqu’il se vit obligé de se retirer dans la caverne d’Odolla ou d’Engaddi, pour éviter la fureur de Saül qui le poursuivait. (I Rois, xxii, 1 ; xxiv, 4.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/57": {
+   "1": [
+    [
+     "",
+     "David composa ce psaume à l’occasion de la persécution que lui faisait subir Saül. Celui-ci, sachant bien qu’il n’avait aucun sujet raisonnable de le persécuter, agissait en cela contre sa propre conscience. (Voy. I Rois, xxiv, 18 et suiv.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Cette joie du juste n’a pas pour principe sa propre satisfaction, mais le zèle de la justice et de la gloire de Dieu."
+    ],
+    [
+     "",
+     "C’est-à-dire, en voyant le châtiment de l’impie, le juste croît lui-même en piété, et s’efforce de rendre ses œuvres plus parfaites et plus pures. (S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/58": {
+   "2": [
+    [
+     "",
+     "Comme David est la figure de Jésus-Christ, et qu’on ne peut douter que ce saint roi ne l’ait eu en vue dans ses cantiques, saint Hilaire, saint Augustin et d’autres Pères prétendent que plusieurs endroits de ce psaume conviennent essentiellement à Jésus-Christ, et que le saint prophète prédit au Sauveur ses souffrances, la vocation des gentils et la dispersion des Juifs."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les SS. Pères entendent par là les Juifs, qui ont renié Jésus-Christ, et qui ne se convertiront qu’à la fin des temps, après avoir recherché avec inquiétude dans le monde les biens temporels, et avoir souffert la faim du véritable pain de vie."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’est la prière de Jésus-Christ pour la conservation des Juifs, afin que, dans leur dispersion, ils soient pour les chrétiens un exemple et un avertissement."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les Juifs, depuis le déicide qu’ils ont commis, mènent une vie errante, sans patrie et sans demeure fixe, courant avec avidité après l’or et l’argent pour trouver quelque repos, mais sans pouvoir se rassasier."
+    ]
+   ]
+  },
+  "commentary/tours/ps/59": {
+   "8": [
+    [
+     "",
+     "David fait le détail des principales parties de son royaume."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ma tribu royale."
+    ],
+    [
+     "",
+     "De mon royaume."
+    ]
+   ]
+  },
+  "commentary/tours/ps/60": {
+   "2": [
+    [
+     "",
+     "Ce psaume semble avoir été composé par le roi-prophète lorsque, après avoir remporté la victoire sur son fils Absalon, il rentra dans Jérusalem et remonta sur son trône."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Cette expression signifie que Dieu l’avait mis hors de l’atteinte de ses ennemis, dans un lieu très-ferme et très-sûr."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "En faisant naître de lui une longue postérité, et spécialement ce glorieux Rejeton dont le règne n’aura point de fin."
+    ]
+   ]
+  },
+  "commentary/tours/ps/61": {
+   "5": [
+    [
+     "",
+     "De ma dignité royale."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est le même conseil que celui de l’Apôtre : « Ordonnez aux riches de ce monde de ne point mettre leur confiance dans les richesses incertaines et périssables, mais dans le Dieu vivant. » (I Tim., vi, 17.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/62": {
+   "6": [
+    [
+     "",
+     "David, faisant allusion aux vivres que Dieu lui avait envoyés par Sobi, fils de Naas (II Rois, xvii, 27), élève ses désirs vers une nourriture plus spirituelle, qui est de jouir de la présence de Dieu dans son tabernacle, de sa grâce et de ses consolations divines."
+    ]
+   ]
+  },
+  "commentary/tours/ps/63": {
+   "8": [
+    [
+     "",
+     "Dieu sera glorifié par cette impuissance du méchant."
+    ]
+   ]
+  },
+  "commentary/tours/ps/64": {
+   "1": [
+    [
+     "",
+     "Composé par David, mais remis par l’un de ces prophètes aux Juifs, afin qu’ils pussent le chanter comme un hymne de reconnaissance après la captivité."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Dans votre temple, où tous les hommes doivent venir vous adorer."
+    ]
+   ]
+  },
+  "commentary/tours/ps/65": {
+   "1": [
+    [
+     "",
+     "Ce psaume est un cantique d’action de grâces pour les bienfaits dont nous sommes redevables à Jésus-Christ, et auxquels il a mis le sceau par sa résurrection."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Qu’on se rappelle ici ce que l’Église et ses saints ont eu à souffrir. Il faut que toute âme chrétienne passe par l’épreuve pour devenir semblable à Jésus-Christ."
+    ]
+   ]
+  },
+  "commentary/tours/ps/66": {
+   "1": [
+    [
+     "",
+     "Psaume-cantique-hymne composé pour être exécuté sur des instruments avec accompagnement de la voix."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Non pas seulement les productions qui servent à la nourriture de l’homme, mais encore ce ⟦Fruit béni⟧ de la Vierge que les peuples attendent. (S. Jérôme.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/67": {
+   "2": [
+    [
+     "",
+     "Ce psaume est un chant de triomphe après quelque grande victoire. Il fut probablement chanté à l’occasion de la translation solennelle de l’arche sur le mont Sion. (I Rois, vi, 12.) S. Paul (Éphés., iv, 8) déclare que le sens principal de ce psaume regarde Jésus-Christ dans le triomphe de son ascension ; et les SS. Pères, en suivant ce sens, l’expliquent de l’incarnation de Jésus-Christ, de la destruction de l’empire du démon et de la conversion des gentils."
+    ],
+    [
+     "",
+     "C’étaient les paroles que Moïse prononçait toutes les fois qu’on élevait l’arche pour se mettre en marche ; elles servaient à encourager les Israélites au combat, en leur rappelant la protection du Dieu qui marchait à leur tête."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Jésus-Christ monta vers l’occident lorsqu’il ressuscita du tombeau."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Jésus-Christ, le Bien-Aimé du Père, fait prosterner les rois à ses pieds."
+    ],
+    [
+     "",
+     "L’Église, l’épouse de Jésus-Christ, est la dispensatrice des grâces que Jésus-Christ nous a méritées, et qu’il a comme enlevées à Satan et au monde."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Vous, chrétiens, quand vous aurez été mis en possession de votre héritage du ciel, vous serez comme de blanches colombes, riches en toutes sortes de grâces."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les Apôtres, ses ministres, qui communiqueront aux hommes la blancheur et la pureté de la grâce."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "L’Église chrétienne, dont la montagne de Sion était la figure."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Saint Paul explique tout ceci du triomphe de Jésus-Christ dans son ascension. (Éphés., iv, 8.)"
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Le Psalmiste décrit l’entrée de l’arche sur les terres des gentils, accompagnée des acclamations du peuple d’Israël."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Les princes des chantres ou les maîtres du chant, qui marchaient à la tête."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "L’ascension de Jésus-Christ au ciel, menant à sa suite son Église, sera pleine de majesté. Il rassemblera des douze tribus d’Israël ceux qui lui appartiendront. (Apoc., vii, 4.)"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Les crocodiles, mis ici comme figure pour les Égyptiens. Sous un sens figuré, le Psalmiste dépeint les ennemis du peuple de Dieu."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Ces deux pays furent, en effet, les premiers du monde païen à embrasser la foi chrétienne."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Jésus-Christ remonta au ciel sur le mont des Oliviers, situé à l’orient de Jérusalem."
+    ]
+   ]
+  },
+  "commentary/tours/ps/68": {
+   "2": [
+    [
+     "",
+     "Ce psaume est une prophétie frappante de plusieurs circonstances particulières de la passion de Jésus-Christ et de sa vie mortelle. Ainsi l’ont cru les Apôtres, les Évangélistes et les Pères de l’Église."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Saint Jean applique ces paroles au zèle que Jésus-Christ fit paraître contre les profanateurs du temple."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Saint Jean, parlant du vinaigre que les Juifs présentèrent à Jésus-Christ dans sa soif, dit que c’était pour accomplir en lui ce qui avait été prédit par l’Écriture. (S. Jean, xix, 28.)"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ces paroles et les suivantes n’étaient pas l’expression d’un vœu ou d’un désir de vengeance, mais une prédiction des châtiments qui devaient frapper la nation juive. Saint Paul se sert de ce passage pour prouver aux Juifs que David, longtemps auparavant, avait prédit leur aveuglement et leur réprobation."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Les Juifs lisent les Écritures ; mais ils n’en ont point l’intelligence."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Ce que les Pères expliquent de la ruine de la ville et du temple de Jérusalem. (S. Hilaire, S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/69": {},
+  "commentary/tours/ps/70": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire, qui fut chanté par les enfants de Jonadab et les premiers captifs. Les enfants de Jonadab sont les Réchabites, qui, selon toute apparence, furent, dès la première captivité, conduits à Babylone, avec Daniel ou avec Joachim."
+    ]
+   ]
+  },
+  "commentary/tours/ps/71": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire dédié à Salomon et chanté le jour où David le choisit pour son successeur. Il contient l’éloge du Roi par excellence, du Prince éternel de la paix, de l’Ami des pauvres, du Seigneur de toute la terre, en qui toutes les nations sont bénies. Toutes ces qualités ne conviennent qu’au Messie : c’est le sentiment unanime des anciens Juifs et des Pères de l’Église."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Il est dit que ce psaume est la fin des cantiques de David, parce qu’il y décrit ce qui devait arriver à la fin, à l’époque de Jésus-Christ. (S. Jérôme.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/72": {
+   "1": [
+    [
+     "",
+     "On ne sait point au juste si cet Asaph est l’auteur de ce psaume, ou simplement le maître de chant chargé de le faire chanter."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "C’est-à-dire sévèrement et sans délai."
+    ]
+   ]
+  },
+  "commentary/tours/ps/73": {},
+  "commentary/tours/ps/74": {
+   "1": [
+    [
+     "",
+     "Épigraphe du psaume, ou bien, selon d’autres, commencement d’un autre chant sur la mélodie duquel ce psaume doit être chanté."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Dieu réformera les jugements des hommes, et en fera voir la justice ou l’injustice."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ce qui marque la mesure des châtiments que la vengeance divine réserve aux pécheurs."
+    ]
+   ]
+  },
+  "commentary/tours/ps/75": {
+   "1": [
+    [
+     "",
+     "La défaite des Assyriens sous Sennachérib."
+    ]
+   ]
+  },
+  "commentary/tours/ps/76": {
+   "1": [
+    [
+     "",
+     "Pour être chanté par Idithun."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Tout le reste du psaume n’est qu’une description figurée du passage de la mer Rouge."
+    ]
+   ]
+  },
+  "commentary/tours/ps/77": {
+   "2": [
+    [
+     "",
+     "Jésus-Christ s’est appliqué ce texte à lui-même au milieu des paraboles qu’il adressait au peuple. (S. Matth., xiii, 35.)"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Les Juifs alléguèrent ce verset pour prouver à Jésus-Christ qu’ils avaient été nourris du pain des anges ; Jésus-Christ leur répondit que cette manne n’était qu’une figure grossière du véritable pain du ciel, qu’il venait donner à manger aux hommes, l’Eucharistie. (Voy. S. Jean, vi, 31.)"
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Ce qui arriva sous le grand prêtre Héli, lorsque les Philistins tuèrent trente mille Israélites, et emmenèrent l’arche. (I Rois, iv.)"
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "Ophni et Phinéès."
+    ]
+   ],
+   "67": [
+    [
+     "",
+     "Silo, où était le tabernacle, se trouvait dans la tribu d’Éphraïm, fils de Joseph ; Dieu ne voulut plus que son tabernacle demeurât dans le partage de Joseph."
+    ]
+   ]
+  },
+  "commentary/tours/ps/78": {
+   "1": [
+    [
+     "",
+     "Ce psaume paraît avoir été composé à l’occasion de la destruction de Jérusalem et du temple. Le chrétien peut s’en servir comme de prière dans les temps fâcheux pour l’Église."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ce terme marque quelque grande indignation, et doit être regardé plutôt comme une prophétie que comme un souhait. (S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/79": {
+   "2": [
+    [
+     "",
+     "Allusion aux chérubins qui couvraient l’arche d’alliance. (Exode, xxv, 19-22.)"
+    ],
+    [
+     "",
+     "Joseph, le bien-aimé de Jacob, est mis ici pour tous les Israélites."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il désigne par ces trois noms toutes les tribus d’Israël."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Dénomination donnée au peuple d’Israël comme étant un type de Jésus-Christ, qui se nomme lui-même le cep."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les plus hauts cèdres."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Depuis la mer Méditerranée jusqu’à l’Euphrate. C’étaient là les limites de la Terre-Sainte, selon que Moïse l’avait prédit. (Deutéron., xi, 24.)"
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Le prophète avait en vue le Seigneur du monde, qui s’est appelé souvent le Fils de l’homme dans l’Évangile, et que Dieu a choisi pour être à jamais le Roi de son peuple."
+    ]
+   ]
+  },
+  "commentary/tours/ps/80": {
+   "4": [
+    [
+     "",
+     "La fête des Tabernacles."
+    ]
+   ]
+  },
+  "commentary/tours/ps/81": {
+   "1": [
+    [
+     "",
+     "Les juges sont ainsi appelés parce qu’en rendant la justice ils tiennent la place de Dieu sur la terre."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La justice envers les peuples est le fondement du repos et du bonheur dans les États."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "En ce que vous tenez la place de Dieu, et que vous agissez en son nom. Jésus-Christ applique ce passage à tous les hommes, comme étant créés par Dieu. (S. Jean, x, 34.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/82": {
+   "14": [
+    [
+     "",
+     "C’est-à-dire, qu’ils soient sans consistance et sans fixité."
+    ]
+   ]
+  },
+  "commentary/tours/ps/83": {
+   "8": [
+    [
+     "",
+     "En nous donnant sa loi, Dieu bénit ceux qui l’accomplissent."
+    ],
+    [
+     "",
+     "Dans le ciel, dont Sion est ici la figure."
+    ]
+   ]
+  },
+  "commentary/tours/ps/84": {
+   "11": [
+    [
+     "",
+     "Ce qui est arrivé lorsque Jésus-Christ est venu réconcilier le monde avec son Père, satisfaire à sa justice et donner la véritable paix aux hommes."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Tout ceci ne peut s’appliquer qu’à l’incarnation de Jésus-Christ."
+    ]
+   ]
+  },
+  "commentary/tours/ps/85": {
+   "2": [
+    [
+     "",
+     "Tout ceci ne peut s’appliquer qu’a l’incarnation de Jésus-Christ."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "C’est une prophétie claire de la vocation des gentils."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "On croit que ce psaume est ainsi intitulé parce qu’on le récitait sans chant et sans aucun accompagnement d’instruments ni de symphonie."
+    ]
+   ]
+  },
+  "commentary/tours/ps/86": {
+   "1": [
+    [
+     "",
+     "Les fondements de Jérusalem, figure de l’Église."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Même les peuples les plus éloignés et les plus hostiles seront reçus dans la nouvelle Sion, dans l’Église."
+    ]
+   ]
+  },
+  "commentary/tours/ps/87": {},
+  "commentary/tours/ps/88": {
+   "5": [
+    [
+     "",
+     "Ceci ne peut s’entendre que de Jésus-Christ, dont le trône, tout spirituel, a été affermi pour l’éternité."
+    ]
+   ]
+  },
+  "commentary/tours/ps/89": {
+   "1": [
+    [
+     "",
+     "Suivant saint Jérôme, Moïse aurait composé ce psaume lorsque le peuple se révolta dans le désert en refusant d’entrer dans la terre de Chanaan, et que Dieu, en punition de cette révolte, déclara que tous ceux qui avaient atteint leur vingtième année mourraient dans le désert, et ne verraient pas la terre promise, Josué et Caleb exceptés."
+    ]
+   ]
+  },
+  "commentary/tours/ps/90": {
+   "4": [
+    [
+     "",
+     "Le Psalmiste se parle à lui-même."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Pour exprimer combien les anges que le Seigneur a mis à notre garde témoignent de zèle pour éloigner de nous les maux corporels ou spirituels dont nous sommes menacés à tout moment."
+    ]
+   ]
+  },
+  "commentary/tours/ps/91": {
+   "13": [
+    [
+     "",
+     "Le Psalmiste oppose la gloire du juste, qui doit durer éternellement, à l’éclat passager et périssable du pécheur, dont il a parlé au verset 8."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Dans l’Église."
+    ],
+    [
+     "",
+     "Dans le ciel."
+    ]
+   ]
+  },
+  "commentary/tours/ps/92": {
+   "1": [
+    [
+     "",
+     "Pour être chanté le vendredi, jour auquel la création fut complétée par l’homme. L’humanité ayant été régénérée un vendredi par la mort de Jésus-Christ, le chrétien peut se servir de ce psaume comme de cantique d’action de grâces pour la puissance glorieuse de Jésus-Christ."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Vos adorateurs doivent travailler à devenir saints."
+    ]
+   ]
+  },
+  "commentary/tours/ps/93": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire que Dieu, selon sa volonté, dans le temps et en la manière qu’il lui a plu, s’est toujours vengé des impies, quelque élevés qu’ils fussent par leur dignité ou leur puissance."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ce n’est pas par le désir du mal d’autrui que le Psalmiste fait cette prière ; il demande seulement que la justice de Dieu se manifeste pour inspirer de la crainte aux méchants et consoler les bons, et pour que les châtiments servent à la conversion des impies."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Ajoutez :⟧ Et pouvez-vous manquer de rendre justice à ceux qui les auront fidèlement observés ?"
+    ]
+   ]
+  },
+  "commentary/tours/ps/94": {
+   "8": [
+    [
+     "",
+     "Selon l’interprétation de saint Paul, cet aujourd’hui signifie tout le temps de cette vie ; il peut marquer aussi un jour particulier, les jours de grâce et de salut où Dieu nous presse de nous convertir."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ce lieu de repos était la terre promise à l’égard des Israélites ; pour nous, c’est le repos de l’éternité, la félicité du ciel."
+    ]
+   ]
+  },
+  "commentary/tours/ps/95": {
+   "1": [
+    [
+     "",
+     "Ce psaume, composé par David quand il transféra l’arche de la maison d’Obédédom sur la montagne de Sion, a pu être chanté au temps d’Esdras, après le retour de la captivité de Babylone, lorsqu’il eut fait rebâtir le temple."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "C’était, en effet, dans le parvis et à l’entrée du tabernacle qu’on immolait des victimes à Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/ps/96": {
+   "1": [
+    [
+     "",
+     "Les Israélites regardaient comme des insulaires les peuples étrangers au delà de leurs mers."
+    ]
+   ]
+  },
+  "commentary/tours/ps/97": {},
+  "commentary/tours/ps/98": {
+   "5": [
+    [
+     "",
+     "L’arche sur laquelle Dieu se rendait présent, et qui était une figure de nos saints tabernacles."
+    ]
+   ]
+  },
+  "commentary/tours/ps/99": {
+   "2": [
+    [
+     "",
+     "Le service de l’homme est souvent plein d’amertume et de dégoût ; mais dans le service de Dieu il y a liberté et joie, parce que ce n’est pas la contrainte qui sert, mais l’amour que donne la grâce en Jésus-Christ. (S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/100": {},
+  "commentary/tours/ps/101": {
+   "4": [
+    [
+     "",
+     "Par l’excès de la tristesse. Selon l’Écriture, la tristesse du cœur dessèche les os. (Prov., xvii, 22.)"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "À cause de ma grande douleur. Le pain est pris ici pour toute sorte de nourriture."
+    ]
+   ]
+  },
+  "commentary/tours/ps/102": {},
+  "commentary/tours/ps/103": {},
+  "commentary/tours/ps/104": {
+   "1": [
+    [
+     "",
+     "David composa ce psaume, au moins en partie, lorsqu’il retira l’arche de la maison d’Obédédom pour la mettre dans son palais à Jérusalem ; il le donna à chanter à Asaph, chef des chantres, et aux frères de celui-ci. (Voy. I Paralip., xvi, 7 et suiv.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/105": {
+   "27": [
+    [
+     "",
+     "C’est ce qu’il a fait, soit du temps de Nabuchodonosor, soit du temps de Vespasien et de Titus."
+    ]
+   ]
+  },
+  "commentary/tours/ps/106": {
+   "3": [
+    [
+     "",
+     "C’est-à-dire du nord et du midi."
+    ]
+   ]
+  },
+  "commentary/tours/ps/107": {},
+  "commentary/tours/ps/108": {
+   "6": [
+    [
+     "",
+     "David parle comme un prophète rempli de l’Esprit de Dieu : il ne souhaite point, mais il prédit seulement le mal qui doit arriver à ceux qui l’attaquent."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le rende plus criminel."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Judas s’est pendu de désespoir, et saint Mathias a reçu son épiscopat, sa dignité d’apôtre. Saint Pierre fait l’application de ce verset au disciple perfide. (Act. des Ap., i, 20.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/109": {
+   "1": [
+    [
+     "",
+     "Jésus-Christ s’est appliqué lui-même ces paroles, pour prouver aux Juifs qu’il était Fils unique de Dieu de toute éternité, et que dans le temps il était né de la race de David : mystère incompréhensible à l’aveuglement des Juifs auxquels il parlait. « Car si, leur dit-il, David appelle le Christ son seigneur, comment est-il son fils ? » C’est ce paradoxe apparent que saint Paul a développé dans son épître aux Hébreux."
+    ],
+    [
+     "",
+     "Partagez avec moi ma souveraine puissance. (Hébr., i, 13.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Jésus-Christ a souffert à Jérusalem la mort de la croix, et la croix est comme le sceptre de sa puissance."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Avant la création des temps, et par conséquent de toute éternité. (S. Augustin.)"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Non comme Aaron, qui immolait des animaux et n’était que prêtre ; mais comme Melchisédech, qui offrait du pain et du vin, et était en même temps prêtre et roi. Saint Paul explique au long ce verset. (Hébr., v, 6.)"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Pour marquer l’égalité de puissance et de souveraineté."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’est de la passion, des opprobres que Jésus-Christ devait souffrir et du calice qu’il devait boire, que parle ici le prophète ; et, en effet, ils se sont trouvés dans le chemin que Jésus-Christ a pris pour aller à sa gloire et y conduire ses disciples."
+    ]
+   ]
+  },
+  "commentary/tours/ps/110": {
+   "4": [
+    [
+     "",
+     "Par le sacrement de l’Eucharistie, que Jésus-Christ a établi en mémoire de sa passion, de sa résurrection et de son ascension, comme l’Église le dit expressément en offrant les saints mystères."
+    ]
+   ]
+  },
+  "commentary/tours/ps/111": {
+   "3": [
+    [
+     "",
+     "Cela signifie que l’homme sera récompensé d’une gloire immortelle, à cause de sa justice, et qu’il sera proposé dans la suite des siècles comme un exemple de justice et de vertu."
+    ]
+   ]
+  },
+  "commentary/tours/ps/112": {
+   "6": [
+    [
+     "",
+     "Dieu s’abaisse jusqu’à prendre soin des choses les plus basses et les plus faibles, et il étend principalement les soins de sa providence sur les hommes qui n’ont que de bas sentiments d’eux-mêmes."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Joseph, Moïse, David, peuvent être cités comme exemples."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Sara, Rachel, Anne, mère de Samuel, en sont des preuves."
+    ]
+   ]
+  },
+  "commentary/tours/ps/113": {
+   "1": [
+    [
+     "",
+     "Les Juifs, après avoir mangé l’agneau pascal, chantaient ce psaume en action de grâces."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le prophète parle de ce qui arriva lorsque Dieu donna sa loi sur le mont Sinaï ébranlé par les tonnerres et les tempêtes."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ils leur deviennent semblables, en effet, par cet aveuglement incompréhensible qu’ils montrent en se façonnant de tels dieux, et en adorant l’ouvrage de leurs mains."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Psaume 115 selon l’hébreu"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Ce n’est pas que Dieu ait voulu se réserver à lui seul le ciel, et en exclure les hommes ; mais le prophète a voulu marquer par là aux hommes l’infinie élévation du Seigneur au-dessus d’eux. (S. Jean Chrysostome.)"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "S’ils ne l’ont pas fait dans le temps de leur vie mortelle, ils se verront hors d’état de le faire après leur mort."
+    ]
+   ]
+  },
+  "commentary/tours/ps/114": {},
+  "commentary/tours/ps/115": {
+   "10": [
+    [
+     "",
+     "Suite du psaume 116 selon l’hébreu"
+    ],
+    [
+     "",
+     "C’est-à-dire, j’ai manifesté ma foi par mes paroles. C’est le sens de saint Paul. (II Cor., iv, 13.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Mais vous, ô mon Dieu, vous êtes vrai dans tout ce que vous dites, et fidèle dans toutes vos promesses."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le vrai sacrifice d’action de grâces est le saint sacrifice de la Messe, où le prêtre offre le sang divin répandu sur la croix pour nous sauver."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Parce qu’il ne permet pas que les méchants les fassent mourir quand ils le voudraient ; et alors même qu’il le permet, leur mort est d’un très-grand prix devant lui."
+    ]
+   ]
+  },
+  "commentary/tours/ps/116": {
+   "2": [
+    [
+     "",
+     "Dieu persévère éternellement dans la fidélité à ses promesses."
+    ]
+   ]
+  },
+  "commentary/tours/ps/117": {
+   "3": [
+    [
+     "",
+     "Pour dire les prêtres et les lévites."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "L’usage des Hébreux était de désigner ainsi les gentils convertis, les prosélytes ou ceux qui, sans être Juifs, reconnaissaient le vrai Dieu, et observaient sa loi."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Jésus-Christ, parlant aux Juifs, qui devaient le faire mourir, s’applique lui-même cette parole, en leur disant : « N’avez-vous pas lu dans l’Écriture que la pierre qui a été rejetée par ceux qui bâtissaient est devenue la principale pierre de l’angle ? » (S. Matth., xxi, 42.) Et saint Pierre la répète aux Juifs après la mort de Jésus-Christ, en leur annonçant sa résurrection, et en leur prédisant la vocation des gentils, que la foi devait réunir au peuple de Dieu. (Act. des Ap., iv, 11.)"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Le jour où Jésus-Christ est sorti victorieux du tombeau est le plus grand jour de joie et de fête, parce qu’alors l’humanité fut arrachée à l’esclavage de Satan et de ses passions."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Ce fut par ces acclamations de louanges et d’actions de grâces que le peuple, rassemblé dans le temple, accueillit Jésus-Christ. (S. Matth., xxi, 9.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/118": {
+   "1": [
+    [
+     "",
+     "Alleluia."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "La parole de Dieu est appelée ⟦témoignage⟧, parce qu’elle rend témoignage à sa sainteté et à son amour."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "De la vie surnaturelle de la grâce."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Le sujet de ce psaume est un ensemble de maximes et de pensées diverses sur la parole de Dieu. L’Église le met sur les lèvres de ses ministres à l’office de chaque jour, afin qu’ils puissent s’exciter sans cesse à l’amour et à la pratique de la loi divine."
+    ],
+    [
+     "",
+     "Ce psaume est divisé en vingt-deux parties, selon les vingt-deux lettres de l’alphabet des Hébreux, sous chacune desquelles il y a huit versets, qui, dans l’original, commencent tous par la même lettre, afin sans doute de soulager la mémoire."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "David ne se contente pas de n’y point attacher son cœur, il prie Dieu lui faire la grâce d’en détourner même ses yeux."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Par les ⟦jugements⟧ de Dieu, il entend sa loi, qui juge dès à présent tous les hommes d’une manière secrète, et qui doit les juger un jour d’une manière éclatante."
+    ]
+   ],
+   "52": [
+    [
+     "",
+     "Soit en punissant sévèrement les prévaricateurs de vos ordres adorables, soit en récompensant vos fidèles serviteurs."
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "C’est-à-dire qu’il les avait envisagés avec un esprit de foi et observés par amour."
+    ]
+   ],
+   "91": [
+    [
+     "",
+     "Soit nécessairement, soit volontairement, comme dit saint Bonaventure. Les méchants mêmes lui sont aussi assujettis ; car ce qu’ils font de mal sera suivi d’une punition très-juste, à moins qu’ils ne fassent pénitence : ainsi éclatera la justice ou la miséricorde du Seigneur."
+    ]
+   ],
+   "113": [
+    [
+     "",
+     "David haïssait dans les hommes injustes l’iniquité qui les rendait ennemis de cette loi sainte qu’il aimait uniquement. (S. Augustin.)"
+    ]
+   ],
+   "120": [
+    [
+     "",
+     "David demande que la crainte de Dieu, qui était en lui imparfaite, reçût sa perfection, afin qu’elle fût assez forte pour crucifier sa chair, c’est-à-dire tous les désirs désordonnés, toutes les affections charnelles."
+    ]
+   ],
+   "130": [
+    [
+     "",
+     "Aux humbles, aux simples, à ceux qui connaissent leur ignorance et sentent leur infirmité."
+    ]
+   ],
+   "131": [
+    [
+     "",
+     "David exprime ainsi avec quelle ardeur il désirait recevoir la connaissance des commandements de Dieu."
+    ]
+   ],
+   "133": [
+    [
+     "",
+     "C’est-à-dire que la loi du péché qui est en moi ne règne pas dans mon cœur, et que l’injustice que je souffre de la part des autres n’ait pas la force de me faire succomber, et de m’engager dans leurs excès."
+    ]
+   ],
+   "136": [
+    [
+     "",
+     "C’est-à-dire mes yeux. Le sujet de tant de larmes que répandait le prophète, était le double crime qu’il se souvenait d’avoir commis contre cette loi sainte, et dont ses yeux avaient été la première cause. (S. Hilaire, S. Ambroise, S. Augustin.)"
+    ]
+   ],
+   "141": [
+    [
+     "",
+     "L’attachement que David faisait paraître pour l’observation de toutes les lois de Dieu le rendait effectivement comme petit et méprisable aux yeux des impies."
+    ]
+   ],
+   "151": [
+    [
+     "",
+     "Non-seulement de ceux qui vous servent, pour les assister, mais encore de ceux qui s’éloignent de votre loi, pour les punir, ou pour arrêter leurs injustices"
+    ]
+   ],
+   "152": [
+    [
+     "",
+     "Dès sa jeunesse, il avait connu que les préceptes principaux de cette loi, tels que ceux de la charité envers Dieu et à l’égard du prochain, étant établis sur la vérité éternelle, ne peuvent changer, mais subsisteront éternellement."
+    ]
+   ],
+   "164": [
+    [
+     "",
+     "Le nombre ⟦sept fois⟧ signifie ordinairement, dans le langage de l’Écriture, un grand nombre de fois. Il paraît par l’Écriture que les Juifs s’assemblaient pour prier plusieurs fois le jour, et David dit, au verset 62 ci-dessus, que lui-même se levait aussi pour prier au milieu de la nuit."
+    ]
+   ],
+   "168": [
+    [
+     "",
+     "Persuadé que vous observez ma conduite, et que rien en moi ne vous est caché."
+    ]
+   ],
+   "169": [
+    [
+     "",
+     "Donnez-moi une intelligence proportionnée à votre loi."
+    ]
+   ]
+  },
+  "commentary/tours/ps/119": {
+   "1": [
+    [
+     "",
+     "On ne sait point la raison qui a fait donner ce titre à ce psaume et aux quatorze suivants. Quelques-uns prétendent que ce mot signifie qu’on les chantait en montant les degrés du temple ; d’autres, qu’on les récitait d’un lieu plus haut ou sur un ton plus élevé que les autres psaumes ; d’autres enfin soutiennent que le mot hébreu marque simplement l’air ou l’instrument sur lequel on les chantait."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les Arabes, descendus de Cédar, fils d’Ismaël, parmi lesquels David s’était retiré pour éviter la haine de Saül."
+    ]
+   ]
+  },
+  "commentary/tours/ps/120": {
+   "1": [
+    [
+     "",
+     "De Jérusalem. Le chrétien se souvient de la Jérusalem céleste, la montagne de Dieu."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le prophète, faisant allusion à ce qui se passa dans le désert, où Dieu mettait son peuple à couvert de l’ardeur du soleil par la colonne de nuée pendant le jour, et tempérait la rigueur du froid de la nuit par une colonne de feu, marque ce que Dieu fera pour ceux qui se confient en lui, et qui implorent son secours."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ta vie, ta mort, toutes tes entreprises."
+    ]
+   ]
+  },
+  "commentary/tours/ps/121": {
+   "2": [
+    [
+     "",
+     "Cette ville était autrefois si belle, qu’on s’arrêtait dès l’entrée, pour en considérer et en admirer la beauté."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Le grand sénat des soixante-douze, à qui était réservée la connaissance des causes les plus importantes et les plus difficiles."
+    ],
+    [
+     "",
+     "Le siège des rois descendants de la postérité de David."
+    ]
+   ]
+  },
+  "commentary/tours/ps/122": {},
+  "commentary/tours/ps/123": {},
+  "commentary/tours/ps/124": {
+   "3": [
+    [
+     "",
+     "De peur que, fatigués et vaincus par la violence des afflictions et des persécutions, ils ne persévèrent pas dans la justice."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La paix du Seigneur : sous ce nom est comprise l’abondance de toutes sortes de grâces."
+    ]
+   ]
+  },
+  "commentary/tours/ps/125": {},
+  "commentary/tours/ps/126": {
+   "1": [
+    [
+     "",
+     "On attribue ce psaume à Salomon, parce qu’il est comme l’abrégé du livre de l’Ecclésiaste."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Pour travailler, si Dieu ne vous prête son secours."
+    ]
+   ]
+  },
+  "commentary/tours/ps/127": {},
+  "commentary/tours/ps/128": {
+   "8": [
+    [
+     "",
+     "Ils ne recevront que des malédictions, et il ne se trouvera personne qui s’arrête pour les plaindre dans leurs malheurs. Allusion à la coutume de ceux qui passent devant un champ chargé de grain, ou devant les moissonneurs, leur souhaitant ordinairement la bénédiction du Seigneur et une heureuse récolte."
+    ]
+   ]
+  },
+  "commentary/tours/ps/129": {
+   "7": [
+    [
+     "",
+     "Le prix du sang de Jésus-Christ, qui a une valeur infinie."
+    ]
+   ]
+  },
+  "commentary/tours/ps/130": {
+   "2": [
+    [
+     "",
+     "Je consens à être privé de vos faveurs."
+    ]
+   ]
+  },
+  "commentary/tours/ps/131": {
+   "2": [
+    [
+     "",
+     "Le vœu que David avait fait de bâtir un temple au Seigneur. (II Rois, vii, 2 – I Paralip., xvii, 1.)"
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Ce serment regardait l’établissement du trône éternel de Jésus-Christ. (S. Hilaire.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/132": {
+   "2": [
+    [
+     "",
+     "L’union parfaite entre les frères est semblable, par ses avantages et par le bon exemple qu’elle donne, à l’huile sainte, qui s’insinue partout, et la bonne odeur de son parfum se fait sentir à tout ce qui l’environne."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La où se trouve cette union parfaite entre des frères."
+    ]
+   ]
+  },
+  "commentary/tours/ps/133": {
+   "1": [
+    [
+     "",
+     "Vous, prêtres ; vous, lévites, qui êtes ministres du Seigneur ; mais dans un sens plus général, c’est à tout le peuple fidèle que le Psalmiste s’adresse."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Et la nuit dans vos maisons, lorsque vous prierez en particulier, élevez vos mains vers le sanctuaire. C’était la coutume des Juifs, lorsqu’ils étaient éloignés du temple, de se tourner de son côté pour faire leurs prières."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est la bénédiction que l’auteur veut que les prêtres et les lévites souhaitent à tout le peuple."
+    ]
+   ]
+  },
+  "commentary/tours/ps/134": {
+   "5": [
+    [
+     "",
+     "De tous ceux à qui l’ignorance des peuples attribuait faussement la divinité."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Il fait souffler le vent comme il lui plaît."
+    ]
+   ]
+  },
+  "commentary/tours/ps/135": {},
+  "commentary/tours/ps/136": {
+   "1": [
+    [
+     "",
+     "C’est-à-dire à la manière des psaumes élégiaques de David et des lamentations de Jérémie."
+    ],
+    [
+     "",
+     "Ce psaume a été composé par quelque Israélite revenu depuis peu de la captivité de Babylone."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Imprécation que chaque captif fait contre lui-même, si l’oubli de Jérusalem le portait jamais à prendre part aux joies de Babylone, en se servant de sa main pour jouer des instruments de musique, et de sa langue pour chanter les cantiques de Sion durant sa captivité."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les Iduméens, sortis d’Ésaü, frère de Jacob, et qui, par conséquent, devaient se regarder comme frères des Hébreux, se joignirent néanmoins à leurs ennemis, et contribuèrent autant qu’ils purent à leur ruine."
+    ]
+   ]
+  },
+  "commentary/tours/ps/137": {
+   "8": [
+    [
+     "",
+     "Les hommes, qu’il a créés pour sa gloire, et les merveilles qu’il a faites pour leur salut."
+    ]
+   ]
+  },
+  "commentary/tours/ps/138": {
+   "22": [
+    [
+     "",
+     "C’était une haine parfaite, en ce qu’elle avait pour principe la charité même et l’amour de Dieu. David ne haïssait dans les ennemis de Dieu que leur haine criminelle pour le souverain Bien. (S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/139": {
+   "11": [
+    [
+     "",
+     "En ne pensant qu’à rendre les autres malheureux, ils se préparent à eux-mêmes des tourments affreux, où ils seront éternellement plongés."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le prophète parle ici principalement de ceux qui, ne donnant point de frein à leur langue, s’abandonnent à décrier leur prochain par des calomnies, comme faisaient les ennemis de David."
+    ]
+   ]
+  },
+  "commentary/tours/ps/140": {},
+  "commentary/tours/ps/141": {},
+  "commentary/tours/ps/142": {
+   "2": [
+    [
+     "",
+     "C’est-à-dire, qui soit entièrement exempt de faute, et, par conséquent, qui ne mérite quelque punition."
+    ]
+   ]
+  },
+  "commentary/tours/ps/143": {
+   "5": [
+    [
+     "",
+     "Dieu abaisse les cieux, pour ainsi dire, lorsque dans les grands orages il fait approcher les nuages de la terre. David semble faire allusion au mont Sinaï, qui parut tout en feu lorsque Dieu y descendit. (Exode, xxiv, 16 et 17.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/144": {
+   "18": [
+    [
+     "",
+     "C’est-à-dire, qui ne cherchent point autre chose que Dieu, mais qui l’invoquent pour l’amour de lui-même, et le désirent comme leur souverain bien. (S. Augustin.)"
+    ]
+   ]
+  },
+  "commentary/tours/ps/145": {
+   "1": [
+    [
+     "",
+     "Selon la tradition, ce furent ces deux prophètes qui chantèrent ce psaume au retour de la captivité de Babylone."
+    ]
+   ]
+  },
+  "commentary/tours/ps/146": {
+   "1": [
+    [
+     "",
+     "Psaume 147 selon l’hébreu"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ce psaume a été composé vers le temps où les Juifs, ayant obtenu leur liberté et rebâti Jérusalem, jouirent tranquillement de la paix que Dieu leur avait donnée."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Qui ne voit dans ces paroles le Sauveur, qui, étant le véritable Samaritain, panse, ⟦bande et guérit⟧ les ⟦plaies⟧ des pécheurs dont le ⟦cœur est brisé⟧ par la pénitence ?"
+    ]
+   ]
+  },
+  "commentary/tours/ps/147": {
+   "12": [
+    [
+     "",
+     "Suite du Psaume 147 selon l’hébreu"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La paix que Dieu donne à son Église est cette paix intérieure, spirituelle et parfaite, dont Jésus-Christ disait à ses disciples : « Je vous laisse ma paix, je vous donne ma paix. » (S. Jean, xiv, 27.)"
+    ],
+    [
+     "",
+     "Cette fleur de froment représente l’Eucharistie, ce pain vivant descendu du ciel, qui fait vivre éternellement. (S. Jean, vi, 50.)"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "C’est à l’Église, si souvent résignée par les noms de ⟦Jacob⟧ et d’⟦Israël⟧, que Dieu prodigue des grâces qu’il n’accorde à aucune autre société. Heureux ses vrais enfants qui participent à toutes ses bénédictions !"
+    ]
+   ]
+  },
+  "commentary/tours/ps/148": {
+   "14": [
+    [
+     "",
+     "Et qui s’attache à lui par la pratique de sa loi."
+    ]
+   ]
+  },
+  "commentary/tours/ps/149": {},
+  "commentary/tours/ps/150": {}
+ }
+}

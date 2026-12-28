@@ -1,0 +1,1134 @@
+{
+ "documents": {
+  "commentary/tours/is": {
+   "introduction": [
+    "Isaïe, le premier des grands prophètes, était de la tribu de Juda et de la race royale de David. Son ministère prophétique commença sous le règne d’Ozias, et ne finit qu’après la mort d’Ézéchias. Isaïe mourut victime de son zèle pour la loi de Dieu. Rien n’égale la sublimité de ses prophéties. Ses prédictions relatives au Messie, Jésus-Christ, sont admirables. Aussi saint Jérôme dit-il qu’Isaïe est plutôt un évangéliste qu’un prophète."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Temps auquel Isaïe a prophétisé sur Juda et Jérusalem. Dieu punit l’ingratitude de ce peuple et ses autres crimes, sans qu’il se convertisse. La désolation est proche. Ce qu’Israël doit faire pour rentrer en grâce avec Dieu.",
+    "2": "Toutes les nations accourront à la montagne du Seigneur. La loi sortira de Sion, qui ne sera plus tourmentée par la guerre ; la maison de Jacob sera rejetée à cause de son idolâtrie, de son avarice et de ses autres crimes. Les orgueilleux seront humiliés, et Dieu seul sera exalté.",
+    "3": "Juifs affligés et abandonnés à cause de leurs péchés ; dominés par des enfants et des efféminés. Péchés des supérieurs repris. L’orgueil et le luxe affecté des filles de Sion deviendront pour elles un sujet d’ignominie.",
+    "4": "Sept femmes prendront un homme. Le germe du Seigneur élevé en gloire. Les restes d’Israël, après avoir été purifiés de leurs souillures, seront sauvés.",
+    "5": "Punition et réprobation des Juifs. Leurs péchés, leur avarice, leur intempérance, et le mépris qu’ils font de la connaissance de Dieu. Les superbes humiliés, Dieu seul exalté. Félicité des justes, malheur des pécheurs. Étendard élevé pour servir de signal, et pour faire venir un peuple très-éloigné contre les Juifs.",
+    "6": "Isaïe, après avoir vu la majesté de Dieu, condamne son propre silence mais ses lèvres ayant été purifiées, il s’offre pour aller prêcher où Dieu voudra l’envoyer. Il prédit l’aveuglement de Juda jusqu’à l’entière désolation de ses villes, qui sera suivie de la plus grande consolation.",
+    "7": "Jérusalem étant assiégée par les rois de Syrie et d’Israël, Isaïe prédit qu’ils ne prévaudront point, et donne à l’impie Achaz pour signe de la délivrance de la ville, qu’une vierge enfantera un fils, qui sera appelé Emmanuel. Il prédit qu’Israël sera abandonné, et que Juda sera dans une très-grande affliction et dans une pareille solitude.",
+    "8": "Il est ordonné à Isaïe d’écrire dans un livre le nom de l’Enfant qui doit naître. Il prédit la destruction des royaumes d’Israël et de Syrie, l’affliction de Juda, la délivrance que Dieu en fera.",
+    "9": "Sous la figure de Cyrus, et de la délivrance de Juda des rois d’Israël et de Syrie, Isaïe prédit la naissance du Messie et son règne.",
+    "10": "Malheur à ceux qui établissent des lois d’iniquité pour opprimer les pauvres et les veuves. Isaïe prédit que le roi d’Assur, le bâton et la verge de la fureur de Dieu, sera humilié à cause de son orgueil. Il rassure Israël contre la crainte d’Assur, en prédisant que les restes de Jacob se convertiront au Dieu fort.",
+    "11": "Prophétie de la naissance du Sauveur ; de la justice et de la droiture de ses jugements ; de sa gloire ; de la conversion des gentils ; de la gloire de sa sépulture ; de la conversion des restes d’Israël ; de la foi des gentils.",
+    "12": "Cantique de louanges et d’action de grâces pour la délivrance et le don d’un Sauveur.",
+    "13": "Prophétie contre Babylone.",
+    "14": "Consolation des Juifs ; leur délivrance de la captivité de Babylone. Punition des Philistins et de tous ceux qui se sont réjouis des malheurs des Juifs.",
+    "15": "Le prophète prédit la ruine des Moabites.",
+    "16": "Isaïe prie Dieu d’envoyer l’Agneau de la pierre du désert. Moab sera humilié à cause de sa perfidie.",
+    "17": "La ruine de Damas sera suivie de la ruine d’Israël, parce qu’il a oublié Dieu, qui l’a sauvé, et qu’il a eu recours à des nations infidèles. Pressé par la calamité, il retournera à lui. Les persécuteurs du peuple du Seigneur sont maudits.",
+    "18": "Prophétie contre l’Égypte, parce qu’elle a porté le peuple de Dieu à mettre sa confiance en elle. Consolation du peuple d’Israël par son retour à Jérusalem, qu’on lui promet.",
+    "19": "Punition des Égyptiens.",
+    "20": "Isaïe, allant nu et sans souliers par obéissance, représente la captivité des Égyptiens et des Éthiopiens subjugués par les Assyriens. Les Israélites les regarderont avec étonnement.",
+    "21": "Babylone ruinée par les Mèdes et les Perses. Prophétie contre l’Idumée et l’Arabie.",
+    "22": "Prophétie contre Jérusalem, dont le prophète déplore la destruction.",
+    "23": "Tyr détruite à cause de son orgueil. Elle est rétablie soixante-dix ans après.",
+    "24": "Maux que Dieu a résolu d’envoyer à la terre pour punir les péchés. Le jour des vengeances du Seigneur sera terrible.",
+    "25": "Le prophète rend grâces à Dieu de ses œuvres admirables, et des bienfaits dont il doit combler son peuple sur la montagne de Sion.",
+    "26": "Cantique des justes rendant grâces à Dieu de les avoir délivrés de leurs ennemis.",
+    "27": "Punition de Léviathan. Correction paternelle du Seigneur à l’égard du peuple d’Israël. La ville forte sera désolée. Les enfants d’Israël, de retour du pays des Assyriens et de l’Égypte, adoreront le Seigneur à Jérusalem.",
+    "28": "Menaces contre les Israélites superbes et ivrognes. Prêtres adonnés à l’ivrognerie. Les princes se moquent des paroles et des menaces des prophètes, et mettent leur confiance dans le mensonge. Pierre angulaire mise pour fondement de Sion. Punition des moqueurs. Consolation du petit nombre des bons.",
+    "29": "Jérusalem assiégée et affligée par les gentils. Aveuglement des Juifs. Malheur à ceux qui veulent cacher leur cœur à la connaissance de Dieu. Les restes de Jacob seront éclairés, et se convertiront au Seigneur.",
+    "30": "Menaces contre les Juifs, qui, pressés par les Assyriens, se retiraient en Égypte sans consulter Dieu.",
+    "31": "Les Juifs, qui négligent Dieu pour mettre leur confiance dans les Égyptiens et dans les secours humains, seront détruits avec leurs alliés ; cependant ceux qui se convertiront à Dieu seront délivrés par sa toute-puissance.",
+    "32": "Les rois, les princes qui règnent avec justice, font la félicité des peuples. Paix, tranquillité promise au peuple de Dieu.",
+    "33": "Isaïe parle à diverses reprises de la chute et de la réprobation de Sennachérib, de la délivrance des Juifs et de la toute-puissance de Dieu. Il parle avec force contre les hypocrites. Qui seront ceux qui demeureront avec le Seigneur dans les lieux élevés ? Jérusalem sera une demeure comblée de richesses. Le Seigneur, notre juge, notre législateur et notre roi, sera glorifié.",
+    "34": "Terrible vengeance de Dieu sur toutes les nations. L’Idumée ruinée à perpétuité.",
+    "35": "Consolation, joie, sûreté, bonheur perpétuel de ceux qui croiront au Libérateur.",
+    "36": "Sennachérib, après avoir pris les villes fortes de Juda, envoie Rabsacès pour prendre Jérusalem. Il dit des injures au roi Ézéchias, et vomit des blasphèmes contre Dieu. Il exhorte ensuite la ville à se rendre.",
+    "37": "Ézéchias, consterné par les discours de Rabsacès et de Sennachérib, envoie vers Isaïe afin de l’engager à prier le Seigneur pour lui. Isaïe le console et le fortifie en lui promettant le secours de Dieu. Un ange du Seigneur défait l’armée de Sennachérib ; lui-même est massacré par ses propres enfants.",
+    "38": "Ézéchias échappe à la mort dont Isaïe le menaçait de la part de Dieu. Changement miraculeux dans l’horloge d’Achaz, signe de sa délivrance de la mort et de la puissance des Assyriens, et de la prolongation de sa vie de quinze ans. Son cantique d’action de grâces.",
+    "39": "Ézéchias montre ses trésors aux ambassadeurs de Babylone. Il est repris de cette ostentation, et averti qu’ils seront un jour transportés à Babylone.",
+    "40": "Le prophète console les Juifs dans la captivité par l’assurance d’une délivrance prochaine. Il relève la puissance et la sagesse incomparables de Dieu, contre les idolâtres, qui le font semblable aux ouvrages de sculpture, et il assure que ceux qui espèrent au Seigneur trouveront des forces toujours nouvelles.",
+    "41": "Le Seigneur prouve aux idolâtres sa puissance et la grandeur de ses bienfaits envers le peuple juif, et généralement à l’égard du genre humain, en même temps qu’il fait voir l’impuissance des idoles et la vanité des idolâtres.",
+    "42": "Sous la figure de Cyrus, le prophète prédit la puissance du Messie et ses œuvres merveilleuses. Il exhorte toutes les nations à lui chanter des cantiques de louanges et d’action de grâces. Punition des méchants, des idolâtres et des ingrats. Plainte de l’ingratitude des serviteurs de Dieu.",
+    "43": "Isaïe rassure le peuple fidèle, et prédit sa multiplication par toute la terre. Il rapporte les bienfaits que ce peuple a reçus de Dieu, et ceux qu’il recevra de lui à l’avenir ; d’où il conclut que l’auteur de ces bienfaits est le seul vrai Dieu. Plainte de l’ingratitude des Juifs.",
+    "44": "Dieu console son peuple en lui promettant l’effusion de son Esprit, et des eaux pour le désaltérer. Vanité des idoles ; vanité de ceux qui les adorent. Prophétie du rétablissement de Jérusalem et du temple par Cyrus.",
+    "45": "Prophétie relative à Cyrus et aux victoires que Dieu lui fera remporter. Naissance du Messie prédite. Le prophète parle tantôt de la délivrance des Juifs par Cyrus, tantôt du salut que le Messie apportera. Le Seigneur est seul Dieu, juste auteur du salut, et fidèle dans ses promesses.",
+    "46": "Destruction des idoles prédite. Les restes d’Israël rappelés au Seigneur par la considération de la bonté de Dieu envers eux.",
+    "47": "Humiliation et ruine de Babylone prédites à cause de son orgueil et de sa cruauté envers les Juifs dans leur captivité, et parce qu’elle a mis son espérance dans les enchantements, les secrets de la magie et les augures.",
+    "48": "Le Seigneur reprend l’ingratitude et la dureté des Juifs. Il déclare néanmoins qu’il leur pardonnera à cause de son nom.",
+    "49": "Isaïe prend à témoin tout l’univers, et déclare qu’il n’a pas tenu à lui que sa mission n’ait eu tout le fruit qu’il en devait attendre, mais qu’il espère que Dieu châtiera les rebelles, et qu’en faveur d’un petit nombre de fidèles il délivrera son peuple de la captivité. Il console Sion, qui se plaignait d’être une ville déserte, et promet que sa gloire éclatera par toute la terre et que tous les peuples accourront chez elle.",
+    "50": "La Synagogue rejetée à cause de ses iniquités, et non parce que Dieu n’aurait pas le pouvoir de la rétablir.",
+    "51": "Il exhorte Sion à se confier aux promesses qui lui sont faites de sa consolation future, à l’exemple d’Abraham, qui crut, et vit l’accomplissement de ce qui lui avait été promis. L’Église figurée par Sion ; l’Évangile ; humiliations des ennemis de l’Église.",
+    "52": "Le prophète exhorte Sion à se consoler à cause de sa délivrance toute gratuite. Il parle de la descente des Juifs en Égypte, et de leur délivrance des mains du roi des Assyriens, et il excite tout le monde à chanter les louanges du Seigneur, à se réjouir, et à le remercier de la délivrance du peuple juif.",
+    "53": "Prophétie touchant la naissance du Messie ; de l’ignominie de sa passion et de sa mort. Sa douceur dans son oblation volontaire ; sa gloire ; son élévation ; la multitude de ceux qui croiront en lui.",
+    "54": "Isaïe représente, sous le symbole de l’état florissant où devait être le peuple juif après sa délivrance, la fécondité de l’Église chrétienne par la conversion des gentils.",
+    "55": "Le prophète reproche aux Israélites leur empressement pour les biens de la vie présente, et les invite à satisfaire aux besoins pressants de leurs âmes, ce qui est plus important. Il prédit leur délivrance à ceux qui seront attentifs à leurs devoirs, et un état si rempli de bénédiction, qu’il fera l’envie et l’admiration des nations étrangères.",
+    "56": "Dieu exhorte tous les hommes, de quelque nation ou condition qu’ils soient, à garder ses commandements. Maison de Dieu, maison de prière. Réprimande et menaces contre les pasteurs de Jérusalem, aveugles, chiens muets, impudents.",
+    "57": "Les impies ne comprennent point le bonheur de la mort du juste. Dieu leur reproche leur idolâtrie et leurs autres crimes ; il prédit qu’ils seront humiliés, et promet la paix à ceux qui se convertiront. Le cœur des méchants est comme une mer toujours agitée.",
+    "58": "Il reprend l’hypocrisie des Juifs. Leur jeûne ne peut être agréable à Dieu sans la pénitence. Récompense de ceux qui observeront les jours de sabbat.",
+    "59": "Dieu est aussi puissant et aussi bon qu’il a toujours été pour sauver les Juifs. Les iniquités seules du peuple ont empêché les effets de sa miséricorde.",
+    "60": "Isaïe prédit la délivrance du peuple juif après la destruction de l’empire des Babyloniens.",
+    "61": "Le prophète déclare qu’il est envoyé pour consoler le peuple de Dieu dans sa captivité, et pour lui annoncer sa délivrance. Son état désormais sera si florissant, qu’il fera l’étonnement et la jalousie des nations.",
+    "62": "Le prophète déclare qu’il ne se taira point sur la gloire future de Sion, parce qu’elle ne sera jamais troublée, et qu’elle fera l’admiration et la jalousie des nations.",
+    "63": "Le Seigneur dit qu’il a été couvert de sang lorsqu’il a défait seul les ennemis. Dieu avait comblé les Juifs de bienfaits ; mais il les a ensuite abandonnés à cause de leur ingratitude. Le prophète se souvenant de la miséricorde du Seigneur, l’invoque de nouveau pour son peuple.",
+    "64": "Le prophète prie Dieu, afin qu’il fasse connaître sa puissance à ses ennemis. De la gloire préparée à ceux qui mettent leur espérance en Dieu. Il déplore les iniquités et l’exil du peuple, et prie pour sa délivrance.",
+    "65": "Une nation qui ne connaissait point Dieu le connaîtra. Juifs abandonnés, excepté un petit nombre, à cause de leurs péchés et de leur idolâtrie. Menace contre ceux qui violent la loi de Dieu. Toutes sortes de prospérités promises à ceux qui la gardent. Leur félicité, et bonté de Dieu à leur égard.",
+    "66": "Le Seigneur proteste qu’il préfère au temple et aux sacrifices matériels le temple et le sacrifice d’un cœur brisé et contrit."
+   }
+  },
+  "commentary/tours/is/1": {
+   "1": [
+    [
+     "",
+     "Chez les Hébreux, les prophètes étaient appelés Voyants, et les prophéties Visions."
+    ],
+    [
+     "",
+     "Amos était frère d’Amasias, roi de Juda, et tous deux fils de Joas ; ainsi cet Amos est fort différent du prophète du même nom ; car, comme remarque saint Jérôme, le nom de ce dernier s’écrit ⟦Amos⟧, et le premier ⟦Amots⟧. (⟦Prœf in Amos.⟧)"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "C’était ordinairement sous des arbres touffus, dans des bosquets, que s’accomplissaient les cérémonies du culte idolâtrique."
+    ]
+   ]
+  },
+  "commentary/tours/is/2": {
+   "2": [
+    [
+     "",
+     "Dans les derniers temps de la Synagogue, à l’époque de la prédication de l’Évangile. L’établissement de l’Église est prédit ; la loi évangélique succédera à la loi mosaïque."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Quoique comblés de richesses et dans l’abondance des biens de la terre, les Juifs ont abandonné le culte du vrai Dieu pour se livrer aux superstitions de l’idolâtrie."
+    ]
+   ]
+  },
+  "commentary/tours/is/3": {
+   "2": [
+    [
+     "",
+     "C’est-à-dire les hommes instruits en état de donner de bons conseils."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Saint Jérôme entend par cette expression ceux qui sont versés dans l’étude de la loi."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le plus grand malheur pour un peuple est d’être gouverné par des hommes sans expérience, jeunes d’âge, vains, présomptueux. Le mépris des vieillards est toujours un signe de décadence."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le mot ⟦periscelis⟧ de la Vulgate signifie ⟦ornement des jambes⟧ ; les anciens se servaient souvent de larges anneaux en métal qui entouraient la jambe, au-dessus des malléoles. Il est difficile de traduire par des termes propres tous les ornements dont se paraient les femmes en Orient, et qui ne correspondent point aux parures des nations modernes."
+    ]
+   ]
+  },
+  "commentary/tours/is/4": {
+   "2": [
+    [
+     "",
+     "Ce germe du Seigneur, selon le sens primitif, s’entend du petit nombre de captifs qui, du temps d’Esdras et de Néhémie, retournèrent à Jérusalem ; mais, selon le sens prophétique, c’est principalement de Jésus-Christ et de son Église naissante, après la descente du Saint-Esprit, que cette prophétie doit s’entendre."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Prophétie relative à l’Église de Jésus-Christ, à l’Église catholique, la seule véritable Église."
+    ]
+   ]
+  },
+  "commentary/tours/is/5": {
+   "14": [
+    [
+     "",
+     "Plusieurs versets des prophéties d’Isaie sont plus faciles à comprendre d’après le texte hébraïque. Nous avons préféré nous attacher constamment au sens déterminé par la Vulgate. Nous recommandons à ceux qui désireraient consulter une traduction faite d’après l’hébreu, l’excellente version française due au talent de M. l’abbé H. Bodin, curé de Saint-Symphorien de Tours : ⟦Les Livres prophétiques,⟧ 2 vol. in-8°, Paris, 1855."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Cette prophétie a reçu un premier accomplissement de la part des Assyriens, qui accablèrent de maux la Palestine à diverses reprises ; elle en a reçu un plus complet encore dans la destruction de Jérusalem et la dispersion de la nation juive par les Romains. Jésus-Christ nous l’a fait connaître lui-même par la parabole de la vigne stérile. (S. Matth., xxi, 33 et suiv.)"
+    ]
+   ]
+  },
+  "commentary/tours/is/6": {
+   "1": [
+    [
+     "",
+     "Par conséquent vingt-six ans après les prophéties précédentes."
+    ],
+    [
+     "",
+     "Dieu se montre à Isaïe en vision, sous la forme d’un roi environné de tout l’éclat de la majesté divine."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Cette triple répétition du mot Saint, suivant saint Grégoire le Grand, marque les trois personnes divines dans une même nature. Ce serait donc une allusion au mystère de la Trinité. D’autres, cependant, n’y voient qu’une locution propre à la langue hébraïque, et qui signifie ⟦très-saint⟧."
+    ]
+   ]
+  },
+  "commentary/tours/is/7": {
+   "1": [
+    [
+     "",
+     "Seize ans après la prophétie précédente, et après la mort de Joathan, ou Joatham, qui gouverna pendant seize ans le royaume de Juda. (Voy. IV Rois, xv, 33, 37 et 38.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Bossuet traduit ce passage : « Une vierge concevra et enfantera un fils, qui sera appelé Emmanuel. » Il suit l’Évangile de saint Matthieu, qui porte : « Vocabunt nomen ejus Emmanuel. » Nous ne croyons pas que ce soit tout à fait le sens de ce passage. L’hébreu, tel qu’il est dans les Bibles ponctuées, offre une leçon fort belle, et qui, probablement, n’a reçu aucune altération. Le verbe est à la deuxième personne du féminin : il se rapporte évidemment à la vierge qui doit enfanter. Ainsi, après avoir annoncé à Achaz ce miraculeux enfantement, le prophète, rempli de l’Esprit de Dieu, s’adresse à cette vierge heureuse, et lui dit qu’elle appellera son fils Emmanuel. La paraphrase chaldaique confirme ce sentiment ; elle rapporte le verbe à la vierge qui doit enfanter. Les Septante traduisent : ⟦Et vous l’appellerez,⟧ ce qui ne peut s’appliquer qu’à la vierge, puisque Achaz, ne devant pas vivre jusqu’au temps de cette heureuse naissance, ne pouvait donner à l’enfant divin le nom d’Emmanuel. (H. Bodin, ⟦Les Liv. prophét.,⟧ tom. I, p. 43 et 44.)"
+    ],
+    [
+     "",
+     "En vain les rabbins modernes ont-ils cherché à obscurcir le sens de ce texte. Le mot hébraïque ⟦alma⟧ s’applique à une ⟦jeune vierge⟧, et cette belle prophétie relative à l’incarnation du Verbe a été appliquée à Jésus-Christ dans l’Évangile. (S. Matth., i, 23.) Tous les saints Pères sont unanimes dans l’interprétation de cette mémorable prophétie. (Voy. S. Justin. ⟦Apol. ad Antonin⟧. – Tertull. ⟦Lib. ad Judœos⟧. – Origen. ⟦contra Celsum,⟧ lib. I. – Euseb. ⟦Demonstr. evangel.,⟧ lib. VI, cap. i. – S. Hieron., etc. etc.)"
+    ]
+   ]
+  },
+  "commentary/tours/is/8": {
+   "1": [
+    [
+     "",
+     "Littéralement : avec un style d’homme, en caractères connus des hommes de ce pays, afin que chacun puisse les lire."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Urie était grand prêtre. (Voy. IV Rois, xvi, 10-16.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La prophétesse, selon le sentiment des saints Pères, est la vierge dont l’enfantement miraculeux vient d’être prédit. Isaïe rapproche les temps par l’ardeur de ses désirs, et voit en esprit la vierge prophétesse devenir mère. – Des interprètes appliquent ce passage littéralement à l’épouse d’Isaïe et prophétiquement à la Vierge Marie."
+    ]
+   ]
+  },
+  "commentary/tours/is/9": {
+   "6": [
+    [
+     "",
+     "Le mot hébreu ne signifie pas seulement un petit enfant, mais un enfant faible, encore au berceau : c’est l’enfant de cette vierge et de cette prophétesse dont le prophète a parlé ch. vii, v. 14, de qui il a dit qu’il est Dieu, dont il attend l’avènement avec impatience, ch. viii, v. 3, et dont il prédit les victoires, ch. viii, v. 8 et suiv."
+    ],
+    [
+     "",
+     "Un ancien Père de l’Église dit que ce prophète voulait nous marquer que Jésus-Christ porterait sa croix sur les épaules, comme la marque de sa souveraineté sur toutes les créatures. (S. Justin. ⟦Apol. ad Antonin.⟧)"
+    ],
+    [
+     "",
+     "Le siècle futur est la période messianique, appelée aussi les derniers temps. Alors une création nouvelle s’opèrera par la Parole de vérité, c’est-à-dire par le Messie."
+    ],
+    [
+     "",
+     "Saint Bernard dit au sujet de ces magnifiques appellations : « Jésus est Admirable dans sa naissance ; il est Conseiller par sa prédication ; il est Dieu dans ses œuvres, Fort dans ses souffrances, le Père de l’éternité par sa résurrection, le Prince de la paix par l’éternelle félicité. »"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Isaïe parle d’un règne et d’un trône spirituels, qui seront selon la justice et d’équité, et ce règne durera éternellement."
+    ]
+   ]
+  },
+  "commentary/tours/is/10": {
+   "18": [
+    [
+     "",
+     "Il y avait une montagne et une forêt de ce nom près des tribus d’Aser et de Zabulon, dans la tribu d’Issachar. Dans le sens figuré, le prophète veut parler des places fortes des Assyriens."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "C’est-à-dire par l’abondance des richesses. Quelques interprètes cependant ont pensé que ce verset signifiait ⟦par celui qui a été oint ou sacré,⟧ à savoir, par l’Emmanuel."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Dans cet endroit le texte hébraïque porte le passé pour le futur. Le prophète Isaïe nomme ici les villes placées sur le chemin que devaient suivre les Assyriens pour aller à Jérusalem. Pour Magron et Machmas, voy. I Rois, xiv, 2 et 5."
+    ]
+   ]
+  },
+  "commentary/tours/is/11": {
+   "1": [
+    [
+     "",
+     "Il s’agit ici du Messie, Jésus-Christ, issu de la race royale de David, auquel conviennent excellemment tous les attributs qui suivent."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le Christ, par son Évangile, fera cesser la discorde entre les hommes. L’Église, en effet, réunit tous les hommes comme autant de frères."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Prophétie de la conversion des gentils et des idolâtres, qui viendront à Jésus-Christ de toutes parts, aussitôt qu’il aura levé parmi les nations l’étendard de sa croix, qui ayant été, à sa mort, l’instrument de ses douleurs et de son ignominie, le deviendra ensuite de sa gloire et de sa puissance."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Quelques-uns confondent ce nom avec Phaturès (Jérém., xliv, 1.), qu’ils disent être une province de l’Égypte. D’autres prétendent que Phétros était située en Arabie."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Selon quelques-uns, l’isthme qui est entre la Méditerranée et la mer Rouge ; selon d’autres, la mer Rouge elle-même."
+    ]
+   ]
+  },
+  "commentary/tours/is/12": {
+   "3": [
+    [
+     "",
+     "Jésus est la source de la miséricorde : les fontaines du salut sont les sacrements."
+    ]
+   ]
+  },
+  "commentary/tours/is/13": {
+   "1": [
+    [
+     "",
+     "Cette prophétie célèbre fut faite deux cents ans environ avant l’événement, à une époque où Babylone était à l’apogée de sa splendeur, où rien ne pouvait faire prévoir sa chute."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Aux Mèdes et aux Perses, que j’ai destinés à renverser l’empire de Babylone."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Cette expression est traduite diversement dans les différentes versions ; elle semble s’appliquer à un animal impur et sauvage."
+    ]
+   ]
+  },
+  "commentary/tours/is/14": {
+   "1": [
+    [
+     "",
+     "Les paroles de ce premier verset dans l’hébreu font partie du chapitre précédent. Cette prophétie s’entend à la lettre de la délivrance du peuple juif par la ruine de Babylone ; mais on ne saurait douter, selon saint Jérôme, qu’elle ne renferme un autre sens, la conversion des gentils et la réunion de tous les peuples sous la loi de l’Évangile."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Les rois d’Assyrie, dans leur fol orgueil, se faisaient rendre les honneurs divins."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Toute cette prophétie est une des plus sublimes qui soient dans l’Écriture. On dirait le récit d’un historien décrivant des événements passés, plutôt qu’une prophétie annonçant des événements futurs."
+    ]
+   ]
+  },
+  "commentary/tours/is/15": {
+   "7": [
+    [
+     "",
+     "L’Euphrate, fleuve de Chaldée, bordé de saules, où les Moabites devaient être emmenés captifs pour y travailler aux ouvrages de la campagne."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Gallim et Élim étaient deux villes situées aux extrémités du pays des Moabites ; ce qui marque que tout le pays sera rempli de cris et de gémissements."
+    ]
+   ]
+  },
+  "commentary/tours/is/16": {},
+  "commentary/tours/is/17": {
+   "8": [
+    [
+     "",
+     "Après la destruction du royaume d’Israël, ceux qui échappèrent au désastre et restèrent en Palestine, se réunirent d’eux-mêmes aux habitants de Juda, abandonnèrent le culte des idoles et rendirent leurs hommages au vrai Dieu."
+    ]
+   ]
+  },
+  "commentary/tours/is/18": {
+   "1": [
+    [
+     "",
+     "Ce texte a beaucoup exercé la sagacité des commentateurs. Il y est question de l’Égypte et de cette partie de l’Éthiopie que nous avons indiquée dans une note précédente comme n’étant autre que le pays de Madian. Les Juifs avaient placé leur confiance dans le secours des habitants de ces contrées ; mais le Seigneur est seul la force de son peuple."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les légères nacelles construites avec les tiges du papyrus naviguaient sur le Nil, et se hasardaient même, à son embouchure dans la Méditerranée, sur des cours d’eau aussi dangereux que la mer."
+    ]
+   ]
+  },
+  "commentary/tours/is/19": {},
+  "commentary/tours/is/20": {
+   "2": [
+    [
+     "",
+     "Saint Jérôme admire l’humilité et l’obéissance de ce grand homme. Quoique d’illustre naissance, il ne fit pas difficulté, sur l’ordre de Dieu, de se montrer en public dans cet appareil de la mortification, prophétie en action. Ce spectacle était propre à produire une forte impression sur l’esprit des Israélites."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "À cette vue les Juifs, qui plaçaient leur espérance plutôt dans le secours des Égyptiens que dans la protection de Dieu, devaient être remplis de confusion."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Il s’agit ici de la Palestine. Pourquoi les Hébreux sont-ils dits habitants d’une île ? C’est parce que la sainte Écriture donne souvent le nom d’îles aux pays baignés par la mer."
+    ]
+   ]
+  },
+  "commentary/tours/is/21": {
+   "1": [
+    [
+     "",
+     "Cette prophétie est relative à Babylone et à la prise de cette ville par Cyrus, à la tête des Mèdes et des Perses."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Un an juste, comme le mercenaire compte l’année durant laquelle il s’est engagé à servir."
+    ]
+   ]
+  },
+  "commentary/tours/is/22": {
+   "1": [
+    [
+     "",
+     "Contre Jérusalem, dont une partie était située dans une vallée, quoique le temple fût sur un lieu élevé, sur le mont Moria, ou ⟦montagne de la Vision⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Au temps de la prophétie d’Isaïe, il y avait dans le temple ou dans le palais un favori du roi du nom de Sobna ; mais la plupart des interprètes pensent que c’était un homme indigne du haut rang où la faveur l’avait élevé."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Les clefs étaient le symbole de la puissance de l’intendant du temple ou du palais. On avait coutume de les attacher à l’épaule, suspendues à un cordon."
+    ]
+   ]
+  },
+  "commentary/tours/is/23": {
+   "1": [
+    [
+     "",
+     "Cette prophétie paraît avoir été révélée à Isaïe vers le temps où les Tyriens, enflés d’orgueil d’une insigne victoire qu’ils avaient remportée contre Salmanasar, attaquèrent les Israélites, vers l’an 717 avant Jésus-Christ."
+    ],
+    [
+     "",
+     "La ville de Tyr fut prise par Nabuchodonosor, vers l’an 586 avant Jésus-Christ ; il s’écoula donc environ un siècle et demi entre la prédiction et son accomplissement. Cette prophétie est aussi remarquable par la sublimité du langage que par la clarté de la prévision de l’avenir."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Tyr avait été bâtie par les Sidoniens ; c’est pourquoi elle est appelée fille de Sidon."
+    ]
+   ]
+  },
+  "commentary/tours/is/24": {
+   "1": [
+    [
+     "",
+     "Le pays donné aux descendants d’Abraham, la terre promise."
+    ]
+   ]
+  },
+  "commentary/tours/is/25": {
+   "6": [
+    [
+     "",
+     "Prophétie annonçant l’avènement du Messie et l’établissement de l’Église."
+    ]
+   ]
+  },
+  "commentary/tours/is/26": {},
+  "commentary/tours/is/27": {
+   "8": [
+    [
+     "",
+     "Dieu ne châtie pas de la même manière ses ennemis et ses enfants. Il punit ses ennemis selon la justice ; il redresse ses enfants en tempérant la justice par la miséricorde."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "La bonté de Dieu se manifeste toujours à l’égard du pécheur qui renonce au péché et fuit les occasions d’y retomber."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "En appliquant d’abord les prophéties aux divers changements du royaume de Juda, il ne faut pas oublier qu’elles regardent également et principalement les temps messianiques."
+    ]
+   ]
+  },
+  "commentary/tours/is/28": {
+   "1": [
+    [
+     "",
+     "La tribu d’Éphraïm péchait par orgueil. (Voy. Juges, xii, 1.) Depuis la fatale séparation des dix tribus, Éphraïm avait encore aggravé son péché. Jéroboam, premier auteur du schisme, était de la tribu d’Éphraïm. Cette prophétie s’applique aussi à Samarie, devenue la capitale du royaume d’Israël. Les habitants s’adonnaient à la bonne chère et vivaient dans l’oubli de Dieu. Leur gloire passera comme la fleur, dont l’éclat se ternit si vite."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les Juifs répétaient ces paroles des prophètes pour se moquer de leurs prédictions, comme si elles n’eussent dû jamais arriver. C’est une remarque de saint Jérôme."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ces impies se prétendent en sûreté contre la mort et contre l’enfer. S’ils tombent en quelque malheur, ils espèrent s’en tirer par le mensonge ou par quelque supercherie."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "C’est le plus souvent Jésus-Christ qui est désigné comme la pierre fondamentale dans les Écritures. (Voy. Ps. cxvii, 22. – Dan., ii, 34. – Zachar., iii, 9. – Act. des Ap., iv, 11. – Rom., ix, 33. – S. Pierre, I, ii, 6.)"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Locution proverbiale pour marquer que peu de personnes pourront échapper aux fléaux dont Dieu menace son peuple. Dans le sens direct, le prophète rappelle qu’il est impossible d’unir l’alliance de Dieu avec le culte des idoles ; on ne peut avoir société à la fois avec le Seigneur et avec le démon."
+    ]
+   ]
+  },
+  "commentary/tours/is/29": {
+   "2": [
+    [
+     "",
+     "Le prophète prend ici le mot ⟦Ariel⟧ en deux sens différents ; il signifie ⟦le lion de Dieu :⟧ c’est un des surnoms donnés à Jérusalem, et il désigne les descendants d’Ariel, de la tribu de Gad. (Voy. Nombres, xxvi, 17.)"
+    ]
+   ]
+  },
+  "commentary/tours/is/30": {
+   "1": [
+    [
+     "",
+     "Les Juifs, sans consulter le Seigneur, et même malgré sa défense, implorèrent le secours de l’Égypte contre les Assyriens. Dieu, par la bouche de son prophète, leur reproche de manquer de confiance en lui. La punition de leur faute fut sévère et ne se fit pas longtemps attendre. Isaïe exhorte avec force ses compatriotes à mettre leur espérance dans le Seigneur, qui, seul, peut les délivrer de leurs ennemis."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les Égyptiens ne purent résister aux attaques des Assyriens."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les Israélites avaient envoyé des présents aux princes d’Égypte pour acheter leur secours. Le prophète maudit les uns et les autres, et prédit l’inutilité de ces démarches."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "En signe de naufrage ou de détresse."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Manière d’exprimer l’abondance des récoltes."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Lorsque Dieu aura défait ces princes orgueilleux qui se confiaient dans leurs propres forces."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Vallée près de Jérusalem, appelée autrement ⟦Gehenna⟧, que le roi Ézéchias avait purifiée du culte des idoles. L’Écriture dit ici qu’il l’avait préparée pour y ensevelir les morts de l’armée des Assyriens ; non que ce fût son dessein, mais parce que Dieu la destinait à cet usage. C’est là que les Juifs consacraient leurs enfants à Moloch, en les faisant passer par le feu. (Voy. IV Rois, xxiii, 10.)"
+    ]
+   ]
+  },
+  "commentary/tours/is/31": {},
+  "commentary/tours/is/32": {
+   "1": [
+    [
+     "",
+     "Les interprètes appliquent cette prophétie au roi Ézéchias, qui est ici l’image de Jésus-Christ, et du règne de l’Évangile dans le monde."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Villes de Judée, qui mettez votre confiance dans vos forteresses et dans le secours des Égyptiens. C’est une nouvelle prophétie contre Jérusalem et contre les villes qui en dépendaient."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les quinze dernières années du règne d’Ézéchias furent tranquilles ; mais ces expressions se rapportent plus justement encore au temps du Prince de la paix, du Messie, selon l’interprétation des saints Pères."
+    ]
+   ]
+  },
+  "commentary/tours/is/33": {
+   "1": [
+    [
+     "",
+     "Ce chapitre, d’après saint Jérôme, concerne les Assyriens et l’armée de Sennachérib frappée par l’ange exterminateur. (IV Rois, xix, 35.)"
+    ]
+   ]
+  },
+  "commentary/tours/is/34": {
+   "6": [
+    [
+     "",
+     "Les agneaux sont la figure des gens du peuple, et les béliers celle des riches et des puissants."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Image effrayante des ravages du feu qui se propageront par tout le pays."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Les animaux désignés dans ce verset ne sont pas bien connus. Nous avons suivi la lettre de la Vulgate dans notre traduction. Il en est de même pour les satyres et la lamie."
+    ]
+   ]
+  },
+  "commentary/tours/is/35": {
+   "5": [
+    [
+     "",
+     "Jésus-Christ lui-même a fait l’application de ces paroles, dans un sens plus élevé, aux miracles qu’il opère extérieurement sur quelques-uns, intérieurement dans tous ceux qui profitent de la rédemption."
+    ]
+   ]
+  },
+  "commentary/tours/is/36": {
+   "1": [
+    [
+     "",
+     "Ce chapitre et les deux suivants ont été extraits presque mot pour mot du livre IV des Rois, ch. xviii, v. 13, et ch. xix et xx, afin de renfermer dans ce livre-ci ce qui concernait les discours et les actions d’Isaïe II Paralip., ch. xxxii, v. 1 et suiv., et Eccli., ch. xlviii, v. 20 et suiv."
+    ]
+   ]
+  },
+  "commentary/tours/is/37": {},
+  "commentary/tours/is/38": {
+   "10": [
+    [
+     "",
+     "Ézéchias avait alors environ trente-neuf ans."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Je ne laisserai pas de postérité après moi. Ainsi saint Jérôme et plusieurs autres Pères ont-ils entendu ce passage. Pour un prince très pieux c’était une grande douleur de ne pouvoir compter le Messie parmi ses descendants."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dieu avait promis par la bouche du prophète de délivrer son peuple de la main des Assyriens."
+    ]
+   ]
+  },
+  "commentary/tours/is/39": {
+   "2": [
+    [
+     "",
+     "Au sujet de cette ambassade, voy. IV Rois, xx, 12."
+    ]
+   ]
+  },
+  "commentary/tours/is/40": {
+   "2": [
+    [
+     "",
+     "Saint Ambroise entend ce passage dans le même sens : Jérusalem a été rudement châtiée ; c’est pourquoi le Seigneur est disposé à la miséricorde à son égard et lui pardonne ses péchés."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les péchés des Israélites sont effacés, les captifs vont reprendre le chemin de leur patrie."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Tout ce que contient la terre ne suffirait pas à faire un sacrifice digne de la souveraine majesté de Dieu."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le prophète emploie ce langage pour prémunir le peuple de Dieu contre les dangers de l’idolâtrie, dont il fait ressortir la vanité."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Tel est le langage des incrédules et des ingrats dans tous les temps. Mais Dieu, par sa providence, dans sa justice ou sa miséricorde, montre évidemment qu’il récompense la vertu et punit le crime."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Dieu, dans sa sagesse infinie, agit quand il le juge à propos et de la manière qui lui convient."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Cette prophétie s’adresse aux Juifs de la captivité. Elle s’applique également et d’une manière encore plus frappante à la société chrétienne délivrée par Jésus-Christ de la servitude du démon : tel est le sentiment des saints Pères."
+    ]
+   ]
+  },
+  "commentary/tours/is/41": {
+   "1": [
+    [
+     "",
+     "Ordinairement dans l’Écriture on donne ce nom aux nations étrangères voisines de la Judée et aux gentils."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le prophète continue de montrer le néant des idoles. Le plus souvent les idoles, quand elles étaient d’assez grande dimension, étaient de bois, qu’on recouvrait de lames métalliques soudées avec soin ; on fixait enfin la statue, à l’aide de clous, dans l’endroit où elle devait rester exposée."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "C’est le mot employé dans l’Exode, ch. xxv, v. 10. Le bois de sétim passait pour être incorruptible."
+    ]
+   ]
+  },
+  "commentary/tours/is/42": {
+   "7": [
+    [
+     "",
+     "L’accomplissement entier de cette prophétie se rapporte à Jésus-Christ. (S. Matth., xii, 18.) Dans le sens premier, elle s’applique à Cyrus, le libérateur du peuple d’Israël ; mais il y a dans ce sens plusieurs versets qu’il est difficile d’exprimer en les rapportant uniquement à ce prince."
+    ]
+   ]
+  },
+  "commentary/tours/is/43": {},
+  "commentary/tours/is/44": {
+   "28": [
+    [
+     "",
+     "Plus de cent cinquante ans avant l’événement, le prophète appelle Cyrus par son nom. Au rapport des historiens, Cyrus aurait fait entendre cette maxime remarquable : Un bon prince et un bon pasteur ont les mêmes devoirs à remplir."
+    ]
+   ]
+  },
+  "commentary/tours/is/45": {
+   "1": [
+    [
+     "",
+     "Dieu appelle Cyrus son christ, c’est-à-dire son oint, parce que c’est lui qui lui a mis la couronne sur la tête, et qui l’a rendu le monarque d’une des plus grandes parties du monde, afin qu’il devint ensuite le libérateur de son peuple."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "C’est-à-dire des idoles."
+    ]
+   ]
+  },
+  "commentary/tours/is/46": {
+   "1": [
+    [
+     "",
+     "Bel et Nabo étaient les deux idoles principales des Babyloniens."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Je vous comblerai toujours des marques les plus insignes de ma tendresse."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Cyrus, roi des Perses, viendra aussi vite qu’un oiseau de proie."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le prophète prédit en même temps la captivité et la délivrance. Il cherche à effrayer les pécheurs et à consoler les justes."
+    ]
+   ]
+  },
+  "commentary/tours/is/47": {
+   "2": [
+    [
+     "",
+     "C’est un des travaux auxquels on condamnait les esclaves ; ce qui dépeint le triste état de servitude auquel les peuples de Babylone seront réduits."
+    ],
+    [
+     "",
+     "Lorsque vous serez emmenée en captivité, vous serez obligée de passer les neuves à gué et de vous mettre dans un état honteux de nudité."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Babylone avait mis sa confiance dans ses richesses, le nombre de ses habitants, son trafic, sa puissance et ses enchanteurs : au jour de la vengeance de Dieu toutes ces choses lui seront inutiles pour la protéger. Ses astrologues, si habiles à lire dans les astres, n’ont pas même pu connaître les malheurs qui la menaçaient."
+    ]
+   ]
+  },
+  "commentary/tours/is/48": {
+   "3": [
+    [
+     "",
+     "En rappelant aux Israélites la fidélité avec laquelle il a accompli toutes ses promesses, Dieu veut leur montrer qu’ils lui devront encore leur délivrance de la captivité."
+    ]
+   ]
+  },
+  "commentary/tours/is/49": {
+   "8": [
+    [
+     "",
+     "Isaïe n’attribue pas simplement ce temps de salut à la délivrance de la servitude temporelle des Juifs par Cyrus ; mais il a en vue les temps de salut établis par Jésus-Christ, qui ont été pour toutes les nations, par rapport à l’âme, de véritables temps de salut ; c’est le sens que saint Paul donne à ces paroles, II Cor., ch. vi, v. 2."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Allusion à une pratique des Orientaux de porter sans cesse à la main l’image d’un objet qu’ils tiennent à ne jamais oublier."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "C’est-à-dire que les chefs, les principaux des familles ou des tribus, à leur retour de la captivité, seront surpris de voir revenir un nombre prodigieux d’enfants et de petits-enfants de différents lieux où leurs pères avaient été dispersés."
+    ]
+   ]
+  },
+  "commentary/tours/is/50": {},
+  "commentary/tours/is/51": {
+   "23": [
+    [
+     "",
+     "Les Orientaux faisaient gloire de fouler aux pieds les corps des vaincus ; Josué agit de la sorte en quelques occasions. (Jos., x, 24.) Le Psalmiste semble aussi faire allusion à cette coutume, lorsque Dieu le Père dit à son Fils qu’il réduira ses ennemis à lui servir de marchepied. (Ps. cxx, 2.) Quelques bas-reliefs découverts sur l’emplacement de Ninive représentent le fait. Les vaincus sont couchés à terre, ou appuyés sur les mains et sur les genoux, et les vainqueurs posent le pied sur eux."
+    ]
+   ]
+  },
+  "commentary/tours/is/52": {
+   "2": [
+    [
+     "",
+     "Dieu exhorte ici son peuple, par avance, à sortir de la captivité de Babylone où il devait être un jour, et il le fait souvenir, pour cette raison, de la première captivité où il avait été réduit en Égypte, et dont Dieu l’avait tiré d’une manière miraculeuse."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ce texte a rapport à ce que dit l’apôtre saint Paul (Hébr., i, 1 et 2), que Dieu a parlé à nos pères par ses prophètes, mais qu’il nous a parlé en ces derniers temps par son Fils."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Par rapport au temps auquel parlait le prophète, ce qu’il dit ici regarde la bonne nouvelle qu’il annonçait de la délivrance de la captivité où le peuple de Dieu devait être exposé sous les rois d’Assyrie et des Chaldéens ; mais dans un sens futur et plus essentiellement véritable, il s’agissait de la prédication et des prédicateurs de l’Évangile de Jésus-Christ. (Voy. Rom., x, 15.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Cette prophétie se rapporte directement à Jésus-Christ, et non à Cyrus. Toutes les paroles inspirées sont ici d’une telle précision, dit saint Augustin, qu’elles n’ont pas besoin de commentaire."
+    ]
+   ]
+  },
+  "commentary/tours/is/53": {
+   "2": [
+    [
+     "",
+     "Isaïe ne pouvait tracer un tableau plus saisissant de vérité des souffrances et de la passion de Jésus-Christ."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le sens de ce verset est obscur. Ant. Martini, dans sa traduction de la Bible en italien, donne le commentaire suivant : « Le Père, en récompense de la mort de son Fils, lui soumettra les impies, pour en faire des hommes pieux et croyants : ce sera le grand triomphe de la mort du Christ. Le Père lui donnera également les riches, pour en faire de vrais et parfaits disciples : ce sera une grande victoire de la croix de Jésus-Christ d’attirer les riches et les puissants du siècle. »"
+    ]
+   ]
+  },
+  "commentary/tours/is/54": {},
+  "commentary/tours/is/55": {
+   "1": [
+    [
+     "",
+     "Dieu invite les hommes à venir se désaltérer aux eaux de sa grâce, dont les sacrements sont les canaux. Le vin marque la force que nous puisons dans le secours divin, et le lait signifie la bonté de Dieu pour ses enfants. Dans la primitive Église, c’était un usage qui se conserva longtemps, de donner aux nouveaux baptisés du lait et du vin en signe des grâces qu’ils avaient reçues."
+    ]
+   ]
+  },
+  "commentary/tours/is/56": {
+   "2": [
+    [
+     "",
+     "Isaïe fait voir ce que le Fils de Dieu a souvent montré pendant sa vie, que l’observation du sabbat consiste non à ne rien faire du tout, mais à s’abstenir de toute œuvre servile, et surtout des pêchés, qui nous rendent esclaves de nos passions, et à faire des œuvres dignes de la sainteté de Dieu."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ceux qui, sous la loi de l’Évangile et par un motif surnaturel, pratiquent la chasteté, recevront une récompense magnifique. S’ils ne peuvent perpétuer leur nom sur la terre par leurs enfants, Dieu leur donnera un nom qui ne périra pas et une gloire qui se prolongera dans l’éternité."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Condamnation en termes énergiques des pasteurs spirituels qui ne veillent pas sur le troupeau confié à leur garde, qui ne reprennent pas de leurs défauts les personnes placées sous leur direction, et ne leur font pas connaître les dangers à éviter."
+    ]
+   ]
+  },
+  "commentary/tours/is/57": {
+   "5": [
+    [
+     "",
+     "Beaucoup d’Israélites adonnés aux superstitions païennes se livraient aux débauches qui faisaient partie du culte des idoles, et faisaient passer leurs enfants par le feu, en l’honneur de Baal et de Moloch. (Voy. IV Rois, xvii, 17.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Allusion aux repas sacrés qui suivaient les sacrifices."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Parfum consacré aux idoles et en particulier à Moloch, dont le nom signifie roi."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les méchants cherchent leur repos dans leurs désordres et dans l’étourdissement des passions ; mais ils ne le trouveront pas. Cette inquiétude est la première punition de leurs péchés."
+    ]
+   ]
+  },
+  "commentary/tours/is/58": {
+   "1": [
+    [
+     "",
+     "Afin qu’elle fasse de dignes fruits de pénitence."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Parce que, lors même que vous jeûnez, vous ne laissez pas de pécher en préférant votre propre volonté à la loi de Dieu, et en demandant ce qui vous appartient avec une extrême dureté."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le vrai jeûne, dit saint Ambroise, consiste à s’éloigner du mal, à réprimer sa langue, la colère et les passions, et à s’abstenir de la calomnie. Le jeûne qui comprend tous les autres, dit saint Augustin, c’est de se priver des plaisirs illicites du siècle."
+    ]
+   ]
+  },
+  "commentary/tours/is/59": {
+   "2": [
+    [
+     "",
+     "Ce n’est pas la miséricorde de Dieu qui tarde à nous secourir ; c’est nous, par nos péchés, qui arrêtons les effets de la bonté divine."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les innocents étaient accablés et opprimés par la calomnie et par la violence des puissants et des impies."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "La Vulgate suit ici l’hébreu. Saint Paul (Rom., xi, 26) a lu autrement : « Il sortira de Sion un libérateur qui bannira l’impiété de Jacob. » Mais de quelque manière qu’on lise, ce passage peut avoir également deux sens prophétiques : le premier s’applique à Cyrus, qui a délivré Sion de sa captivité ; et le second, d’une manière plus exacte, à Jésus-Christ, le Sauveur sorti de Sion, qui a délivré pour toujours le peuple juif de l’esclavage et de la servitude du péché."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Cette prophétie se rapporte à la nouvelle alliance, aux promesses de l’Évangile, à la perpétuité et à l’infaillibilité de l’Église."
+    ]
+   ]
+  },
+  "commentary/tours/is/60": {
+   "3": [
+    [
+     "",
+     "Cette belle prophétie ne saurait avoir son application entière dans la restauration du royaume de Juda après la captivité de Babylone ; elle est relative surtout au royaume spirituel de Jésus-Christ. La lumière de l’Évangile éclairera tous les peuples ; une immense multitude se convertira à la foi véritable, et formera la population privilégiée de la Jérusalem nouvelle."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le prophète nomme ici quelques nations, pour toutes les nations de la terre. Madian, Épha, Cédar et Nabajoth sont des tribus arabes."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "C’est-à-dire le temple."
+    ]
+   ]
+  },
+  "commentary/tours/is/61": {
+   "1": [
+    [
+     "",
+     "Quoique ce passage puisse s’appliquer à la liberté qu’Isaïe était chargé d’annoncer aux Juifs fidèles, et à ceux qui s’étaient convertis dans le temps de la captivité, on ne peut douter qu’il ne s’entende plus véritablement de la prédication que Jésus-Christ devait faire de son Évangile aux Juifs, puisque Jésus-Christ lui-même (S. Luc, iv, 16) l’explique ainsi. Étant venu à Nazareth, et étant entré dans une synagogue, il prit le livre des Écritures, et, l’ayant ouvert, il tomba sur cet endroit et le lut, et assura que le temps de l’accomplissement de cette prophétie était arrivé en sa personne."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le prophète appelle double confusion d’être éloigné et du temple et de sa patrie."
+    ]
+   ]
+  },
+  "commentary/tours/is/62": {
+   "11": [
+    [
+     "",
+     "Ce chapitre, comme les précédents, est rempli de promesses relatives au Messie, à Jésus-Christ."
+    ]
+   ]
+  },
+  "commentary/tours/is/63": {
+   "3": [
+    [
+     "",
+     "Fouler le pressoir est l’image d’un combat sanglant. La robe teinte de sang, suivant plusieurs saints Pères, figure les souffrances et la mort du Calvaire par lesquelles le Sauveur a vaincu le monde et l’enfer."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Littéralement, l’Ange de sa face, c’est-à-dire lui-même, ou le Fils de Dieu, le Christ."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Votre peuple saint a été presque anéanti par vos ennemis, qui, non contents d’avoir exterminé vos serviteurs, ont profané votre temple."
+    ]
+   ]
+  },
+  "commentary/tours/is/64": {
+   "1": [
+    [
+     "",
+     "Le prophète fait allusion à la descente du Seigneur sur le mont Sinaï, au milieu des tremblements de terre, des orages et des éclairs. (Voy. Exode, xix, 18.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Comme la cire fond devant le feu, selon la version des Septante."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les merveilles et les biens que vous préparez, que vous avez promis d’accomplir dans la suite des siècles, qui ont fait l’objet de l’attente et de l’espérance des fidèles, ces merveilles, selon saint Paul (I Cor., ii, 9), sont l’incarnation du Verbe éternel, sa vie et sa mort, que personne n’avait pu comprendre, et dont tous les mystères avaient été prédits sous les figures et les ombres de l’Ancien Testament."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Dans un sens prophétique, Isaïe suppose arrivé ce qu’il ne faisait encore que prédire et ce qui ne devait s’accomplir que plus de cent cinquante ans après lui."
+    ]
+   ]
+  },
+  "commentary/tours/is/65": {
+   "1": [
+    [
+     "",
+     "L’apôtre saint Paul se sert des mêmes paroles contre les Juifs incrédules, qui ne voulaient pas reconnaître Jésus-Christ, pendant que les gentils faisaient gloire d’embrasser son Évangile. (Voy. Rom., x, 19 et suiv.)"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Élevés malgré la défense de la loi."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Cet autre nom est celui que Jésus-Christ est venu apporter sur la terre. Les vrais serviteurs de Dieu sont les chrétiens."
+    ]
+   ]
+  },
+  "commentary/tours/is/66": {
+   "3": [
+    [
+     "",
+     "Pour me l’immoler comme à Moloch. Vos sacrifices sont des meurtres ; ce sont des actes d’impiété par la disposition criminelle avec laquelle ils me sont offerts, plutôt que des marques d’un culte sincère que vous me rendez."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le prophète compare à un enfantement subit la promptitude avec laquelle la Judée et la ville de Jérusalem furent repeuplées aussitôt que la liberté d’y revenir fut accordée aux Juifs."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Ce qui est rapporté dans ce verset et les suivants ne s’est parfaitement accompli qu’à l’avénement de Jésus-Christ ; mais Isaïe, en annonçant le retour des Juifs des lieux où ils avaient été dispersés, et la publication de l’édit de Cyrus touchant leur liberté, prédit la publication de l’Évangile de Jésus-Christ, et la conversion des gentils et des Juifs."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Ce signe n’est autre que l’étendard de la croix."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Le sacerdoce nouveau, celui de la nouvelle alliance."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Sous la loi de grâce, il y aura des adorateurs du vrai Dieu qui se succèderont sans interruption."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,902 @@
+{
+ "documents": {
+  "commentary/fillion/ne": {
+   "introduction": [
+    "# Néhémie ou Livre II d'Esdras",
+    "# INTRODUCTION",
+    "1° ⟦Le nom et l’auteur du livre.⟧ – Nous avons expliqué plus haut⸨1⸩ les mots qui et ⟦Esdræ secundus dicitur⟧, ajoutés dans la Vulgate au titre principal, ⟦Liber Nehemiæ⟧, par manière de sous-titre.",
+    "Ce titre principal, que saint Jérôme paraît avoir été le premier à employer⸨2⸩, indique tout à la fois l’auteur et le héros du livre. Il n’y a pas à douter, en effet, que Néhémie (en hébreu : ⟦Néhémiah⟧) n’ait lui-même composé les pages de la Bible qui portent son nom. La première ligne le marque clairement : ⟦Verba Nehemiæ, filii Helchiæ⟧ (Neh. I, 1). La dernière ligne, ⟦Memento mei, Deus meus, in bonum⟧ (xiii, 31), qui reproduit une pieuse aspiration souvent insérée dans le récit⸨3⸩, l’exprime très clairement aussi, et on l’a justement regardée « comme la signature de l’auteur ». Et un grand nombre des détails contenus entre ces deux lignes, présentés sous la forme d’autobiographie et, pour ainsi dire, de mémoires, fournissent une démonstration identique. Aussi admet-on universellement que Néhémie est l’auteur des sept premiers chapitres, et au moins d’une portion considérable des trois derniers (xi-xiii). Quant aux doutes qui ont été formulés, surtout à propos des chapitres viii, ix et x, ils ne sont pas appuyés sur des bases bien sérieuses. Nous n’hésitons pas à revendiquer en faveur de Néhémie la composition du livre entier. 1° Le style et le genre de l’écrivain sont les mêmes dans toutes les parties de l’écrit. 2 L’emploi successif des pronoms de la première et de la troisième personne n’a pas plus de portée ici qu’au livre d’Esdras⸨4⸩. 3° Si, aux chapitres viii-x, Esdras joue le rôle principal, tandis que Néhémie passe au second rang, ce fait s’explique de lui-même : n’était-il pas dans l’ordre que le laïque, quel que fût son titre officiel, s’effaçât devant le prêtre ? 4° Il est vrai que la liste sacerdotale insérée au chapitre xii, vers. 1 et ss., va pour quelques noms (vers. 10-11, 22-23)⸨5⸩ au delà de l’époque où vivait Néhémie ; mais les meilleurs exegetes admettent que ces versets ont été ajoutés plus tard à la liste par une main étrangère. 5° Les critiques qui n’admettent pas la composition intégrale du livre par Néhémie ne peuvent tomber d’accord pour désigner les passages qui ne seraient pas de lui, d’après leur hypothèse.",
+    "2° ⟦Sujet traité, but, division.⟧ – Cet écrit se compose de divers récits, qui décrivent la manière dont Néhémie contribua, pour sa part, au rétablissement de la théocratie après la captivité de Babylone, et comment il acheva l’œuvre si heureusement inaugurée par Zorobabel et continuée par Esdras. Zorobabel avait rétabli le culte et reconstruit le temple ; Esdras avait inculqué de toutes ses forces la pratique fidèle de la loi mosaïque : l’œuvre de Néhémie consista surtout à relever les murs de Jérusalem et à renouveler l’alliance d’Israël avec son Dieu. Son livre est ainsi très étroitement lié à celui d’Esdras⸨6⸩, s’ouvrant là où celui-ci finissait, après un intervalle de seulement treize ans, et racontant comme lui les principaux épisodes de la reconstitution du peuple juif à Jérusalem et en Palestine, après l’exil. La période embrassée par l’écrivain sacré n’est que d’environ douze ans : depuis la vingtième jusqu’à la trente-deuxième année d’Artaxerces Longue-Main⸨7⸩, c’est-à-dire de 445 à 433 avant J.-C.",
+    "Récits isolés, avons-nous dit plus haut : car, ici non plus, l’histoire n’est rien moins que complète. Néhémie, comme ses devanciers, ne relate que les faits qui vont droit à son but ; savoir : les principaux événements de la première année, avec quelques traits plus récents. Ce but, c’est aussi de montrer l’accomplissement des promesses de Dieu, par la restauration de Jérusalem et du culte sacré.",
+    "Trois sections principales : 1° le premier voyage de Néhémie à Jérusalem, et la reconstruction des murs de la ville (I, 1-VII, 3) ; 2° quelques réformes religieuses et politiques, afin d’assurer, sous toutes les formes, la prospérité du peuple (VII, 4-XII, 42) ; 3° second voyage de Néhémie à Jérusalem, et nouvelles mesures pour consolider les réformes antérieures (XII, 43-XIII, 31)⸨8⸩.",
+    "3° Le caractère du livre de Néhémie est généralement le même que celui du livre d’Esdras, soit pour le fond, soit pour le style. Le récit est intéressant, pittoresque, et jette une vive lumière sur l’état de Jérusalem et du peuple juif à cette époque, comme aussi sur la race samaritaine et l’administration des provinces persanes. Partout une admirable candeur, qui est une garantie vivante de la véracité du narrateur. Tout est écrit en hébreu, avec un certain nombre d’expressions et de tournures propres à Néhémie⸨9⸩."
+   ],
+   "notes": [
+    "Voyez la page 239.",
+    "⟦Epist. ad Paulinam.⟧",
+    "Cf. v, 19 ; vi 14 ; xiii, 14, 22, 29, 31.",
+    "Voyez la page 239.",
+    "Voyez le commentaire.",
+    "Voyez la page 239.",
+    "Comp. I, 1.",
+    "Voyez les détails de la division dans le commentaire et dans notre Biblia sacra, p. 454 et ss.",
+    "Les ouvrages à consulter sont les mêmes que pour le livre d’Esdras."
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/ne/1": {
+   "1": [
+    [
+     "",
+     "SECTION I. – PREMIER VOYAGE DE NÉHÉMIE À JÉRUSALEM, ET RECONSTRUCTION DES MURS DE LA VILLE. I, 1 – VII, 3."
+    ],
+    [
+     "",
+     "§ 1. – ⟦Le roi Artaxercès autorise Néhémie à rebâtir Jérusalem.⟧ I, 1 – II, 10."
+    ],
+    [
+     "",
+     "1° Titre du livre. I, 1ᵃ."
+    ],
+    [
+     "",
+     "CHAP. I. – ⟦Verba…⟧ Inscription fréquemment placée en tête des écrits prophétiques (cf. Jer. I, 1 ; Ez. I, 1, etc.) ; parmi les livres historiques, celui de Néhémie est le seul qui en soit muni. – ⟦Nehemiae.⟧ Ce nom paraît avoir été alors assez commun (cf. III, 16 ; VII, 7 ; Esdr. II, 2). D’après les conjectures autorisées d’Eusèbe et de saint Jérôme, Néhémie appartenait à la tribu de Juda. Il est certain, du moins, que sa famille avait résidé à Jérusalem. Cf. II, 3. C’est par suite d’une erreur de traduction qu’il est appelé prêtre dans la Vulgate, au passage II Mach. I, 21 (voyez la note) ; il était simple laïque."
+    ],
+    [
+     "",
+     "2° Douleur de Néhémie en apprenant le malheureux état de Jérusalem. I, 1ᵇ-4."
+    ],
+    [
+     "",
+     "1ᵇ-2. Introduction : l’occasion. – ⟦Et factum est.⟧ Hébr. : ⟦vayy’ht.⟧ Sur cette conjonction et mise en avant d’un livre, voyez les notes de Jos. I, 1 ; Jud. I, 1 ; Ruth, I, 1, etc. – ⟦Mense casleu.⟧ En hébr. : ⟦kisleo⟧ ; le neuvième mois de l’année juive, correspondant à la fin de novembre et à une grande partie de décembre. Cf. Esdr. X, 9 et la note ; Zach. VII, 1, etc. – ⟦Anno…⟧ : la vingtième année du roi Artaxercès Longue-Main, comme il sera dit bientôt formellement. Cf. II, 2. Elle équivaut à l’an 445 avant J.-C., Artaxercès Longue-Main étant monté sur le trône en 465 (il régna jusqu’en 425). – ⟦In Susis.⟧ Ville célèbre, dont le nom hébreu était ⟦Šušān⟧ ; capitale de la Susiane et résidence favorite des rois de Perse. Cf. Esth. I, 2, 5. Voyez l’⟦Atl. géogr.⟧, pl. VIII et IX. Darius, fils d’Hystaspe, y construisit un magnifique palais, dont on admire encore les ruines. – ⟦Castro.⟧ L’hébreu ⟦birah⟧ désigne un palais fortifié, servant de citadelle. Comp. Esdr. VI, 2, et le commentaire. – ⟦Et venit…⟧ : de Jérusalem à Suse. Le motif spécial du voyage n’est pas indiqué. – ⟦Unus de fratribus.⟧ Frère dans le sens strict, ce semble. Cf. VII, 2. – ⟦Interrogavi…⟧ Double question de Néhémie, portant d’abord sur les habitants (de Judæis), puis sur la ville (Jerusalem)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Tristes nouvelles. – ⟦Dixerunt…⟧ La réponse suit le même ordre que la question : ⟦qui remanserunt…⟧ (vers. 3ᵃ) ; ⟦murus Jerusalem…⟧ (vers. 3ᵇ). – ⟦In provincia⟧ : la Judée, qui était alors une province persane. Cf. Esdr. II, 1, et la note. – ⟦Murus… dissipatus⟧ : par Nabuchodonosor. Cf. IV Reg. XXV, 10 ; Jer. LII, 14. Esdras avait essayé de relever les remparts de Jérusalem, mais les intrigues des Samaritains arrêtèrent l’œuvre à son début. Cf. Esdr. IV, 12-16. – ⟦Portæ… combustæ⟧. Ce détail n’avait pas été signalé par les historiens précédents."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Vive douleur de Néhémie. – ⟦Sedi, flevi…⟧ Traits pathétiques. – ⟦Dei cæli⟧. Ce titre revient assez souvent dans le livre de Néhémie. Cf. vers. 5 ; II, 4, 20, etc. On a pensé qu’il aurait été emprunté aux Persans, chez qui il est d’un emploi très usuel. Comp. II Par. xxxvi, 23 ; Esdr. I, 2, 6, 10 ; VII, 12, 21, 28. – ⟦Jejunabam⟧. Comme Esdras, Daniel et Esther, en des circonstances analogues. À cette époque du judaïsme, le jeûne de dévotion était d’un fréquent usage."
+    ],
+    [
+     "",
+     "Belle supplication, qui fait de nombreux emprunts aux saints livres. En voici la marche générale : vers. 5-6ᵉ, invocation solennelle, pour attirer l’attention divine ; vers. 6ᵇ-7, humble confession ; vers. 8-10, appel aux promesses du Seigneur ; vers. 11, la requête proprement dite."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "3° Ardente prière de Néhémie. I, 5-11."
+    ],
+    [
+     "",
+     "⟦Magnetique terribilis⟧. Cf. Deut. VII, 21, etc. Cette appellation sera réitérée plus bas, IV, 14, et IX, 32. – ⟦Qui custodis pactum⟧. Cf. Deut. VII, 9. L’alliance par excellence, contractée au Sinaï entre Jéhovah et son peuple. – ⟦Verbi quad… Moysi⟧ (vers. 8). Allusion qui peut se rapporter à divers passages, tels que Lev. xxvi, 33-45 ; Deut. IV, 25-31 ; xxx, 1-5, etc., dont elle résume les promesses et les menaces. – ⟦Ipsi servi tui⟧ (vers. 10). Motif puissant et délicat sur lequel s’appuie la requête. – ⟦Dirige… hodie⟧ (vers. 11). « Aujourd’hui, » car c’est le plus tôt possible, selon que s’y prêterait les circonstances, que Néhémie souhaitait de réaliser son pieux et hardi projet. – ⟦Ante virum hunc⟧ : le roi Artaxercès, d’après le contexte (II, 1). – ⟦Ego… pincerna…⟧ Rôle de confiance, qui permettait d’aborder aisément et avec une certaine intimité la personne du monarque. Les rois de Perse avaient de nombreux échansons, qui remplissaient sans doute leurs fonctions à tour de rôle."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/2": {
+   "1": [
+    [
+     "",
+     "4° Néhémie se met en route pour Jérusalem, muni de lettres royales. II, 1-10."
+    ],
+    [
+     "",
+     "CHAP. II. – 1. Transition et introduction. – In mense nisan. Le premier mois de l’année juive, autrefois appelé 'abib (cf. Ex. XII, 2). Néhémie dut ainsi attendre quatre mois avant d’adresser au roi sa demande. Voyez I, 1, et le commentaire. – Artaxerxis regis : Artaxercès Longue-Main, comme il est universellement admis. Cf. Esdr. VI, 14 ; VII, 1, et les notes. – Levavi…, dedi… Détails pittoresques. Voyez l’Alt. arch., pl. XXII, fig. 8 ; pl. XXIV, fig. 2, 3, 4. – Eram languidus : par suite de sa violente tristesse."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Néhémie fait appel à la bonté du roi en faveur des Juifs. – Quare vultus… tristis… ? « Un air triste n’était jamais toléré en présence du roi, et quoique Artaxercès eût un caractère plus doux que tout autre monarque persan, le ton de sa question montrait que, sous ce rapport, il ne différait pas des autres. » De là l’impression de frayeur que ressentit Néhémie : timui valde… Il n’était pas possible d’étudier une question si directe, et quelle réponse faire au roi sans l’offenser ? – Rex, in æternum… Antique formule de respect. Cf. III Reg. I, 31. – Quare non mœreat… (vers. 3). Néhémie va droit au fait, et expose simplement le motif de son chagrin, non toutefois sans donner à ses paroles une tournure habile et touchante, capable d’influencer le roi. – Domus sepulcorum… Les Persans respectaient particulièrement les tombeaux : ainsi présenté, l’appel de l’échanson juif devenait très convaincant. – Pro qua re postulas ? Le roi aussi va droit au fait, et au côté pratique de la circonstance. – Et oravi. Prière mentale rapide, qui suppose dans Néhémie de grandes habitudes de piété et d’union avec Dieu. Cf. vers. 8 ; IV, 9 ; VI, 14 ; VII, 4, etc. – Ædificabo eam (vers. 5) : c’est la ville entière, et point seulement le tombeau de sa famille, que Néhémie demande la permission de reconstruire. – Regina quæ sedebat. Trait pittoresque, qu’on croirait directement reproduit sur les monuments anciens. Voyez l’Atl. arch., pl. LXXXII, fig. 4. Quoique les rois persans pratiquassent la polygamie, l’une de leurs femmes portait le titre de reine : Damaspia eut cet honneur sous Artaxercès Longue-Main. Cf. Otésias, Exe. Pers., 44. Nous savons aussi par Hérodote, IX, 110, que la reine prenait part quelquefois aux repas du roi. – Constitui… tempus. Probablement un temps assez limité. L’absence de Néhémie dura néanmoins douze années entières (cf. v, 14), ayant été prolongée par les circonstances. – Regionis trans flumen. C.-à-d. les districts situés à l’ouest de l’Euphrate. Cf. Esdr. VIII, 36. – Custodem… regis (vers. 8). Dans le texte, l’équivalent du mot saltus est pardès, nom d’origine persane (zend : pairidaéça), dont les Grecs ont fait πραδώσος, et nous « paradis », à la suite des Latins. Outre ce passage, il n’est employé que deux autres fois dans la Bible : Eccl. II, 5, et Cant. IV, 13. Il désigne un lieu planté d’arbres, un parc. Le roi de Perse avait donc un parc aux environs de Jérusalem, peut-être au sud-est de la ville, à l’endroit où se trouvaient autrefois les jardins de Salomon. Cf. Josèphe, Ant., VIII, 7, 3. – Portas turris domus. Dans l’hébreu : les portes de la forteresse (birah, voyez I, 1, et la note) de la maison (de Dieu). Il s’agit donc de la forteresse qui protégeait le temple au nord-ouest, nommée plus tard citadelle Antonia. Elle est mentionnée ici pour la première fois : il en sera souvent question aux livres des Machabées. Voyez l’Atl. arch., pl. XCIX, fig. 1 et 2, et l’Atl. géogr., pl. XIV, XV. – Domum quam ingressus : la maison qui devait servir de résidence à Néhémie. – Manum Dei… bonam. Sur cette expression pleine de foi, voyez Esdr. VII, 6, 9, 28 ; VIII, 22."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le voyage de Néhémie. Il n’est pas raconté en détail ; nous en apprenons du moins les circonstances principales. – Principes militum… : escorte que Néhémie avait acceptée du roi, car il voyageait à peu près seul, et non, comme Esdras, avec une caravane considérable, capable de se défendre. Cf. Esdr. VIII, 22. – Sanaballat (plus exactement, Sanballat) paraît être un nom d’origine babylonienne. L’ennemi acharné des Juifs qu’il désigne dans ce livre était un personnage influent, peut-être même le gouverneur officiel de la Samarie. Cf. IV, 2. – Horonites signifie probablement : de Béthoron. Cf. Jos. XVI, 3, 5 ; II Par. VIII, 5. – Tobias… Ammanites : c’était, croit-on, le secrétaire de Sanaballat. Cf. VI, 17-19. Du moins, ils nourrissaient l’un et l’autre les mêmes sentiments d’hostilité et de basse jalousie contre le peuple de Dieu, ainsi que le constate Néhémie avec une certaine emphase : contristati… afflictione…"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "§ II. – Néhémie rétablit les remparts de Jérusalem. II, 11 – III, 31."
+    ],
+    [
+     "",
+     "1° Inspection des murs. II, 11-15."
+    ],
+    [
+     "",
+     "Carrière de Néhémie à Jérusalem. – Tribus diebus. Trois jours consacrés au repos et au recueillement. Cf. Esdr. VIII, 32."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "L’inspection. Détails très pittoresques, qui dénotent vraiment le témoin oculaire. – Nocte. Cette circonstance est mentionnée à trois reprises (cf. vers. 13 et 15). Néhémie tenait à ce que son dessein demeurât secret le plus longtemps possible, à cause de la haine des ennemis de sa nation. Cf. vers. 10. De là aussi la réflexion : non indicavi… – Jumentum non erat… Il était seul à cheval, et ses compagnons le suivaient à pied : toujours pour le même motif, ne pas trop attirer l’attention. – Les versets 13-15 décrivent l’itinéraire suivi par Néhémie et ses compagnons. Voyez l’Atl. géogr., pl. XIV et XV. Ils sortirent de la ville per portam Vallis, à l’ouest, probablement sur le site actuel de la porte de Jaffa (note de II Par. XXVI, 9). – Ante fontem Draconis. Cette source n’est pas mentionnée ailleurs. Elle est sans doute représentée par le Birket-Mamilla ou par le Birket-es-Soultán. – Ad portam Stercoris. Porte ainsi nommée parce qu’on sortait de ce côté les immondices de Jérusalem, pour les jeter dans la vallée d’Hinnom. Elle était à l’angle sud-ouest des remparts. – Considerabam… : trait bien pathétique. – Portam Fontis. À l’est et tout auprès de la piscine de Siloé, qui lui donnait son nom. Voilà donc Néhémie et son escorte au sud-est de la ville. – Aquæductum Regis : vraisemblablement, le réservoir même de Siloé (dans l’hébreu : le réservoir du roi). – Non erat locus jumento : à cause des décombres accumulés en cet endroit. – Et ascendi (vers. 15) : à pied, sa monture ne pouvant que difficilement avancer. – Per torrentem : le long du lit du Cédron. – Reversus… ad portam Vallis : non point en revenant sur ses pas, mais en contournant le rempart du nord et en achevant le tour de la ville."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "2° Néhémie exhorte ses compatriotes à reconstruire les murs de Jérusalem. II, 16-18."
+    ],
+    [
+     "",
+     "Transition. – Reliquis qui faciebant… Plutôt : à ceux qui « firent », qui exécutèrent plus tard l’ouvrage en question, ou la reconstruction des murs."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "3° Courageuse riposte de Néhémie aux persifilages des ennemis de sa nation. II, 19-20."
+    ],
+    [
+     "",
+     "L’insulte. – ⟦Gosem⟧ (hébr. : ⟦Gésem⟧) ⟦Arabs⟧. Peut-être un cheikh des tribus arabes de la Palestine méridionale. Sur ses agissements contre les Juifs, voyez encore VI, 1-2, 6. – ⟦Numquid… rebellatis ?⟧ Accusation identique à celle qu’on avait autrefois jetée à la face de Zorobabel."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Réponse de Néhémie, vaillante et dédaigneuse. – ⟦Deus cæli ipse⟧ (pronom souligné)… : donc, nous ne craignons pas les obstacles aumains. – ⟦Vobis non est pars…⟧ Comp. Esdr. IV, 3. Vous n’avez rien de commun avec Jérusalem, vous n’avez aucun droit (⟦justitia⟧) sur elle, et pas même un souvenir (⟦memoria⟧) dans son histoire."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/3": {
+   "1": [
+    [
+     "",
+     "4° Reconstruction des murs de Jérusalem, avec l’indication de la part qu’y eurent les divers groupes d’habitants. III, 1-31."
+    ],
+    [
+     "",
+     "Document très intéressant au double point de vue de l’histoire et de la topographie. Le tracé est clair en général ; mais plusieurs points sont un peu obscurs et présentent des difficultés pour l’identification. Voyez l’⟦Atl. géogr.⟧, pl. XIV et XV."
+    ],
+    [
+     "",
+     "CHAP. III. – 1-2. L’extrémité septentrionale du rempart de l’est. – ⟦Éliasib, sacerdos…⟧ L’énumération commence, très justement, par l’élément sacré de la nation. Éliasib était le petit-fils de ce Josué qui exerçait les fonctions pontificales au temps de Zorobabel. Cf. XII, 10, et Esdr. II, 2 ; III, 2, et le commentaire. – ⟦l’ortam Gregis⟧. Hébr. : la porte des Brebis ; car c’est par là qu’entraient dans la ville les troupeaux de moutons destinés soit aux sacrifices du temple, soit à la nourriture des habitants. Elle était située près de la piscine de Béthesda (Joan. v, 2), vers l’angle nord-est du temple, sur le site actuel de la porte dite de Saint-Étienne. – ⟦Sanctificaverunt eam⟧. Les prêtres consacrèrent immédiatement par une cérémonie religieuse la partie des murs qu’ils avaient fait construire ; l’ensemble des remparts ne fut consacré qu’après l’achèvement complet de l’œuvre. Cf. xii, 27-43. – ⟦Statuerunt valvas⟧. Détail anticipé. Les portes ne furent placées que plus tard. Cf. vi, 1. – ⟦Turum centum cubitorum⟧. L’hébreu dit simplement : la tour ⟦Mê’ah⟧ ; Néhémie est seul à la mentionner. La tour ⟦Hananeel⟧ est citée par Jérémie, xxxi, 38, et par Zacharie, xiv, 10, etc. Elles étaient à peu de distance l’une de l’autre, vers l’angle nord-est de Jérusalem. – ⟦Juxta eum⟧. Littéralement : à sa main. – ⟦Viri Jericho⟧. La portion de mur qu’ils aidèrent à rebâtir était à peu près en face de leur territoire (⟦Atl. géogr.⟧, pl. vii, x). De même, quoique pas toujours (cf. vers. 5), pour les parties construites par les habitants d’autres bourgades des alentours."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Depuis la porte des Poissons, jusqu’à la Vieille porte du côté du nord. – ⟦Portam Piscium⟧. Elle était percée dans la partie septentrionale du rempart, légèrement à l’ouest des tours Méah et Hananeel. Son nom venait de ce qu’on entrait par elle dans la ville les poissons du lac de Tibériade et de la Méditerranée. Cf. xiii, 18 ; II Par. xxxiii, 14 ; Soph. 1, 10. – ⟦Marimuth⟧ (vers. 4) construisit encore une autre portion de la muraille. Cf. vers. 21. – ⟦Thecueni⟧ (vers. 5). Les habitants de Thécué. Voyez II Reᵃ xiv, 2, et la note. – ⟦Optimates eorum…⟧ Seul et triste exemple d’opposition. Les habitants de la ville protestèrent, en bâtissant une double part. Cf. vers. 27. ⟦Supposuerunt colla⟧ est une métaphore énergique."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Au nord-ouest, depuis la Vieille porte jusqu’à la porte de la Vallée. – ⟦Portam Veterem⟧ : à l’ouest de la porte des Poissons, et toujours dans la partie septentrionale du rempart. Il n’en est pas fait mention ailleurs. – ⟦Meronathites⟧. Habitant de Méronath, village qui semble avoir dépendu de Maspha. Cf. II Par. xxvii, 30. – ⟦Gabaon, Maspha⟧. Deux villes de la tribu de Benjamin, au nord-ouest et à environ deux heures de Jérusalem : aujourd’hui El-Djib et Neby-Samouïl (⟦Atl. géogr.⟧, pl. xvi). – ⟦Pro duce qui…⟧ Dans l’hébreu : jusqu’au trône du gouverneur ; c.-à-d. jusqu’à la résidence que le gouverneur persan occupait lorsqu’il venait à Jérusalem. D’autres traduisent : les hommes de Gabaon et de Maspha, qui appartenaient à la juridiction du gouverneur… ; ils auraient donc travaillé pour Néhémie, quoiqu’ils ne dépendissent pas immédiatement de lui. La Vulgate donne un sens excellent : ils travaillèrent « au nom » du gouverneur persan, qui, impressionné par la lettre d’Artaxercès si favorable aux Juifs, aurait ainsi rétabli à ses dépens une partie de la muraille. – ⟦Dimiserunt Jerusalem⟧ (vers. 8ᵇ)… : on ne toucha point à cet endroit du rempart, qui avait été suffisamment préservé. – ⟦Ad murum pia-⟧ ⟦tæ latioris⟧. Hébr. : jusqu’au mur Large ; ainsi nommé à cause de son épaisseur plus considérable, et situé au nord-ouest. – ⟦Princeps vici⟧ (vers. 9). D’après l’hébreu : chef de la moitié du district de Jérusalem. L’autre district est mentionné au verset 12. – ⟦Mediam partem vici⟧ (vers. 11). Hébr. : une seconde mesure du mur ; pour signifier : une seconde portion. Cf. vers. 19, 21, 27, 30. – ⟦Turrim Furnorum⟧. On en ignore la situation exacte ; peut-être légèrement au nord de la porte de la Vallée."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Mur de l’ouest, depuis la porte de la Vallée jusqu’à celle du Fumier. – ⟦Portam Vallis⟧. Voyez la note de II, 13. – ⟦Zanoe⟧. Cf. Jos. xv, 34. Aujourd’hui Zanoïa, à l’ouest de Jérusalem. – ⟦Mille cubitos⟧. Environ 525 mètres. – ⟦Portam Sterquilinii⟧ : celle que la Vulgate nommait plus haut (vers. 13, voyez la note) « portam Stercoris ». – ⟦Vici Bethacharam⟧. Il n’est question de cette bourgade qu’en ce passage et Jer. vi, 1. Peut-être occupait-elle l’emplacement du mont des Francs, ou Djébel-Fouréidis, au sud-est de Bethléem (⟦Atl. géogr.⟧, pl. VII, x, xii)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Mur de l’est, depuis la porte de la Fontaine taine jusqu’à l’Angle. – ⟦Portam Fontis⟧. Voyez II, 14, et l’explication. – ⟦Princeps pagi Maspha⟧. C.-à-d. le chef des environs de la ville ; celui de la cité même sera signalé un peu plus bas (vers. 19). – ⟦Piscinæ Siloe⟧. Voyez la note de II, 14. – ⟦Hortum regis⟧. Tout auprès de cette piscine célèbre. Cf. IV Reg. xxv, 4. – ⟦Gradus qui descendunt…⟧ La cité de David n’étant autre que la partie de Jérusalem bâtie sur le mont Sion (voyez II Reg. v, 7, et le commentaire), les degrés en question conduisaient de la vallée de Tyropéon à cette colline. Cf. xii, 37. On croit qu’ils étaient taillés dans le roc. – ⟦Bethsur⟧ (vers. 16). Belsour, sur la route de Jérusalem à Hébron. Cf. Jos. xv, 58 ; II Par. xi, 7. – ⟦Contra sepulcrum David⟧. Dans l’hébreu : « les sépulcres, » au pluriel. D’après Ez. xliii, 7-9, ils avaient été creusés dans le rocher, à peu de distance du temple. – ⟦Ad piscinam quæ grandi…⟧ L’hébreu dit simplement : jusqu’à la piscine qui fut faite (⟦'Ašouyah⟧). On ignore son emplacement exact ; divers auteurs l’identifient à la piscine d’Ézéchlas. Cf. IV Reg. xx, 20 ; Is. xxii, 11. – ⟦Domum Fortium⟧ : probablement, la caserne des héros de David. – ⟦Levitæ⟧ (vers. 17). Comme les prêtres, les lévites travaillèrent à une partie du mur voisine du sanctuaire. Cf. vers. 1. – Ceilæ. Aujourd’hui Kîla, à l’est de Beit-Djibrîn. Cf. Jos. XVIII, 44 ; I Reg. XXIII, 1. – In vico suo. Hébr. : pour sa part (de Céila). – Bavai (vers. 18) est appelé plus loin « Bennui » (vers. 24), et tel était son vrai nom. Cf. x, 9. – Ascensum firmissimi Anguli. D’après l’hébreu : la montée de l’arsenal, à l’angle. Vers l’est de Sion, à un endroit où le rempart faisait un angle ; mais on ne saurait préciser exactement."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "L’exhortation et ses heureux effets. – ⟦Et dixi⟧. On ignore l’époque précise ; vraisemblablement, peu après l’inspection qui vient d’être racontée, lorsque Néhémie eut bien mûri ses plans et reconnu que l’heure était propice pour leur exécution. – ⟦Vos nostis⟧… Simple abrégé de son pieux et patriotique discours (vers. 17). – ⟦Indicavi… manum…⟧ Il exposa en détail la manière providentielle dont il avait été préposé à cette œuvre et les pouvoirs qu’il avait reçus du roi. Cf. vers. 5-6, 8. – ⟦Confortate… manus…⟧ : son saint enthousiasme passa dans tous les cœurs."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "De l’Angle, jusqu’à la porte des Eaux et à la tour en saillie. – In monte. La Vulgate a lu héhârah, et telle était peut-être la leçon primitive ; l’hébreu actuel porte héḥérah, « il rivalisa, » ce qui exprimerait la sainte ardeur avec laquelle Baruch construisit sa part de la muraille. – Domus Éliasib (vers. 21). D’après ce contexte, la maison du grand prêtre était située vers l’extrémité nord-est de Sion, et elle paraît avoir été assez vaste (donec extenderetur). – De campestribus Jordanis (vers. 22). Hébr. : du kikkar du Jourdain ; c.-à-d. de sa vallée profonde, nommée aujourd’hui le Ghôr (Atl. géogr., pl. VII, XII). – Usque ad flexuram (vers. 24) : quelque courbure du rempart. Ad angulum : probablement le coin nord-est de la cité de David. Il est impossible de préciser davantage. – Turrim quæ eminet (vers. 25) : tour en saillie, attenante au palais de David. Cf. Cant. IV, 4 ; Josèphe, Ant., VIII, 5, 2. – In atrio carceris. La prison faisait partie du palais, selon la coutume orientale. Sur la porte dite de la Prison, voyez XII, 39 et la note. – Nathinæi (vers. 26). Comp. I Par. IX, 2, et l’explication. – In Ophel. L’éperon qui se détache du mont Moriah au sud et qui s’avance entre les vallées de Tyropéon et du Cédron. Cf. II Par. XXVII 3. – Portam Aquarum : vers le milieu du mur oriental (ad orientem), au-dessous de l’extrémité sud-est de l’aire du temple. Cf. XII, 37."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Le mur situé à l’est d’Ophel et de l’esplanade du temple. – Thecueni. Voyez la note du verset 5. – A turre magna… La même, ce semble, qu’aux versets 25 et 26. Selon d’autres, une seconde tour. – Ad murum templi. Hébr. : jusqu’au mur de la colline (d’Ophel). – A porta Equorum (vers. 28). Cette porte donnait sur la vallée du Cédron d’après Jer. xxxi, 40 (cf. IV Reg. XI, 16, et II Par. xxiii, 15). – Custos portæ orientalis (vers. 29) : il s’agit ici de l’une des portes du temple et non plus de la ville. Sémaïa, qui répara le mur en cet endroit, était donc un lévite de l’ordre des portiers. Cf. I Par. xxvi, 13 et ss. – Contra gazophylacium suum (vers. 30). Hébr. : vis-à-vis de sa cellule. Sur les cellules du temple, voyez III Reg. vi, 5. – Portam Judicialem (vers. 30). Dans le texte : « la porte Mifkad », mentionnée en ce seul passage, et située au sud de la porte des Brebis, on ignore en quel endroit précis. – Cœnaculum Anguli. Littéralement : la chambre haute du coin. – In porta Gregis (vers. 31). Hébr. : jusqu’à la porte des Brebis. Voyez la note du verset 1. Nous revenons ainsi au point de départ de la description. Cette description est assez claire jusqu’au verset 15 : partant de l’angle nord-est de la ville, elle se dirige vers le nord-ouest, puis successivement à l’ouest, au sud et à l’est jusqu’à la piscine de Siloé ; là elle devient obscure sur divers points, mais on voit d’une manière générale qu’elle continue de concerner le rempart de l’est, aux alentours du temple."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/4": {
+   "1": [
+    [
+     "",
+     "§ III. – Divers obstacles, et comment Néhémie surmonta par son indomptable énergie. IV, 1 – VII, 3."
+    ],
+    [
+     "",
+     "1° Nouvelles insultes des ennemis des Juifs. IV, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1-3. Sanaballat… iratus valde. Il n’était plus seulement attristé, comme au temps de l’arrivée de Néhémie. Cf. II, 10. – Coram fratribus : ses amis et conseillers, entre autres Tobie l’Ammonite, cité nommément au verset 3. – Frequentia Samaritanorum. Plutôt : l’armée de Samarie ; par conséquent, l’escorte officielle. – Quid… imbecilles ? Expression singulièrement dédaigneuse : ces Juifs impuissants ! – Num dimittent… ? Les laissérons-nous faire ? Selon d’autres, mais moins bien : Vont-ils se fortifier ? – Num sacrificabunt… ? Tout cela est plein d’ironie. Attireront-ils sur eux la bénédiction de leur Dieu, de manière à achever miraculeusement leur travail ? – Ædificare… lapides… ? Dans l’hébreu : Feront-ils revivre, des monceaux de décombres, les pierres qui ont été calcinées ? Allusion méchante à la destruction de Jérusalem par Nabuchodonosor, pour signifier : mais ils n’ont pas même les matériaux nécessaires ! – Tobias…, proximus ejus. C.-à-d. que Tobie (note de II, 10) se tenait alors à côté de Sanaballat. – Si ascenderit vulpes. Trait extrêmement mordant (Atl. d’hist. nat. de la Bible, pl. LXXVI, fig. 7 ; pl. LXXX, fig. 1). – Transiliet. L’hébreu dit, avec plus de force : il renversera."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "2° Prière de Néhémie, zèle du peuple. IV, 4-6."
+    ],
+    [
+     "",
+     "La prière. – Audi, Deus. C’est ici la première des ferventes et rapides oraisons jaculatoires que Néhémie insère de temps en temps dans son récit. Cf. V, 19 ; VI, 9, 14 ; XIII, 14, 22, 29, 31. « Elle est pleine d’une jalousie indignée, pour l’honneur d’un Dieu jaloux. » – Da eos… in terra captivitatis : il souhaite un lointain et douloureux exil à ces blasphémateurs de Jéhovah. – Ne operias… Métaphore pour désigner le pardon. Cf. Ps. LXXXIV, 3."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Zèle du peuple pour les travaux de reconstruction. – Usque ad partem dimidiam : la moitié de la hauteur. – Provocatum est… : les railleries les exciterent au travail, bien loin de les décourager."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "3° Précautions prises par Néhémie pour déjouer les embûches et, au besoin, la violence des ennemis de son peuple. IV, 7-23."
+    ],
+    [
+     "",
+     "Colère et menaces des adversaires des Juifs. – Arabes : excités par Gosem, l’un des leurs (voyez II, 19, et la note). Ammanitæ : poussés par Tobie, leur compatriote (cf. II, 10). Azotii : reste des Philistins (cf. I Reg. V, I et ss.). Évidemment ces peuplades ne se soulevèrent point en masse contre les Juifs ; car c’est été une révolte ouverte contre le pouvoir impérial de la Perse, qui ne l’aurait pas tolérée ; il s’agit simplement de groupes plus ou moins considérables, qui cachaient à demi leurs manœuvres. – Obducta… cicatrix… Figure empruntée au pansement des blessures, que l’on bande afin de les guérir. Cf. II Par. XXIV, 13 ; Jer. VIII, 22 ; XXX, 17, etc. – Venirent et pugnarent. Ce projet de violence ouverte fut bientôt abandonné, et l’on résolut de recourir surtout à la rusé. Voyez le verset 11."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Mesures prises pour la défense. – ⟦Oravimus⟧ : le premier acte de ces hommes de foi. – ⟦Custodes die ac nocte⟧ : la prudence humaine n’étant nullement exclue par la confiance en Dieu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Difficultés de l’entreprise. – Signes de découragement parmi les Juifs, vers. 10. ⟦Judas⟧ est ici un nom collectif, qui désigne tout le peuple. ⟦Debilitata… fortitudo…⟧ : ils avaient trop à faire, et ils étaient trop peu nombreux, pour s’occuper simultanément du travail et de la défense. Sur les porteurs de fardeaux dans les constructions antiques, voyez l’⟦Att. arch.⟧, pl. III, fig. 7, 9. – Le dessein des adversaires, vers. 11. ⟦Nesciant… donec…⟧ : leur plan était de recourir à la ruse, de tomber à l’improviste sur les travailleurs et de les massacrer. – ⟦Factum est autem…⟧ (vers. 12) : les Juifs des environs de Jérusalem, qui étaient au courant de ce complot, apportaient message sur message à leurs frères, dont ils redoublaient ainsi les craintes. ⟦Juxta eos⟧ : près des ennemis. ⟦Per decem vices⟧ : chiffre rond, pour dire : à tout instant. – ⟦Ex omnibus locis quibus…⟧ D’après l’hébreu : (ils nous disaient) : De tout lieu vous devez revenir auprès de nous. C.-à-d. : Interrompez votre travail, et venez chercher auprès de nous abri et protection. Les habitants de chaque ville ou village (Gabaon, Maspha, Jéricho, Thécué ; voyez le chap. III) essayaient ainsi de ramener au foyer les escouades d’ouvriers formées de leurs compatriotes."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Néhémie encourage les combattants placés auprès des remparts. – ⟦In loco post murum, per circuitum.⟧ D’après l’hébreu : dans les enfoncements (c.-à-d. les dépressions de terrain) derrière la muraille, et aux endroits élevés. Par conséquent, à des postes qui facilitaient à divers titres la défense. – ⟦Nolite timere…⟧ Appel énergique à leur foi (⟦Domini… mementote⟧) et à leur patriotisme (⟦pugnate pro fratribus…⟧)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Comment le travail put être continué, grâce au divin secours et aux sages précautions de Néhémie. Tableau dramatique. – ⟦Dissipavit Deus…⟧ : en inspirant aux ennemis des Juifs une crainte salutaire. – ⟦Reversi… omnes ad muros⟧ : car tous avaient couru aux armes. – ⟦Media pars juvenum⟧ (vers. 16). Hébr. : de mes serviteurs ; c.-à-d. de la garde officielle de Néhémie. Cf. vers. 23 ; v. 10, 16. – ⟦Loricæ.⟧ Hébr. : les « cottes de mailles », depuis longtemps usitées en Égypte et en Assyrie. Voyez l’Alt. arch., pl. LXXXIV, fig. 11, 18, etc. – ⟦Principes post eos…⟧ Dans l’hébreu : et les princes (étaient) derrière toute la maison de Juda. Les princes se tenaient donc derrière les travailleurs, les dirigeant et les excitant, tout prêts, en outre, à se mettre à la tête des guerriers si l’ennemi se présentait. – ⟦Ædificantium…⟧, ⟦portantium⟧. Deux catégories d’ouvriers : les maçons, les porteurs ; ceux-ci tenaient une arme à la main ; ceux-là, qui avaient besoin d’avoir les bras libres, avaient simplement un glaive suspendu au côté. – ⟦Clangebant…⟧ ⟦juxta me⟧. Mieux : « Celui qui sonnait de la trompette (était) auprès de moi, » pour sonner aussitôt l’alarme, sur l’ordre de Néhémie, qui se tenait toujours là, animant et exhortant ses frères."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Recommandation spéciale de Néhémie au peuple. – ⟦Ab ascensu auroræ…⟧ (vers. 21) : le travail était prolongé le plus possible, à cause des circonstances pressantes."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Autre mesure de prudence. – ⟦Maneat in Jerusalem⟧ : au lieu de retourner chaque soir dans les villages voisins, où plusieurs avaient leur domicile. De la sorte, il y aurait à Jérusalem un nombre suffisant de bras pour la défendre contre les surprises nocturnes des ennemis. – ⟦Non deponebamus vestimenta⟧. Afin de pouvoir partir au premier signal, ils dormaient habillés. – ⟦Tantum…⟧ ⟦ad baptismum⟧ : pour leurs ablutions religieuses. L’hébreu est obscur, et signifie peut-être : « Chacun avait son arme à sa droite » (en dormant, tout vêtu), prêt à la prendre et à voir au combat."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/5": {
+   "1": [
+    [
+     "",
+     "4° Abolition de l’usure parmi les Juifs. V, 1-13."
+    ],
+    [
+     "",
+     "Des difficultés extérieures que rencontrait à Jérusalem la reconstitution intégrale de la théocratie, Néhémie passe à un obstacle qui provenait des Juifs eux-mêmes, l’usure pratiquée d’une manière ignominieuse et cruelle. Il attaque courageusement cet abus et le renverse."
+    ],
+    [
+     "",
+     "CHAP. V. – 1-5. Vives réclamations du peuple contre la dure conduite des usuriers. Tableau très pittoresque. Le verset 1 sert d’introduction, et les quatre suivants développent l’idée. – Clamor… magnus… Grande emphase dans ce premier trait. – Erant qui dicerent. Nous entendons trois plaintes distinctes (vers. 2, 3, 4-5) qui correspondent à la situation de ceux qui les proféraient. La première est celle des simples journaliers sans fortune, qui se contentent de réclamer du pain. Hébr. : Nous, nos fils et nos filles, nous sommes nombreux ; recevons du blé pour que nous mangions et que nous vivions. – Et erant… Seconde plainte, vers. 3, celle des petits propriétaires qui ont été forcés d’engager leurs biens pour avoir du pain. Agros… opponamus ; d’après l’hébreu : nous avons engagé nos champs… – Et alii. Troisième plainte, vers. 4-5 d’autres propriétaires, qui, après avoir emprunté de l’argent en hypothéquant leurs biens, se voient réduits à vendre leurs enfants pour ne pas mourir de faim. In tributa regis : la taxe mentionnée Esdr. IV, 13, et Esth. x, 1 ; les impôts, en Orient, sont exigés avec une extrême rigueur et réduisent chaque année bien des gens à la misère. Sicut carnes fratrum… : ces « frères » ne sont autres que les usuriers, et les plaignants affirment à bon droit valoir autant qu’eux, soit en leurs propres personnes, soit en celles de leurs enfants. Subjugamus : la plainte atteint ici son degré le plus douloureux ; la loi juive autorisait les pères de famille à vendre leurs enfants comme esclaves (cf. Ex. xxi, 7). Nec habemus unde… ; littéralement : ma main n’est pas Dieu ; c.-à-d. nous sommes, de nous-mêmes, impuissants pour échapper à ce fléau."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Néhémie abolit promptement et sévèrement l’usure. – Iratus nimis. Arrivé tout récemment de Parse, il n’avait pas eu connaissance de ce criant abus ; il en fut indigné dès qu’il l’apprit. – Cogitavit… cor… Il donna quelque temps à la calme réflexion, en imposant silence à sa juste colère, pour mieux réfléchir à ce qu’il devait faire. – Increpavi optimates… Chose triste à constater : les premiers du peuple par leur position ou leurs fonctions étaient les plus coupables. – ⟦Congregavi⟧ (vers. 7ᵃ)… : comme Esdras dans l’affaire des mariages mixtes. Cf. Esdr. x, 7 et ss. – ⟦Concionem magnam⟧. Une assemblée plénière de la nation donnerait à Néhémie une plus grande autorité pour extirper le mal. – Les versets 8-13 renferment un compte rendu très vivant de l’assemblée. Néhémie adresse en public aux usuriers (vers. 8), en le développant, son rapide reproche du verset 7. ⟦Nos… redimimus… ; vos… vendetis⟧ : contraste saisissant. Aussi bien, ⟦siluerunt⟧, confus et sans pouvoir alléguer d’excuse. – ⟦Dixique…⟧ (vers. 9). Après une courte pause. – ⟦Ne exprobretur… a gentibus⟧. Crainte très légitime, qui est souvent alléguée au peuple de Dieu, dans la Bible, comme un motif spécial de perfection. Cf. vi, 13. – ⟦Et ego⟧ (vers. 10)… Néhémie cite de nouveau son propre exemple, mais à un autre point de vue : Il a prêté aux indigents, sans jamais exiger d’intérêt. – ⟦Non repetamus…⟧ Ces mots sont omis dans l’hébreu. La Vulgate paraphrase ici tant soit peu. – ⟦Reddite eis…⟧ (vers. 11). L’arrêt après les considérants. Les créanciers devaient rendre à leurs débiteurs les propriétés engagées, et, de plus, renoncer à l’intérêt de 1/100 (⟦centesimam…⟧ : sans doute 1/100 par mois), qu’ils avaient si durement exigé, en dépit de la loi. Cf. Ex. xxii, 24 ; Lev. xxv, 36. – ⟦Dixerunt : Reddemus⟧ (vers. 12ᵃ). La décision de Néhémie fut acceptée sans opposition. Pour lui donner plus de force, il exigea des créanciers un serment solennel (⟦adjuravi eos⟧), prêté devant les prêtres, par lequel ils s’engageaient à obéir. – Vers. 13, conclusion de l’assemblée. ⟦Excussi…⟧ : acte symbolique très significatif. ⟦Sinum⟧ : le pli ou sorte de poche que formait sur la poitrine l’ample tunique des Orientaux, des Grecs et des Romains (voyez l’Atl. arch., pl. I, fig. 10, 14, 15). – Fecit ergo populus… L’abus semble avoir promptement disparu, car il ne sera pas signalé parmi les misères que Néhémie trouva chez les Juifs à l’époque de son second voyage."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "5° L’intégrité de Néhémie. V, 14-19."
+    ],
+    [
+     "",
+     "Touchante description, rattachée de la façon la plus naturelle à la conduite bien différente des chefs du peuple."
+    ],
+    [
+     "",
+     "La conduite de Néhémie, simplement et modestement exposée. – Anno vigesimo : l’an 445 avant J.-C. ; voyez II, 1 et la note. Annum trigesimum secundum : l’an 433. – Annonas quæ ducibus. Littéralement : le pain du pacha. Premier fait qui démontre l’entier désintéressement de Néhémie : ni lui ni ses officiers n’avaient levé sur la province administrée par lui les contributions d’usage. En effet, dans l’Orient biblique, les satrapes, pachas, etc., ont toujours vécu aux dépens directs des districts soumis à leur autorité : ce qui a été et continue d’être une source d’effrayants abus. – Au verset 15, note explicative, pour mettre ce premier fait en relief. Duces autem primi… : quelques-uns des successeurs de Zorobabel. Siclos quadraginta : environ 113 fr."
+    ],
+    [
+     "",
+     "Propter timorem Dei : comp. Lev. xxv, 36, 43, où l’usure et la dureté envers les pauvres sont interdites sous cette sanction expresse : « Crains ton Dieu ». – Vers. 16, seconde preuve du désintéressement de Néhémie. In opere muri… : à ses propres frais ; cf. IV, 10, 12, 15, 17. Agrum non emi : se gardant bien de mettre à profit le misérable état du peuple, qui permettait d’acheter les champs, etc., à vil prix. – Troisième fait, vers. 17-18. (À l’avers, une coupe entourée des mots chégel lard’el, « sicle d’Israël » ; au revers, un lis à trois fleurs, avec les mots : Yeruchalem haqqidōchah, « Jérusalem la sainte. »)"
+    ],
+    [
+     "",
+     "In mensa mea : ce qui était une cause de dépenses énormes, renouvelées sans cesse. Les mots qui veniebant… désignent les Juifs étrangers que la dévotion ou leurs affaires amenaient à Jérusalem. Parabatur… mihi… : détails intéressants, qui rappellent III Reg. IV, 23. Inter dies d’cem… : la provision de vin était donc renouvelée tous les dix jours."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Appel à la miséricorde du Seigneur, en récompense de cette conduite. – Memento… Deus. Néhémie ne demande rien aux hommes en échange de ce qu’il a fait pour eux ; mais il compte sur la bonté divine."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/6": {
+   "1": [
+    [
+     "",
+     "6° Les ennemis des Juifs trament la perte de Néhémie. VI, 1-9."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1-4. À plusieurs reprises, Sanaballat et ses amis essayent d’attirer Néhémie hors de Jérusalem pour lui faire du mal. – Et ceteri inimici… Cf. IV, 1. Sanaballat, Tobie et Gossem étaient à la tête du mouvement d’hostilité. – Valvas non posueram : opération qui fut naturellement réservée pour la fin des travaux. Voyez VII, 1-3. – Veni… in viculis (vers. 2). On laissait à Néhémie le choix du lieu de l’entrevue ; toutefois on en marque la situation générale : in campo Ono, près de Lydda (note de l’Par. VII, 8, et Ali géogr., pl. VII, XII), loin de Jérusalem, de manière à le surprendre sans défense suffisante. – Facerent mihi malum : en le faisant prisonnier, ou même en attentant à ses jours, car leur haine les rendait capables de tous les crimes. – Misi… nuntios. Néhémie envoie une très légitime excuse, ne voulant pas mentionner le motif principal de son refus. La parole opus grande… peut recevoir de magnifiques applications morales."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Lettre de Sanaballat, écrite à Néhémie dans le même but. – Puerum suum : son serviteur de confiance. – Epistolam… Hébr. : une lettre ouverte, c.-à-d. non scellée. Il y avait en cela une intention visible : Néhémie supposerait probablement que le contenu de la lettre était connu de tous, et, très effrayé, il accepterait cette fois l’entrevue proposée. Le message n’était pas moins habile que méchant. – In gentibus auditum… (vers. 6) : parmi les peuples païens qui avoisinaient la Judée. – Rez in Judæa : lequel roi n’était autre que Néhémie lui même."
+    ],
+    [
+     "",
+     "Sanaballat désirait vivement que ce faux bruit de révolte se répandit partout, et jusqu’en Perse, pour exciter la colère d’Artaxerces contre les Juifs. – ⟦Ineamus consilium⟧ : pour aviser, soi-disant, aux moyens de tirer Néhémie de cette situation fâcheuse."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Réponse de Néhémie. – ⟦Non est factum…⟧ Il montre, cette fois, qu’il n’est pas dupe de la perfidie de Sanaballat, dont il dévoile le plan secret (⟦omnes… hi terrebant…⟧, vers. 9). – ⟦Magis confortavi…⟧ Dans l’hébreu, ces mots forment une des ardentes supplications que Néhémie entremêle si volontiers à son récit : « C’est pourquoi maintenant (ô Dieu), fortifie nos mains »."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "7° Plusieurs faux prophètes, soudoyés par les ennemis des Juifs, essayent vainement à leur tour d’effrayer Néhémie. VI, 10-14."
+    ],
+    [
+     "",
+     "Le stratagème de Sémaïas. – ⟦Semaias⟧ était Juif, et peut-être même prêtre ou lévite, d’après le contexte, ce qui met le comble à l’indignité de sa conduite. – ⟦Secreto.⟧ Dans l’hébreu : qui était enfermé. Il avait dû prier Néhémie de venir le trouver chez lui, pour une affaire grave qui demandait le plus grand secret. – ⟦In medio templi.⟧ Par conséquent dans le Saint (⟦Att. arch.⟧, pl. xvi, fig. 2), dont l’entrée était interdite aux laïques. Motif allégué pour excuser cette infraction : ⟦venturi sunt…⟧ (⟦nocte⟧, cette nuit même) ; se mieux abriter contre un danger grave et pressant."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Comment Néhémie déjoua ce stratagème. – ⟦Num quisquam…⟧ ? Première raison de son refus : le chef du peuple ne devait pas donner l’exemple de la lâcheté. – Deuxième raison : ⟦quis ut ego ingredietur…⟧ ? C’eût été une faute très grève, qui méritait la mort. Cf. Num. xviii, 7. – ⟦Quasi vaticinans⟧ (vers. 12) : Séméias avait pris des airs de prophète pour mieux tromper Néhémie. – ⟦Conduxissent…⟧ C’est la première fois que le récit nous révèle, parmi les Juifs de Juda contemporains de Néhémie, l’existence d’une faction hostile aux vrais intérêts théocratiques, et sympathique aux Samaritains. Trait extrêmement triste, qui va devenir de plus en plus apparent. Cf. vers. 14, 17-19 ; xiii, 4-5, 28."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Prière de Néhémie contre les ennemis de son peuple et les faux prophètes. – ⟦Noadiæ prophetæ⟧. Plutôt : la prophétesse."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "8° La construction des remparts est achevée. VI, 15-19."
+    ],
+    [
+     "",
+     "Durée du travail. – ⟦Mensis elul⟧ : le sixième mois de l’année ecclésiastique des Juifs, correspondant aux derniers jours d’août et à la première partie de septembre. – ⟦Quinquaginta duo diebus⟧. De fin juillet à la mi-septembre. On a parfois objecté que c’était un bien court intervalle pour un pareil travail ; mais nous n’avons aucun motif de nous défier du narrateur, ou de croire à une corruption du texte. Le mur n’était pas absolument détruit, et des pans considérables restaient debout ; on avait les matériaux sous la main, et des escouades nombreuses d’ouvriers travaillèrent tout ce temps avec une diligence extrême. « Il est certain que des places fortes démantelées, aussi considérables que Jérusalem, ont été plus d’une fois mises en état de défense un moins de cinquante-deux jours. »"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Impression produite sur les ennemis d’Israël. – ⟦Timerent…, conciderent…⟧ Où est leur récente jactance ? Mais ils avaient reconnu le doigt de Dieu dans cette œuvre, promptement menée à bonne fin malgré tant d’obstacles (et ⟦scirent…⟧), et ils se sentaient glacés d’effroi."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Détail rétrospectif sur les intrigues des adversaires de Néhémie. – ⟦Multæ optimatum… epistolæ⟧. Voyez la note du verset 10. – ⟦Habentes juramentum⟧ : ils s’étaient engagés par serment à seconder l’ennemi de leur nation. – ⟦Quia gener…⟧ Explication de cette alliance criminelle : Tobie et son fils avaient épousé les filles de deux Israélites haut placés. – ⟦Laudabant eum…⟧ : pour faire tomber la légitime défiance de Néhémie. – ⟦Verba mea nuntiabant…⟧ : espionnage indigne. – ⟦Tobias mittebat…⟧ : lettres analogues, sans doute, à celle de Sanaballat qui a été citée plus haut (vers. 6)."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/7": {
+   "1": [
+    [
+     "",
+     "9° La garde des portes. VII, 1-2."
+    ],
+    [
+     "",
+     "CHAP. VII. – 1-3. Mesures prises pour la sécurité de la ville. – ⟦Posui valvas⟧. Voyez VI, 1 et la note. – ⟦Janitores, cantores, levitas⟧. Autrefois les portiers seuls étaient chargés de garder les portes du temple (cf. I Par. xxvi, 1-19) ; actuellement on leur confie en outre, et aussi à la classe des chantres, et à tous les autres lévites, la surveillance des portes de la ville : mesure extraordinaire, et de circonstance. – Hanani ; fratri meo. Le propre frère de Néhémie. Il a été fait mention de lui au début du livre, I, 2. – Principi domus. Hébr. : le gouverneur de la forteresse (birah). Voyez II, 8 et l’explication. – Ad calorem solis. D’ordinaire, en Orient, les portes des villes sont ouvertes au lever du soleil ; par prudence, Néhémie les laissa fermées jusqu’à ce qu’il lit grand jour. – Cumque adhuc assisterent. Dans l’hébreu, ces mots font encore partie des ordres donnés par Néhémie : « Et l’on fermera les battants aux verrous en votre présence ; les habitants de Jérusalem feront la garde, chacun à son poste, devant sa maison. » Les portes étaient donc ouvertes et fermées en présence de la garde lévitique, avant qu’elle fût remplacée, pendant le jour, par des patrouilles formées de simples citoyens."
+    ],
+    [
+     "",
+     "SECTION II. – QUELQUES RÉFORMES RELIGIEUSES ET POLITIQUES, POUR ASSURER DE TOUTES MANIÈRES LA PROSPÉRITÉ DES JUIFS. VII, 4 – XII, 42."
+    ],
+    [
+     "",
+     "60-62) ou prêtres (vers. 63-65), qui ne purent indiquer avec certitude leur origine. Cf. Esdr. II, 59-63."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "§ I. – On découvre la liste des Israélites qui étaient rentrés les premiers à Jérusalem, avec Zorobabel. VII, 4-73."
+    ],
+    [
+     "",
+     "1° Occasion de cette découverte. VII, 4-5."
+    ],
+    [
+     "",
+     "Transition. – Populus parvus. Zorobabel avait ramené 42 360° de ses compatriotes (cf. VII, 66 ; Esdr. II, 64) ; 2 000 autres étaient revenus avec Esdras (cf. Esdr. VIII, 1-20). – Non erant domus : du moins, pas en nombre suffisant pour la capitale du royaume théocratique."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "L’inspiration divine et son résultat. – Deus… dedit… et congregavi… Première démarche de Néhémie en vue d’accroître la population de Jérusalem : un recensement, opéré d’après une suggestion céleste. Cf. II, 12. – Ut recenserem : ce dénombrement ne sera décrit qu’au chap. XI. – Inveni librum census… ; la liste de ceux qui étaient revenus tout à fait les premiers (primum) avec Zorobabel, dès que l’édit de Cyrus eut mis fin à la captivité de Babylone. Cf. Esdr. I, 1 et ss."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° La liste. VII, 6-73."
+    ],
+    [
+     "",
+     "Elle est, à part quelques variantes de noms et de chiffres, absolument identique à celle qu’on lit en tête du livre d’Esdras. Cf. Esdr. II, 1 et ss. (voyez les notes)."
+    ],
+    [
+     "",
+     "Introduction. Comp. Esdr. II, 1-2a."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les hommes du peuple. Cf. Esdr. II, 2b-35."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "000 dariques. ⟦Mnas duo millia…⟧ : cinq mille d’après Esdras. – Vers. 72, dons offerts par le reste du peuple (ce détail aussi est une particularité de Néhémie). ⟦Tunicas… sexaginta septem⟧ : cent, d’après l’autre récit. – Les divergences qui viennent d’être signalées s’expliquent sans trop de peine. On l’a vu, Esdras ne mentionne pas séparément les présents de Zorobabel et du peuple ; mais, pour abréger, il attribue le tout aux chefs des familles. Or, en rapprochant ses données de celles de Néhémie d’après ce principe, on trouve qu’elles sont à peu près identiques."
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "Chiffre total des Juifs qui revinrent en Judée avec Zorobabel. Cf. Esdr. II, 64-67. – La note ⟦huc usque… textitur⟧, insérée en caractères italiques entre les versets 69 et 70, ne fait point partie du texte primitif, et elle manque aussi dans toutes les versions anciennes, sauf la Vulgate. Elle est d’ailleurs inexacte, puisque les versets 70-73 font encore partie du document d’Esdras."
+    ]
+   ],
+   "70": [
+    [
+     "",
+     "Dons offerts au temple par les nouveaux colons. Cf. Esdr. II, 68-69. Ici nous trouvons quelques divergences notables. – Le verset 70 est propre à Néhémie dans son entier. ⟦Dederunt in opus⟧ : pour l’œuvre de la reconstruction du temple. – ⟦Athersatha⟧ : c.-à-d. Zorobabel ; voyez Esdr. II, 63, et le commentaire. – ⟦Auri drachmas⟧ (hébr. : dariques) mille : environ 25 000 fr. – ⟦Tunicas… quingentas triginta⟧. Dans l’hébreu : trente tuniques de prêtres, et cinq cents ; c.-à-d., probablement, d’après l’analogie des versets 71 et 72, cinq cents mines d’argent (les mots ⟦hésf mánim⟧ auront disparu du texte). – Vers. 71, dons des chefs de familles. ⟦Drachmas⟧ (hébr. : dariques) viginti millia ; d’après Esdras,"
+    ]
+   ]
+  },
+  "commentary/fillion/ne/8": {
+   "1": [
+    [
+     "",
+     "ESDRAS Or offert par les chefs . . . . . 61 000 dariques."
+    ],
+    [
+     "",
+     "Argent offert par les chefs. . . . . 5 000 mines."
+    ],
+    [
+     "",
+     "Vêtements sacerdotaux . . . . . 100 Il est aisé de voir que les 5 000 mines et les 100 tuniques sacerdotales sont des nombres ronds pour 4 700 et 97, les vrais chiffres. Quant à la divergence énorme de 61 000 et de 41 000 pour les dariques d’or, elle s’explique par une erreur très simple, provenant de la ressemblance des lettres ⟦mem⟧ (☉) et ⟦samech⟧ (☉), qui servaient à représenter les nombres 40 et 60 ; on admet généralement que cette erreur s’est glissée dans le texte d’Esdras."
+    ],
+    [
+     "",
+     "NÉHÉMIE Or offert par Zorobabel · 1 000 dariques. – par les chefs · 20 000 – – par le peuple · 20 000 – 41 000 – Argent offert par Zorobabel · 500 mines. – par les chefs · 2 200 – – par le peuple · 2 000 – 4 700 – Vêtements sacerdotaux ; Zorobabel. · 30 – le peuple. · 67 97 § II. – ⟦Zèle d’Esdras et de Néhémie pour le culte divin.⟧ ; renouvellement solennel de l’alliance théocratique. VIII, 1 – X, 31."
+    ],
+    [
+     "",
+     "1° Esdras lit le texte de la loi devant le peuple. VIII, 1-12."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1-3. Introduction. – ⟦Mensis septimus⟧ : nommé ⟦tiāri⟧, et correspondant à la plus grande partie d’octobre. – ⟦Filii Israel… quasi vir unus⟧. Voyez une introduction tout à fait semblable au livre d’Esdras, III, 1. – La réunion eut lieu à Jérusalem, ad plateam… ante portam, sur l’une de ces petites places intérieures qui ne manquent presque jamais dans les villes d’Orient en avant des portes. – Portam aquarum : au sud-est de l’esplanade du temple. Voyez III, 26, et Esdr. x, 9, avec le commentaire ; Atl. géogr., pl. xiv. – Dixerunt Esdræ scriba. Sur ce titre, voyez la note d’Esdr. vii, 11. Esdras est mentionné ici pour la première fois dans le livre de Néhémie. Il est vraisemblable qu’il était retourné à la cour persane après les incidents relatés aux dernières pages de son écrit ; autrement, il aurait pris part aux événements que Néhémie raconte aux chap. II-VI, et son nom n’eût pas manqué d’être cité. Il revint donc à Jérusalem après l’achèvement des murs. – Dixerunt… ut afferret. Touchant empressement du peuple (car l’initiative partit de lui) pour la lecture des saints livres. – Esdras sacerdos. Sur cet autre rôle, voyez Esdr. vii, 1, et le commentaire. – Qui pot-rant intelligere : ces mots désignent ceux des enfants qui avaient l’âge de raison. – In die prima : jour de la fête des Trompettes. Cf. Lev. xxiii, 23-25 ; Num. xxix, 1-6. – De mane (vers. 3) ; hibr. : depuis la lumière ; c.-à-d. depuis l’aurore. Ad mediam diem : la lecture dura donc environ six heures, avec les interruptions marquées aux versets 4-8. – Aures… erectæ… Trait charmant, pittoresque."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Détails sur la lecture de la loi faite au peuple par Esdras. Les versets 1-3 avaient noté le fait d’une manière abrégée ; la description est ici plus complète, et très dramatique en même temps. – Gradum ligneum. Littéralement : une tour de bois ; c.-à-d. une sorte de chaire. Voyez le verset 5. – Steterunt juxta eum : sur une plate-forme qui supportait la chaire. Cf. ix, 1. – Mathathias, Semeia… : probablement des prêtres d’un rang élevé ; treize en tout, six à droite et sept à gauche. – Stetit… populus (vers. 5) : par respect pour la parole divine, de même qu’on se lève dans nos églises pour entendre la lecture de l’évangile. – Amen amen, elevans… (vers. 6). On aimerait à connaître la formule de bénédiction qui suscita le pieux enthousiasme de la foule. Sur ces diverses attitudes de prière, voyez l’Ill. arch., pl. xcvi, fig. 5, 6, 7. – Silentium faciebant (vers. 7) : calmant la foule du geste et de la voix, pour qu’on pût reprendre la lecture. – Populus… in gradu suo, Hébr. : à sa place. – Distincte et aperte ad intelligendum. Le texte est plus clair : « Ils lisaient distinctement dans le livre de la loi de Dieu, et ils en donnaient le sens pour faire comprendre ce qu’ils avaient lu. » Un commentaire net et concis des passages plus difficiles accompagnant donc la lecture."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Esdras et Néhémie encouragent leurs frères. – Ipse… Athersatha. Voyez la note d’Esdr. II, 63. Jusqu’ici Néhémie avait porté dans son livre le titre de pacha ou gouverneur. Cf. v, 14-15, etc. – Dies sanctificatus. Voyez la note du verset 2. La joie seule convenait à ce grand jour de fête. – Nolite lugere… flere. Le peuple ne pouvait retenir ses larmes, évidemment parce que la lecture de la loi lui avait rappelé bien des transgressions. – Pinguia, mulsum : les viandes et breuvages réputés les plus excellents par les Orientaux. – Mittite partes his… Il est également fait mention de cette charitable pratique au livre d’Esther, IX-19, 22, et elle est très religieusement suivie par les Juifs modernes aux jours de grande solennité ; elle a pour base une recommandation expresse de la loi, Deut. xvi, 11, 14. – Gaudium… Domini… fortitudo. Délicieuse parole. « La joie des fêtes fortifie l’âme pour les épreuves à venir. » – Levitæ… silentium… (vers. 11). Comme au verset 7. On conçoit l’irrésistible émotion de la foule. – Abit itaque… (vers. 12). Prompte et entière obéissance."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "2° Célébration de la fête des Tabernacles. VIII, 13-18."
+    ],
+    [
+     "",
+     "Reprise de la lecture de la loi. – In die secundo : la lendemain de la fête des Trompettes (note du verset 2). – Principes familiarum…, sacerdotes. Cette fois, le peuple entier n’assistait pas à la lecture. – Ut interpretaretur… Hébr. : pour considérer ; c.-à-d. pour étudier."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Prescriptions de la loi relativement à Ligni nemorosi. Voyez la note de Lev. xxiii, 40. 16-18. La solennité. – Fecerunt… tabernacula : en souvenir des tentes sous lesquelles les Hébreux avaient si longtemps campé dans le désert. Cet usage existe encore chez les Juifs modernes. Voyez l’Atl. arch., pl. ci, fig. 1. – In domate : sur les toits plats. In atriis suis : les cours intérieures, fréquentes dans les maisons orientales (Atl. arch., pl. xiii, fig. 3, 5, 6, etc.). Atriis domus Dei : les cours du temple (Atl. arch., pl. xcix, fig. 1 et 2). In platea portæ… : voyez la note du verset 1. La porte d’Éphraïm était située vers l’angle nord-ouest des remparts (Atl. géogr., pl. xiv). – Non… fecerant a diebus… (vers. 17). Les Israélites avaient célébré plus d’une fois cette fête ; les pages sacrées le disent for-la fête des Tabernacles. – Scriptum… Cf. Lev. xxiii, 39-43 ; Deut. xvi, 13. – Prædicent et divulgent. Le texte de la loi exigeait formellement cette promulgation solennelle de la fête. Cf. Lev. xxiii, 4. – Egredimini in montem : ici, le moust des Oliviers, à l’est de Jérusalem et du temple (Atl. géogr., pl. xiv et xv). – Ligni pulcherrimi. Hébr. : d’olivier sauvage (P. « cleaster »). – mellement. Cf. III Reg. viii, 65 ; II Par. vii, 9 ; Esdr. iii, 4. La remarque de Néhémie porte simplement sur la magnificence extraordinaire qu’elle eut cette fois. Comparez IV Reg. xxiii, 22, et I Par. xxxv, 18, pour des formules analogues. – Legit autem… (vers. 18) : conformément encore aux prescriptions de la loi. Cf. Deut. xxxi, 10-11. – In die octavo collectum."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/9": {
+   "1": [
+    [
+     "",
+     "Hebr. : L’asère ou assemblée solennelle. Voyez Lev. XXIII, 36, et l’explication."
+    ],
+    [
+     "",
+     "2° Pénitence publique du peuple. IX, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1-3. Die vigesimo quarto. La solennité des Tabernacles, commencée le 15 tichri, s’était terminée le 22. Il y eut ensuite un jour de repos, et, le vingt-quatrième jour, cette fête de pénitence. – Convenerunt : au temple, d’après le contexte. – In saccis, et humus… Signes de grand deuil. Cf. Jos. I, 8 ; I Reg. IV, 12 ; II Reg. XV, 32, etc. (Atl. arch., pl. I, fig. 2). – Semen filiorum Israel : expression noble et relevée. Separatum… : décidés à vivre désormais comme la sainte et unique nation de Jéhovah, ils renoncent à tout commerce avec les païens. – Steterunt, confitebantur… consurrexerunt… Détails très vivants. – Quater in die. Plutôt, d’après l’hébreu, un quart de jour ; c.-à-d. pendant trois heures. À cette époque, les jours et les nuits étaient partagés chez les Juifs en quatre parties, de trois heures chacune."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "4° Confession et prière des lévites au nom de tout le peuple. IX, 4-37."
+    ],
+    [
+     "",
+     "Introduction – Super gradum levitarum : l’estrade mentionnée plus haut (VIII, 2, 4). – Josue, Bani… : huit lévites. – Clamaverunt… : cri de pénitence, dont la formule ne nous a pas été transmise. – Levitæ Josue… : groupe de lévites qui diffère légèrement du premier (vers. 4). – Surgite. La foule, d’abord debout, s’était agenouillée ou prosternée pour la confession et l’adoration (vers. 3). On lui ordonne de se relever pour la louange."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les bienfaits accordés par le Seigneur au patriarche Abraham. – La prière des lévites débute par un abrégé magnifique des grâces accordées aux Hébreux par Jéhovah depuis l’époque d’Abraham jusqu’au retour de l’exil, vers. 6-31. – Tu ipse… solus. Comme exorde, l’unité de Dieu ; puis son rôle de créateur universel (tu fecisti… ; sur l’expression cælum cælorum, voyez Deut. x, 16 ; exercitum eorum, les étoiles ; exercitus cæli, les anges). – La louange s’ouvre, au verset 7, par l’éloge du Seigneur en tant que protecteur et ami d’Abraham. De igne Chaldæorum ; hébr. : d’Ur-Kasdim, la ville qu’habitait Tharé, père d’Abraham (voyez Gen. xi, 28, et le commentaire ; Atl. géogr., pl. VIII). Nomen… Abraham : cf. Gen. XVII, 5. Percussisti fœdus : cf. Gen. XVII, 7 et ss."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Bienfaite accordés aux Hébreux par le Seigneur en Égypte et au pied du Sinaï. – D’abord en Égypte et à la sortie d’Égypte, vers. 9-12. Comparez les quinze premiers chapitres de l’Exode. Fecisti tibi nomen (vers. 10) est un bel anthropomorphisme (cf. I Par. XVII, 22 ; Is. LXIII, 12, 14 ; Jer. XXXII, 20, etc.). – Au pied du Sinaï, vers. 13-14. Comp. Ex. XIX-XX. Judicia recta, legem… : noms multiples donnés à la loi, accompagnés d’épithètes élogieuses très délicates (cf. Ps. XVIII, cXVIII). – Sabbatum sanctificatum : le « saint sabbat », disent encore les Juifs."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Jon. iv, 2, etc.). ⟦Vitutum conflattem⟧ : cf. Ex. xxxii, 1 et ss. – ⟦Spiritum tuum bonum…⟧ (vers. 20) : allusion probable à Num. xi, 17, 25, et frappante anticipation du Nouveau Testament ; c’est, en effet, l’unique endroit des écrits de l’ancienne alliance où l’Esprit de Dieu soit directement signalé comme docteur des âmes (⟦qui doceret…⟧) – ⟦Quadroginta annis…⟧ : récapitulation de toutes les bontés du Seigneur pendant cette longue période. Sur les mots ⟦vestimenta… non inveteraverunt…⟧, voyez Deut. ii, 7 ; VIII, 4, et les notes."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les bienfaits accordés par Dieu à son peuple durant la marche à travers le désert. – La manne et l’eau du rocher, vers. 15a. Comparez Ex. XVI, 4, 10 et ss. ; XVII, 6 ; Num. XX, 8. – La marche d’abord sans obstacle vers la Terre promise, vers. 15b. Levasti manum… : sorte de serment prêté par Dieu à la façon humaine, pour confirmer ses promesses (cf. Num. XIV, 30, etc.). – Ingratitude des Hébreux, vers. 16-17b. Ipsi et patres nostri : la conjonction et a un sens explicatif et souligne la pensée ; « eux, c.-à-d. nos pères. » Induraverunt cervices : cf. Ex. XXXII, 9 ; XXXIII, 3 ; XXXIV, 9. – Dederunt caput ut… (ils se donnèrent un chef…) : allusion à la révolte de Cadès, sur les frontières de Chanaan (Num. XIV, 4). – Quasi per contentionem : se mettant en rébellion ouverte ; les LXX et quelques manuscrits hébreux lisent : en Égypte. – Bonté du Seigneur malgré les crimes de son peuple, vers. 17a-21. Deus propitius, clemens… : accumulation remarquable d’épithètes, pour mieux relever la miséricorde du Seigneur (cf. Joel, II,"
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Les bienfaits divins accordés aux Hébreux à l’époque de la conquête de la Terre promise. Comparez Num. xxi, et ss., Jos. i et ss. – ⟦Comederunt, saturati…⟧ : nouvelle accumulation de synonymes pour inculquer très fortement la pensée."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Les bienfaits du Seigneur malgré l’ingratitude réitérée des Juifs, depuis l’ère des Juges jusqu’à la captivité de Babylone. – Beaux tableaux s’endensés. Le verset 26 résume d’une manière générale les crimes des Hébreux durant cette longue époque : les versets 27-28 décrivent surtout ce qui se passa aux temps des Juges ; les versets 29-31 concernent le temps des rois. – ⟦Projecerunt… post terya⟧. Métaphore très énergique. Cf. Is. xxxviii, 17 ; Jer. ii, 27, etc. – Prophetas… occiderant. Cf. III Reg. xviii, 13, et xix, 10 ; II Par. xxiv, 1. De plus, d’après la tradition juive, les trois grands prophètes Isaïe, Jérémie et Ézéchiel furent aussi massacrés par leurs coreligionnaires. Cf. S. Épiphane, De vita et morte Prophetarum. – Dedisti eos… (vers. 27). Les divines vengeances, suivies de conversions temporaires (clamaverunt…). Cf. Jud. ii, 11-23 ; iii, 9, 15 ; iv, 6, 24 ; vi, 12, etc. – Cum… requievissent, reversi… (vers. 28). Saisissant résumé de l’histoire des Hébreux, surtout à l’époque des juges : ce fut comme une lutte perpétuelle entre l’ingratitude d’Israël et la miséricorde de Jéhovah. – Judiciis… quæ faciet… et vivet (vers. 29). Emprunt à Lev. xviii, 5. – Humerum recedentem. Autre belle métaphore. Cf. Zach. vii, 11. Une épaule qui se retire au moment où l’on va y poser un fardeau. – Populorum terrarum (vers. 30) : les nations païennes. Cf. Esdr. ix, 1-2. – Non fecisti… in consumptionem (vers. 31). Pourtant Dieu était bien en droit de les anéantir."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "On conjure le Seigneur de continuer ses bienfaits aux Israélites dans le temps présent. – Nunc itaque. Transition à la prière proprement dite, dont tout ce qui précède n’était qu’une préparation. – Sur l’accumulation des épithètes magne, fortis…, voyez I, 5, et Deut. x, 17. – Ne avertas… laborem… Littéralement : que ne paraisse pas petite devant toi l’affliction… Litote expressive. – A diebus regis Assur. Isaïe, x, 5, appelle les Assyriens « la verge de la divine colère » : Phul, Théglathphalasar, Salmanasar, Sargon, Sennachérib et Asarhaddon, ne furent pas autre chose pour Israël. – Et tu justus… Humble confession, vers. 33-35. – Et ipsi… in bonitate tua… (vers. 35). Circonstance qui met en relief l’énormité de la faute. – Ecce nos ipsi… servi (vers. 36). Serviteurs des rois de Perse, n’ayant pas voulu l’être de Dieu (cf. Esdr. ix, 9), et presque aussi peu libres sur le sol de la Terre sainte que sur celui de la Chaldée. – Fruges… regibus… (vers. 37). Trait douloureux : la Judée, redevenue fertile entre les mains des nouveaux habitants, produisait beaucoup, mais pour les rois étrangers, qui exigeaient d’énormes redevances. – Résumé pathétique pour apitoyer le cœur de Dieu : in tribulatione magna…"
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Conclusion pratique, pour rendre la prière plus efficace. – Super omnibus… his. Hébr. : à cause de tout cela. – Scribimus. Ce mot suppose un document écrit, destiné à donner au (Deux gazelles couchées, et la légende : « Nethaniah fils d’Obadiah. ») contrat un caractère plus solennel. – Signant principes : en y apposant chacun leur sceau. Cf. Jer. xxxii, 10, et l’Atl. arch., pl. ix, fig. 6, 7, 8, 9."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/10": {
+   "1": [
+    [
+     "",
+     "5° Renouvellement de l’alliance théocratique. X, 1-39."
+    ],
+    [
+     "",
+     "CHAP. X. – 1-27. Les signataires de l’alliance. – Néhémie vient en tête, avec son titre officiel d’Athersatha, Sedecias, nommé aussitôt après lui, ne diffère probablement pas de Sadoc, son secrétaire (cf. XIII, 13). – Hi sacerdotes (vers. 8) : les vingt et un personnages mentionnés aux vers. 2-8 ; quinze d’entre eux seront cités plus bas, XII, 2-7, 12-20, comme chefs des familles sacerdotales. – Levitæ, vers. 9-13. Dix-sept noms, inconnus pour la plupart. Sur Josue, Bennui et Cedmihel, voyez VII, 42 et Esdr. II, 40. – Capita populi, vers. 14-27. Quarante-quatre noms, parmi lesquels treize seulement sont cités dans les listes du chap. VII."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Les conditions principales de l’alliance du côté du peuple. – Et reliqui… Ils ne signèrent pas, comme les chefs ; du moins ils s’associeront au contrat par un serment spécial (vers. 29). – Qui se separaverunt… Voyez IX, 2, et Esdr. VI, 21. – Qui poterant sapere… : les enfants parvenus à l’âge de raison. Cf. VIII, 2. – ⟦Spondentes pro fratribus⟧. Plutôt, d’après l’hébreu : ils adhérèrent à leurs frères ; c. à-d. aux chefs qui avaient donné leur signature. – ⟦Ut ambularent…⟧ (vers. 29b). Promesse générale d’accomplir toute la loi. – ⟦Non daremus filias…⟧ (vers. 30). Première promesse spéciale : renoncer aux unions matrimoniales avec les païens. Cf. Esdr. IX, 2. – Deuxième promesse spéciale, vers. 31a : l’intégrale observation du sabbat. Voir les détails au chap. XIII, vers. 16 et ss. – ⟦In die sanctificato⟧ : les différentes fêtes chômées ; cf. Num. XXVIII et XXIX. – Troisième promesse spéciale, vers. 31b : la fidélité à observer l’année sabbatique. Cf. Ex. XXIII, 11 ; Lev. XXV, 4. ⟦Exactionem… manus⟧ : expression figurée, pour désigner les dures réclamations des créanciers, qui étaient interdites par la loi durant les années sabbatiques (cf. Deut. XV, 2). – Quatrième promesse spéciale, vers. 32-34 : des contributions volontaires pour l’entretien du culte sacré. ⟦Statuemus præcepta…⟧ : mieux ; nous décidâmes pour nous de donner… ⟦Tertiam partem sicli⟧ (c. à-d. environ 94 centimes) : la redevance d’un demi-sicle (environ 1 fr. 41), anciennement imposée aux Hébreux par la loi (cf. Ex. XXX, 13), était sans doute tombée en désuétude. ⟦Ad opus…⟧ : hébr. : pour le service de la maison de Dieu. – Le vers. 33 détermine en quel consistait ce « service » : ⟦ad panes…⟧ Les fonds promis par Artaxercès Longue-Main pour l’entretien du culte juif (Esdr. VII, 20-21) avaient dû être régulièrement versés, mais ils pouvaient bien ne pas suffire ; d’ailleurs, la communauté israélite était heureuse de contribuer elle-même en partie à cette dépense sacrée. – ⟦Oblationem lignorum⟧ (vers. 34)… La loi, Lev. VI, 12, ordonnait seulement que le feu de l’autel des holocaustes ne s’éteindrait jamais ; ici, l’on régularise et l’on complète l’ordonnance antique (cf. XIII, 31), en chargeant le sort de déterminer l’ordre d’après lequel les différentes familles offriraient le bois du bûcher. Plus tard, une fête spéciale, appelée « la fête de l’offrande du bois », fut même instituée à cette occasion."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/11": {
+   "1": [
+    [
+     "",
+     "Voyez Josèphe, ⟦Bell. jud.⟧, II, 17, 6. – Cinquième promesse spéciale, vers. 35-39 : la fidélité à payer les prémices et la dîme. Détails sur les prémices, vers. 35-37a ; voyez Ex. XXII, 29 ; XXIII, 19 ; Lev. XIX, 23 ; Num. XVIII, 15-17 ; Deut. XXVI, 2, etc. ⟦Ad gazophylacium…⟧ (vers. 37a) : dans quelqu’un des appartements attenant au temple ; cf. XV, 5 ; III Reg. VI, 5 ; II Par. XXXI, 11. – Détails sur la dîme, vers. 37b-38. ⟦Erit autem sacerdos…⟧ (vers. 38) : un prêtre était toujours présent d’offrir quand on apportait la dîme dans les villes lévitiques, pour prélever et faire mettre à part la « dîme de la dîme », que les lévites étaient tenus d’offrir aux membres de la famille sacerdotale. Cf. Num. XVIII, 26-28. – Conclusion, vers. 39. File est surtout contenue dans les énergiques paroles de la fin : ⟦non dimittemus…⟧ Bientôt, néanmoins, cette promesse sera tristement violée ; cf. XIII, 11-14."
+    ],
+    [
+     "",
+     "§ III. – ⟦Répartition des Israélites entre les différentes villes de la Judée⟧. XI, 1-36."
+    ],
+    [
+     "",
+     "Le récit nous ramène au chap. VII, vers. 4-5, c.-à-d. aux mesures prises par Néhémie pour accroître la population de Jérusalem."
+    ],
+    [
+     "",
+     "CHAP. XI. – 1-2. Une dixième partie de la population juive de la Judée est désignée par le sort pour être transférée à Jérusalem. – ⟦Habitaverunt… principes…⟧ Les chefs des familles avaient déjà fixé leur résidence dans la capitale. – ⟦Reliqua… plebs⟧ : sans compter, évidemment, le petit nombre des habitants actuels de la ville. – ⟦Civitate sancta⟧. Glorieuse épithète, que nous trouvons ici pour la première fois associée au nom de Jérusalem, quoique l’idée ait été depuis longtemps énoncée par Joël, III, 17, et par Isaïe, XLVIII, 2. Elle subsiste encore dans l’appellation arabe ⟦el Qods⟧, la Sainte, et elle provenait surtout de la présence du temple. – ⟦Novem… in civitatibus⟧ : les autres villes de la Judée. – ⟦Qui se sponte…⟧ : ceux qui furent désignés par le sort. On vante l’enthousiasme avec lequel ils acceptèrent d’abandonner leur installation et leurs relations antérieures, pour s’établir dans la ville sainte, qui n’était pas alors un poste sans péril."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Titre servant de transition. – ⟦Provinciæ⟧ : la province persane de la Palestine. Cf. Esdr. II, 1 ; v. 8. – ⟦Filii servorum…⟧ Voyez VII, 57 ; Esdr. II, 55 et la note."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "2ᵃ Liste des habitants de Jérusalem au temps de Néhémie. XI, 4-19."
+    ],
+    [
+     "",
+     "On a parfois identifié cette liste, mais à tort, croyons-nous, avec celle de I Par. IX, 2 et ss. (voyez le commentaire) Les ressemblances n’existent qu’à la surface"
+    ],
+    [
+     "",
+     "Habitants fournis par les tribus de Juda et de Benjamin. – Juda (vers. 4ᵇ-6) fournit quatre cent soixante-huit pères de famille de la branche de Pharès, avec deux chefs : ⟦Athaias⟧ et ⟦Maasia⟧. – Benjamin (vers. 7-9) en fournit neuf cent vingt-huit, également avec deux chefs : ⟦Sellum⟧ et ⟦Gebbai-Sellaï⟧ (noms qu’il faut réunir en un seul d’après l’hébreu). – ⟦Joel, præpositus…⟧ (vers. 9) : le chef de tous les citoyens mentionnés à partir du verset 4, qu’ils fussent de la tribu de Juda ou de celle de Benjamin. – ⟦Super civitatem secundus⟧ : en qualité de sous-gouverneur."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Parmi les prêtres. – D’abord, vers. 10-12ᵃ, trois chefs de maisons et probablement de classes (⟦Idaia, Jachin, Saraia⟧), avec huit cent vingt-deux simples prêtres. Les mots ⟦princeps domus Dei⟧ signifient que la famille de Saraïa était celle du grand prêtre ; cf. I Par. IX, 11. – En second lieu, vers. 12ᵇ-13ᵃ, ⟦Adaia⟧, avec deux cent quarante-deux prêtres. – Enfin, vers. 13ᵇ-14ᵃ, ⟦Amassai⟧, avec cent vingt-huit prêtres ⟦Potentet⟧ nimis : et, par là même, propres au service du culte. – Præpositus eorum (vers. 14b) : chef, ce semble, de tous les prêtres qui viennent d’être énumérés. Filius potentium ; plutôt : fils de G’dôlim."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Parmi les lévites. – Opera quæ… forinsecus (vers. 16). Cf. x, 32 et ss. Par exemple, les bâtiments sacrés, les objets nécessaires au culte, les dîmes, etc. – Princeps ad laudandum… in oratione (vers. 17). C.-à-d. le maître de chœur, qui entonnait les chants sacrés. – Becbecia, secundus : le chef du second chœur. Abda dirigeait le troisième chœur. – Ducenti… quatuor. Ce chiffre ne comprend que les lévites ordinaires et les chantres mentionnés aux versets 15-18. Les portiers sont comptés à part au verset 19."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "3° Habitants des autres villes de Juda. XI, 20-36."
+    ],
+    [
+     "",
+     "Transition et introduction. – Reliqui ex Israel… : tous ceux qui, soit parmi le peuple, soit parmi les ministres sacrés, étaient domiciliés hors de Jérusalem. – In possessione sua : non pas sur tout le territoire de la Terre sainte, mais seulement sur celui de Juda et de Benjamin."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Quelques autres détails sur les ministres sacrés. – Nathinæi… in Ophel : en dehors des murs, d’après le contexte, car ce promontoire était en partie renfermé dans la ville. Cf. III, 27, et l’Atl. géogr., pl. xiv. – Siaha… de Nathinæis. Plutôt : sur les Nathinéens ; par conséquent, leurs chefs. – De filiis Asaph (vers. 22). Il ne faudrait qu’une simple virgule entre ce mots et ceux qui précèdent : Azzi, fils de Bani,… fils de Michée (lequel était) des fils d’Asaph, chantres… – In ministerio domus Dei : par opposition aux « opera… forinsecus » du vers. 16 (voyez la note). – Ordo in cantoribus… (vers. 23). D’après l’hébreu : un salaire fixe leur était accordé pour chaque jour (par un ordre spécial d’Artaxarces). – Phathahia… in manu regis (vers. 24). Il était donc agent du roi de Perse, sans qu’on puisse déterminer la nature exacte de ses fonctions. – Juxta omne verbum populi. Mieux et plus clairement : pour toutes les affaires du peuple."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Habitants des villes de Juda (vers. 25-30) et de Benjamin (vers. 31-35). (Voyez l’Ail. géogr., de la Bible, pl. VII, XII, XVI.) – Et in domibus. Ici encore, la ponctuation est fautive dans notre version latine. Il faut un point à la fin du verset 24, et une phrase nouvelle commence au 25e. D’après l’hébreu : dans les villages et leurs territoires, des fils de Juda s’établirent à Cariatharbe, etc. – Cariatharbe. C.-à-d. Hébron, qui avait recouvré son premier nom. Cf. Gen. XXIII, 2 ; Jos. XIV, 15. – Filiabus ejus : l’hébraïsme accoutumé, pour représenter les villages et hameaux qui dépendaient des principales bourgades. – Dibon. Probablement Dimona de Jos. XV, 22. – Cabseel. Voyez Jos. XV, 21. – Jesue (vers. 26) n’est mentionnée qu’ici et n’a pas été identifiée. Sur Molada et Bethphaleth, voyez Jos."
+    ],
+    [
+     "",
+     "XV, 26-27. – Hasersual (vers. 27) cf. Jos. XV, 28. Bersabee ; cf. Gen. XXI, 31. – Sicéleg (vers. 28) ; cf. Jos. XV, 31. Mochona n’est pas nommée ailleurs et est restée inconnue. – Remmon (vers. 29) : cf. I Par. IV, 32. Saraa, Jerimuth, Zanoa (vers. 30), Odollam : voyez Jos. XV, 33-36. – Lachis, Azéca ; cf. II Par. XI, 9. – Et manserunt… (vers. 30a). Récapitulation des versets 25-30a. I. Bersabee : à l’extrême sud du territoire de Juda. Ad vallem Ennom : l’extrême nord ; cf. Jos. XV, 8, et le commentaire. – Filii… Benjamin (vers. 31). Villes et villages de l’ancienne tribu de Benjamin. – Geba : cf. Jos. VIII, 24, et IV Reg. XXIII, 8. Mechmas : cf. I Reg. XIII, 2. Hai, Bethel : voyez Jos. VII, 2. – Anathoth (vers. 32) : cf. Jos. XVIII, 24. Nob : cf. I Reg. XXI, 1. Anania n’est mentionnée qu’ici ; probablement la Beit-Hanina actuelle, à l’est du Néby-Samoufi. – Asor (vers. 33) : voyez Jos. XV, 23 et 25. Rama : cf. Jos. XVIII, 25. Gethaim : cf. II Reg. IV, 3. – Hadid (vers. 34) : voyez Esdr. II, 35. Seboim : I Reg. XIII, 18. Neballat n’apparaît qu’en cet endroit ; aujourd’hui Beit-Nebala, à deux heures au nord-ouest de Lydda. Lod, Ono : cf. I Par. VIII, 12. – Valle Avificum : voyez I Par. IV, 14. – Et de levitus (vers. 36). Détail rétrospectif sur les lôvites, pour dire qu’ils étaient dispersés à travers tout le territoire."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/12": {
+   "1": [
+    [
+     "",
+     "IV. – Liste des prêtres et des lévites. Délicace des murs de Jérusalem. XII, 1-42."
+    ],
+    [
+     "",
+     "1° Énumération des ministres sacrés qui revinrent en Judée avec Zorobabel. XII, 1-11."
+    ],
+    [
+     "",
+     "CHAP. XII. – 1°. Titre de cet alinéa. Cf. Esdr. II, 1-2."
+    ],
+    [
+     "",
+     "1°-7. Les familles sacerdotales sous le pontificat de Josué. – Saraia, Jeremias… En tout, vingt-deux noms. Les dix-huit premiers ont été cités dans la liste des signataires du renouvellement de l’alliance théocratique (cf. x, 2-8). Les six derniers sont séparés par la conjonction et (vers. 6 : et Joiarib). Esdras est l’Azarias de x, 2. – Isti principes sacerdotum : les chefs de classes."
+    ],
+    [
+     "",
+     "SECTION III. – RÉFORMES DE NÉHÉMIE DURANT SON SECOND SÉJOUR À JÉRUSALEM. XII, 43 – XIII, 31."
+    ],
+    [
+     "",
+     "Pas de transition, sinon le vague in die illa du verset 43, qui ne se rapporte plus à la dédicace des remparts, ainsi qu’il ressort du contexte, mais à l’époque du second voyage de Néhémie à Jérusalem."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Les lévites chefs de classes au temps du grand prêtre Josué. – Jesua, Bennui… Ici encore nous trouvons plusieurs signataires du contrat d’alliance. Cf. x, 10 et ss. – Super hymno, Voyez XI, 17, et la note."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les grands prêtres, depuis Josué jusqu’à Jeddoa. – Josue : le pontife contemporain de Zorobabel. Cf. Esdr. III, 2, et Agg. I, 1. – Éliasib : le pontife contemporain de Néhémie. Cf. III, 1. Pour les autres noms, voyez Josèphe, Ant., II, 7, 1. – Jonathan. Plutôt « Johanan », d’après le verset 22. – Jeddoa : le grand prêtre contemporain d’Alexandre le Grand, et qui eut une entrevue avec ce célèbre conquérant après la bataille d’Issus. Cf. Josèphe, Ant., II, 8, 5. Les derniers noms ont donc été ajoutés après Néhémie. Voyez l’Introduction, p. 279."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "2° Énumération des ministres sacrés qui exercèrent leurs fonctions après l’époque de Zorobabel et de Josué. XII, 12-26."
+    ],
+    [
+     "",
+     "Chefs des familles sacerdotales durant le pontificat de Joacim. – ⟦Joacim⟧ : le fils et successeur de Josué. Cf. vers. 10. – ⟦Saraiæ… Jeremiæ⟧. Ce sont les mêmes noms qu’aux versets 1ᵉʳ-7, puisque ces noms représentent des groupes de familles ; toutefois le narrateur signale en même temps les chefs actuels des familles : ⟦Maraïa, Hanania⟧, etc."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Chefs des familles lévitiques. – Les versets 22-23 sont généralement regardés, de même que les versets 10-11 et pour un motif semblable, comme une interpolation tardive ; ils mentionnent, eux aussi, plusieurs grands prêtres plus récents que l’époque de Néhémie. Voyez Calmet, h. l. Voici la vraie traduction du verset 22 d’après l’hébreu : Au temps d’Éliasib, de Joiada, de Johanan et de Jeddoa, les lévites, chefs de famille, et les prêtres, furent inscrits sous le règne de Darius… – ⟦Darii Persæ⟧."
+    ],
+    [
+     "",
+     "D’après quelques auteurs, Darius Nothus, le second roi de Perse du nom de Darius. Plus probablement, selon les autres, Darius Codoman, le célèbre adversaire d’Alexandre le Grand, qui régna de 336 à 331 avant J.-C. – ⟦In libro verborum dierum⟧ : annales semblables à celles dont il est si souvent question aux livres des Rois et des Paralipomènes. – ⟦Jonathan, filii Éliasib⟧. Lisez encore « Johanan », et « fils » dans le sens large, pour petit-fils. Cf. vers. 10-11, 22. – Vers. 24-25, les chefs des familles lévitiques. – Vers. 26, conclusion."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "3° Consécration solennelle des murs de Jérusalem. XII, 27-42."
+    ],
+    [
+     "",
+     "Préparatifs de la fête. – Vers. 27, arrivée de nombreux lévites à Jérusalem. ⟦In dedicatione…⟧ : cette cérémonie n’est lieu qu’environ douze ans après la construction des remparts. De omnibus locis : de toutes leurs résidences sur les territoires de Juda et de Benjamin ; cf. XI, 36. – Et facerent… : joyeux accents dans le récit. – Vers. 28-29, arrivée des chantres. De campestribus… : on ne sait au juste ce qu’il faut entendre par le district ou cercle (kikkar) de Jérusalem ; vraisemblablement la vallée du Jourdain, qui porte d’ordinaire ce nom de kikkar ; cf. III, 22, etc. De villis Nethuphati : Nétophah était un village des environs de Bethléem ; cf. VII, 26 ; I Par. II, 54 ; Esdr. II, 22. Géba ; cf. XI, 31. Azmaveth ; cf. Esdr. II, 24."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Célébration de la fête. – Et mundati sont… Cérémonie préparatoire, consistant en sacrifices, ablutions, aspersions, etc. Cf. II Par. XXIX, 15 ; Esdr. VI, 20. – Ascendere… feci… La cérémonie principale, qui consista en une double procession effectuée sur les remparts, vers. 31-36, 37-41. Nous retrouvons ici l’emploi de la première personne, qui avait cessé à partir de VII, 5. – Super murum : d’après le contexte, tout auprès de la porte actuelle de Jaffa, à l’ouest de la ville (voyez l’Atl. géogr., pl. XIV et XV). Les murs des villes antiques étaient généralement larges. – Et ierunt ad dexteram (vers. 31v). Description de la marche du premier chœur : d’abord au sud (ad portam Sterquitinii ; note de II, 13), puis à l’est et au nord (vers. 35 et 36). – Ivit post eos… : à la suite des lévites (laudantium, vers. 31) qui formaient ce chœur. La procession se composait de la moitié des princes de Juda et d’un certain nombre de prêtres. – Esdras scriba (vers. 35) : le grand Esdras marchait en tête de ce premier chœur, de même que Néhémie en tête du second (cf. vers. 37). – Ante eos in porta… Sur la porte de la Fontaine, voyez III, 15 et la note. D’après l’hébreu, il faudrait un point après les mots ante eos ; une nouvelle phrase commence ensuite. – In gradibus civitatis…, ad portam Aquarum. Voyez III, 15 et 25. – Et chorus secundus, vers. 37-41. Marche de la seconde procession, décrite un peu plus en détail. Elle fut au rebours de celle du premier chœur : au nord, puis à l’est et au sud-est, jusqu’en face du temple. Cf. III, 1-11. – Media pars populi : c.-à-d. l’autre moitié des chefs du peuple. Cf. vers. 32. – Portam Éphraïm. Voyez la note de VIII, 16. – Portam Antiquam. Elle n’a pas encore été mentionnée ; elle était située vers l’angle nord-ouest du second mur. – Portam Custodiæ : près du palais royal et du temple. Cf. III, 25. – Conclusion de la fête, vers. 42, par l’immolation de nombreuses victimes. Tout ce verset respire la joie."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "1° Introduction : quelques arrangements relatifs au culte. XII, 43-46."
+    ],
+    [
+     "",
+     "On augmente le nombre des trésoriers du temple. – Recensuerunt. Hébr. : furent préposés. – Gazophylacia thesauri : les chambres qui servaient de magasins pour les dîmes, prémices, etc. Cf. x, 22. – Ut introferrent… L’hébreu est plus clair : pour y recueillir du territoire des villes les parts assignées par la loi aux prêtres et aux lévites. – Lætificatus… Juda… Fier de ses ministres sacrés, le peuple témoigna sa satisfaction par des offrandes plus généreuses, et voilà pourquoi il devint nécessaire de nommer de nouveaux trésoriers."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "Fidèle observation des préceptes qui concernaient le culte divin. – ⟦Et custodierunt…⟧ Grande solennité dans ces détails, qui contiennent un bel éloge de la nation. – ⟦Sanctificabant…⟧ (vers. 46). Mieux : ils sanctifiaient pour les lévites, et… pour les fils d’Aaron. Manière de dire que le peuple payait régulièrement la dîme et les autres offrandes sacrées, dont les lévites donnaient à leur tour la dixième partie aux prêtres."
+    ]
+   ]
+  },
+  "commentary/fillion/ne/13": {
+   "1": [
+    [
+     "",
+     "2° Toute communion est interdite avec les païens. XIII, 1-3."
+    ],
+    [
+     "",
+     "CHAP. XIII. – 1-2. La lecture de la loi rappelle aux Juifs le devoir qui leur est rigoureusement imposé de se séparer des païens. – ⟦In die… illo a ici, comme au verset 43 et souvent ailleurs, le sens de la formule : on ce temps-là.⟧ – ⟦Lectum est…⟧ Peut-être encore à l’occasion de la fête des Tabernacles, selon la coutume. Cf. VIII, 1 et ss. – ⟦Inventum est scriptum…⟧ Comp. Deut. XXIII, 4-6. – Sur l’allusion à Balaam, voyez Num. XXII-XXIV."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "On obéit strictement à la loi. – ⟦Separaverunt… alienigenam.⟧ C.-à-d. tous les étrangers d’origine païenne qui vivaient au milieu des Juifs. On avait pris naguère cette résolution (cf. IX, 2 ; X, 31) ; mais on ne l’avait pas encore entièrement tenue."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "3° Scandale dans le lieu saint. XIII, 4-9."
+    ],
+    [
+     "",
+     "L’abus, en l’absence de Néhémie. – ⟦Éliasib sacerdos⟧ : le grand prêtre d’alors. Cf. III, 1. – ⟦In gazophylacio domus Dei⟧ : les chambres du parvis, d’après le verset 7, et non point celles qui étaient directement attenantes au temple. Voyez l’All. arch., pl. XCIX, fig. 1 et 2. – ⟦Proximus Tobieæ.⟧ Parenté qui provenait d’un mariage, d’après VI, 18. Sur ce Tobie et son hostilité contre les Juifs, voyez II, 10 ; III, 35, etc. La conduite d’Éliasib n’avait absolument aucune excuse. – ⟦Fecit sibi⟧. Hébr. : il lui fit (à Tobie) une grande chambre. Probablement pour lui servir d’habitation quand il venait à Jérusalem. – ⟦In omnibus… his non fui…⟧ (vers. 6). Parenthèse, pour expliquer comment un tel abus put avoir lieu. – ⟦Anno trigesimo secundo⟧. L’an 433 avant J.-C. De cette date, rapprochée de II, 1, il résulte que Néhémie était resté douze années consécutives à Jérusalem sans revenir en Perse. – ⟦Regis Babylonis⟧. Ce titre a paru surprenant à quelques exégètes, qui ont conjecturé que Néhémie l’emploie en cet endroit parce qu’il aurait alors rejoint le roi et la cour à Babylone. Il est plus simple et plus vrai de dire qu’Artaxerces était en réalité, comme tous les rois de Perse, le successeur des monarques babyloniens. Comp. Esdr. VI, 22, où Darins, fils d’Hystaspe, est nommé pour un motif semblable « roi d’Assyrie ». – ⟦In fine dierum⟧. Date très vague : après un certain temps. – ⟦Rogavi regem⟧. L’objet de la requête est déterminé par le contexte : Néhémie demanda et obtint un second congé."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Néhémie, de retour à Jérusalem, fait promptement cesser le scandale. – ⟦Intellexi malum⟧ : il en fut aussitôt frappé. La suite de la description révèle la peine, l’émotion qu’il ressentit : ⟦projeci vasa… foras ; emundaverunt…⟧ 4° Les revenus des lévites. XIII, 10-14."
+    ],
+    [
+     "",
+     "Autre abus. Bien des maux s’étaient glissés dans le peuple pendant l’absence de Néhémie. – ⟦Partes levitarum non… datæ⟧ : contrairement à la loi, si précise sur ce point, et aux engagements formels que l’on avait pris récemment. Cf. X, 39. – Conséquence inévitable pour les lévites : ⟦fugisset unusquisque…⟧ ; ne pouvant plus vivre à Jérusalem, ils avaient dû rentrer dans leurs villes et se mettre à cultiver leurs terres. Cf. XII, 28 et ss. ; Num. XXXV, 2."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Comment Néhémie mit fin à ce second abus. – ⟦Egi causam…⟧ Il s’adresse d’abord aux plus coupables, aux représentants de la nation (⟦adversus magistratus⟧), pour leur reprocher leur faute. – ⟦Congregavi eos⟧. Il rappelle ensuite tous les lévites à leur poste. – Et omnis Juda… (vers. 12-13). Il réorganise encore une fois ce qui concernait les redevances dues aux lévites, pour rendre sa réforme durable. – Sadoc, scribam."
+    ],
+    [
+     "",
+     "Le même, croit-on, que Sédécias de x, 1. C’était le secrétaire de Néhémie. – Juxta eos, Hanan… Membres laïques de la commission. – Memento mei… (vers. 14). Pieux soupir vers Dieu, entremêlé au récit. Cf. vers. 31, et v, 12. – Ne deleas. N’en efface pas le souvenir ; n’oublie pas."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "5° Contre les profanateurs du repos sabbatique. XIII, 15-22."
+    ],
+    [
+     "",
+     "Les faits. – Vidi in Juda. C.-à-d. sur toute l’étendue du territoire habité par les Juifs. – Calcantes…, portantes…, onerantes… On osait en venir jusqu’à ce point de profanation ouverte, flagrante. Sur l’antique manière de pressurer le raisin en le foulant aux pieds, voyez l’Atl. arch., pl. xxxvi, fig. 8. – Inferentes in Jerusalem : là même, dans la « ville sainte », dans la résidence du roi théocratique, le sabbat était effrontément violé. – Tyrii habitaverunt… : les descendants, peut-être, de ceux qu’on avait autrefois employés à la reconstruction du temple (cf. Esdr. III, 7) et qui s’étaient fixés à Jérusalem. – Inferentes pisces : il leur était aisé de faire venir ce poisson, frais ou salé, des rivages phéniciens et autres. – In sabbatis, filiis Juda, in Jerusalem. Chacune de ces expressions est douloureusement soulignée."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Justes et sévères reproches de Néhémis aux chefs du peuple. – Objurgavi optimates : ils étaient responsables de cet abus comme du précédent. Cf. vers. 11. – Numquid non… patres nostri… ? Comp. Jer. xvii, 21-27 ; prophétie connue de tous, et dont l’accomplissement avait été littéral, terrible."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Mesures prises par Néhémie pour faire cesser le mal. – Factum est… Première mesure, radicale : la fermeture des portes de Jérusalem pendant toute la durée du sabbat, vers. 19. – Quievissent portæ. Dans l’Hébreu : lorsqu’on eut fermé les portes de Jérusalem avant le sabbat. Par conséquent dès le vendredi soir au coucher du soleil, car c’est alors que le sabbat s’ouvrait. – De pueris meis constitui… En attendant que des postes réguliers de lévites fussent organisés (cf. vers. 22). Néhémie confie la garde des portes à ses propres serviteurs (cf. IV, 16, 23 ; v, 16). – Et manserunt… Deuxième mesure : menacés aux vendeurs, qui s’obstinaient à se présenter, vers. 20-21. – Semel et bis… Ils continuaient de venir quand même, espérant que Néhémie se relâcherait de sa première rigueur. Aussi crut-il devoir les menacer énergiquement. – Dixi quoque… (vers. 22a). Troisième mesure : la garde des portes confiée aux lévites, comme il avait été déjà décidé autrefois. Cf. VII, 1 et ss. – Et pro hoc… memento… : encore l’humble et fervente prière."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "6° Nouvelle prohibition des mariages mixtes. XIII, 23-29."
+    ],
+    [
+     "",
+     "L’abus. – Vidi Judæos. Les transgresseurs paraissent n’avoir été qu’en petit nombre : néanmoins cet autre scandale existait aussi à l’état flagrant. – Ex media parte loquebantur. La moitié des enfants issus de ces mariages ne pouvaient donc parler que l’idiome de leurs mères, un idiome païen. – Azotice : le dialecte des Philistins, qui avait, paraît-il, beaucoup d’affinité avec celui des Égyptiens. Comp. saint Jérôme, in Isaiam, XIX, 18."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Néhémie réprime aussi cet abus. – Vers. 25, châtiment sévère des coupables. Maledixi : conformément aux clauses du récent contrat d’alliance ; cf. x, 29-30. Cecidi… decalcavi : pour les punir et les humilier en même temps. Adjuravi : il leur fit renouveler leur serment au nom de Jéhovah. – Vers. 26-27 : exhortations et reproches. Le funeste exemple de Salomon (cf. III Reg. XI, 4) était capable de produire une grande impression. – Vers. 28-29, un prêtre parmi les transgresseurs. ⟦Gener erat Sanaballat⟧ ; d’après l’hébreu : un des fils de Joiada… était gendre de Sanaballat. ⟦Fugavi a me⟧ : en l’exilant. Le verset 29 contient, à l’occasion de cette triste conduite d’un prêtre qui profanait tout-l’ordre sacerdotal (⟦qui polluunt…⟧), une prière indignée. ⟦Jus… sacerdotale⟧ ; plutôt : le contrat du sacerdoce, c.-à-d. l’engagement qu’avaient contracté les prêtres de vivre dans une parfaite sainteté."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "7° Conclusion du livre. XIII, 30-31."
+    ],
+    [
+     "",
+     "C’est une récapitulation rapide des heureuses réformes que Néhémie avait pu opérer en Judée – ⟦Igitur mundavi⟧. Cf. vers. 23-29 ; IX, 2, etc. – ⟦Constitui ordinæ…⟧ Comp. XI, 10-26. – ⟦In oblatione lignorum⟧. Cf. X, 34, et le commentaire. – ⟦In primitivis⟧. Cf. X, 35 et ss. – Le ⟦memento mei⟧ est ici plus modeste et plus touchant que jamais. « Magnam Nehemiæ pictatem spirat, » en a-t-on dit très justement. Et le livre entier dénote une âme vaillante, profondément dévouée à la gloire de Dieu et au bien de la nation juive, et ne reculant devant aucun obstacle pour procurer ce bien et cette gloire. Aussi Néhémie compte-t-il parmi les personnages les plus illustres du judaïsme."
+    ]
+   ]
+  }
+ }
+}

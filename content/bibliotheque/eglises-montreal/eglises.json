@@ -1,0 +1,672 @@
+{
+ "documents": {
+  "churches/hand": {
+   "churches": [
+    {
+     "id": "irenee",
+     "n": "Mission Saint-Irénée",
+     "a": "3030, rue Delisle",
+     "lat": 45.4826,
+     "lon": -73.5795,
+     "rit": 1,
+     "src": "st-irenee.org",
+     "url": "https://st-irenee.org/mass-times/",
+     "note": "30 minutes avant la messe en semaine, 45 minutes le samedi et le dimanche.",
+     "h": {
+      "0": [
+       [
+        7.25,
+        8
+       ],
+       [
+        9.25,
+        10
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "1": [
+       [
+        7.5,
+        8
+       ]
+      ],
+      "2": [
+       [
+        7.5,
+        8
+       ]
+      ],
+      "3": [
+       [
+        7.5,
+        8
+       ]
+      ],
+      "4": [
+       [
+        7.5,
+        8
+       ]
+      ],
+      "5": [
+       [
+        7.5,
+        8
+       ]
+      ],
+      "6": [
+       [
+        8.25,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "cathedrale",
+     "n": "Cathédrale Marie-Reine-du-Monde",
+     "a": "1085, rue de la Cathédrale",
+     "lat": 45.4992,
+     "lon": -73.5684,
+     "src": "masstimes.org, mis à jour le 25 octobre 2026",
+     "url": "https://mariereinedumonde.org/",
+     "note": "",
+     "h": {
+      "1": [
+       [
+        11.666666666666666,
+        12
+       ],
+       [
+        16.5,
+        17
+       ]
+      ],
+      "2": [
+       [
+        11.666666666666666,
+        12
+       ],
+       [
+        16.5,
+        17
+       ]
+      ],
+      "3": [
+       [
+        11.666666666666666,
+        12
+       ],
+       [
+        16.5,
+        17
+       ]
+      ],
+      "4": [
+       [
+        11.666666666666666,
+        12
+       ],
+       [
+        16.5,
+        17
+       ]
+      ],
+      "5": [
+       [
+        11.666666666666666,
+        12
+       ],
+       [
+        16.5,
+        17
+       ]
+      ],
+      "6": [
+       [
+        11.666666666666666,
+        12
+       ]
+      ]
+     }
+    },
+    {
+     "id": "notredame",
+     "n": "Basilique Notre-Dame",
+     "a": "110, rue Notre-Dame Ouest",
+     "lat": 45.5045,
+     "lon": -73.5561,
+     "src": "masstimes.org, mis à jour le 25 octobre 2026",
+     "url": "https://www.basiliquenotredame.ca/",
+     "note": "En semaine, après les messes de 7 h 30 et de 12 h 15.",
+     "h": {
+      "0": [
+       [
+        8.75,
+        9
+       ],
+       [
+        10.75,
+        11
+       ],
+       [
+        16.75,
+        17
+       ]
+      ],
+      "1": [
+       [
+        8,
+        8.75
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "2": [
+       [
+        8,
+        8.75
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "3": [
+       [
+        8,
+        8.75
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "4": [
+       [
+        8,
+        8.75
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "5": [
+       [
+        8,
+        8.75
+       ],
+       [
+        12.75,
+        13.5
+       ]
+      ],
+      "6": [
+       [
+        16.75,
+        17
+       ]
+      ]
+     }
+    },
+    {
+     "id": "oratoire",
+     "n": "Oratoire Saint-Joseph, crypte",
+     "a": "3800, chemin Queen-Mary",
+     "lat": 45.4917,
+     "lon": -73.6167,
+     "src": "saint-joseph.org",
+     "url": "https://saint-joseph.org/fr/messes/",
+     "note": "",
+     "h": {
+      "0": [
+       [
+        6.75,
+        12
+       ],
+       [
+        13.25,
+        17.5
+       ],
+       [
+        19,
+        20.25
+       ]
+      ],
+      "1": [
+       [
+        7,
+        12.75
+       ],
+       [
+        14.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ],
+      "2": [
+       [
+        7,
+        12.75
+       ],
+       [
+        14.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ],
+      "3": [
+       [
+        7,
+        12.75
+       ],
+       [
+        13.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ],
+      "4": [
+       [
+        7,
+        12.75
+       ],
+       [
+        14.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ],
+      "5": [
+       [
+        7,
+        12.75
+       ],
+       [
+        14.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ],
+      "6": [
+       [
+        7,
+        12.75
+       ],
+       [
+        14.5,
+        17
+       ],
+       [
+        19,
+        19.75
+       ]
+      ]
+     }
+    }
+   ],
+   "places": [
+    [
+     "Centre-ville",
+     45.5017,
+     -73.5673
+    ],
+    [
+     "Vieux-Montréal",
+     45.5075,
+     -73.554
+    ],
+    [
+     "Côte-des-Neiges",
+     45.4965,
+     -73.6225
+    ],
+    [
+     "Plateau-Mont-Royal",
+     45.5232,
+     -73.5815
+    ],
+    [
+     "Verdun",
+     45.4594,
+     -73.5712
+    ],
+    [
+     "Rosemont",
+     45.5442,
+     -73.5975
+    ],
+    [
+     "Longueuil",
+     45.5248,
+     -73.5215
+    ]
+   ],
+   "countries": {
+    "CL": "Chili",
+    "TO": "Tonga",
+    "MX": "Mexique",
+    "US": "États-Unis",
+    "CA": "Canada",
+    "AR": "Argentine",
+    "UY": "Uruguay",
+    "BR": "Brésil",
+    "PY": "Paraguay",
+    "PE": "Pérou",
+    "BO": "Bolivie",
+    "CO": "Colombie",
+    "FR": "France",
+    "GF": "Guyane française",
+    "VE": "Venezuela",
+    "TT": "Trinité-et-Tobago",
+    "GD": "Grenade",
+    "CW": "Curaçao",
+    "VC": "Saint-Vincent-et-les Grenadines",
+    "BB": "Barbade",
+    "LC": "Sainte-Lucie",
+    "MQ": "Martinique",
+    "GP": "Guadeloupe",
+    "KN": "Saint-Christophe-et-Niévès",
+    "VI": "Îles Vierges des États-Unis",
+    "PR": "Porto Rico",
+    "DO": "République dominicaine",
+    "TC": "Îles Turques-et-Caïques",
+    "BM": "Bermudes",
+    "CI": "Côte d’Ivoire",
+    "GH": "Ghana",
+    "BF": "Burkina Faso",
+    "GW": "Guinée-Bissau",
+    "SN": "Sénégal",
+    "ES": "Espagne",
+    "MA": "Maroc",
+    "PT": "Portugal",
+    "GI": "Gibraltar",
+    "JE": "Jersey",
+    "GG": "Guernesey",
+    "GB": "Royaume-Uni",
+    "IE": "Irlande",
+    "IM": "Île de Man",
+    "FO": "Îles Féroé",
+    "IS": "Islande",
+    "GA": "Gabon",
+    "GQ": "Guinée équatoriale",
+    "CM": "Cameroun",
+    "NG": "Nigeria",
+    "TG": "Togo",
+    "BJ": "Bénin",
+    "IT": "Italie",
+    "CH": "Suisse",
+    "LI": "Liechtenstein",
+    "AT": "Autriche",
+    "DE": "Allemagne",
+    "LU": "Luxembourg",
+    "BE": "Belgique",
+    "NL": "Pays-Bas",
+    "DK": "Danemark",
+    "SE": "Suède",
+    "NO": "Norvège",
+    "VA": "État de la Cité du Vatican",
+    "AO": "Angola",
+    "HR": "Croatie",
+    "PL": "Pologne",
+    "SI": "Slovénie",
+    "CZ": "Tchéquie",
+    "MT": "Malte",
+    "CD": "Congo-Kinshasa",
+    "BA": "Bosnie-Herzégovine",
+    "NA": "Namibie",
+    "SK": "Slovaquie",
+    "HU": "Hongrie",
+    "ZA": "Afrique du Sud",
+    "CF": "République centrafricaine",
+    "RS": "Serbie",
+    "AL": "Albanie",
+    "RU": "Russie",
+    "LV": "Lettonie",
+    "RO": "Roumanie",
+    "LT": "Lituanie",
+    "UA": "Ukraine",
+    "BG": "Bulgarie",
+    "GR": "Grèce",
+    "BY": "Biélorussie",
+    "FI": "Finlande",
+    "ZM": "Zambie",
+    "ZW": "Zimbabwe",
+    "RW": "Rwanda",
+    "TR": "Turquie",
+    "MD": "Moldavie",
+    "EG": "Égypte",
+    "UG": "Ouganda",
+    "MZ": "Mozambique",
+    "CY": "Chypre",
+    "MW": "Malawi",
+    "KE": "Kenya",
+    "IL": "Israël",
+    "LB": "Liban",
+    "TZ": "Tanzanie",
+    "ET": "Éthiopie",
+    "ER": "Érythrée",
+    "MG": "Madagascar",
+    "AZ": "Azerbaïdjan",
+    "QA": "Qatar",
+    "KZ": "Kazakhstan",
+    "AE": "Émirats arabes unis",
+    "MU": "Maurice",
+    "TM": "Turkménistan",
+    "OM": "Oman",
+    "TJ": "Tadjikistan",
+    "IN": "Inde",
+    "KG": "Kirghizstan",
+    "LK": "Sri Lanka",
+    "MM": "Myanmar (Birmanie)",
+    "TH": "Thaïlande",
+    "MY": "Malaisie",
+    "LA": "Laos",
+    "SG": "Singapour",
+    "VN": "Viêt Nam",
+    "KH": "Cambodge",
+    "ID": "Indonésie",
+    "MO": "R.A.S. chinoise de Macao",
+    "HK": "R.A.S. chinoise de Hong Kong",
+    "AU": "Australie",
+    "BN": "Brunei",
+    "CN": "Chine",
+    "PH": "Philippines",
+    "TW": "Taïwan",
+    "KR": "Corée du Sud",
+    "JP": "Japon",
+    "GU": "Guam",
+    "PG": "Papouasie-Nouvelle-Guinée",
+    "NZ": "Nouvelle-Zélande",
+    "FJ": "Fidji",
+    "EC": "Équateur",
+    "PA": "Panama",
+    "CR": "Costa Rica",
+    "NI": "Nicaragua",
+    "SV": "Salvador",
+    "HN": "Honduras",
+    "GT": "Guatemala",
+    "BZ": "Belize",
+    "JM": "Jamaïque",
+    "KY": "Îles Caïmans",
+    "CU": "Cuba",
+    "BS": "Bahamas",
+    "BQ": "Pays-Bas caribéens",
+    "SX": "Saint-Martin (partie néerlandaise)",
+    "SH": "Sainte-Hélène",
+    "AD": "Andorre",
+    "MC": "Monaco",
+    "TN": "Tunisie",
+    "MK": "Macédoine du Nord",
+    "PS": "Territoires palestiniens",
+    "GE": "Géorgie",
+    "AM": "Arménie",
+    "BH": "Bahreïn",
+    "PK": "Pakistan",
+    "TL": "Timor oriental"
+   },
+   "towns": [
+    [
+     "Joliette",
+     46.023,
+     -73.443
+    ],
+    [
+     "Repentigny",
+     45.742,
+     -73.45
+    ],
+    [
+     "Trois-Rivières",
+     46.343,
+     -72.543
+    ],
+    [
+     "Drummondville",
+     45.883,
+     -72.484
+    ],
+    [
+     "Saint-Hyacinthe",
+     45.63,
+     -72.957
+    ],
+    [
+     "Gatineau",
+     45.477,
+     -75.701
+    ],
+    [
+     "Saguenay",
+     48.428,
+     -71.068
+    ],
+    [
+     "Rimouski",
+     48.449,
+     -68.523
+    ],
+    [
+     "Granby",
+     45.4,
+     -72.733
+    ],
+    [
+     "Victoriaville",
+     46.05,
+     -71.966
+    ],
+    [
+     "Shawinigan",
+     46.567,
+     -72.75
+    ],
+    [
+     "Rawdon",
+     46.05,
+     -73.716
+    ],
+    [
+     "Berthierville",
+     46.083,
+     -73.183
+    ],
+    [
+     "Sorel-Tracy",
+     46.042,
+     -73.113
+    ],
+    [
+     "Mascouche",
+     45.747,
+     -73.6
+    ],
+    [
+     "Saint-Jean-sur-Richelieu",
+     45.317,
+     -73.267
+    ],
+    [
+     "Rivière-du-Loup",
+     47.833,
+     -69.533
+    ],
+    [
+     "Rouyn-Noranda",
+     48.236,
+     -79.023
+    ],
+    [
+     "Val-d’Or",
+     48.097,
+     -77.783
+    ],
+    [
+     "Sept-Îles",
+     50.217,
+     -66.383
+    ],
+    [
+     "Thetford Mines",
+     46.1,
+     -71.3
+    ],
+    [
+     "Alma",
+     48.55,
+     -71.65
+    ]
+   ],
+   "frenchNames": {
+    "rome": "roma",
+    "londres": "london",
+    "lisbonne": "lisboa",
+    "varsovie": "warszawa",
+    "cracovie": "krakow",
+    "vienne": "wien",
+    "munich": "munchen",
+    "cologne": "koln",
+    "milan": "milano",
+    "florence": "firenze",
+    "naples": "napoli",
+    "venise": "venezia",
+    "turin": "torino",
+    "seville": "sevilla",
+    "barcelone": "barcelona",
+    "padoue": "padova",
+    "geneve": "geneve",
+    "mexico": "ciudad de mexico",
+    "seoul": "서울",
+    "anvers": "antwerpen",
+    "gand": "gent",
+    "bruges": "brugge",
+    "saragosse": "zaragoza",
+    "cordoue": "cordoba",
+    "grenade": "granada",
+    "prague": "praha",
+    "saint jacques de compostelle": "santiago de compostela"
+   }
+  }
+ }
+}
