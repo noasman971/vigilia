@@ -1,0 +1,13 @@
+{
+  "id": "chaine-d-or-marc",
+  "name": "La Chaîne d'or sur saint Marc, traduction de l'abbé Péronne",
+  "authors": ["Saint Thomas d'Aquin (compilation)", "Abbé J.-M. Péronne (traduction)"],
+  "edition": "Explication suivie des quatre Évangiles par le docteur angélique saint Thomas d'Aquin (La Chaîne d'or), Louis Vivès, Paris, 1868. Saint Marc, d'après la transcription de docteurangelique.free.fr.",
+  "url": "http://docteurangelique.free.fr/",
+  "license": "Domaine public",
+  "rightsStatus": "libre",
+  "repositoryRightsStatus": "libre",
+  "proof": "Œuvre imprimée en 1868, libre par son âge. Transcription simple d'une œuvre du domaine public.",
+  "digitalFile": "Transcription de docteurangelique.free.fr. Textes : content/bibliotheque/chaine-d-or-marc/, dans le dépôt.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026. Comparé le même jour à la lecture automatique du livre de 1868 (archive.org, explicationsuivi04thom) : 485 mots différents sur 126 329, souvent des fautes de l'une ou de l'autre lecture."
+}

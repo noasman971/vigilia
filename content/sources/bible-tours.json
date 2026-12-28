@@ -1,15 +1,16 @@
 {
   "id": "bible-tours",
-  "name": "La Sainte Bible, dite Grande Bible de Tours",
+  "name": "La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura",
   "authors": [
     "Jean-Jacques Bourassé, chanoine (mort en 1872)",
     "Pierre-Désiré Janvier, chanoine (mort en 1888)"
   ],
-  "edition": "La Sainte Bible, Alfred Mame et fils, Tours, 1866, 73 livres, traduite de la Vulgate.",
+  "edition": "La Sainte Bible, Alfred Mame et fils, Tours, 1866, 73 livres, traduite de la Vulgate, avec ses notes. Édition numérique de La Porte Latine (2022), reprise par Scriptura (scriptura.fsspx.org), EPUB en version 1.4, 27 décembre 2026.",
   "url": "https://scriptura.fsspx.org/",
-  "license": "Œuvre du domaine public ; aucune licence vue pour le fichier numérique",
-  "rightsStatus": "a_clarifier",
-  "proof": "Œuvre : les deux traducteurs sont morts au XIXe siècle, elle est libre (ADR 0011, section 2). Fichier : aucune licence vue ; un accord écrit est à demander (ADR 0011, sections 2 et 8).",
-  "digitalFile": "Fichiers JSON d'une page de lecture préparée par le propriétaire du projet, qui cite « Bible de Tours, Bourassé et Janvier, Mame, 1866, édition numérique de La Porte Latine et Scriptura ». Hors du dépôt : content/private/bibles, ignoré par Git.",
-  "note": "Bibliothèque privée seulement (« npm run contenu:bibliotheque -- --prive »). À faire avant toute publication : accord écrit de La Porte Latine et de Scriptura, ou texte refait depuis les images de l'édition de 1866. Texte non comparé à l'imprimé."
+  "license": "Œuvre du domaine public ; fichier numérique repris avec la permission écrite de Scriptura, en citant Scriptura et l'édition",
+  "rightsStatus": "licence_ouverte",
+  "repositoryRightsStatus": "licence_ouverte",
+  "proof": "Œuvre : les deux traducteurs sont morts au XIXe siècle, elle est libre (ADR 0011, section 2). Fichier : Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026) : « Reprendre les textes, par les EPUB, l'API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l'édition ; les données venues d'un tiers suivent leur propre licence, indiquée ci-dessus. » L'EPUB lui-même dit seulement « Source : EPUB fourni » ; les mentions légales nomment l'édition numérique de La Porte Latine (2022), sans licence.",
+  "digitalFile": "EPUB de Scriptura, version 1.4, sha256:575cafc75a05d5dd144154f5d044dad598b8048377327228687bbf5c32116999. Textes : content/bibliotheque/bible-tours/, dans le dépôt.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026. Reste utile : un mot de La Porte Latine, dont Scriptura a repris le fichier. Texte comparé à l'EPUB le 27 décembre 2026 : 205 versets sur 35 806 diffèrent, par l'étiquette hébraïque que l'EPUB colle au premier mot. Texte non comparé à l'imprimé."
 }

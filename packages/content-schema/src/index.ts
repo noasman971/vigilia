@@ -3,7 +3,13 @@
  * schéma SQLite de la base, et contrat de données du moteur (`engine-data.ts`, types seulement).
  * Aucune I/O : utilisable dans Node, l'app et le site.
  */
-export { PUBLISHABLE_RIGHTS_STATUSES, RIGHTS_STATUSES, isPublishableRightsStatus } from './rights-status.ts';
+export {
+  ADMITTED_RIGHTS_STATUSES,
+  PUBLISHABLE_RIGHTS_STATUSES,
+  RIGHTS_STATUSES,
+  isAdmittedRightsStatus,
+  isPublishableRightsStatus,
+} from './rights-status.ts';
 export type { PublishableRightsStatus, RightsStatus } from './rights-status.ts';
 
 export {

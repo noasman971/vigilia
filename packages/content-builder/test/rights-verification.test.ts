@@ -211,8 +211,8 @@ describe('verifyRights', () => {
     const { problems } = verifyRights(repositoryRoot);
 
     expect(problems).toEqual([
-      "content/original/12-08.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises pour l'instant.",
-      "content/sources/notes.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises pour l'instant.",
+      'content/original/12-08.txt : fichier de contenu sans fiche. Sous content/, seuls les fiches content/sources/*.json et les textes de content/bibliotheque sont admis.',
+      'content/sources/notes.txt : fichier de contenu sans fiche. Sous content/, seuls les fiches content/sources/*.json et les textes de content/bibliotheque sont admis.',
     ]);
   });
 

@@ -15,7 +15,7 @@
     "contenu": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/rebuild-content.ts",
     "contenu:sources": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/fetch-divinum-officium.ts",
     "contenu:construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/build-content-database.ts",
-    "contenu:bibliotheque": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/library/build-library.ts",
+    "contenu:bibliotheque": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/library/assemble-library.ts",
     "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },
   "dependencies": {

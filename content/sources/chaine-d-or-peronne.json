@@ -1,0 +1,13 @@
+{
+  "id": "chaine-d-or-peronne",
+  "name": "La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, traduction de l'abbé Péronne",
+  "authors": ["Saint Thomas d'Aquin (compilation)", "Abbé J.-M. Péronne (traduction)"],
+  "edition": "Explication suivie des quatre Évangiles par le docteur angélique saint Thomas d'Aquin (La Chaîne d'or), Louis Vivès, Paris, 1868, tomes 1 à 3 et 5 à 8. Texte repris du fac-similé.",
+  "url": "https://archive.org/details/explicationsuivi01thom",
+  "license": "Domaine public",
+  "rightsStatus": "libre",
+  "repositoryRightsStatus": "libre",
+  "proof": "Œuvre imprimée en 1868, libre par son âge. Texte tiré de la lecture automatique du fac-similé.",
+  "digitalFile": "Lecture automatique (ABBYY FineReader 8.0) des tomes explicationsuivi01thom à 03thom et 05thom à 08thom d'archive.org, exemplaire de l'université de Toronto : la même édition que celle de Gallica (ark:/12148/bpt6k1144917), dont le site refuse la lecture par programme. Textes : content/bibliotheque/chaine-d-or-peronne/, dans le dépôt.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026 ; reprise faite par Claude le même jour. Règle : un mot que le livre donne lisiblement est gardé ; un mot abîmé par la lecture automatique est relu à l'aide de la version en ligne revue par Charles Duyck (fiche peres-duyck). Ses ajouts sont ôtés, dont 20 passages que le livre n'a pas. Notes de bas de page et latin ne sont pas repris ; les renvois à l'Écriture gardent une forme moderne. Contrôle : 95 à 97 % des mots retrouvés à leur place, sondage de trois pages sur les images (tomes 5, 6 et 8). Des fautes de lecture restent probables : une relecture humaine est à faire."
+}

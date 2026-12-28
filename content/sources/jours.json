@@ -1,0 +1,14 @@
+{
+  "id": "jours",
+  "name": "Nom français des jours, versets et évangiles",
+  "authors": ["Claude", "Louis-Claude Fillion (évangiles et versets en français)"],
+  "edition": "403 jours à partir du 29 novembre 2026.",
+  "url": "https://github.com/noasman971/vigilia",
+  "license": "Textes écrits par Claude à la demande de Nadleycode ; versets de la Bible Fillion (fiche bible-fillion) et de la Vulgate",
+  "rightsStatus": "retenu_par_nadleycode",
+  "repositoryRightsStatus": "retenu_par_nadleycode",
+  "proof": "Écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette. Versets et évangiles : Bible Fillion, et Vulgate pour le latin. Beaucoup de noms de jours sont les mêmes que ceux du site Missel.fr (comparaison du 27 décembre 2026).",
+  "digitalFile": "Textes : content/bibliotheque/jours/, dans le dépôt.",
+  "toProve": "Relecture par un prêtre, et que les noms de jours repris de l'usage ne doivent rien au site Missel.fr.",
+  "note": "Retenu par Nadleycode, le 27 décembre 2026."
+}

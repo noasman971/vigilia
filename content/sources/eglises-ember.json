@@ -1,0 +1,14 @@
+{
+  "id": "eglises-ember",
+  "name": "Horaires d'Ember",
+  "authors": ["Ember, Gustavo de Paula"],
+  "edition": "37 544 églises du monde avec leurs horaires, et 6 423 indications, relevé du 27 décembre 2026.",
+  "url": "https://ember.dpgu.me/app/",
+  "license": "Domaine public d'après le dépôt d'Ember ; mention demandée : « Mass times from Ember »",
+  "rightsStatus": "retenu_par_nadleycode",
+  "repositoryRightsStatus": "retenu_par_nadleycode",
+  "proof": "https://github.com/gustavo-depaula/ember/blob/main/LICENSE, lu le 27 décembre 2026 : « PUBLIC DOMAIN DEDICATION », pour toutes les œuvres du dépôt. https://ember.dpgu.me/developers/, lu le même jour : copie quotidienne permise, avec la mention et la fraîcheur de chaque horaire.",
+  "digitalFile": "Export d'Ember, mis en morceaux du monde pour l'app. Textes : content/bibliotheque/eglises-ember/, dans le dépôt.",
+  "toProve": "D'où vient l'annuaire, et que la mise au domaine public du dépôt le couvre.",
+  "note": "Retenu par Nadleycode, le 27 décembre 2026. L'annuaire n'est pas dans leur dépôt, et son origine n'y est pas indiquée. L'app met la mention et un lien vers chaque église."
+}

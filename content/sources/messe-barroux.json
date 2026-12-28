@@ -1,0 +1,13 @@
+{
+  "id": "messe-barroux",
+  "name": "Missel en français, gestes et notes, d'après le missel de l'abbaye du Barroux",
+  "authors": ["Abbaye Sainte-Madeleine du Barroux (missel)", "Claude (mise en forme, quelques textes)"],
+  "edition": "Ordinaire, propres des messes et notes. Français du site Missel.fr, qui suit le missel latin-français imprimé de l'abbaye ; relevé du 24 décembre 2026.",
+  "url": "https://www.missel.fr/",
+  "license": "Texte d'un éditeur : aucune licence",
+  "rightsStatus": "retenu_par_nadleycode",
+  "proof": "Comparé le 27 décembre 2026 au document « Missel-1962-Latin-Francais », « édition de travail réalisée à partir du site Missel.fr » : 2 513 textes sur 2 601 y sont mot pour mot. Les 17 messes du 23 décembre 2026 au 6 janvier 2027 en viennent aussi (928 textes identiques).",
+  "digitalFile": "Textes : content/private/bibliotheque/messe-barroux/, hors du dépôt, ignoré par Git.",
+  "toProve": "L'accord écrit de l'abbaye Sainte-Madeleine du Barroux et de l'éditeur du missel, ou une traduction neuve faite depuis le latin et relue par un prêtre.",
+  "note": "Retenu par Nadleycode, le 27 décembre 2026. Seuls semblent écrits par Claude : les titres des mémoires, quelques textes de la messe de Sainte Marie le samedi (2 janvier) et de petites phrases d'accompagnement. Sans ces textes, l'app montre la messe en latin."
+}

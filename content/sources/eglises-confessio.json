@@ -1,0 +1,13 @@
+{
+  "id": "eglises-confessio",
+  "name": "Horaires de Confessio",
+  "authors": ["Confessio"],
+  "edition": "1 217 églises de France, relevé du 27 décembre 2026, créneaux jusqu'au 16 octobre 2027.",
+  "url": "https://github.com/confessio-labs/confessio",
+  "license": "ODbL 1.0 pour les données (https://opendatacommons.org/licenses/odbl/1-0/)",
+  "rightsStatus": "licence_ouverte",
+  "repositoryRightsStatus": "licence_ouverte",
+  "proof": "README du dépôt, lu le 27 décembre 2026 : « data provided through the API is released under the ODbL v1.0 ». Le code est sous GPL v3 ; aucun code n'est repris.",
+  "digitalFile": "Données de l'API de Confessio. Textes : content/bibliotheque/eglises-confessio/, dans le dépôt. Ce dossier est la base dérivée, sous ODbL 1.0.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026. Confessio demande d'être nommé, avec son logo, et si possible un lien pour signaler une erreur : le logo n'est pas dans l'app."
+}

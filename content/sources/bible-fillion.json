@@ -1,12 +1,13 @@
 {
   "id": "bible-fillion",
-  "name": "La Sainte Bible, traduction de l'abbé Fillion",
+  "name": "La Sainte Bible, traduction et commentaires de l'abbé Fillion, d'après Scriptura",
   "authors": ["Louis-Claude Fillion, prêtre de Saint-Sulpice (mort en 1927)"],
-  "edition": "La Sainte Bible, Letouzey et Ané, 1922-1925, 73 livres, traduite de la Vulgate. Texte seul, sans les commentaires.",
+  "edition": "La Sainte Bible, Letouzey et Ané, 1922-1925, 73 livres, traduite de la Vulgate, avec ses commentaires et ses introductions. Édition numérique de Scriptura (scriptura.fsspx.org), EPUB en version 1.12, 17 décembre 2026.",
   "url": "https://scriptura.fsspx.org/",
-  "license": "Œuvre du domaine public ; aucune licence vue pour le fichier numérique",
-  "rightsStatus": "a_clarifier",
-  "proof": "Œuvre : l'auteur est mort en 1927, elle est libre en France depuis 1998 (ADR 0011, section 2). Fichier : aucune licence ni condition d'emploi n'a été vue ; le site Scriptura refuse la lecture automatique (ADR 0011, section 9).",
-  "digitalFile": "Fichiers JSON d'une page de lecture préparée par le propriétaire du projet, qui cite « Bible Fillion, Letouzey et Ané, 1922-1925, texte numérisé par Scriptura ». Hors du dépôt : content/private/bibles, ignoré par Git.",
-  "note": "Bibliothèque privée seulement (« npm run contenu:bibliotheque -- --prive »). À faire avant toute publication : accord ou licence de Scriptura, ou texte refait depuis l'imprimé. Les copies en ligne ont des majuscules que le livre n'a pas et un psaume 17 abîmé (ADR 0011, section 2) : non contrôlé ici, texte gardé tel quel."
+  "license": "Œuvre du domaine public ; fichier numérique repris avec la permission écrite de Scriptura, en citant Scriptura et l'édition",
+  "rightsStatus": "licence_ouverte",
+  "repositoryRightsStatus": "licence_ouverte",
+  "proof": "Œuvre : l'auteur est mort en 1927, elle est libre en France depuis 1998 (ADR 0011, section 2). Fichier : Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026) : « Reprendre les textes, par les EPUB, l'API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l'édition ; les données venues d'un tiers suivent leur propre licence, indiquée ci-dessus. » Scriptura dit l'avoir numérisée d'après archive.org.",
+  "digitalFile": "EPUB de Scriptura, version 1.12, sha256:273c07f2188a5000387dd41cd9586fefaf9688bc457f2e19a10bb8ecdcd0fb22. Textes : content/bibliotheque/bible-fillion/, dans le dépôt.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026. Texte comparé verset par verset à l'EPUB le 27 décembre 2026 : 28 versets sur 35 808 diffèrent, presque toujours par deux mots que l'EPUB colle. Les copies en ligne ont des majuscules que le livre n'a pas et un psaume 17 abîmé (ADR 0011, section 2) : texte gardé tel quel, non comparé à l'imprimé."
 }

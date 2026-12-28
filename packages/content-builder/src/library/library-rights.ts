@@ -3,13 +3,14 @@ import { DatabaseSync } from 'node:sqlite';
 import {
   LIBRARY_DATABASE_SCHEMA,
   LIBRARY_DATABASE_SCHEMA_VERSION,
-  isPublishableRightsStatus,
+  isAdmittedRightsStatus,
   type TextSource,
 } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { checkSchemaObjects, checkStorageLayout, readPragmaNumber } from '../database-layout.ts';
 import { describeError } from '../errors.ts';
 import { DOCUMENT_SOURCE_IDS } from './library-catalogue.ts';
+import { claimDocument, SOURCES_DOCUMENT, storedSourcesSchema, type StoredSource } from './stored-sources.ts';
 
 const LABEL = 'content/build/bibliotheque.sqlite';
 const REMEDY = 'Reconstruis-la : npm run contenu:bibliotheque.';
@@ -34,7 +35,7 @@ const documentRowsSchema = z.array(z.object({ name: z.string() }));
 function describeSourceProblem(sources: readonly TextSource[], sourceId: string | undefined): string | null {
   const source = sources.find(({ id }) => id === sourceId);
   if (source === undefined) return `aucune fiche valide${sourceId === undefined ? '' : ` « ${sourceId} »`}`;
-  if (isPublishableRightsStatus(source.rightsStatus)) return null;
+  if (isAdmittedRightsStatus(source.rightsStatus)) return null;
   return `fiche « ${source.id} » au statut « ${source.rightsStatus} » : non publiable`;
 }
 
@@ -51,8 +52,34 @@ function checkBibles(database: DatabaseSync, sources: readonly TextSource[]): st
   });
 }
 
-function checkDocuments(names: readonly string[], sources: readonly TextSource[]): string[] {
+/** Sources que la bibliothèque assemblée nomme elle-même ; aucune dans l'autre construction. */
+function readStoredSources(database: DatabaseSync): readonly StoredSource[] {
+  const row = z
+    .object({ content: z.string() })
+    .optional()
+    .parse(database.prepare('SELECT content FROM documents WHERE name = ?').get(SOURCES_DOCUMENT));
+  return row === undefined ? [] : storedSourcesSchema.parse(JSON.parse(row.content));
+}
+
+/** Chaque source nommée est admise par sa fiche d'aujourd'hui, au même statut. */
+function checkStoredSources(stored: readonly StoredSource[], sources: readonly TextSource[]): string[] {
+  return stored.flatMap(({ id, rightsStatus }) => {
+    const problem = describeSourceProblem(sources, id);
+    if (problem !== null) return [`source « ${id} », ${problem}`];
+    const status = sources.find((source) => source.id === id)?.rightsStatus;
+    if (rightsStatus === status) return [];
+    return [`source « ${id} » au statut « ${rightsStatus} », « ${String(status)} » dans sa fiche`];
+  });
+}
+
+function checkDocuments(
+  names: readonly string[],
+  stored: readonly StoredSource[],
+  sources: readonly TextSource[],
+): string[] {
+  const claimed = new Set(stored.flatMap(({ documents }) => documents));
   return names.flatMap((name) => {
+    if (claimed.has(claimDocument(name)) || (name === SOURCES_DOCUMENT && stored.length > 0)) return [];
     const problem = describeSourceProblem(sources, DOCUMENT_SOURCE_IDS[name]);
     return problem === null ? [] : [`document « ${name} », ${problem}`];
   });
@@ -91,6 +118,7 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
   const names = documentRowsSchema
     .parse(database.prepare('SELECT name FROM documents ORDER BY name').all())
     .map(({ name }) => name);
+  const stored = readStoredSources(database);
   return {
     problems: [
       ...(kind?.value === 'public' ? [] : [`genre « ${kind?.value ?? 'absent'} », attendu « public »`]),
@@ -100,7 +128,8 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
         .map(
           ({ bible, verses: count }) => `${count} verset(s) de « ${bible} », absente de la table des Bibles`,
         ),
-      ...checkDocuments(names, sources),
+      ...checkStoredSources(stored, sources),
+      ...checkDocuments(names, stored, sources),
     ].map(describeProblem),
     verseCount: verses.reduce((total, { verses: count }) => total + count, 0),
     documentCount: names.length,
@@ -108,7 +137,7 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
 }
 
 /**
- * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut publiable, rien hors des tables.
+ * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut admis, rien hors des tables.
  * @param path Fichier de la bibliothèque.
  * @param sources Fiches valides de content/sources.
  */

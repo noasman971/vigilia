@@ -1,0 +1,13 @@
+{
+  "id": "bible-crampon-1894",
+  "name": "La Sainte Bible, traduction du chanoine Crampon, d'après Scriptura",
+  "authors": ["Augustin Crampon, chanoine d'Amiens (mort en 1894)"],
+  "edition": "La Sainte Bible, Desclée, 1894-1904, 73 livres, traduite sur les textes originaux, avec ses notes et ses introductions. Édition numérique de Scriptura (scriptura.fsspx.org), EPUB en version 1.63, 27 décembre 2026.",
+  "url": "https://scriptura.fsspx.org/",
+  "license": "Œuvre du domaine public ; fichier numérique repris avec la permission écrite de Scriptura, en citant Scriptura et l'édition",
+  "rightsStatus": "licence_ouverte",
+  "repositoryRightsStatus": "licence_ouverte",
+  "proof": "Œuvre : l'auteur est mort en 1894, elle est libre. Fichier : Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026) : « Reprendre les textes, par les EPUB, l'API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l'édition ; les données venues d'un tiers suivent leur propre licence, indiquée ci-dessus. » Scriptura dit l'avoir numérisée d'après archive.org.",
+  "digitalFile": "EPUB de Scriptura, version 1.63, sha256:beb6bb9c88bb2abf6a3515048c7244528708293c5319c5e7ebcca6cb90e89db7. Textes : content/bibliotheque/bible-crampon-1894/, dans le dépôt.",
+  "note": "Décidé par Nadleycode, le 27 décembre 2026. Ce n'est pas la Néo-Crampon Libre de 2022 (fiche bible-crampon). Texte comparé à l'EPUB le 27 décembre 2026 : 3 versets sur 35 730 diffèrent. Trois livres apocryphes de l'EPUB ne sont pas repris. Texte non comparé à l'imprimé."
+}

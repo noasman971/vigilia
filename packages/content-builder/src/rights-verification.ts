@@ -4,7 +4,9 @@
  * 1. Chaque fiche de content/sources est valide et complète.
  * 2. Aucun fichier suivi ou ajoutable par Git n'est une base (nom ou en-tête SQLite),
  *    ni sous content/private/, content/build/ ou .cache/.
- * 3. Sous content/, seules les fiches content/sources/*.json (et les README.md) sont admises.
+ * 3. Sous content/, seules les fiches content/sources/*.json, les README.md et les textes de la bibliothèque sont
+ *    admis. Ceux-ci : content/bibliotheque/<id>/…/*.json, où <id> est une fiche dont `repositoryRightsStatus` permet le
+ *    dépôt public. Règle changée par Nadleycode, le 27 décembre 2026 (ADR 0015).
  * 4. Chaque média suivi ou ajoutable (extension connue, ou fichier binaire) est déclaré dans
  *    content/sources/assets.json, avec un statut publiable et la bonne empreinte SHA-256.
  * 5. Si content/build/public.sqlite existe : schéma courant (CONTENT_DATABASE_SCHEMA_VERSION) ; objets
@@ -17,7 +19,7 @@
  *    ni titre du calendrier déclenché, sauf exception notée dans language-check-exceptions.json
  *    (ADR 0007, section 4.4).
  * 6. Si content/build/bibliotheque.sqlite existe : genre public ; chaque Bible et chaque document a une
- *    fiche au statut publiable, le même que dans la base ; chaque verset est d'une de ces Bibles ;
+ *    fiche au statut admis (ADMITTED_RIGHTS_STATUSES), le même que dans la base ; chaque verset est d'une de ces Bibles ;
  *    les tables du schéma, et aucun octet de plus (library/library-rights.ts).
  * 7. Si package-lock.json existe : aucune dépendance sous GPL, AGPL ou LGPL sans autre option.
  */
@@ -33,6 +35,7 @@ import {
   CONTENT_METADATA_NAMES,
   DECLARED_MEDIA_EXTENSIONS,
   PUBLIC_DATABASE_LANGUAGES,
+  isAdmittedRightsStatus,
   isPublishableRightsStatus,
   validateAssetManifest,
   type ContentDatabaseKind,
@@ -63,6 +66,7 @@ import {
 import {
   BUILD_CONTENT_DIRECTORY,
   CACHE_DIRECTORY,
+  LIBRARY_TEXTS_DIRECTORY,
   PRIVATE_CONTENT_DIRECTORY,
   resolveContentPaths,
   type ContentPaths,
@@ -90,8 +94,11 @@ const SQLITE_HEADER = Buffer.from('SQLite format 3\0', 'latin1');
 /** Comme Git : un octet nul dans les 8 000 premiers octets signale un fichier binaire. */
 const BINARY_DETECTION_LENGTH = 8000;
 
-/** Seuls fichiers admis sous content/ : les fiches de sources, et les README. */
+/** Seuls fichiers admis sous content/ avec les textes de la bibliothèque : les fiches de sources, et les README. */
 const ALLOWED_CONTENT_FILE_PATTERN = /^content\/(?:sources\/[^/]+\.json|(?:.+\/)?README\.md)$/;
+
+/** Textes de la bibliothèque : le dossier porte le nom de la fiche. */
+const LIBRARY_TEXT_PATTERN = /^content\/bibliotheque\/([^/]+)\/(?:.+\/)?[^/]+\.json$/;
 
 const FORBIDDEN_DIRECTORIES = [PRIVATE_CONTENT_DIRECTORY, BUILD_CONTENT_DIRECTORY, CACHE_DIRECTORY];
 
@@ -175,11 +182,27 @@ function hasMediaExtension(path: string): boolean {
   return extensions.includes(extname(path).toLowerCase());
 }
 
+/** Ce qui empêche un texte de la bibliothèque d'être dans le dépôt public, ou `null`. */
+function describeLibraryTextProblem(file: string, sources: readonly TextSource[]): string | null {
+  const id = LIBRARY_TEXT_PATTERN.exec(file)?.[1];
+  if (id === undefined) {
+    return `${file} : fichier inattendu. Les textes sont des JSON, dans content/bibliotheque/<id de leur fiche>/.`;
+  }
+  const source = sources.find((candidate) => candidate.id === id);
+  if (source === undefined) return `${file} : aucune fiche valide content/sources/${id}.json.`;
+  const status = source.repositoryRightsStatus;
+  if (status !== undefined && isAdmittedRightsStatus(status)) return null;
+  const reason =
+    status === undefined ? 'sans « repositoryRightsStatus »' : `« repositoryRightsStatus » à « ${status} »`;
+  return `${file} : fiche « ${id} » ${reason} : ce texte n'a pas sa place dans le dépôt public.`;
+}
+
 /** Le problème le plus grave d'un fichier versionnable, ou `null`. Un seul message par fichier. */
 function describeVersionableFileProblem(
   repositoryRoot: string,
   file: string,
   declaredAssets: Map<string, DeclaredAsset>,
+  sources: readonly TextSource[],
 ): string | null {
   const forbiddenDirectory = FORBIDDEN_DIRECTORIES.find((directory) => file.startsWith(directory));
   if (forbiddenDirectory)
@@ -188,8 +211,11 @@ function describeVersionableFileProblem(
   if (DATABASE_FILE_PATTERN.test(file) || head?.isSqliteDatabase) {
     return `${file} : base de données suivie ou ajoutable par Git. Les bases restent hors du dépôt.`;
   }
+  if (file.startsWith(LIBRARY_TEXTS_DIRECTORY) && !file.endsWith('README.md')) {
+    return describeLibraryTextProblem(file, sources);
+  }
   if (file.startsWith('content/') && !ALLOWED_CONTENT_FILE_PATTERN.test(file)) {
-    return `${file} : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises pour l'instant.`;
+    return `${file} : fichier de contenu sans fiche. Sous content/, seuls les fiches content/sources/*.json et les textes de content/bibliotheque sont admis.`;
   }
   if ((hasMediaExtension(file) || head?.isBinary) && !declaredAssets.has(file)) {
     return `${file} : média ou fichier binaire absent de ${MANIFEST_LABEL} (path, origin, license, rightsStatus, proof, sha256).`;
@@ -201,9 +227,10 @@ function checkVersionableFiles(
   repositoryRoot: string,
   files: string[],
   declaredAssets: Map<string, DeclaredAsset>,
+  sources: readonly TextSource[],
 ): string[] {
   return files
-    .map((file) => describeVersionableFileProblem(repositoryRoot, file, declaredAssets))
+    .map((file) => describeVersionableFileProblem(repositoryRoot, file, declaredAssets, sources))
     .filter((problem) => problem !== null);
 }
 
@@ -717,7 +744,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
     problems: [
       ...sourceReading.problems,
       ...manifest.problems,
-      ...checkVersionableFiles(repositoryRoot, files, manifest.assets),
+      ...checkVersionableFiles(repositoryRoot, files, manifest.assets, sourceReading.sources),
       ...checkDeclaredAssets(repositoryRoot, manifest.assets),
       ...(publicDatabase?.problems ?? []),
       ...(publicLibrary?.problems ?? []),

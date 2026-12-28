@@ -15,6 +15,9 @@ export const PRIVATE_CONTENT_DIRECTORY = 'content/private/';
 /** Base publique et son rapport : jamais suivis par Git. Relatif à la racine, au format de Git. */
 export const BUILD_CONTENT_DIRECTORY = 'content/build/';
 
+/** Textes de la bibliothèque dont la fiche permet le dépôt public. Relatif à la racine, au format de Git. */
+export const LIBRARY_TEXTS_DIRECTORY = 'content/bibliotheque/';
+
 /** Copie de Divinum Officium et mesures : jamais suivies par Git. Relatif à la racine, au format de Git. */
 export const CACHE_DIRECTORY = '.cache/';
 
@@ -42,6 +45,10 @@ export type ContentPaths = {
   publicLibrary: string;
   /** Bibliothèque entière, pour l'essai du propriétaire. Jamais diffusée ni versionnée. */
   privateLibrary: string;
+  /** Textes de la bibliothèque, un dossier par source, versionnés (ADR 0015). */
+  libraryTexts: string;
+  /** Les mêmes, pour les sources qui ne vont pas dans le dépôt public. Ignorés par Git. */
+  privateLibraryTexts: string;
   /** Copie partielle de Divinum Officium. Ignorée par Git. */
   divinumOfficiumCache: string;
   /** Lockfile npm : licences des dépendances. */
@@ -64,6 +71,8 @@ export function resolveContentPaths(repositoryRoot: string): ContentPaths {
     privateDatabase: join(repositoryRoot, 'content', 'private', 'prive.sqlite'),
     publicLibrary: join(repositoryRoot, 'content', 'build', 'bibliotheque.sqlite'),
     privateLibrary: join(repositoryRoot, 'content', 'private', 'bibliotheque.sqlite'),
+    libraryTexts: join(repositoryRoot, 'content', 'bibliotheque'),
+    privateLibraryTexts: join(repositoryRoot, 'content', 'private', 'bibliotheque'),
     divinumOfficiumCache: join(repositoryRoot, '.cache', 'divinum-officium'),
     npmLockfile: join(repositoryRoot, 'package-lock.json'),
     divinumOfficiumConfig: join(repositoryRoot, 'packages', 'content-builder', 'divinum-officium.json'),
