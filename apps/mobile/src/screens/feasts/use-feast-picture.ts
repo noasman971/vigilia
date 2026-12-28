@@ -1,4 +1,3 @@
-import { useDayWords } from '../../companion/use-texts';
 import { findFeastGravure } from '../../gravures/choose-gravure';
 import type { GravureName } from '../../gravures/gravure-names';
 
@@ -15,7 +14,5 @@ const PICTURED = new RegExp(
 );
 
 /** Vignette d'une fête dans une liste, d'après son titre latin. */
-export function useFeastPicture(title: string): GravureName | null {
-  const isPictured = useDayWords() === null || PICTURED.test(title);
-  return isPictured ? findFeastGravure(title) : null;
-}
+export const selectFeastPicture = (title: string): GravureName | null =>
+  PICTURED.test(title) ? findFeastGravure(title) : null;

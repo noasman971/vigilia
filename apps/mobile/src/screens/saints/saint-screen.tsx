@@ -21,7 +21,7 @@ export function SaintScreen({ day }: { readonly day: string }) {
   const today = useToday();
   const { shape } = useAppTheme();
   const { ink } = useSectionGround('gold');
-  const saint = useDevotions()?.saints.find((known) => known.day === day) ?? null;
+  const saint = useDevotions().saints.find((known) => known.day === day) ?? null;
   const title = day === today.slice(5) ? 'Le saint du jour' : capitalize(writeSaintDay(day));
   return (
     <ScrollPage bottom="alone" header={<PageHeader title={title} />}>

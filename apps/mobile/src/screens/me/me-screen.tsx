@@ -1,7 +1,6 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useDiary } from '../../companion/use-diary';
-import { useExamination } from '../../companion/use-texts';
 import { usePersonal } from '../../personal/use-personal';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -22,7 +21,6 @@ import { PortraitView } from './portrait-view';
 /** Onglet « Moi » : le profil, le cierge, les favoris, les intentions et les versets gardés. */
 export function MeScreen() {
   const router = useRouter();
-  const hasConfession = useExamination() !== null;
   const reminderWords = useReminderWords();
   return (
     <ScrollPage bottom="tabs">
@@ -40,20 +38,17 @@ export function MeScreen() {
           text="Surlignés, signets et notes"
           onPress={() => router.navigate('/bible/versets')}
         />
-        {hasConfession && (
-          <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
-        )}
+        <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
       </RowGroup>
     </ScrollPage>
   );
 }
 
-/** « Mon cahier », si l'app a l'examen de conscience qui le remplit. */
+/** « Mon cahier ». */
 function NotebookBand() {
   const router = useRouter();
   const ground = useSectionGround('gold');
   const { notebook } = useDiary();
-  if (useExamination() === null) return null;
   return (
     <View style={styles.notebook}>
       <PictureBand

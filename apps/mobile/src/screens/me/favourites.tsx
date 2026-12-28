@@ -21,7 +21,7 @@ export function Favourites() {
   const rosaries = useRosaries();
   const nameCompanion = (id: string) =>
     nameMoment(id) ??
-    rosaries?.rosaries.find((rosary) => id === `chapelet/${rosary.id}`)?.title ??
+    rosaries.rosaries.find((rosary) => id === `chapelet/${rosary.id}`)?.title ??
     findPrayer(devotions, id)?.title ??
     null;
   const rows = listFavouriteRows(usePersonal().favourites, nameCompanion);

@@ -14,16 +14,16 @@ import { findSaintPicture, readSaintDay } from './saint-pictures';
 export function SaintsScreen() {
   const router = useRouter();
   const ground = useSectionGround('rose');
-  const devotions = useDevotions();
+  const { saints } = useDevotions();
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Les saints" gravure="f-toussaint" focus={[50, 40]} ground={ground} />
       <View style={styles.list}>
-        {devotions === null ? (
+        {saints.length === 0 ? (
           <PageText>Les vies de saints ne sont pas dans cette version de l’app.</PageText>
         ) : (
           <RowGroup>
-            {devotions.saints.map(({ day, name, detail }) => {
+            {saints.map(({ day, name, detail }) => {
               const { number, month } = readSaintDay(day);
               const picture = findSaintPicture(day);
               return (

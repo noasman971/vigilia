@@ -119,12 +119,13 @@ function FaultGroup({ title, text, faults }: FaultGroupProps) {
 /** La liste ne s'efface qu'après un second accord : elle ne revient pas. */
 function EraseSheet({ visible, onClose }: { readonly visible: boolean; readonly onClose: () => void }) {
   const router = useRouter();
+  const hasThanks = findPrayer(useDevotions(), 'apresconf') !== null;
   const today = useToday();
   const erase = () => {
     changeDiary((diary) => finishConfession(diary, today));
     onClose();
     router.dismissTo('/confession');
-    router.push({ pathname: '/oraison/[id]', params: { id: 'apresconf' } });
+    if (hasThanks) router.push({ pathname: '/oraison/[id]', params: { id: 'apresconf' } });
   };
   return (
     <BottomSheet visible={visible} title="Effacer ma liste ?" variant="tall" onClose={onClose}>

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { countFaults } from '../../companion/diary';
-import { nameDay } from '../../companion/texts';
+import { findPrayer, nameDay } from '../../companion/texts';
 import { useDiary } from '../../companion/use-diary';
 import { useDayWords, useDevotions, useExamination } from '../../companion/use-texts';
 import { describeGospelPlace } from '../../liturgy/gospel-name';
@@ -20,7 +20,6 @@ import { SectionTitle } from '../../ui/page';
 import { PictureBand, PictureCard, PicturePair, PictureRow } from '../../ui/picture-cards';
 import { Touchable } from '../../ui/touchable';
 import { describeMassCount, MISSING_TITLE_TEXT } from '../calendar/day-words';
-import { DayLines } from './day-lines';
 import { hasAngelusText, isEvening, selectNightHour, writeHourAddress } from './day-moment';
 import { chooseDayGravure, nameDayCard } from './day-picture';
 import { countWords } from '../confession/fault-words';
@@ -47,12 +46,10 @@ export function TodaySection({ today }: { readonly today: TodayContent }) {
   };
   const { day, celebration, gospelReference } = today;
   const words = useDayWords();
-  const gospelName =
-    words?.gospels[day.date]?.reference ??
-    (words === null ? undefined : describeGospelPlace(gospelReference)?.reference);
+  const gospelName = words?.gospels[day.date]?.reference ?? describeGospelPlace(gospelReference)?.reference;
   const brown = useSectionGround('brown');
   const lectio = useLectioSummary();
-  const saint = useDevotions()?.saints.find((known) => known.day === day.date.slice(5)) ?? null;
+  const saint = useDevotions().saints.find((known) => known.day === day.date.slice(5)) ?? null;
   const massCount = describeMassCount(day);
   const params = { date: day.date };
   return (
@@ -124,7 +121,7 @@ export function MomentSection({ date }: { readonly date: string }) {
 
 function MorningRows({ date }: { readonly date: string }) {
   const router = useRouter();
-  const hasFrench = useDevotions() !== null;
+  const hasAngelus = findPrayer(useDevotions(), 'angelus') !== null;
   const [azure, gold, green] = [
     useSectionGround('azure'),
     useSectionGround('gold'),
@@ -138,9 +135,7 @@ function MorningRows({ date }: { readonly date: string }) {
         ground={azure}
         title="Prière du matin"
         text="Pour offrir sa journée"
-        onPress={() =>
-          router.navigate(hasFrench ? { pathname: '/moment/[id]', params: { id: 'matin' } } : '/priere/matin')
-        }
+        onPress={() => router.navigate({ pathname: '/moment/[id]', params: { id: 'matin' } })}
       />
       <PictureRow
         gravure="choeur"
@@ -149,7 +144,7 @@ function MorningRows({ date }: { readonly date: string }) {
         text="La louange de l’aurore"
         onPress={() => router.navigate(writeHourAddress(date, 'lauds'))}
       />
-      {hasFrench ? (
+      {hasAngelus ? (
         <PictureRow
           gravure="cloche"
           ground={green}
@@ -188,7 +183,6 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
   const hour = selectNightHour(phoneHour);
   const count = countFaults(useDiary());
   const hasExamination = useExamination() !== null;
-  const hasFrench = useDevotions() !== null;
   return (
     <>
       <SectionTitle>Le soir</SectionTitle>
@@ -197,9 +191,7 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
         ground={azure}
         title="Prière du soir"
         text="Pour finir la journée avec Dieu"
-        onPress={() =>
-          router.navigate(hasFrench ? { pathname: '/moment/[id]', params: { id: 'soir' } } : '/priere/soir')
-        }
+        onPress={() => router.navigate({ pathname: '/moment/[id]', params: { id: 'soir' } })}
       />
       <PictureRow
         gravure="choeur"
@@ -234,7 +226,8 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
 /** « Le lendemain » : sa fête et sa couleur ; il ouvre sa messe, pour la préparer la veille. */
 export function TomorrowSection({ day }: { readonly day: DayView }) {
   const router = useRouter();
-  const spoken = describeDayLines(day).map((line) => line.spoken);
+  const lines = describeDayLines(day);
+  const spoken = lines.map((line) => line.spoken);
   const title = day.title === '' ? MISSING_TITLE_TEXT : day.title;
   const frenchTitle = nameDay(useDayWords(), day.date);
   return (
@@ -245,7 +238,7 @@ export function TomorrowSection({ day }: { readonly day: DayView }) {
         onPress={() => router.navigate({ pathname: '/messe', params: { date: day.date } })}
         style={styles.tomorrow}
       >
-        {frenchTitle !== null && day.color !== null && (
+        {day.color !== null && (
           <View style={styles.tomorrowDot}>
             <ColorDot color={day.color.color} />
           </View>
@@ -254,13 +247,9 @@ export function TomorrowSection({ day }: { readonly day: DayView }) {
           <AppText type="ui" family={FONT.touchStrong} language={day.title === '' ? 'fr' : 'la'}>
             {title}
           </AppText>
-          {frenchTitle === null ? (
-            <DayLines day={day} />
-          ) : (
-            <AppText type="small" family={FONT.text} tone="inkSoft">
-              {frenchTitle}
-            </AppText>
-          )}
+          <AppText type="small" family={FONT.text} tone="inkSoft" numerals="lining">
+            {frenchTitle ?? lines.map((line) => line.written).join(' · ')}
+          </AppText>
         </View>
       </Touchable>
     </>

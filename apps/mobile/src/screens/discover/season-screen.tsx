@@ -18,9 +18,8 @@ import { linkToPassage } from '../bible/bible-address';
 import { formatReference } from '../bible/reference';
 import { countDays } from '../../churches/church-times';
 import { writeDistance } from '../feasts/feast-months';
-import { useFeastPicture } from '../feasts/use-feast-picture';
+import { selectFeastPicture } from '../feasts/use-feast-picture';
 import { useOpenFeast } from '../feasts/use-open-feast';
-import { describeFeastDelay } from './coming-feasts';
 import { describeSeason, isNearChristmas } from './season-page';
 import { useComingFeasts } from './use-coming-feasts';
 
@@ -34,10 +33,9 @@ export function SeasonScreen() {
   const { title, gravure } = describeSeason(date);
   const ground = useDayGround(day?.color?.color ?? null);
   const celebration = nameCelebrationOf(day);
-  const words = useDayWords();
-  const frenchTitle = nameDay(words, date);
+  const frenchTitle = nameDay(useDayWords(), date);
   const gospelName = useGospelName(date);
-  const saint = useDevotions()?.saints.find((known) => known.day === date.slice(5)) ?? null;
+  const saint = useDevotions().saints.find((known) => known.day === date.slice(5)) ?? null;
   const feasts = useComingFeasts(date, FEAST_COUNT);
   return (
     <ScrollPage bottom="alone" isFullBleed>
@@ -52,13 +50,12 @@ export function SeasonScreen() {
       <RowGroup>
         <Row
           title={celebration === 'Messe' ? 'La messe du jour' : celebration}
-          text={words === null ? day?.title : 'Selon le missel de 1962'}
-          textLanguage={words === null ? 'la' : 'fr'}
+          text="Selon le missel de 1962"
           onPress={() => router.dismissTo({ pathname: '/messe', params: { date } })}
         />
         <Row
           title="L’évangile du jour"
-          text={words === null ? undefined : (gospelName ?? 'Dans la messe')}
+          text={gospelName ?? 'Dans la messe'}
           onPress={() => router.navigate('/evangile')}
         />
         {saint !== null && (
@@ -69,10 +66,10 @@ export function SeasonScreen() {
           />
         )}
       </RowGroup>
-      {words !== null && isNearChristmas(date) && <NativityPassages />}
+      {isNearChristmas(date) && <NativityPassages />}
       {feasts.length > 0 && (
         <>
-          <SectionTitle>{words === null ? 'Prochaines fêtes' : 'À venir'}</SectionTitle>
+          <SectionTitle>À venir</SectionTitle>
           <RowGroup>
             {feasts.map((feast) => (
               <FeastRow key={feast.date} feast={feast} today={date} />
@@ -90,29 +87,19 @@ function FeastRow({ feast, today }: { readonly feast: GreatFeast; readonly today
   const { date, title, color } = feast;
   const frenchTitle = nameDay(useDayWords(), date);
   const { ink } = useDayGround(color);
-  const picture = useFeastPicture(title);
+  const picture = selectFeastPicture(title);
   const gravure = name === 'church' ? null : picture;
   return (
     <Row
       title={frenchTitle ?? title}
       titleLanguage={frenchTitle === null ? 'la' : 'fr'}
-      text={
-        frenchTitle === null
-          ? describeFeastDelay(date, today)
-          : writeDistance({ date, daysAhead: countDays(today, date) })
-      }
+      text={writeDistance({ date, daysAhead: countDays(today, date) })}
       before={
         <RowDate day={Number(date.slice(8))}>
-          {color !== null && <ColorDot color={color} size={frenchTitle === null ? undefined : 10} />}
+          {color !== null && <ColorDot color={color} size={10} />}
         </RowDate>
       }
-      after={
-        gravure === null ? (
-          frenchTitle === null ? undefined : null
-        ) : (
-          <Engraving name={gravure} ink={ink} style={styles.picture} />
-        )
-      }
+      after={gravure === null ? null : <Engraving name={gravure} ink={ink} style={styles.picture} />}
       onPress={() => openFeast(date)}
     />
   );

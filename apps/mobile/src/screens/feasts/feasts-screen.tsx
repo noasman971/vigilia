@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { Fragment, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { nameDay } from '../../companion/texts';
@@ -12,17 +11,16 @@ import { useDayGround } from '../../theme/use-ground';
 import { ColorDot } from '../../ui/color-dot';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
-import { RoundButton } from '../../ui/pills';
 import { Row, RowDate, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
-import { useFeastPicture } from './use-feast-picture';
+import { selectFeastPicture } from './use-feast-picture';
 import { useOpenFeast } from './use-open-feast';
 import { formatMonth } from '../calendar/calendar-months';
 import { groupByMonth, loadComingFeasts, writeDistance, type ComingFeast } from './feast-months';
 
 const DOT = 10;
 
-/** Grandes fêtes des douze prochains mois ; une fête ouvre sa messe. */
+/** Grandes fêtes des douze prochains mois ; une fête ouvre l'accueil à son jour. */
 export function FeastsScreen() {
   const { state } = useContentState();
   const today = useToday();
@@ -30,24 +28,9 @@ export function FeastsScreen() {
 }
 
 function FeastsPage({ today }: { readonly today: string }) {
-  const router = useRouter();
-  const hasFrench = useDayWords() !== null;
   const months = groupByMonth(useComingFeasts(today));
   return (
-    <ScrollPage
-      bottom="alone"
-      header={
-        <PageHeader title="Grandes fêtes">
-          {!hasFrench && (
-            <RoundButton
-              icon="calendar"
-              label="Ouvrir le calendrier"
-              onPress={() => router.navigate('/calendrier')}
-            />
-          )}
-        </PageHeader>
-      }
-    >
+    <ScrollPage bottom="alone" header={<PageHeader title="Grandes fêtes" />}>
       {months.map(({ month, feasts }) => (
         <Fragment key={month}>
           <SectionTitle>{formatMonth(month)}</SectionTitle>
@@ -82,7 +65,7 @@ function FeastRow({ feast, today }: { readonly feast: ComingFeast; readonly toda
   const { date, color } = feast;
   const frenchTitle = nameDay(useDayWords(), date);
   const title = frenchTitle ?? feast.title;
-  const gravure = useFeastPicture(feast.title);
+  const gravure = selectFeastPicture(feast.title);
   const distance = writeDistance(feast);
   return (
     <Row

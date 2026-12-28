@@ -22,8 +22,8 @@ export function ConfessionGuideScreen() {
   const today = useToday();
   const { faults, lastConfession } = useDiary();
   const devotions = useDevotions();
-  const contrition = findPrayer(devotions, 'contr')?.french ?? '';
-  const thanks = findPrayer(devotions, 'apresconf')?.french ?? '';
+  const contrition = findPrayer(devotions, 'contr')?.french;
+  const thanks = findPrayer(devotions, 'apresconf')?.french;
   const listed = [...listFaults(useExamination(), faults)].sort(
     (one, other) => Number(other.isGrave) - Number(one.isGrave),
   );
@@ -42,15 +42,19 @@ export function ConfessionGuideScreen() {
       <Strong>« Je m’accuse aussi de tous les péchés que j’ai oubliés. »</Strong>
       {' Écoutez les conseils du prêtre et la pénitence qu’il vous donne.'}
     </>,
-    <>
-      {'Dites l’acte de contrition : '}
-      <Strong>{`« ${contrition} »`}</Strong>
-    </>,
+    contrition === undefined ? (
+      'Dites l’acte de contrition.'
+    ) : (
+      <>
+        {'Dites l’acte de contrition : '}
+        <Strong>{`« ${contrition} »`}</Strong>
+      </>
+    ),
     <>
       {'Le prêtre donne l’absolution. Faites le signe de la croix et répondez : '}
       <Strong>« Ainsi soit-il. »</Strong>
     </>,
-    `Accomplissez votre pénitence dès que possible, et remerciez Dieu : ${thanks}`,
+    `Accomplissez votre pénitence dès que possible, et remerciez Dieu${thanks === undefined ? '.' : ` : ${thanks}`}`,
   ];
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="Se confesser pas à pas" />}>

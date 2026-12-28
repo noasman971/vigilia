@@ -69,5 +69,5 @@ export const COMPANION_DOCUMENTS: Readonly<Record<string, unknown>> = {
     gospels: {},
   },
   'mass/words': { french: {}, aids: {} },
-  'mass/notes': { notes: [] },
+  'mass/notes': { notes: [{ kind: 'n', text: 'Note inventée.' }] },
 };

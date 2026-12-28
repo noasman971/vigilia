@@ -33,21 +33,11 @@ export function PrayersScreen() {
   );
 }
 
-/** Ouvre la prière du matin ou du soir : en français si la bibliothèque l'a, sinon celle du bréviaire. */
-function useOpenMoment() {
-  const router = useRouter();
-  const hasFrench = useDevotions() !== null;
-  return (id: string) =>
-    hasFrench
-      ? router.navigate({ pathname: '/moment/[id]', params: { id } })
-      : router.navigate({ pathname: '/priere/[id]', params: { id } });
-}
-
 /** Prières de la bibliothèque, en français, par occasion. */
 function CompanionGroups() {
   const router = useRouter();
   const devotions = useDevotions();
-  return devotions?.groups.map(({ title, ids }) => (
+  return devotions.groups.map(({ title, ids }) => (
     <Fragment key={title}>
       <SectionTitle>{title}</SectionTitle>
       <RowGroup>
@@ -67,14 +57,14 @@ function CompanionGroups() {
   ));
 }
 
-/** Ouvre la page d'une prière, ou d'un moment du jour. */
+/** Ouvre la page d'une prière. */
 function useOpenPrayer() {
   const router = useRouter();
   return (id: string) => router.navigate({ pathname: '/priere/[id]', params: { id } });
 }
 
 function MomentCard({ moment }: { readonly moment: PrayerMoment }) {
-  const openMoment = useOpenMoment();
+  const router = useRouter();
   const isNow = isEvening(usePhoneHour()) === (moment.id === 'soir');
   const { id, title, detail, gravure, section } = moment;
   return (
@@ -84,7 +74,7 @@ function MomentCard({ moment }: { readonly moment: PrayerMoment }) {
       title={title}
       text={detail}
       isNow={isNow}
-      onPress={() => openMoment(id)}
+      onPress={() => router.navigate({ pathname: '/moment/[id]', params: { id } })}
     />
   );
 }

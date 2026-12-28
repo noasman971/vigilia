@@ -48,8 +48,9 @@ it('une référence écrite à côté de « propre » peut aller à la ligne, à
 });
 
 it('devant un long titre, « Mémoire : » garde sa largeur : seul le titre va à la ligne', async () => {
-  // S. Matthieu, un mercredi des Quatre-Temps.
-  await openApp('/messe?date=2022-09-21');
+  // S. Matthieu, un mercredi des Quatre-Temps : la carte de l'accueil dit la mémoire.
+  jest.setSystemTime(new Date(2022, 8, 21, 12));
+  await openApp('/');
   const [label] = screen.getAllByText(/^Mémoire\s:$/);
   expect(label).not.toHaveStyle({ flexShrink: 1 });
   expect(screen.getByText('Feria Quarta Quattuor Temporum Septembris')).toHaveStyle(ROOMY);

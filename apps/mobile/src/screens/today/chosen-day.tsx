@@ -50,7 +50,7 @@ export function ChosenDay({ date, day }: ChosenDayProps) {
         )}
         <View style={styles.words}>
           <AppText type="small" family={FONT.text} tone="inkSoft">
-            {frenchTitle === null ? formatLongDate(date) : formatLongDate(date).replace(/ \d{4}$/, '')}
+            {formatLongDate(date).replace(/ \d{4}$/, '')}
           </AppText>
           {day === null ? (
             <AppText type="ui">{FAILED_DAY_TEXT}</AppText>

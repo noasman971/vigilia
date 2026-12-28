@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { nameDay } from '../../companion/texts';
+import { findPrayer, nameDay } from '../../companion/texts';
 import { useDayWords, useDevotions } from '../../companion/use-texts';
 import { findDayMoment } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
@@ -167,9 +167,8 @@ function FirstButtons({ today: { day, celebration }, ground }: OnGroundProps) {
   const router = useRouter();
   const { label, address } = selectFirstPrayer(
     usePhoneHour(),
-    day.date,
     useHourLink(),
-    useDevotions() !== null,
+    findPrayer(useDevotions(), 'angelus') !== null,
   );
   const plain = {
     ground: 'transparent',

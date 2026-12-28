@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { countFaults } from '../../companion/diary';
 import { useDiary } from '../../companion/use-diary';
+import { useExamination } from '../../companion/use-texts';
 import { SPACE } from '../../theme/tokens';
 import { useSectionGround } from '../../theme/use-ground';
 import { CoverHeader, ScrollPage } from '../../ui/page';
@@ -20,20 +21,25 @@ export function ConfessionScreen() {
   const count = countFaults(diary);
   const { notebook } = diary;
   const reminderWords = useReminderWords();
+  const hasExamination = useExamination() !== null;
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Confession" gravure="confession" focus={[50, 42]} ground={ground} />
       <NextConfessionCard />
       <View style={styles.band}>
-        <PictureBand
-          gravure="beichte"
-          ground={ground}
-          title="Examen de conscience"
-          text={
-            count === 0 ? 'Commandements, préceptes, péchés capitaux' : `${countWords(count, 'point')} à dire`
-          }
-          onPress={() => router.navigate('/examen')}
-        />
+        {hasExamination && (
+          <PictureBand
+            gravure="beichte"
+            ground={ground}
+            title="Examen de conscience"
+            text={
+              count === 0
+                ? 'Commandements, préceptes, péchés capitaux'
+                : `${countWords(count, 'point')} à dire`
+            }
+            onPress={() => router.navigate('/examen')}
+          />
+        )}
       </View>
       <RowGroup>
         <Row

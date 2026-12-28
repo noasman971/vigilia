@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
 import { TwoTongues } from '../../companion/prayer-words';
-import { findPrayer } from '../../companion/texts';
+import { findPrayer, hasTwoTongues } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
 import type { GravureName } from '../../gravures/gravure-names';
 import { useFavourite, useLightCandle } from '../../personal/use-personal';
@@ -46,7 +46,7 @@ export function CompanionPrayerScreen({ prayerId }: { readonly prayerId: string 
   return (
     <ScrollPage bottom="alone" header={header}>
       {gravure !== null && settings.showEngravings && <PictureFigure gravure={gravure} ink={ink} />}
-      {prayer.latin !== '' && <LanguageChips />}
+      {hasTwoTongues(prayer) && <LanguageChips />}
       {prayer.note !== '' && <PageText isSoft>{prayer.note}</PageText>}
       <View style={styles.words}>
         <TwoTongues latin={prayer.latin} french={prayer.french} />

@@ -20,7 +20,7 @@ const HEBREW_CHAPTERS: Readonly<Record<string, number>> = { jl: 4, ml: 3 };
 const range = (count: number) => Array.from({ length: count }, (_, index) => index + 1);
 
 describe.each([
-  ['privée', 'private/bibliotheque.sqlite', 'npm run contenu:bibliotheque -- --prive', 4],
+  ['privée', 'private/bibliotheque.sqlite', 'npm run contenu:bibliotheque -- --prive', 5],
   ['publique', 'build/bibliotheque.sqlite', 'npm run contenu:bibliotheque', null],
 ] as const)('bibliothèque %s', (label, file, command, expectedBibles) => {
   const path = fileURLToPath(new URL(`../../../../content/${file}`, import.meta.url));

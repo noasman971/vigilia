@@ -28,7 +28,7 @@ const GILT_LINE = '#f1dfb455';
 
 /** « Livres » : une étagère, reliures de face. */
 export function BooksScreen() {
-  const devotions = useDevotions();
+  const { shelf } = useDevotions();
   const [chosen, setChosen] = useState<ShelfBook | null>(null);
   const [isOpen, setOpen] = useState(false);
   const router = useRouter();
@@ -37,11 +37,11 @@ export function BooksScreen() {
     <>
       <ScrollPage bottom="alone" isFullBleed>
         <CoverHeader title="Livres" gravure="livres" focus={[50, 45]} ground={useSectionGround('red')} />
-        {devotions === null ? (
+        {shelf.length === 0 ? (
           <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>
         ) : (
           <BookShelf
-            books={devotions.shelf}
+            books={shelf}
             onChoose={(book) => {
               setChosen(book);
               setOpen(true);

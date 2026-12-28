@@ -26,7 +26,7 @@ const THIRD_DECADE_BEAD = ROSARY_STEPS.simple.findIndex(
 /** Garde un chapelet à la troisième dizaine et une messe du jour, quittés il y a tant de minutes. */
 function keepPlaces(minutes: Minutes, patch: object = {}) {
   const rosary = {
-    ...{ form: 'simple', series: 'joyful', step: THIRD_DECADE_BEAD, savedAt: minutesAgo(minutes.rosary) },
+    ...{ rosary: 'rosaire', series: 'joyful', step: THIRD_DECADE_BEAD, savedAt: minutesAgo(minutes.rosary) },
     ...patch,
   };
   const mass = { date: '2026-12-23', massNumber: 1, blockId: 'introitus-1', part: 0 };
@@ -39,7 +39,9 @@ it('le chapelet se rouvre à son grain ; « Retour » mène à l’accueil', asy
   keepPlaces({ rosary: 5, mass: 60 });
   await openApp('/');
   expect(screen).toHavePathname('/chapelet');
-  expect(screen.getByRole('button', { name: 'Ave, 4 sur 10, troisième dizaine' })).toBeOnTheScreen();
+  expect(
+    screen.getByRole('button', { name: 'Je vous salue, Marie, 4 sur 10, 3ᵉ mystère : La Nativité' }),
+  ).toBeOnTheScreen();
   await userEvent.setup().press(screen.getByRole('button', { name: 'Retour' }));
   expect(screen).toHavePathname('/');
   // Le jour, en haut et dans la carte du calendrier : l'accueil s'est dessiné, après la page vide du lancement.
@@ -81,8 +83,8 @@ describe('l’adresse donnée au routeur', () => {
   });
 
   it('le chapelet de la Miséricorde se rouvre à son adresse, pas au Rosaire', () => {
-    const redirect = launch({ rosary: 5, mass: 60 }, { form: 'mercy' });
-    expect(redirect({ path: 'vigilia:///', initial: true })).toBe('/chapelet?forme=mercy');
+    const redirect = launch({ rosary: 5, mass: 60 }, { rosary: 'misericorde' });
+    expect(redirect({ path: 'vigilia:///', initial: true })).toBe('/chapelet?chapelet=misericorde');
   });
 
   it('l’office, quitté en dernier, se rouvre', () => {

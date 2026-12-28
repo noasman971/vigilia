@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { nameDay } from '../../companion/texts';
-import { useDayWords, useDevotions, useExamination } from '../../companion/use-texts';
+import { useDayWords, useDevotions } from '../../companion/use-texts';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
@@ -66,12 +66,12 @@ function SeasonTile() {
   );
 }
 
-/** Chaque partie de l'app. Celles dont les textes manquent à la bibliothèque ne se montrent pas. */
+/** Chaque partie de l'app. Sans livres ni saints : la Bible et les fêtes à leur place. */
 function PartTiles() {
   const router = useRouter();
   const lectio = useLectioSummary();
-  const devotions = useDevotions();
-  const hasExamination = useExamination() !== null;
+  const { saints, shelf } = useDevotions();
+  const [hasBooks, hasSaints] = [shelf.length > 0, saints.length > 0];
   const grounds = {
     brown: useSectionGround('brown'),
     green: useSectionGround('green'),
@@ -104,15 +104,13 @@ function PartTiles() {
         title="Chapelets"
         onPress={() => router.navigate('/chapelets')}
       />
-      {hasExamination && (
-        <PictureTile
-          gravure="confession"
-          focus={[50, 40]}
-          ground={grounds.purple}
-          title="Confession"
-          onPress={() => router.navigate('/confession')}
-        />
-      )}
+      <PictureTile
+        gravure="confession"
+        focus={[50, 40]}
+        ground={grounds.purple}
+        title="Confession"
+        onPress={() => router.navigate('/confession')}
+      />
       <PictureTile
         gravure="choeur"
         ground={grounds.gold}
@@ -123,15 +121,14 @@ function PartTiles() {
         gravure="livres"
         focus={[50, 45]}
         ground={grounds.red}
-        title={devotions === null ? 'Bible' : 'Livres'}
-        onPress={() => router.navigate(devotions === null ? '/bible' : '/livres')}
+        title={hasBooks ? 'Livres' : 'Bible'}
+        onPress={() => router.navigate(hasBooks ? '/livres' : '/bible')}
       />
       <PictureTile
-        isWide={lectio === null}
         gravure="f-toussaint"
         ground={grounds.rose}
-        title={devotions === null ? 'Grandes fêtes' : 'Les saints'}
-        onPress={() => router.navigate(devotions === null ? '/fetes' : '/saints')}
+        title={hasSaints ? 'Les saints' : 'Grandes fêtes'}
+        onPress={() => router.navigate(hasSaints ? '/saints' : '/fetes')}
       />
     </>
   );

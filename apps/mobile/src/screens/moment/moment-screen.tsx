@@ -3,8 +3,8 @@ import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
 import { TwoTongues } from '../../companion/prayer-words';
-import { findPrayer } from '../../companion/texts';
-import { useDevotions } from '../../companion/use-texts';
+import { findPrayer, hasTwoTongues } from '../../companion/texts';
+import { useDevotions, useExamination } from '../../companion/use-texts';
 import { useFavourite, useLightCandle } from '../../personal/use-personal';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
@@ -18,17 +18,17 @@ import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { PictureFigure } from '../../ui/picture-cards';
 import { Chips, PillButton, RoundButton } from '../../ui/pills';
 import { RowGroup } from '../../ui/rows';
-import { PrayerPage } from '../prayers/prayer-page';
 
 const MOMENTS = [
   { value: 'matin', label: 'Matin' },
   { value: 'soir', label: 'Soir' },
 ];
 
-/** Prière du matin ou du soir. Sans les textes de la bibliothèque, celle du catalogue latin. */
+/** Prière du matin ou du soir. */
 export function MomentScreen({ moment }: { readonly moment: string }) {
   const router = useRouter();
   const devotions = useDevotions();
+  const hasExamination = useExamination() !== null;
   const { settings } = useSettings();
   const isEvening = moment === 'soir';
   const { ink } = useSectionGround(isEvening ? 'azure' : 'gold');
@@ -38,7 +38,6 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
     kind: 'companion',
     id: `moment/${isEvening ? 'soir' : 'matin'}`,
   });
-  if (devotions === null) return <PrayerPage prayerId={moment} />;
   const [main, more] = isEvening ? devotions.evening : devotions.morning;
   const find = (id: string) => findPrayer(devotions, id) ?? [];
   return (
@@ -52,7 +51,7 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
     >
       {settings.showEngravings && <PictureFigure gravure={isEvening ? 'soir' : 'matinee'} ink={ink} />}
       <Chips label="Moment" choices={MOMENTS} value={moment} onChange={(id) => router.setParams({ id })} />
-      <LanguageChips />
+      {[...main, ...more].flatMap(find).some(hasTwoTongues) && <LanguageChips />}
       <View style={styles.main}>
         {main.flatMap(find).map(({ id, title, latin, french }) => (
           <View key={id} style={styles.prayer}>
@@ -73,7 +72,7 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
           </Fold>
         ))}
       </RowGroup>
-      {isEvening && (
+      {isEvening && hasExamination && (
         <ButtonLine>
           <PillButton
             label="Faire l’examen complet"

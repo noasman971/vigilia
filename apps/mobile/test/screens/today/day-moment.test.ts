@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { findDayMoment } from '../../../src/gravures/choose-gravure.ts';
 import {
   hasAngelusText,
@@ -23,28 +23,28 @@ test('« Bonsoir » de 17 h à 5 h du matin', () => {
   expect(HOURS.filter((hour) => !isEvening(hour))).toEqual([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
 });
 
-describe('le premier bouton', () => {
-  const read = (hour: number) => selectFirstPrayer(hour, DATE, NOW);
-
-  test('la prière du matin, puis l’heure du moment', () => {
-    expect(read(7)).toEqual({ label: 'Prière du matin', address: '/priere/matin' });
-    expect(read(12)).toEqual({ label: 'Sexte', address: NOW.address });
+test('le premier bouton : la prière du matin, l’angélus à midi, la prière du soir et de la nuit', () => {
+  const read = (hour: number, hasAngelus = true) => selectFirstPrayer(hour, NOW, hasAngelus);
+  const goToMoment = (id: string) => ({ pathname: '/moment/[id]', params: { id } });
+  expect(read(7)).toEqual({ label: 'Prière du matin', address: goToMoment('matin') });
+  expect(read(12)).toEqual({
+    label: 'L’angélus',
+    address: { pathname: '/oraison/[id]', params: { id: 'angelus' } },
   });
+  for (const hour of [20, 23, 1]) {
+    expect(read(hour)).toEqual({ label: 'Prière du soir', address: goToMoment('soir') });
+  }
+  // Sans le texte de l'angélus, l'heure de l'office du moment.
+  expect(read(12, false)).toEqual({ label: 'Sexte', address: NOW.address });
+});
 
-  test('le soir, les Complies ; passé minuit, les Matines du nouveau jour', () => {
-    expect(read(20)).toEqual({ label: 'Complies', address: writeHourAddress(DATE, 'compline') });
-    expect(read(23).label).toBe('Complies');
-    expect(read(1)).toEqual({ label: 'Matines', address: writeHourAddress(DATE, 'matins') });
-    expect(selectNightHour(4)).toBe('matins');
-    // En plein jour, elle n'est montrée nulle part ; ce sont encore les Complies du soir.
-    expect(selectNightHour(9)).toBe('compline');
-  });
-
-  test('mène à la date de l’accueil, et à une heure que l’adresse sait dire', () => {
-    expect(writeHourAddress(DATE, 'compline')).toEqual({
-      pathname: '/office',
-      params: { date: DATE, heure: 'complies' },
-    });
+test('l’heure qui finit la journée : les Complies ; passé minuit, les Matines du nouveau jour', () => {
+  expect([20, 23, 1, 4].map(selectNightHour)).toEqual(['compline', 'compline', 'matins', 'matins']);
+  // En plein jour, elle n'est montrée nulle part ; ce sont encore les Complies du soir.
+  expect(selectNightHour(9)).toBe('compline');
+  expect(writeHourAddress(DATE, 'compline')).toEqual({
+    pathname: '/office',
+    params: { date: DATE, heure: 'complies' },
   });
 });
 

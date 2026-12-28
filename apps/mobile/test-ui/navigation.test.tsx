@@ -60,7 +60,7 @@ it.each([
   ['/fetes', 'Grandes fêtes', null],
   ['/neuvaine/nouvelle', 'Nouvelle neuvaine', null],
   ['/profil', 'Mon profil', null],
-  ['/recherche', 'Recherche', null],
+  ['/recherche', 'Chercher', null],
   ['/reglages', 'Réglages', null],
   ['/saison', 'L’Avent', null],
 ])('%s s’ouvre par un lien, sous son titre, à son onglet', async (url, title, tab) => {
@@ -115,6 +115,7 @@ it('un résultat de recherche ouvre sa messe, et ne laisse aucun écran en trop 
   await openApp('/');
   await pressTab('Découvrir');
   await press('Rechercher');
+  await userEvent.setup().type(screen.getByLabelText('Chercher dans l’app'), 'nativitatis');
   await press(/^In die Nativitatis Domini/);
   expect(screen).toHavePathnameWithParams('/messe?date=2026-12-25&messe=3');
   // Derrière la messe : l'onglet d'où l'on vient, puis l'accueil, et plus rien. Ni la recherche, ni d'autres onglets.
