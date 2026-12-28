@@ -1,7 +1,7 @@
 // « Où se confesser » : la position demandée une fois, la ville écrite, la messe traditionnelle, et l'horaire remis à jour.
 import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { Linking, StyleSheet } from 'react-native';
+import { Keyboard, Linking, StyleSheet } from 'react-native';
 import { changeDiary } from '../src/companion/use-diary';
 import type { PositionPermission } from '../src/screens/churches/position-permission';
 import { say } from '../src/ui/brief-notice';
@@ -104,7 +104,9 @@ it('après un refus, ne redemande pas : elle demande la ville, et la garde', asy
   expect(phoneAnswers.position).not.toHaveBeenCalled();
   expect(screen.getByText(/^Écrivez votre ville/)).toBeOnTheScreen();
   await userEvent.setup().type(screen.getByLabelText('Ville, code postal ou église'), 'bourg');
+  const closeKeyboard = jest.spyOn(Keyboard, 'dismiss');
   await press('button', /^Bourg-Inventé/);
+  expect(closeKeyboard).toHaveBeenCalled();
   expect(screen.getByText(/^L’église la plus proche de Bourg-Inventé/)).toBeOnTheScreen();
   expect(preferences.get('diary.v1') ?? '').not.toBe('');
 });

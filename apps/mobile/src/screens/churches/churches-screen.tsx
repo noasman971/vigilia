@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { StyleSheet, type ScrollViewInstance } from 'react-native';
+import { Keyboard, StyleSheet, type ScrollViewInstance } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import type { ChurchDirectory } from '../../churches/church-directory';
 import type { Place } from '../../churches/church-types';
@@ -47,6 +47,8 @@ function Churches({ library, directory }: ChurchesProps) {
     [library, directory, typed, place],
   );
   const choose = (chosen: Place) => {
+    // Le champ garde la main : sans cela, le clavier couvrirait la réponse.
+    Keyboard.dismiss();
     changeDiary((diary) => ({ ...diary, place: chosen }));
     setTyped('');
   };
