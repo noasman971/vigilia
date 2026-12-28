@@ -1,5 +1,4 @@
-/** Prière du matin et prière du soir : les prières du catalogue de ces deux groupes, à la suite. Pur. */
-import { PRAYERS, type Prayer } from '../../devotions/prayer-catalogue.ts';
+/** Prière du matin et prière du soir : leurs cartes, et leurs anciennes adresses. Pur. */
 import type { PrayerPicture } from './prayer-gravures.ts';
 
 /** Mot de l'adresse : `/priere/matin`. Aucune prière du catalogue n'a cette clé. */
@@ -9,10 +8,7 @@ export type PrayerMoment = PrayerPicture & {
   readonly id: MomentId;
   readonly title: string;
   readonly detail: string;
-  readonly prayers: readonly Prayer[];
 };
-
-const listGroup = (group: Prayer['group']) => PRAYERS.filter((prayer) => prayer.group === group);
 
 /** Les deux moments, dans l'ordre du jour. */
 export const PRAYER_MOMENTS: Readonly<Record<MomentId, PrayerMoment>> = {
@@ -22,7 +18,6 @@ export const PRAYER_MOMENTS: Readonly<Record<MomentId, PrayerMoment>> = {
     detail: 'Offrir sa journée',
     gravure: 'matinee',
     section: 'azure',
-    prayers: listGroup('morning'),
   },
   soir: {
     id: 'soir',
@@ -30,7 +25,6 @@ export const PRAYER_MOMENTS: Readonly<Record<MomentId, PrayerMoment>> = {
     detail: 'Finir avec Dieu',
     gravure: 'soir',
     section: 'purple',
-    prayers: listGroup('evening'),
   },
 };
 

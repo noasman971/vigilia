@@ -21,6 +21,9 @@ export const DATA_TEXTS = {
   erase: 'Effacer mes données',
   eraseAnswer: 'Oui, tout effacer',
   notErased: 'L’effacement n’a pas abouti : rien n’a changé. Réessayez.',
+  restNotErased:
+    'Votre examen, votre cahier et la date de votre dernière confession sont effacés. Le reste n’a pas pu l’être. Réessayez.',
+  erasureUnfinished: 'L’effacement n’est pas fini. L’app le reprendra à sa prochaine ouverture.',
   copyLeft:
     'Vos données sont effacées, sauf la copie temporaire d’une sauvegarde. L’app l’ôtera à sa prochaine ouverture.',
 } as const;
@@ -108,6 +111,10 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
   return words.length === 0 ? null : `Illisible dans ce fichier, et laissé de côté : ${joinWords(words)}.`;
 }
 
+/** Confession et lectio divina. */
+const DIARY_WORDS =
+  'votre examen, la date de votre dernière confession, votre rappel, votre cahier, votre lectio divina, ';
+
 /**
  * Tout ce que `clearAll` vide, avec la copie d'une sauvegarde : une donnée de plus dans les préférences se nomme ici et
  * dans `describeErased`.
@@ -115,9 +122,9 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
 export const describeErasure = (hasReminders: boolean): string =>
   'Les réglages reviennent à ceux du départ. Votre prénom, votre image, vos favoris, vos intentions, vos jours de ' +
   'prière, vos versets et leurs notes, les noms saisis au canon, ' +
-  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
+  `${hasReminders ? 'vos rappels, ' : ''}${DIARY_WORDS}vos neuvaines, votre place dans la messe, dans l’office et dans le ` +
   'chapelet sont oubliés. Les textes restent. Une sauvegarde gardée hors de l’app n’est pas effacée.';
 
 export const describeErased = (hasReminders: boolean): string =>
   'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
-  `${hasReminders ? 'vos rappels, ' : ''}vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.`;
+  `${hasReminders ? 'vos rappels, ' : ''}${DIARY_WORDS}vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.`;

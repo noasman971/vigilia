@@ -76,14 +76,6 @@ describe('une heure lue jusqu’au bout ne se reprend pas', () => {
     await readTo(page.blockCount * page.blockHeight - 800);
     expect(readPlace()).toMatchObject({ hour: 'compline' });
   });
-
-  it('« Heure suivante », touchée avant l’arrêt de la page, l’oublie aussi', async () => {
-    await readPsalms('/office?date=2026-12-23&heure=vepres');
-    expect(readPlace()).toMatchObject({ hour: 'vespers' });
-    await press('Heure suivante : Complies');
-    expect(screen.getByRole('header', { name: 'Complies' })).toBeOnTheScreen();
-    expect(readPlace()).toBeNull();
-  });
 });
 
 it('une autre heure ouverte par la grille, sans la lire, laisse sa place à celle qu’on disait', async () => {

@@ -8,6 +8,7 @@ const MASS_KEY = 'reading-position.v1';
 const HOUR_KEY = 'hour-place.v1';
 const ROSARY_KEY = 'rosary-place.v1';
 const MASS = { kind: 'mass', date: '2026-12-23', massNumber: 1 };
+const ROSARY = { kind: 'rosary', rosary: 'rosaire' };
 const minutesAgo = (minutes: number) => NOW.getTime() - minutes * 60_000;
 
 const massPlace = (minutes: number, patch: object = {}) => ({
@@ -19,7 +20,7 @@ const hourPlace = (minutes: number, patch: object = {}) => ({
   ...{ savedAt: minutesAgo(minutes), ...patch },
 });
 const rosaryPlace = (minutes: number, patch: object = {}) => ({
-  ...{ form: 'simple', series: 'glorious', step: 30, savedAt: minutesAgo(minutes) },
+  ...{ rosary: 'rosaire', series: 'glorious', step: 30, savedAt: minutesAgo(minutes) },
   ...patch,
 });
 
@@ -45,14 +46,14 @@ describe('takeLatestPlace', () => {
   test('la plus récente des deux se reprend, l’autre reste gardée', () => {
     const keys = [MASS_KEY, ROSARY_KEY];
     expect(launch({ mass: massPlace(20), rosary: rosaryPlace(10) })).toEqual({
-      resumed: { kind: 'rosary' },
+      resumed: ROSARY,
       keys,
     });
     expect(launch({ mass: massPlace(10), rosary: rosaryPlace(20) })).toEqual({ resumed: MASS, keys });
   });
 
   test('une seule place : elle se reprend', () => {
-    expect(launch({ rosary: rosaryPlace(10) }).resumed).toEqual({ kind: 'rosary' });
+    expect(launch({ rosary: rosaryPlace(10) }).resumed).toEqual(ROSARY);
     expect(launch({ mass: massPlace(10) }).resumed).toEqual(MASS);
   });
 
@@ -61,7 +62,7 @@ describe('takeLatestPlace', () => {
     const kept = { mass: massPlace(20), hour: hourPlace(20), rosary: rosaryPlace(20) };
     expect(launch({ ...kept, hour: hourPlace(5) })).toEqual({ resumed: { kind: 'office' }, keys });
     expect(launch({ ...kept, mass: massPlace(5) })).toEqual({ resumed: MASS, keys });
-    expect(launch({ ...kept, rosary: rosaryPlace(5) })).toEqual({ resumed: { kind: 'rosary' }, keys });
+    expect(launch({ ...kept, rosary: rosaryPlace(5) })).toEqual({ resumed: ROSARY, keys });
   });
 
   test('les Complies de la veille se rouvrent passé minuit, pendant trois heures', () => {
@@ -87,11 +88,7 @@ describe('takeLatestPlace', () => {
     ]) {
       expect(launch({ mass })).toEqual({ resumed: null, keys: [] });
     }
-    for (const rosary of [
-      rosaryPlace(-5),
-      rosaryPlace(10, { form: 'autre' }),
-      rosaryPlace(10, { step: 72 }),
-    ]) {
+    for (const rosary of [rosaryPlace(-5), rosaryPlace(10, { rosary: '' }), rosaryPlace(10, { step: -1 })]) {
       expect(launch({ rosary })).toEqual({ resumed: null, keys: [] });
     }
   });
@@ -107,21 +104,17 @@ describe('takeLatestPlace', () => {
   test('un chapelet passe minuit', () => {
     const midnight = new Date(2026, 11, 24, 0, 10);
     const rosary = rosaryPlace(0, { savedAt: midnight.getTime() - 20 * 60_000 });
-    expect(launch({ rosary }, midnight).resumed).toEqual({ kind: 'rosary' });
+    expect(launch({ rosary }, midnight).resumed).toEqual(ROSARY);
   });
 
-  test.each(['simple', 'full', 'latin'])('forme « %s » : c’est le Rosaire qui se rouvre', (form) => {
-    expect(launch({ rosary: rosaryPlace(10, { form }) }).resumed).toEqual({ kind: 'rosary' });
-  });
-
-  test('un chapelet de la Miséricorde interrompu se rouvre, lui, et non le Rosaire', () => {
-    expect(launch({ rosary: rosaryPlace(10, { form: 'mercy' }) }).resumed).toEqual({ kind: 'mercy' });
+  test('un autre chapelet interrompu se rouvre, lui, et non le Rosaire', () => {
+    expect(launch({ rosary: rosaryPlace(10, { rosary: 'misericorde' }) }).resumed).toEqual({
+      ...{ kind: 'rosary', rosary: 'misericorde' },
+    });
   });
 
   test('dès le premier geste, le chapelet se rouvre, prières d’ouverture comprises', () => {
-    expect(launch({ rosary: rosaryPlace(10, { form: 'full', step: 1 }) }).resumed).toEqual({
-      kind: 'rosary',
-    });
+    expect(launch({ rosary: rosaryPlace(10, { step: 1 }) }).resumed).toEqual(ROSARY);
   });
 
   test('encore à la croix, le chapelet ne se rouvre pas seul, et cède la place à la messe', () => {

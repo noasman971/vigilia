@@ -21,7 +21,7 @@ export type AppTheme = {
   readonly duration: Readonly<Record<keyof typeof DURATION, number>>;
 };
 
-const STILL = { short: 0, medium: 0, slow: 0 } as const;
+const STILL = { short: 0, medium: 0, page: 0, slow: 0 } as const;
 
 const AppThemeContext = createContext<AppTheme | null>(null);
 

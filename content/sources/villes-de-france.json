@@ -1,0 +1,13 @@
+{
+  "id": "villes-de-france",
+  "name": "Villes de France, pour chercher une église",
+  "authors": ["Source non retrouvée"],
+  "edition": "26 731 villes, avec leur code postal, un point et leur nombre d'églises, relevées pour la maquette en décembre 2026.",
+  "url": "https://aucune-adresse.invalid/",
+  "license": "Inconnue",
+  "rightsStatus": "retenu_par_nadleycode",
+  "proof": "Aucune : ni le fichier ni la maquette ne nomment la source.",
+  "digitalFile": "Textes : content/private/bibliotheque/villes-de-france/, hors du dépôt, ignoré par Git.",
+  "toProve": "D'où vient cette liste. À défaut, la refaire depuis la Base officielle des codes postaux.",
+  "note": "Retenue par Nadleycode, le 27 décembre 2026. Sans cette liste, la recherche garde les villes des autres annuaires."
+}

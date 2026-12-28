@@ -1,6 +1,7 @@
-import { useMemo, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useContentState } from '../content/content-context';
+import { hasFrenchMass, hasMassNotes } from '../companion/mass-words';
+import { useMassWords } from '../companion/use-texts';
 import { useSettings } from '../preferences/settings-context';
 import type { ReadingTab } from '../reading/reading-row-presence';
 import { useAppTheme } from '../theme/app-theme';
@@ -13,7 +14,6 @@ import { LightCards } from './light-cards';
 import { PrayerSizeLetters } from './prayer-size-letters';
 import { NUMBER_WORDS, RUBRIC_WORDS } from './setting-choices';
 import { ControlName, SettingSegments } from './setting-controls';
-import { readContentFacts } from './text-provenance';
 
 /** Colonne des noms, en lettres (`em`) d'un bouton : « Interligne » y tient. */
 const LABEL_WIDTH_EM = 5.2;
@@ -39,67 +39,77 @@ export function TextSettingsSheet({ visible, onClose, tab }: TextSettingsSheetPr
 
 /** Contenu de la feuille : monté seulement quand elle est ouverte. */
 function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
-  const hasFrench = useHasFrench();
+  const words = useMassWords();
+  const isMass = tab === 'mass';
+  const hasNotes = hasMassNotes(words);
   return (
     <View style={styles.settings}>
-      {hasFrench && (
+      {isMass && hasFrenchMass(words) && (
         <SettingBlock label="Langue">
           <SettingSegments settingKey="language" label="Langue" />
+        </SettingBlock>
+      )}
+      {isMass && hasNotes && (
+        <SettingBlock label="Messe">
+          <SettingSegments settingKey="massForm" label="Messe" />
         </SettingBlock>
       )}
       <SettingBlock label="Taille du texte">
         <PrayerSizeLetters />
       </SettingBlock>
-      <SettingLine label="Interligne">
-        <SettingSegments settingKey="leading" label="Interligne" isCompact />
-      </SettingLine>
+      {!isMass && (
+        <>
+          <SettingLine label="Lettre">
+            <SettingSegments settingKey="letter" label="Lettre" isCompact />
+          </SettingLine>
+          <SettingLine label="Interligne">
+            <SettingSegments settingKey="leading" label="Interligne" isCompact />
+          </SettingLine>
+        </>
+      )}
       <SettingBlock label="Lumière">
         <LightCards />
       </SettingBlock>
-      <Switches tab={tab} />
+      <Switches keys={!isMass ? PRAYER_SWITCHES : hasNotes ? MASS_SWITCHES : LATIN_MASS_SWITCHES} />
     </View>
   );
 }
 
-/** Vrai si la base installée a des traductions : sans elles, il n'y a pas de langue à choisir. */
-function useHasFrench(): boolean {
-  const { state } = useContentState();
-  const rows = state.status === 'ready' ? state.content.rows : null;
-  return useMemo(() => rows !== null && readContentFacts(rows).hasFrench, [rows]);
-}
+const SWITCHES = {
+  showGestures: { label: 'Gestes et attitudes', ...RUBRIC_WORDS },
+  showExplanations: { label: 'Notes explicatives', ...RUBRIC_WORDS },
+  showServerCues: { label: 'Consignes du servant', ...RUBRIC_WORDS },
+  showEngravings: { label: 'Dessins', ...NUMBER_WORDS },
+  showRubrics: { label: 'Rubriques', ...RUBRIC_WORDS },
+  showVerseNumbers: { label: 'Numéros des versets', ...NUMBER_WORDS },
+  showLowMassPrayers: { label: 'Prières après la messe basse', ...RUBRIC_WORDS },
+} as const;
+type SwitchName = keyof typeof SWITCHES;
 
-function Switches({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
+/** Interrupteurs de la messe avec ses notes, de la messe sans elles, des autres prières. */
+const MASS_SWITCHES: readonly SwitchName[] = [
+  'showGestures',
+  'showExplanations',
+  'showServerCues',
+  'showEngravings',
+];
+const PRAYER_SWITCHES: readonly SwitchName[] = ['showEngravings', 'showRubrics', 'showVerseNumbers'];
+const LATIN_MASS_SWITCHES: readonly SwitchName[] = [...PRAYER_SWITCHES, 'showLowMassPrayers'];
+
+function Switches({ keys }: { readonly keys: readonly SwitchName[] }) {
   const { settings, updateSettings } = useSettings();
   const { margins } = useAppTheme();
   return (
     <View style={{ marginHorizontal: -margins.margin }}>
       <RowGroup>
-        <SwitchRow
-          label="Dessins"
-          value={settings.showEngravings}
-          onChange={(showEngravings) => updateSettings({ showEngravings })}
-          {...NUMBER_WORDS}
-        />
-        <SwitchRow
-          label="Rubriques"
-          value={settings.showRubrics}
-          onChange={(showRubrics) => updateSettings({ showRubrics })}
-          {...RUBRIC_WORDS}
-        />
-        <SwitchRow
-          label="Numéros des versets"
-          value={settings.showVerseNumbers}
-          onChange={(showVerseNumbers) => updateSettings({ showVerseNumbers })}
-          {...NUMBER_WORDS}
-        />
-        {tab === 'mass' && (
+        {keys.map((key) => (
           <SwitchRow
-            label="Prières après la messe basse"
-            value={settings.showLowMassPrayers}
-            onChange={(showLowMassPrayers) => updateSettings({ showLowMassPrayers })}
-            {...RUBRIC_WORDS}
+            key={key}
+            value={settings[key]}
+            onChange={(value) => updateSettings({ [key]: value })}
+            {...SWITCHES[key]}
           />
-        )}
+        ))}
       </RowGroup>
     </View>
   );

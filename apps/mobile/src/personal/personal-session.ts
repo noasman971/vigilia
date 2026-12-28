@@ -1,11 +1,11 @@
 /** État personnel vivant, écrit à chaque changement. Module pur, le stockage en argument. */
-import { GRAVURE_RATIOS, type GravureName } from '../gravures/gravure-names.ts';
+import { isGravureName, type GravureName } from '../gravures/gravure-names.ts';
 import type { PreferencesStore } from '../preferences/store.ts';
 import { readStoredJson, writeStoredJson } from '../preferences/stored-json.ts';
 import { parsePersonal, PERSONAL_KEY, type Personal } from './personal.ts';
 
 /** Vrai pour un nom de gravure que l'app a. */
-export const isPortrait = (name: string): name is GravureName => Object.hasOwn(GRAVURE_RATIOS, name);
+export const isPortrait = (name: string): name is GravureName => isGravureName(name);
 
 export type PersonalSession = {
   get(): Personal;

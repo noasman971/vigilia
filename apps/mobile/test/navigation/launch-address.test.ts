@@ -25,16 +25,14 @@ test('l’adresse d’une messe porte son jour et son numéro ; celles de l’of
   const mass = { kind: 'mass', date: '2026-12-25', massNumber: 2 } as const;
   expect(formatResumeAddress(mass)).toBe('/messe?date=2026-12-25&messe=2');
   expect(formatResumeAddress({ kind: 'office' })).toBe('/office');
-  expect(formatResumeAddress({ kind: 'rosary' })).toBe('/chapelet');
+  expect(formatResumeAddress({ kind: 'rosary', rosary: 'rosaire' })).toBe('/chapelet');
 });
 
-test('le chapelet de la Miséricorde a son adresse, que l’écran sait relire', () => {
-  const address = formatResumeAddress({ kind: 'mercy' });
-  expect(address).toBe('/chapelet?forme=mercy');
-  const { forme } = Object.fromEntries(new URLSearchParams(address.split('?')[1]));
-  expect(readRosaryRequest(undefined, undefined, forme)).toEqual({
-    series: null,
-    decade: null,
-    isMercy: true,
+test('un autre chapelet a son adresse, que l’écran sait relire', () => {
+  const address = formatResumeAddress({ kind: 'rosary', rosary: 'misericorde' });
+  expect(address).toBe('/chapelet?chapelet=misericorde');
+  const { chapelet } = Object.fromEntries(new URLSearchParams(address.split('?')[1]));
+  expect(readRosaryRequest(undefined, undefined, undefined, chapelet)).toMatchObject({
+    rosaryId: 'misericorde',
   });
 });

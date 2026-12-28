@@ -26,22 +26,22 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Droits
 
 - [ ] `npm run verifier-droits` vert, en local et en CI.
-- [ ] **L'app exportée porte la bibliothèque publique.** Lancer `npm run contenu:app -- --publique` juste avant l'export ou le
-      build. `verifier-droits` contrôle `content/build/bibliotheque.sqlite`, pas la copie de l'app
-      (`apps/mobile/assets/content/bibliotheque.db`) : avec la version privée en place, elle partirait dans l'app.
-- [ ] **Néo-Crampon (CC BY-SA 4.0)**, seule Bible de la version publique :
-  - accord du propriétaire sur cette licence, et compatibilité avec les conditions de l'App Store
-    ([ADR 0011](decisions/0011-choix-de-la-bible-francaise.md), section 8) ;
-  - mention montrée dans « Sources et licences » de l'app et dans `THIRD_PARTY_LICENSES.md` (absente des deux au
-    26 décembre 2026 : elle ne se lit que dans un verset partagé) ;
-  - nom de qui a préparé le fichier, inconnu à ce jour ; quatre versets fautifs de l'édition en ligne à lui soumettre.
-- [ ] **Fillion, Tours, Vulgate** : privées tant que leur fichier n'a ni licence ni accord écrit. Chacune entre dans la version
-      publique dès que sa fiche passe à `libre` ou `licence_ouverte`, preuve à l'appui, pas avant.
-- [ ] **Méditations et prières françaises du chapelet** : privées tant que l'auteur, la traduction de l'Écriture et l'édition du
-      Petit Journal sont inconnus ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11, point 22). Sinon, l'app publiée dit
-      le chapelet en latin, sans méditation.
-- [ ] L'app essayée **avec la bibliothèque publique**, puis avec une bibliothèque vide : l'essai du propriétaire s'est fait avec la
-      privée.
+- [ ] **L'app exportée porte la bonne bibliothèque.** Lancer `npm run contenu:bibliotheque`, lire ce qu'elle dit manquer, puis
+      `npm run contenu:app -- --publique` juste avant l'export ou le build. `verifier-droits` contrôle
+      `content/build/bibliotheque.sqlite`, pas la copie de l'app (`apps/mobile/assets/content/bibliotheque.db`).
+- [ ] **Chaque source au statut `retenu_par_nadleycode`** : prouver ce que dit le champ `toProve` de sa fiche, ou mettre
+      `a_clarifier` pour la retirer. Liste : [sources-et-droits.md](sources-et-droits.md), « La bibliothèque ». D'abord :
+  - le français de la messe, qui vient du missel de l'abbaye du Barroux : accord écrit de l'abbaye et de l'éditeur ;
+  - les passages et méditations des mystères : auteur et traductions inconnus ;
+  - la Vulgate : la phrase de l'auteur du fichier ;
+  - l'annuaire d'Ember et la liste des villes de France : origine inconnue.
+- [ ] **Textes écrits ou traduits par Claude** relus par un prêtre : prières, saints, jours, chapelets, examen, lectio.
+- [ ] **Chaîne d'or** de saint Matthieu, saint Luc et saint Jean : reprise d'une lecture automatique du livre de 1868, à relire.
+- [ ] **Glaire (CC BY-SA 4.0)** : compatibilité de la licence avec les conditions de l'App Store
+      ([ADR 0011](decisions/0011-choix-de-la-bible-francaise.md), section 8).
+- [ ] **Bases sous ODbL** : l'adresse donnée dans « Sources et licences » mène au dépôt public, branche `main`.
+- [ ] **Poids** : la bibliothèque fait 145 Mo. L'App Store prévient au-delà de 200 Mo sur le réseau mobile (**supposé**, à vérifier).
+- [ ] L'app essayée avec toute la bibliothèque, puis avec une bibliothèque vide.
 - [ ] Conditions des numérisations du latin clarifiées (voir [sources-et-droits.md](sources-et-droits.md)).
 - [ ] Statut du latin dans un dépôt public décidé par le propriétaire
       ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md), « Note du 23 décembre 2026 »).
@@ -57,8 +57,16 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Vie privée et dons
 
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
+- [ ] **Avant tout build Android diffusé** : le module qui garde la clé du coffre (ADR 0013, lot C6). Sans lui, l'examen, le cahier et la date
+      de confession restent en clair dans les préférences.
+- [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement.
+- [ ] **Chiffrement** : formalités d'export des stores (ADR 0013, section 11).
 - [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
       sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
+- [ ] **Avant de diffuser un build Android** : transfert direct essayé entre deux téléphones. `allowBackup` à `false` ne l'empêche pas
+      sous Android 12 et suivants. Nos règles sont codées, pas essayées ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9).
+- [ ] Carnet de confession : formalités du chiffrement (Apple, Google, ANSSI) réglées par le propriétaire, et essais de fin
+      de phase passés ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 10 et 11).
 - [ ] Formulaires de confidentialité des stores remplis selon le comportement réel de l'app. **À vérifier** :
       noms et contenu actuels de ces formulaires chez Apple et Google.
 - [ ] Dons : lien HelloAsso ouvert dans le navigateur, sans contrepartie. Aucune promesse de réduction
@@ -69,10 +77,11 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Qualité
 
 - [ ] Ouverture à froid en moins de 2 s sur un Android modeste (mesure rapportée).
-- [ ] Taille de l'app relevée. `apps/mobile/export-budget.json` compte ensemble la base et la bibliothèque : son plafond (21 Mo)
-      est fixé sans Bible. Avec la bibliothèque publique, 24,9 Mo : le relever, avec sa raison.
+- [ ] Taille de l'app relevée. `apps/mobile/export-budget.json` compte ensemble la base et la bibliothèque : 164 Mo avec tous les
+      textes, plafond 181 Mo (27 décembre 2026).
 - [ ] Mode avion, très grand texte, lecteur d'écran, thèmes clair, sombre et « église ».
-- [ ] Manifeste Android final relu : permissions bloquées bien retirées.
+- [ ] Manifeste Android final relu, celui du build : permissions bloquées bien retirées, `allowBackup` à `false`,
+      `dataExtractionRules` et `fullBackupContent` posés. Celui d'`expo prebuild` l'est déjà ; Gradle y ajoute ceux des bibliothèques.
 - [ ] Bêta fermée : TestFlight et test interne Google, sur des appareils réels Android **et** iPhone.
 - [ ] Tag de version et `CHANGELOG.md` à jour.
 

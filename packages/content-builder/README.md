@@ -14,8 +14,8 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
-| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les textes aux droits publiables. Ne télécharge jamais. Sans les fichiers sources, une bibliothèque valide et vide. |
-| `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : tous les textes. **Jamais diffusée ni versionnée.** |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : la bibliothèque de l'app, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque`. La fiche de chaque source décide. Dit ce qui manque. Ne télécharge jamais. |
+| `npm run contenu:bibliotheque -- --prive` | Autre construction, depuis `content/private/bibles` et `chapelets` : `content/private/bibliotheque.sqlite`. **Jamais diffusée ni versionnée.** |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
 | `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue), la bibliothèque publique (droits, schéma) et les licences des dépendances. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |
@@ -219,7 +219,7 @@ Mesuré le 26 décembre 2026 : publique 35 530 versets, 5 955 584 octets ; priv�
     les titres ; une exception qui ne vise rien est aussi un problème) ;
 - `content/build/bibliotheque.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
   (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible ou un
-  document sans fiche publiable, une Bible à un autre statut que sa fiche, ou des versets d'une Bible inconnue. La copie de
+  document sans fiche au statut admis, une Bible ou une source à un autre statut que sa fiche, ou des versets d'une Bible inconnue. La copie de
   l'app (`apps/mobile/assets/content/bibliotheque.db`) n'est **pas** contrôlée ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).

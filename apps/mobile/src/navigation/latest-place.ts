@@ -39,7 +39,7 @@ export function takeLatestPlace(store: PreferencesStore, now: Date): LaunchResum
     },
     hour && { savedAt: hour.savedAt, resume: { kind: 'office' } },
     rosary !== null && rosary.step > 0
-      ? { savedAt: rosary.savedAt, resume: { kind: rosary.form === 'mercy' ? 'mercy' : 'rosary' } }
+      ? { savedAt: rosary.savedAt, resume: { kind: 'rosary', rosary: rosary.rosary } }
       : null,
   ];
   // À la même milliseconde, la première de la liste.

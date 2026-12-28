@@ -1,11 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
+import { FONT, type FontFamily } from '../theme/typography';
 import { AppText } from './app-text';
 import { Touchable } from './touchable';
 
-export type Choice<T> = { readonly value: T; readonly label: string };
+export type Choice<T> = {
+  readonly value: T;
+  readonly label: string;
+  /** Police du mot, s'il doit se montrer dans la sienne, et son corps. */
+  readonly look?: { readonly family: FontFamily; readonly size: number };
+};
 
 export type SegmentsProps<T> = {
   /**
@@ -19,6 +24,9 @@ export type SegmentsProps<T> = {
   /** Vrai : petit texte, pour une feuille étroite. */
   readonly isCompact?: boolean;
 };
+
+/** Corps des mots de la maquette. */
+const SIZE = 13.5;
 
 /** Choix fermé, tous les choix visibles, dans une pastille. Le choix en cours est plein, et dit au lecteur d'écran. */
 export function Segments<T extends string | number>(props: SegmentsProps<T>) {
@@ -42,8 +50,12 @@ export function Segments<T extends string | number>(props: SegmentsProps<T>) {
           >
             <AppText
               type="label"
-              family={isChosen ? FONT.touchStrong : FONT.touch}
-              style={[styles.label, { color: isChosen ? colors.background : colors.inkSoft }]}
+              family={choice.look?.family ?? (isChosen ? FONT.touchStrong : FONT.touch)}
+              style={[
+                styles.label,
+                { fontSize: (choice.look?.size ?? SIZE) * shape.fontScale },
+                { color: isChosen ? colors.background : colors.inkSoft },
+              ]}
             >
               {choice.label}
             </AppText>

@@ -6,6 +6,9 @@ const NO_BREAK_SPACE = String.fromCharCode(0xa0);
 /** « Bible de Tours » : « Tours ». */
 export const nameVersion = ({ name }: Bible): string => name.replace(/^Bible (?:de )?/, '');
 
-/** « Fillion et Vulgate », d'un seul tenant. */
+/** « Bible Fillion », ou « Fillion et Vulgate » ; d'un seul tenant. */
 export const nameVersions = (bible: Bible, second: Bible | null): string =>
-  [bible, ...(second === null ? [] : [second])].map(nameVersion).join(' et ').replace(/ /g, NO_BREAK_SPACE);
+  (second === null ? bible.name : [bible, second].map(nameVersion).join(' et ')).replace(
+    / /g,
+    NO_BREAK_SPACE,
+  );

@@ -63,7 +63,7 @@ export class FakePhone {
   constructor(options: PhoneOptions) {
     this.#options = options;
     this.files = new Map(Object.entries(options.files ?? {}));
-    this.freeBytes = options.freeBytes ?? 100 * MEGABYTE;
+    this.freeBytes = options.freeBytes ?? 200 * MEGABYTE;
     this.delivered = options.embedded;
     this.currentName = makeDatabaseFileName(
       options.identity ?? CONTENT_IDENTITY,

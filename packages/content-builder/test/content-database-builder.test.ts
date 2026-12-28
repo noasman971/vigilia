@@ -57,6 +57,17 @@ beforeEach(() => {
 afterEach(() => removeTemporaryRepository(root));
 
 describe('buildContentDatabase', () => {
+  test.each(['public', 'private'] as const)(
+    'base %s : la fiche d’une autre source, publiable, n’y entre pas',
+    (scope) => {
+      const options = buildOptions({ scope, sources: [LATIN_SOURCE, FRENCH_SOURCE, OTHER_LATIN_SOURCE] });
+      buildContentDatabase(options);
+
+      const ids = readRows(options.databasePath, 'SELECT id FROM sources ORDER BY id').map(({ id }) => id);
+      expect(ids).toEqual(scope === 'public' ? ['do-latin'] : ['do-french', 'do-latin']);
+    },
+  );
+
   test('base publique : lignes, positions, comptes par règle, calendrier, rapport', () => {
     const options = buildOptions();
     const report = buildContentDatabase(options);

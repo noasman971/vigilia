@@ -76,9 +76,13 @@ async function openBible(url = '/bible', notes: Partial<BibleNotes> = {}) {
     .reloadBibleNotes();
   await openApp(url);
 }
+const SHORT_NAMES = ['Fillion', 'Crampon', 'Tours'];
 const expectChapter = (chapter: string, version: string) => {
   expect(button(`${chapter}, choisir un livre et un chapitre`)).toBeOnTheScreen();
-  expect(button(`${version}, changer de version`)).toBeOnTheScreen();
+  // Une seule Bible dit son nom entier ; deux, leurs noms courts.
+  const isAlone = SHORT_NAMES.includes(version);
+  const name = isAlone ? `Bible ${version === 'Tours' ? 'de Tours' : version}` : version;
+  expect(button(`${name}, changer de version`)).toBeOnTheScreen();
 };
 /** Lit un verset à l'écran, dans un alinéa ou sur sa ligne. */
 const queryVerse = (bible: string, book: string, chapter: number, verse: number) =>
@@ -164,7 +168,7 @@ describe('choisir', () => {
 
   it('une autre version : le même endroit, à son numéro', async () => {
     await openBible('/bible?livre=ps&chapitre=109');
-    await press('Fillion, changer de version');
+    await press('Bible Fillion, changer de version');
     await choose('Bible Crampon. Détail de Bible Crampon.');
     expectChapter('Psaume 110', 'Crampon');
     expectVerses('crampon', 'ps', 110, 7);
@@ -192,7 +196,7 @@ describe('choisir', () => {
 describe('deux versions côte à côte', () => {
   it('la seconde se choisit, se retient, et s’ôte', async () => {
     await openBible('/bible?livre=jn&chapitre=2');
-    await press('Fillion, changer de version');
+    await press('Bible Fillion, changer de version');
     await choose('Seconde version : Vulgate');
     expectChapter('Saint Jean 2', 'Fillion et Vulgate');
     expectVerses('fillion', 'jn', 2, 25);
@@ -308,6 +312,8 @@ describe('marquer des versets', () => {
     await userEvent.setup().press(queryVerse('crampon', 'jn', 2, 5)!);
     await userEvent.setup().press(queryVerse('crampon', 'jn', 2, 7)!);
     await press('Partager');
+    // La feuille montre l'image ; le texte seul reste à un appui.
+    await press('Envoyer le texte');
     expect(share.mock.calls).toEqual([
       [
         {

@@ -7,6 +7,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { useMassActions } from './mass-actions';
 
 /** Pastille rouge d'un titre, sur le fil. */
 const DOT_SIZE = 11;
@@ -15,7 +16,9 @@ const DOT_SIZE = 11;
 export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'partTitle'> }) {
   const { colors, shape } = useAppTheme();
   const { paddingLeft, threadX } = useReadingColumn();
+  const { openSource } = useMassActions();
   const { title, titleLanguage, latinTitle, nature, signLegend, spoken } = block;
+  const openPartSource = () => openSource(block.partId);
   const { lineHeight } = resolveTypeSize('part', shape.fontScale, shape.width);
   const dot = {
     left: threadX - paddingLeft - DOT_SIZE / 2,
@@ -24,9 +27,15 @@ export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'par
     borderColor: colors.inkSoft,
   };
   return (
-    <PrayerBlock spoken={spoken} language={titleLanguage} isHeading style={styles.part}>
+    <PrayerBlock
+      {...{ spoken, language: titleLanguage }}
+      isHeading
+      onSource={openPartSource}
+      style={styles.part}
+    >
       <View style={[styles.dot, dot]} />
-      <AppText type="part" language={titleLanguage}>
+      {/* Garder le doigt sur le titre ouvre la source de la partie. */}
+      <AppText type="part" language={titleLanguage} onLongPress={openPartSource}>
         {title}
       </AppText>
       <AppText type="small" family={FONT.text} tone="inkSoft">

@@ -17,8 +17,10 @@ node_modules/
 *.s3db
 *.sl3
 
-# Textes aux droits non clarifiés : jamais dans le dépôt.
+# Textes qui n'ont pas leur place dans le dépôt public : ils entrent dans l'app d'essai seulement (docs/sources-et-droits.md).
 content/private/
+# Dossier de textes de la PR 30 : ses 83 Mo ne doivent jamais revenir ici par un merge.
+content/bibliotheque/
 
 # Base publique produite par « npm run contenu:construire ».
 content/build/

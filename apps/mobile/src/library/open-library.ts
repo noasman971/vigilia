@@ -11,8 +11,11 @@ import type { Bible, BibleVerse, Book, BookSection, Library, RosaryTexts } from 
 import { asChoice, asInteger, asText } from './read-fields.ts';
 import { parseRosaryTexts } from './rosary-texts.ts';
 
-/** Installée à côté de la base de contenu, sous son propre nom. 23 Mo avec toutes les Bibles, et de la marge. */
-export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 35_000_000 };
+/**
+ * Installée à côté de la base de contenu, sous son propre nom. 127 Mo avec les Bibles, les commentaires, la messe
+ * et la carte des églises, et de la marge.
+ */
+export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 160_000_000 };
 
 /**
  * Version lue par ce code. Recopiée, car l'index de content-schema charge zod, inutile et lourd dans l'app ;
@@ -79,6 +82,25 @@ function createChapterReader(rows: SqlRows): Library['readChapter'] {
   };
 }
 
+/** Lecteur de documents ; le nom seul d'un document abîmé va dans la console. */
+function createDocumentReader(rows: SqlRows): Library['readDocument'] {
+  const kept = new Map<string, unknown>();
+  return (name) => {
+    if (kept.has(name)) return kept.get(name);
+    let content: unknown = null;
+    try {
+      const [row] = rows.all(DOCUMENT_SQL, name);
+      if (row !== undefined) content = JSON.parse(asText(row.content, 'documents.content'));
+    } catch {
+      console.warn(`Document illisible : ${name}.`);
+    }
+    kept.set(name, content);
+    const [oldest] = kept.keys();
+    if (kept.size > KEPT_CHAPTERS && oldest !== undefined) kept.delete(oldest);
+    return content;
+  };
+}
+
 /** Textes du chapelet ; `null` s'ils manquent, ou s'ils sont abîmés (la console dit alors quel champ). */
 function readRosary(rows: SqlRows): RosaryTexts | null {
   try {
@@ -114,6 +136,7 @@ export function createOpenLibrary(connection: ContentConnection, name: string): 
       bibles,
       books,
       readChapter: createChapterReader(rows),
+      readDocument: createDocumentReader(rows),
       // Lu à la première demande : l'ouverture se fait pendant le premier rendu.
       get rosary() {
         if (rosary === undefined) rosary = readRosary(rows);

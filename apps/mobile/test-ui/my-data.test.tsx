@@ -17,6 +17,7 @@ import { reloadBibleNotes } from '../src/screens/bible/use-bible-notes';
 import { COLORS } from '../src/theme/tokens';
 import { CONTENT } from '../test/backup/backup-content';
 import { backupPort, openApp, preferences, takeReadyPhone } from './support/phone';
+import { diaryVault } from './support/fake-diary-vault';
 
 const NOVENA: Novena = { id: 'n1', feast: null, firstDay: '2026-12-20', prayers: ['ave'], reminder: null };
 const BACKUP: BackupContent<Novena> = {
@@ -304,6 +305,7 @@ describe('« Restaurer une sauvegarde »', () => {
 describe('« Effacer mes données »', () => {
   const DONE =
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
+    'votre examen, la date de votre dernière confession, votre rappel, votre cahier, votre lectio divina, ' +
     'vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
@@ -364,6 +366,25 @@ describe('« Effacer mes données »', () => {
     });
     await press('Effacer mes données');
     await press('Oui, tout effacer');
+    expect(await screen.findByText(/sont effacés\. Le reste n’a pas pu l’être/)).toBeOnTheScreen();
+  });
+
+  it('le coffre de la confession résiste : rien d’autre ne s’efface', async () => {
+    keep(PLACES);
+    await openApp('/reglages');
+    const before = readAll();
+    diaryVault.erasure = 'unchanged';
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
     expect(await screen.findByText(/^L’effacement n’a pas abouti : rien n’a changé/)).toBeOnTheScreen();
+    expect(readAll()).toEqual(before);
+  });
+
+  it('le fichier du coffre reste : l’app dit qu’elle le reprendra', async () => {
+    await openApp('/reglages');
+    diaryVault.erasure = 'unfinished';
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(/^L’effacement n’est pas fini/)).toBeOnTheScreen();
   });
 });

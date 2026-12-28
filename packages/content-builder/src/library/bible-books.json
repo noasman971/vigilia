@@ -1,0 +1,513 @@
+[
+  {
+    "id": "gn",
+    "name": "Genèse",
+    "latinName": "Genesis",
+    "section": "law",
+    "chapterCount": 50
+  },
+  {
+    "id": "ex",
+    "name": "Exode",
+    "latinName": "Exodus",
+    "section": "law",
+    "chapterCount": 40
+  },
+  {
+    "id": "lv",
+    "name": "Lévitique",
+    "latinName": "Leviticus",
+    "section": "law",
+    "chapterCount": 27
+  },
+  {
+    "id": "nb",
+    "name": "Nombres",
+    "latinName": "Numeri",
+    "section": "law",
+    "chapterCount": 36
+  },
+  {
+    "id": "dt",
+    "name": "Deutéronome",
+    "latinName": "Deuteronomium",
+    "section": "law",
+    "chapterCount": 34
+  },
+  {
+    "id": "jos",
+    "name": "Josué",
+    "latinName": "Josue",
+    "section": "history",
+    "chapterCount": 24
+  },
+  {
+    "id": "jg",
+    "name": "Juges",
+    "latinName": "Judices",
+    "section": "history",
+    "chapterCount": 21
+  },
+  {
+    "id": "rt",
+    "name": "Ruth",
+    "latinName": "Ruth",
+    "section": "history",
+    "chapterCount": 4
+  },
+  {
+    "id": "1s",
+    "name": "1 Samuel (1 Rois)",
+    "latinName": "I Regum",
+    "section": "history",
+    "chapterCount": 31
+  },
+  {
+    "id": "2s",
+    "name": "2 Samuel (2 Rois)",
+    "latinName": "II Regum",
+    "section": "history",
+    "chapterCount": 24
+  },
+  {
+    "id": "1r",
+    "name": "1 Rois (3 Rois)",
+    "latinName": "III Regum",
+    "section": "history",
+    "chapterCount": 22
+  },
+  {
+    "id": "2r",
+    "name": "2 Rois (4 Rois)",
+    "latinName": "IV Regum",
+    "section": "history",
+    "chapterCount": 25
+  },
+  {
+    "id": "1ch",
+    "name": "1 Chroniques",
+    "latinName": "I Paralipomenon",
+    "section": "history",
+    "chapterCount": 29
+  },
+  {
+    "id": "2ch",
+    "name": "2 Chroniques",
+    "latinName": "II Paralipomenon",
+    "section": "history",
+    "chapterCount": 36
+  },
+  {
+    "id": "esd",
+    "name": "Esdras",
+    "latinName": "Esdras",
+    "section": "history",
+    "chapterCount": 10
+  },
+  {
+    "id": "ne",
+    "name": "Néhémie",
+    "latinName": "Nehemias",
+    "section": "history",
+    "chapterCount": 13
+  },
+  {
+    "id": "tb",
+    "name": "Tobie",
+    "latinName": "Tobias",
+    "section": "history",
+    "chapterCount": 14
+  },
+  {
+    "id": "jdt",
+    "name": "Judith",
+    "latinName": "Judith",
+    "section": "history",
+    "chapterCount": 16
+  },
+  {
+    "id": "est",
+    "name": "Esther",
+    "latinName": "Esther",
+    "section": "history",
+    "chapterCount": 16
+  },
+  {
+    "id": "1m",
+    "name": "1 Maccabées",
+    "latinName": "I Machabæorum",
+    "section": "history",
+    "chapterCount": 16
+  },
+  {
+    "id": "2m",
+    "name": "2 Maccabées",
+    "latinName": "II Machabæorum",
+    "section": "history",
+    "chapterCount": 15
+  },
+  {
+    "id": "jb",
+    "name": "Job",
+    "latinName": "Job",
+    "section": "wisdom",
+    "chapterCount": 42
+  },
+  {
+    "id": "ps",
+    "name": "Psaumes",
+    "latinName": "Psalmi",
+    "section": "wisdom",
+    "chapterCount": 150
+  },
+  {
+    "id": "pr",
+    "name": "Proverbes",
+    "latinName": "Proverbia",
+    "section": "wisdom",
+    "chapterCount": 31
+  },
+  {
+    "id": "qo",
+    "name": "Ecclésiaste",
+    "latinName": "Ecclesiastes",
+    "section": "wisdom",
+    "chapterCount": 12
+  },
+  {
+    "id": "ct",
+    "name": "Cantique des cantiques",
+    "latinName": "Canticum Canticorum",
+    "section": "wisdom",
+    "chapterCount": 8
+  },
+  {
+    "id": "sg",
+    "name": "Sagesse",
+    "latinName": "Sapientia",
+    "section": "wisdom",
+    "chapterCount": 19
+  },
+  {
+    "id": "si",
+    "name": "Ecclésiastique",
+    "latinName": "Ecclesiasticus",
+    "section": "wisdom",
+    "chapterCount": 51
+  },
+  {
+    "id": "is",
+    "name": "Isaïe",
+    "latinName": "Isaias",
+    "section": "prophets",
+    "chapterCount": 66
+  },
+  {
+    "id": "jr",
+    "name": "Jérémie",
+    "latinName": "Jeremias",
+    "section": "prophets",
+    "chapterCount": 52
+  },
+  {
+    "id": "lm",
+    "name": "Lamentations",
+    "latinName": "Threni",
+    "section": "prophets",
+    "chapterCount": 5
+  },
+  {
+    "id": "ba",
+    "name": "Baruch",
+    "latinName": "Baruch",
+    "section": "prophets",
+    "chapterCount": 6
+  },
+  {
+    "id": "ez",
+    "name": "Ézéchiel",
+    "latinName": "Ezechiel",
+    "section": "prophets",
+    "chapterCount": 48
+  },
+  {
+    "id": "dn",
+    "name": "Daniel",
+    "latinName": "Daniel",
+    "section": "prophets",
+    "chapterCount": 14
+  },
+  {
+    "id": "os",
+    "name": "Osée",
+    "latinName": "Osee",
+    "section": "prophets",
+    "chapterCount": 14
+  },
+  {
+    "id": "jl",
+    "name": "Joël",
+    "latinName": "Joël",
+    "section": "prophets",
+    "chapterCount": 3
+  },
+  {
+    "id": "am",
+    "name": "Amos",
+    "latinName": "Amos",
+    "section": "prophets",
+    "chapterCount": 9
+  },
+  {
+    "id": "ab",
+    "name": "Abdias",
+    "latinName": "Abdias",
+    "section": "prophets",
+    "chapterCount": 1
+  },
+  {
+    "id": "jon",
+    "name": "Jonas",
+    "latinName": "Jonas",
+    "section": "prophets",
+    "chapterCount": 4
+  },
+  {
+    "id": "mi",
+    "name": "Michée",
+    "latinName": "Michæas",
+    "section": "prophets",
+    "chapterCount": 7
+  },
+  {
+    "id": "na",
+    "name": "Nahum",
+    "latinName": "Nahum",
+    "section": "prophets",
+    "chapterCount": 3
+  },
+  {
+    "id": "ha",
+    "name": "Habacuc",
+    "latinName": "Habacuc",
+    "section": "prophets",
+    "chapterCount": 3
+  },
+  {
+    "id": "so",
+    "name": "Sophonie",
+    "latinName": "Sophonias",
+    "section": "prophets",
+    "chapterCount": 3
+  },
+  {
+    "id": "ag",
+    "name": "Aggée",
+    "latinName": "Aggæus",
+    "section": "prophets",
+    "chapterCount": 2
+  },
+  {
+    "id": "za",
+    "name": "Zacharie",
+    "latinName": "Zacharias",
+    "section": "prophets",
+    "chapterCount": 14
+  },
+  {
+    "id": "ml",
+    "name": "Malachie",
+    "latinName": "Malachias",
+    "section": "prophets",
+    "chapterCount": 4
+  },
+  {
+    "id": "mt",
+    "name": "Saint Matthieu",
+    "latinName": "Secundum Matthæum",
+    "section": "gospels",
+    "chapterCount": 28
+  },
+  {
+    "id": "mc",
+    "name": "Saint Marc",
+    "latinName": "Secundum Marcum",
+    "section": "gospels",
+    "chapterCount": 16
+  },
+  {
+    "id": "lc",
+    "name": "Saint Luc",
+    "latinName": "Secundum Lucam",
+    "section": "gospels",
+    "chapterCount": 24
+  },
+  {
+    "id": "jn",
+    "name": "Saint Jean",
+    "latinName": "Secundum Joannem",
+    "section": "gospels",
+    "chapterCount": 21
+  },
+  {
+    "id": "ac",
+    "name": "Actes des apôtres",
+    "latinName": "Actus Apostolorum",
+    "section": "acts-and-letters",
+    "chapterCount": 28
+  },
+  {
+    "id": "rm",
+    "name": "Romains",
+    "latinName": "Ad Romanos",
+    "section": "acts-and-letters",
+    "chapterCount": 16
+  },
+  {
+    "id": "1co",
+    "name": "1 Corinthiens",
+    "latinName": "I ad Corinthios",
+    "section": "acts-and-letters",
+    "chapterCount": 16
+  },
+  {
+    "id": "2co",
+    "name": "2 Corinthiens",
+    "latinName": "II ad Corinthios",
+    "section": "acts-and-letters",
+    "chapterCount": 13
+  },
+  {
+    "id": "ga",
+    "name": "Galates",
+    "latinName": "Ad Galatas",
+    "section": "acts-and-letters",
+    "chapterCount": 6
+  },
+  {
+    "id": "ep",
+    "name": "Éphésiens",
+    "latinName": "Ad Ephesios",
+    "section": "acts-and-letters",
+    "chapterCount": 6
+  },
+  {
+    "id": "ph",
+    "name": "Philippiens",
+    "latinName": "Ad Philippenses",
+    "section": "acts-and-letters",
+    "chapterCount": 4
+  },
+  {
+    "id": "col",
+    "name": "Colossiens",
+    "latinName": "Ad Colossenses",
+    "section": "acts-and-letters",
+    "chapterCount": 4
+  },
+  {
+    "id": "1th",
+    "name": "1 Thessaloniciens",
+    "latinName": "I ad Thessalonicenses",
+    "section": "acts-and-letters",
+    "chapterCount": 5
+  },
+  {
+    "id": "2th",
+    "name": "2 Thessaloniciens",
+    "latinName": "II ad Thessalonicenses",
+    "section": "acts-and-letters",
+    "chapterCount": 3
+  },
+  {
+    "id": "1tm",
+    "name": "1 Timothée",
+    "latinName": "I ad Timotheum",
+    "section": "acts-and-letters",
+    "chapterCount": 6
+  },
+  {
+    "id": "2tm",
+    "name": "2 Timothée",
+    "latinName": "II ad Timotheum",
+    "section": "acts-and-letters",
+    "chapterCount": 4
+  },
+  {
+    "id": "tt",
+    "name": "Tite",
+    "latinName": "Ad Titum",
+    "section": "acts-and-letters",
+    "chapterCount": 3
+  },
+  {
+    "id": "phm",
+    "name": "Philémon",
+    "latinName": "Ad Philemonem",
+    "section": "acts-and-letters",
+    "chapterCount": 1
+  },
+  {
+    "id": "he",
+    "name": "Hébreux",
+    "latinName": "Ad Hebræos",
+    "section": "acts-and-letters",
+    "chapterCount": 13
+  },
+  {
+    "id": "jc",
+    "name": "Saint Jacques",
+    "latinName": "Jacobi",
+    "section": "acts-and-letters",
+    "chapterCount": 5
+  },
+  {
+    "id": "1p",
+    "name": "1 Pierre",
+    "latinName": "I Petri",
+    "section": "acts-and-letters",
+    "chapterCount": 5
+  },
+  {
+    "id": "2p",
+    "name": "2 Pierre",
+    "latinName": "II Petri",
+    "section": "acts-and-letters",
+    "chapterCount": 3
+  },
+  {
+    "id": "1jn",
+    "name": "1 Jean",
+    "latinName": "I Joannis",
+    "section": "acts-and-letters",
+    "chapterCount": 5
+  },
+  {
+    "id": "2jn",
+    "name": "2 Jean",
+    "latinName": "II Joannis",
+    "section": "acts-and-letters",
+    "chapterCount": 1
+  },
+  {
+    "id": "3jn",
+    "name": "3 Jean",
+    "latinName": "III Joannis",
+    "section": "acts-and-letters",
+    "chapterCount": 1
+  },
+  {
+    "id": "jude",
+    "name": "Saint Jude",
+    "latinName": "Judæ",
+    "section": "acts-and-letters",
+    "chapterCount": 1
+  },
+  {
+    "id": "ap",
+    "name": "Apocalypse",
+    "latinName": "Apocalypsis",
+    "section": "revelation",
+    "chapterCount": 22
+  }
+]

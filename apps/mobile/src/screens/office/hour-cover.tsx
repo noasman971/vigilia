@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Engraving } from '../../gravures/engraving';
 import { useToday } from '../../liturgy/use-today';
 import { useAppTheme } from '../../theme/app-theme';
-import { COLORS, SPACE, STROKE } from '../../theme/tokens';
+import { COLORS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useDayGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
@@ -74,11 +74,9 @@ function CoverWords({ date, ink }: { readonly date: string; readonly ink: string
         onPress={() => router.navigate('/calendrier')}
         style={styles.date}
       >
-        <View style={[styles.underline, { borderColor: ink }]}>
-          <AppText type="ui" family={FONT.text} numerals="oldstyle" style={{ color: ink }}>
-            {`${written.replace(' ', '\n')}${INK_ROOM}`}
-          </AppText>
-        </View>
+        <AppText type="ui" family={FONT.text} numerals="oldstyle" style={{ color: ink }}>
+          {`${written.replace(' ', '\n')}${INK_ROOM}`}
+        </AppText>
       </Touchable>
     </View>
   );
@@ -88,5 +86,4 @@ const styles = StyleSheet.create({
   cover: { paddingTop: SPACE[4], alignItems: 'flex-start' },
   back: { position: 'absolute', top: SPACE[3] },
   date: { alignSelf: 'flex-start' },
-  underline: { borderBottomWidth: STROKE.hair },
 });

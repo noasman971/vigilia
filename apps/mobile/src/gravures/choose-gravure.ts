@@ -1,5 +1,4 @@
-/** Quelle gravure va avec un jour, une heure, un évangile. Pur : tout se lit dans les titres latins de la base. */
-import type { OfficeHour } from '@vigilia/liturgy-engine';
+/** Quelle gravure va avec un jour, un moment, un évangile. Pur : tout se lit dans les titres latins de la base. */
 import type { GravureName } from './gravure-names.ts';
 
 /** Moment de la journée : « l'image suit l'heure ». */
@@ -80,15 +79,3 @@ const GOSPELS: readonly (readonly [book: RegExp, gravure: GravureName])[] = [
 /** Gravure d'un évangéliste, ou `null` si la référence n'en nomme aucun. */
 export const findGospelGravure = (reference: string): GravureName | null =>
   GOSPELS.find(([pattern]) => pattern.test(reference))?.[1] ?? null;
-
-/** Gravure en tête de chaque heure, et ce qu'il faut en garder. */
-export const HOUR_GRAVURES: Readonly<Record<OfficeHour, GravureName>> = {
-  matins: 'choeur',
-  lauds: 'matin',
-  prime: 'matinee',
-  terce: 'm-pentecote',
-  sext: 'midi',
-  none: 'm-crucifiement',
-  vespers: 'soir',
-  compline: 'nuit',
-};

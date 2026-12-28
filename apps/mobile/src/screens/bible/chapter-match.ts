@@ -68,9 +68,15 @@ const UNEVEN_CHAPTERS: ReadonlySet<string> = new Set([
   ],
 ]);
 
-const TOURS_ID: BibleId = 'tours';
-/** Chapitres de même longueur que la Bible de Tours coupe autrement que les autres (comparés de même, 26 décembre 2026). */
-const UNEVEN_TOURS_CHAPTERS: ReadonlySet<string> = new Set(['jos 9', 'ac 8']);
+/**
+ * Chapitres de même longueur qu'une Bible coupe autrement que la Bible Fillion, elle aussi aux numéros de la Vulgate
+ * (mots comparés verset à verset, 26 et 27 décembre 2026).
+ */
+const UNEVEN_BY_BIBLE: Readonly<Record<BibleId, ReadonlySet<string>>> = {
+  tours: new Set(['jos 9', 'ac 8', '2th 2']),
+  'crampon-1894': new Set([...['ex 39', 'nb 15', 'nb 27', 'nb 33', 'ps 12'], ...['1th 4', '2th 2']]),
+  glaire: new Set(['ps 92']),
+};
 
 /** Ce qui se répond : à un chapitre entier, ou verset à verset. */
 export type ChapterMatch = {
@@ -86,8 +92,8 @@ function answersVerseByVerse(from: Reading, to: Reading, book: BookId, chapter: 
   const isSameNumbering = from.bible.psalmNumbering === to.bible.psalmNumbering;
   const vulgateChapter = from.bible.psalmNumbering === 'vulgate' ? chapter : other;
   if (!isSameNumbering && UNEVEN_CHAPTERS.has(`${book} ${vulgateChapter}`)) return false;
-  const isTours = from.bible.id === TOURS_ID || to.bible.id === TOURS_ID;
-  if (isTours && UNEVEN_TOURS_CHAPTERS.has(`${book} ${chapter}`)) return false;
+  const isUneven = ({ bible }: Reading) => UNEVEN_BY_BIBLE[bible.id]?.has(`${book} ${chapter}`) === true;
+  if (isUneven(from) || isUneven(to)) return false;
   const last = lastNumber(from, book, chapter);
   return last > 0 && last === lastNumber(to, book, other);
 }

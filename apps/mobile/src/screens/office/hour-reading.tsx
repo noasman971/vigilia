@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useLightCandle } from '../../personal/use-personal';
-import { useSettings } from '../../preferences/settings-context';
 import { findMarkAt } from '../../reading/reading-marks';
 import { ReadingPage } from '../../reading/reading-page';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
@@ -22,16 +21,14 @@ type HourReadingProps = {
 
 /** Page de lecture d'une heure. Une autre heure, ou un autre jour, demande une autre page (`key`). */
 export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: HourReadingProps) {
-  const { settings, updateSettings } = useSettings();
-  const { language, showEngravings } = settings;
   const { columnWidth, marginIn } = useReadingColumn();
   const controller = useRef<ReadingController>(null);
   const { start, keepPlace } = useHourPlace(heading);
   useLightCandle();
   // Les blocs gardent leur identité : un bloc nouveau se redessine.
   const whole = useMemo(
-    () => buildHourBlocks({ heading, page, language, showEngravings, keepsPreviousVersion }),
-    [heading, page, language, showEngravings, keepsPreviousVersion],
+    () => buildHourBlocks({ heading, page, keepsPreviousVersion }),
+    [heading, page, keepsPreviousVersion],
   );
   const { isWhole, whenWhole } = useStagedPage(start !== null || whole.blocks.length <= SHORT_PAGE_BLOCKS);
   // Le début de la page n'a pas de repères : le fil ne se dessine qu'avec toutes ses mesures.
@@ -44,10 +41,6 @@ export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: H
   const [sheet, setSheet] = useState<OpenSheet>({ name: null, sourcePartId: null });
   const actions = {
     openSource: (sourcePartId: string) => setSheet({ name: 'source', sourcePartId }),
-    showLatinOnly: () => {
-      controller.current?.captureAnchor();
-      updateSettings({ language: 'latin' });
-    },
   };
   return (
     <HourActionsProvider value={actions}>

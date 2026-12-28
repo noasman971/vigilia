@@ -8,6 +8,22 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
+**Version de Nadleycode** (27 décembre 2026 ; branches `feature/maquette-finale`, puis `feature/pret-pour-main`) : décidée par Nadleycode, ADR 0015. Le
+propriétaire n'a pas encore relu. Règles qui changent pour cette version :
+- **La maquette finale est le seul dessin**, avec ou sans les textes de la bibliothèque (remplace la maquette D, ADR 0014). Un texte absent laisse la
+  place au texte public, latin compris ; sinon son élément se masque. Test : `apps/mobile/test-ui/without-texts.test.tsx`.
+- **Textes de la bibliothèque** : un dossier par source, une fiche par source. `content/bibliotheque/` (dépôt public) et
+  `content/private/bibliotheque/` (jamais versionné). `npm run contenu:bibliotheque` assemble les deux et dit ce qui manque. Changer
+  `rightsStatus` d'une fiche suffit à retirer sa source. Statuts admis en plus, pour la bibliothèque seulement : `autorisation_accordee` et
+  `retenu_par_nadleycode` (`docs/sources-et-droits.md`).
+- **Le français de la messe vient du missel du Barroux**, les 17 messes du jour comprises : hors du dépôt.
+- **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
+  `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
+
+**Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
+téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
+C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger), les textes (point 8).
+
 **Phase 6 en cours, dévotions et rappels** (25 décembre 2026), première partie mergée (PR `noasman971/vigilia#23`, merge `626c5b4`). Conception, lots D0 à D12, état de chacun
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
@@ -322,7 +338,7 @@ ligne) ; à confirmer par `gh pr checks 2`.
   dans la base (règles d'exclusion), jamais ce qu'un texte dit.
 - **Rubriques** : ne jamais trancher seul. Citer la règle (*Rubricæ generales* 1960 ou fichier de
   Divinum Officium) et demander.
-- **Droits** : liste blanche `libre`, `licence_ouverte`. Rien sans fiche dans `content/sources/`.
+- **Droits** : liste blanche `libre`, `licence_ouverte` (la bibliothèque en admet deux de plus, voir « Version de Nadleycode »). Rien sans fiche dans `content/sources/`.
   `verifier-droits` doit passer.
 - **Téléchargements** : demander avant tout texte, audio, image, partition ou donnée (source, taille,
   licence). `npm run contenu:sources` ne récupère que le commit épinglé, sans le français ;
@@ -380,6 +396,7 @@ npm run liturgie:mesurer -- --hours --from 2026 --to 2026   # les huit heures de
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
 npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'office (matins … compline), et ce qui lui manque ; mêmes options, --priest
+npm run contenu:bibliotheque             # assemble les textes de la bibliothèque (dépôt, et content/private s'il est là) ; dit ce qui manque
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
@@ -679,6 +696,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Une touche autour d'un défilement (Android)** : jamais de `Pressable` autour d'un `ScrollView`. La vue qui
   tient le geste l'intercepte avant ses enfants (`JSResponderHandler`), et la page ne défile plus une fois sur
   deux. Donner la touche aux blocs, dans le défilement (`apps/mobile/src/reading/use-text-press.ts`).
+- **`flexWrap: 'wrap'` et `aspectRatio`** : une rangée qui passe à la ligne et étire ses enfants (le défaut) leur ôte leur proportion ; ils
+  prennent la hauteur de leur contenu. Écrire `alignItems: 'flex-start'` (`src/screens/books/books-screen.tsx`).
 - **`flexWrap: 'wrap'` et hauteur minimale** : la ligne se range en haut de sa case ; ajouter
   `alignContent: 'center'` (`src/sheets/parts-sheet.tsx`).
 - **Metro sur un poste chargé** : « Failed to start watch mode » (surveillance des fichiers trop lente) ; il gèle
@@ -743,6 +762,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
+- **Coffre de l'examen et du cahier** : ne jamais ôter l'ancienne copie de `diary.v1` avant d'avoir relu le coffre (`dropFormer`). Les tests des
+  écrans en ont un en mémoire (`test-ui/support/fake-diary-vault.ts`) ; le vrai s'essaie dans `diary-store.test.ts` et `device-vault.test.ts`.
 - **Ce qu'efface `clearAll`** : tout le contenu des préférences, quelle que soit la clé. Une donnée nouvelle se nomme dans `describeErasure` et
   `describeErased` (`screens/settings/my-data-words.ts`, montrées par `erase-data.tsx`), et dans `docs/vie-privee.md`.
 - **Sauvegarde** : `readBackup` exige chaque partie et chaque liste, même vide ; une partie nouvelle doit être facultative, ou changer

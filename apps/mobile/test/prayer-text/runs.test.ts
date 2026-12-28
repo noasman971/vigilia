@@ -82,8 +82,14 @@ describe('signes', () => {
     expect(selectHangingSignStyle('℣')).toBe(RUN_STYLES.hangingSign);
     expect(selectHangingSignStyle('S.')).toBe(RUN_STYLES.roleSign);
     expect(selectHangingSignStyle('Ant.')).toBe(RUN_STYLES.antiphonSign);
-    expect(createLeadingSign('℟')).toMatchObject({ text: `℟${NO_BREAK_SPACE}`, face: 'regular' });
-    expect(createLeadingSign('M.')).toMatchObject({ text: `M.${NO_BREAK_SPACE}`, face: 'italic' });
+    expect(createLeadingSign('℟')).toMatchObject({
+      text: `℟${NO_BREAK_SPACE}${NO_BREAK_SPACE}`,
+      face: 'regular',
+    });
+    expect(createLeadingSign('M.')).toMatchObject({
+      text: `M.${NO_BREAK_SPACE}${NO_BREAK_SPACE}`,
+      face: 'italic',
+    });
   });
 });
 

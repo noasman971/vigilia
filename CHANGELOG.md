@@ -78,6 +78,23 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Phase 8 : carnet de confession (proposé)
+
+Décision : ADR 0013. Le propriétaire a choisi le chiffrement du téléphone (point 1) ; les autres points l'attendent. Rien n'est essayé sur un
+vrai téléphone.
+
+- **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
+  l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.
+- **Carnet, logique seule** : une page de notes, ouverte et fermée comme l'ADR le dit, et ses phrases, à valider.
+- **Coffre du carnet** : les notes chiffrées par le téléphone (AES-256-GCM) dans une base à part, et leur clé. Aucune
+  erreur n'efface rien. iPhone : la clé va dans le trousseau. Android : dans Expo Go, pour essayer ; un build n'écrit rien tant que
+  le module qui gardera la clé n'existe pas. Deux paquets de plus : `expo-crypto` et `expo-secure-store` (MIT). Essayé à l'émulateur Android,
+  dans Expo Go : écrire, arrêter l'app, relire. Ni verrou, ni écran.
+- **Coffre du carnet, corrigé après relecture** : une note n'est plus dite gardée si le téléphone a perdu la clé ; un téléphone muet ne
+  bloque plus le coffre, sauf pendant qu'il garde la clé ; un carnet écrit par une version plus récente n'est plus dit abîmé ; la
+  taille du fichier ne trahit plus la plus longue page jamais écrite ; clé et texte en clair mis à zéro dès qu'ils ne servent plus.
+  `docs/vie-privee.md` dit ce que voit quand même qui lit les fichiers du téléphone, et la limite de l'iPhone.
+
 ### Corrigé
 
 Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
@@ -89,6 +106,13 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   toute première seconde, il se perd encore : React Native le jette avant que l'app n'existe.
 - **Messe ou office rouverts au lancement, sur Android** : « Retour » mène à l'accueil. Il n'y avait rien derrière eux. Vérifié par
   les tests seulement, pas encore sur un téléphone.
+- **Sous le doigt** : plus rien ne change de couleur. Une touche pâlit un peu, et seulement si le doigt s'arrête : faire défiler la
+  page ne marque plus les tuiles, la barre du bas, les versets ni les titres de la messe.
+- **Livres** : les reliures de l'étagère gardent leur proportion. Elles étaient écrasées à 48 points de haut, et leur sous-titre
+  tombait dessous. Deux livres par rangée, et non trois, quand un mot d'un titre n'y tient pas (« Commentaire », grandes
+  lettres). À la taille normale, un petit téléphone garde trois livres : ses titres sont à peine plus petits.
+- **Carte des églises** : elle ne relit plus la place du geste à chaque rendu, ce qui pouvait la faire sauter sous le doigt. Le
+  lint refuse maintenant un `useMemo` qui ne rend rien.
 - **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
   avancer. » était coupé. Texte masqué, le compte tient sur une ligne.
 - **Textes courts coupés en deux** (« Répons / bref », « Lectio / brevis », « Veni / Creator ») : ils tiennent sur leur ligne. Un
@@ -111,6 +135,38 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
 - « 1ᵉʳ janvier » avec un vrai exposant, en chiffres alignés : il se lisait « Iᵉʳ ». « Mémoire : » ne se coupe plus au milieu du
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
+
+### Examen, cahier et date de confession, chiffrés (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015). Les écrans ne changent pas.
+
+- Les trois vont dans le coffre chiffré de la phase 8. Ce qui était déjà gardé s'y déplace ; l'ancienne copie ne s'efface qu'une fois
+  relue dans le coffre.
+- « Effacer mes données » détruit aussi la clé et les fichiers du coffre.
+- Un build Android les garde encore en clair : le module qui gardera sa clé reste à faire.
+
+### Textes de la bibliothèque (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015, « Textes »).
+
+- `content/bibliotheque/` : seize sources dans le dépôt, un dossier et une fiche chacune. Bibles Fillion, Tours, Crampon et Glaire, Chaîne
+  d'or, prières, saints, jours, chapelets, examen, lectio, églises.
+- `npm run contenu:bibliotheque` les assemble avec `content/private/bibliotheque`, et dit ce qui manque. Changer le statut d'une fiche
+  suffit à retirer sa source.
+- **Règle changée** : deux statuts de plus entrent dans la bibliothèque, `autorisation_accordee` et `retenu_par_nadleycode`.
+- Chaîne d'or de saint Matthieu, saint Luc et saint Jean : texte de l'abbé Péronne, repris du livre de 1868.
+- « Sources et licences » nomme chaque source, et dit où prendre les bases sous ODbL.
+- L'annuaire des églises, les prières et les chapelets s'affichent même si l'une de leurs sources est retirée.
+
+### Maquette finale, seul dessin de l'app (27 décembre 2026)
+
+Décidé par Nadleycode. ADR 0015.
+
+- Le même dessin avec ou sans les textes de la bibliothèque. Un texte absent laisse la place au texte public, latin compris ; sans lui,
+  son élément se masque.
+- « Chercher » trouve aussi les textes de la messe en latin. Les mystères lumineux ont leur ligne dans « Chapelets ».
+- D'où vient une partie de la messe ou de l'office : garder le doigt sur son titre, ou l'action « Voir la source » du lecteur d'écran.
+- Ôtés avec l'ancien dessin : le cœur d'une heure, « Heure suivante », les gravures dans le texte d'une heure, la feuille du chapelet.
 
 ### Maquette D, quatre Bibles, chapelet entier (26 décembre 2026)
 

@@ -16,7 +16,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import type { ScreenShape } from '../layout/screen-shape';
-import { describeTiming } from '../light/motion';
+import { describeSlide } from '../light/motion';
 import { useSettings } from '../preferences/settings-context';
 import { useBars } from '../reading/bars-context';
 import { useAppTheme } from '../theme/app-theme';
@@ -32,7 +32,6 @@ const MAX_HEIGHT = { half: 0.6, tall: 0.84, tallOnTablet: 0.7, short: 0.92 } as 
 /** Voile de la page, et ombre d'une feuille sans voile : la couleur de la barre, suivie de son opacité. */
 const VEIL_ALPHA = '77';
 const SHADOW_ALPHA = '44';
-const ENTRY_TRAVEL = 24;
 const TABLET_WIDTH = 480;
 /** Toutes : par défaut, une fenêtre `Modal` ne s'ouvre que droite sur iPhone. */
 const SHEET_ORIENTATIONS: NonNullable<ModalProps['supportedOrientations']> = [
@@ -126,9 +125,10 @@ export function BottomSheet(props: BottomSheetProps) {
   );
 }
 
-/** Entrée et sortie. La fenêtre reste montée jusqu'à la fin de la sortie. */
+/** Entrée et sortie : la feuille monte du bas de l'écran. La fenêtre reste montée jusqu'à la fin de la sortie. */
 function useSheetMotion(visible: boolean) {
-  const { duration } = useAppTheme();
+  const { duration, shape } = useAppTheme();
+  const travel = shape.height;
   const [isMounted, setMounted] = useState(visible);
   const progress = useSharedValue(0);
   if (visible && !isMounted) setMounted(true);
@@ -136,15 +136,14 @@ function useSheetMotion(visible: boolean) {
   useEffect(() => {
     const target = visible ? 1 : 0;
     progress.set(
-      withTiming(target, describeTiming(duration.medium), (isFinished) => {
+      withTiming(target, describeSlide(duration.page), (isFinished) => {
         if (isFinished === true && target === 0) scheduleOnRN(setMounted, false);
       }),
     );
-  }, [visible, duration.medium, progress]);
+  }, [visible, duration.page, progress]);
 
   const motion = useAnimatedStyle(() => ({
-    opacity: progress.get(),
-    transform: [{ translateY: (1 - progress.get()) * ENTRY_TRAVEL }],
+    transform: [{ translateY: (1 - progress.get()) * travel }],
   }));
   const opacity = useAnimatedStyle(() => ({ opacity: progress.get() }));
   return { isMounted, motion, opacity };

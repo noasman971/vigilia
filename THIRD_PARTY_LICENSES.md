@@ -92,6 +92,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Textes de la bibliothèque
+
+Chaque source a sa fiche dans `content/sources/` ; liste : `docs/sources-et-droits.md`, « La bibliothèque ». Celles qui demandent une
+mention ou gardent leur licence :
+
+| Dossier (`content/bibliotheque/`) | Origine | Licence |
+|---|---|---|
+| `bible-fillion`, `bible-tours`, `bible-crampon-1894`, `lectio` | Scriptura, https://scriptura.fsspx.org | Œuvres du domaine public ; fichiers repris avec la permission écrite de Scriptura, en le citant avec l'édition |
+| `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
+| `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
+| `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
+| `eglises-ember` | Mass times from Ember, https://ember.dpgu.me | Domaine public, d'après son dépôt |
+
+Le fond de carte n'est pas dans le dépôt : OpenFreeMap © OpenMapTiles, Data from OpenStreetMap (ODbL 1.0).
+
 ## Polices et dessins de l'app mobile
 
 | Fichiers (`apps/mobile/assets/`) | Origine | Licence |
@@ -177,14 +192,19 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/text-markup` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `expo` | `~58.1.5` | 58.1.5 | MIT |
 | `expo-asset` | `~58.0.21` | 58.0.21 | MIT |
+| `expo-clipboard` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
+| `expo-crypto` | `~58.0.9` | 58.0.9 | MIT |
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
 | `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
 | `expo-haptics` | `~58.0.8` | 58.0.8 | MIT |
 | `expo-keep-awake` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-linking` | `~58.0.18` | 58.0.18 | MIT |
+| `expo-location` | `~58.0.24` | 58.0.24 | MIT |
+| `expo-notifications` | `~58.1.12` | 58.1.12 | MIT |
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
+| `expo-secure-store` | `~58.0.4` | 58.0.4 | MIT. Hors des builds Android (ADR 0013, section 6) |
 | `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |

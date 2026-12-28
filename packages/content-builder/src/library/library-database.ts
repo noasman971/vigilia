@@ -21,7 +21,10 @@ export type LibraryContent = {
   readonly documents: Readonly<Record<string, string>>;
 };
 
-function insertBibles(database: DatabaseSync, bibles: readonly LibraryBible[]): void {
+/** Ligne de la table `bibles`, sans sa place. */
+export type BibleRow = Omit<LibraryBible, 'sourceKey'>;
+
+export function insertBibles(database: DatabaseSync, bibles: readonly BibleRow[]): void {
   const insert = database.prepare('INSERT INTO bibles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
   bibles.forEach((bible, index) => {
     const { id, name, detail, language, psalmNumbering, credit, sourceId, rightsStatus } = bible;
@@ -44,26 +47,38 @@ function insertBooks(database: DatabaseSync, { bibles, books }: LibraryContent):
   }
 }
 
-function fillLibrary(database: DatabaseSync, content: LibraryContent): void {
-  // Fichier provisoire : sans journal, un arrêt laisse seulement un fichier à jeter.
-  database.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; BEGIN');
-  database.exec(LIBRARY_DATABASE_SCHEMA);
-  database.prepare('INSERT INTO metadata VALUES (?, ?)').run('kind', content.kind);
-  insertBibles(database, content.bibles);
-  insertBooks(database, content);
+export function insertDocuments(
+  database: DatabaseSync,
+  documents: Iterable<readonly [string, string]>,
+): void {
   const insertDocument = database.prepare('INSERT INTO documents VALUES (?, ?)');
-  for (const [name, json] of Object.entries(content.documents)) insertDocument.run(name, json);
-  database.exec(`PRAGMA user_version = ${LIBRARY_DATABASE_SCHEMA_VERSION}; COMMIT; VACUUM`);
+  for (const [name, json] of documents) insertDocument.run(name, json);
 }
 
-/**
- * Écrit la bibliothèque. Ni date ni chemin dans la base : mêmes sources, mêmes octets.
- * @param path Fichier à écrire ou à remplacer.
- * @param check Contrôle de la base finie ; s'il lève une erreur, l'ancien fichier reste en place.
- */
+/** Écrit la bibliothèque de `content/private/bibles` et `content/private/chapelets` ; voir `writeLibraryFile`. */
 export function writeLibrary(
   path: string,
   content: LibraryContent,
+  check: (database: DatabaseSync) => void,
+): void {
+  const fill = (database: DatabaseSync) => {
+    insertBibles(database, content.bibles);
+    insertBooks(database, content);
+    insertDocuments(database, Object.entries(content.documents));
+  };
+  writeLibraryFile(path, content.kind, fill, check);
+}
+
+/**
+ * Écrit une bibliothèque. Ni date ni chemin dans la base : mêmes sources, mêmes octets.
+ * @param path Fichier à écrire ou à remplacer.
+ * @param fill Met les textes dans les tables vides.
+ * @param check Contrôle de la base finie ; s'il lève une erreur, l'ancien fichier reste en place.
+ */
+export function writeLibraryFile(
+  path: string,
+  kind: LibraryContent['kind'],
+  fill: (database: DatabaseSync) => void,
   check: (database: DatabaseSync) => void,
 ): void {
   const temporaryPath = `${path}.tmp`;
@@ -71,7 +86,12 @@ export function writeLibrary(
   rmSync(temporaryPath, { force: true });
   const database = new DatabaseSync(temporaryPath);
   try {
-    fillLibrary(database, content);
+    // Fichier provisoire : sans journal, un arrêt laisse seulement un fichier à jeter.
+    database.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; BEGIN');
+    database.exec(LIBRARY_DATABASE_SCHEMA);
+    database.prepare('INSERT INTO metadata VALUES (?, ?)').run('kind', kind);
+    fill(database);
+    database.exec(`PRAGMA user_version = ${LIBRARY_DATABASE_SCHEMA_VERSION}; COMMIT; VACUUM`);
     check(database);
   } catch (error) {
     database.close();

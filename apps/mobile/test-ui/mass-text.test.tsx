@@ -3,12 +3,12 @@
 // jusqu'à la page ; ici, une douzaine de messes très différentes vont jusqu'aux textes montrés.
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { userEvent } from '@testing-library/react-native';
 import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
 import { screen } from 'expo-router/testing-library';
 import { createOpenContent } from '../src/content/open-content';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { createAppEngine } from '../src/liturgy/engine';
+import { NO_MASS_WORDS } from '../src/companion/mass-words';
 import { DEFAULT_SETTINGS, type AppSettings } from '../src/preferences/settings';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { NATURE_WORDS } from '../src/prayer-text/display-blocks';
@@ -91,7 +91,7 @@ function describeExpected(block: MassScreenBlock): string | null {
     case 'nature':
       return NATURE_WORDS[block.nature];
     case 'reference':
-      return `${block.nature === null ? '' : NATURE_WORDS[block.nature]} ${block.text}`;
+      return `${block.text} ${block.nature === null ? '' : NATURE_WORDS[block.nature]}`;
     case 'psalmVerse':
       return `${block.number ?? ''} ${readShownText(block)}`;
     case 'heading':
@@ -111,10 +111,15 @@ function describeExpected(block: MassScreenBlock): string | null {
     case 'missing':
     case 'previousVersion':
     case 'massHeading':
-    case 'translationNote':
     case 'liturgicalActionNote':
-    case 'source':
-    case 'fold':
+      return null;
+    case 'french':
+    case 'posture':
+    case 'gesture':
+    case 'explanation':
+    case 'frenchRubric':
+    case 'serverCue':
+    case 'addedPrayer':
       return null;
     default:
       return readShownText(block);
@@ -128,8 +133,6 @@ it.each(CASES)(
     mockWindow = { ...PHONE, fontScale };
     createSettingsSession(preferences).update(settings);
     await openApp(`/messe?date=${date}&messe=${massNumber}`);
-    const fold = screen.queryByRole('button', { name: 'Lire ces prières' });
-    if (fold !== null) await userEvent.setup().press(fold);
 
     const isToday = date === '2026-12-23';
     const chosen = { ...DEFAULT_SETTINGS, ...settings };
@@ -140,8 +143,9 @@ it.each(CASES)(
     );
     if (mass.status !== 'ready') throw new Error(mass.detail);
     const { blocks } = buildMassBlocks({
-      ...{ heading: mass.heading, page: mass.page, language: 'latin', keepsPreviousVersion: false },
-      ...{ isFoldOpen: true, showEngravings: chosen.theme !== 'church' },
+      ...{ heading: mass.heading, page: mass.page, keepsPreviousVersion: false },
+      showEngravings: chosen.theme !== 'church',
+      companion: { anchors: mass.companionAnchors, words: NO_MASS_WORDS, settings: chosen },
     });
 
     const drawn = listDrawnBlocks(blocks);
@@ -175,5 +179,5 @@ const isPrayed = ({ kind }: MassScreenBlock) => PRAYED_KINDS.has(kind);
 /** Mots d'un bloc dessiné, sans « propre » devant une référence : ce mot est de l'app. */
 function listDrawnWords(block: MassScreenBlock, text: string): string[] {
   const isMarked = block.kind === 'reference' && block.nature !== null;
-  return listWords(isMarked ? text.slice(NATURE_WORDS[block.nature].length) : text);
+  return listWords(isMarked ? text.slice(0, -NATURE_WORDS[block.nature].length) : text);
 }

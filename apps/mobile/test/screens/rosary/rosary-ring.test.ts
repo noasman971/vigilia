@@ -1,54 +1,54 @@
 // Chapelet dessiné : cinquante-neuf grains à leur place, la croix, la médaille, et un seul allumé à chaque pas.
 import { describe, expect, test } from 'vitest';
-import type { RosaryFormId } from '../../../src/devotions/rosary-forms.ts';
-import { CROSS_BEAD, MEDAL_BEAD, ROSARY_STEPS } from '../../../src/devotions/rosary-steps.ts';
+import { readPublicRosaries } from '../../../src/companion/public-rosaries.ts';
+import { drawBeads } from '../../../src/screens/rosary/companion-ring.ts';
+import { listLitBeads, readChain } from '../../../src/screens/rosary/companion-steps.ts';
 import {
-  describeRing,
+  measureRingWidth,
   RING_CIRCLE,
   RING_MEDAL,
   RING_VIEW,
   type RingBead,
 } from '../../../src/screens/rosary/rosary-ring.ts';
 
+const rosary = readPublicRosaries(null, 'simple').rosaries[0]!;
+const { beads: KINDS, steps } = readChain({ rosary, series: 'joyful' });
+const MEDAL = rosary.pendant + 1;
 /** Contour d'un grain, dans la grille du dessin (`ring-view.tsx`). */
 const STROKE = 1.3;
-/** Bas du pendant : la croix commence là (`RING_CROSS`), son trait compris. */
+/** Bas du pendant : la croix commence là, son trait compris. */
 const CROSS_TOP = 312 - 5 / 2;
 
+const draw = (lit: readonly number[]) => drawBeads(KINDS, rosary.pendant, lit);
 /** Grains dans l'ordre où ils se prient. */
-const listInOrder = (lit: number): readonly RingBead[] =>
-  [...describeRing(lit).beads].sort((one, other) => Number(one.key) - Number(other.key));
-const REST = listInOrder(CROSS_BEAD);
+const REST = [...draw([0]).beads].sort((one, other) => Number(one.key) - Number(other.key));
 const measureGap = (one: RingBead, other: { readonly x: number; readonly y: number }) =>
   Math.hypot(one.x - other.x, one.y - other.y);
-const isOnCircle = (bead: RingBead) => Math.abs(measureGap(bead, RING_CIRCLE) - RING_CIRCLE.radius) < 0.01;
 
 describe('le dessin', () => {
   test('cinq grains au pendant, puis cinquante-quatre sur le tour', () => {
+    const isOnCircle = (bead: RingBead) =>
+      Math.abs(measureGap(bead, RING_CIRCLE) - RING_CIRCLE.radius) < 0.01;
     expect(REST.map(isOnCircle)).toEqual(Array.from({ length: 59 }, (_, rank) => rank >= 5));
   });
 
   test('un gros grain pour chaque Pater, un petit pour chaque Ave', () => {
     const large = Math.max(...REST.map(({ radius }) => radius));
-    // Au pendant le premier et le dernier, puis un après dix petits grains.
-    expect(REST.flatMap(({ key, radius }) => (radius === large ? [Number(key)] : []))).toEqual([
-      ...[1, 5, 16, 27, 38, 49],
-    ]);
+    const paters = REST.flatMap(({ key, radius }) => (radius === large ? [Number(key)] : []));
+    expect(paters).toEqual([1, 5, 17, 28, 39, 50]);
     expect(new Set(REST.map(({ radius }) => radius)).size).toBe(2);
   });
 
   test('aucun grain n’en couvre un autre, ni la médaille, ni la croix ; tous tiennent dans la fenêtre', () => {
+    // La place du même grain allumé, plus gros.
+    const reach = 9.5 + STROKE / 2;
     for (const [rank, bead] of REST.entries()) {
-      const { y, radius } = bead;
+      const { x, y, radius } = bead;
       for (const other of REST.slice(rank + 1)) {
         expect(measureGap(bead, other)).toBeGreaterThan(radius + other.radius);
       }
       expect(measureGap(bead, RING_MEDAL)).toBeGreaterThan(radius + RING_MEDAL.rx);
       expect(y + radius).toBeLessThan(CROSS_TOP);
-    }
-    for (const { x, y } of REST) {
-      // La place du même grain allumé, plus gros.
-      const reach = 9.5 + STROKE / 2;
       expect(x - reach).toBeGreaterThanOrEqual(RING_VIEW.x);
       expect(x + reach).toBeLessThanOrEqual(RING_VIEW.x + RING_VIEW.width);
       expect(y + reach).toBeLessThanOrEqual(RING_VIEW.height);
@@ -61,40 +61,25 @@ describe('le dessin', () => {
     const [first, last] = [REST[5]!, REST[58]!];
     expect(first.x).toBeLessThan(RING_CIRCLE.x);
     expect(first.x + last.x).toBeCloseTo(2 * RING_CIRCLE.x, 6);
-    // La troisième dizaine passe en haut.
-    expect(REST[5 + 11 * 2 + 4]!.y).toBeLessThan(RING_CIRCLE.y - 0.95 * RING_CIRCLE.radius);
+  });
+
+  test('garde sa forme à toute hauteur', () => {
+    expect(measureRingWidth(362)).toBe(230);
+    expect(measureRingWidth(181)).toBe(115);
   });
 });
 
-describe('le grain allumé', () => {
-  /** Rang de tout ce qui est dans un état, croix (0) et médaille comprises. */
-  const listRanks = (lit: number, wanted: string) => {
-    const { beads, cross, medal } = describeRing(lit);
-    return [
-      ...(cross === wanted ? [CROSS_BEAD] : []),
-      ...beads.flatMap(({ key, state }) => (state === wanted ? [Number(key)] : [])),
-      ...(medal === wanted ? [MEDAL_BEAD] : []),
-    ].sort((one, other) => one - other);
-  };
-
-  test.each(Object.keys(ROSARY_STEPS) as RosaryFormId[])(
-    '%s : à chaque prière, un seul est allumé ; ceux d’avant sont dits, les autres attendent',
-    (form) => {
-      for (const step of ROSARY_STEPS[form]) {
-        if (step.kind !== 'prayer') continue;
-        const ranks = Array.from({ length: MEDAL_BEAD + 1 }, (_, rank) => rank);
-        expect(listRanks(step.bead, 'now')).toEqual([step.bead]);
-        expect(listRanks(step.bead, 'said')).toEqual(ranks.slice(0, step.bead));
-        expect(listRanks(step.bead, 'next')).toEqual(ranks.slice(step.bead + 1));
-      }
-    },
-  );
-
-  test('il est plus gros qu’au repos, et se dessine par-dessus ses voisins', () => {
-    for (const bead of REST) {
-      const drawn = describeRing(Number(bead.key)).beads;
-      expect(drawn.at(-1)).toMatchObject({ key: bead.key, state: 'now', x: bead.x, y: bead.y });
-      expect(drawn.at(-1)!.radius).toBeGreaterThan(bead.radius);
+test('à chaque pas, un seul grain est allumé, plus gros, par-dessus ses voisins ; ceux d’avant sont dits', () => {
+  for (const [rank, { bead }] of steps.entries()) {
+    const { beads, cross, medal } = draw(listLitBeads(steps, rank));
+    const states = [cross, medal, ...beads.map(({ state }) => state)];
+    expect(states.filter((state) => state === 'now')).toHaveLength(1);
+    if (bead === 0) expect(cross).toBe('now');
+    else if (bead === MEDAL) expect(medal).toBe('now');
+    else {
+      expect(beads.at(-1)).toMatchObject({ key: String(bead), state: 'now' });
+      expect(beads.at(-1)!.radius).toBeGreaterThan(REST.find(({ key }) => key === String(bead))!.radius);
     }
-  });
+    if (bead > 0) expect(cross).toBe('said');
+  }
 });

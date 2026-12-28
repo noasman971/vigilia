@@ -1,0 +1,17 @@
+{
+  "id": "peres-duyck",
+  "name": "La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, version revue par Charles Duyck",
+  "authors": [
+    "Saint Thomas d'Aquin (compilation)",
+    "Abbé J.-M. Péronne (traduction)",
+    "Charles Duyck (révision, 2010 à 2012)"
+  ],
+  "edition": "Traduction de l'abbé Péronne (1868), revue par Charles Duyck de 2010 à 2012, d'après docteurangelique.free.fr.",
+  "url": "http://docteurangelique.free.fr/",
+  "license": "Révision récente : aucune licence vue",
+  "rightsStatus": "retenu_par_nadleycode",
+  "proof": "La traduction de 1868 est libre ; la révision est un travail récent, sans licence trouvée.",
+  "digitalFile": "Textes : content/private/bibliotheque/peres-duyck/, hors du dépôt, ignoré par Git.",
+  "toProve": "L'accord de Charles Duyck, ou de ses ayants droit, pour sa révision.",
+  "note": "Retenue par Nadleycode, le 27 décembre 2026. Texte de remplacement : il n'entre dans l'app que si la fiche chaine-d-or-peronne est retirée."
+}

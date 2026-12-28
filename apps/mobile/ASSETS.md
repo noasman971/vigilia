@@ -8,8 +8,9 @@ Chaque fichier a sa ligne dans `content/sources/assets.json` (origine, licence, 
 | Fichier | Rôle | SHA-256 |
 |---|---|---|
 | `assets/fonts/Cormorant_500Medium.ttf` | Lettrines | `a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce` |
-| `assets/fonts/Cormorant_600SemiBold.ttf` | Titres | `dbcded15dd9192ae6af1040f644ea969856540f43d58a15e0e7a6cfcdb16bb99` |
-| `assets/fonts/Cormorant_700Bold.ttf` | Titres, « Texte en gras » du téléphone | `28c03542210bb543d301320b49ce3d75436db9dab08f72c3e0b7c6dbce66045a` |
+| `assets/fonts/Cormorant_500Medium_Italic.ttf` | Texte prié en italique, lettre « Cormorant » | `ac076af0b2e090f6767e021caa43af6a527f547a1f8a3b54c415e7214e480dfe` |
+| `assets/fonts/NotoSans_400Regular.ttf` | Texte prié, lettre « Simple » | `fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614` |
+| `assets/fonts/NotoSans_400Regular_Italic.ttf` | Le même, en italique | `feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b` |
 | `assets/fonts/EBGaramond_400Regular.ttf` | Texte, petites capitales, ℣ et ℟ | `d5baed6e48bf4c99a770e6edc86ddaf67942bb1850491ed54f94d5c2c213531e` |
 | `assets/fonts/EBGaramond_400Regular_Italic.ttf` | Rubriques, références | `228da33df456ec4e0a149f33cfc2264d5bd500bdfcf55ee36710ca8df923cbd6` |
 | `assets/fonts/EBGaramond_500Medium.ttf` | Consécration, « N. » | `fa216955996d7490192e361eced78f5e3b50ae1742c5441bb635672f1600541a` |
@@ -144,3 +145,19 @@ l'app : `content/sources/assets.json`.
 | `trinite` | La Sainte Trinité | Albrecht Dürer (1471-1528) | 1511 |
 | `vierge` | La Vierge à l’Enfant (détail de « La Vierge au singe ») | Albrecht Dürer (1471-1528) | vers 1498 |
 | `vignette` | Saints Étienne, Sixte et Laurent (détail) | Albrecht Dürer (1471-1528) | 1504-1505 |
+
+## Gravures de Doré et bordures de Morris
+
+- 85 gravures `dore-<planche>.webp` : Gustave Doré (1832-1883), « The Doré Bible Gallery », livre numérique 8710 du Projet
+  Gutenberg, domaine public. Elles illustrent la lectio divina. Même pochoir, 600 px de large.
+- `images/verset-jour.png` et `images/verset-nuit.png` : bordures de vigne de William Morris (1834-1896), Kelmscott Press, 1892 et 1897,
+  domaine public. Le quart haut gauche est répété en miroir ; un double filet est ajouté autour. Elles encadrent l'image
+  d'un verset à partager.
+
+La fiche de chacune, avec sa page d'origine : `content/sources/assets.json`.
+
+## Cormorant
+
+`Cormorant_500Medium.ttf` (OFL 1.1, `OFL-cormorant.txt`) sert aux lettrines, au texte de l'image d'un verset, au compte du silence de
+la lectio divina et à la lettre « Cormorant » du réglage, comme dans la maquette. Avec son italique, et Noto Sans 400 pour la
+lettre « Simple », elle vient des mêmes archives npm que les autres (cormorant 0.4.2, noto-sans 0.4.2), sans modification.

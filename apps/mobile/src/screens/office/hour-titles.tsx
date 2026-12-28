@@ -9,18 +9,32 @@ import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { useHourActions } from './hour-actions';
 import { TitleDot } from './title-dot';
 
 /** Titre d'une partie, et dessous son étiquette latine. */
 export function HourPartTitle({ block }: { readonly block: DisplayBlockOf<'partTitle'> }) {
   const { shape } = useAppTheme();
+  const { openSource } = useHourActions();
   const { title, titleLanguage, latinTitle, signLegend, spoken } = block;
+  const openPartSource = () => openSource(block.partId);
   const { lineHeight } = resolveTypeSize('part', shape.fontScale, shape.width);
   return (
-    <PrayerBlock spoken={spoken} language={titleLanguage} isHeading style={styles.part}>
+    <PrayerBlock
+      {...{ spoken, language: titleLanguage }}
+      isHeading
+      onSource={openPartSource}
+      style={styles.part}
+    >
       <View>
         <TitleDot lineHeight={lineHeight} />
-        <AppText type="part" family={selectTitleFamily(title)} language={titleLanguage}>
+        {/* Garder le doigt sur le titre ouvre la source de la partie. */}
+        <AppText
+          type="part"
+          family={selectTitleFamily(title)}
+          language={titleLanguage}
+          onLongPress={openPartSource}
+        >
           {title}
         </AppText>
       </View>

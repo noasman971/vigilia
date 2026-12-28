@@ -40,16 +40,17 @@ it('sous un titre, le nom latin et la nature font une seule phrase, sur toute la
   expect(words.parent).not.toHaveStyle({ alignItems: 'flex-start' });
 });
 
-it('une référence écrite à côté de « propre » prend le reste de la ligne', async () => {
+it('une référence écrite à côté de « propre » peut aller à la ligne, à gauche', async () => {
   await openApp('/messe');
   const references = screen.getAllByText(/^[A-Z][a-z]+ \d+:\d+/, HIDDEN);
   expect(references.length).toBeGreaterThan(0);
-  for (const reference of references) expect(reference).toHaveStyle({ ...ROOMY, textAlign: 'right' });
+  for (const reference of references) expect(reference).not.toHaveStyle({ textAlign: 'right' });
 });
 
 it('devant un long titre, « Mémoire : » garde sa largeur : seul le titre va à la ligne', async () => {
-  // S. Matthieu, un mercredi des Quatre-Temps.
-  await openApp('/messe?date=2022-09-21');
+  // S. Matthieu, un mercredi des Quatre-Temps : la carte de l'accueil dit la mémoire.
+  jest.setSystemTime(new Date(2022, 8, 21, 12));
+  await openApp('/');
   const [label] = screen.getAllByText(/^Mémoire\s:$/);
   expect(label).not.toHaveStyle({ flexShrink: 1 });
   expect(screen.getByText('Feria Quarta Quattuor Temporum Septembris')).toHaveStyle(ROOMY);
@@ -62,10 +63,11 @@ it('le lieu lu prend toute la place que les flèches lui laissent', async () => 
   await openApp('/messe');
   const place = screen.getByRole('button', { name: /^Parties/ });
   expect(place).toHaveStyle(ROOMY);
-  // Dans la case, chaque nom est à sa mesure : une espace insécable, à la fin, lui garde sa dernière lettre.
-  const names = within(place).getAllByText(/./);
-  expect(names).toHaveLength(2);
-  for (const name of names) expect(name.children.join('')).toMatch(/\S\u00a0$/);
+  // Le passage lu et celui qui suit font une seule ligne, coupée au besoin par des points de suspension.
+  const names = within(place)
+    .getAllByText(/./)
+    .map(({ parent }) => parent?.props['numberOfLines']);
+  expect(names).toContain(1);
 });
 
 it('un lien garde son trait : celui de sa case, et non du texte, qu’Android perdait en le repeignant', async () => {

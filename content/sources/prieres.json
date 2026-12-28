@@ -1,0 +1,14 @@
+{
+  "id": "prieres",
+  "name": "Prières en français et en latin",
+  "authors": ["Prières traditionnelles de l'Église", "Claude (mise en forme, traductions)"],
+  "edition": "Trente prières, du matin, du soir et des moments de la journée, décembre 2026.",
+  "url": "https://github.com/noasman971/vigilia",
+  "license": "Prières traditionnelles ; textes écrits par Claude à la demande de Nadleycode",
+  "rightsStatus": "retenu_par_nadleycode",
+  "repositoryRightsStatus": "retenu_par_nadleycode",
+  "proof": "Écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette. Aucune autre source reconnue dans une comparaison du 27 décembre 2026 avec le missel, les Bibles et Divinum Officium.",
+  "digitalFile": "Textes : content/bibliotheque/prieres/, dans le dépôt.",
+  "toProve": "Relecture par un prêtre, et l'origine de chaque traduction française.",
+  "note": "Retenu par Nadleycode, le 27 décembre 2026."
+}

@@ -42,10 +42,12 @@ export const TARGET = { minimum: 44, normal: 48, large: 60 } as const;
 export const STROKE = { hair: 1, contour: 1.5, medium: 2, strong: 3 } as const;
 
 /** Durées en millisecondes ; 0 partout si le mouvement est réduit (`useMotion`). */
-export const DURATION = { short: 120, medium: 240, slow: 700 } as const;
+export const DURATION = { short: 120, medium: 240, page: 420, slow: 700 } as const;
 
 /** Courbe des mouvements, pour `Easing.bezier(...)`. */
 export const CURVE = [0.2, 0.7, 0.2, 1] as const;
+/** Courbe d'une page ou d'une feuille qui glisse. */
+export const SLIDE_CURVE = [0.32, 0.72, 0, 1] as const;
 
 /** Couleurs d'un thème. */
 export type ThemeColors = {
@@ -148,7 +150,7 @@ export const COLORS: Readonly<Record<ThemeName, ThemeColors>> = {
     ink: '#c99a63',
     inkSoft: '#a37c52',
     rubric: '#cf6247',
-    dropCap: '#c99a63',
+    dropCap: '#cf6247',
     hairline: '#33241a',
     contour: '#80603a',
     selected: '#2d1d0d',
@@ -163,4 +165,18 @@ export const COLORS: Readonly<Record<ThemeName, ThemeColors>> = {
     },
     whiteGlow: '#d8b98c',
   },
+};
+
+/** Couleurs du fond de carte. */
+export type MapColors = {
+  readonly water: string;
+  readonly garden: string;
+  readonly road: string;
+  readonly roadEdge: string;
+};
+
+export const MAP_COLORS: Readonly<Record<ThemeName, MapColors>> = {
+  light: { water: '#bfd0d4', garden: '#d9dfbd', road: '#fffdf7', roadEdge: '#cdbf9f' },
+  dark: { water: '#14262d', garden: '#23291a', road: '#4b4031', roadEdge: '#15110b' },
+  church: { water: '#0b1214', garden: '#17150a', road: '#38271a', roadEdge: '#0a0705' },
 };

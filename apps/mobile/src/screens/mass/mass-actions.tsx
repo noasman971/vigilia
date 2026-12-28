@@ -6,10 +6,6 @@ export type MassActions = {
   chooseMass(massNumber: number): void;
   /** Ouvre la feuille « Source » d'une partie. */
   openSource(partId: string): void;
-  /** Déplie ou replie les prières après la messe basse. */
-  toggleFold(): void;
-  /** Cesse de demander le français. */
-  showLatinOnly(): void;
 };
 
 const MassActionsContext = createContext<MassActions | null>(null);

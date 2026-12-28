@@ -1,25 +1,23 @@
 import { usePathname } from 'expo-router';
 import { useTabTrigger } from 'expo-router/ui';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { describeTiming } from '../light/motion';
 import { useSettings } from '../preferences/settings-context';
 import { useBars } from '../reading/bars-context';
 import { useHasReadingRow, type ReadingTab } from '../reading/reading-row-presence';
 import { useAppTheme } from '../theme/app-theme';
 import { STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
-import { AppText } from '../ui/app-text';
-import { Icon } from '../ui/icon';
-import { Touchable } from '../ui/touchable';
 import { SlidingBar } from './sliding-bar';
-import { arrangeTabs, describeTabIcon, HIDDEN_TABS, hasRoomForIcon, type Tab, type TabCell } from './tabs';
+import { TAB_MARK, TAB_MARK_WIDTH, TabFace } from './tab-face';
+import { noteTabPath } from './last-tab';
+import { arrangeTabs, HIDDEN_TABS, type Tab, type TabCell } from './tabs';
 import { useBottomSpace } from './use-bottom-space';
 
 /** Largeur de la barre sur tablette, en dp : les onglets restent sous le pouce. */
 const TABLET_WIDTH = 620;
-/** Le trait de l'onglet actif laisse cette part de chaque côté. */
-const MARK_INSET = '20%';
 
 /** Barre des cinq onglets : icône et nom, sur deux rangées si le texte est grand. */
 export function TabRim() {
@@ -31,18 +29,17 @@ export function TabRim() {
   const frame = useTabFrame(isSharing);
 
   // Les barres cachées pendant une lecture reviennent sur l'écran suivant, même atteint par « Retour ».
-  useEffect(() => show(), [pathname, show]);
+  useEffect(() => {
+    noteTabPath(pathname);
+    show();
+  }, [pathname, show]);
 
   const rowHeight = isSharing ? readingRimHeight - STROKE.hair : tabRowHeight;
   return (
     <SlidingBar bottom={0} travel={readingSpace} style={frame.bar}>
       <View accessibilityRole="tablist" style={[{ paddingBottom: inset }, frame.list]}>
         {arrangeTabs(settings.hand, hasTwoTabRows).map((row) => (
-          <View key={row[0]?.tab.name} style={styles.row}>
-            {row.map((cell) => (
-              <TabButton key={cell.tab.name} cell={cell} row={row} height={rowHeight} />
-            ))}
-          </View>
+          <TabRow key={row[0]?.tab.name} row={row} height={rowHeight} />
         ))}
       </View>
     </SlidingBar>
@@ -81,7 +78,42 @@ function useTabFrame(isSharing: boolean): { readonly bar: ViewStyle; readonly li
   return { bar: { paddingLeft: left, paddingRight: right }, list: shape.isTablet ? list : {} };
 }
 
+/** Une rangée d'onglets. Le trait rouge glisse d'un onglet à l'autre. */
+function TabRow({ row, height }: { readonly row: readonly TabCell[]; readonly height: number }) {
+  const { hasIconsBeside, hasTwoTabRows } = useBottomSpace();
+  const { duration } = useAppTheme();
+  const [active, setActive] = useState<TabFrame | null>(null);
+  const x = useSharedValue<number | null>(null);
+  const middle = active === null ? null : active.x + active.width / 2;
+  useEffect(() => {
+    if (middle === null) return;
+    x.set(x.get() === null ? middle : withTiming(middle, describeTiming(duration.page)));
+  }, [middle, duration.page, x]);
+  const motion = useAnimatedStyle(() => ({
+    transform: [{ translateX: (x.get() ?? 0) - TAB_MARK_WIDTH / 2 }],
+  }));
+  const slides = !hasIconsBeside && !hasTwoTabRows;
+  return (
+    <View style={styles.row}>
+      {row.map((cell) => (
+        <TabButton
+          key={cell.tab.name}
+          cell={cell}
+          row={row}
+          height={height}
+          onActive={slides ? setActive : undefined}
+        />
+      ))}
+      {slides && active !== null && <Animated.View style={[styles.slidingMark, TAB_MARK, motion]} />}
+    </View>
+  );
+}
+
+type TabFrame = { readonly x: number; readonly width: number };
+
 type TabButtonProps = {
+  /** Reçoit la place de l'onglet actif ; sans elle, il porte lui-même son trait. */
+  readonly onActive?: (frame: TabFrame) => void;
   readonly cell: TabCell;
   readonly row: readonly TabCell[];
   readonly height: number;
@@ -91,38 +123,21 @@ type TabButtonProps = {
  * Un onglet. Déjà actif, il ne navigue pas ; le routeur envoie quand même `tabPress` à son écran, qui peut
  * alors ouvrir la liste des parties.
  */
-function TabButton({ cell, row, height }: TabButtonProps) {
-  const { colors, shape } = useAppTheme();
-  const { hasIconsBeside } = useBottomSpace();
-  const { tab, share } = cell;
-  const { isFocused: isOnTab, onPress, onLongPress } = useTabTrigger({ name: tab.name }).triggerProps;
-  const isUnderTab = useIsUnderTab(tab.name);
+function TabButton({ cell, row, height, onActive }: TabButtonProps) {
+  const { name } = cell.tab;
+  const { isFocused: isOnTab, onPress, onLongPress } = useTabTrigger({ name }).triggerProps;
+  const isUnderTab = useIsUnderTab(name);
   const isFocused = isOnTab || isUnderTab;
-  const ink = isFocused ? colors.onRim : colors.onRimSoft;
-  const { size, start, gap } = describeTabIcon(shape);
-  const beside = [styles.besideIcon, { paddingLeft: start, gap }];
+  const [frame, setFrame] = useState<TabFrame | null>(null);
+  useEffect(() => {
+    if (isFocused && frame !== null) onActive?.(frame);
+  }, [isFocused, frame, onActive]);
   return (
-    <Touchable
-      accessibilityRole="tab"
-      accessibilityLabel={tab.label}
-      accessibilityState={{ selected: isFocused }}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      style={[{ flex: share, height }, hasIconsBeside ? beside : styles.underIcon]}
-    >
-      {(!hasIconsBeside || hasRoomForIcon(cell, row, shape)) && (
-        <Icon name={tab.icon} size={size} color={ink} />
-      )}
-      <AppText
-        type="tab"
-        family={isFocused ? FONT.touchStrong : FONT.touch}
-        numberOfLines={1}
-        style={{ color: ink }}
-      >
-        {tab.label}
-      </AppText>
-      {isFocused && <View style={[hasIconsBeside ? styles.markBeside : styles.markAbove, styles.mark]} />}
-    </Touchable>
+    <TabFace
+      {...{ cell, row, height, isFocused, onPress, onLongPress }}
+      hasMark={isFocused && onActive === undefined}
+      onLayout={({ nativeEvent: { layout } }) => setFrame({ x: layout.x, width: layout.width })}
+    />
   );
 }
 
@@ -133,17 +148,12 @@ function useIsUnderTab(name: Tab['name']): boolean {
 }
 
 const styles = StyleSheet.create({
-  // Le trait rouge de la maquette, sur la barre brune des trois thèmes.
-  mark: { backgroundColor: '#c8372f' },
-  row: { flexDirection: 'row' },
-  underIcon: { alignItems: 'center', gap: 2 },
-  besideIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start' },
-  markAbove: {
+  slidingMark: {
     position: 'absolute',
     top: -STROKE.hair,
-    left: MARK_INSET,
-    right: MARK_INSET,
+    left: 0,
+    width: TAB_MARK_WIDTH,
     height: STROKE.strong,
   },
-  markBeside: { position: 'absolute', top: 0, bottom: 0, left: 0, width: STROKE.strong },
+  row: { flexDirection: 'row' },
 });

@@ -75,6 +75,17 @@ export const ICON_SHAPES = {
   menu: [{ d: 'M4 7h16M4 12h16M4 17h10' }],
   check: [{ d: 'M5 12.500l4.5 4.500L19 7.5' }],
   bell: [{ d: 'M6 17c1.5-1.5 1.5-3 1.5-6a4.5 4.5 0 0 1 9 0c0 3 0 4.5 1.5 6zM10.5 20h3M12 4v2.5' }],
+  list: [
+    {
+      d: 'M5 6l1.500 1.500L9 5M12 6.500h8M5 12l1.500 1.500L9 11M12 12.500h8M5 18l1.500 1.500L9 17M12 18.500h8',
+    },
+  ],
+  banner: [{ d: 'M6 4v16M6 5h11l-2 3.500 2 3.500H6' }],
+  target: [
+    { center: [12, 12], radius: 6.5 },
+    { center: [12, 12], radius: 1.6, fill: 'always' },
+    { d: 'M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22' },
+  ],
   minus: [{ d: 'M5 12h14' }],
   plus: [{ d: 'M5 12h14M12 5v14' }],
 } as const satisfies Readonly<Record<string, readonly IconShape[]>>;

@@ -27,12 +27,18 @@ const ARROWS = {
 } as const;
 
 /** Calendrier de l'accueil : la semaine ou le mois, à la couleur de chaque jour, et le jour choisi. */
-export function CalendarCard({ today }: { readonly today: string }) {
+type CalendarCardProps = {
+  readonly today: string;
+  readonly chosenDate: string;
+  readonly onChoose: (date: string) => void;
+};
+
+export function CalendarCard({ today, chosenDate, onChoose: choose }: CalendarCardProps) {
   const { colors } = useAppTheme();
-  const [state, setState] = useState<CardState>({ view: 'week', chosenDate: today });
+  const [shown, setShown] = useState<CardState['view']>('week');
+  const state: CardState = { view: shown, chosenDate };
   const { view } = useCalendarDay(state.chosenDate);
-  const move = (step: 1 | -1) => setState((current) => moveCard(current, step, today));
-  const choose = (chosenDate: string) => setState((current) => ({ ...current, chosenDate }));
+  const move = (step: 1 | -1) => choose(moveCard(state, step, today).chosenDate);
   const arrows = ARROWS[state.view];
   return (
     <View style={[styles.card, { backgroundColor: colors.block }]}>
@@ -56,9 +62,7 @@ export function CalendarCard({ today }: { readonly today: string }) {
         state={state}
         today={today}
         onToday={() => choose(today)}
-        onToggle={() =>
-          setState((current) => ({ ...current, view: current.view === 'week' ? 'month' : 'week' }))
-        }
+        onToggle={() => setShown((current) => (current === 'week' ? 'month' : 'week'))}
       />
     </View>
   );

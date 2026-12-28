@@ -63,6 +63,11 @@ export type Library = {
   readChapter(bible: BibleId, book: BookId, chapter: number): readonly BibleVerse[];
   /** Textes du chapelet, ou `null` s'ils ne sont pas dans cette bibliothèque. */
   readonly rosary: RosaryTexts | null;
+  /**
+   * Document de la bibliothèque, par son nom (`companion/texts.ts` donne ceux que l'app lit), ou `null` s'il n'y est pas.
+   * Sa forme n'est pas contrôlée ici.
+   */
+  readDocument(name: string): unknown;
   /** Requêtes en lecture seule, pour la recherche. */
   readonly rows: SqlRows;
   close(): void;

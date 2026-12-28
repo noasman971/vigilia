@@ -23,3 +23,9 @@ const SEASON_PAGES: Readonly<Record<LiturgicalPeriodId, SeasonPage>> = {
 /** Temps d'un jour, « 2026-12-26 ». */
 export const describeSeason = (date: string): SeasonPage =>
   SEASON_PAGES[computeLiturgicalSeason(parseCivilDate(date)).period];
+
+/** De l'Avent à la fin du temps de l'Épiphanie : la page propose les récits de la Nativité. */
+export const isNearChristmas = (date: string): boolean =>
+  ['advent', 'christmas', 'epiphany', 'after-epiphany'].includes(
+    computeLiturgicalSeason(parseCivilDate(date)).period,
+  );

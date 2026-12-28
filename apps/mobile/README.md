@@ -9,19 +9,19 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Accueil (onglet) | La gravure du moment à la couleur du jour, la fête, la classe ; la prière du moment et la messe à une touche ; le calendrier de la semaine ou du mois ; l'évangile, les prières du matin ou du soir, le lendemain |
 | Bible (onglet) | Les Bibles que l'app contient, une ou deux à la fois : chapitres, recherche, surlignage, notes, signets. Sans elles, le psautier latin de l'office |
 | Découvrir (onglet) | La recherche, le temps liturgique et ses trois fêtes à venir, les prières, les chapelets, les heures, les grandes fêtes de l'année |
-| Messe (onglet) | La messe entière, au fil, en latin, avec ses gravures : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte, changer sa taille, reprendre à la même ligne |
+| Messe (onglet) | La messe entière, au fil, en latin, avec ses gravures : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte (garder le doigt sur son titre), changer sa taille, reprendre à la même ligne |
 | Moi (onglet) | Un prénom et une image, les favoris, les intentions, les versets gardés, « Votre cierge ». Tout reste sur le téléphone |
-| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment ; une touche, au bout, mène à la suivante. La reprise à la même ligne, même passé minuit |
-| Évangile du jour | Le texte latin seul, et la messe à une touche |
+| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment. La reprise à la même ligne, même passé minuit |
+| Évangile du jour | Son texte, en latin et en français si l'app l'a, et la messe à une touche |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre par « Voir le mois », sur l'accueil, et par la date de la messe ou de l'office |
-| Recherche | Un mot, un titre de fête ou une référence, dans les textes de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
+| Chercher | Ce que l'app contient, par son nom ; dessous, un mot, un titre de fête ou une référence dans le latin de la messe, ordinaire compris. Une prière de l'ordinaire ouvre la messe à sa ligne |
 | Prières | Les prières que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière absente de la base n'est pas dans la liste |
-| Chapelet | Une page par mystère, puis grain par grain : toucher la page avance, glisser recule. En latin ; avec les textes français de la bibliothèque, aussi en français, avec les méditations et le chapelet de la Miséricorde. La place reprise pendant trois heures |
+| Chapelets | Grain par grain : toucher la page avance, glisser recule. En latin ; avec la bibliothèque, aussi en français, avec d'autres chapelets. La place reprise pendant trois heures |
 | Angélus et *Regina cæli* | Celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : l'écran le dit |
 | Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
 | Réglages | Lecture, lumière, dessins, main, vibration du chapelet, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer |
 
-Le design : [design-system.md](../../docs/design-system.md) et [ADR 0014](../../docs/decisions/0014-design-de-la-maquette-d.md). Les
+Le design : [design-system.md](../../docs/design-system.md) et [ADR 0015](../../docs/decisions/0015-maquette-finale.md). Les
 chemins : [parcours-utilisateur.md](../../docs/parcours-utilisateur.md).
 
 ## Ce qu'elle ne fait pas encore
@@ -72,15 +72,14 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 - La base publique a changé : relancer `npm run contenu:app`. L'app voit une autre empreinte et installe les
   nouveaux textes.
 
-### Essai privé, avec toutes les Bibles et les méditations
+### La bibliothèque
 
-Pour son propre téléphone seulement, jamais pour une app diffusée. Les textes sont dans `content/private/`, hors de Git.
+`npm run contenu:bibliotheque`, une fois, puis après chaque changement de `content/bibliotheque`, de `content/private/bibliotheque` ou
+d'une fiche. Le lancement la copie dans l'app. Sans elle, l'app garde le même dessin, avec les textes de la base publique.
 
-1. `npm run contenu:bibliotheque -- --prive`, une fois, puis après chaque changement de ces textes.
-2. `npm run start:prive -w @vigilia/mobile`.
-
-Ensuite, `start`, `android`, `ios` et `contenu:app` s'arrêtent avec un message plutôt que d'effacer ces textes de l'app.
-`npm run contenu:app -- --publique` remet la version publique.
+`npm run contenu:bibliotheque -- --prive`, puis `npm run start:prive -w @vigilia/mobile` : l'autre construction, pour un essai sur son
+propre téléphone. Ensuite, `start`, `android`, `ios` et `contenu:app` s'arrêtent plutôt que de l'effacer ;
+`npm run contenu:app -- --publique` remet la bibliothèque assemblée.
 
 ## Commandes
 
@@ -115,6 +114,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `personal/` | Prénom, image, favoris, intentions, jours de prière : gardés avec les réglages, et dans la sauvegarde |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
+| `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`) ; coffre chiffré et sa clé (`vault.ts`, `device-vault.ts`). Le coffre garde l'examen, le cahier et la date de confession (`companion/diary-store.ts`) ; ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
@@ -128,6 +128,13 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
 | `ui/` | Pièces communes : charpente d'un écran (`page.tsx`), texte, boutons, cartes à gravure, lignes, feuille, icône, mots liturgiques |
+
+À côté de `src/`, `plugins/` change le projet natif au moment de le créer. `with-no-data-transfer.ts` exclut les données de l'app des
+sauvegardes et des transferts d'Android ; il reste le premier de la liste d'`app.json`, pour s'appliquer en dernier.
+
+Relire le manifeste sans compiler : copier l'app hors du dépôt, puis, depuis cette copie, `node ../node_modules/expo/bin/cli prebuild
+--platform android --no-install`, avec `EXPO_OFFLINE=1` et `EXPO_NO_TELEMETRY=1`. Sous Windows, `node_modules` se place **à côté** de
+la copie, jamais dedans : Expo y chercherait ses fichiers sans fin, par les liens des paquets `@vigilia/*`.
 
 Trois règles :
 

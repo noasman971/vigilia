@@ -5,7 +5,6 @@ import { PRAYERS } from '../src/devotions/prayer-catalogue';
 import * as textAddress from '../src/devotions/text-address';
 import { PERSONAL_KEY } from '../src/personal/personal';
 import { MISSING_PASSAGE_TEXT } from '../src/prayer-text/display-blocks';
-import { PRAYER_MOMENTS } from '../src/screens/prayers/prayer-moments';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
@@ -41,29 +40,18 @@ it('l’écran n’a pas d’onglet : on l’atteint par sa carte de Découvrir,
 });
 
 it.each([
-  ['Prière du matin', 'matin', 'soir', 'Soir'],
-  ['Prière du soir', 'soir', 'matin', 'Matin'],
-] as const)(
-  '« %s » lit à la suite les prières de son moment ; l’autre est à une touche',
-  async (...words) => {
-    const [title, moment, other, otherWord] = words;
-    const user = userEvent.setup();
-    await openApp('/prieres');
-    await user.press(screen.getByRole('button', { name: new RegExp(`^${title}`) }));
-    expect(screen).toHavePathname(`/priere/${moment}`);
-    for (const id of [moment, other] as const) {
-      const { title: name, prayers } = PRAYER_MOMENTS[id];
-      expect(prayers.length).toBeGreaterThan(0);
-      expect(screen.getByRole('header', { name })).toBeOnTheScreen();
-      for (const prayer of prayers) {
-        expect(screen.getByRole('header', { name: prayer.title })).toBeOnTheScreen();
-      }
-      expect(screen.queryByLabelText(MISSING_PASSAGE_TEXT)).toBeNull();
-      expect(screen.getByRole('button', { name: `Source : ${name}` })).toBeOnTheScreen();
-      if (id === moment) await user.press(screen.getByRole('radio', { name: `Prière : ${otherWord}` }));
-    }
-  },
-);
+  ['Prière du matin', 'matin', 'Soir', 'Prière du soir'],
+  ['Prière du soir', 'soir', 'Matin', 'Prière du matin'],
+] as const)('« %s » ouvre son moment ; l’autre est à une touche', async (title, moment, otherWord, other) => {
+  const user = userEvent.setup();
+  await openApp('/prieres');
+  await user.press(screen.getByRole('button', { name: new RegExp(`^${title}`) }));
+  expect(screen).toHavePathname(`/moment/${moment}`);
+  expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: 'Signe de la croix' })).toBeOnTheScreen();
+  await user.press(screen.getByRole('radio', { name: `Moment : ${otherWord}` }));
+  expect(screen.getByRole('header', { name: other })).toBeOnTheScreen();
+});
 
 it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste', async () => {
   const user = userEvent.setup();

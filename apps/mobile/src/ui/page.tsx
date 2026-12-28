@@ -1,10 +1,11 @@
 /** Charpente d'un écran de la maquette : page qui défile, en-têtes, titres de section. */
 import type { ReactNode, Ref } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Engraving } from '../gravures/engraving';
 import type { GravureName } from '../gravures/gravure-names';
 import type { FramePoint } from '../gravures/place-in-frame';
+import { PageTabs } from '../navigation/page-tabs';
 import { useBottomSpace } from '../navigation/use-bottom-space';
 import { useGoBack } from '../navigation/use-go-back';
 import { useAppTheme } from '../theme/app-theme';
@@ -13,6 +14,7 @@ import { SPACE } from '../theme/tokens';
 import { AppText } from './app-text';
 import { Fade } from './fade';
 import { RoundButton } from './pills';
+import { RisingBlocks } from './rise';
 import { Screen } from './screen';
 
 export { useGoBack };
@@ -24,7 +26,8 @@ const VEIL = { heightRatio: 1.6, fullFrom: 0.6 } as const;
 export const PAGE_MARGIN = SPACE[4];
 
 type ScrollPageProps = {
-  /** `tabs` : la page est sous la barre d'onglets ; `alone` : elle est seule à l'écran. */
+  /** `tabs` : la page est sous la barre d'onglets ; `alone` : elle est posée par-dessus les onglets, et porte la même
+   * barre. */
   readonly bottom: 'tabs' | 'alone';
   /** Vrai : la page commence tout en haut de l'écran, sous l'heure, avec une gravure. */
   readonly isFullBleed?: boolean;
@@ -39,9 +42,10 @@ type ScrollPageProps = {
 /** Page qui défile, au fond du thème, avec ses marges du haut et du bas. */
 export function ScrollPage(props: ScrollPageProps) {
   const { bottom, isFullBleed = false, header, footer, scrollRef, children } = props;
-  const { top, bottom: inset } = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+  const { top } = insets;
   const { tabSpace } = useBottomSpace();
-  const space = SPACE[7] + (bottom === 'tabs' ? tabSpace : footer === undefined ? inset : 0);
+  const space = SPACE[7] + (bottom === 'tabs' ? tabSpace : 0);
   return (
     <Screen>
       <View style={[styles.fill, { paddingTop: isFullBleed ? 0 : top }]}>
@@ -53,9 +57,13 @@ export function ScrollPage(props: ScrollPageProps) {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {children}
+          {bottom === 'tabs' ? <RisingBlocks>{children}</RisingBlocks> : children}
         </ScrollView>
-        {footer}
+        {/* La barre d'onglets tient déjà la marge du bas du téléphone. */}
+        <SafeAreaInsetsContext.Provider value={{ ...insets, bottom: 0 }}>
+          {footer}
+        </SafeAreaInsetsContext.Provider>
+        {bottom === 'alone' && <PageTabs />}
         {isFullBleed && <StatusBarVeil height={top} />}
       </View>
     </Screen>

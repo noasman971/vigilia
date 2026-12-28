@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMassWords } from '../../companion/use-texts';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useSettings } from '../../preferences/settings-context';
 import { ReadingPage } from '../../reading/reading-page';
-import { findMarkAt } from '../../reading/reading-marks';
+import { findMarkAt, findMarkBlocks } from '../../reading/reading-marks';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
 import { useActiveTabPress } from '../../reading/use-active-tab-press';
 import { useReadingColumn } from '../../reading/use-reading-column';
@@ -13,7 +14,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
-import { buildMassBlocks, isInsideFold, type MassBlocks } from './mass-blocks';
+import { buildMassBlocks, type MassBlocks } from './mass-blocks';
 import type { ReadyMass } from './mass-content';
 import { findRequestedBlock, type PlaceRequest } from './requested-place';
 import { useMassPlace } from './use-mass-place';
@@ -28,10 +29,11 @@ type MassReadingProps = {
 
 /** Page de lecture d'une messe. Une autre messe demande une autre page (`key`). */
 export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassReadingProps) {
-  const { heading, page } = mass;
+  const { heading, page, companionAnchors } = mass;
+  const words = useMassWords();
   const { date, massNumber } = heading;
   const { settings } = useSettings();
-  const { language } = settings;
+  const { language, massForm, showGestures, showExplanations, showServerCues, showRubrics } = settings;
   const { name: themeName } = useAppTheme();
   // « Église » n'a aucune image : une gravure y laisserait un blanc.
   const showEngravings = settings.showEngravings && themeName !== 'church';
@@ -39,16 +41,31 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const controller = useRef<ReadingController>(null);
   const { start, keepPlace } = useMassPlace(date, massNumber);
   const [openingBlockId] = useState(() => findRequestedBlock(page, placeRequest));
-  const startBlockId = openingBlockId ?? start?.blockId;
-  // Les deux places comptent : « Revenir à » ramène à celle qu'on allait reprendre.
-  const [isFoldOpen, setFoldOpen] = useState(() =>
-    [startBlockId, start?.blockId].some((blockId) => isInsideFold(page.blocks, blockId)),
-  );
   // Les blocs gardent leur identité : un bloc nouveau se redessine, et il y en a 300.
-  const whole = useMemo(
-    () => buildMassBlocks({ heading, page, language, keepsPreviousVersion, isFoldOpen, showEngravings }),
-    [heading, page, language, keepsPreviousVersion, isFoldOpen, showEngravings],
+  const companion = useMemo(
+    () => ({
+      ...{ anchors: companionAnchors, words },
+      settings: { language, massForm, showGestures, showExplanations, showServerCues, showRubrics },
+    }),
+    [
+      companionAnchors,
+      words,
+      language,
+      massForm,
+      showGestures,
+      showExplanations,
+      showServerCues,
+      showRubrics,
+    ],
   );
+  const whole = useMemo(
+    () => buildMassBlocks({ heading, page, keepsPreviousVersion, showEngravings, companion }),
+    [heading, page, keepsPreviousVersion, showEngravings, companion],
+  );
+  const postures = useMemo(() => findPostures(whole), [whole]);
+  const findShown = (id: string) => whole.standIns.get(id) ?? id;
+  const shownOpeningId = openingBlockId == null ? undefined : findShown(openingBlockId);
+  const startBlockId = shownOpeningId ?? start?.blockId;
   const { isWhole, whenWhole } = useStagedPage(
     startBlockId !== undefined || whole.blocks.length <= SHORT_PAGE_BLOCKS,
   );
@@ -59,10 +76,9 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   useEffect(() => noteFollowedMass({ date, massNumber }), [date, massNumber]);
   useActiveTabPress(() => setSheet({ name: 'parts', sourcePartId: null }));
   useRequestedPlace(page, placeRequest, (blockId) => {
-    if (isInsideFold(page.blocks, blockId)) setFoldOpen(true);
-    controller.current?.goToBlock(blockId);
+    controller.current?.goToBlock(findShown(blockId));
   });
-  const actions = useMassButtons(controller, setSheet, () => setFoldOpen((isOpen) => !isOpen));
+  const actions = useMassButtons(setSheet);
 
   return (
     <MassActionsProvider value={actions}>
@@ -72,7 +88,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
           color={heading.lampColor}
           renderBlock={renderMassBlock}
           initialPosition={start}
-          openingBlockId={openingBlockId}
+          openingBlockId={shownOpeningId}
           onPositionChange={keepPlace}
           controllerRef={controller}
           onMarkChange={setMarkId}
@@ -85,6 +101,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
         parts={page.parts}
         marks={whole.marks}
         markId={markId}
+        postures={postures}
         returnTarget={returnTarget}
         sheet={sheet}
         onOpenSheet={setSheet}
@@ -98,27 +115,33 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   );
 }
 
+/** Une attitude change au plus tard quelques blocs après le titre de sa partie. */
+const POSTURE_REACH = 4;
+
+/** Attitude à chaque repère : la dernière dite avant lui, ou celle que sa partie dit en s'ouvrant. */
+function findPostures({ blocks, marks }: MassBlocks): ReadonlyMap<string, string> {
+  const places = findMarkBlocks(marks, blocks);
+  const postures = new Map<string, string>();
+  marks.forEach(({ id }, index) => {
+    const reach = blocks.slice(0, (places[index] ?? 0) + POSTURE_REACH);
+    const last = reach.findLast((block) => block.kind === 'posture');
+    if (last?.kind === 'posture') postures.set(id, last.text);
+  });
+  return postures;
+}
+
 /** Début de la page, sans repères : le fil ne se dessine qu'avec toutes ses mesures. */
-const takeStart = ({ blocks }: MassBlocks): MassBlocks => ({
+const takeStart = ({ blocks, standIns }: MassBlocks): MassBlocks => ({
+  standIns,
   blocks: blocks.slice(0, FIRST_BLOCKS),
   marks: [],
 });
 
 /** Boutons posés dans le texte. */
-function useMassButtons(
-  controller: { readonly current: ReadingController | null },
-  setSheet: (sheet: OpenSheet) => void,
-  toggleFold: () => void,
-): MassActions {
+function useMassButtons(setSheet: (sheet: OpenSheet) => void): MassActions {
   const router = useRouter();
-  const { updateSettings } = useSettings();
   return {
     chooseMass: (massNumber) => router.setParams({ messe: String(massNumber) }),
     openSource: (sourcePartId) => setSheet({ name: 'source', sourcePartId }),
-    toggleFold,
-    showLatinOnly: () => {
-      controller.current?.captureAnchor();
-      updateSettings({ language: 'latin' });
-    },
   };
 }

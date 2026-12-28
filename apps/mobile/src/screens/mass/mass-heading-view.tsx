@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
 import { findFeastGravure } from '../../gravures/choose-gravure';
@@ -11,9 +10,7 @@ import { FONT, resolveTypeSize } from '../../theme/typography';
 import { useDayGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { ColorDot } from '../../ui/color-dot';
-import { LabelledTitle, MemoryLines } from '../../ui/day-lines';
 import { formatLongDate } from '../../ui/liturgical-words';
-import { PillButton } from '../../ui/pills';
 import { resolveTitleSize } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
 import { MassChoiceList } from './mass-choice-list';
@@ -43,13 +40,13 @@ function useSheetPlace() {
   };
 }
 
-/** Tête de la page : le feuillet de la messe, puis ce qu'elle a de particulier, sa date et les messes du jour. */
+/** Tête de la page : le feuillet de la messe, puis les messes du jour s'il y en a plusieurs. */
 export function MassHeadingView({ heading }: HeadingProps) {
   const { width, style } = useSheetPlace();
   return (
     <View style={style}>
       <Sheet heading={heading} width={width - 2 * (2 * STROKE.hair + FRAME.gap + FRAME.padding)} />
-      <HeadingDetails heading={heading} />
+      <YearNotice isVerified={heading.isVerifiedYear} />
       {heading.choices.length > 0 && <MassChoiceList date={heading.date} choices={heading.choices} />}
     </View>
   );
@@ -115,33 +112,6 @@ function ColorAndChants({ heading }: HeadingProps) {
   );
 }
 
-/** Sous le feuillet, plus discret : mémoires, préface, et le calendrier pour changer de date. */
-function HeadingDetails({ heading }: HeadingProps) {
-  const router = useRouter();
-  const { prefaceTitle } = heading;
-  return (
-    <View style={styles.details}>
-      <MemoryLines
-        type="small"
-        tone="inkSoft"
-        titles={heading.commemorationTitles}
-        untitledCount={heading.untitledCommemorationCount}
-      />
-      {prefaceTitle !== null && (
-        <LabelledTitle type="small" tone="inkSoft" label="Préface :" title={prefaceTitle} />
-      )}
-      <YearNotice isVerified={heading.isVerifiedYear} />
-      <PillButton
-        label="Changer de date"
-        icon="calendar"
-        accessibilityLabel="Changer de date, ouvrir le calendrier"
-        onPress={() => router.navigate('/calendrier')}
-        style={styles.dateButton}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   outerFrame: { padding: FRAME.gap, borderWidth: STROKE.hair, borderRadius: FRAME.radius },
   innerFrame: {
@@ -154,6 +124,4 @@ const styles = StyleSheet.create({
   colorLine: { flexDirection: 'row', gap: SPACE[2], marginTop: SPACE[1] },
   dot: { justifyContent: 'center' },
   words: { flexGrow: 1, flexShrink: 1 },
-  details: { gap: SPACE[1], paddingHorizontal: SPACE[1], paddingTop: SPACE[3] },
-  dateButton: { alignSelf: 'flex-start', marginTop: SPACE[2], paddingHorizontal: SPACE[4] },
 });

@@ -27,6 +27,8 @@ export const SECTION_INKS = {
   red: '#8c1a1a',
   rose: '#8d3d5c',
   black: '#1c1813',
+  /** Lectio divina. */
+  brown: '#4a2c17',
 } as const;
 
 export type SectionInk = keyof typeof SECTION_INKS;

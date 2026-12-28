@@ -51,6 +51,10 @@ export function HourGrid({ shown, width }: HourGridProps) {
   );
 }
 
+/** Corps de la maquette. */
+const NAME_SIZE = 13.5;
+const NOW_SIZE = 10.5;
+
 type HourButtonProps = {
   readonly address: HourAddress;
   readonly width: number;
@@ -63,7 +67,7 @@ const describeHour = (hour: OfficeHour, isNow: boolean): string =>
   isNow ? `${nameHour(hour)}, ${NOW_WORD}` : nameHour(hour);
 
 function HourButton({ address, width, isShown, isNow }: HourButtonProps) {
-  const { colors } = useAppTheme();
+  const { colors, shape } = useAppTheme();
   const { choose } = useHourChoice();
   const { hour } = address;
   const ink = { color: isShown ? colors.background : colors.ink };
@@ -77,12 +81,12 @@ function HourButton({ address, width, isShown, isNow }: HourButtonProps) {
       <AppText
         type={HOUR_NAME_TYPE}
         family={isShown ? FONT.touchStrong : FONT.touch}
-        style={[styles.centered, ink]}
+        style={[styles.centered, { fontSize: NAME_SIZE * shape.fontScale }, ink]}
       >
         {nameHour(hour)}
       </AppText>
       {isNow && (
-        <AppText type={NOW_TYPE} style={[styles.centered, ink]}>
+        <AppText type={NOW_TYPE} style={[styles.centered, { fontSize: NOW_SIZE * shape.fontScale }, ink]}>
           {NOW_WORD}
         </AppText>
       )}

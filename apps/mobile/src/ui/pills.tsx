@@ -1,6 +1,13 @@
 /** Boutons ronds de la maquette : bouton en pastille, bouton d'icône, choix en ligne. */
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { useRef } from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  type LayoutChangeEvent,
+  type ScrollViewInstance,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -108,11 +115,31 @@ type ChipsProps<T> = {
   readonly onChange: (value: T) => void;
 };
 
+/** Pastille de la maquette ; la touche dépasse le dessin et garde 48 dp. */
+const CHIP = { size: 13.5, height: 42, slop: 3 } as const;
+
 /** Choix en pastilles, sur une ligne qui défile. */
 export function Chips<T extends string | number>({ label, choices, value, onChange }: ChipsProps<T>) {
-  const { colors } = useAppTheme();
+  const { colors, shape } = useAppTheme();
+  const line = useRef<ScrollViewInstance>(null);
+  const isPlaced = useRef(false);
+  /** À l'ouverture, le choix en cours est sous les yeux, même loin dans la ligne. */
+  const place = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+    if (isPlaced.current) return;
+    isPlaced.current = true;
+    if (layout.x + layout.width > shape.width) {
+      line.current?.scrollTo({ x: layout.x - SPACE[6], animated: false });
+    }
+  };
   return (
-    <ChipLine>
+    <ScrollView
+      ref={line}
+      horizontal
+      accessibilityRole="radiogroup"
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.chips}
+      style={styles.chipScroll}
+    >
       {choices.map((choice) => {
         const isChosen = choice.value === value;
         const paint = isChosen
@@ -124,29 +151,21 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
             accessibilityRole="radio"
             accessibilityLabel={`${label} : ${choice.label}`}
             accessibilityState={{ checked: isChosen }}
+            hitSlop={CHIP.slop}
+            onLayout={isChosen ? place : undefined}
             onPress={() => onChange(choice.value)}
             style={[styles.chip, paint]}
           >
-            <AppText type="label" family={FONT.touch} style={isChosen && { color: colors.background }}>
+            <AppText
+              type="label"
+              family={FONT.touch}
+              style={[{ fontSize: CHIP.size * shape.fontScale }, isChosen && { color: colors.background }]}
+            >
               {choice.label}
             </AppText>
           </Touchable>
         );
       })}
-    </ChipLine>
-  );
-}
-
-function ChipLine({ children }: { readonly children: ReactNode }) {
-  return (
-    <ScrollView
-      horizontal
-      accessibilityRole="radiogroup"
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.chips}
-      style={styles.chipScroll}
-    >
-      {children}
     </ScrollView>
   );
 }
@@ -167,5 +186,10 @@ const styles = StyleSheet.create({
   round: { width: 48, height: 48, alignItems: 'center', borderRadius: RADIUS.round },
   chipScroll: { flexGrow: 0 },
   chips: { gap: SPACE[2], paddingHorizontal: SPACE[4], paddingTop: SPACE[1], paddingBottom: SPACE[3] },
-  chip: { paddingHorizontal: SPACE[4], borderWidth: STROKE.hair, borderRadius: RADIUS.round },
+  chip: {
+    minHeight: CHIP.height,
+    paddingHorizontal: SPACE[4],
+    borderWidth: STROKE.hair,
+    borderRadius: RADIUS.round,
+  },
 });

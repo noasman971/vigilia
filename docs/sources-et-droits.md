@@ -7,28 +7,32 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
 - **Aucun texte, audio, image, police ou partition sans droits clairs.**
 - Chaque source a une fiche dans `content/sources/<id>.json` : auteurs, édition, lien, licence,
   statut, preuve, fichier numérique, note, relecture (format plus bas).
-- **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` entrent dans la base publique.
-  Tout autre statut, même ajouté plus tard, reste dehors.
-- Deux bases : publique (publiable) et privée (travail local, jamais diffusée ni versionnée). De même pour la
-  bibliothèque, qui porte les Bibles et les textes du chapelet ([architecture.md](architecture.md), « La bibliothèque »).
+- **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` entrent dans la base de contenu, qui porte la messe et
+  l'office en latin. Tout autre statut, même ajouté plus tard, reste dehors.
+- **La bibliothèque admet deux statuts de plus**, `autorisation_accordee` et `retenu_par_nadleycode`. Règle changée par
+  Nadleycode, le 27 décembre 2026 ([ADR 0015](decisions/0015-maquette-finale.md), « Textes »).
+- Deux bases : publique (publiable) et privée (travail local, jamais diffusée ni versionnée). La
+  bibliothèque, qui porte les Bibles et les textes français, est une base à part ([architecture.md](architecture.md), « La bibliothèque »).
 - Une numérisation peut avoir ses propres conditions, même si l'œuvre est libre.
 - Un accord pour l'app ne vaut pas accord pour le dépôt public : les deux se notent à part.
 - En France, la durée des droits est de 70 ans après la mort de l'auteur (CPI, L123-1), ou 70 ans après
   la publication pour une œuvre collective (L123-3).
 
-| Statut | Base publique | Sens |
-|---|---|---|
-| `libre` | oui | Domaine public, preuve à l'appui |
-| `licence_ouverte` | oui | Licence ouverte (MIT, CC0, CC BY…), preuve à l'appui |
-| `a_clarifier` | non | Droits incertains |
-| `autorisation_requise` | non | Accord écrit nécessaire |
+| Statut | Base de contenu, actifs | Bibliothèque | Sens |
+|---|---|---|---|
+| `libre` | oui | oui | Domaine public, preuve à l'appui |
+| `licence_ouverte` | oui | oui | Licence ouverte (MIT, CC0, CC BY…), preuve à l'appui |
+| `autorisation_accordee` | non | oui | Le titulaire a dit oui : la fiche dit qui, quand, et ce que cela couvre |
+| `retenu_par_nadleycode` | non | oui | Gardé par Nadleycode : la fiche dit ce qui reste à prouver |
+| `a_clarifier` | non | non | Droits incertains |
+| `autorisation_requise` | non | non | Accord écrit nécessaire |
 
-Ces quatre valeurs restent en français : la spécification les impose.
+Ces valeurs restent en français : la spécification impose les quatre premières connues, les deux autres les suivent.
 
 ## Format des fiches
 
 Une fiche par source : `content/sources/<id>.json`, validée par zod (`textSourceSchema` de
-`@vigilia/content-schema`). Tous les champs sont obligatoires et non vides, sauf deux. Un champ inconnu
+`@vigilia/content-schema`). Tous les champs sont obligatoires et non vides, sauf ceux qui sont dits facultatifs. Un champ inconnu
 est refusé, les anciens noms français (`nom`, `statut`…) aussi.
 
 | Champ | Contenu |
@@ -39,8 +43,10 @@ est refusé, les anciens noms français (`nom`, `statut`…) aussi.
 | `edition` | Édition ou version précise (date, commit, volume) |
 | `url` | Lien http ou https |
 | `license` | Licence ou situation juridique, en clair |
-| `rightsStatus` | Statut pour l'**application** : seuls `libre` et `licence_ouverte` entrent dans la base publique |
-| `repositoryRightsStatus` | Facultatif. Statut pour le **dépôt public**, noté à part. Absent : rien de cette source n'est versionné. Contrôlé à partir de la phase 7 (`content/original/`) |
+| `rightsStatus` | Statut pour l'**application**. Le changer suffit à retirer la source de la bibliothèque |
+| `repositoryRightsStatus` | Facultatif. Statut pour le **dépôt public**, noté à part. Absent : rien de cette source n'est versionné. Contrôlé pour `content/bibliotheque/<id>/` |
+| `authorization` | Obligatoire au statut `autorisation_accordee` : `{ "grantedBy": "…", "grantedOn": "AAAA-MM-JJ", "covers": "…" }` |
+| `toProve` | Obligatoire au statut `retenu_par_nadleycode` : ce qui reste à prouver ou à demander |
 | `proof` | Où et comment le statut a été établi |
 | `digitalFile` | Le fichier numérique utilisé (numérisation, OCR, saisie) : qui l'a produit, à quelles conditions, où elles sont écrites |
 | `note` | Réserves, contrôles restants |
@@ -64,7 +70,9 @@ Il échoue (code 1) si :
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base SQLite, reconnue à son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et
     leurs fichiers annexes) ou à son en-tête (`SQLite format 3`), quelle que soit son extension ;
-  - se trouve sous `content/` sans être une fiche `content/sources/*.json` (ou un `README.md`) ;
+  - se trouve sous `content/` sans être une fiche `content/sources/*.json`, un `README.md` ou un texte de la bibliothèque ;
+  - se trouve sous `content/bibliotheque/<id>/` sans être un `.json`, sans fiche valide de ce nom, ou avec une fiche dont
+    `repositoryRightsStatus` ne permet pas le dépôt public ;
   - est un média (police, image, audio, vidéo, partition, document : liste `DECLARED_MEDIA_EXTENSIONS`,
     qui compte aussi les formats texte `.abc`, `.mscx`, `.mus`, `.eps`, `.ps`, `.ai`, sans octet nul)
     ou un fichier binaire (octet nul dans ses 8 000 premiers octets), sans déclaration dans `assets.json` ;
@@ -97,8 +105,8 @@ Il échoue (code 1) si :
   - est illisible, ou n'est pas au schéma courant, version 1 ;
   - a une table en plus, en moins ou différente, des pages libres, ou des octets de trop, comme la base publique ;
   - n'a pas le genre `public` dans `metadata` ;
-  - contient une Bible ou un document sans fiche valide, ou dont la fiche n'est pas publiable ;
-  - porte pour une Bible un autre statut que sa fiche ;
+  - contient une Bible ou un document sans source, ou d'une source sans fiche valide ou au statut non admis ;
+  - porte pour une Bible ou une source un autre statut que sa fiche ;
   - contient des versets d'une Bible absente de sa table `bibles` ;
 - une dépendance npm de `package-lock.json` n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option.
@@ -108,8 +116,8 @@ Il tourne en local et dans les deux jobs de la CI.
 
 Ce qu'il **ne voit pas** :
 
-- la bibliothèque **déjà copiée dans l'app** (`apps/mobile/assets/content/bibliotheque.db`). La version privée y est permise,
-  pour l'essai du propriétaire : un export fait à ce moment l'embarquerait ([publication.md](publication.md), « Droits ») ;
+- la bibliothèque **déjà copiée dans l'app** (`apps/mobile/assets/content/bibliotheque.db`). Celle de `content/private`
+  (`-- --prive`) y est permise, pour un essai : un export fait à ce moment l'embarquerait ([publication.md](publication.md), « Droits ») ;
 - la mention d'une licence : il lit le statut de la fiche, pas si l'app montre le nom que la licence demande ;
 - le texte de la bibliothèque : ni langue ni empreinte. Sa construction l'a comparé à la source, verset par verset ;
 - dans `metadata`, les valeurs de `built_at`, `vigilia_commit` et `divinum_officium_repository` (le nom
@@ -231,30 +239,42 @@ Seule la base privée `content/private/prive.sqlite` contient ce français, pour
 Il n'est récupéré que sur demande (`npm run contenu:sources -- --prive`), jamais en CI : il n'entre donc
 pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en phase 0.
 
-### `bible-…` : les quatre Bibles de la bibliothèque
+### La bibliothèque : vingt-deux sources
 
-Fichiers remis par le propriétaire, dans `content/private/bibles`, ignoré par Git. Fiches du 26 décembre 2026. Aucune Bible
-n'a été téléchargée. Raisons et choix : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
+État au 27 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. « Dépôt » : ses textes sont dans
+`content/bibliotheque/`, sinon dans `content/private/bibliotheque/`, que Git ignore.
 
-| Fiche | Œuvre | Statut | Ce qui manque |
-|---|---|---|---|
-| `bible-crampon` | Néo-Crampon Libre, révision de 2022, © Fraternité de Tibériade | **`licence_ouverte`** (CC BY-SA 4.0) : **la seule dans la version publique** | L'accord du propriétaire sur cette licence, sa compatibilité avec l'App Store, et le nom de qui a préparé le fichier |
-| `bible-fillion` | Fillion (m. 1927), Letouzey et Ané, 1922-1925 | **`a_clarifier`** | Œuvre libre. Aucune licence vue pour le fichier de Scriptura : accord, ou texte refait depuis l'imprimé |
-| `bible-tours` | Bourassé (m. 1872) et Janvier (m. 1888), Mame, 1866 | **`a_clarifier`** | Œuvre libre. Accord écrit de La Porte Latine et de Scriptura, ou texte refait depuis les images |
-| `bible-vulgate` | Vulgate clémentine, saisie du Clementine Vulgate Project | **`a_clarifier`** | Œuvre libre. Le fichier est dit du domaine public, mais par un autre projet : retrouver la phrase de son auteur |
+| Fiche | Œuvre | Statut dans l'app | Dépôt | Ce qui reste à prouver |
+|---|---|---|---|---|
+| `bible-fillion` | La Sainte Bible, traduction et commentaires de l'abbé Fillion, d'après Scriptura | `licence_ouverte` | oui |  |
+| `bible-tours` | La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura | `licence_ouverte` | oui |  |
+| `bible-crampon-1894` | La Sainte Bible, traduction du chanoine Crampon, d'après Scriptura | `licence_ouverte` | oui |  |
+| `bible-glaire` | La sainte Bible selon la Vulgate, traduction de l'abbé Glaire, notes de l'abbé Vigouroux, d'après Wikisource et Scriptura | `licence_ouverte` | oui |  |
+| `chaine-d-or-marc` | La Chaîne d'or sur saint Marc, traduction de l'abbé Péronne | `libre` | oui |  |
+| `chaine-d-or-peronne` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, traduction de l'abbé Péronne | `libre` | oui |  |
+| `prieres` | Prières en français et en latin | `retenu_par_nadleycode` | oui | Relecture par un prêtre, et l'origine de chaque traduction française. |
+| `saints` | Vies de saints et étagère des livres | `retenu_par_nadleycode` | oui | Relecture par un prêtre. |
+| `jours` | Nom français des jours, versets et évangiles | `retenu_par_nadleycode` | oui | Relecture par un prêtre, et que les noms de jours repris de l'usage ne doivent rien au site Missel.fr. |
+| `chapelets` | Chapelets, pas à pas | `retenu_par_nadleycode` | oui | Relecture par un prêtre, et l'origine de chaque traduction française, dont celle des prières du chapelet de la Miséricorde. |
+| `examen` | Examen de conscience | `retenu_par_nadleycode` | oui | Relecture par un prêtre. |
+| `lectio` | Plan de lectio divina, d'après Scriptura | `licence_ouverte` | oui |  |
+| `eglises-montreal` | Quatre églises de Montréal | `retenu_par_nadleycode` | oui | Relever les heures de la cathédrale et de la basilique sur les sites des deux paroisses, à la place de masstimes.org. |
+| `eglises-confessio` | Horaires de Confessio | `licence_ouverte` | oui |  |
+| `eglises-localmass` | Horaires de LocalMass | `licence_ouverte` | oui |  |
+| `eglises-ember` | Horaires d'Ember | `retenu_par_nadleycode` | oui | D'où vient l'annuaire, et que la mise au domaine public du dépôt le couvre. |
+| `bible-vulgate` | Vulgate clémentine | `retenu_par_nadleycode` | non | Un témoignage de seconde main ne suffit pas pour « libre » : retrouver la page du projet, ou écrire à son auteur, puis noter la phrase exacte dans cette fiche. |
+| `messe-barroux` | Missel en français, gestes et notes, d'après le missel de l'abbaye du Barroux | `retenu_par_nadleycode` | non | L'accord écrit de l'abbaye Sainte-Madeleine du Barroux et de l'éditeur du missel, ou une traduction neuve faite depuis le latin et relue par un prêtre. |
+| `chapelet-documents` | Chapelets et méditations, documents du propriétaire | `retenu_par_nadleycode` | non | L'auteur des méditations et leur source, la traduction des passages, l'édition française du Petit Journal et ses ayants droit ; ou le remplacement de ces textes. |
+| `peres-duyck` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, version revue par Charles Duyck | `retenu_par_nadleycode` | non | L'accord de Charles Duyck, ou de ses ayants droit, pour sa révision. |
+| `villes-de-france` | Villes de France, pour chercher une église | `retenu_par_nadleycode` | non | D'où vient cette liste. À défaut, la refaire depuis la Base officielle des codes postaux. |
+| `fond-de-carte` | Fond de la carte des églises | `licence_ouverte` | non |  |
 
-### `chapelet-documents` : méditations et prières du chapelet
-
-| Champ | Valeur |
-|---|---|
-| Statut | **`a_clarifier`** : jamais dans la bibliothèque publique, ni dans le dépôt |
-| Fichier numérique | Cinq documents remis par le propriétaire, dans `content/private/chapelets`, ignoré par Git |
-| Auteur, édition | Inconnus : les documents ne nomment personne |
-| Doutes | Passages de l'Écriture et prières pris sans doute dans des traductions protégées (**supposé**). Petit Journal cité sans édition ni traducteur |
-| À faire | Trouver l'auteur et les sources, demander les accords, ou remplacer ces textes |
-
-Sans ce document, l'app publique dit le chapelet en latin, d'après la base de contenu, sans méditation
-([devotions.md](devotions.md), section 2).
+- **Bibles de Scriptura** : ses mentions légales permettent de reprendre les textes en citant Scriptura et l'édition.
+- **Français de la messe** : comparé au missel tiré du site Missel.fr, il en vient presque entièrement, y compris les propres
+  des 17 messes du 23 décembre 2026 au 6 janvier 2027. Il reste donc hors du dépôt.
+- **La Chaîne d'or** : saint Matthieu, saint Luc et saint Jean sont repris du livre de 1868. La version revue par Charles Duyck
+  ne sert que si cette reprise est retirée.
+- `bible-crampon` (Néo-Crampon Libre, 2022, CC BY-SA 4.0) ne sert qu'à l'autre construction, `-- --prive`.
 
 ### `assets.json` : polices et images de l'app
 
@@ -274,9 +294,8 @@ Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 
 Bibles : étudiées le 25 décembre 2026, ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
 
-Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. De ce tableau, deux textes sont dans la
-bibliothèque **privée** : Fillion et Tours. Aucun n'est dans la version publique : la seule Bible qui y est, la néo-Crampon
-Libre de 2022, est une autre révision (« Fiches actuelles », plus haut). **Chaque source se décide avec le propriétaire
+Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. Depuis, des
+textes de ce tableau sont dans la bibliothèque : Fillion et Tours (« Fiches actuelles », plus haut). **Chaque source se décide avec le propriétaire
 avant tout téléchargement.**
 
 | Texte | Sert à | Situation | Verdict |
@@ -315,8 +334,9 @@ avant de passer une fiche en `libre`.
    dossier hors des dossiers de langue, déclaré dans un seul corpus).
 3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
-   Pour une Bible ou un texte de dévotion : déclarer la source dans `packages/content-builder/src/library/library-catalogue.ts`,
-   et ses fichiers dans `content/private/`, jamais versionnés. Puis `npm run contenu:bibliotheque`.
+   Pour une Bible ou un texte de la bibliothèque : une ligne dans `packages/content-builder/src/library/library-sources.ts`, et ses
+   fichiers dans `content/bibliotheque/<id>/` si la fiche permet le dépôt public, sinon dans `content/private/bibliotheque/<id>/`.
+   Forme : `content/bibliotheque/README.md`. Puis `npm run contenu:bibliotheque`.
 4. Lancer `npm run verifier-droits`.
 5. Mettre à jour ce document et `THIRD_PARTY_LICENSES.md`.
 
@@ -324,10 +344,10 @@ Voir aussi [contribuer.md](contribuer.md), « Proposer ou relire un texte ».
 
 ## Mentions
 
-**Bible, version publique** : « Néo-Crampon Libre, © 2022 Fraternité de Tibériade, CC BY-SA 4.0 ». La licence demande de garder
-cette mention, de dire les changements, et de partager sous la même licence. La mention est dans la colonne `credit` de la
-bibliothèque ; l'app la joint à un verset partagé. **À faire avant toute publication** : la montrer aussi dans « Sources et
-licences » de l'app et dans `THIRD_PARTY_LICENSES.md`. Elle n'y est pas au 26 décembre 2026.
+**Bibliothèque** : l'app montre dans « Sources et licences » chaque source qu'elle contient, avec ses auteurs, son édition, sa
+licence et son lien, d'après le document `sources` de la base. Rien n'est à recopier à la main. Pour une base sous ODbL, elle
+donne aussi l'adresse où prendre la base dérivée : `content/bibliotheque/eglises-*` dans ce dépôt, ou une demande par « issue »
+pour le fond de carte. Une Bible sous CC BY-SA porte sa mention avec chaque verset partagé (colonne `credit`).
 
 Textes latins, calendriers et une partie du code du moteur (liste : `THIRD_PARTY_LICENSES.md`) : Divinum Officium,
 licence MIT.

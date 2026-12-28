@@ -1,4 +1,5 @@
 // Le téléphone d'un test : fichiers et pannes simulés, mais la vraie base publique dès qu'elle s'ouvre.
+import { chooseDay } from '../../src/liturgy/chosen-day';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -8,6 +9,7 @@ import { createOpenContent } from '../../src/content/open-content';
 import { FakePhone, makeDatabaseFile, type PhoneOptions } from '../../test/content/fake-phone';
 import { createNodeConnection } from '../../test/node-connection';
 import { createMemoryStore } from '../../test/preferences/memory-store';
+import { diaryVault } from './fake-diary-vault';
 import { FakeBackupPort } from './fake-backup-port';
 
 const DATABASE_PATH = join(__dirname, '../../../../content/build/public.sqlite');
@@ -71,6 +73,10 @@ function forgetSessions(): void {
       '../../src/screens/bible/use-bible-notes',
     )
     .reloadBibleNotes();
+  diaryVault.reset();
+  jest
+    .requireActual<typeof import('../../src/companion/use-diary')>('../../src/companion/use-diary')
+    .reloadDiary();
 }
 
 /** Prend un téléphone neuf : il est midi, aucun réglage n'est gardé, et la base n'est pas installée. */
@@ -91,6 +97,8 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
 /** Prend un téléphone où la base est déjà installée : l'app s'ouvre tout de suite. */
 export function takeReadyPhone(): FakePhone {
   const { currentName } = new FakePhone({ embedded: DELIVERED });
+  // Le jour choisi à l'accueil vit en mémoire : chaque test repart d'aujourd'hui.
+  chooseDay('', '');
   return takePhone({ files: { [currentName]: DELIVERED } });
 }
 

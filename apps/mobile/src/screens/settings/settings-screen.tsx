@@ -1,36 +1,48 @@
 import { useRouter } from 'expo-router';
 import { Fragment, useState } from 'react';
-import { useContentState } from '../../content/content-context';
+import { StyleSheet, View } from 'react-native';
+import { SPACE } from '../../theme/tokens';
+import { PrayerWords } from '../../companion/prayer-words';
+import { hasFrenchMass, hasMassNotes } from '../../companion/mass-words';
+import { hasTwoTongues } from '../../companion/texts';
+import { useDevotions, useMassWords } from '../../companion/use-texts';
+import { useLibrary } from '../../library/library-context';
 import { usePersonal } from '../../personal/use-personal';
-import { readContentFacts } from '../../sheets/text-provenance';
+import { useSettings } from '../../preferences/settings-context';
+import { useAppTheme } from '../../theme/app-theme';
+import { SwitchRow } from '../../ui/switch-row';
 import { KeyboardRoom } from '../../ui/keyboard-room';
 import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
+import { useReminderWords } from '../confession/use-reminder-words';
 import { AboutGroup } from './about-group';
 import { CanonNamesRow } from './canon-names-row';
 import { MyDataGroup } from './my-data-group';
-import { ReadingSample } from './reading-sample';
 import { SettingGroupView } from './setting-group-view';
-import { SETTING_GROUPS } from './setting-groups';
+import { FIRST_GROUPS, OTHER_GROUPS, type SettingTexts } from './setting-groups';
 
 /** Écran Réglages : ce qui se lit d'abord, puis la messe, le chapelet, le confort, et ce que l'app garde. */
 export function SettingsScreen() {
   // Effacer ou restaurer remonte la ligne des noms : ses champs repartent des réglages, pas de ce qui était tapé.
   const [replacedCount, setReplacedCount] = useState(0);
-  const { state } = useContentState();
-  const hasFrench = state.status === 'ready' && readContentFacts(state.content.rows).hasFrench;
+  const texts = useSettingTexts();
   return (
     <KeyboardRoom>
       <ScrollPage bottom="alone" header={<PageHeader title="Réglages" />}>
-        {SETTING_GROUPS.map((group) => (
+        {FIRST_GROUPS.map((group) => (
           <Fragment key={group.id}>
-            <SettingGroupView group={group} hasFrench={hasFrench}>
+            <SettingGroupView group={group} texts={texts}>
               {group.id === 'mass' ? <CanonNamesRow key={replacedCount} /> : undefined}
             </SettingGroupView>
-            {group.id === 'reading' && <ReadingSample />}
+            {group.id === 'reading' && <LetterSample />}
           </Fragment>
         ))}
         <ProfileGroup />
+        {OTHER_GROUPS.map((group) => (
+          <SettingGroupView key={group.id} group={group} texts={texts}>
+            {group.id === 'comfort' ? <PhoneLightRow /> : undefined}
+          </SettingGroupView>
+        ))}
         <MyDataGroup onReplaced={() => setReplacedCount((count) => count + 1)} />
         <AboutGroup />
       </ScrollPage>
@@ -38,10 +50,45 @@ export function SettingsScreen() {
   );
 }
 
+/** Réglages qui agissent avec les textes de cette app. */
+function useSettingTexts(): SettingTexts {
+  const words = useMassWords();
+  const { prayers } = useDevotions();
+  const library = useLibrary();
+  return {
+    hasFrench: hasFrenchMass(words) || prayers.some(hasTwoTongues),
+    hasMassNotes: hasMassNotes(words),
+    hasRosaryForms: library?.rosary != null && library.readDocument('rosaries') === null,
+  };
+}
+
+/** Le thème que le téléphone demande : une fois une lumière choisie en haut, c'est le chemin du retour. */
+function PhoneLightRow() {
+  const { name } = useAppTheme();
+  const { settings, updateSettings } = useSettings();
+  return (
+    <SwitchRow
+      label="Clair ou sombre, comme le téléphone"
+      value={settings.theme === 'system'}
+      onChange={(isSystem) => updateSettings({ theme: isSystem ? 'system' : name })}
+    />
+  );
+}
+
+/** Quelques mots de la messe, dans la lettre, la taille et l'interligne choisis. */
+function LetterSample() {
+  return (
+    <View style={styles.sample}>
+      <PrayerWords text="Dóminus vobíscum." language="la" />
+    </View>
+  );
+}
+
 /** « Moi » : le chemin vers le prénom et l'image. */
 function ProfileGroup() {
   const router = useRouter();
   const { firstName } = usePersonal();
+  const reminderWords = useReminderWords('Arrêté');
   return (
     <>
       <SectionTitle>Moi</SectionTitle>
@@ -51,7 +98,11 @@ function ProfileGroup() {
           text={firstName === '' ? 'Prénom et image' : firstName}
           onPress={() => router.navigate('/profil')}
         />
+        <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
+        <Row title="Mes versets" onPress={() => router.navigate('/bible/versets')} />
       </RowGroup>
     </>
   );
 }
+
+const styles = StyleSheet.create({ sample: { paddingHorizontal: SPACE[5] + 2, paddingTop: SPACE[4] } });

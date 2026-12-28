@@ -4,8 +4,6 @@ import { createContext, useContext } from 'react';
 export type HourActions = {
   /** Ouvre la feuille « Source » d'une partie. */
   openSource(partId: string): void;
-  /** Cesse de demander le français. */
-  showLatinOnly(): void;
 };
 
 const HourActionsContext = createContext<HourActions | null>(null);

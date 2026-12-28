@@ -1,0 +1,14 @@
+{
+  "id": "saints",
+  "name": "Vies de saints et étagère des livres",
+  "authors": ["Claude"],
+  "edition": "Courtes vies de saints et présentation des livres, décembre 2026.",
+  "url": "https://github.com/noasman971/vigilia",
+  "license": "Textes écrits par Claude à la demande de Nadleycode",
+  "rightsStatus": "retenu_par_nadleycode",
+  "repositoryRightsStatus": "retenu_par_nadleycode",
+  "proof": "Écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette.",
+  "digitalFile": "Textes : content/bibliotheque/saints/, dans le dépôt.",
+  "toProve": "Relecture par un prêtre.",
+  "note": "Retenu par Nadleycode, le 27 décembre 2026."
+}

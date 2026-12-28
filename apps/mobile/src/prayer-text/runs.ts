@@ -24,7 +24,7 @@ export const RUN_STYLES = {
   /** Ligne centrée au-dessus d'un texte : mémoire, titre de la préface. */
   caption: { face: 'italic', tone: 'inkSoft' },
   rubric: { face: 'italic', tone: 'rubric', sizeRatio: 0.88 },
-  reference: { face: 'italic', tone: 'inkSoft', sizeRatio: 0.82 },
+  reference: { face: 'italic', tone: 'rubric', sizeRatio: 0.82 },
   consecration: { face: 'medium', tone: 'ink', sizeRatio: 1.16, letterSpacingEm: 0.045 },
   /** La même en très grand texte : le mot le plus long y tient sur une ligne. */
   consecrationHuge: { face: 'medium', tone: 'ink', sizeRatio: 0.9, letterSpacingEm: 0.01 },
@@ -145,10 +145,13 @@ export function selectHangingSignStyle(sign: string): RunStyle {
   return sign === 'Ant.' ? RUN_STYLES.antiphonSign : RUN_STYLES.roleSign;
 }
 
+/** Deux espaces : le blanc de la maquette, sans coupure. */
+const SIGN_SPACE = NO_BREAK_SPACE + NO_BREAK_SPACE;
+
 /** Signe en tête du texte, quand la marge ne peut pas le porter. Au corps du texte : la ligne ne bouge pas. */
 export const createLeadingSign = (sign: string): PrayerRun => ({
   ...(isDialogueSign(sign) ? SIGN : RUN_STYLES.roleSign),
-  text: `${sign}${NO_BREAK_SPACE}`,
+  text: `${sign}${SIGN_SPACE}`,
 });
 
 /**

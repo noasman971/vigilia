@@ -1,12 +1,10 @@
-// La page à plat : ce qui précède le texte, les sources, les prières repliées, et des repères qui ont tous un bloc.
+// La page à plat : ce qui précède le texte, le texte entier, et des repères qui ont tous un bloc.
 import { describe, expect, test } from 'vitest';
 import { findMarkAt, findMarkBlocks } from '../../../src/reading/reading-marks.ts';
-import {
-  buildMassBlocks,
-  isInsideFold,
-  type MassBlocksOptions,
-} from '../../../src/screens/mass/mass-blocks.ts';
-import { buildMassPage } from '../../../src/screens/mass/mass-page.ts';
+import { buildMassBlocks, type MassBlocksOptions } from '../../../src/screens/mass/mass-blocks.ts';
+import { buildMassPage, type MassPage } from '../../../src/screens/mass/mass-page.ts';
+import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
+import { NO_MASS_WORDS } from '../../../src/companion/mass-words.ts';
 import { massHeading } from './mass-day-fixtures.ts';
 import { LOREM, mass, NO_TEXTS, omittedPart, paragraph, part, piece, SETTINGS } from './mass-fixtures.ts';
 
@@ -20,25 +18,27 @@ const page = buildMassPage(
   SETTINGS,
 );
 
+/** La messe d'une app sans texte français. */
+const accompanyInLatin = (anchors: MassPage['blocks']) => ({
+  anchors,
+  words: NO_MASS_WORDS,
+  settings: DEFAULT_SETTINGS,
+});
+
 const build = (options: Partial<MassBlocksOptions> = {}) =>
   buildMassBlocks({
-    ...{ heading: massHeading(), page, language: 'latin', keepsPreviousVersion: false, isFoldOpen: false },
+    ...{ heading: massHeading(), page, keepsPreviousVersion: false },
+    companion: accompanyInLatin((options.page ?? page).blocks),
     ...options,
   });
 const listKinds = (options: Partial<MassBlocksOptions> = {}) =>
   build(options).blocks.map(({ kind, partId }) => `${partId} ${kind}`);
 
 describe('buildMassBlocks', () => {
-  test('la tête, puis chaque partie et sa source ; une partie omise n’en a pas', () => {
+  test('la tête, puis chaque partie, rien de replié ; une partie omise n’a que sa ligne', () => {
     expect(listKinds()).toEqual([
-      'head massHeading',
-      'introit partTitle',
-      'introit text',
-      'introit source',
-      'gloria omission',
-      'leonine-prayers partTitle',
-      'leonine-prayers fold',
-      'leonine-prayers source',
+      ...['head massHeading', 'introit partTitle', 'introit text', 'gloria omission'],
+      ...['leonine-prayers partTitle', 'leonine-prayers text', 'leonine-prayers text'],
     ]);
   });
 
@@ -46,24 +46,17 @@ describe('buildMassBlocks', () => {
     const collect = part('collect', [paragraph(piece('!!Gloria\nv. Glória in excélsis Deo.'))]);
     const parts = [part('kyrie', [paragraph(piece(LOREM))]), omittedPart('gloria'), collect];
     const moved = buildMassPage(mass(parts), NO_TEXTS, SETTINGS);
-    expect(listKinds({ page: moved }).slice(1, 6)).toEqual([
-      ...['kyrie partTitle', 'kyrie text', 'kyrie source', 'gloria omission', 'collect partTitle'],
+    expect(listKinds({ page: moved }).slice(1, 5)).toEqual([
+      ...['kyrie partTitle', 'kyrie text', 'gloria omission', 'collect partTitle'],
     ]);
   });
 
-  test('les prières dépliées viennent entre le bouton et la source', () => {
-    const inFold = listKinds({ isFoldOpen: true }).filter((kind) => kind.startsWith('leonine'));
-    expect(inFold.slice(0, 2)).toEqual(['leonine-prayers partTitle', 'leonine-prayers fold']);
-    expect(inFold).toHaveLength(5);
-    expect(inFold.at(-1)).toBe('leonine-prayers source');
-  });
-
-  test('la traduction absente se dit une fois, et seulement si on la demande', () => {
-    expect(listKinds({ language: 'both' }).filter((kind) => kind.endsWith('translationNote'))).toHaveLength(
-      1,
-    );
-    expect(listKinds({ language: 'french' })[1]).toBe('head translationNote');
-    expect(listKinds()).not.toContain('head translationNote');
+  test('sans les notes, messe chantée réglée ou non, aucune prière ne part', () => {
+    const companion = {
+      ...accompanyInLatin(page.blocks),
+      settings: { ...DEFAULT_SETTINGS, massForm: 'sung' },
+    };
+    expect(listKinds({ companion } as Partial<MassBlocksOptions>)).toEqual(listKinds());
   });
 
   test('l’encart d’installation passe avant la tête ; l’action liturgique a sa phrase', () => {
@@ -75,38 +68,22 @@ describe('buildMassBlocks', () => {
     ]);
   });
 
-  test('les blocs du texte gardent leur identité, et chaque identifiant est unique', () => {
-    const { blocks } = build({ isFoldOpen: true });
-    expect(blocks).toEqual(expect.arrayContaining([...page.blocks]));
-    expect(page.blocks.every((block) => blocks.includes(block))).toBe(true);
+  test('tout le texte est là, dans son ordre, et chaque identifiant est unique', () => {
+    const { blocks } = build();
+    expect(blocks.slice(1).map(({ id }) => id)).toEqual(page.blocks.map(({ id }) => id));
     expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
   });
 
-  test('un repère replié est ôté, et revient avec son texte', () => {
-    const hidden = page.blocks.findLast(({ partId }) => partId === 'leonine-prayers')!;
-    const mark = { id: hidden.id, title: 'Oratio', titleLanguage: 'la', parentId: hidden.partId } as const;
-    const marked = { ...page, marks: [...page.marks, mark] };
-    const closed = build({ page: marked });
-    expect(closed.marks).toEqual(page.marks);
-    expect(findMarkBlocks(closed.marks, closed.blocks)).not.toContain(-1);
-    expect(build({ page: marked, isFoldOpen: true }).marks).toEqual(marked.marks);
+  test('chaque repère a son bloc', () => {
+    const { marks, blocks } = build();
+    expect(marks).toEqual(page.marks);
+    expect(findMarkBlocks(marks, blocks)).not.toContain(-1);
   });
 });
 
-describe('place à reprendre', () => {
-  const last = page.blocks.at(-1)!;
-
-  test('dans les prières repliées, elle les ouvre', () => {
-    expect(isInsideFold(page.blocks, last.id)).toBe(true);
-    expect(isInsideFold(page.blocks, 'leonine-prayers-title')).toBe(false);
-    expect(isInsideFold(page.blocks, undefined)).toBe(false);
-  });
-
-  test('donne le repère d’où elle dépend, ou le premier', () => {
-    const whole = build({ isFoldOpen: true });
-    expect(findMarkAt(whole, last.id)).toBe('leonine-prayers');
-    expect(findMarkAt(whole, 'introit-source')).toBe('introit');
-    expect(findMarkAt(whole, undefined)).toBe('introit');
-    expect(findMarkAt({ blocks: [], marks: [] }, undefined)).toBeNull();
-  });
+test('une place à reprendre donne le repère d’où elle dépend, ou le premier', () => {
+  const whole = build();
+  expect(findMarkAt(whole, page.blocks.at(-1)!.id)).toBe('leonine-prayers');
+  expect(findMarkAt(whole, undefined)).toBe('introit');
+  expect(findMarkAt({ blocks: [], marks: [] }, undefined)).toBeNull();
 });

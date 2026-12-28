@@ -19,7 +19,7 @@ async function openSearch() {
 /** Écrit dans le champ, laisse la recherche se préparer, et rend le premier résultat qui porte ce nom. */
 async function findResult(typed: string, name: RegExp) {
   const user = userEvent.setup();
-  await user.type(screen.getByLabelText('Chercher dans les textes de la messe'), typed);
+  await user.type(screen.getByLabelText('Chercher dans l’app'), typed);
   return screen.findByRole('button', { name }, { timeout: 30_000 });
 }
 
@@ -88,14 +88,12 @@ it('une prière que ce jour n’a pas ouvre la messe qui la dit', async () => {
   expect(findPartsButton()).toHaveAccessibleName(/Credo/);
 });
 
-it('sur la messe déjà ouverte, les prières repliées s’ouvrent', async () => {
+it('les prières après la messe basse se trouvent, et la page y va', async () => {
   await openApp('/messe');
-  const fold = () => screen.getByRole('button', { name: 'Lire ces prières' });
-  expect(fold()).toBeCollapsed();
   await openSearch();
   await openResult('salve regina', /^Prières après la messe basse/);
   expect(screen).toHaveSearchParams({ date: '2026-12-23', messe: '1' });
-  expect(fold()).toBeExpanded();
+  expect(screen).toHavePathname('/messe');
 });
 
 describe('par un lien', () => {

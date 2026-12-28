@@ -71,7 +71,7 @@ depuis 1.
 | Prête | La prière |
 | En attente de l'office | Rien : elle n'est pas dans la liste avant le lot D11 |
 | À relire | Rien : texte abîmé ou de provenance douteuse (section 10) |
-| À fournir | Rien, sauf pour l'Angélus et le chapelet de la Miséricorde ouvert par un lien : l'app dit que le texte manque |
+| À fournir | Rien, sauf pour l'Angélus : l'app dit que le texte manque. Un chapelet qu'elle n'a pas ouvre celui du jour |
 
 ## 2. Chapelet
 
@@ -91,8 +91,8 @@ Refait le 26 décembre 2026. Décision : [ADR 0012](decisions/0012-devotions-et-
   propriétaire.
 - La construction retrouve chaque mot des quatre formes simplifiées, dans l'ordre, ou s'arrête. Les différences des formes
   complètes et de la Miséricorde sont affichées, sans arrêter (`packages/content-builder/src/library/rosary-check.ts`).
-- **Sans ces textes**, donc dans toute version publique d'aujourd'hui : forme `latin`, sans méditation, et pas de
-  Miséricorde. L'app ne propose alors ni la forme ni la langue.
+- **Sans ces textes** : forme `latin`, sans méditation, et pas de Miséricorde. Le dessin est le même
+  (`apps/mobile/src/companion/public-rosaries.ts`). L'app ne propose alors ni la forme ni la langue.
 
 Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória Patri* `CP [Gloria]`, Symbole des Apôtres
 `CP [Credo]`, signe de croix `missa` `Ordo/Ordo` `[__preamble]`, l. 5 (la section dépend du jour, pas cette ligne).
@@ -106,7 +106,7 @@ Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória
 | Miséricorde (`mercy`), 60 pas | Signe de croix, prières d'ouverture, *Pater*, *Ave*, *Credo* | « Père Éternel » au gros grain, « Par sa douloureuse Passion » aux dix petits ; pas de mystère | Rien |
 | Latine (`latin`), 72 pas | Comme la simplifiée | Page du mystère, *Pater*, dix *Ave*, *Glória Patri* | Rien |
 
-- La page d'un mystère montre son nom, son image, le passage de l'Écriture et la méditation. En forme `latin` : le nom et
+- Le mystère montre son nom, son image et le passage de l'Écriture, avec les prières de sa dizaine. En forme `latin` : le nom et
   l'image. Le thème « Église » n'a pas d'image.
 - **Langue des prières** : latin, français ou les deux. Une prière qui n'existe qu'en français se montre en français.
 - Au départ : forme simplifiée, les deux langues, texte montré, vibration.

@@ -3,10 +3,11 @@
  *
  * - content/build/public.sqlite vers assets/content/contenu.db. Seule une base publique, au schéma que lit l'app,
  *   peut entrer dans l'app.
- * - content/build/bibliotheque.sqlite (Bibles, textes de dévotion) vers assets/content/bibliotheque.db. Absente, elle
- *   est remplacée par une bibliothèque vide. Avec « --prive », la version de content/private : pour un essai sur son
- *   propre téléphone, jamais pour une app diffusée. Cette version une fois en place, un lancement sans option est
- *   refusé : il l'effacerait. « --publique » remet la version publique.
+ * - content/build/bibliotheque.sqlite (Bibles, messe en français, prières, églises), assemblée par
+ *   « npm run contenu:bibliotheque », vers assets/content/bibliotheque.db. Absente, elle est remplacée par une
+ *   bibliothèque vide. Avec « --prive », celle de content/private, l'autre construction : pour un essai sur son propre
+ *   téléphone, jamais pour une app diffusée. Une fois en place, un lancement sans option est refusé : il l'effacerait.
+ *   « --publique » remet la bibliothèque assemblée.
  *
  * Lancé avant « expo start » et avant tout « expo export » : sans ces fichiers, Metro échoue sans dire quoi
  * faire.

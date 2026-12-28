@@ -26,6 +26,8 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'personal.v1': 'Moi',
   'bible-notes.v1': 'Bible',
   'bible-notes.v2': 'Bible',
+  'diary.v1': 'Lectio et rappel de confession',
+  'vault-erasure.v1': 'Examen et cahier',
 };
 
 /** Clés écrites dans le code : « 'novenas.v1' ». */

@@ -35,6 +35,9 @@ export const CHEVRON_SIZE = 17;
 /** Interligne des deux lignes de la barre. */
 export const NAME_LEADING = 1.25;
 
+/** Corps de « puis Kyrie », en part de celui du nom. */
+const NEXT_RATIO = 0.9;
+
 const MAX_WIDTH = 600;
 const LEAST_HEIGHT = 50;
 /** Largeur de « Aa » (`ui/aa-mark.tsx`), en dp à 100 %. */
@@ -79,7 +82,7 @@ export function describeReadingRow(shape: ScreenShape, room: number, sharesLine:
     hasChevron,
     nameRoom,
     nameSize,
-    nextSize: (nameSize * TYPE.tab.size) / TYPE.label.size,
+    nextSize: nameSize * NEXT_RATIO,
   };
 }
 

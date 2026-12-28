@@ -8,13 +8,12 @@
 import { isStillResumable } from '../preferences/reading-position.ts';
 import type { PreferencesStore } from '../preferences/store.ts';
 import { readStoredJson, writeStoredJson } from '../preferences/stored-json.ts';
-import { ROSARY_FORMS, type RosaryFormId } from './rosary-forms.ts';
-import { MYSTERY_SERIES, ROSARY_STEPS, type MysterySeries } from './rosary-steps.ts';
+import { MYSTERY_SERIES, type MysterySeries } from './rosary-steps.ts';
 
 export type RosaryPlace = {
-  /** Forme du chapelet : le rang d'un pas ne vaut que pour elle. */
-  readonly form: RosaryFormId;
-  /** Série de mystères ; sans objet pour la Miséricorde. */
+  /** Clé du chapelet : `rosaire`, `misericorde`… */
+  readonly rosary: string;
+  /** Série de mystères ; sans objet hors du Rosaire. */
   readonly series: MysterySeries;
   /** Rang du pas en cours, à partir de 0. */
   readonly step: number;
@@ -27,17 +26,14 @@ const ROSARY_PLACE_KEY = 'rosary-place.v1';
 const isMysterySeries = (value: unknown): value is MysterySeries =>
   MYSTERY_SERIES.some((series) => series === value);
 
-const isRosaryForm = (value: unknown): value is RosaryFormId =>
-  typeof value === 'string' && Object.hasOwn(ROSARY_FORMS, value);
-
 /** Place lue depuis un enregistrement de forme inconnue, ou `null` si un champ ne convient pas. */
 export function parseRosaryPlace(stored: unknown): RosaryPlace | null {
   if (typeof stored !== 'object' || stored === null) return null;
-  const { form, series, step, savedAt } = stored as Readonly<Record<string, unknown>>;
-  if (!isRosaryForm(form) || !isMysterySeries(series)) return null;
+  const { rosary, series, step, savedAt } = stored as Readonly<Record<string, unknown>>;
+  if (typeof rosary !== 'string' || rosary === '' || !isMysterySeries(series)) return null;
   if (typeof step !== 'number' || !Number.isInteger(step) || step < 0) return null;
   if (typeof savedAt !== 'number' || !Number.isFinite(savedAt)) return null;
-  return { form, series, step, savedAt };
+  return { rosary, series, step, savedAt };
 }
 
 /** Garde la place, tout de suite et à chaque grain : une app que le téléphone arrête ne prévient pas. */
@@ -55,8 +51,7 @@ export function forgetRosaryPlace(store: PreferencesStore): void {
 }
 
 /**
- * Place à reprendre, quittée depuis moins de trois heures, dans la forme où elle a été gardée : l'écran la convertit s'il
- * en ouvre une autre (`findSamePlace`).
+ * Place à reprendre, quittée depuis moins de trois heures. L'écran vérifie que ce chapelet a encore ce pas.
  *
  * Une place qui ne servira plus est effacée au passage : trop ancienne, abîmée, ou dans le futur (horloge changée).
  * @param now Heure courante, en millisecondes.
@@ -64,9 +59,7 @@ export function forgetRosaryPlace(store: PreferencesStore): void {
  */
 export function takeResumableRosaryPlace(store: PreferencesStore, now: number): RosaryPlace | null {
   const place = parseRosaryPlace(readStoredJson(store, ROSARY_PLACE_KEY));
-  const isResumable =
-    place !== null && place.step < ROSARY_STEPS[place.form].length && isStillResumable(place.savedAt, now);
-  if (isResumable) return place;
+  if (place !== null && isStillResumable(place.savedAt, now)) return place;
   forgetRosaryPlace(store);
   return null;
 }

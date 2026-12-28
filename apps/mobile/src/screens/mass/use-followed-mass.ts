@@ -2,6 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view';
+import { useChosenDay } from '../../liturgy/chosen-day';
 import { useToday } from '../../liturgy/use-today';
 import { followMass, type FollowedMass, type MassRequest } from './mass-request';
 
@@ -25,9 +26,13 @@ function useTodayForMass(): string {
 
 /** Messe que l'écran montre, pour une demande. */
 export function useFollowedMass(request: MassRequest): FollowedMass {
-  const today = useTodayForMass();
-  const [followed, setFollowed] = useState(() => followMass(null, request, today));
-  const next = followMass(followed, request, today);
+  const day = useTodayForMass();
+  const today = useToday();
+  const chosen = useChosenDay();
+  // Un jour choisi à l'accueil est aussi celui de la messe, sauf si l'adresse en demande un autre.
+  const wanted = request.date === null && chosen !== today ? { ...request, date: chosen } : request;
+  const [followed, setFollowed] = useState(() => followMass(null, wanted, day));
+  const next = followMass(followed, wanted, day);
   if (next !== followed) setFollowed(next);
   return next;
 }

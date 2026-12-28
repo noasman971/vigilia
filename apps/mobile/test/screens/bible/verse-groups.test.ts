@@ -40,28 +40,21 @@ describe('deux Bibles, verset sous verset', () => {
 });
 
 describe('alinéas', () => {
-  it('chaque verset paraît une fois, dans l’ordre ; un alinéa finit où l’édition le marque', () => {
-    const paragraphs = listParagraphs('jn', makeVerses(listNumbers(7), [2, 5]), 'flow');
-    expect(paragraphs?.map(listShown)).toEqual([
-      [1, 2],
-      [3, 4, 5],
-      [6, 7],
-    ]);
+  it('chaque verset paraît une fois, dans l’ordre ; un bloc long finit où l’édition marque un alinéa', () => {
+    const paragraphs = listParagraphs('jn', makeVerses(listNumbers(40), [2, 14, 20]), 'flow');
+    expect(paragraphs?.flatMap(listShown)).toEqual(listNumbers(40));
+    expect(paragraphs?.[0]).toHaveLength(14);
+    // iOS ne dessine pas un texte sans fin : aucun bloc ne dépasse vingt-quatre versets.
+    expect(Math.max(...(paragraphs ?? []).map(({ length }) => length))).toBeLessThanOrEqual(24);
   });
 
-  it('le dernier alinéa marqué ne laisse pas un alinéa vide après lui', () => {
+  it('un chapitre court tient en un bloc', () => {
     expect(listParagraphs('jn', makeVerses([1, 2], [2]), 'flow')?.map(listShown)).toEqual([[1, 2]]);
   });
 
-  it('un verset par ligne : si le lecteur le veut, ou si le livre est en vers', () => {
+  it('un verset par ligne : si le lecteur le veut, ou dans les psaumes', () => {
     expect(listParagraphs('jn', makeVerses([1, 2], [1]), 'lines')).toBeNull();
-    for (const book of ['ps', 'jb', 'pr', 'ct', 'lm', 'si']) {
-      expect(listParagraphs(book, makeVerses([1, 2], [1]), 'flow')).toBeNull();
-    }
-  });
-
-  it('un chapitre long sans alinéa se lit un verset par ligne, pas en un seul bloc', () => {
-    expect(listParagraphs('gn', makeVerses(listNumbers(60)), 'flow')).toBeNull();
-    expect(listParagraphs('gn', makeVerses(listNumbers(60), [30]), 'flow')).toHaveLength(2);
+    expect(listParagraphs('ps', makeVerses([1, 2], [1]), 'flow')).toBeNull();
+    expect(listParagraphs('jb', makeVerses([1, 2], [1]), 'flow')).not.toBeNull();
   });
 });

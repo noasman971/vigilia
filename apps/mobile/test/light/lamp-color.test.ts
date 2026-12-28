@@ -23,13 +23,11 @@ const WINDOWS = [320, 360, 390, 430, 768, 1024].flatMap((width) =>
 
 const EVERY_LAYOUT = WINDOWS.flatMap((window) =>
   PRAYER_SIZES.flatMap((prayerSize) =>
-    SETTING_CHOICES.hand.flatMap((hand) =>
-      SETTING_CHOICES.language.map((language) => {
-        const shape = describeScreenShape(window, prayerSize);
-        const { nearbyInk, haloRadius } = describeReadingColumn(shape, { hand, language, prayerSize });
-        return { ink: nearbyInk, radius: haloRadius };
-      }),
-    ),
+    SETTING_CHOICES.hand.flatMap((hand) => {
+      const shape = describeScreenShape(window, prayerSize);
+      const { nearbyInk, haloRadius } = describeReadingColumn(shape, { hand, prayerSize });
+      return [{ ink: nearbyInk, radius: haloRadius }];
+    }),
   ),
 );
 
@@ -91,7 +89,7 @@ describe('la lampe en lecture', () => {
     );
     expect(Math.min(...settings.map(computeLampStrength))).toBeGreaterThan(0);
     expect(Math.min(...contrasts)).toBeGreaterThanOrEqual(4.5);
-    expect(settings.length).toBeGreaterThan(500);
+    expect(settings.length).toBeGreaterThan(400);
   });
 
   // Distances de l'étude (section 1.3) : signes à 27 dp, encre secondaire à 47 dp, rayon de 114 dp.

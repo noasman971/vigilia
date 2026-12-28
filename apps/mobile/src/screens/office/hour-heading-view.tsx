@@ -2,7 +2,6 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
-import { useFavourite } from '../../personal/use-personal';
 import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, TARGET } from '../../theme/tokens';
@@ -11,7 +10,6 @@ import { AppText } from '../../ui/app-text';
 import { LinkButton } from '../../ui/button';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PAGE_MARGIN } from '../../ui/page';
-import { RoundButton } from '../../ui/pills';
 import { resolvePageTitle } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
 import { useHourChoice } from './hour-choice';
@@ -85,11 +83,10 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
   );
 }
 
-/** « Ad Laudes », et son cœur. Le lecteur d'écran dit le nom français de l'heure. */
+/** « Ad Laudes ». Le lecteur d'écran dit le nom français de l'heure. */
 function HourTitle({ shown }: { readonly shown: HourAddress }) {
   const { shape } = useAppTheme();
   const titleRef = useFocusIfChosen(formatHourKey(shown));
-  const { isKept, toggle } = useFavourite({ kind: 'hour', id: shown.hour });
   const title = nameHourInLatin(shown.hour);
   const fit = useTitleFit(title);
   const titleSize = resolvePageTitle(shape, { ...fit, columnWidth: fit.columnWidth - TARGET.normal });
@@ -105,7 +102,6 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
       >
         {title}
       </AppText>
-      <RoundButton icon="heart" label="Favori" isActive={isKept} onPress={toggle} />
     </View>
   );
 }

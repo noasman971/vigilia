@@ -16,8 +16,9 @@ it('la carte ouvre un autre jour, dit sa fête, et mène à sa messe', async () 
 
   await userEvent.setup().press(noel());
   expect(noel()).toBeSelected();
-  expect(screen.getByRole('header', { name: 'In Nativitate Domini' })).toBeOnTheScreen();
-  expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
+  // Le jour choisi est celui de tout l'accueil : le haut de la page, et la carte.
+  expect(screen.getAllByRole('header', { name: 'In Nativitate Domini' })).toHaveLength(2);
+  expect(screen.getAllByText('Vendredi 25 décembre')[0]).toBeOnTheScreen();
   expect(screen.getByText('Trois messes')).toBeOnTheScreen();
   await press('Lire la messe');
   expect(screen).toHavePathname('/messe');
@@ -46,7 +47,7 @@ it('la semaine, le mois, et le retour à aujourd’hui', async () => {
 
 it.each([
   [8, 'Bonjour', 'Prière du matin', /^Laudes/],
-  [21, 'Bonsoir', 'Complies', /^Prière du soir/],
+  [21, 'Bonsoir', 'Prière du soir', 'Complies, maintenant'],
 ])('à %i heures : « %s », et les prières de ce moment', async (hour, greeting, first, row) => {
   jest.setSystemTime(new Date(2026, 11, 23, hour));
   await openApp();
