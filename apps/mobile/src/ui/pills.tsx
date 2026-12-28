@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import {
   ScrollView,
   StyleSheet,
+  View,
   type LayoutChangeEvent,
   type ScrollViewInstance,
   type StyleProp,
@@ -118,7 +119,7 @@ type ChipsProps<T> = {
 /** Pastille de la maquette ; la touche dépasse le dessin et garde 48 dp. */
 const CHIP = { size: 13.5, height: 42, slop: 3 } as const;
 
-/** Choix en pastilles, sur une ligne qui défile. */
+/** Choix en pastilles, sur une ligne qui défile ; sur plusieurs lignes si le texte est grand. */
 export function Chips<T extends string | number>({ label, choices, value, onChange }: ChipsProps<T>) {
   const { colors, shape } = useAppTheme();
   const line = useRef<ScrollViewInstance>(null);
@@ -131,6 +132,39 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
       line.current?.scrollTo({ x: layout.x - SPACE[6], animated: false });
     }
   };
+  const chips = choices.map((choice) => {
+    const isChosen = choice.value === value;
+    const paint = isChosen
+      ? { backgroundColor: colors.ink, borderColor: colors.ink }
+      : { borderColor: colors.hairline };
+    return (
+      <Touchable
+        key={choice.value}
+        accessibilityRole="radio"
+        accessibilityLabel={`${label} : ${choice.label}`}
+        accessibilityState={{ checked: isChosen }}
+        hitSlop={CHIP.slop}
+        onLayout={isChosen && !shape.isNarrow ? place : undefined}
+        onPress={() => onChange(choice.value)}
+        style={[styles.chip, shape.isNarrow && styles.wrapped, paint]}
+      >
+        <AppText
+          type="label"
+          family={FONT.touch}
+          style={[{ fontSize: CHIP.size * shape.fontScale }, isChosen && { color: colors.background }]}
+        >
+          {choice.label}
+        </AppText>
+      </Touchable>
+    );
+  });
+  if (shape.isNarrow) {
+    return (
+      <View accessibilityRole="radiogroup" style={[styles.chips, styles.chipLines]}>
+        {chips}
+      </View>
+    );
+  }
   return (
     <ScrollView
       ref={line}
@@ -140,32 +174,7 @@ export function Chips<T extends string | number>({ label, choices, value, onChan
       contentContainerStyle={styles.chips}
       style={styles.chipScroll}
     >
-      {choices.map((choice) => {
-        const isChosen = choice.value === value;
-        const paint = isChosen
-          ? { backgroundColor: colors.ink, borderColor: colors.ink }
-          : { borderColor: colors.hairline };
-        return (
-          <Touchable
-            key={choice.value}
-            accessibilityRole="radio"
-            accessibilityLabel={`${label} : ${choice.label}`}
-            accessibilityState={{ checked: isChosen }}
-            hitSlop={CHIP.slop}
-            onLayout={isChosen ? place : undefined}
-            onPress={() => onChange(choice.value)}
-            style={[styles.chip, paint]}
-          >
-            <AppText
-              type="label"
-              family={FONT.touch}
-              style={[{ fontSize: CHIP.size * shape.fontScale }, isChosen && { color: colors.background }]}
-            >
-              {choice.label}
-            </AppText>
-          </Touchable>
-        );
-      })}
+      {chips}
     </ScrollView>
   );
 }
@@ -186,6 +195,8 @@ const styles = StyleSheet.create({
   round: { width: 48, height: 48, alignItems: 'center', borderRadius: RADIUS.round },
   chipScroll: { flexGrow: 0 },
   chips: { gap: SPACE[2], paddingHorizontal: SPACE[4], paddingTop: SPACE[1], paddingBottom: SPACE[3] },
+  chipLines: { flexDirection: 'row', flexWrap: 'wrap' },
+  wrapped: { maxWidth: '100%' },
   chip: {
     minHeight: CHIP.height,
     paddingHorizontal: SPACE[4],

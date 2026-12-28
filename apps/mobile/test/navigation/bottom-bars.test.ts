@@ -97,16 +97,29 @@ describe('le nom d’un onglet', () => {
 });
 
 describe('l’icône d’un onglet à côté de son nom', () => {
-  const tabsWithIcon = (width: number, fontScale: number) =>
-    arrangeTabs('right', true).flatMap((row) =>
+  const tabsWithIcon = (width: number, fontScale: number, hand: 'left' | 'right' = 'right') =>
+    arrangeTabs(hand, true).flatMap((row) =>
       row
         .filter((cell) => hasRoomForIcon(cell, row, shapeOf(width, 800, fontScale)))
         .map(({ tab }) => tab.name),
     );
 
   it('s’efface quand le nom ne tiendrait plus entier', () => {
-    expect(tabsWithIcon(320, 2)).toEqual(['me', 'discover', 'mass']);
-    expect(tabsWithIcon(360, 2)).toEqual(['bible', 'me', 'discover', 'mass']);
+    expect(tabsWithIcon(320, 2)).toEqual(['discover', 'mass']);
+  });
+
+  it('reste aux cinq onglets à 411 dp et 200 %, des deux mains', () => {
+    expect(tabsWithIcon(411, 2)).toEqual(['today', 'bible', 'me', 'discover', 'mass']);
+    expect(tabsWithIcon(411, 2, 'left')).toEqual(['me', 'bible', 'today', 'mass', 'discover']);
+  });
+
+  it('reste aux cinq onglets dès 360 dp, à chaque taille qui demande deux rangées', () => {
+    for (const width of [360, 390, 411, 430]) {
+      for (const fontScale of [1.15, 1.3, 1.45, 1.6, 1.8, 2]) {
+        if (!describeRimLayout(shapeOf(width, 844, fontScale)).hasTwoTabRows) continue;
+        expect(tabsWithIcon(width, fontScale), `${width} dp, ${fontScale}`).toHaveLength(TABS.length);
+      }
+    }
   });
 
   it('reste dès que la place le permet', () => {

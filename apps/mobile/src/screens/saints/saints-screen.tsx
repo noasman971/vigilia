@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useDevotions } from '../../companion/use-texts';
 import { Engraving } from '../../gravures/engraving';
+import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
@@ -15,6 +16,7 @@ export function SaintsScreen() {
   const router = useRouter();
   const ground = useSectionGround('rose');
   const { saints } = useDevotions();
+  const { shape } = useAppTheme();
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Les saints" gravure="f-toussaint" focus={[50, 40]} ground={ground} />
@@ -25,7 +27,8 @@ export function SaintsScreen() {
           <RowGroup>
             {saints.map(({ day, name, detail }) => {
               const { number, month } = readSaintDay(day);
-              const picture = findSaintPicture(day);
+              // En grand texte, la place va au nom : « Notre-Seigneur » se couperait à côté d'une gravure.
+              const picture = shape.isNarrow ? null : findSaintPicture(day);
               return (
                 <Row
                   key={day}

@@ -1,14 +1,23 @@
 // Écran Prières et page d'une prière, avec la vraie base : liste, texte, source, clé inconnue, texte absent.
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import { StyleSheet, type ViewStyle } from 'react-native';
 import { PRAYERS } from '../src/devotions/prayer-catalogue';
 import * as textAddress from '../src/devotions/text-address';
+import type { WindowSize } from '../src/layout/screen-shape';
 import { PERSONAL_KEY } from '../src/personal/personal';
 import { MISSING_PASSAGE_TEXT } from '../src/prayer-text/display-blocks';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
-beforeEach(() => void takeReadyPhone());
+const PHONE: WindowSize = { width: 411, height: 914, fontScale: 1 };
+let mockWindow = PHONE;
+jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
+
+beforeEach(() => {
+  takeReadyPhone();
+  mockWindow = PHONE;
+});
 
 it('la liste montre chaque prière du catalogue, sous le nom de son groupe', async () => {
   await openApp('/prieres');
@@ -76,6 +85,26 @@ it('la prière du moment a un cadre rouge ; le lecteur d’écran le dit d’un 
   jest.setSystemTime(new Date(2026, 11, 23, 21));
   await openApp('/prieres');
   expect(listNames()).toEqual([undefined, expect.stringMatching(/^Prière du soir, .+, maintenant$/)]);
+});
+
+it('matin et soir : côte à côte à 100 %, une carte par ligne sur toute la largeur à 200 %', async () => {
+  const readStyles = () => {
+    const card = screen.getByRole('button', { name: /^Prière du matin/ });
+    return [card.parent, card].map((view) => StyleSheet.flatten<ViewStyle>(view?.props.style));
+  };
+  await openApp('/prieres');
+  const [row, half] = readStyles();
+  expect(row).toMatchObject({ flexDirection: 'row', flexWrap: 'wrap' });
+  expect(half?.maxWidth).toBe('48.5%');
+  await screen.unmount();
+  mockWindow = { ...PHONE, fontScale: 2 };
+  await openApp('/prieres');
+  const [column, whole] = readStyles();
+  // Une colonne qui passe à la ligne donnerait aux cartes la largeur de leurs mots, et une hauteur fausse.
+  expect(column?.gap).toBeGreaterThan(0);
+  expect(column?.flexDirection ?? 'column').toBe('column');
+  expect(column?.flexWrap ?? 'nowrap').toBe('nowrap');
+  expect(whole?.maxWidth).toBeUndefined();
 });
 
 it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste', async () => {

@@ -4,6 +4,7 @@ import { findPrayer } from '../../companion/texts';
 import { useDiary } from '../../companion/use-diary';
 import { useDevotions, useExamination } from '../../companion/use-texts';
 import { useToday } from '../../liturgy/use-today';
+import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
@@ -20,6 +21,7 @@ const Strong = ({ children }: { readonly children: string }) => (
 /** « Se confesser pas à pas » : ce que l'on fait et ce que l'on dit, dans l'ordre. */
 export function ConfessionGuideScreen() {
   const { ink } = useSectionGround('purple');
+  const { shape } = useAppTheme();
   const today = useToday();
   const { faults, lastConfession } = useDiary();
   const devotions = useDevotions();
@@ -64,7 +66,11 @@ export function ConfessionGuideScreen() {
       <View style={styles.steps}>
         {steps.map((step, index) => (
           <View key={index} style={styles.step}>
-            <AppText type="label" tone="rubric" style={styles.number}>
+            <AppText
+              type="label"
+              tone="rubric"
+              style={[styles.number, { width: SPACE[5] * shape.fontScale }]}
+            >
               {`${index + 1}.`}
             </AppText>
             <View style={styles.words}>
@@ -88,7 +94,7 @@ export function ConfessionGuideScreen() {
 const styles = StyleSheet.create({
   steps: { gap: SPACE[4], paddingHorizontal: SPACE[5] },
   step: { flexDirection: 'row', gap: SPACE[2] },
-  number: { width: SPACE[5], paddingTop: 2 },
+  number: { paddingTop: 2 },
   words: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: SPACE[2] },
   fault: { paddingLeft: SPACE[3] },
 });

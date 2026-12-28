@@ -1,11 +1,21 @@
 // L'accueil : le jour, sa messe, le calendrier de la carte, et les prières du moment. Chaque touche mène où elle le dit.
 import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import { StyleSheet } from 'react-native';
+import type { WindowSize } from '../src/layout/screen-shape';
+import { HERO_PADDING } from '../src/screens/today/hero-sizes';
 import { openApp, takeReadyPhone } from './support/phone';
+
+const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
+let mockWindow = PHONE;
+jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
 
 const press = (name: string | RegExp) => userEvent.setup().press(screen.getByRole('button', { name }));
 
-beforeEach(() => void takeReadyPhone());
+beforeEach(() => {
+  takeReadyPhone();
+  mockWindow = PHONE;
+});
 
 it('la carte ouvre un autre jour, dit sa fête, et mène à sa messe', async () => {
   await openApp();
@@ -31,6 +41,13 @@ it('la date du jour, année comprise, ouvre le calendrier', async () => {
   expect(screen.getByText(/^Mercredi 23 décembre 2026, violet, /)).toBeOnTheScreen();
   await press(/^Mercredi 23 décembre 2026, violet, /);
   expect(screen).toHavePathname('/calendrier');
+});
+
+it('à 200 %, la bande de la date garde à droite la marge de gauche', async () => {
+  mockWindow = { width: 411, height: 914, fontScale: 2 };
+  await openApp();
+  const pill = screen.getByText(/^Mercredi 23 décembre 2026, violet, /).parent;
+  expect(StyleSheet.flatten(pill?.props.style)).toMatchObject({ maxWidth: 411 - 2 * HERO_PADDING });
 });
 
 it('un autre jour choisi : ni « Aujourd’hui », ni « Demain »', async () => {

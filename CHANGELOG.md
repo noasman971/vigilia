@@ -97,6 +97,11 @@ vrai téléphone.
 
 ### Corrigé
 
+- **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
+  cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
+  toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe
+  plus en « 2 » et « 5 », ni « Contempler » en deux. Reste « Où se confesser », coupé (dossier `churches`, au collaborateur).
+
 Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
 
 - **Tourner le téléphone garde la ligne lue**, à la messe comme à Complies. Chaque tour en faisait perdre un peu, jusqu'à
