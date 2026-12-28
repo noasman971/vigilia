@@ -153,12 +153,12 @@ describe('le halo', () => {
   });
 
   it('fond la couleur avec le fond : en clair elle l’assombrit, dans le noir elle l’éclaire', () => {
-    // #f4efe4 × #4d2569, puis #0a0705 et #94607a en « screen ».
+    // #f4efe4 × #4d2569, puis #0a0705 et #a06884 en « screen ».
     expect(describeHalo({ theme: 'light', color: 'violet', ...far })).toBe(
       'radial-gradient(circle closest-side, rgba(74,35,94,0.34) 0%, rgba(74,35,94,0.1428) 34%, ' +
         'rgba(74,35,94,0.0408) 66%, rgba(74,35,94,0) 100%)',
     );
-    expect(describeHalo({ theme: 'church', color: 'violet', ...far })).toContain('rgba(152,100,125,0.26) 0%');
+    expect(describeHalo({ theme: 'church', color: 'violet', ...far })).toContain('rgba(164,108,134,0.26) 0%');
   });
 
   it('finit dans sa propre couleur, pas dans du noir transparent', () => {
