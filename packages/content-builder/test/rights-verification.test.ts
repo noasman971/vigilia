@@ -209,17 +209,70 @@ describe('verifyRights', () => {
   test('sous content/, seules les fiches de content/sources sont admises', () => {
     writeRepositoryFile(repositoryRoot, 'content/original/12-08.txt', '[Introitus]\nGaudens gaudebo\n');
     writeRepositoryFile(repositoryRoot, 'content/sources/notes.txt', 'brouillon');
-    // Une source a beau être libre : son texte n'entre pas dans le dépôt pour autant (ADR 0016).
+    // Une source a beau être libre : sans l'accord du propriétaire (isVersioned), son texte n'entre pas (ADR 0016).
     writeRepositoryFile(repositoryRoot, 'content/bibliotheque/exemple/gn.json', '{}');
     writeRepositoryFile(repositoryRoot, 'content/README.md', '# Contenu\n');
 
     const { problems } = verifyRights(repositoryRoot);
 
     expect(problems).toEqual([
-      'content/bibliotheque/exemple/gn.json : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
-      'content/original/12-08.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
-      'content/sources/notes.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
+      'content/bibliotheque/exemple/gn.json : fichier de contenu non admis. Sous content/, seules les fiches content/sources/*.json et, en JSON, les sources « isVersioned » de library-sources.ts sont admises : le reste va dans content/private.',
+      'content/original/12-08.txt : fichier de contenu non admis. Sous content/, seules les fiches content/sources/*.json et, en JSON, les sources « isVersioned » de library-sources.ts sont admises : le reste va dans content/private.',
+      'content/sources/notes.txt : fichier de contenu non admis. Sous content/, seules les fiches content/sources/*.json et, en JSON, les sources « isVersioned » de library-sources.ts sont admises : le reste va dans content/private.',
     ]);
+  });
+
+  describe('textes de la bibliothèque dans le dépôt', () => {
+    const FOLDER = 'content/bibliotheque/bible-glaire';
+    const writeSheet = (rightsStatus: TextSource['rightsStatus']) =>
+      writeJson('content/sources/bible-glaire.json', { ...VALID_SOURCE, id: 'bible-glaire', rightsStatus });
+
+    beforeEach(() => {
+      writeRepositoryFile(repositoryRoot, `${FOLDER}/bible.json`, '{}');
+      writeRepositoryFile(repositoryRoot, `${FOLDER}/texte/01-gn.json`, '{}');
+    });
+
+    test.each(['libre', 'licence_ouverte'] as const)(
+      'source admise, fiche « %s » : aucun problème',
+      (status) => {
+        writeSheet(status);
+        writeRepositoryFile(repositoryRoot, `${FOLDER}/LICENCE.md`, '# Licence\n');
+        expect(verifyRights(repositoryRoot).problems).toEqual([]);
+      },
+    );
+
+    test.each(['a_clarifier', 'autorisation_requise'] as const)(
+      'source admise, fiche « %s » : refusée, une fois pour tout le dossier',
+      (status) => {
+        writeSheet(status);
+        expect(verifyRights(repositoryRoot).problems).toEqual([
+          `${FOLDER}/ : textes dans le dépôt, fiche au statut « ${status} » : non publiable. Les ranger dans content/private/bibliotheque.`,
+        ]);
+      },
+    );
+
+    test('source admise, sans fiche : refusée', () => {
+      expect(verifyRights(repositoryRoot).problems).toEqual([
+        `${FOLDER}/ : textes dans le dépôt sans fiche valide (content/sources/bible-glaire.json).`,
+      ]);
+    });
+
+    test('dans son dossier, rien que du JSON et sa licence ; à côté, aucune autre source', () => {
+      writeSheet('libre');
+      writeJson('content/sources/bible-fillion.json', { ...VALID_SOURCE, id: 'bible-fillion' });
+      const refused = [
+        'content/bibliotheque/bible-fillion/bible.json',
+        `${FOLDER}/notes.txt`,
+        `${FOLDER}/texte/LICENCE.md`,
+        'content/bibliotheque/seul.json',
+      ];
+      for (const file of refused) writeRepositoryFile(repositoryRoot, file, '{}');
+      expect(verifyRights(repositoryRoot).problems.sort()).toEqual(
+        refused
+          .map((file) => expect.stringContaining(`${file} : fichier de contenu non admis.`) as string)
+          .sort(),
+      );
+    });
   });
 
   test('actif déclaré mais incomplet', () => {

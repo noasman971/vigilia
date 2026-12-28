@@ -11,7 +11,7 @@
   "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier, pas les mots",
   "rightsStatus": "licence_ouverte",
   "proof": "Œuvre : les auteurs sont morts en 1879 et 1915, elle est libre. Fichier : les mentions légales de Scriptura (https://scriptura.fsspx.org/fr/mentions-legales, lues le 27 décembre 2026) donnent pour cette Bible la transcription de Wikisource, sous CC BY-SA 4.0, et disent que les données d'un tiers suivent leur propre licence.",
-  "digitalFile": "EPUB de Scriptura, version 1.9, sha256:33c6dc412b48707a4ae525978e5aa8f6534e82f217e8bde7c8779815d22536bf. Textes : content/private/bibliotheque/bible-glaire/, hors du dépôt.",
+  "digitalFile": "EPUB de Scriptura, version 1.9, sha256:33c6dc412b48707a4ae525978e5aa8f6534e82f217e8bde7c8779815d22536bf. Textes : content/bibliotheque/bible-glaire/.",
   "toProve": "Compatibilité de CC BY-SA avec l'App Store.",
-  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. La licence demande de nommer Wikisource, de dire ce qui a changé et de garder la même licence : la mention suit chaque verset partagé, et ces fichiers JSON restent sous CC BY-SA 4.0. Texte comparé à l'EPUB le 27 décembre 2026 : 10 versets sur 35 815 diffèrent."
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Admis dans le dépôt public par le propriétaire le 28 décembre 2026. La licence demande de nommer Wikisource, de dire ce qui a changé et de garder la même licence : la mention suit chaque verset partagé, et ces fichiers JSON restent sous CC BY-SA 4.0 (content/bibliotheque/bible-glaire/LICENCE.md). Texte comparé à l'EPUB le 27 décembre 2026 : 10 versets sur 35 815 diffèrent."
 }

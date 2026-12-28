@@ -27,8 +27,9 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
   les rappels des prières (phase 6), le français de la messe et de l'office (phase 7), le verrou du carnet (phase 8). Voir
   [apps/mobile](apps/mobile/README.md) et l'[ADR 0016](docs/decisions/0016-le-melange-des-deux-versions.md).
 - **Les Bibles et les textes français** viennent d'une seconde base, la bibliothèque : chapelet, lectio divina, examen de
-  conscience, vies de saints, livres, églises. **Aucun de ces textes n'est dans ce dépôt** (ADR 0016). L'app construite d'un clone garde
-  le même dessin, avec les textes de la base publique, en latin ; ce qui n'a pas de texte ne se montre pas. La bibliothèque publique ne
+  conscience, vies de saints, livres, églises. **Quatre sources sont dans ce dépôt**, `content/bibliotheque` : la Bible de
+  Glaire, la Chaîne d'or, en deux parts, et les méditations du chapelet (ADR 0016). L'app construite d'un clone garde le même dessin ; ce qui n'a pas de texte
+  prend celui de la base publique, en latin, ou ne se montre pas. La bibliothèque publique ne
   prend que les sources aux droits clairs : aujourd'hui la Bible de Glaire, la Chaîne d'or et les listes d'églises. Les autres
   attendent leurs droits. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md),
   l'[ADR 0011](docs/decisions/0011-choix-de-la-bible-francaise.md) et
@@ -77,7 +78,8 @@ l'origine des textes suffisent au propriétaire, qui l'a décidé le 28 décembr
 ([ADR 0006](docs/decisions/0006-divinum-officium-reference-latine.md)). L'une des numérisations est annoncée pour un usage non
 commercial : l'app reste gratuite.
 Les traductions françaises de Divinum Officium ont des ayants droit distincts : elles ne sont **ni publiées ni
-versionnées ici**. Aucun texte de la bibliothèque n'est dans ce dépôt non plus : seules les fiches de droits y sont. Voir
+versionnées ici**. De la bibliothèque, ce dépôt n'a que quatre sources, au domaine public ou sous CC BY-SA 4.0
+([content/bibliotheque](content/bibliotheque/README.md)) ; des autres, seulement les fiches de droits. Voir
 [docs/sources-et-droits.md](docs/sources-et-droits.md).
 
 ## Prérequis (Windows)
@@ -113,7 +115,7 @@ Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone
 | `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
 | `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
-| `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/private/bibliotheque`, hors de Git, et dit ce qui manque ; sans ces textes, elle est vide |
+| `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/bibliotheque` et `content/private/bibliotheque` (hors de Git), et dit ce qui manque |
 | `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (réseau), pour la bibliothèque : [docs/eglises.md](docs/eglises.md) |
 | `npm run contenu:app` | Copie la base et la bibliothèque dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
@@ -144,6 +146,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure de performance |
 | `apps/mobile` | App Expo, Android et iOS |
 | `apps/website` | Site Astro (phase 11) |
+| `content/bibliotheque` | Textes de la bibliothèque admis dans le dépôt, chacun avec sa licence |
 | `content/sources` | Fiches de droits des sources, manifeste des actifs (`assets.json`) |
 | `docs` | Documentation : commencer par [architecture.md](docs/architecture.md) et [contribuer.md](docs/contribuer.md) |
 

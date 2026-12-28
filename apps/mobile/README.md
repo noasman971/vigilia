@@ -83,10 +83,11 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 
 ### La bibliothèque
 
-Aucun de ses textes n'est dans le dépôt ([ADR 0016](../../docs/decisions/0016-le-melange-des-deux-versions.md)) : ils sont dans
-`content/private/bibliotheque/`, hors de Git. Un clone n'en a aucun. L'app garde alors le même dessin, avec les textes de la base publique.
+Le dépôt n'a que quatre de ses sources, dans `content/bibliotheque/` : la Bible Glaire, la Chaîne d'or et les méditations du chapelet
+([ADR 0016](../../docs/decisions/0016-le-melange-des-deux-versions.md)). Les autres sont dans `content/private/bibliotheque/`, hors de Git.
+Dans un clone, l'app garde le même dessin, avec les textes de la base publique.
 
-`npm run contenu:bibliotheque`, une fois, puis après chaque changement de `content/private/bibliotheque` ou d'une fiche. Le lancement la
+`npm run contenu:bibliotheque`, une fois, puis après chaque changement de `content/bibliotheque`, de `content/private/bibliotheque` ou d'une fiche. Le lancement la
 copie dans l'app. Elle ne prend que les sources `libre` et `licence_ouverte`. Jamais construite, l'app en reçoit une vide.
 
 `npm run contenu:bibliotheque -- --prive`, puis `npm run start:prive -w @vigilia/mobile` : la même construction, avec toutes les

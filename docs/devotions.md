@@ -20,7 +20,7 @@ documents du propriétaire, dont **les droits ne sont pas réglés** (section 2)
 - **Chapelet** : une seule prière par page, et une page pour chaque mystère. Dans les Réglages : « Mystères lumineux », « Non » au
   départ ; la forme, simplifiée ou complète, dès que la bibliothèque a le document `rosary`. Changer la forme fait repartir le
   chapelet du début : les pas ne sont plus les mêmes.
-- **Aucun texte de la bibliothèque n'est dans le dépôt.** Sans elle, l'app garde le même dessin, avec les prières de la base, en latin.
+- **Aucune prière de la bibliothèque n'est dans le dépôt.** Sans elle, l'app garde le même dessin, avec les prières de la base, en latin.
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
@@ -99,6 +99,7 @@ textes).
 |---|---|---|
 | Latin : signe de croix, *Credo*, *Pater*, *Ave*, *Glória Patri* | Base de contenu, adresses ci-dessous | Prêts |
 | Français : ces cinq prières, celles des documents, les méditations | Document `rosary` de la bibliothèque, tiré de cinq documents du propriétaire | **Droits non réglés** : bibliothèque privée seulement |
+| Méditations et titres des mystères, sans les citations | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
 | Nom et fruit des mystères, autres chapelets | Document `rosaries` de la bibliothèque (fiche `chapelets`) | **Droits non réglés**, à relire par un prêtre : bibliothèque privée seulement |
 
 - **Rien n'est changé** dans les mots, fautes comprises. Seule la typographie l'est : guillemets, apostrophes, espaces, sauts de
@@ -109,7 +110,9 @@ textes).
   complètes et de la Miséricorde sont affichées, sans arrêter (`packages/content-builder/src/library/rosary-check.ts`).
 - **Les deux documents se complètent**, et chacun peut manquer. `rosary` fait foi pour les formes, les prières, les passages et les
   méditations ; `rosaries` ajoute le nom et le fruit des mystères, et d'autres chapelets.
-- **Sans ces textes** : forme `latin`, sans méditation ni fruit, et pas de Miséricorde. Le dessin est le même
+- **Dans la bibliothèque publique**, les méditations viennent de `rosaries` : onze citations y manquent, « […] » à leur place. Si
+  `rosary` est là, ses méditations entières passent devant.
+- **Sans les textes privés** : forme `latin`, les méditations publiées, sans passage ni fruit, et pas de Miséricorde. Le dessin est le même
   (`apps/mobile/src/companion/public-rosaries.ts`). L'app ne propose alors ni la forme ni la langue.
 
 Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória Patri* `CP [Gloria]`, Symbole des Apôtres

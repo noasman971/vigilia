@@ -1,0 +1,631 @@
+{
+ "documents": {
+  "commentary/vigouroux/ne": {
+   "introduction": [
+    "Ce livre porte le nom de Néhémie, parce que celui-ci y raconte lui-même, à la première personne, son voyage à Jérusalem et ce qu’il y a fait. Le titre, il est vrai, pourrait être pris dans le sens d’histoire de Néhémie, mais la forme du récit prouve que Néhémie est l’auteur de sa propre histoire et que c’est une sorte d’autobiographie. Il ne se propose point d’ailleurs directement de raconter sa vie : il veut surtout faire connaître la restauration de Jérusalem et du culte, pour montrer l’accomplissement des promesses de Dieu. Il a, dans ses prières, une locution qui lui est familière et qui revient souvent : « Mon Dieu, souvenez-vous de moi en bien » (v, 19 ; vi, 14 ; xiii, 14, 22, 29, 31). C’est le dernier mot du livre et comme la signature de l’auteur.",
+    "Néhémie, fils d’Helchias, échanson du roi des Perses, Artaxerxès Longuemain, ayant appris à Suse dans quel triste état était la ville de Jérusalem, s’adresse d’abord à Dieu par la prière et par le jeûne, et demande ensuite au roi la permission d’aller restaurer les portes et les murs de la capitale de la Judée. Il l’obtient et part en 445 av. J.-C.",
+    "Le but de son livre est de faire connaître ce qu’il a fait pour son peuple, en partie par lui-même, en partie avec l’aide de son contemporain, Esdras. Son récit se rattache ainsi étroitement à celui d’Esdras et complète le premier livre de ce nom.",
+    "Le récit s’ouvre par une introduction qui nous apprend pourquoi et comment l’auteur fit le voyage de Jérusalem, i-ii, 10. Le corps de l’ouvrage se partage en trois sections : 1o Reconstruction des murs et des portes de Jérusalem, ii, 11-vi ; 2o Mesures prises par Néhémie pour la prospérité de Juda et de sa capitale, vii-xii ; 3o Nouvelles mesures, dans le même but, pendant un second voyage de Néhémie à Jérusalem, xiii.",
+    "I. Arrivé pour la première fois à Jérusalem, il fait l’inspection des lieux et exhorte ses frères à se mettre aussitôt à l’œuvre. Des obstacles lui sont suscités par les ennemis des Juifs, par les usuriers et par Sanaballat et ses complices, qui essaient de le prendre dans un piège et d’attenter à ses jours ; il triomphe heureusement de toutes les difficultés.",
+    "II. Il prend des mesures pour la défense de Jérusalem et pour la prospérité religieuse et politique de la ville et du peuple. – Des gardes sont placés aux portes de Jérusalem pour prévenir les surprises. Dans une assemblée du peuple, au septième mois, Néhémie lit la loi aux Juifs pendant la célébration de la fête des Tabernacles. Cette lecture est suivie d’un jeûne expiatoire et de la promesse, par serment, d’observer les prescriptions mosaïques, en particulier pour tout ce qui regarde le culte. Divers moyens sont employés pour augmenter la population de Jérusalem. Les murs de la ville sont solennellement consacrés. Les événements racontés dans les deux premières sections du livre de Néhémie remplissent un intervalle de douze ans, de l’an 445 à 433 av. J.-C.",
+    "III. Néhémie étant retourné à la cour d’Artaxercès la 32e année du règne de ce roi, 433 av. J.-C, en revint pour réprimer les abus qui, pendant son absence, s’étaient introduits par rapport au culte, aux mariages et à l’observation de la loi. Nous ignorons combien de temps avait duré cette absence ; nous ignorons également comment se termina sa vie. Josèphe dit qu’il mourut dans un âge avancé. Le second livre des Machabées, ii, 13, nous apprend qu’il avait formé une bibliothèque des Livres Saints."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Néhémias apprend le triste état de Jérusalem. Prière qu’il adresse au Seigneur.",
+    "2": "Néhémie obtient d’Artaxerxès la permission d’aller à Jérusalem et de la rebâtir. Il va à Jérusalem et exhorte les Juifs à en relever les murs.",
+    "3": "Dénombrement de ceux qui travaillèrent à rebâtir les murs de Jérusalem.",
+    "4": "Les ennemis des Juifs veulent les empêcher de rebâtir les murs de Jérusalem. Ordre que Néhémias donna pour se garantir de leur violence.",
+    "5": "Murmures des pauvres contre les riches. Exhortations de Néhémias aux riches. Son désintéressement.",
+    "6": "Les ennemis des Juifs s’efforcent inutilement de surprendre et d’intimider Néhémias. Il achève les murs de Jérusalem.",
+    "7": "Néhémias établit des gardes dans Jérusalem. Recensement des Juifs qui étaient venus avec Zorobabel. Offrande faite au temple.",
+    "8": "Esdras lit la loi devant le peuple. Célébration de la fête des tabernacles.",
+    "9": "Pénitence du peuple. Prière que les Lévites font à Dieu. Renouvellement de l’alliance.",
+    "10": "Noms des signataires de l’alliance. Divers règlements touchant l’observation des lois.",
+    "11": "Noms des Juifs qui demeurèrent dans Jérusalem. Villes habitées par les tribus de Juda et de Benjamin.",
+    "12": "Noms des principaux d’entre les prêtres et les Lévites qui revinrent avec Zorobabel. Dédicace des murs de Jérusalem.",
+    "13": "Néhémias, qui était allé vers Arataxerxès, trouve à son retour à Jérusalem plusieurs désordres auxquels il remédie."
+   }
+  },
+  "commentary/vigouroux/ne/1": {
+   "1": [
+    [
+     "",
+     "⟦Casleu⟧. Voir 1 Esdras, 10, 9. – * ⟦En l’année vingtième⟧ du règne d’Artaxerxès Longuemain, l’an 450 avant Jésus-Christ. – ⟦Suse⟧, capitale de Susiane, sur le fleuve Ulaï."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Le mur de Jérusalem est tombé⟧. Nous ne savons rien des quatorze années qui suivirent l’arrivée d’Esdras avant l’arrivée de Néhémie en Palestine. Ce verset suppose ou que dans cet intervalle les ennemis des Juifs avaient renversé les murs de Jérusalem et brûlé ses portes, au moins en partie reconstruites, ou bien, comme l’ont dit beaucoup de commentateurs, que Néhémie croyait que la capitale de la Judée avait été complètement relevée de ses ruines depuis le retour de la captivité, et qu’il apprend avec douleur qu’elle est encore dans l’état où l’avait mise l’armée de Nabuchodonosor."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Daniel, 9, 4."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le ⟦nom⟧ de Dieu est pris ici, comme quelquefois ailleurs, pour la majesté, l’essence divine, Dieu lui-même."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦L’échanson du roi⟧. Voir 1 Esdras, 2, 63. – * Néhémie fait connaître les fonctions qu’il remplissait auprès d’Artaxerxès pour expliquer comment il ne pouvait quitter Suse sans l’autorisation royale."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/2": {
+   "1": [
+    [
+     "",
+     "* ⟦Au mois de Nisan⟧, mars-avril, ⟦en la vingtième année⟧, en 450 avant Jésus-Christ. Comme ce qui est raconté au chapitre Ier s’était passé au mois de Casleu (novembre-décembre) de la même vingtième année, il en résulte que Néhémie ne fait pas commencer l’année au mois de Nisan, selon l’ancienne coutume hébraïque, mais en automne, selon un usage répandu en Orient."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦La reine⟧ ne mangeait pas publiquement avec le roi, mais elle mangeait avec lui en particulier, comme nous le voyons dans le livre d’Esther et comme nous l’attestent les monuments anciens. – Je lui marquai le temps, douze ans, ainsi qu’il résulte de ce qui est dit plus loin, voir 2 Esdras, 5, 14 ; 13, 6."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦De la forêt du roi⟧, dans le texte original ; du paradis, c’est-à-dire du parc royal. Divers commentateurs ont soupçonné que ce parc royal était les jardins d’Étham, arrosés par les étangs appelés Étangs de Salomon, au sud de Jérusalem. – ⟦Les portes de la tour de la maison⟧. Ces mots sont obscurs. Il s’agit ou des portes du parvis du Temple, ou des portes de la forteresse qui était au nord du Temple et fut connue du temps des Machabées, qui la reconstruisirent, sous le nom de Bâris ; ce nom rappelle celui de ⟦Birâh⟧ qu’on lit ici dans l’original et qui est traduit Bâris, dans le grec."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Sanaballat⟧ était sans doute le chef de la Samarie. Il est appelé ⟦l’Horonite⟧, parce qu’il était originaire d’Horonaïm, ville moabite, ou plutôt de l’une des deux Bethoron, la haute ou la basse, qui faisaient partie de la tribu d’Éphraïm. – ⟦Tobie⟧ est désigné comme ⟦le serviteur Ammanite⟧, soit parce qu’il était d’origine ammonite, soit parce qu’il avait été esclave chez les Ammonites."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦La porte de la vallée⟧, qui conduisait à la vallée de Benhinnom, devait être à l’ouest de la ville de Jérusalem, à peu près à l’endroit où est aujourd’hui la porte de Jaffa. – ⟦Devant la fontaine du dragon⟧. Cette fontaine n’est mentionnée sous ce nom que dans ce passage. C’est probablement la fontaine appelée aujourd’hui le Bir-Eyub, à qui l’on avait donné le nom de fontaine du Dragon, au temps d’Esdras, à cause de quelque grand serpent qu’on avait trouvé sans doute dans son voisinage. – ⟦La porte du fumier⟧ ou Porte Sterquiline était au sud de Jérusalem. Elle existe encore sous ce nom, mais à une autre place, et conduit à la vallée d’Hinnom. On y voit aussi beaucoup de fumier dans les environs, Voir, pour la description de la topographie de Jérusalem à cette époque la note 17 à la fin du volume (appendices)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦À la porte de la fontaine⟧. C’était probablement une porte située au sud du mont Sion qui menait à la Fontaine et à l’étang de Siloé. – ⟦L’aqueduc du roi⟧ est sans doute l’aqueduc souterrain creusé dans le roc vif, qui conduit l’eau de la Fontaine de la Vierge à la Fontaine et à l’étang de Siloé ou l’aqueduc dit inférieur. – ⟦Il n’y avait pas d’endroit…⟧ Le chemin était obstrué par les ruines et les décombres accumulés."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Par le torrent⟧ du Cédron."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/3": {
+   "1": [
+    [
+     "",
+     "* ⟦La porte du troupeau⟧ est la porte actuelle de Saint-Étienne ou du moins elle était dans le voisinage de cette dernière, au nord-est de la ville, au nord du Temple. C’est par là qu’on amenait au Temple les victimes qu’on devait y immoler et aujourd’hui encore les Bédouins introduisent souvent par cette porte les brebis qu’ils vont vendre dans la ville. – ⟦La tour de cent coudées⟧, en hébreu la tour ⟦Hamméah⟧, dont le nom signifie cent. Elle devait être située entre la porte du troupeau et l’angle nord-ouest de la ville. – ⟦La tour Hananéel⟧ était placée entre l’angle nord-est et l’angle nord-ouest du mur de Jérusalem."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Les hommes de Jéricho…⟧ Ce verset et les suivants énumèrent les noms ou le lieu d’origine de ceux qui contribuèrent à la réédification des murailles de la ville, en commençant par les habitants de Jéricho."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦La porte des Poissons⟧ tirait vraisemblablement son nom du voisinage du marché aux poissons, où les Tyriens vendaient du poisson de mer, comme il est dit plus loin, voir 2 Esdras, 13, 16. Cette porte est aussi mentionnée, voir 2 Esdras, 12, 38 ; 2 Paralipomènes, 33, 14 ; Sophonie, 1, 10. Sa position n’est pas connue avec certitude, mais on peut supposer qu’elle était au nord de la ville."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Ne soumirent pas⟧, etc. ; c’est-à-dire ne voulurent pas se soumettre, s’abaisser jusqu’à travailler."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦La porte ancienne⟧, à l’angle nord-est."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Pour le chef⟧ ; hébr., ⟦pour le trône⟧, ou ⟦le siège, le tribunal du gouverneur⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Et ils laissèrent⟧, etc. ; ils ne bâtirent pas la partie de Jérusalem qui s’étendait jusqu’au mur, etc., parce qu’elle n’avait pas été détruite."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Les murs de la piscine de Siloé⟧. Sur la piscine de Siloé, voir la note sur Jean, 9, 7."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Bethsur⟧. Voir 2 Paralipomènes, 11, 7. – ⟦La piscine qui a été construite avec un grand travail et jusqu’à la maison des forts⟧. La Vulgate a traduit ici les noms propres, celui de la piscine qui s’appelait Asouiah, et celui de Beth-Gibborim."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Hommes⟧ ; hébraïsme, ⟦pour habitants⟧."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Ophel⟧. Voir 2 Paralipomènes, 27, 3. – ⟦La porte des eaux⟧, à l’est de Jérusalem."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦Depuis la porte des chevaux⟧, à l’est du côté du Temple."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Sa trésorerie⟧ ; c’est-à-dire le logement qu’il occupait comme trésorier. – * ⟦La porte des Juges⟧. Les Septante ont traduit la porte Maphekad. Ce n’était pas une porte de la ville, mais du temple. – ⟦La chambre de l’angle⟧ était la salle haute d’une tour située probablement à l’angle sud-est, à l’endroit où se terminait le mur d’Ophel."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦À la porte du troupeau⟧. C’est là qu’on avait commencé à bâtir, comme le dit le premier verset du chapitre. Le mur était donc ainsi complet autour de la ville."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/4": {
+   "10": [
+    [
+     "",
+     "⟦De celui qui porte⟧ ; de ceux qui portent la terre et les pierres."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦De ceux qui bâtissaient⟧, etc. On ne peut expliquer ces participes mis au génitif dans la Vulgate qu’en les considérant comme suppléments du mot ⟦la moitié⟧, qui se trouve dans le verset précédent, et qui est en même temps sujet des singuliers ⟦faisait, tenait⟧, car, sans cette supposition, ces singuliers deviennent eux-mêmes inexplicables."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Pour se laver⟧, par un motif de propreté, ou de soumission à la loi, qui imposait des purifications en certaines circonstances."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/5": {
+   "1": [
+    [
+     "",
+     "⟦Contre leurs frères⟧, les Juifs, qui, étant riches, ne leur donnaient aucun secours."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Engageons⟧ ; c’est ce verbe, exprimé au verset précédent qui gouverne les accusatifs ⟦domus⟧, etc., de la Vulgate."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Donnez-le pour eux⟧. En dédommagement des usures que vous exigez d’eux, payez pour eux le centième d’argent, etc., qu’ils doivent payer au roi, comme tribut."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Mon vêtement⟧. Le terme hébreu aussi bien que le mot latin de la Vulgate signifie proprement ⟦sein, poitrine⟧, et par extension la partie du vêtement qui les couvre."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Depuis l’an vingt jusqu’à l’an trente-deux du roi Artaxerxès⟧, de 450 à 438 avant Jésus-Christ."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/6": {
+   "2": [
+    [
+     "",
+     "* ⟦Dans la campagne d’Ono⟧, dans la tribu de Benjamin, au nord de Jérusalem."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Je fortifiai⟧, etc., c’est-à-dire, je me suis appliqué au travail avec encore plus de courage et plus d’ardeur."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Sémaia⟧, était de la race sacerdotale (voir 1 Paralipomènes, 24, 18) ; mais un faux prophète, vendu à Sanaballat et aux Samaritains (voir verset 12)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Semblable à moi⟧ ; un chef du peuple comme moi. – ⟦Et quel homme⟧, étant laïque, comme moi, pourrait entrer dans le temple, sans être puni de mort pour sa témérité ? Ceux qui prétendent que Néhémias était prêtre entendent ainsi ce passage : Quel homme dans ma position chercherait à se réfugier dans le temple pour sauver sa vie ?"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦En considérant⟧, etc. ; littér. : ⟦Eu égard à Tobie et à Sanaballat, selon leurs œuvres telles⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Élul⟧ commençait à la nouvelle lune d’août."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/7": {
+   "1": [
+    [
+     "",
+     "Voir Ecclésiastique, 49, 15."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦D’assembler⟧ ; littér. et par hébraïsme, ⟦et j’assemblai⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir 1 Esdras, 2, 1. – ⟦Les fils de la province⟧, etc. Voir 1 Esdras, 2, 1."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir, pour ce verset et les suivants, 1 Esdras, 2, 3."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "D⟦’un autre Nébo⟧ ; c’est-à-dire différente de l’autre ville de Nébo mentionnée dans Nombres, 32, 3 ; Isaïe, 15, 2, etc."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "⟦Thelharsa⟧, etc. Voir 1 Esdras, 2, 59."
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "* ⟦Leur écrit⟧, leur inscription."
+    ]
+   ],
+   "65": [
+    [
+     "",
+     "⟦Sur Athersatha⟧, et de choses très saintes. Voir 1 Esdras, 2, 63."
+    ]
+   ],
+   "69": [
+    [
+     "",
+     "Jusqu’ici on a rapporté ce qui était écrit dans le mémoire du dénombrement ; dans ce qui suit, c’est l’histoire d Néhémias que l’on fait."
+    ],
+    [
+     "",
+     "Cette parenthèse ne se trouve ni dans l’hébreu, ni dans aucune autre des anciennes versions. Il y a de bons manuscrits latins qui ne la portent pas, d’autres la lisent à la marge. – ⟦Jusqu’ici⟧, c’est-à-dire depuis le verset 6 jusqu’au verset 69."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/8": {
+   "1": [
+    [
+     "",
+     "⟦Le septième mois⟧ commençait à la nouvelle lune de septembre. – * ⟦La porte des eaux⟧, à l’est de Jérusalem."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Athersatha⟧. Voir 1 Esdras, 2, 63."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/9": {
+   "1": [
+    [
+     "",
+     "⟦Dans le jeûne⟧, etc., c’est-à-dire jeûnant, revêtus de cilices, et ayant de la poussière sur la tête."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦De tout fils étranger⟧ ; hébraïsme, pour ⟦de tout étranger⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ils confessaient⟧. C’est le vrai sens de la Vulgate aussi bien que de l’hébreu. Seulement l’expression ⟦leurs péchés⟧ est sous-entendue ici, tandis qu’elle est exprimée dans le verset précédent."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Depuis l’éternité⟧, etc. ; de siècle en siècle, toujours. – ⟦Le nom de votre gloire⟧ ; hébraïsme, pour ⟦votre nom glorieux⟧."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 11, 31. – ⟦Du feu⟧. Selon une tradition des Juifs, les Chaldéens voulurent faire brûler Abraham. Saint Jérôme semble avoir rejeté d’abord cette tradition comme fabuleuse, mais il l’a adoptée plus tard. Cependant on entend communément ici par le ⟦feu des Chaldéens⟧, la ville ⟦Ur⟧ ou ⟦Our⟧ qui en hébreu signifie en effet ⟦feu, flamme⟧. – ⟦Le nom d’Abraham⟧. Voir Genèse, 17, 5."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Des signes et des merveilles sur Pharaon⟧ par les plaies d’Égypte, racontées dans l’Exode, et par tous les miracles qui accompagnèrent la sortie d’Égypte et le séjour dans le désert du Sinaï."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Vous leur avez montré⟧, etc. Vous leur avez enseigné que le sabbat était consacré à honorer votre saint nom."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Inflexible⟧ ; qui se refuse à supporter le joug ; image tirée d’un animal indomptable."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Un veau jeté en fonte⟧, le veau d’or."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Hésébon⟧. Voir Nombres, 21, 25. – ⟦Basan⟧. Voir Nombres, 21, 33."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Des sauveurs⟧, les juges d’Israël, qui affranchirent le peuple de l’oppression."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "* ⟦Depuis les jours du roi d’Assur⟧, Théglathphalasar et ses successeurs qui emmenèrent les Israélites en captivité."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Vous avez accompli la vérité⟧, en réalisant vos promesses."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦La grande bonté⟧, etc. D’autres traduisent conformément à l’hébreu : ⟦Les biens abondants⟧, ou ⟦l’abondance des biens⟧."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Ils dominent sur nos corps⟧ par les corvées qu’ils exigent de nous."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/10": {
+   "1": [
+    [
+     "",
+     "⟦Athersatha⟧. Voir 1 Esdras, 2, 63."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Un jour sanctifié⟧ ; consacré à quelque fête religieuse. – ⟦Nous abandonnerons⟧, etc. ; c’est-à-dire pendant chaque septième année nous ne cultiverons pas la terre, nous ne sèmerons pas, etc. Voir Lévitique, 25, 4 et suiv. – ⟦Nous abandonnerons⟧, etc. ; c’est-à-dire nous n’exigerons d’aucune main, qu’elle paye ce qui nous sera dû. Comparer à Deutéronome, 15, 2."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Les choses sanctifiées⟧ ; probablement l’huile, l’encens, etc. ; selon d’autres, ce sont les sacrifices pacifiques, ou bien les autres fêtes. – * ⟦Pour le péché⟧. Le sacrifice expiatoire du péché."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "* ⟦Pour l’offrande des bois⟧ nécessaires aux sacrifices dans le temple. Avant la captivité, les Gabaonites ou Nathinéens étaient chargés de procurer le bois pour les besoins du culte, mais maintenant ils n’étaient plus assez nombreux et les Juifs furent obligés de le fournir à tour de rôle."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦Nous promîmes et nous jurâmes⟧. Ces deux verbes, exprimés au vers. 29, sont sous-entendus ici. Ils ne sauraient dépendre de ⟦nous jetâmes le sort⟧ (voir verset 34), parce que l’offrande des prémices dont il s’agit ici était expressément ordonnée par la loi."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Et le prêtre⟧, etc. ; c’est-à-dire qu’il y aura toujours un prêtre chargé d’inspecter les dîmes que les Lévites recevront, afin d’en prendre la dixième partie pour les prêtres, selon ce qui est prescrit par Moïse (voir Nombres, 18, 26-27). – Par ⟦le lieu où on garde le trésor⟧, lieu que souvent on appelle simplement trésor, on entend des espèces de greniers ou de magasins dans lesquels on rassemblait toutes les choses saintes et toutes celles qui étaient consacrées au service du temple."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/11": {
+   "5": [
+    [
+     "",
+     "⟦Du Silonite⟧. L’article déterminatif qui se trouve dans le texte hébreu ne permet pas une autre traduction. Il s’agissait sans doute d’un homme de Silo, assez connu d’ailleurs pour que l’écrivain sacré n’eût pas besoin de le désigner par son nom propre."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Les princes des pères⟧ ; c’est-à-dire les princes des familles."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Dans Ophel⟧. Voir 2 Esdras, 4, 26."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Comme nous l’avons déjà remarqué, ⟦les filles⟧ d’une ville sont ordinairement les bourgs, les villages qui en dépendent."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Asor⟧, près de Jérusalem, au nord."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "* ⟦La vallée des Ouvriers⟧. Voir la note sur 1 Paralipomènes, 4, 14."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Des Lévites⟧, etc. Un certain nombre de Lévites avaient leurs possessions dans les tribus de Juda et de Benjamin."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/12": {
+   "22": [
+    [
+     "",
+     "* ⟦Darius, le Perse⟧, Darius II, surnommé Nothus, qui régna de l’an 424 à l’an 404 avant J-C."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Se purifièrent⟧, etc., selon les prescriptions de la loi. Voir Nombres, 8, 6-7."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Vers la porte du fumier⟧, au sud de Jérusalem."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦Ses frères⟧ ; c’est-à-dire les frères de Zacharie. – * ⟦À la porte de la fontaine⟧, au sud-est de Jérusalem."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "* ⟦La porte d’Éphraïm⟧, au nord de Jérusalem. – ⟦La porte ancienne⟧, à l’angle au nord-est. – ⟦La porte des poissons⟧, au nord. – ⟦La porte du troupeau⟧, au nord-est. – ⟦La porte de la prison⟧, à l’est."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "⟦Sanctifier⟧ signifie proprement en hébreu séparer un objet de l’usage commun et profane pour l’employer à un usage sacré et divin. Mais, en employant l’hypallage, l’écrivain sacré attribue ici à la personne un sens qui appartient à la chose. Ainsi, au lieu de dire que le peuple d’Israël sanctifia les dîmes pour les Lévites, il dit qu’il sanctifia les Lévites. D’où il suit que le sens de ce passage est que le peuple d’Israël donna aux Lévites ce qui leur était dû des choses saintes d’après la loi (voir Nombres, chapitre 18), et que les Lévites à leur tour donnèrent aux prêtres une partie de ce qu’ils recevaient, toujours d’après la loi mosaïque."
+    ]
+   ]
+  },
+  "commentary/vigouroux/ne/13": {
+   "1": [
+    [
+     "",
+     "Voir Deutéronome, 23, 3."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Avant⟧ ; c’est le sens de super, expliqué par l’hébreu."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Il lui fit⟧, littér., ⟦il se fit⟧. L’hébreu peut signifier l’un et l’autre ; mais par les vers. 7 et 8, on voit que c’est Éliasib qui fit à Tobie un trésor."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Au bout d’un certain temps⟧, littér. ⟦à la fin de jours⟧. L’absence de l’article déterminatif dans le texte hébreu ne permet aucune traduction opposée à la nôtre. – ⟦Je priai le roi⟧, de me permettre de retourner à Jérusalem."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Les trésors⟧. Voir, sur ce mot, 2 Esdras, 10, 38."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Mes miséricordes⟧, c’est-à-dire mes actes de bonté, mes bonnes œuvres."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* Toutes les œuvres énumérées ici sont interdites le jour du sabbat."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Au jour du sabbat⟧. Selon l’hébreu et les Septante : ⟦avant le sabbat⟧ ; c’est-à-dire le soir qui précédait le sabbat."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦La langue d’Azot⟧ ; la langue de leurs mères, dialecte de l’hébreu. – ⟦La langue juive⟧ ; le pur juif. – * ⟦La langue d’Azot⟧ devait être la langue des Philistins, c’est-à-dire une langue aryenne pour le fonds, puisque les Philistins étaient de race aryenne, et par conséquent très différente des langues hébraïque et araméenne, au moins à l’origine. Par la suite des temps, elle avait dû adopter beaucoup de mots sémitiques."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voir 3 Rois, 3, 1 ; 11, 1, 4."
+    ]
+   ]
+  }
+ }
+}

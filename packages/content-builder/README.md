@@ -14,7 +14,7 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
-| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les sources de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Sans textes (clone, CI) : valide et vide. Ne télécharge jamais. |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les sources de `content/bibliotheque` et de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Dans un clone et en CI : les textes du dépôt seulement. Ne télécharge jamais. |
 | `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
 | `npm run contenu:eglises` | Refait les relevés de Confessio et d'OpenStreetMap dans `content/private/bibliotheque` (réseau). Règles : `docs/eglises.md`. |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
@@ -160,7 +160,8 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
 Seconde base, à part du latin. Conception : `docs/architecture.md`, « La bibliothèque » ; schéma et forme des fichiers :
 `docs/modele-de-donnees.md` ; droits : `docs/sources-et-droits.md`, ADR 0011, 0012 et 0016.
 
-Textes, tous dans `content/private/`, ignoré par Git :
+Textes, dans `content/private/`, ignoré par Git, sauf les sources admises dans le dépôt, dans `content/bibliotheque/<id>/`
+(`isVersioned`, `library-sources.ts` ; ADR 0016, note du 28 décembre 2026) :
 
 | Dossier | Fichiers | Entre dans |
 |---|---|---|
@@ -171,7 +172,8 @@ Textes, tous dans `content/private/`, ignoré par Git :
 | Module | Rôle |
 |---|---|
 | `assemble-library.ts`, `library-assembly.ts` | La commande, et la construction, une seule pour les deux versions : choisir les sources selon leur fiche, écrire, relire, dire les comptes |
-| `library-sources.ts` | Le catalogue : chaque source, ce qu'elle apporte, sa mention |
+| `library-sources.ts` | Le catalogue : chaque source, ce qu'elle apporte, sa mention, et si ses textes sont admis dans le dépôt |
+| `versioned-texts.ts` | Les textes admis dans le dépôt, pour `verifier-droits` : la liste blanche, et une fiche publiable pour chacun |
 | `library-files.ts` | Lecture des fichiers d'une source, validée par zod |
 | `bible-books.json` | Les 73 livres, dans l'ordre de la Vulgate |
 | `church-emails.ts` | Ôte les adresses électroniques des documents `churches/…`, quelle que soit la source |
@@ -195,7 +197,8 @@ Textes, tous dans `content/private/`, ignoré par Git :
   `content/private/` ne changent pas. Numéros de téléphone et noms de prêtres restent : au propriétaire d'en décider.
 - Mêmes sources, mêmes octets.
 - **Ajouter une source** : sa fiche dans `content/sources/`, une ligne dans `library-sources.ts`, ses fichiers dans
-  `content/private/bibliotheque/<id>/`. Accord du propriétaire d'abord, comme pour toute source.
+  `content/private/bibliotheque/<id>/`. Accord du propriétaire d'abord, comme pour toute source. Pour l'admettre dans le dépôt :
+  `content/bibliotheque/README.md`. Une source présente dans les deux dossiers arrête la construction.
 
 Mesures : `docs/modele-de-donnees.md`, « La bibliothèque ».
 
@@ -210,9 +213,11 @@ Mesures : `docs/modele-de-donnees.md`, « La bibliothèque ».
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base : par son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et leurs fichiers
     annexes) ou par son en-tête (`SQLite format 3`) ;
-  - se trouve sous `content/` sans être une fiche `content/sources/*.json` ou un `README.md` ;
+  - se trouve sous `content/` sans être une fiche `content/sources/*.json`, un `README.md`, ou un `.json` (ou `LICENCE.md`) d'une
+    source admise de `content/bibliotheque/` ;
   - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema`) ou un fichier binaire
     (octet nul dans les 8 000 premiers octets), absent de `assets.json` ;
+- une source de `content/bibliotheque/` n'a pas de fiche valide, ou sa fiche n'est pas publiable ;
 - `content/build/public.sqlite` existe et :
   - n'est pas au schéma courant (version 2) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de

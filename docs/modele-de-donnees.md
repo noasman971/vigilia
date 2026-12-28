@@ -665,9 +665,10 @@ Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque �
 | Publique | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les sources au statut `libre` ou `licence_ouverte`, et rien d'autre |
 | Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée** |
 
-Une seule construction pour les deux (`src/library/library-assembly.ts` du constructeur). Les textes viennent de
-`content/private/bibliotheque/<id>/`, un dossier par source, jamais du dépôt : en CI, la publique est valide et vide.
-Ignorées par Git toutes les deux. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
+Une seule construction pour les deux (`src/library/library-assembly.ts` du constructeur). Les textes viennent de deux dossiers, un
+sous-dossier par source : `content/bibliotheque/<id>/`, dans le dépôt, pour les sources que le propriétaire y a admises, et
+`content/private/bibliotheque/<id>/`, hors du dépôt, pour les autres. En CI et dans un clone, la publique n'a que les premières.
+Les deux bases sont ignorées par Git. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
 
 | Table | Colonnes | Sens |
 |---|---|---|
@@ -706,8 +707,9 @@ Mesuré le 28 décembre 2026, sans le français de la messe, la liste des villes
 
 ### Fichiers de la bibliothèque
 
-Des JSON, dans `content/private/bibliotheque/<id>/` et ses sous-dossiers. Un fichier porte une ou plusieurs de ces clés ; une autre
-clé, ou un dossier absent du catalogue, arrête la construction.
+Des JSON, dans `content/bibliotheque/<id>/` ou `content/private/bibliotheque/<id>/` et leurs sous-dossiers. Un fichier porte une ou
+plusieurs de ces clés ; une autre clé, un dossier absent du catalogue, un dossier du dépôt qui n'y est pas admis, ou une source
+présente dans les deux, arrête la construction.
 
 | Clé | Contenu |
 |---|---|

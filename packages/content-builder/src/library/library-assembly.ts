@@ -1,5 +1,6 @@
 /**
- * Assemblage de la bibliothèque : les textes de content/private/bibliotheque, un dossier par source, et leurs fiches.
+ * Assemblage de la bibliothèque : les textes, un dossier par source, dans content/bibliotheque (ceux que le dépôt admet) ou
+ * content/private/bibliotheque (les autres), et leurs fiches.
  *
  * - « public » : les sources au statut publiable, et rien d'autre. C'est la seule qui se diffuse.
  * - « private » : toutes, et les textes donnés par le propriétaire (owner-texts.ts). Pour un essai sur son téléphone.
@@ -24,6 +25,7 @@ import {
 } from './library-database.ts';
 import {
   assertKnownFolders,
+  findSourceFolder,
   readBibleBooks,
   readLibraryFiles,
   type FileBible,
@@ -35,7 +37,7 @@ import { readOwnerTexts, type OwnerTexts } from './owner-texts.ts';
 import { claimDocument, describeSource, SOURCES_DOCUMENT } from './stored-sources.ts';
 
 export type LibraryAssembly = {
-  /** Lus : les fiches et content/private. Écrit : `publicLibrary` ou `privateLibrary`. */
+  /** Lus : les fiches, content/bibliotheque et content/private. Écrit : `publicLibrary` ou `privateLibrary`. */
   readonly paths: ContentPaths;
   readonly kind: LibraryKind;
   /** Reçoit chaque ligne du compte rendu. */
@@ -69,12 +71,12 @@ function readFolders(
   { paths, kind, report, catalogue = LIBRARY_SOURCES }: LibraryAssembly,
   sheets: readonly TextSource[],
 ): FolderReading {
-  assertKnownFolders(paths.privateLibraryTexts, catalogue);
+  assertKnownFolders(paths, catalogue);
   const entered: EnteredSource[] = [];
   const missing: LibrarySource[] = [];
   for (const source of catalogue) {
     const { id, credit = '', standsInFor } = source;
-    const directory = join(paths.privateLibraryTexts, id);
+    const directory = findSourceFolder(paths, id);
     const sheet = sheets.find((candidate) => candidate.id === id);
     if (sheet === undefined) {
       // Sans fiche, ses textes restent dehors ; ni fiche ni textes : cette source n'est pas encore là.
@@ -207,10 +209,11 @@ function readSources(assembly: LibraryAssembly) {
 }
 
 /**
- * Assemble une bibliothèque. Sans textes, elle est valide et vide : un clone du dépôt construit l'app.
+ * Assemble une bibliothèque. Sans textes, elle est valide et vide ; dans un clone, elle a ceux du dépôt.
  * @returns Le chemin du fichier écrit.
- * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu, fichier d'une autre forme, texte donné
- *   deux fois, base différente de ses sources : l'ancienne bibliothèque reste en place.
+ * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu ou non admis dans le dépôt, source dans les
+ *   deux dossiers, fichier d'une autre forme, texte donné deux fois, base différente de ses sources : l'ancienne bibliothèque
+ *   reste en place.
  */
 export function assembleLibrary(assembly: LibraryAssembly): string {
   const { paths, kind, report } = assembly;

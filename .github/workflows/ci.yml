@@ -149,7 +149,7 @@ jobs:
       - name: Construit la base publique
         run: npm run contenu:construire
 
-      # Aucun texte de la bibliothèque n'est dans le dépôt (ADR 0016) : ici, elle est valide et vide.
+      # Ici, elle n'a que les textes que le dépôt admet, content/bibliotheque (ADR 0016, note du 28 décembre 2026).
       - name: Assemble la bibliothèque
         run: npm run contenu:bibliotheque
 

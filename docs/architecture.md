@@ -134,7 +134,8 @@ fichiers : [modele-de-donnees.md](modele-de-donnees.md), « La bibliothèque » 
 ou on en retire un sans reconstruire la base de contenu, sans toucher à son empreinte ni à la comparaison avec Divinum Officium.
 
 ```
-content/private/bibliotheque/<source>/  textes, un dossier par source, ignorés par Git
+content/bibliotheque/<source>/          textes admis dans le dépôt : Glaire, la Chaîne d'or, les méditations
+content/private/bibliotheque/<source>/  les autres textes, un dossier par source, ignorés par Git
 content/sources/<source>.json           fiche, dans le dépôt : son statut décide si la source entre
    │  npm run contenu:bibliotheque
    ▼
@@ -147,7 +148,8 @@ apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'a
 src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
 
-**Aucun de ces textes n'est dans le dépôt**, même libre : le dépôt public n'a que les fiches.
+**Quatre sources seulement sont dans le dépôt** (ADR 0016, note du 28 décembre 2026) : la Bible Glaire, les deux parts de la Chaîne
+d'or et les méditations du chapelet. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
 
 **Une seule construction, deux versions.** `npm run contenu:bibliotheque -- --prive` prend toutes les sources, quel que soit leur
 statut, et écrit `content/private/bibliotheque.sqlite` : pour un essai sur son propre téléphone, jamais diffusée. Elle y ajoute ce que
@@ -160,12 +162,12 @@ le propriétaire a remis en fichiers (`content/private/bibles`, `content/private
   `library-assembly.ts` les réunit. Rien n'est téléchargé.
   - **Ce qui manque n'arrête rien.** Une source sans texte sur ce poste, ou sans fiche, reste dehors ; la commande le dit. Dans la
     version publique, les textes d'une source au statut non publiable ne sont même pas ouverts.
-  - **Une faute arrête tout** : fiche invalide, dossier inconnu, fichier mal formé, texte donné deux fois, Bible sans verset, fiche
+  - **Une faute arrête tout** : fiche invalide, dossier inconnu, source dans les deux dossiers, fichier mal formé, texte donné deux fois, Bible sans verset, fiche
     absente pour les fichiers remis par le propriétaire. La base s'écrit dans un fichier provisoire, puis le remplace : à la première
     faute, l'ancienne reste.
 - **Document `sources`** : la base dit elle-même d'où vient chaque texte. L'app en fait « Sources et licences ».
-- **Sans aucun texte** (clone public, CI) : la bibliothèque est valide et vide. L'app se construit et prie quand même, avec le même
-  dessin et les textes de la base publique.
+- **Dans un clone et en CI** : la bibliothèque n'a que les textes du dépôt. L'app garde le même dessin ; pour le reste, elle prend les
+  textes de la base publique. Sans aucun texte, la bibliothèque serait valide et vide, et l'app se construirait encore.
 - **Droits** : `verifier-droits` contrôle `content/build/bibliotheque.sqlite` : statut de chaque source d'après sa fiche, et aucun
   texte sans source. **Pas** la copie déjà dans l'app : voir [publication.md](publication.md).
 

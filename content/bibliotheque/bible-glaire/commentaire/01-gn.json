@@ -1,0 +1,2524 @@
+{
+ "documents": {
+  "commentary/vigouroux/gn": {
+   "introduction": [],
+   "notes": [],
+   "titles": {
+    "1": "Création du monde et de l’homme. Dieu soumet toutes les créatures à l’homme.",
+    "2": "Repos du septième jour. Description du Paradis. Création d’Ève. Institution du mariage.",
+    "3": "Tentation d’Ève par le serpent. Le péché et sa punition.",
+    "4": "Caïn et Abel ; leurs sacrifices. Caïn tue Abel. Descendants de Caïn. Seth, fils d’Adam. Énos, fils de Seth.",
+    "5": "Généalogie de Noé, remontant jusqu’à Adam, par les descendants de Seth.",
+    "6": "Multiplication et corruption générale des hommes. Prédiction du déluge. Construction de l’arche.",
+    "7": "Noé entre dans l’arche avec sa famille. Il y fait entrer les animaux. Le déluge.",
+    "8": "Les eaux se retirent. Noé sort de l’arche ; il offre un sacrifice à Dieu, et Dieu fait alliance avec lui.",
+    "9": "Alliance de Dieu avec Noé et sa postérité. Malédiction contre Cham et Chanaan. Bénédiction en faveur de Sem et de Japheth.",
+    "10": "Dénombrement des fils de Noé. Pays que chacun d’eux a possédé.",
+    "11": "Construction de la tour de Babel. Confusion des langues. Postérité de Sem.",
+    "12": "Vocation d’Abram, et promesse qui lui est faite. Son entrée en Égypte.",
+    "13": "Abram retourne d’Égypte dans la terre de Chanaan. Lot se sépare de lui. Abram reçoit de nouvelles assurances de la protection de Dieu.",
+    "14": "Guerre de Chodorlahomor contre les rois de la Pentapole. Abram délivre Lot. Melchisédech bénit Abram.",
+    "15": "Dieu promet un fils à Abram. Alliance de Dieu avec Abram.",
+    "16": "Abram épouse Agar. Fuite d’Agar. Naissance d’Ismael",
+    "17": "Dieu apparaît à Abraham ; il change son nom et celui de Saraï. Institution de la Circoncision. Promesse de la naissance d’Isaac.",
+    "18": "Apparition de trois anges à Abraham. Promesse de la naissance d’Isaac. Prédiction de la destruction de Sodome et de Gomorrhe.",
+    "19": "Lot reçoit les anges à Sodome ; il se sauve à Ségor. Destruction de Sodome et de Gomorrhe. Inceste des filles de Lot.",
+    "20": "Abraham se retire à Gérara. Abimélech enlève Sara ; il la rend à Abraham.",
+    "21": "Naissance d’Isaac. Agar est chassée. Alliance entre Abimélech et Abraham.",
+    "22": "Sacrifice d’Isaac. Dieu réitère ses promesses à Abraham. Dénombrement des enfants de Nachor, frère d’Abraham.",
+    "23": "Mort de Sara. Abraham achète une caverne pour l’enterrer.",
+    "24": "L’intendant de la maison d’Abraham va en Mésopotamie demander une femme pour Isaac ; il obtient Rébecca.",
+    "25": "Abraham épouse Cétura. Dénombrement des enfants nés de ce mariage. Mort d’Abraham. Postérité d’Ismaël ; sa mort. Naissance d’Ésaü et de Jacob. Ésaü vend son droit d’aînesse.",
+    "26": "Voyage d’Isaac à Gérara ; son retour à Bersabée ; son alliance avec Abimélech. Mariage d’Ésaü.",
+    "27": "Jacob surprend la bénédiction d’Ésaü. Menace d’Ésaü contre Jacob, qui se retire en Mésopotamie.",
+    "28": "Jacob quitte la maison de son père pour se retirer en Mésopotamie. Ésaü épouse Mahéleth, fille d’Ismaël. Vision de Jacob à Béthel.",
+    "29": "Jacob sert Laban pendant sept ans pour épouser Rachel ; mais Laban lui donne Lia. Il sert encore sept ans pour avoir Rachel. Naissance de Ruben.",
+    "30": "Naissance de Dan, de Nephtali, de Gad, d’Aser, d’Issachar, de Dina et de Joseph. Accord de Jacob et de Laban.",
+    "31": "Fuite de Jacob. Laban le poursuit. Alliance entre eux.",
+    "32": "Jacob fait annoncer son retour à Ésaü ; celui-ci vient au-devant de lui. Lutte de Jacob avec un ange.",
+    "33": "Rencontre de Jacob et d’Ésaü. Jacob se retire à Socoth, et de là il se rend à Sichem.",
+    "34": "Dina, fille de Jacob, est violée par Sichem, fils d’Hémor. Siméon et Lévi égorgent les Sichémites.",
+    "35": "Voyage de Jacob à Béthel. Naissance de Benjamin. Dénombrement des fils de Jacob. Mort d’Isaac.",
+    "36": "Dénombrement des descendants d’Ésaü.",
+    "37": "Jalousie des fils de Jacob contre Joseph, leur frère ; ils le vendent, et il est mené en Égypte.",
+    "38": "Juda marie successivement deux de ses fils à Thamar. Naissance de Phares et de Zara.",
+    "39": "Joseph mérite la confiance de son maître Putiphar ; mais il est accusé par sa femme et mis en prison.",
+    "40": "Le grand échanson et le grand panetier du roi d’Égypte sont mis en prison. Joseph explique leurs songes.",
+    "41": "Songes de Pharaon expliqués par Joseph. Élévation de Joseph. Naissance de Manassé et d’Éphraïm. Stérilité en Égypte.",
+    "42": "Arrivée des frères de Joseph en Égypte. Joseph fait arrêter Siméon, et ne renvoie les autres qu’à condition qu’ils amèneront Benjamin.",
+    "43": "Retour des frères de Joseph en Égypte avec Benjamin. Joseph leur fait un festin.",
+    "44": "Joseph fait mettre sa coupe dans le sac de Benjamin. Il traite ses frères comme des voleurs. Juda s’offre à demeurer esclave à la place de Benjamin.",
+    "45": "Joseph se fait connaître à ses frères. Ceux-ci s’en retournent vers Jacob chargés de présents.",
+    "46": "Jacob vient en Égypte ; dénombrement de ses enfants. Entrevue de Jacob et de Joseph.",
+    "47": "Jacob arrive avec sa famille en Égypte. Pharaon leur donne la terre de Gessen. Maladie de Jacob.",
+    "48": "Jacob bénit Éphraïm et Manassé ; il laisse à Joseph le champ voisin de Sichem.",
+    "49": "Dernières paroles de Jacob. Il prédit à chacun de ses fils ce qui doit lui arriver. Il meurt.",
+    "50": "Obsèques de Jacob. Mort de Joseph."
+   }
+  },
+  "commentary/vigouroux/gn/1": {
+   "1": [
+    [
+     "",
+     "Voir Psaumes, 32, 6 ; 135, 5 ; Ecclésiastique, 18, 1 ; Actes des Apôtres, 14, 14 ; 17, 24. – ⟦Au commencement⟧ ; c’est-à-dire rien n’existant encore que Dieu seul. – Voir à la fin du volume la note 1 sur la cosmogonie mosaïque."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Hébreux, 11, 3. – Littér. : ⟦Que lumière soit, et lumière fut⟧. Par ⟦lumière⟧, il faut entendre ici le fluide ⟦lumineux⟧ dont les astres sont devenus les moteurs."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le mot ⟦firmament⟧ de la Vulgate, aussi bien que l’hébreu ⟦expansion⟧, ⟦étendue⟧ signifie l’atmosphère, qui non seulement divise les eaux des nuées que les vapeurs y forment, de celles de la terre, mais qui pesant sur les eaux des mers, les maintient et les affermit dans leur état liquide et dans leurs limites."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Psaumes, 135, 5 ; 148, 4 ; Jérémie, 10, 12 ; 51, 15."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Job, 38, 4 ; Psaumes, 32, 7 ; 88, 12 ; 135, 6."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Faisant du fruit ;⟧ portant déjà du fruit, chargés de leurs fruits. – ⟦Selon leur espèce⟧ : littér. ⟦Selon son genre⟧. Ces deux mots sont souvent confondus dans la Vulgate ; le texte hébreu porte partout le même terme, que l’on rend généralement par espèce."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Psaumes, 135, 7. – Le soleil et la lune ne sont pas, il est vrai, les deux plus grands astres, bien qu’ils nous paraissent tels ; mais ils sont les deux plus grands ⟦luminaires⟧, puisque, de tous les globes célestes, ce sont ceux qui répandent le plus de lumière."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Dieu fit deux grands luminaires.⟧ « Le soleil et la lune ne sont pas les deux plus grands corps célestes ; ils sont néanmoins les deux plus grands ⟦luminaires⟧ (relativement à nous), puisque ce sont ceux de tous les astres qui répandent le plus de lumière sur la terre. » – ⟦Pour présider au jour.⟧ « Moïse dit que le soleil est destiné à présider au jour, comme la lune et les étoiles sont destinées à éclairer la nuit, afin d’ôter aux Israélites la tentation d’adorer ces corps inanimés (comme le faisaient les peuples voisins), voir Deutéronome, 4, 19. » (Duclot.)"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Les Hébreux appelaient les poissons ⟦reptiles⟧, parce qu’ils n’ont généralement point de pieds et qu’ils se traînent sur leur ventre. – ⟦D’une âme vivante ;⟧ c’est-à-dire doués du principe vital, animés."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voir Genèse, 5, 1 ; 9, 6 ; 1 Corinthiens, 11, 7 ; Colossiens, 3, 10. – Faisons marque évidemment la pluralité des personnes en Dieu. – ⟦À notre image⟧, etc. L’homme est fait à l’image de Dieu en ce qu’il est doué d’une âme immatérielle, immortelle, intelligente, libre, capable de sagesse, de vertu et de béatitude, c’est-à-dire, de voir Dieu et d’en jouir. – * « Dieu, dit Bossuet, a formé les autres animaux en cette sorte : ⟦Que la terre, que les eaux produisent les plantes et les animaux⟧, et c’est ainsi qu’ils ont reçu l’être et la vie. Mais Dieu, après avoir mis en ses mains toutes puissantes la boue dont le corps humain a été formé, il n’est pas dit qu’il en ait tiré son âme, mais il est dit ⟦qu’il inspira sur sa face un souffle de vie, et c’est ainsi qu’il a été fait une âme vivante⟧. Dieu fait sortir chaque chose de ses principes : il produit de la terre les herbages et les arbres avec les animaux, qui n’ont d’autre vie qu’une vie terrestre et purement animale : mais l’âme de l’homme est tirée d’un autre principe, qui est Dieu. C’est ce que veut dire ce souffle de vie, que Dieu tire de sa bouche pour animer l’homme : ce qui est fait à la ressemblance de Dieu ne sort point des choses matérielles ; et cette image n’est point cachée dans ces bas éléments pour en sortir, comme fait une statue de marbre ou de bois. L’homme a deux principes : selon le corps, il vient de la terre ; selon l’âme, il vient de Dieu seul ; et c’est pourquoi, dit Salomon, pendant que le corps ⟦retourne à la terre d’où il a été tiré, l’esprit retourne à Dieu qui l’a donné⟧. »"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir Sagesse, 2, 23 ; Ecclésiastique, 17, 1 ; Matthieu, 19, 4."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voir Genèse, 8, 17 ; 9, 1. – * ⟦Remplissez la terre⟧, parce que la terre est faite pour l’homme. La terre « tient dignement son rang [au milieu des astres] par la suprême harmonie de toutes ses parties et de tous ses mouvements ; planète aux allures rythmiques, elle est en petit le représentant des mondes. Carl Ritter caractérisait la terre comme étant la planète du juste milieu. La plasticité du globe terrestre offrait, disait-il, plus d’harmonie que celle des autres planètes ; les aspérités qui en hérissent la surface sont moins accentuées que celles qui existent sur Vénus et sur la lune. N’étant ni trop voisine ni trop éloignée du soleil, la terre n’est exposée qu’à une chaleur modérée ; elle n’a qu’un seul satellite, pendant que d’autres planètes en ont jusqu’à 8 ou n’en ont pas du tout. Elle représente en toutes choses une sorte de terme moyen également éloigné de tous les extrêmes et cet équilibre admirable des conditions d’existence de la terre semble indiquer un développement individuel qui s’est harmonisé d’une manière définitive avec le système solaire tout entier et qui fait de la terre le séjour prédestiné de l’homme. » (Radau.)"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir Genèse, 9, 3."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voir Ecclésiastique, 39, 21 ; Marc, 7, 37."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/2": {
+   "2": [
+    [
+     "",
+     "Voir Exode, 20, 11 ; 31, 17 ; Deutéronome, 5, 14 ; Hébreux, 4, 4."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Qu’il avait créé et fait⟧, littéralement, ⟦qu’il avait créé pour faire ;⟧ c’est-à-dire pour le façonner et le disposer. – * Voir à la fin du volume la note 2 sur la date de la création du monde, et la note 3 sur la date de la création de l’homme."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir 1 Corinthiens, 15, 45. – * ⟦Le Seigneur Dieu forma donc l’homme⟧, Adam, ⟦du limon⟧ de la terre. Le nom d’⟦Adam⟧, qui signifie ⟦rouge⟧, paraît rappeler l’origine terrestre de son corps, la terre rouge, en hébreu, ⟦adâmâh⟧, d’où il fut tiré."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦L’arbre de vie et l’arbre de la science du bien et du mal.⟧ Voir la note sur le verset 17."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Ecclésiastique, 24, 35."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Éthiopie⟧, pays de Cousch, en Asie, non en Afrique."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* Voir à la fin du volume la note 4 sur le Paradis terrestre."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Et il lui commanda⟧, etc. « Le Seigneur, dit S. Jean Chrysostome, pour faire connaître à l’homme dès le commencement que celui qui avait créé toutes choses était aussi son créateur, lui imposa un commandement facile à observer… Il lui défendit de manger du fruit d’un seul arbre et le menaça, en cas de désobéissance, d’un grave châtiment pour le forcer à reconnaître qu’il avait un maître à la libéralité duquel il devait tous les biens dont il jouissait. »"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Tu mourras de mort⟧ ; hébraïsme, pour ⟦tu mourras sans rémission, inévitablement⟧. Le sens est : Tu deviendras nécessairement sujet à la mort, mortel, d’immortel que tu es par ta nature. – * ⟦L’arbre de la science du bien et du mal,⟧ d’après la doctrine des saints Pères, fut ainsi appelé bien plus en raison du précepte dont il fut l’objet qu’en raison de ses propriétés naturelles. « Cet arbre est ainsi nommé, dit S. Jean Chrysostome, non pas parce qu’il a donné à l’homme la science du bien et du mal, mais parce qu’il a été l’instrument de sa désobéissance et qu’il a introduit ainsi la connaissance et la honte du péché… L’Écriture appelle cet arbre l’arbre de la science du bien et du mal, parce qu’il devait être pour l’homme une occasion de péché ou de mérite. » Ce qui est dit de l’arbre de la science du bien et du mal s’applique également à l’arbre de vie."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir 1 Corinthiens, 11, 9. – En remontant à l’étymologie des mots français ⟦homme⟧ et ⟦femme⟧, on y découvre la ressemblance qui existe en hébreu entre ⟦isch⟧, ⟦vir⟧, et son féminin ⟦ischschâ⟧, rendu dans la Vulgate par ⟦virago⟧. Les anciens Latins, en effet, disaient ⟦hemo⟧ au lieu de ⟦homo⟧. Or la lettre ⟦h⟧ n’est qu’une aspiration qu’on a souvent transcrite par un ⟦f⟧. Dans plusieurs provinces du midi, où le patois renferme une multitude d’expressions et même de locutions latines, on prononce le mot femme, ⟦hemme⟧, en aspirant fortement la lettre ⟦h⟧."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir Matthieu, 19, 5 ; Marc, 10, 7 ; Éphésiens, 5, 31 ; 1 Corinthiens, 6, 16."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/3": {
+   "1": [
+    [
+     "",
+     "Par le ⟦serpent⟧, il faut entendre dans tout le récit le ⟦démon⟧ qui a pris la forme de ce reptile. – * « Osons le dire, tout a ici en apparence un air fabuleux, dit Bossuet. Un serpent parle, une femme écoute ; un homme si parfait et si éclairé se laisse entraîner à une tentation grossière ; tout le genre humain tombe avec lui dans le péché et dans la mort : tout cela paraît insensé. Mais c’est ici que commence la vérité de cette sublime sentence de S. Paul : ⟦Ce qui est en Dieu une folie⟧ apparente ⟦est plus sage que la sagesse des hommes⟧… Ne regardons pas [la finesse du serpent] comme la finesse d’un animal sans raison, mais comme la finesse du diable, qui, par une permission divine, était entré dans le corps de cet animal. Comme Dieu paraissait à l’homme sous une forme sensible, il en était de même des anges… Il était juste, l’homme étant composé de corps et d’âme, que Dieu se fît connaître à lui selon l’un et l’autre, selon le sens comme selon l’esprit. Il en était de même des anges, qui conversaient avec l’homme, en telle forme que Dieu permettait et sous la figure des animaux. Ève ne fut donc point surprise d’entendre parler un serpent, comme elle ne le fut pas de voir Dieu même paraître sous une forme sensible. » – ⟦Pourquoi ?⟧ « Le tentateur procède par interrogation et tâche d’abord de produire un doute. La première faute d’Ève, c’est de l’avoir écouté et d’être entrée avec lui en raisonnement. La première faute de ceux qui errent, c’est de douter. » (Bossuet.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Nous mangeons⟧, etc. « Telle fut la réponse d’Ève, où il n’y a rien que de véritable, puisqu’elle ne fait que répéter le commandement du Seigneur. Il ne s’agit donc pas de bien répondre ou de dire de bonnes choses, mais de les dire à propos. Ève eut dû ne point parler du tout au tentateur, qui lui venait demander des raisons d’un commandement où il n’y avait qu’à obéir et non point à raisonner. » (Bossuet.)"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 2 Corinthiens, 11, 3. – ⟦Vous ne mourrez pas de mort.⟧ Voir un peu plus haut 2, 17. – * Le serpent « vit qu’Ève était éblouie de la nouveauté et que déjà elle entrait dans le doute qu’il lui voulait suggérer, il ne garde plus de mesures ; il flatte l’orgueil, il pique et excite la curiosité. L’orgueil entra avec ces paroles : ⟦Vous serez comme des dieux.⟧ Celles-ci : ⟦Vous saurez le bien et le mal⟧, excitèrent la curiosité. » (Bossuet.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Ecclésiastique, 25, 33 ; 1 Timothée, 2, 14. – * ⟦La femme vit⟧… « Ève commence à regarder ce fruit défendu et c’est un commencement de désobéissance. C’est vouloir être réduite que de se rendre si attentive à la beauté et au goût de ce qui lui avait été interdit. La voilà donc occupée des beautés de cet objet défendu et comme convaincue que Dieu était trop sévère de leur défendre l’usage d’une chose si belle, sans songer que le péché ne consiste pas à user des choses mauvaises par leur nature, puisque Dieu n’en avait point fait ni n’en pouvait faire de telles, mais à mal user des bonnes. Ces regards attentifs sur l’agrément et sur le bon goût de ce beau fruit firent entrer jusque dans la moelle des os l’amour du plaisir des sens. » – ⟦Et en donna à son mari.⟧ « Le serpent ne poussa pas plus loin la tentation du dehors ; et content d’avoir bien instruit et persuadé son ambassadeur, il laissa faire le reste à Ève séduite. Il lui avait parlé non seulement pour elle, mais encore pour son mari. Le démon ne se trompa pas en croyant que sa parole portée par Ève à Adam aurait plus d’effet que s’il la lui eût portée lui-même. (Adam) céda plutôt à Ève par complaisance que convaincu par ses raisons. Il ne voulut point contrister cette seule et chère compagne. À la fin il donna dans la séduction. » (Bossuet.)"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le serpent est celui des animaux que l’homme a le plus en horreur, et qu’il désire le plus de détruire. Le démon ayant élevé le serpent au-dessus de sa condition naturelle en l’embellissant par ses prestiges, en lui donnant une attitude plus noble, Dieu lui ôte ses qualités, et le réduit à la condition de ramper sur le ventre. – Le serpent se nourrit de semences et d’insectes qui se trouvent dans la terre. – La malédiction que Dieu prononce ici regarde tout à la fois et le serpent et le démon. Cette femme qui doit briser la tête du serpent est la très sainte Vierge, qui ruina l’empire du démon en donnant naissance à Jésus-Christ."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voir 1 Corinthiens, 14, 34. – ⟦Tes fatigues ;⟧ c’est-à-dire les incommodités qu’éprouve une femme enceinte, comme le malaise, les langueurs, les dégoûts, etc. – ⟦Tes grossesses ;⟧ ou plutôt, les douleurs, les tourments de la grossesse."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Le ⟦pain⟧ est mis souvent dans l’Écriture pour la ⟦nourriture⟧ en général. – « La souffrance infligée comme châtiment à la femme et le travail que doit subir Adam satisfont à la règle de la justice. En elle-même la loi du travail n’est point une loi de douleur et de souffrance ; c’est le péché, c’est la chute d’Adam qui fait ajouter la peine au travail, la sueur au pain que l’homme doit manger. » (A. Pellissier.)"
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Comme l’un de nous.⟧ Comparer à Genèse, 1, 26."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/4": {
+   "2": [
+    [
+     "",
+     "* Le nom d’⟦Abel⟧, qui s’est conservé en assyrien sous la forme ⟦habal⟧, signifie ⟦fils⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Hébreux, 11, 4."
+    ],
+    [
+     "",
+     "C’est la foi et la piété sincère d’Abel qui le rendirent, lui et ses dons, agréables à Dieu ; et c’est sans doute par le manque de ces sentiments que Caïn n’eut pas le même bonheur."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir Sagesse, 10, 3 ; Matthieu, 23, 35 ; 1 Jean, 3, 12 ; Jude, 1, 11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Un signe.⟧ On ignore en quoi il consistait."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Dans le pays…⟧ Le texte original appelle ce pays la terre de Nod, mais la situation en est inconnue."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Abel paissait aussi ses troupeaux (verset 2) ; mais Jabel fut le premier qui fit profession particulière de conduire des troupeaux."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Toutes sortes d’ouvrages d’airain et de fer.⟧ Conformément à ce qui est dit ici, l’archéologie nous montre en Asie le berceau des arts métallurgiques."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Le pronom personnel étant susceptible en hébreu du sens passif aussi bien que du sens actif, ⟦ma blessure⟧, ⟦ma meurtrissure⟧ peuvent signifier indistinctement ⟦la blessure⟧, ⟦la meurtrissure que j’ai faite⟧ ou ⟦que j’ai reçue⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/5": {
+   "1": [
+    [
+     "",
+     "Voir Genèse, 1, 27 ; 9, 6 ; Sagesse, 2, 23 ; Ecclésiastique, 17, 1."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Adam⟧ ; c’est-à-dire tiré de la terre."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 1."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La longue vie d’Adam ainsi que celle de tous les patriarches qui ont existé avant le déluge, se trouve confirmée par Manéthon et Bérose. Les Grecs supposent aussi, comme incontestable, que les premiers hommes vivaient incomparablement plus longtemps que nous. Enfin la longueur des règnes que les histoires des Indiens, des Chinois et des Persans assignent à leurs premiers rois, dépose également en faveur de la longévité des patriarches."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Marcher avec Dieu⟧, hébraïsme, pour : se conduire d’une manière irréprochable, parfaitement conforme à la volonté divine."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir Ecclésiastique, 44, 16 ; Hébreux, 11, 5."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voir à la fin du volume la note 5 sur la longévité des patriarches."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/6": {
+   "2": [
+    [
+     "",
+     "On entend communément par les ⟦fils de Dieu⟧ les descendants de Seth, auxquels on donna ce nom à cause de leur piété envers Dieu, et par les ⟦filles des hommes⟧, les filles de la race pervertie de Caïn."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Parce qu’il est chair ;⟧ c’est-à-dire qu’il se laisse emporter aux mouvements déréglés de la chair. – ⟦Et ses jours⟧, etc. Les hommes, à compter du moment de cette menace, n’avaient plus que cent vingt ans à vivre ; c’est-à-dire que Dieu leur accordait ce long temps pour faire pénitence."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Genèse, 8, 21 ; Matthieu, 15, 19."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les expressions ⟦se repentir⟧, ⟦être touché jusqu’au fond du cœur⟧, sont ici purement métaphoriques et signifient sous les emblèmes des affections humaines, le décret par lequel Dieu avait arrêté qu’il punirait les hommes obstinés dans leurs désordres et dans leur incrédulité."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Ecclésiastique, 44, 17. – ⟦Il marcha avec Dieu.⟧ Voir Genèse, 5, 22, 24."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Toute chair ;⟧ hébraïsme, pour ⟦tous les hommes⟧. Comparer à Isaïe, 40, 5."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Trois cents coudées⟧, environ 150 mètres ; ⟦cinquante coudées⟧, environ 25 mètres ; ⟦trente coudées⟧, environ 15 mètres, d’après la valeur de la coudée dans les derniers temps de l’histoire juive."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/7": {
+   "1": [
+    [
+     "",
+     "Voir Hébreux, 11, 7 ; 2 Pierre, 2, 5."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Selon la plupart des interprètes, dès avant le déluge, on distinguait les animaux que l’on offrait en sacrifice de ceux qu’on n’y offrait pas ; les premiers se nommaient ⟦purs⟧ et les autres ⟦impurs⟧. Quelques-uns pensent que ces dénominations s’appliquent aussi aux animaux qui servaient à la nourriture et à ceux dont on ne mangeait pas."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Matthieu, 24, 38 ; Luc, 17, 26 ; 1 Pierre, 3, 20."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les meilleurs chronologistes pensent qu’avant la sortie d’Égypte le second mois commençait à notre vingt et un octobre. Ainsi le dix-sept du second mois répondait à notre six novembre. Voy. notre ⟦Abrégé d’introduction aux livres de l’Ancien et du Nouveau Testament⟧, pag. 537-539, deuxième édition."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Ce jour-là même ;⟧ c’est-à-dire le dix-septième du second mois (verset 11). La Vulgate porte : ⟦Dans l’article (articulo) de ce jour-là⟧ ; idiotisme qui en hébreu a le sens que nous lui avons donné dans notre traduction."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Sagesse, 10, 4 ; Ecclésiastique, 39, 28 ; 1 Pierre, 3, 20."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/8": {
+   "4": [
+    [
+     "",
+     "⟦Au septième mois⟧ de l’année et non du déluge. – * ⟦Sur les montagnes de l’Arménie ;⟧ d’après une tradition fort répandue, sur le mont Ararat. La cime isolée à qui on a donné spécialement ce nom, l’Agri-Dhga, a 5350 mètres d’altitude et est située à 65 kilomètres au sud-ouest d’Érivan."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "L’expression ⟦jusqu’à ce que,⟧ comme on le voit dans une foule de passages, tant de l’Ancien que du Nouveau Testament, ne marque pas toujours qu’une chose se soit faite après un certain temps, mais simplement qu’elle ne s’est pas faite auparavant."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Genèse, 1, 22, 28 ; 9, 1, 7."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Genèse, 6, 5 ; Matthieu, 15, 19."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* Voir à la fin du volume la note 6 sur le Déluge."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/9": {
+   "1": [
+    [
+     "",
+     "Voir Genèse, 1, 22, 28 ; 8, 17."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Genèse, 1, 29."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Lévitique, 17, 14."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "En hébreu comme en arabe le mot ⟦âme⟧ se prend souvent pour ⟦vie⟧, ⟦personne⟧, ⟦individu⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Matthieu, 26, 52 ; Apocalypse, 13, 10."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 1, 28 ; 8, 17."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Isaïe, 54, 9."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Ecclésiastique, 43, 12. – On ne saurait conclure légitimement de ce verset que l’arc-en-ciel n’existait pas avant le déluge ; il prouve seulement que par l’institution de Dieu, ce phénomène doit être désormais un signe d’alliance qu’il fait avec les hommes."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* Voir à la fin du volume la note 7 sur l’arc-en-ciel."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir, sur le mot ⟦chair⟧, Genèse, 6, 12."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Ayant bu du vin.⟧ L’Arménie, où habitait alors probablement Noé, est très favorable à la culture de la vigne. Xénophon parle de l’excellent vin de ce pays. L’Asie est reconnue de tous comme la patrie de la vigne."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦L’esclave des esclaves⟧ ; hébraïsme, pour ⟦le plus vil des esclaves⟧. – Noé ne voulut pas maudire Cham qui avait reçu la bénédiction de Dieu au sortir de l’arche (vers. 1), mais bien Chanaan, le plus méchant de ses enfants. Noé était persuadé d’ailleurs que Cham serait plus sensible au malheur de son fils qu’il ne l’aurait été à sa propre disgrâce. – * Chanaan fut en effet l’esclave de ses frères et sentit tout le poids de la malédiction de Noé."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Béni le Seigneur, le Dieu de Sem !⟧ La bénédiction propre de Sem, c’est la connaissance du vrai Dieu. Sa race conserva fidèlement le culte du vrai Dieu dans la postérité d’Abraham, tandis que les descendants de Cham et de Japhet s’abandonnèrent à l’idolâtrie."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Que Dieu donne⟧, etc., c’est-à-dire que Dieu étende la race et les possessions de Japhet. – * « Nous voyons cette prophétie accomplie dans les Gentils, » dit S. Jean Chrysostome. Nous sommes des descendants de Japhet, qui habitons dans les tentes de Sem ; nous participons aux avantages spirituels de Sem."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/10": {
+   "1": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 5."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦C’est par eux⟧, etc., veut dire que les descendants de Japhet, énumérés aux vers. 2-4, se sont partagé entre eux les diverses contrées que les Hébreux appelaient les ⟦îles des nations⟧, c’est-à-dire des idolâtres (probablement les îles et les pays séparés de la Palestine et où les Hébreux ne pouvaient aller que par mer) ; qu’ils se sont établis dans ces contrées chacun selon sa langue, ses familles, et qu’ils ont formé des nations. Remarquons que tout ceci est dit par anticipation ; car ce n’est qu’après la construction de la tour de Babel (voir Genèse, 11, 9) qu’a eu lieu la dispersion des familles et la diversité des langues."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Devant le Seigneur ;⟧ aux yeux du Seigneur ; c’est-à-dire que le Seigneur lui-même le tenait pour fort chasseur."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Arach⟧ ou Érech et Orchoé, aujourd’hui Warka, sur la rive occidentale du bas Euphrate, au sud-est de Babylone."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Ninive⟧, capitale de l’Assyrie, sur le Tigre."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 17."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦C’est par elles,⟧ etc. Comparer, vers. 5. – Voir à la fin du volume la note 8 sur la table ethnographique."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/11": {
+   "2": [
+    [
+     "",
+     "Voir Sagesse, 10, 5. – * ⟦Dans la terre de Sennaar,⟧ en Babylonie."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Babel.⟧ Probablement sur l’emplacement du Birs-Nimroud actuel, sur les ruines de l’ancienne Babylone, capitale de la Babylonie."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 17."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 19."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voir Josué, 24, 2 ; 1 Paralipomènes, 1, 26."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦Ur des Chaldéens⟧, aujourd’hui Mugheir, dans l’ancienne Chaldée, à peu près à moitié distance entre Babylone et l’embouchure de l’Euphrate dans le golfe Persique. Ur était une ville considérable, où l’on cultivait les sciences et les arts et la littérature et où l’on adorait principalement la Lune sous le nom de dieu Sin."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voir Josué, 24, 2 ; 2 Esdras, 9, 7 ; Judith, 5, 7 ; Actes des Apôtres, 7, 2."
+    ],
+    [
+     "",
+     "⟦Haran⟧ est la même ville que ⟦Charan⟧, dont parle saint Étienne dans Actes des Apôtres, 7, 2, 4. – * Haran est situé au point d’intersection où se croisent les routes qui conduisent les caravanes aux gués de l’Euphrate d’une part, aux gués du Tigre de l’autre, sur le Bililk, affluent de l’Euphrate, dans une plaine qui était autrefois arrosée par de nombreux canaux."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/12": {
+   "1": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 3."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Genèse, 18, 18 ; 22, 18 ; Galates, 3, 8."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Hébreux, 11, 8."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les âmes ;⟧ pour les personnes, les individus. Comparer à Genèse, 9, 5."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦La vallée illustre⟧, en hébreu ⟦Moré⟧, la vallée située entre le mont Hébal et le mont Garizim, au cœur même de la Palestine. – ⟦Sichem⟧ est le site le plus beau de la Palestine centrale, le mieux arrosé de tout le pays ; on n’y compte pas moins de 27 sources. Les oliviers qui croissent rendent le paysage perpétuellement vert."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 13, 15 ; 15, 18 ; 26, 4 ; Deutéronome, 34, 4."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦À l’orient de Béthel.⟧ Béthel est sur la grande route qui conduit du nord-est au sud-ouest de la Palestine. Abram s’arrêta sur la montagne située au levant. De là il put jouir du spectacle de la Terre-Sainte presque entière : à l’est, au premier plan, la chaîne dentelée des collines de Jéricho ; dans le lointain, les montagnes de Moab ; entre les deux, la large vallée du Jourdain ; au sud et à l’ouest, l’œil domine les sombres collines de la Judée ; au loin, la chaîne méridionale sur une pente de laquelle est Hébron ; vers le nord, les collines qui séparent la Judée des riches plaines de Samarie."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Genèse, 20, 11. – Sara était véritablement sœur d’Abraham, étant fille du même père que lui. Voir Genèse, 20, 12. D’ailleurs le mot hébreu traduit par ⟦sœur⟧ signifie également ⟦cousine⟧, ⟦nièce⟧, et en général ⟦proche parente⟧. – ⟦Et que mon âme vive⟧ ; c’est-à-dire, et que je puisse ainsi sauver ma vie."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Pharaon⟧ n’est pas un nom propre, mais un titre. On ignore quel est le pharaon qui régnait en Égypte à l’époque d’Abraham."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/13": {
+   "1": [
+    [
+     "",
+     "⟦Vers la région australe⟧, dans la Palestine du sud."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Béthel.⟧ Voir la note sur Genèse, 12, 8."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Genèse, 12, 7."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Genèse, 36, 7."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Sodome et Gomorrhe⟧ étaient probablement au sud de la mer Morte, dans une partie qui fut submergée à l’époque de la catastrophe de ces deux villes. – ⟦Ségor⟧ était sans doute la première ville égyptienne qu’on rencontrait sur la frontière en allant du pays de Chanaan dans la vallée du Nil. – Sur le ⟦Jourdain⟧, voir l’Introduction au livre de ⟦Josué⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Genèse, 12, 7 ; 15, 18 ; 26, 4 ; Deutéronome, 34, 4."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Cette promesse de Dieu conférait à Abraham un droit authentique sur tout le pays de Chanaan. Quant à sa postérité, elle ne devait occuper ce pays qu’autant qu’elle serait fidèle, comme lui, à Dieu et à la religion. Cette condition se trouve clairement exprimée par l’Écriture elle-même. Voir en effet Lévitique, 18, 26, 28 ; Deutéronome, 4, 25-26 ; Isaïe, 48, 18-19. – Si l’on prend à la lettre l’expression ⟦pour toujours⟧, il ne faut pas oublier que la terre de Chanaan n’est ici que la figure de la Chanaan céleste, que doivent posséder ⟦éternellement⟧ les vrais enfants d’Abraham, qui auront imité sa foi et sa vertu. – Du reste, dans l’Écriture, ⟦pour toujours⟧ signifie souvent seulement pour longtemps."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Hébron⟧ est située sur le versant de trois montagnes et dans une vallée, à une hauteur de 850 mètres environ au-dessus de la Méditerranée, au milieu des montagnes de Juda, dans la Palestine méridionale. C’est l’une des plus anciennes villes de la terre de Chanaan ; elle s’appelait aussi Cariath-Arbé. La vallée au fond de laquelle est l’Hébron actuelle se dirige du nord au sud. Les coteaux sont encore aujourd’hui couverts de vignes qui produisent les plus beaux raisins de la terre de Juda. On y voit aussi des bosquets d’oliviers. Le tombeau des patriarches est à l’extrémité d’Hébron."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/14": {
+   "1": [
+    [
+     "",
+     "⟦Sennaar⟧, la Babylonie. – ⟦Pont⟧, en hébreu Ellassar, en Babylonie. – ⟦Chodorlahomor⟧, signifie probablement serviteur du dieu Lagamar ; il était roi d’Élam et conquérant. – ⟦Roi des nations⟧, en hébreu ⟦Goïm⟧, des nomades ou du pays de Guti dont le site est incertain."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Bala⟧, ⟦la même que Ségor⟧, autre que le Ségor mentionné dans ⟦Genèse⟧, 13, 10, probablement sur la côte orientale de la mer Morte, l’une des cinq villes de la vallée de Siddim. Elle appartint à Moab du temps des prophètes, aux Arabes après la captivité et à Arétas du temps des Apôtres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Astarothcarnaïm⟧, consacrée à Astarté, la déesse de la lune aux deux cornes ou au croissant, était située à l’est et non loin de la mer Morte. Dans les livres des Machabées, elle est appelée Carnaïm et Carnion. – ⟦Savé Cariathaïm⟧ était à l’est du Jourdain, mais sa position est inconnue."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Les Chorréens⟧ tiraient probablement leur nom du mot ⟦Khor⟧, ⟦trou⟧, ⟦caverne⟧, parce qu’ils habitaient des cavernes. On voit encore par centaines dans les environs de Pétra les cavernes qu’ils ont habitées ; quelques-unes sont encore habitées aujourd’hui. – ⟦Séir⟧, l’Idumée."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Misphat, le même lieu que Cadès.⟧ Voir Nombres, 20, 1. – ⟦Asason-Thamar⟧, appelée aussi Engaddi, dans le désert de Juda, à l’ouest de la mer Morte."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Et ils enlevèrent⟧, etc. ; c’est-à-dire quatre rois vainqueurs enlevèrent, etc."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Loth⟧, ⟦son frère,⟧ hébraïsme, pour ⟦son neveu⟧, ⟦son proche parent⟧. Comparer à Genèse, 12, 13. – ⟦Dan⟧, au nord de la Palestine."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Damas⟧, capitale de la Syrie, abondamment arrosée, et tout entourée de verdure, au milieu du désert."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Hébreux, 7, 1. – Cette oblation du pain et du vin faite par Melchisédech est une figure sensible du sacrifice de nos autels. – Par son double caractère de roi et de pontife, Melchisédech représente le Messie, et il a mérité de donner son nom au sacerdoce de la loi nouvelle, ⟦selon l’ordre de Melchisédech⟧. Voir Psaumes, 109, 4 ; ⟦Hébreux⟧, 6, 20."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Les âmes⟧ ; c’est-à-dire les personnes. Comparer à Genèse, 12, 5."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/15": {
+   "5": [
+    [
+     "",
+     "Voir Romains, 4, 18."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Romains, 4, 3 ; Galates, 3, 6 ; Jacques, 2, 23."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Abraham ne doute pas des promesses divines ; il demande seulement à Dieu de lui faire connaître la manière de les exécuter."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Jérémie, 34, 18."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 6. – ⟦Qu’on les réduira⟧ ; c’est-à-dire tes descendants ; mot représenté par ⟦ta postérité⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Tu iras… vers tes pères.⟧ La mort, d’après les idées des Hébreux, mettait fin au pèlerinage terrestre ; mourir, c’était ⟦retourner à ses pères, se réunir à son peuple⟧. Ces locutions remarquables, qui se lisent dans tous les livres de la Bible hébraïque et surtout dans le Pentateuque, « expriment plus qu’une inhumation ordinaire, dit M. Franz Delitzsch. De même que lorsqu’il est dit que les patriarches meurent rassasiés de jours, on indique par là non seulement le dégoût des misères de cette vie, mais aussi les aspirations à une vie meilleure, de même la réunion avec les ancêtres n’est pas seulement la réunion des corps, mais aussi la réunion des personnes. »"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Des Amorrhéens⟧, peuple chananéen qui, avant la conquête de la Palestine par les Israélites, occupait les montagnes de Juda à l’ouest de la mer Morte, et le royaume de Basan avec celui de Séhon à l’est du Jourdain."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Genèse, 12, 7 ; 13, 15 ; 26, 4 ; Deutéronome, 34, 4 ; 3 Rois, 4, 21 ; 2 Paralipomènes, 9, 26. – ⟦Depuis le fleuve d’Égypte⟧, le torrent qui sépare l’Asie de l’Afrique, l’ouadi el-Arisch. – ⟦Jusqu’au grand fleuve d’Euphrate⟧. L’Euphrate, un des plus grands fleuves de l’Asie occidentale, prend sa source dans l’Arménie, passe à Babylone et se mêle ensuite au Tigre avant de se jeter dans le golfe Persique. Son eau est bourbeuse, mais a un goût agréable, quand elle est purifiée. L’Euphrate est souvent appelé simplement dans l’Écriture « le grand fleuve, » sans l’addition du nom propre."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Les Cinéens,⟧ tribu qui habitait au sud-est de Chanaan. Du temps de Saül, ils étaient mêlés aux Amalécites. D’autres vivaient en nomades au nord de la Palestine, à l’époque des Juges. Quelques-uns habitaient dans des villes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/16": {
+   "2": [
+    [
+     "",
+     "Quoique contraire à l’institution primitive du mariage (voir Genèse, 2, 24), la pluralité des femmes, en vertu d’une dispensation particulière de Dieu, fut permise aux patriarches ; et il semble qu’elle a duré pendant la législation mosaïque : mais Jésus-Christ a ramené le mariage à sa première institution (voir ⟦Matthieu⟧, chapitre 19)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Le chemin de Sur.⟧ Voir la note sur ⟦Exode⟧, 15, 22."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Multipliant, je multiplierai ;⟧ hébraïsme, pour ⟦je multiplierai à l’infini⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Ismaël⟧ signifie Dieu ⟦a entendu ou exaucé⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Genèse, 24, 62. – * ⟦Barad⟧, sur la route de Bersabée en Égypte, était probablement au nord du Djebel Helâl ; ⟦Cadès⟧ à l’est ; ⟦le Puits du vivant⟧ est vraisemblablement l’Aïn Mouwailich actuel."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/17": {
+   "4": [
+    [
+     "",
+     "Voir Ecclésiastique, 44, 20 ; Romains, 4, 17."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Abram⟧ veut dire, père d’élévation, et ⟦Abraham⟧, père de multitude."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Saint Paul montre que ces promesses regardent proprement les enfants d’Abraham, selon l’esprit, qui imitent la foi et l’obéissance du patriarche. Voir Romains, 4, 11-12 ; 9, 7-8 ; Galates, 3, 14 et suiv."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 8."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "La circoncision, qui devait distinguer extérieurement le peuple juif de tous les autres peuples, était aussi la figure du baptême, qui devait nous purifier du péché originel et nous faire entrer ainsi dans la seconde alliance représentée par cette première que Dieu a faite avec Abraham. Cette circoncision était encore une figure d’une autre circoncision intérieure et spirituelle ; c’est-à-dire la répression de tous les plaisirs déréglés, et de toutes les passions."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Lévitique, 12, 3 ; Luc, 2, 21 ; Romains, 4, 11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Saraï⟧ signifie noble, princesse, et ⟦Sara⟧, féconde."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Genèse, 18, 10 ; 21, 2."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/18": {
+   "1": [
+    [
+     "",
+     "Voir Hébreux, 13, 2."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Trois hommes ;⟧ c’est-à-dire, comme le prouve tout ce récit même, Dieu et deux anges sous une forme humaine. – ⟦Et il se prosterna ;⟧ littéralement : ⟦Et il adora.⟧ Le verbe adorer se prend souvent dans l’Écriture pour marquer l’action simple de s’incliner, de se prosterner. Comparer à Hébreux, 11, 21. L’acte extérieur d’adoration qu’on rendait à Dieu n’était pas différent de l’hommage de respect qu’on rendait aux hommes, le sentiment intérieur pouvait les distinguer."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦À tes yeux⟧, etc. Abraham parle ici au singulier, parce qu’il n’adresse la parole qu’à celui des trois personnages qui lui a paru le principal."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Genèse, 17, 19 ; 21, 1 ; Romains, 9, 9."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir 1 Pierre, 3, 6."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Genèse, 12, 3 ; 22, 18."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Et ils partirent⟧. Les deux anges qui accompagnaient Dieu vont à Sodome ; mais Dieu, toujours sous la figure d’un homme, demeure seul avec Abraham."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/19": {
+   "1": [
+    [
+     "",
+     "Voir Hébreux, 13, 2. – ⟦Et il se prosterna ;⟧ littér. : ⟦Et il adora⟧. Voir Genèse, 18, 2. – ⟦À Sodome.⟧ Voir la note sur Genèse, 13, 10."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Des azymes ;⟧ c’est-à-dire des pains ou des gâteaux faits sans levain."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "La proposition de Lot est en elle-même très coupable, mais le trouble et l’embarras où il se trouvait, et la charité qui le portait à défendre avec tant d’ardeur les devoirs sacrés de l’hospitalité, diminuent de beaucoup la gravité de son péché."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir 2 Pierre, 2, 8."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Sagesse, 19, 16."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Sagesse, 10, 6. – ⟦Ton âme⟧ ; c’est-à-dire ta vie, ta personne. Comparer à Genèse, 9, 5."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Sagesse, 10, 6. – ⟦Ségor⟧, en hébreu ⟦Tsohar⟧, signifie petit. – * Ce Ségor devait être différent de celui de ⟦Genèse⟧, 13, 10. Voir Genèse, 14, 2."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir Deutéronome, 29, 23 ; Isaïe, 13, 19 ; Jérémie, 50, 40 ; Ézéchiel, 16, 49 ; Osée, 11, 8 ; Amos, 4, 11 ; Luc, 17, 28 ; Jude, 1, 7."
+    ],
+    [
+     "",
+     "Pour traduire en mythes ou en faits purement naturels la destruction de Sodome et de Gomorrhe, et le changement de la femme de Lot en statue de sel, il faut non seulement s’inscrire en faux contre la tradition aussi constante qu’universelle des juifs et des chrétiens, mais encore violer les lois les plus sacrées de l’herméneutique et de l’exégèse."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voir Luc, 17, 32."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir Genèse, 18, 1. – ⟦Et venant ;⟧ la concision de la Vulgate rend cette addition indispensable pour le vrai sens du texte sacré."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦C’est le père⟧, etc., est mis elliptiquement pour : ⟦C’est le père des Moabites, des Ammonites qui existent encore aujourd’hui.⟧"
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/20": {
+   "1": [
+    [
+     "",
+     "* ⟦A Gérara,⟧ aujourd’hui Khirbet el-Gerar, au sud de Gaza. ⟦Cadès⟧, au sud de Chanaan, dans le désert de Sin, était sur la limite de l’Idumée."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦C’est ma sœur.⟧ Voir le verset 12, et comparer à Genèse, 12, 13."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Tu mourras de mort :⟧ hébraïsme, pour ⟦tu mourras infailliblement⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir Genèse, 12, 13."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Genèse, 21, 23."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/21": {
+   "1": [
+    [
+     "",
+     "Voir Genèse, 17, 19 ; 18, 10."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir Galates, 4, 23 ; Hébreux, 11, 11."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Genèse, 17, 10 ; Matthieu, 1, 2."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Galates, 4, 30."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir Romains, 9, 7 ; Hébreux, 11, 18."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Saint Paul nous découvre le sens mystérieux qui est caché dans cette conduite d’Abraham, lorsqu’il dit que Sara figurait l’Église, et Agar la synagogue ; Ismaël les juifs incrédules ; Isaac les fidèles circoncis ou incirconcis. Voir Romains, 9, 7-8 ; Galates, 4, 24 et suiv. – * ⟦Bersabée⟧, aujourd’hui Bir es-Seba, dans l’ouadi Seba, au sud d’Hébron, sur la route d’Égypte, devint plus tard la frontière méridionale de la Palestine."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Un puits d’eau.⟧ D’après des explorations récentes, ce puits ou cette source serait dans l’ouadi Murveiléh."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Phicol⟧, titre du ministre du roi, général de ses armées."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Genèse, 20, 13."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Pour le puits.⟧ Le texte sacré peut signifier aussi ⟦devant, près le puits⟧."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Dans les premiers temps ces sortes de bois servaient d’oratoires destinés au culte qu’on rendait au Seigneur. Voyez notre ⟦Abrégé d’introduction⟧, etc., p. 459. Les idolâtres ont depuis recherché des lieux élevés, pour y planter les bois sacrés, qui leur servaient également de temples."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/22": {
+   "1": [
+    [
+     "",
+     "Voir Judith, 8, 22 ; Hébreux, 11, 17."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Comme maître souverain de la vie et de la mort des hommes, Dieu avait le droit d’exiger d’Abraham le sacrifice de son fils ; mais on voit par l’événement même qu’il voulait seulement éprouver et faire éclater la foi et la soumission du saint patriarche, afin de l’en récompenser d’une manière digne de sa puissance infinie ; c’est-à-dire non seulement par la conquête des Hébreux sur les Chananéens, les Moabites et les Ammonites, mais encore par celle de l’Église chrétienne sur tous les pays du monde qui ont été assujettis à Jésus-Christ, dont Isaac n’était que la figure. – * ⟦Sur⟧ ⟦une des montagnes⟧, sur le mont Moriah, où fut bâti plus tard le temple de Jérusalem, d’après une tradition très répandue. Voir la note sur 2 ⟦Rois⟧, 24, 16."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Jacques, 2, 21."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voir Psaumes, 104, 9 ; Ecclésiastique, 44, 21 ; 1 Machabées, 2, 52 ; Luc, 1, 73 ; Hébreux, 6, 13, 17."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Les portes⟧, etc. ; hébraïsme, pour ⟦les villes de ses ennemis⟧."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Genèse, 12, 3 ; 18, 18 ; 26, 4 ; Ecclésiastique, 44, 25 ; Actes des Apôtres, 3, 25. – Cette prophétie a eu son accomplissement parfait par Jésus-Christ, qui a été la bénédiction de tous les peuples de la terre."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/23": {
+   "2": [
+    [
+     "",
+     "* ⟦Arbée, Hébron.⟧ Voir Genèse, 13, 18."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Les fils de Heth⟧ ; les Héthéens, descendants de Heth, fils de Chanaan. Comparer à Genèse, 10, 15."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Un prince de Dieu ;⟧ c’est-à-dire envoyé de Dieu, ou peut-être mieux, un très grand prince ; car, dans l’Écriture, le mot ⟦Dieu⟧ est très souvent employé pour exprimer le superlatif le plus élevé."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Se prosterna ;⟧ littér. : ⟦adora⟧. Voir Genèse, 18, 2."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦La caverne double.⟧ Cette caverne s’appelle en hébreu Makpelah. La caverne de Makpelah a été décrite par le voyageur juif Benjamin de Tudèle qui l’a visitée au xiie siècle. On entre dans une première grotte où l’on ne remarque rien. On descend ensuite dans une seconde qui est également vide. On pénètre enfin dans une troisième où se trouvent six tombeaux qui, d’après les inscriptions, seraient ceux d’Abraham, d’Isaac, de Jacob, de Sara, de Rébecca et de Lia. Benjamin vit là aussi un grand nombre de tonneaux remplis d’ossements d’anciens Israélites qu’on y avait transportés par dévotion."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le sicle d’argent pur valait environ 1 franc 60 centimes. Voyez notre ⟦Abrégé d’introduction aux livres de l’Ancien et du Nouveau Testament⟧, p. 541, 542."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Genèse, 35, 27."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/24": {
+   "2": [
+    [
+     "",
+     "Voir Genèse, 47, 29. – Pose ta main, etc. Cette pratique, selon plusieurs Pères de l’Église, renferme un sens mystérieux qui est un serment fait au nom du Messie, qui devait naître d’Abraham."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 12, 7 ; 13, 15 ; 15, 18 ; 26, 3."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Mésopotamie,⟧ contrée située entre le Tigre et l’Euphrate, l’Euphrate et le Chabour."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Le sicle d’or pur valait à peu près 23 francs 20 centimes. Voyez ⟦Abrégé d’introduction⟧, etc., p. 541, 542."
+    ]
+   ],
+   "60": [
+    [
+     "",
+     "⟦Les portes de ses ennemis.⟧ Voir Genèse, 22, 17."
+    ]
+   ],
+   "62": [
+    [
+     "",
+     "Voir Genèse, 16, 14. – * ⟦Dans la terre australe⟧, dans la Palestine méridionale."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/25": {
+   "1": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 32."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Dans la caverne double.⟧ Voir note sur Genèse, 23, 9."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 29. – ⟦Selon leurs noms et leurs générations ;⟧ c’est-à-dire selon les noms de leurs générations. Comparer à Genèse, 3, 16."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Ce sont aussi les noms⟧, etc. Littéralement : ⟦Et ce sont les noms par leurs châteaux et par leurs villes⟧, ce que l’on interprète par : Et ce sont les noms qui sont passés à leurs châteaux et à leurs villes, ou bien qu’ils ont donnés à leurs châteaux et à leurs villes."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Jusqu’à Sur.⟧ Voir note sur ⟦Exode⟧, 15, 22. Les descendants d’Ismaël ou les Bédouins nomades habitèrent depuis l’Arabie Pétrée jusqu’à l’Euphrate et le long de la rive occidentale de l’Euphrate en remontant vers le nord jusque vis-à-vis de l’Assyrie."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Romains, 9, 10."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir Osée, 12, 3 ; Matthieu, 1, 2."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Voir Abdias, 1, 1 ; Hébreux, 12, 16."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/26": {
+   "1": [
+    [
+     "",
+     "* ⟦Abimélech, roi des Philistins⟧, roi de Gérare (voir plus haut note sur Genèse, 20, 1), dans le pays qui appartint plus tard aux Philistins."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Genèse, 12, 7 ; 15, 18."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Genèse, 12, 3 ; 18, 18 ; 22, 18 ; 28, 14. – ⟦Et seront bénies,⟧ etc. Comparer à Genèse, 22, 18."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Isaac et Rébecca descendaient l’un et l’autre de Tharé, aïeul d’Isaac et bisaïeul de Rébecca. Voir pour le mot ⟦sœur⟧, Genèse, 12, 13."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "*⟦Calomnie, Inimitiés, Rehoboth⟧. En hébreu, Sitnah, Esek et Rehoboth. ⟦Rehoboth⟧ est dans l’ouadi Ruheibéh. À gauche de l’ouadi Ruheibéh, il y a une petite vallée appelée Sutnet er Ruheibéh où s’est conservé le nom de Sitnah."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Bersabée⟧. Voir Genèse, 21, 14."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Phicol⟧, c’est le titre du ministre du roi."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Bersabée.⟧ Voir la note sur ⟦Genèse⟧, 21, 33."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Voir Genèse, 27, 46."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/27": {
+   "9": [
+    [
+     "",
+     "* ⟦Deux des meilleurs chevreaux.⟧ Voir note sur 1 ⟦Rois⟧, 16, 20."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦L’odeur d’un champ.⟧ Les plantes en Orient sont très aromatiques et au printemps les champs de la Palestine sont complètement couverts de fleurs."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Se prosternent devant ;⟧ littér. : ⟦t’adorent.⟧ Voir Genèse, 18, 2."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Voir Genèse, 25, 34."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Voir Hébreux, 11, 20."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Voir Abdias, 1, 10."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Voir Genèse, 26, 35. – * Jacob va en Mésopotamie pour une double cause : d’abord pour fuir la colère de son frère Ésaü, et ensuite pour y épouser une femme de sa race. Rébecca n’allègue naturellement à Isaac que cette seconde cause, en passant sous silence la première."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/28": {
+   "5": [
+    [
+     "",
+     "Voir Osée, 12, 12."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Bersabée.⟧ Voir la note sur ⟦Genèse⟧, 21, 14. – ⟦Vers Haran⟧. Voir la note sur ⟦Genèse⟧, 11, 31-32."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Genèse, 35, 1 ; 48, 3."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Genèse, 26, 4 ; Deutéronome, 12, 20 ; 19, 8. – ⟦En toi et en ta postérité.⟧ La particule et est ici purement explicative ; le sens est donc : ⟦En toi⟧, c’est-à-dire ⟦en ta postérité⟧. Ce genre d’hébraïsme, outre qu’il n’est pas rare dans l’Écriture, se trouve confirmé par deux passages (voir Genèse, 22, 18 ; 26, 4) qui contiennent la même prophétie, et dans lesquels l’expression ⟦en toi⟧ n’est pas exprimée. Quant au sens de cette prédiction divine, comparer à Genèse, 22, 18."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Genèse, 31, 13."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Béthel.⟧ Voir la note sur Genèse, 12, 8."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/29": {
+   "1": [
+    [
+     "",
+     "* ⟦Dans la terre d’Orient⟧, des fils de l’Orient, porte le texte original, ce qui désigne la terre habitée par des nomades et ici spécialement la Mésopotamie. Il y a des Arabes nomades dans les alentours de Haran."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦La pierre de l’ouverture du puits.⟧ L’orifice du puits est souvent à fleur de terre en Orient et on le bouche avec une pierre qu’il faut enlever pour puiser de l’eau."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Selon l’antique usage, le nouveau mari était couché dans une chambre, on lui amenait sa femme couverte d’un voile. Ainsi il fut très facile à Laban de tromper Jacob, en substituant Lia à Rachel."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦L’amour de la seconde à la première,⟧ est mis d’une manière elliptique pour : ⟦L’amour de la seconde à l’amour de la première.⟧"
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Voir Matthieu, 1, 2."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/30": {
+   "3": [
+    [
+     "",
+     "L’usage de ces premiers temps était de recevoir les enfants naissants sur les genoux et non sur les bras. Comparer à ⟦Job⟧, 3, 12."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Mandragores,⟧ plante de la famille des solanées qui touche de près à la belladone. Elle a une longue racine fusiforme, épaisse, quelquefois divisée en deux pointes fourchues, ce qui l’a fait comparer tantôt à un homme, tantôt à une femme."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Demain ;⟧ hébraïsme, pour ⟦un jour, dans l’avenir⟧. – ⟦Quand le temps⟧, etc. Autrement : ⟦Et ma justice répondra pour moi devant toi.⟧ Ce genre d’inversion était fréquent chez les Hébreux. – ⟦Quand le temps de l’accord ;⟧ c’est-à-dire quand arrivera le moment d’exécuter la convention que nous avons faite."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "La multiplication prodigieuse des troupeaux tachetés de Jacob ne s’est pas faite sans le concours d’un miracle ; Jacob lui-même l’a reconnu. Voir Genèse, 31, 9-10, 14, 16. Quant à l’artifice du patriarche, on ne saurait le trouver condamnable lorsque l’on considère l’injustice de Laban à son égard. Il n’est donc pas étonnant que Dieu lui-même le lui ait fait connaître (voir Genèse, 31, 10-13)."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/31": {
+   "2": [
+    [
+     "",
+     "⟦Comme hier et avant-hier ;⟧ hébraïsme, pour ⟦comme auparavant⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Dieu a pris le bien de votre père et me l’a donné.⟧ La même chose est répétée au verset 16. Dans le chapitre précédent, l’acquisition des richesses de Jacob est attribuée à son savoir-faire et à son travail. Le verset 42 du présent chapitre nous montre comment tout se concilie : ⟦Si Dieu… ne m’avait protégé, peut-être m’aurais-tu renvoyé nu, mais Dieu a regardé⟧, c’est-à-dire béni ⟦mon travail⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Genèse, 28, 18. – * ⟦Béthel.⟧ Voir Genèse, 13, 8."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Vers la montagne de Galaad⟧, située à l’est du Jourdain, au nord du Jaboc. Voir l’Introduction au livre de ⟦Josué⟧."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir Genèse, 48, 16."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦T’es-tu ainsi enflammé après moi ;⟧ expression elliptique dont le sens est : ⟦Pourquoi t’es-tu ainsi enflammé en courant après moi ?⟧"
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Par l’expression ⟦ses frères⟧, il faut probablement entendre les personnes de sa suite, et celles qui avaient accompagné Laban."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "* Laban parle syriaque ou araméen ; Jacob parle hébreu."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "⟦Par la crainte⟧ ; c’est-à-dire par le Dieu, objet de la crainte."
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "⟦Manger du pain⟧, dans la langue des Hébreux, signifie simplement ⟦prendre de la nourriture⟧, ⟦faire un repas⟧. Comparer à Genèse, 3, 19."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/32": {
+   "1": [
+    [
+     "",
+     "Voir Genèse, 48, 16."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Mahanaïm⟧, à l’est du Jourdain, au nord du Jaboc."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Séir⟧, ⟦Édom⟧, l’Idumée. Voir la note sur Marc, 3, 8. – Ésaü ne s’était pas encore établi définitivement en Idumée, voir plus loin, Genèse, 36, 6, mais il y vivait alors en nomade, pour y faire paître ses troupeaux, et il fit plus tard la conquête du pays."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Le gué de Jaboc⟧. Jaboc, sur la rive gauche du Jourdain, s’appelle aujourd’hui ouadi Zerka, le ⟦bleu⟧, à cause de la couleur de ses eaux. Il se jette dans le Jourdain, entre le lac de Tibériade et la mer Morte, plus près de cette dernière. Il prend sa source à l’est du plateau de Galaad. Près de son embouchure, il n’est jamais à sec, et en hiver, il est souvent impossible de le passer à gué."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Un homme ;⟧ le prophète Osée (12, 4) lui donne le nom d’⟦ange⟧."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦On ne t’appellera plus⟧, etc., c’est-à-dire : Tu ne t’appelleras plus seulement ⟦Jacob,⟧ tu t’appelleras aussi ⟦Israël⟧. Ce dernier nom fut donné plus particulièrement à ses descendants, puisqu’ils ne furent connus que sous la dénomination d’Israélites."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Comme on l’a déjà remarqué plusieurs fois, par le mot ⟦âme⟧ les Hébreux entendaient souvent la ⟦personne⟧, l’⟦individu⟧ même. Comme c’était anciennement une opinion générale que l’on ne pouvait voir Dieu ou un ange sans en mourir, quelques interprètes supposent que le sens de ce passage est : J’ai vu le Seigneur, et cependant je n’en suis pas mort ; mais il est plus naturel de croire que Jacob voulait dire par là que Dieu l’avait délivré de la frayeur extrême qu’il avait de son frère Ésaü, au-devant duquel il alla ensuite avec plus de confiance. – ⟦Phanuel⟧ était probablement entre le Djébel Adjloun et le Djébel Djeloud."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/33": {
+   "3": [
+    [
+     "",
+     "⟦Se prosterna ;⟧ littér. : ⟦adora⟧. Voir Genèse, 18, 2."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Bénédiction⟧. On appelait ainsi les présents, parce qu’ordinairement ils étaient accompagnés de bénédictions de la part de ceux qui les recevaient et de ceux qui les faisaient."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Socoth⟧, sur la rive gauche et dans la vallée du Jourdain, probablement au sud du Jaboc. Cette localité appartint plus tard à la tribu de Gad."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦À Salem⟧, village près de Sichem, d’après les uns ; substantif commun, signifiant, d’après les autres, que Jacob arriva sans accident à Sichem."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Il acheta une portion du champ.⟧ Voir la note sur ⟦Jean⟧, 4, 5-6."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/34": {
+   "7": [
+    [
+     "",
+     "⟦Contre Israël⟧ ; c’est-à-dire contre Jacob, qui vient d’être nommé ⟦Israël⟧, voir Genèse, 32, 28."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "La porte de la ville était le lieu des assemblées du peuple."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir Genèse, 49, 6."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/35": {
+   "1": [
+    [
+     "",
+     "Voir Genèse, 28, 13. – * ⟦Béthel.⟧ Voir Genèse, 12, 8."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Sichem⟧. Voir la note sur ⟦Genèse⟧, 12, 6."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦La terreur de Dieu⟧ ; c’est-à-dire la terreur que Dieu inspira ; ou bien, la terreur la plus grande. Comparer à Genèse, 23, 6."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 28, 13."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Genèse, 32, 28. – Dieu renouvelle ici à Jacob le nom d’⟦Israël⟧, qu’il a déjà reçu. Comparer à Genèse, 32, 18."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Éphrata, c’est Bethléem⟧. Voir la note sur ⟦Matthieu⟧, 2, 1. On voit encore sur la route de Jérusalem à Bethléem le tombeau appelé de Rachel, qui marque probablement l’emplacement de sa sépulture, quoique le monument ne soit pas celui qu’avait élevé Jacob."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Genèse, 48, 7."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Genèse, 49, 4."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Hébron.⟧ Voir note sur la ⟦Genèse⟧, 13, 18."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/36": {
+   "2": [
+    [
+     "",
+     "Les femmes d’Ésaü sont nommées autrement (voir Genèse, 26, 34). Il n’était pas rare chez les Hébreux de voir la même personne porter plusieurs noms."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 35."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Il s’en alla dans une autre contrée⟧, dans la montagne de Séir. Voir la note sur Genèse, 32, 8."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 13, 6."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir Josué, 24, 4."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 35. – Le mot ⟦fils⟧ comprend souvent, dans l’Écriture, les ⟦petits-fils⟧, les ⟦descendants⟧. – ⟦Sa femme⟧, c’est-à-dire la femme d’Ésaü."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 1, 38. – * ⟦Horréen.⟧ C’est le mot qui a été écrit ⟦Chorréen⟧, voir ⟦Genèse⟧, 14, 6. Voir la note ⟦ibid.⟧"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Avant que les enfants d’Israël eussent un roi.⟧ Comme les Israélites n’ont eu des rois que plusieurs siècles après la mort de Moïse, quelques critiques supposent que ces paroles ont été ajoutées au texte par une main postérieure. Mais cette supposition paraît peu fondée ; car, sans prétendre absolument que Moïse ait fait cette réflexion par esprit prophétique, il est incontestable qu’il n’a pas vu s’accomplir de son temps la promesse divine, faite à Abraham, à Isaac et à Jacob (voir Genèse, 17, 6, 16 ; 35, 11), que des rois sortiraient de leur race. D’ailleurs n’a-t-il pas pu prendre ici le mot ⟦roi⟧ dans le sens vague et général de ⟦chef, gouverneur⟧, comme il est pris, voir ⟦Juges⟧, 17, 6 ; ⟦Psaumes⟧, 118, 46, etc., et comme il lui est donné à lui-même, voir ⟦Deutéronome⟧, 33, 5, et vouloir dire, en conséquence, que les Iduméens eurent des rois avant que les Israélites formassent un peuple et l’eussent lui-même pour chef ?"
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Bosra⟧, ville d’Idumée (différente d’une autre Bosra située dans le pays de Moab), aujourd’hui El-Buseiréh, dans le district de Djebal. Bosra fut pendant quelque temps la capitale de l’Idumée. On voit ses ruines à deux heures trois quarts de marche au sud de Toufiléh."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Selon leurs familles⟧, etc., c’est-à-dire selon les noms de leurs familles et de leurs demeures. Comparer à Genèse, 3, 16 et, 25, 13."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/37": {
+   "12": [
+    [
+     "",
+     "* ⟦À Sichem⟧. Voir la note sur ⟦Genèse⟧, 12, 6."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦De la vallée d’Hébron⟧. Voir ⟦Genèse⟧, 13, 18."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Dothaïn⟧, au sud d’Engannim, aujourd’hui Djénin, au sortir de la plaine d’Esdrelon, sur la route qui mène de Damas dans la Palestine du sud et en Égypte."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Dans une vieille citerne⟧. Il y a à Dothaïn de nombreuses citernes taillées dans le roc, et comme elles ont la forme d’une bouteille avec un orifice étroit, il était impossible à celui qui y était emprisonné d’en sortir."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Genèse, 42, 22. – ⟦Son âme⟧ ; c’est-à-dire lui. Voir Genèse, 18, 2."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir, pour l’expression ⟦de manger du pain⟧, Genèse, 31, 54. – Tous les Orientaux recherchent beaucoup les parfums, mais en Égypte on en faisait une consommation plus grande encore qu’ailleurs pour embaumer les morts."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voir Sagesse, 10, 13. – ⟦Des marchands Madianites.⟧ Comme dans le texte hébreu cette expression ne porte pas l’article déterminatif, beaucoup d’interprètes supposent que ces Madianites faisaient partie de la caravane d’Ismaélites dont il est parlé aux versets 25 et 27."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Par le mot ⟦enfer⟧ (hébreu ⟦scheôl⟧), il faut entendre, non le ⟦sépulcre⟧, le ⟦tombeau⟧ (hébreu ⟦kéber⟧), mais ce lieu souterrain que les Hébreux regardaient comme le séjour des âmes après la mort. Ainsi ce passage fournit une preuve sans réplique de la croyance des Juifs à la survivance des âmes. – Une foule de passages très clairs établissent que pour les Hébreux le scheôl était réellement le lieu où se rendaient les âmes après la mort, et que, dans ce séjour, elles n’étaient point privées de sentiment et de vie. D’après les données que nous fournissent les Livres saints, on « descend » dans cette demeure au terme de la vie présente. On y entre, d’après la description poétique qui nous en est faite en divers endroits, par une « porte, » qui en est appelée aussi « la bouche » et qui peut « s’élargir sans mesure. » On pénètre ainsi dans un lieu « très profond, obscur et ténébreux. » Cependant le regard de Dieu peut le sonder. Toutes les âmes arrivent dans le séjour des morts : c’est le lieu de réunion assigné à tous les hommes, « la maison destinée à tous les vivants. » Le scheôl désigne tantôt le lieu de la réunion des morts en général, tantôt le séjour des bons et tantôt le séjour des méchants, ou plutôt, tous les morts y descendent. Il est clair d’ailleurs que le nom de scheôl donné indistinctement au séjour des bons et au séjour des méchants, dans l’Ancien Testament, n’implique en aucune façon qu’ils aient été confondus ensemble, encore moins qu’ils aient enduré les mêmes tourments. Mais il est certain que les âmes des justes qui étaient dans les limbes ne pouvaient pas y acquérir de mérites et n’y jouissaient point de la vision béatifique. C’est pourquoi il est dit plusieurs fois qu’on ne peut glorifier Dieu dans ce séjour des morts."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "* ⟦Putiphar⟧ signifie consacré à Ra, le soleil adoré comme dieu par les Égyptiens."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/38": {
+   "1": [
+    [
+     "",
+     "* ⟦Odollam⟧ ou Adullam, ville qui appartint plus tard à la tribu de Juda et dans le voisinage de laquelle il y a de nombreuses cavernes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 2, 3."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Nombres, 26, 19."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Nombres, 26, 19."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Du nom de son frère.⟧ Le premier-né portait le nom du frère qui était mort sans enfants ; mais les autres enfants portaient celui du frère vivant qui était leur père naturel."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Thamnas⟧ ou Thamna, dans les montagnes appelées plus tard montagnes de Juda."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Un chevreau.⟧ Voir 1 ⟦Rois⟧, 16, 20."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir Matthieu, 1, 3."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 2, 4."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/39": {
+   "6": [
+    [
+     "",
+     "⟦Et il ne connaissait⟧, etc. Les uns rapportent ces paroles à Joseph, les autres avec plus de probabilité à l’Égyptien, dont il vient d’être dit immédiatement que Dieu l’avait comblé de richesses. Dans cette opinion le sens de la phrase est, ou que Putiphar avait tellement mis sa confiance en Joseph, qu’il n’avait point de souci, si ce n’est de vivre à son aise, et qu’il ne lui demandait d’autre compte que celui de sa dépense ordinaire, ou plutôt qu’il était devenu si riche qu’il ne connaissait nullement sa fortune, et que d’ailleurs il s’en reposait sur Joseph au point de n’avoir d’autre soin que de se mettre à table et de manger."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Psaumes, 104, 18. – * ⟦Dans la prison⟧ de Memphis ou plutôt de Tanis, capitale des rois pasteurs, rois d’origine étrangère qui étaient alors maîtres de l’Égypte septentrionale."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/40": {
+   "9": [
+    [
+     "",
+     "Les incrédules ont prétendu que d’après Hérodote et Plutarque les Égyptiens n’avaient pas de vignes ; mais le premier dit au commencement de son histoire que les habitants de Thèbes se vantaient d’avoir été les premiers à connaître la vigne ; et ce dernier avoue que les rois, au moins avant Psamméticus, buvaient du vin. Diodore de Sicile dit aussi, d’après l’autorité des Égyptiens eux-mêmes, que leurs rois faisaient usage du vin. – Les monuments égyptiens attestent que la vigne et le vin étaient très communs en Égypte à l’époque de Joseph."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* Les textes hiéroglyphiques disent qu’on exprimait le jus des raisins dans les coupes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/41": {
+   "1": [
+    [
+     "",
+     "* ⟦Pharaon⟧ est probablement le roi pasteur Apapi II, le plus célèbre des rois pasteurs qui s’étaient emparés de l’Égypte depuis longtemps et qui étaient d’origine sémitique comme Joseph. – ⟦Sur le bord du fleuve⟧ du Nil, le fleuve unique de l’Égypte, auquel ce pays doit toute sa fertilité et sa richesse."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Sept vaches⟧. La vache était consacrée à la déesse égyptienne Hathor, et celle-ci est souvent représentée accompagnée de sept vaches."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Les Égyptiens ne laissaient jamais croître leurs cheveux et leur barbe, excepté pendant le deuil et dans l’affliction ; et ils portaient toujours des habits de lin très propres. Ainsi on n’aurait pas osé présenter Joseph au roi avant de l’avoir tondu et rasé, et de l’avoir dépouillé de ses habits pour lui en donner de convenables. Voir Hérodote, l. II, ch. 36 et 37."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Voir Psaumes, 104, 21 ; 1 Machabées, 2, 53 ; Actes des Apôtres, 7, 10."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "* ⟦Un collier d’or.⟧ C’était une espèce de décoration que les rois d’Égypte accordaient aux hommes de mérite. Il était souvent à plusieurs rangs. On le voit au cou de presque tous les personnages égyptiens dont nous avons les statues ou les bas-reliefs."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "* ⟦Héliopolis⟧ ou On, près du village actuel de Matariéh, non loin du Caire."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "Voir Genèse, 46, 20 ; 48, 5."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/42": {
+   "6": [
+    [
+     "",
+     "⟦Se furent prosternés⟧, etc. ; littér. : ⟦l’eurent adoré⟧. Voir Genèse, 18, 2."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Genèse, 43, 5."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Genèse, 37, 22."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Les enfers.⟧ Voir, pour le vrai sens de ce mot, Genèse, 37, 35."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/43": {
+   "5": [
+    [
+     "",
+     "Voir Genèse, 42, 20."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Genèse, 44, 32."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* Les parfums étaient très estimés et très recherchés en Égypte. Voir Genèse, 37, 25."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Genèse, 42, 3."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Manger du pain.⟧ Voir, pour le sens de cette expression, Genèse, 31, 54."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Ils se prosternèrent.⟧ Voir Genèse, 18, 2."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Servez des pains ;⟧ c’est-à-dire préparez un repas. Comparer à Genèse, 3, 19 ; 31, 54."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Firent grande chère,⟧ ou ⟦se réjouirent⟧. Le verbe ⟦inebriare⟧ du texte est susceptible de ces deux significations."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/44": {
+   "5": [
+    [
+     "",
+     "L’usage de deviner par la coupe était commun aux peuples de l’Orient et surtout aux Égyptiens (voir saint Augustin, ⟦de Civit. Dei⟧, l. vii, chap. 57). La traduction de la Vulgate, qui paraît la plus conforme au texte hébreu et qui est aussi celle des Septante, n’autorise cependant point à croire que Joseph se soit livré à des sortilèges ; car, comme le remarque saint Thomas (2. 2, quæst. 195, art. 7), Joseph et son intendant ont pu tenir le langage que Moïse leur prête, parce que les Égyptiens regardaient et proclamaient Joseph comme très habile dans l’art de la divination."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Genèse, 42, 13."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Genèse, 43, 3, 5."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voir Genèse, 37, 20, 33. – ⟦Est sorti⟧ ; l’hébreu ajoute ⟦d’avec moi⟧."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Les enfers.⟧ Voir, pour le vrai sens de ce mot, Genèse, 37, 35."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Voir Genèse, 43, 9."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/45": {
+   "4": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 13."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Genèse, 50, 20."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦La terre de Gessen⟧ était située entre l’isthme de Suez et la branche tanitique du Nil. Du temps de Joseph, elle ne formait pas encore ce qu’on appelle un nome égyptien, mais elle était comme en dehors des divisions administratives, dans une région propre à nourrir des troupeaux."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦De la moelle,⟧ hébreu ⟦de la graisse ;⟧ c’est-à-dire des meilleures productions."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Ne laissez rien⟧, etc. Le vrai sens paraît être, conformément au texte hébreu et à ce qui suit immédiatement : ⟦Ne laissez rien avec regret, n’ayez aucun souci de laisser⟧, etc."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Trois cents pièces d’argent ;⟧ c’est-à-dire ⟦trois cents sicles⟧. Le sicle d’argent pur valait environ 1 franc 66 centimes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/46": {
+   "1": [
+    [
+     "",
+     "* ⟦Au Puits du Serment,⟧ à Bersabée. Voir la note sur ⟦Genèse⟧, 21, 33."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Posera sa main sur tes yeux ;⟧ les fermera. La coutume de fermer les yeux aux personnes décédées est très ancienne chez les Grecs eux-mêmes. C’étaient ordinairement les proches ou les amis les plus chers qui rendaient ce dernier devoir."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 15."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Josué, 24, 4 ; Psaumes, 104, 23 ; Isaïe, 52, 4."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir Exode, 1, 2 ; 6, 14 ; Nombres, 26, 5 ; 1 Paralipomènes, 5, 1, 3."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Exode, 6, 15 ; 1 Paralipomènes, 4, 24."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 6, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 2, 3 ; 4, 21."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 7, 1."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Toutes les âmes de ses fils ;⟧ c’est-à-dire, ⟦tous ses fils⟧, etc. Comparer à Genèse, 9, 5."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 7, 30."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Genèse, 41, 50."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 7, 6 ; 8, 1."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Dans les généalogies les Hébreux employaient quelquefois le pluriel pour le singulier. On trouve des exemples de cet idiotisme dans les anciens auteurs latins, soit orateurs, soit poètes, soit historiens."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* Les ⟦soixante-dix⟧ comptés au verset 27, renferment outre les ⟦soixante-six⟧ indiqués au verset 26, Jacob, Joseph et ses deux fils."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir Deutéronome, 10, 22."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/47": {
+   "9": [
+    [
+     "",
+     "* ⟦Leur pèlerinage.⟧ « Il appelait un pèlerinage sa vie errante sur la terre, parce qu’il avait le sentiment de la patrie d’au-delà. – Ceux qui tiennent ce langage, dit saint Paul, indiquent qu’ils cherchent la patrie, car s’ils avaient pensé seulement à celle d’où ils étaient sortis, ils avaient certainement le temps d’y retourner, mais ils en désiraient une meilleure, c’est-à-dire céleste. Voir ⟦Hébreux⟧, 11, 16. » (Franz Delitzsch.)"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Ramessès.⟧ La terre de Gessen est appelée ici par anticipation Ramessès, nom sous lequel elle fut aussi connue plus tard, lorsque les Hébreux y eurent bâti la ville de ce nom, du temps de Ramsès II, leur persécuteur. Voir ⟦Exode⟧, 1, 11."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Mets ta main sous ma cuisse.⟧ Voir note sur Genèse, 24, 2."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/48": {
+   "3": [
+    [
+     "",
+     "Voir Genèse, 28, 13."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Genèse, 41, 50 ; Josué, 13,7, 29."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 35, 19. – * ⟦Éphrata, Bethléhem.⟧ Voir note sur Genèse, 30, 19."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Hébreux, 11, 21."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voir Genèse, 31, 29 ; 32, 2 ; Matthieu, 18, 10. – ⟦Que mon nom⟧, etc. ; c’est-à-dire qu’ils portent mon nom."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "La tribu d’Éphraïm fut toujours une des plus nombreuses et des plus puissantes d’Israël. Les anciens Pères remarquent que cette préférence du puîné à l’aîné figure les avantages des chrétiens sur les juifs."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Josué, 15, 7 ; 16, 1 ; 24, 8. – * ⟦De l’Amorrhéen.⟧ Voir ⟦Genèse⟧, 15, 16."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/49": {
+   "1": [
+    [
+     "",
+     "Voir Deutéronome, 33, 6. – ⟦Afin que je vous annonce⟧, etc., prouve que les bénédictions de Jacob sont aussi des prophéties, et qu’il bénit ses enfants non seulement comme père, mais aussi comme prophète. – ⟦Les jours derniers.⟧ Cette expression marque dans l’Écriture des temps futurs, tantôt plus, tantôt moins éloignés."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Plus grand en puissance.⟧ Allusion à son droit d’aînesse."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 5, 1. – ⟦Parce que tu es monté⟧, etc. Comparer à Genèse, 35, 22. – * ⟦Tu t’es répandu comme l’eau.⟧ Ruben ne jouit pas, en effet, de ses droits d’aînesse. La principauté et la dignité messianique, le sacerdoce et la double portion d’héritage qui étaient les privilèges de l’aîné furent transférés à Juda, Lévi et Joseph. Dathan et Abiron, qui furent ses descendants, cherchèrent en vain à les faire prévaloir, voir Nombres, 16, 1. Sa tribu fut sans importance."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Sont frères ;⟧ c’est-à-dire, selon l’hébreu, ils sont bien ressemblants. Comparer à Genèse, 34, 30."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Genèse, 34, 25. – ⟦Homme⟧ et ⟦mur⟧ sont ici des noms collectifs, pour des hommes, des murs."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Josué, 19, 1. – * ⟦Je les diviserai dans Jacob⟧. Lévi et Siméon furent effectivement séparés en Israël. Lévi n’eut aucune part dans le partage de la Terre Promise, il ne posséda que 48 villes dispersées. Siméon ne prospéra pas ; il ne reçut point de territoire à part, mais seulement l’aride Négeb, au sud de la Palestine et quelques villes disséminées dans la tribu de Juda."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "La première partie de cette prophétie se rapporte à la tribu de Juda, mais la dernière à Jésus-Christ, qui descendait de Juda selon la chair. – * ⟦Tes frères te loueront⟧ ; Juda signifie ⟦louer⟧. Jacob prend le nom de Juda, de même qu’il va le faire de celui de la plupart de ses frères, comme une sorte de présage de sa destinée future."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 5, 2."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Matthieu, 2, 6 ; Jean, 1, 45. – Cette prophétie reçut son accomplissement au temps de Jésus-Christ, qui parut au moment où les Juifs venaient de perdre l’autorité souveraine, et qui prouva par ses miracles qu’il était le Messie que Dieu devait envoyer et que les nations avaient attendu."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Il liera à la vigne⟧, etc. Un des traits les plus caractéristiques de la tribu de Juda furent ses vignobles. À Hébron, à Engaddi, à Bethléhem surtout, plus que partout ailleurs en Palestine, les flancs des collines sont tapissés de vignes avec leurs tours de garde et leurs murs soutenant les terrasses. L’âne sert à transporter les raisins."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* Zabulon eut pour territoire le pays situé entre la mer Méditerranée, Sidon ou la Phénicie et le lac de Génésareth."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Issachar, satisfait de la richesse de son territoire où est enclavée une partie de la plaine fertile d’Esdrelon, se rendit tributaire des étrangers pour ne pas troubler son repos."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Dan jugera⟧, etc. Jacob fait allusion au nom de Dan, qui signifie juge. Il veut donc dire que si une autre tribu fournit des juges, des gouverneurs au peuple d’Israël, celle de Dan aura aussi ce privilège, quoiqu’elle ne soit pas considérable par sa grandeur, et que Dan lui-même doive le jour à une des servantes de son père. Il est certain que Samson, qui fut un des Juges d’Israël, appartenait à la tribu de Dan."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Un céraste⟧. Le céraste est un serpent à cornes, couleur de terre, qui se cache dans les ornières, de sorte qu’il peut mordre facilement les passants. Le sens est que Dan suppléera par la ruse à ce qui lui manquera en force. C’est en effet par surprise qu’il s’empara de Laïs, voir ⟦Juges⟧, 18, 28-29."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Votre⟧ Salut ; c’est-à-dire votre Messie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Devant lui ;⟧ pour ⟦devant Dan⟧. – ⟦En arrière⟧ ; placé sur la frontière, exposé aux incursions de l’ennemi, il saura se défendre."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Gras est son pain⟧. Le territoire d’Aser, qui longeait la Phénicie en partant du Carmel, était très fertile, et particulièrement riche en froment et en huile. La plaine d’Acre, qui lui appartenait, est peut-être celle qui produit la plus riche végétation de la Palestine et le plus beau blé."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Barac de la tribu de Nephthali, timide dans le principe comme le cerf, se signala ensuite par sa valeur en poursuivant les Chananéens avec la vitesse du cerf, et après la victoire remportée sur eux, il chanta avec Debbora un cantique qui étincelle en beautés de tout genre (voir ⟦Juges⟧, 4-5). – Le cerf ou la gazelle est dans l’Écriture l’emblème du guerrier rusé et agile."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 5, 1."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "* ⟦Des bénédictions célestes d’en haut, des bénédictions de l’abîme qui est en bas⟧. Sichem (voir la note sur la Genèse, 12, 6) fut le centre des possessions des enfants de Joseph. La plaine à l’extrémité de laquelle était bâtie Sichem, la plus large et la plus belle dans les montagnes d’Éphraïm, était un petit grenier d’abondance, rempli de blé, et réalisant pleinement ces ⟦bénédictions⟧."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Les bénédictions de ton père⟧, etc. ; c’est-à-dire aux bénédictions que je te donne se joindront les bénédictions que j’ai reçues de mes pères. D’autres traduisent d’après l’hébreu : ⟦Les bénédictions de ton père surpassent ou surpasseront les bénédictions de ses pères.⟧ La Vulgate, comme le texte hébreu, met le prétérit au lieu du futur, parce que, dans les prédictions et les promesses prophétiques, les choses qu’on prédit et qu’on promet sont envisagées comme déjà accomplies. – ⟦Nazaréen⟧ ; c’est-à-dire ⟦séparé⟧, ⟦éloigné⟧ de son père, de sa maison ; selon d’autres, ⟦consacré⟧ à Dieu ; selon d’autres enfin, couronné dans la maison de Pharaon. Dans la cour des rois d’Orient, le premier officier se nomme nazir, ou officier de la couronne."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Le soir, il partagera les dépouilles.⟧ Quoique la tribu de Benjamin fût une des plus petites, elle compta néanmoins parmi les plus fortes, parce qu’elle était maîtresse des défilés qui, de son territoire, donnent accès dans les plaines adjacentes. Saint Paul qui conquit tant de nations à l’Église, était Benjamite."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦Dans la caverne double.⟧ Voir la note sur la ⟦Genèse⟧, 23, 9."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Voir Genèse, 23, 17."
+    ]
+   ]
+  },
+  "commentary/vigouroux/gn/50": {
+   "5": [
+    [
+     "",
+     "Voir Genèse, 47, 29."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Les anciens⟧, etc. (Vulg. ⟦senes⟧, ⟦majores natu⟧) ; c’est-à-dire les grands officiers de la cour de Pharaon, et les premiers personnages, les principaux de l’Égypte."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦L’aire d’Atad⟧, dont la situation est inconnue, était à l’est du Jourdain, d’après les uns, à l’ouest d’après les autres."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Deuil de l’Égypte⟧, en hébreu : Abel-Misraïm."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Actes des Apôtres, 7, 16 ; 23, 16. – ⟦Dans la caverne double⟧, à Makpelah. Voir note sur ⟦Genèse⟧, 23, 9."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Genèse, 45, 5."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "VoirGenèse, 47, 12."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Nombres, 32, 39. – ⟦Naquirent sur les genoux de Joseph.⟧ Voir note sur Genèse, 30, 3."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Hébreux, 11, 12."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir Exode, 13, 19 ; Josué, 24, 32. – * ⟦Emportez mes os⟧. Ce commandement fut exécuté. Voir la note sur Josué, 24, 32."
+    ]
+   ]
+  }
+ }
+}

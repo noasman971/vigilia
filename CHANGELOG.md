@@ -22,6 +22,10 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Des textes français dans le dépôt public**, par décision du propriétaire (28 décembre 2026) : la Bible Glaire et ses notes, la Chaîne
+  d'or sur les quatre Évangiles, et ses méditations des vingt mystères du chapelet, sous CC BY-SA 4.0. Un clone construit donc une
+  app qui a une Bible française, les Pères et les méditations. `verifier-droits` refuse tout autre dossier (ADR 0016).
+
 - ADR 0009 : architecture de l'app, avec ce qui a été écarté et pourquoi. `docs/design-system.md` et
   `docs/parcours-utilisateur.md` décrivent l'app réelle.
 - Écran Aujourd'hui : la fête, la classe, la couleur et les mémoires sous la lampe, la messe, demain. Un dimanche ou une

@@ -1,5 +1,5 @@
-// Les deux vraies bibliothèques, assemblées depuis content/private, que ni la CI ni un clone n'ont : sans textes, ces tests
-// se sautent, en le disant, sauf celui du clone. Aucun texte n'est cité : des nombres et des noms de sources seulement.
+// Les deux vraies bibliothèques. Ni la CI ni un clone n'ont content/private : sans lui, ces tests se sautent, en le disant,
+// sauf celui du clone, qui a les textes du dépôt. Aucun texte n'est cité : des nombres et des noms de sources seulement.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +11,7 @@ import { CATALOGUE_BIBLES } from '../src/library/library-catalogue.ts';
 import type { LibraryKind } from '../src/library/library-database.ts';
 import { checkPublicLibrary } from '../src/library/library-rights.ts';
 import { LIBRARY_SOURCES } from '../src/library/library-sources.ts';
+import { VERSIONED_SOURCE_IDS } from '../src/library/versioned-texts.ts';
 import { DEFAULT_CONTENT_PATHS as PATHS } from '../src/paths.ts';
 import { loadTextSources } from '../src/text-sources.ts';
 
@@ -26,7 +27,10 @@ const VERSE_COUNTS: Readonly<Record<string, number>> = {
 /** Ordre du choix dans l'app. */
 const BIBLE_IDS = Object.keys(VERSE_COUNTS);
 
-const hasFolder = (id: string) => existsSync(join(PATHS.privateLibraryTexts, id));
+const hasFolder = (id: string) =>
+  [PATHS.versionedLibraryTexts, PATHS.privateLibraryTexts].some((directory) =>
+    existsSync(join(directory, id)),
+  );
 const hasOwnerTexts = ['bibles', 'chapelets'].every((name) =>
   existsSync(join(PATHS.repositoryRoot, 'content', 'private', name)),
 );
@@ -85,11 +89,12 @@ const COUNT_VERSES = `SELECT bibles.id, count(*) FROM bibles JOIN verses ON vers
   GROUP BY bibles.id ORDER BY bibles.position`;
 
 describe('clone du dépôt, comme en CI', { timeout: 300_000 }, () => {
-  test('bibliothèque publique valide et vide : aucun texte ne vient du dépôt', () => {
-    const { path, lines } = assemble('public', { privateLibraryTexts: join(createDirectory(), 'aucun') });
-    expect(readRows(path, 'SELECT name, content FROM documents')).toEqual([['sources', '[]']]);
-    expect(readColumn(path, 'SELECT count(*) FROM verses')).toEqual([0]);
-    expect(lines).toContain('0 sources, 0 documents.');
+  test('bibliothèque publique : les textes que le dépôt admet, tous, et rien d’autre', () => {
+    const { path } = assemble('public', { privateLibraryTexts: join(createDirectory(), 'aucun') });
+    const [content] = readColumn(path, "SELECT content FROM documents WHERE name = 'sources'");
+    const entered = (JSON.parse(String(content)) as { id: string }[]).map(({ id }) => id);
+    expect(entered.sort()).toEqual([...VERSIONED_SOURCE_IDS].sort());
+    expect(readRows(path, COUNT_VERSES)).toEqual([['glaire', VERSE_COUNTS.glaire]]);
     expect(listProblems(path)).toEqual([]);
   });
 });

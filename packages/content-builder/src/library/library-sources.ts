@@ -1,7 +1,8 @@
 /**
  * Sources de la bibliothèque, dans l'ordre où elles y entrent. Leurs textes sont dans content/private/bibliotheque/<id>/,
- * jamais dans le dépôt (ADR 0016) ; leurs droits, dans leur fiche (content/sources/<id>.json), qui dit seule si elles
- * entrent dans la bibliothèque publique. Ajouter une source : une ligne ici, sa fiche, son dossier.
+ * hors du dépôt, sauf ceux des sources marquées `isVersioned`, dans content/bibliotheque/<id>/ (ADR 0016, note du
+ * 28 décembre 2026) ; leurs droits, dans leur fiche (content/sources/<id>.json), qui dit seule si elles entrent dans la
+ * bibliothèque publique. Ajouter une source : une ligne ici, sa fiche, son dossier.
  */
 
 /** Une source, qui porte le nom de sa fiche et de son dossier. */
@@ -13,6 +14,11 @@ export type LibrarySource = {
   readonly credit?: string;
   /** Texte de remplacement : il n'entre que si cette autre source n'est pas entrée. */
   readonly standsInFor?: string;
+  /**
+   * Le propriétaire a admis ses textes dans le dépôt public. Liste blanche : `verifier-droits` refuse tout autre dossier de
+   * content/bibliotheque, et .gitignore nomme les mêmes (un test compare les deux).
+   */
+  readonly isVersioned?: true;
 };
 
 export const LIBRARY_SOURCES: readonly LibrarySource[] = [
@@ -32,10 +38,14 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
     brings: 'la Bible Crampon et ses notes',
     credit: 'Desclée, 1894-1904, édition numérique Scriptura (scriptura.fsspx.org)',
   },
-  { id: 'bible-glaire', brings: 'la Bible Glaire et les notes de Vigouroux' },
+  { id: 'bible-glaire', brings: 'la Bible Glaire et les notes de Vigouroux', isVersioned: true },
   { id: 'bible-vulgate', brings: 'la Vulgate' },
-  { id: 'chaine-d-or-marc', brings: 'les Pères sur saint Marc' },
-  { id: 'chaine-d-or-peronne', brings: 'les Pères sur saint Matthieu, saint Luc et saint Jean' },
+  { id: 'chaine-d-or-marc', brings: 'les Pères sur saint Marc', isVersioned: true },
+  {
+    id: 'chaine-d-or-peronne',
+    brings: 'les Pères sur saint Matthieu, saint Luc et saint Jean',
+    isVersioned: true,
+  },
   {
     id: 'peres-duyck',
     brings: 'les Pères, version revue par Charles Duyck',
@@ -45,7 +55,8 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'saints', brings: 'les saints et l’étagère des livres' },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
-  { id: 'chapelet-documents', brings: 'les passages et les méditations des mystères' },
+  { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },
+  { id: 'meditations-chapelet', brings: 'les méditations des mystères', isVersioned: true },
   { id: 'examen', brings: 'l’examen de conscience' },
   { id: 'lectio', brings: 'le plan de lectio divina' },
   { id: 'messe-barroux', brings: 'le français, les gestes et les notes de la messe' },

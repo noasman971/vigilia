@@ -10,7 +10,9 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Le mélange des deux versions** (28 décembre 2026, branche `feature/app-melange`) : ADR 0016, choix du propriétaire écran par écran entre sa maquette D
 (ADR 0014) et la version de Nadleycode (PR `noasman971/vigilia#30`, ADR 0015). Le code vient de Nadleycode, sans ses textes.
-- **Aucun texte de la bibliothèque dans le dépôt.** Un dossier par source dans `content/private/bibliotheque/` (hors de Git), une fiche par source.
+- **Quatre textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 décembre 2026) : `bible-glaire`, `chaine-d-or-marc`, `chaine-d-or-peronne`,
+  `meditations-chapelet` (CC BY-SA 4.0), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
+  Les autres, un dossier par source, dans `content/private/bibliotheque/` (hors de Git), une fiche par source. Fillion et Crampon de 1894 : après l'accord écrit de Scriptura.
   `npm run contenu:bibliotheque -- --prive` fait la bibliothèque d'essai, sans option la publique (`libre` et `licence_ouverte` seulement).
   L'app d'essai : `npm run start:prive -w @vigilia/mobile`. Ne jamais merger les branches de Nadleycode : `content/bibliotheque/` y est versionné (83 Mo).
 - **Le même dessin avec ou sans textes.** Un texte absent laisse la place au texte public, latin compris ; sinon son élément se masque. Test :
