@@ -9,6 +9,7 @@ import { openContentDatabase } from '@vigilia/content-reader/node';
 import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
 import { afterAll, describe, expect, test } from 'vitest';
 import { createAppEngine } from '../../../src/liturgy/engine.ts';
+import { NO_MASS_WORDS } from '../../../src/companion/mass-words.ts';
 import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
 import { findMarkBlocks } from '../../../src/reading/reading-marks.ts';
 import { buildMassBlocks } from '../../../src/screens/mass/mass-blocks.ts';
@@ -33,8 +34,11 @@ function read(date: string, massNumber: number | null = null): ReadyMass {
   return mass;
 }
 
-const buildBlocks = ({ heading, page }: ReadyMass, isFoldOpen: boolean) =>
-  buildMassBlocks({ heading, page, keepsPreviousVersion: false, isFoldOpen });
+const buildBlocks = ({ heading, page, companionAnchors: anchors }: ReadyMass) =>
+  buildMassBlocks({
+    ...{ heading, page, keepsPreviousVersion: false },
+    companion: { anchors, words: NO_MASS_WORDS, settings: DEFAULT_SETTINGS },
+  });
 
 test('« aujourd’hui » ne se dit que du jour du téléphone', () => {
   const readWords = (date: string) => {
@@ -86,24 +90,19 @@ const DAYS = ['2026-12-23', '2026-12-25', '2026-12-19', '2026-03-29', '2026-04-0
 const OTHER_DAYS = ['2026-04-04', '2026-10-07', '2026-11-02'];
 
 describe.each([...DAYS, ...OTHER_DAYS])('blocs du %s', (date) => {
-  test.each([true, false])(
-    'identifiants uniques, et chaque repère a son bloc (prières dépliées : %s)',
-    (isOpen) => {
-      const { blocks, marks } = buildBlocks(read(date), isOpen);
-      expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
-      const places = findMarkBlocks(marks, blocks);
-      expect(places).not.toContain(-1);
-      expect(places).toEqual([...places].sort((a, b) => a - b));
-    },
-  );
-
-  test('chaque partie dite a une source, et une seule', () => {
+  test('identifiants uniques, tout le texte, et chaque repère a son bloc', () => {
     const mass = read(date);
-    const { blocks } = buildBlocks(mass, true);
-    const said = mass.page.parts.filter(({ isOmitted }) => !isOmitted);
-    expect(blocks.filter(({ kind }) => kind === 'source').map(({ partId }) => partId)).toEqual(
-      said.map(({ id }) => id),
-    );
-    expect(said.every(({ sources }) => sources.length > 0)).toBe(true);
+    const { blocks, marks } = buildBlocks(mass);
+    expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
+    const shown = new Set(blocks.map(({ id }) => id));
+    expect(mass.page.blocks.filter(({ id }) => !shown.has(id))).toEqual([]);
+    const places = findMarkBlocks(marks, blocks);
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+
+  test('chaque partie dite a sa source, que son titre ouvre', () => {
+    const said = read(date).page.parts.filter(({ isOmitted }) => !isOmitted);
+    expect(said.filter(({ sources }) => sources.length === 0)).toEqual([]);
   });
 });

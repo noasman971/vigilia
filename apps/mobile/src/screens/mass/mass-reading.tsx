@@ -14,7 +14,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
-import { buildMassBlocks, isInsideFold, type MassBlocks } from './mass-blocks';
+import { buildMassBlocks, type MassBlocks } from './mass-blocks';
 import type { ReadyMass } from './mass-content';
 import { findRequestedBlock, type PlaceRequest } from './requested-place';
 import { useMassPlace } from './use-mass-place';
@@ -41,19 +41,12 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const controller = useRef<ReadingController>(null);
   const { start, keepPlace } = useMassPlace(date, massNumber);
   const [openingBlockId] = useState(() => findRequestedBlock(page, placeRequest));
-  // Les deux places comptent : « Revenir à » ramène à celle qu'on allait reprendre.
-  const [isFoldOpen, setFoldOpen] = useState(() =>
-    [openingBlockId ?? undefined, start?.blockId].some((blockId) => isInsideFold(page.blocks, blockId)),
-  );
   // Les blocs gardent leur identité : un bloc nouveau se redessine, et il y en a 300.
   const companion = useMemo(
-    () =>
-      companionAnchors === null || words === null
-        ? null
-        : {
-            ...{ anchors: companionAnchors, words },
-            settings: { language, massForm, showGestures, showExplanations, showServerCues, showRubrics },
-          },
+    () => ({
+      ...{ anchors: companionAnchors, words },
+      settings: { language, massForm, showGestures, showExplanations, showServerCues, showRubrics },
+    }),
     [
       companionAnchors,
       words,
@@ -66,8 +59,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
     ],
   );
   const whole = useMemo(
-    () => buildMassBlocks({ heading, page, keepsPreviousVersion, isFoldOpen, showEngravings, companion }),
-    [heading, page, keepsPreviousVersion, isFoldOpen, showEngravings, companion],
+    () => buildMassBlocks({ heading, page, keepsPreviousVersion, showEngravings, companion }),
+    [heading, page, keepsPreviousVersion, showEngravings, companion],
   );
   const postures = useMemo(() => findPostures(whole), [whole]);
   const findShown = (id: string) => whole.standIns.get(id) ?? id;
@@ -83,10 +76,9 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   useEffect(() => noteFollowedMass({ date, massNumber }), [date, massNumber]);
   useActiveTabPress(() => setSheet({ name: 'parts', sourcePartId: null }));
   useRequestedPlace(page, placeRequest, (blockId) => {
-    if (isInsideFold(page.blocks, blockId)) setFoldOpen(true);
     controller.current?.goToBlock(findShown(blockId));
   });
-  const actions = useMassButtons(setSheet, () => setFoldOpen((isOpen) => !isOpen));
+  const actions = useMassButtons(setSheet);
 
   return (
     <MassActionsProvider value={actions}>
@@ -146,11 +138,10 @@ const takeStart = ({ blocks, standIns }: MassBlocks): MassBlocks => ({
 });
 
 /** Boutons posés dans le texte. */
-function useMassButtons(setSheet: (sheet: OpenSheet) => void, toggleFold: () => void): MassActions {
+function useMassButtons(setSheet: (sheet: OpenSheet) => void): MassActions {
   const router = useRouter();
   return {
     chooseMass: (massNumber) => router.setParams({ messe: String(massNumber) }),
     openSource: (sourcePartId) => setSheet({ name: 'source', sourcePartId }),
-    toggleFold,
   };
 }

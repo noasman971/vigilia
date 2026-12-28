@@ -3,7 +3,7 @@ import type { TextLookup } from '@vigilia/content-reader';
 import type { CalendarData } from '@vigilia/content-schema';
 import { describeTaskFailure } from '../../content/failure-detail.ts';
 import { describeDay } from '../../liturgy/day-view.ts';
-import type { MassWords } from '../../companion/mass-words.ts';
+import { hasMassNotes, NO_MASS_WORDS, type MassWords } from '../../companion/mass-words.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
 import type { AppSettings } from '../../preferences/settings.ts';
 import { readPrefaceTitle } from '../../liturgy/preface-title.ts';
@@ -15,8 +15,8 @@ export type ReadyMass = {
   readonly status: 'ready';
   readonly heading: MassHeading;
   readonly page: MassPage;
-  /** La même page avec ses rubriques : les gestes et les notes s'y accrochent. `null` : la messe est en latin seul. */
-  readonly companionAnchors: MassPage['blocks'] | null;
+  /** La même page avec ses rubriques : les gestes et les notes s'y accrochent. */
+  readonly companionAnchors: MassPage['blocks'];
 };
 
 export type FailedMass = {
@@ -34,8 +34,8 @@ export type MassSources = {
   readonly engine: AppEngine;
   readonly data: CalendarData;
   readonly texts: TextLookup;
-  /** Français, gestes et notes ; `null` : la messe est en latin. */
-  readonly words?: MassWords | null;
+  /** Français, gestes et notes ; vides : la messe est en latin. */
+  readonly words?: MassWords;
 };
 
 function readHeading({ engine, data }: MassSources, { date, massNumber }: FollowedMass): MassHeading {
@@ -56,17 +56,21 @@ export function readMassContent(
     heading = readHeading(sources, followed);
     const mass = sources.engine.ordinary(heading.date, heading.massNumber);
     // Les rubriques latines se cachent quand la bibliothèque les dit en français.
-    const showRubrics = settings.showRubrics && (sources.words == null || settings.language === 'latin');
+    const showRubrics =
+      settings.showRubrics &&
+      (!hasMassNotes(sources.words ?? NO_MASS_WORDS) || settings.language === 'latin');
     const buildPage = () =>
       buildMassPage(mass, sources.texts, { ...settings, showRubrics }, followed.isToday);
     return {
       status: 'ready',
       heading: { ...heading, chants: describeChants(mass) },
       page: buildPage(),
-      companionAnchors:
-        sources.words == null
-          ? null
-          : buildMassPage(mass, sources.texts, { ...settings, showRubrics: true }, followed.isToday).blocks,
+      companionAnchors: buildMassPage(
+        mass,
+        sources.texts,
+        { ...settings, showRubrics: true },
+        followed.isToday,
+      ).blocks,
     };
   } catch (error) {
     console.warn('Messe non préparée.', error);

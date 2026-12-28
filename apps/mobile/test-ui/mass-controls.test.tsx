@@ -146,10 +146,11 @@ describe('la feuille « Aa »', () => {
     ['Serré', 'tight'],
     ['Normal', 'normal'],
     ['Large', 'wide'],
-  ] as const)('interligne « %s »', async (label, leading) => {
-    await openMass();
-    await openSettings();
+  ] as const)('interligne « %s », choisi dans Réglages', async (label, leading) => {
+    await openApp('/reglages');
     await press('radio', `Interligne : ${label}`);
+    await screen.unmount();
+    await openMass();
     const { fontSize, lineHeight } = readStyle(PRAYER);
     expect((lineHeight as number) / (fontSize as number)).toBeCloseTo(LEADINGS[leading], 1);
     expect(loadSettings(preferences).leading).toBe(leading);
@@ -225,10 +226,11 @@ describe('la feuille « Aa »', () => {
 
   it('« Prières après la messe basse » ôte ces prières, de la page et de la liste', async () => {
     await openMass();
-    expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeOnTheScreen();
+    const listTitles = () => screen.queryAllByRole('header', { name: /^Prières après la messe basse/ });
+    expect(listTitles()).toHaveLength(1);
     await openSettings();
     await press('switch', 'Prières après la messe basse');
-    expect(screen.queryByRole('button', { name: 'Lire ces prières', ...DRAWN })).toBeNull();
+    expect(listTitles()).toHaveLength(0);
     await press('button', 'Fermer');
     await press('button', /^Parties, /);
     expect(screen.getByRole('button', { name: /^Dernier Évangile/ })).toBeOnTheScreen();

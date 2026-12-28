@@ -1,5 +1,5 @@
 // Écran de la messe, avec la vraie base : la tête, les feuilles, le choix d'une messe, la reprise au lancement.
-import { act, userEvent, within } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
 import { AccessibilityInfo, Platform } from 'react-native';
 import { loadResumablePosition, saveReadingPosition } from '../src/preferences/reading-position';
@@ -33,12 +33,13 @@ it('sur Android, la reprise passe par l’accueil sans le montrer : « Retour »
   expect(screen.getAllByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toHaveLength(2);
 });
 
-it('montre la page entière, sa tête et une source par partie', async () => {
+it('montre la page entière, de sa tête aux prières après la messe basse', async () => {
   await openApp('/messe');
   expect(screen.getByLabelText('Violet, deuxième classe. Sans Gloria ni Credo.')).toBeOnTheScreen();
-  expect(screen.getByRole('button', { name: 'Source : Introït' })).toBeOnTheScreen();
-  // La dernière partie : le second temps du montage est donc passé.
-  expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: /^Introït/ })).toBeOnTheScreen();
+  // La dernière partie : le second temps du montage est donc passé. Rien n'y est replié.
+  expect(screen.getByRole('header', { name: /^Prières après la messe basse/ })).toBeOnTheScreen();
+  expect(screen.getAllByLabelText(/Salve,? Reg[ií]na/i)[0]).toBeOnTheScreen();
 });
 
 it('« Parties » dit le propre, l’omis et la partie en cours ; un second appui sur l’onglet l’ouvre aussi', async () => {
@@ -89,17 +90,15 @@ it('Vendredi saint : l’action liturgique est dite', async () => {
   expect(screen.getByText(/l’action liturgique tient lieu/)).toBeOnTheScreen();
 });
 
-it('les prières après la messe basse se déplient', async () => {
+it('garder le doigt sur le titre d’une partie ouvre sa source ; le lecteur d’écran a une action pour cela', async () => {
   await openApp('/messe');
-  const fold = () => screen.getByRole('button', { name: 'Lire ces prières' });
-  expect(fold()).toBeCollapsed();
-  await press('Lire ces prières');
-  expect(fold()).toBeExpanded();
-});
-
-it('« Source » ouvre la fiche de sa partie', async () => {
-  await openApp('/messe');
-  await press('Source : Introït');
+  const [title] = screen.getAllByText('Introït', { includeHiddenElements: true });
+  await userEvent.setup().longPress(title!);
+  await press('Fermer');
+  expect(screen.queryByRole('button', { name: 'Fermer' })).toBeNull();
+  await fireEvent(screen.getByRole('header', { name: /^Introït/ }), 'accessibilityAction', {
+    nativeEvent: { actionName: 'source' },
+  });
   expect(screen.getByRole('button', { name: 'Fermer' })).toBeOnTheScreen();
 });
 
@@ -160,5 +159,5 @@ it('une messe qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
   build.mockRestore();
   await press('Réessayer');
   expect(screen.queryByText('Nous n’avons pas pu préparer cette messe.')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Source : Introït' })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: /^Introït/ })).toBeOnTheScreen();
 });

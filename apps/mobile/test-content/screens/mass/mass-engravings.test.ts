@@ -13,6 +13,7 @@ import {
   type MassPartKey,
 } from '@vigilia/liturgy-engine';
 import { createOpenContent } from '../../../src/content/open-content.ts';
+import { NO_MASS_WORDS } from '../../../src/companion/mass-words.ts';
 import type { GravureName } from '../../../src/gravures/gravure-names.ts';
 import { createAppEngine } from '../../../src/liturgy/engine.ts';
 import { joinRuns } from '../../../src/prayer-text/line-breaker.ts';
@@ -42,7 +43,6 @@ type Entry = {
   readonly name: string;
   readonly page: MassPage;
   readonly composed: ComposedOrdinary;
-  /** Les prières repliées sont ouvertes : tout le texte est là. */
   readonly drawn: Screen;
   readonly plain: Screen;
 };
@@ -60,7 +60,7 @@ const listEntries = (settings = DEFAULT_SETTINGS): readonly Entry[] =>
         heading: mass.heading,
         page: mass.page,
         keepsPreviousVersion: false,
-        isFoldOpen: true,
+        companion: { anchors: mass.companionAnchors, words: NO_MASS_WORDS, settings },
       };
       return {
         ...{ name: `${date}, messe ${massNumber}`, page: mass.page },

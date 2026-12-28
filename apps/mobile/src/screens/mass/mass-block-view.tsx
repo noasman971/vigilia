@@ -1,14 +1,7 @@
 import type { JSX } from 'react';
-import { StyleSheet } from 'react-native';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
-import { OmissionLine, PageNote, PreviousVersionRow, SourceLink } from '../../reading/page-lines';
-import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE } from '../../theme/tokens';
-import { AppText } from '../../ui/app-text';
-import { Icon } from '../../ui/icon';
-import { Touchable } from '../../ui/touchable';
+import { OmissionLine, PageNote, PreviousVersionRow } from '../../reading/page-lines';
 import { CompanionBlockView } from './companion-block-view';
-import { useMassActions } from './mass-actions';
 import type { MassScreenBlock } from './mass-blocks';
 import { MassEngraving } from './mass-engraving';
 import { MassHeadingView } from './mass-heading-view';
@@ -20,7 +13,7 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     case 'previousVersion':
       return <PreviousVersionRow />;
     case 'massHeading':
-      return <MassHeadingView heading={block.heading} isBare={block.isBare} />;
+      return <MassHeadingView heading={block.heading} />;
     case 'liturgicalActionNote':
       return <PageNote text="Ce jour-là, l’action liturgique tient lieu de l’ordinaire de la messe." />;
     case 'partTitle':
@@ -37,48 +30,7 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     case 'serverCue':
     case 'addedPrayer':
       return <CompanionBlockView block={block} />;
-    case 'source':
-      return <MassSourceLink partId={block.partId} title={block.title} />;
-    case 'fold':
-      return <FoldButton isOpen={block.isOpen} />;
     default:
       return <PrayerBlockView block={block} />;
   }
 }
-
-function MassSourceLink({ partId, title }: { readonly partId: string; readonly title: string }) {
-  const { openSource } = useMassActions();
-  return <SourceLink title={title} onPress={() => openSource(partId)} />;
-}
-
-/** Prières après la messe basse, repliées au départ. */
-function FoldButton({ isOpen }: { readonly isOpen: boolean }) {
-  const { colors } = useAppTheme();
-  const { toggleFold } = useMassActions();
-  return (
-    <Touchable
-      accessibilityState={{ expanded: isOpen }}
-      onPress={toggleFold}
-      style={[styles.fold, { backgroundColor: colors.block }]}
-    >
-      <AppText type="label" style={styles.foldWords}>
-        Lire ces prières
-      </AppText>
-      <Icon name={isOpen ? 'up' : 'down'} size={20} color={colors.inkSoft} />
-    </Touchable>
-  );
-}
-
-const styles = StyleSheet.create({
-  fold: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: SPACE[2],
-    marginTop: SPACE[1],
-    marginBottom: SPACE[4],
-    paddingHorizontal: SPACE[4],
-    borderRadius: RADIUS.card,
-  },
-  foldWords: { flexGrow: 1, flexShrink: 1 },
-});

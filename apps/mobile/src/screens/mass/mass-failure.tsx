@@ -16,10 +16,9 @@ export function MassFailure({ mass }: { readonly mass: FailedMass }) {
   const { tabSpace } = useBottomSpace();
   const { paddingLeft, paddingRight } = useReadingColumn();
   const room = { paddingTop: SPACE[3], paddingBottom: tabSpace + SPACE[6], paddingLeft, paddingRight };
-  const ignore = () => undefined;
   const actions = {
     chooseMass: (massNumber: number) => router.setParams({ messe: String(massNumber) }),
-    ...{ openSource: ignore, toggleFold: ignore },
+    openSource: () => undefined,
   };
   return (
     <MassActionsProvider value={actions}>

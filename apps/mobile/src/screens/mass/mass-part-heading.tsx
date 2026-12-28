@@ -18,6 +18,7 @@ export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'par
   const { paddingLeft, threadX } = useReadingColumn();
   const { openSource } = useMassActions();
   const { title, titleLanguage, latinTitle, nature, signLegend, spoken } = block;
+  const openPartSource = () => openSource(block.partId);
   const { lineHeight } = resolveTypeSize('part', shape.fontScale, shape.width);
   const dot = {
     left: threadX - paddingLeft - DOT_SIZE / 2,
@@ -26,10 +27,15 @@ export function MassPartHeading({ block }: { readonly block: DisplayBlockOf<'par
     borderColor: colors.inkSoft,
   };
   return (
-    <PrayerBlock spoken={spoken} language={titleLanguage} isHeading style={styles.part}>
+    <PrayerBlock
+      {...{ spoken, language: titleLanguage }}
+      isHeading
+      onSource={openPartSource}
+      style={styles.part}
+    >
       <View style={[styles.dot, dot]} />
-      {/* Un appui long ouvre la source de la partie, que la page n'écrive ou non le lien. */}
-      <AppText type="part" language={titleLanguage} onLongPress={() => openSource(block.partId)}>
+      {/* Garder le doigt sur le titre ouvre la source de la partie. */}
+      <AppText type="part" language={titleLanguage} onLongPress={openPartSource}>
         {title}
       </AppText>
       <AppText type="small" family={FONT.text} tone="inkSoft">

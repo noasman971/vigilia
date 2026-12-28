@@ -1,9 +1,10 @@
 /**
  * Messe accompagnée : à chaque bloc latin, son français ; devant lui, l'attitude, le geste, la note. Rien n'est écrit ici :
- * tout vient de la bibliothèque, et un bloc sans français reste en latin. Pur.
+ * tout vient de la bibliothèque, et un bloc sans français reste en latin, avec ses rubriques. Pur.
  */
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 import {
+  hasMassNotes,
   POSTURES,
   type FrenchPiece,
   type MassAid,
@@ -109,7 +110,10 @@ export function accompany(
   settings: AccompanySettings,
   color: LiturgicalColor,
 ): Accompaniment {
-  const { language, massForm } = settings;
+  const { language } = settings;
+  const hasNotes = hasMassNotes(words);
+  // Sans les notes, le choix entre basse et chantée ne se montre pas : il ne doit rien ôter.
+  const massForm = hasNotes ? settings.massForm : 'low';
   const shownById = new Map(shownBlocks.map((block) => [block.id, block]));
   const blocks: Shown[] = [];
   const standIns = new Map<string, string>();
@@ -168,8 +172,9 @@ export function accompany(
     const french = words.french[key] ?? findDatedFrench(words, key, anchor, anchors[place + 1]);
     const shown = shownById.get(id);
     const isHidden =
-      shown === undefined || (isLatinRubric(anchor) && (language !== 'latin' || !settings.showRubrics));
-    const pieces = isHidden ? [undefined] : cutBlock(nameCommunion(shown), aids);
+      shown === undefined ||
+      (isLatinRubric(anchor) && ((hasNotes && language !== 'latin') || !settings.showRubrics));
+    const pieces = isHidden ? [undefined] : cutBlock(hasNotes ? nameCommunion(shown) : shown, aids);
     const isCut = pieces.length > 1;
     // Le français d'une oraison attend la fin de sa conclusion : les deux ne font qu'une phrase.
     const held = conclusion.awaited;
