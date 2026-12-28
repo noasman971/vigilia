@@ -99,7 +99,7 @@ textes).
 |---|---|---|
 | Latin : signe de croix, *Credo*, *Pater*, *Ave*, *Glória Patri* | Base de contenu, adresses ci-dessous | Prêts |
 | Français : ces cinq prières, celles des documents, les méditations | Document `rosary` de la bibliothèque, tiré de cinq documents du propriétaire | **Droits non réglés** : bibliothèque privée seulement |
-| Méditations et titres des mystères, sans les citations | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
+| Méditations et titres des mystères, versets cités d’après la Bible Glaire | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
 | Nom et fruit des mystères, autres chapelets | Document `rosaries` de la bibliothèque (fiche `chapelets`) | **Droits non réglés**, à relire par un prêtre : bibliothèque privée seulement |
 
 - **Rien n'est changé** dans les mots, fautes comprises. Seule la typographie l'est : guillemets, apostrophes, espaces, sauts de
@@ -110,7 +110,7 @@ textes).
   complètes et de la Miséricorde sont affichées, sans arrêter (`packages/content-builder/src/library/rosary-check.ts`).
 - **Les deux documents se complètent**, et chacun peut manquer. `rosary` fait foi pour les formes, les prières, les passages et les
   méditations ; `rosaries` ajoute le nom et le fruit des mystères, et d'autres chapelets.
-- **Dans la bibliothèque publique**, les méditations viennent de `rosaries` : onze citations y manquent, « […] » à leur place. Si
+- **Dans la bibliothèque publique**, les méditations viennent de `rosaries` : les versets cités y sont de la Bible Glaire, et « […] » marque deux citations sans auteur nommé. Si
   `rosary` est là, ses méditations entières passent devant.
 - **Sans les textes privés** : forme `latin`, les méditations publiées, sans passage ni fruit, et pas de Miséricorde. Le dessin est le même
   (`apps/mobile/src/companion/public-rosaries.ts`). L'app ne propose alors ni la forme ni la langue.

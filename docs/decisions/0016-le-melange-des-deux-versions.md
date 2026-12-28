@@ -84,15 +84,16 @@ Décision du propriétaire, le même jour. Elle change la ligne « Textes de la 
   les compare. `verifier-droits` refuse tout autre dossier, et une source admise dont la fiche n'est pas publiable. L'autre voie,
   ouvrir tout le dossier : un texte aux droits non réglés y entrerait par un simple « git add ».
 - **Des documents du chapelet, les méditations seulement** : titre du mystère, offrande, méditation. Les passages de l'Écriture et les
-  prières gardent leur fiche, `chapelet-documents`, et restent dehors. Onze citations, dans huit méditations, sont ôtées et marquées
-  « […] » : leur traduction n'est pas nommée. Avec les textes privés, l'app montre les méditations entières.
+  prières gardent leur fiche, `chapelet-documents`, et restent dehors. Huit méditations contenaient onze citations d'une
+  traduction non nommée : neuf versets viennent maintenant de la Bible Glaire (demande du propriétaire, même jour ; un test les compare
+  à son texte), deux citations qui ne sont pas des versets sont marquées « […] ». Avec les textes privés, l'app montre les siennes.
 - **Pas encore** : Fillion et Crampon de 1894, dont l'accord écrit de Scriptura n'est pas au dossier.
 - L'interdiction de merger les branches de Nadleycode reste : leurs 83 Mo de textes sont dans leur historique.
 
 ## À décider par le propriétaire
 
 - Accord écrit de Scriptura pour les Bibles Fillion, Tours et Crampon de 1894, avant toute diffusion, dépôt public compris.
-- Méditations du chapelet : par quoi remplacer les onze citations ôtées, par exemple la Bible Glaire, déjà dans le dépôt.
+- Méditations du chapelet : l'auteur des deux citations ôtées, à la Transfiguration et à l'institution de l'Eucharistie.
 - Textes à faire relire : examen de conscience, vies de saints et prières écrits par une IA dans la version de Nadleycode.
 - `expo-notifications` et Firebase (ADR 0012, point 12), avant toute diffusion.
 - Sauvegarde : l'examen et le cahier peuvent-ils y entrer, en clair, si la personne le demande ? L'ADR 0013 (point 13) proposait

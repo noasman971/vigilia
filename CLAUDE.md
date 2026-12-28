@@ -397,7 +397,7 @@ npm run liturgie:mesurer -- --hours --from 2026 --to 2026   # les huit heures de
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
 npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'office (matins … compline), et ce qui lui manque ; mêmes options, --priest
-npm run contenu:bibliotheque             # assemble la bibliothèque depuis content/private/bibliotheque : sources publiables ; -- --prive : toutes. Dit ce qui manque
+npm run contenu:bibliotheque             # assemble la bibliothèque depuis content/bibliotheque et content/private/bibliotheque : sources publiables ; -- --prive : toutes. Dit ce qui manque
 npm run contenu:eglises                  # refait les relevés d'églises (Confessio, OpenStreetMap ; réseau) ; puis reconstruire la bibliothèque (docs/eglises.md)
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
@@ -419,6 +419,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Nombres attendus de la comparaison (sans texte) | `tools/reference/expected-counts.json` | suivi |
 | Copie de Divinum Officium | `.cache/divinum-officium` (ne pas la modifier à la main) | ignoré |
 | Fiches de sources, manifeste des actifs | `content/sources/*.json` (`do-latin`, `do-french`, `assets.json`) | suivi |
+| Textes de la bibliothèque admis dans le dépôt (jamais aussi dans `content/private/bibliotheque/`) | `content/bibliotheque/` | suivi |
 | Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
 | Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
 | Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
@@ -455,8 +456,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   un `package.json`.
 - **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.
 - **Médias** : toute image, police, audio, vidéo, partition, document ou fichier binaire entre dans
-  `content/sources/assets.json`, avec un statut publiable et son SHA-256. Sous `content/`, seules les
-  fiches `content/sources/*.json` (et les `README.md`) sont admises.
+  `content/sources/assets.json`, avec un statut publiable et son SHA-256. Sous `content/`, seuls les
+  fiches `content/sources/*.json`, les `README.md` et les sources admises de `content/bibliotheque/` (`.json`, `LICENCE.md`) entrent.
 - **Schéma** : une base de contenu n'est jamais migrée, elle est reconstruite. Changer le schéma : ADR,
   `CONTENT_DATABASE_SCHEMA_VERSION` + 1, lecteurs, `docs/modele-de-donnees.md`, tests, dans la même PR.
 

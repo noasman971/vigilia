@@ -9,7 +9,7 @@ Les textes que le propriétaire a admis dans le dépôt public, et eux seuls
 | `bible-glaire/` | La sainte Bible selon la Vulgate, traduction de l'abbé Glaire, notes de l'abbé Vigouroux | CC BY-SA 4.0 : [LICENCE.md](bible-glaire/LICENCE.md) |
 | `chaine-d-or-marc/` | La Chaîne d'or sur saint Marc, traduction de l'abbé Péronne, 1868 | Domaine public |
 | `chaine-d-or-peronne/` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, même traduction | Domaine public |
-| `meditations-chapelet/` | Méditations des vingt mystères du chapelet, sans les citations | CC BY-SA 4.0 : [LICENCE.md](meditations-chapelet/LICENCE.md) |
+| `meditations-chapelet/` | Méditations des vingt mystères du chapelet, versets cités d’après la Bible Glaire | CC BY-SA 4.0 : [LICENCE.md](meditations-chapelet/LICENCE.md) |
 
 - **Un dossier par source**, du nom de sa fiche : `content/sources/<id>.json` dit l'auteur, l'édition, la licence et la preuve.
 - **Des JSON**, et `LICENCE.md` si la licence demande une mention. Forme :
