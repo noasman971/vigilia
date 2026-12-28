@@ -51,7 +51,7 @@ prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus 
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
 | `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
 | `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
-| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, assemblée depuis `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
+| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
 | `npm run contenu:bibliotheque -- --prive` | La même, avec toutes les sources, `content/private/bibliotheque.sqlite` : **jamais diffusée** | non | non |
 | `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (ODbL 1.0), lentement, dans `content/private/bibliotheque/` ; relancer ensuite `contenu:bibliotheque` ; détail : [eglises.md](eglises.md) | oui | non |
 | `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
@@ -98,9 +98,11 @@ npm run contenu:bibliotheque   # assemble les textes, et dit ce qui manque
 npm run contenu:app            # la copie dans l'app
 ```
 
-- **Un clone n'a aucun de ces textes** : ils sont dans `content/private/bibliotheque/`, que Git ignore, un dossier par source. La
-  bibliothèque s'assemble quand même, valide et vide. L'app garde le même dessin, avec les textes de la base publique.
-- Ne jamais ajouter un texte de la bibliothèque au dépôt, même libre : seule sa fiche y entre (`content/sources/<id>.json`).
+- **Un clone n'a que les textes de `content/bibliotheque/`** : la Bible Glaire, la Chaîne d'or et les méditations du chapelet. Les autres sont dans
+  `content/private/bibliotheque/`, que Git ignore, un dossier par source. L'app garde le même dessin, avec les textes de la base publique.
+- Ne jamais ajouter de soi-même un texte de la bibliothèque au dépôt, même libre : seule sa fiche y entre
+  (`content/sources/<id>.json`). Le propriétaire admet une source, une par une
+  ([content/bibliotheque/README.md](../content/bibliotheque/README.md)).
 - Une seule construction, deux versions. La publique ne prend que les sources `libre` et `licence_ouverte` ; `-- --prive` les prend
   toutes, pour un essai sur son propre téléphone.
 - Une fois la bibliothèque privée dans l'app, `start`, `android` et `ios` s'arrêtent plutôt que de l'effacer : `start:prive` la garde,

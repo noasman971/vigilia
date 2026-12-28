@@ -100,12 +100,14 @@ mention ou gardent leur licence :
 | Fiche | Origine | Licence |
 |---|---|---|
 | `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
+| `meditations-chapelet` | noasman971, Méditations des vingt mystères du chapelet | CC BY-SA 4.0 |
 | `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
 | `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
 | `eglises-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
 | `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
 
-Ces textes et ces données ne sont pas dans le dépôt : ils sont dans l'app. La base dérivée de chaque source sous ODbL se demande par
+`bible-glaire` et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence et leurs mentions
+(`LICENCE.md`) ; la Chaîne d'or aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
 une « issue » du dépôt.
 
 La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : Scriptura (https://scriptura.fsspx.org)

@@ -1,0 +1,1516 @@
+{
+ "documents": {
+  "commentary/vigouroux/2ch": {
+   "introduction": [],
+   "notes": [],
+   "titles": {
+    "1": "Sacrifice de Salomon sur l’autel de Gabaon. Dieu lui donne la sagesse, la gloire et les richesses.",
+    "2": "Salomon demande a Hiram, roi de Tyr, un homme habile pour conduire l’entreprise de la construction du temple, et le prie de lui envoyer les bois nécessaires pour cet édifice. Ouvriers destinés à cet ouvrage.",
+    "3": "Salomon commence à bâtir le temple. Plan de cet édifice. Description des chérubins qui étaient dans le sanctuaire, et des colonnes qui étaient aux deux côtés de la porte du temple.",
+    "4": "Description de l’autel des holocaustes, de la mer d’airain, des conques, chandeliers, tables et autres vaisseaux et ouvrages du temple.",
+    "5": "Cérémonie du transport de l’arche dans le sanctuaire.",
+    "6": "Prière de Salomon au jour de la dédicace du temple.",
+    "7": "Le feu descend du ciel pour consumer les victimes ; la majesté de Dieu remplit le temple. La solennité continue pendant sept jours. On célèbre ensuite la fête des tabernacles. Le Seigneur apparaît à Salomon.",
+    "8": "Salomon bâtit plusieurs villes. Il rend tributaires les restes des Chananéens ; régle le service des prêtres et des Lévites, et envoie une flotte a Ophir.",
+    "9": "La reine de Saba vient voir Salomon. Richesses de ce prince. Description de son trône. Mort de Salomon. Roboam lui succède.",
+    "10": "Séparation des tribus. Roboam demeure roi de Juda et de Benjamin.",
+    "11": "Dieu défend à Roboam de faire la guerre aux dix tribus. Les prêtres, les Lévites et tous ceux qui craignent Dieu viennent vers Roboam. Enfants de ce prince.",
+    "12": "Invasion de Sésac, roi d’Égypte. Mort de Roboam. Abia lui succède.",
+    "13": "Guerre entre Abia, roi de Juda, et Jéroboam, roi d’Israël. Défaite de Jéroboam.",
+    "14": "Mort d’Abia. Asa lui succède. Zara, roi d’Éthiopie, vient l’attaquer. Asa remporte sur lui la victoire.",
+    "15": "Prédiction du prophète Azarias. Zèle d’Asa contre l’idolâtrie. Renouvellement de l’alliance avec le Seigneur. Asa ôte l’autorité à sa mère, qui avait élevé une idole.",
+    "16": "Asa appelle à son secours le roi de Syrie contre Baasa, roi d’Israël, et il en est repris par le prophète Hanani. Maladie et mort d’Asa.",
+    "17": "Josaphat succéde à Asa. Sa piété, ses grands biens. Soin qu’il prend de faire instruire le peuple. Dénombrement de ses troupes et de ses officiers.",
+    "18": "Josaphat fait alliance avec Achab. Ils se liguent ensemble contre les Syriens. Les faux prophètes promettent la victoire à Achab. Michée prédit la mort de ce prince. Bataille où Achab est blessé et meurt.",
+    "19": "Josaphat est repris d’avoir donné du secours à Achab. Il fait la visite de ses États, et y établit des juges.",
+    "20": "Les Moabites, les Ammonites et leurs alliés marchent contre Josaphat. Ce prince a recours à Dieu, et ses ennemis se tuent entre eux. Il fait alliance avec Ochozias, et il en est repris.",
+    "21": "Mort de Josaphat. Joram lui succède, et il imite l’impiété des rois d’Israël. Les Iduméens se révoltent contre lui. Lettre qu’il reçoit du prophète Élie. Soulèvement des Philistins et des Arabes. Mort de Joram.",
+    "22": "Ochozias succède à Joram ; il est tué, ainsi que Joram, roi d’Israël, par Jéhu. Athalie fait mourir tous les enfants d’Ochozias. Joas seul est sauvé de ce carnage.",
+    "23": "Joïada fait reconnaître Joas pour roi de Juda ; il fait tuer Athalie ; il engage le peuple à renouveler l’alliance avec le Seigneur.",
+    "24": "Piété de Joas ; il répare la maison du Seigneur, puis il abandonne le culte du Seigneur, fait lapider Zacharie, et est assassiné. Amasias lui succède.",
+    "25": "Amasias achète des troupes du roi d’Israël ; il défait les Iduméens, est vaincu par Joas, roi d’Israël, et est tué par ses propres sujets.",
+    "26": "Ozias succéde à Amasias : sa piété. Guerre contre les Philistins, les Arabes et les Ammonites. Nombre des troupes d’Ozias. Il porte la main à l’encensoir et est frappé de lèpre. Joatham règne à sa place.",
+    "27": "Piété de Joatham. Sa victoire sur les Ammonites. Achaz lui succède.",
+    "28": "Impiété d’Achaz. Les Syriens et les Israélites ravagent le royaume de Juda. Un prophète oblige les Israélites a renvoyer les captifs de Juda. Les Assyriens marchent contre Achaz. Il meurt et Ézéchias lui succède.",
+    "29": "Ézéchias fait rouvrir et purifier le temple, et rétablir le culte du Seigneur.",
+    "30": "Ézéchias invite Israël et Juda à venir à Jérusalem pour célébrer la Pâque. On la célèbre avec beaucoup de solennité.",
+    "31": "Les Israélites brisent les idoles et renversent leurs autels. Offrandes des prémices et des dîmes. Règlement pour le ministère des prêtres et des Lévites.",
+    "32": "Sennacherib s’avance contre Jérusalem. Ézéchias exhorte son peuple. Blasphèmes de Sennachérib. Un ange extermine son armée. Gloire d’Ézéchias et sa mort. Manassé lui succède.",
+    "33": "Impiété de Manassé, sa captivité, son repentir, son retour à Jérusalem, sa mort. Amon lui succède. Impiété de ce prince ; il est mis à mort, et Josias règne à sa place.",
+    "34": "Piété de Josias. Il répare le temple, où on trouve le livre de la loi. Il envoie consulter la prophétesse Olda. Renouvellement de l’alliance avec le Seigneur.",
+    "35": "Pâque célébrée à Jérusalem sous Josias. Ce prince attaque le roi d’Égypte et est tué dans le combat.",
+    "36": "Joachaz, successeur de Josias, est mené en Égypte. Joakim, son successeur, est transporté à Babylone. Joachin lui succède, et subit le même sort. Sédécias règne à la place de Joachin. Nabuchodonosor renverse Jérusalem. Cyrus permet aux Juifs d’y retourner."
+   }
+  },
+  "commentary/vigouroux/2ch/1": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 3, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Gabaon⟧. Voir note sur 3 Rois, 3, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 2 Rois, 6, 17 ; 1 Paralipomènes, 16, 1. – * ⟦De Cariathiarim⟧. Voir 1 Paralipomènes, 13, 5."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Exode, 38, 1. – ⟦Là⟧ ; c’est-à-dire Gabaon."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Sagesse, 9, 10. – ⟦Afin que j’entre⟧, etc. Voir Nombres, 27, 17 ; Deutéronome, 28, 6."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Demander, chercher l’âme de quelqu’un⟧ est un hébraïsme qui signifie ⟦désirer lui ôter, chercher à lui ôter la vie⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir 3 Rois, 10, 26. – ⟦Les villes des quadriges⟧ ; c’est-à-dire les villes destinées à loger les équipages."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Comme les sycomores à figues⟧. Voir Luc, 19, 4."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Coa⟧. Voir la note 3 Rois, 10, 28."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Héthéens⟧. Voir la note 3 Rois, 10, 29."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/2": {
+   "3": [
+    [
+     "",
+     "Voir 3 Rois, 5, 2."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦À consumer⟧ ; littér. ⟦à fumiger⟧, exposer à la fumée."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Cors⟧. Voir, pour ce mot, 3 Rois, 4, 22."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Mon père⟧ ; qui est comme père, qui est pour moi un père. Comparer à Genèse, 45, 8 ; Juges, 17, 10. D’autres prétendent à tort que cette expression est purement la traduction de l’hébreu Abi, nom propre et surnom d’Hiram ; car à 2 Paralipomènes, 4, 16, au lieu de ⟦Abi⟧, on lit ⟦Abiv⟧, c’est-à-dire ⟦le père de lui⟧ (Salomon)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Joppé⟧, aujourd’hui Jaffa, port sur la Méditerranée, à une douzaine d’heures de marche de Jérusalem."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Prosélytes⟧. Voir 1 Paralipomènes, 22, 2."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/3": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 6, 1 ; 2 Rois, 24, 25 ; 1 Paralipomènes, 21, 26. – * ⟦La montagne de Moria⟧, à l’est de Jérusalem, dans laquelle elle fut depuis enclavée, au-dessus du versant occidental du torrent de Cédron."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Au second mois⟧. Voir 3 Rois, 6, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦La première⟧ ou l’ancienne ⟦mesure⟧ était celle dont on se servait du temps de Moïse et de Salomon, c’est-à-dire avant la captivité de Babylone ; elle avait un palme de plus que la coudée de Babylone. – * La coudée ordinaire avait 525 millimètres de longueur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La maison la plus grande, c’est-à-dire le Saint."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Le talent⟧ pesait 43 kilogrammes et demi."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Le sicle⟧ pesait 14 grammes 20."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le mot ⟦maison⟧ signifie ici par hébraïsme le ⟦lieu⟧, l’⟦espace intérieur⟧, le ⟦dedans⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦La maison extérieure⟧ ; c’est-à-dire le Saint et le parvis."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Matthieu, 27, 51."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Jérémie, 52, 20."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Sur Jachin et Booz⟧, voir 3 Rois, 7, 21."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/4": {
+   "2": [
+    [
+     "",
+     "Voir 3 Rois, 7, 23."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Un palme⟧, 8 centimètres. – ⟦Métrète⟧, 38 litres 88."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦La grande basilique⟧ ; le parvis du peuple, plus grand que le parvis des prêtres."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Son père⟧. Voir 2 Paralipomènes, 2, 13."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Dans la terre argileuse⟧. Voir 3 Rois, 7, 46."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Et sur elles⟧, etc. ; hébraïsme pour, ⟦sur lesquelles étaient, on mettait⟧, etc."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/5": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 7, 51."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir 3 Rois, 8, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Septième mois⟧, partie de septembre et partie d’octobre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Furent sanctifiés⟧ ; c’est-à-dire purifiés. L’ordre établi par David (voir 1 Paralipomènes, 24 et suiv.), n’avait pas encore été exécuté ; et c’est pourquoi beaucoup de prêtres n’étaient pas encore purifiés, et n’avaient pu par là même entrer dans l’exercice de leurs fonctions."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/6": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 8, 12."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Pour que mon nom⟧. Voir 3 Rois, 11, 36."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir 2 Machabées, 2, 8."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Il s’agit probablement d’un homme qui, étant accusé d’avoir offensé son prochain, vient au temple prêter serment contre son accusateur, qu’il est innocent, et se souhaiter la malédiction dans le cas où il serait coupable."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 20, 9. – ⟦L’aridité⟧ ; la sécheresse, qui fait perdre aux plantes leur couleur. Littér. ⟦la jaunisse⟧ ; ce que porte aussi la version grecque. La Vulgate a traduit ailleurs (voir 3 Rois, 8, 37) le même mot hébreu par ⟦air corrompu⟧."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Voir 3 Rois, 8, 46 ; Ecclésiaste, 7, 21 ; 1 Jean, 1, 8."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Voir Psaumes, 131, 8. – ⟦Revêtus de salut⟧ ; c’est-à-dire comblés de vos grâces et de votre protection."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "⟦Ne détournez pas⟧ ; ne repoussez pas, ne rejetez pas. – ⟦Votre christ⟧ ; votre oint, le roi que vous avez choisi, et qui vous a été consacré par l’onction sainte. – ⟦Des miséricordes⟧, des bontés de David. D’autres traduisent ⟦de vos bontés pour David⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/7": {
+   "1": [
+    [
+     "",
+     "Voir 2 Machabées, 2, 8."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir 3 Rois, 8, 63."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Sur leurs instruments⟧ ; littér. ⟦par le moyen de leurs mains⟧ ; c’est-à-dire en pinçant des instruments avec leurs mains, avec leurs doigts."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Après la fête de la dédicace du temple qui dura sept jours, Salomon célébra la solennité des tabernacles qui tombait à ce même temps. – * ⟦Depuis l’entrée d’Émath jusqu’au torrent d’Égypte⟧. L’entrée d’Émath marque la frontière septentrionale du royaume de Salomon, et le torrent d’Égypte, la frontière méridionale."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir 3 Rois, 9, 1."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦On n’enlèvera pas⟧, etc. Voir 3 Rois, 2, 4."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/8": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 9, 10."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Comme nous l’avons déjà remarqué, ⟦bâtir⟧ signifie quelquefois ⟦rebâtir, faire des agrandissements, des embellissements⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Émath-Suba⟧ ou Soba est, d’après l’opinion la plus commune, la ville d’Émath (voir 2 Rois, 8, 9), désignant ici le royaume dont cette ville était la capitale."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Palmyre⟧. Voir la note sur 3 Rois, 9, 18."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* Les deux ⟦Béthoron⟧, placées à l’entrée des défilés qui conduisaient dans le pays des Philistins et en Égypte, étaient pour cette raison très importantes."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Les villes des quadriges⟧. Voir 2 Paralipomènes, 1, 14. – * ⟦Balaath⟧ ou Baalath, ville de la tribu de Dan."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Instruisaient⟧, etc. ; c’est-à-dire dirigeaient le peuple dans les travaux, ou d’après le texte hébreu, lui ⟦commandaient⟧, le ⟦gouvernaient⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir 3 Rois, 3, 1."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Aux calendes⟧, au commencement du mois, à la nouvelle lune. – ⟦À la solennité des azymes⟧, Pâques ; ⟦à la solennité des semaines⟧, Pentecôte."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦À Asiongaber et à Aïlath⟧, ports sur la mer Rouge, à l’extrémité septentrionale du golfe Élanitique."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Ophir⟧, probablement Abhira, dans l’Inde, à l’embouchure de l’Indus."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/9": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 10, 1 ; Matthieu, 12, 42 ; Luc, 11, 31. – * ⟦Saba⟧. Voir 3 Rois, 10, 1."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Son esprit⟧, etc. ; elle était ravie, hors d’elle-même."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Six cent soixante-six talents d’or⟧. Voir 3 Rois, 10, 14."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Arabie⟧, le pays qui s’étend à l’est et au sud de la Palestine jusqu’à la mer Rouge."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Avec lesquels⟧, etc., c’est-à-dire qu’on employait trois cents sicles d’or pour couvrir un seul bouclier. – ⟦Qui était planté⟧ ; qui était entouré. Au lieu de ⟦dans l’arsenal⟧, etc., l’hébreu porte, comme la Vulgate elle-même dans 3 Rois, 10, 17 : Dans la maison du bois du Liban. – * ⟦Boucliers⟧. Voir 3 Rois, 10, 16-17."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Aucun⟧. Comme nous l’avons déjà remarqué, le mot tout signifie en hébreu, aucun, pas un, quand il est joint à une négation."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Les vaisseaux du roi allaient en Tharsis⟧. Voir 3 Rois, 10, 22."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Des sycomores à figues. Voir Luc, 19, 4."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/10": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 12, 1. – * ⟦Sichem⟧, au centre de la Palestine. Voir Genèse, 12, 6."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Qui s’étaient tenus⟧, etc. ; qui avaient été du conseil de son père."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Avec des scorpions⟧. Voir 3 Rois, 12, 11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir 3 Rois, 11, 29."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Nous n’avons point de part⟧, etc. Voir 3 Rois, 12, 16."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Aduram, Adoniram⟧. Voir 3 Rois, 4, 6."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/11": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 12, 21."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Dans Juda et Benjamin⟧ ; c’est-à-dire dans les tribus de Juda et de Benjamin."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Bethléhem⟧. Voir la note sur Ruth, 1, 1."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Bethsur⟧, ville de Juda, sur une éminence, auprès de la Fontaine de Saint-Philippe, dominant la route qui mène à Hébron. Elle joua un grand rôle dans les guerres des Machabées."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Aduram⟧, ville de Juda, à l’ouest d’Hébron."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/12": {
+   "2": [
+    [
+     "",
+     "* ⟦Sésac⟧, fondateur de la XXIIe dynastie égyptienne. Voir la note sur 3 Rois, 14, 25."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Troglodytes⟧ ; mot grec qui signifie ceux qui se cachent, qui demeurent dans des cavernes."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Du royaume⟧ ; l’hébreu lit des royaumes."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Les boucliers d’or qu’avaient faits Salomon⟧ avec l’or que sa flotte lui avait rapporté d’Ophir. Voir la note sur 3 Rois, 10, 16-17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir 3 Rois, 14, 21. – ⟦L’Ammanite⟧ ; l’hébreu porte ⟦l’Ammonite⟧, du pays des Ammonites."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/13": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 15, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir 3 Rois, 15, 7."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Sur la montagne de Séméron⟧, probablement la montagne sur laquelle était bâtie Samaraïm (voir Josué, 18, 22), dans le voisinage de Béthel."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Pacte de sel⟧ ; aussi incorruptible que le sel, perpétuel."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir 3 Rois, 11, 26."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Fils de Bélial⟧. Voir 2 Corinthiens, 6, 15."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir 3 Rois, 12, 31. – ⟦Avec un taureau⟧, etc. ; c’est-à-dire par l’immolation d’un jeune taureau pris dans un troupeau de bœufs."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Sont à leur place⟧ ; à leurs fonctions ; ils accomplissent leur ministère."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Cinq cent mille des hommes forts⟧. Le nombre doit avoir été grossi par les transcripteurs du texte."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Ses filles⟧. Voir 1 Paralipomènes, 7, 28. – * ⟦Béthel⟧, au nord de Jérusalem. ⟦Jésana⟧ et ⟦Éphron⟧ étaient dans le voisinage, vers la limite des royaumes de Juda et d’Israël."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/14": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 15, 8."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Bâtir⟧, comme on l’a déjà remarqué, signifie souvent, dans la Bible, ⟦rebâtir, faire des agrandissements, des embellissements⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Zara, l’Éthiopien⟧, est, d’après plusieurs égyptologues, Osorkon Ier, pharaon de la XXIIe dynastie égyptienne, qui succéda à Sésac, le vainqueur de Roboam. – ⟦Marésa⟧ se trouvait entre Hébron et Azot."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Séphata⟧, dans le territoire de la tribu de Juda."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Gérare⟧, aujourd’hui Khirbet el-Gerah, au sud de Gaza."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/15": {
+   "3": [
+    [
+     "",
+     "Les uns entendent ce qui est dit dans ce verset, du royaume d’Israël, c’est-à-dire des tribus qui avaient dès lors substitué au culte du vrai Dieu un culte superstitieux et idolâtrique ; d’autres, du temps où les Juifs furent captifs à Babylone ; d’autres enfin, de l’état présent des Juifs depuis la mort de Jésus-Christ, à cause du rapport frappant qu’il y a entre cette prophétie d’Azarias et celle d’Osée, 3, 4-5, qui regarde certainement l’état présent des Juifs."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Par l’expression ⟦entrer et sortir⟧, les Hébreux entendaient toutes les actions et toutes les situations de la vie."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Il dédia⟧. Dans le texte original, il renouvela, répara ⟦l’autel du Seigneur⟧, l’autel des holocaustes qui avait été érigé une soixante d’années auparavant et avait sans doute besoin de réparations."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Un simulacre de Priape⟧. Dans l’hébreu, un pieu d’Aschéra ou d’Astarté. – ⟦Cédron⟧, vallée à l’est et au sud-est de Jérusalem."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/16": {
+   "1": [
+    [
+     "",
+     "* ⟦Rama⟧, aujourd’hui er-Ram, au nord de Jérusalem."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Abelmaïm⟧ est appelé ailleurs simplement Abéla, voir 2 Rois, 20, 14. Toutes les villes mentionnées ici sont au nord de la Palestine, et ce sont les premières que rencontra l’armée de Bénadad en envahissant Israël du côté de Dan."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Hanani⟧ est probablement le père de Jéhu, qui annonça à Baasa la chute de sa maison, voir 3 Rois, 16, 1."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 14, 9."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Les chaînes⟧ ; littér. ⟦le nerf⟧, mot qui signifie proprement des liens faits avec des nerfs, mais qui s’applique aussi aux cordes, aux chaînes, aux menottes, et aux colliers qu’on mettait aux criminels. – * ⟦Le Voyant⟧, le prophète Hanani."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦D’essences de femmes⟧, etc. Comparer à Proverbes, 7, 17."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/17": {
+   "3": [
+    [
+     "",
+     "⟦Les premières voies⟧, etc. ; c’est-à-dire la conduite irréprochable que David avait tenue avant de commettre les péchés dont il se rendit ensuite coupable ; car, quoiqu’il les ait expiés par une sincère pénitence, c’est néanmoins ce qui donne lieu de distinguer particulièrement ses premières voies. – ⟦Dans les Baalim⟧. Voir Juges, 2, 11."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Le livre de la loi du Seigneur⟧, le Pentateuque, qui contient la loi donnée par Dieu à Moïse."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/18": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 8, 18 ; 2 Paralipomènes, 21, 6."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦À Samarie⟧. Voir la note sur 3 Rois, 16, 24. – ⟦Ramoth-Galaad⟧. Voir Deutéronome, 4, 43."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Comme je suis⟧, etc. Je suis dans les mêmes dispositions que vous, nous ne faisons qu’un ; mon peuple est votre peuple."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Dans une chambre⟧. Voir 3 Rois, 20, 30."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/19": {
+   "4": [
+    [
+     "",
+     "⟦Il sortit⟧, etc. ; il visita son peuple en parcourant le pays. – * ⟦Depuis Bersabée⟧. Voir Genèse, 21, 14."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Deutéronome, 10, 17 ; Sagesse, 6, 8 ; Ecclésiastique, 35, 15 ; Actes des Apôtres, 10, 34 ; Romains, 2, 11 ; Galates, 2, 6 ; Éphésiens, 6, 9 ; Colossiens, 3, 25 ; 1 Pierre, 1, 17."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Afin de juger, etc. L’hébreu porte : Pour le jugement du Seigneur et la plaidoirie, c’est-à-dire, comme on l’explique assez généralement, tant pour les causes religieuses qui concernaient les lois de Dieu et son culte que pour les causes purement civiles, de quelque nature qu’elles fussent."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dans la Vulgate, l’expression ⟦vos frères⟧ est au génitif, comme complément de toute cause ; c’est pourquoi nous avons mis ⟦qui vous viendra⟧ entre parenthèses."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/20": {
+   "1": [
+    [
+     "",
+     "⟦Des Ammonites⟧. Comme les Ammonites étaient les mêmes que les enfants d’Ammon, il s’agit peut-être ici des Iduméens, qui, n’ayant osé déclarer la guerre à Josaphat, dont ils étaient tributaires, prirent le nom d’Ammonites pour satisfaire leur haine contre les Hébreux. Ce qui donne quelque probabilité à cette explication, c’est qu’aux versets 10, 22 et 23 de ce même chapitre on voit les habitants de Séir, c’est-à-dire les Iduméens mêlés aux enfants d’Ammon et de Moab. * Il est plus croyable qu’⟦Ammonites⟧ est une fausse lecture pour Maonites, habitants d’une partie de l’Idumée."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦De la mer⟧ Morte ou lac Asphaltite. – ⟦De la Syrie⟧ ; c’est-à-dire des contrées des Moabites et des Ammonites, lesquelles sont aussi appelées ⟦Syrie⟧ dans le sens large de ce mot. – * ⟦Asason Thamar⟧, qui est Engaddi, dans le désert de Juda, à l’ouest de la mer Morte."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Deutéronome, 2, 1. – ⟦Les habitants de la montagne de Séir⟧. Voir le verset 23. – * La montagne de Séir est le pays d’Édom ou Idumée."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Sis⟧, aujourd’hui probablement Chasasah, est un passage qui conduit d’Engaddi sur les plateaux élevés du désert de Juda. – ⟦Le désert de Jéruel⟧ s’étend entre le désert de Thécué et la mer Morte."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Le désert de Thécué⟧ tirait son nom de la ville de Thécué, dans le désert de Juda, au sud de Jérusalem et de Bethléhem."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Psaumes, 135, 1. – Les chantres étaient divisés en vingt-quatre bandes ou classes."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Ils appelèrent… jusqu’au présent jour⟧. Voir 3 Rois, 9, 13. – * ⟦Vallée de bénédiction⟧, en hébreu Beraka, dans le désert de Thécué, non loin d’Engaddi."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Voir 3 Rois, 22, 45."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "* ⟦Asiongaber⟧, port de la mer Rouge, à l’extrémité septentrionale du golfe Élanitique. – Sur ⟦Tharsis⟧, voir 3 Rois, 10, 22."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/21": {
+   "1": [
+    [
+     "",
+     "Voir 3 Rois, 22, 51."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Une lampe⟧ ; une postérité, brillant comme une lampe, c’est-à-dire illustre."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Édom ; se prend ici pour l’Idumée et le peuple Iduméen."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Lobna⟧, ville forte de la tribu de Juda."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Des Arabes qui confinent avec les Éthiopiens⟧, c’est-à-dire qui habitent le sud de l’Arabie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Et le peuple, etc. Comparer à 2 Paralipomènes, 16, 14."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/22": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 8, 25."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Quarante-deux. On lit, dans 4 Rois, 8, 26 : Vingt-deux ; ce qui est la vraie leçon."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ramoth-Galaad. Voir Deutéronome, 4, 43."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Jezrahël⟧. Voir 3 Rois, 21, 1."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Il sortit. C’est ainsi que porte l’hébreu, la Vulgate dit : Et qu’il sortait ; ce qui laisse la phrase inachevée."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 4 Rois, 11, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Avec eux⟧ ; avec Joïada, le pontife, et les prêtres."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/23": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 11, 4. – * ⟦Les centurions⟧, ceux qui commandaient à cent hommes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦D’Israël⟧ ; c’est-à-dire de Juda. L’auteur des Paralipomènes, qui écrivait dans un temps où le royaume d’Israël était détruit et dispersé, et où Juda et ceux qui s’y étaient joints représentaient tout Israël et toute la race de Jacob, emploie en effet quelquefois Israël pour Juda, attendu que de son temps il ne pouvait pas y avoir d’équivoque."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Observe⟧, etc. ; c’est-à-dire qu’il veille dans les parvis du temple à ce que personne du parti d’Athalie ne vienne pour tuer Joas."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Ils prirent⟧, etc. ; c’est-à-dire qu’ils prirent à la fois les hommes qui à leur tour entraient en semaine et ceux qui en sortaient. – * Les lévites servaient par semaine, d’après les règlements faits par David, voir 1 Paralipomènes, chapitres 24 à 26."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦C’est-à-dire ils mirent en sa main la loi pour qu’il la tînt⟧. Cette phrase ne se trouvant pas dans le texte hébreu, ni ici, ni dans le passage parallèle de 4 Rois, 11, 12, nous l’avons prise pour un simple explicatif de ⟦ils mirent sur lui le témoignage⟧ ; d’autant mieux que la conjonction et est quelquefois, dans la Bible, purement explicative, et que de plus ⟦le témoignage⟧ signifie très souvent ⟦la loi, le livre de la loi⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/24": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 11, 21 ; 12, 1. – * ⟦De Bersabée⟧. Voir Genèse, 21, 14."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Des Baalim⟧. Voir Juges, 2, 11."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Exode, 30, 12."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦À Israël⟧ ; c’est-à-dire à Juda ; car il n’y avait aucune relation avec les Israélites, livrés alors à l’idolâtrie. Voir 2 Paralipomènes, 23, 2. – ⟦Sa maison⟧ ; la maison de David, à laquelle Joïada fit, en effet, du bien, en mettant Joas sur le trône."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Des bois sacrés⟧, en hébreu des ⟦Ascherim⟧, symboles idolâtriques."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Matthieu, 23, 35."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir 4 Rois, 12, 17."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/25": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 14, 2."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Deutéronome, 24, 16 ; 4 Rois, 14, 6 ; Ézéchiel, 18, 20."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Un homme de Dieu⟧ ; un prophète. – ⟦Ni avec les enfants d’Éphraïm⟧ ; littér. ⟦et non avec tous les enfants d’Éphraïm⟧ ; ce qui, en vertu d’un hébraïsme que nous avons déjà fait remarquer, signifie, ⟦pas un seul, aucun des enfants d’Éphraïm⟧. Or sous le nom d’enfants d’Éphraïm l’écrivain sacré comprend les dix tribus d’Israël, entre lesquelles la tribu d’Éphraïm tenait le premier rang."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Dans la vallée des Salines⟧. Voir 2 Rois, 8, 13."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Béthoron⟧. Voir 2 Paralipomènes, 8, 5."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Bethsamès⟧, ville frontière de la tribu de Juda, non loin d’Accaron."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Lachis⟧, ville de la tribu de Juda, aujourd’hui Oum-Lakis."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/26": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 14, 21."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Aïlath⟧, à l’extrémité septentrionale du golfe élanitique."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Zacharie⟧ ; c’était probablement le fils de celui qui fut lapidé sous Joas, (voir 2 Paralipomènes, 24, 20-21). – ⟦Qui comprenait⟧, etc. L’hébreu porte : ⟦Qui comprenait dans les visions de Dieu⟧, c’est-à-dire savant dans les prophéties et sachant les expliquer. Comparer à Daniel, 1, 17."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Geth⟧, ville des Philistins, au pied des montagnes de Juda. – ⟦Jabnie⟧, dans la Séphélah, à l’ouest d’Accaron. – ⟦Azot⟧, au sud de Jabnie et au nord d’Ascalon."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Gurbaal⟧, localité inconnue."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦La porte de l’angle⟧, probablement la porte nord-ouest. – ⟦La porte de la vallée⟧, sans doute la porte de l’ouest, correspondant à la direction de la porte actuelle de Jaffa."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Ces tours⟧ servaient de retraite aux pasteurs et à leurs troupeaux dans les irruptions des Arabes et des voleurs. – Le Carmel dont il s’agit ici n’est pas le Carmel, situé sur la Méditerranée près du Cison, dans le royaume d’Israël, mais celui qui se trouvait dans le pays de Juda. – * ⟦Dans le désert⟧ de Juda. – ⟦Dans la campagne⟧ dans la plaine des Philistins, la Séphélah."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Il négligea⟧, en hébreu : ⟦il pécha contre le Seigneur⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir 4 Rois, 15, 5."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/27": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 15, 33."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Ophel⟧, le versant méridional de la colline sur laquelle était construit le Temple."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Dix mille cors⟧. Voir 3 Rois, 4, 22."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/28": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 16, 2."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Dans la vallée de Bénennom⟧ ou de la Géhenne au sud de Jérusalem."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Se levèrent⟧ ; hébraïsme, pour ⟦se préparèrent, se disposèrent⟧. – * ⟦Jéricho⟧, à l’est de Jérusalem, dans la plaine et non loin du Jourdain."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦De la plaine⟧ de la Séphélah. Voir la note sur Juges, 15, 5."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Thelgathphalnasar⟧, Téglathphalasar, roi d’Assyrie. Voir 4 Rois, 16, 7."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Achaz dans son aveuglement s’imagina que les dieux de Damas étaient cause de ses premiers malheurs."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/29": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 18, 2."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Au sifflement⟧ ; c’est-à-dire à la dérision, au mépris."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Dans le torrent de Cédron⟧, à l’est et au sud-est de Jérusalem."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦La table de proposition⟧. Voir Nombres, 4, 7."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Les instruments de David⟧, c’est-à-dire que David avait fait faire."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦La peau des holocaustes⟧ ; ellipse pour la peau des victimes destinées aux holocaustes."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦De ce que⟧, etc. ; l’hébreu porte simplement : ⟦De ce que le Seigneur avait préparé pour le peuple ; car la chose avait eu lieu en un instant⟧. Ainsi Ézéchias et le peuple se réjouirent de ce que le Seigneur avait si promptement rétabli son culte, et disposé les esprits de manière à les faire passer tout d’un coup de l’adoration des idoles à celle du vrai Dieu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/30": {
+   "1": [
+    [
+     "",
+     "* ⟦À Éphraïm et à Manassé⟧, c’est-à-dire aux habitants du royaume d’Israël qui n’avaient pas été emmenés en captivité par le roi d’Assyrie."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦De Bersabée jusqu’à Dan⟧. Voir la note sur Juges, 20, 1."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "La formule de bénédiction se trouve à Nombres, 6, 24. – Il ne paraît pas par ce passage que les Lévites eussent le droit de bénir le peuple. Si on les confond ici avec les prêtres qui bénissaient, c’est, sans doute, parce qu’ils priaient avec eux, ou bien parce qu’ils joignaient à la voix des prêtres leurs acclamations ou le son de leurs instruments."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/31": {
+   "1": [
+    [
+     "",
+     "* ⟦Ils coupèrent les bois sacrés⟧, les symboles de la déesse Astarté."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ils commencèrent⟧, etc. ; littér. ; ⟦ils jetèrent les fondements⟧. L’hébreu contient aussi cette image."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/32": {
+   "1": [
+    [
+     "",
+     "Voir Ecclésiastique, 48, 20 ; Isaïe, 36, 1. – * ⟦Sennachérib⟧, roi d’Assyrie. Voir 4 Rois, 18, 13."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Que les rois⟧, etc. ; c’est-à-dire que si le roi des Assyriens viennent, ils ne trouvent pas, etc. – ⟦Il boucha toutes les sources⟧. Voir plus bas, verset 30."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Il bâtit⟧, pour ⟦il rebâtit⟧. Voir 3 Rois, 12, 25. – * ⟦Mello⟧, voir 2 Rois, 5, 9."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Lachis⟧, ville de la tribu de Juda, sur la route d’Hébron à Gaza. Sennachérib s’était fait représenter dans un bas-relief de son palais de Ninive recevant les tribus de Lachis, après la prise de cette place."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Tobie, 1, 21."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Des hosties et des sacrifices⟧ ; pour ⟦des hosties de sacrifices, destinées aux sacrifices⟧ ; figure grammaticale usitée dans la Bible."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir 4 Rois, 20, 1 ; Isaïe, 38, 1. – Voir, sur la maladie et la guérison miraculeuse d’Ézéchias, 4 Rois, 20."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "* ⟦Qui boucha la fontaine⟧, etc. Ces mots semblent mentionner le percement du canal souterrain taillé dans le roc qu’on a découvert ces dernières années et qui conduit les eaux de la Fontaine appelée aujourd’hui de la Vierge, au sud-est de Jérusalem, dans la piscine de Siloé. Voir la note sur Jean, 9, 7."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Du prodige⟧, etc. Voir 4 Rois, 20, 8-11."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/33": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 21, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Baalim⟧. Voir Juges, 2, 11. – * ⟦Des bois sacrés⟧, des aschéra, des symboles du culte de la déesse Astarté."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 2 Rois, 7, 10. – ⟦Le nom⟧ de Dieu se prend souvent pour la majesté divine, Dieu lui-même."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Dans la vallée de Bénennom⟧, appelée aussi Géennom, Ghé-ben-Hinnomon, vallée des fils d’Hennom, située au sud-ouest et au sud de Jérusalem, laquelle, par sa profondeur et son escarpement, rend la ville imprenable de ce côté. Elle sépare le mont Sion du mont du Mauvais Conseil."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir 3 Rois, 8, 18."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Les princes de l’armée et du roi des Assyriens⟧, le roi de Ninive Assurbanipal, fils d’Asaraddon et petit-fils de Sennachérib. Il monta sur le trône en 668 avant Jésus-Christ, et mourut vers l’an 626. Il fit conduire Manassé à Babylone, parce qu’il en était aussi roi et y avait réprimé la révolte d’un de ses frères qu’il en avait établi gouverneur."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Gihon⟧, au sud-est de Jérusalem. – ⟦La porte des Poissons⟧ était à l’extrémité orientale du mur méridional de la ville."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦De louange⟧ ; c’est-à-dire d’action de grâces. Voir, pour la construction grammaticale, 2 Paralipomènes, 32, 23."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Parmi les paroles⟧, etc. ; dans le livre du prophète Hozaï. Au lieu d’⟦Hozaï⟧, le grec porte ⟦des Voyants⟧ ; le terme hébreu vient, en effet, du verbe ⟦voir⟧ et représente dans la forme grammaticale le participe présent avec une des terminaisons plurielles."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/34": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 22, 1."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Tout⟧ ce qui avait rapport au culte des idoles."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Écrit de la main⟧, etc. Comparer à 4 Rois, 22, 8. Selon d’autres : ⟦donnée⟧ (la loi) ⟦par la main⟧, etc."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Tout ce que vous avez mis⟧, etc. ; hébraïsme, pour ⟦tout ce que vous avez commandé⟧."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Dans la Seconde⟧. Voir 4 Rois, 22, 14."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voir 4 Rois, 23, 1."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Son tribunal⟧ ; probablement l’estrade que Salomon avait fait mettre dans le Temple. Voir 2 Paralipomènes, 6, 13."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/35": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 23, 21."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Néchao⟧. Voir 4 Rois, 23, 29. – ⟦Charcamis⟧, sur la rive occidentale de l’Euphrate, aujourd’hui Djérablous, à moitié chemin entre le village de Sadjour et Biredjik. Elle avait été la capitale des Héthéens ; tombée au pouvoir des Assyriens, elle était demeurée l’entrepôt général du commerce entre l’Asie occidentale et l’Assyrie."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Zacharie, 12, 11. – * ⟦Dans le champ de Mageddo⟧, dans la plaine d’Esdrelon, près de la ville de Mageddo."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Les lamentions sur Josias⟧ sont différentes de celles qu’on lit aujourd’hui à la fin des prophéties, et dans lesquelles il n’y a rien qui se rapporte directement à Josias. Ainsi les lamentations dont il s’agit ici ne sont pas parvenues jusqu’à nous."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Ses miséricordes⟧ ; c’est-à-dire sa piété, sa justice, conformes à ce qui est ordonné par la loi du Seigneur."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2ch/36": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 23, 30."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Le roi d’Égypte⟧, Néchao."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Matthieu, 1, 11. – Voir, sur les noms ⟦Éliakim⟧ et ⟦Joakim⟧, 4 Rois, 23, 34."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Nabuchodonosor⟧. Voir 4 Rois, 24, 1."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Huit ans⟧. On lit à 4 Rois, 24, 8, ⟦dix-huit⟧ ; c’est aussi ce que portent ici le manuscrit grec Alexandrin et les versions syriaque et arabe. Si on veut conserver la leçon huit, on peut dire que Joachin avait huit ans quand il commença à régner avec son père, mais qu’il en avait dix-huit lorsqu’il commença à régner seul."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 4 Rois, 24, 17 ; Jérémie, 37, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦L’ordre⟧ ; littér., ⟦la bouche⟧. Voir 3 Rois, 13, 21."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Se levant⟧, etc. Par cette belle figure l’écrivain sacré compare le Seigneur à un père de famille, vigilant et soigneux, qui envoie de grand matin ses serviteurs au travail ; nous montrant ainsi la tendre sollicitude de Dieu qui ne néglige rien pour ouvrir les yeux à son peuple et le ramener à lui."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir 4 Rois, 25, 14-15."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir 1 Esdras, 1, 1 ; 6, 3 ; Jérémie, 25, 12 ; 29, 10. – Ce verset et le suivant sont les mêmes que ceux qui se trouvent à la tête du premier livre d’Esdras, où l’on voit la suite de cet édit. – * ⟦Cyrus⟧, roi de Perse, vers 560 avant Jésus-Christ, s’empara de Babylone en 538 et périt, d’après Hérodote, dans une bataille en 529."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Est de son pouvoir⟧ ; littér., ⟦est dans tout son peuple⟧."
+    ]
+   ]
+  }
+ }
+}

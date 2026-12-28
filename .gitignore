@@ -19,8 +19,14 @@ node_modules/
 
 # Textes qui n'ont pas leur place dans le dépôt public : ils entrent dans l'app d'essai seulement (docs/sources-et-droits.md).
 content/private/
-# Dossier de textes de la PR 30 : ses 83 Mo ne doivent jamais revenir ici par un merge.
-content/bibliotheque/
+# Textes de la bibliothèque dans le dépôt : les sources nommées ici, et rien d'autre. Même liste que « isVersioned » dans
+# packages/content-builder/src/library/library-sources.ts (un test compare). Les 83 Mo de la PR 30 ne reviennent jamais.
+content/bibliotheque/*
+!content/bibliotheque/README.md
+!content/bibliotheque/bible-glaire/
+!content/bibliotheque/chaine-d-or-marc/
+!content/bibliotheque/chaine-d-or-peronne/
+!content/bibliotheque/meditations-chapelet/
 
 # Base publique produite par « npm run contenu:construire ».
 content/build/

@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import * as z from 'zod';
 import { describeError } from '../errors.ts';
+import { VERSIONED_LIBRARY_DIRECTORY, type ContentPaths } from '../paths.ts';
 import type { LibrarySource } from './library-sources.ts';
 
 const numberKey = z.string().regex(/^\d+$/);
@@ -65,18 +66,52 @@ export function readBibleBooks(): BibleBook[] {
   );
 }
 
+const listFolders = (directory: string): string[] =>
+  existsSync(directory)
+    ? readdirSync(directory, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map(({ name }) => name)
+    : [];
+
 /**
- * Refuse un dossier qui n'est pas au catalogue : rien n'entre dans l'app sans qu'on l'ait dit.
- * @param directory content/private/bibliotheque.
+ * Refuse un dossier qui n'est pas au catalogue, ou un dossier du dépôt qui n'y est pas admis : rien n'entre dans l'app ni
+ * dans le dépôt sans qu'on l'ait dit.
  */
-export function assertKnownFolders(directory: string, catalogue: readonly LibrarySource[]): void {
-  if (!existsSync(directory)) return;
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (!entry.isDirectory() || catalogue.some(({ id }) => id === entry.name)) continue;
+export function assertKnownFolders(
+  { versionedLibraryTexts, privateLibraryTexts }: ContentPaths,
+  catalogue: readonly LibrarySource[],
+): void {
+  for (const name of listFolders(privateLibraryTexts)) {
+    if (catalogue.some(({ id }) => id === name)) continue;
     throw new Error(
-      `Dossier inconnu : ${join(directory, entry.name)}. L'ajouter à library-sources.ts, avec sa fiche.`,
+      `Dossier inconnu : ${join(privateLibraryTexts, name)}. L'ajouter à library-sources.ts, avec sa fiche.`,
     );
   }
+  for (const name of listFolders(versionedLibraryTexts)) {
+    if (catalogue.some(({ id, isVersioned }) => id === name && isVersioned)) continue;
+    throw new Error(
+      `Dossier non admis dans le dépôt : ${VERSIONED_LIBRARY_DIRECTORY}${name}. Le ranger dans content/private/bibliotheque ; seul le propriétaire admet une source (isVersioned, library-sources.ts).`,
+    );
+  }
+}
+
+const holdsFiles = (directory: string): boolean => existsSync(directory) && readdirSync(directory).length > 0;
+
+/**
+ * Dossier des textes d'une source : celui du dépôt, ou celui de ce poste. Il peut ne pas exister.
+ * @throws Les deux : on ne saurait lequel croire.
+ */
+export function findSourceFolder(
+  { versionedLibraryTexts, privateLibraryTexts }: ContentPaths,
+  id: string,
+): string {
+  const versioned = join(versionedLibraryTexts, id);
+  const own = join(privateLibraryTexts, id);
+  if (!holdsFiles(versioned)) return own;
+  if (!holdsFiles(own)) return versioned;
+  throw new Error(
+    `« ${id} » a ses textes à deux endroits : ${VERSIONED_LIBRARY_DIRECTORY}${id} et content/private/bibliotheque/${id}. N'en garder qu'un : celui du dépôt fait foi, sortir l'autre de content/private/bibliotheque.`,
+  );
 }
 
 /**

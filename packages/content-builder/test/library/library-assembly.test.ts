@@ -1,5 +1,5 @@
-// Assemblage de la bibliothèque : un dossier par source, hors du dépôt, et la fiche décide de ce qui se publie.
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+// Assemblage de la bibliothèque : un dossier par source, dans le dépôt ou hors de lui, et la fiche décide de ce qui se publie.
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -8,6 +8,7 @@ import { assembleLibrary } from '../../src/library/library-assembly.ts';
 import type { LibraryKind } from '../../src/library/library-database.ts';
 import { LIBRARY_SOURCES, type LibrarySource } from '../../src/library/library-sources.ts';
 import { checkPublicLibrary } from '../../src/library/library-rights.ts';
+import { VERSIONED_SOURCE_IDS } from '../../src/library/versioned-texts.ts';
 import { DEFAULT_CONTENT_PATHS, resolveContentPaths, type ContentPaths } from '../../src/paths.ts';
 import { loadTextSources, readTextSourceFiles } from '../../src/text-sources.ts';
 import { makeSource, makeTemporaryDirectory, writeJson, writeSource } from './library-fixtures.ts';
@@ -16,7 +17,7 @@ const CATALOGUE: readonly LibrarySource[] = [
   { id: 'bible-une', brings: 'la Bible Une', credit: 'Mention du catalogue' },
   { id: 'prieres', brings: 'les prières' },
   { id: 'saints', brings: 'les saints' },
-  { id: 'peres', brings: 'les Pères' },
+  { id: 'peres', brings: 'les Pères', isVersioned: true },
   { id: 'peres-revus', brings: 'les Pères revus', standsInFor: 'peres' },
   { id: 'missel', brings: 'le français de la messe' },
 ];
@@ -177,13 +178,16 @@ describe('assemblage', () => {
 });
 
 describe('textes absents : rien ne s’arrête', () => {
-  test.each(['public', 'private'] as const)('clone du dépôt : bibliothèque %s valide et vide', (kind) => {
-    rmSync(paths.privateLibraryTexts, { recursive: true });
-    const { bibles, verses, bookCount, documents } = read(assemble(kind));
-    expect([bibles, verses, bookCount, documents]).toEqual([[], [], 0, { sources: [] }]);
-    expect(lines.join('\n')).toContain('Il manque la Bible Une (bible-une)');
-    if (kind === 'public') expect(listProblems()).toEqual([]);
-  });
+  test.each(['public', 'private'] as const)(
+    'aucun texte nulle part : bibliothèque %s valide et vide',
+    (kind) => {
+      rmSync(paths.privateLibraryTexts, { recursive: true });
+      const { bibles, verses, bookCount, documents } = read(assemble(kind));
+      expect([bibles, verses, bookCount, documents]).toEqual([[], [], 0, { sources: [] }]);
+      expect(lines.join('\n')).toContain('Il manque la Bible Une (bible-une)');
+      if (kind === 'public') expect(listProblems()).toEqual([]);
+    },
+  );
 
   test('une source sans ses textes : le compte rendu la nomme', () => {
     rmSync(join(paths.privateLibraryTexts, 'missel'), { recursive: true });
@@ -198,6 +202,39 @@ describe('textes absents : rien ne s’arrête', () => {
     rmSync(join(paths.sourcesDirectory, 'saints.json'));
     expect(read(assemble()).documents.devotions).toEqual({ prayers: ['Prière'] });
     expect(lines.join('\n')).toContain('Il manque les saints (saints)');
+  });
+});
+
+describe('textes dans le dépôt', () => {
+  const versioned = (id: string) => join(paths.versionedLibraryTexts, id);
+  const move = (id: string) => {
+    mkdirSync(paths.versionedLibraryTexts, { recursive: true });
+    renameSync(join(paths.privateLibraryTexts, id), versioned(id));
+  };
+
+  test.each(['public', 'private'] as const)(
+    'la bibliothèque %s les lit à côté des autres, et reste la même à l’octet',
+    (kind) => {
+      const before = readFileSync(assemble(kind));
+      move('peres');
+      writeFileSync(join(versioned('peres'), 'LICENCE.md'), 'Mention.');
+      expect(readFileSync(assemble(kind)).equals(before)).toBe(true);
+    },
+  );
+
+  test('un clone n’a qu’eux : ils entrent, le reste manque', () => {
+    move('peres');
+    rmSync(paths.privateLibraryTexts, { recursive: true });
+    const { documents, sources } = read(assemble());
+    expect(sources.map(({ id }) => id)).toEqual(['peres']);
+    expect(documents['commentary/peres/mt/1']).toEqual({ 1: ['Péronne'] });
+    expect(lines.join('\n')).toContain('Il manque la Bible Une (bible-une)');
+    expect(listProblems()).toEqual([]);
+  });
+
+  test('un dossier vide ne compte pas', () => {
+    mkdirSync(versioned('peres'), { recursive: true });
+    expect(read(assemble()).documents['commentary/peres/mt/1']).toEqual({ 1: ['Péronne'] });
   });
 });
 
@@ -255,6 +292,16 @@ describe('ce que l’assemblage refuse', () => {
       /Fiches de sources invalides/,
     ],
     ['un dossier que le catalogue ne connaît pas', () => write('inconnu', 'a.json', {}), /inconnu/],
+    [
+      'une source aux deux endroits',
+      () => writeJson(join(paths.versionedLibraryTexts, 'peres', 'mt.json'), {}),
+      /« peres » a ses textes à deux endroits : content\/bibliotheque\/peres et content\/private\/bibliotheque\/peres/,
+    ],
+    [
+      'dans le dépôt, une source que le catalogue n’y admet pas',
+      () => writeJson(join(paths.versionedLibraryTexts, 'prieres', 'mt.json'), {}),
+      /Dossier non admis dans le dépôt : content\/bibliotheque\/prieres/,
+    ],
     ['un fichier d’une autre forme', () => write('prieres', 'b.json', { priere: 'x' }), /prieres\/b\.json/],
     [
       'un document donné deux fois',
@@ -290,12 +337,30 @@ describe('ce que l’assemblage refuse', () => {
   });
 });
 
+const readLibraryFolders = (directory: string) =>
+  readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => name)
+    .sort();
+
 describe('catalogue du projet', () => {
   const { sources } = readTextSourceFiles(DEFAULT_CONTENT_PATHS.sourcesDirectory);
 
   test('chaque source a sa fiche', () => {
     const known = new Set(sources.map(({ id }) => id));
     expect(LIBRARY_SOURCES.map(({ id }) => id).filter((id) => !known.has(id))).toEqual([]);
+  });
+
+  test('.gitignore n’admet que les dossiers marqués « isVersioned », et chacun a ses textes', () => {
+    const { repositoryRoot, versionedLibraryTexts } = DEFAULT_CONTENT_PATHS;
+    const rules = readFileSync(join(repositoryRoot, '.gitignore'), 'utf8')
+      .split(/\r?\n/u)
+      .filter((line) => line.includes('content/bibliotheque'));
+    const [closed, ...open] = rules.filter((line) => !line.startsWith('#'));
+    expect(closed).toBe('content/bibliotheque/*');
+    const folders = VERSIONED_SOURCE_IDS.map((id) => `!content/bibliotheque/${id}/`);
+    expect(open.sort()).toEqual(['!content/bibliotheque/README.md', ...folders].sort());
+    expect(readLibraryFolders(versionedLibraryTexts)).toEqual([...VERSIONED_SOURCE_IDS].sort());
   });
 
   test('le README du schéma décrit chaque champ d’une fiche, et aucun autre', () => {

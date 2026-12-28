@@ -9,8 +9,10 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
   statut, preuve, fichier numérique, note, relecture (format plus bas).
 - **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` se publient, dans la base de contenu comme dans la
   bibliothèque. Tout autre statut, même ajouté plus tard, reste dehors. Seuls le propriétaire et une preuve changent un statut.
-- **Aucun texte de la bibliothèque n'est dans le dépôt** ([ADR 0016](decisions/0016-le-melange-des-deux-versions.md)) : le dépôt public ne porte que
-  les fiches. Les textes de la bibliothèque sont dans `content/private/`, que Git ignore.
+- **Quatre textes de la bibliothèque sont dans le dépôt**, admis un par un par le propriétaire
+  ([ADR 0016](decisions/0016-le-melange-des-deux-versions.md), note du 28 décembre 2026) : `bible-glaire`, `chaine-d-or-marc`,
+  `chaine-d-or-peronne` et `meditations-chapelet`, dans `content/bibliotheque/`. Les autres sont dans `content/private/`, que Git ignore ; le dépôt n'en porte que
+  les fiches.
 - La base de contenu porte la messe et l'office en latin ; la bibliothèque, base à part, les Bibles et les textes français
   ([architecture.md](architecture.md), « La bibliothèque »). Chacune a une version publique (publiable) et une version privée
   (essai local, jamais diffusée ni versionnée).
@@ -68,10 +70,13 @@ Il échoue (code 1) si :
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base SQLite, reconnue à son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et
     leurs fichiers annexes) ou à son en-tête (`SQLite format 3`), quelle que soit son extension ;
-  - se trouve sous `content/` sans être une fiche `content/sources/*.json` ou un `README.md` : aucun texte n'y est admis ;
+  - se trouve sous `content/` sans être une fiche `content/sources/*.json`, un `README.md`, ou un fichier d'une source admise :
+    `content/bibliotheque/<id>/`, où `<id>` est marqué `isVersioned` dans `library-sources.ts`, et où n'entrent que des `.json` et
+    `LICENCE.md` ;
   - est un média (police, image, audio, vidéo, partition, document : liste `DECLARED_MEDIA_EXTENSIONS`,
     qui compte aussi les formats texte `.abc`, `.mscx`, `.mus`, `.eps`, `.ps`, `.ai`, sans octet nul)
     ou un fichier binaire (octet nul dans ses 8 000 premiers octets), sans déclaration dans `assets.json` ;
+- une source de `content/bibliotheque/` n'a pas de fiche valide, ou sa fiche n'est pas publiable ;
 - `content/build/public.sqlite` existe et :
   - n'est pas au schéma courant, version 2 (base d'une phase précédente : la reconstruire) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
@@ -237,7 +242,8 @@ pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en
 
 ### La bibliothèque
 
-État au 28 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. Tous les textes sont dans
+État au 28 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. Les textes de `bible-glaire`, `chaine-d-or-marc`,
+`chaine-d-or-peronne` et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/` ; tous les autres dans
 `content/private/bibliotheque/<id>/`, hors du dépôt. Les sources publiables entrent dans la bibliothèque publique ; les autres,
 dans la bibliothèque d'essai seulement (`-- --prive`).
 
@@ -246,6 +252,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `bible-glaire` | La sainte Bible selon la Vulgate, traduction de l'abbé Glaire, notes de l'abbé Vigouroux, d'après Wikisource | `licence_ouverte` | Compatibilité de CC BY-SA avec l'App Store |
 | `chaine-d-or-marc` | La Chaîne d'or sur saint Marc, traduction Péronne, 1868 | `libre` |  |
 | `chaine-d-or-peronne` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, traduction Péronne, 1868 | `libre` | Les mots abîmés, rétablis avec la version de Charles Duyck : à contrôler sur le fac-similé |
+| `meditations-chapelet` | Méditations des vingt mystères du chapelet, par le propriétaire | `licence_ouverte` | Relecture par un prêtre |
 | `eglises-confessio` | Horaires de Confessio | `licence_ouverte` |  |
 | `eglises-localmass` | Horaires de LocalMass | `licence_ouverte` |  |
 | `eglises-openstreetmap` | Églises de la messe traditionnelle, OpenStreetMap ([eglises.md](eglises.md)) | `licence_ouverte` |  |
@@ -256,7 +263,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `lectio` | Plan de lectio divina, d'après Scriptura | `a_clarifier` | L'accord écrit de Scriptura. Sans ce plan, l'app calcule le sien |
 | `bible-vulgate` | Vulgate clémentine | `a_clarifier` | La phrase de l'auteur du fichier, à retrouver ou à demander |
 | `messe-barroux` | Missel en français, gestes et notes, d'après le missel de l'abbaye du Barroux | `a_clarifier` | L'accord écrit de l'abbaye et de l'éditeur, ou une traduction neuve relue par un prêtre |
-| `chapelet-documents` | Chapelets et méditations, documents du propriétaire | `a_clarifier` | L'auteur des méditations, la traduction des passages, l'édition française du Petit Journal |
+| `chapelet-documents` | Chapelets, documents du propriétaire : prières et passages | `a_clarifier` | La traduction des passages et des citations, l'origine des prières, l'édition française du Petit Journal |
 | `chapelets` | Chapelets, pas à pas | `a_clarifier` | Relecture par un prêtre, et l'origine de chaque traduction |
 | `prieres` | Prières en français et en latin | `a_clarifier` | Relecture par un prêtre, l'origine de chaque traduction, un livre pour le latin de sept prières |
 | `saints` | Vies de saints et étagère des livres | `a_clarifier` | Relecture par un prêtre ; deux vies parlent d'une année précise |
@@ -336,8 +343,9 @@ avant de passer une fiche en `libre`.
 3. Pour un média : l'ajouter à `content/sources/assets.json`, avec son statut et son SHA-256
    (`Get-FileHash <fichier>` dans PowerShell, en minuscules ; `sha256sum` dans Git Bash).
    Pour une Bible ou un texte de la bibliothèque : une ligne dans `packages/content-builder/src/library/library-sources.ts`, et ses
-   fichiers dans `content/private/bibliotheque/<id>/`, jamais dans le dépôt. Forme : [modele-de-donnees.md](modele-de-donnees.md),
-   « Fichiers de la bibliothèque ». Puis `npm run contenu:bibliotheque`, avec `-- --prive` pour la version d'essai.
+   fichiers dans `content/private/bibliotheque/<id>/`. Ils n'entrent dans le dépôt que sur décision du propriétaire, source par source :
+   marche à suivre dans [content/bibliotheque/README.md](../content/bibliotheque/README.md). Forme :
+   [modele-de-donnees.md](modele-de-donnees.md), « Fichiers de la bibliothèque ». Puis `npm run contenu:bibliotheque`, avec `-- --prive` pour la version d'essai.
 4. Lancer `npm run verifier-droits`.
 5. Mettre à jour ce document et `THIRD_PARTY_LICENSES.md`.
 

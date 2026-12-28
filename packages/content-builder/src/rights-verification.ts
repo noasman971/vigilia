@@ -4,8 +4,9 @@
  * 1. Chaque fiche de content/sources est valide et complète.
  * 2. Aucun fichier suivi ou ajoutable par Git n'est une base (nom ou en-tête SQLite),
  *    ni sous content/private/, content/build/ ou .cache/.
- * 3. Sous content/, seules les fiches content/sources/*.json (et les README.md) sont admises : aucun texte, pas même
- *    ceux de la bibliothèque (ADR 0016).
+ * 3. Sous content/, seules sont admises les fiches content/sources/*.json, les README.md, et les textes de la bibliothèque que
+ *    le propriétaire a admis, dossier par dossier, chacun avec une fiche au statut publiable
+ *    (library/versioned-texts.ts ; ADR 0016).
  * 4. Chaque média suivi ou ajoutable (extension connue, ou fichier binaire) est déclaré dans
  *    content/sources/assets.json, avec un statut publiable et la bonne empreinte SHA-256.
  * 5. Si content/build/public.sqlite existe : schéma courant (CONTENT_DATABASE_SCHEMA_VERSION) ; objets
@@ -49,6 +50,7 @@ import { checkDependencyLicenses } from './dependency-licenses.ts';
 import { readDivinumOfficiumConfig, type ContentExclusions } from './divinum-officium.ts';
 import { describeError } from './errors.ts';
 import { checkPublicLibrary, type LibraryRightsReport } from './library/library-rights.ts';
+import { checkVersionedTexts, findVersionedSource } from './library/versioned-texts.ts';
 import {
   checkTextLanguage,
   countSuspectedLanguageMarkers,
@@ -91,7 +93,7 @@ const SQLITE_HEADER = Buffer.from('SQLite format 3\0', 'latin1');
 /** Comme Git : un octet nul dans les 8 000 premiers octets signale un fichier binaire. */
 const BINARY_DETECTION_LENGTH = 8000;
 
-/** Seuls fichiers admis sous content/ : les fiches de sources, et les README. */
+/** Admis sous content/ : les fiches de sources, et les README. Les textes admis : `findVersionedSource`. */
 const ALLOWED_CONTENT_FILE_PATTERN = /^content\/(?:sources\/[^/]+\.json|(?:.+\/)?README\.md)$/;
 
 const FORBIDDEN_DIRECTORIES = [PRIVATE_CONTENT_DIRECTORY, BUILD_CONTENT_DIRECTORY, CACHE_DIRECTORY];
@@ -189,8 +191,9 @@ function describeVersionableFileProblem(
   if (DATABASE_FILE_PATTERN.test(file) || head?.isSqliteDatabase) {
     return `${file} : base de données suivie ou ajoutable par Git. Les bases restent hors du dépôt.`;
   }
-  if (file.startsWith('content/') && !ALLOWED_CONTENT_FILE_PATTERN.test(file)) {
-    return `${file} : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.`;
+  const isAllowedContent = ALLOWED_CONTENT_FILE_PATTERN.test(file) || findVersionedSource(file) !== null;
+  if (file.startsWith('content/') && !isAllowedContent) {
+    return `${file} : fichier de contenu non admis. Sous content/, seules les fiches content/sources/*.json et, en JSON, les sources « isVersioned » de library-sources.ts sont admises : le reste va dans content/private.`;
   }
   if ((hasMediaExtension(file) || head?.isBinary) && !declaredAssets.has(file)) {
     return `${file} : média ou fichier binaire absent de ${MANIFEST_LABEL} (path, origin, license, rightsStatus, proof, sha256).`;
@@ -719,6 +722,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
       ...sourceReading.problems,
       ...manifest.problems,
       ...checkVersionableFiles(repositoryRoot, files, manifest.assets),
+      ...checkVersionedTexts(files, sourceReading.sources),
       ...checkDeclaredAssets(repositoryRoot, manifest.assets),
       ...(publicDatabase?.problems ?? []),
       ...(publicLibrary?.problems ?? []),

@@ -22,6 +22,11 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Des textes français dans le dépôt public**, par décision du propriétaire (28 décembre 2026) : la Bible Glaire et ses notes, la Chaîne
+  d'or sur les quatre Évangiles, et ses méditations des vingt mystères du chapelet, sous CC BY-SA 4.0, avec les
+  versets de la Bible Glaire. Un clone construit donc une
+  app qui a une Bible française, les Pères et les méditations. `verifier-droits` refuse tout autre dossier (ADR 0016).
+
 - ADR 0009 : architecture de l'app, avec ce qui a été écarté et pourquoi. `docs/design-system.md` et
   `docs/parcours-utilisateur.md` décrivent l'app réelle.
 - Écran Aujourd'hui : la fête, la classe, la couleur et les mémoires sous la lampe, la messe, demain. Un dimanche ou une
@@ -199,7 +204,7 @@ sans ses textes.
 
 **Textes et droits**
 
-- Aucun texte de la bibliothèque dans le dépôt : `content/private/bibliotheque/`, que Git ignore. Une seule construction, publique ou
+- Les autres textes de la bibliothèque restent hors du dépôt : `content/private/bibliotheque/`, que Git ignore. Une seule construction, publique ou
   d'essai (`-- --prive`).
 - Les deux statuts ajoutés le 27 décembre sont ôtés : seuls `libre` et `licence_ouverte` se publient. Fillion, Tours, Crampon de 1894 et
   le plan de lectio attendent un accord écrit.

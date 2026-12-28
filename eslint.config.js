@@ -50,6 +50,7 @@ export default defineConfig(
   globalIgnores([
     '**/node_modules/',
     '.cache/',
+    'content/bibliotheque/',
     'content/build/',
     'content/private/',
     '**/dist/',

@@ -1,4 +1,5 @@
-// Script « contenu:bibliotheque ». Les textes viennent de content/private ; les fiches décident. Ne télécharge rien.
+// Script « contenu:bibliotheque ». Les textes viennent de content/bibliotheque et de content/private ; les fiches décident.
+// Ne télécharge rien.
 // npm run contenu:bibliotheque             → content/build/bibliotheque.sqlite : les sources au statut publiable.
 // npm run contenu:bibliotheque -- --prive  → content/private/bibliotheque.sqlite : toutes, et les textes du propriétaire.
 //   Pour un essai sur son téléphone, à ne pas diffuser.

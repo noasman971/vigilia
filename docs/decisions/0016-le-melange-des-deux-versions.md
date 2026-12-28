@@ -66,9 +66,34 @@ sinon montre celui qu'elle a gardé, jamais une autre question.
 Conséquence : l'app fait maintenant un appel au réseau, pour les horaires des églises seulement. Hors ligne, elle garde son relevé
 et en dit la date. Rien d'autre ne change : ni compte, ni mesure d'usage.
 
+## Note du 28 décembre 2026 : quatre sources entrent dans le dépôt public
+
+Décision du propriétaire, le même jour. Elle change la ligne « Textes de la bibliothèque » du tableau, pour ces sources seulement.
+
+| Source | Droits | Taille |
+|---|---|---|
+| `bible-glaire` : la Bible Glaire et les notes de Vigouroux | CC BY-SA 4.0 ; licence et mentions dans son dossier | 10,0 Mo |
+| `chaine-d-or-marc` : les Pères sur saint Marc | Domaine public | 0,8 Mo |
+| `chaine-d-or-peronne` : les Pères sur saint Matthieu, saint Luc et saint Jean | Domaine public | 6,8 Mo |
+| `meditations-chapelet` : les méditations des vingt mystères | CC BY-SA 4.0, choisie par le propriétaire, qui s'en déclare l'auteur | 0,02 Mo |
+
+- **Où** : `content/bibliotheque/<id>/` ; les trois premières octet pour octet. Les autres restent dans `content/private/bibliotheque/<id>/`. La
+  construction lit les deux dossiers ; une source présente dans les deux l'arrête.
+- **Pourquoi** : un clone et la CI construisent maintenant une app qui a une Bible française et les Pères.
+- **Une liste blanche, écrite deux fois** : `isVersioned` dans `library-sources.ts`, et les dossiers nommés dans `.gitignore`. Un test
+  les compare. `verifier-droits` refuse tout autre dossier, et une source admise dont la fiche n'est pas publiable. L'autre voie,
+  ouvrir tout le dossier : un texte aux droits non réglés y entrerait par un simple « git add ».
+- **Des documents du chapelet, les méditations seulement** : titre du mystère, offrande, méditation. Les passages de l'Écriture et les
+  prières gardent leur fiche, `chapelet-documents`, et restent dehors. Huit méditations contenaient onze citations d'une
+  traduction non nommée : neuf versets viennent maintenant de la Bible Glaire (demande du propriétaire, même jour ; un test les compare
+  à son texte), deux citations qui ne sont pas des versets sont marquées « […] ». Avec les textes privés, l'app montre les siennes.
+- **Pas encore** : Fillion et Crampon de 1894, dont l'accord écrit de Scriptura n'est pas au dossier.
+- L'interdiction de merger les branches de Nadleycode reste : leurs 83 Mo de textes sont dans leur historique.
+
 ## À décider par le propriétaire
 
-- Accord écrit de Scriptura pour les Bibles Fillion, Tours et Crampon de 1894, avant toute diffusion.
+- Accord écrit de Scriptura pour les Bibles Fillion, Tours et Crampon de 1894, avant toute diffusion, dépôt public compris.
+- Méditations du chapelet : l'auteur des deux citations ôtées, à la Transfiguration et à l'institution de l'Eucharistie.
 - Textes à faire relire : examen de conscience, vies de saints et prières écrits par une IA dans la version de Nadleycode.
 - `expo-notifications` et Firebase (ADR 0012, point 12), avant toute diffusion.
 - Sauvegarde : l'examen et le cahier peuvent-ils y entrer, en clair, si la personne le demande ? L'ADR 0013 (point 13) proposait

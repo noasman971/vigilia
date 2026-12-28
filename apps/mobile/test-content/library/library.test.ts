@@ -1,4 +1,4 @@
-// Les vraies bibliothèques, ouvertes par le code de l'app. Ni la CI ni un clone ne les ont : chaque version absente se
+// Les vraies bibliothèques, ouvertes par le code de l'app. Ni la CI ni un clone n'ont la privée : chaque version absente se
 // saute, en le disant. Aucun texte n'est cité, même dans un échec : des nombres et des places seulement.
 import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
