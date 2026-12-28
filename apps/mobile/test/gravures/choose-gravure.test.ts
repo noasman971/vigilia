@@ -1,11 +1,6 @@
 // « L'image suit l'heure », et chaque fête a la sienne : tout se lit dans les titres latins de la base.
 import { describe, expect, test } from 'vitest';
-import {
-  findDayMoment,
-  findFeastGravure,
-  findGospelGravure,
-  HOUR_GRAVURES,
-} from '../../src/gravures/choose-gravure.ts';
+import { findDayMoment, findFeastGravure, findGospelGravure } from '../../src/gravures/choose-gravure.ts';
 import { GRAVURE_RATIOS } from '../../src/gravures/gravure-names.ts';
 
 test('la gravure du moment : matin à 5 h, midi à 11 h, soir à 17 h, nuit à 21 h', () => {
@@ -58,10 +53,4 @@ describe('findGospelGravure', () => {
     expect(findGospelGravure('Isa 2:1-5')).toBeNull();
     expect(findGospelGravure('')).toBeNull();
   });
-});
-
-test('chaque heure de l’office a une gravure de l’app, différente des autres', () => {
-  const gravures = Object.values(HOUR_GRAVURES);
-  expect(new Set(gravures).size).toBe(8);
-  for (const gravure of gravures) expect(GRAVURE_RATIOS[gravure], gravure).toBeGreaterThan(0);
 });

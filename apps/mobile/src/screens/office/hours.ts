@@ -33,10 +33,6 @@ export const formatHourAddress = (hour: OfficeHour): string => HOUR_NAMES[hour].
 export const findHour = (address: string): OfficeHour | null =>
   OFFICE_HOURS.find((hour) => HOUR_NAMES[hour].address === address) ?? null;
 
-/** Heure du même jour qui suit celle-ci ; `null` après Complies. */
-export const findNextHour = (hour: OfficeHour): OfficeHour | null =>
-  OFFICE_HOURS[OFFICE_HOURS.indexOf(hour) + 1] ?? null;
-
 /**
  * Heure du téléphone à partir de laquelle chaque heure de l'office se dit « maintenant », jusqu'à la suivante. Commodité
  * d'affichage, pas une règle liturgique : chaque heure s'ouvre à tout moment. À valider par le propriétaire.

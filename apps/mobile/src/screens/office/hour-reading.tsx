@@ -1,8 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { useMassWords } from '../../companion/use-texts';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useLightCandle } from '../../personal/use-personal';
-import { useSettings } from '../../preferences/settings-context';
 import { findMarkAt } from '../../reading/reading-marks';
 import { ReadingPage } from '../../reading/reading-page';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
@@ -23,16 +21,14 @@ type HourReadingProps = {
 
 /** Page de lecture d'une heure. Une autre heure, ou un autre jour, demande une autre page (`key`). */
 export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: HourReadingProps) {
-  const { showEngravings } = useSettings().settings;
-  const isBare = useMassWords() !== null;
   const { columnWidth, marginIn } = useReadingColumn();
   const controller = useRef<ReadingController>(null);
   const { start, keepPlace } = useHourPlace(heading);
   useLightCandle();
   // Les blocs gardent leur identité : un bloc nouveau se redessine.
   const whole = useMemo(
-    () => buildHourBlocks({ heading, page, showEngravings, keepsPreviousVersion, isBare }),
-    [heading, page, showEngravings, keepsPreviousVersion, isBare],
+    () => buildHourBlocks({ heading, page, keepsPreviousVersion }),
+    [heading, page, keepsPreviousVersion],
   );
   const { isWhole, whenWhole } = useStagedPage(start !== null || whole.blocks.length <= SHORT_PAGE_BLOCKS);
   // Le début de la page n'a pas de repères : le fil ne se dessine qu'avec toutes ses mesures.

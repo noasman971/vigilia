@@ -4,7 +4,6 @@ import { expect, test } from 'vitest';
 import {
   findHour,
   findHourOfMoment,
-  findNextHour,
   formatHourAddress,
   nameHour,
   nameHourInLatin,
@@ -46,8 +45,4 @@ test('à toute heure du téléphone, une heure de l’office, et une seule', () 
   const day = Array.from({ length: 24 }, (_, phoneHour) => findHourOfMoment(phoneHour));
   expect(new Set(day)).toEqual(new Set(OFFICE_HOURS));
   expect(day.toSorted((one, other) => OFFICE_HOURS.indexOf(one) - OFFICE_HOURS.indexOf(other))).toEqual(day);
-});
-
-test('chaque heure mène à la suivante ; après Complies, plus rien ce jour-là', () => {
-  expect(OFFICE_HOURS.map(findNextHour)).toEqual([...OFFICE_HOURS.slice(1), null]);
 });

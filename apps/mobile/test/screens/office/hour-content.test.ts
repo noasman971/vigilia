@@ -136,8 +136,8 @@ describe('buildHourBlocks', () => {
     });
   const kinds = (options?: Partial<HourBlocksOptions>) => list(options).blocks.map(({ kind }) => kind);
 
-  test('la tête, le texte, puis sa source ; une partie omise n’en a pas', () => {
-    expect(kinds()).toEqual(['hourHeading', 'partTitle', 'text', 'source', 'omission']);
+  test('la tête, puis le texte seul ; une partie omise n’a que sa ligne', () => {
+    expect(kinds()).toEqual(['hourHeading', 'partTitle', 'text', 'omission']);
     expect(list().marks).toBe(page.marks);
   });
 
@@ -148,32 +148,8 @@ describe('buildHourBlocks', () => {
     ]);
   });
 
-  test('les dessins s’ajoutent au texte : ni un bloc ni un repère de moins', () => {
-    const drawn = buildPage([hourPart('hymn', [piece(LOREM)]), hourPart('oration', [piece(LOREM)])]);
-    const plain = list({ page: drawn });
-    const illustrated = list({ page: drawn, showEngravings: true });
-    expect(illustrated.blocks.map(({ kind }) => kind)).toEqual([
-      ...['hourHeading', 'partTitle', 'engraving', 'text', 'source', 'partTitle', 'text', 'source'],
-    ]);
-    expect(illustrated.blocks.filter(({ kind }) => kind !== 'engraving')).toEqual(plain.blocks);
-    expect(illustrated.marks).toBe(plain.marks);
-  });
-
-  test('avec les textes de la maquette, ni source ni heure suivante', () => {
-    const vespers = { heading: announceHour({ ...ADDRESS, hour: 'vespers' }), isBare: true } as const;
-    expect(kinds(vespers)).toEqual(['hourHeading', 'partTitle', 'text', 'omission']);
-  });
-
-  test('au bout, l’heure suivante du même jour ; après Complies, rien', () => {
-    const vespers = list({ heading: announceHour({ ...ADDRESS, hour: 'vespers' }) });
-    expect(vespers.blocks.at(-1)).toMatchObject({ kind: 'nextHour', address: ADDRESS });
-    // Sans repère : ni nœud sur le fil, ni ligne dans « Parties ».
-    expect(vespers.marks).toBe(page.marks);
-    expect(kinds()).not.toContain('nextHour');
-  });
-
   test('chaque bloc a son identifiant, et la tête n’est d’aucune partie', () => {
-    const { blocks, marks } = list({ keepsPreviousVersion: true, showEngravings: true });
+    const { blocks, marks } = list({ keepsPreviousVersion: true });
     expect(new Set(blocks.map(({ id }) => id)).size).toBe(blocks.length);
     const parts = new Set(marks.map(({ id }) => id));
     expect(blocks.slice(0, 2).map(({ kind }) => kind)).not.toContain('partTitle');
