@@ -119,7 +119,8 @@ Une ligne par nom (`CONTENT_METADATA_NAMES`), valeurs en texte :
 
 ### `sources`
 
-Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche.
+Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche. Seules les sources de ses propres textes et de
+son calendrier y entrent (`divinum-officium.json`) ; celles de la bibliothèque ont leur place dans son document `sources`.
 
 | Colonne | Contenu |
 |---|---|

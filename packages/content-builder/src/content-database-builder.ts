@@ -317,14 +317,20 @@ type BuildInputs = {
 function selectBuildInputs(options: ContentBuildOptions): BuildInputs {
   const { config, sources, scope } = options;
   const sourceIds = new Set(sources.map((source) => source.id));
-  const requiredSourceIds = [...config.corpora.map((corpus) => corpus.sourceId), config.calendarSourceId];
-  const sourceIdsWithoutSheet = [...new Set(requiredSourceIds)].filter((id) => !sourceIds.has(id));
+  const requiredSourceIds = new Set([
+    ...config.corpora.map((corpus) => corpus.sourceId),
+    config.calendarSourceId,
+  ]);
+  const sourceIdsWithoutSheet = [...requiredSourceIds].filter((id) => !sourceIds.has(id));
   if (sourceIdsWithoutSheet.length > 0) {
     throw new Error(`Fiche absente dans content/sources : ${sourceIdsWithoutSheet.join(', ')}.`);
   }
-  // Liste blanche : seuls les statuts publiables entrent dans la base publique.
+  // Liste blanche : seuls les statuts publiables entrent dans la base publique. Les fiches de la bibliothèque n'ont rien
+  // à y faire : l'app nommerait leurs livres comme sources du latin.
   const selectedSources = sources.filter(
-    (source) => scope === 'private' || isPublishableRightsStatus(source.rightsStatus),
+    (source) =>
+      requiredSourceIds.has(source.id) &&
+      (scope === 'private' || isPublishableRightsStatus(source.rightsStatus)),
   );
   const selectedSourceIds = new Set(selectedSources.map((source) => source.id));
   if (!selectedSourceIds.has(config.calendarSourceId)) {

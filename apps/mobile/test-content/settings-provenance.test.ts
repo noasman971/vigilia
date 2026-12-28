@@ -30,7 +30,7 @@ describe('base publique', () => {
   });
 
   test('nomme sa source, sa licence, et la réserve sur l’édition', () => {
-    expect(facts.sources.map(({ id }) => id)).toEqual(['bible-crampon', 'do-latin']);
+    expect(facts.sources.map(({ id }) => id)).toEqual(['do-latin']);
     const source = facts.sources.find(({ id }) => id === 'do-latin');
     if (source === undefined) throw new Error('aucune fiche dans la base');
     expect(source).toMatchObject({ shortName: 'Divinum Officium', shortLicense: 'MIT' });
