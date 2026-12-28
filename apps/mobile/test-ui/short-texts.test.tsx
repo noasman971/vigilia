@@ -63,10 +63,10 @@ it('le lieu lu prend toute la place que les flèches lui laissent', async () => 
   await openApp('/messe');
   const place = screen.getByRole('button', { name: /^Parties/ });
   expect(place).toHaveStyle(ROOMY);
-  // Le passage lu et celui qui suit font une seule ligne, coupée au besoin par des points de suspension.
+  // Le passage lu, et celui qui suit s'il tient, font une seule ligne.
   const names = within(place)
     .getAllByText(/./)
-    .map(({ parent }) => parent?.props['numberOfLines']);
+    .flatMap(({ props, parent }) => [props['numberOfLines'], parent?.props['numberOfLines']]);
   expect(names).toContain(1);
 });
 

@@ -102,9 +102,12 @@ describe('la barre du bas', () => {
 
   it('dit le passage qui suit ; les flèches y vont, et en reviennent', async () => {
     await openMass();
-    const first = within(getPlace()).queryByText(/^puis /);
-    expect(first).toBeOnTheScreen();
+    // « Prières au bas de l'autel » prend toute la ligne : « puis Introït » n'y tiendrait que coupé, et ne s'écrit pas.
+    expect(getPlace().props.accessibilityLabel).toContain('Prières au bas de l');
+    expect(within(getPlace()).queryByText(/puis/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Passage précédent' })).toBeDisabled();
+    await press('button', 'Passage suivant');
+    await layOutAgain();
     const visited: string[] = [];
     for (let step = 0; step < 3; step += 1) {
       const announced = getNext()
