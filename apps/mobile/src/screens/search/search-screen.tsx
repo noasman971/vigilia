@@ -1,97 +1,156 @@
-import { useRef, useState } from 'react';
-import { FlatList, StyleSheet, View, type TextInputInstance } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter, type Href } from 'expo-router';
 import { SpokenStatus } from '../../accessibility/spoken-status';
+import { useMemo, useRef, useState } from 'react';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
+import { useChurchDirectory } from '../churches/use-churches';
+import { useDevotions, useExamination, useLectioPlan, useRosaries } from '../../companion/use-texts';
+import { useLibrary } from '../../library/library-context';
 import { useToday } from '../../liturgy/use-today';
+import type { SearchState } from '../../search/types';
 import { useSearch } from '../../search/use-search';
-import type { SearchResult, SearchState } from '../../search/types';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { KeyboardRoom } from '../../ui/keyboard-room';
-import { PageHeader } from '../../ui/page';
+import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
-import { Screen } from '../../ui/screen';
+import { Row, RowGroup } from '../../ui/rows';
+import { listAppEntries, listFirstEntries, searchEntries, type AppEntry } from './app-index';
 import { ResultRow } from './result-row';
 import { SearchField } from './search-field';
-import { SearchStart } from './search-start';
 import { describeSearch } from './search-view';
 import { useOrdinary } from './use-ordinary';
 
-const listResults = (state: SearchState): readonly SearchResult[] =>
-  state.status === 'ready' ? (state.outcome?.results ?? []) : [];
+/** Écrans qui n'ont rien à montrer sans leurs textes : la recherche ne les propose pas. */
+function useAbsentScreens(): ReadonlySet<Href> {
+  const [plan, examination, churches] = [useLectioPlan(), useExamination(), useChurchDirectory()];
+  return useMemo(() => {
+    const absent = new Set<Href>();
+    if (plan === null) absent.add('/lectio');
+    if (examination === null) absent.add('/examen');
+    if (churches === null) absent.add('/eglises');
+    return absent;
+  }, [plan, examination, churches]);
+}
 
-/** Recherche : un champ en haut, et les textes trouvés dessous. Rien n'est gardé. */
+/**
+ * « Chercher » : une prière, un chapelet, une heure, un saint, un livre de la Bible, par leur nom ; dessous, les textes de la
+ * messe en latin qui ont ces mots. Rien n'est gardé.
+ */
 export function SearchScreen() {
+  const router = useRouter();
+  const devotions = useDevotions();
+  const rosaries = useRosaries();
+  const library = useLibrary();
+  const absent = useAbsentScreens();
   const [typed, setTyped] = useState('');
-  const state = useSearch(typed, useOrdinary());
-  const today = useToday();
-  const { top, bottom } = useSafeAreaInsets();
+  const latin = useSearch(typed, useOrdinary());
   const field = useRef<TextInputInstance>(null);
+  const entries = useMemo(
+    () =>
+      listAppEntries({
+        ...{ devotions, rosaries, absent, books: library?.books ?? [] },
+        bible: library?.bibles.find(({ language }) => language === 'fr')?.id ?? null,
+      }),
+    [devotions, rosaries, absent, library],
+  );
+  const found = useMemo(() => searchEntries(entries, typed), [entries, typed]);
   const clear = () => {
     setTyped('');
     field.current?.focus();
   };
-  const results = listResults(state);
+  const header = (
+    <>
+      <PageHeader title="Chercher" />
+      <SearchField
+        ref={field}
+        value={typed}
+        label="Chercher dans l’app"
+        placeholder="Une prière, un livre, un saint"
+        onChange={setTyped}
+        onClear={clear}
+      />
+    </>
+  );
   return (
-    <Screen>
-      <KeyboardRoom>
-        <View style={[styles.fill, { paddingTop: top }]}>
-          <PageHeader title="Recherche" />
-          <SearchField ref={field} value={typed} onChange={setTyped} onClear={clear} />
-          <FlatList
-            data={results}
-            keyExtractor={({ id }) => String(id)}
-            renderItem={({ item, index }) => (
-              <ResultRow
-                result={item}
-                today={today}
-                isFirst={index === 0}
-                isLast={index === results.length - 1}
+    <KeyboardRoom>
+      <ScrollPage bottom="alone" header={header}>
+        {found === null ? (
+          <>
+            <SectionTitle>Pour commencer</SectionTitle>
+            <Entries entries={listFirstEntries(entries)} />
+          </>
+        ) : (
+          <View style={styles.results}>
+            {found.length === 0 ? (
+              <PageText isSoft>Rien de ce nom ici.</PageText>
+            ) : (
+              <Entries entries={found} />
+            )}
+            {library !== null && library.bibles.length > 0 && (
+              <PillButton
+                label="Chercher dans la Bible"
+                onPress={() => router.navigate({ pathname: '/bible/recherche', params: { mots: typed } })}
+                style={styles.bible}
               />
             )}
-            ListHeaderComponent={<SearchMessage state={state} typed={typed} />}
-            ListFooterComponent={typed.trim() === '' ? <SearchStart /> : undefined}
-            contentContainerStyle={{ paddingBottom: SPACE[7] + bottom }}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-          />
-        </View>
-      </KeyboardRoom>
-    </Screen>
+            <LatinResults state={latin} typed={typed} />
+          </View>
+        )}
+      </ScrollPage>
+    </KeyboardRoom>
   );
 }
 
-type SearchMessageProps = { readonly state: SearchState; readonly typed: string };
-
-/** Où en est la recherche. */
-function SearchMessage({ state, typed }: SearchMessageProps) {
+/** Textes de la messe, en latin. Rien ne s'affiche tant qu'il n'y a rien à montrer ni à réessayer. */
+function LatinResults({ state, typed }: { readonly state: SearchState; readonly typed: string }) {
+  const today = useToday();
+  const results = state.status === 'ready' ? (state.outcome?.results ?? []) : [];
+  if (state.status === 'ready' && results.length === 0) return null;
   const { title, body } = describeSearch(state, typed);
   return (
-    <View style={styles.message}>
-      <SpokenStatus sentence={title} style={styles.sentences}>
-        <AppText type="ui" family={FONT.text} numerals="lining">
-          {title}
+    <View>
+      <SectionTitle>Dans la messe, en latin</SectionTitle>
+      <SpokenStatus sentence={title} style={styles.message}>
+        <AppText type="small" family={FONT.text} tone="inkSoft" numerals="lining">
+          {body === null ? title : `${title} ${body}`}
         </AppText>
-        {body !== null && (
-          <AppText type="small" family={FONT.text} tone="inkSoft">
-            {body}
-          </AppText>
-        )}
       </SpokenStatus>
-      {state.status === 'unavailable' && <PillButton label="Réessayer" onPress={() => state.retry()} />}
+      {results.map((result, index) => (
+        <ResultRow
+          key={result.id}
+          result={result}
+          today={today}
+          isFirst={index === 0}
+          isLast={index === results.length - 1}
+        />
+      ))}
+      {state.status === 'unavailable' && (
+        <PillButton label="Réessayer" onPress={() => state.retry()} style={styles.bible} />
+      )}
     </View>
   );
 }
 
+function Entries({ entries }: { readonly entries: readonly AppEntry[] }) {
+  const router = useRouter();
+  return (
+    <RowGroup>
+      {entries.map(({ title, kind, href, isTab = false }) => (
+        <Row
+          key={`${kind} ${title}`}
+          title={title}
+          text={kind}
+          // Revient aux onglets : les empiler une seconde fois garderait deux pages de lecture.
+          onPress={() => (isTab ? router.dismissTo(href) : router.navigate(href))}
+        />
+      ))}
+    </RowGroup>
+  );
+}
+
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
-  message: {
-    alignItems: 'flex-start',
-    gap: SPACE[4],
-    paddingHorizontal: SPACE[5],
-    paddingTop: SPACE[2],
-    paddingBottom: SPACE[4],
-  },
-  sentences: { gap: SPACE[1] },
+  results: { gap: SPACE[4], paddingTop: SPACE[2] },
+  bible: { alignSelf: 'flex-start', marginHorizontal: SPACE[5] },
+  message: { paddingHorizontal: SPACE[5], paddingBottom: SPACE[3] },
 });

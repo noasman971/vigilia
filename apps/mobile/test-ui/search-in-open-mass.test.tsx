@@ -40,7 +40,7 @@ async function openResult(typed: string, name: RegExp) {
   const user = userEvent.setup();
   await user.press(screen.getByRole('tab', { name: 'Découvrir' }));
   await user.press(screen.getByRole('button', { name: 'Rechercher' }));
-  await user.type(screen.getByLabelText('Chercher dans les textes de la messe'), typed);
+  await user.type(screen.getByLabelText('Chercher dans l’app'), typed);
   await user.press(await screen.findByRole('button', { name }, { timeout: 30_000 }));
   await act(async () => void jest.advanceTimersByTime(100));
 }
@@ -77,9 +77,8 @@ it('cachée quand on la demande, elle y va dès qu’elle se remet en page', asy
   expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);
 });
 
-it('les prières repliées s’ouvrent, puis la page y va', async () => {
+it('la page va jusqu’aux prières après la messe basse', async () => {
   await searchFromHome('salve regina', /^Prières après la messe basse, /, () => undefined);
-  expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeExpanded();
   await layOutAgain();
   expect(findPartsButton()).toHaveAccessibleName(/Prières après la messe basse/);
 });
@@ -131,7 +130,7 @@ describe('la page n’était pas encore ouverte', () => {
     expect(findReturnButton()).toBeNull();
   });
 
-  it('même si cette place est dans les prières repliées', async () => {
+  it('même si cette place est tout au bout, après la messe basse', async () => {
     const user = userEvent.setup();
     keepPlace('leonine-prayers-1');
     await openApp('/');

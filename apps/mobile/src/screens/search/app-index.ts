@@ -19,7 +19,9 @@ export type AppEntry = {
 
 export type AppIndexSources = {
   readonly devotions: Devotions;
-  readonly rosaries: Rosaries | null;
+  readonly rosaries: Rosaries;
+  /** Écrans que cette app n'a pas, faute de leurs textes. */
+  readonly absent?: ReadonlySet<Href>;
   readonly books: readonly Book[];
   /** Bible française où s'ouvre un livre ; `null` : aucune. */
   readonly bible: string | null;
@@ -48,7 +50,13 @@ const PLACES: readonly AppEntry[] = [
 /** Prières dites le matin et le soir : elles s'ouvrent par leur moment. */
 const MOMENT_IDS: ReadonlySet<string> = new Set(['matin', 'soir']);
 
-export function listAppEntries({ devotions, rosaries, books, bible }: AppIndexSources): readonly AppEntry[] {
+export function listAppEntries({
+  devotions,
+  rosaries,
+  books,
+  bible,
+  absent = new Set(),
+}: AppIndexSources): readonly AppEntry[] {
   const moment = (id: string, title: string, words: string): AppEntry => ({
     ...{ title, kind: 'Prière', href: { pathname: '/moment/[id]', params: { id } }, words },
   });
@@ -61,7 +69,7 @@ export function listAppEntries({ devotions, rosaries, books, bible }: AppIndexSo
         ...{ title, kind: 'Prière', href: { pathname: '/oraison/[id]', params: { id } } },
         words: `${latin} ${french}`,
       })),
-    ...(rosaries?.rosaries ?? []).map(({ id, title, detail }): AppEntry => ({
+    ...rosaries.rosaries.map(({ id, title, detail }): AppEntry => ({
       ...{ title, kind: 'Chapelet', href: { pathname: '/chapelet', params: { chapelet: id } } },
       words: `${detail} rosaire mystères`,
     })),
@@ -70,7 +78,7 @@ export function listAppEntries({ devotions, rosaries, books, bible }: AppIndexSo
       ...{ words: `${nameHourInLatin(hour)} bréviaire heures` },
       href: { pathname: '/office', params: { heure: formatHourAddress(hour) } },
     })),
-    ...PLACES,
+    ...PLACES.filter(({ href }) => !absent.has(href)),
     ...devotions.saints.map(({ day, name, detail, life }): AppEntry => ({
       ...{ title: name, kind: 'Saint', href: { pathname: '/saint/[jour]', params: { jour: day } } },
       words: `${detail} ${life}`,

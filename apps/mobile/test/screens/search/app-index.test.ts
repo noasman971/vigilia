@@ -14,7 +14,7 @@ const devotions: Devotions = {
   saints: [{ day: '12-27', name: 'Saint Jean', detail: 'Apôtre', life: '' }],
 };
 const entries = listAppEntries({
-  ...{ devotions, rosaries: null, bible: 'fillion' },
+  ...{ devotions, rosaries: { rosaries: [], mysteries: {} }, bible: 'fillion' },
   books: [{ id: 'jn', name: 'Saint Jean', latinName: 'Joannes', section: 'gospels', chapterCount: 21 }],
 });
 const find = (typed: string) => searchEntries(entries, typed)?.map(({ title, kind }) => `${kind} ${title}`);
@@ -31,6 +31,13 @@ describe('chercher', () => {
     expect(find('vepres')).toEqual(['Office Vêpres']);
     expect(find('JEAN')).toEqual(['Saint Saint Jean', 'Bible Saint Jean']);
     expect(find('ean')).toEqual([]);
+  });
+
+  it('un écran que cette app n’a pas ne se propose pas', () => {
+    const sources = { devotions, rosaries: { rosaries: [], mysteries: {} }, books: [], bible: null };
+    const some = listAppEntries({ ...sources, absent: new Set(['/examen' as const]) });
+    expect(searchEntries(some, 'examen')).toEqual([]);
+    expect(searchEntries(listAppEntries(sources), 'examen')).toHaveLength(1);
   });
 
   it('dans le texte aussi, après les titres ; tous les mots comptent', () => {
