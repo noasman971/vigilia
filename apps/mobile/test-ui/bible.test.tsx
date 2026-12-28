@@ -3,9 +3,13 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import type { ReactNode } from 'react';
-import { ScrollView, Share } from 'react-native';
+import { ScrollView, Share, StyleSheet, type TextStyle } from 'react-native';
 import type { Library, LibraryState } from '../src/library/library-types';
+import { createSettingsSession } from '../src/preferences/stored-settings';
 import { BIBLE_NOTES_KEY, type BibleNotes } from '../src/screens/bible/bible-notes';
+import { describeWash } from '../src/screens/bible/highlight-paint';
+import { raiseDigits } from '../src/screens/bible/raise-digits';
+import { COLORS } from '../src/theme/tokens';
 import { createFantasyLibrary, describeVerse, writeVerse } from '../test/screens/bible/fantasy-bibles';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
@@ -263,6 +267,28 @@ describe('marquer des versets', () => {
     });
     const text = writeVerse('crampon', 'ps', 110, 2);
     expect(button(`Verset 2, surligné en rose : ${text}`)).toBeOnTheScreen();
+  });
+
+  it.each([
+    ['light', 'rubric'],
+    ['dark', 'ink'],
+    ['church', 'ink'],
+  ] as const)('à la suite, thème « %s » : le numéro d’un verset surligné se lit', async (theme, tone) => {
+    createSettingsSession(preferences).update({ theme });
+    const place = { bible: 'fillion', book: 'jn', chapter: 2 };
+    await openBible('/bible?livre=jn&chapitre=2', {
+      marks: [{ ...place, id: 'h-1', kind: 'highlight', verse: 5, color: 'gold', at: 1 }],
+    });
+    const readNumber = (verse: number) =>
+      StyleSheet.flatten(
+        screen.getByText(`${raiseDigits(verse)}\u00a0`, { normalizer: (text) => text }).props
+          .style as TextStyle,
+      );
+    expect(readNumber(5)).toMatchObject({
+      backgroundColor: describeWash('gold', theme),
+      color: COLORS[theme][tone],
+    });
+    expect(readNumber(4)).toMatchObject({ color: COLORS[theme].rubric });
   });
 
   it('noter, dans un alinéa : la note se garde, se retrouve, et s’efface', async () => {

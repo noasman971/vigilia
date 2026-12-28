@@ -13,7 +13,7 @@ import { FONT } from '../../theme/typography';
 import { Icon } from '../../ui/icon';
 import type { HighlightColor } from './bible-notes';
 import { buildFlowRuns, dropFirstLetter, listLineStarts, type FlowRun } from './chapter-flow-runs';
-import { describeWash } from './highlight-paint';
+import { describeWash, pickInkOnWash } from './highlight-paint';
 import type { ReadVerse } from './shelf';
 import { describeChosen, NOTE_ICON_SIZE } from './verse-line';
 import type { VersePlaces, VerseTop } from './verse-places';
@@ -176,7 +176,7 @@ function FlowText({ runs, chosen, colors: washes, onToggle, onComment, onTextLay
             suppressHighlighting
             onPress={() => onToggle(verse)}
             style={[
-              { color: colors[tone] },
+              { color: colors[washes.has(verse) ? pickInkOnWash(tone, theme) : tone] },
               sizeRatio !== 1 && [
                 styles.raised,
                 { fontSize: toStyleSize(metrics.size * sizeRatio, metrics) },

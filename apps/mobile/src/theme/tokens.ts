@@ -156,9 +156,9 @@ export const COLORS: Readonly<Record<ThemeName, ThemeColors>> = {
     selected: '#2d1d0d',
     focus: '#e8b878',
     liturgical: {
-      violet: '#94607a',
+      violet: '#a06884',
       white: '#d8b98c',
-      red: '#c4452b',
+      red: '#d34a2e',
       green: '#6f8a48',
       rose: '#c47f78',
       black: '#000000',

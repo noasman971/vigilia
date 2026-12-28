@@ -9,6 +9,9 @@ import {
   type SectionInk,
 } from '../../src/theme/day-palette.ts';
 import { COLORS, THEME_NAMES, type ThemeName } from '../../src/theme/tokens.ts';
+import { HIGHLIGHT_NAMES, describeWash, pickInkOnWash } from '../../src/screens/bible/highlight-paint.ts';
+import type { HighlightColor } from '../../src/screens/bible/bible-notes.ts';
+import { describeDayPaint } from '../../src/screens/today/day-paint.ts';
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
 
 const readLuminance = (hex: string): number => {
@@ -20,6 +23,14 @@ const readLuminance = (hex: string): number => {
 const measureContrast = (a: string, b: string): number => {
   const [low, high] = [readLuminance(a), readLuminance(b)].sort((one, other) => one - other);
   return (high! + 0.05) / (low! + 0.05);
+};
+/** Couleur vue quand « #rrggbbaa » est posée sur un fond plein. */
+const layOver = (hex: string, ground: string): string => {
+  const alpha = hex.length === 9 ? parseInt(hex.slice(7), 16) / 255 : 1;
+  const mix = (start: number): number =>
+    parseInt(hex.slice(start, start + 2), 16) * alpha +
+    parseInt(ground.slice(start, start + 2), 16) * (1 - alpha);
+  return `#${[1, 3, 5].map((start) => Math.round(mix(start)).toString(16).padStart(2, '0')).join('')}`;
 };
 /** Paires trop pâles, avec leur mesure : la liste vide dit que tout se lit. */
 const listTooPale = (pairs: Readonly<Record<string, readonly [string, string]>>, minimum: number) =>
@@ -45,6 +56,11 @@ const listGrounds = (name: ThemeName): Readonly<Record<string, Ground>> => ({
 test('la mesure : noir sur blanc, 21 ; une couleur sur elle-même, 1', () => {
   expect(measureContrast('#000000', '#ffffff')).toBeCloseTo(21, 5);
   expect(measureContrast('#a01c1c', '#a01c1c')).toBe(1);
+});
+
+test('une couleur à demi transparente se mêle à son fond', () => {
+  expect(layOver('#ffffff80', '#000000')).toBe('#808080');
+  expect(layOver('#a01c1c', '#000000')).toBe('#a01c1c');
 });
 
 describe.each(THEME_NAMES)('thème %s', (name) => {
@@ -86,6 +102,39 @@ describe.each(THEME_NAMES)('thème %s', (name) => {
         [`mots sur ${ground}`, [onGround, value]] as const,
         [`bouton sur ${ground}`, [pill.ink, pill.ground]] as const,
       ]),
+    );
+    expect(listTooPale(pairs, 4.5)).toEqual([]);
+  });
+
+  test('le quantième se lit sur chaque jour du calendrier de l’accueil, mois voisin compris', () => {
+    const pairs = Object.fromEntries(
+      [...(Object.keys(colors.liturgical) as LiturgicalColor[]), null].flatMap((color) =>
+        [false, true].map((isOutside) => {
+          const { ink, ground } = describeDayPaint(color, name, colors, isOutside);
+          return [
+            `${color ?? 'pas encore calculé'}${isOutside ? ', mois voisin' : ''}`,
+            [ink, layOver(ground, colors.block)] as const,
+          ] as const;
+        }),
+      ),
+    );
+    expect(listTooPale(pairs, 4.5)).toEqual([]);
+  });
+
+  test('un verset surligné se lit : son texte, son numéro, la seconde Bible', () => {
+    const pairs = Object.fromEntries(
+      (Object.keys(HIGHLIGHT_NAMES) as HighlightColor[]).flatMap((color) =>
+        (['ink', 'inkSoft', 'rubric'] as const).map(
+          (tone) =>
+            [
+              `${tone} sur ${color}`,
+              [
+                colors[pickInkOnWash(tone, name)],
+                layOver(describeWash(color, name), colors.background),
+              ] as const,
+            ] as const,
+        ),
+      ),
     );
     expect(listTooPale(pairs, 4.5)).toEqual([]);
   });

@@ -197,7 +197,7 @@ reproche rien.
 
 ### Contrastes
 
-Calculés le 26 décembre 2026 sur les couleurs de `src/theme/`, par la formule de WCAG 2. Le plus faible de chaque ligne.
+Calculés sur les couleurs de `src/theme/` (26 et 28 décembre 2026), par la formule de WCAG 2. Le plus faible de chaque ligne.
 `test/theme/contrast.test.ts` refait le calcul pour toutes ces lignes, sauf le trait rouge de l'onglet allumé.
 
 | Couple | Clair | Sombre | Église |
@@ -210,16 +210,9 @@ Calculés le 26 décembre 2026 sur les couleurs de `src/theme/`, par la formule 
 | Bouton plein, choix choisi | 15,4 | 14,5 | 7,9 |
 | Contour utile, sur la page et les blocs | 3,6 | 3,8 | 3,3 |
 | Trait rouge de l'onglet allumé | 3,4 | 3,8 | 3,7 |
-
-**Sous le seuil, à reprendre :**
-
-| Où | Mesure |
-|---|---|
-| Calendrier de l'accueil, « Église » : quantième sur le violet et sur le rouge | 4,0 |
-| Le même : jours du mois voisin, pâlis à 35 % | 1,4 à 3,0 |
-| Bible, verset surligné : numéro rouge | 3,2 à 4,4 en « Sombre », 2,8 à 4,1 en « Église » |
-| Le même : seconde Bible, sous le verset | 3,9 à 4,3 en « Clair » (vert, rose, pourpre), 3,4 à 4,4 en « Sombre » (or, azur, vert, rose), 2,8 à 4,1 en « Église » |
-| Le même : le texte, sur l'or, en « Église » | 4,2 |
+| Quantième, dans le calendrier de l'accueil | 6,7 | 5,6 | 4,5 |
+| Le même, un jour du mois voisin | 9,2 | 7,0 | 5,0 |
+| Verset surligné : texte, numéro, seconde Bible | 4,6 | 6,4 | 4,8 |
 
 Le filet fin (`hairline`) et le fond d'un bloc restent sous 3:1, exprès : ce sont des décors. Un bouton au filet se reconnaît à son
 mot. Un bouton éteint est pâli : la règle ne le vise pas.
